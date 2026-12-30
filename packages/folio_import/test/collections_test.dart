@@ -290,7 +290,7 @@ void main() {
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
       ('hq-arabic', 140 + 1449),
-      ('dcgas', 22),
+      ('dcgas', 330),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -300,8 +300,18 @@ void main() {
       final works = await worksOf(collection);
       expect(works, hasLength(count), reason: name);
       if (name == 'dcgas') {
-        expect(works.map((w) => w.id).toSet(), hasLength(22));
-        expect(works.where((w) => w.language == 'grc'), hasLength(4));
+        expect(works.map((w) => w.id).toSet(), hasLength(330));
+        expect(works.where((w) => w.language == 'grc'), hasLength(220));
+        expect(works.where((w) => w.language == 'ar'), hasLength(110));
+        expect(works.where((w) => w.licence == 'CC-BY-4.0'), hasLength(1));
+        expect(
+          works.where((w) => w.place.endsWith('|7780b56659e0eac7a17d02d2bcab84089e188b96')),
+          hasLength(15),
+        );
+        expect(
+          works.where((w) => w.place.endsWith('|c6459f543b665bd194b032e5097f57e5444a57a6')),
+          hasLength(308),
+        );
         expect(
           works.where((w) => w.place.endsWith('|28097b188caa1bbda270974d8320280b7fda93f0')),
           hasLength(7),
@@ -332,13 +342,16 @@ void main() {
             revision,
             additions.contains(work.id)
                 ? '28097b188caa1bbda270974d8320280b7fda93f0'
-                : '7780b56659e0eac7a17d02d2bcab84089e188b96',
+                : revision == '7780b56659e0eac7a17d02d2bcab84089e188b96'
+                ? revision
+                : 'c6459f543b665bd194b032e5097f57e5444a57a6',
             reason: work.id,
           );
-          expect(work.language, work.id.endsWith('-gr1') ? 'grc' : 'ar');
+          expect(work.language, anyOf('grc', 'ar'));
           expect(path, endsWith('/${work.language}-tei.xml'));
-          expect(entry.info().licence.corpusTier, CorpusTier.b);
-          expect(entry.info().licence.storeSafe, isFalse);
+          final isTierA = work.id == 'dcgas.dcgas-2025-gal-inhippaphor-transl-ar1';
+          expect(entry.info().licence.corpusTier, isTierA ? CorpusTier.a : CorpusTier.b);
+          expect(entry.info().licence.storeSafe, isTierA);
         }
         if (name == 'arabic-vocalized' &&
             (path.startsWith('authors/al-tusi/works/') ||

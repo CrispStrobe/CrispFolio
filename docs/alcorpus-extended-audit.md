@@ -61,3 +61,64 @@ Galen On the Elements (Greek and Arabic), On Crises (Greek), On the Temperaments
 (Greek), On Simple Medicines (Greek), Aristotle De Interpretatione and Poetics
 (Arabic base texts, not commentaries). The exact immutable registry lists
 individual bibliographies, roles, sizes and checksums. All seven payloads, the audit and four catalog tables were independently verified at HF revision `28097b188caa1bbda270974d8320280b7fda93f0`; the reader pins use that revision. The published paths use `authors/<author>/<work>/<source>/<variant>` (without the usual literal `works/` segment); the exact catalog paths are authoritative and no unverified path rewrite is performed. No Tier A expansion.
+
+## Reciprocal coordinates and marks
+
+At the immutable ALCorpus pin, a fresh read of 109 unique Arabic/Latin
+witnesses (58 pair candidates) reduced 2,786 distinct prior paragraph-pair
+candidates to 518 reciprocal, noncrossing shared-bibliography coordinate
+candidates across seven pairs. The audit abstained on 746 pairs touching
+ambiguous occurrences, 895 competing endpoints, 18 crossings and 609
+label-only pairs (categories are exclusive, first reason wins). This is
+a conservative filter, not an alignment recall improvement or a semantic
+qualification. A page/line coordinate may occur within a paragraph and is
+not proof that the entire paragraphs correspond. No new links are inserted
+in the reader. Among the previously reviewed 96 numbered paragraphs of
+Averroes' *De interpretatione* commentary, the strict filter retains 62, with
+no other pairs in that one check; these labels are also used as candidate
+evidence and are not independent gold. The broader 518 remain unqualified.
+
+[Aggregate reciprocal audit](benchmarks/alcorpus-reciprocal-coordinate-audit.json)
+retains witness digests, scopes, alternate translations, abstentions, and
+counts; the tool emits detailed reversible candidates only on explicit
+request, as optional Tier B data. No interpolation and no promotion.
+
+### Source vocalization strata
+
+[Stratified receipt](benchmarks/alcorpus-dcgas-mark-strata.json) covers all
+53 Arabic ALCorpus editions and 110 Arabic DCGAS editions (15 base, 3
+supplementary, 92 newly verified). Counts are approximate Arabic word
+counts and source-supplied marked words, including shadda; never label as
+fully vocalized gold. Tier A and B have separate aggregates. These are
+structural TEI strata: prose is explicitly tagged paragraphs;
+verse requires a line/line-group element; untagged poetic material may
+remain in prose/other. Paratext includes headings and front/back material;
+other includes tables, lists and unclassified body text. Notes, figures
+and alternative apparatus readings are excluded; source readings in
+choice elements are preferred. These definitions differ from existing
+app NFC coverage and the earlier paragraph-only census; preserve those
+measurements rather than overwriting them.
+
+| Source | Tier | Editions | Prose words | Marked prose words | Explicit verse words | Paratext words | Other words |
+| --- | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| ALCorpus | B | 53 | 2,146,896 | 113,584 | 0 | 26,303 | 1,228 |
+| DCGAS supplement | B | 3 | 33,973 | 4,627 | 0 | 39 | 56 |
+| DCGAS base | B | 15 | 247,754 | 16,406 | 1,274 | 6,978 | 0 |
+| DCGAS full additions | B | 91 | 694,606 | 85,339 | 58 | 5,198 | 51,264 |
+| DCGAS full additions | A | 1 | 104,112 | 16,691 | 0 | 68 | 9,148 |
+
+Reproduce from the immutable snapshots and final DCGAS receipt; directories
+retain their original HF paths. No models or extra CI runners are required.
+
+```sh
+python tool/alcorpus_reciprocal_audit.py ALCORPUS_SNAPSHOT > reciprocal.json
+python tool/alcorpus_mark_strata.py ALCORPUS_SNAPSHOT DCGAS_SUPPLEMENT_SNAPSHOT \
+  --dcgas-base DCGAS_BASE_SNAPSHOT --full DCGAS_FULL_SNAPSHOT \
+  --full-receipt DCGAS_FINAL_RECEIPT \
+  --full-revision c6459f543b665bd194b032e5097f57e5444a57a6 > mark-strata.json
+```
+
+Next: review independent shared-coordinate and semantic spans on additional
+historical works; compare recall against strict reciprocal baselines without
+introducing a new false link. Investigate untagged verse using independent
+source annotations, not marks density or automatically inferred meter.

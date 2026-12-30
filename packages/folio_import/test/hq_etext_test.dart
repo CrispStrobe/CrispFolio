@@ -91,6 +91,39 @@ void main() {
     expect(requests, 1);
   });
 
+  test('container page and column breaks preserve numbered aphorisms and empty breaks', () async {
+    const id = 'dcgas-2025-example-aphorisms-transl-ar1';
+    const path = 'authors/example/works/aphorisms/$id/ar-tei.xml';
+    final bytes = utf8.encode(
+      '<TEI><text><body><p>قبل</p>'
+      '<pb n="95v"><cb n="1"><div1 type="aphorism" n="1">النص الأول</div1>'
+      '<div1 type="aphorism" n="2">النص الثاني</div1></cb>'
+      '<cb n="2"><div1 type="aphorism" n="3">النص الثالث</div1></cb></pb>'
+      '<pb n="96r"/><p>بعد</p></body></text></TEI>',
+    );
+    final result = await importHqEtext(
+      PackInfo(
+        id: 'dcgas.$id',
+        title: 'Test',
+        language: 'ar',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Test',
+        source: 'https://example.org',
+      ),
+      '$path|${sha256.convert(bytes)}',
+      Loader((_, {range}) async => bytes),
+      revision,
+    );
+    final pack = Pack.open(result.pack.build());
+    expect(
+      [for (var i = 0; i < pack.passageCount; i++) pack.passageText(i)],
+      ['قبل', 'النص الأول', 'النص الثاني', 'النص الثالث', 'بعد'],
+    );
+    expect(pack.annotations.where((a) => a.type == 'column'), hasLength(2));
+    expect(pack.annotations.where((a) => a.type == 'page'), hasLength(2));
+    expect(result.warnings, isEmpty);
+  });
+
   test('standard DCGAS Greek XML requires matching edition and language', () async {
     const id = 'dcgas-2025-alexaphrod-deintellectu-orig-gr1';
     const path = 'authors/alexander-of-aphrodisias/works/de-intellectu/$id/grc-tei.xml';

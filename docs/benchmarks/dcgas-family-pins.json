@@ -1,0 +1,1555 @@
+{
+  "families": [
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-deintellectu-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-deintellectu-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-deintellectu-transl-ar2",
+          "greek": "dcgas.dcgas-2025-alexaphrod-deintellectu-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-deintellectu",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deintellectu-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "8733439ab5d45f817768beb2bc51c8ec9fb8089a53059495b2732115065613b8",
+          "source": "dcgas-2025-alexaphrod-deintellectu-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deintellectu-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "e506d96e109f247a49b16f4596fa80ae8206b7602d05c0915fc2943b9c7570d6",
+          "source": "dcgas-2025-alexaphrod-deintellectu-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deintellectu/dcgas-2025-alexaphrod-deintellectu-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deintellectu-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "8725bd043d6b11855c0021c9266ce841ecd948f424cbd99acbed8193287dd923",
+          "source": "dcgas-2025-alexaphrod-deintellectu-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar2",
+          "greek": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-deliberoarbitrio",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "631d1484ec2902245ac756167346d4707a242765533a0048ca81029d72dc4fa1",
+          "source": "dcgas-2025-alexaphrod-deliberoarbitrio-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "f34b2c636b7780f67c94d929a21958df9f3af58ade43aefe074e0cbc872458ee",
+          "source": "dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-deliberoarbitrio/dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "afbc627012fbe873c6f0d003d4cb671f7a5bdd090b6cf2cff41b27609f029b1c",
+          "source": "dcgas-2025-alexaphrod-deliberoarbitrio-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-devisu-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-devisu-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-devisu",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-devisu/dcgas-2025-alexaphrod-devisu-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-devisu/dcgas-2025-alexaphrod-devisu-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-devisu-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "b25947c0d87c84b17298a6590f11a3a3e49b97aa76f156332870bf4f548dc785",
+          "source": "dcgas-2025-alexaphrod-devisu-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-devisu/dcgas-2025-alexaphrod-devisu-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-devisu/dcgas-2025-alexaphrod-devisu-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-devisu-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "820074f9424a9c5f7f221dc1a55f4de65c5ed7189d7496c25534ec0b54d368f2",
+          "source": "dcgas-2025-alexaphrod-devisu-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar2",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio1-11a-deuniversalibus",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "9267c231c607b3d8516dedf733cd1c97866e3ee838cd532cf16bceda85d5d298",
+          "source": "dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "a3d8ffb79d1bbc6ee53916d4cf9007e6426e21b359bb9c863964d66c9028bc54",
+          "source": "dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-11a-deuniversalibus/dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "1e4fea86407ed1087ef8788e16bfbef1a73b4f9a21ab5913ed34759739e50e5c",
+          "source": "dcgas-2025-alexaphrod-quaestio1-11a-deuniversalibus-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-16-addad-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-16-addad-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio1-16-addad",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-16-addad/dcgas-2025-alexaphrod-quaestio1-16-addad-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-16-addad/dcgas-2025-alexaphrod-quaestio1-16-addad-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-16-addad-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "1413f3917d3d2a5b063f9d4a507d678abac9da823a595849bbe4cc4cbffa92f1",
+          "source": "dcgas-2025-alexaphrod-quaestio1-16-addad-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-16-addad/dcgas-2025-alexaphrod-quaestio1-16-addad-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-16-addad/dcgas-2025-alexaphrod-quaestio1-16-addad-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-16-addad-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "fcae29ff1fd488060fbfa99c0b89ff2bb458a927310ad0be6a411c4ab6fba559",
+          "source": "dcgas-2025-alexaphrod-quaestio1-16-addad-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-2-decolore-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-2-decolore-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio1-2-decolore",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-2-decolore/dcgas-2025-alexaphrod-quaestio1-2-decolore-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-2-decolore/dcgas-2025-alexaphrod-quaestio1-2-decolore-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-2-decolore-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "99d4774a85e28084e935e0528cdc2d0cf2bc2be5aa8ae95ebec2d3e5874f16ab",
+          "source": "dcgas-2025-alexaphrod-quaestio1-2-decolore-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-2-decolore/dcgas-2025-alexaphrod-quaestio1-2-decolore-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-2-decolore/dcgas-2025-alexaphrod-quaestio1-2-decolore-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-2-decolore-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "24972d8db9d4301b13613ec05a2d4a5178c2f99034349d585f90847f98f4a885",
+          "source": "dcgas-2025-alexaphrod-quaestio1-2-decolore-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-24-demateria-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-24-demateria-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio1-24-demateria",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-24-demateria/dcgas-2025-alexaphrod-quaestio1-24-demateria-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-24-demateria/dcgas-2025-alexaphrod-quaestio1-24-demateria-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-24-demateria-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "9febc401f61572cbbdcf622239462feed7430f0c0a315823accf93c61e12a92a",
+          "source": "dcgas-2025-alexaphrod-quaestio1-24-demateria-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-24-demateria/dcgas-2025-alexaphrod-quaestio1-24-demateria-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-24-demateria/dcgas-2025-alexaphrod-quaestio1-24-demateria-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-24-demateria-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "b3fa0d26104deee10775856bc4f403f7d34233a0e46a625e91eb3faf34c1f0fc",
+          "source": "dcgas-2025-alexaphrod-quaestio1-24-demateria-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar2",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio1-5-deauctu",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "003223ab598b543f4dfd41c9fcf73de50a3937bcb1a0fd9c86f77f9b132c4aa5",
+          "source": "dcgas-2025-alexaphrod-quaestio1-5-deauctu-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "f61b3d8d30887c39a551f119a9503cf64a85317d18a6f06a30e042ec74cf7976",
+          "source": "dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio1-5-deauctu/dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "a6df56228a687fd1f4a9de962b9f10786bfeb12c8b1f4938f5e81e719459fe7e",
+          "source": "dcgas-2025-alexaphrod-quaestio1-5-deauctu-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio2-28-hayulaghayrjins",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio2-28-hayulaghayrjins/dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio2-28-hayulaghayrjins/dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "5aef015ed44dea54a6ea119e4cb9e0dcc718ae450d6d8ab92425a5e01324c436",
+          "source": "dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio2-28-hayulaghayrjins/dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio2-28-hayulaghayrjins/dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "159a640175be228cf8c0b4f21b0028b90a901d396acd509d294df4603ab1ad72",
+          "source": "dcgas-2025-alexaphrod-quaestio2-28-hayulaghayrjins-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-quaestio3-3-desensuetsensib",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio3-3-desensuetsensib/dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio3-3-desensuetsensib/dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "6d19bbe1c8cc6060349b6c55609b8b9a10024468e9f4599c93d2b402d90ee36b",
+          "source": "dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-quaestio3-3-desensuetsensib/dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-quaestio3-3-desensuetsensib/dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "f91bd2a3f912e9b5816c0de7a134638f4441c6d266564cdb50f7b0abd31b0c1e",
+          "source": "dcgas-2025-alexaphrod-quaestio3-3-desensuetsensib-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-alexaphrod-shuaat-transl-ar1",
+          "greek": "dcgas.dcgas-2025-alexaphrod-shuaat-orig-gr1"
+        }
+      ],
+      "family": "alexaphrod-shuaat",
+      "members": [
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-shuaat/dcgas-2025-alexaphrod-shuaat-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-shuaat/dcgas-2025-alexaphrod-shuaat-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-shuaat-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "eb77892f4ad99068b9d3cf50c4d71071775125f1ba388ef3bec8d5787967cba9",
+          "source": "dcgas-2025-alexaphrod-shuaat-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "alexander-of-aphrodisias/dcgas-alexaphrod-shuaat/dcgas-2025-alexaphrod-shuaat-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/alexander-of-aphrodisias/works/dcgas-alexaphrod-shuaat/dcgas-2025-alexaphrod-shuaat-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-alexaphrod-shuaat-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "9ffdc1af7d2c497c97c90684234bfa3e8ec6b61500cb2255b3884283623f3e7f",
+          "source": "dcgas-2025-alexaphrod-shuaat-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-analytpost-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-analytpost-orig-gr1"
+        }
+      ],
+      "family": "arist-analytpost",
+      "members": [
+        {
+          "id": "aristotle/apo/dcgas-2025-arist-analytpost-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/apo/dcgas-2025-arist-analytpost-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-analytpost-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "fc31d0b88b0f155f852c7760a4c72ca2a6683240fcc2bd87ad3e2350101ed4c3",
+          "source": "dcgas-2025-arist-analytpost-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/apo/dcgas-2025-arist-analytpost-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/apo/dcgas-2025-arist-analytpost-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-analytpost-transl-ar1",
+          "revision": "7780b56659e0eac7a17d02d2bcab84089e188b96",
+          "role": "transl",
+          "sha256": "14860ef6750f09c1cf5bd6f8cc1a2c22a60303c95230080703a0a973480593f0",
+          "source": "dcgas-2025-arist-analytpost-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-analytpriora-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-analytpriora-orig-gr1"
+        }
+      ],
+      "family": "arist-analytpriora",
+      "members": [
+        {
+          "id": "aristotle/apr/dcgas-2025-arist-analytpriora-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/apr/dcgas-2025-arist-analytpriora-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-analytpriora-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "ae067890411df1d514e1b6e2392b208bd14895daed736e5b0c843cec60002a00",
+          "source": "dcgas-2025-arist-analytpriora-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/apr/dcgas-2025-arist-analytpriora-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/apr/dcgas-2025-arist-analytpriora-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-analytpriora-transl-ar1",
+          "revision": "7780b56659e0eac7a17d02d2bcab84089e188b96",
+          "role": "transl",
+          "sha256": "0ef83b0306a61c27bf595223f36bb5515e36137f384ec1b7271a7f119e85e681",
+          "source": "dcgas-2025-arist-analytpriora-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-categ-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-categ-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-categ-transl-ar2",
+          "greek": "dcgas.dcgas-2025-arist-categ-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-categ-transl-ar3",
+          "greek": "dcgas.dcgas-2025-arist-categ-orig-gr1"
+        }
+      ],
+      "family": "arist-categ",
+      "members": [
+        {
+          "id": "aristotle/dcgas-arist-categ/dcgas-2025-arist-categ-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/dcgas-arist-categ/dcgas-2025-arist-categ-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-categ-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "b79ebadfc689118d6886a7d12581d98644bda1b08c286e59a118566efa9be6ca",
+          "source": "dcgas-2025-arist-categ-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-categ-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "98840a561e9e268aa827a1ab1a71dfdca35fd80b94c794ca472bf90f140789c9",
+          "source": "dcgas-2025-arist-categ-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-categ-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "13b5bb08647f3a3ca864dc11a3eb9788afc779a44dcebf83ca437435ba59f457",
+          "source": "dcgas-2025-arist-categ-transl-ar2",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar3/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/dcgas-arist-categ/dcgas-2025-arist-categ-transl-ar3/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-categ-transl-ar3",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "89b5e63c826ade0d09ad76b6be00d1ce300088fafaaa9f90e4be3440b0c44d0a",
+          "source": "dcgas-2025-arist-categ-transl-ar3",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-deanima-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-deanima-orig-gr1"
+        }
+      ],
+      "family": "arist-deanima",
+      "members": [
+        {
+          "id": "aristotle/da/dcgas-2025-arist-deanima-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/da/dcgas-2025-arist-deanima-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-deanima-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "31951eeb9ec80c45fbb60f5c02b136ded768917323347c87f6f0f983051828b6",
+          "source": "dcgas-2025-arist-deanima-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/da/dcgas-2025-arist-deanima-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/da/dcgas-2025-arist-deanima-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-deanima-transl-ar1",
+          "revision": "7780b56659e0eac7a17d02d2bcab84089e188b96",
+          "role": "transl",
+          "sha256": "2260479503b056dba3cb81bd51cac4ac0a83d9126e19dba96141852f51e1c94d",
+          "source": "dcgas-2025-arist-deanima-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-deinterpret-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-deinterpret-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-deinterpret-transl-ar2",
+          "greek": "dcgas.dcgas-2025-arist-deinterpret-orig-gr1"
+        }
+      ],
+      "family": "arist-deinterpret",
+      "members": [
+        {
+          "id": "aristotle/int/dcgas-2025-arist-deinterpret-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/int/dcgas-2025-arist-deinterpret-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-deinterpret-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "2f21aa1651c46cdbd3e6e6a3e52f71e60455b45575e7f876cde12cbe3bb7c2d4",
+          "source": "dcgas-2025-arist-deinterpret-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/int/dcgas-2025-arist-deinterpret-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/int/dcgas-2025-arist-deinterpret-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-deinterpret-transl-ar1",
+          "revision": "28097b188caa1bbda270974d8320280b7fda93f0",
+          "role": "transl",
+          "sha256": "613dde689c496a1a95284a67f71673e508f71e186e706ba1fb9f5d5e1f9a090c",
+          "source": "dcgas-2025-arist-deinterpret-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/int/dcgas-2025-arist-deinterpret-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/int/dcgas-2025-arist-deinterpret-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-deinterpret-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "ea7d3d21769492bbab0f6731945cb3dea77e46687949c7e2bac49d93884f65dc",
+          "source": "dcgas-2025-arist-deinterpret-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-histanim-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-histanim-orig-gr1"
+        }
+      ],
+      "family": "arist-histanim",
+      "members": [
+        {
+          "id": "aristotle/aristotelis-historia-animalium/dcgas-2025-arist-histanim-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-historia-animalium/dcgas-2025-arist-histanim-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-histanim-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "eb70e6e736d483f09c30687946d46b9a834efe756bc23524c2e24a5528fce0e8",
+          "source": "dcgas-2025-arist-histanim-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-historia-animalium/dcgas-2025-arist-histanim-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-historia-animalium/dcgas-2025-arist-histanim-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-histanim-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "2802a8d125c645a5b5257dd084d28807eab0421414d0463847cbff532eb0d661",
+          "source": "dcgas-2025-arist-histanim-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-poetica-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-poetica-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-poetica-transl-ar2",
+          "greek": "dcgas.dcgas-2025-arist-poetica-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-poetica-transl-ar3",
+          "greek": "dcgas.dcgas-2025-arist-poetica-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-poetica-transl-ar4",
+          "greek": "dcgas.dcgas-2025-arist-poetica-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-poetica-transl-ar5",
+          "greek": "dcgas.dcgas-2025-arist-poetica-orig-gr1"
+        }
+      ],
+      "family": "arist-poetica",
+      "members": [
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/poet/dcgas-2025-arist-poetica-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "39d988000d4b40524383278ec015bf2b9d81f6e12c0b77b75499cbeb1ad93c0c",
+          "source": "dcgas-2025-arist-poetica-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/poet/dcgas-2025-arist-poetica-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-transl-ar1",
+          "revision": "28097b188caa1bbda270974d8320280b7fda93f0",
+          "role": "transl",
+          "sha256": "378fa4fddc18185e8c221fc2084672893d9a3fc205178bfd52ab4f0c36978e1c",
+          "source": "dcgas-2025-arist-poetica-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/poet/dcgas-2025-arist-poetica-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "65c92ef6c3e353b4ac2b7f05c5eba0934710b708eb446b7017d0881858aac640",
+          "source": "dcgas-2025-arist-poetica-transl-ar2",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar3/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/poet/dcgas-2025-arist-poetica-transl-ar3/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-transl-ar3",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "1d510c7ad4bfdf9096619a58170a1db039d7ceabbd9ed398c137a3b460f1832b",
+          "source": "dcgas-2025-arist-poetica-transl-ar3",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar4/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/poet/dcgas-2025-arist-poetica-transl-ar4/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-transl-ar4",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "be934850064b045d24f0ce72717385ee4c5130863c51bba381b643a31203618c",
+          "source": "dcgas-2025-arist-poetica-transl-ar4",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/poet/dcgas-2025-arist-poetica-transl-ar5/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/poet/dcgas-2025-arist-poetica-transl-ar5/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-poetica-transl-ar5",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "af9d962d3975b7f53a3a46bf729e59498cf572850a588404b1b4df4dde31196b",
+          "source": "dcgas-2025-arist-poetica-transl-ar5",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-sophel-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-sophel-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-sophel-transl-ar2",
+          "greek": "dcgas.dcgas-2025-arist-sophel-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-sophel-transl-ar3",
+          "greek": "dcgas.dcgas-2025-arist-sophel-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-arist-sophel-transl-ar4",
+          "greek": "dcgas.dcgas-2025-arist-sophel-orig-gr1"
+        }
+      ],
+      "family": "arist-sophel",
+      "members": [
+        {
+          "id": "aristotle/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-sophel-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "e04b85f1b34d9d9179e05a4636404649e6a896a0c42d6cb5380d0475e8ffe23f",
+          "source": "dcgas-2025-arist-sophel-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-sophel-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "acdc815788c94e8492c90a296603bdec1b8574d65be476e1a0ed762243ba5be0",
+          "source": "dcgas-2025-arist-sophel-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-sophel-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "6e0f8ea8a5a6f937600f52c4578c70a832b49342e69c8e94aa8936f8a120784a",
+          "source": "dcgas-2025-arist-sophel-transl-ar2",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar3/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar3/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-sophel-transl-ar3",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "de1ce7dbd2cd2fecbddc8ff7d501defb8b634e510f6557d650f434c8063d05d2",
+          "source": "dcgas-2025-arist-sophel-transl-ar3",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar4/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-de-sophisticis-elenchis/dcgas-2025-arist-sophel-transl-ar4/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-sophel-transl-ar4",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "ea2c07ec5a41f8e8a879cd99d8d318039e919f72dd483673d0c4142c6a8acf8f",
+          "source": "dcgas-2025-arist-sophel-transl-ar4",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-arist-top-transl-ar1",
+          "greek": "dcgas.dcgas-2025-arist-top-orig-gr1"
+        }
+      ],
+      "family": "arist-top",
+      "members": [
+        {
+          "id": "aristotle/aristotelis-topica/dcgas-2025-arist-top-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-topica/dcgas-2025-arist-top-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-top-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "9fda2e9dc944f71e3af928e5e62414e53e0142d2ac50af00a9ad4db5707901bf",
+          "source": "dcgas-2025-arist-top-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "aristotle/aristotelis-topica/dcgas-2025-arist-top-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/aristotle/works/aristotelis-topica/dcgas-2025-arist-top-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-arist-top-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "bd774f60ae4d74786a5a1a0b0da84c9a7e9785f9f3e6416fec764ce1874ea8a3",
+          "source": "dcgas-2025-arist-top-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-adglauc-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-adglauc-orig-gr1"
+        }
+      ],
+      "family": "gal-adglauc",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-adglauc/dcgas-2025-gal-adglauc-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-adglauc/dcgas-2025-gal-adglauc-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-adglauc-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "64137e6cd88928c298e2e6d53c5ccc6825614ad10a22c1f6d5bb112215af9ba7",
+          "source": "dcgas-2025-gal-adglauc-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-adglauc/dcgas-2025-gal-adglauc-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-adglauc/dcgas-2025-gal-adglauc-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-adglauc-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "643a2aff9869c192d439288ccea1d400c77f5ab58435ae7d2fc2a6358e83e396",
+          "source": "dcgas-2025-gal-adglauc-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-arsmed-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-arsmed-orig-gr1"
+        }
+      ],
+      "family": "gal-arsmed",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-arsmed/dcgas-2025-gal-arsmed-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-arsmed/dcgas-2025-gal-arsmed-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-arsmed-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "63d98517252d36f1d8ded5426dca71a399ec20f681a1b3467889ff096f0432aa",
+          "source": "dcgas-2025-gal-arsmed-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-arsmed/dcgas-2025-gal-arsmed-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-arsmed/dcgas-2025-gal-arsmed-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-arsmed-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "fb02f18c04c221329017c4cebb253827874eca26f775a4cfe017c234e3ee911d",
+          "source": "dcgas-2025-gal-arsmed-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-deelem-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-deelem-orig-gr1"
+        }
+      ],
+      "family": "gal-deelem",
+      "members": [
+        {
+          "id": "galen/de-elementis/dcgas-2025-gal-deelem-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/de-elementis/dcgas-2025-gal-deelem-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-deelem-orig-gr1",
+          "revision": "28097b188caa1bbda270974d8320280b7fda93f0",
+          "role": "orig",
+          "sha256": "b1a11c6fd199dd458cc3bb025ed0b365eff71fba199a5f276a73139b89fb3b77",
+          "source": "dcgas-2025-gal-deelem-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/de-elementis/dcgas-2025-gal-deelem-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/de-elementis/dcgas-2025-gal-deelem-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-deelem-transl-ar1",
+          "revision": "28097b188caa1bbda270974d8320280b7fda93f0",
+          "role": "transl",
+          "sha256": "f501cd46489f11e5f5b7eb548758e6d95482b41c1802291f493b947191a57ba0",
+          "source": "dcgas-2025-gal-deelem-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-depulsadtir-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-depulsadtir-orig-gr1"
+        }
+      ],
+      "family": "gal-depulsadtir",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-depulsadtir/dcgas-2025-gal-depulsadtir-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-depulsadtir/dcgas-2025-gal-depulsadtir-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-depulsadtir-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "ef9da8951d9ba1b386f3a08586c2598358fcff6758166b9cd5c6f2042a69fbe8",
+          "source": "dcgas-2025-gal-depulsadtir-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-depulsadtir/dcgas-2025-gal-depulsadtir-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-depulsadtir/dcgas-2025-gal-depulsadtir-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-depulsadtir-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "cbf2e96e605aa6f723c07fc634a034c310af05b1f7cb087217dc38a7ca87c54e",
+          "source": "dcgas-2025-gal-depulsadtir-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-desectis-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-desectis-orig-gr1"
+        }
+      ],
+      "family": "gal-desectis",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-desectis/dcgas-2025-gal-desectis-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-desectis/dcgas-2025-gal-desectis-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-desectis-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "09539f0059687aba48a806fc13ef85e3e0448ed7c677ec387fe6c5fbf17669a1",
+          "source": "dcgas-2025-gal-desectis-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-desectis/dcgas-2025-gal-desectis-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-desectis/dcgas-2025-gal-desectis-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-desectis-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "40357fcabbdc77361628b9e68094472a4110a41a27cc0c003ba359517cae7785",
+          "source": "dcgas-2025-gal-desectis-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-inhippaphor-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-inhippaphor-orig-gr1"
+        }
+      ],
+      "family": "gal-inhippaphor",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-inhippaphor/dcgas-2025-gal-inhippaphor-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-inhippaphor/dcgas-2025-gal-inhippaphor-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-inhippaphor-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "e3f38e3dd865f0e9a5df8a9810d8dcc619c8dd58d9a4573bd43042932b0b0b29",
+          "source": "dcgas-2025-gal-inhippaphor-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-inhippaphor/dcgas-2025-gal-inhippaphor-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-4.0",
+          "path": "authors/galen/works/dcgas-gal-inhippaphor/dcgas-2025-gal-inhippaphor-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-inhippaphor-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "50b3bff0dcaec2daa2ddfab15c233273cf4fc569c55980d8fde79209854d535e",
+          "source": "dcgas-2025-gal-inhippaphor-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-inhippdeoffmed-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-inhippdeoffmed-orig-gr1"
+        }
+      ],
+      "family": "gal-inhippdeoffmed",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-inhippdeoffmed/dcgas-2025-gal-inhippdeoffmed-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-inhippdeoffmed/dcgas-2025-gal-inhippdeoffmed-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-inhippdeoffmed-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "86881bf5afcf79dfd5b252830b418b86002db3beb3c6702d9ef7168c1586bdfc",
+          "source": "dcgas-2025-gal-inhippdeoffmed-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-inhippdeoffmed/dcgas-2025-gal-inhippdeoffmed-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-inhippdeoffmed/dcgas-2025-gal-inhippdeoffmed-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-inhippdeoffmed-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "5aad72a1521417855a851c88fbb5b20383b2a75526cfc877e6117048c33327ea",
+          "source": "dcgas-2025-gal-inhippdeoffmed-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-quodanimimores-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-quodanimimores-orig-gr1"
+        }
+      ],
+      "family": "gal-quodanimimores",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-quodanimimores/dcgas-2025-gal-quodanimimores-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-quodanimimores/dcgas-2025-gal-quodanimimores-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-quodanimimores-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "e76451ff496dfc175d0c36f71fd65ad5a3fa30cec650c77daada465644e1b0fe",
+          "source": "dcgas-2025-gal-quodanimimores-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-quodanimimores/dcgas-2025-gal-quodanimimores-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-quodanimimores/dcgas-2025-gal-quodanimimores-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-quodanimimores-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "424ac40b0ca708f4602e6073636905863da8d08c24ced9f293819986fba7b0f0",
+          "source": "dcgas-2025-gal-quodanimimores-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-gal-quodoptimusmedicus-transl-ar1",
+          "greek": "dcgas.dcgas-2025-gal-quodoptimusmedicus-orig-gr1"
+        }
+      ],
+      "family": "gal-quodoptimusmedicus",
+      "members": [
+        {
+          "id": "galen/dcgas-gal-quodoptimusmedicus/dcgas-2025-gal-quodoptimusmedicus-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-quodoptimusmedicus/dcgas-2025-gal-quodoptimusmedicus-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-quodoptimusmedicus-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "4fb718f0988ef72bae84ea023236898e072a9f8db8fa17ae07641e4c1d565bff",
+          "source": "dcgas-2025-gal-quodoptimusmedicus-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "galen/dcgas-gal-quodoptimusmedicus/dcgas-2025-gal-quodoptimusmedicus-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/galen/works/dcgas-gal-quodoptimusmedicus/dcgas-2025-gal-quodoptimusmedicus-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-gal-quodoptimusmedicus-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "7dfb430cbfa972d1e3a6298a6c80c21365f53c8111f5f191ebad96395c95dda1",
+          "source": "dcgas-2025-gal-quodoptimusmedicus-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-hipp-aphor-transl-ar1",
+          "greek": "dcgas.dcgas-2025-hipp-aphor-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-hipp-aphor-transl-ar2",
+          "greek": "dcgas.dcgas-2025-hipp-aphor-orig-gr1"
+        }
+      ],
+      "family": "hipp-aphor",
+      "members": [
+        {
+          "id": "hippocrates/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-aphor-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "ef80556538842453376854927ddeb82d0e4b0aa516ff7f80595f09a8826499a1",
+          "source": "dcgas-2025-hipp-aphor-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "hippocrates/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-aphor-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "34d1d392f5118c689f820e2cfeb3e400668af892eba053dbb34d33f67752e3c7",
+          "source": "dcgas-2025-hipp-aphor-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "hippocrates/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-aphor/dcgas-2025-hipp-aphor-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-aphor-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "727cd80103ccb744ab6d220dc85c83416b12fb3277ddb3c027beb2f4b96b83b6",
+          "source": "dcgas-2025-hipp-aphor-transl-ar2",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-hipp-iusiur-transl-ar1",
+          "greek": "dcgas.dcgas-2025-hipp-iusiur-orig-gr1"
+        }
+      ],
+      "family": "hipp-iusiur",
+      "members": [
+        {
+          "id": "hippocrates/dcgas-hipp-iusiur/dcgas-2025-hipp-iusiur-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-iusiur/dcgas-2025-hipp-iusiur-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-iusiur-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "7b6ab33fae73696df46fbbd9fbe3b0698022f89c92be3c35423d2feca0c57b5a",
+          "source": "dcgas-2025-hipp-iusiur-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "hippocrates/dcgas-hipp-iusiur/dcgas-2025-hipp-iusiur-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-iusiur/dcgas-2025-hipp-iusiur-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-iusiur-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "1127fa538bf934987bb04b76f20fba38db654c9ec6976aa739bf8b34e9a2b4a9",
+          "source": "dcgas-2025-hipp-iusiur-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-hipp-progn-transl-ar1",
+          "greek": "dcgas.dcgas-2025-hipp-progn-orig-gr1"
+        }
+      ],
+      "family": "hipp-progn",
+      "members": [
+        {
+          "id": "hippocrates/dcgas-hipp-progn/dcgas-2025-hipp-progn-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-progn/dcgas-2025-hipp-progn-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-progn-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "6a666172e2727f3be39e72cb2d2a090a47078db98db700c089923ee2e7888dc7",
+          "source": "dcgas-2025-hipp-progn-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "hippocrates/dcgas-hipp-progn/dcgas-2025-hipp-progn-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/hippocrates/works/dcgas-hipp-progn/dcgas-2025-hipp-progn-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-hipp-progn-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "3b608c909e12c3b65df7a81e3b1fa9054638b96d88efa343a1f3d5eba9d3e620",
+          "source": "dcgas-2025-hipp-progn-transl-ar1",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    },
+    {
+      "candidate_pairs": [
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar1",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar2",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar3",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr1"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar1",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr2"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar2",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr2"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar3",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr2"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar1",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr3"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar2",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr3"
+        },
+        {
+          "arabic": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar3",
+          "greek": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr3"
+        }
+      ],
+      "family": "psmenander-sententiae",
+      "members": [
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr1/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr1/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "fca7a153d138d0b50ad6b6275e232337b4fa4bf4f1319353a2f7c8cef692e927",
+          "source": "dcgas-2025-psmenander-sententiae-orig-gr1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr2/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr2/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "7596f0ac6658057fd9986f621154206883a9275856f63f6a976eb4d2d47de465",
+          "source": "dcgas-2025-psmenander-sententiae-orig-gr2",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr3/grc-tei",
+          "language": "grc",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-orig-gr3/grc-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-orig-gr3",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "orig",
+          "sha256": "b9c77d53eb5b2bbc77dfe58f5e407ec922d718b8bc481c483578a418edd567a0",
+          "source": "dcgas-2025-psmenander-sententiae-orig-gr3",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar1/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar1/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar1",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "0085cbc5f06bce3edfb87ab15403a14619b97960e08332f3462f574406659473",
+          "source": "dcgas-2025-psmenander-sententiae-transl-ar1",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar2/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar2/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar2",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "8c72dc96f38a0595f9c0079ee1a0e9a3071ab6546a51143b13d63e778ec7e182",
+          "source": "dcgas-2025-psmenander-sententiae-transl-ar2",
+          "status": "immutable-reader-pin"
+        },
+        {
+          "id": "pseudo-menander/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar3/ar-tei",
+          "language": "ar",
+          "licence": "CC-BY-SA-4.0",
+          "path": "authors/pseudo-menander/works/dcgas-psmenander-sententiae/dcgas-2025-psmenander-sententiae-transl-ar3/ar-tei.xml",
+          "reader": "dcgas.dcgas-2025-psmenander-sententiae-transl-ar3",
+          "revision": "c6459f543b665bd194b032e5097f57e5444a57a6",
+          "role": "transl",
+          "sha256": "79f08f53446ba16cc9fc53cb37f8357d3971993f0196b38076c19d8afbefd686",
+          "source": "dcgas-2025-psmenander-sententiae-transl-ar3",
+          "status": "immutable-reader-pin"
+        }
+      ],
+      "reader_passage_promotion": false,
+      "relation": "upstream work-family only; no passage alignment"
+    }
+  ],
+  "licence": "CC-BY-SA-4.0",
+  "not_passage_alignment": true,
+  "schema": 1,
+  "source": "DCGAS edition catalogue; individual grants in reader registry",
+  "summary": {
+    "candidate_pairs": 56,
+    "families": 33,
+    "witnesses": 85
+  },
+  "tier": "B"
+}
