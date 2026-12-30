@@ -4,6 +4,37 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- The [Pages run for `dd37ee2c`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52717592965)
+  passed 726 package and 377 Flutter tests with ten skips. The public
+  deployment passed all 259 asset checks and the model catalogue check.
+  Chromium confirmed both edition selectors after reload, independent
+  passage positions, first-click Lane and offline profile migration.
+
+- **EVD-03** Added separate measures for case endings and visible final marks,
+  mark provenance and combined filters for century, genre, author and transcription.
+- **MED-digilibLT** Reviewed 375 editions, [published 349 proofread originals](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f14d37c63e2f708c6c9b3349f694fa6ad03d94a1)
+  and retained the exact Italian licence per file. Nineteen were already
+  represented and seven were held. The [Textor review](../tool/medieval_textor_queue243_screen.json)
+  screened another 243 records and compared 89 directly with digilibLT.
+- **MED-SCHOLARLY-01/02** Verified [54 Latin, Middle Dutch and Middle English selections](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/4fa3ce10726e381c222b4ddebb894890ea8136b7)
+  and [43 further Latin selections](../tool/scholarly_etext_wave2_audit.json).
+  The two imports produced 136,401 and 44,049 passages respectively.
+- **OTZ-05/06** Activated 77 [Otzar editions](OTZAR_LICENSED.md), including
+  12 Malbim lexical editions with 1,590 direct verse links.
+- **OTZ-02/04/08** All eight [Tosefta editions](OTZAR_TOSEFTA.md) passed
+  reader conversion across 35 chapters and 1,065 passages. Verified the
+  [published revision](../tool/otzar_tosefta_revision.json) independently
+  against all eight pins and 582,918 bytes. Be'eri layout groups and
+  Zuckermandel print sections retain their own numbering. Vilna derivatives
+  with uncertain provenance remain excluded.
+- **HALL-01–03 and SCTA-DATA** Compared 1,745 metadata records, measured
+  source marks and verified [1,449 Arabic and nine SCTA editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/63167d63524d9b3913e9d940604723d6752b368c).
+  Five research assets include 76,960 citations, 3,026,573 ancestor observations
+  and 132 question titles linked to verified texts.
+- **DCGAS-ALL** The [source review](dcgas-full-expansion.md) cleared 216 Greek
+  and 92 Arabic editions, identified two split duplicates and held one
+  edition with a missing grant.
+
 - **BIB-10 & MED-33 · Septuagint MT ↔ LXX correspondences, combined lemma/quotation/paraphrase search, and Hallberg licence-check validators.**
   Added [`septuagint_correspondence.dart`](../packages/folio_core/lib/src/septuagint_correspondence.dart)
   (`septuagintDivergences`, `septuagintDivergencesForRef`, and `extractSeptuagintCorrespondences`
