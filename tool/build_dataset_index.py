@@ -1,11 +1,13 @@
 """Build the Pages reader index and a current, immutable dataset metadata index.
 
-No corpus text is downloaded. The reader asset retains the exact reviewed
-collection rows (including parser tickets and rights). Dataset-only records
-are discovery metadata, never silently promoted to downloadable editions.
+No corpus payload is downloaded at build time. Existing collection tickets
+are retained. Unmapped, rights-cleared plain UTF-8 and explicitly identified TEI
+variants get a generic, hash-verified reading ticket; other source formats
+remain discovery metadata and are counted as unresolved.
 """
 import argparse
 import gzip
+import hashlib
 import json
 from pathlib import Path
 import re
@@ -116,13 +118,92 @@ def compact_catalog(authors, works, variants, reader, revision, sources=()):
             "works": rows}
 
 
+# Only licenses supported for this generic distribution lane. Legacy
+# public_domain is the exact historical registry spelling, not a rights guess.
+FALLBACK_LICENCES = {
+    "public_domain": "LicenseRef-Public-Domain",
+    "LicenseRef-Public-Domain": "LicenseRef-Public-Domain",
+    "CC0-1.0": "CC0-1.0",
+    "CC-BY-3.0": "CC-BY-3.0",
+    "CC-BY-4.0": "CC-BY-4.0",
+    "CC-BY-SA-3.0": "CC-BY-SA-3.0",
+    "CC-BY-SA-4.0": "CC-BY-SA-4.0",
+}
+
+
+def additional_reader_rows(authors, works, sources, variants, reader, revision):
+    """Provide a conservative generic route for original, unmapped text bytes.
+
+    Metadata is the rights gate, never a guess from an ancient author's death.
+    The actual downloaded payload is SHA-256 verified before parsing in Dart.
+    Non-text formats and ambiguous XML/JSON must use a reviewed importer.
+    """
+    names = {a["id"]: a.get("name") for a in authors}
+    work_map = {w["id"]: w for w in works}
+    source_map = {s["id"]: s for s in sources}
+    mapped = set()
+    for _, row in reader:
+        cells = row.split("\t")
+        if len(cells) >= 7:
+            mapped.add(cells[6].split("|", 1)[0])
+    rows = []
+    seen = set(mapped)
+    for v in variants:
+        path = v.get("path") or ""
+        if path in seen:
+            continue
+        aid = v["author"]
+        wid = f'{aid}/{v["work"]}'
+        sid = f'{wid}/{v["source"]}'
+        w, source = work_map.get(wid), source_map.get(sid)
+        licence = FALLBACK_LICENCES.get(v.get("licence"))
+        if not (w and source and names.get(aid) and w.get("title") and licence
+                and FALLBACK_LICENCES.get(source.get("licence")) == licence
+                and v.get("credit") and (v.get("rights_basis") or source.get("rights"))
+                and v.get("quality") and not (isinstance(source.get("rights"), dict)
+                    and source["rights"].get("pass") is False)
+                and re.fullmatch(r"[a-f0-9]{64}", v.get("sha256") or "")
+                and isinstance(v.get("bytes"), int) and 0 < v["bytes"] <= 50_000_000
+                and re.fullmatch(r"[a-z]{2,3}(?:-[a-zA-Z0-9]+)*", v.get("language") or "")
+                and path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/") and not re.search(r"[|\x00-\x20]", path)
+                and ".." not in path.split("/")):
+            continue
+        form = (v.get("format") or "").lower()
+        if form == "txt" and path.endswith(".txt"):
+            pass
+        elif form in {"tei", "xml"} and path.endswith(".tei.xml"):
+            pass
+        else:
+            continue
+        # A newly derived OCR without a successful screen must not appear
+        # as a reading edition simply because its filename ends in .txt.
+        if v.get("derived_from") and not (v.get("page_coverage") or {}).get("pass_gate"):
+            continue
+        # Different editions are distinct even when their titles coincide.
+        # Full digest of the path keeps the local ID stable across revisions.
+        rid = "dataset-etext." + hashlib.sha256(path.encode()).hexdigest()
+        edition = " · ".join(str(x) for x in
+                             (source.get("edition") or source.get("title"),
+                              source.get("translator"), source.get("year")) if x)
+        description = " · ".join(str(x) for x in (v.get("quality"), v.get("notes")) if x)
+        cells = [rid, v["language"], max(1, round(v["bytes"] / 1000)), names[aid], w["title"],
+                 edition, f'{path}|{revision}|{v["sha256"]}', licence, v["credit"],
+                 "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or ""]
+        rows.append(("dataset-etext", "\t".join(re.sub(r"\s+", " ", str(c)).strip() for c in cells)))
+        seen.add(path)
+    return rows
+
+
 def build(site, commit, revision):
     if not REVISION.fullmatch(commit) or not REVISION.fullmatch(revision):
         raise ValueError("Build and dataset revisions must be full commit hashes")
     reader = reader_rows(ROOT / "packages/folio_import/lib/src/works")
-    catalog = compact_catalog(*(dataset_rows(revision, t) for t in
-                                ("authors", "works", "variants")), reader, revision,
-                              sources=dataset_rows(revision, "sources"))
+    authors, works, variants, sources = (dataset_rows(revision, t) for t in
+                                         ("authors", "works", "variants", "sources"))
+    extra = additional_reader_rows(authors, works, sources, variants, reader, revision)
+    reader.extend(extra)
+    catalog = compact_catalog(authors, works, variants, reader, revision, sources=sources)
+    catalog["counts"]["genericEtextReaders"] = len(extra)
     assets = site / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     reader_data = (f"crispfolio-reader-index-v1\t{commit}\n" +

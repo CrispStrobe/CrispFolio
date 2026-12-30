@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_dataset_index import compact_catalog, reader_rows
+from build_dataset_index import additional_reader_rows, compact_catalog, reader_rows
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -36,6 +36,32 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertEqual(data["works"][0][4][0][6], ["reader.ar"])
         self.assertEqual(data["works"][0][4][1][6], [])
         self.assertEqual(data["revision"], "a" * 40)
+
+    def test_generic_reader_only_for_cleared_text_and_verified_derivatives(self):
+        authors = [{"id": "a", "name": "al-Fārābī"}]
+        works = [{"id": "a/w", "author": "a", "title": "Book"}]
+        sources = [{"id": "a/w/s", "title": "Dieterici 1892", "licence": "public_domain",
+                    "rights": {"uri": "https://creativecommons.org/publicdomain/mark/1.0"}}]
+        plain = dict(id="a/w/s/de", author="a", work="w", source="s",
+                     path="authors/a/w/s/de.txt", language="de", format="txt",
+                     licence="LicenseRef-Public-Domain", bytes=1000, sha256="f"*64,
+                     quality="raw OCR", credit="Wellcome")
+        # Catalogue paths follow authors/<author>/works/<work>/<source>.
+        # Source ids omit the literal 'works' directory.
+        plain["path"] = "authors/a/works/w/s/de.txt"
+        pdf = dict(plain, id="pdf", path="authors/a/works/w/s/scan.pdf", format="pdf")
+        blocked = dict(plain, id="held", path="authors/a/works/w/s/held.txt", licence="unknown")
+        low = dict(plain, id="low", path="authors/a/works/w/s/low.txt",
+                   derived_from=pdf["path"], page_coverage={"pass_gate": False})
+        tei = dict(plain, id="tei", path="authors/a/works/w/s/ar.tei.xml", format="xml", language="ar")
+        unknown_xml = dict(plain, id="rawxml", path="authors/a/works/w/s/ar.xml", format="xml")
+        rows = additional_reader_rows(authors, works, sources,
+                                      [plain, pdf, blocked, low, tei, unknown_xml], [], "a"*40)
+        self.assertEqual(len(rows), 2)
+        self.assertTrue(all(c == "dataset-etext" for c, _ in rows))
+        self.assertTrue(all("|" + "a"*40 + "|" + "f"*64 in row for _, row in rows))
+        self.assertEqual(len(additional_reader_rows(authors, works, sources,
+                                                    [plain, tei], rows, "a"*40)), 0)
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

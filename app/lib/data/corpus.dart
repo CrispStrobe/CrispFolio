@@ -15,6 +15,7 @@ import 'shelf.dart';
 
 /// Collections whose files this platform can fetch.
 final List<Collection> collectionsHere = [
+  if (kIsWeb && _readerRevision.isNotEmpty) datasetEtextCollection,
   for (final c in collections)
     if (!kIsWeb || c.inBrowsers) c,
 ];

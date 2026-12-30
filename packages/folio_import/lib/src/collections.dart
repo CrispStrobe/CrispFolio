@@ -232,6 +232,7 @@ class Collection {
             'scta',
             'arabic-vocalized',
             'historical-arabic-judaica',
+            'dataset-etext',
             'tafsir',
             'quran-studies',
             'persian-translations',
@@ -347,6 +348,7 @@ final Map<String, CatalogueEntry> _catalogueById = () {
 
 final Map<String, Collection> _collectionsById = {
   for (final c in collections) c.id: c,
+  datasetEtextCollection.id: datasetEtextCollection,
 };
 
 final _worksByIdCache = <String, Future<Map<String, Work>>>{};
@@ -1660,7 +1662,34 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
 }
 
 /// The collections, whose terms have been reviewed for each of their texts.
-final List<Collection> collections = [
+final /// The current Pages build supplies these rows separately from the native index.
+final datasetEtextCollection = Collection(
+  id: 'dataset-etext',
+  title: 'Additional dataset e-texts',
+  about:
+      'Rights-cleared plain text and TEI editions from the current web build',
+  licence: 'LicenseRef-Public-Domain',
+  licenceSummary: 'See the licence and attribution of each edition',
+  credit: 'CrispFolio source dataset and contributing editions',
+  source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+  notes: const [
+    'Generic reader. Citation structure and OCR quality vary by edition.',
+  ],
+  build: (info, work, fetch) async {
+    final source = await _verifiedWitness(work, fetch);
+    final [path, revision, _] = work.place.split('|');
+    info.revision = revision;
+    if (path.endsWith('.tei.xml')) {
+      return importTei(source, info, paragraphs: true);
+    }
+    if (!path.endsWith('.txt')) {
+      throw const FormatException('Unsupported dataset e-text');
+    }
+    return importOcr(source, info);
+  },
+);
+
+List<Collection> collections = [
   Collection(
     id: 'plato',
     title: 'Plato: complete works',
