@@ -2002,3 +2002,92 @@ panel's three files, and `--original-receipt` pointing to the first
 development receipt. Finally use each confirmation mode with its three
 files, the original receipt and `--gate-receipt` pointing to the frozen
 overlap development receipt.
+
+### Length-aware window evidence for complete historical chapters
+
+The previous fractional-coverage guard was too conservative on longer
+chapters. The new offline experimental path in
+`tool/semantic_length_support.py` preserves reciprocal unit-CSLS edges
+and requires a sublinear number of distinctive window votes for every
+member of a proposed 1:1, 1:2 or 2:1 block (ceil(scale × sqrt(window count)),
+capped by the member's size). It can additionally correct for the other
+group's share of the window pool, requiring more support than that
+footprint alone would suggest. This is a deterministic heuristic, **not**
+a statistical significance test; adjacent windows are correlated.
+
+Each constituent edge must be supported independently in both directions;
+conflicting maximal blocks abstain. A separate unit-level CSLS margin on
+supported baseline anchors gates additional links, rather than treating
+a single locally attractive match as proof of document overlap. Both
+scales use the same embedding model, not independent neural models.
+
+Development is explicitly on three already examined chapter works:
+Abū Maʿšar, *Meteorology*, and *Liber de causis* (the latter's real
+chapter-IV split therefore cannot independently qualify the policy).
+The 3,888 policy/grid combinations are evaluated against the same
+case-by-case relative false/absent-edge gate, including both disjoint directions and two cross-work negatives (Abū Maʿšar versus Meteorology). The fresh target work is
+Avicenna's *On Generation and Corruption*, chapters 10–15, selected
+before embedding evaluation to cap the CPU budget. The Arabic printed
+ordinals and Latin numbered, topically corresponding chapter headings
+were verified independently of model scores; all 15 chapter IDs were
+checked before taking the last six. See the [source
+audit](benchmarks/avic-generation-source-audit.json) for exact edition
+credits, witness hashes and the input census. This is CC BY-SA Tier B
+local benchmark material, not human word/span annotation or evidence
+of natural omissions; no source text or vectors are added to Git.
+
+The [additional source audit](benchmarks/alcorpus-heading-candidates.json)
+identifies six other verified Arabic–Latin works which should **not**
+yet be treated as gold. In particular *On Actions and Passions* has
+matching Arabic section/Latin chapter topics, but Latin part 1 contains
+a duplicate chapter number 4, requiring explicit heading mapping.
+Equal division counts alone do not prove correspondence.
+
+| Frozen policy comparison | Reference edges | Correct baseline → selected | Wrong baseline → selected | Split correct baseline → selected |
+|---|---:|---:|---:|---:|
+| Three examined works + cross-work negatives (development) | 233 | 179 → 196 | 24 → 24 | 30 → 47 |
+| Untouched Avicenna qualification (11 scenarios) | 46 | 36 → 44 | 2 → 2 | 10 → 18 |
+
+Selected from 3,888 combinations: raw floor .70, strict outside margin
+.01, vote scale 1, distinct support at least one per direction, footprint
+correction off; at least two supported baseline anchors with positive
+unit-level directional margins. The optional footprint guard did not win
+development selection. 2,876 combinations met the relative development
+safety criterion. The selection yields +17 correct split edges without
+additional wrong/absent-direction edges on development, and **+8 correct
+split edges and zero additional wrong/absent-direction edges on the
+fresh qualification panel**. Recall changes from 78.26% to 95.65% across
+the 46 repeated reference edges; split-edge recall from 50% to 90%.
+Every case individually passes the relative safety gate, including both
+disjoint directions: the guard blocks the proposed extra wrong link in
+each disjoint case. Existing baseline disjoint errors remain, so the
+result is not a claim of absolute zero false positives.
+
+For the untouched intact Avicenna chapters both methods obtain 6/6;
+all improvement is on simulated merges/omissions/reversal scenarios.
+The arbitrary permutation case gains no split links. The real *Liber de
+causis* IV split still yields zero of two correct edges even on development.
+Thus the **relative synthetic chapter split/merge transfer is qualified**,
+but natural-split and independently annotated word/span qualification
+remain open. No production default change or on-device claim.
+
+The three development caches were re-encoded in a new workspace and
+all matched their previously published vector hashes exactly. The new
+546-window Avicenna cache also completed without truncation (1,850
+total encodes this run). No text or embedding vectors are committed.
+See [development receipt](benchmarks/alcorpus-length-development.json)
+and [qualification receipt](benchmarks/alcorpus-length-qualification.json).
+
+Reproduce locally from the pinned TEI witnesses and existing verified
+E5-small encoder. Recreate the three previously examined chapter panels
+using `prepare_alcorpus_paragraph_splits.py` and
+`prepare_causis_benchmark.py` as documented above, including the
+`/tmp/ari06/causis` directory and cache named `causis-vectors.jsonl`.
+Prepare the fourth panel and encode it:
+
+```sh
+python tool/prepare_avicenna_generation.py /tmp/local-tei /tmp/ari06/avic-generation
+/tmp/tatoeba-encode /tmp/ari06/avic-generation/encoding.json /path/to/e5-small.gguf /tmp/ari06/avic-generation-vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py development /tmp/ari06 > /tmp/length-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py qualification /tmp/ari06 --development-receipt /tmp/length-dev.json
+```
