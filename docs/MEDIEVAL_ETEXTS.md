@@ -916,3 +916,30 @@ requesting a failing endpoint. These are not cleared reader offers.
 The official openMGH downloadable-volume list matches the 153 registered
 openMGH volume IDs exactly, checked 2026-12-29. Existing work-within-volume
 entries already expose separately named works in collected volumes.
+
+### Textor 81-candidate acquisition (2026-12-30)
+
+All 81 exact XML exports were obtained. The [edition-level audit](../tool/medieval_textor_queue81_audit.json)
+records 49 cleared research-only candidates and 32 holds. Seventeen are exact-scoped
+openMGH derivatives (at least 99.7% normalized-token coverage in both directions,
+including character-equivalent splits/joins); additional markup is useful, but
+there is no finding of improved textual accuracy. Existing CC BY openMGH
+witnesses remain available.
+
+Four historical-print readings are provider-reported fully reread; thirteen
+are reviewed OCR; three are systematically corrected but provisional OCR; one is
+a historical-print transcription; eleven Huillard-Bréholles parts from
+[Mezzogiorno medievale](https://mezzogiornomedievale.unina.it/) are explicitly
+uncollated OCR. These lower-quality witnesses are labelled visibly and must not
+be used as gold training/evaluation texts. Mixed-language diplomatic documents
+retain their original provider-labelled Latin tracks including vernacular
+passages. The new grants are CC BY-SA or CC BY-NC-SA 4.0, always research-only.
+The exact online project grant and Textor attribution for Huillard-Bréholles
+are NC-SA; a separate publication catalogue lists SA, which is not used to
+relax the online source restriction.
+
+Modern publisher editions, uncertain Latin Library/Wikisource bases, direct
+dMGH OCR with insufficient upstream clearance, and the unnecessary Valla
+duplicate remain held. The [acquisition script](../tool/acquire_textor_queue81.py)
+reacquires only reviewed exact hashes with two workers and stops on a failure.
+No reader activation until immutable HF publication and independent read-back.
