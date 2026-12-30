@@ -30,6 +30,7 @@ Future<void> main(List<String> args) async {
   final words = book.layer('text')!;
   final setim = <String, int>{};
   final seas = <String>[];
+  final incense = <String>[];
   var maria = 0;
   for (var t = 0; t < book.tokenCount; t++) {
     final word = words.value(t).toLowerCase();
@@ -38,6 +39,9 @@ Future<void> main(List<String> args) async {
       if (latinReadingsAt(book, t).firstOrNull?.lemma == 'mare') {
         seas.add(book.refs[book.passageOf(t)]);
       }
+    }
+    if (word == 'libanus' && latinReadingsAt(book, t).firstOrNull?.pos == 'noun') {
+      incense.add(book.refs[book.passageOf(t)]);
     }
     if (word == 'setim') {
       final readings = latinReadingsAt(book, t);
@@ -50,6 +54,7 @@ Future<void> main(List<String> args) async {
   }
   stdout.writeln('Setim by occurrence: $setim');
   stdout.writeln('Maria with mare first: ${seas.length}/$maria at ${seas.join(", ")}');
+  stdout.writeln('Libanus with frankincense first: ${incense.join(", ")}');
   var hit = 0, multiple = 0, hints = 0, links = 0;
   final forms = <String>{};
   final misses = <String, int>{};

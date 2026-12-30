@@ -6,6 +6,19 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Sirach ranks incense first while keeping the geographical article', (tester) async {
+    const source = 'Quasi Libanus odorem suavitatis habete.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'SIR 39:18', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/SIR.39.18');
+    await tapWord(tester, 'Libanus');
+    final incense = find.text('libanus · frankincense');
+    final place = find.text('Libanus · Lebanon, the mountain range');
+    expect(tester.getTopLeft(incense).dy, lessThan(tester.getTopLeft(place).dy));
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Exodus ranks the agreeing adjective before the Egyptian noun', (tester) async {
     const source = 'virum ægyptium percutientem quemdam';
     final shelf = await shelfWith([

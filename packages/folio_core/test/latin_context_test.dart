@@ -2,6 +2,57 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Sirach distinguishes incense from Lebanon within the same passage', () {
+    List<LatinReading> lookup(String phrase, {int? split, String gap = ' '}) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'none',
+          source: 'none',
+          references: 'bible',
+        ),
+      )..passage('SIR.24.21');
+      for (final (i, word) in phrase.split(' ').indexed) {
+        if (i == split) builder.passage('SIR.24.22');
+        builder.token(word, after: i == 1 ? gap : ' ');
+      }
+      return latinReadingsAt(Pack.open(builder.build()), 1);
+    }
+
+    const example = 'quasi Libanus non incisus';
+    final original = latinReadings('Libanus');
+    expect(original.first.pos, 'name');
+    for (final phrase in [example, 'Quasi Libanus odorem suavitatis']) {
+      final readings = lookup(phrase);
+      expect(readings, unorderedEquals(original));
+      expect(readings.first.pos, 'noun');
+      expect(latinWordHints('Libanus', 'de', readings).map((h) => h.article), ['029085', '029084']);
+      expect(
+        rankLatinReadings(readings, [
+          {'text': 'Libanus', 'pos': 'ADJ', 'dep': 'amod'},
+        ], 0),
+        same(readings),
+      );
+    }
+    for (final split in [1, 2, 3]) {
+      expect(lookup(example, split: split), original);
+    }
+    expect(lookup(example, gap: ', '), original);
+    expect(lookup('quasi Libanus non'), original);
+    expect(lookup('et Libanus odorem suavitatis'), original);
+    final afterDe = rankLatinReadings(latinReadings('Libano'), [
+      {'text': 'de', 'pos': 'ADP', 'dep': 'case', 'head': 1},
+      {'text': 'Libano', 'pos': 'NOUN', 'dep': 'obl', 'head': 1},
+    ], 1);
+    expect(afterDe.first.lemma, 'Libanus');
+    expect(afterDe.first.features, contains('Case=Abl'));
+    expect(latinWordHints('Libano', 'fr', afterDe, pos: 'noun').single.gloss, 'encens');
+    expect(latinWordHints('Libano', 'en', afterDe, pos: 'name').single.article, '029084');
+  });
+
   test('agreement and family cues rank the phrase without removing candidates', () {
     List<LatinReading> pair(String a, String b, int token, {String gap = ' '}) {
       final builder =
