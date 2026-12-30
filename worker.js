@@ -148,7 +148,7 @@ if(typeof a!="object")return b!=null&&a===b
 return J.ho(a).a0(a,b)},
 ag(a,b){if(typeof b==="number")if(Array.isArray(a)||typeof a=="string"||A.aiN(a,a[v.dispatchPropertyName]))if(b>>>0===b&&b<a.length)return a[b]
 return J.a1(a).i(a,b)},
-dw(a,b,c){return J.au(a).l(a,b,c)},
+dx(a,b,c){return J.au(a).l(a,b,c)},
 aQ(a,b){return J.au(a).k(a,b)},
 a8b(a,b,c,d){return J.au(a).eQ(a,b,c,d)},
 V0(a,b){return J.au(a).v(a,b)},
@@ -178,7 +178,7 @@ a8k(a,b){return J.au(a).R(a,b)},
 a8l(a){return J.au(a).ge5(a)},
 Y4(a){return J.eG(a).gJ(a)},
 a8m(a){return J.au(a).gyP(a)},
-dx(a){return J.au(a).gB(a)},
+dy(a){return J.au(a).gB(a)},
 cX(a){return J.ho(a).gai(a)},
 cc(a){return J.a1(a).gY(a)},
 fb(a){return J.a1(a).gaz(a)},
@@ -899,7 +899,7 @@ return o.i}else return A.a1S(a,s)},
 a1S(a,b){var s=Object.getPrototypeOf(a)
 Object.defineProperty(s,v.dispatchPropertyName,{value:J.X9(b,s,null,null),enumerable:false,writable:true,configurable:true})
 return b},
-To(a){return J.X9(a,!1,null,!!a.$idB)},
+To(a){return J.X9(a,!1,null,!!a.$idC)},
 aj_(a,b,c){var s=b.prototype
 if(v.leafTags[a]===true)return A.To(s)
 else return J.X9(s,c,null,null)},
@@ -1245,7 +1245,7 @@ this.c=c},
 n9:function n9(a,b,c){this.a=a
 this.b=b
 this.c=c},
-dt:function dt(a){this.a=a},
+du:function du(a){this.a=a},
 iA:function iA(a){this.a=a},
 na:function na(a){this.a=a},
 nb:function nb(a){this.a=a},
@@ -2273,7 +2273,7 @@ return}else if(s===1){s=c.$ti.h("b5<1>").a(t.Em.a(a.a))
 c.a.vx(s,!1).jy(new A.HK(c,b),t.zU)
 return}}A.a_w(a,b)},
 N7(a){var s=a.a
-return new A.dn(s,A.l(s).h("dn<1>"))},
+return new A.dp(s,A.l(s).h("dp<1>"))},
 aaR(a,b){var s=null,r=new A.qn(A.Zg(s,s,s,s,b),b.h("qn<0>"))
 r.q2(a,b)
 return r},
@@ -2431,7 +2431,7 @@ return},
 Zh(a,b){var s=null,r=b.h("e6<0>"),q=new A.e6(s,s,s,s,r)
 q.cc(a)
 q.hU()
-return new A.dn(q,r.h("dn<1>"))},
+return new A.dp(q,r.h("dp<1>"))},
 akM(a,b){return new A.cl(A.bd(a,"stream",t.C),b.h("cl<0>"))},
 Zg(a,b,c,d,e){return new A.e6(b,c,d,a,e.h("e6<0>"))},
 t5(a){var s,r,q,p
@@ -2660,7 +2660,7 @@ _.e=b
 _.f=c
 _.r=d
 _.$ti=e},
-dn:function dn(a,b){this.a=a
+dp:function dp(a,b){this.a=a
 this.$ti=b},
 fC:function fC(a,b,c,d,e,f,g){var _=this
 _.w=a
@@ -2763,15 +2763,15 @@ VV(){var s=Object.create(null)
 A.VW(s,"<non-identifier-key>",s)
 delete s["<non-identifier-key>"]
 return s},
-dC(a,b,c,d){if(b==null){if(a==null)return new A.d_(c.h("@<0>").G(d).h("d_<1,2>"))
+dD(a,b,c,d){if(b==null){if(a==null)return new A.d_(c.h("@<0>").G(d).h("d_<1,2>"))
 b=A.agP()}else{if(A.ahh()===b&&A.ahg()===a)return new A.kV(c.h("@<0>").G(d).h("kV<1,2>"))
 if(a==null)a=A.agO()}return A.aba(a,b,null,c,d)},
 a0(a,b,c){return b.h("@<0>").G(c).h("oY<1,2>").a(A.a1m(a,new A.d_(b.h("@<0>").G(c).h("d_<1,2>"))))},
 o(a,b){return new A.d_(a.h("@<0>").G(b).h("d_<1,2>"))},
 aba(a,b,c,d,e){return new A.jG(a,b,new A.Fd(d),d.h("@<0>").G(e).h("jG<1,2>"))},
-l0(a){return new A.dr(a.h("dr<0>"))},
-a4(a){return new A.dr(a.h("dr<0>"))},
-dD(a,b){return b.h("Vt<0>").a(A.ahF(a,new A.dr(b.h("dr<0>"))))},
+l0(a){return new A.ds(a.h("ds<0>"))},
+a4(a){return new A.ds(a.h("ds<0>"))},
+dg(a,b){return b.h("Vt<0>").a(A.ahF(a,new A.ds(b.h("ds<0>"))))},
 VX(){var s=Object.create(null)
 s["<non-identifier-key>"]=s
 delete s["<non-identifier-key>"]
@@ -2800,10 +2800,10 @@ A.bX(b,"index")
 s=J.a1(a)
 if(b>=s.gn(a))return null
 return s.aG(a,b)},
-c5(a,b,c){var s=A.dC(null,null,b,c)
+c5(a,b,c){var s=A.dD(null,null,b,c)
 s.v(0,a)
 return s},
-YI(a,b,c,d){var s=A.dC(null,null,c,d)
+YI(a,b,c,d){var s=A.dD(null,null,c,d)
 A.YP(s,a,b)
 return s},
 jb(a,b){var s,r,q=A.l0(b)
@@ -2853,7 +2853,7 @@ _.f=_.e=_.d=_.c=_.b=null
 _.r=0
 _.$ti=d},
 Fd:function Fd(a){this.a=a},
-dr:function dr(a){var _=this
+ds:function ds(a){var _=this
 _.a=0
 _.f=_.e=_.d=_.c=_.b=null
 _.r=0
@@ -3045,7 +3045,7 @@ pO:function pO(){},
 H8:function H8(a){this.b=0
 this.c=a},
 lE:function lE(a){this.a=a},
-du:function du(a){this.a=a
+dv:function dv(a){this.a=a
 this.b=16
 this.c=0},
 ahQ(a){return A.ht(a)},
@@ -3086,7 +3086,7 @@ return s},
 YK(a,b,c){var s,r=J.oI(a,c)
 for(s=0;s<a;++s)B.a.l(r,s,b.$1(s))
 return r},
-dg(a,b){var s=A.YJ(a,!1,b)
+dh(a,b){var s=A.YJ(a,!1,b)
 s.$flags=3
 return s},
 aY(a,b,c){var s,r,q,p,o
@@ -3871,7 +3871,7 @@ N:function N(){},
 qZ:function qZ(){},
 lw:function lw(){this.b=this.a=0},
 bc:function bc(a){this.a=a},
-di:function di(a){var _=this
+dj:function dj(a){var _=this
 _.a=a
 _.c=_.b=0
 _.d=-1},
@@ -4270,7 +4270,7 @@ b7=a6
 b9=a5
 c0=a7.a
 if(typeof b9!=="number")return b9.a6()
-J.dw(d,b7,new A.id(b9+c0,a7.b,a7.c,a7.d,a7.e,a7.f))
+J.dx(d,b7,new A.id(b9+c0,a7.b,a7.c,a7.d,a7.e,a7.f))
 b7=a6
 if(typeof b7!=="number")return b7.a6()
 a6=b7+1}J.aQ(q,d)
@@ -4290,7 +4290,7 @@ b4=J.Q(a8)
 if(typeof b3!=="number")return b3.aI()
 if(!(b3<b4))break
 b2=J.ag(a8,b1)
-J.dw(a8,b1,new A.id(b2.a,b2.b,b0,b2.d,b2.e,b2.f))
+J.dx(a8,b1,new A.id(b2.a,b2.b,b0,b2.d,b2.e,b2.f))
 b3=b0
 b4=b2.d
 if(typeof b3!=="number")return b3.a6()
@@ -4355,7 +4355,7 @@ VK(){return new A.C8(268435456,268435456)},
 Zz(a){},
 aaC(a,b){var s=null,r=a==null,q=r?"Invalid XZ archive":"Invalid XZ archive: "+a
 if(!r&&B.b.u(a,"LZMA dictionary size "))return new A.iP(q,s,s)
-if(!B.FO.p(0,a))r=b&&B.F9.p(0,a)
+if(!B.FN.p(0,a))r=b&&B.F9.p(0,a)
 else r=!0
 return r?new A.fS(q,s,s):new A.fc(q,s,s)},
 C8:function C8(a,b){this.a=a
@@ -5511,7 +5511,7 @@ m=A.o(n,t.qh)
 l=A.a4(n)
 q.a=A.Vk(null,t.H)
 p.onmessage=A.kj(new A.Tk(q,m,l,new A.Tl(p,l,m,o)))
-p.postMessage(A.d(["ready:1f317a128d3d505048ff4961f8e71aa195b5b4c6"],t.s))
+p.postMessage(A.d(["ready:f7fc18c15ddea4f45a62ebe511d08c4e5448e473"],t.s))
 return A.K(null,r)}})
 return A.L($async$X8,r)},
 Tl:function Tl(a,b,c,d){var _=this
@@ -5799,7 +5799,7 @@ break}if(!(s[k]!==93)){q=4
 break}k=A.fL(s,l.bf(k))
 n=A.Tv(l.b,0,l.c)
 if(r.I(n)){m=i.a(A.az(l.b,0,l.c))
-r.l(0,n,new A.du(!1).c3(m,0,null,!0))}if(!(k<j)){A.a(s,k)
+r.l(0,n,new A.dv(!1).c3(m,0,null,!0))}if(!(k<j)){A.a(s,k)
 q=1
 break}if(s[k]===44)k=A.fL(s,k+1)
 q=B.c.T(h,5000)===4999?5:6
@@ -6111,7 +6111,7 @@ r=new A.oa(A.d([],t.Um),A.o(s,r),A.o(s,r),A.o(s,r),A.o(s,r),A.d([],t.KA))
 r.pu(a)
 return r},
 a8E(a){var s,r,q
-if(typeof a=="string")return A.dD([a],t.N)
+if(typeof a=="string")return A.dg([a],t.N)
 if(t.G.b(a)&&a.I("IN")){s=a.i(0,"IN")
 s.toString
 r=A.a4(t.N)
@@ -6331,7 +6331,7 @@ else s=!0
 if(s)return null
 return B.b.M(c,"i")?"ps":"prae"},
 Wr(a){var s,r,q,p,o,n,m=t.s,l=A.d([],m),k=A.d([],m)
-for(s=new A.di(A.c6(a).toLowerCase());s.j();){r=s.d
+for(s=new A.dj(A.c6(a).toLowerCase());s.j();){r=s.d
 q=A.aC(r)
 if("\xe6"===q||"\u0153"===q){B.a.v(l,A.d([q==="\xe6"?"a":"o","e"],m))
 B.a.v(k,A.d(["",""],m))
@@ -6370,7 +6370,7 @@ for(s=a.length,r=0,q=0,p=0;p<a.length;a.length===s||(0,A.k)(a),++p){o=a[p];++r
 n=$.a38()
 if(n.b.test(o))++q}return q*200<r},
 afF(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e=A.d([],t.s)
-for(s=new A.di(A.c6(b));s.j();)e.push(A.aC(s.d))
+for(s=new A.dj(A.c6(b));s.j();)e.push(A.aC(s.d))
 r=new A.ab("")
 q=new A.N1(e)
 for(s=a.length,p=0,o=0;o<s;){if(o>0&&p<e.length&&q.$1(p)==null){n=p+1
@@ -6684,7 +6684,7 @@ l="VERB"}else l=null}if(B.bn.i(0,q)!=null)return new A.hA(q)
 j=B.cV.i(0,q)
 if(j!=null){a0=A.E(o,t.N)
 a0.push(B.b.M(j.a[1],"\u0629")?b:"Gender=Masc")
-a0.push(B.GE.p(0,q)?"Number=Plur":"Number=Sing")
+a0.push(B.GD.p(0,q)?"Number=Plur":"Number=Sing")
 return new A.hA(q)}for(a0=q.length,i=0;i<7;++i){h=B.p0[i]
 if(B.b.M(q,h)&&a0-h.length>=3){B.a.k(p,h)
 B.a.k(o,"Pron="+h)
@@ -6696,19 +6696,19 @@ f="VERB"
 if(a0){a0=q.length-2
 h=B.b.F(q,a0)
 if(B.a.p(r,e)||!A.a_R(q)){B.a.bT(p,0,h)
-B.a.v(o,B.n2)
+B.a.v(o,B.n1)
 if(l==null)l=c
 q=B.b.A(q,0,a0)}else{B.a.bT(p,0,h)
 B.a.v(o,B.pj)
 q=B.b.A(q,0,a0)
 l=f}}else if(B.b.M(q,d)&&q.length>=5){B.a.bT(p,0,d)
-B.a.v(o,B.ol)
+B.a.v(o,B.ok)
 if(l==null)l=c
 q=B.b.A(q,0,q.length-2)}else if(B.b.M(q,"\u0627\u0646")&&q.length>=5&&!B.b.M(q,"\u0645\u0627\u0646")){B.a.bT(p,0,"\u0627\u0646")
 B.a.k(o,"Number=Dual")
 if(l==null)l=c
 q=B.b.A(q,0,q.length-2)}else if(B.b.M(q,"\u0648\u0627")&&q.length>=5){B.a.bT(p,0,"\u0648\u0627")
-B.a.v(o,B.oh)
+B.a.v(o,B.og)
 q=B.b.A(q,0,q.length-2)
 l=f}else if(B.b.M(q,"\u0629")&&q.length>=4){B.a.bT(p,0,"\u0629")
 B.a.k(o,b)
@@ -6724,7 +6724,7 @@ if(k<=3)return a
 if((B.b.u(a,"\u0627\u0633\u062a")||B.b.u(a,"\u0645\u0633\u062a"))&&k>=6)s=B.b.F(a,3)
 else if((B.b.u(a,"\u064a\u0633\u062a")||B.b.u(a,"\u062a\u0633\u062a")||B.b.u(a,"\u0646\u0633\u062a"))&&k>=6)s=B.b.F(a,3)
 else if((B.b.u(a,"\u0627\u0646")||B.b.u(a,"\u0645\u0646")||B.b.u(a,"\u0645\u062a"))&&k>=5)s=B.b.F(a,2)
-else if(k===5&&B.Gj.p(0,a[0])&&a[2]==="\u062a"){r=a[1]
+else if(k===5&&B.Gi.p(0,a[0])&&a[2]==="\u062a"){r=a[1]
 q=a[3]
 if(4>=k)return A.a(a,4)
 return r+q+a[4]}else{k=B.F7.p(0,a[0])
@@ -6767,13 +6767,13 @@ q=s[1]
 if(2>=r)return A.a(s,2)
 s=s[2]
 s=s==null?"":"."+A.C(s)
-return A.dD(["migne-graeca."+A.C(q)+s+".la"],t.N)}s=$.a7F().H(a)
+return A.dg(["migne-graeca."+A.C(q)+s+".la"],t.N)}s=$.a7F().H(a)
 if(s==null)p=null
 else{s=s.b
 if(1>=s.length)return A.a(s,1)
 p=s[1]}if(p==null)s=B.i
 else{s=A.a4(t.N)
-for(o=0;o<2;++o)s.k(0,B.mG[o]+p)
+for(o=0;o<2;++o)s.k(0,B.mF[o]+p)
 for(r="migne-graeca."+p+".",o=0;o<2;++o)s.k(0,r+B.qs[o])
 s.au(0,a)}return s},
 a8X(a,b,c,d){A.af(a.length,null,!1,t.Uw)
@@ -7309,7 +7309,7 @@ for(p=n.length,r=0;r<n.length;n.length===p||(0,A.k)(n),++r){o=n[r].a
 l=o[3]
 o=o[2]
 s.k(0,l+"."+o)}for(p=a.gci(),o=p.length,l=a.b,r=0;r<p.length;p.length===o||(0,A.k)(p),++r){e=p[r]
-if(e.a!=="milestone"||!B.Ft.p(0,e.d.i(0,"unit")))continue
+if(e.a!=="milestone"||!B.Fs.p(0,e.d.i(0,"unit")))continue
 k=e.d.i(0,"n")
 h=A.aH(k==null?"":k,null)
 if(h==null||e.b>=l)continue
@@ -7525,7 +7525,7 @@ if(r==null){r=A.o(t.S,t.hc)
 s.l(0,c,r)}q=r.i(0,b)
 if(q!=null)return q
 p=A.acM(a,b,c)
-o=p.length===0?B.aE:A.dg(p,t.wE)
+o=p.length===0?B.aE:A.dh(p,t.wE)
 if(r.gn(r)>=256){n=r.gak()
 r.au(0,n.gB(n))}r.l(0,b,o)
 return o},
@@ -7979,7 +7979,7 @@ nJ(a){var s,r=A.d([],t.s)
 for(s=J.q(a);s.j();)r.push(s.gm().b)
 return B.a.aE(r)},
 nO(a,b){var s,r,q,p,o,n=A.d([],t.Zb)
-for(s=new A.di(a),r=t.t;s.j();){q=s.d
+for(s=new A.dj(a),r=t.t;s.j();){q=s.d
 if(A.cv(q)!==0&&n.length!==0)B.a.k(B.a.gC(n),q)
 else B.a.k(n,A.d([q],r))}s=B.aK.i(0,b)
 s.toString
@@ -7991,7 +7991,7 @@ return a},
 a2h(a,b){var s,r,q,p,o,n=B.aK.i(0,A.f6(b))
 if(n==null)return a
 s=A.d([],t.t)
-for(r=new A.di(a);r.j();){q=r.d
+for(r=new A.dj(a);r.j();){q=r.d
 if(n.p(0,q))continue
 p=A.cF(A.aC(q))
 if(B.a.N(p,n.gbn(n))){o=A.G(p)
@@ -8037,7 +8037,7 @@ for(j=l.c,i=j.length,h=0;h<j.length;j.length===i||(0,A.k)(j),++h){g=j[h]
 k.push(g===768?769:g)}j=A.d([],p)
 i=l.b.length!==0
 if(i){if(!(n<b.length))return A.a(b,n)
-f=new A.di(b[n])
+f=new A.dj(b[n])
 m=m.a===d
 while(f.j()){g=f.d
 if(!B.a.p(k,g))j.push(g===769&&m?768:g)}}if(i&&o&&l.d.length===0){if(!(n<a0.length))return A.a(a0,n)
@@ -8076,7 +8076,7 @@ s=A.aY(A.Lp(s),0,null)}return s},
 ZW(a,b,a0){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d="\u05b0",c="\u05bc"
 if(0>=b.length)return A.a(b,0)
 s=b[0]
-r=B.Fp.p(0,s)
+r=B.Fo.p(0,s)
 q=A.ae(B.vz.gaf().c_(0,new A.Gg(a0)),t.mT)
 p=q==null?null:q.b
 o=B.b.p(a0,d)
@@ -8087,9 +8087,9 @@ l=r?a0:A.W9(a0)
 q=new A.Gf(s,a0,n,l)
 if("\u05d5"===a){q=A.d([],t.wY)
 if(n){k=A.r(a0,c,"")
-q.push(new A.V("and","\u05b4",A.r(k,d,"")))}else if(o||B.G4.p(0,s))q.push(new A.V("and",c,m))
+q.push(new A.V("and","\u05b4",A.r(k,d,"")))}else if(o||B.G3.p(0,s))q.push(new A.V("and",c,m))
 else q.push(new A.V("and",p==null?d:p,m))
-if(B.Fz.p(0,s)){k=s==="\u05d0"?"\u05b8":"\u05b7"
+if(B.Fy.p(0,s)){k=s==="\u05d0"?"\u05b8":"\u05b7"
 q.push(new A.V("then",k,n?a0:l))}return q}if("\u05d1"===a||"\u05db"===a||"\u05dc"===a){k=new A.Gh(a==="\u05dc"?"":c)
 j=q.$2("the","")
 i=j.a
@@ -8216,7 +8216,7 @@ _.e=e
 _.f=f},
 h_:function h_(a,b){this.a=a
 this.b=b},
-dh:function dh(a,b,c,d,e){var _=this
+di:function di(a,b,c,d,e){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -8364,7 +8364,7 @@ if(r===0)k=B.aD
 else{j=[]
 for(i=0;i<m.length;m.length===r||(0,A.k)(m),++i){h=m[i]
 g=B.b.bF(h,":")
-j.push(new A.h(B.b.A(h,0,g),A.al(B.b.F(h,g+1),f,f)/100))}k=A.dg(j,t.WB)}return new A.hz(p?f:l,f,k,q,p)},
+j.push(new A.h(B.b.A(h,0,g),A.al(B.b.F(h,g+1),f,f)/100))}k=A.dh(j,t.WB)}return new A.hz(p?f:l,f,k,q,p)},
 Vb(a,b){var s,r,q,p,o,n=a.K("marks")
 if(n==null)return null
 s=n.c
@@ -8411,7 +8411,7 @@ return A.b_(a,$.a3s(),t.A.a(t.I.a(new A.UE())),null)},
 afP(a){var s,r,q,p,o,n,m,l,k=$.a4S()
 if(k.b.test(a))return a
 s=A.d([],t.IH)
-for(k=new A.di(a),r=t.t;k.j();){q=k.d
+for(k=new A.dj(a),r=t.t;k.j();){q=k.d
 if(A.cv(q)!==0&&s.length!==0)B.a.k(B.a.gC(s).b,q)
 else B.a.k(s,new A.h(q,A.d([],r)))}k=A.d([],r)
 for(p=0;p<s.length;++p){r=s[p].a
@@ -8726,7 +8726,7 @@ b0.aM("marked",p)
 b0.aM("marks",n)
 return b0.bD()},
 nN(a){var s,r,q,p=A.d([],t.s)
-for(s=new A.di(a);s.j();){r=s.d
+for(s=new A.dj(a);s.j();){r=s.d
 q=A.aC(r)
 if(A.cv(r)!==0&&p.length!==0)B.a.sC(p,B.a.gC(p)+q)
 else B.a.k(p,q)}return p},
@@ -9121,7 +9121,7 @@ c6=A.E(s.as,c6)
 c6.push("A program corrected words that had been misread; what was read is kept beside them.")
 i.l(0,"notes",c6)
 e=A.an(A.h3(i))
-d=B.FU.p(0,B.a.gB(r.split("-")))
+d=B.FT.p(0,B.a.gB(r.split("-")))
 c=A.d([],h)
 c6=c9.b
 s=c6+1
@@ -9162,7 +9162,7 @@ if(a6*200>=b1){a6=b2||b1<3
 b3=a6}}else if(b2){if(!o.$1(a7))if(B.b.u(a5,A.e("[-=]",!0,!1,!1,!1))){a6=$.XJ()
 a6=a6.b.test(a8)}else a6=b3
 else a6=b3
-b3=a6}if(b3&&a7===a7.toLowerCase()&&!B.G7.p(0,a7)){f=c.length
+b3=a6}if(b3&&a7===a7.toLowerCase()&&!B.G6.p(0,a7)){f=c.length
 if(!(a2<s))return A.a(b,a2)
 b[a2]=f+1
 if(!(a2<g))return A.a(k,a2)
@@ -9325,7 +9325,7 @@ if(r==null){r=A.o(t.S,t.L)
 s.l(0,c,r)}q=r.i(0,b)
 if(q!=null)return q
 p=A.acL(a,b,c)
-o=J.cc(p)?B.k:A.dg(p,t.S)
+o=J.cc(p)?B.k:A.dh(p,t.S)
 r.l(0,b,o)
 return o},
 acL(a,b,c){var s,r,q,p,o,n,m,l,k,j,i=A.ja(a,c)
@@ -9470,7 +9470,7 @@ A.N8(a,b+".fragments",m)
 a.l(0,b+".o",J.f8(B.A.gJ(new Uint32Array(A.aR(k)))))
 m=n.a<=65536?J.f8(B.D.gJ(new Uint16Array(A.aR(l)))):J.f8(B.A.gJ(new Uint32Array(A.aR(l))))
 a.l(0,b+".s",m)},
-eD(a){return a!=="after"&&a!=="camelCandidates"&&!B.bx.p(0,a)&&!B.FX.p(0,a)&&a!=="mark-score"&&a!=="mt-score"&&a!=="mt-alternative"&&!B.b.u(a,"alignment-score:")&&!B.b.u(a,"link:")},
+eD(a){return a!=="after"&&a!=="camelCandidates"&&!B.bx.p(0,a)&&!B.FW.p(0,a)&&a!=="mark-score"&&a!=="mt-score"&&a!=="mt-alternative"&&!B.b.u(a,"alignment-score:")&&!B.b.u(a,"link:")},
 N8(a,b,c){var s,r,q=new A.ex(A.d([],t.XE)),p=c.length+1,o=new Uint32Array(p)
 for(s=0;s<c.length;){q.k(0,B.t.P(c[s]));++s
 r=q.gn(0)
@@ -9994,7 +9994,7 @@ a1=c0.i(0,a0)
 if(a1==null){a1=A.d([],p)
 c0.l(0,a0,a1)
 a0=a1}else a0=a1
-B.a.k(a0,new A.dt([B.c.T(a,1000),h,b,g]))}}c1=c2.b
+B.a.k(a0,new A.du([B.c.T(a,1000),h,b,g]))}}c1=c2.b
 a2=A.af(c1,"",!1,o)
 a3=A.af(c1,"",!1,o)
 a4=c2.K("strong")
@@ -10078,7 +10078,7 @@ if(!(q===s&&b.a===r))q=q===r&&b.a===s
 else q=!0
 return q},
 a0O(a){var s=!1
-if(a.x==="https://islamicworks.vercel.app/texts/banat-suad")if(a.z==="plain")if(B.FH.p(0,a.y))switch(a.a){case"eiw-banat-suad-ar":s=a.f==="ar"&&a.d===u.q
+if(a.x==="https://islamicworks.vercel.app/texts/banat-suad")if(a.z==="plain")if(B.FG.p(0,a.y))switch(a.a){case"eiw-banat-suad-ar":s=a.f==="ar"&&a.d===u.q
 break
 case"eiw-banat-suad-en":s=a.f==="en"&&a.d==="Redhouse 1881"
 break
@@ -10120,7 +10120,7 @@ r=s==null
 q=r?null:$.nP.i(0,s)
 if(q!=null)return q
 if(m)p=A.adq(a)
-else{o=B.G8.p(0,b)
+else{o=B.G7.p(0,b)
 p=A.ac4(a,o)}if(r)return p
 if($.nP.a>=4096)$.nP.au(0,new A.aM($.nP,A.l($.nP).h("aM<1>")).gB(0))
 $.nP.l(0,s,p)
@@ -10203,7 +10203,7 @@ else{if(0>=i.length)return A.a(i,0)
 a0=a0+i[0].toUpperCase()+B.b.F(i,1)}}return a0.charCodeAt(0)==0?a0:a0},
 ac4(a,b){return B.b.p(a," ")?new A.a6(A.d(a.split(" "),t.s),t.Xf.a(new A.HC(b)),t.a4).E(0," "):A.a_p(a,b)},
 a_p(c2,c3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8=t.t,b9=A.d([],b8),c0=A.d([],b8),c1=A.d([],t.s)
-for(b8=new A.di(c2),s=!1;b8.j();){r=b8.d
+for(b8=new A.dj(c2),s=!1;b8.j();){r=b8.d
 if(r===1600||r===8204)continue
 q=!0
 if(A.cv(r)!==0&&b9.length!==0){p=b9.length-1
@@ -10517,7 +10517,7 @@ if(typeof a1=="string")if(a1.length!==0)if(A.bJ(a2))if(!(a2<0)){a4=e.length
 if(!(a2>=a4)){if(a2>>>0!==a2||a2>=a4)return A.a(e,a2)
 a3=e[a2]>=a}}if(a3){b4.U("Invalid line milestone")
 continue}a5=a0.i(0,"placement")
-if(B.G5.p(0,a5)){A.u(a5)
+if(B.G4.p(0,a5)){A.u(a5)
 a6=a5}else a6=k?"source":"approximate"
 if(a2>>>0!==a2||a2>=e.length)return A.a(e,a2)
 B.a.k(d,new A.V(a1,e[a2],a6))}B.a.Z(d,new A.Qb())
@@ -10537,7 +10537,7 @@ continue}if(!(b0<d.length))return A.a(d,b0)
 b=d[b0]
 B.a.k(q,new A.Y("milestone",b1,b1,A.a0(["unit","line","n",b.a,"placement",b.c],p,p)))}}return b4},
 aew(a){var s,r,q,p,o,n,m=A.d([],t.t)
-for(s=new A.di(a),r=A.e("\\s",!0,!1,!1,!1).b,q=!1,p="";s.j();){o=A.aC(s.d)
+for(s=new A.dj(a),r=A.e("\\s",!0,!1,!1,!1).b,q=!1,p="";s.j();){o=A.aC(s.d)
 if(r.test(o)){n=p.length
 B.a.k(m,n)
 q=n!==0
@@ -10830,7 +10830,7 @@ for(q=new A.T(b4,b4.$ti.h("T<1,2>")).gq(0);q.j();){p=q.d
 d=p.a
 p=p.b.gbs()
 p=p.aY(p,new A.Re())
-l=A.dC(b1,b1,b3,b3)
+l=A.dD(b1,b1,b3,b3)
 l.v(0,p.b)
 l.l(0,"guess","yes")
 s.l(0,d,l)}for(b3=b6.length,q=t.F,p=b2.a,l=t.Fz,c=0,o=0;o<b6.length;b6.length===b3||(0,A.k)(b6),++o,c=a0){b=A.afS(b6[o],b2)
@@ -10964,7 +10964,7 @@ g.l(0,"morph",l)
 g.l(0,"strong",A.a0E(A.r(k,"&"," "),"G"))
 c.br(o,h+" ",g)}return d},
 agw(b6,b7){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2=null,b3="text",b4=b6.a,b5=A.d([],t.s)
-for(s=t.N,r=A.dg(b4.b9(b3),s),q=r.length,p=0;p<q;++p){o=A.c7(r[p],"grc")
+for(s=t.N,r=A.dh(b4.b9(b3),s),q=r.length,p=0;p<q;++p){o=A.c7(r[p],"grc")
 n=A.e("[^\\p{L}]",!0,!1,!1,!0)
 b5.push(A.r(o,n,""))}m=b4.gdI()
 for(r=J.q(b7),q=b4.at;r.j();)for(o=r.gm().split("\n"),n=o.length,l=b2,k=0,j=0,p=0;p<o.length;o.length===n||(0,A.k)(o),++p){i=o[p]
@@ -11011,7 +11011,7 @@ a8=a7.a
 a9=a7.b
 b0=A.o(s,s)
 if(B.b.u(a8,"+ "))b1=a4+B.b.F(a8,2)
-else b1=B.G0.p(0,a8)?a4+a8:a8
+else b1=B.G_.p(0,a8)?a4+a8:a8
 b0.l(0,b3,b1)
 if(a9.length!==0)b0.l(0,"wit",a9)
 B.a.k(q,new A.Y("reading",a2,a3,b0))}}},
@@ -11137,7 +11137,7 @@ var m=0,l=1,k=[],j,i,h,g,a0,a1,a2,a3
 return function $async$NI(a4,a5,a6){if(a5===1){k.push(a6)
 m=l}for(;;)switch(m){case 0:j=s+"-",i=t.N,h=0
 case 2:if(!(h<7)){m=4
-break}g=B.oG[h]
+break}g=B.oF[h]
 a0=g.a
 a1=g.b
 g=A.a4(i)
@@ -11530,7 +11530,7 @@ _.c=c
 _.d=d
 _.e=e
 _.f=f},
-aj0(a){var s,r,q,p,o,n,m,l,k,j,i=t.N,h=A.dg(a.b9("text"),i),g=A.af(h.length,"",!1,i)
+aj0(a){var s,r,q,p,o,n,m,l,k,j,i=t.N,h=A.dh(a.b9("text"),i),g=A.af(h.length,"",!1,i)
 for(i=a.gdI(),i=new A.T(i,A.l(i).h("T<1,2>")).gq(0),s=null;i.j();){r=i.d
 q=r.a
 p=r.b
@@ -11570,7 +11570,7 @@ g.push(A.r(q,p,""))}o=b
 for(;;){s=g.length
 q=!1
 if(o<s){if(!(o>=0))return A.a(g,o)
-if(!B.G6.p(0,g[o])){if(!(o<g.length))return A.a(g,o)
+if(!B.G5.p(0,g[o])){if(!(o<g.length))return A.a(g,o)
 if(g[o].length===0){s=$.a4l()
 if(!(o<a.length))return A.a(a,o)
 q=a[o]
@@ -11591,7 +11591,7 @@ if(!(h>=0&&h<g.length))return A.a(g,h)
 h=g[h]==="\u03b5\u03be"}else h=!0
 return h?i:new A.k4(b,s,"=")}if(m.length!==0){if(l!=="\u03ba\u03bb\u03b7\u03bc\u03b5\u03bd\u03c4\u03bf\u03c3"){g=$.a5Q()
 g=g.b.test(n)}else g=!1
-if(g){if(!A.aw(m,0,A.bd(2,"count",t.S),A.G(m).c).N(0,new A.MV())&&A.rW(B.a.gB(m),B.ai.gak(),0)==null)return i}else if(B.Fs.p(0,B.a.gB(m)))return i
+if(g){if(!A.aw(m,0,A.bd(2,"count",t.S),A.G(m).c).N(0,new A.MV())&&A.rW(B.a.gB(m),B.ai.gak(),0)==null)return i}else if(B.Fr.p(0,B.a.gB(m)))return i
 else if(a.length>3&&B.a.gB(m).length>2&&!B.a.N(B.jO,B.b.gp9(B.a.gB(m)))&&A.rW(B.a.gB(m),B.ai.gak(),0)==null)return i}g=A.G(m)
 q=g.h("dG<1>")
 q=A.h6(new A.dG(m,g.h("n(1)").a(new A.MW()),q),5,q.h("j.E"))
@@ -11662,7 +11662,7 @@ if(a==null)a=c.a(a)
 if(B.b.u(a,"## "))i.l(0,d8,B.b.F(a,3))
 else if(B.b.t(a).length!==0){if(!(h>=0&&h<l))return A.a(e4,h)
 a0=e4[h];++b
-a1=A.dC(d4,d4,q,q)
+a1=A.dD(d4,d4,q,q)
 a1.v(0,i)
 p.$3(a0+"."+b,a,a1)}}if(b===0){if(!(h>=0&&h<l))return A.a(e4,h)
 throw A.f(A.W(d5+e4[h],d4,d4))}}break
@@ -11996,7 +11996,7 @@ break}return"tlg"+A.C(s)+".tlg"+A.C(r)+".perseus-"+o},
 Iv(a,b,c){return A.acH(t.d.a(a),t.p.a(b),t.q.a(c))},
 acH(a,b,c){var s=0,r=A.M(t.U),q,p,o
 var $async$Iv=A.H(function(d,e){if(d===1)return A.J(e,r)
-for(;;)switch(s){case 0:switch(a.f){case"en":p=B.FD
+for(;;)switch(s){case 0:switch(a.f){case"en":p=B.FC
 break
 case"grc":p=B.F8
 break
@@ -12311,7 +12311,7 @@ k=p}else{f=m
 k=null}if(!f)throw A.f(A.ar("Pattern matching error"))
 if(n==null)g=A.hs(k,a,null)
 else{g=A.o(t.S5,g)
-for(j=0;j<3;++j){i=B.o4[j]
+for(j=0;j<3;++j){i=B.o3[j]
 f=h.i(0,i.b)
 if(f!=null)g.l(0,i,f)}g=A.aiy(k,n,a,g)}q=g
 s=1
@@ -12641,7 +12641,7 @@ return A.z(c.a.$1(p),$async$rM)
 case 5:g=e
 if(A.bN(B.x.P(g).a)!==j)throw A.f(B.iH)
 a.y=h
-q=A.b3(B.j.a4(g),a,!1,!1,!0,!1,null,B.FM,null)
+q=A.b3(B.j.a4(g),a,!1,!1,!0,!1,null,B.FL,null)
 s=1
 break
 case 4:p=b.L(6)
@@ -13217,7 +13217,7 @@ a9=$.o0()
 if(B.b.t(A.r(a7.charCodeAt(0)==0?a7:a7,a9," ")).length!==0){a7=e.a
 J.aQ(f,a7.charCodeAt(0)==0?a7:a7)}if(J.Q(f)===0)continue
 c=A.o(a,a)
-if(j!=null)J.dw(c,"root",B.b.t(A.r(j,a9," ")))
+if(j!=null)J.dx(c,"root",B.b.t(A.r(j,a9," ")))
 J.a8b(b2,g,f,c)}}s=6
 break
 case 7:n.push(5)
@@ -13508,7 +13508,7 @@ q=A.e("\\s+",!0,!1,!1,!1)
 s=B.b.t(A.r(r,q," "))}return s.length===0?null:s},
 a0I(a){var s,r,q,p=A.d([],t.s)
 for(s=a.length,r=0;r<a.length;a.length===s||(0,A.k)(a),++r){q=a[r]
-if(q!=null&&!B.GA.p(0,q.toLowerCase())&&!B.b.u(q,A.e("ISic\\d",!0,!1,!1,!1)))p.push(q)}return B.a.E(p," \xb7 ")},
+if(q!=null&&!B.Gz.p(0,q.toLowerCase())&&!B.b.u(q,A.e("ISic\\d",!0,!1,!1,!1)))p.push(q)}return B.a.E(p," \xb7 ")},
 ajf(a,b){var s,r,q,p,o,n=null,m=A.a_O(a,'<idno type="(?:ddb|dclp)-hybrid">(.*?)</idno>'),l=t.s
 m=A.E(A.d((m==null?";;":m).split(";"),l),t.N)
 m.push("")
@@ -13594,7 +13594,7 @@ break
 case 6:if(3>=f){A.a(g,3)
 r=1
 break}f=g[3]
-if(B.Gh.p(0,f)){if(j.length===0)j=a0}else if(k.length===0&&!B.e9.p(0,f))k=a0
+if(B.Gg.p(0,f)){if(j.length===0)j=a0}else if(k.length===0&&!B.e9.p(0,f))k=a0
 if(b<l){r=4
 break}a1=k.length===0?j:k
 r=a1.length!==0?8:9
@@ -13690,8 +13690,8 @@ if(0>=h.length)return A.a(h,0)
 h=h[0]
 h.toString
 f=A.t6(h)}else f=a0
-if(B.Gs.p(0,a1))n=!0
-else if(B.FR.p(0,a1))l=!0
+if(B.Gr.p(0,a1))n=!0
+else if(B.FQ.p(0,a1))l=!0
 else{e=B.bm.i(0,a1)
 if(e==null){h=$.a52()
 e=B.bm.i(0,A.b6(a1,h,"",0))}if(e!=null){h=o==null
@@ -13705,9 +13705,9 @@ if(a1){if(i)p=f
 j=g}o=d}else{if(!B.e7.p(0,a1))h=B.e7.p(0,A.b6(a1,"\u05d1","",0))
 else h=!0
 if(h)m=!0
-else if(B.Gz.p(0,a1)&&f!=null)j=g
-else if(B.Gl.p(0,a1)&&f!=null){if(i)p=f
-j=g}else if(B.Gy.p(0,a1)&&f!=null){if(q==null)q=f
+else if(B.Gy.p(0,a1)&&f!=null)j=g
+else if(B.Gk.p(0,a1)&&f!=null){if(i)p=f
+j=g}else if(B.Gx.p(0,a1)&&f!=null){if(q==null)q=f
 j=g}else{h=$.a5T().H(a1)
 if(h==null)c=a0
 else{h=h.b
@@ -13809,7 +13809,7 @@ if(o!=null)p.k(0,o)}n=p.w6(B.ku)
 q=A.d([],t.s)
 p=t.f6
 o=A.d([],p)
-m=new A.ds("","","",a3,q,o)
+m=new A.dt("","","",a3,q,o)
 l=A.d([m],p)
 for(q=A.D(s,0,t.N),p=J.q(q.a),k=q.b,q=new A.p(p,k,A.l(q).h("p<1>")),j=t.Yr,i=t.zJ,h=B.q_;q.j();){g={}
 f=q.c
@@ -13983,7 +13983,7 @@ if(k==null){if(2>=s.length)return A.a(s,2)
 s=s[2]
 s.toString
 s=A.WY(s)}else s=k
-return new A.ds(m,m,l,s,A.d([],t.s),A.d([],t.f6))}j=$.a4g().H(r)
+return new A.dt(m,m,l,s,A.d([],t.s),A.d([],t.f6))}j=$.a4g().H(r)
 if(j!=null){s=j.b
 if(3>=s.length)return A.a(s,3)
 s=s[3]
@@ -13996,7 +13996,7 @@ i=s[2].toLowerCase()
 m=A.e("\\s+",!0,!1,!1,!1)
 m=B.b.t(A.r(a,m," "))
 if(1>=s.length)return A.a(s,1)
-return new A.ds(i,"counted "+i,m,B.a.ab(B.bf,s[1].toLowerCase())+1,A.d([],t.s),A.d([],t.f6))}h=$.a3t().H(a)
+return new A.dt(i,"counted "+i,m,B.a.ab(B.bf,s[1].toLowerCase())+1,A.d([],t.s),A.d([],t.f6))}h=$.a3t().H(a)
 s=!1
 if(h!=null){s=h.b
 if(1>=s.length)return A.a(s,1)
@@ -14022,7 +14022,7 @@ if(1>=s.length)return A.a(s,1)
 g=s[1]}s=A.e("\\s+",!0,!1,!1,!1)
 s=B.b.t(A.r(a,s," "))
 m=g==null?f:A.WY(g)
-return new A.ds(i,"around",s,m,A.d([],t.s),A.d([],t.f6))}return b?A.a0b(a):f},
+return new A.dt(i,"around",s,m,A.d([],t.s),A.d([],t.f6))}return b?A.a0b(a):f},
 a0b(a){var s,r,q=a.length>200?null:$.a60().H(a)
 if(q==null)s=null
 else{r=q.b
@@ -14031,7 +14031,7 @@ r=r[1]
 r.toString
 s=A.WY(r)}if(s==null)r=null
 else{r=A.e("\\s+",!0,!1,!1,!1)
-r=new A.ds("chapter","numeral",B.b.t(A.r(a,r," ")),s,A.d([],t.s),A.d([],t.f6))}return r},
+r=new A.dt("chapter","numeral",B.b.t(A.r(a,r," ")),s,A.d([],t.s),A.d([],t.f6))}return r},
 a0U(a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0=null,a1=B.a.bM(a2,new A.NU())
 if(a1<0||a1+2>=a2.length)return a2
 s=A.e("[^\\p{L}]+",!0,!1,!1,!0)
@@ -14099,7 +14099,7 @@ Ht:function Ht(a){this.a=a},
 Hu:function Hu(a,b,c){this.a=a
 this.b=b
 this.c=c},
-ds:function ds(a,b,c,d,e,f){var _=this
+dt:function dt(a,b,c,d,e,f){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -14113,70 +14113,84 @@ NU:function NU(){},
 NW:function NW(a,b){this.a=a
 this.b=b},
 NV:function NV(a){this.a=a},
-td(a,b,a0,a1){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c
-var $async$td=A.H(function(a2,a3){if(a2===1)return A.J(a3,r)
-for(;;)switch(s){case 0:e=b.split("|")
-d=e.length
-c=d===2
-if(c){p=A.e("^[a-f0-9]{40}$",!0,!1,!1,!1)
-p=!p.b.test(a1)}else p=!0
+td(a0,a1,a2,a3){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a
+var $async$td=A.H(function(a4,a5){if(a4===1)return A.J(a5,r)
+for(;;)switch(s){case 0:c=a1.split("|")
+b=c.length
+a=b===2
+if(a){p=A.e("^[a-f0-9]{40}$",!0,!1,!1,!1)
+p=!p.b.test(a3)}else p=!0
 if(p)throw A.f(B.ie)
-if(c){if(0>=d){q=A.a(e,0)
+if(a){if(0>=b){q=A.a(c,0)
 s=1
-break}o=e[0]
-if(1>=d){q=A.a(e,1)
+break}o=c[0]
+if(1>=b){q=A.a(c,1)
 s=1
-break}n=e[1]}else{o=null
-n=null}if(!c)throw A.f(A.ar("Pattern matching error"))
-d=A.e("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\\.(txt|json|csv|xml)$",!0,!1,!1,!1)
+break}n=c[1]}else{o=null
+n=null}if(!a)throw A.f(A.ar("Pattern matching error"))
+m=A.e("^authors/(?:aristotle|galen)/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\\.xml$",!0,!1,!1,!1).H(o)
+b=m==null
+if(!b){a=m.b
+p=a.length
+if(1>=p){q=A.a(a,1)
+s=1
+break}if(a0.a==="dcgas."+A.C(a[1])){if(2>=p){q=A.a(a,2)
+s=1
+break}a=a0.f===a[2]
+l=a}else l=!1}else{a=A.e("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\\.(txt|json|csv|xml)$",!0,!1,!1,!1)
 A.u(o)
-if(d.b.test(o)){d=A.e("^[a-f0-9]{64}$",!0,!1,!1,!1)
+l=a.b.test(o)}if(l){a=A.e("^[a-f0-9]{64}$",!0,!1,!1,!1)
 A.u(n)
-d=!d.b.test(n)}else d=!0
-if(d)throw A.f(B.fP)
-d=A.e("^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\\.txt$",!0,!1,!1,!1)
-m=d.b.test(o)
-l=B.a.gB(B.a.gC(o.split("/")).split("-"))
-d=o.split("/")
-if(4>=d.length){q=A.a(d,4)
+a=!a.b.test(n)}else a=!0
+if(a)throw A.f(B.fP)
+a=A.e("^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\\.txt$",!0,!1,!1,!1)
+A.u(o)
+k=a.b.test(o)
+j=B.a.gB(B.a.gC(o.split("/")).split("-"))
+if(b)i=null
+else{a=m.b
+if(1>=a.length){q=A.a(a,1)
 s=1
-break}k=d[4]
-if(m)d=!B.b.M(k,"-"+l)||l!==a.f
-else d=!1
-if(d)throw A.f(B.hb)
-d=A.e("^sefaria-tc-[a-f0-9]{12}$",!0,!1,!1,!1)
-j=d.b.test(k)
-if(j)d=l!==a.f||!B.b.M(o,"-json.json")
-else d=!1
-if(d)throw A.f(B.iv)
-switch(B.a.gC(o.split("."))){case"xml":d=B.Fh
+break}a=a[1]
+i=a}if(i==null){a=o.split("/")
+if(4>=a.length){q=A.a(a,4)
+s=1
+break}i=a[4]}if(k)a=!B.b.M(i,"-"+j)||j!==a0.f
+else a=!1
+if(a)throw A.f(B.hb)
+a=A.e("^sefaria-tc-[a-f0-9]{12}$",!0,!1,!1,!1)
+h=a.b.test(i)
+if(h)a=j!==a0.f||!B.b.M(o,"-json.json")
+else a=!1
+if(a)throw A.f(B.iv)
+switch(B.a.gC(o.split("."))){case"xml":b=b?B.Fh:A.dg([j],t.N)
 break
-case"json":d=j?B.Gb:B.Fw
+case"json":b=h?B.Ga:B.Fv
 break
-default:d=m?A.dD([l],t.N):B.Fe
-break}c=a.f
-if(!d.p(0,c))throw A.f(B.iL)
-d=t.s
-p=A.d(["datasets","cstr","crispfolio-sources","resolve",a1],d)
-B.a.v(p,A.d(o.split("/"),d))
+default:b=k?A.dg([j],t.N):B.Fe
+break}a=a0.f
+if(!b.p(0,a))throw A.f(B.iL)
+b=t.s
+p=A.d(["datasets","cstr","crispfolio-sources","resolve",a3],b)
+B.a.v(p,A.d(o.split("/"),b))
 s=3
-return A.z(a0.a.$1(A.aT(null,"huggingface.co",null,p,null,null,"https",null)),$async$td)
-case 3:i=a3
-if(A.bN(B.x.P(i).a)!==n)throw A.f(A.W(u.s+a.b,null,null))
-h=B.j.a4(i)
-if(m){q=A.aiv(h,a)
+return A.z(a2.a.$1(A.aT(null,"huggingface.co",null,p,null,null,"https",null)),$async$td)
+case 3:g=a5
+if(A.bN(B.x.P(g).a)!==n)throw A.f(A.W(u.s+a0.b,null,null))
+f=B.j.a4(g)
+if(k){q=A.aiv(f,a0)
 s=1
-break}if(B.b.M(o,".xml")){q=A.b3(h,a,!1,!1,!1,!0,null,B.i,null)
+break}if(B.b.M(o,".xml")){q=A.b3(f,a0,!1,!1,!1,!0,null,B.i,null)
 s=1
-break}if(B.b.M(o,".json")){if(j&&c==="arc"){g=t.lB.a(B.f.aa(h,null))
-f=g.i(0,"categories")
-d=!0
-if(B.b.u(o,"authors/talmud/works/bavli-"))if(J.a_(g.i(0,"language"),"he"))if(J.a_(g.i(0,"versionTitle"),"Wikisource Talmud Bavli"))if(t.j.b(f)){d=J.a1(f)
-d=d.gn(f)<2||!J.a_(d.i(f,0),"Talmud")||!J.a_(d.i(f,1),"Bavli")}if(d)throw A.f(B.fV)}q=A.hs(h,a,null)
+break}if(B.b.M(o,".json")){if(h&&a==="arc"){e=t.lB.a(B.f.aa(f,null))
+d=e.i(0,"categories")
+b=!0
+if(B.b.u(o,"authors/talmud/works/bavli-"))if(J.a_(e.i(0,"language"),"he"))if(J.a_(e.i(0,"versionTitle"),"Wikisource Talmud Bavli"))if(t.j.b(d)){b=J.a1(d)
+b=b.gn(d)<2||!J.a_(b.i(d,0),"Talmud")||!J.a_(b.i(d,1),"Bavli")}if(b)throw A.f(B.fV)}q=A.hs(f,a0,null)
 s=1
-break}if(B.b.M(o,".csv")){q=A.a1w(h,a)
+break}if(B.b.M(o,".csv")){q=A.a1w(f,a0)
 s=1
-break}q=A.a1A(h,a)
+break}q=A.a1A(f,a0)
 s=1
 break
 case 1:return A.K(q,r)}})
@@ -14225,7 +14239,7 @@ p=A.r(p,"&amp;","&")
 return new A.k6(new A.A(A.d([A.dR(a,"findspot_ancient"),A.dR(a,"type_of_inscription_clean"),A.dR(a,"origdate_text"),B.b.b2(B.b.t(B.a.gB(B.b.ag(A.dR(a,"literature"),A.e("[;(]",!0,!1,!1,!1)))),A.e("\\.$",!0,!1,!1,!1),"")],t.s),t.Q.a(new A.PR()),t.T).E(0," \xb7 "),s+"."+r,p)},
 ahv(a){var s,r,q,p,o=A.dR(a,"inscription")
 if(o.length===0)return null
-s=A.dD([A.dR(a,"dating_from"),A.dR(a,"dating_to")],t.N)
+s=A.dg([A.dR(a,"dating_from"),A.dR(a,"dating_to")],t.N)
 r=s.$ti
 q=new A.A(s,r.h("n(1)").a(new A.PP()),r.h("A<1>"))
 s=B.b.b2(A.dR(a,"EDCS-ID"),"EDCS-","")
@@ -14582,7 +14596,7 @@ break}k=s[l]
 if(k!==10&&k!==13){r=3
 break}j=n.a(A.az(s,m,l))
 r=5
-return b.b=new A.du(!0).c3(j,0,null,!0),1
+return b.b=new A.dv(!0).c3(j,0,null,!0),1
 case 5:if(k===13){j=l+1
 j=j<o&&s[j]===10}else j=!1
 if(j)++l
@@ -14610,7 +14624,7 @@ return A.b3(a,b,!1,!1,!1,!0,new A.Rb(s,r),B.i,null)},
 Rb:function Rb(a,b){this.a=a
 this.b=b},
 Ra:function Ra(){},
-ags(c1,c2,c3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4=null,b5=c1.a,b6=t.N,b7=A.dg(b5.b9("text"),b6),b8=A.d([],t.dk),b9=t.s,c0=A.d([],b9)
+ags(c1,c2,c3){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4=null,b5=c1.a,b6=t.N,b7=A.dh(b5.b9("text"),b6),b8=A.d([],t.dk),b9=t.s,c0=A.d([],b9)
 for(s=A.D(b7,0,b6),r=J.q(s.a),q=s.b,s=new A.p(r,q,A.l(s).h("p<1>")),p=t.F;s.j();){o=s.c
 o=o>=0?new A.h(q+o,r.gm()):A.m(A.B())
 n=o.a
@@ -14656,7 +14670,7 @@ b0=b8[a8].c
 if(!(a9>=0&&a9<k))return A.a(b8,a9)
 b1=b8[a9].c
 b2=A.a0(["text",a1,"wit",c3,"kind","damaged"],b6,b6)
-if(a5===0){k=A.dC(b4,b4,b6,b6)
+if(a5===0){k=A.dD(b4,b4,b6,b6)
 k.v(0,b2)
 if(!(a8<b8.length))return A.a(b8,a8)
 k.l(0,"at",""+b8[a8].b)
@@ -14664,7 +14678,7 @@ B.a.k(p,new A.Y("reading",b0,b0,k))
 continue}k=A.d([],b9)
 for(n=b0;n<b1;++n){if(!(n>=0&&n<o))return A.a(b7,n)
 k.push(b7[n]+b5.eS(n))}k=B.a.aE(k)
-a=A.dC(b4,b4,b6,b6)
+a=A.dD(b4,b4,b6,b6)
 a.v(0,b2)
 if(!(a8<b8.length))return A.a(b8,a8)
 a0=b8[a8].a
@@ -14784,7 +14798,7 @@ MF:function MF(a){this.a=a},
 MG:function MG(){},
 aii(a,b){var s,r,q={}
 q.a=null
-s=A.b3(a,b,!1,!1,!1,!0,new A.Rk(q),B.Ga,null)
+s=A.b3(a,b,!1,!1,!1,!0,new A.Rk(q),B.G9,null)
 q=q.a
 r=q==null?null:q.c
 if(r==null)r=0
@@ -15256,7 +15270,7 @@ if(2>=l.length)return A.a(l,2)
 l=l[2]
 i=l==null?h:B.b.t(l)
 if(i==null)i=""
-if(i.length!==0&&!B.FN.p(0,i)){l=g.b
+if(i.length!==0&&!B.FM.p(0,i)){l=g.b
 g.b=l.length===0?i:l+". "+i}}n.$1(p.length)
 return f},
 agm(a){var s,r,q,p,o,n=new A.ab(""),m=A.d([],t.t)
@@ -15361,7 +15375,7 @@ c=B.a.aL(d,e.c.a(h),0)+1
 e.c.a(a)
 d=d.length
 if(c<0||c>d)A.m(A.bq(c,0,d,"index",a1))
-a0=new A.dv(A.a4(r),A.d([],e.h("v<1>")),j,e.h("dv<1>"))
+a0=new A.dw(A.a4(r),A.d([],e.h("v<1>")),j,e.h("dw<1>"))
 a0.cK(0,a)
 a0.dw(c)
 k=k.length
@@ -15376,7 +15390,7 @@ ail(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g,f="and broke it up. Then when Xerxes hear
 if(d==="tlg0016.tlg001.macaulay-eng1"){if(b.y==="53879f98fbbf37d88e2d05e9874eb2b66d1fc68d"){if(B.b.p(a,'xml:id="ref-7.35"')||B.b.O(f,a).gn(0)!==1)throw A.f(B.is)
 a=B.b.b2(a,f,'and broke it up.</p></div><div type="section" n="35" xml:id="ref-7.35"><p>Then when Xerxes heard it he was exceedingly enraged')}return A.b3(a,b,!0,!1,!1,!1,e,B.i,e)}if(d===u.A||d==="mtp-sanskrit-b.asvaghosa.buddhacarita-cowell-sa")return A.acP(a,b)
 if(d==="mtp-sanskrit-b.asvaghosa.buddhacarita")return A.b3(a,b,!0,!1,!1,!1,A.aj4(),B.i,e)
-if(B.Gr.p(0,d))return A.b3(a,b,!0,!1,!1,!1,A.aj5(),B.i,e)
+if(B.Gq.p(0,d))return A.b3(a,b,!0,!1,!1,!1,A.aj5(),B.i,e)
 s=d==="mtp-sanskrit-b.patanjali.yogasutra-with-bhasya"
 r=d==="mtp-sanskrit-b.bhoja.rajamartanda"
 if(!s&&!r)return A.b3(a,b,!1,!1,!1,!0,e,B.i,e)
@@ -15590,9 +15604,9 @@ p=1
 break}a0=a0[0]
 a0.toString
 if(!A.bh(a0,"\n",0)&&!m.p(0,a5+a6)){p=4
-break}if(f&&B.FJ.p(0,a6))a7="- "
+break}if(f&&B.FI.p(0,a6))a7="- "
 else{a0=!1
-if(!m.p(0,a5+a6))if(!l.p(0,a5+"-"+a6)){if(e)if(m.p(0,a5))a0=B.Fq.p(0,a5)||B.FW.p(0,a6)}else a0=!0
+if(!m.p(0,a5+a6))if(!l.p(0,a5+"-"+a6)){if(e)if(m.p(0,a5))a0=B.Fp.p(0,a5)||B.FV.p(0,a6)}else a0=!0
 a7=a0?"-":""}p=6
 return b0.b=new A.mV(a7,i,a1),1
 case 6:case 4:a9.length===g||(0,A.k)(a9),++d
@@ -15777,7 +15791,7 @@ q=0
 for(;q<a.length;a.length===a0||(0,A.k)(a),++q){p=a[q]
 if(B.b.t(A.aP(p)).length===0)continue
 o=A.e5(p)
-n=B.Fo.p(0,o==null?b:o.b.c)
+n=B.Fn.p(0,o==null?b:o.b.c)
 o=p.b$
 m=o.a
 l=A.d(m.slice(0),A.G(m))
@@ -15926,7 +15940,7 @@ o=l==null?o:l
 B.a.k(h,new A.fF(m,n.$1("genre"),o))
 break A}if("l"===o&&q){f.a=""
 p=n.$1("n")
-if(p==null)p=""}}}else if(o instanceof A.dl&&q){if(o.x$==null)o.e2()
+if(p==null)p=""}}}else if(o instanceof A.dm&&q){if(o.x$==null)o.e2()
 o=o.x$
 o.toString
 switch(o){case"body":q=!1
@@ -16081,8 +16095,8 @@ S_:function S_(){},
 S2:function S2(a){this.a=a},
 S0:function S0(){},
 S1:function S1(){},
-as(a,b){return new A.dz(a,b==null?A.o(t.N,t.S):b)},
-dz:function dz(a,b){this.a=a
+as(a,b){return new A.dA(a,b==null?A.o(t.N,t.S):b)},
+dA:function dA(a,b){this.a=a
 this.b=b},
 vr:function vr(a){this.a=a},
 vs:function vs(a){this.a=a},
@@ -16251,7 +16265,7 @@ e=a0.a(B.f.aa(a2,c))
 a1=t.N
 s=t.O
 r=A.c5(e,a1,s)
-r.l(0,"sectionNames",B.mK)
+r.l(0,"sectionNames",B.mJ)
 d=e.i(0,"text")
 A:{if(a0.b(d)){a0=A.o(a1,t.W)
 for(q=d.gak(),q=q.gq(q);q.j();){o=q.gm()
@@ -16588,7 +16602,7 @@ d=k.a(new A.NJ(g)),c=B.a.gq(r),d=new A.ac(c,d,l)
 case 5:if(!d.j()){q=6
 break}a0=c.gm()
 q=7
-return a7.b=new A.dt([a0,0,0,e.$0()]),1
+return a7.b=new A.du([a0,0,0,e.$0()]),1
 case 7:a1=A.D(a0.c,0,j),a2=J.q(a1.a),a3=a1.b,a1=new A.p(a2,a3,A.l(a1).h("p<1>"))
 case 8:if(!a1.j()){q=9
 break}a4=a1.c
@@ -16597,7 +16611,7 @@ a5=a4.b
 a4=a4.a+1,a6=0
 case 10:if(!(a6<=a5)){q=12
 break}q=13
-return a7.b=new A.dt([a0,a4,a6,e.$0()]),1
+return a7.b=new A.du([a0,a4,a6,e.$0()]),1
 case 13:case 11:++a6
 q=10
 break
@@ -16642,7 +16656,7 @@ ach(a5,a6,a7,a8){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3=null,a4=A
 a4=A.ae(new A.A(a6,a4.h("n(1)").a(new A.HZ()),a4.h("A<1>")),t.J6)
 s=a4==null?a3:a4.c
 a4=a7.f
-r=B.FS.p(0,a4)
+r=B.FR.p(0,a4)
 q=new A.ab("")
 for(p=A.WG(a5,a6),o=p.$ti,p=new A.a8(p.a(),o.h("a8<1>")),o=o.c,n=a3,m=n,l=m,k=0;p.j();){j=p.b
 j=(j==null?o.a(j):j).a
@@ -17376,7 +17390,7 @@ g=g[0]
 g.toString
 j.push(g)}if(j.length===k)for(f=0;f<k;++f){if(!(f<j.length))return A.a(j,f)
 a.l(0,m+f,j[f])}}}if(a.a===0)return
-e=A.dg(a0.b9(c),b)
+e=A.dh(a0.b9(c),b)
 b=A.d([],p)
 s=a0.f
 r=e.length
@@ -17573,7 +17587,7 @@ for(s=a.c$.a,r=A.G(s),s=new J.b0(s,s.length,r.h("b0<1>")),r=r.c;s.j();){q=s.d
 if(q==null)q=r.a(q)
 p=q.a
 if(B.H6.p(0,p.gba())){o=p.gba()
-p=B.Gc.p(0,p.gba())
+p=B.Gb.p(0,p.gba())
 q=q.b
 if(p){p=$.a3e()
 q=A.r(q,p,"")}n.l(0,o,q)}}return n},
@@ -17710,7 +17724,7 @@ a2=A.d([],q)
 for(a3=o.length,a4=0;a4<o.length;o.length===a3||(0,A.k)(o),++a4){a5=o[a4]
 a2.push(new A.aZ(a5.a,a5.b,B.G,a6))}if(l&&f)a2.push(new A.aZ(new A.f3("type",a6,"type",a6),"struck-out",B.G,a6))
 J.a8q(b,a0,A.pX(new A.f3(a1,a6,a1,a6),a2,c,!0))}}},
-acg(a,b){var s,r,q,p,o,n,m,l,k=A.dD([b],t.u)
+acg(a,b){var s,r,q,p,o,n,m,l,k=A.dg([b],t.u)
 k.v(0,new A.cr(b))
 s=t.o7
 r=A.d([],s)
@@ -17740,7 +17754,7 @@ fu(a){var s=a==null?null:B.b.t(a)
 if(s==null)s=""
 if(s.length===0)return null
 return B.b.F(s,B.b.bF(s,"#")+1)},
-dj(a){var s,r,q,p=A.d([],t.s),o=a==null?"":a
+dk(a){var s,r,q,p=A.d([],t.s),o=a==null?"":a
 o=B.b.ag(o,$.a2M())
 s=o.length
 r=0
@@ -18095,7 +18109,7 @@ for(a2=$.bn().O(0,a2),a2=new A.ax(a2.a,a2.b,a2.c);a2.j();){a5=a2.d
 a3=(a5==null?p.a(a5):a5).b
 a6=a3.index
 a3=a3[0].length
-a7=A.dC(null,null,q,q)
+a7=A.dD(null,null,q,q)
 a7.v(0,l)
 if(e)a7.l(0,"supplied","yes")
 B.a.k(b8,new A.cW(a4+(a6+a3),a7,a4+a6))}}}n=b}m=i.i(m,c6)
@@ -18240,9 +18254,9 @@ if(q!=null)r=B.b.F(r,q.gbb())
 n=A.e(",? editors?(?: and)?$|, prose$",!0,!1,!1,!1)
 r=A.r(r,n,"")
 p=B.b.t(r).length===0?o:A.rZ(r)
-return B.Gv.p(0,p)?o:p},
+return B.Gu.p(0,p)?o:p},
 ae9(a){var s,r,q
-if(B.b.u(a,A.e("anonymous|translator unknown",!0,!1,!1,!1))){s=B.cX.gbs().mU(0,B.lT)
+if(B.b.u(a,A.e("anonymous|translator unknown",!0,!1,!1,!1))){s=B.cX.gbs().mU(0,B.lS)
 s=A.cA(s,A.l(s).h("j.E"))
 r=A.l(s)
 q=A.ae(new A.A(s,r.h("n(1)").a(new A.Ka(a)),r.h("A<1>")),t.N)
@@ -18367,7 +18381,7 @@ o=o.a+1
 if(!(o>=0&&o<j))return A.a(a,o)
 l=n.b.i(0,a[o])
 if(l==null)continue
-k=B.FQ.p(0,l)
+k=B.FP.p(0,l)
 B.a.k(s,(m==="Mood"&&k?"VerbForm":m)+"="+l)}B.a.bl(s)
 return B.a.E(s,"|")},
 ai3(a8,a9){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1=null,a2=A.as(A.an(a9),a1),a3=a2.a,a4=new A.li(a3),a5=A.e("Page (\\d+), Line (\\d+)",!0,!1,!1,!1),a6=t.NM,a7=A.d([],a6)
@@ -18437,7 +18451,7 @@ aj8(a1,a2){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a=null,a0=B.ue.i(0,a2)
 if(a0==null)return
 s=a1.a
 r=t.N
-q=A.dg(s.b9("text"),r)
+q=A.dh(s.b9("text"),r)
 p=s.gdI()
 o=q.length
 n=a0.a
@@ -18714,7 +18728,7 @@ if(b.length===0)continue
 s=A.d([],p)
 for(r=b.length,a=0;a<b.length;b.length===r||(0,A.k)(b),++a)s.push(A.WR(b[a],"bible"))
 A.a06(a4,d,"Parallel passages",B.a.E(s,"\n"))}return a0},
-aib(c3,c4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5=null,b6="Reference",b7="Transliteration",b8=A.as(A.an(c4),b5),b9=b8.a,c0=c4.f==="grc"?B.GD:B.FP,c1=new A.R_(),c2=new A.R0(c1)
+aib(c3,c4){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5=null,b6="Reference",b7="Transliteration",b8=A.as(A.an(c4),b5),b9=b8.a,c0=c4.f==="grc"?B.GC:B.FO,c1=new A.R_(),c2=new A.R0(c1)
 for(s=J.q(c3),r=t.X,q=t.s,p=t.Xf,o=t.a4,n=o.h("U<X.E>"),m=t.N,l=b9.f,k=b9.at,j=o.h("X.E"),i=t.Q,h=t.T,g=h.h("j.E");s.j();){f=s.gm()
 f=A.cs(B.b.u(f,"\ufeff")?B.b.F(f,1):f,b5)
 e=A.c3("ThemLex_Entry",b5)
@@ -18816,7 +18830,7 @@ if(3>=s.length)return A.a(s,3)
 s=s[3]
 s.toString
 s=A.al(s,n,n)
-if(q>66)p=A.e_(B.lW,q-67,t.N)
+if(q>66)p=A.e_(B.lV,q-67,t.N)
 else{o=A.nZ(q*1e6)
 p=o==null?n:B.a.gB(o.split("."))}return p==null?n:A.WR(p+"."+(""+r+"."+s),"bible")},
 a06(a,b,c,d){var s,r,q,p,o,n
@@ -18981,7 +18995,7 @@ J.eH(p,r)
 p=q.b$
 n=p.$ti
 n.c.a(r)
-m=new A.dv(A.a4(g),A.d([],n.h("v<1>")),p,n.h("dv<1>"))
+m=new A.dw(A.a4(g),A.d([],n.h("v<1>")),p,n.h("dw<1>"))
 m.cK(0,r)
 m.dw(0)}},
 adT(a){t.X.a(a)
@@ -19446,7 +19460,7 @@ if(!l.b.test(h))if(a4.a!=null){l=A.e("apparatus|critical_note|headerbox|contents
 l=l.b.test(d)}else l=!1
 else l=!0
 if(l){o=g
-p=h}else if(B.GJ.p(0,h))a5.a+=" "}}s.$0()},
+p=h}else if(B.GI.p(0,h))a5.a+=" "}}s.$0()},
 LJ(a){var s,r,q=a.b,p=q.length
 if(1>=p)return A.a(q,1)
 if(q[1]!=="/"){if(2>=p)return A.a(q,2)
@@ -19590,7 +19604,7 @@ k=new A.Lv()
 j=a0.length===0?"":k.$1(B.a.gC(a0))
 i=a0.length===0?"":k.$1(B.a.gC(B.a.gC(a0).split(" ")))
 h=B.eh.p(0,b)
-g=A.dD([k.$1(b),k.$1(b+B.a.aE(a0)),k.$1(B.a.aE(a0)),j,"\u05e1\u05d9\u05de\u05df"+j,"\u05e4\u05e8\u05e7"+j,"\u05e4\u05e8\u05e7"+i],t.N)
+g=A.dg([k.$1(b),k.$1(b+B.a.aE(a0)),k.$1(B.a.aE(a0)),j,"\u05e1\u05d9\u05de\u05df"+j,"\u05e4\u05e8\u05e7"+j,"\u05e4\u05e8\u05e7"+i],t.N)
 for(;;){if(l.length!==0)r=B.a.gB(l)==="../"||g.p(0,k.$1(B.a.gB(l)))
 else r=!1
 if(!r)break
@@ -19655,7 +19669,7 @@ k=l.length
 p=0
 for(;p<k;++p){j=B.b.t(l[p])
 if(j.length!==0)o.push(j)}l=t.N
-k=A.dD([a4],l)
+k=A.dg([a4],l)
 k.v(0,A.d(a4.split("/"),s))
 k.v(0,A.d(a4.split(" - "),s))
 k.k(0,B.a.gB(a4.split(" (")))
@@ -19744,7 +19758,7 @@ if(a3>=0){d9.b5(d0,a2.length-a3)
 k=a2.length
 a2.$flags&1&&A.t(a2,18)
 A.bs(a3,k,k)
-a2.splice(a3,k-a3)}if(B.GF.p(0,b)){a4=B.a.bM(a2,new A.TX())
+a2.splice(a3,k-a3)}if(B.GE.p(0,b)){a4=B.a.bM(a2,new A.TX())
 d9.b5(d0,a4)
 a2.$flags&1&&A.t(a2,18)
 A.bs(0,a4,a2.length)
@@ -19839,7 +19853,7 @@ p=$.a7i()
 q=A.r(q,p,"")
 i.a=A.r(q,"||"," ")
 r.$2($.a5U(),"number of a note left out")
-if(B.GM.p(0,s))r.$2($.a7E(),"number of a verse left out")
+if(B.GL.p(0,s))r.$2($.a7E(),"number of a verse left out")
 q=A.d([],t.s)
 for(p=i.a.split("\n"),o=p.length,n=0;n<o;++n)q.push(B.b.bg(p[n]))
 m=B.a.gC(b.split("/"))
@@ -19898,7 +19912,7 @@ ae6(b3,b4,b5,b6){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,
 if(b2){s=b1[0]
 r=B.a.aC(b1,1)}else{s=null
 r=null}if(!b2)throw A.f(A.ar("Pattern matching error"))
-if(!B.GK.p(0,s))q=b5&&s!==a9
+if(!B.GJ.p(0,s))q=b5&&s!==a9
 else q=!0
 p=A.d([],b0)
 b2=A.d([],t.t)
@@ -19913,7 +19927,7 @@ o=b3[j]
 b2=b2.b.test(o)}else b2=!1
 if(b2)++k}b2=!q
 if(b2){i=!0
-if(k<=8){if(!B.GC.p(0,s))o=r.length!==0&&B.ea.p(0,B.a.gC(r))
+if(k<=8){if(!B.GB.p(0,s))o=r.length!==0&&B.ea.p(0,B.a.gC(r))
 else o=i
 i=o}}else i=!1
 for(o=A.D(b3,0,t.N),l=J.q(o.a),h=o.b,o=new A.p(l,h,A.l(o).h("p<1>")),g=s==="\u039f \u0392\u03b1\u03c3\u03b9\u03bb\u03b9\u03ac\u03c2 \u0391\u03bd\u03ae\u03bb\u03b9\u03b1\u03b3\u03bf\u03c2",f=m*0.85,e=!1,d=0;o.j();){c=o.c
@@ -19990,7 +20004,7 @@ p=s.a(new A.Tc(a4))
 a1=A.Xe(a1,q,p,0)}o=$.a6i().i(0,a)
 if(o!=null){n=o.O(0,a1).gn(0)
 if(n>0)a4.b5("number of a printed page left out",n)
-a1=A.r(a1,o," ")}if(B.FA.p(0,a)){a0=$.a7U()
+a1=A.r(a1,o," ")}if(B.Fz.p(0,a)){a0=$.a7U()
 a0=A.b_(A.r(a1,a0,""),$.a4_(),t.A.a(s.a(new A.Td())),null)
 s=$.a3z()
 a1=A.r(a0,s,"\n")}a0=A.d([],t.s)
@@ -20054,7 +20068,7 @@ h=A.ahN(l,i)
 if(h.length===0){b0.U("entry without a stem")
 continue}g=B.b.t(B.b.F(m,110))
 f=B.a.gB(i)
-e=B.GP.p(0,f)
+e=B.GO.p(0,f)
 if(e){d=A.e_(i,1,b2)
 c=d==null?"":d}else c=""
 b=A.e_(i,e?3:1,b2)
@@ -20183,7 +20197,7 @@ for(p=b8.length,o=t.SN,k=l.b,j=t.Q,i=t.T,h=0;h<b8.length;b8.length===p||(0,A.k)(
 f=A.ae(new A.A(r,j.a(new A.T2(g)),i),q)
 if(!k.test(g)||f==null||n.I(g))throw A.f(A.W("Unknown or duplicate Wroot chunk: "+g,b4,b4))
 n.l(0,g,"wroot-bonaventure."+f.toLowerCase())
-m.l(0,g,A.d([],o))}for(r=[new A.V(b9,B.oQ,"citation"),new A.V(b7,B.oB,"authority")],p=r.length,e=0,d=0,h=0;h<p;++h){o=r[h]
+m.l(0,g,A.d([],o))}for(r=[new A.V(b9,B.oQ,"citation"),new A.V(b7,B.oA,"authority")],p=r.length,e=0,d=0,h=0;h<p;++h){o=r[h]
 c=o.c
 for(o=A.WE(o.a,o.b),k=o.$ti,o=new A.a8(o.a(),k.h("a8<1>")),j=c==="citation",k=k.c;o.j();){i=o.b
 if(i==null)i=k.a(i)
@@ -20897,7 +20911,7 @@ Za(a){return a.length>5&&A.aY(B.d.a_(a,1,5),0,null)==="7zXZ"},
 aa7(a,b){var s=A.cF(A.aY(a,0,null)),r=B.a.p(s,1473)||B.a.p(s,1474),q=A.l(b)
 return new A.A(b,q.h("n(1)").a(new A.yJ(s,r)),q.h("A<1>"))},
 aa6(a){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=A.d([],t.PR)
-for(s=new A.di(a),r=t.t,q=0;s.j();){p=s.d
+for(s=new A.dj(a),r=t.t,q=0;s.j();){p=s.d
 q+=p>65535?2:1
 o=!0
 if(p!==173)if(!(p>=8203&&p<=8207))if(!(p>=8234&&p<=8238))o=p>=8288&&p<=8297||p===65279
@@ -21386,7 +21400,7 @@ s=4
 return A.z(n.wP(t.H),$async$nS)
 case 4:if(d.a)A.m(B.m)
 l=b.b.D(0)+" answered "+o
-if(!B.G2.p(0,o))throw A.f(A.ep(l))
+if(!B.G1.p(0,o))throw A.f(A.ep(l))
 n=p.e.i(0,"retry-after")
 k=A.aH(n==null?"":n,null)
 throw A.f(new A.qp(l,new A.eg(1e6*B.c.cv(k==null?0:k,0,60))))
@@ -21927,7 +21941,7 @@ case 5:c7=B.a.aj(b,0,new A.Pf(),n)
 d7=b.length,c8=0,l=0
 case 6:if(!(l<b.length)){s=8
 break}d8=b[l].a
-c9=J.Q(d8[2])===1?1:J.dx(d8[2])
+c9=J.Q(d8[2])===1?1:J.dy(d8[2])
 d0=J.ed(d8[2])
 d1=B.b.M(d8[1],"pos_emb")
 d2=0
@@ -22156,7 +22170,7 @@ s=4
 break A}e2=e1>=e2
 e1=e2}else e1=!0
 if(e1)continue
-if(J.Q(a.b)!==1){e1=J.dx(a.b)
+if(J.Q(a.b)!==1){e1=J.dy(a.b)
 e2=J.ed(a.b)
 if(typeof e1!=="number"){q=e1.aZ()
 n=[1]
@@ -22196,7 +22210,7 @@ n=[1]
 s=4
 break A}a4=J.ag(a5,e2-1)}if(!e1){c=A.ar("Pattern matching error")
 throw A.f(c)}if(J.cc(a3))e9=1
-else{e1=J.dx(a3)
+else{e1=J.dy(a3)
 e2=a1==="position_embd.weight"?l:0
 if(typeof e1!=="number"){q=e1.aT()
 n=[1]
@@ -22252,7 +22266,7 @@ s=11
 return A.z(g.$1(b5.a[0]),$async$f5)
 case 11:b6=b5.a[1]==="token_embd.weight"?j:null
 if(b6!=null)a8=f6.$1("vocab_size")
-else a8=J.Q(b5.a[2])===1?1:J.dx(b5.a[2])
+else a8=J.Q(b5.a[2])===1?1:J.dy(b5.a[2])
 b7=a8
 b8=J.ed(b5.a[2])
 b9=0
@@ -23186,7 +23200,7 @@ B.a.k(l,g[j].c)
 j=h}if(!(k<a.length))return A.a(a,k)
 B.a.k(l,a[k])}for(;s=g.length,j<s;++j){if(!(j>=0))return A.a(g,j)
 B.a.k(l,g[j].c)}return new A.mt(A.aY(l,0,null),k)},
-a8S(a){return B.Gi.p(0,A.y(a))},
+a8S(a){return B.Gh.p(0,A.y(a))},
 ab5(a,b,c){var s,r,q,p=A.a4(t.S)
 for(s=a.length,r=0;q=a.length,r<q;a.length===s||(0,A.k)(a),++r)p.v(0,a[r])
 if(q===0||b.a===0)A.m(B.i8)
@@ -23346,7 +23360,7 @@ e=g.b
 d=g.c
 if(f===1){if(e!==2||!q.b(d))throw A.f(B.U)
 p.a(d)
-j=new A.du(!1).c3(d,0,null,!0)}else if(f===2){if(e!==5)throw A.f(B.U)
+j=new A.dv(!1).c3(d,0,null,!0)}else if(f===2){if(e!==5)throw A.f(B.U)
 A.aU(d)
 i=d}else if(f===3){if(e!==0)throw A.f(B.U)
 A.y(d)
@@ -23664,7 +23678,7 @@ for(s=b.length,n=b.$flags|0,r=c,p=0;p<e;++p,r+=d){if(!(r<s))return A.a(b,r)
 l=b[r]
 n&2&&A.t(b)
 b[r]=l*m}},
-dk:function dk(a,b){this.a=a
+dl:function dl(a,b){this.a=a
 this.b=b},
 BU:function BU(a,b,c,d){var _=this
 _.a=a
@@ -23819,7 +23833,7 @@ this.b=b},
 yB(a,b){var s=new Uint8Array(0),r=$.a2q()
 if(!r.b.test(a))A.m(A.dX(a,"method","Not a valid method"))
 r=t.N
-return new A.pp(B.j,s,a,b,A.dC(new A.tD(),new A.tE(),r,r))},
+return new A.pp(B.j,s,a,b,A.dD(new A.tD(),new A.tE(),r,r))},
 pp:function pp(a,b,c,d,e){var _=this
 _.x=a
 _.y=b
@@ -24179,7 +24193,7 @@ fy:function fy(){},
 bG:function bG(a,b,c){this.c=a
 this.a=b
 this.b=c},
-dm:function dm(a,b){this.a=a
+dn:function dn(a,b){this.a=a
 this.b=b},
 ih:function ih(){},
 q0:function q0(){},
@@ -24367,7 +24381,7 @@ this.b=b},
 q3:function q3(a){this.a=a},
 HI:function HI(){},
 lL(a,b){return new A.lK(a,a,b.h("lK<0>"))},
-rx(a,b){return new A.dv(A.a4(t.u),A.d([],b.h("v<0>")),a,b.h("dv<0>"))},
+rx(a,b){return new A.dw(A.a4(t.u),A.d([],b.h("v<0>")),a,b.h("dw<0>"))},
 lK:function lK(a,b,c){var _=this
 _.b=a
 _.d=_.c=$
@@ -24375,7 +24389,7 @@ _.a=b
 _.$ti=c},
 CJ:function CJ(a,b){this.a=a
 this.b=b},
-dv:function dv(a,b,c,d){var _=this
+dw:function dw(a,b,c,d){var _=this
 _.a=a
 _.b=b
 _.c=c
@@ -24452,7 +24466,7 @@ _.r$=d
 _.e$=e
 _.f$=f
 _.d$=g},
-dl:function dl(a,b,c,d,e,f,g,h){var _=this
+dm:function dm(a,b,c,d,e,f,g,h){var _=this
 _.e=a
 _.w$=b
 _.x$=c
@@ -24542,7 +24556,7 @@ return Math.max(c.a(a),c.a(b))},
 a8G(a){var s,r,q=a.length,p=0
 for(;;){if(!(p<q&&p<4))break
 if(p<3){if(!(p<q))return A.a(a,p)
-s=a[p]===B.lO[p]}else{if(!(p<q))return A.a(a,p)
+s=a[p]===B.lN[p]}else{if(!(p<q))return A.a(a,p)
 r=a[p]
 s=r>48&&r<=57}if(!s)return!0;++p}return!1},
 ahk(a,b,c,d,e,f,g,h){var s,r,q,p,o=g-3*h
@@ -24863,7 +24877,7 @@ s=a7.a
 r=s.a.f
 q=t.s
 p=A.d([],q)
-for(o=t.N,n=A.dg(s.b9("text"),o),m=n.length,l=0;l<m;++l)p.push(A.c7(n[l],r))
+for(o=t.N,n=A.dh(s.b9("text"),o),m=n.length,l=0;l<m;++l)p.push(A.c7(n[l],r))
 q=A.d([],q)
 for(n=a8.b,m=a6.b,a6=a6.c,k=a6.length,j=0;j<n;++j){if(!(j<k))return A.a(a6,j)
 q.push(A.c7(m.i(0,a6[j]),r))}i=A.a21(p,q)
@@ -25500,7 +25514,7 @@ return this.uV(a,b)},
 uV(a,b){if(b>31)return 0
 return a>>>b},
 gbq(a){return A.fP(t.o)},
-$idy:1,
+$idz:1,
 $iw:1,
 $ibv:1}
 J.j6.prototype={
@@ -25640,7 +25654,7 @@ gbq(a){return A.fP(t.N)},
 gn(a){return a.length},
 $icJ:1,
 $ibj:1,
-$idy:1,
+$idz:1,
 $ii0:1,
 $ic:1}
 A.jA.prototype={
@@ -25722,7 +25736,7 @@ return A.hD(J.eI(this.gbQ(),b),s.c,s.y[1])},
 aQ(a,b){var s=A.l(this)
 return A.hD(J.hx(this.gbQ(),b),s.c,s.y[1])},
 aG(a,b){return A.l(this).y[1].a(J.iM(this.gbQ(),b))},
-gB(a){return A.l(this).y[1].a(J.dx(this.gbQ()))},
+gB(a){return A.l(this).y[1].a(J.dy(this.gbQ()))},
 gC(a){return A.l(this).y[1].a(J.ed(this.gbQ()))},
 ga3(a){return A.l(this).y[1].a(J.to(this.gbQ()))},
 p(a,b){return J.fa(this.gbQ(),b)},
@@ -25737,7 +25751,7 @@ A.m1.prototype={$iak:1}
 A.lY.prototype={
 i(a,b){return this.$ti.y[1].a(J.ag(this.a,b))},
 l(a,b,c){var s=this.$ti
-J.dw(this.a,b,s.c.a(s.y[1].a(c)))},
+J.dx(this.a,b,s.c.a(s.y[1].a(c)))},
 sn(a,b){J.a8v(this.a,b)},
 k(a,b){var s=this.$ti
 J.aQ(this.a,s.c.a(s.y[1].a(b)))},
@@ -25947,7 +25961,7 @@ A.c0.prototype={
 gq(a){return new A.l2(J.q(this.a),this.b,A.l(this).h("l2<1,2>"))},
 gn(a){return J.Q(this.a)},
 gY(a){return J.cc(this.a)},
-gB(a){return this.b.$1(J.dx(this.a))},
+gB(a){return this.b.$1(J.dy(this.a))},
 gC(a){return this.b.$1(J.ed(this.a))},
 ga3(a){return this.b.$1(J.to(this.a))},
 aG(a,b){return this.b.$1(J.iM(this.a,b))}}
@@ -26079,7 +26093,7 @@ gaz(a){return J.fb(this.a)||J.fb(this.b)},
 p(a,b){return J.fa(this.a,b)||J.fa(this.b,b)},
 gB(a){var s=J.q(this.a)
 if(s.j())return s.gm()
-return J.dx(this.b)},
+return J.dy(this.b)},
 gC(a){var s,r=J.q(this.b)
 if(r.j()){s=r.gm()
 while(r.j())s=r.gm()
@@ -26090,7 +26104,7 @@ if(b<q)return r.aG(s,b)
 return J.iM(this.b,b-q)},
 gB(a){var s=this.a,r=J.a1(s)
 if(r.gaz(s))return r.gB(s)
-return J.dx(this.b)},
+return J.dy(this.b)},
 gC(a){var s=this.b,r=J.a1(s)
 if(r.gaz(s))return r.gC(s)
 return J.ed(this.a)},
@@ -26135,7 +26149,7 @@ A.eh.prototype={
 gn(a){return J.Q(this.a)},
 gY(a){return J.cc(this.a)},
 gaz(a){return J.fb(this.a)},
-gB(a){return new A.h(this.b,J.dx(this.a))},
+gB(a){return new A.h(this.b,J.dy(this.a))},
 ga3(a){return new A.h(this.b,J.to(this.a))},
 aG(a,b){return new A.h(b+this.b,J.iM(this.a,b))},
 p(a,b){var s,r,q,p=null,o=null,n=!1
@@ -26325,7 +26339,7 @@ A.n7.prototype={$r:"+score,source,target(1,2,3)",$s:103}
 A.f1.prototype={$r:"+source,sure,word(1,2,3)",$s:104}
 A.n8.prototype={$r:"+source,translation,weight(1,2,3)",$s:105}
 A.n9.prototype={$r:"+source,translation,width(1,2,3)",$s:106}
-A.dt.prototype={$r:"+(1,2,3,4)",$s:107}
+A.du.prototype={$r:"+(1,2,3,4)",$s:107}
 A.iA.prototype={$r:"+a,b,c,d(1,2,3,4)",$s:108}
 A.na.prototype={$r:"+absent,place,row,twice(1,2,3,4)",$s:109}
 A.nb.prototype={$r:"+add,read,sources,text(1,2,3,4)",$s:110}
@@ -26762,7 +26776,7 @@ for(s=0;s<l;++s)j[s]=s
 if(n!==""){r=n.split(",")
 s=r.length
 for(q=l;s>0;){--q;--s
-B.a.l(j,q,r[s])}}return A.dg(j,k)}}
+B.a.l(j,q,r[s])}}return A.dh(j,k)}}
 A.ap.prototype={
 eC(){return[this.a,this.b]},
 a0(a,b){if(b==null)return!1
@@ -27022,7 +27036,7 @@ if(r-e<s)throw A.f(A.ar("Not enough elements"))
 if(e!==0||r!==s)d=d.subarray(e,e+s)
 a.set(d,b)},
 $icJ:1,
-$idB:1}
+$idC:1}
 A.h1.prototype={
 i(a,b){A.eB(b,a,a.length)
 return a[b]},
@@ -27079,7 +27093,7 @@ return a[b]},
 a_(a,b,c){return new Int32Array(a.subarray(b,A.dQ(b,c,a.length)))},
 aC(a,b){return this.a_(a,b,null)},
 $ibj:1,
-$idA:1}
+$idB:1}
 A.pc.prototype={
 gbq(a){return B.HC},
 i(a,b){A.eB(b,a,a.length)
@@ -27396,8 +27410,8 @@ shk(a){this.b=t.Z.a(a)},
 $ifW:1,
 $ii4:1,
 $ikc:1,
+$idr:1,
 $idq:1,
-$idp:1,
 $ibL:1}
 A.ny.prototype={
 er(){if((this.c&2)!==0)return new A.d0(u.c)
@@ -27450,7 +27464,7 @@ j.a(a)
 o=k.a
 s=--o.b
 r=o.a
-if(r!=null){J.dw(r,k.b,a)
+if(r!=null){J.dx(r,k.b,a)
 if(J.a_(s,0)){q=A.d([],j.h("v<0>"))
 for(o=r,n=o.length,m=0;m<o.length;o.length===n||(0,A.k)(o),++m){p=o[m]
 l=p
@@ -27778,7 +27792,7 @@ f4(a,b){return this.b1(a,b,null,null)},
 xt(a,b){return this.b1(a,null,null,b)}}
 A.pz.prototype={}
 A.hg.prototype={
-gfv(){return new A.dn(this,A.l(this).h("dn<1>"))},
+gfv(){return new A.dp(this,A.l(this).h("dp<1>"))},
 gjj(){return(this.b&4)!==0},
 gui(){var s,r=this
 if((r.b&8)===0)return A.l(r).h("dL<1>?").a(r.a)
@@ -27895,8 +27909,8 @@ shk(a){this.r=t.Z.a(a)},
 $ifW:1,
 $ii4:1,
 $ikc:1,
+$idr:1,
 $idq:1,
-$idp:1,
 $ibL:1}
 A.Gm.prototype={
 $0(){A.t5(this.a.d)},
@@ -27918,11 +27932,11 @@ d1(a,b){this.gc5().dX(new A.jB(a,b))},
 dr(){this.gc5().dX(B.b2)}}
 A.e6.prototype={}
 A.ke.prototype={}
-A.dn.prototype={
+A.dp.prototype={
 gai(a){return(A.ji(this.a)^892482866)>>>0},
 a0(a,b){if(b==null)return!1
 if(this===b)return!0
-return b instanceof A.dn&&b.a===this.a}}
+return b instanceof A.dp&&b.a===this.a}}
 A.fC.prototype={
 iw(){return this.w.lM(this)},
 cY(){this.w.lN(this)},
@@ -28054,8 +28068,8 @@ else q.cZ()
 p=(q.e&4294967231)>>>0
 q.e=p}if((p&128)!==0&&p<256)q.r.fq(q)},
 $ien:1,
-$idq:1,
-$idp:1}
+$idr:1,
+$idq:1}
 A.DC.prototype={
 $0(){this.b.fG(this.a.a)},
 $S:3}
@@ -28098,7 +28112,7 @@ A.fE.prototype={
 sf7(a){this.a=t.id.a(a)},
 gf7(){return this.a}}
 A.fD.prototype={
-jq(a){this.$ti.h("dp<1>").a(a).dq(this.b)}}
+jq(a){this.$ti.h("dq<1>").a(a).dq(this.b)}}
 A.jB.prototype={
 jq(a){a.d1(this.b,this.c)}}
 A.qu.prototype={
@@ -28108,7 +28122,7 @@ sf7(a){throw A.f(A.ar("No events after a done."))},
 $ifE:1}
 A.dL.prototype={
 fq(a){var s,r=this
-r.$ti.h("dp<1>").a(a)
+r.$ti.h("dq<1>").a(a)
 s=r.a
 if(s===1)return
 if(s>=1){r.a=1
@@ -28122,7 +28136,7 @@ A.G_.prototype={
 $0(){var s,r,q,p=this.a,o=p.a
 p.a=0
 if(o===3)return
-s=p.$ti.h("dp<1>").a(this.b)
+s=p.$ti.h("dq<1>").a(this.b)
 r=p.b
 q=r.gf7()
 p.b=q
@@ -28270,12 +28284,12 @@ rM(a){this.w.rN(this.$ti.c.a(a),this)},
 rS(a,b){var s
 t.l.a(b)
 s=a==null?A.c2(a):a
-this.w.$ti.h("dq<2>").a(this).bI(s,b)},
-rQ(){this.w.$ti.h("dq<2>").a(this).cS()}}
+this.w.$ti.h("dr<2>").a(this).bI(s,b)},
+rQ(){this.w.$ti.h("dr<2>").a(this).cS()}}
 A.mb.prototype={
 rN(a,b){var s,r,q,p,o,n=this.$ti
 n.c.a(a)
-n.h("dq<2>").a(b)
+n.h("dr<2>").a(b)
 s=null
 try{s=this.b.$1(a)}catch(p){r=A.b4(p)
 q=A.cG(p)
@@ -28518,8 +28532,8 @@ return-1}}
 A.Fd.prototype={
 $1(a){return this.a.b(a)},
 $S:15}
-A.dr.prototype={
-it(){return new A.dr(A.l(this).h("dr<1>"))},
+A.ds.prototype={
+it(){return new A.ds(A.l(this).h("ds<1>"))},
 gq(a){var s=this,r=new A.cP(s,s.r,A.l(s).h("cP<1>"))
 r.c=s.e
 return r},
@@ -29368,8 +29382,8 @@ k.b=m+1
 if(!(m<q))return A.a(s,m)
 s[m]=n&63|128}}}return o}}
 A.lE.prototype={
-P(a){return new A.du(this.a).c3(t.L.a(a),0,null,!0)}}
-A.du.prototype={
+P(a){return new A.dv(this.a).c3(t.L.a(a),0,null,!0)}}
+A.dv.prototype={
 c3(a,b,c,d){var s,r,q,p,o,n,m,l=this
 t.L.a(a)
 s=A.bs(b,c,J.Q(a))
@@ -29465,7 +29479,7 @@ if(s!==0)return s
 return B.c.ad(this.b,b.b)},
 D(a){var s=this,r=A.a8U(A.a9X(s)),q=A.or(A.a9V(s)),p=A.or(A.a9R(s)),o=A.or(A.a9S(s)),n=A.or(A.a9U(s)),m=A.or(A.a9W(s)),l=A.Ym(A.a9T(s)),k=s.b,j=k===0?"":A.Ym(k)
 return r+"-"+q+"-"+p+" "+o+":"+n+":"+m+"."+l+j},
-$idy:1}
+$idz:1}
 A.eg.prototype={
 a0(a,b){if(b==null)return!1
 return b instanceof A.eg&&this.a===b.a},
@@ -29481,7 +29495,7 @@ q=r<10?"0":""
 p=B.c.V(n,1e6)
 o=p<10?"0":""
 return s+m+":"+q+r+":"+o+p+"."+B.b.cl(B.c.D(n%1e6),6,"0")},
-$idy:1}
+$idz:1}
 A.qy.prototype={
 D(a){return this.bd()},
 $ic8:1}
@@ -29691,7 +29705,7 @@ s.b=null}},
 bA(){var s=this.b
 this.a=s==null?$.lg.$0():s}}
 A.bc.prototype={
-gq(a){return new A.di(this.a)},
+gq(a){return new A.dj(this.a)},
 gC(a){var s,r,q,p=this.a,o=p.length
 if(o===0)throw A.f(A.ar("No elements."))
 s=o-1
@@ -29701,7 +29715,7 @@ if((r&64512)===56320&&o>1){s=o-2
 if(!(s>=0))return A.a(p,s)
 q=p.charCodeAt(s)
 if((q&64512)===55296)return A.a_G(q,r)}return r}}
-A.di.prototype={
+A.dj.prototype={
 gm(){return this.d},
 j(){var s,r,q,p=this,o=p.b=p.c,n=p.a,m=n.length
 if(o===m){p.d=-1
@@ -29750,7 +29764,7 @@ r=s.length
 if(r!==0){if(0>=r)return A.a(s,0)
 r=s.charCodeAt(0)===47}else r=!1
 if(r)s=B.b.F(s,1)
-q=s.length===0?B.e:A.dg(new A.a6(A.d(s.split("/"),t.s),t.Ge.a(A.ahf()),t.Gf),t.N)
+q=s.length===0?B.e:A.dh(new A.a6(A.d(s.split("/"),t.s),t.Ge.a(A.ahf()),t.Gf),t.N)
 p.x!==$&&A.be()
 o=p.x=q}return o},
 gai(a){var s,r=this,q=r.y
@@ -29920,7 +29934,7 @@ s=A.d([],t.s)
 for(r=n.length,q=p;q<o;++q){if(!(q>=0&&q<r))return A.a(n,q)
 if(n.charCodeAt(q)===47){B.a.k(s,B.b.A(n,p,q))
 p=q+1}}B.a.k(s,B.b.A(n,p,o))
-return A.dg(s,t.N)},
+return A.dh(s,t.N)},
 l1(a){var s=this.d+1
 return s+a.length===this.e&&B.b.aN(this.a,a,s)},
 xY(){var s=this,r=s.r,q=s.a
@@ -30138,7 +30152,7 @@ return!0}}return!1},
 uy(a){var s,r,q,p
 for(s=!0,r=!0,q=0;q<6;++q){p=a.aW(8)
 if(p!==B.tQ[q])r=!1
-if(p!==B.o_[q])s=!1
+if(p!==B.nZ[q])s=!1
 if(!s&&!r)return-1}return r?0:2},
 uz(d6,d7){var s,r,q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1,a2,a3,a4,a5,a6,a7,a8,a9,b0,b1,b2,b3,b4,b5,b6,b7,b8,b9,c0,c1,c2,c3,c4,c5,c6,c7,c8,c9,d0,d1,d2=this,d3=4294967295,d4=d6.aW(1),d5=((d6.aW(8)<<8|d6.aW(8))<<8|d6.aW(8))>>>0
 d2.c=new Uint8Array(16)
@@ -32922,7 +32936,7 @@ q=B.kd[d]
 r.$flags&2&&A.t(r)
 r[d]=q
 q=n.b
-r=B.lU[d]
+r=B.lT[d]
 q.$flags&2&&A.t(q)
 q[d]=r
 r=n.c
@@ -32963,7 +32977,7 @@ r.$flags&2&&A.t(r)
 r[d]=2
 return 1
 case 2:r=n.d
-o=A.a1W(a,b,c,r,B.c2[d],B.mf[d])
+o=A.a1W(a,b,c,r,B.c2[d],B.me[d])
 q=o.c
 n.j3(s,d,r,o.b,q)
 r=n.a
@@ -34128,7 +34142,7 @@ h===$&&A.x()
 q=A.nV(h)
 s=1
 break
-case 12:h=B.a.i(B.oI,a3.$1(0))
+case 12:h=B.a.i(B.oH,a3.$1(0))
 g=a4.$1(1)
 c=J.a1(d8)
 b1=A.bz(c.i(d8,2))
@@ -35161,10 +35175,10 @@ s=o[l]
 if(!(s!==0))break
 A:{r=A.a_k(j,s)
 s=k.a(A.az(j,o[l],r))
-if(!J.a_(B.f.aa(new A.du(!1).c3(s,0,p,!0),p),b))break A
+if(!J.a_(B.f.aa(new A.dv(!1).c3(s,0,p,!0),p),b))break A
 q=A.fL(j,A.fL(j,r)+1)
 o=k.a(A.az(j,q,A.a_l(j,q)))
-return B.f.aa(new A.du(!1).c3(o,0,p,!0),p)}l=(l+1&m)>>>0}return p},
+return B.f.aa(new A.dv(!1).c3(o,0,p,!0),p)}l=(l+1&m)>>>0}return p},
 gn(a){return this.c}}
 A.oU.prototype={
 b3(a){return new A.a2(this.ya(a),t.Y)},
@@ -35228,17 +35242,17 @@ ly(a,b){var s,r,q
 t.vA.a(a)
 s=!1
 if(b>0){if(!(b<a.length))return A.a(a,b)
-if(B.Go.p(0,a[b].a)){r=a.length
+if(B.Gn.p(0,a[b].a)){r=a.length
 if(!(b<r))return A.a(a,b)
 if(!a[b].b){q=b-1
 if(!(q<r))return A.a(a,q)
-if(B.GL.p(0,a[q].a)){if(!(q<a.length))return A.a(a,q)
+if(B.GK.p(0,a[q].a)){if(!(q<a.length))return A.a(a,q)
 s=a[q].b}}}}return s},
 ki(a,b){var s
 t.vA.a(a)
 s=!1
 if(!this.ly(a,b)){if(!(b<a.length))return A.a(a,b)
-if(!B.Gu.p(0,a[b].a)){if(b>0){s=b-1
+if(!B.Gt.p(0,a[b].a)){if(b>0){s=b-1
 if(!(s<a.length))return A.a(a,s)
 s=B.ef.p(0,a[s].a)}}else s=!0}return s},
 qu(a){var s,r,q,p
@@ -35347,7 +35361,7 @@ i.c="conjunction/coordinating"
 i.f=A.ea(i.a)
 i.r="cc"
 i.x=j-1}if(i.f==="sum"&&i.d!=="AUX")i.c=i.d="AUX"
-if(i.d==="VERB"&&!B.FK.p(0,i.c)&&B.Fv.p(0,i.f))i.c="verb/deponent"}return 0
+if(i.d==="VERB"&&!B.FJ.p(0,i.c)&&B.Fu.p(0,i.f))i.c="verb/deponent"}return 0
 case 1:return b.c=p.at(-1),3}}}},
 $ibP:1}
 A.xj.prototype={}
@@ -35882,7 +35896,7 @@ if(typeof o!=="number")return o.aI()
 if(!(o<a))break
 q=n.bw()
 o=p.b(q)?B.at.a4(q):q
-J.dw(s,o,n.bw())
+J.dx(s,o,n.bw())
 o=r
 if(typeof o!=="number")return o.a6()
 r=o+1}return s}finally{--n.d}}}
@@ -36587,7 +36601,7 @@ c0=new A.dE(A.d([],a9))
 c0.df(b6)
 o=27
 return e3.b=null,1
-case 27:d1=A.a1X(j.$1(b7+"/moves"),B.mw,b1)
+case 27:d1=A.a1X(j.$1(b7+"/moves"),B.mv,b1)
 d2=A.YW(b0,c0,d1.length,3)
 b6=g.$1(c0)
 if(b6==null)c1=null
@@ -37084,7 +37098,7 @@ s=J.aL(f,t.f)
 g=t.N
 g=A.c5(A.a1l(b.e),g,g)
 g.l(0,"upos",b.d)
-for(r=t.CF,q=0;q<16;++q,s=o){p=B.nR[q]
+for(r=t.CF,q=0;q<16;++q,s=o){p=B.nQ[q]
 o=A.d([],r)
 for(n=J.q(s);n.j();){m=n.gm()
 l=m.i(0,p)
@@ -37145,7 +37159,7 @@ t6(a,b,c){var s,r,q,p=this
 t.do.a(b)
 s=new A.h(a,b)
 if(J.cc(b)){B.a.k(p.f,s)
-return}r=J.dx(c)
+return}r=J.dy(c)
 r.toString
 r=new A.tv(t.pE.a(r),s)
 q=p.b
@@ -37850,7 +37864,7 @@ for(r=g.length,f=0;f<r;++f){e=g[f]
 if(0>=e.length)return A.a(e,0)
 s.k(0,e[0])}break A}s=a1.b
 if(0>=s.length)return A.a(s,0)
-s=A.dD([s[0]],t.N)
+s=A.dg([s[0]],t.N)
 r=a1.b
 if(0>=r.length)return A.a(r,0)
 if(r[0]==="f")s.k(0,"s")
@@ -38973,7 +38987,7 @@ case 5:if(!(l<m.length)){p=7
 break}k=m[l]
 j=k.a
 p=8
-return a1.b=new A.dt([k.b,k.c,j>=0.5,j]),1
+return a1.b=new A.du([k.b,k.c,j>=0.5,j]),1
 case 8:case 6:m.length===a0||(0,A.k)(m),++l
 p=5
 break
@@ -39002,13 +39016,13 @@ case 14:p=isNaN(d)?15:17
 break
 case 15:c=k.a
 p=18
-return a1.b=new A.dt([g,f,c>=0.5,c]),1
+return a1.b=new A.du([g,f,c>=0.5,c]),1
 case 18:p=16
 break
 case 17:p=d>1e-8?19:20
 break
 case 19:p=21
-return a1.b=new A.dt([g,f,!1,d]),1
+return a1.b=new A.du([g,f,!1,d]),1
 case 21:case 20:case 16:case 13:case 10:m.length===a0||(0,A.k)(m),++l
 p=9
 break
@@ -39021,7 +39035,7 @@ case 25:g=B.c.aH(e,i)
 f=B.c.T(e,i)
 a0=a0>=0.1||h.p(0,e)
 p=27
-return a1.b=new A.dt([g,f,a0,q[e]]),1
+return a1.b=new A.du([g,f,a0,q[e]]),1
 case 27:case 26:case 23:++e
 p=22
 break
@@ -39946,8 +39960,8 @@ p=p>=0?new A.h(r+p,s.gm()):A.m(A.B())
 o=p.b
 if(q.p(0,o)){n=B.vq.i(0,o)
 if(n==null)n=o
-if(!B.a.p(j,n))B.a.k(j,n)}else if(p.a===0||B.FG.p(0,o))B.a.k(h,o===1649?1575:o)
-else B.a.k(i,o)}m=B.GN.p(0,J.dx(m))?"":A.c6(A.aY(h,0,null)).toLowerCase()
+if(!B.a.p(j,n))B.a.k(j,n)}else if(p.a===0||B.FF.p(0,o))B.a.k(h,o===1649?1575:o)
+else B.a.k(i,o)}m=B.GM.p(0,J.dy(m))?"":A.c6(A.aY(h,0,null)).toLowerCase()
 return new A.bY(l,m,A.Lp(j),i)},
 $S:166}
 A.Lr.prototype={
@@ -39966,7 +39980,7 @@ $S:9}
 A.bK.prototype={}
 A.h_.prototype={
 bd(){return"Marking."+this.b}}
-A.dh.prototype={}
+A.di.prototype={}
 A.wP.prototype={
 fO(a){var s=this.z,r=s.i(0,a)
 if(r==null){r=new A.wZ(this,a).$0()
@@ -40072,7 +40086,7 @@ B.a.Z(n,new A.x5())
 s=A.d([],t.tC)
 for(q=n.length,m=0;m<n.length;n.length===q||(0,A.k)(n),++m){l=n[m]
 s.push(new A.bK(A.p3(b,A.d(l.a.split(","),r),!1,i),l.b,i,B.N,B.e,!1))}k=B.a.gB(s).a
-return new A.dh(a,k,c&&k===a?B.a8:B.a0,s,i)},
+return new A.di(a,k,c&&k===a?B.a8:B.a0,s,i)},
 k0(a,b){var s,r,q,p,o,n,m,l,k=this.b
 if(k!=="hebrew")return!1
 s=new A.wR(a)
@@ -40123,7 +40137,7 @@ a5=a3.b
 a3=a5.b
 a6=a3.index
 if(a6>a1){a7=B.b.A(d4,a1,a6)
-B.a.k(h,new A.dh(a7,a7,d3,B.V,d3))}a1=a6+a3[0].length
+B.a.k(h,new A.di(a7,a7,d3,B.V,d3))}a1=a6+a3[0].length
 a6=a4+1
 if(a6<r.length){if(!(a6>=0&&a6<g.length))return A.a(g,a6)
 a8=g[a6]}else a8=d3
@@ -40135,7 +40149,7 @@ a6=a3
 a6.toString
 a3=a3
 a3.toString
-B.a.k(h,new A.dh(a6,a3,B.a8,B.V,d3))
+B.a.k(h,new A.di(a6,a3,B.a8,B.V,d3))
 continue}b0=s.i(0,a4)
 if(f.b(b0)){b1=b0.a
 b2=e.a(b0.b)
@@ -40157,7 +40171,7 @@ b7=A.p3(a6,b3,b6,d3)
 if(0>=a3.length)return A.a(a3,0)
 a3=a3[0]
 a3.toString
-B.a.k(h,new A.dh(a3,b7,B.df,B.V,b1))
+B.a.k(h,new A.di(a3,b7,B.df,B.V,b1))
 continue}}if(0>=a3.length)return A.a(a3,0)
 b4=a3[0]
 b4.toString
@@ -40215,7 +40229,7 @@ a3.toString
 a7=A.d([new A.bK(B.a.gB(a6).a,c4,d3,B.N,B.e,!1)],a)
 for(b4=A.G(a6),b5=b4.h("aO<1>"),b8=new A.aO(a6,1,d3,b5),b8.aV(a6,1,d3,b4.c),b8=new A.U(b8,b8.gn(0),b5.h("U<X.E>")),b5=b5.h("X.E");b8.j();){a6=b8.d
 if(a6==null)a6=b5.a(a6)
-a7.push(new A.bK(a6.a,a6.b*c5,d3,B.N,B.e,!1))}B.a.k(h,new A.dh(a3,i.b,B.a0,a7,d3))
+a7.push(new A.bK(a6.a,a6.b*c5,d3,B.N,B.e,!1))}B.a.k(h,new A.di(a3,i.b,B.a0,a7,d3))
 continue}}c6=i.d
 if(d8&&c1!=null){a6=c1.a
 c7=c3.$1(a6)
@@ -40240,15 +40254,15 @@ if(a6!==a3[0]){a6=!0
 if(e0){a7=c1.b
 if(!(a7>(c6.length===0?0:B.a.gB(c6).b)))a6=(c6.length===0?0:B.a.gB(c6).b)>=d9}}else a6=!1}else a6=!1
 if(a6){a6=c1.a
-d1=A.dD([c3.$1(a6)],a0)
+d1=A.dg([c3.$1(a6)],a0)
 if(0>=a3.length)return A.a(a3,0)
 a3=a3[0]
 a3.toString
 a7=A.d([c1],a)
 for(b4=c8.length,p=0;p<c8.length;c8.length===b4||(0,A.k)(c8),++p){d0=c8[p]
 if(d1.k(0,c3.$1(d0.a)))a7.push(d0)}if(c1.b<d9)for(b4=J.q(c1.e);b4.j();){b5=b4.gm()
-if(d1.k(0,c3.$1(b5)))a7.push(new A.bK(b5,0,d3,B.N,B.e,!1))}B.a.k(h,new A.dh(a3,a6,B.aL,a7,d3))}else B.a.k(h,i)}if(a1<d4.length){s=B.b.F(d4,a1)
-B.a.k(h,new A.dh(s,s,d3,B.V,d3))}return h},
+if(d1.k(0,c3.$1(b5)))a7.push(new A.bK(b5,0,d3,B.N,B.e,!1))}B.a.k(h,new A.di(a3,a6,B.aL,a7,d3))}else B.a.k(h,i)}if(a1<d4.length){s=B.b.F(d4,a1)
+B.a.k(h,new A.di(s,s,d3,B.V,d3))}return h},
 xZ(a){return this.nx(a,B.V,!1,B.q4,!1,0.9,!1)},
 pr(a){var s,r,q,p,o,n,m,l
 t.kT.a(a)
@@ -40264,7 +40278,7 @@ break
 case"arabic":q=a5.r9(a7,a8,s)
 break
 default:q=a6
-break}if(q==null)q=new A.dh(a7,a7,s?B.a8:B.aM,B.V,a6)
+break}if(q==null)q=new A.di(a7,a7,s?B.a8:B.aM,B.V,a6)
 return q}p=new A.xc()
 q=A.l(r)
 o=q.h("aV<2>")
@@ -40285,7 +40299,7 @@ b=l.i(0,f+b0+2)
 if(b==null)b=0
 f=m.i(0,f+b1+2)
 if(f==null)f=0
-h.l(0,e,(b+c)/n*(f+c)/o/c)}if(h.a===0)return new A.dh(a7,a7,B.a8,B.V,a6)
+h.l(0,e,(b+c)/n*(f+c)/o/c)}if(h.a===0)return new A.di(a7,a7,B.a8,B.V,a6)
 if(a5.b==="arabic")A.YR(h)
 q=h.$ti
 a=new A.aV(h,q.h("aV<2>")).aY(0,new A.xa())*(k+0.5)/k
@@ -40296,7 +40310,7 @@ a1=a5.vj(a9,b1,b2)
 q=A.d([],t.tC)
 for(o=a0.length,a2=0;a2<a0.length;a0.length===o||(0,A.k)(a0),++a2){a3=a0[a2]
 q.push(new A.bK(A.p3(a8,A.d(a3.a.split(","),g),a1,a6),a3.b/a,a6,B.N,B.e,!1))}a4=B.a.gB(q).a
-return new A.dh(a7,a4,s&&a4===a7?B.a8:B.a0,q,a6)},
+return new A.di(a7,a4,s&&a4===a7?B.a8:B.a0,q,a6)},
 r9(a,b,c){var s,r,q,p,o,n,m,l,k,j,i,h,g,f=this,e=null
 t.ZP.a(b)
 s=f.b
@@ -40320,7 +40334,7 @@ i=A.p3(b,A.d(j.a.split(","),k),!1,e)
 j=j.b
 h=l?1:n
 s.push(new A.bK(i,0.8*j/h,e,B.N,B.e,!1))}g=B.a.gB(s).a
-return new A.dh(a,g,c&&g===a?B.a8:B.a0,s,e)},
+return new A.di(a,g,c&&g===a?B.a8:B.a0,s,e)},
 vj(a,b,c){return c&&!A.YS(this.w.i(0,b))&&!A.YS(this.x.i(0,a))}}
 A.wZ.prototype={
 $0(){var s,r,q,p,o,n=this.a,m=A.nO(this.b,n.b),l=A.x2(m)
@@ -41286,7 +41300,7 @@ a0=A.o(r,n)
 for(l=a.a,a1=l[0];a1<l[1];++a1){if(!(a1>=0&&a1<q.length))return A.a(q,a1)
 a5.eA(q[a1],a0)}a2=new A.Bk(a5,a0)
 a3=a2.$1(a)
-for(p=0;p<6;++p){k=m+B.o5[p]
+for(p=0;p<6;++p){k=m+B.o4[p]
 if(k<0||k>=s.length)continue
 if(!(k>=0&&k<s.length))return A.a(s,k)
 a4=a2.$1(s[k])
@@ -41406,7 +41420,7 @@ for(d=s.b,s=t.i,r=r.c,p=r.length,l=0;l<d;++l){if(!(l<p))return A.a(r,l)
 o=r[l]
 if(!(o<e.length))return A.a(e,o)
 o=e[o]
-if(o==null)o=B.Gp
+if(o==null)o=B.Go
 o=o.gq(o)
 while(o.j()){n=o.gm()
 j=f.Q
@@ -42044,7 +42058,7 @@ if(a1){if(!(a0<l))return A.a(o,a0)
 a1=r.i(0,o[a0])+" "}else{if(!(a0<l))return A.a(o,a0)
 a1=r.i(0,o[a0])}c.bZ(a2,a1)}++a0}}for(b1=b0.c,s=A.l(b1),b1=new A.U(b1,b1.gn(b1),s.h("U<R.E>")),r=t.s,s=s.h("R.E");b1.j();){q=b1.d
 if(q==null)q=s.a(q)
-if(B.FI.p(0,q)||B.b.M(q,"~"))continue
+if(B.FH.p(0,q)||B.b.M(q,"~"))continue
 if(B.b.u(q,"link:"))continue
 o=b0.K(q)
 o.toString
@@ -42479,7 +42493,7 @@ if(!A.p5(a).aK(0,s.gbn(s)))s=0.01
 else s=a.length>4?0.1:0.5}return s},
 k6(a,b){var s,r,q,p,o,n,m,l,k,j,i,h,g=this,f=null
 t.i9.a(b)
-if(b==null||B.GB.p(0,a))return f
+if(b==null||B.GA.p(0,a))return f
 t.BD.a(b)
 s=g.r
 r=!1
@@ -42762,7 +42776,7 @@ return a.b==="w"&&a.a==="v"},
 $S:66}
 A.xw.prototype={
 $1(a){t.Ou.a(a)
-return B.G1.p(0,a.b+":"+a.a)},
+return B.G0.p(0,a.b+":"+a.a)},
 $S:66}
 A.xL.prototype={
 $0(){var s=this.a,r=this.b
@@ -42850,7 +42864,7 @@ if(typeof k!=="number")return k.aZ()
 k=k*2e4<s}else k=!0
 if(k)continue
 if(p!=null)return j
-o=B.Fn.p(0,m.toLowerCase())||B.Ff.p(0,l)
+o=B.Fm.p(0,m.toLowerCase())||B.Ff.p(0,l)
 p=n}return o?p:j},
 $S:196}
 A.Pp.prototype={
@@ -42980,7 +42994,7 @@ q=o[r]
 if(s===q)return""
 for(o=this.b,n=o.length,p=s;p<q;++p){if(!(p<n))return A.a(o,p)
 if(o[p]>=128){n=t.L.a(A.az(o,s,q))
-return new A.du(!1).c3(n,0,null,!0)}}return A.aY(o,s,q)},
+return new A.dv(!1).c3(n,0,null,!0)}}return A.aY(o,s,q)},
 i(a,b){var s,r,q,p,o,n,m=this,l=m.a.length-1
 if(l<=4096){s=m.c
 if(s==null)s=m.c=A.af(l,null,!1,t.x)
@@ -43102,7 +43116,7 @@ p.a(n)
 m=n.i(0,"id")
 m.toString
 A.u(m)
-l=A.a8V(B.ot,o).i(0,n.i(0,"kind"))
+l=A.a8V(B.os,o).i(0,n.i(0,"kind"))
 if(l==null)l=B.ad
 s.push(new A.dH(m,l,A.bz(n.i(0,"name")),A.bz(n.i(0,"siglum")),A.bz(n.i(0,"base")),J.a_(n.i(0,"collated"),!0)))}k.ax!==$&&A.be()
 k.ax=s
@@ -44154,7 +44168,7 @@ p.br(a4,g,a3)
 if(r.$1(h))o.$3(h,a,c)}},
 $S:3}
 A.Sl.prototype={
-$1(a){return B.b.u(B.a.gC(J.V6(J.dx(t.a.a(a)),"=")).toUpperCase(),"N")},
+$1(a){return B.b.u(B.a.gC(J.V6(J.dy(t.a.a(a)),"=")).toUpperCase(),"N")},
 $S:21}
 A.Sp.prototype={
 $1(a){var s
@@ -44199,7 +44213,7 @@ r.l(0,"kind",a)
 if(a==="base")r.l(0,"shown","yes")
 r.l(0,"text",b)
 if(c!=null)r.l(0,"wit",c)
-r.l(0,"position",J.dx(q.d))
+r.l(0,"position",J.dy(q.d))
 if(n!=null)r.l(0,"strong",n)
 if(!o&&p.length>1){if(1>=p.length)return A.a(p,1)
 r.l(0,"morph",p[1])}B.a.k(q.b.at,new A.Y("reading",s,s+1,r))},
@@ -44211,7 +44225,7 @@ $S:1}
 A.bu.prototype={
 gne(){return this.a?A.ay(this.b+"/"+this.w.$0().a+".folio.gz",0,null):null}}
 A.O1.prototype={
-$0(){return new A.am("wroot-source-index","Bonaventure: Wroot citation and authority index","Bonaventure","Wroot source ledger (unverified editorial evidence)",null,"mul",A.aB("CC-BY-NC-4.0"),"Wilson Pruitt (Wroot Press), CC BY-NC 4.0",$.V_().gfI(),"dc2ae49383a88bda77b5db70f6cead340bc9e7cd","index",null,B.mh)},
+$0(){return new A.am("wroot-source-index","Bonaventure: Wroot citation and authority index","Bonaventure","Wroot source ledger (unverified editorial evidence)",null,"mul",A.aB("CC-BY-NC-4.0"),"Wilson Pruitt (Wroot Press), CC BY-NC 4.0",$.V_().gfI(),"dc2ae49383a88bda77b5db70f6cead340bc9e7cd","index",null,B.mg)},
 $S:5}
 A.O2.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p
@@ -44226,7 +44240,7 @@ case 1:return A.K(q,r)}})
 return A.L($async$$2,r)},
 $S:7}
 A.KW.prototype={
-$0(){return new A.am("moss-first-greek-reader-exocortex","A First Greek Reader (readings)","Charles Melville Moss","Exocortex transcription; exact print impression unconfirmed",null,"grc",A.aB("CC-BY-NC-4.0"),"Charles Melville Moss; Exocortex Ancient Greek transcription, CC BY-NC 4.0","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0/learning/tier-b/moss-first-greek-reader/source.json","f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0","plain",null,B.nk)},
+$0(){return new A.am("moss-first-greek-reader-exocortex","A First Greek Reader (readings)","Charles Melville Moss","Exocortex transcription; exact print impression unconfirmed",null,"grc",A.aB("CC-BY-NC-4.0"),"Charles Melville Moss; Exocortex Ancient Greek transcription, CC BY-NC 4.0","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0/learning/tier-b/moss-first-greek-reader/source.json","f307b7141fc9544b30aa4a0b83b2613ecd8e5ab0","plain",null,B.nj)},
 $S:5}
 A.KX.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f
@@ -44264,7 +44278,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.MH.prototype={
 $0(){var s=null
-return new A.am("sblgnt","Novum Testamentum Graece",s,"SBL Greek New Testament, with MACULA Greek morphology and glosses",s,"grc",A.aB("CC-BY-4.0"),"SBLGNT \xa9 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0. MACULA Greek Linguistic Datasets \xa9 Biblica, Inc., available at https://github.com/Clear-Bible/macula-greek/, CC BY 4.0. Glosses \xa9 Cherith Analytics, by Andi Wu, CC BY 4.0","https://github.com/Clear-Bible/macula-greek",s,"bible",s,B.nj)},
+return new A.am("sblgnt","Novum Testamentum Graece",s,"SBL Greek New Testament, with MACULA Greek morphology and glosses",s,"grc",A.aB("CC-BY-4.0"),"SBLGNT \xa9 2010 Society of Biblical Literature and Logos Bible Software, CC BY 4.0. MACULA Greek Linguistic Datasets \xa9 Biblica, Inc., available at https://github.com/Clear-Bible/macula-greek/, CC BY 4.0. Glosses \xa9 Cherith Analytics, by Andi Wu, CC BY 4.0","https://github.com/Clear-Bible/macula-greek",s,"bible",s,B.ni)},
 $S:5}
 A.MI.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h
@@ -44380,7 +44394,7 @@ case 1:return A.K(q,r)}})
 return A.L($async$$2,r)},
 $S:7}
 A.KD.prototype={
-$0(){return new A.am("lxx-swete","Septuaginta",null,"H. B. Swete, The Old Testament in Greek, with Morpheus morphology",null,"grc",A.aB("CC-BY-SA-4.0"),"Swete, transcribed by the Open Greek and Latin Project (First1KGreek), prepared by nathans/lxx-swete, CC BY-SA 4.0. Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0","https://github.com/nathans/lxx-swete",null,"bible","lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng;EZR,NEH=original",B.nZ)},
+$0(){return new A.am("lxx-swete","Septuaginta",null,"H. B. Swete, The Old Testament in Greek, with Morpheus morphology",null,"grc",A.aB("CC-BY-SA-4.0"),"Swete, transcribed by the Open Greek and Latin Project (First1KGreek), prepared by nathans/lxx-swete, CC BY-SA 4.0. Morphology: QuantForgeSoftware/lxx with Morpheus, CC BY-SA 4.0","https://github.com/nathans/lxx-swete",null,"bible","lxx;GEN,EXO,LEV,NUM,DEU,2SA,2KI,1CH,2CH,HOS,MIC,JOL,ZEC,MAL,EZK,ISA,DAN=eng;EZR,NEH=original",B.nY)},
 $S:5}
 A.KE.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f
@@ -44408,7 +44422,7 @@ case 1:return A.K(q,r)}})
 return A.L($async$$2,r)},
 $S:7}
 A.I9.prototype={
-$0(){return new A.am("bsb","Berean Standard Bible",null,"With the translation tables, which link every word to the Hebrew and Greek",null,"en",A.aB("LicenseRef-Public-Domain"),"The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. Dedicated to the public domain","https://bereanbible.com",null,"bible","eng",B.mD)},
+$0(){return new A.am("bsb","Berean Standard Bible",null,"With the translation tables, which link every word to the Hebrew and Greek",null,"en",A.aB("LicenseRef-Public-Domain"),"The Holy Bible, Berean Standard Bible, BSB is produced in cooperation with Bible Hub, Discovery Bible, unfoldingWord, Bible Aquifer, OpenBible.com, and the Berean Bible Translation Committee. Dedicated to the public domain","https://bereanbible.com",null,"bible","eng",B.mC)},
 $S:5}
 A.Ia.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p
@@ -44456,7 +44470,7 @@ case 1:return A.K(q,r)}})
 return A.L($async$$2,r)},
 $S:7}
 A.Ik.prototype={
-$0(){return new A.am("church.cic1917","1917 Codex iuris canonici \xb7 Canons 1\u20132414",null,"Atzeni \xb7 Rome 2007, without source notes",null,"la",A.aB("LicenseRef-Public-Domain"),"Historical Latin statutes (1917). P. Antonio Atzeni, Textus sine fontium annotatione, Rome 2007, www.internetsv.info. Internet Archive cic-1917, Public Domain Mark 1.0.","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917/canons.jsonl","9c82b9d59fbf3613c5984bf73a3037b9a4515cb5","plain",null,B.oJ)},
+$0(){return new A.am("church.cic1917","1917 Codex iuris canonici \xb7 Canons 1\u20132414",null,"Atzeni \xb7 Rome 2007, without source notes",null,"la",A.aB("LicenseRef-Public-Domain"),"Historical Latin statutes (1917). P. Antonio Atzeni, Textus sine fontium annotatione, Rome 2007, www.internetsv.info. Internet Archive cic-1917, Public Domain Mark 1.0.","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9c82b9d59fbf3613c5984bf73a3037b9a4515cb5/church/cic1917/canons.jsonl","9c82b9d59fbf3613c5984bf73a3037b9a4515cb5","plain",null,B.oI)},
 $S:5}
 A.Il.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o
@@ -44502,7 +44516,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.Nj.prototype={
 $0(){var s=null
-return new A.am("tatoeba-en-de","Tatoeba English and German",s,"Tatoeba: linked English and German sentences",s,"en",A.aB("CC-BY-2.0-FR"),"Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org","https://tatoeba.org",s,"plain",s,B.mL)},
+return new A.am("tatoeba-en-de","Tatoeba English and German",s,"Tatoeba: linked English and German sentences",s,"en",A.aB("CC-BY-2.0-FR"),"Tatoeba contributors, CC BY 2.0 FR, https://tatoeba.org","https://tatoeba.org",s,"plain",s,B.mK)},
 $S:5}
 A.Nk.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h
@@ -44514,7 +44528,7 @@ case 3:h=d
 i=A.d([],t.s)
 for(p=J.q(h),o=t.L;p.j();){n=p.gm()
 n=o.a(A.Vd().bL(n))
-i.push(new A.du(!1).c3(n,0,null,!0))}p=i.length
+i.push(new A.dv(!1).c3(n,0,null,!0))}p=i.length
 o=p===4
 m=null
 l=null
@@ -44582,7 +44596,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.IZ.prototype={
 $0(){var s=null
-return new A.am("edh","Epigraphic Database Heidelberg",s,"81,883 Latin and Greek inscriptions of the Roman empire, by province",s,"la",A.aB("CC-BY-4.0"),"Epigraphic Database Heidelberg; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","https://doi.org/10.5281/zenodo.7303886",s,"plain",s,B.nA)},
+return new A.am("edh","Epigraphic Database Heidelberg",s,"81,883 Latin and Greek inscriptions of the Roman empire, by province",s,"la",A.aB("CC-BY-4.0"),"Epigraphic Database Heidelberg; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","https://doi.org/10.5281/zenodo.7303886",s,"plain",s,B.nz)},
 $S:5}
 A.J_.prototype={
 $2(a,b){return this.o0(a,b)},
@@ -44627,7 +44641,7 @@ return B.b.ad(s.a(a).b,s.a(b).b)},
 $S:232}
 A.M3.prototype={
 $0(){var s=null
-return new A.am("quran","\u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645",s,"Tanzil, simple text with vowel signs",s,"ar",A.aB("LicenseRef-Tanzil-Verbatim"),"Tanzil Quran Text, \xa9 2007-2021 Tanzil Project, CC BY 3.0, https://tanzil.net","https://quran-json.risanb.com/text/simple/",s,"plain",s,B.lw)},
+return new A.am("quran","\u0627\u0644\u0642\u0631\u0622\u0646 \u0627\u0644\u0643\u0631\u064a\u0645",s,"Tanzil, simple text with vowel signs",s,"ar",A.aB("LicenseRef-Tanzil-Verbatim"),"Tanzil Quran Text, \xa9 2007-2021 Tanzil Project, CC BY 3.0, https://tanzil.net","https://quran-json.risanb.com/text/simple/",s,"plain",s,B.lv)},
 $S:5}
 A.M4.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p
@@ -44643,7 +44657,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.M5.prototype={
 $0(){var s=null
-return new A.am("bubenheim","Der edle Qur\u2019an","Frank Bubenheim, Nadeem Elyas",s,s,"de",A.aB("LicenseRef-QuranEnc"),"QuranEnc.com, translation of Frank Bubenheim and Dr. Nadeem Elyas","https://quranenc.com/en/browse/german_bubenheim",s,"plain",s,B.m8)},
+return new A.am("bubenheim","Der edle Qur\u2019an","Frank Bubenheim, Nadeem Elyas",s,s,"de",A.aB("LicenseRef-QuranEnc"),"QuranEnc.com, translation of Frank Bubenheim and Dr. Nadeem Elyas","https://quranenc.com/en/browse/german_bubenheim",s,"plain",s,B.m7)},
 $S:5}
 A.M6.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p
@@ -44778,7 +44792,7 @@ case 1:return A.K(q,r)}})
 return A.L($async$$2,r)},
 $S:7}
 A.IT.prototype={
-$0(){return new A.am("dodson-greek-lexicon","Greek\u2013English Lexicon of the New Testament","John Jeffrey Dodson","Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML",null,"grc",A.aB("CC0-1.0"),"John Jeffrey Dodson, Ulrik Sandborg-Petersen and Biblical Humanities, CC0 1.0",$.Xz().D(0),"b7d73c0eb3aa74f38e58e0106227c2fc009a7053","lexicon",null,B.lQ)},
+$0(){return new A.am("dodson-greek-lexicon","Greek\u2013English Lexicon of the New Testament","John Jeffrey Dodson","Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML",null,"grc",A.aB("CC0-1.0"),"John Jeffrey Dodson, Ulrik Sandborg-Petersen and Biblical Humanities, CC0 1.0",$.Xz().D(0),"b7d73c0eb3aa74f38e58e0106227c2fc009a7053","lexicon",null,B.lP)},
 $S:5}
 A.IU.prototype={
 $2(a0,a1){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a
@@ -44947,7 +44961,7 @@ b.b_()
 d=A.bN(c.a.a)!==f[1]}else d=!0
 if(d)throw A.f(A.W("Unverified GLTP source: "+f[2],null,null))
 k.a(e)
-a=B.C.P(new A.du(!1).c3(e,0,null,!0))
+a=B.C.P(new A.dv(!1).c3(e,0,null,!0))
 d=a.length
 if(d!==f[3])throw A.f(A.W("Incomplete GLTP source: "+f[2],null,null))
 if(l){A.adp(a4,a)
@@ -45105,7 +45119,7 @@ A.Kj.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m
 var $async$$2=A.H(function(c,d){if(c===1)return A.J(d,r)
 for(;;)switch(s){case 0:n=A.d([],t.B)
-for(p=t.s,o=0;o<4;++o)n.push(A.aT(null,"raw.githubusercontent.com",null,A.d(("M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/data/json/\u062c\u062f\u0648\u0644 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 "+B.o2[o]+".json").split("/"),p),null,null,"https",null))
+for(p=t.s,o=0;o<4;++o)n.push(A.aT(null,"raw.githubusercontent.com",null,A.d(("M-Bakni/arabic-morphology/1ec1d8e2bb36e7c1c850d733d784587b61859071/data/json/\u062c\u062f\u0648\u0644 \u0627\u0644\u0623\u0641\u0639\u0627\u0644 "+B.o1[o]+".json").split("/"),p),null,null,"https",null))
 m=A
 s=3
 return A.z(b.aR(n),$async$$2)
@@ -45117,7 +45131,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.Kk.prototype={
 $0(){var s=null
-return new A.am("odenet","OdeNet, Offenes Deutsches Wordnet",s,"Synonyms, wider and narrower terms, and English words with the same meaning",s,"de",A.aB("CC-BY-SA-4.0"),"Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. English words from the Open English WordNet 2025, CC BY 4.0","https://github.com/hdaSprachtechnologie/odenet",s,"lexicon",s,B.oe)},
+return new A.am("odenet","OdeNet, Offenes Deutsches Wordnet",s,"Synonyms, wider and narrower terms, and English words with the same meaning",s,"de",A.aB("CC-BY-SA-4.0"),"Melanie Siegel and Francis Bond, OdeNet 1.4, Hochschule Darmstadt, CC BY-SA 4.0. English words from the Open English WordNet 2025, CC BY 4.0","https://github.com/hdaSprachtechnologie/odenet",s,"lexicon",s,B.od)},
 $S:5}
 A.Kl.prototype={
 $0(){var s=null
@@ -45210,7 +45224,7 @@ return A.L($async$$2,r)},
 $S:7}
 A.LB.prototype={
 $0(){var s=this,r=null
-return new A.am(s.a,s.b,r,s.c,r,s.d,A.aB("CC-BY-SA-4.0"),s.e+". Text provided by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities, CC BY-SA 4.0. Converted for CrispFolio: one line for each meaning, other spellings lead to their article","https://github.com/PerseusDL/lexica",r,"lexicon",r,B.ns)},
+return new A.am(s.a,s.b,r,s.c,r,s.d,A.aB("CC-BY-SA-4.0"),s.e+". Text provided by Perseus Digital Library, http://www.perseus.tufts.edu, with funding from The National Endowment for the Humanities, CC BY-SA 4.0. Converted for CrispFolio: one line for each meaning, other spellings lead to their article","https://github.com/PerseusDL/lexica",r,"lexicon",r,B.nr)},
 $S:5}
 A.NO.prototype={
 $0(){var s,r,q=this,p=null,o=q.b,n="Wiktionary: "+q.c
@@ -45222,7 +45236,7 @@ return new A.am(q.a,n,p,"Meanings, etymology and related words, as of December 2
 $S:5}
 A.JJ.prototype={
 $0(){var s=null
-return new A.am(this.a,"Animals, plants and things of the Bible, by their "+this.b+" words",s,"UBS handbooks on fauna, flora and realia: 760 articles with advice for translators",s,this.c,A.aB("CC-BY-SA-4.0"),"Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible \xa9 United Bible Societies, 2025. Adapted from books by Edward R. Hope \xa9 2005, Robert Koops \xa9 2012 and Ray Pritz \xa9 2009 United Bible Societies. CC BY-SA 4.0",u.Z,s,"lexicon",s,B.mO)},
+return new A.am(this.a,"Animals, plants and things of the Bible, by their "+this.b+" words",s,"UBS handbooks on fauna, flora and realia: 760 articles with advice for translators",s,this.c,A.aB("CC-BY-SA-4.0"),"Animals in the Bible; Plants and Trees in the Bible; Human-made Things in the Bible \xa9 United Bible Societies, 2025. Adapted from books by Edward R. Hope \xa9 2005, Robert Koops \xa9 2012 and Ray Pritz \xa9 2009 United Bible Societies. CC BY-SA 4.0",u.Z,s,"lexicon",s,B.mN)},
 $S:5}
 A.JK.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p,o,n,m,l,k
@@ -45241,7 +45255,7 @@ $S:7}
 A.JP.prototype={
 $0(){var s=null,r=this.a,q=r==="en",p=q?"hottp":"hottp-"+r
 q=q?"Hebrew Old Testament Text Project":"Hebrew Old Testament Text Project, in French"
-return new A.am(p,q,s,"Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt",s,r,A.aB("CC-BY-SA-4.0"),"Preliminary and Interim Report on the Hebrew Old Testament Text Project \xa9 United Bible Societies 1973-1980, 2003-2023. CC BY-SA 4.0",u.Z,s,"commentary",s,B.oK)},
+return new A.am(p,q,s,"Preliminary and Interim Report: 4,515 places where the Hebrew text is in doubt",s,r,A.aB("CC-BY-SA-4.0"),"Preliminary and Interim Report on the Hebrew Old Testament Text Project \xa9 United Bible Societies 1973-1980, 2003-2023. CC BY-SA 4.0",u.Z,s,"commentary",s,B.oJ)},
 $S:5}
 A.JQ.prototype={
 $2(a,b){var s=0,r=A.M(t.U),q,p
@@ -45576,7 +45590,7 @@ $0(){var s,r,q=this.a,p=this.b,o=p.L(14)
 if(o==null)o=q.r
 s=t.N
 r=q.w
-if(B.Fm.p(0,q.a)){s=A.E(r,s)
+if(B.GR.p(0,q.a)){s=A.E(r,s)
 r=p.L(13)
 if(r!=null)s.push(r)}else{s=A.E(r,s)
 r=p.b
@@ -47207,7 +47221,7 @@ J.eH(p,q)}}},
 $S:12}
 A.QS.prototype={
 $1(a){var s=A.JM(A.u(a),!1)
-return B.Gk.p(0,s==null?null:s.a)},
+return B.Gj.p(0,s==null?null:s.a)},
 $S:1}
 A.QT.prototype={
 $1(a){return t.zJ.a(a).b===this.a.a.b},
@@ -47233,7 +47247,7 @@ if(s.length!==0){r=t.N
 B.a.k(q.at,new A.Y("head",p,p,A.a0(["text",B.a.E(s,"\n")],r,r)))}B.a.an(s)
 o.a=null},
 $S:3}
-A.ds.prototype={}
+A.dt.prototype={}
 A.I1.prototype={
 $1(a){return A.e("^[ \\t]*\\*\\*\\* ?"+a+" OF (?:THE|THIS) PROJECT GUTENBERG EBOOK[^\\n]*(?:\\n[^\\n]+)*?\\*\\*\\*",!1,!1,!0,!1)},
 $S:257}
@@ -47308,7 +47322,7 @@ break
 case 18:if(--s.b>0){p=4
 break}l=i.a(A.az(g,s.c,l+1))
 p=20
-return c.b=m.a(B.f.aa(new A.du(!1).c3(l,0,null,!0),null)),1
+return c.b=m.a(B.f.aa(new A.dv(!1).c3(l,0,null,!0),null)),1
 case 20:s.c=-1
 case 19:case 16:case 13:case 10:case 7:case 4:++s.d
 p=3
@@ -47480,7 +47494,7 @@ else{l=l.a
 k=new A.cQ(B.r)
 k.de(l,B.r,null,null)}l=k==null?null:k.ar()
 l=o.a(l==null?$.o_():l)
-j.push(new A.du(!1).c3(l,0,null,!0))}q=j
+j.push(new A.dv(!1).c3(l,0,null,!0))}q=j
 s=1
 break
 case 1:return A.K(q,r)}})
@@ -47657,14 +47671,14 @@ e=B.a.aL(g,j.c.a(k),0)
 d=j.c.a(A.fx(a1,A.d([new A.aZ(new A.ey("unit"),"part",B.G,a0),new A.aZ(new A.ey("n"),a.lo(),B.G,a0)],n),B.Y,a0))
 g=g.length
 if(e<0||e>g)A.m(A.bq(e,0,g,"index",a0))
-c=new A.dv(A.a4(p),A.d([],j.h("v<1>")),f,j.h("dv<1>"))
+c=new A.dw(A.a4(p),A.d([],j.h("v<1>")),f,j.h("dw<1>"))
 c.cK(0,d)
 c.dw(e)
 m=i}else if(j&&k.b.c==="ab"){if(a.f.length===0||m||A.acb(k))continue
 j=k.b$
 g=j.$ti
 e=g.c.a(A.fx(a1,A.d([new A.aZ(new A.ey("unit"),"part",B.G,a0),new A.aZ(new A.ey("n"),a.lo(),B.G,a0)],n),B.Y,a0))
-c=new A.dv(A.a4(p),A.d([],g.h("v<1>")),j,g.h("dv<1>"))
+c=new A.dw(A.a4(p),A.d([],g.h("v<1>")),j,g.h("dw<1>"))
 c.cK(0,e)
 c.dw(0)
 m=i}else if(j&&k.b.c==="div"){j=k.S("n",a0)
@@ -47674,7 +47688,7 @@ if(b==null)b=""
 if(b.length!==0){j=k.b$
 g=j.$ti
 e=g.c.a(A.fx("head",B.a6,A.d([new A.aX(b,a0)],o),a0))
-c=new A.dv(A.a4(p),A.d([],g.h("v<1>")),j,g.h("dv<1>"))
+c=new A.dw(A.a4(p),A.d([],g.h("v<1>")),j,g.h("dw<1>"))
 c.cK(0,e)
 c.dw(0)}}}}},
 lo(){var s=this.e.ah(this.f,new A.Hb(),new A.Hc()),r=this.f
@@ -48548,7 +48562,7 @@ b=A.ae(new A.A(c,b.h("n(1)").a(d.$ti.h("n(1)").a(new A.Rv())),b.h("A<1>")),k)
 a=b==null?a5:b.b
 if(a==null)continue
 a0=a==="r\u0101jam\u0101rta\u1e47\u1e0da.s\u016b.2.19"&&f==null
-if(l)g=g!=="quote"||!B.FC.p(0,f)
+if(l)g=g!=="quote"||!B.FB.p(0,f)
 else if(e)g=!a0&&!B.F5.p(0,f)
 else g=!0
 if(g)continue
@@ -48680,7 +48694,7 @@ b6=d==null?c0:J.Q(d)
 if(b6==null)b6=m.z
 if(a9&&q.gaz(q)){d=o.$1(a6)
 a9=A.d([],e)
-for(b0=A.dD([h],p),b0.v(0,q),b1=b0.$ti,b2=new A.cP(b0,b0.r,b1.h("cP<1>")),b2.c=b0.e,b1=b1.c;b2.j();){b0=b2.d
+for(b0=A.dg([h],p),b0.v(0,q),b1=b0.$ti,b2=new A.cP(b0,b0.r,b1.h("cP<1>")),b2.c=b0.e,b1=b1.c;b2.j();){b0=b2.d
 if(b0==null)b0=b1.a(b0)
 if(J.fa(k.$1(a6),b0))a9.push(b0)}a9=B.a.E(a9," ")
 b0=a6.S(c3,c0)
@@ -48985,7 +48999,7 @@ $S:0}
 A.S1.prototype={
 $1(a){return t.X.a(a).b.c==="l"},
 $S:0}
-A.dz.prototype={
+A.dA.prototype={
 b5(a,b){A.u(a)
 A.y(b)
 return this.b.ah(a,new A.vr(b),new A.vs(b))},
@@ -49821,7 +49835,7 @@ s=m.getUint32(l-(o?8:6),!0)
 r=o?m.getUint32(l-4,!0):m.getUint16(l-2,!0)
 if(r===0)return null
 o=q.e
-return new A.h(new A.dt([o,n,s,r]),new A.DT(p,o,n,q.f,q.r,s,r))},
+return new A.h(new A.du([o,n,s,r]),new A.DT(p,o,n,q.f,q.r,s,r))},
 $S:296}
 A.DT.prototype={
 $0(){var s,r,q=this,p=q.a,o=q.e
@@ -50301,7 +50315,7 @@ if(p instanceof A.aa)o.$1(p)
 else if(p instanceof A.aX||p instanceof A.ch)q.a+=p.a}},
 $S:12}
 A.Mg.prototype={
-$1(a){return B.GR.p(0,t.X.a(a).b.c)},
+$1(a){return B.GQ.p(0,t.X.a(a).b.c)},
 $S:0}
 A.HL.prototype={
 $1(a){return A.y(a)+1},
@@ -50355,7 +50369,7 @@ B.a.k(q.a,new A.jY(a,s.a.length))
 s.a+=a.a}else{s=a instanceof A.aa
 if(s&&B.am.p(0,a.b.c)){s=q.b
 B.a.k(q.a,new A.jY(a,s.a.length))
-s.a+="\n"}else if(s){s=!B.Gn.p(0,a.b.c)
+s.a+="\n"}else if(s){s=!B.Gm.p(0,a.b.c)
 if(s)q.b.a+="\x00"
 r=a.b$
 r.$ti.h("~(1)").a(q)
@@ -50376,7 +50390,7 @@ $1(a){return this.a.U("unknown entity &"+a+";")},
 $S:18}
 A.QJ.prototype={
 $1(a){t.X.a(a)
-return a.b.c==="div"&&a.W("type")==="edition"&&B.FT.p(0,a.W("subtype"))},
+return a.b.c==="div"&&a.W("type")==="edition"&&B.FS.p(0,a.W("subtype"))},
 $S:0}
 A.r0.prototype={
 fL(a){var s
@@ -50404,7 +50418,7 @@ if(n>o)B.a.k(s.at,new A.Y("\x00place",o,n,A.a0(["id",p],r,r)))
 else m.bi("\x00place",k.length,A.a0(["id",p],r,r))
 return}}m.iR(a,l)},
 iR(a,b){var s,r,q=this
-if(B.FE.p(0,b))return
+if(B.FD.p(0,b))return
 if(q.b!=null){A:{s=q.c
 r=""
 if(s!=null){s=s.i(0,a)
@@ -50445,7 +50459,7 @@ if(p)break A
 r=m
 break A}p=b2.ch
 if(p&&b9==="head")return
-if(B.Fr.p(0,b9))return b2.rf(b8,b9,r)
+if(B.Fq.p(0,b9))return b2.rf(b8,b9,r)
 if(b9!=="speaker")if(b9==="label"){o=A.e5(b8)
 o=(o==null?b3:o.b.c)==="said"
 l=o}else l=!1
@@ -50653,7 +50667,7 @@ q=b==="div"&&a.W("type")==="edition"
 if(!r)p=B.b.u(b,"div")&&s&&!i.x&&!q
 else p=!0
 o=i.x
-if(o&&s&&B.Fy.p(0,a.W("subtype"))){s=i.cx
+if(o&&s&&B.Fx.p(0,a.W("subtype"))){s=i.cx
 n=B.a.E(s,".")
 o=i.w
 m=o.i(0,n)
@@ -50835,12 +50849,12 @@ a4=c?b6:A.cI(h,d)
 if(a4!=null&&a4.a===p&&a4.b===e){h.toString
 B.a.sC(h,new A.k2(p+1,e,a4.c))}else if(!c)B.a.k(h,new A.k2(p+1,e,p))}}for(r=b5.dy,o=r.length,n=j.at,l=t.N,h=""+g,d=j.b,m=0;m<r.length;r.length===o||(0,A.k)(r),++m){a5=r[m]
 c=a5.a
-if(B.Gm.p(0,c[3])){B.a.k(n,A.WU(a5,g,f,q,B.a.gC(d)))
+if(B.Gl.p(0,c[3])){B.a.k(n,A.WU(a5,g,f,q,B.a.gC(d)))
 continue}a=c[3]
 if(a==="\x00place"&&f.length!==0){a0=c[2]
 a1=c[1]
 a2=c[0]
-a6=A.dC(b6,b6,l,l)
+a6=A.dD(b6,b6,l,l)
 a6.v(0,a2)
 a6.l(0,"first",h)
 a6.l(0,"behind",""+(g+f.length))
@@ -50860,7 +50874,7 @@ a=f[a8].a-a9
 b0=B.c.cv(c[2]-a9,0,a)
 b1=B.c.cv(c[1]-a9,b0,a)
 if(b0>0||b1<a){a=c[0]
-a0=A.dC(b6,b6,l,l)
+a0=A.dD(b6,b6,l,l)
 a0.v(0,a)
 a0.l(0,"from",""+b0)
 a0.l(0,"to",""+b1)
@@ -50873,11 +50887,11 @@ if(a1){if(!(a7<a))return A.a(f,a7)
 a=f[a7]
 a1=c[3]
 c=c[0]
-a6=A.dC(b6,b6,l,l)
+a6=A.dD(b6,b6,l,l)
 a6.v(0,c)
 a6.l(0,"at",""+(a0-a.c))
 B.a.k(n,new A.Y(a1,a2,a2,a6))}else{if(c[3]==="gap"&&a!==0&&a2===g&&a0<=B.a.gB(f).c){a=c[0]
-a0=A.dC(b6,b6,l,l)
+a0=A.dD(b6,b6,l,l)
 a0.v(0,a)
 a0.l(0,"at","0")
 b2=a0}else b2=c[0]
@@ -50901,7 +50915,7 @@ $S:0}
 A.GO.prototype={
 $1(a){var s
 t.u.a(a)
-if(a instanceof A.aa){if(!B.FL.p(0,a.b.c)){s=a.b$
+if(a instanceof A.aa){if(!B.FK.p(0,a.b.c)){s=a.b$
 B.a.R(s.a,s.$ti.h("~(1)").a(this))}}else if(a instanceof A.aX||a instanceof A.ch)this.a.a+=a.a},
 $S:17}
 A.GL.prototype={
@@ -50979,16 +50993,16 @@ A.GC.prototype={
 $1(a){return t.J8.a(a).a[3]==="note"},
 $S:129}
 A.GD.prototype={
-$1(a){return!B.Gx.p(0,t.J8.a(a).a[3])},
+$1(a){return!B.Gw.p(0,t.J8.a(a).a[3])},
 $S:129}
 A.Of.prototype={
-$1(a){return B.FB.p(0,t.V.a(a).a.gba())},
+$1(a){return B.FA.p(0,t.V.a(a).a.gba())},
 $S:26}
 A.HW.prototype={
 $1(a){var s,r,q
 t.u.a(a)
 if(a instanceof A.aa){s=a.b.c
-if(B.G_.p(0,s))return
+if(B.FZ.p(0,s))return
 if(B.e2.p(0,s)||new A.a5(new A.aj(a),t.K).N(0,A.ajM())){s=a.b$
 B.a.R(s.a,s.$ti.h("~(1)").a(this))
 return}}else if(!(a instanceof A.aX)&&!(a instanceof A.ch))return
@@ -51035,7 +51049,7 @@ if(a0!=null)d.push(a0)}}B.a.k(m,new A.h(h,d))
 l.v(0,d)
 continue}if("person"===g||"bibl"===g||"biblStruct"===g||"editor"===g||"org"===g){a1=A.ft(h)
 if(a1!=null)n.l(0,a1,A.zT(h,B.aU,a3,a3))}}},
-tb(a){return a.W("from")!=null||a.W("loc")!=null||B.Gg.p(0,this.w)||new A.a5(new A.cr(a),t.K).N(0,new A.A3())},
+tb(a){return a.W("from")!=null||a.W("loc")!=null||B.Gf.p(0,this.w)||new A.a5(new A.cr(a),t.K).N(0,new A.A3())},
 eM(a){return this.c.al(a.a,new A.zN(a))},
 vp(a){var s,r,q,p,o,n,m,l,k,j=null,i=A.ft(a)
 if(i==null){s=a.W("n")
@@ -51099,7 +51113,7 @@ if(a===o)a0.l(0,c8,"yes")
 if(a0.i(0,c9).length===0&&new A.a5(new A.aj(a),i).N(0,new A.Ah()))a0.l(0,"kind","missing")
 if(!a0.I(d0)){a2=A.VN(a)
 if((a2==null?c7:a2.b.c)==="wit"){a2.toString
-a0.l(0,d0,B.a.E(A.dj(A.aP(a2))," "))}}}a3=A.d([],l)
+a0.l(0,d0,B.a.E(A.dk(A.aP(a2))," "))}}}a3=A.d([],l)
 g=A.E(d2,q)
 e=g.length
 c=t.Rb
@@ -51149,7 +51163,7 @@ continue A}if(new A.a5(new A.aj(g),i).N(0,new A.An())){j.U("judgement on the ori
 continue A}c3=A.pD(g,!0,!1,!0,!1).b
 if(c3.length===0)continue A
 g=g.S("target",c7)
-g=A.dj(g==null?c7:g.b)
+g=A.dk(g==null?c7:g.b)
 e=A.G(g)
 e=new A.a6(g,e.h("F<c,c>?(1)").a(new A.Ao(h)),e.h("a6<1,F<c,c>?>"))
 if(new A.cC(e,q).geB()==null)B.a.k(m,c3)
@@ -51160,25 +51174,25 @@ case"witDetail":c6.rb(g,h,d2)
 break}}s=A.d([],p)
 for(r=a3.length,f=0;f<a3.length;a3.length===r||(0,A.k)(a3),++f){q=a3[f].i(0,"note")
 if(q!=null)s.push(q)}B.a.v(m,s)
-for(s=k.length,r=c6.r,f=0;f<k.length;k.length===s||(0,A.k)(k),++f)r.v(0,A.dj(k[f].i(0,d0)))
+for(s=k.length,r=c6.r,f=0;f<k.length;k.length===s||(0,A.k)(k),++f)r.v(0,A.dk(k[f].i(0,d0)))
 if(a3.length!==0&&d2.length===1&&!B.a.ga3(d2).a.I(d0))B.a.an(d2)
 for(s=d2.length,q=c6.d,p=c6.c,f=0;f<d2.length;d2.length===s||(0,A.k)(d2),++f){j=d2[f].a
 j.l(0,"app",n)
 i=d3.S("type",c7)
 c4=i==null?c7:i.b
 if(c4!=null)j.l(0,"type",c4)
-r.v(0,A.dj(j.i(0,d0)))
-for(j=A.dj(j.i(0,"source")),i=j.length,b4=0;b4<j.length;j.length===i||(0,A.k)(j),++b4){c5=j[b4]
+r.v(0,A.dk(j.i(0,d0)))
+for(j=A.dk(j.i(0,"source")),i=j.length,b4=0;b4<j.length;j.length===i||(0,A.k)(j),++b4){c5=j[b4]
 if(q.I(c5)||!p.I(c5)){h=q.i(0,c5)
 c6.eM(h==null?new A.dH(c5,B.aU,c7,c7,c7,!1):h)}}}s=A.d([],l)
 for(r=d2.length,f=0;f<d2.length;d2.length===r||(0,A.k)(d2),++f)s.push(d2[f].a)
 r=A.d([],t.kH)
 for(q=d2.length,f=0;f<d2.length;d2.length===q||(0,A.k)(d2),++f){p=d2[f].b
 r.push(A.pD(p,!0,p.b.c==="del",!1,!1).a)}return new A.nn([r,k,m,s,o])},
-k5(a){var s,r,q,p,o,n=null,m=new A.zB(a),l=m.$1("type"),k=A.fu(m.$1("hand")),j=B.a.E(A.dj(m.$1("wit"))," "),i=m.$1("source")
+k5(a){var s,r,q,p,o,n=null,m=new A.zB(a),l=m.$1("type"),k=A.fu(m.$1("hand")),j=B.a.E(A.dk(m.$1("wit"))," "),i=m.$1("source")
 if(i==null)i=n
 else{s=$.a2N()
-i=A.r(i,s,"")}r=B.a.E(A.dj(i)," ")
+i=A.r(i,s,"")}r=B.a.E(A.dk(i)," ")
 if(k!=null&&j.length===0)this.eM(new A.dH(k,B.ae,n,n,n,!1))
 i=t.N
 i=A.o(i,i)
@@ -51198,9 +51212,9 @@ if(s!=null)i.l(0,"cert",s)
 s=m.$1("varSeq")
 if(s!=null)i.l(0,"seq",s)
 p=m.$1("require")
-if(p!=null)i.l(0,"requires",B.a.E(A.dj(p)," "))
+if(p!=null)i.l(0,"requires",B.a.E(A.dk(p)," "))
 o=m.$1("exclude")
-if(o!=null)i.l(0,"excludes",B.a.E(A.dj(o)," "))
+if(o!=null)i.l(0,"excludes",B.a.E(A.dk(o)," "))
 return i},
 ra(a,b){var s,r,q,p,o,n,m,l,k=null
 t.hB.a(b)
@@ -51218,10 +51232,10 @@ if(p!=null)p.ah("parent",new A.zP(l),new A.zQ(l))}if(new A.a5(new A.aj(a),s).N(0
 rb(a,b,c){var s,r,q,p,o,n,m,l,k
 t.hB.a(b)
 t.dZ.a(c)
-s=B.a.E(A.dj(a.W("wit"))," ")
+s=B.a.E(A.dk(a.W("wit"))," ")
 r=a.W("type")
 if(r==null)r=""
-q=A.dj(a.W("target"))
+q=A.dk(a.W("target"))
 p=A.pE(a,!0,!1,!0,!1)
 if(B.bu.p(0,r)||r==="ambiguous"){o=t.N
 o=A.o(o,o)
@@ -51268,8 +51282,8 @@ q=B.a.gB(r).b
 p=B.a.gC(r).c
 o=""+ ++a.x
 n=t.N
-m=A.cA(A.dj(a1.W("hand")),n)
-m.v(0,A.dj(a1.W("change")))
+m=A.cA(A.dk(a1.W("hand")),n)
+m.v(0,A.dk(a1.W("change")))
 a.r.v(0,m)
 l=a0.at
 B.a.k(l,new A.Y("reading",q,p,A.a0(["text",a.d2(a0,q,p),"shown","yes","app",o],n,n)))
@@ -51383,13 +51397,13 @@ f=A.aH(f==null?"":f,null)
 f=(f==null?0:f)===0}else f=!0
 e=f?0:1
 d=(i?h:g)+e
-for(k=A.dj(k.i(0,"wit")),h=k.length,c=0;c<k.length;k.length===h||(0,A.k)(k),++c){b=k[c]
+for(k=A.dk(k.i(0,"wit")),h=k.length,c=0;c<k.length;k.length===h||(0,A.k)(k),++c){b=k[c]
 g=n.i(0,b)
 if(g==null){g=A.d([],l)
 n.l(0,b,g)}J.aQ(g,new A.mT(d,i,j))}}a=A.o(r,t.oT)
 for(b5=s.length,m=t.v,q=0;q<s.length;s.length===b5||(0,A.k)(s),++q){p=s[q]
 if(p.a!=="reading"||p.c<=p.b||p.d.i(0,"kind")==="missing")continue
-for(l=A.dj(p.d.i(0,"wit")),k=l.length,j=p.b,h=p.c,c=0;c<l.length;l.length===k||(0,A.k)(l),++c){b=l[c]
+for(l=A.dk(p.d.i(0,"wit")),k=l.length,j=p.b,h=p.c,c=0;c<l.length;l.length===k||(0,A.k)(l),++c){b=l[c]
 if(n.I(b)){g=a.i(0,b)
 if(g==null){g=A.d([],m)
 a.l(0,b,g)}B.a.k(g,new A.h(j,h))}}}a0=A.o(t.R,t.a)
@@ -51455,7 +51469,7 @@ r=j.$2(c,"ends")
 r.toString
 q=Math.max(s,A.hm(r))
 p=this.as
-if(p==null)p=this.as=A.dg(a.b9("text"),t.N)
+if(p==null)p=this.as=A.dh(a.b9("text"),t.N)
 o=A.d([],t.Fz)
 r=j.$2(b,"lead")
 r.toString
@@ -51488,7 +51502,7 @@ t.a.a(b)
 if(b.length===0)return B.k
 s=this.Q
 if(s==null){r=A.d([],t.s)
-for(q=A.dg(a.b9("text"),t.N),p=q.length,o=a.a.f,n=0;n<p;++n)r.push(A.c7(q[n],o))
+for(q=A.dh(a.b9("text"),t.N),p=q.length,o=a.a.f,n=0;n<p;++n)r.push(A.c7(q[n],o))
 this.Q=r
 s=r}r=A.d([],t.t)
 for(m=c.a,q=c.b,p=t.N,o=t.HZ;m+b.length<=q;++m){l=A.d([],o)
@@ -51501,7 +51515,7 @@ A.Af.prototype={
 $1(a){return B.Fd.p(0,t.X.a(a).b.c)},
 $S:0}
 A.A3.prototype={
-$1(a){return B.G3.p(0,t.X.a(a).b.c)},
+$1(a){return B.G2.p(0,t.X.a(a).b.c)},
 $S:0}
 A.A4.prototype={
 $1(a){return t.X.a(a).b.c==="revisionDesc"},
@@ -51542,8 +51556,8 @@ t.u.a(a)
 if(a instanceof A.aX||a instanceof A.ch)this.a.a+=a.a
 else{s=!1
 if(a instanceof A.aa){r=a.b.c
-if(!B.GI.p(0,r))s=!(r==="abbr"&&a.W("type")==="siglum")}if(s){s=this.a
-r=B.GG.p(0,a.b.c)?" ":""
+if(!B.GH.p(0,r))s=!(r==="abbr"&&a.W("type")==="siglum")}if(s){s=this.a
+r=B.GF.p(0,a.b.c)?" ":""
 s.a+=r
 r=a.b$
 B.a.R(r.a,r.$ti.h("~(1)").a(this))}}},
@@ -51553,7 +51567,7 @@ $2(a,b){var s,r,q,p,o,n,m,l
 t.J.a(b)
 for(s=B.a.gq(a.b$.a),r=new A.bR(s,t.y),q=t.X,p=this.b,o=t.N,n=this.a;r.j();){m=q.a(s.gm())
 l=m.b.c
-if(l==="rdgGrp"){l=A.dC(null,null,o,o)
+if(l==="rdgGrp"){l=A.dD(null,null,o,o)
 l.v(0,b)
 l.v(0,n.k5(m))
 this.$2(m,l)}else if(l==="lem"||l==="rdg"){l=A.o(o,o)
@@ -52136,13 +52150,13 @@ a4=B.b.t(A.r(c.charCodeAt(0)==0?c:c,b," "))
 b1.a=""
 if(d!=="x"&&a4.length!==0)B.a.k(h,new A.h(m.a.length,a4))
 if(b0.a==="verse")a7.e3(a3,e)
-d=""}else if(!B.G9.p(0,a0)){c=B.a.gB(a3.split("|"))
+d=""}else if(!B.G8.p(0,a0)){c=B.a.gB(a3.split("|"))
 b1.a+=c}continue}A:{if(("f"===a0||"fe"===a0||"x"===a0||"ef"===a0)&&!a1){if(b0.a==="heading")s.$0()
 d=a0
 break A}if("id"===a0){a7.eO()
 g=B.a.gB(B.b.ag(B.b.t(a3),A.e("\\s",!0,!1,!1,!1))).toUpperCase()
 b0.a=a8
-break A}c=g.length===0||B.Fu.p(0,g)
+break A}c=g.length===0||B.Ft.p(0,g)
 if(c)break A
 if("c"===a0){s.$0()
 a7.eO()
@@ -52331,9 +52345,9 @@ $1(a){var s,r,q,p,o=this
 if(a instanceof A.aX||a instanceof A.ch)o.a.a+=a.a
 else if(a instanceof A.aa){s=a.b.c
 if(s==="note")return
-if(B.Fx.p(0,s))o.a.a+=" "
+if(B.Fw.p(0,s))o.a.a+=" "
 for(r=a.b$.a,q=A.G(r),r=new J.b0(r,r.length,q.h("b0<1>")),q=q.c;r.j();){p=r.d
-o.$1(p==null?q.a(p):p)}if(B.Ge.p(0,s))o.a.a+=" "}},
+o.$1(p==null?q.a(p):p)}if(B.Gd.p(0,s))o.a.a+=" "}},
 $S:17}
 A.SZ.prototype={
 $0(){var s=this.a.a,r=A.e("\\s+",!0,!1,!1,!1)
@@ -52650,7 +52664,7 @@ A.Nh.prototype={
 $1(a){return B.b.t(A.u(a))},
 $S:10}
 A.Ni.prototype={
-$1(a){return B.Gt.p(0,B.b.t(A.u(a)))},
+$1(a){return B.Gs.p(0,B.b.t(A.u(a)))},
 $S:1}
 A.Tc.prototype={
 $1(a){this.a.U("remark of today left out")
@@ -52665,7 +52679,7 @@ n.bo(a+"#"+m+c)
 m=n.gac()
 s=n.gac()
 r=A.d([b,c],t.s)
-if(!B.GQ.p(0,d))r.push(d)
+if(!B.GP.p(0,d))r.push(d)
 q=t.N
 B.a.k(n.at,new A.Y("head",m,s,A.a0(["text",a,"morph",new A.A(r,t.Q.a(new A.T0()),t.T).E(0," "),"gloss",e],q,q)))
 q=A.o(q,q)
@@ -52766,7 +52780,7 @@ q=s}return q},
 xJ(a){var s,r,q,p,o,n,m=this.gfA().aF(0)
 B.a.bl(m)
 s=this.a.b
-r=A.dD([0,s],t.S)
+r=A.dg([0,s],t.S)
 for(q=1;q<a;++q)r.k(0,B.a.cw(m,new A.AX(B.c.aH(s*q,a)),new A.AY(this)))
 p=A.E(r,r.$ti.c)
 B.a.bl(p)
@@ -52870,19 +52884,19 @@ if(c9){c9=h.i(0,"name")
 c9.toString
 d7=d4.x
 d7=B.d9.i(0,d7==null?"":d7)
-J.dw(c9,d5,d7==null?"":d7)}if(o)continue
+J.dx(c9,d5,d7==null?"":d7)}if(o)continue
 c9=h.i(0,"lemma")
 c9.toString
-J.dw(c9,d5,a5?A.aiT(d6):d6)
+J.dx(c9,d5,a5?A.aiT(d6):d6)
 c9=h.i(0,"pos")
 c9.toString
 d7=d4.c
 if(d7==null)d7=""
 d8=B.uX.i(0,d7)
-J.dw(c9,d5,d8==null?d7.toLowerCase():d8)
+J.dx(c9,d5,d8==null?d7.toLowerCase():d8)
 c9=h.i(0,"morph")
 c9.toString
-J.dw(c9,d5,d4.d)
+J.dx(c9,d5,d4.d)
 e0=d4.f
 if(e0!=null){if(e0>>>0!==e0||e0>=c1.length){A.a(c1,e0)
 n=1
@@ -52892,12 +52906,12 @@ c9=h.i(0,"relation")
 c9.toString
 d7=d4.r
 if(d7==null)d7=""
-J.dw(c9,d5,d7.toLowerCase())
+J.dx(c9,d5,d7.toLowerCase())
 if(e0!==d3){c9=h.i(0,"head")
 c9.toString
 if(e0>>>0!==e0||e0>=c1.length){A.a(c1,e0)
 n=1
-break A}J.dw(c9,d5,""+c1[e0])}}case 10:b7=c2
+break A}J.dx(c9,d5,""+c1[e0])}}case 10:b7=c2
 n=9
 break
 case 11:if(o){h=h.i(0,"name")
@@ -53236,7 +53250,7 @@ o=b.h("e6<0>")
 r=new A.e6(p,p,p,p,o)
 r.bI(s.a,s.b)
 r.hU()
-return new A.dn(r,o.h("dn<1>"))}q=A.jx()
+return new A.dp(r,o.h("dp<1>"))}q=A.jx()
 o.a=o.b=null
 q.smR(A.Zg(new A.tV(o),new A.tW(o,this,q,a,new A.tZ(o),b),new A.tX(o),new A.tY(o),b))
 return q.bJ().gfv()}}
@@ -53363,7 +53377,7 @@ s=p}for(;;)switch(s){case 0:a=m.a
 a0=A.yB(a.a,a.b)
 a0.r.v(0,a.r)
 a=m.c
-i=A.dD([200],t.S)
+i=A.dg([200],t.S)
 h=m.d
 g=h!=null
 if(g)i.k(0,206)
@@ -54242,7 +54256,7 @@ var $async$$0=A.H(function(a,b){if(a===1)return A.J(b,r)
 for(;;)switch(s){case 0:o=p.c
 n=p.d
 s=3
-return A.z(A.nS(p.b,A.yB("GET",A.ay(p.a,0,null)),o,n,B.Gf),$async$$0)
+return A.z(A.nS(p.b,A.yB("GET",A.ay(p.a,0,null)),o,n,B.Ge),$async$$0)
 case 3:m=b.w.fg(o)
 o=n.j2(m,t.L)
 q=o
@@ -54893,7 +54907,7 @@ e=a6.c
 if(4>a8-e)A.m(B.P)
 e+=4
 a6.c=e
-B.a.k(k,new A.dt([j,i,h,p.getUint32(e-4,!0)*4294967296+f]))}d=o.i(0,"general.alignment")
+B.a.k(k,new A.du([j,i,h,p.getUint32(e-4,!0)*4294967296+f]))}d=o.i(0,"general.alignment")
 c=A.bJ(d)&&d>0?d:32
 b=B.c.aH(a6.c+c-1,c)*c
 for(p=k.length,o=a6.e,l=t.S,i=a8-b,a=0;a<k.length;k.length===p||(0,A.k)(k),++a){h=k[a].a
@@ -55440,7 +55454,7 @@ case 9:p=12
 return c8.b=null,1
 case 12:p=10
 break
-case 11:b7=A.dC(null,null,k,c7)
+case 11:b7=A.dD(null,null,k,c7)
 A.YP(b7,l,a6)
 b6.v(0,b7)
 case 10:p=7
@@ -55607,7 +55621,7 @@ $2(a,b){var s,r,q,p,o,n,m
 t.wi.a(a)
 s=t.N
 s=A.o(s,s)
-for(r=A.D(B.nD,0,t.Lz),q=J.q(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
+for(r=A.D(B.nC,0,t.Lz),q=J.q(r.a),p=r.b,r=new A.p(q,p,A.l(r).h("p<1>"));r.j();){o=r.c
 o=o>=0?new A.h(p+o,q.gm()):A.m(A.B())
 n=o.a
 m=o.b
@@ -56816,7 +56830,7 @@ d=g.gB(a0).a
 c=A.a4(i)
 for(a=A.D(r,0,o),a2=J.q(a.a),a3=a.b,a=new A.p(a2,a3,A.l(a).h("p<1>"));a.j();){a4=a.c
 a4=a4>=0?new A.h(a3+a4,a2.gm()):A.m(A.B())
-c.v(0,s===a4.a?b:J.dx(a4.b).b)}c=c.wu(A.jb(a7,i))
+c.v(0,s===a4.a?b:J.dy(a4.b).b)}c=c.wu(A.jb(a7,i))
 c=A.E(c,A.l(c).c)
 p.push(new A.h(a1-d,c))}}B.a.Z(p,new A.ul())
 return p},
@@ -57873,7 +57887,7 @@ if(g>q-f)A.m(B.q)
 g=f+g
 a9.c=g
 g=j.a(A.az(r,f,g))
-B.a.k(s,new A.du(!1).c3(g,0,b0,!0))
+B.a.k(s,new A.dv(!1).c3(g,0,b0,!0))
 break
 case 75:if(1>q-f)A.m(B.q)
 a9.c=f+1
@@ -58085,7 +58099,7 @@ s=A.d([],t.t)
 for(r=l.a.eY(l.b.$1(a)),q=r.length,p=l.c,o=l.d,n=0;n<r.length;r.length===q||(0,A.k)(r),++n){m=p.i(0,r[n])
 s.push(m==null?o:m)}return s},
 $S:56}
-A.dk.prototype={
+A.dl.prototype={
 bd(){return"WordMatching."+this.b}}
 A.BU.prototype={
 n6(a,b,c){var s=t.WR
@@ -58094,7 +58108,7 @@ xi(a,b,c){var s=this
 return function(){var r=a,q=b,p=c
 var o=0,n=1,m=[],l,k,j
 return function $async$n6(d,e,f){if(e===1){m.push(f)
-o=n}for(;;)switch(o){case 0:l=s.n7(r,q,A.dD([p],t.Cx)),k=l.$ti,l=new A.a8(l.a(),k.h("a8<1>")),k=k.c
+o=n}for(;;)switch(o){case 0:l=s.n7(r,q,A.dg([p],t.Cx)),k=l.$ti,l=new A.a8(l.a(),k.h("a8<1>")),k=k.c
 case 2:if(!l.j()){o=3
 break}j=l.b
 if(j==null)j=k.a(j)
@@ -58335,10 +58349,10 @@ e=A.o(b0,t.C)
 d=b6.y.length
 c=null
 if(d!=null){c=d
-J.dw(e,"content-length",c)}for(b1=b6.r,b1=new A.T(b1,A.l(b1).h("T<1,2>")).gq(0);b1.j();){b2=b1.d
+J.dx(e,"content-length",c)}for(b1=b6.r,b1=new A.T(b1,A.l(b1).h("T<1,2>")).gq(0);b1.j();){b2=b1.d
 b2.toString
 b=b2
-J.dw(e,b.a,b.b)}e=A.aiP(e)
+J.dx(e,b.a,b.b)}e=A.aiP(e)
 e.toString
 A.b2(e)
 b1=A.b2(l.signal)
@@ -58669,7 +58683,7 @@ if(r instanceof A.aE)return r
 q=o.d.a7(r)
 if(q instanceof A.aE)return q
 p=o.$ti
-r=p.h("+(1,2,3,4)").a(new A.dt([n.gae(),s.gae(),r.gae(),q.gae()]))
+r=p.h("+(1,2,3,4)").a(new A.du([n.gae(),s.gae(),r.gae(),q.gae()]))
 return new A.b9(r,q.a,q.b,p.h("b9<+(1,2,3,4)>"))},
 a5(a,b){var s=this
 b=s.a.a5(a,b)
@@ -58980,7 +58994,7 @@ if(p===-1){s+=B.b.F(a,o)
 break}s+=B.b.A(a,o,p)}return s.charCodeAt(0)==0?s:s}}
 A.bG.prototype={
 bd(){return"XmlAttributeType."+this.b}}
-A.dm.prototype={
+A.dn.prototype={
 bd(){return"XmlNodeType."+this.b}}
 A.ih.prototype={
 gjm(){return this.a}}
@@ -59407,7 +59421,7 @@ s===$&&A.x()
 a.dC(s)
 return!0},
 $S(){return this.a.$ti.h("n(1)")}}
-A.dv.prototype={
+A.dw.prototype={
 gnn(){var s,r,q,p=this,o=p.d
 if(o===$){s=A.o(p.$ti.c,t.S)
 for(r=p.c.b,q=0;q<r.length;++q)s.l(0,r[q],q)
@@ -59578,7 +59592,7 @@ A:{if(a instanceof A.cS){for(s=a.f,r=J.au(s),q=r.gq(s);q.j();)p.qt(q.gm())
 p.hI(a,b,c)
 for(q=r.gq(s);q.j();)p.hI(q.gm(),b,c)
 if(a.r)for(s=r.gq(s);s.j();)p.lR(s.gm())
-break A}if(a instanceof A.dl){p.hI(a,b,c)
+break A}if(a instanceof A.dm){p.hI(a,b,c)
 s=p.x
 if(s.length!==0)for(s=J.q(B.a.gC(s).f);s.j();)p.lR(s.gm())}}},
 qt(a){var s,r
@@ -59616,7 +59630,7 @@ break A}if(a instanceof A.cS){if(s.as)throw A.f(A.jt("Unexpected root element",b
 s.as=!0}}},
 rU(a,b,c){var s,r,q=this
 A:{if(a instanceof A.cS){if(!a.r)B.a.k(q.x,a)
-break A}if(a instanceof A.dl){if(q.a){s=q.x
+break A}if(a instanceof A.dm){if(q.a){s=q.x
 if(s.length===0)throw A.f(A.ZH(a.e,b,c))
 else{r=a.e
 if(B.a.gC(s).e!==r)throw A.f(A.ZG(B.a.gC(s).e,r,b,c))}}s=q.x
@@ -59774,11 +59788,11 @@ b0(a){return a.jH(this)},
 gai(a){return A.cD(B.bB,this.e,this.f,this.r)},
 a0(a,b){if(b==null)return!1
 return b instanceof A.e4&&this.e===b.e&&J.a_(this.f,b.f)&&this.r==b.r}}
-A.dl.prototype={
+A.dm.prototype={
 b0(a){return a.jI(this)},
 gai(a){return A.cD(B.ap,this.e,B.v,B.v)},
 a0(a,b){if(b==null)return!1
-return b instanceof A.dl&&b.e===this.e},
+return b instanceof A.dm&&b.e===this.e},
 gc8(){return this.e}}
 A.rn.prototype={}
 A.eu.prototype={
@@ -59921,7 +59935,7 @@ A.u(a)
 A.u(b)
 A.u(c)
 A.u(d)
-return new A.dl(b,s,s,s,s,s,s,s)},
+return new A.dm(b,s,s,s,s,s,s,s)},
 $S:442}
 A.Cv.prototype={
 $3(a,b,c){var s=null
@@ -60091,7 +60105,7 @@ s(A,"agO","acS",132)
 o(A,"agP","acT",120)
 s(A,"agN","a9r",138)
 r(A.jG.prototype,"gnt","au","2?(N?)")
-r(j=A.dr.prototype,"gbn","p",15)
+r(j=A.ds.prototype,"gbn","p",15)
 r(j,"ge5","k",15)
 r(A.R.prototype,"gbn","p",15)
 o(A,"ahc","acU",157)
@@ -60161,7 +60175,7 @@ o(A,"aj4","aco",12)
 s(A,"ajb","hr",125)
 s(A,"aja","ai0",125)
 o(A,"aje","a1O",12)
-q(A.dz.prototype,"gyE",0,1,null,["$2","$1"],["b5","U"],280,0,0)
+q(A.dA.prototype,"gyE",0,1,null,["$2","$1"],["b5","U"],280,0,0)
 n(A.qG.prototype,"gxD","xE",135)
 o(A,"Uq","aec",10)
 o(A,"ajL","a0d",0)
@@ -60221,7 +60235,7 @@ s(A,"ahB","ajz",87)
 s(A,"ahC","ajA",87)
 s(A,"ahA","ajy",87)})();(function inheritance(){var s=hunkHelpers.mixin,r=hunkHelpers.inherit,q=hunkHelpers.inheritMany
 r(A.N,null)
-q(A.N,[A.Vo,J.bp,A.lj,J.b0,A.jA,A.ex,A.j,A.kE,A.cZ,A.aF,A.bD,A.R,A.yM,A.U,A.l2,A.ac,A.hM,A.i7,A.i8,A.lr,A.lu,A.kJ,A.hN,A.bR,A.hZ,A.p,A.bw,A.cg,A.ly,A.S,A.iX,A.fG,A.eT,A.BG,A.y0,A.kK,A.nx,A.ws,A.cK,A.cz,A.c9,A.eO,A.jI,A.ax,A.jo,A.qX,A.DF,A.EZ,A.qK,A.r7,A.jf,A.em,A.qA,A.r3,A.GS,A.ql,A.qn,A.m8,A.a8,A.bO,A.b5,A.bH,A.eW,A.ia,A.lZ,A.ez,A.aA,A.qm,A.pz,A.hg,A.r_,A.lT,A.qi,A.fE,A.qu,A.dL,A.jC,A.cl,A.D0,A.m6,A.qF,A.cP,A.ma,A.ff,A.cx,A.Du,A.oh,A.F3,A.H8,A.du,A.hI,A.eg,A.qy,A.pg,A.lv,A.Ed,A.I,A.ad,A.bi,A.qZ,A.lw,A.di,A.ab,A.nD,A.BJ,A.e7,A.db,A.y_,A.ov,A.bB,A.tG,A.eS,A.tQ,A.tA,A.j2,A.ww,A.qE,A.Eb,A.jj,A.yu,A.C7,A.id,A.Cb,A.Cd,A.ra,A.C8,A.CW,A.CU,A.kL,A.lQ,A.ij,A.CS,A.vq,A.oD,A.ju,A.lR,A.De,A.D3,A.VQ,A.D8,A.D7,A.Da,A.D9,A.Dc,A.Db,A.Dd,A.Df,A.D4,A.op,A.iC,A.CR,A.tq,A.tr,A.oo,A.E6,A.tR,A.oE,A.yN,A.vp,A.yO,A.os,A.oZ,A.ik,A.j8,A.oe,A.DI,A.m_,A.qt,A.da,A.j_,A.uc,A.ot,A.eV,A.w0,A.co,A.qY,A.kW,A.oU,A.pv,A.oT,A.oS,A.xj,A.hX,A.dE,A.ts,A.l3,A.qw,A.ib,A.p6,A.xR,A.p8,A.BE,A.yp,A.pH,A.xP,A.d1,A.jn,A.tt,A.p0,A.qR,A.ps,A.oz,A.oa,A.cV,A.pw,A.jl,A.jp,A.pI,A.qJ,A.ph,A.p9,A.pG,A.lF,A.cq,A.uz,A.c1,A.Ee,A.BQ,A.E7,A.AA,A.hA,A.ox,A.Fa,A.Hj,A.oV,A.aI,A.hS,A.bY,A.bK,A.dh,A.wP,A.il,A.dJ,A.F5,A.G1,A.e2,A.mi,A.Gn,A.hz,A.AZ,A.p4,A.fn,A.Y,A.lx,A.hR,A.aN,A.lp,A.ld,A.am,A.dH,A.C0,A.bu,A.ic,A.iW,A.Di,A.qo,A.iR,A.om,A.v0,A.lc,A.ds,A.pf,A.fZ,A.Ha,A.qH,A.fK,A.fF,A.GU,A.dz,A.li,A.qG,A.ha,A.DJ,A.zp,A.hb,A.qS,A.cj,A.dO,A.fy,A.r0,A.zA,A.EG,A.H3,A.BN,A.AK,A.hB,A.oi,A.v4,A.v3,A.d6,A.jz,A.hf,A.jy,A.qQ,A.pt,A.lD,A.e1,A.qv,A.qp,A.Bz,A.tH,A.tM,A.tN,A.uY,A.hV,A.kM,A.d3,A.v8,A.iD,A.qM,A.pk,A.j9,A.r8,A.kb,A.bU,A.de,A.wz,A.ew,A.jF,A.lU,A.oq,A.d5,A.r9,A.r2,A.fH,A.qB,A.FE,A.m0,A.xk,A.xU,A.wO,A.xX,A.yq,A.Bw,A.G0,A.hH,A.Dv,A.hG,A.BU,A.C4,A.fe,A.kC,A.tF,A.eM,A.pi,A.a7,A.ef,A.le,A.ct,A.ih,A.q0,A.pR,A.lH,A.Ch,A.js,A.Ci,A.h8,A.fz,A.CI,A.CH,A.CL,A.bM,A.CP,A.ci,A.q2,A.ry,A.pT,A.ru,A.dv,A.q6,A.rI,A.pS,A.CF,A.CG,A.fA,A.q1,A.rK,A.rL,A.rr,A.q_,A.hF,A.ro,A.ig])
+q(A.N,[A.Vo,J.bp,A.lj,J.b0,A.jA,A.ex,A.j,A.kE,A.cZ,A.aF,A.bD,A.R,A.yM,A.U,A.l2,A.ac,A.hM,A.i7,A.i8,A.lr,A.lu,A.kJ,A.hN,A.bR,A.hZ,A.p,A.bw,A.cg,A.ly,A.S,A.iX,A.fG,A.eT,A.BG,A.y0,A.kK,A.nx,A.ws,A.cK,A.cz,A.c9,A.eO,A.jI,A.ax,A.jo,A.qX,A.DF,A.EZ,A.qK,A.r7,A.jf,A.em,A.qA,A.r3,A.GS,A.ql,A.qn,A.m8,A.a8,A.bO,A.b5,A.bH,A.eW,A.ia,A.lZ,A.ez,A.aA,A.qm,A.pz,A.hg,A.r_,A.lT,A.qi,A.fE,A.qu,A.dL,A.jC,A.cl,A.D0,A.m6,A.qF,A.cP,A.ma,A.ff,A.cx,A.Du,A.oh,A.F3,A.H8,A.dv,A.hI,A.eg,A.qy,A.pg,A.lv,A.Ed,A.I,A.ad,A.bi,A.qZ,A.lw,A.dj,A.ab,A.nD,A.BJ,A.e7,A.db,A.y_,A.ov,A.bB,A.tG,A.eS,A.tQ,A.tA,A.j2,A.ww,A.qE,A.Eb,A.jj,A.yu,A.C7,A.id,A.Cb,A.Cd,A.ra,A.C8,A.CW,A.CU,A.kL,A.lQ,A.ij,A.CS,A.vq,A.oD,A.ju,A.lR,A.De,A.D3,A.VQ,A.D8,A.D7,A.Da,A.D9,A.Dc,A.Db,A.Dd,A.Df,A.D4,A.op,A.iC,A.CR,A.tq,A.tr,A.oo,A.E6,A.tR,A.oE,A.yN,A.vp,A.yO,A.os,A.oZ,A.ik,A.j8,A.oe,A.DI,A.m_,A.qt,A.da,A.j_,A.uc,A.ot,A.eV,A.w0,A.co,A.qY,A.kW,A.oU,A.pv,A.oT,A.oS,A.xj,A.hX,A.dE,A.ts,A.l3,A.qw,A.ib,A.p6,A.xR,A.p8,A.BE,A.yp,A.pH,A.xP,A.d1,A.jn,A.tt,A.p0,A.qR,A.ps,A.oz,A.oa,A.cV,A.pw,A.jl,A.jp,A.pI,A.qJ,A.ph,A.p9,A.pG,A.lF,A.cq,A.uz,A.c1,A.Ee,A.BQ,A.E7,A.AA,A.hA,A.ox,A.Fa,A.Hj,A.oV,A.aI,A.hS,A.bY,A.bK,A.di,A.wP,A.il,A.dJ,A.F5,A.G1,A.e2,A.mi,A.Gn,A.hz,A.AZ,A.p4,A.fn,A.Y,A.lx,A.hR,A.aN,A.lp,A.ld,A.am,A.dH,A.C0,A.bu,A.ic,A.iW,A.Di,A.qo,A.iR,A.om,A.v0,A.lc,A.dt,A.pf,A.fZ,A.Ha,A.qH,A.fK,A.fF,A.GU,A.dA,A.li,A.qG,A.ha,A.DJ,A.zp,A.hb,A.qS,A.cj,A.dO,A.fy,A.r0,A.zA,A.EG,A.H3,A.BN,A.AK,A.hB,A.oi,A.v4,A.v3,A.d6,A.jz,A.hf,A.jy,A.qQ,A.pt,A.lD,A.e1,A.qv,A.qp,A.Bz,A.tH,A.tM,A.tN,A.uY,A.hV,A.kM,A.d3,A.v8,A.iD,A.qM,A.pk,A.j9,A.r8,A.kb,A.bU,A.de,A.wz,A.ew,A.jF,A.lU,A.oq,A.d5,A.r9,A.r2,A.fH,A.qB,A.FE,A.m0,A.xk,A.xU,A.wO,A.xX,A.yq,A.Bw,A.G0,A.hH,A.Dv,A.hG,A.BU,A.C4,A.fe,A.kC,A.tF,A.eM,A.pi,A.a7,A.ef,A.le,A.ct,A.ih,A.q0,A.pR,A.lH,A.Ch,A.js,A.Ci,A.h8,A.fz,A.CI,A.CH,A.CL,A.bM,A.CP,A.ci,A.q2,A.ry,A.pT,A.ru,A.dw,A.q6,A.rI,A.pS,A.CF,A.CG,A.fA,A.q1,A.rK,A.rL,A.rr,A.q_,A.hF,A.ro,A.ig])
 q(J.bp,[J.kQ,J.kR,J.kT,J.hO,J.hP,J.j7,J.fl])
 q(J.kT,[J.fY,J.v,A.h0,A.l6])
 q(J.fY,[J.pj,J.h7,J.fm])
@@ -60251,7 +60265,7 @@ q(A.S,[A.jJ,A.ap,A.b8,A.bg])
 r(A.hc,A.jJ)
 q(A.ap,[A.h,A.jK,A.mj,A.mk,A.eY,A.jL,A.ml,A.mm,A.mn,A.mo,A.mp,A.jM,A.mq,A.mr,A.ms,A.jN,A.mt,A.ir,A.is,A.mu,A.mv,A.jO,A.mw,A.mx,A.jP,A.my,A.jQ,A.it,A.hd,A.iu,A.jR,A.jS,A.fI,A.mz,A.mA,A.qN,A.jT,A.jU,A.jV,A.mB,A.mC,A.mD,A.jW,A.mE,A.jX,A.jY,A.mF,A.mG,A.eZ,A.mH,A.mI,A.mJ,A.iv,A.mK,A.jZ,A.k_,A.iw,A.mL,A.ix,A.f_,A.iy,A.mM,A.mN,A.mO,A.k0,A.mP,A.mQ,A.mR])
 q(A.b8,[A.V,A.mS,A.f0,A.mT,A.mU,A.mV,A.mW,A.mX,A.mY,A.k1,A.cW,A.iz,A.he,A.k2,A.k3,A.mZ,A.n_,A.n0,A.n1,A.n2,A.k4,A.n3,A.k5,A.k6,A.qO,A.n4,A.ck,A.n5,A.k7,A.n6,A.n7,A.f1,A.n8,A.n9])
-q(A.bg,[A.dt,A.iA,A.na,A.nb,A.k8,A.nc,A.nd,A.iB,A.at,A.ne,A.fJ,A.nf,A.ng,A.nh,A.ni,A.f2,A.nj,A.nk,A.nl,A.nm,A.nn,A.no,A.k9,A.np,A.nq,A.nr,A.ns,A.dM,A.nt,A.nu,A.nv])
+q(A.bg,[A.du,A.iA,A.na,A.nb,A.k8,A.nc,A.nd,A.iB,A.at,A.ne,A.fJ,A.nf,A.ng,A.nh,A.ni,A.f2,A.nj,A.nk,A.nl,A.nm,A.nn,A.no,A.k9,A.np,A.nq,A.nr,A.ns,A.dM,A.nt,A.nu,A.nv])
 q(A.iX,[A.O,A.bE])
 q(A.eT,[A.iY,A.ka])
 q(A.iY,[A.P,A.bT])
@@ -60274,8 +60288,8 @@ q(A.h1,[A.hY,A.l4])
 q(A.dF,[A.pb,A.l5,A.pc,A.l7,A.l8,A.l9,A.h2])
 r(A.kf,A.qz)
 q(A.b5,[A.kd,A.i5,A.m2,A.mc,A.m3])
-r(A.dn,A.kd)
-r(A.lV,A.dn)
+r(A.dp,A.kd)
+r(A.lV,A.dp)
 q(A.bH,[A.fC,A.jD])
 r(A.eX,A.fC)
 r(A.ny,A.eW)
@@ -60286,8 +60300,8 @@ q(A.fE,[A.fD,A.jB])
 r(A.md,A.e6)
 r(A.mb,A.m3)
 r(A.m7,A.m5)
-r(A.dr,A.ka)
-r(A.jH,A.dr)
+r(A.ds,A.ka)
+r(A.jH,A.ds)
 q(A.ff,[A.hL,A.ob,A.oK])
 q(A.hL,[A.o5,A.oP,A.pN])
 q(A.cx,[A.r5,A.r4,A.od,A.oc,A.oN,A.oM,A.pO,A.lE,A.oA,A.pY])
@@ -60299,7 +60313,7 @@ r(A.F2,A.F3)
 r(A.oW,A.pz)
 q(A.dW,[A.h5,A.kN])
 r(A.qs,A.nD)
-q(A.qy,[A.eL,A.cU,A.jv,A.iU,A.d9,A.dZ,A.ek,A.eQ,A.j0,A.iZ,A.h_,A.jc,A.fr,A.jE,A.eN,A.eK,A.iN,A.dk,A.pq,A.bG,A.dm])
+q(A.qy,[A.eL,A.cU,A.jv,A.iU,A.d9,A.dZ,A.ek,A.eQ,A.j0,A.iZ,A.h_,A.jc,A.fr,A.jE,A.eN,A.eK,A.iN,A.dl,A.pq,A.bG,A.dn])
 q(A.eS,[A.of,A.q8,A.kY,A.yQ,A.eR])
 r(A.Cc,A.C7)
 q(A.kL,[A.q9,A.oy])
@@ -60371,7 +60385,7 @@ r(A.rs,A.rr)
 r(A.rt,A.rs)
 r(A.bk,A.rt)
 q(A.bk,[A.er,A.es,A.e3,A.e4,A.rn,A.eu,A.rG,A.h9])
-r(A.dl,A.rn)
+r(A.dm,A.rn)
 r(A.cS,A.rG)
 r(A.rp,A.ro)
 r(A.bS,A.rp)
@@ -60431,16 +60445,16 @@ deferredPartHashes:[],
 typeUniverse:{eC:new Map(),tR:{},eT:{},tPV:{},sEA:[]},
 mangledGlobalNames:{b:"int",w:"double",bv:"num",c:"String",n:"bool",bi:"Null",i:"List",N:"Object",F:"Map",br:"JSObject"},
 mangledNames:{},
-types:["n(aa)","n(c)","aK<dz>(am,ic,fZ)","~()","b(b)","am()","b()","aK<dz>(am,fZ)","c(cB)","n(b)","c(c)","b(b,b)","~(aa)","b(c)","c()","n(N?)","w(w)","~(ao)","~(c)","~(c,b)","~(N?)","n(i<c>)","~(b)","n()","n(+data,e(F<c,c>,aa))","c(cq)","n(aZ)","n(+(cM,b,b?))","n(bY)","bi(N,cR)","n(ao)","w(w,w)","n(b,b)","b(c,c)","n(Y)","c?(c)","n(cq)","i<c>()","~(c,c)","c(aa)","b(+(b,b),+(b,b))","c(b)","~(b,b)","n(ds)","n(eS)","a7<@>()","n(c,b)","n(bB)","~(b,b,b,b)","n(fz)","~(N,cR)","~(br)","~(N?,N?)","a7<+(c,bG)>()","bi()","b7<c>()","i<b>(c)","~(@)","bi(br)","~(w)","b(ad<c,w>,ad<c,w>)","bi(@)","a7<c>()","ao(ao)","n(@)","n(+a,b,c,d(b,b,b,b))","n(+printed,read(c,c))","n(ad<c,c>)","b(dJ)","n(bK)","c(c,c)","i<b>()","b(+source,sure,word(b,n,b),+source,sure,word(b,n,b))","w(b,b)","b(+from,otherFrom,otherTo,to(b,b,b,b))","i<b>(i<b>)","n(aN)","~(b,w)","n(n)","n(cM)","~(aJ)","n(cq)()","~(~())","~(cq,b)","n(c,c)","dz(am)","n(ha)","aE(aE,aE)","aW?(c)","Y(F<c,c>)","i<+(aJ,aJ,b)>(b)","n(hX)","~(c,N?)","i<c>(c)","a7<ct>()","aK<~>()","c(i<c>)","j<bi>()","c?(aa)","i<b>(+source,target(i<b>,i<b>))","n(i0[b])","n(+source,translation(aN,aN))","b(+from,otherFrom,otherTo,to(b,b,b,b),+from,otherFrom,otherTo,to(b,b,b,b))","c?()","b(+(b,b,w),+(b,b,w))","~(c,F<c,w>)","ad<c,w>(ad<c,w>,ad<c,w>)","n(aI)","@()","n(F<c,i<c>>)","i<c?>()","aZ(aZ)","b(+(w,i<b>),+(w,i<b>))","b(ew,ew)","dd()","aK<~>(b)","bU(c)","de(c)","aK<~>(aW)","bK()","b(N?)","i<dA>()","0^(0^,0^)<bv>","bi(N)","j<i<d1>?>(i<c>,i<n>,i<n?>)","dz(c,am)","F<c,c>?(c)","~(dd,dd,b,b,b)","dH()","n(+data,end,start,type(F<c,c>,b,b,c))","w(w,i<c>)","~(b,b,aJ,b)","n(N?,N?)","i<i<c>>()","b?(cB)","i<c>(i<c>)","~(N?,i<c>)","@(c)","b(@,@)","+(c,bG)(c,c,c)","b7<b>()","dJ()","b(b,+bytes,digest,name,rows(b,c,c,b))","b(bB,bB)","~(kW)","F<c,b>()","~(c,i<c>)","F<c,N?>(c)","~(c,c,c)","w()","b(Y,Y)","b(b,+a,b,c,d(b,b,b,b))","0&()","aW(b)","b(e2,e2)","~(c,@)","b?(dJ)","@(@)","c(aX)","aK<~>(b,c,i<N?>)","il()","n(b,c)","aK<~>(~)","b(j<b?>)","b(b,b?)","~(co,c?)","bY()","n(c,w)","eV()","bv(bv,bv)","br()","+(c,c,c)(c,c)","b(b,+(c,c,c))","i<+from,to(b,b)>()","n(i<bY>?)","c(bY)","bi(n)","n(w)","b(w)","c(+(c,w))","bB(bB?,bB)","0&(c,b?)","n(aN,aN)","lF?()","b(+(b,+at,first,number,section(b,n,b,c)),+(b,+at,first,number,section(b,n,b,c)))","j<w>(w,w)","w(+a,b,c,d(b,b,b,b))","~(w(w,w))","w(bv,w)","b(aN,i<+at,first,number,section(b,n,b,c)>,+at,first,number,section(b,n,b,c))","aW(c)","b(F<c,b>)","b(+at,first,number,section(b,n,b,c))","~(c,b,w)","~(c,+chance,changes(w,i<+printed,read(c,c)>))","F<c,b>(j<aN>)","b?(c)","c?(c,c,c,c?)","+at,first,number,section(b,n,b,c)()","bi(~())","fn()","+exact,maxDots(F<c,b>,b)()","hR()","F<c,i<b>>()","F<c,i<+from,passage,to(b,b,b)>>()","F<b,i<Y>>()","i<Y>()","b(i<w>)","n(aN,c)","~(aN,c{indexed!n})","F<c,c>()","F<c,b>(i<c>,b,b)","n(c,c,c)","b(+(b,b,b7<c>,F<c,c>),+(b,b,b7<c>,F<c,c>))","n(e1)","n(aN,b)","ad<b,b>(ad<b,b>,ad<b,b>)","n(ad<b,+(c,b,c)>)","n(ad<b,+(c,c)>)","ib(dE)","ib?(dE)","w(+(c1,w))","b(+(c,b,c),+(c,b,c))","+(b,F<c,c>)(+(b,F<c,c>))","+(b,F<c,c>)()","+(b,F<c,c>)(+(b,F<c,c>),+(b,F<c,c>))","@(@,c)","b?(i<c>,b,b)","~(i<c>,b,c)","~(c,c,c?{analysis:c?})","~(c,c?)","w(+from,otherFrom,otherTo,to(b,b,b,b),+from,otherFrom,otherTo,to(b,b,b,b))","b(+heading,ref,text(c,c,c),+heading,ref,text(c,c,c))","~(i<+(b,i<cV>)>?,b)","n(+(b,+first,last(b,b)))","da(bB)","c(bB)","~(@,cR)","~(c,c[F<c,c>])","c(ao)","j<+heading,text(n,c)>(aa)","+heading,text(n,c)(aa)","+heading,text(n,c)(c)","F<c,bu>()","bu()","bi(~)","j<b>(+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>))","b(+chapter,row(b?,b))","c(+chapter,text(b?,c))","~(i<c>{after:c?})","d1(b,c,b?,c?,d1?)","b(+(b,+(c,b)),+(b,+(c,b)))","d1()","i<N>(c)","b(i<N>,i<N>)","b(+(i<N>,+heading,ref,source(c,c,c)),+(i<N>,+heading,ref,source(c,c,c)))","+(i<cV>,i<N?>)()","cb(c)","n(F<c,i<+(b,i<cV>)>>,N?)","aK<bi>()","c(c,aa)","b(i<+from,otherFrom,otherTo,to(b,b,b,b)>,i<+from,otherFrom,otherTo,to(b,b,b,b)>)","n(+before,heading(cb,c))","j<c>(c)","c(aI)","N?(N?)","c(F<c,w>)","bi(@,cR)","~(b,aW)","b7<c>(aa)","~(aa,i<c>)","n(cb)","cB?(b,b)","~(aa{within!n})","n(n(cq))","n(c?)","fF?(c)","n(fF)","n(bS)","b(fK,fK)","~(c[b])","c(aZ)","F<c,w>?(c)","~(F<c,F<c,w>>,c)","b(b,c)","i<N?>(N?)","i<N?>(i<N?>)","b?(b,b)","n(c,N?)","~(i<c>,j<c>,c)","~(N?,~())","~(N?,i<c>,N?,b)","aW?(n(c))","n(ad<c,aW>)","~(b,@)","i<+(b,w)>(i<+(b,b)>,i<+like,number,share(c?,b,w)>,i<i<+(b,w)>>)","+(+(c,b,b,b),c())?()","+(N,c())?()","+(aJ,b)(b)","ab()","aJ(b)","i<i<w>>(j<i<w>>,j<w>(i<w>))","i<w>()","i<w>(i<w>)","j<w>(i<w>)","b?()","w(w,c)","c(dO)","i<dO>()","~(c,i<dO>)","b?(aa,c)","~(b,b,kO,b,b)","aK<N>()","aK<hG>()","~(aa,F<c,c>)","c(i<b>)","+links,places(i<+here,sure,there(b,w,b)>,F<b,b?>)()","n(+(b,Y))","n(F<c,c>)","~(c,Y(F<c,c>))","aA<@>?()","b(+at,lacks,name(b,n,c),+at,lacks,name(b,n,c))","b?(Y,c)","n(+end,layers,start(b,F<c,c>,b))","F<c,c>(i<c>)","n(ad<cb,c>)","b?(c,b)","n(+(b,c))","c(aa,c)","j<aa>(aa)","b(ad<c,i<b>>,ad<c,i<b>>)","c(cM)","j<+ref,text(c,c)>()","b(+end,n,start(b,b,b),+end,n,start(b,b,b))","b(+absent,place,row,twice(b7<b>,i<c>,b,b7<b>))","~(cb,c[c])","~(c,c,c,c,c[c])","i<c>(aN)","b(aI)","n(b)()","+(b,b)()","+(b,b)(+(b,b))","b(+(b,Y),+(b,Y))","F<c,+(b,b)>()","aK<aW>(eo[+(b,b)?])","aK<aW>(eo{range:+(b,b)?})","aK<aW>()","b(+(b,d6),+(b,d6))","dA()","lA()","F<c,+(b,b)>(F<c,+(b,b)>)","n(dA)","F<b,0^>(c)<N?>","aK<hH>()","c(aN)","~(b,c)","aK<b5<i<b>>>(c)","aK<b5<i<b>>>()","b5<i<b>>(b5<i<b>>,w)","aK<aW>(c)","b(ad<c,+(b,b)>)","~(eU)","n(ad<c,+(b,b)>)","+(b,b)(F<c,+(b,b)>)","b(b,+from,name,shape,to,type(b,c,i<b>,b,b))","n(+at,name,shape,type(b,c,i<b>,b))","i<b>(i<b>,b)","b(c,b)","b(+from,name,shape(b,c,i<b>),+from,name,shape(b,c,i<b>))","i<0^>(i<0^>)<N?>","N?(F<c,N?>)","n(F<c,N?>)","c(N?)","aJ()","bU(c[b?])","F<c,c>(i<dA>,b)","d3()","b(b?,+(b,b))","br?()","hV(c)","lU(c)","b(N?[b])","aJ(aJ)","b(+(w,b,b),+(w,b,b))","b(F<c,+(b,b)>?)","+source,weight(b,w)()","b(b,+(aJ,aJ,b))","N(c)","~(N[cR?])","b(ad<c,b>,ad<c,b>)","b(fH,fH)","b(+(b,b,b),+(b,b,b))","n(d5)","n(+(w,i<b>))","b(+(w,F<d5,i<b>>),+(w,F<d5,i<b>>))","b(+(b,n),+(b,n))","n(i<+(w,i<b>)>)","b(b,bU)","bv(bv,b)","b(+name,part,shape(c,c,i<b>),+name,part,shape(c,c,i<b>))","+count,done,vectors,words(b,b,aJ,i<b>)(aJ,+done,ids,words(b,i<b>,i<b>),b)","b(w,w)","dd(aJ,b)","b7<b>(dd)","i<b>(cB)","bi(c,c[N?])","~(p7<i<b>>)","~(i<b>)","bW(c)","bW(c,c,c)","bW(b)","b(bW,bW)","c?(ao)","ad<c,i<c>>(@,@)","~(c{letters:b,way:+meaning,sign,usual(c,c,w)?})","aW()","~(bk{buffer:c?,start:b?,stop:b?})","~({buffer:c?,position:b?})","w(+(w,F<c,i<c>>?))","aZ(bS)","~(aE)","a7<bk>()","a7<lP>()","a7<cS>()","a7<i<bS>>()","a7<bS>()","~(c{usual:w})","a7<dl>()","a7<es>()","a7<er>()","a7<e3>()","a7<eu>()","a7<e4>()","~(i<c>,c)","+gaps,words(i<c>,i<c>)(aN,j<b>)","c(b,b)","h9(c)","cS(c,c,i<bS>,c,c)","bS(c,c,+(c,bG))","+(c,bG)(c,c,c,+(c,bG))","~(i<b>,b,b)","+(c,bG)(c)","dl(c,c,c,c)","es(c,c,c)","er(c,c,c)","e3(c,i<bS>,c,c)","eu(c,c,c,c)","e4(c,c,c,ct?,c,c?,c,c)","ct(c,c,+(c,bG))","ct(c,c,+(c,bG),c,+(c,bG))","c(c,c,c)","a7<bk>(fy)","~(bk)","n(eq)","w(c1)","b(+score,source,target(w,b,b),+score,source,target(w,b,b))","c?(b)","b(c{onError:b(c)?,radix:b?})","j8(zb)","aN(aW)","ad<c,c>(c,c)","~(ds)","ad<b,w>(ad<b,w>,ad<b,w>)","i<c>(b)","d3(c)","b(+(c1,w),+(c1,w))","aK<~>?()","b(b,bB)"],
+types:["n(aa)","n(c)","aK<dA>(am,ic,fZ)","~()","b(b)","am()","b()","aK<dA>(am,fZ)","c(cB)","n(b)","c(c)","b(b,b)","~(aa)","b(c)","c()","n(N?)","w(w)","~(ao)","~(c)","~(c,b)","~(N?)","n(i<c>)","~(b)","n()","n(+data,e(F<c,c>,aa))","c(cq)","n(aZ)","n(+(cM,b,b?))","n(bY)","bi(N,cR)","n(ao)","w(w,w)","n(b,b)","b(c,c)","n(Y)","c?(c)","n(cq)","i<c>()","~(c,c)","c(aa)","b(+(b,b),+(b,b))","c(b)","~(b,b)","n(dt)","n(eS)","a7<@>()","n(c,b)","n(bB)","~(b,b,b,b)","n(fz)","~(N,cR)","~(br)","~(N?,N?)","a7<+(c,bG)>()","bi()","b7<c>()","i<b>(c)","~(@)","bi(br)","~(w)","b(ad<c,w>,ad<c,w>)","bi(@)","a7<c>()","ao(ao)","n(@)","n(+a,b,c,d(b,b,b,b))","n(+printed,read(c,c))","n(ad<c,c>)","b(dJ)","n(bK)","c(c,c)","i<b>()","b(+source,sure,word(b,n,b),+source,sure,word(b,n,b))","w(b,b)","b(+from,otherFrom,otherTo,to(b,b,b,b))","i<b>(i<b>)","n(aN)","~(b,w)","n(n)","n(cM)","~(aJ)","n(cq)()","~(~())","~(cq,b)","n(c,c)","dA(am)","n(ha)","aE(aE,aE)","aW?(c)","Y(F<c,c>)","i<+(aJ,aJ,b)>(b)","n(hX)","~(c,N?)","i<c>(c)","a7<ct>()","aK<~>()","c(i<c>)","j<bi>()","c?(aa)","i<b>(+source,target(i<b>,i<b>))","n(i0[b])","n(+source,translation(aN,aN))","b(+from,otherFrom,otherTo,to(b,b,b,b),+from,otherFrom,otherTo,to(b,b,b,b))","c?()","b(+(b,b,w),+(b,b,w))","~(c,F<c,w>)","ad<c,w>(ad<c,w>,ad<c,w>)","n(aI)","@()","n(F<c,i<c>>)","i<c?>()","aZ(aZ)","b(+(w,i<b>),+(w,i<b>))","b(ew,ew)","dd()","aK<~>(b)","bU(c)","de(c)","aK<~>(aW)","bK()","b(N?)","i<dB>()","0^(0^,0^)<bv>","bi(N)","j<i<d1>?>(i<c>,i<n>,i<n?>)","dA(c,am)","F<c,c>?(c)","~(dd,dd,b,b,b)","dH()","n(+data,end,start,type(F<c,c>,b,b,c))","w(w,i<c>)","~(b,b,aJ,b)","n(N?,N?)","i<i<c>>()","b?(cB)","i<c>(i<c>)","~(N?,i<c>)","@(c)","b(@,@)","+(c,bG)(c,c,c)","b7<b>()","dJ()","b(b,+bytes,digest,name,rows(b,c,c,b))","b(bB,bB)","~(kW)","F<c,b>()","~(c,i<c>)","F<c,N?>(c)","~(c,c,c)","w()","b(Y,Y)","b(b,+a,b,c,d(b,b,b,b))","0&()","aW(b)","b(e2,e2)","~(c,@)","b?(dJ)","@(@)","c(aX)","aK<~>(b,c,i<N?>)","il()","n(b,c)","aK<~>(~)","b(j<b?>)","b(b,b?)","~(co,c?)","bY()","n(c,w)","eV()","bv(bv,bv)","br()","+(c,c,c)(c,c)","b(b,+(c,c,c))","i<+from,to(b,b)>()","n(i<bY>?)","c(bY)","bi(n)","n(w)","b(w)","c(+(c,w))","bB(bB?,bB)","0&(c,b?)","n(aN,aN)","lF?()","b(+(b,+at,first,number,section(b,n,b,c)),+(b,+at,first,number,section(b,n,b,c)))","j<w>(w,w)","w(+a,b,c,d(b,b,b,b))","~(w(w,w))","w(bv,w)","b(aN,i<+at,first,number,section(b,n,b,c)>,+at,first,number,section(b,n,b,c))","aW(c)","b(F<c,b>)","b(+at,first,number,section(b,n,b,c))","~(c,b,w)","~(c,+chance,changes(w,i<+printed,read(c,c)>))","F<c,b>(j<aN>)","b?(c)","c?(c,c,c,c?)","+at,first,number,section(b,n,b,c)()","bi(~())","fn()","+exact,maxDots(F<c,b>,b)()","hR()","F<c,i<b>>()","F<c,i<+from,passage,to(b,b,b)>>()","F<b,i<Y>>()","i<Y>()","b(i<w>)","n(aN,c)","~(aN,c{indexed!n})","F<c,c>()","F<c,b>(i<c>,b,b)","n(c,c,c)","b(+(b,b,b7<c>,F<c,c>),+(b,b,b7<c>,F<c,c>))","n(e1)","n(aN,b)","ad<b,b>(ad<b,b>,ad<b,b>)","n(ad<b,+(c,b,c)>)","n(ad<b,+(c,c)>)","ib(dE)","ib?(dE)","w(+(c1,w))","b(+(c,b,c),+(c,b,c))","+(b,F<c,c>)(+(b,F<c,c>))","+(b,F<c,c>)()","+(b,F<c,c>)(+(b,F<c,c>),+(b,F<c,c>))","@(@,c)","b?(i<c>,b,b)","~(i<c>,b,c)","~(c,c,c?{analysis:c?})","~(c,c?)","w(+from,otherFrom,otherTo,to(b,b,b,b),+from,otherFrom,otherTo,to(b,b,b,b))","b(+heading,ref,text(c,c,c),+heading,ref,text(c,c,c))","~(i<+(b,i<cV>)>?,b)","n(+(b,+first,last(b,b)))","da(bB)","c(bB)","~(@,cR)","~(c,c[F<c,c>])","c(ao)","j<+heading,text(n,c)>(aa)","+heading,text(n,c)(aa)","+heading,text(n,c)(c)","F<c,bu>()","bu()","bi(~)","j<b>(+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>))","b(+chapter,row(b?,b))","c(+chapter,text(b?,c))","~(i<c>{after:c?})","d1(b,c,b?,c?,d1?)","b(+(b,+(c,b)),+(b,+(c,b)))","d1()","i<N>(c)","b(i<N>,i<N>)","b(+(i<N>,+heading,ref,source(c,c,c)),+(i<N>,+heading,ref,source(c,c,c)))","+(i<cV>,i<N?>)()","cb(c)","n(F<c,i<+(b,i<cV>)>>,N?)","aK<bi>()","c(c,aa)","b(i<+from,otherFrom,otherTo,to(b,b,b,b)>,i<+from,otherFrom,otherTo,to(b,b,b,b)>)","n(+before,heading(cb,c))","j<c>(c)","c(aI)","N?(N?)","c(F<c,w>)","bi(@,cR)","~(b,aW)","b7<c>(aa)","~(aa,i<c>)","n(cb)","cB?(b,b)","~(aa{within!n})","n(n(cq))","n(c?)","fF?(c)","n(fF)","n(bS)","b(fK,fK)","~(c[b])","c(aZ)","F<c,w>?(c)","~(F<c,F<c,w>>,c)","b(b,c)","i<N?>(N?)","i<N?>(i<N?>)","b?(b,b)","n(c,N?)","~(i<c>,j<c>,c)","~(N?,~())","~(N?,i<c>,N?,b)","aW?(n(c))","n(ad<c,aW>)","~(b,@)","i<+(b,w)>(i<+(b,b)>,i<+like,number,share(c?,b,w)>,i<i<+(b,w)>>)","+(+(c,b,b,b),c())?()","+(N,c())?()","+(aJ,b)(b)","ab()","aJ(b)","i<i<w>>(j<i<w>>,j<w>(i<w>))","i<w>()","i<w>(i<w>)","j<w>(i<w>)","b?()","w(w,c)","c(dO)","i<dO>()","~(c,i<dO>)","b?(aa,c)","~(b,b,kO,b,b)","aK<N>()","aK<hG>()","~(aa,F<c,c>)","c(i<b>)","+links,places(i<+here,sure,there(b,w,b)>,F<b,b?>)()","n(+(b,Y))","n(F<c,c>)","~(c,Y(F<c,c>))","aA<@>?()","b(+at,lacks,name(b,n,c),+at,lacks,name(b,n,c))","b?(Y,c)","n(+end,layers,start(b,F<c,c>,b))","F<c,c>(i<c>)","n(ad<cb,c>)","b?(c,b)","n(+(b,c))","c(aa,c)","j<aa>(aa)","b(ad<c,i<b>>,ad<c,i<b>>)","c(cM)","j<+ref,text(c,c)>()","b(+end,n,start(b,b,b),+end,n,start(b,b,b))","b(+absent,place,row,twice(b7<b>,i<c>,b,b7<b>))","~(cb,c[c])","~(c,c,c,c,c[c])","i<c>(aN)","b(aI)","n(b)()","+(b,b)()","+(b,b)(+(b,b))","b(+(b,Y),+(b,Y))","F<c,+(b,b)>()","aK<aW>(eo[+(b,b)?])","aK<aW>(eo{range:+(b,b)?})","aK<aW>()","b(+(b,d6),+(b,d6))","dB()","lA()","F<c,+(b,b)>(F<c,+(b,b)>)","n(dB)","F<b,0^>(c)<N?>","aK<hH>()","c(aN)","~(b,c)","aK<b5<i<b>>>(c)","aK<b5<i<b>>>()","b5<i<b>>(b5<i<b>>,w)","aK<aW>(c)","b(ad<c,+(b,b)>)","~(eU)","n(ad<c,+(b,b)>)","+(b,b)(F<c,+(b,b)>)","b(b,+from,name,shape,to,type(b,c,i<b>,b,b))","n(+at,name,shape,type(b,c,i<b>,b))","i<b>(i<b>,b)","b(c,b)","b(+from,name,shape(b,c,i<b>),+from,name,shape(b,c,i<b>))","i<0^>(i<0^>)<N?>","N?(F<c,N?>)","n(F<c,N?>)","c(N?)","aJ()","bU(c[b?])","F<c,c>(i<dB>,b)","d3()","b(b?,+(b,b))","br?()","hV(c)","lU(c)","b(N?[b])","aJ(aJ)","b(+(w,b,b),+(w,b,b))","b(F<c,+(b,b)>?)","+source,weight(b,w)()","b(b,+(aJ,aJ,b))","N(c)","~(N[cR?])","b(ad<c,b>,ad<c,b>)","b(fH,fH)","b(+(b,b,b),+(b,b,b))","n(d5)","n(+(w,i<b>))","b(+(w,F<d5,i<b>>),+(w,F<d5,i<b>>))","b(+(b,n),+(b,n))","n(i<+(w,i<b>)>)","b(b,bU)","bv(bv,b)","b(+name,part,shape(c,c,i<b>),+name,part,shape(c,c,i<b>))","+count,done,vectors,words(b,b,aJ,i<b>)(aJ,+done,ids,words(b,i<b>,i<b>),b)","b(w,w)","dd(aJ,b)","b7<b>(dd)","i<b>(cB)","bi(c,c[N?])","~(p7<i<b>>)","~(i<b>)","bW(c)","bW(c,c,c)","bW(b)","b(bW,bW)","c?(ao)","ad<c,i<c>>(@,@)","~(c{letters:b,way:+meaning,sign,usual(c,c,w)?})","aW()","~(bk{buffer:c?,start:b?,stop:b?})","~({buffer:c?,position:b?})","w(+(w,F<c,i<c>>?))","aZ(bS)","~(aE)","a7<bk>()","a7<lP>()","a7<cS>()","a7<i<bS>>()","a7<bS>()","~(c{usual:w})","a7<dm>()","a7<es>()","a7<er>()","a7<e3>()","a7<eu>()","a7<e4>()","~(i<c>,c)","+gaps,words(i<c>,i<c>)(aN,j<b>)","c(b,b)","h9(c)","cS(c,c,i<bS>,c,c)","bS(c,c,+(c,bG))","+(c,bG)(c,c,c,+(c,bG))","~(i<b>,b,b)","+(c,bG)(c)","dm(c,c,c,c)","es(c,c,c)","er(c,c,c)","e3(c,i<bS>,c,c)","eu(c,c,c,c)","e4(c,c,c,ct?,c,c?,c,c)","ct(c,c,+(c,bG))","ct(c,c,+(c,bG),c,+(c,bG))","c(c,c,c)","a7<bk>(fy)","~(bk)","n(eq)","w(c1)","b(+score,source,target(w,b,b),+score,source,target(w,b,b))","c?(b)","b(c{onError:b(c)?,radix:b?})","j8(zb)","aN(aW)","ad<c,c>(c,c)","~(dt)","ad<b,w>(ad<b,w>,ad<b,w>)","i<c>(b)","d3(c)","b(+(c1,w),+(c1,w))","aK<~>?()","b(b,bB)"],
 interceptorsByTag:null,
 leafTags:null,
 arrayRti:Symbol("$ti"),
-rttc:{"1;":a=>b=>b instanceof A.hc&&a.b(b.a),"2;":(a,b)=>c=>c instanceof A.h&&a.b(c.a)&&b.b(c.b),"2;after,before":(a,b)=>c=>c instanceof A.jK&&a.b(c.a)&&b.b(c.b),"2;apart,words":(a,b)=>c=>c instanceof A.mj&&a.b(c.a)&&b.b(c.b),"2;at,n":(a,b)=>c=>c instanceof A.mk&&a.b(c.a)&&b.b(c.b),"2;at,notes":(a,b)=>c=>c instanceof A.eY&&a.b(c.a)&&b.b(c.b),"2;at,speaker":(a,b)=>c=>c instanceof A.jL&&a.b(c.a)&&b.b(c.b),"2;at,text":(a,b)=>c=>c instanceof A.ml&&a.b(c.a)&&b.b(c.b),"2;before,heading":(a,b)=>c=>c instanceof A.mm&&a.b(c.a)&&b.b(c.b),"2;book,n":(a,b)=>c=>c instanceof A.mn&&a.b(c.a)&&b.b(c.b),"2;by,turns":(a,b)=>c=>c instanceof A.mo&&a.b(c.a)&&b.b(c.b),"2;bytes,same":(a,b)=>c=>c instanceof A.mp&&a.b(c.a)&&b.b(c.b),"2;bytes,warnings":(a,b)=>c=>c instanceof A.jM&&a.b(c.a)&&b.b(c.b),"2;chance,changes":(a,b)=>c=>c instanceof A.mq&&a.b(c.a)&&b.b(c.b),"2;chapter,row":(a,b)=>c=>c instanceof A.mr&&a.b(c.a)&&b.b(c.b),"2;chapter,text":(a,b)=>c=>c instanceof A.ms&&a.b(c.a)&&b.b(c.b),"2;cited,ref":(a,b)=>c=>c instanceof A.jN&&a.b(c.a)&&b.b(c.b),"2;cluster,last":(a,b)=>c=>c instanceof A.mt&&a.b(c.a)&&b.b(c.b),"2;column,line":(a,b)=>c=>c instanceof A.ir&&a.b(c.a)&&b.b(c.b),"2;data,e":(a,b)=>c=>c instanceof A.is&&a.b(c.a)&&b.b(c.b),"2;described,number":(a,b)=>c=>c instanceof A.mu&&a.b(c.a)&&b.b(c.b),"2;domains,senses":(a,b)=>c=>c instanceof A.mv&&a.b(c.a)&&b.b(c.b),"2;end,runes":(a,b)=>c=>c instanceof A.jO&&a.b(c.a)&&b.b(c.b),"2;evidence,mark":(a,b)=>c=>c instanceof A.mw&&a.b(c.a)&&b.b(c.b),"2;exact,maxDots":(a,b)=>c=>c instanceof A.mx&&a.b(c.a)&&b.b(c.b),"2;findsNames,read":(a,b)=>c=>c instanceof A.jP&&a.b(c.a)&&b.b(c.b),"2;first,last":(a,b)=>c=>c instanceof A.my&&a.b(c.a)&&b.b(c.b),"2;form,lemma":(a,b)=>c=>c instanceof A.jQ&&a.b(c.a)&&b.b(c.b),"2;found,line":(a,b)=>c=>c instanceof A.it&&a.b(c.a)&&b.b(c.b),"2;from,to":(a,b)=>c=>c instanceof A.hd&&a.b(c.a)&&b.b(c.b),"2;gaps,words":(a,b)=>c=>c instanceof A.iu&&a.b(c.a)&&b.b(c.b),"2;heading,kind":(a,b)=>c=>c instanceof A.jR&&a.b(c.a)&&b.b(c.b),"2;heading,text":(a,b)=>c=>c instanceof A.jS&&a.b(c.a)&&b.b(c.b),"2;how,section":(a,b)=>c=>c instanceof A.fI&&a.b(c.a)&&b.b(c.b),"2;ids,words":(a,b)=>c=>c instanceof A.mz&&a.b(c.a)&&b.b(c.b),"2;letters,signs":(a,b)=>c=>c instanceof A.mA&&a.b(c.a)&&b.b(c.b),"2;links,places":(a,b)=>c=>c instanceof A.qN&&a.b(c.a)&&b.b(c.b),"2;links,text":(a,b)=>c=>c instanceof A.jT&&a.b(c.a)&&b.b(c.b),"2;list,open":(a,b)=>c=>c instanceof A.jU&&a.b(c.a)&&b.b(c.b),"2;local,prefix":(a,b)=>c=>c instanceof A.jV&&a.b(c.a)&&b.b(c.b),"2;marked,marks":(a,b)=>c=>c instanceof A.mB&&a.b(c.a)&&b.b(c.b),"2;marks,runs":(a,b)=>c=>c instanceof A.mC&&a.b(c.a)&&b.b(c.b),"2;marks,text":(a,b)=>c=>c instanceof A.mD&&a.b(c.a)&&b.b(c.b),"2;n,text":(a,b)=>c=>c instanceof A.jW&&a.b(c.a)&&b.b(c.b),"2;name,part":(a,b)=>c=>c instanceof A.mE&&a.b(c.a)&&b.b(c.b),"2;name,shape":(a,b)=>c=>c instanceof A.jX&&a.b(c.a)&&b.b(c.b),"2;node,start":(a,b)=>c=>c instanceof A.jY&&a.b(c.a)&&b.b(c.b),"2;notes,readings":(a,b)=>c=>c instanceof A.mF&&a.b(c.a)&&b.b(c.b),"2;number,rest":(a,b)=>c=>c instanceof A.mG&&a.b(c.a)&&b.b(c.b),"2;number,sign":(a,b)=>c=>c instanceof A.eZ&&a.b(c.a)&&b.b(c.b),"2;of,sections":(a,b)=>c=>c instanceof A.mH&&a.b(c.a)&&b.b(c.b),"2;opening,whole":(a,b)=>c=>c instanceof A.mI&&a.b(c.a)&&b.b(c.b),"2;page,version":(a,b)=>c=>c instanceof A.mJ&&a.b(c.a)&&b.b(c.b),"2;part,text":(a,b)=>c=>c instanceof A.iv&&a.b(c.a)&&b.b(c.b),"2;passages,share":(a,b)=>c=>c instanceof A.mK&&a.b(c.a)&&b.b(c.b),"2;pos,text":(a,b)=>c=>c instanceof A.jZ&&a.b(c.a)&&b.b(c.b),"2;printed,read":(a,b)=>c=>c instanceof A.k_&&a.b(c.a)&&b.b(c.b),"2;ref,text":(a,b)=>c=>c instanceof A.iw&&a.b(c.a)&&b.b(c.b),"2;restored,text":(a,b)=>c=>c instanceof A.mL&&a.b(c.a)&&b.b(c.b),"2;shift,slope":(a,b)=>c=>c instanceof A.ix&&a.b(c.a)&&b.b(c.b),"2;source,target":(a,b)=>c=>c instanceof A.f_&&a.b(c.a)&&b.b(c.b),"2;source,translation":(a,b)=>c=>c instanceof A.iy&&a.b(c.a)&&b.b(c.b),"2;source,weight":(a,b)=>c=>c instanceof A.mM&&a.b(c.a)&&b.b(c.b),"2;speaker,start":(a,b)=>c=>c instanceof A.mN&&a.b(c.a)&&b.b(c.b),"2;surfaces,zones":(a,b)=>c=>c instanceof A.mO&&a.b(c.a)&&b.b(c.b),"2;text,title":(a,b)=>c=>c instanceof A.k0&&a.b(c.a)&&b.b(c.b),"2;text,words":(a,b)=>c=>c instanceof A.mP&&a.b(c.a)&&b.b(c.b),"2;title,verse":(a,b)=>c=>c instanceof A.mQ&&a.b(c.a)&&b.b(c.b),"2;x,y":(a,b)=>c=>c instanceof A.mR&&a.b(c.a)&&b.b(c.b),"3;":(a,b,c)=>d=>d instanceof A.V&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;analysis,name,text":(a,b,c)=>d=>d instanceof A.mS&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,data,type":(a,b,c)=>d=>d instanceof A.f0&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,lacks,name":(a,b,c)=>d=>d instanceof A.mT&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;bbox,id,surfaceId":(a,b,c)=>d=>d instanceof A.mU&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;between,end,start":(a,b,c)=>d=>d instanceof A.mV&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;changes,text,version":(a,b,c)=>d=>d instanceof A.mW&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;chapter,section,text":(a,b,c)=>d=>d instanceof A.mX&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;code,number,title":(a,b,c)=>d=>d instanceof A.mY&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;done,ids,words":(a,b,c)=>d=>d instanceof A.k1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,layers,start":(a,b,c)=>d=>d instanceof A.cW&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,n,start":(a,b,c)=>d=>d instanceof A.iz&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,ref,start":(a,b,c)=>d=>d instanceof A.he&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,speaker,start":(a,b,c)=>d=>d instanceof A.k2&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;first,last,name":(a,b,c)=>d=>d instanceof A.k3&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;form,from,to":(a,b,c)=>d=>d instanceof A.mZ&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,letters,to":(a,b,c)=>d=>d instanceof A.n_&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,name,shape":(a,b,c)=>d=>d instanceof A.n0&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,passage,to":(a,b,c)=>d=>d instanceof A.n1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,to,token":(a,b,c)=>d=>d instanceof A.n2&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,to,who":(a,b,c)=>d=>d instanceof A.k4&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;head,number,whose":(a,b,c)=>d=>d instanceof A.n3&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,source":(a,b,c)=>d=>d instanceof A.k5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,text":(a,b,c)=>d=>d instanceof A.k6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;here,sure,there":(a,b,c)=>d=>d instanceof A.qO&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;like,number,share":(a,b,c)=>d=>d instanceof A.n4&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;meaning,sign,usual":(a,b,c)=>d=>d instanceof A.ck&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,part,shape":(a,b,c)=>d=>d instanceof A.n5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,shape,type":(a,b,c)=>d=>d instanceof A.k7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;part,shape,width":(a,b,c)=>d=>d instanceof A.n6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;score,source,target":(a,b,c)=>d=>d instanceof A.n7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,sure,word":(a,b,c)=>d=>d instanceof A.f1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,weight":(a,b,c)=>d=>d instanceof A.n8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,width":(a,b,c)=>d=>d instanceof A.n9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"4;":a=>b=>b instanceof A.dt&&A.bx(a,b.a),"4;a,b,c,d":a=>b=>b instanceof A.iA&&A.bx(a,b.a),"4;absent,place,row,twice":a=>b=>b instanceof A.na&&A.bx(a,b.a),"4;add,read,sources,text":a=>b=>b instanceof A.nb&&A.bx(a,b.a),"4;at,first,number,section":a=>b=>b instanceof A.k8&&A.bx(a,b.a),"4;at,first,spans,text":a=>b=>b instanceof A.nc&&A.bx(a,b.a),"4;at,name,shape,type":a=>b=>b instanceof A.nd&&A.bx(a,b.a),"4;authors,by,count,setOff":a=>b=>b instanceof A.iB&&A.bx(a,b.a),"4;bytes,digest,name,rows":a=>b=>b instanceof A.at&&A.bx(a,b.a),"4;count,done,vectors,words":a=>b=>b instanceof A.ne&&A.bx(a,b.a),"4;data,end,start,type":a=>b=>b instanceof A.fJ&&A.bx(a,b.a),"4;digest,name,path,rows":a=>b=>b instanceof A.nf&&A.bx(a,b.a),"4;directions,helpers,source,translation":a=>b=>b instanceof A.ng&&A.bx(a,b.a),"4;end,from,start,to":a=>b=>b instanceof A.nh&&A.bx(a,b.a),"4;form,id,lemma,readings":a=>b=>b instanceof A.ni&&A.bx(a,b.a),"4;from,otherFrom,otherTo,to":a=>b=>b instanceof A.f2&&A.bx(a,b.a),"4;from,to,tried,won":a=>b=>b instanceof A.nj&&A.bx(a,b.a),"4;map,pieces,scores,types":a=>b=>b instanceof A.nk&&A.bx(a,b.a),"4;nth,reading,ref,word":a=>b=>b instanceof A.nl&&A.bx(a,b.a),"5;":a=>b=>b instanceof A.nm&&A.bx(a,b.a),"5;apart,edges,notes,readings,shown":a=>b=>b instanceof A.nn&&A.bx(a,b.a),"5;chance,changes,expected,lead,word":a=>b=>b instanceof A.no&&A.bx(a,b.a),"5;from,name,shape,to,type":a=>b=>b instanceof A.k9&&A.bx(a,b.a),"5;head,index,notes,ref,text":a=>b=>b instanceof A.np&&A.bx(a,b.a),"5;height,id,image,n,width":a=>b=>b instanceof A.nq&&A.bx(a,b.a),"5;overrules,passages,readBy,rules,surer":a=>b=>b instanceof A.nr&&A.bx(a,b.a),"6;":a=>b=>b instanceof A.ns&&A.bx(a,b.a),"7;gloss,headword,laneHeadword,pos,root,rootGloss,rootWord":a=>b=>b instanceof A.dM&&A.bx(a,b.a),"8;":a=>b=>b instanceof A.nt&&A.bx(a,b.a),"8;attended,down,forwarded,k,o,q,up,v":a=>b=>b instanceof A.nu&&A.bx(a,b.a),"8;down,norm1,norm2,out,qkv,scale1,scale2,up":a=>b=>b instanceof A.nv&&A.bx(a,b.a)}}
-A.abI(v.typeUniverse,JSON.parse('{"fm":"fY","pj":"fY","h7":"fY","akF":"h0","kQ":{"bp":[],"n":[],"bj":[]},"kR":{"bp":[],"bi":[],"bj":[]},"kT":{"bp":[],"br":[]},"fY":{"bp":[],"br":[]},"hO":{"bp":[]},"hP":{"bp":[]},"v":{"i":["1"],"ak":["1"],"bp":[],"br":[],"j":["1"],"cJ":["1"]},"oH":{"lj":[]},"vy":{"v":["1"],"i":["1"],"ak":["1"],"bp":[],"br":[],"j":["1"],"cJ":["1"]},"b0":{"aG":["1"]},"j7":{"w":[],"bv":[],"bp":[],"dy":["bv"]},"j6":{"w":[],"b":[],"bv":[],"bp":[],"dy":["bv"],"bj":[]},"kS":{"w":[],"bv":[],"bp":[],"dy":["bv"],"bj":[]},"fl":{"c":[],"bp":[],"dy":["c"],"i0":[],"cJ":["@"],"bj":[]},"jA":{"Vh":[]},"ex":{"Vh":[]},"fB":{"j":["2"]},"kE":{"aG":["2"]},"hC":{"fB":["1","2"],"j":["2"],"j.E":"2"},"m1":{"hC":["1","2"],"fB":["1","2"],"ak":["2"],"j":["2"],"j.E":"2"},"lY":{"R":["2"],"i":["2"],"fB":["1","2"],"ak":["2"],"j":["2"]},"cY":{"lY":["1","2"],"R":["2"],"i":["2"],"fB":["1","2"],"ak":["2"],"j":["2"],"R.E":"2","j.E":"2"},"hE":{"aF":["3","4"],"F":["3","4"],"aF.K":"3","aF.V":"4"},"eP":{"bD":[]},"cd":{"R":["b"],"cg":["b"],"i":["b"],"ak":["b"],"j":["b"],"R.E":"b","cg.E":"b"},"ak":{"j":["1"]},"X":{"ak":["1"],"j":["1"]},"aO":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"U":{"aG":["1"]},"c0":{"j":["2"],"j.E":"2"},"hK":{"c0":["1","2"],"ak":["2"],"j":["2"],"j.E":"2"},"l2":{"aG":["2"]},"a6":{"X":["2"],"ak":["2"],"j":["2"],"X.E":"2","j.E":"2"},"A":{"j":["1"],"j.E":"1"},"ac":{"aG":["1"]},"c_":{"j":["2"],"j.E":"2"},"hM":{"aG":["2"]},"i6":{"j":["1"],"j.E":"1"},"kI":{"i6":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"i7":{"aG":["1"]},"dG":{"j":["1"],"j.E":"1"},"i8":{"aG":["1"]},"fq":{"j":["1"],"j.E":"1"},"j1":{"fq":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"lr":{"aG":["1"]},"lt":{"j":["1"],"j.E":"1"},"lu":{"aG":["1"]},"fh":{"ak":["1"],"j":["1"],"j.E":"1"},"kJ":{"aG":["1"]},"fj":{"j":["1"],"j.E":"1"},"kH":{"fj":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"hN":{"aG":["1"]},"a5":{"j":["1"],"j.E":"1"},"bR":{"aG":["1"]},"cC":{"j":["1"],"j.E":"1"},"hZ":{"aG":["1"]},"eh":{"j":["+(b,1)"],"j.E":"+(b,1)"},"hJ":{"eh":["1"],"ak":["+(b,1)"],"j":["+(b,1)"],"j.E":"+(b,1)"},"p":{"aG":["+(b,1)"]},"jq":{"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"]},"bf":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"hc":{"jJ":[],"S":[]},"h":{"ap":[],"S":[]},"jK":{"ap":[],"S":[]},"mj":{"ap":[],"S":[]},"mk":{"ap":[],"S":[]},"eY":{"ap":[],"S":[]},"jL":{"ap":[],"S":[]},"ml":{"ap":[],"S":[]},"mm":{"ap":[],"S":[]},"mn":{"ap":[],"S":[]},"mo":{"ap":[],"S":[]},"mp":{"ap":[],"S":[]},"jM":{"ap":[],"S":[]},"mq":{"ap":[],"S":[]},"mr":{"ap":[],"S":[]},"ms":{"ap":[],"S":[]},"jN":{"ap":[],"S":[]},"mt":{"ap":[],"S":[]},"ir":{"ap":[],"S":[]},"is":{"ap":[],"S":[]},"mu":{"ap":[],"S":[]},"mv":{"ap":[],"S":[]},"jO":{"ap":[],"S":[]},"mw":{"ap":[],"S":[]},"mx":{"ap":[],"S":[]},"jP":{"ap":[],"S":[]},"my":{"ap":[],"S":[]},"jQ":{"ap":[],"S":[]},"it":{"ap":[],"S":[]},"hd":{"ap":[],"S":[]},"iu":{"ap":[],"S":[]},"jR":{"ap":[],"S":[]},"jS":{"ap":[],"S":[]},"fI":{"ap":[],"S":[]},"mz":{"ap":[],"S":[]},"mA":{"ap":[],"S":[]},"qN":{"ap":[],"S":[]},"jT":{"ap":[],"S":[]},"jU":{"ap":[],"S":[]},"jV":{"ap":[],"S":[]},"mB":{"ap":[],"S":[]},"mC":{"ap":[],"S":[]},"mD":{"ap":[],"S":[]},"jW":{"ap":[],"S":[]},"mE":{"ap":[],"S":[]},"jX":{"ap":[],"S":[]},"jY":{"ap":[],"S":[]},"mF":{"ap":[],"S":[]},"mG":{"ap":[],"S":[]},"eZ":{"ap":[],"S":[]},"mH":{"ap":[],"S":[]},"mI":{"ap":[],"S":[]},"mJ":{"ap":[],"S":[]},"iv":{"ap":[],"S":[]},"mK":{"ap":[],"S":[]},"jZ":{"ap":[],"S":[]},"k_":{"ap":[],"S":[]},"iw":{"ap":[],"S":[]},"mL":{"ap":[],"S":[]},"ix":{"ap":[],"S":[]},"f_":{"ap":[],"S":[]},"iy":{"ap":[],"S":[]},"mM":{"ap":[],"S":[]},"mN":{"ap":[],"S":[]},"mO":{"ap":[],"S":[]},"k0":{"ap":[],"S":[]},"mP":{"ap":[],"S":[]},"mQ":{"ap":[],"S":[]},"mR":{"ap":[],"S":[]},"V":{"b8":[],"S":[]},"mS":{"b8":[],"S":[]},"f0":{"b8":[],"S":[]},"mT":{"b8":[],"S":[]},"mU":{"b8":[],"S":[]},"mV":{"b8":[],"S":[]},"mW":{"b8":[],"S":[]},"mX":{"b8":[],"S":[]},"mY":{"b8":[],"S":[]},"k1":{"b8":[],"S":[]},"cW":{"b8":[],"S":[]},"iz":{"b8":[],"S":[]},"he":{"b8":[],"S":[]},"k2":{"b8":[],"S":[]},"k3":{"b8":[],"S":[]},"mZ":{"b8":[],"S":[]},"n_":{"b8":[],"S":[]},"n0":{"b8":[],"S":[]},"n1":{"b8":[],"S":[]},"n2":{"b8":[],"S":[]},"k4":{"b8":[],"S":[]},"n3":{"b8":[],"S":[]},"k5":{"b8":[],"S":[]},"k6":{"b8":[],"S":[]},"qO":{"b8":[],"S":[]},"n4":{"b8":[],"S":[]},"ck":{"b8":[],"S":[]},"n5":{"b8":[],"S":[]},"k7":{"b8":[],"S":[]},"n6":{"b8":[],"S":[]},"n7":{"b8":[],"S":[]},"f1":{"b8":[],"S":[]},"n8":{"b8":[],"S":[]},"n9":{"b8":[],"S":[]},"dt":{"bg":[],"S":[]},"iA":{"bg":[],"S":[]},"na":{"bg":[],"S":[]},"nb":{"bg":[],"S":[]},"k8":{"bg":[],"S":[]},"nc":{"bg":[],"S":[]},"nd":{"bg":[],"S":[]},"iB":{"bg":[],"S":[]},"at":{"bg":[],"S":[]},"ne":{"bg":[],"S":[]},"fJ":{"bg":[],"S":[]},"nf":{"bg":[],"S":[]},"ng":{"bg":[],"S":[]},"nh":{"bg":[],"S":[]},"ni":{"bg":[],"S":[]},"f2":{"bg":[],"S":[]},"nj":{"bg":[],"S":[]},"nk":{"bg":[],"S":[]},"nl":{"bg":[],"S":[]},"nm":{"bg":[],"S":[]},"nn":{"bg":[],"S":[]},"no":{"bg":[],"S":[]},"k9":{"bg":[],"S":[]},"np":{"bg":[],"S":[]},"nq":{"bg":[],"S":[]},"nr":{"bg":[],"S":[]},"ns":{"bg":[],"S":[]},"dM":{"bg":[],"S":[]},"nt":{"bg":[],"S":[]},"nu":{"bg":[],"S":[]},"nv":{"bg":[],"S":[]},"iX":{"F":["1","2"]},"O":{"iX":["1","2"],"F":["1","2"]},"ip":{"j":["1"],"j.E":"1"},"fG":{"aG":["1"]},"bE":{"iX":["1","2"],"F":["1","2"]},"iY":{"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"P":{"iY":["1"],"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"bT":{"iY":["1"],"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"oF":{"cZ":[],"fk":[]},"ei":{"cZ":[],"fk":[]},"la":{"fv":[],"bD":[]},"oJ":{"bD":[]},"pL":{"bD":[]},"nx":{"cR":[]},"cZ":{"fk":[]},"ok":{"cZ":[],"fk":[]},"ol":{"cZ":[],"fk":[]},"pC":{"cZ":[],"fk":[]},"py":{"cZ":[],"fk":[]},"iS":{"cZ":[],"fk":[]},"pu":{"bD":[]},"d_":{"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"aM":{"ak":["1"],"j":["1"],"j.E":"1"},"cK":{"aG":["1"]},"aV":{"ak":["1"],"j":["1"],"j.E":"1"},"cz":{"aG":["1"]},"T":{"ak":["ad<1,2>"],"j":["ad<1,2>"],"j.E":"ad<1,2>"},"c9":{"aG":["ad<1,2>"]},"kV":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"hQ":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"ap":{"S":[]},"jJ":{"S":[]},"b8":{"S":[]},"bg":{"S":[]},"eO":{"cb":[],"i0":[]},"jI":{"cM":[],"cB":[]},"qj":{"j":["cM"],"j.E":"cM"},"ax":{"aG":["cM"]},"jo":{"cB":[]},"qW":{"j":["cB"],"j.E":"cB"},"qX":{"aG":["cB"]},"je":{"h0":[],"bp":[],"br":[],"kD":[],"bj":[]},"h0":{"bp":[],"br":[],"kD":[],"bj":[]},"jg":{"uS":[],"R":["cf"],"i":["cf"],"ak":["cf"],"j":["cf"],"bw":["cf"],"bj":[],"R.E":"cf","bw.E":"cf"},"r6":{"uS":[],"R":["cf"],"cg":["cf"],"i":["cf"],"ak":["cf"],"j":["cf"],"bw":["cf"],"bj":[],"R.E":"cf","bw.E":"cf","cg.E":"cf"},"l6":{"bp":[],"br":[]},"r7":{"kD":[]},"pa":{"Vg":[],"bp":[],"br":[],"bj":[]},"cL":{"dB":["1"],"bp":[],"br":[],"cJ":["1"]},"h1":{"R":["w"],"cL":["w"],"i":["w"],"dB":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"]},"dF":{"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"]},"hY":{"h1":[],"aJ":[],"R":["w"],"cL":["w"],"i":["w"],"dB":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"],"bj":[],"R.E":"w","bw.E":"w"},"l4":{"h1":[],"dd":[],"R":["w"],"cL":["w"],"i":["w"],"dB":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"],"bj":[],"R.E":"w","bw.E":"w"},"pb":{"dF":[],"kO":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l5":{"dF":[],"dA":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"pc":{"dF":[],"vv":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l7":{"dF":[],"lA":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l8":{"dF":[],"pJ":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l9":{"dF":[],"BI":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"h2":{"dF":[],"aW":[],"R":["b"],"cL":["b"],"i":["b"],"dB":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"jf":{"cf":[]},"qz":{"bD":[]},"kf":{"fv":[],"bD":[]},"aA":{"aK":["1"]},"fW":{"bL":["1"]},"p7":{"i4":["1"],"fW":["1"],"bL":["1"]},"bH":{"en":["1"],"dq":["1"],"dp":["1"],"bH.T":"1"},"a8":{"aG":["1"]},"a2":{"j":["1"],"j.E":"1"},"bO":{"bD":[]},"lV":{"dn":["1"],"kd":["1"],"b5":["1"],"b5.T":"1"},"eX":{"fC":["1"],"bH":["1"],"en":["1"],"dq":["1"],"dp":["1"],"bH.T":"1"},"eW":{"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"ny":{"eW":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"d4":{"lZ":["1"]},"i5":{"b5":["1"]},"hg":{"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"e6":{"lT":["1"],"hg":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"ke":{"r_":["1"],"hg":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"dn":{"kd":["1"],"b5":["1"],"b5.T":"1"},"fC":{"bH":["1"],"en":["1"],"dq":["1"],"dp":["1"],"bH.T":"1"},"dN":{"qi":["1"]},"kd":{"b5":["1"]},"fD":{"fE":["1"]},"jB":{"fE":["@"]},"qu":{"fE":["@"]},"jC":{"en":["1"]},"cl":{"aae":["1"]},"m2":{"b5":["1"],"b5.T":"1"},"mc":{"b5":["1"],"b5.T":"1"},"md":{"e6":["1"],"lT":["1"],"hg":["1"],"p7":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dq":["1"],"dp":["1"]},"m3":{"b5":["2"]},"jD":{"bH":["2"],"en":["2"],"dq":["2"],"dp":["2"],"bH.T":"2"},"mb":{"m3":["1","2"],"b5":["2"],"b5.T":"2"},"m5":{"aF":["1","2"],"F":["1","2"]},"m7":{"m5":["1","2"],"aF":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"io":{"ak":["1"],"j":["1"],"j.E":"1"},"m6":{"aG":["1"]},"jG":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"dr":{"ka":["1"],"eT":["1"],"Vt":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"jH":{"dr":["1"],"ka":["1"],"eT":["1"],"Vt":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"cP":{"aG":["1"]},"d2":{"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"],"R.E":"1","cg.E":"1"},"R":{"i":["1"],"ak":["1"],"j":["1"]},"aF":{"F":["1","2"]},"m9":{"ak":["2"],"j":["2"],"j.E":"2"},"ma":{"aG":["2"]},"eT":{"b7":["1"],"ak":["1"],"j":["1"]},"ka":{"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"qC":{"aF":["c","@"],"F":["c","@"],"aF.K":"c","aF.V":"@"},"qD":{"X":["c"],"ak":["c"],"j":["c"],"X.E":"c","j.E":"c"},"o5":{"hL":[],"ff":["c","i<b>"]},"r5":{"cx":["c","i<b>"]},"o6":{"cx":["c","i<b>"]},"r4":{"cx":["i<b>","c"]},"kB":{"cx":["i<b>","c"]},"ob":{"ff":["i<b>","c"]},"od":{"cx":["i<b>","c"]},"oc":{"cx":["c","i<b>"]},"oh":{"bL":["i<b>"]},"lW":{"bL":["i<b>"]},"hL":{"ff":["c","i<b>"]},"kX":{"bD":[]},"oL":{"bD":[]},"oK":{"ff":["N?","c"]},"oN":{"cx":["N?","c"]},"oM":{"cx":["c","N?"]},"oP":{"hL":[],"ff":["c","i<b>"]},"oR":{"cx":["c","i<b>"]},"oQ":{"cx":["i<b>","c"]},"pN":{"hL":[],"ff":["c","i<b>"]},"pO":{"cx":["c","i<b>"]},"lE":{"cx":["i<b>","c"]},"hI":{"dy":["hI"]},"w":{"bv":[],"dy":["bv"]},"eg":{"dy":["eg"]},"b":{"bv":[],"dy":["bv"]},"i":{"ak":["1"],"j":["1"]},"bv":{"dy":["bv"]},"cb":{"i0":[]},"cM":{"cB":[]},"b7":{"ak":["1"],"j":["1"]},"c":{"dy":["c"],"i0":[]},"ab":{"aag":[]},"qy":{"c8":[]},"o7":{"bD":[]},"fv":{"bD":[]},"dW":{"bD":[]},"h5":{"bD":[]},"kN":{"h5":[],"bD":[]},"lC":{"bD":[]},"pK":{"bD":[]},"d0":{"bD":[]},"on":{"bD":[]},"pg":{"bD":[]},"lv":{"bD":[]},"m4":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"qZ":{"cR":[]},"bc":{"j":["b"],"j.E":"b"},"di":{"aG":["b"]},"nD":{"eo":[]},"e7":{"eo":[]},"qs":{"eo":[]},"vv":{"i":["b"],"ak":["b"],"j":["b"]},"aW":{"i":["b"],"ak":["b"],"j":["b"]},"BI":{"i":["b"],"ak":["b"],"j":["b"]},"kO":{"i":["b"],"ak":["b"],"j":["b"]},"lA":{"i":["b"],"ak":["b"],"j":["b"]},"dA":{"i":["b"],"ak":["b"],"j":["b"]},"pJ":{"i":["b"],"ak":["b"],"j":["b"]},"aJ":{"i":["w"],"ak":["w"],"j":["w"]},"dd":{"i":["w"],"ak":["w"],"j":["w"]},"uS":{"i":["cf"],"ak":["cf"],"j":["cf"]},"o3":{"j":["bB"],"j.E":"bB"},"eL":{"c8":[]},"of":{"eS":[]},"cU":{"c8":[]},"q8":{"eS":[]},"jv":{"c8":[]},"q9":{"kL":[]},"qb":{"I":[]},"qc":{"I":[]},"qd":{"I":[]},"qe":{"I":[]},"qf":{"I":[]},"qh":{"I":[]},"kY":{"eS":[]},"fc":{"I":[]},"fS":{"I":[]},"kz":{"I":[]},"iP":{"I":[]},"kA":{"I":[]},"iQ":{"I":[]},"iU":{"c8":[]},"yQ":{"eS":[]},"oy":{"kL":[]},"cQ":{"oE":[]},"eR":{"eS":[]},"ik":{"j":["1"]},"kG":{"i":["1"],"ik":["1"],"ak":["1"],"j":["1"]},"d9":{"c8":[]},"qI":{"Vi":[]},"m_":{"zb":[]},"qt":{"Yi":[]},"j_":{"bL":["da"]},"oA":{"cx":["i<b>","da"]},"oB":{"bL":["i<b>"]},"qT":{"cx":["i<b>","da"]},"qV":{"bL":["i<b>"]},"qU":{"bL":["i<b>"]},"dZ":{"c8":[]},"oU":{"bP":[]},"pv":{"bP":[]},"oT":{"bP":[]},"oS":{"bP":[]},"ek":{"c8":[]},"p8":{"Vf":[]},"eQ":{"c8":[]},"pH":{"Vf":[]},"ps":{"bP":[]},"oz":{"bP":[]},"oa":{"bP":[]},"pw":{"bP":[]},"jp":{"bP":[]},"pI":{"bP":[]},"ph":{"bP":[]},"p9":{"bP":[]},"pG":{"bP":[]},"j0":{"c8":[]},"iZ":{"c8":[]},"h_":{"c8":[]},"jc":{"c8":[]},"fr":{"c8":[]},"lX":{"lx":[]},"jE":{"c8":[]},"eN":{"c8":[]},"eK":{"c8":[]},"qx":{"fy":[]},"nw":{"d6":[]},"jz":{"qr":[]},"jy":{"qr":[]},"qq":{"d6":[]},"qP":{"d6":[]},"bF":{"e1":[]},"hW":{"e1":[]},"cH":{"e1":[]},"eq":{"e1":[]},"ej":{"e1":[]},"bQ":{"e1":[]},"qv":{"bL":["da"]},"iN":{"c8":[]},"pk":{"pF":[]},"r8":{"pF":[]},"kb":{"pF":[]},"jk":{"d2":["1"],"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"],"R.E":"1","cg.E":"1"},"hH":{"Zm":[]},"hG":{"Yn":[]},"dk":{"c8":[]},"oe":{"Vi":[]},"pq":{"c8":[]},"iT":{"Vi":[]},"iV":{"i5":["i<b>"],"b5":["i<b>"],"b5.T":"i<b>","i5.T":"i<b>"},"pp":{"kC":[]},"pA":{"eU":[]},"pi":{"I":[]},"aE":{"eM":[]},"lh":{"eM":[]},"b9":{"eM":[]},"ai":{"yD":["1"],"a7":["1"]},"fX":{"ce":["~","c"],"a7":["c"],"ce.T":"~"},"l1":{"ce":["1","2"],"a7":["2"],"ce.T":"1"},"lq":{"ef":[]},"fg":{"ef":[]},"p_":{"ef":[]},"pe":{"ef":[]},"bW":{"ef":[]},"pn":{"ef":[]},"pP":{"ef":[]},"kF":{"hT":["1","1"],"a7":["1"],"hT.R":"1"},"ce":{"a7":["2"]},"lk":{"a7":["+(1,2)"]},"ll":{"a7":["+(1,2,3)"]},"lm":{"a7":["+(1,2,3,4)"]},"ln":{"a7":["+(1,2,3,4,5)"]},"lo":{"a7":["+(1,2,3,4,5,6,7,8)"]},"hT":{"a7":["2"]},"el":{"ce":["1","1"],"a7":["1"],"ce.T":"1"},"ls":{"ce":["1","1"],"a7":["1"],"ce.T":"1"},"ou":{"a7":["~"]},"fV":{"a7":["1"]},"oj":{"a7":["c"]},"jm":{"a7":["c"]},"o1":{"a7":["c"]},"pB":{"a7":["c"]},"lB":{"a7":["c"]},"o2":{"a7":["c"]},"po":{"a7":["c"]},"df":{"kZ":["1"],"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"],"ce.T":"1"},"kZ":{"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"]},"lf":{"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"],"ce.T":"1"},"i3":{"ce":["1","2"],"a7":["2"]},"le":{"aG":["1"]},"ie":{"fy":[]},"bG":{"c8":[]},"dm":{"c8":[]},"q4":{"I":[]},"q5":{"I":[]},"cr":{"j":["ao"],"j.E":"ao"},"pR":{"aG":["ao"]},"aj":{"j":["ao"],"j.E":"ao"},"lH":{"aG":["ao"]},"aZ":{"bM":["ao"],"ao":[],"ci":[],"fz":[],"bM.T":"ao"},"ch":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"lG":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"pU":{"bM":["ao"],"ao":[],"ci":[]},"pV":{"bM":["ao"],"js":[],"ao":[],"ci":[],"bM.T":"ao"},"lI":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"pW":{"ao":[],"h8":["ao"],"ci":[],"h8.T":"ao"},"aa":{"bM":["ao"],"js":[],"ao":[],"h8":["ao"],"ci":[],"fz":[],"bM.T":"ao","h8.T":"ao"},"ao":{"ci":[]},"lM":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"aX":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"jr":{"a7":["c"]},"ii":{"ci":[]},"f3":{"ii":[],"ci":[]},"ey":{"ii":[],"ci":[]},"q3":{"a7":["c"]},"lK":{"kG":["1"],"i":["1"],"ik":["1"],"ak":["1"],"j":["1"]},"q7":{"q6":[]},"pY":{"cx":["i<bk>","c"]},"rq":{"ig":[],"bL":["i<bk>"]},"rw":{"ig":[],"bL":["i<bk>"]},"er":{"bk":[]},"es":{"bk":[]},"e3":{"bk":[]},"e4":{"bk":[]},"dl":{"bk":[],"fA":[]},"eu":{"bk":[]},"cS":{"bk":[],"fA":[]},"lP":{"bk":[]},"h9":{"lP":[],"bk":[]},"pZ":{"j":["bk"],"j.E":"bk"},"hF":{"bL":["1"]},"bS":{"fA":[]},"yD":{"a7":["1"]}}'))
+rttc:{"1;":a=>b=>b instanceof A.hc&&a.b(b.a),"2;":(a,b)=>c=>c instanceof A.h&&a.b(c.a)&&b.b(c.b),"2;after,before":(a,b)=>c=>c instanceof A.jK&&a.b(c.a)&&b.b(c.b),"2;apart,words":(a,b)=>c=>c instanceof A.mj&&a.b(c.a)&&b.b(c.b),"2;at,n":(a,b)=>c=>c instanceof A.mk&&a.b(c.a)&&b.b(c.b),"2;at,notes":(a,b)=>c=>c instanceof A.eY&&a.b(c.a)&&b.b(c.b),"2;at,speaker":(a,b)=>c=>c instanceof A.jL&&a.b(c.a)&&b.b(c.b),"2;at,text":(a,b)=>c=>c instanceof A.ml&&a.b(c.a)&&b.b(c.b),"2;before,heading":(a,b)=>c=>c instanceof A.mm&&a.b(c.a)&&b.b(c.b),"2;book,n":(a,b)=>c=>c instanceof A.mn&&a.b(c.a)&&b.b(c.b),"2;by,turns":(a,b)=>c=>c instanceof A.mo&&a.b(c.a)&&b.b(c.b),"2;bytes,same":(a,b)=>c=>c instanceof A.mp&&a.b(c.a)&&b.b(c.b),"2;bytes,warnings":(a,b)=>c=>c instanceof A.jM&&a.b(c.a)&&b.b(c.b),"2;chance,changes":(a,b)=>c=>c instanceof A.mq&&a.b(c.a)&&b.b(c.b),"2;chapter,row":(a,b)=>c=>c instanceof A.mr&&a.b(c.a)&&b.b(c.b),"2;chapter,text":(a,b)=>c=>c instanceof A.ms&&a.b(c.a)&&b.b(c.b),"2;cited,ref":(a,b)=>c=>c instanceof A.jN&&a.b(c.a)&&b.b(c.b),"2;cluster,last":(a,b)=>c=>c instanceof A.mt&&a.b(c.a)&&b.b(c.b),"2;column,line":(a,b)=>c=>c instanceof A.ir&&a.b(c.a)&&b.b(c.b),"2;data,e":(a,b)=>c=>c instanceof A.is&&a.b(c.a)&&b.b(c.b),"2;described,number":(a,b)=>c=>c instanceof A.mu&&a.b(c.a)&&b.b(c.b),"2;domains,senses":(a,b)=>c=>c instanceof A.mv&&a.b(c.a)&&b.b(c.b),"2;end,runes":(a,b)=>c=>c instanceof A.jO&&a.b(c.a)&&b.b(c.b),"2;evidence,mark":(a,b)=>c=>c instanceof A.mw&&a.b(c.a)&&b.b(c.b),"2;exact,maxDots":(a,b)=>c=>c instanceof A.mx&&a.b(c.a)&&b.b(c.b),"2;findsNames,read":(a,b)=>c=>c instanceof A.jP&&a.b(c.a)&&b.b(c.b),"2;first,last":(a,b)=>c=>c instanceof A.my&&a.b(c.a)&&b.b(c.b),"2;form,lemma":(a,b)=>c=>c instanceof A.jQ&&a.b(c.a)&&b.b(c.b),"2;found,line":(a,b)=>c=>c instanceof A.it&&a.b(c.a)&&b.b(c.b),"2;from,to":(a,b)=>c=>c instanceof A.hd&&a.b(c.a)&&b.b(c.b),"2;gaps,words":(a,b)=>c=>c instanceof A.iu&&a.b(c.a)&&b.b(c.b),"2;heading,kind":(a,b)=>c=>c instanceof A.jR&&a.b(c.a)&&b.b(c.b),"2;heading,text":(a,b)=>c=>c instanceof A.jS&&a.b(c.a)&&b.b(c.b),"2;how,section":(a,b)=>c=>c instanceof A.fI&&a.b(c.a)&&b.b(c.b),"2;ids,words":(a,b)=>c=>c instanceof A.mz&&a.b(c.a)&&b.b(c.b),"2;letters,signs":(a,b)=>c=>c instanceof A.mA&&a.b(c.a)&&b.b(c.b),"2;links,places":(a,b)=>c=>c instanceof A.qN&&a.b(c.a)&&b.b(c.b),"2;links,text":(a,b)=>c=>c instanceof A.jT&&a.b(c.a)&&b.b(c.b),"2;list,open":(a,b)=>c=>c instanceof A.jU&&a.b(c.a)&&b.b(c.b),"2;local,prefix":(a,b)=>c=>c instanceof A.jV&&a.b(c.a)&&b.b(c.b),"2;marked,marks":(a,b)=>c=>c instanceof A.mB&&a.b(c.a)&&b.b(c.b),"2;marks,runs":(a,b)=>c=>c instanceof A.mC&&a.b(c.a)&&b.b(c.b),"2;marks,text":(a,b)=>c=>c instanceof A.mD&&a.b(c.a)&&b.b(c.b),"2;n,text":(a,b)=>c=>c instanceof A.jW&&a.b(c.a)&&b.b(c.b),"2;name,part":(a,b)=>c=>c instanceof A.mE&&a.b(c.a)&&b.b(c.b),"2;name,shape":(a,b)=>c=>c instanceof A.jX&&a.b(c.a)&&b.b(c.b),"2;node,start":(a,b)=>c=>c instanceof A.jY&&a.b(c.a)&&b.b(c.b),"2;notes,readings":(a,b)=>c=>c instanceof A.mF&&a.b(c.a)&&b.b(c.b),"2;number,rest":(a,b)=>c=>c instanceof A.mG&&a.b(c.a)&&b.b(c.b),"2;number,sign":(a,b)=>c=>c instanceof A.eZ&&a.b(c.a)&&b.b(c.b),"2;of,sections":(a,b)=>c=>c instanceof A.mH&&a.b(c.a)&&b.b(c.b),"2;opening,whole":(a,b)=>c=>c instanceof A.mI&&a.b(c.a)&&b.b(c.b),"2;page,version":(a,b)=>c=>c instanceof A.mJ&&a.b(c.a)&&b.b(c.b),"2;part,text":(a,b)=>c=>c instanceof A.iv&&a.b(c.a)&&b.b(c.b),"2;passages,share":(a,b)=>c=>c instanceof A.mK&&a.b(c.a)&&b.b(c.b),"2;pos,text":(a,b)=>c=>c instanceof A.jZ&&a.b(c.a)&&b.b(c.b),"2;printed,read":(a,b)=>c=>c instanceof A.k_&&a.b(c.a)&&b.b(c.b),"2;ref,text":(a,b)=>c=>c instanceof A.iw&&a.b(c.a)&&b.b(c.b),"2;restored,text":(a,b)=>c=>c instanceof A.mL&&a.b(c.a)&&b.b(c.b),"2;shift,slope":(a,b)=>c=>c instanceof A.ix&&a.b(c.a)&&b.b(c.b),"2;source,target":(a,b)=>c=>c instanceof A.f_&&a.b(c.a)&&b.b(c.b),"2;source,translation":(a,b)=>c=>c instanceof A.iy&&a.b(c.a)&&b.b(c.b),"2;source,weight":(a,b)=>c=>c instanceof A.mM&&a.b(c.a)&&b.b(c.b),"2;speaker,start":(a,b)=>c=>c instanceof A.mN&&a.b(c.a)&&b.b(c.b),"2;surfaces,zones":(a,b)=>c=>c instanceof A.mO&&a.b(c.a)&&b.b(c.b),"2;text,title":(a,b)=>c=>c instanceof A.k0&&a.b(c.a)&&b.b(c.b),"2;text,words":(a,b)=>c=>c instanceof A.mP&&a.b(c.a)&&b.b(c.b),"2;title,verse":(a,b)=>c=>c instanceof A.mQ&&a.b(c.a)&&b.b(c.b),"2;x,y":(a,b)=>c=>c instanceof A.mR&&a.b(c.a)&&b.b(c.b),"3;":(a,b,c)=>d=>d instanceof A.V&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;analysis,name,text":(a,b,c)=>d=>d instanceof A.mS&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,data,type":(a,b,c)=>d=>d instanceof A.f0&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;at,lacks,name":(a,b,c)=>d=>d instanceof A.mT&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;bbox,id,surfaceId":(a,b,c)=>d=>d instanceof A.mU&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;between,end,start":(a,b,c)=>d=>d instanceof A.mV&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;changes,text,version":(a,b,c)=>d=>d instanceof A.mW&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;chapter,section,text":(a,b,c)=>d=>d instanceof A.mX&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;code,number,title":(a,b,c)=>d=>d instanceof A.mY&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;done,ids,words":(a,b,c)=>d=>d instanceof A.k1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,layers,start":(a,b,c)=>d=>d instanceof A.cW&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,n,start":(a,b,c)=>d=>d instanceof A.iz&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,ref,start":(a,b,c)=>d=>d instanceof A.he&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;end,speaker,start":(a,b,c)=>d=>d instanceof A.k2&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;first,last,name":(a,b,c)=>d=>d instanceof A.k3&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;form,from,to":(a,b,c)=>d=>d instanceof A.mZ&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,letters,to":(a,b,c)=>d=>d instanceof A.n_&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,name,shape":(a,b,c)=>d=>d instanceof A.n0&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,passage,to":(a,b,c)=>d=>d instanceof A.n1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,to,token":(a,b,c)=>d=>d instanceof A.n2&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;from,to,who":(a,b,c)=>d=>d instanceof A.k4&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;head,number,whose":(a,b,c)=>d=>d instanceof A.n3&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,source":(a,b,c)=>d=>d instanceof A.k5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;heading,ref,text":(a,b,c)=>d=>d instanceof A.k6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;here,sure,there":(a,b,c)=>d=>d instanceof A.qO&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;like,number,share":(a,b,c)=>d=>d instanceof A.n4&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;meaning,sign,usual":(a,b,c)=>d=>d instanceof A.ck&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,part,shape":(a,b,c)=>d=>d instanceof A.n5&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;name,shape,type":(a,b,c)=>d=>d instanceof A.k7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;part,shape,width":(a,b,c)=>d=>d instanceof A.n6&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;score,source,target":(a,b,c)=>d=>d instanceof A.n7&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,sure,word":(a,b,c)=>d=>d instanceof A.f1&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,weight":(a,b,c)=>d=>d instanceof A.n8&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"3;source,translation,width":(a,b,c)=>d=>d instanceof A.n9&&a.b(d.a)&&b.b(d.b)&&c.b(d.c),"4;":a=>b=>b instanceof A.du&&A.bx(a,b.a),"4;a,b,c,d":a=>b=>b instanceof A.iA&&A.bx(a,b.a),"4;absent,place,row,twice":a=>b=>b instanceof A.na&&A.bx(a,b.a),"4;add,read,sources,text":a=>b=>b instanceof A.nb&&A.bx(a,b.a),"4;at,first,number,section":a=>b=>b instanceof A.k8&&A.bx(a,b.a),"4;at,first,spans,text":a=>b=>b instanceof A.nc&&A.bx(a,b.a),"4;at,name,shape,type":a=>b=>b instanceof A.nd&&A.bx(a,b.a),"4;authors,by,count,setOff":a=>b=>b instanceof A.iB&&A.bx(a,b.a),"4;bytes,digest,name,rows":a=>b=>b instanceof A.at&&A.bx(a,b.a),"4;count,done,vectors,words":a=>b=>b instanceof A.ne&&A.bx(a,b.a),"4;data,end,start,type":a=>b=>b instanceof A.fJ&&A.bx(a,b.a),"4;digest,name,path,rows":a=>b=>b instanceof A.nf&&A.bx(a,b.a),"4;directions,helpers,source,translation":a=>b=>b instanceof A.ng&&A.bx(a,b.a),"4;end,from,start,to":a=>b=>b instanceof A.nh&&A.bx(a,b.a),"4;form,id,lemma,readings":a=>b=>b instanceof A.ni&&A.bx(a,b.a),"4;from,otherFrom,otherTo,to":a=>b=>b instanceof A.f2&&A.bx(a,b.a),"4;from,to,tried,won":a=>b=>b instanceof A.nj&&A.bx(a,b.a),"4;map,pieces,scores,types":a=>b=>b instanceof A.nk&&A.bx(a,b.a),"4;nth,reading,ref,word":a=>b=>b instanceof A.nl&&A.bx(a,b.a),"5;":a=>b=>b instanceof A.nm&&A.bx(a,b.a),"5;apart,edges,notes,readings,shown":a=>b=>b instanceof A.nn&&A.bx(a,b.a),"5;chance,changes,expected,lead,word":a=>b=>b instanceof A.no&&A.bx(a,b.a),"5;from,name,shape,to,type":a=>b=>b instanceof A.k9&&A.bx(a,b.a),"5;head,index,notes,ref,text":a=>b=>b instanceof A.np&&A.bx(a,b.a),"5;height,id,image,n,width":a=>b=>b instanceof A.nq&&A.bx(a,b.a),"5;overrules,passages,readBy,rules,surer":a=>b=>b instanceof A.nr&&A.bx(a,b.a),"6;":a=>b=>b instanceof A.ns&&A.bx(a,b.a),"7;gloss,headword,laneHeadword,pos,root,rootGloss,rootWord":a=>b=>b instanceof A.dM&&A.bx(a,b.a),"8;":a=>b=>b instanceof A.nt&&A.bx(a,b.a),"8;attended,down,forwarded,k,o,q,up,v":a=>b=>b instanceof A.nu&&A.bx(a,b.a),"8;down,norm1,norm2,out,qkv,scale1,scale2,up":a=>b=>b instanceof A.nv&&A.bx(a,b.a)}}
+A.abI(v.typeUniverse,JSON.parse('{"fm":"fY","pj":"fY","h7":"fY","akF":"h0","kQ":{"bp":[],"n":[],"bj":[]},"kR":{"bp":[],"bi":[],"bj":[]},"kT":{"bp":[],"br":[]},"fY":{"bp":[],"br":[]},"hO":{"bp":[]},"hP":{"bp":[]},"v":{"i":["1"],"ak":["1"],"bp":[],"br":[],"j":["1"],"cJ":["1"]},"oH":{"lj":[]},"vy":{"v":["1"],"i":["1"],"ak":["1"],"bp":[],"br":[],"j":["1"],"cJ":["1"]},"b0":{"aG":["1"]},"j7":{"w":[],"bv":[],"bp":[],"dz":["bv"]},"j6":{"w":[],"b":[],"bv":[],"bp":[],"dz":["bv"],"bj":[]},"kS":{"w":[],"bv":[],"bp":[],"dz":["bv"],"bj":[]},"fl":{"c":[],"bp":[],"dz":["c"],"i0":[],"cJ":["@"],"bj":[]},"jA":{"Vh":[]},"ex":{"Vh":[]},"fB":{"j":["2"]},"kE":{"aG":["2"]},"hC":{"fB":["1","2"],"j":["2"],"j.E":"2"},"m1":{"hC":["1","2"],"fB":["1","2"],"ak":["2"],"j":["2"],"j.E":"2"},"lY":{"R":["2"],"i":["2"],"fB":["1","2"],"ak":["2"],"j":["2"]},"cY":{"lY":["1","2"],"R":["2"],"i":["2"],"fB":["1","2"],"ak":["2"],"j":["2"],"R.E":"2","j.E":"2"},"hE":{"aF":["3","4"],"F":["3","4"],"aF.K":"3","aF.V":"4"},"eP":{"bD":[]},"cd":{"R":["b"],"cg":["b"],"i":["b"],"ak":["b"],"j":["b"],"R.E":"b","cg.E":"b"},"ak":{"j":["1"]},"X":{"ak":["1"],"j":["1"]},"aO":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"U":{"aG":["1"]},"c0":{"j":["2"],"j.E":"2"},"hK":{"c0":["1","2"],"ak":["2"],"j":["2"],"j.E":"2"},"l2":{"aG":["2"]},"a6":{"X":["2"],"ak":["2"],"j":["2"],"X.E":"2","j.E":"2"},"A":{"j":["1"],"j.E":"1"},"ac":{"aG":["1"]},"c_":{"j":["2"],"j.E":"2"},"hM":{"aG":["2"]},"i6":{"j":["1"],"j.E":"1"},"kI":{"i6":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"i7":{"aG":["1"]},"dG":{"j":["1"],"j.E":"1"},"i8":{"aG":["1"]},"fq":{"j":["1"],"j.E":"1"},"j1":{"fq":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"lr":{"aG":["1"]},"lt":{"j":["1"],"j.E":"1"},"lu":{"aG":["1"]},"fh":{"ak":["1"],"j":["1"],"j.E":"1"},"kJ":{"aG":["1"]},"fj":{"j":["1"],"j.E":"1"},"kH":{"fj":["1"],"ak":["1"],"j":["1"],"j.E":"1"},"hN":{"aG":["1"]},"a5":{"j":["1"],"j.E":"1"},"bR":{"aG":["1"]},"cC":{"j":["1"],"j.E":"1"},"hZ":{"aG":["1"]},"eh":{"j":["+(b,1)"],"j.E":"+(b,1)"},"hJ":{"eh":["1"],"ak":["+(b,1)"],"j":["+(b,1)"],"j.E":"+(b,1)"},"p":{"aG":["+(b,1)"]},"jq":{"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"]},"bf":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"hc":{"jJ":[],"S":[]},"h":{"ap":[],"S":[]},"jK":{"ap":[],"S":[]},"mj":{"ap":[],"S":[]},"mk":{"ap":[],"S":[]},"eY":{"ap":[],"S":[]},"jL":{"ap":[],"S":[]},"ml":{"ap":[],"S":[]},"mm":{"ap":[],"S":[]},"mn":{"ap":[],"S":[]},"mo":{"ap":[],"S":[]},"mp":{"ap":[],"S":[]},"jM":{"ap":[],"S":[]},"mq":{"ap":[],"S":[]},"mr":{"ap":[],"S":[]},"ms":{"ap":[],"S":[]},"jN":{"ap":[],"S":[]},"mt":{"ap":[],"S":[]},"ir":{"ap":[],"S":[]},"is":{"ap":[],"S":[]},"mu":{"ap":[],"S":[]},"mv":{"ap":[],"S":[]},"jO":{"ap":[],"S":[]},"mw":{"ap":[],"S":[]},"mx":{"ap":[],"S":[]},"jP":{"ap":[],"S":[]},"my":{"ap":[],"S":[]},"jQ":{"ap":[],"S":[]},"it":{"ap":[],"S":[]},"hd":{"ap":[],"S":[]},"iu":{"ap":[],"S":[]},"jR":{"ap":[],"S":[]},"jS":{"ap":[],"S":[]},"fI":{"ap":[],"S":[]},"mz":{"ap":[],"S":[]},"mA":{"ap":[],"S":[]},"qN":{"ap":[],"S":[]},"jT":{"ap":[],"S":[]},"jU":{"ap":[],"S":[]},"jV":{"ap":[],"S":[]},"mB":{"ap":[],"S":[]},"mC":{"ap":[],"S":[]},"mD":{"ap":[],"S":[]},"jW":{"ap":[],"S":[]},"mE":{"ap":[],"S":[]},"jX":{"ap":[],"S":[]},"jY":{"ap":[],"S":[]},"mF":{"ap":[],"S":[]},"mG":{"ap":[],"S":[]},"eZ":{"ap":[],"S":[]},"mH":{"ap":[],"S":[]},"mI":{"ap":[],"S":[]},"mJ":{"ap":[],"S":[]},"iv":{"ap":[],"S":[]},"mK":{"ap":[],"S":[]},"jZ":{"ap":[],"S":[]},"k_":{"ap":[],"S":[]},"iw":{"ap":[],"S":[]},"mL":{"ap":[],"S":[]},"ix":{"ap":[],"S":[]},"f_":{"ap":[],"S":[]},"iy":{"ap":[],"S":[]},"mM":{"ap":[],"S":[]},"mN":{"ap":[],"S":[]},"mO":{"ap":[],"S":[]},"k0":{"ap":[],"S":[]},"mP":{"ap":[],"S":[]},"mQ":{"ap":[],"S":[]},"mR":{"ap":[],"S":[]},"V":{"b8":[],"S":[]},"mS":{"b8":[],"S":[]},"f0":{"b8":[],"S":[]},"mT":{"b8":[],"S":[]},"mU":{"b8":[],"S":[]},"mV":{"b8":[],"S":[]},"mW":{"b8":[],"S":[]},"mX":{"b8":[],"S":[]},"mY":{"b8":[],"S":[]},"k1":{"b8":[],"S":[]},"cW":{"b8":[],"S":[]},"iz":{"b8":[],"S":[]},"he":{"b8":[],"S":[]},"k2":{"b8":[],"S":[]},"k3":{"b8":[],"S":[]},"mZ":{"b8":[],"S":[]},"n_":{"b8":[],"S":[]},"n0":{"b8":[],"S":[]},"n1":{"b8":[],"S":[]},"n2":{"b8":[],"S":[]},"k4":{"b8":[],"S":[]},"n3":{"b8":[],"S":[]},"k5":{"b8":[],"S":[]},"k6":{"b8":[],"S":[]},"qO":{"b8":[],"S":[]},"n4":{"b8":[],"S":[]},"ck":{"b8":[],"S":[]},"n5":{"b8":[],"S":[]},"k7":{"b8":[],"S":[]},"n6":{"b8":[],"S":[]},"n7":{"b8":[],"S":[]},"f1":{"b8":[],"S":[]},"n8":{"b8":[],"S":[]},"n9":{"b8":[],"S":[]},"du":{"bg":[],"S":[]},"iA":{"bg":[],"S":[]},"na":{"bg":[],"S":[]},"nb":{"bg":[],"S":[]},"k8":{"bg":[],"S":[]},"nc":{"bg":[],"S":[]},"nd":{"bg":[],"S":[]},"iB":{"bg":[],"S":[]},"at":{"bg":[],"S":[]},"ne":{"bg":[],"S":[]},"fJ":{"bg":[],"S":[]},"nf":{"bg":[],"S":[]},"ng":{"bg":[],"S":[]},"nh":{"bg":[],"S":[]},"ni":{"bg":[],"S":[]},"f2":{"bg":[],"S":[]},"nj":{"bg":[],"S":[]},"nk":{"bg":[],"S":[]},"nl":{"bg":[],"S":[]},"nm":{"bg":[],"S":[]},"nn":{"bg":[],"S":[]},"no":{"bg":[],"S":[]},"k9":{"bg":[],"S":[]},"np":{"bg":[],"S":[]},"nq":{"bg":[],"S":[]},"nr":{"bg":[],"S":[]},"ns":{"bg":[],"S":[]},"dM":{"bg":[],"S":[]},"nt":{"bg":[],"S":[]},"nu":{"bg":[],"S":[]},"nv":{"bg":[],"S":[]},"iX":{"F":["1","2"]},"O":{"iX":["1","2"],"F":["1","2"]},"ip":{"j":["1"],"j.E":"1"},"fG":{"aG":["1"]},"bE":{"iX":["1","2"],"F":["1","2"]},"iY":{"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"P":{"iY":["1"],"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"bT":{"iY":["1"],"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"oF":{"cZ":[],"fk":[]},"ei":{"cZ":[],"fk":[]},"la":{"fv":[],"bD":[]},"oJ":{"bD":[]},"pL":{"bD":[]},"nx":{"cR":[]},"cZ":{"fk":[]},"ok":{"cZ":[],"fk":[]},"ol":{"cZ":[],"fk":[]},"pC":{"cZ":[],"fk":[]},"py":{"cZ":[],"fk":[]},"iS":{"cZ":[],"fk":[]},"pu":{"bD":[]},"d_":{"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"aM":{"ak":["1"],"j":["1"],"j.E":"1"},"cK":{"aG":["1"]},"aV":{"ak":["1"],"j":["1"],"j.E":"1"},"cz":{"aG":["1"]},"T":{"ak":["ad<1,2>"],"j":["ad<1,2>"],"j.E":"ad<1,2>"},"c9":{"aG":["ad<1,2>"]},"kV":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"hQ":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"ap":{"S":[]},"jJ":{"S":[]},"b8":{"S":[]},"bg":{"S":[]},"eO":{"cb":[],"i0":[]},"jI":{"cM":[],"cB":[]},"qj":{"j":["cM"],"j.E":"cM"},"ax":{"aG":["cM"]},"jo":{"cB":[]},"qW":{"j":["cB"],"j.E":"cB"},"qX":{"aG":["cB"]},"je":{"h0":[],"bp":[],"br":[],"kD":[],"bj":[]},"h0":{"bp":[],"br":[],"kD":[],"bj":[]},"jg":{"uS":[],"R":["cf"],"i":["cf"],"ak":["cf"],"j":["cf"],"bw":["cf"],"bj":[],"R.E":"cf","bw.E":"cf"},"r6":{"uS":[],"R":["cf"],"cg":["cf"],"i":["cf"],"ak":["cf"],"j":["cf"],"bw":["cf"],"bj":[],"R.E":"cf","bw.E":"cf","cg.E":"cf"},"l6":{"bp":[],"br":[]},"r7":{"kD":[]},"pa":{"Vg":[],"bp":[],"br":[],"bj":[]},"cL":{"dC":["1"],"bp":[],"br":[],"cJ":["1"]},"h1":{"R":["w"],"cL":["w"],"i":["w"],"dC":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"]},"dF":{"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"]},"hY":{"h1":[],"aJ":[],"R":["w"],"cL":["w"],"i":["w"],"dC":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"],"bj":[],"R.E":"w","bw.E":"w"},"l4":{"h1":[],"dd":[],"R":["w"],"cL":["w"],"i":["w"],"dC":["w"],"ak":["w"],"bp":[],"br":[],"cJ":["w"],"j":["w"],"bw":["w"],"bj":[],"R.E":"w","bw.E":"w"},"pb":{"dF":[],"kO":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l5":{"dF":[],"dB":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"pc":{"dF":[],"vv":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l7":{"dF":[],"lA":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l8":{"dF":[],"pJ":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"l9":{"dF":[],"BI":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"h2":{"dF":[],"aW":[],"R":["b"],"cL":["b"],"i":["b"],"dC":["b"],"ak":["b"],"bp":[],"br":[],"cJ":["b"],"j":["b"],"bw":["b"],"bj":[],"R.E":"b","bw.E":"b"},"jf":{"cf":[]},"qz":{"bD":[]},"kf":{"fv":[],"bD":[]},"aA":{"aK":["1"]},"fW":{"bL":["1"]},"p7":{"i4":["1"],"fW":["1"],"bL":["1"]},"bH":{"en":["1"],"dr":["1"],"dq":["1"],"bH.T":"1"},"a8":{"aG":["1"]},"a2":{"j":["1"],"j.E":"1"},"bO":{"bD":[]},"lV":{"dp":["1"],"kd":["1"],"b5":["1"],"b5.T":"1"},"eX":{"fC":["1"],"bH":["1"],"en":["1"],"dr":["1"],"dq":["1"],"bH.T":"1"},"eW":{"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"ny":{"eW":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"d4":{"lZ":["1"]},"i5":{"b5":["1"]},"hg":{"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"e6":{"lT":["1"],"hg":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"ke":{"r_":["1"],"hg":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"dp":{"kd":["1"],"b5":["1"],"b5.T":"1"},"fC":{"bH":["1"],"en":["1"],"dr":["1"],"dq":["1"],"bH.T":"1"},"dN":{"qi":["1"]},"kd":{"b5":["1"]},"fD":{"fE":["1"]},"jB":{"fE":["@"]},"qu":{"fE":["@"]},"jC":{"en":["1"]},"cl":{"aae":["1"]},"m2":{"b5":["1"],"b5.T":"1"},"mc":{"b5":["1"],"b5.T":"1"},"md":{"e6":["1"],"lT":["1"],"hg":["1"],"p7":["1"],"i4":["1"],"fW":["1"],"bL":["1"],"kc":["1"],"dr":["1"],"dq":["1"]},"m3":{"b5":["2"]},"jD":{"bH":["2"],"en":["2"],"dr":["2"],"dq":["2"],"bH.T":"2"},"mb":{"m3":["1","2"],"b5":["2"],"b5.T":"2"},"m5":{"aF":["1","2"],"F":["1","2"]},"m7":{"m5":["1","2"],"aF":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"io":{"ak":["1"],"j":["1"],"j.E":"1"},"m6":{"aG":["1"]},"jG":{"d_":["1","2"],"aF":["1","2"],"oY":["1","2"],"F":["1","2"],"aF.K":"1","aF.V":"2"},"ds":{"ka":["1"],"eT":["1"],"Vt":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"jH":{"ds":["1"],"ka":["1"],"eT":["1"],"Vt":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"cP":{"aG":["1"]},"d2":{"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"],"R.E":"1","cg.E":"1"},"R":{"i":["1"],"ak":["1"],"j":["1"]},"aF":{"F":["1","2"]},"m9":{"ak":["2"],"j":["2"],"j.E":"2"},"ma":{"aG":["2"]},"eT":{"b7":["1"],"ak":["1"],"j":["1"]},"ka":{"eT":["1"],"b7":["1"],"ak":["1"],"j":["1"]},"qC":{"aF":["c","@"],"F":["c","@"],"aF.K":"c","aF.V":"@"},"qD":{"X":["c"],"ak":["c"],"j":["c"],"X.E":"c","j.E":"c"},"o5":{"hL":[],"ff":["c","i<b>"]},"r5":{"cx":["c","i<b>"]},"o6":{"cx":["c","i<b>"]},"r4":{"cx":["i<b>","c"]},"kB":{"cx":["i<b>","c"]},"ob":{"ff":["i<b>","c"]},"od":{"cx":["i<b>","c"]},"oc":{"cx":["c","i<b>"]},"oh":{"bL":["i<b>"]},"lW":{"bL":["i<b>"]},"hL":{"ff":["c","i<b>"]},"kX":{"bD":[]},"oL":{"bD":[]},"oK":{"ff":["N?","c"]},"oN":{"cx":["N?","c"]},"oM":{"cx":["c","N?"]},"oP":{"hL":[],"ff":["c","i<b>"]},"oR":{"cx":["c","i<b>"]},"oQ":{"cx":["i<b>","c"]},"pN":{"hL":[],"ff":["c","i<b>"]},"pO":{"cx":["c","i<b>"]},"lE":{"cx":["i<b>","c"]},"hI":{"dz":["hI"]},"w":{"bv":[],"dz":["bv"]},"eg":{"dz":["eg"]},"b":{"bv":[],"dz":["bv"]},"i":{"ak":["1"],"j":["1"]},"bv":{"dz":["bv"]},"cb":{"i0":[]},"cM":{"cB":[]},"b7":{"ak":["1"],"j":["1"]},"c":{"dz":["c"],"i0":[]},"ab":{"aag":[]},"qy":{"c8":[]},"o7":{"bD":[]},"fv":{"bD":[]},"dW":{"bD":[]},"h5":{"bD":[]},"kN":{"h5":[],"bD":[]},"lC":{"bD":[]},"pK":{"bD":[]},"d0":{"bD":[]},"on":{"bD":[]},"pg":{"bD":[]},"lv":{"bD":[]},"m4":{"X":["1"],"ak":["1"],"j":["1"],"X.E":"1","j.E":"1"},"qZ":{"cR":[]},"bc":{"j":["b"],"j.E":"b"},"dj":{"aG":["b"]},"nD":{"eo":[]},"e7":{"eo":[]},"qs":{"eo":[]},"vv":{"i":["b"],"ak":["b"],"j":["b"]},"aW":{"i":["b"],"ak":["b"],"j":["b"]},"BI":{"i":["b"],"ak":["b"],"j":["b"]},"kO":{"i":["b"],"ak":["b"],"j":["b"]},"lA":{"i":["b"],"ak":["b"],"j":["b"]},"dB":{"i":["b"],"ak":["b"],"j":["b"]},"pJ":{"i":["b"],"ak":["b"],"j":["b"]},"aJ":{"i":["w"],"ak":["w"],"j":["w"]},"dd":{"i":["w"],"ak":["w"],"j":["w"]},"uS":{"i":["cf"],"ak":["cf"],"j":["cf"]},"o3":{"j":["bB"],"j.E":"bB"},"eL":{"c8":[]},"of":{"eS":[]},"cU":{"c8":[]},"q8":{"eS":[]},"jv":{"c8":[]},"q9":{"kL":[]},"qb":{"I":[]},"qc":{"I":[]},"qd":{"I":[]},"qe":{"I":[]},"qf":{"I":[]},"qh":{"I":[]},"kY":{"eS":[]},"fc":{"I":[]},"fS":{"I":[]},"kz":{"I":[]},"iP":{"I":[]},"kA":{"I":[]},"iQ":{"I":[]},"iU":{"c8":[]},"yQ":{"eS":[]},"oy":{"kL":[]},"cQ":{"oE":[]},"eR":{"eS":[]},"ik":{"j":["1"]},"kG":{"i":["1"],"ik":["1"],"ak":["1"],"j":["1"]},"d9":{"c8":[]},"qI":{"Vi":[]},"m_":{"zb":[]},"qt":{"Yi":[]},"j_":{"bL":["da"]},"oA":{"cx":["i<b>","da"]},"oB":{"bL":["i<b>"]},"qT":{"cx":["i<b>","da"]},"qV":{"bL":["i<b>"]},"qU":{"bL":["i<b>"]},"dZ":{"c8":[]},"oU":{"bP":[]},"pv":{"bP":[]},"oT":{"bP":[]},"oS":{"bP":[]},"ek":{"c8":[]},"p8":{"Vf":[]},"eQ":{"c8":[]},"pH":{"Vf":[]},"ps":{"bP":[]},"oz":{"bP":[]},"oa":{"bP":[]},"pw":{"bP":[]},"jp":{"bP":[]},"pI":{"bP":[]},"ph":{"bP":[]},"p9":{"bP":[]},"pG":{"bP":[]},"j0":{"c8":[]},"iZ":{"c8":[]},"h_":{"c8":[]},"jc":{"c8":[]},"fr":{"c8":[]},"lX":{"lx":[]},"jE":{"c8":[]},"eN":{"c8":[]},"eK":{"c8":[]},"qx":{"fy":[]},"nw":{"d6":[]},"jz":{"qr":[]},"jy":{"qr":[]},"qq":{"d6":[]},"qP":{"d6":[]},"bF":{"e1":[]},"hW":{"e1":[]},"cH":{"e1":[]},"eq":{"e1":[]},"ej":{"e1":[]},"bQ":{"e1":[]},"qv":{"bL":["da"]},"iN":{"c8":[]},"pk":{"pF":[]},"r8":{"pF":[]},"kb":{"pF":[]},"jk":{"d2":["1"],"R":["1"],"cg":["1"],"i":["1"],"ak":["1"],"j":["1"],"R.E":"1","cg.E":"1"},"hH":{"Zm":[]},"hG":{"Yn":[]},"dl":{"c8":[]},"oe":{"Vi":[]},"pq":{"c8":[]},"iT":{"Vi":[]},"iV":{"i5":["i<b>"],"b5":["i<b>"],"b5.T":"i<b>","i5.T":"i<b>"},"pp":{"kC":[]},"pA":{"eU":[]},"pi":{"I":[]},"aE":{"eM":[]},"lh":{"eM":[]},"b9":{"eM":[]},"ai":{"yD":["1"],"a7":["1"]},"fX":{"ce":["~","c"],"a7":["c"],"ce.T":"~"},"l1":{"ce":["1","2"],"a7":["2"],"ce.T":"1"},"lq":{"ef":[]},"fg":{"ef":[]},"p_":{"ef":[]},"pe":{"ef":[]},"bW":{"ef":[]},"pn":{"ef":[]},"pP":{"ef":[]},"kF":{"hT":["1","1"],"a7":["1"],"hT.R":"1"},"ce":{"a7":["2"]},"lk":{"a7":["+(1,2)"]},"ll":{"a7":["+(1,2,3)"]},"lm":{"a7":["+(1,2,3,4)"]},"ln":{"a7":["+(1,2,3,4,5)"]},"lo":{"a7":["+(1,2,3,4,5,6,7,8)"]},"hT":{"a7":["2"]},"el":{"ce":["1","1"],"a7":["1"],"ce.T":"1"},"ls":{"ce":["1","1"],"a7":["1"],"ce.T":"1"},"ou":{"a7":["~"]},"fV":{"a7":["1"]},"oj":{"a7":["c"]},"jm":{"a7":["c"]},"o1":{"a7":["c"]},"pB":{"a7":["c"]},"lB":{"a7":["c"]},"o2":{"a7":["c"]},"po":{"a7":["c"]},"df":{"kZ":["1"],"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"],"ce.T":"1"},"kZ":{"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"]},"lf":{"i3":["1","i<1>"],"ce":["1","i<1>"],"a7":["i<1>"],"ce.T":"1"},"i3":{"ce":["1","2"],"a7":["2"]},"le":{"aG":["1"]},"ie":{"fy":[]},"bG":{"c8":[]},"dn":{"c8":[]},"q4":{"I":[]},"q5":{"I":[]},"cr":{"j":["ao"],"j.E":"ao"},"pR":{"aG":["ao"]},"aj":{"j":["ao"],"j.E":"ao"},"lH":{"aG":["ao"]},"aZ":{"bM":["ao"],"ao":[],"ci":[],"fz":[],"bM.T":"ao"},"ch":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"lG":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"pU":{"bM":["ao"],"ao":[],"ci":[]},"pV":{"bM":["ao"],"js":[],"ao":[],"ci":[],"bM.T":"ao"},"lI":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"pW":{"ao":[],"h8":["ao"],"ci":[],"h8.T":"ao"},"aa":{"bM":["ao"],"js":[],"ao":[],"h8":["ao"],"ci":[],"fz":[],"bM.T":"ao","h8.T":"ao"},"ao":{"ci":[]},"lM":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"aX":{"bM":["ao"],"ao":[],"ci":[],"bM.T":"ao"},"jr":{"a7":["c"]},"ii":{"ci":[]},"f3":{"ii":[],"ci":[]},"ey":{"ii":[],"ci":[]},"q3":{"a7":["c"]},"lK":{"kG":["1"],"i":["1"],"ik":["1"],"ak":["1"],"j":["1"]},"q7":{"q6":[]},"pY":{"cx":["i<bk>","c"]},"rq":{"ig":[],"bL":["i<bk>"]},"rw":{"ig":[],"bL":["i<bk>"]},"er":{"bk":[]},"es":{"bk":[]},"e3":{"bk":[]},"e4":{"bk":[]},"dm":{"bk":[],"fA":[]},"eu":{"bk":[]},"cS":{"bk":[],"fA":[]},"lP":{"bk":[]},"h9":{"lP":[],"bk":[]},"pZ":{"j":["bk"],"j.E":"bk"},"hF":{"bL":["1"]},"bS":{"fA":[]},"yD":{"a7":["1"]}}'))
 A.abH(v.typeUniverse,JSON.parse('{"jq":1,"nG":2,"cL":1,"pz":2,"fE":1,"lh":1}'))
 var u={S:"\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\u03f6\x00\u0404\u03f4 \u03f4\u03f6\u01f6\u01f6\u03f6\u03fc\u01f4\u03ff\u03ff\u0584\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u05d4\u01f4\x00\u01f4\x00\u0504\u05c4\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0400\x00\u0400\u0200\u03f7\u0200\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u03ff\u0200\u0200\u0200\u03f7\x00",j:"/datasets/cstr/crispfolio-sources/resolve/",z:"/datasets/cstr/crispfolio-sources/resolve/7cfe14e1a87f25040ec07ea7c34d0eb0196bd148/",l:"A program assigned the dictionary forms. Expect one word in ten to be wrong.",t:"Broadcast stream controllers do not support pause callbacks",g:"Calvin Mateer, Chauncey Goodrich and others",c:"Cannot fire new event. Controller is already firing an event",D:"Cited by the pages of the printed edition: 91.2 is the second paragraph that begins on page 91.",f:"CrispStrobe, CrispNLP v3 with MACULA Hebrew (CC BY 4.0)",d:"CrispStrobe, MACULA Hebrew and STEPBible.org (CC BY 4.0)",q:"EIW/OpenITI Ibn Hish\u0101m recension, EIW row order",h:"Edition differs from the verified copy of ",w:"Error handler must accept one Object or one Object and a StackTrace as arguments, and return a value of the returned future's type",Y:"Ganjoor, https://ganjoor.net, CC BY-NC-SA 4.0",K:"Introductions and notes of the translators are left out.",V:"Licence: https://creativecommons.org/licenses/by-nc/4.0/",G:"MAT\nMRK\nLUK\nJHN\nACT\nROM\n1CO\n2CO\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nREV 20 29 22 11 14 17 17 13 21 11 19 18 18 20 8 21 18 24 21 15 27 21",M:"MAT\nMRK\nLUK\nJHN\nACT 26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 40 38 40 30 35 27 27 32 44 31\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nROM 32 29 31 25 21 23 25 39 33 21 36 21 14 26 33 24\n1CO\n2CO 24 17 18 18 21 18 16 24 15 18 32 21 13\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nREV",W:"MAT\nMRK\nLUK\nJHN\nACT 26 47 26 37 42 15 60 40 43 49 30 25 52 28 41 40 34 28 41 38 40 30 35 27 27 32 44 31\nROM\n1CO\n2CO 24 17 18 18 21 18 16 24 15 18 33 21 13\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nREV 20 29 22 11 14 17 17 13 21 11 19 18 18 20 8 21 18 24 21 15 27 21",X:"MAT\nMRK\nLUK\nJHN 52 25 36 54 47 71 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25\nACT\nROM 32 29 31 25 21 23 25 39 33 21 36 21 14 26 33 27\n1CO\n2CO\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nREV 20 29 22 11 14 17 17 13 21 11 19 18 18 20 9 21 18 24 21 15 27 21",O:"News or tidings. The derived verbs \u0646\u064e\u0628\u064e\u0651\u0623\u064e and \u0623\u064e\u0646\u0652\u0628\u064e\u0623\u064e mean \u201cto inform\u201d.",T:"Optional Tier B downloads; not offered in store builds.",o:"Perseus Digital Library, Tufts University, with funding from the National Endowment for the Humanities and others, CC BY-SA 4.0",a:"PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9",F:"Printed text read by a program (OCR). Then a program corrected many of the misread words by other Latin texts; others remain, above all in names, numbers and Greek. No person has proofread it.",P:"Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying works and translations are public domain.",r:"Recognised and analysed by a program, without correction.",L:"TCP editions preserve original historical spelling with long s and end-of-line hyphens normalized.",m:"The blessings after the names of the Prophet and his companions are often missing, because this copy lacks what Wikisource fills in by itself.",b:"The letters A to D that were not recognised stand where the others leave room for them, so a part may begin a few lines too early or too late.",v:"The number of bytes to view must be a multiple of 4",i:"The program that read the scan knew the letters of only one language, mostly the Latin ones. The columns in the other language were illegible and are left out; its words within the legible columns are wrong.",s:"The text differs from the verified copy of ",x:"Where Migne has no numbers below the chapter, the paragraphs are counted, and those of more than 500 words divided.",E:"`supplied:yes` finds what the editor restored.",n:"category or link to another language left out",p:"https://crispstrobe.github.io/CrispFolio/readings/v1",Q:"https://github.com/Sefaria/Sefaria-Export",Z:"https://github.com/ubsicap/ubs-open-license",k:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/",I:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/packs",R:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d57006d73c886b170af41bedff3602e9aa481dfe/packs",B:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/",U:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/",C:"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fbc832544d963068299f954c716c6456fe219aa9/",u:"https://storage.googleapis.com/sefaria-export/json/",e:"medieval-ocr.ia-bub-gb-r8njpc49ky8c-headings",A:"mtp-sanskrit-b.asvaghosa.buddhacarita-cowell",_:"p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38.",H:"p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of the translation where the original is cited by other numbers.",J:"ubsicap/ubs-open-license/cead258c2b143966d9890bbe8e38d375b5fff6a7/dictionaries/",N:"\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u03a4\u03af\u03bc\u03b1\u03b9\u03bf\u03c2|Timaeus \u039a\u03c1\u03b9\u03c4\u03af\u03b1\u03c2|Critias \u1f19\u03c1\u03bc\u03bf\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Hermocrates"}
 var t=(function rtii(){var s=A.av
-return{Qp:s("@<~>"),r:s("Y"),J0:s("Y(F<c,c>)"),e:s("bB"),NL:s("bO"),S5:s("eK"),q8:s("iR"),pI:s("kD"),V4:s("Vg"),pi:s("iU"),qh:s("oi"),Ei:s("bu"),F0:s("Yi"),cX:s("om"),Hz:s("cd"),b8:s("dy<@>"),S8:s("O<c,bQ>"),w:s("O<c,c>"),eL:s("O<c,b>"),AH:s("O<c,i<c>>"),SQ:s("O<c,i<b>>"),dM:s("O<c,+(c,c)>"),fu:s("O<c,c?>"),M:s("P<c>"),OS:s("hF<i<ao>>"),VQ:s("hF<c>"),td:s("hG"),ZF:s("oq"),NH:s("hH"),CH:s("hI"),E2:s("da"),Tu:s("eg"),Ee:s("ak<@>"),Rf:s("Yn"),oy:s("fV<c>"),TS:s("fV<~>"),Lt:s("bD"),kp:s("c_<+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>),b>"),Ra:s("db<F<b,i<+source,sure,word(b,n,b)>>>"),JH:s("db<F<b,i<b>>>"),eK:s("db<+(ox?)>"),wP:s("db<+(hS?)>"),VK:s("db<+(c?)>"),gu:s("aE"),s4:s("aJ"),ps:s("cf"),OE:s("dd"),bE:s("I"),_8:s("fk"),T2:s("aK<aW>(eo{range:+(b,b)?})"),TM:s("bE<b,c>"),lz:s("bE<b,i<b>>"),dX:s("bE<b,+(c,c)>"),li:s("bE<b,+(c,b,c)>"),Pa:s("bT<dm>"),_:s("bT<b>"),OU:s("co"),U:s("dz"),Lm:s("ei<b>"),JZ:s("kO"),XO:s("dA"),pT:s("vv"),ud:s("bp"),BX:s("j<i<w>>"),s7:s("j<aN>"),bc:s("j<+(c,b)>"),S3:s("j<+end,from,start,to(b,b,b,b)>"),kT:s("j<c>"),Ao:s("j<eo>"),Md:s("j<bk>"),Z3:s("j<bS>"),n1:s("j<ci>"),oY:s("j<ew>"),w3:s("j<w>"),Kz:s("j<w>(i<w>)"),JY:s("j<@>"),A2:s("j<b>"),K3:s("j<b>(+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>))"),TV:s("j<b?>"),Va:s("v<cH>"),Lp:s("v<Y>"),fE:s("v<bB>"),SV:s("v<iR>"),b:s("v<bu>"),SJ:s("v<bP>"),bw:s("v<ot>"),mC:s("v<dZ>"),Zs:s("v<aJ>"),TD:s("v<dd>"),Zl:s("v<aK<i<c>>>"),Ea:s("v<aK<bi>>"),ty:s("v<aK<aW>>"),Y_:s("v<aK<N?>>"),iH:s("v<co>"),m3:s("v<dA>"),My:s("v<j<d3>>"),E5:s("v<br>"),QS:s("v<aI>"),ft:s("v<bU>"),PT:s("v<i<i<N>>>"),PJ:s("v<i<i<bK>>>"),Br:s("v<i<i<+opening,whole(cj,cj)>>>"),yt:s("v<i<i<c>>>"),EY:s("v<i<N>>"),Ht:s("v<i<bK>>"),bI:s("v<i<+(c,F<c,c>)>>"),DP:s("v<i<+opening,whole(cj,cj)>>"),oW:s("v<i<+(w,i<b>)>>"),vh:s("v<i<+(b,n)>>"),kz:s("v<i<+(aJ,aJ,b)>>"),zl:s("v<i<+score,source,target(w,b,b)>>"),zB:s("v<i<+at,first,number,section(b,n,b,c)>>"),Ys:s("v<i<+from,otherFrom,otherTo,to(b,b,b,b)>>"),E:s("v<i<c>>"),Fn:s("v<i<id>>"),o7:s("v<i<ao>>"),Cj:s("v<i<m0>>"),w6:s("v<i<bY>>"),t_:s("v<i<cj>>"),PY:s("v<i<c1>>"),pQ:s("v<i<iD>>"),zg:s("v<i<w>>"),Zb:s("v<i<b>>"),bq:s("v<i<N?>>"),da:s("v<ad<c,i<b>>>"),Gc:s("v<ad<c,+marks,text(i<+at,data,type(b,F<c,c>,c)>,c)>>"),SN:s("v<F<c,c>>"),c7:s("v<F<c,i<c>>>"),CF:s("v<F<c,N?>>"),R1:s("v<F<b,+(c1,b)>>"),Si:s("v<dh>"),ZL:s("v<l3>"),ro:s("v<hX>"),jl:s("v<N>"),tG:s("v<lc>"),Wn:s("v<aN>"),HO:s("v<am>"),pY:s("v<a7<N>>"),J9:s("v<a7<bW>>"),m5:s("v<a7<+(c,bG)>>"),sb:s("v<a7<c>>"),ig:s("v<a7<ct>>"),AB:s("v<a7<bk>>"),Vz:s("v<a7<@>>"),UE:s("v<e2>"),Am:s("v<bW>"),k1:s("v<jj>"),tC:s("v<bK>"),ol:s("v<+(i<N>,+heading,ref,source(c,c,c))>"),yY:s("v<+notes,readings(i<c>,i<F<c,c>>)>"),Ek:s("v<+(i<cV>,i<N?>)>"),tN:s("v<+(i<b>,b)>"),Do:s("v<+source,target(i<b>,i<b>)>"),Um:s("v<+(F<c,c>,b)>"),Ip:s("v<+data,e(F<c,c>,aa)>"),qt:s("v<+evidence,mark(F<c,c>,b)>"),ZS:s("v<+source,translation(aN,aN)>"),hi:s("v<+source,target(+gaps,words(i<c>,i<c>),+gaps,words(i<c>,i<c>))>"),CB:s("v<+(+name,part,shape(c,c,i<b>),b)>"),v1:s("v<+(+first,last,name(b,b,c),+first,last,name(b,b,c))>"),Nz:s("v<+(+at,first,number,section(b,n,b,c),+at,first,number,section(b,n,b,c))>"),tI:s("v<+(cb,c)>"),p8:s("v<+before,heading(cb,c)>"),e_:s("v<+(c,i<i<c>>)>"),ov:s("v<+(c,F<c,c>)>"),ZM:s("v<+(c,F<c,dJ>)>"),c:s("v<+(c,c)>"),aH:s("v<+(c,aa)>"),ZV:s("v<+(c,n)>"),Sc:s("v<+(c,w)>"),r1:s("v<+(c,b)>"),vD:s("v<+book,n(c,c)>"),DH:s("v<+heading,kind(c,c)>"),Rj:s("v<+n,text(c,c)>"),Bq:s("v<+name,shape(c,i<b>)>"),j3:s("v<+name,part(c,c?)>"),Nc:s("v<+pos,text(c,c)>"),lX:s("v<+printed,read(c,c)>"),Dh:s("v<+speaker,start(c,b)>"),SY:s("v<+(aW,aW)>"),JS:s("v<+(aa,i<c>)>"),ki:s("v<+node,start(ao,b)>"),XK:s("v<+opening,whole(cj,cj)>"),rk:s("v<+(c1,w)>"),kH:s("v<+(n,n)>"),yK:s("v<+found,line(n,b)>"),AY:s("v<+(w,i<b>)>"),Rx:s("v<+(w,F<d5,i<b>>)>"),UN:s("v<+(w,w)>"),zH:s("v<+(b,Y)>"),KA:s("v<+(b,i<cV>)>"),IH:s("v<+(b,i<b>)>"),Ot:s("v<+(b,c)>"),AI:s("v<+(b,d6)>"),Ck:s("v<+(b,n)>"),RH:s("v<+(b,w)>"),v:s("v<+(b,b)>"),NM:s("v<+at,n(b,c)>"),Tq:s("v<+at,speaker(b,c)>"),PR:s("v<+end,runes(b,i<b>)>"),GX:s("v<+first,last(b,b)>"),QU:s("v<+from,to(b,b)>"),sk:s("v<+page,version(b,c)>"),xN:s("v<+source,weight(b,w)>"),dQ:s("v<+x,y(b,b)>"),Fg:s("v<+described,number(c?,c)>"),ja:s("v<+part,text(c?,c)>"),BY:s("v<+at,text(b?,c)>"),Sh:s("v<+chapter,text(b?,c)>"),iT:s("v<+chapter,row(b?,b)>"),sE:s("v<+(aJ,aJ,b)>"),Xq:s("v<+(a7<@>,a7<@>,a7<@>)>"),Ll:s("v<+(cM,b,b?)>"),HX:s("v<+analysis,name,text(c,c,c)>"),dl:s("v<+(c,c,i<c>)>"),wY:s("v<+(c,c,c)>"),XS:s("v<+(c,b,c)>"),zk:s("v<+changes,text,version(c,c,c)>"),XU:s("v<+code,number,title(c,c,c)>"),MA:s("v<+form,from,to(c,b,b)>"),fH:s("v<+heading,ref,source(c,c,c)>"),je:s("v<+heading,ref,text(c,c,c)>"),_a:s("v<+meaning,sign,usual(c,c,w)>"),I0:s("v<+name,shape,type(c,i<b>,b)>"),QL:s("v<+name,part,shape(c,c,i<b>)>"),Xx:s("v<+(d5,w,i<b>)>"),L_:s("v<+(w,b,b)>"),sV:s("v<+score,source,target(w,b,b)>"),iG:s("v<+(b,n,w)>"),h7:s("v<+(b,b,w)>"),np:s("v<+(b,b,b)>"),pS:s("v<+at,data,type(b,F<c,c>,c)>"),ju:s("v<+at,lacks,name(b,n,c)>"),uS:s("v<+chapter,section,text(b,b,c)>"),Fz:s("v<+end,layers,start(b,F<c,c>,b)>"),Gp:s("v<+end,ref,start(b,c,b)>"),xa:s("v<+end,speaker,start(b,c,b)>"),Hk:s("v<+end,n,start(b,b,b)>"),Lj:s("v<+first,last,name(b,b,c)>"),vY:s("v<+from,name,shape(b,c,i<b>)>"),j_:s("v<+from,letters,to(b,b,b)>"),BT:s("v<+from,passage,to(b,b,b)>"),uo:s("v<+from,to,who(b,b,c)>"),dk:s("v<+from,to,token(b,b,b)>"),Uu:s("v<+source,sure,word(b,n,b)>"),GR:s("v<+source,translation,weight(b,b,w)>"),dT:s("v<+like,number,share(c?,b,w)>"),c0:s("v<+data,end,start,type(F<c,c>,b,b,c)>"),BC:s("v<+absent,place,row,twice(b7<b>,i<c>,b,b7<b>)>"),Vi:s("v<+(c,i<b>,b,b)>"),S4:s("v<+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>)>"),fR:s("v<+form,id,lemma,readings(c,c,c,c)>"),Kt:s("v<+a,b,c,d(b,b,b,b)>"),XL:s("v<+(b,b,b7<c>,F<c,c>)>"),v0:s("v<+at,name,shape,type(b,c,i<b>,b)>"),I3:s("v<+at,first,number,section(b,n,b,c)>"),k:s("v<+bytes,digest,name,rows(b,c,c,b)>"),S0:s("v<+end,from,start,to(b,b,b,b)>"),Bg:s("v<+from,otherFrom,otherTo,to(b,b,b,b)>"),uP:s("v<+from,to,tried,won(b,b,b,w)>"),p0:s("v<+nth,reading,ref,word(b,c,c,c)>"),G6:s("v<+from,name,shape,to,type(b,c,i<b>,b,b)>"),Zk:s("v<+(c,c,c,c,c,c)>"),uY:s("v<+attended,down,forwarded,k,o,q,up,v(de,bU,de,bU,bU,bU,bU,bU)>"),vl:s("v<+down,norm1,norm2,out,qkv,scale1,scale2,up(bU,de,de,bU,bU,aJ,aJ,bU)>"),_t:s("v<cb>"),hQ:s("v<cM>"),xM:s("v<b7<b>>"),s:s("v<c>"),dJ:s("v<dH>"),TG:s("v<d1>"),XE:s("v<aW>"),B:s("v<eo>"),GU:s("v<cq>"),yh:s("v<d3>"),j4:s("v<eV>"),yZ:s("v<id>"),Fd:s("v<aZ>"),YS:s("v<aa>"),Ec:s("v<bk>"),m:s("v<ao>"),po:s("v<cS>"),kD:s("v<lQ>"),tc:s("v<ew>"),Sr:s("v<ha>"),Mb:s("v<qr>"),BW:s("v<m0>"),MH:s("v<fF>"),Wa:s("v<qw>"),Aj:s("v<il>"),WE:s("v<qB>"),p_:s("v<jF>"),ed:s("v<bY>"),f9:s("v<d5>"),Kx:s("v<cj>"),dm:s("v<fH>"),f6:s("v<ds>"),de:s("v<cV>"),l5:s("v<c1>"),ae:s("v<qQ>"),IY:s("v<fK>"),Al:s("v<dO>"),m4:s("v<r2>"),O9:s("v<iD>"),lH:s("v<r9>"),V7:s("v<ra>"),HZ:s("v<n>"),n:s("v<w>"),ee:s("v<@>"),t:s("v<b>"),Lu:s("v<i<bY>?>"),oa:s("v<i<b>?>"),l2:s("v<F<c,w>?>"),ef:s("v<N?>"),am:s("v<+how,section(eN,b)?>"),kY:s("v<+(N,c())?>"),IK:s("v<b7<b>?>"),_m:s("v<c?>"),nx:s("v<aW?>"),Mk:s("v<n?>"),Yw:s("v<w?>"),GN:s("v<b?>"),a0:s("v<bv>"),tn:s("v<n(cq)>"),qj:s("v<~()>"),RP:s("cJ<@>"),bz:s("kR"),lZ:s("br"),lT:s("fm"),s8:s("dB<@>"),Nr:s("j8"),L5:s("hR"),pv:s("de"),xj:s("df<N>"),Po:s("df<c>"),lu:s("df<@>"),Xg:s("aI"),fB:s("bU"),IJ:s("i<Y>"),_N:s("i<aJ>"),wi:s("i<dA>"),hI:s("i<bU>"),k2:s("i<i<i<+opening,whole(cj,cj)>>>"),D5:s("i<i<i<c>>>"),fw:s("i<i<+opening,whole(cj,cj)>>"),aE:s("i<i<+(b,w)>>"),SW:s("i<i<+score,source,target(w,b,b)>>"),Pd:s("i<i<c1>>"),oo:s("i<i<b>>"),QQ:s("i<i<N?>>"),xW:s("i<F<c,c>>"),xX:s("i<F<c,i<c>>>"),f1:s("i<l3>"),UX:s("i<N>"),f8:s("i<e2>"),oC:s("i<bW>"),pu:s("i<bK>"),VG:s("i<+source,target(i<b>,i<b>)>"),dZ:s("i<+data,e(F<c,c>,aa)>"),nJ:s("i<+(c,aa)>"),Qn:s("i<+(c,b)>"),Dj:s("i<+printed,read(c,c)>"),VF:s("i<+opening,whole(cj,cj)>"),t3:s("i<+(w,i<b>)>"),hD:s("i<+(b,i<cV>)>"),YI:s("i<+(b,d6)>"),Lr:s("i<+(b,n)>"),oT:s("i<+(b,b)>"),WM:s("i<+from,to(b,b)>"),c5:s("i<+part,text(c?,c)>"),wx:s("i<+at,text(b?,c)>"),Qk:s("i<+(aJ,aJ,b)>"),eD:s("i<+(aJ,aJ,b)>(b)"),uR:s("i<+(cM,b,b?)>"),tt:s("i<+meaning,sign,usual(c,c,w)>"),Y2:s("i<+name,shape,type(c,i<b>,b)>"),uT:s("i<+name,part,shape(c,c,i<b>)>"),js:s("i<+(b,n,w)>"),lI:s("i<+at,lacks,name(b,n,c)>"),yF:s("i<+end,layers,start(b,F<c,c>,b)>"),m7:s("i<+from,passage,to(b,b,b)>"),hc:s("i<+source,sure,word(b,n,b)>"),IL:s("i<+like,number,share(c?,b,w)>"),Yi:s("i<+form,id,lemma,readings(c,c,c,c)>"),Kb:s("i<+(b,b,b7<c>,F<c,c>)>"),SS:s("i<+at,first,number,section(b,n,b,c)>"),oQ:s("i<+from,otherFrom,otherTo,to(b,b,b,b)>"),R7:s("i<+nth,reading,ref,word(b,c,c,c)>"),a:s("i<c>"),k5:s("i<aW>"),vA:s("i<cq>"),HE:s("i<eV>"),hA:s("i<bk>"),d0:s("i<bS>"),_T:s("i<ao>"),ZP:s("i<bY>"),NR:s("i<d5>"),do:s("i<cV>"),HI:s("i<c1>"),p5:s("i<dO>"),g0:s("i<iD>"),TP:s("i<n>"),Ly:s("i<w>"),j:s("i<@>"),L:s("i<b>"),TT:s("i<b>(i<b>)"),W:s("i<N?>"),xP:s("i<c?>"),CV:s("i<n?>"),q:s("fZ"),ld:s("e1"),jI:s("ad<cb,c>"),mT:s("ad<c,c>"),Fk:s("ad<c,aW>"),nm:s("ad<c,w>"),kK:s("ad<c,b>"),Z0:s("ad<b,w>"),uc:s("ad<b,b>"),Kc:s("ad<c,i<c>>"),b1:s("ad<c,i<b>>"),z3:s("ad<c,+(b,b)>"),NN:s("ad<b,+(c,c)>"),T1:s("ad<b,+(c,b,c)>"),To:s("F<c,Y>"),J:s("F<c,c>"),LG:s("F<c,dJ>"),V0:s("F<c,w>"),lB:s("F<c,@>"),_P:s("F<c,b>"),G:s("F<@,@>"),gU:s("F<b,c>"),iE:s("F<b,w>"),P9:s("F<b,b>"),Wv:s("F<co,c?>"),_X:s("F<+(b,c),b>"),T7:s("F<c,i<+(b,i<cV>)>>"),b9:s("F<c,i<+(b,d6)>>"),Ng:s("F<c,i<+meaning,sign,usual(c,c,w)>>"),Sx:s("F<c,i<c>>"),hB:s("F<c,F<c,c>>"),Gj:s("F<c,F<c,w>>"),md:s("F<c,+(b,F<c,c>)>"),Bf:s("F<c,+(b,b)>"),f:s("F<c,N?>"),jR:s("F<b,F<b,w>>"),pE:s("F<N?,N?>"),a4:s("a6<c,c>"),Gf:s("a6<c,@>"),OL:s("a6<c,b>"),bK:s("a6<w,w>"),Ry:s("a6<i<c>,c>"),fJ:s("a6<+chapter,text(b?,c),c>"),Hu:s("a6<c,c?>"),OC:s("a6<aa,c?>"),Vv:s("cB"),r2:s("hV"),er:s("hX"),EW:s("eQ"),wq:s("p7<i<b>>"),qM:s("ek"),LZ:s("je"),Ml:s("hY"),jW:s("h1"),VB:s("dF"),zd:s("h2"),ux:s("cC<F<c,c>>"),G_:s("cC<F<c,w>>"),q1:s("cC<+(b,b)>"),ZD:s("cC<c>"),rL:s("cC<b>"),hr:s("hZ<F<c,c>>"),zU:s("bi"),C:s("N"),H8:s("lc"),pb:s("el<+(c,bG)>"),mA:s("el<c>"),Aw:s("el<c?>"),If:s("el<ct?>"),y3:s("eR"),kg:s("aN"),d:s("am"),k_:s("le<bk>"),_O:s("a7<@>"),lq:s("i0"),Du:s("e2"),eg:s("bW"),Rq:s("h5"),dS:s("bK"),pK:s("akJ"),Rp:s("+()"),_d:s("+(c)"),uk:s("+(aJ,b)(b)"),FD:s("+(i<N>,+heading,ref,source(c,c,c))"),O7:s("+list,open(i<+name,shape(c,i<b>)>,aK<~>(b))"),EH:s("+links,text(i<+source,weight(b,w)>,c)"),cA:s("+marks,text(i<+at,data,type(b,F<c,c>,c)>,c)"),WR:s("+gaps,words(i<c>,i<c>)"),TJ:s("+letters,signs(i<c>,i<c>)"),AM:s("+(i<b>,b)"),Df:s("+source,target(i<b>,i<b>)"),RB:s("+data,e(F<c,c>,aa)"),u_:s("+of,sections(F<b,b>,b)"),Db:s("+source,translation(aN,aN)"),lC:s("+(e2,i<bY>)"),pA:s("+(+at,first,number,section(b,n,b,c),+at,first,number,section(b,n,b,c))"),U3:s("+before,heading(cb,c)"),Lz:s("+(c,i<c>)"),hY:s("+(c,F<c,c>)"),eR:s("+(c,c)"),g:s("+(c,bG)"),mn:s("+(c,n)"),WB:s("+(c,w)"),IS:s("+(c,b)"),AQ:s("+book,n(c,c)"),su:s("+heading,kind(c,c)"),n7:s("+name,shape(c,i<b>)"),ia:s("+name,part(c,c?)"),Ou:s("+printed,read(c,c)"),gp:s("+text,title(c,c)"),LM:s("+bytes,warnings(aW,F<c,b>)"),ww:s("+(c1,w)"),U2:s("+(c1,b)"),_L:s("+found,line(n,b)"),qF:s("+(w,i<b>)"),Lx:s("+(w,F<d5,i<b>>)"),Lf:s("+(w,w)"),CT:s("+(w,F<c,i<c>>?)"),rn:s("+chance,changes(w,i<+printed,read(c,c)>)"),CY:s("+(b,Y)"),ti:s("+(b,F<c,c>)"),R3:s("+(b,+(c,b))"),G9:s("+(b,+first,last(b,b))"),_Q:s("+(b,+at,first,number,section(b,n,b,c))"),c6:s("+(b,c)"),KL:s("+(b,d6)"),UW:s("+(b,n)"),oe:s("+(b,w)"),R:s("+(b,b)"),Hc:s("+at,speaker(b,c)"),kd:s("+end,runes(b,i<b>)"),eP:s("+first,last(b,b)"),Ux:s("+from,to(b,b)"),KM:s("+page,version(b,c)"),En:s("+source,weight(b,w)"),RG:s("+x,y(b,b)"),mi:s("+(N?,N?)"),SE:s("+how,section(N?,N?)"),u1:s("+described,number(c?,c)"),q7:s("+at,text(b?,c)"),Kk:s("+chapter,text(b?,c)"),bH:s("+chapter,row(b?,b)"),BR:s("+(aJ,aJ,b)"),Cv:s("+(cM,b,b?)"),DA:s("+(c,c,i<c>)"),Wu:s("+(c,c,c)"),Xt:s("+(c,b,c)"),a3:s("+bbox,id,surfaceId(c,c,c)"),H9:s("+code,number,title(c,c,c)"),Co:s("+form,from,to(c,b,b)"),LI:s("+head,number,whose(c,c,c)"),Rh:s("+heading,ref,text(c,c,c)"),ML:s("+meaning,sign,usual(c,c,w)"),dd:s("+name,part,shape(c,c,i<b>)"),d9:s("+(w,b,b)"),I5:s("+score,source,target(w,b,b)"),iQ:s("+(b,b,w)"),rx:s("+(b,b,b)"),FJ:s("+at,data,type(b,F<c,c>,c)"),wt:s("+at,lacks,name(b,n,c)"),Fy:s("+done,ids,words(b,i<b>,i<b>)"),W7:s("+end,layers,start(b,F<c,c>,b)"),UR:s("+end,ref,start(b,c,b)"),_s:s("+end,speaker,start(b,c,b)"),nV:s("+end,n,start(b,b,b)"),TC:s("+first,last,name(b,b,c)"),xO:s("+from,name,shape(b,c,i<b>)"),gs:s("+from,letters,to(b,b,b)"),wE:s("+source,sure,word(b,n,b)"),Aq:s("+(N?,c,b)"),of:s("+(N?,N?,N?)"),uO:s("+part,shape,width(N?,N?,N?)"),G8:s("+(c?,c,c)"),J8:s("+data,end,start,type(F<c,c>,b,b,c)"),BS:s("+absent,place,row,twice(b7<b>,i<c>,b,b7<b>)"),BV:s("+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>)"),xE:s("+a,b,c,d(b,b,b,b)"),ln:s("+(b,b,b7<c>,F<c,c>)"),tv:s("+at,name,shape,type(b,c,i<b>,b)"),RI:s("+at,first,number,section(b,n,b,c)"),QO:s("+bytes,digest,name,rows(b,c,c,b)"),ad:s("+from,otherFrom,otherTo,to(b,b,b,b)"),uu:s("+at,first,spans,text(N?,N?,N?,N?)"),BD:s("+chance,changes,expected,lead,word(w,i<+printed,read(c,c)>,w,w,c)"),AK:s("+from,name,shape,to,type(b,c,i<b>,b,b)"),fQ:s("+height,id,image,n,width(c?,c,c,c,c?)"),u4:s("ai<i<bS>>"),VJ:s("ai<+(c,bG)>"),h:s("ai<c>"),nt:s("ai<er>"),VE:s("ai<es>"),MC:s("ai<e3>"),CP:s("ai<e4>"),Sq:s("ai<ct>"),OY:s("ai<dl>"),hq:s("ai<bk>"),UF:s("ai<bS>"),hC:s("ai<eu>"),MB:s("ai<cS>"),oj:s("ai<lP>"),lk:s("ai<@>"),n3:s("ai<~>"),bN:s("cb"),F:s("cM"),yk:s("yD<@>"),Wd:s("pr"),t2:s("bf<i<w>>"),Gh:s("bf<F<b,+(c1,b)>>"),Dw:s("bf<+found,line(n,b)>"),c9:s("bf<+(b,b)>"),w8:s("bf<+source,translation,weight(b,b,w)>"),Ak:s("bf<+a,b,c,d(b,b,b,b)>"),Pc:s("bf<cM>"),Rr:s("bf<c>"),CG:s("bf<ao>"),ar:s("bf<c1>"),nw:s("bf<b>"),Dc:s("bc"),fv:s("jk<+source,weight(b,w)>"),oq:s("lk<c,c>"),V6:s("lo<c,c,c,ct?,c,c?,c,c>"),c8:s("b7<c>"),fA:s("b7<dk>"),cO:s("b7<dm>"),B0:s("b7<b>"),Wr:s("bL<da>"),h3:s("bL<c>"),l:s("cR"),hV:s("fr"),QX:s("zb"),lh:s("b5<i<b>>"),Em:s("b5<@>"),kj:s("eU"),N:s("c"),M3:s("c(i<c>)"),I:s("c(cB)"),rr:s("c(+chapter,text(b?,c))"),Xf:s("c(c)"),VD:s("aO<+(cM,b,b?)>"),km:s("aO<+(w,b,b)>"),pl:s("aO<c>"),Xb:s("b9<c>"),tX:s("b9<~>"),fL:s("dH"),mj:s("d1"),i5:s("Zm"),zW:s("bj"),ns:s("fv"),w7:s("lA"),rd:s("pJ"),W1:s("BI"),D:s("aW"),kk:s("h7"),B4:s("d2<bB>"),Xu:s("eo"),Yh:s("A<+data,e(F<c,c>,aa)>"),T:s("A<c>"),V5:s("A<b>"),K:s("a5<aa>"),M1:s("a5<aX>"),y:s("bR<aa>"),q0:s("bR<aX>"),Tc:s("cq"),iu:s("d3"),Il:s("eV"),lV:s("eq"),Cx:s("dk"),p:s("ic"),V:s("aZ"),cL:s("er"),mL:s("es"),wk:s("e3"),E4:s("aj"),RN:s("e4"),m6:s("ct"),X:s("aa"),Gn:s("dl"),LS:s("fy"),xo:s("bk"),wG:s("bS"),uF:s("fz"),Tb:s("fA"),wL:s("ci"),u:s("ao"),Mw:s("eu"),Qo:s("cS"),Fc:s("aX"),JC:s("lP"),Bx:s("d4<eU>"),gI:s("d4<aW>"),se:s("d4<N?>"),gR:s("d4<~>"),Vd:s("ew"),J6:s("ha"),EC:s("jy"),hP:s("jz"),Uf:s("dJ"),ED:s("fF"),Ib:s("il"),WJ:s("aA<eU>"),Qy:s("aA<aW>"),ot:s("aA<n>"),LR:s("aA<@>"),wJ:s("aA<b>"),Kw:s("aA<N?>"),D4:s("aA<~>"),ZQ:s("m7<N?,N?>"),gt:s("jF"),jK:s("bY"),vT:s("d5"),ZR:s("cj"),uD:s("jH<a7<@>>"),Uh:s("d6"),Tv:s("mc<i<b>>"),zJ:s("ds"),Ov:s("fH"),zA:s("mi"),ZT:s("c1"),So:s("hf"),WC:s("qR"),dc:s("fK"),cN:s("dN<N?>"),vQ:s("cl<aJ>"),vv:s("cl<i<b>>"),Eo:s("cl<+links,text(i<+source,weight(b,w)>,c)>"),KO:s("cl<c>"),j7:s("cl<aW>"),Ww:s("a2<bu>"),Bt:s("a2<i<i<c>>>"),ox:s("a2<i<c>>"),HG:s("a2<F<c,c>>"),rY:s("a2<F<c,N?>>"),a6:s("a2<bi>"),LU:s("a2<e2>"),Jl:s("a2<bW>"),Su:s("a2<+(c,c)>"),Ap:s("a2<+form,lemma(c,c)>"),p7:s("a2<+ref,text(c,c)>"),Gy:s("a2<+(w,F<c,i<c>>?)>"),wy:s("a2<+between,end,start(c,b,b)>"),c4:s("a2<+(b,c,b)>"),gO:s("a2<+(b,b,N)>"),AJ:s("a2<+here,sure,there(b,w,b)>"),gq:s("a2<+(ha,b,b,+(N,c())?)>"),s3:s("a2<+(b,b,n,w)>"),sW:s("a2<+head,index,notes,ref,text(n,b,i<+(b,c)>,c,c)>"),ka:s("a2<c>"),AN:s("a2<lQ>"),bL:s("a2<qM>"),wd:s("a2<w>"),dC:s("a2<b>"),ON:s("a2<aJ?>"),aR:s("a2<j<d3>?>"),b5:s("a2<i<i<bK>>?>"),sT:s("a2<i<i<c>>?>"),xz:s("a2<i<c>?>"),GK:s("a2<i<d1>?>"),ev:s("a2<i<d3>?>"),zC:s("a2<F<dk,aJ>?>"),RS:s("a2<+links,text(i<+source,weight(b,w)>,c)?>"),R2:s("a2<jn?>"),Y:s("a2<~>"),Cc:s("dO"),ul:s("iD"),C9:s("n"),xQ:s("n(N)"),cn:s("n(aN)"),ME:s("n(+data,e(F<c,c>,aa))"),vZ:s("n(+before,heading(cb,c))"),Q:s("n(c)"),Kg:s("n(cq)"),Yr:s("n(ds)"),zs:s("n(b)"),i:s("w"),Zo:s("w(w)"),XB:s("w(w,w)"),bv:s("w(b,b)"),z:s("@"),LF:s("@()"),C_:s("@(N)"),Hg:s("@(N,cR)"),Ge:s("@(c)"),S:s("b"),_v:s("b(c)"),NO:s("b(c[b])"),ne:s("b(b)"),W4:s("hz?"),xc:s("bB?"),uZ:s("aK<bi>?"),NX:s("br?"),ij:s("i<aJ>?"),Nh:s("i<+(b,i<cV>)>?"),Uw:s("i<+from,otherFrom,otherTo,to(b,b,b,b)>?"),qE:s("i<qr>?"),gb:s("i<bY>?"),kc:s("i<@>?"),z7:s("i<b>?"),wh:s("i<N?>?"),hx:s("i<c?>?"),aN:s("i<n?>?"),kb:s("F<c,w>?"),X9:s("F<c,+(b,b)>?"),J1:s("F<N?,N?>?"),Bd:s("h2?"),Ag:s("fn?"),O:s("N?"),Na:s("+how,section(eN,b)?"),z8:s("+links,places(i<+here,sure,there(b,w,b)>,F<b,b?>)?"),Wb:s("+(b,b)?"),i9:s("+chance,changes,expected,lead,word(w,i<+printed,read(c,c)>,w,w,c)?"),r_:s("jn?"),hw:s("cR?"),x:s("c?"),A:s("c(cB)?"),c2:s("c?(c)"),Rb:s("c?(aa)"),nc:s("aW?"),KT:s("aW?(c)"),n_:s("ct?"),id:s("fE<@>?"),EN:s("ez<@,@>?"),YA:s("qF?"),I4:s("hf?"),X7:s("n?"),PM:s("w?"),u0:s("w(b,b)?"),bo:s("b?"),Pk:s("b(c)?"),Hj:s("b(b)?"),dG:s("bv?"),Z:s("~()?"),o:s("bv"),H:s("~"),P:s("~()"),dV:s("~(aJ)"),Bn:s("~(j<ao>)"),N2:s("~(br)"),Az:s("~(i<b>)"),mX:s("~(N)"),hK:s("~(N,cR)"),dW:s("~(c)"),aJ:s("~(c,@)"),qO:s("~(w)"),V8:s("~(b)"),gj:s("~(b,@)"),KG:s("~(b,b,aJ,b)"),HT:s("~(N?)")}})();(function constants(){var s=hunkHelpers.makeConstList
+return{Qp:s("@<~>"),r:s("Y"),J0:s("Y(F<c,c>)"),e:s("bB"),NL:s("bO"),S5:s("eK"),q8:s("iR"),pI:s("kD"),V4:s("Vg"),pi:s("iU"),qh:s("oi"),Ei:s("bu"),F0:s("Yi"),cX:s("om"),Hz:s("cd"),b8:s("dz<@>"),S8:s("O<c,bQ>"),w:s("O<c,c>"),eL:s("O<c,b>"),AH:s("O<c,i<c>>"),SQ:s("O<c,i<b>>"),dM:s("O<c,+(c,c)>"),fu:s("O<c,c?>"),M:s("P<c>"),OS:s("hF<i<ao>>"),VQ:s("hF<c>"),td:s("hG"),ZF:s("oq"),NH:s("hH"),CH:s("hI"),E2:s("da"),Tu:s("eg"),Ee:s("ak<@>"),Rf:s("Yn"),oy:s("fV<c>"),TS:s("fV<~>"),Lt:s("bD"),kp:s("c_<+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>),b>"),Ra:s("db<F<b,i<+source,sure,word(b,n,b)>>>"),JH:s("db<F<b,i<b>>>"),eK:s("db<+(ox?)>"),wP:s("db<+(hS?)>"),VK:s("db<+(c?)>"),gu:s("aE"),s4:s("aJ"),ps:s("cf"),OE:s("dd"),bE:s("I"),_8:s("fk"),T2:s("aK<aW>(eo{range:+(b,b)?})"),TM:s("bE<b,c>"),lz:s("bE<b,i<b>>"),dX:s("bE<b,+(c,c)>"),li:s("bE<b,+(c,b,c)>"),Pa:s("bT<dn>"),_:s("bT<b>"),OU:s("co"),U:s("dA"),Lm:s("ei<b>"),JZ:s("kO"),XO:s("dB"),pT:s("vv"),ud:s("bp"),BX:s("j<i<w>>"),s7:s("j<aN>"),bc:s("j<+(c,b)>"),S3:s("j<+end,from,start,to(b,b,b,b)>"),kT:s("j<c>"),Ao:s("j<eo>"),Md:s("j<bk>"),Z3:s("j<bS>"),n1:s("j<ci>"),oY:s("j<ew>"),w3:s("j<w>"),Kz:s("j<w>(i<w>)"),JY:s("j<@>"),A2:s("j<b>"),K3:s("j<b>(+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>))"),TV:s("j<b?>"),Va:s("v<cH>"),Lp:s("v<Y>"),fE:s("v<bB>"),SV:s("v<iR>"),b:s("v<bu>"),SJ:s("v<bP>"),bw:s("v<ot>"),mC:s("v<dZ>"),Zs:s("v<aJ>"),TD:s("v<dd>"),Zl:s("v<aK<i<c>>>"),Ea:s("v<aK<bi>>"),ty:s("v<aK<aW>>"),Y_:s("v<aK<N?>>"),iH:s("v<co>"),m3:s("v<dB>"),My:s("v<j<d3>>"),E5:s("v<br>"),QS:s("v<aI>"),ft:s("v<bU>"),PT:s("v<i<i<N>>>"),PJ:s("v<i<i<bK>>>"),Br:s("v<i<i<+opening,whole(cj,cj)>>>"),yt:s("v<i<i<c>>>"),EY:s("v<i<N>>"),Ht:s("v<i<bK>>"),bI:s("v<i<+(c,F<c,c>)>>"),DP:s("v<i<+opening,whole(cj,cj)>>"),oW:s("v<i<+(w,i<b>)>>"),vh:s("v<i<+(b,n)>>"),kz:s("v<i<+(aJ,aJ,b)>>"),zl:s("v<i<+score,source,target(w,b,b)>>"),zB:s("v<i<+at,first,number,section(b,n,b,c)>>"),Ys:s("v<i<+from,otherFrom,otherTo,to(b,b,b,b)>>"),E:s("v<i<c>>"),Fn:s("v<i<id>>"),o7:s("v<i<ao>>"),Cj:s("v<i<m0>>"),w6:s("v<i<bY>>"),t_:s("v<i<cj>>"),PY:s("v<i<c1>>"),pQ:s("v<i<iD>>"),zg:s("v<i<w>>"),Zb:s("v<i<b>>"),bq:s("v<i<N?>>"),da:s("v<ad<c,i<b>>>"),Gc:s("v<ad<c,+marks,text(i<+at,data,type(b,F<c,c>,c)>,c)>>"),SN:s("v<F<c,c>>"),c7:s("v<F<c,i<c>>>"),CF:s("v<F<c,N?>>"),R1:s("v<F<b,+(c1,b)>>"),Si:s("v<di>"),ZL:s("v<l3>"),ro:s("v<hX>"),jl:s("v<N>"),tG:s("v<lc>"),Wn:s("v<aN>"),HO:s("v<am>"),pY:s("v<a7<N>>"),J9:s("v<a7<bW>>"),m5:s("v<a7<+(c,bG)>>"),sb:s("v<a7<c>>"),ig:s("v<a7<ct>>"),AB:s("v<a7<bk>>"),Vz:s("v<a7<@>>"),UE:s("v<e2>"),Am:s("v<bW>"),k1:s("v<jj>"),tC:s("v<bK>"),ol:s("v<+(i<N>,+heading,ref,source(c,c,c))>"),yY:s("v<+notes,readings(i<c>,i<F<c,c>>)>"),Ek:s("v<+(i<cV>,i<N?>)>"),tN:s("v<+(i<b>,b)>"),Do:s("v<+source,target(i<b>,i<b>)>"),Um:s("v<+(F<c,c>,b)>"),Ip:s("v<+data,e(F<c,c>,aa)>"),qt:s("v<+evidence,mark(F<c,c>,b)>"),ZS:s("v<+source,translation(aN,aN)>"),hi:s("v<+source,target(+gaps,words(i<c>,i<c>),+gaps,words(i<c>,i<c>))>"),CB:s("v<+(+name,part,shape(c,c,i<b>),b)>"),v1:s("v<+(+first,last,name(b,b,c),+first,last,name(b,b,c))>"),Nz:s("v<+(+at,first,number,section(b,n,b,c),+at,first,number,section(b,n,b,c))>"),tI:s("v<+(cb,c)>"),p8:s("v<+before,heading(cb,c)>"),e_:s("v<+(c,i<i<c>>)>"),ov:s("v<+(c,F<c,c>)>"),ZM:s("v<+(c,F<c,dJ>)>"),c:s("v<+(c,c)>"),aH:s("v<+(c,aa)>"),ZV:s("v<+(c,n)>"),Sc:s("v<+(c,w)>"),r1:s("v<+(c,b)>"),vD:s("v<+book,n(c,c)>"),DH:s("v<+heading,kind(c,c)>"),Rj:s("v<+n,text(c,c)>"),Bq:s("v<+name,shape(c,i<b>)>"),j3:s("v<+name,part(c,c?)>"),Nc:s("v<+pos,text(c,c)>"),lX:s("v<+printed,read(c,c)>"),Dh:s("v<+speaker,start(c,b)>"),SY:s("v<+(aW,aW)>"),JS:s("v<+(aa,i<c>)>"),ki:s("v<+node,start(ao,b)>"),XK:s("v<+opening,whole(cj,cj)>"),rk:s("v<+(c1,w)>"),kH:s("v<+(n,n)>"),yK:s("v<+found,line(n,b)>"),AY:s("v<+(w,i<b>)>"),Rx:s("v<+(w,F<d5,i<b>>)>"),UN:s("v<+(w,w)>"),zH:s("v<+(b,Y)>"),KA:s("v<+(b,i<cV>)>"),IH:s("v<+(b,i<b>)>"),Ot:s("v<+(b,c)>"),AI:s("v<+(b,d6)>"),Ck:s("v<+(b,n)>"),RH:s("v<+(b,w)>"),v:s("v<+(b,b)>"),NM:s("v<+at,n(b,c)>"),Tq:s("v<+at,speaker(b,c)>"),PR:s("v<+end,runes(b,i<b>)>"),GX:s("v<+first,last(b,b)>"),QU:s("v<+from,to(b,b)>"),sk:s("v<+page,version(b,c)>"),xN:s("v<+source,weight(b,w)>"),dQ:s("v<+x,y(b,b)>"),Fg:s("v<+described,number(c?,c)>"),ja:s("v<+part,text(c?,c)>"),BY:s("v<+at,text(b?,c)>"),Sh:s("v<+chapter,text(b?,c)>"),iT:s("v<+chapter,row(b?,b)>"),sE:s("v<+(aJ,aJ,b)>"),Xq:s("v<+(a7<@>,a7<@>,a7<@>)>"),Ll:s("v<+(cM,b,b?)>"),HX:s("v<+analysis,name,text(c,c,c)>"),dl:s("v<+(c,c,i<c>)>"),wY:s("v<+(c,c,c)>"),XS:s("v<+(c,b,c)>"),zk:s("v<+changes,text,version(c,c,c)>"),XU:s("v<+code,number,title(c,c,c)>"),MA:s("v<+form,from,to(c,b,b)>"),fH:s("v<+heading,ref,source(c,c,c)>"),je:s("v<+heading,ref,text(c,c,c)>"),_a:s("v<+meaning,sign,usual(c,c,w)>"),I0:s("v<+name,shape,type(c,i<b>,b)>"),QL:s("v<+name,part,shape(c,c,i<b>)>"),Xx:s("v<+(d5,w,i<b>)>"),L_:s("v<+(w,b,b)>"),sV:s("v<+score,source,target(w,b,b)>"),iG:s("v<+(b,n,w)>"),h7:s("v<+(b,b,w)>"),np:s("v<+(b,b,b)>"),pS:s("v<+at,data,type(b,F<c,c>,c)>"),ju:s("v<+at,lacks,name(b,n,c)>"),uS:s("v<+chapter,section,text(b,b,c)>"),Fz:s("v<+end,layers,start(b,F<c,c>,b)>"),Gp:s("v<+end,ref,start(b,c,b)>"),xa:s("v<+end,speaker,start(b,c,b)>"),Hk:s("v<+end,n,start(b,b,b)>"),Lj:s("v<+first,last,name(b,b,c)>"),vY:s("v<+from,name,shape(b,c,i<b>)>"),j_:s("v<+from,letters,to(b,b,b)>"),BT:s("v<+from,passage,to(b,b,b)>"),uo:s("v<+from,to,who(b,b,c)>"),dk:s("v<+from,to,token(b,b,b)>"),Uu:s("v<+source,sure,word(b,n,b)>"),GR:s("v<+source,translation,weight(b,b,w)>"),dT:s("v<+like,number,share(c?,b,w)>"),c0:s("v<+data,end,start,type(F<c,c>,b,b,c)>"),BC:s("v<+absent,place,row,twice(b7<b>,i<c>,b,b7<b>)>"),Vi:s("v<+(c,i<b>,b,b)>"),S4:s("v<+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>)>"),fR:s("v<+form,id,lemma,readings(c,c,c,c)>"),Kt:s("v<+a,b,c,d(b,b,b,b)>"),XL:s("v<+(b,b,b7<c>,F<c,c>)>"),v0:s("v<+at,name,shape,type(b,c,i<b>,b)>"),I3:s("v<+at,first,number,section(b,n,b,c)>"),k:s("v<+bytes,digest,name,rows(b,c,c,b)>"),S0:s("v<+end,from,start,to(b,b,b,b)>"),Bg:s("v<+from,otherFrom,otherTo,to(b,b,b,b)>"),uP:s("v<+from,to,tried,won(b,b,b,w)>"),p0:s("v<+nth,reading,ref,word(b,c,c,c)>"),G6:s("v<+from,name,shape,to,type(b,c,i<b>,b,b)>"),Zk:s("v<+(c,c,c,c,c,c)>"),uY:s("v<+attended,down,forwarded,k,o,q,up,v(de,bU,de,bU,bU,bU,bU,bU)>"),vl:s("v<+down,norm1,norm2,out,qkv,scale1,scale2,up(bU,de,de,bU,bU,aJ,aJ,bU)>"),_t:s("v<cb>"),hQ:s("v<cM>"),xM:s("v<b7<b>>"),s:s("v<c>"),dJ:s("v<dH>"),TG:s("v<d1>"),XE:s("v<aW>"),B:s("v<eo>"),GU:s("v<cq>"),yh:s("v<d3>"),j4:s("v<eV>"),yZ:s("v<id>"),Fd:s("v<aZ>"),YS:s("v<aa>"),Ec:s("v<bk>"),m:s("v<ao>"),po:s("v<cS>"),kD:s("v<lQ>"),tc:s("v<ew>"),Sr:s("v<ha>"),Mb:s("v<qr>"),BW:s("v<m0>"),MH:s("v<fF>"),Wa:s("v<qw>"),Aj:s("v<il>"),WE:s("v<qB>"),p_:s("v<jF>"),ed:s("v<bY>"),f9:s("v<d5>"),Kx:s("v<cj>"),dm:s("v<fH>"),f6:s("v<dt>"),de:s("v<cV>"),l5:s("v<c1>"),ae:s("v<qQ>"),IY:s("v<fK>"),Al:s("v<dO>"),m4:s("v<r2>"),O9:s("v<iD>"),lH:s("v<r9>"),V7:s("v<ra>"),HZ:s("v<n>"),n:s("v<w>"),ee:s("v<@>"),t:s("v<b>"),Lu:s("v<i<bY>?>"),oa:s("v<i<b>?>"),l2:s("v<F<c,w>?>"),ef:s("v<N?>"),am:s("v<+how,section(eN,b)?>"),kY:s("v<+(N,c())?>"),IK:s("v<b7<b>?>"),_m:s("v<c?>"),nx:s("v<aW?>"),Mk:s("v<n?>"),Yw:s("v<w?>"),GN:s("v<b?>"),a0:s("v<bv>"),tn:s("v<n(cq)>"),qj:s("v<~()>"),RP:s("cJ<@>"),bz:s("kR"),lZ:s("br"),lT:s("fm"),s8:s("dC<@>"),Nr:s("j8"),L5:s("hR"),pv:s("de"),xj:s("df<N>"),Po:s("df<c>"),lu:s("df<@>"),Xg:s("aI"),fB:s("bU"),IJ:s("i<Y>"),_N:s("i<aJ>"),wi:s("i<dB>"),hI:s("i<bU>"),k2:s("i<i<i<+opening,whole(cj,cj)>>>"),D5:s("i<i<i<c>>>"),fw:s("i<i<+opening,whole(cj,cj)>>"),aE:s("i<i<+(b,w)>>"),SW:s("i<i<+score,source,target(w,b,b)>>"),Pd:s("i<i<c1>>"),oo:s("i<i<b>>"),QQ:s("i<i<N?>>"),xW:s("i<F<c,c>>"),xX:s("i<F<c,i<c>>>"),f1:s("i<l3>"),UX:s("i<N>"),f8:s("i<e2>"),oC:s("i<bW>"),pu:s("i<bK>"),VG:s("i<+source,target(i<b>,i<b>)>"),dZ:s("i<+data,e(F<c,c>,aa)>"),nJ:s("i<+(c,aa)>"),Qn:s("i<+(c,b)>"),Dj:s("i<+printed,read(c,c)>"),VF:s("i<+opening,whole(cj,cj)>"),t3:s("i<+(w,i<b>)>"),hD:s("i<+(b,i<cV>)>"),YI:s("i<+(b,d6)>"),Lr:s("i<+(b,n)>"),oT:s("i<+(b,b)>"),WM:s("i<+from,to(b,b)>"),c5:s("i<+part,text(c?,c)>"),wx:s("i<+at,text(b?,c)>"),Qk:s("i<+(aJ,aJ,b)>"),eD:s("i<+(aJ,aJ,b)>(b)"),uR:s("i<+(cM,b,b?)>"),tt:s("i<+meaning,sign,usual(c,c,w)>"),Y2:s("i<+name,shape,type(c,i<b>,b)>"),uT:s("i<+name,part,shape(c,c,i<b>)>"),js:s("i<+(b,n,w)>"),lI:s("i<+at,lacks,name(b,n,c)>"),yF:s("i<+end,layers,start(b,F<c,c>,b)>"),m7:s("i<+from,passage,to(b,b,b)>"),hc:s("i<+source,sure,word(b,n,b)>"),IL:s("i<+like,number,share(c?,b,w)>"),Yi:s("i<+form,id,lemma,readings(c,c,c,c)>"),Kb:s("i<+(b,b,b7<c>,F<c,c>)>"),SS:s("i<+at,first,number,section(b,n,b,c)>"),oQ:s("i<+from,otherFrom,otherTo,to(b,b,b,b)>"),R7:s("i<+nth,reading,ref,word(b,c,c,c)>"),a:s("i<c>"),k5:s("i<aW>"),vA:s("i<cq>"),HE:s("i<eV>"),hA:s("i<bk>"),d0:s("i<bS>"),_T:s("i<ao>"),ZP:s("i<bY>"),NR:s("i<d5>"),do:s("i<cV>"),HI:s("i<c1>"),p5:s("i<dO>"),g0:s("i<iD>"),TP:s("i<n>"),Ly:s("i<w>"),j:s("i<@>"),L:s("i<b>"),TT:s("i<b>(i<b>)"),W:s("i<N?>"),xP:s("i<c?>"),CV:s("i<n?>"),q:s("fZ"),ld:s("e1"),jI:s("ad<cb,c>"),mT:s("ad<c,c>"),Fk:s("ad<c,aW>"),nm:s("ad<c,w>"),kK:s("ad<c,b>"),Z0:s("ad<b,w>"),uc:s("ad<b,b>"),Kc:s("ad<c,i<c>>"),b1:s("ad<c,i<b>>"),z3:s("ad<c,+(b,b)>"),NN:s("ad<b,+(c,c)>"),T1:s("ad<b,+(c,b,c)>"),To:s("F<c,Y>"),J:s("F<c,c>"),LG:s("F<c,dJ>"),V0:s("F<c,w>"),lB:s("F<c,@>"),_P:s("F<c,b>"),G:s("F<@,@>"),gU:s("F<b,c>"),iE:s("F<b,w>"),P9:s("F<b,b>"),Wv:s("F<co,c?>"),_X:s("F<+(b,c),b>"),T7:s("F<c,i<+(b,i<cV>)>>"),b9:s("F<c,i<+(b,d6)>>"),Ng:s("F<c,i<+meaning,sign,usual(c,c,w)>>"),Sx:s("F<c,i<c>>"),hB:s("F<c,F<c,c>>"),Gj:s("F<c,F<c,w>>"),md:s("F<c,+(b,F<c,c>)>"),Bf:s("F<c,+(b,b)>"),f:s("F<c,N?>"),jR:s("F<b,F<b,w>>"),pE:s("F<N?,N?>"),a4:s("a6<c,c>"),Gf:s("a6<c,@>"),OL:s("a6<c,b>"),bK:s("a6<w,w>"),Ry:s("a6<i<c>,c>"),fJ:s("a6<+chapter,text(b?,c),c>"),Hu:s("a6<c,c?>"),OC:s("a6<aa,c?>"),Vv:s("cB"),r2:s("hV"),er:s("hX"),EW:s("eQ"),wq:s("p7<i<b>>"),qM:s("ek"),LZ:s("je"),Ml:s("hY"),jW:s("h1"),VB:s("dF"),zd:s("h2"),ux:s("cC<F<c,c>>"),G_:s("cC<F<c,w>>"),q1:s("cC<+(b,b)>"),ZD:s("cC<c>"),rL:s("cC<b>"),hr:s("hZ<F<c,c>>"),zU:s("bi"),C:s("N"),H8:s("lc"),pb:s("el<+(c,bG)>"),mA:s("el<c>"),Aw:s("el<c?>"),If:s("el<ct?>"),y3:s("eR"),kg:s("aN"),d:s("am"),k_:s("le<bk>"),_O:s("a7<@>"),lq:s("i0"),Du:s("e2"),eg:s("bW"),Rq:s("h5"),dS:s("bK"),pK:s("akJ"),Rp:s("+()"),_d:s("+(c)"),uk:s("+(aJ,b)(b)"),FD:s("+(i<N>,+heading,ref,source(c,c,c))"),O7:s("+list,open(i<+name,shape(c,i<b>)>,aK<~>(b))"),EH:s("+links,text(i<+source,weight(b,w)>,c)"),cA:s("+marks,text(i<+at,data,type(b,F<c,c>,c)>,c)"),WR:s("+gaps,words(i<c>,i<c>)"),TJ:s("+letters,signs(i<c>,i<c>)"),AM:s("+(i<b>,b)"),Df:s("+source,target(i<b>,i<b>)"),RB:s("+data,e(F<c,c>,aa)"),u_:s("+of,sections(F<b,b>,b)"),Db:s("+source,translation(aN,aN)"),lC:s("+(e2,i<bY>)"),pA:s("+(+at,first,number,section(b,n,b,c),+at,first,number,section(b,n,b,c))"),U3:s("+before,heading(cb,c)"),Lz:s("+(c,i<c>)"),hY:s("+(c,F<c,c>)"),eR:s("+(c,c)"),g:s("+(c,bG)"),mn:s("+(c,n)"),WB:s("+(c,w)"),IS:s("+(c,b)"),AQ:s("+book,n(c,c)"),su:s("+heading,kind(c,c)"),n7:s("+name,shape(c,i<b>)"),ia:s("+name,part(c,c?)"),Ou:s("+printed,read(c,c)"),gp:s("+text,title(c,c)"),LM:s("+bytes,warnings(aW,F<c,b>)"),ww:s("+(c1,w)"),U2:s("+(c1,b)"),_L:s("+found,line(n,b)"),qF:s("+(w,i<b>)"),Lx:s("+(w,F<d5,i<b>>)"),Lf:s("+(w,w)"),CT:s("+(w,F<c,i<c>>?)"),rn:s("+chance,changes(w,i<+printed,read(c,c)>)"),CY:s("+(b,Y)"),ti:s("+(b,F<c,c>)"),R3:s("+(b,+(c,b))"),G9:s("+(b,+first,last(b,b))"),_Q:s("+(b,+at,first,number,section(b,n,b,c))"),c6:s("+(b,c)"),KL:s("+(b,d6)"),UW:s("+(b,n)"),oe:s("+(b,w)"),R:s("+(b,b)"),Hc:s("+at,speaker(b,c)"),kd:s("+end,runes(b,i<b>)"),eP:s("+first,last(b,b)"),Ux:s("+from,to(b,b)"),KM:s("+page,version(b,c)"),En:s("+source,weight(b,w)"),RG:s("+x,y(b,b)"),mi:s("+(N?,N?)"),SE:s("+how,section(N?,N?)"),u1:s("+described,number(c?,c)"),q7:s("+at,text(b?,c)"),Kk:s("+chapter,text(b?,c)"),bH:s("+chapter,row(b?,b)"),BR:s("+(aJ,aJ,b)"),Cv:s("+(cM,b,b?)"),DA:s("+(c,c,i<c>)"),Wu:s("+(c,c,c)"),Xt:s("+(c,b,c)"),a3:s("+bbox,id,surfaceId(c,c,c)"),H9:s("+code,number,title(c,c,c)"),Co:s("+form,from,to(c,b,b)"),LI:s("+head,number,whose(c,c,c)"),Rh:s("+heading,ref,text(c,c,c)"),ML:s("+meaning,sign,usual(c,c,w)"),dd:s("+name,part,shape(c,c,i<b>)"),d9:s("+(w,b,b)"),I5:s("+score,source,target(w,b,b)"),iQ:s("+(b,b,w)"),rx:s("+(b,b,b)"),FJ:s("+at,data,type(b,F<c,c>,c)"),wt:s("+at,lacks,name(b,n,c)"),Fy:s("+done,ids,words(b,i<b>,i<b>)"),W7:s("+end,layers,start(b,F<c,c>,b)"),UR:s("+end,ref,start(b,c,b)"),_s:s("+end,speaker,start(b,c,b)"),nV:s("+end,n,start(b,b,b)"),TC:s("+first,last,name(b,b,c)"),xO:s("+from,name,shape(b,c,i<b>)"),gs:s("+from,letters,to(b,b,b)"),wE:s("+source,sure,word(b,n,b)"),Aq:s("+(N?,c,b)"),of:s("+(N?,N?,N?)"),uO:s("+part,shape,width(N?,N?,N?)"),G8:s("+(c?,c,c)"),J8:s("+data,end,start,type(F<c,c>,b,b,c)"),BS:s("+absent,place,row,twice(b7<b>,i<c>,b,b7<b>)"),BV:s("+digest,name,path,rows(c,c,c,i<+chapter,row(b?,b)>)"),xE:s("+a,b,c,d(b,b,b,b)"),ln:s("+(b,b,b7<c>,F<c,c>)"),tv:s("+at,name,shape,type(b,c,i<b>,b)"),RI:s("+at,first,number,section(b,n,b,c)"),QO:s("+bytes,digest,name,rows(b,c,c,b)"),ad:s("+from,otherFrom,otherTo,to(b,b,b,b)"),uu:s("+at,first,spans,text(N?,N?,N?,N?)"),BD:s("+chance,changes,expected,lead,word(w,i<+printed,read(c,c)>,w,w,c)"),AK:s("+from,name,shape,to,type(b,c,i<b>,b,b)"),fQ:s("+height,id,image,n,width(c?,c,c,c,c?)"),u4:s("ai<i<bS>>"),VJ:s("ai<+(c,bG)>"),h:s("ai<c>"),nt:s("ai<er>"),VE:s("ai<es>"),MC:s("ai<e3>"),CP:s("ai<e4>"),Sq:s("ai<ct>"),OY:s("ai<dm>"),hq:s("ai<bk>"),UF:s("ai<bS>"),hC:s("ai<eu>"),MB:s("ai<cS>"),oj:s("ai<lP>"),lk:s("ai<@>"),n3:s("ai<~>"),bN:s("cb"),F:s("cM"),yk:s("yD<@>"),Wd:s("pr"),t2:s("bf<i<w>>"),Gh:s("bf<F<b,+(c1,b)>>"),Dw:s("bf<+found,line(n,b)>"),c9:s("bf<+(b,b)>"),w8:s("bf<+source,translation,weight(b,b,w)>"),Ak:s("bf<+a,b,c,d(b,b,b,b)>"),Pc:s("bf<cM>"),Rr:s("bf<c>"),CG:s("bf<ao>"),ar:s("bf<c1>"),nw:s("bf<b>"),Dc:s("bc"),fv:s("jk<+source,weight(b,w)>"),oq:s("lk<c,c>"),V6:s("lo<c,c,c,ct?,c,c?,c,c>"),c8:s("b7<c>"),fA:s("b7<dl>"),cO:s("b7<dn>"),B0:s("b7<b>"),Wr:s("bL<da>"),h3:s("bL<c>"),l:s("cR"),hV:s("fr"),QX:s("zb"),lh:s("b5<i<b>>"),Em:s("b5<@>"),kj:s("eU"),N:s("c"),M3:s("c(i<c>)"),I:s("c(cB)"),rr:s("c(+chapter,text(b?,c))"),Xf:s("c(c)"),VD:s("aO<+(cM,b,b?)>"),km:s("aO<+(w,b,b)>"),pl:s("aO<c>"),Xb:s("b9<c>"),tX:s("b9<~>"),fL:s("dH"),mj:s("d1"),i5:s("Zm"),zW:s("bj"),ns:s("fv"),w7:s("lA"),rd:s("pJ"),W1:s("BI"),D:s("aW"),kk:s("h7"),B4:s("d2<bB>"),Xu:s("eo"),Yh:s("A<+data,e(F<c,c>,aa)>"),T:s("A<c>"),V5:s("A<b>"),K:s("a5<aa>"),M1:s("a5<aX>"),y:s("bR<aa>"),q0:s("bR<aX>"),Tc:s("cq"),iu:s("d3"),Il:s("eV"),lV:s("eq"),Cx:s("dl"),p:s("ic"),V:s("aZ"),cL:s("er"),mL:s("es"),wk:s("e3"),E4:s("aj"),RN:s("e4"),m6:s("ct"),X:s("aa"),Gn:s("dm"),LS:s("fy"),xo:s("bk"),wG:s("bS"),uF:s("fz"),Tb:s("fA"),wL:s("ci"),u:s("ao"),Mw:s("eu"),Qo:s("cS"),Fc:s("aX"),JC:s("lP"),Bx:s("d4<eU>"),gI:s("d4<aW>"),se:s("d4<N?>"),gR:s("d4<~>"),Vd:s("ew"),J6:s("ha"),EC:s("jy"),hP:s("jz"),Uf:s("dJ"),ED:s("fF"),Ib:s("il"),WJ:s("aA<eU>"),Qy:s("aA<aW>"),ot:s("aA<n>"),LR:s("aA<@>"),wJ:s("aA<b>"),Kw:s("aA<N?>"),D4:s("aA<~>"),ZQ:s("m7<N?,N?>"),gt:s("jF"),jK:s("bY"),vT:s("d5"),ZR:s("cj"),uD:s("jH<a7<@>>"),Uh:s("d6"),Tv:s("mc<i<b>>"),zJ:s("dt"),Ov:s("fH"),zA:s("mi"),ZT:s("c1"),So:s("hf"),WC:s("qR"),dc:s("fK"),cN:s("dN<N?>"),vQ:s("cl<aJ>"),vv:s("cl<i<b>>"),Eo:s("cl<+links,text(i<+source,weight(b,w)>,c)>"),KO:s("cl<c>"),j7:s("cl<aW>"),Ww:s("a2<bu>"),Bt:s("a2<i<i<c>>>"),ox:s("a2<i<c>>"),HG:s("a2<F<c,c>>"),rY:s("a2<F<c,N?>>"),a6:s("a2<bi>"),LU:s("a2<e2>"),Jl:s("a2<bW>"),Su:s("a2<+(c,c)>"),Ap:s("a2<+form,lemma(c,c)>"),p7:s("a2<+ref,text(c,c)>"),Gy:s("a2<+(w,F<c,i<c>>?)>"),wy:s("a2<+between,end,start(c,b,b)>"),c4:s("a2<+(b,c,b)>"),gO:s("a2<+(b,b,N)>"),AJ:s("a2<+here,sure,there(b,w,b)>"),gq:s("a2<+(ha,b,b,+(N,c())?)>"),s3:s("a2<+(b,b,n,w)>"),sW:s("a2<+head,index,notes,ref,text(n,b,i<+(b,c)>,c,c)>"),ka:s("a2<c>"),AN:s("a2<lQ>"),bL:s("a2<qM>"),wd:s("a2<w>"),dC:s("a2<b>"),ON:s("a2<aJ?>"),aR:s("a2<j<d3>?>"),b5:s("a2<i<i<bK>>?>"),sT:s("a2<i<i<c>>?>"),xz:s("a2<i<c>?>"),GK:s("a2<i<d1>?>"),ev:s("a2<i<d3>?>"),zC:s("a2<F<dl,aJ>?>"),RS:s("a2<+links,text(i<+source,weight(b,w)>,c)?>"),R2:s("a2<jn?>"),Y:s("a2<~>"),Cc:s("dO"),ul:s("iD"),C9:s("n"),xQ:s("n(N)"),cn:s("n(aN)"),ME:s("n(+data,e(F<c,c>,aa))"),vZ:s("n(+before,heading(cb,c))"),Q:s("n(c)"),Kg:s("n(cq)"),Yr:s("n(dt)"),zs:s("n(b)"),i:s("w"),Zo:s("w(w)"),XB:s("w(w,w)"),bv:s("w(b,b)"),z:s("@"),LF:s("@()"),C_:s("@(N)"),Hg:s("@(N,cR)"),Ge:s("@(c)"),S:s("b"),_v:s("b(c)"),NO:s("b(c[b])"),ne:s("b(b)"),W4:s("hz?"),xc:s("bB?"),uZ:s("aK<bi>?"),NX:s("br?"),ij:s("i<aJ>?"),Nh:s("i<+(b,i<cV>)>?"),Uw:s("i<+from,otherFrom,otherTo,to(b,b,b,b)>?"),qE:s("i<qr>?"),gb:s("i<bY>?"),kc:s("i<@>?"),z7:s("i<b>?"),wh:s("i<N?>?"),hx:s("i<c?>?"),aN:s("i<n?>?"),kb:s("F<c,w>?"),X9:s("F<c,+(b,b)>?"),J1:s("F<N?,N?>?"),Bd:s("h2?"),Ag:s("fn?"),O:s("N?"),Na:s("+how,section(eN,b)?"),z8:s("+links,places(i<+here,sure,there(b,w,b)>,F<b,b?>)?"),Wb:s("+(b,b)?"),i9:s("+chance,changes,expected,lead,word(w,i<+printed,read(c,c)>,w,w,c)?"),r_:s("jn?"),hw:s("cR?"),x:s("c?"),A:s("c(cB)?"),c2:s("c?(c)"),Rb:s("c?(aa)"),nc:s("aW?"),KT:s("aW?(c)"),n_:s("ct?"),id:s("fE<@>?"),EN:s("ez<@,@>?"),YA:s("qF?"),I4:s("hf?"),X7:s("n?"),PM:s("w?"),u0:s("w(b,b)?"),bo:s("b?"),Pk:s("b(c)?"),Hj:s("b(b)?"),dG:s("bv?"),Z:s("~()?"),o:s("bv"),H:s("~"),P:s("~()"),dV:s("~(aJ)"),Bn:s("~(j<ao>)"),N2:s("~(br)"),Az:s("~(i<b>)"),mX:s("~(N)"),hK:s("~(N,cR)"),dW:s("~(c)"),aJ:s("~(c,@)"),qO:s("~(w)"),V8:s("~(b)"),gj:s("~(b,@)"),KG:s("~(b,b,aJ,b)"),HT:s("~(N?)")}})();(function constants(){var s=hunkHelpers.makeConstList
 B.j_=J.bp.prototype
 B.a=J.v.prototype
 B.ba=J.kQ.prototype
@@ -60854,8 +60868,8 @@ B.kw=s(["Passages have the numbers of the lines of the Talmud that they explain.
 B.kx=s(["Noncommercial only, Tier B. The source TEI and editor credits are preserved.","Automatic lexical links are not manually verified. Ambiguous links remain in the source.","PL-derived analytical main readings omit some printed punctuation; not diplomatic or full critical editions."],t.s)
 B.Dt=new A.V("en",26,null)
 B.Dz=new A.V("fr",24,null)
-B.GH=new A.bT([1,2,3,4,5,6,7,8,9,10,11,12,13,18,19,20,23,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],t._)
-B.Du=new A.V("es",27,B.GH)
+B.GG=new A.bT([1,2,3,4,5,6,7,8,9,10,11,12,13,18,19,20,23,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66],t._)
+B.Du=new A.V("es",27,B.GG)
 B.DM=new A.V("pt",27,null)
 B.ky=s([B.Dt,B.Dz,B.Du,B.DM],A.av("v<+(c,b,b7<b>?)>"))
 B.kR=s(["\u0643","\u0627\u0644"],t.s)
@@ -60864,39 +60878,38 @@ B.c1=s([2,3,5,7],t.t)
 B.kT=s(["\u0644","\u0627\u0644"],t.s)
 B.kV=s(["Unpointed Hebrew editions mirrored from Sefaria-Export; source editions are named on each work.","Most works are public domain; Pesikta DeRav Kahana (Mandelbaum edition) is CC BY 4.0."],t.s)
 B.c2=s([35,31,52],t.t)
-B.lm=s(["Noncommercial use. See each edition for attribution, licence and revision status.","The original XML preserves the apparatus. Draft readings require verification.","LTA lemma links are source-declared automatic analyses, not manually verified readings.","Textor includes only original Latin reading tracks, with source inline editorial notes and apparatus."],t.s)
-B.lq=s(["Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.","Tier B includes GPL-licensed witnesses, not available in store builds."],t.s)
+B.lp=s(["Marks come from the supplied sources. The Hadith API does not identify its underlying vocalized editions.","Tier B includes GPL-licensed witnesses, not available in store builds."],t.s)
 B.c3=s([4294967295,16777215,65535,255],t.t)
-B.lw=s(["The text may be passed on only unchanged and with a link to tanzil.net."],t.s)
+B.lv=s(["The text may be passed on only unchanged and with a link to tanzil.net."],t.s)
 B.c8=s([51,55,55,34],t.t)
-B.lA=s([u.T,"Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.","Philosophy, medicine, mathematics and other historical texts."],t.s)
-B.lB=s(["Sefaria\u2019s copy lacks some sections, such as chapter 8 of Damages to Property. They come from Hebrew Wikisource itself."],t.s)
-B.lD=s([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,4,5,7,8,9,10,11,12,13,14,15,16],t.t)
+B.lz=s([u.T,"Original scholarly TEI with edition-specific credits. Arabic vowel marks are partial.","Philosophy, medicine, mathematics and other historical texts."],t.s)
+B.lA=s(["Sefaria\u2019s copy lacks some sections, such as chapter 8 of Damages to Property. They come from Hebrew Wikisource itself."],t.s)
+B.lC=s([0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,1,1,2,2,3,3,4,4,5,7,8,9,10,11,12,13,14,15,16],t.t)
 B.Ed=new A.at([126674,"2e3a191d7b90a76a5bd916826d1152ec7aa36c1057fec7b914bbcda9753a5b22","001-i_clement.txt",401])
-B.lE=s([B.Ed],t.k)
-B.lF=s(["A program read the printed pages, with an error in every 100 to 200 letters, and more on bad pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.","The Latin translation, the prefaces and the notes of Migne are left out.","The files count the columns of some works wrongly. CrispFolio gives them the numbers of the print."],t.s)
-B.lI=s(["Introductions, essays and indexes of the editors are left out, and letters of Jerome of which they only give a summary.","Where the translators count chapters differently, the numbers are those of the Latin or Greek text, as in Augustine on the Psalms.","p1, p2 are paragraphs of chapters without sections, counted by the program."],t.s)
-B.lK=s(["The historical work is public domain. The complete downloaded file retains the Project Gutenberg terms at https://www.gutenberg.org/license."],t.s)
-B.lL=s(["The edition of J.-P. Migne (Paris 1841), a reprint of that of the Maurists: critical editions differ. Introductions before the first chapter are by the editors."],t.s)
-B.lO=s([66,90,104],t.t)
-B.lQ=s(["The compiler cites Abbott-Smith 1922, Berry 1897, Souter 1917 and Strong 1890.","Greek lemmas and Strong numbers come from the XML entry labels. Repeated numbers receive a ~2 reference suffix.","Each Greek headword has a brief English gloss and a full definition. Only the headword is a learning token.","https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/README-ulrikp.txt","https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/LICENSE"],t.s)
+B.lD=s([B.Ed],t.k)
+B.lE=s(["A program read the printed pages, with an error in every 100 to 200 letters, and more on bad pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.","The Latin translation, the prefaces and the notes of Migne are left out.","The files count the columns of some works wrongly. CrispFolio gives them the numbers of the print."],t.s)
+B.lH=s(["Introductions, essays and indexes of the editors are left out, and letters of Jerome of which they only give a summary.","Where the translators count chapters differently, the numbers are those of the Latin or Greek text, as in Augustine on the Psalms.","p1, p2 are paragraphs of chapters without sections, counted by the program."],t.s)
+B.lJ=s(["The historical work is public domain. The complete downloaded file retains the Project Gutenberg terms at https://www.gutenberg.org/license."],t.s)
+B.lK=s(["The edition of J.-P. Migne (Paris 1841), a reprint of that of the Maurists: critical editions differ. Introductions before the first chapter are by the editors."],t.s)
+B.lN=s([66,90,104],t.t)
+B.lP=s(["The compiler cites Abbott-Smith 1922, Berry 1897, Souter 1917 and Strong 1890.","Greek lemmas and Strong numbers come from the XML entry labels. Repeated numbers receive a ~2 reference suffix.","Each Greek headword has a brief English gloss and a full definition. Only the headword is a learning token.","https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/README-ulrikp.txt","https://github.com/biblicalhumanities/Dodson-Greek-Lexicon/blob/74f70358d4acfaf2f980bf2feb58ab7115cbbcbc/LICENSE"],t.s)
 B.cf=s([0,1,2,2,3,3,3,3],t.t)
-B.lT=s(["Dominicus Gundisalvi","John of Seville","Gerard of Cremona","Michael Scot","Constantine the African","William of Luna","Hugo of Santalla","Juan Gonz\xe1lvez de Burgos"],t.s)
-B.lU=s([6,5,6],t.t)
-B.lV=s(["Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments."],t.s)
-B.lW=s(["TOB","JDT","ESG","WIS","SIR","BAR","LJE","S3Y","SUS","BEL","1MA","2MA","3MA","4MA","1ES","2ES","MAN","PS2","ODA","PSS"],t.s)
-B.lX=s(["Vowel marks vary by edition. Some books include modern introductions."],t.s)
-B.lY=s(["The analysis was made by a program. Where the form allows several, all are given."],t.s)
+B.lS=s(["Dominicus Gundisalvi","John of Seville","Gerard of Cremona","Michael Scot","Constantine the African","William of Luna","Hugo of Santalla","Juan Gonz\xe1lvez de Burgos"],t.s)
+B.lT=s([6,5,6],t.t)
+B.lU=s(["Provisional translations are reader aids, not independently reviewed scholarship. Exact section references are not lexical alignments."],t.s)
+B.lV=s(["TOB","JDT","ESG","WIS","SIR","BAR","LJE","S3Y","SUS","BEL","1MA","2MA","3MA","4MA","1ES","2ES","MAN","PS2","ODA","PSS"],t.s)
+B.lW=s(["Vowel marks vary by edition. Some books include modern introductions."],t.s)
+B.lX=s(["The analysis was made by a program. Where the form allows several, all are given."],t.s)
 B.bp={en:0}
-B.FF=new A.P(B.bp,1,t.M)
+B.FE=new A.P(B.bp,1,t.M)
 B.dt={de:0,cs:1,ha:2,is:3,ja:4,ru:5,zh:6}
 B.Ia=new A.O(B.dt,["de","cs","ha","is","ja","ru","zh"],t.fu)
 B.Hu=new A.bF("wmt21-en-x","WMT21 dense-24-wide en\u2192x (Q4_K, 7 languages, native)",2543,"MIT","WMT21 dense-24-wide-en-x by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-en-x-GGUF/resolve/main/wmt21-dense-24-wide-en-x-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
 B.In=new A.P(B.dt,7,t.M)
 B.Id=new A.O(B.bp,["en"],t.fu)
 B.Hl=new A.bF("wmt21-x-en","WMT21 dense-24-wide x\u2192en (Q4_K, 7 languages, native)",2543,"MIT","WMT21 dense-24-wide-x-en by Meta AI, MIT, converted by cstr","https://huggingface.co/cstr/wmt21-dense-24-wide-x-en-GGUF/resolve/main/wmt21-dense-24-wide-x-en-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
-B.xr={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,id:12,ur:13}
-B.I5=new A.O(B.xr,["de","en","nl","fr","es","it","pt","pl","ru","tr","ar","fa","id","ur"],t.fu)
+B.xs={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,id:12,ur:13}
+B.I5=new A.O(B.xs,["de","en","nl","fr","es","it","pt","pl","ru","tr","ar","fa","id","ur"],t.fu)
 B.Hm=new A.bF("madlad","MADLAD-400-3B-MT (Q4_K, ~400 languages, native)",2037,"Apache-2.0","MADLAD-400-3B-MT by Google, Apache 2.0, converted by cstr","https://huggingface.co/cstr/madlad400-3b-mt-GGUF/resolve/main/madlad400-3b-mt-q4_k.gguf",!1,"model.safetensors",null,null,1,null)
 B.zr={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,pl:7,ru:8,tr:9,ar:10,fa:11,he:12,el:13,cs:14,ja:15,zh:16,id:17,ur:18,uk:19,sv:20,da:21,no:22,fi:23,hu:24,ro:25,bg:26,hr:27,sr:28,sk:29,sl:30,ca:31,is:32,ga:33,cy:34,hy:35,ka:36,hi:37,ko:38,vi:39,th:40,yi:41}
 B.Ij=new A.P(B.zr,42,t.M)
@@ -60912,8 +60925,8 @@ B.yx={la:0,grc:1,hbo:2,he:3,arc:4,syr:5,ar:6,fa:7,ota:8,got:9,cu:10,sa:11,ang:12
 B.Io=new A.P(B.yx,21,t.M)
 B.yJ={grc:0,hbo:1,he:2,arc:3,syr:4,got:5,cu:6,fa:7,ota:8}
 B.Ir=new A.P(B.yJ,9,t.M)
-B.xC={de:0,en:1,nl:2}
-B.I9=new A.O(B.xC,["deu","eng","nld"],t.fu)
+B.xD={de:0,en:1,nl:2}
+B.I9=new A.O(B.xD,["deu","eng","nld"],t.fu)
 B.Hp=new A.bF("many-languages","OPUS-MT tc-bible-big (mul \u2192 de/en/nl)",945,"Apache-2.0","OPUS-MT tc-bible-big-mul-deu_eng_nld by Helsinki-NLP, Apache 2.0","https://huggingface.co/Helsinki-NLP/opus-mt-tc-bible-big-mul-deu_eng_nld/resolve/main",!0,"model.safetensors",null,null,1,null)
 B.Hn=new A.bF("english-german","English to German",84,"CC-BY-4.0","Opus-MT en-de by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-en-de-GGUF/resolve/main/opus-mt-en-de-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.Il=new A.P(B.dw,1,t.M)
@@ -60943,119 +60956,119 @@ B.Ht=new A.bF("english-italian","English to Italian",96,"CC-BY-4.0","Opus-MT en-
 B.H9=new A.bF("german-french","German to French",86,"CC-BY-4.0","Opus-MT de-fr by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-fr-GGUF/resolve/main/opus-mt-de-fr-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.Hd=new A.bF("german-spanish","German to Spanish",86,"CC-BY-4.0","Opus-MT de-es by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-es-GGUF/resolve/main/opus-mt-de-es-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
 B.H8=new A.bF("german-italian","German to Italian",86,"CC-BY-4.0","Opus-MT de-it by Helsinki-NLP, CC BY 4.0, converted by cstr","https://huggingface.co/cstr/opus-mt-de-it-GGUF/resolve/main/opus-mt-de-it-q8_0.gguf",!1,"model.safetensors",null,null,1,null)
-B.m4=s([B.Hu,B.Hl,B.Hm,B.Ho,B.Hf,B.Hi,B.Hp,B.Hn,B.Hh,B.Hq,B.Hj,B.Ha,B.Hc,B.Hb,B.Hg,B.Hr,B.Hk,B.Hs,B.He,B.Ht,B.H9,B.Hd,B.H8],A.av("v<bF>"))
+B.m3=s([B.Hu,B.Hl,B.Hm,B.Ho,B.Hf,B.Hi,B.Hp,B.Hn,B.Hh,B.Hq,B.Hj,B.Ha,B.Hc,B.Hb,B.Hg,B.Hr,B.Hk,B.Hs,B.He,B.Ht,B.H9,B.Hd,B.H8],A.av("v<bF>"))
 B.cg=s([80,75,3,4],t.t)
 B.bd=s([80,75,7,8],t.t)
-B.m7=s(["Text and points are those of the printed edition, as typed by the volunteers. Most works have points on a few words only.","All authors and translators died by 1925; public domain in Israel since before 1996, and therefore in the United States.","The shorter works of an author stand together in one text."],t.s)
-B.m8=s(["May be passed on only unchanged and with credit to QuranEnc.com."],t.s)
-B.m9=s(["The Greek text as clement315 offers it under CC BY 4.0, read by a program and not proofread; page markers remain.","The same Greek texts are in patrologia-graeca-works, one by one and with the columns."],t.s)
-B.ma=s(["Read by machine from the page images and not proofread. About one word in a hundred is misread, and now and then a note has slipped into the text.","Introductions and notes are left out.",u._],t.s)
-B.mf=s([9,8,9],t.t)
-B.mg=s(["The volunteers compared 83 of the 121 works with the printed pages, but only half of the Anabasis. The others can have more mistakes.","Introductions and notes of the editors are left out. McCrindle translated only chapters 1 to 17 of the Indica. The fragments of Megasthenes have the numbers of M\xfcller; S57 is one that only Schwanbeck has.",u.H],t.s)
-B.mh=s(["Source index, not verified historical citations or a reading edition.","Exact admitted chunk destinations are source suggestions; all unresolved rows are retained."],t.s)
-B.mk=s(["This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.","The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which."],t.s)
-B.ml=s(["LA.I","LA.II","LA.III","LA.IV","LA.V","LA.VI","LA.VII","LA.VIII","LA.IX","LA.X","LA.XI","LA.XII","LA.XIII","LA.XIV","LA.XV","LA.XVI","LA.XVII","LA.XVIII","LA.XIX","LA.XX","LA.XXI","LA.XXII","LA.XXIII","LA.XXIV","LA.XXV"],t.s)
-B.ao=new A.dk(0,"softmax")
-B.bz=new A.dk(1,"entmax15")
-B.HM=new A.dk(2,"inter")
-B.ek=new A.dk(3,"itermax")
-B.el=new A.dk(4,"mwmf")
-B.HN=new A.dk(5,"fwd")
-B.HO=new A.dk(6,"rev")
-B.ci=s([B.ao,B.bz,B.HM,B.ek,B.el,B.HN,B.HO],A.av("v<dk>"))
-B.mn=s(["Sections and chapters are those of Ganjoor. Paragraphs and couplets are counted within them.","The source seldom says which printed edition a text follows. The files name who gave it to Ganjoor."],t.s)
+B.m6=s(["Text and points are those of the printed edition, as typed by the volunteers. Most works have points on a few words only.","All authors and translators died by 1925; public domain in Israel since before 1996, and therefore in the United States.","The shorter works of an author stand together in one text."],t.s)
+B.m7=s(["May be passed on only unchanged and with credit to QuranEnc.com."],t.s)
+B.m8=s(["The Greek text as clement315 offers it under CC BY 4.0, read by a program and not proofread; page markers remain.","The same Greek texts are in patrologia-graeca-works, one by one and with the columns."],t.s)
+B.m9=s(["Read by machine from the page images and not proofread. About one word in a hundred is misread, and now and then a note has slipped into the text.","Introductions and notes are left out.",u._],t.s)
+B.me=s([9,8,9],t.t)
+B.mf=s(["The volunteers compared 83 of the 121 works with the printed pages, but only half of the Anabasis. The others can have more mistakes.","Introductions and notes of the editors are left out. McCrindle translated only chapters 1 to 17 of the Indica. The fragments of Megasthenes have the numbers of M\xfcller; S57 is one that only Schwanbeck has.",u.H],t.s)
+B.mg=s(["Source index, not verified historical citations or a reading edition.","Exact admitted chunk destinations are source suggestions; all unresolved rows are retained."],t.s)
+B.mj=s(["This is Greek Wikisource of December 2023. Volunteers put the works there, most without naming the printed edition and many with one accent instead of the older marks, and not all pages are proofread. A program marks the headings and the speakers.","The verses of the Iliad and the Odyssey have the numbers of the ancient ones. Where a translator has fewer or more lines than Homer, a program found out which."],t.s)
+B.mk=s(["LA.I","LA.II","LA.III","LA.IV","LA.V","LA.VI","LA.VII","LA.VIII","LA.IX","LA.X","LA.XI","LA.XII","LA.XIII","LA.XIV","LA.XV","LA.XVI","LA.XVII","LA.XVIII","LA.XIX","LA.XX","LA.XXI","LA.XXII","LA.XXIII","LA.XXIV","LA.XXV"],t.s)
+B.ao=new A.dl(0,"softmax")
+B.bz=new A.dl(1,"entmax15")
+B.HM=new A.dl(2,"inter")
+B.ek=new A.dl(3,"itermax")
+B.el=new A.dl(4,"mwmf")
+B.HN=new A.dl(5,"fwd")
+B.HO=new A.dl(6,"rev")
+B.ci=s([B.ao,B.bz,B.HM,B.ek,B.el,B.HN,B.HO],A.av("v<dl>"))
+B.mm=s(["Sections and chapters are those of Ganjoor. Paragraphs and couplets are counted within them.","The source seldom says which printed edition a text follows. The files name who gave it to Ganjoor."],t.s)
 B.EB=new A.at([572,"deee32dd3ee1d2fb895648c18360654da4152446e484b0d5432f3e02f0b77841","edwards-salamis-preface.txt",6])
 B.Eu=new A.at([14461,"bdded4020fbd2630cc6219c0d9a0ca4e805e806878d1ed824b111da42783ec52","edwards-salamis-introduction.txt",26])
 B.Eg=new A.at([66891,"8c4336c1899aa6e8f362cf7f045a8818c981262a369821bec7f3227acb42aee3","edwards-salamis-main.txt",89])
-B.mo=s([B.EB,B.Eu,B.Eg],t.k)
-B.mp=s(["Points and text are those of the printed edition, as typed by the volunteers.","All authors and translators died by 1955; public domain in Israel. In the United States: authors and translators died by 1925, or the edition is of 1930 or earlier. Sefer HaAggadah first came out in Odessa in 1908\u20131911.","Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points."],t.s)
+B.mn=s([B.EB,B.Eu,B.Eg],t.k)
+B.mo=s(["Points and text are those of the printed edition, as typed by the volunteers.","All authors and translators died by 1955; public domain in Israel. In the United States: authors and translators died by 1925, or the edition is of 1930 or earlier. Sefer HaAggadah first came out in Odessa in 1908\u20131911.","Notes stand at the word that they belong to. Those of Sefer HaAggadah have no points."],t.s)
 B.Ec=new A.at([26975,"f44febe3572b110197e24b9598facbacf4e3422fd529da263a3c145c6d0a51fe","011-didache.txt",101])
-B.mq=s([B.Ec],t.k)
-B.mr=s(["This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.","The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.",u.m],t.s)
+B.mp=s([B.Ec],t.k)
+B.mq=s(["This is Persian Wikisource of December 2023. Volunteers put the books there without naming the printed edition, and not all pages are proofread. A program marks the headings.","The two works from Delhi are polemics of Sunni scholars of the 18th century against the Shia.",u.m],t.s)
 B.a4=s([768,788,230,789,789,232,790,793,220,794,794,232,795,795,216,796,800,220,801,802,202,803,806,220,807,808,202,809,819,220,820,824,1,825,828,220,829,836,230,837,837,240,838,838,230,839,841,220,842,844,230,845,846,220,847,847,255,848,850,230,851,854,220,855,855,230,856,856,232,857,858,220,859,859,230,860,860,233,861,862,234,863,863,233,864,865,234,866,866,233,867,879,230,1155,1159,230,1160,1161,255,1425,1425,220,1426,1429,230,1430,1430,220,1431,1433,230,1434,1434,222,1435,1435,220,1436,1441,230,1442,1447,220,1448,1449,230,1450,1450,220,1451,1452,230,1453,1453,222,1454,1454,228,1455,1455,230,1456,1456,10,1457,1457,11,1458,1458,12,1459,1459,13,1460,1460,14,1461,1461,15,1462,1462,16,1463,1463,17,1464,1464,18,1465,1466,19,1467,1467,20,1468,1468,21,1469,1469,22,1471,1471,23,1473,1473,24,1474,1474,25,1476,1476,230,1477,1477,220,1479,1479,18,1552,1559,230,1560,1560,30,1561,1561,31,1562,1562,32,1611,1611,27,1612,1612,28,1613,1613,29,1614,1614,30,1615,1615,31,1616,1616,32,1617,1617,33,1618,1618,34,1619,1620,230,1621,1622,220,1623,1627,230,1628,1628,220,1629,1630,230,1631,1631,220,1648,1648,35,1750,1756,230,1759,1762,230,1763,1763,220,1764,1764,230,1767,1768,230,1770,1770,220,1771,1772,230,1773,1773,220,1809,1809,36,1840,1840,230,1841,1841,220,1842,1843,230,1844,1844,220,1845,1846,230,1847,1849,220,1850,1850,230,1851,1852,220,1853,1853,230,1854,1854,220,1855,1857,230,1858,1858,220,1859,1859,230,1860,1860,220,1861,1861,230,1862,1862,220,1863,1863,230,1864,1864,220,1865,1866,230,1958,1968,255,2027,2033,230,2034,2034,220,2035,2035,230,2045,2045,220,2070,2073,230,2075,2083,230,2085,2087,230,2089,2093,230,2137,2139,220,2200,2200,230,2201,2203,220,2204,2207,230,2250,2254,230,2255,2259,220,2260,2273,230,2275,2275,220,2276,2277,230,2278,2278,220,2279,2280,230,2281,2281,220,2282,2284,230,2285,2287,220,2288,2288,27,2289,2289,28,2290,2290,29,2291,2293,230,2294,2294,220,2295,2296,230,2297,2298,220,2299,2303,230,2304,2306,255,2362,2362,255,2364,2364,7,2369,2376,255,2381,2381,9,2385,2385,230,2386,2386,220,2387,2388,230,2389,2391,255,2402,2403,255,2433,2433,255,2492,2492,7,2497,2500,255,2509,2509,9,2530,2531,255,2558,2558,230,2561,2562,255,2620,2620,7,2625,2626,255,2631,2632,255,2635,2636,255,2637,2637,9,2641,2641,255,2672,2673,255,2677,2677,255,2689,2690,255,2748,2748,7,2753,2757,255,2759,2760,255,2765,2765,9,2786,2787,255,2810,2815,255,2817,2817,255,2876,2876,7,2879,2879,255,2881,2884,255,2893,2893,9,2901,2902,255,2914,2915,255,2946,2946,255,3008,3008,255,3021,3021,9,3072,3072,255,3076,3076,255,3132,3132,7,3134,3136,255,3142,3144,255,3146,3148,255,3149,3149,9,3157,3157,84,3158,3158,91,3170,3171,255,3201,3201,255,3260,3260,7,3263,3263,255,3270,3270,255,3276,3276,255,3277,3277,9,3298,3299,255,3328,3329,255,3387,3388,9,3393,3396,255,3405,3405,9,3426,3427,255,3457,3457,255,3530,3530,9,3538,3540,255,3542,3542,255,3633,3633,255,3636,3639,255,3640,3641,103,3642,3642,9,3655,3655,255,3656,3659,107,3660,3662,255,3761,3761,255,3764,3767,255,3768,3769,118,3770,3770,9,3771,3772,255,3784,3787,122,3788,3790,255,3864,3865,220,3893,3893,220,3895,3895,220,3897,3897,216,3953,3953,129,3954,3954,130,3955,3955,255,3956,3956,132,3957,3961,255,3962,3965,130,3966,3966,255,3968,3968,130,3969,3969,255,3970,3971,230,3972,3972,9,3974,3975,230,3981,3991,255,3993,4028,255,4038,4038,220,4141,4144,255,4146,4150,255,4151,4151,7,4153,4154,9,4157,4158,255,4184,4185,255,4190,4192,255,4209,4212,255,4226,4226,255,4229,4230,255,4237,4237,220,4253,4253,255,4957,4959,230,5906,5907,255,5908,5909,9,5938,5939,255,5940,5940,9,5970,5971,255,6002,6003,255,6068,6069,255,6071,6077,255,6086,6086,255,6089,6097,255,6098,6098,9,6099,6099,255,6109,6109,230,6155,6157,255,6159,6159,255,6277,6278,255,6313,6313,228,6432,6434,255,6439,6440,255,6450,6450,255,6457,6457,222,6458,6458,230,6459,6459,220,6679,6679,230,6680,6680,220,6683,6683,255,6742,6742,255,6744,6750,255,6752,6752,9,6754,6754,255,6757,6764,255,6771,6772,255,6773,6780,230,6783,6783,220,6832,6836,230,6837,6842,220,6843,6844,230,6845,6845,220,6846,6846,255,6847,6848,220,6849,6850,230,6851,6852,220,6853,6857,230,6858,6858,220,6859,6862,230,6912,6915,255,6964,6964,7,6966,6970,255,6972,6972,255,6978,6978,255,6980,6980,9,7019,7019,230,7020,7020,220,7021,7027,230,7040,7041,255,7074,7077,255,7080,7081,255,7082,7083,9,7084,7085,255,7142,7142,7,7144,7145,255,7149,7149,255,7151,7153,255,7154,7155,9,7212,7219,255,7222,7222,255,7223,7223,7,7376,7378,230,7380,7380,1,7381,7385,220,7386,7387,230,7388,7391,220,7392,7392,230,7394,7400,1,7405,7405,220,7412,7412,230,7416,7417,230,7616,7617,230,7618,7618,220,7619,7625,230,7626,7626,220,7627,7628,230,7629,7629,234,7630,7630,214,7631,7631,220,7632,7632,202,7633,7669,230,7670,7670,232,7671,7672,228,7673,7673,220,7674,7674,218,7675,7675,230,7676,7676,233,7677,7677,220,7678,7678,230,7679,7679,220,8400,8401,230,8402,8403,1,8404,8407,230,8408,8410,1,8411,8412,230,8413,8416,255,8417,8417,230,8418,8420,255,8421,8422,1,8423,8423,230,8424,8424,220,8425,8425,230,8426,8427,1,8428,8431,220,8432,8432,230,11503,11505,230,11647,11647,9,11744,11775,230,12330,12330,218,12331,12331,228,12332,12332,232,12333,12333,222,12334,12335,224,12441,12442,8,42607,42607,230,42608,42610,255,42612,42621,230,42654,42655,230,42736,42737,230,43010,43010,255,43014,43014,9,43019,43019,255,43045,43046,255,43052,43052,9,43204,43204,9,43205,43205,255,43232,43249,230,43263,43263,255,43302,43306,255,43307,43309,220,43335,43345,255,43347,43347,9,43392,43394,255,43443,43443,7,43446,43449,255,43452,43453,255,43456,43456,9,43493,43493,255,43561,43566,255,43569,43570,255,43573,43574,255,43587,43587,255,43596,43596,255,43644,43644,255,43696,43696,230,43698,43699,230,43700,43700,220,43703,43704,230,43710,43711,230,43713,43713,230,43756,43757,255,43766,43766,9,44005,44005,255,44008,44008,255,44013,44013,9,64286,64286,26,65024,65039,255,65056,65062,230,65063,65069,220,65070,65071,230,66045,66045,220,66272,66272,220,66422,66426,230,68097,68099,255,68101,68102,255,68108,68108,255,68109,68109,220,68110,68110,255,68111,68111,230,68152,68152,230,68153,68153,1,68154,68154,220,68159,68159,9,68325,68325,230,68326,68326,220,68900,68903,230,69291,69292,230,69373,69375,220,69446,69447,220,69448,69450,230,69451,69451,220,69452,69452,230,69453,69456,220,69506,69506,230,69507,69507,220,69508,69508,230,69509,69509,220,69633,69633,255,69688,69701,255,69702,69702,9,69744,69744,9,69747,69748,255,69759,69759,9,69760,69761,255,69811,69814,255,69817,69817,9,69818,69818,7,69826,69826,255,69888,69890,230,69927,69931,255,69933,69938,255,69939,69940,9,70003,70003,7,70016,70017,255,70070,70078,255,70080,70080,9,70089,70089,255,70090,70090,7,70091,70092,255,70095,70095,255,70191,70193,255,70196,70196,255,70197,70197,9,70198,70198,7,70199,70199,255,70206,70206,255,70209,70209,255,70367,70367,255,70371,70376,255,70377,70377,7,70378,70378,9,70400,70401,255,70459,70460,7,70464,70464,255,70477,70477,9,70502,70508,230,70512,70516,230,70712,70719,255,70722,70722,9,70723,70724,255,70726,70726,7,70750,70750,230,70835,70840,255,70842,70842,255,70847,70848,255,70850,70850,9,70851,70851,7,71090,71093,255,71100,71101,255,71103,71103,9,71104,71104,7,71132,71133,255,71219,71226,255,71229,71229,255,71231,71231,9,71232,71232,255,71339,71339,255,71341,71341,255,71344,71349,255,71350,71350,9,71351,71351,7,71453,71455,255,71458,71461,255,71463,71466,255,71467,71467,9,71727,71735,255,71737,71737,9,71738,71738,7,71995,71996,255,71997,71998,9,72003,72003,7,72148,72151,255,72154,72155,255,72160,72160,9,72193,72202,255,72243,72243,255,72244,72244,9,72245,72248,255,72251,72254,255,72263,72263,9,72273,72278,255,72281,72283,255,72330,72342,255,72344,72344,255,72345,72345,9,72752,72758,255,72760,72765,255,72767,72767,9,72850,72871,255,72874,72880,255,72882,72883,255,72885,72886,255,73009,73014,255,73018,73018,255,73020,73021,255,73023,73025,255,73026,73026,7,73027,73027,255,73028,73029,9,73031,73031,255,73104,73105,255,73109,73109,255,73111,73111,9,73459,73460,255,73472,73473,255,73526,73530,255,73536,73536,255,73537,73538,9,78912,78912,255,78919,78933,255,92912,92916,1,92976,92982,230,94031,94031,255,94095,94098,255,94180,94180,255,94192,94193,6,113821,113821,255,113822,113822,1,118528,118573,255,118576,118598,255,119141,119142,216,119143,119145,1,119149,119149,226,119150,119154,216,119163,119170,220,119173,119177,230,119178,119179,220,119210,119213,230,119362,119364,230,121344,121398,255,121403,121452,255,121461,121461,255,121476,121476,255,121499,121503,255,121505,121519,255,122880,122886,230,122888,122904,230,122907,122913,230,122915,122916,230,122918,122922,230,123023,123023,230,123184,123190,230,123566,123566,230,123628,123631,230,124140,124141,232,124142,124142,220,124143,124143,230,125136,125142,220,125252,125257,230,125258,125258,7,917760,917999,255],t.t)
 B.DZ=new A.at([31246,"2c2937b72d1fad4f3bfe649c180ee2640de793b0db7334582022d06f5436be2a","heyden-formulae-graece.txt",523])
 B.EA=new A.at([3235,"d6348954661b9c60830e8275574aae85518bddabf160d4139bfd0901ac4ae859","heyden-formulae-graece-supplementum.txt",14])
-B.mu=s([B.DZ,B.EA],t.k)
+B.mt=s([B.DZ,B.EA],t.k)
 B.vT=new A.ek(0,"unknown")
 B.dn=new A.ek(1,"begin")
 B.vU=new A.ek(2,"inside")
 B.dp=new A.ek(3,"last")
 B.vV=new A.ek(4,"alone")
 B.dq=new A.ek(5,"none")
-B.mw=s([B.vT,B.dn,B.vU,B.dp,B.vV,B.dq],A.av("v<ek>"))
+B.mv=s([B.vT,B.dn,B.vU,B.dp,B.vV,B.dq],A.av("v<ek>"))
 B.F_=new A.at([380805,"120832ae02dd212dfb90de972a4baf907019a06e5f771fd10854749e97afc401","rouse_text.txt",2835])
-B.my=s([B.F_],t.k)
-B.mA=s(["Tier B only; excluded from store builds. Respect each individual edition licence."],t.s)
-B.mB=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations are public domain. Their paragraph references are editorial, not aligned to the Greek or Latin.","Plato in German is Friedrich Schleiermacher\u2019s translation (1804\u20131828) from Internet Archive OCR: six volume-level works, not proofread, without Stephanus alignment. OCR errors and page headers remain.","All translations here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/philosophy_works.json."],t.s)
-B.mC=s(["Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).","Each book is one unaccented text from the byztxt repository; the font test reads these without accents."],t.s)
-B.mD=s(["Words added for clarity can be found with `supplied:yes`.","The translation follows its own choice of Greek readings, so a few words have no counterpart in other editions."],t.s)
-B.mE=s([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,22,24,28,32,40,48,64,128,256,512,1024,2048,4096,8192,16384,32768,65536],t.t)
+B.mx=s([B.F_],t.k)
+B.mz=s(["Tier B only; excluded from store builds. Respect each individual edition licence."],t.s)
+B.mA=s(["Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the underlying translations are public domain. Their paragraph references are editorial, not aligned to the Greek or Latin.","Plato in German is Friedrich Schleiermacher\u2019s translation (1804\u20131828) from Internet Archive OCR: six volume-level works, not proofread, without Stephanus alignment. OCR errors and page headers remain.","All translations here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/philosophy_works.json."],t.s)
+B.mB=s(["Unaccented and unaspirated Greek TEI of the Byzantine Textform (RP2018 with 2023 adjustments).","Each book is one unaccented text from the byztxt repository; the font test reads these without accents."],t.s)
+B.mC=s(["Words added for clarity can be found with `supplied:yes`.","The translation follows its own choice of Greek readings, so a few words have no counterpart in other editions."],t.s)
+B.mD=s([0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,18,20,22,24,28,32,40,48,64,128,256,512,1024,2048,4096,8192,16384,32768,65536],t.t)
 B.EO=new A.at([1112022,"04e961b885f9f76b5ab723405f3190f935159a48793fc571c2e4639672a079fe","republic.txt",6555])
-B.mF=s([B.EO],t.k)
-B.mG=s(["pg.","migne-graeca."],t.s)
+B.mE=s([B.EO],t.k)
+B.mF=s(["pg.","migne-graeca."],t.s)
 B.EE=new A.at([64543,"fb213beb295486cdb6897d48faa1a1ab0c844c1bd2167bf73958572aba081321","euthyphro.txt",674])
-B.mI=s([B.EE],t.k)
-B.mK=s(["Daf","Line"],t.s)
-B.mL=s(["Each English sentence is followed by its German translations: 1276.en, 1276.de.","At most 20,000 linked pairs are taken, in the order of the links file.","The sentences are written by many people and not checked for correctness."],t.s)
+B.mH=s([B.EE],t.k)
+B.mJ=s(["Daf","Line"],t.s)
+B.mK=s(["Each English sentence is followed by its German translations: 1276.en, 1276.de.","At most 20,000 linked pairs are taken, in the order of the links file.","The sentences are written by many people and not checked for correctness."],t.s)
 B.Ex=new A.at([14278,"b7f902513a43aae27f9d87953ce38126c81e915fc3b5b857c38079382d28974b","008-ignatius-smyrnaeans.txt",29])
-B.mM=s([B.Ex],t.k)
-B.mN=s(["Optional Tier B downloads under CC BY-SA 4.0 (licensed since 05/2026); omitted from store builds.","Part 2 (Mather\u2019s commentary text and scholarly notes), segmented by publisher chapter bookmarks. Publisher reserves text and data mining under \xa7 44b UrhG."],t.s)
-B.mO=s(["The pictures of the handbooks are left out."],t.s)
+B.mL=s([B.Ex],t.k)
+B.mM=s(["Optional Tier B downloads under CC BY-SA 4.0 (licensed since 05/2026); omitted from store builds.","Part 2 (Mather\u2019s commentary text and scholarly notes), segmented by publisher chapter bookmarks. Publisher reserves text and data mining under \xa7 44b UrhG."],t.s)
+B.mN=s(["The pictures of the handbooks are left out."],t.s)
 B.EL=new A.at([12680,"da6fec6e67c5b4ee9905bf435753dacbf654ff75bbee973837e9d32cea06847d","007-ignatius-philadelphians.txt",24])
-B.mP=s([B.EL],t.k)
-B.mS=s(["Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.","CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required."],t.s)
+B.mO=s([B.EL],t.k)
+B.mR=s(["Unpointed Hebrew; Lieberman edition main text as exported by Sefaria.","CC BY 4.0: attribution to Saul Lieberman, JTS and Sefaria is required."],t.s)
 B.BF=new A.h("\u03c4\u03c4","\u03c3")
 B.aN=new A.h("(\\p{L})\\1+","")
 B.A6=new A.h("\u03b5\u03b9|\u03bf\u03b9|\u03c5\u03b9|\u03b7|\u03c5","\u03b9")
 B.C4=new A.h("\u03b1\u03b9","\u03b5")
 B.AV=new A.h("\u03c9","\u03bf")
 B.AP=new A.h("\u03b9{2,}","\u03b9")
-B.mU=s([B.BF,B.aN,B.A6,B.C4,B.AV,B.AP],t.c)
+B.mT=s([B.BF,B.aN,B.A6,B.C4,B.AV,B.AP],t.c)
 B.Eo=new A.at([13204,"45b9a41645cd5915884d94ec64effbee7f2e2b09f15510f1848b67fa3702ffc9","004-ignatius-magnesians.txt",26])
-B.mZ=s([B.Eo],t.k)
+B.mY=s([B.Eo],t.k)
 B.Ek=new A.at([1988,"07f67dfe255d9c875ed72746e298d8d25e1c23001a4571142598f31132ffbb78","stoffel-epitome-introduction.txt",11])
 B.EH=new A.at([303187,"96e938d4dd244d06a99a1263f458d42ac96fbed7f323d58c072f7a99ca2029bb","stoffel-epitome-main.txt",1014])
-B.n_=s([B.Ek,B.EH],t.k)
-B.n1=s([u.P,"Introductions and editorial notes in the PG editions remain as printed; references are editorial, not aligned to modern critical editions.","All texts here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/political_philosophy_works.json."],t.s)
-B.n2=s(["Number=Plur","Gender=Masc"],t.s)
-B.n3=s(["Historical Spanish body, including notes and print-page locators where supplied. Not independent translation or alignment gold. CC BY-SA digital witness."],t.s)
+B.mZ=s([B.Ek,B.EH],t.k)
+B.n0=s([u.P,"Introductions and editorial notes in the PG editions remain as printed; references are editorial, not aligned to modern critical editions.","All texts here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/political_philosophy_works.json."],t.s)
+B.n1=s(["Number=Plur","Gender=Masc"],t.s)
+B.n2=s(["Historical Spanish body, including notes and print-page locators where supplied. Not independent translation or alignment gold. CC BY-SA digital witness."],t.s)
 B.EZ=new A.at([12754,"3a239c567d79a7ece104b0c5161a8e4fe81c39ef472a51c36ad22b2d0faad567","006-ignatius-romans.txt",29])
-B.n5=s([B.EZ],t.k)
+B.n4=s([B.EZ],t.k)
 B.W=s([2781242211,2230877308,2582542199,2381740923,234877682,3184946027,2984144751,1418839493,1348481072,50462977,2848876391,2102799147,434634494,1656084439,3863849899,2599188086,1167051466,2636087938,1082771913,2281340285,368048890,3954334041,3381544775,201060592,3963727277,1739838676,4250903202,3930435503,3206782108,4149453988,2531553906,1536934080,3262494647,484572669,2923271059,1783375398,1517041206,1098792767,49674231,1334037708,1550332980,4098991525,886171109,150598129,2481090929,1940642008,1398944049,1059722517,201851908,1385547719,1699095331,1587397571,674240536,2704774806,252314885,3039795866,151914247,908333586,2602270848,1038082786,651029483,1766729511,3447698098,2682942837,454166793,2652734339,1951935532,775166490,758520603,3000790638,4004797018,4217086112,4137964114,1299594043,1639438038,3464344499,2068982057,1054729187,1901997871,2534638724,4121318227,1757008337,0,750906861,1614815264,535035132,3363418545,3988151131,3201591914,1183697867,3647454910,1265776953,3734260298,3566750796,3903871064,1250283471,1807470800,717615087,3847203498,384695291,3313910595,3617213773,1432761139,2484176261,3481945413,283769337,100925954,2180939647,4037038160,1148730428,3123027871,3813386408,4087501137,4267549603,3229630528,2315620239,2906624658,3156319645,1215313976,82966005,3747855548,3245848246,1974459098,1665278241,807407632,451280895,251524083,1841287890,1283575245,337120268,891687699,801369324,3787349855,2721421207,3431482436,959321879,1469301956,4065699751,2197585534,1199193405,2898814052,3887750493,724703513,2514908019,2696962144,2551808385,3516813135,2141445340,1715741218,2119445034,2872807568,2198571144,3398190662,700968686,3547052216,1009259540,2041044702,3803995742,487983883,1991105499,1004265696,1449407026,1316239930,504629770,3683797321,168560134,1816667172,3837287516,1570751170,1857934291,4014189740,2797888098,2822345105,2754712981,936633572,2347923833,852879335,1133234376,1500395319,3084545389,2348912013,1689376213,3533459022,3762923945,3034082412,4205598294,133428468,634383082,2949277029,2398386810,3913789102,403703816,3580869306,2297460856,1867130149,1918643758,607656988,4049053350,3346248884,1368901318,600565992,2090982877,2632479860,557719327,3717614411,3697393085,2249034635,2232388234,2430627952,1115438654,3295786421,2865522278,3633334344,84280067,33027830,303828494,2747425121,1600795957,4188952407,3496589753,2434238086,1486471617,658119965,3106381470,953803233,334231800,3005978776,857870609,3151128937,1890179545,2298973838,2805175444,3056442267,574365214,2450884487,550103529,1233637070,4289353045,2018519080,2057691103,2399374476,4166623649,2148108681,387583245,3664101311,836232934,3330556482,3100665960,3280093505,2955516313,2002398509,287182607,3413881008,4238890068,3597515707,975967766],t.t)
 B.E=s([1116352408,1899447441,3049323471,3921009573,961987163,1508970993,2453635748,2870763221,3624381080,310598401,607225278,1426881987,1925078388,2162078206,2614888103,3248222580,3835390401,4022224774,264347078,604807628,770255983,1249150122,1555081692,1996064986,2554220882,2821834349,2952996808,3210313671,3336571891,3584528711,113926993,338241895,666307205,773529912,1294757372,1396182291,1695183700,1986661051,2177026350,2456956037,2730485921,2820302411,3259730800,3345764771,3516065817,3600352804,4094571909,275423344,430227734,506948616,659060556,883997877,958139571,1322822218,1537002063,1747873779,1955562222,2024104815,2227730452,2361852424,2428436474,2756734187,3204031479,3329325298],t.t)
 B.E2=new A.at([33597,"553124dac888a6aaf8bc0aeb6ccb7843e2b6176686460f71f3133a74482f2db1","015-diognetus.txt",100])
-B.n9=s([B.E2],t.k)
-B.na=s(["Original supplied verse references; notes and facsimiles omitted. Missing verses are not filled."],t.s)
+B.n8=s([B.E2],t.k)
+B.n9=s(["Original supplied verse references; notes and facsimiles omitted. Missing verses are not filled."],t.s)
 B.EV=new A.at([320404,"d5bf9c11cf90df69dd7e12edf94371217f207eb2817b59358bc6cd199e227cd5","morice.txt",436])
-B.nb=s([B.EV],t.k)
+B.na=s([B.EV],t.k)
 B.DY=new A.at([154083,"03fe245b6dae00c66034d7213ca5d90119d99d41f2ce695bc536b4d71c2611e4","chambers_w_headers.txt",372])
-B.nc=s([B.DY],t.k)
+B.nb=s([B.DY],t.k)
 B.cj=s([0,0,0,0,1,1,2,2,3,3,4,4,5,5,6,6,7,7,8,8,9,9,10,10,11,11,12,12,13,13],t.t)
-B.nf=s(["Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.","Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.","The same upstream project also has vocalized texts with commentary; those are not mirrored here."],t.s)
-B.ng=s(["OCR transcriptions of old editions: quality varies and the text is not proofread.","Pseudo-Bonaventuran works are marked as such: the Life of Christ, the German Betrachtungen and the Meditations in the first French volume; the Psalter is a traditional attribution.","French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.","The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds."],t.s)
+B.ne=s(["Database licence ODbL 1.0 with DbCL 1.0 contents: download-only and share-alike; omitted from store builds.","Arabic hadith texts are public domain; these are the clean unvocalized CSVs, one passage per hadith.","The same upstream project also has vocalized texts with commentary; those are not mirrored here."],t.s)
+B.nf=s(["OCR transcriptions of old editions: quality varies and the text is not proofread.","Pseudo-Bonaventuran works are marked as such: the Life of Christ, the German Betrachtungen and the Meditations in the first French volume; the Psalter is a traditional attribution.","French volume 4 is not digitised; titles in the mixed French volumes are attributed per treatise.","The Sentences commentary comes from SCTA under CC BY-NC-SA 4.0 and is omitted in store builds."],t.s)
 B.ck=s([0,0,0,0,1,2,3,4,5,6,4,5],t.t)
-B.ni=s([B.aN],t.c)
-B.nj=s(["Semantic domains come with the UBS Dictionary of the Greek New Testament.","The apparatus compares other editions: WH Westcott and Hort 1881, Treg Tregelles 1857\u20131879, NA28 Nestle-Aland, RP Robinson and Pierpont 2005, NIV the text behind the New International Version, TR the Textus Receptus."],t.s)
+B.nh=s([B.aN],t.c)
+B.ni=s(["Semantic domains come with the UBS Dictionary of the Greek New Testament.","The apparatus compares other editions: WH Westcott and Hort 1881, Treg Tregelles 1857\u20131879, NA28 Nestle-Aland, RP Robinson and Pierpont 2005, NIV the text behind the New International Version, TR the Textus Receptus."],t.s)
 B.cl=s(["I","II","III","IV"],t.s)
-B.nk=s(["Optional noncommercial reading edition, not for store builds.","145 sections; 2,060 source-numbered lines, double OCR with manual collation.","References are section.global line. Readings only; no notes or vocabulary appendix.","No lemma or gloss evidence is supplied; this is not linguistic gold.","Original source: https://github.com/exocortex-ancientgreek/exocortex-greek-readers",u.V],t.s)
-B.nm=s([u.P,"The collection mixes original-language texts (French, Latin) with English translations; each work states its source edition and translator.","All texts here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/early_modern_works.json."],t.s)
-B.no=s([1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1],t.t)
-B.nq=s(["Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages."],t.s)
-B.nr=s(["The editions only give the page of the Talmud. A program found the line, by the words that a comment begins with, in the Talmud, Rashi or the Tosafists. Beside the places that Sefaria gives, 93 of 100 were at most one line off. A comment whose words were not found stands with the one before it."],t.s)
+B.nj=s(["Optional noncommercial reading edition, not for store builds.","145 sections; 2,060 source-numbered lines, double OCR with manual collation.","References are section.global line. Readings only; no notes or vocabulary appendix.","No lemma or gloss evidence is supplied; this is not linguistic gold.","Original source: https://github.com/exocortex-ancientgreek/exocortex-greek-readers",u.V],t.s)
+B.nl=s([u.P,"The collection mixes original-language texts (French, Latin) with English translations; each work states its source edition and translator.","All texts here are public domain in the US and EU/UK; see cstr/crispfolio-sources/audit/early_modern_works.json."],t.s)
+B.nn=s([1,1,1,1,1,1,2,2,2,1,1,1,1,1,1,1,1,1,1,1,1,1,1,1,-1,-1,-1,-1,-1],t.t)
+B.np=s(["Zohar Chadash and Tikkunei Zohar are primarily Aramaic, with Hebrew passages."],t.s)
+B.nq=s(["The editions only give the page of the Talmud. A program found the line, by the words that a comment begins with, in the Talmud, Rashi or the Tosafists. Beside the places that Sefaria gives, 93 of 100 were at most one line off. A comment whose words were not found stands with the one before it."],t.s)
 B.yw={grc:0,la:1}
 B.dX=new A.P(B.yw,2,t.M)
-B.x7={en:0,la:1,grc:2}
-B.GO=new A.P(B.x7,3,t.M)
-B.HL=new A.eq(B.ao,B.dX,B.GO,"links","PhilBerta-WordAlignment (grc/la \u2194 en/la)",116,"Apache-2.0","PhilBerta-WordAlignment by GLAUx, Apache 2.0, based on PhilBerta by Heidelberg-NLP, converted by cstr","https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/main/philberta-word-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"504102a8bfc141aea1e94ae36892defa809b2e13a34db38ad368856d98de471c")
+B.x8={en:0,la:1,grc:2}
+B.GN=new A.P(B.x8,3,t.M)
+B.HL=new A.eq(B.ao,B.dX,B.GN,"links","PhilBerta-WordAlignment (grc/la \u2194 en/la)",116,"Apache-2.0","PhilBerta-WordAlignment by GLAUx, Apache 2.0, based on PhilBerta by Heidelberg-NLP, converted by cstr","https://huggingface.co/cstr/philberta-word-alignment-GGUF/resolve/main/philberta-word-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"504102a8bfc141aea1e94ae36892defa809b2e13a34db38ad368856d98de471c")
 B.wN={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,ro:7,ca:8,pl:9,cs:10,ru:11,uk:12,hu:13,sv:14,da:15,no:16,nb:17,fi:18,tr:19,el:20,la:21,grc:22,hr:23,sr:24,bg:25}
 B.GX=new A.P(B.wN,26,t.M)
 B.HK=new A.eq(B.ao,B.dX,B.GX,"links-ugarit","UGARIT grc-alignment (XLM-R multilingual)",272,"CC-BY-4.0","Ancient Greek alignment model by Ugarit (Tariq Yousef et al.), CC BY 4.0, converted by cstr","https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/main/ugarit-grc-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d")
 B.yG={de:0,fr:1,ro:2,zh:3}
-B.FV=new A.P(B.yG,4,t.M)
-B.HJ=new A.eq(B.ao,B.FV,B.FF,"links-awesome","awesome-align-co (mBERT)",161,"BSD-3-Clause","awesome-align with CO by aneuraz, multilingual BERT, converted by cstr","https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",!1,"model.safetensors",null,null,1,"865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109")
+B.FU=new A.P(B.yG,4,t.M)
+B.HJ=new A.eq(B.ao,B.FU,B.FE,"links-awesome","awesome-align-co (mBERT)",161,"BSD-3-Clause","awesome-align with CO by aneuraz, multilingual BERT, converted by cstr","https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",!1,"model.safetensors",null,null,1,"865bdbfb569d5514fffe3c99fa9ea6b62d9707239431faa65f1938a346192109")
 B.cm=s([B.HL,B.HK,B.HJ],A.av("v<eq>"))
-B.ns=s(["Digitised from the printed book, with some errors in numbers and capitals."],t.s)
-B.nt=s(["Kessef Mishneh and Maggid Mishneh are from Hebrew Wikisource (CC BY-SA). Of Maggid Mishneh it has only some chapters. Where the numbers of the halakhot are missing, a program found them by the words that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some references to pages of the Talmud are missing in our source."],t.s)
+B.nr=s(["Digitised from the printed book, with some errors in numbers and capitals."],t.s)
+B.ns=s(["Kessef Mishneh and Maggid Mishneh are from Hebrew Wikisource (CC BY-SA). Of Maggid Mishneh it has only some chapters. Where the numbers of the halakhot are missing, a program found them by the words that each comment quotes; in a test, 93 of 100 were right, and 98 at most one off. Some references to pages of the Talmud are missing in our source."],t.s)
 B.By=new A.h(0.405,0.27)
 B.C9=new A.h(0.491,0.36)
 B.BC=new A.h(0.586,0.48)
@@ -61082,32 +61095,32 @@ B.vM=new A.ej("marks-older-hebrew-rules","Crisp Diacritics (rules for older Hebr
 B.vL=new A.ej("marks-rabbinic-hebrew","rabbinic-hebrew-points (niqqud for the Bible, Mishnah and Talmud, Q8_0)",12,"CC-BY-4.0","Rabbinic Hebrew points by CrispStrobe, CC BY 4.0, trained on the Leningrad Codex, the Mishnah after the Kaufmann manuscript, Rashi, the Jerusalem Talmud edited by Heinrich W. Guggenheimer (CC BY), editions of Metsudah Publications (CC BY) and works from Project Ben-Yehuda","https://huggingface.co/cstr/rabbinic-hebrew-points-GGUF/resolve/97ed83be54c3f01ae33c7033c04687f899fcc6aa/rabbinic-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"924752967bc2a6f9c59b31f0be97e69aa650cd10e89ee8aeea67a2005e7f9ec5")
 B.vI=new A.ej("marks-older-hebrew","older-hebrew-points (Biblical/Mishnaic niqqud, Q8_0)",12,"MIT","Older Hebrew points by CrispStrobe, MIT, trained on the Leningrad Codex and the Mishnah after the Kaufmann manuscript","https://huggingface.co/cstr/older-hebrew-points-GGUF/resolve/f44e8a5d7c8bd292678ea368f148bf9b946cb379/older-hebrew-points-q8_0.gguf",!1,"model.safetensors",null,null,1,"d97b42cc2bece08d7e9294be6bea2d31bff37f13c5dc7ccfc7fd3df68ce4212b")
 B.vO=new A.ej("marks-greek","ancient-greek-accents (polytonic diacritics, Q8_0)",12,"CC-BY-SA-4.0","Ancient Greek accents by CrispStrobe, CC BY-SA 4.0, trained on the Greek works of the Perseus Digital Library","https://huggingface.co/cstr/ancient-greek-accents-GGUF/resolve/9a29d948430c5230a50f5dfeb956c0ff7f11bdea/ancient-greek-accents-q8_0.gguf",!1,"model.safetensors",null,null,1,"35bdd39f328874639b13eab1ed8fab58f7e0f84fa2789946c035f1b7092ee5ad")
-B.nw=s([B.vJ,B.vN,B.vK,B.vM,B.vL,B.vI,B.vO],A.av("v<ej>"))
+B.nv=s([B.vJ,B.vN,B.vK,B.vM,B.vL,B.vI,B.vO],A.av("v<ej>"))
 B.Em=new A.at([36890,"98be79d9e190a6c39eefa6d9c916208d47ca282743eb1920b4d9e1f0d8d8aa02","EN_higginson.txt",93])
-B.nx=s([B.Em],t.k)
-B.ny=s(["The volunteers compared the texts with the printed pages.",u.K,u.H,"Of Couat\u2019s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.","Marguerite Porete\u2019s Mirouer des simples ames is the Middle French original, from Chantilly, Mus\xe9e Cond\xe9, Ms 157; its table of contents and chapter rubrics are kept, while modern editorial comments and marginal notes are left out.","Marguerite de Navarre\u2019s La Coche is from Chantilly, Mus\xe9e Cond\xe9, Ms 522 (1542); its sections are the manuscript folios 2r\u201345v and verse lines are kept with line breaks.","The anonymous Livre des esperitz is from Cambridge, Trinity College, MS O.8.29 (mid-15th century); its eight sections are the scan pages p1\u2013p8.","The Chanson de Roland (MS Oxford) has mixed Wikisource proofreading: 65 pages at level 3 and 78 pages at level 1; errors and unverified readings remain.","La Grivoise du temps ou la Charoloise is an 18th-century manuscript dated 1747, added for manuscript coverage; its transcription is at Wikisource level 3 throughout.","Villard de Honnecourt\u2019s Carnet is only a plate-list finding aid: 66 modern editorial captions are included, but the manuscript drawings and Old French captions are not transcribed.","Vitae sanctorum (Clermont MS 149) is partial: only pages 9\u201319 transcribed on Latin Wikisource are included (11 of 402 pages); the rest is untranscribed.","Le langaige du Bresil (BnF fr. 24269, c. 1540) is a short French-Tupi vocabulary; its three sections are folios 53r\u201354r."],t.s)
-B.nz=s(["Tier B: CC BY-SA 4.0. Diplomatic reading-text PDF exports, not OCR or complete works.","Source reference blocks retained in order; repeated references have occurrence suffixes.","PDF text-layer extraction and whitespace normalization; glyph mapping has not been manually proofread."],t.s)
-B.nA=s(["Abbreviations are resolved. A slash ends a line, and [\u2026] is a gap.",u.E],t.s)
-B.nB=s(["Only immutable, verified edition files are listed."],t.s)
+B.nw=s([B.Em],t.k)
+B.nx=s(["The volunteers compared the texts with the printed pages.",u.K,u.H,"Of Couat\u2019s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.","Marguerite Porete\u2019s Mirouer des simples ames is the Middle French original, from Chantilly, Mus\xe9e Cond\xe9, Ms 157; its table of contents and chapter rubrics are kept, while modern editorial comments and marginal notes are left out.","Marguerite de Navarre\u2019s La Coche is from Chantilly, Mus\xe9e Cond\xe9, Ms 522 (1542); its sections are the manuscript folios 2r\u201345v and verse lines are kept with line breaks.","The anonymous Livre des esperitz is from Cambridge, Trinity College, MS O.8.29 (mid-15th century); its eight sections are the scan pages p1\u2013p8.","The Chanson de Roland (MS Oxford) has mixed Wikisource proofreading: 65 pages at level 3 and 78 pages at level 1; errors and unverified readings remain.","La Grivoise du temps ou la Charoloise is an 18th-century manuscript dated 1747, added for manuscript coverage; its transcription is at Wikisource level 3 throughout.","Villard de Honnecourt\u2019s Carnet is only a plate-list finding aid: 66 modern editorial captions are included, but the manuscript drawings and Old French captions are not transcribed.","Vitae sanctorum (Clermont MS 149) is partial: only pages 9\u201319 transcribed on Latin Wikisource are included (11 of 402 pages); the rest is untranscribed.","Le langaige du Bresil (BnF fr. 24269, c. 1540) is a short French-Tupi vocabulary; its three sections are folios 53r\u201354r."],t.s)
+B.ny=s(["Tier B: CC BY-SA 4.0. Diplomatic reading-text PDF exports, not OCR or complete works.","Source reference blocks retained in order; repeated references have occurrence suffixes.","PDF text-layer extraction and whitespace normalization; glyph mapping has not been manually proofread."],t.s)
+B.nz=s(["Abbreviations are resolved. A slash ends a line, and [\u2026] is a gap.",u.E],t.s)
+B.nA=s(["Only immutable, verified edition files are listed."],t.s)
 B.p3=s(["Masc","Fem","Fem,Masc"],t.s)
 B.C6=new A.h("Gender",B.p3)
-B.m2=s(["Sing","Plur","Plur,Sing","Dual","Dual,Plur"],t.s)
-B.Ak=new A.h("Number",B.m2)
-B.oq=s(["1","2","3","1,2,3"],t.s)
-B.A1=new A.h("Person",B.oq)
-B.o1=s(["Past","Fut","Pres","Imp"],t.s)
-B.AY=new A.h("Tense",B.o1)
-B.nD=s([B.C6,B.Ak,B.A1,B.AY],A.av("v<+(c,i<c>)>"))
+B.m1=s(["Sing","Plur","Plur,Sing","Dual","Dual,Plur"],t.s)
+B.Ak=new A.h("Number",B.m1)
+B.op=s(["1","2","3","1,2,3"],t.s)
+B.A1=new A.h("Person",B.op)
+B.o0=s(["Past","Fut","Pres","Imp"],t.s)
+B.AY=new A.h("Tense",B.o0)
+B.nC=s([B.C6,B.Ak,B.A1,B.AY],A.av("v<+(c,i<c>)>"))
 B.EJ=new A.at([34060,"704d0e064a16896d87a300bc22dbcbf87870e69addf51ed4e288f45499501d63","014-martyrdom.txt",60])
-B.nE=s([B.EJ],t.k)
-B.nJ=s(["Greek text: Burnet\u2019s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the Stephanus sections (for example 17a) and carry the printed Greek speaker sigla.","English translations: Fowler, Lamb, Bury and Shorey (Loeb Classical Library, public domain), with Perseus TEI encoding CC BY-SA 4.0. These rows are download-only and omitted from store builds.","Jowett\u2019s public-domain third edition (1892) is offered for twelve works; the aligned rows are CC BY-SA 4.0 and download-only. The reader\u2019s morphology and LSJ data are not included.","For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text."],t.s)
-B.nK=s(["The source does not say which printed editions the texts follow.","Sections and chapters are those of Ganjoor. The titles of single poems are not in the source."],t.s)
-B.nM=s(["For reading, not for citing: the site does not name its editions."],t.s)
+B.nD=s([B.EJ],t.k)
+B.nI=s(["Greek text: Burnet\u2019s Oxford edition, released CC0 1.0 by The Plato Reader; rows follow the Stephanus sections (for example 17a) and carry the printed Greek speaker sigla.","English translations: Fowler, Lamb, Bury and Shorey (Loeb Classical Library, public domain), with Perseus TEI encoding CC BY-SA 4.0. These rows are download-only and omitted from store builds.","Jowett\u2019s public-domain third edition (1892) is offered for twelve works; the aligned rows are CC BY-SA 4.0 and download-only. The reader\u2019s morphology and LSJ data are not included.","For word-by-word analysis, add the GLAUx edition of the same work as an aid to the Greek text."],t.s)
+B.nJ=s(["The source does not say which printed editions the texts follow.","Sections and chapters are those of Ganjoor. The titles of single poems are not in the source."],t.s)
+B.nL=s(["For reading, not for citing: the site does not name its editions."],t.s)
 B.Ez=new A.at([127047,"412fa10143e85351e85476e1b027a970a5ffd4bf37bfb4c31e3a8af3472e4c71","meno.txt",1528])
-B.nO=s([B.Ez],t.k)
+B.nN=s([B.Ez],t.k)
 B.cn=s(["quam","que","quod","quae","qui","quia","qua","quo","quem","quan","quid"],t.s)
-B.nQ=s(["Greek: The Aristotle Reader\u2019s line corpus (CC0 1.0), except De Plantis (CC BY-SA 4.0); Rhetorica ad Alexandrum Greek redistribution is held pending clearance. One passage per Bekker column (for example 1094a), with milestone annotations for the printed Bekker lines (1094a1, 1094a2, \u2026). The synthetic columns of the Athenian Constitution (chapter 1a, 1b, \u2026) and other non-Bekker works follow the Reader\u2019s scheme.","English: all 47 works have an English facing translation: the Reader\u2019s primary translations where worldwide public-domain clearance was verified; Perseus TEI translations under CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the Reader\u2019s column-aligned public-domain secondary translations (Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima). Each licence governs its own edition; share-alike editions are Tier B.","German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and aligned to the Greek by Bekker column. These are store-safe.","Peters (1893) is a separate public-domain English edition with its own book, chapter and paragraph addresses, printed pages and notes, not Bekker coordinates.","Line milestones are exact for the Greek printed lines and approximate for translations. For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid."],t.s)
-B.nR=s(["upos","Tense","VerbForm","Voice","Case","Gender","Number","Degree","Mood","Person","Aspect","Definite","PronType","Polarity","Poss","Reflex"],t.s)
+B.nP=s(["Greek: The Aristotle Reader\u2019s line corpus (CC0 1.0), except De Plantis (CC BY-SA 4.0); Rhetorica ad Alexandrum Greek redistribution is held pending clearance. One passage per Bekker column (for example 1094a), with milestone annotations for the printed Bekker lines (1094a1, 1094a2, \u2026). The synthetic columns of the Athenian Constitution (chapter 1a, 1b, \u2026) and other non-Bekker works follow the Reader\u2019s scheme.","English: all 47 works have an English facing translation: the Reader\u2019s primary translations where worldwide public-domain clearance was verified; Perseus TEI translations under CC BY-SA 4.0 for Metaphysics, Politics and other non-public-domain primaries; and the Reader\u2019s column-aligned public-domain secondary translations (Owen for Categories, De Interpretatione and Posterior Analytics; Wallace for De Anima). Each licence governs its own edition; share-alike editions are Tier B.","German: Project Gutenberg public-domain translations by Eugen Rolfes (Topik, Erste Analytik) and Alfred Gudemann (Poetik), split at the printed Bekker marginalia and aligned to the Greek by Bekker column. These are store-safe.","Peters (1893) is a separate public-domain English edition with its own book, chapter and paragraph addresses, printed pages and notes, not Bekker coordinates.","Line milestones are exact for the Greek printed lines and approximate for translations. For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid."],t.s)
+B.nQ=s(["upos","Tense","VerbForm","Voice","Case","Gender","Number","Degree","Mood","Person","Aspect","Definite","PronType","Polarity","Poss","Reflex"],t.s)
 B.AS=new A.h("(?<=i)ch(?=i)","h")
 B.Bx=new A.h("ae|oe","e")
 B.Cp=new A.h("w","uu")
@@ -61122,10 +61135,10 @@ B.Bq=new A.h("^ad(?=[cfglnprst])","a")
 B.Cc=new A.h("^in(?=[lr])","i")
 B.B8=new A.h("^con(?=[lr])","co")
 B.Cu=new A.h("xs","x")
-B.nT=s([B.aN,B.AS,B.Bx,B.Cp,B.dQ,B.Ca,B.Bk,B.BP,B.C1,B.Bl,B.Bs,B.Bq,B.Cc,B.B8,B.Cu],t.c)
+B.nS=s([B.aN,B.AS,B.Bx,B.Cp,B.dQ,B.Ca,B.Bk,B.BP,B.C1,B.Bl,B.Bs,B.Bq,B.Cc,B.B8,B.Cu],t.c)
 B.S=s([0,79764919,159529838,222504665,319059676,398814059,445009330,507990021,638119352,583659535,797628118,726387553,890018660,835552979,1015980042,944750013,1276238704,1221641927,1167319070,1095957929,1595256236,1540665371,1452775106,1381403509,1780037320,1859660671,1671105958,1733955601,2031960084,2111593891,1889500026,1952343757,2552477408,2632100695,2443283854,2506133561,2334638140,2414271883,2191915858,2254759653,3190512472,3135915759,3081330742,3009969537,2905550212,2850959411,2762807018,2691435357,3560074640,3505614887,3719321342,3648080713,3342211916,3287746299,3467911202,3396681109,4063920168,4143685023,4223187782,4286162673,3779000052,3858754371,3904687514,3967668269,881225847,809987520,1023691545,969234094,662832811,591600412,771767749,717299826,311336399,374308984,453813921,533576470,25881363,88864420,134795389,214552010,2023205639,2086057648,1897238633,1976864222,1804852699,1867694188,1645340341,1724971778,1587496639,1516133128,1461550545,1406951526,1302016099,1230646740,1142491917,1087903418,2896545431,2825181984,2770861561,2716262478,3215044683,3143675388,3055782693,3001194130,2326604591,2389456536,2200899649,2280525302,2578013683,2640855108,2418763421,2498394922,3769900519,3832873040,3912640137,3992402750,4088425275,4151408268,4197601365,4277358050,3334271071,3263032808,3476998961,3422541446,3585640067,3514407732,3694837229,3640369242,1762451694,1842216281,1619975040,1682949687,2047383090,2127137669,1938468188,2001449195,1325665622,1271206113,1183200824,1111960463,1543535498,1489069629,1434599652,1363369299,622672798,568075817,748617968,677256519,907627842,853037301,1067152940,995781531,51762726,131386257,177728840,240578815,269590778,349224269,429104020,491947555,4046411278,4126034873,4172115296,4234965207,3794477266,3874110821,3953728444,4016571915,3609705398,3555108353,3735388376,3664026991,3290680682,3236090077,3449943556,3378572211,3174993278,3120533705,3032266256,2961025959,2923101090,2868635157,2813903052,2742672763,2604032198,2683796849,2461293480,2524268063,2284983834,2364738477,2175806836,2238787779,1569362073,1498123566,1409854455,1355396672,1317987909,1246755826,1192025387,1137557660,2072149281,2135122070,1912620623,1992383480,1753615357,1816598090,1627664531,1707420964,295390185,358241886,404320391,483945776,43990325,106832002,186451547,266083308,932423249,861060070,1041341759,986742920,613929101,542559546,756411363,701822548,3316196985,3244833742,3425377559,3370778784,3601682597,3530312978,3744426955,3689838204,3819031489,3881883254,3928223919,4007849240,4037393693,4100235434,4180117107,4259748804,2310601993,2373574846,2151335527,2231098320,2596047829,2659030626,2470359227,2550115596,2947551409,2876312838,2788305887,2733848168,3165939309,3094707162,3040238851,2985771188],t.t)
-B.nW=s(["The text was recognised by a program and has many errors."],t.s)
-B.nX=s(["Each selection uses a verified TEI snapshot. Partial editions list the included and total component counts.","Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against the corpus CC BY-NC-SA 4.0 notice.","The text is the SCTA reading text; earlier transcription and OCR errors may remain."],t.s)
+B.nV=s(["The text was recognised by a program and has many errors."],t.s)
+B.nW=s(["Each selection uses a verified TEI snapshot. Partial editions list the included and total component counts.","Summa Halensis is held back until its older CC BY-NC-ND 3.0 file notice is settled against the corpus CC BY-NC-SA 4.0 notice.","The text is the SCTA reading text; earlier transcription and OCR errors may remain."],t.s)
 B.eI=new A.cH("words-grc","odyCy grc_odycy_joint_sm (Ancient Greek)",20,"MIT","odyCy by the Center for Humanities Computing Aarhus, MIT","https://huggingface.co/chcaa/grc_odycy_joint_sm/resolve/main/grc_odycy_joint_sm-any-py3-none-any.whl",!1,"model.safetensors",null,null,1,null)
 B.eQ=new A.cH("words-grc-classical","greCy grc_perseus_trf (Perseus + LOGION, Classical Greek)",168,"CC-BY-NC-SA-4.0","greCy (grc_perseus_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the Perseus treebank (CC BY-NC-SA 2.5) and LOGION","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_perseus_trf-0.0.0.zip",!1,"model.safetensors",null,null,2,null)
 B.eO=new A.cH("words-grc-koine","greCy grc_proiel_trf (PROIEL + LOGION, NT/Herodotus)",168,"CC-BY-NC-SA-4.0","greCy (grc_proiel_trf) by Jacobo Myerston: code MIT, model CC BY-NC-SA 4.0, trained on the PROIEL treebank (CC BY-NC-SA 3.0) and LOGION","https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b19dc9ccff504b28c79f89829f382187a2774fc9/models/grc_proiel_trf-3.7.5.zip",!1,"model.safetensors",null,null,2,null)
@@ -61138,10 +61151,10 @@ B.eM=new A.cH("words-en","spaCy en_core_web_sm (English)",13,"MIT","en_core_web_
 B.eL=new A.cH("words-fr","spaCy fr_core_news_sm (French)",16,"LGPL-LR","fr_core_news_sm by Explosion, LGPL-LR, from the UD Sequoia treebank","https://huggingface.co/spacy/fr_core_news_sm/resolve/main/fr_core_news_sm-any-py3-none-any.whl",!1,"model.safetensors",null,null,1,null)
 B.eP=new A.cH("words-he","DictaBERT-tiny-joint (Modern Hebrew)",185,"CC-BY-4.0","DictaBERT-tiny-joint by Dicta, CC BY 4.0","https://huggingface.co/dicta-il/dictabert-tiny-joint/resolve/main",!0,"model.safetensors",null,null,1,null)
 B.eT=new A.cH("words-he-large","DictaBERT-joint (Modern Hebrew, 12-layer BERT)",710,"CC-BY-4.0","DictaBERT-joint by Dicta, CC BY 4.0","https://huggingface.co/dicta-il/dictabert-joint/resolve/main",!0,"model.safetensors",null,null,1,null)
-B.nY=s([B.eI,B.eQ,B.eO,B.eJ,B.eS,B.eN,B.eU,B.eK,B.eM,B.eL,B.eP,B.eT],t.Va)
-B.nZ=s(["Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.","The text has remaining recognition errors.","Ecclesiastes is missing in the transcription.","Swete prints Ezra and Nehemiah as one book, 2 Esdras 1\u201310 and 11\u201323.","Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0."],t.s)
-B.o_=s([23,114,69,56,80,144],t.t)
-B.o2=s(["\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629"],t.s)
+B.nX=s([B.eI,B.eQ,B.eO,B.eJ,B.eS,B.eN,B.eU,B.eK,B.eM,B.eL,B.eP,B.eT],t.Va)
+B.nY=s(["Morphology is automatic and not checked by hand; `guess:yes` finds words without an analysis of their own.","The text has remaining recognition errors.","Ecclesiastes is missing in the transcription.","Swete prints Ezra and Nehemiah as one book, 2 Esdras 1\u201310 and 11\u201323.","Chapter and verse numbers follow Swete and can differ from the Hebrew, above all in Psalms and Jeremiah. Titles of psalms are verse 0."],t.s)
+B.nZ=s([23,114,69,56,80,144],t.t)
+B.o1=s(["\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u062b\u0644\u0627\u062b\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u062c\u0631\u062f\u0629","\u0627\u0644\u0631\u0628\u0627\u0639\u064a\u0629 \u0627\u0644\u0645\u0632\u064a\u062f\u0629"],t.s)
 B.CI=new A.V(1,1,0)
 B.CJ=new A.V(1,2,2)
 B.CO=new A.V(2,1,2)
@@ -61154,7 +61167,7 @@ B.CH=new A.V(1,0,5)
 B.CD=new A.V(0,1,5)
 B.be=s([B.CI,B.CJ,B.CO,B.CK,B.CS,B.CP,B.CL,B.CU,B.CH,B.CD],t.h7)
 B.E4=new A.at([52055,"f2814a82bb8751610a5de0b1efbd7be9e76e7f910e2b3fb209c30b6604d7aff4","crito.txt",381])
-B.o3=s([B.E4],t.k)
+B.o2=s([B.E4],t.k)
 B.bC=new A.cU(0,"litLit")
 B.HS=new A.cU(1,"matchLitLit")
 B.HT=new A.cU(2,"repLitLit")
@@ -61169,19 +61182,19 @@ B.er=new A.cU(10,"nonLitMatch")
 B.bD=new A.cU(11,"nonLitRep")
 B.co=s([B.bC,B.HS,B.HT,B.HU,B.HV,B.HW,B.HX,B.es,B.et,B.eu,B.er,B.bD],A.av("v<cU>"))
 B.X=s([1671808611,2089089148,2006576759,2072901243,4061003762,1807603307,1873927791,3310653893,810573872,16974337,1739181671,729634347,4263110654,3613570519,2883997099,1989864566,3393556426,2191335298,3376449993,2106063485,4195741690,1508618841,1204391495,4027317232,2917941677,3563566036,2734514082,2951366063,2629772188,2767672228,1922491506,3227229120,3082974647,4246528509,2477669779,644500518,911895606,1061256767,4144166391,3427763148,878471220,2784252325,3845444069,4043897329,1905517169,3631459288,827548209,356461077,67897348,3344078279,593839651,3277757891,405286936,2527147926,84871685,2595565466,118033927,305538066,2157648768,3795705826,3945188843,661212711,2999812018,1973414517,152769033,2208177539,745822252,439235610,455947803,1857215598,1525593178,2700827552,1391895634,994932283,3596728278,3016654259,695947817,3812548067,795958831,2224493444,1408607827,3513301457,0,3979133421,543178784,4229948412,2982705585,1542305371,1790891114,3410398667,3201918910,961245753,1256100938,1289001036,1491644504,3477767631,3496721360,4012557807,2867154858,4212583931,1137018435,1305975373,861234739,2241073541,1171229253,4178635257,33948674,2139225727,1357946960,1011120188,2679776671,2833468328,1374921297,2751356323,1086357568,2408187279,2460827538,2646352285,944271416,4110742005,3168756668,3066132406,3665145818,560153121,271589392,4279952895,4077846003,3530407890,3444343245,202643468,322250259,3962553324,1608629855,2543990167,1154254916,389623319,3294073796,2817676711,2122513534,1028094525,1689045092,1575467613,422261273,1939203699,1621147744,2174228865,1339137615,3699352540,577127458,712922154,2427141008,2290289544,1187679302,3995715566,3100863416,339486740,3732514782,1591917662,186455563,3681988059,3762019296,844522546,978220090,169743370,1239126601,101321734,611076132,1558493276,3260915650,3547250131,2901361580,1655096418,2443721105,2510565781,3828863972,2039214713,3878868455,3359869896,928607799,1840765549,2374762893,3580146133,1322425422,2850048425,1823791212,1459268694,4094161908,3928346602,1706019429,2056189050,2934523822,135794696,3134549946,2022240376,628050469,779246638,472135708,2800834470,3032970164,3327236038,3894660072,3715932637,1956440180,522272287,1272813131,3185336765,2340818315,2323976074,1888542832,1044544574,3049550261,1722469478,1222152264,50660867,4127324150,236067854,1638122081,895445557,1475980887,3117443513,2257655686,3243809217,489110045,2662934430,3778599393,4162055160,2561878936,288563729,1773916777,3648039385,2391345038,2493985684,2612407707,505560094,2274497927,3911240169,3460925390,1442818645,678973480,3749357023,2358182796,2717407649,2306869641,219617805,3218761151,3862026214,1120306242,1756942440,1103331905,2578459033,762796589,252780047,2966125488,1425844308,3151392187,372911126],t.t)
-B.o4=s([B.bG,B.bH,B.bI],A.av("v<eK>"))
-B.o5=s([-14,-10,-6,6,10,14],t.t)
+B.o3=s([B.bG,B.bH,B.bI],A.av("v<eK>"))
+B.o4=s([-14,-10,-6,6,10,14],t.t)
 B.E5=new A.at([276084,"1419c92da97b1cac8f43920fe24d1cc210c2fe7f89fdf14a1860a4b8db7293eb","phaedo.txt",1137])
-B.o6=s([B.E5],t.k)
-B.oa=s([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,39,41,43,47,51,59,67,83,99,131,259,515,1027,2051,4099,8195,16387,32771,65539],t.t)
-B.oc=s(["Original-language TEI and selected public-domain Latin translations.","Only complete works whose source and transcription components are public domain, CC0 or CC BY 4.0 are included.","Each work carries its own licence and attribution from its TEI header."],t.s)
-B.od=s(["The editions reprinted by J.-P. Migne (Paris 1844\u20131865): critical editions differ. Introductions before the first chapter are by the editors.",u.x],t.s)
-B.oe=s(["Many definitions were translated by a machine."],t.s)
-B.oh=s(["Number=Plur","Tense=Past"],t.s)
+B.o5=s([B.E5],t.k)
+B.o9=s([3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,37,39,41,43,47,51,59,67,83,99,131,259,515,1027,2051,4099,8195,16387,32771,65539],t.t)
+B.ob=s(["Original-language TEI and selected public-domain Latin translations.","Only complete works whose source and transcription components are public domain, CC0 or CC BY 4.0 are included.","Each work carries its own licence and attribution from its TEI header."],t.s)
+B.oc=s(["The editions reprinted by J.-P. Migne (Paris 1844\u20131865): critical editions differ. Introductions before the first chapter are by the editors.",u.x],t.s)
+B.od=s(["Many definitions were translated by a machine."],t.s)
+B.og=s(["Number=Plur","Tense=Past"],t.s)
 B.EQ=new A.at([21996,"d2aaeaf80f25482605ce9be17ded2321dbbd9da2e32a74107062ee3ab46848f9","003-ignatius-ephesians.txt",48])
-B.oi=s([B.EQ],t.k)
-B.oj=s(["Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed."],t.s)
-B.ol=s(["Number=Plur","Gender=Fem"],t.s)
+B.oh=s([B.EQ],t.k)
+B.oi=s(["Tier A; edition-level credits and rights. Source sections retained; completeness and alignments not independently reviewed."],t.s)
+B.ok=s(["Number=Plur","Gender=Fem"],t.s)
 B.EX=new A.at([1036,"d74ff4b17ee3de00607a6430590fe8796e105e41e79c55cb953b3787a81bbbcf","colson.01.01.txt",2])
 B.E0=new A.at([736,"719f05f87347d95ab5da90363c391fa7d8a8d53fc1fec763890b4396b788b3b1","colson.01.02.txt",2])
 B.EM=new A.at([893,"884df4de77df7633172f4ea16bb8f10bff119aea5949405ad62c141d310d5ea6","colson.01.03.txt",2])
@@ -61211,28 +61224,28 @@ B.EG=new A.at([631,"b4a974a2c2e374dd5c91fa6c2368f7a33e4ba8df21f677a0412f2121b1d8
 B.Eb=new A.at([774,"33fd8d19efee6d898a894f026b6635d35100aaeb98208493eda4a50e7a00f6cd","colson.01.27.txt",2])
 B.EP=new A.at([742,"2ef78f0efbd2e124fb33a8594b55407af6415873555107f01063652d8958db91","colson.01.28.txt",2])
 B.E7=new A.at([828,"9d4bb95cd9d07b607520eaf4b3d476a2b2ab43f02c5ea3471585571e9e56860e","colson.01.30.txt",2])
-B.om=s([B.EX,B.E0,B.EM,B.E8,B.ER,B.Er,B.En,B.F1,B.ET,B.Et,B.Ep,B.DX,B.DW,B.EU,B.E6,B.EW,B.El,B.ES,B.Ef,B.EK,B.EC,B.F0,B.Eq,B.Ee,B.Ei,B.EG,B.Eb,B.EP,B.E7],t.k)
-B.on=s(["History1","History2","History3","History4","History5","History6","History7","History8","History9","History10","History11","History12","History13","History14","History15","History16","History17","History18","History19","History20","History21","History22","History23","History24","History25","History26","History27","History28","History29","History30","History31","History32","History33","History34","History35","History36","History37"],t.s)
+B.ol=s([B.EX,B.E0,B.EM,B.E8,B.ER,B.Er,B.En,B.F1,B.ET,B.Et,B.Ep,B.DX,B.DW,B.EU,B.E6,B.EW,B.El,B.ES,B.Ef,B.EK,B.EC,B.F0,B.Eq,B.Ee,B.Ei,B.EG,B.Eb,B.EP,B.E7],t.k)
+B.om=s(["History1","History2","History3","History4","History5","History6","History7","History8","History9","History10","History11","History12","History13","History14","History15","History16","History17","History18","History19","History20","History21","History22","History23","History24","History25","History26","History27","History28","History29","History30","History31","History32","History33","History34","History35","History36","History37"],t.s)
 B.eR=new A.cH("names-grc","UGARIT grc-ner-xlmr (Ancient Greek NER)",1110,"MIT","grc-ner-xlmr by Ugarit (Chiara Palladino and Tariq Yousef), MIT","https://huggingface.co/UGARIT/grc-ner-xlmr/resolve/8a538339b620c0f5c10942c7a63d7fbdf32a2cd7",!0,"pytorch_model.bin","sentencepiece.bpe.model","Greek",1,null)
-B.or=s([B.eR],t.Va)
-B.os=s(["This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.","Words in angle or square brackets are mostly additions of an editor."],t.s)
+B.oq=s([B.eR],t.Va)
+B.or=s(["This is Latin Wikisource of December 2023. Volunteers put the works there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.","Words in angle or square brackets are mostly additions of an editor."],t.s)
 B.ad=new A.fr(0,"witness")
 B.ae=new A.fr(1,"hand")
 B.ei=new A.fr(2,"stage")
 B.aU=new A.fr(3,"editor")
-B.ot=s([B.ad,B.ae,B.ei,B.aU],A.av("v<fr>"))
+B.os=s([B.ad,B.ae,B.ei,B.aU],A.av("v<fr>"))
 B.H=s([99,124,119,123,242,107,111,197,48,1,103,43,254,215,171,118,202,130,201,125,250,89,71,240,173,212,162,175,156,164,114,192,183,253,147,38,54,63,247,204,52,165,229,241,113,216,49,21,4,199,35,195,24,150,5,154,7,18,128,226,235,39,178,117,9,131,44,26,27,110,90,160,82,59,214,179,41,227,47,132,83,209,0,237,32,252,177,91,106,203,190,57,74,76,88,207,208,239,170,251,67,77,51,133,69,249,2,127,80,60,159,168,81,163,64,143,146,157,56,245,188,182,218,33,16,255,243,210,205,12,19,236,95,151,68,23,196,167,126,61,100,93,25,115,96,129,79,220,34,42,144,136,70,238,184,20,222,94,11,219,224,50,58,10,73,6,36,92,194,211,172,98,145,149,228,121,231,200,55,109,141,213,78,169,108,86,244,234,101,122,174,8,186,120,37,46,28,166,180,198,232,221,116,31,75,189,139,138,112,62,181,102,72,3,246,14,97,53,87,185,134,193,29,158,225,248,152,17,105,217,142,148,155,30,135,233,206,85,40,223,140,161,137,13,191,230,66,104,65,153,45,15,176,84,187,22],t.t)
 B.Cf=new A.h("\u0621","")
 B.Ae=new A.h("(?<=.)\u0627","")
-B.ov=s([B.Cf,B.Ae],t.c)
-B.ow=s(["Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.","Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.","These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection."],t.s)
-B.oy=s(["Typed by hand from the prints. The spelling is theirs; the long s, vv for w and most abbreviations are written out. A dot (\u2022) is a letter that could not be read, [\u2026] a word or more.","The old translators often shorten, add or work from a French or Latin version: read them beside the original, not in its place.","Prefaces, summaries and notes of the translators are left out. Jones prints his histories between the verses of the Ibis; they are kept.","Not whole: Diodorus (books 6\u201310 and 21\u201340 are lost; their fragments are a text of their own), Statius\u2019 Thebaid (books 1\u20135), Philostratus (1\u20132), Martial (a choice), Theodoret (extracts), Polybius (1\u20135 and extracts), Surrey\u2019s Aeneid (2 and 4). Grotius and Polydore Vergil are shortened by their translators.","p1, p2 are paragraphs or groups of verses, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of the translation where the original is cited by other numbers."],t.s)
+B.ou=s([B.Cf,B.Ae],t.c)
+B.ov=s(["Converted from the public-domain byztxt textonly Beta Code files to Unicode Greek; no accents were added.","Antoniades retains its printed punctuation and bracketed readings; the other editions are unpunctuated.","These are text-only transcriptions; the Byzantine RP2018-2023 edition is in its own collection."],t.s)
+B.ox=s(["Typed by hand from the prints. The spelling is theirs; the long s, vv for w and most abbreviations are written out. A dot (\u2022) is a letter that could not be read, [\u2026] a word or more.","The old translators often shorten, add or work from a French or Latin version: read them beside the original, not in its place.","Prefaces, summaries and notes of the translators are left out. Jones prints his histories between the verses of the Ibis; they are kept.","Not whole: Diodorus (books 6\u201310 and 21\u201340 are lost; their fragments are a text of their own), Statius\u2019 Thebaid (books 1\u20135), Philostratus (1\u20132), Martial (a choice), Theodoret (extracts), Polybius (1\u20135 and extracts), Surrey\u2019s Aeneid (2 and 4). Grotius and Polydore Vergil are shortened by their translators.","p1, p2 are paragraphs or groups of verses, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of the translation where the original is cited by other numbers."],t.s)
 B.E9=new A.at([43469,"d49f0e66576519e698030011e75f38fd33569cbc251b1eeaeae2d4f431507bc3","EN_long.txt",94])
-B.oz=s([B.E9],t.k)
-B.oA=s(["Uncorrected OCR. Text and scripts may be incomplete."],t.s)
-B.oB=s(["chunk_id","volume","note","author","work","locus","locus_key","raw"],t.s)
-B.oD=s([u.L],t.s)
-B.oF=s(["This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.","Of the poems, only the lines with vowel points are taken. The notes and links around them are left out."],t.s)
+B.oy=s([B.E9],t.k)
+B.oz=s(["Uncorrected OCR. Text and scripts may be incomplete."],t.s)
+B.oA=s(["chunk_id","volume","note","author","work","locus","locus_key","raw"],t.s)
+B.oC=s([u.L],t.s)
+B.oE=s(["This is Hebrew Wikisource of December 2023. Volunteers typed the books, and not all pages are proofread. Some references, such as those to pages of the Talmud, are missing in our source.","Of the poems, only the lines with vowel points are taken. The notes and links around them are left out."],t.s)
 B.zV=new A.h(1,5)
 B.Ab=new A.h(6,17)
 B.zT=new A.h(18,22)
@@ -61240,7 +61253,7 @@ B.zX=new A.h(23,24)
 B.zY=new A.h(25,39)
 B.A3=new A.h(40,44)
 B.A4=new A.h(45,66)
-B.oG=s([B.zV,B.Ab,B.zT,B.zX,B.zY,B.A3,B.A4],t.v)
+B.oF=s([B.zV,B.Ab,B.zT,B.zX,B.zY,B.A3,B.A4],t.v)
 B.ey=new A.d9(0,"arabicReadings")
 B.ez=new A.d9(1,"lemmas")
 B.eA=new A.d9(2,"meanings")
@@ -61251,11 +61264,12 @@ B.eE=new A.d9(6,"choices")
 B.eF=new A.d9(7,"links")
 B.eG=new A.d9(8,"corrections")
 B.eH=new A.d9(9,"abbreviations")
-B.oI=s([B.ey,B.ez,B.eA,B.eB,B.eC,B.eD,B.eE,B.eF,B.eG,B.eH],A.av("v<d9>"))
-B.oJ=s(["Historical text only. Cite by canon. Headings and starting pages are source annotations. Check transcription against print.","Underlying PDF: https://archive.org/download/cic-1917/CIC1917.pdf","Source SHA-256: d029f98ab0fd95d53f9bbccf76eec94b5f76e16d4dc1c4e909e2a892fdff7b5a"],t.s)
-B.oK=s(["The letters say how likely the committee thought its reading: A very high probability, B some doubt, C considerable doubt, D highly uncertain.","Square brackets: no Hebrew witness has this reading, it was inferred."],t.s)
-B.oL=s(["This is Arabic Wikisource of December 2023. Volunteers put the books there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.",u.m],t.s)
-B.oN=s(["The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.",u.D,"Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.","Some sets are not complete: only the volumes that the volunteers have finished are here."],t.s)
+B.oH=s([B.ey,B.ez,B.eA,B.eB,B.eC,B.eD,B.eE,B.eF,B.eG,B.eH],A.av("v<d9>"))
+B.oI=s(["Historical text only. Cite by canon. Headings and starting pages are source annotations. Check transcription against print.","Underlying PDF: https://archive.org/download/cic-1917/CIC1917.pdf","Source SHA-256: d029f98ab0fd95d53f9bbccf76eec94b5f76e16d4dc1c4e909e2a892fdff7b5a"],t.s)
+B.oJ=s(["The letters say how likely the committee thought its reading: A very high probability, B some doubt, C considerable doubt, D highly uncertain.","Square brackets: no Hebrew witness has this reading, it was inferred."],t.s)
+B.oK=s(["This is Arabic Wikisource of December 2023. Volunteers put the books there, mostly without naming the printed edition, and not all pages are proofread. A program marks the headings.",u.m],t.s)
+B.oM=s(["The volunteers transcribed the scans of the prints and compared them page by page. Nine pages have not been compared yet.",u.D,"Notes and introductions of the old editors and translators are here too; running heads, pictures and tables of contents are left out.","Some sets are not complete: only the volumes that the volunteers have finished are here."],t.s)
+B.oN=s(["Noncommercial use. See each edition for attribution, licence and revision status.","The original XML preserves the apparatus. Draft readings require verification.","LTA lemma links are source-declared automatic analyses, not manually verified readings.","Textor includes original provider-labelled Latin reading tracks (some mixed-language documents), with source inline editorial notes and apparatus. Check each edition quality label; provisional OCR is not independently collated."],t.s)
 B.F=s([3328402341,4168907908,4000806809,4135287693,4294111757,3597364157,3731845041,2445657428,1613770832,33620227,3462883241,1445669757,3892248089,3050821474,1303096294,3967186586,2412431941,528646813,2311702848,4202528135,4026202645,2992200171,2387036105,4226871307,1101901292,3017069671,1604494077,1169141738,597466303,1403299063,3832705686,2613100635,1974974402,3791519004,1033081774,1277568618,1815492186,2118074177,4126668546,2211236943,1748251740,1369810420,3521504564,4193382664,3799085459,2883115123,1647391059,706024767,134480908,2512897874,1176707941,2646852446,806885416,932615841,168101135,798661301,235341577,605164086,461406363,3756188221,3454790438,1311188841,2142417613,3933566367,302582043,495158174,1479289972,874125870,907746093,3698224818,3025820398,1537253627,2756858614,1983593293,3084310113,2108928974,1378429307,3722699582,1580150641,327451799,2790478837,3117535592,0,3253595436,1075847264,3825007647,2041688520,3059440621,3563743934,2378943302,1740553945,1916352843,2487896798,2555137236,2958579944,2244988746,3151024235,3320835882,1336584933,3992714006,2252555205,2588757463,1714631509,293963156,2319795663,3925473552,67240454,4269768577,2689618160,2017213508,631218106,1269344483,2723238387,1571005438,2151694528,93294474,1066570413,563977660,1882732616,4059428100,1673313503,2008463041,2950355573,1109467491,537923632,3858759450,4260623118,3218264685,2177748300,403442708,638784309,3287084079,3193921505,899127202,2286175436,773265209,2479146071,1437050866,4236148354,2050833735,3362022572,3126681063,840505643,3866325909,3227541664,427917720,2655997905,2749160575,1143087718,1412049534,999329963,193497219,2353415882,3354324521,1807268051,672404540,2816401017,3160301282,369822493,2916866934,3688947771,1681011286,1949973070,336202270,2454276571,201721354,1210328172,3093060836,2680341085,3184776046,1135389935,3294782118,965841320,831886756,3554993207,4068047243,3588745010,2345191491,1849112409,3664604599,26054028,2983581028,2622377682,1235855840,3630984372,2891339514,4092916743,3488279077,3395642799,4101667470,1202630377,268961816,1874508501,4034427016,1243948399,1546530418,941366308,1470539505,1941222599,2546386513,3421038627,2715671932,3899946140,1042226977,2521517021,1639824860,227249030,260737669,3765465232,2084453954,1907733956,3429263018,2420656344,100860677,4160157185,470683154,3261161891,1781871967,2924959737,1773779408,394692241,2579611992,974986535,664706745,3655459128,3958962195,731420851,571543859,3530123707,2849626480,126783113,865375399,765172662,1008606754,361203602,3387549984,2278477385,2857719295,1344809080,2782912378,59542671,1503764984,160008576,437062935,1707065306,3622233649,2218934982,3496503480,2185314755,697932208,1512910199,504303377,2075177163,2824099068,1841019862,739644986],t.t)
 B.oO=s(["Chapters and paragraphs are counted as at Sefaria. The small letters with which the edition counts the sentences are left out."],t.s)
 B.cp=s(["nsubj","nsubj:cop","punct","mark","mark:q","case","case:gen","case:acc","fixed","obl","det","amod","acl:relcl","nmod","cc","conj","root","compound:smixut","cop","compound:affix","advmod","nummod","appos","nsubj:pass","nmod:poss","xcomp","obj","aux","parataxis","advcl","ccomp","csubj","acl","obl:tmod","csubj:pass","dep","dislocated","nmod:tmod","nmod:npmod","flat","obl:npmod","goeswith","reparandum","orphan","list","discourse","iobj","vocative","expl","flat:name"],t.s)
@@ -61393,29 +61407,29 @@ B.ql=s([B.aN,B.Ci,B.BG,B.AD,B.Cl,B.dQ,B.C2,B.Ct,B.Aj,B.Ch,B.BU],t.c)
 B.qm=s([5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5,5],t.t)
 B.qn=s(["from","to"],t.s)
 B.qo=s(["Converted from the upstream CoNLL-U and BIOSE files to CrispFolio tokens.","References start with the upstream train, dev or test split and keep the sentence ID.","Use the upstream files for training. In the pack, a written word whose parts spell it differently is kept whole, and entity labels are left out where a span could change.","Licence: https://creativecommons.org/licenses/by/4.0/"],t.s)
-B.x6={"1":0,"2":1,"3":2}
-B.uZ=new A.O(B.x6,["1","2","3"],t.w)
+B.x7={"1":0,"2":1,"3":2}
+B.uZ=new A.O(B.x7,["1","2","3"],t.w)
 B.B7=new A.h("Person",B.uZ)
-B.xe={s:0,p:1,d:2}
-B.uA=new A.O(B.xe,["Sing","Plur","Dual"],t.w)
+B.xf={s:0,p:1,d:2}
+B.uA=new A.O(B.xf,["Sing","Plur","Dual"],t.w)
 B.AZ=new A.h("Number",B.uA)
-B.y2={p:0,i:1,r:2,l:3,t:4,f:5,a:6}
-B.ua=new A.O(B.y2,["Pres","Imp","Perf","Pqp","FutPerf","Fut","Aor"],t.w)
+B.y3={p:0,i:1,r:2,l:3,t:4,f:5,a:6}
+B.ua=new A.O(B.y3,["Pres","Imp","Perf","Pqp","FutPerf","Fut","Aor"],t.w)
 B.Bg=new A.h("Tense",B.ua)
 B.yI={i:0,s:1,o:2,m:3,n:4,p:5,g:6}
 B.u9=new A.O(B.yI,["Ind","Sub","Opt","Imp","Inf","Part","Ger"],t.w)
 B.AW=new A.h("Mood",B.u9)
-B.xj={a:0,p:1,m:2,e:3}
-B.uI=new A.O(B.xj,["Act","Pass","Mid","Mid,Pass"],t.w)
+B.xk={a:0,p:1,m:2,e:3}
+B.uI=new A.O(B.xk,["Act","Pass","Mid","Mid,Pass"],t.w)
 B.Bm=new A.h("Voice",B.uI)
-B.xP={m:0,f:1,n:2,c:3}
-B.um=new A.O(B.xP,["Masc","Fem","Neut","Com"],t.w)
+B.xQ={m:0,f:1,n:2,c:3}
+B.um=new A.O(B.xQ,["Masc","Fem","Neut","Com"],t.w)
 B.AJ=new A.h("Gender",B.um)
 B.zq={n:0,g:1,d:2,a:3,v:4,b:5,l:6}
 B.vE=new A.O(B.zq,["Nom","Gen","Dat","Acc","Voc","Abl","Loc"],t.w)
 B.Ay=new A.h("Case",B.vE)
-B.y6={c:0,s:1}
-B.u2=new A.O(B.y6,["Cmp","Sup"],t.w)
+B.y7={c:0,s:1}
+B.u2=new A.O(B.y7,["Cmp","Sup"],t.w)
 B.AB=new A.h("Degree",B.u2)
 B.qp=s([B.B7,B.AZ,B.Bg,B.AW,B.Bm,B.AJ,B.Ay,B.AB],t.ov)
 B.qs=s(["grc","la"],t.s)
@@ -61509,39 +61523,39 @@ B.tU=s(["Every edition was individually rights-verified; CC BY-ND editions are e
 B.tW=s(["Noncommercial only, excluded in store builds. Working draft, not a critical edition.","Matched source chunk references, not verified paragraph-level or word-level alignment.","Source page markers and linked apparatus notes are kept; consult the original Markdown for complete editorial material."],t.s)
 B.tX=s(["Most were read from the printed pages by a program and not compared with them again: letters and numbers of verses can be wrong or missing.","Introductions and notes of the editors are left out.",u._],t.s)
 B.pc=s(["\u05dc\u05db\u05e9","\u05db\u05e9","\u05de\u05e9","\u05d1\u05e9","\u05dc\u05e9"],t.s)
-B.ne=s(["\u05de"],t.s)
-B.m5=s(["\u05e9"],t.s)
-B.oC=s(["\u05d4"],t.s)
+B.nd=s(["\u05de"],t.s)
+B.m4=s(["\u05e9"],t.s)
+B.oB=s(["\u05d4"],t.s)
 B.qu=s(["\u05d5"],t.s)
 B.k5=s(["\u05db"],t.s)
 B.tJ=s(["\u05dc"],t.s)
-B.n4=s(["\u05d1"],t.s)
-B.tZ=s([B.pc,B.ne,B.m5,B.oC,B.qu,B.k5,B.tJ,B.n4],t.E)
+B.n3=s(["\u05d1"],t.s)
+B.tZ=s([B.pc,B.nd,B.m4,B.oB,B.qu,B.k5,B.tJ,B.n3],t.E)
 B.yv={grc:0,he:1}
 B.fn=new A.bQ("nlp-grc-v3-expanded","CrispNLP v3 (Ancient Greek)",7,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/grc_v3_expanded-q8_0.gguf",!1,"model.safetensors",null,null,1,"fc904bcb519342154fd0e5465c97566530ede95bf3705ef48f1f42bb16d54cd1")
 B.fp=new A.bQ("nlp-he-v3-components","CrispNLP v3 (Hebrew)",9,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement/he_v3_components-q8_0.gguf",!1,"model.safetensors",null,null,1,"cfe18de674282c349ec758fe1318f8507895106c4b077c23e524e19ff7cfc8ac")
 B.u0=new A.O(B.yv,[B.fn,B.fp],t.S8)
-B.wZ={"\u05e9":0,"\u05de\u05e9":1,"\u05db\u05e9":2,"\u05dc\u05db\u05e9":3,"\u05d1\u05e9":4,"\u05dc\u05e9":5,"\u05d5":6,"\u05dc":7,"\u05d4":8,"\u05de":9,"\u05d1":10,"\u05db":11}
+B.x_={"\u05e9":0,"\u05de\u05e9":1,"\u05db\u05e9":2,"\u05dc\u05db\u05e9":3,"\u05d1\u05e9":4,"\u05dc\u05e9":5,"\u05d5":6,"\u05dc":7,"\u05d4":8,"\u05de":9,"\u05d1":10,"\u05db":11}
 B.a5=s(["SCONJ"],t.s)
-B.mz=s(["CCONJ"],t.s)
+B.my=s(["CCONJ"],t.s)
 B.ch=s(["ADP"],t.s)
-B.mH=s(["DET","SCONJ"],t.s)
-B.mj=s(["ADP","SCONJ"],t.s)
-B.mi=s(["ADP","ADV"],t.s)
-B.u1=new A.O(B.wZ,[B.a5,B.a5,B.a5,B.a5,B.a5,B.a5,B.mz,B.ch,B.mH,B.mj,B.ch,B.mi],t.AH)
+B.mG=s(["DET","SCONJ"],t.s)
+B.mi=s(["ADP","SCONJ"],t.s)
+B.mh=s(["ADP","ADV"],t.s)
+B.u1=new A.O(B.x_,[B.a5,B.a5,B.a5,B.a5,B.a5,B.a5,B.my,B.ch,B.mG,B.mi,B.ch,B.mh],t.AH)
 B.cS=new A.bE([1569,"\u02be",1571,"\u02be",1572,"\u02be",1573,"\u02be",1574,"\u02be",1576,"b",1662,"p",1578,"t",1579,"\u1e6f",1580,"\u01e7",1670,"\u010d",1581,"\u1e25",1582,"\u1e2b",1583,"d",1584,"\u1e0f",1585,"r",1586,"z",1688,"\u017e",1587,"s",1588,"\u0161",1589,"\u1e63",1590,"\u1e0d",1591,"\u1e6d",1592,"\u1e93",1593,"\u02bf",1594,"\u0121",1601,"f",1602,"q",1603,"k",1705,"k",1711,"g",1604,"l",1605,"m",1606,"n",1607,"h",1608,"w",1610,"y",1740,"y",1577,"h"],t.TM)
 B.zh={reason:0}
 B.u5=new A.O(B.zh,["abbreviation"],t.w)
-B.y4={"embeddings.word_embeddings.weight":0,"embeddings.position_embeddings.weight":1,"embeddings.token_type_embeddings.weight":2,"embeddings.LayerNorm.weight":3,"embeddings.LayerNorm.bias":4}
-B.u6=new A.O(B.y4,["token_embd.weight","position_embd.weight","token_types.weight","token_embd_norm.weight","token_embd_norm.bias"],t.w)
-B.xz={"01.Genesis":0,"02.Exodus":1,"03.Leviticus":2,"04.Numeri":3,"05.Deuteronomium":4,"06.Josue":5,"08.Judices":6,"10.Ruth":7,"11.Regnorum_I":8,"12.Regnorum_II":9,"13.Regnorum_III":10,"14.Regnorum_IV":11,"15.Paralipomenon_I":12,"16.Paralipomenon_II":13,"17.Esdras_A":14,"18.Esdras_B":15,"19.Esther":16,"20.Judith":17,"21.Tobias":18,"23.Machabaeorum_i":19,"24.Machabaeorum_ii":20,"25.Machabaeorum_iii":21,"26.Machabaeorum_iv":22,"27.Psalmi":23,"28.Odae":24,"29.Proverbia":25,"31.Canticum":26,"32.Job":27,"33.Sapientia_Salomonis":28,"34.Ecclesiasticus":29,"35.Psalmi_Salomonis":30,"36.Osee":31,"37.Amos":32,"38.Michaeas":33,"39.Joel":34,"40.Abdias":35,"41.Jonas":36,"42.Nahum":37,"43.Habacuc":38,"44.Sophonias":39,"45.Aggaeus":40,"46.Zacharias":41,"47.Malachias":42,"48.Isaias":43,"49.Jeremias":44,"50.Baruch":45,"51.Threni_seu_Lamentationes":46,"52.Epistula_Jeremiae":47,"53.Ezechiel":48,"54.Susanna_translatio_Graeca":49,"55.Susanna_Theodotionis_versio":50,"56.Daniel_translatio_Graeca":51,"57.Daniel_Theodotionis_versio":52,"58.Bel_et_Draco_translatio_Graeca":53,"59.Bel_et_Draco_Theodotionis_versio":54}
-B.bk=new A.O(B.xz,["Gen","Exod","Lev","Num","Deut","Josh","Judg","Ruth","1Kgdms","2Kgdms","3Kgdms","4Kgdms","1Chr","2Chr","1Esd","2Esd","Esth","Jdt","Tob","1Macc","2Macc","3Macc","4Macc","Ps","Odes","Prov","Song","Job","Wis","Sir","PssSol","Hos","Amos","Mic","Joel","Obad","Jonah","Nah","Hab","Zeph","Hag","Zech","Mal","Isa","Jer","Bar","Lam","EpJer","Ezek","Sus","SusTh","Dan","DanTh","Bel","BelTh"],t.w)
-B.xQ={attn_q:0,attn_k:1,attn_v:2,attn_output:3,attn_output_norm:4,layer_output_norm:5,ffn_up:6,ffn_down:7}
-B.u7=new A.O(B.xQ,["attn.q","attn.k","attn.v","attn.o","ln1","ln2","ffn.fc1","ffn.fc2"],t.w)
-B.xq={embedding_length:0,"attention.head_count":1,"attention.layer_norm_epsilon":2,block_count:3}
-B.u8=new A.O(B.xq,["hidden_size","num_attention_heads","layer_norm_eps","num_hidden_layers"],t.w)
-B.y5={"001":0,"003":1,"004":2,"005":3,"006":4,"007":5,"008":6,"009":7,"011":8,"012":9,"013":10,"014":11,"015":12,"017":13,"019":14,"021":15,"022":16,"023":17,"024":18,"025":19,"026":20,"027":21,"028":22,"029":23,"031":24,"032":25,"033":26,"034":27,"035":28}
-B.ub=new A.O(B.y5,["\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0395\u1f50\u03b8\u03cd\u03c6\u03c1\u03c9\u03bd|Euthyphro","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03c1\u03af\u03c4\u03c9\u03bd|Crito","\u03a6\u03b1\u03af\u03b4\u03c9\u03bd|Phaedo \u1f18\u03c7\u03b5\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Echecrates","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c1\u03bc\u03bf\u03b3\u03ad\u03bd\u03b7\u03c2|Hermogenes \u039a\u03c1\u03b1\u03c4\u03cd\u03bb\u03bf\u03c2|Cratylus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0398\u03b5\u03b1\u03af\u03c4\u03b7\u03c4\u03bf\u03c2|Theaetetus \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u0395\u1f50\u03ba\u03bb\u03b5\u03af\u03b4\u03b7\u03c2|Eucleides \u03a4\u03b5\u03c1\u03c8\u03af\u03c9\u03bd|Terpsion","\u039e\u03ad\u03bd\u03bf\u03c2|Stranger \u0398\u03b5\u03b1\u03af\u03c4\u03b7\u03c4\u03bf\u03c2|Theaetetus \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates","\u039e\u03ad\u03bd\u03bf\u03c2|Stranger \u039d\u03b5\u03ce\u03c4\u03b5\u03c1\u03bf\u03c2_\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Younger_Socrates \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates","\u1f08\u03c0\u03bf\u03bb\u03bb\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Apollodorus \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Companion","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u03a0\u03c1\u03ce\u03c4\u03b1\u03c1\u03c7\u03bf\u03c2|Protarchus \u03a6\u03af\u03bb\u03b7\u03b2\u03bf\u03c2|Philebus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u03a6\u03b1\u1fd6\u03b4\u03c1\u03bf\u03c2|Phaedrus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f08\u03bb\u03ba\u03b9\u03b2\u03b9\u03ac\u03b4\u03b7\u03c2|Alcibiades","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f08\u03bb\u03ba\u03b9\u03b2\u03b9\u03ac\u03b4\u03b7\u03c2|Alcibiades","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Friend","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0398\u03b5\u03ac\u03b3\u03b7\u03c2|Theages \u0394\u03b7\u03bc\u03cc\u03b4\u03bf\u03ba\u03bf\u03c2|Demodocus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039b\u03ac\u03c7\u03b7\u03c2|Laches \u039d\u03b9\u03ba\u03af\u03b1\u03c2|Nicias \u039b\u03c5\u03c3\u03af\u03bc\u03b1\u03c7\u03bf\u03c2|Lysimachus \u039c\u03b5\u03bb\u03b7\u03c3\u03af\u03b1\u03c2|Melesias \u03a0\u03b1\u1fd6\u03b4\u03b5\u03c2|Sons","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03c1\u03af\u03c4\u03c9\u03bd|Crito","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Friend","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03b1\u03bb\u03bb\u03b9\u03ba\u03bb\u1fc6\u03c2|Callicles \u03a0\u1ff6\u03bb\u03bf\u03c2|Polus \u0393\u03bf\u03c1\u03b3\u03af\u03b1\u03c2|Gorgias \u03a7\u03b1\u03b9\u03c1\u03b5\u03c6\u1ff6\u03bd|Chaerephon","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039c\u03ad\u03bd\u03c9\u03bd|Meno \u03a0\u03b1\u1fd6\u03c2|Boy \u1f0c\u03bd\u03c5\u03c4\u03bf\u03c2|Anytus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f39\u03c0\u03c0\u03af\u03b1\u03c2|Hippias","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f39\u03c0\u03c0\u03af\u03b1\u03c2|Hippias \u0395\u1f54\u03b4\u03b9\u03ba\u03bf\u03c2|Eudicus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f3c\u03c9\u03bd|Ion","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039c\u03b5\u03bd\u03ad\u03be\u03b5\u03bd\u03bf\u03c2|Menexenus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03bb\u03b5\u03b9\u03c4\u03bf\u03c6\u1ff6\u03bd|Cleitophon",u.N,u.N,"\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Companion","\u1f08\u03b8\u03b7\u03bd\u03b1\u1fd6\u03bf\u03c2|Athenian \u039a\u03bb\u03b5\u03b9\u03bd\u03af\u03b1\u03c2|Clinias \u039c\u03ad\u03b3\u03b9\u03bb\u03bb\u03bf\u03c2|Megillus","\u1f08\u03b8\u03b7\u03bd\u03b1\u1fd6\u03bf\u03c2|Athenian \u039a\u03bb\u03b5\u03b9\u03bd\u03af\u03b1\u03c2|Clinias"],t.w)
+B.y5={"embeddings.word_embeddings.weight":0,"embeddings.position_embeddings.weight":1,"embeddings.token_type_embeddings.weight":2,"embeddings.LayerNorm.weight":3,"embeddings.LayerNorm.bias":4}
+B.u6=new A.O(B.y5,["token_embd.weight","position_embd.weight","token_types.weight","token_embd_norm.weight","token_embd_norm.bias"],t.w)
+B.xA={"01.Genesis":0,"02.Exodus":1,"03.Leviticus":2,"04.Numeri":3,"05.Deuteronomium":4,"06.Josue":5,"08.Judices":6,"10.Ruth":7,"11.Regnorum_I":8,"12.Regnorum_II":9,"13.Regnorum_III":10,"14.Regnorum_IV":11,"15.Paralipomenon_I":12,"16.Paralipomenon_II":13,"17.Esdras_A":14,"18.Esdras_B":15,"19.Esther":16,"20.Judith":17,"21.Tobias":18,"23.Machabaeorum_i":19,"24.Machabaeorum_ii":20,"25.Machabaeorum_iii":21,"26.Machabaeorum_iv":22,"27.Psalmi":23,"28.Odae":24,"29.Proverbia":25,"31.Canticum":26,"32.Job":27,"33.Sapientia_Salomonis":28,"34.Ecclesiasticus":29,"35.Psalmi_Salomonis":30,"36.Osee":31,"37.Amos":32,"38.Michaeas":33,"39.Joel":34,"40.Abdias":35,"41.Jonas":36,"42.Nahum":37,"43.Habacuc":38,"44.Sophonias":39,"45.Aggaeus":40,"46.Zacharias":41,"47.Malachias":42,"48.Isaias":43,"49.Jeremias":44,"50.Baruch":45,"51.Threni_seu_Lamentationes":46,"52.Epistula_Jeremiae":47,"53.Ezechiel":48,"54.Susanna_translatio_Graeca":49,"55.Susanna_Theodotionis_versio":50,"56.Daniel_translatio_Graeca":51,"57.Daniel_Theodotionis_versio":52,"58.Bel_et_Draco_translatio_Graeca":53,"59.Bel_et_Draco_Theodotionis_versio":54}
+B.bk=new A.O(B.xA,["Gen","Exod","Lev","Num","Deut","Josh","Judg","Ruth","1Kgdms","2Kgdms","3Kgdms","4Kgdms","1Chr","2Chr","1Esd","2Esd","Esth","Jdt","Tob","1Macc","2Macc","3Macc","4Macc","Ps","Odes","Prov","Song","Job","Wis","Sir","PssSol","Hos","Amos","Mic","Joel","Obad","Jonah","Nah","Hab","Zeph","Hag","Zech","Mal","Isa","Jer","Bar","Lam","EpJer","Ezek","Sus","SusTh","Dan","DanTh","Bel","BelTh"],t.w)
+B.xR={attn_q:0,attn_k:1,attn_v:2,attn_output:3,attn_output_norm:4,layer_output_norm:5,ffn_up:6,ffn_down:7}
+B.u7=new A.O(B.xR,["attn.q","attn.k","attn.v","attn.o","ln1","ln2","ffn.fc1","ffn.fc2"],t.w)
+B.xr={embedding_length:0,"attention.head_count":1,"attention.layer_norm_epsilon":2,block_count:3}
+B.u8=new A.O(B.xr,["hidden_size","num_attention_heads","layer_norm_eps","num_hidden_layers"],t.w)
+B.y6={"001":0,"003":1,"004":2,"005":3,"006":4,"007":5,"008":6,"009":7,"011":8,"012":9,"013":10,"014":11,"015":12,"017":13,"019":14,"021":15,"022":16,"023":17,"024":18,"025":19,"026":20,"027":21,"028":22,"029":23,"031":24,"032":25,"033":26,"034":27,"035":28}
+B.ub=new A.O(B.y6,["\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0395\u1f50\u03b8\u03cd\u03c6\u03c1\u03c9\u03bd|Euthyphro","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03c1\u03af\u03c4\u03c9\u03bd|Crito","\u03a6\u03b1\u03af\u03b4\u03c9\u03bd|Phaedo \u1f18\u03c7\u03b5\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Echecrates","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c1\u03bc\u03bf\u03b3\u03ad\u03bd\u03b7\u03c2|Hermogenes \u039a\u03c1\u03b1\u03c4\u03cd\u03bb\u03bf\u03c2|Cratylus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0398\u03b5\u03b1\u03af\u03c4\u03b7\u03c4\u03bf\u03c2|Theaetetus \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u0395\u1f50\u03ba\u03bb\u03b5\u03af\u03b4\u03b7\u03c2|Eucleides \u03a4\u03b5\u03c1\u03c8\u03af\u03c9\u03bd|Terpsion","\u039e\u03ad\u03bd\u03bf\u03c2|Stranger \u0398\u03b5\u03b1\u03af\u03c4\u03b7\u03c4\u03bf\u03c2|Theaetetus \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates","\u039e\u03ad\u03bd\u03bf\u03c2|Stranger \u039d\u03b5\u03ce\u03c4\u03b5\u03c1\u03bf\u03c2_\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Younger_Socrates \u0398\u03b5\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Theodorus \u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates","\u1f08\u03c0\u03bf\u03bb\u03bb\u03cc\u03b4\u03c9\u03c1\u03bf\u03c2|Apollodorus \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Companion","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u03a0\u03c1\u03ce\u03c4\u03b1\u03c1\u03c7\u03bf\u03c2|Protarchus \u03a6\u03af\u03bb\u03b7\u03b2\u03bf\u03c2|Philebus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u03a6\u03b1\u1fd6\u03b4\u03c1\u03bf\u03c2|Phaedrus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f08\u03bb\u03ba\u03b9\u03b2\u03b9\u03ac\u03b4\u03b7\u03c2|Alcibiades","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f08\u03bb\u03ba\u03b9\u03b2\u03b9\u03ac\u03b4\u03b7\u03c2|Alcibiades","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Friend","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u0398\u03b5\u03ac\u03b3\u03b7\u03c2|Theages \u0394\u03b7\u03bc\u03cc\u03b4\u03bf\u03ba\u03bf\u03c2|Demodocus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039b\u03ac\u03c7\u03b7\u03c2|Laches \u039d\u03b9\u03ba\u03af\u03b1\u03c2|Nicias \u039b\u03c5\u03c3\u03af\u03bc\u03b1\u03c7\u03bf\u03c2|Lysimachus \u039c\u03b5\u03bb\u03b7\u03c3\u03af\u03b1\u03c2|Melesias \u03a0\u03b1\u1fd6\u03b4\u03b5\u03c2|Sons","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03c1\u03af\u03c4\u03c9\u03bd|Crito","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Friend","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03b1\u03bb\u03bb\u03b9\u03ba\u03bb\u1fc6\u03c2|Callicles \u03a0\u1ff6\u03bb\u03bf\u03c2|Polus \u0393\u03bf\u03c1\u03b3\u03af\u03b1\u03c2|Gorgias \u03a7\u03b1\u03b9\u03c1\u03b5\u03c6\u1ff6\u03bd|Chaerephon","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039c\u03ad\u03bd\u03c9\u03bd|Meno \u03a0\u03b1\u1fd6\u03c2|Boy \u1f0c\u03bd\u03c5\u03c4\u03bf\u03c2|Anytus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f39\u03c0\u03c0\u03af\u03b1\u03c2|Hippias","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f39\u03c0\u03c0\u03af\u03b1\u03c2|Hippias \u0395\u1f54\u03b4\u03b9\u03ba\u03bf\u03c2|Eudicus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f3c\u03c9\u03bd|Ion","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039c\u03b5\u03bd\u03ad\u03be\u03b5\u03bd\u03bf\u03c2|Menexenus","\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u039a\u03bb\u03b5\u03b9\u03c4\u03bf\u03c6\u1ff6\u03bd|Cleitophon",u.N,u.N,"\u03a3\u03c9\u03ba\u03c1\u03ac\u03c4\u03b7\u03c2|Socrates \u1f19\u03c4\u03b1\u1fd6\u03c1\u03bf\u03c2|Companion","\u1f08\u03b8\u03b7\u03bd\u03b1\u1fd6\u03bf\u03c2|Athenian \u039a\u03bb\u03b5\u03b9\u03bd\u03af\u03b1\u03c2|Clinias \u039c\u03ad\u03b3\u03b9\u03bb\u03bb\u03bf\u03c2|Megillus","\u1f08\u03b8\u03b7\u03bd\u03b1\u1fd6\u03bf\u03c2|Athenian \u039a\u03bb\u03b5\u03b9\u03bd\u03af\u03b1\u03c2|Clinias"],t.w)
 B.zn={supplied:0}
 B.uc=new A.O(B.zn,["yes"],t.w)
 B.ww={"N 1 1":0,"N 1 6":1,"N 1 7":2,"N 1 8":3,"N 2 1":4,"N 2 2":5,"N 2 4":6,"N 2 5":7,"N 2 6":8,"N 2 7":9,"N 2 8":10,"N 2 9":11,"N 4 1":12,"N 4 2":13,"N 4 3":14,"N 5 1":15,"ADJ 1 1":16,"ADJ 1 3":17,"ADJ 1 5":18,"ADJ 2 6":19,"ADJ 2 7":20,"ADJ 2 8":21,"ADJ 3 2":22,"V 1 1":23,"V 2 1":24,"V 3 1":25,"V 3 2":26,"V 3 3":27,"V 3 4":28,"V 5 1":29,"V 5 2":30,"V 6 1":31,"V 6 2":32,"V 7 1":33,"V 7 3":34,"V 8 1":35,"V 8 2":36,"V 8 3":37,"NUM 1 1":38,"NUM 1 2":39,"NUM 1 3":40,"NUM 1 4":41,"PRON 3 1":42,"PRON 4 1":43,"PRON 4 2":44,"PRON 5 3":45,"PRON 6 1":46,"PRON 6 2":47}
@@ -61549,7 +61563,7 @@ B.cT=new A.O(B.ww,["a","e","es","as","us","um","us","us","os","os","on","us","us
 B.zM={"lacus-curtius.macrobius-saturnalia":0}
 B.AA=new A.mo("Macrobius","1.2.1|Decius:|Decius\n1.2.3|Postumianus:|Postumianus\n1.2.5|Decius:|Decius\n1.2.6|Postumianus:|Postumianus\n1.2.8|Decius:|Decius\n1.2.9|Postumianus:|Postumianus\n1.2.10||Eusebius\n1.2.11||Postumianus\n1.2.12||Eusebius\n1.2.14|Decius:|Decius\n1.2.15|Tum ille:|Postumianus\n1.2.16|Quos cum \u2026 aderat:|Praetextatus\n1.2.16|^Quidni maxime|Furius Albinus\n1.2.18|Cumque consedissent, tum Caecina:|Caecina Albinus\n1.2.19||Praetextatus\n1.3.1|Tum Caecina:|Caecina Albinus\n1.3.1|Post haec, \u2026 exorsus est.|Caecina Albinus\n1.4.1|Hic, cum \u2026 insursurrantem:|Praetextatus\n1.4.2|Tum ille:|Avienus\n1.4.4|Ad haec \u2026 existimaret:|Servius\n1.4.26|Hic Symmachus|Symmachus\n1.4.26|Et Praetextatus:|Praetextatus\n1.5.1|Tum Avienus aspiciens Servium:|Avienus\n1.5.4||Praetextatus\n1.5.13|Tum Symmachus:|Symmachus\n1.5.17||Macrobius\n1.6.2||Praetextatus\n1.6.3|Tum Avienus \u2026 mos erat):|Avienus\n1.6.4||Macrobius\n1.6.5|Tum Vettius:|Praetextatus\n1.6.28|Hic subiecit Eusebius:|Eusebius\n1.6.29|Tum ille:|Praetextatus\n1.7.1||Macrobius\n1.7.4|Sed Evangelus, \u2026 offendit:|Evangelus\n1.7.5|Tunc Vettius, \u2026 motus:|Praetextatus\n1.7.10|Tunc ille:|Evangelus\n1.7.11||Macrobius\n1.7.12|Inter haec \u2026 temperatus:|Evangelus\n1.7.13|Et Vettius:|Praetextatus\n1.7.13|Cum igitur \u2026 solitus erat:|Horus\n1.7.17|Hic Avienus \u2026 remittens:|Avienus\n1.7.17|Quod cum Praetextatus \u2026 dissereret.|Macrobius\n1.7.18|Tunc silentio \u2026 exorsus est.|Praetextatus\n1.7.34|Hic Albinus Caecina subiecit:|Caecina Albinus\n1.7.36|Et Praetextatus:|Praetextatus\n1.11.1|Tunc Evangelus:|Evangelus\n1.11.2|Hic cum \u2026 renidens:|Praetextatus\n1.12.1|Cumque hic \u2026 Symmachus:|Symmachus\n1.12.1|Tum ille \u2026 contexuit.|Praetextatus\n1.15.1|Tunc Horus:|Horus\n1.15.4|Tunc Praetextatus:|Praetextatus\n1.16.38|Subiecit Eustathius:|Eustathius\n1.17.1|Hic Avienus:|Avienus\n1.17.2|Tum Vettius:|Praetextatus\n1.24.1||Macrobius\n1.24.2|Inter haec Evangelus:|Evangelus\n1.24.5|Tum Symmachus:|Symmachus\n1.24.6||Evangelus\n1.24.8|Cumque adhuc \u2026 Symmachus:|Symmachus\n1.24.9|Haec verba \u2026 subiecit:|Evangelus\n1.24.10||Symmachus\n1.24.15||Macrobius\n1.24.16|Et Vettius:|Praetextatus\n1.24.17|Post hunc Flavianus:|Flavianus\n1.24.18|Eustathius deinde:|Eustathius\n1.24.19||Macrobius\n1.24.20|Avienus:|Avienus\n1.24.21|His dictis \u2026 vidisset:|Praetextatus\n1.24.22||Macrobius\n1.24.24|Tum Praetextatus:|Praetextatus\n1.24.25|Et Flavianus:|Flavianus\n1.24.25|His cum \u2026 concesserunt.|Macrobius\n2.1.1|Hic ubi \u2026 ait:|Avienus\n2.1.4||Praetextatus\n2.1.5||Avienus\n2.1.7|Ad haec \u2026 Symmachus:|Symmachus\n2.1.16||Macrobius\n2.2.1|Tum ille:|Praetextatus\n2.2.4|Flavianus subiecit:|Flavianus\n2.2.5|Symmachus deinde:|Symmachus\n2.2.6|Post hunc Caecina Albinus:|Caecina Albinus\n2.2.7|Secutus est Furius Albinus:|Furius Albinus\n2.2.8|Eustathius deinde:|Eustathius\n2.2.9|Inde Avienus:|Avienus\n2.2.10|Hic Evangelus:|Evangelus\n2.2.11|Eusebius deinde:|Eusebius\n2.2.12|Inter haec \u2026 sileret:|Evangelus\n2.2.13|Tunc Servius, \u2026 animavit.|Servius\n2.2.14||Macrobius\n2.2.15|Post hunc Horus quoque:|Horus\n2.2.16|Orta ex \u2026 Symmachus ait:|Symmachus\n2.3.1|Tum omnibus \u2026 incipit:|Symmachus\n2.3.14|Dicente adhuc \u2026 solet:|Avienus\n2.3.15|Et Horus:|Horus\n2.3.16|Reticente Avieno Symmachus:|Symmachus\n2.4.1|Et ille:|Avienus\n2.5.1|Hortantibusque omnibus, \u2026 orsus est.|Avienus\n2.8.1||Macrobius\n2.8.2|Et Flavianus:|Flavianus\n2.8.3|Et Albinus:|Caecina Albinus\n2.8.4|Et Evangelus:|Evangelus\n2.8.5|Tunc Eustathius:|Eustathius\n3.1.1||Praetextatus\n3.10.1|Hic cum \u2026 vulnera.|Evangelus\n3.10.5|Ad haec Praetextatus renidens:|Praetextatus\n3.11.1|Subiecit Evangelus:|Evangelus\n3.11.4||Praetextatus\n3.12.1||Evangelus\n3.12.3||Praetextatus\n3.12.10|Tunc Evangelus:|Evangelus\n3.13.1||Caecina Albinus\n3.14.1|Subiecit Furius \u2026 peritus:|Furius Albinus\n3.14.1|Et Caecina:|Caecina Albinus\n3.14.2|Et Furius sic ingressus est:|Furius Albinus\n3.18.1|Adhuc dicente \u2026 nuces:|Symmachus\n3.18.2|Et Servius:|Servius\n3.20.8|Inter haec Praetextatus:|Praetextatus\n3.20.8|Atque ita facta discessio est.|Macrobius\n4.1.1||Eusebius\n5.1.1||Macrobius\n5.1.2|Et Avienus:|Avienus\n5.1.3||Eusebius\n5.1.6|Respondit Avienus:|Avienus\n5.1.7||Eusebius\n5.2.1|Tunc Evangelus inridenti similis:|Evangelus\n5.2.2|Et Eustathius:|Eustathius\n5.2.3|Et Praetextatus:|Praetextatus\n5.2.3|Omnes Praetextatum \u2026 provocaverunt.|Macrobius\n5.2.4|Ille sic incipit:|Eustathius\n5.3.16||Avienus\n5.3.17||Eustathius\n5.3.17|Cumque Symmachi \u2026 inspiceret, et:|Eustathius\n5.4.1|Et cum \u2026 exorsus est:|Eustathius\n6.1.1|Hic Praetextatus:|Praetextatus\n6.1.2|Cumque omnibus \u2026 Furius Albinus:|Furius Albinus\n6.4.1|Tum Caecina:|Caecina Albinus\n6.6.1|Placuit universis \u2026 annotaret.|Macrobius\n6.6.2|Ille sic incipit:|Servius\n6.7.1|Cum Servius \u2026 videns:|Praetextatus\n6.7.2|Eustathius:|Eustathius\n6.7.3|Et Praetextatus:|Praetextatus\n6.7.4|Tunc Avienus, \u2026 Servium:|Avienus\n6.7.7|Et Servius:|Servius\n6.8.1||Avienus\n6.8.2|Respondit Servius|Servius\n6.8.7|Subiecit Avienus:|Avienus\n6.8.8|Et Servius:|Servius\n6.8.14|Hic Avienus rursus interrogat:|Avienus\n6.8.15|Ad haec Servius:|Servius\n6.9.1||Avienus\n6.9.4|Tum Servius:|Servius\n6.9.8|Iterum quaerit Avienus|Avienus\n6.9.9||Servius\n6.9.13|Subiecit Avienus:|Avienus\n7.1.1|Primis mensis \u2026 Praetextatus:|Praetextatus\n7.1.2|Et Symmachus:|Symmachus\n7.1.5|Ad haec Eustathius:|Eustathius\n7.1.8|Tunc Furius:|Furius Albinus\n7.1.9|Et Eustathius:|Eustathius\n7.2.1|Et Avienus:|Avienus\n7.2.2||Eustathius\n7.3.1|Haec dicentem \u2026 Avienus:|Avienus\n7.3.1|Omnibusque ad \u2026 contexuit:|Eustathius\n7.4.1|Et Praetextatus:|Praetextatus\n7.4.2||Macrobius\n7.4.3|Tum ille:|Praetextatus\n7.4.4||Disarius\n7.5.1|Haec cum \u2026 exclamavit:|Evangelus\n7.5.3|Et Symmachus:|Symmachus\n7.5.5|Ille diu \u2026 succubuit:|Eustathius\n7.5.33|His favorabiliter exceptis Disarius:|Disarius\n7.6.1|Post haec Flavianus:|Flavianus\n7.6.16|Tum ille:|Disarius\n7.7.1|Probata omnibus \u2026 Symmachus:|Symmachus\n7.7.2|Ad haec Horus:|Horus\n7.7.8|Ad haec renidens Symmachus:|Symmachus\n7.7.15|Ad haec Disarius:|Disarius\n7.8.1|Post haec Furius Albinus:|Furius Albinus\n7.8.2|Et Disarius:|Disarius\n7.8.4||Furius Albinus\n7.8.5||Disarius\n7.8.7|Cumque Furius \u2026 obiecit:|Caecina Albinus\n7.8.8|Et Disarius:|Disarius\n7.8.9|Caecina subiecit:|Caecina Albinus\n7.8.10|Ad hoc Disarius:|Disarius\n7.8.12||Caecina Albinus\n7.8.13|Et Disarius:|Disarius\n7.8.14||Caecina Albinus\n7.8.15||Disarius\n7.9.1|Interpellat Euangelus \u2026 et:|Evangelus\n7.9.3|Ad haec Disarius:|Disarius\n7.9.8|[Et Euangelus:]|Evangelus\n7.9.9||Disarius\n7.9.9|^Ecce iam|Evangelus\n7.9.10|Et Disarius renidens:|Disarius\n7.9.26||Evangelus\n7.9.27|Eustathius:|Eustathius\n7.10.1||Eusebius\n7.10.2|Et Disarius:|Disarius\n7.10.2|^Et si pars|Eusebius\n7.10.3||Disarius\n7.10.4||Eusebius\n7.10.5|Ille respondit:|Disarius\n7.10.7||Eusebius\n7.10.8||Disarius\n7.10.12|Et Eusebius:|Eusebius\n7.10.13||Disarius\n7.11.1||Macrobius\n7.11.2|Et Disarius:|Disarius\n7.11.3|Cumque diutule \u2026 excitaret:|Servius\n7.11.4|Et ille:|Disarius\n7.11.6|Addit Servius:|Servius\n7.11.6|Et Disarius:|Disarius\n7.11.7|Idem refert:|Servius\n7.11.7|^Nec hoc,|Disarius\n7.11.10||Macrobius\n7.12.1|Tunc Avienus:|Avienus\n7.12.3|Et Disarius:|Disarius\n7.12.6||Avienus\n7.12.7||Disarius\n7.12.8||Avienus\n7.12.8|Ad hoc Disarius:|Disarius\n7.12.9||Avienus\n7.12.10||Disarius\n7.12.11||Avienus\n7.12.12||Disarius\n7.12.13|Rursus ait Avienus:|Avienus\n7.12.14|Nec cunctatus Disarius ait:|Disarius\n7.12.17|Adiecit Avienus:|Avienus\n7.12.17|Et ille:|Disarius\n7.12.18||Avienus\n7.12.19||Disarius\n7.12.20||Avienus\n7.12.20|Et Disarius:|Disarius\n7.12.21||Avienus\n7.12.21|^Brevis est,|Disarius\n7.12.22||Avienus\n7.12.23|Et ille:|Disarius\n7.12.24||Avienus\n7.12.25|Et Disarius:|Disarius\n7.12.28||Avienus\n7.12.29|Ad haec Disarius:|Disarius\n7.12.38||Avienus\n7.12.38|Respondit Disarius:|Disarius\n7.13.1|Successit Horus et:|Horus\n7.13.2|Et ille:|Disarius\n7.13.6||Macrobius\n7.13.7|Hinc Horo \u2026 et:|Horus\n7.13.8|Et Disarius:|Disarius\n7.13.9|Et Horus:|Horus\n7.13.11|Inter haec Caecina Albinus:|Caecina Albinus\n7.13.17|Inter haec \u2026 reversus:|Horus\n7.13.19||Disarius\n7.13.21|Cumque Horus \u2026 ait:|Eustathius\n7.14.2|Et Disarius:|Disarius\n7.14.5|Ad haec renidens Eustathius:|Eustathius\n7.15.1|His dictis \u2026 subiecit:|Disarius\n7.15.14|Ad haec \u2026 commotior:|Eustathius\n7.16.1|Inter haec \u2026 inludens:|Evangelus\n7.16.2||Disarius\n7.16.15|Et Evangelus:|Evangelus\n7.16.17||Disarius\n7.16.19|His dictis \u2026 intuens:|Evangelus\n7.16.20||Eustathius\n")
 B.ue=new A.O(B.zM,[B.AA],A.av("O<c,+by,turns(c,c)>"))
-B.xh={kjv:0,calvin:1,catholic:2,catholic2:3,darbyfr:4,german:5,kjva:6,leningrad:7,luther:8,lxx:9,mt:10,nrsv:11,nrsva:12,orthodox:13,segond:14,synodal:15,synodalprot:16,vulg:17}
+B.xi={kjv:0,calvin:1,catholic:2,catholic2:3,darbyfr:4,german:5,kjva:6,leningrad:7,luther:8,lxx:9,mt:10,nrsv:11,nrsva:12,orthodox:13,segond:14,synodal:15,synodalprot:16,vulg:17}
 B.dF=new A.h("GEN 31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26\nEXO 22 25 22 31 23 30 25 32 35 29 10 51 22 31 27 36 16 27 25 26 36 31 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38\nLEV 17 16 17 35 19 30 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 46 34\nNUM 54 34 51 49 31 27 89 26 23 36 35 16 33 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 40 16 54 42 56 29 34 13\nDEU 46 37 29 49 33 25 26 20 29 22 32 32 18 29 23 22 20 22 21 20 23 30 25 22 19 19 26 68 29 20 30 52 29 12\nJOS 18 24 17 24 15 27 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 33\nJDG 36 23 31 24 31 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 25\nRUT 22 23 18 22\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 42 15 23 29 22 44 25 12 25 11 31 13\n2SA 27 32 39 12 25 23 29 18 13 19 27 31 39 33 37 23 29 33 43 26 22 51 39 25\n1KI 53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 53\n2KI 18 25 27 44 27 33 20 29 37 36 21 21 25 29 38 20 41 37 37 21 26 20 37 20 30\n1CH 54 55 24 43 26 81 40 40 44 14 47 40 14 17 29 43 27 17 19 8 30 19 32 31 31 32 34 21 30\n2CH 17 18 17 22 14 42 22 18 31 19 23 16 22 15 19 14 19 34 11 37 20 12 21 27 28 23 9 27 36 27 21 33 25 33 27 23\nEZR 11 70 13 24 17 22 28 36 15 44\nNEH 11 20 32 23 19 19 73 18 38 39 36 47 31\nEST 22 23 15 17 14 14 10 17 32 3\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 30 24 34 17\nPSA 6 12 8 8 12 10 17 9 20 18 7 8 6 7 5 11 15 50 14 9 13 31 6 10 22 12 14 9 11 12 24 11 22 22 28 12 40 22 13 17 13 11 5 26 17 11 9 14 20 23 19 9 6 7 23 13 11 11 17 12 8 12 11 10 13 20 7 35 36 5 24 20 28 23 10 12 20 72 13 19 16 8 18 12 13 17 7 18 52 17 16 15 5 23 11 13 12 9 9 5 8 28 22 35 45 48 43 13 31 7 10 10 9 8 18 19 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 13 10 7 12 15 21 10 20 14 9 6\nPRO 33 22 35 27 23 35 27 36 18 32 31 28 25 35 33 33 28 24 29 30 31 29 35 34 28 28 27 28 27 33 31\nECC 18 26 22 16 20 12 29 17 18 20 10 14\nSNG 17 17 11 16 16 13 13 14\nISA 31 22 26 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24\nJER 19 37 25 31 31 30 34 22 26 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 21 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34\nLAM 22 22 66 22 22\nEZK 28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 49 32 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35\nDAN 21 49 30 37 31 28 28 27 27 21 45 13\nHOS 11 23 5 19 15 11 16 14 17 15 12 14 16 9\nJOL 20 32 21\nAMO 15 16 15 13 27 14 17 14 15\nOBA 21\nJON 17 10 10 11\nMIC 16 13 12 13 15 16 20\nNAM 15 13 19\nHAB 17 20 19\nZEP 18 15 20\nHAG 15 23\nZEC 21 13 10 14 11 15 14 23 17 12 17 14 9 21\nMAL 14 17 18 6","MAT 25 23 17 25 48 34 29 34 38 42 30 50 58 36 39 28 27 35 30 34 46 46 39 51 46 75 66 20\nMRK 45 28 35 41 43 56 37 38 50 52 33 44 37 72 47 20\nLUK 80 52 38 44 39 49 50 56 62 42 54 59 35 35 32 31 37 43 48 47 38 71 56 53\nJHN 51 25 36 54 47 71 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25\nACT 26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 41 38 40 30 35 27 27 32 44 31\nROM 32 29 31 25 21 23 25 39 33 21 36 21 14 23 33 27\n1CO 31 16 23 21 13 20 40 13 27 33 34 31 13 40 58 24\n2CO 24 17 18 18 21 18 16 24 15 18 33 21 14\nGAL 24 21 29 31 26 18\nEPH 23 22 21 32 33 24\nPHP 30 30 21 23\nCOL 29 23 25 18\n1TH 10 20 13 18 28\n2TH 12 17 18\n1TI 20 15 16 16 25 21\n2TI 18 26 17 22\nTIT 16 15 15\nPHM 25\nHEB 14 18 19 16 14 20 28 13 28 39 40 29 25\nJAS 27 26 18 17 20\n1PE 25 25 22 19 14\n2PE 21 22 18\n1JN 10 29 24 21 21\n2JN 13\n3JN 14\nJUD 25\nREV 20 29 22 11 14 17 17 13 21 11 19 17 18 20 8 21 18 24 21 15 27 21")
 B.A0=new A.h("GEN\nEXO\nLEV\nNUM 54 34 51 49 31 27 89 26 23 36 35 15 34 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 39 17 54 42 56 29 34 13\nDEU\nJOS\nJDG\nRUT\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 43 15 23 28 23 44 25 12 25 11 31 13\n2SA\n1KI 53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 54\n2KI\n1CH\n2CH\nEZR\nNEH\nEST\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 38 38 28 25 17\nPSA 6 12 9 9 13 11 18 10 21 18 7 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 5 27 18 12 10 15 21 23 21 11 7 9 24 14 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 8 29 22 35 45 48 43 14 31 7 10 10 9 8 18 19 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 14 10 8 12 15 21 10 20 14 9 6\nPRO\nECC 18 26 22 16 20 12 29 17 18 20 8 16\nSNG\nISA 31 22 26 6 30 13 25 23 20 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24\nJER\nLAM\nEZK 28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 44 37 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35\nDAN\nHOS 11 23 5 19 15 11 16 14 17 15 11 15 16 9\nJOL\nAMO\nOBA\nJON 16 11 10 11\nMIC\nNAM\nHAB\nZEP\nHAG\nZEC\nMAL","MAT\nMRK 45 28 35 41 43 56 37 38 51 53 33 44 37 72 47 20\nLUK\nJHN\nACT 26 47 26 37 42 15 60 40 43 48 30 25 52 28 41 40 34 28 40 38 40 30 35 28 27 32 44 31\nROM 32 29 30 25 21 23 25 38 33 21 36 21 14 23 33 27\n1CO 31 16 22 21 13 20 40 13 27 33 34 31 13 40 58 24\n2CO 24 17 18 18 21 18 16 24 15 18 33 21 13\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nREV 20 29 22 11 14 17 17 13 21 11 19 18 18 20 8 21 18 24 21 15 27 21")
 B.AX=new A.h("GEN 31 25 24 26 32 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 54 33 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 33 26\nEXO 22 25 22 31 23 30 29 28 35 29 10 51 22 31 27 36 16 27 25 26 37 30 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 38\nLEV 17 16 17 35 26 23 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 46 34\nNUM 54 34 51 49 31 27 89 26 23 36 35 16 33 45 41 35 28 32 22 29 35 41 30 25 19 66 23 31 39 17 54 42 56 29 34 13\nDEU 46 37 29 49 33 25 26 20 29 22 32 31 19 29 23 22 20 22 21 20 23 29 26 22 19 19 26 69 28 20 30 52 29 12\nJOS\nJDG 36 23 31 24 32 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 25\nRUT\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 42 16 23 28 23 44 25 12 25 11 31 13\n2SA 27 32 39 12 25 23 29 18 13 19 27 31 39 33 37 23 29 32 44 26 22 51 39 25\n1KI 53 46 28 20 32 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 54\n2KI 18 25 27 44 27 33 20 29 37 36 20 22 25 29 38 20 41 37 37 21 26 20 37 20 30\n1CH 54 55 24 43 41 66 40 40 44 14 47 41 14 17 29 43 27 17 19 8 30 19 32 31 31 32 34 21 30\n2CH 18 17 17 22 14 42 22 18 31 19 23 16 23 14 19 14 19 34 11 37 20 12 21 27 28 23 9 27 36 27 21 33 25 33 27 23\nEZR\nNEH 11 20 38 17 19 19 73 18 37 40 36 47 31\nTOB 22 14 17 21 23 19 17 21 6 14 19 22 18 15\nJDT 16 28 10 15 24 21 32 36 14 23 23 20 20 19 14 25\nEST\n1MA 64 70 60 61 68 63 50 32 73 89 74 54 53 49 41 24\n2MA 36 32 40 50 27 31 42 36 29 38 38 46 26 46 39\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 14 14 24 28 25 31 40 22 33 37 16 33 24 41 30 32 26 17\nPSA 6 12 9 9 13 11 18 10 21 18 7 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 5 27 18 12 10 15 21 24 21 11 7 9 24 14 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 9 29 22 35 45 48 43 14 31 7 10 10 9 8 18 19 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 14 10 8 12 15 21 10 20 14 9 6\nPRO\nECC 18 26 22 17 19 12 29 17 18 20 10 14\nSNG 17 17 11 17 16 12 14 14\nWIS 16 24 19 20 23 25 30 21 19 21 26 27 19 31 19 29 21 25 22\nSIR 30 18 31 31 17 37 36 19 18 31 34 18 26 27 20 30 32 33 30 32 28 27 28 34 26 29 30 26 28 25 31 24 33 31 26 31 31 34 35 30 27 25 35 23 26 20 25 25 16 29 30\nISA 31 22 26 6 30 13 25 24 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 11 25 24\nJER 19 37 25 31 31 30 34 23 25 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 21 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34\nLAM\nBAR 22 35 38 37 9 72\nEZK 28 10 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 44 37 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35\nDAN 21 49 100 34 30 29 28 27 27 21 45 13 64 43\nHOS 9 25 5 19 15 11 16 14 17 15 11 15 15 10\nJOL 20 27 5 21\nAMO\nOBA\nJON 16 11 10 11\nMIC 16 13 12 14 14 16 20\nNAM 14 14 19\nHAB\nZEP\nHAG\nZEC 17 17 10 16 11 15 14 23 17 12 17 14 9 21\nMAL 14 17 24",u.W)
@@ -61568,32 +61582,32 @@ B.BB=new A.h("GEN\nEXO 22 25 22 31 23 30 29 28 35 29 10 51 22 31 27 36 16 27 25 
 B.Cx=new A.h("GEN\nEXO\nLEV 17 16 17 35 19 30 38 36 24 20 47 8 59 56 33 34 16 30 37 27 24 33 44 23 55 46 34\nNUM 54 34 51 49 31 27 89 26 23 36 35 15 34 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 39 17 54 42 56 29 34 13\nDEU\nJOS 18 24 17 24 16 26 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 36\nJDG\nRUT\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 43 15 23 28 23 44 25 12 25 11 31 13\n2SA\n1KI\n2KI\n1CH\n2CH\nMAN 12\nEZR\nNEH\n1ES 58 31 24 63 70 34 15 92 55\nTOB 22 14 17 21 22 18 17 21 6 13 18 22 18 15\nJDT 16 28 10 15 24 21 32 36 14 23 23 20 20 19 14 25\nEST\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 35 27 26 17\nPSA 6 12 9 9 13 11 18 10 39 7 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 5 27 18 12 10 15 21 23 21 11 7 9 24 14 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 8 29 22 35 45 48 43 14 31 7 10 10 9 26 9 10 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 14 10 7 12 15 21 10 11 9 14 9 6 7\nPRO 33 22 35 29 23 35 27 36 18 32 31 28 26 35 33 33 28 25 29 30 31 29 35 34 28 28 27 28 27 33 31\nECC 18 26 22 17 19 12 29 17 18 20 10 14\nSNG 16 17 11 16 16 12 14 14\nWIS 16 24 19 20 24 27 30 21 19 21 27 28 19 31 19 29 20 25 21\nSIR 30 18 31 35 18 37 39 22 23 34 34 18 32 27 20 31 31 33 28 31 31 31 37 37 29 27 33 30 31 27 37 25 33 26 23 29 34 39 42 32 29 26 36 27 31 23 31 28 18 31 38\nISA 31 22 25 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24\nJER\nLAM\nLJE 72\nBAR 22 35 38 37 9\nEZK\nDAN 21 49 100 34 31 28 28 27 27 21 45 13 64 42\nHOS 11 23 5 19 15 11 16 14 17 15 12 14 15 10\nJOL\nAMO\nOBA\nJON 16 11 10 11\nMIC\nNAM\nHAB\nZEP\nHAG\nZEC\nMAL\n1MA 64 70 60 61 68 63 50 32 73 89 74 53 53 49 41 24\n2MA 36 33 40 50 27 31 42 36 29 38 38 45 26 46 39\n3MA 25 24 22 16 36 37 20\n2ES 40 48 36 52 56 59 70 63 47 60 46 51 58 48 63 78",u.M)
 B.AG=new A.h("GEN\nEXO\nLEV 17 16 17 35 19 30 38 36 24 20 47 8 59 56 33 34 16 30 37 27 24 33 44 23 55 46 34\nNUM 54 34 51 49 31 27 89 26 23 36 35 15 34 45 41 50 13 32 22 29 35 41 30 25 18 65 23 31 39 17 54 42 56 29 34 13\nDEU\nJOS 18 24 17 24 16 26 26 35 27 43 23 24 33 15 63 10 18 28 51 9 45 34 16 33\nJDG\nRUT\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 43 15 23 28 23 44 25 12 25 11 31 13\n2SA\n1KI\n2KI\n1CH\n2CH\nEZR\nNEH\nEST\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 22 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 35 27 26 17\nPSA 6 12 9 9 13 11 18 10 39 7 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 5 27 18 12 10 15 21 23 21 11 7 9 24 14 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 8 29 22 35 45 48 43 14 31 7 10 10 9 26 9 10 2 29 176 7 8 9 4 8 5 6 5 6 8 8 3 18 3 3 21 26 9 8 24 14 10 7 12 15 21 10 11 9 14 9 6\nPRO\nECC 18 26 22 17 19 12 29 17 18 20 10 14\nSNG 16 17 11 16 16 12 14 14\nISA 31 22 25 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 25 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24\nJER\nLAM\nEZK\nDAN 21 49 33 34 31 28 28 27 27 21 45 13\nHOS 11 23 5 19 15 11 16 14 17 15 12 14 15 10\nJOL\nAMO\nOBA\nJON 16 11 10 11\nMIC\nNAM\nHAB\nZEP\nHAG\nZEC\nMAL",u.M)
 B.Ax=new A.h("GEN 31 25 24 26 31 22 24 22 29 32 32 20 18 24 21 16 27 33 38 18 34 24 20 67 34 35 46 22 35 43 55 32 20 31 29 43 36 30 23 23 57 38 34 34 28 34 31 22 32 25\nEXO 22 25 22 31 23 30 25 32 35 29 10 51 22 31 27 36 16 27 25 26 36 31 33 18 40 37 21 43 46 38 18 35 23 35 35 38 29 31 43 36\nLEV 17 16 17 35 19 30 38 36 24 20 47 8 59 57 33 34 16 30 37 27 24 33 44 23 55 45 34\nNUM 54 34 51 49 31 27 89 26 23 36 34 15 34 45 41 50 13 32 22 30 35 41 30 25 18 65 23 31 39 17 54 42 56 29 34 13\nDEU\nJOS 18 24 17 25 16 27 26 35 27 43 23 24 33 15 63 10 18 28 51 9 43 34 16 33\nJDG 36 23 31 24 32 40 25 35 57 18 40 15 25 20 20 31 13 31 30 48 24\nRUT\n1SA 28 36 21 22 12 21 17 22 27 27 15 25 23 52 35 23 58 30 24 43 15 23 28 23 44 25 12 25 11 31 13\n2SA\n1KI 53 46 28 34 18 38 51 66 28 29 43 33 34 31 34 34 24 46 21 43 29 54\n2KI\n1CH 54 55 24 43 26 81 40 40 44 14 46 40 14 17 29 43 27 17 19 7 30 19 32 31 31 32 34 21 30\n2CH\nEZR\nNEH 11 20 31 23 19 19 73 18 38 39 36 46 31\nTOB 25 23 25 23 28 22 20 24 12 13 21 22 23 17\nJDT 12 18 15 17 29 21 25 34 19 20 21 20 31 18 15 31\nEST 22 23 15 17 14 14 10 17 32 13 12 6 18 19 19 24\nJOB 22 13 26 21 27 30 21 22 35 22 20 25 28 22 35 23 16 21 29 29 34 30 17 25 6 14 23 28 25 31 40 22 33 37 16 33 24 41 35 28 25 16\nPSA 6 13 9 10 13 11 18 10 39 8 9 6 7 5 11 15 51 15 10 14 32 6 10 22 12 14 9 11 13 25 11 22 23 28 13 40 23 14 18 14 12 6 26 18 12 10 15 21 23 21 11 7 9 24 13 12 12 18 14 9 13 12 11 14 20 8 36 37 6 24 20 28 23 11 13 21 72 13 20 17 8 19 13 14 17 7 19 53 17 16 16 5 23 11 13 12 9 9 5 8 29 22 35 45 48 43 14 31 7 10 10 9 26 9 10 2 29 176 7 8 9 4 8 5 7 5 6 8 8 3 18 3 3 21 27 9 8 24 14 10 8 12 15 21 10 11 9 14 9 6\nPRO\nECC 18 26 22 17 19 11 30 17 18 20 10 14\nSNG 16 17 11 16 17 12 13 14\nWIS 16 25 19 20 24 27 30 21 19 21 27 27 19 31 19 29 20 25 20\nSIR 40 23 34 36 18 37 40 22 25 34 36 19 32 27 22 31 31 33 28 33 31 33 38 47 36 28 33 30 35 27 42 28 33 31 26 28 34 39 41 32 28 26 37 27 31 23 31 28 19 31 38\nISA 31 22 26 6 30 13 25 22 21 34 16 6 22 32 9 14 14 7 25 6 17 25 18 23 12 21 13 29 24 33 9 20 24 17 10 22 38 22 8 31 29 25 28 28 26 13 15 22 26 11 23 15 12 17 13 12 21 14 21 22 11 12 19 12 25 24\nJER 19 37 25 31 31 30 34 22 26 25 23 17 27 22 21 21 27 23 15 18 14 30 40 10 38 24 22 17 32 24 40 44 26 22 19 32 20 28 18 16 18 22 13 30 5 28 7 47 39 46 64 34\nLAM\nBAR 22 35 38 37 9 72\nEZK 28 9 27 17 17 14 27 18 11 22 25 28 23 23 8 63 24 32 14 49 32 31 49 27 17 21 36 26 21 26 18 32 33 31 15 38 28 23 29 49 26 20 27 31 25 24 23 35\nDAN 21 49 100 34 31 28 28 27 27 21 45 13 65 42\nHOS 11 24 5 19 15 11 16 14 17 15 12 14 15 10\nJOL\nAMO 15 16 15 13 27 15 17 14 15\nOBA\nJON 16 11 10 11\nMIC 16 13 12 13 14 16 20\nNAM\nHAB\nZEP\nHAG 14 24\nZEC\nMAL\n1MA 67 70 60 61 68 63 50 32 73 89 74 54 54 49 41 24\n2MA 36 33 40 50 27 31 42 36 29 38 38 46 26 46 40","MAT 25 23 17 25 48 34 29 34 38 42 30 50 58 36 39 28 26 35 30 34 46 46 39 51 46 75 66 20\nMRK 45 28 35 40 43 56 37 39 49 52 33 44 37 72 47 20\nLUK\nJHN 51 25 36 54 47 72 53 59 41 42 57 50 38 31 27 33 26 40 42 31 25\nACT 26 47 26 37 42 15 59 40 43 48 30 25 52 27 41 40 34 28 40 38 40 30 35 27 27 32 44 31\nROM\n1CO\n2CO 24 17 18 18 21 18 16 24 15 18 33 21 13\nGAL\nEPH\nPHP\nCOL\n1TH\n2TH\n1TI\n2TI\nTIT\nPHM\nHEB\nJAS\n1PE\n2PE\n1JN\n2JN\n3JN 15\nJUD\nREV 20 29 22 11 14 17 17 13 21 11 19 18 18 20 8 21 18 24 21 15 27 21\nMAN 15\n1ES 58 31 24 63 73 34 15 97 56\n2ES 40 48 36 52 56 59 140 63 47 60 46 51 58 48 63 78\nPS2 7\nLAO 20")
-B.uf=new A.O(B.xh,[B.dF,B.A0,B.AX,B.BI,B.A5,B.Ag,B.AO,B.Ce,B.C_,B.Bj,B.Be,B.AR,B.BX,B.Cy,B.BB,B.Cx,B.AG,B.Ax],t.dM)
+B.uf=new A.O(B.xi,[B.dF,B.A0,B.AX,B.BI,B.A5,B.Ag,B.AO,B.Ce,B.C_,B.Bj,B.Be,B.AR,B.BX,B.Cy,B.BB,B.Cx,B.AG,B.Ax],t.dM)
 B.zS={"\u03ba\u03b1\u03b9\u03c3\u03b1\u03c1\u03b5\u03b9\u03b1\u03c3":0,"\u03c0\u03b1\u03bc\u03c6\u03b9\u03bb\u03bf\u03c5":1,"\u03b5\u03bc\u03b9\u03c3\u03b7\u03c3":2,"\u03b7\u03c1\u03b1\u03ba\u03bb\u03b5\u03b9\u03b1\u03c3":3,"\u03bc\u03bf\u03bc\u03c8\u03bf\u03c5\u03b5\u03c3\u03c4\u03b9\u03b1\u03c3":4,"\u03bc\u03bf\u03bd\u03b1\u03c7\u03bf\u03c5":5,"\u03b1\u03bb\u03b5\u03be\u03b1\u03bd\u03b4\u03c1\u03b5\u03b9\u03b1\u03c3":6,"\u03b1\u03bd\u03c4\u03b9\u03bf\u03c7\u03b5\u03b9\u03b1\u03c3":7,"\u03bd\u03c5\u03c3\u03c3\u03b7\u03c3":8,"\u03b8\u03b5\u03bf\u03bb\u03bf\u03b3\u03bf\u03c5":9,"\u03bd\u03b1\u03b6\u03b9\u03b1\u03bd\u03b6\u03bf\u03c5":10,"\u03b4\u03b1\u03bc\u03b1\u03c3\u03ba\u03b7\u03bd\u03bf\u03c5":11,"\u03b4\u03b1\u03bc\u03b1\u03c3\u03ba\u03b5\u03c9\u03c3":12,"\u03b1\u03c1\u03b5\u03bf\u03c0\u03b1\u03b3\u03b9\u03c4\u03bf\u03c5":13,"\u03c0\u03b7\u03bb\u03bf\u03c5\u03c3\u03b9\u03c9\u03c4\u03bf\u03c5":14,"\u03c0\u03c1\u03b5\u03c3\u03b2\u03c5\u03c4\u03b5\u03c1\u03bf\u03c5":15,"\u03b3\u03b1\u03b2\u03b1\u03bb\u03c9\u03bd":16,"\u03b2\u03bf\u03c3\u03c4\u03c1\u03c9\u03bd":17,"\u03b9\u03b5\u03c1\u03bf\u03c3\u03bf\u03bb\u03c5\u03bc\u03c9\u03bd":18,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c5":19,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c3":20}
 B.ai=new A.O(B.zS,["Caesarea","Caesarea","Emesa","Heraclea","Mopsuestia","monk","Alexandria","Antioch","Nyssa","Nazianzus","Nazianzus","Damascus","Damascus","Areopagus","Pelusium","presbyter","Gabala","Bostra","Jerusalem","golden","golden"],t.w)
-B.xs={"attention.self.query":0,"attention.self.key":1,"attention.self.value":2,"attention.output.dense":3,"attention.output.LayerNorm":4,"intermediate.dense":5,"output.dense":6,"output.LayerNorm":7}
-B.ug=new A.O(B.xs,["attn_q","attn_k","attn_v","attn_output","attn_output_norm","ffn_up","ffn_down","layer_output_norm"],t.w)
+B.xt={"attention.self.query":0,"attention.self.key":1,"attention.self.value":2,"attention.output.dense":3,"attention.output.LayerNorm":4,"intermediate.dense":5,"output.dense":6,"output.LayerNorm":7}
+B.ug=new A.O(B.xt,["attn_q","attn_k","attn_v","attn_output","attn_output_norm","ffn_up","ffn_down","layer_output_norm"],t.w)
 B.zP={"X 1.1":0,"X 1.2":1,"X 1.3":2,"X 1.4":3,"X 1.5":4,"X 1.6":5,"X 1.7":6,"X 1.8":7,"X 1.9":8,"X 1.10":9,"X 1.11":10,"X 1.12":11,"X 1.13":12,"X 1.14":13,"X 1.15":14,"X 1.16":15,"X 1.17":16,"X 1.18":17,"X 1.19":18,"X 1.20":19,"X 1.21":20,"X 1.22":21,"X 1.23":22,"X 1.24":23,"X 1.25":24,"X 1.26":25,"X 1.27":26,"X 1.28":27,"X 1.29":28,"X 1.30":29,"X 1.31":30,"X 1.32":31,"X 1.33":32,"X 1.34":33,"X 1.35":34,"X 1.36":35,"X 1.37":36,"X 1.38":37,"X 1.39":38,"X 1.40":39,"X 1.41":40,"X 1.42":41,"X 1.43":42,"X 2.1":43,"X 2.2":44,"X 2.3":45,"X 2.4":46,"X 2.5":47,"X 2.6":48,"X 2.7":49,"X 2.8":50,"X 2.9":51,"X 2.10":52,"X 2.11":53,"X 2.12":54,"X 2.13":55,"X 2.14":56,"X 2.15":57,"X 2.16":58,"X 2.17":59,"X 2.18":60,"X 2.19":61,"X 2.20":62,"X 2.21":63,"X 2.22":64,"X 2.23":65,"X 2.24":66,"X 2.25":67,"X 2.26":68,"X 2.27":69,"X 2.28":70,"X 2.29":71,"X 2.30":72,"X 3.1":73,"X 3.2":74,"X 3.3":75,"X 3.4":76,"X 3.5":77,"X 3.6":78,"X 3.7":79,"X 3.8":80,"X 3.9":81,"X 3.10":82,"X 3.11":83,"X 3.12":84,"X 3.13":85,"X 3.14":86,"X 3.15":87,"X 3.16":88,"X 3.17":89,"X 3.18":90,"X 3.19":91,"X 3.20":92,"X 3.21":93,"X 3.22":94,"X 3.23":95,"X 3.24":96,"X 3.25":97,"X 3.26":98,"X 3.27":99,"X 3.28":100,"X 3.29":101,"X 3.30":102,"X 3.31":103,"X 3.32":104,"X 3.33":105,"X 3.34":106,"X 3.35":107,"X 3.36":108,"X 3.37":109,"X 3.38":110,"X 3.39":111,"X 3.40":112,"X 3.41":113,"X 3.42":114,"X 3.43":115,"X 3.44":116,"X 3.45":117,"X 3.46":118,"X 3.47":119,"X 3.48":120,"X 3.49":121,"X 3.50":122,"X 4.1":123,"X 4.2":124,"X 4.3":125,"X 4.4":126,"X 4.5":127,"X 4.6":128,"X 4.7":129,"X 4.8":130,"X 4.9":131,"X 4.10":132,"X 4.11":133,"X 4.12":134,"X 4.13":135,"X 4.14":136,"X 4.15":137,"X 4.16":138,"X 4.17":139,"X 4.18":140,"X 4.19":141,"X 4.20":142,"X 4.21":143,"X 5.1":144,"X 5.2":145,"X 5.3":146,"X 5.4":147,"X 5.5":148,"X 5.6":149,"X 5.7":150,"X 5.8":151,"X 5.9":152,"X 5.10":153,"X 5.11":154,"X 5.12":155,"X 5.13":156,"X 5.14":157,"X 5.15":158,"X 5.16":159,"X 5.17":160,"X 5.18":161,"X 5.19":162,"X 5.20":163,"X 5.21":164,"X 5.22":165,"X 5.23":166,"X 5.24":167,"X 5.25":168,"X 5.26":169,"X 5.27":170,"X 5.28":171,"X 5.29":172,"X 5.30":173,"X 5.31":174,"X 5.32":175,"X 5.33":176,"X 5.34":177,"X 5.35":178,"X 5.36":179,"X 5.37":180,"X 5.38":181,"X 5.39":182,"X 5.40":183,"X 5.41":184}
 B.lb=s([36,93],t.t)
 B.oS=s([183,191,199,207,215,223,231,239,247,255,263,271,279],t.t)
-B.ob=s([288,296,304,312,320,328,336,344,352,360,368,376,384,392,400,408,416,424,452,460,468,476,484,492,500,508,516,524,532,540,548,556,564,572,580,588,596,604,612,620,628,636,644],t.t)
-B.nN=s([653,661,669,677,685,693,701,709,717,725,733],t.t)
-B.o9=s([743,751,759,767,775,783],t.t)
+B.oa=s([288,296,304,312,320,328,336,344,352,360,368,376,384,392,400,408,416,424,452,460,468,476,484,492,500,508,516,524,532,540,548,556,564,572,580,588,596,604,612,620,628,636,644],t.t)
+B.nM=s([653,661,669,677,685,693,701,709,717,725,733],t.t)
+B.o8=s([743,751,759,767,775,783],t.t)
 B.rL=s([793,801,809,817,825,833,841,849,857,865,873,881,889,897,905,913,921,929,937,945,1087,1095,1103,1111,1118,1126,1134,1142,1150,1158,1166,1174,1182,1190,1353,1361,1369,1377,1385,1393,1401,1409,1417,1425,1433,1441,1449,1457,1465,1473,1481,1489,1497,1505,1513,1521,1529,1537,1545,1553],t.t)
 B.kl=s([1563,1595,1694,1701],t.t)
 B.qT=s([1711,1719,1727,1735,1743,1751,1759],t.t)
 B.oZ=s([1769,1777,1785,1793,1801,1809,1817,1825,1833,1841,1850,1858,1866,1874,1882],t.t)
-B.mJ=s([1892,1900,1908,1916,1924],t.t)
-B.o0=s([1934,1942,1950,1958,1966,1974,1982,1990,1998,2006,2014,2022,2030,2038,2046,2054,2062],t.t)
+B.mI=s([1892,1900,1908,1916,1924],t.t)
+B.o_=s([1934,1942,1950,1958,1966,1974,1982,1990,1998,2006,2014,2022,2030,2038,2046,2054,2062],t.t)
 B.kz=s([2072],t.t)
 B.kA=s([2082,2090],t.t)
-B.oE=s([2100,2108,2116,2124,2132,2140,2148,2156,2164,2172,2180,2188,2196,2204,2212],t.t)
+B.oD=s([2100,2108,2116,2124,2132,2140,2148,2156,2164,2172,2180,2188,2196,2204,2212],t.t)
 B.kB=s([2221],t.t)
 B.kC=s([2231,2239,2247],t.t)
 B.rp=s([2256,2264,2272,2280,2288,2296,2304,2312,2320,2328,2336,2344,2352,2360,2368,2376,2384,2392],t.t)
-B.op=s([2402,2410,2418,2426,2434,2442,2450,2458],t.t)
+B.oo=s([2402,2410,2418,2426,2434,2442,2450,2458],t.t)
 B.kD=s([2468],t.t)
-B.lM=s([2477,2485,2493,2501,2509,2517,2525],t.t)
+B.lL=s([2477,2485,2493,2501,2509,2517,2525],t.t)
 B.oT=s([2535,2543,2551,2559,2567,2575,2583],t.t)
 B.kF=s([2592,2600,2608,2616],t.t)
 B.to=s([2626,2634,2642,2650,2658,2666,2674,2682,2690,2698],t.t)
@@ -61603,59 +61617,59 @@ B.kL=s([2752],t.t)
 B.kM=s([2759,2767],t.t)
 B.rn=s([2776,2784,2792,2800,2808,2816],t.t)
 B.qE=s([2825,2833,2841,2849,2857,2865,2873,2881,2889,2897,2905,2913,2921,2929,2937,2945,2953,2961,2969,2977,2985,2993,3001,3009,3017,3025,3033,3041,3049,3057,3065,3073,3081,3089,3097,3105,3113,3121,3129,3137,3145,3153,3161],t.t)
-B.lR=s([3170,3193,3214,3222,3230,3238,3246,3254,3262,3270],t.t)
-B.of=s([3279,3287,3295,3303,3311,3319,3347,3355,3363,3371,3379,3387,3395,3403,3411,3419,3427,3435,3443,3451],t.t)
+B.lQ=s([3170,3193,3214,3222,3230,3238,3246,3254,3262,3270],t.t)
+B.oe=s([3279,3287,3295,3303,3311,3319,3347,3355,3363,3371,3379,3387,3395,3403,3411,3419,3427,3435,3443,3451],t.t)
 B.l5=s([3461,3469],t.t)
 B.rk=s([3479,3487,3495,3503,3511,3519,3527,3535,3543,3551,3559,3567,3575,3583,3591,3599,3607],t.t)
 B.l9=s([3617,3625],t.t)
 B.ta=s([3635,3643,3651,3659,3667,3673,3681,3689],t.t)
-B.nS=s([3699,3707,3715,3723,3731,3739,3747,3755,3763,3771,3779],t.t)
+B.nR=s([3699,3707,3715,3723,3731,3739,3747,3755,3763,3771,3779],t.t)
 B.ld=s([3789,3797,3805],t.t)
 B.k_=s([3815,3823,3831,3839,3847,3855,3863,3871,3879,3887,3895,3903,3911,3919,3927],t.t)
 B.li=s([3937],t.t)
-B.n8=s([3946,3954,3962,3970,3978,3986,3994],t.t)
+B.n7=s([3946,3954,3962,3970,3978,3986,3994],t.t)
 B.tL=s([4004,4012,4020,4028,4036,4044,4052,4060,4068,4076],t.t)
-B.lt=s([4086,4094],t.t)
+B.ls=s([4086,4094],t.t)
 B.tE=s([4104,4112,4120,4128,4136,4144,4152,4160,4168,4176,4184,4192,4200,4208],t.t)
-B.nh=s([6,14,22,30,38,46,54,62,70,78,86,94,102,110,118,126,134,142,150,158,166],t.t)
+B.ng=s([6,14,22,30,38,46,54,62,70,78,86,94,102,110,118,126,134,142,150,158,166],t.t)
 B.tK=s([175,183,191,199,207,215,223,231,239,247,255,263,271,279,287,295,303,311,319,327],t.t)
 B.l_=s([336,344,352],t.t)
 B.la=s([361,369],t.t)
 B.lc=s([378],t.t)
-B.og=s([387,395,403,411,419],t.t)
-B.lp=s([429,437,445,453,461,469,477],t.t)
-B.lv=s([487,495,503,511],t.t)
-B.nH=s([520,528,536,544,552],t.t)
-B.lz=s([562,570,578,586],t.t)
-B.lC=s([596],t.t)
+B.of=s([387,395,403,411,419],t.t)
+B.lo=s([429,437,445,453,461,469,477],t.t)
+B.lu=s([487,495,503,511],t.t)
+B.nG=s([520,528,536,544,552],t.t)
+B.ly=s([562,570,578,586],t.t)
+B.lB=s([596],t.t)
 B.qt=s([606,623,639,697,724,732,740,748],t.t)
 B.tY=s([758,766,774,782,790,798,806,814,822,830,838,846,854,862,870,878,886,894,902],t.t)
-B.mt=s([912,920,928,936,944,952,960,968,976,984],t.t)
-B.me=s([994,1002,1010,1018],t.t)
+B.ms=s([912,920,928,936,944,952,960,968,976,984],t.t)
+B.md=s([994,1002,1010,1018],t.t)
 B.p2=s([1028,1036,1044,1052,1060],t.t)
 B.k2=s([1070,1078,1086],t.t)
 B.k4=s([1096,1104,1112],t.t)
-B.nV=s([1122,1130,1138,1146,1154,1162,1170,1178,1186,1194,1202,1210,1218,1226,1234],t.t)
-B.mv=s([1244,1252,1260,1268,1276,1284,1292,1300,1308,1316,1324,1332,1340,1348,1356,1364,1372,1380,1388,1396,1404,1412,1420,1428,1436,1444,1452,1460,1468,1476,1484,1492,1500,1508,1516,1524,1532,1540,1548,1556,1564,1572,1580,1588,1596,1604,1612,1620,1628,1636,1644,1652,1660,1668,1676,1684],t.t)
+B.nU=s([1122,1130,1138,1146,1154,1162,1170,1178,1186,1194,1202,1210,1218,1226,1234],t.t)
+B.mu=s([1244,1252,1260,1268,1276,1284,1292,1300,1308,1316,1324,1332,1340,1348,1356,1364,1372,1380,1388,1396,1404,1412,1420,1428,1436,1444,1452,1460,1468,1476,1484,1492,1500,1508,1516,1524,1532,1540,1548,1556,1564,1572,1580,1588,1596,1604,1612,1620,1628,1636,1644,1652,1660,1668,1676,1684],t.t)
 B.qZ=s([1694,1702,1710,1718,1726,1734,1742,1751,1759,1767,1775],t.t)
 B.jZ=s([1785,1793,1801,1809,1817,1825,1833,1841,1849,1857,1865,1873,1881,1889,1897,1905],t.t)
-B.nI=s([1915,1923,1931,1939,1947,1955,1963,1971,1979,1987,1995,2003,2011,2019,2027,2035],t.t)
-B.lH=s([2045,2053,2061,2069,2077,2085,2093,2101,2109,2117,2125,2133,2141,2149,2157,2165,2173,2181,2189,2197,2205,2213,2221,2229,2237,2245,2253,2261,2269,2277,2285,2293,2301,2309,2317,2325],t.t)
+B.nH=s([1915,1923,1931,1939,1947,1955,1963,1971,1979,1987,1995,2003,2011,2019,2027,2035],t.t)
+B.lG=s([2045,2053,2061,2069,2077,2085,2093,2101,2109,2117,2125,2133,2141,2149,2157,2165,2173,2181,2189,2197,2205,2213,2221,2229,2237,2245,2253,2261,2269,2277,2285,2293,2301,2309,2317,2325],t.t)
 B.tG=s([2335,2343,2351,2359,2367,2375,2383,2391,2399,2407,2415,2423,2431,2439],t.t)
 B.tM=s([2448,2456,2464,2472,2480,2488,2496,2504,2512,2520,2528,2536,2544,2552,2560,2568,2576,2584,2592,2600],t.t)
-B.lZ=s([2610,2618,2626,2634,2642,2650,2658,2666,2674,2682,2690,2698,2706,2714,2722,2730,2738,2746,2754,2762,2770,2778,2786,2794,2802,2810],t.t)
-B.n0=s([2820,2828,2836,2844,2852,2860,2868,2876,2884,2892,2900,2908,2916,2924,2932,2940,2948,2956,2964,2972,2980,2988,2996,3004,3012,3020,3028,3036,3044,3052,3060,3068,3076,3084,3092,3100,3108,3116,3124,3132,3140,3148,3156,3164,3172,3180,3188,3196,3204,3212,3220,3228,3236,3244,3252,3260,3268,3276,3284,3292,3300,3308,3316,3324,3332,3340,3348,3356,3364,3372,3380,3388,3396],t.t)
+B.lY=s([2610,2618,2626,2634,2642,2650,2658,2666,2674,2682,2690,2698,2706,2714,2722,2730,2738,2746,2754,2762,2770,2778,2786,2794,2802,2810],t.t)
+B.n_=s([2820,2828,2836,2844,2852,2860,2868,2876,2884,2892,2900,2908,2916,2924,2932,2940,2948,2956,2964,2972,2980,2988,2996,3004,3012,3020,3028,3036,3044,3052,3060,3068,3076,3084,3092,3100,3108,3116,3124,3132,3140,3148,3156,3164,3172,3180,3188,3196,3204,3212,3220,3228,3236,3244,3252,3260,3268,3276,3284,3292,3300,3308,3316,3324,3332,3340,3348,3356,3364,3372,3380,3388,3396],t.t)
 B.l1=s([3406],t.t)
-B.nG=s([3416,3424,3432,3440,3448,3456,3464,3472,3480],t.t)
+B.nF=s([3416,3424,3432,3440,3448,3456,3464,3472,3480],t.t)
 B.pl=s([5,13,19,27,33,39,47,55,63,71,79,87,95,103,111,119],t.t)
-B.nP=s([128,136,144,152,160,168,176,184,192,200],t.t)
-B.mT=s([209,217,225,233,241,249,257,265,273,281],t.t)
-B.ly=s([290,298,306,314,322,328,336,344,352,360,368,376,384,392,400,408,416],t.t)
-B.oo=s([425,433,441,449,457,465,473,481,489,497,505,513,521,529,537,545,553,561,569,577,585,593,601,609,617,625,633,641,649,657,665,673,681,689,697,705,713,721],t.t)
+B.nO=s([128,136,144,152,160,168,176,184,192,200],t.t)
+B.mS=s([209,217,225,233,241,249,257,265,273,281],t.t)
+B.lx=s([290,298,306,314,322,328,336,344,352,360,368,376,384,392,400,408,416],t.t)
+B.on=s([425,433,441,449,457,465,473,481,489,497,505,513,521,529,537,545,553,561,569,577,585,593,601,609,617,625,633,641,649,657,665,673,681,689,697,705,713,721],t.t)
 B.qi=s([731,739,747,755,762,770],t.t)
 B.ks=s([778,786,794,802,810,818,826],t.t)
 B.r4=s([836,844,852,860,868,876,884,892,900,908,916,924,932,940,948,956],t.t)
-B.mc=s([966,974,982],t.t)
+B.mb=s([966,974,982],t.t)
 B.rA=s([991,999,1007,1015,1023,1031,1039,1047,1055,1063],t.t)
 B.k3=s([1072,1080,1088,1096],t.t)
 B.k6=s([1106],t.t)
@@ -61665,62 +61679,62 @@ B.kb=s([1240],t.t)
 B.kc=s([1250,1258],t.t)
 B.tz=s([1268,1276,1284,1323,1331,1339,1347],t.t)
 B.ke=s([1357,1365,1373,1381],t.t)
-B.mX=s([1391,1399,1407,1415,1423,1431,1439,1447,1482],t.t)
+B.mW=s([1391,1399,1407,1415,1423,1431,1439,1447,1482],t.t)
 B.kf=s([1492,1500],t.t)
 B.tN=s([1510,1518,1526,1534,1542,1550,1558,1566],t.t)
 B.tV=s([1576,1584,1592,1600,1608],t.t)
 B.ko=s([1618,1626,1634,1642],t.t)
 B.qq=s([1652,1660,1668,1676,1684,1692,1700,1708,1716,1724],t.t)
 B.ru=s([1733,1741,1749,1757,1765],t.t)
-B.o8=s([1774,1782,1790,1798,1806,1814,1822,1830,1838,1846,1854,1862,1870,1878,1886,1894,1902,1910,1918,1926],t.t)
+B.o7=s([1774,1782,1790,1798,1806,1814,1822,1830,1838,1846,1854,1862,1870,1878,1886,1894,1902,1910,1918,1926],t.t)
 B.kr=s([1936,1944,1952],t.t)
-B.lG=s([1961,1969,1977,1985,1993,2001,2009,2017,2025,2033,2041,2049,2057,2065],t.t)
+B.lF=s([1961,1969,1977,1985,1993,2001,2009,2017,2025,2033,2041,2049,2057,2065],t.t)
 B.tT=s([2075,2083,2091,2099,2107],t.t)
 B.px=s([2117,2125,2133,2141,2149,2157,2165,2173,2181,2189,2197,2205,2213,2221,2229,2237,2245,2253,2261,2269,2277,2285,2293,2301,2309,2317,2325,2333,2341,2349,2357,2365,2373,2381,2389],t.t)
-B.lS=s([2397,2405,2413,2421,2429,2437,2445,2453,2461,2469,2477,2485,2493,2501,2509,2517,2525,2533,2541,2549,2557,2565,2573,2581],t.t)
-B.ox=s([2591,2599,2607,2615,2623,2631,2639,2647,2655,2663,2671,2679,2687,2695,2703,2711,2719,2727,2735,2743,2751],t.t)
+B.lR=s([2397,2405,2413,2421,2429,2437,2445,2453,2461,2469,2477,2485,2493,2501,2509,2517,2525,2533,2541,2549,2557,2565,2573,2581],t.t)
+B.ow=s([2591,2599,2607,2615,2623,2631,2639,2647,2655,2663,2671,2679,2687,2695,2703,2711,2719,2727,2735,2743,2751],t.t)
 B.kN=s([2761,2769],t.t)
-B.o7=s([2778,2786,2794,2802,2810,2818,2826,2834,2842,2850,2858],t.t)
-B.lx=s([2868,2891,2930,2989,3011,3021,3029,3037],t.t)
-B.n7=s([3046,3054,3062,3070,3078,3086,3094,3102,3110],t.t)
+B.o6=s([2778,2786,2794,2802,2810,2818,2826,2834,2842,2850,2858],t.t)
+B.lw=s([2868,2891,2930,2989,3011,3021,3029,3037],t.t)
+B.n6=s([3046,3054,3062,3070,3078,3086,3094,3102,3110],t.t)
 B.kX=s([3120,3128,3136,3144],t.t)
 B.rM=s([3154,3162,3170,3178,3186,3194,3202,3210,3218,3226,3234,3242,3250,3258,3266,3274,3282,3290,3298,3317,3325,3333,3341,3349,3357,3365,3373,3381,3389,3397,3405],t.t)
-B.lJ=s([3414,3422,3430,3438,3446,3454,3462,3470,3478,3486,3494,3502,3510,3518,3526,3534,3542,3550,3558,3566,3574,3582,3590,3598,3606,3614,3622],t.t)
-B.mW=s([3632,3640,3648,3656,3664,3672,3680,3688,3696,3704],t.t)
-B.ms=s([3714,3722,3730,3738,3746,3754,3762,3770,3778,3786,3794,3802,3810,3818],t.t)
+B.lI=s([3414,3422,3430,3438,3446,3454,3462,3470,3478,3486,3494,3502,3510,3518,3526,3534,3542,3550,3558,3566,3574,3582,3590,3598,3606,3614,3622],t.t)
+B.mV=s([3632,3640,3648,3656,3664,3672,3680,3688,3696,3704],t.t)
+B.mr=s([3714,3722,3730,3738,3746,3754,3762,3770,3778,3786,3794,3802,3810,3818],t.t)
 B.kt=s([3828,3836,3844,3852,3860,3868],t.t)
 B.lh=s([3878,3886,3894],t.t)
 B.lj=s([3947,3955],t.t)
 B.lk=s([3965,3973],t.t)
 B.ll=s([3983,3991,3999],t.t)
-B.ls=s([4009],t.t)
-B.oH=s([4018,4026,4048,4056,4064,4090],t.t)
+B.lr=s([4009],t.t)
+B.oG=s([4018,4026,4048,4056,4064,4090],t.t)
 B.oP=s([4100,4108,4116,4124,4132,4140,4148,4156,4164,4172],t.t)
 B.pq=s([4181,4189,4197,4205,4213,4221,4229,4237,4245,4253],t.t)
-B.m3=s([7,22,30,38,46,54,62,70,78,86,94,102,110,118,126,134,142,150,158,166,174,182,190,198,206,214,222,230,238,246,254,262],t.t)
-B.nd=s([272,280,288,296,304,312,320,328,336,344,352,360,368,376],t.t)
+B.m2=s([7,22,30,38,46,54,62,70,78,86,94,102,110,118,126,134,142,150,158,166,174,182,190,198,206,214,222,230,238,246,254,262],t.t)
+B.nc=s([272,280,288,296,304,312,320,328,336,344,352,360,368,376],t.t)
 B.lg=s([386,394,402],t.t)
 B.rN=s([412,420,428,436,444],t.t)
-B.ok=s([454,462,470,478,486,494,502],t.t)
-B.mV=s([512,520,528,536,544,552,560],t.t)
-B.lr=s([570,578,586,594,602,610,618,626],t.t)
-B.lN=s([636,644,662],t.t)
-B.lP=s([672,680,688,696],t.t)
-B.m0=s([706],t.t)
+B.oj=s([454,462,470,478,486,494,502],t.t)
+B.mU=s([512,520,528,536,544,552,560],t.t)
+B.lq=s([570,578,586,594,602,610,618,626],t.t)
+B.lM=s([636,644,662],t.t)
+B.lO=s([672,680,688,696],t.t)
+B.m_=s([706],t.t)
 B.tv=s([716,724,732,740,748,756,764,772],t.t)
-B.m1=s([782],t.t)
+B.m0=s([782],t.t)
 B.u_=s([792,800,808,816,824,832,840,848,856,864,872],t.t)
-B.lo=s([882,890,898,906,914,922,930,938,946],t.t)
+B.ln=s([882,890,898,906,914,922,930,938,946],t.t)
 B.ts=s([956,964,972,980,988,996,1004],t.t)
 B.k0=s([1014,1022,1030],t.t)
-B.nn=s([1040,1048,1056,1064,1072,1080,1088,1096,1104,1112,1120,1128,1136,1144,1152],t.t)
-B.oM=s([1162,1170,1178,1186,1194,1202],t.t)
-B.nF=s([1212,1220,1228,1236,1244,1252,1260,1268,1276],t.t)
+B.nm=s([1040,1048,1056,1064,1072,1080,1088,1096,1104,1112,1120,1128,1136,1144,1152],t.t)
+B.oL=s([1162,1170,1178,1186,1194,1202],t.t)
+B.nE=s([1212,1220,1228,1236,1244,1252,1260,1268,1276],t.t)
 B.oW=s([1286,1294,1302,1310,1318,1326,1334,1342],t.t)
 B.ti=s([1352,1360,1368,1376,1384],t.t)
 B.p4=s([7,15,23,36,44,53,61,69,80,88,110,126,146,167,215,271,279,356,418,458,477,552,681,747,815,823,837],t.t)
-B.m6=s([871,879],t.t)
-B.nv=s([889,903,911,919,929,937,945,956,978,1004,1022,1046,1054,1076,1084,1111,1119,1146,1199,1224,1248,1278,1290,1312,1329,1346,1367,1394,1402,1410,1443,1522,1576,1625,1654,1662,1704,1729,1737,1745,1770,1778,1797,1835,1843,1851],t.t)
+B.m5=s([871,879],t.t)
+B.nu=s([889,903,911,919,929,937,945,956,978,1004,1022,1046,1054,1076,1084,1111,1119,1146,1199,1224,1248,1278,1290,1312,1329,1346,1367,1394,1402,1410,1443,1522,1576,1625,1654,1662,1704,1729,1737,1745,1770,1778,1797,1835,1843,1851],t.t)
 B.kp=s([1862,1870,1885,1893],t.t)
 B.rY=s([1903,1911,1919,1927,1935],t.t)
 B.pH=s([1945,1953,1961,1969,1977,1985,1993,2001,2009,2017,2025,2033,2041,2049,2057,2065,2073,2081,2089],t.t)
@@ -61729,7 +61743,7 @@ B.kE=s([2578,2586],t.t)
 B.jQ=s([2596,2604,2612,2620,2628,2636],t.t)
 B.kH=s([2645,2653,2661],t.t)
 B.kI=s([2671],t.t)
-B.ln=s([2680,2688,2696,2704,2712,2720,2728,2736,2744,2752,2760,2768,2776,2784,2792,2800,2808,2816,2824,2832,2840,2848,2856,2864,2872],t.t)
+B.lm=s([2680,2688,2696,2704,2712,2720,2728,2736,2744,2752,2760,2768,2776,2784,2792,2800,2808,2816,2824,2832,2840,2848,2856,2864,2872],t.t)
 B.kO=s([2882,2890],t.t)
 B.kP=s([2900,2908],t.t)
 B.kQ=s([2918],t.t)
@@ -61744,22 +61758,22 @@ B.l0=s([3389,3397],t.t)
 B.l2=s([3407,3415],t.t)
 B.l3=s([3425,3433,3441,3449],t.t)
 B.l4=s([3459,3467],t.t)
-B.mQ=s([3477,3485,3493,3501,3509,3517,3525,3533,3541,3549],t.t)
+B.mP=s([3477,3485,3493,3501,3509,3517,3525,3533,3541,3549],t.t)
 B.l6=s([3559,3567],t.t)
 B.l7=s([3577],t.t)
 B.l8=s([3587,3595,3603],t.t)
 B.qW=s([3613,3621,3629,3637,3645,3653,3661,3669,3677,3685,3693,3701,3709,3717,3725,3733,3771,3803],t.t)
 B.lf=s([3813,3821,3829,3837],t.t)
 B.kG=s([3847,3855,3863,3871,3879,3887,3895,3903,3911,3919,3927,3935,3943,3951,3959,3967,3975,3983,3991,3999,4007,4015,4023,4031,4039,4047,4055,4063,4071,4079,4087,4095,4103],t.t)
-B.nC=s([4113,4121,4129,4137,4145,4153,4161,4169,4177,4185,4193,4201,4209,4217,4225,4233],t.t)
-B.lu=s([4243,4251,4259],t.t)
-B.np=s([4269,4277,4285,4293,4299,4307,4315,4323,4331],t.t)
-B.nU=s([4341,4349,4357,4365,4373,4381,4389,4397,4405,4413,4421,4429,4437],t.t)
-B.ou=s([4446,4454,4462,4470,4479,4487,4495,4503,4511,4519,4527,4535,4543,4551,4559,4567],t.t)
+B.nB=s([4113,4121,4129,4137,4145,4153,4161,4169,4177,4185,4193,4201,4209,4217,4225,4233],t.t)
+B.lt=s([4243,4251,4259],t.t)
+B.no=s([4269,4277,4285,4293,4299,4307,4315,4323,4331],t.t)
+B.nT=s([4341,4349,4357,4365,4373,4381,4389,4397,4405,4413,4421,4429,4437],t.t)
+B.ot=s([4446,4454,4462,4470,4479,4487,4495,4503,4511,4519,4527,4535,4543,4551,4559,4567],t.t)
 B.qj=s([4577,4585,4593,4601,4609,4617,4625,4633,4641,4649,4657,4665,4673,4681,4689,4697,4716,4724,4732,4740,4748,4756,4764,4772,4780,4788,4796,4804,4812,4820,4828,4836,4844,4852,4860,4868,4876,4884,4892,4900,4908,4916,4924,4932,4940,4948,4956,4964,4972,4980,4988,4996,5004,5012,5020,5028,5036,5044,5052,5060],t.t)
-B.m_=s([5070,5078,5086,5094,5102,5110,5118,5126,5134,5142,5150,5158,5166,5174,5182,5190,5198,5206,5214,5222,5230,5238,5246,5254,5262,5270,5278,5286,5294,5302,5310,5318,5326],t.t)
+B.lZ=s([5070,5078,5086,5094,5102,5110,5118,5126,5134,5142,5150,5158,5166,5174,5182,5190,5198,5206,5214,5222,5230,5238,5246,5254,5262,5270,5278,5286,5294,5302,5310,5318,5326],t.t)
 B.qV=s([5336,5344,5352,5360,5368,5376,5384,5392,5400,5408,5416],t.t)
-B.uh=new A.O(B.zP,[B.lb,B.oS,B.ob,B.nN,B.o9,B.rL,B.kl,B.qT,B.oZ,B.mJ,B.o0,B.kz,B.kA,B.oE,B.kB,B.kC,B.rp,B.op,B.kD,B.lM,B.oT,B.kF,B.to,B.kJ,B.kK,B.kL,B.kM,B.rn,B.qE,B.lR,B.of,B.l5,B.rk,B.l9,B.ta,B.nS,B.ld,B.k_,B.li,B.n8,B.tL,B.lt,B.tE,B.nh,B.tK,B.l_,B.la,B.lc,B.og,B.lp,B.lv,B.nH,B.lz,B.lC,B.qt,B.tY,B.mt,B.me,B.p2,B.k2,B.k4,B.nV,B.mv,B.qZ,B.jZ,B.nI,B.lH,B.tG,B.tM,B.lZ,B.n0,B.l1,B.nG,B.pl,B.nP,B.mT,B.ly,B.oo,B.qi,B.ks,B.r4,B.mc,B.rA,B.k3,B.k6,B.t6,B.ka,B.kb,B.kc,B.tz,B.ke,B.mX,B.kf,B.tN,B.tV,B.ko,B.qq,B.ru,B.o8,B.kr,B.lG,B.tT,B.px,B.lS,B.ox,B.kN,B.o7,B.lx,B.n7,B.kX,B.rM,B.lJ,B.mW,B.ms,B.kt,B.lh,B.lj,B.lk,B.ll,B.ls,B.oH,B.oP,B.pq,B.m3,B.nd,B.lg,B.rN,B.ok,B.mV,B.lr,B.lN,B.lP,B.m0,B.tv,B.m1,B.u_,B.lo,B.ts,B.k0,B.nn,B.oM,B.nF,B.oW,B.ti,B.p4,B.m6,B.nv,B.kp,B.rY,B.pH,B.pg,B.kE,B.jQ,B.kH,B.kI,B.ln,B.kO,B.kP,B.kQ,B.kU,B.rZ,B.rK,B.pJ,B.le,B.kY,B.kZ,B.l0,B.l2,B.l3,B.l4,B.mQ,B.l6,B.l7,B.l8,B.qW,B.lf,B.kG,B.nC,B.lu,B.np,B.nU,B.ou,B.qj,B.m_,B.qV],t.SQ)
+B.uh=new A.O(B.zP,[B.lb,B.oS,B.oa,B.nM,B.o8,B.rL,B.kl,B.qT,B.oZ,B.mI,B.o_,B.kz,B.kA,B.oD,B.kB,B.kC,B.rp,B.oo,B.kD,B.lL,B.oT,B.kF,B.to,B.kJ,B.kK,B.kL,B.kM,B.rn,B.qE,B.lQ,B.oe,B.l5,B.rk,B.l9,B.ta,B.nR,B.ld,B.k_,B.li,B.n7,B.tL,B.ls,B.tE,B.ng,B.tK,B.l_,B.la,B.lc,B.of,B.lo,B.lu,B.nG,B.ly,B.lB,B.qt,B.tY,B.ms,B.md,B.p2,B.k2,B.k4,B.nU,B.mu,B.qZ,B.jZ,B.nH,B.lG,B.tG,B.tM,B.lY,B.n_,B.l1,B.nF,B.pl,B.nO,B.mS,B.lx,B.on,B.qi,B.ks,B.r4,B.mb,B.rA,B.k3,B.k6,B.t6,B.ka,B.kb,B.kc,B.tz,B.ke,B.mW,B.kf,B.tN,B.tV,B.ko,B.qq,B.ru,B.o7,B.kr,B.lF,B.tT,B.px,B.lR,B.ow,B.kN,B.o6,B.lw,B.n6,B.kX,B.rM,B.lI,B.mV,B.mr,B.kt,B.lh,B.lj,B.lk,B.ll,B.lr,B.oG,B.oP,B.pq,B.m2,B.nc,B.lg,B.rN,B.oj,B.mU,B.lq,B.lM,B.lO,B.m_,B.tv,B.m0,B.u_,B.ln,B.ts,B.k0,B.nm,B.oL,B.nE,B.oW,B.ti,B.p4,B.m5,B.nu,B.kp,B.rY,B.pH,B.pg,B.kE,B.jQ,B.kH,B.kI,B.lm,B.kO,B.kP,B.kQ,B.kU,B.rZ,B.rK,B.pJ,B.le,B.kY,B.kZ,B.l0,B.l2,B.l3,B.l4,B.mP,B.l6,B.l7,B.l8,B.qW,B.lf,B.kG,B.nB,B.lt,B.no,B.nT,B.ot,B.qj,B.lZ,B.qV],t.SQ)
 B.wF={he:0,fa:1,la:2,ar:3}
 B.fr=new A.bQ("nlp-he-v3-distilled","CrispNLP v3 distilled (Hebrew)",9,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/he_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a")
 B.fw=new A.bQ("nlp-fa-v3-distilled","CrispNLP v3 distilled (Persian)",9,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/fa_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4")
@@ -61767,12 +61781,12 @@ B.fq=new A.bQ("nlp-la-v3-distilled","CrispNLP v3 distilled (Latin)",6,"MIT","Cri
 B.fo=new A.bQ("nlp-ar-v3-distilled","CrispNLP v3 distilled (Arabic)",13,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/ar_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe")
 B.ui=new A.O(B.wF,[B.fr,B.fw,B.fq,B.fo],t.S8)
 B.yl={"mohtasham.divan":0,"saeb.divan":1}
-B.xu={Tj:0}
+B.xv={Tj:0}
 B.dL=new A.h("tarkib","\u062a\u0631\u06a9\u06cc\u0628\u200c\u0628\u0646\u062f\u0647\u0627")
-B.v6=new A.O(B.xu,[B.dL],t.dM)
-B.xv={Tk:0}
+B.v6=new A.O(B.xv,[B.dL],t.dM)
+B.xw={Tk:0}
 B.Bi=new A.h("takbeyt","\u062a\u06a9\u200c\u0628\u06cc\u062a\u0647\u0627\u06cc \u0628\u0631\u06af\u0632\u06cc\u062f\u0647")
-B.uY=new A.O(B.xv,[B.Bi],t.dM)
+B.uY=new A.O(B.xw,[B.Bi],t.dM)
 B.uj=new A.O(B.yl,[B.v6,B.uY],A.av("O<c,F<c,+(c,c)>>"))
 B.Co=new A.h("VE CAELESTI HIERARCHIA.","DE C\xc6LESTI HIERARCHIA.")
 B.Bh=new A.h("FRQLOGVS.","PROLOGVS.")
@@ -61783,8 +61797,8 @@ B.Cw=new A.h(". D.ALBERTI MAGNE","D. ALBERTI MAGNI,")
 B.BK=new A.h("prologfs.","PROLOGVS.")
 B.uk=new A.bE([14,B.Co,15,B.Bh,3789,B.A9,5729,B.Bv,6096,B.C0,8278,B.Cw,8284,B.BK],t.dX)
 B.ul=new A.bE(["0001","Apollonius Rhodius","0002","Theognis","0003","Thucydides","0004","Diogenes Laertius","0005","Theocritus","0006","Euripides","0009","Sappho","0012","Homer","0022","Nicander of Colophon","0035","Moschus","0059","Plato","0061","Pseudo-Lucian","0085","Aeschylus","0091","Xenocritus","0096","Aesop","0101","Aceratus","0102","Adaeus","0103","Aemilianus","0104","Aeschines","0105","Agis","0106","Alcaeus Messenius","0107","Alexander","0108","Alpheus","0109","Ammianus Epigrammaticus","0110","Ammonides","0111","Andronicus Epigrammaticus","0112","Antiochus Epigrammaticus","0113","Antipater Sidonius","0114","Antipater Thessalonicensis","0117","Antiphanes Macedo","0118","Antiphilus","0119","Antistius","0120","Antonius Epigrammaticus","0121","Anyte","0122","Apollinarius","0124","Apollonides Epigrammaticus","0126","Archias","0131","Archimelus","0132","Marcus Argentarius","0133","Aristodicus","0134","Ariston Epigrammaticus","0135","Artemidorus Epigrammaticus","0137","Asclepiades","0140","Automedon","0141","Athenaeus","0142","Athenaeus","0143","Lollius Bassus","0144","Besantinus","0145","Bianor","0146","Boethus","0147","Calleas","0148","Callicter","0149","Capito Epigrammaticus","0150","Carphyllides","0151","Cerealius","0152","Chaeremon Epigrammaticus","0153","Cornelius Longinus","0154","Crinagoras","0156","Cyllenius","0157","Cyrillus Epigrammaticus","0158","Damagetus","0159","Demetrius Epigrammaticus","0160","Demiurgus","0161","Democritus Epigrammaticus","0162","Julius Diocles","0163","Diodorus","0164","Diodorus Zonas","0165","Diodorus","0166","Diodorus","0167","Dionysius","0168","Dionysius","0169","Dionysius","0170","Dionysius","0171","Dionysius Sophista","0172","Diophanes","0173","Dioscorides Epigrammaticus","0174","Diotimus","0175","Diotimus","0176","Diotimus","0177","Diphilus Epigrammaticus","0178","Duris Epigrammaticus","0179","Epigonus","0180","Erycius","0181","Etruscus","0182","Euenus","0183","Euenus","0184","Eugenes","0185","Euodus","0186","Fronto","0187","Gaetulicus II","0188","Gaetulicus I","0189","Gallus","0190","Gauradas","0191","Germanicus","0192","Glaucus","0193","Glaucus","0194","Glycon","0195","Hadrianus Caesar","0196","Hecataeus Epigrammaticus","0198","Hedylus","0199","Bacchylides","0208","Dosiadas","0211","Simias","0215","Antagoras","0216","Alexander","0218","Nicaenetus","0219","Rhianus","0220","Moero","0221","Euphorion","0232","Archilochus","0237","Anacreon","0239","Antimachus","0245","Demodocus","0255","Mimnermus","0259","Scythinus Epigrammaticus","0261","Simonides","0265","Timocreon","0267","Xenophanes","0268","Mesomedes","0274","Secundus","0288","Pisander","0289","Ammonius Epigrammaticus","0336","Crates","0363","Claudius Ptolemaeus","0487","Philemon","0533","Callimachus","0541","Menander","0568","Antigonus","0570","Archelaus","0590","Zenodotus","0596","Zenobius Epigrammaticus","0600","Zenodotus","0631","Pittacus","0632","Pythagoras","0638","Philostratus the Athenian","0653","Aratus","0658","Heliodorus","0679","Aeschrion","0959","Magnus Epigrammaticus","1274","Cleobulus","1290","Crates","1342","Empedocles","1355","Erinna","1391","Hegemon","1396","Hegesippus Epigrammaticus","1401","Helladius","1410","Heraclides Epigrammaticus","1415","Heraclitus Epigrammaticus","1422","Hermocreon","1423","Hermodorus","1440","Honestus","1446","Ion Epigrammaticus","1449","Isidorus Aegeates","1457","Julius Leonidas","1458","Leonidas Tarentinus","1468","Lucillius","1472","Lysistratus","1473","Macedonius I","1474","Quintus Maecius","1492","Meleager","1501","Menecrates","1502","Menecrates","1513","Mnasalces","1518","Quintus Mucius Scaevola","1519","Mundus Munatius","1520","Musicius","1522","Myrinus","1528","Nestor","1531","Nicarchus I","1532","Nicarchus II","1533","Nicias","1536","Nicodemus","1537","Nicomachus Epigrammaticus","1540","Nossis","1543","Numenius Epigrammaticus","1548","Oenomaus of Gadara","1554","Pamphilus Epigrammaticus","1556","Pancrates","1563","Parmenion","1565","Parmeniscus Epigrammaticus","1573","Peritas","1575","Perses","1577","Phaedimus","1579","Phaennus","1581","Phalaecus","1582","Phanias Epigrammaticus","1589","Philippus Thessalonicensis","1592","Philitas","1593","Philo Epigrammaticus","1595","Philodemus","1601","Philoxenus Epigrammaticus","1604","Phocylides","1610","Pinytus Epigrammaticus","1612","Piso","1614","Plato Junior","1616","Polemon I","1618","Pollianus","1620","Julius Polyaenus","1621","Polyaenus Epigrammaticus","1628","Polystratus","1631","Pompeius Macer Junior","1632","Posidippus","1640","Ptolemaeus Epigrammaticus","1653","Rarus","1656","Rufinus Epigrammaticus","1658","Samus","1659","Satrius","1660","Satyrus Epigrammaticus","1668","Serapion Epigrammaticus","1673","Simmias Epigrammaticus","1677","Socrates Epigrammaticus","1692","Speusippus","1694","Statyllius Flaccus","1697","Straton Sardianus","1707","Antonius Thallus","1708","Theaetetus Cyrenaeus","1715","Theodoridas","1716","Theodorus","1717","Theodorus","1730","Thyillus","1731","Thymocles","1735","Timon","1739","Trajan","1740","Tryphon Epigrammaticus","1742","Tullius Geminus","1743","Tullius Laurea","1744","Tymnes","1745","Tullius Sabinus","1755","Zosimus Epigrammaticus","1865","Antipater","2003","Julian, Emperor of Rome","2006","Synesius of Cyrene","2022","Gregory of Nazianzus","2033","Theon of Alexandria","2045","Nonnus of Panopolis","2058","Philostorgius","2119","Christodorus","2122","Asinius Quadratus","2123","Palladas","2124","Phocas Diaconus","2125","Theodoretus Epigrammaticus","2126","Tiberius Epigrammaticus","2127","Troilus","2128","Diogenes Epigrammaticus","2129","Eupithius","2130","Arethas","2131","Philiscus Epigrammaticus","2200","Libanius","4023","Ablabius","4024","Agathias Scholasticus","4028","Stephanus Epigrammaticus","4035","Arabius","4036","Proclus","4039","Paulus Silentiarius","4041","Rufinus Domesticus","4042","Sophronius Hierosolymitanus","4043","Synesius","4044","Theaetetus Scholasticus","4045","Theodorus","4046","Theophanes Confessor","4047","Theosebeia","4048","Thomas","4049","Thomas","4050","Julianus Aegyptius","4051","Joannes Barbucallus","4052","Isidorus","4053","Julianus","4054","Julianus","4055","Flavius Cyrus","4056","Claudian","4057","Claudianus Epigrammaticus","4058","Cometas Chartularius","4059","Cometas Grammaticus","4060","Cometas Scholasticus","4061","Cosmas Indicopleustes","4062","Leontius Minotaurus","4063","Eratosthenes Scholasticus","4064","Macedonius Consul","4066","Damascius","4067","Damocharis","4068","Eutolmius","4069","Gabrielius","4070","Germanus Epigrammaticus","4071","Irenaeus Epigrammaticus","4073","Marianus","4074","Marinus","4075","Marinus, 5th century","4076","Menander Protector","4077","Metrodorus Epigrammaticus","4078","Michaelius","4079","Neilus","9005","Anastasius Traulus","9011","Ignatius","9012","Ignatius","9013","Constantinus Cephalas","9014","Constantinus","9015","Constantinus","9016","Leo Philosophus","9017","Michael Epigrammaticus","herodicus-bio-2","Herodicus","panteleus-bio-1","Panteleus"],A.av("bE<c,c>"))
-B.x2={adjective:0,adverb:1,article:2,conjunction:3,interjection:4,numeral:5,particle:6,preposition:7,pronoun:8,proper:9,irregular:10,exclam:11}
-B.un=new A.O(B.x2,["adj","adv","det","conj","intj","num","ptcl","prep","pron","name","","intj"],t.w)
+B.x3={adjective:0,adverb:1,article:2,conjunction:3,interjection:4,numeral:5,particle:6,preposition:7,pronoun:8,proper:9,irregular:10,exclam:11}
+B.un=new A.O(B.x3,["adj","adv","det","conj","intj","num","ptcl","prep","pron","name","","intj"],t.w)
 B.Dg=new A.V("Titulus",4,"BEATI")
 B.Dy=new A.V("Index distinctionum",6,"INDE")
 B.D2=new A.V("Prologus",20,"D. ALBERTI MAGNI,")
@@ -61843,8 +61857,8 @@ B.up=new A.bE([0,B.Dg,17,B.Dy,966,B.D2,994,B.D3,1070,B.D_,1602,B.DK,2077,B.Dp,28
 B.wy={"N-":0,NP:1,"V-":2,RA:3,"C-":4,"P-":5,"A-":6,"D-":7,"X-":8,"I-":9,RP:10,RR:11,RD:12,RI:13}
 B.uq=new A.O(B.wy,["noun","noun","verb","det","conj","prep","adj","adv","ptcl","intj","pron","pron","pron","pron"],t.w)
 B.zk={greek:0,hebrew:1,arabic:2,latin:3,german:4,other:5}
-B.mb=s([963],t.t)
-B.vF=new A.bE([962,B.mb],t.lz)
+B.ma=s([963],t.t)
+B.vF=new A.bE([962,B.ma],t.lz)
 B.kg=s([1499],t.t)
 B.kh=s([1502],t.t)
 B.ki=s([1504],t.t)
@@ -61868,19 +61882,19 @@ B.ce=s([57],t.t)
 B.vh=new A.bE([1649,B.km,1609,B.c0,1740,B.c0,1705,B.kn,1577,B.aB,1749,B.aB,1729,B.aB,1726,B.aB,1776,B.c4,1777,B.c5,1778,B.c6,1779,B.c7,1780,B.c9,1781,B.ca,1782,B.cb,1783,B.cc,1784,B.cd,1785,B.ce,1632,B.c4,1633,B.c5,1634,B.c6,1635,B.c7,1636,B.c9,1637,B.ca,1638,B.cb,1639,B.cc,1640,B.cd,1641,B.ce],t.lz)
 B.k1=s([105],t.t)
 B.k9=s([117],t.t)
-B.md=s([97,101],t.t)
+B.mc=s([97,101],t.t)
 B.k7=s([111,101],t.t)
 B.bc=s([115],t.t)
-B.uL=new A.bE([106,B.k1,118,B.k9,230,B.md,339,B.k7,383,B.bc],t.lz)
+B.uL=new A.bE([106,B.k1,118,B.k9,230,B.mc,339,B.k7,383,B.bc],t.lz)
 B.c_=s([114],t.t)
 B.k8=s([115,115],t.t)
 B.vD=new A.bE([383,B.bc,42843,B.c_,223,B.k8],t.lz)
 B.v2=new A.bE([383,B.bc,42843,B.c_],t.lz)
 B.ur=new A.O(B.zk,[B.vF,B.uK,B.vh,B.uL,B.vD,B.v2],A.av("O<c,F<b,i<b>>>"))
 B.wM={"\u0309":0,"\u0313":1}
-B.mY=s(["ur","er","re","ir","or"],t.s)
-B.mm=s(["er","e","re","ur","ir","el","uod","or"],t.s)
-B.cU=new A.O(B.wM,[B.mY,B.mm],t.AH)
+B.mX=s(["ur","er","re","ir","or"],t.s)
+B.ml=s(["er","e","re","ur","ir","el","uod","or"],t.s)
+B.cU=new A.O(B.wM,[B.mX,B.ml],t.AH)
 B.zs={a:0,b:1,g:2,d:3,e:4,z:5,h:6,q:7,i:8,k:9,l:10,m:11,n:12,c:13,o:14,p:15,r:16,s:17,j:18,t:19,u:20,f:21,x:22,y:23,w:24,v:25}
 B.us=new A.O(B.zs,["\u03b1","\u03b2","\u03b3","\u03b4","\u03b5","\u03b6","\u03b7","\u03b8","\u03b9","\u03ba","\u03bb","\u03bc","\u03bd","\u03be","\u03bf","\u03c0","\u03c1","\u03c3","\u03c2","\u03c4","\u03c5","\u03c6","\u03c7","\u03c8","\u03c9","\u03dd"],t.w)
 B.yY={"tlg0008.tlg001.perseus-grc3":0,"tlg0008.tlg001.perseus-grc4":1,"phi1254.phi001.perseus-lat2":2}
@@ -61909,8 +61923,8 @@ B.wk={cls:0,separator:1,sep:2,unknown:3,padding:4}
 B.uC=new A.O(B.wk,["[CLS]","[SEP]","[SEP]","[UNK]","[PAD]"],t.w)
 B.zQ={"0":0,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"+":10,"-":11}
 B.uD=new A.O(B.zQ,["\u2080","\u2081","\u2082","\u2083","\u2084","\u2085","\u2086","\u2087","\u2088","\u2089","\u208a","\u208b"],t.w)
-B.xn={amp:0,lt:1,gt:2,quot:3,apos:4,"#39":5,nbsp:6,shy:7}
-B.uE=new A.O(B.xn,["&","<",">",'"',"'","'","\xa0",""],t.w)
+B.xo={amp:0,lt:1,gt:2,quot:3,apos:4,"#39":5,nbsp:6,shy:7}
+B.uE=new A.O(B.xo,["&","<",">",'"',"'","'","\xa0",""],t.w)
 B.zK={"\u0646\u0628\u0648\u0629":0,"\u0646\u0628\u0648\u0621\u0629":1,"\u0646\u0628\u064a":2,"\u0646\u0628\u064a\u0621":3,"\u0627\u0646\u0628\u064a\u0627\u0621":4,"\u0646\u0628\u064a\u0648\u0646":5,"\u0646\u0628\u064a\u064a\u0646":6,"\u0631\u0633\u0627\u0644\u0629":7,"\u0631\u0633\u0627\u064a\u0644":8,"\u0631\u0633\u0648\u0644":9,"\u0636\u0644\u0627\u0644\u0629":10,"\u0636\u0644\u0627\u0644\u0627\u062a":11,"\u064a\u0642\u064a\u0646":12,"\u062d\u0642\u064a\u0642\u0629":13,"\u062d\u0642\u0627\u064a\u0642":14,"\u0628\u0631\u0647\u0627\u0646":15,"\u0628\u0631\u0627\u0647\u064a\u0646":16,"\u062f\u0644\u064a\u0644":17,"\u0627\u062f\u0644\u0629":18,"\u062f\u0644\u0627\u064a\u0644":19}
 B.dU=new A.dM(["Prophecy or prophethood, the office or gift of a prophet.","\u0646\u064f\u0628\u064f\u0648\u064e\u0651\u0629","\u0646\u0628\u0648\u0621\u0629","NOUN","\u0646\u0628\u0623",u.O,"\u0646\u064e\u0628\u064e\u0623"])
 B.al=new A.dM(["A prophet.","\u0646\u064e\u0628\u0650\u064a\u0651","\u0646\u0628\u064a","NOUN","\u0646\u0628\u0623",u.O,"\u0646\u064e\u0628\u064e\u0623"])
@@ -62005,10 +62019,10 @@ B.t3=s(["respondit"],t.s)
 B.uF=new A.O(B.wR,[B.t7,B.t9,B.t8,B.qx,B.qw,B.pC,B.rz,B.r5,B.rG,B.cH,B.rE,B.rt,B.cQ,B.rS,B.cJ,B.cJ,B.rO,B.bh,B.pB,B.cu,B.cu,B.pE,B.cL,B.cL,B.qz,B.qB,B.qD,B.pN,B.rF,B.rI,B.qc,B.qM,B.qb,B.cE,B.cF,B.cF,B.rc,B.qe,B.cs,B.ps,B.cq,B.p9,B.q9,B.qg,B.tC,B.cP,B.cP,B.tj,B.tk,B.cK,B.rU,B.bi,B.te,B.pD,B.pF,B.cM,B.cM,B.qL,B.pa,B.cz,B.cz,B.pr,B.ri,B.tB,B.ry,B.r9,B.tn,B.tm,B.tb,B.tf,B.pe,B.cE,B.re,B.pG,B.bi,B.bi,B.cH,B.qC,B.qA,B.cq,B.rV,B.cK,B.bh,B.rD,B.qr,B.tg,B.rP,B.bh,B.rQ,B.cs,B.qy,B.po,B.pp,B.cQ,B.aF,B.aF,B.aF,B.aF,B.t3],t.AH)
 B.yL={Zeraim:0,Moed:1,Nashim:2,Nezikin:3,Kodashim:4,Tahorot:5}
 B.uG=new A.O(B.yL,["Berakhot,Peah,Demai,Kilayim,Sheviit,Terumot,Maasrot,Maaser Sheni,Challah,Orlah,Bikkurim","Shabbat,Eruvin,Pesachim,Shekalim,Yoma,Sukkah,Beitzah,Rosh Hashanah,Taanit,Megillah,Moed Katan,Chagigah","Yevamot,Ketubot,Nedarim,Nazir,Sotah,Gittin,Kiddushin","Bava Kamma,Bava Metzia,Bava Batra,Sanhedrin,Makkot,Shevuot,Eduyot,Avodah Zarah,Avot,Horayot","Zevachim,Menachot,Chullin,Bekhorot,Arakhin,Temurah,Keritot,Meilah,Tamid,Middot,Kinnim","Kelim,Oholot,Negaim,Parah,Tahorot,Mikvaot,Niddah,Makhshirin,Zavim,Tevul Yom,Yadayim,Oktzin"],t.w)
-B.xm={"\u03b1\u03c5\u03c4\u03bf\u03c5":0,"\u03b1\u03bd\u03b5\u03c0\u03b9\u03b3\u03c1\u03b1\u03c6\u03bf\u03c5":1,"\u03b1\u03bd\u03b5\u03c0\u03b9\u03b3\u03c1\u03b1\u03c6\u03bf\u03bd":2,"\u03c3\u03c7\u03bf\u03bb\u03b9\u03bf\u03bd":3,"\u03b1\u03bb\u03bb\u03bf\u03c3":4,"\u03b1\u03bb\u03bb\u03c9\u03c3":5,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c5":6,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c3":7,"\u03b9\u03c9\u03b1\u03bd\u03bd\u03bf\u03c5":8,"\u03b9\u03c9\u03b1\u03bb\u03bb\u03bf\u03c5":9,"\u03b9\u03c9\u03b1\u03bd\u03bd\u03b7\u03c3":10,"\u03ba\u03c5\u03c1\u03b9\u03bb\u03bb\u03bf\u03c5":11,"\u03ba\u03c5\u03c1\u03b9\u03bb\u03bb\u03bf\u03c3":12,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b7\u03c4\u03bf\u03c5":13,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b9\u03c4\u03bf\u03c5":14,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b7\u03c4\u03bf\u03c3":15,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03bf\u03c5":16,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03bf\u03c3":17,"\u03b1\u03bc\u03bc\u03c9\u03bd\u03b9\u03bf\u03c5":18,"\u03c9\u03c1\u03b9\u03b3\u03b5\u03bd\u03bf\u03c5\u03c3":19,"\u03c9\u03c1\u03b9\u03b3\u03b5\u03bd\u03b7\u03c3":20,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03b9\u03b1\u03bd\u03bf\u03c5":21,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03b9\u03b1\u03bd\u03bf\u03c3":22,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03bf\u03c5":23,"\u03b3\u03b5\u03bd\u03bd\u03b1\u03b4\u03b9\u03bf\u03c5":24,"\u03c6\u03c9\u03c4\u03b9\u03bf\u03c5":25,"\u03b1\u03c0\u03bf\u03bb\u03b9\u03bd\u03b1\u03c1\u03b9\u03bf\u03c5":26,"\u03b1\u03c0\u03bf\u03bb\u03bb\u03b9\u03bd\u03b1\u03c1\u03b9\u03bf\u03c5":27,"\u03b4\u03b9\u03b4\u03c5\u03bc\u03bf\u03c5":28,"\u03bf\u03b9\u03ba\u03bf\u03c5\u03bc\u03b5\u03bd\u03b9\u03bf\u03c5":29,"\u03b4\u03b9\u03bf\u03b4\u03c9\u03c1\u03bf\u03c5":30,"\u03b5\u03c5\u03c3\u03b5\u03b2\u03b9\u03bf\u03c5":31,"\u03b5\u03c5\u03c3\u03b5\u03b2\u03b9\u03bf\u03c3":32,"\u03b2\u03b1\u03c3\u03b9\u03bb\u03b5\u03b9\u03bf\u03c5":33,"\u03b9\u03c3\u03b9\u03b4\u03c9\u03c1\u03bf\u03c5":34,"\u03c4\u03b9\u03c4\u03bf\u03c5":35,"\u03b1\u03b8\u03b1\u03bd\u03b1\u03c3\u03b9\u03bf\u03c5":36,"\u03ba\u03bb\u03b7\u03bc\u03b5\u03bd\u03c4\u03bf\u03c3":37,"\u03bc\u03b1\u03be\u03b9\u03bc\u03bf\u03c5":38,"\u03b3\u03c1\u03b7\u03b3\u03bf\u03c1\u03b9\u03bf\u03c5":39,"\u03b3\u03c1\u03b7\u03b3\u03bf\u03c1\u03b9\u03bf\u03c3":40,"\u03b5\u03b9\u03c1\u03b7\u03bd\u03b1\u03b9\u03bf\u03c5":41,"\u03b1\u03ba\u03b1\u03ba\u03b9\u03bf\u03c5":42,"\u03b7\u03c3\u03c5\u03c7\u03b9\u03bf\u03c5":43,"\u03bc\u03b5\u03b8\u03bf\u03b4\u03b9\u03bf\u03c5":44,"\u03b4\u03b9\u03bf\u03bd\u03c5\u03c3\u03b9\u03bf\u03c5":45,"\u03b5\u03c0\u03b9\u03c6\u03b1\u03bd\u03b9\u03bf\u03c5":46,"\u03b9\u03bf\u03c5\u03c3\u03c4\u03b9\u03bd\u03bf\u03c5":47,"\u03b8\u03b1\u03bb\u03b1\u03c3\u03c3\u03b9\u03bf\u03c5":48}
-B.cW=new A.O(B.xm,["=","-","-","-","-","-","John Chrysostom","John Chrysostom","John Chrysostom","John Chrysostom","John Chrysostom","Cyril of Alexandria","Cyril of Alexandria","Theodoret of Cyrus","Theodoret of Cyrus","Theodoret of Cyrus","Theodore of Mopsuestia","Theodore of Mopsuestia","Ammonius of Alexandria","Origen","Origen","Severian of Gabala","Severian of Gabala","Severus of Antioch","Gennadius of Constantinople","Photius","Apollinaris of Laodicea","Apollinaris of Laodicea","Didymus the Blind","Oecumenius","Diodore of Tarsus","Eusebius of Caesarea","Eusebius of Caesarea","Basil of Caesarea","Isidore of Pelusium","Titus of Bostra","Athanasius of Alexandria","Clement of Alexandria","Maximus Confessor","Gregory","Gregory","Irenaeus of Lyon","Acacius of Caesarea","Hesychius of Jerusalem","Methodius","Dionysius","Epiphanius","Justin Martyr","Thalassius"],t.w)
-B.xb={N:0,A:1,T:2,V:3,ADV:4,PREP:5,CONJ:6,COND:7,PRT:8,INJ:9,P:10,R:11,C:12,D:13,K:14,I:15,X:16,Q:17,F:18,S:19}
-B.uH=new A.O(B.xb,["noun","adj","det","verb","adv","prep","conj","conj","ptcl","intj","pron","pron","pron","pron","pron","pron","pron","pron","pron","pron"],t.w)
+B.xn={"\u03b1\u03c5\u03c4\u03bf\u03c5":0,"\u03b1\u03bd\u03b5\u03c0\u03b9\u03b3\u03c1\u03b1\u03c6\u03bf\u03c5":1,"\u03b1\u03bd\u03b5\u03c0\u03b9\u03b3\u03c1\u03b1\u03c6\u03bf\u03bd":2,"\u03c3\u03c7\u03bf\u03bb\u03b9\u03bf\u03bd":3,"\u03b1\u03bb\u03bb\u03bf\u03c3":4,"\u03b1\u03bb\u03bb\u03c9\u03c3":5,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c5":6,"\u03c7\u03c1\u03c5\u03c3\u03bf\u03c3\u03c4\u03bf\u03bc\u03bf\u03c3":7,"\u03b9\u03c9\u03b1\u03bd\u03bd\u03bf\u03c5":8,"\u03b9\u03c9\u03b1\u03bb\u03bb\u03bf\u03c5":9,"\u03b9\u03c9\u03b1\u03bd\u03bd\u03b7\u03c3":10,"\u03ba\u03c5\u03c1\u03b9\u03bb\u03bb\u03bf\u03c5":11,"\u03ba\u03c5\u03c1\u03b9\u03bb\u03bb\u03bf\u03c3":12,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b7\u03c4\u03bf\u03c5":13,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b9\u03c4\u03bf\u03c5":14,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03b7\u03c4\u03bf\u03c3":15,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03bf\u03c5":16,"\u03b8\u03b5\u03bf\u03b4\u03c9\u03c1\u03bf\u03c3":17,"\u03b1\u03bc\u03bc\u03c9\u03bd\u03b9\u03bf\u03c5":18,"\u03c9\u03c1\u03b9\u03b3\u03b5\u03bd\u03bf\u03c5\u03c3":19,"\u03c9\u03c1\u03b9\u03b3\u03b5\u03bd\u03b7\u03c3":20,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03b9\u03b1\u03bd\u03bf\u03c5":21,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03b9\u03b1\u03bd\u03bf\u03c3":22,"\u03c3\u03b5\u03c5\u03b7\u03c1\u03bf\u03c5":23,"\u03b3\u03b5\u03bd\u03bd\u03b1\u03b4\u03b9\u03bf\u03c5":24,"\u03c6\u03c9\u03c4\u03b9\u03bf\u03c5":25,"\u03b1\u03c0\u03bf\u03bb\u03b9\u03bd\u03b1\u03c1\u03b9\u03bf\u03c5":26,"\u03b1\u03c0\u03bf\u03bb\u03bb\u03b9\u03bd\u03b1\u03c1\u03b9\u03bf\u03c5":27,"\u03b4\u03b9\u03b4\u03c5\u03bc\u03bf\u03c5":28,"\u03bf\u03b9\u03ba\u03bf\u03c5\u03bc\u03b5\u03bd\u03b9\u03bf\u03c5":29,"\u03b4\u03b9\u03bf\u03b4\u03c9\u03c1\u03bf\u03c5":30,"\u03b5\u03c5\u03c3\u03b5\u03b2\u03b9\u03bf\u03c5":31,"\u03b5\u03c5\u03c3\u03b5\u03b2\u03b9\u03bf\u03c3":32,"\u03b2\u03b1\u03c3\u03b9\u03bb\u03b5\u03b9\u03bf\u03c5":33,"\u03b9\u03c3\u03b9\u03b4\u03c9\u03c1\u03bf\u03c5":34,"\u03c4\u03b9\u03c4\u03bf\u03c5":35,"\u03b1\u03b8\u03b1\u03bd\u03b1\u03c3\u03b9\u03bf\u03c5":36,"\u03ba\u03bb\u03b7\u03bc\u03b5\u03bd\u03c4\u03bf\u03c3":37,"\u03bc\u03b1\u03be\u03b9\u03bc\u03bf\u03c5":38,"\u03b3\u03c1\u03b7\u03b3\u03bf\u03c1\u03b9\u03bf\u03c5":39,"\u03b3\u03c1\u03b7\u03b3\u03bf\u03c1\u03b9\u03bf\u03c3":40,"\u03b5\u03b9\u03c1\u03b7\u03bd\u03b1\u03b9\u03bf\u03c5":41,"\u03b1\u03ba\u03b1\u03ba\u03b9\u03bf\u03c5":42,"\u03b7\u03c3\u03c5\u03c7\u03b9\u03bf\u03c5":43,"\u03bc\u03b5\u03b8\u03bf\u03b4\u03b9\u03bf\u03c5":44,"\u03b4\u03b9\u03bf\u03bd\u03c5\u03c3\u03b9\u03bf\u03c5":45,"\u03b5\u03c0\u03b9\u03c6\u03b1\u03bd\u03b9\u03bf\u03c5":46,"\u03b9\u03bf\u03c5\u03c3\u03c4\u03b9\u03bd\u03bf\u03c5":47,"\u03b8\u03b1\u03bb\u03b1\u03c3\u03c3\u03b9\u03bf\u03c5":48}
+B.cW=new A.O(B.xn,["=","-","-","-","-","-","John Chrysostom","John Chrysostom","John Chrysostom","John Chrysostom","John Chrysostom","Cyril of Alexandria","Cyril of Alexandria","Theodoret of Cyrus","Theodoret of Cyrus","Theodoret of Cyrus","Theodore of Mopsuestia","Theodore of Mopsuestia","Ammonius of Alexandria","Origen","Origen","Severian of Gabala","Severian of Gabala","Severus of Antioch","Gennadius of Constantinople","Photius","Apollinaris of Laodicea","Apollinaris of Laodicea","Didymus the Blind","Oecumenius","Diodore of Tarsus","Eusebius of Caesarea","Eusebius of Caesarea","Basil of Caesarea","Isidore of Pelusium","Titus of Bostra","Athanasius of Alexandria","Clement of Alexandria","Maximus Confessor","Gregory","Gregory","Irenaeus of Lyon","Acacius of Caesarea","Hesychius of Jerusalem","Methodius","Dionysius","Epiphanius","Justin Martyr","Thalassius"],t.w)
+B.xc={N:0,A:1,T:2,V:3,ADV:4,PREP:5,CONJ:6,COND:7,PRT:8,INJ:9,P:10,R:11,C:12,D:13,K:14,I:15,X:16,Q:17,F:18,S:19}
+B.uH=new A.O(B.xc,["noun","adj","det","verb","adv","prep","conj","conj","ptcl","intj","pron","pron","pron","pron","pron","pron","pron","pron","pron","pron"],t.w)
 B.DJ=new A.V("Praelimina",0,"1")
 B.D6=new A.V("De caelesti hierarchia",6,"D ALBERTI MAGNI")
 B.DV=new A.V("De ecclesiastica hierarchia",206,"D.ALBERTI MAGNI;")
@@ -62038,11 +62052,11 @@ B.wc={"\u05d0":0,"\u05d1":1,"\u05d2":2,"\u05d3":3,"\u05d4":4,"\u05d5":5,"\u05d6"
 B.uQ=new A.O(B.wc,[1,2,3,4,5,6,7,8,9,10,20,30,40,50,60,70,80,90,100,200],t.eL)
 B.wC={"'s":0,"'S":1,"\u2019s":2,"\u2019S":3,"\u2019":4,"\u2018":5,"\xb4":6,"`":7,"\u201d":8,"\u201c":9,"''":10,"``":11,"\xb4\xb4":12,"\u201e":13,"\xbb":14,"\xab":15,"\u2018\u2018":16,"\u2019\u2019":17,"\uff1f":18,"\uff01":19,"\uff0c":20,"\uff1b":21,"\uff1a":22,"\u3002":23,"\u0964":24,"\u2026":25,"\u2014":26,"\u2013":27,"--":28,"---":29,"\u2014\u2014":30,"\u20ac":31,"\xa3":32,"\xa5":33,"\u0e3f":34,US$:35,C$:36,A$:37,"\u20ba":38,"\u20b9":39,"\u09f3":40,"\u20a9":41,Mex$:42,"\u20a3":43,"E\xa3":44}
 B.uR=new A.O(B.wC,["'s","'s","'s","'s","'","'","'","'",'"','"','"','"','"','"','"','"','"','"',"?","!",",",";",":",".",".","...","-","-","-","-","-","$","$","$","$","$","$","$","$","$","$","$","$","$","$"],t.w)
-B.xt={"Dominicus Gundisalvi":0,"Hugo of Santalla":1,"Juan Gonz\xe1lvez de Burgos":2}
-B.n6=s(["Gundisalvi"],t.s)
+B.xu={"Dominicus Gundisalvi":0,"Hugo of Santalla":1,"Juan Gonz\xe1lvez de Burgos":2}
+B.n5=s(["Gundisalvi"],t.s)
 B.p8=s(["Hugo Sanctelliensis"],t.s)
 B.kW=s(["Juan Gonzalves de Burgos"],t.s)
-B.uS=new A.O(B.xt,[B.n6,B.p8,B.kW],t.AH)
+B.uS=new A.O(B.xu,[B.n5,B.p8,B.kW],t.AH)
 B.wT={"\u0641\u064a":0,"\u0645\u0646":1,"\u0627\u0644\u064a":2,"\u0639\u0644\u064a":3,"\u0639\u0646":4,"\u0645\u0639":5,"\u062d\u062a\u064a":6,"\u0628\u064a\u0646":7,"\u0639\u0646\u062f":8,"\u0627\u0646":9,"\u0644\u0627":10,"\u0645\u0627":11,"\u0644\u0645":12,"\u0644\u0646":13,"\u0642\u062f":14,"\u0628\u0644":15,"\u0627\u0648":16,"\u062b\u0645":17,"\u0627\u0645":18,"\u0647\u0648":19,"\u0647\u064a":20,"\u0647\u0645":21,"\u0647\u0646":22,"\u0627\u0646\u062a":23,"\u0627\u0646\u062a\u0645":24,"\u0627\u0646\u0627":25,"\u0646\u062d\u0646":26,"\u0647\u0630\u0627":27,"\u0647\u0630\u0647":28,"\u0630\u0644\u0643":29,"\u062a\u0644\u0643":30,"\u0627\u0644\u0630\u064a":31,"\u0627\u0644\u062a\u064a":32,"\u0627\u0644\u0630\u064a\u0646":33,"\u0643\u0644":34,"\u064a\u0627":35}
 B.Ap=new A.h("ADP","in")
 B.Ao=new A.h("ADP","from")
@@ -62165,9 +62179,9 @@ B.yD={hebrew:0,arabic:1}
 B.wd={"\u05d5":0,"\u05d4":1,"\u05d1":2,"\u05db":3,"\u05dc":4,"\u05de":5,"\u05e9":6}
 B.ab=new A.P(B.wd,7,t.M)
 B.z1={"\u0648":0,"\u0641":1,"\u0628":2,"\u0644":3,"\u0643":4,"\u0633":5,"\u0627":6}
-B.Gw=new A.P(B.z1,7,t.M)
-B.vi=new A.O(B.yD,[B.ab,B.Gw],A.av("O<c,b7<c>>"))
-B.xV={"\ua751":0,"\ua753":1,"\ua770":2,"\ua76b":3,"\ua75d":4,"\ua76f":5,"\ua759":6,"\ua757":7,"\ua75b":8,"\u1e9c":9,"\ua75f":10,"\ua76d":11,"\u204a":12,"\u0363":13,"\u0364":14,"\u0365":15,"\u0366":16,"\u0367":17,"\u0368":18,"\u0369":19,"\u036b":20,"\u036c":21,"\u036d":22,"\u036e":23}
+B.Gv=new A.P(B.z1,7,t.M)
+B.vi=new A.O(B.yD,[B.ab,B.Gv],A.av("O<c,b7<c>>"))
+B.xW={"\ua751":0,"\ua753":1,"\ua770":2,"\ua76b":3,"\ua75d":4,"\ua76f":5,"\ua759":6,"\ua757":7,"\ua75b":8,"\u1e9c":9,"\ua75f":10,"\ua76d":11,"\u204a":12,"\u0363":13,"\u0364":14,"\u0365":15,"\u0366":16,"\u0367":17,"\u0368":18,"\u0369":19,"\u036b":20,"\u036c":21,"\u036d":22,"\u036e":23}
 B.rB=s(["per","par","por"],t.s)
 B.rJ=s(["pro","por"],t.s)
 B.tD=s(["us","os","ost"],t.s)
@@ -62177,22 +62191,22 @@ B.oX=s(["con","com","cum","co","cog","us"],t.s)
 B.rT=s(["quod","quam","q","qu"],t.s)
 B.ra=s(["qui","quam","quod","que","q"],t.s)
 B.t2=s(["r","uia"],t.s)
-B.nu=s(["ser","sis","sir","sed","sun","sic","s"],t.s)
+B.nt=s(["ser","sis","sir","sed","sun","sic","s"],t.s)
 B.tA=s(["uer","uir","ur","u"],t.s)
 B.qQ=s(["is","es"],t.s)
 B.qf=s(["et"],t.s)
-B.mx=s(["a","ua","ra","ia","am","uam","ram","uan"],t.s)
+B.mw=s(["a","ua","ra","ia","am","uam","ram","uan"],t.s)
 B.pM=s(["e","re","ue"],t.s)
 B.p6=s(["i","ui","ri","ihi","ibi","isi","ir"],t.s)
 B.rl=s(["o","uo","ro","odo","oc","omo"],t.s)
 B.tw=s(["u","ru"],t.s)
 B.pn=s(["c","ic","ec","unc"],t.s)
 B.pA=s(["d","ud","uod","uid"],t.s)
-B.mR=s(["m","um","am","em","uam","rum"],t.s)
+B.mQ=s(["m","um","am","em","uam","rum"],t.s)
 B.t1=s(["r","er","ur","itur"],t.s)
 B.pb=s(["t","it","at","et","ut","unt"],t.s)
 B.ty=s(["u","uod"],t.s)
-B.a7=new A.O(B.xV,[B.rB,B.rJ,B.tD,B.tp,B.t5,B.oX,B.rT,B.ra,B.t2,B.nu,B.tA,B.qQ,B.qf,B.mx,B.pM,B.p6,B.rl,B.tw,B.pn,B.pA,B.mR,B.t1,B.pb,B.ty],t.AH)
+B.a7=new A.O(B.xW,[B.rB,B.rJ,B.tD,B.tp,B.t5,B.oX,B.rT,B.ra,B.t2,B.nt,B.tA,B.qQ,B.qf,B.mw,B.pM,B.p6,B.rl,B.tw,B.pn,B.pA,B.mQ,B.t1,B.pb,B.ty],t.AH)
 B.vj=new A.bE([1608,"v",1579,"s\u0331",1584,"\u1e95",1590,"\u017c"],t.TM)
 B.zC={")":0,"(":1,"/":2,"\\":3,"=":4,"|":5,"+":6}
 B.vk=new A.O(B.zC,["\u0313","\u0314","\u0301","\u0300","\u0342","\u0345","\u0308"],t.w)
@@ -62206,8 +62220,8 @@ B.zv={PER:0,PERSON:1,LOC:2,GPE:3,FAC:4,NORP:5,ORG:6,MISC:7,WORK_OF_ART:8,EVENT:9
 B.d9=new A.O(B.zv,["person","person","place","place","place","people","other","other","other","other","other","other"],t.w)
 B.wv={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4}
 B.da=new A.O(B.wv,["Genesis","Exodus","Leviticus","Numbers","Deuteronomy"],t.w)
-B.x_={IS_ALPHA:0,IS_ASCII:1,IS_DIGIT:2,IS_LOWER:3,IS_PUNCT:4,IS_SPACE:5,IS_TITLE:6,IS_UPPER:7,LIKE_URL:8,LIKE_NUM:9,LIKE_EMAIL:10,IS_STOP:11,IS_OOV_DEPRECATED:12,IS_BRACKET:13,IS_QUOTE:14,IS_LEFT_PUNCT:15,IS_RIGHT_PUNCT:16,IS_CURRENCY:17,FLAG19:18,FLAG20:19,FLAG21:20,FLAG22:21,FLAG23:22,FLAG24:23,FLAG25:24,FLAG26:25,FLAG27:26,FLAG28:27,FLAG29:28,FLAG30:29,FLAG31:30,FLAG32:31,FLAG33:32,FLAG34:33,FLAG35:34,FLAG36:35,FLAG37:36,FLAG38:37,FLAG39:38,FLAG40:39,FLAG41:40,FLAG42:41,FLAG43:42,FLAG44:43,FLAG45:44,FLAG46:45,FLAG47:46,FLAG48:47,FLAG49:48,FLAG50:49,FLAG51:50,FLAG52:51,FLAG53:52,FLAG54:53,FLAG55:54,FLAG56:55,FLAG57:56,FLAG58:57,FLAG59:58,FLAG60:59,FLAG61:60,FLAG62:61,FLAG63:62,ID:63,ORTH:64,LOWER:65,NORM:66,SHAPE:67,PREFIX:68,SUFFIX:69,LENGTH:70,CLUSTER:71,LEMMA:72,POS:73,TAG:74,DEP:75,ENT_IOB:76,ENT_TYPE:77,HEAD:78,SENT_START:79,SPACY:80,PROB:81,LANG:82,ADJ:83,ADP:84,ADV:85,AUX:86,CONJ:87,CCONJ:88,DET:89,INTJ:90,NOUN:91,NUM:92,PART:93,PRON:94,PROPN:95,PUNCT:96,SCONJ:97,SYM:98,VERB:99,X:100,EOL:101,SPACE:102,PERSON:103,NORP:104,FACILITY:105,ORG:106,GPE:107,LOC:108,PRODUCT:109,EVENT:110,WORK_OF_ART:111,LANGUAGE:112,LAW:113,DATE:114,TIME:115,PERCENT:116,MONEY:117,QUANTITY:118,ORDINAL:119,CARDINAL:120,acomp:121,advcl:122,advmod:123,agent:124,amod:125,appos:126,attr:127,aux:128,auxpass:129,cc:130,ccomp:131,complm:132,conj:133,cop:134,csubj:135,csubjpass:136,dep:137,det:138,dobj:139,expl:140,hmod:141,hyph:142,infmod:143,intj:144,iobj:145,mark:146,meta:147,neg:148,nmod:149,nn:150,npadvmod:151,nsubj:152,nsubjpass:153,num:154,number:155,oprd:156,obj:157,obl:158,parataxis:159,partmod:160,pcomp:161,pobj:162,poss:163,possessive:164,preconj:165,prep:166,prt:167,punct:168,quantmod:169,relcl:170,rcmod:171,root:172,xcomp:173,acl:174,ENT_KB_ID:175,MORPH:176,ENT_ID:177,IDX:178,_:179}
-B.db=new A.O(B.x_,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456],t.eL)
+B.x0={IS_ALPHA:0,IS_ASCII:1,IS_DIGIT:2,IS_LOWER:3,IS_PUNCT:4,IS_SPACE:5,IS_TITLE:6,IS_UPPER:7,LIKE_URL:8,LIKE_NUM:9,LIKE_EMAIL:10,IS_STOP:11,IS_OOV_DEPRECATED:12,IS_BRACKET:13,IS_QUOTE:14,IS_LEFT_PUNCT:15,IS_RIGHT_PUNCT:16,IS_CURRENCY:17,FLAG19:18,FLAG20:19,FLAG21:20,FLAG22:21,FLAG23:22,FLAG24:23,FLAG25:24,FLAG26:25,FLAG27:26,FLAG28:27,FLAG29:28,FLAG30:29,FLAG31:30,FLAG32:31,FLAG33:32,FLAG34:33,FLAG35:34,FLAG36:35,FLAG37:36,FLAG38:37,FLAG39:38,FLAG40:39,FLAG41:40,FLAG42:41,FLAG43:42,FLAG44:43,FLAG45:44,FLAG46:45,FLAG47:46,FLAG48:47,FLAG49:48,FLAG50:49,FLAG51:50,FLAG52:51,FLAG53:52,FLAG54:53,FLAG55:54,FLAG56:55,FLAG57:56,FLAG58:57,FLAG59:58,FLAG60:59,FLAG61:60,FLAG62:61,FLAG63:62,ID:63,ORTH:64,LOWER:65,NORM:66,SHAPE:67,PREFIX:68,SUFFIX:69,LENGTH:70,CLUSTER:71,LEMMA:72,POS:73,TAG:74,DEP:75,ENT_IOB:76,ENT_TYPE:77,HEAD:78,SENT_START:79,SPACY:80,PROB:81,LANG:82,ADJ:83,ADP:84,ADV:85,AUX:86,CONJ:87,CCONJ:88,DET:89,INTJ:90,NOUN:91,NUM:92,PART:93,PRON:94,PROPN:95,PUNCT:96,SCONJ:97,SYM:98,VERB:99,X:100,EOL:101,SPACE:102,PERSON:103,NORP:104,FACILITY:105,ORG:106,GPE:107,LOC:108,PRODUCT:109,EVENT:110,WORK_OF_ART:111,LANGUAGE:112,LAW:113,DATE:114,TIME:115,PERCENT:116,MONEY:117,QUANTITY:118,ORDINAL:119,CARDINAL:120,acomp:121,advcl:122,advmod:123,agent:124,amod:125,appos:126,attr:127,aux:128,auxpass:129,cc:130,ccomp:131,complm:132,conj:133,cop:134,csubj:135,csubjpass:136,dep:137,det:138,dobj:139,expl:140,hmod:141,hyph:142,infmod:143,intj:144,iobj:145,mark:146,meta:147,neg:148,nmod:149,nn:150,npadvmod:151,nsubj:152,nsubjpass:153,num:154,number:155,oprd:156,obj:157,obl:158,parataxis:159,partmod:160,pcomp:161,pobj:162,poss:163,possessive:164,preconj:165,prep:166,prt:167,punct:168,quantmod:169,relcl:170,rcmod:171,root:172,xcomp:173,acl:174,ENT_KB_ID:175,MORPH:176,ENT_ID:177,IDX:178,_:179}
+B.db=new A.O(B.x0,[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41,42,43,44,45,46,47,48,49,50,51,52,53,54,55,56,57,58,59,60,61,62,63,64,65,66,67,68,69,70,71,72,73,74,75,76,77,78,79,80,81,82,83,84,85,86,87,88,89,90,91,92,93,94,95,96,97,98,99,100,101,102,103,380,381,382,383,384,385,386,387,388,389,390,391,392,393,394,395,396,397,398,399,400,401,402,403,404,405,406,407,408,409,410,411,412,413,414,415,416,417,418,419,420,421,422,423,424,425,426,427,428,429,430,431,432,433,434,435,436,437,438,439,440,441,442,443,444,445,446,447,448,449,450,451,452,453,454,455,456],t.eL)
 B.wn={"\u0644":0,"\u0645":1,"\u0643":2}
 B.vn=new A.O(B.wn,["intransitive","transitive","transitive or intransitive"],t.w)
 B.wJ={"12":0,"57":1,"171":2}
@@ -62230,7 +62244,7 @@ B.zO={alpha:0,beta:1,gamma:2,delta:3,eta:4,zeta:5,chi:6,tau:7,varphi:8,cdot:9,cd
 B.dd=new A.O(B.zO,["\u03b1","\u03b2","\u03b3","\u03b4","\u03b7","\u03b6","\u03c7","\u03c4","\u03c6","\xb7","\xb7","\u22ef","\u2026","\u221e","\u2032","\xd7","log","cos","sin","\u226a","\xb1"],t.w)
 B.yd={"1":0,"2":1,"3":2,"6":3,"7":4}
 B.vw=new A.O(B.yd,["at","et","it","it","t"],t.w)
-B.ya={"\u0627\u0644\u0644\u0647":0,"\u0644\u0644\u0647":1,"\u0628\u0627\u0644\u0644\u0647":2,"\u0648\u0627\u0644\u0644\u0647":3,"\u062a\u0627\u0644\u0644\u0647":4,"\u0627\u0633\u0645":5,"\u0628\u0627\u0633\u0645":6,"\u0628\u0633\u0645":7,"\u0627\u0628\u0646":8,"\u0628\u0646\u064a":9,"\u0642\u0627\u0644":10,"\u0642\u0627\u0644\u0648\u0627":11,"\u064a\u0642\u0648\u0644":12,"\u0642\u0644":13,"\u0643\u0627\u0646":14,"\u0643\u0627\u0646\u0648\u0627":15,"\u064a\u0643\u0648\u0646":16,"\u0643\u0646":17,"\u0646\u0627\u0633":18,"\u0627\u0646\u0633\u0627\u0646":19,"\u064a\u0648\u0645":20,"\u0627\u064a\u0627\u0645":21,"\u0633\u0645\u0627\u0621":22,"\u0633\u0645\u0648\u0627\u062a":23,"\u0633\u0645\u0627\u0648\u0627\u062a":24,"\u0635\u0644\u0627\u0629":25,"\u0632\u0643\u0627\u0629":26,"\u062d\u064a\u0627\u0629":27,"\u062f\u0646\u064a\u0627":28,"\u0627\u064a\u0647":29,"\u0627\u064a\u0627\u062a":30,"\u0634\u064a\u0621":31}
+B.yb={"\u0627\u0644\u0644\u0647":0,"\u0644\u0644\u0647":1,"\u0628\u0627\u0644\u0644\u0647":2,"\u0648\u0627\u0644\u0644\u0647":3,"\u062a\u0627\u0644\u0644\u0647":4,"\u0627\u0633\u0645":5,"\u0628\u0627\u0633\u0645":6,"\u0628\u0633\u0645":7,"\u0627\u0628\u0646":8,"\u0628\u0646\u064a":9,"\u0642\u0627\u0644":10,"\u0642\u0627\u0644\u0648\u0627":11,"\u064a\u0642\u0648\u0644":12,"\u0642\u0644":13,"\u0643\u0627\u0646":14,"\u0643\u0627\u0646\u0648\u0627":15,"\u064a\u0643\u0648\u0646":16,"\u0643\u0646":17,"\u0646\u0627\u0633":18,"\u0627\u0646\u0633\u0627\u0646":19,"\u064a\u0648\u0645":20,"\u0627\u064a\u0627\u0645":21,"\u0633\u0645\u0627\u0621":22,"\u0633\u0645\u0648\u0627\u062a":23,"\u0633\u0645\u0627\u0648\u0627\u062a":24,"\u0635\u0644\u0627\u0629":25,"\u0632\u0643\u0627\u0629":26,"\u062d\u064a\u0627\u0629":27,"\u062f\u0646\u064a\u0627":28,"\u0627\u064a\u0647":29,"\u0627\u064a\u0627\u062a":30,"\u0634\u064a\u0621":31}
 B.ak=new A.h("\u0627\u0644\u0647","PROPN")
 B.a9=new A.h("\u0633\u0645\u0648","NOUN")
 B.dM=new A.h("\u0628\u0646\u0648","NOUN")
@@ -62244,7 +62258,7 @@ B.Ah=new A.h("\u062d\u064a\u064a","NOUN")
 B.A7=new A.h("\u062f\u0646\u0648","NOUN")
 B.dJ=new A.h("\u0627\u064a\u064a","NOUN")
 B.B9=new A.h("\u0634\u064a\u0621","NOUN")
-B.bn=new A.O(B.ya,[B.ak,B.ak,B.ak,B.ak,B.ak,B.a9,B.a9,B.a9,B.dM,B.dM,B.aR,B.aR,B.aR,B.aR,B.aO,B.aO,B.aO,B.aO,B.dO,B.dO,B.dD,B.dD,B.a9,B.a9,B.a9,B.Ck,B.C8,B.Ah,B.A7,B.dJ,B.dJ,B.B9],t.dM)
+B.bn=new A.O(B.yb,[B.ak,B.ak,B.ak,B.ak,B.ak,B.a9,B.a9,B.a9,B.dM,B.dM,B.aR,B.aR,B.aR,B.aR,B.aO,B.aO,B.aO,B.aO,B.dO,B.dO,B.dD,B.dD,B.a9,B.a9,B.a9,B.Ck,B.C8,B.Ah,B.A7,B.dJ,B.dJ,B.B9],t.dM)
 B.wq={"\xaa":0,"\u1d43":1,"\u1d49":2,"\u2071":3,"\xba":4,"\u1d52":5,"\u1d58":6,"\u1d9c":7,"\u1d48":8,"\u1d50":9,"\u02b3":10,"\u1d57":11}
 B.vx=new A.O(B.wq,["\u0363","\u0363","\u0364","\u0365","\u0366","\u0366","\u0367","\u0368","\u0369","\u036b","\u036c","\u036d"],t.w)
 B.wa={oe:0,oc:1,ee:2}
@@ -62267,22 +62281,22 @@ B.wQ={Emesa:0}
 B.uM=new A.O(B.wQ,["Eusebius of Emesa"],t.w)
 B.wL={Damascus:0}
 B.uU=new A.O(B.wL,["John of Damascus"],t.w)
-B.x0={Jerusalem:0}
-B.ut=new A.O(B.x0,["Cyril of Jerusalem"],t.w)
-B.xc={Nyssa:0,Nazianzus:1}
-B.uW=new A.O(B.xc,["Gregory of Nyssa","Gregory of Nazianzus"],t.w)
+B.x1={Jerusalem:0}
+B.ut=new A.O(B.x1,["Cyril of Jerusalem"],t.w)
+B.xd={Nyssa:0,Nazianzus:1}
+B.uW=new A.O(B.xd,["Gregory of Nyssa","Gregory of Nazianzus"],t.w)
 B.wu={Areopagus:0,Alexandria:1}
 B.vo=new A.O(B.wu,["Pseudo-Dionysius","Dionysius of Alexandria"],t.w)
 B.vG=new A.O(B.ws,[B.ud,B.uM,B.uU,B.ut,B.uW,B.vo],A.av("O<c,F<c,c>>"))
-B.xD={q_proj:0,k_proj:1,v_proj:2,out_proj:3}
-B.vH=new A.O(B.xD,["q","k","v","o"],t.w)
+B.xE={q_proj:0,k_proj:1,v_proj:2,out_proj:3}
+B.vH=new A.O(B.xE,["q","k","v","o"],t.w)
 B.ze={hebrew:0,arabic:1,greek:2}
-B.FY=new A.bT([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t._)
-B.FZ=new A.bT([1611,1612,1613,1614,1615,1616,1617,1618,1648],t._)
-B.Gd=new A.bT([768,769,776,787,788,834,837],t._)
-B.aK=new A.O(B.ze,[B.FY,B.FZ,B.Gd],A.av("O<c,b7<b>>"))
-B.y3={Genesis:0,Exodus:1,Leviticus:2,Numbers:3,Deuteronomy:4,Bereshit:5,Shemot:6,Vayikra:7,Bamidbar:8,Devarim:9}
-B.de=new A.O(B.y3,["GEN","EXO","LEV","NUM","DEU","GEN","EXO","LEV","NUM","DEU"],t.w)
+B.FX=new A.bT([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t._)
+B.FY=new A.bT([1611,1612,1613,1614,1615,1616,1617,1618,1648],t._)
+B.Gc=new A.bT([768,769,776,787,788,834,837],t._)
+B.aK=new A.O(B.ze,[B.FX,B.FY,B.Gc],A.av("O<c,b7<b>>"))
+B.y4={Genesis:0,Exodus:1,Leviticus:2,Numbers:3,Deuteronomy:4,Bereshit:5,Shemot:6,Vayikra:7,Bamidbar:8,Devarim:9}
+B.de=new A.O(B.y4,["GEN","EXO","LEV","NUM","DEU","GEN","EXO","LEV","NUM","DEU"],t.w)
 B.df=new A.h_(0,"quoted")
 B.a0=new A.h_(1,"added")
 B.aL=new A.h_(2,"modelled")
@@ -62301,10 +62315,10 @@ B.AE=new A.h("CC-BY-4.0","\xa9 2022 Robert Adam Boyd")
 B.tS=s([u.r,"The numbers are the page of the scan and the line. The columns of Migne are marks beside them, so that \u201cPG 124, 501 B\u201d can be found.","We found the columns by another scan of the same volume, in which the lengths of the words are the same. The beginning of a column or of a part A to D can be off by a line or two, and a few pages have none."],t.s)
 B.AK=new A.eY(u.R,B.tS)
 B.Ba=new A.h("CC-BY-SA-4.0","\xa9 2018 Dr. Jonathan Gallagher")
-B.nL=s([u.F,"The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De coniecturis, De visione Dei and De concordantia catholica. The scan lacks volume 2 (sermons, mathematics). Abbreviations that are clear are written out in the edition text; the others stay as printed, and many of those are misread. The leaves are marks: \u201cvol. 1, fol. 23v\u201d."],t.s)
-B.Bd=new A.eY(u.R,B.nL)
-B.nl=s([u.F],t.s)
-B.Bt=new A.eY("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs",B.nl)
+B.nK=s([u.F,"The Paris 1514 Opera of Nicholas of Cusa, volumes 1 and 3, with De docta ignorantia, De coniecturis, De visione Dei and De concordantia catholica. The scan lacks volume 2 (sermons, mathematics). Abbreviations that are clear are written out in the edition text; the others stay as printed, and many of those are misread. The leaves are marks: \u201cvol. 1, fol. 23v\u201d."],t.s)
+B.Bd=new A.eY(u.R,B.nK)
+B.nk=s([u.F],t.s)
+B.Bt=new A.eY("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5548ba48f4e478774f2b653d4da217c8554c94e6/packs",B.nk)
 B.Ig=new A.ir(1,1)
 B.r3=s(["Friedrich Schleiermacher\u2019s translation as a computer read it from the printed volumes. A program corrected many misread words, and each keeps what had been read. No person has proofread it: some words are still wrong, and some headings stand in the text."],t.s)
 B.BE=new A.eY("https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f3eebb63b9d06259b1a764ec6292b8cfcdf96638/packs",B.r3)
@@ -62322,14 +62336,14 @@ B.CC=new A.V(0,1,0)
 B.CG=new A.V(1,0,0)
 B.CR=new A.V(3048,69490,22863)
 B.Ih=new A.pq(1,"sameOrigin")
-B.y_={"\u1fbd":0,"\u2019":1,"\u02bc":2,"'":3}
-B.F4=new A.P(B.y_,4,t.M)
-B.x8={lb:0,pb:1,cb:2,gb:3,milestone:4}
-B.am=new A.P(B.x8,5,t.M)
-B.xp={sutra:0,"s\u016btra":1}
-B.F5=new A.P(B.xp,2,t.M)
-B.xw={"\u03bf":0,"\u03b7":1,"\u03c4\u03bf":2,"\u03bf\u03b9":3,"\u03b1\u03b9":4,"\u03c4\u03b1":5,"\u03c4\u03bf\u03c5":6,"\u03c4\u03b7\u03c3":7,"\u03c4\u03c9\u03bd":8,"\u03c4\u03c9":9,"\u03c4\u03b7":10,"\u03c4\u03bf\u03b9\u03c3":11,"\u03c4\u03b1\u03b9\u03c3":12,"\u03c4\u03bf\u03bd":13,"\u03c4\u03b7\u03bd":14,"\u03c4\u03bf\u03c5\u03c3":15,"\u03c4\u03b1\u03c3":16}
-B.F6=new A.P(B.xw,17,t.M)
+B.y0={"\u1fbd":0,"\u2019":1,"\u02bc":2,"'":3}
+B.F4=new A.P(B.y0,4,t.M)
+B.x9={lb:0,pb:1,cb:2,gb:3,milestone:4}
+B.am=new A.P(B.x9,5,t.M)
+B.xq={sutra:0,"s\u016btra":1}
+B.F5=new A.P(B.xq,2,t.M)
+B.xx={"\u03bf":0,"\u03b7":1,"\u03c4\u03bf":2,"\u03bf\u03b9":3,"\u03b1\u03b9":4,"\u03c4\u03b1":5,"\u03c4\u03bf\u03c5":6,"\u03c4\u03b7\u03c3":7,"\u03c4\u03c9\u03bd":8,"\u03c4\u03c9":9,"\u03c4\u03b7":10,"\u03c4\u03bf\u03b9\u03c3":11,"\u03c4\u03b1\u03b9\u03c3":12,"\u03c4\u03bf\u03bd":13,"\u03c4\u03b7\u03bd":14,"\u03c4\u03bf\u03c5\u03c3":15,"\u03c4\u03b1\u03c3":16}
+B.F6=new A.P(B.xx,17,t.M)
 B.z_={"\u0645":0,"\u064a":1,"\u062a":2,"\u0646":3,"\u0627":4}
 B.F7=new A.P(B.z_,5,t.M)
 B.wW={"Corrected digital Greek edition":0,"Greek edition; digitization review required":1}
@@ -62350,254 +62364,254 @@ B.zz={ich:0,du:1,wir:2,ihr:3,sie:4,die:5,das:6,"da\xdf":7,und:8,oder:9,aber:10,w
 B.Ff=new A.P(B.zz,17,t.M)
 B.wK={absque:0,abusque:1,adaeque:2,adusque:3,aeque:4,antique:5,atque:6,circumundique:7,conseque:8,cuicumque:9,cuique:10,cuiuscumque:11,cuiusque:12,cumque:13,cunque:14,denique:15,deque:16,donique:17,hucusque:18,inique:19,inseque:20,itaque:21,longinque:22,namque:23,neque:24,oblique:25,peraeque:26,pleraeque:27,pleramque:28,pleraque:29,plerarumque:30,plerasque:31,plerique:32,plerisque:33,pleroque:34,plerorumque:35,plerosque:36,plerumque:37,plerusque:38,praecoque:39,propinque:40,quacumque:41,quaecumque:42,quaeque:43,qualiscumque:44,quamcumque:45,quamque:46,quandocumque:47,quandoque:48,quantuluscumque:49,quantumcumque:50,quantuscumque:51,quaque:52,quarumcumque:53,quarumque:54,quascumque:55,quasque:56,quemcumque:57,quemque:58,quibuscumque:59,quibusque:60,quicque:61,quicumque:62,quidcumque:63,quidque:64,quinque:65,quique:66,quisque:67,quocumque:68,quodcumque:69,quodque:70,quomodocumque:71,quomque:72,quoque:73,quorumcumque:74,quorumque:75,quoscumque:76,quosque:77,quotacumque:78,quotcumque:79,quotienscumque:80,quotiensque:81,quotusquisque:82,quousque:83,relinque:84,simulatque:85,torque:86,ubicumque:87,ubique:88,unamquamque:89,unaquaeque:90,unaquaque:91,undecumque:92,undique:93,unicuique:94,uniuscuiusque:95,unoquoque:96,unumquemque:97,unumquidque:98,unumquodque:99,unusquisque:100,usque:101,usquequaque:102,utcumque:103,utercumque:104,uterque:105,utique:106,utraeque:107,utramque:108,utraque:109,utrarumque:110,utrasque:111,utrimque:112,utrique:113,utrisque:114,utriusque:115,utrobique:116,utroque:117,utrorumque:118,utrosque:119,utrubique:120,utrumque:121}
 B.Fg=new A.P(B.wK,122,t.M)
-B.y1={ar:0,la:1}
-B.Fh=new A.P(B.y1,2,t.M)
-B.xB={"\u03a6\u03c5\u03bb\u03bb\u03ac\u03b4\u03b5\u03c2 \u03c4\u03bf\u03c5 \u0393\u03b5\u03c1\u03bf\u03b4\u03ae\u03bc\u03bf\u03c5":0,"\u03a4\u03b1 \u03ac\u03b3\u03c1\u03b9\u03b1 \u03ba\u03b1\u03b9 \u03c4\u03b1 \u03ae\u03bc\u03b5\u03c1\u03b1 \u03c4\u03bf\u03c5 \u03b2\u03bf\u03c5\u03bd\u03bf\u03cd \u03ba\u03b1\u03b9 \u03c4\u03bf\u03c5 \u03bb\u03cc\u03b3\u03b3\u03bf\u03c5":1}
-B.Fi=new A.P(B.xB,2,t.M)
+B.y2={ar:0,la:1}
+B.Fh=new A.P(B.y2,2,t.M)
+B.xC={"\u03a6\u03c5\u03bb\u03bb\u03ac\u03b4\u03b5\u03c2 \u03c4\u03bf\u03c5 \u0393\u03b5\u03c1\u03bf\u03b4\u03ae\u03bc\u03bf\u03c5":0,"\u03a4\u03b1 \u03ac\u03b3\u03c1\u03b9\u03b1 \u03ba\u03b1\u03b9 \u03c4\u03b1 \u03ae\u03bc\u03b5\u03c1\u03b1 \u03c4\u03bf\u03c5 \u03b2\u03bf\u03c5\u03bd\u03bf\u03cd \u03ba\u03b1\u03b9 \u03c4\u03bf\u03c5 \u03bb\u03cc\u03b3\u03b3\u03bf\u03c5":1}
+B.Fi=new A.P(B.xC,2,t.M)
 B.zw={verse:0,section:1}
 B.Fj=new A.P(B.zw,2,t.M)
 B.yR={la:0,grc:1}
 B.bv=new A.P(B.yR,2,t.M)
 B.za={definitions:0,axioms:1,postulates:2,propositions:3,introduction:4}
 B.Fk=new A.P(B.za,5,t.M)
-B.xO={note:0,figure:1,table:2,teiHeader:3,del:4,surplus:5}
-B.Fl=new A.P(B.xO,6,t.M)
-B.yb={"medieval-ocr":0,"medieval-tei":1,"medieval-tei-research":2,"lta-annotated":3,"author-expansion":4,"ref-transcriptions":5,"zwingli-oll":6,"reichenau-ground-truth":7,"wroot-bonaventure":8,scta:9,"arabic-vocalized":10,"historical-arabic-judaica":11,tafsir:12,"quran-studies":13,"persian-translations":14,"vetera-commentaries-a":15,"vetera-commentaries-b":16,"judaica-etext-a":17,"judaica-etext-b":18,"vetera-library-a":19,"vetera-library-b":20,"reformed-library-a":21,"reformed-library-b":22,"early-modern-tcp":23,neoplatonic:24,"mtp-classics-a":25,"mtp-sanskrit-a":26,"mtp-sanskrit-b":27,"vn-independent-replacements":28,"vn-spanish-wikisource":29,"otzar-etext-a":30,"otzar-etext-b":31,"otzar-dicta":32}
-B.Fm=new A.P(B.yb,33,t.M)
-B.xE={ich:0,du:1,wir:2,die:3,das:4,dem:5,den:6,der:7,"da\xdf":8,und:9,oder:10,aber:11,wenn:12,ist:13,sind:14,was:15,wie:16,also:17,auch:18}
-B.Fn=new A.P(B.xE,19,t.M)
-B.xo={div:0,body:1,front:2,back:3}
-B.Fo=new A.P(B.xo,4,t.M)
+B.xP={note:0,figure:1,table:2,teiHeader:3,del:4,surplus:5}
+B.Fl=new A.P(B.xP,6,t.M)
+B.xF={ich:0,du:1,wir:2,die:3,das:4,dem:5,den:6,der:7,"da\xdf":8,und:9,oder:10,aber:11,wenn:12,ist:13,sind:14,was:15,wie:16,also:17,auch:18}
+B.Fm=new A.P(B.xF,19,t.M)
+B.xp={div:0,body:1,front:2,back:3}
+B.Fn=new A.P(B.xp,4,t.M)
 B.yE={"\u05d0":0,"\u05d4":1,"\u05d7":2,"\u05e2":3,"\u05e8":4}
-B.Fp=new A.P(B.yE,5,t.M)
+B.Fo=new A.P(B.yE,5,t.M)
 B.yQ={"\u0394\u03b9\u03b7\u03b3\u03ae\u03bc\u03b1\u03c4\u03b1":0,"\u03a5\u03c0\u03bf\u03c3\u03b5\u03bb\u03af\u03b4\u03b5\u03c2":1,"\u039c\u03c5\u03b8\u03b9\u03c3\u03c4\u03bf\u03c1\u03ae\u03bc\u03b1\u03c4\u03b1":2,"\u039c\u03b5\u03c4\u03b1\u03c6\u03c1\u03ac\u03c3\u03b5\u03b9\u03c2 \u03b1\u03c1\u03c7\u03b1\u03b9\u03bf\u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03ce\u03bd \u03ba\u03b5\u03b9\u03bc\u03ad\u03bd\u03c9\u03bd":3,"\u039c\u03b5\u03c4\u03b1\u03c6\u03c1\u03ac\u03c3\u03b5\u03b9\u03c2":4,"\u039a\u03b5\u03af\u03bc\u03b5\u03bd\u03b1":5,"\u0399\u03c3\u03c4\u03bf\u03c1\u03af\u03b1":6,"\u0394\u03bf\u03ba\u03af\u03bc\u03b9\u03b1":7,"\u03a8\u03c5\u03c7\u03bf\u03bb\u03bf\u03b3\u03af\u03b1":8,"\u03a6\u03b9\u03bb\u03bf\u03c3\u03bf\u03c6\u03af\u03b1":9,"\u039a\u03c9\u03bc\u03c9\u03b4\u03af\u03b5\u03c2":10,"\u0394\u03c1\u03ac\u03bc\u03b1":11,"\u0391\u03c1\u03c7\u03b1\u03af\u03b1 \u03ba\u03b1\u03b9 \u039a\u03bb\u03b1\u03c3\u03b9\u03ba\u03ae \u03b3\u03c1\u03b1\u03bc\u03bc\u03b1\u03c4\u03b5\u03af\u03b1":12,"\u03a4\u03c1\u03b1\u03b3\u03c9\u03b4\u03af\u03b5\u03c2":13,"\u039d\u03b5\u03bf\u03b5\u03bb\u03bb\u03b7\u03bd\u03b9\u03ba\u03cc\u03c2 \u03b4\u03b9\u03b1\u03c6\u03c9\u03c4\u03b9\u03c3\u03bc\u03cc\u03c2":14,"\u039f\u03b9\u03ba\u03bf\u03bd\u03bf\u03bc\u03af\u03b1":15,"\u03a0\u03c1\u03bf\u03ba\u03b7\u03c1\u03cd\u03be\u03b5\u03b9\u03c2":16,"\u03a3\u03c5\u03bb\u03bb\u03bf\u03b3\u03ad\u03c2 \u03b4\u03b9\u03b7\u03b3\u03b7\u03bc\u03ac\u03c4\u03c9\u03bd":17,"\u03a0\u03bf\u03af\u03b7\u03c3\u03b7":18,"\u039a\u03b1\u03b9\u03bd\u03ae \u0394\u03b9\u03b1\u03b8\u03ae\u03ba\u03b7":19,"\u039f\u03b4\u03c5\u03c3\u03c3\u03b5\u03b9\u03b1":20,"\u0399\u03bb\u03b9\u03b1\u03b4\u03b1":21}
 B.dW=new A.P(B.yQ,22,t.M)
-B.y8={"tr\xe8s":0,non:1}
-B.Fq=new A.P(B.y8,2,t.M)
+B.y9={"tr\xe8s":0,non:1}
+B.Fp=new A.P(B.y9,2,t.M)
 B.zj={div:0,div1:1,div2:2,div3:3,div4:4,div5:5,div6:6,div7:7,text:8,body:9,front:10,back:11,group:12}
-B.Fr=new A.P(B.zj,13,t.M)
+B.Fq=new A.P(B.zj,13,t.M)
 B.yK={"\u03c4\u03b5":0,"\u03b4\u03b5":1,"\u03b3\u03b1\u03c1":2,"\u03bc\u03b5\u03bd":3,"\u03bf\u03c5\u03bd":4}
-B.Fs=new A.P(B.yK,5,t.M)
+B.Fr=new A.P(B.yK,5,t.M)
 B.yT={line:0,card:1}
-B.Ft=new A.P(B.yT,2,t.M)
+B.Fs=new A.P(B.yT,2,t.M)
 B.zl={FRT:0,BAK:1,OTH:2,INT:3,CNC:4,GLO:5,TDX:6,NDX:7,XXA:8,XXB:9,XXC:10,XXD:11,XXE:12,XXF:13,XXG:14}
-B.Fu=new A.P(B.zl,15,t.M)
-B.xg={admiror:0,adulor:1,aerumnor:2,aemulor:3,altercor:4,amplector:5,ancillor:6,arbitror:7,architector:8,assentor:9,auspicor:10,auxilior:11,auocor:12,bacchor:13,calumnior:14,causor:15,celor:16,cogitor:17,comitor:18,commentor:19,comminiscor:20,comprecor:21,conor:22,contemplor:23,conuiuor:24,criminor:25,cunctor:26,demiror:27,depopulor:28,deprecor:29,detestor:30,dignor:31,dominor:32,eluctor:33,emulor:34,epulor:35,exhereditor:36,exsecror:37,fabricor:38,fabulor:39,faneror:40,for:41,frustror:42,furor:43,glorior:44,gratulor:45,hortor:46,hospitior:47,imitor:48,immoror:49,imprecor:50,indignor:51,insidior:52,interpretor:53,iocor:54,irascor:55,laetor:56,lamentor:57,latrocinor:58,luctor:59,machinor:60,meditor:61,mercor:62,metor:63,minitor:64,minor:65,miror:66,misereor:67,moderor:68,modulor:69,moror:70,mutuor:71,negotior:72,nidulor:73,nugor:74,obstetricor:75,obtrector:76,ominor:77,opinor:78,oscitor:79,osculor:80,pabulor:81,palor:82,parasitor:83,peregrinor:84,periclitor:85,philosophor:86,pigneror:87,populor:88,praedor:89,precor:90,prosternor:91,ratiocinor:92,rimor:93,rusticor:94,sciscitor:95,scrutor:96,sector:97,sermocinor:98,solor:99,spatior:100,speculor:101,stipulor:102,stomachor:103,suffragor:104,suspicor:105,testificor:106,testor:107,tumultuor:108,tutor:109,uador:110,uagor:111,ueneror:112,uersor:113,uociferor:114,confiteor:115,fateor:116,liceor:117,mereor:118,polliceor:119,profiteor:120,reor:121,tueor:122,uereor:123,adipiscor:124,complector:125,consequor:126,defungor:127,egredior:128,eloquor:129,experior:130,fruor:131,fungor:132,gradior:133,labor:134,loquor:135,morior:136,nanciscor:137,nascor:138,nitor:139,obliuiscor:140,obsequor:141,paciscor:142,pascor:143,patior:144,perfruor:145,perfungor:146,persequor:147,plector:148,proficiscor:149,queror:150,reminiscor:151,reuertor:152,ringor:153,sequor:154,ulciscor:155,utor:156,uescor:157,assentior:158,blandior:159,largior:160,metior:161,molior:162,opperior:163,ordior:164,orior:165,partior:166,potior:167,sortior:168}
-B.Fv=new A.P(B.xg,169,t.M)
+B.Ft=new A.P(B.zl,15,t.M)
+B.xh={admiror:0,adulor:1,aerumnor:2,aemulor:3,altercor:4,amplector:5,ancillor:6,arbitror:7,architector:8,assentor:9,auspicor:10,auxilior:11,auocor:12,bacchor:13,calumnior:14,causor:15,celor:16,cogitor:17,comitor:18,commentor:19,comminiscor:20,comprecor:21,conor:22,contemplor:23,conuiuor:24,criminor:25,cunctor:26,demiror:27,depopulor:28,deprecor:29,detestor:30,dignor:31,dominor:32,eluctor:33,emulor:34,epulor:35,exhereditor:36,exsecror:37,fabricor:38,fabulor:39,faneror:40,for:41,frustror:42,furor:43,glorior:44,gratulor:45,hortor:46,hospitior:47,imitor:48,immoror:49,imprecor:50,indignor:51,insidior:52,interpretor:53,iocor:54,irascor:55,laetor:56,lamentor:57,latrocinor:58,luctor:59,machinor:60,meditor:61,mercor:62,metor:63,minitor:64,minor:65,miror:66,misereor:67,moderor:68,modulor:69,moror:70,mutuor:71,negotior:72,nidulor:73,nugor:74,obstetricor:75,obtrector:76,ominor:77,opinor:78,oscitor:79,osculor:80,pabulor:81,palor:82,parasitor:83,peregrinor:84,periclitor:85,philosophor:86,pigneror:87,populor:88,praedor:89,precor:90,prosternor:91,ratiocinor:92,rimor:93,rusticor:94,sciscitor:95,scrutor:96,sector:97,sermocinor:98,solor:99,spatior:100,speculor:101,stipulor:102,stomachor:103,suffragor:104,suspicor:105,testificor:106,testor:107,tumultuor:108,tutor:109,uador:110,uagor:111,ueneror:112,uersor:113,uociferor:114,confiteor:115,fateor:116,liceor:117,mereor:118,polliceor:119,profiteor:120,reor:121,tueor:122,uereor:123,adipiscor:124,complector:125,consequor:126,defungor:127,egredior:128,eloquor:129,experior:130,fruor:131,fungor:132,gradior:133,labor:134,loquor:135,morior:136,nanciscor:137,nascor:138,nitor:139,obliuiscor:140,obsequor:141,paciscor:142,pascor:143,patior:144,perfruor:145,perfungor:146,persequor:147,plector:148,proficiscor:149,queror:150,reminiscor:151,reuertor:152,ringor:153,sequor:154,ulciscor:155,utor:156,uescor:157,assentior:158,blandior:159,largior:160,metior:161,molior:162,opperior:163,ordior:164,orior:165,partior:166,potior:167,sortior:168}
+B.Fu=new A.P(B.xh,169,t.M)
 B.yC={he:0,arc:1}
-B.Fw=new A.P(B.yC,2,t.M)
-B.xY={'"':0,"\u201d":1,"'":2,"\u2019":3,"\xbb":4,"\u203a":5}
-B.dY=new A.P(B.xY,6,t.M)
+B.Fv=new A.P(B.yC,2,t.M)
+B.xZ={'"':0,"\u201d":1,"'":2,"\u2019":3,"\xbb":4,"\u203a":5}
+B.dY=new A.P(B.xZ,6,t.M)
 B.dZ=new A.bT([46,33,63,10,1567,1563,1748],t._)
-B.x4={p:0,list:1,item:2,table:3,row:4,cell:5,lb:6}
-B.Fx=new A.P(B.x4,7,t.M)
+B.x5={p:0,list:1,item:2,table:3,row:4,cell:5,lb:6}
+B.Fw=new A.P(B.x5,7,t.M)
 B.zp={toc:0,MSS:1}
-B.Fy=new A.P(B.zp,2,t.M)
+B.Fx=new A.P(B.zp,2,t.M)
 B.z4={"\u05d9":0,"\u05ea":1,"\u05e0":2,"\u05d0":3}
-B.Fz=new A.P(B.z4,4,t.M)
+B.Fy=new A.P(B.z4,4,t.M)
 B.wG={"Summa logicae":0,"De nominum analogia":1,"De sphaera":2,"De motu supercaelestium":3}
-B.FA=new A.P(B.wG,4,t.M)
-B.xa={hand:0,change:1,rend:2,rendition:3,seq:4}
-B.FB=new A.P(B.xa,5,t.M)
+B.Fz=new A.P(B.wG,4,t.M)
+B.xb={hand:0,change:1,rend:2,rendition:3,seq:4}
+B.FA=new A.P(B.xb,5,t.M)
 B.yc={bible:0,commentary:1,crossrefs:2}
 B.e_=new A.P(B.yc,3,t.M)
 B.yO={prologus:0,praefatio:1,prooemium:2,proemium:3,introductio:4,preface:5,introduction:6,front:7,back:8,index:9,appendix:10,conclusio:11,epilogus:12}
 B.e0=new A.P(B.yO,13,t.M)
-B.x5={M:0,F:1}
-B.bw=new A.P(B.x5,2,t.M)
-B.xZ={sutra:0,"base-text":1}
-B.FC=new A.P(B.xZ,2,t.M)
+B.x6={M:0,F:1}
+B.bw=new A.P(B.x6,2,t.M)
+B.y_={sutra:0,"base-text":1}
+B.FB=new A.P(B.y_,2,t.M)
 B.zx={"Provisional AI working translation":0,"Historical human translation":1}
-B.FD=new A.P(B.zx,2,t.M)
+B.FC=new A.P(B.zx,2,t.M)
 B.zt={teiHeader:0,fw:1,figure:2,facsimile:3,standOff:4,index:5,listApp:6,metamark:7}
-B.FE=new A.P(B.zt,8,t.M)
-B.FG=new A.bT([1619,1620,1621],t._)
+B.FD=new A.P(B.zt,8,t.M)
+B.FF=new A.bT([1619,1620,1621],t._)
 B.wj={ad9ce870caa1e84cb2fefc9143b7dffdc3dfeacb:0,"124ccde40b3fb6f51571eed526ebfb6fefcdcbf5":1}
-B.FH=new A.P(B.wj,2,t.M)
+B.FG=new A.P(B.wj,2,t.M)
 B.w6={text:0,after:1,form:2,word:3}
-B.FI=new A.P(B.w6,4,t.M)
+B.FH=new A.P(B.w6,4,t.M)
 B.zf={und:0,oder:1,bis:2}
-B.FJ=new A.P(B.zf,3,t.M)
+B.FI=new A.P(B.zf,3,t.M)
 B.e1=new A.bT([39,700,702,703,8217,8216,8125,8127,173,8203,8204,8205,8206,8207,8288,65279,1600,1470,1472,1475,1478,1523,1524],t._)
 B.wm={"verb/deponent":0,"verb/semideponent":1,"verb/impersonal":2}
-B.FK=new A.P(B.wm,3,t.M)
-B.xW={note:0,app:1,stage:2}
-B.FL=new A.P(B.xW,3,t.M)
+B.FJ=new A.P(B.wm,3,t.M)
+B.xX={note:0,app:1,stage:2}
+B.FK=new A.P(B.xX,3,t.M)
 B.z5={peters:0}
-B.FM=new A.P(B.z5,1,t.M)
+B.FL=new A.P(B.z5,1,t.M)
 B.zd={"[beginning]":0,"[continued]":1}
-B.FN=new A.P(B.zd,2,t.M)
+B.FM=new A.P(B.zd,2,t.M)
 B.ye={"CRC32 check failed":0,"CRC64 check failed":1,"SHA-256 check failed":2,"Block check failed":3}
-B.FO=new A.P(B.ye,4,t.M)
+B.FN=new A.P(B.ye,4,t.M)
 B.aS=new A.bT([1611,1612,1613,1614,1615,1616],t._)
 B.wX={Hebrew:0,Aramaic:1}
-B.FP=new A.P(B.wX,2,t.M)
-B.em=new A.dm(0,"ATTRIBUTE")
+B.FO=new A.P(B.wX,2,t.M)
+B.em=new A.dn(0,"ATTRIBUTE")
 B.aa=new A.bT([B.em],t.Pa)
-B.xL={Inf:0,Part:1,Ger:2}
-B.FQ=new A.P(B.xL,3,t.M)
-B.xi={'\u05d4\u05e0"\u05dc':0}
-B.FR=new A.P(B.xi,1,t.M)
-B.xl={grc:0,hbo:1,he:2,syc:3}
-B.FS=new A.P(B.xl,4,t.M)
-B.FT=new A.bT([null,"","primary"],A.av("bT<c?>"))
+B.xM={Inf:0,Part:1,Ger:2}
+B.FP=new A.P(B.xM,3,t.M)
+B.xj={'\u05d4\u05e0"\u05dc':0}
+B.FQ=new A.P(B.xj,1,t.M)
+B.xm={grc:0,hbo:1,he:2,syc:3}
+B.FR=new A.P(B.xm,4,t.M)
+B.FS=new A.bT([null,"","primary"],A.av("bT<c?>"))
 B.yu={grc:0,el:1}
-B.FU=new A.P(B.yu,2,t.M)
-B.xH={"m\xeame":0,"m\xeames":1,je:2,tu:3,il:4,elle:5,nous:6,vous:7,ils:8,elles:9,moi:10,toi:11,lui:12,leur:13,"l\xe0":14,ci:15}
-B.FW=new A.P(B.xH,16,t.M)
+B.FT=new A.P(B.yu,2,t.M)
+B.xI={"m\xeame":0,"m\xeames":1,je:2,tu:3,il:4,elle:5,nous:6,vous:7,ils:8,elles:9,moi:10,toi:11,lui:12,leur:13,"l\xe0":14,ci:15}
+B.FV=new A.P(B.xI,16,t.M)
 B.w4={div:0,p:1,l:2,lg:3,ab:4,sp:5,line:6,zone:7,surface:8,list:9,item:10,table:11,row:12,cell:13,body:14,text:15,group:16,front:17,back:18}
 B.e2=new A.P(B.w4,19,t.M)
 B.zy={refers:0,subject:1,frame:2,head:3}
-B.FX=new A.P(B.zy,4,t.M)
-B.xf={speaker:0,head:1,note:2,anchor:3,pb:4,fw:5}
-B.G_=new A.P(B.xf,6,t.M)
+B.FW=new A.P(B.zy,4,t.M)
+B.xg={speaker:0,head:1,note:2,anchor:3,pb:4,fw:5}
+B.FZ=new A.P(B.xg,6,t.M)
 B.yk={"\u064a":0,"\u062a":1,"\u0646":2,"\u0627":3}
 B.e3=new A.P(B.yk,4,t.M)
 B.zR={"\u03c5\u1f31\u03bf\u1fe6 \u03c4\u03bf\u1fe6 \u03b8\u03b5\u03bf\u1fe6":0,"\u03b1\u1f50\u03c4\u1f78\u03bd \u03ba\u03b1\u1f76":1,"\u03ba\u03b1\u1f76 \u03c4\u03c1\u03ac\u03b3\u03c9\u03bd":2}
-B.G0=new A.P(B.zR,3,t.M)
+B.G_=new A.P(B.zR,3,t.M)
 B.zF={"a:\xe4":0,"o:\xf6":1,"u:\xfc":2,"r:n":3,"n:r":4,"e:o":5,"z:g":6,"g:z":7,"m:n":8,"e:\xe6":9,"a:o":10,"o:a":11,"o:u":12,"u:o":13,"s:e":14,"e:s":15,"d:t":16,"t:s":17,"a:s":18,"s:a":19,"n:a":20,"a:n":21}
-B.G1=new A.P(B.zF,22,t.M)
+B.G0=new A.P(B.zF,22,t.M)
 B.yh={Philosophia:0,Theologia:1,Carmina:2,Polonia:3,Textus:4,"Annotationes.":5,Annotamenta:6}
 B.e4=new A.P(B.yh,7,t.M)
-B.y0={ar:0,ara:1}
-B.e5=new A.P(B.y0,2,t.M)
-B.G2=new A.bT([429,500,502,503,504],t._)
+B.y1={ar:0,ara:1}
+B.e5=new A.P(B.y1,2,t.M)
+B.G1=new A.bT([429,500,502,503,504],t._)
 B.yU={listApp:0,standOff:1}
-B.G3=new A.P(B.yU,2,t.M)
+B.G2=new A.P(B.yU,2,t.M)
 B.w0={"\u05d1":0,"\u05de":1,"\u05e4":2,"\u05d5":3}
-B.G4=new A.P(B.w0,4,t.M)
+B.G3=new A.P(B.w0,4,t.M)
 B.wl={source:0,printed:1,reviewed:2,aligned:3,approximate:4}
-B.G5=new A.P(B.wl,5,t.M)
+B.G4=new A.P(B.wl,5,t.M)
 B.zN={"\u03b5\u03be":0,"\u03c4\u03bf\u03c5":1,"\u03bf\u03c5":2,"\u03c5":3,"\u03c4\u03bf":4,"\u03c4\u03bf\u03c4":5,"\u03b5\u03bd":6,"\u03b1\u03b3\u03b9\u03bf\u03c5":7,"\u03b1\u03b3\u03b9\u03bf\u03b9\u03c3":8,"\u03bc\u03b1\u03ba\u03b1\u03c1\u03b9\u03bf\u03c5":9,"\u03c0\u03b1\u03c4\u03c1\u03bf\u03c3":10,"\u03b7\u03bc\u03c9\u03bd":11,"\u03b1\u03b2\u03b2\u03b1":12,"\u03bf\u03c3\u03b9\u03bf\u03c5":13}
-B.G6=new A.P(B.zN,14,t.M)
-B.xN={und:0,oder:1,noch:2,bis:3,als:4}
-B.G7=new A.P(B.xN,5,t.M)
+B.G5=new A.P(B.zN,14,t.M)
+B.xO={und:0,oder:1,noch:2,bis:3,als:4}
+B.G6=new A.P(B.xO,5,t.M)
 B.zG={fa:0,fas:1,per:2}
-B.G8=new A.P(B.zG,3,t.M)
+B.G7=new A.P(B.zG,3,t.M)
 B.zi={f:0,fr:1,fe:2,xo:3}
-B.G9=new A.P(B.zi,4,t.M)
+B.G8=new A.P(B.zi,4,t.M)
 B.yZ={"\u05d2\u05de\u05e8\u05d0":0,"\u05d2\u05de":1,"\u05d1\u05d2\u05de":2,"\u05de\u05ea\u05e0\u05d9\u05ea\u05d9\u05df":3,"\u05de\u05ea\u05e0\u05d9":4,"\u05de\u05e9\u05e0\u05d4":5,"\u05d1\u05de\u05e9\u05e0\u05d4":6,"\u05e4\u05d9\u05e1\u05e7\u05d0":7,"\u05ea\u05d5\u05e1":8,"\u05ea\u05d5\u05e1\u05e4\u05d5\u05ea":9,"\u05d1\u05ea\u05d5\u05e1":10,"\u05e8\u05e9\u05d9":11,"\u05d1\u05e8\u05e9\u05d9":12,"\u05e4\u05d9":13,"\u05e9\u05dd":14,"\u05d4\u05d2":15,"\u05d4\u05d0":16,"\u05d3\u05d0\u05de\u05e8\u05d9\u05e0\u05df":17}
 B.e6=new A.P(B.yZ,18,t.M)
 B.z2={part:0}
-B.Ga=new A.P(B.z2,1,t.M)
+B.G9=new A.P(B.z2,1,t.M)
 B.wr={he:0,en:1,de:2,fr:3,ar:4,jrb:5,arc:6}
-B.Gb=new A.P(B.wr,7,t.M)
+B.Ga=new A.P(B.wr,7,t.M)
 B.wI={hand:0,change:1,resp:2}
-B.Gc=new A.P(B.wI,3,t.M)
+B.Gb=new A.P(B.wI,3,t.M)
 B.w3={p:0,item:1,cell:2,row:3}
-B.Ge=new A.P(B.w3,4,t.M)
-B.Gf=new A.bT([200],t._)
+B.Gd=new A.P(B.w3,4,t.M)
+B.Ge=new A.bT([200],t._)
 B.wo={'\u05d4\u05d2"\u05d4':0,"\u05d4\u05d2\u05d4":1,'\u05d4\u05d2\u05d4"\u05d4':2,"\u05d4\u05d2\u05d4\u05d4":3,'\u05e8\u05de"\u05d0':4,"\u05de\u05d7\u05d1\u05e8":5,"\u05d4\u05de\u05d7\u05d1\u05e8":6,'\u05e9\u05d5"\u05e2':7,'\u05e9"\u05e2':8,'\u05d4\u05e9"\u05e2':9,'\u05d4\u05e9\u05d5"\u05e2':10}
 B.e7=new A.P(B.wo,11,t.M)
-B.x3={"double-end-point":0,"location-referenced":1}
-B.Gg=new A.P(B.x3,2,t.M)
-B.xX={ADP:0,CCONJ:1,SCONJ:2,PART:3,PRON:4,DET:5,AUX:6}
-B.Gh=new A.P(B.xX,7,t.M)
-B.Gi=new A.bT([768,769,834],t._)
+B.x4={"double-end-point":0,"location-referenced":1}
+B.Gf=new A.P(B.x4,2,t.M)
+B.xY={ADP:0,CCONJ:1,SCONJ:2,PART:3,PRON:4,DET:5,AUX:6}
+B.Gg=new A.P(B.xY,7,t.M)
+B.Gh=new A.bT([768,769,834],t._)
 B.w2={"\u0627":0,"\u0645":1,"\u064a":2,"\u062a":3,"\u0646":4}
-B.Gj=new A.P(B.w2,5,t.M)
-B.xA={orig:0,sic:1,abbr:2}
-B.e8=new A.P(B.xA,3,t.M)
-B.y7={chapter:0,section:1}
-B.Gk=new A.P(B.y7,2,t.M)
+B.Gi=new A.P(B.w2,5,t.M)
+B.xB={orig:0,sic:1,abbr:2}
+B.e8=new A.P(B.xB,3,t.M)
+B.y8={chapter:0,section:1}
+B.Gj=new A.P(B.y8,2,t.M)
 B.an=new A.bT([771,772,773,778],t._)
-B.x1={'\u05e1"\u05e7':0,"\u05e1\u05e7":1,"\u05e1''\u05e7":2,'\u05e1\u05e1"\u05e7':3,'\u05e8\u05e1"\u05e7':4,"\u05d0\u05d5\u05ea":5}
-B.Gl=new A.P(B.x1,6,t.M)
+B.x2={'\u05e1"\u05e7':0,"\u05e1\u05e7":1,"\u05e1''\u05e7":2,'\u05e1\u05e1"\u05e7':3,'\u05e8\u05e1"\u05e7':4,"\u05d0\u05d5\u05ea":5}
+B.Gk=new A.P(B.x2,6,t.M)
 B.yz={reading:0,deleted:1,added:2}
-B.Gm=new A.P(B.yz,3,t.M)
+B.Gl=new A.P(B.yz,3,t.M)
 B.wA={hi:0,foreign:1,q:2,quote:3,emph:4,title:5,name:6,persName:7,placeName:8,rs:9,seg:10,s:11,said:12}
-B.Gn=new A.P(B.wA,13,t.M)
+B.Gm=new A.P(B.wA,13,t.M)
 B.yy={'"':0,"'":1,"\u201c":2,"\u2018":3,"\xab":4,"\u2039":5}
-B.Go=new A.P(B.yy,6,t.M)
-B.Gp=new A.P(B.B,0,A.av("P<b>"))
-B.xx={PUNCT:0,NUM:1,SYM:2,X:3}
-B.e9=new A.P(B.xx,4,t.M)
+B.Gn=new A.P(B.yy,6,t.M)
+B.Go=new A.P(B.B,0,A.av("P<b>"))
+B.xy={PUNCT:0,NUM:1,SYM:2,X:3}
+B.e9=new A.P(B.xy,4,t.M)
 B.vY={p:0,l:1,ab:2,head:3,trailer:4,salute:5,signed:6,speaker:7,stage:8,item:9,cell:10}
 B.ac=new A.P(B.vY,11,t.M)
 B.ym={TOB:0,JDT:1,WIS:2,SIR:3,BAR:4,LJE:5,SUS:6,BEL:7,"1MA":8,"2MA":9,"3MA":10,"4MA":11,"1ES":12,ODA:13,PSS:14}
-B.Gq=new A.P(B.ym,15,t.M)
+B.Gp=new A.P(B.ym,15,t.M)
 B.yX={"mtp-sanskrit-a.shankara.subrahmanyabhujangam":0,"mtp-sanskrit-a.shankara.annapurnashtakam":1,"mtp-sanskrit-a.shankara.yamunashtakam-1":2,"mtp-sanskrit-a.shankara.shivanandalahari":3,"mtp-sanskrit-a.shankara.shivapadadikeshantavarnanastotram":4,"mtp-sanskrit-a.shankara.aparokshanubhuti":5,"mtp-sanskrit-a.shankara.ekashloki":6,"mtp-sanskrit-a.shankara.pancikaranam":7,"mtp-sanskrit-a.shankara.tattvopadesha":8,"mtp-sanskrit-a.shankara.prashnottararatnamalika":9}
-B.Gr=new A.P(B.yX,10,t.M)
-B.aW=new A.dm(1,"CDATA")
-B.aZ=new A.dm(2,"COMMENT")
-B.ap=new A.dm(7,"ELEMENT")
-B.aX=new A.dm(11,"PROCESSING")
-B.aY=new A.dm(12,"TEXT")
+B.Gq=new A.P(B.yX,10,t.M)
+B.aW=new A.dn(1,"CDATA")
+B.aZ=new A.dn(2,"COMMENT")
+B.ap=new A.dn(7,"ELEMENT")
+B.aX=new A.dn(11,"PROCESSING")
+B.aY=new A.dn(12,"TEXT")
 B.aT=new A.bT([B.aW,B.aZ,B.ap,B.aX,B.aY],t.Pa)
 B.w7={"\u05e9\u05dd":0}
-B.Gs=new A.P(B.w7,1,t.M)
-B.y9={"":0,"\u03a0\u03c1\u03bf\u03bb\u03b5\u03b3\u03cc\u03bc\u03b5\u03bd\u03b1":1,"\u03a3\u03b7\u03bc\u03b5\u03af\u03c9\u03bc\u03b1 \u03c4\u03bf\u03c5 \u03c3\u03c5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03b1":2}
-B.Gt=new A.P(B.y9,3,t.M)
+B.Gr=new A.P(B.w7,1,t.M)
+B.ya={"":0,"\u03a0\u03c1\u03bf\u03bb\u03b5\u03b3\u03cc\u03bc\u03b5\u03bd\u03b1":1,"\u03a3\u03b7\u03bc\u03b5\u03af\u03c9\u03bc\u03b1 \u03c4\u03bf\u03c5 \u03c3\u03c5\u03b3\u03b3\u03c1\u03b1\u03c6\u03ad\u03b1":2}
+B.Gs=new A.P(B.ya,3,t.M)
 B.z0={"\u201d":0,"\u2019":1,"\xbb":2,"\u203a":3}
-B.Gu=new A.P(B.z0,4,t.M)
+B.Gt=new A.P(B.z0,4,t.M)
 B.yq={"Erich Klostermann":0,"Hermann Mutschmann":1}
-B.Gv=new A.P(B.yq,2,t.M)
+B.Gu=new A.P(B.yq,2,t.M)
 B.wH={page:0,column:1,"\x00place":2}
-B.Gx=new A.P(B.wH,3,t.M)
+B.Gw=new A.P(B.wH,3,t.M)
 B.wz={"\u05e1\u05e2\u05d9\u05e3":0,"\u05e1\u05e2\u05d9'":1,"\u05e1\u05e2'":2,"\u05e1\u05e1\u05e2\u05d9'":3,"\u05e1'":4}
-B.Gy=new A.P(B.wz,5,t.M)
+B.Gx=new A.P(B.wz,5,t.M)
 B.yP={"\u05e1\u05d9\u05de\u05df":0,"\u05e1\u05d9'":1,"\u05e1\u05de\u05df":2,"\u05e1\u05e1\u05d9'":3}
-B.Gz=new A.P(B.yP,4,t.M)
-B.xK={unbekannt:0,unknown:1,keiner:2,none:3}
-B.GA=new A.P(B.xK,4,t.M)
+B.Gy=new A.P(B.yP,4,t.M)
+B.xL={unbekannt:0,unknown:1,keiner:2,none:3}
+B.Gz=new A.P(B.xL,4,t.M)
 B.zb={quum:0,ib:1}
-B.GB=new A.P(B.zb,2,t.M)
+B.GA=new A.P(B.zb,2,t.M)
 B.wS={"\u0397 \u039d\u03ad\u03b1 \u0394\u03b9\u03b1\u03b8\u03ae\u03ba\u03b7 \u03ba\u03b1\u03c4\u03ac \u03c4\u03bf \u0392\u03b1\u03c4\u03b9\u03ba\u03b1\u03bd\u03cc \u03c7\u03b5\u03b9\u03c1\u03cc\u03b3\u03c1\u03b1\u03c6\u03bf":0,"\u03a3\u03c4\u03c1\u03b1\u03c4\u03cc\u03c2 \u03ba\u03b1\u03b9 \u03ac\u03bb\u03bb\u03b1":1}
-B.GC=new A.P(B.wS,2,t.M)
+B.GB=new A.P(B.wS,2,t.M)
 B.wV={Greek:0}
-B.GD=new A.P(B.wV,1,t.M)
-B.xd={"\u0627\u0646\u0628\u064a\u0627\u0621":0,"\u0646\u0628\u064a\u0648\u0646":1,"\u0646\u0628\u064a\u064a\u0646":2,"\u0631\u0633\u0627\u064a\u0644":3,"\u0636\u0644\u0627\u0644\u0627\u062a":4,"\u062d\u0642\u0627\u064a\u0642":5,"\u0628\u0631\u0627\u0647\u064a\u0646":6,"\u0627\u062f\u0644\u0629":7,"\u062f\u0644\u0627\u064a\u0644":8}
-B.GE=new A.P(B.xd,9,t.M)
-B.xU={"\u03a6\u03b8\u03b9\u03bd\u03cc\u03c0\u03c9\u03c1\u03bf (\u03a7\u03b1\u03c4\u03b6\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2)":0,"\u03a4\u03bf \u03c4\u03b1\u03be\u03af\u03b4\u03b9 \u03bc\u03bf\u03c5":1}
-B.GF=new A.P(B.xU,2,t.M)
-B.xT={author:0,title:1,date:2,surname:3,forename:4,persName:5}
-B.GG=new A.P(B.xT,6,t.M)
+B.GC=new A.P(B.wV,1,t.M)
+B.xe={"\u0627\u0646\u0628\u064a\u0627\u0621":0,"\u0646\u0628\u064a\u0648\u0646":1,"\u0646\u0628\u064a\u064a\u0646":2,"\u0631\u0633\u0627\u064a\u0644":3,"\u0636\u0644\u0627\u0644\u0627\u062a":4,"\u062d\u0642\u0627\u064a\u0642":5,"\u0628\u0631\u0627\u0647\u064a\u0646":6,"\u0627\u062f\u0644\u0629":7,"\u062f\u0644\u0627\u064a\u0644":8}
+B.GD=new A.P(B.xe,9,t.M)
+B.xV={"\u03a6\u03b8\u03b9\u03bd\u03cc\u03c0\u03c9\u03c1\u03bf (\u03a7\u03b1\u03c4\u03b6\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2)":0,"\u03a4\u03bf \u03c4\u03b1\u03be\u03af\u03b4\u03b9 \u03bc\u03bf\u03c5":1}
+B.GE=new A.P(B.xV,2,t.M)
+B.xU={author:0,title:1,date:2,surname:3,forename:4,persName:5}
+B.GF=new A.P(B.xU,6,t.M)
 B.w_={listWit:0,listChange:1,listBibl:2,note:3}
-B.GI=new A.P(B.w_,4,t.M)
+B.GH=new A.P(B.w_,4,t.M)
 B.zE={P:0,BR:1,DIV:2,BLOCKQUOTE:3,LI:4}
-B.GJ=new A.P(B.zE,5,t.M)
-B.xy={"\u0393\u03b5\u03c9\u03c1\u03b3\u03b9\u03ba\u03ac":0,"\u039f \u03a6\u03b1\u03c3\u03bf\u03c5\u03bb\u03ae\u03c2 \u03c6\u03b9\u03bb\u03cc\u03c3\u03bf\u03c6\u03bf\u03c2":1,"\u0397 \u03c6\u03bb\u03bf\u03b3\u03ad\u03c1\u03b1 \u03c4\u03bf\u03c5 \u0392\u03b1\u03c3\u03b9\u03bb\u03b9\u03ac":2}
-B.GK=new A.P(B.xy,3,t.M)
+B.GI=new A.P(B.zE,5,t.M)
+B.xz={"\u0393\u03b5\u03c9\u03c1\u03b3\u03b9\u03ba\u03ac":0,"\u039f \u03a6\u03b1\u03c3\u03bf\u03c5\u03bb\u03ae\u03c2 \u03c6\u03b9\u03bb\u03cc\u03c3\u03bf\u03c6\u03bf\u03c2":1,"\u0397 \u03c6\u03bb\u03bf\u03b3\u03ad\u03c1\u03b1 \u03c4\u03bf\u03c5 \u0392\u03b1\u03c3\u03b9\u03bb\u03b9\u03ac":2}
+B.GJ=new A.P(B.xz,3,t.M)
 B.w5={".":0,"!":1,"?":2,":":3,";":4}
-B.GL=new A.P(B.w5,5,t.M)
+B.GK=new A.P(B.w5,5,t.M)
 B.w1={"\u0395\u03b9\u03c3\u03b1\u03b3\u03c9\u03b3\u03ae":0,"\u039c\u03b5\u03bb\u03ad\u03c4\u03b7 \u03b5\u03b9\u03c2 \u03c4\u03bf\u03bd \u0391\u03bc\u03bb\u03ad\u03c4\u03bf\u03bd":1,"\u03a3\u03b7\u03bc\u03b5\u03b9\u03ce\u03c3\u03b5\u03b9\u03c2":2,"\u039f \u03bc\u03cd\u03b8\u03bf\u03c2 \u03c4\u03bf\u03c5 \u0391\u03bc\u03bb\u03ad\u03c4\u03bf\u03c5":3,"\u0391\u03c0\u03bf\u03c3\u03c0\u03ac\u03c3\u03bc\u03b1\u03c4\u03b1 \u03ba\u03c1\u03b9\u03c4\u03b9\u03ba\u03ce\u03bd":4,"\u03a0\u03c1\u03cc\u03c3\u03c9\u03c0\u03b1":5}
 B.ea=new A.P(B.w1,6,t.M)
-B.xJ={"\u0397 \u03c6\u03bb\u03bf\u03b3\u03ad\u03c1\u03b1 \u03c4\u03bf\u03c5 \u0392\u03b1\u03c3\u03b9\u03bb\u03b9\u03ac":0}
-B.GM=new A.P(B.xJ,1,t.M)
-B.bA=new A.dm(3,"DECLARATION")
-B.bB=new A.dm(4,"DOCUMENT_TYPE")
+B.xK={"\u0397 \u03c6\u03bb\u03bf\u03b3\u03ad\u03c1\u03b1 \u03c4\u03bf\u03c5 \u0392\u03b1\u03c3\u03b9\u03bb\u03b9\u03ac":0}
+B.GL=new A.P(B.xK,1,t.M)
+B.bA=new A.dn(3,"DECLARATION")
+B.bB=new A.dn(4,"DOCUMENT_TYPE")
 B.eb=new A.bT([B.aW,B.aZ,B.bA,B.bB,B.ap,B.aX,B.aY],t.Pa)
-B.GN=new A.bT([1600,8204,8205],t._)
-B.x9={N:0,ADJ:1,V:2,PRON:3,NUM:4}
-B.GP=new A.P(B.x9,5,t.M)
-B.xM={X:0,POS:1}
-B.GQ=new A.P(B.xM,2,t.M)
+B.GM=new A.bT([1600,8204,8205],t._)
+B.xa={N:0,ADJ:1,V:2,PRON:3,NUM:4}
+B.GO=new A.P(B.xa,5,t.M)
+B.xN={X:0,POS:1}
+B.GP=new A.P(B.xN,2,t.M)
 B.zB={del:0,add:1,app:2,choice:3,surplus:4,metamark:5,restore:6,undo:7}
-B.GR=new A.P(B.zB,8,t.M)
+B.GQ=new A.P(B.zB,8,t.M)
+B.wZ={"medieval-ocr":0,"medieval-tei":1,"medieval-tei-research":2,"scholarly-etexts":3,"lta-annotated":4,"author-expansion":5,"ref-transcriptions":6,"zwingli-oll":7,"reichenau-ground-truth":8,"wroot-bonaventure":9,scta:10,"arabic-vocalized":11,"historical-arabic-judaica":12,tafsir:13,"quran-studies":14,"persian-translations":15,"vetera-commentaries-a":16,"vetera-commentaries-b":17,"judaica-etext-a":18,"judaica-etext-b":19,"vetera-library-a":20,"vetera-library-b":21,"reformed-library-a":22,"reformed-library-b":23,"early-modern-tcp":24,neoplatonic:25,"mtp-classics-a":26,"mtp-sanskrit-a":27,"mtp-sanskrit-b":28,"vn-independent-replacements":29,"vn-spanish-wikisource":30,"otzar-etext-a":31,"otzar-etext-b":32,"otzar-dicta":33}
+B.GR=new A.P(B.wZ,34,t.M)
 B.yp={"\u05d1":0,"\u05d2":1,"\u05d3":2,"\u05db":3,"\u05e4":4,"\u05ea":5}
 B.ec=new A.P(B.yp,6,t.M)
 B.zm={status:0,page:1}
 B.GS=new A.P(B.zm,2,t.M)
-B.xS={L:0,C:1,D:2,M:3}
-B.GT=new A.P(B.xS,4,t.M)
-B.xG={lb:0,pb:1,cb:2,milestone:3}
-B.GU=new A.P(B.xG,4,t.M)
+B.xT={L:0,C:1,D:2,M:3}
+B.GT=new A.P(B.xT,4,t.M)
+B.xH={lb:0,pb:1,cb:2,milestone:3}
+B.GU=new A.P(B.xH,4,t.M)
 B.zH={"lta-unique-wf":0,"lta-multiple-wfs-unique-lemma":1}
 B.GV=new A.P(B.zH,2,t.M)
 B.z3={pb:0,cb:1}
 B.GW=new A.P(B.z3,2,t.M)
 B.wp={"-":0,"\u2014":1,"\u2013":2,"\u2010":3,"\u2011":4}
 B.ed=new A.P(B.wp,5,t.M)
-B.xR={en:0,de:1,fr:2}
-B.GY=new A.P(B.xR,3,t.M)
+B.xS={en:0,de:1,fr:2}
+B.GY=new A.P(B.xS,3,t.M)
 B.wx={reg:0,corr:1,expan:2}
 B.GZ=new A.P(B.wx,3,t.M)
 B.wD={CM:0,CL:1}
 B.H_=new A.P(B.wD,2,t.M)
 B.yV={"(":0,"[":1,"<":2,"\u27e8":3,"\xab":4,"\u201c":5,"\u2018":6,"{":7}
 B.H0=new A.P(B.yV,8,t.M)
-B.xk={gloss:0,sense:1,domain:2}
-B.bx=new A.P(B.xk,3,t.M)
+B.xl={gloss:0,sense:1,domain:2}
+B.bx=new A.P(B.xl,3,t.M)
 B.yN={"philosophy-translations":0,"political-philosophy":1,"early-modern-thought":2,"vetera-novis":3}
 B.H1=new A.P(B.yN,4,t.M)
 B.yW={lacunaStart:0,lacunaEnd:1,witStart:2,witEnd:3}
@@ -62612,8 +62626,8 @@ B.zu={"\u03b2\u03b1\u03c3\u03b9\u03bb\u03b5\u03b9\u03b1\u03bd":0,"\u03b2\u03b1\u
 B.H4=new A.P(B.zu,5,t.M)
 B.yi={edition:0,translation:1}
 B.eg=new A.P(B.yi,2,t.M)
-B.xF={"\u03b1":0,"\u03b5":1,"\u03b7":2,"\u03b9":3,"\u03bf":4,"\u03c5":5,"\u03c9":6}
-B.H5=new A.P(B.xF,7,t.M)
+B.xG={"\u03b1":0,"\u03b5":1,"\u03b7":2,"\u03b9":3,"\u03bf":4,"\u03c5":5,"\u03c9":6}
+B.H5=new A.P(B.xG,7,t.M)
 B.zA={reason:0,hand:1,resp:2,cert:3,extent:4,quantity:5,unit:6,place:7,change:8,instant:9}
 B.H6=new A.P(B.zA,10,t.M)
 B.zD={"\u05d0\u05d1\u05e8\u05d1\u05e0\u05d0\u05dc":0,"\u05ea\u05d5\u05db\u05d7\u05ea \u05d7\u05d9\u05d9\u05dd":1,'\u05d3\u05e8\u05e9\u05d5\u05ea \u05d4\u05e8"\u05df':2,"\u05de\u05d5\u05e2\u05d3 \u05dc\u05db\u05dc \u05d7\u05d9":3,"\u05e2\u05e9\u05e8\u05d4 \u05de\u05d0\u05de\u05e8\u05d5\u05ea":4,"\u05e1\u05e4\u05e8 \u05d1\u05e8\u05d9\u05ea \u05de\u05e0\u05d5\u05d7\u05d4":5,"\u05d9\u05d5\u05e9\u05e8 \u05d3\u05d1\u05e8\u05d9 \u05d0\u05de\u05ea":6,"\u05e0\u05e8 \u05de\u05e6\u05d5\u05d4":7}
@@ -62625,7 +62639,7 @@ B.Hx=A.ec("aJ")
 B.Hy=A.ec("uS")
 B.Hz=A.ec("dd")
 B.HA=A.ec("kO")
-B.HB=A.ec("dA")
+B.HB=A.ec("dB")
 B.HC=A.ec("vv")
 B.HD=A.ec("N")
 B.HE=A.ec("lA")
@@ -62635,13 +62649,13 @@ B.HH=A.ec("aW")
 B.ej=new A.lE(!1)
 B.HI=new A.lE(!0)
 B.HP=new A.bG("'",0,"SINGLE_QUOTE")
-B.xI={amp:0,apos:1,gt:2,lt:3,quot:4}
-B.uo=new A.O(B.xI,["&","'",">","<",'"'],t.w)
+B.xJ={amp:0,apos:1,gt:2,lt:3,quot:4}
+B.uo=new A.O(B.xJ,["&","'",">","<",'"'],t.w)
 B.aV=new A.ie(B.uo)
 B.wP={Aacute:0,aacute:1,Acirc:2,acirc:3,acute:4,AElig:5,aelig:6,Agrave:7,agrave:8,alefsym:9,Alpha:10,alpha:11,amp:12,and:13,ang:14,apos:15,Aring:16,aring:17,asymp:18,Atilde:19,atilde:20,Auml:21,auml:22,bdquo:23,Beta:24,beta:25,brvbar:26,bull:27,cap:28,Ccedil:29,ccedil:30,cedil:31,cent:32,Chi:33,chi:34,circ:35,clubs:36,cong:37,copy:38,crarr:39,cup:40,curren:41,dagger:42,Dagger:43,darr:44,dArr:45,deg:46,Delta:47,delta:48,diams:49,divide:50,Eacute:51,eacute:52,Ecirc:53,ecirc:54,Egrave:55,egrave:56,empty:57,emsp:58,ensp:59,Epsilon:60,epsilon:61,equiv:62,Eta:63,eta:64,ETH:65,eth:66,Euml:67,euml:68,euro:69,exist:70,fnof:71,forall:72,frac12:73,frac14:74,frac34:75,frasl:76,Gamma:77,gamma:78,ge:79,gt:80,harr:81,hArr:82,hearts:83,hellip:84,Iacute:85,iacute:86,Icirc:87,icirc:88,iexcl:89,Igrave:90,igrave:91,image:92,infin:93,int:94,Iota:95,iota:96,iquest:97,isin:98,Iuml:99,iuml:100,Kappa:101,kappa:102,Lambda:103,lambda:104,lang:105,laquo:106,larr:107,lArr:108,lceil:109,ldquo:110,le:111,lfloor:112,lowast:113,loz:114,lrm:115,lsaquo:116,lsquo:117,lt:118,macr:119,mdash:120,micro:121,middot:122,minus:123,Mu:124,mu:125,nabla:126,nbsp:127,ndash:128,ne:129,ni:130,not:131,notin:132,nsub:133,Ntilde:134,ntilde:135,Nu:136,nu:137,Oacute:138,oacute:139,Ocirc:140,ocirc:141,OElig:142,oelig:143,Ograve:144,ograve:145,oline:146,Omega:147,omega:148,Omicron:149,omicron:150,oplus:151,or:152,ordf:153,ordm:154,Oslash:155,oslash:156,Otilde:157,otilde:158,otimes:159,Ouml:160,ouml:161,para:162,part:163,permil:164,perp:165,Phi:166,phi:167,Pi:168,pi:169,piv:170,plusmn:171,pound:172,prime:173,Prime:174,prod:175,prop:176,Psi:177,psi:178,quot:179,radic:180,rang:181,raquo:182,rarr:183,rArr:184,rceil:185,rdquo:186,real:187,reg:188,rfloor:189,Rho:190,rho:191,rlm:192,rsaquo:193,rsquo:194,sbquo:195,Scaron:196,scaron:197,sdot:198,sect:199,shy:200,Sigma:201,sigma:202,sigmaf:203,sim:204,spades:205,sub:206,sube:207,sum:208,sup:209,sup1:210,sup2:211,sup3:212,supe:213,szlig:214,Tau:215,tau:216,there4:217,Theta:218,theta:219,thetasym:220,thinsp:221,THORN:222,thorn:223,tilde:224,times:225,trade:226,Uacute:227,uacute:228,uarr:229,uArr:230,Ucirc:231,ucirc:232,Ugrave:233,ugrave:234,uml:235,upsih:236,Upsilon:237,upsilon:238,Uuml:239,uuml:240,weierp:241,Xi:242,xi:243,Yacute:244,yacute:245,yen:246,yuml:247,Yuml:248,Zeta:249,zeta:250,zwj:251,zwnj:252}
 B.v0=new A.O(B.wP,["\xc1","\xe1","\xc2","\xe2","\xb4","\xc6","\xe6","\xc0","\xe0","\u2135","\u0391","\u03b1","&","\u2227","\u2220","'","\xc5","\xe5","\u2248","\xc3","\xe3","\xc4","\xe4","\u201e","\u0392","\u03b2","\xa6","\u2022","\u2229","\xc7","\xe7","\xb8","\xa2","\u03a7","\u03c7","\u02c6","\u2663","\u2245","\xa9","\u21b5","\u222a","\xa4","\u2020","\u2021","\u2193","\u21d3","\xb0","\u0394","\u03b4","\u2666","\xf7","\xc9","\xe9","\xca","\xea","\xc8","\xe8","\u2205","\u2003","\u2002","\u0395","\u03b5","\u2261","\u0397","\u03b7","\xd0","\xf0","\xcb","\xeb","\u20ac","\u2203","\u0192","\u2200","\xbd","\xbc","\xbe","\u2044","\u0393","\u03b3","\u2265",">","\u2194","\u21d4","\u2665","\u2026","\xcd","\xed","\xce","\xee","\xa1","\xcc","\xec","\u2111","\u221e","\u222b","\u0399","\u03b9","\xbf","\u2208","\xcf","\xef","\u039a","\u03ba","\u039b","\u03bb","\u2329","\xab","\u2190","\u21d0","\u2308","\u201c","\u2264","\u230a","\u2217","\u25ca","\u200e","\u2039","\u2018","<","\xaf","\u2014","\xb5","\xb7","\u2212","\u039c","\u03bc","\u2207","\xa0","\u2013","\u2260","\u220b","\xac","\u2209","\u2284","\xd1","\xf1","\u039d","\u03bd","\xd3","\xf3","\xd4","\xf4","\u0152","\u0153","\xd2","\xf2","\u203e","\u03a9","\u03c9","\u039f","\u03bf","\u2295","\u2228","\xaa","\xba","\xd8","\xf8","\xd5","\xf5","\u2297","\xd6","\xf6","\xb6","\u2202","\u2030","\u22a5","\u03a6","\u03c6","\u03a0","\u03c0","\u03d6","\xb1","\xa3","\u2032","\u2033","\u220f","\u221d","\u03a8","\u03c8",'"',"\u221a","\u232a","\xbb","\u2192","\u21d2","\u2309","\u201d","\u211c","\xae","\u230b","\u03a1","\u03c1","\u200f","\u203a","\u2019","\u201a","\u0160","\u0161","\u22c5","\xa7","\xad","\u03a3","\u03c3","\u03c2","\u223c","\u2660","\u2282","\u2286","\u2211","\u2283","\xb9","\xb2","\xb3","\u2287","\xdf","\u03a4","\u03c4","\u2234","\u0398","\u03b8","\u03d1","\u2009","\xde","\xfe","\u02dc","\xd7","\u2122","\xda","\xfa","\u2191","\u21d1","\xdb","\xfb","\xd9","\xf9","\xa8","\u03d2","\u03a5","\u03c5","\xdc","\xfc","\u2118","\u039e","\u03be","\xdd","\xfd","\xa5","\xff","\u0178","\u0396","\u03b6","\u200d","\u200c"],t.w)
 B.HQ=new A.ie(B.v0)
-B.HR=new A.dm(5,"DOCUMENT")
+B.HR=new A.dn(5,"DOCUMENT")
 B.a1=new A.jv(0,"none")
 B.en=new A.jv(1,"zipCrypto")
 B.eo=new A.jv(2,"aes")
@@ -62718,10 +62732,10 @@ s($,"akg","a2o",()=>A.a9C(0))
 s($,"aky","a2B",()=>A.Vl(B.tI,!1))
 s($,"akx","a2A",()=>A.Vl(B.qm,!1))
 s($,"arc","a81",()=>A.xW(B.kv))
-s($,"ard","a82",()=>A.xW(B.mE))
+s($,"ard","a82",()=>A.xW(B.mD))
 s($,"are","a83",()=>A.Vx(B.pK))
-s($,"arf","a84",()=>A.xW(B.oa))
-s($,"arg","a85",()=>A.Vx(B.lD))
+s($,"arf","a84",()=>A.xW(B.o9))
+s($,"arg","a85",()=>A.Vx(B.lC))
 s($,"arh","a86",()=>{var r,q=A.d([],t.t)
 for(r=0;r<=31;++r)q.push(B.c.b4(1,r))
 return A.xW(q)})
@@ -62733,7 +62747,7 @@ s($,"arn","Y0",()=>A.d([$.a83(),$.a87(),$.a85()],t.XE))
 s($,"arb","XZ",()=>A.acq())
 s($,"arj","a88",()=>A.Vw(B.r7))
 s($,"ark","a89",()=>A.Vw(B.rb))
-s($,"arl","a8a",()=>A.Vw(B.no))
+s($,"arl","a8a",()=>A.Vw(B.nn))
 s($,"aqg","UX",()=>A.a_D(!0))
 s($,"aqh","UY",()=>A.a_D(!1))
 s($,"apP","a70",()=>A.a_C(!0))
@@ -62813,13 +62827,13 @@ s($,"apz","a6N",()=>A.e("^2\\s*\\.?\\s*Esd(ras|r)?$",!1,!1,!1,!1))
 s($,"apq","a6E",()=>A.e("[\\s,:.]+",!0,!1,!1,!1))
 s($,"aoD","UU",()=>{var r,q,p=A.d([],t.s)
 for(r=B.d8.gak(),r=r.gq(r);r.j();){q=r.gm()
-if(!B.Gq.p(0,q))p.push(q)}return p})
+if(!B.Gp.p(0,q))p.push(q)}return p})
 s($,"amb","a3T",()=>{var r,q,p,o=A.o(t.N,t.S)
 for(r=0;q=$.UU(),r<q.length;r=p){p=r+1
 o.l(0,q[r],p)}return o})
 s($,"ann","a4T",()=>A.e("\\.?\\bhead\\d*$",!0,!1,!1,!1))
-s($,"aoU","a6c",()=>A.nI(B.ni))
-s($,"apu","a6I",()=>A.a0(["latin",A.nI(B.nT),"german",A.nI(B.ql),"greek",A.nI(B.mU),"hebrew",A.nI(B.r_),"arabic",A.nI(B.ov)],t.N,A.av("i<+(cb,c)>")))
+s($,"aoU","a6c",()=>A.nI(B.nh))
+s($,"apu","a6I",()=>A.a0(["latin",A.nI(B.nS),"german",A.nI(B.ql),"greek",A.nI(B.mT),"hebrew",A.nI(B.r_),"arabic",A.nI(B.ou)],t.N,A.av("i<+(cb,c)>")))
 s($,"ap4","a6l",()=>{var r,q=A.a4(t.N)
 for(r=1;r<=58;++r)if(r!==43)q.k(0,""+r)
 return q})
@@ -62893,7 +62907,7 @@ s($,"amk","a40",()=>A.bC(9,new A.I9(),new A.Ia(),!0,!0,u.I,null,null))
 s($,"am1","a3K",()=>{var r="eng",q="en",p="original;EXO,JOS,1SA,1KI,EZR,PSA,PRO,ISA,JER,ESG,DAG=lxx;JDT,1ES,LJE,TOB,WIS=eng"
 return A.d([A.e9("luther","deu1912","Lutherbibel","Revision von 1912, mit den Nummern von Strong","de",r,!0),A.e9("elberfelder","deuelo","Elberfelder Bibel","Unrevidierte Fassung","de",r,!1),A.e9("kautzsch","deutkw","Textbibel","E. Kautzsch (Altes Testament), C. Weizs\xe4cker (Neues Testament)","de",null,!1),A.e9("kjv","eng-kjv","King James Version","With Apocrypha and Strong\u2019s numbers",q,r,!0),A.e9("ylt","engylt","Young\u2019s Literal Translation",null,q,r,!1),A.e9("douay","engDRA","Douay-Rheims Bible","Challoner revision",q,"vul",!1),A.e9("vulgata","latVUC","Biblia Sacra Vulgata","Clementina","la","vul",!1),A.e9("lxx-brenton","grcbrent","Septuaginta","L. C. L. Brenton, Greek text","grc",p,!1),A.e9("brenton","eng-Brenton","The Septuagint in English","L. C. L. Brenton",q,p,!1),A.e9("segond","fraLSG","La Sainte Bible","Louis Segond, 1910","fr","eng;PSA,HOS,LEV,SNG,NAM,2CO,ISA,MIC,JON,EZK,EXO,ECC,ACT=original;1SA,1KI=vul",!1),A.e9("reina-valera","spaRV1909","La Santa Biblia","Reina-Valera 1909, con los n\xfameros de Strong","es",r,!0),A.e9("vandyck","arb-vd","\u0627\u0644\u0643\u062a\u0627\u0628 \u0627\u0644\u0645\u0642\u062f\u0633","Smith and Van Dyck","ar",r,!1),A.e9("persian-bible","pesOPV","\u06a9\u062a\u0627\u0628 \u0645\u0642\u062f\u0633","Old Persian Version","fa",r,!1)],t.b)})
 s($,"amu","a47",()=>{var r="la",q="CC-BY-4.0",p=null,o="Fontes \xb7 Nicaea I, canon 13",n="btafssp/Fontes",m="c285ab59fd475b82b37332afe0b4af3bfec416b6",l="Excerpt on viaticum. Historical witness only. Paragraphs numbered within each canon. Editorial notes excluded.",k="GermanSwordModules \xb7 1.2",j="GermanSwordModules/GermanSwordModules",i="ab4239cd0f2d9b83a52ff39885bb47176b9db558",h="LicenseRef-Public-Domain",g="OSIS section and paragraph order. Opening contents and unverified word analyses excluded.",f="osis",e="GermanSwordModules \xb7 1.0",d="de",c="OSIS section and paragraph order. Translator not specified in the module.",b="en",a="kyle-mirich/church-fathers-schaff-set",a0="7297825d520102f640c86b5798282e7570456c68",a1="schaff",a2="CIRCSE/PapalEncyclicals",a3="ed337b0d4eee161cfce85234d63048539ca7cb50",a4="CC-BY-NC-SA-4.0",a5="CIRCSE, LiLa Papal Encyclicals. Litta, Iurescia, Clementelli, Moretti, Ruffolo and Passarotti. Alagni, Iurescia and Litta (CLiC-it 2025). Adapted under CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/",a6="Latin research corpus. LiLa paragraph and sentence IDs, token spacing normalized. Component forms and lemma identifiers kept as separate layers. [\u2026] marks ambiguous source nodes excluded from counts.",a7="lila",a8="CrispStrobe/CrispFolio",a9="e962045088a2b693118d76118833fe043eb572dd",b0="CC-BY-SA-4.0",b1="council",b2="Council of Trent",b3="J. Waterworth \xb7 1848",b4="book.json",b5="Machine-corrected OCR. Check quotations against the scans. References use the document or session and a local paragraph number. Headings are metadata.",b6="James Waterworth",b7="Augsburg Confession",b8="Articles I\u2013XXVIII only. Article headings stored separately.",b9="augsburg",c0="Philipp Melanchthon",c1="Concordia Triglotta \xb7 1921",c2="GitSon88/patristica-texts",c3="30204ca687406188be23e25ed7dca3bc9bf3318c",c4="F. Bente, W. H. T. Dau",c5="Apology of the Augsburg Confession",c6="Edition-specific divisions. No automatic paragraph alignment.",c7="Heidelberg Catechism",c8="heidelberg"
-return A.d([A.bI("friedberg-ii","Corpus iuris canonici II \xb7 Decretals","Friedberg 1881 \xb7 Schonhardt",r,"dekm-tud/friedberg-decretales","f4871a4096410f9deec7dba8616371c2a0313718","daten/friedberg_bd2.jsonl",q,"Aemilius Friedberg, Leipzig 1881. Digital edition by Michael Schonhardt, TU Darmstadt, DOI 10.5281/zenodo.24223455. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/","Corrected OCR without apparatus. Source spelling and correction data retained. Chapter addresses use dots, e.g. X.3.5.12 and VI.pr. Historical law.",7.117362,"de01d3c229c7136fa6758caa3b52cb6ea259fc5332f4f380e7cd964fbf9d56b5","friedberg",p,B.e,p),A.bC(1.028345,new A.Ik(),new A.Il(),!1,!1,u.I,p,p),A.bI("cic1917-864-865","1917 Codex iuris canonici \xb7 Canons 864\u2013865",o,r,n,m,"tei/nicaea-c13/cic17.xml",q,"Brian T. Austin, Fontes, TEI encoding CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Historical Latin text (1917).",l,0.00282,"4004dfee40fc474c05c6ceb238d0a80e027542702f58a3de05aabfd22be02122","canon",p,B.e,p),A.bI("gratian-viaticum","Gratian \xb7 C.26 q.6 c.9",o,r,n,m,"tei/nicaea-c13/gr-fr.xml",q,"Brian T. Austin, Fontes, TEI encoding CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Historical Latin text (Friedberg 1879).",l,0.003397,"65a21c602d317f9ac504b3cc8d47c93d644f8bae80d46dea4587442d2d44f9f5","canon",p,B.e,p),A.bI("eusebius-grc","Eusebius \xb7 Church History (Greek)",k,"grc",j,i,"alpha/genbook/EusebiusCaesariensis/grEusebiusHistoriaEcclesiastica.xml",h,"Bibliothek der Kirchenv\xe4ter, Fribourg, GermanSwordModules, grEusebiusHistoriaEcclesiastica, public domain per accompanying .conf file.",g,10.256476,"2b865b2fb3d5c5cc244749300b6c6b27e56bd8319abad72683899c1de07c765a",f,p,B.e,p),A.bI("constantine-grc","Eusebius \xb7 Life of Constantine and Oration",k,"grc",j,i,"alpha/genbook/EusebiusCaesariensis/grEusebiusVitaConstantini.xml",h,"Bibliothek der Kirchenv\xe4ter, Fribourg, GermanSwordModules, grEusebiusVitaConstantini, public domain per accompanying .conf file.",g,5.601122,"db205f18d0a00e2fb5b9e82522cae8e651ce47270ff7557bb427f86f70725f19",f,p,B.e,p),A.bI("eusebius-de","Eusebius \xb7 Church History (German)",e,d,j,i,"alpha/genbook/EusebiusKirchengeschichte/deuEusebiusKirchengeschichte.xml",h,"Lesekammer.de, GermanSwordModules, deuEusebiusKirchengeschichte, public domain per accompanying .conf file.",c,0.778903,"fd94e0dd9a962b94f24c317d2d92e61d724d28f519099075fc9b58b84fa1a992",f,p,B.e,p),A.bI("augustine-de","Augustine \xb7 Confessions (German)",e,d,j,i,"alpha/genbook/AugustinusAureliusBekenntnisse/deuAugustinusAureliusBekenntnisse.xml",h,"Lesekammer.de, GermanSwordModules, deuAugustinusAureliusBekenntnisse, public domain per accompanying .conf file.",c,0.688783,"b87c80a856dfe7ea4ce2013c6cd1be094fc478b410745f65c7baf69324f2e877",f,p,B.e,p),A.bI("augustine-fr","Possidius \xb7 Life of Augustine and Augustine \xb7 Confessions","L. Moreau \xb7 Flammarion","fr","GITenberg/Les-confessions-de-saint-Augustin-eveque-d-Hippone-precedees-de-sa-vie-par-S-Possidius-eveque__67320","863aa0346b0f6d4c30f47c7fbfa539008e06f3cf","67320-0.txt",h,"L. Moreau, Paris, Flammarion. Transcription by Laurent Vogel from BnF/Gallica, electronic text 67320.","Vita followed by books 1\u201313. Paragraph order in this translation. Front matter and table of contents omitted.",0.838429,"515471f8a815f3c5043b05e0c011ace514433d4d8c19392e9eee2f9fc9620389","moreau",p,B.e,"L. Moreau"),A.bI("npnf2-01","Eusebius \xb7 Church History and Life of Constantine","Schaff & Wace \xb7 NPNF II.1",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_01/NPNF2_01.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 01. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions iii iv. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",5.624937,"da92679dcdd452c10dab212ee4168be1d37f89f758dae8301821a96d49a261c9",a1,p,B.qO,p),A.bI("npnf2-02","Socrates and Sozomen \xb7 Ecclesiastical Histories","Schaff & Wace \xb7 NPNF II.2",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_02/NPNF2_02.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 02. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions ii iii. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",3.292641,"0139e8dcea6d40c3b1a5e046f3d45bdf6d1b30c503461d7f29f60309b4f2015c",a1,p,B.qN,p),A.bI("npnf2-03","Theodoret, Jerome, Gennadius and Rufinus \xb7 Historical writings","Schaff & Wace \xb7 NPNF II.3",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_03/NPNF2_03.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 03. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions iv v vi. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",4.264937,"f2683481bded09cf90369589dd40330e231c83e6dbd4cb1aec730c9b90f9ec3a",a1,p,B.qR,p),A.bI("npnf2-04","Athanasius \xb7 Selected works and letters","Schaff & Wace \xb7 NPNF II.4",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_04/NPNF2_04.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 04. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",5.809854,"bd625a0fa4f5ddd4b2fa13fcee753de8832ea4b316625e0e06454beb81cfa652",a1,p,B.rh,p),A.bI("npnf2-14","The seven ecumenical councils and related canons","Schaff & Wace \xb7 NPNF II.14",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_14/NPNF2_14.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 14. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions vii viii ix x xi xii xiii xiv xv xvi xvii. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",3.196008,"4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4",a1,p,B.td,p),A.bI("lila-2013","Lumen fidei","Francis \xb7 LiLa 2013",r,a2,a3,"ttl/papa-francesco_20130629_enciclica-lumen-fidei.ttl",a4,a5,a6,16.332316,"056fe802347a5ce4709764064db24978592db4b27b8cd5dc96efc13e0041a036",a7,p,B.e,p),A.bI("lila-2015","Laudato si\u2019","Francis \xb7 LiLa 2015",r,a2,a3,"ttl/papa-francesco_20150524_enciclica-laudato-si.ttl",a4,a5,a6,34.237115,"4fe7e37cd5d1a0d1274affb6432f9059239206e887311550699863bb994f932f",a7,p,B.e,p),A.bI("lila-2020","Fratres omnes","Francis \xb7 LiLa 2020",r,a2,a3,"ttl/papa-francesco_20201003_enciclica-fratelli-tutti.ttl",a4,a5,a6,36.201588,"5e928d25979b2149efa86526a05e19a26152e252c853ebaa84a675693a4453f2",a7,p,B.e,p),A.bI("trent-la","Council of Trent \xb7 Latin sessions I\u2013XXV","Padua \xb7 Manfr\xe8 1738",r,a8,a9,"corpus/trent/trent-la.json",b0,"Latin Wikisource contributors, Concilium Tridentinum, revision 230627. https://la.wikisource.org/w/index.php?title=Concilium_Tridentinum&oldid=230627 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md","Session text only. Omits the opening bull and the closing acclamations, confirmation, bull and list of prelates. Check readings against print.",0.37966,"0a639e3753d8069575a2b634b70f33d1d59afe79123c731d14d7feba69eccbc1",b1,b2,B.ml,p),A.bI("trent-chanut-fr","Trent XXV \xb7 Saints, relics and images","Chanut \xb7 Paris 1674, pp. 382\u2013387","fr",a8,a9,"corpus/trent/trent-chanut-fr.json",b0,"French Wikisource contributors including Seudo, Le Saint-Concile de Trente, Martial Chanut, Paris 1674, scans 428\u2013433. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md","One decree from session XXV. Long s retained. Initials expanded, layout removed and two words joined across pages.",0.008054,"092f93749fa424a8b0a9e8e982a3d0ef2728780dd5744c7443339f4511d132ef",b1,b2,B.r8,"Martial Chanut"),A.bI("trent","Council of Trent \xb7 Canons, decrees and bulls",b3,b,"ajmc/council-of-trent-waterworth","023ffe1156f34b2960c238c451c0db20ba0af682",b4,q,"Translated by J. Waterworth (London: C. Dolman, 1848). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762097. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.561584,"7af6c1d62916af6500096baff22c8354158737424b551c402eb7782ffbff044b",b1,b2,B.tu,b6),A.bI("trent-history","History of the Council of Trent",b3,b,"ajmc/waterworth-history-council-of-trent","574592d8ba5f732c7ee534b7a9b666640fd32b53",b4,q,"From The Canons and Decrees of the Sacred and Oecumenical Council of Trent, translated by J. Waterworth, to which are prefixed essays on the external and internal history of the Council (London: C. Dolman, 1848). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762103. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.509798,"be761788c8dc502439ed60aeaa50f615dcd6c89ea69124a12d841b1a9743e04b",b1,b6,B.on,p),A.bI("vatican-i","Vatican I, the Syllabus and professions of faith","Devin-Adair \xb7 1912",b,"ajmc/dogmatic-canons-and-decrees-1912","0c589fe6af6d218c87715a6d4f8b70f2879824f2",b4,q,"From Dogmatic Canons and Decrees (New York: Devin-Adair, 1912): the Vatican Council in Cardinal Manning's translation, the Syllabus in the translation authorized by Cardinal McCabe. Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762101. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.072665,"9c16995067305af2b93a188024181b28ec8c4d26a5a275955a13d1dd55cda6b4",b1,"Pius IV, Pius IX and the First Vatican Council",B.rC,p),A.bI("leo-xiii","Leo XIII \xb7 The Great Encyclical Letters","Benziger \xb7 1903",b,"ajmc/leo-xiii-great-encyclical-letters","95f1c0fd00c7f47040291368cba276fe53bc3cf3",b4,q,"Translations from approved sources, with a preface by John J. Wynne, S.J. (New York: Benziger Brothers, 1903). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762099. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,1.100532,"36f3cbaab18494cc80801459ae09282cddf87cbcdda01cebbfd715f75ee087c7",b1,"Leo XIII",B.th,p),A.bI("augsburg-de",b7,e,d,j,i,"alpha/genbook/MelanchthonPhilippAugsburgischeKonfession/deuMelanchthonPhilippAugsburgischeKonfession.xml",h,"GermanSwordModules and Lesekammer.de, MelanchthonPhilippAugsburgischeKonfession, public domain per accompanying .conf.",b8,0.08033,"49f65207ece987633eaf92bdc5d3240a1313eae4489ebe7eb3e5fcd09e867a9b",b9,c0,B.e,p),A.bI("augsburg-en",b7,c1,b,c2,c3,"reformation/augsburg-confession.txt",h,"The Augsburg Confession (1530) Translation: F. Bente and W. H. T. Dau, Concordia Triglotta, 1921, Public Domain Source: https://en.wikisource.org/wiki/Concordia_Triglotta/The_Confession_of_Faith Digital source: Patristica.",b8,0.08423,"276a76d8a3842971de4fd68706d909f2bb169bbecfaba256d5a3aa0ff6da422d",b9,c0,B.e,c4),A.bI("apology-de",c5,e,d,j,i,"alpha/genbook/MelanchthonPhilippApologieDerAugsburgischenKonfession/deuMelanchthonPhilippApologieDerAugsburgischenKonfession.xml",h,"GermanSwordModules and Lesekammer.de, MelanchthonPhilippApologieDerAugsburgischenKonfession, public domain per accompanying .conf.",c6,0.598854,"fad350519035b17e3a0c430ba9c81d6df9f10d4a099c70cdc60d21a5caba2fd2",f,c0,B.e,"Justus Jonas"),A.bI("apology-en",c5,c1,b,c2,c3,"reformation/apology-augsburg-confession.txt",h,"The Apology of the Augsburg Confession (1531) by Philip Melanchthon Translated by F. Bente and W. H. T. Dau (Concordia Triglotta, 1921) Source: Project Gutenberg, eBook #6744 https://www.gutenberg.org/ebooks/6744 Public domain. Digital source: Patristica.",c6,0.639514,"800096ccc808c41b9e85e1cad960dc5a36d8722b184a6c1d5065e8dea3265635","apology",c0,B.e,c4),A.bI("heidelberg-de",c7,e,d,j,i,"alpha/genbook/OlevianCasparUrsinusZachariasUHeidelbergerKatechismus/deuOlevianCasparUrsinusZachariasUHeidelbergerKatechismus.xml",h,"GermanSwordModules and Lesekammer.de, OlevianCasparUrsinusZachariasUHeidelbergerKatechismus, public domain per accompanying .conf.","Questions with answers and accompanying proof texts. Numbered by question in reading order.",0.146904,"4bfa8ddd9a43e6abb8e09c5ddd9cf0256f20b51dc3f59ca0ad1649b730783dbc",c8,c7,B.e,p),A.bI("heidelberg-en",c7,"E. R. Good & Bro. \xb7 1879",b,c2,c3,"reformation/heidelberg-catechism.txt",h,"The Heidelberg Catechism (1563) Translation: 19th-century English translation, E. R. Good & Bro. printing, 1879, Public Domain Source: https://en.wikisource.org/wiki/The_Heidelberg_Catechism Digital source: Patristica.","Questions with answers and accompanying proof texts. Numbered by question in reading order. The second printed 73 (infant baptism) is indexed as HC.74. Both source numbers are retained.",0.113993,"694483fa52169c99d435dd8c492f23dec6ecbf72482df640d69c2a700cadc645",c8,c7,B.e,p)],t.b)})
+return A.d([A.bI("friedberg-ii","Corpus iuris canonici II \xb7 Decretals","Friedberg 1881 \xb7 Schonhardt",r,"dekm-tud/friedberg-decretales","f4871a4096410f9deec7dba8616371c2a0313718","daten/friedberg_bd2.jsonl",q,"Aemilius Friedberg, Leipzig 1881. Digital edition by Michael Schonhardt, TU Darmstadt, DOI 10.5281/zenodo.24223455. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/","Corrected OCR without apparatus. Source spelling and correction data retained. Chapter addresses use dots, e.g. X.3.5.12 and VI.pr. Historical law.",7.117362,"de01d3c229c7136fa6758caa3b52cb6ea259fc5332f4f380e7cd964fbf9d56b5","friedberg",p,B.e,p),A.bC(1.028345,new A.Ik(),new A.Il(),!1,!1,u.I,p,p),A.bI("cic1917-864-865","1917 Codex iuris canonici \xb7 Canons 864\u2013865",o,r,n,m,"tei/nicaea-c13/cic17.xml",q,"Brian T. Austin, Fontes, TEI encoding CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Historical Latin text (1917).",l,0.00282,"4004dfee40fc474c05c6ceb238d0a80e027542702f58a3de05aabfd22be02122","canon",p,B.e,p),A.bI("gratian-viaticum","Gratian \xb7 C.26 q.6 c.9",o,r,n,m,"tei/nicaea-c13/gr-fr.xml",q,"Brian T. Austin, Fontes, TEI encoding CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Historical Latin text (Friedberg 1879).",l,0.003397,"65a21c602d317f9ac504b3cc8d47c93d644f8bae80d46dea4587442d2d44f9f5","canon",p,B.e,p),A.bI("eusebius-grc","Eusebius \xb7 Church History (Greek)",k,"grc",j,i,"alpha/genbook/EusebiusCaesariensis/grEusebiusHistoriaEcclesiastica.xml",h,"Bibliothek der Kirchenv\xe4ter, Fribourg, GermanSwordModules, grEusebiusHistoriaEcclesiastica, public domain per accompanying .conf file.",g,10.256476,"2b865b2fb3d5c5cc244749300b6c6b27e56bd8319abad72683899c1de07c765a",f,p,B.e,p),A.bI("constantine-grc","Eusebius \xb7 Life of Constantine and Oration",k,"grc",j,i,"alpha/genbook/EusebiusCaesariensis/grEusebiusVitaConstantini.xml",h,"Bibliothek der Kirchenv\xe4ter, Fribourg, GermanSwordModules, grEusebiusVitaConstantini, public domain per accompanying .conf file.",g,5.601122,"db205f18d0a00e2fb5b9e82522cae8e651ce47270ff7557bb427f86f70725f19",f,p,B.e,p),A.bI("eusebius-de","Eusebius \xb7 Church History (German)",e,d,j,i,"alpha/genbook/EusebiusKirchengeschichte/deuEusebiusKirchengeschichte.xml",h,"Lesekammer.de, GermanSwordModules, deuEusebiusKirchengeschichte, public domain per accompanying .conf file.",c,0.778903,"fd94e0dd9a962b94f24c317d2d92e61d724d28f519099075fc9b58b84fa1a992",f,p,B.e,p),A.bI("augustine-de","Augustine \xb7 Confessions (German)",e,d,j,i,"alpha/genbook/AugustinusAureliusBekenntnisse/deuAugustinusAureliusBekenntnisse.xml",h,"Lesekammer.de, GermanSwordModules, deuAugustinusAureliusBekenntnisse, public domain per accompanying .conf file.",c,0.688783,"b87c80a856dfe7ea4ce2013c6cd1be094fc478b410745f65c7baf69324f2e877",f,p,B.e,p),A.bI("augustine-fr","Possidius \xb7 Life of Augustine and Augustine \xb7 Confessions","L. Moreau \xb7 Flammarion","fr","GITenberg/Les-confessions-de-saint-Augustin-eveque-d-Hippone-precedees-de-sa-vie-par-S-Possidius-eveque__67320","863aa0346b0f6d4c30f47c7fbfa539008e06f3cf","67320-0.txt",h,"L. Moreau, Paris, Flammarion. Transcription by Laurent Vogel from BnF/Gallica, electronic text 67320.","Vita followed by books 1\u201313. Paragraph order in this translation. Front matter and table of contents omitted.",0.838429,"515471f8a815f3c5043b05e0c011ace514433d4d8c19392e9eee2f9fc9620389","moreau",p,B.e,"L. Moreau"),A.bI("npnf2-01","Eusebius \xb7 Church History and Life of Constantine","Schaff & Wace \xb7 NPNF II.1",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_01/NPNF2_01.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 01. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions iii iv. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",5.624937,"da92679dcdd452c10dab212ee4168be1d37f89f758dae8301821a96d49a261c9",a1,p,B.qO,p),A.bI("npnf2-02","Socrates and Sozomen \xb7 Ecclesiastical Histories","Schaff & Wace \xb7 NPNF II.2",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_02/NPNF2_02.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 02. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions ii iii. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",3.292641,"0139e8dcea6d40c3b1a5e046f3d45bdf6d1b30c503461d7f29f60309b4f2015c",a1,p,B.qN,p),A.bI("npnf2-03","Theodoret, Jerome, Gennadius and Rufinus \xb7 Historical writings","Schaff & Wace \xb7 NPNF II.3",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_03/NPNF2_03.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 03. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions iv v vi. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",4.264937,"f2683481bded09cf90369589dd40330e231c83e6dbd4cb1aec730c9b90f9ec3a",a1,p,B.qR,p),A.bI("npnf2-04","Athanasius \xb7 Selected works and letters","Schaff & Wace \xb7 NPNF II.4",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_04/NPNF2_04.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 04. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions vi vii viii ix x xi xii xiii xiv xv xvi xvii xviii xix xx xxi xxii xxiii xxiv xxv. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",5.809854,"bd625a0fa4f5ddd4b2fa13fcee753de8832ea4b316625e0e06454beb81cfa652",a1,p,B.rh,p),A.bI("npnf2-14","The seven ecumenical councils and related canons","Schaff & Wace \xb7 NPNF II.14",b,a,a0,"ccel_fathers_complete/downloads/NPNF2_14/NPNF2_14.xml",h,"Philip Schaff and Henry Wace (eds.), Nicene and Post-Nicene Fathers, second series, vol. 14. Historical English text marked public domain in CCEL DC.Rights.","Selected divisions vii viii ix x xi xii xiii xiv xv xvi xvii. Paragraphs including editorial discussions. Footnotes recorded separately. Tables, headings and indices outside paragraphs excluded.",3.196008,"4ae3cb29edcb7b8e58bb9246049243c464b6839f88f6730f98b80122770b9bb4",a1,p,B.td,p),A.bI("lila-2013","Lumen fidei","Francis \xb7 LiLa 2013",r,a2,a3,"ttl/papa-francesco_20130629_enciclica-lumen-fidei.ttl",a4,a5,a6,16.332316,"056fe802347a5ce4709764064db24978592db4b27b8cd5dc96efc13e0041a036",a7,p,B.e,p),A.bI("lila-2015","Laudato si\u2019","Francis \xb7 LiLa 2015",r,a2,a3,"ttl/papa-francesco_20150524_enciclica-laudato-si.ttl",a4,a5,a6,34.237115,"4fe7e37cd5d1a0d1274affb6432f9059239206e887311550699863bb994f932f",a7,p,B.e,p),A.bI("lila-2020","Fratres omnes","Francis \xb7 LiLa 2020",r,a2,a3,"ttl/papa-francesco_20201003_enciclica-fratelli-tutti.ttl",a4,a5,a6,36.201588,"5e928d25979b2149efa86526a05e19a26152e252c853ebaa84a675693a4453f2",a7,p,B.e,p),A.bI("trent-la","Council of Trent \xb7 Latin sessions I\u2013XXV","Padua \xb7 Manfr\xe8 1738",r,a8,a9,"corpus/trent/trent-la.json",b0,"Latin Wikisource contributors, Concilium Tridentinum, revision 230627. https://la.wikisource.org/w/index.php?title=Concilium_Tridentinum&oldid=230627 CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md","Session text only. Omits the opening bull and the closing acclamations, confirmation, bull and list of prelates. Check readings against print.",0.37966,"0a639e3753d8069575a2b634b70f33d1d59afe79123c731d14d7feba69eccbc1",b1,b2,B.mk,p),A.bI("trent-chanut-fr","Trent XXV \xb7 Saints, relics and images","Chanut \xb7 Paris 1674, pp. 382\u2013387","fr",a8,a9,"corpus/trent/trent-chanut-fr.json",b0,"French Wikisource contributors including Seudo, Le Saint-Concile de Trente, Martial Chanut, Paris 1674, scans 428\u2013433. CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. Adapted and segmented by CrispFolio. Sources and changes https://github.com/CrispStrobe/CrispFolio/blob/e962045088a2b693118d76118833fe043eb572dd/corpus/trent/README.md","One decree from session XXV. Long s retained. Initials expanded, layout removed and two words joined across pages.",0.008054,"092f93749fa424a8b0a9e8e982a3d0ef2728780dd5744c7443339f4511d132ef",b1,b2,B.r8,"Martial Chanut"),A.bI("trent","Council of Trent \xb7 Canons, decrees and bulls",b3,b,"ajmc/council-of-trent-waterworth","023ffe1156f34b2960c238c451c0db20ba0af682",b4,q,"Translated by J. Waterworth (London: C. Dolman, 1848). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762097. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.561584,"7af6c1d62916af6500096baff22c8354158737424b551c402eb7782ffbff044b",b1,b2,B.tu,b6),A.bI("trent-history","History of the Council of Trent",b3,b,"ajmc/waterworth-history-council-of-trent","574592d8ba5f732c7ee534b7a9b666640fd32b53",b4,q,"From The Canons and Decrees of the Sacred and Oecumenical Council of Trent, translated by J. Waterworth, to which are prefixed essays on the external and internal history of the Council (London: C. Dolman, 1848). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762103. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.509798,"be761788c8dc502439ed60aeaa50f615dcd6c89ea69124a12d841b1a9743e04b",b1,b6,B.om,p),A.bI("vatican-i","Vatican I, the Syllabus and professions of faith","Devin-Adair \xb7 1912",b,"ajmc/dogmatic-canons-and-decrees-1912","0c589fe6af6d218c87715a6d4f8b70f2879824f2",b4,q,"From Dogmatic Canons and Decrees (New York: Devin-Adair, 1912): the Vatican Council in Cardinal Manning's translation, the Syllabus in the translation authorized by Cardinal McCabe. Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762101. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,0.072665,"9c16995067305af2b93a188024181b28ec8c4d26a5a275955a13d1dd55cda6b4",b1,"Pius IV, Pius IX and the First Vatican Council",B.rC,p),A.bI("leo-xiii","Leo XIII \xb7 The Great Encyclical Letters","Benziger \xb7 1903",b,"ajmc/leo-xiii-great-encyclical-letters","95f1c0fd00c7f47040291368cba276fe53bc3cf3",b4,q,"Translations from approved sources, with a preface by John J. Wynne, S.J. (New York: Benziger Brothers, 1903). Digital text by Andrew McAlorum, https://doi.org/10.5281/zenodo.24762099. CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. Paragraphs renumbered and headings separated by CrispFolio.",b5,1.100532,"36f3cbaab18494cc80801459ae09282cddf87cbcdda01cebbfd715f75ee087c7",b1,"Leo XIII",B.th,p),A.bI("augsburg-de",b7,e,d,j,i,"alpha/genbook/MelanchthonPhilippAugsburgischeKonfession/deuMelanchthonPhilippAugsburgischeKonfession.xml",h,"GermanSwordModules and Lesekammer.de, MelanchthonPhilippAugsburgischeKonfession, public domain per accompanying .conf.",b8,0.08033,"49f65207ece987633eaf92bdc5d3240a1313eae4489ebe7eb3e5fcd09e867a9b",b9,c0,B.e,p),A.bI("augsburg-en",b7,c1,b,c2,c3,"reformation/augsburg-confession.txt",h,"The Augsburg Confession (1530) Translation: F. Bente and W. H. T. Dau, Concordia Triglotta, 1921, Public Domain Source: https://en.wikisource.org/wiki/Concordia_Triglotta/The_Confession_of_Faith Digital source: Patristica.",b8,0.08423,"276a76d8a3842971de4fd68706d909f2bb169bbecfaba256d5a3aa0ff6da422d",b9,c0,B.e,c4),A.bI("apology-de",c5,e,d,j,i,"alpha/genbook/MelanchthonPhilippApologieDerAugsburgischenKonfession/deuMelanchthonPhilippApologieDerAugsburgischenKonfession.xml",h,"GermanSwordModules and Lesekammer.de, MelanchthonPhilippApologieDerAugsburgischenKonfession, public domain per accompanying .conf.",c6,0.598854,"fad350519035b17e3a0c430ba9c81d6df9f10d4a099c70cdc60d21a5caba2fd2",f,c0,B.e,"Justus Jonas"),A.bI("apology-en",c5,c1,b,c2,c3,"reformation/apology-augsburg-confession.txt",h,"The Apology of the Augsburg Confession (1531) by Philip Melanchthon Translated by F. Bente and W. H. T. Dau (Concordia Triglotta, 1921) Source: Project Gutenberg, eBook #6744 https://www.gutenberg.org/ebooks/6744 Public domain. Digital source: Patristica.",c6,0.639514,"800096ccc808c41b9e85e1cad960dc5a36d8722b184a6c1d5065e8dea3265635","apology",c0,B.e,c4),A.bI("heidelberg-de",c7,e,d,j,i,"alpha/genbook/OlevianCasparUrsinusZachariasUHeidelbergerKatechismus/deuOlevianCasparUrsinusZachariasUHeidelbergerKatechismus.xml",h,"GermanSwordModules and Lesekammer.de, OlevianCasparUrsinusZachariasUHeidelbergerKatechismus, public domain per accompanying .conf.","Questions with answers and accompanying proof texts. Numbered by question in reading order.",0.146904,"4bfa8ddd9a43e6abb8e09c5ddd9cf0256f20b51dc3f59ca0ad1649b730783dbc",c8,c7,B.e,p),A.bI("heidelberg-en",c7,"E. R. Good & Bro. \xb7 1879",b,c2,c3,"reformation/heidelberg-catechism.txt",h,"The Heidelberg Catechism (1563) Translation: 19th-century English translation, E. R. Good & Bro. printing, 1879, Public Domain Source: https://en.wikisource.org/wiki/The_Heidelberg_Catechism Digital source: Patristica.","Questions with answers and accompanying proof texts. Numbered by question in reading order. The second printed 73 (infant baptism) is indexed as HC.74. Both source numbers are retained.",0.113993,"694483fa52169c99d435dd8c492f23dec6ecbf72482df640d69c2a700cadc645",c8,c7,B.e,p)],t.b)})
 s($,"anx","a50",()=>A.bC(3.3,new A.JR(),new A.JS(),!1,!1,u.I,null,null))
 s($,"aqp","a7m",()=>A.bC(40,new A.Nj(),new A.Nk(),!1,!1,u.I,null,null))
 s($,"aoe","a5C",()=>A.bC(7,new A.KN(),new A.KO(),!1,!1,u.I,null,null))
@@ -62990,7 +63004,7 @@ b.push(A.a9(j,"a5b8612516317417e5e058308f1178ae60a8c3a4c4c302cf17a5fd860d28275c"
 b.push(A.a9(l,"758de137d91c7532d81c8516ec67e803a9901b87fbee98217b38c8dca899869b",k,"0246QasimRassi.UsulCadlWaTawhid.Zaydiyya0000075BK10-ara1","eiw-usul-al-adl-wa-l-tawhid","authors/al-qasim-al-rassi/works/usul-al-adl-wa-l-tawhid/eiw-openiti-758de137d91c/original.txt",n,q,p,11019,g,"U\u1e63\u016bl al-\u02bfadl wa-al-taw\u1e25\u012bd"))
 return b})
 s($,"anM","a5d",()=>{var r="grc",q=null,p="66a42196eb9a4911fad56a3f22ddbbc9df1e4715",o="Open Apostolic Fathers (2019), corrected Lake 1912\u20131913",n="James Tauber and Seumas Macdonald",m="https://github.com/jtauber/apostolic-fathers/tree/a07f9207902d2a7a88aa3e7c8fb3671d7ef6f0ff",l="Lake (1872\u20131946), historical Greek text corrected twice against original scans. Modern corrections CC BY-SA 4.0; no modern Logos text or notes, no lemmatization.",k="Anonymous",j="Ignatius of Antioch",i="e8c3e85f8b1ee0cd5bb822e2aa1a3f9c8557d5bf",h="Plato",g="John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)",f="John Burnet (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)",e="https://github.com/jtauber/plato-texts/tree/3b482c7af8a43444a6e0316f8cb7044a18dbd094",d="Burnet (1863\u20131928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations. The GLTP XML header names 1906 while the current Perseus header for this identifier says 1905. Exact print impression unresolved.",c="Burnet (1863\u20131928). GLTP Greek reading text with sentence references and inline markers. Excludes Diorisis tagging, treebanks, glosses and English translations.",b="John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)",a="Epictetus",a0="https://github.com/jtauber/enchiridion/tree/308330bd21abec1bce322cf8e955e4ea79f63777",a1="Nicholas Joseph Stoffel",a2="Notre Dame, University Press, preface dated May 1900. GLTP transcription",a3="Nicholas Joseph Stoffel and Christoph Jasinski (GLTP transcription)",a4="https://github.com/sleeptillseven/stoffel-an-epitome-of-the-new-testament/tree/b9dd2ea87cd8451c92392d481c622c012d5fe969"
-return A.d([A.bl("Charles Douglas Chambers","Seumas Macdonald and Sarah M. Stephens","London, Swan Sonnenschein, 1906; GLTP corrected OCR",B.nc,B.u,"chambers-greek-war-1906",r,"Author 1867\u20131921; first review complete, not gold annotation. Main reading including chapter headings; no notes or vocabulary.",q,p,"The Greek War of Independence (1821\u20131827)",q,"https://github.com/greek-learner-texts/ChambersGreekWar/tree/0f313be723b1c685eb2bf7f8e3ae24e62fad287e"),A.bl("Francis David Morice","Nathan Binns and James Tauber","London, Rivingtons, 1883; corrected GLTP transcription",B.nb,B.u,"morice-attic-stories-1883",r,"Author 1849\u20131926. Corrected OCR, not critical or gold. Original notes excluded.",q,p,"Stories in Attic Greek",q,"https://github.com/greek-learner-texts/morice-stories/tree/17cc95842e0bbc6feba0bf29178363e9050584af"),A.bl("George Stanley Farnell","Nathan Binns and Fergus Walsh","Macmillan, London and New York, 1895; GLTP transcription",B.t4,B.u,"farnell-tales-herodotus-1895",r,"Author 1861\u20131895; readings only, adapted Attic forms. Initial transcription has residual errors; not gold.",q,p,"Tales from Herodotus: with Attic Dialectical Forms",q,"https://github.com/FergusJPWalsh/farnell-herodotus/tree/7d7d345105886f67c4c4a0bbbaa0cdbef70d4e32"),A.bl("Sebald Heyden","Fergus Walsh","Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh",B.mu,B.u,"heyden-formulae-ruland-grc",r,"Greek translation of 16th-century dialogues, editor's emendations and inline apparatus preserved; not a diplomatic transcription. Latin edition held pending HAB witness clearance.",q,p,"Formulae Colloquiorum Puerilium (Greek translation)","Martin Ruland the Elder","https://github.com/FergusJPWalsh/heyden-formulae/tree/af5834963b3d6d127099bfcfb33a0942e812c658"),A.bl("Clement of Rome",n,o,B.lE,B.u,"open-apostolic-fathers-001-i-clement",r,l,q,p,"1 Clement",q,m),A.bl(k,n,o,B.rm,B.u,"open-apostolic-fathers-002-ii-clement",r,l,q,p,"2 Clement",q,m),A.bl(j,n,o,B.oi,B.u,"open-apostolic-fathers-003-ignatius-ephesians",r,l,q,p,"Ignatius to the Ephesians",q,m),A.bl(j,n,o,B.mZ,B.u,"open-apostolic-fathers-004-ignatius-magnesians",r,l,q,p,"Ignatius to the Magnesians",q,m),A.bl(j,n,o,B.tP,B.u,"open-apostolic-fathers-005-ignatius-trallians",r,l,q,p,"Ignatius to the Trallians",q,m),A.bl(j,n,o,B.n5,B.u,"open-apostolic-fathers-006-ignatius-romans",r,l,q,p,"Ignatius to the Romans",q,m),A.bl(j,n,o,B.mP,B.u,"open-apostolic-fathers-007-ignatius-philadelphians",r,l,q,p,"Ignatius to the Philadelphians",q,m),A.bl(j,n,o,B.mM,B.u,"open-apostolic-fathers-008-ignatius-smyrnaeans",r,l,q,p,"Ignatius to the Smyrnaeans",q,m),A.bl(j,n,o,B.oV,B.u,"open-apostolic-fathers-009-ignatius-polycarp",r,l,q,p,"Ignatius to Polycarp",q,m),A.bl("Polycarp of Smyrna",n,o,B.pd,B.u,"open-apostolic-fathers-010-polycarp-philippians",r,l,q,p,"Polycarp to the Philippians",q,m),A.bl(k,n,o,B.mq,B.u,"open-apostolic-fathers-011-didache",r,l,q,p,"Didache",q,m),A.bl(k,n,o,B.qF,B.u,"open-apostolic-fathers-012-barnabas",r,l,q,p,"Epistle of Barnabas",q,m),A.bl("Hermas",n,o,B.rw,B.u,"open-apostolic-fathers-013-shepherd",r,l,q,p,"Shepherd of Hermas",q,m),A.bl(k,n,o,B.nE,B.u,"open-apostolic-fathers-014-martyrdom",r,l,q,p,"Martyrdom of Polycarp",q,m),A.bl(k,n,o,B.n9,B.u,"open-apostolic-fathers-015-diognetus",r,l,q,p,"Epistle to Diognetus",q,m),A.bl(h,f,g,B.mI,B.u,"gltp-plato-euthyphro-burnet",r,d,q,i,"Euthyphro",q,e),A.bl(h,f,g,B.qJ,B.u,"gltp-plato-apology-burnet",r,d,q,i,"Apology",q,e),A.bl(h,f,g,B.o3,B.u,"gltp-plato-crito-burnet",r,d,q,i,"Crito",q,e),A.bl(h,f,g,B.o6,B.u,"gltp-plato-phaedo-burnet",r,d,q,i,"Phaedo",q,e),A.bl(h,f,"John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)",B.r0,B.u,"gltp-plato-symposium-burnet",r,c,q,i,"Symposium",q,e),A.bl(h,f,b,B.nO,B.u,"gltp-plato-meno-burnet",r,c,q,i,"Meno",q,e),A.bl(h,f,b,B.qh,B.u,"gltp-plato-ion-burnet",r,c,q,i,"Ion",q,e),A.bl(h,f,"John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)",B.mF,B.u,"gltp-plato-republic-burnet",r,c,q,i,"Republic",q,e),A.bl(a,"Heinrich Schenkl (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition",B.kq,B.u,"gltp-epictetus-handbook-schenkl",r,"Heinrich Schenkl (1859\u20131919). Manually segmented Greek text. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Schenkl)",q,a0),A.bl(a,"George Long (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","George Long, George Bell and Sons, 1890, GLTP reference-text edition",B.oz,B.u,"gltp-epictetus-handbook-long","en","George Long (1800\u20131879). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Long)","George Long",a0),A.bl(a,"Thomas Wentworth Higginson (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition",B.nx,B.u,"gltp-epictetus-handbook-higginson","en","Thomas Wentworth Higginson (1823\u20131911). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Higginson)","Thomas Wentworth Higginson",a0),A.bl("William Henry Denham Rouse","W. H. D. Rouse, Nathan Binns, Fletcher Hardison, Dave Maddock and Christoph Jasinski","London, Blackie, 1909. Binns transcription formatted by Hardison",B.my,B.ep,"gltp-rouse-greek-boy-1909",r,"Rouse (1863\u20131950). Independent OCR by Nathan Binns in the repository\u2019s reference-text version. Source formatting, notes and inline markers retained. Separate corrected Markdown witness excluded.",2128,i,"A Greek Boy at Home",q,"https://github.com/fhardison/rouse-a-greek-boy-at-home/tree/bcf0a64c868995d25a616332061a9366fd8d34a9"),A.bl("Francis Henry Colson","F. H. Colson, Ivy Livingston and Miriam Kamil","1908 as identified by the GLTP project. Partial transcription",B.om,B.u,"gltp-colson-stories-1908",r,"Colson (1857\u20131943). Partial witness with 29 readings (1\u201328 and 30), preserved line markup and hyphens. File 17 repeats the source labels of file 1. No vocabulary or exercises. Upstream identifies a Google Books scan without a stable scan ID.",q,i,"Stories and Legends (selected readings)",q,"https://github.com/IvyJL/colson-stories/tree/b8353dd41539997c34dc402ad6b2b8a3213d3303"),A.bl(a1,a3,a2,B.n_,B.u,"gltp-stoffel-epitome",r,"Stoffel (1854\u20131902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. Corrected reader with English preface and headings, repeated source labels retained. A pedagogical adaptation of the New Testament.",q,i,"An Epitome of the New Testament",q,a4),A.bl(a1,a3,a2,B.qX,B.eq,"gltp-stoffel-epitome-vocabulary",r,"Stoffel (1854\u20131902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. 2,497 Greek vocabulary rows with English explanations. One entry, \u1fec\u03ce\u03bc\u03b7, has no supplied gloss. Vocabulary proofreading status unspecified. Preserve compound headwords and spelling as supplied.",2497,i,"An Epitome of the New Testament (Greek\u2013English vocabulary)",q,a4),A.bl("Herodotus","G. M. Edwards (adaptation, introduction and preface), Christoph Jasinski (GLTP transcription)","Adapted by Gerald Maclean Edwards, Cambridge University Press 1913",B.mo,B.u,"gltp-edwards-salamis-1913",r,"Edwards (1857\u20131924). Corrected English preface and introduction followed by all 22 chapters of the Greek adaptation with English headings. The preface repeats text.2 and text.3, so keep line positions. Excludes notes, vocabulary, illustrations, map and raw OCR.",q,i,"Salamis in Easy Attic Greek",q,"https://github.com/sleeptillseven/edwards-salamis-in-easy-attic-greek/tree/6937f4f8041ebde30628138297d744f39555bf5b")],t.b)})
+return A.d([A.bl("Charles Douglas Chambers","Seumas Macdonald and Sarah M. Stephens","London, Swan Sonnenschein, 1906; GLTP corrected OCR",B.nb,B.u,"chambers-greek-war-1906",r,"Author 1867\u20131921; first review complete, not gold annotation. Main reading including chapter headings; no notes or vocabulary.",q,p,"The Greek War of Independence (1821\u20131827)",q,"https://github.com/greek-learner-texts/ChambersGreekWar/tree/0f313be723b1c685eb2bf7f8e3ae24e62fad287e"),A.bl("Francis David Morice","Nathan Binns and James Tauber","London, Rivingtons, 1883; corrected GLTP transcription",B.na,B.u,"morice-attic-stories-1883",r,"Author 1849\u20131926. Corrected OCR, not critical or gold. Original notes excluded.",q,p,"Stories in Attic Greek",q,"https://github.com/greek-learner-texts/morice-stories/tree/17cc95842e0bbc6feba0bf29178363e9050584af"),A.bl("George Stanley Farnell","Nathan Binns and Fergus Walsh","Macmillan, London and New York, 1895; GLTP transcription",B.t4,B.u,"farnell-tales-herodotus-1895",r,"Author 1861\u20131895; readings only, adapted Attic forms. Initial transcription has residual errors; not gold.",q,p,"Tales from Herodotus: with Attic Dialectical Forms",q,"https://github.com/FergusJPWalsh/farnell-herodotus/tree/7d7d345105886f67c4c4a0bbbaa0cdbef70d4e32"),A.bl("Sebald Heyden","Fergus Walsh","Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh",B.mt,B.u,"heyden-formulae-ruland-grc",r,"Greek translation of 16th-century dialogues, editor's emendations and inline apparatus preserved; not a diplomatic transcription. Latin edition held pending HAB witness clearance.",q,p,"Formulae Colloquiorum Puerilium (Greek translation)","Martin Ruland the Elder","https://github.com/FergusJPWalsh/heyden-formulae/tree/af5834963b3d6d127099bfcfb33a0942e812c658"),A.bl("Clement of Rome",n,o,B.lD,B.u,"open-apostolic-fathers-001-i-clement",r,l,q,p,"1 Clement",q,m),A.bl(k,n,o,B.rm,B.u,"open-apostolic-fathers-002-ii-clement",r,l,q,p,"2 Clement",q,m),A.bl(j,n,o,B.oh,B.u,"open-apostolic-fathers-003-ignatius-ephesians",r,l,q,p,"Ignatius to the Ephesians",q,m),A.bl(j,n,o,B.mY,B.u,"open-apostolic-fathers-004-ignatius-magnesians",r,l,q,p,"Ignatius to the Magnesians",q,m),A.bl(j,n,o,B.tP,B.u,"open-apostolic-fathers-005-ignatius-trallians",r,l,q,p,"Ignatius to the Trallians",q,m),A.bl(j,n,o,B.n4,B.u,"open-apostolic-fathers-006-ignatius-romans",r,l,q,p,"Ignatius to the Romans",q,m),A.bl(j,n,o,B.mO,B.u,"open-apostolic-fathers-007-ignatius-philadelphians",r,l,q,p,"Ignatius to the Philadelphians",q,m),A.bl(j,n,o,B.mL,B.u,"open-apostolic-fathers-008-ignatius-smyrnaeans",r,l,q,p,"Ignatius to the Smyrnaeans",q,m),A.bl(j,n,o,B.oV,B.u,"open-apostolic-fathers-009-ignatius-polycarp",r,l,q,p,"Ignatius to Polycarp",q,m),A.bl("Polycarp of Smyrna",n,o,B.pd,B.u,"open-apostolic-fathers-010-polycarp-philippians",r,l,q,p,"Polycarp to the Philippians",q,m),A.bl(k,n,o,B.mp,B.u,"open-apostolic-fathers-011-didache",r,l,q,p,"Didache",q,m),A.bl(k,n,o,B.qF,B.u,"open-apostolic-fathers-012-barnabas",r,l,q,p,"Epistle of Barnabas",q,m),A.bl("Hermas",n,o,B.rw,B.u,"open-apostolic-fathers-013-shepherd",r,l,q,p,"Shepherd of Hermas",q,m),A.bl(k,n,o,B.nD,B.u,"open-apostolic-fathers-014-martyrdom",r,l,q,p,"Martyrdom of Polycarp",q,m),A.bl(k,n,o,B.n8,B.u,"open-apostolic-fathers-015-diognetus",r,l,q,p,"Epistle to Diognetus",q,m),A.bl(h,f,g,B.mH,B.u,"gltp-plato-euthyphro-burnet",r,d,q,i,"Euthyphro",q,e),A.bl(h,f,g,B.qJ,B.u,"gltp-plato-apology-burnet",r,d,q,i,"Apology",q,e),A.bl(h,f,g,B.o2,B.u,"gltp-plato-crito-burnet",r,d,q,i,"Crito",q,e),A.bl(h,f,g,B.o5,B.u,"gltp-plato-phaedo-burnet",r,d,q,i,"Phaedo",q,e),A.bl(h,f,"John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)",B.r0,B.u,"gltp-plato-symposium-burnet",r,c,q,i,"Symposium",q,e),A.bl(h,f,b,B.nN,B.u,"gltp-plato-meno-burnet",r,c,q,i,"Meno",q,e),A.bl(h,f,b,B.qh,B.u,"gltp-plato-ion-burnet",r,c,q,i,"Ion",q,e),A.bl(h,f,"John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)",B.mE,B.u,"gltp-plato-republic-burnet",r,c,q,i,"Republic",q,e),A.bl(a,"Heinrich Schenkl (ed.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition",B.kq,B.u,"gltp-epictetus-handbook-schenkl",r,"Heinrich Schenkl (1859\u20131919). Manually segmented Greek text. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Schenkl)",q,a0),A.bl(a,"George Long (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","George Long, George Bell and Sons, 1890, GLTP reference-text edition",B.oy,B.u,"gltp-epictetus-handbook-long","en","George Long (1800\u20131879). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Long)","George Long",a0),A.bl(a,"Thomas Wentworth Higginson (trans.), Perseus Digital Library, Tufts University, and James Tauber (GLTP text preparation)","Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition",B.nw,B.u,"gltp-epictetus-handbook-higginson","en","Thomas Wentworth Higginson (1823\u20131911). Manually segmented English translation. Reference segmentation differs between versions. No sentence alignment, Diorisis analysis or Logeion glosses included.",q,i,"Enchiridion (Higginson)","Thomas Wentworth Higginson",a0),A.bl("William Henry Denham Rouse","W. H. D. Rouse, Nathan Binns, Fletcher Hardison, Dave Maddock and Christoph Jasinski","London, Blackie, 1909. Binns transcription formatted by Hardison",B.mx,B.ep,"gltp-rouse-greek-boy-1909",r,"Rouse (1863\u20131950). Independent OCR by Nathan Binns in the repository\u2019s reference-text version. Source formatting, notes and inline markers retained. Separate corrected Markdown witness excluded.",2128,i,"A Greek Boy at Home",q,"https://github.com/fhardison/rouse-a-greek-boy-at-home/tree/bcf0a64c868995d25a616332061a9366fd8d34a9"),A.bl("Francis Henry Colson","F. H. Colson, Ivy Livingston and Miriam Kamil","1908 as identified by the GLTP project. Partial transcription",B.ol,B.u,"gltp-colson-stories-1908",r,"Colson (1857\u20131943). Partial witness with 29 readings (1\u201328 and 30), preserved line markup and hyphens. File 17 repeats the source labels of file 1. No vocabulary or exercises. Upstream identifies a Google Books scan without a stable scan ID.",q,i,"Stories and Legends (selected readings)",q,"https://github.com/IvyJL/colson-stories/tree/b8353dd41539997c34dc402ad6b2b8a3213d3303"),A.bl(a1,a3,a2,B.mZ,B.u,"gltp-stoffel-epitome",r,"Stoffel (1854\u20131902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. Corrected reader with English preface and headings, repeated source labels retained. A pedagogical adaptation of the New Testament.",q,i,"An Epitome of the New Testament",q,a4),A.bl(a1,a3,a2,B.qX,B.eq,"gltp-stoffel-epitome-vocabulary",r,"Stoffel (1854\u20131902). Upstream cites two scans. The 1900 issue is identified by the first scan. Exact source impression for individual rows unresolved. 2,497 Greek vocabulary rows with English explanations. One entry, \u1fec\u03ce\u03bc\u03b7, has no supplied gloss. Vocabulary proofreading status unspecified. Preserve compound headwords and spelling as supplied.",2497,i,"An Epitome of the New Testament (Greek\u2013English vocabulary)",q,a4),A.bl("Herodotus","G. M. Edwards (adaptation, introduction and preface), Christoph Jasinski (GLTP transcription)","Adapted by Gerald Maclean Edwards, Cambridge University Press 1913",B.mn,B.u,"gltp-edwards-salamis-1913",r,"Edwards (1857\u20131924). Corrected English preface and introduction followed by all 22 chapters of the Greek adaptation with English headings. The preface repeats text.2 and text.3, so keep line positions. Excludes notes, vocabulary, illustrations, map and raw OCR.",q,i,"Salamis in Easy Attic Greek",q,"https://github.com/sleeptillseven/edwards-salamis-in-easy-attic-greek/tree/6937f4f8041ebde30628138297d744f39555bf5b")],t.b)})
 s($,"aqQ","a7M",()=>A.bC(6.1,new A.NL(),new A.NM(),!1,!1,u.I,null,null))
 s($,"aoo","a5J",()=>A.bC(1.5,new A.L4(),new A.L5(),!1,!1,u.I,null,null))
 s($,"anU","a5j",()=>{var r,q,p,o,n,m,l,k,j,i,h,g,f,e="grc",d=u.I,c=null,b="Ancient Greek",a=u.p,a0=t.b,a1=A.d([A.rO("easton","Easton\u2019s Bible Dictionary","EAS",3962,5.8),A.rO("smith","Smith\u2019s Bible Dictionary","SMI",4561,5),A.rO("hitchcock","Hitchcock\u2019s Bible Names Dictionary","HIT",2619,0.7),A.rO("hastings","Hastings\u2019 Dictionary of the Bible","HAS",5033,6.3),A.rO("schaff","Schaff\u2019s Dictionary of the Bible","SCH",4725,5.9),$.a5J(),A.a0B(5,"tbesg","Brief lexicon of biblical Greek","Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith",e,"TBESG - Translators Brief lexicon of Extended Strongs for Greek - STEPBible.org CC BY.txt"),A.bC(5,new A.Kg(),new A.Kh(),!1,!1,d,c,c),A.a0B(24,"lsj","Greek-English Lexicon (Liddell, Scott, Jones)","Translators Formatted full LSJ Bible lexicon: the full articles for biblical words",e,"TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt"),$.a4p(),A.a0g(31,"lsj-full","Greek-English Lexicon (Liddell, Scott, Jones), complete","Ninth edition, 1940: 116,000 words with their places, from Homer to late antiquity",e,"Henry George Liddell and Robert Scott, A Greek-English Lexicon, revised by Sir Henry Stuart Jones with the assistance of Roderick McKenzie, Oxford 1940"),A.a0g(20,"lewis-short","A Latin Dictionary (Lewis and Short)","Edition of 1879: 51,000 words with their places, from the beginnings to the Church Fathers","la","Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879")],a0)
@@ -63082,10 +63096,10 @@ s($,"amo","a43",()=>new A.Ij().$0())
 s($,"amx","a48",()=>{var r,q,p,o,n=A.o(t.N,A.av("iW"))
 for(r=$.a7Z(),q=r.length,p=0;p<r.length;r.length===q||(0,A.k)(r),++p){o=r[p]
 n.l(0,o.a,o)}return n})
-s($,"ar5","a7Z",()=>{var r="CC-BY-SA-4.0",q=null,p=u.I,o="LicenseRef-Public-Domain",n="https://www.gutenberg.org",m=u.o,l="CC-BY-SA-3.0",k="CC-BY-4.0",j="Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0",i="Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by Corpus Corporum, University of Zurich",h="https://la.wikisource.org",g="https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs",f="https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs",e="CC-BY-NC-SA-4.0",d="CC0-1.0",c="https://fr.wikisource.org",b="https://archive.org",a="Sefaria, https://www.sefaria.org",a0=u.Q,a1="https://huggingface.co/datasets/cstr/crispfolio-sources",a2="CC-BY-NC-4.0",a3="Public domain or CC BY 4.0 by edition",a4="Public domain, CC0 or CC BY by edition",a5="Vetera Novis; attribution is recorded for each witness",a6="https://veteranovis.org",a7="Vetera Novis",a8="Project Ben-Yehuda volunteers, https://benyehuda.org",a9="https://github.com/projectbenyehuda/public_domain_dump",b0="https://www.sefaria.org",b1="https://huggingface.co/datasets/wikimedia/wikisource",b2="Tafsir Center for Quranic Studies and OpenITI",b3="Sefaria and edition contributors; individual edition rights and attribution.",b4="Sefaria, Hebrew Wikisource, Dan Be\u2019eri and the contributors named per edition.",b5=A.d([A.a3("The 36 works of the Thrasyllan Plato in Burnet\u2019s Greek, with English Loeb translations and Jowett\u2019s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section",!1,A.ah4(),!1,"The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; Greek: John Burnet, Opera (OCT 1900\u201307), released CC0 1.0; English: public-domain Loeb translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); Schleiermacher (1804\u20131809, the Republic from an edition of 1870; public domain)","plato",r,q,p,B.nJ,B.BE,"https://plato.johnhboyer.com","Plato: complete works"),A.a3("Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche",!1,A.ah3(),!1,"Public-domain translations from Project Gutenberg (PG License retained verbatim) and Internet Archive OCR of Schleiermacher\u2019s Platons Werke; provenance and clearance per work","philosophy-translations",o,q,p,B.mB,q,n,"Philosophy in translation"),A.a3("Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and Engels, Paine and Wollstonecraft",!1,new A.Ok(),!1,"Public-domain texts from Project Gutenberg (PG License retained verbatim); provenance and clearance per work","political-philosophy",o,q,p,B.n1,q,n,"Political philosophy in English"),A.a3("Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther in public-domain editions",!1,new A.Ol(),!1,"Public-domain texts and translations from Project Gutenberg (PG License retained verbatim); provenance and clearance per work","early-modern-thought",o,q,p,B.nm,q,n,"Early modern philosophy and theology"),A.a3("The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry\u2019s Isagoge",!1,A.agQ(),!1,"The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; Greek line corpus CC0 1.0 with separately licensed exceptions; English translations public domain or Perseus TEI CC BY-SA 4.0; German translations from Project Gutenberg, public domain","aristotle",r,q,p,B.nQ,q,"https://aristotle.johnhboyer.com","Aristotle: complete works"),A.a3("Greek authors from Homer to late antiquity, many with an English translation",!1,A.ki(u.a),!1,m,"perseus-greek",r,q,p,B.e,q,"https://github.com/PerseusDL/canonical-greekLit","Perseus: Greek"),A.a3("Latin authors of the republic and the empire, many with an English translation",!1,A.ki("PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9"),!1,m,"perseus-latin",r,q,p,B.e,q,"https://github.com/PerseusDL/canonical-latinLit","Perseus: Latin"),A.a3("Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers",!1,A.ki("OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173"),!1,"First Thousand Years of Greek, Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0","first1k",r,q,p,B.tc,q,"https://github.com/OpenGreekAndLatin/First1KGreek","First Thousand Years of Greek"),A.a3("Greek texts from Homer to late antiquity with lemma, form and syntax of every word",!1,new A.Om(),!1,"GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0","glaux",r,q,p,B.qU,q,"https://github.com/alekkeersmaekers/glaux","GLAUx"),A.a3("Greek texts from Homer to the fifth century with lemmas and morphology",!1,new A.Ox(),!0,"The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY-SA 3.0","diorisis",l,q,p,B.lY,q,"https://doi.org/10.6084/m9.figshare.6187256","Diorisis"),A.a3("Volumes of Migne that no other corpus has, with lemma and class of every word",!1,new A.OI(),!1,"Calfa GREgORI Patrologia Graeca, J.-M. Auwers (UCLouvain) and Calfa, CC BY 4.0","patrologia-graeca",k,q,p,B.r2,B.AK,"https://doi.org/10.5281/zenodo.19915273","Patrologia Graeca, analysed"),A.a3("Latin church fathers in the Vienna editions",!1,A.ki("OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4"),!1,j,"csel",r,q,p,B.rf,q,"https://github.com/OpenGreekAndLatin/csel-dev","Corpus scriptorum ecclesiasticorum Latinorum"),A.a3("Machine-corrected selections from Migne\u2019s Patrologia Latina",!1,A.ki("OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350"),!1,j,"patrologia-latina",r,q,p,B.nW,q,"https://github.com/OpenGreekAndLatin/patrologia_latina-dev","Patrologia Latina, corrected selections"),A.a3("Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more",!0,A.t7(),!0,i,"migne-latin",r,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs",B.lL,q,h,"Augustine, after Migne"),A.a3("Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words",!0,A.t7(),!0,i,"migne-fathers",r,q,g,B.od,q,h,"Latin church fathers, after Migne"),A.a3("Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orl\xe9ans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha\u2019s plays, Notker\u2019s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of C\xf3rdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints",!0,A.t7(),!0,i,"migne-carolingian",r,q,g,B.bb,q,h,"Carolingian writers, after Migne"),A.a3("The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Sch\xf6nau\u2019s sermons against the Cathars",!0,A.t7(),!0,i,"migne-popes",r,q,f,B.bb,q,h,"Popes and later writers, after Migne"),A.a3("Canon law and liturgy of the early Middle Ages in Latin: the Spanish collection of 73 councils and 103 decretals with their canons, the Codex canonum of Quesnel, Irish canons, the Liber diurnus and formularies, monastic rules, the Mozarabic missal and breviary with its psalter and hymns, the Ordines Romani and the prayers of Grimald",!0,A.t7(),!0,i,"migne-councils",r,q,f,B.bb,q,h,"Councils and liturgy, after Migne"),A.a3("All 221 volumes of J.-P. Migne\u2019s Patrologia Latina (1844\u20131864), from public-domain scans, one volume at a time",!1,A.a18(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); OCR from Internet Archive","patrologia-latina-migne",o,q,p,B.e,B.Cn,"https://archive.org/details/pub_patrologia-latina","Patrologia Latina (Migne), all volumes"),A.a3("All 161 volumes of J.-P. Migne\u2019s Patrologia Graeca (1857\u20131866), from public-domain OCR and clement315\u2019s CC BY 4.0 Greek text, with the Latin of all volumes",!1,A.a18(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR from Internet Archive","patrologia-graeca-migne",o,q,p,B.m9,B.BN,"https://archive.org/details/pub_patrologia-graeca","Patrologia Graeca (Migne), all volumes"),A.a3("Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne",!1,new A.OT(),!1,"clement315, Patrologiae Graecae Patris Migne, CC BY 4.0","patrologia-graeca-works",k,q,p,B.lF,q,"https://github.com/clement315/Patrologiae-Graecae-Patris-Migne","Patrologia Graeca (Migne), single works"),A.a3("Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae",!1,A.ki("OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21"),!1,j,"editions",r,q,p,B.oR,q,"https://github.com/OpenGreekAndLatin","Further editions"),A.a3("Karl M\xfcller\u2019s collection of lost historians, with his Latin translation",!1,new A.P0(),!1,"Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0","dfhg",r,q,p,B.e,q,"https://www.dfhg-project.org","Fragments of the Greek historians"),A.a3("Greek and Latin texts from Bill Thayer\u2019s site, corrected with care",!1,new A.P1(),!1,"LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit","lacus-curtius",o,q,p,B.e,q,"https://penelope.uchicago.edu/Thayer/E/Roman/home.html","LacusCurtius"),A.a3("Latin from the Twelve Tables to the humanists, with much that others do not have",!1,new A.P2(),!1,"The Latin Library, by way of the Classical Language Toolkit","latin-library",o,q,p,B.nM,q,"https://www.thelatinlibrary.com","The Latin Library"),B.fa,A.a3("Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal",!1,new A.P3(),!1,"Persian Digital Library, Roshan Institute, University of Maryland, from texts of Ganjoor (ganjoor.net), CC BY-SA 4.0","persian",r,q,p,B.nK,q,"https://github.com/PersDigUMD/PDL","Persian Digital Library"),A.a3("Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of the Birds, the Alchemy of Happiness, Beyhaqi\u2019s history, mystics and philosophers",!1,new A.P4(),!1,u.Y,"ganjoor",e,q,p,B.mn,q,"https://github.com/ganjoor/ganjoor-data","Persian Classics from Ganjoor"),A.a3("Older translations that stand beside the Persian text: Rumi\u2019s Masnavi, the first book and selections from all six, Khayyam\u2019s quatrains, Attar\u2019s Conference of the Birds, Saadi\u2019s Golestan and Bustan, Iqbal, Ghazali\u2019s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German",!1,new A.On(),!1,"Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.","persian-translations",o,"Public domain and CC BY-SA 3.0 US, depending on the edition",p,B.rW,q,"https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md#persian-poets-in-english-and-german","Persian Poets in English and German"),A.a3("From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited",!1,new A.Oo(),!1,"Christian Classics Ethereal Library, by way of Kyle Mirich\u2019s copy; divided and numbered for this program","church-fathers",o,q,p,B.lI,q,"https://ccel.org/fathers","Church Fathers in English"),A.a3("Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic",!1,new A.Op(),!1,"SermonIndex (Early Church Fathers), Roger Pearse (tertullian.org), Project Gutenberg and others; divided and numbered for this program","early-writings",o,q,p,B.tX,q,"https://sermonindex.net","Early Christian and Jewish Writings in English"),A.a3("Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries",!1,new A.Oq(),!1,"Early English Books Online Text Creation Partnership; divided and numbered for this program","early-english-books",d,q,p,B.oy,q,"https://textcreationpartnership.org","English Translations Printed before 1701"),A.a3("Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca\u2019s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others",!1,new A.Or(),!1,"The volunteers of Wikisource; divided and numbered for this program","wikisource-translations",o,q,p,B.mg,q,"https://en.wikisource.org","Ancient and Medieval Works in English (Wikisource)"),A.a3("Older translations of Plato, Aristotle, Xenophon, Plutarch\u2019s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur\u2019an, Ibn Battuta, the Rigveda, the Edda and others, with manuscript transcriptions and editions including Porete\u2019s Mirouer des simples ames, La Coche, the Livre des esperitz, the Chanson de Roland and La Grivoise du temps",!1,new A.Os(),!1,"The volunteers of the French Wikisource; divided and numbered for this program","wikisource-french",o,q,p,B.ny,q,c,"Ancient and Medieval Works in French (Wikisource)"),A.a3("Older translations: all of Lucian, Dante\u2019s Divine Comedy and Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Schiller\u2019s Virgil and Euripides",!1,new A.Ot(),!1,"The volunteers of the German Wikisource; divided and numbered for this program","wikisource-german",o,q,p,B.pv,q,"https://de.wikisource.org","Ancient and Medieval Works in German (Wikisource)"),A.a3("Translations of the earliest Fathers from the Bibliothek der Kirchenv\xe4ter: Clement of Rome, Ignatius, Hermas, Justin and other apologists",!1,new A.Ou(),!1,"Gregor Emmenegger and the Bibliothek der Kirchenv\xe4ter, University of Fribourg; Sachariy Mark, etgladium.de","german-fathers",o,q,p,B.tr,q,"https://www.etgladium.de","Church Fathers in German"),A.a3("Translations from the Bibliothek der Kirchenv\xe4ter (1869\u20131888 and 1911\u20131928), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of L\xe9rins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies",!1,new A.Ov(),!1,"Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library","german-fathers-scans",o,q,p,B.ma,q,b,"Church Fathers in German, from Scans"),A.a3("The inscriptions of ancient Sicily in all languages, by place",!1,new A.Ow(),!1,"I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0","isicily",k,q,p,B.bj,q,"https://isicily.org","I.Sicily"),A.a3("Half a million inscriptions of the Clauss/Slaby database, by province",!1,new A.Oy(),!1,"Epigraphik-Datenbank Clauss/Slaby, M. Clauss, A. Kolb, W. A. Slaby and B. Woitas; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","edcs",k,q,p,B.bj,q,"https://doi.org/10.5281/zenodo.7072337","Latin inscriptions"),A.a3("Syriac works from the Odes of Solomon to the Middle Ages, and the Peshitta gospels",!1,new A.Oz(),!1,"Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0","syriac",k,q,p,B.e,q,"https://syriaccorpus.org","Digital Syriac Corpus"),A.a3("Sahidic and Bohairic texts with lemma, class and syntax of every word",!1,new A.OA(),!1,"Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0","coptic",k,q,p,B.oY,q,"https://copticscriptorium.org","Coptic Scriptorium"),A.a3("The Mishnah and both Talmuds, from Sefaria",!1,A.WQ(),!0,a,"sefaria",o,q,p,B.e,q,a0,"Mishnah and Talmud"),A.a3("Bonaventure in Latin, French, German and English, from audited public-domain editions",!1,new A.OB(),!1,"Audited public-domain editions: Archive.org scans and the Bibliothek der Kirchenv\xe4ter; provenance and rights in cstr/crispfolio-sources","bonaventure",o,q,p,B.ng,B.Bt,a1,"Bonaventure in four languages"),A.a3("Quaracchi Latin reading texts and Wilson Pruitt\u2019s English draft translation; source chunk addresses and apparatus",!1,new A.OC(),!1,"Wilson Pruitt (Wroot Press), CC BY-NC 4.0; Latin: Quaracchi Opera Omnia","wroot-bonaventure",a2,q,p,B.tW,q,"https://bonaventure.wrootpress.com/","Bonaventure: Wroot Latin and English working draft"),A.a3("Aquinas, Boethius, Bernard of Clairvaux, Thomas \xe0 Kempis, Julian of Norwich, Benedict, Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der Kirchenv\xe4ter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions",!1,new A.OD(),!1,"Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenv\xe4ter and Project Gutenberg; provenance and rights in cstr/crispfolio-sources","public-domain",o,q,p,B.pf,B.Bd,a1,"Public-domain theology and classics"),A.a3("OCR of early editions, sermons and Sentences commentaries",!1,new A.OE(),!1,"Internet Archive, Badische Landesbibliothek and contributing libraries","medieval-ocr",o,q,p,B.e,q,b,"Medieval historical prints"),A.a3("35 OCR witnesses of Arabic prints and historical Judaica catalogues",!1,new A.OF(),!1,"Internet Archive and contributing libraries","historical-arabic-judaica",o,q,p,B.oA,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364","Historical Arabic and Judaica OCR"),A.a3("Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts",!1,A.WN(),!1,"Petra Mutlov\xe1 and Zuzana \u010cerm\xe1kov\xe1 Luk\u0161ov\xe1, Masaryk University","medieval-tei",k,q,p,B.e,q,"https://zenodo.org/records/18331542","Medieval editions and manuscript excerpts"),A.a3("Latin Text Archive, Peter Gracilis and CESURA Textor critical editions",!1,A.WN(),!1,"Latin Text Archive and Digital Latin Library","medieval-tei-research",e,q,p,B.lm,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3","Medieval Latin editions and manuscript transcriptions")],A.av("v<iW>"))
+s($,"ar5","a7Z",()=>{var r="CC-BY-SA-4.0",q=null,p=u.I,o="LicenseRef-Public-Domain",n="https://www.gutenberg.org",m=u.o,l="CC-BY-SA-3.0",k="CC-BY-4.0",j="Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0",i="Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org; text encoded by Corpus Corporum, University of Zurich",h="https://la.wikisource.org",g="https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/47dde702cf7897746825e4b699817fc8d2ee28d5/packs",f="https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5c48516e252e26f6bde4f3fdca5e7ea53501357/packs",e="CC-BY-NC-SA-4.0",d="CC0-1.0",c="https://fr.wikisource.org",b="https://archive.org",a="Sefaria, https://www.sefaria.org",a0=u.Q,a1="https://huggingface.co/datasets/cstr/crispfolio-sources",a2="CC-BY-NC-4.0",a3="Public domain or CC BY 4.0 by edition",a4="Public domain, CC0 or CC BY by edition",a5="Vetera Novis; attribution is recorded for each witness",a6="https://veteranovis.org",a7="Vetera Novis",a8="Project Ben-Yehuda volunteers, https://benyehuda.org",a9="https://github.com/projectbenyehuda/public_domain_dump",b0="https://www.sefaria.org",b1="https://huggingface.co/datasets/wikimedia/wikisource",b2="Tafsir Center for Quranic Studies and OpenITI",b3="Sefaria and edition contributors; individual edition rights and attribution.",b4="Sefaria, Hebrew Wikisource, Dan Be\u2019eri and the contributors named per edition.",b5=A.d([A.a3("The 36 works of the Thrasyllan Plato in Burnet\u2019s Greek, with English Loeb translations and Jowett\u2019s alternate version for twelve works, and in German by Schleiermacher for 31, cited by Stephanus section",!1,A.ah4(),!1,"The Plato Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/plato-reader; Greek: John Burnet, Opera (OCT 1900\u201307), released CC0 1.0; English: public-domain Loeb translations via Perseus TEI (CC BY-SA 4.0); Jowett (3rd ed. 1892, public domain); Schleiermacher (1804\u20131809, the Republic from an edition of 1870; public domain)","plato",r,q,p,B.nI,B.BE,"https://plato.johnhboyer.com","Plato: complete works"),A.a3("Public-domain translations of Plato in German by Schleiermacher, and of Aristotle, Epictetus, Marcus Aurelius, Seneca, Lucretius, Descartes, Spinoza, Kant, Hume and Nietzsche",!1,A.ah3(),!1,"Public-domain translations from Project Gutenberg (PG License retained verbatim) and Internet Archive OCR of Schleiermacher\u2019s Platons Werke; provenance and clearance per work","philosophy-translations",o,q,p,B.mA,q,n,"Philosophy in translation"),A.a3("Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and Engels, Paine and Wollstonecraft",!1,new A.Ok(),!1,"Public-domain texts from Project Gutenberg (PG License retained verbatim); provenance and clearance per work","political-philosophy",o,q,p,B.n0,q,n,"Political philosophy in English"),A.a3("Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther in public-domain editions",!1,new A.Ol(),!1,"Public-domain texts and translations from Project Gutenberg (PG License retained verbatim); provenance and clearance per work","early-modern-thought",o,q,p,B.nl,q,n,"Early modern philosophy and theology"),A.a3("The Aristotelian corpus in Greek from The Aristotle Reader, with English translations facing it by Bekker column and German Project Gutenberg translations aligned to the same Bekker columns and lines, plus Porphyry\u2019s Isagoge",!1,A.agQ(),!1,"The Aristotle Reader, John H. Boyer (code MIT), https://github.com/johnhboyer-sys/aristotle-reader; Greek line corpus CC0 1.0 with separately licensed exceptions; English translations public domain or Perseus TEI CC BY-SA 4.0; German translations from Project Gutenberg, public domain","aristotle",r,q,p,B.nP,q,"https://aristotle.johnhboyer.com","Aristotle: complete works"),A.a3("Greek authors from Homer to late antiquity, many with an English translation",!1,A.ki(u.a),!1,m,"perseus-greek",r,q,p,B.e,q,"https://github.com/PerseusDL/canonical-greekLit","Perseus: Greek"),A.a3("Latin authors of the republic and the empire, many with an English translation",!1,A.ki("PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9"),!1,m,"perseus-latin",r,q,p,B.e,q,"https://github.com/PerseusDL/canonical-latinLit","Perseus: Latin"),A.a3("Greek works to AD 1000 that Perseus does not have: medicine, philosophy, church fathers",!1,A.ki("OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173"),!1,"First Thousand Years of Greek, Open Greek and Latin Project, University of Leipzig, CC BY-SA 4.0","first1k",r,q,p,B.tc,q,"https://github.com/OpenGreekAndLatin/First1KGreek","First Thousand Years of Greek"),A.a3("Greek texts from Homer to late antiquity with lemma, form and syntax of every word",!1,new A.Om(),!1,"GLAUx, Alek Keersmaekers, KU Leuven, CC BY-SA 4.0","glaux",r,q,p,B.qU,q,"https://github.com/alekkeersmaekers/glaux","GLAUx"),A.a3("Greek texts from Homer to the fifth century with lemmas and morphology",!1,new A.Ox(),!0,"The Diorisis Ancient Greek Corpus, A. Vatri and B. McGillivray, CC BY-SA 3.0","diorisis",l,q,p,B.lX,q,"https://doi.org/10.6084/m9.figshare.6187256","Diorisis"),A.a3("Volumes of Migne that no other corpus has, with lemma and class of every word",!1,new A.OI(),!1,"Calfa GREgORI Patrologia Graeca, J.-M. Auwers (UCLouvain) and Calfa, CC BY 4.0","patrologia-graeca",k,q,p,B.r2,B.AK,"https://doi.org/10.5281/zenodo.19915273","Patrologia Graeca, analysed"),A.a3("Latin church fathers in the Vienna editions",!1,A.ki("OpenGreekAndLatin/csel-dev/2813e3a52b4206df0324299e5110e5bd0d95cee4"),!1,j,"csel",r,q,p,B.rf,q,"https://github.com/OpenGreekAndLatin/csel-dev","Corpus scriptorum ecclesiasticorum Latinorum"),A.a3("Machine-corrected selections from Migne\u2019s Patrologia Latina",!1,A.ki("OpenGreekAndLatin/patrologia_latina-dev/8c651f859f821f0868755596f1a513946ca25350"),!1,j,"patrologia-latina",r,q,p,B.nV,q,"https://github.com/OpenGreekAndLatin/patrologia_latina-dev","Patrologia Latina, corrected selections"),A.a3("Works of Augustine in Latin by book, chapter and paragraph: Confessions, City of God, On the Trinity, sermons on the Psalms and on John, letters and about ninety more",!0,A.t7(),!0,i,"migne-latin",r,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/28782981fdaacea1d42ba2afddc70af72d47b53d/packs",B.lK,q,h,"Augustine, after Migne"),A.a3("Works of 112 writers in Latin, from Cyprian, Minucius Felix and Lactantius to Bede: Ambrose, Jerome, Rufinus, Hilary, Leo and Gregory the Great on the Bible, on doctrine and in sermons and letters, John Cassian on the monks, Prosper and Fulgentius on grace, Sulpicius Severus and Gregory of Tours on history, poems of Sidonius and Venantius Fortunatus, Boethius on logic, music and arithmetic, Cassiodorus with his letters of state, Isidore of Seville with his Etymologies, the Lives and Sayings of the desert fathers (Vitae patrum), the homilies for the church year under the name of Paul the Deacon, and Festus on words",!0,A.t7(),!0,i,"migne-fathers",r,q,g,B.oc,q,h,"Latin church fathers, after Migne"),A.a3("Works of 120 writers from the 8th to the early 11th century in Latin: John Scotus Eriugena with his Periphyseon and his translation of Dionysius the Areopagite, his opponents Prudentius, Florus and Hincmar, Alcuin, Rabanus Maurus, Walafrid Strabo, Jonas of Orl\xe9ans on lay life, kings and images, Paschasius Radbertus, Ratramnus, Haymo, Remigius of Auxerre, Smaragdus, Amalarius and Sedulius Scotus, the historians Einhard, Nithard, Flodoard, Regino, Liutprand, Widukind and Thietmar, Hrotsvitha\u2019s plays, Notker\u2019s sequences, Odo of Cluny, Gerbert, the Libri Carolini, Dhuoda, Eulogius and Alvarus of C\xf3rdoba, the councils of Nicaea (787) and Constantinople (869) in the Latin of Anastasius, and many lives of saints",!0,A.t7(),!0,i,"migne-carolingian",r,q,g,B.bb,q,h,"Carolingian writers, after Migne"),A.a3("The letters and decrees of 57 popes from the 7th to the early 13th century in Latin, with the numbers of the letters: Martin I, Leo III, Nicholas I, John VIII, the councils of Gregory VII, Urban II, Paschal II, Calixtus II, Innocent II, Eugenius III, Adrian IV and Innocent III with his works on the misery of man and on the mass; and Eckbert of Sch\xf6nau\u2019s sermons against the Cathars",!0,A.t7(),!0,i,"migne-popes",r,q,f,B.bb,q,h,"Popes and later writers, after Migne"),A.a3("Canon law and liturgy of the early Middle Ages in Latin: the Spanish collection of 73 councils and 103 decretals with their canons, the Codex canonum of Quesnel, Irish canons, the Liber diurnus and formularies, monastic rules, the Mozarabic missal and breviary with its psalter and hymns, the Ordines Romani and the prayers of Grimald",!0,A.t7(),!0,i,"migne-councils",r,q,f,B.bb,q,h,"Councils and liturgy, after Migne"),A.a3("All 221 volumes of J.-P. Migne\u2019s Patrologia Latina (1844\u20131864), from public-domain scans, one volume at a time",!1,A.a18(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Latina (public domain); OCR from Internet Archive","patrologia-latina-migne",o,q,p,B.e,B.Cn,"https://archive.org/details/pub_patrologia-latina","Patrologia Latina (Migne), all volumes"),A.a3("All 161 volumes of J.-P. Migne\u2019s Patrologia Graeca (1857\u20131866), from public-domain OCR and clement315\u2019s CC BY 4.0 Greek text, with the Latin of all volumes",!1,A.a18(),!1,"J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR from Internet Archive","patrologia-graeca-migne",o,q,p,B.m8,B.BN,"https://archive.org/details/pub_patrologia-graeca","Patrologia Graeca (Migne), all volumes"),A.a3("Works of the Greek fathers and of Byzantine authors from 102 volumes and parts, in Greek, cited by the columns of Migne",!1,new A.OT(),!1,"clement315, Patrologiae Graecae Patris Migne, CC BY 4.0","patrologia-graeca-works",k,q,p,B.lE,q,"https://github.com/clement315/Patrologiae-Graecae-Patris-Migne","Patrologia Graeca (Migne), single works"),A.a3("Commentaries on Aristotle, fragments of poets and philosophers, Philo, Libanius, catenae",!1,A.ki("OpenGreekAndLatin/Latin/260baf3e528ad97733f25801a32524d4a47bbc21"),!1,j,"editions",r,q,p,B.oR,q,"https://github.com/OpenGreekAndLatin","Further editions"),A.a3("Karl M\xfcller\u2019s collection of lost historians, with his Latin translation",!1,new A.P0(),!1,"Digital Fragmenta Historicorum Graecorum, Monica Berti, CC BY-SA 4.0","dfhg",r,q,p,B.e,q,"https://www.dfhg-project.org","Fragments of the Greek historians"),A.a3("Greek and Latin texts from Bill Thayer\u2019s site, corrected with care",!1,new A.P1(),!1,"LacusCurtius, Bill Thayer, by way of the Classical Language Toolkit","lacus-curtius",o,q,p,B.e,q,"https://penelope.uchicago.edu/Thayer/E/Roman/home.html","LacusCurtius"),A.a3("Latin from the Twelve Tables to the humanists, with much that others do not have",!1,new A.P2(),!1,"The Latin Library, by way of the Classical Language Toolkit","latin-library",o,q,p,B.nL,q,"https://www.thelatinlibrary.com","The Latin Library"),B.fa,A.a3("Persian poetry and prose from Rudaki and Ferdowsi to Hafez, Jami and Iqbal",!1,new A.P3(),!1,"Persian Digital Library, Roshan Institute, University of Maryland, from texts of Ganjoor (ganjoor.net), CC BY-SA 4.0","persian",r,q,p,B.nJ,q,"https://github.com/PersDigUMD/PDL","Persian Digital Library"),A.a3("Persian classics that the Persian Digital Library lacks: the whole Golestan, Khayyam, the Conference of the Birds, the Alchemy of Happiness, Beyhaqi\u2019s history, mystics and philosophers",!1,new A.P4(),!1,u.Y,"ganjoor",e,q,p,B.mm,q,"https://github.com/ganjoor/ganjoor-data","Persian Classics from Ganjoor"),A.a3("Older translations that stand beside the Persian text: Rumi\u2019s Masnavi, the first book and selections from all six, Khayyam\u2019s quatrains, Attar\u2019s Conference of the Birds, Saadi\u2019s Golestan and Bustan, Iqbal, Ghazali\u2019s Alchemy of Happiness, and Hafez; the Bustan and Hafez also in German",!1,new A.On(),!1,"Project Gutenberg, Internet Archive and Perseus Digital Library. Each edition lists its source and licence.","persian-translations",o,"Public domain and CC BY-SA 3.0 US, depending on the edition",p,B.rW,q,"https://github.com/CrispStrobe/CrispFolio/blob/main/docs/SOURCES.md#persian-poets-in-english-and-german","Persian Poets in English and German"),A.a3("From Clement of Rome to Gregory the Great, in the translations that Philip Schaff and others edited",!1,new A.Oo(),!1,"Christian Classics Ethereal Library, by way of Kyle Mirich\u2019s copy; divided and numbered for this program","church-fathers",o,q,p,B.lH,q,"https://ccel.org/fathers","Church Fathers in English"),A.a3("Older translations of pseudepigrapha, apocryphal acts, lives of saints, chronicles, church orders and liturgies, many from Syriac, Coptic and Ethiopic",!1,new A.Op(),!1,"SermonIndex (Early Church Fathers), Roger Pearse (tertullian.org), Project Gutenberg and others; divided and numbered for this program","early-writings",o,q,p,B.tX,q,"https://sermonindex.net","Early Christian and Jewish Writings in English"),A.a3("Pliny, Livy, Suetonius, Plutarch, Homer, Ovid, Lucretius, Lucan, Tacitus, Thucydides, Josephus, Seneca, Diodorus Siculus, Procopius, Martial, Heliodorus, the Hermetica and others, in the words and the spelling of the 14th to 17th centuries",!1,new A.Oq(),!1,"Early English Books Online Text Creation Partnership; divided and numbered for this program","early-english-books",d,q,p,B.ox,q,"https://textcreationpartnership.org","English Translations Printed before 1701"),A.a3("Older translations of Plotinus, Proclus, Julian, Virgil, Horace, Cicero, Pindar, Arrian, the Greek dramatists, Seneca\u2019s tragedies, Dionysius the Areopagite, al-Ghazali, the Kalevala and others",!1,new A.Or(),!1,"The volunteers of Wikisource; divided and numbered for this program","wikisource-translations",o,q,p,B.mf,q,"https://en.wikisource.org","Ancient and Medieval Works in English (Wikisource)"),A.a3("Older translations of Plato, Aristotle, Xenophon, Plutarch\u2019s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur\u2019an, Ibn Battuta, the Rigveda, the Edda and others, with manuscript transcriptions and editions including Porete\u2019s Mirouer des simples ames, La Coche, the Livre des esperitz, the Chanson de Roland and La Grivoise du temps",!1,new A.Os(),!1,"The volunteers of the French Wikisource; divided and numbered for this program","wikisource-french",o,q,p,B.nx,q,c,"Ancient and Medieval Works in French (Wikisource)"),A.a3("Older translations: all of Lucian, Dante\u2019s Divine Comedy and Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Schiller\u2019s Virgil and Euripides",!1,new A.Ot(),!1,"The volunteers of the German Wikisource; divided and numbered for this program","wikisource-german",o,q,p,B.pv,q,"https://de.wikisource.org","Ancient and Medieval Works in German (Wikisource)"),A.a3("Translations of the earliest Fathers from the Bibliothek der Kirchenv\xe4ter: Clement of Rome, Ignatius, Hermas, Justin and other apologists",!1,new A.Ou(),!1,"Gregor Emmenegger and the Bibliothek der Kirchenv\xe4ter, University of Fribourg; Sachariy Mark, etgladium.de","german-fathers",o,q,p,B.tr,q,"https://www.etgladium.de","Church Fathers in German"),A.a3("Translations from the Bibliothek der Kirchenv\xe4ter (1869\u20131888 and 1911\u20131928), read by machine: the Apostolic Fathers, Tatian, Theophilus, Minucius Felix, Irenaeus, Clement of Alexandria, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, John Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, John Cassian, Cyril of Alexandria, Vincent of L\xe9rins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo the Great and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies",!1,new A.Ov(),!1,"Page images: Internet Archive, Claremont School of Theology; type model frak2021: Mannheim University Library","german-fathers-scans",o,q,p,B.m9,q,b,"Church Fathers in German, from Scans"),A.a3("The inscriptions of ancient Sicily in all languages, by place",!1,new A.Ow(),!1,"I.Sicily, Jonathan Prag and others, University of Oxford, CC BY 4.0","isicily",k,q,p,B.bj,q,"https://isicily.org","I.Sicily"),A.a3("Half a million inscriptions of the Clauss/Slaby database, by province",!1,new A.Oy(),!1,"Epigraphik-Datenbank Clauss/Slaby, M. Clauss, A. Kolb, W. A. Slaby and B. Woitas; prepared by the Social Dynamics project, Aarhus University (P. He\u0159m\xe1nkov\xe1), CC BY 4.0","edcs",k,q,p,B.bj,q,"https://doi.org/10.5281/zenodo.7072337","Latin inscriptions"),A.a3("Syriac works from the Odes of Solomon to the Middle Ages, and the Peshitta gospels",!1,new A.Oz(),!1,"Digital Syriac Corpus, ed. Kristian S. Heal and David G. K. Taylor, CC BY 4.0","syriac",k,q,p,B.e,q,"https://syriaccorpus.org","Digital Syriac Corpus"),A.a3("Sahidic and Bohairic texts with lemma, class and syntax of every word",!1,new A.OA(),!1,"Coptic Scriptorium, Caroline T. Schroeder and Amir Zeldes, CC BY 4.0","coptic",k,q,p,B.oY,q,"https://copticscriptorium.org","Coptic Scriptorium"),A.a3("The Mishnah and both Talmuds, from Sefaria",!1,A.WQ(),!0,a,"sefaria",o,q,p,B.e,q,a0,"Mishnah and Talmud"),A.a3("Bonaventure in Latin, French, German and English, from audited public-domain editions",!1,new A.OB(),!1,"Audited public-domain editions: Archive.org scans and the Bibliothek der Kirchenv\xe4ter; provenance and rights in cstr/crispfolio-sources","bonaventure",o,q,p,B.nf,B.Bt,a1,"Bonaventure in four languages"),A.a3("Quaracchi Latin reading texts and Wilson Pruitt\u2019s English draft translation; source chunk addresses and apparatus",!1,new A.OC(),!1,"Wilson Pruitt (Wroot Press), CC BY-NC 4.0; Latin: Quaracchi Opera Omnia","wroot-bonaventure",a2,q,p,B.tW,q,"https://bonaventure.wrootpress.com/","Bonaventure: Wroot Latin and English working draft"),A.a3("Aquinas, Boethius, Bernard of Clairvaux, Thomas \xe0 Kempis, Julian of Norwich, Benedict, Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der Kirchenv\xe4ter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions",!1,new A.OD(),!1,"Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenv\xe4ter and Project Gutenberg; provenance and rights in cstr/crispfolio-sources","public-domain",o,q,p,B.pf,B.Bd,a1,"Public-domain theology and classics"),A.a3("OCR of early editions, sermons and Sentences commentaries",!1,new A.OE(),!1,"Internet Archive, Badische Landesbibliothek and contributing libraries","medieval-ocr",o,q,p,B.e,q,b,"Medieval historical prints"),A.a3("35 OCR witnesses of Arabic prints and historical Judaica catalogues",!1,new A.OF(),!1,"Internet Archive and contributing libraries","historical-arabic-judaica",o,q,p,B.oz,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364","Historical Arabic and Judaica OCR"),A.a3("Proice omnia ista and partial transcriptions of Berlin and Leipzig manuscripts",!1,A.WN(),!1,"Petra Mutlov\xe1 and Zuzana \u010cerm\xe1kov\xe1 Luk\u0161ov\xe1, Masaryk University","medieval-tei",k,q,p,B.e,q,"https://zenodo.org/records/18331542","Medieval editions and manuscript excerpts"),A.a3("Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR",!1,A.WN(),!1,"Latin Text Archive and Digital Latin Library","medieval-tei-research",e,q,p,B.oN,q,"https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e68d8c753a50a6882c79d26522cb3b8cf94a6ed3","Medieval Latin editions and manuscript transcriptions")],A.av("v<iW>"))
 b5.push(A.a3("Scholastic, political and theological texts with LTA lexical analysis",!1,new A.OG(),!1,"Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities","lta-annotated",a2,q,p,B.kx,q,"https://lta.bbaw.de/","Latin Text Archive: annotated medieval editions"))
 b5.push(A.a3("Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers",!1,new A.OH(),!1,"GAMS, University of Graz; Latin Text Archive, BBAW","author-expansion",a2,q,p,B.qI,q,a1,"Scholarly correspondence and medieval Latin editions"))
-b5.push(A.a3("Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther",!1,new A.OJ(),!1,"Referenzkorpus Fr\xfchneuhochdeutsch (ReF), v1.0.1","ref-transcriptions",r,q,p,B.nz,q,"https://linguistics.rub.de/ref/","ReF: diplomatic German theology and mysticism excerpts"))
+b5.push(A.a3("Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther",!1,new A.OJ(),!1,"Referenzkorpus Fr\xfchneuhochdeutsch (ReF), v1.0.1","ref-transcriptions",r,q,p,B.ny,q,"https://linguistics.rub.de/ref/","ReF: diplomatic German theology and mysticism excerpts"))
 b5.push(A.a3("1901 English translations, including the Sixty-Seven Articles, letters and disputation",!1,new A.OK(),!1,"Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)","zwingli-oll",o,q,p,B.pz,q,"https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli","Zwingli and Swiss Reformation: selected historical translations"))
 b5.push(A.a3("BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions",!1,new A.OL(),!1,"Badische Landesbibliothek; Katharina Ost; Annika Stello; Gerrit Heim (2024)","reichenau-ground-truth",r,q,p,B.t0,q,"https://zenodo.org/records/11046062","Reichenau incunabula: corrected training excerpts"))
 b5.push(A.a3("Medieval theological, political and historical texts in scholarly TEI editions",!1,new A.OM(),!1,"Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB)","openmgh",k,q,p,B.tO,q,"https://www.mgh.de/en/digital-mgh/openmgh","openMGH: medieval edition texts"))
@@ -63095,26 +63109,26 @@ b5.push(A.a3("Historical English translation with section references and transla
 b5.push(A.a3("Devanagari texts from historical editions. First proofing pass.",!1,A.WO(),!1,"Ambuda contributors and credited print editors","mtp-sanskrit-a",d,q,p,B.e,q,"https://ambuda.org/texts/downloads/","Sanskrit philosophy \xb7 Ambuda"))
 b5.push(A.a3("IAST editions, commentaries and Cowell\u2019s English Buddhacarita. Optional Tier B.",!1,A.WO(),!1,"SARIT, Ancient Buddhist Texts and per-edition editors","mtp-sanskrit-b",l,"CC BY-SA 3.0 or 4.0 per edition",p,B.e,q,"https://github.com/sarit/SARIT-corpus","Sanskrit philosophy and poetry \xb7 SARIT and Ancient Buddhist Texts"))
 b5.push(A.a3("Historical translations sourced independently of Vetera Novis",!1,new A.OO(),!1,"Per-edition translator and digital-source credits","vn-independent-replacements",o,q,p,B.kS,q,a1,"Independent historical translations"))
-b5.push(A.a3("Latin and French editions, historical English translations and selections.",!1,new A.OP(),!1,"Project Gutenberg, with the full licence retained in each source file","spiritual-texts",o,q,p,B.lK,q,n,"Theology, letters and spiritual writings"))
-b5.push(A.a3("Historical translations by Patricio de Azc\xe1rate, optional Tier B.",!1,new A.OQ(),!1,"Patricio de Azc\xe1rate; Spanish Wikisource contributors, exact revision credits","vn-spanish-wikisource",r,q,p,B.n3,q,"https://es.wikisource.org","Plato \xb7 Spanish Wikisource"))
-b5.push(A.a3("Individually licensed multilingual editions and source section views (Tier A).",!1,A.a1b(),!1,a5,"vetera-library-a",k,a4,p,B.lV,q,a6,"Vetera Novis \xb7 multilingual editions"))
+b5.push(A.a3("Latin and French editions, historical English translations and selections.",!1,new A.OP(),!1,"Project Gutenberg, with the full licence retained in each source file","spiritual-texts",o,q,p,B.lJ,q,n,"Theology, letters and spiritual writings"))
+b5.push(A.a3("Historical translations by Patricio de Azc\xe1rate, optional Tier B.",!1,new A.OQ(),!1,"Patricio de Azc\xe1rate; Spanish Wikisource contributors, exact revision credits","vn-spanish-wikisource",r,q,p,B.n2,q,"https://es.wikisource.org","Plato \xb7 Spanish Wikisource"))
+b5.push(A.a3("Individually licensed multilingual editions and source section views (Tier A).",!1,A.a1b(),!1,a5,"vetera-library-a",k,a4,p,B.lU,q,a6,"Vetera Novis \xb7 multilingual editions"))
 b5.push(A.a3("Separately cleared optional witnesses, omitted from store builds (Tier B).",!1,A.a1b(),!1,a5,"vetera-library-b",r,"Per-edition open licences with additional restrictions",p,B.tF,q,a6,"Vetera Novis \xb7 multilingual editions (restricted open)"))
 b5.push(A.a3("Individually cleared Reformed Books Online exclusives and 331 EEBO/Evans/ECCO-TCP classics (Tier A).",!1,new A.OR(),!1,"Reformed Books Online and Early English Books Online / Evans / ECCO Text Creation Partnership; attribution is recorded for each edition","reformed-library-a",o,a4,p,B.tU,q,"https://reformedbooksonline.com","Reformed & Puritan Library"))
-b5.push(A.a3("Seven Mohr Siebeck Open Access volumes of Mather\u2019s biblical commentary (CC BY-SA 4.0, Tier B).",!1,new A.OS(),!1,"Cotton Mather (1693\u20131728), eds. Reiner Smolinski, Jan Stievermann, Kenneth P. Minkema, Harry Clark Maddux and Robert E. Brown; Mohr Siebeck, CC BY-SA 4.0","reformed-library-b",r,q,p,B.mN,q,"https://reformedbooksonline.com/exclusive-books-to-rbo/","Cotton Mather \xb7 Biblia Americana"))
-b5.push(A.a3("72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton\u2019s Principia and more (Tier A).",!1,new A.OU(),!1,"Early English Books Online and Eighteenth Century Collections Online Text Creation Partnership (CC0 1.0)","early-modern-tcp",d,q,p,B.oD,q,"https://github.com/textcreationpartnership","Early Modern Philosophy & Natural Philosophy"))
+b5.push(A.a3("Seven Mohr Siebeck Open Access volumes of Mather\u2019s biblical commentary (CC BY-SA 4.0, Tier B).",!1,new A.OS(),!1,"Cotton Mather (1693\u20131728), eds. Reiner Smolinski, Jan Stievermann, Kenneth P. Minkema, Harry Clark Maddux and Robert E. Brown; Mohr Siebeck, CC BY-SA 4.0","reformed-library-b",r,q,p,B.mM,q,"https://reformedbooksonline.com/exclusive-books-to-rbo/","Cotton Mather \xb7 Biblia Americana"))
+b5.push(A.a3("72 CC0 EEBO/ECCO-TCP classics: Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Conway, Astell, Cavendish, Malebranche, Boyle, Newton\u2019s Principia and more (Tier A).",!1,new A.OU(),!1,"Early English Books Online and Eighteenth Century Collections Online Text Creation Partnership (CC0 1.0)","early-modern-tcp",d,q,p,B.oC,q,"https://github.com/textcreationpartnership","Early Modern Philosophy & Natural Philosophy"))
 b5.push(A.a3("19 English witnesses and one Greek text. One historical translation and 18 provisional AI translations.",!1,A.a17(),!1,a7,"vetera-commentaries-a",k,a3,p,B.e,q,a6,"Vetera Novis \xb7 Greek philosophy in English"))
 b5.push(A.a3("19 Greek editions with matching English section references. Optional downloads outside store builds.",!1,A.a17(),!1,a7,"vetera-commentaries-b",r,q,p,B.e,q,a6,"Vetera Novis \xb7 Greek commentaries"))
-b5.push(A.a3("Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more",!1,A.a1c(),!1,"Vetera Novis (veteranovis.org); transcriptions under CC BY 4.0, CC0 or public-domain terms; full source attribution in each work credit and TEI header","vetera-novis",o,q,p,B.oc,q,a6,"Vetera Novis: scholastic texts"))
+b5.push(A.a3("Complete works from Vetera Novis (veteranovis.org) with public-domain, CC0 or CC BY 4.0 sources: Cajetan, Salmanticenses, John of St. Thomas, Billuart, Alan of Lille, Aquinas, Bonaventure and more",!1,A.a1c(),!1,"Vetera Novis (veteranovis.org); transcriptions under CC BY 4.0, CC0 or public-domain terms; full source attribution in each work credit and TEI header","vetera-novis",o,q,p,B.ob,q,a6,"Vetera Novis: scholastic texts"))
 b5.push(A.a3("CC BY-SA 4.0 works from Vetera Novis, mostly Greek philosophical texts; downloadable only and omitted from store builds",!1,A.a1c(),!1,"Vetera Novis (veteranovis.org), CC BY-SA 4.0; full source attribution in each work credit and TEI header","vetera-novis-sa",r,q,p,B.qS,q,a6,"Vetera Novis: share-alike works"))
 b5.push(A.a3("Fichte, Schelling, Hegel, Jacobi, Reinhold, Maimon, Schulze, Herder, Goethe and Schiller in the Edition Deutscher Idealismus: 305 German TEI volumes",!1,A.agZ(),!1,"Edition Deutscher Idealismus, Giuliano Infantino, https://www.idealismedition.com, CC BY 4.0; each work names its edition and version","idealism-edition",k,q,p,B.rg,q,"https://www.idealismedition.com","Edition Deutscher Idealismus"))
 b5.push(A.a3("Luther, Arndt, Spener, Thomasius, Wolff, Kant, Lambert, Tetens, Mendelssohn, Feuerbach, Marx, Nietzsche, Dilthey, Simmel and others in the prints of their time, and Luther\u2019s New Testament of 1522",!1,A.agW(),!1,"Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften, https://www.deutschestextarchiv.de; each work names its page there","german-thought",r,"CC BY-SA 4.0, 3.0 or 2.0, CC BY 4.0 or CC0",p,B.pk,q,"https://www.deutschestextarchiv.de","German philosophy and theology before 1901"))
-b5.push(A.a3("Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helv\xe9tius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations",!1,A.agV(),!1,"The volunteers of the French Wikisource; each work names its page there","french-thought",o,q,p,B.oN,q,c,"French philosophy and theology before 1901"))
-b5.push(A.a3("The Robinson\u2013Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books",!1,A.agU(),!1,"Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0","byzantine-nt",d,q,p,B.mC,q,"https://github.com/byztxt/byzantine-majority-text","Byzantine Greek New Testament (unaccented)"))
+b5.push(A.a3("Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helv\xe9tius, Tocqueville, Proudhon, Renan, Guyau, Durkheim, Bergson and others, with Spinoza, Locke, Hume, Kant, Hegel, Schopenhauer, Marx, Nietzsche and Church Fathers in older translations",!1,A.agV(),!1,"The volunteers of the French Wikisource; each work names its page there","french-thought",o,q,p,B.oM,q,c,"French philosophy and theology before 1901"))
+b5.push(A.a3("The Robinson\u2013Pierpont Byzantine Textform in unaccented, unaspirated Greek: all 27 books",!1,A.agU(),!1,"Maurice A. Robinson and William G. Pierpont, The New Testament in the Original Greek: Byzantine Textform (RP2018 with 2023 adjustments), public domain / CC0 1.0","byzantine-nt",d,q,p,B.mB,q,"https://github.com/byztxt/byzantine-majority-text","Byzantine Greek New Testament (unaccented)"))
 b5.push(A.a3("Public-domain Hebrew works from Project Ben-Yehuda, unpointed and without niqqud",!1,A.agR(),!1,a8,"ben-yehuda",o,q,p,B.p7,q,a9,"Project Ben-Yehuda: unpointed Hebrew"))
-b5.push(A.a3("Hebrew works with vowel points: Sefer HaAggadah by Bialik and Ravnitzky, legends, fables, poetry and plays, from Berechiah ha-Nakdan to the Haskalah and after",!1,A.agT(),!1,a8,"ben-yehuda-pointed",o,q,p,B.mp,q,a9,"Project Ben-Yehuda: pointed Hebrew"))
-b5.push(A.a3("Novels, histories, essays and poems from the Haskalah to Brenner, Milton, Shakespeare and George Eliot in Hebrew, and poems by Abraham ibn Ezra",!1,A.agS(),!1,a8,"ben-yehuda-classics",o,q,p,B.m7,q,a9,"Project Ben-Yehuda: authors who died by 1925"))
-b5.push(A.a3("Five public-domain Greek New Testament editions, unaccented: Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)",!1,A.agX(),!1,"Maurice A. Robinson transcriptions of Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades New Testament editions; public domain; https://github.com/byztxt","greek-nt-editions",o,q,p,B.ow,q,"https://github.com/byztxt","Unaccented Greek New Testament editions"))
-b5.push(A.a3("33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria",!1,A.Oi(),!1,"Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org","tosefta",k,q,p,B.mS,q,b0,"Tosefta (Lieberman Edition)"))
+b5.push(A.a3("Hebrew works with vowel points: Sefer HaAggadah by Bialik and Ravnitzky, legends, fables, poetry and plays, from Berechiah ha-Nakdan to the Haskalah and after",!1,A.agT(),!1,a8,"ben-yehuda-pointed",o,q,p,B.mo,q,a9,"Project Ben-Yehuda: pointed Hebrew"))
+b5.push(A.a3("Novels, histories, essays and poems from the Haskalah to Brenner, Milton, Shakespeare and George Eliot in Hebrew, and poems by Abraham ibn Ezra",!1,A.agS(),!1,a8,"ben-yehuda-classics",o,q,p,B.m6,q,a9,"Project Ben-Yehuda: authors who died by 1925"))
+b5.push(A.a3("Five public-domain Greek New Testament editions, unaccented: Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades (27 books each)",!1,A.agX(),!1,"Maurice A. Robinson transcriptions of Westcott\u2013Hort, Elzevir, Stephanus, Scrivener and Antoniades New Testament editions; public domain; https://github.com/byztxt","greek-nt-editions",o,q,p,B.ov,q,"https://github.com/byztxt","Unaccented Greek New Testament editions"))
+b5.push(A.a3("33 tractates of the Tosefta in unpointed Hebrew, Lieberman edition, via Sefaria",!1,A.Oi(),!1,"Saul Lieberman (ed.), The Tosefta according to Codex Vienna, Third Augmented Edition, JTS 2001; via Sefaria, CC BY 4.0, https://www.sefaria.org","tosefta",k,q,p,B.mR,q,b0,"Tosefta (Lieberman Edition)"))
 b5.push(A.a3("Ten public-domain unpointed Hebrew classics: Shulchan Arukh, Guide for the Perplexed, Eight Chapters, Akeidat Yitzchak, The Wars of the Lord, HaEmunot veHaDeot and Ohr Hashem",!1,A.Oi(),!1,"Joseph Karo, Moses Maimonides (tr. Samuel ibn Tibbon), Isaac Arama, Levi ben Gerson, Saadia Gaon and Hasdai Crescas; via Sefaria, public domain, https://www.sefaria.org","sefaria-classics",o,q,p,B.tR,q,b0,"Sefaria: Halakhah and Jewish Thought"))
 b5.push(A.a3("37 pointed Hebrew editions including Judah ibn Tibbon\u2019s Duties of the Heart, Bible commentaries, midrashim, liturgical poetry and the Wisdom of Solomon",!1,A.ah6(),!1,"Sefaria and the individual contributors named in each record.","sefaria-vocalized",d,q,p,B.qv,q,b0,"Pointed Hebrew from Sefaria"))
 b5.push(A.a3("The Aramaic translations of the Hebrew Bible with vowel points: Onkelos, Jonathan on the Prophets, fragments of the Yerushalmi, and those on the Writings",!1,A.a19(),!0,a,"targums",o,q,p,B.e,q,a0,"Aramaic Targums"))
@@ -63122,38 +63136,38 @@ b5.push(A.a3("From Rashi, Ibn Ezra and Ramban to Malbim, verse by verse; those o
 b5.push(A.a3("Ben Sira, Ein Yaakov, the Kuzari in the translation of Judah ibn Tibbon, Orchot Tzadikim, Kav HaYashar, tales of Nachman of Breslov, prayers and laments, with vowel points",!1,A.WQ(),!0,a,"sefaria-pointed",o,q,p,B.e,q,a0,"More pointed Hebrew from Sefaria"))
 b5.push(A.a3("Rashi, Rashbam, Tosafot and others as printed around the Talmud of Vilna, line by line, to read beside the tractate",!1,A.WQ(),!0,a,"talmud-commentaries",o,q,p,B.kw,q,a0,"Commentaries on the Babylonian Talmud"))
 b5.push(A.a3("Rabbeinu Chananel, Ramban, Ritva, Tosafot Rid, Maharsha on the legends and others, to read beside the tractate",!1,A.a1a(),!0,a,"talmud-novellae",o,q,p,B.tl,q,a0,"Novellae and further commentaries on the Talmud"))
-b5.push(A.a3("Maharsha on the laws, Maharam, Penei Yehoshua, Akiva Eiger, Chatam Sofer, Rashash and others, who also explain Rashi and the Tosafists, to read beside the tractate",!1,A.a1a(),!0,a,"talmud-acharonim",o,q,p,B.nr,q,a0,"Later commentaries on the Babylonian Talmud"))
+b5.push(A.a3("Maharsha on the laws, Maharam, Penei Yehoshua, Akiva Eiger, Chatam Sofer, Rashash and others, who also explain Rashi and the Tosafists, to read beside the tractate",!1,A.a1a(),!0,a,"talmud-acharonim",o,q,p,B.nq,q,a0,"Later commentaries on the Babylonian Talmud"))
 b5.push(A.a3("Penei Moshe, Korban HaEdah, Ridbaz, the Vilna Gaon and others from the edition of Piotrk\xf3w, to read beside the tractate",!1,A.ah_(),!0,a,"yerushalmi-commentaries",o,q,p,B.e,q,a0,"Commentaries on the Jerusalem Talmud"))
-b5.push(A.a3("The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew",!1,A.ah5(),!0,"Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0","mishneh-torah",r,q,p,B.lB,q,a0,"Mishneh Torah"))
-b5.push(A.a3("Kessef Mishneh, Maggid Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha\u2019ar HaMelekh, Ohr Sameach and others, to read beside the book",!1,A.ah0(),!0,"Sefaria, https://www.sefaria.org, and Hebrew Wikisource","mishneh-torah-commentaries",o,q,p,B.nt,q,a0,"Commentaries on the Mishneh Torah"))
+b5.push(A.a3("The code of Maimonides in its fourteen books, with the introduction, unpointed Hebrew",!1,A.ah5(),!0,"Hebrew Wikisource, by way of Sefaria, CC BY-SA 4.0","mishneh-torah",r,q,p,B.lA,q,a0,"Mishneh Torah"))
+b5.push(A.a3("Kessef Mishneh, Maggid Mishneh, Migdal Oz, Kiryat Sefer, Mishneh LaMelech, Sha\u2019ar HaMelekh, Ohr Sameach and others, to read beside the book",!1,A.ah0(),!0,"Sefaria, https://www.sefaria.org, and Hebrew Wikisource","mishneh-torah-commentaries",o,q,p,B.ns,q,a0,"Commentaries on the Mishneh Torah"))
 b5.push(A.a3("Maimonides, Bartenura, Tosafot Yom Tov, Melekhet Shelomoh, Tiferet Yisrael and others, to read beside the Mishnah",!1,A.ah1(),!0,a,"mishnah-commentaries",o,q,p,B.e,q,a0,"Commentaries on the Mishnah"))
 b5.push(A.a3("The Rif and the Rosh, the Tur, commentaries on the Shulchan Arukh, and codes from Halakhot Gedolot to Mishnah Berurah",!1,A.Oh(),!0,a,"hebrew-law",o,q,p,B.t_,q,a0,"Jewish law"))
 b5.push(A.a3("Answers of rabbis to questions of law, from the Geonim and Maimonides to the 19th century",!1,A.Oh(),!0,a,"hebrew-responsa",o,q,p,B.e,q,a0,"Responsa"))
 b5.push(A.a3("Philosophy, ethics, commentaries on the Midrash and the Haggadah, grammar and prayers, from the Middle Ages to the early 20th century",!1,A.Oh(),!0,a,"hebrew-thought",o,q,p,B.e,q,a0,"Jewish thought and learning"))
 b5.push(A.a3("Sefer Yetzirah, Gikatilla, Cordovero, the writings of Chaim Vital, commentaries on the Zohar, and the masters of Hasidism",!1,A.Oh(),!0,a,"hebrew-mysticism",o,q,p,B.e,q,a0,"Kabbalah and Hasidism"))
-b5.push(A.a3("Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba\u2019s Torat HaBayit, poems of the Middle Ages and others",!1,new A.OV(),!1,"Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org","hebrew-wikisource",r,q,p,B.oF,q,b1,"Hebrew books from Wikisource"))
-b5.push(A.a3("al-\u1e6cabar\u012b\u2019s and Ibn Kath\u012br\u2019s histories, Ibn Khald\u016bn\u2019s Muqaddima, the Fihrist, S\u012bbawayh\u2019s Kit\u0101b, Kal\u012bla wa-Dimna, al-Idr\u012bs\u012b, al-Ghaz\u0101l\u012b, al-Sarakhs\u012b, Avicenna, al-B\u012br\u016bn\u012b and others",!1,new A.OW(),!1,"Arabic Wikisource contributors, CC BY-SA 4.0, https://ar.wikisource.org","arabic-wikisource",r,q,p,B.oL,q,b1,"Arabic books from Wikisource"))
-b5.push(A.a3("\u02bfAttar\u2019s Tadhkirat al-Awliya\u02be, Nasrallah Monshi\u2019s Kalila wa Dimna, Tafsir-e Qur\u02bean-e Pak, Narshakhi\u2019s Tarikh-e Bokhara, Zinat al-Majales, Shah Waliallah, Shah \u02bfAbd al-\u02bfAziz, Shaykh Ahmad al-Ahsa\u02bei, Nasafi and classical histories",!1,new A.OX(),!1,"Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org","persian-wikisource",r,q,p,B.mr,q,b1,"Persian books from Wikisource"))
-b5.push(A.a3("Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil\u2019s Georgics, the Gospels, Shakespeare and Moli\xe8re in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others",!1,new A.OY(),!1,"Greek Wikisource contributors, CC BY-SA 4.0, https://el.wikisource.org","greek-wikisource",r,q,p,B.mk,q,b1,"Modern Greek works from Wikisource"))
-b5.push(A.a3("Servius on the Aeneid, Hyginus\u2019 Fabulae, Ockham\u2019s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others",!1,new A.OZ(),!1,"Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org","latin-wikisource",r,q,p,B.os,q,b1,"Latin works from Wikisource"))
+b5.push(A.a3("Yalkut Shimoni, Menorat HaMaor, the Maharal, Nefesh HaChayim, Meshekh Chokhmah, Kedushat Levi, the Rashba\u2019s Torat HaBayit, poems of the Middle Ages and others",!1,new A.OV(),!1,"Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org","hebrew-wikisource",r,q,p,B.oE,q,b1,"Hebrew books from Wikisource"))
+b5.push(A.a3("al-\u1e6cabar\u012b\u2019s and Ibn Kath\u012br\u2019s histories, Ibn Khald\u016bn\u2019s Muqaddima, the Fihrist, S\u012bbawayh\u2019s Kit\u0101b, Kal\u012bla wa-Dimna, al-Idr\u012bs\u012b, al-Ghaz\u0101l\u012b, al-Sarakhs\u012b, Avicenna, al-B\u012br\u016bn\u012b and others",!1,new A.OW(),!1,"Arabic Wikisource contributors, CC BY-SA 4.0, https://ar.wikisource.org","arabic-wikisource",r,q,p,B.oK,q,b1,"Arabic books from Wikisource"))
+b5.push(A.a3("\u02bfAttar\u2019s Tadhkirat al-Awliya\u02be, Nasrallah Monshi\u2019s Kalila wa Dimna, Tafsir-e Qur\u02bean-e Pak, Narshakhi\u2019s Tarikh-e Bokhara, Zinat al-Majales, Shah Waliallah, Shah \u02bfAbd al-\u02bfAziz, Shaykh Ahmad al-Ahsa\u02bei, Nasafi and classical histories",!1,new A.OX(),!1,"Persian Wikisource contributors, CC BY-SA 4.0, https://fa.wikisource.org","persian-wikisource",r,q,p,B.mq,q,b1,"Persian books from Wikisource"))
+b5.push(A.a3("Homer in the verses of Polylas and Eftaliotis, Aeschylus, Virgil\u2019s Georgics, the Gospels, Shakespeare and Moli\xe8re in modern Greek, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis, Penelope Delta, Palamas and others",!1,new A.OY(),!1,"Greek Wikisource contributors, CC BY-SA 4.0, https://el.wikisource.org","greek-wikisource",r,q,p,B.mj,q,b1,"Modern Greek works from Wikisource"))
+b5.push(A.a3("Servius on the Aeneid, Hyginus\u2019 Fabulae, Ockham\u2019s Summa logicae, Geoffrey of Monmouth, Peter Comestor, Petrarch, Boccaccio, Nicholas of Cusa, Alberti, Pontano, Spinoza and others",!1,new A.OZ(),!1,"Latin Wikisource contributors, CC BY-SA 4.0, https://la.wikisource.org","latin-wikisource",r,q,p,B.or,q,b1,"Latin works from Wikisource"))
 b5.push(A.a3("Twenty-one unpointed midrashim, from Bereshit Rabbah and Midrash Tanchuma to Pesikta Rabbati, via Sefaria",!1,A.Oi(),!1,"Midrashim and editions via Sefaria, https://www.sefaria.org; individual editions and credits are listed per work. Pesikta DeRav Kahana (Dov Mandelbaum ed.) is CC BY 4.0; the rest are public domain.","midrash",o,q,p,B.kV,q,b0,"Midrash (Sefaria)"))
 b5.push(A.a3("Thirteen minor tractates of the Babylonian Talmud in unpointed Hebrew and Aramaic, Vilna 1883 edition, via Sefaria",!1,A.Oi(),!1,"Talmud Bavli, Vilna 1883 ed.; via Sefaria, public domain, https://www.sefaria.org","minor-tractates",o,q,p,B.tt,q,b0,"Talmud: Minor Tractates"))
-b5.push(A.a3("Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks",!1,A.f4(),!1,"Hadith API, ClArTTS, Stichting Thaqalayn, Tashkeela and individual contributors","arabic-vocalized",k,q,p,B.lq,q,a1,"Vocalized Arabic texts"))
+b5.push(A.a3("Classical Arabic prose, law, hadith, sermons and letters with supplied vowel marks",!1,A.f4(),!1,"Hadith API, ClArTTS, Stichting Thaqalayn, Tashkeela and individual contributors","arabic-vocalized",k,q,p,B.lp,q,a1,"Vocalized Arabic texts"))
 b5.push(A.a3("Verse commentaries, syntax, roots, readings and occasions of revelation",!1,A.f4(),!1,b2,"tafsir",k,q,p,B.e,q,a1,"Arabic tafs\u012br"))
 b5.push(A.a3("Arabic grammar, rhetoric, theology, lexicography and comparative religion",!1,A.f4(),!1,b2,"quran-studies",e,q,p,B.e,q,a1,"Qur\u02be\u0101nic studies"))
-b5.push(A.a3("Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies",!1,A.f4(),!1,"Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.","hq-arabic",k,q,p,B.lX,q,"https://doi.org/10.5878/7rbh-gy93","Edited Arabic e-texts"))
-b5.push(A.a3("Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians",!1,A.f4(),!1,"Sara Schulthess, HumaReC, Claire Clivaz and SIB","humarec",k,q,p,B.na,q,"https://github.com/humarec/humarec-tei","HumaReC trilingual Pauline letters"))
+b5.push(A.a3("Philosophy, history, theology, poetry and prose from Hindawi, Thaqalayn and Graeco-Arabic Studies",!1,A.f4(),!1,"Hindawi Foundation, Andreas Hallberg, Stichting Thaqalayn and the University of Manchester. See each edition.","hq-arabic",k,q,p,B.lW,q,"https://doi.org/10.5878/7rbh-gy93","Edited Arabic e-texts"))
+b5.push(A.a3("Arabic, Greek and Latin manuscript readings; four letters, including partial Romans and 1 Corinthians",!1,A.f4(),!1,"Sara Schulthess, HumaReC, Claire Clivaz and SIB","humarec",k,q,p,B.n9,q,"https://github.com/humarec/humarec-tei","HumaReC trilingual Pauline letters"))
 b5.push(A.a3("Arabic dialectical logic and aligned English translation; 56 numbered segments",!1,A.f4(),!1,"Walter Edward Young, Frederik Elwert and Center for Religious Studies, Bochum (2019)","ayn-nazar",r,q,p,B.oU,q,"https://git.noc.ruhr-uni-bochum.de/elwerfkp/ayn-al-nazar","\u02bfAyn al-Na\u1e93ar (CERES)"))
-b5.push(A.a3("15 scholarly Arabic TEI editions: the Fihrist, Aristotle, Proclus, Porphyry and \u1e24unayn",!1,A.f4(),!1,"Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors","dcgas",r,q,p,B.p1,q,"https://www.graeco-arabic-studies.org/texts","Graeco-Arabic Studies"))
-b5.push(A.a3("53 Arabic and 156 Latin scholarly TEI editions of historical texts",!1,A.f4(),!1,"Arabic and Latin Corpus v0.4.0, University of W\xfcrzburg; CC BY-SA 4.0","alcorpus",r,q,p,B.lA,q,"https://doi.org/10.5281/zenodo.21065898","Arabic and Latin Corpus"))
-b5.push(A.a3("Historical philosophy, lexicography, mystical and rabbinic works",!1,A.WP(),!1,b3,"otzar-etext-a",o,q,p,B.nB,q,b0,"Independent Judaica e-texts"))
+b5.push(A.a3("22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, \u1e24unayn and the Fihrist",!1,A.f4(),!1,"Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors","dcgas",r,q,p,B.p1,q,"https://www.graeco-arabic-studies.org/texts","Graeco-Arabic Studies"))
+b5.push(A.a3("53 Arabic and 156 Latin scholarly TEI editions of historical texts",!1,A.f4(),!1,"Arabic and Latin Corpus v0.4.0, University of W\xfcrzburg; CC BY-SA 4.0","alcorpus",r,q,p,B.lz,q,"https://doi.org/10.5281/zenodo.21065898","Arabic and Latin Corpus"))
+b5.push(A.a3("Historical philosophy, lexicography, mystical and rabbinic works",!1,A.WP(),!1,b3,"otzar-etext-a",o,q,p,B.nA,q,b0,"Independent Judaica e-texts"))
 b5.push(A.a3("Separately downloadable editions with share-alike or non-commercial terms",!1,A.WP(),!1,b3,"otzar-etext-b",l,q,p,B.jY,q,b0,"Independent Judaica e-texts (Tier B)"))
 b5.push(A.a3("Page-matched unpointed and automatically pointed historical Hebrew OCR",!1,A.WP(),!1,"Dicta \u2013 Israel Center for Text Analysis, CC BY-SA 4.0.","otzar-dicta",r,q,p,B.qG,q,"https://library.dicta.org.il","Dicta rabbinic texts (OCR)"))
-b5.push(A.a3("Historical Hebrew, Midrash, Jewish thought, mysticism and translations",!1,A.f4(),!1,b4,"judaica-etext-a",k,q,p,B.oj,q,a1,"Jewish classics: independently sourced e-texts"))
-b5.push(A.a3("Hebrew e-texts with non-commercial or share-alike grants",!1,A.f4(),!1,b4,"judaica-etext-b",a2,q,p,B.mA,q,a1,"Jewish classics: optional restricted e-texts"))
-b5.push(A.a3("Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism",!1,A.f4(),!1,"Sefaria and the individual contributors named in each edition.","hq-hebrew",o,q,p,B.nq,q,b0,"Medieval Hebrew and Aramaic e-texts"))
-b5.push(A.a3("The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data",!1,A.agY(),!1,"Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; Arabic hadith texts are public domain","hadith","LicenseRef-ODbL-1.0",q,p,B.nf,q,"https://github.com/mhashim6/Open-Hadith-Data","Hadith: the nine books (unvocalized Arabic)"))
-b5.push(A.a3("Scholastic commentaries, questions and treatises in Latin, Spanish and German from the Scholastic Commentaries and Texts Archive (SCTA)",!1,new A.P_(),!1,"Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0","scta",e,"Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection",p,B.nX,q,"https://scta.info","SCTA: scholastic commentaries"))
+b5.push(A.a3("Historical Hebrew, Midrash, Jewish thought, mysticism and translations",!1,A.f4(),!1,b4,"judaica-etext-a",k,q,p,B.oi,q,a1,"Jewish classics: independently sourced e-texts"))
+b5.push(A.a3("Hebrew e-texts with non-commercial or share-alike grants",!1,A.f4(),!1,b4,"judaica-etext-b",a2,q,p,B.mz,q,a1,"Jewish classics: optional restricted e-texts"))
+b5.push(A.a3("Commentaries on the Guide for the Perplexed, Sefer Yetzirah, Jewish law and mysticism",!1,A.f4(),!1,"Sefaria and the individual contributors named in each edition.","hq-hebrew",o,q,p,B.np,q,b0,"Medieval Hebrew and Aramaic e-texts"))
+b5.push(A.a3("The Six Books plus Muwatta Malik, Musnad Ahmad ibn Hanbal and Sunan al-Darimi in unvocalized Arabic, from Open-Hadith-Data",!1,A.agY(),!1,"Open-Hadith-Data Project (mhashim6), https://github.com/mhashim6/Open-Hadith-Data, ODbL 1.0 / DbCL 1.0; original CSV from IslamWare via ceefour/hadith-islamware; Arabic hadith texts are public domain","hadith","LicenseRef-ODbL-1.0",q,p,B.ne,q,"https://github.com/mhashim6/Open-Hadith-Data","Hadith: the nine books (unvocalized Arabic)"))
+b5.push(A.a3("Scholastic commentaries, questions and treatises in Latin, Spanish and German from the Scholastic Commentaries and Texts Archive (SCTA)",!1,new A.P_(),!1,"Scholastic Commentaries and Texts Archive (SCTA), https://scta.info, CC BY-NC-SA 4.0","scta",e,"Public domain, CC BY, CC BY-SA or CC BY-NC-SA by selection",p,B.nW,q,"https://scta.info","SCTA: scholastic commentaries"))
 return b5})
 s($,"apY","o0",()=>A.e("\\s+",!0,!1,!1,!1))
 s($,"ale","a36",()=>A.e("(\\S+)(\\s*)",!0,!1,!1,!1))
@@ -63362,7 +63376,7 @@ p.v(0,A.d("\u0627\u0628\u0646 \u0642\u062f\u0627\u0645\u0629|\u0627\u0628\u0646 
 p.v(0,A.d("\u0631\u062d\u0644\u0627\u062a|\u0627\u0628\u0646 \u0641\u0636\u0644\u0627\u0646|\u0645\u062d\u0645\u062f \u0628\u0646 \u0646\u0627\u0645\u0627\u0648\u0631 \u0627\u0644\u062e\u0648\u0646\u062c\u064a|\u0635\u062d\u064a\u0641\u0629 \u0647\u0645\u0627\u0645 \u0628\u0646 \u0645\u0646\u0628\u0647".split(r),q))
 p.v(0,A.d("\u0627\u0644\u0642\u0627\u0646\u0648\u0646 \u0641\u0649 \u0627\u0644\u0637\u0628|\u0645\u0642\u062f\u0645\u0629 \u0644\u0633\u0627\u0646 \u0627\u0644\u0645\u064a\u0632\u0627\u0646|\u0648\u0636\u0648\u0621|\u0635\u0644\u0627\u0629|\u0625\u0645\u0627\u0645\u0629 \u0627\u0644\u0635\u0644\u0627\u0629|\u062c\u0645\u0639\u0629|\u0635\u064a\u0627\u0645|\u0632\u0643\u0627\u0629|\u0645\u0646\u0627\u0633\u0643".split(r),q))
 return p})
-s($,"am_","a3I",()=>{var r=A.dD(["\u0643\u062a\u0627\u0628 \u0627\u0644\u0641\u062a\u0646 \u0648\u0627\u0644\u0645\u0644\u0627\u062d\u0645 \u0648\u0623\u0634\u0631\u0627\u0637 \u0627\u0644\u0633\u0627\u0639\u0629 \u0648\u0627\u0644\u0623\u0645\u0648\u0631 \u0627\u0644\u0639\u0638\u0627\u0645 \u064a\u0648\u0645 \u0627\u0644\u0642\u064a\u0627\u0645\u0629"],t.N)
+s($,"am_","a3I",()=>{var r=A.dg(["\u0643\u062a\u0627\u0628 \u0627\u0644\u0641\u062a\u0646 \u0648\u0627\u0644\u0645\u0644\u0627\u062d\u0645 \u0648\u0623\u0634\u0631\u0627\u0637 \u0627\u0644\u0633\u0627\u0639\u0629 \u0648\u0627\u0644\u0623\u0645\u0648\u0631 \u0627\u0644\u0639\u0638\u0627\u0645 \u064a\u0648\u0645 \u0627\u0644\u0642\u064a\u0627\u0645\u0629"],t.N)
 r.v(0,A.d("\u0623\u0628\u0648 \u0628\u0643\u0631 \u0627\u0644\u0635\u062f\u064a\u0642|\u0639\u0645\u0631 \u0628\u0646 \u0627\u0644\u062e\u0637\u0627\u0628|\u0639\u0642\u064a\u0644 \u0628\u0646 \u0623\u0628\u064a \u0637\u0627\u0644\u0628|\u064a\u0648\u0645 \u0627\u0644\u063a\u062f\u064a\u0631|\u062f\u0644\u0627\u0626\u0644 \u0627\u0644\u0646\u0628\u0648\u0629|\u0645\u0631\u0627\u062c\u0639|\u0645\u0644\u0627\u062d\u0638\u0627\u062a".split("|"),t.s))
 return r})
 s($,"aqv","a7r",()=>A.e("^(?:\u0627\u0644\u0631\u062c\u0648\u0639 \u0625\u0644\u0649 \u0641\u0647\u0631\u0633 \u0627\u0644\u0643\u062a\u0627\u0628$|\u062a\u064e\u0645\u064e\u0651 \u062f\u0650\u0631\u064e\u0627\u0633\u064e\u0629\u064f \u0648\u064e\u062a\u064e\u062d\u0652\u0642\u0650\u064a\u0642\u064f|\\(\u0627\u0644\u0628\u0627\u0639\u062b \u0627\u0644\u062d\u062b\u064a\u062b\\)|\u064a\u0642\u0648\u0644 \u0627\u0644\u062f\u0643\u062a\u0648\u0631 \u0627\u0644\u0637\u0628\u064a\u0628 \u0627\u0644\u0623\u0633\u062a\u0627\u0630: \u0633\u0644\u0645\u0627\u0646 \u0642\u0637\u0627\u064a\u0629|\u0646\u0628\u0630\u0629: \u062c\u0627\u0621 \u0623\u0628\u0648\u0627\u0628|\u062a\u0623\u0644\u064a\u0641 \u0623\u0628\u0648 \u0628\u0634\u0631 \u0639\u0645\u0631\u0648 \u0628\u0646 \u0639\u062b\u0645\u0627\u0646 \u0628\u0646 \u0642\u0646\u0628\u0631 \u0627\u0644\u0645\u0644\u0642\u0628|\u0643\u062a\u0627\u0628 \u064a\u0638\u0647\u0631 \u0645\u0648\u0636\u0648\u0639\u0647 \u0645\u0646 \u0639\u0646\u0648\u0627\u0646\u0647|\u0648\u0647\u0630\u0627 \u0627\u0644\u0643\u062a\u0627\u0628 \u0647\u0648 \u0623\u062d\u062f \u0623\u0635\u0648\u0644 \u0639\u0644\u0645 \u0627\u0644\u0623\u062f\u0628 \u0648\u0627\u0631\u0643\u0627\u0646\u0647)",!0,!1,!1,!1))
@@ -63455,13 +63469,13 @@ r.push(B.fe)
 r.push(B.fu)
 r.push(B.fl)
 r.push(B.fh)
-B.a.v(r,B.m4)
+B.a.v(r,B.m3)
 B.a.v(r,B.jX)
-B.a.v(r,B.nY)
-B.a.v(r,B.or)
+B.a.v(r,B.nX)
+B.a.v(r,B.oq)
 B.a.v(r,B.cm)
-B.a.v(r,B.nw)
-return A.dg(r,t.ld)})
+B.a.v(r,B.nv)
+return A.dh(r,t.ld)})
 s($,"akk","a2s",()=>A.e("'(?:s|t|re|ve|m|ll|d)| ?\\p{L}+| ?\\p{N}+| ?[^\\s\\p{L}\\p{N}]+|\\s+(?!\\S)|\\s+",!0,!1,!1,!0))
 s($,"akj","a2r",()=>new A.tO().$0())
 s($,"ani","XB",()=>new A.JI().$0())
