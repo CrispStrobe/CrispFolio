@@ -25,6 +25,19 @@ class CatalogAudit(unittest.TestCase):
                   if key in expected or key.startswith('mtp-sanskrit-')}
         self.assertEqual(actual, expected)
 
+    def test_scholarly_etexts_match_published_receipts(self):
+        expected = {}
+        for file in sorted(Path("tool").glob("scholarly_etext*_published.json")):
+            release = json.loads(file.read_text())
+            for item in release["files"]:
+                self.assertNotIn(item["id"], expected)
+                expected[item["id"]] = (
+                    release["revision"], item["path"], item["sha256"], item["licence"])
+        actual = {key: (rev, path, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()
+                  if key.startswith("scholarly-etexts.")}
+        self.assertEqual(actual, expected)
+
     def test_entries_resolve_to_pins(self):
         rows = list(verify_catalog.entries())
         self.assertTrue(rows)
