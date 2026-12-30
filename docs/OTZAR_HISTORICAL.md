@@ -33,3 +33,5 @@ The [publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/526
 validated the reader packs and read back 40 files. The [receipt](../tool/otzar_historical_revision.json)
 pins revision `b22ac163f6408d454261717833cb28683a83a3dc`. All 34 reader files
 were checked independently against the registered byte counts and SHA-256 digests.
+The registry SHA-256 is `79161ce77af8be59dba4501ab5bd057805cb520381df2fababe3dd77355b119d`.
+The release audit also covered six metadata files and 17 retained upstream rights markers.
