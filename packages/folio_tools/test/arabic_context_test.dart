@@ -68,6 +68,51 @@ final _verb = (
 );
 
 void main() {
+  const science = (
+    'العلم',
+    [
+      {'pos': 'noun', 'lex': 'عِلْم', 'cas': 'g', 'diac': 'العِلْمِ'},
+      {'pos': 'noun', 'lex': 'عِلْم', 'cas': 'n', 'diac': 'العِلْمُ'},
+    ],
+  );
+  const seeking = (
+    'طلب',
+    [
+      {'pos': 'noun', 'lex': 'طَلَب', 'cas': 'g', 'diac': 'طَلَبٍ'},
+      {'pos': 'noun', 'lex': 'طَلَب', 'cas': 'g', 'diac': 'طَلَبِ'},
+    ],
+  );
+  const reality = (
+    'حقيقة',
+    [
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'n', 'diac': 'حَقِيقَةٌ'},
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'حَقِيقَةِ'},
+    ],
+  );
+
+  test('nested constructs require both nouns and a final genitive', () {
+    final words = [_literal('إلى'), seeking, reality, science];
+    final p = _phrase(words);
+    expect(first(p, 1)['diac'], 'طَلَبِ');
+    expect(first(p, 2)['diac'], 'حَقِيقَةِ');
+    expect(first(p, 1, modern: true)['diac'], 'طَلَبٍ');
+    expect(first(Pack.open(withReading(p, [1], 'طَلَبٍ')), 2)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [2], 'حَقِيقَةٌ')), 1)['diac'], 'طَلَبٍ');
+    expect(first(Pack.open(withReading(p, [3], 'العِلْمُ')), 1)['diac'], 'طَلَبٍ');
+    expect(first(_phrase(words, after: '، '), 2)['cas'], 'n');
+    expect(first(_phrase([_literal('من'), seeking, reality, science]), 1)['diac'], 'طَلَبٍ');
+  });
+
+  test('a diptote in construct takes kasra without changing stem or printed vowels', () {
+    const forms = [
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'بِحَقَائِقَ'},
+      {'pos': 'noun', 'lex': 'حَقِيقَة', 'cas': 'g', 'diac': 'بِحَقَائِقِ'},
+    ];
+    expect(first(_phrase([('بحقائق', forms), science]), 0)['diac'], 'بِحَقَائِقِ');
+    expect(first(_phrase([('بحقائقَ', forms), science]), 0)['diac'], 'بِحَقَائِقَ');
+    expect(first(_phrase([('بحقائق', forms)]), 0)['diac'], 'بِحَقَائِقَ');
+  });
+
   const noun = {'pos': 'noun', 'lex': 'عِلْم', 'gen': 'm', 'num': 's'};
   const knowledge = (
     'العلم',

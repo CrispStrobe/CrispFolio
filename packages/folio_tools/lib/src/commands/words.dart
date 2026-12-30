@@ -567,6 +567,11 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
   final definite = source.startsWith('ال');
+  final construct =
+      !definite &&
+      (forms.first['cas'] == 'g' ||
+          _constructPreps.containsKey(previous) ||
+          (token >= 2 && _constructPreps.containsKey(words.value(token - 2))));
   final head = definite && _nominalParticles.containsKey(previous);
   final modifier =
       definite &&
@@ -582,7 +587,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       !_governors.containsKey(source) &&
       !_governors.containsKey(previous) &&
       !const {'لا', 'ولا', 'فلا', 'بد', 'ما'}.contains(source) &&
-      !_locatives.containsKey(previous)) {
+      !construct) {
     return -1;
   }
   final top = _firstArabicReading(source, forms, null);
@@ -749,33 +754,100 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return forms.indexWhere((c) => c['pos'] == 'prep' && c['diac'] == expected);
   }
 
-  // وفي تمييزِ الحقِّ — the first noun of this likely construct takes
-  // genitive after في and no tanwin. Keep the same lexeme and inflection.
-  if (top['pos'] != 'noun' ||
+  // A definite genitive closes the construct. A preceding noun already
+  // tagged genitive may still have tanwin or the diptote ending -a.
+  if (!construct || top['pos'] != 'noun' || !joined(token)) return -1;
+  bool closes(int at) {
+    if (!words.value(at).startsWith('ال')) return false;
+    final c = neighbor(at);
+    return c?['cas'] == 'g' && const {'noun', 'noun_prop'}.contains(c?['pos']);
+  }
+
+  bool governed(int at, Json noun) {
+    if (noun['cas'] != 'g') return false;
+    final prep = joined(at - 1) ? words.value(at - 1) : '';
+    final reading = _constructPreps[prep];
+    if (reading == null) return _attachedPrep.hasMatch(noun['diac'] as String);
+    if (AddedMarks.of(pack, at - 1)?.chosen == true) {
+      return shownWholeWord(pack, at - 1) == reading;
+    }
+    // مَنْ can be relative before a finite verb. Require independent
+    // evidence for مِنْ or the preceding idiom لا بد من.
+    if (prep == 'من' && neighbor(at - 1)?['diac'] != reading) {
+      return joined(at - 2) &&
+          words.value(at - 2) == 'بد' &&
+          joined(at - 3) &&
+          negation.contains(words.value(at - 3));
+    }
+    return true;
+  }
+
+  final index = _constructIndex(source, forms, top);
+  if (index < 0) return -1;
+  final terminal = closes(token + 1);
+  if (terminal && governed(token, top)) return index;
+  if (terminal && joined(token - 1) && _locatives.containsKey(previous)) {
+    // في can also correct a nominative head, as in وفي تمييز الحق.
+    if (AddedMarks.of(pack, token - 1)?.chosen == true &&
+        shownWholeWord(pack, token - 1) != _locatives[previous]) {
+      return -1;
+    }
+    final prev = neighbor(token - 1);
+    return prev?['pos'] == 'prep' && prev?['lex'] == 'فِي' ? index : -1;
+  }
+
+  // Three nouns, e.g. من طلبِ حقيقةِ العلمِ. Both internal nouns
+  // must support the construction, including any manual choice.
+  final first = terminal ? token - 1 : token;
+  if (!joined(first - 1) ||
+      !_constructPreps.containsKey(words.value(first - 1)) ||
+      !joined(first) ||
+      !joined(first + 1) ||
+      (!terminal && !closes(first + 2))) {
+    return -1;
+  }
+  final other = terminal ? first : first + 1;
+  final surface = words.value(other);
+  if (surface.startsWith('ال')) return -1;
+  final raw = pack.layer('camelCandidates')?.value(other);
+  if (raw == null || raw.isEmpty) return -1;
+  final list = decodeArabicCandidates(raw);
+  if (!_canRankArabic(list)) return -1;
+  final fixed = AddedMarks.of(pack, other)?.chosen == true;
+  final selected = fixed ? shownWholeWord(pack, other) : null;
+  final noun = _firstArabicReading(surface, list, selected);
+  if (noun == null || noun['pos'] != 'noun' || !governed(first, terminal ? noun : top)) return -1;
+  final match = _constructIndex(surface, list, noun);
+  if (match < 0 || (fixed && list[match]['diac'] != selected)) return -1;
+  return index;
+}
+
+const _constructPreps = {
+  ..._beforeGenitive,
+  'إلى': 'إِلَى',
+  'وإلى': 'وَإِلَى',
+  'على': 'عَلَى',
+  'وعلى': 'وَعَلَى',
+};
+final _attachedPrep = RegExp(r'^(?:وَ|فَ)?(?:بِ|لِ|كَ)');
+
+int _constructIndex(String source, List<Json> forms, Json top) {
+  final reading = top['diac'];
+  if (reading is! String ||
       top['lex'] == null ||
-      source.startsWith('ال') ||
-      !joined(token - 1) ||
-      !joined(token) ||
-      !_locatives.containsKey(words.value(token - 1)) ||
-      !words.value(token + 1).startsWith('ال')) {
+      !const {'g', 'n'}.contains(top['cas']) ||
+      reading.isEmpty ||
+      !'ٌٍَُِ'.contains(reading[reading.length - 1])) {
     return -1;
   }
-  final next = neighbor(token + 1);
-  if (next?['pos'] != 'noun' || next?['cas'] != 'g') return -1;
-  if (AddedMarks.of(pack, token - 1)?.chosen == true &&
-      shownWholeWord(pack, token - 1) != _locatives[words.value(token - 1)]) {
-    return -1;
-  }
-  final prev = neighbor(token - 1);
-  if (prev?['pos'] != 'prep' || prev?['lex'] != 'فِي') return -1;
-  return forms.indexWhere((c) {
-    final form = c['diac'];
-    return c['cas'] == 'g' &&
-        form is String &&
-        form.endsWith('ِ') &&
-        compatibleArabicReading(source, form) &&
-        const ['pos', 'lex', 'num', 'gen'].every((key) => c[key] == top[key]);
-  });
+  final expected = '${reading.substring(0, reading.length - 1)}ِ';
+  if (!compatibleArabicReading(source, expected)) return -1;
+  return forms.indexWhere(
+    (c) =>
+        c['cas'] == 'g' &&
+        c['diac'] == expected &&
+        const ['pos', 'lex', 'root', 'num', 'gen'].every((key) => c[key] == top[key]),
+  );
 }
 
 /// The selected reading stays first in both views. Old packs may lack scores.

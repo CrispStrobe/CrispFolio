@@ -254,3 +254,13 @@ examples check a separate sense preference for العالم. The astronomy and
 eternity contexts favor عَالَم, while the learned person described as راسخ
 or taking his knowledge as a provision favors عَالِم. Ambiguous contexts
 such as في العالم alone do not trigger this sense preference.
+
+The construct-state replay covers 22 noun endings. In بِحَقَائِقِ الأُمُورِ
+the genitive diptote takes kasra in construct. In مِنْ طَلَبِ حَقِيقَةِ العِلْمِ
+the first two nouns both need kasra without tanwin. The reader requires
+a definite genitive at the end and matching CAMeL readings for the same
+stems and inflections. For three nouns it also requires a separate
+preposition and checks both inner choices. A bare من with a relative
+or interrogative analysis is insufficient outside لا بد من. Attached
+prepositions are inferred from the vocalized prefix and genitive case,
+so this remains a heuristic.
