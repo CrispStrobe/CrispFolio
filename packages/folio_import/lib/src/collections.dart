@@ -652,6 +652,10 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
     final related = _relatedEditions[id] ?? [id];
     return works.where((w) => related.contains(w.id));
   }
+  final authority = _searchAuthority(query);
+  if (authority != null) {
+    return works.where((w) => _searchAuthority(w.author ?? '')?.id == authority.id);
+  }
   final words = _searchWords(query);
   if (words.isEmpty) return works;
   return works.where((w) => words.every((word) => w.searchText.contains(' $word')));
@@ -669,8 +673,9 @@ final _searchAuthorities = <String, ScholarlyAuthorRecord>{
     for (final name in record.allNames)
       if (!isAmbiguousShortAuthorName(name)) plainName(name): record,
 };
-ScholarlyAuthorRecord? _searchAuthority(String name) =>
-    _searchAuthorities[plainName(knownAuthor(name))] ?? _searchAuthorities[plainName(name)];
+ScholarlyAuthorRecord? _searchAuthority(String name) => isAmbiguousShortAuthorName(name)
+    ? null
+    : _searchAuthorities[plainName(knownAuthor(name))] ?? _searchAuthorities[plainName(name)];
 
 List<String> _authorSearchNames(String name) => _searchAuthors.putIfAbsent(name, () {
   final authority = _searchAuthority(name);
@@ -714,6 +719,9 @@ String _workSearchText(Work w) {
 class WorkSearchIndex {
   WorkSearchIndex(Iterable<Work> works) : _works = List<Work>.unmodifiable(works) {
     for (final (i, work) in _works.indexed) {
+      if (_searchAuthority(work.author ?? '') case final authority?) {
+        (_authorPostings[authority.id] ??= []).add(i);
+      }
       for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {
         (_postings[word] ??= []).add(i);
       }
@@ -723,12 +731,18 @@ class WorkSearchIndex {
 
   final List<Work> _works;
   final _postings = <String, List<int>>{};
+  final _authorPostings = <String, List<int>>{};
   late final List<String> _vocabulary;
 
   Iterable<Work> search(String query) {
     final id = query.trim().toLowerCase();
     if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
       return worksWith(_works, query);
+    }
+    // An exact reviewed author name is an identity lookup, not a keyword hit
+    // in the title or translator. All scripts and aliases return the same rows.
+    if (_searchAuthority(query) case final authority?) {
+      return (_authorPostings[authority.id] ?? const <int>[]).map((i) => _works[i]);
     }
     final words = _searchWords(query);
     if (words.isEmpty) return _works;

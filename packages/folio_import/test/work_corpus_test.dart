@@ -65,6 +65,17 @@ void main() {
         orderedEquals(worksWith(all, query).map((w) => w.id)),
       );
     }
+    for (final aliases in [
+      ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד'],
+    ]) {
+      final expected = search.search(aliases.first).map((w) => w.row).toList();
+      expect(expected, isNotEmpty);
+      for (final alias in aliases) {
+        expect(search.search(alias).map((w) => w.row), orderedEquals(expected));
+        expect(worksWith(all, alias).map((w) => w.row), orderedEquals(expected));
+      }
+    }
     expect(
       search.search('Alfarabi Virtuous City').map((w) => w.id),
       contains('hq-arabic.97152818'),

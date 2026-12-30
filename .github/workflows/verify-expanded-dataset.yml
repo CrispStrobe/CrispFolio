@@ -2,7 +2,11 @@ name: Verify expanded dataset parser coverage
 on:
   push:
     branches: [codex/dataset-catalogue-author-search]
-    paths: ['.github/workflows/verify-expanded-dataset.yml']
+    paths:
+      - '.github/workflows/verify-expanded-dataset.yml'
+      - 'packages/folio_import/lib/src/collections.dart'
+      - 'packages/folio_import/test/work_corpus_test.dart'
+      - 'tool/benchmark_dataset_search.dart'
 permissions:
   contents: read
 jobs:
@@ -20,9 +24,10 @@ jobs:
           cache: true
       - run: dart pub get
       - run: |
-          dart format packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart
-          git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart
+          dart format packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
+          git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
           dart test packages/folio_import/test/collections_test.dart --name 'dataset tickets|web dataset tickets'
+          dart test packages/folio_import/test/work_corpus_test.dart --name 'Islamicate authorities'
       - run: python3 -m unittest discover -s tool -p test_build_dataset_index.py
       - run: |
           python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"

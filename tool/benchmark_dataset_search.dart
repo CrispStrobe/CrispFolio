@@ -27,6 +27,22 @@ Future<void> main(List<String> args) async {
     'Averroes', 'ابن رشد', 'אבן רשד', 'De intellectu', 'Virtuous City', 'a',
     'th', 'Aristotle', 'Maimonides', 'Plato', 'Augustine', 'Bonaventure', 'zzzzzzz',
   ];
+  // Compare exact rows, including language/edition variants, not just totals.
+  for (final aliases in [
+    ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+    ['Ibn Rusd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד'],
+  ]) {
+    final expected = index.search(aliases.first).map((w) => w.row).toList();
+    if (expected.isEmpty) throw StateError('No works for ${aliases.first}');
+    for (final alias in aliases) {
+      final actual = index.search(alias).map((w) => w.row).toList();
+      if (actual.length != expected.length ||
+          actual.indexed.any((entry) => entry.$2 != expected[entry.$1])) {
+        throw StateError('Author alias differs: $alias');
+      }
+    }
+    stdout.writeln('EQUIVALENT AUTHOR ${aliases.first}: ${expected.length} rows');
+  }
   final counts = <String, int>{};
   final times = <int>[];
   for (var round = 0; round < 31; round++) {
