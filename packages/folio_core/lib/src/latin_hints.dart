@@ -167,7 +167,58 @@ List<LatinHint> latinNameHints(
   return {for (final name in names) ?_nameHint(name, language)}.toList();
 }
 
+const _ordinals = <String, (String, String, String, String?)>{
+  'primus': ('first, foremost', 'erster, vorderster', 'premier, principal', null),
+  'secundus': ('second, following', 'zweiter, folgend', 'deuxième, suivant', '045624'),
+  'tertius': ('third', 'dritte, dritter', 'troisième', '050592'),
+  'quartus': ('fourth', 'vierter', 'quatrième', '042074'),
+  'quintus': ('fifth', 'fünfter', 'cinquième', '042279'),
+  'sextus': ('sixth', 'sechster', 'sixième', '046541'),
+  'septimus': ('seventh', 'siebter', 'septième', '046180'),
+  'octavus': ('eighth', 'achter', 'huitième', '034479'),
+  'nonus': ('ninth', 'neunter', 'neuvième', '033556'),
+  'decimus': ('tenth', 'zehnter', 'dixième', '014259'),
+  'undecimus': ('eleventh', 'elfter', 'onzième', '052730'),
+  'duodecimus': ('twelfth', 'zwölfter', 'douzième', '016943'),
+};
+
 const _glosses = <String, (String, String, String, String?)>{
+  'quicumque': (
+    'whoever, whatever',
+    'wer auch immer, was auch immer',
+    'quiconque, tout ce qui',
+    '042157',
+  ),
+  'quidam': ('a certain, some', 'ein gewisser, manche', 'un certain, quelques', '042159'),
+  'unusquisque': ('each one', 'jeder Einzelne', 'chacun', null),
+  'quisquam': (
+    'anyone, anything',
+    'irgendjemand, irgendetwas',
+    'qui que ce soit, quoi que ce soit',
+    '042308',
+  ),
+  'quisquis': (
+    'whoever, whatever',
+    'wer auch immer, was auch immer',
+    'quiconque, tout ce qui',
+    '042311',
+  ),
+  'quisque': ('each, everyone', 'jeder, jede', 'chacun, chaque', '042309'),
+  'quilibet': (
+    'anyone at all, anything at all',
+    'jeder Beliebige, Beliebiges',
+    'n’importe qui, n’importe quoi',
+    '042178',
+  ),
+  'quispiam': ('someone, something', 'jemand, etwas', 'quelqu’un, quelque chose', '042307'),
+  'aliquis': ('someone, something', 'jemand, etwas', 'quelqu’un, quelque chose', '002159'),
+  'uterque': (
+    'each of the two, both',
+    'jeder von beiden, beide',
+    'chacun des deux, les deux',
+    '053006',
+  ),
+  'alteruter': ('one or the other', 'einer von beiden', 'l’un ou l’autre', '002355'),
   'mare': ('sea', 'Meer', 'mer', '030587'),
   'haereo': ('cling, be stuck', 'haften, feststecken', 'adhérer, rester fixé', '022637'),
   'heres': ('heir, heiress', 'Erbe, Erbin', 'héritier, héritière', '023041'),
@@ -175,6 +226,7 @@ const _glosses = <String, (String, String, String, String?)>{
   'zelus': ('zeal, jealousy', 'Eifer, Eifersucht', 'zèle, jalousie', '054752'),
   'zelo': ('be zealous or jealous', 'eifern, eifersüchtig sein', 'être zélé ou jaloux', '054746'),
   'zelor': ('be zealous or jealous', 'eifern, eifersüchtig sein', 'être zélé ou jaloux', '054747'),
+  ..._ordinals,
   'tertiusdecimus': ('thirteenth', 'dreizehnte', 'treizième', null),
   'quartusdecimus': ('fourteenth', 'vierzehnte', 'quatorzième', null),
   'quintusdecimus': ('fifteenth', 'fünfzehnte', 'quinzième', null),
@@ -374,7 +426,6 @@ const _glosses = <String, (String, String, String, String?)>{
   'occidentalis': ('western', 'westlich', 'occidental', '034375'),
   'buccella': ('morsel, bite', 'Bissen, Happen', 'bouchée, morceau', '006875'),
   'azymus': ('unleavened', 'ungesäuert', 'sans levain', '005767'),
-  'tertius': ('third', 'dritte, dritter', 'troisième', '050592'),
   'qui': ('who, which', 'der, die, das, welcher', 'qui, lequel', '042148'),
   'is': ('he, that one', 'er, dieser', 'il, celui-là', '027750'),
   'ad': ('to, towards', 'zu, nach', 'à, vers', '000732'),
@@ -451,7 +502,6 @@ const _glosses = <String, (String, String, String, String?)>{
   'scio': ('know', 'wissen, kennen', 'savoir, connaître', '045303'),
   'coram': ('in the presence of', 'vor, in Gegenwart von', 'devant, en présence de', '012750'),
   'invenio': ('find, discover', 'finden, entdecken', 'trouver, découvrir', '027403'),
-  'secundus': ('second, following', 'zweiter, folgend', 'deuxième, suivant', '045624'),
   'oculus': ('eye', 'Auge', 'œil', '034536'),
   'duo': ('two', 'zwei', 'deux', '016928'),
   'ascendo': ('go up, climb', 'hinaufgehen, steigen', 'monter, gravir', '004695'),
@@ -481,9 +531,10 @@ const _glosses = <String, (String, String, String, String?)>{
 final _index = {for (final entry in _glosses.entries) fold(entry.key, 'la'): entry};
 
 /// The caller controls the order of the edition, surface and reading keys.
-LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
+LatinHint? latinReadingHint(Iterable<String> lemmas, String language, {String? pos}) {
   for (final lemma in lemmas) {
     final key = switch (fold(lemma, 'la')) {
+      'quicunque' => 'quicumque',
       'quartadecimus' => 'quartusdecimus',
       'quintadecimus' => 'quintusdecimus',
       'octauodecimus' => 'octauusdecimus',
@@ -496,6 +547,8 @@ LatinHint? latinReadingHint(Iterable<String> lemmas, String language) {
     };
     final entry = _index[key];
     if (entry == null) continue;
+    // Roman personal names can share an ordinal's spelling.
+    if (pos == 'name' && _ordinals.containsKey(entry.key)) continue;
     final (en, de, fr, article) = entry.value;
     final gloss = switch (language) {
       'de' => de,
@@ -663,6 +716,7 @@ List<LatinHint> latinWordHints(
   final hint = latinReadingHint(
     lemma != null ? [lemma] : [word, for (final r in readings) r.lemma, ?predictedLemma],
     language,
+    pos: pos ?? readings.firstOrNull?.pos,
   );
   if (hint == null) return const [];
   final key = hint.lemma;

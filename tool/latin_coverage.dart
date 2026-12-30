@@ -50,6 +50,7 @@ Future<void> main(List<String> args) async {
   stdout.writeln('Maria with mare first: ${seas.length}/$maria at ${seas.join(", ")}');
   var hit = 0, forms = 0, multiple = 0, hints = 0, links = 0;
   final missing = <String>[];
+  final unglossed = <String, int>{};
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
     final gloss = latinSentenceGloss(word, 'en', readings, dictionary: dictionary);
@@ -60,6 +61,11 @@ Future<void> main(List<String> args) async {
         local += count;
         if (latinNameHints(readings, 'en').isNotEmpty) names += count;
       }
+    }
+    if (gloss == null && readings.isNotEmpty) {
+      final first = readings.first;
+      final key = '${first.lemma} (${first.pos})';
+      unglossed.update(key, (n) => n + count, ifAbsent: () => count);
     }
     final matches = latinWordHints(word, 'de', readings);
     if (matches.isNotEmpty) hints += count;
@@ -77,6 +83,14 @@ Future<void> main(List<String> args) async {
     'First-reading glosses: $local built-in + $wordsGlosses WORDS = ${local + wordsGlosses}/${book.tokenCount}',
   );
   stdout.writeln('Biblical name glosses included in built-in count: $names');
+  final gaps = unglossed.entries.toList()
+    ..sort((a, b) {
+      final byCount = b.value.compareTo(a.value);
+      return byCount != 0 ? byCount : a.key.compareTo(b.key);
+    });
+  stdout.writeln(
+    'Analyzed tokens without glosses by first lemma: ${gaps.take(30).map((e) => "${e.key} ${e.value}").join(", ")}',
+  );
   missing.sort((a, b) => counts[b]!.compareTo(counts[a]!));
   stdout.writeln(
     'Tokens with candidates $hit/${book.tokenCount} · distinct forms $forms/${counts.length} · multiple candidates $multiple',

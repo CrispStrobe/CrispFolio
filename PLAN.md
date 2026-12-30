@@ -32,6 +32,7 @@ Active, scoped work ahead for CrispFolio.
 
 ### Parallel reading and Latin analysis
 
+- [ ] Review the remaining [sentence gloss gaps](docs/LATIN_WORDS.md) by lemma and word class with the WORDS pack enabled. Start with *Philisthiim*, *Manasses* and *Joab*. Check whether a name refers to an individual, a people or a region before adding a description.
 - [ ] Evaluate richer dependency labels on texts with documented training exclusions. Compare governor choice separately from relation labels and inspect remaining abbreviation splits.
 - [ ] Evaluate meanings within a single entry on unseen, independently sense-tagged passages. Check [biblical name hints](docs/LATIN_WORDS.md#biblical-names) on independently annotated passages, especially where common nouns share the same spelling. Check whether noun and adjective choices for *Iudaeus* and the plural cues for *maria* generalize beyond the Vulgate. Include coordinated personal names and punctuation variants in the next sample.
 - [ ] Verify the installed native release on a clean device, including offline reuse of a downloaded model.

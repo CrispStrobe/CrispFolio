@@ -2,6 +2,41 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('compound pronouns lead to localized dictionary hints through their lemma', () {
+    for (final (word, lemma, article) in [
+      ('quæcunque', 'quicumque', '042157'),
+      ('quibuscumque', 'quicumque', '042157'),
+      ('quendam', 'quidam', '042159'),
+      ('unicuique', 'unusquisque', null),
+      ('quicquam', 'quisquam', '042308'),
+      ('quidquid', 'quisquis', '042311'),
+      ('quidlibet', 'quilibet', '042178'),
+      ('quispiam', 'quispiam', '042307'),
+      ('utraque', 'uterque', '053006'),
+    ]) {
+      final readings = latinReadings(word);
+      for (final lang in ['de', 'fr', 'en']) {
+        final hint = latinWordHints(word, lang, readings).single;
+        expect((hint.lemma, hint.article), (lemma, article), reason: word);
+        expect(hint.gloss, isNotEmpty);
+      }
+    }
+    expect(latinReadingHint(['quicunque'], 'en')?.lemma, 'quicumque');
+    expect(
+      latinWordHints('quamquam', 'en', latinReadings('quamquam')).map((h) => h.lemma),
+      isNot(contains('quisquam')),
+    );
+  });
+
+  test('ordinals use numerical entries and respect a supplied personal name', () {
+    expect(latinWordHints('septimo', 'de', latinReadings('septimo')).single.gloss, 'siebter');
+    expect(latinWordHints('decima', 'fr', latinReadings('decima')).single.article, '014259');
+    expect(
+      latinWordHints('Quinto', 'en', latinReadings('Quinto'), lemma: 'Quintus', pos: 'name'),
+      isEmpty,
+    );
+  });
+
   test('volo separates wanting from flying and preserves unresolved forms', () {
     for (final (word, infinitive, article) in [
       ('vult', 'velle', '054510'),
