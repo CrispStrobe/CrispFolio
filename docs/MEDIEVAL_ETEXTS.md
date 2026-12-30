@@ -945,3 +945,64 @@ reacquires only reviewed exact hashes with two workers and stops on a failure.
 No reader activation until immutable HF publication and independent read-back.
 
 All 49 cleared payloads are independently verified and active at HF revision `ccb2b3bcd1be9980beeaa55f290e594f3383810c`. The reader now offers 103 Textor and 152 total medieval research TEI entries; 13 permissive medieval TEI entries are unchanged. Niccolò Perotti is specifically held because its exact source grant is CC BY-NC-ND 4.0.
+
+### Textor 137-candidate extension (2026-12-30)
+
+The [exact export audit](../tool/medieval_textor_queue137_audit.json) records
+137 retrieved editions: 41 cleared, 96 held. Nineteen Textor derivatives were
+checked against the actual digilibLT XML file from its individual public
+CLARIN-IT handle (identity, SHA-256, full source-credit and header grant).
+The file headers say CC BY-NC-SA 3.0 Italy, stricter than the repository's
+CC BY-NC 3.0 metadata. Textor's CC BY-NC-SA 4.0 is compatible with the
+[3.0 Italy adaptation terms](https://creativecommons.org/licenses/by-nc-sa/3.0/it/legalcode);
+retain precise digilibLT attribution. The source states double complete
+proofreading and excludes modern editors' apparatus/introduction/commentary.
+This is provider-reported quality, not an independent philological collation.
+The [comparison](../tool/compare_textor_digilib.py) preserves raw comparison
+counts and measures the full reading again after excluding only explicit
+numeric or Stephanus labels in Textor from comparison (labels remain in TEI).
+All 19 have at least 99.7% bidirectional normalized-token agreement; no
+evidence of improvement over the source edition itself.
+
+The other 22 readings derive from identified historical prints: two provider-
+reported fully reread, eight reviewed OCR, eleven corrected provisional OCR,
+one transcription of unspecified review quality. Reuchlin, Guarino, Salutati
+and other witnesses can have incomplete or merged letter boundaries. No OCR
+is a gold benchmark. Reinerus (Pertz 1859) remains held pending exact MDZ
+OCR terms or an independently checked openMGH reference: the MDZ digital
+object is marked non-commercial, whereas Textor's grant is BY-SA.
+Modern print editions, raw OCR, unknown provenance, and a Sicilian text
+mislabelled as Latin are not activated in this batch.
+
+#### Next high-quality acquisition reservoir
+
+[375 individual digilibLT records](../tool/medieval_digiliblt_catalogue_leads.json)
+discovered through the CLARIN-IT public REST catalogue. Prioritize direct
+source-proofread philosophical, Christian, grammatical, legal and medical
+texts, including alternate editions, then deduplicate by exact witness
+rather than work title. Retrieve the exact public original bitstream for each
+handle, require the actual file's permissive or research-compatible header
+and retain source credit; don't infer 375 cleared files from the inventory.
+No bulk aggregate authentication bypass.
+
+#### Previously held 81-queue replacements
+
+- Valla's *Donation* already has a verified permissive openMGH witness;
+  no need to redistribute the modern Setz derivative.
+- Latin Library derivatives (Boethius of Dacia, Bonaventure, William of
+  Conches, *Moralium dogma*) still lack base-edition rights. Wikisource's
+  *De summo bono* and *Moralium dogma* identify Latin Library as their source;
+  this does not independently resolve rights. Bonaventure has separate
+  historical-edition/Wroot/Vetera Novis lanes.
+- The Wikisource Pomponazzi points to Bibliotheca Augustana without an
+  established exact edition grant. Jerome's Pearse source has no independently
+  confirmed Latin edition grant; a grant on English translations is insufficient.
+- Manetti, *De dignitate et excellentia hominis*: independent 1532 print
+  [Source Library candidate](https://sourcelibrary.org/la/book/de-dignitate-et-excellentia-hominis-manetti).
+  Source Library's [data licensing terms](https://sourcelibrary.org/licensing)
+  cover its AI transcriptions under CC BY-NC-SA 4.0; provisional OCR, not
+  independently proofread. Its documented full-book API returned HTTP 401
+  key_required; await authorized free API key rather than circumvent access.
+- All other previous 81-queue holds remain queued for independent historical
+  editions or explicit digital-editor permissions. No relaxation of the
+  edition-level or no-derivatives exclusion.

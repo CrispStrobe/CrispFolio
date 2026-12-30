@@ -10,9 +10,9 @@ from mirror_textor import inspect, sha
 
 HERE=Path(__file__).parent
 
-def acquire(cache):
+def acquire(cache, batch="queue81"):
     cache.mkdir(parents=True,exist_ok=True)
-    records=json.loads((HERE/'medieval_textor_queue81_audit.json').read_text())['editions']
+    records=json.loads((HERE/f'medieval_textor_{batch}_audit.json').read_text())['editions']
     approved=[e for e in records if e['decision']=='publish-tier-b']
     stop=threading.Event()
     def one(e):
@@ -46,4 +46,6 @@ def acquire(cache):
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--cache',type=Path,required=True)
-    acquire(p.parse_args().cache)
+    p.add_argument('--batch',choices=('queue81','queue137'),default='queue81')
+    args=p.parse_args()
+    acquire(args.cache,args.batch)
