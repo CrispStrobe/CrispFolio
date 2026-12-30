@@ -132,7 +132,24 @@ def acquire(edition):
         raise ValueError('OCR payload digest changed')
     pages=pages_from(raw,f['name'])
     if len(pages)!=edition['leaves']:
-        raise ValueError(f'Expected {edition["leaves"]} scanned leaves, found {len(pages)}')
+        # IA's catalogue page count may exclude covers or other non-access
+        # leaves. Verify the provider's page-data inventory, do not guess.
+        scan_files=[f for f in md['files'] if f.get('name')==identifier+'_scandata.xml'
+                    and f.get('sha1') and not f.get('private')]
+        if len(scan_files)!=1:
+            raise ValueError('Missing exact scan page inventory')
+        scan=scan_files[0]
+        scan_url=f'https://archive.org/download/{identifier}/'+quote(scan['name'],safe='')
+        try: scan_bytes=fetch(scan_url,'archive.org')
+        except URLError: scan_bytes=storage_copy(md,identifier,scan['name'])
+        if len(scan_bytes)!=int(scan['size']) or hashlib.sha1(scan_bytes).hexdigest()!=scan['sha1']:
+            raise ValueError('Page inventory digest changed')
+        scan_pages=ET.fromstring(scan_bytes).findall('.//pageData/page')
+        accessible=[p for p in scan_pages if (p.findtext('addToAccessFormats') or '').lower()!='false']
+        print('PAGE INVENTORY',identifier,'all',len(scan_pages),'accessible',len(accessible),'ocr',len(pages),
+              'non-access',[(p.get('leafNum'),p.findtext('pageType')) for p in scan_pages if p not in accessible],flush=True)
+        if len(scan_pages)!=len(pages) or len(accessible)!=edition['leaves']:
+            raise ValueError(f'Catalogue page count {edition["leaves"]} cannot be reconciled with {len(pages)} OCR leaves')
     return raw,url,pages
 
 

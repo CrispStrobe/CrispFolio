@@ -27,7 +27,7 @@ jobs:
             pdftoppm -f "$p" -l "$p" -r 350 -gray -singlefile -png mueller.pdf "p$p"
             tesseract "p$p.png" "p$p-mixed" -l ara+deu+eng --psm 3 txt tsv
             tesseract "p$p.png" "p$p-arabic" -l ara --psm 3 txt tsv
-            tesseract "p$p.png" "p$p-best" --tessdata-dir best -l ara --psm 3 txt tsv
+            tesseract "p$p.png" "p$p-best" --tessdata-dir best -l ara --psm 3 -c tessedit_create_txt=1 -c tessedit_create_tsv=1
           done
           python3 - <<'PY'
           import sys, pathlib, csv, json
