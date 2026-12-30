@@ -6,6 +6,24 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Revelation opens the creation noun before the verb without a download', (
+    tester,
+  ) async {
+    const source = 'qui est principium creaturæ Dei.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'REV 3:14', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/REV.3.14');
+    await tapWord(tester, 'creaturæ');
+    final noun = find.text('creatura · creature, creation');
+    final verb = find.text('creo · create, bring into being');
+    expect(tester.getTopLeft(noun).dy, lessThan(tester.getTopLeft(verb).dy));
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.text('Word study: creatura'), findsOneWidget);
+    expect(shelf.has('whitaker-la'), isFalse);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Mark 6 distinguishes Herodias and Herod in one verse offline', (tester) async {
     const source = 'cumque introisset filia ipsius Herodiadis, et saltasset, et placuisset Herodi,';
     final shelf = await shelfWith([

@@ -56,11 +56,35 @@ single lemma for 64 and multiple lemmas for 72. The latter include all 40
 candidates for *creatura*, which could also be future active participles.
 These counts measure dictionary ambiguity, not contextual accuracy.
 
-The UD Latin r2.14 test sets have seven examples of *creatura* or *creaturae*
-including the spelling represented by *creaturæ* in the reader. All seven
-are nouns. PROIEL has Revelation 3:14 (33578) and ITTB has test-s189,
-test-s276, test-s696, test-s952, test-s1382 and test-s1542. Perseus has
-neither spelling. The test for a supplied participle is synthetic.
+In passage study, *creatura*, *creaturae* (also *creaturæ*) and
+*creaturam* open on the noun. The participle remains available and a
+model can put it first. A supplied lemma takes precedence. The glosses
+link to separate Georges entries for [*creatura*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013163),
+[*creator*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013161)
+and [*creo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013203).
+
+The development sample uses all 14 CoNLL-U files from UD Latin r2.14
+[ITTB](https://github.com/UniversalDependencies/UD_Latin-ITTB/tree/r2.14),
+[PROIEL](https://github.com/UniversalDependencies/UD_Latin-PROIEL/tree/r2.14),
+[Perseus](https://github.com/UniversalDependencies/UD_Latin-Perseus/tree/r2.14),
+[LLCT](https://github.com/UniversalDependencies/UD_Latin-LLCT/tree/r2.14)
+and [UDante](https://github.com/UniversalDependencies/UD_Latin-UDante/tree/r2.14).
+All 378 examples of the three spellings are nouns. Isolated lookup
+returned *creo* first throughout. Passage lookup chose *creatura* first
+378 times and matched case, gender and number 290 times. For example,
+*omnes creaturæ* favours nominative plural, *omni creaturæ* dative
+singular and *a creatura* ablative singular. Without a local cue,
+*creaturæ* defaults to genitive singular, as in Revelation 3:14.
+This sample informed the ranking and cannot measure how often a real
+participle would be missed. The participle regression test is synthetic.
+
+To compare the same tokens, put the 14 files in one directory and run
+the following command. The reader receives only the sentence tokens,
+including punctuation. The tool uses the annotations for scoring.
+
+```sh
+dart tool/latin_phrase_eval.dart creatura,creaturae,creaturam /path/to/ud-latin/*.conllu
+```
 
 ### Optional analysis models
 
@@ -178,7 +202,7 @@ so that *stercora* reaches the same dictionary article. The reader also
 recognizes *Cyri*, *Menelaum* and *Jasonis*. The last two have name
 hints without links to articles about Greek mythology.
 
-The **Georges (de)** button links to 224 distinct entries in the external German
+The **Georges (de)** button uses 283 distinct article identifiers in the external German
 dictionary. Opening the link loads the dictionary site, including
 its four data files. No request goes to the site during word analysis.
 The URL carries a numeric fragment, with no passage or reader state.
@@ -193,8 +217,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 392,496 (64.1%), including
-347,534 (56.8%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 392,501 (64.1%), including
+347,539 (56.8%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -259,6 +283,12 @@ phrase ranking when this label conflicts with *mare*, while displaying
 the original syntax prediction. These examples informed the rule. They measure its behavior on this
 edition and cannot establish accuracy on unseen texts.
 
+On the [five UD treebanks](#homographs-in-word-study), running
+`latin_phrase_eval.dart maria` with all 14 files matched 50 of 53
+first lemmas both with and without phrase ranking. The three instances
+of *mare* were all missed. The 50 name readings omit gender, so none
+matched the complete annotated feature set.
+
 The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
 hints appear in lexical order. The counts below use the r2.14 test
 files linked in the benchmark sections. The labels are used for scoring
@@ -315,6 +345,14 @@ The lexical first lemma improved by one in PROIEL (*leui imbre*) and
 one in Perseus (*aura illa levi*, now 7,746 of 9,120). These two examples
 informed the rule. The contextual benchmarks below predate this change.
 
+The [five-treebank comparison](#homographs-in-word-study) with the
+argument `levi` includes *leui* through spelling normalization. Both
+orders matched all 18 lemmas, including ten names and eight adjectives.
+All eight adjectives were ablative singular. Seven annotations include
+gender, which the adjective ending alone leaves open. Only one of eight
+matched every annotated feature. The sample includes the two development
+examples and does not distinguish the two adjective senses.
+
 ### Lebanon and frankincense
 
 The Vulgate capitalizes *Libanus* in both senses. Word study offers
@@ -370,8 +408,8 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 381,046 | 62.2% |
-| Additional WORDS glosses | 218,585 | 35.7% |
+| Built-in, first reading | 381,057 | 62.2% |
+| Additional WORDS glosses | 218,574 | 35.7% |
 | Combined | 599,631 | 97.9% |
 
 The built-in total includes 18,148 occurrences with a hint from the

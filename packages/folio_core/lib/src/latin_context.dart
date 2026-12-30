@@ -10,6 +10,33 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final word = words.value(token);
   final readings = latinReadings(word);
   final key = fold(word, 'la');
+  if (key.startsWith('creatur') && readings.any((r) => r.lemma == 'creatura')) {
+    // All 378 ambiguous tokens in the five surveyed Latin UD treebanks
+    // are nouns. Keep the participle available, including for model ranking.
+    final previous =
+        token > pack.start(pack.passageOf(token)) &&
+            pack.layer('after')!.value(token - 1).trim().isEmpty
+        ? fold(words.value(token - 1), 'la')
+        : '';
+    final preferredCase = switch (key) {
+      'creatura'
+          when const {'a', 'ab', 'de', 'ex', 'e', 'cum', 'sine', 'in', 'pro'}.contains(previous) =>
+        'Abl',
+      'creaturae' when const {'omnes', 'aliae', 'ipsae', 'hae', 'uniuersae'}.contains(previous) =>
+        'Nom',
+      'creaturae' when const {'omni', 'nulli', 'alicui', 'rationali'}.contains(previous) => 'Dat',
+      'creaturae' => 'Gen',
+      _ => null,
+    };
+    bool preferred(LatinReading r) =>
+        r.lemma == 'creatura' &&
+        (preferredCase == null || r.features.startsWith('Case=$preferredCase|'));
+    return [
+      ...readings.where(preferred),
+      ...readings.where((r) => r.lemma == 'creatura' && !preferred(r)),
+      ...readings.where((r) => r.lemma != 'creatura'),
+    ];
+  }
   if (key == 'libanus') {
     // Sirach 24:21 and 39:18 capitalize the incense as well as the mountain.
     final passage = pack.passageOf(token);

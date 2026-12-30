@@ -2,6 +2,57 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('creatura keeps the participle while ranking noun case within a phrase', () {
+    List<LatinReading> lookup(
+      String previous,
+      String word, {
+      String gap = ' ',
+      bool split = false,
+    }) {
+      final b =
+          PackBuilder(
+              PackInfo(
+                id: 'sample',
+                title: 'Sample',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'test',
+                source: 'test',
+              ),
+            )
+            ..passage('1')
+            ..token(previous, after: gap);
+      if (split) b.passage('2');
+      b.token(word);
+      return latinReadingsAt(Pack.open(b.build()), 1);
+    }
+
+    for (final (before, word, features) in [
+      ('omnes', 'creaturæ', 'Case=Nom|Number=Plur'),
+      ('omni', 'creaturae', 'Case=Dat|Number=Sing'),
+      ('principium', 'creaturæ', 'Case=Gen|Number=Sing'),
+      ('a', 'creatura', 'Case=Abl|Number=Sing'),
+      ('omnis', 'creatura', 'Case=Nom|Number=Sing'),
+      ('omnem', 'creaturam', 'Case=Acc|Number=Sing'),
+    ]) {
+      final readings = lookup(before, word);
+      expect(readings, unorderedEquals(latinReadings(word)));
+      expect(readings.first.lemma, 'creatura');
+      expect(readings.first.features, startsWith(features));
+      expect(latinWordHints(word, 'fr', readings).map((h) => h.article), ['013163', '013203']);
+      expect(latinWordHints(word, 'de', readings, lemma: 'creo').single.lemma, 'creo');
+      final model = rankLatinReadings(readings, [
+        {'text': word, 'pos': 'VERB'},
+      ], 0);
+      expect(model.first.lemma, 'creo');
+      expect(model.first.features, contains('Tense=Fut'));
+    }
+    expect(lookup('omni', 'creaturae', split: true).first.features, startsWith('Case=Gen'));
+    expect(lookup('omni', 'creaturae', gap: ', ').first.features, startsWith('Case=Gen'));
+    expect(lookup('et', 'creatur').first.lemma, 'creo');
+    expect(latinWordHints('Creator', 'de', latinReadings('Creator')).first.article, '013161');
+  });
+
   test('Sirach distinguishes incense from Lebanon within the same passage', () {
     List<LatinReading> lookup(String phrase, {int? split, String gap = ' '}) {
       final builder = PackBuilder(
