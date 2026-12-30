@@ -1,0 +1,458 @@
+{
+  "mode": "replay",
+  "rule": "Select only on the previously examined structural panels and independent development identity controls. Require no lost correct, no added wrong links per structural case, all overlapping cases accepted and all disjoint cases vetoed, AND zero different-work accepts (including previous development controls). Maximize genuine work accepts, then prefer fewer rescues, then stable grid order. If no eligible candidate, return no policy. Development qualification additionally requires every same-work case accepted. New qualification or replay never selects parameters. Work identity only; passage and omission gold not implied. No reader promotion.",
+  "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+  "audits": {
+    "priorQualificationReplay": {
+      "manifestSha256": "b613bf3442f176b549ced6ed3643a671f098e634c9fdc4f1096d31370db90464",
+      "unitsSha256": "f988377627f10d9b6277dae69b9b375a9435470c153d21da6f46a74249899200",
+      "vectorSha256": "874bd912cc3c92be67b0cd70a89331b0a23178159bdc66e9ed0476f37d96880b",
+      "uniqueVectors": 526,
+      "manifestVectors": 526,
+      "scope": "full",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "truncatedVectors": 0
+    }
+  },
+  "selected": {
+    "fineRawFloor": 0.72,
+    "fineMargin": 0.01,
+    "minimumFineGroups": 2,
+    "minimumFineFraction": 0.5,
+    "minimumCoarseAnchors": 2,
+    "legacyRequiresFine": false
+  },
+  "developmentQualified": false,
+  "developmentReceiptSha256": "663075098f8b4959fea2b991065914d2f4378a46ae1d4ceb9deb0a7cb798eac7",
+  "summary": {
+    "missedOverlappingScenarios": 0,
+    "acceptedDisjointScenarios": 0,
+    "lostCorrectVersusLegacy": 0,
+    "addedFalseVersusLegacy": 0,
+    "sameWorkCases": 4,
+    "sameWorkAccepted": 4,
+    "differentWorkCases": 12,
+    "differentWorkAccepted": 0,
+    "legacySameWorkAccepted": 2,
+    "legacyDifferentWorkAccepted": 0,
+    "rescuedIdentityCases": 2
+  },
+  "structuralCases": {
+    "intact": {
+      "baseline": {
+        "gold": 16,
+        "correct": 16,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 16,
+      "fineGroups": 16,
+      "fineFraction": 1.0,
+      "finePairs": 16,
+      "rescueAccepted": false
+    },
+    "targetOmissions": {
+      "baseline": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 12,
+      "fineGroups": 12,
+      "fineFraction": 0.75,
+      "finePairs": 12,
+      "rescueAccepted": false
+    },
+    "sourceOmissions": {
+      "baseline": {
+        "gold": 12,
+        "correct": 12,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 12,
+      "fineGroups": 11,
+      "fineFraction": 0.6875,
+      "finePairs": 12,
+      "rescueAccepted": false
+    },
+    "bothStaggered": {
+      "baseline": {
+        "gold": 9,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 9,
+      "fineGroups": 9,
+      "fineFraction": 0.6923076923076923,
+      "finePairs": 10,
+      "rescueAccepted": false
+    },
+    "sourceMerges": {
+      "baseline": {
+        "gold": 16,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 10,
+        "splitCorrectEdges": 5
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 10,
+      "fineGroups": 11,
+      "fineFraction": 1.0,
+      "finePairs": 16,
+      "rescueAccepted": false
+    },
+    "targetMerges": {
+      "baseline": {
+        "gold": 16,
+        "correct": 11,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 10,
+        "splitCorrectEdges": 5
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 11,
+      "fineGroups": 11,
+      "fineFraction": 1.0,
+      "finePairs": 16,
+      "rescueAccepted": false
+    },
+    "reverse": {
+      "baseline": {
+        "gold": 16,
+        "correct": 16,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 16,
+      "fineGroups": 16,
+      "fineFraction": 1.0,
+      "finePairs": 16,
+      "rescueAccepted": false
+    },
+    "permutation": {
+      "baseline": {
+        "gold": 16,
+        "correct": 16,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 16,
+      "fineGroups": 16,
+      "fineFraction": 1.0,
+      "finePairs": 16,
+      "rescueAccepted": false
+    },
+    "prefixSuffix": {
+      "baseline": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 8,
+      "fineGroups": 7,
+      "fineFraction": 0.5833333333333334,
+      "finePairs": 7,
+      "rescueAccepted": false
+    },
+    "suffixPrefix": {
+      "baseline": {
+        "gold": 8,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 8,
+      "fineGroups": 8,
+      "fineFraction": 0.6666666666666666,
+      "finePairs": 8,
+      "rescueAccepted": false
+    },
+    "disjointPrefixSuffix": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 3,
+      "fineFraction": 0.6,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "disjointSuffixPrefix": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 2,
+      "fineFraction": 0.4,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "disjointEvenOdd": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 5,
+        "absentSourceEdges": 5,
+        "absentTargetEdges": 5,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 4,
+      "fineFraction": 0.5,
+      "finePairs": 6,
+      "rescueAccepted": false
+    },
+    "disjointOddEven": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 5,
+      "fineFraction": 0.625,
+      "finePairs": 6,
+      "rescueAccepted": false
+    }
+  },
+  "identityCases": {
+    "replay/alcorpus-alex-sens/alcorpus-alex-sens": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 3,
+      "fineGroups": 4,
+      "fineFraction": 0.5,
+      "finePairs": 4,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-alex-sens/alcorpus-fara-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-alex-sens/alcorpus-kindi-som": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 3,
+      "fineFraction": 0.375,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-alex-sens/alcorpus-zahel-elect": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-fara-int/alcorpus-alex-sens": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-fara-int/alcorpus-fara-int": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 7,
+      "fineFraction": 0.875,
+      "finePairs": 8,
+      "rescueAccepted": true
+    },
+    "replay/alcorpus-fara-int/alcorpus-kindi-som": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 0,
+      "fineFraction": 0.0,
+      "finePairs": 0,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-fara-int/alcorpus-zahel-elect": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-kindi-som/alcorpus-alex-sens": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-kindi-som/alcorpus-fara-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 1,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-kindi-som/alcorpus-kindi-som": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": true,
+      "coarseAnchors": 3,
+      "fineGroups": 8,
+      "fineFraction": 1.0,
+      "finePairs": 9,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-kindi-som/alcorpus-zahel-elect": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 3,
+      "fineFraction": 0.375,
+      "finePairs": 4,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-zahel-elect/alcorpus-alex-sens": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 2,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-zahel-elect/alcorpus-fara-int": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 1,
+      "fineFraction": 0.125,
+      "finePairs": 1,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-zahel-elect/alcorpus-kindi-som": {
+      "sameWork": false,
+      "passed": false,
+      "legacyPassed": false,
+      "coarseAnchors": 0,
+      "fineGroups": 2,
+      "fineFraction": 0.25,
+      "finePairs": 3,
+      "rescueAccepted": false
+    },
+    "replay/alcorpus-zahel-elect/alcorpus-zahel-elect": {
+      "sameWork": true,
+      "passed": true,
+      "legacyPassed": false,
+      "coarseAnchors": 2,
+      "fineGroups": 4,
+      "fineFraction": 0.5,
+      "finePairs": 4,
+      "rescueAccepted": true
+    }
+  },
+  "gateQualified": false,
+  "readerPromotion": false
+}

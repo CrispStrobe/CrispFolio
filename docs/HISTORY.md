@@ -23,6 +23,8 @@ Completed plan items and lanes, newest first.
   split but abstained on fresh qualification data. Reader defaults stayed
   unchanged.
 
+- **[ARI-06 distributed fine-window rescue](ALIGNMENT_BENCHMARKS.md#distributed-fine-window-rescue-and-catalogue-relative-retrieval-dec-30).** 432 new local E5 windows, fresh Arabic–Latin identity 3/5 versus 2/5 genuine accepted, unchanged 1/20 false; old replay 4/4 versus 2/4 with zero false. Catalogue ranking still fails missing-candidate controls. No production changes. Resolve #277 CI failures: preserve the concurrent exact-digest receipt licence fix, install the pinned benchmark NumPy dependency only inside the existing tool test step, format two inherited collection files.
+
 - Greek and English alignment diagnostics improved some full-window matches but increased false matches on disjoint texts. The excerpt veto rejected two of four genuine same-work Arabic and Latin pairs. Both evaluations remain experimental. See [benchmark results](ALIGNMENT_BENCHMARKS.md).
 
 - **[ARI-06 excerpt comparability veto](ALIGNMENT_BENCHMARKS.md#whole-excerpt-comparability-veto-dec-30).** Development keeps 342 correct links and removes 24 false links; independent Suetonius structural qualification retains 119 baseline correct and gains eight via split extension (127/129, one wrong). Fresh Arabic–Latin identity controls accept 2/4 genuine and 0/12 different-work pairs: overall qualification fails. Bounded-memory Dart veto and real matrix parity; no defaults changed.
