@@ -15,8 +15,16 @@ class DCGASIndexTests(unittest.TestCase):
         raw = (ROOT / 'tool/dcgas_arabic_works.json').read_bytes()
         self.assertEqual(sha(raw), AUDIT_SHA256)
         self.assertEqual(len(items), 15)
-        self.assertEqual(len({r[0] for r in reader}), 15)
-        for (ident, a, w, s, v), line in zip(items, reader, strict=True):
+        # The verified supplementary seven witnesses are appended by rows().
+        # Keep the original release's exact 15-item audit checks separate,
+        # while also checking the complete generated reader collection.
+        from alcorpus_supplement_index import rows as supplement_rows
+        supplementary = list(supplement_rows())
+        self.assertEqual(len(supplementary), 7)
+        self.assertEqual(reader[len(items):], supplementary)
+        self.assertEqual(len(reader), 22)
+        self.assertEqual(len({r[0] for r in reader}), 22)
+        for (ident, a, w, s, v), line in zip(items, reader[:len(items)], strict=True):
             self.assertEqual(line[0], ident)
             self.assertEqual(line[6], '|'.join([v['path'], v['sha256'], REVISION]))
             self.assertEqual(line[7], 'CC-BY-SA-4.0')

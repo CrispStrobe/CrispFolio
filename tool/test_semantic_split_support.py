@@ -51,6 +51,20 @@ class SplitSupportTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             candidate_features(np.array([[np.nan,.5],[.5,.9]]),[[0],[1]],[[0],[1]])
 
+    def test_alternate_routing_preserves_raw_absolute_floor_and_baseline(self):
+        raw=np.eye(4)*.7+.2
+        a,b=[[0,1],[2],[3]],[[0],[1],[2],[3]]
+        base,f=candidate_features(raw,a,b)
+        routed,features=candidate_features(raw,a,b,routing=np.eye(4)*5)
+        self.assertEqual(routed,base)
+        self.assertEqual(extend(routed,features,POLICY),extend(base,f,POLICY))
+        weak=np.eye(4)*.2+.2
+        weakbase,weakfeatures=candidate_features(weak,a,b,routing=np.eye(4)*5)
+        self.assertEqual(extend(weakbase,weakfeatures,POLICY),weakbase)
+        for invalid in (np.eye(3), np.full((4,4),np.nan)):
+            with self.assertRaises(ValueError):
+                candidate_features(raw,a,b,routing=invalid)
+
     def test_no_outside_competitor_no_extension(self):
         base,f=candidate_features(np.eye(2),[[0,1]],[[0],[1]])
         self.assertEqual(extend(base,f,POLICY),base)

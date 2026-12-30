@@ -19,12 +19,13 @@ def _groups(n):
     return [(i,) for i in range(n)]+[(i,i+1) for i in range(n-1)]
 
 
-def candidate_features(raw, source, target, *, include_anchors=False):
+def candidate_features(raw, source, target, *, include_anchors=False, routing=None):
     """Return baseline and label-free candidate evidence, for reuse across grid.
 
     Inputs partition the matrix rows/columns; grouping is contiguous only in
     the current supplied order. Candidate generation is offline, quadratic
-    in unit pairs and not a production-memory implementation.
+    in unit pairs and not a production-memory implementation. Optional routing
+    scores change window competition only; raw evidence and baseline are unchanged.
     """
     raw=np.asarray(raw,dtype=np.float64)
     if raw.ndim!=2 or min(raw.shape)<2 or not np.isfinite(raw).all():
@@ -33,7 +34,9 @@ def candidate_features(raw, source, target, *, include_anchors=False):
     balanced=np.array([[(raw[np.ix_(a,b)].max(axis=1).mean()+
                          raw[np.ix_(a,b)].max(axis=0).mean())/2 for b in target] for a in source])
     baseline=mutual(csls(balanced))
-    scaled=csls(raw)
+    scaled=csls(raw) if routing is None else np.asarray(routing,dtype=np.float64)
+    if scaled.shape!=raw.shape or not np.isfinite(scaled).all():
+        raise ValueError("Invalid window routing matrix")
     # Outside competition is computed at window granularity, only in the
     # actual candidate pool. No position, length-ratio, or reference shortcut.
     src_owner=np.empty(raw.shape[0],dtype=int)
