@@ -39,13 +39,17 @@
       .replace(/\p{M}/gu, '').replace(/[ʿʾ’']/g, '').replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
     // Reviewed authority equivalents. Keep junior and anonymous attributions
     // separate and do not infer identity merely from a substring.
-    const authorAliases = new Map([
-      ['al-farabi', 'al farabi alfarabi alpharabius alfarabius أبو نصر الفارابي الفارابي אלפאראבי'],
-      ['alcorpus-fara-9a45e3da7e', 'al farabi alfarabi alpharabius alfarabius أبو نصر الفارابي الفارابي אלפאראבי'],
-      ['averroes', 'averroes ibn rushd ibn rusd ibn ruschd averroys ابن رشد אבן רשד'],
-      ['alcorpus-aver-abb8dae7bb', 'averroes ibn rushd ibn rusd ibn ruschd averroys ابن رشد אבן רשד'],
-      ['ibn-rushd', 'averroes ibn rushd ibn rusd ibn ruschd averroys ابن رشد אבן רשד'],
-    ]);
+    const groups = [
+      {ids: ['al-farabi', 'alcorpus-fara-9a45e3da7e'],
+       names: ['al-Fārābī', 'Alfarabi', 'Alpharabius', 'Alfarabius', 'Abū Naṣr al-Fārābī', 'أبو نصر الفارابي', 'الفارابي', 'אלפאראבי', 'אבו נצר אלפאראבי']},
+      {ids: ['averroes', 'alcorpus-aver-abb8dae7bb', 'ibn-rushd'],
+       names: ['Averroes', 'Averroës', 'Ibn Rushd', 'Ibn Rušd', 'Ibn Rusd', 'Ibn Ruschd', 'Ibn Roschd', 'Averroys', 'Abū al-Walīd Muḥammad ibn Rushd', 'ابن رشد', 'أبو الوليد بن رشد', 'أبو الوليد محمد بن رشد', 'אבן רשד', 'אבן רושד']},
+    ];
+    const authorAliases = new Map(), exactAuthors = new Map();
+    for (const group of groups) {
+      for (const id of group.ids) authorAliases.set(id, group.names.join(' '));
+      for (const name of group.names) exactAuthors.set(fold(name), new Set(group.ids));
+    }
     let catalog, indexed, matches = [], limit = 80;
     const text = (tag, content) => {
       const node = document.createElement(tag);
@@ -53,10 +57,12 @@
       return node;
     };
     function render() {
-      const q = fold(el('query').value).split(' ').filter(Boolean);
+      const normalized = fold(el('query').value);
+      const exact = exactAuthors.get(normalized);
+      const q = normalized.split(' ').filter(Boolean);
       const lang = el('language').value;
       matches = indexed.filter(({key, row}) =>
-        q.every(word => key.includes(' ' + word)) &&
+        (exact ? exact.has(row[1]) : q.every(word => key.includes(' ' + word))) &&
         (!lang || row[4].some(v => v[2] === lang)));
       const fragment = document.createDocumentFragment();
       for (const {row} of matches.slice(0, limit)) {

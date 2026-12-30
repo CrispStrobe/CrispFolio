@@ -347,7 +347,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     aliases: ['Averroes', 'Ibn Rušd', 'Ibn Rusd', 'Ibn Ruschd', 'Abū al-Walīd Muḥammad ibn Rushd'],
     scriptVariants: {
       'ar': ['ابن رشد', 'أبو الوليد بن رشد'],
-      'he': ['אבן רשד'],
+      'he': ['אבן רשד', 'אבן רושד'],
       'la': ['Averroes', 'Averroys'],
     },
     externalIds: {AuthorityScheme.wikidata: 'Q39837', AuthorityScheme.gnd: '118505238'},

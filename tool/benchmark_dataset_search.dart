@@ -30,7 +30,7 @@ Future<void> main(List<String> args) async {
   // Compare exact rows, including language/edition variants, not just totals.
   for (final aliases in [
     ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
-    ['Ibn Rusd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד'],
+    ['Ibn Rusd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד', 'אבן רושד'],
   ]) {
     final expected = index.search(aliases.first).map((w) => w.row).toList();
     if (expected.isEmpty) throw StateError('No works for ${aliases.first}');

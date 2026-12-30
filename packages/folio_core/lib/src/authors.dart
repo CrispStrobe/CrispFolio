@@ -66,6 +66,7 @@ const _names = <String, List<String>>{
     'أبو الوليد بن رشد',
     'أبو الوليد محمد بن رشد',
     'אבן רשד',
+    'אבן רושד',
   ],
   // Do not merge Averroes junior or the grandfather with the philosopher.
   'Al-Ghazali': [

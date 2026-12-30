@@ -67,7 +67,7 @@ void main() {
     }
     for (final aliases in [
       ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
-      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד'],
+      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד', 'אבן רושד'],
     ]) {
       final expected = search.search(aliases.first).map((w) => w.row).toList();
       expect(expected, isNotEmpty);
