@@ -28,7 +28,7 @@ def selected(b, families=FAMILIES):
             return f
     return None
 
-def checked_metadata(b,versions,index,families=FAMILIES):
+def checked_metadata(b,versions,index,families=FAMILIES,reviewed_ocr=None):
     f=selected(b,families)
     if f is None:raise ValueError("outside reviewed family selection")
     prefix,version,author,author_name,topics,allowed,source_host=f[:7]
@@ -44,10 +44,18 @@ def checked_metadata(b,versions,index,families=FAMILIES):
     language=v.get("actualLanguage") or v["language"]
     if (expected_language and language!=expected_language) or (not expected_language and language not in {"he","arc"}):raise ValueError("unexpected witness language")
     if prefix=="Megillat Antiochus" and language!=("arc" if version.endswith("Aramaic") else "he"):raise ValueError("unexpected Hebrew/Aramaic identity")
-    if re.search(r"\bOCR\b",v.get("versionNotes","") or "",re.I):raise ValueError("OCR deferred: high-quality text priority")
+    reviewed=(reviewed_ocr or {}).get((b["title"],version))
+    if reviewed:
+        if (reviewed!=(v.get("versionSource"),v.get("versionNotes"))
+            or v["license"] not in {"Public Domain","PD"}
+            or "released into the public domain by" not in v["versionNotes"]
+            or not re.search(r"\bOCR\b",v["versionNotes"],re.I)):
+            raise ValueError("reviewed OCR grant changed")
+    elif re.search(r"\bOCR\b",v.get("versionNotes","") or "",re.I):
+        raise ValueError("OCR deferred: high-quality text priority")
     return f,v,language
 
-def stage(gaps,catalog,repo,cache,output,registry,audit,families=FAMILIES):
+def stage(gaps,catalog,repo,cache,output,registry,audit,families=FAMILIES,reviewed_ocr=None):
     data=json.loads(gaps.read_bytes());missing=set(data["missing"])
     remote=set();hashes=set()
     for v in map(json.loads,(catalog/"variants.jsonl").open()):
@@ -75,7 +83,7 @@ def stage(gaps,catalog,repo,cache,output,registry,audit,families=FAMILIES):
             vv=json.loads(obtain(api,"www.sefaria.org"));idx=json.loads(obtain(evidence,"www.sefaria.org"))
             if not isinstance(vv,list) or not isinstance(idx,dict) or idx.get("error"):raise ValueError("unavailable source metadata")
             decision.update(author_topics=idx.get("authors",[]),versions=[{k:v.get(k) for k in ("versionTitle","license","versionSource","actualLanguage")} for v in vv if v.get("versionTitle")==version])
-            f,v,language=checked_metadata(b,vv,idx,families)
+            f,v,language=checked_metadata(b,vv,idx,families,reviewed_ocr)
             _,_,author,name,*_=f;lic=LICENSES[v["license"]]
             raw=obtain(b["json_url"],"storage.googleapis.com");j=json.loads(raw)
             if sha(raw) in hashes:raise ValueError("already registered exact bytes")
@@ -88,6 +96,10 @@ def stage(gaps,catalog,repo,cache,output,registry,audit,families=FAMILIES):
               rights_evidence=LICENSE_MAP,scope="Edition as supplied, exact source structure retained; scholarly completeness and proofreading not independently established.",
               source_author_topics=idx.get("authors") or [],author_evidence=evidence,discovery="official Sefaria exact edition, Otzar title-gap audit",
               source_structure=dict(section_names=j.get("sectionNames"),address_types=j.get("addressTypes"),**index_structure(idx)))
+            if (reviewed_ocr or {}).get((title,version)):
+                row.update(quality="ocr",pointing_provenance="source-supplied OCR; not independently reviewed",
+                           scope="Explicit edition-level public-domain release of Dicta OCR through Sefaria; native source reference structure retained. OCR accuracy and commentary alignment are not independently reviewed.",
+                           edition_review="Live version explicitly releases the OCR text into the public domain; exact export and grant independently checked.")
             row.update(verified_sefaria(row,raw,vv))
             if (row["pointing"]["hebrew_script_words"]<25 if language in {"he","arc"} else row["nonempty_segments"]<5):raise ValueError("very small witness; manual review required")
             row.update(path=f"authors/{author}/works/{wid}/{sid}/{variant}.json",sha256=sha(raw),bytes=len(raw));validate(row)
