@@ -15,7 +15,7 @@ import time
 
 REGISTRY = Path(__file__).with_name("indic_pg_b01.json")
 PREFIX = "indic-pg-b01"
-BATCHES = {"b01": (REGISTRY, PREFIX), "b02": (REGISTRY.with_name("indic_pg_b02.json"), "indic-pg-b02")}
+BATCHES = {"b01": (REGISTRY, PREFIX), "b02": (REGISTRY.with_name("indic_pg_b02.json"), "indic-pg-b02"), "b03": (REGISTRY.with_name("indic_pg_b03.json"), "indic-pg-b03")}
 
 def git_blob(data):
     return hashlib.sha1(f"blob {len(data)}\0".encode() + data).hexdigest()
@@ -37,7 +37,7 @@ def get_source(row):
     return raw
 
 def clean(raw, row):
-    lines = raw.decode("utf-8").replace("\r\n", "\n").split("\n")
+    lines = raw.decode(row.get("source_encoding", "utf-8")).replace("\r\n", "\n").split("\n")
     start = next(i for i, line in enumerate(lines) if re.match(r"^\s*\*{3}\s*START OF (THE|THIS) PROJECT GUTENBERG", line, re.I))
     # Some Gutenberg start markers wrap across two lines.
     if not re.search(r"\*{3}\s*$", lines[start]):
@@ -45,6 +45,8 @@ def clean(raw, row):
         if not re.search(r"\*{3}\s*$", lines[start]):
             raise ValueError("Unexpected wrapped start marker")
     end = next(i for i, line in enumerate(lines) if i > start and re.match(r"^\s*(\*{3}\s*END OF (THE|THIS) PROJECT GUTENBERG|End of the Project Gutenberg EBook)", line, re.I))
+    if "source_encoding" in row:
+        end = next((i for i in range(start+1, end) if re.match(r"^\s*End of Project Gutenberg\x27s ", lines[i], re.I)), end)
     data = ("\n".join(lines[start+1:end]).strip() + "\n").encode("utf-8")
     if len(data) != row["bytes"] or git_blob(data) != row["git_blob_sha1"]:
         raise ValueError("Cleaned text mismatch: " + row["id"])
@@ -58,8 +60,8 @@ def record(row, data, prefix=PREFIX):
     sid = f"{a}/{w}/{s}"
     credit = row["translator"] + "; Project Gutenberg ebook " + row["id"] + "; " + row["source_url"]
     shared = dict(licence="LicenseRef-Public-Domain", tier="A", credit=credit, notes=row["scope"], quality="historical-etext")
-    author_names = {"anonymous":"Anonymous", "vyasa":"Vyāsa", "valmiki":"Vālmīki", "various":"Various authors", "epiphanius-wilson":"Epiphanius Wilson (editor)", "shankara":"Śaṅkara", "kalidasa":"Kālidāsa", "shudraka":"Śūdraka (attributed)"}
-    work_names = {"dhammapada":"Dhammapada", "bhagavadgita":"Bhagavad Gītā", "jataka":"Jātaka Tales", "ramayana":"Rāmāyaṇa", "mahabharata":"Mahābhārata", "sacred-books-of-the-east-anthology":"Sacred Books of the East (anthology)", "hindu-literature":"Hindu Literature", "harivamsha":"Harivaṃśa", "vishnupurana":"Viṣṇu Purāṇa", "brahmasutrabhasya":"Brahmasūtrabhāṣya", "shakuntala":"Abhijñānaśākuntala", "mrcchakatika":"Mṛcchakaṭika", "kumarasambhava":"Kumārasambhava", "translations-shakuntala-other-works":"Translations of Shakuntala and Other Works"}
+    author_names = {"anonymous":"Anonymous", "vyasa":"Vyāsa", "valmiki":"Vālmīki", "various":"Various authors", "epiphanius-wilson":"Epiphanius Wilson (editor)", "shankara":"Śaṅkara", "kalidasa":"Kālidāsa", "shudraka":"Śūdraka (attributed)", "henry-steel-olcott":"Henry Steel Olcott", "edwin-arnold":"Edwin Arnold", "paul-carus":"Paul Carus", "georg-buhler":"Georg Bühler", "ramanuja":"Rāmānuja"}
+    work_names = {"dhammapada":"Dhammapada", "bhagavadgita":"Bhagavad Gītā", "jataka":"Jātaka Tales", "ramayana":"Rāmāyaṇa", "mahabharata":"Mahābhārata", "sacred-books-of-the-east-anthology":"Sacred Books of the East (anthology)", "hindu-literature":"Hindu Literature", "harivamsha":"Harivaṃśa", "vishnupurana":"Viṣṇu Purāṇa", "brahmasutrabhasya":"Brahmasūtrabhāṣya", "shakuntala":"Abhijñānaśākuntala", "mrcchakatika":"Mṛcchakaṭika", "kumarasambhava":"Kumārasambhava", "translations-shakuntala-other-works":"Translations of Shakuntala and Other Works", "buddhist-catechism":"The Buddhist Catechism", "light-of-asia":"The Light of Asia", "gospel-of-buddha":"The Gospel of Buddha", "on-the-indian-sect-of-the-jainas":"On the Indian Sect of the Jainas", "sribhashya":"Śrībhāṣya"}
     return dict(
       authors=dict(id=a, name=author_names[a], works_path=f"authors/{a}/works"),
       works=dict(id=f"{a}/{w}", author=a, work=w, title=work_names[w], directory=f"authors/{a}/works/{w}"),
