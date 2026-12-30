@@ -156,8 +156,8 @@ int _quantifierReading(
       );
     }
 
-    final n = match(right, list, number, 'noun_num', '${number}ِ');
-    final u = match(unit, readings(unit), period, 'noun', '${period}ٍ');
+    final n = match(right, list, number, 'noun_num', '$number\u0650');
+    final u = match(unit, readings(unit), period, 'noun', '$period\u064d');
     if (n < 0 || u < 0) return -1;
     if (token == unit) return u;
     if (token == right) return n;
