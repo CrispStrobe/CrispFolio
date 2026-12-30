@@ -1,0 +1,4408 @@
+{
+  "audit": {
+    "manifestSha256": "248badca6b7db521d4d547c55f00fb338dbfd20a972346cb470a4ece69aacf39",
+    "encodingSha256": "719eebe8cca0bcf191cdcf3c55efee6aefa19cc94b963db0f71cb57d072d3639",
+    "vectorSha256": "b0211beb0104ab5f14d44f3049b229fb0490c8bb36e6d965191e182691a50201",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 963,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "totals": {
+    "centerOnlyGuard": {
+      "gold": 183,
+      "correct": 168,
+      "wrong": 13,
+      "addedCorrect": 12,
+      "lostCorrect": 0,
+      "newWrong": 2,
+      "negativeWrong": 4
+    },
+    "selected": {
+      "gold": 183,
+      "correct": 156,
+      "wrong": 11,
+      "addedCorrect": 0,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "negativeWrong": 4
+    },
+    "reciprocal": {
+      "gold": 183,
+      "correct": 136,
+      "wrong": 20,
+      "addedCorrect": 0,
+      "lostCorrect": 20,
+      "newWrong": 11,
+      "negativeWrong": 9
+    },
+    "centered": {
+      "gold": 183,
+      "correct": 179,
+      "wrong": 19,
+      "addedCorrect": 23,
+      "lostCorrect": 0,
+      "newWrong": 14,
+      "negativeWrong": 16
+    },
+    "whitened": {
+      "gold": 183,
+      "correct": 162,
+      "wrong": 23,
+      "addedCorrect": 23,
+      "lostCorrect": 17,
+      "newWrong": 21,
+      "negativeWrong": 16
+    },
+    "chained": {
+      "gold": 183,
+      "correct": 162,
+      "wrong": 16,
+      "addedCorrect": 20,
+      "lostCorrect": 14,
+      "newWrong": 12,
+      "negativeWrong": 13
+    },
+    "guarded": {
+      "gold": 183,
+      "correct": 168,
+      "wrong": 11,
+      "addedCorrect": 12,
+      "lostCorrect": 0,
+      "newWrong": 0,
+      "negativeWrong": 4
+    }
+  },
+  "cases": [
+    {
+      "panel": "DA",
+      "scenario": "intact",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 3,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "source-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "target-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 3,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "contiguous-omission",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 5,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 2,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "adjacent-swaps",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 3,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "global-permutation",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 3,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "target-corruption",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "both-corrupted",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "mixed",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 4,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA",
+      "scenario": "disjoint",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "whitened": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 2
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "intact",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "source-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "target-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "contiguous-omission",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 5,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "adjacent-swaps",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "global-permutation",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "target-corruption",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "both-corrupted",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "mixed",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 4,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr",
+      "scenario": "disjoint",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 2
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 2
+        },
+        "whitened": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 1
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 2
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "intact",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "source-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "target-omissions",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "contiguous-omission",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 5,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 5,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "adjacent-swaps",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "global-permutation",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "target-corruption",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "both-corrupted",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "mixed",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "centered": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "whitened": {
+          "gold": 4,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 4,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 4,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-deu",
+      "scenario": "disjoint",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 1
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 3,
+          "negativeWrong": 3
+        },
+        "whitened": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 3,
+          "negativeWrong": 3
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 3,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "DA-vs-APr",
+      "scenario": "cross-work",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 3,
+          "negativeWrong": 3
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 6,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 6,
+          "negativeWrong": 6
+        },
+        "whitened": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 4,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 4,
+          "negativeWrong": 4
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 3,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      }
+    },
+    {
+      "panel": "APr-vs-DA",
+      "scenario": "cross-work",
+      "scores": {
+        "centerOnlyGuard": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "selected": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 3
+        },
+        "whitened": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 6,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 6,
+          "negativeWrong": 6
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      }
+    }
+  ],
+  "splits": {
+    "totals": {
+      "attached": {
+        "gold": 315,
+        "correct": 175,
+        "wrong": 27,
+        "addedCorrect": 2,
+        "lostCorrect": 0,
+        "newWrong": 1,
+        "negativeWrong": 9
+      },
+      "raw": {
+        "gold": 315,
+        "correct": 173,
+        "wrong": 26,
+        "addedCorrect": 0,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "negativeWrong": 9
+      },
+      "reciprocal": {
+        "gold": 315,
+        "correct": 160,
+        "wrong": 26,
+        "addedCorrect": 0,
+        "lostCorrect": 13,
+        "newWrong": 0,
+        "negativeWrong": 9
+      },
+      "chained": {
+        "gold": 315,
+        "correct": 177,
+        "wrong": 23,
+        "addedCorrect": 25,
+        "lostCorrect": 21,
+        "newWrong": 3,
+        "negativeWrong": 9
+      },
+      "guarded": {
+        "gold": 315,
+        "correct": 177,
+        "wrong": 27,
+        "addedCorrect": 4,
+        "lostCorrect": 0,
+        "newWrong": 1,
+        "negativeWrong": 9
+      }
+    },
+    "cases": {
+      "DA/intact": {
+        "attached": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/sourceOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/disjoint": {
+        "attached": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "raw": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      },
+      "DA/sourceMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/sourceMergeTargetOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetMergeSourceOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 0
+        }
+      },
+      "DA/sourceMergeReversedTarget": {
+        "attached": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 3,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetMergePermutation": {
+        "attached": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/sourceSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/sourceSplitsTargetOmission": {
+        "attached": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA/targetSplitsPermutation": {
+        "attached": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/intact": {
+        "attached": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 7,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/sourceOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/disjoint": {
+        "attached": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "raw": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 3
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      },
+      "APr/sourceMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/sourceMergeTargetOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetMergeSourceOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/sourceMergeReversedTarget": {
+        "attached": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 1,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetMergePermutation": {
+        "attached": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/sourceSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/sourceSplitsTargetOmission": {
+        "attached": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr/targetSplitsPermutation": {
+        "attached": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/intact": {
+        "attached": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/sourceOmissions": {
+        "attached": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 3,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/disjoint": {
+        "attached": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "raw": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        }
+      },
+      "APr-deu/sourceMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetMerges": {
+        "attached": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 8,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/sourceMergeTargetOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetMergeSourceOmission": {
+        "attached": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 6,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 6,
+          "correct": 4,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/sourceMergeReversedTarget": {
+        "attached": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 0,
+          "addedCorrect": 2,
+          "lostCorrect": 3,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 3,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetMergePermutation": {
+        "attached": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 5,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 6,
+          "wrong": 0,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/sourceSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetSplits": {
+        "attached": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/sourceSplitsTargetOmission": {
+        "attached": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 8,
+          "correct": 2,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "APr-deu/targetSplitsPermutation": {
+        "attached": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "raw": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "reciprocal": {
+          "gold": 11,
+          "correct": 5,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 1,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "chained": {
+          "gold": 11,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 2,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "guarded": {
+          "gold": 11,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "DA-vs-APr/cross-work": {
+        "attached": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "raw": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 2,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 3,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        }
+      },
+      "APr-vs-DA/cross-work": {
+        "attached": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "raw": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "reciprocal": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "chained": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "guarded": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        }
+      }
+    }
+  }
+}
