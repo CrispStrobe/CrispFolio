@@ -21,6 +21,8 @@ part 'chabad_notes.dart';
 part 'chabad_notes.g.dart';
 part 'judaica_navigation.g.dart';
 part 'parallel_map.dart';
+part 'teaching_navigation.dart';
+part 'teaching_pairs.g.dart';
 
 typedef ParallelPreview = ({int passage, int token, String text});
 typedef ParallelSuggestions = ({String method, List<ParallelPreview> choices});
@@ -277,6 +279,7 @@ int? sequenceMatch(List<int> a, int passage, List<int> b) {
 class ParallelIndex {
   ParallelIndex(this.source, this.target);
   final Pack source, target;
+  late final _teaching = teachingReaderPair(source.info, target.info);
   late final _study = bibleStudyPair(source.info, target.info);
   late final _judaica = sharesJudaicaWork(source.info, target.info);
   late final _rule = _judaicaRule(source.info, target.info);
@@ -340,6 +343,7 @@ class ParallelIndex {
         target.tokenCount == 0) {
       return none;
     }
+    if (_teaching) return _teachingAt(source, passage, target);
     if (_study) {
       final links = source.info.references == 'bible'
           ? _studyLinks(source, target)
@@ -413,7 +417,7 @@ class ParallelIndex {
   /// True for the explicitly supported reference/edition routes. Scrolling
   /// need not run an expensive generic alignment merely to abstain.
   bool get hasReferenceEvidence =>
-      _judaica || _reference || usesEditorialAddresses || _editorialPair;
+      _teaching || _judaica || _reference || usesEditorialAddresses || _editorialPair;
 
   /// Optional structural estimate for a visible token, not a stored word link.
   /// Preserve the same moved/omitted chapter boundaries as passage previews.
@@ -477,7 +481,7 @@ class ParallelIndex {
 
   /// Interpolate only inside the open interval between confirmed passages.
   ParallelSuggestions? betweenLinks(int i, (int, int) left, (int, int) right) {
-    if (_study || _judaica || _recension) return null;
+    if (_teaching || _study || _judaica || _recension) return null;
     final (a, b) = left;
     final (c, d) = right;
     if (usesEditorialAddresses ||

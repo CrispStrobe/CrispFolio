@@ -135,10 +135,12 @@ Future<void> _chooseParallelText(
     }
     final x =
         hasBibleStudyEvidence(source.info, a) ||
+        teachingReaderPair(source.info, a) ||
         sharesJudaicaWork(source.info, a) ||
         sameWork(source.info, a);
     final y =
         hasBibleStudyEvidence(source.info, b) ||
+        teachingReaderPair(source.info, b) ||
         sharesJudaicaWork(source.info, b) ||
         sameWork(source.info, b);
     return x == y
@@ -397,6 +399,7 @@ Future<void> _chooseParallelText(
                 ),
               ),
               if (!bibleStudyPair(source.info, target.info) &&
+                  !teachingReaderPair(source.info, target.info) &&
                   !isSourceRecensionPair(source.info, target.info) &&
                   result.method != 'commentary-quote' &&
                   result.method != 'lexical-group')

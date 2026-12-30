@@ -360,3 +360,70 @@ or merging schedules. Counters cover the full profile across editions. Run
 Keep snapshots private. The report gives per-skill means across observed learners
 and pooled proportions across attempts. It reports people without observations
 separately. It cannot verify participant identity or attribute gains to teaching.
+
+### Parallel navigation in the four Greek teaching readers
+
+Install both optional Tier B readings of Rouse, Edwards, Morice or Farnell and
+compare passages. The counterpart chooser prioritizes the other edition. A
+line crossing a paragraph break offers both passages. Starting at a GLTP
+paragraph lists the matching Exocortex lines in reading order. Synchronized
+scrolling follows a single passage suggestion only. An explicit saved link
+has precedence. These suggestions never establish a word link or transfer
+knowledge, grades or schedules.
+
+| Work | Lines with suggestions | Of which span two paragraphs | Distinct GLTP passages |
+|---|---:|---:|---:|
+| Rouse | 2,518 | 638 | 1,427 |
+| Edwards | 636 | 0 | 62 |
+| Morice | 2,175 | 0 | 263 |
+| Farnell | 1,007 | 0 | 134 |
+| Total | 6,336 | 638 | 1,886 |
+
+The [context check](../tool/check_learning_context.py) excludes every anchor
+inside the candidate line before choosing the nearest unique five-word window
+on each side. Each must lie within 32 intervening Greek tokens. The offsets
+of the two windows and all candidate anchors must agree within two tokens.
+Only an exact whole-line match under the Greek tokenizer and mu repair is
+eligible. Case and diacritics matter. The line can occupy one row or two
+adjacent rows in the same section. Conflicting extents are withheld.
+
+| Source of candidates | Lines | Supported by context | Used in navigation |
+|---|---:|---:|---:|
+| Earlier exact matches | 5,609 | 5,540 | 5,540 |
+| Earlier provisional variants | 831 | 824 | 0 |
+| Earlier unresolved locations | 51 | 46 | 1 |
+| Additional pairs after mu repair | 444 | 442 | 386 |
+| Single shared window after repair | 902 | 874 | 391 |
+| Competing targets outside the baseline | 21 | 19 | 18 |
+
+The last two groups are counted by digital line after removing the baseline.
+One internal window alone remains insufficient. For competing targets every
+hit must project to the same start across the break. This recovers Rouse
+85.3500 across 85.6.14.text and 85.6.15.text. Rouse 6.118 and 83.3029
+remain unlinked. Context support can locate a textual difference without
+settling the reading. Of the original 51 cases, 45 have contextual support
+without an exact span and five lack stable evidence. Of the additional 444,
+56 have contextual support without an exact span and two lack stable evidence.
+
+The [generated index](../packages/folio_tools/lib/src/teaching_pairs.g.dart)
+contains hashes and packed positions only. The reader verifies both ordered
+reference and passage-text sequences. A changed text or omitted line disables
+the map and positional guesses for that pair. The index is disabled in store
+builds. Source licences and credits remain those of the separate GLTP and
+Exocortex catalogue entries.
+
+With the same local witness layout as above, reproduce the
+[receipt](../tool/learning_context_receipt.json) and index from the repository root.
+
+```sh
+python tool/check_learning_context.py "$LEARNING_WITNESSES" --controls
+python tool/build_learning_navigation.py "$LEARNING_WITNESSES" | diff - packages/folio_tools/lib/src/teaching_pairs.g.dart
+python -m unittest discover -s tool -p test_learning_context.py
+dart test packages/folio_tools/test/teaching_navigation_test.dart
+```
+
+Add `--links` to the context command to inspect individual reference decisions.
+The negative control swaps equal-length accepted lines picked at every fourth
+source position, preserving wording and window frequencies. None of the 1,602
+displaced lines retained navigation. This tests displacement only. It cannot
+establish accuracy against print or supply an independent editorial review.

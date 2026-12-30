@@ -1,0 +1,238 @@
+{
+  "rouse": {
+    "groups": {
+      "baseline_exact": {
+        "lines": 2076,
+        "context": {
+          "missing": 6,
+          "supported": 2015,
+          "unstable": 55
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "variant": {
+        "lines": 274,
+        "context": {
+          "supported": 268,
+          "unstable": 5,
+          "missing": 1
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "unresolved": {
+        "lines": 36,
+        "context": {
+          "supported": 32,
+          "unstable": 4
+        },
+        "new_exact": 1,
+        "of_which_split": 1
+      },
+      "additional": {
+        "lines": 266,
+        "context": {
+          "unstable": 1,
+          "supported": 265
+        },
+        "new_exact": 225,
+        "of_which_split": 46
+      },
+      "single": {
+        "lines": 459,
+        "context": {
+          "supported": 433,
+          "unstable": 8,
+          "missing": 18
+        },
+        "new_exact": 259,
+        "of_which_split": 194
+      },
+      "competing": {
+        "lines": 20,
+        "context": {
+          "supported": 19,
+          "ambiguous": 1
+        },
+        "new_exact": 18,
+        "of_which_split": 18
+      }
+    },
+    "decisions_sha256": "e6c4c42a9dd91c4f9f6857a572ea74802fd5228da51420cbacc8d53ef1e9a213",
+    "displacement_test": {
+      "moved": 642,
+      "accepted_after_move": 0
+    }
+  },
+  "edwards": {
+    "groups": {
+      "baseline_exact": {
+        "lines": 581,
+        "context": {
+          "missing": 2,
+          "supported": 579
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "variant": {
+        "lines": 25,
+        "context": {
+          "supported": 25
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "unresolved": {
+        "lines": 0,
+        "context": {},
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "additional": {
+        "lines": 0,
+        "context": {},
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "single": {
+        "lines": 81,
+        "context": {
+          "supported": 81
+        },
+        "new_exact": 57,
+        "of_which_split": 0
+      },
+      "competing": {
+        "lines": 0,
+        "context": {},
+        "new_exact": 0,
+        "of_which_split": 0
+      }
+    },
+    "decisions_sha256": "b9f4a481a508f9b25e0b45260e05669b97ec20efb0601dabad594c581b5088f9",
+    "displacement_test": {
+      "moved": 164,
+      "accepted_after_move": 0
+    }
+  },
+  "morice": {
+    "groups": {
+      "baseline_exact": {
+        "lines": 2131,
+        "context": {
+          "missing": 2,
+          "supported": 2126,
+          "unstable": 3
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "variant": {
+        "lines": 409,
+        "context": {
+          "supported": 408,
+          "unstable": 1
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "unresolved": {
+        "lines": 8,
+        "context": {
+          "supported": 8
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "additional": {
+        "lines": 0,
+        "context": {},
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "single": {
+        "lines": 270,
+        "context": {
+          "supported": 269,
+          "unstable": 1
+        },
+        "new_exact": 49,
+        "of_which_split": 0
+      },
+      "competing": {
+        "lines": 1,
+        "context": {
+          "ambiguous": 1
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      }
+    },
+    "decisions_sha256": "d42c77e39049692940a7dda8dd0b39af6968b90cb1b66097dcb4e2a4ed2fda00",
+    "displacement_test": {
+      "moved": 550,
+      "accepted_after_move": 0
+    }
+  },
+  "farnell": {
+    "groups": {
+      "baseline_exact": {
+        "lines": 821,
+        "context": {
+          "missing": 1,
+          "supported": 820
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "variant": {
+        "lines": 123,
+        "context": {
+          "supported": 123
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "unresolved": {
+        "lines": 7,
+        "context": {
+          "unstable": 1,
+          "supported": 6
+        },
+        "new_exact": 0,
+        "of_which_split": 0
+      },
+      "additional": {
+        "lines": 178,
+        "context": {
+          "supported": 177,
+          "missing": 1
+        },
+        "new_exact": 161,
+        "of_which_split": 0
+      },
+      "single": {
+        "lines": 92,
+        "context": {
+          "supported": 91,
+          "unstable": 1
+        },
+        "new_exact": 26,
+        "of_which_split": 0
+      },
+      "competing": {
+        "lines": 0,
+        "context": {},
+        "new_exact": 0,
+        "of_which_split": 0
+      }
+    },
+    "decisions_sha256": "676d4097d4497b3571610bc7fd42e8a9bfeae2c989aa1c43daade52c49375116",
+    "displacement_test": {
+      "moved": 246,
+      "accepted_after_move": 0
+    }
+  }
+}

@@ -34,6 +34,7 @@ Digest _signature(Pack source, Pack target, Uint8List rows) => sha256.convert([
       passage >= count ||
       target.tokenCount == 0 ||
       count > 4096 ||
+      index._teaching ||
       index._study ||
       index._judaica ||
       index._reference ||

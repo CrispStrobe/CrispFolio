@@ -308,6 +308,12 @@ def candidates_for(gltp, reader):
     return source, target, positions, pairs, choices, candidates
 
 
+def repair(rows, sep):
+    for line in rows:
+        ref, separator, body = line.partition(sep)
+        yield ref + separator + body.replace("µ", "μ")
+
+
 def compare(gltp, reader, links=None, *, review=False, reconcile=False):
     if reconcile:
         original = []
@@ -316,10 +322,6 @@ def compare(gltp, reader, links=None, *, review=False, reconcile=False):
         baseline = {(r["reader_ref"], r["gltp_ref"]): r for r in original}
         # GLTP sometimes types Greek mu as U+00B5. Do not apply general
         # compatibility folding, and never modify source references.
-        def repair(rows, sep):
-            for line in rows:
-                ref, separator, body = line.partition(sep)
-                yield ref + separator + body.replace("µ", "μ")
         gltp, reader = repair(gltp, " "), list(repair(reader, "\t"))
         joins = split_words(reader)
         review = True
@@ -383,7 +385,7 @@ EDITIONS = {
 }
 
 
-def audit(name, gltp, reader, include_links=False, *, review=False, reconcile=False):
+def verified_rows(name, gltp, reader):
     tool = Path(__file__).parent
     original_id, other_id = EDITIONS[name]
     def edition(filename, key):
@@ -399,6 +401,12 @@ def audit(name, gltp, reader, include_links=False, *, review=False, reconcile=Fa
         path = gltp / source["filename"] if gltp.is_dir() else gltp
         gltp_rows.extend(read(path, source["sha256"]))
     reader_rows = read(reader, other["tsv_sha256"])
+    return gltp_rows, reader_rows
+
+
+def audit(name, gltp, reader, include_links=False, *, review=False, reconcile=False):
+    original_id, other_id = EDITIONS[name]
+    gltp_rows, reader_rows = verified_rows(name, gltp, reader)
     links = [] if include_links else None
     stats = compare(gltp_rows, reader_rows, links, review=review, reconcile=reconcile)
     stats.update(gltp_id=original_id, reader_id=other_id, reader_lines=len(reader_rows))

@@ -52,6 +52,15 @@ class ParallelScrollIndex {
       _fallback = null;
     }
 
+    if (teachingReaderPair(source.info, target.info)) {
+      if (saved.isNotEmpty) {
+        return saved.length == 1 ? (passage: saved.single, token: null, method: 'saved') : null;
+      }
+      final result = _fallback ??= _index.at(passage);
+      if (result.choices.length != 1) return null;
+      return (passage: result.choices.single.passage, token: null, method: result.method);
+    }
+
     final address = _index.usesEditorialAddresses ? _index.editorialPassage(passage) : null;
     final chapter = token == null ? null : _index.editorialPosition(token);
 

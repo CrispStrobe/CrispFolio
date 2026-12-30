@@ -87,6 +87,7 @@ class ParallelHistory {
     if (base.method != 'position') return base;
     // An older positional result must not override an abstention.
     if (bibleStudyPair(a.info, b.info) ||
+        teachingReaderPair(a.info, b.info) ||
         sharesJudaicaWork(a.info, b.info) ||
         isSourceRecensionPair(a.info, b.info)) {
       return suggestParallel(a, i, b);
