@@ -46,7 +46,8 @@ Results and reproduction commands are in [Latin analysis across editions](docs/L
 
 
 
-- [ ] **LAT-07d Independent morphology validation.** Reserve fresh authors with lemma and morphology labels for candidate ranking. Check upstream model training exclusions before reporting independent accuracy. Keep the LAT-07b works out of rule selection.
+- [x] **LAT-07d Morphology transfer.** [Two further works](docs/LATIN_AUTHORS.md) with 13,910 tagged words, screened against prior samples and the 87 listed expansion sources. Keep these and LAT-07b outside rule selection. Earlier syntax and teacher training exposure remains unverified.
+- [ ] **LAT-08 Candidate coverage.** Separate missing inflections from annotation differences on development data, then measure how often the correct reading exists before reranking. Reserve a new work for validation.
 
 Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
 

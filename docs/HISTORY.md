@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Connected passage playback to system voices on Apple platforms, Android and Linux. Each completed utterance advances the queue. Stop cancels pending segments.
+- Verified 266 Gutenberg commentary and sermon paths, sizes, licences and SHA-256 values against the published catalogue at dcc42264.
+
 - Added passage and range playback for aligned editions on the web. The reader offers local system voices and optional English and German CrispASR voices.
 - Integrated catalogue TSV export, author lookup, Arabic construct chains and a build-pinned dataset index.
 - **LAT-01 Morphology.** Generate paradigms from stems and principal parts. Extend the frequency range and support irregulars, compounds, enclitics, historical variants and medieval spellings. Keep hypothetical analyses of unseen words identifiable and separate from attested dictionary records. Check candidate recall, false positives and index size.

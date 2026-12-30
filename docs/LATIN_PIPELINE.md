@@ -108,6 +108,11 @@ recording author, work, edition, licence, digest and any parallel text
 overlap before opening their labels. Independent sense selection and
 coverage of patristic and Neo-Latin works remain unverified.
 
+The [two-work transfer test](LATIN_AUTHORS.md) checks all 87 source
+entries listed in the distilled Latin expansion receipt. Strict agreement
+rose from 6,540 to 6,895 of 13,910 tagged words with syntax. The screen
+does not establish the training history of every upstream component.
+
 ## Vowels and interoperability
 
 The original text always stays visible. **Show long vowels** adds a

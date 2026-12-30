@@ -8,6 +8,18 @@ import verify_catalog
 
 
 class CatalogAudit(unittest.TestCase):
+    def test_christian_collections_match_published_gutenberg_pins(self):
+        data = json.loads(Path("tool/christian_gutenberg_works.json").read_text())
+        expected = {
+            f"{collection}.{row['id']}": (data["revision"], row["mirror_path"], row["sha256"],
+                                          "LicenseRef-Public-Domain")
+            for collection, rows in data["collections"].items() for row in rows
+        }
+        actual = {key: (rev, path, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()
+                  if key.startswith(("christian-commentaries.", "christian-sermons."))}
+        self.assertEqual(expected, actual)
+
     def test_mtp_reader_pins_match_receipts_even_with_classical_work_ids(self):
         import mirror_mtp_ambuda, mirror_mtp_cowell, mirror_mtp_hymns, mirror_mtp_sarit
         import mirror_mtp_shankara, mirror_mtp_venkatesha, publish_mtp_macaulay

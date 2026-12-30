@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -37,8 +38,8 @@ class _ReadAloudState extends State<ReadAloud> {
     setState(() {
       voices = [
         ...options,
-        if (language == 'en') ('folio:kokoro', 'CrispASR · Kokoro · Heart · 160 MB'),
-        if (language == 'de') ('folio:kokoro', 'CrispASR · Kokoro · Eva · 226 MB'),
+        if (kIsWeb && language == 'en') ('folio:kokoro', 'CrispASR · Kokoro · Heart · 160 MB'),
+        if (kIsWeb && language == 'de') ('folio:kokoro', 'CrispASR · Kokoro · Eva · 226 MB'),
       ];
       voice = voices.firstOrNull?.$1;
       loading = false;

@@ -660,6 +660,18 @@ bool validOtzarAudit(Object? audit) {
   return true;
 }
 
+// Single-thread CrispASR build cd2f7810, artifact 18283155361, with the
+// licence and notices from that revision. See app/web/crispasr/README.md.
+const _readerRuntime = {
+  'app/web/crispasr/libwhisper.wasm':
+      'ee3a8cdd538b183f70dddac0a16846d1943f5c2366fdd7eaf3b1a3b9e9235161',
+  'app/web/crispasr/libwhisper.js':
+      '12a304ed75098de3d7f8456f3e58bc98cabb1563ad44f2fe784bf160716ff3ff',
+  'app/web/crispasr/LICENSE': 'aa918fb53ff1948e12cdae8136e045210fb6db222a1f6f0c14bad48e6de2100e',
+  'app/web/crispasr/THIRD_PARTY_NOTICES.txt':
+      '176a1417b47dc146a7c36b7a51c77b6a33c406ba679772dac10c71faf9a51bf0',
+};
+
 void main(List<String> arguments) {
   final appOnly = arguments.contains('--app');
   final requireApp = appOnly || arguments.contains('--require-app');
@@ -703,7 +715,19 @@ void main(List<String> arguments) {
 
   final tracked = Process.runSync('git', ['ls-files', '-co', '--exclude-standard']);
   if (tracked.exitCode != 0) problems.add('git ls-files failed: ${tracked.stderr}');
-  for (final path in const LineSplitter().convert(tracked.stdout as String)) {
+  final paths = const LineSplitter().convert(tracked.stdout as String).toSet();
+  if (paths.any(_readerRuntime.containsKey)) {
+    for (final entry in _readerRuntime.entries) {
+      final file = File(entry.key);
+      if (!paths.contains(entry.key) ||
+          !file.existsSync() ||
+          sha256.convert(file.readAsBytesSync()).toString() != entry.value) {
+        problems.add('${entry.key}: review missing or changed CrispASR runtime or notices');
+      }
+    }
+  }
+  for (final path in paths) {
+    if (_readerRuntime.containsKey(path)) continue;
     final file = File(path);
     final fixture = path.startsWith('packages/folio_core/test/fixtures/');
     if (path.endsWith('.folio') && !fixture) {
