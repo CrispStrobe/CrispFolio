@@ -869,12 +869,7 @@ class _SessionCard extends StatelessWidget {
                       size: 16,
                       color: missing.contains(id) ? colors.error : colors.primary,
                     ),
-                    label: Text(
-                      [
-                        _displayAssetTitle(shelf, id),
-                        if (session.paneRefs[id] case final position?) position,
-                      ].join(' · '),
-                    ),
+                    label: Text([_displayAssetTitle(shelf, id), ?session.paneRefs[id]].join(' · ')),
                     onPressed: promotable.contains(id) ? () => onPromoteAsset(id) : null,
                     deleteButtonTooltipMessage: tr('Remove asset from session'),
                     onDeleted:

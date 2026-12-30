@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **BIB-07, ALC-15, ARI-06 boundary-bridge integration, and main CI fixes.**
+  Added [`BibleCanon`](../packages/folio_core/lib/src/bible_canon.dart), `BibleSection`,
+  `PsalmNumberingTradition`, `canonBookOrder`, `classifyBibleBooks`, and `classifyBiblePack`
+  covering Tanakh, Protestant, Catholic, Eastern Orthodox/Septuagint, and Syriac Peshitta canons
+  with Psalm 9+10 merge and Psalm 151 detection, wired into [`bible_editions.dart`](../app/lib/data/bible_editions.dart)
+  and tested in [`bible_canon_test.dart`](../packages/folio_core/test/bible_canon_test.dart).
+  Shipped deterministic local catalogue/archive release and rights-drift monitoring in
+  [`alcorpus_release_monitor.py`](../tool/alcorpus_release_monitor.py) and
+  [`test_alcorpus_release_monitor.py`](../tool/test_alcorpus_release_monitor.py) (additions,
+  deletions, SHA-256/URL/metadata rename tracking, field diffs, and Tier A/B/excluded licence drift
+  without auto-publishing). Integrated `ari06-partial-boundary-bridge-20261230` (`89e6d27e`) and
+  repaired 9 `dart analyze --fatal-infos` lints and 6 formatting diffs on `main`.
+
 - Added a direct path from edition menus to independent panes, links with
   two references, and session controls to save, reopen and update each pair.
   The study pane can restore one hidden tool, retain its place and announce

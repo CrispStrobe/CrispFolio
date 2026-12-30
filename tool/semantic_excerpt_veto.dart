@@ -4,7 +4,7 @@ library;
 
 import 'dart:math' as math;
 
-import '../packages/folio_core/lib/src/semantic_csls.dart';
+import 'package:folio_core/src/semantic_csls.dart';
 
 typedef ExcerptVetoPolicy = ({
   double rawFloor,
@@ -58,8 +58,7 @@ ExcerptVetoResult excerptVeto(
   // A single unit has no runner-up on one side, as in the offline diagnostic.
   final required = small < 2
       ? BigInt.zero
-      : BigInt.two * BigInt.from(sourceCount) * BigInt.from(targetCount) +
-            BigInt.from(small);
+      : BigInt.two * BigInt.from(sourceCount) * BigInt.from(targetCount) + BigInt.from(small);
   ExcerptVetoResult abstain({required bool budget}) => (
     links: const [],
     supportedAnchors: 0,
@@ -94,8 +93,7 @@ ExcerptVetoResult excerptVeto(
     }
   }
   final fraction = votes / small;
-  final passed =
-      votes >= policy.minimumAnchors && fraction >= policy.minimumFraction;
+  final passed = votes >= policy.minimumAnchors && fraction >= policy.minimumFraction;
   return (
     links: passed ? reciprocal.links : const [],
     supportedAnchors: votes,

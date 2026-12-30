@@ -10,15 +10,11 @@ final _bibles = {
     if (cachedEntryInfo(entry) case final info when info.references == 'bible') info.id: entry,
 };
 
-final _hebrewBooks = bookCodes.takeWhile((book) => book != 'TOB').toSet();
-const _pentateuch = {'GEN', 'EXO', 'LEV', 'NUM', 'DEU'};
-const _deuterocanonical = {'TOB', 'JDT', 'WIS', 'SIR', 'BAR', '1MA', '2MA'};
-
 /// Book inventories of partial editions and the additional USFM books in
 /// the mirrored archives. Exact verse coverage is checked after installation.
 bool _hasBook(String id, String book) {
   final nt = inNewTestament(book);
-  final ot = _hebrewBooks.contains(book);
+  final ot = hebrewBibleBooks.contains(book);
   if (const {
     'sblgnt',
     'nestle1904',
@@ -33,12 +29,12 @@ bool _hasBook(String id, String book) {
   }.contains(id)) {
     return nt;
   }
-  if (id == 'onkelos') return _pentateuch.contains(book);
+  if (id == 'onkelos') return pentateuchBooks.contains(book);
   if (id == 'wycliffe') {
-    return _pentateuch.contains(book) || const {'MAT', 'MRK', 'LUK', 'JHN'}.contains(book);
+    return pentateuchBooks.contains(book) || const {'MAT', 'MRK', 'LUK', 'JHN'}.contains(book);
   }
   if (const {'wlc', 'jps1917', 'leeser'}.contains(id)) return ot;
-  final extra = _deuterocanonical.contains(book);
+  final extra = deuterocanonicalBooks.contains(book);
   if (id == 'lxx-swete') {
     return ot && book != 'ECC' ||
         extra ||

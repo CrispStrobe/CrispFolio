@@ -3,7 +3,7 @@ library;
 
 import 'dart:math' as math;
 
-import '../packages/folio_core/lib/src/semantic_csls.dart';
+import 'package:folio_core/src/semantic_csls.dart';
 
 typedef MultiscalePolicy = ({
   double fineRawFloor,
@@ -70,8 +70,7 @@ MultiscaleResult multiscaleVeto(
   }
   BigInt calls(int n, int m) => math.min(n, m) < 2
       ? BigInt.zero
-      : BigInt.two * BigInt.from(n) * BigInt.from(m) +
-            BigInt.from(math.min(n, m));
+      : BigInt.two * BigInt.from(n) * BigInt.from(m) + BigInt.from(math.min(n, m));
   BigInt cells(int n, int m) =>
       BigInt.from(n) * BigInt.from(math.min(neighbors, m) + 4) +
       BigInt.from(m) * BigInt.from(math.min(neighbors, n) + 4);
@@ -101,8 +100,7 @@ MultiscaleResult multiscaleVeto(
     comparisons: 0,
     links: const [],
   );
-  if (required > BigInt.from(maxComparisons) ||
-      summary > BigInt.from(maxSummaryCells)) {
+  if (required > BigInt.from(maxComparisons) || summary > BigInt.from(maxSummaryCells)) {
     return empty(budget: true);
   }
   void validate(List<int> parents, int n) {
@@ -129,9 +127,7 @@ MultiscaleResult multiscaleVeto(
   var compared = coarse.comparisons, count = 0;
   bool supported(CslsLink link, double raw, double floor, double margin) {
     if (!raw.isFinite) throw ArgumentError('Nonfinite anchor score');
-    return raw >= floor &&
-        link.sourceMargin > margin &&
-        link.targetMargin > margin;
+    return raw >= floor && link.sourceMargin > margin && link.targetMargin > margin;
   }
 
   for (final link in coarse.links) {
@@ -168,9 +164,7 @@ MultiscaleResult multiscaleVeto(
   }
   final groups = math.min(sa.length, sb.length);
   final fraction = math.min(sa.length / sourceCount, sb.length / targetCount);
-  final votes =
-      groups >= policy.minimumFineGroups &&
-      fraction >= policy.minimumFineFraction;
+  final votes = groups >= policy.minimumFineGroups && fraction >= policy.minimumFineFraction;
   final pass =
       (legacy && (votes || !policy.legacyRequiresFine)) ||
       (count >= policy.minimumCoarseAnchors && votes);

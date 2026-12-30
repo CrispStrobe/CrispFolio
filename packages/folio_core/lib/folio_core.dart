@@ -11,6 +11,7 @@ export 'src/arabic_morph.dart';
 export 'src/authorities.dart';
 export 'src/authors.dart';
 export 'src/authors_within.dart';
+export 'src/bible_canon.dart';
 export 'src/citations.dart';
 export 'src/cited_places.dart';
 export 'src/collate.dart';

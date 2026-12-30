@@ -206,7 +206,7 @@ class ArabicPrepDetails extends StatelessWidget {
     final pronoun = [
       'personal pronoun',
       '3rd person',
-      if (split.gender case final gender?) gender,
+      ?split.gender,
       split.number,
       'genitive',
     ].map(trGrammar).join(' · ');
