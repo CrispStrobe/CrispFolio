@@ -963,8 +963,11 @@ translation had damaged them, with a list of all changes.
 
 ## Rights and attribution
 
-Every source record carries its licence and credit. Project Gutenberg e-texts are
-kept verbatim with their Project Gutenberg licence; BKV texts retain their source
+Every source record carries its licence and credit. Most Project Gutenberg e-texts are
+kept verbatim with their Project Gutenberg licence. The historical Indic PG batches
+retain the public-domain reading text and credits, remove the Project Gutenberg
+header/footer at explicit markers, normalize line endings, and preserve original
+Git blob hashes and edition scope in `audit/indic-pg-*.json`. BKV texts retain their source
 note; Vetera Novis transcriptions are used under their per-work PD/CC0/CC BY/CC
 BY-SA terms; Edition Deutscher Idealismus TEI is CC BY 4.0 with attribution to
 Giuliano Infantino and the respective edition/version. This repository is a
