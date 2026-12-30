@@ -264,7 +264,7 @@ void main() {
       await show(book(), 1);
       expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
       await show(original, 0);
-      await tapVisible(tester, find.text('Hide predicted syntax'));
+      await tapVisible(tester, find.text('Hide syntax'));
       await show(original, 1);
       expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
     },
@@ -494,7 +494,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Compare with edition tags'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('أَحَدٌ   Edition · PN   Prediction · NOUN'), findsOneWidget);
+    expect(find.textContaining('أَحَدٌ   Edition · PN   CrispNLP · NOUN'), findsOneWidget);
     await tester.tap(find.text('Predict without vowel marks'));
     await tester.pumpAndSettle();
     expect(find.text('Compare with edition tags'), findsNothing);

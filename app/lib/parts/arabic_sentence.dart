@@ -180,13 +180,6 @@ class _ArabicWordsState extends State<_ArabicWords> {
           style: arabic,
           textDirection: TextDirection.rtl,
         ),
-        if (tokens != null)
-          Text(
-            tr(
-              'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
-            ),
-            style: theme.textTheme.bodySmall,
-          ),
         for (var i = p.from; i < p.to; i++) row(i),
       ],
     );

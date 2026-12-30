@@ -163,39 +163,19 @@ class _LatinSentenceState extends State<_LatinSentence> {
                 selected: _glosses,
                 onSelected: (value) => setState(() => _glosses = value),
               ),
+              analysisInfo(
+                context,
+                tr(
+                  'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.',
+                ),
+                title: tr('Glosses'),
+              ),
             ],
           ),
-          if (_glosses && !ShelfScope.of(context).has('whitaker-la')) ...[
-            Text(
-              tr('For more English glosses, download Whitaker’s WORDS.'),
-              style: theme.bodySmall,
-            ),
+          if (_glosses && !ShelfScope.of(context).has('whitaker-la'))
             const LatinDictionaryDownloads(),
-          ],
-          if (_quantities) ...[
-            Text(
-              tr(
-                'Preview adds only marks shared by all readings. Unmarked vowels may still be long.',
-              ),
-              style: theme.bodySmall,
-            ),
-            SelectableText(_preview(span), style: theme.titleMedium),
-          ],
-          const SizedBox(height: 8),
-          Text(
-            tr(
-              'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.',
-            ),
-            style: theme.bodySmall,
-          ),
+          if (_quantities) SelectableText(_preview(span), style: theme.titleMedium),
           if (model != null) ...[
-            const SizedBox(height: 8),
-            Text(
-              tr(
-                'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
-              ),
-              style: theme.bodySmall,
-            ),
             _Prediction(
               PassageNlp.text(widget.source.language, () => span.text),
               model,
@@ -335,6 +315,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
               Row(
                 children: [
                   Flexible(child: Text(word, style: theme.textTheme.titleSmall)),
+                  if (ranked && choice == null)
+                    analysisInfo(context, tr('Suggestions ranked by CrispNLP syntax')),
                   if (canChoose)
                     PopupMenuButton<int>(
                       tooltip: tr('Choose a reading for {0}', [word]),
@@ -381,19 +363,11 @@ class _LatinSentenceState extends State<_LatinSentence> {
                 ),
               if (supplied.isNotEmpty)
                 Text(
-                  [guessed ? tr('Prediction') : tr('Edition'), ...supplied].join(' · '),
+                  [if (!guessed) tr('Edition'), ...supplied].join(' · '),
                   style: theme.textTheme.bodySmall,
                 ),
               if (lines.isNotEmpty) ...[
-                if (choice != null)
-                  Text(tr('Your reading'), style: theme.textTheme.labelSmall)
-                else if (ranked)
-                  Text(
-                    tr('Suggestions ranked by CrispNLP syntax'),
-                    style: theme.textTheme.labelSmall,
-                  )
-                else if (supplied.isNotEmpty)
-                  Text(tr('Suggested analyses'), style: theme.textTheme.labelSmall),
+                if (choice != null) Text(tr('Your reading'), style: theme.textTheme.labelSmall),
                 Text(
                   (all ? lines : lines.take(visible)).join('\n'),
                   style: theme.textTheme.bodyMedium,

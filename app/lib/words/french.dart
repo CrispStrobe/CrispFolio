@@ -696,8 +696,6 @@ const french = {
   'Download {0} ({1} MB) and predict word classes':
       'Télécharger {0} ({1} Mo) et prédire les classes de mots',
   'Remove {0}': 'Supprimer {0}',
-  'Experimental predictions for this passage. The edition stays unchanged.':
-      'Prédictions expérimentales sur ce passage. L’édition reste inchangée.',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
   'Words in another order': 'Mots dans un autre ordre',
@@ -1452,23 +1450,21 @@ const french = {
 
   // A word
   'Hide the sentence': 'Masquer la phrase',
-  'Possible role · {0}': 'Rôle possible · {0}',
   'Role unspecified': 'Rôle indéterminé',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
+  'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.': 'La ponctuation et les abréviations des références déterminent les limites de phrase. Les macrons indiquent les longueurs communes à toutes les lectures. Les gloses proviennent de la lecture choisie et des dictionnaires locaux.',
+  'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.': 'CrispNLP produit pour chaque unité la catégorie (UPOS), la relation de dépendance et l’indice du gouverneur. Les flèches pointent vers le gouverneur. La numérotation commence à 1 ici et à 0 en JSON. Les positions comptent les octets UTF-8.',
+  'An asterisk marks a Latin rule. The original model labels and zero-based head indices appear below.': 'Un astérisque indique une règle latine. Voici les sorties brutes du modèle avec les indices des gouverneurs à partir de 0.',
+  'Hide syntax': 'Masquer la syntaxe',
+  'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.': 'Dans le schéma nom + autem facultatif + genuit + nom, les deux noms ont reçu nsubj. Le lecteur marque le second comme objet (obj) du verbe transitif actif.',
   'Show long vowels': 'Afficher les voyelles longues',
-  'Preview adds only marks shared by all readings. Unmarked vowels may still be long.': 'L’aperçu ajoute uniquement les macrons communs à toutes les analyses. Une voyelle sans macron peut aussi être longue.',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',
   'Next sentence': 'Phrase suivante',
   'Sentence {0} of {1}': 'Phrase {0} sur {1}',
-  'For more English glosses, download Whitaker’s WORDS.':
-      'Pour plus de gloses en anglais, téléchargez Whitaker’s WORDS.',
   'Could not open Whitaker’s WORDS. Built-in glosses are still available.':
       'Impossible d’ouvrir Whitaker’s WORDS. Les gloses intégrées restent disponibles.',
-  'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.': 'Plusieurs analyses hors ligne sont possibles. Les gloses suggèrent un sens. La ponctuation délimite les phrases du passage.',
-  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP prédit la syntaxe selon le contexte. Les flèches indiquent le mot régissant. Ces liens peuvent être erronés.',
-  'Hide predicted syntax': 'Masquer la syntaxe prédite',
   'Predict sentence syntax with CrispNLP': 'Prédire la syntaxe avec CrispNLP',
   'Download {0} ({1} MB) and predict syntax': 'Télécharger {0} ({1} Mo) et prédire la syntaxe',
   'The sentence as a tree': 'La phrase en arbre',

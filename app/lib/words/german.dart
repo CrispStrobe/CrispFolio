@@ -532,7 +532,7 @@ const german = {
   "Models unavailable on this device": "Auf diesem Gerät nicht verfügbare Modelle",
   "Vocalized": "Vokalisiert",
   "Unvocalized": "Unvokalisiert",
-  "Choose prediction model": "Modell für die Vorhersage wählen",
+  "Choose prediction model": "Analysemodell wählen",
   "Downloaded": "Heruntergeladen",
   "Predict without vowel marks": "Ohne Vokalzeichen vorhersagen",
   "Compare with edition tags": "Mit den Wortarten der Ausgabe vergleichen",
@@ -700,8 +700,6 @@ const german = {
   'Predict word classes with CrispNLP': 'Wortarten mit CrispNLP bestimmen',
   'Download {0} ({1} MB) and predict word classes': '{0} ({1} MB) laden und Wortarten bestimmen',
   'Remove {0}': '{0} entfernen',
-  'Experimental predictions for this passage. The edition stays unchanged.':
-      'Experimentelle Einschätzungen zu dieser Stelle. Die Ausgabe bleibt unverändert.',
   'Variant reading': 'Lesart',
   'Spelling variant': 'Schreibvariante',
   'Words in another order': 'Wörter in anderer Reihenfolge',
@@ -1454,25 +1452,23 @@ const german = {
 
   // A word
   'Hide the sentence': 'Satz ausblenden',
-  'Possible role · {0}': 'Mögliche Funktion · {0}',
   'Role unspecified': 'Funktion unbestimmt',
   'Suggestions ranked by CrispNLP syntax': 'Nach CrispNLP-Syntax geordnete Vorschläge',
+  'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.': 'Satzzeichen und Stellenkürzel bestimmen die Satzgrenzen. Makra markieren Vokallängen, in denen alle Lesarten übereinstimmen. Glossen stammen aus der gewählten Lesart und lokalen Wörterbüchern.',
+  'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.': 'CrispNLP liefert für jedes Token Wortart (UPOS), Dependenzrelation und Kopfindex. Pfeile zeigen zum Kopf. Die Zählung beginnt hier bei 1, im JSON bei 0. Die Textpositionen zählen UTF-8-Bytes.',
+  'An asterisk marks a Latin rule. The original model labels and zero-based head indices appear below.': 'Ein Stern markiert eine lateinische Regel. Unten stehen die unveränderten Modellwerte mit Kopfindex ab 0.',
+  'Hide syntax': 'Satzstruktur ausblenden',
+  'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.': 'Im Muster Name + optionales autem + genuit + Name erhielten beide Namen nsubj. Der Reader kennzeichnet den zweiten als Objekt (obj) des transitiven Verbs im Aktiv.',
   'Show long vowels': 'Lange Vokale anzeigen',
-  'Preview adds only marks shared by all readings. Unmarked vowels may still be long.': 'Die Vorschau ergänzt nur Längenzeichen, bei denen alle Analysen übereinstimmen. Auch unmarkierte Vokale können lang sein.',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',
   'Next sentence': 'Nächster Satz',
   'Sentence {0} of {1}': 'Satz {0} von {1}',
-  'For more English glosses, download Whitaker’s WORDS.':
-      'Für weitere englische Glossen laden Sie Whitaker’s WORDS herunter.',
   'Could not open Whitaker’s WORDS. Built-in glosses are still available.':
       'Whitaker’s WORDS konnte nicht geöffnet werden. Die integrierten Glossen bleiben verfügbar.',
-  'Offline suggestions may have several readings. Glosses suggest one meaning. Punctuation separates sentences within this passage.': 'Die Offline-Analyse kann mehrere Lesarten liefern. Glossen geben eine mögliche Bedeutung an. Satzzeichen trennen die Sätze innerhalb dieser Stelle.',
-  'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.': 'CrispNLP schätzt die Satzstruktur aus dem Kontext. Die Pfeile zeigen zum übergeordneten Wort. Diese Zuordnungen können falsch sein.',
-  'Hide predicted syntax': 'Vorgeschlagene Satzstruktur ausblenden',
-  'Predict sentence syntax with CrispNLP': 'Satzstruktur mit CrispNLP vorhersagen',
+  'Predict sentence syntax with CrispNLP': 'Satzstruktur analysieren',
   'Download {0} ({1} MB) and predict syntax':
-      '{0} ({1} MB) herunterladen und Satzstruktur vorhersagen',
+      '{0} ({1} MB) herunterladen und Satzstruktur analysieren',
   'The sentence as a tree': 'Der Satz als Baum',
   'No dictionary article found for this form.':
       'Zu dieser Form wurde kein Wörterbuchartikel gefunden.',
