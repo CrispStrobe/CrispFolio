@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Bundled the simplified and traditional Chinese edition titles in a 4,920-byte subset of Noto Sans SC. The reader smoke test reopens both edition menus offline and checks for missing fallback requests.
+- Added contextual readings for Arabic adverbials and genitive complements, with [examples and counterexamples](crispnlp.md).
+
 - Activated [76 manuscript readings](https://github.com/CrispStrobe/CrispFolio/actions/runs/52785601148) and [20 further Middle English editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52798405208) after independent checks of the published files. The manuscript batch contains 337,699 passages and 4,842,567 tokens.
 
 - Audited 66 additional Middle English catalogue leads and tested 45 readings from 44 sources in the reader, covering 86,962 passages and 2,050,471 tokens. Verified the [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52779955583) against source files, catalogue, manifest and receipt. Added all 45 to the reader. The [audit](../tool/scholarly_etext_cme-history_audit.json) lists 22 holds.

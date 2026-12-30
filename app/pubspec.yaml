@@ -98,6 +98,9 @@ flutter:
     - family: Noto Sans Thai
       fonts:
         - asset: assets/fonts/NotoSansThai.ttf
+    - family: Edition Titles
+      fonts:
+        - asset: assets/fonts/EditionTitles.ttf
     - family: Noto Sans Coptic
       fonts:
         - asset: assets/fonts/NotoSansCoptic-Regular.ttf

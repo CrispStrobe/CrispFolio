@@ -18,7 +18,6 @@ Active, scoped work ahead for CrispFolio.
 ## 1. Releases, Web & Platform Packaging
 
 - [ ] **REL-02** Release verification: run `python3 tool/web_release.py SITE --check COMMIT` and `node tool/reader_smoke.mjs SITE COMMIT` with full commit IDs per release; test first-use scan decoders and OCR languages offline, then retry interrupted installs on low-storage phones and check that only complete editions appear on the shelf.
-- [ ] Bundle the missing Chinese fallback glyphs for the edition menus. Verify simplified and traditional titles offline and eliminate the local `fallback-fonts/` 404s without sending reading requests to an external font service.
 - [ ] **REL-04** Repeat the profile upgrade with published Hebrew grammar, Kaufmann and early German editions in browser storage on a physical tablet. Check cold offline reopening and saved review settings.
 - [ ] **App signing & store distribution:** Obtain signing certificates, test on physical iOS, Android, macOS, and Windows devices, prepare store metadata, and decide whether Apple builds may offer opt-in Tier B downloads from `cstr/crispfolio-sources` via Settings.
 - [ ] **Companion server deployment:** Deploy `server/` to `crispstro.be` with OAuth callback routes.

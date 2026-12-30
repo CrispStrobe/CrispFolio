@@ -199,6 +199,12 @@ try {
   // selectors against the actual downloaded Bible packs and reload the link.
   await page.close();
   await newProfile();
+  const missingFonts = new Set();
+  page.on('request', request => {
+    if (/\/fallback-fonts\/notosans(sc|tc|hk|kr)\//.test(request.url())) {
+      missingFonts.add(request.url());
+    }
+  });
   const genesis = new URL('#/read/vulgata,luther/GEN.1.1', site).href;
   await page.goto(genesis, {waitUntil: 'domcontentloaded'});
   await enable();
@@ -234,7 +240,16 @@ try {
   await expectText('Choose edition for column 1');
   await expectText('Choose edition for column 2');
   assert.ok(!(await tree()).includes('Download and compare'));
-  await checkHeadings();
+  // Exercise the menus without a network after the saved pair reopens.
+  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource')
+    .some(entry => entry.name.endsWith('/assets/fonts/EditionTitles.ttf'))));
+  await page.context().setOffline(true);
+  try {
+    await checkHeadings();
+    assert.deepEqual([...missingFonts], [], 'Edition titles requested missing fallback glyphs');
+  } finally {
+    await page.context().setOffline(false);
+  }
   console.log('Genesis 1:1 opened both Vulgate and Luther edition selectors and survived reload');
 
   // Flutter paints each verse as a paragraph. Locate it via accessibility
