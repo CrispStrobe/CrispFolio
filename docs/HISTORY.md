@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Greek and English alignment diagnostics improved some full-window matches but increased false matches on disjoint texts. The excerpt veto rejected two of four genuine same-work Arabic and Latin pairs. Both evaluations remain experimental. See [benchmark results](ALIGNMENT_BENCHMARKS.md).
+
+
 - **[ARI-06 excerpt comparability veto](ALIGNMENT_BENCHMARKS.md#whole-excerpt-comparability-veto-dec-30).** Development keeps 342 correct links and removes 24 false links; independent Suetonius structural qualification retains 119 baseline correct and gains eight via split extension (127/129, one wrong). Fresh Arabic–Latin identity controls accept 2/4 genuine and 0/12 different-work pairs: overall qualification fails. Bounded-memory Dart veto and real matrix parity; no defaults changed.
 
 ## 2026-12-29
