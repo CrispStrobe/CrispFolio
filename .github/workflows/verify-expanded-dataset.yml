@@ -34,6 +34,10 @@ jobs:
               next(f)
               print('GENERIC PARSERS',collections.Counter(line.rstrip('\n').split('\t')[-1] for line in f if line.startswith('dataset-etext\t')))
           PY
+      - name: Measure warm search and replay real pinned examples
+        run: |
+          dart format tool/benchmark_dataset_search.dart
+          dart run tool/benchmark_dataset_search.dart index-check/assets/reader-index.tsv.gz
       - uses: actions/upload-artifact@v4
         with:
           name: expanded-dataset-index

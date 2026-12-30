@@ -74,6 +74,7 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertEqual(parser('en-pg123.txt', 'txt', 'project-gutenberg-123', 'transcription'), 'gutenberg')
         self.assertIsNone(parser('en-a80952.xml', 'xml', 'unknown', 'TEI P5 XML'))
         self.assertIsNone(parser('he-json.json', 'json', 'unknown', 'transcription'))
+        self.assertIsNone(parser('ar-wikitext.txt', 'txt', 'wikisource-ws-ar-1', 'transcription'))
         self.assertIsNone(parser('scan.pdf', 'pdf', 'eebo-tcp', 'TEI P5 XML'))
 
     def test_malformed_index_fails_closed(self):

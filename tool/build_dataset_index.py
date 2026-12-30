@@ -143,6 +143,8 @@ def dataset_parser(v):
     source = v.get("source") or ""
     quality = str(v.get("quality") or "").lower()
     if form == "txt" and path.endswith(".txt"):
+        if path.endswith("-wikitext.txt"):
+            return None  # raw wiki navigation/markup is source evidence, not a reading
         return "gutenberg" if source.startswith("project-gutenberg-") else "plain"
     if form in {"tei", "xml", "gz", "gzip", "xml.gz", "tei.gz"}:
         if re.search(r"[.-]tei\.xml(?:\.gz)?$", path):
@@ -176,6 +178,7 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
             mapped.add(cells[6].split("|", 1)[0])
     rows = []
     seen = set(mapped)
+    variants_by_path = {v.get("path"): v for v in variants}
     for v in variants:
         path = v.get("path") or ""
         if path in seen:
@@ -201,7 +204,15 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
             continue
         # A newly derived OCR without a successful screen must not appear
         # as a reading edition simply because its filename ends in .txt.
-        if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (v.get("page_coverage") or {}).get("pass_gate"):
+        original = variants_by_path.get(v.get("derived_from"), {})
+        conversion = (v.get("conversion_type") == "wikitext-reading-v1"
+                      and v.get("conversion_verified") is True
+                      and (v.get("derived_from") or "").endswith("-wikitext.txt")
+                      and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
+                      and original.get("sha256") == v.get("derived_from_sha256")
+                      and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence")))
+        if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (
+                conversion or (v.get("page_coverage") or {}).get("pass_gate")):
             continue
         # Different editions are distinct even when their titles coincide.
         # Full digest of the path keeps the local ID stable across revisions.
