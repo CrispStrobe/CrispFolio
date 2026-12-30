@@ -2126,4 +2126,5 @@ const french = {
   '1 primary citation': '1 citation primaire',
   '{0} primary citations': '{0} citations primaires',
   'Automatic': 'Automatique',
+  'Cross-edition concordance': 'Concordance inter-éditions',
 };

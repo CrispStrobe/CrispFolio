@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- **EVD-03 & BIB-09 · Separate case-ending vs. visible final-mark metrics, catalogue filters, and reader cross-edition concordance shortcut.**
+  Added [`measureDiacriticEvidence`](../packages/folio_core/lib/src/mark_evidence.dart) (separating
+  grammatical Arabic case endings from visible lexical final marks such as final sukūn or invariant
+  particle vowels), [`markOriginOf`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (`editorial`/`generated`/`reviewed`), and [`CatalogueEvidenceFilter`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (century, genre, author, transcription provenance, language), tested in
+  [`mark_evidence_test.dart`](../packages/folio_core/test/mark_evidence_test.dart).
+  Added a one-tap **Cross-edition concordance** shortcut from word concordances
+  ([`concordance.dart`](../app/lib/parts/details/concordance.dart)) to
+  [`LibraryConcordancePage`](../app/lib/pages/bilingual_concordance_page.dart) with prefilled
+  lexical query, automatic target-language selection, German/French translations, and widget tests
+  in [`bilingual_concordance_shortcut_test.dart`](../app/test/bilingual_concordance_shortcut_test.dart).
+
 - Checked the [119 early modern and conciliar editions](../tool/early_modern_tcp_wave2_release.json)
   against the release registry and read them back from revision
   `a06b41115199ae97a6176890d811d475a18bc0e2`. All 63,535,186 bytes

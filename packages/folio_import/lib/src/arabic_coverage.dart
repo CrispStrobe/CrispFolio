@@ -16,7 +16,8 @@ enum ArabicMetric {
 
   double? percent(String id) {
     if (this == words) return arabicMarkedPercent(id);
-    final counts = (arabicWordCounts[id] ?? hallbergArabicWordCounts[id]), evidence = (arabicEvidence[id] ?? hallbergArabicEvidence[id]);
+    final counts = (arabicWordCounts[id] ?? hallbergArabicWordCounts[id]),
+        evidence = (arabicEvidence[id] ?? hallbergArabicEvidence[id]);
     if (counts == null || evidence == null) return null;
     final (marked, total) = switch (this) {
       letters => (evidence.$2, evidence.$1),
