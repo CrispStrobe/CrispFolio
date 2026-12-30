@@ -102,6 +102,9 @@ class Work {
   /// A short description of the work, if the collection has one.
   String? get description => _cell(13);
   String? get sourceUrl => _cell(14);
+
+  // The searchable metadata is normalized once, not once per keystroke.
+  late final String searchText = _workSearchText(this);
 }
 
 /// A corpus of many texts, each to be downloaded alone.
@@ -260,10 +263,24 @@ class Collection {
 }
 
 /// The texts of a collection.
-Future<List<Work>> worksOf(Collection collection) async => [
-  for (final row in const LineSplitter().convert(await index.rowsOf(collection.id)))
-    if (row.isNotEmpty) Work(row),
-];
+final _loadedWorks = <String, List<Work>>{};
+final _loadingWorks = <String, Future<List<Work>>>{};
+
+Future<List<Work>> worksOf(Collection collection) async {
+  final id = collection.id;
+  if (_loadedWorks[id] case final cached?) return cached;
+  try {
+    return await (_loadingWorks[id] ??= () async {
+      final rows = await index.rowsOf(id);
+      return _loadedWorks[id] = List<Work>.unmodifiable([
+        for (final row in const LineSplitter().convert(rows))
+          if (row.isNotEmpty) Work(row),
+      ]);
+    }());
+  } finally {
+    _loadingWorks.remove(id);
+  }
+}
 
 /// Only report collections belong in the Hadith browser. Other texts from
 /// the same providers include sermons, letters, law and grammatical works.
@@ -629,27 +646,107 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
     final related = _relatedEditions[id] ?? [id];
     return works.where((w) => related.contains(w.id));
   }
-  final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
-  String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
-  final words = [
-    for (final w in plain(query).split(' '))
-      if (w.isNotEmpty) ' $w',
+  final words = _searchWords(query);
+  if (words.isEmpty) return works;
+  return works.where((w) => words.every((word) => w.searchText.contains(' $word')));
+}
+
+List<String> _searchWords(String query) =>
+    plainName(query).split(' ').where((word) => word.isNotEmpty).toList(growable: false);
+
+// Cache authority lookups by source name. These are reviewed aliases, not fuzzy
+// author merges. Preserve the credited source spelling in Work/PackInfo.
+final _searchAuthors = <String, List<String>>{};
+final _searchTitles = <(String, String), List<String>>{};
+final _searchAuthorities = <String, ScholarlyAuthorRecord>{
+  for (final record in canonicalScholarlyAuthors)
+    for (final name in record.allNames)
+      if (!isAmbiguousShortAuthorName(name)) plainName(name): record,
+};
+ScholarlyAuthorRecord? _searchAuthority(String name) =>
+    _searchAuthorities[plainName(knownAuthor(name))] ?? _searchAuthorities[plainName(name)];
+
+List<String> _authorSearchNames(String name) => _searchAuthors.putIfAbsent(name, () {
+  final authority = _searchAuthority(name);
+  return [
+    name,
+    knownAuthor(name),
+    ...authorAliases(name),
+    if (authority != null) ...authority.allNames,
   ];
-  return works.where((w) {
-    final all = plain('${w.author ?? ''} ${w.title} ${w.edition ?? ''} ${w.id}');
-    if (words.every(all.contains)) return true;
-    final translator = translatorOf(
-      id: w.id,
-      language: w.language,
-      title: w.title,
-      edition: w.edition,
-      credit: w.credit,
-    );
-    if (translator != null && words.every('$all${plain(translator)}'.contains)) return true;
-    if (!w.id.startsWith('alcorpus-') || w.credit == null) return false;
-    final credits = plain(w.credit!);
-    return words.every((word) => all.contains(word) || credits.contains(word));
-  });
+});
+
+String _workSearchText(Work w) {
+  final name = w.author ?? '';
+  final names = _authorSearchNames(name);
+  final titleVariants = _searchTitles.putIfAbsent(
+    (name, w.title),
+    () => _searchAuthority(name) == null ? const [] : allWorkSearchVariants(name, w.title),
+  );
+  final translator = translatorOf(
+    id: w.id,
+    language: w.language,
+    title: w.title,
+    edition: w.edition,
+    credit: w.credit,
+  );
+  final fields = [
+    ...names,
+    w.title,
+    ...titleVariants,
+    w.edition ?? '',
+    w.id,
+    translator ?? '',
+    if (w.id.startsWith('alcorpus-')) w.credit ?? '',
+  ];
+  return ' ${plainName(fields.join(' '))}';
+}
+
+/// A page-local inverted prefix index. Build it once per immutable source
+/// snapshot; query via sorted vocabulary and intersect postings, preserving
+/// edition order. No normalization or translator extraction on later queries.
+class WorkSearchIndex {
+  WorkSearchIndex(Iterable<Work> works) : _works = List<Work>.unmodifiable(works) {
+    for (final (i, work) in _works.indexed) {
+      for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {
+        (_postings[word] ??= []).add(i);
+      }
+    }
+    _vocabulary = _postings.keys.toList()..sort();
+  }
+
+  final List<Work> _works;
+  final _postings = <String, List<int>>{};
+  late final List<String> _vocabulary;
+
+  Iterable<Work> search(String query) {
+    final id = query.trim().toLowerCase();
+    if (id.startsWith('alcorpus-') && (id.endsWith('.ar') || id.endsWith('.la'))) {
+      return worksWith(_works, query);
+    }
+    final words = _searchWords(query);
+    if (words.isEmpty) return _works;
+    Set<int>? hits;
+    for (final word in words) {
+      var low = 0, high = _vocabulary.length;
+      while (low < high) {
+        final mid = (low + high) ~/ 2;
+        if (_vocabulary[mid].compareTo(word) < 0) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      final matches = <int>{};
+      for (var i = low; i < _vocabulary.length && _vocabulary[i].startsWith(word); i++) {
+        matches.addAll(_postings[_vocabulary[i]]!);
+      }
+      hits = hits == null ? matches : hits.intersection(matches);
+      if (hits.isEmpty) return const [];
+    }
+    final ordered = hits!.toList()..sort();
+    return ordered.map((i) => _works[i]);
+  }
 }
 
 /// Editions with canonical references, in repositories that keep the text

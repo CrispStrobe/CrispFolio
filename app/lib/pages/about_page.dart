@@ -16,6 +16,7 @@ const appBuild = folioBuild;
 /// The commit the app was built from. tool/build_web.sh sets it.
 const _version = folioVersionLabel;
 const _built = String.fromEnvironment('BUILD_UTC');
+const _datasetRevision = String.fromEnvironment('DATASET_REVISION');
 
 const _source = 'https://github.com/CrispStrobe/CrispFolio';
 const _revision = String.fromEnvironment('GIT_HASH_FULL');
@@ -77,6 +78,11 @@ class AboutPage extends StatelessWidget {
                 children: [
                   Text('CrispFolio', style: theme.titleLarge),
                   Text(readerBuild, style: theme.bodySmall),
+                  if (_datasetRevision.isNotEmpty)
+                    Text(
+                      'Dataset ${_datasetRevision.substring(0, 12)}',
+                      style: theme.bodySmall,
+                    ),
                   Text(tr('Read, search and compare classical texts')),
                 ],
               ),
@@ -91,6 +97,11 @@ class AboutPage extends StatelessWidget {
               icon: const Icon(Icons.refresh),
               label: Text(tr('Hard reload')),
             ),
+          ),
+        if (kIsWeb && _datasetRevision.isNotEmpty)
+          _Link(
+            tr('Dataset catalogue'),
+            Uri.base.resolve('dataset-index/index.html').toString(),
           ),
         SectionTitle(tr('Impressum')),
         text('Anbieter / Provider'),

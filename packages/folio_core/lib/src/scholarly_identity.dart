@@ -344,7 +344,13 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     id: 'author:ibn-rushd',
     preferredName: 'Ibn Rushd',
     floruit: '1126–1198',
-    aliases: ['Averroes', 'Ibn Rušd', 'Abū al-Walīd Muḥammad ibn Rushd'],
+    aliases: [
+      'Averroes',
+      'Ibn Rušd',
+      'Ibn Rusd',
+      'Ibn Ruschd',
+      'Abū al-Walīd Muḥammad ibn Rushd',
+    ],
     scriptVariants: {
       'ar': ['ابن رشد', 'أبو الوليد بن رشد'],
       'he': ['אבן רשד'],
@@ -356,7 +362,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     id: 'author:al-farabi',
     preferredName: 'Al-Farabi',
     floruit: 'c. 870–950',
-    aliases: ['al-Fārābī', 'Abū Naṣr al-Fārābī', 'Alpharabius'],
+    aliases: ['al-Fārābī', 'Alfarabi', 'Abū Naṣr al-Fārābī', 'Alpharabius'],
     scriptVariants: {
       'ar': ['الفارابي', 'أبو نصر الفارابي'],
       'he': ['אלפאראבי', 'אבו נצר אלפאראבי'],
@@ -672,6 +678,45 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
     titleVariants: {
       'ar': ['الإشارات والتنبيهات'],
       'en': ['Remarks and Admonitions'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/virtuous-city',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'The Virtuous City',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': [
+        'آراء أهل المدينة الفاضلة ومضاداتها',
+        'آراء أهل المدينة الفاضلة',
+        'المدينة الفاضلة',
+      ],
+      'ar-Latn': ['Ārāʾ ahl al-madīna al-fāḍila', 'Al-Madina al-Fadila'],
+      'en': ['Virtuous City'],
+      'de': ['Der Musterstaat'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/enumeration-of-sciences',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'Enumeration of the Sciences',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['إحصاء العلوم'],
+      'ar-Latn': ['Iḥṣāʾ al-ʿulūm', 'Ihsa al-Ulum'],
+      'la': ['De scientiis'],
+      'en': ['Enumeration of the Sciences (transl. GC)'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-farabi/on-the-intellect',
+    authorId: 'author:al-farabi',
+    preferredTitle: 'On the Intellect',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['رسالة في العقل'],
+      'ar-Latn': ['Risāla fī l-ʿaql', 'Risala fi al-Aql'],
+      'la': ['De intellectu', 'De intellectu et intellecto'],
     },
   ),
   ScholarlyWorkRecord(

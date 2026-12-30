@@ -1,6 +1,9 @@
 import 'dart:async';
+import 'dart:convert';
 
+import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
@@ -14,6 +17,43 @@ final List<Collection> collectionsHere = [
   for (final c in collections)
     if (!kIsWeb || c.inBrowsers) c,
 ];
+
+// The Pages build emits one compressed reader index instead of requiring a
+// separate deferred module download for every collection. Native/dev builds
+// keep the generated collection readers as a fallback.
+const _readerRevision = String.fromEnvironment('GIT_HASH_FULL');
+Map<String, List<Work>>? _webWorks;
+Future<Map<String, List<Work>>>? _loadingWebWorks;
+
+Future<Map<String, List<Work>>> _loadWebWorks() async {
+  final data = await rootBundle.load('reader-index.tsv.gz');
+  final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
+  final lines = const LineSplitter().convert(utf8.decode(GZipDecoder().decodeBytes(bytes)));
+  if (lines.isEmpty || lines.first != 'crispfolio-reader-index-v1\t$_readerRevision') {
+    throw const FormatException('Different reader index revision');
+  }
+  final result = <String, List<Work>>{};
+  for (final line in lines.skip(1)) {
+    final tab = line.indexOf('\t');
+    if (tab < 1) throw const FormatException('Incomplete reader index');
+    (result[line.substring(0, tab)] ??= []).add(Work(line.substring(tab + 1)));
+  }
+  return {for (final entry in result.entries) entry.key: List<Work>.unmodifiable(entry.value)};
+}
+
+Future<List<Work>> readCollectionWorks(Collection collection) async {
+  if (kIsWeb && _readerRevision.isNotEmpty) {
+    try {
+      final rows = _webWorks ??= await (_loadingWebWorks ??= _loadWebWorks());
+      if (rows[collection.id] case final works?) return works;
+    } catch (_) {
+      // Offline/old assets: the deferred collection modules still work.
+    } finally {
+      _loadingWebWorks = null;
+    }
+  }
+  return worksOf(collection);
+}
 
 /// A page-local snapshot. Keep successful indexes (including empty ones)
 /// during a retry, but never share partial results with the global corpus.
@@ -36,11 +76,16 @@ class SourceIndexes {
   static Future<SourceIndexes> load(
     Iterable<Collection> sources, {
     required bool forStore,
-    Future<List<Work>> Function(Collection) read = worksOf,
+    Future<List<Work>> Function(Collection) read = readCollectionWorks,
   }) => SourceIndexes._({for (final c in sources) c: null}, forStore, read).retry();
 
   Future<SourceIndexes> retry() async {
     final entries = Map.of(_entries);
+    final admitted = <String, bool>{};
+    bool allows(String licence) => admitted.putIfAbsent(
+      licence,
+      () => Licence.parse(licence).availableInCorpus(forStore: _forStore),
+    );
     await Future.wait(
       missing.map((c) async {
         final List<Work> works;
@@ -52,11 +97,18 @@ class SourceIndexes {
         }
         entries[c] = [
           for (final w in works)
-            if (c.entry(w).info().licence.availableInCorpus(forStore: _forStore)) w,
+            if (allows(w.licence ?? c.licence)) w,
         ];
       }),
     );
     return SourceIndexes._(entries, _forStore, _read);
+  }
+
+  final _search = <Collection, WorkSearchIndex>{};
+
+  Iterable<Work> search(Collection source, List<Work> works, String query) {
+    if (query.trim().isEmpty) return works;
+    return (_search[source] ??= WorkSearchIndex(works)).search(query);
   }
 
   /// Browsing authors should not trigger another download of missing indexes.
@@ -88,7 +140,10 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
   if (_made[forStore] case final corpus?) return corpus;
   try {
     return await (_making[forStore] ??= () async {
-      final (texts, readings) = await (corpusTexts(collectionsHere), medievalReadings()).wait;
+      final (texts, readings) = await (
+        corpusTexts(collectionsHere, read: readCollectionWorks),
+        medievalReadings(),
+      ).wait;
       _scans.addAll({for (final r in readings) r.info.id: r});
       return _made[forStore] = corpusOf([
         for (final t in [...texts, for (final r in readings) CorpusText.scan(r.info)])

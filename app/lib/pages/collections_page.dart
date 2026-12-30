@@ -1,8 +1,10 @@
 import 'dart:async';
 
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
@@ -124,7 +126,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   /// Waits for the end of a word, because there are many works to look through.
   void _changed(String text) {
     _pause?.cancel();
-    _pause = Timer(const Duration(milliseconds: 200), () {
+    _pause = Timer(const Duration(milliseconds: 100), () {
       if (mounted) setState(() => _query = text);
     });
   }
@@ -219,6 +221,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
           null => tr('Collections'),
         }),
         actions: [
+          if (kIsWeb &&
+              widget.collection == null &&
+              const String.fromEnvironment('DATASET_REVISION').isNotEmpty)
+            IconButton(
+              tooltip: tr('Dataset catalogue'),
+              icon: const Icon(Icons.storage),
+              onPressed: () => launchUrl(Uri.base.resolve('dataset-index/index.html')),
+            ),
           if (widget.collection case final c?)
             IconButton(
               tooltip: tr('Technical metadata'),
@@ -489,7 +499,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   Widget _authors(
     BuildContext context,
     Corpus<CorpusText> corpus,
-    _Listed all,
+    SourceIndexes indexes,
     List<CatalogueEntry> catEntries,
   ) {
     final query = [
@@ -507,8 +517,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : {
             for (final e in catEntries)
               if (_matchesQueryInfo(e.info(), _query)) e.info().id,
-            for (final (_, works) in all)
-              for (final w in worksWith(works, _query)) w.id,
+            for (final (source, works) in indexes.available)
+              for (final w in indexes.search(source, works, _query)) w.id,
           };
     final filtered =
         _coverage != null ||
@@ -525,6 +535,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       final fitting = filtered
           ? AuthorGroup(
               author: a.author,
+              spellings: a.spellings,
               works: [
                 for (final w in a.works)
                   if (w.variants.any(_passes)) w,
@@ -605,11 +616,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
     const sides = EdgeInsets.symmetric(horizontal: 20);
     if (widget.collection == null && _byAuthor) {
       if (indexes.missing.isNotEmpty) {
-        return _authors(context, indexes.partialCorpus, all, catEntries);
+        return _authors(context, indexes.partialCorpus, indexes, catEntries);
       }
       return Later<Corpus<CorpusText>>(
         corpusFor(ShelfScope.of(context)),
-        (corpus) => _authors(context, corpus, all, catEntries),
+        (corpus) => _authors(context, corpus, indexes, catEntries),
         explain: explain,
       );
     }
@@ -653,7 +664,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     if (_collectionId != _catalogueFilterId) {
       for (final (c, works) in all) {
         if (_collectionId != null && c.id != _collectionId) continue;
-        for (final w in worksWith(works, _query)) {
+        for (final w in indexes.search(c, works, _query)) {
           if (_language != null && w.language.split('-').first != _language) continue;
           if (!(_coverage?.matches(w.language, w.id) ?? true)) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
