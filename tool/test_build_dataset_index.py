@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_dataset_index import additional_reader_rows, compact_catalog, reader_rows
+from build_dataset_index import additional_reader_rows, compact_catalog, dataset_parser, reader_rows
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -63,6 +63,18 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertTrue(all("|" + "a"*40 + "|" + "f"*64 in row for _, row in rows))
         self.assertEqual(len(additional_reader_rows(authors, works, sources,
                                                     [plain, tei, gz], rows, "a"*40)), 0)
+
+    def test_source_native_formats_and_unrelated_payloads(self):
+        def parser(path, form, source, quality):
+            return dataset_parser(dict(path=path, format=form, source=source, quality=quality))
+        self.assertEqual(parser('en-a80952.xml', 'xml', 'eebo-tcp', 'TEI P5 XML'), 'tei-cited')
+        self.assertEqual(parser('enm-tei.xml.gz', 'xml.gz', 'cme', 'transcription'), 'tei')
+        self.assertEqual(parser('la-alto.xml', 'xml', 'blb-123', 'raw-ocr'), 'alto')
+        self.assertEqual(parser('he-json.json', 'json', 'sefaria-archive-123', 'transcription'), 'sefaria')
+        self.assertEqual(parser('en-pg123.txt', 'txt', 'project-gutenberg-123', 'transcription'), 'gutenberg')
+        self.assertIsNone(parser('en-a80952.xml', 'xml', 'unknown', 'TEI P5 XML'))
+        self.assertIsNone(parser('he-json.json', 'json', 'unknown', 'transcription'))
+        self.assertIsNone(parser('scan.pdf', 'pdf', 'eebo-tcp', 'TEI P5 XML'))
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

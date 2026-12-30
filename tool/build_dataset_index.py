@@ -1,9 +1,9 @@
 """Build the Pages reader index and a current, immutable dataset metadata index.
 
 No corpus payload is downloaded at build time. Existing collection tickets
-are retained. Unmapped, rights-cleared plain UTF-8 and explicitly identified TEI
-variants get a generic, hash-verified reading ticket; other source formats
-remain discovery metadata and are counted as unresolved.
+are retained. Unmapped rights-cleared text gets a source-aware hash-verified
+reading ticket for supported plain text, TEI, ALTO and Sefaria formats; other
+source formats remain discovery metadata and are counted as unresolved.
 """
 import argparse
 import gzip
@@ -131,6 +131,34 @@ FALLBACK_LICENCES = {
 }
 
 
+def dataset_parser(v):
+    """Select only known textual payload formats; never infer arbitrary XML/JSON.
+
+    TCP and DTA encode TEI in source-native filenames. Compressed TEI records
+    use xml.gz as a format value, not just gz. ALTO is an actual OCR layer and
+    must retain its page/line evidence through the dedicated importer.
+    """
+    path = v.get("path") or ""
+    form = (v.get("format") or "").lower()
+    source = v.get("source") or ""
+    quality = str(v.get("quality") or "").lower()
+    if form == "txt" and path.endswith(".txt"):
+        return "gutenberg" if source.startswith("project-gutenberg-") else "plain"
+    if form in {"tei", "xml", "gz", "gzip", "xml.gz", "tei.gz"}:
+        if re.search(r"[.-]tei\.xml(?:\.gz)?$", path):
+            return "tei"
+        if path.endswith(".xml"):
+            if (source in {"eebo-tcp", "ecco-tcp", "evans-tcp", "deutsches-textarchiv"}
+                    and "tei p5 xml" in quality):
+                return "tei-cited"
+            if source.startswith("blb-") and path.endswith("-alto.xml") and "ocr" in quality:
+                return "alto"
+    if (form == "json" and path.endswith("-json.json") and source.startswith("sefaria-")
+            and "transcription" in quality):
+        return "sefaria"
+    return None
+
+
 def additional_reader_rows(authors, works, sources, variants, reader, revision):
     """Provide a conservative generic route for original, unmapped text bytes.
 
@@ -168,17 +196,12 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
                 and path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/") and not re.search(r"[|\x00-\x20]", path)
                 and ".." not in path.split("/")):
             continue
-        form = (v.get("format") or "").lower()
-        if form == "txt" and path.endswith(".txt"):
-            pass
-        elif (form in {"tei", "xml", "gz", "gzip"}
-              and re.search(r"[.-]tei\.xml(?:\.gz)?$", path)):
-            pass
-        else:
+        parser = dataset_parser(v)
+        if parser is None:
             continue
         # A newly derived OCR without a successful screen must not appear
         # as a reading edition simply because its filename ends in .txt.
-        if v.get("derived_from") and not (v.get("page_coverage") or {}).get("pass_gate"):
+        if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (v.get("page_coverage") or {}).get("pass_gate"):
             continue
         # Different editions are distinct even when their titles coincide.
         # Full digest of the path keeps the local ID stable across revisions.
@@ -189,7 +212,7 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
         description = " · ".join(str(x) for x in (v.get("quality"), v.get("notes")) if x)
         cells = [rid, v["language"], max(1, round(v["bytes"] / 1000)), names[aid], w["title"],
                  edition, f'{path}|{revision}|{v["sha256"]}', licence, v["credit"],
-                 "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or ""]
+                 "plain", "", "", v["source"], description, source.get("url") or v.get("source_url") or "", parser]
         rows.append(("dataset-etext", "\t".join(re.sub(r"\s+", " ", str(c)).strip() for c in cells)))
         seen.add(path)
     return rows

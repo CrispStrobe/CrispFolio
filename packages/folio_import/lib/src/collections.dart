@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
+import 'alto.dart';
 import 'anthology.dart';
 import 'aristotle.dart';
 import 'ben_yehuda.dart';
@@ -102,6 +103,7 @@ class Work {
   /// A short description of the work, if the collection has one.
   String? get description => _cell(13);
   String? get sourceUrl => _cell(14);
+  String? get datasetParser => _cell(15);
 
   // The searchable metadata is normalized once, not once per keystroke.
   late final String searchText = _workSearchText(this);
@@ -1444,7 +1446,7 @@ Future<List<TextPage>> _pages(String base, Work work, Loader fetch) async {
 final datasetEtextCollection = Collection(
   id: 'dataset-etext',
   title: 'Additional dataset e-texts',
-  about: 'Rights-cleared plain text and TEI editions from the current web build',
+  about: 'Rights-cleared electronic editions from the current web build',
   licence: 'LicenseRef-Public-Domain',
   licenceSummary: 'See the licence and attribution of each edition',
   credit: 'CrispFolio source dataset and contributing editions',
@@ -1453,8 +1455,14 @@ final datasetEtextCollection = Collection(
   build: (info, work, fetch) async {
     final [path, revision, digest] = work.place.split('|');
     info.revision = revision;
-    final tei = RegExp(r'[.-]tei\.xml(?:\.gz)?$').hasMatch(path);
-    if (!tei && !path.endsWith('.txt')) {
+    final parser =
+        work.datasetParser ??
+        (RegExp(r'[.-]tei\.xml(?:\.gz)?$').hasMatch(path)
+            ? 'tei'
+            : path.endsWith('.txt')
+            ? 'plain'
+            : '');
+    if (!const {'plain', 'tei', 'tei-cited', 'alto', 'sefaria', 'gutenberg'}.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
     final uri = Uri.https(
@@ -1466,7 +1474,18 @@ final datasetEtextCollection = Collection(
       throw FormatException('Edition differs from the verified copy of ${work.title}');
     }
     final source = utf8.decode(path.endsWith('.gz') ? unpacked(bytes) : bytes);
-    return tei ? importTei(source, info, paragraphs: true) : importOcr(source, info);
+    final result = switch (parser) {
+      'tei' => importTei(source, info, paragraphs: true),
+      'tei-cited' => importTei(source, info, cited: true, headingsAbove: true),
+      'alto' => importAlto(source, info),
+      'sefaria' => importSefaria(source, info),
+      'gutenberg' => importGutenberg(source, info),
+      _ => importOcr(source, info),
+    };
+    if (result.pack.tokenCount == 0) {
+      throw const FormatException('The source has no readable text');
+    }
+    return result;
   },
 );
 

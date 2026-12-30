@@ -57,6 +57,33 @@ void main() {
     }
   });
 
+  test('dataset tickets reuse source-specific historical text importers', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (parser, name, text) in [
+      ('tei-cited', 'en-a12345.xml', '<TEI><text><body><p>A printed passage.</p></body></text></TEI>'),
+      ('alto', 'la-alto.xml', '<alto><Layout><Page PHYSICAL_IMG_NR="1"><PrintSpace>'
+          '<TextBlock ID="b1"><TextLine ID="l1"><String CONTENT="Verbum" WC="0.9"/>'
+          '<SP/><String CONTENT="bonum" WC="0.9"/></TextLine></TextBlock>'
+          '</PrintSpace></Page></Layout></alto>'),
+      ('sefaria', 'he-json.json', '{"text":[["שלום עולם"]],"sectionNames":["Chapter","Verse"]}'),
+      ('gutenberg', 'en-pg123.txt', '*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\n'
+          'A historical reading.\n\n*** END OF THE PROJECT GUTENBERG EBOOK TEST ***'),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final cells = at('$path|$revision|$digest', language: 'la').row.split('\t');
+      while (cells.length < 15) {
+        cells.add('');
+      }
+      cells.add(parser);
+      final entry = entryOf('dataset-etext\t${cells.join('\t')}');
+      final imported = await entry.build(Files({path: bytes}).call);
+      expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
   test('scholarly e-text shelf is activated only by verified pins', () async {
     if (!generated_index.hasScholarlyEtexts) {
       expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);
