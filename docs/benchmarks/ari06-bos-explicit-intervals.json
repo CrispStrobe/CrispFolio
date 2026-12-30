@@ -1,0 +1,412 @@
+{
+ "arabicMarkers": [
+  2,
+  3,
+  4,
+  5,
+  7,
+  8,
+  10,
+  13,
+  14,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  24,
+  27
+ ],
+ "editorialReference": "Bos 1994, pp. 226–232; Arabic edRef=#la",
+ "latinMarkers": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10,
+  11,
+  12,
+  13,
+  14,
+  15,
+  16,
+  17,
+  18,
+  19,
+  20,
+  21,
+  22,
+  23,
+  24,
+  25,
+  26,
+  27,
+  28,
+  29,
+  30,
+  31
+ ],
+ "licence": "CC-BY-SA-4.0",
+ "links": [
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 3,
+    "start": 2,
+    "unit": "paragraph"
+   },
+   "id": "2:3",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     2
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 4,
+    "start": 3,
+    "unit": "paragraph"
+   },
+   "id": "3:4",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     3
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 5,
+    "start": 4,
+    "unit": "paragraph"
+   },
+   "id": "4:5",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     4
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 7,
+    "start": 5,
+    "unit": "paragraph"
+   },
+   "id": "5:7",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     5,
+     6
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 8,
+    "start": 7,
+    "unit": "paragraph"
+   },
+   "id": "7:8",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     7
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 10,
+    "start": 8,
+    "unit": "paragraph"
+   },
+   "id": "8:10",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     8,
+     9
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 13,
+    "start": 10,
+    "unit": "paragraph"
+   },
+   "id": "10:13",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     10,
+     11,
+     12
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 14,
+    "start": 13,
+    "unit": "paragraph"
+   },
+   "id": "13:14",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     13
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 16,
+    "start": 14,
+    "unit": "paragraph"
+   },
+   "id": "14:16",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     14,
+     15
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 17,
+    "start": 16,
+    "unit": "paragraph"
+   },
+   "id": "16:17",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     16
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 18,
+    "start": 17,
+    "unit": "paragraph"
+   },
+   "id": "17:18",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     17
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 19,
+    "start": 18,
+    "unit": "paragraph"
+   },
+   "id": "18:19",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     18
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 20,
+    "start": 19,
+    "unit": "paragraph"
+   },
+   "id": "19:20",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     19
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 21,
+    "start": 20,
+    "unit": "paragraph"
+   },
+   "id": "20:21",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     20
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 22,
+    "start": 21,
+    "unit": "paragraph"
+   },
+   "id": "21:22",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     21
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 24,
+    "start": 22,
+    "unit": "paragraph"
+   },
+   "id": "22:24",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     22,
+     23
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  },
+  {
+   "arabic": {
+    "edRef": "#la",
+    "edition": "alcorpus-jazzar-obl.ar",
+    "endExclusive": 27,
+    "start": 24,
+    "unit": "paragraph"
+   },
+   "id": "24:27",
+   "latin": {
+    "edition": "alcorpus-jazzar-obl.la",
+    "paragraphs": [
+     24,
+     25,
+     26
+    ],
+    "unit": "paragraph"
+   },
+   "relation": "source-cited-editorial-interval",
+   "scope": "closed cited range; not a claim of word-level correspondence"
+  }
+ ],
+ "readerPromotion": false,
+ "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+ "schema": "crispfolio-explicit-editorial-interval-v1",
+ "source": "Arabic and Latin Corpus v0.4.0",
+ "tier": "B",
+ "unknown": "Arabic unclosed prefix/suffix and finer offsets; Latin paragraphs outside closed intervals.",
+ "witnesses": {
+  "ar": {
+   "bytes": 17853,
+   "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Ibn al-Ǧazzār (Algizar), Ibn al-Jazzār on Forgetfulness and Its Treatment: Critical Edition of the Arabic Text and the Hebrew Translations with Commentary and Translation into English, ed. Gerrit Bos (London, 1995).; Gerrit Bos, ‘Ibn al-Ǧazzār’s Risāla fī n-nisyān and Constantine’s Liber de oblivione’, in: Charles Burnett, Danielle Jacquart, eds, Constantine the African and ʿAlī ibn al-ʿAbbās al-Maǧūsī: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203–232, here pp. 226–232.; transcribed by: Kaddour Alkassem; and: Samer Alsaj; and: Azzam Hasan",
+   "id": "alcorpus-jazzar-obl.ar",
+   "path": "authors/alcorpus-jazzar-e13bb1133c/works/alcorpus-jazzar-obl/alcorpus-v040-ar/ar-tei.xml",
+   "sha256": "1a04a96c435caaecfacec3091ad6febd1c67ac6ff2bc237f2d4d7c70c3f0725b"
+  },
+  "la": {
+   "bytes": 14852,
+   "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Gerrit Bos, ‘Ibn al-Ǧazzār’s Risāla fī n-nisyān and Constantine’s Liber de oblivione’, in: Charles Burnett and Danielle Jacquart, eds, Constantine the African and ʿAlī ibn al-ʿAbbās al-Maǧūsī: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203–232, here pp. 226–232.; translated by: Constantine the African; transcribed by: Carolin Helmer",
+   "id": "alcorpus-jazzar-obl.la",
+   "path": "authors/alcorpus-jazzar-e13bb1133c/works/alcorpus-jazzar-obl/alcorpus-v040-la/la-tei.xml",
+   "sha256": "4203a5c81b018196e6e70959472fbae7d1807d43b7add8c0ba06faa30c3ed16e"
+  }
+ }
+}

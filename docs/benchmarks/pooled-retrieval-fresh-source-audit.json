@@ -1,0 +1,338 @@
+{
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "licence": "CC-BY-SA-4.0",
+  "translatorRoster": [
+    "Arnald of Villanova",
+    "Armengaud Blaise",
+    "Giles of Santarem",
+    "Constantine the African"
+  ],
+  "witnesses": {
+    "alcorpus-avic-vircord": {
+      "ar": {
+        "id": "alcorpus-avic-vircord.ar",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Maq\u0101la f\u012b l-Adwiya al-qalbiyya, in: Mu\u1e25ammad Z. al-B\u0101b\u0101, Min Mu\u02beallaf\u0101t Ibn S\u012bn\u0101 l-\u1e6dibbiyya (Aleppo, 1984), pp. 221\u2013294.; transcribed by: Samer Alsaj; and: Azzam Hasan",
+        "sha256": "9fa7287180bea2ad9b38c11df6cd47d9d98bac74a59747f81e4faec8c9444631",
+        "bytes": 149848,
+        "totalWords": 12148,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      },
+      "la": {
+        "id": "alcorpus-avic-vircord.la",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Libellus de viribus cordis, in: Id., Liber canonis Auicenne reuisus et ab omni errore mendaque purgatus summaque cum diligentia impressus (Venice, 1507), ff. 544ra\u2013552vb.; Ibn S\u012bn\u0101 (Avicenna), Avicennae Principis, Et Philosophi Sapientissimi Libri in re medica omnes (Venice, 1564).; translated by: Arnald of Villanova; transcribed by: Lenka Jirou\u0161kov\u00e1",
+        "sha256": "5dabd93a77448b6c064fc4bd4dea850ae9098e8176316af7bf88023c0c8d1cf4",
+        "bytes": 146531,
+        "totalWords": 14375,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      }
+    },
+    "alcorpus-avic-cantica": {
+      "ar": {
+        "id": "alcorpus-avic-cantica.ar",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Ur\u01e7\u016bza f\u012b l-\u1e6cibb, in: Mu\u1e25ammad Z. al-B\u0101b\u0101, Min Mu\u02beallaf\u0101t Ibn S\u012bn\u0101 l-\u1e6dibbiyya (Aleppo, 1984), pp. 89\u2013194.; transcribed by: Samer Alsaj; and: Azzam Hasan; and: Kaddour Alkassem",
+        "sha256": "418795c98e0884569bfad869367b5c6246d461f8e0ef678aaeddfbff6a2a8330",
+        "bytes": 239435,
+        "totalWords": 13626,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      },
+      "la": {
+        "id": "alcorpus-avic-cantica.la",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber canonis Auicenne reuisus et ab omni errore mendaque purgatus summaque cum diligentia impressus (Venice, 1507).; Ibn S\u012bn\u0101 (Avicenna), Avicennae Principis, Et Philosophi Sapientissimi Libri in re medica omnes, ed. Giovanni Costeo and Giovanni Mongio, vol. 2 (Venice, 1564).; translated by: Armengaud Blaise; transcribed by: Lenka Jirou\u0161kov\u00e1",
+        "sha256": "e691badc8f7e34017dda3e5def1cead363e6894b58fa3b600ca2de04abe0685c",
+        "bytes": 191145,
+        "totalWords": 17170,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      }
+    },
+    "alcorpus-rhaz-aph": {
+      "ar": {
+        "id": "alcorpus-rhaz-aph.ar",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Rosa Kuhne, \u2018El \u1e62irr \u1e63in\u0101\u02bfat al-\u1e6dibb de Ab\u016b Bakr Mu\u1e25ammad b. Zakariyy\u0101 al-R\u0101z\u012b\u2019, in: al-Qan\u1e6dara 3 (1982), pp. 347\u2013414, here pp. 358\u2013414.; transcribed by: Azzam Hasan",
+        "sha256": "d6c8a3dd31783566e6012fb54a1d0973388529f01fa682498d9dbb6e50044923",
+        "bytes": 128276,
+        "totalWords": 10715,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      },
+      "la": {
+        "id": "alcorpus-rhaz-aph.la",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn Zakar\u012by\u0101\u02be al-R\u0101z\u012b (Rhazes), De secretis in medicina, in: Id., Opera parua Abubetri filii Zacharie filii arasi, vol. 1 (Lyon, 1510/11), ff. 239v\u2013257v.; Ibn Zakar\u012by\u0101\u02be al-R\u0101z\u012b (Rhazes), Opera (Venice, 1497).; Ibn Zakar\u012by\u0101\u02be al-R\u0101z\u012b (Rhazes), Opera exquisitiora \u2026 quibus nihil utilius ad actus practicos exstat, ed. Alban Thorer, vol. 1 (Basel, 1544).; translated by: Giles of Santarem; transcribed by: Lenka Jirou\u0161kov\u00e1",
+        "sha256": "d109851246abf7eed6ea4730a2b534da7eb86cb5991f2385f27b5c7fb1e86c22",
+        "bytes": 111178,
+        "totalWords": 12636,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      }
+    },
+    "alcorpus-jazzar-obl": {
+      "ar": {
+        "id": "alcorpus-jazzar-obl.ar",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn al-\u01e6azz\u0101r (Algizar), Ibn al-Jazz\u0101r on Forgetfulness and Its Treatment: Critical Edition of the Arabic Text and the Hebrew Translations with Commentary and Translation into English, ed. Gerrit Bos (London, 1995).; Gerrit Bos, \u2018Ibn al-\u01e6azz\u0101r\u2019s Ris\u0101la f\u012b n-nisy\u0101n and Constantine\u2019s Liber de oblivione\u2019, in: Charles Burnett, Danielle Jacquart, eds, Constantine the African and \u02bfAl\u012b ibn al-\u02bfAbb\u0101s al-Ma\u01e7\u016bs\u012b: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203\u2013232, here pp. 226\u2013232.; transcribed by: Kaddour Alkassem; and: Samer Alsaj; and: Azzam Hasan",
+        "sha256": "1a04a96c435caaecfacec3091ad6febd1c67ac6ff2bc237f2d4d7c70c3f0725b",
+        "bytes": 17853,
+        "totalWords": 1057,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      },
+      "la": {
+        "id": "alcorpus-jazzar-obl.la",
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Gerrit Bos, \u2018Ibn al-\u01e6azz\u0101r\u2019s Ris\u0101la f\u012b n-nisy\u0101n and Constantine\u2019s Liber de oblivione\u2019, in: Charles Burnett and Danielle Jacquart, eds, Constantine the African and \u02bfAl\u012b ibn al-\u02bfAbb\u0101s al-Ma\u01e7\u016bs\u012b: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203\u2013232, here pp. 226\u2013232.; translated by: Constantine the African; transcribed by: Carolin Helmer",
+        "sha256": "4203a5c81b018196e6e70959472fbae7d1807d43b7add8c0ba06faa30c3ed16e",
+        "bytes": 14852,
+        "totalWords": 1262,
+        "coveredWordPositions": 896,
+        "encodedWindows": 32
+      }
+    }
+  },
+  "spans": {
+    "arabicMarkers": [
+      2,
+      3,
+      4,
+      5,
+      7,
+      8,
+      10,
+      13,
+      14,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      24,
+      27
+    ],
+    "latinMarkers": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31
+    ],
+    "closedIntervals": [
+      {
+        "id": "2:3",
+        "latinParagraphs": [
+          2
+        ],
+        "windows": {
+          "ar": 2,
+          "la": 2
+        }
+      },
+      {
+        "id": "3:4",
+        "latinParagraphs": [
+          3
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 2
+        }
+      },
+      {
+        "id": "4:5",
+        "latinParagraphs": [
+          4
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 2
+        }
+      },
+      {
+        "id": "5:7",
+        "latinParagraphs": [
+          5,
+          6
+        ],
+        "windows": {
+          "ar": 2,
+          "la": 3
+        }
+      },
+      {
+        "id": "7:8",
+        "latinParagraphs": [
+          7
+        ],
+        "windows": {
+          "ar": 4,
+          "la": 2
+        }
+      },
+      {
+        "id": "8:10",
+        "latinParagraphs": [
+          8,
+          9
+        ],
+        "windows": {
+          "ar": 3,
+          "la": 3
+        }
+      },
+      {
+        "id": "10:13",
+        "latinParagraphs": [
+          10,
+          11,
+          12
+        ],
+        "windows": {
+          "ar": 3,
+          "la": 4
+        }
+      },
+      {
+        "id": "13:14",
+        "latinParagraphs": [
+          13
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 1
+        }
+      },
+      {
+        "id": "14:16",
+        "latinParagraphs": [
+          14,
+          15
+        ],
+        "windows": {
+          "ar": 2,
+          "la": 3
+        }
+      },
+      {
+        "id": "16:17",
+        "latinParagraphs": [
+          16
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 1
+        }
+      },
+      {
+        "id": "17:18",
+        "latinParagraphs": [
+          17
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 2
+        }
+      },
+      {
+        "id": "18:19",
+        "latinParagraphs": [
+          18
+        ],
+        "windows": {
+          "ar": 1,
+          "la": 2
+        }
+      },
+      {
+        "id": "19:20",
+        "latinParagraphs": [
+          19
+        ],
+        "windows": {
+          "ar": 2,
+          "la": 3
+        }
+      },
+      {
+        "id": "20:21",
+        "latinParagraphs": [
+          20
+        ],
+        "windows": {
+          "ar": 3,
+          "la": 3
+        }
+      },
+      {
+        "id": "21:22",
+        "latinParagraphs": [
+          21
+        ],
+        "windows": {
+          "ar": 2,
+          "la": 2
+        }
+      },
+      {
+        "id": "22:24",
+        "latinParagraphs": [
+          22,
+          23
+        ],
+        "windows": {
+          "ar": 4,
+          "la": 3
+        }
+      },
+      {
+        "id": "24:27",
+        "latinParagraphs": [
+          24,
+          25,
+          26
+        ],
+        "windows": {
+          "ar": 4,
+          "la": 4
+        }
+      }
+    ],
+    "excluded": "Unclosed prefix/suffix and any finer correspondence are unknown.",
+    "referenceType": "Explicit cross-edition paragraph milestones; closed intervals, no token gold."
+  },
+  "strata": 16,
+  "windowWords": 32,
+  "strideWords": 24,
+  "windowsPerStratum": 2,
+  "manifestSha256": "dc9d1f737363b4ca2658b58272e58e6a1f4068bce97a45484b176ea8997e01f2",
+  "unitsSha256": "c357be78d2edbf681cc1b550f8b464cf63b79f6cd14795c79db7b0db7084b24d",
+  "uniqueWindows": 334,
+  "editorialPolicy": "Reading text, one pinned terminal Cantica Latin add/colophon excluded."
+}
