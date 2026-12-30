@@ -1300,32 +1300,37 @@ Future<Json> _quotations(Library library, Json a) async {
 
 Future<Json> _shelfmarks(Library library, Json a) async {
   final raw = (a['references'] as String? ?? '').trim();
-  final claims = <WitnessClaim>[];
-  var idx = 0;
-  for (final line in raw.split(RegExp(r'[\r\n;]+'))) {
-    final trimmed = line.trim();
-    if (trimmed.isEmpty) continue;
-    idx++;
-    if (trimmed.contains('|')) {
-      final parts = trimmed.split('|').map((s) => s.trim()).toList();
-      claims.add(
-        WitnessClaim(
-          authority: parts[0].isEmpty ? 'input-$idx' : parts[0],
-          reference: parts.length > 1 ? parts[1] : '',
-          workId: parts.length > 2 ? parts[2] : '',
-          author: parts.length > 3 ? parts[3] : '',
-          folioRange: parts.length > 4 ? parts[4] : '',
-          date: parts.length > 5 ? parts[5] : '',
-        ),
-      );
-    } else {
-      claims.add(WitnessClaim(authority: 'input-$idx', reference: trimmed));
+  final List<WitnessClaim> claims;
+  if (raw.startsWith('[') || raw.startsWith('{')) {
+    claims = parseCatalogueWitnessJson(raw);
+  } else if (raw.contains('\t') && raw.contains('\n')) {
+    claims = parseCatalogueWitnessTsv(raw);
+  } else {
+    claims = <WitnessClaim>[];
+    var idx = 0;
+    for (final line in raw.split(RegExp(r'[\r\n;]+'))) {
+      final trimmed = line.trim();
+      if (trimmed.isEmpty) continue;
+      idx++;
+      if (trimmed.contains('|')) {
+        final parts = trimmed.split('|').map((s) => s.trim()).toList();
+        claims.add(
+          WitnessClaim(
+            authority: parts[0].isEmpty ? 'input-$idx' : parts[0],
+            reference: parts.length > 1 ? parts[1] : '',
+            workId: parts.length > 2 ? parts[2] : '',
+            author: parts.length > 3 ? parts[3] : '',
+            folioRange: parts.length > 4 ? parts[4] : '',
+            date: parts.length > 5 ? parts[5] : '',
+          ),
+        );
+      } else {
+        claims.add(WitnessClaim(authority: 'input-$idx', reference: trimmed));
+      }
     }
   }
-  final reconciled = reconcileWitnessRecords(claims);
-  return {
-    'witnesses': [for (final w in reconciled) w.toJson()],
-  };
+  final report = reconcileCatalogueExports(claims);
+  return report.toJson();
 }
 
 Future<Json> _reception(Library library, Json a) async {

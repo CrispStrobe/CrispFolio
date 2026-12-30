@@ -16,7 +16,26 @@ Completed plan items and lanes, newest first.
   [`LibraryConcordancePage`](../app/lib/pages/bilingual_concordance_page.dart) with prefilled
   lexical query, automatic target-language selection, German/French translations, and widget tests
   in [`bilingual_concordance_shortcut_test.dart`](../app/test/bilingual_concordance_shortcut_test.dart).
-  Also formatted `teaching_pairs.g.dart`.
+
+- The [Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52699478655)
+  at `f7fc18c1` passed 693 package tests and 364 Flutter tests with six
+  skips. Checked 249 web assets and the 86-model catalogue. Chromium
+  reopened both Genesis selectors after reload, restored separate passage
+  positions, displayed Lane on first click and kept review settings and
+  three synthetic editions through a cold offline restart.
+- **ARI-06** Full-window support raised correct matches from 136 to 156
+  of 183 in the Greek evaluation. Some missing and cross-work cases
+  regressed. The split experiment introduced two incorrect links across
+  omissions. Both experiments remain outside reader defaults.
+
+- **ARI-06** Added [overlapping-window and group-balanced pair-centred
+  comparability diagnostics](ALIGNMENT_BENCHMARKS.md). Development
+  genuine work accepts improved 5→7/8 with two wrong accepts unchanged;
+  the frozen fresh panel remained 3/4 genuine and increased false
+  accepts 3→4/12. All 70 structural replay decisions unchanged. Failed
+  qualification; no reader promotion. Source/receipt pins and exact
+  Dart/Python parity on 120 matrices. Also corrected the stale DCGAS
+  catalogue test to include the seven verified supplement readers.
 
 - **REL-04** The [on-disk upgrade test](../app/tool/reader_profile_test.dart)
   created a named learner on `1f317a12` and reopened the same files on

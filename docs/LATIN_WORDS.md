@@ -171,14 +171,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 385,483 (63.0%), including
-345,103 (56.4%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 387,729 (63.3%), including
+345,489 (56.4%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 37 additional name hints in English,
+Word and sentence study have 63 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -186,6 +186,18 @@ For example, *Danieli* in Daniel 1:9 leads to the dative of
 *Samuelis* leads to the genitive of
 [*Samuel*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_044726).
 The bare names do not acquire a case from the spelling alone.
+
+*Manasse* names a son in Genesis 48:1 and a tribe in Revelation 7:6.
+*Manassen* in Matthew 1:10 leads to the same entry with an accusative
+reading. *Philisthiim* and *Philisthinorum* both lead to the Philistines.
+*Philisthæa* in Isaiah 14:29 names their region. The hints for *Joab*
+and *Ammon* have no external article link. The Georges entry for Ammon
+describes an Egyptian and Libyan deity.
+
+*Eliam* can be the uninflected name in *filia Eliam* (2 Samuel 11:3)
+or the accusative of [*Elias*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_017549)
+in Luke 9:19. The reader offers both unless the edition supplies a lemma.
+Only the *Elias* reading links to the article for Elijah.
 
 The hints give conventional names and short descriptions. They cannot
 identify a particular person in a passage. *Judæ* keeps both *Juda* and
@@ -219,8 +231,8 @@ only. A lemma matches if any candidate name agrees after Latin folding.
 
 | Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
 |---|---:|---:|---:|
-| PROIEL | 95 | 95 | 95 |
-| Index Thomisticus | 4 | 4 | 4 |
+| PROIEL | 97 | 97 | 97 |
+| Index Thomisticus | 5 | 5 | 5 |
 | Perseus | 0 | 0 | 0 |
 
 Previously, 11 extra hints came from treating *Iudaeus* as a proper
@@ -266,13 +278,14 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 374,033 | 61.1% |
+| Built-in, first reading | 376,279 | 61.5% |
 | Additional WORDS glosses | 219,263 | 35.8% |
-| Combined | 593,296 | 96.9% |
+| Combined | 595,542 | 97.3% |
 
-The built-in total includes 12,248 occurrences with a hint from the
+The built-in total includes 14,555 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
-lookup added 2,125 glossed occurrences overall. The coverage tool now
+lookup added 2,125 glossed occurrences overall. The expanded name list
+added another 2,246. The coverage tool now
 groups analyzed words that lack a gloss by the first lemma and word
 class. The separate list of missing forms counts words with no analysis.
 
@@ -417,8 +430,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 604,410 of 612,221 tokens (98.7%) and 42,093 of
-46,396 distinct forms. Of all tokens, 303,996 had multiple candidates.
+yielded candidates for 604,412 of 612,221 tokens (98.7%) and 42,094 of
+46,396 distinct forms. Of all tokens, 304,024 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.

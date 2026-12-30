@@ -869,6 +869,8 @@ def scta():
         if key in pins:
             yield pins.pop(key)
     yield from pins.values()
+    if os.path.exists(HERE + '/tool/hallberg_scta_reader.json'):
+        yield from runpy.run_path(HERE + '/tool/hallberg_reader_index.py')['rows']('scta')
 
 
 def patrologia_latina_migne():
@@ -1314,8 +1316,21 @@ def zwingli_oll():
 
 
 def scholarly_etexts():
-    """Only enable reader rows from an independently verified immutable receipt."""
-    base=HERE+'/tool/scholarly_etext_'
+    """Only enable reader rows from independently verified immutable receipts."""
+    seen=set()
+    seen_paths=set()
+    for pins in sorted(glob.glob(HERE+'/tool/scholarly_etext*_published.json')):
+        base=pins.removesuffix('published.json')
+        for cells in scholarly_etext_batch(base):
+            path=cells[6].split('|')[0]
+            if cells[0] in seen or path in seen_paths:
+                raise ValueError('Duplicate scholarly witness '+cells[0])
+            seen.add(cells[0])
+            seen_paths.add(path)
+            yield cells
+
+
+def scholarly_etext_batch(base):
     audit=json.loads(read(base+'audit.json'))
     pin=json.loads(read(base+'published.json'))
     with open(base+'receipt.json','rb') as f:

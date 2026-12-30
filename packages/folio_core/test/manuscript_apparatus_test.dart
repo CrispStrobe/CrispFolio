@@ -242,4 +242,78 @@ void main() {
     expect(parseIiifRegion('10,20,0,40'), isNull);
     expect(parseIiifRegion('not-a-region'), isNull);
   });
+
+  test(
+    'SCH-09: multi-witness medieval apparatus evaluates folded omissions/additions, triple overlaps, siglum filtering, and summarizeApparatus',
+    () {
+      Pack make(String id, String title, String text) {
+        final b = PackBuilder(_info(id, title));
+        b.passage('q1.a1');
+        final parts = text.split(' ');
+        for (var i = 0; i < parts.length; i++) {
+          b.token(parts[i], after: i + 1 < parts.length ? ' ' : '');
+        }
+        return Pack.open(b.build());
+      }
+
+      // Witness B omits "Deus" while differing in capitalization & trailing punctuation.
+      // Witness C adds "omnipotens" while differing in capitalization & u/v spelling.
+      // Witness D differs only in punctuation (orthography).
+      final base = make('ms-base', 'Base', 'In principio creavit Deus caelum.');
+      final witB = make('ms-b', 'MS B', 'in principio creavit caelum,');
+      final witC = make('ms-c', 'MS C', 'in principio creauit omnipotens Deus caelum');
+      final witD = make('ms-d', 'MS D', 'In principio, creavit Deus caelum;');
+
+      final parallel = compareWitnessPassages([base, witB, witC, witD], 'q1.a1');
+      expect(parallel.divergences.map((d) => (d.witnessId, d.kind)), [
+        ('ms-b', VariantKind.omission),
+        ('ms-c', VariantKind.addition),
+        ('ms-d', VariantKind.orthography),
+      ]);
+
+      // Multi-passage critical edition with triple-overlapping span:
+      // transposition [0, 3) + insertion strictly inside at boundary 2 + uncertain lacuna [1, 2).
+      final b = PackBuilder(_info('schol-crit', 'Scholastic Apparatus'));
+      b
+        ..passage('1')
+        ..token('prima', after: ' ')
+        ..token('causa', after: ' ')
+        ..token('movet', after: ' ')
+        ..token('omnia', after: '.')
+        ..passage('2')
+        ..token('mens', after: ' ')
+        ..token('humana', after: '.');
+      b.annotations.addAll([
+        Annotation('reading', 0, 3, {'wit': '#P #V', 'text': 'causa prima movet'}),
+        Annotation('reading', 2, 2, {'wit': '#O', 'text': 'semper'}),
+        Annotation('supplied', 1, 2, {'wit': '#P', 'reason': 'erased'}),
+        Annotation('reading', 3, 4, {'wit': '#V', 'text': 'universa'}),
+        Annotation('reading', 4, 6, {'wit': '#O', 'text': 'humana mens'}),
+      ]);
+      final pack = Pack.open(b.build());
+
+      final p0 = extractApparatus(pack, 0);
+      expect(overlappingApparatus(p0), hasLength(3));
+      expect(filterApparatus(p0, witnesses: const {'#V'}).map((e) => e.kind), [
+        VariantKind.transposition,
+        VariantKind.substitution,
+      ]);
+      expect(
+        filterApparatus(p0, witnesses: const {'o'}, onlyOverlapping: true).single.kind,
+        VariantKind.addition,
+      );
+
+      final summary = summarizeApparatus(pack);
+      expect(summary.passageCount, 2);
+      expect(summary.passagesWithApparatus, 2);
+      expect(summary.totalEntries, 5);
+      expect(summary.overlappingEntries, 3);
+      expect(summary.uncertainEntries, 1);
+      expect(summary.countsByKind[VariantKind.transposition], 2);
+      expect(summary.countsByKind[VariantKind.addition], 1);
+      expect(summary.countsByKind[VariantKind.lacuna], 1);
+      expect(summary.countsByKind[VariantKind.substitution], 1);
+      expect(summary.witnessSigla, ['O', 'P', 'V']);
+    },
+  );
 }

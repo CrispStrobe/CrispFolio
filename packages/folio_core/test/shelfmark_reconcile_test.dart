@@ -86,4 +86,99 @@ void main() {
     expect(gw.canonical.kind, WitnessRefKind.printReference);
     expect(gw.toJson()['hasConflicts'], isFalse);
   });
+
+  test(
+    'SCH-06: normalizes SCTA, DRCS, PiK, and Steinschneider repositories/fonds and reconciles JSON/TSV exports',
+    () {
+      // Steinschneider Hebrew & Judaeo-Arabic shelfmark variants.
+      expect(
+        normalizeShelfmark('Parma, Biblioteca Palatina, De Rossi 138').key,
+        normalizeShelfmark('De Rossi 138').key,
+      );
+      expect(
+        normalizeShelfmark('Oxford, Bodleian, Neubauer 1236').key,
+        normalizeShelfmark('Bodl. Neubauer 1236').key,
+      );
+      expect(
+        normalizeShelfmark('München, BSB, Cod. hebr. 95').key,
+        normalizeShelfmark('BSB Chm 95').key,
+      );
+      expect(
+        normalizeShelfmark('Paris, BnF, héb. 682').key,
+        normalizeShelfmark('BnF hébreu 682').key,
+      );
+      expect(
+        normalizeShelfmark('BAV, Vat. ebr. 335').key,
+        normalizeShelfmark('Vatican, BAV, Vat. ebr. 335').key,
+      );
+
+      // PiK / SCTA / DRCS repositories.
+      expect(
+        normalizeShelfmark('Berlin, SBB-PK, Ms. germ. qu. 191').key,
+        normalizeShelfmark('Staatsbibliothek zu Berlin, Ms. germ. qu. 191').key,
+      );
+      expect(
+        normalizeShelfmark('Troyes, Médiathèque 661').key,
+        normalizeShelfmark('BM Troyes 661').key,
+      );
+      expect(
+        normalizeShelfmark('Assisi, Biblioteca Comunale 137').key,
+        normalizeShelfmark('Assisi, BC 137').key,
+      );
+
+      final sctaJson = '''
+[
+  {
+    "authority": "SCTA",
+    "shelfmark": "Troyes, Médiathèque 661",
+    "sctaId": "bonaventure-sent-i",
+    "author": "Bonaventure",
+    "folios": "ff. 1r-140v",
+    "century": "13th c."
+  },
+  {
+    "authority": "PiK",
+    "shelfmark": "Berlin, SBB-PK, Ms. germ. qu. 191",
+    "workId": "eckhart-predigten",
+    "author": "Meister Eckhart",
+    "folios": "ff. 10r-88v"
+  }
+]
+''';
+      final drcsAndSteinschneiderTsv = '''
+authority\tshelfmark\twork_id\tauthor\tfolio_range\tdate
+DRCS\tBM Troyes 661\tbonaventure-sent-i\tBonaventure\tff. 1r-142r\t13th c.
+Steinschneider\tBSB Chm 95\tmaimonides-guide\tMoses Maimonides\tff. 1r-110v\t14th c.
+Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimonides\tff. 1r-110v\t1343
+''';
+
+      final claims = [
+        ...parseCatalogueWitnessJson(sctaJson),
+        ...parseCatalogueWitnessTsv(drcsAndSteinschneiderTsv),
+      ];
+      final report = reconcileCatalogueExports(claims);
+      expect(report.totalClaims, 5);
+      expect(report.uniqueWitnessCount, 3);
+      expect(report.conflictCount, 2); // Troyes folioRange + BSB Chm 95 date
+      expect(report.claimsByAuthority, {
+        'SCTA': 1,
+        'PiK': 1,
+        'DRCS': 1,
+        'Steinschneider': 1,
+        'Steinschneider-Rev': 1,
+      });
+
+      final troyes = report.witnesses.singleWhere((w) => w.canonical.repository == 'Troyes');
+      expect(troyes.hasConflicts, isTrue);
+      expect(troyes.conflicts.single.field, 'folioRange');
+      expect(troyes.conflicts.single.valuesByAuthority, {
+        'SCTA': 'ff. 1r-140v',
+        'DRCS': 'ff. 1r-142r',
+      });
+
+      final chm = report.witnesses.singleWhere((w) => w.canonical.key == 'ms:bsb:codhebr:95');
+      expect(chm.hasConflicts, isTrue);
+      expect(chm.conflicts.single.field, 'date');
+    },
+  );
 }

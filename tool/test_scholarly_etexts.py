@@ -64,3 +64,21 @@ class ScholarlyEtexts(unittest.TestCase):
                 z.writestr('scholarly-etexts.'+item['id']+'.gz',gzip.compress(b'altered',mtime=0))
             with self.assertRaises(ValueError):
                 staged_rows(audit,root)
+
+    def test_wave2_audit_is_disjoint_original_latin(self):
+        path=AUDIT.with_name('scholarly_etext_wave2_audit.json')
+        wave=json.loads(path.read_text())
+        first=json.loads(AUDIT.read_text())
+        editions=wave['editions']
+        self.assertEqual(len(editions),43)
+        self.assertEqual(len(wave['held']),39)
+        self.assertTrue(all(e['decision']=='publish-tier-a' and e['language']=='la' for e in editions))
+        self.assertEqual(len({e['path'] for e in editions}),43)
+        self.assertFalse({e['path'] for e in editions} & {e['path'] for e in first['editions']})
+        self.assertFalse({e['id'] for e in editions} & {e['id'] for e in wave['held']})
+        self.assertEqual({e['licence'] for e in editions},{'CC0-1.0','CC-BY-4.0'})
+        self.assertTrue(all(e['publication_statement'] and e['base_edition'] for e in editions))
+        for item in wave['held']:
+            if item['id'] in ('croala-djurdjevic-b-afflictio','croala-djurdjevic-b-prognoma'):
+                self.assertIn('CAMENA',item['reason'])
+                self.assertIn('CC BY-SA',item['reason'])

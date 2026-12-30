@@ -1,0 +1,2181 @@
+{
+  "schema": "parallel-window-splits-v1",
+  "split": "qualification",
+  "rule": "Fixed prior raw/centered/strict-consensus diagnostics. For novel full-block corroboration, preserve the prior raw extension, relax only raw directional vote scale/outside margin, require complete centered blocks and both anchor gates, abstain on conflicting additions. Select only on development, no per-case correct losses or new wrong/absent edges versus the raw extension or reciprocal baseline, positive gain over the raw extension. Freeze before qualification. No production promotion.",
+  "audit": {
+    "manifestSha256": "248badca6b7db521d4d547c55f00fb338dbfd20a972346cb470a4ece69aacf39",
+    "encodingSha256": "719eebe8cca0bcf191cdcf3c55efee6aefa19cc94b963db0f71cb57d072d3639",
+    "vectorSha256": "b0211beb0104ab5f14d44f3049b229fb0490c8bb36e6d965191e182691a50201",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 963,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "panelIds": [
+    "APr",
+    "APr-deu",
+    "APr-vs-DA",
+    "DA",
+    "DA-vs-APr"
+  ],
+  "lengthReceiptSha256": "a111b755a50b5413feecb623213a2019b6b19553c311fc6f414bf87b89c40ceb",
+  "policy": {
+    "policy": {
+      "rawFloor": 0.7,
+      "outsideMargin": 0.01,
+      "voteScale": 1.0,
+      "minDistinct": 1,
+      "footprintCorrection": false
+    },
+    "gate": {
+      "minimumAnchors": 2,
+      "minimumFraction": 0.0,
+      "unitMargin": 0.0
+    }
+  },
+  "gridSize": 36,
+  "eligiblePolicies": null,
+  "selected": {
+    "rawVoteScale": 0.25,
+    "rawOutsideMargin": 0.0,
+    "centerVoteScale": 0.75
+  },
+  "developmentReceiptSha256": "fc38d22bb0168de4abfd77235bc99126577fca3f2c3ea997a23f35e22b6c590a",
+  "summary": {
+    "baseline": {
+      "gold": 315,
+      "correct": 160,
+      "false": 26,
+      "absentSourceEdges": 11,
+      "absentTargetEdges": 9,
+      "splitGoldEdges": 144,
+      "splitCorrectEdges": 39
+    },
+    "raw": {
+      "gold": 315,
+      "correct": 173,
+      "false": 26,
+      "absentSourceEdges": 11,
+      "absentTargetEdges": 9,
+      "splitGoldEdges": 144,
+      "splitCorrectEdges": 45
+    },
+    "centered": {
+      "gold": 315,
+      "correct": 221,
+      "false": 32,
+      "absentSourceEdges": 11,
+      "absentTargetEdges": 10,
+      "splitGoldEdges": 144,
+      "splitCorrectEdges": 82
+    },
+    "consensus": {
+      "gold": 315,
+      "correct": 166,
+      "false": 26,
+      "absentSourceEdges": 11,
+      "absentTargetEdges": 9,
+      "splitGoldEdges": 144,
+      "splitCorrectEdges": 44
+    },
+    "hybrid": {
+      "gold": 315,
+      "correct": 196,
+      "false": 28,
+      "absentSourceEdges": 12,
+      "absentTargetEdges": 10,
+      "splitGoldEdges": 144,
+      "splitCorrectEdges": 60
+    }
+  },
+  "safe": {
+    "baseline": true,
+    "raw": true,
+    "centered": false,
+    "consensus": true,
+    "hybrid": false
+  },
+  "strictGain": {
+    "baseline": false,
+    "raw": true,
+    "centered": true,
+    "consensus": true,
+    "hybrid": true
+  },
+  "hybridIncrementalSafety": false,
+  "hybridQualified": false,
+  "readerPromotion": false,
+  "cases": {
+    "DA/intact": {
+      "baseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "DA/targetOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "DA/sourceOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "DA/disjoint": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "DA/sourceMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 6
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      }
+    },
+    "DA/targetMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      }
+    },
+    "DA/sourceMergeTargetOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 3
+      }
+    },
+    "DA/targetMergeSourceOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 2
+      }
+    },
+    "DA/sourceMergeReversedTarget": {
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 6
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      }
+    },
+    "DA/targetMergePermutation": {
+      "baseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      }
+    },
+    "DA/sourceSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 3
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      }
+    },
+    "DA/targetSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      }
+    },
+    "DA/sourceSplitsTargetOmission": {
+      "baseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      }
+    },
+    "DA/targetSplitsPermutation": {
+      "baseline": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 9,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 10,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 5
+      }
+    },
+    "APr/intact": {
+      "baseline": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 7,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/targetOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/sourceOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 5,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/disjoint": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 0,
+        "correct": 0,
+        "false": 2,
+        "absentSourceEdges": 2,
+        "absentTargetEdges": 2,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/sourceMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr/targetMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/sourceMergeTargetOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 1,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr/targetMergeSourceOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 3,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/sourceMergeReversedTarget": {
+      "baseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr/targetMergePermutation": {
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr/sourceSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 6,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr/targetSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      }
+    },
+    "APr/sourceSplitsTargetOmission": {
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 4,
+        "false": 2,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr/targetSplitsPermutation": {
+      "baseline": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      }
+    },
+    "APr-deu/intact": {
+      "baseline": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr-deu/targetOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr-deu/sourceOmissions": {
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 5,
+        "false": 2,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 3,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr-deu/disjoint": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr-deu/sourceMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr-deu/targetMerges": {
+      "baseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 8,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      }
+    },
+    "APr-deu/sourceMergeTargetOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 2,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr-deu/targetMergeSourceOmission": {
+      "baseline": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "consensus": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 6,
+        "correct": 4,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 2,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr-deu/sourceMergeReversedTarget": {
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 3,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr-deu/targetMergePermutation": {
+      "baseline": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 6,
+        "false": 0,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 2
+      }
+    },
+    "APr-deu/sourceSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 4,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      }
+    },
+    "APr-deu/targetSplits": {
+      "baseline": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      }
+    },
+    "APr-deu/sourceSplitsTargetOmission": {
+      "baseline": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "centered": {
+        "gold": 8,
+        "correct": 7,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      },
+      "hybrid": {
+        "gold": 8,
+        "correct": 2,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 4,
+        "splitCorrectEdges": 1
+      }
+    },
+    "APr-deu/targetSplitsPermutation": {
+      "baseline": {
+        "gold": 11,
+        "correct": 5,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 1
+      },
+      "raw": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "centered": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      },
+      "consensus": {
+        "gold": 11,
+        "correct": 6,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 2
+      },
+      "hybrid": {
+        "gold": 11,
+        "correct": 8,
+        "false": 1,
+        "absentSourceEdges": 0,
+        "absentTargetEdges": 0,
+        "splitGoldEdges": 6,
+        "splitCorrectEdges": 4
+      }
+    },
+    "DA-vs-APr/cross-work": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 0,
+        "correct": 0,
+        "false": 3,
+        "absentSourceEdges": 3,
+        "absentTargetEdges": 3,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    },
+    "APr-vs-DA/cross-work": {
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "raw": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "centered": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "consensus": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      },
+      "hybrid": {
+        "gold": 0,
+        "correct": 0,
+        "false": 1,
+        "absentSourceEdges": 1,
+        "absentTargetEdges": 1,
+        "splitGoldEdges": 0,
+        "splitCorrectEdges": 0
+      }
+    }
+  }
+}

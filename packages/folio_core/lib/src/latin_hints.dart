@@ -4,6 +4,8 @@ import 'latin_verbs.dart';
 /// Independently written hints with optional Georges article identifiers.
 typedef LatinHint = ({String lemma, String gloss, String? article});
 
+const _philistine = ('Philistine', 'Philister', 'Philistin', null);
+
 // Keep proper names separate from common words with the same spelling
 // (notably Maria and the plural of mare). A name is not a person ID.
 const _names = <String, (String, String, String, String?)>{
@@ -129,6 +131,87 @@ const _names = <String, (String, String, String, String?)>{
     'Ismaël, nom de personne',
     '027780',
   ),
+  'Philisthiim': ('Philistines', 'Philister', 'Philistins', null),
+  'Philisthini': ('Philistines', 'Philister', 'Philistins', null),
+  'Philisthæus': _philistine,
+  'Philisthæa': ('Philistia, a region', 'Philistäa, Gebiet', 'Philistie, région', null),
+  'Manasses': (
+    'Manasseh, a person or tribe',
+    'Manasse, Person oder Stamm',
+    'Manassé, personne ou tribu',
+    null,
+  ),
+  'Joab': ('Joab, a personal name', 'Joab, Personenname', 'Joab, nom de personne', null),
+  'Galaad': (
+    'Gilead, a person or region',
+    'Gilead, Person oder Gebiet',
+    'Galaad, personne ou région',
+    null,
+  ),
+  'Ezechias': (
+    'Hezekiah, a personal name',
+    'Hiskija, Personenname',
+    'Ézéchias, nom de personne',
+    null,
+  ),
+  'Syria': ('Syria, a region', 'Syrien, Gebiet', 'Syrie, région', null),
+  'Nabuchodonosor': (
+    'Nebuchadnezzar, a royal name',
+    'Nebukadnezzar, Königsname',
+    'Nabuchodonosor, nom de roi',
+    '032808',
+  ),
+  'Elias': ('Elijah, a personal name', 'Elija, Personenname', 'Élie, nom de personne', '017549'),
+  'Eliam': ('Eliam, a personal name', 'Eliam, Personenname', 'Éliam, nom de personne', null),
+  'Ammon': (
+    'Ammon, a person or people',
+    'Ammon, Person oder Volk',
+    'Ammon, personne ou peuple',
+    null,
+  ),
+  'Absalom': (
+    'Absalom, a personal name',
+    'Abschalom, Personenname',
+    'Absalom, nom de personne',
+    '000209',
+  ),
+  'Chanaan': (
+    'Canaan, a person or land',
+    'Kanaan, Person oder Land',
+    'Canaan, personne ou pays',
+    null,
+  ),
+  'Jeroboam': ('Jeroboam, a royal name', 'Jerobeam, Königsname', 'Jéroboam, nom de roi', null),
+  'Achab': ('Ahab, a personal name', 'Ahab, Personenname', 'Achab, nom de personne', null),
+  'Tobias': ('Tobias or Tobiah', 'Tobias oder Tobija', 'Tobie ou Tobiya', null),
+  'Esau': ('Esau, brother of Jacob', 'Esau, Bruder Jakobs', 'Ésaü, frère de Jacob', null),
+  'Josaphat': (
+    'Jehoshaphat, a person or valley',
+    'Joschafat, Person oder Tal',
+    'Josaphat, personne ou vallée',
+    null,
+  ),
+  'Ruben': (
+    'Reuben, a person or tribe',
+    'Ruben, Person oder Stamm',
+    'Ruben, personne ou tribu',
+    null,
+  ),
+  'Gad': ('Gad, a person or tribe', 'Gad, Person oder Stamm', 'Gad, personne ou tribu', null),
+  'Hebron': (
+    'Hebron, a city or person',
+    'Hebron, Stadt oder Person',
+    'Hébron, ville ou personne',
+    null,
+  ),
+  'Dan': (
+    'Dan, a person, tribe or city',
+    'Dan, Person, Stamm oder Stadt',
+    'Dan, personne, tribu ou ville',
+    null,
+  ),
+  'Bethel': ('Bethel, a place', 'Bet-El, Ort', 'Béthel, lieu', null),
+  'Jericho': ('Jericho, a city', 'Jericho, Stadt', 'Jéricho, ville', '024028'),
 };
 final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): entry};
 
@@ -324,7 +407,7 @@ const _glosses = <String, (String, String, String, String?)>{
   ),
   'levita': ('Levite', 'Levit', 'lévite', null),
   'euphrates': ('Euphrates, a river', 'Euphrat, ein Fluss', 'Euphrate, fleuve', null),
-  'philisthæus': ('Philistine', 'Philister', 'Philistin', null),
+  'philisthæus': _philistine,
   'chananæus': ('Canaanite', 'Kanaaniter', 'Cananéen', null),
   'jebusæus': ('Jebusite', 'Jebusiter', 'Jébuséen', null),
   'hethæus': ('Hittite', 'Hetiter', 'Hittite', null),
