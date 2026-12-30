@@ -4,6 +4,31 @@ import 'latin_verbs.dart';
 import 'latin_verbs.g.dart' show latinLabels;
 
 final _patterns = _indexPatterns();
+final _medievalSegments = RegExp(r'[ct]i(?=[aeou])|ae|oe|e|y|i');
+
+Iterable<String> _medievalVariants(String key) sync* {
+  // Generate only one change per candidate. Longer segments take precedence
+  // so an already written diphthong does not gain a second vowel.
+  for (final match in _medievalSegments.allMatches(key)) {
+    final replacements = switch (match[0]) {
+      'ci' => const ['ti'],
+      'ti' => const ['ci'],
+      'ae' || 'oe' => const ['e'],
+      'e' => const ['ae', 'oe'],
+      'y' => const ['i'],
+      'i' => const ['y'],
+      _ => const <String>[],
+    };
+    for (final replacement in replacements) {
+      yield key.replaceRange(match.start, match.end, replacement);
+    }
+  }
+  if (key.startsWith('h')) {
+    yield key.substring(1);
+  } else if ('aeiouy'.contains(key[0])) {
+    yield 'h$key';
+  }
+}
 
 Map<String, List<(String, String, String, int)>> _indexPatterns() {
   final labels = latinLabels.trim().split('\n');
@@ -43,6 +68,18 @@ List<LatinHypothesis> latinHypotheses(String word) {
     }
   }
   if (guesses.isNotEmpty) return guesses.take(8).toList();
+  // The broader spelling search needs agreement across dictionary hits.
+  // Keep the inflection alternatives for that lemma.
+  final restored = <LatinHypothesis>{};
+  final restoredLemmas = <String>{};
+  for (final variant in _medievalVariants(key).toSet().difference(variants)) {
+    for (final reading in latinReadings(variant)) {
+      if (reading.pos == 'name') continue;
+      restoredLemmas.add(fold(reading.lemma, 'la'));
+      restored.add((reading: reading, variant: variant, support: null));
+    }
+  }
+  if (restoredLemmas.length == 1) return restored.take(8).toList();
   // The longest supported ending wins. The learner only emits rewrites
   // with at least 30 distinct supporting lemmas and one citation ending.
   if (word.length != key.length) return const [];

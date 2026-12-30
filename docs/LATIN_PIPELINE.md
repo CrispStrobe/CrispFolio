@@ -10,8 +10,9 @@ It has 477 records, 14 paradigms and 1,107 form readings. Of the records,
 164 have original English, French and German glosses.
 
 If no entry matches, the reader labels spelling-based hypotheses separately.
-It tries a single spelling change, such as medieval *ci* for *ti* before
-a vowel, and then the longest supported ending. A generator learns the
+After established variants, the [broader medieval spelling search](LATIN_HYPOTHESES.md)
+requires one substitution and agreement on a single lemma among eligible
+dictionary hits. The longest supported ending supplies the fallback. A generator learns the
 ending, restored lemma ending and grammatical label from WORDS. Each
 distinct lemma has one vote per rule. The 3,337 retained rules have at
 least 30 supporting lemmas for the strongest reading, one citation ending
@@ -56,7 +57,7 @@ The rare stem index and the spelling, case and vowel models occupy
 250,755 bytes of generated Dart source before compilation. The pinned
 case model regenerates byte for byte from the archive.
 
-The following results use six UD Latin r2.14 test files. Each match
+The following baseline results use six UD Latin r2.14 test files. Each match
 requires the first lemma after Latin folding and all supplied values for
 case, gender, number, person, mood, voice and tense. The denominator
 includes only words with at least one such feature. Each column uses the
@@ -81,6 +82,12 @@ The rare index supplied candidates for 388 previously uncovered tokens.
 the reference lemma for 656 of 1,129 proposed tokens and all selected
 features with the lemma for 545. In LLCT only 314 of 677 proposed tokens
 included the expected lemma. A plausible ending is weak evidence.
+
+The [case audit](LATIN_CASE_AUDIT.md) accounts for all 15 losses.
+The [expanded spelling search](LATIN_HYPOTHESES.md) now recovers 960
+lemmas and 744 strict matches across 1,455 proposals, with lower lemma
+precision on four corpora. The [additional evaluation](LATIN_HOLDOUT.md)
+covers two more Seneca plays and four sixth-century prose samples.
 
 The syntax comparison below starts with the new offline order. It retains
 only sentences with exactly matching tokenization and uses strict labels.

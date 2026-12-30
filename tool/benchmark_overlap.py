@@ -77,6 +77,10 @@ def summarize(rows, consensus=False):
             from semantic_consensus import recover_consensus
             prior = result
             result = recover_consensus(prior, clean(small), clean(big), path, prob, large, post)
+        if consensus == "rescue":
+            from semantic_rescue import rescue
+            prior = result
+            result = rescue(prior, clean(small), clean(big), path, prob, large, post)
         row = compare(gold, prior, result)
         left = Counter(i for i, _ in gold)
         right = Counter(j for _, j in gold)
@@ -147,6 +151,8 @@ def main():
         parser.add_argument(name, type=Path)
     parser.add_argument("--workers", type=int, default=1)
     parser.add_argument("--consensus", action="store_true")
+    parser.add_argument("--rescue", dest="consensus", action="store_const", const="rescue",
+                        help="Measure candidate recovery against the consensus baseline")
     args = parser.parse_args()
     panels = [("relative", args.relative, EXPECTED), ("wide", args.wide, WIDE),
               ("wide/confirmation", args.wide/"confirmation", CONFIRM),
