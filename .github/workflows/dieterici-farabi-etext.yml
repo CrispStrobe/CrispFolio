@@ -1,0 +1,35 @@
+name: Extract public-domain Dieterici al-Farabi edition
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths:
+      - 'tool/acquire_dieterici_farabi.py'
+      - '.github/workflows/dieterici-farabi-etext.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-etext-dieterici
+  cancel-in-progress: false
+jobs:
+  extract:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[dieterici]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends poppler-utils tesseract-ocr tesseract-ocr-deu tesseract-ocr-frk
+      - name: Acquire, extract and screen the German translation
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/acquire_dieterici_farabi.py --publish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dieterici-review
+          path: dieterici-report

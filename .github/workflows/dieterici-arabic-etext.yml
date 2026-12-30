@@ -1,0 +1,29 @@
+name: Recover Arabic Dieterici editions as e-text
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths:
+      - 'tool/acquire_dieterici_arabic.py'
+      - '.github/workflows/dieterici-arabic-etext.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  acquire:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - run: python3 -m unittest discover -s tool -p test_acquire_dieterici_arabic.py
+      - name: Recover provider OCR and publish only screened editions
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/acquire_dieterici_arabic.py --publish
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dieterici-arabic-receipts
+          path: dieterici-arabic-report
