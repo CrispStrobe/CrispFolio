@@ -1,0 +1,211 @@
+[
+  {
+    "ar": "alcorpus-abeng-simplmed.ar",
+    "la": "alcorpus-abeng-simplmed.la",
+    "author": "Ibn Wāfid",
+    "translator": [
+      "Simon of Genoa"
+    ]
+  },
+  {
+    "ar": "alcorpus-albat-stellarum.ar",
+    "la": "alcorpus-albat-stellarum.la",
+    "author": "al-Battānī",
+    "translator": [
+      "Plato of Tivoli"
+    ]
+  },
+  {
+    "ar": "alcorpus-albu-abbr.ar",
+    "la": "alcorpus-albu-abbr.la",
+    "author": "Abū Maʿšar",
+    "translator": [
+      "Adelard of Bath"
+    ]
+  },
+  {
+    "ar": "alcorpus-albu-coni.ar",
+    "la": "alcorpus-albu-coni.la",
+    "author": "Abū Maʿšar",
+    "translator": [
+      "anonymous, surely John of Seville"
+    ]
+  },
+  {
+    "ar": "alcorpus-albu-intro.ar",
+    "la": "alcorpus-albu-intro-her.la",
+    "author": "Abū Maʿšar",
+    "translator": [
+      "Hermann of Carinthia"
+    ]
+  },
+  {
+    "ar": "alcorpus-albucasis-chirurgia.ar",
+    "la": "alcorpus-albucasis-chirurgia.la",
+    "author": "Abū l-Qāsim Ḫalaf al-Zahrāwī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-alcab-intro.ar",
+    "la": "alcorpus-alcab-intro.la",
+    "author": "al-Qabīṣī",
+    "translator": [
+      "John of Seville"
+    ]
+  },
+  {
+    "ar": "alcorpus-alex-sens.ar",
+    "la": "alcorpus-alex-sens.la",
+    "author": "Alexander of Aphrodisias",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-alpet-celorum.ar",
+    "la": "alcorpus-alpet-celorum.la",
+    "author": "al-Biṭrūǧī",
+    "translator": [
+      "Michael Scot",
+      "Abuteus Levites"
+    ]
+  },
+  {
+    "ar": "alcorpus-fara-int.ar",
+    "la": "alcorpus-fara-int.la",
+    "author": "al-Fārābī",
+    "translator": [
+      "anonymous, surely Dominicus Gundisalvi"
+    ]
+  },
+  {
+    "ar": "alcorpus-fara-scien.ar",
+    "la": "alcorpus-fara-scien-gc.la",
+    "author": "al-Fārābī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-gazali-maqasid.ar",
+    "la": "alcorpus-gazali-maqasid.la",
+    "author": "al-Ġazālī",
+    "translator": [
+      "Dominicus Gundisalvi"
+    ]
+  },
+  {
+    "ar": "alcorpus-ibntum-unione.ar",
+    "la": "alcorpus-ibntum-unione.la",
+    "author": "Ibn Tūmart",
+    "translator": [
+      "Mark of Toledo"
+    ]
+  },
+  {
+    "ar": "alcorpus-jazzar-obl.ar",
+    "la": "alcorpus-jazzar-obl.la",
+    "author": "Ibn al-Ǧazzār",
+    "translator": [
+      "Constantine the African"
+    ]
+  },
+  {
+    "ar": "alcorpus-juzjani-prol.ar",
+    "la": "alcorpus-juzjani-prol.la",
+    "author": "al-Ǧūzǧānī",
+    "translator": [
+      "Avendauth"
+    ]
+  },
+  {
+    "ar": "alcorpus-kindi-grad.ar",
+    "la": "alcorpus-kindi-grad.la",
+    "author": "al-Kindī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-kindi-int.ar",
+    "la": "alcorpus-kindi-int-dg.la",
+    "author": "al-Kindī",
+    "translator": [
+      "anonymous, probably Dominicus Gundisalvi"
+    ]
+  },
+  {
+    "ar": "alcorpus-kindi-som.ar",
+    "la": "alcorpus-kindi-som.la",
+    "author": "al-Kindī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-nico-plan.ar",
+    "la": "alcorpus-nico-plan.la",
+    "author": "Nicolaus Damascenus",
+    "translator": [
+      "Alfred of Shareshill"
+    ]
+  },
+  {
+    "ar": "alcorpus-ps-aris-caus.ar",
+    "la": "alcorpus-ps-aris-caus.la",
+    "author": "anonymous (Ps.-Aristotle)",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-ps-fara-flos.ar",
+    "la": "alcorpus-ps-fara-flos.la",
+    "author": "anonymous (Ps.-Alfarabi, Ps.-Avicenna)",
+    "translator": [
+      "anonymous, surely Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-rhaz-alman.ar",
+    "la": "alcorpus-rhaz-alman-b.la",
+    "author": "Ibn Zakarīyāʾ al-Rāzī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-rhaz-aph.ar",
+    "la": "alcorpus-rhaz-aph.la",
+    "author": "Ibn Zakarīyāʾ al-Rāzī",
+    "translator": [
+      "Giles of Santarem"
+    ]
+  },
+  {
+    "ar": "alcorpus-rhaz-intro.ar",
+    "la": "alcorpus-rhaz-intro.la",
+    "author": "Ibn Zakarīyāʾ al-Rāzī",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-theod-habit.ar",
+    "la": "alcorpus-theod-habit.la",
+    "author": "Theodosius of Bithynia",
+    "translator": [
+      "Gerard of Cremona"
+    ]
+  },
+  {
+    "ar": "alcorpus-zahel-elect.ar",
+    "la": "alcorpus-zahel-elect.la",
+    "author": "Sahl ibn Bišr",
+    "translator": [
+      "anonymous"
+    ]
+  }
+]

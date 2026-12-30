@@ -23,6 +23,14 @@ def astronomy(directory, *, paired=False, child_swaps=False):
     if audit["manifestSha256"] != FRESH:
         raise ValueError("Unexpected panel")
     policy = json.loads((RECEIPTS / "window-splits-qualification.json").read_bytes())["policy"]
+    for name, case, s, t in astronomy_cases(m, v, paired=paired, child_swaps=child_swaps):
+        base = predict_wide(s, t, predict(s, t, policy)["votes2"])["relative"]
+        gold = {(i, j) for i, (r, _) in enumerate(s) for j, (u, _) in enumerate(t) if r & u}
+        yield name, case, gold, base, features(s, t), [len(z) for _, z in s], [len(z) for _, z in t]
+
+
+
+def astronomy_cases(m, v, *, paired=False, child_swaps=False):
     works = {}
     for name, (left, right) in m["panels"].items():
         a = [(frozenset(ref), v[ids]) for ref, ids in zip(REFS[name], left, strict=True)]
@@ -42,9 +50,7 @@ def astronomy(directory, *, paired=False, child_swaps=False):
             tests = [(f"childSwap-{i}", a[:i]+[a[i+1], a[i]]+a[i+2:], b)
                      for i in range(len(a)-1)]
         for case, s, t in tests:
-            base = predict_wide(s, t, predict(s, t, policy)["votes2"])["relative"]
-            gold = {(i, j) for i, (r, _) in enumerate(s) for j, (u, _) in enumerate(t) if r & u}
-            yield name, case, gold, base, features(s, t), [len(z) for _, z in s], [len(z) for _, z in t]
+            yield name, case, s, t
 
 
 def evaluate(rows):
