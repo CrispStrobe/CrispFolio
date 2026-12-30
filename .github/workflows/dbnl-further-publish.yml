@@ -1,0 +1,90 @@
+name: Publish 16 reviewed historical DBNL readings
+on:
+  push:
+    branches: [corpus/dbnl-further-16-20261230]
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: PYTHONPATH=tool python -m unittest test_scholarly_etext_dbnl_further test_scholarly_etexts
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Fetch exact reviewed public XML and individual reuse statements
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, time, urllib.error
+          sys.path.insert(0,'tool')
+          from mirror_scholarly_etexts import get, sha, xml, check_grant
+          cache=pathlib.Path('/tmp/dbnl-further');cache.mkdir(exist_ok=True)
+          audit=json.load(open('tool/scholarly_etext_dbnl-further_audit.json'))
+          editions=audit['editions']
+          if len(editions)!=16 or len({e['cache'] for e in editions})!=16:
+              raise ValueError('not the reviewed DBNL batch')
+          def fetch(name,url):
+              p=cache/name
+              if p.exists():return p.read_bytes()
+              for attempt in range(3):
+                  try:
+                      data=get(url);break
+                  except urllib.error.HTTPError as ex:
+                      if ex.code not in (429,503) or attempt==2:raise
+                      time.sleep(30*(attempt+1))
+              p.write_bytes(data);time.sleep(2)
+              return data
+          for item in editions:
+              data=fetch(item['cache'],item['url'])
+              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
+                  raise ValueError('source changed: '+item['id'])
+              rights=fetch(item['rights_cache'],item['rights_evidence'])
+              source_id=item['rights_evidence'].split('id=')[-1]
+              if b'<h2>Auteursrechtvrij</h2>' not in rights or ('/tekst/'+source_id+'_01/').encode() not in rights:
+                  raise ValueError('reuse page title/identity changed: '+item['id'])
+              check_grant(xml(data,'dbnl'),item,rights)
+              print('Verified exact source and current unrestricted reuse statement:',item['id'],flush=True)
+          PY
+      - name: Reconcile exact reviewed witnesses against current HF catalogue
+        run: |
+          PYTHONPATH=tool python - <<'PY'
+          import json, pathlib
+          from huggingface_hub import HfApi, hf_hub_download
+          from mirror_scholarly_etexts import acquire, REPO, TABLES, load_jsonl
+          from mirror_medieval_priority import merge
+          audit=json.load(open('tool/scholarly_etext_dbnl-further_audit.json'))
+          rows=acquire(audit,pathlib.Path('/tmp/dbnl-further'))
+          head=HfApi().repo_info(REPO,repo_type='dataset').sha
+          def read(path):
+              return load_jsonl(pathlib.Path(hf_hub_download(REPO,path,repo_type='dataset',revision=head)).read_bytes())
+          tables={t:read(f'catalog/{t}.jsonl') for t in TABLES}
+          manifest=read('manifest.jsonl')
+          prev=list(tables['variants'].values())
+          for common,v,_ in rows:
+              if any(v[k] == old.get(k) for old in prev for k in ('path','source_sha256','uncompressed_sha256','reader_id')):
+                  raise ValueError('existing scholarly witness '+v['reader_id'])
+              if any(common[2]['url']==old.get('url') for old in tables['sources'].values()):
+                  raise ValueError('existing source edition '+v['reader_id'])
+          merge(tables,manifest,rows)
+          print('Disjoint exact witnesses and collision-free merge:',len(rows),head)
+          PY
+      - name: Publish reviewed payloads and verify exact immutable revision
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_scholarly_etexts.py --batch dbnl-further --cached /tmp/dbnl-further --publish --integrate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbnl-further-published-pins
+          path: |
+            tool/scholarly_etext_dbnl-further_published.json
+            tool/scholarly_etext_dbnl-further_receipt.json
+          retention-days: 7
