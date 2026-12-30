@@ -42,7 +42,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **PANE-02** Check study headings, hidden-section recovery, focus and reorder announcements on physical screen readers. Audit citations, variants, chapter notes and the distinction between manual corrections, editorial readings and predictions on real editions in all five presets.
 - [ ] **PAR-01** Verify passage restoration after changing font size and orientation on physical tablets. Evaluate word-level bookmarks inside very long paragraphs and independent positions for more than two panes.
-- [ ] **PAR-02** Bidirectional word links: verify stale alignments and reinstalls on physical devices (`_Counterparts` bidirectional multiword highlighting/edits, `Reviewed`/`Editorial`/`Automatic` link-origin badges, `_Renderings` frequency-count jump-to-occurrence, and unequal-division widget tests in `app/test/par02_word_links_test.dart` are shipped; coordinate with `EVD-01/02/06`).
+- [ ] **PAR-02** Verify bidirectional word links after edition updates and reinstalls on physical devices. Check stale alignment warnings alongside EVD-01, EVD-02 and EVD-06.
 - [ ] **FAC-01 / FAC-02** Facsimile & multi-display sync: verify printed page, folio side, and region offsets against independent facsimiles; keep OCR overlay corrections separate from sources; test linked pan/zoom across two physical displays (rotated scans, missing pages, low memory, fully offline).
 - [ ] **MED-32** Verify citation links and highlighted scan regions against real IIIF v2/v3 manuscript manifests on physical displays.
 - [ ] **MED-33** Combine lemma concordances with quotation and paraphrase search across editions. Review proposed parallels in scholastic corpora for evidence of dependence.
@@ -62,7 +62,7 @@ Active, scoped work ahead for CrispFolio.
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
 - [ ] **EVD-01** Test multiword highlighting with screen readers, large type, and mixed scripts; verify alternative translations against decoder scores and flag omissions/additions only with independent evidence.
-- [ ] **EVD-02** Verify alignment-exchange import/export and reinstall/conflict merges on physical devices (`AlignmentExchangeDocument` supporting many-to-many & unaligned paragraph/sentence/word spans, provenance, reader-edit-preserving merges, `buildCorrectedLinkLayer`, `toLinkChanges`, `folio alignment-export` CLI/MCP, `Shelf.exportAlignmentExchange`/`importAlignmentExchange`, `ExportPage` JSON export/import UI with conflict-policy toggle, and automated reinstall/conflict tests in `app/test/alignment_exchange_ui_test.dart` are shipped).
+- [ ] **EVD-02** Verify alignment import, export, reinstallation and conflicting edits on physical devices.
 - [ ] **EVD-03** Measure grammatical case endings separately from visible final-mark counts; distinguish editorial/generated/reviewed marks and combine century/genre/author/transcription metadata with catalogue filters.
 - [ ] **EVD-05** Extend Arabic vocalization review to individual signs within scored letter clusters where supported, keeping original code points immutable and gating training exports on rights/consent.
 - [ ] **EVD-06** Synchronize switchable original, vocalized, DIN 31635, historical Latin, modern, and machine translations with morphology, dictionaries, commentary, and variants across RTL/LTR toggles and narrow screens.
@@ -171,7 +171,7 @@ Follow [`docs/EARLY_ISLAMIC_WORKS.md`](docs/EARLY_ISLAMIC_WORKS.md). Check permi
 - [ ] **EIW-07** Store the 435 MB Leiden Or. 298 mirror in separate facsimile storage; check line anchors for PERF 731, PERF 665, and Raqqāda before promoting passage candidates and record image rights.
 - [ ] **EIW-08** Review 154 proposed verse links to physical objects and extend to hadith and other passages.
 - [ ] **EIW-09** Check quotation spans and recensions for al-Warrāq, al-Rassī, and al-Ǧāḥiẓ; separate bibliographic references from fragments.
-- [ ] **EIW-10** Add a geographic coordinate map once catalogue records carry holding coordinates (AH/CE conversion, uncertain-date & preservation filters, half-century timeline, and holding-region distribution are shipped in `QuranWitnessIndex` and `EiwWitnessPage`).
+- [ ] **EIW-10** Add a geographic map when holding coordinates become available.
 - [ ] **EIW-11** Test incremental catalogue updates with existing downloads so installed editions and source pins stay intact.
 
 ### Arabic–Latin, Classical Arabic & Persian
@@ -185,7 +185,6 @@ Follow [`docs/EARLY_ISLAMIC_WORKS.md`](docs/EARLY_ISLAMIC_WORKS.md). Check permi
 - [ ] **ALC-12 — ALGloss:** Audit Arabic and Latin Glossary export and per-source rights. Link externally until an explicit redistribution grant is verified; do not copy unknown-license content or modern editorial glosses into the corpus.
 - [ ] **ALC-13 — Editorial apparatus:** Audit website TEI against archived XML for page/line coordinates, variant readings, corrections and witnesses. Preserve original TEI and offer optional scholarly metadata only with verified rights and stable edition anchoring.
 - [ ] **ALC-14 — DARE and Hebrew transmission:** Audit DARE text editions, Hebrew translations and supercommentaries, prioritizing missing Ibn Rušd counterparts and third-language pathways; add metadata links first, then eligible e-texts with exact edition attribution.
-- [x] **ALC-15 — Release monitoring:** Shipped deterministic local change detection and rights-drift monitoring (`tool/alcorpus_release_monitor.py` + `tool/test_alcorpus_release_monitor.py`), comparing stable IDs and renamed editions (by SHA-256/URL/metadata fingerprints) and reporting additions, deletions, field/digest diffs, and licence/tier drift without auto-publishing.
 
 - [ ] **ALC-01 / 03 / 04 / 05** Verify Arabic–Latin work groupings under partial downloads and review two unmatched Arabic works ([`docs/ALCORPUS.md`](docs/ALCORPUS.md)); extend the marks audit to the remaining 32 Arabic editions (prose/verse/paratext separately); verify [chapter correspondences](docs/alcorpus-chapters.md) and [twelve heading pairs](docs/alcorpus-terms.md) against cited passages.
 - [ ] **EVD-04** Acquire edited 10th–19th-century Arabic prose with independent Latin/English/German/French parallels (philosophy, kalām, uṣūl al-fiqh, Christian-Arabic, dictionaries/biographies).
@@ -220,7 +219,7 @@ Prefer edited, proofread, or diplomatic full e-texts; never count a facsimile, m
 ### Biblical, Apocrypha & Church History
 
 - [ ] **Biblical coverage & browser ZIP install:** Verify local publisher-ZIP installation, cancellation, replacement protection, and store rules in a browser; fill book/numbering gaps in [`docs/BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md); revisit Turkish/Burmese editions if clear rights appear.
-- [ ] **BIB-06–15** Review remaining OCP editions & TEI apparatus (`BIB-06`); shipped `BIB-07` canon/tradition metadata (`BibleCanon`, `BibleSection`, `PsalmNumberingTradition`, `classifyBibleBooks`, `classifyBiblePack` in `packages/folio_core/lib/src/bible_canon.dart`, wired into `app/lib/data/bible_editions.dart`); acquire Christian apocrypha/Nag Hammadi (`BIB-08`), expose cross-edition concordance & lexical links in reader (`BIB-09`), add Hebrew–Greek LXX lexical correspondences (`BIB-10`), and expand manuscript transcriptions, ancient versions, syntax, commentaries, and historical concordances (`BIB-11–15`).
+- [ ] **BIB-06, BIB-08–15** Review remaining OCP editions and their TEI apparatus. Acquire Christian apocrypha and Nag Hammadi texts. Expose cross-edition concordances and lexical links, including Hebrew–Greek Septuagint correspondences. Expand manuscript transcriptions, ancient versions, syntax, commentaries and historical concordances.
 - [ ] **ECC-01–07** Collate Friedberg II & promulgation bulls against print (`ECC-01`); audit church narratives/creeds/councils (`ECC-02`); collate 1917 canons, *Liber extra* links, and distinguish *Corpus iuris canonici* from 1917/1983 Codices (`ECC-03`); acquire/verify French translations (`ECC-05`); audit unlinked headings & Bachofen/Woywod copies in [`docs/cic1917/README.md`](docs/cic1917/README.md) (`ECC-06`); check Chanut’s untranscribed pages & Trent closing documents (`ECC-07`).
 
 ### Classical Greek, Aristotle, Vetera Novis & Sanskrit

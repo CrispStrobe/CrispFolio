@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Added 41 more verified Textor witnesses. The Bible edition browser now
+  identifies canon, book order and Psalm numbering traditions (BIB-07).
+  Word links distinguish reviewed, editorial and automatic evidence. Readers
+  can follow a rendering to its occurrences and edit multiword links in
+  either direction (PAR-02).
+- Added local ALCorpus monitoring for changes to editions, file digests and
+  rights (ALC-15). The Quran witness browser includes calendar conversion,
+  uncertain-date and preservation filters, a timeline and regional counts.
+
 - **BIB-07, ALC-15, and main CI fixes.**
   Added [`BibleCanon`](../packages/folio_core/lib/src/bible_canon.dart), `BibleSection`,
   `PsalmNumberingTradition`, `canonBookOrder`, `classifyBibleBooks`, and `classifyBiblePack`
