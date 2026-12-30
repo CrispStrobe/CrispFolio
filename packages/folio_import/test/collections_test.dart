@@ -44,15 +44,16 @@ void main() {
     expect(collection.title, 'Scholarly historical e-texts');
     expect(collection.about, contains('labelled historical translations'));
     final works = await worksOf(collection);
-    expect(works, hasLength(367));
+    expect(works, hasLength(383));
     expect(works.map((w) => w.id).toSet(), hasLength(works.length));
     final ilias = works.singleWhere((w) => w.id == 'scholarly-etexts.croala-kunic-r-ilias-libri');
     expect(ilias.language, 'la');
     expect(ilias.edition, contains('Cunichius'));
-    expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
+    expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm', 'gml'});
     expect(works.where((w) => w.language == 'la'), hasLength(110));
-    expect(works.where((w) => w.language == 'dum'), hasLength(41));
+    expect(works.where((w) => w.language == 'dum'), hasLength(56));
     expect(works.where((w) => w.language == 'enm'), hasLength(216));
+    expect(works.where((w) => w.language == 'gml'), hasLength(1));
     for (final work in works) {
       final [path, revision, digest] = work.place.split('|');
       final entry = collection.entry(work);
