@@ -212,8 +212,8 @@ composition and ignoring punctuation. Windows never cross source rows.
 
 The 9,444 shared windows support 2,944 candidate row pairs across 2,929 Exocortex lines and
 1,461 GLTP rows. Of those pairs, 2,907 share a section number. The separate GLTP appendix
-heading accounts for 36 shifted pairs in Exocortex sections 86–88. A single section 83 to 75
-match needs inspection. These counts describe textual overlap. They do not measure OCR accuracy
+heading accounts for 36 shifted pairs in Exocortex sections 86–88. The isolated section 83 to 75
+match was rejected after contextual review. These counts describe textual overlap. They do not measure OCR accuracy
 or establish interchangeable row identifiers. No mixed-licence text is produced.
 
 ### Comparing the four parallel teaching texts
@@ -236,3 +236,38 @@ has at least two matching windows and exactly one target row. Windows may overla
 Several digital lines may belong to one paragraph. The reference number is never
 used as evidence of agreement. In particular 28 Farnell candidates lead to suffixed
 GLTP rows. No reader text or cross-edition mastery data is exported.
+
+### Full-line review of the four teaching texts
+
+Add `--review` to the comparison command for counts, and `--links` for the
+individual decisions. The default comparison remains unchanged. The review
+checks whether all unique anchors imply the same word offset, then compares
+every Greek token on the digital line at that offset. A match can extend into
+one immediately adjacent GLTP row within the same section. No intervening
+row may be skipped. An exact match reports `target_span` as starting and
+ending [reference, token offset] pairs, zero-based and end-exclusive.
+Offsets count Greek tokens only. Punctuation and non-Greek text are ignored.
+
+| Edition | Exact in one row | Exact across two | Marks only | Other token differences | Unresolved boundary | Conflicting offsets |
+|---|---:|---:|---:|---:|---:|---:|
+| Rouse | 1,571 | 373 | 156 | 218 | 67 | 1 |
+| Edwards | 581 | 0 | 19 | 6 | 0 | 0 |
+| Morice | 2,131 | 0 | 333 | 83 | 0 | 1 |
+| Farnell | 697 | 0 | 81 | 173 | 0 | 0 |
+| Total | 4,980 | 373 | 589 | 480 | 67 | 2 |
+
+The four digest-verified comparisons yielded 5,353 exact lines out of 6,491
+candidates. No spans crossed or overlapped in source order. The order check
+uses the matched anchor extent for unresolved lines and flags both sides of
+a conflict. Removing combining marks is diagnostic only. The 1,138 remaining
+lines require editorial review. No link establishes a lexical sense or transfers
+mastery. The counts measure agreement between transcriptions, not accuracy
+against print.
+
+Inspection of the two offset conflicts found a repeated noun in GLTP Rouse
+9.1.2.text relative to line 9.162 and an extra article in Morice line
+214.2463 relative to GLTP 123.00.213. Neither reading was corrected.
+The isolated Rouse 83.3029 → 75.1.1.text window is a false match outside
+the candidate set. The surrounding lines describe a horse race in section
+83, while section 75 describes a hunt. The repeated phrase has an accent
+variant in GLTP 83.1.1.text.

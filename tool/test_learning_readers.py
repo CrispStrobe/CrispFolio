@@ -39,3 +39,40 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(compare(a, ["1.1\tα β γ δ έ ζ"])["distinct_reader_lines"], 0)
         with self.assertRaises(ValueError):
             list(numbered(["1 a", "1 b", "1~2 c"], " "))
+
+    def test_full_line_review(self):
+        target = ["1.1 α β γ δ ε ζ", "1.2 η θ ι κ λ μ", "2.1 ν ξ ο π ρ σ"]
+        for words, expected, span in [
+            ("α β γ δ ε ζ", "exact", [["1.1", 0], ["1.1", 6]]),
+            ("α β γ δ ε ζ η θ", "exact_split", [["1.1", 0], ["1.2", 2]]),
+            ("ζ η θ ι κ λ μ", "exact_split", [["1.1", 5], ["1.2", 6]]),
+            ("α β γ δ ε ζ ή", "row_boundary", None),
+            ("η θ ι κ λ μ ν", "row_boundary", None),
+            ("σ α β γ δ ε ζ", "row_boundary", None),
+        ]:
+            with self.subTest(words=words):
+                links = []
+                stats = compare(target, ["99.1\t" + words], links, review=True)
+                self.assertEqual(stats["agreement"], {expected: 1})
+                self.assertEqual(links[0].get("target_span"), span)
+                self.assertEqual(stats["exact_in_order"], int(span is not None))
+
+    def test_partial_and_displaced_hits(self):
+        a, b = "α β γ δ ε ζ", "η θ ι κ λ μ"
+        target = [f"1 {a} {b}"]
+        stats = compare(target, [f"1\t{a} ή"], review=True)
+        self.assertEqual(stats["agreement"], {"marks_only": 1})
+        self.assertEqual(stats["exact_in_order"], 0)
+        stats = compare(target, [f"1\t{a} ξ"], review=True)
+        self.assertEqual(stats["agreement"], {"partial": 1})
+        stats = compare(target, [f"1\t{a} ξ {b}"], review=True)
+        self.assertEqual(stats["agreement"], {"inconsistent_offsets": 1})
+        self.assertEqual(stats["exact_in_order"], 0)
+
+    def test_both_sides_of_crossings_and_overlaps(self):
+        a, b, c = "α β γ δ ε ζ", "η θ ι κ λ μ", "ν ξ ο π ρ σ"
+        target = [f"1 {a} {b} {c}"]
+        for lines, conflicts in [([a, b, c], 0), ([c, a, b], 3), ([a + " η", b], 2)]:
+            stats = compare(target, [f"{i}\t{s}" for i, s in enumerate(lines)], review=True)
+            self.assertEqual(stats["order_conflicts"], conflicts)
+            self.assertEqual(stats["exact_in_order"], len(lines) - conflicts)

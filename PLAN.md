@@ -139,7 +139,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 - [ ] **LEARN-05** Review further sense-specific evidence while keeping spelling-only matches separate.
 - [ ] **LEARN-06** Evaluate teaching outcomes on independent learners.
 - [ ] **LEARN-07** Test Apple builds, backgrounding, and audible speech playback on handsets.
-- [ ] **LEARN-08** Review the 6,491 cross-edition candidates; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
+- [ ] **LEARN-08** Adjudicate [1,138 unresolved lines](docs/LEARNING.md#full-line-review-of-the-four-teaching-texts) after 5,353 exact Greek-token matches among 6,491 candidates; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
 - [ ] **LEARN-09** Measure end-to-end saves and OS eviction on physical hardware.
 
 ---
