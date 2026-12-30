@@ -869,6 +869,8 @@ def scta():
         if key in pins:
             yield pins.pop(key)
     yield from pins.values()
+    if os.path.exists(HERE + '/tool/hallberg_scta_reader.json'):
+        yield from runpy.run_path(HERE + '/tool/hallberg_reader_index.py')['rows']('scta')
 
 
 def patrologia_latina_migne():
