@@ -102,6 +102,27 @@ void main() {
     expect(first(Pack.open(withReading(p, [1], 'كُلٍّ')), 2)['diac'], 'بَلْدَةٌ');
     expect(first(Pack.open(withReading(p, [2], 'بَلْدَةٌ')), 0)['diac'], 'فِيَّ');
   });
+  test('a hundred or thousand governs a singular genitive time unit', () {
+    const hundred = (
+      'مئة',
+      [
+        {'diac': 'مِئَةٍ', 'lex': 'مِئَة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+        {'diac': 'مِئَةِ', 'lex': 'مِئَة', 'pos': 'noun_num', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    const year = (
+      'سنة',
+      [
+        {'diac': 'سُنَّةٍ', 'lex': 'سُنَّة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+        {'diac': 'سَنَةٍ', 'lex': 'سَنَة', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    final p = _phrase([inside, every, hundred, year]);
+    expect(first(p, 2)['diac'], 'مِئَةِ');
+    expect(first(p, 3)['diac'], 'سَنَةٍ');
+    expect(first(Pack.open(withReading(p, [3], 'سُنَّةٍ')), 2)['diac'], 'مِئَةٍ');
+  });
+
   test('a partitive supports a new quantified clause without punctuation', () {
     const andEvery = (
       'وكل',

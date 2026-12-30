@@ -2,6 +2,9 @@ part of '../commands.dart';
 
 const _quantifiers = {'كل', 'وكل', 'لكل', 'غير'};
 
+const _hundredsAndThousands = {'مئة': 'مِئَة', 'مائة': 'مِائَة', 'ألف': 'أَلْف'};
+const _countedPeriods = {'سنة': 'سَنَة', 'عام': 'عَام', 'يوم': 'يَوْم', 'شهر': 'شَهْر'};
+
 // The construct head loses tanwin and receives case from its own governor.
 // Its complement is genitive and can itself be indefinite (في كلِّ عصرٍ).
 int _quantifierReading(
@@ -59,7 +62,7 @@ int _quantifierReading(
   }
 
   final isPartitive = partitive();
-  if (token == right + 1 && !isPartitive) return -1;
+
   int preposition = -1;
   String ending;
   if (surface == 'لكل') {
@@ -133,6 +136,34 @@ int _quantifierReading(
   final fixed = selected(right);
   final noun = _firstArabicReading(word, list, fixed);
   if (noun == null) return -1;
+  // In كل ألف سنة the numeral is itself a construct head. Both
+  // genitives must be available before displacing e.g. سُنَّة (custom).
+  final number = _hundredsAndThousands[word];
+  if (!other && number != null && joined(right)) {
+    final unit = right + 1;
+    final period = _countedPeriods[text.value(unit)];
+    if (period == null || (joined(unit) && text.value(unit + 1).startsWith('ال'))) return -1;
+    int match(int at, List<Json> candidates, String lex, String pos, String form) {
+      final choice = selected(at);
+      if (choice != null && choice != form) return -1;
+      return candidates.indexWhere(
+        (c) =>
+            c['pos'] == pos &&
+            c['lex'] == lex &&
+            c['diac'] == form &&
+            c['cas'] == 'g' &&
+            c['num'] == 's',
+      );
+    }
+
+    final n = match(right, list, number, 'noun_num', '${number}ِ');
+    final u = match(unit, readings(unit), period, 'noun', '${period}ٍ');
+    if (n < 0 || u < 0) return -1;
+    if (token == unit) return u;
+    if (token == right) return n;
+    return token == head ? h : preposition;
+  }
+  if (token == right + 1 && !isPartitive) return -1;
   int index;
   if (word == 'ما' || word == 'من') {
     if (!joined(right)) return -1;

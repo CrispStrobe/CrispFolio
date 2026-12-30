@@ -268,7 +268,8 @@ The reader also checks غَيْر with adjectival complements and distinguishes
 relative مَا and مَنْ after a quantifier. In an unpunctuated phrase such
 as وكل كتاب من الكتب, the singular and definite genitive plural must
 share a lemma to support the partitive reading. The stored preposition
-is مِنْ in isolation. The 22 development phrases come from the same
+is مِنْ in isolation. In فِي كُلِّ أَلْفِ سَنَةٍ, both the numeral and the
+singular unit of time must have suitable genitive readings. The 23 development phrases come from the same
 edition and do not measure accuracy on unseen texts.
 
 ### Arabic particles and verb mood

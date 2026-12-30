@@ -543,6 +543,7 @@ void main(List<String> args) {
     4875: 'فِي كُلِّ وَاقِعَةٍ',
     6343: 'غَيْرُ خَالِصَةٍ',
     7458: 'وَكُلُّ إِدْرَاكٍ مِنْ الإِدْرَاكَاتِ',
+    7851: 'فِي كُلِّ أَلْفِ سَنَةٍ',
     8583: 'لِكُلِّ وَاحِدٍ',
     9033: 'غَيْرَ صَحِيحَةٍ',
     9749: 'لِكُلِّ عَالِمٍ',
@@ -555,6 +556,7 @@ void main(List<String> args) {
       final list = decodeArabicCandidates(layer.value(token));
       final reading = arabicReadingPreview(book, token, list).reading;
       if (reading?['diac'] != form ||
+          (form == 'أَلْفِ' && reading?['pos'] != 'noun_num') ||
           (const {'مَا', 'مَنْ'}.contains(form) && reading?['pos'] != 'pron_rel')) {
         stderr.writeln('#$token expected $form in ${entry.value}, got $reading');
         correct = false;
