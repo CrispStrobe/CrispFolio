@@ -1,9 +1,49 @@
 # ARI-06 · E5 parent corroboration on natural boundaries
 
-Research only. **Qualification pending** until the hash-bound reader E5 encoder
-and frozen receipt run complete. No production default or general CI change. Eight focused gate/projection tests
-and a synthetic integration smoke against the actual existing Python comparator
-modules passed in memory; these do not constitute a real E5 run.
+Research only. **Greek–English parent-local recovery passed; Arabic–Latin
+did not qualify.** No production default or general CI change. Eight focused
+gate/projection tests and a synthetic integration smoke passed locally; the
+separate [one-time CPU run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52813669798)
+also passed the focused tests, compiled the original Dart encoder and generated
+434 genuine hash-bound 384-dimensional E5 vectors with no truncation.
+
+## Frozen qualification
+
+| Pair | Cases | Reference edges | Raw correct | Mass correct | Original interval correct | Revised interval correct | Parent-local correct | Wrong (all methods) | Parent-local unknown |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| Greek–English | 48 | 917 | 322 | 353 | 360 | 360 | 362 | 202 | 0 |
+| Arabic–Latin | 14 | 186 | 32 | 47 | 79 | 88 | 90 | 19 | 6 |
+
+The global parent veto exactly reproduces the revised interval result in
+both pairs. Parent-local adds two correct edges beyond revised interval
+per pair, with **zero new confirmed wrong and zero lost correct**. Greek
+also adds zero unknown; the two gains are distinct natural split edges
+in the Crito mixed pools, one per direction (split correct 70 → 72).
+Intact cases are unchanged relative to revised interval. Arabic adds
+one unknown beyond revised interval and six beyond mass/raw; these six cases
+repeat the same unmarked section-202 continuation edge. The two correct
+gains are in the forward mixed pool. The original, not revised, interval
+rule stays at 79/186 with zero unknown or new wrong. Do not treat unknown
+as a true negative or silently relabel it from the model's output.
+
+Absolute errors are not small: the 12 Greek absent-work cases contain
+86 existing wrong edges, and **every absent-work Greek parent meets the
+three-anchor threshold**; one Greek decoy parent also passes in a mixed
+case. None supplies new wrong edges in this experiment, but the anchor
+count is not a reliable stand-alone parent classifier. Arabic's two
+absent-work cases have six existing wrong edges; neither decoy passes.
+All views share the same encoder. The small Greek gain meets the frozen
+incremental criterion, not a general production precision requirement.
+No threshold or label was changed after scoring. Further new Arabic–Latin
+works and stricter independent parent evidence are needed.
+
+The complete [case-level receipt](benchmarks/e5-parent-natural.json)
+preserves every addition/loss identity and reference status, audit hashes
+and support counts. Its 62 scenarios reuse the original passages;
+the totals are repeated edge decisions, not 62 independent samples.
+The uploaded ZIP was retrieved and SHA-256 verified
+(`8f88b5bc93f2d208deb2c607eb72d6dda69010ef1bc78576692986f0e9d4b89c`);
+the committed JSON contains its complete decoded receipt.
 
 ## Approach
 
