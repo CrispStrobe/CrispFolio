@@ -345,7 +345,7 @@ recent standalone helper, run the following from the workspace root.
 
 ```sh
 dart run packages/folio_tools/tool/precompute_classical.dart "$helper" input.folio.gz ranked.folio.gz
-dart run packages/folio_tools/tool/check_arabic_readings.dart ranked.folio.gz
+dart run packages/folio_tools/tool/check_arabic_readings.dart input.folio.gz ranked.folio.gz
 ```
 
 Use an absolute helper path and a new output file. The second command

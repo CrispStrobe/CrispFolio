@@ -2,7 +2,7 @@
 /// selected after inspecting the ranker, not an estimate of held-out accuracy.
 library;
 
-import 'dart:io';
+import 'dart:convert';import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
@@ -76,12 +76,41 @@ const _related = [
 ];
 
 void main(List<String> args) {
-  if (args.length != 1) throw ArgumentError('Supply the Munqidh .folio.gz file');
-  final bytes = Uint8List.fromList(gzip.decode(File(args.single).readAsBytesSync()));
+  if (args.isEmpty || args.length > 2) {
+    throw ArgumentError('Supply the original Munqidh .folio.gz and optionally its ranked copy');
+  }
+  final bytes = Uint8List.fromList(gzip.decode(File(args.first).readAsBytesSync()));
   if (sha256.convert(bytes).toString() != _digest) {
     throw const FormatException('Different edition or candidates. Review token offsets first.');
   }
-  final book = Pack.open(bytes);
+  var book = Pack.open(bytes);
+  if (args.length == 2) {
+    final rankedBytes = Uint8List.fromList(gzip.decode(File(args.last).readAsBytesSync()));
+    final rankedBook = Pack.open(rankedBytes);
+    final hints = rankedBook.layer(classicalLayer);
+    if (hints == null || rankedBook.tokenCount != book.tokenCount) {
+      throw const FormatException('Expected an aligned classical ranking layer');
+    }
+    final values = List.generate(book.tokenCount, hints.value);
+    final rebuilt = (PackBuilder.from(book)..layer(classicalLayer, values)).build();
+    if (sha256.convert(rebuilt) != sha256.convert(rankedBytes)) {
+      throw const FormatException('Ranked copy differs beyond the classical layer');
+    }
+    var checked = 0;
+    for (var i = 0; i < values.length; i++) {
+      if (values[i].isEmpty) continue;
+      final record = jsonDecode(values[i]) as List;
+      final forms = decodeArabicCandidates(book.layer('camelCandidates')!.value(i));
+      final expected = forms[record.first as int];
+      if (!identical(arabicReadingPreview(rankedBook, i, forms).reading, expected)) {
+        throw FormatException('Native choice was not reproduced at token $i');
+      }
+      checked++;
+    }
+    if (checked == 0) throw const FormatException('No native rankings to verify');
+    stdout.writeln('Native choices reproduced: $checked');
+    book = rankedBook;
+  }
   final layer = book.layer('camelCandidates')!;
   var stored = 0, ranked = 0;
   for (final (token, form, pos, mood) in _checks) {
