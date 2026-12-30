@@ -171,7 +171,8 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
         form = (v.get("format") or "").lower()
         if form == "txt" and path.endswith(".txt"):
             pass
-        elif form in {"tei", "xml"} and path.endswith(".tei.xml"):
+        elif (form in {"tei", "xml", "gz", "gzip"}
+              and re.search(r"[.-]tei\.xml(?:\.gz)?$", path)):
             pass
         else:
             continue
@@ -206,7 +207,7 @@ def build(site, commit, revision):
     catalog["counts"]["genericEtextReaders"] = len(extra)
     assets = site / "assets"
     assets.mkdir(parents=True, exist_ok=True)
-    reader_data = (f"crispfolio-reader-index-v1\t{commit}\n" +
+    reader_data = (f"crispfolio-reader-index-v2\t{commit}\t{revision}\n" +
                    "".join(f"{collection}\t{row}\n" for collection, row in reader)).encode()
     (assets / "reader-index.tsv.gz").write_bytes(gzip.compress(reader_data, compresslevel=6, mtime=0))
     target = site / "dataset-index"

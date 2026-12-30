@@ -1676,16 +1676,26 @@ final datasetEtextCollection = Collection(
     'Generic reader. Citation structure and OCR quality vary by edition.',
   ],
   build: (info, work, fetch) async {
-    final source = await _verifiedWitness(work, fetch);
-    final [path, revision, _] = work.place.split('|');
+    final [path, revision, digest] = work.place.split('|');
     info.revision = revision;
-    if (path.endsWith('.tei.xml')) {
-      return importTei(source, info, paragraphs: true);
-    }
-    if (!path.endsWith('.txt')) {
+    final tei = RegExp(r'[.-]tei\.xml(?:\.gz)?$').hasMatch(path);
+    if (!tei && !path.endsWith('.txt')) {
       throw const FormatException('Unsupported dataset e-text');
     }
-    return importOcr(source, info);
+    final uri = Uri.https(
+      'huggingface.co',
+      '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+    );
+    final bytes = await fetch.bytes(uri);
+    if (sha256.convert(bytes).toString() != digest) {
+      throw FormatException(
+        'Edition differs from the verified copy of ${work.title}',
+      );
+    }
+    final source = utf8.decode(path.endsWith('.gz') ? unpacked(bytes) : bytes);
+    return tei
+        ? importTei(source, info, paragraphs: true)
+        : importOcr(source, info);
   },
 );
 

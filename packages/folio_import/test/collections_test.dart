@@ -35,6 +35,28 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('web dataset tickets verify bytes and open both text and TEI', () async {
+    const revision = 'aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa';
+    for (final (name, text) in [
+      ('reading.txt', 'A historical reading.'),
+      ('reading-tei.xml', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+      ('reading-tei.xml.gz', '<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>'),
+    ]) {
+      final path = 'authors/sample/works/book/edition/$name';
+      final bytes = name.endsWith('.gz')
+          ? Uint8List.fromList(gzip.encode(utf8.encode(text)))
+          : utf8.encode(text);
+      final digest = sha256.convert(bytes);
+      final work = at('$path|$revision|$digest', language: 'la');
+      final entry = entryOf('dataset-etext\t${work.row}');
+      final files = Files({path: bytes});
+      final imported = await entry.build(files.call);
+      expect(imported.pack.tokenCount, greaterThan(0));
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+      await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
+    }
+  });
+
   test('scholarly e-text shelf is activated only by verified pins', () async {
     if (!generated_index.hasScholarlyEtexts) {
       expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);

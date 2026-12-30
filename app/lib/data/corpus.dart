@@ -24,6 +24,7 @@ final List<Collection> collectionsHere = [
 // separate deferred module download for every collection. Native/dev builds
 // keep the generated collection readers as a fallback.
 const _readerRevision = String.fromEnvironment('GIT_HASH_FULL');
+const _datasetRevision = String.fromEnvironment('DATASET_REVISION');
 Map<String, List<Work>>? _webWorks;
 Future<Map<String, List<Work>>>? _loadingWebWorks;
 
@@ -34,7 +35,8 @@ Future<Map<String, List<Work>>> _loadWebWorks() async {
     utf8.decode(GZipDecoder().decodeBytes(bytes)),
   );
   if (lines.isEmpty ||
-      lines.first != 'crispfolio-reader-index-v1\t$_readerRevision') {
+      lines.first !=
+          'crispfolio-reader-index-v2\t$_readerRevision\t$_datasetRevision') {
     throw const FormatException('Different reader index revision');
   }
   final result = <String, List<Work>>{};

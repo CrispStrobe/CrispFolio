@@ -53,15 +53,16 @@ class DatasetIndexTest(unittest.TestCase):
         blocked = dict(plain, id="held", path="authors/a/works/w/s/held.txt", licence="unknown")
         low = dict(plain, id="low", path="authors/a/works/w/s/low.txt",
                    derived_from=pdf["path"], page_coverage={"pass_gate": False})
-        tei = dict(plain, id="tei", path="authors/a/works/w/s/ar.tei.xml", format="xml", language="ar")
+        tei = dict(plain, id="tei", path="authors/a/works/w/s/ar-tei.xml", format="xml", language="ar")
+        gz = dict(tei, id="tei-gz", path="authors/a/works/w/s/la-tei.xml.gz", format="gz", language="la")
         unknown_xml = dict(plain, id="rawxml", path="authors/a/works/w/s/ar.xml", format="xml")
         rows = additional_reader_rows(authors, works, sources,
-                                      [plain, pdf, blocked, low, tei, unknown_xml], [], "a"*40)
-        self.assertEqual(len(rows), 2)
+                                      [plain, pdf, blocked, low, tei, gz, unknown_xml], [], "a"*40)
+        self.assertEqual(len(rows), 3)
         self.assertTrue(all(c == "dataset-etext" for c, _ in rows))
         self.assertTrue(all("|" + "a"*40 + "|" + "f"*64 in row for _, row in rows))
         self.assertEqual(len(additional_reader_rows(authors, works, sources,
-                                                    [plain, tei], rows, "a"*40)), 0)
+                                                    [plain, tei, gz], rows, "a"*40)), 0)
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
