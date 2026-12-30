@@ -1,0 +1,169 @@
+{
+  "schema": 1,
+  "selected": 9,
+  "reviewed": 9,
+  "decisions": [
+    {
+      "title": "Chiddushei HaRim on Bava Batra",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Batra/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5f88dd8ab18c3f732b3f3c408eaf4ffad627dad238e181da62b2983a295bb341"
+    },
+    {
+      "title": "Chiddushei HaRim on Bava Kamma",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Kamma/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "f452d58e4e810bfcb21bf480ba1281bbafbdd2f554c36d5d7f4827d12182b8d9"
+    },
+    {
+      "title": "Chiddushei HaRim on Bava Metzia",
+      "version": "Warsaw, 1880",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Bava%20Metzia/Hebrew/Warsaw%2C%201880.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1880",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "5c6622ad3193ea503a49e11e28299d9837ae9724276723af351cd786e22463b0"
+    },
+    {
+      "title": "Chiddushei HaRim on Gittin",
+      "version": "Warsaw, 1878",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Gittin/Hebrew/Warsaw%2C%201878.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1878",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862840205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "78eb4f35cb9d95ad8963adc881ca60f6a62e4e10949add162c056b18493529b9"
+    },
+    {
+      "title": "Chiddushei HaRim on Ketubot",
+      "version": "Warsaw, 1875",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Ketubot/Hebrew/Warsaw%2C%201875.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1875",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862820205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "d938eec3b1c27879cd8f3677e39ed65ccaa2f7bfeb8b038ec8cf04e739bc56f6"
+    },
+    {
+      "title": "Chiddushei HaRim on Kiddushin",
+      "version": "Warsaw, 1875",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Kiddushin/Hebrew/Warsaw%2C%201875.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1875",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862820205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "7b6ee7454f1e862ba31ea11da1fd04d5af832b77d0375ff13e5c7d06381a787d"
+    },
+    {
+      "title": "Chiddushei HaRim on Shevuot",
+      "version": "Warsaw, 1881",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Talmud/Bavli/Acharonim%20on%20Talmud/Chiddushei%20HaRim/Chiddushei%20HaRim%20on%20Shevuot/Hebrew/Warsaw%2C%201881.json",
+      "author_topics": [
+        "yitzchak-meir-rotenberg-alter"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1881",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990011862850205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "e75f464eceb4e681d430c96b7ba81b0981e34d26ff5dcfb605e29af9a62e20ea"
+    },
+    {
+      "title": "Divrei David on Rashi",
+      "version": "Warsaw, 1882",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Divrei%20David/Divrei%20David%20on%20Rashi/Hebrew/Warsaw%2C%201882.json",
+      "author_topics": [
+        "david-halevi-segal"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1882",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990018701770205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "060d2be68e946ee40eba0c0041b0eaab8bff1abe1ec1c52ec23d81541af6e1e1"
+    },
+    {
+      "title": "Nachalat Ya'akov",
+      "version": "Lamberg, 1887",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Nachalat%20Ya%27akov/Nachalat%20Ya%27akov/Hebrew/Lamberg%2C%201887.json",
+      "author_topics": [
+        "yaakov-lorberbaum"
+      ],
+      "versions": [
+        {
+          "versionTitle": "Lamberg, 1887",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990019358960205171/NLI",
+          "actualLanguage": "he"
+        }
+      ],
+      "status": "staged",
+      "sha256": "8ecc7ce90ae0523d3022e6bc72a5dc9b19f54a8ce3eecd57a76814d21f6ba49f"
+    }
+  ]
+}
