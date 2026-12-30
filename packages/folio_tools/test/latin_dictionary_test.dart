@@ -4,6 +4,59 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('biblical names share hints across inflections and supplied citation spellings', () {
+    for (final (word, lemma) in [
+      ('Ochoziæ', 'Ochozias'),
+      ('Satanam', 'Satanas'),
+      ('Gabaon', 'Gabaon'),
+      ('Geth', 'Geth'),
+      ('Semeiam', 'Semeias'),
+      ('Hiram', 'Hiram'),
+      ('Silo', 'Silo'),
+      ('Sinai', 'Sinai'),
+      ('Lot', 'Lot'),
+      ('Antiochiam', 'Antiochia'),
+      ('Johanan', 'Johanan'),
+      ('Machabæo', 'Machabæus'),
+    ]) {
+      final readings = latinReadings(word);
+      for (final language in ['en', 'de', 'fr']) {
+        final hint = latinWordHints(word, language, readings).first;
+        expect(hint.lemma, lemma, reason: word);
+        expect(latinSentenceGloss(word, language, readings)?.text, hint.gloss, reason: word);
+      }
+    }
+    final readings = latinReadings('Antiochiae');
+    final hint = latinWordHints(
+      'Antiochiae',
+      'en',
+      readings,
+      lemma: 'Antiochea',
+      pos: 'name',
+    ).single;
+    expect((hint.lemma, hint.article), ('Antiochia', '003468'));
+    expect(
+      latinSentenceGloss('Antiochiae', 'en', readings, lemma: 'Antiochea', pos: 'name')?.lemma,
+      'Antiochea',
+    );
+    expect(latinNameHints(latinReadings('Semei'), 'en').single.lemma, 'Semei');
+    expect(latinNameHints(latinReadings('Antiochi'), 'en').single.lemma, 'Antiochus');
+  });
+
+  test('bare Satan and the common noun satan retain both options', () {
+    for (final (word, pos, text) in [
+      ('Satan', 'name', 'Satan'),
+      ('satan', 'noun', 'adversary, opponent'),
+    ]) {
+      final readings = latinReadings(word);
+      expect(readings.first.pos, pos);
+      expect(latinSentenceGloss(word, 'en', readings)?.text, text);
+      final hints = latinWordHints(word, 'en', readings);
+      expect(hints.first.gloss, text);
+      expect(hints.map((h) => h.gloss), unorderedEquals(['Satan', 'adversary, opponent']));
+    }
+  });
+
   test('a supplied Iacob lemma does not identify a declined name as the patriarch', () {
     for (final word in ['Iacobi', 'Iacobum']) {
       final readings = latinReadings(word);

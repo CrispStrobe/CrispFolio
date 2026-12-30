@@ -255,6 +255,41 @@ List<LatinReading> _phraseReadings(Pack pack, int token) {
     }
     return readings;
   }
+  if (key == 'satana' || key == 'antiochia' || key == 'antiochiae') {
+    final passage = pack.passageOf(token);
+    final after = pack.layer('after')!;
+    String at(int offset, {bool comma = false}) {
+      final i = token + offset;
+      if (i < pack.start(passage) || i >= pack.end(passage)) return '';
+      final separator = after.value(offset < 0 ? i : i - 1).trim();
+      if (separator.isNotEmpty && !(comma && separator == ',')) return '';
+      return fold(words.value(i), 'la');
+    }
+
+    final before = at(-1);
+    // Vade, Satana and Satana, ... es both address the listener.
+    // A preposition instead keeps the default ablative in a Satana.
+    final address = at(-1, comma: true);
+    final preferred = switch (key) {
+      'satana'
+          when address == 'uade' ||
+              (address == 'me' && const {'post', 'retro'}.contains(at(-2)) && at(-3) == 'uade') ||
+              (token == pack.start(passage) && at(1, comma: true).isNotEmpty && at(2) == 'es') =>
+        'Voc',
+      'antiochia'
+          when const {'a', 'ab', 'de', 'ex', 'e', 'in'}.contains(before) ||
+              (const {'oppido', 'urbe', 'ciuitate'}.contains(before) &&
+                  const {'a', 'ab', 'de', 'ex', 'e', 'in'}.contains(at(-2))) =>
+        'Abl',
+      'antiochiae' when const {'erat', 'sunt', 'demorabantur', 'continens'}.contains(before) =>
+        'Loc',
+      _ => null,
+    };
+    if (preferred != null) {
+      bool matches(LatinReading r) => r.pos == 'name' && r.features.startsWith('Case=$preferred|');
+      return [...readings.where(matches), ...readings.where((r) => !matches(r))];
+    }
+  }
   if (key == 'maria') {
     // Genesis 1:10 capitalizes Maria (seas). Require local evidence
     // for the neuter plural, even when the edition uses lower case.

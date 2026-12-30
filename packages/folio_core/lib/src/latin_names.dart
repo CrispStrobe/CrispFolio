@@ -51,6 +51,7 @@ Map<String, List<LatinNameReading>> _index() {
     'Sem',
     'Cham',
     'Lot',
+    'Satan',
     'Salomon',
     'Bethlehem',
     'Bethleem',
@@ -150,6 +151,13 @@ Map<String, List<LatinNameReading>> _index() {
     add('$stemæ', lemma, 'Gen Dat');
     add('${stem}am', lemma, 'Acc');
   }
+  add('Satanas', 'Satanas', 'Nom', 'Sing', 'Masc');
+  add('Satanæ', 'Satanas', 'Gen Dat', 'Sing', 'Masc');
+  add('Satana', 'Satanas', 'Abl Voc', 'Sing', 'Masc');
+  add('Satanam', 'Satanas', 'Acc', 'Sing', 'Masc');
+  add('Antiochia', 'Antiochia', 'Nom Abl Voc', 'Sing', 'Fem');
+  add('Antiochiæ', 'Antiochia', 'Gen Dat Loc', 'Sing', 'Fem');
+  add('Antiochiam', 'Antiochia', 'Acc', 'Sing', 'Fem');
   add('Neriæ', 'Nerias', 'Gen Dat');
   add('Cedronem', 'Cedron', 'Acc');
   add('Galgalis', 'Galgala', 'Abl', 'Plur');
@@ -252,7 +260,6 @@ Map<String, List<LatinNameReading>> _index() {
     'Barnab',
     'Anani',
     'Michæ',
-    'Satan',
     'Oni',
   ]) {
     final lemma = '${stem}as';
@@ -271,7 +278,6 @@ Map<String, List<LatinNameReading>> _index() {
     'Judæ',
     'Galilæ',
     'Philisthæ',
-    'Antiochi',
     'Sar',
     'Jojad',
     'Idumæ',
