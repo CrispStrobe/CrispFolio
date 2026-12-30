@@ -135,6 +135,16 @@ WORKS = {
     "castellio-novum-testamentum": ("Biblia Sacra interprete Sebastiano Castellione", "Sebastian Castellio", "Novum Testamentum (tr. Castellio, 1551)", "religion"),
     "bridget-revelationes": ("Revelationes", "Bridget of Sweden", "Revelationes caelestes", "religion"),
     "polydore-vergil-anglica-historia": ("Anglica Historia", "Polydore Vergil", "Anglica Historia", "history"),
+    # Scholastic Theology, Philosophy, Science & Law (added 2026-12-30; all verified PD editions)
+    "abelard-theologia-scholarium": ("Theologia scholarium", "Peter Abelard", "Theologia scholarium", "religion"),
+    "aquinas-compendium-theologiae": ("Compendium theologiae", "Thomas Aquinas", "Compendium theologiae", "religion"),
+    "descartes-meditationes-at": ("Meditationes de prima philosophia (Adam et Tannery)", "René Descartes", "Meditationes de prima philosophia (Adam & Tannery)", "philosophy"),
+    "kepler-somnium": ("Somnium seu opus posthumum de astronomia lunari", "Johannes Kepler", "Somnium seu opus posthumum de astronomia lunari (1634)", "science"),
+    "pomponazzi-de-immortalitate": ("Tractatus de immortalitate animae", "Pietro Pomponazzi", "Tractatus de immortalitate animae (1516)", "philosophy"),
+    "oresme-de-monetis": ("Tractatus de origine, natura iura et mutationibus monetarum", "Nicole Oresme", "Tractatus de origine, natura, iure et mutationibus monetarum", "law"),
+    "justinian-codex": ("Codex Iustinianus", "Justinian I", "Codex Iustinianus", "law"),
+    "justinian-institutiones": ("Imperatoris Iustiniani Institutiones", "Justinian I", "Institutiones Iustiniani", "law"),
+    "gregory-ix-decretales": ("Libri V decretalium Gregorii IX", "Pope Gregory IX", "Decretales Gregorii IX (Liber Extra)", "law"),
 }
 
 # The page of the work itself has a preface besides the list of the others.
@@ -161,6 +171,9 @@ ORDER = {
                                       "II Machabees", "Evangelists", "Acts"],
     "ockham-summa-logicae": ["Epistola", "Prologus", "Pars I :", "Pars II :", "Pars III - 1", "Pars III - 2", "Pars III - 3", "Pars III - 4"],
     "castellio-novum-testamentum": CASTELLIO_NT,
+    "descartes-meditationes-at": ["Epistola", "Praefatio", "Synopsis", "Meditatio I", "Meditatio II", "Meditatio III",
+                                  "Meditatio IV", "Meditatio V", "Meditatio VI"],
+    "gregory-ix-decretales": ["bulla", "1", "2", "3", "4", "5"],
 }
 FIRST = ("epistula", "dedicatio", "prologus", "praefatio", "prohemium")
 

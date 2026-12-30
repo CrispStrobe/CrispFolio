@@ -174,6 +174,7 @@ WORKS = {
     "yefeh-toar-bereshit": ("יפה תואר על בראשית רבה", "Samuel Jaffe Ashkenazi", "Yefeh Toar on Bereshit Rabbah", "midrash", "", "*"),
     "zohar-chadash-pointed": ("זהר חדש (מנוקד)", "", "Zohar Chadash (vocalized)", "mysticism", "pointed",
                               "Genesis=בראשית|Exodus to Deuteronomy=שמות-דברים|Song of Songs=שיר השירים|Ruth=רות|Lamentations=איכה|Tikkunim=תיקונים"),
+    "likkutei-halakhot": ("ליקוטי הלכות", "Nathan of Breslov", "Likkutei Halakhot", "mysticism", "", "*"),
 }
 # Pages of the book that are left out: contents, indexes, downloads, and texts that are there twice.
 LEFT = {
@@ -325,6 +326,20 @@ def order(slug: str, spec: str, pages: dict) -> list[tuple[str, int | None, str]
                 assert na is not None, (slug, p)
                 items.append((na, 0, f"Parashah {na}", None, p))
         return [(name, num, p) for _, _, name, num, p in sorted(items)]
+    if slug == "likkutei-halakhot":
+        sec_order = {"אורח חיים": (0, "Orach Chaim"), "יורה דעה": (1, "Yoreh Deah"),
+                     "אבן העזר": (2, "Even HaEzer"), "חושן משפט": (3, "Choshen Mishpat")}
+        has_children = {p.rsplit("/", 1)[0] for p in pages if "/" in p}
+        items = []
+        for p in pages:
+            if not p or (p in has_children and len(pages[p][2].encode()) < 1500):
+                continue
+            parts = p.split("/")
+            sec_rank, sec_en = sec_order.get(parts[0], (9, parts[0]))
+            law = parts[1] if len(parts) > 1 else ""
+            hal_num = number(parts[2].removeprefix("הלכה ")) if len(parts) > 2 else 0
+            items.append((sec_rank, law, hal_num or 0, p, f"{sec_en} {law}".strip(), hal_num or None))
+        return [(name, num, p) for _, _, _, p, name, num in sorted(items)]
     if not spec:
         return [("", None, "")]
     out = []
@@ -384,7 +399,7 @@ def main(folder: str) -> None:
         runs: list[list] = []
         for name, n, p in parts:
             row = pages[p][0]
-            if runs and runs[-1][0] == name and n and runs[-1][1] + runs[-1][3] == row and runs[-1][2] + runs[-1][3] == n:
+            if runs and runs[-1][0] == name and n and runs[-1][2] and runs[-1][1] + runs[-1][3] == row and runs[-1][2] + runs[-1][3] == n:
                 runs[-1][3] += 1
             else:
                 runs.append([name, row, n, 1])

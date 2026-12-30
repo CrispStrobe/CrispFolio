@@ -148,8 +148,8 @@ void main() {
     () async {
       final collection = named('early-modern-tcp');
       final works = await worksOf(collection);
-      expect(works, hasLength(187));
-      expect(works.where((w) => w.language == 'la'), hasLength(3));
+      expect(works, hasLength(271));
+      expect(works.where((w) => w.language == 'la'), hasLength(10));
       for (final work in works) {
         final entry = collection.entry(work);
         final info = entry.info();
@@ -165,7 +165,7 @@ void main() {
       }
       final creeds = named('creeds-and-councils');
       final creedWorks = await worksOf(creeds);
-      expect(creedWorks, hasLength(4));
+      expect(creedWorks, hasLength(12));
       expect(creedWorks.where((w) => w.language == 'la'), hasLength(1));
       for (final work in creedWorks) {
         final entry = creeds.entry(work);
@@ -181,12 +181,12 @@ void main() {
         expect(files.asked.single, endsWith('/resolve/$revision/$path'));
       }
       expect(await worksOf(named('persian-wikisource')), hasLength(13));
-      expect(await worksOf(named('latin-wikisource')), hasLength(106));
-      expect(await worksOf(named('hebrew-wikisource')), hasLength(58));
+      expect(await worksOf(named('latin-wikisource')), hasLength(115));
+      expect(await worksOf(named('hebrew-wikisource')), hasLength(59));
       final greekWorks = await worksOf(named('greek-wikisource'));
       expect(greekWorks, hasLength(62));
       expect(greekWorks.where((w) => w.language == 'grc'), hasLength(7));
-      expect(await worksOf(named('arabic-wikisource')), hasLength(253));
+      expect(await worksOf(named('arabic-wikisource')), hasLength(259));
     },
   );
 

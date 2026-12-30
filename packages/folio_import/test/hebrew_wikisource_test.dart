@@ -73,7 +73,7 @@ void main() {
 
   test('each book has its pages once', () async {
     final works = await worksOf(books);
-    expect(works, hasLength(58));
+    expect(works, hasLength(59));
     for (final work in works) {
       final pages = WikisourcePages(work.place);
       expect(pages.digest, matches(RegExp(r'^[0-9a-f]{64}$')), reason: work.id);
@@ -183,7 +183,7 @@ void main() {
   test('an Arabic book keeps its text without the marks of the typists', () async {
     final arabic = collections.singleWhere((c) => c.id == 'arabic-wikisource');
     final works = await worksOf(arabic);
-    expect(works, hasLength(253));
+    expect(works, hasLength(259));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'ar');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);
@@ -267,7 +267,7 @@ void main() {
   test('a Latin work keeps the additions of its editor, not what Wikisource has around it', () async {
     final latin = collections.singleWhere((c) => c.id == 'latin-wikisource');
     final works = await worksOf(latin);
-    expect(works, hasLength(106));
+    expect(works, hasLength(115));
     for (final work in works) {
       final pages = WikisourcePages(work.place, language: 'la');
       expect({for (final p in pages.pages) p.row}, hasLength(pages.pages.length), reason: work.id);

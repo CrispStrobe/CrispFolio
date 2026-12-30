@@ -264,6 +264,12 @@ WORKS = {
     "ishaq-ibn-rahawayh-musnad": ("مسند إسحاق بن راهويه", "Isḥāq ibn Rāhawayh", "al-Musnad", "hadith"),
     "ibn-al-qayyim-hashiya": ("حاشية ابن القيم", "Ibn Qayyim al-Ǧawziyya", "Ḥāšiyat Ibn al-Qayyim ʿalā Sunan Abī Dāwūd", "hadith"),
     "zabidi-tajrid": ("التجريد الصريح لأحاديث الجامع الصحيح", "Zayn al-Dīn al-Zabīdī", "al-Taǧrīd al-ṣarīḥ li-aḥādīṯ al-Ǧāmiʿ al-ṣaḥīḥ", "hadith"),
+    "shafii-umm": ("كتاب الأم", "Muḥammad ibn Idrīs al-Šāfiʿī", "Kitāb al-Umm", "law"),
+    "dhahabi-siyar": ("سير أعلام النبلاء", "Šams al-Dīn al-Ḏahabī", "Siyar aʿlām al-nubalāʾ", "history"),
+    "ibn-taymiyya-fatawa-kubra": ("الفتاوى الكبرى", "Taqī al-Dīn Ibn Taymiyya", "al-Fatāwā l-kubrā", "law"),
+    "ibn-hajar-hady-al-sari": ("مقدمة فتح الباري", "Ibn Ḥaǧar al-ʿAsqalānī", "Hady al-sārī (Muqaddimat Fatḥ al-Bārī)", "hadith"),
+    "ibn-hajar-taqrib-tahdhib": ("تقريب التهذيب", "Ibn Ḥaǧar al-ʿAsqalānī", "Taqrīb al-Tahḏīb", "hadith"),
+    "siddiq-hasan-khan-rawda": ("الروضة الندية شرح الدرر البهية", "Ṣiddīq Ḥasan Ḫān", "al-Rawḍa al-nadiyya šarḥ al-Durar al-bahiyya", "law"),
 }
 # Ibn Kathīr's history has a page for each section, and each volume once more on a single page. The years are those of the Hijra.
 BIDAYA = "البداية والنهاية"
@@ -284,6 +290,8 @@ LEFT = {
     "ibn-taymiyya-jawab": r"(?!الجزء \S+$)",  # Keep the 6-volume الجزء edition; exclude duplicate المجلد copy and indices.
     "ibn-al-qayyim-ilam": "فهرس",
     "haythami-majma": "فهرس",
+    "shafii-umm": "صفحات كبيرة$",
+    "siddiq-hasan-khan-rawda": ".*صفحة واحدة$",
 }
 
 # Vowel points throughout: more than eight for ten letters.

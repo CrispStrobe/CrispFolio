@@ -2819,7 +2819,7 @@ final List<Collection> collections = [
     id: 'early-modern-tcp',
     title: 'Early Modern Philosophy & Natural Philosophy',
     about:
-        '187 CC0 EEBO/ECCO/Evans-TCP classics: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newton’s Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist and more (Tier A).',
+        '271 CC0 EEBO/ECCO/Evans-TCP classics: Bradwardine, Ockham, Julian of Norwich, Hilton, More, Tyndale, Hooker, Bacon, Donne, Andrewes, Herbert, Traherne, Galileo, Hobbes, Locke, Boyle, Newton’s Principia, Berkeley, Hume, Adam Smith, Gibbon, Samuel Johnson, Boswell, Wesley, Law and more (Tier A).',
     licence: 'CC0-1.0',
     credit:
         'Early English Books Online, Eighteenth Century Collections Online, and Evans Text Creation Partnership (CC0 1.0)',
@@ -2837,7 +2837,7 @@ final List<Collection> collections = [
     id: 'creeds-and-councils',
     title: 'Creeds, Catechisms & Conciliar Sources',
     about:
-        'Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism of Trent (1687), Paolo Sarpi’s History of the Council of Trent (1629), and the British Divines at the Synod of Dort (1629) (Tier A).',
+        'Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism (1687), Sarpi’s Council of Trent (1629), Harmony of the Confessions (1586), Augsburg Confession (1536), Zwingli’s Fidei Ratio (1548), 1549 Book of Common Prayer, Thirty-Nine Articles, Books of Homilies and Synod of Dort (Tier A).',
     licence: 'LicenseRef-Public-Domain',
     licenceSummary: 'Public domain or CC0 1.0 by edition',
     credit:
