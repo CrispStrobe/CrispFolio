@@ -87,10 +87,29 @@ void main() {
     await expectLater(read(path, language: 'ar'), throwsFormatException);
     await expectLater(read(path, edition: 'another'), throwsFormatException);
     await expectLater(read(path.replaceFirst('galen', 'other')), throwsFormatException);
-    await expectLater(
-      read(path.replaceFirst('de-elementis', 'works/de-elementis')),
-      throwsFormatException,
+    await expectLater(read(path.replaceFirst('grc-tei', 'ar-tei')), throwsFormatException);
+    expect(requests, 1);
+  });
+
+  test('standard DCGAS Greek XML requires matching edition and language', () async {
+    const id = 'dcgas-2025-alexaphrod-deintellectu-orig-gr1';
+    const path = 'authors/alexander-of-aphrodisias/works/de-intellectu/$id/grc-tei.xml';
+    final bytes = utf8.encode('<TEI><text><body><p>λόγος</p></body></text></TEI>');
+    final digest = sha256.convert(bytes);
+    var requests = 0;
+    Future<ImportResult> read(String edition, String language, String file) => importHqEtext(
+      PackInfo(id: edition, title: 'Test', language: language,
+        licence: Licence.parse('CC-BY-SA-4.0'), attribution: 'Test', source: 'https://example.org'),
+      '$file|$digest', Loader((uri, {range}) async {
+        requests++;
+        expect(uri.path, endsWith('/$revision/$path'));
+        return bytes;
+      }), revision,
     );
+    expect(Pack.open((await read('dcgas.$id', 'grc', path)).pack.build()).passageText(0), 'λόγος');
+    await expectLater(read('dcgas.other', 'grc', path), throwsFormatException);
+    await expectLater(read('dcgas.$id', 'ar', path), throwsFormatException);
+    await expectLater(read('other', 'grc', path), throwsFormatException);
     expect(requests, 1);
   });
 

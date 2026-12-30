@@ -731,6 +731,8 @@ def main() -> int:
     restore_dcgas(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from alcorpus_supplement import restore as restore_alcorpus_supplement
     restore_alcorpus_supplement(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from dcgas_full import restore as restore_dcgas_full
+    restore_dcgas_full(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from publish_hallberg_scta import restore as restore_hallberg_scta
     restore_hallberg_scta(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     from mirror_scholarly_tei import restore as restore_scholarly
