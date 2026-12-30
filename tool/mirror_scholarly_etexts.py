@@ -84,7 +84,25 @@ def selected_xml(root, item):
         return None, len(string(body(root, source)).split())
     if source == 'rbt':
         return rbt_latin(root, item)
-    b = body(root, source)
+    if 'group_index' in item or 'group_path' in item:
+        group_path = item.get('group_path')
+        index = item.get('group_index')
+        if (source != 'cme' or group_path not in ('EEBO/TEXT/GROUP', 'EEBO/GROUP')
+                or type(index) is not int or index < 0
+                or root.find('EEBO/TEXT/BODY') is not None):
+            raise ValueError('invalid explicit CME grouped reading')
+        group = root.find(group_path)
+        if (group is None or any(x.tag != 'TEXT' for x in group)
+                or index >= len(group)):
+            raise ValueError('grouped CME witness changed')
+        witness = group[index]
+        if len(witness.findall('BODY')) != 1 or witness.get('LANG', 'enm').lower() not in ('enm','eng'):
+            raise ValueError('not an explicit Middle English reading body')
+        b = witness.find('BODY')
+        if not string(b):
+            raise ValueError('empty grouped CME reading')
+    else:
+        b = body(root, source)
     if 'reading_paths' in item:
         if source != 'cme' or 'indices' in item:
             raise ValueError('nested selection requires CME and no competing indices')
