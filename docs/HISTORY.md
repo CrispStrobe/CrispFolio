@@ -4,6 +4,15 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- The [Pages build at `04adf578`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52707595669)
+  passed 716 Dart and 376 Flutter tests with ten skips. Checked 259 assets
+  and 86 models on the live site. Chromium verified first-click Lane, study
+  section order, both Genesis menus, independent session positions and an
+  offline profile upgrade from `f7fc18c1`.
+- Restored the historical review tool alongside the separate dual-evidence
+  experiment. Installed both missing dependencies in the existing Python
+  test environment. The isolated suite passed 1,136 checks with 16 skips.
+
 - Checked all 1,071 expanded Arabic pins and nine new SCTA witnesses across
   the generated catalogues. Opened three Arabic samples and all nine
   commentaries with the app importer, totalling 5,417 passages.
