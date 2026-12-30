@@ -1,0 +1,825 @@
+{
+  "schema": "parallel-robustness-receipt-v1",
+  "split": "base-memory",
+  "audit": {
+    "manifestSha256": "33ca83fc40fbe305fac0318653ac673b54aa4091391e62737f1c73856dd8acdd",
+    "encodingSha256": "1bf60f56e8603c9215949235d6ae7acc611d24344d7f7bd60236a97ccd773aab",
+    "vectorSha256": "80d2ccfcbcdd24808e6539eddadcfaa4a42ce65bdea6be6d24011b468914779f",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 71,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "rule": "Development only: compare baseline-preserving extensions and robust two-view repair, with raw floor, margins, and overlap census; require no loss of correct edges or increase in wrong/absent edges in any scenario, strict aggregate gain. Freeze on development and apply to untouched works. If no qualifying policy, keep baseline; no reader promotion.",
+  "windowWidth": 24,
+  "maxWindowsPerUnit": 3,
+  "gridSize": 688,
+  "eligiblePolicies": 0,
+  "selected": null,
+  "developmentReceiptSha256": null,
+  "safe": true,
+  "gain": 0,
+  "qualified": false,
+  "panels": [
+    {
+      "id": "Mem",
+      "pair": "grc-eng",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 9,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/mem/aristotle-reader/grc.json",
+          "bytes": 35447,
+          "sha256": "3c5614d91f44f3bd0224456e35b6876bb04ffcb8df6d8d969a7f4ddef9a49ab1",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotle: Parva Naturalia (Oxford, 1955)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/mem/aristotle-reader/eng.json",
+          "bytes": 29798,
+          "sha256": "3e5f9b3c38bbf541820c67a79b41d4b7d85d7a821dd1589a7d01e6b95a3526de",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "J. I. Beare (1855–1922) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "J. I. Beare (Oxford, 1908)"
+        }
+      ],
+      "selectedRefs": [
+        "449b",
+        "450a",
+        "450b",
+        "451a",
+        "451b",
+        "452a",
+        "452b",
+        "453a",
+        "453b"
+      ]
+    }
+  ],
+  "results": [
+    {
+      "panel": "Mem",
+      "scenario": "intact",
+      "sourceUnits": 9,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 9,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 6,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "baselineLinks": [
+        [
+          "449b",
+          "449b"
+        ],
+        [
+          "450a",
+          "452a"
+        ],
+        [
+          "450b",
+          "450b"
+        ],
+        [
+          "451b",
+          "453a"
+        ],
+        [
+          "452a",
+          "450a"
+        ]
+      ],
+      "goldRanks": [
+        {
+          "ref": "449b",
+          "rank": 1
+        },
+        {
+          "ref": "450a",
+          "rank": 2
+        },
+        {
+          "ref": "450b",
+          "rank": 1
+        },
+        {
+          "ref": "451a",
+          "rank": 9
+        },
+        {
+          "ref": "451b",
+          "rank": 6
+        },
+        {
+          "ref": "452a",
+          "rank": 7
+        },
+        {
+          "ref": "452b",
+          "rank": 1
+        },
+        {
+          "ref": "453a",
+          "rank": 1
+        },
+        {
+          "ref": "453b",
+          "rank": 1
+        }
+      ],
+      "extension": {
+        "gold": 9,
+        "correct": 2,
+        "accepted": 5,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "source-omissions",
+      "sourceUnits": 6,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 6,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 6,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "trimmed": {
+          "gold": 6,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "window-scaled": {
+          "gold": 6,
+          "correct": 1,
+          "accepted": 4,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 1,
+          "accepted": 6,
+          "wrong": 5,
+          "absentSource": 0,
+          "absentTarget": 2
+        },
+        "blend": {
+          "gold": 6,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 1
+        }
+      },
+      "extension": {
+        "gold": 6,
+        "correct": 1,
+        "accepted": 3,
+        "wrong": 2,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "target-omissions",
+      "sourceUnits": 9,
+      "targetUnits": 7,
+      "methods": {
+        "balanced": {
+          "gold": 7,
+          "correct": 1,
+          "accepted": 4,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 7,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 7,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 7,
+          "correct": 1,
+          "accepted": 4,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 7,
+          "correct": 1,
+          "accepted": 5,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 7,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 7,
+        "correct": 1,
+        "accepted": 4,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "contiguous-omission",
+      "sourceUnits": 9,
+      "targetUnits": 6,
+      "methods": {
+        "balanced": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 6,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 6,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 6,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 6,
+        "correct": 2,
+        "accepted": 4,
+        "wrong": 2,
+        "absentSource": 2,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "adjacent-swaps",
+      "sourceUnits": 9,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 9,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 6,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 9,
+        "correct": 2,
+        "accepted": 5,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "global-permutation",
+      "sourceUnits": 9,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 9,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 6,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 9,
+        "correct": 2,
+        "accepted": 5,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "target-corruption",
+      "sourceUnits": 9,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 9,
+        "correct": 2,
+        "accepted": 5,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "both-corrupted",
+      "sourceUnits": 9,
+      "targetUnits": 9,
+      "methods": {
+        "balanced": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centroid": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "trimmed": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "window-scaled": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "centered": {
+          "gold": 9,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "blend": {
+          "gold": 9,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 0,
+          "absentTarget": 0
+        }
+      },
+      "extension": {
+        "gold": 9,
+        "correct": 2,
+        "accepted": 5,
+        "wrong": 3,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "mixed",
+      "sourceUnits": 6,
+      "targetUnits": 7,
+      "methods": {
+        "balanced": {
+          "gold": 4,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "centroid": {
+          "gold": 4,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "trimmed": {
+          "gold": 4,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 1,
+          "absentTarget": 2
+        },
+        "window-scaled": {
+          "gold": 4,
+          "correct": 1,
+          "accepted": 3,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "centered": {
+          "gold": 4,
+          "correct": 1,
+          "accepted": 5,
+          "wrong": 4,
+          "absentSource": 1,
+          "absentTarget": 2
+        },
+        "blend": {
+          "gold": 4,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 1,
+          "absentTarget": 2
+        }
+      },
+      "extension": {
+        "gold": 4,
+        "correct": 0,
+        "accepted": 1,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 1
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Mem",
+      "scenario": "disjoint",
+      "sourceUnits": 4,
+      "targetUnits": 5,
+      "methods": {
+        "balanced": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "centroid": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "trimmed": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "window-scaled": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "centered": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "blend": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        }
+      },
+      "extension": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 3,
+        "wrong": 3,
+        "absentSource": 3,
+        "absentTarget": 3
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    }
+  ]
+}

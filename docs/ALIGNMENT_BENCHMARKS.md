@@ -2213,3 +2213,139 @@ panels, then reserve new TVTMS passages/independently mapped texts for
 a further frozen qualification. Consider utilizing verified explicit
 editorial reference layers separately from semantic matching; never
 count reference-based alignments as semantic benchmark gains.
+
+### ARI-06 — Greek–English failure analysis and window robustness (2026-12-30)
+
+The earlier Greek–English aggregate is not a controlled language comparison.
+The source audit ([receipt](benchmarks/parallel-robustness-source-audit.json))
+counts 2,493 Greek and 4,759 English whitespace words in Aristotle's
+*On Memory* (Beare). Parentheses contain 31 Greek words (1.2%) and 544
+English words (11.4%); these are descriptive counts, not a reason to delete
+the translator's text. Three manually inspected example references cross
+Bekker columns (triangle, tune, dwarf); shared column labels are therefore a
+structural proxy, not exhaustive semantic gold.
+
+Compare the *same* eight Greek *Poetics* columns with English and German.
+In three-window sampling, the intact baseline is 7/8 in English and 5/8
+in German; window-level scaling reaches 8/8 and 7/8, respectively.
+On separately annotated Ugarit short sentence pairs the English baseline
+is 13/24 and Latin 23/24, with no wrong accepted links in either intact
+sample. Those Greek inputs differ, so this is not a language-controlled
+comparison. Ugarit annotations are CC BY-SA, for local benchmarking only.
+
+The new offline diagnostic encodes nonoverlapping 24-whitespace-word
+windows using the pinned MIT E5-small model and one consistent query
+prompt. A separate label-free encoder input is bound by SHA-256 to a
+reference/scenario manifest. Compare balanced bidirectional best-window
+pooling, centroid, strongest-two-thirds trimmed pooling, window-level
+CSLS before pooling, per-pool centering followed by renormalization and
+pooling, and a balanced/centroid blend. Unit-level CSLS and reciprocal
+matching follow. All policies are position- and reference-blind; labels
+are used only for scoring. Synthetic cases include independent omissions,
+contiguous omissions, adjacent swaps, arbitrary permutations, damaged
+tokens, mixed corruption, and disjoint negatives. No edition is changed.
+All complete vector caches validate model, prompt, exact input and
+sequence hashes, vector count, normalization, dimension and truncation.
+
+| Full-window diagnostic (same model) | Repeated expected links | Balanced correct / wrong | Window-scaled correct / wrong | Centered correct / wrong |
+|---|---:|---:|---:|---:|
+| *Poetics* Greek–German, 324 windows | 61 | 44 / 4 | 61 / 4 | 61 / 5 |
+| *Poetics* Greek–English, 311 windows | 61 | 44 / 1 | 60 / 3 | 61 / 3 |
+| *On Memory* Greek–English, 402 windows | 68 | 24 / 11 | 51 / 4 | 63 / 7 |
+
+Intact *On Memory* improves from 3/9 (one wrong) to 7/9 or 9/9 (zero
+wrong). The German *Poetics* target-damage case improves from 1/8 to 8/8,
+both damaged from 2/8 to 8/8, mixed from 1/4 to 4/4. Full English *Poetics*
+improves from 6/8 intact to 8/8, both damaged from 4/8 to 7/8 or 8/8.
+But disjoint wrong edges increase: German *Poetics* 2 → 4 (both methods),
+English *Poetics* 1 → 2 (both), and *On Memory* 1 → 2 or 4.
+Full-window results are exploratory (previously seen works), not
+qualification. See [German Poetics](benchmarks/parallel-robustness-full-poet.json),
+[English Poetics](benchmarks/parallel-robustness-full-Poet-eng.json) and
+[On Memory](benchmarks/parallel-robustness-full-Mem.json).
+
+The compact experiment uses at most three evenly spaced windows per
+unit; it is a separate resource-constrained protocol, not a substitute
+for full-window evidence. On the *same* 71 compact *On Memory* windows,
+E5-small balanced obtains 14 correct / 26 wrong (2/9 intact), E5-base
+balanced 7 / 17 (1/9 intact) and E5-base trimmed 15 / 11 (2/9 intact).
+Neither larger-model performance nor the alternate scoring is qualified.
+[Small](benchmarks/parallel-robustness-mem-small.json) /
+[base](benchmarks/parallel-robustness-mem-base.json).
+
+#### Frozen guard evaluation
+
+Require nondecreasing correct links and no increase of wrong or
+absent-direction edges **in every scenario**, plus positive total gain.
+The first grid has 688 policies (baseline-preserving extensions and
+consensus repairs); the second grid has 1,712 (additional pairwise
+consensus repairs). Six examined development panels include Aristotle
+Greek–English and Greek–German, Averroes Arabic–Latin, and Ugarit
+Greek–Latin and Greek–English. Two untouched Greek–English works are
+reserved for the first transfer (*De Interpretatione*, *Movement of
+Animals*); only after that failure are they included in the second
+development selection, with a second untouched transfer (*On Indivisible
+Lines*, *Sophistical Refutations*). Selection is frozen before each
+transfer, with exact receipt and vector hashes. No position/reference
+anchors enter the scorer.
+
+| Compact split | Repeated expected | Baseline correct / wrong | Selected correct / wrong | Per-case gate |
+|---|---:|---:|---:|---|
+| First development (421 distinct vectors) | 650 | 455 / 66 | 468 / 63 | Pass on development only |
+| First transfer (126 vectors) | 122 | 58 / 16 | 59 / 16 | Fail |
+| Second development (same examined sets) | 772 | 513 / 82 | 525 / 80 | Pass on development only |
+| Second transfer (131 vectors) | 122 | 48 / 12 | 50 / 17 | Fail |
+
+The first selected policy (215 eligible) requires two consensus
+anchors, raw floor .84, window margin >0, centered margin >.02 and
+overlap at least .25. The first transfer adds a wrong/absent-source
+edge in one *De Interpretatione* scenario, despite unchanged aggregate
+wrong count. The second development (521 eligible) chooses centered
+margin >.04; transfer to *On Indivisible Lines* loses a correct edge
+in source omission and adds wrong edges, including in the intact case.
+All examined and failed receipts are retained:
+[development](benchmarks/parallel-robustness-development.json),
+[transfer](benchmarks/parallel-robustness-qualification.json),
+[second development](benchmarks/parallel-robustness-refinement.json),
+[second transfer](benchmarks/parallel-robustness-confirmation.json).
+
+**No robustness policy is qualified for default promotion.** Do not
+reuse these ten examined panels as fresh confirmation. Next: use all
+windows where feasible, separate unrelated candidate rejection from
+reranking, test directional support and split/merge evidence, and
+qualify on unseen works/translators with independent natural span
+annotations. Keep independently matched short sentences, natural
+translation omissions and synthetic permutations separate; never claim
+word-level accuracy from column identifiers. The separate Arabic–Latin
+length-support qualification above remains valid for its own protocol.
+
+#### Reproduction (free local compute)
+
+Input filenames and edition checks are given by
+`tool/prepare_parallel_robustness.py` and
+`tool/prepare_parallel_stress.py`; use the immutable sources recorded in
+the receipts. The existing Dart diagnostic encoder writes one cache per
+manifest. SciPy/NumPy are optional local diagnostic dependencies (not
+added to application/hosted CI requirements). No source texts, model
+weights or embedding vectors are committed or published.
+
+```sh
+python tool/prepare_parallel_robustness.py /tmp/local-editions /tmp/robust --limit 3
+python tool/prepare_parallel_robustness.py /tmp/local-editions /tmp/robust --limit 3 --confirm-only
+python tool/prepare_parallel_robustness.py /tmp/local-editions /tmp/robust --full-controls-only
+dart compile exe tool/encode_tatoeba_retrieval.dart -o /tmp/encode
+/tmp/encode /tmp/robust/development/encoding.json /path/to/e5-small.gguf /tmp/dev.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_parallel_robustness.py /tmp/robust/development /tmp/dev.jsonl > /tmp/dev-receipt.json
+/tmp/encode /tmp/robust/qualification/encoding.json /path/to/e5-small.gguf /tmp/qual.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_parallel_robustness.py /tmp/robust/qualification /tmp/qual.jsonl --development-receipt /tmp/dev-receipt.json > /tmp/qual-receipt.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_parallel_refinement.py refine /tmp/robust/development /tmp/dev.jsonl --receipt /tmp/dev-receipt.json --examined /tmp/robust/qualification /tmp/qual.jsonl /tmp/qual-receipt.json > /tmp/refined.json
+/tmp/encode /tmp/robust/confirmation/encoding.json /path/to/e5-small.gguf /tmp/confirm.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_parallel_refinement.py confirm /tmp/robust/confirmation /tmp/confirm.jsonl --receipt /tmp/refined.json
+```
+
+For the full-window controls use `full-poet`, `full-Poet-eng`, and
+`full-Mem` in the same standalone encoder/scorer commands. For the
+E5-base control use `base-memory` and pass `--base` to both encoder
+and scorer. The optional `reuse_parallel_vectors.py` preserves exact
+verified vector prefixes and encodes only missing strings with the same
+model/prompt; it never substitutes a new model or generates vectors.
