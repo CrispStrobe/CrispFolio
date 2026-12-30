@@ -19,8 +19,8 @@ part 'latin_sentence.dart';
 
 /// Keep warnings available on touch screens and to keyboard users as well
 /// as on hover. In particular, avoid repeating a paragraph beside each word.
-Widget analysisInfo(BuildContext context, String message) => IconButton(
-  tooltip: message,
+Widget analysisInfo(BuildContext context, String message, {String? title}) => IconButton(
+  tooltip: title ?? message,
   visualDensity: VisualDensity.compact,
   icon: const Icon(Icons.info_outline, size: 18),
   onPressed: () => showDialog<void>(
@@ -190,6 +190,25 @@ class _Prediction extends StatefulWidget {
   State<_Prediction> createState() => _PredictionState();
 }
 
+// Restrict the alternative to the short, uncoordinated genealogy formula.
+// Do not change the model result or use a word's position as a general case rule.
+bool _genealogyObject(List<Json> tokens, int i) {
+  if (i != 2 && i != 3) return false;
+  final verb = i - 1;
+  bool name(int n) =>
+      const {'PROPN', 'NOUN'}.contains(tokens[n]['pos']) &&
+      tokens[n]['dep'] == 'nsubj' &&
+      tokens[n]['head'] == verb &&
+      RegExp(r'^\p{Lu}', unicode: true).hasMatch(tokens[n]['text'] as String);
+  return tokens[verb]['text'] == 'genuit' &&
+      tokens[verb]['pos'] == 'VERB' &&
+      tokens[verb]['dep'] == 'root' &&
+      (i == 2 || tokens[1]['text'] == 'autem') &&
+      name(0) &&
+      name(i) &&
+      tokens.skip(i + 1).every((t) => t['pos'] == 'PUNCT');
+}
+
 class _PredictionState extends State<_Prediction> {
   bool _withoutVowels = false;
   Map<int, List<String>> _tags = const {};
@@ -304,7 +323,7 @@ class _PredictionState extends State<_Prediction> {
                 icon: const Icon(Icons.account_tree_outlined, size: 18),
                 label: Text(
                   tokens != null
-                      ? tr(widget.sentence ? 'Hide predicted syntax' : 'Hide word classes')
+                      ? tr(widget.sentence ? 'Hide syntax' : 'Hide word classes')
                       : ready
                       ? tr(
                           widget.sentence
@@ -322,6 +341,31 @@ class _PredictionState extends State<_Prediction> {
                     ? () => _run(shelf, model)
                     : () => setState(() => _clearPrediction(shelf)),
               ),
+              if (tokens != null)
+                analysisInfo(
+                  context,
+                  [
+                    model.id,
+                    widget.source.read(),
+                    tr(
+                      'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.',
+                    ),
+                    if (model.language == 'la')
+                      tr(
+                        'An asterisk marks a Latin rule. The original model labels and zero-based head indices appear below.',
+                      ),
+                    if (model.language == 'la' &&
+                        tokens.asMap().keys.any((i) => _genealogyObject(tokens, i)))
+                      tr(
+                        'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.',
+                      ),
+                    if (tokens.any((word) => word['pos'] == 'X'))
+                      tr('X marks a word without a specific predicted class.'),
+                    for (final (i, t) in tokens.indexed)
+                      "$i  ${t['text']}  [${t['start']}, ${t['end']})  ${t['pos']}  ${t['dep']} → ${t['head']}",
+                  ].join('\n'),
+                  title: tr('Syntax'),
+                ),
             ],
           ],
         ),
@@ -329,23 +373,6 @@ class _PredictionState extends State<_Prediction> {
           _ArabicSentence(widget.source, tokens),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
-          Row(
-            children: [
-              Expanded(child: _resultText('${tr('Prediction')} · ${model.id}')),
-              analysisInfo(
-                context,
-                [
-                  tr('Experimental predictions for this passage. The edition stays unchanged.'),
-                  if (tokens.any((word) => word['pos'] == 'X'))
-                    tr('X marks a word without a specific predicted class.'),
-                  if (model.language == 'ar')
-                    tr(
-                      'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
-                    ),
-                ].join('\n'),
-              ),
-            ],
-          ),
           if (selected != null) ...[
             _resultText(_describe(selected, tokens[selected], tokens)),
             if (model.language == 'ar' && tokens.length > 1)
@@ -375,7 +402,7 @@ class _PredictionState extends State<_Prediction> {
                       [
                         '${i + 1}. ${tokens[i]['text']}',
                         "${tr('Edition')} · ${labels.join(' + ')}",
-                        "${tr('Prediction')} · ${tokens[i]['pos']}",
+                        "CrispNLP · ${tokens[i]['pos']}",
                       ].join('   '),
                   ].join('\n'),
                 ),
@@ -418,7 +445,12 @@ class _PredictionState extends State<_Prediction> {
     final unknown = token['dep'] == 'other';
     final pos = token['pos'] as String;
     final label = wordClassOf(pos).isEmpty ? '' : trGrammar(explainWordClass(pos));
-    final hint = unknown && widget.model.language == 'la' ? latinRelationHint(tokens, index) : null;
+    final hint = widget.model.language != 'la'
+        ? null
+        : _genealogyObject(tokens, index)
+        ? 'obj'
+        : latinRelationHint(tokens, index);
+    final role = hint == null ? null : trGrammar(explainRelation(hint));
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
@@ -428,11 +460,9 @@ class _PredictionState extends State<_Prediction> {
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
-      if (hint != null)
-        tr('Possible role · {0}', [trGrammar(explainRelation(hint))])
-      else if (unknown)
-        tr('Role unspecified')
-      else
+      if (role != null && role.toLowerCase() != label.toLowerCase())
+        '$role*'
+      else if (!unknown && token['dep'] != 'root')
         trGrammar(explainRelation(token['dep']! as String)),
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');

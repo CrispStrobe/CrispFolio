@@ -1227,6 +1227,7 @@ const germanGrammar = {
   'noun, indeclinable': 'Substantiv, undeklinierbar',
   'numeral, indeclinable': 'Zahlwort, undeklinierbar',
   'noun': 'Substantiv',
+  'letter': 'Buchstabe',
   'proper noun': 'Eigenname',
   'proper name': 'Eigenname',
   'adjective': 'Adjektiv',

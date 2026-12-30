@@ -6,6 +6,18 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Nun at a stanza boundary opens the Hebrew letter offline', (tester) async {
+    const source = 'Nun Lucerna pedibus meis verbum tuum.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'PSA 118:105', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/PSA.118.105');
+    await tapWord(tester, 'Nun');
+    expect(find.text('Nun · Hebrew letter נ'), findsOneWidget);
+    expect(find.text('Nun, a personal name'), findsNothing);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Revelation opens the creation noun before the verb without a download', (
     tester,
   ) async {

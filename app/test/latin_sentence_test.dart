@@ -46,6 +46,14 @@ class _Syntax extends FakeModels {
                       ('volent', 3, 9, 'VERB', 'root'),
                       ('.', 9, 10, 'PUNCT', 'punct'),
                     ]
+                  : text == 'Isaac autem genuit Jacob.'
+                  ? [
+                      ('Isaac', 0, 5, 'PROPN', 'nsubj'),
+                      ('autem', 6, 11, 'PART', 'other'),
+                      ('genuit', 12, 18, 'VERB', 'root'),
+                      ('Jacob', 19, 24, 'NOUN', 'nsubj'),
+                      ('.', 24, 25, 'PUNCT', 'punct'),
+                    ]
                   : text == 'Terra bona est.'
                   ? [
                       ('Terra', 0, 5, 'NOUN', 'nsubj'),
@@ -64,7 +72,7 @@ class _Syntax extends FakeModels {
               'end': end,
               'pos': pos,
               'dep': dep,
-              'head': text.startsWith('«') ? 2 : 1,
+              'head': text.startsWith('«') || text.startsWith('Isaac ') ? 2 : 1,
               'segments': <String>[],
             },
         ],
@@ -157,7 +165,7 @@ void main() {
     await tapVisible(tester, find.textContaining('and predict syntax'));
     expect(find.textContaining(' · seas'), findsOneWidget);
     expect(find.textContaining('Mary or Miriam'), findsNothing);
-    expect(find.text('Suggestions ranked by CrispNLP syntax'), findsNothing);
+    expect(find.byTooltip('Suggestions ranked by CrispNLP syntax'), findsNothing);
   });
 
   testWidgets('a predicted ne clause changes only the order of the two volent readings', (
@@ -170,7 +178,7 @@ void main() {
     await tapVisible(tester, find.textContaining('and predict syntax'));
     final ranked = senses();
     expect(ranked.indexOf('volāre · fly'), lessThan(ranked.indexOf('velle · want')));
-    await tapVisible(tester, find.text('Hide predicted syntax'));
+    await tapVisible(tester, find.text('Hide syntax'));
     expect(senses(), original);
   });
 
@@ -207,7 +215,7 @@ void main() {
     await _open(tester, _Offline(), 'Deus', 0, editionGloss: 'edition meaning');
     await tapVisible(tester, find.text('Glosses'));
     expect(find.text('edition meaning'), findsOneWidget);
-    expect(find.textContaining('For more English glosses'), findsOneWidget);
+    expect(find.textContaining('For more English glosses'), findsNothing);
     expect(find.text('deus · god, deity'), findsNothing);
   });
 
@@ -297,21 +305,34 @@ void main() {
     tester,
   ) async {
     await _open(tester, _Syntax(), 'Fiat lux. «terra movet terra.»', 2);
-    final label = find.text('Suggestions ranked by CrispNLP syntax');
+    final label = find.byTooltip('Suggestions ranked by CrispNLP syntax');
     expect(label, findsNothing);
     await tapVisible(tester, find.textContaining('and predict syntax'));
     // The second occurrence shares its model token with punctuation.
     expect(label, findsOneWidget);
     expect(find.textContaining('More readings ('), findsAtLeastNWidgets(2));
-    await tapVisible(tester, find.text('Hide predicted syntax'));
+    await tapVisible(tester, find.text('Hide syntax'));
     expect(label, findsNothing);
+  });
+
+  testWidgets('genealogy shows the object and preserves the two raw subject labels in details', (
+    tester,
+  ) async {
+    await _open(tester, _Syntax(), 'Isaac autem genuit Jacob.', 2);
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    expect(find.textContaining('object*   → 3. genuit'), findsOneWidget);
+    expect(find.textContaining('particle   particle'), findsNothing);
+    expect(find.textContaining('Prediction ·'), findsNothing);
+    final details = find.byTooltip('Syntax');
+    await tapVisible(tester, details);
+    expect(find.textContaining('Jacob  [19, 24)  NOUN  nsubj → 2'), findsOneWidget);
   });
 
   testWidgets('unspecified Latin roles are marked as suggestions', (tester) async {
     await _open(tester, _Syntax(), 'Terra bona est.', 2);
     await tapVisible(tester, find.textContaining('and predict syntax'));
-    expect(find.textContaining('Possible role · copula   → 2. bona'), findsOneWidget);
-    await tapVisible(tester, find.text('Hide predicted syntax'));
+    expect(find.textContaining('copula*   → 2. bona'), findsOneWidget);
+    await tapVisible(tester, find.text('Hide syntax'));
     expect(find.textContaining('Possible role'), findsNothing);
   });
 
@@ -320,7 +341,7 @@ void main() {
     final shelf = await _open(tester, models, 'Lux est. Deus creavit.', 3);
     expect(models.inputs, isEmpty);
     expect(shelf.installedModels, isEmpty);
-    expect(find.textContaining('These links can be wrong.'), findsOneWidget);
+    expect(find.textContaining('These links can be wrong.'), findsNothing);
     await tapVisible(tester, find.text('Show long vowels'));
     expect(find.textContaining('creāvit'), findsWidgets);
     await tapVisible(tester, find.textContaining('and predict syntax'));

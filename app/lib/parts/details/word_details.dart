@@ -415,7 +415,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 const SizedBox(width: 6),
                 analysisInfo(
                   context,
-                  pos == 'name' || lemma == 'setim'
+                  pos == 'name' || pos == 'letter' || lemma == 'setim'
                       ? tr('Suggested analyses')
                       : "${tr('Suggested analyses')} · Whitaker’s WORDS",
                 ),
@@ -1595,7 +1595,7 @@ class _WordDetailsState extends State<_WordDetails> {
     required int index,
     String? lemma,
   }) async {
-    final possible = byForm && _latin.isNotEmpty;
+    final possible = byForm && _latin.isNotEmpty && _latin.first.pos != 'letter';
     final lemmas = {for (final reading in _latin) reading.lemma};
     var subject = possible ? lemmas.first : target;
     final token = widget.detail.word!.$2 + index;

@@ -218,14 +218,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 392,501 (64.1%), including
+tokens (27.4%). The expanded set matched 392,686 (64.1%), including
 347,539 (56.8%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 142 biblical name hints in English,
+Word and sentence study have 147 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -233,6 +233,19 @@ For example, *Danieli* in Daniel 1:9 leads to the dative of
 *Samuelis* leads to the genitive of
 [*Samuel*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_044726).
 The bare names do not acquire a case from the spelling alone.
+
+*Emath* can denote the city or the surrounding region. *Esther*,
+*Helcias*, *Merari* and *Nun* receive personal name hints. In the
+Clementine Vulgate, *Nun* occurs 30 times as a name and seven times
+as the letter נ. For example, Joshua 1:1 names Joshua's father, while
+Psalm 118:105 starts a stanza.
+
+Word and sentence study check the verse reference, position and
+spelling for all 22 Hebrew letters in Psalm 118 (119) and Lamentations
+1–4. The check allows the introductions before *Aleph*, the reversed
+order of *Phe* and *Ain* in Lamentations 2–4 and the three verses per
+letter in chapter 3. The coverage tool found all 154 headings and reports them separately.
+Isolated lookup still treats *Res* as a Latin word.
 
 [Philip](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_038089)
 and [Philippi](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_038085)
@@ -362,18 +375,18 @@ dart tool/latin_phrase_eval.dart --neuter-plurals --show-regressions /path/to/ud
 | Perseus test | 28 → 28 / 41 | 0 → 53 / 136 | 28 → 81 / 177 |
 | Other four tests | 62 → 62 / 100 | 0 → 45 / 256 | 62 → 107 / 356 |
 | Four development files and Perseus train | 135 → 135 / 158 | 0 → 77 / 403 | 135 → 212 / 561 |
-| Four remaining training files | 1,205 → 1,202 / 1,566 | 0 → 510 / 2,191 | 1,205 → 1,712 / 3,757 |
+| Four remaining training files | 1,205 → 1,205 / 1,566 | 0 → 510 / 2,191 | 1,205 → 1,715 / 3,757 |
 
 The other four treebanks are ITTB, LLCT, PROIEL and UDante.
-The first four rows informed these case rules. The last row uses the
-remaining training splits to check the rules after development. No
-model was fitted for this comparison. The gain of 507 exact matches
-in that row includes three lost nominative matches. In ITTB,
-*ultra* modifies the clause in *non essent ultra remedia* and the
-reader treats it as a preposition. In PROIEL the governing plural
-verbs for *spatia* and *podia* lie beyond the local window. These
-counts measure a narrow ambiguity in nouns and do not estimate accuracy for
-Latin grammar overall.
+All five rows informed the rules. The last row exposed three lost
+nominatives. A plural form of *sum* before *ultra* now allows the
+adverbial reading in *non essent ultra remedia*. An agreeing adjective
+also extends the search up to five words forward for a plural passive
+(*podia … alta … fabricentur*) or *esse* with plural *debeo* or *possum*
+(*spatia altiora … esse debebunt*). Rechecking the same 5,359 nouns
+restored those three matches and preserved all 784 accusative matches.
+These figures describe the development examples for this ambiguity.
+They do not estimate overall Latin grammar accuracy.
 
 ### Checking biblical name hints
 
@@ -496,11 +509,11 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 381,057 | 62.2% |
+| Built-in, first reading | 381,242 | 62.3% |
 | Additional WORDS glosses | 218,574 | 35.7% |
-| Combined | 599,631 | 97.9% |
+| Combined | 599,816 | 98.0% |
 
-The built-in total includes 18,148 occurrences with a hint from the
+The built-in total includes 18,333 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
 added another 2,246. The people, region and *levi* changes added 408.
@@ -513,7 +526,10 @@ and their inflections added 1,314 more. *Sichem* can refer to a city
 (Genesis 12:6) or a person (Genesis 34:2). The hint preserves both.
 For *Adama*, the city in Hosea 11:8, the reader also offers the imperative
 of [*adamo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_000757).
-The verb comes first for lowercase *adama*.
+The verb comes first for lowercase *adama*. The five entries from
+*Emath* through *Nun* add 185 matches in isolated lookup. That count
+includes seven instances where passage study replaces the name hint
+with the Hebrew letter.
 
 The coverage tool ranks the original capitalization and counts distinct
 forms case-insensitively. It groups analyzed words that lack a gloss by the first lemma and word

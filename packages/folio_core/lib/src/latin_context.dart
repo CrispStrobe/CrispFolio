@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'latin_acrostic.dart';
 import 'latin_verbs.dart';
 import 'pack.dart';
 import 'universal.dart';
@@ -68,6 +69,15 @@ bool _pluralObject(Pack pack, int token) {
     'trans',
     'ultra',
   };
+  // Ultra also means “any further”, as in non essent ultra remedia.
+  // A plural copula immediately before it leaves the subject reading open.
+  if (before == 'ultra' &&
+      joined(token - 2) &&
+      latinReadings(
+        at(token - 2),
+      ).any((r) => r.lemma == 'sum' && r.features.contains('Person=3|Number=Plur'))) {
+    return false;
+  }
   if (prepositions.contains(before)) return true;
 
   // Allow one agreeing modifier between a preposition and its noun.
@@ -88,7 +98,6 @@ bool _pluralObject(Pack pack, int token) {
   final right = next.isEmpty ? const <LatinReading>[] : latinReadings(next);
   bool finite(LatinReading r) => r.pos == 'verb' && r.features.contains('Person=');
   bool predicate(LatinReading r) => finite(r) && r.features.contains('Person=3|Number=Plur');
-  if (left.any(predicate) || right.any(predicate)) return false;
   bool active(List<LatinReading> forms) {
     // An infinitive in -re can coincide with a second-person passive.
     // Neither reading takes a third-person plural subject.
@@ -117,11 +126,34 @@ bool _pluralObject(Pack pack, int token) {
   // Check both sides. A plural modal can follow the infinitive in
   // phrases like fata subire volunt.
   bool competing(int step) {
-    for (var i = token; (i - token).abs() < 3; i += step) {
-      if (!joined(step > 0 ? i : i - 1)) break;
-      final neighbour = at(i + step);
+    var agreement = false;
+    for (var distance = 1; distance <= (step > 0 ? 5 : 3); distance++) {
+      final i = token + step * distance;
+      if (!joined(step > 0 ? i - 1 : i)) break;
+      final neighbour = at(i);
       if (const {'.', ',', ';', ':', '!', '?', '—'}.contains(neighbour)) break;
-      if (i != token && latinReadings(neighbour).any(predicate)) return true;
+      if (distance > 3 && !agreement) break;
+      final forms = distance == 1 ? (step > 0 ? right : left) : latinReadings(neighbour);
+      if (distance <= 3) {
+        if (forms.any(predicate)) return true;
+        // An agreeing adjective can introduce an extended predicate,
+        // as in podia ... alta ... fabricentur.
+        if (step > 0 &&
+            forms.any(
+              (r) => r.pos == 'adj' && r.features.startsWith('Case=Nom|Number=Plur|Gender=Neut'),
+            )) {
+          agreement = true;
+        }
+      } else {
+        if (forms.any(
+          (r) =>
+              predicate(r) &&
+              (r.features.contains('Voice=Pass') ||
+                  (at(i - 1) == 'esse' && const {'debeo', 'possum'}.contains(r.lemma))),
+        )) {
+          return true;
+        }
+      }
     }
     return false;
   }
@@ -134,6 +166,9 @@ List<LatinReading> _phraseReadings(Pack pack, int token) {
   final word = words.value(token);
   final readings = latinReadings(word);
   final key = fold(word, 'la');
+  if (isLatinAcrostic(pack, token, key)) {
+    return [(form: word, lemma: word, pos: 'letter', features: '')];
+  }
   if (key.startsWith('creatur') && readings.any((r) => r.lemma == 'creatura')) {
     // All 378 ambiguous tokens in the five surveyed Latin UD treebanks
     // are nouns. Keep the participle available, including for model ranking.

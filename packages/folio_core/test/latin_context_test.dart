@@ -2,6 +2,57 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Hebrew letters require matching stanza, spelling and position', () {
+    List<LatinReading> lookup(String ref, String phrase) {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          references: 'bible',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      )..passage(ref);
+      final words = phrase.split(' ');
+      for (final word in words) {
+        b.token(word, after: ' ');
+      }
+      return latinReadingsAt(Pack.open(b.build()), words.length - 1);
+    }
+
+    for (final (ref, phrase, glyph) in [
+      ('PSA.118.1', 'Alleluja Aleph', 'א'),
+      ('LAM.1.1', 'dixit Aleph', 'א'),
+      ('PSA.118.41', 'Vau', 'ו'),
+      ('PSA.118.73', 'Jod', 'י'),
+      ('LAM.1.16', 'Ain', 'ע'),
+      ('LAM.2.16', 'Phe', 'פ'),
+      ('LAM.3.51', 'Ain', 'ע'),
+      ('LAM.4.22', 'Thau', 'ת'),
+      ('PSA.118.153', 'Res', 'ר'),
+      ('LAM.3.40', 'Nun', 'נ'),
+    ]) {
+      final readings = lookup(ref, phrase);
+      final word = phrase.split(' ').last;
+      expect(readings.single.pos, 'letter', reason: ref);
+      expect(latinWordHints(word, 'de', readings).single.gloss, 'hebräischer Buchstabe $glyph');
+      expect(latinSenseForReading(word, readings.single, 'fr'), 'lettre hébraïque $glyph');
+    }
+    for (final (ref, phrase) in [
+      ('LAM.3.43', 'Nun'),
+      ('PSA.118.105', 'filius Nun'),
+      ('JOS.1.1', 'filius Nun'),
+    ]) {
+      expect(latinWordHints('Nun', 'en', lookup(ref, phrase)).single.gloss, 'Nun, a personal name');
+    }
+    expect(lookup('PSA.118.152', 'Res'), latinReadings('Res'));
+    for (final word in ['Emath', 'Esther', 'Merari', 'Helciæ']) {
+      expect(latinNameHints(latinReadings(word), 'en'), isNotEmpty, reason: word);
+    }
+  });
+
   test('neuter plural case follows local government and agreement without dropping forms', () {
     List<LatinReading> lookup(String phrase, {int? pause, int? split}) {
       final b = PackBuilder(
@@ -26,6 +77,9 @@ void main() {
 
     for (final phrase in [
       'per verba',
+      'ultra verba',
+      'per verba longa et clara fabricentur',
+      'praecepi verba nunc iam ibi fabricentur',
       'per magna verba',
       'verba dedit',
       'video verba',
@@ -38,6 +92,9 @@ void main() {
     }
     for (final phrase in [
       'verba sunt',
+      'non essent ultra verba',
+      'praecepi verba ternis alta pedibus fabricentur',
+      'effluere verba altiora ipis areis esse debebunt',
       'verba videntur',
       'verba manent',
       'verba vident',
@@ -60,6 +117,11 @@ void main() {
     expect(lookup('verba dedit', split: 1), latinReadings('verba'));
     expect(lookup('dedit verba quid possint', pause: 1).first.features, startsWith('Case=Acc'));
     expect(lookup('dedit verba quid possint', split: 2).first.features, startsWith('Case=Acc'));
+    const delayed = 'praecepi verba ternis alta pedibus fabricentur';
+    for (final i in [1, 2, 3, 4]) {
+      expect(lookup(delayed, pause: i).first.features, startsWith('Case=Acc'));
+      expect(lookup(delayed, split: i + 1).first.features, startsWith('Case=Acc'));
+    }
     final corrected = rankLatinReadings(lookup('video verba'), [
       {'text': 'verba', 'pos': 'NOUN', 'dep': 'nsubj'},
     ], 0);

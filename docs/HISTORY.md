@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Moved sentence methods and the raw dependency trace behind the information controls. Latin syntax distinguishes model labels from rule-based readings. In the short genealogy pattern *Isaac autem genuit Jacob*, a second subject label on the final name is displayed as an object with a rule marker. The original dependency and head index remain available for comparison.
+
 - Web Settings now shows the running build and a Hard reset button. A [direct recovery link](https://crispstrobe.github.io/CrispFolio/readings/update/index.html?reset=1) also works for readers installed before the button existed. Reset activates a new copy of the app shell while leaving user data in place.
 
 - Activated 17 Middle Dutch readings from 16 sources after [checking their grants and published files](https://github.com/CrispStrobe/CrispFolio/actions/runs/52809045852). Their 116,945 passages include two transitional prints and two historical critical transcriptions.

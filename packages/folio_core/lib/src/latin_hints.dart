@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'latin_acrostic.dart';
 import 'latin_verbs.dart';
 
 /// Independently written hints with optional Georges article identifiers.
@@ -425,6 +426,16 @@ const _names = <String, (String, String, String, String?)>{
   ),
   'Isai': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
   'Jesse': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
+  'Emath': ('Hamath, city or region', 'Hamat, Stadt oder Gebiet', 'Hamath, ville ou région', null),
+  'Esther': ('Esther, a personal name', 'Ester, Personenname', 'Esther, nom de personne', null),
+  'Merari': ('Merari, a personal name', 'Merari, Personenname', 'Merari, nom de personne', null),
+  'Helcias': (
+    'Hilkiah, a personal name',
+    'Hilkija, Personenname',
+    'Hilqiya, nom de personne',
+    null,
+  ),
+  'Nun': ('Nun, a personal name', 'Nun, Personenname', 'Noun, nom de personne', null),
   'Ozias': ('Uzziah, a personal name', 'Usija, Personenname', 'Ozias, nom de personne', null),
 };
 final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): entry};
@@ -1003,6 +1014,7 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
 /// Keep morphological explanations and their senses together even when
 /// syntax reorders the readings. No article is chosen on frequency alone.
 String? latinSenseForReading(String word, LatinReading reading, String language) {
+  if (reading.pos == 'letter') return acrosticGloss(word, language);
   final lemma = reading.lemma;
   final specific = latinClassHints(word, lemma, reading.pos, language);
   if (specific.isNotEmpty) return specific.map((hint) => hint.gloss).join(' / ');
@@ -1037,6 +1049,12 @@ List<LatinHint> latinWordHints(
   String? pos,
   String? morphology,
 }) {
+  if (readings.firstOrNull?.pos == 'letter' &&
+      (pos == null || pos == 'letter') &&
+      (lemma == null || lemma == word)) {
+    final gloss = acrosticGloss(word, language);
+    if (gloss != null) return [(lemma: word, gloss: gloss, article: null)];
+  }
   final surface = fold(word, 'la');
   final names = latinNameHints(readings, language, pos: pos, lemma: lemma, morphology: morphology);
   if (lemma != null) {
