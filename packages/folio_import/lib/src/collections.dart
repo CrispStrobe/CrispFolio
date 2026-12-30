@@ -234,6 +234,8 @@ class Collection {
             'reformed-library-b',
             'early-modern-tcp',
             'creeds-and-councils',
+            'christian-commentaries',
+            'christian-sermons',
             'neoplatonic',
             'mtp-classics-a',
             'mtp-sanskrit-a',
@@ -1223,6 +1225,12 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
+Future<ImportResult> _gutenbergWitness(PackInfo info, Work work, Loader fetch) async {
+  final text = await _verifiedWitness(work, fetch);
+  info.revision = work.place.split('|')[1];
+  return importGutenberg(text, info);
+}
+
 /// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
 /// sentences restored after the scan of the volume. The README there says how.
 const _mendedPages =
@@ -1419,6 +1427,26 @@ final List<Collection> collections = [
     ],
     build: (info, work, fetch) async =>
         importGutenberg(await fetch(_additionalSource(work.place)), info),
+  ),
+  Collection(
+    id: 'christian-commentaries',
+    title: 'Biblical commentaries and expositions',
+    about: 'Historical English commentaries on books of the Bible',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg, with the full licence retained in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const ['Reader references follow the headings and paragraphs of each edition.'],
+    build: _gutenbergWitness,
+  ),
+  Collection(
+    id: 'christian-sermons',
+    title: 'Christian sermons and addresses',
+    about: 'Historical sermons, homilies and addresses in English',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg, with the full licence retained in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const ['Reader references follow the headings and paragraphs of each edition.'],
+    build: _gutenbergWitness,
   ),
   Collection(
     id: 'early-modern-thought',
