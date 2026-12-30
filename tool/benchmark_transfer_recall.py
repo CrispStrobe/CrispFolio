@@ -45,7 +45,7 @@ def encode(encoder, model, sha, dim, texts):
     return normalized(vectors)
 
 
-def suites(panels, small, base):
+def suites(panels, small, base, rescue=False):
     from benchmark_overlap import infer, summarize
     def rows():
         index = 0
@@ -77,7 +77,7 @@ def suites(panels, small, base):
         def bind(v):
             return tuple([(r,v[s]) for r,s in side] for side in (a,b))
         x,y = bind(small),bind(base)
-        yield name, case, summarize([(name,name,case,x,y,*infer(x,y))], consensus=True)
+        yield name, case, summarize([(name,name,case,x,y,*infer(x,y))], consensus="rescue" if rescue else True)
 
 
 def main():
@@ -85,12 +85,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("source", "encoder", "small", "base"):
         parser.add_argument(key, type=Path)
+    parser.add_argument("--rescue", action="store_true", help="Compare against consensus")
     args = parser.parse_args()
     panels = list(excerpts(args.source))
     texts = [w for _,a,b in panels for part in a+b for w in part]
     small = encode(args.encoder, args.small, MODEL, 384, texts)
     base = encode(args.encoder, args.base, BASE, 768, texts)
-    print(json.dumps(list(suites(panels,small,base)), separators=(",",":"), sort_keys=True))
+    print(json.dumps(list(suites(panels,small,base,args.rescue)), separators=(",",":"), sort_keys=True))
 
 
 if __name__ == "__main__":
