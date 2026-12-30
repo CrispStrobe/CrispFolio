@@ -23,7 +23,8 @@ const _revision = String.fromEnvironment('GIT_HASH_FULL');
 const _web = 'https://crispstrobe.github.io';
 
 Future<void> openAbout(BuildContext context) =>
-    Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
+    Navigator.of(context)
+        .push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
 
 String get readerBuild {
   final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
@@ -36,7 +37,8 @@ Future<void> reloadReader(BuildContext context, {bool reset = false}) async {
       .resolve('readings/update/index.html')
       .replace(
         queryParameters: {
-          (reset ? 'reset' : 'reload'): DateTime.now().millisecondsSinceEpoch.toString(),
+          (reset ? 'reset' : 'reload'): DateTime.now().millisecondsSinceEpoch
+              .toString(),
         },
       );
   try {
@@ -46,14 +48,18 @@ Future<void> reloadReader(BuildContext context, {bool reset = false}) async {
     if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
     if (response.statusCode == 200 &&
         response.body.contains('recover.mjs') &&
-        await launchUrl(url.replace(fragment: here.fragment), webOnlyWindowName: '_self')) {
+        await launchUrl(
+          url.replace(fragment: here.fragment),
+          webOnlyWindowName: '_self',
+        )) {
       return;
     }
   } catch (_) {
     // The device may be offline or may disallow opening a link.
   }
   if (context.mounted) {
-    ShelfScope.of(context).notices.say(tr('Could not reload CrispFolio. Check your connection.'));
+    ShelfScope.of(context).notices
+        .say(tr('Could not reload CrispFolio. Check your connection.'));
   }
 }
 
@@ -70,7 +76,12 @@ class AboutPage extends StatelessWidget {
       children: [
         Row(
           children: [
-            Image.asset('assets/icon.png', width: 56, height: 56, excludeFromSemantics: true),
+            Image.asset(
+              'assets/icon.png',
+              width: 56,
+              height: 56,
+              excludeFromSemantics: true,
+            ),
             const SizedBox(width: 16),
             Expanded(
               child: Column(
@@ -105,10 +116,15 @@ class AboutPage extends StatelessWidget {
           ),
         SectionTitle(tr('Impressum')),
         text('Anbieter / Provider'),
-        text('Christian Ströbele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany'),
+        text(
+          'Christian Ströbele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany',
+        ),
         const SizedBox(height: 10),
         text('Kontakt / Contact'),
-        const _Link('postmaster@crispstro.be', 'mailto:postmaster@crispstro.be'),
+        const _Link(
+          'postmaster@crispstro.be',
+          'mailto:postmaster@crispstro.be',
+        ),
         const _Link('+49 176 6421 8601', 'tel:+4917664218601'),
         _Link(tr('Impressum on the web'), '$_web/impressum.html'),
         SectionTitle(tr('Privacy')),
@@ -133,7 +149,10 @@ class AboutPage extends StatelessWidget {
             'in the menu beside it.',
           ),
         ),
-        _Link(tr('Source code'), _revision.isEmpty ? _source : '$_source/tree/$_revision'),
+        _Link(
+          tr('Source code'),
+          _revision.isEmpty ? _source : '$_source/tree/$_revision',
+        ),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(
@@ -160,11 +179,16 @@ class _Link extends StatelessWidget {
   Widget build(BuildContext context) => Align(
     alignment: Alignment.centerLeft,
     child: TextButton(
-      style: TextButton.styleFrom(padding: EdgeInsets.zero, alignment: Alignment.centerLeft),
+      style: TextButton.styleFrom(
+        padding: EdgeInsets.zero,
+        alignment: Alignment.centerLeft,
+      ),
       onPressed: () async {
         final notices = ShelfScope.of(context).notices;
-        final opened = await launchUrl(Uri.parse(address)).catchError((_) => false);
-        if (!opened) notices.say(tr('Nothing on this device opens {0}', [address]));
+        final opened = await launchUrl(Uri.parse(address))
+            .catchError((_) => false);
+        if (!opened)
+          notices.say(tr('Nothing on this device opens {0}', [address]));
       },
       child: Text(label),
     ),

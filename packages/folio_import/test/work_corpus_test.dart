@@ -19,82 +19,111 @@ void main() {
     root = here!.resolve('../../../');
   });
 
-  test('Islamicate authorities unite scripts without merging attributed authors', () async {
-    const ids = {
-      'alcorpus',
-      'dcgas',
-      'hq-arabic',
-      'scta',
-      'arabic-wikisource',
-      'latin-wikisource',
-    };
-    final sources = collections.where((c) => ids.contains(c.id));
-    final corpus = corpusOf(await corpusTexts(sources));
-    final farabi = corpus.authors.singleWhere((a) => a.author == 'Al-Farabi');
-    final rushd = corpus.authors.singleWhere((a) => a.author == 'Ibn Rushd');
-    for (final spelling in ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي']) {
-      expect(farabi.matchesName(spelling), isTrue);
-    }
-    for (final spelling in ['Ibn Rusd', 'Ibn Rušd', 'Averroes', 'ابن رشد', 'אבן רשד']) {
-      expect(rushd.matchesName(spelling), isTrue);
-    }
-    expect(
-      farabi.works.expand((w) => w.variants).map((t) => t.id),
-      containsAll([
-        'hq-arabic.97152818',
-        'alcorpus-fara-int.ar',
-        'alcorpus-fara-int.la',
-        'dcgas.dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1',
-        'arabic-wikisource.farabi-huruf',
-        'latin-wikisource.alfarabi-de-intellectu',
-      ]),
-    );
-    expect(
-      rushd.works.expand((w) => w.variants).map((t) => t.id),
-      containsAll(['alcorpus-aver-lcan.la', 'scta.cnag1q', 'arabic-wikisource.ibn-rushd-fasl']),
-    );
-    expect(knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'), isNot('Ibn Rushd'));
-    expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
-    final all = [for (final source in sources) ...await worksOf(source)];
-    final search = WorkSearchIndex(all);
-    for (final query in [
-      'Alfarabi',
-      'Ibn Rusd',
-      'Averroes',
-      'ابن رشد',
-      'De intellectu',
-      'Virtuous City',
-      'الفارابي',
-      'alcorpus-aver-mcanprio.ar',
-    ]) {
-      expect(
-        search.search(query).map((w) => w.id),
-        orderedEquals(worksWith(all, query).map((w) => w.id)),
-      );
-    }
-    expect(
-      search.search('Alfarabi Virtuous City').map((w) => w.id),
-      contains('hq-arabic.97152818'),
-    );
-  });
-
-  test('commentaries lead back to the work without becoming translations', () async {
-    const ids = {'sefaria-classics', 'hq-hebrew', 'sefaria-vocalized'};
-    final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
-    final byId = {
-      for (final author in corpus.authors)
-        for (final work in author.works)
-          for (final text in work.variants) text.id: work,
-    };
-    expect(byId['sefaria-classics.guide-for-the-perplexed']!.relatedIds, hasLength(5));
-    for (final pair in commentariesByText.entries) {
-      for (final id in pair.value) {
-        expect(byId[pair.key]!.relatedIds, contains(id));
-        expect(byId[id]!.relatedIds, contains(pair.key));
-        expect(byId[pair.key], isNot(same(byId[id])));
+  test(
+    'Islamicate authorities unite scripts without merging attributed authors',
+    () async {
+      const ids = {
+        'alcorpus',
+        'dcgas',
+        'hq-arabic',
+        'scta',
+        'arabic-wikisource',
+        'latin-wikisource',
+      };
+      final sources = collections.where((c) => ids.contains(c.id));
+      final corpus = corpusOf(await corpusTexts(sources));
+      final farabi = corpus.authors.singleWhere((a) => a.author == 'Al-Farabi');
+      final rushd = corpus.authors.singleWhere((a) => a.author == 'Ibn Rushd');
+      for (final spelling in [
+        'Alfarabi',
+        'al-Fārābī',
+        'Alpharabius',
+        'الفارابي',
+      ]) {
+        expect(farabi.matchesName(spelling), isTrue);
       }
-    }
-  });
+      for (final spelling in [
+        'Ibn Rusd',
+        'Ibn Rušd',
+        'Averroes',
+        'ابن رشد',
+        'אבן רשד',
+      ]) {
+        expect(rushd.matchesName(spelling), isTrue);
+      }
+      expect(
+        farabi.works.expand((w) => w.variants).map((t) => t.id),
+        containsAll([
+          'hq-arabic.97152818',
+          'alcorpus-fara-int.ar',
+          'alcorpus-fara-int.la',
+          'dcgas.dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1',
+          'arabic-wikisource.farabi-huruf',
+          'latin-wikisource.alfarabi-de-intellectu',
+        ]),
+      );
+      expect(
+        rushd.works.expand((w) => w.variants).map((t) => t.id),
+        containsAll([
+          'alcorpus-aver-lcan.la',
+          'scta.cnag1q',
+          'arabic-wikisource.ibn-rushd-fasl',
+        ]),
+      );
+      expect(
+        knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'),
+        isNot('Ibn Rushd'),
+      );
+      expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
+      final all = [for (final source in sources) ...await worksOf(source)];
+      final search = WorkSearchIndex(all);
+      for (final query in [
+        'Alfarabi',
+        'Ibn Rusd',
+        'Averroes',
+        'ابن رشد',
+        'De intellectu',
+        'Virtuous City',
+        'الفارابي',
+        'alcorpus-aver-mcanprio.ar',
+      ]) {
+        expect(
+          search.search(query).map((w) => w.id),
+          orderedEquals(worksWith(all, query).map((w) => w.id)),
+        );
+      }
+      expect(
+        search.search('Alfarabi Virtuous City').map((w) => w.id),
+        contains('hq-arabic.97152818'),
+      );
+    },
+  );
+
+  test(
+    'commentaries lead back to the work without becoming translations',
+    () async {
+      const ids = {'sefaria-classics', 'hq-hebrew', 'sefaria-vocalized'};
+      final corpus = corpusOf(
+        await corpusTexts(collections.where((c) => ids.contains(c.id))),
+      );
+      final byId = {
+        for (final author in corpus.authors)
+          for (final work in author.works)
+            for (final text in work.variants) text.id: work,
+      };
+      expect(
+        byId['sefaria-classics.guide-for-the-perplexed']!.relatedIds,
+        hasLength(5),
+      );
+      for (final pair in commentariesByText.entries) {
+        for (final id in pair.value) {
+          expect(byId[pair.key]!.relatedIds, contains(id));
+          expect(byId[id]!.relatedIds, contains(pair.key));
+          expect(byId[pair.key], isNot(same(byId[id])));
+        }
+      }
+    },
+  );
 
   test('Greek commentaries lead to the primary work and do not become translations', () async {
     const ids = {
@@ -106,7 +135,9 @@ void main() {
       'vetera-commentaries-a',
       'vetera-commentaries-b',
     };
-    final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
+    final corpus = corpusOf(
+      await corpusTexts(collections.where((c) => ids.contains(c.id))),
+    );
     final byId = {
       for (final author in corpus.authors)
         for (final work in author.works)
@@ -145,48 +176,81 @@ void main() {
   });
 
   test('the works in the collective volumes of the Monumenta are found by their names', () async {
-    final texts = await corpusTexts(collections), byId = {for (final t in texts) t.id: t};
+    final texts = await corpusTexts(collections),
+        byId = {for (final t in texts) t.id: t};
     final corpus = corpusOf(texts);
     for (final MapEntry(key: id, value: works) in mghContents.entries) {
       expect(byId, contains(id));
-      expect({for (final w in works) w.place}, hasLength(works.length), reason: id);
+      expect(
+        {for (final w in works) w.place},
+        hasLength(works.length),
+        reason: id,
+      );
       for (final w in works) {
         expect(w.language, byId[id]!.language, reason: id);
         if (w.work case final work?) expect(byId, contains(work));
         // Else the list of what our texts have in common has it already.
         final known = worksWithin[id] ?? const [];
-        expect(known.any((k) => w.work?.startsWith(k) ?? false), isFalse, reason: '$id ${w.work}');
+        expect(
+          known.any((k) => w.work?.startsWith(k) ?? false),
+          isFalse,
+          reason: '$id ${w.work}',
+        );
       }
     }
     WorkGroup<CorpusText> called(String author, String title) => corpus.authors
         .singleWhere((a) => a.author == author)
         .works
         .singleWhere((w) => w.title == title);
-    final agnellus = called('Agnellus of Ravenna', 'Liber pontificalis ecclesiae Ravennatis');
+    final agnellus = called(
+      'Agnellus of Ravenna',
+      'Liber pontificalis ecclesiae Ravennatis',
+    );
     expect(agnellus.placeIn('openmgh.bsb00000858'), '265');
     // Lives of the same saint are other works, and one work can be in two volumes.
-    expect(called('Anonymous', 'Vita S. Lupi episcopi Trecensis').variants, hasLength(2));
-    expect(called('Adso of Montier-en-Der', 'Vita S. Frodoberti').variants, hasLength(2));
+    expect(
+      called('Anonymous', 'Vita S. Lupi episcopi Trecensis').variants,
+      hasLength(2),
+    );
+    expect(
+      called('Adso of Montier-en-Der', 'Vita S. Frodoberti').variants,
+      hasLength(2),
+    );
   });
 
   test('texts with a wrong number or title stand with their work', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     WorkGroup<CorpusText> work(String id) => corpus.authors
         .expand((a) => a.works)
-        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+        .singleWhere(
+          (w) => w.variants.any((t) => t.id == id),
+          orElse: () => fail('No text $id'),
+        );
     for (final MapEntry(key: id, value: title) in textTitles.entries) {
       expect(plainName(work(id).title), isNot(''), reason: title);
     }
-    expect(work('stoa0040.stoa041.opp-lat2'), same(work('scta.augustineenchiridion')));
+    expect(
+      work('stoa0040.stoa041.opp-lat2'),
+      same(work('scta.augustineenchiridion')),
+    );
     expect(
       work('stoa0040.stoa041.opp-lat2'),
       isNot(same(work('migne-latin.augustinus-de-fide-et-operibus'))),
     );
     // Prosper wrote one of the two letters, Hilary the other.
-    expect(work('tmp754.tmp754.opp-lat1'), same(work('stoa0237.stoa001.opp-lat1')));
-    expect(work('tmp755.tmp755.opp-lat1'), isNot(same(work('stoa0237.stoa001.opp-lat1'))));
+    expect(
+      work('tmp754.tmp754.opp-lat1'),
+      same(work('stoa0237.stoa001.opp-lat1')),
+    );
+    expect(
+      work('tmp755.tmp755.opp-lat1'),
+      isNot(same(work('stoa0237.stoa001.opp-lat1'))),
+    );
     // The third book on farming is not that on the Latin language.
-    expect(work('lacus-curtius.varro'), same(work('lacus-curtius.varro-de-re-rustica')));
+    expect(
+      work('lacus-curtius.varro'),
+      same(work('lacus-curtius.varro-de-re-rustica')),
+    );
     expect(work('latin-library.sen-sen-hercules').title, 'Hercules Oetaeus');
     // By Ambrosiaster, though they stand among the works of Ambrose.
     for (final id in textAuthors.keys) {
@@ -198,7 +262,10 @@ void main() {
       };
       expect(authors, {textAuthors[id]}, reason: id);
     }
-    expect(work('stoa0022.stoa055a.opp-lat1'), same(work('migne-fathers.ambrosiaster-ad-romanos')));
+    expect(
+      work('stoa0022.stoa055a.opp-lat1'),
+      same(work('migne-fathers.ambrosiaster-ad-romanos')),
+    );
     expect(work('tmp1272.tmp1272.opp-lat1').variants, hasLength(2));
     // GLAUx has letters where the Thesaurus has one number, or two.
     expect(work('glaux.0007-084a'), same(work('tlg0007.tlg084a.perseus-grc3')));
@@ -217,12 +284,17 @@ void main() {
       for (final w in works)
         if (w.variants.any((t) => t.id == id)) w,
     ];
-    for (final MapEntry(key: id, value: held) in {...worksWithin, ...alsoWorks}.entries) {
+    for (final MapEntry(key: id, value: held) in {
+      ...worksWithin,
+      ...alsoWorks,
+    }.entries) {
       final under = having(id);
       expect(ids, contains(id));
       for (final work in held) {
         expect(
-          under.where((w) => w.key == 'cts:$work' || w.variants.any((t) => t.id == work)),
+          under.where(
+            (w) => w.key == 'cts:$work' || w.variants.any((t) => t.id == work),
+          ),
           isNotEmpty,
           reason: '$id under $work',
         );
@@ -237,26 +309,48 @@ void main() {
       final others = under.where(
         (w) =>
             places.contains(w.placeIn(id)) &&
-            !held.any((h) => w.key == 'cts:$h' || w.variants.any((t) => t.id == h)),
+            !held.any(
+              (h) => w.key == 'cts:$h' || w.variants.any((t) => t.id == h),
+            ),
       );
       final own = under.length - held.length - others.length;
-      expect(own, underWorksAlone.contains(id) ? 0 : inInclusiveRange(0, 1), reason: id);
+      expect(
+        own,
+        underWorksAlone.contains(id) ? 0 : inInclusiveRange(0, 1),
+        reason: id,
+      );
     }
-    expect({...worksWithin.keys, ...alsoWorks.keys}, containsAll(underWorksAlone));
-    expect(corpus.authors.map((a) => a.author), isNot(contains('Adolfus Busse')));
+    expect({
+      ...worksWithin.keys,
+      ...alsoWorks.keys,
+    }, containsAll(underWorksAlone));
+    expect(
+      corpus.authors.map((a) => a.author),
+      isNot(contains('Adolfus Busse')),
+    );
 
     // A volume is no edition to set beside another one, page by page.
-    final isagoge = having('ogl.commentaria-04-1').singleWhere((w) => w.title == 'Isagoge');
+    final isagoge = having('ogl.commentaria-04-1')
+        .singleWhere((w) => w.title == 'Isagoge');
     expect(isagoge.holdsMore('ogl.commentaria-04-1'), isTrue);
-    expect(isagoge.areApart('ogl.commentaria-04-1', 'tlg2034.tlg006.opp-grc1'), isTrue);
-    expect(isagoge.areApart('tlg2034.tlg006.reader-grc', 'tlg2034.tlg006.opp-grc1'), isFalse);
+    expect(
+      isagoge.areApart('ogl.commentaria-04-1', 'tlg2034.tlg006.opp-grc1'),
+      isTrue,
+    );
+    expect(
+      isagoge.areApart('tlg2034.tlg006.reader-grc', 'tlg2034.tlg006.opp-grc1'),
+      isFalse,
+    );
     // Whoever looks for Chrysippus finds the collection that has him, and it stands with its
     // editor, too. That of Pindar's songs has nothing but these.
     final ethics = having('tlg1264.tlg002.1st1k-grc1').single;
     expect(ethics.placeIn('ogl.stoicorumveterum-3'), 'vol._iii.1.head1');
     final stoics = having('ogl.stoicorumveterum-3');
     expect(stoics, contains(ethics));
-    expect(stoics.map((w) => w.author), containsAll(['Chrysippus', 'Hans von Arnim']));
+    expect(
+      stoics.map((w) => w.author),
+      containsAll(['Chrysippus', 'Hans von Arnim']),
+    );
     final songs = having('ogl.poetae-lyrici-graeci-1-pindari-carmina');
     expect({for (final w in songs) w.author}, {'Pindar'});
     expect(songs, hasLength(4));
@@ -265,7 +359,10 @@ void main() {
     expect(categories, same(having('tlg4013.tlg003.1st1k-grc1').single));
     expect(categories.holdsMore('ogl.commentaria-08'), isFalse);
     // The dialogues called Alcibiades are no books of one work.
-    expect(having('vetera-novis-sa.plato-alcibiades-2').single.key, 'cts:tlg0059.tlg014');
+    expect(
+      having('vetera-novis-sa.plato-alcibiades-2').single.key,
+      'cts:tlg0059.tlg014',
+    );
     // The speeches on the Son share their title, but not their number.
     expect(having('pg36.oratio-30').single.key, 'cts:tlg2022.tlg010');
     expect(
@@ -274,100 +371,129 @@ void main() {
     );
   });
 
-  test('the volumes of the MGH stand with the other editions of what is in them', () async {
-    final corpus = corpusOf(await corpusTexts(collections));
-    WorkGroup<CorpusText> work(String author, String title) => corpus.authors
-        .singleWhere((a) => a.author == author)
-        .works
-        .singleWhere((w) => w.title == title);
-    List<String> ids(String author, String title) => [
-      for (final t in work(author, title).variants) t.id,
-    ];
-    expect(
-      ids('Einhard', 'Vita Caroli Magni'),
-      containsAll(['openmgh.bsb00000728', 'latin-library.ein']),
-    );
-    expect(
-      ids('Victor of Vita', 'Historia persecutionis Africanae provinciae'),
-      containsAll(['openmgh.bsb00000788', 'stoa0292d.stoa001.opp-lat1']),
-    );
-    // The *Scriptores rerum Langobardicarum* have it, from page 47.
-    final langobards = work('Paul the Deacon', 'Historia Langobardorum');
-    expect(langobards.placeIn('openmgh.bsb00000858'), '47.2');
-    expect(langobards.holdsMore('openmgh.bsb00000858'), isTrue);
-    // Two lives of one emperor, by two authors.
-    expect(ids('Thegan', 'Vita Hludowici Imperatoris'), contains('openmgh.bsb00000712'));
-    expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
-    expect(
-      corpus.authors.map((a) => a.author).toSet().intersection({
-        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
-        'Theganus', 'Victor Vitensis',
-      }),
-      isEmpty,
-    );
-  });
-
   test(
-    'Greek, Arabic and Latin versions of a work stand together, and prints with their authors',
+    'the volumes of the MGH stand with the other editions of what is in them',
     () async {
       final corpus = corpusOf(await corpusTexts(collections));
-      final authors = {for (final a in corpus.authors) a.author: a};
-      WorkGroup<CorpusText> work(String author, String title) =>
-          authors[author]!.works.singleWhere((w) => w.title == title);
+      WorkGroup<CorpusText> work(String author, String title) => corpus.authors
+          .singleWhere((a) => a.author == author)
+          .works
+          .singleWhere((w) => w.title == title);
       List<String> ids(String author, String title) => [
         for (final t in work(author, title).variants) t.id,
       ];
       expect(
-        ids('Aristotle', 'Parts of Animals'),
-        containsAll([
-          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
-        ]),
-      );
-      // Called *On the Use of Breathing* there, but it is the book on the pulse.
-      expect(
-        ids('Galen', 'De usu pulsuum'),
-        containsAll(['alcorpus-galen-pulsus.la', 'tlg0057.tlg031.1st1k-grc1']),
-      );
-      expect(ids('Galen', 'De symptomatum causis'), contains('alcorpus-galen-accidenti.la'));
-      expect(
-        work('Alexander of Aphrodisias', 'On the Senses').placeIn('tlg0732.tlg012.1st1k-grc1'),
-        '3.3.head1',
+        ids('Einhard', 'Vita Caroli Magni'),
+        containsAll(['openmgh.bsb00000728', 'latin-library.ein']),
       );
       expect(
-        ids('Pseudo-Aristotle', 'Liber de causis'),
-        containsAll(['alcorpus-ps-aris-caus.ar', 'vetera-novis.liber-de-causis']),
+        ids('Victor of Vita', 'Historia persecutionis Africanae provinciae'),
+        containsAll(['openmgh.bsb00000788', 'stoa0292d.stoa001.opp-lat1']),
+      );
+      // The *Scriptores rerum Langobardicarum* have it, from page 47.
+      final langobards = work('Paul the Deacon', 'Historia Langobardorum');
+      expect(langobards.placeIn('openmgh.bsb00000858'), '47.2');
+      expect(langobards.holdsMore('openmgh.bsb00000858'), isTrue);
+      // Two lives of one emperor, by two authors.
+      expect(
+        ids('Thegan', 'Vita Hludowici Imperatoris'),
+        contains('openmgh.bsb00000712'),
       );
       expect(
-        ids('Gregory the Great', 'Homiliae in Ezechielem'),
-        containsAll(['medieval-ocr.blb-7645855', 'migne-fathers.gregorius-in-ezechielem']),
+        ids('The Astronomer', 'Vita Ludovici Pii'),
+        contains('openmgh.bsb00000712'),
       );
-      expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
       expect(
-        authors.keys.toSet().intersection({
-          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
-          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+        corpus.authors.map((a) => a.author).toSet().intersection({
+          'Hincmarus Remensis',
+          'Liudprand of Cremona',
+          'Ruotger',
+          'Salvian of Marseille', //
+          'Theganus', 'Victor Vitensis',
         }),
         isEmpty,
       );
-      expect(
-        ids("Qur'an", "Qur'an"),
-        unorderedEquals([
-          'bubenheim',
-          'eebo.quran-ross',
-          'pickthall',
-          'quran',
-          'rodwell',
-          'wikisource-fr.quran-savary',
-        ]),
-      );
-      expect(
-        ids('Testamentum Abrahae', 'Testamentum Abrahae (recensio B)'),
-        containsAll(['ocp.testament-abraham-b-james', 'glaux.1701-002']),
-      );
-      // A Capuchin of the 17th century, not the bishop.
-      expect(authors, contains('Gaudenzio da Brescia'));
     },
   );
+
+  test('Greek, Arabic and Latin versions of a work stand together, and prints with their authors', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    final authors = {for (final a in corpus.authors) a.author: a};
+    WorkGroup<CorpusText> work(String author, String title) =>
+        authors[author]!.works.singleWhere((w) => w.title == title);
+    List<String> ids(String author, String title) => [
+      for (final t in work(author, title).variants) t.id,
+    ];
+    expect(
+      ids('Aristotle', 'Parts of Animals'),
+      containsAll([
+        'alcorpus-aris-anim2.ar',
+        'alcorpus-aris-anim2.la',
+        'tlg0086.tlg030.1st1k-grc1', //
+      ]),
+    );
+    // Called *On the Use of Breathing* there, but it is the book on the pulse.
+    expect(
+      ids('Galen', 'De usu pulsuum'),
+      containsAll(['alcorpus-galen-pulsus.la', 'tlg0057.tlg031.1st1k-grc1']),
+    );
+    expect(
+      ids('Galen', 'De symptomatum causis'),
+      contains('alcorpus-galen-accidenti.la'),
+    );
+    expect(
+      work(
+        'Alexander of Aphrodisias',
+        'On the Senses',
+      ).placeIn('tlg0732.tlg012.1st1k-grc1'),
+      '3.3.head1',
+    );
+    expect(
+      ids('Pseudo-Aristotle', 'Liber de causis'),
+      containsAll(['alcorpus-ps-aris-caus.ar', 'vetera-novis.liber-de-causis']),
+    );
+    expect(
+      ids('Gregory the Great', 'Homiliae in Ezechielem'),
+      containsAll([
+        'medieval-ocr.blb-7645855',
+        'migne-fathers.gregorius-in-ezechielem',
+      ]),
+    );
+    expect(
+      ids('Amerigo Vespucci', 'Mundus novus'),
+      hasLength(2),
+    ); // Latin and German
+    expect(
+      authors.keys.toSet().intersection({
+        'Reichenau (collection)',
+        'Petrus Lombardus',
+        'Bernardus Claraevallensis',
+        'al-Ġazālī', //
+        'Claudius Ptolemaeus',
+        'Pseudo-Thomas',
+        'Lotario dei Segni',
+        'Vicentius Lerinensis',
+      }),
+      isEmpty,
+    );
+    expect(
+      ids("Qur'an", "Qur'an"),
+      unorderedEquals([
+        'bubenheim',
+        'eebo.quran-ross',
+        'pickthall',
+        'quran',
+        'rodwell',
+        'wikisource-fr.quran-savary',
+      ]),
+    );
+    expect(
+      ids('Testamentum Abrahae', 'Testamentum Abrahae (recensio B)'),
+      containsAll(['ocp.testament-abraham-b-james', 'glaux.1701-002']),
+    );
+    // A Capuchin of the 17th century, not the bishop.
+    expect(authors, contains('Gaudenzio da Brescia'));
+  });
 
   test('the places of works in volumes lead to these works', () async {
     final corpus = corpusOf(await corpusTexts(collections));
@@ -386,115 +512,160 @@ void main() {
     });
   });
 
-  test('the Latin Fathers after Migne stand with their other editions', () async {
-    final corpus = corpusOf(await corpusTexts(collections));
-    WorkGroup<CorpusText> of(String id) =>
-        corpus.authors.expand((a) => a.works).singleWhere((w) => w.variants.any((t) => t.id == id));
-    for (final (migne, other) in [
-      ('arnobius-adversus-gentes', 'stoa0034.stoa001.opp-lat1'),
-      ('cassianus-collationes', 'stoa0076c.stoa001.opp-lat2'),
-      ('cassiodorus-chronicon', 'tmp1181.tmp1181.opp-lat1'),
-      ('cyprianus-de-idolorum-vanitate', 'stoa0104a.stoa006.opp-lat1'),
-      ('gregorius-turonensis-historia-francorum', 'latin-library.gregorytours-gregorytours'),
-      ('lactantius-divinae-institutiones', 'stoa0171.stoa009.opp-lat1'),
-      ('orosius-de-arbitrii-libertate', 'stoa0215c.stoa002.opp-lat1'),
-      ('vincentius-commonitoria', 'vetera-novis.commonitorium'),
-    ]) {
-      expect(of('migne-fathers.$migne'), same(of(other)), reason: migne);
-    }
-    // Two numbers for one work.
-    expect(of('stoa0249a.stoa001.opp-lat1'), same(of('stoa0249a.stoa004.opp-lat1')));
-    // Doubtful letters, not the three on Martin.
-    expect(of('migne-fathers.sulpicius-epistolae'), isNot(same(of('stoa0270.stoa005.opp-lat1'))));
-    // Another man, two hundred years later.
-    expect(of('stoa0034a.stoa003.opp-lat1').author, 'Arnobius the Younger');
-  });
+  test(
+    'the Latin Fathers after Migne stand with their other editions',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      WorkGroup<CorpusText> of(String id) => corpus.authors
+          .expand((a) => a.works)
+          .singleWhere((w) => w.variants.any((t) => t.id == id));
+      for (final (migne, other) in [
+        ('arnobius-adversus-gentes', 'stoa0034.stoa001.opp-lat1'),
+        ('cassianus-collationes', 'stoa0076c.stoa001.opp-lat2'),
+        ('cassiodorus-chronicon', 'tmp1181.tmp1181.opp-lat1'),
+        ('cyprianus-de-idolorum-vanitate', 'stoa0104a.stoa006.opp-lat1'),
+        (
+          'gregorius-turonensis-historia-francorum',
+          'latin-library.gregorytours-gregorytours',
+        ),
+        ('lactantius-divinae-institutiones', 'stoa0171.stoa009.opp-lat1'),
+        ('orosius-de-arbitrii-libertate', 'stoa0215c.stoa002.opp-lat1'),
+        ('vincentius-commonitoria', 'vetera-novis.commonitorium'),
+      ]) {
+        expect(of('migne-fathers.$migne'), same(of(other)), reason: migne);
+      }
+      // Two numbers for one work.
+      expect(
+        of('stoa0249a.stoa001.opp-lat1'),
+        same(of('stoa0249a.stoa004.opp-lat1')),
+      );
+      // Doubtful letters, not the three on Martin.
+      expect(
+        of('migne-fathers.sulpicius-epistolae'),
+        isNot(same(of('stoa0270.stoa005.opp-lat1'))),
+      );
+      // Another man, two hundred years later.
+      expect(of('stoa0034a.stoa003.opp-lat1').author, 'Arnobius the Younger');
+    },
+  );
 
-  test('authors who are only in collections stand under their names, each once', () async {
-    final corpus = corpusOf(await corpusTexts(collections));
-    final authors = {for (final a in corpus.authors) a.author: a};
-    authorsWithin.forEach((id, places) {
-      places.forEach((name, place) {
-        final author = authors[knownAuthor(name)];
-        expect(author, isNotNull, reason: '$name stands under another name');
-        expect(
-          // The epigrams of Xenophanes have a number of their own, and begin there, too.
-          author!.works.where((w) => w.placeIn(id) == place && w.title.contains('Fragment')),
-          hasLength(1),
-          reason: '$name in $id',
-        );
+  test(
+    'authors who are only in collections stand under their names, each once',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      final authors = {for (final a in corpus.authors) a.author: a};
+      authorsWithin.forEach((id, places) {
+        places.forEach((name, place) {
+          final author = authors[knownAuthor(name)];
+          expect(author, isNotNull, reason: '$name stands under another name');
+          expect(
+            // The epigrams of Xenophanes have a number of their own, and begin there, too.
+            author!.works.where(
+              (w) => w.placeIn(id) == place && w.title.contains('Fragment'),
+            ),
+            hasLength(1),
+            reason: '$name in $id',
+          );
+        });
       });
-    });
-    final cratinus = authors['Cratinus']!.works.singleWhere((w) => w.title == 'Fragmenta');
-    expect(authors['Cratinus']!.works.map((w) => w.title), ['Apud Athenaeum', 'Fragmenta']);
-    expect(cratinus.variants.map((t) => t.id), ['ogl.comicorumatticorum-1', 'ogl.meineke-fcg2']);
-    // As historian, poet and philosopher.
-    final ion = authors['Ion Chius']!.works.singleWhere((w) => w.title == 'Fragmenta');
-    expect(ion.variants, hasLength(5));
-  });
+      final cratinus = authors['Cratinus']!.works.singleWhere(
+        (w) => w.title == 'Fragmenta',
+      );
+      expect(authors['Cratinus']!.works.map((w) => w.title), [
+        'Apud Athenaeum',
+        'Fragmenta',
+      ]);
+      expect(cratinus.variants.map((t) => t.id), [
+        'ogl.comicorumatticorum-1',
+        'ogl.meineke-fcg2',
+      ]);
+      // As historian, poet and philosopher.
+      final ion = authors['Ion Chius']!.works.singleWhere(
+        (w) => w.title == 'Fragmenta',
+      );
+      expect(ion.variants, hasLength(5));
+    },
+  );
 
-  test('a Father stands with his extracts, and a poet with his epigrams', () async {
-    final corpus = corpusOf(await corpusTexts(collections));
-    final authors = {for (final a in corpus.authors) a.author: a};
-    speakersWithin.forEach((id, places) {
-      places.forEach((name, place) {
-        final works = authors[knownAuthor(name)]?.works.where((w) => w.placeIn(id) == place);
-        expect(works, hasLength(1), reason: '$name in $id');
-        final title = switch (id.split('.').first) {
-          'tlg7000' => 'Epigram',
-          'tlg0008' => 'Apud Athenaeum',
-          'phi1254' => 'Apud Gellium',
-          _ => 'Fragmenta in catenis',
-        };
-        expect(works!.single.title, startsWith(title), reason: name);
+  test(
+    'a Father stands with his extracts, and a poet with his epigrams',
+    () async {
+      final corpus = corpusOf(await corpusTexts(collections));
+      final authors = {for (final a in corpus.authors) a.author: a};
+      speakersWithin.forEach((id, places) {
+        places.forEach((name, place) {
+          final works = authors[knownAuthor(name)]?.works.where(
+            (w) => w.placeIn(id) == place,
+          );
+          expect(works, hasLength(1), reason: '$name in $id');
+          final title = switch (id.split('.').first) {
+            'tlg7000' => 'Epigram',
+            'tlg0008' => 'Apud Athenaeum',
+            'phi1254' => 'Apud Gellium',
+            _ => 'Fragmenta in catenis',
+          };
+          expect(works!.single.title, startsWith(title), reason: name);
+        });
       });
-    });
-    // His poem is known from Athenaeus alone.
-    expect(authors['Archestratus']!.works.single.variants.map((t) => t.id), [
-      'tlg0008.tlg001.perseus-grc3',
-      'tlg0008.tlg001.perseus-grc4',
-    ]);
-    expect(
-      authors['Athenaeus of Naucratis']!.works.map((w) => w.title),
-      contains('Deipnosophistae'),
-    );
-    // The catenae stay with the rest of their own, too.
-    expect(
-      authors['Severian of Gabala']!.works.first.variants.map((t) => t.collection?.id).toSet(),
-      hasLength(1),
-    );
-    expect(authors['Catenae (Novum Testamentum)']!.works, hasLength(greaterThan(25)));
-    // The volumes in their order, 10 after 9.
-    expect(authors['Meleager']!.works.single.variants.map((t) => t.id), [
-      for (var n = 6; n <= 10; n++) 'tlg7000.tlg001.perseus-grc$n',
-    ]);
-    // With the epigrams that are here on their own.
-    final theodoridas = authors['Theodoridas']!.works
-        .singleWhere((w) => w.title.startsWith('Epigram'))
-        .variants
-        .map((t) => t.id);
-    expect(theodoridas, contains('glaux.1715-001'));
-    expect(theodoridas.length, greaterThan(1));
-    // Two poets have this name, and a historian.
-    expect(authors['Antipater']!.works.map((w) => w.title), isNot(contains('Epigrammata')));
-    expect(
-      authors['Callimachus']!.works
-          .where((w) => w.title.startsWith('Epigram'))
-          .first
+      // His poem is known from Athenaeus alone.
+      expect(authors['Archestratus']!.works.single.variants.map((t) => t.id), [
+        'tlg0008.tlg001.perseus-grc3',
+        'tlg0008.tlg001.perseus-grc4',
+      ]);
+      expect(
+        authors['Athenaeus of Naucratis']!.works.map((w) => w.title),
+        contains('Deipnosophistae'),
+      );
+      // The catenae stay with the rest of their own, too.
+      expect(
+        authors['Severian of Gabala']!.works.first.variants
+            .map((t) => t.collection?.id)
+            .toSet(),
+        hasLength(1),
+      );
+      expect(
+        authors['Catenae (Novum Testamentum)']!.works,
+        hasLength(greaterThan(25)),
+      );
+      // The volumes in their order, 10 after 9.
+      expect(authors['Meleager']!.works.single.variants.map((t) => t.id), [
+        for (var n = 6; n <= 10; n++) 'tlg7000.tlg001.perseus-grc$n',
+      ]);
+      // With the epigrams that are here on their own.
+      final theodoridas = authors['Theodoridas']!.works
+          .singleWhere((w) => w.title.startsWith('Epigram'))
           .variants
-          .map((t) => t.id),
-      containsAll(['glaux.0533-003', 'tlg7000.tlg001.perseus-grc6']),
-    );
-  });
+          .map((t) => t.id);
+      expect(theodoridas, contains('glaux.1715-001'));
+      expect(theodoridas.length, greaterThan(1));
+      // Two poets have this name, and a historian.
+      expect(
+        authors['Antipater']!.works.map((w) => w.title),
+        isNot(contains('Epigrammata')),
+      );
+      expect(
+        authors['Callimachus']!.works
+            .where((w) => w.title.startsWith('Epigram'))
+            .first
+            .variants
+            .map((t) => t.id),
+        containsAll(['glaux.0533-003', 'tlg7000.tlg001.perseus-grc6']),
+      );
+    },
+  );
 
   test('every title of the list leads texts to their work', () async {
-    final scans = File.fromUri(root.resolve('app/assets/medieval_sources.json'));
+    final scans = File.fromUri(
+      root.resolve('app/assets/medieval_sources.json'),
+    );
     final texts = await corpusTexts(collections);
     final corpus = Corpus.of(
       [
         for (final t in texts) t.facts,
         // Facsimiles have works, too.
-        for (final w in (jsonDecode(scans.readAsStringSync()) as Map)['witnesses']! as List)
+        for (final w
+            in (jsonDecode(scans.readAsStringSync()) as Map)['witnesses']!
+                as List)
           for (final r in (w as Map)['readings'] as List? ?? const [])
             (
               id: 'facsimile.${w['id']}.${(r as Map)['title']}',
@@ -508,7 +679,8 @@ void main() {
       (facts) => facts,
       within: worksInGraeca([
         for (final t in texts)
-          if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+          if (t.collection?.id == 'patrologia-graeca-works')
+            (id: t.id, edition: t.work?.edition),
       ]),
     );
     final authors = {for (final a in corpus.authors) a.author: a};
@@ -526,10 +698,12 @@ void main() {
                 (t) =>
                     plainName(_bare(_called(t))) == plainName(title) ||
                     // The tables of contents of the Patrologia Graeca name it.
-                    w.holdsMore(t.id) && plainName(w.title) == plainName(title) ||
+                    w.holdsMore(t.id) &&
+                        plainName(w.title) == plainName(title) ||
                     // A work whose texts are its parts, as the homilies in Migne, is named after them.
                     w.partOf(t.id) != null &&
-                        plainName(workPartOf(_bare(_called(t)))!.whole) == plainName(title),
+                        plainName(workPartOf(_bare(_called(t)))!.whole) ==
+                            plainName(title),
               ),
             )
             .toList();
@@ -539,12 +713,14 @@ void main() {
               for (final t in w.variants)
                 if (plainName(_bare(_called(t))) == plainName(other) ||
                     w.partOf(t.id) != null &&
-                        plainName(workPartOf(_bare(_called(t)))!.whole) == plainName(other))
+                        plainName(workPartOf(_bare(_called(t)))!.whole) ==
+                            plainName(other))
                   (w, t),
           ];
           if (found.isEmpty) problems.add('$author: nobody has "$other"');
           for (final (w, t) in found) {
-            if (w.variants.length < 2) problems.add('$author: "$other" (${t.id}) stays alone');
+            if (w.variants.length < 2)
+              problems.add('$author: "$other" (${t.id}) stays alone');
           }
         }
         if (work.isEmpty &&
@@ -566,4 +742,5 @@ void main() {
 /// What a text is, if its title in our sources is wrong.
 String _called(WorkFacts t) => textTitles[t.id] ?? t.title;
 
-String _bare(String title) => title.replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '');
+String _bare(String title) =>
+    title.replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '');

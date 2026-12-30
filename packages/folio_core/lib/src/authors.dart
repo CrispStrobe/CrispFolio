@@ -75,7 +75,11 @@ const _names = <String, List<String>>{
     'Ghazali',
     'Abu Hamid al-Ghazali',
   ],
-  'Albert the Great': ['Albertus Magnus', 'Albert der Große', 'Albert der Grosse'],
+  'Albert the Great': [
+    'Albertus Magnus',
+    'Albert der Große',
+    'Albert der Grosse',
+  ],
   'Alcuin': ['Alcuinus'],
   'Aldhelm': ['Aldhelmus Schireburnensis'],
   'Alexander of Aphrodisias': ['Alexander Aphrodisiensis'],
@@ -83,8 +87,16 @@ const _names = <String, List<String>>{
   'Martyrium Perpetuae et Felicitatis': ['Martyrium Perpetuae et Felcitatis'],
   'ʿAli Hojviri': ['علی بن عثمان هجویری', 'Ali Hujwiri', 'Hujwiri'],
   'Altfrid of Münster': ['Altfridus Monasteriensis'],
-  'Amalarius of Metz': ['Amalarius Metensis', 'Amalarius Fortunatus Trevirensis'],
-  'Ambrose': ['Ambrosius', 'Sanctus Ambrosius', 'Ambrosius Mediolanensis', 'Ambrose of Milan'],
+  'Amalarius of Metz': [
+    'Amalarius Metensis',
+    'Amalarius Fortunatus Trevirensis',
+  ],
+  'Ambrose': [
+    'Ambrosius',
+    'Sanctus Ambrosius',
+    'Ambrosius Mediolanensis',
+    'Ambrose of Milan',
+  ],
   'Ambrose Autpert': ['Ambrosius Autpertus'],
   'Amir Khusrow': ['امیرخسرو دهلوی', 'Amir Khusrau', 'Amir Khosrow'],
   'Ammianus Marcellinus': ['Ammian'],
@@ -145,16 +157,25 @@ const _names = <String, List<String>>{
   'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
   'Bonaventure': ['Bonaventura', 'Bonaventura de Balneoregio'],
   'Boniface of Mainz': ['Bonifacius Moguntinus'],
-  'Braulio of Zaragoza': ['Braulio Caesaraugustanus', 'Braulio Caesaraugustiani Episcopus'],
+  'Braulio of Zaragoza': [
+    'Braulio Caesaraugustanus',
+    'Braulio Caesaraugustiani Episcopus',
+  ],
   'Byrhtferth of Ramsey': ['Bridfertus Ramesiensis'],
   // Of the wars after the Civil War nobody knows the author; they stand with Caesar's.
   'Caesar': ['Julius Caesar', 'Gaius Julius Caesar', 'Pseudo-Caesar'],
-  'Caesarius of Arles': ['Caesarius Arelatensis', 'Caesarius Arelatensis Episcopus'],
+  'Caesarius of Arles': [
+    'Caesarius Arelatensis',
+    'Caesarius Arelatensis Episcopus',
+  ],
   'Candidus of Fulda': ['Candidus Fuldensis'],
   'Cassiodorus': ['Cassiodorus Vivariensis Abbas', 'Cassiodorus Vivariensis'],
   'Charlemagne': ['Carolus Magnus'],
   'Charles the Bald': ['Carolus II Calvus'],
-  'Christian of Stavelot': ['Christianus Stabulensis', 'Christianus Druthmarus'],
+  'Christian of Stavelot': [
+    'Christianus Stabulensis',
+    'Christianus Druthmarus',
+  ],
   'Chrodegang of Metz': ['Chrodegangus Metensis'],
   'Chromatius of Aquileia': ['Chromatius Aquileiensis'],
   'Cicero': [
@@ -231,9 +252,15 @@ const _names = <String, List<String>>{
   'Frothar of Toul': ['Frotharius Tullensis'],
   'Fructuosus of Braga': ['Fructuosus Bracarensis'],
   // Not `Fulgentius` alone: that may be the author of the Mythologies.
-  'Fulgentius of Ruspe': ['Fulgentius Ruspensis', 'Fulgentius Ruspensis Episcopus'],
+  'Fulgentius of Ruspe': [
+    'Fulgentius Ruspensis',
+    'Fulgentius Ruspensis Episcopus',
+  ],
   'Galen': ['Galenus'],
-  'Gaudentius of Brescia': ['Gaudentius Brixiensis', 'Gaudentius Brixiae Episcopus'],
+  'Gaudentius of Brescia': [
+    'Gaudentius Brixiensis',
+    'Gaudentius Brixiae Episcopus',
+  ],
   'Gennadius Constantinopolitanus': ['Gennadius of Constantinople'],
   'Georg Wilhelm Friedrich Hegel': ['Hegel'],
   'Gerard of Saint-Médard': ['Gerardus S. Medardi'],
@@ -245,8 +272,15 @@ const _names = <String, List<String>>{
   'Gottschalk of Orbais': ['Gotteschalcus Orbacensis'],
   'Gregory of Nazianzus': ['Gregorius Nazianzenus'],
   'Gregory of Nyssa': ['Gregorius Nyssenus'],
-  'Gregory of Tours': ['Gregorius Turonensis Episcopus', 'Gregorius Turonensis'],
-  'Gregory the Great': ['Gregorius Magnus', 'Gregorius I Magnus', 'SS Gregorius I Magnus'],
+  'Gregory of Tours': [
+    'Gregorius Turonensis Episcopus',
+    'Gregorius Turonensis',
+  ],
+  'Gregory the Great': [
+    'Gregorius Magnus',
+    'Gregorius I Magnus',
+    'SS Gregorius I Magnus',
+  ],
   'Grimald of St. Gall': ['Grimaldus Sangallensis'],
   'Grimlaicus': ['Grimlaicus presbyter'],
   'Gumpold of Mantua': ['Gumpoldus Mantuanus'],
@@ -263,7 +297,10 @@ const _names = <String, List<String>>{
   'Hesiod': ['Hesiodus'],
   'Hesychius Hierosolymitanus': ['Hesychius of Jerusalem'],
   'Heterius of Osma': ['Heterius Uxamensis'],
-  'Hilary of Poitiers': ['Hilarius Pictaviensis', 'Hilary, Saint, Bishop of Poitiers'],
+  'Hilary of Poitiers': [
+    'Hilarius Pictaviensis',
+    'Hilary, Saint, Bishop of Poitiers',
+  ],
   'Hilduin of Saint-Denis': ['Hilduinus Sandionysianus'],
   'Hincmar of Laon': ['Hincmarus Laudunensis'],
   'Hincmar of Reims': ['Hincmarus Remensis'],
@@ -292,16 +329,29 @@ const _names = <String, List<String>>{
   'Jalāl al-Dīn Rūmī': ['مولوی', 'Rumi', 'Mawlana', 'Mevlana'],
   'James the Deacon': ['Iacobus Diaconus'],
   'Jami': ['جامی', 'Nur al-Din Abd al-Rahman Jami'],
-  'Jerome': ['Hieronymus', 'Hieronymus Stridonensis', 'Jerome, Saint', 'St. Jerome'],
+  'Jerome': [
+    'Hieronymus',
+    'Hieronymus Stridonensis',
+    'Jerome, Saint',
+    'St. Jerome',
+  ],
   'Johann Gottlieb Fichte': ['Fichte'],
   'John Canaparius': ['Iohannes Canaparius'],
   'John Capreolus': ['Johannes Capreolus'],
   'John Cassian': ['Joannes Cassianus', 'Cassian, John', 'Cassianus Ioannes'],
-  'John Chrysostom': ['Joannes Chrysostomus', 'Johannes Chrysostomus', 'Chrysostom'],
+  'John Chrysostom': [
+    'Joannes Chrysostomus',
+    'Johannes Chrysostomus',
+    'Chrysostom',
+  ],
   'John Malalas': ['Joannes Malalas', 'Joannes Malala'],
   'John Moschus': ['Iohannes Moschus'],
   'John of Bassolis': ['John Bassolis'],
-  'John of Damascus': ['Joannes Damascenus', 'Johannes Damascenus', 'John of Damascus, Saint'],
+  'John of Damascus': [
+    'Joannes Damascenus',
+    'Johannes Damascenus',
+    'John of Damascus, Saint',
+  ],
   'John of Saint-Arnulf': ['Iohannes Sancti Arnulfi'],
   'John of Salerno': ['Joannes Italus'],
   'John the Deacon': ['Johannes Hymmonides'],
@@ -317,14 +367,20 @@ const _names = <String, List<String>>{
   'Justin Martyr': ['Justinus Martyr'],
   'Justinian': ['Justinian I', 'Justinianus Imperator'],
   'Justus of Urgell': ['Justus Urgellensis', 'Justus Urgellensis Episcopus'],
-  'Juvencus': ['Vettius Aquilinus Juvencus', 'Juvencus, Caius Vettius Aquilinus'],
+  'Juvencus': [
+    'Vettius Aquilinus Juvencus',
+    'Juvencus, Caius Vettius Aquilinus',
+  ],
   'Khaqani': ['خاقانی شروانی', 'Khaghani'],
   'Khwaju Kermani': ['خواجوی کرمانی', 'Khaju Kermani'],
   'Leidrad of Lyon': ['Leidradus Lugdunensis'],
   'Leo the Great': ['SS Leo I. Magnus', 'Leo Magnus'],
   'Leontius of Neapolis': ['Leontius Neapolitanus'],
   'Letaldus of Micy': ['Letaldus Miciacensis'],
-  'Liberatus of Carthage': ['Liberatus Carthaginensis', 'Liberatus Carthaginensis Diaconus'],
+  'Liberatus of Carthage': [
+    'Liberatus Carthaginensis',
+    'Liberatus Carthaginensis Diaconus',
+  ],
   'Liutprand of Cremona': ['Liutprandus Cremonensis', 'Liudprand of Cremona'],
   'Livy': ['Titus Livius', 'Titus Livius (Livy)'],
   'Lucian of Samosata': ['Lucian', 'Lucianus'],
@@ -337,7 +393,10 @@ const _names = <String, List<String>>{
   'Marcus Aurelius': ['Marcus Aurelius Antoninus Imperator'],
   'Marius Victorinus': ['Victorinus, Marius', 'Victorinus Afrus'],
   'Martin Luther': ['Luther'],
-  'Martin of Braga': ['Martinus Dumiensis Episcopus Bracarensis', 'Martinus Bracarensis'],
+  'Martin of Braga': [
+    'Martinus Dumiensis Episcopus Bracarensis',
+    'Martinus Bracarensis',
+  ],
   'Masʿud Saʿd Salman': ['مسعود سعد سلمان'],
   'Maximus of Turin': ['Maximus Taurinensis', 'Maximus Taurinensis Episcopus'],
   'Michael of Ephesus': ['Michael Ephesius'],
@@ -366,17 +425,27 @@ const _names = <String, List<String>>{
   'ʿObeyd Zakani': ['عبید زاکانی', 'Ubayd Zakani'],
   'Odilo of Soissons': ['Odilo Suessionensis'],
   'Oecumenius (attributed)': ['Oecumenius'],
-  'Optatus of Milevis': ['Optatus Milevitanus', 'Optatus, Saint, Bishop of Mileve'],
+  'Optatus of Milevis': [
+    'Optatus Milevitanus',
+    'Optatus, Saint, Bishop of Mileve',
+  ],
   'ʿOrfi Shirazi': ['عرفی شیرازی'],
   'Origen': ['Origenes'],
   'Orosius': ['Orosius, Paulus', 'Paulus Orosius'],
   'Osbern of Canterbury': ['Osbernus Cantuariensis'],
   'Otto of Freising': ['Otto of Freising and Rahewin'],
   'Pacian of Barcelona': ['Pacianus Barcilonensis', 'Pacianus'],
-  'Palladius of Helenopolis': ['Palladius', 'Palladius Helenopolitanus', 'Palladius of Galatia'],
+  'Palladius of Helenopolis': [
+    'Palladius',
+    'Palladius Helenopolitanus',
+    'Palladius of Galatia',
+  ],
   'Parvin Eʿtesami': ['پروین اعتصامی'],
   'Paschasius of Dumium': ['Paschasius Dumiensis'],
-  'Paul Alvarus of Córdoba': ['Paulus Alvarus Cordubensis', 'Alvarus Cordubensis'],
+  'Paul Alvarus of Córdoba': [
+    'Paulus Alvarus Cordubensis',
+    'Alvarus Cordubensis',
+  ],
   'Paul and Stephen, abbots': ['Paulus et Stephanus abbates'],
   'Paul the Deacon': ['Paulus Vinfridus', 'Paulus Diaconus'],
   'Paulinus of Aquileia': ['Paulinus Aquileiensis'],
@@ -402,7 +471,10 @@ const _names = <String, List<String>>{
   'Plato': ['Platon'],
   'Plutarch': ['Plutarchus'],
   'Polycarp': ['Polycarpus Smyrnaeus'],
-  'Pontius the Deacon': ['Pontius Diaconus', 'Sanctus Pontius / Pontius Diaconus'],
+  'Pontius the Deacon': [
+    'Pontius Diaconus',
+    'Sanctus Pontius / Pontius Diaconus',
+  ],
   'Pope Adrian I': ['Adrianus I papa'],
   'Pope Adrian II': ['Adrianus II papa'],
   'Pope Adrian IV': ['Adrianus IV papa'],
@@ -475,7 +547,10 @@ const _names = <String, List<String>>{
   'Pope Zachary': ['Zacharias papa'],
   'Pope Zosimus': ['SS Zosimus'],
   'Possidius': ['Possidius Calamensis'],
-  'Primasius of Hadrumetum': ['Primasius Adrumetanus', 'Primasius Adrumetanus Episcopus'],
+  'Primasius of Hadrumetum': [
+    'Primasius Adrumetanus',
+    'Primasius Adrumetanus Episcopus',
+  ],
   'Proba': ['Valeria Faltonia Proba'],
   'Prosper of Aquitaine': [
     'Prosperus Aquitanus',
@@ -545,7 +620,10 @@ const _names = <String, List<String>>{
   'Strabo': ['Strabo Amasensis'],
   'Sulpicius Severus': ['Severus, Sulpicius'],
   'Syrus of Cluny': ['Syrus Cluniacensis'],
-  'Taio of Zaragoza': ['Taio Caesaraugustanus', 'Taio Caesaraugustianus Episcopus'],
+  'Taio of Zaragoza': [
+    'Taio Caesaraugustanus',
+    'Taio Caesaraugustianus Episcopus',
+  ],
   'Thalassius abbas': ['Thalassius'],
   'The Astronomer': ['Astronomus'],
   'Thegan': ['Theganus', 'Thegan and the Astronomer'],
@@ -566,7 +644,10 @@ const _names = <String, List<String>>{
   'Tyconius': ['Tichonius', 'Tichonius Afer'],
   'Usuard': ['Usuardus Sangermanensis'],
   'Vahshi Bafqi': ['وحشی بافقی', 'Wahshi Bafqi'],
-  'Valerian of Cimiez': ['Valerianus Cemeliensis', 'Valerianus Cemeliensis Episcopus'],
+  'Valerian of Cimiez': [
+    'Valerianus Cemeliensis',
+    'Valerianus Cemeliensis Episcopus',
+  ],
   'Valerius of Bierzo': ['Valerius Bergidensis'],
   'Various authors': [
     'AA VV',
@@ -579,7 +660,12 @@ const _names = <String, List<String>>{
   'Victor of Vita': ['Victor Vitensis'],
   'Vigilius of Thapsus': ['Vigilius Tapsensis'],
   'Vincent of Lérins': ['Vicentius Lerinensis', 'Vincentius Lirinensis'],
-  'Virgil': ['Vergil', 'Vergilius', 'P. Vergilius Maro (Virgil)', 'Publius Vergilius Maro'],
+  'Virgil': [
+    'Vergil',
+    'Vergilius',
+    'P. Vergilius Maro (Virgil)',
+    'Publius Vergilius Maro',
+  ],
   'Vitruvius': ['Vitruvius Pollio'],
   'Walafrid Strabo': ['Walafridus Strabo'],
   'Wandalbert of Prüm': ['Wandalbertus Prumiensis'],
@@ -609,11 +695,13 @@ final _knownTitles = {
 };
 
 /// The title under which a work of [author] stands in lists, for one that has many.
-String knownTitle(String author, String title) => _knownTitles[author]?[plainName(title)] ?? title;
+String knownTitle(String author, String title) =>
+    _knownTitles[author]?[plainName(title)] ?? title;
 
 /// Alternate names for lookup only. Matching a spelling does not establish
 /// that two works have the same author.
-Iterable<String> authorAliases(String author) => _names[knownAuthor(author)] ?? const [];
+Iterable<String> authorAliases(String author) =>
+    _names[knownAuthor(author)] ?? const [];
 
 /// Reviewed author alias table for SCH-04 shared-short-name audits.
 Map<String, List<String>> get knownAuthorAliasTable => _names;
