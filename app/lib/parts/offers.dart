@@ -426,6 +426,17 @@ Future<void> showAbout(
               ),
               if (noteSourceOf(info.id) case final notes?) line(tr('Notes in the text'), notes),
               line(tr('Source'), info.source),
+              if (info.id.startsWith('christian-commentaries.') ||
+                  info.id.startsWith('christian-sermons.'))
+                TextButton(
+                  onPressed: () async {
+                    final uri = Uri.tryParse(info.source);
+                    if (uri != null && uri.scheme == 'https' && uri.host == 'huggingface.co') {
+                      await launchUrl(uri);
+                    }
+                  },
+                  child: Text(tr('Open original text and licence')),
+                ),
               if (paderbornReading[info.id] case final links?) ...[
                 Text(
                   'Paderborn · Encyclopedia of Concise Concepts by Women Philosophers',

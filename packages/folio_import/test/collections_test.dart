@@ -153,6 +153,48 @@ void main() {
     expect(files.asked.single, endsWith('/resolve/$revision/$path'));
   });
 
+  test('Gutenberg sermons and commentaries open the pinned text and retain its source', () async {
+    for (final (id, count) in const [('christian-commentaries', 116), ('christian-sermons', 150)]) {
+      final collection = named(id);
+      final works = await worksOf(collection);
+      expect(works, hasLength(count));
+      expect(works.map((work) => work.id).toSet(), hasLength(count));
+      for (final work in works) {
+        final [path, revision, digest] = work.place.split('|');
+        final entry = collection.entry(work);
+        expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+        expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+        expect(
+          entry.info().source,
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+        );
+        expect(
+          entry.info().notes.any((note) => note.contains('Project Gutenberg License')),
+          isTrue,
+        );
+        final files = Files({path: 'corrupted'});
+        await expectLater(entry.build(files.call), throwsFormatException);
+        expect(files.asked.single, entry.info().source);
+      }
+
+      final work = works.first;
+      final fields = work.row.split('\t');
+      final [path, revision, _] = work.place.split('|');
+      const sample =
+          '*** START OF THE PROJECT GUTENBERG EBOOK FIXTURE ***\n\n'
+          'CHAPTER I\n\nThis paragraph belongs to the edition.\n\n'
+          '*** END OF THE PROJECT GUTENBERG EBOOK FIXTURE ***';
+      fields[6] = '$path|$revision|${sha256.convert(utf8.encode(sample))}';
+      final result = await collection
+          .entry(Work(fields.join('\t')))
+          .build(Files({path: sample}).call);
+      final pack = Pack.open(result.pack.build());
+      expect(pack.passageCount, greaterThan(0));
+      expect(pack.info.revision, revision);
+      expect(pack.info.source, work.sourceUrl);
+    }
+  });
+
   test('a Greek commentary cannot be relabelled as a human translation', () async {
     final collection = named('vetera-commentaries-b');
     final fields = (await worksOf(collection)).first.row.split('\t');
