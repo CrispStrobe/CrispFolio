@@ -1,16 +1,13 @@
-name: Publish 45 disjoint reviewed Middle English e-texts
+name: Screen further historical DBNL e-text editions
 on:
   push:
-    branches: [corpus/cme-history-45-20261230]
+    branches: [corpus/dbnl-historical-screen-next-20261230]
 permissions:
   contents: read
-concurrency:
-  group: crispfolio-hf-medieval-publish
-  cancel-in-progress: false
 jobs:
-  publish:
+  screen:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,30 +15,57 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: PYTHONPATH=tool python -m unittest test_scholarly_etext_cme_history test_scholarly_etexts
-      - run: python -m pip install 'huggingface_hub==0.36.0'
-      - name: Fetch exact reviewed public XML with bounded pacing
+      - name: Review exact historical XML, rights and reading boundaries (no publication)
         run: |
           python - <<'PY'
-          import json, pathlib, sys, time
+          import json, pathlib, sys, time, urllib.error, re
           sys.path.insert(0,'tool')
-          from mirror_scholarly_etexts import get, sha
-          cache=pathlib.Path('/tmp/cme-history');cache.mkdir(exist_ok=True)
-          audit=json.load(open('tool/scholarly_etext_cme-history_audit.json'))
-          editions=audit['editions']
-          if len(editions)!=45 or any(e['provider']!='cme' or e['decision']!='publish-tier-a' for e in editions):
-              raise ValueError('not the disjoint reviewed batch')
-          for item in editions:
-              p=cache/item['cache']
-              data=p.read_bytes() if p.exists() else get(item['url'])
-              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
-                  raise ValueError('source changed: '+item['id'])
-              (cache/item['cache']).write_bytes(data)
-              print('Verified',item['id'],flush=True)
-              time.sleep(1)
+          import mirror_scholarly_etexts as m
+          from collections import Counter
+          known=set()
+          for f in pathlib.Path('tool').glob('scholarly_etext*_audit.json'):
+              for e in json.loads(f.read_text()).get('editions',[]):
+                  if e.get('provider')=='dbnl':
+                      known.add(e['url'].split('id=')[-1])
+          ids="""maer002mvri01 maer002mvri02 maer002mvri03 _the001theo02 _die001abee01 _vos001vosr04 maer002jvan01 hild002wbis01 stok001wgbr01 aken002roma01 _sen001wgbr01 _gru001ccar01 _keu001keur01 weer007ekau02 _ren001reno01 heel001jfwi01 velt003spie03 _his022hist01 boen001brab01 _dit004dits01 _neg002npau01 penn002roma01 _mar001mari02 _mar001mari03 _mar001mari04 _mar001mari05 _elc001elck02 _elc001elck03 _elc001elck04""".split()
+          def fetch(url):
+              for i in range(2):
+                  try:
+                      b=m.get(url);time.sleep(2);return b
+                  except urllib.error.HTTPError as ex:
+                      if ex.code not in (429,503) or i: raise
+                      time.sleep(20)
+          results=[]
+          for sid in ids:
+              if sid in known:
+                  print('ALREADY REVIEWED',sid,flush=True);continue
+              u='https://www.dbnl.org/nieuws/xml.php?id='+sid
+              r='https://www.dbnl.org/titels/gebruiksvoorwaarden.php?id='+sid
+              try:
+                  rights=fetch(r)
+                  if b'<h2>Auteursrechtvrij</h2>' not in rights or ('/tekst/'+sid+'_01/').encode() not in rights or b'Je mag het werk downloaden, printen en verder verspreiden' not in rights:
+                      raise ValueError('no exact individual unrestricted reuse statement')
+                  raw=fetch(u)
+                  root=m.xml(raw,'dbnl');m.check_grant(root,{'provider':'dbnl','licence':m.PD},rights)
+                  body=m.body(root,'dbnl')
+                  rec=dict(id=sid,url=u,rights=r,source_sha256=m.sha(raw),source_bytes=len(raw),rights_sha256=m.sha(rights),source=m.string(root.find('.//sourceDesc')),edition=m.string(root.find('.//editionStmt'))[:700],title=m.string(root.find('.//titleStmt'))[:200],count=len(body),body_units=len(m.string(body).split()))
+                  items=[]
+                  for i,x in enumerate(body):
+                      head=m.string(x.find('head'))
+                      units=len(m.string(x).split())
+                      items.append(dict(i=i,tag=x.tag,head=head[:110],words=units,verse=len(list(x.iter('l'))),start=m.string(x)[:90] if len(body)<=50 or i<8 or i>=len(body)-8 else ''))
+                  rec['divisions']=items
+                  results.append(rec)
+                  print('REVIEW',json.dumps({k:v for k,v in rec.items() if k!='divisions'},ensure_ascii=False),flush=True)
+                  for item in items:
+                      print('DIV',sid,json.dumps(item,ensure_ascii=False),flush=True)
+              except Exception as e:
+                  print('HOLD',sid,str(e),flush=True)
+          print('SCREENED',len(ids),'EXACT RIGHTS AND XML',len(results),flush=True)
+          pathlib.Path('/tmp/dbnl-screen.json').write_text(json.dumps(results,indent=2,ensure_ascii=False)+'\n')
           PY
-      - name: Publish reviewed payloads and verify exact immutable revision
-        env:
-          HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          HF_HUB_DOWNLOAD_TIMEOUT: '120'
-        run: python tool/mirror_scholarly_etexts.py --batch cme-history --cached /tmp/cme-history --publish
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dbnl-historical-screen
+          path: /tmp/dbnl-screen.json
+          retention-days: 7
