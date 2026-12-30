@@ -126,16 +126,11 @@ const germanMessages = {
   "Seven Mohr Siebeck Open Access volumes of Mather’s biblical commentary (CC BY-SA 4.0, Tier B).": "Sieben Open-Access-Bände von Mathers Bibelkommentar bei Mohr Siebeck (CC BY-SA 4.0, Stufe B).",
   "Early Modern Philosophy & Natural Philosophy":
       "Philosophie und Naturphilosophie der Frühen Neuzeit",
-  "187 CC0 EEBO/ECCO/Evans-TCP classics: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newton’s Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist and more (Tier A).":
-      "187 CC0-Klassiker aus EEBO/ECCO/Evans-TCP: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newtons Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist und weitere (Stufe A).",
-  "Creeds, Catechisms & Conciliar Sources":
-      "Glaubensbekenntnisse, Katechismen und Konzilsquellen",
-  "Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism of Trent (1687), Paolo Sarpi’s History of the Council of Trent (1629), and the British Divines at the Synod of Dort (1629) (Tier A).":
-      "Denzinger–Bannwart Enchiridion Symbolorum (1911, gemeinfrei), der Römische Katechismus von Trient (1687), Paolo Sarpis Geschichte des Konzils von Trient (1629) und die britischen Theologen auf der Synode von Dordrecht (1629) (Stufe A).",
-  "Public domain or CC0 1.0 by edition":
-      "Gemeinfrei oder CC0 1.0 je nach Ausgabe",
-  "Denzinger–Bannwart (11th ed., Herder, 1911) is unproofread Internet Archive DjVu OCR; post-1963 Schönmetzer (DS) additions are excluded.":
-      "Denzinger–Bannwart (11. Aufl., Herder, 1911) ist unkorrigierte DjVu-OCR des Internet Archive; Zusätze von Schönmetzer (DS) ab 1963 sind ausgeschlossen.",
+  "187 CC0 EEBO/ECCO/Evans-TCP classics: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newton’s Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist and more (Tier A).": "187 CC0-Klassiker aus EEBO/ECCO/Evans-TCP: Bacon, Hobbes, Locke, Berkeley, Hume, Adam Smith, Hooke, Harvey, Boyle, Newtons Principia, Cudworth, More, Conway, Astell, Cavendish, Wollstonecraft, Milton, Jeremy Taylor, Burke, Paine, The Federalist und weitere (Stufe A).",
+  "Creeds, Catechisms & Conciliar Sources": "Glaubensbekenntnisse, Katechismen und Konzilsquellen",
+  "Denzinger–Bannwart Enchiridion Symbolorum (1911, public domain), the Roman Catechism of Trent (1687), Paolo Sarpi’s History of the Council of Trent (1629), and the British Divines at the Synod of Dort (1629) (Tier A).": "Denzinger–Bannwart Enchiridion Symbolorum (1911, gemeinfrei), der Römische Katechismus von Trient (1687), Paolo Sarpis Geschichte des Konzils von Trient (1629) und die britischen Theologen auf der Synode von Dordrecht (1629) (Stufe A).",
+  "Public domain or CC0 1.0 by edition": "Gemeinfrei oder CC0 1.0 je nach Ausgabe",
+  "Denzinger–Bannwart (11th ed., Herder, 1911) is unproofread Internet Archive DjVu OCR; post-1963 Schönmetzer (DS) additions are excluded.": "Denzinger–Bannwart (11. Aufl., Herder, 1911) ist unkorrigierte DjVu-OCR des Internet Archive; Zusätze von Schönmetzer (DS) ab 1963 sind ausgeschlossen.",
   "Independent historical translations": "Unabhängig erschlossene historische Übersetzungen",
   "Historical translations sourced independently of Vetera Novis":
       "Historische Übersetzungen aus von Vetera Novis unabhängigen Quellen",
