@@ -9,6 +9,7 @@ library;
 import 'dart:typed_data';
 
 import 'fold.dart';
+import 'latin_verbs.dart';
 import 'pack.dart';
 import 'strongs.dart';
 
@@ -67,9 +68,43 @@ class WordStudy {
   final List<StudySample> samples;
 }
 
-/// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
-/// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
-/// or [query] looks like a Strong's number (`G3056`, `H7225`).
+// One entry per distinct spelling and candidate lemma, never per token.
+// Built on demand and released with the edition, including in the web reader.
+final _latinIndexes = Expando<Future<Map<String, List<int>>>>();
+
+Future<Map<String, List<int>>> _indexLatin(Layer text) async {
+  final index = <String, List<int>>{};
+  final slice = Stopwatch()..start();
+  final terms = text.terms;
+  for (var id = 0; id < terms.length; id++) {
+    final form = terms[id];
+    final lemmas = {for (final r in latinReadings(form)) fold(r.lemma, 'la')};
+    for (final lemma in lemmas) {
+      (index[lemma] ??= []).add(id);
+    }
+    if (slice.elapsedMilliseconds >= 8) {
+      await Future<void>.delayed(Duration.zero);
+      slice.reset();
+    }
+  }
+  return index;
+}
+
+/// Possible Latin forms in editions without supplied lemma data. Each token
+/// counts once even when its spelling admits several parses of the same lemma.
+Future<WordStudy> studyLatinForms(Pack pack, String lemma, {int maxSamples = 10}) async {
+  final text = pack.layer('text')!;
+  final index = await (_latinIndexes[text] ??= _indexLatin(text));
+  return _studyWord(
+    pack,
+    lemma,
+    byForm: true,
+    maxSamples: maxSamples,
+    candidates: index[fold(lemma, 'la')] ?? const [],
+  );
+}
+
+/// Grammatical breakdown for a supplied lemma, form or Strong's number.
 /// [distinctPassages] samples one occurrence per passage while counting all.
 WordStudy studyWord(
   Pack pack,
@@ -77,6 +112,23 @@ WordStudy studyWord(
   bool? byStrong,
   bool byForm = false,
   int maxSamples = 10,
+  bool distinctPassages = false,
+}) => _studyWord(
+  pack,
+  query,
+  byStrong: byStrong,
+  byForm: byForm,
+  maxSamples: maxSamples,
+  distinctPassages: distinctPassages,
+);
+
+WordStudy _studyWord(
+  Pack pack,
+  String query, {
+  bool? byStrong,
+  bool byForm = false,
+  required int maxSamples,
+  List<int>? candidates,
   bool distinctPassages = false,
 }) {
   final trimmed = query.trim();
@@ -102,7 +154,9 @@ WordStudy studyWord(
 
   final wanted = useStrong ? trimmed.toUpperCase() : fold(trimmed, pack.info.language);
   final List<int> ids;
-  if (useStrong) {
+  if (candidates != null) {
+    ids = candidates;
+  } else if (useStrong) {
     final isWanted = strongMatcher(wanted);
     if (isWanted == null) {
       ids = const [];
@@ -147,7 +201,12 @@ WordStudy studyWord(
   var ref = '';
   var section = '';
 
+  final supplied = candidates == null ? null : pack.layer('lemma');
   void visit(int t) {
+    if (supplied != null) {
+      final lemma = supplied.value(t).trim();
+      if (lemma.isNotEmpty && fold(lemma, 'la') != wanted) return;
+    }
     if (t >= pEnd) {
       if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {
         p++;
@@ -160,7 +219,11 @@ WordStudy studyWord(
     }
 
     total++;
-    canonical ??= useStrong ? wanted : keyLayer.value(t).trim();
+    canonical ??= candidates != null
+        ? trimmed
+        : useStrong
+        ? wanted
+        : keyLayer.value(t).trim();
 
     final form = textLayer?.value(t).trim() ?? '';
     if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);

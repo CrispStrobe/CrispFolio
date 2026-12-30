@@ -50,6 +50,35 @@ Pack _analysedGreek() {
 }
 
 void main() {
+  test('Latin form candidates preserve spelling and count each token once', () async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'gen',
+              title: 'Genesis',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+              references: 'bible',
+            ),
+          )
+          ..passage('GEN.1.1')
+          ..token('creavit', after: ' ')
+          ..token('creata', after: ' ')
+          ..token('terra', after: ' ')
+          ..token('creavit', layers: {'lemma': 'another'}, after: ' ')
+          ..passage('GEN.1.2')
+          ..token('Creavitque');
+    final pack = Pack.open(b.build());
+    final study = await studyLatinForms(pack, 'creo');
+    expect(study.target, 'creo');
+    expect(study.forms, {'creavit': 1, 'creata': 1, 'Creavitque': 1});
+    expect(study.samples.map((s) => s.token), [0, 1, 4]);
+    expect((await studyLatinForms(pack, 'creo', maxSamples: 1)).samples, hasLength(1));
+    expect(studyWord(pack, 'creo').total, 0);
+  });
+
   test('Arabic concordance separates supplied roots, vocalized lemmas and estimates', () async {
     final builder =
         PackBuilder(

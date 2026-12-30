@@ -372,7 +372,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('noun, nominative, plural'), findsOneWidget);
     expect(find.text('Depends on: Arma (subject)'), findsOneWidget);
-    expect(find.text('Found by a program, not checked'), findsOneWidget);
+    expect(find.text('Found by a program, not checked'), findsNothing);
   });
 
   testWidgets('programs of several sizes stand in one menu', (tester) async {
@@ -450,7 +450,7 @@ void main() {
 
     await tapWord(tester, 'Παῦλος');
     await tester.pumpAndSettle();
-    expect(find.textContaining('Name of a person, as a program found'), findsOneWidget);
+    expect(find.text('Name of a person'), findsOneWidget);
     expect(find.text('Find all names of this kind'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

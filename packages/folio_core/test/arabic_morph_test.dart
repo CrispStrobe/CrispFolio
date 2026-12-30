@@ -85,6 +85,18 @@ void main() {
     expect(verb.enclitics, ['ون']);
     expect(verb.pos, 'VERB');
     expect(verb.root, 'كتب');
+    expect(verb.features, containsAll(['Aspect=Imp', 'Number=Plur', 'Person=3']));
+    expect(
+      analyzeArabicWord('تكتبين')!.features,
+      containsAll(['Gender=Fem', 'Number=Sing', 'Person=2']),
+    );
+    expect(
+      analyzeArabicWord('فقالوا')!.features,
+      containsAll(['Aspect=Perf', 'Number=Plur', 'Person=3']),
+    );
+    final weak = analyzeArabicWord('يَتَّسِعُ')!;
+    expect(weak.root, 'وسع');
+    expect(weak.features, containsAll(['Aspect=Imp', 'Person=3', 'Gender=Masc', 'Number=Sing']));
 
     final worlds = analyzeArabicWord('لِلْعَالَمِينَ')!;
     expect(worlds.proclitics, ['ل', 'ال']);

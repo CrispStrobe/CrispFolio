@@ -35,6 +35,35 @@ class _LatinModels extends FakeModels {
 }
 
 void main() {
+  testWidgets('a supplied lemma retains the parse above one row of word tools', (tester) async {
+    final text = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('creavit', after: ' ', layers: {'lemma': 'creo'})
+      ..token('creavi', layers: {'lemma': 'creo'});
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'creavit');
+    const parse = 'verb, perfect, indicative, active, 3rd person, singular';
+    expect(find.text(parse).hitTestable(), findsOneWidget);
+    expect(find.text('Lemma guessed, not analysed'), findsNothing);
+    double y(String action) => tester.getCenter(find.byTooltip(action)).dy;
+    expect(y('Learn this word'), closeTo(y('Customize study pane'), 1));
+    for (final action in [
+      'Usage in this edition',
+      'Build word search',
+      'Find all forms in this text',
+      'Add a reading of a witness…',
+    ]) {
+      expect(y(action), closeTo(y('Word study'), 1));
+    }
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.text('Word study: creo'), findsOneWidget);
+    expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)), findsWidgets);
+    expect(find.text('creavi (1)'), findsOneWidget);
+    expect(find.textContaining('1st person, singular'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('word tap gives an offline reading without changing Genesis', (tester) async {
     final shelf = await shelfWith([
       importMacula([
@@ -49,6 +78,14 @@ void main() {
     await tapWord(tester, 'creavit');
     expect(find.text('creāvit · from creo'), findsOneWidget);
     expect(find.text('verb, perfect, indicative, active, 3rd person, singular'), findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.text('Possible forms'), findsOneWidget);
+    expect(find.text('Word study: creo'), findsOneWidget);
+    await tapVisible(tester, find.text('Full concordance'));
+    expect(find.text('1 of 1 occurrences'), findsOneWidget);
+    await tester.pageBack();
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Close'));
     expect(shelf.installedModels, isEmpty);
     final pack = await shelf.open('vulgata');
     expect(pack.passageText(0), 'In principio creavit Deus.');

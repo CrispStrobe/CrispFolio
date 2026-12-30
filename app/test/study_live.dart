@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:crispfolio/pages/import_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/words/words.dart' show ShownInfo;
 import 'package:flutter/foundation.dart' show compute;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -212,7 +213,7 @@ void main() {
     expect(document, contains(translated));
     expect(document, contains(translation.info.attribution));
     expect(document, contains(arabic.info.attribution));
-    expect(find.textContaining('Inspect words in'), findsWidgets);
+    expect(find.byTooltip('Inspect words in ${translation.info.shownTitle}'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
   testWidgets('full Bible pack opens at the requested verse and studies it', (tester) async {

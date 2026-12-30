@@ -1,6 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_tools/folio_tools.dart'
     show folioVersion, folioBuild, folioVersionFull, folioVersionLabel;
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/shelf.dart';
@@ -13,6 +15,7 @@ const appBuild = folioBuild;
 
 /// The commit the app was built from. tool/build_web.sh sets it.
 const _version = folioVersionLabel;
+const _built = String.fromEnvironment('BUILD_UTC');
 
 const _source = 'https://github.com/CrispStrobe/CrispFolio';
 const _revision = String.fromEnvironment('GIT_HASH_FULL');
@@ -21,6 +24,29 @@ const _web = 'https://crispstrobe.github.io';
 Future<void> openAbout(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
 
+Future<void> _hardReload(BuildContext context) async {
+  final here = Uri.base;
+  final url = here
+      .resolve('readings/update/index.html')
+      .replace(queryParameters: {'reload': DateTime.now().millisecondsSinceEpoch.toString()});
+  try {
+    // The worker always passes readings/ through to the network. Stay in
+    // the working offline reader unless the recovery page is reachable.
+    final response = await http.get(url).timeout(const Duration(seconds: 10));
+    if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    if (response.statusCode == 200 &&
+        response.body.contains('recover.mjs') &&
+        await launchUrl(url.replace(fragment: here.fragment), webOnlyWindowName: '_self')) {
+      return;
+    }
+  } catch (_) {
+    // The device may be offline or may disallow opening a link.
+  }
+  if (context.mounted) {
+    ShelfScope.of(context).notices.say(tr('Could not reload CrispFolio. Check your connection.'));
+  }
+}
+
 /// Who offers the app, on which terms, and what it does with data.
 class AboutPage extends StatelessWidget {
   const AboutPage({super.key});
@@ -28,6 +54,7 @@ class AboutPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context).textTheme;
+    final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
     Widget text(String s) => SelectableText(s, style: theme.bodyMedium);
     return PageFrame(
       title: tr('About CrispFolio'),
@@ -41,13 +68,25 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('CrispFolio', style: theme.titleLarge),
-                  Text('Version $_version', style: theme.bodySmall),
+                  Text(
+                    stamp.isEmpty ? 'Version $_version' : 'Version $_version · $stamp',
+                    style: theme.bodySmall,
+                  ),
                   Text(tr('Read, search and compare classical texts')),
                 ],
               ),
             ),
           ],
         ),
+        if (kIsWeb)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: () => _hardReload(context),
+              icon: const Icon(Icons.refresh),
+              label: Text(tr('Hard reload')),
+            ),
+          ),
         SectionTitle(tr('Impressum')),
         text('Anbieter / Provider'),
         text('Christian Ströbele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany'),

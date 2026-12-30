@@ -305,7 +305,7 @@ void main() {
       await tester.pumpAndSettle();
       await tapWord(tester, 'ἀρχῇ');
       expect(find.text('Vocabulary status: declared'), findsOneWidget);
-      await tapVisible(tester, find.text('Learn this word'));
+      await tapVisible(tester, find.byTooltip('Learn this word'));
       expect(find.byType(LearnPage), findsOneWidget);
       await tester.scrollUntilVisible(
         find.text('ἀρχή · beginning'),

@@ -493,12 +493,14 @@ class ReadingAids extends StatefulWidget {
     this.onBeside,
     this.onTranslate,
     this.chapterNotes,
+    this.header,
   });
 
   final Pack pack;
 
   /// Installed and embedded notes belong with the commentary sources.
   final Widget? chapterNotes;
+  final Widget? header;
 
   /// Only these. Without them, everything.
   final Set<AidKind>? kinds;
@@ -685,48 +687,53 @@ class _ReadingAidsState extends State<ReadingAids> {
       return [...preferred, ...installed, ...rest];
     }
 
-    return StudySections('aids', [
-      for (final kind in <AidKind>{
-        // For a text missing its marks, restoration directly affects the
-        // displayed words. Keep it ahead of optional external resources.
-        AidKind.points,
-        if (info.references == 'bible' || isQuran(widget.pack)) ...[
-          AidKind.translation,
-          AidKind.crossReferences,
-          AidKind.commentary,
-          AidKind.dictionary,
-          AidKind.edition,
-          AidKind.analysis,
-        ],
-        ...AidKind.values,
-      })
-        if (choices(kind) case final some
-            when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
-          StudySection(kind.name, trMessage(kind.title), [
-            SectionTitle(trMessage(kind.title)),
-            if (kind == AidKind.commentary) ?widget.chapterNotes,
-            if (kind == AidKind.analysis && some.length > 1)
-              _analysis(shelf, some)
-            else
-              for (final a in _all.contains(kind) ? some : some.take(4))
-                _AidTile(
-                  a,
-                  widget.pack,
-                  onBeside: widget.onBeside,
-                  onTranslate: widget.onTranslate,
+    return StudySections(
+      'aids',
+      [
+        for (final kind in <AidKind>{
+          // For a text missing its marks, restoration directly affects the
+          // displayed words. Keep it ahead of optional external resources.
+          AidKind.points,
+          if (info.references == 'bible' || isQuran(widget.pack)) ...[
+            AidKind.translation,
+            AidKind.crossReferences,
+            AidKind.commentary,
+            AidKind.dictionary,
+            AidKind.edition,
+            AidKind.analysis,
+          ],
+          ...AidKind.values,
+        })
+          if (choices(kind) case final some
+              when some.isNotEmpty || (kind == AidKind.commentary && widget.chapterNotes != null))
+            StudySection(kind.name, trMessage(kind.title), [
+              SectionTitle(trMessage(kind.title)),
+              if (kind == AidKind.commentary) ?widget.chapterNotes,
+              if (kind == AidKind.analysis && some.length > 1)
+                _analysis(shelf, some)
+              else
+                for (final a in _all.contains(kind) ? some : some.take(4))
+                  _AidTile(
+                    a,
+                    widget.pack,
+                    onBeside: widget.onBeside,
+                    onTranslate: widget.onTranslate,
+                  ),
+              if (some.length > 4 && !_all.contains(kind) && kind != AidKind.analysis)
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: TextButton(
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    key: ValueKey(kind),
+                    onPressed: () => setState(() => _all.add(kind)),
+                    child: Text(tr('{0} more', [some.length - 4])),
+                  ),
                 ),
-            if (some.length > 4 && !_all.contains(kind) && kind != AidKind.analysis)
-              Align(
-                alignment: Alignment.centerLeft,
-                child: TextButton(
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  key: ValueKey(kind),
-                  onPressed: () => setState(() => _all.add(kind)),
-                  child: Text(tr('{0} more', [some.length - 4])),
-                ),
-              ),
-          ]),
-    ], focused: widget.kinds != null);
+            ]),
+      ],
+      focused: widget.kinds != null,
+      header: widget.header,
+    );
   }
 
   /// Several programs do the same for a language, some of them larger.

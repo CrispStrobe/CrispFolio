@@ -94,18 +94,18 @@ void main() {
       expect(selector(1).hitTestable(), findsOneWidget);
       expect(selector(2).hitTestable(), findsOneWidget);
       expect(tester.getRect(selector(2)).right, lessThanOrEqualTo(size.width));
-      await tapVisible(tester, selector(1));
+      await tapVisible(tester, find.text('Title of luther (de)').hitTestable());
       await tapVisible(tester, find.text('Independent parallel panes'));
       expect(find.byTooltip('Save or share both panes'), findsOneWidget);
       await tester.pageBack();
       await tester.pumpAndSettle();
-      await tapVisible(tester, selector(1));
+      await tapVisible(tester, find.text('Title of vulgata (la)').hitTestable());
       await tapVisible(tester, choice('luther'));
       expect(left('luther'), lessThan(left('vulgata')));
       expect(shelf.beside['luther'], 'vulgata');
       expect(shelf.views['luther'], view);
 
-      await tapVisible(tester, selector(2));
+      await tapVisible(tester, find.text('Title of vulgata (la)').hitTestable());
       await tapVisible(tester, choice('kjv'));
       expect(left('luther'), lessThan(left('kjv')));
       expect(find.byKey(const ValueKey('column-vulgata')), findsNothing);

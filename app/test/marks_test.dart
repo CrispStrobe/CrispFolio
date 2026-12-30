@@ -77,7 +77,7 @@ void main() {
     expect(find.text('from arma', findRichText: true), findsOneWidget);
     await tester.tap(find.text('cano', findRichText: true).last);
     await tester.pumpAndSettle();
-    expect(find.text('from cano', findRichText: true), findsOneWidget);
+    expect(find.textContaining('1st person, singular'), findsOneWidget);
     expect(find.text('Hide the sentence'), findsOneWidget);
   });
 

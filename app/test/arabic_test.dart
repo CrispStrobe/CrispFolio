@@ -156,7 +156,7 @@ void main() {
         )
         .ignore();
     await tester.pumpAndSettle();
-    final study = find.text('Word study');
+    final study = find.byTooltip('Word study');
     await tapVisible(tester, study);
     final dialog = find.byType(AlertDialog);
     Finder inDialog(Finder finder) => find.descendant(of: dialog, matching: finder);

@@ -3,7 +3,11 @@ const CACHE_VERSION = '__CRISPFOLIO_CACHE_VERSION__';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
-const CACHE_NAME = PREFIX + CACHE_VERSION;
+// A manual reload alternates between two names so a failed refresh can
+// never overwrite the live shell, even when both builds have the same hash.
+const RELOAD = self.location?.search;
+const HARD_RELOAD = RELOAD === '?reload=1' || RELOAD === '?reload=0';
+const CACHE_NAME = PREFIX + CACHE_VERSION + (RELOAD === '?reload=1' ? '|fresh' : '');
 const INTEGRITY = /*__CRISPFOLIO_INTEGRITY__*/ {};
 const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
   './',
@@ -42,9 +46,8 @@ self.addEventListener('install', event => {
           // fail installation even when the stale response has status 200.
           // Larger assets can still reuse their HTTP cache body after a 304.
           const integrity = INTEGRITY[path];
-          await cache.add(new Request(path, integrity
-            ? {cache: 'reload', integrity}
-            : {cache: 'no-cache'}));
+          const cacheMode = integrity || HARD_RELOAD ? 'reload' : 'no-cache';
+          await cache.add(new Request(path, {cache: cacheMode, integrity}));
         } catch (error) {
           failure = error;
         }

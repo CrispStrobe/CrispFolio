@@ -28,7 +28,7 @@ void main() {
       expect(find.text('noun, dative singular feminine (N-DSF)'), findsOneWidget);
       expect(find.textContaining('origin, first cause'), findsOneWidget);
 
-      await tapVisible(tester, find.text('Find all forms in this text'));
+      await tapVisible(tester, find.byTooltip('Find all forms in this text'));
       expect(find.textContaining('Found in 1 passage,'), findsOneWidget);
     });
   }
@@ -53,9 +53,9 @@ void main() {
       await tester.tap(find.text('Title of forms'));
       await tester.pumpAndSettle();
       await tapWord(tester, 'ἐπίστευσεν');
-      await tester.ensureVisible(find.text('Word study'));
+      await tester.ensureVisible(find.byTooltip('Word study'));
       await tester.pumpAndSettle();
-      await tester.tap(find.text('Word study'));
+      await tester.tap(find.byTooltip('Word study'));
       await tester.pumpAndSettle();
       expect(find.text('Word study: πιστεύω · G4100'), findsOneWidget);
       expect(find.text('aorist active indicative (2)'), findsOneWidget);
@@ -155,6 +155,77 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Munqidh keeps the selected CAMeL verb and weak root in both views', (tester) async {
+    final text = PackBuilder(info('munqidh', 'ar', 'plain'))
+      ..passage('1.8')
+      ..token(
+        'يتسع',
+        after: ' ',
+        layers: {
+          'camelCandidates': jsonEncode([
+            {
+              'lex': 'ٱِتَّسَع',
+              'diac': 'يَتَّسِعُ',
+              'root': 'و.س.ع',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'a',
+              'mod': 'i',
+            },
+            {
+              'lex': 'ٱِتَّسَع',
+              'diac': 'يُتَّسَعُ',
+              'root': 'و.س.ع',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'p',
+              'mod': 'i',
+            },
+          ]),
+        },
+      )
+      ..token(
+        'قال',
+        layers: {
+          'camelCandidates': jsonEncode([
+            {
+              'lex': 'قَال',
+              'diac': 'قَالَ',
+              'root': 'ق.و.ل',
+              'pos': 'verb',
+              'gen': 'm',
+              'num': 's',
+              'vox': 'a',
+              'mod': 'i',
+            },
+          ]),
+        },
+      );
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/munqidh/1.8');
+    await tapWord(tester, 'يتسع');
+    const parse = 'verb · imperfective · indicative · 3rd person · active · masculine · singular';
+    expect(find.text(parse), findsOneWidget);
+    expect(find.text('و س ع'), findsOneWidget);
+    expect(find.text('Suggested analyses'), findsNothing);
+    expect(find.text('VERB'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(
+      find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)),
+      findsOneWidget,
+    );
+    await tapVisible(tester, find.text('Close'));
+    await tapWord(tester, 'قال');
+    expect(
+      find.text('verb · perfective · 3rd person · active · masculine · singular'),
+      findsOneWidget,
+    );
+    expect(find.textContaining('indicative'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('Arabic details use an attested headword over a stored guess', (tester) async {
     final pack = PackBuilder(info('prophecy', 'ar', 'plain'))
       ..passage('1.1')
@@ -224,7 +295,7 @@ void main() {
     await tester.tap(candidates);
     await tester.pumpAndSettle();
 
-    final study = find.text('Word study');
+    final study = find.byTooltip('Word study');
     await tester.ensureVisible(study);
     await tester.tap(study);
     await tester.pumpAndSettle();

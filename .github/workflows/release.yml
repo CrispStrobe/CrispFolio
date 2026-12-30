@@ -205,14 +205,14 @@ jobs:
           python3 -B -m unittest discover -s tool -p 'test_web_*.py'
           nice -n 10 python3 -B -m unittest discover -s tool -p 'test_verify_catalog.py'
           nice -n 10 dart test -j 1 \
-            packages/folio_core/test/{alignment_exchange,arabic_morph,bible_canon,latin_context,latin_hints,latin_irregulars,latin_names,latin_nominals,learning_authorities,manuscript_apparatus,mark_evidence,scholastic_refs,shelfmark_reconcile,term_concordance,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,reception_links,spans,translation,work_identity}_test.dart \
+            packages/folio_core/test/{alignment_exchange,arabic_morph,bible_canon,latin_context,latin_hints,latin_irregulars,latin_names,latin_nominals,learning_authorities,manuscript_apparatus,mark_evidence,scholastic_refs,shelfmark_reconcile,term_concordance,word_study,aligned,compact_lexical_pack,core,facing_columns,learning,line_groups,line_layout,ocr_comparison,reading_parity,reception_links,spans,translation,work_identity}_test.dart \
             packages/folio_import/test/{alto,gutenberg,mtp,carried_speakers,church_fathers,collections,french_thought,hebrew_wikisource,hq_etext,learning_gltp,lta,moss_learning_reader,neoplatonic,plato,quotations,scanned_columns,scta,speakers,turns,vetera_commentaries,vn_links,words_lexicon,work_corpus}_test.dart \
             packages/folio_translate/test/{htr_abi,word_matcher}_test.dart \
             packages/folio_tools/test/{aids,alignment_calibration,arabic_context,ari07_tei_tmx_corrections,compact_lexical_assets,compact_lexical_install,crisp_nlp,editorial_alignment,inspect,latin_dictionary,learning_commands,ocr_export,parallel_judaica,parallel_navigation,parallel_stress,reading_parity_commands,teaching_navigation,tools,who_speaks}_test.dart
           cd app
           nice -n 10 flutter test --no-pub -j 2 \
             test/{alignment_exchange_ui,bible_editions,bilingual_concordance_shortcut,latin_dictionary,latin_sentence,latin_word,quran,tafsir,routes,corpus,points,reader,scholarly_views,views,arabic_dictionary,compact_dictionaries,diacritics_fonts,judaeo_arabic,learn_page,learning_voice_native,provenance_view,reading_plan,shelf,sessions,words,workspaces,arabic,study_preset,vowel_comparison,par02_word_links,parallel_navigation,parallel_scroll}_test.dart \
-            test/{crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
+            test/{concordance,daf,edit_reading,marks,parallel_words,passage_density,places,crisp_nlp,model_catalogue,translate,word_alignment,files,line_editor,ocr_local}_test.dart
       - name: Configure git
         run: |
           git config user.name "github-actions[bot]"
@@ -251,6 +251,14 @@ jobs:
             git archive "$PREVIOUS" -- . ':(exclude)readings' ':(exclude)sources' |
               tar -xf - -C "$RUNNER_TEMP/previous-reader"
             previous+=("$RUNNER_TEMP/previous-reader")
+          fi
+          # Replay the worker that kept serving the old, static column titles.
+          legacy=c5a2e61184267a20fa842c5c710c891c1abd85cb
+          if git cat-file -e "$legacy:version.json"; then
+            mkdir -p "$RUNNER_TEMP/legacy-reader"
+            git archive "$legacy" -- . ':(exclude)readings' ':(exclude)sources' |
+              tar -xf - -C "$RUNNER_TEMP/legacy-reader"
+            nice -n 10 node tool/reader_recovery.mjs app/build/web "$RUNNER_TEMP/legacy-reader"
           fi
           nice -n 10 node tool/reader_upgrade.mjs app/build/web "${previous[@]}"
 
@@ -359,7 +367,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y clang cmake ninja-build pkg-config libgtk-3-dev libsecret-1-dev liblzma-dev
-          flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          flutter build linux --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           test -x build/linux/x64/release/bundle/crispfolio
           build/linux/x64/release/bundle/crisp-ar --help
           cp linux/engines/crispnlp.LICENSE build/linux/x64/release/bundle/
@@ -370,14 +378,14 @@ jobs:
         shell: pwsh
         run: |
           $hash = git rev-parse --short HEAD
-          flutter build windows --release --no-pub --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)"
+          flutter build windows --release --no-pub --dart-define="GIT_HASH=$hash" --dart-define="GIT_HASH_FULL=$(git rev-parse HEAD)" --dart-define="BUILD_UTC=$([DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ssZ'))"
           if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
           Compress-Archive -Path "build\windows\x64\runner\Release\*" -DestinationPath "..\dist\crispfolio-windows-x64.zip" -Force
       - name: Build macOS
         if: "!cancelled() && runner.os == 'macOS' && steps.app.outcome == 'success'"
         working-directory: app
         run: |
-          flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          flutter build macos --release --no-pub --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
           lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
           for framework in App FlutterMacOS; do
@@ -390,7 +398,7 @@ jobs:
         run: |
           flutter build macos --release --no-pub \
             --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           bundle=build/macos/Build/Products/Release/CrispFolio.app
           lipo "$bundle/Contents/MacOS/CrispFolio" -verify_arch arm64 x86_64
           for framework in App FlutterMacOS; do
@@ -403,7 +411,7 @@ jobs:
         run: |
           flutter build ios --release --no-pub --no-codesign \
             --dart-define=FOLIO_STORE_BUILD=true \
-            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+            --dart-define=GIT_HASH="$(git rev-parse --short HEAD)" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           mkdir -p Payload
           cp -R build/ios/iphoneos/Runner.app Payload/
           zip -qr ../dist/crispfolio-ios-appstore-unsigned.ipa Payload
@@ -451,9 +459,9 @@ jobs:
         working-directory: app
         run: |
           hash=$(git rev-parse --short HEAD)
-          flutter build apk --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          flutter build apk --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           cp build/app/outputs/flutter-apk/app-release.apk ../dist/crispfolio-android.apk
-          flutter build appbundle --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)"
+          flutter build appbundle --release --no-pub --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$(git rev-parse HEAD)" --dart-define=BUILD_UTC="$(date -u +%Y-%m-%dT%H:%M:%SZ)"
           cp build/app/outputs/bundle/release/app-release.aab ../dist/crispfolio-android.aab
       - name: Upload completed release binaries
         if: "!cancelled() && github.event_name == 'push'"

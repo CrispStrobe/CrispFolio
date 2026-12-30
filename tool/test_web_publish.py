@@ -39,9 +39,12 @@ class PagesPublishTest(unittest.TestCase):
             (tool / 'web_release.py').write_text('')
             (root / 'dart').write_text('#!/bin/sh\nexit 0\n')
             (root / 'dart').chmod(0o755)
+            shutil.copytree(Path(__file__).parents[1] / 'app/web/readings/update',
+                            repo / 'app/web/readings/update')
             build = tool / 'build_web.sh'
             build.write_text("""#!/bin/sh
-mkdir -p app/build/web
+mkdir -p app/build/web/readings
+cp -R app/web/readings/update app/build/web/readings/
 printf '{"commit":"%s"}' "$(git rev-parse HEAD)" > app/build/web/version.json
 """)
             build.chmod(0o755)
@@ -67,6 +70,9 @@ printf '{"commit":"%s"}' "$(git rev-parse HEAD)" > app/build/web/version.json
             self.assertEqual(out.read_text(), '')
             self.assertEqual(git('rev-parse', 'origin/gh-pages'), assets)
             git('checkout', '-q', 'main')
+            (repo / 'app/web/readings/update/recover.mjs').write_text('updated')
+            git('commit', '-qam', 'Ship the updated recovery page')
             run('sh', 'tool/deploy_web.sh')
+            self.assertEqual(git('show', 'origin/gh-pages:readings/update/recover.mjs'), 'updated')
             self.assertEqual(out.read_text(), f'published=true\nprevious={assets}\n')
             self.assertEqual(marker.read_text().strip(), git('rev-parse', 'origin/gh-pages'))

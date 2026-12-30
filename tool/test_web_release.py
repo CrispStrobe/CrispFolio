@@ -12,7 +12,7 @@ class WebReleaseTest(unittest.TestCase):
         self.addCleanup(folder.cleanup)
         self.site = Path(folder.name)
         for name in REQUIRED | {'main.dart.js_1.part.js'}:
-            (self.site / name).parent.mkdir(exist_ok=True)
+            (self.site / name).parent.mkdir(parents=True, exist_ok=True)
             (self.site / name).write_bytes(b'asset')
         (self.site / 'version.json').write_text('{"commit":"abcd"}')
         self.rows = [
@@ -30,7 +30,7 @@ class WebReleaseTest(unittest.TestCase):
         self.verify()
         with self.assertRaisesRegex(ValueError, 'revision'):
             self.verify('stale')
-        for name in ('assets/ui-de.json', 'assets/ui-fr.json', 'crisp_nlp_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json'):
+        for name in ('readings/update/recover.mjs', 'assets/ui-de.json', 'assets/ui-fr.json', 'crisp_nlp_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json'):
             path = self.site / name
             saved = path.read_bytes()
             path.write_bytes(b'other')

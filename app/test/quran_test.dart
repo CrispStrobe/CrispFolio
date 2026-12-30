@@ -58,7 +58,7 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.text('Inspect words in another edition'));
     await tester.pumpAndSettle();
-    await tester.tap(find.textContaining('Inspect words in Title of quran'));
+    await tester.tap(find.byTooltip('Inspect words in Title of quran'));
     await tester.pumpAndSettle();
     expect(find.textContaining('Root · كلم'), findsOneWidget);
     expect(shelf.installedModels, isEmpty);
@@ -147,7 +147,7 @@ void main() {
     final shelf = await shelfWith([greek()]);
     await show(tester, shelf, desktop, route: '/read/gnt/JHN.1.1');
     await tapWord(tester, 'ἀρχῇ');
-    final build = find.text('Build word search');
+    final build = find.byTooltip('Build word search');
     await tester.ensureVisible(build);
     await tester.pumpAndSettle();
     await tester.tap(build);
@@ -171,7 +171,7 @@ void main() {
     final shelf = await shelfWith([quran(analyzed: true)]);
     await show(tester, shelf, desktop, route: '/read/quran/1.1');
     await tapWord(tester, 'كلمة');
-    final build = find.text('Build word search');
+    final build = find.byTooltip('Build word search');
     await tester.ensureVisible(build);
     await tester.pumpAndSettle();
     await tester.tap(build);
@@ -276,10 +276,10 @@ void main() {
     await shelf.add(latin().pack.build());
     await tester.pageBack();
     await tester.pumpAndSettle();
-    expect(find.text('Inspect words in Title of vulgate'), findsOneWidget);
+    expect(find.byTooltip('Inspect words in Title of vulgate'), findsOneWidget);
     final beside = find.descendant(
       of: find.byType(DetailView),
-      matching: find.text('Side by side'),
+      matching: find.byTooltip('Side by side'),
     );
     await tester.ensureVisible(beside);
     await tester.pumpAndSettle();
@@ -332,7 +332,7 @@ void main() {
     expect(find.widgetWithText(ChoiceChip, 'Words'), findsNothing);
     await selectStudyTask(tester, 'Compare');
     await tester.pumpAndSettle();
-    expect(find.text('Search in Title of quran-en'), findsOneWidget);
+    expect(find.byTooltip('Search in Title of quran-en'), findsOneWidget);
     int passage() => tester.widget<DetailView>(find.byType(DetailView)).detail.passage;
     Future<void> scroll() async {
       await tester.drag(find.byType(CustomScrollView).first, const Offset(0, -420));
@@ -351,7 +351,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(passage(), greaterThan(selected));
     expect(find.byTooltip('Study current passage · Compare'), findsOneWidget);
-    await tester.tap(find.text('Search in Title of quran-en'));
+    await tester.tap(find.byTooltip('Search in Title of quran-en'));
     await tester.pumpAndSettle();
     expect(find.byType(TextField), findsWidgets);
     await tester.pageBack();

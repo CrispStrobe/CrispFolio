@@ -263,6 +263,9 @@ class _DetailViewState extends State<DetailView> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.read(context);
     final showingPassage = _detail.token == null;
+    final canGoBack =
+        !showingPassage &&
+        (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack));
     // Keep the other mode warm only while it belongs to this selection.
     // Switching editions must release the old pack and its dictionary jobs.
     final previous = showingPassage ? _lastWordDetail : _lastPassageDetail;
@@ -280,12 +283,23 @@ class _DetailViewState extends State<DetailView> {
     }
     return ListView(
       controller: _scrollController,
-      padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
+      padding: const EdgeInsets.fromLTRB(16, 4, 16, 32),
       children: [
-        if (widget.onClose != null)
+        if (widget.onClose != null || canGoBack)
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              if (widget.onFollow != null)
+              if (canGoBack)
+                Flexible(
+                  child: TextButton.icon(
+                    onPressed: _back,
+                    icon: const Icon(Icons.arrow_back),
+                    label: Text(
+                      _origin == null ? tr('Study current passage') : tr('Back to passage'),
+                    ),
+                  ),
+                )
+              else if (widget.onFollow != null)
                 Flexible(
                   child: TextButton.icon(
                     onPressed: widget.onFollow,
@@ -293,23 +307,15 @@ class _DetailViewState extends State<DetailView> {
                     label: Text(widget.following ? tr('Pin passage') : tr('Follow reading')),
                   ),
                 ),
-              const Spacer(),
-              IconButton(
-                tooltip: tr('Close'),
-                onPressed: widget.onClose,
-                icon: const Icon(Icons.close),
-              ),
+              if (widget.onClose != null) ...[
+                const SizedBox(width: 4),
+                IconButton(
+                  tooltip: tr('Close'),
+                  onPressed: widget.onClose,
+                  icon: const Icon(Icons.close),
+                ),
+              ],
             ],
-          ),
-        if (!showingPassage &&
-            (_origin != null || _detail.pack.info.references == 'bible' || isQuran(_detail.pack)))
-          Align(
-            alignment: AlignmentDirectional.centerStart,
-            child: TextButton.icon(
-              onPressed: _back,
-              icon: const Icon(Icons.arrow_back),
-              label: Text(_origin == null ? tr('Study current passage') : tr('Back to passage')),
-            ),
           ),
         if (_lastPassageDetail case final passageDetail?)
           Offstage(

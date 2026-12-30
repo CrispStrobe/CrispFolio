@@ -246,14 +246,18 @@ void main() {
     expect(_shown(tester), [other, noun, noun]);
 
     // On to the next doubt, and from the last one back to the first.
-    await tester.tap(find.text('Next doubtful word (2 more in this section)'));
+    await tapVisible(tester, find.byTooltip(RegExp('automatic vowel or accent score below 90%')));
+    expect(find.textContaining('Next match · '), findsOneWidget);
+    expect(_shown(tester), [other, noun, noun]);
+    await tapVisible(tester, find.text('Close'));
+    await tester.tap(find.text('Review next vocalization (2)'));
     await tester.pumpAndSettle();
     expect(tester.takeException(), isNull);
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
-    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (70 %)'));
-    await tester.tap(find.text('Next doubtful word (one more in this section)'));
+    await tester.tap(find.text('Review next vocalization (1)'));
     await tester.pumpAndSettle();
     await checkDetails(tester, find.textContaining('doubtful (60 %)'));
     await tester.tapOnText(
@@ -272,7 +276,7 @@ void main() {
     expect(_shown(tester), [other, other, other]);
     expect(find.textContaining('Read it like this'), findsNothing);
 
-    expect(find.textContaining('Next doubtful word'), findsNothing);
+    expect(find.textContaining('Review next vocalization'), findsNothing);
 
     // The way back.
     await tester.tap(find.text(noun));

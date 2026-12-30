@@ -7,12 +7,12 @@ import {runInNewContext} from 'node:vm';
 const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
 const scope = 'https://reader.example/library/';
 
-function setup(missing, existing = false, integrity = {}) {
+function setup(missing, existing = false, integrity = {}, search = '') {
   const handlers = {}, added = [], removed = [], fetched = [];
   const cache = {
     add: async request => {
       if (request.url === missing) throw Error('Cannot install');
-      assert.equal(request.cache, integrity[request.url] ? 'reload' : 'no-cache');
+      assert.equal(request.cache, integrity[request.url] || search ? 'reload' : 'no-cache');
       assert.equal(request.integrity, integrity[request.url]);
       added.push(request.url);
     },
@@ -27,7 +27,7 @@ function setup(missing, existing = false, integrity = {}) {
     put: async () => {}
   };
   const self = {
-    registration: {scope},
+    registration: {scope}, location: {search},
     clients: {claim: async () => {}},
     addEventListener: (key, fn) => {handlers[key] = fn;}
   };
@@ -122,4 +122,179 @@ test('offline navigation waits for activation and removal of the prior cache', a
   states.push({active: 'activated', waiting: 'installed', keys: ['old', 'new']});
   await assert.rejects(waitForReaderActivation(monitor, versions, {timeout: 0}),
     /Reader activation did not finish.*"waiting":"installed".*old.*new/);
+});
+
+test('recovery bypasses the cached reader even for navigation', () => {
+  const {dispatch} = setup();
+  for (const name of ['index.html', 'recover.mjs', 'standby.js']) {
+    assert.equal(dispatch('fetch', 'readings/update/' + name, {mode: 'navigate'}), undefined);
+  }
+  assert.ok(!sw.includes('skipWaiting'));
+});
+
+const {recover} = await import('../app/web/readings/update/recover.mjs');
+function recoveryWindow(commit = 'current') {
+  const route = '#/read/vulgata,luther/GEN.1.1';
+  const registration = {
+    scope, active: {state: 'activated', scriptURL: scope + 'sw.js'},
+    update: async () => { registration.waiting = {state: 'installed'}; },
+  };
+  const helper = scope + 'readings/update/';
+  const workers = {
+    controller: {scriptURL: scope + 'sw.js'},
+    getRegistration: async url => {
+      assert.equal(url, scope);
+      return registration;
+    },
+    register: async (scriptURL, options) => {
+      assert.equal(scriptURL, helper + 'standby.js');
+      assert.deepEqual(options, {scope: helper, updateViaCache: 'none'});
+      workers.controller = {scriptURL};
+    },
+  };
+  const navigations = [];
+  const browser = {
+    location: {href: helper + 'index.html' + route, hash: route, replace: url => navigations.push(url)},
+    navigator: {serviceWorker: workers},
+    fetch: async (url, options) => {
+      assert.equal(url, scope + 'version.json');
+      assert.equal(options.cache, 'no-store');
+      return {ok: true, json: async () => ({commit: 'current', gitHash: 'bb143895', version: '0.3.0+3'})};
+    },
+    caches: {
+      match: async (url, {cacheName}) => {
+        assert.equal(url, scope + 'version.json');
+        const suffix = registration.active.scriptURL?.endsWith('?reload=1') ? '|fresh' : '';
+        assert.equal(cacheName, 'crispfolio-' + scope + '|0.3.0+3-bb143895' + suffix);
+        return {json: async () => ({commit})};
+      },
+    },
+  };
+  return {browser, workers, registration, navigations, route};
+}
+
+test('recovery waits for editors and activation, checks the installed version and keeps the route', async () => {
+  const {browser, registration, navigations, route} = recoveryWindow();
+  const states = [];
+  await recover(browser, state => states.push(state), async () => {
+    assert.deepEqual(navigations, []);
+    if (registration.waiting) {
+      registration.waiting = null;
+      registration.active.state = 'activating';
+    } else {
+      registration.active.state = 'activated';
+    }
+  });
+  assert.deepEqual(states, ['waiting', 'installing']);
+  assert.deepEqual(navigations, [scope + route]);
+});
+
+test('recovery does not return to a stale cache or bypass installation errors', async () => {
+  const {browser, registration, navigations} = recoveryWindow('old');
+  await assert.rejects(recover(browser, () => {}, async () => {
+    registration.waiting = null;
+  }), /does not match/);
+  registration.update = async () => { throw Error('Cannot install'); };
+  await assert.rejects(recover(browser, () => {}), /Cannot install/);
+  assert.deepEqual(navigations, []);
+});
+
+test('recovery leaves unrelated workers alone on a shared Pages origin', async () => {
+  const {browser, registration, navigations, route} = recoveryWindow();
+  registration.scope = new URL('/', scope).href;
+  browser.fetch = () => assert.fail('Unexpected update');
+  await recover(browser, () => {});
+  assert.deepEqual(navigations, [scope + route]);
+});
+
+test('a waiting update is offered without reloading an active reader', () => {
+  const source = readFileSync(new URL('../app/web/flutter_bootstrap.js', import.meta.url), 'utf8');
+  const registration = {scope, active: {}, waiting: new EventTarget(), addEventListener() {}};
+  const location = {hash: '#/read/vulgata/GEN.1.1'};
+  const notices = [];
+  const document = {
+    addEventListener() {},
+    createElement: () => ({
+      style: {}, setAttribute() {},
+      append(...children) { this.children = children; },
+      remove() { notices.splice(notices.indexOf(this), 1); },
+    }),
+    body: {append: notice => notices.push(notice)},
+  };
+  runInNewContext(source.slice(source.indexOf('function watchReaderUpdates(')) +
+    '\nwatchReaderUpdates(registration);', {
+    registration, document, URL, location, navigator: {language: 'de', serviceWorker: {}},
+  });
+  assert.equal(notices.length, 1);
+  const [link, dismiss] = notices[0].children;
+  assert.equal(link.href, scope + 'readings/update/index.html' + location.hash);
+  assert.equal(link.textContent, 'Neue Version öffnen');
+  assert.equal(link.target, '_blank');
+  assert.equal(link.rel, 'noopener');
+  location.hash = '#/read/luther/GEN.1.2';
+  link.onclick();
+  assert.ok(link.href.endsWith(location.hash));
+  dismiss.onclick();
+  assert.equal(notices.length, 0);
+});
+
+test('hard reload refetches every entry and failed installs only remove the candidate cache', async () => {
+  for (const [search, suffix] of [['?reload=1', '|fresh'], ['?reload=0', '']]) {
+    const success = setup(undefined, false, {}, search);
+    await success.dispatch('install');
+    assert.ok(success.added.includes('./flutter_bootstrap.js'));
+    assert.deepEqual(success.removed, []);
+    const failed = setup('./manifest.json', false, {}, search);
+    await assert.rejects(failed.dispatch('install'), /Cannot install/);
+    assert.deepEqual(failed.removed, ['crispfolio-' + scope + '|__CRISPFOLIO_CACHE_VERSION__' + suffix]);
+  }
+});
+
+test('same-version reload waits for other readers and alternates between two cache slots', async () => {
+  const {browser, workers, registration, navigations, route} = recoveryWindow();
+  browser.location.href = scope + 'readings/update/index.html?reload=123' + route;
+  workers.controller.scriptURL = scope + 'readings/update/standby.js';
+  const scripts = [];
+  workers.register = async (scriptURL, options) => {
+    assert.deepEqual(options, {scope, updateViaCache: 'none'});
+    scripts.push(scriptURL);
+    registration.waiting = {scriptURL, state: 'installed'};
+    return registration;
+  };
+  for (const slot of [1, 0]) {
+    const states = [];
+    await recover(browser, s => states.push(s), async () => {
+      assert.equal(navigations.length, scripts.length - 1);
+      registration.active = {...registration.waiting, state: 'activated'};
+      registration.waiting = null;
+    });
+    assert.deepEqual(states, ['installing', 'waiting']);
+    assert.equal(scripts.at(-1), scope + 'sw.js?reload=' + slot);
+  }
+  assert.deepEqual(navigations, [scope + route, scope + route]);
+});
+
+test('offline hard reload leaves the working reader registration untouched', async () => {
+  const {browser, workers, registration, navigations} = recoveryWindow();
+  browser.location.href = scope + 'readings/update/index.html?reload=123';
+  browser.fetch = async () => { throw Error('Offline'); };
+  workers.register = registration.update = () => assert.fail('Unexpected update');
+  await assert.rejects(recover(browser, () => {}), /Offline/);
+  assert.deepEqual(navigations, []);
+});
+
+test('startup keeps the manual installation even while it is waiting', async () => {
+  const source = readFileSync(new URL('../app/web/flutter_bootstrap.js', import.meta.url), 'utf8');
+  const registration = {scope, active: {scriptURL: scope + 'sw.js'}};
+  const workers = {
+    getRegistration: async () => registration,
+    register: () => assert.fail('Cannot replace the manual reload'),
+  };
+  for (const key of ['waiting', 'installing', 'active']) {
+    registration[key] = {scriptURL: scope + 'sw.js?reload=1'};
+    const result = await runInNewContext(source.slice(source.indexOf('async function registerReader(')) +
+      '\nregisterReader();', {navigator: {serviceWorker: workers}, document: {baseURI: scope}, URL});
+    assert.equal(result, registration);
+    delete registration[key];
+  }
 });

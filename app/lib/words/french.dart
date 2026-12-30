@@ -495,6 +495,23 @@ const french = {
   "Go to study section": "Aller à une rubrique du volet d’étude",
   "Show hidden sections ({0})": "Afficher les sections masquées ({0})",
   "Save or share both panes": "Enregistrer ou partager les deux volets",
+  "How word links are corrected": "Comment corriger les liens entre les mots",
+  "Select the words in {0} that correspond to this occurrence. Clear the selection to leave it unlinked.": "Dans « {0} », sélectionnez les mots qui correspondent à cette occurrence. Désélectionnez tout pour la laisser sans lien.",
+  "A new link can replace earlier links on the selected words. Saving leaves both texts unchanged and does not train a model.": "Un nouveau lien peut remplacer les liens précédents des mots sélectionnés. L’enregistrement laisse les deux textes intacts et n’entraîne aucun modèle.",
+  "In {0}, the local correction layer {1} takes priority over {2}. Undo removes the overrides for the affected words.": "Dans « {0} », la couche de corrections locale {1} est prioritaire sur {2}. L’annulation supprime les corrections des mots concernés.",
+  "Each correction lists token positions in the corresponding passages, starting at 1. A zero means no link.": "Chaque correction indique les positions des unités de texte dans les passages correspondants. La numérotation commence à 1. Un zéro indique l’absence de lien.",
+  "How counterparts are counted": "Comment les équivalents sont comptés",
+  "This count matches the normalized lemma “{0}” in {1}.": "Le décompte porte sur les occurrences du lemme normalisé « {0} » dans « {1} ».",
+  "This word has no lemma. The count matches other words without lemmas in {0} by their estimated stem.": "Ce mot n’a pas de lemme. Dans « {0} », l’application recherche les autres mots sans lemme dont le radical estimé est identique.",
+  "For more than {0} matches, the app checks {0} evenly spaced occurrences. It counts only links marked as certain. The total includes occurrences without a certain link.": "Au-delà de {0} résultats, l’application examine {0} occurrences à intervalles réguliers. Seuls les liens marqués comme certains sont comptés. Le total inclut les occurrences sans lien certain.",
+  "In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.": "Dans « {0} », les mots liés sont regroupés par lemme ou, à défaut, par radical. Les 100 formes les plus fréquentes sont omises d’une expression lorsqu’il reste une autre forme.",
+  "The {0} most frequent groups show their most common spelling. Select one to see up to {1} distinct passage references.": "Pour chacun des {0} groupes les plus fréquents, la graphie la plus courante est affichée. Sélectionnez un groupe pour voir jusqu’à {1} références distinctes.",
+
+  'Hard reload': 'Forcer le rechargement',
+  'Could not reload CrispFolio. Check your connection.':
+      'Impossible de recharger CrispFolio. Vérifiez votre connexion.',
+
+  "Passage actions": "Actions sur le passage",
   "Customize study pane": "Personnaliser le volet d’étude",
   "Expanded": "Déplié",
   "Collapsed": "Replié",
@@ -961,11 +978,13 @@ const french = {
       'Lire ainsi à l’autre endroit que vous avez modifié',
   'Read it like this at the {0} other places that you changed':
       'Lire ainsi aux {0} autres endroits que vous avez modifiés',
-  'Next doubtful word': 'Mot incertain suivant',
-  'Next doubtful word (one more in this section)':
-      'Mot incertain suivant (encore un dans cette section)',
-  'Next doubtful word ({0} more in this section)':
-      'Mot incertain suivant (encore {0} dans cette section)',
+  'Review next vocalization': 'Vérifier la vocalisation suivante',
+  'Go to the next word with an automatic vowel or accent score below {0}%. After the last match, start at the beginning.': 'Passer au mot suivant dont le score automatique de vocalisation ou d’accentuation est inférieur à {0} %. Après la dernière occurrence, reprendre au début.',
+  'The count covers other matching words in this section. Choosing a reading removes that word from review.': 'Le nombre indique les autres mots à vérifier dans cette section. Choisir une lecture retire le mot de la liste.',
+  'Scores for readings that differ only in the hidden final vowels are combined.': 'Les scores des lectures qui ne diffèrent que par les voyelles finales masquées sont additionnés.',
+  'Next match · {0}': 'Occurrence suivante · {0}',
+  'The form, lemma and features belong to one CAMeL reading. For older packs, person and aspect are shown only when the form identifies them.': 'La forme, le lemme et les traits proviennent de la même analyse CAMeL. Pour les anciennes éditions, la personne et l’aspect ne sont indiqués que si la forme le permet.',
+  'Segmentation uses prefixes, suffixes and patterns in the written form.': 'La segmentation repose sur les préfixes, les suffixes et les schèmes de la forme écrite.',
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} signets, {1} repères de lecture et {2} lectures choisies restaurés',
   'by the model': 'selon le modèle',
@@ -1169,7 +1188,6 @@ const french = {
   'Name of a people or group': 'Nom de peuple ou de groupe',
   'Other name': 'Autre nom',
   'No names of this kind.': 'Aucun nom de cette catégorie.',
-  '{0}, as a program found, not checked': '{0}, repéré par un programme, non vérifié',
   'Find all names of this kind': 'Rechercher tous les noms de cette catégorie',
 
   // Quotations
@@ -1341,6 +1359,7 @@ const french = {
   'Most frequent after': 'Mots suivants les plus fréquents',
   'Most distinctive before': 'Mots précédents les plus caractéristiques',
   'Most distinctive after': 'Mots suivants les plus caractéristiques',
+  'Possible forms': 'Formes possibles',
   'Suggested analyses for this form': 'Analyses proposées pour cette forme',
   'Hide scansion': 'Masquer la scansion',
   'Stricter prose filter': 'Filtre de prose plus strict',
@@ -1453,7 +1472,6 @@ const french = {
   'Corrected by a program; “{0}” had been read':
       'Corrigé par un programme ; il avait été lu « {0} »',
   'Found by a program, not checked': 'Déterminé par un programme, non vérifié',
-  'Lemma guessed, not analysed': 'Lemme supposé, non analysé',
   'Supplied by the editor, in whole or in part': 'Restitué par l’éditeur, en tout ou en partie',
   'Find all forms in this text': 'Chercher toutes les formes dans ce texte',
 

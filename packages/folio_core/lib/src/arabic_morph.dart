@@ -174,6 +174,9 @@ const _irregularRoots = <String, (String root, String pos)>{
   'كان': ('كون', 'VERB'),
   'كانوا': ('كون', 'VERB'),
   'يكون': ('كون', 'VERB'),
+  // Form VIII assimilates the initial wāw to the infixed tāʾ.
+  'اتسع': ('وسع', 'VERB'),
+  'يتسع': ('وسع', 'VERB'),
   'كن': ('كون', 'VERB'),
   'ناس': ('انس', 'NOUN'),
   'انسان': ('انس', 'NOUN'),
@@ -189,6 +192,16 @@ const _irregularRoots = <String, (String root, String pos)>{
   'ايه': ('ايي', 'NOUN'),
   'ايات': ('ايي', 'NOUN'),
   'شيء': ('شيء', 'NOUN'),
+};
+
+// Parsed only as part of the corresponding irregular verb reading.
+// Do not extrapolate person or mood from an initial letter alone.
+List<String> _irregularFeatures(String form) => switch (form) {
+  'قال' || 'كان' || 'اتسع' => const ['Aspect=Perf', 'Person=3', 'Gender=Masc', 'Number=Sing'],
+  'قالوا' || 'كانوا' => const ['Aspect=Perf', 'Person=3', 'Gender=Masc', 'Number=Plur'],
+  'يقول' || 'يكون' || 'يتسع' => const ['Aspect=Imp', 'Person=3', 'Gender=Masc', 'Number=Sing'],
+  'قل' || 'كن' => const ['Mood=Imp', 'Person=2', 'Gender=Masc', 'Number=Sing'],
+  _ => const [],
 };
 
 /// A vocalized entry used where spelling alone cannot recover the root.
@@ -392,7 +405,11 @@ ArabicMorph? analyzeArabicWord(String word) {
       enclitics: const [],
       root: irr.$1,
       pos: irr.$2,
-      features: [if (proclitics.contains('ب')) 'Prep=ب', if (proclitics.contains('ل')) 'Prep=ل'],
+      features: [
+        ..._irregularFeatures(norm),
+        if (proclitics.contains('ب')) 'Prep=ب',
+        if (proclitics.contains('ل')) 'Prep=ل',
+      ],
     );
   }
 
@@ -408,7 +425,8 @@ ArabicMorph? analyzeArabicWord(String word) {
     final rest = stem.substring(1);
     // Avoid splitting triliteral roots starting with و/ف unless followed by
     // definite article, preposition, imperfect prefix, or long stem (>= 4).
-    if (rest.startsWith('ال') ||
+    if (_irregularRoots[rest]?.$2 == 'VERB' ||
+        rest.startsWith('ال') ||
         rest.startsWith('لل') ||
         rest.startsWith('ب') && rest.length >= 4 ||
         rest.startsWith('ك') && rest.length >= 4 ||
@@ -473,7 +491,7 @@ ArabicMorph? analyzeArabicWord(String word) {
       enclitics: enclitics,
       root: irr.$1,
       pos: pos ?? irr.$2,
-      features: features,
+      features: [...features, if ((pos ?? irr.$2) == 'VERB') ..._irregularFeatures(stem)],
     );
   }
 
@@ -516,7 +534,16 @@ ArabicMorph? analyzeArabicWord(String word) {
       stem = stem.substring(0, stem.length - 2);
     } else {
       enclitics.insert(0, s);
-      features.addAll(const ['Number=Plur', 'Person=3']);
+      features.add('Aspect=Imp');
+      if (s == 'ون' && (stem.startsWith('ي') || stem.startsWith('ت'))) {
+        features.addAll([
+          'Number=Plur',
+          'Gender=Masc',
+          stem.startsWith('ي') ? 'Person=3' : 'Person=2',
+        ]);
+      } else if (s == 'ين' && stem.startsWith('ت')) {
+        features.addAll(const ['Number=Sing', 'Gender=Fem', 'Person=2']);
+      }
       pos = 'VERB';
       stem = stem.substring(0, stem.length - 2);
     }

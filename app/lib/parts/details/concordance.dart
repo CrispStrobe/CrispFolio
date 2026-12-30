@@ -3,7 +3,16 @@ part of '../details.dart';
 /// The summary needs only a handful of examples. Materialise all hits only
 /// when this route opens, then filter without scanning the edition again.
 class _Concordance extends StatefulWidget {
-  const _Concordance(this.pack, this.target, this.byForm, this.token, this.parallel, {this.arabic});
+  const _Concordance(
+    this.pack,
+    this.target,
+    this.byForm,
+    this.token,
+    this.parallel, {
+    this.arabic,
+    this.candidates,
+  });
+  final WordStudy? candidates;
   final ({ArabicKey key, String label, bool estimated, List<StudySample> hits})? arabic;
   final Pack pack;
   final String target;
@@ -16,12 +25,9 @@ class _Concordance extends StatefulWidget {
 
 class _ConcordanceState extends State<_Concordance> {
   late final pack = widget.pack;
-  late final study = studyWord(
-    pack,
-    widget.target,
-    byForm: widget.byForm,
-    maxSamples: pack.tokenCount,
-  );
+  late final study =
+      widget.candidates ??
+      studyWord(pack, widget.target, byForm: widget.byForm, maxSamples: pack.tokenCount);
   late final samples = widget.arabic?.hits ?? study.samples;
   late final anchor = samples.where((h) => h.token == widget.token).firstOrNull;
   bool ranked = true, form = false, morph = false;
@@ -82,6 +88,7 @@ class _ConcordanceState extends State<_Concordance> {
                   : study.byStrong
                   ? 'strong'
                   : 'lemma',
+            if (widget.candidates != null) ...{'method': 'latinReadings', 'estimated': true},
             'anchor': widget.token,
             'ranked': ranked,
             'total': samples.length,
@@ -141,15 +148,29 @@ class _ConcordanceState extends State<_Concordance> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(pack.info.shownTitle, style: Theme.of(context).textTheme.titleMedium),
-                  if (widget.arabic?.estimated ?? false)
-                    Text(tr('Found by a program, not checked')),
-                  if (widget.arabic?.key == ArabicKey.possibleRoot)
-                    Message(
-                      tr(
-                        'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',
+                  if (widget.candidates != null) Text(tr('Possible forms')),
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          pack.info.shownTitle,
+                          style: Theme.of(context).textTheme.titleMedium,
+                        ),
                       ),
-                    ),
+                      if (widget.arabic?.estimated == true ||
+                          widget.arabic?.key == ArabicKey.possibleRoot)
+                        analysisInfo(
+                          context,
+                          [
+                            tr('Found by a program, not checked'),
+                            if (widget.arabic?.key == ArabicKey.possibleRoot)
+                              tr(
+                                'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',
+                              ),
+                          ].join('\n'),
+                        ),
+                    ],
+                  ),
                   Text(
                     tr('{0} of {1} occurrences', [grouped(hits.length), grouped(samples.length)]),
                   ),
@@ -190,17 +211,22 @@ class _ConcordanceState extends State<_Concordance> {
             final hit = hits[i - 1], t = hit.token, p = pack.passageOf(t);
             final start = math.max(pack.start(p), t - 5), end = math.min(pack.end(p), t + 6);
             final analysis = explainMorphology(hit.morph, pack.info.language);
+            final latin = hit.morph.isEmpty ? _latinPreview(pack, t) : null;
             final address = pack.layer('location')?.value(t);
             final gaps = pack.layer('after')!;
             String space(int at) => gaps.value(at).isEmpty ? '' : ' ';
             return ListTile(
               contentPadding: EdgeInsets.zero,
               onTap: () => Navigator.pop(context, t),
+              trailing: latin == null
+                  ? null
+                  : analysisInfo(context, tr('Suggested analyses for this form')),
               title: Text(
                 [
                   shownRef(hit.ref, pack.info.references),
                   address ?? '#${t - pack.start(p) + 1}',
                   if (hit.morph.isNotEmpty) analysis == null ? hit.morph : trGrammar(analysis),
+                  ?latin,
                 ].join(' · '),
               ),
               subtitle: Column(

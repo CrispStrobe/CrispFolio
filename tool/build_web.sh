@@ -7,11 +7,12 @@ set -eu
 cd "$(dirname "$0")/.."
 hash=${GIT_HASH:-$(git rev-parse --short HEAD)}
 full=${GIT_HASH_FULL:-$(git rev-parse HEAD)}
+built=$(date -u '+%Y-%m-%dT%H:%M:%SZ')
 version=$(sed -n 's/^version:[[:space:]]*//p' app/pubspec.yaml | head -1)
 [ -n "$version" ] || { echo 'No version in app/pubspec.yaml' >&2; exit 1; }
 
 # Keep optional screens and tools out of the initial Wasm module.
-set -- --wasm --enable-wasm-deferred-loading --no-web-resources-cdn --dart-define=FOLIO_DEFER_ITALIC=true --dart-define=FOLIO_DEFER_SCRIPTS=true --dart-define=FOLIO_WEB_LANGUAGES=true --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full"
+set -- --wasm --enable-wasm-deferred-loading --no-web-resources-cdn --dart-define=FOLIO_DEFER_ITALIC=true --dart-define=FOLIO_DEFER_SCRIPTS=true --dart-define=FOLIO_WEB_LANGUAGES=true --dart-define=GIT_HASH="$hash" --dart-define=GIT_HASH_FULL="$full" --dart-define=BUILD_UTC="$built"
 store=""
 if [ "${FOLIO_STORE_BUILD:-}" = true ]; then
   set -- "$@" --dart-define=FOLIO_STORE_BUILD=true
@@ -42,7 +43,7 @@ grep -q '<base href="./">' "$site/index.html"
 # Debug symbols are not needed by either renderer.
 find "$site/canvaskit" -name '*.symbols' -delete
 # Version and GitHub commit of this build, also available to static checks.
-printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s"\n}\n' \
-  "$version" "$hash" "$full" > "$site/version.json"
+printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s",\n  "buildUtc": "%s"\n}\n' \
+  "$version" "$hash" "$full" "$built" > "$site/version.json"
 # Stamp the offline PWA service worker with this build's cache key and shell files.
 python3 tool/web_startup.py --sw "$version-$hash"

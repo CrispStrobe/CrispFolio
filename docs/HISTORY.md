@@ -4,6 +4,29 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Both edition titles in a paired reader are tested by clicking their text.
+  The word pane puts learning and customization beside the word and groups
+  usage, search, study and editing on one line. Passage and translation
+  controls share their headings.
+- Latin word study now shows the selected parse and grammatical readings
+  beside attested forms. Editions without a lemma layer use a separate
+  on-demand index of possible forms. Selecting a word does not annotate
+  the edition. The full concordance exports the method used.
+- Compatible CAMeL readings take priority over Arabic prefix guesses.
+  New exports retain person and aspect. Information buttons explain the
+  vowel review threshold, alignment overrides and counterpart counts.
+- Added a network recovery page for readers still controlled by the
+  static-heading build, plus a hard reload and UTC build time in About.
+  The browser replay keeps an editing tab open and checks saved data.
+- Integrated the [cited range audit](ARI06_CITED_RANGE_CORROBORATION.md)
+  across 34 witnesses and the [reciprocal alignment audit](alcorpus-extended-audit.md).
+  The reader keeps its existing semantic defaults.
+- The [DCGAS readback](dcgas-full-expansion.md#independent-readback-and-reader-activation-2026-12-30)
+  verified 308 additional objects, preserving the existing 22 pins. The reader
+  now lists 330 editions and reads text inside TEI page and column breaks.
+  The Arabic catalogue adds 92 coverage rows at revision
+  `c6459f543b665bd194b032e5097f57e5444a57a6`.
+
 - **Early Modern Philosophy & Theology TCP Wave 3, Reformation/Anglican Creeds (+92 Tier A works) and Latin/Arabic/Hebrew Wikisource expansions (+16 Tier B works).** Published 92 Tier A `CC0-1.0` TEI witnesses (8,635,342 words, 56.0 MB TEI) atomically to `cstr/crispfolio-sources` at `2b064abb0c55dd8a24050381d8820dae0f63b276` (run `#52703871691`, independently read back and pinned in `tool/early_modern_tcp_revision.json`, Dart pack smoke 92/92 works, 16,439 passages, 8,575,490 tokens): expanded `early-modern-tcp` from 187 to 271 pure `CC0-1.0` classics (+84: 77 `en` + 7 `la` incl. Bradwardine *De Causa Dei*, Ockham *Disputatio* Latin & English, Julian of Norwich 1670, Walter Hilton *Scala Perfectionis* 1494, Richard Rolle, Nicholas Love *Speculum Vite Cristi* 1494, Thomas More *Dialogue of Comfort*, Galileo *Systema Cosmicum* & *Sidereus Nuncius* with Kepler *Dioptrice*, Hobbes *Problemata Physica*, Selden *Fleta*, Hooker complete 8 books, Tyndale/Frith/Barnes *Whole Workes*, Ridley & Latimer, Lancelot Andrewes *XCVI Sermons*, John Donne *LXXX* & *Fifty Sermons*, *Devotions*, *Biathanatos*, *Pseudo-Martyr*, *Poems*, George Herbert *The Temple* & *Country Parson*, Thomas Traherne *Christian Ethicks*, Joseph Hall *Contemplations* 1–4, Johann Gerhard *Meditations*, Spenser *Faerie Queene*, Hooke *Of Spring*, Boyle, Cudworth, More, Milton, Gibbon *Decline and Fall* Vols. 1–6 & *Vindication*, Hume *History of England* Vols. 1–4, Berkeley *The Analyst*, Boswell *Life of Johnson* 1–2, Samuel Johnson *The Rambler* 1–6 & *Rasselas*, Addison, Robertson, Wesley and William Law), and expanded `creeds-and-councils` from 4 to 12 (+8: *Harmony of the Confessions* 1586, Melanchthon *Augsburg Confession & Apology* 1536, Zwingli *Fidei Ratio* 1548, 1549 *Book of Common Prayer*, 1571 *Thirty-Nine Articles*, First & Second *Books of Homilies* 1547/1571, and 1640 *Constitutions and Canons*). Expanded Wikisource Parquet collections (`CC-BY-SA-4.0`, Tier B; Dart smoke 16/16 works, 94,549 passages, 7,284,486 tokens): `latin-wikisource` 106 → 115 (+9 worldwide-PD editions: Abelard *Theologia scholarium*, Aquinas *Compendium theologiae*, Descartes *Meditationes* Adam & Tannery, Kepler *Somnium*, Pomponazzi *De immortalitate animae*, Oresme *De monetis*, Justinian *Codex* & *Institutiones*, Pope Gregory IX *Decretales*; excluded copyrighted Geyer/CCCM Abelard & St. Bonaventure Scotus editions), `arabic-wikisource` 253 → 259 (+6: al-Šāfiʿī *Kitāb al-Umm*, al-Ḏahabī *Siyar aʿlām al-nubalāʾ*, Ibn Taymiyya *al-Fatāwā l-kubrā*, Ibn Ḥaǧar *Hady al-sārī* & *Taqrīb al-Tahḏīb*, Ṣiddīq Ḥasan Ḫān *al-Rawḍa al-nadiyya*), and `hebrew-wikisource` 58 → 59 (+1: Nathan of Breslov *Likkutei Halakhot*, 36.4 MB, 2.80M tokens).
 
 - The [Pages run for `dd37ee2c`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52717592965)

@@ -116,6 +116,25 @@ void main() {
       expect(find.text('Automatic'), findsOneWidget);
       expect(find.text('Word'), findsOneWidget);
 
+      // Looking at the method alone must neither start an edit nor run the count.
+      await tapVisible(tester, find.byTooltip('How word links are corrected'));
+      expect(
+        find.textContaining('English Translation, the local correction layer'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('link:=src-grc takes priority over link:src-grc'), findsOneWidget);
+      await tapVisible(tester, find.widgetWithText(TextButton, 'Close'));
+      expect(linkedCallbackCount, 0);
+      expect(find.text('Tap the words that belong to it'), findsNothing);
+      await tapVisible(tester, find.byTooltip('How counterparts are counted'));
+      final lemma = grc.layer('lemma~')!.value(3);
+      expect(find.textContaining('normalized lemma “$lemma” in Greek Source'), findsOneWidget);
+      expect(find.textContaining('400 evenly spaced occurrences'), findsOneWidget);
+      expect(find.textContaining('12 most frequent groups'), findsOneWidget);
+      expect(find.textContaining('30 distinct passage references'), findsOneWidget);
+      await tapVisible(tester, find.widgetWithText(TextButton, 'Close'));
+      expect(find.text('2 of 2 places have a linked word'), findsNothing);
+
       // 2. Edit the link to include a multiword span ("was Word"), save, and verify Reviewed badge persists.
       final correctBtn = find.text('Correct the link');
       await tester.ensureVisible(correctBtn);
@@ -207,6 +226,19 @@ void main() {
       expect(find.byKey(const ValueKey('word-link-origin')), findsOneWidget);
       expect(find.text('Editorial'), findsOneWidget);
       expect(find.text('λόγος'), findsOneWidget);
+      await tapVisible(tester, find.byTooltip('How word links are corrected'));
+      expect(find.textContaining('link:=src-grc takes priority over link:@grc'), findsOneWidget);
+      expect(
+        find.textContaining('English Translation, the local correction layer'),
+        findsOneWidget,
+      );
+      await tapVisible(tester, find.widgetWithText(TextButton, 'Close'));
+      await tapVisible(tester, find.byTooltip('How counterparts are counted'));
+      expect(find.textContaining('This word has no lemma.'), findsOneWidget);
+      expect(find.textContaining('in English Translation by their estimated stem'), findsOneWidget);
+      await tapVisible(tester, find.widgetWithText(TextButton, 'Close'));
+      expect(find.text('Editorial'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 }

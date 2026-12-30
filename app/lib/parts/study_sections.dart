@@ -122,11 +122,23 @@ class _SectionBodyState extends State<_SectionBody> {
 /// Stable section IDs keep preferences independent of language and edition.
 /// Sections absent for a particular selection keep their previous settings.
 class StudySections extends StatefulWidget {
-  const StudySections(this.scope, this.sections, {super.key, this.focused = false, this.first});
+  const StudySections(
+    this.scope,
+    this.sections, {
+    super.key,
+    this.focused = false,
+    this.first,
+    this.header,
+    this.introduction = const [],
+  });
   final String scope;
   final List<StudySection> sections;
   final bool focused;
   final String? first;
+
+  /// Keep the selection and its tools together, even with no visible sections.
+  final Widget? header;
+  final List<Widget> introduction;
 
   @override
   State<StudySections> createState() => _StudySectionsState();
@@ -162,16 +174,17 @@ class _StudySectionsState extends State<StudySections> {
 
     final active = layout(shelf.studyPreset);
     final ids = active.keys;
-    if (focused) {
+    if (focused || ids.isEmpty) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
+          ?widget.header,
+          ...widget.introduction,
           for (final s in sections)
             if (s.isAvailable) ...s.buildChildren(),
         ],
       );
     }
-    if (ids.isEmpty) return const SizedBox.shrink();
 
     Future<void> customize() async {
       var preset = shelf.studyPreset;
@@ -377,9 +390,10 @@ class _StudySectionsState extends State<StudySections> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Wrap(
-          alignment: WrapAlignment.end,
+        Row(
+          mainAxisAlignment: MainAxisAlignment.end,
           children: [
+            if (widget.header != null) Expanded(child: widget.header!),
             if (visible.length > 1)
               PopupMenuButton<_Target>(
                 tooltip: tr('Go to study section'),
@@ -391,33 +405,36 @@ class _StudySectionsState extends State<StudySections> {
                 ],
               ),
             if (hidden.isNotEmpty)
-              PopupMenuButton<String>(
-                tooltip: tr('Show hidden sections ({0})', [hidden.length]),
-                onSelected: restore,
-                itemBuilder: (_) => [
-                  for (final id in hidden)
-                    PopupMenuItem(value: id, child: Text(available[id]!.title)),
-                ],
-                icon: visible.isEmpty
-                    ? null
-                    : Badge.count(
-                        count: hidden.length,
-                        child: const Icon(Icons.visibility_off_outlined, size: 20),
-                      ),
-                child: visible.isNotEmpty
-                    ? null
-                    : ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 48),
-                        child: Row(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Flexible(
-                              child: Text(tr('Show hidden sections ({0})', [hidden.length])),
-                            ),
-                            const Icon(Icons.arrow_drop_down),
-                          ],
+              Flexible(
+                flex: visible.isEmpty ? 1 : 0,
+                child: PopupMenuButton<String>(
+                  tooltip: tr('Show hidden sections ({0})', [hidden.length]),
+                  onSelected: restore,
+                  itemBuilder: (_) => [
+                    for (final id in hidden)
+                      PopupMenuItem(value: id, child: Text(available[id]!.title)),
+                  ],
+                  icon: visible.isEmpty
+                      ? null
+                      : Badge.count(
+                          count: hidden.length,
+                          child: const Icon(Icons.visibility_off_outlined, size: 20),
                         ),
-                      ),
+                  child: visible.isNotEmpty
+                      ? null
+                      : ConstrainedBox(
+                          constraints: const BoxConstraints(minHeight: 48),
+                          child: Row(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Flexible(
+                                child: Text(tr('Show hidden sections ({0})', [hidden.length])),
+                              ),
+                              const Icon(Icons.arrow_drop_down),
+                            ],
+                          ),
+                        ),
+                ),
               ),
             IconButton(
               tooltip: tr('Customize study pane'),
@@ -426,6 +443,7 @@ class _StudySectionsState extends State<StudySections> {
             ),
           ],
         ),
+        ...widget.introduction,
         for (final entry in visible.entries)
           _SectionBody(
             available[entry.key]!,

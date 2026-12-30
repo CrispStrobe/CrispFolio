@@ -14,6 +14,22 @@ import 'latin_dictionary.dart';
 part 'arabic_sentence.dart';
 part 'latin_sentence.dart';
 
+/// Keep warnings available on touch screens and to keyboard users as well
+/// as on hover. In particular, avoid repeating a paragraph beside each word.
+Widget analysisInfo(BuildContext context, String message) => IconButton(
+  tooltip: message,
+  visualDensity: VisualDensity.compact,
+  icon: const Icon(Icons.info_outline, size: 18),
+  onPressed: () => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      scrollable: true,
+      content: SelectableText(message),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+    ),
+  ),
+);
+
 /// A temporary reading aid. Native offsets refer to the displayed passage,
 /// while the edition's checked word layers keep their own tokenization.
 class PassageNlp extends StatelessWidget {
@@ -80,8 +96,9 @@ class _PredictionState extends State<_Prediction> {
     super.initState();
     final source = widget.source;
     if (widget.model.language == 'ar' && source.pack != null) {
-      final result = ShelfScope.read(context)
-          .arabicPrediction(source.pack!, source.passage!, widget.model.id);
+      final result = ShelfScope.read(
+        context,
+      ).arabicPrediction(source.pack!, source.passage!, widget.model.id);
       if (result != null && result['text'] == source.read()) {
         _withoutVowels = result['inputMode'] == 'arabic-without-vowel-marks';
         _document = result;
@@ -232,21 +249,25 @@ class _PredictionState extends State<_Prediction> {
           _ArabicSentence(widget.source, tokens),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
-          _resultText('${trMessage(model.title)} · ${model.id}'),
-          if (tokens.any((word) => word['pos'] == 'X'))
-            Text(tr('X marks a word without a specific predicted class.')),
-          Text(
-            tr('Experimental predictions for this passage. The edition stays unchanged.'),
-            style: Theme.of(context).textTheme.bodySmall,
-          ),
-          const SizedBox(height: 6),
-          if (model.language == 'ar')
-            Text(
-              tr(
-                'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
+          Row(
+            children: [
+              Expanded(
+                child: _resultText('${tr('Prediction')} · ${trMessage(model.title)} · ${model.id}'),
               ),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
+              analysisInfo(
+                context,
+                [
+                  tr('Experimental predictions for this passage. The edition stays unchanged.'),
+                  if (tokens.any((word) => word['pos'] == 'X'))
+                    tr('X marks a word without a specific predicted class.'),
+                  if (model.language == 'ar')
+                    tr(
+                      'CrispNLP predicts syntax from context. Arrows point to the governing word. These links can be wrong.',
+                    ),
+                ].join('\n'),
+              ),
+            ],
+          ),
           if (selected != null) ...[
             _resultText(_describe(selected, tokens[selected], tokens)),
             if (model.language == 'ar' && tokens.length > 1)
@@ -261,11 +282,15 @@ class _PredictionState extends State<_Prediction> {
           if (_tags.isNotEmpty)
             ExpansionTile(
               tilePadding: EdgeInsets.zero,
-              title: Text(tr('Compare with edition tags')),
+              title: Row(
+                children: [
+                  Expanded(child: Text(tr('Compare with edition tags'))),
+                  if (isGuessed(widget.source.pack!.info))
+                    analysisInfo(context, tr('Found by a program, not checked')),
+                ],
+              ),
               expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                if (isGuessed(widget.source.pack!.info))
-                  Text(tr('Found by a program, not checked')),
                 _resultText(
                   [
                     for (final MapEntry(key: i, value: labels) in _tags.entries)
@@ -317,8 +342,9 @@ class _PredictionState extends State<_Prediction> {
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
-        [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
-            .join(' + '),
+        [
+          for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})',
+        ].join(' + '),
       '${token['pos']}',
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))

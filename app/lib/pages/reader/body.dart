@@ -2047,49 +2047,50 @@ class _ReaderState extends State<_Reader> {
           trailing: const Icon(Icons.chevron_right),
           onTap: _study,
         ),
-      if (_wide)
-        Padding(
-          padding: const EdgeInsets.only(top: 12, bottom: 4),
-          child: Row(
-            children: [
-              Icon(
-                Icons.touch_app_outlined,
-                size: 18,
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
-              ),
-              const SizedBox(width: 8),
-              Expanded(
-                child: Text(
-                  tr('Select a word or reference'),
-                  style: Theme.of(context).textTheme.bodySmall
-                      ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
-                ),
-              ),
-              IconButton(
-                tooltip: tr('Help'),
-                icon: const Icon(Icons.info_outline, size: 18),
-                visualDensity: VisualDensity.compact,
-                onPressed: () => showDialog<void>(
-                  context: context,
-                  builder: (context) => AlertDialog(
-                    title: Text(tr('Reading pane')),
-                    content: Text(
-                      tr(
-                        'Select a word for morphology, glosses and lexicons. '
-                        'Select a reference for notes, variants, citations and parallel editions.',
-                      ),
-                    ),
-                    actions: [
-                      TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
-        ),
       ReadingAids(
         _pack,
+        header: !_wide
+            ? null
+            : Row(
+                children: [
+                  Icon(
+                    Icons.touch_app_outlined,
+                    size: 18,
+                    color: Theme.of(context).colorScheme.onSurfaceVariant,
+                  ),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      tr('Select a word or reference'),
+                      style: Theme.of(context).textTheme.bodySmall
+                          ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Help'),
+                    icon: const Icon(Icons.info_outline, size: 18),
+                    visualDensity: VisualDensity.compact,
+                    onPressed: () => showDialog<void>(
+                      context: context,
+                      builder: (context) => AlertDialog(
+                        title: Text(tr('Reading pane')),
+                        content: Text(
+                          tr(
+                            'Select a word for morphology, glosses and lexicons. '
+                            'Select a reference for notes, variants, citations and parallel editions.',
+                          ),
+                        ),
+                        actions: [
+                          TextButton(
+                            onPressed: () => Navigator.pop(context),
+                            child: Text(tr('Close')),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
         onBeside: _showBeside,
         onTranslate: _translate,
         chapterNotes: _scripture && ChapterNotes.available(_shelf!, _pack)

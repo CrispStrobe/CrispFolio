@@ -29,9 +29,13 @@ rm -rf "$site/packs" "$site/models" "$site/meaning"
 # editions across subsequent Pages deployments without source credentials.
 if git fetch -q origin gh-pages; then
   if git cat-file -e FETCH_HEAD:readings 2>/dev/null; then
-    git archive FETCH_HEAD readings | tar -x -C "$site"
+    # Keep the new recovery page. The old worker bypasses this network path.
+    git archive FETCH_HEAD -- readings ':(exclude)readings/update' | tar -x -C "$site"
   fi
 fi
+for name in index.html recover.mjs standby.js; do
+  cmp "app/web/readings/update/$name" "$site/readings/update/$name"
+done
 if [ -f build/arabic/publish/manifest.json ]; then
   mkdir -p "$site/readings/v1"
   for id in munqidh arabic-chainbank arabic-wordnet arabic-verb-tables lane-ar lisan-ar; do

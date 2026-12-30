@@ -174,24 +174,76 @@ try {
   await enable();
   await expectText('Download and compare');
   await tap(/Download and compare/);
-  const column = n => new RegExp('Choose edition for column ' + n);
   await expectText('Choose edition for column 2', 180000);
-  for (const n of [1, 2]) {
-    await tap(column(n));
-    // The swap action exists only in the open menu beside the other edition.
-    await expectText('Swap columns', 15000);
-    await expectText('Independent parallel panes', 15000);
-    assert.match(await tree(), n === 1 ? /Luther/i : /Vulgata|Vulgate|Clementina/i);
-    await page.keyboard.press('Escape');
-    await page.waitForTimeout(500);
-    assert.ok(!(await tree()).includes('Swap columns'));
-  }
+  const checkHeadings = async () => {
+    for (const [name, other] of [
+      [/Choose edition for column 1, .*?(Vulgat[ae]|Clementina)/i, /Luther/i],
+      [/Choose edition for column 2, .*?Luther/i, /Vulgata|Vulgate|Clementina/i],
+    ]) {
+      const heading = page.getByRole('button', {name}).first();
+      const box = await heading.boundingBox({timeout: 10000});
+      assert.ok(box?.width > 100, 'Missing full-width edition heading ' + name);
+      // Click on the first letters, well away from the dropdown arrow.
+      await page.mouse.click(box.x + 30, box.y + box.height / 2);
+      // The swap action exists only in the open menu beside the other edition.
+      await expectText('Swap columns', 15000);
+      await expectText('Independent parallel panes', 15000);
+      assert.match(await tree(), other);
+      const current = page.getByRole('menuitemcheckbox', {checked: true});
+      await current.click({force: true, timeout: 5000});
+      await current.waitFor({state: 'hidden', timeout: 5000});
+      await page.waitForTimeout(400);
+    }
+  };
+  await checkHeadings();
   await page.reload({waitUntil: 'domcontentloaded'});
   await enable();
   await expectText('Choose edition for column 1');
   await expectText('Choose edition for column 2');
   assert.ok(!(await tree()).includes('Download and compare'));
+  await checkHeadings();
   console.log('Genesis 1:1 opened both Vulgate and Luther edition selectors and survived reload');
+
+  // Flutter paints each verse as a paragraph. Locate it via accessibility
+  // and measure the third word with the reader's default font and size.
+  const visibleText = async (text, region) => {
+    await expectText(text, 15000);
+    const box = await page.evaluate(({text, region}) => {
+      for (const node of document.querySelectorAll('flt-semantics')) {
+        if (node.querySelector('flt-semantics')) continue;
+        if (!node.getAttribute('aria-label')?.includes(text) && !node.textContent.includes(text)) continue;
+        const {x, y, width, height} = node.getBoundingClientRect();
+        if (!width || !height || y < 0 || y + height > innerHeight || x < 0 || x + width > innerWidth) continue;
+        if (region === 'pane' ? x < innerWidth / 2 : x >= innerWidth / 2) continue;
+        return {x, y, width, height};
+      }
+    }, {text, region});
+    assert.ok(box, 'Expected visible text in ' + region + ': ' + text);
+    return box;
+  };
+  const verse = await visibleText('In principio creavit', 'verse');
+  const offset = await page.evaluate(async () => {
+    const face = new FontFace('ReaderMeasure', 'url(assets/assets/fonts/GentiumPlus-Regular.ttf)');
+    document.fonts.add(await face.load());
+    const ctx = document.createElement('canvas').getContext('2d');
+    ctx.font = '19px ReaderMeasure';
+    return ctx.measureText('In principio ').width + ctx.measureText('creavit').width / 2;
+  });
+  await page.mouse.click(verse.x + offset, verse.y + 15);
+  const parse = 'verb, perfect, indicative, active, 3rd person, singular';
+  await visibleText(parse, 'pane');
+  const study = page.getByRole('button', {name: /^Word study$/}).first();
+  const icon = await study.boundingBox({timeout: 10000});
+  assert.ok(icon && icon.x > page.viewportSize().width / 2 && icon.width <= 64 &&
+    icon.y > 0 && icon.y + icon.height <= page.viewportSize().height, 'Expected a visible Word study icon');
+  await page.mouse.click(icon.x + icon.width / 2, icon.y + icon.height / 2);
+  await expectText('Full concordance', 60000);
+  await expectText('Possible forms');
+  await expectText('Word study: creo');
+  await expectText('creavit (');
+  await visibleText(parse, 'dialog');
+  await tap(/^Close$/);
+  console.log('Genesis creavit showed the complete parse in the study pane and Word study dialog');
 
   // Keep the installed editions and start at two different chapters. Check
   // both references after a full navigation through persisted Sessions.
@@ -251,6 +303,25 @@ try {
   const probe = await page.evaluate(() => window.workerProbe);
   assert.ok(probe.greetings > 0, 'No stale worker started');
   assert.equal(probe.jobs, 0, 'An obsolete worker received user data');
+  await tap('Settings', 'tab');
+  await page.mouse.move(640, 625);
+  for (let i = 0; i < 28 && !(await tree()).includes('About CrispFolio and Impressum'); i++) {
+    await page.mouse.wheel(0, 420);
+    await page.waitForTimeout(300);
+  }
+  await expectText('About CrispFolio and Impressum');
+  await tap(/About CrispFolio and Impressum/);
+  assert.match(version.buildUtc, /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/);
+  await expectText(version.gitHash);
+  await expectText(version.buildUtc.replace('T', ' ').replace('Z', ' UTC'));
+  await expectText('Hard reload');
+  // Exercise the button and its preflight. The archived worker test separately
+  // checks activation with a second, unsaved editing window.
+  const navigation = page.waitForRequest(r => r.isNavigationRequest() &&
+      r.url().includes('/readings/update/index.html?reload='), {timeout: 20000});
+  await tap(/^Hard reload$/);
+  await navigation;
+  console.log('About displayed the deployed hash, build time and working Hard reload button');
   assert.deepEqual(errors, []);
   console.log('Model search, stale worker fallback and downloads after restart passed');
 } catch (error) {
