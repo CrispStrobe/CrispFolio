@@ -126,14 +126,14 @@ Coordinate with [CrispNLP AR-LEX](https://github.com/CrispStrobe/CrispNLP/blob/m
 
 See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
-- [ ] **LEARN-01** Extend the authority register before grouping further homonyms.
+- [ ] **LEARN-01** Review ambiguous entries excluded from the [1,000 numbered Greek derivations](docs/LEARNING.md#numbered-greek-authorities-and-sense-checks) before grouping homonyms.
 - [ ] **LEARN-02** Verify desktop GUI Anki exchange and physical sync (leave FSRS and review histories in Anki).
 - [ ] **LEARN-03** Measure sustained review latency and retention on low-memory devices.
 - [ ] **LEARN-04** Validate selection, word details, and parallel overlays with VoiceOver and TalkBack.
-- [ ] **LEARN-05** Review further sense-specific evidence while keeping spelling-only matches separate.
-- [ ] **LEARN-06** Evaluate teaching outcomes on independent learners.
+- [ ] **LEARN-05** Review the 411 lemma disagreements and 6,503 incomparable tokens before assigning any senses.
+- [ ] **LEARN-06** Evaluate teaching outcomes with independent learners using [paired summaries](docs/LEARNING.md#sustained-reviews-and-local-outcome-measurement).
 - [ ] **LEARN-07** Test Apple builds, backgrounding, and audible speech playback on handsets.
-- [ ] **LEARN-08** Adjudicate [1,138 unresolved lines](docs/LEARNING.md#full-line-review-of-the-four-teaching-texts) after 5,353 exact Greek-token matches among 6,491 candidates; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
+- [ ] **LEARN-08** Check [51 unresolved locations and 831 provisional variants](docs/LEARNING.md#rechecking-the-original-6491-locations), then evaluate 444 additional pairs separately; hold Colson pending edition ID, Nunn/Metzger pending rights; check Moss appendix, Souter 1916, and Blass tables.
 - [ ] **LEARN-09** Measure end-to-end saves and OS eviction on physical hardware.
 
 ---

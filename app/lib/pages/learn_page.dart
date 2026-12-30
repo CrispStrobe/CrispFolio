@@ -765,9 +765,12 @@ class _LearnPageState extends State<LearnPage> {
   Future<void> _pronounce(LearningWord word) async {
     final language = word.key.language;
     final owner = ShelfScope.of(context).activeLearner;
+    bool stillActive() =>
+        mounted &&
+        WidgetsBinding.instance.lifecycleState == AppLifecycleState.resumed &&
+        owner == ShelfScope.of(context).activeLearner;
     final voices = await localLearningVoices(language);
-    if (!mounted) return;
-    if (owner != ShelfScope.of(context).activeLearner) return;
+    if (!mounted || !stillActive()) return;
     if (voices.isEmpty) {
       _message(tr('No matching offline device voice is available.'));
       return;
@@ -792,12 +795,13 @@ class _LearnPageState extends State<LearnPage> {
                   subtitle: Text(tr('Synthetic device speech')),
                   onTap: () async {
                     Navigator.pop(context);
-                    if (!mounted ||
-                        WidgetsBinding.instance.lifecycleState != AppLifecycleState.resumed) {
-                      return;
-                    }
-                    final played = await speakLearningWord(language, id, word.key.lemma);
-                    if (!played && mounted) {
+                    final played = await speakLearningWord(
+                      language,
+                      id,
+                      word.key.lemma,
+                      stillActive: stillActive,
+                    );
+                    if (!played && stillActive()) {
                       _message(tr('No matching offline device voice is available.'));
                     }
                   },
@@ -1370,7 +1374,10 @@ class _LearnPageState extends State<LearnPage> {
                             ),
                             TextButton.icon(
                               icon: const Icon(Icons.volume_up),
-                              label: Text(tr('Device pronunciation')),
+                              label: Text(
+                                tr('Device pronunciation'),
+                                semanticsLabel: "${tr('Device pronunciation')} · ${w.key.lemma}",
+                              ),
                               onPressed: () {
                                 Navigator.pop(context);
                                 unawaited(_pronounce(w));
