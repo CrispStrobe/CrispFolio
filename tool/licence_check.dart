@@ -427,6 +427,13 @@ void main(List<String> arguments) {
       if (!validVeteraInventory(jsonDecode(file.readAsStringSync()))) {
         problems.add('$path: invalid Vetera edition metadata');
       }
+    } else if (path == 'docs/benchmarks/excerpt-comparability-development.json') {
+      // Frozen development scores and audit metadata only. Both qualification
+      // reports reference these exact bytes in test_excerpt_comparability_receipts.py.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '86fd6480447898509b2bbb7cd68b3b826bd991935cb3e6dc84f8adc27d79fec0') {
+        problems.add('$path: review changed excerpt benchmark metadata');
+      }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
