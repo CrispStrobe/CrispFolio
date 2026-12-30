@@ -6,7 +6,9 @@ on:
       - '.github/workflows/verify-expanded-dataset.yml'
       - 'packages/folio_import/lib/src/collections.dart'
       - 'packages/folio_import/test/work_corpus_test.dart'
+      - 'packages/folio_import/test/collections_test.dart'
       - 'tool/benchmark_dataset_search.dart'
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
