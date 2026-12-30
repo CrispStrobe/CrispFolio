@@ -2,6 +2,70 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('neuter plural case follows local government and agreement without dropping forms', () {
+    List<LatinReading> lookup(String phrase, {int? pause, int? split}) {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      )..passage('1');
+      final words = phrase.split(' ');
+      for (final (i, word) in words.indexed) {
+        if (i == split) b.passage('2');
+        b.token(word, after: i == pause ? '. ' : ' ');
+      }
+      final result = latinReadingsAt(Pack.open(b.build()), words.indexOf('verba'));
+      expect(result, unorderedEquals(latinReadings('verba')));
+      return result;
+    }
+
+    for (final phrase in [
+      'per verba',
+      'per magna verba',
+      'verba dedit',
+      'video verba',
+      'verba dicimus',
+      'verba dicere',
+      'verba dixisse',
+      'regentem verba',
+    ]) {
+      expect(lookup(phrase).first.features, 'Case=Acc|Number=Plur|Gender=Neut', reason: phrase);
+    }
+    for (final phrase in [
+      'verba sunt',
+      'verba videntur',
+      'verba manent',
+      'verba vident',
+      'verba videre',
+      'in verba',
+      'dedit verba manent',
+      'dedit verba quid possint',
+      'verba subire volunt',
+      'possint superare verba',
+      'verba resurgentis imperii',
+      'exeant emissa nunc verba librabo',
+    ]) {
+      expect(lookup(phrase).first.features, startsWith('Case=Nom'), reason: phrase);
+    }
+    for (final i in [0, 1]) {
+      expect(lookup('per magna verba', pause: i), latinReadings('verba'));
+      expect(lookup('per magna verba', split: i + 1), latinReadings('verba'));
+    }
+    expect(lookup('verba dedit', pause: 0), latinReadings('verba'));
+    expect(lookup('verba dedit', split: 1), latinReadings('verba'));
+    expect(lookup('dedit verba quid possint', pause: 1).first.features, startsWith('Case=Acc'));
+    expect(lookup('dedit verba quid possint', split: 2).first.features, startsWith('Case=Acc'));
+    final corrected = rankLatinReadings(lookup('video verba'), [
+      {'text': 'verba', 'pos': 'NOUN', 'dep': 'nsubj'},
+    ], 0);
+    expect(corrected.first.features, startsWith('Case=Nom'));
+  });
+
   test('creatura keeps the participle while ranking noun case within a phrase', () {
     List<LatinReading> lookup(
       String previous,

@@ -23,6 +23,113 @@ bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
 /// Phrase cues stay inside a passage. For lowercase maria only, the
 /// edition vocabulary can break a tie. Standalone lookup stays unchanged.
 List<LatinReading> latinReadingsAt(Pack pack, int token) {
+  final readings = _phraseReadings(pack, token);
+  if (readings.length < 2) return readings;
+  final first = readings.first;
+  if (first.pos != 'noun' || first.features != 'Case=Nom|Number=Plur|Gender=Neut') {
+    return readings;
+  }
+  final acc = readings.indexWhere(
+    (r) =>
+        r.lemma == first.lemma &&
+        r.pos == 'noun' &&
+        r.features == 'Case=Acc|Number=Plur|Gender=Neut',
+  );
+  if (acc < 0 || !_pluralObject(pack, token)) return readings;
+  return [readings[acc], ...readings.take(acc), ...readings.skip(acc + 1)];
+}
+
+// A neuter plural has the same spelling in the nominative and accusative.
+// Use agreement only to break that tie, never to change the lemma or POS.
+bool _pluralObject(Pack pack, int token) {
+  final passage = pack.passageOf(token);
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  bool joined(int left) =>
+      left >= pack.start(passage) &&
+      left + 1 < pack.end(passage) &&
+      after.value(left).trim().isEmpty;
+  String at(int i) => fold(words.value(i), 'la');
+  final before = joined(token - 1) ? at(token - 1) : '';
+  final next = joined(token) ? at(token + 1) : '';
+  const prepositions = {
+    'ad',
+    'ante',
+    'apud',
+    'circa',
+    'contra',
+    'extra',
+    'inter',
+    'intra',
+    'ob',
+    'per',
+    'post',
+    'praeter',
+    'propter',
+    'trans',
+    'ultra',
+  };
+  if (prepositions.contains(before)) return true;
+
+  // Allow one agreeing modifier between a preposition and its noun.
+  final left = before.isEmpty ? const <LatinReading>[] : latinReadings(before);
+  if (joined(token - 2) &&
+      prepositions.contains(at(token - 2)) &&
+      left.any(
+        (r) =>
+            (r.pos == 'adj' || r.pos == 'pron') &&
+            r.features.contains('Case=Acc|Number=Plur|Gender=Neut'),
+      )) {
+    return true;
+  }
+
+  // A finite first or second person verb, or a singular verb, cannot
+  // normally take this noun as its subject. Abstain on ambiguous verbs,
+  // copulas, passive forms and competing plural predicates.
+  final right = next.isEmpty ? const <LatinReading>[] : latinReadings(next);
+  bool finite(LatinReading r) => r.pos == 'verb' && r.features.contains('Person=');
+  bool predicate(LatinReading r) => finite(r) && r.features.contains('Person=3|Number=Plur');
+  if (left.any(predicate) || right.any(predicate)) return false;
+  bool active(List<LatinReading> forms) {
+    // An infinitive in -re can coincide with a second-person passive.
+    // Neither reading takes a third-person plural subject.
+    final infinitive = forms.any((r) => r.features.contains('VerbForm=Inf|Voice=Act'));
+    return forms.isNotEmpty &&
+        forms.every((r) {
+          if (r.pos != 'verb' ||
+              const {'sum', 'possum', 'fio', 'adsum', 'absum'}.contains(r.lemma)) {
+            return false;
+          }
+          if (!r.features.contains('Voice=Act')) {
+            return infinitive && r.features.contains('Voice=Pass|Person=2|Number=Sing');
+          }
+          // A singular present participle can also govern an object,
+          // but cannot itself modify the plural noun. A genitive can
+          // instead introduce a possessor (signa resurgentis Imperii).
+          return finite(r) ||
+              r.features.contains('VerbForm=Inf') ||
+              (r.features.contains('VerbForm=Part|Tense=Pres') &&
+                  !r.features.startsWith('Case=Gen|') &&
+                  r.features.contains('Number=Sing'));
+        });
+  }
+
+  // Verse can put the subject at the boundary between two clauses.
+  // Check both sides. A plural modal can follow the infinitive in
+  // phrases like fata subire volunt.
+  bool competing(int step) {
+    for (var i = token; (i - token).abs() < 3; i += step) {
+      if (!joined(step > 0 ? i : i - 1)) break;
+      final neighbour = at(i + step);
+      if (const {'.', ',', ';', ':', '!', '?', '—'}.contains(neighbour)) break;
+      if (i != token && latinReadings(neighbour).any(predicate)) return true;
+    }
+    return false;
+  }
+
+  return (active(left) || active(right)) && !competing(-1) && !competing(1);
+}
+
+List<LatinReading> _phraseReadings(Pack pack, int token) {
   final words = pack.layer('text')!;
   final word = words.value(token);
   final readings = latinReadings(word);
