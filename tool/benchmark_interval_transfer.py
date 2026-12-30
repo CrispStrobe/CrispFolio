@@ -18,7 +18,7 @@ REFS = {
 }
 
 
-def astronomy(directory):
+def astronomy(directory, *, paired=False, child_swaps=False):
     m, v, audit = read_inputs(directory, directory / "vectors.jsonl")
     if audit["manifestSha256"] != FRESH:
         raise ValueError("Unexpected panel")
@@ -35,6 +35,12 @@ def astronomy(directory):
         for other, (_, side) in works.items():
             if other != name:
                 tests.append(("cross", a, [(frozenset(), z) for _, z in side]))
+        if paired:
+            tests = [(f"children-{i}", a[:i]+a[i+2:], b) for i in range(len(a)-1)]
+            tests.extend((f"parents-{i}", a, b[:i]+b[i+2:]) for i in range(len(b)-1))
+        if child_swaps:
+            tests = [(f"childSwap-{i}", a[:i]+[a[i+1], a[i]]+a[i+2:], b)
+                     for i in range(len(a)-1)]
         for case, s, t in tests:
             base = predict_wide(s, t, predict(s, t, policy)["votes2"])["relative"]
             gold = {(i, j) for i, (r, _) in enumerate(s) for j, (u, _) in enumerate(t) if r & u}
