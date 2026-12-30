@@ -437,6 +437,8 @@ const germanMessages = {
   'unjoined line/page-break hyphen': 'Trennstrich am Zeilen- oder Seitenende, nicht zusammengefügt',
   'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Schrift ({0}) konnte nicht geladen werden: HTTP {1}',
+  'Font digest mismatch for {0} (expected {1}, got {2})':
+      'Prüfsumme der Schrift {0} stimmt nicht überein (erwartet {1}, erhalten {2})',
   'BIOSE has extra sentences in {0}': 'BIOSE enthält zusätzliche Sätze in {0}',
   'BIOSE words do not match CoNLL-U in {0}':
       'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',

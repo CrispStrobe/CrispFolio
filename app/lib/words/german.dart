@@ -1664,10 +1664,13 @@ const german = {
   // Crisp Diacritics fonts & expanded reader Display / Options menu
   'Loading font: {0}': 'Schrift wird geladen: {0}',
   'Crisp Diacritics fonts': 'Crisp-Diacritics-Schriften',
+  'Classical prose vowels by the font': 'Vokalzeichen für klassische Prosa (Schrift)',
+  'Metre (# separator)': 'Versmaß (#-Trennzeichen)',
   'Niqqud by the font': 'Niqqud durch die Schrift',
   'Vowels only (hide dagesh)': 'Nur Vokale (ohne Dagesch)',
   'Known lexicon words only': 'Nur bekannte Lexikonwörter',
   'Leave YHWH bare': 'Tetragramm (JHWH) unpunktiert',
+  'Dagesh and shin dots only': 'Nur Dagesch und Schin-/Sin-Punkte',
   'Mishnah as in the Kaufmann manuscript': 'Mischna wie in der Handschrift Kaufmann',
   'Polytonic accents by the font': 'Polytonische Akzente durch die Schrift',
   'Breathings and iota only': 'Nur Spiritus und Iota subscriptum',

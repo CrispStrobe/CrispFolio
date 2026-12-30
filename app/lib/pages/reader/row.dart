@@ -67,7 +67,7 @@ class _RowStyle {
     scoreLimits = shelf.scoreLimits;
     scoreColors = shelf.scoreColors;
     scoreLabels = shelf.scoreLabels;
-    arabicMetre = shelf.arabicLetters == ArabicLetters.metre;
+    arabicMetre = shelf.arabicLetters.scansMetre;
     sourceHasEdition = showEdition && pack.hasLayer(editionLayer);
     sourceDiplomatic = !showEdition && hasDiplomaticAnnotations(pack);
     sourceIsArabic = isArabic(pack.info.language);

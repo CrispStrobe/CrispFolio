@@ -627,15 +627,37 @@ class Shelf extends ChangeNotifier
   /// The letters in which Arabic is shown.
   ArabicLetters arabicLetters = ArabicLetters.plain;
 
-  /// Chooses the letters for Arabic and loads their font.
-  Future<void> showArabicIn(ArabicLetters letters) async {
+  /// Chooses the letters for Arabic and loads their font (bundled or on-demand).
+  Future<void> showArabicIn(
+    ArabicLetters letters, {
+    Future<Uint8List> Function(String url)? fetch,
+    Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
+  }) async {
     final previous = arabicLetters;
     arabicLetters = letters;
     await saveSettings();
     try {
-      await letters.load();
+      if (letters.fileName != null && letters.downloadUrl != null) {
+        await notices.during(
+          tr('Loading font: {0}', [letters.family]),
+          DiacriticsFontLoader.ensureLoaded(
+            family: letters.family,
+            version: letters.version!,
+            fileName: letters.fileName!,
+            downloadUrl: letters.downloadUrl!,
+            storage: _storage,
+            expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+            fetch: fetch ?? _offlineFontGuard,
+            register: register,
+          ),
+        );
+      } else {
+        await letters.load();
+      }
+      if (!_disposed) notifyListeners();
     } catch (error) {
-      notices.say(explain(error));
+      notices.say(explain(error), kind: NoticeKind.error);
       if (arabicLetters == letters) {
         arabicLetters = previous;
         await saveSettings();
@@ -650,10 +672,12 @@ class Shelf extends ChangeNotifier
   /// - [hebrewNoDagesh] (`ss01`): vowels & shin/sin dots only
   /// - [hebrewKnownOnly] (`ss03`): known lexicon words only
   /// - [hebrewBareYhwh] (`ss04`): leave the Tetragrammaton bare
+  /// - [hebrewDotsOnly] (`ss05`): dagesh, mappiq & shin/sin dots only
   /// - [hebrewMishnah] (`ss06`): the Mishnah as in the Kaufmann manuscript
   bool hebrewNoDagesh = false,
       hebrewKnownOnly = false,
       hebrewBareYhwh = false,
+      hebrewDotsOnly = false,
       hebrewMishnah = false;
 
   /// Chooses the font for Hebrew texts and loads it on demand (cached locally).
@@ -661,6 +685,7 @@ class Shelf extends ChangeNotifier
     HebrewLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = hebrewLetters;
     hebrewLetters = letters;
@@ -675,11 +700,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
           fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (hebrewLetters == letters) {
@@ -704,6 +730,7 @@ class Shelf extends ChangeNotifier
     GreekLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = greekLetters;
     greekLetters = letters;
@@ -718,11 +745,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
           fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (greekLetters == letters) {
@@ -731,6 +759,8 @@ class Shelf extends ChangeNotifier
       }
     }
   }
+
+  bool _disposed = false;
 
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
@@ -999,6 +1029,7 @@ class Shelf extends ChangeNotifier
       hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
       hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
       hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
+      hebrewDotsOnly = s['hebrewDotsOnly'] as bool? ?? false;
       hebrewMishnah = s['hebrewMishnah'] as bool? ?? false;
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
@@ -1027,29 +1058,50 @@ class Shelf extends ChangeNotifier
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
-    unawaited(arabicLetters.load().catchError((Object _) {}));
+    void notifyOnLoaded(Future<void> job) => unawaited(
+      job.then((_) {
+        if (!_disposed) notifyListeners();
+      }, onError: (Object _) {}),
+    );
+    if (arabicLetters.fileName != null && arabicLetters.downloadUrl != null) {
+      notifyOnLoaded(
+        DiacriticsFontLoader.ensureLoaded(
+          family: arabicLetters.family,
+          version: arabicLetters.version!,
+          fileName: arabicLetters.fileName!,
+          downloadUrl: arabicLetters.downloadUrl!,
+          storage: _storage,
+          expectedSha256: arabicLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
+      );
+    } else if (arabicLetters != ArabicLetters.plain) {
+      notifyOnLoaded(arabicLetters.load());
+    }
     if (hebrewLetters.fileName != null && hebrewLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: hebrewLetters.family,
           version: hebrewLetters.version!,
           fileName: hebrewLetters.fileName!,
           downloadUrl: hebrewLetters.downloadUrl!,
           storage: _storage,
+          expectedSha256: hebrewLetters.sha256,
           fetch: _offlineFontGuard,
-        ).catchError((Object _) {}),
+        ),
       );
     }
     if (greekLetters.fileName != null && greekLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: greekLetters.family,
           version: greekLetters.version!,
           fileName: greekLetters.fileName!,
           downloadUrl: greekLetters.downloadUrl!,
           storage: _storage,
+          expectedSha256: greekLetters.sha256,
           fetch: _offlineFontGuard,
-        ).catchError((Object _) {}),
+        ),
       );
     }
     await _speak();
@@ -1531,6 +1583,7 @@ class Shelf extends ChangeNotifier
       'hebrewNoDagesh': hebrewNoDagesh,
       'hebrewKnownOnly': hebrewKnownOnly,
       'hebrewBareYhwh': hebrewBareYhwh,
+      'hebrewDotsOnly': hebrewDotsOnly,
       'hebrewMishnah': hebrewMishnah,
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
@@ -2422,6 +2475,7 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    _disposed = true;
     _languageRequest++;
     // Disposing a shelf must never open a model store just to close it.
     if (_openedModels case Closeable store) unawaited(store.close());

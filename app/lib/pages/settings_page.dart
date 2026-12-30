@@ -75,6 +75,14 @@ class SettingsPage extends StatelessWidget {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
+          value: shelf.arabicLetters == ArabicLetters.prose,
+          title: Text(tr('Classical prose vowels by the font')),
+          subtitle: const Text('Crisp Tashkeel Prose · Classical Arabic (11 MB, SIL OFL 1.1)'),
+          onChanged: (on) =>
+              unawaited(shelf.showArabicIn(on ? ArabicLetters.prose : ArabicLetters.plain)),
+        ),
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
           value: shelf.hebrewLetters == HebrewLetters.niqqud,
           title: Text(tr('Niqqud by the font')),
           subtitle: const Text('Niqqud Noto · Hebrew & Aramaic (15 MB, SIL OFL 1.1)'),
