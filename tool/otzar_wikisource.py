@@ -255,7 +255,107 @@ def malbim_lexical_blocks(rendered):
         if text:out[verse]=(text,)
     return out
 
+
+# Tosefta selectors deliberately distinguish the source's native chapter and
+# halakhah labels from editorial layout groups. Never guess a halakhah number.
+def _norm_inline(s):
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _heading(n):
+    if n.tag in {"h2", "h3", "h4"}:
+        return _norm_inline(n.text_content())
+    if n.tag == "div" and "mw-heading" in (n.get("class") or "").split():
+        children = [c for c in n if c.tag in {"h2", "h3", "h4"}]
+        if len(children) == 1:
+            return _norm_inline(children[0].text_content())
+    return None
+
+
+def _line_text(e, separator="\n"):
+    text=e.text or ""
+    for child in e:
+        if not isinstance(child.tag,str):pass
+        elif child.tag == "br":text += separator
+        elif child.tag == "style":pass  # rendered CSS, never body text
+        elif child.tag in {"script", "noscript"}:raise ValueError("unexpected text layout")
+        else:text += _line_text(child, separator)
+        text += child.tail or ""
+    return text
+
+
+@lru_cache(maxsize=8)
+def tosefta_beeri_chapters(rendered):
+    root = _parse_html(rendered)
+    out = {}
+    children = list(root)
+    for i, outer in enumerate(children[:-1]):
+        heading = _heading(outer)
+        if not heading or not heading.startswith("תּוֹסֶפְתָּא"):
+            continue
+        candidate = children[i+1]
+        poems = [c for c in candidate if c.tag == "div" and c.get("class") == "poem"]
+        if len(poems) != 1 or len(list(candidate)) != 1 or (candidate.text or "").strip():
+            continue
+        poem = poems[0]
+        parts = list(poem)
+        if len(parts) != 1 or parts[0].tag != "p" or (poem.text or "").strip():
+            raise ValueError("unreviewed vocalized Tosefta poem container")
+        lines = [_norm_inline(x) for x in _line_text(parts[0], "\x00").split("\x00")]
+        while lines and not lines[0]:lines.pop(0)
+        if not lines or not re.fullmatch(r"פֶּרֶק [א-ת]+", lines[0]):
+            raise ValueError("missing explicit internal chapter heading")
+        label = lines.pop(0)
+        if label in out:raise ValueError("duplicate chapter heading")
+        groups=[];group=[]
+        for line in lines:
+            if line:group.append(line)
+            elif group:groups.append(" ".join(group));group=[]
+        if group:groups.append(" ".join(group))
+        if not groups:raise ValueError("empty vocalized Tosefta chapter")
+        out[label]=(heading,tuple(groups))
+    return out
+
+
+@lru_cache(maxsize=8)
+def tosefta_halakhot(rendered):
+    """Only top-level explicit halakhah headings whose children are prose.
+    Index links, mixed commentary and unsupported wrappers are not text.
+    Return a separate key even for an empty/unsupported section to audit gaps.
+    """
+    root = _parse_html(rendered)
+    out={};children=list(root)
+    for i, node in enumerate(children):
+        heading=_heading(node)
+        if not heading or not re.fullmatch(r"הלכה [א-ת\"׳״']+",heading):continue
+        if heading in out:raise ValueError("duplicate halakhah heading")
+        prose=[];valid=True
+        for x in children[i+1:]:
+            if _heading(x) is not None:break
+            text=_norm_inline(_line_text(x))
+            if not text:continue
+            if x.tag!="p" or any(y.tag in {"table","div","ol","ul","h2","h3","h4"} for y in x):
+                valid=False;break
+            # A link-only or editorial navigation paragraph is not a witness.
+            if text.startswith(("הלכה ","ראו גם", "קישורים חיצוניים")) or (len(list(x))==1 and list(x)[0].tag=="a" and not (x.text or "").strip()):
+                valid=False;break
+            prose.append(text)
+        out[heading]=(" ".join(prose),) if valid and prose else ()
+    return out
+
 def extract(rendered,selection=None):
+    if selection and selection.get("kind") in {"zuck-numbered", "zuck-heading"}:
+        from otzar_tosefta import zuck_select
+        return zuck_select(rendered,selection)
+    if selection and selection.get("kind")=="beeri-chapter":
+        found=tosefta_beeri_chapters(rendered).get(selection.get("value"))
+        if not found or found[0]!=selection.get("outer_heading"):
+            raise ValueError("unverified Beeri chapter identity")
+        return list(found[1])
+    if selection and selection.get("kind")=="tosefta-halakhah":
+        blocks=tosefta_halakhot(rendered).get(selection.get("value"))
+        if not blocks:raise ValueError("missing or unreviewed halakhah")
+        return list(blocks)
     if selection and selection.get("kind")=="malbim-lexical":
         blocks=malbim_lexical_blocks(rendered).get(selection.get("value"))
         if not blocks:raise ValueError("ambiguous, missing or unreviewed Malbim lexical verse")
@@ -344,7 +444,7 @@ def extract(rendered,selection=None):
     return out
 
 def minimum_words(selection):
-    if selection and selection.get("kind")=="malbim-lexical":return 1
+    if selection and selection.get("kind") in {"malbim-lexical","tosefta-halakhah","zuck-numbered","zuck-heading"}:return 1
     return 3 if selection in ({"kind":"heading","value":"הערות שוליים"},{"kind":"proofread-transclusion","value":"notes"},{"kind":"leading-navigation","value":"ביאור הלכה • על שולחן ערוך אורח חיים"}) else 20
 
 def reviewed_page(p,key,host=HOST,language="he",selection=None):
@@ -368,7 +468,7 @@ def payload(row,pages):
     return dump(dict(title=row["title"],heTitle=row["heTitle"],language=row.get("language","he"),
         versionTitle=row["version"],versionSource=row["source_url"],license=LICENSE,
         sectionNames=["Section","Paragraph"],text=text,sourcePages=row["pages"],
-        credit=row["credit"],licenceUrl=EVIDENCE,modifications="HTML navigation/CSS removed; normalized whitespace; source blocks segmented, tables flattened, editorial notes retained."))
+        credit=row["credit"],licenceUrl=EVIDENCE,modifications=row.get("modifications", "HTML navigation/CSS removed; normalized whitespace; source blocks segmented, tables flattened, editorial notes retained.")))
 
 def verify_rights(host=HOST):
     v=api({"action":"query","meta":"siteinfo","siprop":"rightsinfo"},host)["query"]["rightsinfo"]
