@@ -167,15 +167,21 @@ def main():
     if not args.publish or not v["page_coverage"]["pass_gate"]:
         print("No publication: review required or dry run", flush=True)
         return
+    publish_record(record, translation, target, audit, args.out,
+                   "Add page-indexed German al-Farabi Dieterici 1892 e-text")
+
+
+def publish_record(record, translation, target, audit, out, message):
+    v = record["variant"]
     from huggingface_hub import HfApi, hf_hub_download, CommitOperationAdd
     api = HfApi()
     parent = api.dataset_info(REPO).sha
     def rows(path):
         return read_rows(Path(hf_hub_download(REPO, path, repo_type="dataset", revision=parent)))
-    if api.file_exists(REPO, PATH, repo_type="dataset", revision=parent):
+    if api.file_exists(REPO, v["path"], repo_type="dataset", revision=parent):
         raise ValueError("Existing payload: do not overwrite")
     updates = []
-    for name in (*TABLES, "translations"):
+    for name in (*TABLES, *(( "translations",) if translation else ())):
         path = f"catalog/{name}.jsonl"
         table = rows(path)
         key = name[:-1] if name != "translations" else None
@@ -189,19 +195,19 @@ def main():
                 continue
             raise ValueError("Source/variant collision")
         table.append(new)
-        dest = args.out / f"{name}.jsonl"
+        dest = out / f"{name}.jsonl"
         write_rows(dest, sorted(table, key=lambda x: x["id"]))
         updates.append(CommitOperationAdd(path_in_repo=path, path_or_fileobj=dest))
     manifests = rows("manifest.jsonl")
     manifests.append(record)
-    manifest = args.out / "manifest.jsonl"
+    manifest = out / "manifest.jsonl"
     write_rows(manifest, sorted(manifests, key=lambda x: x["id"]))
-    updates += [CommitOperationAdd(path_in_repo=PATH, path_or_fileobj=target),
+    updates += [CommitOperationAdd(path_in_repo=v["path"], path_or_fileobj=target),
                 CommitOperationAdd(path_in_repo="manifest.jsonl", path_or_fileobj=manifest),
-                CommitOperationAdd(path_in_repo="audit/dieterici-farabi-" + sha(audit.read_bytes()) + ".json", path_or_fileobj=audit)]
+                CommitOperationAdd(path_in_repo="audit/historical-etext-" + sha(audit.read_bytes()) + ".json", path_or_fileobj=audit)]
     result = api.create_commit(REPO, repo_type="dataset", parent_commit=parent,
-                               operations=updates, commit_message="Add page-indexed German al-Farabi Dieterici 1892 e-text")
-    print("PUBLISHED DIETERICI", result.oid, PATH, v["sha256"], flush=True)
+                               operations=updates, commit_message=message)
+    print("PUBLISHED ETEXT", result.oid, v["path"], v["sha256"], flush=True)
 
 
 if __name__ == "__main__":
