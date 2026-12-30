@@ -51,7 +51,9 @@ Results and reproduction commands are in [Latin analysis across editions](docs/L
 - [x] **LAT-05 Quantity.** Integrate lexical stems, inflectional quantities, contextual predictions and metrical evidence with the crisp-diacritics workflow. Offer original, shared and predicted vowels with explicit uncertainty. Measure vowel precision and coverage on held-out material. Keep the font responsible only for rendering.
 - [x] **LAT-06 Reader.** Connect the shared analysis to web and native word and sentence views. Verify that tapping *creavit* leads to the same analysis, dictionary choices and quantity evidence in both. Respect editorial precedence, manual selection, offline fallback, model availability and UTF-8 alignment. Check ambiguous, unseen and repeated forms, source preservation and reader performance.
 
-- [ ] **LAT-07 Generalization.** Test new authors without using their errors to select rules. Check spelling hypotheses in documentary Latin, the 15 strict case regressions and the extra predicted macrons on separately labeled texts. Confirm upstream model training exclusions before reporting independent accuracy.
+- [x] **LAT-07a Spelling and case audit.** [Documentary Latin](docs/LATIN_HYPOTHESES.md) and [all 15 strict regressions](docs/LATIN_CASE_AUDIT.md) reviewed. Retain the ambiguous *cum* cue pending independent evidence.
+- [x] **LAT-07b Additional works.** [Overlap-screened evaluation](docs/LATIN_HOLDOUT.md) covers offline morphology on two additional Seneca plays and CrispNLP syntax on four sixth-century authors. The learned case component cost one strict match on the plays.
+- [ ] **LAT-07c Independent validation.** Reserve fresh authors with lemma and morphology labels for candidate ranking and separate quantity-marked texts for predicted macrons. Check upstream model training exclusions before reporting independent accuracy. Keep the LAT-07b works out of rule selection.
 
 Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
 
