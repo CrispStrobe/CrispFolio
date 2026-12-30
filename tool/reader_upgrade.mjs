@@ -140,23 +140,70 @@ try {
     await p.waitForTimeout(800);
   }
 
-  async function checkArabic(p) {
+  async function expectText(p, text) {
     for (let i = 0; i < 80; i++) {
-      if ((await p.locator('body').ariaSnapshot()).includes('Ichkil')) return;
+      if ((await p.locator('body').ariaSnapshot()).includes(text)) return;
       await p.waitForTimeout(300);
     }
-    assert.fail('The imported text did not open: ' + (await p.locator('body').ariaSnapshot()).slice(-900));
+    assert.fail('Missing ' + text + ': ' + (await p.locator('body').ariaSnapshot()).slice(-900));
+  }
+  async function chooseFiles(p, files) {
+    await tap(p, /^Open files$/);
+    const [dialog] = await Promise.all([p.waitForEvent('filechooser'), tap(p, /^Choose files$/)]);
+    await dialog.setFiles(files);
+    await expectText(p, 'Add to my texts');
+  }
+
+  // REL-04: tiny synthetic TEI fixtures, not excerpts from the published
+  // editions. Let the old reader build and store the packs itself. A distinct
+  // lemma in each tests the contents, beyond merely retaining shelf titles.
+  const editions = [
+    {title: 'Hebrew grammar fixture', lang: 'he', ref: '1.1', lemma: 'שורש', word: 'שורשים'},
+    {title: 'Kaufmann fixture', lang: 'he', ref: '1.2', lemma: 'קרא', word: 'קוֹרִין'},
+    {title: 'Early German fixture', lang: 'de', ref: 'F004-042v,02', lemma: 'lesen', word: 'leſen'},
+  ];
+  // The old shell must support writing preferences. Its localized error
+  // catalogue identifies that version without loading the complete JS bundle.
+  const checkReview = oldBuild.worker.includes('./assets/ui-de.json') &&
+    'Invalid review preferences' in (JSON.parse(
+      await readFile(resolve(previous, 'assets/ui-de.json'), 'utf8')).messages ?? {});
+  if (!checkReview) console.log('Historical reader predates review preferences, skipping profile check');
+  // The Learn tab always starts without a selected edition. Only the
+  // review preferences carry over when the new process opens a deck.
+  async function openReview(p, edition, current = 'Choose an installed text') {
+    await expectText(p, current);
+    await tap(p, current);
+    await tap(p, edition.title, 'menuitem');
+    await expectText(p, edition.lemma + ' ×1');
+    await expectText(p, edition.title);
   }
   const first = await openReader();
   await first.waitForFunction(() => !!navigator.serviceWorker.controller);
-  await tap(first, /^Open files$/);
-  const [dialog] = await Promise.all([first.waitForEvent('filechooser'), tap(first, /^Choose files$/)]);
-  await dialog.setFiles({name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
-  await first.waitForTimeout(1100);
+  if (checkReview) {
+    await chooseFiles(first, editions.map(({title, lang, ref, lemma, word}) => ({
+      name: title + '.tei', mimeType: 'application/xml',
+      buffer: Buffer.from('<TEI><teiHeader><fileDesc><titleStmt><title>' + title +
+        '</title></titleStmt></fileDesc></teiHeader><text xml:lang="' + lang +
+        '"><body><p n="' + ref + '"><w lemma="' + lemma + '">' + word +
+        '</w></p></body></text></TEI>'),
+    })));
+    await tap(first, /^Add to my texts$/);
+    await expectText(first, '3 texts imported');
+    await tap(first, /^Close$/);
+    await tap(first, 'Learn', 'tab');
+    await openReview(first, editions[0]);
+    await expectText(first, '5 new words');
+    await tap(first, /^5 new words/);
+    await tap(first, /^8 new words/, 'menuitem');
+    await expectText(first, '8 new words');
+    await tap(first, 'Texts', 'tab');
+    console.log('Previous reader imported three synthetic editions and saved a review limit');
+  }
+  await chooseFiles(first, {name: 'mercy.txt', mimeType: 'text/plain', buffer: Buffer.from('الرحمن الرحيم')});
   await tap(first, /^Language As/);
   await tap(first, /^Arabic$/, 'menuitem');
   await tap(first, /^Add to my texts$/);
-  await checkArabic(first);
+  await expectText(first, 'Ichkil');
   const second = await openReader();
   const saved = /^الرحمن الرحيم .*mercy/i;
   await second.getByRole('button', {name: saved}).waitFor({state: 'attached'});
@@ -290,8 +337,9 @@ try {
       return (await face.load()).status;
     }), 'loaded');
     await tap(offline, saved);
-    await checkArabic(offline);
+    await expectText(offline, 'Ichkil');
     assert.deepEqual(errors, []);
+    return offline;
   }
   await checkOfflineReader();
   console.log('Updated shell reopened the imported Arabic text offline');
@@ -300,8 +348,18 @@ try {
   // unreachable throughout the restart, including service worker startup.
   await context.close();
   await launchReader();
-  await checkOfflineReader();
+  const restarted = await checkOfflineReader();
   console.log('New browser process reopened the updated reader and saved text offline');
+  if (checkReview) {
+    await tap(restarted, /^Back$/);
+    await tap(restarted, 'Learn', 'tab');
+    for (const [i, edition] of editions.entries()) {
+      await openReview(restarted, edition, editions[i - 1]?.title);
+      await expectText(restarted, '8 new words');
+    }
+    assert.deepEqual(errors, []);
+    console.log('Offline restart restored Hebrew grammar, Kaufmann and early German fixtures and review limit');
+  }
   // Exercise actual Flutter asset resolution and translation after a cold
   // offline restart. Older published shells can still be replayed as well.
   if (newBuild.worker.includes('./assets/ui-de.json')) {
