@@ -6,6 +6,20 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Mark 6 distinguishes Herodias and Herod in one verse offline', (tester) async {
+    const source = 'cumque introisset filia ipsius Herodiadis, et saltasset, et placuisset Herodi,';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'MRK 6:22', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/MRK.6.22');
+    await tapWord(tester, 'Herodiadis');
+    expect(find.text('Herodias, a personal name'), findsOneWidget);
+    await tapWord(tester, 'Herodi,');
+    expect(find.text('Herodes · Herod, a personal name'), findsOneWidget);
+    expect(shelf.has('whitaker-la'), isFalse);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Acts opens Philippi as a city from the inflected form Philippos', (tester) async {
     const source = 'et inde Philippos, quæ est prima partis Macedoniæ civitas';
     final shelf = await shelfWith([

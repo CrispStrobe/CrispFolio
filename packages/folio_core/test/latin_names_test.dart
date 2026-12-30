@@ -2,6 +2,57 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('Herodias has a feminine oblique stem separate from Herod', () {
+    for (final (word, c) in [
+      ('Herodias', 'Nom'),
+      ('Herodiadem', 'Acc'),
+      ('Herodiadis', 'Gen'),
+      ('Herodiade', 'Abl'),
+    ]) {
+      final readings = latinReadings(word);
+      expect(
+        readings.any(
+          (r) => r.lemma == 'Herodias' && r.features == 'Case=$c|Number=Sing|Gender=Fem',
+        ),
+        isTrue,
+        reason: word,
+      );
+      expect(latinNameHints(readings, 'en').single.article, isNull);
+    }
+    expect(latinNameHints(latinReadings('Herodi'), 'en').single.article, '023078');
+  });
+
+  test('place names and personal names link through oblique cases and variant spellings', () {
+    for (final (word, lemma, article) in [
+      ('Sodomæ', 'Sodoma', '047045'),
+      ('Gomorrhæ', 'Gomorrha', '022210'),
+      ('Gomorrhæorum', 'Gomorrha', '022210'),
+      ('Adamæ', 'Adama', null),
+      ('Eleazar', 'Eleazar', null),
+      ('Eleazari', 'Eleazarus', null),
+      ('Timothee', 'Timotheus', '051114'),
+      ('Asher', 'Aser', null),
+      ('Ioakim', 'Joakim', null),
+      ('Sichem', 'Sichem', null),
+      ('Aman', 'Aman', null),
+    ]) {
+      for (final lang in ['de', 'fr', 'en']) {
+        final hint = latinNameHints(latinReadings(word), lang).single;
+        expect((hint.lemma, hint.article), (lemma, article), reason: word);
+      }
+    }
+    expect(latinReadings('Timothee').first.features, 'Case=Voc|Number=Sing');
+    final verb = latinReadings('adama');
+    expect(verb.first.lemma, 'adamo');
+    expect(verb.first.features, contains('Mood=Imp'));
+    expect(latinWordHints('adama', 'en', verb).map((h) => h.lemma), ['adamo', 'Adama']);
+    expect(latinWordHints('Adama', 'en', latinReadings('Adama')).map((h) => h.lemma), [
+      'Adama',
+      'adamo',
+    ]);
+    expect(latinWordHints('adamavit', 'de', latinReadings('adamavit')).single.article, '000757');
+  });
+
   test('Philippi distinguishes a plural city name from the genitive of Philip', () {
     final readings = latinReadings('Philippi');
     expect(latinNameHints(readings, 'en').map((h) => h.lemma), ['Philippus', 'Philippi']);

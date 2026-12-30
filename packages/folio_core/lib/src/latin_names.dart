@@ -8,14 +8,16 @@ final _names = _index();
 
 Map<String, List<LatinNameReading>> _index() {
   final out = <String, List<LatinNameReading>>{};
-  void add(String form, String lemma, [String cases = '', String number = 'Sing']) {
+  void add(String form, String lemma, [String cases = '', String number = 'Sing', String? gender]) {
     final key = fold(form, 'la');
     for (final c in cases.split(' ')) {
       (out[key] ??= []).add((
         lemma: lemma,
         form: form,
         pos: 'name',
-        features: c.isEmpty ? '' : 'Case=$c|Number=$number',
+        features: c.isEmpty
+            ? ''
+            : ['Case=$c', 'Number=$number', if (gender != null) 'Gender=$gender'].join('|'),
       ));
     }
   }
@@ -167,6 +169,8 @@ Map<String, List<LatinNameReading>> _index() {
   add('Levites', 'Levita', 'Nom');
   add('Sodoma', 'Sodoma');
   add('Sodomam', 'Sodoma', 'Acc');
+  add('Sodomæ', 'Sodoma', 'Gen Dat');
+  add('Gomorrhæorum', 'Gomorrha', 'Gen', 'Plur');
   add('Sodomorum', 'Sodoma', 'Gen', 'Plur');
   add('Sodomis', 'Sodoma', 'Dat Abl Loc', 'Plur');
   add('Moabitarum', 'Moabita', 'Gen', 'Plur');
@@ -258,6 +262,8 @@ Map<String, List<LatinNameReading>> _index() {
   // accusative of Elias, so retain both analyses.
   add('Eliam', 'Eliam');
   for (final stem in const [
+    'Gomorrh',
+    'Adam',
     'Samari',
     'Judæ',
     'Galilæ',
@@ -316,6 +322,18 @@ Map<String, List<LatinNameReading>> _index() {
   add('Ptolemaidæ', 'Ptolemaida', 'Loc');
   add('Ptolemaidis', 'Ptolemaida', 'Gen');
   add('Ptolemaide', 'Ptolemaida', 'Abl');
+  // Herodias has a distinct feminine -ad- stem beside Herodes.
+  for (final (ending, cases) in const [
+    ('s', 'Nom Voc'),
+    ('dis', 'Gen'),
+    ('di', 'Dat'),
+    ('dem', 'Acc'),
+    ('de', 'Abl'),
+  ]) {
+    add('Herodia$ending', 'Herodias', cases, 'Sing', 'Fem');
+  }
+  add('Timothee', 'Timotheus', 'Voc');
+  add('Jacobe', 'Jacobus', 'Voc');
   add('Philippe', 'Philippus', 'Voc');
   // Philippi can also be the genitive of Philippus. The Macedonian
   // city has a plural paradigm, including the locative in Phil 1:1.

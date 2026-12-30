@@ -171,14 +171,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 391,173 (63.9%), including
-347,330 (56.7%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 392,496 (64.1%), including
+347,534 (56.8%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 107 biblical name hints in English,
+Word and sentence study have 142 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -244,9 +244,17 @@ only. A lemma matches if any candidate name agrees after Latin folding.
 
 | Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
 |---|---:|---:|---:|
-| PROIEL | 114 | 114 | 114 |
+| PROIEL | 128 | 128 | 124 |
 | Index Thomisticus | 16 | 14 | 11 |
 | Perseus | 0 | 0 | 0 |
+
+PROIEL cites *Iacobi* and *Iacobum* under *Iacob* four times in
+Mark 6:3 and Luke 6:14–16. The reader analyzes these forms under
+*Jacobus*. When the edition supplies *Iacob*, the gloss keeps that
+lemma and offers “James or Jacob”. The four spelling differences remain
+in the benchmark. In Mark 6:22 the genitive *Herodiadis* refers to
+Herodias and the dative *Herodi* to Herod. The three forms of Herodias
+in the test file now match the lemma, case, number and gender.
 
 The five remaining Index Thomisticus occurrences are citations of
 *Isaiae*. Three carry the proper-name tag and two carry the noun tag.
@@ -340,11 +348,11 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 379,723 | 62.0% |
-| Additional WORDS glosses | 218,594 | 35.7% |
-| Combined | 598,317 | 97.7% |
+| Built-in, first reading | 381,046 | 62.2% |
+| Additional WORDS glosses | 218,585 | 35.7% |
+| Combined | 599,631 | 97.9% |
 
-The built-in total includes 16,833 occurrences with a hint from the
+The built-in total includes 18,148 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
 added another 2,246. The people, region and *levi* changes added 408.
@@ -352,7 +360,12 @@ The next group of names and the two group nouns *pharisaeus* and
 *sadducaeus* added another 801 glosses. The latter borrows the regular
 inflections of the former, covering all 14 occurrences across four
 distinct forms in this edition. The next 31 names and joined compounds
-of *modī* added 1,566 glossed occurrences.
+of *modī* added 1,566 glossed occurrences. The next 35 name entries
+and their inflections added 1,314 more. *Sichem* can refer to a city
+(Genesis 12:6) or a person (Genesis 34:2). The hint preserves both.
+For *Adama*, the city in Hosea 11:8, the reader also offers the imperative
+of [*adamo*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_000757).
+The verb comes first for lowercase *adama*.
 
 The coverage tool ranks the original capitalization and counts distinct
 forms case-insensitively. It groups analyzed words that lack a gloss by the first lemma and word
@@ -507,8 +520,8 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 ```
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
-yielded candidates for 604,426 of 612,221 tokens (98.7%) and 42,098 of
-46,396 distinct forms. Of all tokens, 304,083 had multiple candidates.
+yielded candidates for 604,463 of 612,221 tokens (98.7%) and 42,110 of
+46,396 distinct forms. Of all tokens, 304,104 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -542,10 +555,10 @@ missing lemmas and non-integer IDs.
 
 | Measure | Count | Rate |
 |---|---:|---:|
-| At least one candidate | 13,807 / 14,091 | 98.0% |
-| First lemma matches | 12,550 / 14,091 | 89.1% |
-| Any lemma matches | 13,357 / 14,091 | 94.8% |
-| One candidate matches lemma and every selected annotation | 6,320 / 9,834 | 64.3% |
+| At least one candidate | 13,810 / 14,091 | 98.0% |
+| First lemma matches | 12,553 / 14,091 | 89.1% |
+| Any lemma matches | 13,360 / 14,091 | 94.8% |
+| One candidate matches lemma and every selected annotation | 6,323 / 9,834 | 64.3% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values
