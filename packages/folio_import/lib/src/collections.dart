@@ -3491,13 +3491,13 @@ final List<Collection> collections = [
     id: 'dcgas',
     title: 'Graeco-Arabic Studies',
     about:
-        '22 scholarly TEI editions (18 Arabic, 4 Greek): Aristotle, Galen, Proclus, Porphyry, Ḥunayn and the Fihrist',
+        '330 scholarly TEI editions (110 Arabic, 220 Greek): philosophy, medicine, mathematics and historical translations',
     licence: 'CC-BY-SA-4.0',
     credit:
         'Digital Corpus for Graeco-Arabic Studies (2025); edition-specific editors and contributors',
     source: 'https://www.graeco-arabic-studies.org/texts',
     notes: const [
-      'Optional Tier B downloads; not offered in store builds.',
+      'Edition-specific licences: one CC BY 4.0 Tier A witness; 329 optional CC BY-SA 4.0 Tier B witnesses.',
       'Original TEI, including editions with deliberately removed pointing.',
     ],
     build: _hqEdition,

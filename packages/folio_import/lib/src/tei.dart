@@ -453,6 +453,9 @@ void _joinWords(XmlElement text, String language) {
     } else if (node is XmlElement && _breaks.contains(node.localName)) {
       pieces.add((start: all.length, node: node));
       all.write('\n');
+      // Some digitizations use a page or column break as a container.
+      // Its children still belong to the reading and word-break pass.
+      node.children.forEach(read);
     } else if (node is XmlElement) {
       // A word does not go on in another paragraph or in a note.
       final within = _inline.contains(node.localName);
@@ -953,9 +956,13 @@ class _TeiWalker {
           'height': ?surface?.height,
         });
         _break(e);
+        _children(e);
       case 'lb' || 'cb' || 'gb' || 'milestone':
         final unit = e.getAttribute('unit');
-        if (name == 'milestone' && n != null && starts.contains(unit)) return _start(n);
+        if (name == 'milestone' && n != null && starts.contains(unit)) {
+          _start(n);
+          return _children(e);
+        }
         if (name == 'milestone') {
           _mark('milestone', _text.length, {'unit': unit ?? '', 'n': n ?? ''});
         }
@@ -981,6 +988,10 @@ class _TeiWalker {
           });
         }
         _break(e);
+        // Empty milestones behave exactly as before. Nonstandard wrappers
+        // (e.g. DCGAS column breaks containing numbered aphorisms) must not
+        // silently discard their text, descendants or apparatus anchors.
+        _children(e);
       case 'ex':
         final start = _text.length;
         _children(e);
