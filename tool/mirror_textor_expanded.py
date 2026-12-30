@@ -16,13 +16,23 @@ HERE = Path(__file__).parent
 REVIEW = HERE/'medieval_textor_expanded_audit.json'
 PREFIX = 'catalog/textor-expanded-'
 XMLID = '{http://www.w3.org/XML/1998/namespace}id'
+GRANTS = {RIGHTS: LICENCE, 'https://creativecommons.org/licenses/by-sa/4.0/': 'CC-BY-SA-4.0'}
+QUALITY = {
+    'same-base-annotated': ('annotated openMGH reading', 'edition-tei'),
+    'critical-reading': ('critical reading', 'critical-edition-tei'),
+    'historical-print-proofread': ('source-proofread historical print', 'historical-print-proofread'),
+    'historical-print-transcription': ('historical print transcription', 'historical-print-transcription'),
+    'historical-print-ocr-reviewed': ('reviewed OCR, provisional', 'historical-print-ocr-reviewed'),
+    'historical-print-ocr-provisional': ('corrected OCR, provisional', 'historical-print-ocr-provisional'),
+    'upstream-ocr-uncollated': ('uncollated OCR, provisional', 'upstream-ocr-uncollated'),
+}
 KEY_FIELDS = ('path','sha256','bytes','licence','tier','language','credit','notes',
               'components','source_sha256','uncompressed_bytes','uncompressed_sha256')
 
 def select(raw, review):
     e=inspect(review['id'],raw)
-    if (review['decision']!='publish-tier-b' or e['rights_uri']!=RIGHTS
-            or set(e['language_counts'])!={'la'} or not e['editors']
+    if (review['decision']!='publish-tier-b' or e['rights_uri'] not in GRANTS
+            or set(e['language_counts'])!={'la'} or (not e['editors'] and not review.get('print_editor'))
             or any(review[k]!=v for k,v in e.items())):
         raise ValueError('Uncleared or changed source '+review['id'])
     root=xml(raw)
@@ -56,16 +66,19 @@ def select(raw, review):
     parsed=inspect(review['id'],clean)
     if parsed['roles']!={'testo':len(tracks)} or parsed['language_counts']!=e['language_counts']:
         raise ValueError('Unexpected reading scope')
-    credit=', '.join(e['editors'])+' (eds.), CESURA Textor, CC BY-NC-SA 4.0'
+    editors=(', '.join(e['editors'])+' (eds.)') if e['editors'] else review['print_editor']+' (historical print ed.)'
+    credit=editors+', CESURA Textor, '+e['licence']
+    if review.get('upstream_credit'):credit+='; '+review['upstream_credit']
     if e['doi']:credit+='; https://doi.org/'+e['doi']
     if review['kind']=='same-base-annotated':
         credit+='; base: Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB), openMGH, CC BY 4.0; https://www.mgh.de/en/digital-mgh/openmgh'
     notes=review['review_note']+' Retains Latin reading tracks and referenced entity records; excludes separate translations, commentary and stand-off analytical claims. Inline annotations are source-supplied, not independently validated.'
+    label,quality=QUALITY.get(review['kind'],QUALITY['critical-reading'])
     meta=dict(author_id=review['author_id'],author=review['reader_author'],work=review['work'],
-              title=e['title'],source='cesura-textor',edition='CESURA Textor · '+('annotated openMGH reading' if review['kind']=='same-base-annotated' else 'critical reading'),
-              year='2026',credit=credit,source_url=e['edition_url'],rights_uri=RIGHTS,rights_evidence=e['source_url'])
+              title=e['title'],source='cesura-textor',edition='CESURA Textor · '+label,
+              year='2026',credit=credit,source_url=e['edition_url'],rights_uri=e['rights_uri'],rights_evidence=e['source_url'])
     common,v,data=materialize(meta,[({'variant':'la-tei','format':'xml.gz','url':e['source_url']},gzip.compress(clean,mtime=0))],
-                    'edition-tei' if review['kind']=='same-base-annotated' else 'critical-edition-tei',LICENCE,notes)[0]
+                    quality,GRANTS[e['rights_uri']],notes)[0]
     common[2]['collection']='cesura-textor'
     v.update(tier='B',reader_id='medieval-tei-research.textor-'+review['id'],components=len(tracks),
         source_bytes=e['source_bytes'],source_sha256=e['source_sha256'],
@@ -108,7 +121,7 @@ def verify_files(read,receipt_path,staged=False):
     for v in published:
         e=approved[v['reader_id']]
         path=f"authors/{e['author_id']}/works/{e['work']}/cesura-textor/la-tei.xml.gz"
-        if (v['path']!=path or v['licence']!=LICENCE or v['tier']!='B'
+        if (v['path']!=path or v['licence']!=GRANTS[e['rights_uri']] or v['tier']!='B'
             or v['source_sha256']!=e['source_sha256'] or v['source_bytes']!=e['source_bytes']):
             raise ValueError('Wrong identity '+v['reader_id'])
         data=read(path);clean=gzip.decompress(data)
@@ -136,7 +149,7 @@ def verify(revision,receipt):
 
 if __name__=='__main__':
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--batch',choices=('expanded','next','further','recovered'),default='expanded')
+    p.add_argument('--batch',choices=('expanded','next','further','recovered','queue81'),default='expanded')
     p.add_argument('--cache',type=Path);p.add_argument('--stage',type=Path)
     p.add_argument('--publish-stage',type=Path);p.add_argument('--receipt');p.add_argument('--revision')
     a=p.parse_args()
