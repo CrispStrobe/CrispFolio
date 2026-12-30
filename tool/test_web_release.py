@@ -3,7 +3,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from web_release import REQUIRED, check, make
+from web_release import REQUIRED, SPEECH_RUNTIME, check, make
 
 
 class WebReleaseTest(unittest.TestCase):
@@ -11,7 +11,7 @@ class WebReleaseTest(unittest.TestCase):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
         self.site = Path(folder.name)
-        for name in REQUIRED | {'main.dart.js_1.part.js'}:
+        for name in REQUIRED | SPEECH_RUNTIME | {'main.dart.js_1.part.js'}:
             (self.site / name).parent.mkdir(parents=True, exist_ok=True)
             (self.site / name).write_bytes(b'asset')
         (self.site / 'version.json').write_text('{"commit":"abcd","datasetRevision":"dataset"}')
@@ -31,7 +31,7 @@ class WebReleaseTest(unittest.TestCase):
         self.verify()
         with self.assertRaisesRegex(ValueError, 'revision'):
             self.verify('stale')
-        for name in ('readings/update/recover.mjs', 'assets/ui-de.json', 'assets/ui-fr.json', 'crisp_nlp_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json', 'assets/reader-index.tsv.gz', 'dataset-index/catalog.json'):
+        for name in (*SPEECH_RUNTIME, 'readings/update/recover.mjs', 'assets/ui-de.json', 'assets/ui-fr.json', 'crisp_nlp_worker.mjs', 'crispnlp/crispnlp.wasm', 'worker.wasm', 'main.dart.js_1.part.js', 'model-inventory.json', 'assets/reader-index.tsv.gz', 'dataset-index/catalog.json'):
             path = self.site / name
             saved = path.read_bytes()
             path.write_bytes(b'other')

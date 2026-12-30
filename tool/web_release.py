@@ -9,6 +9,8 @@ from urllib.request import urlopen
 
 
 NLP_RUNTIME = {'crispnlp/crispnlp.mjs', 'crispnlp/crispnlp.wasm', 'crispnlp/LICENSE.txt'}
+SPEECH_RUNTIME = {'read_aloud.js', 'crispasr/reader.js', 'crispasr/libwhisper.js',
+                  'crispasr/libwhisper.wasm', 'crispasr/LICENSE', 'crispasr/THIRD_PARTY_NOTICES.txt'}
 UI_LANGUAGES = {'assets/ui-fr.json', 'assets/ui-de.json'}
 RECOVERY = {'readings/update/index.html', 'readings/update/recover.mjs', 'readings/update/standby.js'}
 REQUIRED = NLP_RUNTIME | UI_LANGUAGES | RECOVERY | {
@@ -38,7 +40,7 @@ def validate_inventory(data):
 
 def make(site):
     commit = json.loads((site / 'version.json').read_bytes())['commit']
-    names = REQUIRED | {p.name for p in site.glob('main.dart*') if p.is_file()}
+    names = REQUIRED | SPEECH_RUNTIME | {p.name for p in site.glob('main.dart*') if p.is_file()}
     manifest = {'commit': commit, 'models': validate_inventory((site / 'model-inventory.json').read_bytes())}
     digests = manifest['sha256'] = {}
     for name in sorted(names):
@@ -61,7 +63,7 @@ def check(read, commit):
     if not REQUIRED <= set(manifest['sha256']):
         raise ValueError('Incomplete release')
     for name, digest in manifest['sha256'].items():
-        if name not in REQUIRED and (not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.', '..')):
+        if name not in REQUIRED | SPEECH_RUNTIME and (not re.fullmatch(r'[A-Za-z0-9_.-]+', name) or name in ('.', '..')):
             raise ValueError('Invalid asset name')
         data = read(name)
         if hashlib.sha256(data).hexdigest() != digest:
