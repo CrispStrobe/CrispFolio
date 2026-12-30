@@ -38,6 +38,7 @@ export 'src/links.dart';
 export 'src/line_layout.dart';
 export 'src/line_projection.dart';
 export 'src/marks.dart';
+export 'src/mark_evidence.dart';
 export 'src/marks_layer.dart';
 export 'src/match_texts.dart';
 export 'src/misreadings.dart';

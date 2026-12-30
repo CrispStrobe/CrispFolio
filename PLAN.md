@@ -64,7 +64,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] **EVD-01** Test multiword highlighting with screen readers, large type, and mixed scripts; verify alternative translations against decoder scores and flag omissions/additions only with independent evidence.
 - [ ] **EVD-02** Verify alignment import, export, reinstallation and conflicting edits on physical devices.
-- [ ] **EVD-03** Measure grammatical case endings separately from visible final-mark counts; distinguish editorial/generated/reviewed marks and combine century/genre/author/transcription metadata with catalogue filters.
+- [x] **EVD-03** Shipped separate grammatical case-ending vs. visible final-mark measurement (`measureDiacriticEvidence`), editorial/generated/reviewed mark provenance (`markOriginOf`), and combined century/genre/author/transcription catalogue filters (`CatalogueEvidenceFilter`, `filterCatalogueEvidence`) in `packages/folio_core/lib/src/mark_evidence.dart` (tested in `mark_evidence_test.dart`).
 - [ ] **EVD-05** Extend Arabic vocalization review to individual signs within scored letter clusters where supported, keeping original code points immutable and gating training exports on rights/consent.
 - [ ] **EVD-06** Synchronize switchable original, vocalized, DIN 31635, historical Latin, modern, and machine translations with morphology, dictionaries, commentary, and variants across RTL/LTR toggles and narrow screens.
 - [ ] **ARI-03** Obtain independent human reviews of projected Bekker positions across Aristotle works (exact, ±5/±10 words, omissions, abstentions).
@@ -227,7 +227,7 @@ Prefer edited, proofread, or diplomatic full e-texts; never count a facsimile, m
 ### Biblical, Apocrypha & Church History
 
 - [ ] **Biblical coverage & browser ZIP install:** Verify local publisher-ZIP installation, cancellation, replacement protection, and store rules in a browser; fill book/numbering gaps in [`docs/BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md); revisit Turkish/Burmese editions if clear rights appear.
-- [ ] **BIB-06, BIB-08–15** Review remaining OCP editions and their TEI apparatus. Acquire Christian apocrypha and Nag Hammadi texts. Expose cross-edition concordances and lexical links, including Hebrew–Greek Septuagint correspondences. Expand manuscript transcriptions, ancient versions, syntax, commentaries and historical concordances.
+- [ ] **BIB-06, BIB-08–15** Review remaining OCP editions and their TEI apparatus. Acquire Christian apocrypha and Nag Hammadi texts. Shipped `BIB-09` cross-edition concordance shortcut from word concordances (`concordance.dart` → `LibraryConcordancePage` with prefilled query & auto-search, tested in `bilingual_concordance_shortcut_test.dart`); remaining: Hebrew–Greek Septuagint correspondences (`BIB-10`), manuscript transcriptions, ancient versions, syntax, commentaries and historical concordances.
 - [ ] **ECC-01–07** Collate Friedberg II & promulgation bulls against print (`ECC-01`); audit church narratives/creeds/councils (`ECC-02`); collate 1917 canons, *Liber extra* links, and distinguish *Corpus iuris canonici* from 1917/1983 Codices (`ECC-03`); acquire/verify French translations (`ECC-05`); audit unlinked headings & Bachofen/Woywod copies in [`docs/cic1917/README.md`](docs/cic1917/README.md) (`ECC-06`); check Chanut’s untranscribed pages & Trent closing documents (`ECC-07`).
 
 ### Classical Greek, Aristotle, Vetera Novis & Sanskrit

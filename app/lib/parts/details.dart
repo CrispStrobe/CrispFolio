@@ -39,6 +39,7 @@ import '../data/daf.dart' show Daf, knownDafWord;
 import '../data/mark.dart';
 import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
+import '../pages/bilingual_concordance_page.dart';
 import '../pages/import_page.dart';
 import '../pages/learn_page.dart';
 import '../pages/library_page.dart' show ScriptureSources;
