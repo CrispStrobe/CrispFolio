@@ -1,0 +1,25 @@
+name: Verify current dataset e-text reader index
+on:
+  push:
+    branches: [codex/etext-gap-closure]
+    paths:
+      - '.github/workflows/etext-index-audit.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: c8ddefcea76f2ce30417d506eac27c090632025a
+          persist-credentials: false
+      - run: python3 -m unittest discover -s tool -p test_build_dataset_index.py
+      - run: |
+          python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
+          cat index-check/dataset-index/summary.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: latest-dataset-index-validation
+          path: index-check
