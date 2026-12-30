@@ -2091,3 +2091,125 @@ python tool/prepare_avicenna_generation.py /tmp/local-tei /tmp/ari06/avic-genera
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py development /tmp/ari06 > /tmp/length-dev.json
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py qualification /tmp/ari06 --development-receipt /tmp/length-dev.json
 ```
+
+### Closed anchor-gap recovery of historical splits (ARI-06)
+
+The length-aware global-window rule misses both actual Latin parts of
+*Liber de causis* IV. The Arabic unit has 13 windows, the Latin units 9
+and 7; distinct windows prefer each Latin unit, but global competition
+against other chapters is too strong for the previous filter. Reciprocal
+unit-CSLS already identifies chapters III and V on both sides. A separate
+experimental rule, `semantic_bracket_support.py`, exploits this narrow
+context without changing the existing reciprocal or length-aware result:
+
+- Require an exact interior 1:2 or 2:1 gap between consecutive reciprocal
+  anchors, both with positive bidirectional unit margins; reject crossed
+  anchors and occupied endpoints outside the proposed block.
+- Orient to 1:2 and require strict, distinct per-member window winners,
+  positive gain from the union over either singleton, contrast against
+  the two flanking anchors in both directions, bounded global loss of
+  each split member, and an absolute mean cosine floor. Do not equate
+  fitted confidence with a calibrated probability.
+- Do not fill terminal gaps, force arbitrary cardinalities, infer
+  omissions from missing IDs, or add Cartesian links to 2:2 blocks.
+  Order is now an explicit additional signal, not universally applicable.
+  Model/production reader defaults remain unchanged.
+
+On the four already examined development works, synthetic stresses and
+cross-work controls, select from 729 combinations against the frozen
+previous length-aware extension. Prioritize recovery of the two IV links
+and then total correct links, subject to *no additional false or absent
+edges in every scenario*. The frozen rule uses anchor margin >0, at least
+15% strict distinct winners per split member, union gain >.001, positive
+flank margin, mean global loss ≤.006 and per-member mean cosine ≥.80.
+All 729 combinations passed the relative development safety screen;
+the chosen rule recovers IV's two links and two further correct edges.
+Across 41 development scenarios (including reversal and cross-work),
+reciprocal / previous / new results are 239 / 264 / 268 of 311 correct,
+26 / 26 / 26 wrong; split correct 40 / 65 / 69 of 88. On intact
+*Causis*, 24 → 26/32, zero wrong before and after; IV 0 → 2/2.
+This targeted development replay is not independent confirmation.
+
+Fresh, frozen-rule qualification is sourced from:
+
+- ALCorpus *On Plants* II: full chapters, paragraph 206 crosses chapter
+  II.6/II.7; three edges in the actual partial 2:2 relationship. IDs 194
+  and 196 are unknown on the other side, not labelled omissions.
+- ALCorpus Alcabitius *Introduction to Astrology*: chapter excerpts,
+  Latin prologue contains I.2–4 and the following chapter starts I.5.
+  This is a genuine terminal split, outside the two-sided bracket rule.
+  Both ALCorpus natural boundaries are previously untested portions of
+  known works, **not independent authors**.
+- ALCorpus Zahel *On Elections* and al-Battani *On the Stars*: two
+  previously unexamined authors/works, corresponding printed heading
+  topics/ordinals; first 128 reading words per chapter, fixed before
+  scoring to bound CPU. The headers are removed from encoder input.
+  Simulated merges and omissions on these panels are not historical gold.
+- Independent STEPBible TVTMS (Tyndale House Cambridge/STEPBible.org,
+  CC BY 4.0, pinned revision) specifies genuine subdivisions at Job
+  16:4, Numbers 20:28 and Amos 6:10. The eBible.org Van Dyck and
+  Clementine Vulgate public-domain witnesses match the conditional
+  chapter-final counts. Isaiah 45 is withheld because the actual Latin
+  edition has 25 not the required 26 verses. These verse panels use
+  eight-word windows instead of 32; this is short-span domain transfer,
+  not a human word alignment gold standard. The reference convention
+  is checked prior to encoding, not given to retrieval.
+
+Source hashes, edition credits, exact reference memberships and input
+hashes: [ALCorpus source audit](benchmarks/alcorpus-bracket-source-audit.json)
+and [Bible source audit](benchmarks/bible-bracket-source-audit.json).
+No source text, model weights, or cached embeddings enter Git or store
+assets. ALCorpus remains local Tier B only.
+
+Freeze and reproduce (the original four development panels/caches as
+above; download the witness URLs at the pinned revisions in the two
+audits, and the eBible VPL ZIPs from their edition links):
+
+```sh
+python tool/prepare_natural_boundary_panels.py /tmp/local-tei /tmp/ari06
+python tool/prepare_bible_boundary_panels.py /tmp/local-bible /tmp/ari06
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_bracket_support.py development /tmp/ari06 > /tmp/bracket-dev.json
+# Encode every new panel using the pinned existing E5-small encoder.
+for name in plants-ii alcabitius-boundary zahel-elections albat-stars bible-job16 bible-num20 bible-amos6; do
+  /tmp/tatoeba-encode "/tmp/ari06/$name/encoding.json" /path/to/e5-small.gguf "/tmp/ari06/$name-vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_bracket_support.py qualification /tmp/ari06 --development-receipt /tmp/bracket-dev.json
+```
+
+See [development receipt](benchmarks/alcorpus-bracket-development.json)
+and [qualification receipt](benchmarks/alcorpus-bracket-qualification.json).
+
+| Fresh panels (56 scenarios, including 4 cross-work negatives) | Gold edges | Reciprocal correct / wrong | Previous correct / wrong | With bracket correct / wrong |
+|---|---:|---:|---:|---:|
+| *On Plants* II | 39 | 32 / 4 | 32 / 4 | 32 / 4 |
+| Alcabitius boundary | 20 | 18 / 2 | 20 / 2 | 20 / 2 |
+| Zahel chapter openings | 87 | 58 / 12 | 63 / 12 | 63 / 12 |
+| al-Battani chapter openings | 73 | 41 / 5 | 41 / 5 | 41 / 5 |
+| Job 16 | 36 | 10 / 18 | 10 / 18 | 10 / 18 |
+| Numbers 20 | 32 | 10 / 11 | 10 / 11 | 10 / 11 |
+| Amos 6 | 36 | 22 / 8 | 22 / 8 | 22 / 8 |
+| Cross-work negative panels | 0 | 0 / 16 | 0 / 16 | 0 / 16 |
+| **Total** | **323** | **191 / 76** | **198 / 76** | **198 / 76** |
+
+The frozen previous rule transfers to the genuine Alcabitius opening:
+intact 5→6/6 correct, both prologue/chapter edges recovered (1→2/2),
+zero wrong. Zahel synthetic challenges provide the other five added
+correct edges. Overall split recall 33→40/102, with unchanged false and
+absent-direction edge counts in every scenario. The new bracket rule
+had only three eligible geometric gap candidates across the entire
+fresh panel collection, and abstained on all three. It independently
+passes the relative safety check but **does not independently qualify
+for improved recall**. The reciprocal baseline's errors remain, notably
+on the short Arabic–Latin Biblical verse tests, where no real split
+edges were recovered; no tuning on those results. All 896 fresh vectors
+completed without truncation. No production promotion.
+
+Next: develop a *partial 2:2 boundary bridge* using simulated boundary
+shifts with known memberships on already examined works, not full
+Cartesian expansion; separately test terminal gaps and weaker-anchor
+cases. Compare diacritic-preserving and normalized Arabic inputs and
+short-span versus chapter embeddings on these now-examined verse
+panels, then reserve new TVTMS passages/independently mapped texts for
+a further frozen qualification. Consider utilizing verified explicit
+editorial reference layers separately from semantic matching; never
+count reference-based alignments as semantic benchmark gains.
