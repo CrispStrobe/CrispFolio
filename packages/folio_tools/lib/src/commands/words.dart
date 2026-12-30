@@ -600,6 +600,9 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _hundredsAndThousands.containsKey(previous) &&
       token >= 2 &&
       _quantifiers.contains(words.value(token - 2));
+  final outer = token + 1 < pack.tokenCount && words.value(token + 1) == 'كل';
+  final modifierOfQuantified =
+      token >= 2 && words.value(token - 2) == 'كل' && forms.first['pos'] == 'adj';
   final quantified = _quantifiers.contains(source) || _quantifiers.contains(previous);
   final definite = source.startsWith('ال');
   final phraseStart = _constructPreps.containsKey(source)
@@ -628,7 +631,10 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _among.containsKey(source);
   final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (!counted &&
+  if (!outer &&
+      !modifierOfQuantified &&
+      source != 'القبلة' &&
+      !counted &&
       !quantified &&
       !clause &&
       phraseStart == null &&
@@ -665,13 +671,27 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
-  if ((counted || (source == 'من' && token >= 2 && words.value(token - 2) == 'وكل')) &&
+  if (source == 'القبلة') {
+    final rank = _prayerDirection(pack, token, forms, joined);
+    if (rank >= 0) return rank;
+  }
+  if (_constructPreps.containsKey(source) &&
+      joined(token) &&
+      joined(token + 1) &&
+      words.value(token + 2) == 'كل') {
+    final rank = _quantifierReading(pack, token, forms, token + 2, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
+  if ((counted ||
+          modifierOfQuantified ||
+          (source == 'من' && token >= 2 && words.value(token - 2) == 'وكل')) &&
       joined(token - 2) &&
       joined(token - 1)) {
     final rank = _quantifierReading(pack, token, forms, token - 2, joined, neighbor);
     if (rank >= 0) return rank;
   }
   if (quantified ||
+      (outer && joined(token)) ||
       (_constructPreps.containsKey(source) &&
           joined(token) &&
           _quantifiers.contains(words.value(token + 1)))) {

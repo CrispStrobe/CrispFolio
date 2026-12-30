@@ -91,6 +91,41 @@ void main() {
       {'diac': 'فِي', 'pos': 'prep'},
     ],
   );
+  test('nested genitives require a governor and respect selected tanwin', () {
+    const book = (
+      'كتاب',
+      [
+        {'diac': 'كِتَابٍ', 'lex': 'كِتَاب', 'pos': 'noun', 'cas': 'g'},
+        {'diac': 'كِتَابِ', 'lex': 'كِتَاب', 'pos': 'noun', 'cas': 'g'},
+      ],
+    );
+    final p = _phrase([inside, book, every, town]);
+    expect(
+      [for (var i = 0; i < 4; i++) first(p, i)['diac']],
+      ['فِي', 'كِتَابِ', 'كُلِّ', 'بَلْدَةٍ'],
+    );
+    expect(first(p, 1, modern: true)['diac'], 'كِتَابٍ');
+    expect(first(Pack.open(withReading(p, [1], 'كِتَابٍ')), 3)['diac'], 'بَلْدَةٌ');
+    expect(first(_phrase([book, every, town]), 1)['diac'], 'كُلٍّ');
+  });
+
+  test('direction requires context and preserves a chosen kiss reading', () {
+    const direction = (
+      'القبلة',
+      [
+        {'diac': 'القبلَةِ', 'lex': 'قبلة', 'pos': 'noun_prop', 'cas': 'g'},
+        {'diac': 'القُبْلَةِ', 'lex': 'قُبْلَة', 'pos': 'noun', 'cas': 'g'},
+        {'diac': 'القِبْلَةِ', 'lex': 'قِبْلَة', 'pos': 'noun', 'cas': 'g'},
+      ],
+    );
+    final words = [_literal('جهة'), direction];
+    final p = _phrase(words);
+    expect(first(p, 1)['lex'], 'قِبْلَة');
+    expect(first(Pack.open(withReading(p, [1], 'القُبْلَةِ')), 1)['lex'], 'قُبْلَة');
+    expect(first(_phrase(words, after: '، '), 1)['pos'], 'noun_prop');
+    expect(first(_phrase([_literal('أثر'), direction]), 1)['pos'], 'noun_prop');
+  });
+
   test('a quantified phrase moves tanwin to its indefinite complement', () {
     final p = _phrase([inside, every, town]);
     expect(first(p, 0)['diac'], 'فِي');

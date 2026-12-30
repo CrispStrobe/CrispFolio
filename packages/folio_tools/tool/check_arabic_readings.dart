@@ -524,6 +524,11 @@ void main(List<String> args) {
 
   // Assess whole phrases, including identical spellings of relative pronouns.
   const quantified = {
+    261: 'عَنْ عَقِيدَةِ كُلِّ فِرْقَةٍ',
+    2674: 'بِإِنْكَارِ كُلِّ عِلْمٍ مَنْسُوبٍ',
+    4917: 'إِلَى غَيْرِ القِبْلَةِ',
+    6017: 'عَنْ غَيْرِ اللَّٰهِ',
+    9458: 'عَلَى رَأْسِ كُلِّ مِئَةٍ',
     180: 'وَكُلُّ فَرِيقٍ',
     185: 'وَكُلُّ حِزْبٍ',
     250: 'فِي كُلِّ مَظْلِمَةٍ',
@@ -566,4 +571,24 @@ void main(List<String> args) {
   }
   stdout.writeln('Quantified phrases ${quantified.length}, classical $quantifiedCorrect');
   if (quantifiedCorrect != quantified.length) exitCode = 1;
+
+  const direction = {4895: 'n', 4910: 'g', 4919: 'g', 4977: 'g', 4997: 'g', 5005: 'g'};
+  var correctDirections = 0;
+  for (final entry in direction.entries) {
+    final token = entry.key;
+    final reading = arabicReadingPreview(
+      book,
+      token,
+      decodeArabicCandidates(layer.value(token)),
+    ).reading;
+    if (reading?['lex'] == 'قِبْلَة' &&
+        reading?['pos'] == 'noun' &&
+        reading?['cas'] == entry.value) {
+      correctDirections++;
+    } else {
+      stderr.writeln('#$token expected direction of prayer, got $reading');
+    }
+  }
+  stdout.writeln('Prayer direction ${direction.length}, classical $correctDirections');
+  if (correctDirections != direction.length) exitCode = 1;
 }
