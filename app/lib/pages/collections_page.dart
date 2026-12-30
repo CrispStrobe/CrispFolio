@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -6,10 +7,12 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/catalogue_cache.dart';
 import '../data/corpus.dart';
+import '../data/notices.dart';
 import '../data/shelf.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
+import '../parts/save_file.dart';
 import '../parts/status_bar.dart';
 import '../words/words.dart';
 import 'authors_page.dart';
@@ -84,10 +87,12 @@ class CollectionsPage extends StatefulWidget {
 }
 
 typedef _Listed = List<(Collection, List<Work>)>;
+typedef _MetadataOffer = (CatalogueEntry, String?, String?, String?, String?);
 
 class _CollectionsPageState extends State<CollectionsPage> {
   late Future<SourceIndexes> _all;
   bool? _restricted;
+  bool _exportingMetadata = false;
 
   @override
   void didChangeDependencies() {
@@ -600,6 +605,44 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
+  Widget _metadataExportButton(List<_MetadataOffer> found, {required bool partial}) => Builder(
+    builder: (context) => TextButton.icon(
+      onPressed: found.isEmpty || _exportingMetadata
+          ? null
+          : () => _saveMetadata(context, found, partial: partial),
+      icon: const Icon(Icons.download),
+      label: Text('${tr('Export')} (TSV)'),
+    ),
+  );
+
+  Future<void> _saveMetadata(
+    BuildContext buttonContext,
+    List<_MetadataOffer> found, {
+    required bool partial,
+  }) async {
+    final shelf = ShelfScope.of(context);
+    final box = buttonContext.findRenderObject() as RenderBox?;
+    final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
+    setState(() => _exportingMetadata = true);
+    try {
+      final tsv = exportCatalogueMetadataTsv(
+        [
+          for (final (entry, _, _, _, collection) in found)
+            CatalogueMetadataRow(entry.info(), collectionId: collection),
+        ],
+        forStore: _restricted != false,
+      );
+      final name = partial ? 'corpus-metadata-partial.tsv' : 'corpus-metadata.tsv';
+      if (await saveFile(name, utf8.encode(tsv), from: from)) {
+        shelf.notices.say(tr('{0} is ready', [name]));
+      }
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    } finally {
+      if (mounted) setState(() => _exportingMetadata = false);
+    }
+  }
+
   Widget _list(BuildContext context, SourceIndexes indexes, List<CatalogueEntry> catEntries) {
     final all = indexes.available;
     const sides = EdgeInsets.symmetric(horizontal: 20);
@@ -639,7 +682,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ],
       );
     }
-    final found = <(CatalogueEntry entry, String? from, String? note, String? group)>[];
+    final found = <_MetadataOffer>[];
     if (_collectionId == null || _collectionId == _catalogueFilterId) {
       for (final e in catEntries) {
         final info = e.info();
@@ -647,7 +690,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
-        found.add((e, tr('Catalogue'), arabicMarkLabel(info.language, info.id, _coverage), null));
+        found.add((
+          e,
+          tr('Catalogue'),
+          arabicMarkLabel(info.language, info.id, _coverage),
+          null,
+          null,
+        ));
       }
     }
     if (_collectionId != _catalogueFilterId) {
@@ -663,6 +712,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
             widget.collection == null ? trMessage(c.title) : null,
             [?arabicMarkLabel(w.language, w.id, _coverage), ?w.description].join(' · '),
             w.group,
+            c.id,
           ));
         }
       }
@@ -670,7 +720,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
-      for (final (entry, _, note, group) in found) {
+      for (final (entry, _, note, group, _) in found) {
         groups.putIfAbsent(group ?? '', () => []).add((entry, note));
       }
       final theme = Theme.of(context).textTheme;
@@ -690,6 +740,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
               style: theme.bodySmall,
             ),
           ),
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: _metadataExportButton(found, partial: indexes.missing.isNotEmpty),
+          ),
           for (final MapEntry(key: group, value: items) in groups.entries) ...[
             if (group.isNotEmpty)
               Padding(
@@ -708,7 +762,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       itemCount: found.length + 1,
       itemBuilder: (context, i) {
         if (i > 0) {
-          final (entry, from, note, _) = found[i - 1];
+          final (entry, from, note, _, _) = found[i - 1];
           return OfferTile(
             entry,
             key: ValueKey(entry.info().id),
@@ -721,12 +775,18 @@ class _CollectionsPageState extends State<CollectionsPage> {
         final words = FolioWords.of(context);
         return Padding(
           padding: const EdgeInsets.only(bottom: 4),
-          child: Text(
-            [
-              words.plural(found.length, '1 work', '{0} works'),
-              if (widget.collection case final c?) ...[words.message(c.about), c.credit],
-            ].join(' · '),
-            style: Theme.of(context).textTheme.bodySmall,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
+                [
+                  words.plural(found.length, '1 work', '{0} works'),
+                  if (widget.collection case final c?) ...[words.message(c.about), c.credit],
+                ].join(' · '),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+              _metadataExportButton(found, partial: indexes.missing.isNotEmpty),
+            ],
           ),
         );
       },
