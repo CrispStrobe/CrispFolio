@@ -1491,6 +1491,7 @@ const french = {
   // A word
   'Hide the sentence': 'Masquer la phrase',
   'Role unspecified': 'Rôle indéterminé',
+  'Possible agreement with {0} ({1})': 'Accord possible avec {0} ({1})',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
   'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.': 'La ponctuation et les abréviations des références déterminent les limites de phrase. Les macrons indiquent les longueurs communes à toutes les lectures. Les gloses proviennent de la lecture choisie et des dictionnaires locaux.',

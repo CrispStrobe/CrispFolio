@@ -22,6 +22,51 @@ bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
   return nautical.where(has).take(2).length == 2;
 }();
 
+/// A possible agreement for one reading, kept separate from lexical features.
+/// With a syntax prediction, [head] is the aligned noun token in the pack.
+/// Pass -1 to abstain when the model gives no usable modifier attachment.
+({String gender, int noun})? latinGenderHint(
+  Pack pack,
+  int token,
+  LatinReading reading, {
+  int? head,
+}) {
+  final tags = reading.features.split('|');
+  if (reading.pos != 'adj' && !tags.contains('VerbForm=Part')) return null;
+  final gender = tags.where((t) => t.startsWith('Gender=')).firstOrNull;
+  if (gender != null && gender != 'Gender=Com') return null;
+  final grammaticalCase = tags.where((t) => t.startsWith('Case=')).firstOrNull;
+  final number = tags.where((t) => t.startsWith('Number=')).firstOrNull;
+  if (grammaticalCase == null || number == null) return null;
+  final passage = pack.passageOf(token);
+  final words = pack.layer('text')!, after = pack.layer('after')!;
+  ({String gender, int noun})? hint;
+  for (final n in [token - 1, token + 1]) {
+    if (head != null && head != n) continue;
+    if (n < pack.start(passage) || n >= pack.end(passage)) continue;
+    if (after.value(n < token ? n : token).trim().isNotEmpty) continue;
+    final candidates = latinReadings(words.value(n));
+    // Offline, require a noun even before considering the adjective.
+    if (head == null && candidates.firstOrNull?.pos != 'noun') continue;
+    final genders = <String?>{};
+    for (final noun in candidates) {
+      if (noun.pos != 'noun') continue;
+      final features = noun.features.split('|');
+      if (!features.contains(grammaticalCase) || !features.contains(number)) continue;
+      genders.add(features.where((t) => t.startsWith('Gender=')).firstOrNull);
+    }
+    if (genders.isEmpty) continue;
+    if (genders.length != 1 || hint != null) return null;
+    final value = genders.single;
+    if (value == null || !const {'Gender=Masc', 'Gender=Fem', 'Gender=Neut'}.contains(value)) {
+      return null;
+    }
+    if (gender == 'Gender=Com' && value == 'Gender=Neut') return null;
+    hint = (gender: value, noun: n);
+  }
+  return hint;
+}
+
 /// Phrase cues stay inside a passage. For lowercase maria only, the
 /// edition vocabulary can break a tie. Standalone lookup stays unchanged.
 List<LatinReading> latinReadingsAt(

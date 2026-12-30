@@ -48,7 +48,8 @@ Results and reproduction commands are in [Latin analysis across editions](docs/L
 
 - [x] **LAT-07d Morphology transfer.** [Two further works](docs/LATIN_AUTHORS.md) with 13,910 tagged words, screened against prior samples and the 87 listed expansion sources. Keep these and LAT-07b outside rule selection. Earlier syntax and teacher training exposure remains unverified.
 - [x] **LAT-08 Candidate coverage.** [Gap audit and pronoun paradigms](docs/LATIN_CANDIDATES.md) raised strict candidate coverage from 47,318 to 49,556 of 71,261. Ennius regression results were unchanged. The Sabellicus replay gained 276 complete candidates.
-- [ ] **LAT-09 Gender and agreement.** Separate underspecified inflections, common gender and contextual agreement on development texts. Keep explicit conflicts visible and reserve material with relevant labels before evaluating changes.
+- [x] **LAT-09 Gender and agreement.** [Gender audit and sentence hints](docs/LATIN_GENDER.md) distinguish missing gender, compatible common forms and explicit conflicts. Offline hints matched 800 of 882 scored genders and 43 of 46 in the reserved Ennius sample. Hints stay outside strict scores.
+- [ ] **LAT-10 Case discrepancies.** Classify the 1,450 single-field case discrepancies on the development corpora. Separate syncretic forms, annotation conventions and missing inflections before changing paradigms.
 
 Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
 
