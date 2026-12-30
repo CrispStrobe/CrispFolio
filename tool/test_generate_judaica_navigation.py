@@ -38,13 +38,17 @@ class JudaicaNavigationTests(unittest.TestCase):
 
     def test_otzar_bible_projection_and_abstention(self):
         approved = nav.approved_otzar_bible(nav.TOOL)
-        self.assertEqual(len(approved), 30)
+        self.assertEqual(len(approved), 42)
         for rid, (edition, fields) in approved.items():
             self.assertEqual(self.editions[rid], edition)
             self.assertNotIn(rid, "|".join(self.pairs))
         self.assertEqual([x[1][2] for x in approved.values() if x[1][2]], ["ISA.36.30"])
         report=nav.read("otzar_bible_links")
-        self.assertEqual(sum(r["matched_segments"] for r in report["editions"]), 28970)
+        malbim = [r for r in report["editions"] if r["batch"] == "otzar_licensed"]
+        self.assertEqual(len(malbim), 12)
+        self.assertEqual(sum(r["matched_segments"] for r in malbim), 1590)
+        self.assertTrue(all(not r["unmatched_verses"] for r in malbim))
+        self.assertEqual(sum(r["matched_segments"] for r in report["editions"]), 30560)
 
     def test_reader_metadata(self):
         for tier in ("a", "b"):
