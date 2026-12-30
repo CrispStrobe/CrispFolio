@@ -38,7 +38,7 @@ class JudaicaNavigationTests(unittest.TestCase):
 
     def test_otzar_bible_projection_and_abstention(self):
         approved = nav.approved_otzar_bible(nav.TOOL)
-        self.assertEqual(len(approved), 42)
+        self.assertEqual(len(approved), 43)
         for rid, (edition, fields) in approved.items():
             self.assertEqual(self.editions[rid], edition)
             self.assertNotIn(rid, "|".join(self.pairs))
@@ -48,7 +48,12 @@ class JudaicaNavigationTests(unittest.TestCase):
         self.assertEqual(len(malbim), 12)
         self.assertEqual(sum(r["matched_segments"] for r in malbim), 1590)
         self.assertTrue(all(not r["unmatched_verses"] for r in malbim))
-        self.assertEqual(sum(r["matched_segments"] for r in report["editions"]), 30560)
+        job = next(r for r in report["editions"]
+                   if r["reader_id"] == "otzar-etext-a.sefaria-otz-e1fe96f96c62")
+        self.assertEqual((job["book"], job["matched_segments"], job["matched_verses"]),
+                         ("JOB", 1183, 1017))
+        self.assertEqual(job["unmatched_verses"], [])
+        self.assertEqual(sum(r["matched_segments"] for r in report["editions"]), 31743)
 
     def test_reader_metadata(self):
         for tier in ("a", "b"):

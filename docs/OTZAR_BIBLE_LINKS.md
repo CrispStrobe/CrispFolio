@@ -19,6 +19,13 @@ Native comment references and bookmarks remain unchanged; the existing Bible
 study index offers forward and reverse navigation. The source addresses are
 structural evidence, not a human-reviewed semantic or word alignment.
 
+The Warsaw 1876 Hebrew *Chelkat Mechokek on Job* by Moses Alshikh
+(`otzar-etext-a.sefaria-otz-e1fe96f96c62`) is also linked. Its
+[immutable Sefaria payload in the dataset](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/b22ac163f6408d454261717833cb28683a83a3dc)
+supplied 1,183 commentary segments across 1,017 verse addresses, all matched
+against the existing WLC verse inventory. The reader keeps the commentary's
+chapter, verse and comment addresses in both directions.
+
 Future editions can use this workflow when their official source index has
 the same explicit chapter/verse/comment mapping and an active verified
 receipt. Re-run:

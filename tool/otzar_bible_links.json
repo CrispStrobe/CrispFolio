@@ -594,6 +594,20 @@
       "matched_segments": 616,
       "matched_verses": 616,
       "unmatched_verses": []
+    },
+    {
+      "reader_id": "otzar-etext-a.sefaria-otz-e1fe96f96c62",
+      "batch": "otzar_historical",
+      "revision": "b22ac163f6408d454261717833cb28683a83a3dc",
+      "source_sha256": "f50beb6fcb4104ceff4bd2d60f29ca4094ff879f2561862a1e04849d8bf5c212",
+      "book": "JOB",
+      "source_url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Alshich/Writings/Chelkat%20Mechokek%20on%20Job/Hebrew/Chelkat%20Mechokek%2C%20Warsaw%201876.json",
+      "version": "Chelkat Mechokek, Warsaw 1876",
+      "language": "he",
+      "source_segments": 1183,
+      "matched_segments": 1183,
+      "matched_verses": 1017,
+      "unmatched_verses": []
     }
   ]
 }

@@ -108,3 +108,15 @@ The [29-lead audit](../tool/scholarly_etext_dbnl-further_audit.json) approves 16
 The batch contains 2,098,814 source body whitespace units including inline historical notes, 4,928,665 compressed bytes, and replayed to 235,403 passages / 1,733,090 reader tokens. [Publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52814713698) succeeded at [immutable HF revision 5e95b6576ad3a5025033374e1f77eeb1604a4edb](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/5e95b6576ad3a5025033374e1f77eeb1604a4edb), independently read back against the original local sources and full catalogue. The regenerated reader index preserves all previous rows; the 16 actual reader entries and hash-rejection checks passed before activation.
 
 The [early-modern follow-up audit](../tool/scholarly_etext_dbnl-early-modern_audit.json) separately approves four more diplomatic transcriptions, including one Latin original and two explicitly labelled historical Dutch translations. All four were published at [Hugging Face revision `5ee259aa`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/5ee259aaec1e967de09fd89eee766673860f0621), independently checked against the exact upstream XML, reuse notices, remote catalogue, manifest and receipt, then added to the reader. The [publication pins](../tool/scholarly_etext_dbnl-early-modern_published.json) record one Latin, two Middle Dutch and one Dutch edition.
+
+
+## Recovered Middle English readings
+
+Eighteen selections from twelve source XML files were published at
+[Hugging Face revision `40a9317d`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/40a9317d5a98d791dd323c249d5140b5022f5d32).
+The [edition audit](../tool/scholarly_etext_cme-recovered_audit.json) records
+the individual grants and source selection. Exact publisher bytes, the
+dataset catalogue and manifest, and the [publication receipt](../tool/scholarly_etext_cme-recovered_receipt.json)
+were checked independently. The [pinned editions](../tool/scholarly_etext_cme-recovered_published.json)
+reopened through the actual reader importer as 57,759 passages and 521,304
+tokens. Separate print editions and readings remain separately identified.
