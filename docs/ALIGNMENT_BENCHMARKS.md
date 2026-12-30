@@ -2091,3 +2091,93 @@ python tool/prepare_avicenna_generation.py /tmp/local-tei /tmp/ari06/avic-genera
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py development /tmp/ari06 > /tmp/length-dev.json
 OPENBLAS_NUM_THREADS=1 python tool/benchmark_length_support.py qualification /tmp/ari06 --development-receipt /tmp/length-dev.json
 ```
+
+### Whole-excerpt comparability veto (Dec 30)
+
+Do not assume that a reciprocal nearest neighbor means the two candidate
+pools overlap: CSLS produces high-ranking competitors even on unrelated
+excerpts. The earlier overlap gate only vetoed *new* split proposals;
+baseline false edges could remain. The standalone
+`semantic_excerpt_comparability.py` instead takes balanced unit-level
+window scores and counts distinct strict reciprocal CSLS anchors, requiring
+a raw score floor, both global runner-up margins, and count and fraction
+of the smaller pool. It is independent of positions, reference labels,
+and the path solver. A failing gate drops every candidate link; a passing
+gate leaves the existing baseline untouched and may enable the unchanged
+prior size-aware split extension (raw floor .84, outside margin .01,
+member coverage .5). This is not a calibrated overlap probability.
+Singleton pools have no reciprocal runner-up evidence and abstain.
+
+Development reuses already examined Arabic–Latin *Liber de causis*,
+Abū Maʿšar's *Abbreviation of the Introduction*, and Aristotle's
+*Meteorology*, with exact pinned vector/input provenance. Fourteen
+fixed scenarios per work include both-side omissions, merges, reversals,
+permutations, offset excerpts and disjoint controls. Classify structural
+overlap by editorial membership **only after scoring**; the natural
+*Liber de causis* split can make some nominal even/odd controls overlap.
+Cross-work controls are identity negatives, not adjudicated passage nulls.
+Of 450 fixed policies, ten pass development. Freeze raw floor 0, strict
+CSLS margin .005, at least three anchors and at least 10% of the smaller
+pool. All 32 overlapping development scenarios pass; all ten actual
+disjoint scenarios and all six different-work comparisons veto, while
+all three same-work comparisons pass. No correct development baseline
+links lost.
+
+Fresh Latin–English qualification: Suetonius *Divus Julius*, first 16
+shared numbered chapters, Maximilian Ihm and Alexander Thomson/J. Eugene
+Reed, pinned Perseus canonical-latinLit revision
+`b90cd90b1721c76bbf692540a9d006a2373c1e8a`. Both digital
+editions individually declare CC BY-SA 4.0, exact bytes and Git blobs
+verified. Exclude notes, lost-text markers and deleted readings; expand
+abbreviations and keep corrected readings. The additional English
+appendix is not a reviewed omission and is outside this sample.
+No source text or vectors are committed. The initial local vector prefix
+(142 real untruncated E5 windows) was scored before reading the remaining
+Arabic–Latin work-identity results, using the same frozen policy.
+
+| Panel | Gold edges | Reciprocal correct / wrong | Veto correct / wrong | Veto + extension correct / wrong |
+|---|---:|---:|---:|---:|
+| Examined Arabic–Latin development | 446 | 342 / 33 | 342 / 9 | 343 / 9 |
+| Unseen Suetonius qualification | 129 | 119 / 11 | 119 / 1 | 127 / 1 |
+
+Latin qualification retains every overlapping scenario and rejects all
+four disjoint controls. The extension adds eight correct edges (including
+eight additional split edges) without extra wrong or absent-direction
+edges in any scenario, recovering 127/129 reference-membership edges,
+98.4% recall versus 92.2% for reciprocal CSLS. The one remaining wrong
+edge means neither exhaustive omission safety nor independent word-level
+accuracy has been established. Scenario counts reuse the same 16
+chapters, not independent trials.
+
+Fresh Arabic–Latin work-identity qualification uses four previously unexamined
+ALCorpus v0.4.0 pairs: Alexander of Aphrodisias (*On the Senses*),
+al-Fārābī (*On the Intellect*), al-Kindī (*On Sleep and Dreams*), and
+Sahl ibn Bishr (*On Elections*). All eight source witnesses are hash-pinned
+and individually audited for CC BY-SA 4.0. Without shared numbered passage
+addresses, each work is independently partitioned into eight contiguous
+groups and sampled with up to six 32-word windows per group. These are
+identity controls, not passage-level or independently adjudicated gold.
+The frozen veto accepts 2/4 same-work pairs (Alexander and al-Kindī)
+and 0/12 different-work pairs. It incorrectly rejects al-Fārābī and Sahl,
+each with two supported anchors instead of three. The complete 526-window
+run contains no truncated vectors and reproduces the Latin results exactly.
+**Overall qualification fails** despite structural qualification passing.
+Do not retune on these held-out cases; develop relative or multi-scale
+coverage evidence on separate works and qualify on a further untouched
+set. No production default promotion.
+
+The opt-in research-only Dart wrapper (`tool/semantic_excerpt_veto.dart`)
+uses the existing exact bounded-memory CSLS primitive. It preflights
+2*n*m + min(n,m) score calls, makes at most one extra raw similarity
+call per reciprocal anchor, and never materializes a dense matrix.
+Guard and score-call budgets fail closed; tested on 80 deterministic
+permutation/transpose trials, ties, singleton and both budgets.
+Python and Dart gate decisions, supported counts, and surviving edges
+agree exactly on 51 real development matrices and 14 Latin qualification
+matrices; the full qualification agrees on all 30 matrices (including 16 Arabic–Latin
+identity comparisons). No production reader behavior changes.
+
+Receipts: [development](benchmarks/excerpt-comparability-development.json),
+[Latin qualification](benchmarks/excerpt-comparability-latin-qualification.json),
+[full qualification](benchmarks/excerpt-comparability-qualification.json),
+[qualification source audit](benchmarks/excerpt-comparability-source-audit.json).

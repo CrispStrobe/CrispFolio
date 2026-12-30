@@ -1,0 +1,135 @@
+{
+  "latin": {
+    "work": "Suetonius, Divus Julius",
+    "repository": "PerseusDL/canonical-latinLit",
+    "revision": "b90cd90b1721c76bbf692540a9d006a2373c1e8a",
+    "licence": "CC-BY-SA-4.0",
+    "witnesses": {
+      "la": {
+        "file": "phi1348.abo011.perseus-lat2.xml",
+        "bytes": 115147,
+        "sha256": "1c5bed719c5f27248406c44f031dafeec2f936aa5bbefec1ad665b2bd9eccb54",
+        "gitBlob": "69c11e05770b504c2fab1264f076e533f2b399bc",
+        "editors": [
+          "Maximilian Ihm",
+          "Maximilian Ihm"
+        ]
+      },
+      "en": {
+        "file": "phi1348.abo011.perseus-eng2.xml",
+        "bytes": 193348,
+        "sha256": "3f858d88b8e6ce07cde29c79bcd0badea0e9b10108d7697769ce1c709c5ebc05",
+        "gitBlob": "ad2964aee61715dc4f431e26222aedb2ade302ed",
+        "editors": [
+          "Alexander Thomson",
+          "J. Eugene Reed",
+          "Alexander Thomson"
+        ]
+      }
+    },
+    "referenceIds": [
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9",
+      "10",
+      "11",
+      "12",
+      "13",
+      "14",
+      "15",
+      "16"
+    ],
+    "referenceType": "Common editorial chapter proxies; not adjudicated spans"
+  },
+  "arabic": {
+    "source": "Arabic and Latin Corpus v0.4.0",
+    "mirrorRevision": "367369bf22532f512d5437ff9c759f08babc27b6",
+    "doi": "10.5281/zenodo.21065898",
+    "licence": "CC-BY-SA-4.0",
+    "works": {
+      "alcorpus-alex-sens": {
+        "ar": {
+          "id": "alcorpus-alex-sens.ar",
+          "sha256": "5d2977c88ee96d7175e31ffbd7bd868d0281edb728e08821ef5a5e74d9248236",
+          "bytes": 28855,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Alexander of Aphrodisias, Die arabische \u00dcbersetzung der Schrift des Alexander von Aphrodisias \u00fcber die Sinneswahrnehmung, ed. and transl. Hans-Jochen Ruland (G\u00f6ttingen, 1978) [Nachrichten d. Akademie d. Wissenschaften in G\u00f6ttingen, phil.-hist. Kl. 1978/5].; MS Escorial, RBMSL, \u00e1r. 798, T.II.2.; Alexander of Aphrodisias, De sensu et sensato, in: Gabriel Th\u00e9ry, Autour du d\u00e9cret de 1210: II. Alexandre d\u2019Aphrodise (Kain, 1926), pp. 86\u201391.; transcribed by: Azzam Hasan",
+          "fullWindows": 59,
+          "sampledWindows": 48
+        },
+        "la": {
+          "id": "alcorpus-alex-sens.la",
+          "sha256": "8d3b22c568f42581b35284276a8dde8f74035d671e6f8207778e1ee3f16eeba5",
+          "bytes": 20771,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Alexander of Aphrodisias, De sensu et sensato, in: Gabriel Th\u00e9ry, Autour du d\u00e9cret de 1210: II. Alexandre d\u2019Aphrodise (Kain, 1926), pp. 86\u201391.; MS Paris, BnF, lat. 16602.; translated by: Gerard of Cremona; transcribed by: Carolin Helmer",
+          "fullWindows": 71,
+          "sampledWindows": 48
+        }
+      },
+      "alcorpus-fara-int": {
+        "ar": {
+          "id": "alcorpus-fara-int.ar",
+          "sha256": "7ad45d592ef8b16de289aef05e35f52138e4b8e3476f11e12a42fe062a995ce4",
+          "bytes": 41593,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-F\u0101r\u0101b\u012b (Alfarabi), Ris\u0101la f\u012b l-\u02bfAql, ed. Maurice Bouyges (Beirut, 1938).; transcribed by: Kaddour Alkassem; and: Samer Alsaj; and: Azzam Hasan",
+          "fullWindows": 111,
+          "sampledWindows": 48
+        },
+        "la": {
+          "id": "alcorpus-fara-int.la",
+          "sha256": "1bc8577d18d22b2aaab176a099c0c259635cf4cb084283705927be40762c9ba0",
+          "bytes": 36774,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; \u00c9tienne Gilson, \u2018Les sources gr\u00e9co-arabes de l\u2019Augustinisme Avicennisant\u2019, in: Archives d\u2019histoire doctrinale et litt\u00e9raire du Moyen \u00c2ge 4 (1929), pp. 5\u2013149, here pp. 115\u2013126.; al-F\u0101r\u0101b\u012b (Alfarabi), Ris\u0101la f\u012b l-\u02bfAql, ed. Maurice Bouyges (Beirut, 1938).; translated by: anonymous, surely Dominicus Gundisalvi; transcribed by: Carolin Helmer",
+          "fullWindows": 128,
+          "sampledWindows": 48
+        }
+      },
+      "alcorpus-kindi-som": {
+        "ar": {
+          "id": "alcorpus-kindi-som.ar",
+          "sha256": "ad6e7fb0ef7c365bf6b45ace5ce019f2fc70d9cb2294328f609acc1c833c5857",
+          "bytes": 31196,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Kind\u012b (Alkindi), Ris\u0101la f\u012b M\u0101hiyyat al-nawm wa-l-ru\u02bey\u0101, in: Id., Ras\u0101\u02beil falsafiyya, ed. Mu\u1e25ammad \u02bfA. Ab\u016b R\u012bda (Cairo, 1950\u201353, repr. Frankfurt a. M., 1999), pp. 293\u2013311.; transcribed by: Samer Alsaj; and: Azzam Hasan",
+          "fullWindows": 76,
+          "sampledWindows": 48
+        },
+        "la": {
+          "id": "alcorpus-kindi-som.la",
+          "sha256": "657c74b836bd3e871e9de3fb4f189a07b6abe423b1d3f45b371b451f4fc6dee4",
+          "bytes": 31155,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-Kind\u012b (Alkindi), Liber de somno et visione quem edidit Jacobus Alchindus, magister vero Gerardus Cremonensis transtulit ex arabico in latinum, in: Id., Die philosophischen Abhandlungen des Ja\u02bfq\u016bb ben Is\u1e25\u0101q al-Kind\u012b, ed. Albino Nagy (M\u00fcnster, 1897), pp. 12\u201327.; translated by: Gerard of Cremona; transcribed by: Sara Daecke; and: David Haubelt",
+          "fullWindows": 96,
+          "sampledWindows": 48
+        }
+      },
+      "alcorpus-zahel-elect": {
+        "ar": {
+          "id": "alcorpus-zahel-elect.ar",
+          "sha256": "29510b8d96221aa1d0b4720dd3c5371194daa4761bc1ba2cef019c46d4ead02f",
+          "bytes": 82517,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Carole M. Crofts, \u2018Kit\u0101b al-I\u1e2btiy\u0101r\u0101t \u02bfal\u0101 l-buy\u016bt al-i\u1e6fnai \u02bfa\u0161ar by Sahl ibn Bi\u0161r al-Isr\u0101\u02be\u012bl\u012b with Its Latin Translation De Electionibus\u2019 (PhD diss., Glasgow, 1985).; transcribed by: Kaddour Alkassem",
+          "fullWindows": 200,
+          "sampledWindows": 48
+        },
+        "la": {
+          "id": "alcorpus-zahel-elect.la",
+          "sha256": "8d9722061b7919c637bf167b6ee9a4d9e647e23679054ff79247c4fe14280645",
+          "bytes": 76446,
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Carole M. Crofts, \u2018Kit\u0101b al-I\u1e2btiy\u0101r\u0101t \u02bfal\u0101 l-buy\u016bt al-i\u1e6fnai \u02bfa\u0161ar by Sahl ibn Bi\u0161r al-Isr\u0101\u02be\u012bl\u012b with Its Latin Translation De Electionibus\u2019 (PhD diss., Glasgow, 1985).; translated by: anonymous; transcribed by: Leandra Fuchs",
+          "fullWindows": 257,
+          "sampledWindows": 48
+        }
+      }
+    },
+    "referenceType": "Same-work versus different-work identity only; no passage gold"
+  },
+  "manifestSha256": "b613bf3442f176b549ced6ed3643a671f098e634c9fdc4f1096d31370db90464",
+  "unitsSha256": "f988377627f10d9b6277dae69b9b375a9435470c153d21da6f46a74249899200",
+  "uniqueWindows": 526,
+  "windowWords": 32
+}
