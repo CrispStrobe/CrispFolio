@@ -1,0 +1,39 @@
+name: ARI-06 one-time parent qualification
+on:
+  push:
+    branches: [ari06-e5-parent-natural-check]
+permissions:
+  contents: read
+jobs:
+  qualify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      OPENBLAS_NUM_THREADS: '1'
+      OMP_NUM_THREADS: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: '3.14.5'
+      - name: Dependencies and focused tests
+        run: |
+          python3 -m venv "$RUNNER_TEMP/parent-venv"
+          "$RUNNER_TEMP/parent-venv/bin/python" -m pip install --disable-pip-version-check --only-binary=:all: -r tool/requirements-benchmarks.txt
+          PYTHONPATH=tool "$RUNNER_TEMP/parent-venv/bin/python" -m unittest discover -s tool -p 'test_*e5_parent*.py'
+          PYTHONPATH=tool "$RUNNER_TEMP/parent-venv/bin/python" -m unittest discover -s tool -p 'test_semantic_parent_gate.py'
+          dart pub get
+          dart compile exe tool/encode_tatoeba_retrieval.dart -o "$RUNNER_TEMP/e5-encode"
+      - name: Prepare and run pinned natural split qualification
+        run: |
+          curl --fail --location --retry 2 -o "$RUNNER_TEMP/e5.gguf" 'https://huggingface.co/cstr/multilingual-e5-small-GGUF/resolve/178420da727e544c2689e89b6648b205ad176eda/multilingual-e5-small-q8_0.gguf'
+          echo '0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8  '"$RUNNER_TEMP/e5.gguf" | sha256sum -c
+          "$RUNNER_TEMP/parent-venv/bin/python" tool/prepare_e5_parent_natural.py "$RUNNER_TEMP/parent-sources" "$RUNNER_TEMP/parent-data" --fetch
+          "$RUNNER_TEMP/e5-encode" "$RUNNER_TEMP/parent-data/encoding.json" "$RUNNER_TEMP/e5.gguf" "$RUNNER_TEMP/parent-data/vectors.jsonl"
+          "$RUNNER_TEMP/parent-venv/bin/python" tool/benchmark_e5_parent_natural.py "$RUNNER_TEMP/parent-data" "$RUNNER_TEMP/parent-data/vectors.jsonl" > "$RUNNER_TEMP/parent-receipt.json"
+          python3 -c 'import json,sys; d=json.load(open(sys.argv[1])); print(json.dumps({k:d[k] for k in ("audit","summary","qualification")},sort_keys=True))' "$RUNNER_TEMP/parent-receipt.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ari06-parent-receipt
+          path: ${{ runner.temp }}/parent-receipt.json
+          retention-days: 7
