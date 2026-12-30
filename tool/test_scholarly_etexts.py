@@ -1,11 +1,13 @@
 import gzip
 import json
 import unittest
+import tempfile
+import zipfile
 from pathlib import Path
 from xml.etree import ElementTree as ET
 
 from mirror_scholarly_etexts import (AUDIT, DBNL_DOCTYPE, NS, PD, check_grant,
-                                     selected_xml, xml)
+                                     selected_xml, xml, sha, staged_rows)
 
 
 class ScholarlyEtexts(unittest.TestCase):
@@ -45,3 +47,20 @@ class ScholarlyEtexts(unittest.TestCase):
             self.assertRegex(row['uncompressed_sha256'],r'^[a-f0-9]{64}$')
             self.assertNotIn('NC',row['licence'])
             self.assertNotIn('SA',row['licence'])
+
+    def test_staged_exact_payload(self):
+        item=json.loads(AUDIT.read_text())['editions'][0].copy()
+        data=b'<TEI><text><body><p>Fixture only</p></body></text></TEI>'
+        packed=gzip.compress(data,mtime=0)
+        item.update(bytes=len(packed),sha256=sha(packed),uncompressed_sha256=sha(data))
+        audit=dict(editions=[item])
+        with tempfile.TemporaryDirectory() as d:
+            root=Path(d)
+            part=root/'part-000'
+            with zipfile.ZipFile(part,'w') as z:
+                z.writestr('scholarly-etexts.'+item['id']+'.gz',packed)
+            self.assertEqual(staged_rows(audit,root)[0][2],packed)
+            with zipfile.ZipFile(part,'w') as z:
+                z.writestr('scholarly-etexts.'+item['id']+'.gz',gzip.compress(b'altered',mtime=0))
+            with self.assertRaises(ValueError):
+                staged_rows(audit,root)

@@ -211,6 +211,7 @@ class Collection {
             'medieval-ocr',
             'medieval-tei',
             'medieval-tei-research',
+            'scholarly-etexts',
             'lta-annotated',
             'author-expansion',
             'ref-transcriptions',
@@ -2539,6 +2540,32 @@ final List<Collection> collections = [
         final source = await _verifiedWitness(work, fetch);
         info.revision = work.place.split('|')[1];
         return importTei(source, info);
+      },
+    ),
+  if (index.hasScholarlyEtexts)
+    Collection(
+      id: 'scholarly-etexts',
+      title: 'Scholarly original-language e-texts',
+      about: 'Latin, Middle Dutch and Middle English historical and edited texts',
+      licence: 'LicenseRef-Public-Domain',
+      credit: 'CroALa, DBNL and the University of Michigan Corpus of Middle English',
+      source: 'https://huggingface.co/datasets/cstr/crispfolio-sources',
+      notes: const [
+        'Edition-specific public domain, CC0 or CC BY terms; see individual credits.',
+        'Historical transcriptions and selected reading divisions; not independently collated critical editions.',
+      ],
+      build: (info, work, fetch) async {
+        final [path, revision, digest] = work.place.split('|');
+        final uri = Uri.https(
+          'huggingface.co',
+          '/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
+        );
+        final bytes = await fetch.bytes(uri);
+        if (sha256.convert(bytes).toString() != digest) {
+          throw FormatException('Edition differs from the verified copy of ${work.title}');
+        }
+        info.revision = revision;
+        return importTei(utf8.decode(unpacked(bytes)), info, paragraphs: true);
       },
     ),
   if (index.hasZwingliOll)
