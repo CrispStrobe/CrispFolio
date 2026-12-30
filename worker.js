@@ -5513,7 +5513,7 @@ m=A.o(n,t.qh)
 l=A.a4(n)
 q.a=A.Vn(null,t.H)
 p.onmessage=A.kj(new A.Tn(q,m,l,new A.To(p,l,m,o)))
-p.postMessage(A.d(["ready:93e006e2edec62118d9336184153ed07db7c72b0"],t.s))
+p.postMessage(A.d(["ready:fc2a01c2e392114a011bcf7a4ad2f02f015e9568"],t.s))
 return A.K(null,r)}})
 return A.L($async$Xc,r)},
 To:function To(a,b,c,d){var _=this
@@ -63221,7 +63221,7 @@ s($,"ara","a84",()=>{var r="CC-BY-SA-4.0",q=null,p=u.I,o="LicenseRef-Public-Doma
 b5.push(A.a0("Scholastic, political and theological texts with LTA lexical analysis",!1,new A.OH(),!1,"Latin Text Archive, Berlin-Brandenburg Academy of Sciences and Humanities","lta-annotated",a2,q,p,B.kA,q,"https://lta.bbaw.de/","Latin Text Archive: annotated medieval editions"))
 b5.push(A.a0("Hammer-Purgstall correspondence, Anselm of Canterbury, Fulbert of Chartres, Gilbert of Poitiers",!1,new A.OI(),!1,"GAMS, University of Graz; Latin Text Archive, BBAW","author-expansion",a2,q,p,B.qO,q,a1,"Scholarly correspondence and medieval Latin editions"))
 b5.push(A.a0("Historical manuscript and early print readings, including Seuse, Tauler, Merswin, Bucer and Luther",!1,new A.OK(),!1,"Referenzkorpus Fr\xfchneuhochdeutsch (ReF), v1.0.1","ref-transcriptions",r,q,p,B.nE,q,"https://linguistics.rub.de/ref/","ReF: diplomatic German theology and mysticism excerpts"))
-b5.push(A.a0("Latin, Middle Dutch and Middle English historical and edited texts",!1,new A.OL(),!1,"CroALa, DBNL and the University of Michigan Corpus of Middle English","scholarly-etexts",o,q,p,B.tz,q,a1,"Scholarly original-language e-texts"))
+b5.push(A.a0("Latin, Middle Dutch and Middle English texts, including labelled historical translations",!1,new A.OL(),!1,"CroALa, DBNL and the University of Michigan Corpus of Middle English","scholarly-etexts",o,q,p,B.tz,q,a1,"Scholarly historical e-texts"))
 b5.push(A.a0("1901 English translations, including the Sixty-Seven Articles, letters and disputation",!1,new A.OM(),!1,"Online Library of Liberty, Liberty Fund; Samuel Macauley Jackson (ed., 1901)","zwingli-oll",o,q,p,B.pF,q,"https://oll.libertyfund.org/titles/zwingli-selected-works-of-huldrich-zwingli","Zwingli and Swiss Reformation: selected historical translations"))
 b5.push(A.a0("BLB human-corrected PAGE transcriptions in Latin, German and mixed-language partitions",!1,new A.ON(),!1,"Badische Landesbibliothek; Katharina Ost; Annika Stello; Gerrit Heim (2024)","reichenau-ground-truth",r,q,p,B.t7,q,"https://zenodo.org/records/11046062","Reichenau incunabula: corrected training excerpts"))
 b5.push(A.a0("Medieval theological, political and historical texts in scholarly TEI editions",!1,new A.OO(),!1,"Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB)","openmgh",k,q,p,B.tX,q,"https://www.mgh.de/en/digital-mgh/openmgh","openMGH: medieval edition texts"))

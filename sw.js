@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-93e006e2';
+const CACHE_VERSION = '0.3.0+3-fc2a01c2';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -8,7 +8,7 @@ const PREFIX = 'crispfolio-' + SCOPE + '|';
 const RELOAD = self.location?.search;
 const HARD_RELOAD = RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA=", "./version.json": "sha256-goYl0fdrQ1xLVNTp46dCz69CXzXVc+3eMuwXggYO5NE=", "./flutter_bootstrap.js": "sha256-iYP9nujao3Kgf0URloRsGDvl4aMU3zuDZSNnOJoqeH0=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-8WwYRgRzZl2Nrt+m6wX0y+uNxE8FoI2YLQZBUtgyg1g=", "./assets/ui-fr.json": "sha256-xeK7dS6FPt13o1lSwWvAt22PksC5pA4BA89teQ0rmqg=", "./": "sha256-EVXBuqU+8FkmpHWggp7bLBwvtee3xGulXdW0r1YgTdA="};
+const INTEGRITY = {"./index.html": "sha256-yqF2EUiMVBH2TbWeWcU73/FA2piaBEiZBh5hXMHUCyo=", "./version.json": "sha256-BCLS2Vw3e8kNqTDJNfiijA+xeuBaK3ry5seH0hn0g5s=", "./flutter_bootstrap.js": "sha256-rZc4GWI0jGFZWrytFixsn0SVf3c6X0MtXrsfwogIvI4=", "./main.dart.mjs": "sha256-R2jdtytSlVu4opdzzLV3vTj9PpR+Wc5s5Fs9DWpVin4=", "./assets/ui-de.json": "sha256-Cd2T1PplQFGQsmrtvryPnOvwp8VcX/rP6QHq59KIRak=", "./assets/ui-fr.json": "sha256-JTJuA+ojI155lp2v/3I27wKQfCI9ALep+CIAL5Syh5E=", "./": "sha256-yqF2EUiMVBH2TbWeWcU73/FA2piaBEiZBh5hXMHUCyo="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   "./assets/assets/fonts/AlegreyaSans-Bold.ttf",
   "./assets/assets/fonts/AlegreyaSans-Medium.ttf",
   "./assets/assets/fonts/AlegreyaSans-Regular.ttf",
+  "./assets/assets/fonts/EditionTitles.ttf",
   "./assets/assets/fonts/GentiumPlus-Italic.ttf",
   "./assets/assets/fonts/GentiumPlus-Regular.ttf",
   "./assets/assets/fonts/NotoSansCoptic-Regular.ttf",
