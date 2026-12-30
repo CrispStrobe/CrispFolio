@@ -507,7 +507,8 @@ const german = {
   "In {0}, the local correction layer {1} takes priority over {2}. Undo removes the overrides for the affected words.": "In „{0}“ hat die lokale Korrekturebene {1} Vorrang vor {2}. Beim Rückgängigmachen werden die Korrekturen der betroffenen Wörter entfernt.",
   "Each correction lists token positions in the corresponding passages, starting at 1. A zero means no link.": "Jede Korrektur enthält die Tokenpositionen in den zugehörigen Textstellen. Die Zählung beginnt bei 1. Eine Null bedeutet, dass keine Verknüpfung besteht.",
   "How counterparts are counted": "So werden Entsprechungen gezählt",
-  "This count matches the normalized lemma “{0}” in {1}.": "Gezählt werden die Vorkommen des normalisierten Lemmas „{0}“ in „{1}“.",
+  "This count matches the normalized lemma “{0}” in {1}.":
+      "Gezählt werden die Vorkommen des normalisierten Lemmas „{0}“ in „{1}“.",
   "This word has no lemma. The count matches other words without lemmas in {0} by their estimated stem.": "Für dieses Wort fehlt ein Lemma. Die App sucht in „{0}“ nach weiteren Wörtern ohne Lemma, deren vermuteter Stamm übereinstimmt.",
   "For more than {0} matches, the app checks {0} evenly spaced occurrences. It counts only links marked as certain. The total includes occurrences without a certain link.": "Bei mehr als {0} Treffern prüft die App {0} gleichmäßig verteilte Vorkommen. Sie zählt nur als sicher markierte Verknüpfungen. Die Gesamtzahl umfasst auch Vorkommen ohne sichere Verknüpfung.",
   "In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.": "Die verknüpften Wörter in „{0}“ werden nach Lemma gruppiert, bei fehlendem Lemma nach Stamm. Die App lässt die 100 häufigsten Wortformen weg, sofern mindestens eine andere Form in der Wortgruppe verbleibt.",
@@ -987,7 +988,8 @@ const german = {
   'Scores for readings that differ only in the hidden final vowels are combined.': 'Bei Lesungen, die sich nur in ausgeblendeten Endvokalen unterscheiden, werden die Werte addiert.',
   'Next match · {0}': 'Nächster Treffer · {0}',
   'The form, lemma and features belong to one CAMeL reading. For older packs, person and aspect are shown only when the form identifies them.': 'Die Form, das Lemma und die Merkmale gehören zur selben CAMeL-Analyse. Bei älteren Ausgaben zeigen wir Person und Aspekt nur bei eindeutigen Formen.',
-  'Segmentation uses prefixes, suffixes and patterns in the written form.': 'Die Zerlegung beruht auf Präfixen, Suffixen und Wortmustern der geschriebenen Form.',
+  'Segmentation uses prefixes, suffixes and patterns in the written form.':
+      'Die Zerlegung beruht auf Präfixen, Suffixen und Wortmustern der geschriebenen Form.',
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} Lesezeichen, {1} Lesestellen und {2} gewählte Lesungen übernommen',
   'by the model': 'laut Modell',
