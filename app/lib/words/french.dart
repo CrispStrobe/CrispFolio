@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Matching collection authors": "Auteurs correspondants des collections",
+  "Dataset catalogue": "Catalogue du jeu de données",
   "No local voice for {0}": "Aucune voix locale pour {0}",
   "Playback failed": "Échec de la lecture",
   "Read aloud": "Lire à voix haute",

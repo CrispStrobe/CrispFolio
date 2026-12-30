@@ -2,6 +2,11 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "Incomplete reader index": "Unvollständiger Textindex",
+  "Different reader index revision": "Abweichende Version des Textindex",
+  "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256": "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
+  "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
+  "Unsupported dataset e-text": "Nicht unterstütztes Textformat im Datensatz",
   "A prophet.": "Ein Prophet.",
   "Prophecy or prophethood, the office or gift of a prophet.":
       "Prophetie oder Prophetentum, das Amt oder die Gabe eines Propheten.",

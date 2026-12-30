@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Matching collection authors": "Passende Autoren der Sammlungen",
+  "Dataset catalogue": "Datenkatalog",
   "No local voice for {0}": "Keine lokale Stimme für {0}",
   "Playback failed": "Wiedergabe fehlgeschlagen",
   "Read aloud": "Vorlesen",
