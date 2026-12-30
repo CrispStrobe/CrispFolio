@@ -12,7 +12,7 @@ import numpy as np
 
 from benchmark_tatoeba_retrieval import MODEL, digest, json_bytes
 from semantic_boundary_consensus import (
-    EncodedWindow, Policy, View, boundary_windows, corroborate,
+    EncodedWindow, Policy, View, WIDTHS, boundary_windows, corroborate,
 )
 
 ROOT = Path(__file__).parent.parent / "docs" / "benchmarks"
@@ -119,6 +119,36 @@ def cases(panels):
                 yield "cross-work/"+a+"-"+b, a, b, list(range(len(panels[a]["ar"]))), list(range(len(panels[b]["la"])))
 
 
+def cross_diagnostics(geometry, cross, raw, normalized):
+    """Evaluator-only audit of known cross edges, never an input to scoring."""
+    report = []
+    for edge in sorted(cross):
+        candidates = []
+        for edges, g in geometry:
+            if edge not in edges:
+                continue
+            # A true cross must be the off-diagonal in a three-edge proposal.
+            left = sorted({i for i, _ in edges})
+            right = sorted({j for _, j in edges})
+            if edge in set(zip(left, right)):
+                continue
+            scales = {}
+            for scale in (*map(str, WIDTHS), "clause"):
+                def summarize(view):
+                    evidence = view.evidence(edges, scale)
+                    if evidence is None:
+                        return None
+                    features, spans = evidence
+                    return dict(scores={k: v if np.isfinite(v) else None
+                                        for k, v in features.items()}, spans=spans)
+                scales[scale] = dict(raw=summarize(raw), normalized=summarize(normalized))
+            candidates.append(dict(geometry={k: (v if isinstance(v, bool) or np.isfinite(v) else None)
+                                             for k, v in g.items()}, scales=scales))
+        report.append(dict(edge=edge, eligibleGeometryCount=len(candidates),
+                           candidates=candidates))
+    return report
+
+
 def evaluate(root, vectorfile, *, first_panel_only=False):
     # Imports use the existing pinned raw/normalized replay and prior baseline.
     import benchmark_boundary_bridge as prior
@@ -181,7 +211,9 @@ def evaluate(root, vectorfile, *, first_panel_only=False):
                           addedWrong=len((result-previous)-gold),
                           addedCorrect=len((result-previous)&gold),
                           crossBefore=len(previous&cross), crossAfter=len(result&cross),
-                          crossGold=len(cross))
+                          crossGold=len(cross),
+                          knownCrossDiagnostics=cross_diagnostics(geometry, cross, rv, nv)
+                          if name.endswith("/intact") else [])
     def comparison(key):
         return old.totals({name: row[key] for name, row in rows.items()})
     out = {name: comparison(name) for name in
