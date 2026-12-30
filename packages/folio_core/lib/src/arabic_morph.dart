@@ -734,3 +734,71 @@ ArabicPrepPronoun? arabicPrepPronoun(Map<String, dynamic> c) {
   if (number == null) return null;
   return (host: host, suffix: suffix, number: number, gender: gender);
 }
+
+/// Features of a pronoun on a particular vocalized reading. Case belongs to
+/// the pronoun, not the particle. Keep the surface boundary in أَنِّي.
+typedef ArabicPronounAnalysis = ({
+  String? prefix,
+  String host,
+  String hostClass,
+  String suffix,
+  String person,
+  String number,
+  String? gender,
+  String pronounCase,
+});
+
+/// Recognize only analyses whose lemma, part of speech and surface agree.
+/// Leave ambiguous second-person gender to the individual analyzer readings.
+ArabicPronounAnalysis? arabicPronounAnalysis(Map<String, dynamic> c) {
+  if (c['pos'] == 'prep') {
+    final prep = arabicPrepPronoun(c);
+    if (prep == null) return null;
+    return (
+      prefix: null,
+      host: prep.host,
+      hostClass: 'preposition',
+      suffix: prep.suffix,
+      person: '3rd person',
+      number: prep.number,
+      gender: prep.gender,
+      pronounCase: 'genitive',
+    );
+  }
+  final form = c['diac'];
+  final lex = c['lex'];
+  if (form is! String || lex is! String) return null;
+  final kind = switch ((lex, c['pos'])) {
+    ('أَنَّ', 'conj_sub') => 'subordinating conjunction',
+    ('إِنَّ' || 'لَٰكِنَّ', 'verb_pseudo') => 'particle',
+    _ => null,
+  };
+  if (kind == null) return null;
+  final prefix = const ['وَ', 'فَ', 'بِ', 'لِ'].where(form.startsWith).firstOrNull;
+  if ((prefix == 'بِ' || prefix == 'لِ') && lex != 'أَنَّ') return null;
+  final body = form.substring(prefix?.length ?? 0);
+  final host = body.endsWith('ي') ? lex.replaceRange(lex.length - 1, lex.length, 'ِ') : lex;
+  if (!body.startsWith(host)) return null;
+  final suffix = body.substring(host.length);
+  final (person, number, gender) = switch (suffix) {
+    'ي' when host.endsWith('ِ') => ('1st person', 'singular', null),
+    'نَا' => ('1st person', 'plural', null),
+    'هُ' => ('3rd person', 'singular', 'masculine'),
+    'هَا' => ('3rd person', 'singular', 'feminine'),
+    'هُمَا' => ('3rd person', 'dual', null),
+    'هُم' || 'هُمْ' => ('3rd person', 'plural', 'masculine'),
+    'هُنَّ' || 'هُنَّ' => ('3rd person', 'plural', 'feminine'),
+    _ => (null, null, null),
+  };
+  if (person == null || number == null) return null;
+  return (
+    prefix: prefix,
+    host: host,
+    hostClass: kind,
+    suffix: suffix,
+    person: person,
+    number: number,
+    gender: gender,
+    pronounCase: 'accusative',
+  );
+}

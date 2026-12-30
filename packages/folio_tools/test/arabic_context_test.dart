@@ -68,6 +68,84 @@ final _verb = (
 );
 
 void main() {
+  const fi = (
+    'في',
+    [
+      {'diac': 'فِيَّ', 'pos': 'prep'},
+      {'diac': 'فِي', 'pos': 'prep'},
+    ],
+  );
+  const thisF = (
+    'هذه',
+    [
+      {'diac': 'هَٰذِهِ', 'pos': 'pron_dem', 'num': 's', 'gen': 'f', 'cas': 'a'},
+      {'diac': 'هَٰذِهِ', 'pos': 'pron_dem', 'num': 's', 'gen': 'f', 'cas': 'g'},
+    ],
+  );
+  const books = (
+    'الكتب',
+    [
+      {'diac': 'الكُتُبُ', 'pos': 'noun', 'lex': 'كِتَاب', 'num': 'p', 'gen': 'm', 'cas': 'n'},
+      {'diac': 'الكُتُبِ', 'pos': 'noun', 'lex': 'كِتَاب', 'num': 'p', 'gen': 'm', 'cas': 'g'},
+    ],
+  );
+  test('a demonstrative links a preposition to a nonhuman plural', () {
+    final p = _phrase([fi, thisF, books]);
+    expect(first(p, 0)['diac'], 'فِي');
+    expect(first(p, 1)['cas'], 'g');
+    expect(first(p, 2)['diac'], 'الكُتُبِ');
+    expect(first(p, 2, modern: true)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [0], 'فِيَّ')), 2)['cas'], 'n');
+    expect(first(_phrase([fi, thisF, ('الكتبُ', books.$2)]), 2)['cas'], 'n');
+    expect(first(_phrase([fi, thisF, books], after: '، '), 2)['cas'], 'n');
+    final mismatch = _phrase([
+      fi,
+      thisF,
+      (
+        'الكتاب',
+        [
+          {'diac': 'الكِتَابُ', 'pos': 'noun', 'lex': 'كِتَاب', 'num': 's', 'gen': 'm', 'cas': 'n'},
+          {'diac': 'الكِتَابِ', 'pos': 'noun', 'lex': 'كِتَاب', 'num': 's', 'gen': 'm', 'cas': 'g'},
+        ],
+      ),
+    ]);
+    expect(first(mismatch, 2)['cas'], 'n');
+  });
+  test('min needs an agreeing noun and preceding context', () {
+    const min = (
+      'من',
+      [
+        {'diac': 'مَنْ', 'pos': 'part_interrog'},
+        {'diac': 'مِنْ', 'pos': 'prep'},
+      ],
+    );
+    final p = _phrase([_literal('تعلمت'), min, thisF, books]);
+    expect(first(p, 1)['diac'], 'مِنْ');
+    expect(first(p, 3)['cas'], 'g');
+    expect(first(_phrase([min, thisF, books]), 0)['diac'], 'مَنْ');
+    expect(first(_phrase([_literal('قال'), min, thisF]), 1)['diac'], 'مَنْ');
+    expect(first(Pack.open(withReading(p, [1], 'مَنْ')), 3)['cas'], 'n');
+  });
+
+  test('reported clauses favor anna with a pronoun over an imperative', () {
+    const anna = (
+      'أنه',
+      [
+        {'pos': 'verb', 'diac': 'أَنْهِ'},
+        {'pos': 'conj_sub', 'diac': 'أَنَّهُ', 'lex': 'أَنَّ'},
+      ],
+    );
+    final p = _phrase([_literal('يعلم'), anna, _literal('حق')]);
+    expect(first(p, 1)['diac'], 'أَنَّهُ');
+    expect(first(p, 1, modern: true)['diac'], 'أَنْهِ');
+    expect(first(Pack.open(withReading(p, [1], 'أَنْهِ')), 1)['diac'], 'أَنْهِ');
+    expect(first(_phrase([_literal('ثم'), anna, _literal('العمل')]), 1)['pos'], 'verb');
+    expect(first(_phrase([_literal('يعلم'), anna]), 1)['pos'], 'verb');
+    expect(first(_phrase([_literal('يعلم'), anna, _literal('حق')], after: '، '), 1)['pos'], 'verb');
+    final printed = _phrase([_literal('يعلم'), ('أَنْهِ', anna.$2), _literal('حق')]);
+    expect(first(printed, 1)['pos'], 'verb');
+  });
+
   const after = (
     'بعد',
     [

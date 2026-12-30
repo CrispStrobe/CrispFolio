@@ -23,6 +23,28 @@ void main() {
     );
   });
 
+  test('attached pronouns distinguish particles from prepositions', () {
+    ArabicPronounAnalysis? split(String form, String lex, String pos) =>
+        arabicPronounAnalysis({'diac': form, 'lex': lex, 'pos': pos});
+    final first = split('أَنِّي', 'أَنَّ', 'conj_sub')!;
+    expect(first.person, '1st person');
+    expect(first.gender, isNull);
+    expect(first.host + first.suffix, 'أَنِّي');
+    expect(first.pronounCase, 'accusative');
+    final plural = split('وَأَنَّنَا', 'أَنَّ', 'conj_sub')!;
+    expect(plural.prefix, 'وَ');
+    expect(plural.host, 'أَنَّ');
+    expect(plural.number, 'plural');
+    expect(split('إِنَّهَا', 'إِنَّ', 'verb_pseudo')?.gender, 'feminine');
+    expect(split('لَٰكِنَّهُمَا', 'لَٰكِنَّ', 'verb_pseudo')?.number, 'dual');
+    expect(split('مِنْهَا', 'مِنْ', 'prep')?.pronounCase, 'genitive');
+    expect(split('أَنَّهُ', 'أَنْ', 'conj_sub'), isNull);
+    expect(split('أَنَّهُ', 'أَنَّ', 'verb'), isNull);
+    expect(split('أَنَّهِ', 'أَنَّ', 'conj_sub'), isNull);
+    expect(split('أنه', 'أَنَّ', 'conj_sub'), isNull);
+    expect(split('أَنَّكَ', 'أَنَّ', 'conj_sub'), isNull);
+  });
+
   test('prepositional suffixes require vocalization, host lemma and class', () {
     ArabicPrepPronoun? split(String form, String lex, [String pos = 'prep']) =>
         arabicPrepPronoun({'diac': form, 'lex': lex, 'pos': pos});

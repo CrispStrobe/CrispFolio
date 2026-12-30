@@ -272,3 +272,29 @@ This is a local research workflow. Keep the OpenITI credit and NC-SA terms
 in mind before distributing any output. The figures above describe the
 benchmark, before the reader's spelling filter. Evaluating the resulting pack
 on its training passages would overstate performance.
+
+### Check the reader against existing labels
+
+From the repository root, run the following after resolving the Dart workspace
+and downloading the [Munqidh reading pack](https://crispstrobe.github.io/CrispFolio/readings/v1/munqidh.folio.gz).
+
+```sh
+python3 tool/arabic_camelbert/compare_classical.py \
+  packages/folio_tools/tool/export_arabic_preview.dart \
+  --sample munqidh.folio.gz tool/arabic_camelbert/munqidh_readings.tsv
+```
+
+For this adapter the historical output key `native` denotes the first stored
+reading in the supplied pack. The key `classical` denotes the first compatible
+form shown by the reader. Both include missing predictions in the denominator.
+The scorer excludes training rows and checks the passage, token offset and
+source word. Use an unmodified pack because the preview honors reader choices.
+The pilot split predates the current contextual rules. This same-book comparison
+measures agreement on the 49 labelled test words and cannot establish transfer
+to another work.
+
+On the pack pinned by `check_arabic_readings.dart`, the stored forms match
+22/49. The preview at `5e33e0ef` matches 30/49. The particle-aware preview
+at `98787fdc` matches 31/49, including all 22 stored matches. One of the
+49 items is also in the particle development replay. Treat the difference
+as a regression check on this edition.

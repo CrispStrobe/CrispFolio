@@ -402,7 +402,7 @@ List<Json> decodeArabicCandidates(String raw) {
 }
 
 /// Use the same default as the word pane, including a reader's explicit choice.
-({String? form, ArabicPrepPronoun? split, String? mood, Json? reading}) arabicReadingPreview(
+({String? form, ArabicPronounAnalysis? split, String? mood, Json? reading}) arabicReadingPreview(
   Pack pack,
   int token,
   List<Json> forms,
@@ -416,7 +416,7 @@ List<Json> decodeArabicCandidates(String raw) {
   return (
     reading: reading,
     form: reading?['diac'] as String?,
-    split: reading == null ? null : arabicPrepPronoun(reading),
+    split: reading == null ? null : arabicPronounAnalysis(reading),
     mood: reading == null ? null : arabicVerbMood(reading),
   );
 }
@@ -557,6 +557,32 @@ int _accusative(String source, List<Json> forms, Json top) {
   });
 }
 
+final _attachedAnna = RegExp(r'^[وفبل]?أن(?:ه|ها|هما|هم|هن|ي|نا)$');
+const _reportingPredicates = {
+  'علم',
+  'اعلم',
+  'يعلم',
+  'تعلم',
+  'علمت',
+  'أعلم',
+  'ظن',
+  'ظننت',
+  'يظن',
+  'فيظن',
+  'ويظن',
+  'يزعم',
+  'تزعم',
+  'ويزعم',
+  'زعم',
+  'يزعمون',
+  'يدعي',
+  'يدعون',
+  'اعتقد',
+  'يعتقد',
+  'عرف',
+  'يعرف',
+};
+
 const _basmala = ['بسم', 'الله', 'الرحمن', 'الرحيم'];
 const _basmalaForms = ['بِسْمِ', 'اللَّٰهِ', 'الرَّحْمَٰنِ', 'الرَّحِيمِ'];
 
@@ -570,6 +596,13 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
   final definite = source.startsWith('ال');
+  final phraseStart = _constructPreps.containsKey(source)
+      ? token
+      : _demonstratives.containsKey(source) && token > 0
+      ? token - 1
+      : definite && _demonstratives.containsKey(previous) && token >= 2
+      ? token - 2
+      : null;
   final construct =
       !definite &&
       (forms.first['cas'] == 'g' ||
@@ -582,8 +615,11 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       previous.startsWith('ال') &&
       token >= 2 &&
       _nominalParticles.containsKey(words.value(token - 2));
+  final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (!introductory &&
+  if (phraseStart == null &&
+      !attached &&
+      !introductory &&
       !_adverbs.containsKey(source) &&
       !_adverbs.containsKey(previous) &&
       !_accompaniment.containsKey(source) &&
@@ -615,6 +651,28 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
+  if (phraseStart != null && (token == phraseStart || joined(token - 1))) {
+    final rank = _demonstrativePhrase(pack, token, forms, phraseStart, joined);
+    if (rank >= 0) return rank;
+  }
+
+  // CAMeL can rank a guessed proper name or an imperative (أَنْهِ,
+  // ‘finish!’) over أَنَّهُ. For verbs require a reporting or cognitive
+  // predicate, and always require a following clause in this passage.
+  if (attached &&
+      !_governors.containsKey(previous) &&
+      joined(token) &&
+      joined(token - 1) &&
+      (top['pos'] == 'noun_prop' ||
+          (top['pos'] == 'verb' && _reportingPredicates.contains(previous)))) {
+    final index = forms.indexWhere(
+      (c) =>
+          c['lex'] == 'أَنَّ' &&
+          arabicPronounAnalysis(c) != null &&
+          compatibleArabicReading(source, c['diac'] as String),
+    );
+    if (index >= 0) return index;
+  }
   if (introductory) {
     final left = source == 'أما' ? token : token - 1;
     if (joined(left) && words.value(left + 1) == 'بعد' && after.value(left + 1).contains(':')) {

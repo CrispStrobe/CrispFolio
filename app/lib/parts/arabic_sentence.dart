@@ -120,7 +120,7 @@ class _ArabicWordsState extends State<_ArabicWords> {
                           when form != shown || split != null || grammar.isNotEmpty) ...[
                         Text(tr('CAMeL Morph readings'), style: theme.textTheme.labelSmall),
                         if (split != null)
-                          ArabicPrepDetails(split)
+                          ArabicPronounDetails(split)
                         else if (form != shown)
                           Text(form, textDirection: TextDirection.rtl, style: arabic),
                         if (split == null && grammar.isNotEmpty)
@@ -196,30 +196,35 @@ class _ArabicWordsState extends State<_ArabicWords> {
   }
 }
 
-/// Keep the two morphemes in Arabic reading order in either UI direction.
-class ArabicPrepDetails extends StatelessWidget {
-  const ArabicPrepDetails(this.split, {super.key});
-  final ArabicPrepPronoun split;
+/// Keep the morphemes in Arabic reading order in either UI direction.
+class ArabicPronounDetails extends StatelessWidget {
+  const ArabicPronounDetails(this.split, {super.key});
+  final ArabicPronounAnalysis split;
 
   @override
   Widget build(BuildContext context) {
     final pronoun = [
       'personal pronoun',
-      '3rd person',
+      split.person,
       ?split.gender,
       split.number,
-      'genitive',
+      split.pronounCase,
     ].map(trGrammar).join(' · ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          '${split.host} + ${split.suffix}',
+          [?split.prefix, split.host, split.suffix].join(' + '),
           textDirection: TextDirection.rtl,
           style: readingStyle(context, 'ar', 19),
         ),
         Text(
-          "${trGrammar('preposition')} + $pronoun",
+          [
+            if (split.prefix case final prefix?)
+              trGrammar(prefix == 'بِ' || prefix == 'لِ' ? 'preposition' : 'conjunction'),
+            trGrammar(split.hostClass),
+            pronoun,
+          ].join(' + '),
           style: Theme.of(context).textTheme.bodySmall,
         ),
       ],

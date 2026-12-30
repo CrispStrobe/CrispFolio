@@ -128,6 +128,17 @@ void main() {
         ]),
       },
     );
+    builder.token('يعلم');
+    builder.token(
+      'أنه',
+      layers: {
+        'camelCandidates': jsonEncode([
+          {'diac': 'أَنْهِ', 'pos': 'verb', 'nativeRank': 0, 'modernOrder': 0},
+          {'diac': 'أَنَّهُ', 'pos': 'conj_sub', 'lex': 'أَنَّ', 'nativeRank': 1, 'modernOrder': 1},
+        ]),
+      },
+    );
+    builder.token('حق');
     final shelf = await shelfWith([], models: _ArabicBrowserModels());
     await tester.pumpWidget(
       ShelfScope(
@@ -143,6 +154,8 @@ void main() {
     await tester.tap(find.text('Study this sentence'));
     await tester.pumpAndSettle();
     expect(find.text('مِنْ + هَا'), findsOneWidget);
+    expect(find.text('أَنَّ + هُ'), findsOneWidget);
+    expect(find.textContaining('masculine · singular · accusative'), findsOneWidget);
     expect(find.text('عَنْ'), findsOneWidget);
     expect(find.text('عَنَّ'), findsNothing);
     expect(find.text('يَحْصُلْ'), findsOneWidget);

@@ -312,4 +312,139 @@ void main(List<String> args) {
     'Adverbials ${adverbials.length}, stored first $baseline, classical first $paired',
   );
   if (paired != adverbials.length) exitCode = 1;
+
+  // Check person and case in the same preview used by the sentence view.
+  const particles = {
+    183: 'أَنَّهُ',
+    538: 'أَنِّي',
+    731: 'أَنَّهُ',
+    762: 'أَنَّهُ',
+    973: 'أَنَّهَا',
+    1265: 'فَإِنَّهَا',
+    1306: 'أَنَّهُم',
+    1334: 'أَنَّهُم',
+    1381: 'أَنَّهُ',
+    2917: 'بِأَنَّهُ',
+    2951: 'أَنَّهُ',
+    2966: 'أَنَّهُم',
+    2971: 'أَنَّهَا',
+    2976: 'لَٰكِنَّهُم',
+    3098: 'أَنَّهَا',
+    3292: 'إِنَّهُ',
+    3548: 'أَنَّهُ',
+    3828: 'أَنَّهَا',
+    3967: 'أَنَّهُ',
+    4142: 'أَنَّهُ',
+    4229: 'أَنَّهُ',
+    4577: 'أَنَّهُم',
+    4958: 'لِأَنَّهُ',
+    5214: 'أَنَّهُ',
+    5259: 'أَنَّهُ',
+    5410: 'أَنَّهُ',
+    5433: 'أَنِّي',
+    5800: 'أَنَّهُم',
+    5949: 'أَنَّهُ',
+    6255: 'أَنَّهُ',
+    6356: 'أَنِّي',
+    7639: 'أَنَّهُ',
+    7648: 'أَنَّهُ',
+    7829: 'أَنَّهَا',
+    8203: 'أَنَّهُ',
+    8865: 'أَنَّهُ',
+    9616: 'أَنَّهُ',
+    9736: 'وَأَنَّنَا',
+    9884: 'أَنَّهُ',
+    10484: 'أَنِّي',
+    10690: 'أَنَّهُ',
+    10767: 'أَنَّهُ',
+    10838: 'أَنَّهُ',
+  };
+  var storedParticles = 0, parsed = 0;
+  for (final entry in particles.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    if (list.first['diac'] == entry.value) storedParticles++;
+    final preview = arabicReadingPreview(book, entry.key, list);
+    final split = preview.split;
+    final firstPerson = const {538, 5433, 6356, 9736, 10484}.contains(entry.key);
+    if (preview.form == entry.value &&
+        split != null &&
+        split.pronounCase == 'accusative' &&
+        split.person == (firstPerson ? '1st person' : '3rd person') &&
+        [?split.prefix, split.host, split.suffix].join() == entry.value) {
+      parsed++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $preview');
+    }
+  }
+  stdout.writeln(
+    'Particles ${particles.length}, stored form $storedParticles, classical with pronoun $parsed',
+  );
+  if (parsed != particles.length) exitCode = 1;
+
+  // Score entire phrases. An identical spelling with the wrong class
+  // or case is still a miss. Distal demonstratives have unspecified case.
+  const phrases = {
+    575: 'عَلَى هَٰذَا الوَجْهِ',
+    899: 'فِي تِلْكَ الحَالَةِ',
+    1097: 'مِنْ ذَٰلِكَ المَرَضِ',
+    1245: 'مِنْ هَٰذِهِ الحِكَايَاتِ',
+    1289: 'مِنْ هَٰذَا المَرَضِ',
+    1759: 'مِنْ ذَٰلِكَ الحَقِّ',
+    1929: 'فِي هَٰذِهِ الأَوْقَاتِ',
+    2497: 'فِي هَٰذَا العِلْمِ',
+    2629: 'فِي تِلْكَ العُلُومِ',
+    2748: 'فِي هَٰذِهِ العُلُومِ',
+    2962: 'فِي هَٰذَا العِلْمِ',
+    3187: 'فِي هَٰذِهِ المَسَائِلِ',
+    3281: 'مِنْ هَٰذِهِ المَسَائِلِ',
+    3764: 'عَنْ هَٰذِهِ الآفَةِ',
+    4651: 'إِلَى هَٰذِهِ الدَّرَجَةِ',
+    5127: 'فِي ذَٰلِكَ المِيزَانِ',
+    5984: 'مِنْ هَٰذِهِ العُلُومِ',
+    6531: 'وَفِي هَٰذَا الشَّهْرِ',
+    7353: 'مِنْ هَٰذَا الكَلَامِ',
+    9163: 'إِلَى هَٰذَا الحَدِّ',
+    9202: 'فِي هَٰذَا الوَقْتِ',
+    9508: 'فِي هَٰذِهِ العُزْلَةِ',
+    9518: 'عَنْ تِلْكَ الأَحْوَالِ',
+    9556: 'فِي ذَٰلِكَ الزَّمَانِ',
+    9689: 'فِي هَٰذِهِ الرِّسَالَةِ',
+    9908: 'إِلَى هَٰذَا الحَدِّ',
+    9961: 'عَلَى هَٰذَا الجِنْسِ',
+    10052: 'مِنْ هَٰذَا القَبِيلِ',
+    10329: 'فِي ذَٰلِكَ الوَقْتِ',
+    10333: 'فِي ذَٰلِكَ الثَّوْبِ',
+    10340: 'فِي ذَٰلِكَ الوَقْتِ',
+    10743: 'فِي هَٰذَا الزَّمَانِ',
+    10815: 'عَنْ هَٰذَا المَحْظُورِ',
+  };
+  var storedPhrases = 0, correctPhrases = 0;
+  for (final entry in phrases.entries) {
+    var original = true, correct = true;
+    for (final (offset, form) in entry.value.split(' ').indexed) {
+      final token = entry.key + offset;
+      final list = decodeArabicCandidates(layer.value(token));
+      bool matches(Json c) =>
+          c['diac'] == form &&
+          switch (offset) {
+            0 => c['pos'] == 'prep',
+            1 =>
+              c['pos'] == 'pron_dem' &&
+                  c['cas'] == (const {'ذَٰلِكَ', 'تِلْكَ'}.contains(form) ? 'u' : 'g'),
+            _ => c['pos'] == 'noun' && c['cas'] == 'g',
+          };
+      if (!matches(list.first)) original = false;
+      final reading = arabicReadingPreview(book, token, list).reading;
+      if (reading == null || !matches(reading)) {
+        stderr.writeln('#$token expected $form in ${entry.value}, got $reading');
+        correct = false;
+      }
+    }
+    if (original) storedPhrases++;
+    if (correct) correctPhrases++;
+  }
+  stdout.writeln(
+    'Demonstrative phrases ${phrases.length}, stored $storedPhrases, classical $correctPhrases',
+  );
+  if (correctPhrases != phrases.length) exitCode = 1;
 }

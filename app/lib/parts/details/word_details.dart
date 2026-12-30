@@ -71,7 +71,7 @@ class _WordDetailsState extends State<_WordDetails> {
   late Pack _pack = widget.detail.pack;
   late List<Map<String, String>> _parts;
   late List<ArabicLexeme?> _lexemes;
-  late List<ArabicPrepPronoun?> _splits;
+  late List<ArabicPronounAnalysis?> _splits;
   late List<({String? lemma, String? root})?> _evidence;
   late List<ArabicMorph?> _morphs;
   List<LatinReading> _latin = const [];
@@ -998,8 +998,8 @@ class _WordDetailsState extends State<_WordDetails> {
           style: style,
         ),
       ),
-      subtitle: switch (arabicPrepPronoun(candidate)) {
-        final split? => ArabicPrepDetails(split),
+      subtitle: switch (arabicPronounAnalysis(candidate)) {
+        final split? => ArabicPronounDetails(split),
         null => Text(camelFeatures(candidate)),
       },
     );
@@ -1030,8 +1030,8 @@ class _WordDetailsState extends State<_WordDetails> {
                   Text(root.split('').join(' '), textDirection: TextDirection.rtl, style: style),
               ],
             ),
-          if (arabicPrepPronoun(example) case final split?)
-            ArabicPrepDetails(split)
+          if (arabicPronounAnalysis(example) case final split?)
+            ArabicPronounDetails(split)
           else if (summaryFeatures.isNotEmpty)
             Text(summaryFeatures),
         ],
