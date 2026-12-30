@@ -343,8 +343,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
         : [
             // The website has copies of those whose servers refuse web pages.
             for (final e in catalogue)
-              if (cachedEntryInfo(e).licence
-                  .availableInCorpus(forStore: _restricted != false))
+              if (cachedEntryInfo(
+                e,
+              ).licence.availableInCorpus(forStore: _restricted != false))
                 e,
           ];
 

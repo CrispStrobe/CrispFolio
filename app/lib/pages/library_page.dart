@@ -407,8 +407,9 @@ class _LibraryPageState extends State<LibraryPage> {
                     ),
                     icon: width >= 600 ? Icon(icon, size: 20) : null,
                     label: Text(label),
-                    onPressed: () => Navigator.of(context)
-                        .push(MaterialPageRoute<void>(builder: (_) => page)),
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: (_) => page)),
                   ),
                 ),
               ),
@@ -426,9 +427,9 @@ class _LibraryPageState extends State<LibraryPage> {
           children: [for (final e in otherTexts) OfferTile(e)],
         ),
     ];
-    void openFiles() =>
-        Navigator.of(context)
-            .push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
+    void openFiles() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
     return PageFrame(
       title: 'CrispFolio',
       actions: [
@@ -897,8 +898,9 @@ class _TextMenu extends StatelessWidget {
         ),
       if (item != null)
         PopupMenuItem(
-          value: () => Navigator.of(context)
-              .push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
+          value: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
           child: Text(tr('Save as a file…')),
         ),
       PopupMenuItem(value: () => _remove(context), child: Text(tr('Remove'))),

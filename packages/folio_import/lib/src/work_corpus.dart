@@ -11,17 +11,9 @@ import 'vn_links.g.dart';
 /// A text to download: one line of a [collection], or an entry of the catalogue.
 /// Or a facsimile of a work, which is only looked at.
 class CorpusText {
-  CorpusText.of(Collection this.collection, Work this.work)
-    : _single = null,
-      _scan = null;
-  CorpusText.single(CatalogueEntry this._single)
-    : collection = null,
-      work = null,
-      _scan = null;
-  CorpusText.scan(PackInfo this._scan)
-    : collection = null,
-      work = null,
-      _single = null;
+  CorpusText.of(Collection this.collection, Work this.work) : _single = null, _scan = null;
+  CorpusText.single(CatalogueEntry this._single) : collection = null, work = null, _scan = null;
+  CorpusText.scan(PackInfo this._scan) : collection = null, work = null, _single = null;
 
   /// Null for the single texts of the catalogue.
   final Collection? collection;
@@ -80,13 +72,11 @@ Future<List<CorpusText>> corpusTexts(
 }) async {
   // Each index is a file of its own on the web, so they come side by side.
   final works = await Future.wait([
-    for (final c in from)
-      read(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
+    for (final c in from) read(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
   ]);
   return [
     for (final e in catalogue)
-      if (const {'bible', 'plain'}.contains(e.info().references))
-        CorpusText.single(e),
+      if (const {'bible', 'plain'}.contains(e.info().references)) CorpusText.single(e),
     for (final some in works) ...some,
   ];
 }
@@ -106,8 +96,7 @@ Map<String, List<WorkWithin>> volumeContents(Iterable<CorpusText> texts) => {
   ...mghContents,
   ...worksInGraeca([
     for (final t in texts)
-      if (t.collection?.id == 'patrologia-graeca-works')
-        (id: t.id, edition: t.work?.edition),
+      if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
   ]),
 };
 
@@ -125,9 +114,7 @@ const commentariesByText = <String, List<String>>{
     'hq-hebrew.rasag-on-sefer-yetzirah',
     'hq-hebrew.ramban-on-sefer-yetzirah',
   ],
-  'hq-hebrew.sefer-hamitzvot': [
-    'hq-hebrew.hasagot-haramban-on-sefer-hamitzvot',
-  ],
+  'hq-hebrew.sefer-hamitzvot': ['hq-hebrew.hasagot-haramban-on-sefer-hamitzvot'],
   'sefaria-vocalized.duties-of-the-heart': ['transmission-tov-halevanon'],
 };
 
@@ -136,10 +123,7 @@ extension Books on WorkGroup<CorpusText> {
   Set<String> get relatedIds {
     final ids = variants.map((t) => t.id).toSet();
     final related = <String>{};
-    for (final entry in [
-      ...commentariesByText.entries,
-      ...greekCommentariesByText.entries,
-    ]) {
+    for (final entry in [...commentariesByText.entries, ...greekCommentariesByText.entries]) {
       if (ids.contains(entry.key)) related.addAll(entry.value);
       if (entry.value.any(ids.contains)) related.add(entry.key);
     }

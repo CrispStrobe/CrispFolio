@@ -22,9 +22,9 @@ const _source = 'https://github.com/CrispStrobe/CrispFolio';
 const _revision = String.fromEnvironment('GIT_HASH_FULL');
 const _web = 'https://crispstrobe.github.io';
 
-Future<void> openAbout(BuildContext context) =>
-    Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
+Future<void> openAbout(BuildContext context) => Navigator.of(
+  context,
+).push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
 
 String get readerBuild {
   final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
@@ -58,8 +58,9 @@ Future<void> reloadReader(BuildContext context, {bool reset = false}) async {
     // The device may be offline or may disallow opening a link.
   }
   if (context.mounted) {
-    ShelfScope.of(context).notices
-        .say(tr('Could not reload CrispFolio. Check your connection.'));
+    ShelfScope.of(
+      context,
+    ).notices.say(tr('Could not reload CrispFolio. Check your connection.'));
   }
 }
 
@@ -185,8 +186,9 @@ class _Link extends StatelessWidget {
       ),
       onPressed: () async {
         final notices = ShelfScope.of(context).notices;
-        final opened = await launchUrl(Uri.parse(address))
-            .catchError((_) => false);
+        final opened = await launchUrl(
+          Uri.parse(address),
+        ).catchError((_) => false);
         if (!opened)
           notices.say(tr('Nothing on this device opens {0}', [address]));
       },

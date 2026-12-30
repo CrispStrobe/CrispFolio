@@ -209,24 +209,18 @@ class ScholarlyIdentity {
   /// Computes deterministic four-level stable IDs from [info].
   factory ScholarlyIdentity.fromPackInfo(PackInfo info) {
     final rawAuthor = (info.author ?? '').trim();
-    final ambiguous =
-        rawAuthor.isNotEmpty && isAmbiguousShortAuthorName(rawAuthor);
+    final ambiguous = rawAuthor.isNotEmpty && isAmbiguousShortAuthorName(rawAuthor);
     final groupedAuthor = ambiguous ? rawAuthor : authorGroupOf(info);
     final authorRec = ambiguous
         ? null
-        : (lookupScholarlyAuthor(groupedAuthor) ??
-              lookupScholarlyAuthor(rawAuthor));
+        : (lookupScholarlyAuthor(groupedAuthor) ?? lookupScholarlyAuthor(rawAuthor));
     final canonicalAuthorName = authorRec?.preferredName ?? groupedAuthor;
     final authorSlug = authorRec != null
         ? authorRec.id.substring('author:'.length)
-        : (canonicalAuthorName.isEmpty
-              ? 'unattributed'
-              : _slug(canonicalAuthorName));
+        : (canonicalAuthorName.isEmpty ? 'unattributed' : _slug(canonicalAuthorName));
     final authorId = 'author:$authorSlug';
 
-    final workRec = ambiguous
-        ? null
-        : lookupScholarlyWork(info.title, author: canonicalAuthorName);
+    final workRec = ambiguous ? null : lookupScholarlyWork(info.title, author: canonicalAuthorName);
     final canonicalWorkTitle =
         workRec?.preferredTitle ?? knownTitle(canonicalAuthorName, info.title);
     final workSlug = workRec != null
@@ -236,13 +230,10 @@ class ScholarlyIdentity {
 
     final lang = info.language.trim().toLowerCase();
     final rawTranslator = info.translator?.trim();
-    final translator = (rawTranslator == null || rawTranslator.isEmpty)
-        ? null
-        : rawTranslator;
+    final translator = (rawTranslator == null || rawTranslator.isEmpty) ? null : rawTranslator;
     final isOriginal =
         translator == null &&
-        (workRec == null ||
-            _sameLanguageFamily(lang, workRec.originalLanguage));
+        (workRec == null || _sameLanguageFamily(lang, workRec.originalLanguage));
     final exprQual = translator != null
         ? _slug(translator)
         : (isOriginal ? 'original' : 'unattributed');
@@ -273,8 +264,7 @@ class ScholarlyIdentity {
     'language': language,
     if (translator != null) 'translator': translator,
     if (ambiguousAuthor) 'ambiguousAuthor': true,
-    if (authorRecord != null)
-      'authorScriptVariants': authorRecord!.scriptVariants,
+    if (authorRecord != null) 'authorScriptVariants': authorRecord!.scriptVariants,
     if (workRecord != null) 'workTitleVariants': workRecord!.titleVariants,
   };
 }
@@ -285,22 +275,14 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     id: 'author:maimonides',
     preferredName: 'Maimonides',
     floruit: '1138–1204',
-    aliases: [
-      'Moses Maimonides',
-      'Rambam',
-      'Moshe ben Maimon',
-      'Rabbi Moses ben Maimon',
-    ],
+    aliases: ['Moses Maimonides', 'Rambam', 'Moshe ben Maimon', 'Rabbi Moses ben Maimon'],
     scriptVariants: {
       'he': ['רמב״ם', 'משה בן מימון', 'הרמב״ם'],
       'ar': ['موسى بن ميمون', 'ابن ميمون'],
       'jrb': ['מוסי בן מימון'],
       'la': ['Rabbi Moyses', 'Moyses Aegyptius'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q127398',
-      AuthorityScheme.gnd: '118576488',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q127398', AuthorityScheme.gnd: '118576488'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:aristotle',
@@ -315,10 +297,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Aristoteles'],
       'fr': ['Aristote'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q868',
-      AuthorityScheme.gnd: '118650130',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q868', AuthorityScheme.gnd: '118650130'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:plato',
@@ -333,31 +312,20 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Platon'],
       'fr': ['Platon'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q859',
-      AuthorityScheme.gnd: '118594893',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q859', AuthorityScheme.gnd: '118594893'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:al-ghazali',
     preferredName: 'Al-Ghazali',
     floruit: 'c. 1058–1111',
-    aliases: [
-      'Abū Ḥāmid al-Ghazālī',
-      'al-Ġazālī',
-      'Abu Hamid al-Ghazali',
-      'Algazel',
-    ],
+    aliases: ['Abū Ḥāmid al-Ghazālī', 'al-Ġazālī', 'Abu Hamid al-Ghazali', 'Algazel'],
     scriptVariants: {
       'ar': ['الغزالي', 'أبو حامد الغزالي'],
       'he': ['אלגזאלי', 'אבו חאמד אלגזאלי'],
       'la': ['Algazel'],
       'fa': ['امام محمد غزالی', 'غزالی'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q9546',
-      AuthorityScheme.gnd: '118537938',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q9546', AuthorityScheme.gnd: '118537938'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:ibn-sina',
@@ -370,31 +338,19 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'la': ['Avicenna'],
       'fa': ['ابوعلی سینا', 'ابن سینا'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q8011',
-      AuthorityScheme.gnd: '118505254',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q8011', AuthorityScheme.gnd: '118505254'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:ibn-rushd',
     preferredName: 'Ibn Rushd',
     floruit: '1126–1198',
-    aliases: [
-      'Averroes',
-      'Ibn Rušd',
-      'Ibn Rusd',
-      'Ibn Ruschd',
-      'Abū al-Walīd Muḥammad ibn Rushd',
-    ],
+    aliases: ['Averroes', 'Ibn Rušd', 'Ibn Rusd', 'Ibn Ruschd', 'Abū al-Walīd Muḥammad ibn Rushd'],
     scriptVariants: {
       'ar': ['ابن رشد', 'أبو الوليد بن رشد'],
       'he': ['אבן רשד'],
       'la': ['Averroes', 'Averroys'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q39837',
-      AuthorityScheme.gnd: '118505238',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q39837', AuthorityScheme.gnd: '118505238'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:al-farabi',
@@ -406,10 +362,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'he': ['אלפאראבי', 'אבו נצר אלפאראבי'],
       'la': ['Alpharabius', 'Alfarabius'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q160460',
-      AuthorityScheme.gnd: '118686097',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q160460', AuthorityScheme.gnd: '118686097'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:thomas-aquinas',
@@ -421,29 +374,19 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Thomas von Aquin'],
       'fr': ['Thomas d’Aquin', 'Saint Thomas d’Aquin'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q9438',
-      AuthorityScheme.gnd: '118622110',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q9438', AuthorityScheme.gnd: '118622110'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:augustine',
     preferredName: 'Augustine',
     floruit: '354–430',
-    aliases: [
-      'Augustine of Hippo',
-      'Aurelius Augustinus',
-      'Augustinus Hipponensis',
-    ],
+    aliases: ['Augustine of Hippo', 'Aurelius Augustinus', 'Augustinus Hipponensis'],
     scriptVariants: {
       'la': ['Aurelius Augustinus', 'Augustinus'],
       'de': ['Augustinus von Hippo'],
       'fr': ['Augustin d’Hippone', 'Saint Augustin'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q8018',
-      AuthorityScheme.gnd: '118505114',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q8018', AuthorityScheme.gnd: '118505114'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:bonaventure',
@@ -455,10 +398,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Bonaventura'],
       'fr': ['Bonaventure de Bagnoregio'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q43746',
-      AuthorityScheme.gnd: '118513176',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q43746', AuthorityScheme.gnd: '118513176'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:john-duns-scotus',
@@ -470,29 +410,19 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'de': ['Johannes Duns Scotus'],
       'fr': ['Jean Duns Scot'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q190089',
-      AuthorityScheme.gnd: '118528114',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q190089', AuthorityScheme.gnd: '118528114'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:william-of-ockham',
     preferredName: 'William of Ockham',
     floruit: 'c. 1287–1347',
-    aliases: [
-      'Guillelmus de Ockham',
-      'Wilhelm von Ockham',
-      'Guillaume d’Ockham',
-    ],
+    aliases: ['Guillelmus de Ockham', 'Wilhelm von Ockham', 'Guillaume d’Ockham'],
     scriptVariants: {
       'la': ['Guillelmus de Ockham', 'Guillelmus de Occam'],
       'de': ['Wilhelm von Ockham'],
       'fr': ['Guillaume d’Ockham'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q43939',
-      AuthorityScheme.gnd: '118633015',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q43939', AuthorityScheme.gnd: '118633015'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:saadia-gaon',
@@ -504,10 +434,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'ar': ['سعيد بن يوسف الفيومي'],
       'jrb': ['סעיד בן יוסף אלפיומי'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q319718',
-      AuthorityScheme.gnd: '118604414',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q319718', AuthorityScheme.gnd: '118604414'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:judah-halevi',
@@ -518,10 +445,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'he': ['יהודה הלוי', 'ריה״ל'],
       'ar': ['يهوذا اللاوي'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q299200',
-      AuthorityScheme.gnd: '118824767',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q299200', AuthorityScheme.gnd: '118824767'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:bahya-ibn-paquda',
@@ -532,10 +456,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'he': ['בחיי אבן פקודה', 'רבינו בחיי אבן פקודה'],
       'ar': ['بحيا بن يوسف بن باقودا'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q467042',
-      AuthorityScheme.gnd: '118646214',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q467042', AuthorityScheme.gnd: '118646214'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:shankara',
@@ -545,10 +466,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     scriptVariants: {
       'sa': ['शङ्कर', 'आदि शङ्कर', 'शङ्कराचार्य'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q180967',
-      AuthorityScheme.gnd: '118642278',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q180967', AuthorityScheme.gnd: '118642278'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:patanjali',
@@ -558,10 +476,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     scriptVariants: {
       'sa': ['पतञ्जलि'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q231680',
-      AuthorityScheme.gnd: '119352028',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q231680', AuthorityScheme.gnd: '119352028'},
   ),
   ScholarlyAuthorRecord(
     id: 'author:asvaghosa',
@@ -571,10 +486,7 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     scriptVariants: {
       'sa': ['अश्वघोष'],
     },
-    externalIds: {
-      AuthorityScheme.wikidata: 'Q310907',
-      AuthorityScheme.gnd: '118504819',
-    },
+    externalIds: {AuthorityScheme.wikidata: 'Q310907', AuthorityScheme.gnd: '118504819'},
   ),
 ];
 
@@ -768,11 +680,7 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
     preferredTitle: 'The Virtuous City',
     originalLanguage: 'ar',
     titleVariants: {
-      'ar': [
-        'آراء أهل المدينة الفاضلة ومضاداتها',
-        'آراء أهل المدينة الفاضلة',
-        'المدينة الفاضلة',
-      ],
+      'ar': ['آراء أهل المدينة الفاضلة ومضاداتها', 'آراء أهل المدينة الفاضلة', 'المدينة الفاضلة'],
       'ar-Latn': ['Ārāʾ ahl al-madīna al-fāḍila', 'Al-Madina al-Fadila'],
       'en': ['Virtuous City'],
       'de': ['Der Musterstaat'],
@@ -979,13 +887,11 @@ ScholarlyAuthorRecord? lookupScholarlyAuthor(String query) {
   final cPlain = plainName(canonical);
   final jaKeys = judaeoArabicSearchKeys(trimmed);
   for (final author in canonicalScholarlyAuthors) {
-    if (plainName(author.preferredName) == cPlain ||
-        plainName(author.preferredName) == qPlain) {
+    if (plainName(author.preferredName) == cPlain || plainName(author.preferredName) == qPlain) {
       return author;
     }
     for (final alias in author.aliases) {
-      if (plainName(alias) == qPlain || plainName(alias) == cPlain)
-        return author;
+      if (plainName(alias) == qPlain || plainName(alias) == cPlain) return author;
     }
     for (final entry in author.scriptVariants.entries) {
       final lang = entry.key;
@@ -1014,9 +920,7 @@ ScholarlyWorkRecord? lookupScholarlyWork(String query, {String? author}) {
     }
     return null;
   }
-  final authorRec = author == null || author.trim().isEmpty
-      ? null
-      : lookupScholarlyAuthor(author);
+  final authorRec = author == null || author.trim().isEmpty ? null : lookupScholarlyAuthor(author);
   final qPlain = plainName(trimmed);
   final jaKeys = judaeoArabicSearchKeys(trimmed);
   for (final work in canonicalScholarlyWorks) {
@@ -1084,9 +988,7 @@ List<({String canonical, String alias})> auditAuthorAliasesForSharedShortNames(
 }
 
 String _workPartSlug(PackInfo info, String canonicalWorkTitle) {
-  final cleaned = canonicalWorkTitle
-      .replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '')
-      .trim();
+  final cleaned = canonicalWorkTitle.replaceFirst(RegExp(r'\s*\([^)]*\)\s*$'), '').trim();
   if (cleaned.isNotEmpty) return cleaned;
   return workKeyOf(info);
 }
@@ -1104,10 +1006,9 @@ bool _sameLanguageFamily(String a, String b) {
 }
 
 String _slug(String raw) {
-  final folded = plainName(raw)
-      .replaceAll(RegExp(r'[^a-z0-9\s]+'), ' ')
-      .trim()
-      .replaceAll(RegExp(r'\s+'), '-');
+  final folded = plainName(
+    raw,
+  ).replaceAll(RegExp(r'[^a-z0-9\s]+'), ' ').trim().replaceAll(RegExp(r'\s+'), '-');
   if (folded.isNotEmpty) return folded;
   // Deterministic fallback for non-Latin strings without a Latin alias.
   final units = [
