@@ -8,7 +8,7 @@ except ModuleNotFoundError as e:
         raise
     raise unittest.SkipTest("Optional NumPy/SciPy diagnostics unavailable") from e
 
-from benchmark_normalization_consensus import evidence, rescue, grid, unit_cosine
+from benchmark_normalization_consensus import evidence, rescue, grid, unit_cosine, replace_weak, replacement_grid
 
 POL=dict(rank=2,loss=.03,rawFloor=.75,normMargin=.0,anchors=1,fraction=.0,closedOnly=False)
 
@@ -42,6 +42,21 @@ class NormalizationTests(unittest.TestCase):
                            ((1,1),2,.04,.9,.03,False),
                            ((2,2),2,.01,.7,.03,False)])
         self.assertEqual(rescue(e,POL),set())
+
+    def test_weak_replacement_is_atomic_and_rejects_strong_conflict(self):
+        p=dict(rank=2,loss=.03,rawFloor=.75,normMargin=.005,anchors=1,
+               fraction=.15,weakRawMargin=.02,normContradiction=.005)
+        base={(0,0),(1,1),(2,2)}
+        r1=(((1,2),2,.01,.85,.05,False),frozenset({(1,1),(2,2)}),.01,-.02)
+        r2=(((2,1),2,.01,.85,.05,False),frozenset({(1,1),(2,2)}),.01,-.02)
+        e=(base,{(0,0),(1,2),(2,1)},1,3,[],[r1,r2])
+        self.assertEqual(replace_weak(e,p),{(0,0),(1,2),(2,1)})
+        strong=(*r2[:2],.03,r2[3])
+        self.assertEqual(replace_weak((*e[:5],[r1,strong]),p),base)
+        weak_contradiction=(*r2[:3],-.001)
+        self.assertEqual(replace_weak((*e[:5],[r1,weak_contradiction]),p),base)
+        self.assertEqual(replace_weak(e,None),base)
+        self.assertEqual(len(replacement_grid()),288)
 
     def test_invalid_matrices(self):
         with self.assertRaises(ValueError):
