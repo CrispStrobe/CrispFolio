@@ -50,6 +50,10 @@ def validate(r):
         if len({p["key"] for p in r["pages"]})!=len(r["pages"]):raise ValueError("duplicate reference key")
         for p in r["pages"]:
             if (not isinstance(p["revision"],int) or p["revision"]<1 or p["url"]!=page_url(p["title"],p["revision"],host) or p["history"]!=history_url(p["title"],host) or not re.fullmatch(r"[a-f0-9]{64}",p["sha256"]) or p["words"]<minimum_words(p.get("selection")) or p["blocks"]<1):raise ValueError("unverified page pin")
+        structure=r.get("source_structure",{})
+        if structure.get("source_address_scheme") in {"beeri-chapter-layout-group","zuckermandel-chapter-printed-halakhah"}:
+            from otzar_tosefta import validate_row
+            validate_row(r)
     elif r["provider"]=="opensiddur":
         from otzar_opensiddur import validate as validate_osp
         validate_osp(r)
@@ -63,6 +67,12 @@ def verify_bytes(r,raw):
 def download(rows,output):
     pairs={}
     for host in {r.get("wiki_host",HOST) for r in rows if r["provider"]=="wikisource"}:verify_rights(host)
+    grants=[r["source_structure"]["edition_grant"] for r in rows
+            if (r.get("source_structure") or {}).get("edition_grant")]
+    if grants:
+        from otzar_tosefta import verify_beeri_grant
+        if any(g!=grants[0] for g in grants):raise ValueError("conflicting file-level grants")
+        verify_beeri_grant(grants[0])
     author_checks={}
     for r in rows:
         if r.get("author_evidence"):

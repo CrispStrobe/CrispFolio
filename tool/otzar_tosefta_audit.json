@@ -1,0 +1,160 @@
+{
+  "schema": 1,
+  "works": [
+    {
+      "id": "tosefta-peah-beeri-wikisource",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": 4,
+      "partial": false,
+      "segments": 183,
+      "pointing": {
+        "hebrew_script_words": 3665,
+        "marked_vowel_words": 3143,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 1353337
+    },
+    {
+      "id": "tosefta-demai-beeri-wikisource",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "expected": 8,
+      "partial": false,
+      "segments": 417,
+      "pointing": {
+        "hebrew_script_words": 8088,
+        "marked_vowel_words": 6932,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 2840681
+    },
+    {
+      "id": "tosefta-kilayim-beeri-wikisource",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "expected": 5,
+      "partial": false,
+      "segments": 198,
+      "pointing": {
+        "hebrew_script_words": 3858,
+        "marked_vowel_words": 3280,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 2844129
+    },
+    {
+      "id": "tosefta-pesachim-zuckermandel-wikisource",
+      "chapters": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10
+      ],
+      "expected": 10,
+      "partial": false,
+      "segments": 167,
+      "pointing": {
+        "hebrew_script_words": 7819,
+        "marked_vowel_words": 18,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 893258
+    },
+    {
+      "id": "tosefta-menachot-zuckermandel-wikisource",
+      "chapters": [
+        13
+      ],
+      "expected": 13,
+      "partial": true,
+      "segments": 23,
+      "pointing": {
+        "hebrew_script_words": 837,
+        "marked_vowel_words": 63,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 1080730
+    },
+    {
+      "id": "tosefta-orlah-zuckermandel-wikisource",
+      "chapters": [
+        1
+      ],
+      "expected": 1,
+      "partial": false,
+      "segments": 8,
+      "pointing": {
+        "hebrew_script_words": 350,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 809295
+    },
+    {
+      "id": "tosefta-ta-anit-zuckermandel-wikisource",
+      "chapters": [
+        3,
+        4
+      ],
+      "expected": 4,
+      "partial": true,
+      "segments": 19,
+      "pointing": {
+        "hebrew_script_words": 991,
+        "marked_vowel_words": 3,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 968141
+    },
+    {
+      "id": "tosefta-megillah-zuckermandel-wikisource",
+      "chapters": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "expected": 4,
+      "partial": false,
+      "segments": 50,
+      "pointing": {
+        "hebrew_script_words": 1699,
+        "marked_vowel_words": 0,
+        "meteg_words": 0,
+        "cantillation_words": 0
+      },
+      "revision": 809298
+    }
+  ]
+}
