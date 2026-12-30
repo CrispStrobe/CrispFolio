@@ -203,12 +203,13 @@ def staged_variant(old, path, text, quality):
     data = text.encode("utf-8")
     variant = Path(path).stem
     return dict(old, id="/".join([old["author"], old["work"], old["source"], variant]),
-                variant=variant, path=path, format="txt", bytes=len(data), sha256=sha(data),
+                variant=variant, path=path, format="txt", licence=PD, bytes=len(data), sha256=sha(data),
                 quality="Unproofread machine transcription; page-indexed; automated screening only",
                 notes="Derived from exact rights-cleared scan " + old["path"]
                       + "; source SHA-256 " + old["sha256"]
                       + "; scan page labels are image indices, not printed pagination.",
                 derived_from=old["path"], derived_from_sha256=old["sha256"],
+                rights_basis="The exact printed source is rights-cleared in the historical witness registry (Public Domain Mark); the new transcription is machine-generated from that scan.",
                 page_coverage=quality)
 
 
@@ -253,9 +254,13 @@ def main():
         path = item["path"]
         old = by_path.get(path)
         # Exact byte and rights evidence from the repo's audited registry.
-        if (not old or item["rights_uri"] != PDM or old.get("licence") != PD
+        if (not old or item["rights_uri"] != PDM or old.get("licence") not in {PD, "public_domain"}
                 or old.get("sha256") != item["sha256"] or old.get("bytes") != item["bytes"]):
-            reports.append(dict(path=path, status="rights-or-catalogue-hold"))
+            reports.append(dict(path=path, status="rights-or-catalogue-hold",
+                                catalogued=old is not None, catalog_licence=old.get("licence") if old else None,
+                                digest_matches=bool(old and old.get("sha256") == item["sha256"]),
+                                bytes_match=bool(old and old.get("bytes") == item["bytes"])))
+            print("HOLD", json.dumps(reports[-1], ensure_ascii=False), flush=True)
             continue
         if item["identifier"].startswith("mscodex"):
             reports.append(dict(path=path, status="handwritten-manuscript-review"))
