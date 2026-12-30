@@ -9,6 +9,7 @@
 library;
 
 import 'authorities.dart';
+import 'catalogue_chronology.dart';
 import 'authors.dart';
 import 'fold.dart';
 import 'judaeo_arabic.dart';
@@ -66,6 +67,7 @@ class ScholarlyAuthorRecord {
     required this.id,
     required this.preferredName,
     this.floruit = '',
+    this.dateClaims = const [],
     this.aliases = const [],
     this.scriptVariants = const {},
     this.externalIds = const {},
@@ -79,6 +81,10 @@ class ScholarlyAuthorRecord {
 
   /// Approximate dates or century (e.g. `'1138–1204'`).
   final String floruit;
+
+  /// Explicitly sourced birth, death or activity-year claims. Empty means
+  /// unclassified; legacy display dates are not interpreted as events.
+  final List<AuthorDateClaim> dateClaims;
 
   /// Reviewed alternate names in Latin script (never bare ambiguous short names).
   final List<String> aliases;
@@ -103,12 +109,24 @@ class ScholarlyAuthorRecord {
     'id': id,
     'preferredName': preferredName,
     if (floruit.isNotEmpty) 'floruit': floruit,
+    if (dateClaims.isNotEmpty) 'dateClaims': [for (final claim in dateClaims) claim.toJson()],
     if (aliases.isNotEmpty) 'aliases': aliases,
     if (scriptVariants.isNotEmpty) 'scriptVariants': scriptVariants,
     if (externalIds.isNotEmpty)
       'externalIds': {for (final e in externalIds.entries) e.key.name: e.value},
   };
 }
+
+/// Build the date index from reviewed author authorities, excluding a claim
+/// accidentally attached to a different authority. Never parse display dates.
+CatalogueChronologyIndex catalogueChronologyForAuthors(
+  Iterable<ScholarlyAuthorRecord> authors, {
+  required bool forStore,
+}) => CatalogueChronologyIndex([
+  for (final author in authors)
+    for (final claim in author.dateClaims)
+      if (claim.authorId == author.id) claim,
+], forStore: forStore);
 
 /// Canonical work authority entry with stable [id] (`work:<author>/<work>`)
 /// and multilingual / multi-script title variants.
