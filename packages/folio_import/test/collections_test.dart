@@ -41,14 +41,16 @@ void main() {
       return;
     }
     final collection = named('scholarly-etexts');
+    expect(collection.title, 'Scholarly historical e-texts');
+    expect(collection.about, contains('labelled historical translations'));
     final works = await worksOf(collection);
-    expect(works, hasLength(234));
+    expect(works, hasLength(254));
     expect(works.map((w) => w.id).toSet(), hasLength(works.length));
     final ilias = works.singleWhere((w) => w.id == 'scholarly-etexts.croala-kunic-r-ilias-libri');
     expect(ilias.language, 'la');
     expect(ilias.edition, contains('Cunichius'));
     expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
-    expect(works.where((w) => w.language == 'la'), hasLength(90));
+    expect(works.where((w) => w.language == 'la'), hasLength(110));
     expect(works.where((w) => w.language == 'dum'), hasLength(24));
     expect(works.where((w) => w.language == 'enm'), hasLength(120));
     for (final work in works) {
