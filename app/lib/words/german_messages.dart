@@ -398,9 +398,9 @@ const germanMessages = {
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
   'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis, aus CESURA Textor und digilibLT sowie vorläufige OCR-Texte historischer Werke',
-  'Scholarly original-language e-texts': 'Wissenschaftliche originalsprachliche E-Texte',
-  'Latin, Middle Dutch and Middle English historical and edited texts':
-      'Historische und edierte Texte auf Latein, Mittelniederländisch und Mittelenglisch',
+  'Scholarly historical e-texts': 'Wissenschaftliche historische E-Texte',
+  'Latin, Middle Dutch and Middle English texts, including labelled historical translations':
+      'Texte auf Latein, Mittelniederländisch und Mittelenglisch, einschließlich gekennzeichneter historischer Übersetzungen',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
