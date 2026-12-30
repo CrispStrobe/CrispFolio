@@ -42,11 +42,11 @@ void main() {
     }
     final collection = named('scholarly-etexts');
     final works = await worksOf(collection);
-    expect(works, hasLength(97));
+    expect(works, hasLength(124));
     expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
-    expect(works.where((w) => w.language == 'la'), hasLength(64));
-    expect(works.where((w) => w.language == 'dum'), hasLength(13));
-    expect(works.where((w) => w.language == 'enm'), hasLength(20));
+    expect(works.where((w) => w.language == 'la'), hasLength(65));
+    expect(works.where((w) => w.language == 'dum'), hasLength(24));
+    expect(works.where((w) => w.language == 'enm'), hasLength(35));
     for (final work in works) {
       final [path, revision, digest] = work.place.split('|');
       final entry = collection.entry(work);
@@ -289,7 +289,7 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 140 + 1449),
+      ('hq-arabic', 140 + 1449 + 4),
       ('dcgas', 330),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
