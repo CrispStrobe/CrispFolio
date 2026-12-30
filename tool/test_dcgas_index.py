@@ -6,6 +6,7 @@ import unittest
 
 from dcgas_index import records, rows, ROOT, AUDIT, AUDIT_SHA256, REVISION, update_coverage
 from mirror_dcgas_arabic import sha
+from alcorpus_supplement_index import rows as supplement_rows
 
 
 class DCGASIndexTests(unittest.TestCase):
@@ -15,8 +16,12 @@ class DCGASIndexTests(unittest.TestCase):
         raw = (ROOT / 'tool/dcgas_arabic_works.json').read_bytes()
         self.assertEqual(sha(raw), AUDIT_SHA256)
         self.assertEqual(len(items), 15)
-        self.assertEqual(len({r[0] for r in reader}), 15)
-        for (ident, a, w, s, v), line in zip(items, reader, strict=True):
+        supplement = list(supplement_rows())
+        self.assertEqual(len(supplement), 7)
+        self.assertEqual(len(reader), 22)
+        self.assertEqual(len({r[0] for r in reader}), 22)
+        self.assertEqual(reader[len(items):], supplement)
+        for (ident, a, w, s, v), line in zip(items, reader[:len(items)], strict=True):
             self.assertEqual(line[0], ident)
             self.assertEqual(line[6], '|'.join([v['path'], v['sha256'], REVISION]))
             self.assertEqual(line[7], 'CC-BY-SA-4.0')
