@@ -2132,4 +2132,5 @@ const german = {
   '1 primary citation': '1 Primärbeleg',
   '{0} primary citations': '{0} Primärbelege',
   'Automatic': 'Automatisch',
+  'Cross-edition concordance': 'Editionsübergreifende Konkordanz',
 };
