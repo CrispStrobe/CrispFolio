@@ -221,7 +221,7 @@ Future<Json> _define(Library library, Json a) async {
   }
   final local = latinAmbiguousVerbs.contains(key.toLowerCase()) && (pos ?? first?.pos) != 'verb'
       ? null
-      : latinReadingHint([key], language);
+      : latinReadingHint([key], language, pos: pos ?? first?.pos);
   if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
   if (dictionary == null ||
       dictionary.info.id != 'whitaker-la' ||
@@ -233,7 +233,11 @@ Future<Json> _define(Library library, Json a) async {
   final expected = pos ?? (lemma == null ? first?.pos : null);
   // Avoid turning a proper name into a similarly spelled common noun.
   if (expected == 'name') return null;
+  // The reader inflects ordinals as adjectives. WORDS indexes the
+  // corresponding headwords as numerals, separate from the cardinals.
+  final features = morphology ?? (lemma == null || lemma == first?.lemma ? first?.features : null);
   final code = switch (expected) {
+    'adj' when features?.split('|').contains('NumType=Ord') == true => 'NUM',
     'noun' => 'N',
     'verb' => 'V',
     'intj' => 'INTERJ',

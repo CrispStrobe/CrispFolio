@@ -171,8 +171,8 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 382,795 (62.5%), including
-343,059 (56.0%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 385,483 (63.0%), including
+345,103 (56.4%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
@@ -248,6 +248,15 @@ For matching headwords it shows the first short meaning from the most
 frequent entry, marked **WORDS (EN)**. A likely reading can still have
 the wrong sense for a particular sentence.
 
+In Genesis 2:17, *quocumque* leads to
+[*quicumque*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_042157)
+even without downloading WORDS. The reader also provides short English,
+German and French meanings for forms such as *unicuique* and *septimo*.
+For higher ordinals such as *vicesimo*, an adjective reading marked
+`NumType=Ord` can retrieve the numeral entry *vicesimus* from WORDS.
+An edition that identifies *Quintus* as a personal name suppresses
+the ordinal gloss “fifth”.
+
 To reproduce the first-reading count, supply the pinned WORDS source
 and the Vulgate archive used below.
 
@@ -257,14 +266,16 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 371,345 | 60.7% |
-| Additional WORDS glosses | 219,826 | 35.9% |
-| Combined | 591,171 | 96.6% |
+| Built-in, first reading | 374,033 | 61.1% |
+| Additional WORDS glosses | 219,263 | 35.8% |
+| Combined | 593,296 | 96.9% |
 
 The built-in total includes 12,248 occurrences with a hint from the
-biblical name list. Moving *Iudaeus* out of that list reclassified 386
-occurrences. Glosses for *mare* moved 407 occurrences from WORDS to
-the built-in column. Combined availability stayed the same.
+biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
+lookup added 2,125 glossed occurrences overall. The coverage tool now
+groups analyzed words that lack a gloss by the first lemma and word
+class. The separate list of missing forms counts words with no analysis.
+
 This measures availability using unannotated lexical order, before
 context ranking. Word study can match a hint on a later reading, which
 explains its higher built-in count. Percentages are rounded independently.

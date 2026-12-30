@@ -22,6 +22,8 @@ void main() {
     line('dic', 'V 3 1 X', 'A', 'say'),
     line('vol', 'V 1 1 X', 'A', 'fly'),
     line('vol', 'V 6 2 X', 'A', 'want'),
+    line('vicesim', 'NUM 2 0 ORD 20', 'B', 'twentieth'),
+    line('vicesim', 'ADJ 1 1 POS', 'A', 'wrong class'),
     line('quintadecim', 'NUM 2 0 ORD 15', 'E', 'fifteenth'),
     line('octavodecim', 'NUM 2 0 ORD 18', 'E', 'eighteenth'),
     line('terr', 'N 1 1 F T', 'A', 'earth'),
@@ -36,6 +38,27 @@ void main() {
     });
     return (result['entries'] as List).cast<Json>();
   }
+
+  test('sentence glosses recognize compounds offline and WORDS ordinals by feature', () async {
+    final pack = await lib.open('whitaker-la');
+    expect(latinSentenceGloss('unicuique', 'fr', latinReadings('unicuique'))?.text, 'chacun');
+    expect(latinSentenceGloss('septimo', 'en', latinReadings('septimo'))?.text, 'seventh');
+    expect(latinSentenceGloss('Quintus', 'en', [], pos: 'name', lemma: 'Quintus'), isNull);
+    final readings = latinReadings('vicesimo');
+    expect(latinSentenceGloss('vicesimo', 'en', readings, dictionary: pack)?.text, 'twentieth');
+    expect(
+      latinSentenceGloss(
+        'vicesimo',
+        'en',
+        readings,
+        dictionary: pack,
+        lemma: 'vicesimus',
+        pos: 'adj',
+        morphology: 'Degree=Pos',
+      )?.text,
+      'wrong class',
+    );
+  });
 
   test('sentence name glosses preserve ambiguous names and edition evidence', () {
     final readings = latinReadings('Judæ');

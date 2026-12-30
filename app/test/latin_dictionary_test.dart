@@ -6,6 +6,17 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Genesis 2 opens the pronoun behind quocumque without a download', (tester) async {
+    const source = 'in quocumque enim die comederis ex eo, morte morieris.';
+    final shelf = await shelfWith([
+      importVerseLines(source, 'GEN 2:17', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.2.17');
+    await tapWord(tester, 'quocumque');
+    expect(find.text('quicumque · whoever, whatever'), findsOneWidget);
+    expect((await shelf.open('vulgata')).passageText(0), source);
+  });
+
   testWidgets('Genesis 1:10 ranks seas first and retains the personal name', (tester) async {
     const source = 'Et congregationesque aquarum appellavit Maria.';
     final shelf = await shelfWith([
