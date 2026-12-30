@@ -11,8 +11,10 @@ class _Concordance extends StatefulWidget {
     this.parallel, {
     this.arabic,
     this.candidates,
+    this.multipleLemmas = false,
   });
   final WordStudy? candidates;
+  final bool multipleLemmas;
   final ({ArabicKey key, String label, bool estimated, List<StudySample> hits})? arabic;
   final Pack pack;
   final String target;
@@ -93,6 +95,7 @@ class _ConcordanceState extends State<_Concordance> {
             'ranked': ranked,
             'total': samples.length,
             'filters': {
+              if (widget.candidates != null) 'multipleLemmas': widget.multipleLemmas,
               if (section != null) 'section': section,
               if (form) 'form': anchor!.form,
               if (morph) 'morph': anchor!.morph,
@@ -148,7 +151,8 @@ class _ConcordanceState extends State<_Concordance> {
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  if (widget.candidates != null) Text(tr('Possible forms')),
+                  if (widget.candidates != null)
+                    Text(tr(widget.multipleLemmas ? 'Several possible lemmas' : 'Possible forms')),
                   Row(
                     children: [
                       Expanded(

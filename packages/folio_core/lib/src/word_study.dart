@@ -79,15 +79,18 @@ class WordStudy {
 
 // One entry per distinct spelling and candidate lemma, never per token.
 // Built on demand and released with the edition, including in the web reader.
-final _latinIndexes = Expando<Future<Map<String, List<int>>>>();
+typedef _LatinIndex = ({Map<String, List<int>> forms, Uint8List ambiguous});
+final _latinIndexes = Expando<Future<_LatinIndex>>();
 
-Future<Map<String, List<int>>> _indexLatin(Layer text) async {
+Future<_LatinIndex> _indexLatin(Layer text) async {
   final index = <String, List<int>>{};
   final slice = Stopwatch()..start();
   final terms = text.terms;
+  final ambiguous = Uint8List(terms.length);
   for (var id = 0; id < terms.length; id++) {
     final form = terms[id];
     final lemmas = {for (final r in latinReadings(form)) fold(r.lemma, 'la')};
+    if (lemmas.length > 1) ambiguous[id] = 1;
     for (final lemma in lemmas) {
       (index[lemma] ??= []).add(id);
     }
@@ -96,12 +99,21 @@ Future<Map<String, List<int>>> _indexLatin(Layer text) async {
       slice.reset();
     }
   }
-  return index;
+  return (forms: index, ambiguous: ambiguous);
 }
+
+/// Ambiguity concerns distinct dictionary lemmas, not different parses of one verb.
+enum LatinFormGroup { all, singleLemma, multipleLemmas }
 
 /// Possible Latin forms in editions without supplied lemma data. Each token
 /// counts once even when its spelling admits several parses of the same lemma.
-Future<WordStudy> studyLatinForms(Pack pack, String lemma, {int maxSamples = 10}) async {
+Future<WordStudy> studyLatinForms(
+  Pack pack,
+  String lemma, {
+  int maxSamples = 10,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
+}) async {
   final text = pack.layer('text')!;
   final index = await (_latinIndexes[text] ??= _indexLatin(text));
   return _studyWord(
@@ -109,7 +121,10 @@ Future<WordStudy> studyLatinForms(Pack pack, String lemma, {int maxSamples = 10}
     lemma,
     byForm: true,
     maxSamples: maxSamples,
-    candidates: index[fold(lemma, 'la')] ?? const [],
+    candidates: index.forms[fold(lemma.trim(), 'la')] ?? const [],
+    ambiguous: index.ambiguous,
+    group: group,
+    guessedEdition: guessedEdition,
   );
 }
 
@@ -138,6 +153,9 @@ WordStudy _studyWord(
   bool byForm = false,
   required int maxSamples,
   List<int>? candidates,
+  Uint8List? ambiguous,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
   bool distinctPassages = false,
 }) {
   final trimmed = query.trim();
@@ -212,11 +230,16 @@ WordStudy _studyWord(
   var ref = '';
   var section = '';
 
-  final supplied = candidates == null ? null : pack.layer('lemma');
+  final supplied = candidates == null || guessedEdition ? null : pack.layer('lemma');
+  final guesses = supplied == null ? null : pack.layer('guess');
   void visit(int t) {
-    if (supplied != null) {
-      final lemma = supplied.value(t).trim();
+    if (ambiguous != null) {
+      final lemma = guesses?.value(t).isNotEmpty == true ? '' : supplied?.value(t).trim() ?? '';
       if (lemma.isNotEmpty && fold(lemma, 'la') != wanted) return;
+      if (group != LatinFormGroup.all) {
+        final unresolved = lemma.isEmpty && ambiguous[keyLayer.id(t)] != 0;
+        if (unresolved != (group == LatinFormGroup.multipleLemmas)) return;
+      }
     }
     if (t >= pEnd) {
       if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {

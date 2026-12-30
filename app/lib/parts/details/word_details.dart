@@ -1116,8 +1116,9 @@ class _WordDetailsState extends State<_WordDetails> {
         (_guessed(part) || part['lemma'] == null) &&
         part['segment'] == null &&
         part['camelCandidates'] != null &&
-        part['morph'] == null)
+        part['morph'] == null) {
       return '';
+    }
     return readingGrammar(
       part['lang'] ?? _pack.info.language,
       part['pos'],
@@ -1437,7 +1438,7 @@ class _WordDetailsState extends State<_WordDetails> {
                       onPressed: () => _showWordStudy(
                         context,
                         studyTarget,
-                        byForm: byForm,
+                        byForm: byForm || (guessed && _latin.isNotEmpty),
                         index: index,
                         lemma: part['lemma'],
                       ),
@@ -1595,14 +1596,32 @@ class _WordDetailsState extends State<_WordDetails> {
     String? lemma,
   }) async {
     final possible = byForm && _latin.isNotEmpty;
-    final subject = possible ? _latin.first.lemma : target;
-    final candidates = possible
-        ? studyLatinForms(_pack, subject, maxSamples: _pack.tokenCount)
-        : null;
+    final lemmas = {for (final reading in _latin) reading.lemma};
+    var subject = possible ? lemmas.first : target;
+    final token = widget.detail.word!.$2 + index;
+    var multiple = false;
+    Future<List<WordStudy>> loadForms() async {
+      final results = await Future.wait([
+        for (final group in [LatinFormGroup.singleLemma, LatinFormGroup.multipleLemmas])
+          studyLatinForms(
+            _pack,
+            subject,
+            group: group,
+            guessedEdition: isGuessed(_pack.info),
+            maxSamples: _pack.tokenCount,
+          ),
+      ]);
+      multiple =
+          results.last.total > 0 &&
+          (results.first.total == 0 || results.last.samples.any((s) => s.token == token));
+      return results;
+    }
+
+    var candidates = possible ? loadForms() : null;
     await showDialog<void>(
       context: context,
       builder: (context) {
-        Widget dialog(WordStudy study) => _studyDialog(
+        Widget dialog(WordStudy study, {Widget? choices}) => _studyDialog(
           context,
           study,
           subject,
@@ -1610,24 +1629,71 @@ class _WordDetailsState extends State<_WordDetails> {
           index: index,
           lemma: possible ? subject : lemma,
           possible: possible,
+          choices: choices,
+          multiple: multiple,
         );
         if (candidates == null) {
           return dialog(studyWord(_pack, target, byForm: byForm, distinctPassages: _arabic));
         }
-        return FutureBuilder<WordStudy>(
-          future: candidates,
-          builder: (context, result) {
-            if (result.data case final study?) return dialog(study);
-            return AlertDialog(
-              title: Text(subject),
-              content: result.hasError
-                  ? Message(explain(result.error!), icon: Icons.error_outline)
-                  : const LinearProgressIndicator(),
-              actions: [
-                TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
-              ],
-            );
-          },
+        return StatefulBuilder(
+          builder: (context, update) => FutureBuilder<List<WordStudy>>(
+            key: ValueKey(subject),
+            future: candidates,
+            builder: (context, result) {
+              if (result.data case final groups?) {
+                final single = groups.first, shared = groups.last;
+                return dialog(
+                  multiple ? shared : single,
+                  choices: Wrap(
+                    spacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      if (lemmas.length > 1)
+                        DropdownButton<String>(
+                          value: subject,
+                          items: [
+                            for (final l in lemmas) DropdownMenuItem(value: l, child: Text(l)),
+                          ],
+                          onChanged: (value) {
+                            if (value == null || value == subject) return;
+                            update(() {
+                              subject = value;
+                              candidates = loadForms();
+                            });
+                          },
+                        ),
+                      if (shared.total > 0) ...[
+                        if (single.total > 0)
+                          ChoiceChip(
+                            label: Text('${tr("One lemma")} (${grouped(single.total)})'),
+                            selected: !multiple,
+                            onSelected: (_) => update(() => multiple = false),
+                          ),
+                        ChoiceChip(
+                          label: Text(
+                            '${tr("Several possible lemmas")} (${grouped(shared.total)})',
+                          ),
+                          selected: multiple,
+                          onSelected: single.total == 0
+                              ? null
+                              : (_) => update(() => multiple = true),
+                        ),
+                      ],
+                    ],
+                  ),
+                );
+              }
+              return AlertDialog(
+                title: Text(subject),
+                content: result.hasError
+                    ? Message(explain(result.error!), icon: Icons.error_outline)
+                    : const LinearProgressIndicator(),
+                actions: [
+                  TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+                ],
+              );
+            },
+          ),
         );
       },
     );
@@ -1641,6 +1707,8 @@ class _WordDetailsState extends State<_WordDetails> {
     required int index,
     required String? lemma,
     required bool possible,
+    required bool multiple,
+    Widget? choices,
   }) {
     final tables = byForm ? const <ParadigmTable>[] : paradigmOf(_pack, target);
     final arranged = tables.fold(0, (n, t) => n + t.count) == study.total;
@@ -1710,6 +1778,7 @@ class _WordDetailsState extends State<_WordDetails> {
                     ? tr('1 occurrence in this text')
                     : tr('{0} occurrences in this text', [grouped(study.total)]),
               ),
+              ?choices,
               if (study.total > 0)
                 TextButton.icon(
                   icon: const Icon(Icons.manage_search),
@@ -1724,6 +1793,7 @@ class _WordDetailsState extends State<_WordDetails> {
                           widget.detail.word!.$2 + index,
                           (t) => other == null ? null : _studyParallel(t, other),
                           candidates: possible ? study : null,
+                          multipleLemmas: multiple,
                         ),
                       ),
                     );

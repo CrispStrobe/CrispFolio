@@ -79,6 +79,45 @@ void main() {
     expect(studyWord(pack, 'creo').total, 0);
   });
 
+  test('Latin homographs resolve per token and ignore guessed lemmas', () async {
+    final b =
+        PackBuilder(
+            PackInfo(
+              id: 'la',
+              title: 'Latin',
+              language: 'la',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'test',
+              source: 'test',
+            ),
+          )
+          ..passage('REV.3.14')
+          ..token('creaturae', layers: {'lemma': 'creatura'})
+          ..passage('2')
+          ..token('creaturæ')
+          ..token('creatura', layers: {'lemma': 'creo'})
+          ..token('creatura', layers: {'lemma': 'creatura'})
+          ..token('creatura', layers: {'lemma': 'creatura', 'guess': '1'})
+          ..token('creavit')
+          ..token('legimus');
+    final pack = Pack.open(b.build());
+    Future<List<int>> hits(String lemma, LatinFormGroup group, {bool guessed = false}) async =>
+        (await studyLatinForms(
+          pack,
+          lemma,
+          group: group,
+          guessedEdition: guessed,
+        )).samples.map((s) => s.token).toList();
+    const single = LatinFormGroup.singleLemma, shared = LatinFormGroup.multipleLemmas;
+    expect(await hits('creo', single), [2, 5]);
+    expect(await hits('creatura', single), [0, 3]);
+    expect(await hits('creo', shared), [1, 4]);
+    expect(await hits('creatura', shared), [1, 4]);
+    expect(await hits('creo', shared, guessed: true), [0, 1, 2, 3, 4]);
+    expect(await hits('lego', single), [6]);
+    expect(await hits('lego', shared), isEmpty);
+  });
+
   test('Arabic concordance separates supplied roots, vocalized lemmas and estimates', () async {
     final builder =
         PackBuilder(

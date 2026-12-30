@@ -1362,6 +1362,8 @@ const french = {
   'Most frequent after': 'Mots suivants les plus fréquents',
   'Most distinctive before': 'Mots précédents les plus caractéristiques',
   'Most distinctive after': 'Mots suivants les plus caractéristiques',
+  'One lemma': 'Un lemme',
+  'Several possible lemmas': 'Plusieurs lemmes possibles',
   'Possible forms': 'Formes possibles',
   'Suggested analyses for this form': 'Analyses proposées pour cette forme',
   'Hide scansion': 'Masquer la scansion',

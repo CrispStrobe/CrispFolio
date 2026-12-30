@@ -1364,6 +1364,8 @@ const german = {
   'Most frequent after': 'Am häufigsten danach',
   'Most distinctive before': 'Am auffälligsten davor',
   'Most distinctive after': 'Am auffälligsten danach',
+  'One lemma': 'Ein Lemma',
+  'Several possible lemmas': 'Mehrere mögliche Lemmata',
   'Possible forms': 'Mögliche Formen',
   'Suggested analyses for this form': 'Vorgeschlagene Analysen dieser Form',
   'Hide scansion': 'Skansion ausblenden',

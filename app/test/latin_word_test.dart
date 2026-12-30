@@ -94,6 +94,46 @@ void main() {
     expect(find.text('creāvit · from creo'), findsNothing);
   });
 
+  testWidgets('word study keeps ambiguous forms separate through concordance', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('Creavit creatura creaturæ.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'Creavit');
+    await tapVisible(tester, find.byTooltip('Word study'));
+    expect(find.text('One lemma (1)'), findsOneWidget);
+    expect(find.text('Creavit (1)'), findsOneWidget);
+    expect(find.text('creatura (1)'), findsNothing);
+    await tapVisible(tester, find.text('Several possible lemmas (2)'));
+    expect(find.text('Creavit (1)'), findsNothing);
+    expect(find.text('creatura (1)'), findsOneWidget);
+    await tapVisible(tester, find.text('Full concordance'));
+    expect(find.text('2 of 2 occurrences'), findsOneWidget);
+    expect(find.text('Several possible lemmas'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('switch lemmas on an ambiguous word without leaving study', (tester) async {
+    final shelf = await shelfWith([
+      ImportResult(
+        PackBuilder(info('vulgata', 'la', 'bible'))
+          ..passage('GEN.1.1')
+          ..token('creatura', after: ' ', layers: {'lemma': 'creo', 'guess': 'yes'})
+          ..token('creavit'),
+      ),
+    ]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'creatura');
+    await tapVisible(tester, find.byTooltip('Word study'));
+    final next = find.text('Word study: creo').evaluate().isEmpty ? 'creo' : 'creatura';
+    await tapVisible(tester, find.byType(DropdownButton<String>));
+    await tapVisible(tester, find.text(next).last);
+    expect(find.text('Word study: $next'), findsOneWidget);
+    expect(find.text('creatura (1)'), findsOneWidget);
+    expect(find.text('creavit (1)'), findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('word study separates the present and perfect spellings', (tester) async {
     final shelf = await shelfWith([
       importVerseLines('Nos legimus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),

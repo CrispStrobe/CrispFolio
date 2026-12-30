@@ -42,6 +42,28 @@ and forms outside the selected paradigms still require interpretation.
 The Genesis 1:1–3 tests check coverage as well as specific readings,
 including *ferebatur*, *fiat* and *facta*.
 
+### Homographs in word study
+
+For texts without complete lemma annotations, Word study separates spellings
+with one candidate lemma from spellings with several. The selected word
+determines which group opens. Change the lemma with the dropdown and use
+the same group for counts, examples and the full concordance. A supplied
+lemma resolves that occurrence only. Guesses leave the alternatives open.
+Two tenses of *legimus* still count once under *lego*.
+
+The Clementine Vulgate has 136 candidates for *creo*. The index finds a
+single lemma for 64 and multiple lemmas for 72. The latter include all 40
+candidates for *creatura*, which could also be future active participles.
+These counts measure dictionary ambiguity, not contextual accuracy.
+
+The UD Latin r2.14 test sets have seven examples of *creatura* or *creaturae*
+including the spelling represented by *creaturæ* in the reader. All seven
+are nouns. PROIEL has Revelation 3:14 (33578) and ITTB has test-s189,
+test-s276, test-s696, test-s952, test-s1382 and test-s1542. Perseus has
+neither spelling. The test for a supplied participle is synthetic.
+
+### Optional analysis models
+
 Set `CRISPNLP_EXECUTABLE` to an absolute path ending in `crispnlp`
 (`crispnlp.exe` on Windows) to use the full CLI and see its returned
 lemmas and features. The standalone `crisp-ar` helper remains supported.
