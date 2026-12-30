@@ -14,7 +14,7 @@ try {
   page.on('pageerror',err=>console.error(err.message));
   page.on('requestfailed',request=>console.log(request.url().split('?')[0],request.failure()));
   // Stay on the same origin as the worker, without booting Flutter.
-  await page.goto(new URL('crispasr/README.md',root).href);
+  await page.goto(new URL('crispasr/THIRD_PARTY_NOTICES.txt',root).href);
   await page.evaluate(url=>{
     const base=document.createElement('base');
     base.href=url;

@@ -21,3 +21,22 @@ The [command-line interface](https://github.com/espeak-ng/espeak-ng/blob/master/
 - For device acceptance, disable networking, open a linked word, select a matching installed voice, and check audible output. Repeat after changing voice installations, after resuming from the background and with an unsupported language. On Linux, also check the behavior when eSpeak NG is absent.
 
 Local checking covered the pure Dart Linux adapter with simulated voice listings, actual missing-executable handling, disabled store mode, and both Xcode source registrations. Native Apple builds, real eSpeak NG playback and on-device audio remain unverified.
+
+## Passage playback
+
+Choose **Read aloud** in the reader toolbar or in the narrow-screen menu.
+Select an edition and a voice. The range checkbox extends playback to the
+chapter boundary or 50 passages, whichever comes first. Stop and Close cancel
+pending speech. In parallel view, each edition starts at its aligned passage.
+
+On the web, local browser voices appear alongside optional CrispASR Kokoro
+voices for English and German. The first use downloads about 160 MB for English
+or 226 MB for German, with the runtime, model and English dictionary shared.
+The [worker](../app/web/crispasr/reader.js) verifies the files and synthesizes
+speech locally. Model files live in the browser's Cache Storage under
+`folio-voices-v1`. The app's hard reset preserves these downloads.
+
+On Android, iOS and macOS, the native player waits for the selected device
+voice to complete each segment. Linux uses the installed eSpeak NG program.
+Run the optional [browser smoke test](../tool/read_aloud_smoke.mjs) with the
+site root as its argument to verify non-silent audio and cached voice reuse.
