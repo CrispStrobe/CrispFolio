@@ -35,6 +35,43 @@ Work at(String place, {String language = 'grc'}) =>
 List<String> refsOf(Pack p) => [for (var i = 0; i < p.passageCount; i++) p.refs[i]];
 
 void main() {
+  test('scholarly e-text shelf is activated only by verified pins', () async {
+    if (!generated_index.hasScholarlyEtexts) {
+      expect(collections.where((c) => c.id == 'scholarly-etexts'), isEmpty);
+      return;
+    }
+    final collection = named('scholarly-etexts');
+    final works = await worksOf(collection);
+    expect(works, hasLength(54));
+    expect(works.map((w) => w.language).toSet(), {'la', 'dum', 'enm'});
+    expect(works.where((w) => w.language == 'la'), hasLength(21));
+    expect(works.where((w) => w.language == 'dum'), hasLength(13));
+    expect(works.where((w) => w.language == 'enm'), hasLength(20));
+    for (final work in works) {
+      final [path, revision, digest] = work.place.split('|');
+      final entry = collection.entry(work);
+      expect(entry.info().licence.availableInCorpus(forStore: true), isTrue);
+      expect(entry.info().notes, contains(work.description));
+      expect(path, endsWith('/${work.language}-tei.xml.gz'));
+      expect(revision, matches(RegExp(r'^[a-f0-9]{40}$')));
+      expect(digest, matches(RegExp(r'^[a-f0-9]{64}$')));
+      final files = Files({path: 'corrupt'});
+      await expectLater(entry.build(files.call), throwsFormatException);
+      expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+    }
+    final w = works.first;
+    final [path, revision, _] = w.place.split('|');
+    final sample = Uint8List.fromList(
+      gzip.encode(utf8.encode('<TEI><text><body><p>Verbum bonum.</p></body></text></TEI>')),
+    );
+    final cells = w.row.split('\t');
+    cells[6] = '$path|$revision|${sha256.convert(sample)}';
+    final files = Files({path: sample});
+    final imported = await collection.entry(Work(cells.join('\t'))).build(files.call);
+    expect(imported.pack.tokenCount, greaterThan(0));
+    expect(files.asked.single, endsWith('/resolve/$revision/$path'));
+  });
+
   test('a Greek commentary cannot be relabelled as a human translation', () async {
     final collection = named('vetera-commentaries-b');
     final fields = (await worksOf(collection)).first.row.split('\t');

@@ -140,6 +140,8 @@ const hasVnSpanishWikisource = true;
 
 const hasRefTranscriptions = true;
 
+const hasScholarlyEtexts = false;
+
 const hasZwingliOll = true;
 
 /// The index of a collection, a work on each line, loaded on demand.

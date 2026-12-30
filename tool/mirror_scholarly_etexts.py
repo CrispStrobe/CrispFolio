@@ -156,6 +156,10 @@ def payload(item, raw, rights=None, *, reviewing=False):
         raise ValueError('empty or tiny reading '+item['id'])
     if not reviewing and (count!=item['body_units'] or sha(data)!=item['uncompressed_sha256']):
         raise ValueError('reader selection changed '+item['id'])
+    return packed_row(item,packed,count,sha(raw),len(raw))
+
+
+def packed_row(item,packed,count,source_sha,source_bytes):
     meta=dict(author_id=item['author_id'], author=item['author'],work=item['work'],
               source=item['provider'],title=item['title'],edition=item['edition'],
               year=item['year'],credit=item['credit'],source_url=item['edition_url'],
@@ -164,7 +168,7 @@ def payload(item, raw, rights=None, *, reviewing=False):
                'url':item['url']},packed)],item['quality'],item['licence'],item['notes'])[0]
     common[2]['collection']='scholarly-etexts'
     v.update(language=item['language'],tier='A',reader_id='scholarly-etexts.'+item['id'],
-             source_sha256=sha(raw),source_bytes=len(raw),body_units=count,
+             source_sha256=source_sha,source_bytes=source_bytes,body_units=count,
              uncompressed_sha256=sha(gzip.decompress(data)))
     return common,v,data
 
@@ -185,6 +189,46 @@ def acquire(audit, cached=None):
     if len({v['path'] for _,v,_ in rows})!=len(rows) or len({v['reader_id'] for _,v,_ in rows})!=len(rows):
         raise ValueError('duplicate payload')
     if not rows: raise ValueError('empty reviewed batch')
+    return rows
+
+
+def stage(audit, cached, directory):
+    """Build a bounded-chunk archive only from rights-checked source selections."""
+    import io
+    import zipfile
+    rows=acquire(audit,cached)
+    archive=io.BytesIO()
+    with zipfile.ZipFile(archive,'w',compression=zipfile.ZIP_STORED) as z:
+        for _,v,data in rows:
+            z.writestr(v['reader_id']+'.gz',data)
+    directory.mkdir(parents=True,exist_ok=True)
+    data=archive.getvalue()
+    for i in range(0,len(data),384*1024):
+        (directory/f'part-{i//(384*1024):03d}').write_bytes(data[i:i+384*1024])
+
+
+def staged_rows(audit,directory):
+    """Review was performed locally; verify exact staged bytes against its audit."""
+    import io
+    import zipfile
+    parts=sorted(directory.glob('part-*'))
+    if not parts or [p.name for p in parts]!=[f'part-{i:03d}' for i in range(len(parts))]:
+        raise ValueError('incomplete staged archive')
+    selected=[e for e in audit['editions'] if e['decision']=='publish-tier-a']
+    rows=[]
+    with zipfile.ZipFile(io.BytesIO(b''.join(p.read_bytes() for p in parts))) as z:
+        if sorted(z.namelist())!=sorted('scholarly-etexts.'+e['id']+'.gz' for e in selected):
+            raise ValueError('unexpected staged files')
+        for e in selected:
+            packed=z.read('scholarly-etexts.'+e['id']+'.gz')
+            if (len(packed)!=e['bytes'] or sha(packed)!=e['sha256']
+                    or sha(gzip.decompress(packed))!=e['uncompressed_sha256']
+                    or e['licence'] not in GRANTS):
+                raise ValueError('staged exact-byte or grant mismatch '+e['id'])
+            row=packed_row(e,packed,e['body_units'],e['source_sha256'],e['source_bytes'])
+            if row[1]['path']!=e['path']:
+                raise ValueError('staged path mismatch')
+            rows.append(row)
     return rows
 
 
@@ -239,13 +283,19 @@ def verify(revision, receipt, audit, rows):
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--cached',type=Path)
+    parser.add_argument('--stage',type=Path)
+    parser.add_argument('--staged',type=Path)
     parser.add_argument('--publish',action='store_true')
     parser.add_argument('--revision')
     parser.add_argument('--receipt')
     parser.add_argument('--integrate',action='store_true')
     args=parser.parse_args()
     audit=json.loads(AUDIT.read_text())
-    rows=acquire(audit,args.cached)
+    if args.stage:
+        if not args.cached: raise ValueError('--stage requires the original reviewed source cache')
+        stage(audit,args.cached,args.stage)
+        return
+    rows=staged_rows(audit,args.staged) if args.staged else acquire(audit,args.cached)
     receipt='audit/'+snapshot(receipt_bytes(audit,rows))
     print('Validated',len(rows),'texts',sum(v['bytes'] for _,v,_ in rows),'compressed bytes',receipt,flush=True)
     revision=args.revision
@@ -258,7 +308,14 @@ def main():
     if revision:
         if not args.publish and not args.receipt: raise ValueError('exact remote receipt required')
         pins=verify(revision,args.receipt or receipt,audit,rows)
-        if args.integrate: PINS.write_text(json.dumps(pins,indent=2,ensure_ascii=False)+'\n')
+        if args.integrate:
+            # Preserve the exact receipt for offline catalogue-generation checks.
+            receipt_path=args.receipt or receipt
+            raw=get(f'https://huggingface.co/datasets/{REPO}/resolve/{revision}/{receipt_path}')
+            if receipt_path!='audit/'+snapshot(raw):
+                raise ValueError('receipt changed after verification')
+            PINS.with_name('scholarly_etext_receipt.json').write_bytes(raw)
+            PINS.write_text(json.dumps(pins,indent=2,ensure_ascii=False)+'\n')
         print('Verified HF revision:',revision,flush=True)
 
 
