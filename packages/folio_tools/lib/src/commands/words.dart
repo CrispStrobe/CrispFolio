@@ -402,7 +402,7 @@ List<Json> decodeArabicCandidates(String raw) {
 }
 
 /// Use the same default as the word pane, including a reader's explicit choice.
-({String? form, ArabicPrepPronoun? split}) arabicReadingPreview(
+({String? form, ArabicPrepPronoun? split, String? mood}) arabicReadingPreview(
   Pack pack,
   int token,
   List<Json> forms,
@@ -416,8 +416,19 @@ List<Json> decodeArabicCandidates(String raw) {
   return (
     form: reading?['diac'] as String?,
     split: reading == null ? null : arabicPrepPronoun(reading),
+    mood: reading == null ? null : arabicVerbMood(reading),
   );
 }
+
+/// CAMeL's i also occurs on perfect forms in existing packs. Only
+/// display moods with unambiguous labels in the stored feature subset.
+String? arabicVerbMood(Json reading) => reading['pos'] != 'verb'
+    ? null
+    : switch (reading['mod']) {
+        'j' => 'jussive',
+        's' => 'subjunctive',
+        _ => null,
+      };
 
 Json? _firstArabicReading(String source, List<Json> forms, String? chosen) {
   for (final c in forms) {
@@ -434,16 +445,88 @@ const _locatives = {'في': 'فِي', 'وفي': 'وَفِي', 'ففي': 'فَف�
 const _said = {'قلت': 'قُلْتُ', 'وقلت': 'وَقُلْتُ', 'فقلت': 'فَقُلْتُ'};
 const _beforeGenitive = {..._locatives, 'عن': 'عَنْ', 'وعن': 'وَعَنْ', 'من': 'مِنْ'};
 
+const _governors = {
+  'لم': ('لَمْ', 'part_neg', 'j'),
+  'ولم': ('وَلَمْ', 'part_neg', 'j'),
+  'فلم': ('فَلَمْ', 'part_neg', 'j'),
+  'لن': ('لَنْ', 'part_neg', 's'),
+  'ولن': ('وَلَنْ', 'part_neg', 's'),
+  'فلن': ('فَلَنْ', 'part_neg', 's'),
+  'أن': ('أَنْ', 'conj_sub', 's'),
+  'وأن': ('وَأَنْ', 'conj_sub', 's'),
+  'فأن': ('فَأَنْ', 'conj_sub', 's'),
+};
+
+// Both sides of the pair must support the same analysis. In particular,
+// أَنَّ before a noun and interrogative لِمَ do not govern these moods.
+int _governedReading(Pack pack, int token, List<Json> forms, int left) {
+  final words = pack.layer('text')!;
+  final rule = _governors[words.value(left)]!;
+  final right = left + 1;
+  final other = token == left ? right : left;
+  final raw = pack.layer('camelCandidates')?.value(other);
+  if (raw == null || raw.isEmpty) return -1;
+  final adjacent = decodeArabicCandidates(raw);
+  if (!_canRankArabic(adjacent)) return -1;
+  final chosen = AddedMarks.of(pack, other)?.chosen == true ? shownWholeWord(pack, other) : null;
+  final particles = token == left ? forms : adjacent;
+  final verbs = token == right ? forms : adjacent;
+  final particle = _firstArabicReading(
+    words.value(left),
+    particles,
+    token == right ? chosen : null,
+  );
+  if (particle?['pos'] != rule.$2 || (token == right && chosen != null && chosen != rule.$1)) {
+    return -1;
+  }
+  final p = particles.indexWhere((c) => c['diac'] == rule.$1 && c['pos'] == rule.$2);
+  if (p < 0) return -1;
+  final source = words.value(right);
+  final verb = _firstArabicReading(source, verbs, token == left ? chosen : null);
+  if (verb == null ||
+      verb['pos'] != 'verb' ||
+      verb['lex'] is! String ||
+      !const {'i', 's', 'j'}.contains(verb['mod'])) {
+    return -1;
+  }
+  final v = verbs.indexWhere((c) {
+    final form = c['diac'];
+    return c['mod'] == rule.$3 &&
+        form is String &&
+        (token != left || chosen == null || form == chosen) &&
+        compatibleArabicReading(source, form) &&
+        const ['pos', 'lex', 'root', 'vox', 'gen', 'num'].every((key) => c[key] == verb[key]);
+  });
+  if (v < 0) return -1;
+  return token == left ? p : v;
+}
+
+bool _canRankArabic(List<Json> forms) =>
+    forms.isNotEmpty && forms.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
+
+const _closedReadings = {
+  'إلا': ('إِلَّا', 'part_restrict'),
+  'إنما': ('إِنَّمَا', 'part_restrict'),
+  'هو': ('هُوَ', 'pron'),
+  'هي': ('هِيَ', 'pron'),
+};
+
 /// A soft preference among attested readings, never a new vocalization.
-/// Require a noun already preferred by the ranker, and never cross punctuation.
+/// Adjacency rules stay within one passage and never cross punctuation.
 int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final words = pack.layer('text')!, after = pack.layer('after')!;
   final source = words.value(token);
   final expected = _beforeGenitive[source];
   final said = _said[source];
+  final previous = token == 0 ? '' : words.value(token - 1);
+  final closed = _closedReadings[source];
   if (expected == null &&
       said == null &&
-      (token == 0 || !_locatives.containsKey(words.value(token - 1)))) {
+      closed == null &&
+      !_governors.containsKey(source) &&
+      !_governors.containsKey(previous) &&
+      !const {'لا', 'ولا', 'فلا', 'بد', 'ما'}.contains(source) &&
+      !_locatives.containsKey(previous)) {
     return -1;
   }
   final top = _firstArabicReading(source, forms, null);
@@ -459,6 +542,44 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (raw == null || raw.isEmpty) return null;
     final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  // The unpointed spellings are sometimes tagged as unknown proper names.
+  if (closed != null && const {'noun_prop', 'verb_pseudo', 'prep'}.contains(top['pos'])) {
+    return forms.indexWhere((c) => c['diac'] == closed.$1 && c['pos'] == closed.$2);
+  }
+  if (_governors.containsKey(source) && joined(token)) {
+    return _governedReading(pack, token, forms, token);
+  }
+  if (top['pos'] == 'verb' && _governors.containsKey(previous) && joined(token - 1)) {
+    return _governedReading(pack, token, forms, token - 1);
+  }
+  if (source == 'ما' &&
+      top['pos'] == 'noun_prop' &&
+      joined(token) &&
+      const {'هي', 'هو'}.contains(words.value(token + 1)) &&
+      after.value(token + 1).contains('؟')) {
+    return forms.indexWhere((c) => c['diac'] == 'مَا' && c['pos'] == 'part_interrog');
+  }
+  const negation = {'لا', 'ولا', 'فلا'};
+  if (source == 'بد' && negation.contains(previous) && joined(token - 1)) {
+    if (AddedMarks.of(pack, token - 1)?.chosen == true &&
+        !shownWholeWord(pack, token - 1).endsWith('لَا')) {
+      return -1;
+    }
+    return forms.indexWhere((c) => c['diac'] == 'بُدَّ' && c['pos'] == 'noun' && c['cas'] == 'a');
+  }
+  if (negation.contains(source) && joined(token) && words.value(token + 1) == 'بد') {
+    if (AddedMarks.of(pack, token + 1)?.chosen == true &&
+        shownWholeWord(pack, token + 1) != 'بُدَّ') {
+      return -1;
+    }
+    return forms.indexWhere(
+      (c) =>
+          c['pos'] == 'part_neg' &&
+          c['diac'] is String &&
+          compatibleArabicReading(source, c['diac'] as String),
+    );
   }
 
   // First-person direct thought, not the homograph قَلَّتْ 'she decreased'.
@@ -532,9 +653,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   required bool modern,
 }) {
   final candidates = stored.toList();
-  final canRank =
-      candidates.isNotEmpty &&
-      candidates.every((c) => c['modernOrder'] is int && c['nativeRank'] is int);
+  final canRank = _canRankArabic(candidates);
   if (canRank && modern) {
     candidates.sort((a, b) {
       final rank = (a['nativeRank']! as int).compareTo(b['nativeRank']! as int);
