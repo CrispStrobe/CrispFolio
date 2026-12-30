@@ -13,7 +13,9 @@ void main() {
     () async {
       final collection = collections.firstWhere((c) => c.id == 'scholarly-etexts');
       final works = await worksOf(collection);
-      final pins = jsonDecode(File('tool/scholarly_etext_ren-first_published.json').readAsStringSync());
+      final pins = jsonDecode(
+        File('tool/scholarly_etext_ren-first_published.json').readAsStringSync(),
+      );
       final ids = (pins['files'] as List).map((w) => w['id']).toSet();
       expect(ids, hasLength(80));
       expect(works.where((w) => ids.contains(w.id)), hasLength(80));
