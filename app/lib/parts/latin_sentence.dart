@@ -266,17 +266,10 @@ class _LatinSentenceState extends State<_LatinSentence> {
       final end = byte + utf8.encode(word).length;
       final i = byRange[(byte, end)];
       final readings = _candidates(token);
-      final ranked =
-          i != null && tokens != null && tokens[i]['text'] == word && readings.length > 1;
-      rows.add(
-        _word(
-          context,
-          token,
-          ranked ? rankLatinReadings([...readings], tokens, i) : readings,
-          ranked,
-          dictionary,
-        ),
-      );
+      final ordered = i != null && tokens != null && tokens[i]['text'] == word
+          ? rankLatinReadings(readings, tokens, i)
+          : readings;
+      rows.add(_word(context, token, ordered, !identical(ordered, readings), dictionary));
       byte = end + utf8.encode(after.value(token)).length;
     }
     return rows;

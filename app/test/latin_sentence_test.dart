@@ -34,6 +34,12 @@ class _Syntax extends FakeModels {
                       ('movet', 8, 13, 'VERB', 'root'),
                       ('terra.»', 14, 22, 'NOUN', 'obl'),
                     ]
+                  : text == 'inter maria.'
+                  ? [
+                      ('inter', 0, 5, 'ADP', 'case'),
+                      ('maria', 6, 11, 'PROPN', 'obl'),
+                      ('.', 11, 12, 'PUNCT', 'punct'),
+                    ]
                   : text == 'Ne volent.'
                   ? [
                       ('Ne', 0, 2, 'SCONJ', 'mark'),
@@ -107,6 +113,22 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('a list in Nehemiah gives seas as the offline sentence gloss', (tester) async {
+    await _open(tester, _Offline(), 'maria, et omnia quæ in eis sunt.', 0);
+    await tapVisible(tester, find.text('Glosses'));
+    expect(find.textContaining(' · seas'), findsOneWidget);
+    expect(find.textContaining('Mary or Miriam'), findsNothing);
+  });
+
+  testWidgets('a predicted proper name preserves the phrase gloss for inter maria', (tester) async {
+    await _open(tester, _Syntax(), 'inter maria.', 1);
+    await tapVisible(tester, find.text('Glosses'));
+    await tapVisible(tester, find.textContaining('and predict syntax'));
+    expect(find.textContaining(' · seas'), findsOneWidget);
+    expect(find.textContaining('Mary or Miriam'), findsNothing);
+    expect(find.text('Suggestions ranked by CrispNLP syntax'), findsNothing);
+  });
+
   testWidgets('a predicted ne clause changes only the order of the two volent readings', (
     tester,
   ) async {

@@ -3,8 +3,8 @@ import 'latin_verbs.dart';
 import 'pack.dart';
 import 'universal.dart';
 
-/// Use only the immediate phrase, without crossing punctuation or a
-/// passage boundary. A standalone lookup retains both meanings of Setim.
+/// Use evidence from the immediate phrase within one passage. Only a
+/// coordinated list may span a comma. Standalone lookup stays unchanged.
 List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final words = pack.layer('text')!;
   final word = words.value(token);
@@ -22,14 +22,37 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
     final accusative =
         const {'inter', 'super', 'transite'}.contains(before) ||
         (before == 'appellauit' && adjacent(token - 2) && at(token - 2) == 'aquarum');
-    final seas =
-        accusative ||
-        (adjacent(token) &&
-            adjacent(token + 1) &&
-            const {'et flumina', 'congregata sunt'}.contains('${at(token + 1)} ${at(token + 2)}'));
-    if (!seas) return readings;
+    // A list can resume a plural antecedent with "in them", as in
+    // Neh 9:6. A comma and et alone also occur with the personal name.
+    bool coordinatedPlural() {
+      if (token + 2 >= pack.end(passage) ||
+          !const {'', ','}.contains(after.value(token).trim()) ||
+          !const {'et', 'atque'}.contains(at(token + 1)) ||
+          !adjacent(token + 1)) {
+        return false;
+      }
+      if (at(token + 2) == 'flumina') return true;
+      return const {'omnia', 'uniuersa', 'cuncta'}.contains(at(token + 2)) &&
+          adjacent(token + 2) &&
+          at(token + 3) == 'quae' &&
+          adjacent(token + 3) &&
+          at(token + 4) == 'in' &&
+          adjacent(token + 4) &&
+          const {'eis', 'iis', 'illis', 'ipsis'}.contains(at(token + 5));
+    }
+
+    final nominative =
+        adjacent(token) &&
+        at(token + 1) == 'congregata' &&
+        adjacent(token + 1) &&
+        at(token + 2) == 'sunt';
+    if (!accusative && !nominative && !coordinatedPlural()) return readings;
+    // Coordination alone identifies the plural, without settling its case.
     bool preferred(LatinReading r) =>
-        r.lemma == 'mare' && r.features.startsWith(accusative ? 'Case=Acc' : 'Case=Nom');
+        r.lemma == 'mare' &&
+        (accusative
+            ? r.features.startsWith('Case=Acc')
+            : !nominative || r.features.startsWith('Case=Nom'));
     return [
       ...readings.where(preferred),
       ...readings.where((r) => r.lemma == 'mare' && !preferred(r)),
@@ -217,6 +240,7 @@ Set<LatinReading> _questionVerbs(List<LatinReading> readings, List<_Token> token
 }
 
 /// Soft evidence only. Keep all candidates, preserving lexical order on ties.
+/// Returns the original list when syntax is skipped.
 /// The caller matches the occurrence to a complete model token by byte range.
 List<LatinReading> rankLatinReadings(
   List<LatinReading> readings,
@@ -225,6 +249,13 @@ List<LatinReading> rankLatinReadings(
 ) {
   if (readings.length < 2 || index < 0 || index >= tokens.length) return readings;
   final token = tokens[index];
+  // The distilled model tags even the seas in Gen 1:10 as PROPN.
+  // Only a local phrase cue puts mare ahead of the default name.
+  if (token['pos'] == 'PROPN' &&
+      readings.first.lemma == 'mare' &&
+      fold(token['text'] as String? ?? '', 'la') == 'maria') {
+    return readings;
+  }
   final questions = _questionVerbs(readings, tokens, index);
   final pos = _modalVis(readings, tokens, index) ? 'VERB' : token['pos'] as String? ?? '';
   final modalInfinitive =

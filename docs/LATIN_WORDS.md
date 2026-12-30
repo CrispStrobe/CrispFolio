@@ -195,16 +195,22 @@ The capitalized *Maria* of Genesis 1:10 is the accusative plural of
 [*mare*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_030587).
 Word study puts “seas” first after *aquarum appellavit* and retains the
 personal name. The reader also looks for nearby evidence such as *inter
-maria* and *maria et flumina*. It stops at punctuation and passage
-boundaries. Without a cue, the personal name can still rank first even
-where the passage refers to seas.
+maria* and *maria et flumina*. In Nehemiah 9:6, *maria, et omnia quæ
+in eis sunt* means “the seas and everything in them”. The plural *eis*
+helps distinguish the seas from one person. The reader allows a comma
+before a coordinating conjunction in this pattern. A comma followed
+by *et* alone leaves the original order intact, as in *Maria, et
+fratres ejus*. The rule never crosses a passage boundary. Coordination
+alone changes the preferred lemma while preserving the case alternatives.
 
 The coverage tool reports 54 occurrences of *Maria* or *maria* in
-the Vulgate. The local rule puts *mare* first in six of the seven
-reviewed sea passages, including Genesis 1:10. Nehemiah 9:6 still
-ranks the name first. The surrounding list uses punctuation that
-separates the word from the evidence for a plural reading. The six
-matched passages informed development of the rule.
+the Vulgate. The local rule puts *mare* first in all seven reviewed
+sea passages and keeps the personal name first in the other 47.
+The pinned distilled Latin v3 model labeled all 54 occurrences `PROPN`
+when run on the reader sentences in WebAssembly. The reader keeps the
+phrase ranking when this label conflicts with *mare*, while displaying
+the original syntax prediction. These examples informed the rule. They measure its behavior on this
+edition and cannot establish accuracy on unseen texts.
 
 The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
 hints appear in lexical order. The counts below use the r2.14 test

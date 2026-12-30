@@ -2,6 +2,61 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('a coordinated plural can identify seas across one comma', () {
+    List<LatinReading> ranked(String continuation, {String after = ', ', int? split}) {
+      final builder =
+          PackBuilder(
+              PackInfo(
+                id: 'sample',
+                title: 'Sample',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'none',
+                source: 'none',
+                references: 'bible',
+              ),
+            )
+            ..passage('NEH.9.6')
+            ..token('maria', after: after);
+      for (final (i, word) in continuation.split(' ').indexed) {
+        if (split == i) builder.passage('NEH.9.7');
+        builder.token(word, after: ' ');
+      }
+      final result = latinReadingsAt(Pack.open(builder.build()), 0);
+      expect(result, unorderedEquals(latinReadings('maria')));
+      return result;
+    }
+
+    const list = 'et omnia quæ in eis sunt';
+    for (final continuation in [list, 'atque universa quae in illis erant', 'et flumina']) {
+      final seas = ranked(continuation);
+      expect(seas.first.lemma, 'mare');
+      expect(
+        rankLatinReadings(seas, [
+          {'text': 'maria', 'pos': 'PROPN', 'dep': 'nsubj', 'head': 0},
+        ], 0),
+        same(seas),
+      );
+      expect(
+        seas.where((r) => r.lemma == 'mare').map((r) => r.features),
+        containsAll(['Case=Acc|Number=Plur|Gender=Neut', 'Case=Nom|Number=Plur|Gender=Neut']),
+      );
+    }
+    for (final continuation in [
+      'et Aaron',
+      'et fratres ejus',
+      'et sepulta',
+      'et omnia quae in ea sunt',
+      'et omnia quae in',
+    ]) {
+      expect(ranked(continuation), latinReadings('maria'), reason: continuation);
+    }
+    for (var split = 0; split < 5; split++) {
+      expect(ranked(list, split: split), latinReadings('maria'));
+    }
+    expect(ranked(list, after: '. '), latinReadings('maria'));
+  });
+
   test('Maria can mean seas even when capitalized, and evidence stays in the phrase', () {
     final builder =
         PackBuilder(
