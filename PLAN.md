@@ -54,10 +54,10 @@ Active, scoped work ahead for CrispFolio.
 - [ ] **SCH-03 (P0)** Verify philosophical term attestations against full installed editions and continue expanding specialized domain glossaries (24 reviewed cross-tradition concepts across Greek, Latin, Arabic, Judaeo-Arabic, and Hebrew in `pilotPhilosophicalTerms`).
 - [ ] **SCH-04 (P0)** Assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
 - [ ] **SCH-05 (P1)** Extend held-out quotation evaluation to larger external commentary corpora with negative controls.
-- [ ] **SCH-06 (P1)** Reconcile shelfmarks against SCTA, DRCS, PiK and Steinschneider catalogue exports and review conflicting identifications.
+- [ ] **SCH-06 (P1)** Run shelfmark reconciliation against full live SCTA, DRCS, PiK, and Steinschneider catalogue dumps and review conflicting identifications (repository/fonds normalization for SCTA/DRCS/PiK/Steinschneider, `parseCatalogueWitnessJson`/`parseCatalogueWitnessTsv`, `reconcileCatalogueExports`, and `folio shelfmarks` JSON/TSV CLI/MCP support are shipped).
 - [ ] **SCH-07 (P1)** Verify page-synchronized diplomatic/normalized offsets (`DiplomaticPageSync`, `folio diplomatic`) and reviewed expansion tables against full archival ALTO/early-print editions.
 - [ ] **SCH-08 (P1)** Expand reviewed sense and primary-source citation annotations across installed historical dictionaries.
-- [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on multi-witness medieval apparatus files.
+- [ ] **SCH-09 (P2)** Extend evaluation of transposition detection, `overlappingApparatus`, and `filterApparatus` on full external multi-witness medieval apparatus files (folded omission/addition comparison in `compareWitnessPassages`, witness-siglum filtering in `filterApparatus`, `summarizeApparatus`, and multi-witness overlap tests are shipped).
 - [ ] **SCH-10 (P2)** Continue expanding reviewed reception registers across additional traditions and editions (24 reviewed citable links anchored to canonical `SCH-04` `work:` IDs in `pilotReceptionLinks`).
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)

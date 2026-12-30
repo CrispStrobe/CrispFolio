@@ -396,7 +396,10 @@ const germanMessages = {
       'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
-  'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis und aus CESURA Textor sowie vorläufige OCR-Texte historischer Werke',
+  'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis, aus CESURA Textor und digilibLT sowie vorläufige OCR-Texte historischer Werke',
+  'Scholarly original-language e-texts': 'Wissenschaftliche originalsprachliche E-Texte',
+  'Latin, Middle Dutch and Middle English historical and edited texts':
+      'Historische und edierte Texte auf Latein, Mittelniederländisch und Mittelenglisch',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
