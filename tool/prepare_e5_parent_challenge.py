@@ -33,6 +33,15 @@ CONFIRM_GREEK = {
 }
 CONFIRM_BITRUJI = {6: (30,37), 10: (56,62)}
 CONFIRM_MASHAR = (308,317,409,416)
+# Every remaining nonduplicate Ugarit row, grouped in corpus order;
+# a harder short-parent check, especially Crito's long multi-clause tail.
+RESIDUAL_GREEK = {
+    'iliad-residual': [50,51,53,54,58],
+    'crito-residual-a': [124,128,130,131,132,133,134,135],
+    'crito-residual-b': [136,137,138,140,141,143,147,148],
+}
+RESIDUAL_BITRUJI = {4: (20,23), 12: (75,83)}
+RESIDUAL_MASHAR = (543,555,667,680)
 
 
 def marker(node):
@@ -84,7 +93,8 @@ def matched(left, right):
     return gold, a
 
 
-def prepare(source, output, fetch=False, confirmation=False):
+def prepare(source, output, fetch=False, confirmation=False, residual=False):
+    if confirmation and residual:raise ValueError("Choose one roster")
     source.mkdir(parents=True, exist_ok=True)
     inputs, strings, panels = {}, {}, {}
 
@@ -116,8 +126,9 @@ def prepare(source, output, fetch=False, confirmation=False):
             'f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd','CC-BY-SA-4.0','Ugarit licence')
     rows=json.loads(raw)
     prior=set(EXCLUDED)|{i for ids in GREEK.values() for i in ids}
-    roster=CONFIRM_GREEK if confirmation else ROSTER
-    if confirmation:prior|={i for ids in ROSTER.values() for i in ids}
+    roster=RESIDUAL_GREEK if residual else CONFIRM_GREEK if confirmation else ROSTER
+    if confirmation or residual:prior|={i for ids in ROSTER.values() for i in ids}
+    if residual:prior|={i for ids in CONFIRM_GREEK.values() for i in ids}
     selected=[i for ids in roster.values() for i in ids]
     if len(rows)!=274 or len(selected)!=len(set(selected)) or prior.intersection(selected):
         raise ValueError('Greek roster overlap')
@@ -125,10 +136,16 @@ def prepare(source, output, fetch=False, confirmation=False):
         old={norm(rows[i][lang]) for i in prior}
         if any(norm(rows[i][lang]) in old for i in selected):
             raise ValueError('Exact prior row overlap')
+    if residual:
+        old_by_lang={lang:{norm(rows[i][lang]) for i in prior} for lang in ('grc','eng')}
+        eligible={i for i,row in enumerate(rows) if i not in prior and
+                  all(norm(row[lang]) not in old_by_lang[lang] for lang in ('grc','eng'))}
+        if set(selected)!=eligible:
+            raise ValueError('Residual roster must exhaust unused nonduplicate rows')
     for name,ids in roster.items():
         a,b,gold,unknown,possible=[],[],set(),set(),set()
         for i in ids:
-            x,y,s,u,p=project(rows[i],PUNCT|{','} if confirmation else PUNCT)
+            x,y,s,u,p=project(rows[i],PUNCT|{','} if confirmation or residual else PUNCT)
             for edges,out in ((s,gold),(u,unknown),(p,possible)):
                 out.update((len(a)+k,len(b)+l) for k,l in edges)
             a.extend(x);b.extend(y)
@@ -148,8 +165,8 @@ def prepare(source, output, fetch=False, confirmation=False):
 
     a,b=paras('alpet-celorum.ar'),paras('alpet-celorum.la')
     # Only the selected chapters of the first two Arabic paragraphs.
-    src=[item for p in a[:3 if confirmation else 2] for item in sections(p)]
-    for ch,(start,end) in (CONFIRM_BITRUJI if confirmation else BITRUJI).items():
+    src=[item for p in a[:3 if confirmation or residual else 2] for item in sections(p)]
+    for ch,(start,end) in (RESIDUAL_BITRUJI if residual else CONFIRM_BITRUJI if confirmation else BITRUJI).items():
         left=[(t,[key]) for key,t in src if key.startswith(str(ch)+'.')]
         right=[paragraph_record(p) for p in b[start:end]]
         gold,labels=matched(left,right)
@@ -157,22 +174,24 @@ def prepare(source, output, fetch=False, confirmation=False):
               'editorial section membership proxy',dict(chapter=ch,markers=labels,latinParagraphs=list(range(start,end))))
 
     a,b=paras('albu-intro.ar'),paras('albu-intro-js.la')
-    i,k,j,l=CONFIRM_MASHAR if confirmation else MASHAR
+    i,k,j,l=RESIDUAL_MASHAR if residual else CONFIRM_MASHAR if confirmation else MASHAR
     left,right=[paragraph_record(p) for p in a[i:k]],[paragraph_record(p) for p in b[j:l]]
     gold,labels=matched(left,right)
-    panel('mashar-iv' if confirmation else 'mashar-viii','ar-la',[t for t,_ in left],[t for t,_ in right],gold,set(),
+    panel('mashar-vi' if residual else 'mashar-iv' if confirmation else 'mashar-viii','ar-la',[t for t,_ in left],[t for t,_ in right],gold,set(),
           'editorial section membership proxy',dict(arParagraphs=list(range(i,k)),latinParagraphs=list(range(j,l)),markers=labels))
     output.mkdir(parents=True,exist_ok=True)
     encoded=json_bytes(dict(pairs={'windows':{'rows':[dict(source=w,target=w) for w in strings]}}))
     (output/'encoding.json').write_bytes(encoded)
     manifest=dict(schema='parallel-robustness-v1',encodingSha256=hashlib.sha256(encoded).hexdigest(),
                   inputs=inputs,panels=panels,excludedGreekRows=sorted(prior))
-    if confirmation: manifest['greekPunctuation']=sorted(PUNCT|{','})
+    if confirmation or residual: manifest['greekPunctuation']=sorted(PUNCT|{','})
     (output/'manifest.json').write_bytes(json_bytes(manifest))
 
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('sources',type=Path);parser.add_argument('output',type=Path)
-    parser.add_argument('--fetch',action='store_true');parser.add_argument('--confirmation',action='store_true');args=parser.parse_args()
-    prepare(args.sources,args.output,args.fetch,args.confirmation)
+    parser.add_argument('--fetch',action='store_true');group=parser.add_mutually_exclusive_group()
+    group.add_argument('--confirmation',action='store_true');group.add_argument('--residual',action='store_true')
+    args=parser.parse_args()
+    prepare(args.sources,args.output,args.fetch,args.confirmation,args.residual)
