@@ -105,7 +105,7 @@ def main():
         try:
             if not pg and not args.cached:
                 meta=json.loads(fetch("https://archive.org/metadata/"+ident))["metadata"]
-                if "publicdomain/mark/1.0" not in str(meta.get("licenseurl","")):
+                if "publicdomain/mark/1.0" not in str(meta.get("licenseurl","")) + str(meta.get("rights","")):
                     raise ValueError("Internet Archive item no longer supplies PDM 1.0")
             raw=(args.cached/filename).read_bytes() if args.cached else fetch(url)
             if len(raw)!=n or sha(raw)!=digest:
