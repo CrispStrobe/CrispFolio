@@ -75,19 +75,21 @@ try {
   await filter(/Filter library/, 'chainbank');
   await expectText('Arabic ChainBank 1.3');
   await expectText('Arabic WordNet 4.1');
-  await tap(/^Clear$/);
-  await expectText('Downloaded and recent');
-  // End the previous Flutter editing session before focusing the filter
-  // again. Chromium on macOS otherwise types into its detached overlay.
-  await page.keyboard.press('Tab');
   console.log('Arabic downloads found by source name');
-  const installLane = async () => {
-    await filter(/Filter library/, 'lane');
+  const installLane = async (replaceQuery = false) => {
+    if (replaceQuery) {
+      // Replace the query in the active Flutter editor. Clearing and
+      // refocusing may leave a detached input overlay in Chromium.
+      await page.keyboard.press('ControlOrMeta+a');
+      await page.keyboard.type('lane', {delay: 95});
+    } else {
+      await filter(/Filter library/, 'lane');
+    }
     await expectText('Download Lane');
     await tap(/^Download Lane/);
     await expectText('More about Lane', 180000);
   };
-  await installLane();
+  await installLane(true);
   await tap(/^Clear$/);
   await tap(/^Open files$/);
   const [dialog] = await Promise.all([page.waitForEvent('filechooser'), tap(/^Choose files$/)]);
@@ -169,6 +171,29 @@ try {
   await expectText('Show the whole article');
   assert.ok((await tree()).includes('الرَّحْمٰنُ'));
   console.log('Reopened the saved text, customized study order and Lane after restart');
+
+  // Check that the selected occurrence has the same contextual reading in
+  // both panes without asking the reader to download a prediction model.
+  await page.close();
+  await newProfile();
+  await page.goto(new URL('#/read/munqidh,munqidh-en-machine/27.23', site).href,
+    {waitUntil: 'domcontentloaded'});
+  await enable();
+  await expectText('Download al-Munqidh');
+  await tap(await page.getByRole('button', {name: /Download and compare/}).count()
+    ? /Download and compare/ : /Download al-Munqidh/);
+  await expectText('Details of 27.23', 120000);
+  if (!(await tree()).includes('Reading view Word by word')) {
+    await tap(/Reading view/);
+    await tap(/Word by word/, 'menuitem');
+  }
+  await tap(/^يرزق/);
+  await expectText('verb · jussive · passive');
+  await expectText('يُرْزَقْ');
+  await tap(/Study this sentence/);
+  await expectText('10 CAMeL Morph readings');
+  assert.match(await tree(), /10 CAMeL Morph readings .*يُرْزَقْ.*jussive/);
+  console.log('Munqidh 27.23 showed the passive jussive in word and sentence study');
 
   // Start at the public link with neither edition installed. Exercise both
   // selectors against the actual downloaded Bible packs and reload the link.
