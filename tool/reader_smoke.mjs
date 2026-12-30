@@ -201,7 +201,7 @@ try {
   await newProfile();
   const missingFonts = new Set();
   page.on('request', request => {
-    if (/\/fallback-fonts\/notosans(sc|tc|hk|kr)\//.test(request.url())) {
+    if (/\/fallback-fonts\/notosans(sc|tc|hk|kr|jp)\//.test(request.url())) {
       missingFonts.add(request.url());
     }
   });
@@ -241,8 +241,10 @@ try {
   await expectText('Choose edition for column 2');
   assert.ok(!(await tree()).includes('Download and compare'));
   // Exercise the menus without a network after the saved pair reopens.
-  assert.ok(await page.evaluate(() => performance.getEntriesByType('resource')
-    .some(entry => entry.name.endsWith('/assets/fonts/EditionTitles.ttf'))));
+  for (const asset of ['EditionTitles.ttf', 'EditionKanaHangul.ttf']) {
+    assert.ok(await page.evaluate(file => performance.getEntriesByType('resource')
+      .some(entry => entry.name.endsWith('/assets/fonts/' + file)), asset), asset);
+  }
   await page.context().setOffline(true);
   try {
     await checkHeadings();
