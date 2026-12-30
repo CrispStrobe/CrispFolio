@@ -43,7 +43,7 @@ def main():
                     out.flush()
                     targets.append(Path(out.name).relative_to(Path.cwd()))
             print(f"{package}: {len(files)} files in {len(targets)} suites", flush=True)
-            subprocess.run(["dart", "test", "-p", "chrome", "-j", "2", *targets], check=True)
+            subprocess.run(["dart", "test", "-p", "chrome", "--reporter", "expanded", "-j", "2", *targets], check=True)
 
 
 if __name__ == "__main__":
