@@ -1,0 +1,63 @@
+{
+  "reader": "22fd887a8ac997e6acadf0c7660a7eec28641afaa68acb5459b15b932e9473a2",
+  "excluded": 9,
+  "sentences": 668,
+  "books": {
+    "silius4": "b18727e31c1482093545c809c9edc55ee901a61d414750b1520f5c0eb08e73dd",
+    "thebaid4": "fb9ceda47c0da487685fc73d6a5415588e81910972cf2ccb9dca559ccef0d012",
+    "vflaccus4": "a8e86bd462549e75c98c561c52fbe04294ca8432c1550759bf2b4e967a4711dd"
+  },
+  "model": "6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",
+  "scores": {
+    "words": 10929,
+    "aligned": 10929,
+    "offline": {
+      "observations": 27543,
+      "long": 7179,
+      "shared": 2996,
+      "sharedHits": 2982,
+      "added": 997,
+      "addedHits": 973
+    },
+    "syntax": {
+      "observations": 27543,
+      "long": 7179,
+      "shared": 2996,
+      "sharedHits": 2982,
+      "added": 1083,
+      "addedHits": 1058
+    },
+    "syntaxChanges": {
+      "gained": 127,
+      "lost": 42,
+      "introduced": 8,
+      "resolved": 7
+    },
+    "verse": {
+      "silius4": {
+        "observations": 7239,
+        "long": 3200,
+        "shared": 1179,
+        "sharedHits": 1179,
+        "added": 374,
+        "addedHits": 350
+      },
+      "thebaid4": {
+        "observations": 8078,
+        "long": 3315,
+        "shared": 1193,
+        "sharedHits": 1186,
+        "added": 347,
+        "addedHits": 309
+      },
+      "vflaccus4": {
+        "observations": 7215,
+        "long": 2833,
+        "shared": 1026,
+        "sharedHits": 1024,
+        "added": 339,
+        "addedHits": 316
+      }
+    }
+  }
+}

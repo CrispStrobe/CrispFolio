@@ -53,7 +53,8 @@ Results and reproduction commands are in [Latin analysis across editions](docs/L
 
 - [x] **LAT-07a Spelling and case audit.** [Documentary Latin](docs/LATIN_HYPOTHESES.md) and [all 15 strict regressions](docs/LATIN_CASE_AUDIT.md) reviewed. Retain the ambiguous *cum* cue pending independent evidence.
 - [x] **LAT-07b Additional works.** [Overlap-screened evaluation](docs/LATIN_HOLDOUT.md) covers offline morphology on two additional Seneca plays and CrispNLP syntax on four sixth-century authors. The learned case component cost one strict match on the plays.
-- [ ] **LAT-07c Independent validation.** Reserve fresh authors with lemma and morphology labels for candidate ranking and separate quantity-marked texts for predicted macrons. Check upstream model training exclusions before reporting independent accuracy. Keep the LAT-07b works out of rule selection.
+- [x] **LAT-07c Predicted macrons.** [Paired evaluation](docs/LATIN_MACRONS.md) on Kirtland’s reader and three new verse books. Count shared and additional marks separately, including gains and losses from CrispNLP.
+- [ ] **LAT-07d Independent morphology validation.** Reserve fresh authors with lemma and morphology labels for candidate ranking. Check upstream model training exclusions before reporting independent accuracy. Keep the LAT-07b works out of rule selection.
 
 Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
 
