@@ -5511,7 +5511,7 @@ m=A.o(n,t.qh)
 l=A.a4(n)
 q.a=A.Vm(null,t.H)
 p.onmessage=A.kj(new A.Tm(q,m,l,new A.Tn(p,l,m,o)))
-p.postMessage(A.d(["ready:04adf578f90f5fbd4ba219b5b3bf666580a7789e"],t.s))
+p.postMessage(A.d(["ready:f4d16e2c66695a60dbd6f09229a276ecf829c03b"],t.s))
 return A.K(null,r)}})
 return A.L($async$Xa,r)},
 Tn:function Tn(a,b,c,d){var _=this
@@ -14115,84 +14115,88 @@ NU:function NU(){},
 NW:function NW(a,b){this.a=a
 this.b=b},
 NV:function NV(a){this.a=a},
-td(a0,a1,a2,a3){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a
-var $async$td=A.H(function(a4,a5){if(a4===1)return A.J(a5,r)
-for(;;)switch(s){case 0:c=a1.split("|")
-b=c.length
-a=b===2
-if(a){p=A.e("^[a-f0-9]{40}$",!0,!1,!1,!1)
-p=!p.b.test(a3)}else p=!0
+td(a2,a3,a4,a5){var s=0,r=A.M(t.U),q,p,o,n,m,l,k,j,i,h,g,f,e,d,c,b,a,a0,a1
+var $async$td=A.H(function(a6,a7){if(a6===1)return A.J(a7,r)
+for(;;)switch(s){case 0:a=a3.split("|")
+a0=a.length
+a1=a0===2
+if(a1){p=A.e("^[a-f0-9]{40}$",!0,!1,!1,!1)
+p=!p.b.test(a5)}else p=!0
 if(p)throw A.f(B.ie)
-if(a){if(0>=b){q=A.a(c,0)
+if(a1){if(0>=a0){q=A.a(a,0)
 s=1
-break}o=c[0]
-if(1>=b){q=A.a(c,1)
+break}o=a[0]
+if(1>=a0){q=A.a(a,1)
 s=1
-break}n=c[1]}else{o=null
-n=null}if(!a)throw A.f(A.ao("Pattern matching error"))
+break}n=a[1]}else{o=null
+n=null}if(!a1)throw A.f(A.ao("Pattern matching error"))
 m=A.e("^authors/(?:aristotle|galen)/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\\.xml$",!0,!1,!1,!1).H(o)
-b=m==null
-if(!b){a=m.b
-p=a.length
-if(1>=p){q=A.a(a,1)
+a0=m==null
+l=a0?A.e("^authors/[a-z0-9-]+/works/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\\.xml$",!0,!1,!1,!1).H(o):m
+a1=l==null
+k=!1
+if(!a1){p=l.b
+j=p.length
+if(1>=j){q=A.a(p,1)
 s=1
-break}if(a0.a==="dcgas."+A.C(a[1])){if(2>=p){q=A.a(a,2)
+break}if(a2.a==="dcgas."+A.C(p[1])){if(2>=j){q=A.a(p,2)
 s=1
-break}a=a0.f===a[2]
-l=a}else l=!1}else{a=A.e("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\\.(txt|json|csv|xml)$",!0,!1,!1,!1)
+break}p=a2.f===p[2]
+k=p}}else if(!B.b.u(a2.a,"dcgas.")){p=A.e("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\\.(txt|json|csv|xml)$",!0,!1,!1,!1)
 A.u(o)
-l=a.b.test(o)}if(l){a=A.e("^[a-f0-9]{64}$",!0,!1,!1,!1)
+p=p.b.test(o)
+k=p}if(k){p=A.e("^[a-f0-9]{64}$",!0,!1,!1,!1)
 A.u(n)
-a=!a.b.test(n)}else a=!0
-if(a)throw A.f(B.fP)
-a=A.e("^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\\.txt$",!0,!1,!1,!1)
+p=!p.b.test(n)}else p=!0
+if(p)throw A.f(B.fP)
+p=A.e("^authors/(paul-of-tarsus/works/[a-z0-9-]+-marciana/humarec-(ar|grc|la)/(ar|grc|la)-etext|shams-al-din-al-samarqandi/works/ayn-al-nazar/ceres-2019-(ar|en)/(ar|en)-etext)\\.txt$",!0,!1,!1,!1)
 A.u(o)
-k=a.b.test(o)
-j=B.a.gB(B.a.gC(o.split("/")).split("-"))
-if(b)i=null
-else{a=m.b
-if(1>=a.length){q=A.a(a,1)
+i=p.b.test(o)
+h=B.a.gB(B.a.gC(o.split("/")).split("-"))
+if(a0)g=null
+else{a0=m.b
+if(1>=a0.length){q=A.a(a0,1)
 s=1
-break}a=a[1]
-i=a}if(i==null){a=o.split("/")
-if(4>=a.length){q=A.a(a,4)
+break}a0=a0[1]
+g=a0}if(g==null){a0=o.split("/")
+if(4>=a0.length){q=A.a(a0,4)
 s=1
-break}i=a[4]}if(k)a=!B.b.M(i,"-"+j)||j!==a0.f
-else a=!1
-if(a)throw A.f(B.hb)
-a=A.e("^sefaria-tc-[a-f0-9]{12}$",!0,!1,!1,!1)
-h=a.b.test(i)
-if(h)a=j!==a0.f||!B.b.M(o,"-json.json")
-else a=!1
-if(a)throw A.f(B.iv)
-switch(B.a.gC(o.split("."))){case"xml":b=b?B.Fl:A.dg([j],t.N)
+break}g=a0[4]}if(i)a0=!B.b.M(g,"-"+h)||h!==a2.f
+else a0=!1
+if(a0)throw A.f(B.hb)
+a0=A.e("^sefaria-tc-[a-f0-9]{12}$",!0,!1,!1,!1)
+f=a0.b.test(g)
+if(f)a0=h!==a2.f||!B.b.M(o,"-json.json")
+else a0=!1
+if(a0)throw A.f(B.iv)
+switch(B.a.gC(o.split("."))){case"xml":a0=a1?B.Fl:A.dg([h],t.N)
 break
-case"json":b=h?B.Ge:B.Fz
+case"json":a0=f?B.Ge:B.Fz
 break
-default:b=k?A.dg([j],t.N):B.Fi
-break}a=a0.f
-if(!b.p(0,a))throw A.f(B.iL)
-b=t.s
-p=A.d(["datasets","cstr","crispfolio-sources","resolve",a3],b)
-B.a.v(p,A.d(o.split("/"),b))
+default:a0=i?A.dg([h],t.N):B.Fi
+break}a1=a2.f
+if(!a0.p(0,a1))throw A.f(B.iL)
+a0=t.s
+p=A.d(["datasets","cstr","crispfolio-sources","resolve",a5],a0)
+B.a.v(p,A.d(o.split("/"),a0))
 s=3
-return A.z(a2.a.$1(A.aT(null,"huggingface.co",null,p,null,null,"https",null)),$async$td)
-case 3:g=a5
-if(A.bJ(B.x.P(g).a)!==n)throw A.f(A.V(u.s+a0.b,null,null))
-f=B.j.a3(g)
-if(k){q=A.aix(f,a0)
+return A.z(a4.a.$1(A.aT(null,"huggingface.co",null,p,null,null,"https",null)),$async$td)
+case 3:e=a7
+if(A.bJ(B.x.P(e).a)!==n)throw A.f(A.V(u.s+a2.b,null,null))
+d=B.j.a3(e)
+if(i){q=A.aix(d,a2)
 s=1
-break}if(B.b.M(o,".xml")){q=A.aY(f,a0,!1,!1,!1,!0,null,B.i,null)
+break}if(B.b.M(o,".xml")){q=A.aY(d,a2,!1,!1,!1,!0,null,B.i,null)
 s=1
-break}if(B.b.M(o,".json")){if(h&&a==="arc"){e=t.lB.a(B.f.aa(f,null))
-d=e.i(0,"categories")
-b=!0
-if(B.b.u(o,"authors/talmud/works/bavli-"))if(J.a_(e.i(0,"language"),"he"))if(J.a_(e.i(0,"versionTitle"),"Wikisource Talmud Bavli"))if(t.j.b(d)){b=J.a2(d)
-b=b.gn(d)<2||!J.a_(b.i(d,0),"Talmud")||!J.a_(b.i(d,1),"Bavli")}if(b)throw A.f(B.fV)}q=A.hs(f,a0,null)
+break}if(B.b.M(o,".json")){if(f&&a1==="arc"){c=t.lB.a(B.f.aa(d,null))
+b=c.i(0,"categories")
+a0=!0
+if(B.b.u(o,"authors/talmud/works/bavli-"))if(J.a_(c.i(0,"language"),"he"))if(J.a_(c.i(0,"versionTitle"),"Wikisource Talmud Bavli"))if(t.j.b(b)){a0=J.a2(b)
+a0=a0.gn(b)<2||!J.a_(a0.i(b,0),"Talmud")||!J.a_(a0.i(b,1),"Bavli")}if(a0)throw A.f(B.fV)}q=A.hs(d,a2,null)
 s=1
-break}if(B.b.M(o,".csv")){q=A.a1y(f,a0)
+break}if(B.b.M(o,".csv")){q=A.a1y(d,a2)
 s=1
-break}q=A.a1C(f,a0)
+break}q=A.a1C(d,a2)
 s=1
 break
 case 1:return A.K(q,r)}})
