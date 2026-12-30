@@ -504,7 +504,8 @@ class _PhilosophicalTerms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final hits = _sharedTerminology.conceptsInPassage(pack, passage);
+    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology;
+    final hits = concordance.conceptsInPassage(pack, passage);
     if (hits.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
@@ -573,7 +574,8 @@ class _WordPhilosophicalTerms extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final concepts = _sharedTerminology.conceptsForWord(word, language, lemma: lemma);
+    final concordance = ShelfScope.maybeOf(context)?.terminology ?? _sharedTerminology;
+    final concepts = concordance.conceptsForWord(word, language, lemma: lemma);
     if (concepts.isEmpty) return const SizedBox.shrink();
     return Padding(
       padding: const EdgeInsets.only(top: 10),

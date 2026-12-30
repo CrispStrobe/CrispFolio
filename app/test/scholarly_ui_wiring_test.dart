@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
@@ -342,6 +343,98 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
       expect(find.text('Tugendlehre · 1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage persists custom concepts and review status across Shelf reload and surfaces custom terms in PassageDetails',
+    (tester) async {
+      final storage = MemoryStorage();
+      final latin =
+          PackBuilder(
+              PackInfo(
+                id: 'scotus-la',
+                title: 'Ordinatio',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Haecceitas', after: ' ')
+            ..token('est', after: ' ')
+            ..token('natura');
+
+      final shelf = await shelfWith([ImportResult(latin)], storage: storage);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Add a custom multilingual philosophical concept ("Haecceity").
+      await tester.tap(find.byKey(const ValueKey('add-custom-term')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('custom-term-label')), 'Haecceity');
+      await tester.enterText(find.byKey(const ValueKey('custom-term-domain')), 'Metaphysics');
+      await tester.enterText(
+        find.byKey(const ValueKey('custom-term-sense')),
+        'Scotist principle of individuation',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('custom-term-expressions')),
+        'la: haecceitas; de: Diesheit; en: haecceity',
+      );
+      await tester.tap(find.byKey(const ValueKey('custom-term-save')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Haecceity'), findsWidgets);
+      expect(find.text('Ordinatio · 1'), findsOneWidget);
+
+      // Mark the attestation reviewed and reload a fresh Shelf from the same storage.
+      await tapVisible(tester, find.text('Mark reviewed').first);
+      await tester.pumpAndSettle();
+      expect(shelf.terminologyReviews.values, contains(TermReviewStatus.reviewed));
+
+      final reloaded = Shelf(storage, openModels: (_) => FakeModels());
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.customTerms.map((c) => c.id), contains('custom-haecceity'));
+      expect(reloaded.terminologyReviews.values, contains(TermReviewStatus.reviewed));
+
+      // Custom concept is automatically detected inside PassageDetails in the Reader GUI.
+      final pack = await reloaded.open('scotus-la');
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: reloaded,
+          child: MaterialApp(
+            key: const ValueKey('custom-passage-details'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final related = find.text('Related passages');
+      if (related.evaluate().isNotEmpty && find.text('Philosophical terms').evaluate().isEmpty) {
+        await tester.ensureVisible(related.first);
+        await tester.tap(related.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const ValueKey('passage-term-custom-haecceity')), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

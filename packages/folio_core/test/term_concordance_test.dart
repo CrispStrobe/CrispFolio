@@ -326,4 +326,72 @@ void main() {
     final sycWordHits = concordance.conceptsForWord('ܫܪܪܐ', 'syc');
     expect(sycWordHits.map((c) => c.id), contains('truth-aletheia'));
   });
+
+  test(
+    'registry scales to 50 concepts with loci, lemma-aware detection, and compareTerminology',
+    () {
+      final concordance = TerminologyConcordance();
+      expect(concordance.concepts.length, greaterThanOrEqualTo(50));
+      expect(
+        concordance.domains,
+        containsAll([
+          'Epistemology',
+          'Ethics',
+          'Logic',
+          'Metaphysics',
+          'Natural Philosophy',
+          'Philosophical Theology',
+          'Psychology',
+        ]),
+      );
+      expect(concordance.lookup('prakriti').map((c) => c.id), contains('nature-physis'));
+      expect(concordance.lookup('השגחה').map((c) => c.id), contains('providence-pronoia'));
+      expect(
+        concordance.lookup('Einbildungskraft').map((c) => c.id),
+        contains('imagination-phantasia'),
+      );
+      final nature = concordance.lookup('nature-physis').single;
+      expect(nature.loci, contains('Aristotle, Phys. II.1'));
+
+      // Lemma-aware passage detection picks up inflected forms absent from surface variants.
+      final grcB =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-grc',
+                title: 'Physica',
+                language: 'grc',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Bekker',
+                source: 'test',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('ἀληθείας', after: ' ')
+            ..token('καὶ', after: ' ')
+            ..token('κινήσεσι')
+            ..layer('lemma', ['ἀλήθεια', 'καί', 'κίνησις']);
+      final grcPack = Pack.open(grcB.build());
+
+      final hits = concordance.conceptsInPassage(grcPack, 0);
+      expect(hits.map((h) => h.concept.id), containsAll(['truth-aletheia', 'motion-kinesis']));
+      final motionHit = hits.firstWhere((h) => h.concept.id == 'motion-kinesis');
+      expect(motionHit.matchedForm, 'κινήσεσι');
+      expect(motionHit.viaLemma, isTrue);
+
+      // Cross-edition terminology comparison: matches Bewegung for κινήσεσι, flags missing Wahrheit.
+      final dePack = _pack('phys-de', 'Physik', 'de', '1', 'Von der Bewegung in der Welt');
+      final comp = concordance.compareTerminology(grcPack, dePack);
+      expect(comp, hasLength(2));
+      final motionComp = comp.firstWhere((c) => c.conceptId == 'motion-kinesis');
+      expect(motionComp.matched, isTrue);
+      expect(motionComp.sourceForm, 'κινήσεσι');
+      expect(motionComp.targetForm, 'Bewegung');
+      expect(motionComp.sourceViaLemma, isTrue);
+
+      final truthComp = comp.firstWhere((c) => c.conceptId == 'truth-aletheia');
+      expect(truthComp.matched, isFalse);
+      expect(truthComp.targetForm, isEmpty);
+    },
+  );
 }

@@ -936,7 +936,8 @@ final List<Command> _studyCommands = [
     'terminology_concordance',
     'Looks up cross-language philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, '
         'Ancient Greek, Latin, Persian, Classical Syriac, Sanskrit, English, German, and French; '
-        'can filter by domain or language, detect concepts occurring in a passage, and extract '
+        'can filter by domain or language, detect concepts occurring in a passage (including via '
+        'lemmas), audit translation consistency against an aligned edition (`with`), and extract '
         'attributed attestations from installed editions.',
     const [
       Param('query', 'Term, transliteration, concept label, or ID in any script'),
@@ -944,15 +945,35 @@ final List<Command> _studyCommands = [
       Param('language', 'Optional language filter (e.g. grc, la, ar, he, fa, syc, sa, en, de, fr)'),
       Param('text', 'Optional installed text ID to detect philosophical concepts in'),
       Param('ref', 'Optional passage reference within text (when text is given)'),
+      Param(
+        'with',
+        'Optional aligned target text ID to compare philosophical terminology rendering against text',
+      ),
     ],
     _terms,
     (r) {
+      if (r['comparison'] case final List<Object?> rawComp) {
+        final hits = rawComp.cast<Map<String, Object?>>();
+        if (hits.isEmpty) {
+          return 'No comparable philosophical concepts found between ${r['source']} and ${r['target']}.';
+        }
+        return [
+          'Terminology comparison: ${r['source']} → ${r['target']} '
+              '(${r['matchedCount']} matched, ${r['unmatchedCount']} unmatched)',
+          for (final h in hits)
+            h['matched'] == true
+                ? '  [✓] ${h['ref']}  ${h['conceptLabel']}: ${h['sourceForm']} → ${h['targetForm']}'
+                : '  [?] ${h['ref']}  ${h['conceptLabel']}: ${h['sourceForm']} → (no registered ${h['targetLanguage']} equivalent)',
+        ].join('\n');
+      }
       final concepts = _list(r, 'concepts');
       if (concepts.isEmpty) return 'No matching terminology concept.';
       return [
         for (final c in concepts) ...[
           '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
           if ((c['sense'] as String? ?? '').isNotEmpty) '  ${c['sense']}',
+          if ((c['loci'] as List? ?? const []).isNotEmpty)
+            '  Loci: ${(c['loci']! as List).join(' · ')}',
           '  ${[for (final e in _list(c, 'expressions')) '${e['language']}: ${e['form']}'].join(' · ')}',
           for (final a in _list(c, 'attestations'))
             '  [${a['status']}] ${a['editionId']} ${a['ref']}  ${a['passageExcerpt']}  (${a['attribution']}, ${a['licence']})',
@@ -1214,6 +1235,43 @@ Future<Json> _terms(Library library, Json a) async {
   final language = (a['language'] as String? ?? '').trim();
   final textId = (a['text'] as String? ?? '').trim();
   final ref = (a['ref'] as String? ?? '').trim();
+  final withId = (a['with'] as String? ?? '').trim();
+
+  if (withId.isNotEmpty) {
+    if (textId.isEmpty) {
+      throw UserError(
+        'Comparing terminology needs a source text: folio terms --text=<id> --with=<id>',
+      );
+    }
+    final sourcePack = await library.open(textId);
+    final targetPack = await library.open(withId);
+    var hits = concordance.compareTerminology(
+      sourcePack,
+      targetPack,
+      ref: ref.isEmpty ? null : ref,
+    );
+    if (query.isNotEmpty) {
+      final qIds = {for (final c in concordance.lookup(query)) c.id};
+      hits = [
+        for (final h in hits)
+          if (qIds.contains(h.conceptId)) h,
+      ];
+    }
+    if (domain.isNotEmpty) {
+      hits = [
+        for (final h in hits)
+          if (h.domain.toLowerCase().contains(domain)) h,
+      ];
+    }
+    final matchedCount = hits.where((h) => h.matched).length;
+    return {
+      'source': textId,
+      'target': withId,
+      'matchedCount': matchedCount,
+      'unmatchedCount': hits.length - matchedCount,
+      'comparison': [for (final h in hits) h.toJson()],
+    };
+  }
 
   List<TermConcept> matched;
   if (textId.isNotEmpty) {

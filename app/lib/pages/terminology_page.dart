@@ -28,9 +28,8 @@ class TerminologyPage extends StatefulWidget {
 class _TerminologyPageState extends State<TerminologyPage> {
   static final _langSep = RegExp(r'[-_]');
 
-  late final TerminologyConcordance _concordance = widget.concordance ?? TerminologyConcordance();
   late final TextEditingController _controller = TextEditingController(text: widget.initialQuery);
-  final Map<String, TermReviewStatus> _overrides = {};
+  final Map<String, TermReviewStatus> _localOverrides = {};
   String _query = '';
   String? _selectedId;
   String? _domainFilter;
@@ -40,6 +39,9 @@ class _TerminologyPageState extends State<TerminologyPage> {
   List<TermAttestation> _extracted = const [];
   String? _loadedForId;
   int _scanGeneration = 0;
+
+  TerminologyConcordance _activeConcordance(BuildContext context) =>
+      widget.concordance ?? ShelfScope.maybeOf(context)?.terminology ?? TerminologyConcordance();
 
   static bool _isRtl(String language, [String script = '']) {
     final base = language.toLowerCase().split(_langSep).first;
@@ -51,8 +53,25 @@ class _TerminologyPageState extends State<TerminologyPage> {
   static String _attestationKey(TermAttestation a) =>
       '${a.conceptId}|${a.editionId}|${a.ref}|${a.matchedForm}';
 
-  TermReviewStatus _effectiveStatus(TermAttestation a) =>
-      _overrides[_attestationKey(a)] ?? a.status;
+  TermReviewStatus? _savedOverride(BuildContext context, String key) =>
+      ShelfScope.maybeOf(context)?.terminologyReviews[key] ?? _localOverrides[key];
+
+  TermReviewStatus _effectiveStatus(BuildContext context, TermAttestation a) =>
+      _savedOverride(context, _attestationKey(a)) ?? a.status;
+
+  void _setReviewStatus(BuildContext context, String key, TermReviewStatus? status) {
+    final shelf = ShelfScope.maybeOf(context);
+    if (shelf != null) {
+      unawaited(shelf.setTerminologyReview(key, status));
+    }
+    setState(() {
+      if (status == null) {
+        _localOverrides.remove(key);
+      } else {
+        _localOverrides[key] = status;
+      }
+    });
+  }
 
   String _statusLabel(TermReviewStatus status) => switch (status) {
     TermReviewStatus.reviewed => tr('Reviewed equivalent'),
@@ -73,13 +92,13 @@ class _TerminologyPageState extends State<TerminologyPage> {
     super.dispose();
   }
 
-  List<TermConcept> get _filtered {
-    Iterable<TermConcept> base = _concordance.concepts;
+  List<TermConcept> _filtered(TerminologyConcordance concordance) {
+    Iterable<TermConcept> base = concordance.concepts;
     if (_domainFilter case final domain?) {
       base = base.where((c) => c.primaryDomain == domain);
     }
     if (_query.isEmpty) return base.toList();
-    final direct = _concordance.lookup(_query);
+    final direct = concordance.lookup(_query);
     if (direct.isNotEmpty) {
       return [
         for (final c in direct)
@@ -102,7 +121,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
     ];
   }
 
-  Future<void> _scan(TermConcept concept) async {
+  Future<void> _scan(TermConcept concept, TerminologyConcordance concordance) async {
     if (_loadedForId == concept.id) return;
     final generation = ++_scanGeneration;
     _loadedForId = concept.id;
@@ -118,7 +137,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
       if (const {'lexicon', 'forms', crossReferences}.contains(info.references)) continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
-          (info.language == 'jrb' && (langs.contains('ar') || langs.contains('he')));
+          (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
       if (!matches) continue;
       Pack pack;
       try {
@@ -128,7 +147,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
         continue;
       }
       if (!mounted || _scanGeneration != generation) return;
-      found.addAll(_concordance.extractAttestations([pack], concept));
+      found.addAll(concordance.extractAttestations([pack], concept));
       await Future<void>.delayed(Duration.zero);
     }
     if (!mounted || _scanGeneration != generation) return;
@@ -138,9 +157,31 @@ class _TerminologyPageState extends State<TerminologyPage> {
     });
   }
 
+  Future<void> _openAddTermDialog(BuildContext context) async {
+    final shelf = ShelfScope.maybeOf(context);
+    if (shelf == null) return;
+    final created = await showDialog<TermConcept>(
+      context: context,
+      builder: (_) => const _AddTermDialog(),
+    );
+    if (created == null || !mounted) return;
+    await shelf.addCustomTerm(created);
+    if (!mounted) return;
+    setState(() {
+      _domainFilter = null;
+      _languageFilter = null;
+      _statusFilter = null;
+      _query = '';
+      _controller.clear();
+      _selectedId = created.id;
+      _loadedForId = null;
+    });
+  }
+
   Widget _buildAttestationCard(BuildContext context, ThemeData theme, TermAttestation a) {
-    final status = _effectiveStatus(a);
+    final status = _effectiveStatus(context, a);
     final key = _attestationKey(a);
+    final hasOverride = _savedOverride(context, key) != null;
     return Card(
       margin: const EdgeInsets.only(bottom: 10),
       child: ListTile(
@@ -169,14 +210,14 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 icon: const Icon(Icons.check_circle_outline, size: 16),
                 label: Text(tr('Mark reviewed')),
-                onPressed: () => setState(() => _overrides[key] = TermReviewStatus.reviewed),
+                onPressed: () => _setReviewStatus(context, key, TermReviewStatus.reviewed),
               )
-            else if (_overrides.containsKey(key))
+            else if (hasOverride)
               TextButton.icon(
                 style: TextButton.styleFrom(padding: EdgeInsets.zero),
                 icon: const Icon(Icons.undo, size: 16),
                 label: Text(tr('Reset to suggestion')),
-                onPressed: () => setState(() => _overrides.remove(key)),
+                onPressed: () => _setReviewStatus(context, key, null),
               ),
           ],
         ),
@@ -189,16 +230,18 @@ class _TerminologyPageState extends State<TerminologyPage> {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
-    final concepts = _filtered;
+    final shelf = ShelfScope.maybeOf(context);
+    final concordance = _activeConcordance(context);
+    final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
     if (selected != null && _loadedForId != selected.id) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
-        if (mounted) unawaited(_scan(selected));
+        if (mounted) unawaited(_scan(selected, concordance));
       });
     }
     final recorded = selected == null
         ? const <TermAttestation>[]
-        : _concordance.attestationsFor(selected.id);
+        : concordance.attestationsFor(selected.id);
     final extracted = selected != null && _loadedForId == selected.id
         ? _extracted
         : const <TermAttestation>[];
@@ -210,7 +253,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
     ];
     final attestations = [
       for (final a in allAttestations)
-        if ((_statusFilter == null || _effectiveStatus(a) == _statusFilter) &&
+        if ((_statusFilter == null || _effectiveStatus(context, a) == _statusFilter) &&
             (_languageFilter == null ||
                 servesLanguage(a.language, _languageFilter!) ||
                 (a.language.startsWith('jrb') && _languageFilter == 'ar')))
@@ -218,10 +261,23 @@ class _TerminologyPageState extends State<TerminologyPage> {
     ];
     final loading = _loading || (selected != null && _loadedForId != selected.id);
     final showCards = selected != null && !loading && attestations.isNotEmpty;
-    final domains = _concordance.domains;
+    final domains = concordance.domains;
+    final isCustom =
+        selected != null && (shelf?.customTerms.any((c) => c.id == selected.id) ?? false);
 
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Terminology concordance'))),
+      appBar: AppBar(
+        title: Text(tr('Terminology concordance')),
+        actions: [
+          if (widget.concordance == null && shelf != null)
+            IconButton(
+              key: const ValueKey('add-custom-term'),
+              tooltip: tr('Add term'),
+              icon: const Icon(Icons.add),
+              onPressed: () => unawaited(_openAddTermDialog(context)),
+            ),
+        ],
+      ),
       body: ListView.builder(
         padding: const EdgeInsets.all(16),
         itemCount: 1 + (showCards ? attestations.length : 0),
@@ -303,7 +359,24 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium),
               ] else ...[
                 const SizedBox(height: 12),
-                Text(selected.label, style: theme.textTheme.titleLarge),
+                Row(
+                  children: [
+                    Expanded(child: Text(selected.label, style: theme.textTheme.titleLarge)),
+                    if (isCustom && shelf != null)
+                      IconButton(
+                        key: const ValueKey('remove-custom-term'),
+                        tooltip: tr('Remove custom term'),
+                        icon: const Icon(Icons.delete_outline, size: 20),
+                        onPressed: () {
+                          unawaited(shelf.removeCustomTerm(selected.id));
+                          setState(() {
+                            _selectedId = null;
+                            _loadedForId = null;
+                          });
+                        },
+                      ),
+                  ],
+                ),
                 if (selected.domain.isNotEmpty)
                   Padding(
                     padding: const EdgeInsets.only(top: 2),
@@ -313,6 +386,14 @@ class _TerminologyPageState extends State<TerminologyPage> {
                   Padding(
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(selected.sense, style: theme.textTheme.bodyMedium),
+                  ),
+                if (selected.loci.isNotEmpty)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 4),
+                    child: Text(
+                      '${tr('Canonical loci')}: ${selected.loci.join(' · ')}',
+                      style: theme.textTheme.bodySmall,
+                    ),
                   ),
                 const SizedBox(height: 10),
                 Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
@@ -382,6 +463,106 @@ class _TerminologyPageState extends State<TerminologyPage> {
           );
         },
       ),
+    );
+  }
+}
+
+class _AddTermDialog extends StatefulWidget {
+  const _AddTermDialog();
+
+  @override
+  State<_AddTermDialog> createState() => _AddTermDialogState();
+}
+
+class _AddTermDialogState extends State<_AddTermDialog> {
+  final _labelCtrl = TextEditingController();
+  final _domainCtrl = TextEditingController(text: 'Metaphysics');
+  final _senseCtrl = TextEditingController();
+  final _exprCtrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _labelCtrl.dispose();
+    _domainCtrl.dispose();
+    _senseCtrl.dispose();
+    _exprCtrl.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    final label = _labelCtrl.text.trim();
+    final exprs = <TermExpression>[];
+    for (final part in _exprCtrl.text.split(';')) {
+      final idx = part.indexOf(':');
+      if (idx <= 0) continue;
+      final lang = part.substring(0, idx).trim();
+      final form = part.substring(idx + 1).trim();
+      if (lang.isNotEmpty && form.isNotEmpty) {
+        exprs.add(TermExpression(language: lang, form: form));
+      }
+    }
+    if (label.isEmpty || exprs.isEmpty) return;
+    final slug = label
+        .toLowerCase()
+        .replaceAll(RegExp(r'[^a-z0-9]+'), '-')
+        .replaceAll(RegExp(r'^-|-$'), '');
+    final id = 'custom-${slug.isEmpty ? DateTime.now().millisecondsSinceEpoch : slug}';
+    Navigator.of(context).pop(
+      TermConcept(
+        id: id,
+        label: label,
+        domain: _domainCtrl.text.trim().isEmpty ? 'Custom' : _domainCtrl.text.trim(),
+        sense: _senseCtrl.text.trim(),
+        expressions: exprs,
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(tr('Add term')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const ValueKey('custom-term-label'),
+              controller: _labelCtrl,
+              decoration: InputDecoration(labelText: tr('Concept label')),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('custom-term-domain'),
+              controller: _domainCtrl,
+              decoration: InputDecoration(labelText: tr('Domain')),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('custom-term-sense'),
+              controller: _senseCtrl,
+              decoration: InputDecoration(labelText: tr('Sense')),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('custom-term-expressions'),
+              controller: _exprCtrl,
+              maxLines: 2,
+              decoration: InputDecoration(
+                labelText: tr('Expressions (e.g. la: ens; de: Sein; ar: وجود)'),
+              ),
+            ),
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+        FilledButton(
+          key: const ValueKey('custom-term-save'),
+          onPressed: _submit,
+          child: Text(tr('Save')),
+        ),
+      ],
     );
   }
 }

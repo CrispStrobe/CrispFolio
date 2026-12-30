@@ -2943,6 +2943,15 @@ void main() {
       final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
       final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
       expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
+
+      // Cross-edition terminology audit (`--with`) matches فضیلت → Tugend and سعادت → Glückseligkeit.
+      final audit = await cmd.run(lib, {'text': 'ethics-fa', 'with': 'ethics-de'});
+      expect(audit['matchedCount'], greaterThanOrEqualTo(2));
+      expect(audit['unmatchedCount'], 0);
+      final shown = cmd.show(audit);
+      expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
+      expect(shown, contains('Tugend'));
+      expect(shown, contains('Glückseligkeit'));
     },
   );
 }

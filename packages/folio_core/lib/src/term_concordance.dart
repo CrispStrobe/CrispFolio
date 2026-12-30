@@ -85,6 +85,7 @@ class TermConcept {
     this.sense = '',
     this.ili = '',
     this.notes = '',
+    this.loci = const [],
   });
 
   final String id;
@@ -94,6 +95,10 @@ class TermConcept {
   final String sense;
   final String ili;
   final String notes;
+
+  /// Canonical primary-source loci where this concept is classically defined
+  /// or debated (e.g. `Aristotle, De anima III.5`, `Ibn Sīnā, Ilāhiyyāt I.6`).
+  final List<String> loci;
 
   /// Primary domain category before any `' / '` subdivision (e.g. `Metaphysics`).
   String get primaryDomain => domain.split('/').first.trim();
@@ -116,6 +121,7 @@ class TermConcept {
     if (sense.isNotEmpty) 'sense': sense,
     if (ili.isNotEmpty) 'ili': ili,
     if (notes.isNotEmpty) 'notes': notes,
+    if (loci.isNotEmpty) 'loci': loci,
   };
 
   factory TermConcept.fromJson(Map<String, Object?> json) => TermConcept(
@@ -129,6 +135,7 @@ class TermConcept {
     sense: json['sense'] as String? ?? '',
     ili: json['ili'] as String? ?? '',
     notes: json['notes'] as String? ?? '',
+    loci: (json['loci'] as List? ?? const []).cast<String>(),
   );
 }
 
@@ -212,6 +219,7 @@ class PassageTermHit {
     required this.start,
     required this.end,
     required this.crossScript,
+    this.viaLemma = false,
   });
 
   final TermConcept concept;
@@ -219,6 +227,64 @@ class PassageTermHit {
   final int start;
   final int end;
   final bool crossScript;
+
+  /// True when matched through the pack's `lemma` layer rather than an exact
+  /// surface spelling (e.g. inflected Greek `ἀληθείας` → lemma `ἀλήθεια`).
+  final bool viaLemma;
+}
+
+/// Cross-edition terminology comparison for one philosophical concept at an
+/// aligned passage reference (`SCH-03`), checking whether [targetForm] renders
+/// [sourceForm] using a registered equivalent in the target language.
+class TerminologyComparisonHit {
+  const TerminologyComparisonHit({
+    required this.conceptId,
+    required this.conceptLabel,
+    required this.domain,
+    required this.ref,
+    required this.sourceLanguage,
+    required this.targetLanguage,
+    required this.sourceForm,
+    required this.targetForm,
+    required this.sourceExcerpt,
+    required this.targetExcerpt,
+    required this.matched,
+    this.sourceViaLemma = false,
+    this.targetViaLemma = false,
+  });
+
+  final String conceptId;
+  final String conceptLabel;
+  final String domain;
+  final String ref;
+  final String sourceLanguage;
+  final String targetLanguage;
+  final String sourceForm;
+  final String targetForm;
+  final String sourceExcerpt;
+  final String targetExcerpt;
+
+  /// True when the aligned target passage attests a registered equivalent in
+  /// [targetLanguage]; false when the target paraphrases, diverges, or omits it.
+  final bool matched;
+  final bool sourceViaLemma;
+  final bool targetViaLemma;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'conceptLabel': conceptLabel,
+    'domain': domain,
+    'ref': ref,
+    'sourceLanguage': sourceLanguage,
+    'targetLanguage': targetLanguage,
+    'sourceForm': sourceForm,
+    'targetForm': targetForm,
+    'sourceExcerpt': sourceExcerpt,
+    'targetExcerpt': targetExcerpt,
+    'matched': matched,
+    if (sourceViaLemma) 'sourceViaLemma': true,
+    if (targetViaLemma) 'targetViaLemma': true,
+  };
 }
 
 /// Evidence-backed multilingual terminology concordance.
@@ -273,14 +339,22 @@ class TerminologyConcordance {
           final cleaned = expr.transliteration.replaceAll(RegExp(r'\s*\([^)]*\)'), '');
           void addTranslit(String s) {
             addMeta(s, i);
-            final ijmes = s
+            final alt = s
                 .replaceAll('ǧ', 'j')
                 .replaceAll('Ǧ', 'J')
                 .replaceAll('š', 'sh')
                 .replaceAll('Š', 'Sh')
                 .replaceAll('ḫ', 'kh')
-                .replaceAll('Ḫ', 'Kh');
-            if (ijmes != s) addMeta(ijmes, i);
+                .replaceAll('Ḫ', 'Kh')
+                .replaceAll('ṛ', 'ri')
+                .replaceAll('Ṛ', 'Ri')
+                .replaceAll('ś', 'sh')
+                .replaceAll('Ś', 'Sh')
+                .replaceAll('ṣ', 'sh')
+                .replaceAll('Ṣ', 'Sh');
+            if (alt != s) addMeta(alt, i);
+            final riOnly = s.replaceAll('ṛ', 'ri').replaceAll('Ṛ', 'Ri');
+            if (riOnly != s && riOnly != alt) addMeta(riOnly, i);
           }
 
           addTranslit(cleaned);
@@ -361,18 +435,21 @@ class TerminologyConcordance {
 
   /// Detects all philosophical [TermConcept]s occurring inside [passage] of
   /// [pack] in any supported language (`SCH-03`), returning matched spans
-  /// ordered by position in the passage.
+  /// ordered by position in the passage. When [pack] carries a `lemma` layer,
+  /// inflected tokens whose lemma matches a registered expression are also
+  /// detected (`viaLemma: true`) with their exact surface form.
   List<PassageTermHit> conceptsInPassage(Pack pack, int passage) {
     if (passage < 0 || passage >= pack.passageCount) return const [];
     final text = pack.passageText(passage);
     if (text.trim().isEmpty) return const [];
     final matchers = _matchersFor(pack.info.language);
-    if (matchers.isEmpty) return const [];
     final hits = <PassageTermHit>[];
+    final seenIds = <String>{};
     for (final entry in matchers) {
       final match = entry.matcher.find(text);
       if (match == null) continue;
       final (start, end, crossScript) = match;
+      seenIds.add(entry.concept.id);
       hits.add(
         PassageTermHit(
           concept: entry.concept,
@@ -383,8 +460,93 @@ class TerminologyConcordance {
         ),
       );
     }
+    final lemmaLayer = pack.layer('lemma');
+    final textLayer = pack.layer('text');
+    if (lemmaLayer != null && textLayer != null) {
+      final afterLayer = pack.layer('after');
+      final from = pack.start(passage);
+      final to = pack.end(passage);
+      var offset = 0;
+      for (var t = from; t < to; t++) {
+        final surface = textLayer.value(t);
+        final after = afterLayer?.value(t) ?? '';
+        final lemma = lemmaLayer.value(t);
+        if (lemma.isNotEmpty) {
+          final start = text.indexOf(surface, offset);
+          final pos = start >= 0 ? start : offset;
+          final end = pos + surface.length;
+          for (final c in conceptsForWord(surface, pack.info.language, lemma: lemma)) {
+            if (!seenIds.add(c.id)) continue;
+            hits.add(
+              PassageTermHit(
+                concept: c,
+                matchedForm: surface,
+                start: pos,
+                end: end <= text.length ? end : text.length,
+                crossScript: false,
+                viaLemma: true,
+              ),
+            );
+          }
+          offset = end;
+        } else {
+          final start = text.indexOf(surface, offset);
+          offset = (start >= 0 ? start : offset) + surface.length;
+        }
+        offset += after.length;
+      }
+    }
     hits.sort((a, b) => a.start.compareTo(b.start));
     return hits;
+  }
+
+  /// Compares philosophical terminology usage between [source] and an aligned
+  /// [target] edition across shared passage references (or a specific [ref]).
+  ///
+  /// For every concept detected in [source], checks whether the aligned passage
+  /// in [target] attests a registered equivalent in `target.info.language`.
+  List<TerminologyComparisonHit> compareTerminology(Pack source, Pack target, {String? ref}) {
+    final passages = (ref == null || ref.trim().isEmpty)
+        ? [for (var i = 0; i < source.passageCount; i++) i]
+        : source.find(ref.trim());
+    final out = <TerminologyComparisonHit>[];
+    for (final p in passages) {
+      final srcRef = source.refs[p];
+      final targetPassages = target.find(srcRef);
+      if (targetPassages.isEmpty) continue;
+      final srcHits = conceptsInPassage(source, p);
+      if (srcHits.isEmpty) continue;
+      final srcText = source.passageText(p);
+      final tgtIndex = targetPassages.first;
+      final tgtText = target.passageText(tgtIndex);
+      final tgtByConcept = <String, PassageTermHit>{
+        for (final tp in targetPassages)
+          for (final th in conceptsInPassage(target, tp)) th.concept.id: th,
+      };
+      for (final hit in srcHits) {
+        final tgtHit = tgtByConcept[hit.concept.id];
+        out.add(
+          TerminologyComparisonHit(
+            conceptId: hit.concept.id,
+            conceptLabel: hit.concept.label,
+            domain: hit.concept.primaryDomain,
+            ref: srcRef,
+            sourceLanguage: source.info.language,
+            targetLanguage: target.info.language,
+            sourceForm: hit.matchedForm,
+            targetForm: tgtHit?.matchedForm ?? '',
+            sourceExcerpt: _excerpt(srcText, hit.start, hit.end),
+            targetExcerpt: tgtHit != null
+                ? _excerpt(tgtText, tgtHit.start, tgtHit.end)
+                : _excerpt(tgtText, 0, tgtText.length > 160 ? 160 : tgtText.length),
+            matched: tgtHit != null,
+            sourceViaLemma: hit.viaLemma,
+            targetViaLemma: tgtHit?.viaLemma ?? false,
+          ),
+        );
+      }
+    }
+    return out;
   }
 
   /// Returns all philosophical concepts matching a tapped [word] (and optional

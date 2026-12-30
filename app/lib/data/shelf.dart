@@ -226,6 +226,52 @@ class Shelf extends ChangeNotifier
   /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
   final progress = TaskProgressNotifier();
 
+  /// Persisted scholarly terminology review overrides (`SCH-03`), keyed by
+  /// `conceptId|editionId|ref|matchedForm`.
+  final Map<String, TermReviewStatus> terminologyReviews = {};
+
+  /// User-authored multilingual philosophical concepts persisted locally (`SCH-03`).
+  final List<TermConcept> customTerms = [];
+  TerminologyConcordance? _terminology;
+
+  /// Active terminology concordance combining built-in and custom concepts.
+  TerminologyConcordance get terminology => _terminology ??= TerminologyConcordance(
+    concepts: [...pilotPhilosophicalTerms, ...customTerms],
+  );
+
+  Future<void> _saveTerminology() => _save('terminology.json', {
+    'reviews': {for (final e in terminologyReviews.entries) e.key: e.value.name},
+    'customTerms': [for (final c in customTerms) c.toJson()],
+  });
+
+  /// Records or clears a scholarly review status for a terminology attestation.
+  Future<void> setTerminologyReview(String key, TermReviewStatus? status) async {
+    if (status == null) {
+      terminologyReviews.remove(key);
+    } else {
+      terminologyReviews[key] = status;
+    }
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Adds or updates a user-authored philosophical concept and persists it locally.
+  Future<void> addCustomTerm(TermConcept concept) async {
+    customTerms.removeWhere((c) => c.id == concept.id);
+    customTerms.add(concept);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Removes a user-authored philosophical concept by [id] and persists the change.
+  Future<void> removeCustomTerm(String id) async {
+    customTerms.removeWhere((c) => c.id == id);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
+
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};
 
@@ -903,7 +949,7 @@ class Shelf extends ChangeNotifier
     } catch (_) {
       // Learn reports the stored failure when the learner opens it.
     }
-    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions;
+    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions, storedTerminology;
     final TranslationService? storedService;
     if (_storage case final BatchStorage batch) {
       final files = await batch.readMany(const [
@@ -914,6 +960,7 @@ class Shelf extends ChangeNotifier
         'choices.json',
         'settings.json',
         'sessions.json',
+        'terminology.json',
       ]);
       index = _decodeJson(files['index.json']);
       meaning = _decodeJson(files['meaning.json']);
@@ -922,8 +969,18 @@ class Shelf extends ChangeNotifier
       storedChoices = _decodeJson(files['choices.json']);
       s = _decodeJson(files['settings.json']);
       storedSessions = _decodeJson(files['sessions.json']);
+      storedTerminology = _decodeJson(files['terminology.json']);
     } else {
-      (index, meaning, storedService, storedMarks, storedChoices, s, storedSessions) = await (
+      (
+        index,
+        meaning,
+        storedService,
+        storedMarks,
+        storedChoices,
+        s,
+        storedSessions,
+        storedTerminology,
+      ) = await (
         _json('index.json'),
         _json('meaning.json'),
         _loadService(),
@@ -931,6 +988,7 @@ class Shelf extends ChangeNotifier
         _json('choices.json'),
         _json('settings.json'),
         _json('sessions.json'),
+        _json('terminology.json'),
       ).wait;
     }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
@@ -941,6 +999,27 @@ class Shelf extends ChangeNotifier
     ];
     choices = {...?storedChoices?.cast()};
     sessions.restore(storedSessions);
+    terminologyReviews.clear();
+    customTerms.clear();
+    _terminology = null;
+    if (storedTerminology?['reviews'] case final Map<Object?, Object?> rawReviews) {
+      for (final entry in rawReviews.entries) {
+        final status = TermReviewStatus.values.asNameMap()[entry.value];
+        if (entry.key is String && status != null) {
+          terminologyReviews[entry.key! as String] = status;
+        }
+      }
+    }
+    if (storedTerminology?['customTerms'] case final List<Object?> rawTerms) {
+      for (final raw in rawTerms) {
+        if (raw is Map<Object?, Object?>) {
+          final concept = TermConcept.fromJson(raw.cast<String, Object?>());
+          if (concept.id.isNotEmpty && concept.expressions.isNotEmpty) {
+            customTerms.add(concept);
+          }
+        }
+      }
+    }
     if (s != null) {
       final settings = s;
       theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
