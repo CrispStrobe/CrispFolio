@@ -1420,8 +1420,9 @@ class _PassageDetailsState extends State<_PassageDetails> {
           !item.lemmas &&
           model == null &&
           !isArabic(info.language) &&
-          !analysisFor(info).any(_shelf.canHold))
+          !analysisFor(info).any(_shelf.canHold)) {
         continue;
+      }
       actions.add(
         Tooltip(
           message: tr('Inspect words in {0}', [info.shownTitle]),

@@ -400,7 +400,8 @@ const frenchMessages = {
   'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Éditions du Latin Text Archive, de Pierre Gracilis, de CESURA Textor et de digilibLT ainsi que transcriptions provisoires de textes historiques par reconnaissance optique',
   'Scholarly historical e-texts': 'Textes numériques historiques savants',
   'Latin, Middle Dutch and Middle English texts, including labelled historical translations':
-      'Textes en latin, moyen néerlandais et moyen anglais, y compris les traductions historiques signalées',
+      'Textes en latin, moyen néerlandais et moyen anglais, '
+      'y compris les traductions historiques signalées',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',
