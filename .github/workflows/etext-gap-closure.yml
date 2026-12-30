@@ -26,6 +26,7 @@ jobs:
           name: corpus-gap-audit
           path: gap-report
   extract:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[extract]')
     runs-on: ubuntu-latest
     timeout-minutes: 180
     steps:

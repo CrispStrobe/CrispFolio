@@ -90,7 +90,8 @@ def reconcile(variants, reader, tree_paths=None):
         known = {r["path"] for r in variants}
         for path in sorted(tree_paths - known):
             if path.startswith("authors/"):
-                result.append(dict(status="uncatalogued-author-payload", path=path))
+                result.append(dict(status="uncatalogued-author-payload", path=path,
+                                   format=Path(path).suffix.lower().lstrip(".")))
     return result
 
 
@@ -183,14 +184,18 @@ def quality_gate(pages, language):
     letters = sum(p["letters"] for p in pages)
     primary = sum(p["target"] for p in pages)
     suspect = [p["page"] for p in pages if p["status"] != "candidate"]
-    # Blank covers are allowed only at the beginning/end; interior silent gaps
-    # cannot be called a complete e-text. Require every interior page to pass.
+    # A provisional reading text may contain explicitly marked doubtful or
+    # blank pages, but not a silent gap or a failed recognition process.
+    # "pass_gate" means usable rough OCR, NEVER verified completeness.
     interior = [p for p in pages[2:-2] if p["status"] != "candidate"]
+    good_letters = sum(p["letters"] for p in pages if p["status"] == "candidate")
     return dict(pages=count, candidate_pages=good, review_pages=suspect,
                 primary_script_letters=primary, letters=letters,
-                pass_gate=bool(count and good / count >= .95 and not interior
+                complete_screening=bool(count and not interior),
+                pass_gate=bool(count and good / count >= .90 and good_letters >= .90 * letters
                                and primary >= 1000 and primary >= .50 * letters
                                and not any(p["status"] == "failed" for p in pages)))
+
 
 
 def page_text(pages):
@@ -207,7 +212,8 @@ def staged_variant(old, path, text, quality):
                 quality="Unproofread machine transcription; page-indexed; automated screening only",
                 notes="Derived from exact rights-cleared scan " + old["path"]
                       + "; source SHA-256 " + old["sha256"]
-                      + "; scan page labels are image indices, not printed pagination.",
+                      + "; scan page labels are image indices, not printed pagination. "
+                      + f"{len(quality.get('review_pages', []))} scan pages require review.",
                 derived_from=old["path"], derived_from_sha256=old["sha256"],
                 rights_basis="The exact printed source is rights-cleared in the historical witness registry (Public Domain Mark); the new transcription is machine-generated from that scan.",
                 page_coverage=quality)
@@ -236,9 +242,28 @@ def main():
     full_tree = set(api.list_repo_files(REPO, repo_type="dataset", revision=revision))
     gaps = reconcile(tables["variants"], reader_paths(ROOT), full_tree)
     write_rows(args.out / "gaps.jsonl", gaps)
+    manifests = read_rows(download("manifest.jsonl"))
+    manifest_paths = {r["variant"]["path"] for r in manifests if isinstance(r.get("variant"), dict)
+                      and r["variant"].get("path")}
+    variant_paths = {r["path"] for r in tables["variants"]}
     summary = dict(revision=revision, counts=dict(Counter(r["status"] for r in gaps)),
-                   total_variants=len(tables["variants"]), pdfs=sum(fmt(r) == "pdf" for r in tables["variants"]))
-    print("GAP AUDIT", json.dumps(summary, ensure_ascii=False), flush=True)
+                   total_variants=len(tables["variants"]), pdfs=sum(fmt(r) == "pdf" for r in tables["variants"]),
+                   unmapped_text_formats=dict(Counter(r["format"] for r in gaps
+                                                     if r["status"] == "text-candidate-unmapped")),
+                   orphan_formats=dict(Counter(r["format"] for r in gaps
+                                             if r["status"] == "uncatalogued-author-payload")),
+                   manifest_only=len(manifest_paths - variant_paths),
+                   variant_only=len(variant_paths - manifest_paths),
+                   uncatalogued_pdfs=[r["path"] for r in gaps
+                                      if r["status"] == "uncatalogued-author-payload" and r["format"] == "pdf"])
+    write_rows(args.out / "manifest-only.jsonl", [{"path": p} for p in sorted(manifest_paths - variant_paths)])
+    write_rows(args.out / "variant-only.jsonl", [{"path": p} for p in sorted(variant_paths - manifest_paths)])
+    print("GAP AUDIT", json.dumps({k: v for k, v in summary.items() if k != "uncatalogued_pdfs"},
+                                  ensure_ascii=False), flush=True)
+    print("UNCATALOGUED PDFS", len(summary["uncatalogued_pdfs"]), flush=True)
+    for path in summary["uncatalogued_pdfs"]:
+        if re.search(r"averro|farabi|rusd|rushd|ikhwan|dieterici", path, re.I):
+            print("PRIORITY ORPHAN PDF", path, flush=True)
     (args.out / "summary.json").write_text(json.dumps(summary, indent=2) + "\n")
     if not args.extract:
         return
@@ -294,33 +319,61 @@ def main():
     if not args.publish or not staged:
         print("PUBLISHABLE", len(staged), flush=True)
         return
-    # Publish only derived variants of existing sources, in one optimistic-lock
-    # commit. Author/work/source/translation identity does not change.
-    parent = api.dataset_info(REPO).sha
-    if parent != revision:
-        raise RuntimeError("Dataset changed; rerun against the new snapshot (no publication made)")
-    manifests = read_rows(download("manifest.jsonl"))
-    by_manifest = {r["variant"]["path"]: r for r in manifests}
-    operations = []
-    for variant, output, page_audit in staged:
-        origin = by_manifest[variant["derived_from"]]
-        manifests.append(dict(origin, id=variant["id"], variant=variant))
-        tables["variants"].append(variant)
-        operations.append(CommitOperationAdd(path_in_repo=variant["path"], path_or_fileobj=output))
-        operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-pages/" + variant["sha256"] + ".json",
-                                             path_or_fileobj=page_audit))
-    for name, rows in (("catalog/variants.jsonl", tables["variants"]), ("manifest.jsonl", manifests)):
-        local = args.out / Path(name).name
-        write_rows(local, sorted(rows, key=lambda x: x["id"]))
-        operations.append(CommitOperationAdd(path_in_repo=name, path_or_fileobj=local))
-    receipt = args.out / "published-receipt.json"
-    receipt.write_text(json.dumps(dict(parent=revision, variants=[v for v, _, _ in staged],
-                                       reports=reports), ensure_ascii=False, indent=2))
-    operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-" + sha(receipt.read_bytes()) + ".json",
-                                         path_or_fileobj=receipt))
-    commit = api.create_commit(REPO, repo_type="dataset", operations=operations, parent_commit=parent,
-                               commit_message="Add screened page-indexed e-texts from cleared historical PDFs")
-    print("PUBLISHED", commit.oid, "variants", len(staged), flush=True)
+    # Refresh the metadata after a potentially long OCR job. Other ingest
+    # lanes may have published while we were processing. Recheck every source
+    # digest and rights against the new parent before atomically merging rows.
+    from huggingface_hub.utils import HfHubHTTPError
+    for attempt in range(5):
+        parent = api.dataset_info(REPO).sha
+        def current(path):
+            return read_rows(Path(hf_hub_download(REPO, path, repo_type="dataset", revision=parent)))
+        variants = current("catalog/variants.jsonl")
+        manifests = current("manifest.jsonl")
+        current_by_path = {r["path"]: r for r in variants}
+        by_manifest = {r["variant"]["path"]: r for r in manifests
+                       if isinstance(r.get("variant"), dict) and r["variant"].get("path")}
+        operations = []
+        added = []
+        for variant, output, page_audit in staged:
+            old = current_by_path.get(variant["derived_from"])
+            if (not old or old["sha256"] != variant["derived_from_sha256"]
+                    or old.get("licence") not in {PD, "public_domain"}):
+                raise ValueError("Source rights or bytes changed during extraction")
+            existing = current_by_path.get(variant["path"])
+            if existing:
+                if existing.get("sha256") != variant["sha256"]:
+                    raise ValueError("Existing e-text differs; refusing overwrite")
+                continue
+            if api.file_exists(REPO, variant["path"], repo_type="dataset", revision=parent):
+                raise ValueError("Uncatalogued payload already exists; refusing overwrite")
+            origin = by_manifest[variant["derived_from"]]
+            manifests.append(dict(origin, id=variant["id"], variant=variant))
+            variants.append(variant)
+            added.append(variant)
+            operations.append(CommitOperationAdd(path_in_repo=variant["path"], path_or_fileobj=output))
+            operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-pages/" + variant["sha256"] + ".json",
+                                                 path_or_fileobj=page_audit))
+        if not added:
+            print("Already published exact screened derivatives", flush=True)
+            return
+        for name, rows in (("catalog/variants.jsonl", variants), ("manifest.jsonl", manifests)):
+            local = args.out / Path(name).name
+            write_rows(local, sorted(rows, key=lambda x: x["id"]))
+            operations.append(CommitOperationAdd(path_in_repo=name, path_or_fileobj=local))
+        receipt = args.out / "published-receipt.json"
+        receipt.write_text(json.dumps(dict(parent=parent, extraction_revision=revision, variants=added,
+                                           reports=reports), ensure_ascii=False, indent=2))
+        operations.append(CommitOperationAdd(path_in_repo="audit/pdf-etext-" + sha(receipt.read_bytes()) + ".json",
+                                             path_or_fileobj=receipt))
+        try:
+            commit = api.create_commit(REPO, repo_type="dataset", operations=operations, parent_commit=parent,
+                                       commit_message="Add screened page-indexed e-texts from cleared historical PDFs")
+        except HfHubHTTPError as err:
+            if err.response is None or err.response.status_code not in (409, 412) or attempt == 4:
+                raise
+            continue
+        print("PUBLISHED", commit.oid, "variants", len(added), flush=True)
+        return
 
 
 if __name__ == "__main__":

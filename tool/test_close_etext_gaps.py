@@ -30,6 +30,9 @@ class EtextGapsTest(unittest.TestCase):
                  for n in range(1, 21)]
         self.assertTrue(quality_gate(pages, "ar")["pass_gate"])
         pages[7]["status"] = "review"
+        self.assertTrue(quality_gate(pages, "ar")["pass_gate"])
+        self.assertFalse(quality_gate(pages, "ar")["complete_screening"])
+        pages[9]["status"] = pages[10]["status"] = "review"
         self.assertFalse(quality_gate(pages, "ar")["pass_gate"])
         self.assertIn("[Scan page 8; OCR needs review]", page_text(pages))
 
