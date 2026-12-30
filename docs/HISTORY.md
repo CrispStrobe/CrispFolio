@@ -4,8 +4,26 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
-- Greek and English alignment diagnostics improved some full-window matches but increased false matches on disjoint texts. The excerpt veto rejected two of four genuine same-work Arabic and Latin pairs. Both evaluations remain experimental. See [benchmark results](ALIGNMENT_BENCHMARKS.md).
+- Added a direct path from edition menus to independent panes, links with
+  two references, and session controls to save, reopen and update each pair.
+  The study pane can restore one hidden tool, retain its place and announce
+  the new position of a reordered section.
+- Registered the 21 [Radak witnesses](OTZAR_RADAK.md), 60 additional Textor
+  readings and seven DCGAS editions.
+- **Scholarly tools and navigation.** Added identity strips and cross-script
+  lookup for 18 reviewed authors and 29 works, a four-tradition quotation
+  benchmark and review badges, and provenance for 15 historical dictionaries.
+  Added portable attributed links, narrow-screen navigation checks and
+  regression tests for network requests in offline-only mode.
+- **[Alignment evaluations](ALIGNMENT_BENCHMARKS.md).** Added the word-span
+  evaluation tools, historical stress panels, a bounded-memory Dart CSLS
+  implementation and XLM-R metadata fixes. Length-aware voting improved
+  agreement from 36 to 44 of 46 references on the held-out Avicenna panel.
+  The new boundary rule recovered both parts of the known *Liber de causis*
+  split but abstained on fresh qualification data. Reader defaults stayed
+  unchanged.
 
+- Greek and English alignment diagnostics improved some full-window matches but increased false matches on disjoint texts. The excerpt veto rejected two of four genuine same-work Arabic and Latin pairs. Both evaluations remain experimental. See [benchmark results](ALIGNMENT_BENCHMARKS.md).
 
 - **[ARI-06 excerpt comparability veto](ALIGNMENT_BENCHMARKS.md#whole-excerpt-comparability-veto-dec-30).** Development keeps 342 correct links and removes 24 false links; independent Suetonius structural qualification retains 119 baseline correct and gains eight via split extension (127/129, one wrong). Fresh Arabic–Latin identity controls accept 2/4 genuine and 0/12 different-work pairs: overall qualification fails. Bounded-memory Dart veto and real matrix parity; no defaults changed.
 

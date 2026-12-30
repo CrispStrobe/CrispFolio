@@ -26,9 +26,10 @@ An offline-first toolkit for classical, biblical, Islamic, Judaic, and historica
 ### Study a passage
 
 1. Open [the reader](https://crispstrobe.github.io/CrispFolio/) and use **Texts** to install an edition. For Arabic, install Lane as well. Tap a word such as **الرحمن** and choose **Show the whole article** for the entry in context.
-2. Open **Customize study pane**. Move the sections you use most to the top. Set **Suggested analyses** to **Collapsed** or **Hidden** to keep predictions out of the way.
+2. Open **Customize study pane**. Move the sections you use most to the top. Set **Suggested analyses** to **Collapsed** or **Hidden** to keep predictions out of the way. Use **Show hidden sections** to restore a single tool in its old position.
 3. Switch to **Word by word**. Open **Translation** or the current edition name and select a translation. **Glosses** identifies the edition supplying its own glosses. Use **Choose word aligner** to change how the two texts are linked. The information button beside the statistical method opens [evaluation results](docs/ALIGNMENT_BENCHMARKS.md) for supported directions.
-4. In **Independent parallel panes**, turn on synchronization and open **Scroll options**. Choose whether the second text follows visible words during a drag or waits until scrolling stops. Estimated paragraph matches are optional.
+4. For two editions, open either column heading and choose **Independent parallel panes**. Start at [two different passages](https://crispstrobe.github.io/CrispFolio/#/read/vulgata,luther/GEN.1.3?parallel=GEN.3.8) or scroll each side to the passage you want. Open **Save or share both panes** to save a session or copy a link with both references. Reopen the session from **Sessions and downloads** and use **Update active session** to save new positions.
+5. To scroll the two panes together, turn on synchronization and open **Scroll options**. Choose whether the second text follows visible words during a drag or waits until scrolling stops. Estimated paragraph matches are optional.
 
 ### Translate a verse or study note
 
