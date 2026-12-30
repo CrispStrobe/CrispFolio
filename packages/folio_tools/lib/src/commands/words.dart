@@ -596,6 +596,13 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
   final definite = source.startsWith('ال');
+  final phraseStart = _constructPreps.containsKey(source)
+      ? token
+      : _demonstratives.containsKey(source) && token > 0
+      ? token - 1
+      : definite && _demonstratives.containsKey(previous) && token >= 2
+      ? token - 2
+      : null;
   final construct =
       !definite &&
       (forms.first['cas'] == 'g' ||
@@ -610,7 +617,8 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _nominalParticles.containsKey(words.value(token - 2));
   final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (!attached &&
+  if (phraseStart == null &&
+      !attached &&
       !introductory &&
       !_adverbs.containsKey(source) &&
       !_adverbs.containsKey(previous) &&
@@ -641,6 +649,11 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (raw == null || raw.isEmpty) return null;
     final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  if (phraseStart != null && (token == phraseStart || joined(token - 1))) {
+    final rank = _demonstrativePhrase(pack, token, forms, phraseStart, joined);
+    if (rank >= 0) return rank;
   }
 
   // CAMeL can rank a guessed proper name or an imperative (أَنْهِ,
