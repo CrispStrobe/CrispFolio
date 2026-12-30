@@ -28,12 +28,12 @@ def norm(text):
     return " ".join(unicodedata.normalize("NFC", text).split())
 
 
-def split(text):
+def split(text, punctuation=PUNCT):
     """Existing punctuation only; keep short turns with an adjacent clause."""
     tokens = text.split()
     start, chunks, indexes = 0, [], []
     for i, t in enumerate(tokens):
-        if t in PUNCT and i - start >= 3 and len(tokens) - i - 1 >= 3:
+        if t in punctuation and i - start >= 3 and len(tokens) - i - 1 >= 3:
             chunks.append(tokens[start:i+1])
             start = i + 1
     chunks.append(tokens[start:])
@@ -44,9 +44,9 @@ def split(text):
     return [" ".join(c) for c in chunks], indexes
 
 
-def project(row):
-    a, ai = split(row["grc"])
-    b, bi = split(row["eng"])
+def project(row, punctuation=PUNCT):
+    a, ai = split(row["grc"], punctuation)
+    b, bi = split(row["eng"], punctuation)
     sure, possible = set(), set()
     for token in row["alignment"].split():
         match = re.fullmatch(r"(\d+)-(\d+)([SP])", token)

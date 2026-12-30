@@ -790,6 +790,10 @@ Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Copt
 Noto Sans Thai, Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
+Edition Titles and Edition Kana Hangul are renamed subsets of Noto Sans SC and KR from google/fonts,
+copyright 2014-2021 Adobe, licensed under the SIL Open Font License 1.1.
+See app/assets/fonts/OFL-editiontitles.txt and tool/subset_edition_titles.py.
+
 packages/folio_tools/lib/src/font_rules and arabic_typing come from crisp-diacritics (MIT), by the
 owner of this project. The rules for Hebrew themselves are downloaded, as models are; their file is
 under the SIL Open Font License 1.1. The list of words of arabic_typing, packages/folio_tools/lib/arabic_words.xz, holds words and how

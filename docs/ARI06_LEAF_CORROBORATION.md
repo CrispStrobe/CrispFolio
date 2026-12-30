@@ -223,3 +223,72 @@ narrative check warrant research follow-up, not reader promotion; current
 baseline false links and uncertain source editions still constrain claims.
 Test same-work unseen historical constituents, genuine omissions and reader
 GGUF versus independent encoder parity before any deployment decision.
+
+## Independent position windows: no annotation-supplied parents
+
+The frozen Perrault neural guard and MiniLM-first rescue were transferred
+without changing thresholds to three further [TransRead CES gold sentence
+witnesses](https://github.com/fyvo/TransReadAlignments/tree/12efc3bab7667da6a2757bf14d4025452a1bc31f/dat/novels):
+Alice's Adventures in Wonderland, Du Côté de chez Swann, and Vingt Mille
+Lieues sous les Mers. These were not used to select the semantic policy;
+Alice previously appeared in a separate lexical experiment, and the corpus
+does not certify translator identity or model pretraining disjointness.
+The resource is CC BY-SA 4.0 for annotations/database rights; Alice and
+Vingt Mille refine initial Farkas alignments. See source README and Xu &
+Yvon (LREC 2016). Only aggregate counts, original unit indices and pins
+are recorded; no source text or embeddings are committed.
+
+Unlike the earlier gold group panels, each witness is independently cut
+into fixed 16-sentence windows. The projected target window uses only the
+source-window midpoint and relative document lengths, not gold groups;
+probe the projected window, the projected plus both adjacent windows,
+those windows plus a cross-work decoy, a far window, and the neighboring
+pool with the central target sentence withheld. Fixed sample: first and
+last windows, every 16th window, plus all source windows containing genuine
+one-sided null sentences (gold-aware sample stratification, not a feature).
+All 12 genuine null groups (23 null sentences) are represented. The three
+pinned cut excerpts contain 1,987 complete CES groups and 4,365 sentences;
+selected 35 source windows covering 525 source sentences in both directions.
+Gold compatibility is Cartesian with the complete original CES group,
+including partial multi-unit coverage; no excluded compatible edge is
+classified wrong solely because its other member lies outside the pool.
+
+The first run halted before producing scores on an E5-overlength sentence.
+The fixed sample and frozen thresholds were unchanged: retain all positions
+and gold denominators, use zero vectors for the one overlength E5 sentence
+in both views, and allow no truncation; shorten 58 surrounding context views
+as needed. 4,351 E5 strings scored, MiniLM 2,180 raw strings with 71 over
+128 tokens unscored. Same local length-bucketed CPU protocol and pinned
+models as earlier. No outcome-based exclusions or retuning.
+
+| Fixed-window scenario | Full gold | Pool gold | Raw correct | New correct | New wrong |
+|---|---:|---:|---:|---:|---:|
+| Projected only | 555 | 285 | 213 | 3 | 0 |
+| Neighbor pool | 555 | 524 | 374 | 14 | 0 |
+| Mixed with cross-work decoy | 555 | 524 | 372 | 15 | 0 |
+| Far window | 555 | 0 | 0 | 0 | 0 |
+| Withheld target | 555 | 507 | 363 | 11 | 0 |
+| Total | 2,775 | 1,840 | 1,322 | 43 | 0 |
+
+**Gate passes:** 1,322→1,365 of 2,775 full-reference scenario decisions
+(47.64%→49.19%), or 71.85%→74.18% conditional on the candidate pool.
+43 scenario additions, 16 distinct compatible pairs, zero new wrong,
+unknown, native-null or lost correct. Alice +16, Swann +2, Vingt Mille +25;
+MiniLM-only rescue abstained. The raw baseline's 116 wrong decisions
+(including 11 native-null decisions, 56 wrong in the far scenario) remain.
+The unguarded E5 seed offered 59 correct and zero wrong here, so the guard
+forgoes 16 safe seed offers; do not claim superiority on this particular
+sample. The 935 compatible opportunities outside the pools are a retrieval
+coverage limitation; they stay in the full denominator. Different pools
+can change raw reciprocal winners, so the table is not an immutable
+single-pool gain claim across scenarios. This is a more realistic parent
+retrieval test, but still known parallel documents and sentence boundaries,
+not full reader end-to-end alignment. Independent Arabic/Greek historical
+work and raw-baseline false-positive rejection remain priorities.
+
+[Exact result receipt](benchmarks/ces-blind-windows-corroboration.json).
+
+```sh
+python tool/benchmark_ces_blind_windows.py "$CES" "$ALIBI" "$E5" "$MINILM" "$CACHE" /local/guard-dev.json /local/rescue-dev.json > /local/ces-blind-windows.json
+PYTHONPATH=tool python -B -m unittest discover -s tool -p test_benchmark_ces_blind_windows.py
+```
