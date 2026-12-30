@@ -21,7 +21,7 @@ WITNESS_PREFIXES = (
     "reformed-library-", "early-modern-tcp.", "creeds-and-councils.", "ref-transcriptions.", "zwingli-oll.",
     "medieval-ocr.blb-", "medieval-tei.leipzig-", "medieval-tei.berlin-",
     "scta.", "wroot-bonaventure.", "persian-en.hafez-divan-clarke-ocr-",
-    "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "author-expansion.", "otzar-",
+    "lta-annotated.", "medieval-tei-research.lta-", "medieval-tei-research.textor-", "medieval-tei-research.digiliblt-", "author-expansion.", "otzar-",
 )
 DIGEST_FIRST = {"dcgas", "humarec", "ayn_nazar", "judaica_etext_a", "judaica_etext_b"}
 REVISION_FIRST = {"spiritual_texts", "mtp_classics_a", "mtp_sanskrit_a", "mtp_sanskrit_b"}
@@ -82,7 +82,7 @@ def entries():
             if extra or name in HQ:
                 if not extra or not re.fullmatch("[a-f0-9]{64}", extra[0]):
                     raise ValueError(f"invalid digest {key}")
-            check_licence = bonaventure_scta or name in CHECK_LICENCE or key.startswith(("medieval-tei-research.lta-", "medieval-tei-research.textor-", "otzar-"))
+            check_licence = bonaventure_scta or name in CHECK_LICENCE or key.startswith(("medieval-tei-research.lta-", "medieval-tei-research.textor-", "medieval-tei-research.digiliblt-", "otzar-"))
             if check_licence and (len(cells) < 8 or not cells[7].strip()):
                 raise ValueError(f"missing licence {key}")
             licence = cells[7] if check_licence else None

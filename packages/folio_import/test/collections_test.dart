@@ -2304,13 +2304,18 @@ void main() {
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
       expect(textorCount, store ? 0 : 144);
-      expect(works, hasLength(store ? 13 : 193));
+      final digilibCount = works
+          .where((w) => w.id.startsWith('medieval-tei-research.digiliblt-'))
+          .length;
+      expect(digilibCount, 0); // Updated only on verified receipt activation.
+      expect(works, hasLength(store ? 13 : 193 + digilibCount));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
         expect(entry.info().licence.openCorpus, isTrue);
         final textor = work.id.startsWith('medieval-tei-research.textor-');
-        if (textor) {
+        final digilib = work.id.startsWith('medieval-tei-research.digiliblt-');
+        if (textor || digilib) {
           expect(work.place, contains('|'));
         }
         if (work.place.contains('|')) {
@@ -2320,7 +2325,7 @@ void main() {
           }
           expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
           expect(digest, hasLength(64));
-          expect(path, endsWith(textor ? '-tei.xml.gz' : '-tei.xml'));
+          expect(path, endsWith(textor || digilib ? '-tei.xml.gz' : '-tei.xml'));
           if (textor) {
             expect(
               revision,
@@ -2504,6 +2509,14 @@ void main() {
                   : 'CC-BY-NC-SA-4.0',
             );
             expect(work.language, 'la');
+          } else if (digilib) {
+            expect(
+              entry.info().licence.id,
+              anyOf('LicenseRef-CC-BY-NC-SA-2.5-IT', 'LicenseRef-CC-BY-NC-SA-3.0-IT'),
+            );
+            expect(work.language, 'la');
+            expect(entry.info().licence.nonCommercial, isTrue);
+            expect(entry.info().licence.shareAlike, isTrue);
           } else if (work.id.startsWith('medieval-tei-research.lta-')) {
             expect(entry.info().licence.id, 'CC-BY-NC-4.0');
             expect(revision, 'e68d8c753a50a6882c79d26522cb3b8cf94a6ed3');

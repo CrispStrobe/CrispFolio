@@ -1385,6 +1385,7 @@ def medieval_priority(collection):
                       description=w['notes'], source_url=w['url'])
     if collection == 'medieval-tei-research':
         yield from verified_textor_batches()
+        yield from verified_digiliblt_batches()
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
 
@@ -1421,6 +1422,56 @@ def verified_textor_batches():
             yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
                       '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
                       description=w['notes'], source_url=w['url'])
+
+
+def verified_digiliblt_batches():
+    """Only activate exact original digilibLT receipts with ported file grants."""
+    from mirror_digiliblt import GRANTS, PREFIX, reader_id
+    seen = set()
+    for pins_path in sorted(glob.glob(HERE + '/tool/medieval_digiliblt_*_published.json')):
+        base = pins_path.removesuffix('_published.json')
+        batch = json.loads(read(pins_path))
+        rev = batch['revision']
+        expected = {f['reader_id']: f for f in batch['files']}
+        if (not re.fullmatch(r'[0-9a-f]{40}', rev) or
+                len(expected) != len(batch['files']) or len(expected) != batch['approved']):
+            raise ValueError('Unverified digilibLT batch: ' + pins_path)
+        activated = set()
+        for shard in batch['receipts']:
+            with open(base + '_receipt_' + shard['batch'] + '.json', 'rb') as f:
+                raw = f.read()
+            receipt = json.loads(raw)
+            if shard['receipt'] != 'audit/medieval_' + hashlib.sha256(raw).hexdigest()+'.json':
+                raise ValueError('Wrong digilibLT receipt hash')
+            ed = {reader_id(e): e for e in receipt['registry']['editions'] if e['decision']=='publish-tier-b'}
+            if (len(receipt['registry']['editions']) != shard['reviewed'] or
+                    len(ed) != len(receipt['published']) or len(ed)!=shard['approved'] or
+                    set(ed) != {v['reader_id'] for v in receipt['published']}):
+                raise ValueError('Incomplete digilibLT receipt')
+            for v in receipt['published']:
+                k = v['reader_id']
+                e = ed[k]
+                pin = expected[k]
+                if (k in seen or not k.startswith(PREFIX) or
+                        v['tier']!='B' or v['language']!='la' or
+                        e['file_grant'] not in GRANTS or v['licence']!=GRANTS[e['file_grant']] or
+                        not e['double_proofread'] or
+                        v['source_sha256']!=e['source_sha256'] or
+                        v['uncompressed_sha256']!=e['source_sha256'] or
+                        v['uncompressed_bytes']!=e['source_bytes'] or
+                        v['handle']!=e['lead']['handle'] or
+                        any(pin[p]!=v[p] for p in ('reader_id','handle','path','sha256','licence')) or
+                        not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or
+                        not v['path'].endswith('/la-tei.xml.gz') or v['bytes']<=0):
+                    raise ValueError('Unverified digilibLT witness '+k)
+                seen.add(k);activated.add(k)
+                name={'Boethius (Anicius Manlius Seuerinus Boethius)':'Boethius',
+                      'Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator)':'Cassiodorus'}.get(e['author'],e['author'])
+                yield row(k,'la',v['bytes'],name,e['title'],'digilibLT · source-proofread TEI',
+                          '|'.join((v['path'],rev,v['sha256'])),v['licence'],v['credit'],
+                          description=v['notes'],source_url=e['lead']['record'])
+        if activated != set(expected):
+            raise ValueError('Unactivated digilibLT receipt records')
 
 
 def medieval_ocr():

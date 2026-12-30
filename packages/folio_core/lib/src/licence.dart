@@ -110,6 +110,19 @@ class Licence {
       shareAlike: true,
       nonCommercial: true,
     ),
+    // Original Italian-ported digilibLT grants (not unported 2.5/3.0).
+    Licence(
+      'LicenseRef-CC-BY-NC-SA-2.5-IT',
+      Distribution.download,
+      shareAlike: true,
+      nonCommercial: true,
+    ),
+    Licence(
+      'LicenseRef-CC-BY-NC-SA-3.0-IT',
+      Distribution.download,
+      shareAlike: true,
+      nonCommercial: true,
+    ),
     Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
     // Unchanged, with credit to QuranEnc.com and the version.
     Licence('LicenseRef-QuranEnc', Distribution.download, noDerivatives: true),
