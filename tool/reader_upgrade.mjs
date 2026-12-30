@@ -135,8 +135,11 @@ try {
   }
   async function tap(p, name, role = 'button') {
     const target = p.getByRole(role, {name}).first();
-    if (await target.count()) await target.click({force: true});
-    else await p.locator('flt-semantics').filter({hasText: name}).last().click({force: true});
+    if (role !== 'button' || await target.count()) {
+      await target.click({force: true});
+    } else {
+      await p.locator('flt-semantics').filter({hasText: name}).last().click({force: true});
+    }
     await p.waitForTimeout(800);
   }
 
