@@ -1,0 +1,1860 @@
+{
+  "schema": 1,
+  "community": [
+    {
+      "title": "Abarbanel on Amos",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Ezekiel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Hosea",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on I Kings",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on I Samuel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on II Kings",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on II Samuel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Jeremiah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Joel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Jonah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Joshua",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Judges",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Obadiah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Abarbanel on Zechariah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Agra DeKala",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "tzvi-elimelech-shapira",
+      "author_name": "Tzvi Elimelech Shapira of Dinov",
+      "author_topics": [
+        "tzvi-elimelekh-shapira-of-dinov"
+      ]
+    },
+    {
+      "title": "Ahavat Chesed",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "israel-meir-kagan",
+      "author_name": "Israel Meir Kagan",
+      "author_topics": [
+        "israel-meir-kagan"
+      ]
+    },
+    {
+      "title": "Asarah Perakim LeRamchal",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "moses-hayyim-luzzatto",
+      "author_name": "Moses Hayyim Luzzatto",
+      "author_topics": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ]
+    },
+    {
+      "title": "Avodat HaKodesh (Ibn Gabbai)",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "meir-ibn-gabbai",
+      "author_name": "Meir ibn Gabbai",
+      "author_topics": [
+        "meir-ben-ezekiel-ibn-gabbai"
+      ]
+    },
+    {
+      "title": "Be'er HaGolah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Be'er Mayim Chaim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "chaim-tyrer-of-tchernovitz",
+      "author_name": "Chaim Tyrer of Tchernovitz",
+      "author_topics": [
+        "chaim-tyrer-of-tchernovitz"
+      ]
+    },
+    {
+      "title": "Beit Yaakov on Torah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "yaakov-leiner-of-izhbitz",
+      "author_name": "Yaakov Leiner of Izhbitz",
+      "author_topics": [
+        "yaakov-leiner-of-izhbitz"
+      ]
+    },
+    {
+      "title": "Ben Porat Yosef",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "jacob-joseph-of-polonne",
+      "author_name": "Jacob Joseph of Polonne",
+      "author_topics": [
+        "jacob-joseph-of-polonne"
+      ]
+    },
+    {
+      "title": "Beur HaGra on Sifra DeTzniuta",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vilna-gaon",
+      "author_name": "Elijah of Vilna",
+      "author_topics": [
+        "vilna-gaon"
+      ]
+    },
+    {
+      "title": "Chakham Tzvi",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "zvi-ashkenazi",
+      "author_name": "Zvi Ashkenazi",
+      "author_topics": [
+        "zvi-ashkenazi"
+      ]
+    },
+    {
+      "title": "Chovat HaTalmidim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "kalonymus-kalman-shapira",
+      "author_name": "Kalonymus Kalman Shapira",
+      "author_topics": [
+        "kalonymus-kalman-shapira"
+      ]
+    },
+    {
+      "title": "Da'at Tevunot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "moses-hayyim-luzzatto",
+      "author_name": "Moses Hayyim Luzzatto",
+      "author_topics": [
+        "moses-chaim-luzzatto-(ramchal)"
+      ]
+    },
+    {
+      "title": "Davar BeItto",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "israel-meir-kagan",
+      "author_name": "Israel Meir Kagan",
+      "author_topics": [
+        "israel-meir-kagan"
+      ]
+    },
+    {
+      "title": "Derekh Chayyim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Divrei David on Rashi",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "david-halevi-segal",
+      "author_name": "David HaLevi Segal",
+      "author_topics": [
+        "david-halevi-segal"
+      ]
+    },
+    {
+      "title": "Eliyahu Rabbah on Mishnah Kelim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vilna-gaon",
+      "author_name": "Elijah of Vilna",
+      "author_topics": [
+        "vilna-gaon"
+      ]
+    },
+    {
+      "title": "Eliyahu Rabbah on Mishnah Negaim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vilna-gaon",
+      "author_name": "Elijah of Vilna",
+      "author_topics": [
+        "vilna-gaon"
+      ]
+    },
+    {
+      "title": "Gevurot Hashem",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Gur Aryeh on Bamidbar",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Gur Aryeh on Bereishit",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Gur Aryeh on Devarim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Gur Aryeh on Shemot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Gur Aryeh on Vayikra",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Haflaah on Ketubot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "pinchas-halevi-horowitz",
+      "author_name": "Pinchas Halevi Horowitz",
+      "author_topics": [
+        "pinchas-horowitz"
+      ]
+    },
+    {
+      "title": "Haggahot Ya'avetz on Eruvin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "jacob-emden",
+      "author_name": "Jacob Emden",
+      "author_topics": [
+        "yaakov-emden"
+      ]
+    },
+    {
+      "title": "Hasagot HaRa'avad on Mishneh Torah, Slaves",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "abraham-ben-david-of-posquieres",
+      "author_name": "Abraham ben David of Posquières; English Simon Glazer",
+      "author_topics": [
+        "raavad"
+      ]
+    },
+    {
+      "title": "Heikhalot Rabbati",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Horeb",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "samson-raphael-hirsch",
+      "author_name": "Samson Raphael Hirsch",
+      "author_topics": [
+        "samson-raphael-hirsch"
+      ]
+    },
+    {
+      "title": "Iggeret HaGra",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vilna-gaon",
+      "author_name": "Elijah of Vilna",
+      "author_topics": [
+        "vilna-gaon"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Forbidden Intercourse",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Foreign Worship and Customs of the Nations",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Foundations of the Torah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Kings and Wars",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Murderer and the Preservation of Life",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Prayer and the Priestly Blessing",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Reading the Shema",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Rebels",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Rest on the Tenth of Tishrei",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Sabbath",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Kessef Mishneh on Mishneh Torah, Torah Study",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Lechem Mishneh on Mishneh Torah, Human Dispositions",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "abraham-de-boton",
+      "author_name": "Abraham de Boton",
+      "author_topics": [
+        "abraham-de-boton"
+      ]
+    },
+    {
+      "title": "Lechem Mishneh on Mishneh Torah, Repentance",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "abraham-de-boton",
+      "author_name": "Abraham de Boton",
+      "author_topics": [
+        "abraham-de-boton"
+      ]
+    },
+    {
+      "title": "Likkutei Etzot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nachman-of-breslov",
+      "author_name": "Nachman of Breslov",
+      "author_topics": [
+        "nachman-of-breslov"
+      ]
+    },
+    {
+      "title": "Likutei Halakhot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nathan-sternhartz",
+      "author_name": "Nathan Sternhartz",
+      "author_topics": [
+        "nathan-sternhartz"
+      ]
+    },
+    {
+      "title": "Likutei Moharan",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nachman-of-breslov",
+      "author_name": "Nachman of Breslov",
+      "author_topics": [
+        "nachman-of-breslov"
+      ]
+    },
+    {
+      "title": "Likutei Tefilot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nathan-sternhartz",
+      "author_name": "Nathan Sternhartz",
+      "author_topics": [
+        "nathan-sternhartz"
+      ]
+    },
+    {
+      "title": "Ma'amar Tzipita LeYeshuah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "israel-meir-kagan",
+      "author_name": "Israel Meir Kagan",
+      "author_topics": [
+        "israel-meir-kagan"
+      ]
+    },
+    {
+      "title": "Ma'amar al Yishmael",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Maggid Meisharim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "joseph-karo",
+      "author_name": "Joseph Karo",
+      "author_topics": [
+        "joseph-karo"
+      ]
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Forbidden Intercourse",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vidal-of-tolosa",
+      "author_name": "Vidal of Tolosa",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ]
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Ownerless Property and Gifts",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vidal-of-tolosa",
+      "author_name": "Vidal of Tolosa",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ]
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Robbery and Lost Property",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vidal-of-tolosa",
+      "author_name": "Vidal of Tolosa",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ]
+    },
+    {
+      "title": "Maggid Mishneh on Mishneh Torah, Sabbath",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "vidal-of-tolosa",
+      "author_name": "Vidal of Tolosa",
+      "author_topics": [
+        "vidal-of-tolosa"
+      ]
+    },
+    {
+      "title": "Malbim Beur Hamilot on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "malbim",
+      "author_name": "Meir Leibush ben Yehiel Michel (Malbim)",
+      "author_topics": [
+        "malbim"
+      ]
+    },
+    {
+      "title": "Malbim Beur Hamilot on Psalms",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "malbim",
+      "author_name": "Meir Leibush ben Yehiel Michel (Malbim)",
+      "author_topics": [
+        "malbim"
+      ]
+    },
+    {
+      "title": "Malbim on Isaiah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "malbim",
+      "author_name": "Meir Leibush ben Yehiel Michel (Malbim)",
+      "author_topics": [
+        "malbim"
+      ]
+    },
+    {
+      "title": "Malbim on Leviticus",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "malbim",
+      "author_name": "Meir Leibush ben Yehiel Michel (Malbim)",
+      "author_topics": [
+        "malbim"
+      ]
+    },
+    {
+      "title": "Mashmia Yeshuah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Mateh Efrayim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "ephraim-zalman-margolioth",
+      "author_name": "Ephraim Zalman Margolioth",
+      "author_topics": [
+        "ephraim-zalman-margoliot"
+      ]
+    },
+    {
+      "title": "Matteh Dan",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "david-nieto",
+      "author_name": "David Nieto",
+      "author_topics": [
+        "david-nieto"
+      ]
+    },
+    {
+      "title": "Meiri on Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Bava Kamma",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Bava Metzia",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Pesachim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Rosh Hashanah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Sanhedrin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Shabbat",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Sotah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Yevamot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Meiri on Yoma",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "menachem-meiri",
+      "author_name": "Menachem Meiri",
+      "author_topics": [
+        "menachem-meiri"
+      ]
+    },
+    {
+      "title": "Mekhilta DeRabbi Yishmael",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "midrash",
+      "author_name": "Midrash",
+      "author_topics": []
+    },
+    {
+      "title": "Menot HaLevi on Esther",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "shlomo-halevi-alkabetz",
+      "author_name": "Shlomo HaLevi Alkabetz",
+      "author_topics": [
+        "shlomo-halevi-alkabetz"
+      ]
+    },
+    {
+      "title": "Midrash Mishlei",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "midrash",
+      "author_name": "Midrash",
+      "author_topics": []
+    },
+    {
+      "title": "Mishpetei Uziel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "ben-zion-meir-hai-uziel",
+      "author_name": "Ben-Zion Meir Hai Uziel",
+      "author_topics": [
+        "ben-zion-meir-hai-uziel"
+      ]
+    },
+    {
+      "title": "Nachalat Avot on Avot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "isaac-abarbanel",
+      "author_name": "Isaac Abarbanel",
+      "author_topics": [
+        "isaac-abarbanel"
+      ]
+    },
+    {
+      "title": "Nehar Misrayim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "raphael-aharon-ben-shimon",
+      "author_name": "Raphael Aharon Ben Shimon",
+      "author_topics": [
+        "raphael-aharon-ben-shimon"
+      ]
+    },
+    {
+      "title": "Ner Mitzvah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Netzach Yisrael",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Ohr Chadash",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "judah-loew-ben-bezalel",
+      "author_name": "Judah Loew ben Bezalel",
+      "author_topics": [
+        "maharal"
+      ]
+    },
+    {
+      "title": "Orchot Chaim L'HaRosh",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "asher-ben-jehiel",
+      "author_name": "Asher ben Jehiel",
+      "author_topics": [
+        "rosh"
+      ]
+    },
+    {
+      "title": "Pele Yoetz",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "eliezer-papo",
+      "author_name": "Eliezer Papo",
+      "author_topics": [
+        "eliezer-papo"
+      ]
+    },
+    {
+      "title": "Penei David",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "hayyim-joseph-david-azulai",
+      "author_name": "Hayyim Joseph David Azulai",
+      "author_topics": [
+        "hayyim-joseph-david-azulai"
+      ]
+    },
+    {
+      "title": "Perek Shirah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Rashba on Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Rashba on Bava Metzia",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Rashba on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Rashba on Niddah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Reshit Chokhmah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "elijah-de-vidas",
+      "author_name": "Elijah de Vidas",
+      "author_topics": [
+        "eliyahu-de-vidas"
+      ]
+    },
+    {
+      "title": "Seder HaDorot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "yechiel-heilprin",
+      "author_name": "Yechiel Heilprin",
+      "author_topics": [
+        "yechiel-heilprin"
+      ]
+    },
+    {
+      "title": "Sefer HaBahir",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Sheilat Yaavetz",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "jacob-emden",
+      "author_name": "Jacob Emden",
+      "author_topics": [
+        "yaakov-emden"
+      ]
+    },
+    {
+      "title": "Shem MiShmuel",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "shmuel-bornsztain-of-sochatchov",
+      "author_name": "Shmuel Bornsztain of Sochatchov",
+      "author_topics": [
+        "shmuel-bornsztain-of-sochatchov"
+      ]
+    },
+    {
+      "title": "Shev Shmateta",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "aryeh-leib-heller",
+      "author_name": "Aryeh Leib Heller",
+      "author_topics": [
+        "aryeh-leib-heller"
+      ]
+    },
+    {
+      "title": "Shivchei HaRan",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nathan-sternhartz",
+      "author_name": "Nathan Sternhartz",
+      "author_topics": [
+        "nathan-sternhartz"
+      ]
+    },
+    {
+      "title": "Shulchan Arukh HaRav",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "shneur-zalman-of-liadi",
+      "author_name": "Shneur Zalman of Liadi",
+      "author_topics": [
+        "shneur-zalman-of-liadi"
+      ]
+    },
+    {
+      "title": "Sichot HaRan",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "nachman-of-breslov",
+      "author_name": "Nachman of Breslov",
+      "author_topics": [
+        "nachman-of-breslov"
+      ]
+    },
+    {
+      "title": "Siddur Sefard",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Sifra",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "midrash",
+      "author_name": "Midrash",
+      "author_topics": []
+    },
+    {
+      "title": "Tanna DeBei Eliyahu Rabbah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "midrash",
+      "author_name": "Midrash",
+      "author_topics": []
+    },
+    {
+      "title": "Targum Neofiti",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Torat HaBayit HaKatzar",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "solomon-ibn-adret",
+      "author_name": "Solomon ibn Adret",
+      "author_topics": [
+        "rashba1"
+      ]
+    },
+    {
+      "title": "Torat HaOlah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "moses-isserles",
+      "author_name": "Moses Isserles",
+      "author_topics": [
+        "moses-isserles-(rema)"
+      ]
+    },
+    {
+      "title": "Tosafot HaRosh on Kiddushin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "asher-ben-jehiel",
+      "author_name": "Asher ben Jehiel",
+      "author_topics": [
+        "rosh"
+      ]
+    },
+    {
+      "title": "Tosefta Arakhin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Avodah Zarah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Bava Batra",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Bava Kamma",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Beitzah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Bekhorot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Berakhot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Bikkurim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Chagigah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Challah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Chullin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Demai",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Eduyot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Eruvin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Gittin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Horayot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Kelim Batra",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Kelim Kamma",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Kelim Metzia",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Keritot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Ketubot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Kiddushin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Kilayim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Maaser Sheni",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Maasrot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Makkot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Megillah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Menachot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Mikvaot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Moed Katan",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Nazir",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Nedarim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Negaim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Niddah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Oholot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Orlah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Parah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Peah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Pesachim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Rosh Hashanah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Sanhedrin",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Shabbat",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Sheviit",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Shevuot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Sotah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Sukkah",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Ta'anit",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Tahorot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Terumot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Yadayim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Yevamot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Yoma",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Zavim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tosefta Zevachim",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    },
+    {
+      "title": "Tziyyun LeNefesh Chayyah on Berakhot",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "ezekiel-landau",
+      "author_name": "Ezekiel Landau",
+      "author_topics": [
+        "yehezkel-landau"
+      ]
+    },
+    {
+      "title": "Yosher Divrei Emet",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "meshullam-feivush-heller",
+      "author_name": "Meshullam Feivush Heller",
+      "author_topics": [
+        "meshullam-feivush-heller"
+      ]
+    },
+    {
+      "title": "Zohar",
+      "version": "Sefaria Community Translation",
+      "source": "https://www.sefaria.org",
+      "licence": "CC0",
+      "author": "anonymous",
+      "author_name": "Anonymous",
+      "author_topics": []
+    }
+  ],
+  "held": [
+    {
+      "title": "For the Perplexed of the Generation",
+      "author_topics": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "reason": "underlying/editorial work rights review required"
+    },
+    {
+      "title": "Orot",
+      "author_topics": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "reason": "underlying/editorial work rights review required"
+    },
+    {
+      "title": "Orot HaKodesh",
+      "author_topics": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "reason": "underlying/editorial work rights review required"
+    },
+    {
+      "title": "Shemonah Kevatzim",
+      "author_topics": [
+        "abraham-isaac-hacohen-kook"
+      ],
+      "reason": "underlying/editorial work rights review required"
+    },
+    {
+      "title": "Talmud Eser HaSefirot",
+      "author_topics": [
+        "yehuda-ashlag"
+      ],
+      "reason": "underlying/editorial work rights review required"
+    },
+    {
+      "title": "Yalkut Shimoni on Nach",
+      "author_topics": [],
+      "reason": "no independently reviewed author mapping"
+    },
+    {
+      "title": "Yalkut Shimoni on Torah",
+      "author_topics": [],
+      "reason": "no independently reviewed author mapping"
+    }
+  ]
+}
