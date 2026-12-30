@@ -96,9 +96,8 @@ class _PredictionState extends State<_Prediction> {
     super.initState();
     final source = widget.source;
     if (widget.model.language == 'ar' && source.pack != null) {
-      final result = ShelfScope.read(
-        context,
-      ).arabicPrediction(source.pack!, source.passage!, widget.model.id);
+      final result = ShelfScope.read(context)
+          .arabicPrediction(source.pack!, source.passage!, widget.model.id);
       if (result != null && result['text'] == source.read()) {
         _withoutVowels = result['inputMode'] == 'arabic-without-vowel-marks';
         _document = result;
@@ -342,9 +341,8 @@ class _PredictionState extends State<_Prediction> {
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
-        [
-          for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})',
-        ].join(' + '),
+        [for (final (i, part) in parts.indexed) tags == null ? part : '$part (${tags[i]})']
+            .join(' + '),
       '${token['pos']}',
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))

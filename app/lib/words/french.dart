@@ -501,7 +501,8 @@ const french = {
   "In {0}, the local correction layer {1} takes priority over {2}. Undo removes the overrides for the affected words.": "Dans « {0} », la couche de corrections locale {1} est prioritaire sur {2}. L’annulation supprime les corrections des mots concernés.",
   "Each correction lists token positions in the corresponding passages, starting at 1. A zero means no link.": "Chaque correction indique les positions des unités de texte dans les passages correspondants. La numérotation commence à 1. Un zéro indique l’absence de lien.",
   "How counterparts are counted": "Comment les équivalents sont comptés",
-  "This count matches the normalized lemma “{0}” in {1}.": "Le décompte porte sur les occurrences du lemme normalisé « {0} » dans « {1} ».",
+  "This count matches the normalized lemma “{0}” in {1}.":
+      "Le décompte porte sur les occurrences du lemme normalisé « {0} » dans « {1} ».",
   "This word has no lemma. The count matches other words without lemmas in {0} by their estimated stem.": "Ce mot n’a pas de lemme. Dans « {0} », l’application recherche les autres mots sans lemme dont le radical estimé est identique.",
   "For more than {0} matches, the app checks {0} evenly spaced occurrences. It counts only links marked as certain. The total includes occurrences without a certain link.": "Au-delà de {0} résultats, l’application examine {0} occurrences à intervalles réguliers. Seuls les liens marqués comme certains sont comptés. Le total inclut les occurrences sans lien certain.",
   "In {0}, linked words are grouped by lemma or, if absent, by stem. The 100 most common forms are omitted from a phrase when another form remains.": "Dans « {0} », les mots liés sont regroupés par lemme ou, à défaut, par radical. Les 100 formes les plus fréquentes sont omises d’une expression lorsqu’il reste une autre forme.",
@@ -984,7 +985,8 @@ const french = {
   'Scores for readings that differ only in the hidden final vowels are combined.': 'Les scores des lectures qui ne diffèrent que par les voyelles finales masquées sont additionnés.',
   'Next match · {0}': 'Occurrence suivante · {0}',
   'The form, lemma and features belong to one CAMeL reading. For older packs, person and aspect are shown only when the form identifies them.': 'La forme, le lemme et les traits proviennent de la même analyse CAMeL. Pour les anciennes éditions, la personne et l’aspect ne sont indiqués que si la forme le permet.',
-  'Segmentation uses prefixes, suffixes and patterns in the written form.': 'La segmentation repose sur les préfixes, les suffixes et les schèmes de la forme écrite.',
+  'Segmentation uses prefixes, suffixes and patterns in the written form.':
+      'La segmentation repose sur les préfixes, les suffixes et les schèmes de la forme écrite.',
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} signets, {1} repères de lecture et {2} lectures choisies restaurés',
   'by the model': 'selon le modèle',
