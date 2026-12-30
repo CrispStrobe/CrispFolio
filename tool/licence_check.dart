@@ -620,7 +620,15 @@ void main(List<String> arguments) {
       'tool/otzar_radak_editions.json',
     }.contains(path)) {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
-    } else if (path == 'tool/hallberg_reader_coverage_staged.jsonl') {
+    } else if (path == 'tool/hallberg_scta_reader.json') {
+      // The 1,458 edition records contain catalogue and provenance metadata.
+      // Review any replacement separately from the external TEI texts.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '8da2d25d57e321b8962c9f3cb63fc9a5ba4c3db0d3fd3edbbd264cde2fe8a70a') {
+        problems.add('$path: review changed Hallberg and SCTA catalogue metadata');
+      }
+    } else if (path == 'tool/hallberg_reader_coverage.jsonl' ||
+        path == 'tool/hallberg_reader_coverage_staged.jsonl') {
       if (!_hallbergCoverageLedger(file)) {
         problems.add('$path: invalid Hallberg coverage metadata');
       }
