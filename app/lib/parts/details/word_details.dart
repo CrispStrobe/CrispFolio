@@ -917,6 +917,9 @@ class _WordDetailsState extends State<_WordDetails> {
     const previewCount = 6;
     String features(Json candidate) => [
       if (candidate['pos'] case final String pos) trGrammar(explainWordClass(pos)),
+      if (arabicVerbMood(candidate) case final mood?) trGrammar(mood),
+      if (candidate['pos'] == 'verb' && candidate['vox'] == 'a') trGrammar('active'),
+      if (candidate['pos'] == 'verb' && candidate['vox'] == 'p') trGrammar('passive'),
       if (candidate['gen'] == 'm') trGrammar('masculine'),
       if (candidate['gen'] == 'f') trGrammar('feminine'),
       if (candidate['num'] == 's') trGrammar('singular'),

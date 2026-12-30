@@ -91,7 +91,7 @@ class _ArabicWordsState extends State<_ArabicWords> {
       final source = book.layer('text')!.value(span.from);
       final evidence = forms == null ? null : arabicCandidateEvidence(source, forms);
       final preview = forms == null ? null : arabicReadingPreview(book, span.from, forms);
-      final split = preview?.split;
+      final split = preview?.split, mood = preview?.mood;
       final shown = shownWholeWord(book, span.from);
       final details = <String>[
         if (evidence?.lemma case final lemma?) "${tr('Possible lemma (CAMeL Morph)')} · $lemma",
@@ -112,12 +112,14 @@ class _ArabicWordsState extends State<_ArabicWords> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text('${i + 1}', style: theme.textTheme.labelSmall),
-                      if (preview?.form case final form? when form != shown || split != null) ...[
+                      if (preview?.form case final form?
+                          when form != shown || split != null || mood != null) ...[
                         Text(tr('CAMeL Morph readings'), style: theme.textTheme.labelSmall),
                         if (split != null)
                           ArabicPrepDetails(split)
-                        else
+                        else if (form != shown)
                           Text(form, textDirection: TextDirection.rtl, style: arabic),
+                        if (mood != null) Text(trGrammar(mood), style: theme.textTheme.bodySmall),
                       ],
                       if (index != null && tokens != null)
                         Text(

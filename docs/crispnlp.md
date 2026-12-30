@@ -227,3 +227,15 @@ See the [independent review procedure](nlp-review-panels.md) for additional eval
 The reader and CLI (`word --readings=classical`) use local cues to rank existing CAMeL readings. For example, in وفي تمييز الحق the definite genitive supports وَفِي تَمْيِيزِ الحَقِّ. In فقلت في نفسي the first-person expression favors فَقُلْتُ over فَقَلَّتْ. These preferences stop at punctuation and passage boundaries. An explicit choice takes priority. The modern ordering and stored edition remain available.
 
 For supported prepositions with a third-person suffix, a specific CAMeL reading can explain both parts. In مِنْهَا, مِنْ is a preposition and هَا is a feminine singular pronoun in genitive position. This describes grammatical agreement, without identifying its referent. CrispNLP can assign one class to the entire token. The reader keeps that prediction separate.
+
+### Arabic particles and verb mood
+
+Classical ranking checks adjacent CAMeL candidates together. In لم يحصل and أن يحصل the same verb can be read as يَحْصُلْ (jussive) and يَحْصُلَ (subjunctive), respectively. Before a noun, as in أن العلم, this rule leaves أَنَّ alone. Candidate matching preserves the lemma, root, voice, gender and number. A wrong initial lemma can still yield a wrong reading. The stored feature subset does not reliably distinguish perfect from indicative, so only explicit jussive and subjunctive labels are shown.
+
+To replay the selected examples against the [published Munqidh pack](https://crispstrobe.github.io/CrispFolio/readings/v1/munqidh.folio.gz), run from the project root using the downloaded file.
+
+```sh
+dart run packages/folio_tools/tool/check_arabic_readings.dart munqidh.folio.gz
+```
+
+The check pins the decompressed bytes before using token positions. Of 21 deliberately selected development examples, 2 matched the stored first analysis and 21 matched the classical preference. Both counts require matching vocalization, word class and, for verbs, mood. These cases test known problems and two unchanged controls. Measuring general accuracy requires independently annotated passages.
