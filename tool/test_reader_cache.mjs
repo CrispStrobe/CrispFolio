@@ -144,7 +144,7 @@ test('recovery bypasses the cached reader even for navigation', () => {
 });
 
 const {recover} = await import('../app/web/readings/update/recover.mjs');
-function recoveryWindow(commit = 'current') {
+function recoveryWindow(commit = 'current', datasetRevision, installedRevision = datasetRevision) {
   const route = '#/read/vulgata,luther/GEN.1.1';
   const registration = {
     scope, active: {state: 'activated', scriptURL: scope + 'sw.js'},
@@ -170,15 +170,15 @@ function recoveryWindow(commit = 'current') {
     fetch: async (url, options) => {
       assert.equal(url, scope + 'version.json');
       assert.equal(options.cache, 'no-store');
-      return {ok: true, json: async () => ({commit: 'current', gitHash: 'bb143895', version: '0.3.0+3'})};
+      return {ok: true, json: async () => ({commit: 'current', gitHash: 'bb143895', version: '0.3.0+3', datasetRevision})};
     },
     caches: {
       match: async (url, {cacheName}) => {
         assert.equal(url, scope + 'version.json');
         const search = new URL(registration.active.scriptURL).search;
         const suffix = search.startsWith('?reset=') ? '|' + search : search === '?reload=1' ? '|fresh' : '';
-        assert.equal(cacheName, 'crispfolio-' + scope + '|0.3.0+3-bb143895' + suffix);
-        return {json: async () => ({commit})};
+        assert.equal(cacheName, 'crispfolio-' + scope + '|0.3.0+3-bb143895' + (datasetRevision ? '-' + datasetRevision : '') + suffix);
+        return {json: async () => ({commit, datasetRevision: installedRevision})};
       },
     },
   };
@@ -328,4 +328,16 @@ test('hard reset replaces an already waiting release and returns to the passage'
   };
   await recover(browser, () => {}, async () => assert.equal(registration.waiting, null));
   assert.deepEqual(navigations, [scope + route]);
+});
+
+test('recovery distinguishes dataset revisions of the same reader build', async () => {
+  const revision = 'a'.repeat(40);
+  const current = recoveryWindow('current', revision);
+  await recover(current.browser, () => {}, async () => {current.registration.waiting = null;});
+  assert.deepEqual(current.navigations, [scope + current.route]);
+  const stale = recoveryWindow('current', revision, 'b'.repeat(40));
+  await assert.rejects(recover(stale.browser, () => {}, async () => {
+    stale.registration.waiting = null;
+  }), /does not match/);
+  assert.deepEqual(stale.navigations, []);
 });
