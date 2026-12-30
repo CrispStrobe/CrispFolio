@@ -1,0 +1,3212 @@
+{
+ "audits": {
+  "fresh": {
+   "manifestSha256": "dc9d1f737363b4ca2658b58272e58e6a1f4068bce97a45484b176ea8997e01f2",
+   "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+   "truncatedVectors": 0,
+   "uniqueVectors": 334,
+   "unitsSha256": "c357be78d2edbf681cc1b550f8b464cf63b79f6cd14795c79db7b0db7084b24d",
+   "vectorSha256": "f57a9e321dbc1dbe493490bc15c8fa86797f9bffed32479be30bf36c874f1fb8"
+  }
+ },
+ "developmentReceiptSha256": "eca6643b7151e50df81ce207972d77e895bf2d38f8045d81f30e29236a376110",
+ "fields": [
+  "cases",
+  "gold",
+  "baselineCorrect",
+  "baselineWrong",
+  "correct",
+  "wrong",
+  "gainedCorrect",
+  "lostCorrect",
+  "newWrong",
+  "absentAccepted"
+ ],
+ "mode": "qualification",
+ "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+ "profiles": {
+  "full": {
+   "baseline": {
+    "absentAccepted": 16,
+    "baselineCorrect": 21,
+    "baselineWrong": 56,
+    "cases": 9,
+    "correct": 21,
+    "gainedCorrect": 0,
+    "gold": 28,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 56
+   },
+   "cases": {
+    "fresh/full/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 8,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 8
+    },
+    "fresh/full/omit-source-0": {
+     "absentAccepted": 3,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 5
+    },
+    "fresh/full/omit-source-1": {
+     "absentAccepted": 3,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 7,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 7
+    },
+    "fresh/full/omit-source-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 6,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/full/omit-source-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 6,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/full/omit-target-0": {
+     "absentAccepted": 3,
+     "baselineCorrect": 3,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 5
+    },
+    "fresh/full/omit-target-1": {
+     "absentAccepted": 2,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/full/omit-target-2": {
+     "absentAccepted": 2,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ]
+     ],
+     "baselineWrong": 7,
+     "cases": 1,
+     "correct": 3,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 7
+    },
+    "fresh/full/omit-target-3": {
+     "absentAccepted": 2,
+     "baselineCorrect": 2,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 7,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "wrong": 7
+    }
+   },
+   "developmentQualified": true,
+   "qualificationGate": false,
+   "selected": {
+    "combine": "rescue",
+    "extent": "balanced",
+    "kind": "vote",
+    "margin": 0.0,
+    "minimumGroups": 2,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": -0.025,
+    "workMargin": 0.0
+   },
+   "summary": {
+    "absentAccepted": 17,
+    "baselineCorrect": 21,
+    "baselineWrong": 56,
+    "cases": 9,
+    "correct": 23,
+    "gainedCorrect": 2,
+    "gold": 28,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 57
+   }
+  },
+  "partial": {
+   "baseline": {
+    "absentAccepted": 18,
+    "baselineCorrect": 14,
+    "baselineWrong": 63,
+    "cases": 18,
+    "correct": 14,
+    "gainedCorrect": 0,
+    "gold": 56,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 63
+   },
+   "cases": {
+    "fresh/source-first-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/source-first-half/omit-source-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-source-3": {
+     "absentAccepted": 1,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-target-0": {
+     "absentAccepted": 2,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 1
+    },
+    "fresh/source-first-half/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 2,
+     "cases": 1,
+     "correct": 2,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 2
+    },
+    "fresh/source-first-half/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "wrong": 1
+    },
+    "fresh/target-last-half/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 7,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 7
+    },
+    "fresh/target-last-half/omit-source-0": {
+     "absentAccepted": 3,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 6,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/target-last-half/omit-source-1": {
+     "absentAccepted": 3,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 6,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/target-last-half/omit-source-2": {
+     "absentAccepted": 1,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 5,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 5
+    },
+    "fresh/target-last-half/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 4
+    },
+    "fresh/target-last-half/omit-target-0": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 4
+    },
+    "fresh/target-last-half/omit-target-1": {
+     "absentAccepted": 2,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 4,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 5
+    },
+    "fresh/target-last-half/omit-target-2": {
+     "absentAccepted": 2,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ]
+     ],
+     "baselineWrong": 6,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 1,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 6
+    },
+    "fresh/target-last-half/omit-target-3": {
+     "absentAccepted": 3,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "baselineWrong": 7,
+     "cases": 1,
+     "correct": 1,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-rhaz-aph"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-avic-vircord"
+      ],
+      [
+       "alcorpus-rhaz-aph",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "wrong": 7
+    }
+   },
+   "developmentQualified": true,
+   "qualificationGate": false,
+   "selected": {
+    "combine": "rescue",
+    "extent": "shorter",
+    "kind": "affinity",
+    "margin": 0.01,
+    "minimumGroups": 2,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "coarse",
+    "scaleFloor": -0.025,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 19,
+    "baselineCorrect": 14,
+    "baselineWrong": 63,
+    "cases": 18,
+    "correct": 19,
+    "gainedCorrect": 5,
+    "gold": 56,
+    "lostCorrect": 0,
+    "newWrong": 1,
+    "wrong": 64
+   }
+  },
+  "short": {
+   "baseline": {
+    "absentAccepted": 2,
+    "baselineCorrect": 7,
+    "baselineWrong": 7,
+    "cases": 18,
+    "correct": 7,
+    "gainedCorrect": 0,
+    "gold": 56,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 7
+   },
+   "cases": {
+    "fresh/short-source/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 1,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-source-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "alcorpus-avic-vircord",
+       "alcorpus-avic-cantica"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 1
+    },
+    "fresh/short-source/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-target-1": {
+     "absentAccepted": 1,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "alcorpus-avic-cantica",
+       "alcorpus-rhaz-aph"
+      ]
+     ],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 1
+    },
+    "fresh/short-source/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 1,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ],
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-jazzar-obl"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 1,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-source/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "alcorpus-jazzar-obl",
+       "alcorpus-avic-cantica"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 4,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-source-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-source-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-source-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-source-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-target-0": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-target-1": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-target-2": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-jazzar-obl"
+     ],
+     "wrong": 0
+    },
+    "fresh/short-target/omit-target-3": {
+     "absentAccepted": 0,
+     "baselineCorrect": 0,
+     "baselinePairs": [],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 3,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [],
+     "source": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph",
+      "alcorpus-jazzar-obl"
+     ],
+     "target": [
+      "alcorpus-avic-vircord",
+      "alcorpus-avic-cantica",
+      "alcorpus-rhaz-aph"
+     ],
+     "wrong": 0
+    }
+   },
+   "developmentQualified": true,
+   "qualificationGate": false,
+   "selected": {
+    "combine": "replace",
+    "extent": "balanced",
+    "kind": "affinity",
+    "margin": 0.0,
+    "minimumGroups": 1,
+    "nullScore": 0.05,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": 0.0,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 2,
+    "baselineCorrect": 7,
+    "baselineWrong": 7,
+    "cases": 18,
+    "correct": 0,
+    "gainedCorrect": 0,
+    "gold": 56,
+    "lostCorrect": 7,
+    "newWrong": 2,
+    "wrong": 2
+   }
+  },
+  "span": {
+   "baseline": {
+    "absentAccepted": 4,
+    "baselineCorrect": 30,
+    "baselineWrong": 4,
+    "cases": 4,
+    "correct": 30,
+    "gainedCorrect": 0,
+    "gold": 39,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "wrong": 4
+   },
+   "cases": {
+    "Bos-milestones/complete": {
+     "absentAccepted": 0,
+     "baselineCorrect": 11,
+     "baselinePairs": [
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "16:17",
+       "16:17"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 13,
+     "gainedCorrect": 2,
+     "gold": 17,
+     "lostCorrect": 0,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "10:13",
+       "10:13"
+      ],
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "14:16",
+       "17:18"
+      ],
+      [
+       "16:17",
+       "16:17"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "2:3",
+       "2:3"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ],
+      [
+       "8:10",
+       "8:10"
+      ]
+     ],
+     "source": [
+      "2:3",
+      "3:4",
+      "4:5",
+      "5:7",
+      "7:8",
+      "8:10",
+      "10:13",
+      "13:14",
+      "14:16",
+      "16:17",
+      "17:18",
+      "18:19",
+      "19:20",
+      "20:21",
+      "21:22",
+      "22:24",
+      "24:27"
+     ],
+     "target": [
+      "2:3",
+      "3:4",
+      "4:5",
+      "5:7",
+      "7:8",
+      "8:10",
+      "10:13",
+      "13:14",
+      "14:16",
+      "16:17",
+      "17:18",
+      "18:19",
+      "19:20",
+      "20:21",
+      "21:22",
+      "22:24",
+      "24:27"
+     ],
+     "wrong": 1
+    },
+    "Bos-milestones/disjoint": {
+     "absentAccepted": 3,
+     "baselineCorrect": 0,
+     "baselinePairs": [
+      [
+       "10:13",
+       "19:20"
+      ],
+      [
+       "3:4",
+       "16:17"
+      ],
+      [
+       "4:5",
+       "21:22"
+      ]
+     ],
+     "baselineWrong": 3,
+     "cases": 1,
+     "correct": 0,
+     "gainedCorrect": 0,
+     "gold": 0,
+     "lostCorrect": 0,
+     "newWrong": 0,
+     "pairs": [
+      [
+       "10:13",
+       "19:20"
+      ],
+      [
+       "3:4",
+       "16:17"
+      ],
+      [
+       "4:5",
+       "21:22"
+      ]
+     ],
+     "source": [
+      "2:3",
+      "3:4",
+      "4:5",
+      "5:7",
+      "7:8",
+      "8:10",
+      "10:13",
+      "13:14"
+     ],
+     "target": [
+      "14:16",
+      "16:17",
+      "17:18",
+      "18:19",
+      "19:20",
+      "20:21",
+      "21:22",
+      "22:24",
+      "24:27"
+     ],
+     "wrong": 3
+    },
+    "Bos-milestones/source-omissions": {
+     "absentAccepted": 2,
+     "baselineCorrect": 9,
+     "baselinePairs": [
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "21:22",
+       "19:20"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ]
+     ],
+     "baselineWrong": 1,
+     "cases": 1,
+     "correct": 10,
+     "gainedCorrect": 1,
+     "gold": 11,
+     "lostCorrect": 0,
+     "newWrong": 2,
+     "pairs": [
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "14:16",
+       "17:18"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "21:22",
+       "19:20"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "5:7"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ],
+      [
+       "8:10",
+       "8:10"
+      ]
+     ],
+     "source": [
+      "3:4",
+      "4:5",
+      "7:8",
+      "8:10",
+      "13:14",
+      "14:16",
+      "17:18",
+      "18:19",
+      "20:21",
+      "21:22",
+      "24:27"
+     ],
+     "target": [
+      "2:3",
+      "3:4",
+      "4:5",
+      "5:7",
+      "7:8",
+      "8:10",
+      "10:13",
+      "13:14",
+      "14:16",
+      "16:17",
+      "17:18",
+      "18:19",
+      "19:20",
+      "20:21",
+      "21:22",
+      "22:24",
+      "24:27"
+     ],
+     "wrong": 3
+    },
+    "Bos-milestones/target-omissions": {
+     "absentAccepted": 0,
+     "baselineCorrect": 10,
+     "baselinePairs": [
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ],
+      [
+       "8:10",
+       "8:10"
+      ]
+     ],
+     "baselineWrong": 0,
+     "cases": 1,
+     "correct": 10,
+     "gainedCorrect": 0,
+     "gold": 11,
+     "lostCorrect": 0,
+     "newWrong": 1,
+     "pairs": [
+      [
+       "13:14",
+       "13:14"
+      ],
+      [
+       "14:16",
+       "14:16"
+      ],
+      [
+       "14:16",
+       "17:18"
+      ],
+      [
+       "17:18",
+       "17:18"
+      ],
+      [
+       "18:19",
+       "18:19"
+      ],
+      [
+       "20:21",
+       "20:21"
+      ],
+      [
+       "24:27",
+       "24:27"
+      ],
+      [
+       "3:4",
+       "3:4"
+      ],
+      [
+       "4:5",
+       "4:5"
+      ],
+      [
+       "7:8",
+       "7:8"
+      ],
+      [
+       "8:10",
+       "8:10"
+      ]
+     ],
+     "source": [
+      "2:3",
+      "3:4",
+      "4:5",
+      "5:7",
+      "7:8",
+      "8:10",
+      "10:13",
+      "13:14",
+      "14:16",
+      "16:17",
+      "17:18",
+      "18:19",
+      "19:20",
+      "20:21",
+      "21:22",
+      "22:24",
+      "24:27"
+     ],
+     "target": [
+      "3:4",
+      "4:5",
+      "7:8",
+      "8:10",
+      "13:14",
+      "14:16",
+      "17:18",
+      "18:19",
+      "20:21",
+      "21:22",
+      "24:27"
+     ],
+     "wrong": 1
+    }
+   },
+   "developmentQualified": false,
+   "qualificationGate": false,
+   "selected": {
+    "combine": "rescue",
+    "extent": "balanced",
+    "kind": "affinity",
+    "margin": 0.0,
+    "minimumGroups": 1,
+    "nullScore": 0.0,
+    "rawFloor": 0.6,
+    "scale": "fine",
+    "scaleFloor": -0.025,
+    "workMargin": 0.025
+   },
+   "summary": {
+    "absentAccepted": 5,
+    "baselineCorrect": 30,
+    "baselineWrong": 4,
+    "cases": 4,
+    "correct": 33,
+    "gainedCorrect": 3,
+    "gold": 39,
+    "lostCorrect": 0,
+    "newWrong": 4,
+    "wrong": 8
+   }
+  }
+ },
+ "readerPromotion": false,
+ "rule": "Select independently for full, partial, short and span profiles, only on previously examined identity and chapter-reference panels. Recompute pooled window CSLS and per-work maxima after every omitted source/target work. Select a candidate replacement or add-only rescue only if EVERY case adds zero wrong edges and loses zero prior correct edges, then maximize gained correct edges, then minimize wrong edges, then stable grid order. The explicit null competes with every potential identity. Freeze before fresh translator-isolated witnesses and editorially cross-referenced spans; require no added false links, no lost prior correct, and positive recall gain in each promoted profile. No reader promotion even on qualification."
+}
