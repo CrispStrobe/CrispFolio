@@ -1,0 +1,44 @@
+name: Publish reviewed Middle English scholarly e-texts
+on:
+  push:
+    branches: [med-cme-wave3-publish-20261230]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-medieval-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    if: github.ref == 'refs/heads/med-cme-wave3-publish-20261230'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install 'huggingface_hub==0.36.0'
+      - name: Fetch exact reviewed public XML with bounded pacing
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, time
+          sys.path.insert(0,'tool')
+          from mirror_scholarly_etexts import get, sha
+          cache=pathlib.Path('/tmp/cme-wave3');cache.mkdir(exist_ok=True)
+          audit=json.load(open('tool/scholarly_etext_wave3_audit.json'))
+          for item in audit['editions']:
+              data=get(item['url'])
+              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
+                  raise ValueError('source changed: '+item['id'])
+              (cache/item['cache']).write_bytes(data)
+              print('Verified',item['id'],flush=True)
+              time.sleep(1)
+          PY
+      - name: Publish reviewed payloads and verify exact immutable revision
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '120'
+        run: python tool/mirror_scholarly_etexts.py --batch wave3 --cached /tmp/cme-wave3 --publish --integrate
