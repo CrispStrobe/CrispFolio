@@ -535,6 +535,27 @@ const _closedReadings = {
   'هي': ('هِيَ', 'pron'),
 };
 
+// Require the analysis with shadda. Bare إن can also be conditional.
+const _nominalParticles = {
+  'أن': ('أَنَّ', 'conj_sub'),
+  'وأن': ('وَأَنَّ', 'conj_sub'),
+  'فأن': ('فَأَنَّ', 'conj_sub'),
+  'إن': ('إِنَّ', 'verb_pseudo'),
+  'وإن': ('وَإِنَّ', 'verb_pseudo'),
+  'فإن': ('فَإِنَّ', 'verb_pseudo'),
+};
+
+int _accusative(String source, List<Json> forms, Json top) {
+  if (top['lex'] == null || top['cas'] != 'n') return -1;
+  return forms.indexWhere((c) {
+    final form = c['diac'];
+    return c['cas'] == 'a' &&
+        form is String &&
+        compatibleArabicReading(source, form) &&
+        const ['pos', 'lex', 'root', 'num', 'gen'].every((key) => c[key] == top[key]);
+  });
+}
+
 /// A soft preference among attested readings, never a new vocalization.
 /// Adjacency rules stay within one passage and never cross punctuation.
 int _classicalPreference(Pack pack, int token, List<Json> forms) {
@@ -544,9 +565,19 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final said = _said[source];
   final previous = token == 0 ? '' : words.value(token - 1);
   final closed = _closedReadings[source];
+  final definite = source.startsWith('ال');
+  final head = definite && _nominalParticles.containsKey(previous);
+  final modifier =
+      definite &&
+      previous.startsWith('ال') &&
+      token >= 2 &&
+      _nominalParticles.containsKey(words.value(token - 2));
   if (expected == null &&
       said == null &&
       closed == null &&
+      source != 'العالم' &&
+      !head &&
+      !modifier &&
       !_governors.containsKey(source) &&
       !_governors.containsKey(previous) &&
       !const {'لا', 'ولا', 'فلا', 'بد', 'ما'}.contains(source) &&
@@ -566,6 +597,83 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (raw == null || raw.isEmpty) return null;
     final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  // The unvocalized spelling العالم admits both a person and the world.
+  // Limit sense changes to strong collocations with explicit case evidence.
+  if (source == 'العالم' && joined(token - 1) && const {'noun', 'noun_prop'}.contains(top['pos'])) {
+    bool followedBy(List<String> tail) {
+      for (var i = 0; i < tail.length; i++) {
+        if (!joined(token + i) || words.value(token + i + 1) != tail[i]) return false;
+      }
+      return true;
+    }
+
+    String? sense;
+    final governed = _nominalParticles[previous];
+    if (governed != null && top['cas'] == 'n') {
+      final particle = neighbor(token - 1);
+      if (particle?['diac'] == governed.$1 && particle?['pos'] == governed.$2) {
+        if (followedBy(const ['لم', 'يزل', 'موجودا'])) sense = 'عَالَم';
+        if (followedBy(const ['اتخذ', 'علمه'])) sense = 'عَالِم';
+      }
+    } else if (top['cas'] == 'g') {
+      if (previous == 'هيئة' &&
+          joined(token - 2) &&
+          const {'علم', 'وعلم'}.contains(words.value(token - 2))) {
+        sense = 'عَالَم';
+      }
+      if (previous == 'على' && followedBy(const ['الراسخ'])) sense = 'عَالِم';
+    }
+    if (sense != null) {
+      final index = forms.indexWhere(
+        (c) =>
+            c['pos'] == 'noun' &&
+            c['lex'] == sense &&
+            c['cas'] == (governed == null ? 'g' : 'a') &&
+            c['diac'] is String &&
+            compatibleArabicReading(source, c['diac'] as String),
+      );
+      if (index >= 0) return index;
+    }
+  }
+
+  if ((head || modifier) && joined(token - 1)) {
+    final left = token - (head ? 1 : 2);
+    if (!joined(left)) return -1;
+    final rule = _nominalParticles[words.value(left)]!;
+    final particle = neighbor(left);
+    if (particle?['diac'] != rule.$1 || particle?['pos'] != rule.$2) return -1;
+    const nouns = {'noun', 'noun_num', 'noun_prop'};
+    if (head) return nouns.contains(top['pos']) ? _accusative(source, forms, top) : -1;
+
+    // A definite adjective can itself be the predicate. Require a following
+    // separator pronoun, as in أن العلم اليقيني هو, and an accusative head.
+    if (top['pos'] != 'adj' ||
+        !joined(token) ||
+        top['num'] != 's' ||
+        !const {'m', 'f'}.contains(top['gen']) ||
+        words.value(token + 1) != (top['gen'] == 'm' ? 'هو' : 'هي')) {
+      return -1;
+    }
+    final raw = pack.layer('camelCandidates')?.value(token - 1);
+    if (raw == null || raw.isEmpty) return -1;
+    final list = decodeArabicCandidates(raw);
+    if (!_canRankArabic(list)) return -1;
+    final fixed = AddedMarks.of(pack, token - 1)?.chosen == true;
+    final noun = _firstArabicReading(
+      previous,
+      list,
+      fixed ? shownWholeWord(pack, token - 1) : null,
+    );
+    if (noun == null ||
+        !nouns.contains(noun['pos']) ||
+        noun['num'] != top['num'] ||
+        noun['gen'] != top['gen']) {
+      return -1;
+    }
+    if (noun['cas'] != 'a' && (fixed || _accusative(previous, list, noun) < 0)) return -1;
+    return _accusative(source, forms, top);
   }
 
   // The unpointed spellings are sometimes tagged as unknown proper names.

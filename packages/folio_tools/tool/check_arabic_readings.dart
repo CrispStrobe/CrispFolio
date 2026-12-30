@@ -135,4 +135,63 @@ void main(List<String> args) {
   }
   stdout.writeln('Related occurrences ${_related.length}, classical first $related');
   if (related != _related.length) exitCode = 1;
+
+  // Reviewed nominal clauses. Check the actual vocalization as well as case.
+  const subjects = {
+    473: 'العِلْمَ',
+    474: 'اليَقِينِيَّ',
+    525: 'العَشَرَةَ',
+    1137: 'الكَشْفَ',
+    1199: 'اللَّٰهَ',
+    2153: 'القُوَّةَ',
+    2670: 'الدِّينَ',
+    2714: 'الإِسْلَامَ',
+    3106: 'الطَّبِيعَةَ',
+    3960: 'الدَّمَ',
+    4332: 'العَقْلَ',
+    4865: 'النُّصُوصَ',
+    7884: 'النُّبُوَّةَ',
+    8273: 'اليَقِينَ',
+    8391: 'القَلْبَ',
+    8516: 'الأَدْوِيَةَ',
+    8554: 'السُّجُودَ',
+    9550: 'الرُّجُوعَ',
+    10924: 'العَالِمَ',
+    10945: 'المَعْصِيَةَ',
+  };
+  var before = 0, after = 0;
+  for (final entry in subjects.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    bool matches(Json c) => c['diac'] == entry.value && c['cas'] == 'a';
+    if (matches(list.first)) before++;
+    final reading = arabicCandidates(book, entry.key, list, modern: false).candidates.first;
+    if (matches(reading)) {
+      after++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln(
+    'Nominal clauses ${subjects.length}, stored first $before, classical first $after',
+  );
+  if (after != subjects.length) exitCode = 1;
+
+  const senses = {
+    2045: ('العَالَمَ', 'عَالَم'),
+    2420: ('العَالَمِ', 'عَالَم'),
+    4162: ('العَالِمِ', 'عَالِم'),
+    10858: ('العَالِمَ', 'عَالِم'),
+  };
+  var resolved = 0;
+  for (final entry in senses.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    final reading = arabicCandidates(book, entry.key, list, modern: false).candidates.first;
+    if (reading['diac'] == entry.value.$1 && reading['lex'] == entry.value.$2) {
+      resolved++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln('World and scholar ${senses.length}, classical first $resolved');
+  if (resolved != senses.length) exitCode = 1;
 }
