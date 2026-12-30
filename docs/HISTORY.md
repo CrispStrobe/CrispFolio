@@ -4,6 +4,17 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- The [Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52699478655)
+  at `f7fc18c1` passed 693 package tests and 364 Flutter tests with six
+  skips. Checked 249 web assets and the 86-model catalogue. Chromium
+  reopened both Genesis selectors after reload, restored separate passage
+  positions, displayed Lane on first click and kept review settings and
+  three synthetic editions through a cold offline restart.
+- **ARI-06** Full-window support raised correct matches from 136 to 156
+  of 183 in the Greek evaluation. Some missing and cross-work cases
+  regressed. The split experiment introduced two incorrect links across
+  omissions. Both experiments remain outside reader defaults.
+
 - **ARI-06** Added [overlapping-window and group-balanced pair-centred
   comparability diagnostics](ALIGNMENT_BENCHMARKS.md). Development
   genuine work accepts improved 5→7/8 with two wrong accepts unchanged;
