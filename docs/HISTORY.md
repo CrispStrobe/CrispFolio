@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Activated 17 Middle Dutch readings from 16 sources after [checking their grants and published files](https://github.com/CrispStrobe/CrispFolio/actions/runs/52809045852). Their 116,945 passages include two transitional prints and two historical critical transcriptions.
+
 - Bundled the simplified and traditional Chinese edition titles in a 4,920-byte subset of Noto Sans SC. The reader smoke test reopens both edition menus offline and checks for missing fallback requests.
 - Added contextual readings for Arabic adverbials and genitive complements, with [examples and counterexamples](crispnlp.md).
 
