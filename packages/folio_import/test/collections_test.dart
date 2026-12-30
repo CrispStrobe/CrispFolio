@@ -2221,8 +2221,8 @@ void main() {
       final textorCount = works
           .where((w) => w.id.startsWith('medieval-tei-research.textor-'))
           .length;
-      expect(textorCount, store ? 0 : 43);
-      expect(works, hasLength(store ? 13 : 92));
+      expect(textorCount, store ? 0 : 54);
+      expect(works, hasLength(store ? 13 : 103));
       for (final work in works) {
         final entry = collection.entry(work);
         expect(entry.info().licence.storeSafe, store);
@@ -2243,6 +2243,23 @@ void main() {
             expect(
               revision,
               const {
+                    'medieval-tei-research.textor-einardo-vita-karoli-magni',
+                    'medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis',
+                  }.contains(work.id)
+                  ? '9772ace90617b4035abc137215760517485fa674'
+                  : const {
+                    'medieval-tei-research.textor-arnolfo-milano-liber-gestorum-recentium',
+                    'medieval-tei-research.textor-cosma-di-praga-chronica-boemorum',
+                    'medieval-tei-research.textor-eugippio-vita-severini',
+                    'medieval-tei-research.textor-gregorio-di-tours-libri-historiarum',
+                    'medieval-tei-research.textor-koelner-weltchronik',
+                    'medieval-tei-research.textor-ratperto-casus-sancti-galli',
+                    'medieval-tei-research.textor-ruotgero-vita-brunonis',
+                    'medieval-tei-research.textor-vita-sancti-heinrici-regis',
+                    'medieval-tei-research.textor-wipone-gesta-chuonradi',
+                  }.contains(work.id)
+                  ? '74c68449a87dbbed515f0a9394afa4a4224fdfea'
+                  : const {
                     'medieval-tei-research.textor-annales-mettenses-priores',
                     'medieval-tei-research.textor-annales-quedlinburgenses',
                     'medieval-tei-research.textor-annales-xantenses-et-vedastini',

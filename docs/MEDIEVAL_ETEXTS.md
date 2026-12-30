@@ -878,8 +878,7 @@ The [further audit](../tool/medieval_textor_further_audit.json) reviews another
 Only two pass: Einhard's complete Vita with its prefaces/verses (but not the
 reference volume's appended unrelated texts), and the Prüfening Vita of Otto
 of Bamberg. Together, 20,076 of 20,114 reference tokens match across 134
-pages (99.81%); Textor adds 99 paragraphs. The two are locally staged for
-the next consolidated publication, not activated. The other nine compared
+pages (99.81%); Textor adds 99 paragraphs. The two were published at HF revision `9772ace90617b4035abc137215760517485fa674` and independently verified on read-back; pinned reader offers are active. The other nine compared
 witnesses remain held, including Gregory of Tours (a missing page anchor),
 Eugippius, Ennodius and Gunther (lower agreement and/or direct OCR).
 Humbert of Silva Candida, Honorius of Autun, Gerhoch of Reichersberg, Manegold
@@ -906,8 +905,7 @@ Eugippius, Ratpert and the Vita sancti Heinrici. Across these nine,
 split/join (99.9827%). A substantial omission remains in the Gesta Federici in
 Lombardia even after explicitly excluding the separately titled expeditione sacra, so it remains
 held. The earlier audits remain immutable. These are annotated Tier B
-derivatives rather than independent corrected texts. Nine recovered and two
-previously staged witnesses are ready for a consolidated free-tier publication.
+derivatives rather than independent corrected texts. Nine recovered and two previously staged witnesses were published in one free-tier job. The recovered edition receipt and all nine payloads (895,944 compressed bytes) were independently checksum-verified at revision `74c68449a87dbbed515f0a9394afa4a4224fdfea`. Both batches are now active, bringing Textor to 54 research-only witnesses.
 
 The [targeted acquisition queue](../tool/medieval_textor_candidate_queue.json)
 lists 81 new catalogue leads in legal history, theology, philosophy, the

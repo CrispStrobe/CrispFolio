@@ -1,0 +1,1025 @@
+{
+  "registry": {
+    "schema": 1,
+    "checked": "2026-12-29",
+    "scope": "Additional 16 exact exports: 11 compared with immutable openMGH counterparts, five direct OCR Investiture Controversy texts held. Same 99.7% token agreement threshold; explicitly bounded component allowed only with verified full component and recorded exclusion of other reference-volume works.",
+    "summary": {
+      "compared": 11,
+      "reviewed": 16,
+      "approved": 2,
+      "compared_pages": 134,
+      "equal_tokens": 20076,
+      "mgh_tokens": 20114,
+      "textor_paragraphs": 99
+    },
+    "editions": [
+      {
+        "id": "arnolfo-milano-liber-gestorum-recentium",
+        "title": "Liber gestorum recentium",
+        "author": "Arnulfus Mediolanensis",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "10.5281/zenodo.25022833",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=arnolfo-milano-liber-gestorum-recentium&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/arnolfo-milano-liber-gestorum-recentium",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [],
+        "source_bytes": 220705,
+        "source_sha256": "aac8c3d36a121d820db72d15fb3d8643a03fa22f3cfbe537c4bb62ff51b249f5",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "arnulf-of-milan",
+        "reader_author": "Arnulf of Milan",
+        "work": "openmgh-bsb00000715",
+        "reference_id": "openmgh.bsb00000715",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/arnulf-of-milan/works/openmgh-bsb00000715/openmgh/la-tei.xml",
+        "reference_sha256": "70e679ec1b994f4c465729e58d1ea6da715b5fb1d33b2a6b6d57d86ba9b62bea",
+        "comparison": {
+          "mgh_sha256": "70e679ec1b994f4c465729e58d1ea6da715b5fb1d33b2a6b6d57d86ba9b62bea",
+          "textor_sha256": "aac8c3d36a121d820db72d15fb3d8643a03fa22f3cfbe537c4bb62ff51b249f5",
+          "mgh_page_count": 130,
+          "textor_page_count": 130,
+          "mgh_only_pages": 0,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 13262,
+          "textor_total_tokens": 13238,
+          "mgh_tokens": 13262,
+          "textor_tokens": 13230,
+          "compared_pages": 130,
+          "mgh_changed_tokens": 79,
+          "textor_changed_tokens": 47,
+          "changed_spans": 68,
+          "equal_tokens": 13183,
+          "identical_pages": 69,
+          "mgh_markup": {
+            "body": 1,
+            "div": 11,
+            "ab": 9,
+            "pb": 130,
+            "lb": 1802,
+            "hi": 186,
+            "w": 980
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 9,
+            "head": 9,
+            "p": 143,
+            "pb": 130,
+            "seg": 428,
+            "placeName": 231,
+            "orgName": 27,
+            "hi": 151,
+            "date": 1
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 67 (1994). 130 compared pages, 99.4043% matching normalized reference reading tokens; 143 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "einardo-vita-karoli-magni",
+        "title": "Vita Karoli Magni",
+        "author": "Einhardus",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=einardo-vita-karoli-magni&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/einardo-vita-karoli-magni",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 3
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 121468,
+        "source_sha256": "088501dbdd41c67a676cfc121c011a47c0509aff1132de7f3c2e74bdf6743b86",
+        "roles": {
+          "pagina": 3,
+          "testo": 3
+        },
+        "decision": "publish-tier-b",
+        "kind": "same-base-annotated",
+        "author_id": "einhard",
+        "reader_author": "Einhard",
+        "work": "openmgh-bsb00000728",
+        "reference_id": "openmgh.bsb00000728",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/einhard/works/openmgh-bsb00000728/openmgh/la-tei.xml",
+        "reference_sha256": "f1dadb03cb7bc6f53059583501eb2e098b1e6e6ae4f2e5d1f1314ad9812cba2d",
+        "comparison": {
+          "mgh_sha256": "f1dadb03cb7bc6f53059583501eb2e098b1e6e6ae4f2e5d1f1314ad9812cba2d",
+          "textor_sha256": "088501dbdd41c67a676cfc121c011a47c0509aff1132de7f3c2e74bdf6743b86",
+          "mgh_page_count": 54,
+          "textor_page_count": 43,
+          "mgh_only_pages": 11,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 9317,
+          "textor_total_tokens": 7951,
+          "mgh_tokens": 7959,
+          "textor_tokens": 7951,
+          "compared_pages": 43,
+          "equal_tokens": 7943,
+          "mgh_changed_tokens": 16,
+          "textor_changed_tokens": 8,
+          "changed_spans": 16,
+          "identical_pages": 29,
+          "mgh_markup": {
+            "body": 1,
+            "div": 12,
+            "ab": 10,
+            "pb": 54,
+            "lb": 1439,
+            "hi": 175,
+            "w": 538,
+            "cb": 4,
+            "anchor": 4
+          },
+          "textor_markup": {
+            "body": 3,
+            "div": 36,
+            "pb": 43,
+            "head": 3,
+            "p": 41,
+            "persName": 57,
+            "placeName": 106,
+            "seg": 97,
+            "orgName": 61,
+            "hi": 43,
+            "foreign": 3,
+            "ab": 2
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 25 (1911). 43 compared pages, 99.7990% matching normalized reference reading tokens; 41 Textor paragraphs vs 0 in the base. 11 openMGH-only and 0 Textor-only pages. Explicit Textor scope verified against page content: Walahfrid prologue, Gerward verses, complete Vita through explicit (pages XXVIII–XXIX, 1–41). Reference-only pages 42–52 are distinct appended poems and letters, not part of the Vita. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain."
+      },
+      {
+        "id": "ennodio-opera",
+        "title": "Opera",
+        "author": "Ennodius",
+        "editors": [
+          "Friedrich Vogel"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=ennodio-opera&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/ennodio-opera",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 1559933,
+        "source_sha256": "fcee99f0acc8807cc1a65fabe48efa5b46d480475454650819ea317d63367bfc",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "ocr-mgh-print",
+        "author_id": "ennodius",
+        "reader_author": "Ennodius",
+        "work": "openmgh-bsb00000796",
+        "reference_id": "openmgh.bsb00000796",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/ennodius/works/openmgh-bsb00000796/openmgh/la-tei.xml",
+        "reference_sha256": "0d965cd7b91e8832e39200c6f6ba8a5c25d3d78781b3dba3c4a541211cc9414e",
+        "comparison": {
+          "mgh_sha256": "0d965cd7b91e8832e39200c6f6ba8a5c25d3d78781b3dba3c4a541211cc9414e",
+          "textor_sha256": "fcee99f0acc8807cc1a65fabe48efa5b46d480475454650819ea317d63367bfc",
+          "mgh_page_count": 331,
+          "textor_page_count": 326,
+          "mgh_only_pages": 5,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 111117,
+          "textor_total_tokens": 112998,
+          "mgh_tokens": 110067,
+          "textor_tokens": 112997,
+          "compared_pages": 326,
+          "equal_tokens": 104630,
+          "mgh_changed_tokens": 5437,
+          "textor_changed_tokens": 8367,
+          "changed_spans": 4142,
+          "mgh_markup": {
+            "body": 1,
+            "div": 5,
+            "ab": 4,
+            "pb": 331,
+            "lb": 11841,
+            "w": 1502,
+            "hi": 16,
+            "cb": 36,
+            "anchor": 36
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 516,
+            "head": 516,
+            "lg": 696,
+            "l": 2538,
+            "pb": 326,
+            "p": 989,
+            "seg": 3420
+          }
+        },
+        "review_note": "Compared with pinned MGH Auct. ant. 7 (1885). 326 compared pages, 95.0603% matching normalized reference reading tokens; 989 Textor paragraphs vs 0 in the base. 5 openMGH-only and 0 Textor-only pages. Textor describes direct OCR of dMGH print images instead of derivation from openMGH TEI; provenance/independent print accuracy require review. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "eugippio-vita-severini",
+        "title": "Vita sancti Severini",
+        "author": "Eugippius",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=eugippio-vita-severini&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/eugippio-vita-severini",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 152991,
+        "source_sha256": "b6c1e317942632d2f8bb32de8d5452d0a288f267317fbf6fb72ae40468394927",
+        "roles": {
+          "pagina": 3,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "eugippius",
+        "reader_author": "Eugippius",
+        "work": "openmgh-bsb00000729",
+        "reference_id": "openmgh.bsb00000729",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/eugippius/works/openmgh-bsb00000729/openmgh/la-tei.xml",
+        "reference_sha256": "f8fc58bb4b94bc8efc449cbced1b810d288a74ed8ce96fc936ee22e15d7d3fd3",
+        "comparison": {
+          "mgh_sha256": "f8fc58bb4b94bc8efc449cbced1b810d288a74ed8ce96fc936ee22e15d7d3fd3",
+          "textor_sha256": "b6c1e317942632d2f8bb32de8d5452d0a288f267317fbf6fb72ae40468394927",
+          "mgh_page_count": 58,
+          "textor_page_count": 58,
+          "mgh_only_pages": 0,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 11498,
+          "textor_total_tokens": 11412,
+          "mgh_tokens": 11498,
+          "textor_tokens": 11412,
+          "compared_pages": 58,
+          "identical_pages": 19,
+          "equal_tokens": 11326,
+          "mgh_changed_tokens": 172,
+          "textor_changed_tokens": 86,
+          "changed_spans": 98,
+          "mgh_markup": {
+            "body": 1,
+            "div": 6,
+            "ab": 4,
+            "pb": 58,
+            "lb": 1578,
+            "w": 864,
+            "hi": 2
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 90,
+            "pb": 58,
+            "head": 4,
+            "ab": 3,
+            "p": 93,
+            "persName": 19,
+            "seg": 167,
+            "placeName": 32,
+            "orgName": 13
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 26 (1898). 58 compared pages, 98.5041% matching normalized reference reading tokens; 93 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "gerhoh-reichersberg-libelli-selecti",
+        "title": "Libelli selecti",
+        "author": "Gerhohus Reicherspergensis praepositus",
+        "editors": [
+          "Ernst Sackur"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=gerhoh-reichersberg-libelli-selecti&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/gerhoh-reichersberg-libelli-selecti",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 2794525,
+        "source_sha256": "33849ece63dde8a192f2626ae54f0514cab87b3584910c1091acd351895560d5",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "review_note": "Named Libelli de lite imperatorum et pontificum source is direct OCR of dMGH printed images with automatically reconstructed apparatus anchors and acknowledged possible reading errors. Review exact component in openMGH and upstream print/scan rights plus independent accuracy before acquisition."
+      },
+      {
+        "id": "gesta-federici-i-in-lombardia",
+        "title": "Gesta Federici I imperatoris in Lombardia",
+        "author": "Anonymus",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "10.5281/zenodo.25022831",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=gesta-federici-i-in-lombardia&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/gesta-federici-i-in-lombardia",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [],
+        "source_bytes": 163646,
+        "source_sha256": "9b1b9d49acccd0d59d3ce7d2678f3c37442efa39def8c5ec3ae314dbbca2faae",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "various-authors",
+        "reader_author": "Various authors",
+        "work": "openmgh-bsb00000730",
+        "reference_id": "openmgh.bsb00000730",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/various-authors/works/openmgh-bsb00000730/openmgh/la-tei.xml",
+        "reference_sha256": "6446505bd469dceacb8d54ad10b8ddb096cbcb6f0d207bac9b91ca430d75b9d8",
+        "comparison": {
+          "mgh_sha256": "6446505bd469dceacb8d54ad10b8ddb096cbcb6f0d207bac9b91ca430d75b9d8",
+          "textor_sha256": "9b1b9d49acccd0d59d3ce7d2678f3c37442efa39def8c5ec3ae314dbbca2faae",
+          "mgh_page_count": 82,
+          "textor_page_count": 60,
+          "mgh_only_pages": 22,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 18688,
+          "textor_total_tokens": 10013,
+          "mgh_tokens": 14332,
+          "textor_tokens": 10012,
+          "compared_pages": 60,
+          "identical_pages": 14,
+          "equal_tokens": 9989,
+          "mgh_changed_tokens": 4343,
+          "textor_changed_tokens": 23,
+          "changed_spans": 57,
+          "mgh_markup": {
+            "body": 1,
+            "div": 8,
+            "ab": 7,
+            "pb": 82,
+            "lb": 2448,
+            "hi": 28,
+            "w": 1170,
+            "cb": 78,
+            "anchor": 78
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 8,
+            "head": 8,
+            "p": 85,
+            "hi": 12,
+            "pb": 60,
+            "seg": 243,
+            "placeName": 510,
+            "orgName": 26,
+            "date": 18
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 27 (1892). 60 compared pages, 69.6972% matching normalized reference reading tokens; 85 Textor paragraphs vs 0 in the base. 22 openMGH-only and 0 Textor-only pages. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "gregorio-di-tours-libri-historiarum",
+        "title": "Libri historiarum X",
+        "author": "Gregorius Turonensis episcopus",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=gregorio-di-tours-libri-historiarum&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/gregorio-di-tours-libri-historiarum",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 1215032,
+        "source_sha256": "e7c2b98af71824d8dff2ee8c49f023c623a300e4ea1c9184ca4c7599eb9d0c95",
+        "roles": {
+          "pagina": 3,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "gregory-of-tours",
+        "reader_author": "Gregory of Tours",
+        "work": "openmgh-bsb00000747",
+        "reference_id": "openmgh.bsb00000747",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/gregory-of-tours/works/openmgh-bsb00000747/openmgh/la-tei.xml",
+        "reference_sha256": "75036def8d9e57260daf2bbc7b1d51b73e2f5d20d3a580db402eb39a090086f0",
+        "comparison": {
+          "mgh_sha256": "75036def8d9e57260daf2bbc7b1d51b73e2f5d20d3a580db402eb39a090086f0",
+          "textor_sha256": "e7c2b98af71824d8dff2ee8c49f023c623a300e4ea1c9184ca4c7599eb9d0c95",
+          "mgh_page_count": 536,
+          "textor_page_count": 535,
+          "mgh_only_pages": 1,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 122141,
+          "textor_total_tokens": 122033,
+          "mgh_tokens": 121964,
+          "textor_tokens": 122033,
+          "compared_pages": 535,
+          "identical_pages": 342,
+          "equal_tokens": 121757,
+          "mgh_changed_tokens": 207,
+          "textor_changed_tokens": 276,
+          "changed_spans": 208,
+          "mgh_markup": {
+            "body": 1,
+            "div": 33,
+            "ab": 21,
+            "pb": 536,
+            "lb": 11151,
+            "w": 4660,
+            "hi": 1162
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 433,
+            "pb": 535,
+            "head": 21,
+            "p": 1112,
+            "seg": 1027,
+            "persName": 616,
+            "placeName": 377,
+            "ab": 23,
+            "hi": 473,
+            "orgName": 256,
+            "foreign": 1,
+            "date": 2
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Merov. 1,1 (1951). 535 compared pages, 99.8303% matching normalized reference reading tokens; 1112 Textor paragraphs vs 0 in the base. 1 openMGH-only and 0 Textor-only pages. Reference page 152 contains 177 normalized tokens; no corresponding unique Textor page anchor. Verify coverage before admitting. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "guntero-ligurinus",
+        "title": "Ligurinus",
+        "author": "Guntero il Poeta",
+        "editors": [
+          "Erwin Assmann"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=guntero-ligurinus&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/guntero-ligurinus",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 667402,
+        "source_sha256": "f1b3e92b5c6ba4e1c70fd78fa954c926e92c255c40b99fbb78ab9a52b5032f2d",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "ocr-mgh-print",
+        "author_id": "gunther-of-pairis",
+        "reader_author": "Gunther of Pairis",
+        "work": "openmgh-bsb00000711",
+        "reference_id": "openmgh.bsb00000711",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/gunther-of-pairis/works/openmgh-bsb00000711/openmgh/la-tei.xml",
+        "reference_sha256": "7440340327ed9ed98153e21e4dde6a20f082a618f81651bd0a29bf728903f771",
+        "comparison": {
+          "mgh_sha256": "7440340327ed9ed98153e21e4dde6a20f082a618f81651bd0a29bf728903f771",
+          "textor_sha256": "f1b3e92b5c6ba4e1c70fd78fa954c926e92c255c40b99fbb78ab9a52b5032f2d",
+          "mgh_page_count": 357,
+          "textor_page_count": 344,
+          "mgh_only_pages": 13,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 41632,
+          "textor_total_tokens": 39520,
+          "mgh_tokens": 40078,
+          "textor_tokens": 39517,
+          "compared_pages": 344,
+          "mgh_changed_tokens": 1371,
+          "textor_changed_tokens": 810,
+          "changed_spans": 676,
+          "equal_tokens": 38707,
+          "identical_pages": 35,
+          "mgh_markup": {
+            "body": 1,
+            "div": 12,
+            "ab": 10,
+            "pb": 357,
+            "lb": 6840,
+            "w": 2
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 10,
+            "head": 10,
+            "pb": 344,
+            "lg": 10,
+            "l": 6438,
+            "seg": 1172
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 63 (1987). 344 compared pages, 96.5792% matching normalized reference reading tokens; 0 Textor paragraphs vs 0 in the base. 13 openMGH-only and 0 Textor-only pages. Textor describes direct OCR of dMGH print images instead of derivation from openMGH TEI; provenance/independent print accuracy require review. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "manegoldo-lautenbach-liber-ad-gebehardum",
+        "title": "Liber ad Gebehardum",
+        "author": "Manegoldus Lautenbacensis monachus",
+        "editors": [
+          "Kuno Francke"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=manegoldo-lautenbach-liber-ad-gebehardum&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/manegoldo-lautenbach-liber-ad-gebehardum",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 919924,
+        "source_sha256": "f6da6910c15888742c3f2695febc9d246ca7cf50d968d27ff5e5fffd9ae10a8d",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "review_note": "Named Libelli de lite imperatorum et pontificum source is direct OCR of dMGH printed images with automatically reconstructed apparatus anchors and acknowledged possible reading errors. Review exact component in openMGH and upstream print/scan rights plus independent accuracy before acquisition."
+      },
+      {
+        "id": "nitardo-historiarum-libri-iiii",
+        "title": "Historiarum libri IIII",
+        "author": "Nithardus",
+        "editors": [
+          "Ernst Müller"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=nitardo-historiarum-libri-iiii&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/nitardo-historiarum-libri-iiii",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 203130,
+        "source_sha256": "9588575df02b0d8222773d107b066536effe87e8ef3cdfe7cb5c6355207cdc79",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "ocr-mgh-print",
+        "author_id": "nithard",
+        "reader_author": "Nithard",
+        "work": "openmgh-bsb00000945",
+        "reference_id": "openmgh.bsb00000945",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/nithard/works/openmgh-bsb00000945/openmgh/la-tei.xml",
+        "reference_sha256": "0ab63e4f7f0cbe8e82398e800b9ad37896d3823220622fde61ac4ba1c14e84c4",
+        "comparison": {
+          "mgh_sha256": "0ab63e4f7f0cbe8e82398e800b9ad37896d3823220622fde61ac4ba1c14e84c4",
+          "textor_sha256": "9588575df02b0d8222773d107b066536effe87e8ef3cdfe7cb5c6355207cdc79",
+          "mgh_page_count": 52,
+          "textor_page_count": 50,
+          "mgh_only_pages": 2,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 12648,
+          "textor_total_tokens": 13677,
+          "mgh_tokens": 12336,
+          "textor_tokens": 13674,
+          "compared_pages": 50,
+          "mgh_changed_tokens": 392,
+          "textor_changed_tokens": 1730,
+          "changed_spans": 402,
+          "equal_tokens": 11944,
+          "mgh_markup": {
+            "body": 1,
+            "div": 7,
+            "ab": 5,
+            "pb": 52,
+            "lb": 1713,
+            "hi": 10,
+            "w": 706
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 20,
+            "head": 20,
+            "p": 78,
+            "pb": 50,
+            "seg": 385,
+            "lg": 5,
+            "l": 11
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 44 (1907). 50 compared pages, 96.8223% matching normalized reference reading tokens; 78 Textor paragraphs vs 0 in the base. 2 openMGH-only and 0 Textor-only pages. Textor describes direct OCR of dMGH print images instead of derivation from openMGH TEI; provenance/independent print accuracy require review. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "onorio-augustodunense-libelli",
+        "title": "Libelli",
+        "author": "Onorio di Autun",
+        "editors": [
+          "Julius Dieterich"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=onorio-augustodunense-libelli&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/onorio-augustodunense-libelli",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 321499,
+        "source_sha256": "196adf53576ed60942c1cfb6c0d557ed991163d02889d6abc5b373706f61f768",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "review_note": "Named Libelli de lite imperatorum et pontificum source is direct OCR of dMGH printed images with automatically reconstructed apparatus anchors and acknowledged possible reading errors. Review exact component in openMGH and upstream print/scan rights plus independent accuracy before acquisition."
+      },
+      {
+        "id": "ratperto-casus-sancti-galli",
+        "title": "Casus sancti Galli",
+        "author": "Ratperto",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=ratperto-casus-sancti-galli&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/ratperto-casus-sancti-galli",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 98244,
+        "source_sha256": "7398c456763c64aee7b7966375624110f3da88527505bc34ebabe4f5fc69cd0a",
+        "roles": {
+          "pagina": 3,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "ratpert-of-st-gall",
+        "reader_author": "Ratpert of St. Gall",
+        "work": "openmgh-bsb00000721",
+        "reference_id": "openmgh.bsb00000721",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/ratpert-of-st-gall/works/openmgh-bsb00000721/openmgh/la-tei.xml",
+        "reference_sha256": "d0719bbf0505fdf2a5189890ac6f53de7c161d346899e71e881be708aa9c6fab",
+        "comparison": {
+          "mgh_sha256": "d0719bbf0505fdf2a5189890ac6f53de7c161d346899e71e881be708aa9c6fab",
+          "textor_sha256": "7398c456763c64aee7b7966375624110f3da88527505bc34ebabe4f5fc69cd0a",
+          "mgh_page_count": 52,
+          "textor_page_count": 52,
+          "mgh_only_pages": 0,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 6938,
+          "textor_total_tokens": 6918,
+          "mgh_tokens": 6938,
+          "textor_tokens": 6918,
+          "compared_pages": 52,
+          "identical_pages": 23,
+          "equal_tokens": 6900,
+          "mgh_changed_tokens": 38,
+          "textor_changed_tokens": 18,
+          "changed_spans": 36,
+          "mgh_markup": {
+            "body": 1,
+            "div": 13,
+            "ab": 12,
+            "pb": 52,
+            "lb": 919,
+            "w": 630,
+            "hi": 13
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 12,
+            "ab": 2,
+            "pb": 52,
+            "p": 42,
+            "orgName": 41,
+            "seg": 59,
+            "placeName": 8,
+            "persName": 74,
+            "hi": 10,
+            "date": 7
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 75 (2002). 52 compared pages, 99.4523% matching normalized reference reading tokens; 42 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      },
+      {
+        "id": "tractatus-eboracenses",
+        "title": "Tractatus Eboracenses",
+        "author": "Anonimo di York (Normanno)",
+        "editors": [
+          "Heinrich Böhmer"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=tractatus-eboracenses&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/tractatus-eboracenses",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 342988,
+        "source_sha256": "bca3583425192a0d111bbc6e403698a25cbccfd98793d2a9b54ec22076aa3379",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "review_note": "Named Libelli de lite imperatorum et pontificum source is direct OCR of dMGH printed images with automatically reconstructed apparatus anchors and acknowledged possible reading errors. Review exact component in openMGH and upstream print/scan rights plus independent accuracy before acquisition."
+      },
+      {
+        "id": "umberto-silva-candida-adversus-simoniacos",
+        "title": "Adversus simoniacos libri III",
+        "author": "Umberto di Silva Candida",
+        "editors": [
+          "Friedrich Thaner"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=umberto-silva-candida-adversus-simoniacos&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/umberto-silva-candida-adversus-simoniacos",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "OCR",
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 1155760,
+        "source_sha256": "17227742fe5ff281c357de5251ef631155f11d9df359cf11f9c68acce268376a",
+        "roles": {
+          "pagina": 2,
+          "testo": 1
+        },
+        "decision": "hold",
+        "review_note": "Named Libelli de lite imperatorum et pontificum source is direct OCR of dMGH printed images with automatically reconstructed apparatus anchors and acknowledged possible reading errors. Review exact component in openMGH and upstream print/scan rights plus independent accuracy before acquisition."
+      },
+      {
+        "id": "vita-ottonis-babenbergensis-prueningensis",
+        "title": "Vita Ottonis episcopi Babenbergensis",
+        "author": "Anonimo di Prüfening",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=vita-ottonis-babenbergensis-prueningensis&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/vita-ottonis-babenbergensis-prueningensis",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 174877,
+        "source_sha256": "05c2d7795b6f21d62822b3cf67bcb6ad57ef0daa9073ca5c87206770945a6a0e",
+        "roles": {
+          "pagina": 3,
+          "testo": 1
+        },
+        "decision": "publish-tier-b",
+        "kind": "same-base-annotated",
+        "author_id": "various-authors",
+        "reader_author": "Various authors",
+        "work": "openmgh-bsb00000718",
+        "reference_id": "openmgh.bsb00000718",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/various-authors/works/openmgh-bsb00000718/openmgh/la-tei.xml",
+        "reference_sha256": "9a731605492cbb25f95a014bb08dc7a4b12d8c3b266cbfd9c5382cf2d2d6229c",
+        "comparison": {
+          "mgh_sha256": "9a731605492cbb25f95a014bb08dc7a4b12d8c3b266cbfd9c5382cf2d2d6229c",
+          "textor_sha256": "05c2d7795b6f21d62822b3cf67bcb6ad57ef0daa9073ca5c87206770945a6a0e",
+          "mgh_page_count": 91,
+          "textor_page_count": 91,
+          "mgh_only_pages": 0,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 12155,
+          "textor_total_tokens": 12144,
+          "mgh_tokens": 12155,
+          "textor_tokens": 12144,
+          "compared_pages": 91,
+          "identical_pages": 73,
+          "equal_tokens": 12133,
+          "mgh_changed_tokens": 22,
+          "textor_changed_tokens": 11,
+          "changed_spans": 22,
+          "mgh_markup": {
+            "body": 1,
+            "div": 11,
+            "ab": 6,
+            "pb": 91,
+            "lb": 1453,
+            "hi": 683,
+            "w": 394
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 6,
+            "p": 58,
+            "pb": 91,
+            "persName": 75,
+            "placeName": 38,
+            "hi": 544,
+            "seg": 204,
+            "orgName": 3,
+            "date": 2
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 71 (1999). 91 compared pages, 99.8190% matching normalized reference reading tokens; 58 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain."
+      },
+      {
+        "id": "vita-sancti-heinrici-regis",
+        "title": "Vita sancti Heinrici regis et confessoris",
+        "author": "Anonimo e Adalberto di Bamberga",
+        "editors": [
+          "Fulvio Delle Donne"
+        ],
+        "doi": "",
+        "source_url": "https://www.cesura.info/textor/sito.php?e=vita-sancti-heinrici-regis&data=tei&lang=en",
+        "edition_url": "https://www.cesura.info/textor/vita-sancti-heinrici-regis",
+        "licence": "CC BY-NC-SA 4.0",
+        "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+        "language_counts": {
+          "la": 1
+        },
+        "provenance_flags": [
+          "riconoscimento ottico"
+        ],
+        "source_bytes": 211293,
+        "source_sha256": "adfd0aa4b31b489cc06762b0b652b9b6369ab3cfe00d6b682992e4e68805e8de",
+        "roles": {
+          "pagina": 3,
+          "testo": 1
+        },
+        "decision": "hold",
+        "kind": "same-base-annotated",
+        "author_id": "adalbert-of-bamberg-and-others",
+        "reader_author": "Adalbert of Bamberg and others",
+        "work": "openmgh-bsb00000717",
+        "reference_id": "openmgh.bsb00000717",
+        "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+        "reference_path": "authors/adalbert-of-bamberg-and-others/works/openmgh-bsb00000717/openmgh/la-tei.xml",
+        "reference_sha256": "2ac5ec2ad89d73bb36620ac4664c2fafd2ca1dc3871a92ff2791a468259ee60f",
+        "comparison": {
+          "mgh_sha256": "2ac5ec2ad89d73bb36620ac4664c2fafd2ca1dc3871a92ff2791a468259ee60f",
+          "textor_sha256": "adfd0aa4b31b489cc06762b0b652b9b6369ab3cfe00d6b682992e4e68805e8de",
+          "mgh_page_count": 109,
+          "textor_page_count": 109,
+          "mgh_only_pages": 0,
+          "textor_only_pages": 0,
+          "mgh_total_tokens": 13109,
+          "textor_total_tokens": 13085,
+          "mgh_tokens": 13109,
+          "textor_tokens": 13085,
+          "compared_pages": 109,
+          "identical_pages": 66,
+          "equal_tokens": 13058,
+          "mgh_changed_tokens": 51,
+          "textor_changed_tokens": 27,
+          "changed_spans": 51,
+          "mgh_markup": {
+            "body": 1,
+            "div": 2,
+            "ab": 1,
+            "pb": 109,
+            "lb": 1761,
+            "hi": 1500,
+            "w": 712,
+            "cb": 16,
+            "anchor": 16
+          },
+          "textor_markup": {
+            "body": 1,
+            "div": 30,
+            "p": 67,
+            "pb": 109,
+            "persName": 233,
+            "date": 4,
+            "hi": 517,
+            "placeName": 86,
+            "seg": 248,
+            "orgName": 18
+          }
+        },
+        "review_note": "Compared with pinned MGH SS rer. Germ. 69 (1999). 109 compared pages, 99.6110% matching normalized reference reading tokens; 67 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Held pending complete scope, satisfactory agreement, or direct OCR rights/accuracy review."
+      }
+    ]
+  },
+  "published": [
+    {
+      "id": "einhard/openmgh-bsb00000728/cesura-textor/la-tei",
+      "author": "einhard",
+      "work": "openmgh-bsb00000728",
+      "source": "cesura-textor",
+      "variant": "la-tei",
+      "path": "authors/einhard/works/openmgh-bsb00000728/cesura-textor/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "CC-BY-NC-SA-4.0",
+      "credit": "Fulvio Delle Donne (eds.), CESURA Textor, CC BY-NC-SA 4.0; base: Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB), openMGH, CC BY 4.0; https://www.mgh.de/en/digital-mgh/openmgh",
+      "bytes": 32564,
+      "sha256": "51404a05064bcf175a577d1bde145cf83988aa57aa7abc90a44f4ece2314b2d3",
+      "quality": "edition-tei",
+      "notes": "Compared with pinned MGH SS rer. Germ. 25 (1911). 43 compared pages, 99.7990% matching normalized reference reading tokens; 41 Textor paragraphs vs 0 in the base. 11 openMGH-only and 0 Textor-only pages. Explicit Textor scope verified against page content: Walahfrid prologue, Gerward verses, complete Vita through explicit (pages XXVIII–XXIX, 1–41). Reference-only pages 42–52 are distinct appended poems and letters, not part of the Vita. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain. Retains Latin reading tracks and referenced entity records; excludes separate translations, commentary and stand-off analytical claims. Inline annotations are source-supplied, not independently validated.",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=einardo-vita-karoli-magni&data=tei&lang=en",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.textor-einardo-vita-karoli-magni",
+      "components": 3,
+      "source_bytes": 121468,
+      "source_sha256": "088501dbdd41c67a676cfc121c011a47c0509aff1132de7f3c2e74bdf6743b86",
+      "uncompressed_bytes": 98521,
+      "uncompressed_sha256": "d1eac0bb163c6653002a0226ac99a328ce23b8eb36c88c47f162e4ca90b32f9a"
+    },
+    {
+      "id": "various-authors/openmgh-bsb00000718/cesura-textor/la-tei",
+      "author": "various-authors",
+      "work": "openmgh-bsb00000718",
+      "source": "cesura-textor",
+      "variant": "la-tei",
+      "path": "authors/various-authors/works/openmgh-bsb00000718/cesura-textor/la-tei.xml.gz",
+      "language": "la",
+      "format": "xml.gz",
+      "licence": "CC-BY-NC-SA-4.0",
+      "credit": "Fulvio Delle Donne (eds.), CESURA Textor, CC BY-NC-SA 4.0; base: Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB), openMGH, CC BY 4.0; https://www.mgh.de/en/digital-mgh/openmgh",
+      "bytes": 46932,
+      "sha256": "23ef75046e47f5d5b6f69ae8e3cdaa7ce3cf29a7110c9fcd42be0f82b28b37e7",
+      "quality": "edition-tei",
+      "notes": "Compared with pinned MGH SS rer. Germ. 71 (1999). 91 compared pages, 99.8190% matching normalized reference reading tokens; 58 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain. Retains Latin reading tracks and referenced entity records; excludes separate translations, commentary and stand-off analytical claims. Inline annotations are source-supplied, not independently validated.",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=vita-ottonis-babenbergensis-prueningensis&data=tei&lang=en",
+      "tier": "B",
+      "reader_id": "medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis",
+      "components": 1,
+      "source_bytes": 174877,
+      "source_sha256": "05c2d7795b6f21d62822b3cf67bcb6ad57ef0daa9073ca5c87206770945a6a0e",
+      "uncompressed_bytes": 143358,
+      "uncompressed_sha256": "9fec803e67b1ce2f8bc876b8af4c2a792e84eec40017f88988fec5082887ab65"
+    }
+  ]
+}
