@@ -4,7 +4,7 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
 
-Pack _phrase(List<(String, List<Json>)> words, {String after = ' '}) {
+Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? finalGap}) {
   final b = PackBuilder(
     PackInfo(
       id: 'test',
@@ -15,10 +15,10 @@ Pack _phrase(List<(String, List<Json>)> words, {String after = ' '}) {
       source: 'test',
     ),
   )..passage('1');
-  for (final (word, candidates) in words) {
+  for (final (index, (word, candidates)) in words.indexed) {
     b.token(
       word,
-      after: after,
+      after: index == words.length - 1 ? finalGap ?? after : after,
       layers: {
         'camelCandidates': jsonEncode([
           for (final (i, c) in candidates.indexed) {...c, 'nativeRank': i, 'modernOrder': i},
@@ -97,6 +97,20 @@ void main() {
     expect(first(_phrase([_literal('شعري'), who, came]), 1)['pos'], 'part_interrog');
     expect(first(_phrase([everyone, who, came], after: '، '), 1)['pos'], 'part_interrog');
     expect(first(Pack.open(withReading(p, [1], 'مِنْ')), 1)['pos'], 'prep');
+  });
+
+  test('a preposition alone does not disambiguate a direct question', () {
+    const on = (
+      'على',
+      [
+        {'diac': 'عَلَى', 'pos': 'prep'},
+      ],
+    );
+    expect(first(_phrase([on, who, came]), 1)['pos'], 'part_interrog');
+    final words = [_literal('اعتمد'), on, who, came];
+    expect(first(_phrase(words), 2)['pos'], 'pron_rel');
+    expect(first(_phrase(words, finalGap: '؟'), 2)['pos'], 'part_interrog');
+    expect(first(_phrase([...words, _literal('أمس')], finalGap: '?'), 2)['pos'], 'part_interrog');
   });
 
   test('conditional in requires a following verb or a supported negative clause', () {

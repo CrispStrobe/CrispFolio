@@ -68,7 +68,17 @@ int _clauseReading(
       (governor['pos'] != 'verb' || governor['root'] != verb.$1 || following?['lex'] != verb.$4)) {
     return -1;
   }
-  if (const {'على', 'إلى'}.contains(before) && governor['pos'] != 'prep') return -1;
+  if (const {'على', 'إلى'}.contains(before)) {
+    // Sentence-initial على من and إلى من can introduce questions.
+    // Also leave short questions with a reporting verb undecided.
+    if (governor['pos'] != 'prep' || !joined(left - 1)) return -1;
+    final after = pack.layer('after')!;
+    for (var at = middle + 1; at <= middle + 4; at++) {
+      final gap = after.value(at);
+      if (gap.contains('؟') || gap.contains('?')) return -1;
+      if (!joined(at)) break;
+    }
+  }
   if (const {'كل', 'وكل'}.contains(before) && governor['lex'] != 'كُلّ') return -1;
   if (const {'رأي', 'إيمان'}.contains(before) && governor['pos'] != 'noun') return -1;
   if (token == middle) {
