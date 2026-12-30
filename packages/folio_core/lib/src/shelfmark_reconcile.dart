@@ -4,6 +4,8 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'dart:convert';
+
 import 'fold.dart';
 
 /// Whether a witness reference denotes a manuscript shelfmark or a printed
@@ -43,12 +45,11 @@ class CanonicalShelfmark {
   Map<String, Object?> toJson() => {
     'kind': kind.name,
     'repository': repository,
-    'ifCollection': collection,
     'collection': collection,
     'identifier': identifier,
     'key': key,
     'raw': raw,
-  }..remove('ifCollection');
+  };
 }
 
 /// One authority's claim identifying a witness by shelfmark or print reference.
@@ -191,7 +192,7 @@ CanonicalShelfmark normalizeShelfmark(String raw) {
       break;
     }
   }
-  working = working.replaceAll(RegExp(r'^[\s,;:/-]+|[\s,;:/-]+$'), '');
+  working = working.replaceAll(RegExp(r'^[\s.,;:/-]+|[\s,;:/-]+$'), '');
   working = working.replaceAll(RegExp(r'\s*,\s*'), ' ').replaceAll(RegExp(r'\s+'), ' ');
 
   // Remove standalone MS/Mss/Hs. prefix before collection name.
@@ -285,6 +286,156 @@ List<ReconciledWitness> reconcileWitnessRecords(List<WitnessClaim> claims) {
   return out;
 }
 
+/// Summary report produced by reconciling witness claims across multiple
+/// catalogues (SCTA, DRCS, PiK, Steinschneider, GW, ISTC, etc.) (`SCH-06`).
+class ShelfmarkReconciliationReport {
+  const ShelfmarkReconciliationReport({
+    required this.totalClaims,
+    required this.witnesses,
+    required this.claimsByAuthority,
+  });
+
+  final int totalClaims;
+  final List<ReconciledWitness> witnesses;
+  final Map<String, int> claimsByAuthority;
+
+  int get uniqueWitnessCount => witnesses.length;
+  List<ReconciledWitness> get conflictingWitnesses => [
+    for (final w in witnesses)
+      if (w.hasConflicts) w,
+  ];
+  int get conflictCount => conflictingWitnesses.length;
+
+  Map<String, Object?> toJson() => {
+    'totalClaims': totalClaims,
+    'uniqueWitnessCount': uniqueWitnessCount,
+    'conflictCount': conflictCount,
+    'claimsByAuthority': claimsByAuthority,
+    'witnesses': [for (final w in witnesses) w.toJson()],
+  };
+}
+
+/// Reconciles [claims] and computes aggregate counts per authority and conflict
+/// totals (`SCH-06`).
+ShelfmarkReconciliationReport reconcileCatalogueExports(List<WitnessClaim> claims) {
+  final byAuthority = <String, int>{};
+  for (final c in claims) {
+    final auth = c.authority.trim().isEmpty ? 'unknown' : c.authority.trim();
+    byAuthority[auth] = (byAuthority[auth] ?? 0) + 1;
+  }
+  final witnesses = reconcileWitnessRecords(claims);
+  return ShelfmarkReconciliationReport(
+    totalClaims: claims.length,
+    witnesses: List<ReconciledWitness>.unmodifiable(witnesses),
+    claimsByAuthority: Map<String, int>.unmodifiable(byAuthority),
+  );
+}
+
+/// Parses a JSON array (or object with a `witnesses`/`claims`/`records` array)
+/// exported from SCTA, DRCS, PiK, or Steinschneider catalogues into
+/// [WitnessClaim] records (`SCH-06`).
+List<WitnessClaim> parseCatalogueWitnessJson(String raw, {String defaultAuthority = ''}) {
+  final decoded = jsonDecode(raw);
+  final List<Object?> rows;
+  if (decoded is List) {
+    rows = decoded.cast<Object?>();
+  } else if (decoded is Map<String, Object?>) {
+    final list = decoded['claims'] ?? decoded['witnesses'] ?? decoded['records'];
+    if (list is! List) {
+      throw const FormatException(
+        'Catalogue JSON object must contain claims, witnesses, or records',
+      );
+    }
+    rows = list.cast<Object?>();
+  } else {
+    throw const FormatException('Catalogue JSON root must be a list or object');
+  }
+  String pick(Map<String, Object?> m, List<String> keys, [String fallback = '']) {
+    for (final k in keys) {
+      final v = m[k];
+      if (v is String && v.trim().isNotEmpty) return v.trim();
+    }
+    return fallback;
+  }
+
+  final out = <WitnessClaim>[];
+  for (final item in rows) {
+    if (item is! Map) continue;
+    final m = item.cast<String, Object?>();
+    final ref = pick(m, const ['reference', 'shelfmark', 'siglum', 'callNumber', 'ms', 'codex']);
+    if (ref.isEmpty) continue;
+    out.add(
+      WitnessClaim(
+        authority: pick(m, const ['authority', 'catalogue', 'catalog', 'source'], defaultAuthority),
+        reference: ref,
+        workId: pick(m, const ['workId', 'work_id', 'work', 'sctaId', 'expressionId']),
+        author: pick(m, const ['author', 'attribution']),
+        title: pick(m, const ['title', 'incipit']),
+        folioRange: pick(m, const ['folioRange', 'folio_range', 'folios', 'pages', 'locus']),
+        date: pick(m, const ['date', 'century', 'dating']),
+        iiifManifest: pick(m, const ['iiifManifest', 'iiif_manifest', 'manifest', 'iiif']),
+        note: pick(m, const ['note', 'notes', 'comment']),
+      ),
+    );
+  }
+  return out;
+}
+
+/// Parses a TSV (tab-separated) catalogue export with a header row (supporting
+/// SCTA, DRCS, PiK, and Steinschneider column names) into [WitnessClaim]s
+/// (`SCH-06`).
+List<WitnessClaim> parseCatalogueWitnessTsv(String raw, {String defaultAuthority = ''}) {
+  final lines = raw
+      .split(RegExp(r'\r?\n'))
+      .map((l) => l.trimRight())
+      .where((l) => l.trim().isNotEmpty && !l.trimLeft().startsWith('#'))
+      .toList();
+  if (lines.length < 2) return const [];
+  final headers = lines.first.split('\t').map((h) => h.trim().toLowerCase()).toList();
+  int colOf(List<String> names) {
+    for (final n in names) {
+      final i = headers.indexOf(n);
+      if (i >= 0) return i;
+    }
+    return -1;
+  }
+
+  final authCol = colOf(const ['authority', 'catalogue', 'catalog', 'source']);
+  final refCol = colOf(const ['reference', 'shelfmark', 'siglum', 'call_number', 'ms', 'codex']);
+  if (refCol < 0) return const [];
+  final workCol = colOf(const ['workid', 'work_id', 'work', 'sctaid']);
+  final authorCol = colOf(const ['author', 'attribution']);
+  final titleCol = colOf(const ['title', 'incipit']);
+  final folioCol = colOf(const ['foliorange', 'folio_range', 'folios', 'pages', 'locus']);
+  final dateCol = colOf(const ['date', 'century', 'dating']);
+  final iiifCol = colOf(const ['iiifmanifest', 'iiif_manifest', 'manifest', 'iiif']);
+  final noteCol = colOf(const ['note', 'notes', 'comment']);
+
+  String cell(List<String> cols, int idx, [String fallback = '']) =>
+      idx >= 0 && idx < cols.length && cols[idx].trim().isNotEmpty ? cols[idx].trim() : fallback;
+
+  final out = <WitnessClaim>[];
+  for (final line in lines.skip(1)) {
+    final cols = line.split('\t');
+    final ref = cell(cols, refCol);
+    if (ref.isEmpty) continue;
+    out.add(
+      WitnessClaim(
+        authority: cell(cols, authCol, defaultAuthority),
+        reference: ref,
+        workId: cell(cols, workCol),
+        author: cell(cols, authorCol),
+        title: cell(cols, titleCol),
+        folioRange: cell(cols, folioCol),
+        date: cell(cols, dateCol),
+        iiifManifest: cell(cols, iiifCol),
+        note: cell(cols, noteCol),
+      ),
+    );
+  }
+  return out;
+}
+
 String _compactId(String raw) => raw
     .trim()
     .replaceAll(RegExp(r'^(?:no\.?|nr\.?|n\.|#)\s*', caseSensitive: false), '')
@@ -353,19 +504,124 @@ final List<(RegExp, String)> _repoAliases = [
     ),
     'Erfurt',
   ),
+  // Additional repositories attested across SCTA, DRCS, PiK, and Steinschneider exports.
+  (
+    RegExp(
+      r'(?:Berlin[,\s]+)?(?:SBB(?:-PK)?|Staatsbibliothek\s+zu\s+Berlin)\b',
+      caseSensitive: false,
+    ),
+    'SBB',
+  ),
+  (
+    RegExp(
+      r'(?:Wolfenb[üu]ttel[,\s]+)?(?:Herzog\s+August\s+Bibliothek|\bHAB\b)',
+      caseSensitive: false,
+    ),
+    'HAB',
+  ),
+  (
+    RegExp(
+      r'(?:Stuttgart[,\s]+)?(?:W[üu]rttembergische\s+Landesbibliothek|\bWLB\b)',
+      caseSensitive: false,
+    ),
+    'WLB',
+  ),
+  (
+    RegExp(
+      r'(?:Strasbourg|Stra[ßs]burg)[,\s]+(?:BNU|Biblioth[èe]que\s+nationale\s+et\s+universitaire)\b|\bBNU\b',
+      caseSensitive: false,
+    ),
+    'BNU',
+  ),
+  (
+    RegExp(r'(?:N[üu]rnberg|Nuremberg)[,\s]+(?:Stadtbibliothek|StB)\b', caseSensitive: false),
+    'Nürnberg',
+  ),
+  (
+    RegExp(
+      r'(?:Basel[,\s]+)?(?:Universit[äa]tsbibliothek\s+Basel|UB\s+Basel)\b',
+      caseSensitive: false,
+    ),
+    'Basel',
+  ),
+  (
+    RegExp(r'(?:St\.?\s*Gallen|Sankt\s+Gallen)[,\s]+Stiftsbibliothek\b', caseSensitive: false),
+    'StGallen',
+  ),
+  (
+    RegExp(
+      r'(?:Troyes[,\s]+)?(?:M[ée]diath[èe]que(?:\s+Jacques[- ]Chirac)?|BM\s+Troyes|Troyes[,\s]+BM)\b',
+      caseSensitive: false,
+    ),
+    'Troyes',
+  ),
+  (
+    RegExp(
+      r'(?:Assisi[,\s]+)?(?:Biblioteca\s+Comunale(?:\s+di\s+Assisi)?|Assisi[,\s]+BC)\b',
+      caseSensitive: false,
+    ),
+    'Assisi',
+  ),
+  (
+    RegExp(
+      r'(?:Parma[,\s]+)?(?:Biblioteca\s+Palatina(?:\s+di\s+Parma)?|Parma[,\s]+Pal\.?)\b',
+      caseSensitive: false,
+    ),
+    'Parma',
+  ),
+  (
+    RegExp(
+      r'(?:Firenze|Florence)[,\s]+(?:BML|Biblioteca\s+Medicea\s+Laurenziana)\b|\bBML\b',
+      caseSensitive: false,
+    ),
+    'BML',
+  ),
+  (
+    RegExp(
+      r'(?:Firenze|Florence)[,\s]+(?:BNCF|Biblioteca\s+Nazionale\s+Centrale)\b|\bBNCF\b',
+      caseSensitive: false,
+    ),
+    'BNCF',
+  ),
+  (
+    RegExp(
+      r'(?:Krak[óo]w|Cracow)[,\s]+(?:BJ|Biblioteka\s+Jagiello[ńn]ska)\b|\bBJ\b',
+      caseSensitive: false,
+    ),
+    'BJ',
+  ),
   (RegExp(r'\bM[üu]nchen\b|\bMunich\b', caseSensitive: false), 'BSB'),
   (RegExp(r'\bWien\b|\bVienna\b', caseSensitive: false), 'ÖNB'),
   (RegExp(r'\bParis\b', caseSensitive: false), 'BnF'),
+  (RegExp(r'\bParma\b', caseSensitive: false), 'Parma'),
+  (RegExp(r'\bTroyes\b', caseSensitive: false), 'Troyes'),
+  (RegExp(r'\bAssisi\b', caseSensitive: false), 'Assisi'),
+  (RegExp(r'\bBasel\b', caseSensitive: false), 'Basel'),
 ];
 
 final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Clm\.?\s*', caseSensitive: false), 'Clm', 'BSB'),
   (RegExp(r'^Cgm\.?\s*', caseSensitive: false), 'Cgm', 'BSB'),
+  (RegExp(r'^(?:Chm\.?|Cod\.?\s*hebr\.?)\s*', caseSensitive: false), 'Cod. hebr.', ''),
   (RegExp(r'^Vat\.?\s*lat\.?\s*', caseSensitive: false), 'Vat. lat.', 'BAV'),
+  (RegExp(r'^Vat\.?\s*ebr\.?\s*', caseSensitive: false), 'Vat. ebr.', 'BAV'),
+  (RegExp(r'^Urb\.?\s*ebr\.?\s*', caseSensitive: false), 'Urb. ebr.', 'BAV'),
   (RegExp(r'^Barb\.?\s*lat\.?\s*', caseSensitive: false), 'Barb. lat.', 'BAV'),
   (RegExp(r'^Ott\.?\s*lat\.?\s*', caseSensitive: false), 'Ott. lat.', 'BAV'),
   (RegExp(r'^Cod\.?\s*Cus\.?\s*', caseSensitive: false), 'Cod. Cus.', 'Kues'),
   (RegExp(r'^Amplon\.?\s*', caseSensitive: false), 'Amplon.', 'Erfurt'),
+  (RegExp(r'^De\s+Rossi\.?\s*', caseSensitive: false), 'De Rossi', 'Parma'),
+  (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?)\s*', caseSensitive: false), 'héb.', ''),
+  (RegExp(r'^(?:Ms\.?\s*)?germ\.?\s*', caseSensitive: false), 'germ.', ''),
+  (RegExp(r'^(?:Ms\.?\s*)?theol\.?\s*', caseSensitive: false), 'theol.', ''),
+  (RegExp(r'^Neubauer\.?\s*', caseSensitive: false), 'Neubauer', 'Bodl'),
+  (RegExp(r'^Opp\.?\s*', caseSensitive: false), 'Opp.', 'Bodl'),
+  (RegExp(r'^Hunt\.?\s*', caseSensitive: false), 'Hunt.', 'Bodl'),
+  (RegExp(r'^Mich\.?\s*', caseSensitive: false), 'Mich.', 'Bodl'),
+  (RegExp(r'^Poc\.?\s*', caseSensitive: false), 'Poc.', 'Bodl'),
+  (RegExp(r'^Scal\.?\s*', caseSensitive: false), 'Scal.', 'Leiden'),
+  (RegExp(r'^Warn\.?\s*', caseSensitive: false), 'Warn.', 'Leiden'),
+  (RegExp(r'^Harley\.?\s*', caseSensitive: false), 'Harley', 'BL'),
   (RegExp(r'^Cod\.?\s*', caseSensitive: false), 'Cod.', ''),
   (RegExp(r'^lat\.?\s*', caseSensitive: false), 'lat.', ''),
   (RegExp(r'^gr\.?\s*', caseSensitive: false), 'gr.', ''),
