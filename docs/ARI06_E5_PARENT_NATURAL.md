@@ -131,3 +131,5 @@ Use the reader's multilingual-e5-small Q8_0 GGUF (MIT, revision
 0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8).
 The receipt includes case-level reference edge deltas, support/threshold
 counts, source hashes and separate qualification flags, with no text/vectors.
+
+Follow-up: the [ordered reciprocal parent challenge](ARI06_ORDERED_PARENT_CHALLENGE.md) tests reject-only parent validation against the skip-path method over two further passage-disjoint rosters, separating additive recovery and dual-window failure modes.
