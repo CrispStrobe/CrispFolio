@@ -447,4 +447,78 @@ void main(List<String> args) {
     'Demonstrative phrases ${phrases.length}, stored $storedPhrases, classical $correctPhrases',
   );
   if (correctPhrases != phrases.length) exitCode = 1;
+
+  // Class matters even when the displayed Arabic is unchanged.
+  final clauses = {
+    for (final token in [
+      1701,
+      2627,
+      3329,
+      3537,
+      4015,
+      4213,
+      5830,
+      7368,
+      7711,
+      8213,
+      8216,
+      8399,
+      8986,
+      9124,
+      9400,
+    ])
+      token: ('مَنْ', 'pron_rel', 'مَنْ'),
+    for (final token in [
+      1991,
+      2219,
+      2567,
+      2633,
+      3609,
+      3762,
+      3931,
+      4009,
+      4012,
+      4020,
+      4613,
+      4956,
+      4980,
+      5072,
+      6454,
+      8047,
+      8802,
+      9542,
+      9843,
+      10486,
+      10531,
+      10830,
+      10879,
+      10896,
+    ])
+      token: ('وَإِنْ', 'conj_sub', 'إِنْ'),
+    7367: ('وَمِنْهُم', 'prep', 'مِنْ'),
+    8212: ('يُضِلُّ', 'verb', 'أَضَلّ'),
+    8215: ('وَيَهْدِي', 'verb', 'هَدَى'),
+    9399: ('تُنْذِرُ', 'verb', 'أَنْذَر'),
+    // Retain genuine questions and emphatic particles.
+    10196: ('مَنْ', 'part_interrog', 'مَنْ'),
+    10358: ('مَنْ', 'part_interrog', 'مَنْ'),
+    1198: ('إِنَّ', 'verb_pseudo', 'إِنَّ'),
+    8941: ('وَإِنَّ', 'verb_pseudo', 'إِنَّ'),
+  };
+  var storedClauses = 0, correctClauses = 0;
+  for (final entry in clauses.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    bool matches(Json c) => (c['diac'], c['pos'], c['lex']) == entry.value;
+    if (matches(list.first)) storedClauses++;
+    final reading = arabicReadingPreview(book, entry.key, list).reading;
+    if (reading != null && matches(reading)) {
+      correctClauses++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln(
+    'Clause targets ${clauses.length}, stored $storedClauses, classical $correctClauses',
+  );
+  if (correctClauses != clauses.length) exitCode = 1;
 }

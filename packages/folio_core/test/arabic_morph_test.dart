@@ -37,6 +37,11 @@ void main() {
     expect(plural.number, 'plural');
     expect(split('إِنَّهَا', 'إِنَّ', 'verb_pseudo')?.gender, 'feminine');
     expect(split('لَٰكِنَّهُمَا', 'لَٰكِنَّ', 'verb_pseudo')?.number, 'dual');
+    final partitive = split('وَمِنْهُم', 'مِنْ', 'prep')!;
+    expect(partitive.prefix, 'وَ');
+    expect(partitive.host, 'مِنْ');
+    expect(partitive.suffix, 'هُم');
+    expect(partitive.pronounCase, 'genitive');
     expect(split('مِنْهَا', 'مِنْ', 'prep')?.pronounCase, 'genitive');
     expect(split('أَنَّهُ', 'أَنْ', 'conj_sub'), isNull);
     expect(split('أَنَّهُ', 'أَنَّ', 'verb'), isNull);

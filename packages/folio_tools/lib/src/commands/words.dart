@@ -615,9 +615,15 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       previous.startsWith('ال') &&
       token >= 2 &&
       _nominalParticles.containsKey(words.value(token - 2));
+  final clause =
+      source == 'من' ||
+      _conditionalIn.containsKey(source) ||
+      _relativeObjects.containsKey(source) ||
+      _among.containsKey(source);
   final attached = _attachedAnna.hasMatch(source);
   final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
-  if (phraseStart == null &&
+  if (!clause &&
+      phraseStart == null &&
       !attached &&
       !introductory &&
       !_adverbs.containsKey(source) &&
@@ -651,6 +657,10 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
+  if (clause) {
+    final rank = _clauseReading(pack, token, forms, top, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
   if (phraseStart != null && (token == phraseStart || joined(token - 1))) {
     final rank = _demonstrativePhrase(pack, token, forms, phraseStart, joined);
     if (rank >= 0) return rank;

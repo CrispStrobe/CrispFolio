@@ -48,6 +48,7 @@ part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/words.dart';
 part 'commands/arabic_adverbs.dart';
+part 'commands/arabic_clauses.dart';
 part 'commands/arabic_demonstratives.dart';
 part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';

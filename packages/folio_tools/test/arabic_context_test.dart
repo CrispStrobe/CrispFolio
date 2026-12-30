@@ -68,6 +68,83 @@ final _verb = (
 );
 
 void main() {
+  const who = (
+    'من',
+    [
+      {'diac': 'مَنْ', 'lex': 'مَنْ', 'pos': 'part_interrog'},
+      {'diac': 'مِنْ', 'lex': 'مِنْ', 'pos': 'prep'},
+      {'diac': 'مَنْ', 'lex': 'مَنْ', 'pos': 'pron_rel'},
+    ],
+  );
+  const everyone = (
+    'كل',
+    [
+      {'diac': 'كُلُّ', 'lex': 'كُلّ', 'pos': 'noun_quant'},
+    ],
+  );
+  const came = (
+    'جاء',
+    [
+      {'diac': 'جَاءَ', 'lex': 'جَاء', 'pos': 'verb'},
+    ],
+  );
+
+  test('relative and interrogative man can sound identical', () {
+    final p = _phrase([everyone, who, came]);
+    expect(first(p, 1)['pos'], 'pron_rel');
+    expect(first(p, 1, modern: true)['pos'], 'part_interrog');
+    expect(first(_phrase([who, came]), 0)['pos'], 'part_interrog');
+    expect(first(_phrase([_literal('شعري'), who, came]), 1)['pos'], 'part_interrog');
+    expect(first(_phrase([everyone, who, came], after: '، '), 1)['pos'], 'part_interrog');
+    expect(first(Pack.open(withReading(p, [1], 'مِنْ')), 1)['pos'], 'prep');
+  });
+
+  test('conditional in requires a following verb or a supported negative clause', () {
+    const particle = (
+      'وإن',
+      [
+        {'diac': 'وَإِنَّ', 'lex': 'إِنَّ', 'pos': 'verb_pseudo'},
+        {'diac': 'وَإِنْ', 'lex': 'إِنْ', 'pos': 'conj_sub'},
+      ],
+    );
+    final p = _phrase([particle, came]);
+    expect(first(p, 0)['diac'], 'وَإِنْ');
+    expect(first(_phrase([particle, _lam, _verb]), 0)['diac'], 'وَإِنْ');
+    expect(first(_phrase([particle, _lam]), 0)['diac'], 'وَإِنَّ');
+    expect(first(_phrase([particle, everyone]), 0)['diac'], 'وَإِنَّ');
+    expect(first(_phrase([particle, came], after: '. '), 0)['diac'], 'وَإِنَّ');
+    expect(first(Pack.open(withReading(p, [0], 'وَإِنَّ')), 0)['diac'], 'وَإِنَّ');
+  });
+
+  test('a transitive verb sense needs a relative object and compatible predicate', () {
+    const leads = (
+      'يضل',
+      [
+        {'diac': 'يَضِلُّ', 'lex': 'ضَلّ', 'root': 'ض.ل.ل', 'pos': 'verb', 'vox': 'a', 'mod': 'i'},
+        {
+          'diac': 'يُضِلُّ',
+          'lex': 'أَضَلّ',
+          'root': 'ض.ل.ل',
+          'pos': 'verb',
+          'vox': 'a',
+          'mod': 'i',
+        },
+      ],
+    );
+    const wills = (
+      'يشاء',
+      [
+        {'diac': 'يَشَاءُ', 'lex': 'شَاء', 'pos': 'verb'},
+      ],
+    );
+    final p = _phrase([leads, who, wills]);
+    expect(first(p, 0)['diac'], 'يُضِلُّ');
+    expect(first(p, 1)['pos'], 'pron_rel');
+    expect(first(_phrase([leads, who, came]), 0)['diac'], 'يَضِلُّ');
+    expect(first(Pack.open(withReading(p, [1], 'مِنْ')), 0)['diac'], 'يَضِلُّ');
+    expect(first(Pack.open(withReading(p, [0], 'يَضِلُّ')), 1)['pos'], 'part_interrog');
+  });
+
   const fi = (
     'في',
     [
