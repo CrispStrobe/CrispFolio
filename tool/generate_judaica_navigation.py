@@ -16,6 +16,7 @@ import re
 
 import audit_chabad_passages as ch
 import otzar_index
+from otzar_bible_links import approved as approved_otzar_bible
 from judaica_rights_holds import holds, pinned_held
 from audit_judaica_passages import REVIEWS, checked_leaves, reader_ref
 
@@ -206,6 +207,9 @@ def rules(kaufmann_audit=None):
     editions = dict(map(reader, rows))
     if len(by_id) != len(rows) or len(editions) != len(rows):
         raise ValueError("duplicate edition")
+    for key, (edition, _) in approved_otzar_bible(TOOL).items():
+        if key in editions:raise ValueError("duplicate Otzar Bible edition")
+        editions[key] = edition
     held = holds(TOOL)
     blocked = {r["id"] for r in rows if pinned_held(held, ids[r["id"]], r)}
     pairs = {}
@@ -326,6 +330,10 @@ def generate(kaufmann_audit=None):
         for key, fields in sorted(entries.items()):
             lines.append(f"  {dart_string(key)}: ({', '.join(map(dart_string, fields))}),")
         lines.append("};")
+    lines += ["", "const Map<String, (String, String, String)> _otzarBibleLinks = {"]
+    for key, (_, fields) in sorted(approved_otzar_bible(TOOL).items()):
+        lines.append(f"  {dart_string(key)}: ({', '.join(map(dart_string, fields))}),")
+    lines.append("};")
     lines += ["", f"const _kehotId = {dart_string('judaica-etext-b.' + ch.KEHOT)};",
               "const _derekhSpans = <String, List<String>>{"]
     for ref, group in ch.DEREKH_SPANS:
