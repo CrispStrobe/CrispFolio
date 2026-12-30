@@ -3,8 +3,25 @@ import 'latin_verbs.dart';
 import 'pack.dart';
 import 'universal.dart';
 
-/// Use evidence from the immediate phrase within one passage. Only a
-/// coordinated list or direct address may span a comma. Standalone lookup stays unchanged.
+// Look up sorted terms once, without scanning the text of the edition. A
+// single sea reference is weak evidence in biblical or biographical prose.
+final _seaVocabulary = Expando<bool>();
+
+bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
+  final terms = words.terms;
+  bool has(String word) {
+    final i = terms.lowerBound(word);
+    return i < terms.length && terms[i] == word;
+  }
+
+  if (!has('mare') || !has('maris')) return false;
+  if (const ['Mariam', 'mariam', 'Mariæ', 'mariæ', 'Mariae', 'mariae'].any(has)) return false;
+  const nautical = ['pelagus', 'fretum', 'puppis', 'litora', 'portus', 'fluctus'];
+  return nautical.where(has).take(2).length == 2;
+}();
+
+/// Phrase cues stay inside a passage. For lowercase maria only, the
+/// edition vocabulary can break a tie. Standalone lookup stays unchanged.
 List<LatinReading> latinReadingsAt(Pack pack, int token) {
   final words = pack.layer('text')!;
   final word = words.value(token);
@@ -114,7 +131,7 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
         adjacent(token - 2) &&
         at(token - 2) == 'ne';
     final nameCase = switch (before) {
-      'o' => 'Voc',
+      'o' || 'aue' || 'salue' => 'Voc',
       _ when address => 'Voc',
       'a' || 'ab' || 'de' || 'ex' || 'e' || 'cum' || 'sine' || 'pro' => 'Abl',
       'uirgine' when const {'a', 'ab', 'de', 'ex', 'e', 'cum'}.contains(prior) => 'Abl',
@@ -145,7 +162,7 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
     final accusative =
         sailing ||
         sailors ||
-        const {'inter', 'super', 'transite'}.contains(before) ||
+        const {'inter', 'super', 'transite', 'per'}.contains(before) ||
         (before == 'appellauit' && prior == 'aquarum');
     // A list can resume a plural antecedent with "in them", as in
     // Neh 9:6. A comma and et alone also occur with the personal name.
@@ -171,8 +188,52 @@ List<LatinReading> latinReadingsAt(Pack pack, int token) {
         at(token + 1) == 'congregata' &&
         adjacent(token + 1) &&
         at(token + 2) == 'sunt';
-    // Vasta maria favours seas but does not establish a syntactic case.
-    if (!accusative && !nominative && before != 'uasta' && !coordinatedPlural()) return readings;
+    // Inflected forms of mare and nautical vocabulary elsewhere in a
+    // poem can support the lemma, never a case. Protect coordinated names
+    // and nearby personal titles even in editions printed in lower case.
+    bool seaVocabulary() {
+      if (word != 'maria' || !_hasSeaVocabulary(words)) return false;
+      const personal = {
+        'magdalene',
+        'magdalena',
+        'uirgo',
+        'mater',
+        'soror',
+        'sancta',
+        'beata',
+        'domina',
+        'frater',
+        'fratres',
+        'filia',
+        'uxor',
+        'martha',
+        'ioseph',
+      };
+      if (personal.contains(before) ||
+          personal.contains(next) ||
+          next.startsWith('nauig') ||
+          const {'dixit', 'ait', 'inquit', 'respondit'}.contains(next)) {
+        return false;
+      }
+      const links = {'et', 'atque', 'ac'};
+      bool name(String form) => latinReadings(form).any((r) => r.pos == 'name');
+      if (links.contains(before) && (prior.isEmpty || name(prior))) return false;
+      if (adjacent(token + 1) &&
+          const {'', ','}.contains(after.value(token).trim()) &&
+          links.contains(at(token + 1))) {
+        final other = at(token + 2);
+        if (personal.contains(other) || name(other)) return false;
+      }
+      return true;
+    }
+
+    if (!accusative &&
+        !nominative &&
+        !const {'uasta', 'tot'}.contains(before) &&
+        !coordinatedPlural() &&
+        !seaVocabulary()) {
+      return readings;
+    }
     // Coordination alone identifies the plural, without settling its case.
     bool preferred(LatinReading r) =>
         r.lemma == 'mare' &&

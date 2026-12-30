@@ -79,8 +79,9 @@ This sample informed the ranking and cannot measure how often a real
 participle would be missed. The participle regression test is synthetic.
 
 To compare the same tokens, put the 14 files in one directory and run
-the following command. The reader receives only the sentence tokens,
-including punctuation. The tool uses the annotations for scoring.
+the following command. The reader receives the sentence tokens, including punctuation, and
+the distinct spellings from the same file. Each file is evaluated as
+a separate edition. The tool uses the annotations only for scoring.
 
 ```sh
 dart tool/latin_phrase_eval.dart creatura,creaturae,creaturam /path/to/ud-latin/*.conllu
@@ -295,17 +296,42 @@ not settle the case. The latter remains a case error, alongside a
 standalone vocative and a name tagged accusative. These examples
 informed the rules.
 
-The separate [CIRCSE r2.14 poetry sample](https://github.com/UniversalDependencies/UD_Latin-CIRCSE/blob/r2.14/la_circse-ud-test.conllu)
-contains nine instances of *maria*, all tagged as seas. The phrase
-rules missed all nine. The pinned Latin v3 distilled model also
-predicted a proper name for all nine when the sentences were passed
-through `tool/latin_predict.mjs`. For these passages, select *mare*
-from the [sentence study menu](#sentence-study). To repeat the
-comparison, run `dart tool/latin_phrase_eval.dart maria` followed by
-the paths of the 14 development files or the CIRCSE test file alone.
+### Seas in poetry
 
-The CoNLL-U mode of `tool/latin_coverage.dart` reports how often these
-hints appear in lexical order. The counts below use the r2.14 test
+The [CIRCSE r2.14 poetry sample](https://github.com/UniversalDependencies/UD_Latin-CIRCSE/blob/r2.14/la_circse-ud-test.conllu)
+contains nine instances of *maria*, all tagged as accusative plural
+of *mare*. Local phrase rules missed all nine. The pinned Latin v3
+distilled model predicted a proper name for all nine when the sentences
+were passed through `tool/latin_predict.mjs`.
+
+For lowercase *maria*, word and sentence study now check the edition's
+vocabulary when the phrase leaves the lemma open. The reader looks for
+both *mare* and *maris* and at least two of *pelagus*, *fretum*, *puppis*,
+*litora*, *portus* and *fluctus*. It skips this fallback if the text
+contains *Mariam*, *Mariae* or *Mariæ*, including lowercase spellings.
+Nearby names, titles and direct address can favour the person. A maritime
+setting alone cannot rule out a personal name. Use the
+[sentence menu](#sentence-study) to change a suggestion.
+
+All nine CIRCSE tokens now rank *mare* first. Their first case is
+still nominative. The words elsewhere in the edition give no evidence
+for accusative over nominative. Both cases remain available. These
+examples informed the fallback. Run `dart tool/latin_phrase_eval.dart maria`
+with the 14 development files and the CIRCSE test file. Across the 15
+files the first lemma matches 62 of 62 times and the first lemma with
+case, gender and number matches 50 of 62 times.
+
+In a separate check using the reader's TEI importer, *mare* came first
+for 14 of 15 spellings in [Virgil's Aeneid](https://github.com/PerseusDL/canonical-latinLit/blob/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9/data/phi0690/phi003/phi0690.phi003.perseus-lat2.xml)
+and the single instance in [Lucan's Civil War](https://github.com/PerseusDL/canonical-latinLit/blob/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9/data/phi0917/phi001/phi0917.phi001.perseus-lat2.xml).
+The capitalized *Maria* in Aeneid 6.351 still opens on the name.
+These are manually reviewed lemma checks. The first readings of all
+54 Vulgate occurrences stayed unchanged.
+
+### Checking biblical name hints
+
+The CoNLL-U mode of `tool/latin_coverage.dart` reports how often biblical
+name hints appear in lexical order. The counts below use the r2.14 test
 files linked in the benchmark sections. The labels are used for scoring
 only. A lemma matches if any candidate name agrees after Latin folding.
 

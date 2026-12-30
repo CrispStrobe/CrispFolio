@@ -196,6 +196,80 @@ void main() {
     }
   });
 
+  test('edition vocabulary can support seas while local name cues take priority', () {
+    const marine = 'mare maris pelagus fretum';
+    List<LatinReading> lookup(String phrase, {String vocabulary = marine, bool comma = false}) {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      )..passage('1');
+      final tokens = phrase.split(' ');
+      for (final token in tokens) {
+        b.token(token, after: comma && token == 'maria' ? ', ' : ' ');
+      }
+      b.passage('2');
+      for (final token in vocabulary.split(' ')) {
+        b.token(token, after: ' ');
+      }
+      final i = tokens.indexWhere((s) => s.toLowerCase() == 'maria');
+      final pack = Pack.open(b.build());
+      final readings = latinReadingsAt(pack, i);
+      expect(readings, unorderedEquals(latinReadings(tokens[i])));
+      expect(latinReadingsAt(pack, i), readings);
+      return readings;
+    }
+
+    for (final phrase in [
+      'rates et maria malunt',
+      'puppe fixa maria superavit',
+      'maria texerunt',
+    ]) {
+      final sea = lookup(phrase);
+      expect(sea.first.lemma, 'mare', reason: phrase);
+      expect(
+        rankLatinReadings(sea, [
+          {'text': 'maria', 'pos': 'PROPN', 'dep': 'nsubj'},
+        ], 0),
+        same(sea),
+      );
+    }
+    for (final other in [
+      'mare maris pelagus',
+      'mare pelagus fretum',
+      '$marine Mariæ',
+      '$marine mariam',
+    ]) {
+      expect(lookup('maria', vocabulary: other).first.lemma, 'Maria');
+    }
+    for (final phrase in [
+      'Maria',
+      'maria navigat',
+      'maria dixit',
+      'maria magdalene',
+      'sancta maria',
+      'martha et maria',
+      'maria et martha',
+      'maria et fratres eius',
+      'cum maria',
+      'ave maria',
+    ]) {
+      expect(lookup(phrase).first.lemma, 'Maria', reason: phrase);
+    }
+    expect(
+      lookup('per maria', vocabulary: 'terra').first.features,
+      startsWith('Case=Acc|Number=Plur'),
+    );
+    expect(lookup('tot maria', vocabulary: 'terra').first.lemma, 'mare');
+    expect(lookup('maria et martha', comma: true).first.lemma, 'Maria');
+    expect(lookup('maria et flumina', comma: true).first.lemma, 'mare');
+  });
+
   test('a coordinated plural can identify seas across one comma', () {
     List<LatinReading> ranked(String continuation, {String after = ', ', int? split}) {
       final builder =
