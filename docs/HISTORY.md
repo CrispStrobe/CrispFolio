@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Checked all 1,071 expanded Arabic pins and nine new SCTA witnesses across
+  the generated catalogues. Opened three Arabic samples and all nine
+  commentaries with the app importer, totalling 5,417 passages.
+- Expanded the Arabic mood check to 21 further verb contexts. The reader
+  requires both a preceding preposition and subjunctive evidence before
+  replacing a guessed name in this construction.
+- The [lexical review tool](ARI06_LEXICAL_HISTORICAL.md) gained six correct
+  matches on 54 independent scenarios without losing correct matches or
+  adding wrong ones. All four [pooled retrieval](ARI06_POOLED_NULL_RETRIEVAL.md)
+  profiles failed qualification. The citation map covers 25 Latin paragraphs
+  in 17 intervals. Automatic reader defaults remain unchanged.
+
 - Added Arabic particle and verb mood explanations to the reader and CLI.
   Existing marks and manual choices take priority over automatic readings.
 - [Hierarchical witness retrieval](ARI06_HIERARCHICAL_RETRIEVAL.md) preserved
