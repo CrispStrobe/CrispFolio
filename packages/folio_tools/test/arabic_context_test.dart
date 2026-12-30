@@ -68,6 +68,66 @@ final _verb = (
 );
 
 void main() {
+  const noun = {'pos': 'noun', 'lex': 'عِلْم', 'gen': 'm', 'num': 's'};
+  const knowledge = (
+    'العلم',
+    [
+      {...noun, 'diac': 'العِلْمُ', 'cas': 'n'},
+      {'pos': 'noun', 'num': 's', 'gen': 'm', 'lex': 'عَلَم', 'diac': 'العَلَمَ', 'cas': 'a'},
+      {...noun, 'diac': 'العِلْمَ', 'cas': 'a'},
+    ],
+  );
+  const adj = {'pos': 'adj', 'lex': 'يَقِينِيّ', 'gen': 'm', 'num': 's'};
+  const certain = (
+    'اليقيني',
+    [
+      {...adj, 'diac': 'اليَقِينِيُّ', 'cas': 'n'},
+      {...adj, 'diac': 'اليَقِينِيَّ', 'cas': 'a'},
+    ],
+  );
+
+  test('strong particle governs definite subject and supported modifier', () {
+    final p = _phrase([_an, knowledge, certain, _literal('هو')]);
+    expect(first(p, 1)['diac'], 'العِلْمَ');
+    expect(first(p, 2)['diac'], 'اليَقِينِيَّ');
+    expect(first(p, 1, modern: true)['cas'], 'n');
+    expect(first(_phrase([_an, knowledge, certain]), 2)['cas'], 'n');
+    final fixed = Pack.open(withReading(p, [1], 'العِلْمُ'));
+    expect(first(fixed, 1)['cas'], 'n');
+    expect(first(fixed, 2)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [0], 'أَنْ')), 1)['cas'], 'n');
+  });
+
+  test('conditional particle, punctuation and printed marks block case changes', () {
+    const conditional = (
+      'إن',
+      [
+        {'diac': 'إِنْ', 'pos': 'conj_sub'},
+        {'diac': 'إِنَّ', 'pos': 'verb_pseudo'},
+      ],
+    );
+    final p = _phrase([conditional, knowledge]);
+    expect(first(p, 1)['cas'], 'n');
+    expect(first(Pack.open(withReading(p, [0], 'إِنَّ')), 1)['cas'], 'a');
+    expect(first(_phrase([_an, knowledge], after: '، '), 1)['cas'], 'n');
+    expect(first(_phrase([_an, ('العلمُ', knowledge.$2)]), 1)['cas'], 'n');
+  });
+
+  test('world and scholar require local evidence and respect a selected sense', () {
+    const ambiguous = (
+      'العالم',
+      [
+        {'pos': 'noun', 'lex': 'عَالِم', 'diac': 'العَالِمُ', 'cas': 'n'},
+        {'pos': 'noun', 'lex': 'عَالِم', 'diac': 'العَالِمَ', 'cas': 'a'},
+        {'pos': 'noun', 'lex': 'عَالَم', 'diac': 'العَالَمَ', 'cas': 'a'},
+      ],
+    );
+    final p = _phrase([_an, ambiguous, _lam, _literal('يزل'), _literal('موجودا')]);
+    expect(first(p, 1)['lex'], 'عَالَم');
+    expect(first(Pack.open(withReading(p, [1], 'العَالِمَ')), 1)['lex'], 'عَالِم');
+    expect(first(_phrase([_an, ambiguous, _lam, _literal('يزل')]), 1)['lex'], 'عَالِم');
+  });
+
   test('a relative recipient of a gift favors passive, unlike a provider', () {
     const active = {
       'pos': 'verb',

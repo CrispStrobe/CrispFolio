@@ -241,3 +241,14 @@ dart run packages/folio_tools/tool/check_arabic_readings.dart munqidh.folio.gz
 The check pins the decompressed bytes before using token positions. Of 21 deliberately selected development examples, 2 matched the stored first analysis and 21 matched the classical preference. Both counts require matching vocalization, word class and, for verbs, mood. These cases test known problems and two unchanged controls. Measuring general accuracy requires independently annotated passages.
 
 A second set samples words beginning with an imperfect prefix after لم or أن (including conjunctions) from token 5800 onwards. Of 24 sampled contexts, two were nouns and one had uncertain word division (يقربها). The replay keeps the other 21 verbs, including the five cases initially missed by the mood rules. The intended vocalization and mood exist in every candidate list. Stored ranking matches 3 of 21 on both criteria and the initial mood rules matched 16 of 21 after tuning the إلى أن construction. The stem and voice preferences were then developed using the remaining five errors. The replay now checks those readings and eight related examples separately from the original 21 development cases. Counting vocalization alone gives the stored ranking one more match, since يَأْلَفُوهُ is identical in the subjunctive and jussive. Review the printed mismatches before changing the underlying stem or voice. These judgments are provisional and this sample is now part of development.
+
+A further 20 development targets check case and spelling after أَنَّ and إِنَّ,
+including conjunctions. The classical order prefers an attested accusative for
+an immediately following definite nominative noun when the particle analysis
+already supports the doubled consonant. Conditional إِنْ and infinitival أَنْ
+do not trigger it. A matching singular definite adjective can follow the same
+case before هو or هي. The case rule preserves the existing lexeme. Four additional
+examples check a separate sense preference for العالم. The astronomy and
+eternity contexts favor عَالَم, while the learned person described as راسخ
+or taking his knowledge as a provision favors عَالِم. Ambiguous contexts
+such as في العالم alone do not trigger this sense preference.
