@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Checked the [119 early modern and conciliar editions](../tool/early_modern_tcp_wave2_release.json)
+  against the release registry and read them back from revision
+  `a06b41115199ae97a6176890d811d475a18bc0e2`. All 63,535,186 bytes
+  matched the recorded file lengths and SHA-256 digests.
+
 - The [Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52699478655)
   at `f7fc18c1` passed 693 package tests and 364 Flutter tests with six
   skips. Checked 249 web assets and the 86-model catalogue. Chromium
