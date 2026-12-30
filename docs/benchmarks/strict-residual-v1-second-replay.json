@@ -1,0 +1,2118 @@
+{
+  "schema": "strict-residual-v1",
+  "rule": "Only mutually supported residual edges; retain all baseline edges. Require no newly added false edge and no lost previously correct edge in each case. Select on examined panels only and validate fixed policy on separate panels. Scores are not calibrated and no reader promotion is implied.",
+  "split": "qualification",
+  "audits": [
+    {
+      "manifestSha256": "6ed0306989b997fa2add36b4b269623f3cea9990576d0f2c0fe452f8afb1d128",
+      "encodingSha256": "66a0a8679e66a3b461a05d25e0efa3535543082134dae5eb609f21a3be49a6d5",
+      "vectorSha256": "e9b5003527da3c2e2b3bb220b35371c3084dec17f42570ef4af6cde273b1ddbd",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 161,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    }
+  ],
+  "panels": [
+    {
+      "id": "ugarit-strict2-grc-eng",
+      "pair": "grc-eng",
+      "labelKind": "independent sentence pairs; retrieval-held-out rows",
+      "availablePairs": 210,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-eng/grc-eng-goldstandards.json",
+          "bytes": 167981,
+          "sha256": "20f274234b87e05aa04b43f3f7f4a3069e24d792856bfd01f0c5cc5622e2ce45",
+          "licence": "CC-BY-SA-4.0 annotations; local only",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "3",
+        "17",
+        "37",
+        "55",
+        "73",
+        "90",
+        "108",
+        "125",
+        "144",
+        "161",
+        "179",
+        "196",
+        "215",
+        "235",
+        "253",
+        "270"
+      ]
+    },
+    {
+      "id": "ugarit-strict2-grc-lat",
+      "pair": "grc-la",
+      "labelKind": "independent sentence pairs; retrieval-held-out rows",
+      "availablePairs": 44,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-lat/grc-lat-goldstandards.json",
+          "bytes": 51376,
+          "sha256": "281ba6e9b0e49d08c21d0b3b303b76c700dda9f8c098579521395a102a362978",
+          "licence": "CC-BY-SA-4.0 annotations; local only",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "3",
+        "9",
+        "15",
+        "22",
+        "28",
+        "35",
+        "41",
+        "48",
+        "50",
+        "57",
+        "63",
+        "70",
+        "76",
+        "83",
+        "89",
+        "96"
+      ]
+    },
+    {
+      "id": "bible-strict2-col3",
+      "pair": "ar-la",
+      "labelKind": "common edition verse-reference proxy; no listed TVTMS exceptions in chapter",
+      "availablePairs": 25,
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ],
+      "selectedRefs": [
+        "COL.3:1",
+        "COL.3:4",
+        "COL.3:7",
+        "COL.3:11",
+        "COL.3:14",
+        "COL.3:18",
+        "COL.3:21",
+        "COL.3:25"
+      ]
+    },
+    {
+      "id": "bible-strict2-1co13",
+      "pair": "ar-la",
+      "labelKind": "common edition verse-reference proxy; no listed TVTMS exceptions in chapter",
+      "availablePairs": 13,
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ],
+      "selectedRefs": [
+        "1CO.13:1",
+        "1CO.13:2",
+        "1CO.13:4",
+        "1CO.13:6",
+        "1CO.13:7",
+        "1CO.13:9",
+        "1CO.13:11",
+        "1CO.13:13"
+      ]
+    },
+    {
+      "id": "bible-strict2-col3-vs-bible-strict2-1co13",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ]
+    },
+    {
+      "id": "bible-strict2-1co13-vs-bible-strict2-col3",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ]
+    }
+  ],
+  "priorReceiptSha256": "887d8486b08fdf4c4ea1fdcee1b7bc9480df4a9d15683d28f26ea55b349a6479",
+  "developmentReceiptSha256": "0f6927ee45cac25b9485d1dbde3e9c7b706074a77c498cd4b3e7e57b374b0349",
+  "gridSize": 1440,
+  "eligiblePolicies": null,
+  "selected": {
+    "floor": 0.84,
+    "votes": 3,
+    "margin": 0.005,
+    "rank": 3,
+    "anchors": 2,
+    "coverage": 0.0,
+    "alternative": true
+  },
+  "baseline": {
+    "gold": 368,
+    "correct": 286,
+    "wrong": 39,
+    "addedCorrect": 0,
+    "removedWrong": 0,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "safe": true
+  },
+  "result": {
+    "gold": 368,
+    "correct": 287,
+    "wrong": 52,
+    "addedCorrect": 1,
+    "removedWrong": 0,
+    "lostCorrect": 0,
+    "newWrong": 13,
+    "safe": false,
+    "cases": [
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 12,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 12,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 12,
+          "correct": 8,
+          "accepted": 10,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 11,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 11,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 11,
+          "correct": 7,
+          "accepted": 8,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 10,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 11,
+          "accepted": 12,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 11,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 11,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 10,
+          "accepted": 11,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 7,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 7,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 6,
+          "accepted": 7,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-eng",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": [
+            [
+              0,
+              5
+            ],
+            [
+              1,
+              1
+            ],
+            [
+              6,
+              3
+            ]
+          ]
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 12,
+          "correct": 12,
+          "accepted": 12,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 11,
+          "correct": 11,
+          "accepted": 11,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 16,
+          "correct": 16,
+          "accepted": 16,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 9,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "ugarit-strict2-grc-lat",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": [
+            [
+              5,
+              1
+            ],
+            [
+              6,
+              4
+            ],
+            [
+              7,
+              6
+            ]
+          ]
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 7,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              4,
+              5
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 5,
+          "wrong": 3,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              7,
+              0
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 6,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 5,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 5,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 7,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              4,
+              6
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 7,
+          "wrong": 3,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              4,
+              3
+            ],
+            [
+              7,
+              0
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 6,
+          "wrong": 2,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              4,
+              5
+            ],
+            [
+              5,
+              7
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 8,
+          "correct": 3,
+          "accepted": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              5,
+              7
+            ]
+          ],
+          "addedCorrect": [
+            [
+              2,
+              2
+            ]
+          ],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 3,
+          "accepted": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 6,
+          "wrong": 4,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              4,
+              2
+            ],
+            [
+              5,
+              0
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 4,
+          "wrong": 2,
+          "absentSource": 1,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 6,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 7,
+          "accepted": 7,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 8,
+          "correct": 8,
+          "accepted": 8,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 0,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": [
+            [
+              1,
+              2
+            ],
+            [
+              2,
+              0
+            ]
+          ]
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-col3-vs-bible-strict2-1co13",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 5,
+          "wrong": 5,
+          "absentSource": 5,
+          "absentTarget": 5
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 5,
+          "wrong": 5,
+          "absentSource": 5,
+          "absentTarget": 5
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 5,
+          "wrong": 5,
+          "absentSource": 5,
+          "absentTarget": 5
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      },
+      {
+        "panel": "bible-strict2-1co13-vs-bible-strict2-col3",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [
+            [
+              5,
+              2
+            ]
+          ],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "prior": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "priorEdgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        },
+        "priorExactSafe": true
+      }
+    ]
+  },
+  "qualified": false,
+  "readerPromotion": false
+}

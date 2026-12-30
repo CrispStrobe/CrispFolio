@@ -489,27 +489,109 @@ List<ApparatusEntry> overlappingApparatus(List<ApparatusEntry> entries) {
   ];
 }
 
-/// Filters [entries] by manuscript variant [kinds], certainty
-/// ([includeUncertain] / [onlyUncertain]), and overlap status
+/// Filters [entries] by manuscript variant [kinds], witness sigla ([witnesses]),
+/// certainty ([includeUncertain] / [onlyUncertain]), and overlap status
 /// ([onlyOverlapping]) for reader apparatus controls (`SCH-09`).
 List<ApparatusEntry> filterApparatus(
   List<ApparatusEntry> entries, {
   Set<VariantKind>? kinds,
+  Set<String>? witnesses,
   bool includeUncertain = true,
   bool onlyUncertain = false,
   bool onlyOverlapping = false,
 }) {
   final overlapping = onlyOverlapping ? overlappingApparatusIndices(entries) : null;
+  final normalizedWitnesses = witnesses == null || witnesses.isEmpty
+      ? null
+      : {
+          for (final w in witnesses)
+            if (w.trim().isNotEmpty)
+              (w.trim().startsWith('#') ? w.trim().substring(1) : w.trim()).toLowerCase(),
+        };
   bool isUncertain(ApparatusEntry e) =>
       e.certainty == 'uncertain' || e.kind == VariantKind.unclear || e.kind == VariantKind.lacuna;
+  bool matchesWitness(ApparatusEntry e) =>
+      normalizedWitnesses == null ||
+      e.witnesses.any((w) => normalizedWitnesses.contains(w.toLowerCase()));
   return [
     for (var i = 0; i < entries.length; i++)
       if ((kinds == null || kinds.isEmpty || kinds.contains(entries[i].kind)) &&
+          matchesWitness(entries[i]) &&
           (!onlyUncertain || isUncertain(entries[i])) &&
           (includeUncertain || !isUncertain(entries[i])) &&
           (overlapping == null || overlapping.contains(i)))
         entries[i],
   ];
+}
+
+/// Quantitative apparatus summary across a multi-witness edition (`SCH-09`).
+class ApparatusSummary {
+  const ApparatusSummary({
+    required this.passageCount,
+    required this.passagesWithApparatus,
+    required this.totalEntries,
+    required this.overlappingEntries,
+    required this.uncertainEntries,
+    required this.countsByKind,
+    required this.witnessSigla,
+  });
+
+  final int passageCount;
+  final int passagesWithApparatus;
+  final int totalEntries;
+  final int overlappingEntries;
+  final int uncertainEntries;
+  final Map<VariantKind, int> countsByKind;
+  final List<String> witnessSigla;
+
+  Map<String, Object?> toJson() => {
+    'passageCount': passageCount,
+    'passagesWithApparatus': passagesWithApparatus,
+    'totalEntries': totalEntries,
+    'overlappingEntries': overlappingEntries,
+    'uncertainEntries': uncertainEntries,
+    'countsByKind': {for (final MapEntry(:key, :value) in countsByKind.entries) key.name: value},
+    'witnessSigla': witnessSigla,
+  };
+}
+
+/// Summarizes all apparatus entries across [pack], reporting variant-kind
+/// distribution, overlapping spans, uncertain readings, and distinct witness
+/// sigla (`SCH-09`).
+ApparatusSummary summarizeApparatus(Pack pack) {
+  var passagesWithApp = 0;
+  var total = 0;
+  var overlapping = 0;
+  var uncertain = 0;
+  final counts = <VariantKind, int>{};
+  final sigla = <String>{};
+
+  for (var p = 0; p < pack.passageCount; p++) {
+    final entries = extractApparatus(pack, p);
+    if (entries.isEmpty) continue;
+    passagesWithApp++;
+    total += entries.length;
+    overlapping += overlappingApparatusIndices(entries).length;
+    for (final e in entries) {
+      counts[e.kind] = (counts[e.kind] ?? 0) + 1;
+      if (e.certainty == 'uncertain' ||
+          e.kind == VariantKind.unclear ||
+          e.kind == VariantKind.lacuna) {
+        uncertain++;
+      }
+      sigla.addAll(e.witnesses);
+    }
+  }
+  final sortedSigla = sigla.toList()..sort();
+  return ApparatusSummary(
+    passageCount: pack.passageCount,
+    passagesWithApparatus: passagesWithApp,
+    totalEntries: total,
+    overlappingEntries: overlapping,
+    uncertainEntries: uncertain,
+    countsByKind: Map<VariantKind, int>.unmodifiable(counts),
+    witnessSigla: List<String>.unmodifiable(sortedSigla),
+  );
 }
 
 /// Renders [passage] in [pack] either strictly diplomatically (default, exact
@@ -590,20 +672,20 @@ WitnessParallelView compareWitnessPassages(List<Pack> witnesses, String ref) {
   final divergences = <WitnessDivergence>[];
   if (snapshots.length >= 2) {
     final base = snapshots.first;
-    final baseFold = fold(base.diplomaticText, base.language);
-    final baseWords = _words(base.diplomaticText);
+    final baseKey = _orthKey(base.diplomaticText, base.language);
+    final baseWords = _orthWords(baseKey);
     for (final other in snapshots.skip(1)) {
       if (other.diplomaticText == base.diplomaticText) continue;
-      final otherFold = fold(other.diplomaticText, other.language);
+      final otherKey = _orthKey(other.diplomaticText, base.language);
       final VariantKind kind;
       if (other.diplomaticText.trim().isEmpty) {
         kind = VariantKind.omission;
-      } else if (otherFold == baseFold) {
+      } else if (otherKey == baseKey) {
         kind = VariantKind.orthography;
-      } else if (_isTransposition(base.diplomaticText, other.diplomaticText, base.language)) {
+      } else if (_isTranspositionKeys(baseKey, otherKey)) {
         kind = VariantKind.transposition;
       } else {
-        final otherWords = _words(other.diplomaticText);
+        final otherWords = _orthWords(otherKey);
         if (otherWords.length < baseWords.length && _isSubsequence(otherWords, baseWords)) {
           kind = VariantKind.omission;
         } else if (otherWords.length > baseWords.length && _isSubsequence(baseWords, otherWords)) {
@@ -659,9 +741,6 @@ VariantKind _classifyVariant(Annotation a, String lemma, String reading, String 
   }
 }
 
-bool _isTransposition(String a, String b, String language) =>
-    _isTranspositionKeys(_orthKey(a, language), _orthKey(b, language));
-
 bool _isTranspositionKeys(String keyA, String keyB) {
   if (keyA.isEmpty || keyB.isEmpty) return false;
   final wa = keyA.split(' ');
@@ -686,8 +765,7 @@ bool _isTranspositionKeys(String keyA, String keyB) {
 String _orthKey(String text, String language) =>
     fold(text.replaceAll(_nonWordRe, ''), language).replaceAll(_whitespaceRe, ' ').trim();
 
-List<String> _words(String text) =>
-    text.trim().split(_whitespaceRe).where((w) => w.isNotEmpty).toList();
+List<String> _orthWords(String key) => key.isEmpty ? const [] : key.split(' ');
 
 bool _isSubsequence(List<String> needle, List<String> haystack) {
   var i = 0;

@@ -54,6 +54,8 @@ def rows(root=ROOT):
         yield cells
     from alcorpus_supplement_index import rows as supplement_rows
     yield from supplement_rows()
+    from dcgas_full_reader import rows as full_rows
+    yield from full_rows(root)
 
 
 def verified_coverage(snapshot, root=ROOT):

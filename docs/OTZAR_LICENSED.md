@@ -13,7 +13,7 @@ active HF provenance was found for these blocked variants. Modern
 annotated PD-labelled Maharal editions and questionable Kook editorial
 rights remain held, as do the existing Torat Emet and Friedberg holds.
 
-## 77 staged exact editions
+## 77 published exact editions
 
 - **57 Tier A**: two Hebrew historical public-domain editions, 55 substantial
   CC0 community English witnesses.
@@ -48,8 +48,11 @@ Wikisource witness remains CC BY-SA. See
 
 The [combined edition registry](../tool/otzar_licensed_editions.json)
 is a publication input, not a readback receipt. All 77 passed local Dart reader-pack conversion: 64,732 passages (58,458 Hebrew and 6,274 English), 56,308,380 bytes, 4,619,970 Hebrew-script words and 867,424 English community-translation words. The single leased workflow must recheck the actual reader counts from a complete successful Dart pack log, publish the exact bytes, and record a verified immutable receipt.
-The source-address proof is structural rather than semantic or word alignment;
-activate the links after receipt readback and native reader verification.
+The source-address proof is structural rather than semantic or word alignment.
+
+## Publication and independent readback
+
+HF dataset revision [`97f6a4a75ffc3215b1d1a603a9dec74d0797b556`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/97f6a4a75ffc3215b1d1a603a9dec74d0797b556), registry SHA-256 `28a56e497a03756827cef7b848d3ab552baf040cf9801bbccf70038ffbc7d34c`, [successful single publication workflow](https://github.com/CrispStrobe/CrispFolio/actions/runs/52702245679). Independent download verified all 77 payloads (56,308,380 bytes), six metadata files, exact rights and source structure, and all 17 previous rights holds. The immutable [revision receipt](../tool/otzar_licensed_revision.json) activates 77 reader entries; the [verse-address audit](../tool/otzar_bible_links.json) now includes all 1,590 verified lexical entries and retains earlier abstentions. In total 42 editions have 30,560 matched source segments. No inferred semantic alignment is claimed.
 
 Next: investigate direct Hebrew Wikisource Tosefta Vilna chapter inventory
 and Meiri's explicitly incomplete historical chapter collection, with

@@ -396,7 +396,10 @@ const frenchMessages = {
       'Proice omnia ista et transcriptions partielles de manuscrits de Berlin et de Leipzig',
   'Medieval Latin editions and manuscript transcriptions':
       'Éditions latines médiévales et transcriptions de manuscrits',
-  'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR': 'Éditions du Latin Text Archive, de Pierre Gracilis et de CESURA Textor et transcriptions provisoires de textes historiques par reconnaissance optique',
+  'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Éditions du Latin Text Archive, de Pierre Gracilis, de CESURA Textor et de digilibLT ainsi que transcriptions provisoires de textes historiques par reconnaissance optique',
+  'Scholarly original-language e-texts': 'Textes numériques savants en langue originale',
+  'Latin, Middle Dutch and Middle English historical and edited texts':
+      'Textes historiques et édités en latin, moyen néerlandais et moyen anglais',
   // Languages of texts that the app does not speak itself
   'Greek': 'Grec',
   'Hebrew': 'Hébreu',
@@ -434,6 +437,8 @@ const frenchMessages = {
   'unjoined line/page-break hyphen': 'trait de coupure de ligne ou de page non résolu',
   'vocalic V in capitals (→ {0})': 'V vocalique en capitales (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Impossible de télécharger la police ({0}) : HTTP {1}',
+  'Font digest mismatch for {0} (expected {1}, got {2})':
+      'Somme de contrôle incorrecte pour la police {0} (attendu {1}, obtenu {2})',
   'BIOSE has extra sentences in {0}': 'BIOSE contient des phrases supplémentaires dans {0}',
   'BIOSE words do not match CoNLL-U in {0}':
       'Les mots BIOSE ne correspondent pas à CoNLL-U dans {0}',
@@ -1202,6 +1207,10 @@ const frenchGrammar = {
   'verb': 'verbe',
   'adverb': 'adverbe',
   'conjunction': 'conjonction',
+  'subordinating conjunction': 'conjonction de subordination',
+  'restrictive particle': 'particule restrictive',
+  'interrogative particle': 'particule interrogative',
+  'negative particle': 'particule négative',
   'conditional particle': 'particule conditionnelle',
   'particle': 'particule',
   'preposition': 'préposition',

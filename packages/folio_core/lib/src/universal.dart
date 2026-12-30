@@ -109,6 +109,12 @@ String explainWordClass(String pos) =>
       'prep': 'preposition',
       'pron': 'pronoun',
       'ptcl': 'particle',
+      'noun_prop': 'proper noun',
+      'conj_sub': 'subordinating conjunction',
+      'part_restrict': 'restrictive particle',
+      'part_interrog': 'interrogative particle',
+      'part_neg': 'negative particle',
+      'pron_rel': 'relative pronoun',
     }[pos] ??
     pos;
 

@@ -396,7 +396,10 @@ const germanMessages = {
       'Proice omnia ista und Teiltranskriptionen Berliner und Leipziger Handschriften',
   'Medieval Latin editions and manuscript transcriptions':
       'Mittelalterliche lateinische Editionen und Handschriftentranskriptionen',
-  'Latin Text Archive, Peter Gracilis and CESURA Textor editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis und aus CESURA Textor sowie vorläufige OCR-Texte historischer Werke',
+  'Latin Text Archive, Peter Gracilis, CESURA Textor and digilibLT editions and provisional historical OCR': 'Editionen aus dem Latin Text Archive, von Peter Gracilis, aus CESURA Textor und digilibLT sowie vorläufige OCR-Texte historischer Werke',
+  'Scholarly original-language e-texts': 'Wissenschaftliche originalsprachliche E-Texte',
+  'Latin, Middle Dutch and Middle English historical and edited texts':
+      'Historische und edierte Texte auf Latein, Mittelniederländisch und Mittelenglisch',
   // Languages of texts that the app does not speak itself
   'Greek': 'Griechisch',
   'Hebrew': 'Hebräisch',
@@ -434,6 +437,8 @@ const germanMessages = {
   'unjoined line/page-break hyphen': 'Trennstrich am Zeilen- oder Seitenende, nicht zusammengefügt',
   'vocalic V in capitals (→ {0})': 'vokalisches V in Großbuchstaben (→ {0})',
   'Failed to download font ({0}): HTTP {1}': 'Schrift ({0}) konnte nicht geladen werden: HTTP {1}',
+  'Font digest mismatch for {0} (expected {1}, got {2})':
+      'Prüfsumme der Schrift {0} stimmt nicht überein (erwartet {1}, erhalten {2})',
   'BIOSE has extra sentences in {0}': 'BIOSE enthält zusätzliche Sätze in {0}',
   'BIOSE words do not match CoNLL-U in {0}':
       'BIOSE-Wörter stimmen in {0} nicht mit CoNLL-U überein',
@@ -1205,6 +1210,10 @@ const germanGrammar = {
   'verb': 'Verb',
   'adverb': 'Adverb',
   'conjunction': 'Konjunktion',
+  'subordinating conjunction': 'unterordnende Konjunktion',
+  'restrictive particle': 'Restriktivpartikel',
+  'interrogative particle': 'Fragepartikel',
+  'negative particle': 'Negationspartikel',
   'conditional particle': 'Konditionalpartikel',
   'particle': 'Partikel',
   'preposition': 'Präposition',

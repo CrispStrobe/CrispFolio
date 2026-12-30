@@ -40,6 +40,8 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Tashkeel Kitab',
       'Poetry Kitab',
+      'Crisp Tashkeel Prose (Crisp Diacritics)',
+      'Crisp Arud (Crisp Diacritics)',
     ], await rootBundle.loadString('assets/fonts/OFL-scheherazadenew.txt'));
     yield LicenseEntryWithLineBreaks([
       'Niqqud Noto (Crisp Diacritics)',

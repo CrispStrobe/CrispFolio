@@ -133,6 +133,117 @@ bool validOtzarHolds(Object? value) {
   return true;
 }
 
+bool _validSourceSchemaNode(Object? node, {int depth = 0}) {
+  if (depth > 8 || node is! Map<String, Object?>) return false;
+  const allowed = {'addressTypes', 'depth', 'key', 'nodes', 'sectionNames'};
+  if (!node.keys.every(allowed.contains)) return false;
+  final key = node['key'];
+  if (key is! String || key.isEmpty || key.length > 256) return false;
+  final nodeDepth = node['depth'];
+  if (nodeDepth != null && (nodeDepth is! int || nodeDepth < 0 || nodeDepth > 16)) return false;
+  for (final listKey in const ['sectionNames', 'addressTypes']) {
+    final values = node[listKey];
+    if (values != null &&
+        (values is! List<Object?> ||
+            values.length > 16 ||
+            values.any((v) => v is! String || v.length > 128))) {
+      return false;
+    }
+  }
+  final children = node['nodes'];
+  if (children != null) {
+    if (children is! List<Object?> || children.length > 512) return false;
+    if (!children.every((child) => _validSourceSchemaNode(child, depth: depth + 1))) {
+      return false;
+    }
+  }
+  return true;
+}
+
+bool _validSourceStructure(Object? structure) {
+  if (structure == null) return true;
+  if (structure is! Map<String, Object?>) return false;
+  const allowed = {
+    'address_types',
+    'base_text_mapping',
+    'base_text_titles',
+    'index_schema',
+    'notes',
+    'parallel_row_group',
+    'section_names',
+    'source_address_scheme',
+    'source_rows',
+  };
+  if (!structure.keys.every(allowed.contains)) return false;
+  for (final listKey in const ['address_types', 'base_text_titles', 'section_names']) {
+    final values = structure[listKey];
+    if (values != null &&
+        (values is! List<Object?> ||
+            values.length > 64 ||
+            values.any((v) => v is! String || v.length > 256))) {
+      return false;
+    }
+  }
+  for (final strKey in const ['base_text_mapping', 'parallel_row_group', 'source_address_scheme']) {
+    final value = structure[strKey];
+    if (value != null && (value is! String || value.length > 256)) return false;
+  }
+  for (final intKey in const ['notes', 'source_rows']) {
+    final value = structure[intKey];
+    if (value != null && (value is! int || value < 0)) return false;
+  }
+  final schema = structure['index_schema'];
+  if (schema != null && !_validSourceSchemaNode(schema)) return false;
+  return true;
+}
+
+bool _validWikiPages(Object? pages) {
+  if (pages == null) return true;
+  if (pages is! List<Object?>) return false;
+  const allowed = {
+    'blocks',
+    'history',
+    'key',
+    'revision',
+    'selection',
+    'sha256',
+    'title',
+    'url',
+    'words',
+  };
+  const selectionAllowed = {'kind', 'value'};
+  final hex64 = RegExp(r'^[a-f0-9]{64}$');
+  for (final page in pages) {
+    if (page is! Map<String, Object?> ||
+        !page.keys.every(allowed.contains) ||
+        utf8.encode(jsonEncode(page)).length > 1024) {
+      return false;
+    }
+    final digest = page['sha256'];
+    final url = page['url'];
+    if (digest is! String ||
+        !hex64.hasMatch(digest) ||
+        url is! String ||
+        !url.startsWith('https://')) {
+      return false;
+    }
+    for (final entry in page.entries) {
+      final v = entry.value;
+      if (entry.key == 'selection') {
+        if (v != null &&
+            (v is! Map<String, Object?> ||
+                !v.keys.every(selectionAllowed.contains) ||
+                v.values.any((sv) => sv != null && (sv is! String || sv.length > 256)))) {
+          return false;
+        }
+      } else if (v != null && v is! int && (v is! String || v.length > 512)) {
+        return false;
+      }
+    }
+  }
+  return true;
+}
+
 /// Independent Judaica edition metadata grows with verified editions. Bound each
 /// metadata record independently so no text payloads can enter the registry.
 bool _judaicaRegistry(File file) {
@@ -159,6 +270,9 @@ bool _judaicaRegistry(File file) {
         'licence': final String licence,
         'credit': final String credit,
       }) {
+        final base = Map<String, Object?>.of(work as Map<String, Object?>);
+        final sourceStructure = base.remove('source_structure');
+        final pages = base.remove('pages');
         if (id.isEmpty ||
             !seen.add(id) ||
             !const {'A', 'B'}.contains(tier) ||
@@ -166,7 +280,9 @@ bool _judaicaRegistry(File file) {
             !hex64.hasMatch(sha256) ||
             licence.isEmpty ||
             credit.isEmpty ||
-            utf8.encode(jsonEncode(work)).length > 4096) {
+            !_validSourceStructure(sourceStructure) ||
+            !_validWikiPages(pages) ||
+            utf8.encode(jsonEncode(base)).length > 4096) {
           return false;
         }
       } else {
@@ -176,6 +292,90 @@ bool _judaicaRegistry(File file) {
     return works.isNotEmpty;
   }
   return false;
+}
+
+/// Per-work Arabic vocalisation coverage ledger (JSONL). Bound each row and
+/// allow only numeric counts plus provenance metadata, never source text.
+bool _hallbergCoverageLedger(File file) {
+  const allowed = {
+    'every_letter_vowelled',
+    'final_mark_words',
+    'letters',
+    'licence',
+    'licence_tier',
+    'marked_letters',
+    'marked_percent',
+    'marked_words',
+    'path',
+    'quality',
+    'reader',
+    'sha256',
+    'status',
+    'vocalization_origin',
+    'words',
+  };
+  const intFields = {
+    'every_letter_vowelled',
+    'final_mark_words',
+    'letters',
+    'marked_letters',
+    'marked_words',
+    'words',
+  };
+  final hex64 = RegExp(r'^[a-f0-9]{64}$');
+  final seen = <String>{};
+  var rows = 0;
+  for (final raw in const LineSplitter().convert(file.readAsStringSync())) {
+    final line = raw.trim();
+    if (line.isEmpty) continue;
+    rows++;
+    if (utf8.encode(line).length > 1024) return false;
+    final decoded = jsonDecode(line) as Object?;
+    if (decoded is! Map<String, Object?> || !decoded.keys.every(allowed.contains)) {
+      return false;
+    }
+    final reader = decoded['reader'];
+    final path = decoded['path'];
+    final digest = decoded['sha256'];
+    final licence = decoded['licence'];
+    final tier = decoded['licence_tier'];
+    final quality = decoded['quality'];
+    final status = decoded['status'];
+    final origin = decoded['vocalization_origin'];
+    final pct = decoded['marked_percent'];
+    if (reader is! String ||
+        reader.isEmpty ||
+        reader.length > 128 ||
+        !seen.add(reader) ||
+        path is! String ||
+        !path.startsWith('authors/') ||
+        path.length > 256 ||
+        digest is! String ||
+        !hex64.hasMatch(digest) ||
+        licence is! String ||
+        licence.isEmpty ||
+        licence.length > 128 ||
+        !const {'A', 'B'}.contains(tier) ||
+        quality is! String ||
+        quality.isEmpty ||
+        quality.length > 128 ||
+        status is! String ||
+        status.isEmpty ||
+        status.length > 64 ||
+        origin is! String ||
+        origin.isEmpty ||
+        origin.length > 128 ||
+        pct is! num ||
+        pct < 0 ||
+        pct > 100) {
+      return false;
+    }
+    for (final field in intFields) {
+      final value = decoded[field];
+      if (value is! int || value < 0) return false;
+    }
+  }
+  return rows > 0;
 }
 
 /// The inventory contains per-language bibliographic records. Limit each
@@ -415,10 +615,15 @@ void main(List<String> arguments) {
     } else if (const {
       'tool/torahcloud_editions.json',
       'tool/otzar_gap_editions.json',
+      'tool/otzar_licensed_editions.json',
       'tool/otzar_next_editions.json',
       'tool/otzar_radak_editions.json',
     }.contains(path)) {
       if (!_judaicaRegistry(file)) problems.add('$path: invalid Judaica edition metadata');
+    } else if (path == 'tool/hallberg_reader_coverage_staged.jsonl') {
+      if (!_hallbergCoverageLedger(file)) {
+        problems.add('$path: invalid Hallberg coverage metadata');
+      }
     } else if (path == 'tool/otzar_upstream_rights_audit.json') {
       if (!validOtzarAudit(jsonDecode(file.readAsStringSync()))) {
         problems.add('$path: invalid rights audit metadata');

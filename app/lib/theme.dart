@@ -143,7 +143,7 @@ TextStyle readingStyle(
       !typed && (isArabic(language) || isHebrew(language) || isAncientGreek(language));
   final shelf = needsShelf ? ShelfScope.maybeOf(context) : null;
   final arabic = switch (shelf?.arabicLetters) {
-    ArabicLetters.metre when !verse => ArabicLetters.plain,
+    final chosen? when chosen.scansMetre && !verse => ArabicLetters.plain,
     final chosen => chosen ?? ArabicLetters.plain,
   };
   final hebrew = shelf?.hebrewLetters ?? HebrewLetters.plain;
@@ -162,7 +162,7 @@ TextStyle readingStyle(
     _ => ('Gentium Plus', 1.0, 1.55),
   };
   final features = switch (baseLang) {
-    'ar' when arabic == ArabicLetters.vowels && shelf != null && !shelf.showCaseEndings => [
+    'ar' when arabic.addsVowels && shelf != null && !shelf.showCaseEndings => [
       FontFeature.stylisticSet(1),
     ],
     'hbo' || 'he' || 'arc' when shelf != null => hebrewFontFeatures(
@@ -170,6 +170,7 @@ TextStyle readingStyle(
       noDagesh: shelf.hebrewNoDagesh,
       knownOnly: shelf.hebrewKnownOnly,
       bareYhwh: shelf.hebrewBareYhwh,
+      dotsOnly: shelf.hebrewDotsOnly,
       mishnah: shelf.hebrewMishnah,
     ),
     'grc' when shelf != null => greekFontFeatures(

@@ -2770,3 +2770,456 @@ OPENBLAS_NUM_THREADS=1 python tool/benchmark_clause_boundary.py fresh /tmp/ari06
 Receipts: [source audit](benchmarks/clause-boundary-source-audit.json),
 [development](benchmarks/clause-boundary-development.json),
 [qualification](benchmarks/clause-boundary-qualification.json).
+
+### Group-balanced pair-centred overlapping-window rescue (Dec 30)
+
+The five previous work-identity qualification works are now explicitly
+development (Ibn Rušd the Younger, Avicenna's *Logic* and *Actions and
+Passions*, al-Ġazālī, Ibn Tūmart). The fresh work-identity roster reserves
+Avicenna's *On the Soul*, *Metaphysics* and *On the Heaven* plus Averroes's
+*Epitome of the Parva Naturalia*; the same-author and related-topic
+negatives deliberately make this more challenging.
+
+Split each independently verified full TEI witness into six equal
+word-count strata. Take a centered contiguous 128-word block in each,
+three 64-word windows with stride 32. Each witness yields 18 encodes
+and 768 unique word positions. This is denser **local** context, not greater
+whole-edition coverage than the previous 24 × 32-word sample; the sampled
+fraction of a long work can be below 1%. Source revisions, exact byte
+digests, credits, word counts and licence checks are in the audits.
+All nine edition pairs are ALCorpus v0.4.0, CC BY-SA 4.0 (Tier B research
+only); no source texts, vectors or parity fixtures are committed.
+
+Subtract each excerpt's own group-balanced embedding mean (mean of
+each parent group's mean), then L2-normalize the residuals; degenerate
+residuals contribute zero. This removes part of the shared background
+signal and retains variation within each side. Compare reciprocal
+strict-CSLS coarse, fine and corroborated support, counting unique
+parents on both sides, not overlapping windows as independent votes.
+This is not a new encoder or a calibrated overlap probability. The Dart
+research helper bounds both comparison work and residual allocation.
+
+Freeze the prior multiscale raw gate and screen 2,160 predetermined
+residual gates on four structural replays (56 scenarios) and two work
+identity rosters (3 × 3 historical and 5 × 5 dense). Retain every prior
+correct structural edge and every accepted genuine work; add no wrong
+structural edges or newly accepted wrong work, pass all overlapping
+scenarios and veto all disjoint scenarios. Of these, 412 policies pass
+relative safety. The selected policy preserves the prior decision or
+rescues with coarse centered cosine ≥ .10, strict two-sided CSLS margin
+> .05, support from at least two groups and ≥ 50% coverage **on each
+side**, and at least one original raw anchor.
+
+| Development identity panels (same window inputs) | Prior | Centered rescue |
+|---|---:|---:|
+| Historical genuine accepts | 3/3 | 3/3 |
+| Historical wrong accepts | 0/6 | 0/6 |
+| Dense genuine accepts | 2/5 | 4/5 |
+| Dense wrong accepts | 2/20 | 2/20 |
+| Total genuine accepts | 5/8 | 7/8 |
+| Total wrong accepts | 2/26 | 2/26 |
+
+Dense rescue recovers Avicenna's Logic and Ibn Tūmart. Al-Ġazālī remains
+missed; the prior gate wrongly accepts Ibn Rušd the Younger → Avicenna's
+*Actions and Passions* and Ibn Tūmart → Ibn Rušd the Younger. All 56
+structural cases keep their earlier decisions. Relative safety on the
+same input is not a guarantee of absolute safety: the earlier sparse
+five-work panel obtained 3/5 genuine and 1/20 wrong with the previous
+policy. The new dense+centered comparison trades one additional wrong
+accept for one additional genuine accept on those works. The development
+gate is therefore **not qualified**.
+
+The four untouched work identities produce 144 new untruncated vectors
+(180 development + 144 qualification). Run only the frozen selected
+policy; do not choose thresholds from the fresh results.
+
+| Fresh identity panel (12 wrong-work controls) | Prior | Centered rescue |
+|---|---:|---:|
+| Genuine accepts | 3/4 | 3/4 |
+| Wrong accepts | 3/12 | 4/12 |
+
+The new false accept is Arabic *On the Soul* → Latin *Metaphysics*;
+the genuine *On the Soul* pair is still missed. Earlier false accepts
+are *Metaphysics* → *Epitome*, *On the Heaven* → *Epitome*, and
+*Epitome* → *On the Heaven*. No earlier genuine acceptance is lost.
+In the selection-independent but previously examined 14 Avicenna
+*Generation and Corruption* structural scenarios, all pass/veto decisions
+are unchanged (two overlapping scenarios still missed, zero disjoint
+passes, no added false or lost correct structural links). This is a
+**failed independent qualification**: the changed sampling and the
+centered rescue cannot be promoted. Edition identity is only a proxy
+for work comparability, not passage alignment or novel human gold.
+
+Dart/Python exact decision parity holds on 90 development and 30 fresh
+matrices, including 916 residual vectors and 240 synthetic transpose
+trials. The source manifests and frozen development receipt reproduce
+byte-for-byte. The next step is substantially better bounded coverage
+for long works, stronger same-author and same-topic negative controls,
+and independent genuine overlap/nonoverlap/partial annotations. Treat
+the now-observed four identities as examined for any later tuning;
+reserve distinct unseen identities and translators to confirm it.
+
+Reproduction with existing pinned local TEI and historical diagnostic
+caches (no hosted inference):
+
+```sh
+python tool/prepare_dense_identity.py /tmp/local-tei development /tmp/dense-dev
+python tool/prepare_dense_identity.py /tmp/local-tei qualification /tmp/dense-qual
+for stage in dev qual; do
+  /tmp/tatoeba-encode "/tmp/dense-$stage/encoding.json" /path/to/e5-small.gguf "/tmp/dense-$stage/vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_centered_comparability.py development /tmp/dense-dev --historical-cache /tmp/ari06 --prior-excerpt /tmp/previous-excerpt > /tmp/centered-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_centered_comparability.py qualification /tmp/dense-qual --historical-cache /tmp/ari06 --development-receipt /tmp/centered-dev.json
+```
+
+Receipts: [development](benchmarks/centered-comparability-development.json),
+[frozen qualification](benchmarks/centered-comparability-qualification.json);
+[development source audit](benchmarks/centered-comparability-development-source-audit.json),
+[qualification source audit](benchmarks/centered-comparability-qualification-source-audit.json).
+Add the Dart diagnostic regression to the existing tool test step only;
+no new workflow job, dependency, HF upload or reader-default change.
+
+### ARI-06 — Full-window directional coverage and complete split-block corroboration (Dec 30)
+
+Follow-up to the failed three-window guard. Use **all** nonoverlapping
+24-word windows, retaining the exact verified edition-local text. Develop
+on the six previously examined multilingual panels and add both
+directions of the *On Memory* / English *Poetics* cross-work control
+(no edition correspondence by construction). Reference IDs are never
+encoded; cross-work label namespaces exist only in the evaluator. The
+first benchmark keeps the baseline reciprocal balanced-window unit-CSLS
+and tests centered/window-scaled ranking, with separate directional
+evidence. Each fine window chooses its unique best competing parent
+group; ties abstain. A candidate's support is the **minimum of the
+source and target support fractions**, so long parents cannot dominate
+the vote. Require additional agreement of centered and window-scaled
+reciprocal links across distinct parent groups to repair or abstain on
+the pair. These are complementary views of one model, not independent
+neural model agreement or calibrated probabilities.
+
+Full development: 1,265 distinct E5-small vectors, zero truncation.
+Of these 1,155 are exact-text/model/prompt verified vectors reused from
+earlier caches (duplicate records agree bit-for-bit); 110 new vectors
+are encoded. All caches bind the complete source sequence and model
+digest. The 8,640-policy grid is frozen before scoring fresh works.
+Require no lost correct and no added wrong/absent-direction edges in
+any case, positive aggregate gain. Select fewest zero-gold negative
+errors, highest gain, fewest wrong, then stable grid order. The 590
+eligible policies are development only. The selected guard uses
+window-scaled reciprocal candidates, raw balanced cosine floor .84,
+at least .20 directional support in **both** views, at least two
+consensus anchors, abstention if the guard fails and replacement of
+conflicting baseline edges only. The previous multiscale gate was
+included as an option but was not selected.
+
+| Examined full-window panel | Baseline correct / wrong | Selected correct / wrong |
+|---|---:|---:|
+| *Poetics*, Greek–German | 44 / 4 | 56 / 0 |
+| *On Memory*, Greek–English | 24 / 11 | 44 / 1 |
+| Averroes, Arabic–Latin | 91 / 3 | 91 / 3 |
+| Ugarit, Greek–Latin | 176 / 5 | 176 / 5 |
+| *Poetics*, Greek–English | 44 / 1 | 55 / 0 |
+| Ugarit, Greek–English | 93 / 24 | 94 / 17 |
+| Two cross-work directions | 0 / 5 | 0 / 0 |
+| **Total (650 repeated reference links, 62 cases)** | **472 / 53** | **516 / 26** |
+
+Zero-gold wrong links decline 21→5: both cross-work directions and
+all Greek–English/German Aristotle disjoint controls are vetoed;
+two Arabic–Latin and three Greek–Latin disjoint errors remain.
+The development gate is not proof of transfer.
+
+#### Full-window split/merge transfer
+
+Use the prior frozen Arabic–Latin length-support policy unchanged,
+including raw absolute floor .70, vote scale 1, outside margin .01,
+and two positive-margin supported baseline anchors. In addition to
+simulated adjacent merges, omissions, reversals and permutations,
+split actual parent windows at their midpoint; keep inherited reference
+membership only in the evaluator. Both split pieces inherit a
+structural label, not a claim of literal translation coverage. Short
+independently annotated sentences are kept in the one-to-one
+benchmark, not fabricated into long passages.
+
+The optional routing matrix changes **which window wins against
+outside competitors**, never the absolute raw similarity floor or the
+reciprocal baseline. Compare the raw and centered routing under the
+same preexisting policy, their strict intersection, and a new
+complete-block corroboration. The latter preserves the raw extension,
+relaxes its directional vote scale / margin only where the centered
+view corroborates the *entire* 1:1, 1:2 or 2:1 block, requires both
+anchor gates and abstains on conflicting additions. A half block
+cannot masquerade as corroboration from a different proposed block.
+The 36-policy development grid requires no correct losses or new
+wrong/absent edges in any scenario, both versus reciprocal baseline
+and fixed raw extension. The selected policy (33 eligible) uses raw
+vote scale .25 with strictly positive outside margin, centered vote
+scale .75, otherwise the prior absolute floor, distinct-member and
+anchor conditions unchanged.
+
+| Examined split/merge diagnostic | Correct / 484 | Wrong | Split-cluster correct / 220 |
+|---|---:|---:|---:|
+| Reciprocal baseline | 291 | 31 | 83 |
+| Frozen raw length support | 298 | 31 | 90 |
+| Centered routing only | 377 | 33 | 144 |
+| Strict raw/centered intersection | 298 | 31 | 90 |
+| Complete-block corroboration | **332** | **31** | **114** |
+
+The unguarded centered view fails relative safety; the complete-block
+policy gains 34 correct over raw extension and 41 over reciprocal
+baseline, without new wrong/absent-direction edges on development.
+No natural split, lexical or word-level gold is implied.
+
+#### Frozen transfer: independently annotated sentence rows
+
+In addition to the fresh historical works, reserve 16 unique Greek–English
+and 16 unique Greek–Latin independently annotated Ugarit sentence pairs.
+They come from the same annotation collections as the development
+controls (not unseen works), but exact normalized text and reference
+rows are disjoint from all six development samples, and the two
+held-out sentence samples are also text-disjoint. The annotation
+licence/source hash is checked through the earlier preparation
+pipeline. The exact frozen full-window guard is used with no threshold
+change; 111 actual embeddings, no truncation.
+
+| Held-out sentence rows (20 synthetic scenarios) | Baseline correct / wrong | Selected correct / wrong |
+|---|---:|---:|
+| Greek–English (16 pairs) | 62 / 23 | 63 / 20 |
+| Greek–Latin (16 pairs) | 120 / 4 | 120 / 4 |
+| Total (246 repeated reference links) | **182 / 27** | **183 / 24** |
+
+All cases pass the relative safety criterion; disjoint errors decline
+6→3. This is a **modest positive held-out paired-sentence transfer**,
+not universal passage-alignment qualification. Intact Greek–English
+remains 8/16 correct, with two wrong, while Greek–Latin is 16/16 with
+no wrong. The raw centered view gives 83 correct / 16 wrong across
+the English scenarios, but is not the selected/frozen guard. These
+are known paired-sentence references, not exhaustive word links or
+natural omission gold. Do not select thresholds on these rows and
+then describe them as untouched.
+
+#### Frozen transfer: new historical translations
+
+The held-out historical roster consists of eight evenly distributed
+columns each of *De Anima* (Edwin Wallace, 1882), *Prior Analytics*
+(A. J. Jenkinson, 1928), and the identical *Prior Analytics* Greek
+columns with German (Eugen Rolfes, 1921). All five existing immutable
+reader witnesses are checked for exact bytes, SHA-256, registry
+edition and licence; no data is republished. The two directions of
+*De Anima* / *Prior Analytics* English form additional new cross-work
+controls. These works were not used in development. All 963 distinct
+windows are actually encoded and untruncated. Bekker columns are
+structural proxies, not independent exhaustive semantic annotations.
+
+| Fresh one-to-one diagnostic (32 cases) | Baseline correct / wrong | Frozen selected correct / wrong |
+|---|---:|---:|
+| *De Anima*, Greek–English | 41 / 7 | 59 / 4 |
+| *Prior Analytics*, Greek–English | 53 / 3 | 54 / 1 |
+| *Prior Analytics*, Greek–German | 42 / 6 | 43 / 4 |
+| Two cross-work directions | 0 / 4 | 0 / 2 |
+| Total (183 repeated reference links) | **136 / 20** | **156 / 11** |
+
+Intact *De Anima* improves 5/8→8/8 without wrong accepted links.
+Zero-gold wrong links decline 9→4. However, the mixed English *Prior
+Analytics* case gains one absent-source edge, and the reverse
+cross-work control adds one wrong link (1→2). The frozen guard therefore
+**fails per-case historical qualification**, notwithstanding +20
+correct and −9 wrong aggregate. The independent sentence-row result
+above remains separately valid.
+
+| Fresh split/merge diagnostic (44 cases) | Correct / 315 | Wrong | Split-cluster correct / 144 |
+|---|---:|---:|---:|
+| Reciprocal baseline | 160 | 26 | 39 |
+| Frozen prior raw length support | **173** | **26** | **45** |
+| Centered routing only | 221 | 32 | 82 |
+| Strict raw/centered intersection | 166 | 26 | 44 |
+| New complete-block corroboration | 196 | 28 | 60 |
+
+The prior raw length policy, originally developed and qualified on
+Arabic–Latin chapters, **passes relative safety in every fresh
+Greek–English/German synthetic case**: +13 correct, +6 split-cluster
+correct, zero additional wrong or absent edges. This is a new
+cross-language structural transfer of the earlier policy, not an
+absolute zero-error claim. The new hybrid is stronger in aggregate
+(+36 versus reciprocal baseline, +23 versus raw length extension)
+but adds one absent-source and one absent-target wrong link in the
+two *De Anima* omission scenarios, so its independent incremental
+safety and qualification fail. No production defaults are changed.
+Natural split/merge and independent word/span qualification are
+still required.
+
+The 1265 development + 963 historical + 111 separate sentence
+windows total 2,339 distinct-per-panel-set verified encodes, of
+which 1,184 are new this round (110 + 963 + 111); 1,155 are exact
+reused vectors. No texts, vectors or model weights are committed.
+
+Receipts: [full development](benchmarks/window-support-development.json),
+[frozen historical qualification](benchmarks/window-support-qualification.json),
+[independent sentence rows](benchmarks/window-support-sentences.json),
+[split development](benchmarks/window-splits-development.json),
+[split historical qualification](benchmarks/window-splits-qualification.json).
+
+Next: retain the raw length heuristic as a qualified structural
+research baseline, require natural clause/span gold before reader
+promotion. Improve rejection of unmatched residual parents (including
+omitted source or target) and same-topic cross-work controls; do not
+refit on the examined Greek historical or Ugarit rows and call
+them untouched. A dedicated short-sentence policy can use a separate
+development roster and unseen annotations; the current full-window
+policy has only marginal short-sentence gains.
+
+Reproduce with the exact source URLs/hashes in the receipts and the
+existing pinned E5-small encoder. Inputs use the established local
+filenames from `prepare_parallel_stress.py` /
+`prepare_parallel_robustness.py`; additionally fetch the five pinned
+DA/APr witnesses as `DA-grc.json`, `DA-eng.json`, `APr-grc.json`,
+`APr-eng.json`, `APr-deu.json`. No external service or paid compute
+is required once the sources and model are available locally.
+
+```sh
+python tool/prepare_window_support.py development /tmp/local-editions /tmp/support-dev
+python tool/prepare_window_support.py qualification /tmp/local-fresh-editions /tmp/support-qual
+python tool/prepare_window_support.py sentence-qualification /tmp/local-editions /tmp/support-sentences
+for split in dev qual sentences; do
+  /tmp/encode "/tmp/support-$split/encoding.json" /path/to/e5-small.gguf "/tmp/support-$split/vectors.jsonl"
+done
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_support.py /tmp/support-dev /tmp/support-dev/vectors.jsonl > /tmp/window-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_support.py /tmp/support-qual /tmp/support-qual/vectors.jsonl --development-receipt /tmp/window-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_support.py /tmp/support-sentences /tmp/support-sentences/vectors.jsonl --development-receipt /tmp/window-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_splits.py /tmp/support-dev /tmp/support-dev/vectors.jsonl --length-receipt docs/benchmarks/alcorpus-length-development.json > /tmp/split-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_window_splits.py /tmp/support-qual /tmp/support-qual/vectors.jsonl --length-receipt docs/benchmarks/alcorpus-length-development.json --development-receipt /tmp/split-dev.json
+```
+
+### ARI-06 — Exact-edge safety and multi-view residual transfer (Dec 30)
+
+Follow up #279/#291 with a **strict individual-link safety check**, not
+just an error count comparison. For each fixed scenario let `B` be the
+baseline edge set, `P` the proposed edge set and `G` the reference edge
+set. Require `(B ∩ G) − P = ∅` and `(P − G) − B = ∅`. A removed wrong
+link cannot compensate for a new wrong link elsewhere; replacing one
+correct link with a different correct link cannot conceal a recall loss.
+This is relative safety, not a proof of absolute precision. Keep legacy
+receipts reproducible and add a separate exact-edge replay.
+
+The #291 replay on its original manifest/model/cache digests confirms
+its sentence-row result (+1 correct, 3 wrong removed, no lost correct or
+new wrong, 20 scenarios) and historical raw length-support transfer
+(+13 correct, no new wrong or lost correct, 44 scenarios). The historical
+one-to-one directional guard introduced two particular wrong edges and
+removed eleven; the split hybrid introduced two wrong edges relative to
+raw length support. Both remain unqualified. The previously examined
+full-window development panel is also strictly safe for the frozen
+policies. See [exact-edge replay](benchmarks/window-exact-edge-replay.json).
+
+The new residual scorer retains **every baseline edge**. It compares
+mutual strict winners of four score views on the unmatched endpoints:
+balanced full-pool CSLS, window-scaled CSLS, centered pooled CSLS, and
+balanced CSLS with k=3. These are correlated views of E5-small, not four
+independent models. Original full-pool worst rank (including ties), raw
+absolute cosine and residual margin still constrain every proposal;
+conflicting additions abstain and neither reference IDs nor sequence
+order influence the score. Anchor support uses distinct mutually agreed
+baseline/centered/scaled edges (absolute balanced cosine ≥ .76 and
+strict positive winner margins). Freeze each grid before evaluating a
+new roster. A dedicated exact-edge test includes equal-count false-edge
+swaps, lost-correct swaps, ties, conflicting residuals and label-blind
+transposition. No model, source text or vectors are committed.
+
+Round 1 used the six examined historical/annotation panels, cross-work
+controls and the previously held-out Ugarit sentence rows as development.
+The 1,440-policy grid retains 122 exact-safe improving policies; the
+selected raw floor .84, ≥3 votes (both scaled and centered), residual
+margin > .005, full-pool rank ≤3 and ≥2 anchors gains 24 correct on 896
+reference links (654→678, 80 prior wrong unchanged).
+
+The first independent retrieval roster adds 16 unique Greek–English and
+16 unique Greek–Latin annotated Ugarit rows, excluding all previously
+sampled passage-retrieval rows and normalized exact texts across the two
+witnesses. The annotations are independent of these predictors, but the
+source collections have been used for earlier word-level experiments;
+this is not a new annotation project or an audited model-training holdout.
+Additionally, sample eight verse references each from the Arabic Van
+Dyck and Clementine Vulgate in Romans 12 and Ephesians 4 (public-domain
+witnesses, independently checked identical chapter census and no chapter
+exceptions listed in the pinned STEPBible TVTMS CC BY 4.0 map). These are
+structural verse-reference proxies, not complete semantic span gold. Test
+both cross-chapter directions as same-topic, zero-reference negatives.
+All 167 actual E5-small windows are untruncated.
+
+| First fresh roster | Baseline correct | Selected correct | New wrong |
+|---|---:|---:|---:|
+| Ugarit Greek–English | 68/123 | 73/123 | 0 |
+| Ugarit Greek–Latin | 102/123 | 108/123 | 0 |
+| Romans 12 Arabic–Latin | 29/61 | 29/61 | 2 |
+| Ephesians 4 Arabic–Latin | 51/61 | 53/61 | 1 |
+| Both cross-chapter directions | 0/0 | 0/0 | 2 |
+| Total | 250/368 | 263/368 | 5 |
+
+The sentence-row subset passes exact safety (+11 correct, 26 existing
+wrong unchanged), but Arabic–Latin omissions and same-topic cross-work
+negatives add five wrong edges: **the overall frozen rule fails**. No
+promotion. Preserve the negative result and use these now-examined rows
+only for subsequent development.
+
+Round 2 extends the grid to stronger anchor census and coverage, including
+all earlier full-window panels, the previously observed #291 historical
+holds and the failed first-round independent roster as development. The
+4,320-policy grid yields 715 exact-safe improving choices; freeze .84 raw
+floor, ≥2 views, residual margin > .005, full-pool rank ≤2, ≥4 anchors and
+anchor count / smaller candidate-pool size ≥ .40. Development improves
+1040→1076/1447, 152 prior wrong unchanged. Source selection for the next
+round is independent of model scores: another 16+16 disjoint Ugarit
+retrieval rows and 8+8 new Arabic–Latin verse rows from Colossians 3 and
+1 Corinthians 13 with two cross-chapter directions, checked against the
+same independently pinned public-domain witnesses and TVTMS map.
+
+| Second fresh roster | Baseline correct | Selected correct | New wrong |
+|---|---:|---:|---:|
+| Ugarit Greek–English | 79/123 | 79/123 | 0 |
+| Ugarit Greek–Latin | 123/123 | 123/123 | 0 |
+| Colossians 3 Arabic–Latin | 29/61 | 29/61 | 7 |
+| 1 Corinthians 13 Arabic–Latin | 55/61 | 55/61 | 0 |
+| Both cross-chapter directions | 0/0 | 0/0 | 0 |
+| Total | 286/368 | 286/368 | 7 |
+
+All 161 fresh encodes are untruncated. This round **fails**: higher
+anchor coverage prevents any additional cross-chapter errors on this
+roster, but an internally ambiguous passage still introduces seven
+wrong edges across five scenarios. It adds no correct references. The
+first frozen rule, replayed unchanged on the second roster after the
+second scoring, also fails (+1 correct, +13 wrong). There is no positive
+second-roster gain for either Greek short-sentence rule, although both
+preserve all baseline links there. Neither policy is generally qualified.
+The two fresh rosters contain 64 distinct Ugarit reference pairs and 32
+verse-reference pairs, repeated only in the synthetic scenarios; 328
+new model windows in total. The preexisting #291 raw length-support
+structural result still passes exact relative safety; it is not evidence
+for exhaustive natural span accuracy. Keep reader defaults unchanged.
+Next: require independent local evidence for the residual itself, not
+merely global anchor support; score unmatched/partially overlapping
+parents against same-topic decoys and independently annotated natural
+clauses. Evaluate a different encoder or lexical/word-level evidence
+before another frozen transfer, with separate development and new
+qualification sources. Do not treat either observed roster as untouched.
+
+Reproduce locally with the pinned inputs and original E5-small encoder
+(see #291 reproduction above; paths are illustrative):
+
+```sh
+python tool/prepare_strict_residual.py /tmp/local-editions /tmp/bible-sources /tmp/strict-fresh
+/tmp/encode /tmp/strict-fresh/encoding.json /path/to/e5-small.gguf /tmp/strict-fresh/vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py development /tmp/support-dev /tmp/support-sentences --prior docs/benchmarks/window-support-development.json > /tmp/strict-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev.json
+python tool/prepare_strict_residual.py /tmp/local-editions /tmp/bible-sources /tmp/strict-fresh2 --generation 2
+/tmp/encode /tmp/strict-fresh2/encoding.json /path/to/e5-small.gguf /tmp/strict-fresh2/vectors.jsonl
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py development /tmp/support-dev /tmp/support-sentences /tmp/support-qual /tmp/strict-fresh --generation 2 --prior docs/benchmarks/window-support-development.json > /tmp/strict-dev2.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh2 --generation 2 --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev2.json
+OPENBLAS_NUM_THREADS=1 python tool/benchmark_strict_residual.py qualification /tmp/strict-fresh2 --prior docs/benchmarks/window-support-development.json --development-receipt /tmp/strict-dev.json
+OPENBLAS_NUM_THREADS=1 python tool/audit_window_edge_safety.py /tmp/support-dev /tmp/support-sentences /tmp/support-qual --directional-receipt docs/benchmarks/window-support-development.json --split-receipt docs/benchmarks/window-splits-development.json
+```
+
+Receipts: [first development](benchmarks/strict-residual-development.json),
+[first qualification](benchmarks/strict-residual-qualification.json),
+[second development](benchmarks/strict-residual-v2-development.json),
+[second qualification](benchmarks/strict-residual-v2-qualification.json),
+[first policy on second roster](benchmarks/strict-residual-v1-second-replay.json).
+No hosted models, added workflow jobs or changes to source publication.

@@ -1,0 +1,2494 @@
+{
+  "revision": "f14d37c63e2f708c6c9b3349f694fa6ad03d94a1",
+  "receipts": [
+    {
+      "batch": "01",
+      "receipt": "audit/medieval_ebbdbe67ec6ebd6ae6de08d6453799d9cb51f2be3355add9dceac5579a2df4d3.json",
+      "approved": 43,
+      "reviewed": 60
+    },
+    {
+      "batch": "02",
+      "receipt": "audit/medieval_9edd859b3fe5cb05e24e5fc5140372a6746e98121a9ba5dfb9f7ddeeaef85741.json",
+      "approved": 59,
+      "reviewed": 60
+    },
+    {
+      "batch": "03",
+      "receipt": "audit/medieval_b43c050c1f6ee054d586486ca02e78a9af812d8925c38ce9391bdde208556402.json",
+      "approved": 56,
+      "reviewed": 60
+    },
+    {
+      "batch": "04",
+      "receipt": "audit/medieval_51fa9182c8017e43b9c811db5f46e4dc964c31ec68f5933b07e784c40065e19a.json",
+      "approved": 57,
+      "reviewed": 60
+    },
+    {
+      "batch": "05",
+      "receipt": "audit/medieval_c755ecd4e93cfa0ccd126fa737979b99f417617aa75cbfab0cb9998cbb53f73c.json",
+      "approved": 60,
+      "reviewed": 60
+    },
+    {
+      "batch": "06",
+      "receipt": "audit/medieval_d83a50e1a7b19541aec91bcfae01b621a7ab14045e091859010913310fcaecf1.json",
+      "approved": 59,
+      "reviewed": 60
+    },
+    {
+      "batch": "07",
+      "receipt": "audit/medieval_50c44b511eab0fca13ec47b53ed46ca54c2bc521b45c2821f58210aaac6d9bc7.json",
+      "approved": 15,
+      "reviewed": 15
+    }
+  ],
+  "approved": 349,
+  "bytes": 15927564,
+  "files": [
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-606",
+      "handle": "20.500.11752/OPEN-606",
+      "path": "authors/boethius-ps-iacobus-veneticus-graecus/works/analytica-posteriora-aristotelis-latine-uersa/digiliblt-open-606/la-tei.xml.gz",
+      "sha256": "00ffd01f86729bd237eddd98fa99d05603fc3ee6267a4fa5cef5b725a41d017f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-609",
+      "handle": "20.500.11752/OPEN-609",
+      "path": "authors/boethius/works/philosophiae-consolatio/digiliblt-open-609/la-tei.xml.gz",
+      "sha256": "3ac0487f23984ca26de87b7cc474c46600d7385eb39860dc36808458373bab43",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-611",
+      "handle": "20.500.11752/OPEN-611",
+      "path": "authors/boethius/works/de-diuisione/digiliblt-open-611/la-tei.xml.gz",
+      "sha256": "3071848bcd70f3747178cd53757b5429d742e487751a02011dfe4625c28e9621",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-614",
+      "handle": "20.500.11752/OPEN-614",
+      "path": "authors/boethius/works/in-porphyrii-isagogen-commentarii-prima-editio/digiliblt-open-614/la-tei.xml.gz",
+      "sha256": "ef59351baf5112d523a746526d2d7ac61f6511cc3c9929e6bfbb826c2a3ac5b9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-628",
+      "handle": "20.500.11752/OPEN-628",
+      "path": "authors/cassiodorus/works/chronica/digiliblt-open-628/la-tei.xml.gz",
+      "sha256": "276bee900a0cd5319ed9f7ca443159f8d45eb351094fd208a4e7a716ad1f9f34",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-629",
+      "handle": "20.500.11752/OPEN-629",
+      "path": "authors/cassiodorus/works/de-orthographia/digiliblt-open-629/la-tei.xml.gz",
+      "sha256": "4b765daf68b1b30f91cb23fdfcae3bac8e8a2eae479488e6e7227593a6eb0188",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-630",
+      "handle": "20.500.11752/OPEN-630",
+      "path": "authors/cassiodorus/works/institutiones/digiliblt-open-630/la-tei.xml.gz",
+      "sha256": "beac78d83a8e5107619f7b7db49553cf2b191a5233f584ec81bfd91963bb33ff",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-930",
+      "handle": "20.500.11752/OPEN-930",
+      "path": "authors/sergius-ps-cassiodorus/works/commentarium-de-oratione-et-de-octo-partibus-orationis-artis-secundae-donati/digiliblt-open-930/la-tei.xml.gz",
+      "sha256": "712a700eb48a36b5fc790d5d8b135d1c74f9de512b302f7a0207482302b9ba78",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-708",
+      "handle": "20.500.11752/OPEN-708",
+      "path": "authors/macrobius-ambrosius-theodosius/works/fragmentum-parisinum-de-uerbo/digiliblt-open-708/la-tei.xml.gz",
+      "sha256": "48b8fcdedb0fb2699ab5f67ad25054b8d969223f2d390545d9ff0a676092b8ba",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-763",
+      "handle": "20.500.11752/OPEN-763",
+      "path": "authors/macrobius/works/in-somnium-scipionis-commentarii/digiliblt-open-763/la-tei.xml.gz",
+      "sha256": "76329b380ce7eba81871617df223f3e8b44e0b0d5c43c7790f84bd8a9024e63e",
+      "licence": "LicenseRef-CC-BY-NC-SA-2.5-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-764",
+      "handle": "20.500.11752/OPEN-764",
+      "path": "authors/macrobius/works/saturnalia/digiliblt-open-764/la-tei.xml.gz",
+      "sha256": "f338004a560d1a442d8d7a608e05f2756b357de624ee9b4168cf6da3a6629887",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-771",
+      "handle": "20.500.11752/OPEN-771",
+      "path": "authors/martianus-capella/works/de-nuptiis-philologiae-et-mercurii/digiliblt-open-771/la-tei.xml.gz",
+      "sha256": "d85397ffeb46ab245c9983c0cf342cacfe31b8f73f15d83bbdad22efb94b228c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-580",
+      "handle": "20.500.11752/OPEN-580",
+      "path": "authors/aphtonius-marius-victorinus-ps/works/de-metris-horatianis/digiliblt-open-580/la-tei.xml.gz",
+      "sha256": "2e123e03719534200463a43883ef1869d501918457852e4769f073bd5d0d70d9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-588",
+      "handle": "20.500.11752/OPEN-588",
+      "path": "authors/aphthonius-marius-victorinus-ps/works/de-metris-omnibus/digiliblt-open-588/la-tei.xml.gz",
+      "sha256": "66530f32622907df8fd33c6fac086ecad8d5c97dc0ac21a590eb865e19664acb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-769",
+      "handle": "20.500.11752/OPEN-769",
+      "path": "authors/marius-victorinus/works/explanationes-in-rhetoricam-ciceronis/digiliblt-open-769/la-tei.xml.gz",
+      "sha256": "f91a513bd454446a2dfead56a86ec95f487d0ddc0e5d48faa9fab639b40d8249",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-770",
+      "handle": "20.500.11752/OPEN-770",
+      "path": "authors/marius-victorinus/works/ars/digiliblt-open-770/la-tei.xml.gz",
+      "sha256": "f3f69d9918f69938559cfc83fb41ca361b623eaef3d79458c83b4ecec57a6e82",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-773",
+      "handle": "20.500.11752/OPEN-773",
+      "path": "authors/maximus-victorinus/works/de-ratione-metrorum/digiliblt-open-773/la-tei.xml.gz",
+      "sha256": "612fdc5d609903c057f3fd2ccb79d617e374c414fcf3ee5b673890d12a7a320e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-784",
+      "handle": "20.500.11752/OPEN-784",
+      "path": "authors/anonymous/works/victorini-siue-palaemonis-ars/digiliblt-open-784/la-tei.xml.gz",
+      "sha256": "11a72d335afd464a2d368cf67b44033a5f67878326997999f33b263dddb83ec1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-897",
+      "handle": "20.500.11752/OPEN-897",
+      "path": "authors/victorinus-ps/works/fragmentum-de-soloecismo-et-barbarismo/digiliblt-open-897/la-tei.xml.gz",
+      "sha256": "de7c86b5ba0f45bb6248fab52c0b01cf7eea1861eed6c20f9a61b78d6e9aeac7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-844",
+      "handle": "20.500.11752/OPEN-844",
+      "path": "authors/priscianus/works/institutio-de-nomine-et-pronomine-et-uerbo/digiliblt-open-844/la-tei.xml.gz",
+      "sha256": "3afefe68124e135b394d781879eda18f9f17cfa13be7c45b86fce159a8fce364",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-845",
+      "handle": "20.500.11752/OPEN-845",
+      "path": "authors/priscianus/works/libri-minores-de-arte-metrica-de-metris-terentii-de-figuris-numerorum-epistula-ad-symmachum-praexerc-0a72bf3b04ea/digiliblt-open-845/la-tei.xml.gz",
+      "sha256": "ec97c13f4a9ec1d55fcc70436c252b9c0b42a614af1fcc38efcf8a494c1512f8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-846",
+      "handle": "20.500.11752/OPEN-846",
+      "path": "authors/priscianus/works/partitiones/digiliblt-open-846/la-tei.xml.gz",
+      "sha256": "e69071e99235768e6d8c1449bf26d0ec45b4efa637c85de73db0b85ff8d31ee8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-847",
+      "handle": "20.500.11752/OPEN-847",
+      "path": "authors/priscianus/works/institutiones-siue-ars/digiliblt-open-847/la-tei.xml.gz",
+      "sha256": "57d5a412d4b632456771c6c527b52ff5650d904d82dda3310a00fa091ac4e136",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-848",
+      "handle": "20.500.11752/OPEN-848",
+      "path": "authors/anonymous/works/priscianus-de-accentibus/digiliblt-open-848/la-tei.xml.gz",
+      "sha256": "36ca2663f5f958a23e28508b7068ab2853731d01e7391f90c8a0bbaeea5240bf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-887",
+      "handle": "20.500.11752/OPEN-887",
+      "path": "authors/theodorus-priscianus/works/euporiston-libri-iii/digiliblt-open-887/la-tei.xml.gz",
+      "sha256": "ba79b168583dff3397a14de42e671ed7ede1fe51770053e78b755a28b9d0b784",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-888",
+      "handle": "20.500.11752/OPEN-888",
+      "path": "authors/theodorus-priscianus/works/libri-de-physicis-fragmentum/digiliblt-open-888/la-tei.xml.gz",
+      "sha256": "5f208686c307ca1de4a1207be20832f6dfce48258fd2c4bb51d41d1715becaa1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-889",
+      "handle": "20.500.11752/OPEN-889",
+      "path": "authors/priscianus-theodorus-ps/works/additamenta-ad-theodorum-priscianum/digiliblt-open-889/la-tei.xml.gz",
+      "sha256": "9e8b071cc3417ad9458d0326bf8e4f26bde2d494b667455649e78e7a0e5348dd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-890",
+      "handle": "20.500.11752/OPEN-890",
+      "path": "authors/theodorus-priscianus-ps/works/de-simplici-medicina-liber/digiliblt-open-890/la-tei.xml.gz",
+      "sha256": "2238e5c8bf07da5d7ea0994deb08f518f6bd38b7dba085bafb7956c1976b2e96",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-891",
+      "handle": "20.500.11752/OPEN-891",
+      "path": "authors/theodorus-priscianus-ps/works/de-uesicae-uitiis-capitulum/digiliblt-open-891/la-tei.xml.gz",
+      "sha256": "943b110860e3b604cc8525db958d275cc786a634d3ad871a09a393b5cd06d44f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-663",
+      "handle": "20.500.11752/OPEN-663",
+      "path": "authors/donatus-aelius/works/excerpta-de-comoedia/digiliblt-open-663/la-tei.xml.gz",
+      "sha256": "cabb23b726e183e4f0ec360622b8c055f9ddecd5b79d47bf1b54b270c35d1bb1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-664",
+      "handle": "20.500.11752/OPEN-664",
+      "path": "authors/aelius-donatus/works/epistula-ad-munatium/digiliblt-open-664/la-tei.xml.gz",
+      "sha256": "4c0827cd5a054e411638d87fcad21aefdf3d2ca3a8454a9db37dc4d19624e4df",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-665",
+      "handle": "20.500.11752/OPEN-665",
+      "path": "authors/aelius-donatus/works/praefatio-comm-in-verg-eclogas/digiliblt-open-665/la-tei.xml.gz",
+      "sha256": "df0f1780c83628a5a2c15e74be485d541cf1736a442afadd88e64a70986a6b51",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-667",
+      "handle": "20.500.11752/OPEN-667",
+      "path": "authors/aelius-donatus/works/vita-vergilii/digiliblt-open-667/la-tei.xml.gz",
+      "sha256": "f44f2cdd66a7cf187a0ead60c95e4ca5a47d45e08339468a95eadce6b83c2cb6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-668",
+      "handle": "20.500.11752/OPEN-668",
+      "path": "authors/donatus-aelius/works/ars-maior/digiliblt-open-668/la-tei.xml.gz",
+      "sha256": "dcc7d6ea0ed9a0074701e93277db3dc40f66c0ab37c2a41cb7f8b8fe9f3a993c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-669",
+      "handle": "20.500.11752/OPEN-669",
+      "path": "authors/donatus-aelius/works/ars-minor/digiliblt-open-669/la-tei.xml.gz",
+      "sha256": "855318711d771975a5ed5a95fb35c7df33341a10a241b9c9049f275dfe487af6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-877",
+      "handle": "20.500.11752/OPEN-877",
+      "path": "authors/anonymous/works/servius-centimeter/digiliblt-open-877/la-tei.xml.gz",
+      "sha256": "b037ad8e74d7b30d28074c8140cb14b0a310006fb3ff23fbe6f8d107dac084e1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-809",
+      "handle": "20.500.11752/OPEN-809",
+      "path": "authors/seruius/works/de-finalibus/digiliblt-open-809/la-tei.xml.gz",
+      "sha256": "5604dbc79718f8180c1ef06827f6b7fd033755237a22b43c8e8464a4c8f302f4",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-810",
+      "handle": "20.500.11752/OPEN-810",
+      "path": "authors/seruius/works/de-metris-horatii/digiliblt-open-810/la-tei.xml.gz",
+      "sha256": "2fab6f4a64523c5f58db1e2e83f6f0796b5d1d3aeb26d405a6e1fbb63f816cd8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-811",
+      "handle": "20.500.11752/OPEN-811",
+      "path": "authors/seruius/works/in-donati-artem-maiorem/digiliblt-open-811/la-tei.xml.gz",
+      "sha256": "b05968d13fdd80b7a8430a772db5709acd6a4d7643419a1b72190aab9a862257",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-812",
+      "handle": "20.500.11752/OPEN-812",
+      "path": "authors/seruius/works/in-donati-artem-minorem/digiliblt-open-812/la-tei.xml.gz",
+      "sha256": "b6e50a17a0cdbe26b83cb30366472de49e08d3fec222df720cb5857e265985f1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-876",
+      "handle": "20.500.11752/OPEN-876",
+      "path": "authors/seruius/works/commentarius-in-vergilii-aeneidos-libros/digiliblt-open-876/la-tei.xml.gz",
+      "sha256": "14f7e15106b2db34a9c0e9bfbf677a89ecaf75db8783805dc67128fee61a542c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-940",
+      "handle": "20.500.11752/OPEN-940",
+      "path": "authors/seruius/works/vita-vergilii/digiliblt-open-940/la-tei.xml.gz",
+      "sha256": "8200332e6110f26ad3fadcb447005c9577ab782914923b5a20eb251e53e92f39",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-591",
+      "handle": "20.500.11752/OPEN-591",
+      "path": "authors/augustinus-aurelius/works/de-rhetorica/digiliblt-open-591/la-tei.xml.gz",
+      "sha256": "d9bc320473152a5f26900d574564255cc8f4fb84eb9a0ca91e65fe0585cb2aef",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-945",
+      "handle": "20.500.11752/OPEN-945",
+      "path": "authors/anonymous/works/augustini-ars-breuiata/digiliblt-open-945/la-tei.xml.gz",
+      "sha256": "c09201328f8b5ec5551b1e4bb2f08b0e94afa15adda7d8b1de46922d055e91ed",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-946",
+      "handle": "20.500.11752/OPEN-946",
+      "path": "authors/ps-aurelius-augustinus/works/regulae/digiliblt-open-946/la-tei.xml.gz",
+      "sha256": "11baa064b757fafd25df4d0308da5c9099a3699b6677ddda209acc16bf74a3c9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-868",
+      "handle": "20.500.11752/OPEN-868",
+      "path": "authors/anonymous/works/scholia-in-orationes-ciceronis-codicum-cluniacensis-498-et-ambrosiani-c-29/digiliblt-open-868/la-tei.xml.gz",
+      "sha256": "53730fa37770e7a582dc10783fb2eb4bcfe19b02d28ef985f3a34e6cd0efdae5",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-915",
+      "handle": "20.500.11752/OPEN-915",
+      "path": "authors/anonymous/works/scholia-in-orationes-ciceronis-codicis-rescripti-bobiensis-ambrosiana-recentiora/digiliblt-open-915/la-tei.xml.gz",
+      "sha256": "d70de72e57b2e741b1e85d5b8989101999e0a3b723723c9326967d9c93597bda",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-744",
+      "handle": "20.500.11752/OPEN-744",
+      "path": "authors/isidorus/works/chronica/digiliblt-open-744/la-tei.xml.gz",
+      "sha256": "5b36a47ab9c0a06bf1ac43f3082ce2f523281d0b5b92a89c36b398ef108e728c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-745",
+      "handle": "20.500.11752/OPEN-745",
+      "path": "authors/isidorus/works/dedicatio-historiarum-gothorum-vandalorum-sueborum-ad-sisenandum-regem/digiliblt-open-745/la-tei.xml.gz",
+      "sha256": "9f3464c132d1e76936d0214fe9f0986176784983b0f46a49e7a4b7232ef9c3f6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-746",
+      "handle": "20.500.11752/OPEN-746",
+      "path": "authors/isidorus-isidorus-hispalensis/works/historia-gothorum-vandalorum-sueborum/digiliblt-open-746/la-tei.xml.gz",
+      "sha256": "67b59a70ab9ba45afc22809d68029fc1efaf326d8ea8e86d19d270f3ae64a894",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-747",
+      "handle": "20.500.11752/OPEN-747",
+      "path": "authors/isidorus/works/de-uiris-illustribus-urbis-romae/digiliblt-open-747/la-tei.xml.gz",
+      "sha256": "09fb690b31e53af2f7d8b059ca2d03b81880bdc0056ed3eff2dda3fba5f9ae77",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-922",
+      "handle": "20.500.11752/OPEN-922",
+      "path": "authors/anonymous/works/epistola-alexandri-ad-aristotelem/digiliblt-open-922/la-tei.xml.gz",
+      "sha256": "07ee2e6f75752ea22cf1519188fb7741695449f6d7503b1b63f8cb9b9558966f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-582",
+      "handle": "20.500.11752/OPEN-582",
+      "path": "authors/anonymus/works/altercatio-hadriani-augusti-et-epicteti-philosophi/digiliblt-open-582/la-tei.xml.gz",
+      "sha256": "898d5878c55cafa5382865c538fc2383aeb2a296ccdebe090b7f3b958485542a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-679",
+      "handle": "20.500.11752/OPEN-679",
+      "path": "authors/anonymous/works/excerpta-rhetorica-e-codice-parisino-7530-edita/digiliblt-open-679/la-tei.xml.gz",
+      "sha256": "6f265cbf8a6f43614dc6311b5982b811b0ce101f8a0d5e33831675fc7d327b27",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-687",
+      "handle": "20.500.11752/OPEN-687",
+      "path": "authors/fortunatianus-consultus/works/ars-rhetorica/digiliblt-open-687/la-tei.xml.gz",
+      "sha256": "086807173d9921f827cedfaec54232da81a00f08755624c80fa0e6ac7f8c8a6d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-728",
+      "handle": "20.500.11752/OPEN-728",
+      "path": "authors/grillius/works/commentum-in-ciceronis-rhetorica/digiliblt-open-728/la-tei.xml.gz",
+      "sha256": "dc27685bccb4dc10cdae1574f72f8218b78eab8757c9d8f978d950253f42bfdd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-754",
+      "handle": "20.500.11752/OPEN-754",
+      "path": "authors/iulius-severianus/works/praecepta-artis-rhetoricae/digiliblt-open-754/la-tei.xml.gz",
+      "sha256": "8825f221b3e0ab7cb52eed7b292221a89801294c94f739c5c2c2bf9023565e73",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-756",
+      "handle": "20.500.11752/OPEN-756",
+      "path": "authors/iulius-victor/works/ars-rhetorica/digiliblt-open-756/la-tei.xml.gz",
+      "sha256": "ee6b91b309f30340f4ba3bc6cdbdf7b17f1549ee67753a5b1214961eda1887ef",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-598",
+      "handle": "20.500.11752/OPEN-598",
+      "path": "authors/asper-aemilius/works/grammatica-vergiliana/digiliblt-open-598/la-tei.xml.gz",
+      "sha256": "8cc5b43078bcb641a13e310831bf6223617e6178c5f2c4b2a9233c1dfdc689fa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-599",
+      "handle": "20.500.11752/OPEN-599",
+      "path": "authors/asper-ps/works/ars-grammatica/digiliblt-open-599/la-tei.xml.gz",
+      "sha256": "f4841a35db19d1757257a2b81537996be9d5efcce3e29c9d776ae794ff3b0e99",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-635",
+      "handle": "20.500.11752/OPEN-635",
+      "path": "authors/charisius-flauius-sosipater/works/ars-grammatica/digiliblt-open-635/la-tei.xml.gz",
+      "sha256": "8f5ab5051c4d92897865a2860cf53b11aa00468865c0977e8eaf35395df6433a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-637",
+      "handle": "20.500.11752/OPEN-637",
+      "path": "authors/cledonius/works/ars-grammatica/digiliblt-open-637/la-tei.xml.gz",
+      "sha256": "237952f76d5d7ca1f10b531a991d9b6f652d31b6c0a7178b77976f6a37e86d3d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-658",
+      "handle": "20.500.11752/OPEN-658",
+      "path": "authors/diomedes/works/ars-grammatica/digiliblt-open-658/la-tei.xml.gz",
+      "sha256": "ba1628ac8b689e22ef5a2c64685e121151e3fe0c30fa920b8c0d23706f41463c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-670",
+      "handle": "20.500.11752/OPEN-670",
+      "path": "authors/dositheus/works/ars-grammatica/digiliblt-open-670/la-tei.xml.gz",
+      "sha256": "393f069ecdd8bd59a14f07b3d40b527071d230398a93d36d9d9805c25dfcda35",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-855",
+      "handle": "20.500.11752/OPEN-855",
+      "path": "authors/sacerdos-marius-plotius/works/artes-grammaticae/digiliblt-open-855/la-tei.xml.gz",
+      "sha256": "396f72c00e2780d9c167d966ce38687904302921eb4e3c4ff8e17db94126c60f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-875",
+      "handle": "20.500.11752/OPEN-875",
+      "path": "authors/ps-sergius/works/de-arte-grammatica/digiliblt-open-875/la-tei.xml.gz",
+      "sha256": "ba8f282eb66ca8beaf36e84a25dc1470fcca895b0a7f8e360be11d1f640c11dc",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-822",
+      "handle": "20.500.11752/OPEN-822",
+      "path": "authors/anonymous/works/consultatio-veteris-cuiusdam-iurisconsulti/digiliblt-open-822/la-tei.xml.gz",
+      "sha256": "63875ae5315d720fbb86e3e477cf4fad68c205770e27f599c535f7e7982fcaf4",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-579",
+      "handle": "20.500.11752/OPEN-579",
+      "path": "authors/agennius-vrbicus/works/de-controuersiis-agrorum/digiliblt-open-579/la-tei.xml.gz",
+      "sha256": "93e9f4760afd524b77e8867f20fb59af54758c1d0abe53f7dd31eb0858b5b0ec",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-581",
+      "handle": "20.500.11752/OPEN-581",
+      "path": "authors/agroecius/works/ars-de-orthographia/digiliblt-open-581/la-tei.xml.gz",
+      "sha256": "ec8a572878a1257eeca6f3cd4231a4ad355ab3e32d55f6eee2c180c0e7a8c5f8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-583",
+      "handle": "20.500.11752/OPEN-583",
+      "path": "authors/anonymous/works/asclepius/digiliblt-open-583/la-tei.xml.gz",
+      "sha256": "7ed6460eb732b5825906a7c5e2cfd6e306dab342480caddd3955546d65f64d35",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-585",
+      "handle": "20.500.11752/OPEN-585",
+      "path": "authors/lucius-ampelius/works/liber-memorialis/digiliblt-open-585/la-tei.xml.gz",
+      "sha256": "2ab0f8fff9fc3434bda97ef71e81df97e4799d99e58dd52a1663df09c222eee3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-590",
+      "handle": "20.500.11752/OPEN-590",
+      "path": "authors/apicius/works/de-re-coquinaria/digiliblt-open-590/la-tei.xml.gz",
+      "sha256": "fc5af6784f555745b391c6d2909b3c9b15bd0c45173a9bfb4445beabd18aec25",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-592",
+      "handle": "20.500.11752/OPEN-592",
+      "path": "authors/sextus-aurelius-victor/works/liber-de-caesaribus/digiliblt-open-592/la-tei.xml.gz",
+      "sha256": "12cac033e961c04a712991713ec5d81dce40cdbba184efed82b204afc5781d0d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-593",
+      "handle": "20.500.11752/OPEN-593",
+      "path": "authors/aurelius-victor-ps/works/epitome-de-caesaribus/digiliblt-open-593/la-tei.xml.gz",
+      "sha256": "f412b21228209901d5a906fbb95e5fc7b0b3469f9b471ef5233d81e8006515fa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-594",
+      "handle": "20.500.11752/OPEN-594",
+      "path": "authors/aurelius-victor-ps/works/liber-de-uiris-illustribus-urbis-romae/digiliblt-open-594/la-tei.xml.gz",
+      "sha256": "89937f533cb9ae6a5660ffc61d538200f4a00fb1e8c1522ad6f30178200fe603",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-595",
+      "handle": "20.500.11752/OPEN-595",
+      "path": "authors/aurelius-victor-ps/works/origo-gentis-romanae/digiliblt-open-595/la-tei.xml.gz",
+      "sha256": "60ac70504480f6b51882a85d00d8c0f75ad1742bd8459cf8f3ddc2b8ea2ec08b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-597",
+      "handle": "20.500.11752/OPEN-597",
+      "path": "authors/arusianus-messius/works/exempla-elocutionum/digiliblt-open-597/la-tei.xml.gz",
+      "sha256": "8c4a5ad44da78384a0a38b2ceee8bddaa1373d727417b115627e91c6379f083d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-601",
+      "handle": "20.500.11752/OPEN-601",
+      "path": "authors/ausonius/works/gratiarum-actio/digiliblt-open-601/la-tei.xml.gz",
+      "sha256": "23ba57ce86892b92f627b16c5026272148fc6808bf5b8b95a172f4b5a4ce6503",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-602",
+      "handle": "20.500.11752/OPEN-602",
+      "path": "authors/ausonius/works/cento-nuptialis-epistula-praef/digiliblt-open-602/la-tei.xml.gz",
+      "sha256": "74063bf77018bb347f59c235cb5efa880f87e171651547be6c49eb7e311a6b5e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-619",
+      "handle": "20.500.11752/OPEN-619",
+      "path": "authors/caelius-aurelianus/works/de-salutaribus-praeceptis/digiliblt-open-619/la-tei.xml.gz",
+      "sha256": "41dd8c53f9706907c7f8ad20c4cb287f74fdf09da67de7cde9bc3564fc57857f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-620",
+      "handle": "20.500.11752/OPEN-620",
+      "path": "authors/caelius-aurelianus/works/de-speciali-significatione-diaeticarum-passionum/digiliblt-open-620/la-tei.xml.gz",
+      "sha256": "fa521c3569dfd0fab375c7b7056d254b136d7b5af175ad42325e04bd83017553",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-621",
+      "handle": "20.500.11752/OPEN-621",
+      "path": "authors/caelius-aurelianus-mustio/works/gynaeciorum-sorani-e-graeco-uersorum-et-retractatorum-quae-exstant/digiliblt-open-621/la-tei.xml.gz",
+      "sha256": "c73d4dd5801c487099f962aaf1723614563b82aa5cfee33485ed86cf331357c9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-622",
+      "handle": "20.500.11752/OPEN-622",
+      "path": "authors/caelius-aurelianus/works/fragmenta-de-gynaeciis-sorani/digiliblt-open-622/la-tei.xml.gz",
+      "sha256": "3e39cda95879f1543d15a3497eb0034c8ddcc78da16d95b82d5fe733fc4d3995",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-623",
+      "handle": "20.500.11752/OPEN-623",
+      "path": "authors/caelius-aurelianus/works/celerum-passionum-libri-iii/digiliblt-open-623/la-tei.xml.gz",
+      "sha256": "5bed4395c354092b0e8a1e036cbf90183e69a127be68531af00407ea714544f1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-624",
+      "handle": "20.500.11752/OPEN-624",
+      "path": "authors/caelius-aurelianus/works/tardarum-passionum-libri-v/digiliblt-open-624/la-tei.xml.gz",
+      "sha256": "9bd15d5a18b85621f4c6074037b935cdc929c2b73dc0716d16047a5cb61246bf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-625",
+      "handle": "20.500.11752/OPEN-625",
+      "path": "authors/calpurnius-flaccus/works/declamationum-excerpta/digiliblt-open-625/la-tei.xml.gz",
+      "sha256": "2df53e0643545ec83ed27f7f6f3b34628b9a708aeb431581128340dc48324ce4",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-631",
+      "handle": "20.500.11752/OPEN-631",
+      "path": "authors/cassius-felix/works/de-medicina/digiliblt-open-631/la-tei.xml.gz",
+      "sha256": "5a7b30029aa29cfa6626cbe044df621254f288cbfdeb7afb2873ec7ac3402944",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-634",
+      "handle": "20.500.11752/OPEN-634",
+      "path": "authors/marcus-cetius-faventinus/works/artis-architectonicae-priuatis-usibus-adbreuiatus-liber/digiliblt-open-634/la-tei.xml.gz",
+      "sha256": "0363404721bb19e6bb0f6e5525ba238aa0847da44232a71d3e8f4ea8bac49123",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-636",
+      "handle": "20.500.11752/OPEN-636",
+      "path": "authors/chronographus-anni-cccliv-furius-dionysius-filocalus/works/chronica/digiliblt-open-636/la-tei.xml.gz",
+      "sha256": "bc1fd70079062829b719261af0b43d3e91158a638fe244919b29690289a23157",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-641",
+      "handle": "20.500.11752/OPEN-641",
+      "path": "authors/consentius/works/de-nomine-et-uerbo/digiliblt-open-641/la-tei.xml.gz",
+      "sha256": "75481e905b6608bfa6fc129d23024236eb9db942400c08049dea0515cc534496",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-642",
+      "handle": "20.500.11752/OPEN-642",
+      "path": "authors/consentius/works/de-barbarismis-et-metaplasmis/digiliblt-open-642/la-tei.xml.gz",
+      "sha256": "52c88c4eb65872e5a0db05714a37f720db08f3cec0348d2ff5ee02f2399d4a9d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-646",
+      "handle": "20.500.11752/OPEN-646",
+      "path": "authors/dares-phrygius/works/de-excidio-troiae-historia/digiliblt-open-646/la-tei.xml.gz",
+      "sha256": "4926bcaa71e234649e83f17fe46bb2e24a06b16aaa5eb57b089d9f5eaae490f2",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-662",
+      "handle": "20.500.11752/OPEN-662",
+      "path": "authors/sergius-ps/works/explanationes-in-artem-donati/digiliblt-open-662/la-tei.xml.gz",
+      "sha256": "1e04af1e86f4879fc7d912016376299aa12f9aa14adc2b15c3b9fdc59ff6f185",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-672",
+      "handle": "20.500.11752/OPEN-672",
+      "path": "authors/emporius-rhetor/works/de-ethopoeia/digiliblt-open-672/la-tei.xml.gz",
+      "sha256": "6e5ab69120e21fcba9b2a07111304ae65cf471c3561ef6db6c75007355f05cef",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-674",
+      "handle": "20.500.11752/OPEN-674",
+      "path": "authors/eugraphius/works/commentum-terentii/digiliblt-open-674/la-tei.xml.gz",
+      "sha256": "11250c373c986aad79d0ec5c8a3e961ffb7467bbc614e1096bea677fe48e3f47",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-675",
+      "handle": "20.500.11752/OPEN-675",
+      "path": "authors/eutropius/works/breuiarium-ab-urbe-condita/digiliblt-open-675/la-tei.xml.gz",
+      "sha256": "129e5e2f0f745c07ea1443ccacc4d1cf4a443e7d70122169d1cbcc31c715188e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-677",
+      "handle": "20.500.11752/OPEN-677",
+      "path": "authors/euantius/works/de-comoedia-uel-de-fabula/digiliblt-open-677/la-tei.xml.gz",
+      "sha256": "12f49eed82fdefc3601f0dd93dcae8e9fd1e75fd4001d61cf88363fbc3bcebc8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-680",
+      "handle": "20.500.11752/OPEN-680",
+      "path": "authors/anonymous/works/expositio-totius-mundi-et-gentium/digiliblt-open-680/la-tei.xml.gz",
+      "sha256": "9249a78b5da51f4170f9a3ce06cf90029a8ba81742366fc18ebabb31b9368f10",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-681",
+      "handle": "20.500.11752/OPEN-681",
+      "path": "authors/iulius-exuperantius/works/opusculum/digiliblt-open-681/la-tei.xml.gz",
+      "sha256": "119d91c0116a23c95dfcedae10f5d4459ca4ca83193ecb22cd7d96f8b53ea06f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-682",
+      "handle": "20.500.11752/OPEN-682",
+      "path": "authors/favonius-eulogius/works/disputatio-de-somnio-scipionis/digiliblt-open-682/la-tei.xml.gz",
+      "sha256": "9440db2f2c29f10c3dd482be6018b9311aa5d191d4a51c311012314aecb6459d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-683",
+      "handle": "20.500.11752/OPEN-683",
+      "path": "authors/rufius-festus/works/breuiarium/digiliblt-open-683/la-tei.xml.gz",
+      "sha256": "80a7be36a590f47e5724c56480924f5be687cbe43bb62a201dd9ef26e25a4825",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-684",
+      "handle": "20.500.11752/OPEN-684",
+      "path": "authors/festus-sextus-pompeius-festus/works/pauli-diaconi-epitome/digiliblt-open-684/la-tei.xml.gz",
+      "sha256": "e6cbb91f324bbcdcf6e335561a32fa69b38265278e6140daebe9293fde1f587c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-688",
+      "handle": "20.500.11752/OPEN-688",
+      "path": "authors/atilius-fortunatianus/works/de-metris-horatianis/digiliblt-open-688/la-tei.xml.gz",
+      "sha256": "9b9016b0a7e44ddb7e2d85dfc57e178b47ebcae8414e68af7b5c4831c460be8c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-717",
+      "handle": "20.500.11752/OPEN-717",
+      "path": "authors/fulgentius-fabius-planciades-fulgentius/works/de-aetatibus-mundi-et-hominis/digiliblt-open-717/la-tei.xml.gz",
+      "sha256": "c413e1beef28bbc6e4d0843a13306138528ef97a3bf1cf51f8b03d0944569f87",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-718",
+      "handle": "20.500.11752/OPEN-718",
+      "path": "authors/fulgentius-fabius-planciades-fulgentius/works/expositio-sermonum-antiquorum/digiliblt-open-718/la-tei.xml.gz",
+      "sha256": "45b011f9c1f9de475d6793311ef2f7596c2a8067a8db3503c6e548cf16657f35",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-719",
+      "handle": "20.500.11752/OPEN-719",
+      "path": "authors/fulgentius-fabius-planciades-fulgentius/works/expositio-vergilianae-continentiae/digiliblt-open-719/la-tei.xml.gz",
+      "sha256": "374aba33095669715c93d2b5ac2127f0757129af51f6e6f25770a5c5248f9afd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-720",
+      "handle": "20.500.11752/OPEN-720",
+      "path": "authors/fulgentius-fabius-planciades-fulgentius/works/mythologiarum-libri/digiliblt-open-720/la-tei.xml.gz",
+      "sha256": "3ed3b114d3435c0ab1567d177c46709e70240c02856989befe0de1f669cd5607",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-721",
+      "handle": "20.500.11752/OPEN-721",
+      "path": "authors/fulgentius-ps/works/fulgentii-ut-fingitur-planciadis-super-thebaiden-commentariolum/digiliblt-open-721/la-tei.xml.gz",
+      "sha256": "3d3432f785c25a5a01acb9218f4e2dbec0e5e73bab057e92b319e9862cfda02a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-722",
+      "handle": "20.500.11752/OPEN-722",
+      "path": "authors/gargilius-martialis/works/medicinae-ex-holeribus-et-pomis/digiliblt-open-722/la-tei.xml.gz",
+      "sha256": "8ddadfcdcbf0f64677764fb1930f7c0eac25cd40ceab5c628130f6a3dbcc940e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-723",
+      "handle": "20.500.11752/OPEN-723",
+      "path": "authors/gargilius-martialis-dub/works/curae-boum-ex-corpore-gargili-martialis/digiliblt-open-723/la-tei.xml.gz",
+      "sha256": "6d80532e930d9da16929b504e8967bf8cb8cef9f3c213a0d0b85aa6a2869085a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-724",
+      "handle": "20.500.11752/OPEN-724",
+      "path": "authors/gargilius-martialis/works/de-hortis/digiliblt-open-724/la-tei.xml.gz",
+      "sha256": "9829a39544eb51644128bc657c96a214707bd8049df36c819199ef023e7c65d5",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-725",
+      "handle": "20.500.11752/OPEN-725",
+      "path": "authors/gargilius-martialis-ps/works/fragmenta/digiliblt-open-725/la-tei.xml.gz",
+      "sha256": "2a293995522020477e388896ec85976fd9e004ae42bd7a05f6245f183c6fb98d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-727",
+      "handle": "20.500.11752/OPEN-727",
+      "path": "authors/granius-licinianus/works/reliquiae/digiliblt-open-727/la-tei.xml.gz",
+      "sha256": "124510406605586861887464cff1823241d2b9f0d2d1e2821f4151b150083ca6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-738",
+      "handle": "20.500.11752/OPEN-738",
+      "path": "authors/anonymous/works/incerti-auctoris-tractatus-de-adtributis-personae-et-negotio-siue-commentarius-in-ciceronis-de-inuentione/digiliblt-open-738/la-tei.xml.gz",
+      "sha256": "3e73b1b39cf6abd1bd087c49e234bada5963f4039c5783e42de9df9bde6a8135",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-748",
+      "handle": "20.500.11752/OPEN-748",
+      "path": "authors/honorius/works/cosmographia/digiliblt-open-748/la-tei.xml.gz",
+      "sha256": "084f42825b215a643dbca5227ddb5f368f9d6d6f48a735c73e284f7884821c1e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-749",
+      "handle": "20.500.11752/OPEN-749",
+      "path": "authors/iulius-paris/works/epitoma-iulius-paris/digiliblt-open-749/la-tei.xml.gz",
+      "sha256": "bb6d29b5fc58c1c90990451445653d6558dc7e75443c6cc0703d1b73f9683143",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-750",
+      "handle": "20.500.11752/OPEN-750",
+      "path": "authors/iulius-romanus/works/liber-de-aduerbio-in-charisio/digiliblt-open-750/la-tei.xml.gz",
+      "sha256": "8696c24d244f60da24aca73aa4fd00d9b206a6264d10d19d72fc9068e11cb0cf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-751",
+      "handle": "20.500.11752/OPEN-751",
+      "path": "authors/iulius-rufinianus/works/de-figuris-sententiarum-et-elocutionis/digiliblt-open-751/la-tei.xml.gz",
+      "sha256": "01c44fa1af9f6db4692b6464b3fc7ac113930daf861aea6ae8695f68003a855d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-752",
+      "handle": "20.500.11752/OPEN-752",
+      "path": "authors/iulius-rufinianus-ps/works/de-schematis-dianoeas/digiliblt-open-752/la-tei.xml.gz",
+      "sha256": "57164aa04c8a414d8b2e8eb5b3142a3a354d48a750dce640ba6b173efbaddc09",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-753",
+      "handle": "20.500.11752/OPEN-753",
+      "path": "authors/iulius-rufinianus-ps/works/de-schematis-lexeos/digiliblt-open-753/la-tei.xml.gz",
+      "sha256": "ff051ded8c577ff43d721b7e3910e660e14564f294a7063a38774f8ce13d8153",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-757",
+      "handle": "20.500.11752/OPEN-757",
+      "path": "authors/marcus-iunianus-iustinus/works/epitoma-historiarum-philippicarum/digiliblt-open-757/la-tei.xml.gz",
+      "sha256": "2eb87c5078f239ba685f23fab49945af7f409e4fb55752975fe938a0c738e452",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-758",
+      "handle": "20.500.11752/OPEN-758",
+      "path": "authors/cornelius-labeo/works/testimonia-et-fragmenta-cornelius-labeo/digiliblt-open-758/la-tei.xml.gz",
+      "sha256": "7702e0eb355c400345c36ecccfb799e7d7e3c52cac6a73111346e282c3e89516",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-759",
+      "handle": "20.500.11752/OPEN-759",
+      "path": "authors/lactantius-placidus/works/in-statii-thebaida-commentum/digiliblt-open-759/la-tei.xml.gz",
+      "sha256": "7690f20a2e345bf47bfbf5d7335f3722f55f2eba5969be54124da3bfec86c660",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-760",
+      "handle": "20.500.11752/OPEN-760",
+      "path": "authors/lactantius-placidus-ps/works/glossae/digiliblt-open-760/la-tei.xml.gz",
+      "sha256": "6c0647e7adbd21a9c678b7ae9dc85b3e7714c0bc6421acdf77fba1c9715953dc",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-765",
+      "handle": "20.500.11752/OPEN-765",
+      "path": "authors/anonymous/works/mallius-theodorus-de-metris/digiliblt-open-765/la-tei.xml.gz",
+      "sha256": "3cd7f8bf4e113aa056f819393f876eb11a355ca64d63e0fc06d06a5bd566f8d7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-772",
+      "handle": "20.500.11752/OPEN-772",
+      "path": "authors/martyrius/works/de-b-muta-et-u-uocali/digiliblt-open-772/la-tei.xml.gz",
+      "sha256": "c606ee9b756f65faad592202143fe2fd6f0230cc7ec225019d737402bba2ad07",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-774",
+      "handle": "20.500.11752/OPEN-774",
+      "path": "authors/merobaudes-flavius-merobaudes/works/fragmenta-panegyrici-prosa-conscripti/digiliblt-open-774/la-tei.xml.gz",
+      "sha256": "ced2bd1044c4701cacd3c020c4f32470be24c82520c84359d3758272ee345d92",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-775",
+      "handle": "20.500.11752/OPEN-775",
+      "path": "authors/antonius-musa/works/de-herba-uettonica-liber/digiliblt-open-775/la-tei.xml.gz",
+      "sha256": "3044f44cf98a0af6b36398235756fc2702646b6ac5bfe0c7410cd32daaf28e5b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-777",
+      "handle": "20.500.11752/OPEN-777",
+      "path": "authors/ianuarius-nepotianus/works/epitoma/digiliblt-open-777/la-tei.xml.gz",
+      "sha256": "80bc2102cb106bfe850a1e0f664ab229d348a4c6002699ccc07c6cb341e9cd58",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-778",
+      "handle": "20.500.11752/OPEN-778",
+      "path": "authors/nonius-marcellus/works/de-compendiosa-doctrina-libri-xx/digiliblt-open-778/la-tei.xml.gz",
+      "sha256": "b9d43be4f50e22184824aea3b545e34467dc8ad9c78207c14b3f111d17704f73",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-781",
+      "handle": "20.500.11752/OPEN-781",
+      "path": "authors/iulius-obsequens/works/prodigiorum-liber/digiliblt-open-781/la-tei.xml.gz",
+      "sha256": "a4bf3ff3824514ad2cae81124b83f708cc901a1f5a0c80e690bae72c12ae62f3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-785",
+      "handle": "20.500.11752/OPEN-785",
+      "path": "authors/palladius-rutilius-taurus-aemilianus/works/de-insitione/digiliblt-open-785/la-tei.xml.gz",
+      "sha256": "bca48fb015936272cf1daf6a9aa7e3a2f477ce8dab30659e76f200960af72eac",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-787",
+      "handle": "20.500.11752/OPEN-787",
+      "path": "authors/drepanius-latinus-pacatus/works/panegyricus-dictus-theodosio-imperatori-romae-a-389-p-chr/digiliblt-open-787/la-tei.xml.gz",
+      "sha256": "248f34e96e22cf83d1b7f484f9aa6ed6fc9074045659da51d7647b9f49e8b40f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-788",
+      "handle": "20.500.11752/OPEN-788",
+      "path": "authors/nazarius/works/panegyricus-dictus-constantino-imperatori-romae-a-321-p-chr/digiliblt-open-788/la-tei.xml.gz",
+      "sha256": "9e76a11de20c84c40fd7b25b0cfc06fb01ab40b79b0b54cb7df8b9586e594aeb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-789",
+      "handle": "20.500.11752/OPEN-789",
+      "path": "authors/mamertinus-claudius/works/panegyricus-dictus-iuliano-imperatori-constantinopoli-a-362-p-chr-gratiarum-actio-de-consulatu-suo/digiliblt-open-789/la-tei.xml.gz",
+      "sha256": "eb9e07be6842ee5a7d133fb65f429a0f2427e6c2654ed3f4ed5b5bdca53fbd11",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-793",
+      "handle": "20.500.11752/OPEN-793",
+      "path": "authors/eumenius/works/panegyricus-dictus-augustoduni-a-297-8-oratio-pro-instaurandis-scholis/digiliblt-open-793/la-tei.xml.gz",
+      "sha256": "321efccd19d0247016e9e9b692f8f39dd1b86cddeaf1951e6bf6066465584fe8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-799",
+      "handle": "20.500.11752/OPEN-799",
+      "path": "authors/pelagonius/works/ars-veterinaria/digiliblt-open-799/la-tei.xml.gz",
+      "sha256": "80a64e4cbd8a85b32a1e882520b9f5325614529f9bc6cc3863ec67fd71f416a6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-804",
+      "handle": "20.500.11752/OPEN-804",
+      "path": "authors/optatianus-porfyrius/works/epistula-porfyrii/digiliblt-open-804/la-tei.xml.gz",
+      "sha256": "8f77257d463d6b78bbf66ccb0e82270241f8e2d29661f2971ec0d91430734f4a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-816",
+      "handle": "20.500.11752/OPEN-816",
+      "path": "authors/vegetius-flauius-vegetius-renatus/works/de-curis-boum-epitoma/digiliblt-open-816/la-tei.xml.gz",
+      "sha256": "9e23e594a3ae14c74f3991ac597d13500f8310a7e67f0716ebe59a9ccadeb8ff",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-824",
+      "handle": "20.500.11752/OPEN-824",
+      "path": "authors/anonymous/works/iustiniani-institutiones/digiliblt-open-824/la-tei.xml.gz",
+      "sha256": "875555076b5181e81fd8577fb3924ed76f2764da55cc7bfb396a213bf7adb061",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-832",
+      "handle": "20.500.11752/OPEN-832",
+      "path": "authors/gaius/works/gai-institutionum-commentarii-quattuor/digiliblt-open-832/la-tei.xml.gz",
+      "sha256": "e349f69bfc4520121a2630947e933a684e28178e99852f9fbaf6317aa76d6e7b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-837",
+      "handle": "20.500.11752/OPEN-837",
+      "path": "authors/philargyrius-philagrius/works/explanationes-in-bucolica-vergilii/digiliblt-open-837/la-tei.xml.gz",
+      "sha256": "def3410531eeac2f931e1869cd051f6a1577900942fb5a7f043538c99b348466",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-842",
+      "handle": "20.500.11752/OPEN-842",
+      "path": "authors/plinius-secundus-iunior/works/de-medicina/digiliblt-open-842/la-tei.xml.gz",
+      "sha256": "d229b360e702d89d1e8f47dc189d8b7430bc52782083d25b21a61ed2db253eff",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-843",
+      "handle": "20.500.11752/OPEN-843",
+      "path": "authors/polemius-siluius/works/laterculus/digiliblt-open-843/la-tei.xml.gz",
+      "sha256": "7811516f7ec52d9b5f1c737becadc1cd976a1bd995033baac56b902cbf6c7eca",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-858",
+      "handle": "20.500.11752/OPEN-858",
+      "path": "authors/philargyrius-philagrius/works/scholia-in-verg-ecl-et-georg-bernensia/digiliblt-open-858/la-tei.xml.gz",
+      "sha256": "a26fb7d43c394a11fc17c21501338d347be1073ca9abd81e39829d99602fbb38",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-874",
+      "handle": "20.500.11752/OPEN-874",
+      "path": "authors/sergius/works/de-littera-de-syllaba-de-pedibus-de-accentibus-de-distinctione/digiliblt-open-874/la-tei.xml.gz",
+      "sha256": "cadd96a60d6351c80aa6eb4a39cc8c53432281839b440447328d1d7b88019972",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-879",
+      "handle": "20.500.11752/OPEN-879",
+      "path": "authors/iulius-solinus/works/collectanea-rerum-memorabilium/digiliblt-open-879/la-tei.xml.gz",
+      "sha256": "9d0b5343f19f4bbabd78020233a4ba297800f20d62758e691e2fd8f937710e35",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-880",
+      "handle": "20.500.11752/OPEN-880",
+      "path": "authors/sulpicius-victor/works/institutiones-oratoriae/digiliblt-open-880/la-tei.xml.gz",
+      "sha256": "9612ea1cdebc18b1ed3532629ba32dfa64e492586a63ab0635899476884834fa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-883",
+      "handle": "20.500.11752/OPEN-883",
+      "path": "authors/quintus-aurelius-symmachus/works/orationes/digiliblt-open-883/la-tei.xml.gz",
+      "sha256": "ef6e14201f365ee2a4ea15d8664c844076ae88b6231d1ace7abe980c73227e81",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-884",
+      "handle": "20.500.11752/OPEN-884",
+      "path": "authors/quintus-aurelius-symmachus/works/relationes/digiliblt-open-884/la-tei.xml.gz",
+      "sha256": "248fc10875b98cd75fbef99811a5103f4b9687911f95fbc76207a91814babe1b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-893",
+      "handle": "20.500.11752/OPEN-893",
+      "path": "authors/flavius-vegetius-renatus/works/epitoma-rei-militaris/digiliblt-open-893/la-tei.xml.gz",
+      "sha256": "24306f5188f1375d6cb5c30b11d77fc951a09ff106b8bd615d1317c351806fb1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-894",
+      "handle": "20.500.11752/OPEN-894",
+      "path": "authors/vegetius-flauius-vegetius-renatus/works/digesta-artis-mulomedicinae/digiliblt-open-894/la-tei.xml.gz",
+      "sha256": "59af2015161b9b40d2a35808f121dbb4994ae5fc5d79be2aa3e6cabc33d04fce",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-895",
+      "handle": "20.500.11752/OPEN-895",
+      "path": "authors/vibius-sequester/works/de-fluminibus-fontibus-lacubus-nemoribus-paludibus-montibus-gentibus-per-litteras-libellus/digiliblt-open-895/la-tei.xml.gz",
+      "sha256": "bf5fb0fd24eb30e48fc5c7e0333575d6559f8bbdd215e6911e3c1973a8ad2243",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-904",
+      "handle": "20.500.11752/OPEN-904",
+      "path": "authors/vinidarius/works/excerpta-appendix-apicii/digiliblt-open-904/la-tei.xml.gz",
+      "sha256": "26bedb529ba38303d90793926c93a1261c468790c4f95b76c90073e11728ecd3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-917",
+      "handle": "20.500.11752/OPEN-917",
+      "path": "authors/asconius-pedianus-ps/works/commentarii-in-diuinationem-in-quintum-caecilium/digiliblt-open-917/la-tei.xml.gz",
+      "sha256": "7046fabdad2bd07c424b640537986e38f7af309d8caf3285043214d247c4a9f0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-918",
+      "handle": "20.500.11752/OPEN-918",
+      "path": "authors/florus/works/vergilius-orator-an-poeta/digiliblt-open-918/la-tei.xml.gz",
+      "sha256": "2c88d11ed0d043f34396b013cfd8a33e0decaedfafa280d69f9bce0bf40a5104",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-923",
+      "handle": "20.500.11752/OPEN-923",
+      "path": "authors/pseudo-agennius-vrbicus/works/commentum-de-controuersiis/digiliblt-open-923/la-tei.xml.gz",
+      "sha256": "67c0e6becae4cc374f5de63bce0087c4f78bdc4ac1fd1a95113ca5aacadde229",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-925",
+      "handle": "20.500.11752/OPEN-925",
+      "path": "authors/velius-longus/works/de-orthographia/digiliblt-open-925/la-tei.xml.gz",
+      "sha256": "56688ae1ee1d06b04ad29ead078fc76c2e831134d81c021eb771868a1ac77b5c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-931",
+      "handle": "20.500.11752/OPEN-931",
+      "path": "authors/ausonius/works/epistulae/digiliblt-open-931/la-tei.xml.gz",
+      "sha256": "6693af6a7edce97301dd0fe32c625814e0d6b4b0ff414da6c82343cfe8664cb0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-935",
+      "handle": "20.500.11752/OPEN-935",
+      "path": "authors/emporius-rhetor/works/praeceptum-de-loco-communi/digiliblt-open-935/la-tei.xml.gz",
+      "sha256": "587bc223d8d7a7ddc27e59dcab46c62548891f76fe8bdb584957381d20ebd747",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-936",
+      "handle": "20.500.11752/OPEN-936",
+      "path": "authors/emporius-rhetor/works/praeceptum-demonstratiuae-materiae/digiliblt-open-936/la-tei.xml.gz",
+      "sha256": "e78bcb5b723478822a7928514ce33e1476604c27dee106a2a496fc9308ea1e38",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-937",
+      "handle": "20.500.11752/OPEN-937",
+      "path": "authors/emporius-rhetor/works/praeceptum-deliberatiuae/digiliblt-open-937/la-tei.xml.gz",
+      "sha256": "f52362f99ad17e1ca01d1f00fe31f0bed3b6307d888ceae61784eb65c4ad42e6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-944",
+      "handle": "20.500.11752/OPEN-944",
+      "path": "authors/philargirius-ps/works/vitae-vergilii/digiliblt-open-944/la-tei.xml.gz",
+      "sha256": "4dc91c704ce202b547ab54c927d1f076b67b0a69ae874a0e7c97f4a986cfff83",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-952",
+      "handle": "20.500.11752/OPEN-952",
+      "path": "authors/philargyrius-philagrius/works/breuis-expositio-vergilii-georgicorum/digiliblt-open-952/la-tei.xml.gz",
+      "sha256": "be0d09bcd6a45a08bb6425bad059027afecf79ef8cc976dc11f5800ff132a1ab",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-830",
+      "handle": "20.500.11752/OPEN-830",
+      "path": "authors/anonymous/works/leges-novellae-ad-theodosianum-pertinentes/digiliblt-open-830/la-tei.xml.gz",
+      "sha256": "b71f7e733747e8c604910e760f72dd7ff455905cf39b1589c753a43d046e5b66",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-639",
+      "handle": "20.500.11752/OPEN-639",
+      "path": "authors/anonymous/works/collatio-alexandri-et-dindimi/digiliblt-open-639/la-tei.xml.gz",
+      "sha256": "d39ce4233c8c843742b8054d58fcedd6795036a1efbd175d93aa06e717b4f540",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-673",
+      "handle": "20.500.11752/OPEN-673",
+      "path": "authors/anonymus/works/alexandri-magni-macedonis-epitoma-rerum-gestarum/digiliblt-open-673/la-tei.xml.gz",
+      "sha256": "f07d2a9e2a7e56ff708c50a7e21db8cd421bc89d99519f09c783949f848fead5",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-741",
+      "handle": "20.500.11752/OPEN-741",
+      "path": "authors/anonymus/works/itinerarium-alexandri/digiliblt-open-741/la-tei.xml.gz",
+      "sha256": "ed1fc20d0e3c0a36fbdbae60a613eb916ae52b446acd04b626a731709681e213",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-827",
+      "handle": "20.500.11752/OPEN-827",
+      "path": "authors/anonymous/works/lex-romana-burgundionum/digiliblt-open-827/la-tei.xml.gz",
+      "sha256": "bb4d74e4ced1e148696f78c241caddc0bdf8d1d1eae3cd1f9bca7bde3c1181bd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-905",
+      "handle": "20.500.11752/OPEN-905",
+      "path": "authors/anonymus/works/de-morte-testamentoque-alexandri-magni/digiliblt-open-905/la-tei.xml.gz",
+      "sha256": "471211cf00cf3aac203e145161c6db17aca5b48cbd0b947371f8de97c6c3bac3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-820",
+      "handle": "20.500.11752/OPEN-820",
+      "path": "authors/euricus/works/codex-euricianus-sive-edictum-eurici-regis/digiliblt-open-820/la-tei.xml.gz",
+      "sha256": "1de7202e6d422426cedc193a70fa3095f43103900b1d927a3d9631494fc7fc28",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-767",
+      "handle": "20.500.11752/OPEN-767",
+      "path": "authors/marcellus-empiricus/works/de-medicamentis-liber/digiliblt-open-767/la-tei.xml.gz",
+      "sha256": "0fe2ad180f0472c522de7f959a409834904a64a821078fdbd7590791741d1236",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-818",
+      "handle": "20.500.11752/OPEN-818",
+      "path": "authors/placitus-sextus-placitus-papiriensis/works/liber-medicinae-recensio/digiliblt-open-818/la-tei.xml.gz",
+      "sha256": "861b9bd4b7014d830658d25d6913374f9eae9cf3740388a203795c9f6db81586",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-841",
+      "handle": "20.500.11752/OPEN-841",
+      "path": "authors/placitus-sextus-placitus-papiriensis/works/liber-medicinae-recensio/digiliblt-open-841/la-tei.xml.gz",
+      "sha256": "989092eb38dd1c832a415fe9fc7f566888213b1f78d3847cbfae2b55a51e7fb9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-872",
+      "handle": "20.500.11752/OPEN-872",
+      "path": "authors/anonymous/works/scholia-in-verg-codicis-medicei/digiliblt-open-872/la-tei.xml.gz",
+      "sha256": "222819dfc77483c31a8cdfe4b57b5b3fdfbd48d3350101666fcd2b5b5439a006",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-903",
+      "handle": "20.500.11752/OPEN-903",
+      "path": "authors/vindicianus/works/medicorum-placita-in-cod-bruxellensi/digiliblt-open-903/la-tei.xml.gz",
+      "sha256": "6fa32369d9b57bd1a85074bb769d0a9440922ef14858814a549d0927a187c79f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-648",
+      "handle": "20.500.11752/OPEN-648",
+      "path": "authors/hippocrates-latinus/works/de-conceptu-de-morbis-mulierum/digiliblt-open-648/la-tei.xml.gz",
+      "sha256": "6e2998dc1fb0e4f28d3e94bb62538c2d592e65a48febcd42982825c3315849de",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-651",
+      "handle": "20.500.11752/OPEN-651",
+      "path": "authors/hippocrates-latinus/works/de-observantia-ciborum-de-uictu-ii/digiliblt-open-651/la-tei.xml.gz",
+      "sha256": "378d0ea796302614149913f4d40ab63c6d7c48516e341672e51d8ebad35a174a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-732",
+      "handle": "20.500.11752/OPEN-732",
+      "path": "authors/hippocrates-latinus/works/de-aere-aquis-locis/digiliblt-open-732/la-tei.xml.gz",
+      "sha256": "4567e18d373f395f8d160855dcbf0183b9100e2bc9a63beaade27fc5c3f9369f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-734",
+      "handle": "20.500.11752/OPEN-734",
+      "path": "authors/hippocrates-latinus/works/de-numeris-septenariis-de-septimanis/digiliblt-open-734/la-tei.xml.gz",
+      "sha256": "2da8554f93ceee7b4fe865f426ce0bc12c1dc95402a3e459af05e729a9c2dcfa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-735",
+      "handle": "20.500.11752/OPEN-735",
+      "path": "authors/hippocrates-latinus/works/prognosticum/digiliblt-open-735/la-tei.xml.gz",
+      "sha256": "6c37e0a477658892c0c63179eae6cad4d9fd9c1e4b2d8102622954c1663dd55a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-939",
+      "handle": "20.500.11752/OPEN-939",
+      "path": "authors/hippocrates-latinus/works/de-natura-humana/digiliblt-open-939/la-tei.xml.gz",
+      "sha256": "c604934c65c27c52a8221cadcc75bc2093456bd1bc1eda79b0a94203982d0251",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-942",
+      "handle": "20.500.11752/OPEN-942",
+      "path": "authors/hippocrates-latinus/works/de-uictu-i/digiliblt-open-942/la-tei.xml.gz",
+      "sha256": "56631f7270a80eb86ff5d6d1a5ddc550bfa434ce247a37d1c954b32545caf4ab",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-742",
+      "handle": "20.500.11752/OPEN-742",
+      "path": "authors/anonymous/works/itinerarium-burdigalense/digiliblt-open-742/la-tei.xml.gz",
+      "sha256": "dfeceb3d9a3ee952a1c4217e86dc333396ae0e18a1dfbca9b71df78b59fe93ae",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-584",
+      "handle": "20.500.11752/OPEN-584",
+      "path": "authors/ammianus-marcellinus/works/rerum-gestarum-libri-qui-supersunt/digiliblt-open-584/la-tei.xml.gz",
+      "sha256": "4a3428c6028d6581e6bdd93e0e39134b01bfc700bdcae1fc3dc781c796b707fa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-586",
+      "handle": "20.500.11752/OPEN-586",
+      "path": "authors/anonymus-valesianus/works/excerpta-valesiana-pars-posterior/digiliblt-open-586/la-tei.xml.gz",
+      "sha256": "6a378e28361507aa94dd11f3bf2634b31640aaba4b7404e989c304517fdf69b0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-596",
+      "handle": "20.500.11752/OPEN-596",
+      "path": "authors/aquila-romanus/works/de-figuris/digiliblt-open-596/la-tei.xml.gz",
+      "sha256": "aa38df846eff39895636dd73447d559a4294a1ca21d7036fa8df15a01e295f9a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-600",
+      "handle": "20.500.11752/OPEN-600",
+      "path": "authors/audax/works/excerpta-de-scauro-et-palladio/digiliblt-open-600/la-tei.xml.gz",
+      "sha256": "724d77573ac957cee4f7e0c8a39a74323d100b530ef742223843ea0fb35712a9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-603",
+      "handle": "20.500.11752/OPEN-603",
+      "path": "authors/anonymous/works/de-metris/digiliblt-open-603/la-tei.xml.gz",
+      "sha256": "44d32f7b2185e1931dac3a40752163ce8dcd1870d1e863c924f2df621d7a8de0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-604",
+      "handle": "20.500.11752/OPEN-604",
+      "path": "authors/anonymous/works/breviatio-pedum/digiliblt-open-604/la-tei.xml.gz",
+      "sha256": "2c1502746a809d6e26e4b5a7142ccef905ae009590264a8997d52814fbb008aa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-626",
+      "handle": "20.500.11752/OPEN-626",
+      "path": "authors/caper-ps/works/de-orthographia/digiliblt-open-626/la-tei.xml.gz",
+      "sha256": "75911991c9a7f98d4786f682dae2e987e8913610c3e1cf498f90f19614e7f6cb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-632",
+      "handle": "20.500.11752/OPEN-632",
+      "path": "authors/censorinus/works/de-die-natali-liber-ad-q-caerellium/digiliblt-open-632/la-tei.xml.gz",
+      "sha256": "9c72e3dedd7406d2c0177e57a874ccb697129e7e09116702a1d59254ae3d6c88",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-633",
+      "handle": "20.500.11752/OPEN-633",
+      "path": "authors/censorinus-ps/works/fragmentum-censorini-epitoma-disciplinarum/digiliblt-open-633/la-tei.xml.gz",
+      "sha256": "cc59e3fcd085e9ec6e009a5124ee42782c354a75e3bd2fdfa03af991a1741a75",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-638",
+      "handle": "20.500.11752/OPEN-638",
+      "path": "authors/clodianus/works/libellus-de-statibus/digiliblt-open-638/la-tei.xml.gz",
+      "sha256": "261600321e7115f264e93c63215da0b835836eabd2c37354f2448b7ecb4671d6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-640",
+      "handle": "20.500.11752/OPEN-640",
+      "path": "authors/anonymous/works/commonitorium-palladii-de-uita-bragmanorum/digiliblt-open-640/la-tei.xml.gz",
+      "sha256": "a00e173ef99ed355ab5ff14d9075e37c2acacd87b5846feb899d75b48d08b176",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-643",
+      "handle": "20.500.11752/OPEN-643",
+      "path": "authors/constantinus-imperator-constantinus-magnus/works/epistula-ad-optatianum-porfyrium/digiliblt-open-643/la-tei.xml.gz",
+      "sha256": "f151e743e43fbcee259952b3936b5325be663ff441933e2bf767c7a482c1814b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-644",
+      "handle": "20.500.11752/OPEN-644",
+      "path": "authors/anonymous/works/curiosum-vrbis-romae/digiliblt-open-644/la-tei.xml.gz",
+      "sha256": "34839701286db063341782ed51a0d1180766da20a942ba6377cb64f1cfe23946",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-645",
+      "handle": "20.500.11752/OPEN-645",
+      "path": "authors/damigeron/works/de-lapidibus/digiliblt-open-645/la-tei.xml.gz",
+      "sha256": "ae1329e573aba5ec9eedaae7174256f17eaf8eb4d9e715b7de6a065ae8fe57c2",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-647",
+      "handle": "20.500.11752/OPEN-647",
+      "path": "authors/anonymous/works/de-attributis-personis-et-negotiis-ex-ciceronis-de-inuentione-libro-primo/digiliblt-open-647/la-tei.xml.gz",
+      "sha256": "8974c2666442bd187a6708425dd432ff38dfd963aec7510c266cbeb8d1ac2443",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-649",
+      "handle": "20.500.11752/OPEN-649",
+      "path": "authors/anonymous/works/de-idiomatibus-casuum/digiliblt-open-649/la-tei.xml.gz",
+      "sha256": "fc15cfe531308aa500d38cf01a48bb588c6c15d5f99b92f90141a62d28dc1435",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-650",
+      "handle": "20.500.11752/OPEN-650",
+      "path": "authors/anonymous/works/de-nominibus-gallicis/digiliblt-open-650/la-tei.xml.gz",
+      "sha256": "1a8a67bdbf62eed67210e18d915bc8cc190a9e9c8488af84285d34d589126218",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-652",
+      "handle": "20.500.11752/OPEN-652",
+      "path": "authors/anonymus/works/de-physiognomonia-liber/digiliblt-open-652/la-tei.xml.gz",
+      "sha256": "51429322bffeb7c7f9afd60ad77fdf2c5544705d1e485d422eaf31ea8e38fc71",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-653",
+      "handle": "20.500.11752/OPEN-653",
+      "path": "authors/anonymus/works/de-rebus-bellicis/digiliblt-open-653/la-tei.xml.gz",
+      "sha256": "30758083fe6720b9fd62b1523fa3891862acc79aa316164d774a8d501edee49d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-654",
+      "handle": "20.500.11752/OPEN-654",
+      "path": "authors/anonymous/works/de-structuris/digiliblt-open-654/la-tei.xml.gz",
+      "sha256": "7f36a58f3fc1d3e175a0a2c39a45b0ba5d7a44c8772c1aad5a95c5d32de7555f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-655",
+      "handle": "20.500.11752/OPEN-655",
+      "path": "authors/anonymus/works/de-taxone-recensio/digiliblt-open-655/la-tei.xml.gz",
+      "sha256": "6d28af9a8dd5ca734798ef0e0a96ec4e7e266a96affdfd4320b19f715ffd8eb2",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-656",
+      "handle": "20.500.11752/OPEN-656",
+      "path": "authors/anonymous/works/demensuratio-prouinciarum/digiliblt-open-656/la-tei.xml.gz",
+      "sha256": "dc22d6712d4db076b23997546ad04c7dfcf672555d1d77919fa17d3168c8e688",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-657",
+      "handle": "20.500.11752/OPEN-657",
+      "path": "authors/dictys-cretensis/works/ephemeris-belli-troiani/digiliblt-open-657/la-tei.xml.gz",
+      "sha256": "5bfd646c2a664a777044f5446eb270de0924a60ee26d58104858961e4df3fcac",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-659",
+      "handle": "20.500.11752/OPEN-659",
+      "path": "authors/dioscorides-latinus-ps/works/de-herbis-femininis/digiliblt-open-659/la-tei.xml.gz",
+      "sha256": "a6b327f4a4d77f1a18be744cf7143a348500d8456833bd11cbb93837c5c9de16",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-660",
+      "handle": "20.500.11752/OPEN-660",
+      "path": "authors/anonymous/works/diuisio-orbis-terrarum/digiliblt-open-660/la-tei.xml.gz",
+      "sha256": "9cb6188956dfd825a9f8dda0c4fe4022579197e6a2a77baea340d8b8fdbcb1a1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-661",
+      "handle": "20.500.11752/OPEN-661",
+      "path": "authors/anonymous/works/donatiani-fragmentum/digiliblt-open-661/la-tei.xml.gz",
+      "sha256": "b1b5a6c4389db2aaa9e8797c32431185add8b2fb649688cd925073e1e3fef713",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-671",
+      "handle": "20.500.11752/OPEN-671",
+      "path": "authors/dositheus-ps/works/hermeneumata-leidensia/digiliblt-open-671/la-tei.xml.gz",
+      "sha256": "a078dfad761d27ca082decf4b49adabaf49da9758e45a5102c395861b3642685",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-676",
+      "handle": "20.500.11752/OPEN-676",
+      "path": "authors/eutyches/works/ars-de-uerbo/digiliblt-open-676/la-tei.xml.gz",
+      "sha256": "b082eae3536bced1d45ce63c0aebd44adbddd2ba26e7e4a5261ab401e7b15267",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-678",
+      "handle": "20.500.11752/OPEN-678",
+      "path": "authors/anonymous/works/ars-bobiensis/digiliblt-open-678/la-tei.xml.gz",
+      "sha256": "ba7db344d6e851889375f6e3623d7b5569d21ca3897c89b8d1639b7534b3a0d1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-685",
+      "handle": "20.500.11752/OPEN-685",
+      "path": "authors/firmicus-maternus/works/mathesis/digiliblt-open-685/la-tei.xml.gz",
+      "sha256": "9f820acdc2c06d714646d6dbf23743c79b1cfd527a564b0822d59497c46894f7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-686",
+      "handle": "20.500.11752/OPEN-686",
+      "path": "authors/florus/works/epitoma-de-tito-liuio/digiliblt-open-686/la-tei.xml.gz",
+      "sha256": "3f577e3ca2586f0d2279a13e785f51a79fed116122b75bc73fe0da13277cda55",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-689",
+      "handle": "20.500.11752/OPEN-689",
+      "path": "authors/anonymous/works/fragmentum-antidotum-traditum-cum-pseudo-apuleio/digiliblt-open-689/la-tei.xml.gz",
+      "sha256": "aa3efd4ca84489c1ef86e35f56a03930be30108b86aa575f4232ee949a6d92be",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-690",
+      "handle": "20.500.11752/OPEN-690",
+      "path": "authors/anonymous/works/fragmentum-berolinense-de-heroo-hexametro/digiliblt-open-690/la-tei.xml.gz",
+      "sha256": "ceb28974265c360fabe4223798c3f2da7cb006a6a21ba41d6b0da26944c599be",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-691",
+      "handle": "20.500.11752/OPEN-691",
+      "path": "authors/anonymous/works/fragmentum-berolinense-de-speciebus-hexametri/digiliblt-open-691/la-tei.xml.gz",
+      "sha256": "356a1857e5eeb0a02ebcb9e5dd632a26f7ece3b73a3fcbdf08b1d0f1b790b9ee",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-692",
+      "handle": "20.500.11752/OPEN-692",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-accentibus/digiliblt-open-692/la-tei.xml.gz",
+      "sha256": "f4ff708d7458e7547d99339ac68875be6a0efd359ae26ee1fc03bd3afbb28cff",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-693",
+      "handle": "20.500.11752/OPEN-693",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-finalibus-syllabis/digiliblt-open-693/la-tei.xml.gz",
+      "sha256": "b015478640082c75697ed1e69b49a3457ec75b56261635bba9d9480f813e1065",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-694",
+      "handle": "20.500.11752/OPEN-694",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-metris/digiliblt-open-694/la-tei.xml.gz",
+      "sha256": "2abbb188efd0651218d7eb0e1c6cfbdfb339f4b37398a2ac8da3a22b2483419c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-695",
+      "handle": "20.500.11752/OPEN-695",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-nomine/digiliblt-open-695/la-tei.xml.gz",
+      "sha256": "721b3a47317f2d1c9939ff1a382d88d6394e0ede1cf2373434f4cf00db73ad20",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-696",
+      "handle": "20.500.11752/OPEN-696",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-nomine-et-pronomine/digiliblt-open-696/la-tei.xml.gz",
+      "sha256": "0f9a8df5e5dc897716cd9dee0220c686e0fa8dcd1c56d447f0b55ac477fe3ce6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-697",
+      "handle": "20.500.11752/OPEN-697",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-propriis-nominibus/digiliblt-open-697/la-tei.xml.gz",
+      "sha256": "cdfe7c5de22ad296426b31a45c7779ef9d041c06784bc2f400952c59d4604bea",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-698",
+      "handle": "20.500.11752/OPEN-698",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-uerbo-ad-seuerianum/digiliblt-open-698/la-tei.xml.gz",
+      "sha256": "39a9862d09b96833b8e6a3c1a7c074b4920fbb15f404f8f1cadb48877c2e9a9a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-699",
+      "handle": "20.500.11752/OPEN-699",
+      "path": "authors/anonymous/works/fragmentum-bobiense-de-uersibus/digiliblt-open-699/la-tei.xml.gz",
+      "sha256": "eccf4b9c94a23d1489cbd6d7cacb354be495d43ef4e19fa319091c7513ba4e31",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-700",
+      "handle": "20.500.11752/OPEN-700",
+      "path": "authors/anonymous/works/fragmentum-leuantinum-in-artes-donati/digiliblt-open-700/la-tei.xml.gz",
+      "sha256": "b25ca823ee0c5f57028d9243ed3edd277030627e33e8e5a3784869541d90cbfd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-701",
+      "handle": "20.500.11752/OPEN-701",
+      "path": "authors/anonymous/works/fragmentum-leidense-in-artes-donati/digiliblt-open-701/la-tei.xml.gz",
+      "sha256": "fbc71a59407c61dd7e9c2594ff5fd24224a0eed906aef4e6cb778c1246c3c62a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-702",
+      "handle": "20.500.11752/OPEN-702",
+      "path": "authors/anonymous/works/fragmentum-monacense-de-barbarismo/digiliblt-open-702/la-tei.xml.gz",
+      "sha256": "2ea4b877bc5e496d598a508d0b244e82a24e42563be2d96b2f73cb9a29727bdb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-703",
+      "handle": "20.500.11752/OPEN-703",
+      "path": "authors/anonymous/works/fragmentum-parisinum-de-iambico-metro/digiliblt-open-703/la-tei.xml.gz",
+      "sha256": "42e28ebd814180120574e52ffbcfac64c8dbaa28c1c050ef3bf2d407fe807c0a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-704",
+      "handle": "20.500.11752/OPEN-704",
+      "path": "authors/anonymous/works/fragmentum-parisinum-de-nominibus-in-ct/digiliblt-open-704/la-tei.xml.gz",
+      "sha256": "dbec89e5383a2da46776b068e7528e178d24806ec5c7d2a688d772153fe8f6a3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-705",
+      "handle": "20.500.11752/OPEN-705",
+      "path": "authors/anonymous/works/fragmentum-parisinum-de-notis-notarum-quae-uersibus-apponi-consuerunt-laterculus/digiliblt-open-705/la-tei.xml.gz",
+      "sha256": "f0d33c91001796f66d79c561652f6e5d75677e1d32d8cd2190d682c17f523266",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-706",
+      "handle": "20.500.11752/OPEN-706",
+      "path": "authors/anonymous/works/fragmentum-parisinum-de-praepositionibus-et-uerbis/digiliblt-open-706/la-tei.xml.gz",
+      "sha256": "72b57b9ff0fdd9637a089b11da26c46bfbc4f0bda45fefa109221318341852b3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-707",
+      "handle": "20.500.11752/OPEN-707",
+      "path": "authors/anonymous/works/fragmentum-parisinum-de-rhythmo/digiliblt-open-707/la-tei.xml.gz",
+      "sha256": "996f4b260a9aa6ec68d5e38f237768f2a3ed1a60b806014657a25f9d8475b759",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-709",
+      "handle": "20.500.11752/OPEN-709",
+      "path": "authors/anonymous/works/fragmentum-sangallense-de-epodo-octosyllabo/digiliblt-open-709/la-tei.xml.gz",
+      "sha256": "5f29e214ecccb18cdb3d870d5534361bdbe9ff0a52149976e7427d7e91302480",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-710",
+      "handle": "20.500.11752/OPEN-710",
+      "path": "authors/anonymous/works/fragmentum-sangallense-de-iambico-trimetro/digiliblt-open-710/la-tei.xml.gz",
+      "sha256": "f9df1134580f83b0354d099277f11d4803bddc3fcce5f7d895a407ff9c0e0706",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-711",
+      "handle": "20.500.11752/OPEN-711",
+      "path": "authors/anonymous/works/fragmentum-sangallense-de-pentametro/digiliblt-open-711/la-tei.xml.gz",
+      "sha256": "7792802ee48551b443f02267908c0918ff28b16d602197bfab9e58f7121daf0f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-712",
+      "handle": "20.500.11752/OPEN-712",
+      "path": "authors/anonymous/works/fragmentum-sangallense-de-scansione-heroici-uersus/digiliblt-open-712/la-tei.xml.gz",
+      "sha256": "acb46179fc6e4f04b0036b59ef60c793967f0502a0e96b86a4918a328073b085",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-713",
+      "handle": "20.500.11752/OPEN-713",
+      "path": "authors/anonymous/works/fragmentum-sangermanense-de-schematibus/digiliblt-open-713/la-tei.xml.gz",
+      "sha256": "7c7b887893632093a92da243c62b5a68099142469c470e6a9240fbcd07c50c5a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-714",
+      "handle": "20.500.11752/OPEN-714",
+      "path": "authors/anonymous/works/fragmentum-vaticanum-de-positura-de-chria-de-poemate-de-versu-de-accentibus/digiliblt-open-714/la-tei.xml.gz",
+      "sha256": "8a5526e26349d246363b4c9741911e4276a043eb7e2e3eb93951a7e05c7e966a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-715",
+      "handle": "20.500.11752/OPEN-715",
+      "path": "authors/anonymous/works/fragmentum-vindobonense-de-pedibus/digiliblt-open-715/la-tei.xml.gz",
+      "sha256": "422f3183c96b75d9eae248fcf02fb756f6338b4880e3a68f1f43d9bcc45ad5ef",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-716",
+      "handle": "20.500.11752/OPEN-716",
+      "path": "authors/anonymous/works/fragmentum-weissenburgense-de-caesuris/digiliblt-open-716/la-tei.xml.gz",
+      "sha256": "5865dbc53decb08cc4602ca797600a39f879153ffa5ee63fed08e4fc6fd269ff",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-726",
+      "handle": "20.500.11752/OPEN-726",
+      "path": "authors/anonymous/works/de-speciebus-locutionis/digiliblt-open-726/la-tei.xml.gz",
+      "sha256": "b8c7cf636a36c54a83dc88ed20a875ac793845e8ff9ef32bd5ea6c58301e72bf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-729",
+      "handle": "20.500.11752/OPEN-729",
+      "path": "authors/hadrianus-caesar/works/laudatio-funebris-in-honorem-matidiae-socrus-aliae-orationis-fragmentum/digiliblt-open-729/la-tei.xml.gz",
+      "sha256": "0504658ba01db12a5626623849d6bdff2ef094720e5a8d84ec0f79437b83eb58",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-730",
+      "handle": "20.500.11752/OPEN-730",
+      "path": "authors/hegesippus/works/hegesippi-qui-dicitur-historiae-libri-5/digiliblt-open-730/la-tei.xml.gz",
+      "sha256": "36179353bd9d680a49daa66f839a43a2fcbfd37aea6839a75f6d9671988f0ed2",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-731",
+      "handle": "20.500.11752/OPEN-731",
+      "path": "authors/hilarianus/works/de-cursu-temporum/digiliblt-open-731/la-tei.xml.gz",
+      "sha256": "7b4742c9963600c359069a9030982d97a193791279e5ce34449647ba660519a7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-736",
+      "handle": "20.500.11752/OPEN-736",
+      "path": "authors/anonymous/works/historia-apollonii-regis-tyri-recensio-a/digiliblt-open-736/la-tei.xml.gz",
+      "sha256": "ce19dddd6b241865c307af3a1f1c47567b443b8c3cde0968f67e57f9a8675075",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-737",
+      "handle": "20.500.11752/OPEN-737",
+      "path": "authors/hyginus-ps/works/de-metatione-uel-munitionibus-castrorum/digiliblt-open-737/la-tei.xml.gz",
+      "sha256": "829afe7163ef34bb9f9600eff9fb986c0330ab227c26446320f1958852f87acb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-739",
+      "handle": "20.500.11752/OPEN-739",
+      "path": "authors/iordanes/works/de-summa-temporum-uel-origine-actibusque-gentis-romanorum/digiliblt-open-739/la-tei.xml.gz",
+      "sha256": "681222562268278c802be20a7c1b3113243223b07b3d4dc9aff43d60e5c47cb1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-740",
+      "handle": "20.500.11752/OPEN-740",
+      "path": "authors/anonymous/works/itinerarium-antonini-augusti/digiliblt-open-740/la-tei.xml.gz",
+      "sha256": "c2f2b812e3f8d3038256bcddf4f2068160e1a41d55c3ce6d7dcad7a6b461c6b9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-743",
+      "handle": "20.500.11752/OPEN-743",
+      "path": "authors/anonymous/works/itinerarium-gaditanum/digiliblt-open-743/la-tei.xml.gz",
+      "sha256": "7c44de09176c28f8a77552d007124f10047b17372d4f0cab6c03a54b279c4357",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-761",
+      "handle": "20.500.11752/OPEN-761",
+      "path": "authors/balbus-ps/works/liber-de-asse/digiliblt-open-761/la-tei.xml.gz",
+      "sha256": "7d2e7d0954870ebd576de1abff66be4c23d43bc860f4a5f3a85fd67b33431a81",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-762",
+      "handle": "20.500.11752/OPEN-762",
+      "path": "authors/anonymus/works/liber-de-praenominibus/digiliblt-open-762/la-tei.xml.gz",
+      "sha256": "ca81cdb218e45f352eec128644751f1eacd49232316a71344c9c39d2f7411141",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-766",
+      "handle": "20.500.11752/OPEN-766",
+      "path": "authors/marcellinus-comes/works/chronicon/digiliblt-open-766/la-tei.xml.gz",
+      "sha256": "76afe3caf24de2b7c4514ef365834c06f952489ef60cabd1c37d23b1f109adf1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-776",
+      "handle": "20.500.11752/OPEN-776",
+      "path": "authors/anonymous/works/mythographus-vaticanus-i/digiliblt-open-776/la-tei.xml.gz",
+      "sha256": "8eee3a935e9611a6151f1ff4a7cbc8298dcc042f8def688e806661278afecdee",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-779",
+      "handle": "20.500.11752/OPEN-779",
+      "path": "authors/anonymous/works/notitia-galliarum/digiliblt-open-779/la-tei.xml.gz",
+      "sha256": "0ec77ce1010c6a0931a078f2c38bd89646e3a8f0a62f4e7ac0101587ce2679c8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-780",
+      "handle": "20.500.11752/OPEN-780",
+      "path": "authors/anonymous/works/notitia-urbis-constantinopolitanae/digiliblt-open-780/la-tei.xml.gz",
+      "sha256": "718acbcac043c486446e1d6e6929a59716d3aeeb37641daa3c76f8a6e5a17fba",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-782",
+      "handle": "20.500.11752/OPEN-782",
+      "path": "authors/anonymus-valesianus/works/origo-constantini-imperatoris-excerpta-valesiana-pars-prior/digiliblt-open-782/la-tei.xml.gz",
+      "sha256": "4b0b9a76d58984f0c95f70555b5296d6a53eb48f31d0a41ca8062050136bf14b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-783",
+      "handle": "20.500.11752/OPEN-783",
+      "path": "authors/anonymous/works/origo-gentis-romanorum/digiliblt-open-783/la-tei.xml.gz",
+      "sha256": "7caad09ff12a15117509aeb81e1f218cede64c453222b07bbcf37104c2b77101",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-786",
+      "handle": "20.500.11752/OPEN-786",
+      "path": "authors/anonymous/works/panegyrici-latini/digiliblt-open-786/la-tei.xml.gz",
+      "sha256": "896030fd5669b8a49d35ef187cdf1814e0027a93827be2316de8b6c5709f9947",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-790",
+      "handle": "20.500.11752/OPEN-790",
+      "path": "authors/anonymous/works/panegyricus-dictus-constantino-imperatori-treueris-a-312-p-chr-gratiarum-actio/digiliblt-open-790/la-tei.xml.gz",
+      "sha256": "0faafc1f937cc10ab9ff2a266c3700eec2fc3b907354980221e51c7fcd2d5bdf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-791",
+      "handle": "20.500.11752/OPEN-791",
+      "path": "authors/anonymous/works/panegyricus-dictus-constantino-imperatori-treueris-a-310-p-chr/digiliblt-open-791/la-tei.xml.gz",
+      "sha256": "a990b804ae524d345b40ca77ce93e789fa4569dfe1751c0e4c52cad8d386aaac",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-792",
+      "handle": "20.500.11752/OPEN-792",
+      "path": "authors/anonymous/works/panegyricus-dictus-maximiano-et-constantino-treueris-a-307-p-chr/digiliblt-open-792/la-tei.xml.gz",
+      "sha256": "652dc352672ed7df71c980cf8e788ed33167b9909858fc9bb988f2f40c932f88",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-794",
+      "handle": "20.500.11752/OPEN-794",
+      "path": "authors/anonymous/works/panegyricus-dictus-constantio-caesari-treueris-a-297-8/digiliblt-open-794/la-tei.xml.gz",
+      "sha256": "570beb7fe94b0e7659d3e522aa1e0e63296defb54408e809cb81d4f1a6221e61",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-795",
+      "handle": "20.500.11752/OPEN-795",
+      "path": "authors/mamertinus/works/panegyricus-dictus-maximiano-et-diocletiano-treueris-a-289-p-chr/digiliblt-open-795/la-tei.xml.gz",
+      "sha256": "74337a08fda598bfb77e5e855525bd9d0fa878fb5cadaa5d0eff535784ea660c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-796",
+      "handle": "20.500.11752/OPEN-796",
+      "path": "authors/mamertinus/works/panegyricus-dictus-treueris-a-291-p-chr-genethliacus-maximiani-augusti/digiliblt-open-796/la-tei.xml.gz",
+      "sha256": "9f2bdfb174814cdfd15a4aed75180cc7c24b81ba14dfcff6d8247b9b3ba743f3",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-797",
+      "handle": "20.500.11752/OPEN-797",
+      "path": "authors/anonymous/works/panegyricus-dictus-constantino-filio-constantii-treueris-a-313-p-chr/digiliblt-open-797/la-tei.xml.gz",
+      "sha256": "df8d885e61ec2a5fa0893012456f070a7694d062f738d12a69a2d56cc57e0827",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-798",
+      "handle": "20.500.11752/OPEN-798",
+      "path": "authors/papiri-a-nus/works/fragmentum-de-orthographia/digiliblt-open-798/la-tei.xml.gz",
+      "sha256": "f1e7618e23dca694e9eed11e0194dc1cd2f1193f2eb79ecc9c6968260fa6e8b8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-800",
+      "handle": "20.500.11752/OPEN-800",
+      "path": "authors/dositheus-ps/works/hermeneumata-monacensia/digiliblt-open-800/la-tei.xml.gz",
+      "sha256": "04282e16d39cb3962ab5f821ad080cbf0c4599a2c44db51c1f53d300397a66b1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-801",
+      "handle": "20.500.11752/OPEN-801",
+      "path": "authors/dositheus-ps/works/hermeneumata-amploniana/digiliblt-open-801/la-tei.xml.gz",
+      "sha256": "829bb9addba73bc53b85f7f0e20864e4445004936df9f33b65f9e0271dccff15",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-802",
+      "handle": "20.500.11752/OPEN-802",
+      "path": "authors/dositheus-ps/works/hermeneumata-bruxellensia/digiliblt-open-802/la-tei.xml.gz",
+      "sha256": "6dad4f326225284869ee2ee6c78be92576e8844b9c425fc87280bf480852e5c8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-803",
+      "handle": "20.500.11752/OPEN-803",
+      "path": "authors/dositheus-ps/works/hermeneumata-vaticana/digiliblt-open-803/la-tei.xml.gz",
+      "sha256": "73a8176e58f7429301fc67f63428c2c4c3a2ec4f436b5c5f8ed6e8eec41c65d0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-805",
+      "handle": "20.500.11752/OPEN-805",
+      "path": "authors/anonymous/works/passio-sanctarum-perpetuae-et-felicitatis/digiliblt-open-805/la-tei.xml.gz",
+      "sha256": "6bee2595ce5f624e4ad1e6b1f964b5b66489a52dc3ecf4544e0f41a70271be32",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-806",
+      "handle": "20.500.11752/OPEN-806",
+      "path": "authors/vindicianus/works/de-natura-generis-humani/digiliblt-open-806/la-tei.xml.gz",
+      "sha256": "c40da0d68370d6dd7aa3df3a3af24e02de90bdeee6343f92706bc14a47c7158e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-807",
+      "handle": "20.500.11752/OPEN-807",
+      "path": "authors/anonymous/works/tribunus-marianus/digiliblt-open-807/la-tei.xml.gz",
+      "sha256": "25a0286c39e3a640f51c37dfaa8347013321c7d5287578a6c00098d7c05d2d32",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-808",
+      "handle": "20.500.11752/OPEN-808",
+      "path": "authors/dositheus-ps/works/fragmentum-parisinum/digiliblt-open-808/la-tei.xml.gz",
+      "sha256": "ef3c14f3f4249217c624698a7342123ee692eab2d5ea6afc7347982fc3a6f13e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-813",
+      "handle": "20.500.11752/OPEN-813",
+      "path": "authors/anonymous/works/de-compositionibus/digiliblt-open-813/la-tei.xml.gz",
+      "sha256": "b0e41cc9a5c698a47cd861fd5eb86fd83de25d360b7bd72a1640f299f4c47d29",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-814",
+      "handle": "20.500.11752/OPEN-814",
+      "path": "authors/anonymous/works/genera-versuum/digiliblt-open-814/la-tei.xml.gz",
+      "sha256": "7371feceaeb05140ea18545cfbf6b71b709538d89dd292a0b65f467b84cf84a9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-815",
+      "handle": "20.500.11752/OPEN-815",
+      "path": "authors/anonymous/works/poeticae-species-latinae/digiliblt-open-815/la-tei.xml.gz",
+      "sha256": "ba501afbfd2d0f1c641803e46968ba31e27adf0d60a5a47d7aa98116f3b31a7d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-819",
+      "handle": "20.500.11752/OPEN-819",
+      "path": "authors/anonymous/works/fragmentum-spangenberg/digiliblt-open-819/la-tei.xml.gz",
+      "sha256": "a660473d46e179267d990dae382d9925f93145b1fb0635f3968ad77a3e793ecd",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-821",
+      "handle": "20.500.11752/OPEN-821",
+      "path": "authors/anonymous/works/collatio-legum-mosaicarum-et-romanarum/digiliblt-open-821/la-tei.xml.gz",
+      "sha256": "33a5ef44778f51466c613227f4ed536ef52517879469fa121489b75e4546f2c2",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-823",
+      "handle": "20.500.11752/OPEN-823",
+      "path": "authors/anonymous/works/digesta-seu-pandectae/digiliblt-open-823/la-tei.xml.gz",
+      "sha256": "8a08a190fec031bf99861fd220ecb0fa026f12d2193de8d4cdb96b48b468df7e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-825",
+      "handle": "20.500.11752/OPEN-825",
+      "path": "authors/anonymous/works/decretum-provinciae-africae/digiliblt-open-825/la-tei.xml.gz",
+      "sha256": "27da55d32f13d7dd5a1fb208c5bb87d8fb11e8eb62181c96b316697bc6ba5a67",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-826",
+      "handle": "20.500.11752/OPEN-826",
+      "path": "authors/anonymous/works/edictum-theodorici-regis/digiliblt-open-826/la-tei.xml.gz",
+      "sha256": "413d881b585e969bed6af9ce09598a53f44808a4d27fa4205b3f90443453b7d1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-828",
+      "handle": "20.500.11752/OPEN-828",
+      "path": "authors/anonymous/works/rubrica-de-iure-criminali/digiliblt-open-828/la-tei.xml.gz",
+      "sha256": "424990c40e8ac44496f23238b613805ea40cc04a8df844292dab69d74755974a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-829",
+      "handle": "20.500.11752/OPEN-829",
+      "path": "authors/anonymous/works/constitutiones-sirmondianae/digiliblt-open-829/la-tei.xml.gz",
+      "sha256": "73562b6f6d26f27738bb98d995989ca663956d42bb70a3b0c1991c3f8d5edb5b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-835",
+      "handle": "20.500.11752/OPEN-835",
+      "path": "authors/anonymous/works/peregrinatio-egeriae/digiliblt-open-835/la-tei.xml.gz",
+      "sha256": "f34c48bf7c512d733d2a58f39b5fa99707325636ea57961a3d52cd6b7c973885",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-836",
+      "handle": "20.500.11752/OPEN-836",
+      "path": "authors/anonymous/works/periochae-liuii/digiliblt-open-836/la-tei.xml.gz",
+      "sha256": "c4ceb9da6ac4011b38979cd31348e2a8bda63f16be02cd36b2df712c9b9f26a8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-838",
+      "handle": "20.500.11752/OPEN-838",
+      "path": "authors/phocas/works/ars-siue-de-nomine-et-uerbo/digiliblt-open-838/la-tei.xml.gz",
+      "sha256": "1bf92fb5b9e88eb0d00968a6ea88611fce44185b715c20a435ed7ccba5d027a9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-839",
+      "handle": "20.500.11752/OPEN-839",
+      "path": "authors/ps-phocas/works/de-aspiratione/digiliblt-open-839/la-tei.xml.gz",
+      "sha256": "6d45090a0dd407f2df0edc975cc6709868f99367de924d6e336bc95ce8f14f21",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-840",
+      "handle": "20.500.11752/OPEN-840",
+      "path": "authors/anonymous/works/physiologus-latinus-rec-b/digiliblt-open-840/la-tei.xml.gz",
+      "sha256": "c5178eab7b2f9c1f0bdbf244db9e833e65de6b9bc700fdbb3fd7818438a778fa",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-849",
+      "handle": "20.500.11752/OPEN-849",
+      "path": "authors/probus-ps/works/de-ultimis-syllabis-liber/digiliblt-open-849/la-tei.xml.gz",
+      "sha256": "5a28b819f3b744350fa58f7c95b89c0eb596f615f7fa33e5ce8b72467905a060",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-850",
+      "handle": "20.500.11752/OPEN-850",
+      "path": "authors/probus-ps/works/catholica-nominum-et-uerborum/digiliblt-open-850/la-tei.xml.gz",
+      "sha256": "a36ef5fbbe28c5b3c06427abd74f4f103b4df162112d7d860219b2265aeaddd7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-851",
+      "handle": "20.500.11752/OPEN-851",
+      "path": "authors/probus-ps/works/instituta-artium/digiliblt-open-851/la-tei.xml.gz",
+      "sha256": "042508716cd896dce8e1fc39a943375845ad6fc6d3696e3fc24b22d12e195d73",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-852",
+      "handle": "20.500.11752/OPEN-852",
+      "path": "authors/anonymous/works/prouinciarum-laterculus-veronensis/digiliblt-open-852/la-tei.xml.gz",
+      "sha256": "9d753407c6f022618d8977075e60dabc274df6e6d7819cdc391f4624b5605531",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-853",
+      "handle": "20.500.11752/OPEN-853",
+      "path": "authors/anonymus/works/querolus/digiliblt-open-853/la-tei.xml.gz",
+      "sha256": "ac052a9a90bbf561d3cc32c201c4b914fe70cb75d8fb13d7fa0072a16f5adb05",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-854",
+      "handle": "20.500.11752/OPEN-854",
+      "path": "authors/anonymous/works/rufinus-commentaria-in-metra-terentiana/digiliblt-open-854/la-tei.xml.gz",
+      "sha256": "57a1a5542c25241d41c133f7abacf8389d22fe6fcaa1279cfba165a7a314a129",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-856",
+      "handle": "20.500.11752/OPEN-856",
+      "path": "authors/scaurus/works/de-orthographia-liber/digiliblt-open-856/la-tei.xml.gz",
+      "sha256": "0e2c4595defa1c97caada6097d7bd4dfb53c2060161b22f16e18b040df5f2b39",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-857",
+      "handle": "20.500.11752/OPEN-857",
+      "path": "authors/scaurus-ps/works/de-ordinatione-partium-orationis/digiliblt-open-857/la-tei.xml.gz",
+      "sha256": "a021fbc366aa4209d77c570563bca8a103deb3ae33f490570ab37525da557838",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-859",
+      "handle": "20.500.11752/OPEN-859",
+      "path": "authors/anonymous/works/scholia-cod-memmiani-in-suetonii-iul-1-32/digiliblt-open-859/la-tei.xml.gz",
+      "sha256": "077c731c778f6059ebd1a11c13aeede2fcec9b6f971e2aad2eeb1fe723e21ecb",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-860",
+      "handle": "20.500.11752/OPEN-860",
+      "path": "authors/anonymous/works/scholia-in-germanici-aratea-basileensia/digiliblt-open-860/la-tei.xml.gz",
+      "sha256": "b776d76a7863b4f71e2e6da9656bf035c88f63f284dc95853319b079f069c531",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-861",
+      "handle": "20.500.11752/OPEN-861",
+      "path": "authors/anonymous/works/scholia-in-germanici-aratea-sangermanensia/digiliblt-open-861/la-tei.xml.gz",
+      "sha256": "a9c63f4a19a979748cd498245fc0e93d0c3a384a23b041e5d18d60d78167985b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-862",
+      "handle": "20.500.11752/OPEN-862",
+      "path": "authors/anonymous/works/scholia-in-germanici-aratea-strozziana/digiliblt-open-862/la-tei.xml.gz",
+      "sha256": "04f3e6b4709d7459491a663db2570ba061d70923cfad3592ec7a744e9c13ee6e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-863",
+      "handle": "20.500.11752/OPEN-863",
+      "path": "authors/anonymous/works/scholia-in-horatium-glossarum-g-appendicis/digiliblt-open-863/la-tei.xml.gz",
+      "sha256": "f23f0a6597e7a3d9789b69f17c3002b57f8d72b8377ce9c8ea4bda5f71499059",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-864",
+      "handle": "20.500.11752/OPEN-864",
+      "path": "authors/anonymous/works/commenta-bernensia-in-lucanum/digiliblt-open-864/la-tei.xml.gz",
+      "sha256": "f053175a225d6af9afb28487f720fa3ee5787ee159428d7193bdd408edeaa48c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-865",
+      "handle": "20.500.11752/OPEN-865",
+      "path": "authors/anonymous/works/adnotationes-super-lucanum/digiliblt-open-865/la-tei.xml.gz",
+      "sha256": "cc85b931c591b8da5d64f7fc2bbf92137ff23130e7048cb1258ed8a43693c90d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-866",
+      "handle": "20.500.11752/OPEN-866",
+      "path": "authors/anonymous/works/adnotationes-super-lucanum-supplementum/digiliblt-open-866/la-tei.xml.gz",
+      "sha256": "2a30fc6beed5c864e6632af1b2cd31011bd68976577eee97238ab271a2913ff7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-867",
+      "handle": "20.500.11752/OPEN-867",
+      "path": "authors/anonymous/works/scholia-in-optatianum-porfyrium/digiliblt-open-867/la-tei.xml.gz",
+      "sha256": "863f7828e8a26b8afb2743293a3aeb2c50806e95df4ad007e8d00b96487c367c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-869",
+      "handle": "20.500.11752/OPEN-869",
+      "path": "authors/anonymous/works/scholia-in-orationes-ciceronis-gronouiana-codicis-voss-lat-q-138/digiliblt-open-869/la-tei.xml.gz",
+      "sha256": "0ce84df0740e8915ed4efd39bac2c448180b858079fd60e865dcb649b4a9e63b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-870",
+      "handle": "20.500.11752/OPEN-870",
+      "path": "authors/anonymous/works/scholia-in-orationes-ciceronis-codicis-vaticani-rescripti/digiliblt-open-870/la-tei.xml.gz",
+      "sha256": "880791937600a347183f276f2d701364ebf1d2044eac1a78adda29680bf84675",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-871",
+      "handle": "20.500.11752/OPEN-871",
+      "path": "authors/anonymous/works/scholia-in-statii-achilleida/digiliblt-open-871/la-tei.xml.gz",
+      "sha256": "187375f208efe1fc6906a1d7770416789ee392b5e08e54d63f70627cb87972c6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-873",
+      "handle": "20.500.11752/OPEN-873",
+      "path": "authors/anonymous/works/scholia-in-verg-codicis-rescripti-veronensis/digiliblt-open-873/la-tei.xml.gz",
+      "sha256": "33848cda94450c91ad0e2953a6099d049cb2bd4a496e47a5f6893c86769bb029",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-878",
+      "handle": "20.500.11752/OPEN-878",
+      "path": "authors/seuerus/works/de-pedibus/digiliblt-open-878/la-tei.xml.gz",
+      "sha256": "691968b00612834777c0197dd0533dee0014fb357c59765286d34b3d625ba7b4",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-881",
+      "handle": "20.500.11752/OPEN-881",
+      "path": "authors/symmachus/works/epistulae/digiliblt-open-881/la-tei.xml.gz",
+      "sha256": "87500b63eaf32f5e7011af697d922c990d6852a5dbab9e805eb88ea43d202cbc",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-882",
+      "handle": "20.500.11752/OPEN-882",
+      "path": "authors/symmachus/works/fragmenta/digiliblt-open-882/la-tei.xml.gz",
+      "sha256": "4c8660a43051d4d8246344b61ac8a8eeff1547633b5da27915540a634b4252f4",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-885",
+      "handle": "20.500.11752/OPEN-885",
+      "path": "authors/anonymous/works/synonima-ciceronis-in-charisio/digiliblt-open-885/la-tei.xml.gz",
+      "sha256": "b5656a9c8b9ee697b6512e4f31d133029cd6da63cc1be0567d196e75398a5269",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-886",
+      "handle": "20.500.11752/OPEN-886",
+      "path": "authors/anonymous/works/testamentum-porcelli/digiliblt-open-886/la-tei.xml.gz",
+      "sha256": "29592bd8b75d45120f4f5422ba98b0184dcdb89b60175b6bc4f17956d3ff9aad",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-892",
+      "handle": "20.500.11752/OPEN-892",
+      "path": "authors/anonymous/works/de-sepulchris/digiliblt-open-892/la-tei.xml.gz",
+      "sha256": "3925d2ce98ff3ef93166cd393b97249315e584953a54a120adaee9abe2ad6e39",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-896",
+      "handle": "20.500.11752/OPEN-896",
+      "path": "authors/anonymous/works/de-regionibus-vrbis-romae/digiliblt-open-896/la-tei.xml.gz",
+      "sha256": "f98cfa5197795a7459a22672821428eeaf7e3a1293694d798b75b45dd3593fcc",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-898",
+      "handle": "20.500.11752/OPEN-898",
+      "path": "authors/vindicianus/works/epistula-ad-pentadium-nepotem-suum/digiliblt-open-898/la-tei.xml.gz",
+      "sha256": "38f0dd39de1704f3a009d91758efada5499c4ada944d3cf0f6989d6cb12ce7f8",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-899",
+      "handle": "20.500.11752/OPEN-899",
+      "path": "authors/vindicianus/works/expositionis-membrorum-epitome-anonyma-altera-uberior/digiliblt-open-899/la-tei.xml.gz",
+      "sha256": "8c5e1aeca15a5692738088d313470f71bae688671915a4d2a5d3e771ab440af6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-900",
+      "handle": "20.500.11752/OPEN-900",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-g/digiliblt-open-900/la-tei.xml.gz",
+      "sha256": "2bc463ffd56f149d532bcdd567781d4694f465139ddf82ad4ed52ef7c8d1969b",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-901",
+      "handle": "20.500.11752/OPEN-901",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-li/digiliblt-open-901/la-tei.xml.gz",
+      "sha256": "c4ca17f2cbe3a01f7bb6a7216e9910dd64d5feb0e97ba3dfa0422d605597b323",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-906",
+      "handle": "20.500.11752/OPEN-906",
+      "path": "authors/anonymus/works/de-taxone-recensio/digiliblt-open-906/la-tei.xml.gz",
+      "sha256": "b1bfa3eb88ef3969a61d4186e6f2d8c4605f83c6550b3f7728933f28f4a57f47",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-907",
+      "handle": "20.500.11752/OPEN-907",
+      "path": "authors/iordanes/works/de-origine-actibusque-getarum/digiliblt-open-907/la-tei.xml.gz",
+      "sha256": "8edb142fadcf14fbfe0d99943960e042ec168db6fa81c48c86da44059ec8c374",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-908",
+      "handle": "20.500.11752/OPEN-908",
+      "path": "authors/anonymous/works/historia-apollonii-regis-tyri-recensio-b/digiliblt-open-908/la-tei.xml.gz",
+      "sha256": "3d967223e0042341f361f797fb085a2b3b37efe3deec63b4fea53c89e59f6cd6",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-909",
+      "handle": "20.500.11752/OPEN-909",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-c/digiliblt-open-909/la-tei.xml.gz",
+      "sha256": "8efa5ca89f7e895141eabd35dc4fc57f1dd087d42770137844d2af8e2c3f85f9",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-910",
+      "handle": "20.500.11752/OPEN-910",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-d/digiliblt-open-910/la-tei.xml.gz",
+      "sha256": "0baa8ffb50dd73fe9d000083ef72f00f3a811be8fe90322bf4fa1aac11707e1a",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-911",
+      "handle": "20.500.11752/OPEN-911",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-l/digiliblt-open-911/la-tei.xml.gz",
+      "sha256": "c8268b0511a1bb18e7b17cf875c73314777158dd537b9eb02960c008c2d3da94",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-912",
+      "handle": "20.500.11752/OPEN-912",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-p/digiliblt-open-912/la-tei.xml.gz",
+      "sha256": "b817ad43d40dd46f9dc3fab6a2f9e702c7fac58a349472ef24f036001c3a760f",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-913",
+      "handle": "20.500.11752/OPEN-913",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-ba/digiliblt-open-913/la-tei.xml.gz",
+      "sha256": "a77dc9115e2461f51a19b8f0577f97e12b0be8e51e1b3ec926554301c2e7edc1",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-914",
+      "handle": "20.500.11752/OPEN-914",
+      "path": "authors/vindicianus/works/epitome-anonyma-quae-gynaecia-uocatur-recensio-e/digiliblt-open-914/la-tei.xml.gz",
+      "sha256": "cd0f622a1982bcf4150903dc02d7247b9c02368b6077471b4c3ac33c8ccd3abf",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-916",
+      "handle": "20.500.11752/OPEN-916",
+      "path": "authors/anonymous/works/physiologus-latinus-recensio-y/digiliblt-open-916/la-tei.xml.gz",
+      "sha256": "fba81e025ce1f4abbddff2ce653addf2b9075d0f577a8f606ef1a2a99692e481",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-919",
+      "handle": "20.500.11752/OPEN-919",
+      "path": "authors/anonymous/works/appendix-probi/digiliblt-open-919/la-tei.xml.gz",
+      "sha256": "9adfe297f8d9f6e06091314895051f55e2eb4b9dc40900e546246a09cfeb2b91",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-921",
+      "handle": "20.500.11752/OPEN-921",
+      "path": "authors/scriptores-historiae-augustae/works/historia-augusta/digiliblt-open-921/la-tei.xml.gz",
+      "sha256": "11a538d5bac6f442d82e9ada0c6b91a7a108fe8a6b7d9ea05159ef81b2b858b7",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-924",
+      "handle": "20.500.11752/OPEN-924",
+      "path": "authors/anonymous/works/prologi-historiarum-philippicarum-pompei-trogi/digiliblt-open-924/la-tei.xml.gz",
+      "sha256": "8bebeb41a5856f22c14378eaad186e90e85d0eb174a7557aca0542100e68c0fe",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-926",
+      "handle": "20.500.11752/OPEN-926",
+      "path": "authors/siculus-flaccus/works/de-condicionibus-agrorum/digiliblt-open-926/la-tei.xml.gz",
+      "sha256": "430aa65a1b90c38798db6802b98034622b2779eee45891856b63367773c61499",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-929",
+      "handle": "20.500.11752/OPEN-929",
+      "path": "authors/caper-ps/works/de-uerbis-dubiis/digiliblt-open-929/la-tei.xml.gz",
+      "sha256": "391ea6ee00cf5f1e2767816e309fa239c7ac84d1a5232ecd13fec3ea71541a54",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-933",
+      "handle": "20.500.11752/OPEN-933",
+      "path": "authors/vacca/works/vita-m-annaei-lucani/digiliblt-open-933/la-tei.xml.gz",
+      "sha256": "6069bbc585614c0d0882212c6ed64d7dfb1e1d889ee4f982feee2cf7c65e396e",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-934",
+      "handle": "20.500.11752/OPEN-934",
+      "path": "authors/anonymous/works/de-bello-ciuili-inter-caesarem-et-pompeium/digiliblt-open-934/la-tei.xml.gz",
+      "sha256": "fc6c2d022cfdb315318794ff87ae521fd7394b26cd5d70680e4530900bca8e8c",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-938",
+      "handle": "20.500.11752/OPEN-938",
+      "path": "authors/phocas/works/vita-vergilii/digiliblt-open-938/la-tei.xml.gz",
+      "sha256": "70250f99f974a0e4cdeadaa4e616df9eebf4d3808d4c58682fbe7ea82ea45112",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-941",
+      "handle": "20.500.11752/OPEN-941",
+      "path": "authors/anonymous/works/mythographus-vaticanus-ii/digiliblt-open-941/la-tei.xml.gz",
+      "sha256": "94bb6245b840e88cdc44a35639be1f7c851b1daef7dc00b68079bb13da987b76",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-947",
+      "handle": "20.500.11752/OPEN-947",
+      "path": "authors/anonymous/works/de-finalibus-metrorum-de-finalibus/digiliblt-open-947/la-tei.xml.gz",
+      "sha256": "e55d5316bf929414e5ae207e65f7c451180a891c2538ff20e17e81a0f0b25684",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-948",
+      "handle": "20.500.11752/OPEN-948",
+      "path": "authors/palaemon-ps/works/ars-sive-regulae/digiliblt-open-948/la-tei.xml.gz",
+      "sha256": "c873d5dd88339d1701abb7c06845676033b4d044607eaeeb24094c225c67da4d",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-949",
+      "handle": "20.500.11752/OPEN-949",
+      "path": "authors/probus-ps/works/de-nomine/digiliblt-open-949/la-tei.xml.gz",
+      "sha256": "c8001a178cfbe09519067af96ffe88d9e0063e1c959fed9dcbe4e1dd0e0aed54",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-950",
+      "handle": "20.500.11752/OPEN-950",
+      "path": "authors/anonymous/works/rufinus-de-compositione-et-de-numeris-oratorum/digiliblt-open-950/la-tei.xml.gz",
+      "sha256": "e85b9ab933680a7c7f99e4d52bce9acc074bbc4a8d0bc2a9a6e25808f6769c90",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-951",
+      "handle": "20.500.11752/OPEN-951",
+      "path": "authors/terentianus-maurus/works/de-litteris-de-syllabis-de-metris/digiliblt-open-951/la-tei.xml.gz",
+      "sha256": "9334e433b895effd2d13a2ae7d77d545664f3a2a8ca1bff4275bfeb9001b58d0",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-953",
+      "handle": "20.500.11752/OPEN-953",
+      "path": "authors/probus-ps/works/vita-vergilii/digiliblt-open-953/la-tei.xml.gz",
+      "sha256": "e678aadb30d7917fc6ad646e968d568020908e1c6def23e3e6b8437d74e63a78",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    },
+    {
+      "reader_id": "medieval-tei-research.digiliblt-open-954",
+      "handle": "20.500.11752/OPEN-954",
+      "path": "authors/anonymous/works/vita-vergilii-bernensis/digiliblt-open-954/la-tei.xml.gz",
+      "sha256": "a2bf060904b526cf0723b1d2a11c706f37cc5fe94a3b6f65c5072bfa11c36459",
+      "licence": "LicenseRef-CC-BY-NC-SA-3.0-IT"
+    }
+  ]
+}

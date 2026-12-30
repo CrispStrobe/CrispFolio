@@ -58,4 +58,37 @@ class DigilibTests(unittest.TestCase):
         ex=excluded(); self.assertGreaterEqual(len(ex),19)
         self.assertTrue(set(ex)<=h)
 
+    def test_published_catalogue(self):
+        pin = Path(__file__).with_name('medieval_digiliblt_round1_published.json')
+        if not pin.exists():
+            self.skipTest('Batch not activated yet')
+        import verify_catalog
+        batch = json.loads(pin.read_text())
+        expected = {v['reader_id']: (batch['revision'], v['path'], v['sha256'], v['licence'])
+                    for v in batch['files']}
+        self.assertEqual(len(expected), 349)
+        dispositions = {}
+        for shard in batch['receipts']:
+            raw = pin.with_name('medieval_digiliblt_round1_receipt_'+shard['batch']+'.json').read_bytes()
+            self.assertEqual(shard['receipt'], 'audit/medieval_'+hashlib.sha256(raw).hexdigest()+'.json')
+            r = json.loads(raw)
+            self.assertEqual(len(r['published']), shard['approved'])
+            for e in r['registry']['editions']:
+                handle = e['lead']['handle']
+                self.assertNotIn(handle, dispositions)
+                dispositions[handle] = e['decision']
+        self.assertEqual(len(dispositions), 375)
+        self.assertEqual(list(dispositions.values()).count('publish-tier-b'), 349)
+        self.assertEqual(list(dispositions.values()).count('already-represented'), 19)
+        self.assertEqual(list(dispositions.values()).count('hold'), 7)
+        actual = {key: (rev, path, digest, licence)
+                  for rev, key, path, digest, licence in verify_catalog.entries()}
+        self.assertEqual({k:v for k,v in actual.items() if k.startswith(PREFIX)}, expected)
+        self.assertTrue(all(tier(v[3]) == 'B' for v in expected.values()))
+        # Splitting the generated collection must not silently change historical
+        # unpinned reader rows to the general HF catalogue revision.
+        existing = [v for k,v in actual.items() if k.startswith('medieval-tei-research.ldlt-')]
+        self.assertTrue(existing)
+        self.assertTrue(all(v[0]=='e68d8c753a50a6882c79d26522cb3b8cf94a6ed3' for v in existing))
+
 if __name__=='__main__':unittest.main()

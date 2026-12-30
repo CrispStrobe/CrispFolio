@@ -10,8 +10,15 @@ import 'reader_page.dart';
 
 /// Searches only word links already present in installed editions.
 class LibraryConcordancePage extends StatefulWidget {
-  const LibraryConcordancePage({super.key, this.sourceLanguage, this.targetLanguage});
-  final String? sourceLanguage, targetLanguage;
+  const LibraryConcordancePage({
+    super.key,
+    this.sourceLanguage,
+    this.targetLanguage,
+    this.initialQuery,
+    this.autoSearch = false,
+  });
+  final String? sourceLanguage, targetLanguage, initialQuery;
+  final bool autoSearch;
 
   @override
   State<LibraryConcordancePage> createState() => _LibraryConcordancePageState();
@@ -20,7 +27,7 @@ class LibraryConcordancePage extends StatefulWidget {
 class _LibraryConcordancePageState extends State<LibraryConcordancePage> {
   final _query = TextEditingController();
   String? _source, _target, _author;
-  bool _doubtful = false, _busy = false;
+  bool _doubtful = false, _busy = false, _initialized = false;
   int _generation = 0, _done = 0, _total = 0;
   LibraryConcordanceResult? _result;
   String? _error;
@@ -58,6 +65,34 @@ class _LibraryConcordancePageState extends State<LibraryConcordancePage> {
     super.initState();
     _source = widget.sourceLanguage;
     _target = widget.targetLanguage;
+    if (widget.initialQuery case final q? when q.trim().isNotEmpty) {
+      _query.text = q.trim();
+    }
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_initialized) return;
+    _initialized = true;
+    final shelf = ShelfScope.of(context);
+    final (:languages, :source, authors: _) = _filtersFor(shelf.packs);
+    if (source != null && (_target == null || _target == source || !languages.contains(_target))) {
+      final others = [
+        for (final l in languages)
+          if (l != source) l,
+      ];
+      if (others.isNotEmpty) {
+        _target = others.contains(appLanguage) ? appLanguage : others.first;
+      }
+    }
+    if (widget.autoSearch &&
+        source != null &&
+        _target != null &&
+        _target != source &&
+        _query.text.trim().isNotEmpty) {
+      unawaited(_search());
+    }
   }
 
   @override

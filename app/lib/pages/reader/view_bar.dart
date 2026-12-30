@@ -263,12 +263,17 @@ class _ViewBar extends StatelessWidget {
     final places = aristotle || allOpen.any((p) => p.places.isNotEmpty);
     final caseEndings = allOpen.any(
       (p) =>
-          hasCaseEndings(p.info.language) &&
+          (hasCaseEndings(p.info.language) ||
+              (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language))) &&
           (!lacksMarks(p) ||
               (hasAddedMarks(p.info) && shelf.showPoints) ||
-              shelf.arabicLetters == ArabicLetters.vowels),
+              shelf.arabicLetters.addsVowels),
     );
-    final arabic = allOpen.any((p) => isArabic(p.info.language));
+    final arabic = allOpen.any(
+      (p) =>
+          isArabic(p.info.language) ||
+          (shelf.showJudaeoArabicScript && isJudaeoArabic(p.info.language)),
+    );
     final hebrew = allOpen.any((p) => isHebrew(p.info.language));
     final judaeoArabic = allOpen.any((p) => isJudaeoArabic(p.info.language));
     final greek = allOpen.any((p) => isAncientGreek(p.info.language));
@@ -492,12 +497,28 @@ class _ViewBar extends StatelessWidget {
                                 : ArabicLetters.vowels,
                           ),
                         );
+                      case 'arabicProse':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.prose
+                                ? ArabicLetters.plain
+                                : ArabicLetters.prose,
+                          ),
+                        );
                       case 'metre':
                         unawaited(
                           shelf.showArabicIn(
                             shelf.arabicLetters == ArabicLetters.metre
                                 ? ArabicLetters.plain
                                 : ArabicLetters.metre,
+                          ),
+                        );
+                      case 'arabicArud':
+                        unawaited(
+                          shelf.showArabicIn(
+                            shelf.arabicLetters == ArabicLetters.arud
+                                ? ArabicLetters.plain
+                                : ArabicLetters.arud,
                           ),
                         );
                       case 'niqqud':
@@ -516,6 +537,9 @@ class _ViewBar extends StatelessWidget {
                         unawaited(shelf.saveSettings());
                       case 'heBareYhwh':
                         shelf.hebrewBareYhwh = !shelf.hebrewBareYhwh;
+                        unawaited(shelf.saveSettings());
+                      case 'heDotsOnly':
+                        shelf.hebrewDotsOnly = !shelf.hebrewDotsOnly;
                         unawaited(shelf.saveSettings());
                       case 'heMishnah':
                         shelf.hebrewMishnah = !shelf.hebrewMishnah;
@@ -610,10 +634,22 @@ class _ViewBar extends StatelessWidget {
                           badge: 'Tashkeel Kitab',
                         ),
                         _checkItem(
+                          'arabicProse',
+                          tr('Classical prose vowels by the font'),
+                          shelf.arabicLetters == ArabicLetters.prose,
+                          badge: 'Crisp Tashkeel Prose',
+                        ),
+                        _checkItem(
                           'metre',
                           tr('Metre'),
                           shelf.arabicLetters == ArabicLetters.metre,
                           badge: 'Poetry Kitab',
+                        ),
+                        _checkItem(
+                          'arabicArud',
+                          tr('Metre (# separator)'),
+                          shelf.arabicLetters == ArabicLetters.arud,
+                          badge: 'Crisp Arud',
                         ),
                       ],
                       if (hebrew) ...[
@@ -641,6 +677,12 @@ class _ViewBar extends StatelessWidget {
                             tr('Leave YHWH bare'),
                             shelf.hebrewBareYhwh,
                             badge: 'ss04',
+                          ),
+                          _checkItem(
+                            'heDotsOnly',
+                            tr('Dagesh and shin dots only'),
+                            shelf.hebrewDotsOnly,
+                            badge: 'ss05',
                           ),
                           _checkItem(
                             'heMishnah',

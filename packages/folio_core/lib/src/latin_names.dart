@@ -253,10 +253,14 @@ Map<String, List<LatinNameReading>> _index() {
     add('${stem}a', lemma, 'Abl Voc');
     if (stem != 'Jonath') add('${stem}am', lemma, 'Acc');
   }
+  // 2 Sam 11:3 has filia Eliam. Elsewhere Eliam is also the
+  // accusative of Elias, so retain both analyses.
+  add('Eliam', 'Eliam');
   for (final stem in const [
     'Samari',
     'Judæ',
     'Galilæ',
+    'Philisthæ',
     'Antiochi',
     'Sar',
     'Jojad',

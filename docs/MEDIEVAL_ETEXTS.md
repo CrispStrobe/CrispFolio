@@ -1033,3 +1033,37 @@ byte. Sharded receipts record the dispositions of all catalogue records.
 Reader offers are generated only after immutable receipt and payload
 verification. Access remains through the registered individual public
 endpoints, not the authenticated aggregate.
+
+
+**Direct-original publication (2026-12-30).** The [single publishing job](https://github.com/CrispStrobe/CrispFolio/actions/runs/52700388718)
+published 349 new e-texts at [HF revision f14d37c63e2f708c6c9b3349f694fa6ad03d94a1](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f14d37c63e2f708c6c9b3349f694fa6ad03d94a1).
+The seven [immutable receipts and reader pins](../tool/medieval_digiliblt_round1_published.json)
+cover all 375 registered records: 349 approved, 19 exact source handles already
+represented by Textor, 7 holds. The approved files contain 5,291,947 counted
+word tokens (not a gold linguistic tokenization), 52,374,610 original XML
+bytes and 15,927,564 compressed bytes; 348 carry CC BY-NC-SA 3.0 Italy and one
+CC BY-NC-SA 2.5 Italy. 349 distinct source IDs and SHA-256 values were checked.
+The research collection now contains 542 works (193 existing plus 349 direct
+originals), while the permissive store collection remains 13. The larger
+generated collection is split into two deferred Dart shards; the catalogue
+audit preserves the fallback revision for the old unpinned LDLT witnesses.
+
+The remaining seven are not network failures: the five filename/header ID
+mismatches are OPEN-666 (`dlt000154` / `dlt000554`), OPEN-943 (`dlt000570` /
+`dlt000024`), OPEN-831 (`dlt000640` / `DLT000426`), OPEN-834 (`dlt000654` /
+`DLT000416`), OPEN-902 (`dlt000514` / `dlt000000`). OPEN-755 and OPEN-920
+lack the required reading-only and double-proofreading declaration in the
+original XML. These require explicit provider correction or separately
+corroborated edition evidence, not relaxed gates. Nothing from these seven
+is offered as a verified digilibLT original.
+
+Independent read-back of all 349 gzip payloads from the immutable revision
+confirmed compressed and uncompressed SHA-256, byte sizes, the repository MD5
+and per-file TEI headers, seven receipt hashes, exact variant catalogue rows
+and manifest authority references. 320 also matched separately retrieved
+original XML byte for byte; the remaining 29 were verified against the
+repository checksum, source SHA-256 and exact header evidence. A local Dart
+reader smoke test built and reopened a nonempty pack from every one of the
+349 exact licensed files (**5,281,494 reader tokens**, 0 failures, 0 missing).
+The focused Dart distribution-tier test and 42 targeted Python tests
+(digilibLT, licence tiers, Textor, comparisons and catalogue audit) passed.

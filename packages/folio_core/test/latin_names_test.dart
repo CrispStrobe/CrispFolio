@@ -2,6 +2,44 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('personal names, peoples and regions retain distinct lemmas and meanings', () {
+    for (final (word, lemma, gloss) in [
+      ('Philisthiim', 'Philisthiim', 'Philistines'),
+      ('Philisthinorum', 'Philisthini', 'Philistines'),
+      ('Philisthæum', 'Philisthæus', 'Philistine'),
+      ('Philisthaea', 'Philisthæa', 'Philistia, a region'),
+      ('Manasse', 'Manasses', 'Manasseh, a person or tribe'),
+      ('Manassen', 'Manasses', 'Manasseh, a person or tribe'),
+      ('Ioab', 'Joab', 'Joab, a personal name'),
+      ('Ezechiam', 'Ezechias', 'Hezekiah, a personal name'),
+      ('Galaad', 'Galaad', 'Gilead, a person or region'),
+      ('Syriæ', 'Syria', 'Syria, a region'),
+    ]) {
+      final readings = latinReadings(word);
+      final hint = latinWordHints(word, 'en', readings).single;
+      expect((hint.lemma, hint.gloss), (lemma, gloss), reason: word);
+      for (final language in ['fr', 'de']) {
+        final localized = latinWordHints(word, language, readings).single;
+        expect(localized.lemma, lemma, reason: word);
+        expect(localized.gloss, isNot(gloss), reason: word);
+      }
+    }
+    expect(latinNameHints(latinReadings('Ammon'), 'de').single.article, isNull);
+    expect(latinNameHints(latinReadings('Jericho'), 'en').single.article, '024028');
+    expect(latinNameHints(latinReadings('Dan'), 'fr', pos: 'verb'), isEmpty);
+  });
+
+  test('Eliam can be an uninflected name or the accusative of Elias', () {
+    final readings = latinReadings('Eliam');
+    expect(
+      readings.where((r) => r.pos == 'name').map((r) => (r.lemma, r.features)),
+      unorderedEquals([('Elias', 'Case=Acc|Number=Sing'), ('Eliam', '')]),
+    );
+    expect(latinNameHints(readings, 'en').map((h) => h.lemma), unorderedEquals(['Elias', 'Eliam']));
+    expect(latinNameHints(readings, 'en', lemma: 'Elias').single.article, '017549');
+    expect(latinNameHints(readings, 'en', lemma: 'Eliam').single.article, isNull);
+  });
+
   test('Judæus has noun and adjective readings, distinct from the region', () {
     for (final word in ['Judæus', 'Iudaei', 'Iudaeorum', 'Judæos', 'Iudaeo']) {
       final readings = latinReadings(word);

@@ -4,6 +4,51 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-30
 
+- Added Arabic particle and verb mood explanations to the reader and CLI.
+  Existing marks and manual choices take priority over automatic readings.
+- [Hierarchical witness retrieval](ARI06_HIERARCHICAL_RETRIEVAL.md) preserved
+  56 structural decisions and 12,784 anchor observations in streaming replay.
+  In qualification, wrong choices fell from eight to two but correct full-work
+  matches fell from four to zero. Reader defaults remain unchanged.
+
+- **EVD-03 & BIB-09 · Separate case-ending vs. visible final-mark metrics, catalogue filters, and reader cross-edition concordance shortcut.**
+  Added [`measureDiacriticEvidence`](../packages/folio_core/lib/src/mark_evidence.dart) (separating
+  grammatical Arabic case endings from visible lexical final marks such as final sukūn or invariant
+  particle vowels), [`markOriginOf`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (`editorial`/`generated`/`reviewed`), and [`CatalogueEvidenceFilter`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (century, genre, author, transcription provenance, language), tested in
+  [`mark_evidence_test.dart`](../packages/folio_core/test/mark_evidence_test.dart).
+  Added a one-tap **Cross-edition concordance** shortcut from word concordances
+  ([`concordance.dart`](../app/lib/parts/details/concordance.dart)) to
+  [`LibraryConcordancePage`](../app/lib/pages/bilingual_concordance_page.dart) with prefilled
+  lexical query, automatic target-language selection, German/French translations, and widget tests
+  in [`bilingual_concordance_shortcut_test.dart`](../app/test/bilingual_concordance_shortcut_test.dart).
+
+- Checked the [119 early modern and conciliar editions](../tool/early_modern_tcp_wave2_release.json)
+  against the release registry and read them back from revision
+  `a06b41115199ae97a6176890d811d475a18bc0e2`. All 63,535,186 bytes
+  matched the recorded file lengths and SHA-256 digests.
+
+- The [Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52699478655)
+  at `f7fc18c1` passed 693 package tests and 364 Flutter tests with six
+  skips. Checked 249 web assets and the 86-model catalogue. Chromium
+  reopened both Genesis selectors after reload, restored separate passage
+  positions, displayed Lane on first click and kept review settings and
+  three synthetic editions through a cold offline restart.
+- **ARI-06** Full-window support raised correct matches from 136 to 156
+  of 183 in the Greek evaluation. Some missing and cross-work cases
+  regressed. The split experiment introduced two incorrect links across
+  omissions. Both experiments remain outside reader defaults.
+
+- **ARI-06** Added [overlapping-window and group-balanced pair-centred
+  comparability diagnostics](ALIGNMENT_BENCHMARKS.md). Development
+  genuine work accepts improved 5→7/8 with two wrong accepts unchanged;
+  the frozen fresh panel remained 3/4 genuine and increased false
+  accepts 3→4/12. All 70 structural replay decisions unchanged. Failed
+  qualification; no reader promotion. Source/receipt pins and exact
+  Dart/Python parity on 120 matrices. Also corrected the stale DCGAS
+  catalogue test to include the seven verified supplement readers.
+
 - **REL-04** The [on-disk upgrade test](../app/tool/reader_profile_test.dart)
   created a named learner on `1f317a12` and reopened the same files on
   `0d74f6e5` with HTTP disabled by the test binding. All 3,945 passages

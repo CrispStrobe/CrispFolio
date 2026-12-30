@@ -1661,10 +1661,13 @@ const french = {
   // Crisp Diacritics fonts & expanded reader Display / Options menu
   'Loading font: {0}': 'Chargement de la police : {0}',
   'Crisp Diacritics fonts': 'Polices Crisp Diacritics',
+  'Classical prose vowels by the font': 'Voyelles de prose classique par la police',
+  'Metre (# separator)': 'Mètre (séparateur #)',
   'Niqqud by the font': 'Niqqud par la police',
   'Vowels only (hide dagesh)': 'Voyelles seulement (sans daguesh)',
   'Known lexicon words only': 'Mots du lexique connus uniquement',
   'Leave YHWH bare': 'Laisser le Tétragramme sans points',
+  'Dagesh and shin dots only': 'Daguesh et points du shin seulement',
   'Mishnah as in the Kaufmann manuscript': 'Michna selon le manuscrit Kaufmann',
   'Polytonic accents by the font': 'Accents polytoniques par la police',
   'Breathings and iota only': 'Esprits et iota souscrit seulement',
@@ -2123,4 +2126,5 @@ const french = {
   '1 primary citation': '1 citation primaire',
   '{0} primary citations': '{0} citations primaires',
   'Automatic': 'Automatique',
+  'Cross-edition concordance': 'Concordance inter-éditions',
 };

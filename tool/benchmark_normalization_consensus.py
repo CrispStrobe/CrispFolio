@@ -21,6 +21,16 @@ RULE = ("Preserve raw reciprocal links exactly. Only normalized reciprocal "
         "without fitting. No qualification or reader promotion.")
 
 
+REPLACE_RULE = ("Separate weak-link replacement research: require shared reciprocal "
+        "overlap anchors and strong normalized reciprocal margin; consider only "
+        "normalized-only links whose conflicting raw reciprocal links are weak "
+        "in original CSLS and contradicted by the normalized view. Reject entire "
+        "connected replacement component unless all its proposed edges qualify. "
+        "Every development case must preserve every correct raw edge and add no "
+        "wrong edge. Fit development only; replay examined distinct panels. "
+        "No qualification or reader promotion.")
+
+
 def unit_cosine(a, b):
     return np.array([[(raw.max(axis=1).mean()+raw.max(axis=0).mean())/2
                       for _, y in b for raw in [x @ y.T]] for _, x in a])
@@ -35,10 +45,11 @@ def evidence(raw, normalized):
     base, norm = mutual(r), mutual(n)
     shared = base & norm
     used_a, used_b = {i for i, _ in base}, {j for _, j in base}
-    candidates = []
+    candidates, replacements = [], []
+    def gap(matrix, i, j):
+        return min(float(matrix[i,j]-np.delete(matrix[i,:],j).max()),
+                   float(matrix[i,j]-np.delete(matrix[:,j],i).max()))
     for i, j in sorted(norm-base):
-        if i in used_a or j in used_b:
-            continue
         row, col = r[i, :], r[:, j]
         nr, nc = n[i, :], n[:, j]
         # Include ties pessimistically in the rank. Even with a supported
@@ -48,18 +59,56 @@ def evidence(raw, normalized):
         margin = min(float(n[i, j]-np.delete(nr, j).max()),
                      float(n[i, j]-np.delete(nc, i).max()))
         closed = {(i-1, j-1), (i+1, j+1)} <= shared
-        candidates.append(((i, j), rank, loss, float(raw[i, j]), margin, closed))
-    return base, norm, len(shared), min(raw.shape), candidates
+        record=((i,j),rank,loss,float(raw[i,j]),margin,closed)
+        if i not in used_a and j not in used_b:
+            candidates.append(record)
+        else:
+            conflicts=frozenset((x,y) for x,y in base if x==i or y==j)
+            replacements.append((record,conflicts,max(gap(r,x,y) for x,y in conflicts),
+                                 max(gap(n,x,y) for x,y in conflicts)))
+    return base, norm, len(shared), min(raw.shape), candidates, replacements
 
 
 def rescue(e, policy):
-    base, _, anchors, size, candidates = e
+    base, _, anchors, size, candidates = e[:5]
     if policy is None or anchors < policy["anchors"] or anchors/size < policy["fraction"]:
         return set(base)
     return base | {edge for edge, rank, loss, score, margin, closed in candidates
                    if rank <= policy["rank"] and loss <= policy["loss"]
                    and score >= policy["rawFloor"] and margin > policy["normMargin"]
                    and (not policy["closedOnly"] or closed)}
+
+
+def replace_weak(e, policy):
+    base, _, anchors, size, _, candidates = e
+    if policy is None or anchors < policy["anchors"] or anchors/size < policy["fraction"]:
+        return set(base)
+    pending=list(candidates); result=set(base)
+    while pending:
+        component=[pending.pop(0)]
+        conflicts=set(component[0][1])
+        # Two normalized reciprocal links can share a conflicting raw edge.
+        # Evaluate the complete connected component, never greedily delete.
+        changed=True
+        while changed:
+            changed=False
+            for row in pending[:]:
+                if conflicts & row[1]:
+                    component.append(row); conflicts.update(row[1]); pending.remove(row); changed=True
+        if all(rank<=policy["rank"] and loss<=policy["loss"] and score>=policy["rawFloor"]
+               and margin>policy["normMargin"] and old_margin<=policy["weakRawMargin"]
+               and contradiction < -policy["normContradiction"]
+               for (_,rank,loss,score,margin,_),_,old_margin,contradiction in component):
+            result.difference_update(conflicts)
+            result.update(row[0][0] for row in component)
+    return result
+
+
+def replacement_grid():
+    return [dict(rank=r,loss=l,rawFloor=f,normMargin=m,anchors=a,fraction=.15,
+                 weakRawMargin=w,normContradiction=c)
+            for r,l,f,m,a,w,c in product((2,3),(.015,.03,.06),(.75,.80),
+                                         (.005,.015),(1,2),(.01,.025,.05),(.005,.015))]
 
 
 def grid():
@@ -109,11 +158,11 @@ def get_cases(root, stage):
     return cases,audits
 
 
-def score(cases, policy):
+def score(cases, policy, *, replace=False):
     import benchmark_paragraph_splits as old
     rows = {}
     for name,(a,b,e) in cases.items():
-        edges=rescue(e,policy)
+        edges=replace_weak(e,policy) if replace else rescue(e,policy)
         gold={(i,j) for i,(r,_) in enumerate(a) for j,(s,_) in enumerate(b) if r&s}
         norm_only=e[1]-e[0]
         unoccupied={record[0] for record in e[4]}
@@ -121,6 +170,8 @@ def score(cases, policy):
                           rescued=old.metrics(edges,a,b),sharedAnchors=e[2],
                           addedCorrect=len((edges-e[0])&gold),
                           addedWrong=len((edges-e[0])-gold),
+                          lostCorrect=len((e[0]-edges)&gold),
+                          removedWrong=len((e[0]-edges)-gold),
                           normalizedOnlyGold=len(norm_only&gold),
                           normalizedOnlyWrong=len(norm_only-gold),
                           blockedByRawEndpointsGold=len((norm_only-unoccupied)&gold),
@@ -134,16 +185,19 @@ def main():
     p.add_argument("stage",choices=("development","replay"))
     p.add_argument("root",type=Path)
     p.add_argument("--development-receipt",type=Path)
+    p.add_argument("--replace-weak",action="store_true",help="Separate replacement experiment")
     args=p.parse_args()
     cases,audits=get_cases(args.root,args.stage)
-    options=grid(); choice=None; extras={}
+    options=replacement_grid() if args.replace_weak else grid()
+    rule=REPLACE_RULE if args.replace_weak else RULE
+    choice=None; extras={}
     if args.stage=="development":
         if args.development_receipt:
             p.error("Development cannot consume a receipt")
         best=0; eligible=0
         for pol in options:
-            rows=score(cases,pol)
-            if all(r["addedWrong"]==0 for r in rows.values()):
+            rows=score(cases,pol,replace=args.replace_weak)
+            if all(r["addedWrong"]==0 and r["lostCorrect"]==0 for r in rows.values()):
                 eligible+=1
                 correct=sum(r["addedCorrect"] for r in rows.values())
                 if correct>best:
@@ -153,7 +207,7 @@ def main():
         if not args.development_receipt:
             p.error("Replay requires frozen development receipt")
         raw=args.development_receipt.read_bytes();dev=json.loads(raw)
-        if (dev["stage"]!="development" or dev["rule"]!=RULE
+        if (dev["stage"]!="development" or dev["rule"]!=rule
                 or dev["gridSize"]!=len(options) or not dev["strictSafety"]
                 or dev["selected"] not in [None,*options]):
             raise ValueError("Invalid frozen selection")
@@ -164,15 +218,17 @@ def main():
             raise ValueError("Development provenance mismatch")
         choice=dev["selected"]
         extras["developmentReceiptSha256"]=digest(raw)
-    rows=score(cases,choice)
-    print(json.dumps(dict(stage=args.stage,rule=RULE,gridSize=len(options),
+    rows=score(cases,choice,replace=args.replace_weak)
+    print(json.dumps(dict(stage=args.stage,rule=rule,gridSize=len(options),
         selected=choice,audits=audits,**extras,
         **{k:totals({name:r[k] for name,r in rows.items()}) for k in ("raw","normalized","rescued")},
         addedCorrect=sum(r["addedCorrect"] for r in rows.values()),
         addedWrong=sum(r["addedWrong"] for r in rows.values()),
+        lostCorrect=sum(r["lostCorrect"] for r in rows.values()),
+        removedWrong=sum(r["removedWrong"] for r in rows.values()),
         **{k:sum(r[k] for r in rows.values()) for k in ("normalizedOnlyGold",
             "normalizedOnlyWrong","blockedByRawEndpointsGold","unoccupiedCandidateGold")},
-        strictSafety=all(r["addedWrong"]==0 for r in rows.values()),
+        strictSafety=all(r["addedWrong"]==0 and r["lostCorrect"]==0 for r in rows.values()),
         qualifies=False,readerPromotion=False,scenarios=rows),indent=2))
 
 

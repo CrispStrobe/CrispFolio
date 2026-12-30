@@ -163,6 +163,31 @@ void main() {
     expect(suggestParallel(drift, 0, bible).choices, isEmpty);
   });
 
+  test('receipt-backed Malbim lexical commentary maps explicit verse headings', () {
+    const malbim = (
+      'otzar-etext-b.malbim-beur-hamilot-on-amos-wikisource',
+      'Hebrew Wikisource; Malbim Beur Hamilot, chapter verse selections',
+      'he',
+    );
+    const source =
+        'https://he.wikisource.org/w/index.php?title=%D7%9E%D7%9C%D7%91%D7%99%22%D7%9D+%D7%A2%D7%9C+%D7%A2%D7%9E%D7%95%D7%A1&oldid=761573';
+    final bible = _pack(
+      ('wlc-fixture', 'WLC', 'hbo'),
+      ['AMO.1.1', 'AMO.1.2', 'AMO.1.4'],
+      references: 'bible',
+    );
+    final notes = _pack(malbim, ['1.1.1', '1.2.1'], source: source);
+    expect(hasBibleNotes(notes.info), isTrue);
+    expect(judaicaVerse(notes.info, '1.1.1'), 'AMO.1.1');
+    expect(suggestParallel(bible, 0, notes).method, 'verse-commentary');
+    expect(suggestParallel(bible, 0, notes).choices.single.passage, 0);
+    expect(suggestParallel(notes, 1, bible).choices.single.passage, 1);
+    expect(suggestParallel(bible, 2, notes).choices, isEmpty);
+    final drift = _pack(malbim, ['1.1.1']);
+    expect(hasBibleNotes(drift.info), isFalse);
+    expect(suggestParallel(bible, 0, drift).choices, isEmpty);
+  });
+
   test('commentary index respects native labels, source filters and editorial notes', () async {
     const yalkut = (
       'judaica-etext-b.wiki-he-yalkut-reuveni',

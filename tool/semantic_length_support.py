@@ -55,9 +55,9 @@ def nonconflicting_extension(baseline, eligible):
     return result
 
 
-def build_evidence(raw, source, target):
+def build_evidence(raw, source, target, *, routing=None):
     raw=np.asarray(raw,dtype=np.float64)
-    base,features,anchors=candidate_features(raw,source,target,include_anchors=True)
+    base,features,anchors=candidate_features(raw,source,target,include_anchors=True,routing=routing)
     # This aggregate evidence is a separate scale of the *same* embedding
     # model; it is not an independent neural model or statistical test.
     balanced=np.array([[(raw[np.ix_(a,b)].max(axis=1).mean()+
