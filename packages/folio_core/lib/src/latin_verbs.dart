@@ -456,6 +456,7 @@ List<LatinReading> _readings(String word, [void Function(LatinReading, _Stem)? o
     // Lowercase levi is often adjectival. Lowercase adama can be the
     // imperative of adamo. Preserve both readings in either spelling.
     readings[name] = switch (name.lemma) {
+      'Satan' when word.startsWith('s') => 90,
       'Levi' when word.startsWith('l') => 66,
       'Adama' when surface == 'adama' && word.startsWith('a') => 90,
       _ => 65,

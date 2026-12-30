@@ -218,14 +218,14 @@ lemma *adsumo* and links to [*assumo*](https://poliorcetes.github.io/Georges-Lat
 These links do not change the German Wiktionary pack or its score.
 
 On the Vulgate archive below the previous 47 hints matched 167,918
-tokens (27.4%). The expanded set matched 392,686 (64.1%), including
-347,539 (56.8%) with a Georges link. The expanded set uses the
+tokens (27.4%). The expanded set matched 393,111 (64.2%), including
+347,603 (56.8%) with a Georges link. The expanded set uses the
 unannotated lookup order. These are availability
 counts, with no assessment of contextual senses.
 
 ### Biblical names
 
-Word and sentence study have 147 biblical name hints in English,
+Word and sentence study have 160 biblical name hints in English,
 German and French. The name hints follow a supplied lemma and word
 class, or the first reading when the edition supplies neither.
 For example, *Danieli* in Daniel 1:9 leads to the dative of
@@ -246,6 +246,23 @@ spelling for all 22 Hebrew letters in Psalm 118 (119) and Lamentations
 order of *Phe* and *Ain* in Lamentations 2–4 and the three verses per
 letter in chapter 3. The coverage tool found all 154 headings and reports them separately.
 Isolated lookup still treats *Res* as a Latin word.
+
+The Vulgate uses bare *Satan* as a name in Job 1:6 and lowercase
+*satan* for an adversary in 1 Kings 5:4. Both readings remain available.
+In *Vade Satana* and *Vade retro me Satana*, direct address puts the
+vocative first. In *tentabatur a Satana* the ablative stays first.
+PROIEL splits Matthew 16:23 before *Satana scandalum es mihi*. A
+second-person *es* after the intervening word also signals direct
+address at the start of a passage.
+
+The city [*Antiochia*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_003468)
+takes the ablative in *ab Antiochia* and *in oppido Antiochia*.
+For *demorabantur Antiochiæ* the reader suggests the locative
+(“at Antioch”) first. PROIEL labels this form genitive in Acts 15:35.
+The reader retains the genitive and dative alternatives. The name
+[*Machabæus*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_030075)
+also links to Georges. The place *Silo* has no link to the unrelated
+lowercase entry.
 
 [Philip](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_038089)
 and [Philippi](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_038085)
@@ -397,15 +414,19 @@ only. A lemma matches if any candidate name agrees after Latin folding.
 
 | Corpus | Hints shown | Tagged as proper names | Proper names with matching lemma |
 |---|---:|---:|---:|
-| PROIEL | 128 | 128 | 124 |
+| PROIEL | 130 | 130 | 125 |
 | Index Thomisticus | 16 | 14 | 11 |
 | Perseus | 0 | 0 | 0 |
 
 PROIEL cites *Iacobi* and *Iacobum* under *Iacob* four times in
 Mark 6:3 and Luke 6:14–16. The reader analyzes these forms under
 *Jacobus*. When the edition supplies *Iacob*, the gloss keeps that
-lemma and offers “James or Jacob”. The four spelling differences remain
-in the benchmark. In Mark 6:22 the genitive *Herodiadis* refers to
+lemma and offers “James or Jacob”. The fifth difference is *Antiochia* under
+*Antiochea*. Both spellings now lead to the same city article, while
+the benchmark still counts all five differences. The genitive *Satanae*
+in Revelation 3:9 now matches all selected features.
+
+In Mark 6:22 the genitive *Herodiadis* refers to
 Herodias and the dative *Herodi* to Herod. The three forms of Herodias
 in the test file now match the lemma, case, number and gender.
 
@@ -509,11 +530,11 @@ FOLIO_DICTLINE=/path/to/DICTLINE.GEN dart tool/latin_coverage.dart /path/to/latV
 
 | Gloss source | Tokens | Share of 612,221 |
 |---|---:|---:|
-| Built-in, first reading | 381,242 | 62.3% |
-| Additional WORDS glosses | 218,574 | 35.7% |
-| Combined | 599,816 | 98.0% |
+| Built-in, first reading | 381,667 | 62.3% |
+| Additional WORDS glosses | 218,558 | 35.7% |
+| Combined | 600,225 | 98.0% |
 
-The built-in total includes 18,333 occurrences with a hint from the
+The built-in total includes 18,756 occurrences with a hint from the
 biblical name list. Pronoun and ordinal hints plus the WORDS ordinal
 lookup added 2,125 glossed occurrences overall. The expanded name list
 added another 2,246. The people, region and *levi* changes added 408.
@@ -530,6 +551,10 @@ The verb comes first for lowercase *adama*. The five entries from
 *Emath* through *Nun* add 185 matches in isolated lookup. That count
 includes seven instances where passage study replaces the name hint
 with the Hebrew letter.
+
+The next 13 name entries and the common noun *satan* supply 425 more
+built-in glosses. Of these, 16 previously needed WORDS, giving a net
+gain of 409 tokens with a gloss when the dictionary is installed.
 
 The coverage tool ranks the original capitalization and counts distinct
 forms case-insensitively. It groups analyzed words that lack a gloss by the first lemma and word
@@ -694,7 +719,7 @@ dart tool/latin_coverage.dart /path/to/la_proiel-ud-test.conllu
 
 The Vulgate archive (SHA-256 `9be91c7f2adb3e3d82ded5aaf4d2b6f3f410645f743ea26610c71f531a476606`)
 yielded candidates for 604,463 of 612,221 tokens (98.7%) and 42,110 of
-46,396 distinct forms. Of all tokens, 304,104 had multiple candidates.
+46,396 distinct forms. Of all tokens, 304,120 had multiple candidates.
 The initial verb index in 326994ab covered 81,229 tokens (13.3%).
 More names and readings for forms such as *vigesimo*, *boum*, *dæmonia*,
 *unicuique* and *ejusdem* added 2,493 covered tokens after a42f98df.
@@ -731,7 +756,7 @@ missing lemmas and non-integer IDs.
 | At least one candidate | 13,810 / 14,091 | 98.0% |
 | First lemma matches | 12,553 / 14,091 | 89.1% |
 | Any lemma matches | 13,360 / 14,091 | 94.8% |
-| One candidate matches lemma and every selected annotation | 6,323 / 9,834 | 64.3% |
+| One candidate matches lemma and every selected annotation | 6,324 / 9,834 | 64.3% |
 
 Lemma comparison uses Latin folding. The final row requires at least one
 annotation for case, gender, number, person, mood, voice or tense. Values

@@ -2,6 +2,46 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('address, prepositions and place cues preserve other name readings', () {
+    for (final (text, word, expected) in [
+      ('Vade, Satana', 'Satana', 'Voc'),
+      ('vade retro me Satana', 'Satana', 'Voc'),
+      ('Vade post me Satana', 'Satana', 'Voc'),
+      ('Satana scandalum es mihi', 'Satana', 'Voc'),
+      ('tentabatur a Satana', 'Satana', 'Abl'),
+      ('Vade. Satana', 'Satana', 'Abl'),
+      ('ab Antiochia', 'Antiochia', 'Abl'),
+      ('in oppido Antiochia', 'Antiochia', 'Abl'),
+      ('erat Antiochiæ', 'Antiochiæ', 'Loc'),
+      ('demorabantur Antiochiae', 'Antiochiae', 'Loc'),
+      ('incolae Antiochiae', 'Antiochiae', 'Gen'),
+      ('Antiochia', 'Antiochia', 'Nom'),
+    ]) {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'sample',
+          title: 'Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'test',
+          source: 'test',
+        ),
+      )..passage('1');
+      final tokens = text.split(' ');
+      for (final token in tokens) {
+        final bare = token.replaceAll(RegExp('[.,]'), '');
+        b.token(bare, after: '${token.substring(bare.length)} ');
+      }
+      final readings = latinReadingsAt(Pack.open(b.build()), tokens.indexOf(word));
+      expect(readings, unorderedEquals(latinReadings(word)), reason: text);
+      expect(
+        readings.first.features,
+        'Case=$expected|Number=Sing|Gender=${word == 'Satana' ? 'Masc' : 'Fem'}',
+        reason: text,
+      );
+    }
+  });
+
   test('Hebrew letters require matching stanza, spelling and position', () {
     List<LatinReading> lookup(String ref, String phrase) {
       final b = PackBuilder(

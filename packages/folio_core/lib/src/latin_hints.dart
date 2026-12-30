@@ -426,6 +426,39 @@ const _names = <String, (String, String, String, String?)>{
   ),
   'Isai': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
   'Jesse': ('Jesse, a personal name', 'Isai, Personenname', 'Jessé, nom de personne', null),
+  'Ochozias': (
+    'Ahaziah, a personal name',
+    'Ahasja, Personenname',
+    'Ochozias, nom de personne',
+    null,
+  ),
+  'Satanas': ('Satan', 'Satan', 'Satan', null),
+  'Satan': ('Satan', 'Satan', 'Satan', null),
+  'Gabaon': ('Gibeon, a city', 'Gibeon, Stadt', 'Gabaon, ville', null),
+  'Geth': ('Gath, a city', 'Gat, Stadt', 'Gath, ville', null),
+  'Semeias': (
+    'Shemaiah, a personal name',
+    'Schemaja, Personenname',
+    'Shemaïa, nom de personne',
+    null,
+  ),
+  'Hiram': ('Hiram, a personal name', 'Hiram, Personenname', 'Hiram, nom de personne', null),
+  'Silo': ('Shiloh, a place', 'Schilo, Ort', 'Silo, lieu', null),
+  'Sinai': (
+    'Sinai, mountain or wilderness',
+    'Sinai, Berg oder Wüste',
+    'Sinaï, montagne ou désert',
+    null,
+  ),
+  'Lot': ('Lot, a personal name', 'Lot, Personenname', 'Lot, nom de personne', null),
+  'Antiochia': ('Antioch, a city', 'Antiochia, Stadt', 'Antioche, ville', '003468'),
+  'Johanan': (
+    'Johanan, a personal name',
+    'Johanan, Personenname',
+    'Yohanân, nom de personne',
+    null,
+  ),
+  'Machabæus': ('Maccabeus, a surname', 'Makkabäus, Beiname', 'Maccabée, surnom', '030075'),
   'Emath': ('Hamath, city or region', 'Hamat, Stadt oder Gebiet', 'Hamath, ville ou région', null),
   'Esther': ('Esther, a personal name', 'Ester, Personenname', 'Esther, nom de personne', null),
   'Merari': ('Merari, a personal name', 'Merari, Personenname', 'Merari, nom de personne', null),
@@ -442,6 +475,7 @@ final _nameIndex = {for (final entry in _names.entries) fold(entry.key, 'la'): e
 
 LatinHint? _nameHint(String lemma, String language) {
   final key = switch (fold(lemma, 'la')) {
+    'antiochea' => 'antiochia',
     'isaia' => 'isaias',
     'asher' => 'aser',
     'gomorra' => 'gomorrha',
@@ -926,6 +960,13 @@ const _senses = {
   ),
   'isaiahCitation': ('Isaia', 'Isaiah', 'Jesaja', 'Isaïe', '027754'),
   'incense': ('libanus', 'frankincense', 'Weihrauch', 'encens', '029085'),
+  'adversary': (
+    'satan',
+    'adversary, opponent',
+    'Widersacher, Gegner',
+    'adversaire, opposant',
+    null,
+  ),
   'baalDeity': ('Baal', 'Baal, a deity', 'Baal, Gottheit', 'Baal, divinité', '005769'),
   'levisLight': ('lĕvis', 'light, slight', 'leicht, gering', 'léger, faible', '029057'),
   'levisSmooth': ('lēvis', 'smooth, polished', 'glatt, poliert', 'lisse, poli', '029056'),
@@ -989,6 +1030,7 @@ List<LatinHint> latinClassHints(String word, String lemma, String? pos, String l
     return _localizedSenses(['isaiahCitation'], language);
   }
   if (pos == 'noun' && key == 'libanus') return _localizedSenses(['incense'], language);
+  if (pos == 'noun' && key == 'satan') return _localizedSenses(['adversary'], language);
   if (pos == 'noun' && key == 'baal') return _localizedSenses(['baalDeity'], language);
   if (key == 'leuis' && (pos == 'adj' || pos == null)) {
     final marked = word.toLowerCase();
@@ -1062,6 +1104,7 @@ List<LatinHint> latinWordHints(
     if (specific.isNotEmpty) return specific;
   } else if (surface == 'maria' ||
       surface.startsWith('adam') ||
+      surface == 'satan' ||
       surface == 'baal' ||
       surface.startsWith('liban') ||
       surface.startsWith('leu') ||
