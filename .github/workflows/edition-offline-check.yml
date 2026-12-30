@@ -1,0 +1,69 @@
+name: Check offline edition assets
+on:
+  push:
+    branches: [verify/edition-assets-30]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install fonttools
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf' -o /tmp/sc.ttf
+          nice -n 15 python tool/subset_edition_titles.py /tmp/sc.ttf
+          python -m unittest discover -s tool -p 'test_scholarly_etext*.py'
+          python -m unittest discover -s tool -p test_additional_etext_replay.py
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titles
+          path: app/assets/fonts/EditionTitles.ttf
+          retention-days: 1
+      - name: Fetch exact reviewed public XML and individual reuse statements
+        run: |
+          python - <<'PY'
+          import json, pathlib, sys, time, urllib.error
+          sys.path.insert(0,'tool')
+          from mirror_scholarly_etexts import get, sha, xml, check_grant
+          cache=pathlib.Path('/tmp/dbnl-next');cache.mkdir(exist_ok=True)
+          audit=json.load(open('tool/scholarly_etext_dbnl-next_audit.json'))
+          editions=audit['editions']
+          if len(editions)!=17 or len({e['cache'] for e in editions})!=16:
+              raise ValueError('not the reviewed DBNL batch')
+          def fetch(name,url):
+              p=cache/name
+              if p.exists():return p.read_bytes()
+              for attempt in range(3):
+                  try:
+                      data=get(url);break
+                  except urllib.error.HTTPError as ex:
+                      if ex.code not in (429,503) or attempt==2:raise
+                      time.sleep(30*(attempt+1))
+              p.write_bytes(data);time.sleep(2)
+              return data
+          for item in editions:
+              data=fetch(item['cache'],item['url'])
+              if len(data)!=item['source_bytes'] or sha(data)!=item['source_sha256']:
+                  raise ValueError('source changed: '+item['id'])
+              rights=fetch(item['rights_cache'],item['rights_evidence'])
+              source_id=item['rights_evidence'].split('id=')[-1]
+              if b'<h2>Auteursrechtvrij</h2>' not in rights or ('/tekst/'+source_id+'_01/').encode() not in rights:
+                  raise ValueError('reuse page title/identity changed: '+item['id'])
+              check_grant(xml(data,'dbnl'),item,rights)
+              print('Verified exact source and current unrestricted reuse statement:',item['id'],flush=True)
+          PY
+      - run: nice -n 15 python tool/mirror_scholarly_etexts.py --batch dbnl-next --cached /tmp/dbnl-next --revision ead1b1ec204ff31312931a086df07c47433f2ada --receipt audit/medieval_80d0d71682deb3f60feced8291aa06cfebff46b850b8538507f7ddaf1f1236e6.json --integrate
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified
+          path: |
+            tool/scholarly_etext_dbnl-next_published.json
+            tool/scholarly_etext_dbnl-next_receipt.json
+          retention-days: 1
+      - run: |
+          python -m pip install numpy scipy
+          PYTHONPATH=tool OPENBLAS_NUM_THREADS=1 nice -n 15 python -m unittest test_benchmark_complementary_coverage test_benchmark_natural_residual test_benchmark_ces_lexical_residual
