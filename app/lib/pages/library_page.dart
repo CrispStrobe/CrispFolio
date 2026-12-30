@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/foundation.dart' show listEquals;
+import 'package:flutter/foundation.dart' show kIsWeb, listEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -56,7 +56,9 @@ class _LibrarySnapshot {
   final List<AuthorGroup<ShelfItem>> authors;
   final List<CatalogueEntry> otherTexts;
   final List<(String, String)> matchingGroups;
-  final List<({String title, List<ShelfItem> installed, List<CatalogueEntry> offered})>
+  final List<
+    ({String title, List<ShelfItem> installed, List<CatalogueEntry> offered})
+  >
   resourceGroups;
 }
 
@@ -66,6 +68,8 @@ class _LibraryPageState extends State<LibraryPage> {
   final _field = TextEditingController();
   String _query = '';
   ArabicCoverageFilter? _coverage;
+  Future<Corpus<CorpusText>>? _collectionPreview;
+  bool? _previewForStore;
 
   Shelf? _cacheShelf;
   List<ShelfItem>? _cacheItems;
@@ -155,17 +159,22 @@ class _LibraryPageState extends State<LibraryPage> {
     final hasArabic = allTexts.any((i) => i.info.language == 'ar');
     final texts = [
       for (final i in allTexts)
-        if ((_coverage?.matches(i.info.language, basePackId(i.info.id)) ?? true) &&
+        if ((_coverage?.matches(i.info.language, basePackId(i.info.id)) ??
+                true) &&
             _matchesWords(i.info, queryWords, groups))
           i,
     ];
     final aids = [
       for (final i in shelf.items)
-        if (_coverage == null && !isText(i.info) && _matchesWords(i.info, queryWords, groups)) i,
+        if (_coverage == null &&
+            !isText(i.info) &&
+            _matchesWords(i.info, queryWords, groups))
+          i,
     ]..sort((a, b) => a.info.shownTitle.compareTo(b.info.shownTitle));
     final allowedLanguages = {activeLanguage, 'de', 'en', ...shelf.readers};
     final offered = <CatalogueEntry>[];
-    for (final e in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions)) {
+    for (final e
+        in q.isEmpty ? catalogue : catalogue.followedBy(hadithEditions)) {
       final info = cachedEntryInfo(e);
       if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
       if (shelf.has(info.id)) continue;
@@ -174,18 +183,24 @@ class _LibraryPageState extends State<LibraryPage> {
       if (!_matchesWords(info, queryWords, groups)) continue;
       offered.add(e);
     }
-    final resourceMap = <String, ({List<ShelfItem> installed, List<CatalogueEntry> offered})>{};
+    final resourceMap =
+        <String, ({List<ShelfItem> installed, List<CatalogueEntry> offered})>{};
     String frame(PackInfo info) => switch (info.references) {
       'lexicon' when _biblicalDictionary(info) =>
         "${tr('Bible dictionaries')} · ${trLanguage(info.language)}",
-      'tafsir' => "${tr("Qur'an")} · ${tr('Tafsir')} · ${trLanguage(info.language)}",
-      'commentary' => "${tr('Bible')} · ${tr('Study notes')} · ${trLanguage(info.language)}",
+      'tafsir' =>
+        "${tr("Qur'an")} · ${tr('Tafsir')} · ${trLanguage(info.language)}",
+      'commentary' =>
+        "${tr('Bible')} · ${tr('Study notes')} · ${trLanguage(info.language)}",
       crossReferences => "${tr('Bible')} · ${tr('Cross-references')}",
       _ =>
         '${trLanguage(info.language)} · ${info.references == 'forms' ? tr('Dictionary forms') : tr('Dictionaries')}',
     };
     for (final i in aids) {
-      (resourceMap[frame(i.info)] ??= (installed: [], offered: [])).installed.add(i);
+      (resourceMap[frame(i.info)] ??= (
+        installed: [],
+        offered: [],
+      )).installed.add(i);
     }
     final availableAids = <CatalogueEntry>[];
     final otherTexts = <CatalogueEntry>[];
@@ -200,12 +215,19 @@ class _LibraryPageState extends State<LibraryPage> {
     availableAids.sort(_compareEntries);
     otherTexts.sort(_compareEntries);
     for (final e in availableAids) {
-      (resourceMap[frame(cachedEntryInfo(e))] ??= (installed: [], offered: [])).offered.add(e);
+      (resourceMap[frame(cachedEntryInfo(e))] ??= (
+        installed: [],
+        offered: [],
+      )).offered.add(e);
     }
     final resourceKeys = resourceMap.keys.toList()..sort();
     final resourceGroups = [
       for (final key in resourceKeys)
-        (title: key, installed: resourceMap[key]!.installed, offered: resourceMap[key]!.offered),
+        (
+          title: key,
+          installed: resourceMap[key]!.installed,
+          offered: resourceMap[key]!.offered,
+        ),
     ];
     final recent = q.isEmpty ? shelf.recentTexts : const <String>[];
     final recentSet = recent.toSet();
@@ -213,7 +235,11 @@ class _LibraryPageState extends State<LibraryPage> {
       for (final id in recent)
         if (shelf.itemById(id) case final item?
             when isText(item.info) &&
-                (_coverage?.matches(item.info.language, basePackId(item.info.id)) ?? true))
+                (_coverage?.matches(
+                      item.info.language,
+                      basePackId(item.info.id),
+                    ) ??
+                    true))
           item,
     ];
     final authors = Corpus.of(
@@ -225,7 +251,10 @@ class _LibraryPageState extends State<LibraryPage> {
         ? const <(String, String)>[]
         : [
             for (final group in groups.entries)
-              if (_containsQueryWords('${group.key} ${group.value.$1}', queryWords))
+              if (_containsQueryWords(
+                '${group.key} ${group.value.$1}',
+                queryWords,
+              ))
                 (group.key, group.value.$1),
           ];
     _cacheShelf = shelf;
@@ -250,11 +279,72 @@ class _LibraryPageState extends State<LibraryPage> {
     );
   }
 
+  Future<Corpus<CorpusText>> _previewCorpus(Shelf shelf) {
+    final restricted = storeBuild || shelf.forStore;
+    if (_previewForStore != restricted || _collectionPreview == null) {
+      _previewForStore = restricted;
+      _collectionPreview = corpusFor(shelf);
+    }
+    return _collectionPreview!;
+  }
+
+  Widget _collectionAuthors(
+    Shelf shelf,
+    String query,
+  ) => FutureBuilder<Corpus<CorpusText>>(
+    future: _previewCorpus(shelf),
+    builder: (context, snapshot) {
+      if (snapshot.data case final corpus?) {
+        final authors = [
+          for (final author in corpus.authors)
+            if (author.author.isNotEmpty &&
+                author.matchesName(
+                  query,
+                  localized: shownAuthor(author.author),
+                ))
+              if (_coverage == null)
+                author
+              else
+                AuthorGroup<CorpusText>(
+                  author: author.author,
+                  spellings: author.spellings,
+                  works: [
+                    for (final work in author.works)
+                      if (work.variants.any(
+                        (t) => _coverage!.matches(t.language, t.id),
+                      ))
+                        work,
+                  ],
+                ),
+        ].where((a) => a.works.isNotEmpty).take(5).toList();
+        if (authors.isEmpty) return const SizedBox.shrink();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            SectionTitle(tr('Matching collection authors')),
+            for (final author in authors) AuthorTile(author),
+          ],
+        );
+      }
+      // The searchable Collections page also supports partial/offline indexes.
+      return const SizedBox.shrink();
+    },
+  );
+
   @override
   Widget build(BuildContext context) {
     final locale = FolioWords.of(context).language;
     final shelf = ShelfScope.of(context);
     final q = _query.trim();
+    void searchCollections(String query) {
+      if (query.trim().isEmpty) return;
+      final route = MaterialPageRoute<void>(
+        builder: (_) =>
+            CollectionsPage(initialQuery: query.trim(), byAuthor: true),
+      );
+      unawaited(Navigator.of(context).push(route));
+    }
+
     final snap = _snapshot(shelf, locale);
     final allTexts = snap.allTexts;
     final texts = snap.texts;
@@ -267,7 +357,9 @@ class _LibraryPageState extends State<LibraryPage> {
     final browse = LayoutBuilder(
       builder: (context, constraints) {
         final width = constraints.maxWidth;
-        final columns = width >= MediaQuery.textScalerOf(context).scale(270) ? 2 : 1;
+        final columns = width >= MediaQuery.textScalerOf(context).scale(270)
+            ? 2
+            : 1;
         return Wrap(
           children: [
             for (final (label, icon, page, hint) in [
@@ -296,7 +388,9 @@ class _LibraryPageState extends State<LibraryPage> {
                 tr('Medieval manuscripts and early prints'),
                 Icons.auto_stories_outlined,
                 const MedievalSourcesPage(),
-                tr('Sentences commentaries, Eckhart, Cusanus and mystical theology'),
+                tr(
+                  'Sentences commentaries, Eckhart, Cusanus and mystical theology',
+                ),
               ),
             ])
               SizedBox(
@@ -306,12 +400,16 @@ class _LibraryPageState extends State<LibraryPage> {
                   child: TextButton.icon(
                     style: TextButton.styleFrom(
                       alignment: AlignmentDirectional.centerStart,
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 6,
+                        vertical: 6,
+                      ),
                     ),
                     icon: width >= 600 ? Icon(icon, size: 20) : null,
                     label: Text(label),
-                    onPressed: () =>
-                        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)),
+                    onPressed: () => Navigator.of(
+                      context,
+                    ).push(MaterialPageRoute<void>(builder: (_) => page)),
                   ),
                 ),
               ),
@@ -329,8 +427,9 @@ class _LibraryPageState extends State<LibraryPage> {
           children: [for (final e in otherTexts) OfferTile(e)],
         ),
     ];
-    void openFiles() =>
-        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
+    void openFiles() => Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage()));
     return PageFrame(
       title: 'CrispFolio',
       actions: [
@@ -351,6 +450,7 @@ class _LibraryPageState extends State<LibraryPage> {
           child: TextField(
             controller: _field,
             onChanged: (v) => setState(() => _query = v),
+            onSubmitted: searchCollections,
             textInputAction: TextInputAction.search,
             decoration: InputDecoration(
               labelText: tr('Filter library or search sources'),
@@ -371,7 +471,10 @@ class _LibraryPageState extends State<LibraryPage> {
         if (_coverage != null || snap.hasArabic)
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
+            child: ArabicFilterButton(
+              _coverage,
+              (v) => setState(() => _coverage = v),
+            ),
           ),
         if (q.isNotEmpty) ...[
           for (final (key, label) in snap.matchingGroups)
@@ -379,9 +482,11 @@ class _LibraryPageState extends State<LibraryPage> {
               title: Text(label),
               leading: const Icon(Icons.menu_book_outlined),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => ScriptureSources(type: key))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ScriptureSources(type: key),
+                ),
+              ),
             ),
           if (allTexts.isNotEmpty)
             ListTile(
@@ -401,13 +506,12 @@ class _LibraryPageState extends State<LibraryPage> {
             leading: const Icon(Icons.travel_explore),
             title: Text(tr('Search collections for "{0}"', [q])),
             trailing: const Icon(Icons.chevron_right),
-            onTap: () {
-              final route = MaterialPageRoute<void>(
-                builder: (_) => CollectionsPage(initialQuery: q, byAuthor: true),
-              );
-              unawaited(Navigator.of(context).push(route));
-            },
+            onTap: () => searchCollections(q),
           ),
+          if (kIsWeb &&
+              const String.fromEnvironment('DATASET_REVISION').isNotEmpty &&
+              q.length >= 2)
+            _collectionAuthors(shelf, q),
         ],
         if (q.isEmpty &&
             (MediaQuery.sizeOf(context).height < 720 ||
@@ -463,7 +567,8 @@ class _LibraryPageState extends State<LibraryPage> {
             ),
           ),
         for (final group in snap.authors) ...[
-          if (group.author.isNotEmpty && texts.length > 1) SectionTitle(shownAuthor(group.author)),
+          if (group.author.isNotEmpty && texts.length > 1)
+            SectionTitle(shownAuthor(group.author)),
           for (final work in group.works) _WorkTiles(work, _coverage),
         ],
         // A broad language query can match hundreds of remote editions.
@@ -488,7 +593,9 @@ class _LibraryPageState extends State<LibraryPage> {
             tilePadding: EdgeInsets.zero,
             initiallyExpanded: q.isNotEmpty,
             title: Text(group.title),
-            leading: Text(grouped(group.installed.length + group.offered.length)),
+            leading: Text(
+              grouped(group.installed.length + group.offered.length),
+            ),
             children: [
               for (final i in group.installed) _AidTile(i.info),
               for (final e in group.offered) OfferTile(e),
@@ -515,7 +622,10 @@ class _WorkTiles extends StatelessWidget {
     // text belongs to it.
     final own = {for (final item in texts) basePackId(item.info.id)};
     if (own.length < 2 || work.title == work.author) {
-      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles);
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: tiles,
+      );
     }
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -523,15 +633,22 @@ class _WorkTiles extends StatelessWidget {
         ListTile(
           contentPadding: EdgeInsets.zero,
           title: Text(
-            work.book == null ? trTitle(work.title) : bookName(work.book!, language: appLanguage),
+            work.book == null
+                ? trTitle(work.title)
+                : bookName(work.book!, language: appLanguage),
           ),
-          subtitle: Text([for (final l in work.languages) trLanguage(l.language)].join(', ')),
+          subtitle: Text(
+            [for (final l in work.languages) trLanguage(l.language)].join(', '),
+          ),
           trailing: const Icon(Icons.chevron_right),
           onTap: () => unawaited(openWork(context, texts.first.info)),
         ),
         Padding(
           padding: const EdgeInsetsDirectional.only(start: 16),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: tiles),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: tiles,
+          ),
         ),
       ],
     );
@@ -559,7 +676,9 @@ class _TextTile extends StatelessWidget {
               onTap: () => openReader(
                 context,
                 info.id,
-                ref: info.id == 'wlc' && place == null ? weeklyPortion(DateTime.now()) : null,
+                ref: info.id == 'wlc' && place == null
+                    ? weeklyPortion(DateTime.now())
+                    : null,
               ),
               child: Padding(
                 padding: const EdgeInsets.symmetric(vertical: 14),
@@ -570,11 +689,17 @@ class _TextTile extends StatelessWidget {
                       item.incipit,
                       maxLines: 1,
                       overflow: TextOverflow.ellipsis,
-                      textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                      textDirection: info.rightToLeft
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
                       style: readingStyle(context, info.language, 25),
                     ),
                     Text(info.shownTitle, style: theme.textTheme.titleMedium),
-                    if (arabicMarkLabel(info.language, basePackId(info.id), _coverage)
+                    if (arabicMarkLabel(
+                          info.language,
+                          basePackId(info.id),
+                          _coverage,
+                        )
                         case final coverage?)
                       Text(coverage, style: theme.textTheme.bodySmall),
                     if (describe(info).isNotEmpty)
@@ -583,12 +708,17 @@ class _TextTile extends StatelessWidget {
                       TextButton.icon(
                         icon: const Icon(Icons.calendar_today),
                         label: Text(tr('Weekly Torah portion')),
-                        onPressed: () =>
-                            openReader(context, info.id, ref: weeklyPortion(DateTime.now())),
+                        onPressed: () => openReader(
+                          context,
+                          info.id,
+                          ref: weeklyPortion(DateTime.now()),
+                        ),
                       ),
                     if (place != null)
                       Text(
-                        tr('Continue at {0}', [shownRef(place, info.references)]),
+                        tr('Continue at {0}', [
+                          shownRef(place, info.references),
+                        ]),
                         style: theme.textTheme.bodySmall?.copyWith(
                           color: theme.colorScheme.primary,
                         ),
@@ -610,7 +740,8 @@ class _TextTile extends StatelessWidget {
                 size: 20,
                 color: fav ? theme.colorScheme.primary : null,
               ),
-              onPressed: () => unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
+              onPressed: () =>
+                  unawaited(shelf.sessions.toggleFavoriteAsset(info.id)),
             );
           },
         ),
@@ -635,9 +766,11 @@ class _AidTile extends StatelessWidget {
     contentPadding: EdgeInsets.zero,
     onTap: switch (info.references) {
       'commentary' || 'tafsir' => () => openReader(context, info.id),
-      'lexicon' => () => Navigator.of(
-        context,
-      ).push(MaterialPageRoute<void>(builder: (_) => LookupPage(dictionary: info.id))),
+      'lexicon' => () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => LookupPage(dictionary: info.id),
+        ),
+      ),
       _ => null,
     },
     title: Text(info.shownTitle),
@@ -671,7 +804,9 @@ class _TextMenu extends StatelessWidget {
         tr('Finding the dictionary forms of {0}', [info.shownTitle]),
         shelf.findLemmas(info.id),
       );
-      notices.say(tr('{0} can now be searched by dictionary form', [info.shownTitle]));
+      notices.say(
+        tr('{0} can now be searched by dictionary form', [info.shownTitle]),
+      );
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
     }
@@ -685,7 +820,10 @@ class _TextMenu extends StatelessWidget {
         shelf.correct(info.id),
       );
       notices.say(
-        tr('{0} words corrected. The corrected text stands beside the old one.', [grouped(words)]),
+        tr(
+          '{0} words corrected. The corrected text stands beside the old one.',
+          [grouped(words)],
+        ),
       );
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
@@ -700,9 +838,10 @@ class _TextMenu extends StatelessWidget {
         shelf.writeOut(info.id),
       );
       notices.say(
-        tr('{0} words written out. “Edition text” in the reader shows them or the print.', [
-          grouped(words),
-        ]),
+        tr(
+          '{0} words written out. “Edition text” in the reader shows them or the print.',
+          [grouped(words)],
+        ),
       );
     } catch (e) {
       notices.say(explain(e), kind: NoticeKind.error);
@@ -719,7 +858,9 @@ class _TextMenu extends StatelessWidget {
         child: Text(tr('Source and licence')),
       ),
       PopupMenuItem(
-        value: () => unawaited(ShelfScope.read(context).sessions.toggleFavoriteAsset(info.id)),
+        value: () => unawaited(
+          ShelfScope.read(context).sessions.toggleFavoriteAsset(info.id),
+        ),
         child: Text(
           ShelfScope.read(context).sessions.isFavoriteAsset(info.id)
               ? tr('Remove favorite')
@@ -741,15 +882,25 @@ class _TextMenu extends StatelessWidget {
           child: Text(tr('Translations and other editions')),
         ),
       if (item != null && ShelfScope.of(context).canFindLemmas(item!))
-        PopupMenuItem(value: () => _findLemmas(context), child: Text(tr('Find dictionary forms'))),
+        PopupMenuItem(
+          value: () => _findLemmas(context),
+          child: Text(tr('Find dictionary forms')),
+        ),
       if (item != null && ShelfScope.of(context).canCorrect(item!))
-        PopupMenuItem(value: () => _correct(context), child: Text(tr('Correct misread words'))),
+        PopupMenuItem(
+          value: () => _correct(context),
+          child: Text(tr('Correct misread words')),
+        ),
       if (item != null && ShelfScope.of(context).canWriteOut(item!))
-        PopupMenuItem(value: () => _writeOut(context), child: Text(tr('Write out abbreviations'))),
+        PopupMenuItem(
+          value: () => _writeOut(context),
+          child: Text(tr('Write out abbreviations')),
+        ),
       if (item != null)
         PopupMenuItem(
-          value: () =>
-              Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
+          value: () => Navigator.of(
+            context,
+          ).push(MaterialPageRoute<void>(builder: (_) => ExportPage(info))),
           child: Text(tr('Save as a file…')),
         ),
       PopupMenuItem(value: () => _remove(context), child: Text(tr('Remove'))),
@@ -767,11 +918,19 @@ class _TextMenu extends StatelessWidget {
         content: Text(
           offered
               ? tr('You can download it again at any time.')
-              : tr('It was made from your own file. To get it back you need that file.'),
+              : tr(
+                  'It was made from your own file. To get it back you need that file.',
+                ),
         ),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Keep'))),
-          FilledButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
+          TextButton(
+            onPressed: () => Navigator.pop(context),
+            child: Text(tr('Keep')),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.pop(context, true),
+            child: Text(tr('Remove')),
+          ),
         ],
       ),
     );
@@ -868,7 +1027,12 @@ Map<String, (String, List<String>)> get _groups => {
   ),
   'talmud-commentaries': (
     tr('Talmud commentaries'),
-    ['talmud-commentaries', 'talmud-novellae', 'talmud-acharonim', 'yerushalmi-commentaries'],
+    [
+      'talmud-commentaries',
+      'talmud-novellae',
+      'talmud-acharonim',
+      'yerushalmi-commentaries',
+    ],
   ),
   'bible-dictionaries': (tr('Bible dictionaries'), []),
   'targums': (tr('Targums'), ['targums']),
@@ -909,7 +1073,8 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
     sources.remove(widget.exclude);
     final grouped = <String, List<PackInfo>>{};
     for (final info in sources.values) {
-      if (!(_coverage?.matches(info.language, basePackId(info.id)) ?? true)) continue;
+      if (!(_coverage?.matches(info.language, basePackId(info.id)) ?? true))
+        continue;
       final type = _category(info);
       if (type == null ||
           !_LibraryPageState._matchesWords(
@@ -924,7 +1089,8 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
       (grouped[type] ??= []).add(info);
     }
     final groups = <Widget>[];
-    for (final MapEntry(key: type, value: (title, collections)) in groupsMap.entries) {
+    for (final MapEntry(key: type, value: (title, collections))
+        in groupsMap.entries) {
       if (widget.type != null && widget.type != type) continue;
       final rows = <Widget>[];
       final matching = (grouped[type] ?? <PackInfo>[])
@@ -941,7 +1107,8 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
       for (final info in matching) {
         final section = [
           trLanguage(info.language),
-          if (type == 'hadith' && _hadithLabel(info).isNotEmpty) _hadithLabel(info),
+          if (type == 'hadith' && _hadithLabel(info).isNotEmpty)
+            _hadithLabel(info),
         ].join(' · ');
         if (section != last) rows.add(SectionTitle(section));
         last = section;
@@ -952,7 +1119,11 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
           rows.add(
             OfferTile(
               entries[info.id]!,
-              note: arabicMarkLabel(info.language, basePackId(info.id), _coverage),
+              note: arabicMarkLabel(
+                info.language,
+                basePackId(info.id),
+                _coverage,
+              ),
             ),
           );
         }
@@ -972,8 +1143,11 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
               title: Text(trMessage(c.title)),
               subtitle: Text(trMessage(c.about)),
               trailing: const Icon(Icons.chevron_right),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => CollectionsPage(collection: c))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => CollectionsPage(collection: c),
+                ),
+              ),
             ),
           );
         }
@@ -987,20 +1161,26 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
               leading: const Icon(Icons.file_open_outlined),
               title: Text(tr('Import Quran morphology')),
               subtitle: Text(trMessage(importFormats['qac']!)),
-              onTap: () => Navigator.of(context)
-                  .push(MaterialPageRoute<void>(builder: (_) => const ImportPage(format: 'qac'))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ImportPage(format: 'qac'),
+                ),
+              ),
             ),
           );
         }
-        if (type == 'tafsir' && _LibraryPageState._containsQueryWords('$type $title', queryWords)) {
+        if (type == 'tafsir' &&
+            _LibraryPageState._containsQueryWords('$type $title', queryWords)) {
           rows.add(
             ListTile(
               leading: const Icon(Icons.file_open_outlined),
               title: Text(tr('Import tafsir')),
               subtitle: const Text('*.tafsir.json'),
-              onTap: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => const ImportPage(format: 'tafsir'))),
+              onTap: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => const ImportPage(format: 'tafsir'),
+                ),
+              ),
             ),
           );
         }
@@ -1021,7 +1201,8 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
       }
     }
     return PageFrame(
-      title: groupsMap[widget.type]?.$1 ?? tr('Religious scriptures and sources'),
+      title:
+          groupsMap[widget.type]?.$1 ?? tr('Religious scriptures and sources'),
       children: [
         TextField(
           onChanged: (v) => setState(() => _query = v),
@@ -1041,7 +1222,10 @@ class _ScriptureSourcesState extends State<ScriptureSources> {
         if (widget.type == null || widget.type == 'hadith')
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: ArabicFilterButton(_coverage, (v) => setState(() => _coverage = v)),
+            child: ArabicFilterButton(
+              _coverage,
+              (v) => setState(() => _coverage = v),
+            ),
           ),
         if (groups.isEmpty) Message(tr('No matching sources.')),
         ...groups,

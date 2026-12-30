@@ -16,6 +16,8 @@ REQUIRED = NLP_RUNTIME | UI_LANGUAGES | RECOVERY | {
     'index.html', 'flutter_bootstrap.js', 'main.dart.js', 'main.dart.wasm',
     'worker_bootstrap.js', 'worker.js', 'worker.wasm', 'worker.mjs', 'worker.support.js',
     'model-inventory.json', 'version.json', 'sw.js', 'manifest.json',
+    'assets/reader-index.tsv.gz', 'dataset-index/catalog.json', 'dataset-index/summary.json',
+    'dataset-index/index.html',
 }
 
 
@@ -50,6 +52,10 @@ def make(site):
 def check(read, commit):
     version = json.loads(read('version.json'))
     manifest = json.loads(read('reader-release.json'))
+    snapshot = json.loads(read('dataset-index/summary.json'))
+    if (snapshot['revision'] != version.get('datasetRevision') or
+            snapshot['readerCommit'] != commit):
+        raise ValueError('Different dataset index revision')
     if version['commit'] != commit or manifest['commit'] != commit:
         raise ValueError('Different reader revision')
     if not REQUIRED <= set(manifest['sha256']):

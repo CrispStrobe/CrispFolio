@@ -19,6 +19,69 @@ void main() {
     root = here!.resolve('../../../');
   });
 
+  test('Islamicate authorities unite scripts without merging attributed authors', () async {
+    const ids = {'alcorpus', 'dcgas', 'hq-arabic', 'scta', 'arabic-wikisource', 'latin-wikisource'};
+    final sources = collections.where((c) => ids.contains(c.id));
+    final corpus = corpusOf(await corpusTexts(sources));
+    final farabi = corpus.authors.singleWhere((a) => a.author == 'Al-Farabi');
+    final rushd = corpus.authors.singleWhere((a) => a.author == 'Ibn Rushd');
+    for (final spelling in ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي']) {
+      expect(farabi.matchesName(spelling), isTrue);
+    }
+    for (final spelling in ['Ibn Rusd', 'Ibn Rušd', 'Averroes', 'ابن رشد', 'אבן רשד']) {
+      expect(rushd.matchesName(spelling), isTrue);
+    }
+    expect(
+      farabi.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll([
+        'hq-arabic.97152818',
+        'alcorpus-fara-int.ar',
+        'alcorpus-fara-int.la',
+        'dcgas.dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1',
+        'arabic-wikisource.farabi-huruf',
+        'latin-wikisource.alfarabi-de-intellectu',
+      ]),
+    );
+    expect(
+      rushd.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll(['alcorpus-aver-lcan.la', 'scta.cnag1q', 'arabic-wikisource.ibn-rushd-fasl']),
+    );
+    expect(knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'), isNot('Ibn Rushd'));
+    expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
+    final all = [for (final source in sources) ...await worksOf(source)];
+    final search = WorkSearchIndex(all);
+    for (final query in [
+      'Alfarabi',
+      'Ibn Rusd',
+      'Averroes',
+      'ابن رشد',
+      'De intellectu',
+      'Virtuous City',
+      'الفارابي',
+      'alcorpus-aver-mcanprio.ar',
+    ]) {
+      expect(
+        search.search(query).map((w) => w.id),
+        orderedEquals(worksWith(all, query).map((w) => w.id)),
+      );
+    }
+    for (final aliases in [
+      ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד', 'אבן רושד'],
+    ]) {
+      final expected = search.search(aliases.first).map((w) => w.row).toList();
+      expect(expected, isNotEmpty);
+      for (final alias in aliases) {
+        expect(search.search(alias).map((w) => w.row), orderedEquals(expected));
+        expect(worksWith(all, alias).map((w) => w.row), orderedEquals(expected));
+      }
+    }
+    expect(
+      search.search('Alfarabi Virtuous City').map((w) => w.id),
+      contains('hq-arabic.97152818'),
+    );
+  });
+
   test('commentaries lead back to the work without becoming translations', () async {
     const ids = {'sefaria-classics', 'hq-hebrew', 'sefaria-vocalized'};
     final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
@@ -241,7 +304,10 @@ void main() {
     expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
     expect(
       corpus.authors.map((a) => a.author).toSet().intersection({
-        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Hincmarus Remensis',
+        'Liudprand of Cremona',
+        'Ruotger',
+        'Salvian of Marseille', //
         'Theganus', 'Victor Vitensis',
       }),
       isEmpty,
@@ -261,7 +327,9 @@ void main() {
       expect(
         ids('Aristotle', 'Parts of Animals'),
         containsAll([
-          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
+          'alcorpus-aris-anim2.ar',
+          'alcorpus-aris-anim2.la',
+          'tlg0086.tlg030.1st1k-grc1', //
         ]),
       );
       // Called *On the Use of Breathing* there, but it is the book on the pulse.
@@ -285,8 +353,14 @@ void main() {
       expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
       expect(
         authors.keys.toSet().intersection({
-          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
-          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+          'Reichenau (collection)',
+          'Petrus Lombardus',
+          'Bernardus Claraevallensis',
+          'al-Ġazālī', //
+          'Claudius Ptolemaeus',
+          'Pseudo-Thomas',
+          'Lotario dei Segni',
+          'Vicentius Lerinensis',
         }),
         isEmpty,
       );

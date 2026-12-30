@@ -22,7 +22,7 @@ SW_PRECACHE_MARKER = "/*__CRISPFOLIO_PRECACHE_URLS__*/"
 
 # Directories with large optional corpora or on-demand codecs are cached at
 # runtime on first fetch rather than eagerly precached on install.
-_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs", "crispnlp"}
+_SKIP_PRECACHE_DIRS = {"sources", "readings", "packs", "models", "meaning", "scan-codecs", "ocr-codecs", "crispnlp", "dataset-index"}
 # Neither opt-in Flutter renderer is enabled in app/web/flutter_bootstrap.js.
 # Keep both files on the server for runtime fallback, outside the offline shell.
 _OPTIONAL_RENDERERS = {
@@ -34,7 +34,7 @@ _SKIP_PRECACHE_FILES = {
     "sw.js", "flutter_service_worker.js", "model-inventory.json", "reader-release.json",
     # Precache the small Arabic metre font and Latin-input word list. The
     # large vowel font remains a first-use download.
-    "TashkeelKitab.ttf",
+    "TashkeelKitab.ttf", "reader-index.tsv.gz",
 }
 
 

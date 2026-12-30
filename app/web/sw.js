@@ -18,7 +18,7 @@ const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
   './flutter_bootstrap.js',
 ];
 const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
-const SKIP_PATH = /^(sources|readings|models|packs|meaning)\//;
+const SKIP_PATH = /^(sources|readings|models|packs|meaning|dataset-index)\//;
 const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
 
 const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
