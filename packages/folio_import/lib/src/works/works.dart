@@ -41,7 +41,9 @@ import 'hebrew_responsa.g.dart' deferred as hebrew_responsa;
 import 'hebrew_thought.g.dart' deferred as hebrew_thought;
 import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
-import 'hq_arabic.g.dart' deferred as hq_arabic;
+import 'hq_arabic_1.g.dart' deferred as hq_arabic_1;
+import 'hq_arabic_2.g.dart' deferred as hq_arabic_2;
+import 'hq_arabic_3.g.dart' deferred as hq_arabic_3;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
@@ -169,8 +171,10 @@ Future<String> rowsOf(String collection) async {
       await quran_studies.loadLibrary();
       return quran_studies.rows;
     case 'hq-arabic':
-      await hq_arabic.loadLibrary();
-      return hq_arabic.rows;
+      await hq_arabic_1.loadLibrary();
+      await hq_arabic_2.loadLibrary();
+      await hq_arabic_3.loadLibrary();
+      return hq_arabic_1.rows + hq_arabic_2.rows + hq_arabic_3.rows;
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;

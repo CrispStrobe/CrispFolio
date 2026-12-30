@@ -93,3 +93,11 @@ these counts. It verifies all paths and variant equality before emitting the
 compact registry and coverage Dart map. Regenerate the two collection row
 files using `python tool/generate_works.py . hq-arabic scta` after publication.
 The empty coverage map and absent registry expose no unverified reader rows.
+
+## DCGAS extension candidates
+
+All 333 official XML download URLs were inspected using HTTP range requests for the complete TEI header. 326 have individual CC BY-SA 4.0 targets, the official DCGAS distributor, 2025 publication date and source bibliography. Of these, 22 already have HF source variant IDs; 304 are new acquisition candidates. Seven are withheld at the header gate. The candidate metadata, bibliography and header hashes are in `tool/dcgas_header_candidates.json`. Header evidence is not full-XML approval; validate the body, witness identity, provenance, source spelling and marks prior to publication.
+
+## Verified publication checkpoint
+
+Six batch receipts at HF revision `2bec740a226b069f248244fae79222227b3c90ba` independently passed 1,080 object hash, size and catalog-equality checks: 1,071 Arabic additions and nine SCTA variants. The compact registry, deferred reader rows and mark filter use only this immutable revision. `tool/hallberg_partial_batch_pins.json` lists the six receipt paths and digests, with the canonical ordered local bundle digest. The remaining 378 Arabic witnesses and research evidence await the resume-safe publisher. First targeted job stopped on HF HTTP 409 writer lock after six atomic commits; retry the same exact-parent guarded import with bounded backoff.
