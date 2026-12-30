@@ -18,18 +18,20 @@ class DCGASIndexTests(unittest.TestCase):
         self.assertEqual(len(items), 15)
         supplement = list(supplement_rows())
         self.assertEqual(len(supplement), 7)
-        self.assertEqual(len(reader), 22)
-        self.assertEqual(len({r[0] for r in reader}), 22)
-        self.assertEqual(reader[len(items):], supplement)
+        self.assertEqual(len(reader), 330)
+        self.assertEqual(len({r[0] for r in reader}), 330)
+        self.assertEqual(sum(r[1]=='ar' for r in reader),110)
+        self.assertEqual(sum(r[1]=='grc' for r in reader),220)
+        self.assertEqual(sum(r[7]=='CC-BY-4.0' for r in reader),1)
+        self.assertEqual(reader[len(items):22], supplement)
         for (ident, a, w, s, v), line in zip(items, reader[:len(items)], strict=True):
             self.assertEqual(line[0], ident)
             self.assertEqual(line[6], '|'.join([v['path'], v['sha256'], REVISION]))
             self.assertEqual(line[7], 'CC-BY-SA-4.0')
             self.assertIn('Original TEI bytes', line[13])
         self.assertEqual(sum(r[4]['bytes'] for r in items), 2803622)
-        generated = ROOT/'packages/folio_import/lib/src/works/dcgas.g.dart'
-        expected = "\n".join("\t".join(r).rstrip("\t") for r in reader)
-        self.assertIn("const rows = r'''\n"+expected+"\n''';", generated.read_text())
+        from hq_reader_files import generated_rows
+        self.assertEqual(generated_rows('dcgas'), ['\t'.join(r).rstrip('\t') for r in reader])
 
     def test_coverage_matches_all_pins(self):
         index = {x['reader']:x for x in map(json.loads,(ROOT/'tool/arabic_coverage.jsonl').read_text().splitlines())}

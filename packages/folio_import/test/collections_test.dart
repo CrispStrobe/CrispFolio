@@ -289,8 +289,8 @@ void main() {
 
   test('edited and vocalized collections pin every file and reject corrupt downloads', () async {
     for (final (name, count) in [
-      ('hq-arabic', 140 + 1449),
-      ('dcgas', 22),
+      ('hq-arabic', 140 + 1449 + 4),
+      ('dcgas', 330),
       ('hq-hebrew', 13),
       ('arabic-vocalized', 52),
       ('tafsir', 70),
@@ -300,8 +300,12 @@ void main() {
       final works = await worksOf(collection);
       expect(works, hasLength(count), reason: name);
       if (name == 'dcgas') {
-        expect(works.map((w) => w.id).toSet(), hasLength(22));
-        expect(works.where((w) => w.language == 'grc'), hasLength(4));
+        expect(works.map((w) => w.id).toSet(), hasLength(330));
+        expect(works.where((w) => w.language == 'grc'), hasLength(220));
+        expect(works.where((w) => w.language == 'ar'), hasLength(110));
+        expect(works.where((w) => w.licence == 'CC-BY-4.0'), hasLength(1));
+        expect(works.where((w) => w.licence == 'CC-BY-SA-4.0'), hasLength(329));
+        expect(works.where((w) => w.place.endsWith('|f741f5efa17713bfb068ea528b233fa56a5db841')), hasLength(308));
         expect(
           works.where((w) => w.place.endsWith('|28097b188caa1bbda270974d8320280b7fda93f0')),
           hasLength(7),
@@ -330,15 +334,18 @@ void main() {
           };
           expect(
             revision,
-            additions.contains(work.id)
+            revision == 'f741f5efa17713bfb068ea528b233fa56a5db841'
+                ? 'f741f5efa17713bfb068ea528b233fa56a5db841'
+                : additions.contains(work.id)
                 ? '28097b188caa1bbda270974d8320280b7fda93f0'
                 : '7780b56659e0eac7a17d02d2bcab84089e188b96',
             reason: work.id,
           );
-          expect(work.language, work.id.endsWith('-gr1') ? 'grc' : 'ar');
+          expect(work.language, RegExp(r'-gr\d+$').hasMatch(work.id) ? 'grc' : 'ar');
           expect(path, endsWith('/${work.language}-tei.xml'));
-          expect(entry.info().licence.corpusTier, CorpusTier.b);
-          expect(entry.info().licence.storeSafe, isFalse);
+          final permissive = work.licence == 'CC-BY-4.0';
+          expect(entry.info().licence.corpusTier, permissive ? CorpusTier.a : CorpusTier.b);
+          expect(entry.info().licence.storeSafe, permissive);
         }
         if (name == 'arabic-vocalized' &&
             (path.startsWith('authors/al-tusi/works/') ||

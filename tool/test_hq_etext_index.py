@@ -23,15 +23,19 @@ class HQReaderIndexTests(unittest.TestCase):
                        for record in registry["records"]
                        if "/hindawi-hallberg-" in record["variants"]["path"]]
         self.assertEqual(len(extra_books), 1449)
+        mixed=json.loads((index.ROOT/'tool/hallberg_mixed_reader.json').read_text())
+        self.assertEqual(len(mixed['records']),4)
+        extra_books += [dict(r['variants'],revision=mixed['revision']) for r in mixed['records']]
         for name, sources, expected in (
-            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books,140+1449),
+            ("hq-arabic",ar["books"]+[x for x in ar["tei"] if x["format"]=="txt"]+extra["books"]+added+plain+extra_books,140+1449+4),
             ("hq-hebrew",[x for x in he["works"] if not pinned_held(holds(index.ROOT/"tool"),"hq-hebrew."+x["id"],x)],13),
         ):
             rows=list(index.rows(name))
             self.assertEqual(len(rows),expected)
             self.assertEqual(len({r[0] for r in rows}),expected)
             self.assertEqual({r[6] for r in rows},{x["path"]+"|"+x["sha256"]+("|"+x["revision"] if "revision" in x else "") for x in sources})
-            self.assertTrue(all(r[7] in ("CC-BY-4.0","LicenseRef-Public-Domain") and r[8] for r in rows))
+            mixed_b={"hq-arabic.69241384":"CC-BY-NC-SA-4.0","hq-arabic.79150957":"CC-BY-NC-4.0","hq-arabic.97027908":"CC-BY-SA-4.0"}
+            self.assertTrue(all(r[8] and (r[7]==mixed_b[r[0]] if r[0] in mixed_b else r[7] in ("CC-BY-4.0","LicenseRef-Public-Domain")) for r in rows))
             self.assertEqual(sum(r[1]=="arc" for r in rows),2 if name=="hq-hebrew" else 0)
 
     def test_generated_dart_rows_match(self):
