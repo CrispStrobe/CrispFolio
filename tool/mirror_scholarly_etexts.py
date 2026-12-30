@@ -53,7 +53,7 @@ def string(node):
 
 def body(root, source):
     path = {'croala': NS+'text/'+NS+'body', 'dbnl': 'text/body',
-            'cme': 'EEBO/TEXT/BODY'}[source]
+            'cme': 'EEBO/TEXT/BODY', 'rbt': NS+'text/'+NS+'body'}[source]
     node = root.find(path)
     if node is None or not string(node):
         raise ValueError('missing reading body')
@@ -82,6 +82,8 @@ def selected_xml(root, item):
         # Preserve every upstream byte, including inline historical quotations,
         # editorial readings, original metadata and notes.
         return None, len(string(body(root, source)).split())
+    if source == 'rbt':
+        return rbt_latin(root, item)
     b = body(root, source)
     indices = item['indices']
     if sorted(set(indices)) != indices or not indices or indices[-1] >= len(b) or indices[0]<0:
@@ -116,6 +118,51 @@ def selected_xml(root, item):
     return ET.tostring(doc,encoding='utf-8',xml_declaration=True), len(string(out).split())
 
 
+def rbt_latin(root, item):
+    """Isolate the audited Latin source segments, never the translated track.
+
+    Each segment becomes a paragraph with its original stable id; chapter
+    attributes survive, and only inter-segment XML formatting is discarded.
+    Reading divisions and apparatus lemmas are deliberately unsupported here.
+    """
+    if root.tag != NS+'TEI' or item['language'] != 'la':
+        raise ValueError('not Latin RBT TEI')
+    header = root.find(NS+'teiHeader')
+    if header is None:
+        raise ValueError('missing RBT header')
+    b = body(root, 'rbt')
+    xid = '{http://www.w3.org/XML/1998/namespace}id'
+    segments = [x for x in b.iter(NS+'seg')
+                if x.get(XML_LANG)=='la' and x.get('type')=='source']
+    ids = [x.get(xid) for x in segments]
+    if not ids or any(not x for x in ids) or len(set(ids))!=len(ids) or ids!=item['segment_ids']:
+        raise ValueError('RBT Latin track changed')
+    if any(len(x) or not x.text or not x.text.strip() for x in segments):
+        raise ValueError('unsupported nested RBT source')
+    parents = {child:parent for parent in b.iter() for child in parent}
+    doc = ET.Element(NS+'TEI')
+    doc.append(copy.deepcopy(header))
+    out = ET.SubElement(ET.SubElement(doc,NS+'text',{XML_LANG:'la'}),NS+'body')
+    last = None
+    target = None
+    seen = set()
+    for x in segments:
+        chapter = parents[parents[x]]
+        if parents[x].tag!=NS+'ab' or chapter.tag!=NS+'div' or not chapter.get(xid):
+            raise ValueError('unexpected RBT chapter structure')
+        if chapter is not last:
+            if chapter in seen:
+                raise ValueError('discontinuous RBT chapter')
+            seen.add(chapter)
+            target=ET.SubElement(out,NS+'div',dict(chapter.attrib))
+            last=chapter
+        p=ET.SubElement(target,NS+'p',{k:v for k,v in x.attrib.items() if k != 'type'})
+        p.text=x.text
+    if [p.text for p in out.iter(NS+'p')]!=[x.text for x in segments]:
+        raise ValueError('RBT reading text changed')
+    return ET.tostring(doc,encoding='utf-8',xml_declaration=True), sum(len(x.text.split()) for x in segments)
+
+
 def check_grant(root, item, rights=None):
     provider = item['provider']; licence=item['licence']
     if licence not in GRANTS:
@@ -134,6 +181,15 @@ def check_grant(root, item, rights=None):
             raise ValueError('DBNL reuse terms absent')
         if licence != PD or b'Auteursrechtvrij' not in rights:
             raise ValueError('DBNL public-domain grant absent')
+    elif provider=='rbt':
+        pub=root.find('.//'+NS+'publicationStmt')
+        availability=pub.find(NS+'availability') if pub is not None else None
+        grant=availability.find(NS+'licence') if availability is not None else None
+        if (licence!='CC-BY-4.0' or grant is None or grant.get('target')!=GRANTS[licence]
+                or 'The Latin text is in the public domain.' not in string(availability)
+                or 'notes and editorial matter are licensed under CC BY 4.0' not in string(availability)
+                or string(pub.find(NS+'publisher'))!='Regula Benedicti Trust'):
+            raise ValueError('RBT edition-specific grant absent')
     elif provider=='cme':
         text=string(root.find('.//PUBLICATIONSTMT'))
         if licence!=PD or not all(t in text for t in ('public domain, free of known restrictions',
@@ -143,9 +199,24 @@ def check_grant(root, item, rights=None):
         raise ValueError('unknown provider')
 
 
+def check_review(item, digest):
+    """Require the independent comparison evidence for reviewed RBT source tracks."""
+    if item['provider'] != 'rbt':
+        return
+    ev=item.get('collation',{})
+    n,r,m=(ev.get(k,0) for k in ('source_words','reference_words','matched_words'))
+    if (ev.get('source_sha256')!=digest or not re.fullmatch(r'[a-f0-9]{64}',ev.get('reference_sha256',''))
+            or not re.fullmatch(r'[a-f0-9]{40}',ev.get('reference_revision',''))
+            or not ev.get('reference_path') or not (0<m<=min(n,r))
+            or m/n<.99 or m/r<.94
+            or ev.get('source_match_fraction')!=m/n or ev.get('reference_match_fraction')!=m/r):
+        raise ValueError('RBT independent review evidence absent or below threshold')
+
+
 def payload(item, raw, rights=None, *, reviewing=False):
     if not reviewing and (len(raw)!=item['source_bytes'] or sha(raw)!=item['source_sha256']):
         raise ValueError('source changed '+item['id'])
+    check_review(item,sha(raw))
     root=xml(raw,item['provider'])
     check_grant(root,item,rights)
     selection, count=selected_xml(root,item)
@@ -220,6 +291,7 @@ def staged_rows(audit,directory):
         if sorted(z.namelist())!=sorted('scholarly-etexts.'+e['id']+'.gz' for e in selected):
             raise ValueError('unexpected staged files')
         for e in selected:
+            check_review(e,e['source_sha256'])
             packed=z.read('scholarly-etexts.'+e['id']+'.gz')
             if (len(packed)!=e['bytes'] or sha(packed)!=e['sha256']
                     or sha(gzip.decompress(packed))!=e['uncompressed_sha256']
