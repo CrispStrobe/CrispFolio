@@ -35,6 +35,31 @@ int _quantifierReading(
   final fixedHead = selected(head);
   final top = _firstArabicReading(surface, heads, fixedHead);
   if (top == null) return -1;
+  // A singular followed by its own definite plural in a partitive
+  // (وكل كتاب من الكتب) supports the construct even without a comma.
+  bool partitive() {
+    if (surface != 'وكل' ||
+        !joined(right) ||
+        text.value(right + 1) != 'من' ||
+        !joined(right + 1) ||
+        !text.value(right + 2).startsWith('ال')) {
+      return false;
+    }
+    final fixedMin = selected(right + 1);
+    if (fixedMin != null && fixedMin != 'مِنْ') return false;
+    final singular = neighbor(right);
+    final plural = neighbor(right + 2);
+    return singular?['pos'] == 'noun' &&
+        singular?['num'] == 's' &&
+        singular?['lex'] != null &&
+        plural?['pos'] == 'noun' &&
+        plural?['num'] == 'p' &&
+        plural?['cas'] == 'g' &&
+        plural?['lex'] == singular?['lex'];
+  }
+
+  final isPartitive = partitive();
+  if (token == right + 1 && !isPartitive) return -1;
   int preposition = -1;
   String ending;
   if (surface == 'لكل') {
@@ -56,7 +81,7 @@ int _quantifierReading(
       neighbor(head - 1)?['lex'] == 'كَان') {
     ending = 'a';
   } else if (!other &&
-      before.isEmpty &&
+      (before.isEmpty || isPartitive) &&
       !const {
         'يوم',
         'ليلة',
@@ -141,5 +166,8 @@ int _quantifierReading(
     }
   }
   if (index < 0 || (fixed != null && list[index]['diac'] != fixed)) return -1;
+  if (token == right + 1) {
+    return forms.indexWhere((c) => c['pos'] == 'prep' && c['diac'] == 'مِنْ');
+  }
   return token == right ? index : (token == head ? h : preposition);
 }

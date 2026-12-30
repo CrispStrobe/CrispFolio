@@ -262,6 +262,15 @@ require matching roots and specific following verbs. In وَإِنْ كَانَ 
 conjunction. The development replay includes 47 clause targets, four
 of which preserve the stored interrogative or emphatic reading.
 
+In فِي كُلِّ صِنَاعَةٍ, the preposition governs كُلِّ and the construct
+governs صِنَاعَةٍ. In أَنَّ كُلَّ إِنْسَانٍ only the head changes case.
+The reader also checks غَيْر with adjectival complements and distinguishes
+relative مَا and مَنْ after a quantifier. In an unpunctuated phrase such
+as وكل كتاب من الكتب, the singular and definite genitive plural must
+share a lemma to support the partitive reading. The stored preposition
+is مِنْ in isolation. The 22 development phrases come from the same
+edition and do not measure accuracy on unseen texts.
+
 ### Arabic particles and verb mood
 
 Classical ranking checks adjacent CAMeL candidates together. In لم يحصل and أن يحصل the same verb can be read as يَحْصُلْ (jussive) and يَحْصُلَ (subjunctive), respectively. Before a noun, as in أن العلم, this rule leaves أَنَّ alone. By default, mood selection preserves the lemma, root, voice, gender and number. A short list of constructions can favor another stem or voice within the same root. For example, اطّلع على الخبر suggests learning of the news, while طلع على الجبل can describe climbing a mountain. The rule for understanding a reported statement can look back across one Arabic comma immediately before لم. No rule crosses a passage boundary or a full stop. These preferences can still be wrong. The word summary omits gender when the same vocalized verb supports both masculine and feminine readings. Individual analyses remain visible. The stored feature subset does not reliably distinguish perfect from indicative, so only explicit jussive and subjunctive labels are shown.

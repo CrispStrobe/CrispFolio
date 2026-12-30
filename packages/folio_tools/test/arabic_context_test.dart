@@ -102,6 +102,52 @@ void main() {
     expect(first(Pack.open(withReading(p, [1], 'كُلٍّ')), 2)['diac'], 'بَلْدَةٌ');
     expect(first(Pack.open(withReading(p, [2], 'بَلْدَةٌ')), 0)['diac'], 'فِيَّ');
   });
+  test('a partitive supports a new quantified clause without punctuation', () {
+    const andEvery = (
+      'وكل',
+      [
+        {'diac': 'وَكُلٌّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'n'},
+        {'diac': 'وَكُلُّ', 'lex': 'كُلّ', 'pos': 'noun_quant', 'cas': 'n'},
+      ],
+    );
+    const book = (
+      'كتاب',
+      [
+        {'diac': 'كِتَابٌ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 's', 'cas': 'n'},
+        {'diac': 'كِتَابٍ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 's', 'cas': 'g'},
+      ],
+    );
+    const titles = (
+      'الكتب',
+      [
+        {'diac': 'الكُتُبِ', 'lex': 'كِتَاب', 'pos': 'noun', 'num': 'p', 'cas': 'g'},
+      ],
+    );
+    const min = (
+      'من',
+      [
+        {'diac': 'مَنْ', 'pos': 'part_interrog'},
+        {'diac': 'مِنْ', 'pos': 'prep'},
+      ],
+    );
+    final sequence = [_literal('المكتبة'), andEvery, book, min];
+    final p = _phrase([...sequence, titles]);
+    expect(first(p, 1)['diac'], 'وَكُلُّ');
+    expect(first(p, 2)['diac'], 'كِتَابٍ');
+    expect(first(p, 3)['pos'], 'prep');
+    expect(first(Pack.open(withReading(p, [3], 'مَنْ')), 1)['diac'], 'وَكُلٌّ');
+    final unrelated = _phrase([
+      ...sequence,
+      (
+        'الكتب',
+        [
+          {...titles.$2.first, 'lex': 'other'},
+        ],
+      ),
+    ]);
+    expect(first(unrelated, 1)['diac'], 'وَكُلٌّ');
+  });
+
   test('do not force indefinite endings across boundaries or further constructs', () {
     expect(first(_phrase([inside, every, town], after: '، '), 2)['cas'], 'n');
     expect(first(_phrase([inside, every, ('بلدةٌ', town.$2)]), 1)['diac'], 'كُلٍّ');

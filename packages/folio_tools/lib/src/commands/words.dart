@@ -659,6 +659,10 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
   }
 
+  if (source == 'من' && joined(token - 2) && joined(token - 1) && words.value(token - 2) == 'وكل') {
+    final rank = _quantifierReading(pack, token, forms, token - 2, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
   if (quantified ||
       (_constructPreps.containsKey(source) &&
           joined(token) &&
