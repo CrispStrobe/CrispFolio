@@ -750,6 +750,15 @@ void main(List<String> arguments) {
           '86fd6480447898509b2bbb7cd68b3b826bd991935cb3e6dc84f8adc27d79fec0') {
         problems.add('$path: review changed excerpt benchmark metadata');
       }
+    } else if (path == 'tool/scholarly_etext_ren-first_receipt.json') {
+      // Frozen metadata-only publication receipt for the 80 ReN 1.1 witnesses,
+      // including source/edition provenance and the held-record audit. The same
+      // SHA-256 identifies the immutable receipt linked in docs/SCHOLARLY_ETEXTS.md.
+      // Any changed bytes need renewed review; the general size rule stays intact.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '81f9307863aa4003357084ccfa46eb29e5834bf7214de9bf3841a10eadaf0b59') {
+        problems.add('$path: review changed ReN publication metadata');
+      }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
