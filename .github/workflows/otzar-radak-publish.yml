@@ -25,10 +25,16 @@ jobs:
       - name: Preflight latest HF catalog
         run: |
           PYTHONPATH=tool python - <<'PY'
-          import json
+          import json,hashlib
           from pathlib import Path
           from huggingface_hub import HfApi,hf_hub_download
           import otzar_publish as o
+          # Never publish the follow-up from a branch preceding the first batch.
+          previous=Path('tool/otzar_next_editions.json').read_bytes()
+          receipt=json.loads(Path('tool/otzar_next_revision.json').read_bytes())
+          if (receipt['registry_sha256'] != hashlib.sha256(previous).hexdigest()
+              or receipt['verified_files'] != len(json.loads(previous)['works'])+6):
+              raise ValueError('Preceding Otzar receipt is incomplete or changed')
           registry=Path('tool/otzar_radak_editions.json')
           rows=json.loads(registry.read_bytes())['works']
           revision=HfApi().repo_info(o.REPO,repo_type='dataset').sha
