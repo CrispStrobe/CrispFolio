@@ -32,14 +32,17 @@ Future<ImportResult> importHqEtext(
   ).firstMatch(path);
   // Full DCGAS witnesses use the standard author/work/source layout.
   // Greek XML is accepted only with an exact DCGAS edition ID and language.
-  final dcgas = supplement ?? RegExp(
-    r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\.xml$',
-  ).firstMatch(path);
+  final dcgas =
+      supplement ??
+      RegExp(
+        r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/(dcgas-2025-[a-z0-9-]+)/(ar|grc)-tei\.xml$',
+      ).firstMatch(path);
   final validPath = dcgas != null
       ? info.id == 'dcgas.${dcgas[1]}' && info.language == dcgas[2]
-      : !info.id.startsWith('dcgas.') && RegExp(
-          r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
-        ).hasMatch(path);
+      : !info.id.startsWith('dcgas.') &&
+            RegExp(
+              r'^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9-]+/[a-z0-9-]+\.(txt|json|csv|xml)$',
+            ).hasMatch(path);
   if (!validPath || !RegExp(r'^[a-f0-9]{64}$').hasMatch(digest)) {
     throw const FormatException('Invalid edition path or checksum');
   }
