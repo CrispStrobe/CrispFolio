@@ -109,6 +109,38 @@ void main() {
     expect(first(_phrase([book, every, town]), 1)['diac'], 'كُلٍّ');
   });
 
+  test('an adjective after a nested construct must agree with the complement', () {
+    const history = (
+      'بتاريخ',
+      [
+        {'diac': 'بِتَارِيخٍ', 'lex': 'تَارِيخ', 'pos': 'noun', 'cas': 'g'},
+        {'diac': 'بِتَارِيخِ', 'lex': 'تَارِيخ', 'pos': 'noun', 'cas': 'g'},
+      ],
+    );
+    final place = (
+      town.$1,
+      [
+        for (final form in town.$2) {...form, 'num': 's', 'gen': 'f'},
+      ],
+    );
+    const small = (
+      'صغيرة',
+      [
+        {'diac': 'صَغِيرَةٌ', 'lex': 'صَغِير', 'pos': 'adj', 'cas': 'n', 'num': 's', 'gen': 'f'},
+        {'diac': 'صَغِيرَةٍ', 'lex': 'صَغِير', 'pos': 'adj', 'cas': 'g', 'num': 's', 'gen': 'f'},
+      ],
+    );
+    const masculine = (
+      'صغير',
+      [
+        {'diac': 'صَغِيرٌ', 'lex': 'صَغِير', 'pos': 'adj', 'cas': 'n', 'num': 's', 'gen': 'm'},
+        {'diac': 'صَغِيرٍ', 'lex': 'صَغِير', 'pos': 'adj', 'cas': 'g', 'num': 's', 'gen': 'm'},
+      ],
+    );
+    expect(first(_phrase([history, every, place, small]), 3)['cas'], 'g');
+    expect(first(_phrase([history, every, place, masculine]), 3)['cas'], 'n');
+  });
+
   test('direction requires context and preserves a chosen kiss reading', () {
     const direction = (
       'القبلة',

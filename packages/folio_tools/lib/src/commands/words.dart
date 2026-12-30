@@ -600,9 +600,10 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       _hundredsAndThousands.containsKey(previous) &&
       token >= 2 &&
       _quantifiers.contains(words.value(token - 2));
-  final outer = token + 1 < pack.tokenCount && words.value(token + 1) == 'كل';
+  final outer =
+      forms.first['cas'] == 'g' && token + 1 < pack.tokenCount && words.value(token + 1) == 'كل';
   final modifierOfQuantified =
-      token >= 2 && words.value(token - 2) == 'كل' && forms.first['pos'] == 'adj';
+      forms.first['pos'] == 'adj' && token >= 2 && words.value(token - 2) == 'كل';
   final quantified = _quantifiers.contains(source) || _quantifiers.contains(previous);
   final definite = source.startsWith('ال');
   final phraseStart = _constructPreps.containsKey(source)

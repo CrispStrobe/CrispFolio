@@ -78,7 +78,9 @@ int _quantifierReading(
     if (preposition < 0) return -1;
     ending = 'g';
   } else if (surface == 'كل' && before.isNotEmpty && particle == null) {
-    final outer = neighbor(head - 1);
+    final candidates = readings(head - 1);
+    final choice = selected(head - 1);
+    final outer = _firstArabicReading(before, candidates, choice);
     if (outer == null || outer['pos'] != 'noun' || outer['cas'] != 'g') return -1;
     final governor = joined(head - 2) ? _constructPreps[text.value(head - 2)] : null;
     if (governor != null) {
@@ -93,9 +95,7 @@ int _quantifierReading(
       final lex = outer['lex'];
       if (prefix == null || lex is! String || lex.startsWith(prefix[1]![0])) return -1;
     }
-    final candidates = readings(head - 1);
     outerIndex = _constructIndex(before, candidates, outer);
-    final choice = selected(head - 1);
     if (outerIndex < 0 || (choice != null && choice != candidates[outerIndex]['diac'])) return -1;
     ending = 'g';
   } else if (surface == 'كل' && particle != null && neighbor(head - 1)?['diac'] == particle.$1) {
@@ -168,10 +168,7 @@ int _quantifierReading(
   // In كل ألف سنة the numeral is itself a construct head. Both
   // genitives must be available before displacing e.g. سُنَّة (custom).
   final number = _hundredsAndThousands[word];
-  if (!other &&
-      number != null &&
-      joined(right) &&
-      _countedPeriods.containsKey(text.value(right + 1))) {
+  if (!other && number != null && joined(right)) {
     final unit = right + 1;
     final period = _countedPeriods[text.value(unit)];
     if (period == null || (joined(unit) && text.value(unit + 1).startsWith('ال'))) return -1;
@@ -241,15 +238,17 @@ int _quantifierReading(
         noun['pos'] != 'noun' ||
         noun['num'] != 's' ||
         noun['gen'] == null ||
-        !(list[index]['diac'] as String).endsWith('ٍ'))
+        !(list[index]['diac'] as String).endsWith('ٍ')) {
       return -1;
+    }
     final adj = _firstArabicReading(text.value(token), forms, null);
     if (adj == null ||
         adj['pos'] != 'adj' ||
         adj['gen'] != noun['gen'] ||
         adj['num'] != 's' ||
-        adj['lex'] == null)
+        adj['lex'] == null) {
       return -1;
+    }
     final form = adj['diac'] as String;
     if (!form.endsWith('ٌ')) return -1;
     final target = '${form.substring(0, form.length - 1)}ٍ';
@@ -286,23 +285,20 @@ int _prayerDirection(Pack pack, int token, List<Json> forms, bool Function(int) 
         if (!joined(step < 0 ? at - 1 : at)) break;
         at += step;
         final word = text.value(at);
-        if (const {
-          'الصلاة',
-          'يصلي',
-          'نصلي',
-          'الكعبة',
-          'المحراب',
-          'استقبال',
-          'تحديد',
-        }.contains(word))
+        if (const {'الصلاة', 'يصلي', 'نصلي', 'الكعبة', 'المحراب'}.contains(word)) {
           return true;
-        if (step < 0 && distance == 1 && const {'لمعرفة', 'بدلائل', 'اتجاه', 'جهة'}.contains(word))
+        }
+        if (step < 0 &&
+            distance == 1 &&
+            const {'لمعرفة', 'بدلائل', 'اتجاه', 'جهة', 'استقبال', 'تحديد'}.contains(word)) {
           return true;
+        }
         if (step < 0 &&
             distance == 2 &&
             text.value(token - 1) == 'في' &&
-            const {'المجتهد', 'كالمجتهد', 'المقلد', 'فالمقلد'}.contains(word))
+            const {'المجتهد', 'كالمجتهد', 'المقلد', 'فالمقلد'}.contains(word)) {
           return true;
+        }
       }
     }
     return false;
