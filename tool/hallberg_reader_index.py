@@ -12,7 +12,7 @@ import re
 
 ROOT=Path(__file__).resolve().parents[1]
 REGISTRY=ROOT/'tool/hallberg_scta_reader.json'
-LICENCES={'CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-SA-4.0'}
+LICENCES={'CC-BY-4.0','CC-BY-SA-4.0','CC-BY-NC-4.0','CC-BY-NC-SA-4.0'}
 BOOK=re.compile(r'/hindawi-hallberg-(\d{8})/ar-etext\.txt$')
 def sha(b):return hashlib.sha256(b).hexdigest()
 
@@ -40,15 +40,16 @@ def build_row(rec,revision):
     return cells
 
 def rows(collection,root=ROOT):
-    reg=root/'tool/hallberg_scta_reader.json'
-    if not reg.is_file():return
-    data=json.loads(reg.read_bytes())
-    rev=data['revision'];seen=set()
-    for rec in data['records']:
-        row=build_row(rec,rev)
-        if row[0] in seen:raise ValueError('duplicate verified reader')
-        seen.add(row[0])
-        if row[0].startswith(collection+'.'):yield row
+    seen=set()
+    for filename in ('hallberg_scta_reader.json','hallberg_mixed_reader.json'):
+        reg=root/'tool'/filename
+        if not reg.is_file():continue
+        data=json.loads(reg.read_bytes());rev=data['revision']
+        for rec in data['records']:
+            row=build_row(rec,rev)
+            if row[0] in seen:raise ValueError('duplicate verified reader')
+            seen.add(row[0])
+            if row[0].startswith(collection+'.'):yield row
 
 def coverage_one(snapshot,rec):
     from arabic_coverage import measure, entry
