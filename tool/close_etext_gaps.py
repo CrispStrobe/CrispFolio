@@ -204,7 +204,7 @@ def page_text(pages):
         + "\n" + (p["text"] or "[No text recognised — check scan]") for p in pages) + "\n"
 
 
-def staged_variant(old, path, text, quality):
+def staged_variant(old, path, text, quality, rights_basis=None):
     data = text.encode("utf-8")
     variant = Path(path).stem
     return dict(old, id="/".join([old["author"], old["work"], old["source"], variant]),
@@ -215,8 +215,45 @@ def staged_variant(old, path, text, quality):
                       + "; scan page labels are image indices, not printed pagination. "
                       + f"{len(quality.get('review_pages', []))} scan pages require review.",
                 derived_from=old["path"], derived_from_sha256=old["sha256"],
-                rights_basis="The exact printed source is rights-cleared in the historical witness registry (Public Domain Mark); the new transcription is machine-generated from that scan.",
+                rights_basis=rights_basis or "The exact printed source is rights-cleared in the historical witness registry (Public Domain Mark); the new transcription is machine-generated from that scan.",
                 page_coverage=quality)
+
+
+def catalogued_print_candidates(variants, sources, existing):
+    """Newly ingested prints can join an explicitly rights-cleared OCR lane.
+
+    No filename or author age is a license. A catalogued scan has to carry
+    a matching PD source record, clear item-level evidence, and a declared
+    historical print facsimile quality label. Manuscripts stay separate.
+    """
+    by_source = {r["id"]: r for r in sources}
+    paired = {key(r) for r in variants if fmt(r) in TEXT_FORMATS and r.get("bytes", 0) > 0}
+    paired_scans = {r.get("same_edition_as") for r in variants if fmt(r) in TEXT_FORMATS}
+    # The explicitly documented same-edition reconciliation may be queued.
+    if any(r["path"].endswith("/dieterici-1892-german/de-page-ocr.txt") for r in variants):
+        paired_scans.add("authors/al-farabi/works/philosophical-treatises/internet-archive-b24856630/de-facsimile.pdf")
+    for v in variants:
+        if (v["path"] in existing or v["path"] in paired_scans or key(v) in paired
+                or fmt(v) != "pdf" or not v["path"].endswith("-facsimile.pdf")
+                or v.get("licence") not in {PD, "public_domain"}
+                or v.get("language") not in {"ar", "he", "de", "la", "fr", "en"}
+                or not re.fullmatch(r"[a-f0-9]{64}", v.get("sha256") or "")
+                or not isinstance(v.get("bytes"), int) or v["bytes"] <= 0):
+            continue
+        source = by_source.get("/".join(key(v)[:3])) or {}
+        rights = source.get("rights") or {}
+        if not isinstance(rights, dict):
+            continue
+        if not (source.get("licence") in {PD, "public_domain"}
+                and re.fullmatch(r"(?:1[5-8]\d{2}|19[0-2]\d|1930)", str(source.get("year", "")))
+                and "historical print facsimile" in str(source.get("quality", "")).lower()
+                and (str(rights.get("uri") or "").rstrip("/") == PDM
+                     or "https://creativecommons.org/publicdomain/mark/1.0" in str(rights.get("basis", "")))):
+            continue
+        yield dict(path=v["path"], language=v["language"], bytes=v["bytes"],
+                   sha256=v["sha256"], rights_uri=PDM, identifier=source["source"],
+                   source=source["source"], rights_basis=rights.get("basis") or str(rights))
+
 
 
 def main():
@@ -287,6 +324,8 @@ def main():
     # New external witnesses are acquired separately after item-level rights checks.
     candidates = {r["path"]: r for r in registry["documents"]}
     by_path = {r["path"]: r for r in tables["variants"]}
+    for item in catalogued_print_candidates(tables["variants"], tables["sources"], candidates):
+        candidates[item["path"]] = item
     planned = sorted(candidates.values(), key=lambda r: (not r["source"].startswith("dieterici"), r["path"]))
     staged = []
     reports = []
@@ -313,7 +352,12 @@ def main():
         pdf = download(path)
         if sha(pdf.read_bytes()) != old["sha256"]:
             raise ValueError(f"PDF digest mismatch: {path}")
-        pages = extract(pdf, item["language"], args.workers)
+        try:
+            pages = extract(pdf, item["language"], args.workers)
+        except (subprocess.SubprocessError, OSError, ValueError) as err:
+            reports.append(dict(path=path, status="extraction-error", error=str(err)[:300]))
+            print("EXTRACTION ERROR", path, type(err).__name__, flush=True)
+            continue
         quality = quality_gate(pages, item["language"])
         output = args.out / target
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -322,7 +366,7 @@ def main():
         page_audit = output.with_suffix(".pages.json")
         page_audit.write_text(json.dumps([dict((k, v) for k, v in p.items() if k != "text")
                                           for p in pages], ensure_ascii=False, indent=2))
-        variant = staged_variant(old, target, text, quality)
+        variant = staged_variant(old, target, text, quality, item.get("rights_basis"))
         report = dict(path=path, target=target, status="screened" if quality["pass_gate"] else "needs-ocr-review",
                       quality=quality, sha256=variant["sha256"], bytes=variant["bytes"])
         reports.append(report)

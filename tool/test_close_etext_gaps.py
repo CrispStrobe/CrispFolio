@@ -1,5 +1,5 @@
 import unittest
-from close_etext_gaps import reconcile, quality_gate, page_text, staged_variant, script_stats
+from close_etext_gaps import reconcile, quality_gate, page_text, staged_variant, script_stats, catalogued_print_candidates
 
 class EtextGapsTest(unittest.TestCase):
     def row(self, path, lang="ar", source="edition", fmt="pdf"):
@@ -21,6 +21,16 @@ class EtextGapsTest(unittest.TestCase):
     def test_missing_payload(self):
         row = self.row("authors/scan.pdf")
         self.assertEqual(reconcile([row], set(), set())[0]["status"], "missing-payload")
+
+    def test_new_prints_require_explicit_source_clearance(self):
+        pdf = dict(self.row("authors/scan-facsimile.pdf"), sha256="a"*64)
+        source = dict(id="farabi/city/edition", source="edition", year="1892",
+                      licence="LicenseRef-Public-Domain", quality="historical print facsimile",
+                      rights={"basis":"Public Domain Mark https://creativecommons.org/publicdomain/mark/1.0"})
+        self.assertEqual(len(list(catalogued_print_candidates([pdf],[source],{}))),1)
+        self.assertEqual(list(catalogued_print_candidates([pdf],[dict(source,rights={})],{})),[])
+        self.assertEqual(list(catalogued_print_candidates([pdf],[dict(source,quality="manuscript")],{})),[])
+        self.assertEqual(list(catalogued_print_candidates([pdf,self.row("authors/text.txt",fmt="txt")],[source],{})),[])
 
     def test_quality_flags_and_script(self):
         text = "الفارابي " * 200
