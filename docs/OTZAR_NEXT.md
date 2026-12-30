@@ -51,3 +51,7 @@ re-acquires the exact witnesses, runs the actual pack builder, updates the
 leased HF catalogue, checks every uploaded byte, and only then writes the
 reader receipt and generated indices. Ordinary structural references are not
 semantic alignments.
+
+## Publication verification
+
+Published HF revision `d2bc8cb441e05e2a3f04b329af947e448977bbd6`. Independent readback verified 151 payloads and six metadata files; all 151 immutable pins activated, all 17 held offers absent and their upstream rights decisions retained. GitHub PR #230 merged at `8a60646d401332614d8f0aa603bc5c89214dd9e1`.
