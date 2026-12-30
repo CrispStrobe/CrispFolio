@@ -33,3 +33,7 @@ Publication must use the single leased HF workflow with a current catalogue
 collision check, exact source reacquisition and Dart pack verification.
 A reader offer is enabled only on the immutable receipt; the pending
 registry alone does not activate anything.
+
+## Publication verification
+
+HF revision `b22ac163f6408d454261717833cb28683a83a3dc`; registry SHA-256 `79161ce77af8be59dba4501ab5bd057805cb520381df2fababe3dd77355b119d`. Independent readback verified all 34 payloads, six metadata files, 17 retained upstream rights markers and 34 immutable reader pins. Publication workflow 52696705924 succeeded; local and hosted reader-pack verification passed.

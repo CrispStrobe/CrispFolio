@@ -39,7 +39,7 @@ Active, scoped work ahead for CrispFolio.
 - [x] Activate and independently verify reader pins for the [21 Radak witnesses](docs/OTZAR_RADAK.md).
 - [ ] Add and verify reader catalogue pins for the 144 historical author files once they are ready.
 - [x] Audit and implement bidirectional Bible navigation for 30 published Radak/Rashi editions ([evidence](docs/OTZAR_BIBLE_LINKS.md)).
-- [ ] Publish and independently read back the 34 [historical Otzar witnesses](docs/OTZAR_HISTORICAL.md); activate only immutable verified reader pins.
+- [x] Publish, independently read back, and activate 34 [historical Otzar witnesses](docs/OTZAR_HISTORICAL.md); all 40 files and immutable reader pins verified.
 
 ### Study Pane, Workspaces & Facsimiles
 
