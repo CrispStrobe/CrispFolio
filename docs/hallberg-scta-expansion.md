@@ -78,3 +78,18 @@ paragraph and lemma exports for uncleared witnesses are not copied.
 Publication uses `tool/publish_hallberg_scta.py`; immutable output receipt is
 `audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json`.
 Await verified remote revision before reader integration.
+
+## Reader preparation
+
+An independent application-compatible NFC coverage pass measured all 1,449 staged
+variants: 50,032,152 words, 5,614,816 with at least one U+064B–U+0652 mark,
+472,271 meeting the strict every-letter-vowelled test. 132 editions have at
+least 80%, 65 at least 95% marked words. The staged evidence is
+`tool/hallberg_reader_coverage_staged.jsonl` (SHA-256
+`817ea6a59ca51ada72446f52c40ef2da218747201d43f7471b30c022ac6a908b`), not a
+published reader registry. `tool/hallberg_reader_index.py materialize` accepts
+an independently checked immutable HF receipt, revision, variants catalog and
+these counts. It verifies all paths and variant equality before emitting the
+compact registry and coverage Dart map. Regenerate the two collection row
+files using `python tool/generate_works.py . hq-arabic scta` after publication.
+The empty coverage map and absent registry expose no unverified reader rows.
