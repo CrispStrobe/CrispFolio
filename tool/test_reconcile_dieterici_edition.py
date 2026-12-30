@@ -16,7 +16,9 @@ class ReconcileDietericiTest(unittest.TestCase):
                     {"id":OLD_ID,"author":{"id":"al-farabi"},"work":old_work,"source":old_source,"variant":text}]}
     def test_exact_canonical_path_and_no_scan_replacement(self):
         tables=self.tables()
+        tables["translations"].extend([{"id":"other","value":1},{"id":"other","value":2}])
         self.assertTrue(reconcile(tables))
+        self.assertEqual(len([r for r in tables["translations"] if r["id"]=="other"]),2)
         self.assertEqual(len(tables["works"]),1)
         self.assertEqual({r["path"] for r in tables["variants"]},{SCAN_PATH,NEW_PATH})
         self.assertEqual(next(r for r in tables["variants"] if r["id"]==NEW_ID)["sha256"],EXPECTED)

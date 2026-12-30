@@ -26,17 +26,25 @@ EXPECTED = "32fb80352900834e1cc2cda7bb9e062917699335b1aaa7855d752b75d32d92bb"
 
 
 def reconcile(tables):
-    by_id = {name: {r["id"]: r for r in rows} for name, rows in tables.items()}
-    if any(len(by_id[name]) != len(rows) for name, rows in tables.items()):
-        raise ValueError("Duplicate catalogue IDs; refuse to discard any rows")
-    w, s, v, t, m = (by_id[name] for name in ("works", "sources", "variants", "translations", "manifest"))
-    if NEW_ID in v:
-        if v[NEW_ID].get("sha256") == EXPECTED and OLD_ID not in v:
+    def one(name, row_id, optional=False):
+        rows = [r for r in tables[name] if r.get("id") == row_id]
+        if optional and not rows:
+            return None
+        if len(rows) != 1:
+            raise ValueError(f"Expected one target {name} row for {row_id}, found {len(rows)}")
+        return rows[0]
+
+    existing = one("variants", NEW_ID, optional=True)
+    old = one("variants", OLD_ID, optional=True)
+    if existing is not None:
+        if existing.get("sha256") == EXPECTED and old is None:
             return False
         raise ValueError("Existing canonical variant differs")
-    before, after = s[OLD_SOURCE], s[NEW_SOURCE]
-    scan = next(r for r in v.values() if r.get("path") == SCAN_PATH)
-    old = v[OLD_ID]
+    if old is None:
+        raise ValueError("Published e-text not found")
+    old_work, new_work = one("works", OLD_WORK), one("works", NEW_WORK)
+    before, after = one("sources", OLD_SOURCE), one("sources", NEW_SOURCE)
+    scan = next(r for r in tables["variants"] if r.get("path") == SCAN_PATH)
     if (old["path"] != OLD_PATH or old["sha256"] != EXPECTED
             or before["licence"] != PD or after["licence"] != PD
             or scan["licence"] != PD or scan["language"] != "de"
@@ -46,10 +54,10 @@ def reconcile(tables):
             or str(before.get("year")) != "1892" or str(after.get("year")) != "1892"):
         raise ValueError("Edition identity or rights differ; reconciliation refused")
     if any(r["id"] != OLD_ID and r.get("author") == "al-farabi"
-           and r.get("work") == "philosophische-abhandlungen" for r in v.values()):
+           and r.get("work") == "philosophische-abhandlungen" for r in tables["variants"]):
         raise ValueError("Old work contains other variants; manual review required")
     if any(r["id"] != OLD_SOURCE and r.get("author") == "al-farabi"
-           and r.get("work") == "philosophische-abhandlungen" for r in s.values()):
+           and r.get("work") == "philosophische-abhandlungen" for r in tables["sources"]):
         raise ValueError("Old work contains other sources; manual review required")
     source = dict(after, quality="Historical print facsimile and unproofread page-indexed German OCR",
                   notes=str(after.get("notes") or "") + " OCR derived from the same Wellcome item; see variant audit, not a byte-identical scan assertion.",
@@ -57,21 +65,23 @@ def reconcile(tables):
     variant = dict(old, id=NEW_ID, work="philosophical-treatises",
                    source="internet-archive-b24856630", path=NEW_PATH,
                    same_edition_as=SCAN_PATH)
-    del w[OLD_WORK], s[OLD_SOURCE], v[OLD_ID], m[OLD_ID]
-    s[NEW_SOURCE] = source
-    v[NEW_ID] = variant
-    # All rows for the canonical source share the same source record.
-    for row in m.values():
-        if isinstance(row.get("source"), dict) and row["source"].get("id") == NEW_SOURCE:
-            row["source"] = source
-    scan_manifest = m[scan["id"]]
-    m[NEW_ID] = dict(id=NEW_ID, author=scan_manifest["author"], work=w[NEW_WORK],
-                     source=source, variant=variant)
-    if OLD_ID in t:
-        tr = t.pop(OLD_ID)
-        t[NEW_ID] = dict(tr, id=NEW_ID, work=w[NEW_WORK]["title"], source="internet-archive-b24856630")
+    scan_manifest = one("manifest", scan["id"])
+    one("manifest", OLD_ID)
+    tables["works"] = [r for r in tables["works"] if r is not old_work]
+    tables["sources"] = [source if r is after else r for r in tables["sources"] if r is not before]
+    tables["variants"] = [variant if r is old else r for r in tables["variants"]]
+    tables["manifest"] = [
+        dict(r, source=source) if isinstance(r.get("source"), dict) and r["source"].get("id") == NEW_SOURCE else r
+        for r in tables["manifest"] if r.get("id") != OLD_ID
+    ] + [dict(id=NEW_ID, author=scan_manifest["author"], work=new_work, source=source, variant=variant)]
+    # Historic translation IDs are not necessarily unique. Preserve all other
+    # rows verbatim, including duplicates; only retarget the exact new text ID.
+    tables["translations"] = [
+        dict(r, id=NEW_ID, work=new_work["title"], source="internet-archive-b24856630")
+        if r.get("id") == OLD_ID else r for r in tables["translations"]
+    ]
     for name in tables:
-        tables[name] = sorted(by_id[name].values(), key=lambda row: row["id"])
+        tables[name].sort(key=lambda row: row["id"])
     return True
 
 
