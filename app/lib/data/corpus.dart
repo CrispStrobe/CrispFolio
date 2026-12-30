@@ -51,19 +51,28 @@ Future<Map<String, List<Work>>> _loadWebWorks() async {
   };
 }
 
-Future<List<Work>> readCollectionWorks(Collection collection) async {
+/// Register the same current index for collection browsing and stable ID lookups.
+void initializeWebReaderIndex() {
   if (kIsWeb && _readerRevision.isNotEmpty) {
-    try {
-      final rows = _webWorks ??= await (_loadingWebWorks ??= _loadWebWorks());
-      if (rows[collection.id] case final works?) return works;
-    } catch (_) {
-      // Offline/old assets: the deferred collection modules still work.
-    } finally {
-      _loadingWebWorks = null;
-    }
+    setReaderIndexLoader(_readWebWorks);
   }
-  return worksOf(collection);
 }
+
+Future<List<Work>?> _readWebWorks(String id) async {
+  try {
+    final rows = _webWorks ??= await (_loadingWebWorks ??= _loadWebWorks());
+    return rows[id] ?? (id == datasetEtextCollection.id ? const <Work>[] : null);
+  } catch (_) {
+    // Older/offline assets may use deferred modules, but the additional dataset
+    // must remain explicitly unavailable rather than looking like an empty corpus.
+    if (id == datasetEtextCollection.id) rethrow;
+    return null;
+  } finally {
+    _loadingWebWorks = null;
+  }
+}
+
+Future<List<Work>> readCollectionWorks(Collection collection) => worksOf(collection);
 
 /// A page-local snapshot. Keep successful indexes (including empty ones)
 /// during a retry, but never share partial results with the global corpus.

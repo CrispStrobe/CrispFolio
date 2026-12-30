@@ -268,12 +268,24 @@ class Collection {
 /// The texts of a collection.
 final _loadedWorks = <String, List<Work>>{};
 final _loadingWorks = <String, Future<List<Work>>>{};
+Future<List<Work>?> Function(String)? _readerIndex;
+
+/// Supply an already validated release index before any collection lookups.
+/// A null result allows generated collection modules as an offline fallback.
+void setReaderIndexLoader(Future<List<Work>?> Function(String)? reader) {
+  _readerIndex = reader;
+  _loadedWorks.clear();
+  _worksByIdCache.clear();
+}
 
 Future<List<Work>> worksOf(Collection collection) async {
   final id = collection.id;
   if (_loadedWorks[id] case final cached?) return cached;
   try {
     return await (_loadingWorks[id] ??= () async {
+      if (await _readerIndex?.call(id) case final works?) {
+        return _loadedWorks[id] = List<Work>.unmodifiable(works);
+      }
       final rows = await index.rowsOf(id);
       return _loadedWorks[id] = List<Work>.unmodifiable([
         for (final row in const LineSplitter().convert(rows))
