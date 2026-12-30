@@ -17,8 +17,7 @@ import 'reading_grammar.dart';
 part 'arabic_sentence.dart';
 part 'latin_sentence.dart';
 
-/// Keep warnings available on touch screens and to keyboard users as well
-/// as on hover. In particular, avoid repeating a paragraph beside each word.
+/// Keep method details selectable and available to assistive technology.
 Widget analysisInfo(BuildContext context, String message, {String? title}) => IconButton(
   tooltip: title ?? message,
   visualDensity: VisualDensity.compact,
@@ -27,7 +26,11 @@ Widget analysisInfo(BuildContext context, String message, {String? title}) => Ic
     context: context,
     builder: (context) => AlertDialog(
       scrollable: true,
-      content: SelectableText(message),
+      title: title == null ? null : Text(title),
+      content: ConstrainedBox(
+        constraints: const BoxConstraints(maxWidth: 620),
+        child: SelectableText(message, semanticsLabel: message),
+      ),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
     ),
   ),
@@ -347,6 +350,7 @@ class _PredictionState extends State<_Prediction> {
                   [
                     model.id,
                     widget.source.read(),
+                    '',
                     tr(
                       'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.',
                     ),
@@ -361,6 +365,7 @@ class _PredictionState extends State<_Prediction> {
                       ),
                     if (tokens.any((word) => word['pos'] == 'X'))
                       tr('X marks a word without a specific predicted class.'),
+                    '',
                     for (final (i, t) in tokens.indexed)
                       "$i  ${t['text']}  [${t['start']}, ${t['end']})  ${t['pos']}  ${t['dep']} → ${t['head']}",
                   ].join('\n'),
@@ -416,7 +421,10 @@ class _PredictionState extends State<_Prediction> {
   }
 
   Widget _allTokens(List<Json> tokens) => _resultText(
-    [for (final (i, token) in tokens.indexed) _describe(i, token, tokens)].join('\n'),
+    [
+      for (final (i, token) in tokens.indexed)
+        if (token['pos'] != 'PUNCT' || tokens.length == 1) _describe(i, token, tokens),
+    ].join('\n'),
   );
 
   // Flutter web otherwise exposes a disabled, empty textarea to assistive

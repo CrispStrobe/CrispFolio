@@ -1460,7 +1460,7 @@ const german = {
   'Hide syntax': 'Satzstruktur ausblenden',
   'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.': 'Im Muster Name + optionales autem + genuit + Name erhielten beide Namen nsubj. Der Reader kennzeichnet den zweiten als Objekt (obj) des transitiven Verbs im Aktiv.',
   'Include predicted lengths': 'Vermutete Längen einbeziehen',
-  'Predicted vowel lengths may be wrong.': 'Vermutete Vokallängen können falsch sein.',
+  'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.': 'Optionale Makra folgen der gewählten oder erstgereihten Lesart. Skansion, Wortformen und Endungen aus vier Buchstaben ergänzen Längen. Eine explizite Kürze in der Skansion sperrt solche Ergänzungen.',
   'Possible analysis from spelling': 'Mögliche Analyse nach der Schreibweise',
   'Show long vowels': 'Lange Vokale anzeigen',
   'Study this sentence': 'Diesen Satz untersuchen',

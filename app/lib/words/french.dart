@@ -1459,8 +1459,7 @@ const french = {
   'Hide syntax': 'Masquer la syntaxe',
   'In the pattern Name + optional autem + genuit + Name, both names received nsubj. The reader marks the second as object (obj) of the active transitive verb.': 'Dans le schéma nom + autem facultatif + genuit + nom, les deux noms ont reçu nsubj. Le lecteur marque le second comme objet (obj) du verbe transitif actif.',
   'Include predicted lengths': 'Inclure les longueurs prédites',
-  'Predicted vowel lengths may be wrong.':
-      'Les longueurs de voyelles prédites peuvent être erronées.',
+  'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.': 'Les macrons facultatifs suivent la lecture choisie ou classée en tête. La scansion, les formes et les finales de quatre lettres ajoutent des longueurs, sauf si la scansion indique une brève.',
   'Possible analysis from spelling': 'Analyse possible selon la graphie',
   'Show long vowels': 'Afficher les voyelles longues',
   'Study this sentence': 'Étudier cette phrase',

@@ -175,10 +175,14 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ),
               analysisInfo(
                 context,
-                tr(
-                  'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.',
-                ),
-                title: tr('Glosses'),
+                _predicted
+                    ? tr(
+                        'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.',
+                      )
+                    : tr(
+                        'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.',
+                      ),
+                title: _predicted ? tr('Show long vowels') : tr('Glosses'),
               ),
             ],
           ),
@@ -279,18 +283,9 @@ class _LatinSentenceState extends State<_LatinSentence> {
     if (_predicted) {
       rows.insert(
         0,
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              tr('Predicted vowel lengths may be wrong.'),
-              style: Theme.of(context).textTheme.bodySmall,
-            ),
-            SelectableText(
-              _preview(span, previewReadings),
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-          ],
+        SelectableText(
+          _preview(span, previewReadings),
+          style: Theme.of(context).textTheme.titleMedium,
         ),
       );
     }

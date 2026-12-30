@@ -260,7 +260,10 @@ void main() {
     final shelf = await _open(tester, _Offline(), 'Legimus.', 0);
     await tapVisible(tester, find.text('Show long vowels'));
     await tapVisible(tester, find.text('Include predicted lengths'));
-    expect(find.text('Predicted vowel lengths may be wrong.'), findsOneWidget);
+    expect(find.text('Predicted vowel lengths may be wrong.'), findsNothing);
+    await tapVisible(tester, find.byTooltip('Show long vowels'));
+    expect(find.textContaining('Optional macrons use your reading'), findsOneWidget);
+    await tapVisible(tester, find.text('Close'));
     await tapVisible(tester, find.byTooltip('Choose a reading for Legimus'));
     await tapVisible(
       tester,
