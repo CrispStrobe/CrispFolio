@@ -2064,8 +2064,9 @@ const german = {
   'Terminology concordance': 'Terminologiekonkordanz',
   'Browse multilingual concepts and attributed passage matches.':
       'Mehrsprachige Begriffe und belegte Textstellen durchsuchen.',
-  'Search Arabic, Hebrew, Greek or Latin term…':
-      'Arabischen, hebräischen, griechischen oder lateinischen Begriff suchen…',
+  'Search philosophical term in any language…': 'Philosophischen Begriff in jeder Sprache suchen…',
+  'All domains': 'Alle Bereiche',
+  'Philosophical terms': 'Philosophische Begriffe',
   'No matching terminology concept.': 'Kein passender Fachbegriff gefunden.',
   'Cross-language expressions': 'Sprachübergreifende Entsprechungen',
   'Attested passages': 'Belegte Stellen',

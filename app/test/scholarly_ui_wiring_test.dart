@@ -1,4 +1,5 @@
 import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -163,6 +164,185 @@ void main() {
       expect(find.text('Quotation candidates'), findsOneWidget);
       expect(find.text('Reviewed'), findsOneWidget);
       expect(find.text('Candidate'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: PassageDetails and WordDetails surface philosophical concepts in German, Greek, and Sanskrit and jump to TerminologyPage',
+    (tester) async {
+      final deBuilder = PackBuilder(
+        PackInfo(
+          id: 'ethics-de',
+          title: 'Ethik-Vorlesung',
+          language: 'de',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      deBuilder
+        ..passage('1')
+        ..token('Tugend', after: ' ')
+        ..token('und', after: ' ')
+        ..token('Glückseligkeit', after: '.');
+
+      final grcBuilder = PackBuilder(
+        PackInfo(
+          id: 'aristotle-grc',
+          title: 'Metaphysica',
+          language: 'grc',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      grcBuilder
+        ..passage('1')
+        ..token('ἀληθείας', after: ' ')
+        ..token('καὶ', after: ' ')
+        ..token('οὐσίας')
+        ..layer('lemma', ['ἀλήθεια', 'καί', 'οὐσία']);
+
+      final shelf = await shelfWith([ImportResult(deBuilder), ImportResult(grcBuilder)]);
+      addTearDown(shelf.dispose);
+      final dePack = await shelf.open('ethics-de');
+      final grcPack = await shelf.open('aristotle-grc');
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      // 1) PassageDetails detects Tugend (virtue-arete) and Glückseligkeit (happiness-eudaimonia).
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(dePack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final related = find.text('Related passages');
+      if (related.evaluate().isNotEmpty && find.text('Philosophical terms').evaluate().isEmpty) {
+        await tester.ensureVisible(related.first);
+        await tester.tap(related.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Philosophical terms'), findsOneWidget);
+      expect(find.byKey(const ValueKey('passage-term-virtue-arete')), findsOneWidget);
+      expect(find.byKey(const ValueKey('passage-term-happiness-eudaimonia')), findsOneWidget);
+
+      // Tapping a detected concept opens TerminologyPage focused on that concept.
+      await tester.ensureVisible(find.byKey(const ValueKey('passage-term-virtue-arete')));
+      await tester.tap(find.byKey(const ValueKey('passage-term-virtue-arete')));
+      await tester.pumpAndSettle();
+      expect(find.text('Terminology concordance'), findsOneWidget);
+      expect(find.textContaining('ἀρετή'), findsWidgets);
+      expect(find.textContaining('الفضيلة'), findsOneWidget);
+
+      // 2) WordDetails matches inflected Greek ἀληθείας via its lemma ἀλήθεια -> truth-aletheia.
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('word-detail-term'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.word(grcPack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final termChip = find.byKey(const ValueKey('word-term-truth-aletheia'));
+      await tester.scrollUntilVisible(termChip, 200, scrollable: find.byType(Scrollable).first);
+      expect(termChip, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage filters concepts by domain and attestations by language chip',
+    (tester) async {
+      final fa =
+          PackBuilder(
+              PackInfo(
+                id: 'akhlagh-fa',
+                title: 'Akhlaq-i Nasiri',
+                language: 'fa',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Tusi Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('فضیلت', after: ' ')
+            ..token('و', after: ' ')
+            ..token('سعادت');
+
+      final de =
+          PackBuilder(
+              PackInfo(
+                id: 'tugend-de',
+                title: 'Tugendlehre',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Kant Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Die', after: ' ')
+            ..token('Tugend', after: ' ')
+            ..token('ist', after: ' ')
+            ..token('stark');
+
+      final shelf = await shelfWith([ImportResult(fa), ImportResult(de)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Filter to Ethics domain -> shows Virtue / Excellence, hides Metaphysics Active Intellect.
+      await tapVisible(tester, find.byKey(const ValueKey('domain-filter-Ethics')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ChoiceChip, 'Virtue / Excellence'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'Active Intellect'), findsNothing);
+
+      await tapVisible(tester, find.widgetWithText(ChoiceChip, 'Virtue / Excellence'));
+      await tester.pumpAndSettle();
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+
+      // Tap German expression chip -> keeps German attestation, hides Persian.
+      await tapVisible(tester, find.byKey(const ValueKey('expr-de-')));
+      await tester.pumpAndSettle();
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsNothing);
+
+      // Tap All -> restores both attestations.
+      await tapVisible(tester, find.widgetWithText(FilterChip, 'All'));
+      await tester.pumpAndSettle();
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
     },
   );
 }

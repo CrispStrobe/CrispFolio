@@ -2906,6 +2906,45 @@ void main() {
     expect(remotePerm['allowed'], isFalse);
     expect(remotePerm['status'], 'missing');
   });
+
+  test(
+    'SCH-03 terms supports domain, language, and passage concept detection across languages',
+    () async {
+      final faPack = open(
+        importPlain('سعادت و فضیلت در فلسفه اخلاق', info('ethics-fa', 'fa', 'numbers')),
+      );
+      final dePack = open(
+        importPlain('Die Tugend und die Glückseligkeit', info('ethics-de', 'de', 'numbers')),
+      );
+      final lib = MemoryLibrary([faPack, dePack]);
+      final cmd = commands.firstWhere((c) => c.name == 'terms');
+
+      // Domain + language filter
+      final ethicsSa = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa'});
+      final ethicsConcepts = (ethicsSa['concepts']! as List).cast<Map<String, Object?>>();
+      expect(
+        ethicsConcepts.map((c) => c['id']),
+        containsAll(['virtue-arete', 'justice-dikaiosyne', 'happiness-eudaimonia']),
+      );
+      for (final c in ethicsConcepts) {
+        final exprs = (c['expressions']! as List).cast<Map<String, Object?>>();
+        expect(exprs.every((e) => e['language'] == 'sa'), isTrue);
+      }
+      expect(
+        (ethicsSa['languages']! as List).cast<String>(),
+        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+      );
+
+      // Passage detection on Persian text finds virtue-arete and happiness-eudaimonia
+      // and collects attestations from both Persian and German installed editions.
+      final detected = await cmd.run(lib, {'text': 'ethics-fa', 'ref': '1'});
+      final found = (detected['concepts']! as List).cast<Map<String, Object?>>();
+      expect(found.map((c) => c['id']), containsAll(['virtue-arete', 'happiness-eudaimonia']));
+      final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
+      final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
+      expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

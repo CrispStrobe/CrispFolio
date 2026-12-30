@@ -33,6 +33,8 @@ class _TerminologyPageState extends State<TerminologyPage> {
   final Map<String, TermReviewStatus> _overrides = {};
   String _query = '';
   String? _selectedId;
+  String? _domainFilter;
+  String? _languageFilter;
   TermReviewStatus? _statusFilter;
   bool _loading = false;
   List<TermAttestation> _extracted = const [];
@@ -72,13 +74,23 @@ class _TerminologyPageState extends State<TerminologyPage> {
   }
 
   List<TermConcept> get _filtered {
-    if (_query.isEmpty) return _concordance.concepts;
+    Iterable<TermConcept> base = _concordance.concepts;
+    if (_domainFilter case final domain?) {
+      base = base.where((c) => c.primaryDomain == domain);
+    }
+    if (_query.isEmpty) return base.toList();
     final direct = _concordance.lookup(_query);
-    if (direct.isNotEmpty) return direct;
+    if (direct.isNotEmpty) {
+      return [
+        for (final c in direct)
+          if (_domainFilter == null || c.primaryDomain == _domainFilter) c,
+      ];
+    }
     final lower = _query.toLowerCase();
     return [
-      for (final c in _concordance.concepts)
-        if (c.label.toLowerCase().contains(lower) ||
+      for (final c in base)
+        if (c.id.toLowerCase().contains(lower) ||
+            c.label.toLowerCase().contains(lower) ||
             c.domain.toLowerCase().contains(lower) ||
             c.sense.toLowerCase().contains(lower) ||
             c.expressions.any(
@@ -196,14 +208,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
       for (final cand in extracted)
         if (!recordedKeys.contains((cand.editionId, cand.ref))) cand,
     ];
-    final attestations = _statusFilter == null
-        ? allAttestations
-        : [
-            for (final a in allAttestations)
-              if (_effectiveStatus(a) == _statusFilter) a,
-          ];
+    final attestations = [
+      for (final a in allAttestations)
+        if ((_statusFilter == null || _effectiveStatus(a) == _statusFilter) &&
+            (_languageFilter == null ||
+                servesLanguage(a.language, _languageFilter!) ||
+                (a.language.startsWith('jrb') && _languageFilter == 'ar')))
+          a,
+    ];
     final loading = _loading || (selected != null && _loadedForId != selected.id);
     final showCards = selected != null && !loading && attestations.isNotEmpty;
+    final domains = _concordance.domains;
 
     return Scaffold(
       appBar: AppBar(title: Text(tr('Terminology concordance'))),
@@ -221,7 +236,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 controller: _controller,
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search),
-                  hintText: tr('Search Arabic, Hebrew, Greek or Latin term…'),
+                  hintText: tr('Search philosophical term in any language…'),
                   suffixIcon: _query.isEmpty
                       ? null
                       : IconButton(
@@ -235,19 +250,48 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 ),
                 onChanged: (value) => setState(() => _query = value.trim()),
               ),
-              const SizedBox(height: 12),
+              if (domains.length > 1) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      FilterChip(
+                        key: const ValueKey('domain-filter-all'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(tr('All domains')),
+                        selected: _domainFilter == null,
+                        onSelected: (_) => setState(() => _domainFilter = null),
+                      ),
+                      for (final domain in domains) ...[
+                        const SizedBox(width: 6),
+                        FilterChip(
+                          key: ValueKey('domain-filter-$domain'),
+                          visualDensity: VisualDensity.compact,
+                          label: Text(domain),
+                          selected: _domainFilter == domain,
+                          onSelected: (on) => setState(() => _domainFilter = on ? domain : null),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 8),
               SingleChildScrollView(
                 scrollDirection: Axis.horizontal,
                 child: Row(
                   children: [
                     for (final (idx, c) in concepts.indexed) ...[
-                      if (idx > 0) const SizedBox(width: 8),
+                      if (idx > 0) const SizedBox(width: 6),
                       ChoiceChip(
+                        visualDensity: VisualDensity.compact,
                         label: Text(c.label),
                         selected: selected?.id == c.id,
                         onSelected: (_) => setState(() {
                           _selectedId = c.id;
                           _statusFilter = null;
+                          _languageFilter = null;
                         }),
                       ),
                     ],
@@ -258,7 +302,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 const SizedBox(height: 24),
                 Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium),
               ] else ...[
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 Text(selected.label, style: theme.textTheme.titleLarge),
                 if (selected.domain.isNotEmpty)
                   Padding(
@@ -270,17 +314,20 @@ class _TerminologyPageState extends State<TerminologyPage> {
                     padding: const EdgeInsets.only(top: 6),
                     child: Text(selected.sense, style: theme.textTheme.bodyMedium),
                   ),
-                const SizedBox(height: 12),
+                const SizedBox(height: 10),
                 Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
-                const SizedBox(height: 6),
+                const SizedBox(height: 4),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+                  spacing: 6,
+                  runSpacing: 4,
                   children: [
                     for (final e in selected.expressions)
                       ConstrainedBox(
                         constraints: const BoxConstraints(maxWidth: 320),
-                        child: Chip(
+                        child: FilterChip(
+                          key: ValueKey('expr-${e.language}-${e.script}'),
+                          visualDensity: VisualDensity.compact,
+                          selected: _languageFilter == e.language,
                           label: Text(
                             [
                               '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
@@ -288,11 +335,13 @@ class _TerminologyPageState extends State<TerminologyPage> {
                             ].join(' · '),
                             overflow: TextOverflow.ellipsis,
                           ),
+                          onSelected: (on) =>
+                              setState(() => _languageFilter = on ? e.language : null),
                         ),
                       ),
                   ],
                 ),
-                const SizedBox(height: 16),
+                const SizedBox(height: 12),
                 Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
                 if (allAttestations.isNotEmpty) ...[
                   const SizedBox(height: 6),
@@ -302,8 +351,11 @@ class _TerminologyPageState extends State<TerminologyPage> {
                     children: [
                       FilterChip(
                         label: Text(tr('All')),
-                        selected: _statusFilter == null,
-                        onSelected: (_) => setState(() => _statusFilter = null),
+                        selected: _statusFilter == null && _languageFilter == null,
+                        onSelected: (_) => setState(() {
+                          _statusFilter = null;
+                          _languageFilter = null;
+                        }),
                       ),
                       for (final status in TermReviewStatus.values)
                         FilterChip(

@@ -480,3 +480,130 @@ class _TopicLinks extends StatelessWidget {
     ),
   );
 }
+
+final _sharedTerminology = TerminologyConcordance();
+
+String _crossLanguagePreview(TermConcept concept, String currentLanguage) {
+  final cur = currentLanguage.toLowerCase().split(RegExp(r'[-_]')).first;
+  final forms = <String>[];
+  for (final e in concept.expressions) {
+    if (e.language == cur) continue;
+    if (forms.length >= 4) break;
+    forms.add(e.form);
+  }
+  return forms.join(' · ');
+}
+
+/// Surfaces cross-language philosophical concepts detected in the current
+/// passage (`SCH-03`), with one-tap jump into [TerminologyPage].
+class _PhilosophicalTerms extends StatelessWidget {
+  const _PhilosophicalTerms(this.pack, this.passage);
+
+  final Pack pack;
+  final int passage;
+
+  @override
+  Widget build(BuildContext context) {
+    final hits = _sharedTerminology.conceptsInPassage(pack, passage);
+    if (hits.isEmpty) return const SizedBox.shrink();
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        SectionTitle(tr('Philosophical terms')),
+        for (final hit in hits)
+          InkWell(
+            key: ValueKey('passage-term-${hit.concept.id}'),
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => TerminologyPage(initialQuery: hit.concept.id),
+              ),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(vertical: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          '${hit.concept.label} · ${hit.matchedForm}',
+                          style: theme.textTheme.titleSmall?.copyWith(color: colors.primary),
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
+                      ),
+                      const SizedBox(width: 8),
+                      Text(
+                        hit.concept.primaryDomain,
+                        style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                      ),
+                    ],
+                  ),
+                  if (_crossLanguagePreview(hit.concept, pack.info.language) case final preview
+                      when preview.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 2),
+                      child: Text(
+                        preview,
+                        style: theme.textTheme.bodySmall?.copyWith(color: colors.onSurfaceVariant),
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                    ),
+                ],
+              ),
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Surfaces philosophical concepts matching a tapped word or lemma in
+/// [_WordDetails] (`SCH-03`), with one-tap jump into [TerminologyPage].
+class _WordPhilosophicalTerms extends StatelessWidget {
+  const _WordPhilosophicalTerms(this.word, this.language, {this.lemma});
+
+  final String word;
+  final String language;
+  final String? lemma;
+
+  @override
+  Widget build(BuildContext context) {
+    final concepts = _sharedTerminology.conceptsForWord(word, language, lemma: lemma);
+    if (concepts.isEmpty) return const SizedBox.shrink();
+    return Padding(
+      padding: const EdgeInsets.only(top: 10),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          SectionTitle(tr('Philosophical terms')),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (final c in concepts)
+                ActionChip(
+                  key: ValueKey('word-term-${c.id}'),
+                  avatar: const Icon(Icons.hub_outlined, size: 16),
+                  label: Text(
+                    [
+                      c.label,
+                      if (_crossLanguagePreview(c, language) case final p when p.isNotEmpty) p,
+                    ].join(' · '),
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(builder: (_) => TerminologyPage(initialQuery: c.id)),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+}

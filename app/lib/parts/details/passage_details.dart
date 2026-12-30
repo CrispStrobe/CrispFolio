@@ -953,6 +953,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
                 _PassageCitations(_pack, passage),
                 _QuotationCandidates(_pack, passage),
                 _TopicLinks(_pack, passage),
+                _PhilosophicalTerms(_pack, passage),
                 _CitingArticles(_pack, passage),
               ],
               if (show(_StudyTask.related) && from < _pack.end(lastPassage))

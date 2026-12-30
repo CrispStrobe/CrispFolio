@@ -123,7 +123,15 @@ void main() {
       expect(find.textContaining('Automatic suggestion'), findsWidgets);
 
       // Judaeo-Arabic (`jrb`) excerpt renders RTL.
-      final jrbExcerpt = tester.widget<Text>(find.textContaining('אלעקל אלפעאל').last);
+      final jrbFinder = find.textContaining('פי אלעקל אלפעאל');
+      await tester.scrollUntilVisible(
+        jrbFinder,
+        200,
+        scrollable: find
+            .descendant(of: find.byType(ListView), matching: find.byType(Scrollable))
+            .first,
+      );
+      final jrbExcerpt = tester.widget<Text>(jrbFinder.first);
       expect(jrbExcerpt.textDirection, TextDirection.rtl);
 
       // Filter by Reviewed equivalent hides automatic candidates; resetting restores them.

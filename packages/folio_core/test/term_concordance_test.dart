@@ -217,4 +217,113 @@ void main() {
       );
     }
   });
+  test('all-language SCH-03 registry covers 30 concepts across 11 languages and scripts', () {
+    final concordance = TerminologyConcordance();
+    expect(concordance.concepts.length, greaterThanOrEqualTo(30));
+    expect(
+      concordance.languages,
+      containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+    );
+    expect(
+      concordance.domains,
+      containsAll(['Epistemology', 'Ethics', 'Logic', 'Metaphysics', 'Psychology']),
+    );
+    var sanskritCount = 0;
+    for (final c in concordance.concepts) {
+      final langs = {for (final e in c.expressions) e.language};
+      expect(
+        langs,
+        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
+        reason: 'Concept ${c.id} missing one of the 9 core language families',
+      );
+      expect(
+        c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+        isTrue,
+        reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
+      );
+      if (langs.contains('sa')) sanskritCount++;
+    }
+    expect(sanskritCount, greaterThanOrEqualTo(26));
+
+    // Lookup works across Persian, Syriac, Sanskrit, English, German, French,
+    // scholarly transliteration (with or without diacritics), and canonical concept IDs.
+    final multiChecks = <String, String>{
+      // Persian
+      'عقل فعال': 'active-intellect',
+      'واجب‌الوجود': 'necessary-existent',
+      'حقیقت': 'truth-aletheia',
+      'فضیلت': 'virtue-arete',
+      'سعادت': 'happiness-eudaimonia',
+      // Classical Syriac
+      'ܗܘܢܐ ܥܒܘܕܐ': 'active-intellect',
+      'ܐܘܣܝܐ': 'substance',
+      'ܫܪܪܐ': 'truth-aletheia',
+      'ܡܝܬܪܘܬܐ': 'virtue-arete',
+      'ܟܐܢܘܬܐ': 'justice-dikaiosyne',
+      // Sanskrit (Devanagari & IAST / folded transliteration)
+      'आत्मन्': 'soul-psyche',
+      'atman': 'soul-psyche',
+      'सत्य': 'truth-aletheia',
+      'satya': 'truth-aletheia',
+      'धर्म': 'justice-dikaiosyne',
+      'dharma': 'justice-dikaiosyne',
+      'द्रव्य': 'substance',
+      'प्रमाण': 'demonstration-proof',
+      // English, German, French
+      'necessary being': 'necessary-existent',
+      'Notwendig Seiendes': 'necessary-existent',
+      'être nécessaire': 'necessary-existent',
+      'Tätiger Intellekt': 'active-intellect',
+      'intellect agent': 'active-intellect',
+      'Glückseligkeit': 'happiness-eudaimonia',
+      'libre arbitre': 'free-will-choice',
+      'Willensfreiheit': 'free-will-choice',
+      // Transliterations & concept IDs
+      'wajib al-wujud': 'necessary-existent',
+      'active-intellect': 'active-intellect',
+      'eudaimonia': 'happiness-eudaimonia',
+      'aletheia': 'truth-aletheia',
+    };
+    for (final MapEntry(key: query, value: id) in multiChecks.entries) {
+      expect(
+        concordance.lookup(query).map((c) => c.id),
+        contains(id),
+        reason: 'Expected $id for $query',
+      );
+    }
+  });
+
+  test('conceptsInPassage and conceptsForWord detect concepts in reader passages and tokens', () {
+    final concordance = TerminologyConcordance();
+
+    final dePack = _pack(
+      'kant-de',
+      'Kritik',
+      'de',
+      '1',
+      'Die Tugend und die Glückseligkeit stehen unter der Willensfreiheit.',
+    );
+    final deHits = concordance.conceptsInPassage(dePack, 0);
+    expect(
+      deHits.map((h) => h.concept.id),
+      containsAll(['virtue-arete', 'happiness-eudaimonia', 'free-will-choice']),
+    );
+    expect(deHits.first.start, lessThan(deHits.last.start));
+
+    final saPack = _pack('upanishad-sa', 'Upaniṣad', 'sa', '1', 'सत्य धर्म तथा आत्मन्');
+    final saHits = concordance.conceptsInPassage(saPack, 0);
+    expect(
+      saHits.map((h) => h.concept.id),
+      containsAll(['truth-aletheia', 'justice-dikaiosyne', 'soul-psyche']),
+    );
+
+    final grcWordHits = concordance.conceptsForWord('ἀληθείας', 'grc', lemma: 'ἀλήθεια');
+    expect(grcWordHits.map((c) => c.id), contains('truth-aletheia'));
+
+    final faWordHits = concordance.conceptsForWord('سعادت', 'fa');
+    expect(faWordHits.map((c) => c.id), contains('happiness-eudaimonia'));
+
+    final sycWordHits = concordance.conceptsForWord('ܫܪܪܐ', 'syc');
+    expect(sycWordHits.map((c) => c.id), contains('truth-aletheia'));
+  });
 }

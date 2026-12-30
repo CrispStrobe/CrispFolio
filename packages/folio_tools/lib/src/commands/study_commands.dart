@@ -934,11 +934,16 @@ final List<Command> _studyCommands = [
   Command(
     'terms',
     'terminology_concordance',
-    'Looks up cross-language philosophical concepts (Arabic, Judaeo-Arabic, Hebrew, Greek, Latin) '
-        'and extracts real attributed attestations from installed editions, distinguishing '
-        'automatic candidate matches from reviewed equivalents.',
+    'Looks up cross-language philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, '
+        'Ancient Greek, Latin, Persian, Classical Syriac, Sanskrit, English, German, and French; '
+        'can filter by domain or language, detect concepts occurring in a passage, and extract '
+        'attributed attestations from installed editions.',
     const [
-      Param('query', 'Term or concept label in any script (omit to list all piloted concepts)'),
+      Param('query', 'Term, transliteration, concept label, or ID in any script'),
+      Param('domain', 'Optional domain filter (e.g. Metaphysics, Logic, Ethics, Psychology)'),
+      Param('language', 'Optional language filter (e.g. grc, la, ar, he, fa, syc, sa, en, de, fr)'),
+      Param('text', 'Optional installed text ID to detect philosophical concepts in'),
+      Param('ref', 'Optional passage reference within text (when text is given)'),
     ],
     _terms,
     (r) {
@@ -946,7 +951,7 @@ final List<Command> _studyCommands = [
       if (concepts.isEmpty) return 'No matching terminology concept.';
       return [
         for (final c in concepts) ...[
-          '${c['label']} (${c['id']})',
+          '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
           if ((c['sense'] as String? ?? '').isNotEmpty) '  ${c['sense']}',
           '  ${[for (final e in _list(c, 'expressions')) '${e['language']}: ${e['form']}'].join(' · ')}',
           for (final a in _list(c, 'attestations'))
@@ -1205,26 +1210,68 @@ final List<Command> _studyCommands = [
 Future<Json> _terms(Library library, Json a) async {
   final concordance = TerminologyConcordance();
   final query = (a['query'] as String? ?? '').trim();
-  final matched = query.isEmpty ? concordance.concepts : concordance.lookup(query);
+  final domain = (a['domain'] as String? ?? '').trim().toLowerCase();
+  final language = (a['language'] as String? ?? '').trim();
+  final textId = (a['text'] as String? ?? '').trim();
+  final ref = (a['ref'] as String? ?? '').trim();
+
+  List<TermConcept> matched;
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    final passages = ref.isEmpty
+        ? [for (var i = 0; i < pack.passageCount; i++) i]
+        : pack.resolve(ref);
+    final found = <String, TermConcept>{};
+    for (final p in passages) {
+      for (final hit in concordance.conceptsInPassage(pack, p)) {
+        found.putIfAbsent(hit.concept.id, () => hit.concept);
+      }
+    }
+    matched = found.values.toList();
+    if (query.isNotEmpty) {
+      final qIds = {for (final c in concordance.lookup(query)) c.id};
+      matched = [
+        for (final c in matched)
+          if (qIds.contains(c.id)) c,
+      ];
+    }
+  } else {
+    matched = query.isEmpty ? concordance.concepts : concordance.lookup(query);
+  }
+  if (domain.isNotEmpty) {
+    matched = [
+      for (final c in matched)
+        if (c.domain.toLowerCase().contains(domain)) c,
+    ];
+  }
+  if (language.isNotEmpty) {
+    matched = [
+      for (final c in matched)
+        if (c.forLanguage(language).isNotEmpty) c,
+    ];
+  }
+
   final concepts = <Json>[];
   for (final c in matched) {
-    final langs = {for (final e in c.expressions) e.language};
+    final langs = language.isNotEmpty ? {language} : {for (final e in c.expressions) e.language};
     final packs = <Pack>[];
     for (final info in library.packs) {
       if (info.references == 'lexicon') continue;
       final matches =
           langs.any((l) => servesLanguage(info.language, l)) ||
-          (info.language == 'jrb' && (langs.contains('ar') || langs.contains('he')));
+          (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
       if (!matches) continue;
       packs.add(await library.open(info.id));
     }
     final attestations = concordance.extractAttestations(packs, c);
+    final exprs = language.isEmpty ? c.expressions : c.forLanguage(language);
     concepts.add({
       ...c.toJson(),
+      if (language.isNotEmpty) 'expressions': [for (final e in exprs) e.toJson()],
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
-  return {'concepts': concepts};
+  return {'concepts': concepts, 'domains': concordance.domains, 'languages': concordance.languages};
 }
 
 Future<Json> _identity(Library library, Json a) async {

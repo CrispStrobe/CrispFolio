@@ -1,11 +1,12 @@
 /// Evidence-backed multilingual terminology concordance across Arabic,
-/// Judaeo-Arabic, Hebrew, Greek, and Latin (`SCH-03`).
+/// Judaeo-Arabic, Hebrew, Ancient Greek, Latin, Persian, Classical Syriac,
+/// Sanskrit, English, German, and French (`SCH-03`).
 ///
-/// Pilots classical and medieval philosophical terminology (starting with
-/// `العقل الفعّال` / `השכל הפועל` / `νοῦς ποιητικός` / `intellectus agens`)
-/// while strictly separating reviewed concept correspondences from unreviewed
-/// candidate attestations extracted from actual installed [Pack] passages.
-/// Never fabricates citations.
+/// Pilots classical, medieval, and early-modern philosophical terminology
+/// (starting with `العقل الفعّال` / `השכל הפועל` / `νοῦς ποιητικός` /
+/// `intellectus agens`) while strictly separating reviewed concept
+/// correspondences from unreviewed candidate attestations extracted from actual
+/// installed [Pack] passages. Never fabricates citations.
 ///
 /// Pure Dart, no `dart:io`.
 library;
@@ -15,6 +16,8 @@ import 'dart:typed_data';
 import 'fold.dart';
 import 'judaeo_arabic.dart';
 import 'pack.dart';
+
+part 'term_concordance_terms.dart';
 
 /// Review status of a terminology attestation or cross-language correspondence.
 enum TermReviewStatus {
@@ -38,7 +41,7 @@ class TermExpression {
     this.variants = const [],
   });
 
-  /// ISO 639 code (`ar`, `he`, `grc`, `la`, `fa`, `en`, `de`, `fr`).
+  /// ISO 639 code (`ar`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`).
   final String language;
 
   /// Canonical written form in its native script.
@@ -47,7 +50,7 @@ class TermExpression {
   /// Optional script code (e.g. `'Hebr'` for Judaeo-Arabic in Hebrew script).
   final String script;
 
-  /// Optional scholarly transliteration (e.g. DMG for Arabic).
+  /// Optional scholarly transliteration (e.g. DMG for Arabic, IAST for Sanskrit).
   final String transliteration;
 
   /// Orthographic or morphological variants matched for this concept.
@@ -92,7 +95,11 @@ class TermConcept {
   final String ili;
   final String notes;
 
-  /// Returns all expressions for [language] (normalizing `arb`→`ar`, `hbo`→`he`).
+  /// Primary domain category before any `' / '` subdivision (e.g. `Metaphysics`).
+  String get primaryDomain => domain.split('/').first.trim();
+
+  /// Returns all expressions for [language] (normalizing `arb`→`ar`, `hbo`→`he`,
+  /// `fas`→`fa`, `syr`→`syc`, `san`→`sa`, `deu`→`de`, `eng`→`en`, `fra`→`fr`).
   List<TermExpression> forLanguage(String language) {
     final norm = _normLang(language);
     return [
@@ -197,864 +204,22 @@ class TermAttestation {
   );
 }
 
-/// Piloted classical and medieval philosophical terminology registry (`SCH-03`).
-const List<TermConcept> pilotPhilosophicalTerms = [
-  TermConcept(
-    id: 'active-intellect',
-    label: 'Active Intellect',
-    domain: 'Noetics / Aristotelian-Peripatetic philosophy',
-    sense: 'The agent intellect actualizing potential intelligibles (De anima III.5 tradition)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العقل الفعّال',
-        transliteration: 'al-ʿaql al-faʿʿāl',
-        variants: ['العقل الفعال', 'عقل فعال'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלעקל אלפעאל',
-        transliteration: 'al-ʿaql al-faʿʿāl (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'השכל הפועל',
-        transliteration: 'ha-sekhel ha-poʿel',
-        variants: ['שכל פועל'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'νοῦς ποιητικός',
-        transliteration: 'noûs poiētikós',
-        variants: ['νους ποιητικος'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'intellectus agens',
-        variants: ['intellectum agentem', 'intellectus agentis'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'potential-intellect',
-    label: 'Potential / Material Intellect',
-    domain: 'Noetics / Aristotelian-Peripatetic philosophy',
-    sense: 'The receptive intellect prior to actualizing intelligible forms',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العقل الهيولاني',
-        transliteration: 'al-ʿaql al-hayūlānī',
-        variants: ['العقل بالقوة'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'השכל ההיולאני',
-        transliteration: 'ha-sekhel ha-hiyulani',
-        variants: ['השכל בכח'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'νοῦς δυνάμει',
-        transliteration: 'noûs dynámei',
-        variants: ['νοῦς ὑλικός'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'intellectus possibilis',
-        variants: ['intellectus materialis'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'first-cause',
-    label: 'First Cause',
-    domain: 'Metaphysics / Kalām',
-    sense: 'Uncaused primary principle of being',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العلة الأولى',
-        transliteration: 'al-ʿilla al-ūlā',
-        variants: ['السبب الأول'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הסבה הראשונה',
-        transliteration: 'ha-sibbah ha-rishonah',
-        variants: ['העלה הראשונה'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'πρώτη αἰτία',
-        transliteration: 'prṓtē aitía',
-        variants: ['πρῶτον αἴτιον'],
-      ),
-      TermExpression(language: 'la', form: 'causa prima', variants: ['prima causa']),
-    ],
-  ),
-  TermConcept(
-    id: 'necessary-existent',
-    label: 'Necessary Existent',
-    domain: 'Metaphysics / Avicennan tradition',
-    sense: 'That whose existence is necessary through itself (Ibn Sīnā, Ilāhiyyāt I.6–7)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'واجب الوجود',
-        transliteration: 'wāǧib al-wuǧūd',
-        variants: ['الواجب الوجود', 'واجب الوجود بذاته'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'ואגב אלוגוד',
-        transliteration: 'wāǧib al-wuǧūd (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'מחויב המציאות',
-        transliteration: 'meḥuyyav ha-meṣiʾut',
-        variants: ['מחוייב המציאות', 'חיוב המציאות'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'τὸ ἐξ ἀνάγκης ὄν',
-        transliteration: 'tò ex anánkēs ón',
-        variants: ['ἀναγκαῖον εἶναι'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'necesse esse',
-        variants: ['ens necessarium', 'necesse esse per se'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'possible-existent',
-    label: 'Contingent / Possible Existent',
-    domain: 'Metaphysics / Avicennan tradition',
-    sense: 'That which in itself is possible of existence and requires a cause (Ibn Sīnā I.6)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'ممكن الوجود',
-        transliteration: 'mumkin al-wuǧūd',
-        variants: ['الممكن الوجود', 'ممكن الوجود بذاته'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'ממכן אלוגוד',
-        transliteration: 'mumkin al-wuǧūd (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'אפשר המציאות',
-        transliteration: 'efshar ha-meṣiʾut',
-        variants: ['אפשרי המציאות'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'τὸ ἐνδεχόμενον εἶναι',
-        transliteration: 'tò endechómenon eînai',
-        variants: ['δυνατὸν εἶναι'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'possibile esse',
-        variants: ['ens possibile', 'ens contingens'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'being-existence',
-    label: 'Being / Existence',
-    domain: 'Metaphysics / Ontology',
-    sense: 'Being or actual existence (esse / wuğūd / meṣiʾut)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الوجود',
-        transliteration: 'al-wuǧūd',
-        variants: ['وجود', 'الموجود'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלוגוד',
-        transliteration: 'al-wuǧūd (Judaeo-Arabic)',
-        variants: ['אלמוגוד'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'המציאות',
-        transliteration: 'ha-meṣiʾut',
-        variants: ['מציאות', 'הנמצא'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'τὸ εἶναι',
-        transliteration: 'tò eînai',
-        variants: ['τὸ ὄν', 'οὐσία'],
-      ),
-      TermExpression(language: 'la', form: 'esse', variants: ['ens', 'entis', 'existentia']),
-    ],
-  ),
-  TermConcept(
-    id: 'essence-quiddity',
-    label: 'Essence / Quiddity',
-    domain: 'Metaphysics / Ontology',
-    sense: 'What a thing is in itself, distinct from its existence (māhiyya / quidditas)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الماهية',
-        transliteration: 'al-māhiyya',
-        variants: ['ماهية', 'الذات'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלמאהיה',
-        transliteration: 'al-māhiyya (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'המהות',
-        transliteration: 'ha-mahut',
-        variants: ['מהות'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'τὸ τί ἦν εἶναι',
-        transliteration: 'tò tí ēn eînai',
-        variants: ['τί ἐστιν'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'quidditas',
-        variants: ['essentia', 'quidditatis', 'essentiae'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'substance',
-    label: 'Substance',
-    domain: 'Categories / Metaphysics',
-    sense: 'Primary or secondary self-subsisting subject of predication (οὐσία / ǧawhar)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الجوهر',
-        transliteration: 'al-ǧawhar',
-        variants: ['جوهر', 'جواهر'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלגוהר',
-        transliteration: 'al-ǧawhar (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'העצם',
-        transliteration: 'ha-ʿeṣem',
-        variants: ['עצם', 'עצמים'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'οὐσία',
-        transliteration: 'ousía',
-        variants: ['οὐσίας', 'οὐσίαν'],
-      ),
-      TermExpression(language: 'la', form: 'substantia', variants: ['substantiae', 'substantiam']),
-    ],
-  ),
-  TermConcept(
-    id: 'accident',
-    label: 'Accident',
-    domain: 'Categories / Metaphysics',
-    sense:
-        'Attribute inhering in a subject rather than subsisting independently (συμβεβηκός / ʿaraḍ)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العرض',
-        transliteration: 'al-ʿaraḍ',
-        variants: ['عرض', 'أعراض'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלערץ',
-        transliteration: 'al-ʿaraḍ (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'המקרה',
-        transliteration: 'ha-miqreh',
-        variants: ['מקרה', 'מקרים'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'συμβεβηκός',
-        transliteration: 'symbebēkós',
-        variants: ['συμβεβηκότα'],
-      ),
-      TermExpression(language: 'la', form: 'accidens', variants: ['accidentis', 'accidentia']),
-    ],
-  ),
-  TermConcept(
-    id: 'prime-matter',
-    label: 'Prime Matter',
-    domain: 'Natural Philosophy / Hylomorphism',
-    sense: 'Underlying pure potentiality devoid of form (πρώτη ὕλη / al-hayūlā al-ūlā)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الهيولى الأولى',
-        transliteration: 'al-hayūlā al-ūlā',
-        variants: ['الهيولى', 'المادة الأولى'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלהיולי אלאולי',
-        transliteration: 'al-hayūlā al-ūlā (Judaeo-Arabic)',
-        variants: ['אלהיולי'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'החומר הראשון',
-        transliteration: 'ha-ḥomer ha-rishon',
-        variants: ['היולי', 'החומר הראשוני'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'πρώτη ὕλη',
-        transliteration: 'prṓtē hýlē',
-        variants: ['ὕλη πρώτη'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'materia prima',
-        variants: ['prima materia', 'materiae primae'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'unity-oneness',
-    label: 'Unity / Oneness',
-    domain: 'Metaphysics / Transcendentals',
-    sense: 'Indivisibility and metaphysical unity convertible with being (ἑνότης / waḥda / unitas)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الوحدة',
-        transliteration: 'al-waḥda',
-        variants: ['وحدة', 'التوحيد'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלוחדה',
-        transliteration: 'al-waḥda (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'האחדות',
-        transliteration: 'ha-aḥdut',
-        variants: ['אחדות', 'היחוד'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ἑνότης',
-        transliteration: 'henótēs',
-        variants: ['τὸ ἕν', 'ἑνότητος'],
-      ),
-      TermExpression(language: 'la', form: 'unitas', variants: ['unitatis', 'unitatem']),
-    ],
-  ),
-  TermConcept(
-    id: 'first-philosophy',
-    label: 'First Philosophy / Metaphysics',
-    domain: 'Metaphysics / Classification of Sciences',
-    sense: 'The highest theoretical science investigating being qua being and first causes',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'الفلسفة الأولى',
-        transliteration: 'al-falsafa al-ūlā',
-        variants: ['فلسفة أولى', 'العلم الإلهي'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלפלספה אלאולי',
-        transliteration: 'al-falsafa al-ūlā (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הפילוסופיה הראשונה',
-        transliteration: 'ha-filosofiyah ha-rishonah',
-        variants: ['החכמה האלהית'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'πρώτη φιλοσοφία',
-        transliteration: 'prṓtē philosophía',
-        variants: ['φιλοσοφία πρώτη'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'philosophia prima',
-        variants: ['prima philosophia', 'primae philosophiae'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'form-hylomorphism',
-    label: 'Form (Hylomorphic)',
-    domain: 'Metaphysics / Natural Philosophy',
-    sense:
-        'The intelligible, determining principle of a hylomorphic composite as opposed to matter',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'صورة',
-        transliteration: 'ṣūra',
-        variants: ['الصورة', 'صورة جوهرية'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'צורה',
-        transliteration: 'ṣūra (Judaeo-Arabic)',
-        variants: ['אלצורה'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'צורה',
-        transliteration: 'tzurah',
-        variants: ['הצורה', 'צורה עצמית'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'εἶδος',
-        transliteration: 'eîdos',
-        variants: ['μορφή', 'εἴδους', 'μορφῆς'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'forma',
-        variants: ['forma substantialis', 'formae', 'formam'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'actuality-entelechy',
-    label: 'Actuality / Perfection',
-    domain: 'Metaphysics',
-    sense: 'Realized being or activity as opposed to mere capacity or potentiality',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'بالفعل',
-        transliteration: 'bi-l-fiʿl',
-        variants: ['فعل', 'الفعل', 'كمال', 'الكمال'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'באלפעל',
-        transliteration: 'bi-l-fiʿl (Judaeo-Arabic)',
-        variants: ['אלפעל', 'אלכמאל'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'בפועל',
-        transliteration: 'ba-poʿal',
-        variants: ['הפועל', 'שלמות'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ἐνέργεια',
-        transliteration: 'enérgeia',
-        variants: ['ἐντελέχεια', 'ἐνεργείᾳ', 'ἐντελεχείᾳ'],
-      ),
-      TermExpression(language: 'la', form: 'actus', variants: ['in actu', 'actu', 'actus purus']),
-    ],
-  ),
-  TermConcept(
-    id: 'potentiality',
-    label: 'Potentiality / Power',
-    domain: 'Metaphysics',
-    sense: 'Capacity to become or undergo change prior to actualization',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'بالقوة',
-        transliteration: 'bi-l-quwwa',
-        variants: ['قوة', 'القوة'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'באלקוה',
-        transliteration: 'bi-l-quwwa (Judaeo-Arabic)',
-        variants: ['אלקוה'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'בכח',
-        transliteration: 'ba-koach',
-        variants: ['בכוח', 'כח', 'הכח'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'δύναμις',
-        transliteration: 'dýnamis',
-        variants: ['δυνάμει', 'δυνάμεως'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'potentia',
-        variants: ['in potentia', 'potentiae', 'potentiam'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'final-cause',
-    label: 'Final Cause / End',
-    domain: 'Metaphysics / Causality',
-    sense: 'That for the sake of which a thing exists or an action occurs',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العلة الغائية',
-        transliteration: 'al-ʿilla al-ġāʾiyya',
-        variants: ['علة غائية', 'الغاية', 'السبب الغائي'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלעלה אלגאייה',
-        transliteration: 'al-ʿilla al-ġāʾiyya (Judaeo-Arabic)',
-        variants: ['אלגאיה'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הסבה התכליתית',
-        transliteration: 'ha-sibbah ha-takhlitit',
-        variants: ['סיבה תכליתית', 'תכלית'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'τέλος',
-        transliteration: 'télos',
-        variants: ['τὸ οὗ ἕνεκα', 'οὗ ἕνεκα'],
-      ),
-      TermExpression(language: 'la', form: 'causa finalis', variants: ['finis', 'causae finalis']),
-    ],
-  ),
-  TermConcept(
-    id: 'efficient-cause',
-    label: 'Efficient Cause / Agent',
-    domain: 'Metaphysics / Causality',
-    sense: 'The primary source of motion, rest, or coming-to-be',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'العلة الفاعلة',
-        transliteration: 'al-ʿilla al-fāʿila',
-        variants: ['علة فاعلة', 'الفاعل', 'السبب الفاعل'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלעלה אלפאעלה',
-        transliteration: 'al-ʿilla al-fāʿila (Judaeo-Arabic)',
-        variants: ['אלפאעל'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הסבה הפועלת',
-        transliteration: 'ha-sibbah ha-poʿelet',
-        variants: ['סיבה פועלת', 'הפועל'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ποιητικὸν αἴτιον',
-        transliteration: 'poiētikòn aítion',
-        variants: ['ἀρχὴ τῆς κινήσεως', 'αἴτιον ποιητικόν'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'causa efficiens',
-        variants: ['causa agens', 'causae efficientis'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'demonstration-proof',
-    label: 'Demonstration (Apodeictic Proof)',
-    domain: 'Logic / Epistemology',
-    sense:
-        'Scientific syllogism from true, primary, and necessary premises producing certain knowledge',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'برهان',
-        transliteration: 'burhān',
-        variants: ['البرهان', 'براهين'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'ברהאן',
-        transliteration: 'burhān (Judaeo-Arabic)',
-        variants: ['אלברהאן'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'מופת',
-        transliteration: 'mofet',
-        variants: ['המופת', 'מופת חותך'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ἀπόδειξις',
-        transliteration: 'apódeixis',
-        variants: ['ἀποδείξεως', 'ἀπόδειξιν'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'demonstratio',
-        variants: ['demonstrationis', 'demonstrationem'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'syllogism',
-    label: 'Syllogism',
-    domain: 'Logic',
-    sense: 'Deductive argument in which a conclusion follows necessarily from stated premises',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'قياس',
-        transliteration: 'qiyās',
-        variants: ['القياس', 'القياس البرهاني'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'קיאס',
-        transliteration: 'qiyās (Judaeo-Arabic)',
-        variants: ['אלקיאס'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הקש',
-        transliteration: 'heqqesh',
-        variants: ['ההקש', 'היקש'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'συλλογισμός',
-        transliteration: 'syllogismós',
-        variants: ['συλλογισμοῦ', 'συλλογισμόν'],
-      ),
-      TermExpression(language: 'la', form: 'syllogismus', variants: ['syllogismi', 'syllogismum']),
-    ],
-  ),
-  TermConcept(
-    id: 'soul-psyche',
-    label: 'Soul',
-    domain: 'Psychology / Natural Philosophy',
-    sense: 'First actuality of a natural body having life potentially',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'نفس',
-        transliteration: 'nafs',
-        variants: ['النفس', 'النفوس'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'נפס',
-        transliteration: 'nafs (Judaeo-Arabic)',
-        variants: ['אלנפס'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'נפש',
-        transliteration: 'nefesh',
-        variants: ['הנפש', 'נשמה'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ψυχή',
-        transliteration: 'psychḗ',
-        variants: ['ψυχῆς', 'ψυχήν'],
-      ),
-      TermExpression(language: 'la', form: 'anima', variants: ['animae', 'animam']),
-    ],
-  ),
-  TermConcept(
-    id: 'rational-soul',
-    label: 'Rational Soul',
-    domain: 'Psychology / Noetics',
-    sense: 'The intellectual faculty of the human soul capable of grasping universals',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'النفس الناطقة',
-        transliteration: 'al-nafs al-nāṭiqa',
-        variants: ['نفس ناطقة'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'אלנפס אלנאטקה',
-        transliteration: 'al-nafs al-nāṭiqa (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'הנפש המדברת',
-        transliteration: 'ha-nefesh ha-medabberet',
-        variants: ['הנפש המשכלת', 'נפש מדברת'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ψυχὴ λογική',
-        transliteration: 'psychḕ logikḗ',
-        variants: ['νοητικὴ ψυχή', 'λογικὸν μέρος'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'anima rationalis',
-        variants: ['anima intellectiva', 'animae rationalis'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'emanation-overflow',
-    label: 'Emanation / Overflow',
-    domain: 'Neoplatonic & Medieval Cosmology',
-    sense: 'Non-temporal derivation of intellects and forms from the First Principle',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'فيض',
-        transliteration: 'fayḍ',
-        variants: ['الفيض', 'الفيض الإلهي'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'פיץ',
-        transliteration: 'fayḍ (Judaeo-Arabic)',
-        variants: ['אלפיץ'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'שפע',
-        transliteration: 'shefaʿ',
-        variants: ['השפע', 'השפע האלהי'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'πρόοδος',
-        transliteration: 'próodos',
-        variants: ['ἀπόρροια', 'ἔκλαμψις'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'emanatio',
-        variants: ['fluxus', 'influentia', 'emanationis'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'eternity-of-world',
-    label: 'Eternity of the World',
-    domain: 'Cosmology / Kalām / Scholasticism',
-    sense: 'Debate over whether the cosmos is pre-eternal or created after non-existence',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'قدم العالم',
-        transliteration: 'qidam al-ʿālam',
-        variants: ['أزلية العالم'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'קדם אלעאלם',
-        transliteration: 'qidam al-ʿālam (Judaeo-Arabic)',
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'קדמות העולם',
-        transliteration: 'qadmut ha-ʿolam',
-        variants: ['קדמות'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'ἀϊδιότης τοῦ κόσμου',
-        transliteration: 'aïdiótēs toû kósmou',
-        variants: ['ἀΐδιος ὁ κόσμος'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'aeternitas mundi',
-        variants: ['de aeternitate mundi', 'mundus aeternus'],
-      ),
-    ],
-  ),
-  TermConcept(
-    id: 'divine-attributes',
-    label: 'Divine Attributes',
-    domain: 'Theology / Kalām / Metaphysics',
-    sense: 'Predicates attributed to God (essential, relational, or via negation)',
-    expressions: [
-      TermExpression(
-        language: 'ar',
-        form: 'صفات الله',
-        transliteration: 'ṣifāt Allāh',
-        variants: ['الصفات الإلهية', 'الصفات'],
-      ),
-      TermExpression(
-        language: 'ar',
-        script: 'Hebr',
-        form: 'צפאת אללה',
-        transliteration: 'ṣifāt Allāh (Judaeo-Arabic)',
-        variants: ['אלצפאת'],
-      ),
-      TermExpression(
-        language: 'he',
-        form: 'תוארי האל',
-        transliteration: 'toʾarei ha-El',
-        variants: ['התארים', 'תארי השלילה'],
-      ),
-      TermExpression(
-        language: 'grc',
-        form: 'θεῖα ὀνόματα',
-        transliteration: 'theîa onómata',
-        variants: ['θεῖαι ἰδιότητες'],
-      ),
-      TermExpression(
-        language: 'la',
-        form: 'attributa divina',
-        variants: ['nomina divina', 'divina attributa'],
-      ),
-    ],
-  ),
-];
+/// One philosophical concept matched inside a specific passage (`SCH-03`).
+class PassageTermHit {
+  const PassageTermHit({
+    required this.concept,
+    required this.matchedForm,
+    required this.start,
+    required this.end,
+    required this.crossScript,
+  });
+
+  final TermConcept concept;
+  final String matchedForm;
+  final int start;
+  final int end;
+  final bool crossScript;
+}
 
 /// Evidence-backed multilingual terminology concordance.
 class TerminologyConcordance {
@@ -1065,15 +230,64 @@ class TerminologyConcordance {
   final List<TermConcept> concepts;
   final List<TermAttestation> _attestations;
 
-  late final ({Map<String, Map<String, List<int>>> byLangFold, Map<String, List<int>> byJaKey})
+  /// Distinct primary domains across [concepts], sorted alphabetically.
+  List<String> get domains => ({
+    for (final c in concepts)
+      if (c.primaryDomain.isNotEmpty) c.primaryDomain,
+  }.toList()..sort());
+
+  /// Distinct normalized language codes covered across [concepts].
+  List<String> get languages => [
+    for (final lang in {
+      for (final c in concepts)
+        for (final e in c.expressions) _normLang(e.language),
+    })
+      lang,
+  ];
+
+  late final ({
+    Map<String, Map<String, List<int>>> byLangFold,
+    Map<String, List<int>> byJaKey,
+    Map<String, List<int>> byMetaKey,
+  })
   _lookupIndex = () {
     final byLangFold = <String, Map<String, List<int>>>{};
     final byJaKey = <String, List<int>>{};
+    final byMetaKey = <String, List<int>>{};
+    void addMeta(String raw, int i) {
+      final k = fold(raw, 'en').trim();
+      if (k.isEmpty) return;
+      final list = byMetaKey[k] ??= <int>[];
+      if (list.isEmpty || list.last != i) list.add(i);
+    }
+
     for (var i = 0; i < concepts.length; i++) {
-      for (final expr in concepts[i].expressions) {
+      final c = concepts[i];
+      addMeta(c.id, i);
+      addMeta(c.label, i);
+      for (final expr in c.expressions) {
         final lang = _normLang(expr.language);
         final langMap = byLangFold[lang] ??= <String, List<int>>{};
         final isJaLang = lang == 'ar' || lang == 'he';
+        if (expr.transliteration.isNotEmpty) {
+          final cleaned = expr.transliteration.replaceAll(RegExp(r'\s*\([^)]*\)'), '');
+          void addTranslit(String s) {
+            addMeta(s, i);
+            final ijmes = s
+                .replaceAll('ǧ', 'j')
+                .replaceAll('Ǧ', 'J')
+                .replaceAll('š', 'sh')
+                .replaceAll('Š', 'Sh')
+                .replaceAll('ḫ', 'kh')
+                .replaceAll('Ḫ', 'Kh');
+            if (ijmes != s) addMeta(ijmes, i);
+          }
+
+          addTranslit(cleaned);
+          for (final part in cleaned.split(RegExp(r'\s*[/,;]\s*'))) {
+            addTranslit(part);
+          }
+        }
         for (final form in expr.allForms) {
           final f = fold(form, lang);
           if (f.isNotEmpty) {
@@ -1089,8 +303,24 @@ class TerminologyConcordance {
         }
       }
     }
-    return (byLangFold: byLangFold, byJaKey: byJaKey);
+    return (byLangFold: byLangFold, byJaKey: byJaKey, byMetaKey: byMetaKey);
   }();
+
+  final Map<String, List<({TermConcept concept, _TermMatcher matcher})>> _matchersByLang = {};
+
+  List<({TermConcept concept, _TermMatcher matcher})> _matchersFor(String language) {
+    final norm = _normLang(language);
+    return _matchersByLang.putIfAbsent(norm, () {
+      final out = <({TermConcept concept, _TermMatcher matcher})>[];
+      for (final c in concepts) {
+        final exprs = c.forLanguage(norm);
+        if (exprs.isEmpty) continue;
+        final matcher = _TermMatcher(exprs, norm);
+        if (!matcher.isEmpty) out.add((concept: c, matcher: matcher));
+      }
+      return out;
+    });
+  }
 
   List<TermAttestation> get attestations => List<TermAttestation>.unmodifiable(_attestations);
 
@@ -1098,12 +328,18 @@ class TerminologyConcordance {
   void addAttestation(TermAttestation attestation) => _attestations.add(attestation);
 
   /// Finds matching concepts for a query in any supported language/script,
-  /// including cross-script Judaeo-Arabic ↔ Arabic normalization.
+  /// including concept IDs, labels, scholarly transliterations, and
+  /// cross-script Judaeo-Arabic ↔ Arabic normalization.
   List<TermConcept> lookup(String query) {
     final trimmed = query.trim();
     if (trimmed.isEmpty) return const [];
     final index = _lookupIndex;
     final hitIndices = <int>{};
+    final metaFold = fold(trimmed, 'en').trim();
+    if (metaFold.isNotEmpty) {
+      final ids = index.byMetaKey[metaFold];
+      if (ids != null) hitIndices.addAll(ids);
+    }
     for (final MapEntry(key: lang, value: foldedMap) in index.byLangFold.entries) {
       final qFold = fold(trimmed, lang);
       if (qFold.isNotEmpty) {
@@ -1119,6 +355,63 @@ class TerminologyConcordance {
     }
     if (hitIndices.isEmpty) return const [];
     if (hitIndices.length == 1) return [concepts[hitIndices.first]];
+    final sorted = hitIndices.toList()..sort();
+    return [for (final i in sorted) concepts[i]];
+  }
+
+  /// Detects all philosophical [TermConcept]s occurring inside [passage] of
+  /// [pack] in any supported language (`SCH-03`), returning matched spans
+  /// ordered by position in the passage.
+  List<PassageTermHit> conceptsInPassage(Pack pack, int passage) {
+    if (passage < 0 || passage >= pack.passageCount) return const [];
+    final text = pack.passageText(passage);
+    if (text.trim().isEmpty) return const [];
+    final matchers = _matchersFor(pack.info.language);
+    if (matchers.isEmpty) return const [];
+    final hits = <PassageTermHit>[];
+    for (final entry in matchers) {
+      final match = entry.matcher.find(text);
+      if (match == null) continue;
+      final (start, end, crossScript) = match;
+      hits.add(
+        PassageTermHit(
+          concept: entry.concept,
+          matchedForm: text.substring(start, end),
+          start: start,
+          end: end,
+          crossScript: crossScript,
+        ),
+      );
+    }
+    hits.sort((a, b) => a.start.compareTo(b.start));
+    return hits;
+  }
+
+  /// Returns all philosophical concepts matching a tapped [word] (and optional
+  /// [lemma]) in [language] (`SCH-03`).
+  List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
+    final norm = _normLang(language);
+    final index = _lookupIndex;
+    final foldedMap = index.byLangFold[norm];
+    final hitIndices = <int>{};
+    for (final raw in [word, if (lemma != null && lemma.isNotEmpty) lemma]) {
+      final trimmed = raw.trim();
+      if (trimmed.isEmpty) continue;
+      if (foldedMap != null) {
+        final f = fold(trimmed, norm);
+        if (f.isNotEmpty) {
+          final ids = foldedMap[f];
+          if (ids != null) hitIndices.addAll(ids);
+        }
+      }
+      if (norm == 'ar' || norm == 'he' || norm == 'jrb') {
+        for (final key in judaeoArabicSearchKeys(trimmed)) {
+          final ids = index.byJaKey[key];
+          if (ids != null) hitIndices.addAll(ids);
+        }
+      }
+    }
+    if (hitIndices.isEmpty) return const [];
     final sorted = hitIndices.toList()..sort();
     return [for (final i in sorted) concepts[i]];
   }
@@ -1288,6 +581,12 @@ String _normLang(String raw) {
     'hbo' || 'heb' => 'he',
     'lat' => 'la',
     'ell' || 'gre' => 'grc',
+    'fas' || 'per' => 'fa',
+    'syr' => 'syc',
+    'san' => 'sa',
+    'deu' || 'ger' || 'gmh' => 'de',
+    'eng' || 'enm' => 'en',
+    'fra' || 'fre' || 'frm' || 'fro' => 'fr',
     _ => base,
   };
 }

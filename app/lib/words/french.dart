@@ -2055,8 +2055,10 @@ const french = {
   'Terminology concordance': 'Concordance terminologique',
   'Browse multilingual concepts and attributed passage matches.':
       'Parcourir les concepts multilingues et les passages attestés.',
-  'Search Arabic, Hebrew, Greek or Latin term…':
-      'Rechercher un terme arabe, hébreu, grec ou latin…',
+  'Search philosophical term in any language…':
+      'Rechercher un terme philosophique dans toute langue…',
+  'All domains': 'Tous les domaines',
+  'Philosophical terms': 'Termes philosophiques',
   'No matching terminology concept.': 'Aucun concept terminologique correspondant.',
   'Cross-language expressions': 'Équivalents multilingues',
   'Attested passages': 'Passages attestés',

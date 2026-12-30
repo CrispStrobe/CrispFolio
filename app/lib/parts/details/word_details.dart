@@ -612,6 +612,11 @@ class _WordDetailsState extends State<_WordDetails> {
               ],
               _Sentence(_pack, word.$2, onWord: widget.onWord),
               if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
+              _WordPhilosophicalTerms(
+                shownHeadline,
+                info.language,
+                lemma: _parts.length == 1 ? _parts.single['lemma'] : null,
+              ),
             ]),
             StudySection('sources', tr('More dictionaries'), [
               if (!kIsWeb && daf != null && dafReading == null)

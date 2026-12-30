@@ -51,7 +51,7 @@ Active, scoped work ahead for CrispFolio.
 
 ### Scholarly Infrastructure (`SCH-03`–`10`)
 
-- [ ] **SCH-03 (P0)** Verify philosophical term attestations against full installed editions and continue expanding specialized domain glossaries (24 reviewed cross-tradition concepts across Greek, Latin, Arabic, Judaeo-Arabic, and Hebrew in `pilotPhilosophicalTerms`).
+- [ ] **SCH-03 (P0)** Verify philosophical term attestations against full installed editions and continue expanding specialized domain glossaries (30 reviewed cross-tradition concepts across 11 languages/scripts — `ar`, `jrb`/`ar-Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr` — in `pilotPhilosophicalTerms`, wired into `PassageDetails`, `WordDetails`, `TerminologyPage` domain/language filters, and `folio terms` `--domain`/`--language`/`--text`/`--ref` CLI/MCP).
 - [ ] **SCH-04 (P0)** Assess replacing fixed app URLs with `catalog/variants.jsonl` and expand reviewed authority coverage across additional corpora.
 - [ ] **SCH-05 (P1)** Extend held-out quotation evaluation to larger external commentary corpora with negative controls.
 - [ ] **SCH-06 (P1)** Run shelfmark reconciliation against full live SCTA, DRCS, PiK, and Steinschneider catalogue dumps and review conflicting identifications (repository/fonds normalization for SCTA/DRCS/PiK/Steinschneider, `parseCatalogueWitnessJson`/`parseCatalogueWitnessTsv`, `reconcileCatalogueExports`, and `folio shelfmarks` JSON/TSV CLI/MCP support are shipped).

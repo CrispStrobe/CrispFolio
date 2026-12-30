@@ -49,6 +49,7 @@ import '../pages/names_page.dart';
 import '../pages/order_page.dart';
 import '../pages/reader_page.dart';
 import '../pages/search_page.dart';
+import '../pages/terminology_page.dart';
 import '../pages/thematic_dossier_page.dart';
 import '../theme.dart';
 import '../pages/daf_page.dart' show dafWord;
