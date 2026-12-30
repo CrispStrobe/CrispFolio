@@ -271,3 +271,14 @@ Eleven additional lexical checks cover the four words of the complete
 opening invocation, ذِكْر in references to God or the religious law, and
 حُكْم in بحكم الحال and بحكم النطق. These preferences require the
 corresponding vocalized readings in the pack.
+
+Adverbial phrases are checked as pairs. In بَعْدَ الفَرَاغِ CAMeL supplies
+an accusative noun used adverbially and a genitive complement. The same
+case change can also affect the vowel of a possessive suffix, as in
+بَعْدَ فَهْمِهِ. Both readings must be present. The reader looks for
+additional context for بين and قبل because they can also be verbs. In
+الخلاف بين الخلق the context favors الخَلْق (people) over الخُلْق
+(character). The opening أَمَّا بَعْدُ followed by a colon is treated
+separately. CAMeL labels بَعْدُ with its surface case feature even though
+the vowel in this formula is fixed. These checks use selected passages
+from the same edition as the other development examples.

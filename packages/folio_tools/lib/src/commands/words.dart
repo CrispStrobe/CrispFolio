@@ -582,7 +582,12 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
       previous.startsWith('ال') &&
       token >= 2 &&
       _nominalParticles.containsKey(words.value(token - 2));
-  if (expected == null &&
+  final introductory = source == 'أما' || (source == 'بعد' && previous == 'أما');
+  if (!introductory &&
+      !_adverbs.containsKey(source) &&
+      !_adverbs.containsKey(previous) &&
+      !_accompaniment.containsKey(source) &&
+      expected == null &&
       said == null &&
       closed == null &&
       invocation < 0 &&
@@ -608,6 +613,42 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (raw == null || raw.isEmpty) return null;
     final chosen = AddedMarks.of(pack, at)?.chosen == true ? shownWholeWord(pack, at) : null;
     return _firstArabicReading(words.value(at), decodeArabicCandidates(raw), chosen);
+  }
+
+  if (introductory) {
+    final left = source == 'أما' ? token : token - 1;
+    if (joined(left) && words.value(left + 1) == 'بعد' && after.value(left + 1).contains(':')) {
+      final other = token == left ? left + 1 : left;
+      if (AddedMarks.of(pack, other)?.chosen == true &&
+          shownWholeWord(pack, other) != (token == left ? 'بَعْدُ' : 'أَمَّا')) {
+        return -1;
+      }
+      return forms.indexWhere(
+        (c) => token == left
+            ? c['diac'] == 'أَمَّا' && c['pos'] == 'part_focus'
+            : c['diac'] == 'بَعْدُ' && c['pos'] == 'noun',
+      );
+    }
+  }
+  if (_accompaniment.containsKey(source) &&
+      top['lex'] == 'مَع' &&
+      top['pos'] == 'noun' &&
+      !(joined(token - 1) && _constructPreps.containsKey(previous))) {
+    return forms.indexWhere(
+      (c) =>
+          c['diac'] == _accompaniment[source] &&
+          c['lex'] == 'مَع' &&
+          c['pos'] == 'noun' &&
+          c['cas'] == 'a',
+    );
+  }
+  if (_adverbs.containsKey(source) && joined(token)) {
+    final rank = _adverbPreference(pack, token, forms, token, joined, neighbor);
+    if (rank >= 0) return rank;
+  }
+  if (_adverbs.containsKey(previous) && joined(token - 1)) {
+    final rank = _adverbPreference(pack, token, forms, token - 1, joined, neighbor);
+    if (rank >= 0) return rank;
   }
 
   if (invocation >= 0) {

@@ -244,4 +244,72 @@ void main(List<String> args) {
   }
   stdout.writeln('Construct nouns ${constructs.length}, classical first $genitives');
   if (genitives != constructs.length) exitCode = 1;
+
+  // Paired adverb and complement readings, including attached pronouns.
+  const adverbials = {
+    25: 'أَمَّا',
+    26: 'بَعْدُ',
+    53: 'مَعَ',
+    54: 'تَبَايُنِ',
+    117: 'مَعَ',
+    118: 'كَثْرَةِ',
+    125: 'بَعْدَ',
+    126: 'طُولِ',
+    132: 'بَعْدَ',
+    133: 'الوُقُوفِ',
+    441: 'بَيْنَ',
+    483: 'مَعَهُ',
+    622: 'بَعْدَ',
+    623: 'حُصُولِ',
+    1032: 'عِنْدَ',
+    1372: 'بَعْدَ',
+    1373: 'مُفَارَقَتِهِ',
+    1947: 'بَعْدَ',
+    1948: 'فَهْمِهِ',
+    2437: 'بَعْدَ',
+    2438: 'فَهْمِهَا',
+    2495: 'مَعَ',
+    2496: 'تَدْقِيقِهِم',
+    2937: 'عِنْدَ',
+    2938: 'أَهْلِ',
+    3013: 'قَبْلَ',
+    3014: 'الاِنْتِهَاءِ',
+    3321: 'بَيْنَ',
+    3322: 'الإِسْلَامِ',
+    4541: 'بَعْدَ',
+    4542: 'الحِكَايَةِ',
+    4664: 'مَعَهُم',
+    4841: 'عِنْدَ',
+    4842: 'وُجُودِ',
+    5195: 'بَيْنَ',
+    5196: 'الخَلْقِ',
+    5328: 'بَيْنَ',
+    5329: 'الخَلْقِ',
+    6891: 'بَعْدَ',
+    6892: 'الفَرَاغِ',
+    6953: 'مَعَ',
+    7980: 'بَعْدَ',
+    7981: 'الفَهْمِ',
+    9986: 'عِنْدَ',
+    9987: 'رُكُودِ',
+    10272: 'بَيْنَ',
+    10273: 'الزَّوَالِ',
+    10274: 'وَبَيْنَ',
+    10275: 'كَوْنِ',
+  };
+  var paired = 0, baseline = 0;
+  for (final entry in adverbials.entries) {
+    final list = decodeArabicCandidates(layer.value(entry.key));
+    if (list.first['diac'] == entry.value) baseline++;
+    final reading = arabicCandidates(book, entry.key, list, modern: false).candidates.first;
+    if (reading['diac'] == entry.value) {
+      paired++;
+    } else {
+      stderr.writeln('#${entry.key} expected ${entry.value}, got $reading');
+    }
+  }
+  stdout.writeln(
+    'Adverbials ${adverbials.length}, stored first $baseline, classical first $paired',
+  );
+  if (paired != adverbials.length) exitCode = 1;
 }
