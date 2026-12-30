@@ -1,0 +1,27 @@
+name: Check offline edition assets
+on:
+  push:
+    branches: [verify/edition-assets-30]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: |
+          python -m pip install fonttools
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/google/fonts/a85815a42757630ce188fdad368c2dfc444d4773/ofl/notosanssc/NotoSansSC%5Bwght%5D.ttf' -o /tmp/sc.ttf
+          curl --retry 2 -fsSL 'https://raw.githubusercontent.com/google/fonts/b38c5c93af322c45f633e17ac440ec1e6c94d489/ofl/notosanskr/NotoSansKR%5Bwght%5D.ttf' -o /tmp/kr.ttf
+          nice -n 15 python tool/subset_edition_titles.py /tmp/sc.ttf /tmp/kr.ttf
+      - uses: actions/upload-artifact@v4
+        with:
+          name: titles
+          path: app/assets/fonts/Edition*.ttf
+          retention-days: 1
+      - run: |
+          python -m pip install numpy scipy
+          PYTHONPATH=tool OPENBLAS_NUM_THREADS=1 nice -n 15 python -m unittest test_confirm_ces_lexical_local test_prepare_e5_parent_natural test_semantic_parent_gate test_interval_chain
