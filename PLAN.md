@@ -33,6 +33,8 @@ edition rules in the reader until a shared replacement demonstrates parity.
 
 - [ ] **NLP-11** Validate the remaining 261 lemma, 75 word class and 119 inflection cases on independent sentences before changing the preferred reading.
 
+  - Freeze the reader at af6e6709. Use the screened Querolus, Sabellicus and two Ennius samples. Measure recurrence of the development discrepancies and compare shared-first ranking with a restricted alternative that requires a model word class unsupported by the reader and one matching shared lemma. Report strict gains, losses and unresolved cases separately. Keep the existing first choice unless a policy improves every sample without losing any correct first readings.
+
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
 - [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
