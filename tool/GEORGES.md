@@ -147,3 +147,9 @@ flutter test --no-pub --dart-define="GEORGES_PASSAGES_BASE64=$(base64 </tmp/geor
 ```
 
 This offline widget test uses the selected word’s actual Folio token index. It checks UTF-8 ranges in emitted requests, excludes mismatched lemma candidates and requires each successful model target to be present once. It tests reader selection separately from model accuracy. The predictor receives whole verses in the evaluation while Folio sends individual sentences.
+
+## Verb challenge
+
+Use the [shared challenge command](https://github.com/CrispStrobe/CrispEmbed/blob/fcdefea44/tools/nlp/GEORGES.md#verb-challenge-across-the-vulgate-and-perseus) with the two Perseus files to generate a combined local fixture. Run the same Flutter command above. It exercises 70 passages, including forms of *lex* that must not be sent as *lego*.
+
+The helper abstained on all 24 genuine verb uses and four false candidates. The mean score never put an accepted sense first. The closest individual citation matched four cases. The scope and confidence threshold remain unchanged. The labels are provisional and the challenge is deliberately selected for difficult cases.

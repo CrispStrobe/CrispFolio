@@ -129,3 +129,4 @@ export 'src/conllu.dart';
 export 'src/multi_collate.dart';
 export 'src/phylogeny.dart';
 export 'src/critical_edition.dart';
+export 'src/arabic_names.dart';

@@ -150,6 +150,32 @@ void main() {
         sense.citations.map((c) => '${c.work} ${c.ref}'),
         containsAll(['RV 1.1.1', 'BG 2.31', 'Arist. Metaph. 1028a']),
       );
+      final aristCite = sense.citations.firstWhere((c) => c.work == 'Arist. Metaph.');
+      expect(resolveCitationWorkId(aristCite), 'work:aristotle/metaphysics');
+
+      // Language filtering on the 25-dictionary register.
+      final laToDe = lookupHistoricalDictionaries(sourceLanguage: 'la', targetLanguage: 'de');
+      expect(laToDe.map((d) => d.id), containsAll(['georges', 'georges-1843']));
+      final heDicts = lookupHistoricalDictionaries(sourceLanguage: 'he');
+      expect(heDicts.map((d) => d.id), containsAll(['gesenius-buhl', 'jastrow']));
+
+      // Cross-tradition citation abbreviation -> SCH-04 canonical work ID resolution.
+      for (final (work, expected) in const [
+        ('Porph. Isag.', 'work:porphyry/isagoge'),
+        ('Cic. Tusc.', 'work:cicero/tusculanae-disputationes'),
+        ('Thom. ST', 'work:thomas-aquinas/summa-theologiae'),
+        ('Avic. Shifa', 'work:ibn-sina/kitab-al-shifa'),
+        ('Maim. Guide', 'work:maimonides/guide-for-the-perplexed'),
+        ('BSB', 'work:shankara/brahmasutrabhashya'),
+        ('MMK', 'work:nagarjuna/mulamadhyamakakarika'),
+        ('KrV', 'work:kant/kritik-der-reinen-vernunft'),
+      ]) {
+        expect(
+          resolveCitationWorkId(HistoricalDictionaryCitation(work: work, ref: '1')),
+          expected,
+          reason: work,
+        );
+      }
     },
   );
 }

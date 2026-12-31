@@ -400,6 +400,155 @@ final cataloguePilotDateClaims = List<AuthorDateClaim>.unmodifiable([
         (_death, _exact, _ce, 1831, 1831, '1831 CE'),
       ],
     ),
+    (
+      'origen',
+      'https://plato.stanford.edu/entries/origen/',
+      '2026-07-21',
+      [
+        (_birth, _approx, _ce, 185, 185, 'c. 185 CE'),
+        (_activity, _exact, _ce, 216, 216, '216 CE (left Alexandria for Caesarea)'),
+        (_death, _approx, _ce, 253, 253, 'c. 253 CE (Eusebius, reign of Gallus)'),
+        (_death, _approx, _ce, 254, 254, '254 CE (alternative 70th-year dating)'),
+      ],
+    ),
+    (
+      'suhrawardi',
+      'https://plato.stanford.edu/entries/suhrawardi/',
+      '2019-03-29',
+      [
+        (_birth, _approx, _ce, 1154, 1154, 'c. 1154 CE'),
+        (_activity, _exact, _ce, 1186, 1186, '1186 CE (Philosophy of Illumination)'),
+        (_death, _range, _ce, 1191, 1192, '1191–1192 CE (executed in Aleppo)'),
+      ],
+    ),
+    (
+      'mulla-sadra',
+      'https://plato.stanford.edu/entries/mulla-sadra/',
+      '2019-02-05',
+      [
+        (_birth, _approx, _ce, 1571, 1572, 'c. 1571–1572 CE (979 AH)'),
+        (_activity, _exact, _ce, 1628, 1628, '1628 CE (1038 AH; al-Asfār al-arbaʿa completed)'),
+        (_death, _range, _ce, 1635, 1636, '1635–1636 CE (1045 AH; grandson and paratext evidence)'),
+        (_death, _range, _ce, 1640, 1641, '1640–1641 CE (1050 AH; traditional dating)'),
+      ],
+    ),
+    (
+      'ibn-arabi',
+      'https://plato.stanford.edu/entries/ibn-arabi/',
+      '2025-12-05',
+      [
+        (_birth, _exact, _ce, 1165, 1165, '1165 CE'),
+        (_activity, _exact, _ce, 1223, 1223, '1223 CE (settled in Damascus)'),
+        (_death, _exact, _ce, 1240, 1240, '1240 CE'),
+      ],
+    ),
+    (
+      'erasmus',
+      'https://plato.stanford.edu/entries/erasmus/',
+      '2025-09-19',
+      [
+        (_birth, _exact, _ce, 1469, 1469, '1469 CE'),
+        (_activity, _exact, _ce, 1516, 1516, '1516 CE (Greek New Testament)'),
+        (_death, _exact, _ce, 1536, 1536, '1536 CE'),
+      ],
+    ),
+    (
+      'pascal',
+      'https://plato.stanford.edu/entries/pascal/',
+      '2015-06-22',
+      [
+        (_birth, _exact, _ce, 1623, 1623, '1623 CE'),
+        (_activity, _range, _ce, 1656, 1657, '1656–1657 CE (Provincial Letters)'),
+        (_death, _exact, _ce, 1662, 1662, '1662 CE'),
+      ],
+    ),
+    (
+      'malebranche',
+      'https://plato.stanford.edu/entries/malebranche/',
+      '2026-03-02',
+      [
+        (_birth, _exact, _ce, 1638, 1638, '1638 CE'),
+        (_activity, _range, _ce, 1674, 1675, '1674–1675 CE (De la recherche de la vérité)'),
+        (_death, _exact, _ce, 1715, 1715, '1715 CE'),
+      ],
+    ),
+    (
+      'montesquieu',
+      'https://plato.stanford.edu/entries/montesquieu/',
+      '2014-04-02',
+      [
+        (_birth, _exact, _ce, 1689, 1689, '1689 CE'),
+        (_activity, _exact, _ce, 1748, 1748, '1748 CE (The Spirit of the Laws)'),
+        (_death, _exact, _ce, 1755, 1755, '1755 CE'),
+      ],
+    ),
+    (
+      'rousseau',
+      'https://plato.stanford.edu/entries/rousseau/',
+      '2023-04-21',
+      [
+        (_birth, _exact, _ce, 1712, 1712, '1712 CE'),
+        (_activity, _exact, _ce, 1762, 1762, '1762 CE (The Social Contract and Emile)'),
+        (_death, _exact, _ce, 1778, 1778, '1778 CE'),
+      ],
+    ),
+    (
+      'fichte',
+      'https://plato.stanford.edu/entries/johann-fichte/',
+      '2022-02-18',
+      [
+        (_birth, _exact, _ce, 1762, 1762, '1762 CE'),
+        (
+          _activity,
+          _range,
+          _ce,
+          1794,
+          1795,
+          '1794–1795 CE (Foundation of the Entire Wissenschaftslehre)',
+        ),
+        (_death, _exact, _ce, 1814, 1814, '1814 CE'),
+      ],
+    ),
+    (
+      'schelling',
+      'https://plato.stanford.edu/entries/schelling/',
+      '2023-02-09',
+      [
+        (_birth, _exact, _ce, 1775, 1775, '1775 CE'),
+        (_activity, _exact, _ce, 1800, 1800, '1800 CE (System of Transcendental Idealism)'),
+        (_death, _exact, _ce, 1854, 1854, '1854 CE'),
+      ],
+    ),
+    (
+      'schopenhauer',
+      'https://plato.stanford.edu/entries/schopenhauer/',
+      '2026-11-23',
+      [
+        (_birth, _exact, _ce, 1788, 1788, '1788 CE'),
+        (_activity, _range, _ce, 1818, 1819, '1818–1819 CE (The World as Will and Representation)'),
+        (_death, _exact, _ce, 1860, 1860, '1860 CE'),
+      ],
+    ),
+    (
+      'kierkegaard',
+      'https://plato.stanford.edu/entries/kierkegaard/',
+      '2023-05-22',
+      [
+        (_birth, _exact, _ce, 1813, 1813, '1813 CE'),
+        (_activity, _exact, _ce, 1843, 1843, '1843 CE (Either/Or and Fear and Trembling)'),
+        (_death, _exact, _ce, 1855, 1855, '1855 CE'),
+      ],
+    ),
+    (
+      'nietzsche',
+      'https://plato.stanford.edu/entries/nietzsche/',
+      '2026-06-25',
+      [
+        (_birth, _exact, _ce, 1844, 1844, '1844 CE'),
+        (_activity, _exact, _ce, 1887, 1887, '1887 CE (On the Genealogy of Morality)'),
+        (_death, _exact, _ce, 1900, 1900, '1900 CE'),
+      ],
+    ),
   ])
     for (final (kind, precision, era, from, through, label) in dates)
       AuthorDateClaim(

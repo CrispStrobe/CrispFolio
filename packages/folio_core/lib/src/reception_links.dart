@@ -8,20 +8,33 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'pack.dart';
 import 'scholarly_identity.dart';
+import 'search_scopes.dart';
 import 'term_concordance.dart';
 
 /// Scholarly relationship between a source work/passage and a receiving work,
-/// translation, commentary, or refutation (`SCH-10`).
+/// translation, commentary, gloss, abridgement, verse adaptation, continuation,
+/// or refutation (`SCH-10` / `CAT-06`).
 enum ReceptionRelationKind {
-  /// Direct translation from one language/script into another.
+  /// Direct translation from one language/script into another (kept under the
+  /// established work grouping rather than counted as an independent work).
   translation,
 
   /// Running or thematic commentary on the source work.
   commentary,
 
+  /// Marginal, interlinear, or supercommentary gloss (ḥāshiya / glossa).
+  gloss,
+
   /// Epitome, paraphrase, or abridgement.
   abridgement,
+
+  /// Versified didactic or poetic adaptation (manẓūma / urjūza / hexameter).
+  verseAdaptation,
+
+  /// Explicit sequel, supplement, or continuation (dhayl / takmila / supplementum).
+  continuation,
 
   /// Explicit quotation or cited passage dependence.
   quotation,
@@ -60,6 +73,8 @@ class ReceptionLink {
     this.targetRef = '',
     this.sourceEditionId = '',
     this.targetEditionId = '',
+    this.externalSourceTitle = '',
+    this.externalTargetTitle = '',
     this.agent = '',
     this.date = '',
     this.citation = '',
@@ -67,11 +82,12 @@ class ReceptionLink {
 
   final String id;
 
-  /// Canonical source work ID (`work:<author>/<work>`).
+  /// Canonical source work ID (`work:<author>/<work>`, or `external:<slug>`
+  /// when referencing an unresolved external base work).
   final String sourceWorkId;
 
-  /// Canonical receiving work ID (`work:<author>/<work>`, or same work ID for
-  /// a translation into a new target language).
+  /// Canonical receiving work ID (`work:<author>/<work>`, same work ID for
+  /// a translation into a new target language, or `external:<slug>`).
   final String targetWorkId;
 
   final ReceptionRelationKind relation;
@@ -86,6 +102,14 @@ class ReceptionLink {
   final String targetRef;
   final String sourceEditionId;
   final String targetEditionId;
+
+  /// Human-readable title for an unresolved external base work when
+  /// [sourceWorkId] is not in the canonical work registry.
+  final String externalSourceTitle;
+
+  /// Human-readable title for an unresolved external derivative work when
+  /// [targetWorkId] is not in the canonical work registry.
+  final String externalTargetTitle;
 
   /// Translator, commentator, or intermediary (e.g. `Samuel ibn Tibbon`).
   final String agent;
@@ -109,6 +133,8 @@ class ReceptionLink {
     if (targetRef.isNotEmpty) 'targetRef': targetRef,
     if (sourceEditionId.isNotEmpty) 'sourceEditionId': sourceEditionId,
     if (targetEditionId.isNotEmpty) 'targetEditionId': targetEditionId,
+    if (externalSourceTitle.isNotEmpty) 'externalSourceTitle': externalSourceTitle,
+    if (externalTargetTitle.isNotEmpty) 'externalTargetTitle': externalTargetTitle,
     if (agent.isNotEmpty) 'agent': agent,
     if (date.isNotEmpty) 'date': date,
     if (citation.isNotEmpty) 'citation': citation,
@@ -133,6 +159,8 @@ class ReceptionLink {
     targetRef: json['targetRef'] as String? ?? '',
     sourceEditionId: json['sourceEditionId'] as String? ?? '',
     targetEditionId: json['targetEditionId'] as String? ?? '',
+    externalSourceTitle: json['externalSourceTitle'] as String? ?? '',
+    externalTargetTitle: json['externalTargetTitle'] as String? ?? '',
     agent: json['agent'] as String? ?? '',
     date: json['date'] as String? ?? '',
     citation: json['citation'] as String? ?? '',
@@ -748,6 +776,303 @@ const List<ReceptionLink> pilotReceptionLinks = [
         'Aquinas’s treatise on the Trinity (processions, relations, persons, and psychological analogy) systematically synthesizes Augustine’s De Trinitate.',
     citation: 'Thomas Aquinas, Summa theologiae I, qq. 27–43',
   ),
+  ReceptionLink(
+    id: 'rec-porphyry-isagoge-boethius-latin',
+    sourceWorkId: 'work:porphyry/isagoge',
+    targetWorkId: 'work:porphyry/isagoge',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Boethius',
+    date: 'c. 509',
+    evidence:
+        'Boethius’s Latin translation and dual commentary on Porphyry’s Isagoge framed the medieval Western debate over universals (genus, species, differentia).',
+    citation:
+        'Aristoteles Latinus I 6–7: Categoriarum Supplementa, Porphyrii Isagoge (ed. Minio-Paluello, 1966)',
+  ),
+  ReceptionLink(
+    id: 'rec-porphyry-isagoge-syriac-athanasius',
+    sourceWorkId: 'work:porphyry/isagoge',
+    targetWorkId: 'work:porphyry/isagoge',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'syc',
+    agent: 'Athanasius of Balad',
+    date: '645',
+    evidence:
+        'Revised Syriac translation of Porphyry’s Isagoge used across West Syriac schools as the opening treatise of the Organon curriculum.',
+    citation:
+        'S. Brock, “The Syriac Commentary Tradition”, in Glosses and Commentaries on Aristotelian Logical Texts (1993)',
+  ),
+  ReceptionLink(
+    id: 'rec-porphyry-isagoge-arabic-dimashqi',
+    sourceWorkId: 'work:porphyry/isagoge',
+    targetWorkId: 'work:porphyry/isagoge',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Abū ʿUthmān al-Dimashqī',
+    date: 'c. 900',
+    evidence:
+        'Standard Baghdad Arabic translation of Porphyry’s Isagoge preserved in the Paris Organon manuscript (BnF arabe 2346).',
+    citation: 'ʿA. Badawī, Manṭiq Arisṭū, vol. III (Cairo, 1952), pp. 1021–1068',
+  ),
+  ReceptionLink(
+    id: 'rec-porphyry-isagoge-hebrew-anatoli',
+    sourceWorkId: 'work:porphyry/isagoge',
+    targetWorkId: 'work:porphyry/isagoge',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'he',
+    agent: 'Jacob Anatoli',
+    date: '1232',
+    evidence:
+        'Hebrew translation of Averroes’s Middle Commentary on Porphyry’s Isagoge prepared in Naples, establishing standard Hebrew logical vocabulary.',
+    citation:
+        'H. A. Davidson, Averroes: Middle Commentary on Porphyry’s Isagoge (CCAA Hebrew, 1969)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-de-int-boethius-latin',
+    sourceWorkId: 'work:aristotle/de-interpretatione',
+    targetWorkId: 'work:aristotle/de-interpretatione',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Boethius',
+    date: 'c. 510–516',
+    evidence:
+        'Boethius’s Latin rendering of Peri hermeneias transmitted Aristotelian semantics, contradiction, and future contingents to Latin scholasticism.',
+    citation:
+        'Aristoteles Latinus II 1–2: De interpretatione vel Periermenias (ed. Minio-Paluello, 1965)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-post-an-matta-arabic',
+    sourceWorkId: 'work:aristotle/posterior-analytics',
+    targetWorkId: 'work:aristotle/posterior-analytics',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'syc',
+    targetLanguage: 'ar',
+    agent: 'Abū Bishr Mattā ibn Yūnus',
+    date: 'c. 910',
+    evidence:
+        'Arabic translation of the Posterior Analytics from Isḥāq ibn Ḥunayn’s Syriac version, foundational for al-Fārābī’s and Avicenna’s theory of demonstration (burhān).',
+    citation: 'ʿA. Badawī, Manṭiq Arisṭū, vol. II (Cairo, 1949), pp. 309–465',
+  ),
+  ReceptionLink(
+    id: 'rec-plotinus-enneads-kindi-arabic',
+    sourceWorkId: 'work:plotinus/enneads',
+    targetWorkId: 'work:al-kindi/on-first-philosophy',
+    relation: ReceptionRelationKind.abridgement,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Ibn Nāʿima al-Ḥimṣī / al-Kindī',
+    date: 'c. 840',
+    evidence:
+        'Arabic adaptation of Enneads IV–VI (the Theology of Aristotle) produced in al-Kindī’s Baghdad circle informed On First Philosophy’s metaphysics of the True One.',
+    citation: 'P. Adamson, The Arabic Plotinus (London, 2002)',
+  ),
+  ReceptionLink(
+    id: 'rec-proclus-elements-aquinas',
+    sourceWorkId: 'work:proclus/elements-of-theology',
+    targetWorkId: 'work:thomas-aquinas/summa-theologiae',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'William of Moerbeke / Thomas Aquinas',
+    date: '1268',
+    evidence:
+        'William of Moerbeke’s 1268 Latin translation of Proclus’s Elementatio theologica allowed Aquinas to identify the Liber de causis as an Arabic excerpt of Proclus.',
+    citation: 'Thomas Aquinas, Super Librum de causis expositio (ed. Saffrey, 1954)',
+  ),
+  ReceptionLink(
+    id: 'rec-pseudo-dionysius-eriugena-latin',
+    sourceWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    targetWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'John Scotus Eriugena',
+    date: 'c. 862',
+    evidence:
+        'Latin translation of the Corpus Dionysiacum for Charles the Bald, shaping Latin negative theology and Neoplatonic divine-names exegesis.',
+    citation: 'P. Chevallier, Dionysiaca, vols. I–II (Bruges, 1937–1950)',
+  ),
+  ReceptionLink(
+    id: 'rec-pseudo-dionysius-cusanus',
+    sourceWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    targetWorkId: 'work:nicholas-of-cusa/de-docta-ignorantia',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Nicholas of Cusa',
+    date: '1440',
+    sourceRef: 'De div. nom. 7.3',
+    targetRef: 'I.16–26',
+    evidence:
+        'Nicholas of Cusa explicitly appeals to Pseudo-Dionysius’s apophatic theology in articulating learned ignorance and the coincidence of opposites.',
+    citation: 'Nicolai de Cusa Opera Omnia I: De docta ignorantia (ed. Hoffmann & Klibansky, 1932)',
+  ),
+  ReceptionLink(
+    id: 'rec-ibn-gabirol-fons-vitae-latin',
+    sourceWorkId: 'work:solomon-ibn-gabirol/fons-vitae',
+    targetWorkId: 'work:solomon-ibn-gabirol/fons-vitae',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Dominicus Gundissalinus & Johannes Hispanus',
+    date: 'c. 1150',
+    evidence:
+        'Toledan Arabic-to-Latin translation preserving Ibn Gabirol’s (Avicebron’s) Fons vitae in full and transmitting universal hylomorphism to Bonaventure and Franciscan scholasticism.',
+    citation: 'C. Baeumker, Avencebrolis (Ibn Gebirol) Fons Vitae (Münster, 1892–1895)',
+  ),
+  ReceptionLink(
+    id: 'rec-ibn-rushd-long-da-scot-latin',
+    sourceWorkId: 'work:ibn-rushd/long-commentary-de-anima',
+    targetWorkId: 'work:ibn-rushd/long-commentary-de-anima',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Michael Scot',
+    date: 'c. 1220–1230',
+    evidence:
+        'Complete Latin translation of Averroes’s Long Commentary on De anima (whose Arabic original is largely lost), sparking the 13th-century Latin Averroist intellect controversies.',
+    citation:
+        'F. S. Crawford, Averrois Cordubensis Commentarium Magnum in Aristotelis De Anima Libros (CCAA, 1953)',
+  ),
+  ReceptionLink(
+    id: 'rec-ibn-sina-shifa-bar-hebraeus',
+    sourceWorkId: 'work:ibn-sina/kitab-al-shifa',
+    targetWorkId: 'work:bar-hebraeus/cream-of-wisdom',
+    relation: ReceptionRelationKind.abridgement,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'syc',
+    agent: 'Bar Hebraeus',
+    date: 'c. 1285',
+    evidence:
+        'Bar Hebraeus’s Syriac encyclopaedia Ḥēwat Ḥekmtā (Cream of Wisdom) closely adapts the structure and philosophical terminology of Avicenna’s Kitāb al-Shifāʾ into Classical Syriac.',
+    citation:
+        'H. Takahashi, Aristotelian Meteorology in Syriac: Barhebraeus, Butyrum Sapientiae (Leiden, 2004)',
+  ),
+  ReceptionLink(
+    id: 'rec-suhrawardi-ishraq-mulla-sadra',
+    sourceWorkId: 'work:suhrawardi/hikmat-al-ishraq',
+    targetWorkId: 'work:mulla-sadra/al-asfar-al-arbaa',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    agent: 'Mullā Ṣadrā',
+    date: 'c. 1606–1628',
+    evidence:
+        'Mullā Ṣadrā systematically synthesizes and critiques Suhrawardī’s Illuminationist metaphysics of light, inverting essence-primacy (aṣālat al-māhiyya) into primacy of existence (aṣālat al-wujūd).',
+    citation: 'S. H. Rizvi, Mullā Ṣadrā and Metaphysics: Modulation of Being (London, 2009)',
+  ),
+  ReceptionLink(
+    id: 'rec-maimonides-guide-gersonides',
+    sourceWorkId: 'work:maimonides/guide-for-the-perplexed',
+    targetWorkId: 'work:gersonides/milhamot-hashem',
+    relation: ReceptionRelationKind.commentary,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'he',
+    targetLanguage: 'he',
+    agent: 'Gersonides',
+    date: '1329',
+    evidence:
+        'Gersonides’s Milḥamot ha-Shem critically revises Maimonides’s positions on divine knowledge, providence, prophecy, and creation on Averroist Aristotelian grounds.',
+    citation:
+        'S. Feldman, Levi ben Gershom (Gersonides): The Wars of the Lord, vols. I–III (JPS, 1984–1999)',
+  ),
+  ReceptionLink(
+    id: 'rec-gersonides-crescas-or-hashem',
+    sourceWorkId: 'work:gersonides/milhamot-hashem',
+    targetWorkId: 'work:hasdai-crescas/or-hashem',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'he',
+    targetLanguage: 'he',
+    agent: 'Hasdai Crescas',
+    date: '1410',
+    evidence:
+        'Hasdai Crescas’s Or ha-Shem dismantles the Aristotelian physics presupposed by Maimonides and Gersonides (defending actual infinity, void, and continuous time).',
+    citation: 'H. A. Wolfson, Crescas’ Critique of Aristotle (Harvard University Press, 1929)',
+  ),
+  ReceptionLink(
+    id: 'rec-crescas-or-hashem-spinoza',
+    sourceWorkId: 'work:hasdai-crescas/or-hashem',
+    targetWorkId: 'work:spinoza/ethica',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'he',
+    targetLanguage: 'la',
+    agent: 'Baruch Spinoza',
+    date: '1677',
+    targetRef: 'Ep. 12; Ethica I, prop. 15 schol.',
+    evidence:
+        'Spinoza explicitly cites Rabbi Hasdai Crescas in Letter 12 on infinite magnitude and substance, building on Crescas’s critique of Aristotelian finitism.',
+    citation:
+        'B. Spinoza, Epistola XII (to Lodewijk Meyer, 20 April 1663); H. A. Wolfson, The Philosophy of Spinoza (1934)',
+  ),
+  ReceptionLink(
+    id: 'rec-anselm-proslogion-descartes',
+    sourceWorkId: 'work:anselm-of-canterbury/proslogion',
+    targetWorkId: 'work:descartes/meditationes',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'René Descartes',
+    date: '1641',
+    sourceRef: 'Proslogion II–III',
+    targetRef: 'Meditatio V',
+    evidence:
+        'Descartes’s Fifth Meditation a priori proof of God’s existence from the idea of a supremely perfect being revives and transforms Anselm’s Proslogion argument.',
+    citation:
+        'R. Descartes, Meditationes de prima philosophia (AT VII, pp. 65–69; Objectiones I & Responsiones I)',
+  ),
+  ReceptionLink(
+    id: 'rec-descartes-meditationes-kant',
+    sourceWorkId: 'work:descartes/meditationes',
+    targetWorkId: 'work:kant/kritik-der-reinen-vernunft',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'de',
+    agent: 'Immanuel Kant',
+    date: '1781',
+    sourceRef: 'Meditatio V',
+    targetRef: 'A592/B620–A602/B630',
+    evidence:
+        'Kant’s critique of the Cartesian ontological proof in the Transcendental Dialectic argues that “being” (Sein) is not a real predicate.',
+    citation: 'I. Kant, Kritik der reinen Vernunft, A592/B620–A602/B630',
+  ),
+  ReceptionLink(
+    id: 'rec-nagarjuna-mmk-shankara',
+    sourceWorkId: 'work:nagarjuna/mulamadhyamakakarika',
+    targetWorkId: 'work:shankara/brahmasutrabhashya',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'sa',
+    targetLanguage: 'sa',
+    agent: 'Śaṅkara',
+    date: 'c. 700–750',
+    targetRef: 'BSB II.2.28–32',
+    evidence:
+        'Śaṅkara’s Tarkapāda refutation of Buddhist Śūnyavāda and Vijñānavāda distinguishes Advaita Vedānta’s non-dual Brahman from Madhyamaka emptiness.',
+    citation: 'Śaṅkara, Brahmasūtrabhāṣya II.2.28–32 (ed. J. L. Shastri)',
+  ),
 ];
 
 /// Terminological bridge across the languages of a work’s reception chain
@@ -924,6 +1249,102 @@ class ReceptionGraph {
     );
   }
 
+  /// Directional base-work ↔ derivative ↔ translation view for [workId]
+  /// (`CAT-06`), linking canonical works, verified installed editions,
+  /// evidence/review states, and unresolved external base works without
+  /// conflating translations with separate derivative works.
+  WorkRelationView relationsFor(
+    String workId, {
+    Iterable<PackInfo> installed = const [],
+    bool onlyReviewed = false,
+    Set<ReceptionRelationKind>? relations,
+  }) {
+    final installedList = installed.toList(growable: false);
+    final workByPackId = <String, String>{};
+    for (final p in installedList) {
+      final rec = lookupScholarlyWork(p.title, author: p.author);
+      if (rec != null) workByPackId[p.id] = rec.id;
+    }
+
+    List<String> matchedEditions(String targetWorkId, String explicitEditionId) {
+      final ids = <String>[];
+      final seen = <String>{};
+      if (explicitEditionId.isNotEmpty) {
+        for (final p in installedList) {
+          if (p.id == explicitEditionId && seen.add(p.id)) ids.add(p.id);
+        }
+      }
+      for (final p in installedList) {
+        if (workByPackId[p.id] == targetWorkId && seen.add(p.id)) ids.add(p.id);
+      }
+      return List.unmodifiable(ids);
+    }
+
+    final baseWorks = <WorkRelationNode>[];
+    final derivatives = <WorkRelationNode>[];
+    final translations = <WorkRelationNode>[];
+
+    for (final l in forWork(workId, onlyReviewed: onlyReviewed)) {
+      if (relations != null && !relations.contains(l.relation)) continue;
+      if (l.relation == ReceptionRelationKind.translation) {
+        final otherId = l.sourceWorkId == workId ? l.targetWorkId : l.sourceWorkId;
+        final otherWork = lookupScholarlyWork(otherId);
+        final explicitEd = l.sourceWorkId == workId ? l.targetEditionId : l.sourceEditionId;
+        final extTitle = l.sourceWorkId == workId ? l.externalTargetTitle : l.externalSourceTitle;
+        translations.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.translation,
+            relatedWorkId: otherId,
+            relatedTitle: otherWork?.preferredTitle ?? (extTitle.isNotEmpty ? extTitle : otherId),
+            relatedWork: otherWork,
+            isExternalUnresolved: otherWork == null || otherId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(otherId, explicitEd),
+          ),
+        );
+      } else if (l.targetWorkId == workId && l.sourceWorkId != workId) {
+        final baseWork = lookupScholarlyWork(l.sourceWorkId);
+        baseWorks.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.baseWork,
+            relatedWorkId: l.sourceWorkId,
+            relatedTitle:
+                baseWork?.preferredTitle ??
+                (l.externalSourceTitle.isNotEmpty ? l.externalSourceTitle : l.sourceWorkId),
+            relatedWork: baseWork,
+            isExternalUnresolved: baseWork == null || l.sourceWorkId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(l.sourceWorkId, l.sourceEditionId),
+          ),
+        );
+      } else if (l.sourceWorkId == workId && l.targetWorkId != workId) {
+        final derivWork = lookupScholarlyWork(l.targetWorkId);
+        derivatives.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.derivative,
+            relatedWorkId: l.targetWorkId,
+            relatedTitle:
+                derivWork?.preferredTitle ??
+                (l.externalTargetTitle.isNotEmpty ? l.externalTargetTitle : l.targetWorkId),
+            relatedWork: derivWork,
+            isExternalUnresolved: derivWork == null || l.targetWorkId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(l.targetWorkId, l.targetEditionId),
+          ),
+        );
+      }
+    }
+
+    return WorkRelationView(
+      workId: workId,
+      work: lookupScholarlyWork(workId),
+      focalInstalledIds: matchedEditions(workId, ''),
+      baseWorks: List.unmodifiable(baseWorks),
+      derivatives: List.unmodifiable(derivatives),
+      translations: List.unmodifiable(translations),
+    );
+  }
+
   Map<String, Object?> toJson() => {
     'links': [for (final l in links) l.toJson()],
   };
@@ -934,4 +1355,158 @@ class ReceptionGraph {
         ReceptionLink.fromJson((raw as Map).cast<String, Object?>()),
     ],
   );
+}
+
+/// Direction of a typed relation relative to the focal work (`CAT-06`).
+enum WorkLinkDirection {
+  /// Upstream source/base work that the focal work comments on, glosses,
+  /// abridges, adapts, continues, or refutes.
+  baseWork,
+
+  /// Downstream derivative work derived from the focal work.
+  derivative,
+
+  /// Translation of the focal work (kept under the work's established grouping).
+  translation,
+}
+
+/// One typed directional relation node attached to a focal work (`CAT-06`).
+class WorkRelationNode {
+  const WorkRelationNode({
+    required this.link,
+    required this.direction,
+    required this.relatedWorkId,
+    required this.relatedTitle,
+    required this.relatedWork,
+    required this.isExternalUnresolved,
+    required this.matchedInstalledIds,
+  });
+
+  final ReceptionLink link;
+  final WorkLinkDirection direction;
+  final String relatedWorkId;
+  final String relatedTitle;
+  final ScholarlyWorkRecord? relatedWork;
+  final bool isExternalUnresolved;
+  final List<String> matchedInstalledIds;
+
+  Map<String, Object?> toJson() => {
+    'direction': direction.name,
+    'relation': link.relation.name,
+    'status': link.status.name,
+    'relatedWorkId': relatedWorkId,
+    'relatedTitle': relatedTitle,
+    'isExternalUnresolved': isExternalUnresolved,
+    if (matchedInstalledIds.isNotEmpty) 'matchedInstalledIds': matchedInstalledIds,
+    'link': link.toJson(),
+  };
+}
+
+/// Directional base-work ↔ derivative ↔ translation view for a canonical work,
+/// with one-step export to a reusable CAT-07 [SearchScope] (`CAT-06`).
+class WorkRelationView {
+  const WorkRelationView({
+    required this.workId,
+    required this.work,
+    required this.focalInstalledIds,
+    required this.baseWorks,
+    required this.derivatives,
+    required this.translations,
+  });
+
+  final String workId;
+  final ScholarlyWorkRecord? work;
+  final List<String> focalInstalledIds;
+  final List<WorkRelationNode> baseWorks;
+  final List<WorkRelationNode> derivatives;
+  final List<WorkRelationNode> translations;
+
+  /// Explicit non-assertion notice attached to every related-work search scope.
+  static const String scopeDisclaimer =
+      'Groups related editions as a search scope without asserting paragraph '
+      'alignment, authorship, or textual dependence.';
+
+  List<WorkRelationNode> get unresolvedExternalBaseWorks => [
+    for (final n in baseWorks)
+      if (n.isExternalUnresolved) n,
+  ];
+
+  bool get isEmpty => baseWorks.isEmpty && derivatives.isEmpty && translations.isEmpty;
+
+  /// Deduplicated installed edition IDs across the focal work and its related
+  /// base works, derivatives, and translations.
+  List<String> installedIds({
+    bool includeFocal = true,
+    bool includeBaseWorks = true,
+    bool includeDerivatives = true,
+    bool includeTranslations = true,
+  }) {
+    final ids = <String>[];
+    final seen = <String>{};
+    void addAll(Iterable<String> items) {
+      for (final id in items) {
+        if (seen.add(id)) ids.add(id);
+      }
+    }
+
+    if (includeFocal) addAll(focalInstalledIds);
+    if (includeBaseWorks) {
+      for (final n in baseWorks) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    if (includeDerivatives) {
+      for (final n in derivatives) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    if (includeTranslations) {
+      for (final n in translations) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    return List.unmodifiable(ids);
+  }
+
+  /// Builds a reusable CAT-07 [SearchScope] selecting the matched installed
+  /// editions for this work and its related works, explicitly disclaiming
+  /// paragraph alignment, authorship, or textual dependence.
+  SearchScope toSearchScope({
+    String? name,
+    Iterable<PackInfo> installed = const [],
+    bool includeFocal = true,
+    bool includeBaseWorks = true,
+    bool includeDerivatives = true,
+    bool includeTranslations = true,
+  }) {
+    final label = (name == null || name.trim().isEmpty)
+        ? 'Related: ${work?.preferredTitle ?? workId}'
+        : name.trim();
+    final editions = installedIds(
+      includeFocal: includeFocal,
+      includeBaseWorks: includeBaseWorks,
+      includeDerivatives: includeDerivatives,
+      includeTranslations: includeTranslations,
+    );
+    return SearchScope(
+      id: SearchScope.slugFor(label),
+      name: label,
+      description: scopeDisclaimer,
+      editionIds: editions,
+      pinnedRevisions: SearchScope.snapshotRevisions(editions, installed),
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'workId': workId,
+    if (work != null) 'preferredTitle': work!.preferredTitle,
+    if (focalInstalledIds.isNotEmpty) 'focalInstalledIds': focalInstalledIds,
+    'baseWorks': [for (final n in baseWorks) n.toJson()],
+    'derivatives': [for (final n in derivatives) n.toJson()],
+    'translations': [for (final n in translations) n.toJson()],
+    if (unresolvedExternalBaseWorks.isNotEmpty)
+      'unresolvedExternalBaseWorks': [for (final n in unresolvedExternalBaseWorks) n.toJson()],
+    'matchedInstalledIds': installedIds(),
+    'scopeDisclaimer': scopeDisclaimer,
+  };
 }

@@ -107,6 +107,165 @@ void main() {
       expect(forms['he'], contains('השכל הפועל'));
       expect(forms['la'], contains('intellectus agens'));
       expect(forms['fr'], contains('intellect agent'));
+
+      // Expanded 62+ links cover Porphyry Isagoge (grc -> syc -> ar -> he -> la),
+      // Maimonides -> Gersonides -> Crescas -> Spinoza, and Anselm -> Descartes -> Kant.
+      expect(graph.links.length, greaterThanOrEqualTo(62));
+      final isagogeBridge = graph.traceTerminology(
+        'work:porphyry/isagoge',
+        TerminologyConcordance(),
+        conceptQuery: 'genus',
+      );
+      expect(isagogeBridge.languages, containsAll(['grc', 'syc', 'ar', 'he', 'la']));
+      expect(isagogeBridge.concepts.single.formsByLanguage['syc'], contains('ܓܢܣܐ'));
+      expect(isagogeBridge.concepts.single.formsByLanguage['ar'], contains('الجنس'));
+
+      final jewishToSpinoza = graph.traceFrom(
+        'work:maimonides/guide-for-the-perplexed',
+        maxDepth: 4,
+      );
+      expect(
+        jewishToSpinoza.map((l) => l.targetWorkId),
+        containsAll([
+          'work:gersonides/milhamot-hashem',
+          'work:hasdai-crescas/or-hashem',
+          'work:spinoza/ethica',
+        ]),
+      );
+
+      final ontologicalChain = graph.traceFrom('work:anselm-of-canterbury/proslogion', maxDepth: 3);
+      expect(
+        ontologicalChain.map((l) => l.targetWorkId),
+        containsAll(['work:descartes/meditationes', 'work:kant/kritik-der-reinen-vernunft']),
+      );
+    },
+  );
+
+  test(
+    'CAT-06: directional base-work/derivative/translation view handles gloss, verseAdaptation, continuation, unresolved external base works, and SearchScope export',
+    () {
+      final graph = ReceptionGraph(
+        links: [
+          ...pilotReceptionLinks,
+          const ReceptionLink(
+            id: 'cat06-ext-gloss',
+            sourceWorkId: 'external:qutb-al-din-al-razi/tahrir-al-qawaid',
+            targetWorkId: 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+            relation: ReceptionRelationKind.gloss,
+            status: ReceptionReviewStatus.editorial,
+            sourceLanguage: 'ar',
+            targetLanguage: 'ar',
+            externalSourceTitle: 'Tahrir al-qawaid al-mantiqiyya (external commentary)',
+            agent: 'al-Sayyid al-Sharif al-Jurjani',
+            date: 'c. 1400',
+            evidence: 'Marginal gloss (hashiya) engaging an external logical commentary.',
+          ),
+          const ReceptionLink(
+            id: 'cat06-verse-adapt',
+            sourceWorkId: 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+            targetWorkId: 'external:didactic/urjuza-isharat',
+            relation: ReceptionRelationKind.verseAdaptation,
+            status: ReceptionReviewStatus.candidate,
+            sourceLanguage: 'ar',
+            targetLanguage: 'ar',
+            externalTargetTitle: 'Didactic Urjuza on al-Isharat',
+            evidence: 'Candidate didactic verse adaptation awaiting scholarly review.',
+          ),
+          const ReceptionLink(
+            id: 'cat06-continuation',
+            sourceWorkId: 'work:thomas-aquinas/summa-theologiae',
+            targetWorkId: 'external:reginald-of-piperno/supplementum-tertiae-partis',
+            relation: ReceptionRelationKind.continuation,
+            status: ReceptionReviewStatus.reviewed,
+            sourceLanguage: 'la',
+            targetLanguage: 'la',
+            externalTargetTitle: 'Supplementum Tertiae Partis',
+            agent: 'Reginald of Piperno',
+            date: 'c. 1274',
+            evidence:
+                'Continuation compiled from Aquinas’s Sentences commentary to complete Summa III.',
+            citation: 'Summa theologiae, Supplementum (Leonine ed.)',
+          ),
+        ],
+      );
+
+      final installed = [
+        PackInfo(
+          id: 'isharat-ar',
+          title: 'al-Isharat wa-l-tanbihat',
+          author: 'Ibn Sina',
+          language: 'ar',
+          references: 'plain',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          revision: 'rev-isharat',
+        ),
+        PackInfo(
+          id: 'shifa-ar',
+          title: 'Kitab al-Shifa',
+          author: 'Ibn Sina',
+          language: 'ar',
+          references: 'plain',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          revision: 'rev-shifa',
+        ),
+      ];
+
+      final view = graph.relationsFor(
+        'work:ibn-sina/al-isharat-wa-l-tanbihat',
+        installed: installed,
+      );
+      // Base works include Kitab al-Shifa (canonical) + unresolved external gloss base work.
+      expect(view.baseWorks.map((n) => n.relatedWorkId), contains('work:ibn-sina/kitab-al-shifa'));
+      expect(view.unresolvedExternalBaseWorks, hasLength(1));
+      expect(
+        view.unresolvedExternalBaseWorks.single.relatedTitle,
+        'Tahrir al-qawaid al-mantiqiyya (external commentary)',
+      );
+      expect(view.unresolvedExternalBaseWorks.single.link.relation, ReceptionRelationKind.gloss);
+
+      // Derivatives include candidate verse adaptation with explicit review status.
+      expect(
+        view.derivatives.any((n) => n.link.relation == ReceptionRelationKind.verseAdaptation),
+        isTrue,
+      );
+
+      // Translations of Maimonides Guide stay strictly in translations (never mixed into derivatives).
+      final guideView = graph.relationsFor('work:maimonides/guide-for-the-perplexed');
+      expect(guideView.translations, isNotEmpty);
+      expect(
+        guideView.derivatives.any((n) => n.link.relation == ReceptionRelationKind.translation),
+        isFalse,
+      );
+
+      // Continuation on Summa Theologiae shows under derivatives.
+      final summaView = graph.relationsFor('work:thomas-aquinas/summa-theologiae');
+      expect(
+        summaView.derivatives.any(
+          (n) =>
+              n.link.relation == ReceptionRelationKind.continuation &&
+              n.relatedTitle == 'Supplementum Tertiae Partis',
+        ),
+        isTrue,
+      );
+
+      // Export related works as a CAT-07 SearchScope with explicit non-assertion disclaimer.
+      final scope = view.toSearchScope(installed: installed);
+      expect(scope.editionIds, containsAll(['isharat-ar', 'shifa-ar']));
+      expect(scope.pinnedRevisions['isharat-ar'], 'rev-isharat');
+      expect(scope.description, contains('without asserting paragraph alignment'));
+
+      // Roundtrip preserves externalSourceTitle / externalTargetTitle and new relation kinds.
+      final rt = ReceptionGraph.fromJson(graph.toJson());
+      final rtView = rt.relationsFor('work:ibn-sina/al-isharat-wa-l-tanbihat');
+      expect(rtView.unresolvedExternalBaseWorks, hasLength(1));
+      expect(
+        rtView.derivatives.any((n) => n.link.relation == ReceptionRelationKind.verseAdaptation),
+        isTrue,
+      );
     },
   );
 }
