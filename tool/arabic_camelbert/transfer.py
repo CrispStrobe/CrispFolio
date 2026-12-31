@@ -1,18 +1,20 @@
 """Paired live CrispNLP evaluation on previously unsampled collections."""
 import argparse
+import csv
 import hashlib
 import json
 import os
 import subprocess
-from collections import Counter
 import re
 import unicodedata
+from collections import Counter
 from pathlib import Path
 from zipfile import ZipFile
 
 from prepare_references import MARKS, SOURCES, WORD
 from reading import reading_key
 
+SAMPLE = "c0135c1f95bdf77fa59a3a37a81b9718d64f035d88625348a68e3f6cc0202630"
 COLLECTIONS = ("muslim", "tirmidhi", "abudawud")
 
 
@@ -76,9 +78,9 @@ def predict(command, text):
 
 def chosen(token):
     i = token["selected"]
-    if i == -1:
+    if type(i) is int and i == -1:
         return ""
-    if not 0 <= i < len(token["analyses"]):
+    if type(i) is not int or not 0 <= i < len(token["analyses"]):
         raise ValueError("Invalid selected index")
     return token["analyses"][i]["diac"]
 
@@ -95,12 +97,24 @@ def score(text, base, ranked):
                    before=before, after=after, win=after and not before, loss=before and not after)
 
 
+def audit(rows, output):
+    writer = csv.writer(output, delimiter="\t", lineterminator="\n")
+    writer.writerow(["ref", "token", "edition", "previous", "revised", "rule", "result"])
+    for row in rows:
+        result = ("gain" if row["win"] else "loss" if row["loss"] else "match" if row["after"]
+                  else "ranking" if row["available"] else "coverage")
+        writer.writerow([row[k] for k in ("ref", "token", "gold", "base", "ranked", "rule")] + [result])
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("archive", "helper", "model", "manifest"):
         parser.add_argument(name, type=Path)
     parser.add_argument("--collection", choices=COLLECTIONS)
     parser.add_argument("--details", type=Path)
+    parser.add_argument("--audit", type=Path, help="Write token-level TSV for review")
+    parser.add_argument("--previous", type=Path,
+                        help="Use this older helper with --classical as the baseline")
     args = parser.parse_args()
     for path, digest in [(args.model, MODEL), (args.manifest, MANIFEST)]:
         if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
@@ -108,11 +122,16 @@ def main():
     command = [args.helper.resolve(), "--language", "ar", "--threads", "1",
                "--model", args.model, "--manifest", args.manifest, "--sha256", MANIFEST]
     details, totals = [], {}
-    for ref, text in quotes(args.archive):
+    sample = list(quotes(args.archive))
+    encoded = "\n".join(ref + " " + text for ref, text in sample).encode()
+    if hashlib.sha256(encoded).hexdigest() != SAMPLE:
+        parser.error("Reference texts or sample order changed")
+    baseline = command if not args.previous else [args.previous.resolve(), *command[1:], "--classical"]
+    for ref, text in sample:
         group = ref.split("/")[0]
         if args.collection and group != args.collection:
             continue
-        base = predict(command, text)
+        base = predict(baseline, text)
         ranked = predict([*command, "--classical"], text)
         counts = totals.setdefault(group, Counter())
         counts["quotes"] += 1
@@ -121,8 +140,13 @@ def main():
             counts["tokens"] += 1
             counts.update({k: int(row[k]) for k in ("before", "after", "available", "win", "loss")})
             counts["rules"] += bool(row["rule"])
+    if args.audit:
+        with args.audit.open("x", encoding="utf-8", newline="") as output:
+            audit(details, output)
     if args.details:
-        args.details.write_text(json.dumps(details, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        with args.details.open("x", encoding="utf-8") as output:
+            json.dump(details, output, ensure_ascii=False, indent=2)
+            output.write("\n")
     print(json.dumps(totals, sort_keys=True, indent=2))
 
 

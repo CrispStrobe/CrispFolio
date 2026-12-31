@@ -1,15 +1,40 @@
+import csv
+import json
 import unittest
+from pathlib import Path
+from unittest.mock import patch
 
-from transfer import chosen, key, score
+from transfer import COLLECTIONS, chosen, key, predict, score
 
 
 class TransferTest(unittest.TestCase):
+    def test_published_audit(self):
+        with Path(__file__).with_name("transfer_audit.tsv").open(encoding="utf-8") as source:
+            rows = list(csv.DictReader(source, delimiter="\t"))
+        self.assertEqual(len({(r["ref"], r["token"]) for r in rows}), len(rows))
+        for group, expected in zip(COLLECTIONS, [(145, 55, 70), (123, 35, 39), (133, 57, 62)], strict=True):
+            sample = [r for r in rows if r["ref"].startswith(group + "/")]
+            self.assertEqual(len({r["ref"] for r in sample}), 12)
+            correct = [sum(key(r[column]) == key(r["edition"]) for r in sample)
+                       for column in ("previous", "revised")]
+            self.assertEqual((len(sample), *correct), expected)
+            self.assertFalse(any(r["result"] == "loss" for r in sample))
+
     def test_ligature_and_case(self):
         self.assertEqual(key("إِلاَّ"), key("إِلَّا"))
         self.assertEqual(key("لاَ"), key("لَا"))
         self.assertNotEqual(key("إِلَّا"), key("إِلَا"))
         self.assertNotEqual(key("عِلْمُ"), key("عِلْمِ"))
         self.assertNotEqual(key("يَكُنْ"), key("يَكُن"))
+
+    @patch("transfer.subprocess.check_output")
+    def test_no_pointed_input_or_shifted_predictions(self, call):
+        call.return_value = json.dumps({"text": "في يوم", "tokens": [{"text": "في"}, {"text": "يوم"}]})
+        self.assertEqual(len(predict(["helper"], "فِي يَوْمٍ")), 2)
+        self.assertEqual(call.call_args.args[0], ["helper", "في يوم"])
+        call.return_value = json.dumps({"text": "في يوم", "tokens": [{"text": "يوم"}]})
+        with self.assertRaises(ValueError):
+            predict(["helper"], "فِي يَوْمٍ")
 
     def test_coverage_and_paired_outcomes(self):
         forms = [{"diac": "عِلْمُ"}, {"diac": "عِلْمِ"}]

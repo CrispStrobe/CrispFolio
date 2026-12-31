@@ -298,3 +298,61 @@ On the pack pinned by `check_arabic_readings.dart`, the stored forms match
 at `98787fdc` matches 31/49, including all 22 stored matches. One of the
 49 items is also in the particle development replay. Treat the difference
 as a regression check on this edition.
+
+## Paired transfer check for the live CrispNLP helper
+
+This experiment uses the standalone C++ model on unpointed text. It measures
+the first selected vocalization, including case endings. The offline Munqidh
+pack and Dart fallback receive no new POS tags from this experiment.
+
+Use the CTAN archive described above, the [continued Arabic GGUF](https://huggingface.co/cstr/CrispNLP-GGUF/blob/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf)
+and the [proofing-bin bundle](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04/proofing-bin).
+Build the standalone `crisp-ar` target from `tools/arabic_nlp` at CrispEmbed
+[4d84959](https://github.com/CrispStrobe/CrispEmbed/commit/4d84959483d4963414eb81a7db5fc7dbf9cb51b3)
+and [201ebc9](https://github.com/CrispStrobe/CrispEmbed/commit/201ebc983e07afe09ba9827e8d463f76b9d5fbef).
+From the repository root, supply both binaries and the local data paths.
+
+```sh
+python3 tool/arabic_camelbert/transfer.py ctan-hadith.zip "$new" "$model" "$manifest" \
+  --previous "$old" --details paired.json --audit replay.tsv
+diff -u tool/arabic_camelbert/transfer_audit.tsv replay.tsv
+```
+
+The [token audit](transfer_audit.tsv) uses zero-based offsets within each quotation.
+Its identifiers are collection, chapter, report and zero-based quotation index.
+A coverage miss has no matching form in the candidates. A ranking miss has one.
+Source credit goes to the CTAN hadith package derived from fawazahmed0/hadith-api.
+
+Omit `--previous` to compare standard and classical mode in a single binary.
+The scorer checks archive, sample, model and manifest digests, requires aligned
+tokens and identical candidate lists, and counts abstentions as misses. It uses
+the existing reading normalization and moves a misplaced fatḥa and optional
+shadda from the alif of لا to its lām. It preserves final sukūn, case and hamza.
+Differences in dagger alif and connected pronunciation can still count as misses.
+
+The fixed sample takes 12 quoted passages per collection from chapters 2–6.
+Each has 8–16 words with at least one mark on every word. SHA-256 of collection,
+chapter, report number and quote index determines priority. Passages sharing
+four consecutive unpointed words with an earlier selection are skipped.
+All words count, including repeated words within a passage. The readings are
+from the editions, reviewed by AI before scoring without human adjudication.
+Muslim served for development. The two other collections were scored after the
+rules were frozen. Shared formulas, source conventions and the single genre
+limit the conclusions. Model training overlap is unknown.
+
+| Collection | Words | Available | Standard | Earlier classical | Revised classical | Gains vs earlier | Losses vs earlier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Muslim (development) | 145 | 121 | 38 | 55 | 70 | 15 | 0 |
+| al-Tirmidhī | 123 | 87 | 19 | 35 | 39 | 4 | 0 |
+| Abū Dāwūd | 133 | 110 | 44 | 57 | 62 | 5 | 0 |
+| Reserved collections | 256 | 197 | 63 | 92 | 101 | 9 | 0 |
+
+Seven of the 24 reserved quotations improved. Three gains are repetitions
+of فَهِيَ in Abū Dāwūd 2/821. The prepositional case corrections include
+فِي الأَرْضِ in al-Tirmidhī 4/527 and عَنِ الصَّلَاةِ in 2/158.
+Two changed predictions still miss the edition. In 2/404 the isolated
+لَقَدْ precedes a connecting hamza and the source reads لَقَدِ. In 4/490
+the new reading has the correct genitive but retains جُمْعَة instead of
+the source's جُمُعَة. Of 155 residual misses, 96 have an exact candidate
+elsewhere in the list. The remaining 59 need an orthographic or lexical
+coverage audit before interpreting them as ranking failures.
