@@ -30,3 +30,24 @@ python3 tool/georges1843/test_sample.py
 ```
 
 These checks verify image identity, page mapping and internal consistency. Independent textual collation remains open. Check the original scan before changing a digest if a derivative is regenerated.
+
+## Search both OCR volumes locally
+
+These commands require Python 3.11 or later. They read both [ETH volume I](https://www.e-rara.ch/zut/content/titleinfo/28179890) and [volume II](https://www.e-rara.ch/zut/content/titleinfo/28180910) with their IIIF manifests. Keep the database outside the app. It contains raw OCR errors.
+
+```sh
+export ETH_SOURCES="$(mktemp -d)"
+for volume in 28179890 28180910
+do
+  curl -fsSL "https://www.e-rara.ch/zut/download/ftpack/alto/$volume" -o "$ETH_SOURCES/$volume.alto"
+  curl -fsSL "https://www.e-rara.ch/i3f/v20/$volume/manifest" -o "$ETH_SOURCES/$volume.json"
+done
+export ETH_INDEX="$ETH_SOURCES/georges.sqlite"
+nice -n 19 python3 tool/georges1843/index_ocr.py "$ETH_SOURCES" "$ETH_INDEX"
+python3 tool/georges1843/test_index.py
+python3 tool/georges1843/find_ocr.py "$ETH_INDEX" creo
+```
+
+The version 1 database records source hashes and matches ALTO page IDs to all 1,944 canvases. The 1,901 numbered column pairs contain 275,018 nonempty OCR lines. Each hit links to its canvas with an ALTO line ID and pixel coordinates. For invalid heights the importer uses the enclosing word boxes. Columns are estimated from horizontal position. Indentation, initial numbering and punctuation yielded 29,318 possible entry starts. Continuations stay inside the page and column. This count includes false positives and excludes missed entries.
+
+The development sample matched the expected headword at 19 of 22 [exact line anchors](anchors.json). The first *lutum* and *verbero* had recognition errors. *Terra* was missed altogether. The search command overlays the manually transcribed keys at these precise locations, preserving both raw text and homographs. The sample helped tune the rules. Check recall, precision and sense boundaries on a separate selection before using this index to generate reader entries.
