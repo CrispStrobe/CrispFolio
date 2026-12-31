@@ -307,7 +307,9 @@ class _PredictionState extends State<_Prediction> {
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
     final selected = tokens == null ? null : _selected(tokens);
-    final compact = widget.sentenceWords != null;
+    final compact =
+        widget.sentenceWords != null ||
+        (model.language == 'la' && widget.source.selectedToken != null);
     final picker = _ModelPicker(
       model,
       compact: compact,

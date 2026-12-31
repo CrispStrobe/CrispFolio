@@ -136,15 +136,13 @@ class LatinHintLine extends StatelessWidget {
     if (!context.mounted) return;
     final passage = pack.findExact('georges_$id');
     if (passage == null) return;
+    final text = pack.text(pack.start(passage) + 1, pack.end(passage));
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text('Georges · ${pack.layer('text')!.value(pack.start(passage))}'),
         scrollable: true,
-        content: SizedBox(
-          width: 580,
-          child: SelectableText(pack.text(pack.start(passage) + 1, pack.end(passage))),
-        ),
+        content: SizedBox(width: 580, child: SelectableText(text, semanticsLabel: text)),
         actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
       ),
     );

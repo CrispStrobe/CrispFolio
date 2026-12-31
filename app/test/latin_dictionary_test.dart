@@ -2,6 +2,7 @@ import 'package:crispfolio/parts/latin_dictionary.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart' show SelectableText;
 
 import 'support.dart';
 
@@ -256,6 +257,12 @@ void main() {
     await tapVisible(tester, find.text('Georges (de)'));
     expect(find.text('Georges · creo [1]'), findsOneWidget);
     expect(find.text('schaffen, erschaffen = erzeugen'), findsWidgets);
+    expect(
+      find.byWidgetPredicate(
+        (w) => w is SelectableText && w.semanticsLabel == 'schaffen, erschaffen = erzeugen',
+      ),
+      findsOneWidget,
+    );
     await tapVisible(tester, find.text('Close').last);
     expect(find.text('creāvit · from creo'), findsOneWidget);
   });
