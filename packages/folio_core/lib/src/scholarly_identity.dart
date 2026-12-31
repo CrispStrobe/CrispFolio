@@ -506,6 +506,94 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     },
     externalIds: {AuthorityScheme.wikidata: 'Q310907', AuthorityScheme.gnd: '118504819'},
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:al-kindi',
+    preferredName: 'al-Kindī',
+    floruit: 'c. 800–870',
+    aliases: ['Al-Kindi', 'Alkindi', 'Alkindus', 'Yaʿqūb ibn Isḥāq al-Kindī'],
+    scriptVariants: {
+      'ar': ['الكندي', 'يعقوب بن إسحاق الكندي', 'أبو يوسف يعقوب بن إسحاق الكندي'],
+      'la': ['Alkindus', 'Jacobus Alchindus'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:boethius',
+    preferredName: 'Boethius',
+    floruit: 'c. 475–526',
+    aliases: ['Anicius Manlius Severinus Boethius', 'Boethius. Severinus', 'Severinus Boethius'],
+    scriptVariants: {
+      'la': ['Anicius Manlius Severinus Boethius', 'Boetius'],
+      'de': ['Boethius'],
+      'fr': ['Boèce'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:anselm-of-canterbury',
+    preferredName: 'Anselm of Canterbury',
+    floruit: '1033–1109',
+    aliases: [
+      'Saint Anselm of Canterbury',
+      'Anselmus Cantuariensis',
+      'Anselmus Cantuarensis ecclesiae archiepiscopus',
+    ],
+    scriptVariants: {
+      'la': ['Anselmus Cantuariensis'],
+      'de': ['Anselm von Canterbury'],
+      'fr': ['Anselme de Cantorbéry'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:peter-abelard',
+    preferredName: 'Peter Abelard',
+    floruit: '1079–1142',
+    aliases: ['Petrus Abaelardus', 'Abelard', 'Abaelard', 'Pierre Abélard'],
+    scriptVariants: {
+      'la': ['Petrus Abaelardus'],
+      'de': ['Petrus Abaelardus', 'Peter Abaelard'],
+      'fr': ['Pierre Abélard'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:albert-the-great',
+    preferredName: 'Albert the Great',
+    floruit: 'c. 1200–1280',
+    aliases: ['Albertus Magnus', 'Albert der Große', 'Albert der Grosse'],
+    scriptVariants: {
+      'la': ['Albertus Magnus'],
+      'de': ['Albertus Magnus', 'Albert der Große'],
+      'fr': ['Albert le Grand'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:descartes',
+    preferredName: 'René Descartes',
+    floruit: '1596–1650',
+    aliases: ['Descartes', 'Renatus Cartesius'],
+    scriptVariants: {
+      'la': ['Renatus Cartesius'],
+      'fr': ['René Descartes'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:spinoza',
+    preferredName: 'Benedictus de Spinoza',
+    floruit: '1632–1677',
+    aliases: ['Spinoza', 'Baruch Spinoza', 'Bento Spinoza'],
+    scriptVariants: {
+      'la': ['Benedictus de Spinoza'],
+      'he': ['ברוך שפינוזה'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:kant',
+    preferredName: 'Immanuel Kant',
+    floruit: '1724–1804',
+    aliases: ['Kant'],
+    scriptVariants: {
+      'de': ['Immanuel Kant'],
+      'la': ['Immanuel Kantius'],
+    },
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).

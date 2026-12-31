@@ -110,6 +110,152 @@ final cataloguePilotDateClaims = List<AuthorDateClaim>.unmodifiable([
         (_death, _exact, _ce, 1308, 1308, '1308 CE'),
       ],
     ),
+    (
+      'al-farabi',
+      'https://plato.stanford.edu/entries/al-farabi/',
+      '2024-05-14',
+      [
+        (_birth, _approx, _ce, 870, 870, 'c. 870 CE (AH 257)'),
+        (_activity, _exact, _ce, 943, 943, '943 CE (AH 331; moved to Damascus)'),
+        (_death, _range, _ce, 950, 951, '950–951 CE (AH 339; Dec 950 or Jan 951)'),
+      ],
+    ),
+    (
+      'bonaventure',
+      'https://plato.stanford.edu/entries/bonaventure/',
+      '2023-08-16',
+      [
+        (_birth, _approx, _ce, 1221, 1221, 'c. 1221 CE'),
+        (_death, _exact, _ce, 1274, 1274, '1274 CE'),
+      ],
+    ),
+    (
+      'bonaventure',
+      'https://plato.stanford.edu/archives/win2020/entries/bonaventure/',
+      'winter 2020 archive',
+      [(_birth, _approx, _ce, 1217, 1217, 'c. 1217 CE (earlier scholarship)')],
+    ),
+    (
+      'william-of-ockham',
+      'https://plato.stanford.edu/entries/ockham/',
+      '2024-09-11',
+      [
+        (_birth, _approx, _ce, 1287, 1288, 'c. 1287–1288 CE (late 1287 or early 1288)'),
+        (_activity, _range, _ce, 1317, 1318, '1317–1318 CE (Sentences lectures at Oxford)'),
+        (_death, _exact, _ce, 1347, 1347, '1347 CE'),
+      ],
+    ),
+    (
+      'saadia-gaon',
+      'https://plato.stanford.edu/entries/saadya/',
+      '2026-11-12',
+      [
+        (_birth, _approx, _ce, 882, 882, 'c. 882 CE'),
+        (_activity, _exact, _ce, 928, 928, '928 CE (appointed Gaon of Sura)'),
+        (_activity, _exact, _ce, 933, 933, '933 CE (Book of Beliefs and Opinions)'),
+        (_death, _exact, _ce, 942, 942, '942 CE'),
+      ],
+    ),
+    (
+      'judah-halevi',
+      'https://plato.stanford.edu/entries/halevi/',
+      '2026-07-30',
+      [
+        (_birth, _approx, _ce, 1070, 1085, 'c. 1070–1085 CE (circumstantial estimate)'),
+        (
+          _activity,
+          _range,
+          _ce,
+          1138,
+          1140,
+          '1138–1140 CE (Kuzari / departure for Land of Israel)',
+        ),
+        (_death, _exact, _ce, 1141, 1141, '1141 CE'),
+      ],
+    ),
+    (
+      'shankara',
+      'https://plato.stanford.edu/entries/shankara/',
+      '2021-10-04',
+      [
+        (_activity, _range, _ce, 700, 750, '700–750 CE (Nakamura 1983)'),
+        (_activity, _range, _ce, 788, 820, '788–820 CE (earlier scholarship)'),
+      ],
+    ),
+    (
+      'al-kindi',
+      'https://plato.stanford.edu/entries/al-kindi/',
+      '2024-04-25',
+      [
+        (_birth, _approx, _ce, 800, 800, 'c. 800 CE'),
+        (_death, _approx, _ce, 870, 870, 'c. 870 CE'),
+      ],
+    ),
+    (
+      'boethius',
+      'https://plato.stanford.edu/entries/boethius/',
+      '2026-10-14',
+      [
+        (_birth, _approx, _ce, 475, 477, 'c. 475–477 CE'),
+        (_death, _approx, _ce, 526, 526, 'c. 526 CE (526? CE)'),
+      ],
+    ),
+    (
+      'anselm-of-canterbury',
+      'https://plato.stanford.edu/entries/anselm/',
+      '2023-07-16',
+      [
+        (_birth, _exact, _ce, 1033, 1033, '1033 CE'),
+        (_activity, _range, _ce, 1077, 1078, '1077–1078 CE (Proslogion)'),
+        (_death, _exact, _ce, 1109, 1109, '1109 CE'),
+      ],
+    ),
+    (
+      'peter-abelard',
+      'https://plato.stanford.edu/entries/abelard/',
+      '2026-07-31',
+      [(_birth, _exact, _ce, 1079, 1079, '1079 CE'), (_death, _exact, _ce, 1142, 1142, '1142 CE')],
+    ),
+    (
+      'albert-the-great',
+      'https://plato.stanford.edu/entries/albert-great/',
+      '2025-11-30',
+      [
+        (_birth, _approx, _ce, 1200, 1200, 'c. 1200 CE'),
+        (_activity, _range, _ce, 1260, 1262, '1260–1262 CE (Bishop of Regensburg)'),
+        (_death, _exact, _ce, 1280, 1280, '1280 CE'),
+      ],
+    ),
+    (
+      'descartes',
+      'https://plato.stanford.edu/entries/descartes-works/',
+      '2023-03-01',
+      [
+        (_birth, _exact, _ce, 1596, 1596, '1596 CE'),
+        (_activity, _exact, _ce, 1641, 1641, '1641 CE (Meditations on First Philosophy)'),
+        (_death, _exact, _ce, 1650, 1650, '1650 CE'),
+      ],
+    ),
+    (
+      'spinoza',
+      'https://plato.stanford.edu/entries/spinoza/',
+      '2023-11-08',
+      [
+        (_birth, _exact, _ce, 1632, 1632, '1632 CE'),
+        (_activity, _exact, _ce, 1670, 1670, '1670 CE (Theological-Political Treatise)'),
+        (_death, _exact, _ce, 1677, 1677, '1677 CE'),
+      ],
+    ),
+    (
+      'kant',
+      'https://plato.stanford.edu/entries/kant/',
+      '2024-07-31',
+      [
+        (_birth, _exact, _ce, 1724, 1724, '1724 CE'),
+        (_activity, _exact, _ce, 1781, 1781, '1781 CE (Critique of Pure Reason, A edition)'),
+        (_death, _exact, _ce, 1804, 1804, '1804 CE'),
+      ],
+    ),
   ])
     for (final (kind, precision, era, from, through, label) in dates)
       AuthorDateClaim(

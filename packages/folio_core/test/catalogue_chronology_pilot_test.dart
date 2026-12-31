@@ -14,8 +14,8 @@ PackInfo edition(String id, String? author) => PackInfo(
 void main() {
   test('every pilot factual claim has a reviewed authority, rights and evidence', () {
     final ids = canonicalScholarlyAuthors.map((a) => a.id).toSet();
-    expect(cataloguePilotDateClaims, hasLength(25));
-    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(9));
+    expect(cataloguePilotDateClaims, hasLength(64));
+    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(23));
     for (final claim in cataloguePilotDateClaims) {
       expect(ids, contains(claim.authorId));
       expect(claim.licence.storeSafe, isTrue);
@@ -31,9 +31,15 @@ void main() {
       expect(chronology.authorIdForName(name), 'author:ibn-sina');
       expect(chronology.authorIdFor(edition(name, name)), 'author:ibn-sina');
     }
+    for (final name in ['al-Kindī', 'Alkindi', 'الكندي']) {
+      expect(chronology.authorIdForName(name), 'author:al-kindi');
+    }
+    expect(chronology.authorIdForName('Anselm of Canterbury'), 'author:anselm-of-canterbury');
+    expect(chronology.authorIdForName('Anselm of Laon'), isNull);
     expect(chronology.authorIdFor(edition('unknown', null)), isNull);
     expect(chronology.authorIdFor(edition('ambiguous', 'Thomas')), isNull);
-    expect(chronology.claimsFor(chronology.authorIdForName('Al-Farabi')), isEmpty);
+    expect(chronology.authorIdFor(edition('ambiguous-albert', 'Albert')), isNull);
+    expect(chronology.claimsFor(chronology.authorIdForName('Patañjali')), isEmpty);
   });
 
   test('alternative claims do not fill the gap between competing dates', () {
@@ -42,9 +48,11 @@ void main() {
     const birth = HistoricalDateKind.birth;
     final ghazali = chronology.authorIdForName('Al-Ghazali')!;
     final maimonides = chronology.authorIdForName('Maimonides')!;
-    bool inYear(String id, int year) => index.matches(
+    final bonaventure = chronology.authorIdForName('Bonaventure')!;
+    final shankara = chronology.authorIdForName('Śaṅkara')!;
+    bool inYear(String id, int year, {HistoricalDateKind kind = birth}) => index.matches(
       id,
-      birth,
+      kind,
       range: HistoricalDateBounds(earliest: year, latest: year),
     );
     expect(index.claimsFor(ghazali, birth), hasLength(2));
@@ -54,6 +62,12 @@ void main() {
     expect(inYear(maimonides, 1135), isTrue);
     expect(inYear(maimonides, 1137), isFalse);
     expect(inYear(maimonides, 1138), isTrue);
+    expect(inYear(bonaventure, 1217), isTrue);
+    expect(inYear(bonaventure, 1219), isFalse);
+    expect(inYear(bonaventure, 1221), isTrue);
+    expect(inYear(shankara, 725, kind: HistoricalDateKind.floruit), isTrue);
+    expect(inYear(shankara, 770, kind: HistoricalDateKind.floruit), isFalse);
+    expect(inYear(shankara, 800, kind: HistoricalDateKind.floruit), isTrue);
     expect(
       index.matches(ghazali, HistoricalDateKind.death, range: HistoricalDateBounds(latest: 1059)),
       isFalse,
@@ -63,11 +77,32 @@ void main() {
   test('ordering and open bounds use explicit events, keeping undated authors last', () {
     final chronology = CatalogueAuthorChronology(forStore: true);
     const death = HistoricalDateKind.death;
-    final ids = ['author:al-farabi', 'author:aristotle', 'author:augustine', 'author:plato'];
+    final ids = [
+      'author:patanjali',
+      'author:aristotle',
+      'author:al-farabi',
+      'author:kant',
+      'author:augustine',
+      'author:plato',
+    ];
     ids.sort((a, b) => chronology.index.compareAuthors(a, b, death));
-    expect(ids, ['author:plato', 'author:aristotle', 'author:augustine', 'author:al-farabi']);
+    expect(ids, [
+      'author:plato',
+      'author:aristotle',
+      'author:augustine',
+      'author:al-farabi',
+      'author:kant',
+      'author:patanjali',
+    ]);
     ids.sort((a, b) => chronology.index.compareAuthors(a, b, death, descending: true));
-    expect(ids, ['author:augustine', 'author:aristotle', 'author:plato', 'author:al-farabi']);
+    expect(ids, [
+      'author:kant',
+      'author:al-farabi',
+      'author:augustine',
+      'author:aristotle',
+      'author:plato',
+      'author:patanjali',
+    ]);
     expect(
       chronology.index.matches(
         'author:plato',
@@ -77,7 +112,7 @@ void main() {
       isTrue,
     );
     expect(
-      chronology.index.matches('author:al-farabi', death, coverage: HistoricalDateCoverage.unknown),
+      chronology.index.matches('author:patanjali', death, coverage: HistoricalDateCoverage.unknown),
       isTrue,
     );
   });
