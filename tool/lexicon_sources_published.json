@@ -1,6 +1,6 @@
 {
-  "revision": "39b02811ea746be38654e2e1c353e4e90e00f7ec",
-  "parent": "e0b529deaf517059e5255ffe3d4fe0316f17e937",
+  "revision": "a7c78ea662db43b14bd00db9f385dd3a0be89656",
+  "parent": "a7c78ea662db43b14bd00db9f385dd3a0be89656",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -70,6 +70,22 @@
     "lexicons/a/hebrew-strong/metadata.json": {
       "bytes": 649,
       "sha256": "f32827d79bca5d83396add381200ebfd1dab11bebdcc0eee1568f512a54e6801"
+    },
+    "lexicons/a/ingerslev-1853/ingerslev-1853.xml": {
+      "bytes": 8843073,
+      "sha256": "e737ef0949d4ad48a07346602003a5b3741814e27d27915f5d0cd89958674570"
+    },
+    "lexicons/a/ingerslev-1853/ingerslev-ocr-candidates.jsonl": {
+      "bytes": 11988261,
+      "sha256": "ffc32b7f3fc649edab421d472bab40618d7c4b4e46a207920fc0c0626893f3da"
+    },
+    "lexicons/a/ingerslev-1853/ingerslev_ocr.txt": {
+      "bytes": 4510246,
+      "sha256": "6a058a2653dbd117254b4e082eecf0096c7034234cac9ad31dc8f64b461b699d"
+    },
+    "lexicons/a/ingerslev-1853/metadata.json": {
+      "bytes": 1616,
+      "sha256": "3cf42974af8c12ab54569c7e10ebc235a2e1012a1c2da1f861b160f40e01cd8d"
     },
     "lexicons/a/jastrow/Jastrow-1903-collated.xml": {
       "bytes": 22927862,

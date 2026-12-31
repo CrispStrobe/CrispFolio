@@ -48,6 +48,7 @@ void main() {
       'wikt-la',
       'freedict-lat-deu',
       'freedict-lat-eng',
+      'ingerslev-de',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -59,6 +60,7 @@ void main() {
       'wikt-la-de',
       'freedict-lat-deu',
       'freedict-lat-eng',
+      'ingerslev-de',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);

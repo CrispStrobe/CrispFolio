@@ -274,6 +274,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
   _freeDictLatDeu,
   _freeDictLatEng,
+  _ingerslevDe,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),

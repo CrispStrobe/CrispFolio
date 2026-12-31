@@ -53,8 +53,28 @@ The [Zürich resource list](https://www.ub.uzh.ch/apps/fachinformationen/de/api/
 
 - Lewis & Short (1879) is already in CrispFolio. Preserve the terms of the exact source revision.
 - Charlton T. Lewis, *An Elementary Latin Dictionary* (1890), [Perseus Digital Library](http://www.perseus.tufts.edu/), [TEI XML](https://github.com/PerseusDL/lexica/blob/1c34cdf756c63cf37db61bd366d733431dbd7aa0/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml#L11260), SHA-256 `f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e`. Counted 17,582 entry tags, including `n3726` for *creo*. **Tier B**, CC BY-SA 4.0. Preserve individual citation and source links, mark changes, share adaptations under the same terms and offer corrections to Perseus as specified in the [README](https://github.com/PerseusDL/lexica#readme). Keep it independently installable.
-- [Ingerslev, ETH Rar 43608 vol. I](https://www.e-rara.ch/zut/content/titleinfo/26789026), Latin → German, PDM. [OCR](https://www.e-rara.ch/zut/download/ftpack/plain/26789026) SHA-256 `6a058a2653dbd117254b4e082eecf0096c7034234cac9ad31dc8f64b461b699d`. Line 6436 begins the verb, 6437 the name. Keep senses and identifiers independent across dictionaries.
+- [Ingerslev, ETH Rar 43608 vol. I](https://www.e-rara.ch/zut/content/titleinfo/26789026), Latin → German, PDM. [OCR](https://www.e-rara.ch/zut/download/ftpack/plain/26789026) SHA-256 `6a058a2653dbd117254b4e082eecf0096c7034234cac9ad31dc8f64b461b699d`. **Integrated 31 Dec 2026** as `ingerslev-de`: 21,169 heuristic candidate entries marked `needs_review`; raw OCR, candidate JSONL, TEI and metadata mirrored at `lexicons/a/ingerslev-1853/` (`a7c78ea6`), pack at `cad36a15`. Keep senses and identifiers independent across dictionaries.
 - [Elyot 1538](https://github.com/textcreationpartnership/A21313/blob/689a801203c938ac3384beca6c745b5fbbdf1fe5/A21313.xml#L24-L33), Latin → early modern English. CC0 for the keyed TEI. Preserve historic spelling.
+
+
+## Requested Latin dictionary titles audit (31 December 2026)
+
+| Title / edition | Direction | Status and rights |
+| --- | --- | --- |
+| **Lewis & Short**, *A Latin Dictionary* (Oxford/New York 1879, founded on Andrews's Freund) | la → en | **Installed** as `lewis-short` (Perseus TEI/pack). Also installed: `elementary-lewis`, `whitaker-la`, `elyot-1538`, `freedict-lat-eng`, `wikt-la`, `ramminger-nlw` (Tier B). |
+| **Smith & Hall**, *A Copious and Critical English-Latin Dictionary* (London 1871) | en → la | **Not installed.** Public-domain print; outside the Latin→en/de target direction; possible future English→Latin scan/OCR lead. |
+| **Döderlein**, *Hand-book of Latin Synonymes* (English translation) | la → en (synonyms) | **Not installed.** Public-domain 19th-century English translation is a synonym-study reference; no cleared structured transcription yet. |
+| **Horae Latinae: Studies in Synonyms and Syntax** (Ogilvie) | la → en (synonyms/syntax) | **Not installed.** Public-domain English reference candidate; no cleared structured transcription yet. |
+| **Blaise**, *Dictionnaire Latin-Français des Auteurs Chrétiens* (Turnhout 1954; Addenda 1967) | la → fr | **Not installed; excluded** unless separately cleared. Modern edition copyright; also French target. |
+| **Firminus Verris**, *Dictionarius* (1440; ed. Merrilees & Edwards, Turnhout 1994) | la → fr | **Not installed; excluded** unless separately cleared. Modern critical edition copyright; French target. |
+| **Du Cange**, *Glossarium ad Scriptores Mediae et Infimae Latinitatis* (Paris 1678; 1840–50) | la → la / fr | **Not installed.** Register entry only (`du-cange`). Print is public domain, but the École des chartes XML availability states **CC BY-NC-ND 2.0 France**; ND excludes it from both tiers. Independent public-domain scan OCR is the only route. |
+| **Blaise**, *Lexicon Latinitatis Medii Aevi* (Turnhout 1975) | la → la | **Not installed; excluded** unless separately cleared. Modern edition copyright. |
+| **Forcellini**, *Lexicon Totius Latinitatis* (Padua 1864–87; reprint 1940–41) | la → la | **Not installed.** Public-domain original print scans (Internet Archive) are a lead; no verified reusable transcription yet, and the 1940–41 reprint needs separate edition checks. |
+| **Anonymi Montepessulanensis Dictionarius**: *Le Glossaire Latin-Français du MS Montpellier H236*, ed. A. Grondeux | la → fr | **Not installed; excluded** unless separately cleared. Modern critical edition copyright; French target. |
+| **Souter**, *A Glossary of Later Latin to 600 A.D.* (Oxford 1957) | la → en | **Not installed.** Modern reference work; no clear reusable digital transcription located; rights status needs edition-specific review. |
+| **Lewis & Short**, *A Latin Dictionary* (1879; Andrews/Freund foundation) | la → en | **Installed** as `lewis-short` — same title as the first row. |
+
+The current Latin→German additions are `wikt-la-de`, `freedict-lat-deu`, `ingerslev-de` (OCR, `needs_review`) and the `georges-1843` candidate corpus (reviewed sample only, not a catalogue dictionary). Latin→English additionally has `freedict-lat-eng` and `wikt-la` alongside `lewis-short`, `elementary-lewis`, `whitaker-la` and `elyot-1538`.
 
 ## Other language pairs
 

@@ -1049,6 +1049,32 @@
       "pack_sha256": "aad92799b722517ea5f942f65d929f4631b19002b68c2d148cb52762b17582cd",
       "catalogue_id": "dehkhoda-fa-en",
       "articles": 19895
+    },
+    {
+      "id": "ingerslev-1853",
+      "direction": "la->de",
+      "format": "ETH OCR plain text + candidate JSONL/TEI",
+      "source": "https://www.e-rara.ch/zut/content/titleinfo/26789026",
+      "ocr_url": "https://www.e-rara.ch/zut/download/ftpack/plain/26789026",
+      "bytes_gzip": 4510246,
+      "sha256": "6a058a2653dbd117254b4e082eecf0096c7034234cac9ad31dc8f64b461b699d",
+      "records": 21169,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "C. F. Ingerslev, Lateinisch-deutsches Schulwörterbuch (Braunschweig: Friedrich Vieweg und Sohn, 1853), ETH-Bibliothek Zürich, Rar 43608, PDM 1.0. Raw OCR mirrored; heuristic candidate extraction by tool/ingerslev.py yields 21,169 entries marked needs_review (OCR boundaries, page markers and reads need review). Candidate JSONL, generated TEI and metadata mirrored under lexicons/a/ingerslev-1853/. Pack packs/ingerslev-de.folio.gz built by tool/ingerslev_pack.dart.",
+      "hf_revision": "a7c78ea662db43b14bd00db9f385dd3a0be89656",
+      "hf_path": "lexicons/a/ingerslev-1853/ingerslev_ocr.txt",
+      "hf_derived": [
+        "lexicons/a/ingerslev-1853/ingerslev-ocr-candidates.jsonl",
+        "lexicons/a/ingerslev-1853/ingerslev-1853.xml",
+        "lexicons/a/ingerslev-1853/metadata.json"
+      ],
+      "pack_revision": "cad36a152ffff521d3f88107b316a3bf07a7ef0b",
+      "pack_path": "packs/ingerslev-de.folio.gz",
+      "pack_bytes": 3365949,
+      "pack_sha256": "4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c",
+      "catalogue_id": "ingerslev-de",
+      "articles": 21169
     }
   ],
   "held_or_unclear": [

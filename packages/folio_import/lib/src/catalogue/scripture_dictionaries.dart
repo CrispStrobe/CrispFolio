@@ -13,6 +13,8 @@ const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/605ea28177cd4fb6723ee2c145f1dd687cb1b327/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
+const _ingerslevPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -216,6 +218,37 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _ingerslevDe = CatalogueEntry.made(
+  3.4,
+  () => PackInfo(
+    id: 'ingerslev-de',
+    title: 'Ingerslev Latin–German School Dictionary (OCR, needs review)',
+    author: 'C. F. Ingerslev',
+    edition: 'Braunschweig 1853 · ETH OCR, 21,169 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'C. F. Ingerslev, Lateinisch-deutsches Schulwörterbuch (Braunschweig: '
+        'Friedrich Vieweg und Sohn, 1853). ETH-Bibliothek Zürich, Rar 43608, '
+        'Public Domain Mark 1.0. OCR from e-rara; heuristic candidate extraction '
+        'by CrispFolio, needs_review; not independently collated.',
+    source: 'https://www.e-rara.ch/zut/content/titleinfo/26789026',
+    revision: 'ETH OCR SHA-256 6a058a2653dbd117254b4e082eecf0096c7034234cac9ad31dc8f64b461b699d',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain print; OCR text from ETH is preserved and the '
+          'heuristic segmentation is marked needs_review, not gold.',
+      'Each article retains its OCR line number and last OCR page marker in a '
+          'note. Page numbers, running heads, OCR substitutions and article '
+          'boundaries need review; raw OCR is mirrored alongside candidates.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under '
+          'lexicons/a/ingerslev-1853/.',
+    ],
+  ),
+  madeAt: _ingerslevPacks,
+  madeSha256: '4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(
