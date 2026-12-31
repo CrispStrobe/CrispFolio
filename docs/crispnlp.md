@@ -10,6 +10,10 @@ Choose **Download CrispNLP v3 continued training (Arabic) (13 MB) and predict sy
 
 **Study this sentence** works before downloading a model. It uses punctuation in the edition, including the Arabic question mark, and shows up to twelve words at a time. Select a word to inspect that occurrence. Where CAMeL readings preserving the edition’s letters and printed marks agree, the reader suggests a lemma or root. After prediction, the same view adds word classes and dependency links for exactly matched words.
 
+On the web, requesting syntax also runs the [classical Arabic ranker](https://github.com/CrispStrobe/CrispEmbed/releases/tag/crispnlp-wasm-v3-classical-arabic) on the edition’s CAMeL readings in the same worker. Word and sentence previews use its suggestions. In the word panel, turn off **Classical Arabic** to compare modern order when available. A chosen reading takes precedence. The experimental CAMeLBERT-CA switch remains a separate opt-in comparison in the word panel.
+
+The worker uses only unpointed words with exact edition boundaries and splits context at punctuation and missing matches. No new vowel marks are saved. If the edition lacks candidate lists, syntax still works. Older packs can lack state and clitic features needed for some rules, including multiword genitive chains. The selected reading is provisional.
+
 The reader remembers the latest Arabic passage prediction in memory while you move between words in that edition. Hiding the result, changing the model or restarting the app clears it. Pasted text is excluded.
 
 The original, distilled and continued Arabic Q8 models work in the browser. The specialized tafsīr models still need the desktop helper. The predictions can be wrong, especially on classical prose.
@@ -371,3 +375,15 @@ For standalone native text analysis with an Arabic GGUF, set
 manifest, `CRISPNLP_AR_SHA256` to its lowercase digest and
 `CRISPEMBED_AR_MORPH=1`. This requires an updated `crisp-ar`.
 The full `crispnlp analyze` command retains its own options.
+
+
+## Checking the Arabic browser worker
+
+From the repository root, stage the pinned runtime and use Node 22 or later with the [continued Arabic model](https://huggingface.co/cstr/CrispNLP-GGUF/blob/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf).
+
+```sh
+python3 tool/web_crispnlp.py app/web/crispnlp
+node tool/check_arabic_worker.mjs "$model"
+```
+
+This checks a real prediction, an offset mismatch and malformed candidates. A separate replay of the published *Munqidh* 1.8 edition with the continued model returned 37 suggestions among 180 model tokens, including punctuation. Of these, 36 agreed with the existing preview. Edition token 505 changed from لِو to conditional لَوْ. This is a wiring check on one passage. It does not measure overall linguistic accuracy.

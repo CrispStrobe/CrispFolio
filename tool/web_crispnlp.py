@@ -6,10 +6,12 @@ import subprocess
 import sys
 import tarfile
 
-BASE = "https://github.com/CrispStrobe/CrispEmbed/releases/download/crispnlp-wasm-v3-hebrew-pointed/"
+BASE = "https://github.com/CrispStrobe/CrispEmbed/releases/download/"
+WEB_RELEASE = "crispnlp-wasm-v3-classical-arabic"
+LINUX_RELEASE = "crispnlp-wasm-v3-hebrew-pointed"
 FILES = {
-    "crispnlp.mjs": "d28c73d7d63c2028150eb1cd096df29ca1d0d188c7999080e18ddc6a97dba727",
-    "crispnlp.wasm": "bd4296aee1c3f401016c6e49f777294237012387bc8e01d7cb96c3a902530640",
+    "crispnlp.mjs": "70f3256d88b7ebbbe2d0c4bbd211008a836d5ba432223dc9b16b89ac61c35f7e",
+    "crispnlp.wasm": "a1fd78bee583b58d8d015535bee14e3a7736785431ab6e2edbec637aed292124",
 }
 
 
@@ -17,12 +19,12 @@ LINUX = "5b7a617f5322801736728589670d2058797c6a7f646e7c297f522ebb04377080"
 LICENSE = Path("native/crispnlp-web.LICENSE")
 
 
-def fetch(name, digest):
+def fetch(name, digest, release=WEB_RELEASE):
     cached = Path("build/crispnlp") / name
     data = cached.read_bytes() if cached.is_file() else b""
     if hashlib.sha256(data).hexdigest() != digest:
         data = subprocess.check_output(
-            ["curl", "-fsSL", "--retry", "3", "--max-time", "120", BASE + name])
+            ["curl", "-fsSL", "--retry", "3", "--max-time", "120", f"{BASE}{release}/{name}"])
         if hashlib.sha256(data).hexdigest() != digest:
             raise ValueError(f"Unexpected CrispNLP runtime digest for {name}")
         cached.parent.mkdir(parents=True, exist_ok=True)
@@ -38,7 +40,7 @@ def stage(destination):
 
 
 def stage_linux(destination):
-    data = fetch("crisp-ar-linux-x64.tar.gz", LINUX)
+    data = fetch("crisp-ar-linux-x64.tar.gz", LINUX, LINUX_RELEASE)
     destination.mkdir(parents=True, exist_ok=True)
     with tarfile.open(fileobj=io.BytesIO(data), mode="r:gz") as archive:
         member = archive.getmember("crisp-ar")

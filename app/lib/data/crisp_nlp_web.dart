@@ -14,8 +14,9 @@ Future<Json> predictBrowserNlp(
   Storage storage,
   CrispNlpModel model,
   String text,
-  CancellationToken cancel,
-) async {
+  CancellationToken cancel, {
+  String? candidates,
+}) async {
   cancel.throwIfCancelled();
   if (browserModelRequirement(model, 1) != null || model.sha256 == null) {
     throw UserError('CrispNLP requires the desktop app.');
@@ -47,7 +48,15 @@ Future<Json> predictBrowserNlp(
         fail(UserError('Invalid token in the CrispNLP analysis.'));
       }
     }).toJS;
-    worker.postMessage([bytes.toJS, model.sha256!.toJS, text.toJS, model.language.toJS].toJS);
+    worker.postMessage(
+      [
+        bytes.toJS,
+        model.sha256!.toJS,
+        text.toJS,
+        model.language.toJS,
+        if (candidates != null) candidates.toJS,
+      ].toJS,
+    );
     final output = await result.future.timeout(const Duration(seconds: 60));
     cancel.throwIfCancelled();
     return parseCrispNlp(text, output);

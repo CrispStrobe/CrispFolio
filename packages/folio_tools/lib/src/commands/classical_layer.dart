@@ -33,8 +33,7 @@ String classicalSuggestion(Pack pack, int token, int index, Json reading, String
   ]);
 }
 
-int _cachedClassical(Pack pack, int token, List<Json> forms) {
-  final raw = pack.layer(classicalLayer)?.value(token);
+int _cachedClassical(Pack pack, int token, List<Json> forms, String? raw) {
   if (raw == null || raw.isEmpty || raw.length > 1024) return -1;
   try {
     if (jsonDecode(raw) case [final int i, final String diac, _, _, _, _, final String rule]) {
@@ -50,4 +49,37 @@ int _cachedClassical(Pack pack, int token, List<Json> forms) {
     // An unknown or damaged optional layer cannot supersede the Dart reader.
   }
   return -1;
+}
+
+/// Resolve live choices against the actual edition after restoring offsets.
+/// Persist neither model tokens nor indices in the edition.
+Map<int, String> arabicEditionSuggestions(Pack pack, int passage, Json document) {
+  final layer = pack.layer('camelCandidates');
+  if (layer == null || document['text'] != pack.passageText(passage)) return const {};
+  final matched = {
+    for (final t in (document['tokens'] as List).cast<Json>())
+      if (t['editionRank'] != null) (t['start'], t['end']): t,
+  };
+  if (matched.isEmpty) return const {};
+  final hints = <int, String>{};
+  for (final span in editionWordSpans(pack, passage)) {
+    if (span.to != span.from + 1) continue;
+    final t = matched[(span.start, span.end)];
+    final word = pack.layer('text')!.value(span.from);
+    if (t == null || t['text'] != word || !RegExp(r'^[ء-غف-ي]+$').hasMatch(word)) continue;
+    if (t['editionRank'] case [
+      final int n,
+      final String rule,
+    ] when n >= 0 && rule.isNotEmpty && rule.length <= 80) {
+      final forms = decodeArabicCandidates(layer.value(span.from));
+      if (n >= forms.length ||
+          forms[n]['diac'] is! String ||
+          !compatibleArabicReading(word, forms[n]['diac'] as String)) {
+        continue;
+      }
+      final hint = classicalSuggestion(pack, span.from, n, forms[n], rule);
+      if (hint.isNotEmpty) hints[span.from] = hint;
+    }
+  }
+  return hints;
 }

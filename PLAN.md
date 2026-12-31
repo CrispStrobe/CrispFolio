@@ -19,6 +19,7 @@ Active, scoped work ahead for CrispFolio.
 
 ## Georges contextual German readings
 
+- [ ] Review the [171 newly supported lemma and word-class pairs](tool/GEORGES.md#additional-latin-spans-and-a-second-sample) against ETH page images. Keep both the unverified OCR and the second scan sample outside the default model until validated.
 - [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
 - [ ] Measure contextual German suggestions and abstentions on unseen passages before expanding the default selection.
 
@@ -28,10 +29,23 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 - [ ] Check public releases for a Georges TextGrid object with reuse terms or an unambiguous UZH licence and documented transcription source.
 - [ ] Extend the 22-entry Georges 1843 sample across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
-- [ ] Import Open Scriptures HebrewStrong and Abbott-Smith TEI as distinct dictionaries. Verify language, Strong numbers and lookup after a restart.
+
+### Machine-readable dictionaries
+
+- [ ] Collate the [Jastrow snapshot](tool/jastrow/README.md) with the London 1903 print edition, including the four missing definitions and two equivalences. Verify variant lookups and citations before publishing an installable pack.
+- [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings. Import the keyed CC0 Elyot 1538 TEI with historical spellings intact.
+- [ ] Evaluate Arabic WordNet 4.0 as an optional Modern Standard Arabic semantic index. Check AI-translated senses against independent examples and preserve upstream notices and edition boundaries.
 - [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.
+- [ ] Keep Klein, the digital Steingass Persian edition and share-alike dictionaries out of the permissive catalogue pending edition-specific review. Use separate opt-in assets where redistribution is established.
+
+### Scan extraction and cross-language study
+
+- [ ] Prioritize the two Marburg Pape volumes and both 1887 Arabic–German Wahrmund parts. Locate column boundaries, segment Greek, Arabic and Fraktur, and measure headword and sense accuracy against independent samples.
 - [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.
-- [ ] Compare mixed-script transcription on Pape, Sen, Steingass and Wahrmund and check remaining volumes. Seek a documented Persian–German source.
+- [ ] Apply the scan workflow to Sen 1841 Persian–English, Steingass 1884 Arabic–English and Ingerslev Latin–German. Verify complete volume sets and seek a documented Persian–German source.
+- [ ] Find edition-level reuse evidence for Gesenius, Fürst, Schleusner, Sophocles, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell. Record each witness, language direction and licence in the source audit.
+- [ ] Add stable edition, entry and sense IDs, morphology, source-page links and citation anchors. Evaluate CrispNLP and CrispEmbed sense ranking separately from reviewed equivalences.
+- [ ] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν. Preserve surface forms, lemmas, chosen editions, alignment methods and passage evidence. Check each link against its verse and avoid automatic transitive glosses.
 
 ## Shared CrispNLP analysis for reading and writing
 
@@ -572,7 +586,3 @@ Additional text witnesses, beyond scans and provider OCR:
 **Publication handoff:** [PR #383](https://github.com/CrispStrobe/CrispFolio/pull/383) merged to main as `24dfde991909132b6f6ff6dbadb7277d081f4e90`; [round 4 publisher run 52942644754](https://github.com/CrispStrobe/CrispFolio/actions/runs/52942644754) is pending in the serialized HF publication group. Do not count the 41 staged candidates as uploaded until the immutable dataset receipt and digest readback are verified. If individual downloads fail or the HF parent changes, rerun safely; the publisher deduplicates already-uploaded variants against the live parent.
 
 **Next-pass bibliographic refinements (Baeumker):** Vol. 2.2 [Max Doctor on Joseph ibn Ṣaddīq, 1895](https://archive.org/details/diephilosophiede00doct), alternate Frankfurt URN `urn:nbn:de:hebis:30:1-113853` (reader challenge; do not bypass; lifetime/rights still outstanding); vol. 2.3 [Georg Bülow, De immortalitate animae, 1897](https://archive.org/details/desdominicusgund00gund) with William of Auvergne appendix; vol. 2.6 Siger's *Impossibilia*, Baeumker 1898 (linked IA bound volume, separate page boundaries required); vol. 3.3 [Wittmann, Thomas von Aquin zu Avencebrol, 1900](https://archive.org/details/diestellungdeshl00witt); vol. 5.1 [Wittmann, Zur Stellung Avencebrol’s, 1905](https://archive.org/details/zurstellungavenc00witt), [authority record confirms d. 1948](https://www.deutsche-biographie.de/gnd119260565.html), historical secondary research; vol. 4.1 [Adelard of Bath, De eodem et diverso, Willner 1903](https://archive.org/details/desadelardvonba00wilngoog), exact editor lifetime and file rights still to confirm; vol. 4.4 Wilhelm Engelkemper's German Saadia Gaon translation/explanation, 1903, Frankfurt URN `urn:nbn:de:hebis:30:1-114645` ([University of Münster confirms d. 1939 and edition](https://www.uni-muenster.de/FB2/fakultaet/emeriti/engelkemper.shtml)); access blocked by public reader challenge so hold until institutional item/rights verified. Vol. 25.1–2 *Studien und Charakteristiken* (Baeumker, ed. Grabmann, 1927), seek actual original unrestricted facsimile; no modern reprints. Source-series inventory linked above. These leads are not yet deposited. Do not start a parallel competing publication while round 4 is pending in the serialized group.
-
-### Piper catalogue provenance
-
-- Piper catalogue provenance (2026-12-31): exact December Cori/MLS/Thorsten-emotional payloads only; legacy Lessac/Ryan and unpinned M-AILABS held. No deletion. Resolve the original May ONNX revision and weight rights before reinstatement; qualify replacement Thorsten-medium from rdh. HF card write access is pending.

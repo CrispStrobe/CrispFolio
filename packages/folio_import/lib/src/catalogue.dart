@@ -5,6 +5,8 @@ import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'abbott_smith.dart';
+import 'hebrew_strong.dart';
 import 'biblical.dart';
 import 'church.dart';
 import 'conllu.dart';
@@ -32,6 +34,7 @@ part 'catalogue/church.dart';
 part 'catalogue/critical.dart';
 part 'catalogue/dodson.dart';
 part 'catalogue/lexicons.dart';
+part 'catalogue/scripture_dictionaries.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
 part 'catalogue/eiw.dart';

@@ -47,6 +47,8 @@ export 'src/inscriptions.dart';
 export 'src/islamicate.dart';
 export 'src/leaves.dart';
 export 'src/lector.dart';
+export 'src/abbott_smith.dart';
+export 'src/hebrew_strong.dart';
 export 'src/lexicon.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
 export 'src/manuscripts.dart';

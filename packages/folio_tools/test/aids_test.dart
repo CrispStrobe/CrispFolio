@@ -72,7 +72,10 @@ void main() {
         'talmud-acharonim.$who.berakhot',
     ]);
     final hebrew = _info('hbo', 'bible');
-    expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
+    expect(
+      ids(hebrew, AidKind.dictionary),
+      containsAll(['hebrew-strong', 'bdb', 'wikt-he', 'wikt-arc']),
+    );
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
     expect(ids(hebrew, AidKind.meanings, ['fr', 'en']), ['ubs-hebrew-fr']);
@@ -88,7 +91,8 @@ void main() {
       ids(_info('grc'), AidKind.dictionary, ['en']),
       containsAllInOrder(['lsj-full', 'wikt-grc', 'dodson-greek-lexicon']),
     );
-    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(3), [
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(4), [
+      'abbott-smith',
       'tbesg',
       'lsj',
       'dodson-greek-lexicon',

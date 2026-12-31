@@ -128,6 +128,52 @@ Future<Shelf> _open(
 }
 
 void main() {
+  Future<void> openPrivate(WidgetTester tester, {String? editionGloss}) async {
+    await _open(
+      tester,
+      _Offline(),
+      editionGloss == null ? 'creavit et creavit.' : 'creavit',
+      0,
+      editionGloss: editionGloss,
+      dictionary: importTeiDictionary(
+        '<TEI><entry n="crĕo"><form><orth>creo</orth></form><gramGrp>avi, atum</gramGrp>'
+        '<sense><def>erschaffen</def><note>source note</note></sense>'
+        '<sense><cit type="translation"><quote>erwählen</quote></cit></sense></entry></TEI>',
+        info('private', 'la', 'lexicon'),
+      ),
+    );
+    await tapVisible(tester, find.text('Glosses'));
+    await tapVisible(tester, find.byTooltip('Sentence dictionary'));
+    await tapVisible(tester, find.widgetWithText(CheckedPopupMenuItem<int>, 'Title of private'));
+    await tapVisible(tester, find.byTooltip('Look up creavit in Title of private').last);
+  }
+
+  testWidgets('a private definition applies to one occurrence until reset', (tester) async {
+    await openPrivate(tester);
+    expect(find.widgetWithText(TextButton, 'source note'), findsNothing);
+    expect(find.widgetWithText(TextButton, 'avi, atum'), findsNothing);
+    await tapVisible(tester, find.text('2. erwählen'));
+    final chosen = find.text('Title of private · crĕo · 2. erwählen');
+    expect(chosen, findsOneWidget);
+    final targets = tester.widget<LatinBert>(find.byType(LatinBert)).tokens;
+    expect(targets.where((t) => t['text'] == 'creavit').single['start'], 0);
+    expect(jsonEncode(targets), isNot(contains('erwählen')));
+    await tapVisible(tester, find.byTooltip('Sentence dictionary'));
+    await tapVisible(tester, find.widgetWithText(CheckedPopupMenuItem<int>, 'Default glosses'));
+    expect(chosen, findsOneWidget);
+    await tapVisible(tester, find.byTooltip('Automatic suggestion'));
+    expect(chosen, findsNothing);
+    expect(
+      tester.widget<LatinBert>(find.byType(LatinBert)).tokens.where((t) => t['text'] == 'creavit'),
+      hasLength(2),
+    );
+  });
+  testWidgets('an edition gloss keeps private definitions read-only', (tester) async {
+    await openPrivate(tester, editionGloss: 'Edition gloss');
+    expect(find.widgetWithText(TextButton, '2. erwählen'), findsNothing);
+    await tapVisible(tester, find.text('Close'));
+    expect(find.text('Edition gloss'), findsOneWidget);
+  });
   testWidgets('Georges is independent of Lewis and Short and validates source and bytes', (
     tester,
   ) async {

@@ -15,6 +15,26 @@ PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
 );
 
 void main() {
+  test('only explicit senses survive as selectable lines across nested TEI', () {
+    final pack = Pack.open(
+      importTeiDictionary(
+        '<TEI><entry n="homograph"><form><orth>test</orth></form>'
+        '<def>direct</def><sense><note> </note><def>first</def><def>second</def>'
+        '<cit type="example"><quote>quotation</quote></cit>'
+        '<sense><cit type="trans"><quote>translation</quote></cit></sense>'
+        '</sense><note>source</note></entry></TEI>',
+        _info('la'),
+      ).pack.build(),
+    );
+    expect(pack.annotationsOf(0).first.data['articleLabel'], 'homograph');
+    expect(
+      [
+        for (var i = 0; i < pack.end(0); i++)
+          if (pack.layer('teiSense')!.value(i) == '1') pack.layer('text')!.value(i),
+      ],
+      ['direct', 'first', 'second', '– translation'],
+    );
+  });
   test('local TEI imports keep numbered homographs and their definitions separate', () {
     const source =
         '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'

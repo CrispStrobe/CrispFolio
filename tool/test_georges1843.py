@@ -19,6 +19,7 @@ from georges1843 import (
     page_lines,
     reviews,
     split_head,
+    senses,
 )
 
 
@@ -27,6 +28,26 @@ def line(ident, text, indent=0):
 
 
 class GeorgesTest(unittest.TestCase):
+    def test_recover_latin_before_intervening_translation(self):
+        text = "Licht: lux aestiva, das Sommerlicht, Virg.: luce clarius, Cic."
+        original = list(senses(text))
+        expanded = list(senses(text, {"lux", "aestiva", "das", "sommerlicht"}))
+        self.assertEqual(original[0][:2], expanded[0][:2])
+        self.assertEqual(original[0][2], ["luce clarius"])
+        self.assertEqual(expanded[0][2], ["luce clarius", "lux aestiva"])
+        self.assertEqual(list(senses(text, {"lux"})), original)
+
+    def test_context_does_not_cross_sense_or_clause(self):
+        words = {"nox", "longa", "lux", "clara"}
+        parts = list(
+            senses(
+                "1) Abend: nox longa, Abend. 2) Licht: lux clara, Licht, Cic.", words
+            )
+        )
+        self.assertNotIn("nox longa", parts[1][2])
+        self.assertIn("lux clara", parts[1][2])
+        self.assertNotIn("nox longa", parts[0][2])
+
     def test_tei_excludes_unchecked_and_preserves_citations(self):
         article = dict(
             id="g1",

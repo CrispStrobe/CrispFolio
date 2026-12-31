@@ -20,6 +20,16 @@ abstract interface class StoredModelFiles {
   Set<String> get storedFiles;
 }
 
+/// Optional support for ranking the edition's own morphology during inference.
+abstract interface class ArabicEditionPredictor {
+  Future<Json> predictArabic(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel,
+    String candidates,
+  );
+}
+
 /// Models on this device.
 abstract interface class ModelStore {
   /// Whether this device can take [model] in.

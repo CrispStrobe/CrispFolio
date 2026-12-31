@@ -89,6 +89,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
   // This state belongs to one open passage. Never write a choice into the edition.
   final _chosen = <int, LatinReading>{};
   final _meanings = <int, LatinGloss>{};
+  PackInfo? _source;
+  final _local = <int, ({PackInfo source, String head, String text})>{};
   bool _open = false;
   bool _quantities = false;
   bool _predicted = false;
@@ -110,8 +112,100 @@ class _LatinSentenceState extends State<_LatinSentence> {
     if (oldWidget.source.selectedToken != widget.source.selectedToken) _page = null;
   }
 
+  Widget _sourceMenu(Shelf shelf) {
+    final sources = [
+      for (final p in shelf.packs)
+        if (p.references == 'lexicon' && p.id != 'whitaker-la' && familyOf(p.language) == 'latin')
+          p,
+    ];
+    if (sources.isEmpty) return const SizedBox.shrink();
+    return Align(
+      alignment: AlignmentDirectional.centerStart,
+      child: PopupMenuButton<int>(
+        tooltip: tr('Sentence dictionary'),
+        onSelected: (i) => setState(() => _source = i < 0 ? null : sources[i]),
+        itemBuilder: (_) => [
+          CheckedPopupMenuItem(
+            value: -1,
+            checked: _source == null,
+            child: Text(tr('Default glosses')),
+          ),
+          for (final (i, p) in sources.indexed)
+            CheckedPopupMenuItem(value: i, checked: _source == p, child: Text(p.shownTitle)),
+        ],
+        child: Padding(
+          padding: const EdgeInsets.symmetric(vertical: 6),
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Icon(Icons.menu_book_outlined, size: 18),
+              const SizedBox(width: 6),
+              Flexible(
+                child: Text(
+                  _source?.shownTitle ?? tr('Default glosses'),
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                ),
+              ),
+              const Icon(Icons.arrow_drop_down, size: 18),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Future<void> _lookup(
+    int token,
+    String word,
+    Set<String> lemmas,
+    Pack pack, {
+    required bool canSelect,
+  }) async {
+    final source = _source;
+    if (source == null) return;
+    final articles = latinDictionaryArticles(pack, lemmas);
+    final selected = await showDialog<({String head, String text})>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text('$word · ${source.shownTitle}'),
+        content: SizedBox(
+          width: 480,
+          child: ListView(
+            shrinkWrap: true,
+            children: [
+              if (articles.isEmpty) Text(tr('No dictionary article found for this form.')),
+              for (final article in articles) ...[
+                Text(article.head, style: Theme.of(dialog).textTheme.titleMedium),
+                for (final line in article.lines)
+                  if (line.definition && canSelect)
+                    TextButton(
+                      style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
+                      onPressed: () => Navigator.pop(dialog, (head: article.head, text: line.text)),
+                      child: Text(line.text),
+                    )
+                  else
+                    SelectableText(line.text),
+                const Divider(),
+              ],
+            ],
+          ),
+        ),
+        actions: [TextButton(onPressed: () => Navigator.pop(dialog), child: Text(tr('Close')))],
+      ),
+    );
+    if (!mounted || selected == null || _source != source) return;
+    setState(() {
+      _meanings.remove(token);
+      _local[token] = (source: source, head: selected.head, text: selected.text);
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    _local.removeWhere((_, v) => shelf.packById(v.source.id) != v.source);
+    if (_source != null && shelf.packById(_source!.id) != _source) _source = null;
     final model = widget.model;
     final theme = Theme.of(context).textTheme;
     final index = _open ? _page ?? _current : 0;
@@ -187,10 +281,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ),
             ],
           ),
-          if (_glosses &&
-              (!ShelfScope.of(context).has('whitaker-la') ||
-                  !ShelfScope.of(context).has('lewis-short')))
-            const LatinDictionaryDownloads(),
+          if (_glosses) _sourceMenu(shelf),
+          if (_glosses) const LatinDictionaryDownloads(),
           if (_quantities && !_predicted) SelectableText(_preview(span), style: theme.titleMedium),
           if (model != null) ...[
             _Prediction(
@@ -238,7 +330,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   // fresh future even when the catalogue identifier remains unchanged.
   List<Widget> _words(BuildContext context, _LatinSpan span, List<Json>? tokens) {
     final shelf = ShelfScope.of(context);
-    final info = _glosses ? shelf.packById('whitaker-la') : null;
+    final info = _glosses ? _source ?? shelf.packById('whitaker-la') : null;
     if (info != _dictionaryInfo) {
       _dictionaryInfo = info;
       _dictionary = info == null ? null : shelf.openTransient(info.id);
@@ -252,7 +344,13 @@ class _LatinSentenceState extends State<_LatinSentence> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             if (snapshot.hasError)
-              Text(tr('Could not open Whitaker’s WORDS. Built-in glosses are still available.')),
+              Text(
+                tr(
+                  _source == null
+                      ? 'Could not open Whitaker’s WORDS. Built-in glosses are still available.'
+                      : 'Could not open the selected dictionary.',
+                ),
+              ),
             ..._rows(context, span, tokens, snapshot.data),
           ],
         ),
@@ -312,6 +410,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
         if (lemma != null &&
             upos != "PROPN" &&
             !_meanings.containsKey(t) &&
+            !_local.containsKey(t) &&
             (_pack.layer('gloss')?.value(t) ?? '').isEmpty &&
             RegExp(r'^\p{L}+$', unicode: true).hasMatch(word) &&
             (modelIndex[t] == null || tokens![modelIndex[t]!]['pos'] != 'PROPN')) {
@@ -410,8 +509,19 @@ class _LatinSentenceState extends State<_LatinSentence> {
             morphology: !guessed && morph.isNotEmpty ? morph : null,
           )
         : const <LatinGloss>[];
+    final local = _glosses && suppliedGloss.isEmpty ? _local[token] : null;
+    final lookup =
+        _glosses && _source != null && dictionary != null && dictionary.info.id == _source!.id;
     final saved = _meanings[token];
-    final selectedMeaning = saved != null && meanings.contains(saved) ? saved : null;
+    final selectedMeaning =
+        saved != null &&
+            (meanings.contains(saved) ||
+                (_glosses &&
+                    _source != null &&
+                    saved.words &&
+                    ShelfScope.of(context).has('whitaker-la')))
+        ? saved
+        : null;
     final needsChoice = latinNeedsMeaningChoice(
       word,
       ordered,
@@ -466,7 +576,32 @@ class _LatinSentenceState extends State<_LatinSentence> {
                       ),
                       title: tr('Suggestions ranked by CrispNLP syntax'),
                     ),
-                  if (meanings.length > 1)
+                  if (lookup)
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      tooltip: tr('Look up {0} in {1}', [word, dictionary.info.shownTitle]),
+                      icon: Icon(
+                        local == null ? Icons.menu_book_outlined : Icons.bookmark_added_outlined,
+                        size: 19,
+                      ),
+                      onPressed: () => _lookup(
+                        token,
+                        word,
+                        {
+                          if (choice != null)
+                            choice.lemma
+                          else if (!guessed && lemma.isNotEmpty)
+                            lemma
+                          else ...[
+                            for (final reading in readings) reading.lemma,
+                          ],
+                          if (choice == null && (guessed || lemma.isEmpty)) word,
+                        },
+                        dictionary,
+                        canSelect: suppliedGloss.isEmpty,
+                      ),
+                    )
+                  else if (meanings.length > 1)
                     PopupMenuButton<int>(
                       tooltip: tr('Choose a meaning for {0}', [word]),
                       icon: Icon(
@@ -477,6 +612,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
                         color: selectedMeaning == null ? null : theme.colorScheme.primary,
                       ),
                       onSelected: (index) => setState(() {
+                        _local.remove(token);
                         if (index < 0) {
                           _meanings.remove(token);
                         } else {
@@ -503,6 +639,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
                       tooltip: tr('Choose a reading for {0}', [word]),
                       onSelected: (index) => setState(() {
                         _meanings.remove(token);
+                        _local.remove(token);
                         if (index < 0) {
                           _chosen.remove(token);
                         } else {
@@ -536,6 +673,24 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ),
               if (_glosses && suppliedGloss.isNotEmpty)
                 Text(suppliedGloss, style: theme.textTheme.bodyMedium)
+              else if (local != null)
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        '${local.source.shownTitle} · ${local.head} · ${local.text}',
+                        style: theme.textTheme.bodyMedium?.copyWith(
+                          color: theme.colorScheme.primary,
+                        ),
+                      ),
+                    ),
+                    IconButton(
+                      tooltip: tr('Automatic suggestion'),
+                      icon: const Icon(Icons.undo, size: 18),
+                      onPressed: () => setState(() => _local.remove(token)),
+                    ),
+                  ],
+                )
               else if (gloss != null && lines.firstOrNull?.endsWith(' · ${gloss.text}') != true)
                 Text(
                   [if (gloss.words) 'WORDS (EN)', gloss.lemma, gloss.text].join(' · '),

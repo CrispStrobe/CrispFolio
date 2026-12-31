@@ -109,3 +109,29 @@ CHROME_EXECUTABLE="$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH" flutter test --platform
 ```
 
 The development run produced 176 candidate Lewis & Short links for 61 scan-checked Georges senses, including 22 links with a matching normalized quotation or fragment. With unchecked OCR included the review queue grew to 56,261 links for 27,486 sense records. These counts do not measure correctness. The default helper does not consume any of these links.
+
+## Additional Latin spans and a second sample
+
+Some articles put the German explanation between a Latin example and its author. With --latin-words the importer also checks earlier comma-separated spans in the same clause. It requires two or more words recognized by WORDS and excludes common German function words. This is a review aid. It can miss legitimate forms or recognize German fragments as Latin. The candidate additions leave the original definitions, article boundaries, sense IDs and checked records intact.
+
+Use the same directory as above with the unmodified entries.jsonl and ocr.jsonl. Set CE to a CrispEmbed checkout with the crisp_language dependencies installed.
+
+```sh
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" --ocr "$dir/ocr.jsonl" > "$dir/latin-words"
+python3 tool/georges1843.py "$dir" "$dir/extended-ocr.jsonl" --ocr-only --latin-words "$dir/latin-words"
+python3 tool/audit_georges1843.py "$dir/extended-ocr.jsonl"
+python3 tool/georges1843.py "$dir" "$dir/extended.jsonl" --latin-words "$dir/latin-words"
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" "$dir/extended.jsonl" > "$dir/extended-forms.jsonl"
+python3 "$CE/tools/nlp/georges_review.py" "$dir/entries.jsonl" "$dir/extended.jsonl" "$dir/extended-forms.jsonl" > "$dir/review.jsonl"
+```
+
+On both raw volumes this added 10,906 candidates to the existing 54,380. The scan comparison found 71 of 212 selected snippets instead of 54. This is a recovery count, not precision. The queue identifies 171 additional lemma and word-class pairs for inspection.
+
+Use --second-sample without --ocr-only for four further AI-checked article excerpts from the queue. These remain outside the default preparation. The [scan regions and digests](data/georges1843_second_sample.json) cover *admiratio*, *miseria* and two distinct entries for *saltus*. The OCR pass found 20 of their 25 snippets compared with 13 originally. Selection from the queue favors articles with more detected examples, so these four are not an independent random sample.
+
+```sh
+python3 tool/georges1843.py "$dir" "$dir/second.jsonl" --second-sample
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" "$dir/second.jsonl" > "$dir/second-forms.jsonl"
+```
+
+Use a separate model directory containing the Latin BERT source files for this trial. Prepare with --entries pointing to second.jsonl and --forms pointing to second-forms.jsonl. Pass --second-sample to the CrispNLP evaluator to test the additional lemmas.
