@@ -1528,6 +1528,45 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'arabic-names',
+    'search_arabic_names',
+    'Structured Arabic personal-name search over kunya, ism, nasab, laqab, nisba, and known-name '
+        'aliases with optional loose/strict mode, OCR/hamza tolerance, and death-date bounds '
+        'applied only where reviewed death metadata exists. Reports matched and contradictory '
+        'components strictly as evidence, never as identity verdicts (CAT-08).',
+    const [
+      Param('query', 'Optional free-text Arabic or transliterated personal name to parse'),
+      Param('kunya', 'Teknonymic (e.g. "Abū al-Walīd", "أبو علي")'),
+      Param('ism', 'Given name (e.g. "Muḥammad", "الحسين")'),
+      Param('nasab', 'Patronymic (e.g. "ibn Rushd", "ابن سينا")'),
+      Param('laqab', 'Honorific/epithet (e.g. "al-Ḥafīd", "الشيخ الرئيس")'),
+      Param('nisba', 'Relational/geographic adjective (e.g. "al-Qurṭubī", "الغزالي")'),
+      Param('alias', 'Known-name shuhra alias (e.g. "Averroes", "Avicenna")'),
+      Param('mode', 'loose (default) or strict', fallback: 'loose'),
+      Param('death_from', 'Optional earliest reviewed death year (integer)', type: 'integer'),
+      Param('death_through', 'Optional latest reviewed death year (integer)', type: 'integer'),
+      Param('era', 'Calendar era for death bounds: ce (default) or ah', fallback: 'ce'),
+      Param(
+        'text',
+        'Optional installed pack ID to also include parsed person names from that pack',
+      ),
+    ],
+    _arabicNames,
+    (r) {
+      final matches = _list(r, 'matches');
+      if (matches.isEmpty) return 'No matching Arabic personal-name profiles.';
+      return [
+        for (final m in matches) ...[
+          '${(m['profile'] as Json)['displayName']} (${(m['profile'] as Json)['id']})'
+              '${m['reviewedDeathLabel'] != null ? ' · d. ${m['reviewedDeathLabel']}' : ''}',
+          for (final ev in _list(m, 'matchedEvidence')) '  + ${ev['explanation']}',
+          for (final ev in _list(m, 'incompatibleEvidence')) '  ! ${ev['explanation']}',
+        ],
+        ArabicNameMatch.nonVerdictNotice,
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2395,4 +2434,62 @@ Future<Json> _searchScopes(Library library, Json a) async {
         'clear_history, pause_history, resume_history, or star',
       );
   }
+}
+
+Future<Json> _arabicNames(Library library, Json a) async {
+  final modeRaw = (a['mode'] as String? ?? 'loose').trim().toLowerCase();
+  final mode = switch (modeRaw) {
+    '' || 'loose' => ArabicNameMatchMode.loose,
+    'strict' => ArabicNameMatchMode.strict,
+    _ => throw UserError('Unknown mode "$modeRaw": use loose or strict'),
+  };
+  final eraRaw = (a['era'] as String? ?? 'ce').trim().toLowerCase();
+  final era = switch (eraRaw) {
+    '' || 'ce' => HistoricalDateEra.ce,
+    'ah' => HistoricalDateEra.ah,
+    _ => throw UserError('Unknown era "$eraRaw": use ce or ah'),
+  };
+  final deathFrom = a['death_from'] as int?;
+  final deathThrough = a['death_through'] as int?;
+  HistoricalDateBounds? deathBounds;
+  if (deathFrom != null || deathThrough != null) {
+    try {
+      deathBounds = HistoricalDateBounds.fromYears(
+        from: deathFrom == null ? null : HistoricalYear(deathFrom, era),
+        through: deathThrough == null ? null : HistoricalYear(deathThrough, era),
+      );
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+  final query = ArabicNameQuery(
+    freeText: a['query'] as String?,
+    kunya: a['kunya'] as String?,
+    ism: a['ism'] as String?,
+    nasab: a['nasab'] as String?,
+    laqab: a['laqab'] as String?,
+    nisba: a['nisba'] as String?,
+    alias: a['alias'] as String?,
+    mode: mode,
+    deathBounds: deathBounds,
+  );
+  if (query.isEmpty) {
+    throw UserError(
+      'Specify query or at least one name component (kunya, ism, nasab, laqab, nisba, alias)',
+    );
+  }
+  final profiles = [...buildPilotArabicNameProfiles()];
+  final textId = (a['text'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    profiles.addAll(ArabicNameDirectory.profilesFromPack(pack));
+  }
+  final dir = ArabicNameDirectory(profiles: profiles);
+  final matches = dir.search(query);
+  return {
+    'mode': mode.name,
+    'parsedComponents': {for (final e in query.effectiveComponents().entries) e.key.name: e.value},
+    'matches': [for (final m in matches) m.toJson()],
+    'evidenceNotice': ArabicNameMatch.nonVerdictNotice,
+  };
 }

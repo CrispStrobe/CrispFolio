@@ -2360,4 +2360,17 @@ const german = {
   'Search related texts': 'Verwandte Texte durchsuchen',
   'Search scope only — does not assert alignment, authorship, or dependence.':
       'Nur Suchbereich – behauptet keine Stellenausrichtung, Autorschaft oder Abhängigkeit.',
+  'Arabic personal names': 'Arabische Personennamen',
+  'Kunya': 'Kunya',
+  'Ism': 'Ism',
+  'Nasab': 'Nasab',
+  'Laqab': 'Laqab',
+  'Nisba': 'Nisba',
+  'Loose': 'Tolerant',
+  'Strict': 'Streng',
+  'Matched evidence': 'Übereinstimmende Belege',
+  'Incompatible components': 'Widersprechende Bestandteile',
+  'No matching Arabic personal names.': 'Keine passenden arabischen Personennamen gefunden.',
+  'Component evidence only — not an identity verdict.':
+      'Nur Bestandteilsbelege – kein Identitätsurteil.',
 };

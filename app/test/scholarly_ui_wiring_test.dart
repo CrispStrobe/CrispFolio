@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/names_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
@@ -994,6 +995,63 @@ void main() {
       final savedScope = shelf.searchScopes.scopes.single;
       expect(savedScope.editionIds, containsAll(['guide-he-cat06', 'summa-la-cat06']));
       expect(savedScope.editionIds, isNot(contains('unrelated-grc-cat06')));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-08: NamesPage structured Arabic personal-name panel explains matched and incompatible components across loose/strict modes',
+    (tester) async {
+      final arBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'fasl-ar-cat08',
+                title: 'Fasl al-Maqal',
+                author: 'أبو الوليد محمد بن رشد القرطبي',
+                language: 'ar',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'plain',
+              ),
+            )
+            ..passage('1')
+            ..token('رشد');
+      final pack = Pack.open(arBuilder.build());
+      final shelf = await shelfWith([ImportResult(arBuilder)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: NamesPage(pack: pack)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Auto-visible on Arabic packs with non-verdict notice.
+      expect(find.byKey(const ValueKey('arabic-name-query-panel')), findsOneWidget);
+      expect(find.text('Component evidence only — not an identity verdict.'), findsOneWidget);
+
+      // Query ambiguous Ibn Rushd + al-Hafid in Loose mode -> surfaces both matched and incompatible components.
+      await tester.enterText(find.byKey(const ValueKey('ar-name-nasab')), 'ibn Rushd');
+      await tester.enterText(find.byKey(const ValueKey('ar-name-laqab')), 'al-Ḥafīd');
+      await tester.pumpAndSettle();
+      expect(find.text('Matched evidence'), findsWidgets);
+      expect(find.text('Incompatible components'), findsOneWidget);
+      expect(find.textContaining('Averroes'), findsOneWidget);
+      expect(find.textContaining('al-Jadd'), findsWidgets);
+
+      // Switching to Strict mode excludes the contradictory Grandfather candidate.
+      await tester.tap(find.byKey(const ValueKey('ar-name-mode-strict')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Averroes'), findsOneWidget);
+      expect(find.textContaining('al-Jadd'), findsNothing);
       expect(tester.takeException(), isNull);
     },
   );

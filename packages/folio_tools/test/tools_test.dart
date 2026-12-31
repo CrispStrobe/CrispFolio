@@ -1345,6 +1345,7 @@ void main() {
       'marks-evidence': {'text': 'gnt'},
       'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'scopes': {'action': 'list'},
+      'arabic-names': {'nasab': 'ibn Rushd'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3446,6 +3447,39 @@ void main() {
       // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
       final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
       expect((searchRes['texts']! as List), hasLength(2));
+    },
+  );
+
+  test(
+    'CAT-08 arabic-names CLI/MCP disambiguates Ibn Rushd, reports contradictions, and filters by reviewed death dates',
+    () async {
+      final cmd = commands.firstWhere((c) => c.name == 'arabic-names');
+      expect(cmd.tool, 'search_arabic_names');
+
+      final loose = await cmd(_library, {
+        'kunya': 'Abū al-Walīd',
+        'nasab': 'ibn Rushd',
+        'laqab': 'al-Ḥafīd',
+        'mode': 'loose',
+      });
+      final matches = (loose['matches']! as List).cast<Json>();
+      expect(matches.length, greaterThanOrEqualTo(2));
+      expect((matches.first['profile']! as Json)['id'], 'author:ibn-rushd');
+      final jadd = matches.firstWhere(
+        (m) => (m['profile']! as Json)['id'] == 'author:ibn-rushd-al-jadd',
+      );
+      expect(jadd['hasContradictions'], isTrue);
+      expect(cmd.show(loose), contains('evidence only, not identity verdicts'));
+
+      // Date-bounded AH death filter (500–530 AH -> keeps Ibn Rushd al-Jadd d. 520 AH, excludes al-Hafid d. 595 AH).
+      final dated = await cmd(_library, {
+        'nasab': 'ibn Rushd',
+        'death_from': 500,
+        'death_through': 530,
+        'era': 'ah',
+      });
+      final datedMatches = (dated['matches']! as List).cast<Json>();
+      expect(datedMatches.map((m) => (m['profile']! as Json)['id']), ['author:ibn-rushd-al-jadd']);
     },
   );
 }

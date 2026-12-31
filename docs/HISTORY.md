@@ -4,6 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-08 Structured Arabic personal-name queries and contradiction evidence.**
+  - Added [`arabic_names.dart`](../packages/folio_core/lib/src/arabic_names.dart)
+    (`ArabicNameProfile`, `ArabicNameQuery`, `ArabicNameMatch`, `ArabicNameDirectory`,
+    `parseArabicPersonalName`) modelling classical `kunya`, `ism`, `nasab`, `laqab`, `nisba`, and
+    `shuhra` aliases with `loose` (hamza/transliteration/bounded Arabic rasm OCR tolerance) and
+    `strict` matching, death-date bounds applied exclusively against reviewed
+    `HistoricalDateKind.death` metadata, and explicit matched vs. incompatible component evidence
+    never presented as identity verdicts (tested in
+    [`arabic_names_test.dart`](../packages/folio_core/test/arabic_names_test.dart)).
+  - Registered `arabic-names` / `search_arabic_names` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the structured
+    Arabic personal-name panel with loose/strict toggle and contradiction highlighting to
+    [`names_page.dart`](../app/lib/pages/names_page.dart) with German/French translations and
+    widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **CAT-06 Typed base-work ↔ derivative navigation and related research scope.**
   - Extended [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) with
     `gloss`, `verseAdaptation`, and `continuation` relation kinds, external work title fields for
