@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-09 Guided structured query builder and formula-safe search-result TSV/XLSX export.**
+  - Added [`search_export.dart`](../packages/folio_core/lib/src/search_export.dart)
+    (`GuidedQuerySpec`, `GuidedQueryTerm`, `expandArabicClitics`, `QueryLayerAudit`,
+    `buildSearchResultExport`, `exportSearchResultsTsv`, `exportSearchResultsXlsx`) compiling
+    mixed `form`/`exact`/`lemma`/`root` terms, alternatives, wildcards, Arabic clitic-aware
+    proclitic expansion, and ordered/unordered proximity onto CrispFolio's `Query` AST, auditing
+    missing pack layers, flagging cross-page spans (`crossesPageBoundary`), and exporting
+    formula-safe TSV and two-sheet OOXML `.xlsx` (`Results`, `Info`) with explicit row-limit
+    truncation disclosure and zero extra data transfer (tested in
+    [`search_export_test.dart`](../packages/folio_core/test/search_export_test.dart)).
+  - Registered `search-export` / `export_search_results` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    `_GuidedQueryBuilderDialog` + `Export TSV` / `Export XLSX` actions to
+    [`search_page.dart`](../app/lib/pages/search_page.dart) with German/French translations and
+    widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **CAT-08 Structured Arabic personal-name queries and contradiction evidence.**
   - Added [`arabic_names.dart`](../packages/folio_core/lib/src/arabic_names.dart)
     (`ArabicNameProfile`, `ArabicNameQuery`, `ArabicNameMatch`, `ArabicNameDirectory`,
@@ -58,7 +75,7 @@ Completed plan items and lanes, newest first.
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
 - **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
-  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 140 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) + Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 160 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci` resolved to `SCH-04` works (`resolveLocusWorkId`) and `SCH-10` reception chains (`ReceptionGraph.linksForConcept`), Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling with co-occurring concept clusters (`profileWork`, `conceptCoOccurrences`, `exportWorkProfileTsv`), cross-work multilingual profile comparison (`compareWorkProfiles`, `exportWorkComparisonTsv`, `folio terms --profile_with`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and clickable loci, reception chips, Work Concept Index (`Concepts in this text`), cross-work Compare fallback, and Copy TSV in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
   - Expanded [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) (`SCH-04`) to 54 canonical cross-script authors and 77 canonical works spanning Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, English, German, and French with shared short-name collision guards.
   - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.
   - Expanded [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) across Islamic, Geniza (`CUL T-S`), Oriental, and European repositories, `ESTC`/`STC`/`CSEL`/`CCSL`/`CCCM`/`MGH` bibliographies, and `exportReconciliationTsv` (`folio shelfmarks --format=tsv`).

@@ -1589,6 +1589,37 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'search-export',
+    'export_search_results',
+    'Exports formula-safe TSV, JSON, or base64-encoded OOXML XLSX search results with matched '
+        'span, context, stable edition/ref, evidenced original volume/page, cross-page boundary '
+        'flag, query, metadata, source version, and explicit row-limit/truncation status without '
+        'extra data transfer (CAT-09). Accepts edition IDs, all, or scope:<name|facet-expr>.',
+    const [
+      Param('text', 'Installed edition ID(s), all, or scope:<name|facet-expr>', required: true),
+      Param('query', 'CrispFolio query string', required: true),
+      Param('format', 'tsv (default), json, or xlsx_base64', fallback: 'tsv'),
+      Param('limit', 'Maximum exported span rows (1–2000)', type: 'integer', fallback: 200),
+      Param('context', 'Context tokens on each side (0–30)', type: 'integer', fallback: 8),
+      Param(
+        'clitic_aware',
+        'yes: expand plain Arabic single-word query terms with common proclitics',
+        fallback: 'no',
+      ),
+    ],
+    _searchExport,
+    (r) {
+      if (r['tsv'] case final String tsv) {
+        final trunc = r['truncated'] == true
+            ? '\n[Truncated at ${r['exportedRows']} of ${r['totalMatchingSpans']} spans]'
+            : '';
+        return '$tsv$trunc'.trimRight();
+      }
+      return 'Exported ${r['exportedRows']} of ${r['totalMatchingSpans']} span(s) '
+          '(${r['format']}${r['truncated'] == true ? ', truncated' : ''}).';
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2536,5 +2567,82 @@ Future<Json> _arabicNames(Library library, Json a) async {
     'parsedComponents': {for (final e in query.effectiveComponents().entries) e.key.name: e.value},
     'matches': [for (final m in matches) m.toJson()],
     'evidenceNotice': ArabicNameMatch.nonVerdictNotice,
+  };
+}
+
+Future<Json> _searchExport(Library library, Json a) async {
+  final rawText = (a['text'] as String).trim();
+  final rawQuery = (a['query'] as String).trim();
+  if (rawQuery.isEmpty) throw UserError('Missing "query"');
+  final format = (a['format'] as String? ?? 'tsv').trim().toLowerCase();
+  if (!const {'tsv', 'json', 'xlsx_base64'}.contains(format)) {
+    throw UserError('Unknown format "$format": use tsv, json, or xlsx_base64');
+  }
+  final limit = (a['limit'] as int? ?? 200).clamp(1, 2000);
+  final contextTokens = (a['context'] as int? ?? 8).clamp(0, 30);
+  final cliticAware = (a['clitic_aware'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+
+  final effectiveQuery = cliticAware && !rawQuery.contains(':') && !rawQuery.contains('"')
+      ? GuidedQuerySpec(
+          terms: [
+            for (final tok in rawQuery.split(RegExp(r'\s+')))
+              if (tok.isNotEmpty) GuidedQueryTerm(alternatives: [tok], cliticAware: true),
+          ],
+        ).buildQueryString()
+      : rawQuery;
+
+  final Query query;
+  try {
+    query = Query.parse(effectiveQuery);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+
+  final List<String> ids;
+  String? scopeSummary;
+  final warnings = <String>[];
+  if (rawText.startsWith('scope:')) {
+    final resolved = _resolveScopeSpec(library, rawText);
+    ids = resolved.matchedIds;
+    scopeSummary = '${resolved.scope.name} (${resolved.scope.id})';
+    if (resolved.missingIds.isNotEmpty) {
+      warnings.add('Missing scope edition(s): ${resolved.missingIds.join(', ')}');
+    }
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    ids = wanted.contains('all')
+        ? _readable(library)
+        : [for (final w in wanted) ...await _installedTexts(library, w)];
+    scopeSummary = wanted.contains('all') ? 'All installed texts' : ids.join(', ');
+  }
+
+  final results = <(Pack, List<Hit>)>[];
+  for (final id in ids) {
+    final pack = await openOnce(library, id);
+    final missingLayers = [
+      for (final l in query.layers)
+        if (!pack.queryLayers.contains(l)) l,
+    ];
+    if (missingLayers.isNotEmpty) {
+      warnings.add('Skipped $id: missing layer(s) ${missingLayers.join(', ')}');
+      continue;
+    }
+    final hits = query.run(pack);
+    if (hits.isNotEmpty) results.add((pack, hits));
+  }
+
+  final bundle = buildSearchResultExport(
+    results,
+    query: effectiveQuery,
+    maxRows: limit,
+    contextTokens: contextTokens,
+    scopeSummary: scopeSummary,
+    warnings: warnings,
+  );
+  return {
+    'format': format,
+    ...bundle.toJson(),
+    if (format == 'tsv') 'tsv': exportSearchResultsTsv(bundle),
+    if (format == 'xlsx_base64') 'xlsxBase64': base64Encode(exportSearchResultsXlsx(bundle)),
   };
 }

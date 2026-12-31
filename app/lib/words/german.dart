@@ -2383,4 +2383,18 @@ const german = {
   'No matching Arabic personal names.': 'Keine passenden arabischen Personennamen gefunden.',
   'Component evidence only — not an identity verdict.':
       'Nur Bestandteilsbelege – kein Identitätsurteil.',
+  'Query builder': 'Abfrage-Assistent',
+  'Alternatives (comma-separated)': 'Alternativen (kommagetrennt)',
+  'Form': 'Wortform',
+  'Exact': 'Exakt',
+  'Wildcard': 'Platzhalter',
+  'Clitic-aware': 'Klitika berücksichtigen',
+  'Same passage': 'Gleiche Stelle',
+  'Ordered proximity': 'Geordnete Nähe',
+  'Unordered proximity': 'Ungeordnete Nähe',
+  'Max gap': 'Max. Abstand',
+  'Apply query': 'Abfrage übernehmen',
+  'Export TSV': 'TSV exportieren',
+  'Export XLSX': 'XLSX exportieren',
+  'Exported {0} of {1} matches': '{0} von {1} Treffern exportiert',
 };

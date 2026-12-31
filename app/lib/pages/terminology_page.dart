@@ -48,6 +48,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
   bool? _compareMatchedFilter;
   bool _compareLoading = false;
   List<TerminologyComparisonHit> _compareHits = const [];
+  WorkTermProfileComparison? _compareProfile;
   String? _compareLoadedKey;
   int _compareGeneration = 0;
 
@@ -316,19 +317,24 @@ class _TerminologyPageState extends State<TerminologyPage> {
     setState(() {
       _compareLoading = true;
       _compareHits = const [];
+      _compareProfile = null;
     });
     List<TerminologyComparisonHit> hits = const [];
+    WorkTermProfileComparison? profileCmp;
     try {
       final src = await shelf.openTransient(sourceId);
       final tgt = await shelf.openTransient(targetId);
       if (!mounted || _compareGeneration != generation) return;
       hits = concordance.compareTerminology(src, tgt);
+      profileCmp = compareWorkProfiles(concordance.profileWork(src), concordance.profileWork(tgt));
     } catch (_) {
       hits = const [];
+      profileCmp = null;
     }
     if (!mounted || _compareGeneration != generation) return;
     setState(() {
       _compareHits = hits;
+      _compareProfile = profileCmp;
       _compareLoading = false;
     });
   }
@@ -502,6 +508,18 @@ class _TerminologyPageState extends State<TerminologyPage> {
                     onPressed: () => unawaited(
                       Clipboard.setData(ClipboardData(text: exportComparisonTsv(visible))),
                     ),
+                  )
+                else if (_compareProfile != null && _compareProfile!.shared.isNotEmpty)
+                  ActionChip(
+                    key: const ValueKey('compare-profile-copy-tsv'),
+                    visualDensity: VisualDensity.compact,
+                    avatar: const Icon(Icons.copy, size: 14),
+                    label: Text(tr('Copy TSV')),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(
+                        ClipboardData(text: exportWorkComparisonTsv(_compareProfile!)),
+                      ),
+                    ),
                   ),
               ],
             ),
@@ -511,11 +529,43 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 padding: EdgeInsets.symmetric(vertical: 20),
                 child: Center(child: CircularProgressIndicator()),
               )
-            else if (visible.isEmpty)
-              Text(
-                tr('No comparable philosophical concepts found.'),
-                style: theme.textTheme.bodyMedium,
-              ),
+            else ...[
+              if (_compareProfile case final cmp? when cmp.shared.isNotEmpty) ...[
+                Text(
+                  '${cmp.shared.length} ↔ ${(cmp.jaccardSimilarity * 100).round()}% · '
+                  '${cmp.firstLanguage} ↔ ${cmp.secondLanguage}',
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: theme.colorScheme.onSurfaceVariant,
+                  ),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    for (final s in cmp.shared.take(12))
+                      ActionChip(
+                        key: ValueKey('compare-shared-${s.conceptId}'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(
+                          '${s.label} (${s.firstPassageCount}× / ${s.secondPassageCount}×)',
+                        ),
+                        onPressed: () => setState(() {
+                          _comparing = false;
+                          _selectedId = s.conceptId;
+                          _loadedForId = null;
+                        }),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 12),
+              ],
+              if (visible.isEmpty && (_compareProfile == null || _compareProfile!.shared.isEmpty))
+                Text(
+                  tr('No comparable philosophical concepts found.'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+            ],
           ],
         );
       },
@@ -1241,14 +1291,55 @@ class _TerminologyPageState extends State<TerminologyPage> {
                           padding: const EdgeInsets.only(top: 6),
                           child: Text(selected.sense, style: theme.textTheme.bodyMedium),
                         ),
-                      if (selected.loci.isNotEmpty)
-                        Padding(
-                          padding: const EdgeInsets.only(top: 4),
-                          child: Text(
-                            '${tr('Canonical loci')}: ${selected.loci.join(' · ')}',
-                            style: theme.textTheme.bodySmall,
-                          ),
+                      if (selected.loci.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Text(tr('Canonical loci'), style: theme.textTheme.labelMedium),
+                        const SizedBox(height: 4),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 4,
+                          children: [
+                            for (final (li, locus) in selected.loci.indexed)
+                              Builder(
+                                builder: (context) {
+                                  final wid = resolveLocusWorkId(locus);
+                                  final installedMatch = wid == null || shelf == null
+                                      ? null
+                                      : shelf.packs
+                                            .where(
+                                              (p) =>
+                                                  ScholarlyIdentity.fromPackInfo(p).workId == wid,
+                                            )
+                                            .firstOrNull;
+                                  if (installedMatch != null) {
+                                    return ConstrainedBox(
+                                      constraints: const BoxConstraints(maxWidth: 320),
+                                      child: ActionChip(
+                                        key: ValueKey('locus-open-${selected.id}-$li'),
+                                        visualDensity: VisualDensity.compact,
+                                        avatar: const Icon(Icons.menu_book_outlined, size: 14),
+                                        label: Text(locus, overflow: TextOverflow.ellipsis),
+                                        onPressed: () =>
+                                            unawaited(openReader(context, installedMatch.id)),
+                                      ),
+                                    );
+                                  }
+                                  return ConstrainedBox(
+                                    constraints: const BoxConstraints(maxWidth: 320),
+                                    child: Chip(
+                                      visualDensity: VisualDensity.compact,
+                                      label: Text(
+                                        locus,
+                                        style: theme.textTheme.bodySmall,
+                                        overflow: TextOverflow.ellipsis,
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
+                          ],
                         ),
+                      ],
                       const SizedBox(height: 10),
                       Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
                       const SizedBox(height: 4),
@@ -1275,6 +1366,52 @@ class _TerminologyPageState extends State<TerminologyPage> {
                               ),
                             ),
                         ],
+                      ),
+                      Builder(
+                        builder: (context) {
+                          final recLinks = ReceptionGraph().linksForConcept(selected, limit: 6);
+                          if (recLinks.isEmpty) return const SizedBox.shrink();
+                          return Padding(
+                            padding: const EdgeInsets.only(top: 10),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  tr('Translation and reception'),
+                                  style: theme.textTheme.titleSmall,
+                                ),
+                                const SizedBox(height: 4),
+                                Wrap(
+                                  spacing: 6,
+                                  runSpacing: 4,
+                                  children: [
+                                    for (final link in recLinks)
+                                      ConstrainedBox(
+                                        constraints: const BoxConstraints(maxWidth: 320),
+                                        child: Tooltip(
+                                          message: '${link.evidence} (${link.citation})',
+                                          child: Chip(
+                                            key: ValueKey('concept-rec-${link.id}'),
+                                            visualDensity: VisualDensity.compact,
+                                            avatar: const Icon(Icons.alt_route, size: 14),
+                                            label: Text(
+                                              [
+                                                '${link.sourceLanguage} → ${link.targetLanguage}',
+                                                if (link.agent.isNotEmpty) link.agent,
+                                                if (link.date.isNotEmpty) link.date,
+                                              ].join(' · '),
+                                              style: theme.textTheme.bodySmall,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ],
+                            ),
+                          );
+                        },
                       ),
                       const SizedBox(height: 12),
                       Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
