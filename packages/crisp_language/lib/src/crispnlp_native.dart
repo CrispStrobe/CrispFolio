@@ -26,19 +26,16 @@ final class NativeCrispNlpHost implements CrispNlpHost {
   bool _closed = false;
 
   @override
-  bool get available =>
-      p.isAbsolute(executable) && File(executable).existsSync();
+  bool get available => p.isAbsolute(executable) && File(executable).existsSync();
 
-  File _file(CrispNlpModel model) =>
-      File(p.join(directory.path, model.filename));
+  File _file(CrispNlpModel model) => File(p.join(directory.path, model.filename));
 
   @override
   bool installed(CrispNlpModel model) => _file(model).existsSync();
 
   static Future<void> _verify(File file, CrispNlpModel model) async {
     await Isolate.run(() {
-      if (FileSystemEntity.typeSync(file.path, followLinks: false) !=
-              FileSystemEntityType.file ||
+      if (FileSystemEntity.typeSync(file.path, followLinks: false) != FileSystemEntityType.file ||
           file.lengthSync() != model.bytes ||
           sha256.convert(file.readAsBytesSync()).toString() != model.sha256) {
         throw const FormatException('Model verification failed');
@@ -60,8 +57,7 @@ final class NativeCrispNlpHost implements CrispNlpHost {
     if (_client != null) throw StateError('A download is already running');
     void checkDestination() {
       final type = FileSystemEntity.typeSync(file.path, followLinks: false);
-      if (type != FileSystemEntityType.file &&
-          type != FileSystemEntityType.notFound) {
+      if (type != FileSystemEntityType.file && type != FileSystemEntityType.notFound) {
         throw const FormatException('Expected a regular model file');
       }
     }
@@ -73,33 +69,27 @@ final class NativeCrispNlpHost implements CrispNlpHost {
         return;
       } on FormatException {
         if (!repair ||
-            FileSystemEntity.typeSync(file.path, followLinks: false) !=
-                FileSystemEntityType.file) {
+            FileSystemEntity.typeSync(file.path, followLinks: false) != FileSystemEntityType.file) {
           rethrow;
         }
       }
     }
     if (_closed || _client != null) throw StateError('Download unavailable');
-    final client = _client = HttpClient()
-      ..connectionTimeout = const Duration(seconds: 15);
+    final client = _client = HttpClient()..connectionTimeout = const Duration(seconds: 15);
     Directory? staging;
     try {
       await directory.create(recursive: true);
       final temp = staging = await directory.createTemp('download-');
       final partial = File(p.join(temp.path, model.filename));
       final request = await client.getUrl(model.uri);
-      final response = await request.close().timeout(
-        const Duration(seconds: 30),
-      );
+      final response = await request.close().timeout(const Duration(seconds: 30));
       if (response.statusCode != 200 || response.contentLength > model.bytes) {
         throw const HttpException('Invalid model response');
       }
       var received = 0;
       final sink = partial.openWrite();
       try {
-        await for (final bytes in response.timeout(
-          const Duration(seconds: 30),
-        )) {
+        await for (final bytes in response.timeout(const Duration(seconds: 30))) {
           received += bytes.length;
           if (received > model.bytes) {
             throw const FormatException('Model too large');
@@ -146,10 +136,7 @@ final class NativeCrispNlpHost implements CrispNlpHost {
         ...classicalArabicArguments(model.language, Platform.environment),
       ],
       // Older helpers require a positive flag. Preserve the operator's opt-out.
-      environment: {
-        'CRISPEMBED_ARABIC_NLP':
-            Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1',
-      },
+      environment: {'CRISPEMBED_ARABIC_NLP': Platform.environment['CRISPEMBED_ARABIC_NLP'] ?? '1'},
     );
     _process = process;
     if (_closed) process.kill(ProcessSignal.sigkill);
@@ -185,10 +172,7 @@ final class NativeCrispNlpHost implements CrispNlpHost {
 
 /// Opt in only with a pinned local morphology bundle and an updated crisp-ar.
 /// Leave model-only installs and other languages on the existing invocation.
-List<String> classicalArabicArguments(
-  String language,
-  Map<String, String> env,
-) {
+List<String> classicalArabicArguments(String language, Map<String, String> env) {
   if (language != 'ar' || env['CRISPNLP_CLASSICAL'] != '1') return const [];
   final manifest = env['CRISPNLP_AR_MANIFEST'];
   final digest = env['CRISPNLP_AR_SHA256'];

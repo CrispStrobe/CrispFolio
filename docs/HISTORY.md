@@ -54,6 +54,35 @@ Completed plan items and lanes, newest first.
 - **Automated OCL EEBO-TCP intake, repeat-author eighth batch.** Added `ocl-repeat-authors-b08.json` with **198 further CC0 EEBO-TCP works** (126.9 MB) by already-cleared named authors, reusing author IDs: Puritan 165, Anglican 17, Reformed 5, Quaker 5, Presbyterian 2, Baptist 2, Catholic 1 and Congregational 1. Subjects: Christian life and society 45, controversy/apologetics 39, sermons 38, devotion/prayer 34, theology 13, Bible commentary 12, church history/lives 11, church records/order 3, creeds/catechisms 2 and Bibles/study helps 1. `early-modern-thought` now has **3,838 works** (35 Project Gutenberg + 3,803 EEBO-TCP, 1,577.6 MB). Published at `5529f65` (198 new files, 126.9 MB); citation pins updated to `5529f65`.
 
 - **Classical-history e-text intake extended to 224 works (HF-mirrored Tier A).** Added public-domain Project Gutenberg e-texts in batches to `classical-history`, reaching **224 works** (147.1 MB). The latest 29 additions include Arrian's *Anabasis of Alexander* (Chinnock) and *On Coursing* (Dansey); Theophrastus's *Characters* (Bennett/Hammond); Celsus's *Of Medicine* (Greive); Longinus's *On the Sublime* (Havell); Justinian's *Institutes* (Moyle); *Select Epigrams from the Greek Anthology* (Mackail); *Specimens of Greek Tragedy* (Goldwin Smith); Petronius's *Satyricon* (Burnaby); Augustine's *Confessions* (Pusey) and *Donatist Controversy* (King); Dionysius of Alexandria's *Letters and Treatises* (Feltoe); John of Damascus's *On Holy Images* and John Chrysostom's *Leaves* (Mary Allies); Hippolytus's *Apostolic Tradition* (Easton) and *Philosophumena* vols. 1–2 (Legge); Paulus Aegineta's *Seven Books* vols. 1–3, Origen's *Writings* vols. 1–2, Clement of Alexandria's *Writings* vols. 1–2 and Hippocrates's *Genuine Works* vol. 1 (Francis Adams/William Wilson/Frederick Crombie); Horace's *Art of Poetry* (Colman); Gregory of Tours's *History of the Franks* (Brehaut); *Early Lives of Charlemagne* (Grant); and *The Writings of the Apostolic Fathers* (Roberts/Donaldson/Crombie). All 224 raw e-texts and `audit/classical_history_works.json` are mirrored in `cstr/crispfolio-sources` at HF commit `03a33ab5e5992528bb486abc1169ea474763e070` and verified by size/SHA-256; no PDFs or scans were ingested. `tool/classical_history_works.json` is the audit snapshot and `tool/mirror_classical_history.py` refreshes it.
+
+- **CAT-05 Citation styles and explicit page evidence.**
+  - Extended [`edition_citation.dart`](../packages/folio_core/lib/src/edition_citation.dart) with
+    `CitationStyle` (`chicagoNote`, `chicagoBibliography`, `mlaInText`, `mlaWorksCited`),
+    `CitationLocationKind`, and `CitationPageEvidence` distinguishing `editionPrintPage`,
+    `scanImage`, `canonicalPassage`, and `syntheticSegment`, preserving non-numeric volume/folio
+    labels, omitting unverified printed pagination with an explicit `omissionReason`, and including
+    stable `editionId`, `sourceVersion`, licence, and attribution in structured JSON export (tested
+    in [`edition_citation_test.dart`](../packages/folio_core/test/edition_citation_test.dart)).
+  - Wired `citation` / `format_citation` into
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the reader
+    `Cite passage` dialog with one-tap style/JSON copy and explicit page-evidence badge to
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
+- **BIB-10 / MED-33 / EVD-03 CLI/MCP + reader UI wiring and `crisp_language` format CI fix.**
+  - Formatted all 11 unformatted Dart files in `packages/crisp_language/` to restore green
+    `dart format --output=none --set-exit-if-changed -l 100 .` on `main`.
+  - Wired `lxx` / `septuagint_correspondences` (`BIB-10`), `dependence` / `search_dependence`
+    (`MED-33`), and `marks-evidence` / `diacritic_evidence` (`EVD-03`) into
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart)
+    (tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Surfaced the `BIB-10` MT ↔ LXX structural divergence card in
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - Enabled both Ancient Greek CrispNLP models in the browser model catalogue, passage picker and analysis worker. Added [Luke 24:32 worker checks](../tool/check_greek_worker.mjs) for both downloads.
 - Measured the Georges predictor on [42 Clementine passages](../tool/GEORGES.md#real-passage-checks). Three of 24 singly labelled targets received correct suggestions, all for *creo*. The other 21 received none. Kept the existing scope and threshold.
 - Added [Abbott-Smith and HebrewStrong downloads](LEXICON_SOURCES.md#installing-the-two-biblical-dictionaries). Verified all 5,896 Greek and 8,674 Hebrew and Aramaic articles through import and reopening, plus word and Strong number lookups and first-tap reader tests.

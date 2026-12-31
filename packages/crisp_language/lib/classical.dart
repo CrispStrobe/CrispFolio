@@ -28,14 +28,8 @@ class Reading {
     citation: f.citation,
     source: source,
   );
-  String get id => [
-    source,
-    lemma,
-    pos,
-    features,
-    form,
-    citation,
-  ].map(Uri.encodeComponent).join('/');
+  String get id =>
+      [source, lemma, pos, features, form, citation].map(Uri.encodeComponent).join('/');
   String? feature(String key) {
     for (final tag in features.split('|')) {
       if (tag.startsWith('$key=')) return tag.substring(key.length + 1);
@@ -105,10 +99,7 @@ class AnalysisToken {
 
   List<String> get headwords => {
     text,
-    for (final r in readings) ...[
-      r.lemma,
-      if (r.citation.isNotEmpty) r.citation,
-    ],
+    for (final r in readings) ...[r.lemma, if (r.citation.isNotEmpty) r.citation],
   }.toList();
   Map<String, Object?> toJson() => {
     'text': text,
@@ -136,12 +127,8 @@ class LanguageAnalysis {
   final String text, language;
   final String? model;
   final List<AnalysisToken> tokens;
-  LanguageAnalysis._(
-    this.text,
-    this.language,
-    List<AnalysisToken> tokens,
-    this.model,
-  ) : tokens = List.unmodifiable(tokens);
+  LanguageAnalysis._(this.text, this.language, List<AnalysisToken> tokens, this.model)
+    : tokens = List.unmodifiable(tokens);
   List<MarkEdit> changes({bool predict = false}) {
     if (language != 'la') return const [];
     return [for (final token in tokens) ..._marks(token, predict)];
@@ -169,11 +156,9 @@ class LanguageAnalysis {
   };
 }
 
-List<Reading> lookupLatin(String surface) =>
-    wordForms(surface).map(Reading.fromWord).toList();
+List<Reading> lookupLatin(String surface) => wordForms(surface).map(Reading.fromWord).toList();
 
-List<Reading> inflectLatin(String lemma) =>
-    inflections(lemma).map(Reading.fromWord).toList();
+List<Reading> inflectLatin(String lemma) => inflections(lemma).map(Reading.fromWord).toList();
 
 /// Supplied readings and choices use the UTF-16 start of the exact occurrence.
 /// Prediction offsets are UTF-8 bytes. Unaligned predictions are ignored.
@@ -207,16 +192,8 @@ LanguageAnalysis analyzePrediction(
         raw[i]['end'] as int,
         [
           if (token.classical case final c?)
-            Reading(
-              lemma: c.lemma,
-              form: c.diac,
-              pos: c.pos,
-              features: '',
-              source: 'classical',
-            ),
-          if (token.classical == null &&
-              raw[i]['lemma'] is String &&
-              raw[i]['lemma'] != '')
+            Reading(lemma: c.lemma, form: c.diac, pos: c.pos, features: '', source: 'classical'),
+          if (token.classical == null && raw[i]['lemma'] is String && raw[i]['lemma'] != '')
             Reading(
               lemma: raw[i]['lemma'] as String,
               form: token.text,
@@ -233,11 +210,7 @@ LanguageAnalysis analyzePrediction(
 
 /// The host decoder has already converted spans to UTF-16. Reconstruct the
 /// byte coordinates in one pass so both prediction paths share alignment.
-LanguageAnalysis analyzeLatinResult(
-  String text,
-  CrispNlpResult result, {
-  required String model,
-}) {
+LanguageAnalysis analyzeLatinResult(String text, CrispNlpResult result, {required String model}) {
   final raw = <Map<String, dynamic>>[];
   int cursor = 0, bytes = 0;
   for (final token in result.tokens) {
@@ -272,10 +245,7 @@ List<String> latinGenderOptions(Reading broad, Iterable<Reading> forms) {
   if (broad.feature('Case') == null || broad.feature('Number') == null) {
     return const [];
   }
-  final required = broad.features
-      .split('|')
-      .where((tag) => !tag.startsWith('Gender='))
-      .toSet();
+  final required = broad.features.split('|').where((tag) => !tag.startsWith('Gender=')).toSet();
   final result = <String>{};
   for (final form in forms) {
     if (form.lemma != broad.lemma || form.pos != broad.pos) continue;
@@ -283,18 +253,13 @@ List<String> latinGenderOptions(Reading broad, Iterable<Reading> forms) {
     if (g == null || !_specific.contains(g) || gender == 'Com' && g == 'Neut') {
       continue;
     }
-    final tags = form.features
-        .split('|')
-        .where((tag) => !tag.startsWith('Gender='))
-        .toSet();
+    final tags = form.features.split('|').where((tag) => !tag.startsWith('Gender=')).toSet();
     if (!tags.containsAll(required)) continue;
     // Some editions omit positive degree and the pronoun subclass.
     if (tags
         .difference(required)
         .any(
-          (tag) =>
-              tag != 'Degree=Pos' &&
-              !(broad.pos == 'pron' && tag.startsWith('PronType=')),
+          (tag) => tag != 'Degree=Pos' && !(broad.pos == 'pron' && tag.startsWith('PronType=')),
         )) {
       continue;
     }

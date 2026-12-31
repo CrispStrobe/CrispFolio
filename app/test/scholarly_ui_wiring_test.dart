@@ -3,6 +3,7 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
+import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -529,6 +530,255 @@ void main() {
       await tapVisible(tester, find.byKey(const ValueKey('study-view-passages')));
       await tester.pumpAndSettle();
       expect(find.text('Cross-language expressions'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'BIB-10: PassageDetails surfaces MT ↔ LXX structural divergence notice on divergent biblical refs only',
+    (tester) async {
+      final mt = PackBuilder(
+        PackInfo(
+          id: 'mt-ui',
+          title: 'Hebrew Bible Fixture',
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'MT Fixture',
+          source: 'fixture',
+          references: 'bible',
+          numbering: 'original',
+        ),
+      );
+      mt
+        ..passage('GEN.1.1')
+        ..token('בְּרֵאשִׁית', after: ' ')
+        ..token('בָּרָא')
+        ..passage('JER.46.1')
+        ..token('אֲשֶׁר', after: ' ')
+        ..token('הָיָה');
+
+      final shelf = await shelfWith([ImportResult(mt)]);
+      addTearDown(shelf.dispose);
+      final pack = await shelf.open('mt-ui');
+
+      // Non-divergent GEN.1.1 shows no LXX structural divergence banner
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('bib10-gen'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('lxx-divergence-banner')), findsNothing);
+
+      // Divergent JER.46.1 surfaces the MT ↔ LXX structural divergence banner
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('bib10-jer'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 1), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final compareTab = find.text('Compare');
+      if (compareTab.evaluate().isNotEmpty &&
+          find.byKey(const ValueKey('lxx-divergence-banner')).evaluate().isEmpty) {
+        await tester.ensureVisible(compareTab.first);
+        await tester.tap(compareTab.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const ValueKey('lxx-divergence-banner')), findsOneWidget);
+      expect(find.textContaining('MT JER 46–51 ↔ LXX JER 25:14–31:44'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage Work Concept Index ranks concepts, filters domains, and PassageText renders opt-in dotted term underlines',
+    (tester) async {
+      final storage = MemoryStorage();
+      final eth =
+          PackBuilder(
+              PackInfo(
+                id: 'ethica-de',
+                title: 'Ethik',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Pflicht', after: ' ')
+            ..token('und', after: ' ')
+            ..token('Gewissen')
+            ..passage('2')
+            ..token('Pflicht', after: ' ')
+            ..token('und', after: ' ')
+            ..token('Bewusstsein');
+
+      final shelf = await shelfWith([ImportResult(eth)], storage: storage);
+      addTearDown(shelf.dispose);
+
+      // Persist opt-in showTerms toggle through Shelf reload.
+      expect(shelf.showTerms, isFalse);
+      shelf.showTerms = true;
+      await shelf.saveSettings();
+      final reloaded = Shelf(storage, openModels: (_) => FakeModels());
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.showTerms, isTrue);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      // Launch TerminologyPage directly in Work Concept Index mode for ethica-de.
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: reloaded,
+          child: const MaterialApp(home: TerminologyPage(initialWorkId: 'ethica-de')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Concepts in this text'), findsOneWidget);
+      expect(find.text('Moral Duty / Appropriate Action'), findsOneWidget);
+      expect(find.text('2×'), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-ref-duty-kathekon-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-ref-duty-kathekon-2')), findsOneWidget);
+
+      // Filter by Philosophy of Mind domain -> keeps Consciousness, hides Duty.
+      await tapVisible(tester, find.byKey(const ValueKey('index-domain-Philosophy of Mind')));
+      await tester.pumpAndSettle();
+      expect(find.text('Consciousness / Self-Awareness'), findsOneWidget);
+      expect(find.text('Moral Duty / Appropriate Action'), findsNothing);
+
+      // Inspect term switches back to Browse mode focused on that concept.
+      await tapVisible(tester, find.byKey(const ValueKey('index-inspect-consciousness-cit')));
+      await tester.pumpAndSettle();
+      expect(find.text('Cross-language expressions'), findsOneWidget);
+
+      // PassageText renders dotted underlines for detected philosophical term spans.
+      final pack = await reloaded.open('ethica-de');
+      final hits = reloaded.terminology.conceptsInPassage(pack, 0);
+      expect(hits, hasLength(2));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: PassageText(
+              pack: pack,
+              from: pack.start(0),
+              to: pack.end(0),
+              passage: 0,
+              style: const TextStyle(fontSize: 16),
+              termHighlights: [for (final h in hits) (start: h.start, end: h.end)],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final rich = tester.widget<RichText>(find.byType(RichText));
+      final root = rich.text as TextSpan;
+      final dotted = (root.children ?? const <InlineSpan>[])
+          .whereType<TextSpan>()
+          .where(
+            (s) =>
+                s.style?.decoration == TextDecoration.underline &&
+                s.style?.decorationStyle == TextDecorationStyle.dotted,
+          )
+          .map((s) => s.text)
+          .toList();
+      expect(dotted, containsAll(['Pflicht', 'Gewissen']));
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-05: PassageDetails Cite passage dialog shows Chicago/MLA styles and explicit page evidence',
+    (tester) async {
+      final packBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat05-ui-test',
+          title: 'Quaestiones disputatae',
+          author: 'Thomas Aquinas',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Open Latin',
+          source: 'https://example.org/qd',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      packBuilder
+        ..passage('q1.a1')
+        ..token('Veritas', after: ' ')
+        ..token('est', after: ' ')
+        ..token('adaequatio');
+
+      final shelf = await shelfWith([ImportResult(packBuilder)]);
+      addTearDown(shelf.dispose);
+      final pack = await shelf.open('cat05-ui-test');
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('cat05-dialog'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final citeButton = find.byTooltip('Cite passage');
+      if (citeButton.evaluate().isNotEmpty) {
+        await tester.tap(citeButton.first);
+      } else {
+        await tester.tap(find.byTooltip('Passage actions').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Cite passage'));
+      }
+      await tester.pumpAndSettle();
+
+      final evidenceCard = find.byKey(const ValueKey('citation-page-evidence'));
+      expect(evidenceCard, findsOneWidget);
+      expect(
+        find.descendant(of: evidenceCard, matching: find.textContaining('Synthetic segmentation')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: evidenceCard,
+          matching: find.textContaining('No verified print-edition page mapping'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('copy-chicago-note')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-chicago-bib')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-mla-intext')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-mla-works')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-citation-json')), findsOneWidget);
+      expect(find.textContaining('Aquinas, Thomas. Quaestiones disputatae.'), findsWidgets);
+      expect(find.textContaining('(Aquinas sec. q1.a1)'), findsWidgets);
       expect(tester.takeException(), isNull);
     },
   );

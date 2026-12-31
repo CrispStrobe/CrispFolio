@@ -17,10 +17,11 @@ import 'reader_page.dart';
 /// extracted from installed editions, distinguish automatic suggestions from
 /// reviewed equivalents, and jump directly back to the cited passage.
 class TerminologyPage extends StatefulWidget {
-  const TerminologyPage({super.key, this.concordance, this.initialQuery = ''});
+  const TerminologyPage({super.key, this.concordance, this.initialQuery = '', this.initialWorkId});
 
   final TerminologyConcordance? concordance;
   final String initialQuery;
+  final String? initialWorkId;
 
   @override
   State<TerminologyPage> createState() => _TerminologyPageState();
@@ -49,6 +50,14 @@ class _TerminologyPageState extends State<TerminologyPage> {
   List<TerminologyComparisonHit> _compareHits = const [];
   String? _compareLoadedKey;
   int _compareGeneration = 0;
+
+  bool _indexing = false;
+  String? _indexWorkId;
+  String? _indexDomainFilter;
+  bool _indexLoading = false;
+  WorkTermProfile? _workProfile;
+  String? _indexLoadedKey;
+  int _indexGeneration = 0;
 
   bool _studying = false;
   String _studySourceLang = 'grc';
@@ -112,11 +121,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
   void initState() {
     super.initState();
     _query = widget.initialQuery.trim();
+    if (widget.initialWorkId != null && widget.initialWorkId!.isNotEmpty) {
+      _indexing = true;
+      _indexWorkId = widget.initialWorkId;
+    }
   }
 
   @override
   void dispose() {
     _scanGeneration++;
+    _compareGeneration++;
+    _indexGeneration++;
     _controller.dispose();
     super.dispose();
   }
@@ -279,6 +294,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
       _selectedId = imported.first.id;
       _loadedForId = null;
       _compareLoadedKey = null;
+      _indexLoadedKey = null;
     });
   }
 
@@ -723,6 +739,240 @@ class _TerminologyPageState extends State<TerminologyPage> {
     );
   }
 
+  Future<void> _runWorkIndex(Shelf shelf, String workId, TerminologyConcordance concordance) async {
+    final key = '$workId|${concordance.concepts.length}';
+    if (_indexLoadedKey == key) return;
+    final generation = ++_indexGeneration;
+    _indexLoadedKey = key;
+    setState(() {
+      _indexLoading = true;
+      _workProfile = null;
+    });
+    WorkTermProfile? profile;
+    try {
+      final pack = await shelf.openTransient(workId);
+      if (!mounted || _indexGeneration != generation) return;
+      profile = concordance.profileWork(pack, maxRefsPerConcept: 8);
+    } catch (_) {
+      profile = null;
+    }
+    if (!mounted || _indexGeneration != generation) return;
+    setState(() {
+      _workProfile = profile;
+      _indexLoading = false;
+    });
+  }
+
+  Widget _buildWorkIndexBody(
+    BuildContext context,
+    ThemeData theme,
+    Shelf? shelf,
+    TerminologyConcordance concordance,
+  ) {
+    final readable = _readablePacks(shelf);
+    if (shelf == null || readable.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          tr('Install an edition to index philosophical concepts.'),
+          style: theme.textTheme.bodyMedium,
+        ),
+      );
+    }
+    final ids = {for (final p in readable) p.id};
+    final workId = ids.contains(_indexWorkId) ? _indexWorkId! : readable.first.id;
+    final expectedKey = '$workId|${concordance.concepts.length}';
+    if (_indexLoadedKey != expectedKey) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_runWorkIndex(shelf, workId, concordance));
+      });
+    }
+    final loading = _indexLoading || _indexLoadedKey != expectedKey;
+    final profile = _workProfile;
+    final allEntries = profile?.entries ?? const <WorkTermProfileEntry>[];
+    final visible = [
+      for (final e in allEntries)
+        if (_indexDomainFilter == null || e.domain == _indexDomainFilter) e,
+    ];
+    final domainEntries = profile == null
+        ? const <MapEntry<String, int>>[]
+        : (profile.domainCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value)));
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: 1 + (loading ? 0 : visible.length),
+      itemBuilder: (context, index) {
+        if (index > 0) {
+          final entry = visible[index - 1];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          '${entry.passageCount}×',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              entry.label,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              entry.domain,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      TextButton(
+                        key: ValueKey('index-inspect-${entry.conceptId}'),
+                        onPressed: () => setState(() {
+                          _indexing = false;
+                          _selectedId = entry.conceptId;
+                          _loadedForId = null;
+                        }),
+                        child: Text(tr('Inspect term')),
+                      ),
+                    ],
+                  ),
+                  if (entry.matchedForms.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      entry.matchedForms.join(' · '),
+                      style: readingStyle(context, profile?.language ?? '', 14),
+                      textDirection: _isRtl(profile?.language ?? '')
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                    ),
+                  ],
+                  if (entry.sampleRefs.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        for (final ref in entry.sampleRefs)
+                          ActionChip(
+                            key: ValueKey('index-ref-${entry.conceptId}-$ref'),
+                            visualDensity: VisualDensity.compact,
+                            avatar: const Icon(Icons.menu_book_outlined, size: 14),
+                            label: Text(ref),
+                            onPressed: () => unawaited(openReader(context, workId, ref: ref)),
+                          ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<String>(
+              key: ValueKey('index-work-$workId'),
+              initialValue: workId,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: tr('Edition')),
+              items: [
+                for (final p in readable)
+                  DropdownMenuItem(
+                    value: p.id,
+                    child: Text(p.shownTitle, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() {
+                  _indexWorkId = v;
+                  _indexDomainFilter = null;
+                  _indexLoadedKey = null;
+                });
+              },
+            ),
+            const SizedBox(height: 12),
+            if (loading)
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (profile == null || profile.entries.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  tr('No registered philosophical terms found in this edition.'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+              )
+            else ...[
+              Text(
+                '${profile.entries.length} · '
+                '${profile.passagesWithTerms}/${profile.totalPassages}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (domainEntries.length > 1) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      FilterChip(
+                        key: const ValueKey('index-domain-all'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(tr('All domains')),
+                        selected: _indexDomainFilter == null,
+                        onSelected: (_) => setState(() => _indexDomainFilter = null),
+                      ),
+                      for (final d in domainEntries) ...[
+                        const SizedBox(width: 6),
+                        FilterChip(
+                          key: ValueKey('index-domain-${d.key}'),
+                          visualDensity: VisualDensity.compact,
+                          label: Text('${d.key} (${d.value})'),
+                          selected: _indexDomainFilter == d.key,
+                          onSelected: (on) =>
+                              setState(() => _indexDomainFilter = on ? d.key : null),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -730,7 +980,11 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final concordance = _activeConcordance(context);
     final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
-    if (!_comparing && !_studying && selected != null && _loadedForId != selected.id) {
+    if (!_comparing &&
+        !_studying &&
+        !_indexing &&
+        selected != null &&
+        _loadedForId != selected.id) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_scan(selected, concordance));
       });
@@ -763,15 +1017,31 @@ class _TerminologyPageState extends State<TerminologyPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(tr('Terminology concordance')),
+        title: Text(_indexing ? tr('Concepts in this text') : tr('Terminology concordance')),
         actions: [
+          if (shelf != null)
+            IconButton(
+              key: const ValueKey('toggle-work-index-mode'),
+              tooltip: tr('Concepts in this text'),
+              icon: Icon(_indexing ? Icons.menu_book_outlined : Icons.analytics_outlined),
+              onPressed: () => setState(() {
+                _indexing = !_indexing;
+                if (_indexing) {
+                  _comparing = false;
+                  _studying = false;
+                }
+              }),
+            ),
           IconButton(
             key: const ValueKey('toggle-study-mode'),
             tooltip: tr('Study terms'),
             icon: Icon(_studying ? Icons.menu_book_outlined : Icons.school_outlined),
             onPressed: () => setState(() {
               _studying = !_studying;
-              if (_studying) _comparing = false;
+              if (_studying) {
+                _comparing = false;
+                _indexing = false;
+              }
             }),
           ),
           if (shelf != null)
@@ -781,7 +1051,10 @@ class _TerminologyPageState extends State<TerminologyPage> {
               icon: Icon(_comparing ? Icons.menu_book_outlined : Icons.compare_arrows),
               onPressed: () => setState(() {
                 _comparing = !_comparing;
-                if (_comparing) _studying = false;
+                if (_comparing) {
+                  _studying = false;
+                  _indexing = false;
+                }
               }),
             ),
           IconButton(
@@ -799,7 +1072,9 @@ class _TerminologyPageState extends State<TerminologyPage> {
             ),
         ],
       ),
-      body: _studying
+      body: _indexing
+          ? _buildWorkIndexBody(context, theme, shelf, concordance)
+          : _studying
           ? _buildStudyBody(context, theme, concordance)
           : _comparing
           ? _buildCompareBody(context, theme, shelf, concordance)

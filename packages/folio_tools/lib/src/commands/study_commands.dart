@@ -1242,6 +1242,175 @@ final List<Command> _studyCommands = [
           '${r['unalignedCount']} unaligned, ${r['readerEditedCount']} reader-edited)';
     },
   ),
+  Command(
+    'lxx',
+    'septuagint_correspondences',
+    'Inspects documented MT ↔ LXX structural divergences (Jeremiah, Exodus 35–40, Proverbs 24–31, '
+        'Psalms, Job, Esther, Daniel) or extracts bidirectional Hebrew ↔ Greek Septuagint lexical '
+        'correspondences across installed MT and LXX packs, separating editorial/Strong alignment '
+        'from automatic links and verse co-occurrence (BIB-10).',
+    const [
+      Param('book', 'USFM book code or verse reference (e.g. JER, JER.46.1, PSA.10.1)'),
+      Param('lxx_ref', 'yes: interpret book/ref using LXX chapter numbering', fallback: 'no'),
+      Param('hebrew', 'Id of an installed Hebrew Bible (MT) pack'),
+      Param('greek', 'Id of an installed Greek Septuagint (LXX) pack'),
+      Param('query', 'Hebrew/Greek word, lemma, or Strong’s number (e.g. חֶסֶד, ἔλεος, H2617)'),
+      Param('direction', 'he_to_grc or grc_to_he', fallback: 'he_to_grc'),
+      Param(
+        'cooccurrence',
+        'yes: fall back to unaligned verse co-occurrence when no word links exist',
+        fallback: 'yes',
+      ),
+      Param('limit', 'Maximum sample attestations per rendering', type: 'integer', fallback: 10),
+    ],
+    _lxx,
+    (r) {
+      if (r.containsKey('renderings')) {
+        final renderings = _list(r, 'renderings');
+        final header =
+            '${r['query']} (${r['direction']}, ${r['hebrewEditionId']} ↔ ${r['greekEditionId']}): '
+            '${r['alignedPassages']}/${r['totalMatchedPassages']} aligned passages, '
+            '${r['unmatchedPassages']} unmatched, ${r['divergentPassages']} structurally divergent';
+        if (renderings.isEmpty) return '$header\nNo correspondences found.';
+        return [
+          header,
+          for (final g in renderings)
+            '  ${'${g['count']}'.padLeft(4)}  ${g['targetLemma']}  '
+                '(${((g['share'] as num) * 100).toStringAsFixed(1)}%, '
+                'editorial:${g['editorialCount']} auto:${g['automaticCount']} cooc:${g['cooccurrenceCount']})',
+        ].join('\n');
+      }
+      final divs = _list(r, 'divergences');
+      if (divs.isEmpty) return 'No documented MT ↔ LXX structural divergences for this reference.';
+      return [
+        for (final d in divs)
+          '${d['book']} [${d['kind']}] MT ${d['mtRange']} ↔ LXX ${d['lxxRange']}\n  ${d['summary']}',
+      ].join('\n');
+    },
+  ),
+  Command(
+    'dependence',
+    'search_dependence',
+    'Combines cross-edition lemma concordances with contiguous verbatim quotation detection and '
+        'IDF-weighted non-contiguous paraphrase candidate search across installed editions (MED-33).',
+    const [
+      Param('query', 'Lemma(s) or word(s) to search, comma-separated', required: true),
+      Param('text', 'Citing edition id(s), comma-separated; omit for all installed editions'),
+      Param('source', 'Source edition id(s), comma-separated; omit for all installed editions'),
+      Param('match_all', 'yes: require every query lemma in the same passage', fallback: 'no'),
+      Param('min_tokens', 'Minimum contiguous quotation tokens', type: 'integer', fallback: 4),
+      Param(
+        'min_lemmas',
+        'Minimum shared content lemmas for paraphrases',
+        type: 'integer',
+        fallback: 3,
+      ),
+      Param('limit', 'Maximum hits/candidates per edition or pair', type: 'integer', fallback: 25),
+    ],
+    _dependence,
+    (r) {
+      final hits = _list(r, 'concordanceHits');
+      final quotes = _list(r, 'quotations');
+      final paras = _list(r, 'paraphrases');
+      return [
+        'Searched ${r['editionsSearched']} edition(s): ${hits.length} lemma hit(s), '
+            '${quotes.length} verbatim quotation(s), ${paras.length} paraphrase candidate(s) (unreviewed)',
+        if (quotes.isNotEmpty) 'Verbatim quotations:',
+        for (final q in quotes.take(10))
+          '  ${q['citingEditionId']} ${q['citingRef']} → ${q['sourceEditionId']} ${q['sourceRef']} '
+              '(${q['sharedTokens']} tokens)',
+        if (paras.isNotEmpty) 'Paraphrase candidates (unreviewed):',
+        for (final p in paras.take(10))
+          '  ${p['citingEditionId']} ${p['citingRef']} → ${p['sourceEditionId']} ${p['sourceRef']} '
+              '(${p['sharedLemmaCount']} lemmas: ${(p['sharedLemmas'] as List).join(', ')})',
+      ].join('\n');
+    },
+  ),
+  Command(
+    'marks-evidence',
+    'diacritic_evidence',
+    'Measures grammatical case endings separately from visible lexical final marks and editorial/'
+        'generated/reviewed mark provenance on an edition, or filters the installed library by '
+        'century, genre, author, transcription provenance, and language (EVD-03).',
+    const [
+      Param(
+        'text',
+        'Edition id to audit for diacritic/case-ending evidence; omit to filter library',
+      ),
+      Param('language', 'Filter catalogue by language code (e.g. ar, he, la, grc)'),
+      Param('author', 'Filter catalogue by author substring'),
+      Param(
+        'genre',
+        'Filter catalogue by inferred genre (scripture, philosophy, commentary, etc.)',
+      ),
+      Param('century_min', 'Minimum CE century (negative for BCE)', type: 'integer'),
+      Param('century_max', 'Maximum CE century (negative for BCE)', type: 'integer'),
+      Param(
+        'transcription',
+        'Filter by transcription provenance: ocr, diplomatic, critical, manual',
+      ),
+    ],
+    _marksEvidence,
+    (r) {
+      if (r.containsKey('metrics')) {
+        final m = r['metrics']! as Json;
+        return '${r['editionId']} (${m['totalWords']} words): '
+            'editorial=${m['editorialMarkedWords']}, generated=${m['generatedMarkedWords']}, '
+            'reviewed=${m['reviewedMarkedWords']}, unmarked=${m['unmarkedWords']}; '
+            'caseEndings=${m['grammaticalCaseEndingCount']}, '
+            'visibleFinal=${m['visibleFinalMarkCount']} '
+            '(lexicalFinal=${m['lexicalFinalMarkCount']}), internal=${m['internalMarkCount']}';
+      }
+      final editions = _list(r, 'editions');
+      if (editions.isEmpty) return 'No installed editions matched the catalogue filter.';
+      return [
+        '${editions.length} matching edition(s):',
+        for (final e in editions)
+          '  ${e['id']} (${e['language']}, ${e['genre']}, ${e['transcription']}'
+              '${e['century'] != null ? ', c. ${e['century']}' : ''}) — ${e['title']}',
+      ].join('\n');
+    },
+  ),
+  Command(
+    'citation',
+    'format_citation',
+    'Formats a passage citation in Chicago (note & bibliography), MLA (in-text & works cited), '
+        'and JSON with explicit page-evidence classification (print page vs. scan image vs. '
+        'canonical passage vs. synthetic segmentation), omitting unverified printed pagination '
+        'with an explicit explanation (CAT-05).',
+    const [
+      _text,
+      Param('ref', 'Starting passage reference', required: true),
+      Param('end_ref', 'Optional ending passage reference for a range'),
+      Param(
+        'style',
+        'all, chicago_note, chicago_bibliography, mla_in_text, or mla_works_cited',
+        fallback: 'all',
+      ),
+      Param('native_title', 'Optional reviewed native-script title to include'),
+      Param('transliterated_title', 'Optional reviewed transliterated title to include'),
+    ],
+    _citation,
+    (r) {
+      final styles = r['styles']! as Json;
+      final selected = r['selectedStyle'] as String?;
+      final ev = r['pageEvidence']! as Json;
+      final lines = <String>[
+        if (selected != null && styles.containsKey(selected))
+          styles[selected]! as String
+        else ...[
+          'Chicago (note): ${styles['chicagoNote']}',
+          'Chicago (bibliography): ${styles['chicagoBibliography']}',
+          'MLA (in-text): ${styles['mlaInText']}',
+          'MLA (works cited): ${styles['mlaWorksCited']}',
+        ],
+        'Page evidence: ${ev['label']}'
+            '${(ev['labels'] as List).isEmpty ? '' : ' (${(ev['labels'] as List).join(', ')})'}',
+        if (ev['omissionReason'] case final String reason) 'Note: $reason',
+      ];
+      return lines.join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1637,5 +1806,178 @@ Future<Json> _alignmentExport(Library library, Json a) async {
     'manyToManyCount': doc.manyToManyCount,
     'unalignedCount': doc.unalignedCount,
     'readerEditedCount': doc.readerEditedCount,
+  };
+}
+
+Future<Json> _lxx(Library library, Json a) async {
+  final hebrewId = (a['hebrew'] as String? ?? '').trim();
+  final greekId = (a['greek'] as String? ?? '').trim();
+  final query = (a['query'] as String? ?? '').trim();
+  if (hebrewId.isNotEmpty || greekId.isNotEmpty || query.isNotEmpty) {
+    if (hebrewId.isEmpty || greekId.isEmpty || query.isEmpty) {
+      throw UserError(
+        'Lexical correspondence lookup requires hebrew, greek, and query '
+        '(or pass only book to list MT ↔ LXX structural divergences).',
+      );
+    }
+    final hebrew = await library.open(hebrewId);
+    final greek = await library.open(greekId);
+    final dirRaw = (a['direction'] as String? ?? 'he_to_grc').trim().toLowerCase();
+    final direction = switch (dirRaw) {
+      'he_to_grc' || 'hebrew_to_greek' => SeptuagintDirection.hebrewToGreek,
+      'grc_to_he' || 'greek_to_hebrew' => SeptuagintDirection.greekToHebrew,
+      _ => throw UserError('Unknown direction "$dirRaw": use he_to_grc or grc_to_he'),
+    };
+    final cooc = (a['cooccurrence'] as String? ?? 'yes').trim().toLowerCase() != 'no';
+    final limit = (a['limit'] as int? ?? 10).clamp(1, 100);
+    final result = extractSeptuagintCorrespondences(
+      hebrew: hebrew,
+      greek: greek,
+      query: query,
+      direction: direction,
+      allowVerseCooccurrenceFallback: cooc,
+      maxAttestationsPerRendering: limit,
+    );
+    return result.toJson();
+  }
+  final book = (a['book'] as String? ?? '').trim();
+  final isLxx = (a['lxx_ref'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+  final divs = book.isEmpty
+      ? septuagintDivergences
+      : septuagintDivergencesForRef(book, isLxx: isLxx);
+  return {
+    if (book.isNotEmpty) 'book': book,
+    'isLxx': isLxx,
+    'divergences': [for (final d in divs) d.toJson()],
+  };
+}
+
+Future<Json> _dependence(Library library, Json a) async {
+  final queries = [
+    for (final q in (a['query'] as String? ?? '').split(','))
+      if (q.trim().isNotEmpty) q.trim(),
+  ];
+  if (queries.isEmpty) {
+    throw UserError('Specify at least one lemma or word in query.');
+  }
+  Future<List<Pack>> loadIds(String? raw) async {
+    final ids = [
+      for (final id in (raw ?? '').split(','))
+        if (id.trim().isNotEmpty) id.trim(),
+    ];
+    if (ids.isEmpty) {
+      return [for (final info in library.packs) await library.open(info.id)];
+    }
+    return [for (final id in ids) await library.open(id)];
+  }
+
+  final citing = await loadIds(a['text'] as String?);
+  final sources = await loadIds(a['source'] as String?);
+  final matchAll = (a['match_all'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+  final minTokens = (a['min_tokens'] as int? ?? 4).clamp(2, 20);
+  final minLemmas = (a['min_lemmas'] as int? ?? 3).clamp(2, 20);
+  final limit = (a['limit'] as int? ?? 25).clamp(1, 200);
+  final result = searchLemmaQuotationsAndParaphrases(
+    citingEditions: citing,
+    sourceEditions: sources,
+    queries: queries,
+    matchAllQueries: matchAll,
+    minQuotationTokens: minTokens,
+    minParaphraseLemmas: minLemmas,
+    maxHitsPerEdition: limit,
+    maxQuotationsPerPair: limit,
+    maxParaphrasesPerPair: limit,
+  );
+  return result.toJson();
+}
+
+Future<Json> _marksEvidence(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    final metrics = measureDiacriticEvidence(pack);
+    return {'editionId': pack.info.id, 'language': pack.info.language, 'metrics': metrics.toJson()};
+  }
+  final transRaw = (a['transcription'] as String? ?? '').trim().toLowerCase();
+  final transcription = transRaw.isEmpty
+      ? null
+      : switch (transRaw) {
+          'ocr' => TranscriptionKind.ocr,
+          'diplomatic' => TranscriptionKind.diplomatic,
+          'critical' => TranscriptionKind.critical,
+          'manual' => TranscriptionKind.manual,
+          _ => throw UserError(
+            'Unknown transcription "$transRaw": use ocr, diplomatic, critical, or manual',
+          ),
+        };
+  final filter = CatalogueEvidenceFilter(
+    language: (a['language'] as String?)?.trim(),
+    authorQuery: (a['author'] as String?)?.trim(),
+    genre: (a['genre'] as String?)?.trim(),
+    centuryMin: a['century_min'] as int?,
+    centuryMax: a['century_max'] as int?,
+    transcription: transcription,
+  );
+  final matched = filterCatalogueEvidence(library.packs, filter);
+  return {
+    'editions': [
+      for (final info in matched)
+        {
+          'id': info.id,
+          'title': info.title,
+          'author': info.author ?? '',
+          'language': info.language,
+          'genre': inferGenre(info),
+          'century': inferCentury(info),
+          'transcription': inferTranscriptionKind(info).name,
+          'licence': info.licence.id,
+        },
+    ],
+  };
+}
+
+Future<Json> _citation(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final startRef = (a['ref'] as String? ?? '').trim();
+  final endRef = (a['end_ref'] as String? ?? '').trim();
+  final startMatches = pack.resolve(startRef);
+  if (startMatches.isEmpty) {
+    throw UserError('No passage "$startRef" in ${pack.info.id}');
+  }
+  final first = startMatches.first;
+  var last = startMatches.last;
+  if (endRef.isNotEmpty) {
+    final endMatches = pack.resolve(endRef);
+    if (endMatches.isEmpty) {
+      throw UserError('No passage "$endRef" in ${pack.info.id}');
+    }
+    last = endMatches.last;
+    if (last < first) {
+      throw UserError('Ending reference "$endRef" precedes "$startRef"');
+    }
+  }
+  final styleRaw = (a['style'] as String? ?? 'all').trim().toLowerCase();
+  final selectedStyle = switch (styleRaw) {
+    '' || 'all' => null,
+    'chicago_note' => 'chicagoNote',
+    'chicago_bibliography' => 'chicagoBibliography',
+    'mla_in_text' => 'mlaInText',
+    'mla_works_cited' => 'mlaWorksCited',
+    _ => throw UserError(
+      'Unknown style "$styleRaw": use all, chicago_note, chicago_bibliography, '
+      'mla_in_text, or mla_works_cited',
+    ),
+  };
+  final nativeTitle = (a['native_title'] as String?)?.trim();
+  final transliteratedTitle = (a['transliterated_title'] as String?)?.trim();
+  final citation = EditionCitation.passages(pack, first, last);
+  return {
+    ...citation.toJson(
+      nativeTitle: (nativeTitle == null || nativeTitle.isEmpty) ? null : nativeTitle,
+      transliteratedTitle: (transliteratedTitle == null || transliteratedTitle.isEmpty)
+          ? null
+          : transliteratedTitle,
+    ),
+    'selectedStyle': ?selectedStyle,
   };
 }
