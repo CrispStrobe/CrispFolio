@@ -2,7 +2,7 @@
 """Propose same-print scan correspondences and a disagreement queue."""
 
 import argparse
-from collections import Counter
+from collections import Counter, defaultdict
 import json
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -82,6 +82,43 @@ def candidates(base, witness, offset, radius, anchors, min_score, min_gap):
     return results
 
 
+def reordered_candidates(base, witness, min_score, min_gap):
+    by_shingle = defaultdict(list)
+    for scan, (keys, _) in witness.items():
+        for key in keys:
+            by_shingle[key].append(scan)
+    forward, reverse = {}, defaultdict(list)
+    for scan, (keys, _) in base.items():
+        counts = Counter()
+        for key in keys:
+            counts.update(by_shingle.get(key, ()))
+        ranked = []
+        for target, overlap in counts.items():
+            score = overlap / (len(keys) + len(witness[target][0]) - overlap)
+            ranked.append((score, target))
+            best = reverse[target]
+            best.append((score, scan))
+            best.sort(reverse=True)
+            del best[2:]
+        forward[scan] = sorted(ranked, reverse=True)[:2]
+
+    def clear(ranked):
+        return ranked and ranked[0][0] >= min_score and (
+            ranked[0][0] - (ranked[1][0] if len(ranked) > 1 else 0) >= min_gap
+        )
+
+    results = {}
+    for scan, ranked in forward.items():
+        score, target = ranked[0] if ranked else (0, None)
+        back = reverse[target] if target is not None else []
+        if clear(ranked) and clear(back) and back[0][1] == scan:
+            results[scan] = {'scan': target, 'status': 'candidate', 'score': round(score, 4)}
+        else:
+            results[scan] = {'scan': None, 'status': 'unresolved', 'best_candidate': target,
+                             'score': round(score, 4)}
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base', type=Path)
@@ -92,6 +129,8 @@ def main():
     parser.add_argument('--radius', type=int, default=8)
     parser.add_argument('--min-page-score', type=float, default=0.48)
     parser.add_argument('--min-score-gap', type=float, default=0.08)
+    parser.add_argument('--allow-reordered', action='store_true',
+                        help='Use reciprocal matches without assuming the scan sequences ascend together')
     args = parser.parse_args()
     if not 0 < args.min_page_score <= 1 or not 0 <= args.min_score_gap <= 1 or args.radius < 1:
         parser.error('Use page-score thresholds in [0, 1] and a positive search radius')
@@ -109,8 +148,12 @@ def main():
             parser.error(f'Missing or duplicate witness {name}')
         anchors = {int(scan): (pair['scan'], pair['printed_folio'])
                    for scan, pair in known.get(name, {}).items()}
-        comparison[name] = candidates(
-            base, pages, int(offset), args.radius, anchors, args.min_page_score, args.min_score_gap,
+        if args.allow_reordered and anchors:
+            parser.error('Use the anchored ordered comparison when applying reviewed scan pairs')
+        comparison[name] = (
+            reordered_candidates(base, pages, args.min_page_score, args.min_score_gap)
+            if args.allow_reordered else
+            candidates(base, pages, int(offset), args.radius, anchors, args.min_page_score, args.min_score_gap)
         )
         others[name] = pages
     args.output.mkdir(parents=True, exist_ok=True)
@@ -140,7 +183,7 @@ def main():
                     }, ensure_ascii=False) + '\n')
     report = {'base': base_name, 'counts': counts, 'comparison': comparison, 'line_outcomes': outcomes,
               'matching': {'radius': args.radius, 'min_page_score': args.min_page_score,
-                           'min_score_gap': args.min_score_gap}}
+                           'min_score_gap': args.min_score_gap, 'allow_reordered': args.allow_reordered}}
     (args.output / 'scan-crosswalk.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'counts': counts, 'line_outcomes': outcomes}, indent=2))
 
