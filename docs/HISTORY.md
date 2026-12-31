@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Indexed [both ETH Georges volumes](../tool/georges1843/README.md#search-both-ocr-volumes-locally) for local review. Verified 1,944 page IDs, 275,018 OCR lines and 22 separate source anchors. The uncorrected search matched 19 sample keys at their exact lines.
+
 - Added 22 [Georges 1843 entries](../tool/georges1843/README.md) from both ETH volumes to the Latin dictionary menu. Verified the German reading of *creavit* in the word pane. Kept the later edition external after checking the [available grants](LEXICON_SOURCES.md).
 - Added direct, private import of Dictan FDB v3 and DictUnifier Body.data files and zipped Mac dictionary bundles. Checked the full UZH file through the Dart pack builder and all three Mac dictionaries through the record parser.
 
