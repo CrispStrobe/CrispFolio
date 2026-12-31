@@ -674,7 +674,7 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
   }
   final authority = _searchAuthority(query);
   if (authority != null) {
-    return works.where((w) => _searchAuthority(w.author ?? '')?.id == authority.id);
+    return works.where((w) => _sourceAuthority(w.author ?? '')?.id == authority.id);
   }
   final words = _searchWords(query);
   if (words.isEmpty) return works;
@@ -684,10 +684,11 @@ Iterable<Work> worksWith(Iterable<Work> works, String query) {
 List<String> _searchWords(String query) =>
     plainName(query).split(' ').where((word) => word.isNotEmpty).toList(growable: false);
 
-// Cache authority lookups by source name. These are reviewed aliases, not fuzzy
-// author merges. Preserve the credited source spelling in Work/PackInfo.
-final _searchAuthors = <String, List<String>>{};
-final _searchTitles = <(String, String), List<String>>{};
+// Cache authority lookups and repeated normalized labels by credited source
+// name. User queries still use the uncached authority lookup. No fuzzy merges.
+final _searchAuthors = <String, String>{};
+final _searchTitles = <(String, String), String>{};
+final _sourceAuthorities = <String, ScholarlyAuthorRecord?>{};
 final _searchAuthorities = <String, ScholarlyAuthorRecord>{
   for (final record in canonicalScholarlyAuthors)
     for (final name in record.allNames)
@@ -697,23 +698,29 @@ ScholarlyAuthorRecord? _searchAuthority(String name) => isAmbiguousShortAuthorNa
     ? null
     : _searchAuthorities[plainName(knownAuthor(name))] ?? _searchAuthorities[plainName(name)];
 
-List<String> _authorSearchNames(String name) => _searchAuthors.putIfAbsent(name, () {
-  final authority = _searchAuthority(name);
-  return [
+ScholarlyAuthorRecord? _sourceAuthority(String name) =>
+    _sourceAuthorities.putIfAbsent(name, () => _searchAuthority(name));
+
+String _authorSearchText(String name) => _searchAuthors.putIfAbsent(name, () {
+  final authority = _sourceAuthority(name);
+  return plainName([
     name,
     knownAuthor(name),
     ...authorAliases(name),
     if (authority != null) ...authority.allNames,
-  ];
+  ].join(' '));
 });
+
+String _titleSearchText(String name, String title) => _searchTitles.putIfAbsent(
+  (name, title),
+  () => plainName([
+    title,
+    if (_sourceAuthority(name) != null) ...allWorkSearchVariants(name, title),
+  ].join(' ')),
+);
 
 String _workSearchText(Work w) {
   final name = w.author ?? '';
-  final names = _authorSearchNames(name);
-  final titleVariants = _searchTitles.putIfAbsent((
-    name,
-    w.title,
-  ), () => _searchAuthority(name) == null ? const [] : allWorkSearchVariants(name, w.title));
   final translator = translatorOf(
     id: w.id,
     language: w.language,
@@ -721,16 +728,19 @@ String _workSearchText(Work w) {
     edition: w.edition,
     credit: w.credit,
   );
+  // All fields were previously joined with spaces before normalization.
+  // Normalizing them independently allows frequent names, editions and titles
+  // to reuse the existing plainName cache; joining nonempty fields preserves
+  // the exact word boundaries, order and prefix matching semantics.
   final fields = [
-    ...names,
-    w.title,
-    ...titleVariants,
-    w.edition ?? '',
-    w.id,
-    translator ?? '',
-    if (w.id.startsWith('alcorpus-')) w.credit ?? '',
+    _authorSearchText(name),
+    _titleSearchText(name, w.title),
+    plainName(w.edition ?? ''),
+    plainName(w.id),
+    plainName(translator ?? ''),
+    if (w.id.startsWith('alcorpus-')) plainName(w.credit ?? ''),
   ];
-  return ' ${plainName(fields.join(' '))}';
+  return ' ${fields.where((s) => s.isNotEmpty).join(' ')}';
 }
 
 /// A page-local inverted prefix index. Build it once per immutable source
@@ -739,7 +749,7 @@ String _workSearchText(Work w) {
 class WorkSearchIndex {
   WorkSearchIndex(Iterable<Work> works) : _works = List<Work>.unmodifiable(works) {
     for (final (i, work) in _works.indexed) {
-      if (_searchAuthority(work.author ?? '') case final authority?) {
+      if (_sourceAuthority(work.author ?? '') case final authority?) {
         (_authorPostings[authority.id] ??= []).add(i);
       }
       for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {

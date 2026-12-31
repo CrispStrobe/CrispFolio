@@ -130,7 +130,7 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
         reading_ids = sorted(set(reader_by_path.get(path, [])))
         mapped += bool(reading_ids)
         by_work.setdefault(key, []).append([
-            v["id"], path, v.get("language"), v.get("licence"), v.get("format"),
+            v["id"], path, v.get("language"), v.get("licence"), effective_format(v),
             v.get("bytes"), reading_ids, f'{key}/{v.get("source", "")}',
             statuses.get(path, "reader-mapped" if reading_ids else "unclassified"), v.get("quality"),
         ])
@@ -172,6 +172,21 @@ FALLBACK_LICENCES = {
 }
 
 
+def effective_format(v):
+    """Correct a known ingest metadata defect, not arbitrary extension guesses.
+
+    The Christian Open Library EEBO-TCP acquisition labels raw TEI P5 XML
+    as "txt". The exact source ID, documented XML quality and native XML
+    filename must all agree. Keep source records and payload hashes unchanged.
+    """
+    form = str(v.get("format") or "").lower()
+    if (form == "txt" and v.get("source") == "eebo-tcp"
+            and re.search(r"/[a-z]{2,3}-a\d+\.xml$", v.get("path") or "", re.I)
+            and "tei p5 xml" in str(v.get("quality") or "").lower()):
+        return "xml"
+    return form
+
+
 def dataset_parser(v):
     """Select only known textual payload formats; never infer arbitrary XML/JSON.
 
@@ -180,7 +195,7 @@ def dataset_parser(v):
     must retain its page/line evidence through the dedicated importer.
     """
     path = v.get("path") or ""
-    form = (v.get("format") or "").lower()
+    form = effective_format(v)
     source = v.get("source") or ""
     quality = str(v.get("quality") or "").lower()
     if form == "txt" and path.endswith(".txt"):
@@ -285,7 +300,7 @@ def reader_gap_ledger(authors, works, sources, variants, reader, reviewed=None):
     ledger = []
     for v in variants:
         path = v.get("path") or ""
-        form = str(v.get("format", "")).lower()
+        form = effective_format(v)
         siblings = by_edition[(v["author"], v["work"], v["source"], v.get("language"))]
         if form in SCAN_FORMATS:
             status = "facsimile-with-reader" if siblings else "facsimile-needs-text"
@@ -305,7 +320,8 @@ def reader_gap_ledger(authors, works, sources, variants, reader, reviewed=None):
         ledger.append({"id": v["id"], "path": path, "author": v["author"], "work": v["work"],
                        "source": v["source"], "language": v.get("language"), "format": form,
                        "licence": v.get("licence"), "bytes": v.get("bytes"),
-                       "quality": v.get("quality"), "status": status, "relatedReaderPaths": siblings})
+                       "quality": v.get("quality"), "status": status, "relatedReaderPaths": siblings,
+                       **({"declaredFormat": v.get("format")} if form != str(v.get("format") or "").lower() else {})})
     return ledger
 
 
@@ -355,6 +371,9 @@ def build(site, commit, revision):
     ledger = reader_gap_ledger(authors, works, sources, variants, reader)
     catalog = compact_catalog(authors, works, variants, reader, revision, sources=sources, ledger=ledger)
     catalog["counts"]["genericEtextReaders"] = len(extra)
+    corrected = {r["path"] for r in ledger if r.get("declaredFormat") == "txt" and r["format"] == "xml"}
+    catalog["counts"]["correctedFormatVariants"] = len(corrected)
+    catalog["counts"]["correctedFormatReaders"] = len(corrected & reader_path_set(reader))
     assets = site / "assets"
     assets.mkdir(parents=True, exist_ok=True)
     reader_data = (f"crispfolio-reader-index-v2\t{commit}\t{revision}\n" +

@@ -80,6 +80,29 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertIsNone(parser('ar-wikitext.txt', 'txt', 'wikisource-ws-ar-1', 'transcription'))
         self.assertIsNone(parser('scan.pdf', 'pdf', 'eebo-tcp', 'TEI P5 XML'))
 
+    def test_mislabelled_eebo_xml_is_admitted_by_existing_tei_gate(self):
+        authors = [{"id": "a", "name": "Author"}]
+        works = [{"id": "a/w", "title": "Work"}]
+        sources = [{"id": "a/w/eebo-tcp", "title": "EEBO", "licence": "CC0-1.0",
+                    "rights": {"basis": "TCP CC0"}}]
+        v = dict(id="eebo", author="a", work="w", source="eebo-tcp",
+                 path="authors/a/works/w/eebo-tcp/en-a28927.xml", format="txt",
+                 language="en", licence="CC0-1.0", bytes=100, sha256="f"*64,
+                 credit="TCP", quality="TEI P5 XML (EEBO-TCP keyboarded transcription)")
+        rows = additional_reader_rows(authors, works, sources, [v], [], "a"*40, {})
+        self.assertEqual(len(rows), 1)
+        self.assertEqual(rows[0][1].split("\t")[-1], "tei-cited")
+        ledger = reader_gap_ledger(authors, works, sources, [v], rows, {})
+        self.assertEqual((ledger[0]["status"], ledger[0]["format"], ledger[0]["declaredFormat"]),
+                         ("reader-mapped", "xml", "txt"))
+        catalog = compact_catalog(authors, works, [v], rows, "a"*40, sources, ledger)
+        self.assertEqual(catalog["works"][0][4][0][4], "xml")
+        self.assertIsNone(dataset_parser(dict(v, source="unreviewed")))
+        self.assertIsNone(dataset_parser(dict(v, quality="plain text")))
+        self.assertIsNone(dataset_parser(dict(v, path=v["path"].replace("a28927", "unknown"))))
+        self.assertFalse(additional_reader_rows(authors, works, sources,
+                                                [dict(v, licence="unknown")], [], "a"*40, {}))
+
     def test_reviewed_openiti_reading_only_with_exact_tier_b_source(self):
         reviewed = reviewed_openiti()
         path, item = next((p, r) for p, r in reviewed.items() if r["author"] == "al-farabi")

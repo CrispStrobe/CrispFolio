@@ -1,5 +1,10 @@
 name: Compact oversized ALTO and remaining source markup
 on:
+  push:
+    branches: [codex/etext-current-index]
+    paths:
+      - 'tool/compact_alto_readings.py'
+      - '.github/workflows/compact-alto-readings.yml'
   workflow_dispatch:
     inputs:
       limit:
