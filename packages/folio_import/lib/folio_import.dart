@@ -98,3 +98,4 @@ export 'src/vn_links.dart';
 export 'src/words_lexicon.dart';
 export 'src/vetera_novis.dart' show importVeteraNovis;
 export 'src/wroot_evidence.dart';
+export 'src/text_fabric.dart';

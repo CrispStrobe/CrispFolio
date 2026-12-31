@@ -18,6 +18,7 @@ export 'src/contribution.dart';
 export 'src/compact_lexical_assets.dart';
 export 'src/compact_lexical_examples.dart';
 export 'src/corpus.dart';
+export 'src/corpus_doc.dart';
 export 'src/corrections.dart';
 export 'src/crisp_nlp.dart';
 export 'src/download.dart';
