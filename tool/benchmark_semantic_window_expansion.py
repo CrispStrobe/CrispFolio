@@ -31,18 +31,37 @@ BRACKET_GRID=tuple(product(('both','either'),(2,3),(.76,.80),(.76,.80),(.25,.45)
 VETO_GRID=tuple(product(('neither','no_e5','no_mini'),(.15,.30,.45,.60),(.05,.10,.20,.30)))
 
 
+def development_receipt_digest(raw):
+    """Original pretty-JSON freeze identity, independent of whitespace only.
+
+    The development grid was compacted on main to stay below the repository
+    data-file limit. Reconstitute its original serializer, preserving key
+    order and values. Reject duplicate keys and nonfinite JSON constants;
+    other (raw-byte) input/receipt fingerprints are unchanged.
+    """
+    def unique(pairs):
+        obj={}
+        for k,v in pairs:
+            if k in obj:raise ValueError('Duplicate development receipt key: '+k)
+            obj[k]=v
+        return obj
+    def invalid(value):raise ValueError('Nonfinite development receipt value: '+value)
+    obj=json.loads(raw,object_pairs_hook=unique,parse_constant=invalid)
+    return digest((json.dumps(obj,indent=2,allow_nan=False)+'\n').encode())
+
+
 def record(docs,groups,pins,period=prior.PERIOD,unknown=(frozenset(),frozenset())):
     ids=[{},{}];null=[set(),set()];opposite=[{},{}]
     for k,g in enumerate(groups):
         for d in (0,1):
             for i in g[d]:
-                require(i not in ids[d],'Overlapping reference');ids[d][i]=k;opposite[d][i]=len(g[1-d])
+                require(i not in ids[d],'Overlapping reference');ids[d][i]=k;opposite[d][i]=0 if i in unknown[d] else len(g[1-d])
                 if not g[1-d] and i not in unknown[d]:null[d].add(i)
     require(all(set(ids[d])==set(range(len(docs[d]))) for d in (0,1)),'Incomplete coverage')
     p=[{i//prior.WIDTH:list(range(i,min(i+prior.WIDTH,len(doc)))) for i in range(0,len(doc),prior.WIDTH)} for doc in docs]
     selected=[sorted({0,max(pp)}|{g for g in pp if g%period==0}|{i//prior.WIDTH for i in null[d]}) for d,pp in enumerate(p)]
     return dict(docs=docs,ids=ids,null=null,unknown=list(unknown),opposite=opposite,panels=p,selected=selected,pins=pins,
-                counts=dict(groups=len(groups),units=list(map(len,docs)),multiGroups=sum(all(g) and sum(map(len,g))>2 for g in groups),nullGroups=sum(not all(g) for g in groups)-sum(map(len,unknown)),nullUnits=list(map(len,null)),unknownUnits=list(map(len,unknown)),sampledPanels=list(map(len,selected)),sampledUnits=[sum(len(p[d][g]) for g in selected[d]) for d in (0,1)]))
+                counts=dict(groups=len(groups),units=list(map(len,docs)),multiGroups=sum(all(g) and sum(map(len,g))>2 for g in groups),nullGroups=sum(not all(g) and not any(i in unknown[d] for d in (0,1) for i in g[d]) for g in groups),nullUnits=list(map(len,null)),unknownUnits=list(map(len,unknown)),sampledPanels=list(map(len,selected)),sampledUnits=[sum(len(p[d][g]) for g in selected[d]) for d in (0,1)]))
 
 
 def ces_records(source,stage):
@@ -221,7 +240,7 @@ def select(cs,first=False):
     return best(vv,vk),best(aa,ak),{'veto':best(cv,vk),'addition':best(ca,ak)},grid
 
 
-def prepare(records,plan,extra,args,gp,rp):
+def prepare(records,plan,extra,args,gp,rp,return_context=False):
     # Old vector inputs and quantized batching order exactly preserved.
     views,short,over=prior.views_for(records,plan,args.e5);e5,mini,a=vectors(views,over,args.e5,args.minilm,args.cache,args.threads);a['contextViewsShortened']=short
     dev=all_views({w:load_leaves(args.alibi,w) for w in DEVELOPMENT});seen={norm(t) for g in dev.values() for chunk in g.values() for side in chunk for t in side[0]}
@@ -230,7 +249,8 @@ def prepare(records,plan,extra,args,gp,rp):
     original=prior.evaluate(records,cs[:len(plan)],gp,rp) if not any(r.get('unknown',[set(),set()])[0] or r.get('unknown',[set(),set()])[1] for r in records.values()) else None
     expanded=[(w,g,d,n,full_pool(records,w,g,d,n,L)) for w,g,d,n,L in plan+extra]
     view2,short2,over2=prior.views_for(records,expanded,args.e5);e5,mini,b=vectors(view2,over2,args.e5,args.minilm,args.cache,args.threads,e5,mini);b['contextViewsShortened']=short2
-    return [case_features(c,records,view2,e5,mini,seen,gp,rp) for c in cs],original,dict(original=a,supplement=b)
+    result=([case_features(c,records,view2,e5,mini,seen,gp,rp) for c in cs],original,dict(original=a,supplement=b))
+    return (*result,(cs,view2,e5,mini,seen)) if return_context else result
 
 
 def frozen_policies(args):
@@ -248,7 +268,7 @@ def main():
     if a.stage=='development':
         require(a.original is not None,'Exact earlier receipt required');raw=a.original.read_bytes();require(json.loads(json.dumps(old))==json.loads(raw)['report'],'Prior receipt did not reproduce');v,add,conservative,grid=select(cs,a.first_grid);originalSha=digest(raw)
     else:
-        require(a.frozen is not None,'Freeze development first');raw=a.frozen.read_bytes();f=json.loads(raw);require(f['stage']=='development' and f['guardSha256']==gs and f['rescueSha256']==rs and f['sourceRevision']==REVISION and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS,'Wrong development freeze');v,add=f['selected']['veto'],f['selected']['addition'];conservative=f['conservative'];fsha=digest(raw);originalSha=None
+        require(a.frozen is not None,'Freeze development first');raw=a.frozen.read_bytes();f=json.loads(raw);require(f['stage']=='development' and f['guardSha256']==gs and f['rescueSha256']==rs and f['sourceRevision']==REVISION and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS,'Wrong development freeze');v,add=f['selected']['veto'],f['selected']['addition'];conservative=f['conservative'];fsha=development_receipt_digest(raw);originalSha=None
     print(json.dumps(dict(stage=a.stage,sourceRevision=REVISION,sourcePins={w:r['pins'] for w,r in records.items()},coverage={w:r['counts'] for w,r in records.items()},guardSha256=gs,rescueSha256=rs,originalReceiptSha256=originalSha,frozenSha256=fsha,e5Pins=MODEL_PINS,minilmPins=MINILM_PINS,
                      selected=dict(veto=v,addition=add),conservative=conservative,grid=grid,developmentGrid=('first' if a.first_grid else 'flanking') if a.stage=='development' else f['developmentGrid'],encodings=audit,priorReport=old['totals'] if old else None,report=totals(cs,v,add,True),conservativeReport=totals(cs,conservative['veto'],conservative['addition'],True),readerPromotion=False),indent=2))
 

@@ -5,7 +5,7 @@ import json
 from pathlib import Path
 from hashlib import sha256
 
-from benchmark_semantic_window_expansion import record, full_pool, fixed_plans, additions, should_veto, classify, totals, select, order_flags
+from benchmark_semantic_window_expansion import development_receipt_digest, record, full_pool, fixed_plans, additions, should_veto, classify, totals, select, order_flags
 from benchmark_verse_window_expansion import excerpt
 from benchmark_window_expansion_refinement import filtered
 from benchmark_displaced_verse_windows import shifted_plans
@@ -67,10 +67,19 @@ class WindowExpansionTest(unittest.TestCase):
         self.assertEqual((r['removedWrong'],r['newWrong']),(1,1));self.assertFalse(r['safe'])
         self.assertIsNone(select([c])[1])
 
+    def test_development_digest_preserves_content_and_order(self):
+        a=b'{"b": [1,2], "a": 4}'
+        pretty=(json.dumps(json.loads(a),indent=2)+'\n').encode()
+        self.assertEqual(development_receipt_digest(a),sha256(pretty).hexdigest())
+        self.assertNotEqual(development_receipt_digest(a),development_receipt_digest(b'{"a":4,"b":[1,2]}'))
+        self.assertNotEqual(development_receipt_digest(a),development_receipt_digest(b'{"b":[1,3],"a":4}'))
+        for invalid in (b'{"b":1,"b":2}',b'{"b":NaN}'):
+            with self.assertRaises(ValueError):development_receipt_digest(invalid)
+
     def test_receipt_freezes_and_failures_are_preserved(self):
         p=Path(__file__).resolve().parents[1]/'docs'/'benchmarks'
         def read(name):
-            b=(p/('window-expansion-'+name+'.json')).read_bytes();return json.loads(b),sha256(b).hexdigest()
+            b=(p/('window-expansion-'+name+'.json')).read_bytes();return json.loads(b),development_receipt_digest(b) if name=='development' else sha256(b).hexdigest()
         first,_=read('first');d,ds=read('development');q,qs=read('ces-qualification');v,_=read('verse-qualification');f,fs=read('refined-development');rq,_=read('refined-verse');last,_=read('displaced-verse')
         self.assertIsNone(first['selected']['addition']);self.assertEqual(len(first['grid']['addition']),432)
         self.assertEqual(len(d['grid']['addition']),1024);self.assertEqual(d['report']['totals']['addCorrect'],137);self.assertTrue(d['report']['totals']['safe'])
