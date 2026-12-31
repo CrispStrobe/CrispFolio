@@ -1,17 +1,19 @@
 # Munich Anatoli review packet
 
-The first campaign prepares Hebrew literary bookhand data for a small PP-OCRv6 fine-tune. The [f. 32v development example](https://www.digitale-sammlungen.de/en/view/bsb00095513?page=70) remains outside the campaign. The Cod. hebr. 106 catalogue describes a collection of Averroes's commentaries translated by Anatoli. The selected canvases sample the codex around the active ingestion case. A reviewer should record changes of hand and check the inferred leaf labels against the scan. [Cod. hebr. 106 catalogue](https://opacplus.bsb-muenchen.de/title/BV040215341)
+The first campaign prepares Hebrew literary bookhand data for a small PP-OCRv6 fine-tune. Keep the two development examples outside the campaign, namely Cod. hebr. 106 f. 32v and Cod. hebr. 64 f. 129r. The Cod. hebr. 106 catalogue describes a collection of Averroes's commentaries translated by Anatoli. The selected canvases sample the codex around the active ingestion case. A reviewer should record changes of hand and check the inferred leaf labels against the scan. [Cod. hebr. 106 catalogue](https://opacplus.bsb-muenchen.de/title/BV040215341) · [Earlier two-witness pilot](https://github.com/CrispStrobe/CrispFolio/pull/377)
 
 | Split | Witness | IIIF canvases | Pages | Review |
 | --- | --- | --- | ---: | --- |
 | Training | Cod. hebr. 106 | 73–92 | 20 | Correct the draft against the scan. |
 | Validation | Cod. hebr. 106 | 95–99 | 5 | Correct the draft against the scan. Use this split for model selection. |
 | Same-witness test | Cod. hebr. 106 | 103–107 | 5 | Transcribe independently from the scans. |
-| Transfer test | Cod. hebr. 64 | 263–268 | 6 | Transcribe independently from the scans. Check for parallel text when reporting transfer. |
+| Transfer test | Cod. hebr. 64 | 264–269 | 6 | Transcribe independently from the scans. Check for parallel text when reporting transfer. |
 
 Each row is pinned to a distinct IIIF canvas and a downloaded image hash. Both source manifests mark their images as public domain. The working images request a height near 2,600 pixels. Use the scan receipt for the exact dimensions and download URLs. The transfer witness has an independently identified parallel passage starting at f. 129r. [Scan receipt](benchmarks/anatoli-review-scans.json) · [Cod. hebr. 106 manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/manifest) · [Cod. hebr. 64 manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/manifest) · [Cod. hebr. 64 f. 129r](https://www.digitale-sammlungen.de/en/view/bsb00095509?page=263)
 
 On development f. 34r, the existing CrispEmbed BLLA build detected 62 lines in 13.9 seconds on two Mac CPU threads. Kraken detected 64 lines on the same scan and started with the right column when configured for Hebrew. The native build started with the left column. Keep the Kraken RTL layout for this review packet. Use f. 34r to qualify any native reading-order change, alongside glosses and marginalia. [Native layout probe](benchmarks/anatoli-review-scans.json)
+
+The completed VPS batch produced 1,525 draft lines on the 25 development folios and flagged 982 lines for review. Kraken reported invalid geometry on f. 39r, including after two layout-size retries. For that page, CrispEmbed recovered 62 line polygons. We ordered the detected columns right-to-left and recorded the resulting PAGE layout as a pinned override before running both Kraken recognizers. Verify that page's columns and marginalia during review. [Batch receipt](benchmarks/anatoli-review-scans.json)
 
 ## Review the pages
 

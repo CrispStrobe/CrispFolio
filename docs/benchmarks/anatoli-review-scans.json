@@ -1,6 +1,6 @@
 {
   "purpose": "Page scans for annotation. Text remains pending human review.",
-  "source_manifest_sha256": "8a6935a7e50dc1dadf0311d428335a781d03ce26f6211ac79ea77d7dd2295ba0",
+  "source_manifest_sha256": "b503ecd3bafea698f70bb45e296728ff6841be6b1cd54c60a6434fe782f48b39",
   "counts_by_split": {
     "train": 20,
     "validation": 5,
@@ -369,18 +369,6 @@
       "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
     },
     {
-      "id": "munich-64-129r",
-      "witness": "BSB Cod. hebr. 64",
-      "leaf": "129r",
-      "split": "transfer",
-      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/263",
-      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00263/full/1806,/0/default.jpg",
-      "sha256": "b6cebcefe3fc7859d4547ad725998384c41a66c6840fd20a9a5f38165e714024",
-      "width": 1806,
-      "height": 2599,
-      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
-    },
-    {
       "id": "munich-64-129v",
       "witness": "BSB Cod. hebr. 64",
       "leaf": "129v",
@@ -439,6 +427,18 @@
       "width": 1688,
       "height": 2598,
       "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-132r",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "132r",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/269",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00269/full/1778,/0/default.jpg",
+      "sha256": "9d8a7ce756e07218d488781be874242d142e1ff78f9ea44c439b8d55a9c44c54",
+      "width": 1778,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
     }
   ],
   "native_layout_probe": {
@@ -476,5 +476,54 @@
       "pairs_of_matched_lines": 1540,
       "pairs_in_reverse_order": 836
     }
+  },
+  "draft_batch": {
+    "draft_pages": 25,
+    "lines": 1525,
+    "flagged_lines": 982,
+    "blind_pages": 11,
+    "recognizers": [
+      {
+        "file": "small.safetensors",
+        "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3"
+      },
+      {
+        "file": "medium.safetensors",
+        "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+      }
+    ],
+    "recovered_page": {
+      "id": "munich-106-39r",
+      "split": "train",
+      "status": "draft",
+      "scan_sha256": "e0c3cbcc11e59b6ab79e784cfc17c513e36ba568fcc395f9794439472482c252",
+      "page_sha256": "5e90ae79178f5f499c19e222d30d5ef8d113f57e9af0629247274987373a70b9",
+      "lines": 62,
+      "flagged_lines": 45,
+      "review_flags": {
+        "disagreement": 24,
+        "low_confidence": 38,
+        "empty": 2
+      },
+      "layout_recovery": {
+        "method": "CrispEmbed BLLA draft grouped by detected column, ordered from right to left",
+        "native_revision": "d4721bfcd29b2f78361f8e21661995b9075382ba",
+        "gguf_sha256": "affee917a220440864919a0f1ed9c466f2d9ba64933265f073434a9a52645085",
+        "native_layout_seconds": 9.701,
+        "polygon_repairs": 0,
+        "region_line_counts": [
+          30,
+          29,
+          2,
+          1
+        ],
+        "previous_error": "Kraken reported a side-location conflict; the error persisted at two layout resolutions."
+      },
+      "layout_xml": {
+        "file": "munich-106-39r.xml",
+        "sha256": "9c9886d75b82d40c05abd156f22282dd938b2fa93b6dbb88810aa17e6d8922bc"
+      }
+    },
+    "verified_cached_replays": 25
   }
 }

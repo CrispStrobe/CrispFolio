@@ -56,5 +56,36 @@
       "image_sha256": "fe047e3202f0461a3d7ee195d23af262f9a7e88a1b9e5568a9287662a7df9de4",
       "derived_page_sha256": "d68b73ae5c62260cf515a83c7083f70352babbe8400fd22e2649b69ed1dfc8d7"
     }
-  ]
+  ],
+  "recognition_check": {
+    "kraken": "7.3",
+    "format": "path",
+    "normalization": "NFD",
+    "base_dir": "L",
+    "device": "Mac CPU",
+    "input": "Original PAGE or TEI line polygons applied as masks to the pinned scans.",
+    "lines": 61,
+    "results": [
+      {
+        "model": "PP-OCRv6 small",
+        "weights_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+        "line_type": "bbox",
+        "cpu_threads": 1,
+        "characters": 2703,
+        "edits": 1245,
+        "cer_pct": 46.06,
+        "reported_test_duration": "0:04:07"
+      },
+      {
+        "model": "Stockhausen Greek NFD preview",
+        "weights_sha256": "d6534abdd09e0570644804f8afe94e39732a7ee219a5165229d5609b39e213bf",
+        "line_type": "baselines",
+        "cpu_threads": 1,
+        "characters": 2703,
+        "edits": 1141,
+        "cer_pct": 42.21,
+        "reported_test_duration": "0:00:11"
+      }
+    ]
+  }
 }
