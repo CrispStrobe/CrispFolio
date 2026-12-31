@@ -4,6 +4,25 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-07 Reusable search scopes and local query history.**
+  - Added [`search_scopes.dart`](../packages/folio_core/lib/src/search_scopes.dart) (`SearchScope`,
+    `SearchScopeFacets`, `ResolvedSearchScope`, `SearchQueryEntry`, `SearchScopeStore`) supporting
+    named sets of stable edition IDs and declarative metadata facets with missing/offered pack and
+    revision-drift detection, plus local-only recent/starred query history with pause/resume logging
+    and deleted-scope safety (tested in
+    [`search_scopes_test.dart`](../packages/folio_core/test/search_scopes_test.dart)).
+  - Added `SearchScopeLibrary` (`search_scopes.json` in `FolderLibrary` and `Shelf`, separate from
+    reading workspaces), registered `scopes` / `search_scopes` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart), and
+    enabled `text="scope:<name|facet-expr>"` in
+    [`reading.dart`](../packages/folio_tools/lib/src/commands/reading.dart) and
+    [`concordance.dart`](../packages/folio_tools/lib/src/commands/concordance.dart) (tested in
+    [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Wired scope chips, live-preview scope dialog, missing/changed pack warning banner, starred
+    queries, and pause/clear recent history controls into
+    [`search_all_page.dart`](../app/lib/pages/search_all_page.dart) with German/French translations
+    and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
   - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 100 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling (`profileWork`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
   - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.

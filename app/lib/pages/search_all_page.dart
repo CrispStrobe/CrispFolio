@@ -21,7 +21,7 @@ import '../parts/typed.dart';
 /// What a search in all texts found.
 typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<String> skipped});
 
-/// Searches every text at once, or the [books] of one work.
+/// Searches every text at once, a saved [SearchScope], or the [books] of one work.
 class SearchAllPage extends StatefulWidget {
   const SearchAllPage({super.key, this.initialQuery, this.books});
 
@@ -38,6 +38,8 @@ class _SearchAllPageState extends State<SearchAllPage> {
   String? _error;
   Future<_Found>? _found;
   var _ranInitial = false;
+  String? _activeScopeId;
+  String? _deletedScopeNotice;
 
   @override
   void didChangeDependencies() {
@@ -53,7 +55,15 @@ class _SearchAllPageState extends State<SearchAllPage> {
     super.dispose();
   }
 
-  void _run({bool updateUrl = true}) {
+  ResolvedSearchScope? _resolveActiveScope(Shelf shelf) {
+    if (widget.books != null || _activeScopeId == null) return null;
+    final scope = shelf.searchScopes.scopeById(_activeScopeId!);
+    if (scope == null) return null;
+    final lemmasById = {for (final item in shelf.items) item.info.id: item.lemmas};
+    return scope.resolve(shelf.packs, lemmasById: lemmasById);
+  }
+
+  void _run({bool updateUrl = true, bool record = true}) {
     ArabicTyping.finish(_field);
     final shelf = ShelfScope.of(context);
     final trimmed = _field.text.trim();
@@ -72,17 +82,51 @@ class _SearchAllPageState extends State<SearchAllPage> {
       if (trimmed.isEmpty) return;
       try {
         final query = _query = Query.parse(_field.text);
-        _found = _search(shelf, query, _texts(shelf));
+        final activeScope = _activeScopeId == null
+            ? null
+            : shelf.searchScopes.scopeById(_activeScopeId!);
+        final targets = _texts(shelf);
+        _found = _search(shelf, query, targets);
+        if (record && widget.books == null) {
+          unawaited(
+            shelf.recordSearchQuery(
+              query: trimmed,
+              scopeId: activeScope?.id,
+              scopeName: activeScope?.name,
+              layers: query.layers,
+            ),
+          );
+        }
       } on FormatException catch (e) {
         _error = e.message;
       }
     });
   }
 
-  List<PackInfo> _texts(Shelf shelf) => switch (widget.books) {
-    null => shelf.packs.where(isText).toList(),
-    final books => [for (final id in books.ids) ?shelf.packById(id)],
-  };
+  void _replayEntry(Shelf shelf, SearchQueryEntry entry) {
+    final lemmasById = {for (final item in shelf.items) item.info.id: item.lemmas};
+    final target = shelf.searchScopes.resolveQueryTarget(
+      entry,
+      shelf.packs,
+      lemmasById: lemmasById,
+    );
+    setState(() {
+      _field.text = entry.query;
+      _activeScopeId = target.scopeDeleted ? null : entry.scopeId;
+      _deletedScopeNotice = target.scopeDeleted ? target.deletedScopeName : null;
+    });
+    _run(record: false);
+  }
+
+  List<PackInfo> _texts(Shelf shelf) {
+    if (widget.books case final books?) {
+      return [for (final id in books.ids) ?shelf.packById(id)];
+    }
+    if (_resolveActiveScope(shelf) case final resolved?) {
+      return resolved.matched;
+    }
+    return shelf.packs.where(isText).toList();
+  }
 
   static Future<_Found> _search(Shelf shelf, Query query, List<PackInfo> from) async {
     final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
@@ -100,17 +144,206 @@ class _SearchAllPageState extends State<SearchAllPage> {
     return (texts: texts, nothing: nothing, skipped: skipped);
   }
 
+  Future<void> _openScopeDialog(Shelf shelf) async {
+    final saved = await showDialog<SearchScope>(
+      context: context,
+      builder: (_) => _ScopeEditorDialog(shelf: shelf),
+    );
+    if (saved == null || !mounted) return;
+    final persisted = await shelf.upsertSearchScope(saved);
+    if (!mounted) return;
+    setState(() {
+      _activeScopeId = persisted.id;
+      _deletedScopeNotice = null;
+    });
+    if (_field.text.trim().isNotEmpty) _run();
+  }
+
+  Widget _buildScopeBar(BuildContext context, Shelf shelf, ResolvedSearchScope? resolved) {
+    final scopes = shelf.searchScopes.scopes;
+    final cs = Theme.of(context).colorScheme;
+    final warnings = <String>[
+      if (_deletedScopeNotice case final deleted?) tr('Scope deleted: {0}', [deleted]),
+      if (resolved != null && resolved.missingIds.isNotEmpty)
+        tr('Missing packs: {0}', [resolved.missingIds.join(', ')]),
+      if (resolved != null && resolved.changedRevisions.isNotEmpty)
+        tr('Changed editions: {0}', [
+          [
+            for (final c in resolved.changedRevisions)
+              '${c.editionId} (${c.savedRevision}→${c.currentRevision})',
+          ].join(', '),
+        ]),
+    ];
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 8),
+        Wrap(
+          spacing: 6,
+          runSpacing: 6,
+          children: [
+            ChoiceChip(
+              key: const ValueKey('scope-chip-all'),
+              label: Text(tr('All texts')),
+              selected: _activeScopeId == null,
+              onSelected: (_) {
+                setState(() {
+                  _activeScopeId = null;
+                  _deletedScopeNotice = null;
+                });
+                if (_field.text.trim().isNotEmpty) _run();
+              },
+            ),
+            for (final scope in scopes)
+              InputChip(
+                key: ValueKey('scope-chip-${scope.id}'),
+                label: Text(scope.name),
+                selected: _activeScopeId == scope.id,
+                onSelected: (_) {
+                  setState(() {
+                    _activeScopeId = scope.id;
+                    _deletedScopeNotice = null;
+                  });
+                  if (_field.text.trim().isNotEmpty) _run();
+                },
+                deleteButtonTooltipMessage: tr('Delete scope'),
+                onDeleted: () {
+                  if (_activeScopeId == scope.id) {
+                    setState(() => _activeScopeId = null);
+                  }
+                  unawaited(shelf.deleteSearchScope(scope.id));
+                },
+              ),
+            ActionChip(
+              key: const ValueKey('save-scope-chip'),
+              avatar: const Icon(Icons.add, size: 16),
+              label: Text(tr('Save scope')),
+              onPressed: () => unawaited(_openScopeDialog(shelf)),
+            ),
+          ],
+        ),
+        if (warnings.isNotEmpty) ...[
+          const SizedBox(height: 8),
+          Container(
+            key: const ValueKey('scope-warning-banner'),
+            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 8),
+            decoration: BoxDecoration(
+              color: cs.secondaryContainer.withValues(alpha: 0.45),
+              borderRadius: BorderRadius.circular(8),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final w in warnings) Text(w, style: Theme.of(context).textTheme.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Widget _buildHistorySection(BuildContext context, Shelf shelf) {
+    final store = shelf.searchScopes;
+    final saved = store.savedQueries;
+    final recent = store.recentQueries;
+    final enabled = store.historyEnabled;
+    if (saved.isEmpty && recent.isEmpty && enabled) return const SizedBox.shrink();
+    final small = Theme.of(context).textTheme.bodySmall;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        const SizedBox(height: 12),
+        if (saved.isNotEmpty) ...[
+          Text(tr('Starred queries'), style: Theme.of(context).textTheme.titleSmall),
+          const SizedBox(height: 4),
+          for (final entry in saved)
+            ListTile(
+              key: ValueKey('saved-query-${entry.id}'),
+              dense: true,
+              contentPadding: EdgeInsets.zero,
+              leading: IconButton(
+                tooltip: tr('Star query'),
+                icon: const Icon(Icons.star, size: 20),
+                onPressed: () => unawaited(shelf.deleteSavedSearchQuery(entry.id)),
+              ),
+              title: Text(entry.label ?? entry.query),
+              subtitle: Text(
+                [
+                  if (entry.label != null) entry.query,
+                  if (entry.scopeName != null) entry.scopeName!,
+                ].join(' · '),
+                style: small,
+              ),
+              onTap: () => _replayEntry(shelf, entry),
+            ),
+          const SizedBox(height: 8),
+        ],
+        Row(
+          children: [
+            Expanded(
+              child: Text(
+                enabled ? tr('Recent queries') : tr('History paused'),
+                style: Theme.of(context).textTheme.titleSmall,
+              ),
+            ),
+            TextButton(
+              key: const ValueKey('toggle-history-logging'),
+              onPressed: () => unawaited(shelf.setSearchHistoryEnabled(!enabled)),
+              child: Text(enabled ? tr('Pause history') : tr('Resume history')),
+            ),
+            if (recent.isNotEmpty)
+              TextButton(
+                key: const ValueKey('clear-recent-history'),
+                onPressed: () => unawaited(shelf.clearRecentSearchQueries()),
+                child: Text(tr('Clear history')),
+              ),
+          ],
+        ),
+        for (final entry in recent.take(8))
+          ListTile(
+            key: ValueKey('recent-query-${entry.id}'),
+            dense: true,
+            contentPadding: EdgeInsets.zero,
+            leading: IconButton(
+              key: ValueKey('star-recent-${entry.id}'),
+              tooltip: tr('Star query'),
+              icon: Icon(entry.starred ? Icons.star : Icons.star_outline, size: 20),
+              onPressed: () => unawaited(shelf.toggleStarredQuery(entry.id)),
+            ),
+            title: Text(entry.query),
+            subtitle: entry.scopeName == null ? null : Text(entry.scopeName!, style: small),
+            trailing: IconButton(
+              key: ValueKey('dismiss-recent-${entry.id}'),
+              tooltip: tr('Delete'),
+              icon: const Icon(Icons.close, size: 18),
+              onPressed: () => unawaited(shelf.dismissRecentSearchQuery(entry.id)),
+            ),
+            onTap: () => _replayEntry(shelf, entry),
+          ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
     final small = Theme.of(context).textTheme.bodySmall;
-    if (!ShelfScope.of(context).packs.any(isText)) {
+    if (!shelf.packs.any(isText)) {
       return PageFrame(
         title: tr('Search'),
         children: [Message(tr('No texts installed yet. Download some under Texts.'))],
       );
     }
+    final resolvedScope = _resolveActiveScope(shelf);
     final wider = _found == null ? null : withOtherSpellings(_field.text);
-    final languages = [for (final p in _texts(ShelfScope.of(context))) p.language];
+    final languages = [for (final p in _texts(shelf)) p.language];
+    final trimmed = _field.text.trim();
+    final isCurrentStarred =
+        trimmed.isNotEmpty &&
+        shelf.searchScopes.savedQueries.any(
+          (q) => q.query == trimmed && q.scopeId == _activeScopeId,
+        );
     return PageFrame(
       title: widget.books?.title ?? tr('Search'),
       children: [
@@ -130,6 +363,32 @@ class _SearchAllPageState extends State<SearchAllPage> {
               suffixIcon: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
+                  if (widget.books == null && trimmed.isNotEmpty)
+                    IconButton(
+                      key: const ValueKey('star-current-query'),
+                      tooltip: tr('Star query'),
+                      icon: Icon(isCurrentStarred ? Icons.star : Icons.star_outline),
+                      onPressed: () {
+                        if (isCurrentStarred) {
+                          final match = shelf.searchScopes.savedQueries.firstWhere(
+                            (q) => q.query == trimmed && q.scopeId == _activeScopeId,
+                          );
+                          unawaited(shelf.deleteSavedSearchQuery(match.id));
+                        } else {
+                          final scope = _activeScopeId == null
+                              ? null
+                              : shelf.searchScopes.scopeById(_activeScopeId!);
+                          unawaited(
+                            shelf.saveStarredSearchQuery(
+                              query: trimmed,
+                              scopeId: scope?.id,
+                              scopeName: scope?.name,
+                              layers: _query?.layers ?? const [],
+                            ),
+                          );
+                        }
+                      },
+                    ),
                   ?ScriptKeysButton.forLanguages(_field, languages),
                   IconButton(
                     tooltip: tr('Search'),
@@ -141,6 +400,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
             ),
           ),
         ),
+        if (widget.books == null) _buildScopeBar(context, shelf, resolvedScope),
         if (wider != null)
           OtherSpellings(
             onPressed: () {
@@ -177,6 +437,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
             ),
           )
         else ...[
+          if (widget.books == null) _buildHistorySection(context, shelf),
           const SizedBox(height: 16),
           Text(
             tr(
@@ -259,4 +520,131 @@ class _InText extends StatelessWidget {
       const Divider(),
     ],
   );
+}
+
+class _ScopeEditorDialog extends StatefulWidget {
+  const _ScopeEditorDialog({required this.shelf});
+
+  final Shelf shelf;
+
+  @override
+  State<_ScopeEditorDialog> createState() => _ScopeEditorDialogState();
+}
+
+class _ScopeEditorDialogState extends State<_ScopeEditorDialog> {
+  final _nameCtrl = TextEditingController();
+  final _langCtrl = TextEditingController();
+  final _authorCtrl = TextEditingController();
+  final _selectedIds = <String>{};
+  var _requireLemmas = false;
+
+  @override
+  void dispose() {
+    _nameCtrl.dispose();
+    _langCtrl.dispose();
+    _authorCtrl.dispose();
+    super.dispose();
+  }
+
+  SearchScope _buildDraft() {
+    List<String> split(String s) => [
+      for (final p in s.split(','))
+        if (p.trim().isNotEmpty) p.trim(),
+    ];
+    final name = _nameCtrl.text.trim();
+    return SearchScope(
+      id: '',
+      name: name.isEmpty ? 'preview' : name,
+      editionIds: _selectedIds,
+      facets: SearchScopeFacets(
+        languages: split(_langCtrl.text),
+        authors: split(_authorCtrl.text),
+        requireLemmas: _requireLemmas,
+      ),
+      pinnedRevisions: SearchScope.snapshotRevisions(_selectedIds, widget.shelf.packs),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final shelf = widget.shelf;
+    final readable = shelf.packs.where(isText).toList();
+    final lemmasById = {for (final item in shelf.items) item.info.id: item.lemmas};
+    final draft = _buildDraft();
+    final hasCriteria = draft.editionIds.isNotEmpty || draft.facets != null;
+    final matchedCount = hasCriteria
+        ? draft.resolve(shelf.packs, lemmasById: lemmasById).matched.length
+        : 0;
+    return AlertDialog(
+      title: Text(tr('Save scope')),
+      content: SizedBox(
+        width: 460,
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextField(
+                key: const ValueKey('scope-name-field'),
+                controller: _nameCtrl,
+                decoration: InputDecoration(labelText: tr('Scope name')),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('scope-languages-field'),
+                controller: _langCtrl,
+                decoration: InputDecoration(labelText: tr('Languages (comma-separated)')),
+                onChanged: (_) => setState(() {}),
+              ),
+              const SizedBox(height: 8),
+              TextField(
+                key: const ValueKey('scope-authors-field'),
+                controller: _authorCtrl,
+                decoration: InputDecoration(labelText: tr('Authors (comma-separated)')),
+                onChanged: (_) => setState(() {}),
+              ),
+              CheckboxListTile(
+                contentPadding: EdgeInsets.zero,
+                dense: true,
+                value: _requireLemmas,
+                title: Text(tr('Require lemmas')),
+                onChanged: (v) => setState(() => _requireLemmas = v ?? false),
+              ),
+              if (readable.isNotEmpty) ...[
+                const Divider(),
+                for (final p in readable)
+                  CheckboxListTile(
+                    key: ValueKey('scope-edition-${p.id}'),
+                    contentPadding: EdgeInsets.zero,
+                    dense: true,
+                    value: _selectedIds.contains(p.id),
+                    title: Text(p.shownTitle, maxLines: 1, overflow: TextOverflow.ellipsis),
+                    subtitle: Text('${p.language} · ${p.id}'),
+                    onChanged: (checked) => setState(() {
+                      checked == true ? _selectedIds.add(p.id) : _selectedIds.remove(p.id);
+                    }),
+                  ),
+              ],
+              const SizedBox(height: 8),
+              Text(
+                tr('Matches {0} installed texts', [matchedCount]),
+                style: Theme.of(context).textTheme.bodySmall,
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+        FilledButton(
+          key: const ValueKey('scope-dialog-save'),
+          onPressed: _nameCtrl.text.trim().isEmpty || !hasCriteria
+              ? null
+              : () => Navigator.of(context).pop(_buildDraft()),
+          child: Text(tr('Save')),
+        ),
+      ],
+    );
+  }
 }

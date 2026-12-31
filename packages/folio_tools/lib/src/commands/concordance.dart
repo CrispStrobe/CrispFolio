@@ -36,13 +36,21 @@ Future<Json> _kwic(Library library, Json a) async {
     'strong' => throw UserError('Include H or G in the Strong number'),
     _ => throw UserError('Unknown concordance mode "$mode"'),
   };
-  final requested = (a['text'] as String).split(',').map((s) => s.trim()).toSet();
-  if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
-    throw UserError('Choose text ids or all');
-  }
+  final rawText = (a['text'] as String).trim();
+  ResolvedSearchScope? resolvedScope;
   final readable = _readable(library).toSet();
   final languages = {for (final p in library.packs) p.id: p.language.split('-').first};
-  final ids = requested.contains('all') ? readable : requested;
+  final Set<String> ids;
+  if (rawText.startsWith('scope:')) {
+    resolvedScope = _resolveScopeSpec(library, rawText);
+    ids = resolvedScope.matchedIds.toSet();
+  } else {
+    final requested = rawText.split(',').map((s) => s.trim()).toSet();
+    if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
+      throw UserError('Choose text ids or all');
+    }
+    ids = requested.contains('all') ? readable : requested;
+  }
   final skipped = <String, String>{}, editions = <Json>[];
   final strong = mode == 'strong' ? strongMatcher(word) : null;
   var total = 0, passages = 0;
@@ -221,6 +229,7 @@ Future<Json> _kwic(Library library, Json a) async {
     'passages': passages,
     'editions': editions,
     'skipped': skipped,
+    'scope': ?resolvedScope?.toJson(),
   };
 }
 

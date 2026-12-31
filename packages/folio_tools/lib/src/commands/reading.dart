@@ -192,21 +192,40 @@ String _showHits(Json r) => [
 ].join('\n');
 
 Future<Json> _search(Library library, Json a) async {
-  final wanted = (a['text'] as String).split(',').map((t) => t.trim()).toList();
+  final rawText = (a['text'] as String).trim();
   final Query query;
   try {
     query = Query.parse(a['query'] as String);
   } on FormatException catch (e) {
     throw UserError(e.message);
   }
-  final all = wanted.contains('all');
-  final ids = all
-      ? _readable(library)
-      : [for (final w in wanted) ...await _installedTexts(library, w)];
-  if (!all && wanted.length == 1 && ids.length == 1) {
-    return _searchOne(await library.open(ids.single), query, a, 20);
+  ResolvedSearchScope? resolvedScope;
+  final List<String> ids;
+  var all = false;
+  var singleExplicit = false;
+  if (rawText.startsWith('scope:')) {
+    resolvedScope = _resolveScopeSpec(library, rawText);
+    ids = resolvedScope.matchedIds;
+  } else {
+    final wanted = rawText.split(',').map((t) => t.trim()).toList();
+    all = wanted.contains('all');
+    ids = all ? _readable(library) : [for (final w in wanted) ...await _installedTexts(library, w)];
+    singleExplicit = !all && wanted.length == 1 && ids.length == 1;
+  }
+  if (singleExplicit) {
+    final singleResult = _searchOne(await library.open(ids.single), query, a, 20);
+    if (library is SearchScopeLibrary) {
+      library.searchScopes.recordQuery(
+        query: a['query'] as String,
+        layers: query.layers,
+        lastMatchCount: singleResult['matches'] as int?,
+      );
+      await library.saveSearchScopes();
+    }
+    return singleResult;
   }
   final found = <Json>[], nothing = <String>[], skipped = <String, String>{};
+  var totalMatches = 0;
   for (final id in ids) {
     final pack = await openOnce(library, id);
     try {
@@ -214,13 +233,29 @@ Future<Json> _search(Library library, Json a) async {
       if (result['passages'] == 0) {
         nothing.add(id);
       } else {
+        totalMatches += result['matches'] as int? ?? 0;
         found.add({'heading': pack.info.title, ...result});
       }
     } on UserError catch (e) {
       skipped[id] = e.message;
     }
   }
-  return {'texts': found, 'nothing': nothing, if (skipped.isNotEmpty) 'skipped': skipped};
+  if (library is SearchScopeLibrary) {
+    library.searchScopes.recordQuery(
+      query: a['query'] as String,
+      scopeId: resolvedScope?.scope.id,
+      scopeName: resolvedScope?.scope.name,
+      layers: query.layers,
+      lastMatchCount: totalMatches,
+    );
+    await library.saveSearchScopes();
+  }
+  return {
+    'texts': found,
+    'nothing': nothing,
+    if (skipped.isNotEmpty) 'skipped': skipped,
+    if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+  };
 }
 
 /// Texts, without dictionaries and notes.

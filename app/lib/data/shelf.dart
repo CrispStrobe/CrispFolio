@@ -123,7 +123,13 @@ Map<String, String> get readerLanguages => {
 
 /// The user's texts and settings.
 class Shelf extends ChangeNotifier
-    implements WritableLibrary, TransientLibrary, ModelLibrary, MeaningLibrary, MarkingLibrary {
+    implements
+        WritableLibrary,
+        SearchScopeLibrary,
+        TransientLibrary,
+        ModelLibrary,
+        MeaningLibrary,
+        MarkingLibrary {
   Shelf(
     this._storage, {
     this._secrets,
@@ -270,6 +276,103 @@ class Shelf extends ChangeNotifier
     _terminology = null;
     notifyListeners();
     await _saveTerminology();
+  }
+
+  /// Named reusable search scopes and local query history (`CAT-07`).
+  /// Persisted locally in `search_scopes.json`, separate from reading workspaces.
+  @override
+  final SearchScopeStore searchScopes = SearchScopeStore();
+
+  @override
+  Future<void> saveSearchScopes() => _save('search_scopes.json', searchScopes.toJson());
+
+  Future<SearchScope> upsertSearchScope(SearchScope scope) async {
+    final saved = searchScopes.upsertScope(scope);
+    notifyListeners();
+    await saveSearchScopes();
+    return saved;
+  }
+
+  Future<void> deleteSearchScope(String id) async {
+    if (!searchScopes.deleteScope(id)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<SearchQueryEntry?> recordSearchQuery({
+    required String query,
+    String? scopeId,
+    String? scopeName,
+    Iterable<String> layers = const [],
+    Map<String, Object?> normalization = const {},
+    SearchResultPosition? resultPosition,
+    int? lastMatchCount,
+  }) async {
+    final entry = searchScopes.recordQuery(
+      query: query,
+      scopeId: scopeId,
+      scopeName: scopeName,
+      layers: layers,
+      normalization: normalization,
+      resultPosition: resultPosition,
+      lastMatchCount: lastMatchCount,
+    );
+    if (entry == null) return null;
+    notifyListeners();
+    await saveSearchScopes();
+    return entry;
+  }
+
+  Future<void> toggleStarredQuery(String entryId, {String? label}) async {
+    searchScopes.toggleStar(entryId, label: label);
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> saveStarredSearchQuery({
+    required String query,
+    String? scopeId,
+    String? scopeName,
+    Iterable<String> layers = const [],
+    Map<String, Object?> normalization = const {},
+    String? label,
+    int? lastMatchCount,
+  }) async {
+    searchScopes.saveStarredQuery(
+      query: query,
+      scopeId: scopeId,
+      scopeName: scopeName,
+      layers: layers,
+      normalization: normalization,
+      label: label,
+      lastMatchCount: lastMatchCount,
+    );
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> dismissRecentSearchQuery(String entryId) async {
+    if (!searchScopes.dismissRecent(entryId)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> clearRecentSearchQueries() async {
+    searchScopes.clearRecent();
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> deleteSavedSearchQuery(String entryId) async {
+    if (!searchScopes.deleteSavedQuery(entryId)) return;
+    notifyListeners();
+    await saveSearchScopes();
+  }
+
+  Future<void> setSearchHistoryEnabled(bool enabled) async {
+    searchScopes.setHistoryEnabled(enabled);
+    notifyListeners();
+    await saveSearchScopes();
   }
 
   /// Bytes received so far, for texts being downloaded.
@@ -974,7 +1077,14 @@ class Shelf extends ChangeNotifier
     } catch (_) {
       // Learn reports the stored failure when the learner opens it.
     }
-    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions, storedTerminology;
+    final Json? index,
+        meaning,
+        storedMarks,
+        storedChoices,
+        s,
+        storedSessions,
+        storedTerminology,
+        storedSearchScopes;
     final TranslationService? storedService;
     if (_storage case final BatchStorage batch) {
       final files = await batch.readMany(const [
@@ -986,6 +1096,7 @@ class Shelf extends ChangeNotifier
         'settings.json',
         'sessions.json',
         'terminology.json',
+        'search_scopes.json',
       ]);
       index = _decodeJson(files['index.json']);
       meaning = _decodeJson(files['meaning.json']);
@@ -995,6 +1106,7 @@ class Shelf extends ChangeNotifier
       s = _decodeJson(files['settings.json']);
       storedSessions = _decodeJson(files['sessions.json']);
       storedTerminology = _decodeJson(files['terminology.json']);
+      storedSearchScopes = _decodeJson(files['search_scopes.json']);
     } else {
       (
         index,
@@ -1005,6 +1117,7 @@ class Shelf extends ChangeNotifier
         s,
         storedSessions,
         storedTerminology,
+        storedSearchScopes,
       ) = await (
         _json('index.json'),
         _json('meaning.json'),
@@ -1014,6 +1127,7 @@ class Shelf extends ChangeNotifier
         _json('settings.json'),
         _json('sessions.json'),
         _json('terminology.json'),
+        _json('search_scopes.json'),
       ).wait;
     }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
@@ -1024,6 +1138,7 @@ class Shelf extends ChangeNotifier
     ];
     choices = {...?storedChoices?.cast()};
     sessions.restore(storedSessions);
+    searchScopes.restore(storedSearchScopes);
     terminologyReviews.clear();
     customTerms.clear();
     _terminology = null;

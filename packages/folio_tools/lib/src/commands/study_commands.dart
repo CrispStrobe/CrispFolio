@@ -1437,6 +1437,66 @@ final List<Command> _studyCommands = [
       return lines.join('\n');
     },
   ),
+  Command(
+    'scopes',
+    'search_scopes',
+    'Manages reusable named search scopes (stable edition IDs and/or corpus facet expressions) '
+        'and local query history (recent & starred queries, pause/resume logging, clear history) '
+        '(CAT-07). Use text="scope:<name>" in search or kwic to query a saved scope.',
+    const [
+      Param(
+        'action',
+        'list, save, delete, preview, history, clear_history, pause_history, resume_history, or star',
+        fallback: 'list',
+      ),
+      Param('name', 'Scope name or ID (required for save, delete, and named preview)'),
+      Param('editions', 'Comma-separated stable edition/pack IDs for save or preview'),
+      Param('excluded', 'Comma-separated edition IDs to exclude'),
+      Param('languages', 'Comma-separated language codes (e.g. grc,ar,la)'),
+      Param('authors', 'Comma-separated author substrings'),
+      Param('licences', 'Comma-separated SPDX licence IDs'),
+      Param('sources', 'Comma-separated source substrings'),
+      Param('title_contains', 'Optional title substring filter'),
+      Param('require_lemmas', 'yes: restrict to editions with lemmas', fallback: 'no'),
+      Param('query', 'Query string for action=star'),
+      Param('label', 'Optional label for a starred saved query'),
+    ],
+    _searchScopes,
+    (r) {
+      if (r['resolved'] case final Json res) {
+        final matched = (res['matchedIds'] as List?)?.cast<String>() ?? const [];
+        final missing = (res['missingIds'] as List?)?.cast<String>() ?? const [];
+        final changed = _list(res, 'changedRevisions');
+        return [
+          'Scope ${res['scopeName']} (${res['scopeId']}): ${matched.length} matched edition(s)',
+          if (matched.isNotEmpty) '  matched: ${matched.join(', ')}',
+          if (missing.isNotEmpty) '  missing: ${missing.join(', ')}',
+          for (final c in changed)
+            '  revision changed: ${c['editionId']} (${c['savedRevision']} → ${c['currentRevision']})',
+        ].join('\n');
+      }
+      if (r['recentQueries'] != null || r['savedQueries'] != null) {
+        final saved = _list(r, 'savedQueries');
+        final recent = _list(r, 'recentQueries');
+        return [
+          'History logging: ${r['historyEnabled'] == true ? 'enabled' : 'paused'}',
+          'Starred queries (${saved.length}):',
+          for (final q in saved)
+            '  ★ ${q['query']}${q['scopeName'] != null ? ' [${q['scopeName']}]' : ''}',
+          'Recent queries (${recent.length}):',
+          for (final q in recent)
+            '  · ${q['query']}${q['scopeName'] != null ? ' [${q['scopeName']}]' : ''}',
+        ].join('\n');
+      }
+      final scopes = _list(r, 'scopes');
+      if (scopes.isEmpty) return 'No saved search scopes.';
+      return [
+        for (final s in scopes)
+          '${s['name']} (${s['id']}): ${(s['matchedIds'] as List?)?.length ?? 0} matched'
+              '${((s['missingIds'] as List?)?.isNotEmpty ?? false) ? ', ${(s['missingIds'] as List).length} missing' : ''}',
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2043,4 +2103,178 @@ Future<Json> _citation(Library library, Json a) async {
     ),
     'selectedStyle': ?selectedStyle,
   };
+}
+
+List<String> _csvList(Object? raw) => [
+  if (raw is String && raw.trim().isNotEmpty)
+    for (final s in raw.split(','))
+      if (s.trim().isNotEmpty) s.trim(),
+];
+
+SearchScope _buildScopeFromArgs(Library library, Json a, {required String name}) {
+  final editions = _csvList(a['editions']);
+  final excluded = _csvList(a['excluded']);
+  final facets = SearchScopeFacets(
+    languages: _csvList(a['languages']),
+    authors: _csvList(a['authors']),
+    licences: _csvList(a['licences']),
+    sources: _csvList(a['sources']),
+    titleContains: a['title_contains'] as String?,
+    requireLemmas: (a['require_lemmas'] as String? ?? 'no').trim().toLowerCase() == 'yes',
+  );
+  if (editions.isEmpty && facets.isEmpty) {
+    throw UserError('Specify at least one edition ID or facet filter (languages, authors, etc.)');
+  }
+  return SearchScope(
+    id: SearchScope.slugFor(name),
+    name: name,
+    editionIds: editions,
+    excludedIds: excluded,
+    facets: facets,
+    pinnedRevisions: SearchScope.snapshotRevisions(editions, library.packs),
+  );
+}
+
+/// Resolves a `scope:<id|name|facet-expr>` reference against [library].
+ResolvedSearchScope _resolveScopeSpec(Library library, String rawSpec) {
+  final body = rawSpec.substring('scope:'.length).trim();
+  if (body.isEmpty) {
+    throw UserError('Specify a scope name or facet expression after "scope:"');
+  }
+  if (library is SearchScopeLibrary) {
+    final saved = library.searchScopes.scopeById(body) ?? library.searchScopes.scopeByName(body);
+    if (saved != null) return saved.resolve(library.packs);
+  }
+  if (body.contains(':')) {
+    final inline = SearchScopeStore.parseInlineExpression(body, name: body);
+    return inline.resolve(library.packs);
+  }
+  throw UserError('No saved search scope "$body"');
+}
+
+Future<Json> _searchScopes(Library library, Json a) async {
+  final action = (a['action'] as String? ?? 'list').trim().toLowerCase();
+  final store = library is SearchScopeLibrary ? library.searchScopes : SearchScopeStore();
+  Future<void> persist() async {
+    if (library is SearchScopeLibrary) await library.saveSearchScopes();
+  }
+
+  switch (action) {
+    case 'list':
+      return {
+        'historyEnabled': store.historyEnabled,
+        'scopes': [
+          for (final s in store.scopes) ...[
+            {...s.toJson(), ...s.resolve(library.packs).toJson()},
+          ],
+        ],
+      };
+
+    case 'save':
+      final name = (a['name'] as String? ?? '').trim();
+      if (name.isEmpty) throw UserError('Missing "name" for saving a search scope');
+      final scope = store.upsertScope(_buildScopeFromArgs(library, a, name: name));
+      await persist();
+      final resolved = scope.resolve(library.packs);
+      return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
+
+    case 'delete':
+      final name = (a['name'] as String? ?? '').trim();
+      if (name.isEmpty) throw UserError('Missing "name" for deleting a search scope');
+      final existing = store.scopeById(name) ?? store.scopeByName(name);
+      if (existing == null) throw UserError('No saved search scope "$name"');
+      store.deleteScope(existing.id);
+      await persist();
+      return {
+        'deleted': existing.id,
+        'scopes': [for (final s in store.scopes) s.toJson()],
+      };
+
+    case 'preview':
+      final name = (a['name'] as String? ?? '').trim();
+      final hasExplicitSpec =
+          _csvList(a['editions']).isNotEmpty ||
+          _csvList(a['languages']).isNotEmpty ||
+          _csvList(a['authors']).isNotEmpty ||
+          _csvList(a['licences']).isNotEmpty ||
+          _csvList(a['sources']).isNotEmpty ||
+          ((a['title_contains'] as String? ?? '').trim().isNotEmpty) ||
+          (a['require_lemmas'] as String? ?? 'no').trim().toLowerCase() == 'yes';
+      final SearchScope scope;
+      if (hasExplicitSpec) {
+        scope = _buildScopeFromArgs(library, a, name: name.isEmpty ? 'preview' : name);
+      } else if (name.isNotEmpty) {
+        final existing = store.scopeById(name) ?? store.scopeByName(name);
+        if (existing == null) throw UserError('No saved search scope "$name"');
+        scope = existing;
+      } else {
+        throw UserError('Specify "name" of a saved scope or facet/edition filters to preview');
+      }
+      final resolved = scope.resolve(library.packs);
+      return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
+
+    case 'history':
+      return {
+        'historyEnabled': store.historyEnabled,
+        'savedQueries': [for (final q in store.savedQueries) q.toJson()],
+        'recentQueries': [for (final q in store.recentQueries) q.toJson()],
+      };
+
+    case 'clear_history':
+      store.clearRecent();
+      await persist();
+      return {
+        'historyEnabled': store.historyEnabled,
+        'savedQueries': [for (final q in store.savedQueries) q.toJson()],
+        'recentQueries': const <Json>[],
+      };
+
+    case 'pause_history':
+      store.setHistoryEnabled(false);
+      await persist();
+      return {
+        'historyEnabled': false,
+        'savedQueries': [for (final q in store.savedQueries) q.toJson()],
+        'recentQueries': [for (final q in store.recentQueries) q.toJson()],
+      };
+
+    case 'resume_history':
+      store.setHistoryEnabled(true);
+      await persist();
+      return {
+        'historyEnabled': true,
+        'savedQueries': [for (final q in store.savedQueries) q.toJson()],
+        'recentQueries': [for (final q in store.recentQueries) q.toJson()],
+      };
+
+    case 'star':
+      final queryText = (a['query'] as String? ?? '').trim();
+      if (queryText.isEmpty) throw UserError('Missing "query" for action=star');
+      final scopeName = (a['name'] as String? ?? '').trim();
+      final scope = scopeName.isEmpty
+          ? null
+          : (store.scopeById(scopeName) ?? store.scopeByName(scopeName));
+      if (scopeName.isNotEmpty && scope == null) {
+        throw UserError('No saved search scope "$scopeName"');
+      }
+      final entry = store.saveStarredQuery(
+        query: queryText,
+        scopeId: scope?.id,
+        scopeName: scope?.name,
+        label: a['label'] as String?,
+      );
+      await persist();
+      return {
+        'historyEnabled': store.historyEnabled,
+        'starred': entry.toJson(),
+        'savedQueries': [for (final q in store.savedQueries) q.toJson()],
+        'recentQueries': [for (final q in store.recentQueries) q.toJson()],
+      };
+
+    default:
+      throw UserError(
+        'Unknown scopes action "$action": use list, save, delete, preview, history, '
+        'clear_history, pause_history, resume_history, or star',
+      );
+  }
 }

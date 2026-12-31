@@ -121,6 +121,7 @@ export 'src/passage_text_offsets.dart';
 
 export 'src/catalogue_facets.dart';
 export 'src/catalogue_facet_pilot.dart';
+export 'src/search_scopes.dart';
 export 'src/structure.dart';
 export 'src/textometry.dart';
 export 'src/text_reuse.dart';
