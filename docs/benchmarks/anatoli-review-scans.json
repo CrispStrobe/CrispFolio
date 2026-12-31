@@ -1,0 +1,529 @@
+{
+  "purpose": "Page scans for annotation. Text remains pending human review.",
+  "source_manifest_sha256": "b503ecd3bafea698f70bb45e296728ff6841be6b1cd54c60a6434fe782f48b39",
+  "counts_by_split": {
+    "train": 20,
+    "validation": 5,
+    "test": 5,
+    "transfer": 6
+  },
+  "pages": [
+    {
+      "id": "munich-106-34r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "34r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/73",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00073/full/1862,/0/default.jpg",
+      "sha256": "7cd05b86049f61de1e6b583ede3f1635a05853e87d9032bade83011c56f5c7fd",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-34v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "34v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/74",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00074/full/1910,/0/default.jpg",
+      "sha256": "20bd831634ecb93e38263c98f1457eb135d4a56b5e1d0560f7fef473baead361",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-35r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "35r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/75",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00075/full/1862,/0/default.jpg",
+      "sha256": "31012f87e350d4b28d8a7824bc4716bacb1fa71a95552f0b9910a20b6546265c",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-35v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "35v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/76",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00076/full/1910,/0/default.jpg",
+      "sha256": "27231f2104f5641a42291708df553217c11c93daec5bc8729962519753aca210",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-36r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "36r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/77",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00077/full/1862,/0/default.jpg",
+      "sha256": "56beb32dda3f317ee0bb460eeeb4ae2c89cdaffb5c9d6a6e9e8fad38c979b592",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-36v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "36v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/78",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00078/full/1910,/0/default.jpg",
+      "sha256": "a27879ab01523433f4223d29334d6ca602e8262f50791308f5c037cc6c7edb92",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-37r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "37r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/79",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00079/full/1862,/0/default.jpg",
+      "sha256": "52a81d9e5e9126c5831a58668a96779253da452d0fa74814d762308334d3e023",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-37v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "37v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/80",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00080/full/1910,/0/default.jpg",
+      "sha256": "fbe3d064301ae034885b451039c17a1cdebf9b3c89ddcf1ce9810f5fcc5f9c8f",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-38r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "38r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/81",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00081/full/1862,/0/default.jpg",
+      "sha256": "0bb881661984ded3561003e4d2d418448ae1468705eb2936018ed843cf8385d0",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-38v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "38v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/82",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00082/full/1910,/0/default.jpg",
+      "sha256": "e59c53e52fb8c56ab70ac48462c1f8527de8bfc1019bf471a39d9b1c20016089",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-39r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "39r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/83",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00083/full/1862,/0/default.jpg",
+      "sha256": "e0c3cbcc11e59b6ab79e784cfc17c513e36ba568fcc395f9794439472482c252",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-39v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "39v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/84",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00084/full/1910,/0/default.jpg",
+      "sha256": "97c06e94d44c812684c510cb2e24c585f175348ed22003fef3cadff7ea35909a",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-40r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "40r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/85",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00085/full/1862,/0/default.jpg",
+      "sha256": "c6ef33da6c9934078f282e502a0dc20d4554f6c66f315a89cc09a8f414f6b067",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-40v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "40v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/86",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00086/full/1910,/0/default.jpg",
+      "sha256": "233e55e1780bbed77fee2fc03619193ce4934a07e223b1d4ec2d2a57dc593c31",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-41r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "41r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/87",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00087/full/1862,/0/default.jpg",
+      "sha256": "c91f3e5546f5797e5e8251f3485013ac56e76ec651bb731b9bc9dc75744545b8",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-41v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "41v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/88",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00088/full/1910,/0/default.jpg",
+      "sha256": "84ac0b0189a3fab2215d254f244a8bffde10d4025a87e3df5693e01af54fc3ce",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-42r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "42r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/89",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00089/full/1862,/0/default.jpg",
+      "sha256": "b9eecbcd8176e6ce82767c6790f81d715d66de542174b2f614b4ee64b682f46a",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-42v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "42v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/90",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00090/full/1910,/0/default.jpg",
+      "sha256": "d33443d43ba594dc6f067bbf81a5137ad0c21011afb9e8f56ac6ce9c1dbafb2e",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-43r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "43r",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/91",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00091/full/1862,/0/default.jpg",
+      "sha256": "10b694a56af9fa2016106bd14bc2b03b7236aef701ffafdfbc780879a59ef704",
+      "width": 1862,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-43v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "43v",
+      "split": "train",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/92",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00092/full/1910,/0/default.jpg",
+      "sha256": "821a77d682fc66fea7a34413b5f7a48533319df59425023cda21bedbe6f35013",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-45r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "45r",
+      "split": "validation",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/95",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00095/full/1824,/0/default.jpg",
+      "sha256": "9b1ebc651370ce17c14d2ea8b7a4ae30848da0ae5e8062944c53eb91f99898dd",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-45v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "45v",
+      "split": "validation",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/96",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00096/full/1910,/0/default.jpg",
+      "sha256": "efc7bfd11378778c546f7434fdde13b2b804ebb6996a9610373ee6636e09bc3c",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-46r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "46r",
+      "split": "validation",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/97",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00097/full/1824,/0/default.jpg",
+      "sha256": "583abb287933502987f08bd237c4471f1f9f9a8291d29baee969a62516c611f0",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-46v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "46v",
+      "split": "validation",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/98",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00098/full/1910,/0/default.jpg",
+      "sha256": "9126dd43800286fb5e20c26b22039d8d6f6c99e02ee10ff543835b83da47556c",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-47r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "47r",
+      "split": "validation",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/99",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00099/full/1824,/0/default.jpg",
+      "sha256": "670e8f0ca63578ba7eb5a37e842d340c44ed471e964a7c82102e91a787173983",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-49r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "49r",
+      "split": "test",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/103",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00103/full/1824,/0/default.jpg",
+      "sha256": "16c56277e301a0dd96c0ae84755134b6ad8161794397876e210349e92ddf0d1b",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-49v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "49v",
+      "split": "test",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/104",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00104/full/1910,/0/default.jpg",
+      "sha256": "4094402bed359fbcf30f7ba622777f9ba42290c7cd5c1471cf0f209f1c97dcd9",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-50r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "50r",
+      "split": "test",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/105",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00105/full/1824,/0/default.jpg",
+      "sha256": "c4504ac8497b9cf01a630d3a8d529b68b933e3389985d73e5dee643d223a13a5",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-50v",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "50v",
+      "split": "test",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/106",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00106/full/1910,/0/default.jpg",
+      "sha256": "90770e4889672f5a1ba693a4a138e801d0a7164fe52f0f994b8943e1e133c4da",
+      "width": 1910,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-106-51r",
+      "witness": "BSB Cod. hebr. 106",
+      "leaf": "51r",
+      "split": "test",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/107",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00107/full/1824,/0/default.jpg",
+      "sha256": "4ffae1127db1765b2c0e0a17dd672d144d5a561242266b8376198c5151d8ffa3",
+      "width": 1824,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-129v",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "129v",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/264",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00264/full/1685,/0/default.jpg",
+      "sha256": "1584ac9f5126ef6b0096d6b3c96d563b849aa26fe60d7b55bb2cfc39b58b4b27",
+      "width": 1685,
+      "height": 2598,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-130r",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "130r",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/265",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00265/full/1785,/0/default.jpg",
+      "sha256": "940a09fe04051101f174c8970e06880cb7cbe779d55cbf41f756e83398073184",
+      "width": 1785,
+      "height": 2598,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-130v",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "130v",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/266",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00266/full/1685,/0/default.jpg",
+      "sha256": "c5bb703ecd335fcb048722d0a192d2bf27e98bd360f2e9d9326755120e8b3b2b",
+      "width": 1685,
+      "height": 2598,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-131r",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "131r",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/267",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00267/full/1778,/0/default.jpg",
+      "sha256": "f1b2045678fdddfa2d21deabdde001aa55b0d404748a63f8adad4156083eb0d3",
+      "width": 1778,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-131v",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "131v",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/268",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00268/full/1688,/0/default.jpg",
+      "sha256": "73ed0a6ab4057e0ab996d1cd0295d99eb1299ea8da632e523156867101c4616b",
+      "width": 1688,
+      "height": 2598,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    },
+    {
+      "id": "munich-64-132r",
+      "witness": "BSB Cod. hebr. 64",
+      "leaf": "132r",
+      "split": "transfer",
+      "canvas": "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/269",
+      "image_url": "https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095509_00269/full/1778,/0/default.jpg",
+      "sha256": "9d8a7ce756e07218d488781be874242d142e1ff78f9ea44c439b8d55a9c44c54",
+      "width": 1778,
+      "height": 2599,
+      "rights": "https://creativecommons.org/publicdomain/mark/1.0/"
+    }
+  ],
+  "native_layout_probe": {
+    "page": "munich-106-34r",
+    "scan_sha256": "7cd05b86049f61de1e6b583ede3f1635a05853e87d9032bade83011c56f5c7fd",
+    "segmenter_sha256": "77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056",
+    "layout_only_seconds": 13.893,
+    "native_threads": 2,
+    "native_revision": "d4721bfcd29b2f78361f8e21661995b9075382ba",
+    "converter_revision": "43dc33817fa53782b66772f0daebbc0c4965cd2c",
+    "gguf_sha256": "affee917a220440864919a0f1ed9c466f2d9ba64933265f073434a9a52645085",
+    "kraken_version": "7.3",
+    "column_rule": "For a baseline spanning more than 200 pixels, use the baseline midpoint and the page midpoint.",
+    "native": {
+      "detected_lines": 62,
+      "main_column_counts": {
+        "left": 27,
+        "right": 29
+      },
+      "first_main_column": "left",
+      "last_main_column": "right"
+    },
+    "kraken_horizontal_rtl": {
+      "detected_lines": 64,
+      "main_column_counts": {
+        "right": 28,
+        "left": 27
+      },
+      "first_main_column": "right",
+      "last_main_column": "left"
+    },
+    "bounding_box_comparison": {
+      "matching": "One-to-one matches chosen in descending bounding-box IoU at a minimum IoU of 0.5",
+      "matched_lines": 56,
+      "pairs_of_matched_lines": 1540,
+      "pairs_in_reverse_order": 836
+    }
+  },
+  "draft_batch": {
+    "draft_pages": 25,
+    "lines": 1525,
+    "flagged_lines": 982,
+    "blind_pages": 11,
+    "recognizers": [
+      {
+        "file": "small.safetensors",
+        "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3"
+      },
+      {
+        "file": "medium.safetensors",
+        "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+      }
+    ],
+    "recovered_page": {
+      "id": "munich-106-39r",
+      "split": "train",
+      "status": "draft",
+      "scan_sha256": "e0c3cbcc11e59b6ab79e784cfc17c513e36ba568fcc395f9794439472482c252",
+      "page_sha256": "5e90ae79178f5f499c19e222d30d5ef8d113f57e9af0629247274987373a70b9",
+      "lines": 62,
+      "flagged_lines": 45,
+      "review_flags": {
+        "disagreement": 24,
+        "low_confidence": 38,
+        "empty": 2
+      },
+      "layout_recovery": {
+        "method": "CrispEmbed BLLA draft grouped by detected column, ordered from right to left",
+        "native_revision": "d4721bfcd29b2f78361f8e21661995b9075382ba",
+        "gguf_sha256": "affee917a220440864919a0f1ed9c466f2d9ba64933265f073434a9a52645085",
+        "native_layout_seconds": 9.701,
+        "polygon_repairs": 0,
+        "region_line_counts": [
+          30,
+          29,
+          2,
+          1
+        ],
+        "previous_error": "Kraken reported a side-location conflict; the error persisted at two layout resolutions."
+      },
+      "layout_xml": {
+        "file": "munich-106-39r.xml",
+        "sha256": "9c9886d75b82d40c05abd156f22282dd938b2fa93b6dbb88810aa17e6d8922bc"
+      }
+    },
+    "verified_cached_replays": 25
+  }
+}

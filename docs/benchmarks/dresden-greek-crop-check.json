@@ -1,0 +1,91 @@
+{
+  "witness": "Dresden, SLUB Mscr.Dresd.A.151",
+  "manifest": "https://iiif.slub-dresden.de/iiif/2/345703170/manifest.json",
+  "image_rights": "https://creativecommons.org/publicdomain/mark/1.0/",
+  "annotation_url": "https://github.com/HTR-School-Vienna/2023--byzantine-greek/blob/c6d72fb1d28aa33bf67572f360c7d4c3dabcf11a/GroundTruth_Dresden_A_151_30.01.24.xml",
+  "annotation_sha256": "458753658306f7c273b3257e91f668be0bec8d436559623f4f8eeeccaab1b841",
+  "annotation_rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+  "derivation": "Line tags linked by facs. Preserve abbr in choices, collapse whitespace, scale TEI polygons to the SLUB derivative dimensions.",
+  "exposure": "Manuscript absent by name from the public PP-OCRv6 Greek source inventory. Private training exposure is unverified.",
+  "pages": [
+    {
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0043",
+      "folio": "Seite 15r",
+      "lines": 20,
+      "image_url": "https://digital.slub-dresden.de/data/kitodo/grieha-m_345703170/grieha-m_345703170_tif/jpegs/00000043.tif.original.jpg",
+      "image_dimensions": [
+        2494,
+        3476
+      ],
+      "tei_surface_dimensions": [
+        4166,
+        5808
+      ],
+      "image_sha256": "a866905e8cae04d46c499abf6b4df6a198d04300d0bb390f8a0195a284c397c1",
+      "derived_page_sha256": "25e032d33032d4c7ad0fddec5534e333abb78288d20433144f996df2848bb600"
+    },
+    {
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0044",
+      "folio": "Seite 15v",
+      "lines": 21,
+      "image_url": "https://digital.slub-dresden.de/data/kitodo/grieha-m_345703170/grieha-m_345703170_tif/jpegs/00000044.tif.original.jpg",
+      "image_dimensions": [
+        2494,
+        3475
+      ],
+      "tei_surface_dimensions": [
+        4166,
+        5804
+      ],
+      "image_sha256": "6dd7e9cfc65630fbe69d882e2bfae7babc442b993ba43eb8e4247fc11419b7f7",
+      "derived_page_sha256": "b9b9c1ab269e6b8d303112fc824e506134de76c8ba18743ab3b9bcf7776d23e5"
+    },
+    {
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0045",
+      "folio": "Seite 16r",
+      "lines": 20,
+      "image_url": "https://digital.slub-dresden.de/data/kitodo/grieha-m_345703170/grieha-m_345703170_tif/jpegs/00000045.tif.original.jpg",
+      "image_dimensions": [
+        2493,
+        3476
+      ],
+      "tei_surface_dimensions": [
+        4166,
+        5808
+      ],
+      "image_sha256": "fe047e3202f0461a3d7ee195d23af262f9a7e88a1b9e5568a9287662a7df9de4",
+      "derived_page_sha256": "d68b73ae5c62260cf515a83c7083f70352babbe8400fd22e2649b69ed1dfc8d7"
+    }
+  ],
+  "recognition_check": {
+    "kraken": "7.3",
+    "format": "path",
+    "normalization": "NFD",
+    "base_dir": "L",
+    "device": "Mac CPU",
+    "input": "Original PAGE or TEI line polygons applied as masks to the pinned scans.",
+    "lines": 61,
+    "results": [
+      {
+        "model": "PP-OCRv6 small",
+        "weights_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+        "line_type": "bbox",
+        "cpu_threads": 1,
+        "characters": 2703,
+        "edits": 1245,
+        "cer_pct": 46.06,
+        "reported_test_duration": "0:04:07"
+      },
+      {
+        "model": "Stockhausen Greek NFD preview",
+        "weights_sha256": "d6534abdd09e0570644804f8afe94e39732a7ee219a5165229d5609b39e213bf",
+        "line_type": "baselines",
+        "cpu_threads": 1,
+        "characters": 2703,
+        "edits": 1141,
+        "cer_pct": 42.21,
+        "reported_test_duration": "0:00:11"
+      }
+    ]
+  }
+}

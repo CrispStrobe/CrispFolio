@@ -1,0 +1,82 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.4095301",
+  "authors": [
+    "Aleksandros Papazoglou",
+    "Ioannis Pratikakis",
+    "Kleopatra Markou",
+    "Lazaros Tsochatzidis"
+  ],
+  "publisher_archive_md5": "e172aa8b4017436e37cf25991b5bf8b8",
+  "exposure": "EPARCHOS appears in the base PP-OCRv6 training inventory.",
+  "intent": "Rehearsal of transfer from published PAGE polygon annotations to Kraken crop manifests.",
+  "page_counts": {
+    "train": 90,
+    "validation": 12,
+    "test": 12
+  },
+  "line_counts": {
+    "train": 1702,
+    "validation": 228,
+    "test": 228
+  },
+  "excluded": [],
+  "gap_indices": [
+    91,
+    92,
+    93,
+    106,
+    107,
+    108
+  ],
+  "recognition_check": {
+    "kraken": "7.3",
+    "format": "path",
+    "normalization": "NFD",
+    "base_dir": "L",
+    "device": "Mac CPU",
+    "input": "Original PAGE or TEI line polygons applied as masks to the pinned scans.",
+    "lines": 228,
+    "results": [
+      {
+        "model": "PP-OCRv6 small",
+        "weights_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+        "line_type": "bbox",
+        "cpu_threads": 2,
+        "characters": 13989,
+        "edits": 5117,
+        "cer_pct": 36.58,
+        "reported_test_duration": "0:03:19"
+      },
+      {
+        "model": "PP-OCRv6 medium",
+        "weights_sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9",
+        "line_type": "bbox",
+        "cpu_threads": 2,
+        "characters": 13989,
+        "edits": 3937,
+        "cer_pct": 28.14,
+        "reported_test_duration": "0:16:06"
+      },
+      {
+        "model": "Stockhausen Greek NFD preview",
+        "weights_sha256": "d6534abdd09e0570644804f8afe94e39732a7ee219a5165229d5609b39e213bf",
+        "line_type": "bbox",
+        "cpu_threads": 1,
+        "characters": 13989,
+        "edits": 9644,
+        "cer_pct": 68.94,
+        "reported_test_duration": "0:00:22"
+      },
+      {
+        "model": "Stockhausen Greek NFD preview",
+        "weights_sha256": "d6534abdd09e0570644804f8afe94e39732a7ee219a5165229d5609b39e213bf",
+        "line_type": "baselines",
+        "cpu_threads": 1,
+        "characters": 13989,
+        "edits": 4667,
+        "cer_pct": 33.36,
+        "reported_test_duration": "0:00:34"
+      }
+    ]
+  }
+}
