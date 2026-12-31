@@ -1021,7 +1021,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '57b0a3923765bf930b0c3843889c5637f1b11470';
+const _catalogCommit = 'aabb2d4e5ef00da2888be1506d99a02be19cdc37';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -1653,7 +1653,7 @@ final List<Collection> collections = [
     title: 'Early modern philosophy and theology',
     about:
         'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther '
-        'from Project Gutenberg, plus 4203 early modern English theology and philosophy works '
+        'from Project Gutenberg, plus 4518 early modern English theology and philosophy works '
         'from EEBO-TCP',
     licence: 'LicenseRef-Public-Domain',
     credit:
@@ -1664,7 +1664,7 @@ final List<Collection> collections = [
     notes: const [
       'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
           'underlying works and translations are public domain.',
-      '4203 early modern English books come from EEBO-TCP (Text Creation Partnership) '
+      '4518 early modern English books come from EEBO-TCP (Text Creation Partnership) '
           'TEI P5 files under CC0 1.0; no OCL copy is mirrored. TEI headers, old spelling and '
           'transcription errors remain; original page images are not mirrored.',
       'The collection mixes original-language texts (French, Latin, English) with English '

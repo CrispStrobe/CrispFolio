@@ -28,6 +28,7 @@ import 'early_modern_thought_1.g.dart' deferred as early_modern_thought_1;
 import 'early_modern_thought_2.g.dart' deferred as early_modern_thought_2;
 import 'early_modern_thought_3.g.dart' deferred as early_modern_thought_3;
 import 'early_modern_thought_4.g.dart' deferred as early_modern_thought_4;
+import 'early_modern_thought_5.g.dart' deferred as early_modern_thought_5;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
@@ -273,7 +274,8 @@ Future<String> rowsOf(String collection) async {
       await early_modern_thought_2.loadLibrary();
       await early_modern_thought_3.loadLibrary();
       await early_modern_thought_4.loadLibrary();
-      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows;
+      await early_modern_thought_5.loadLibrary();
+      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows + early_modern_thought_5.rows;
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;

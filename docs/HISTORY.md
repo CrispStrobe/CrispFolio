@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Automated OCL EEBO-TCP intake, final core repeat-author batch b12.** Added `ocl-repeat-authors-b12.json` with **115 further CC0 EEBO-TCP works** (87.9 MB) by already-cleared named authors, up to fifty works per author: Puritan 84, Quaker 18 and Anglican 13. Subjects: controversy/apologetics 30, devotion/prayer 22, theology 18, Christian life and society 16, sermons 14, church history/lives 11, Bible commentary 3 and church records/order 1; includes multiple works by George Fox. `early-modern-thought` now has **4,553 works** (35 Project Gutenberg + 4,518 EEBO-TCP, 2,002.3 MB). Published at `aabb2d4` (115 new files, 87.9 MB); citation pins updated to `aabb2d4`.
+
 - **Sanskrit Wiktionary dictionary intake (wikt-sa, Tier B, HF-mirrored).**
   - Added the English Wiktionary Sanskrit→English kaikki/Wiktextract export: 15,065 JSONL records compressed to 16,250,755 bytes (SHA-256 `4b3c033ca581e199c47018d0db9e1c4490a368e2763ded22065c25d0879bdd86`), CC BY-SA 4.0, Tier B download-only. Raw gzip and metadata are mirrored under `lexicons/b/wikt-sa/` at HF commit `71cebcef742b11df9207b0f65bca0c2ce8f9021a`; pack `packs/wikt-sa.folio.gz` (2,290,488 bytes, SHA-256 `4de1eaa6ad2abc6ef785e99abf717a3b2d924a37b9d2c1d9a55efe0f5c1c280d`, 12,138 articles) is pinned at HF commit `5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc` with index read-back verification. Added catalogue entry `wikt-sa`, source URL in `packages/folio_tools/tool/dictionaries.dart`, German/French title localisations and audit registration. `dart analyze` and targeted dictionary tests pass.
 
