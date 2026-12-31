@@ -15,7 +15,8 @@ def suite(files):
     for i, file in enumerate(files):
         text = file.read_text(encoding="utf-8")
         # Let the test runner interpret metadata, including platform restrictions.
-        if (re.search(r"^\s*@", text, re.M) or
+        # Member overrides on fixture classes do not configure a test library.
+        if (re.search(r"^\s*@(?!override\b)", text, re.M) or
                 not re.search(r"^void main\(\) \{", text, re.M)):
             separate.append(file)
             continue
