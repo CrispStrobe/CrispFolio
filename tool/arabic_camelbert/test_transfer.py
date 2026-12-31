@@ -4,10 +4,28 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-from transfer import COLLECTIONS, chosen, key, predict, score
+from transfer import COLLECTIONS, chosen, diagnostic_key, key, predict, prose, score, WORD
 
 
 class TransferTest(unittest.TestCase):
+    def test_prose_sample(self):
+        self.assertEqual([len(WORD.findall(text)) for _, text in prose()], [41, 37, 36])
+
+    def test_inventory_is_explanatory_only(self):
+        for a, b in [("هَذَا", "هَٰذَا"), ("هُمْ", "هُم"), ("صَلُّوا", "صَلُّواْ"),
+                     ("ابْتَدَرَ", "اِبْتَدَرَ")]:
+            self.assertEqual(diagnostic_key(a), diagnostic_key(b))
+            self.assertNotEqual(key(a), key(b))
+        for a, b in [("يَكُنْ", "يَكُن"), ("مَلَكًا", "مَلِكًا"),
+                     ("اللَّهَ", "اللَّٰهُ"), ("أَنْ", "إِنْ")]:
+            self.assertNotEqual(diagnostic_key(a), diagnostic_key(b))
+        token = {"selected": 0, "analyses": [{"diac": "عَنْ"}]}
+        ts = [token, {"selected": 0, "analyses": [{"diac": "الْعِلْمِ"}]}]
+        row = next(score("عَنِ الْعِلْمِ", ts, ts))
+        self.assertFalse(row["after"] or row["available"])
+        self.assertEqual(row["inventory"], "variant-selected")
+        self.assertEqual(next(score("عَنِ، الْعِلْمِ", ts, ts))["inventory"], "unresolved")
+
     def test_published_audit(self):
         with Path(__file__).with_name("transfer_audit.tsv").open(encoding="utf-8") as source:
             rows = list(csv.DictReader(source, delimiter="\t"))

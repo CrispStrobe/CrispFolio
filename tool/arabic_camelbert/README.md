@@ -356,3 +356,37 @@ the new reading has the correct genitive but retains جُمْعَة instead of
 the source's جُمُعَة. Of 155 residual misses, 96 have an exact candidate
 elsewhere in the list. The remaining 59 need an orthographic or lexical
 coverage audit before interpreting them as ranking failures.
+
+### Follow-up on prose and candidate coverage
+
+The [prose sample](prose.tsv) contains three contiguous excerpts from the
+[Hindawi / Hallberg corpus](https://doi.org/10.5878/7rbh-gy93), Andreas Hallberg,
+*The Arabic E-Book Corpus* v1 (2024), Hindawi Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The work identifiers refer to [Ibn Sīnā](https://www.hindawi.org/books/18403864/),
+[al-Ghazālī](https://www.hindawi.org/books/51616319/) and
+[Ibn Shaddād](https://www.hindawi.org/books/20851796/). Each excerpt occurs
+once after removing marks from the corresponding CrispFolio edition at
+dataset revision `76acb123673ed714576ae4ca84b9eb70591af9f9`.
+AI supplied the vocalization before seeing predictions. Treat the readings
+as provisional, especially connected pronunciation, personal names and case.
+The sample is small and purposive. All three hadith collections now count
+as development data.
+
+Add `--include-prose` to the paired command above with fresh output paths.
+For each strict coverage miss, the JSON field `inventory` reports whether a
+possible spelling or liaison variant was selected, available elsewhere, or
+unresolved. The comparison allows dagger alif, initial kasra on bare alif,
+final sukūn on plural wāw's silent alif or on -hum/-him/-kum, and selected liaison
+vowels before alif. These are diagnostic hypotheses. A spelling match alone
+cannot establish the same morphological analysis. All three categories
+remain strict misses.
+
+The [first paired run](prose_audit.tsv) compares CrispEmbed `22f8725` with
+`ec276f9`. The latter adds tagged vocatives, particles, prepositions and
+temporal expressions. Of 59 strict coverage misses on al-Tirmidhī and
+Abū Dāwūd in the baseline, 20 were possible variants already selected, 26 had
+a variant elsewhere and 13 remained unresolved. The other 96 baseline
+misses had exact candidates. The follow-up gained 14 strict matches in those
+collections and two in Muslim. On the fresh prose it gained just one,
+بِهِ in Ibn Shaddād. No strict matches were lost. The prose became development
+data once these results were inspected.

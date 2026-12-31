@@ -64,6 +64,37 @@ def key(word):
     return re.sub(r"لا(َ[ّ]?)", r"ل\1ا", reading_key(word))
 
 
+def diagnostic_key(word, following=""):
+    """Possible spelling/liaison variants only. Never used to award credit."""
+    form = key(word).replace("ٰ", "")
+    form = re.sub(r"^اِ(?=[^َُِ])", "ا", form)
+    form = re.sub("واْ$", "وا", form)
+    form = re.sub("(كُم|ه[ُِ]م)ْ$", r"\1", form)
+    if following.startswith("ا"):
+        if form in ("عَنِ", "لَقَدِ", "مِنَ"):
+            form = form[:-1] + "ْ"
+        form = re.sub("(كُم|ه[ُِ]م)ُ$", r"\1", form)
+    return form
+
+
+def inventory(gold, token, following):
+    target = diagnostic_key(gold, following)
+    if diagnostic_key(chosen(token), following) == target:
+        return "variant-selected"
+    if any(diagnostic_key(a["diac"], following) == target for a in token["analyses"]):
+        return "variant-available"
+    return "unresolved"
+
+
+def prose():
+    data = Path(__file__).with_name("prose.tsv").read_bytes()
+    if hashlib.sha256(data).hexdigest() != "e0698c6ed388c198e6a91db0228511edd3e94b30b36d98d7f9bd8399cd942076":
+        raise ValueError("Prose references changed")
+    for line in data.decode().splitlines():
+        work, text = line.split("\t")
+        yield "hindawi-" + work + "/0", text
+
+
 def predict(command, text):
     plain = MARKS.sub("", text)
     raw = subprocess.check_output(
@@ -86,7 +117,10 @@ def chosen(token):
 
 
 def score(text, base, ranked):
-    for i, (gold, a, b) in enumerate(zip(WORD.findall(text), base, ranked, strict=True)):
+    words = list(WORD.finditer(text))
+    for i, (match, a, b) in enumerate(zip(words, base, ranked, strict=True)):
+        gold = match.group()
+        following = text[match.end():].lstrip()[:1]
         if a["analyses"] != b["analyses"]:
             raise ValueError("Candidate sets differ")
         native, classical = chosen(a), chosen(b)
@@ -94,6 +128,7 @@ def score(text, base, ranked):
         before, after = key(native) == key(gold), key(classical) == key(gold)
         yield dict(token=i, gold=gold, base=native, ranked=classical,
                    rule=b.get("classical_rule", ""), available=available,
+                   inventory="exact" if available else inventory(gold, b, following),
                    before=before, after=after, win=after and not before, loss=before and not after)
 
 
@@ -110,6 +145,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("archive", "helper", "model", "manifest"):
         parser.add_argument(name, type=Path)
+    parser.add_argument("--include-prose", action="store_true")
     parser.add_argument("--collection", choices=COLLECTIONS)
     parser.add_argument("--details", type=Path)
     parser.add_argument("--audit", type=Path, help="Write token-level TSV for review")
@@ -126,6 +162,10 @@ def main():
     encoded = "\n".join(ref + " " + text for ref, text in sample).encode()
     if hashlib.sha256(encoded).hexdigest() != SAMPLE:
         parser.error("Reference texts or sample order changed")
+    if args.include_prose:
+        if args.collection:
+            parser.error("--include-prose cannot filter by collection")
+        sample.extend(prose())
     baseline = command if not args.previous else [args.previous.resolve(), *command[1:], "--classical"]
     for ref, text in sample:
         group = ref.split("/")[0]
@@ -139,6 +179,8 @@ def main():
             details.append(dict(ref=ref, **row))
             counts["tokens"] += 1
             counts.update({k: int(row[k]) for k in ("before", "after", "available", "win", "loss")})
+            if not row["available"]:
+                counts[row["inventory"]] += 1
             counts["rules"] += bool(row["rule"])
     if args.audit:
         with args.audit.open("x", encoding="utf-8", newline="") as output:
