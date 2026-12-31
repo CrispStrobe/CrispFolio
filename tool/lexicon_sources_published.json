@@ -1,6 +1,6 @@
 {
-  "revision": "f9a556d7cf5f14362ed8abddcf1bb18b718fc3ef",
-  "parent": "454ddede3ed41108e05168ff7a8b7583824e3345",
+  "revision": "cf9d32464c977006ba808a75b92080b92fc83ca0",
+  "parent": "be1cb9d329b20a7787964170ab6299ef19a519d2",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -76,8 +76,8 @@
       "sha256": "bc1dea427d632875c0e3d7d23717b060908a9d70f233633bef9f93d38578178a"
     },
     "lexicons/a/thayer-grc/metadata.json": {
-      "bytes": 848,
-      "sha256": "5a81c08bf275647bb99a4cb23338490c83a000b14d62c7e4e6c299ecdbcf1a60"
+      "bytes": 1042,
+      "sha256": "62cb48f67813f4cba5ba54a2a880a8f0b81f4adc43ecbd2b1cf77dc152e37cac"
     },
     "lexicons/a/thayer-grc/thayer_lexicon.jsonl": {
       "bytes": 15789792,
@@ -118,6 +118,10 @@
     "lexicons/b/ramminger-nlw/nlw.jsonl": {
       "bytes": 4639845,
       "sha256": "ea57297575add3921c85a19b711ad7adafdf9dba2abd1f98fbbbf67339c228f9"
+    },
+    "lexicons/a/thayer-grc/thayer_review.json": {
+      "bytes": 5373,
+      "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
     }
   }
 }

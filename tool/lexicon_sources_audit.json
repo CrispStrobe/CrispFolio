@@ -70,12 +70,13 @@
       "entries": 6134,
       "licence": "CC0-1.0 for the digitization; 1889 print public domain",
       "tier": "A",
-      "notes": "Automated/AI-assisted extraction flagged review_status needs_review; 6,134 entries with provisional T ids where Strong's mapping is absent; verify samples against the 1889 scan before default display. Do not use derived MySword/BibleAnalyzer editions with separate restrictive terms.",
+      "notes": "Automated/AI-assisted extraction marked review_status needs_review; 6,134 rows merge into 5,927 id+lemma articles (183 ids split/duplicated across pages; differing lemmas kept separate). Sample scan diagnostic 23/25 entries matched a normalized 4-word shingle in IA OCR; still needs_review. Review: tool/thayer_review.json.",
       "status": "integrated_review_gate",
       "hf_revision": "cf170f2493686efdfe02f245b162a1cc0039f515",
       "hf_path": "lexicons/a/thayer-grc/thayer_lexicon.jsonl",
       "catalogue_id": "thayer-grc",
-      "articles": 6134
+      "articles": 5927,
+      "review_file": "lexicons/a/thayer-grc/thayer_review.json"
     },
     {
       "id": "dodson-greek-lexicon",

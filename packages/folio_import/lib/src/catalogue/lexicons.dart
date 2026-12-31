@@ -413,9 +413,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
-  _wiktionary(8, 'wikt-tr', 'tr', 'Turkish'),
-  _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true),
-  _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true),
+  _wiktionary(8, 'wikt-tr', 'tr', 'Turkish', madeAt: _turkishPacks),
+  _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
+  _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
   _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
@@ -676,6 +676,8 @@ const _perseusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
 const _elementaryLewisPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
+const _turkishPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,
@@ -683,6 +685,7 @@ CatalogueEntry _wiktionary(
   String language,
   String name, {
   bool german = false,
+  String? madeAt,
 }) => CatalogueEntry.made(
   megabytes,
   () => PackInfo(
@@ -699,6 +702,7 @@ CatalogueEntry _wiktionary(
     source: 'https://${german ? 'de' : 'en'}.wiktionary.org',
     references: 'lexicon',
   ),
+  madeAt: madeAt ?? CatalogueEntry.ourPacks,
 );
 
 /// The books that have Aquifer Open Study Notes in Spanish.

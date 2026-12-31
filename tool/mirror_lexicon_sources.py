@@ -68,6 +68,7 @@ SOURCES = {
         "byte_length": 15789792,
         "sha256": "837eceefc48f1a05b0f6aa031214c4c675536f3e4bfa0ea2b00dae1c22675526",
         "extra": [("README.md", "README.md")],
+        "local_extra": [("tool/thayer_review.json", "thayer_review.json")],
     },
     "elyot-1538": {
         "title": "The Dictionary of Sir Thomas Elyot (1538), EEBO-TCP transcription",
