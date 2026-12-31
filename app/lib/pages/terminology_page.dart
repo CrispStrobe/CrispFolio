@@ -1,5 +1,6 @@
 import 'dart:async';
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
@@ -16,10 +17,11 @@ import 'reader_page.dart';
 /// extracted from installed editions, distinguish automatic suggestions from
 /// reviewed equivalents, and jump directly back to the cited passage.
 class TerminologyPage extends StatefulWidget {
-  const TerminologyPage({super.key, this.concordance, this.initialQuery = ''});
+  const TerminologyPage({super.key, this.concordance, this.initialQuery = '', this.initialWorkId});
 
   final TerminologyConcordance? concordance;
   final String initialQuery;
+  final String? initialWorkId;
 
   @override
   State<TerminologyPage> createState() => _TerminologyPageState();
@@ -39,6 +41,42 @@ class _TerminologyPageState extends State<TerminologyPage> {
   List<TermAttestation> _extracted = const [];
   String? _loadedForId;
   int _scanGeneration = 0;
+
+  bool _comparing = false;
+  String? _compareSourceId;
+  String? _compareTargetId;
+  bool? _compareMatchedFilter;
+  bool _compareLoading = false;
+  List<TerminologyComparisonHit> _compareHits = const [];
+  String? _compareLoadedKey;
+  int _compareGeneration = 0;
+
+  bool _indexing = false;
+  String? _indexWorkId;
+  String? _indexDomainFilter;
+  bool _indexLoading = false;
+  WorkTermProfile? _workProfile;
+  String? _indexLoadedKey;
+  int _indexGeneration = 0;
+
+  bool _studying = false;
+  String _studySourceLang = 'grc';
+  String _studyTargetLang = 'ar';
+  int _studyIndex = 0;
+  bool _studyRevealed = false;
+  static const _studyLanguages = [
+    ('grc', ''),
+    ('la', ''),
+    ('ar', ''),
+    ('ar-Hebr', 'Hebr'),
+    ('he', ''),
+    ('fa', ''),
+    ('syc', ''),
+    ('sa', ''),
+    ('en', ''),
+    ('de', ''),
+    ('fr', ''),
+  ];
 
   TerminologyConcordance _activeConcordance(BuildContext context) =>
       widget.concordance ?? ShelfScope.maybeOf(context)?.terminology ?? TerminologyConcordance();
@@ -83,11 +121,17 @@ class _TerminologyPageState extends State<TerminologyPage> {
   void initState() {
     super.initState();
     _query = widget.initialQuery.trim();
+    if (widget.initialWorkId != null && widget.initialWorkId!.isNotEmpty) {
+      _indexing = true;
+      _indexWorkId = widget.initialWorkId;
+    }
   }
 
   @override
   void dispose() {
     _scanGeneration++;
+    _compareGeneration++;
+    _indexGeneration++;
     _controller.dispose();
     super.dispose();
   }
@@ -227,6 +271,708 @@ class _TerminologyPageState extends State<TerminologyPage> {
     );
   }
 
+  Future<void> _openExchangeDialog(BuildContext context, TerminologyConcordance concordance) async {
+    final shelf = ShelfScope.maybeOf(context);
+    final imported = await showDialog<List<TermConcept>>(
+      context: context,
+      builder: (_) => _GlossaryExchangeDialog(
+        concepts: concordance.concepts,
+        canImport: widget.concordance == null && shelf != null,
+      ),
+    );
+    if (imported == null || imported.isEmpty || shelf == null || !mounted) return;
+    for (final c in imported) {
+      await shelf.addCustomTerm(c);
+    }
+    if (!mounted) return;
+    setState(() {
+      _domainFilter = null;
+      _languageFilter = null;
+      _statusFilter = null;
+      _query = '';
+      _controller.clear();
+      _selectedId = imported.first.id;
+      _loadedForId = null;
+      _compareLoadedKey = null;
+      _indexLoadedKey = null;
+    });
+  }
+
+  List<PackInfo> _readablePacks(Shelf? shelf) => [
+    for (final p in shelf?.packs ?? const <PackInfo>[])
+      if (!const {'lexicon', 'forms', crossReferences}.contains(p.references)) p,
+  ];
+
+  Future<void> _runCompare(
+    Shelf shelf,
+    String sourceId,
+    String targetId,
+    TerminologyConcordance concordance,
+  ) async {
+    final key = '$sourceId|$targetId|${concordance.concepts.length}';
+    if (_compareLoadedKey == key) return;
+    final generation = ++_compareGeneration;
+    _compareLoadedKey = key;
+    setState(() {
+      _compareLoading = true;
+      _compareHits = const [];
+    });
+    List<TerminologyComparisonHit> hits = const [];
+    try {
+      final src = await shelf.openTransient(sourceId);
+      final tgt = await shelf.openTransient(targetId);
+      if (!mounted || _compareGeneration != generation) return;
+      hits = concordance.compareTerminology(src, tgt);
+    } catch (_) {
+      hits = const [];
+    }
+    if (!mounted || _compareGeneration != generation) return;
+    setState(() {
+      _compareHits = hits;
+      _compareLoading = false;
+    });
+  }
+
+  Widget _buildCompareBody(
+    BuildContext context,
+    ThemeData theme,
+    Shelf? shelf,
+    TerminologyConcordance concordance,
+  ) {
+    final readable = _readablePacks(shelf);
+    if (shelf == null || readable.length < 2) {
+      return Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          tr('Install at least two editions to compare terminology.'),
+          style: theme.textTheme.bodyMedium,
+        ),
+      );
+    }
+    final ids = {for (final p in readable) p.id};
+    final srcId = ids.contains(_compareSourceId) ? _compareSourceId! : readable[0].id;
+    final tgtId = (ids.contains(_compareTargetId) && _compareTargetId != srcId)
+        ? _compareTargetId!
+        : readable.firstWhere((p) => p.id != srcId).id;
+    final expectedKey = '$srcId|$tgtId|${concordance.concepts.length}';
+    if (_compareLoadedKey != expectedKey) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_runCompare(shelf, srcId, tgtId, concordance));
+      });
+    }
+    final matchedCount = _compareHits.where((h) => h.matched).length;
+    final unmatchedCount = _compareHits.length - matchedCount;
+    final visible = [
+      for (final h in _compareHits)
+        if (_compareMatchedFilter == null || h.matched == _compareMatchedFilter) h,
+    ];
+    final loading = _compareLoading || _compareLoadedKey != expectedKey;
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: 1 + (loading ? 0 : visible.length),
+      itemBuilder: (context, index) {
+        if (index > 0) {
+          final h = visible[index - 1];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: ListTile(
+              leading: Icon(
+                h.matched ? Icons.check_circle_outline : Icons.help_outline,
+                color: h.matched ? theme.colorScheme.primary : theme.colorScheme.error,
+              ),
+              title: Text(
+                h.matched
+                    ? '${h.ref} · ${h.conceptLabel}: ${h.sourceForm} → ${h.targetForm}'
+                    : '${h.ref} · ${h.conceptLabel}: ${h.sourceForm}',
+              ),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const SizedBox(height: 4),
+                  Text(
+                    h.sourceExcerpt,
+                    style: readingStyle(context, h.sourceLanguage, 14),
+                    textDirection: _isRtl(h.sourceLanguage) ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+                  if (h.targetExcerpt.isNotEmpty) ...[
+                    const SizedBox(height: 4),
+                    Text(
+                      h.targetExcerpt,
+                      style: readingStyle(context, h.targetLanguage, 14),
+                      textDirection: _isRtl(h.targetLanguage)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                    ),
+                  ],
+                ],
+              ),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => unawaited(openReader(context, srcId, ref: h.ref)),
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Row(
+              children: [
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    key: ValueKey('compare-source-$srcId'),
+                    initialValue: srcId,
+                    isExpanded: true,
+                    decoration: InputDecoration(labelText: tr('Source')),
+                    items: [
+                      for (final p in readable)
+                        DropdownMenuItem(
+                          value: p.id,
+                          child: Text(p.shownTitle, overflow: TextOverflow.ellipsis),
+                        ),
+                    ],
+                    onChanged: (v) {
+                      if (v == null) return;
+                      setState(() {
+                        _compareSourceId = v;
+                        if (_compareTargetId == v) {
+                          _compareTargetId = readable.firstWhere((p) => p.id != v).id;
+                        }
+                        _compareLoadedKey = null;
+                      });
+                    },
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: DropdownButtonFormField<String>(
+                    key: ValueKey('compare-target-$tgtId'),
+                    initialValue: tgtId,
+                    isExpanded: true,
+                    decoration: InputDecoration(labelText: tr('Target')),
+                    items: [
+                      for (final p in readable)
+                        if (p.id != srcId)
+                          DropdownMenuItem(
+                            value: p.id,
+                            child: Text(p.shownTitle, overflow: TextOverflow.ellipsis),
+                          ),
+                    ],
+                    onChanged: (v) {
+                      if (v == null) return;
+                      setState(() {
+                        _compareTargetId = v;
+                        _compareLoadedKey = null;
+                      });
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                FilterChip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text('${tr('All')} (${_compareHits.length})'),
+                  selected: _compareMatchedFilter == null,
+                  onSelected: (_) => setState(() => _compareMatchedFilter = null),
+                ),
+                FilterChip(
+                  key: const ValueKey('compare-filter-matched'),
+                  visualDensity: VisualDensity.compact,
+                  label: Text('${tr('Matched')} ($matchedCount)'),
+                  selected: _compareMatchedFilter == true,
+                  onSelected: (on) => setState(() => _compareMatchedFilter = on ? true : null),
+                ),
+                FilterChip(
+                  key: const ValueKey('compare-filter-unmatched'),
+                  visualDensity: VisualDensity.compact,
+                  label: Text('${tr('Unmatched')} ($unmatchedCount)'),
+                  selected: _compareMatchedFilter == false,
+                  onSelected: (on) => setState(() => _compareMatchedFilter = on ? false : null),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (loading)
+              const Padding(
+                padding: EdgeInsets.symmetric(vertical: 20),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (visible.isEmpty)
+              Text(
+                tr('No comparable philosophical concepts found.'),
+                style: theme.textTheme.bodyMedium,
+              ),
+          ],
+        );
+      },
+    );
+  }
+
+  static String _studyLangLabel(String spec, String script) {
+    final base = spec.split('-').first;
+    final name = trLanguage(base);
+    return script.isEmpty ? name : '$name ($script)';
+  }
+
+  Widget _buildStudyBody(
+    BuildContext context,
+    ThemeData theme,
+    TerminologyConcordance concordance,
+  ) {
+    final domains = concordance.domains;
+    final cards = concordance.buildFlashcards(
+      sourceLanguage: _studySourceLang,
+      targetLanguage: _studyTargetLang,
+      domain: _domainFilter,
+    );
+    final idx = cards.isEmpty ? 0 : _studyIndex.clamp(0, cards.length - 1);
+    final card = cards.isEmpty ? null : cards[idx];
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('study-source-$_studySourceLang'),
+                initialValue: _studySourceLang,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: tr('Source')),
+                items: [
+                  for (final (code, script) in _studyLanguages)
+                    DropdownMenuItem(
+                      value: code,
+                      child: Text(_studyLangLabel(code, script), overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() {
+                    _studySourceLang = v;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  });
+                },
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('study-target-$_studyTargetLang'),
+                initialValue: _studyTargetLang,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: tr('Target')),
+                items: [
+                  for (final (code, script) in _studyLanguages)
+                    DropdownMenuItem(
+                      value: code,
+                      child: Text(_studyLangLabel(code, script), overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() {
+                    _studyTargetLang = v;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  });
+                },
+              ),
+            ),
+          ],
+        ),
+        if (domains.length > 1) ...[
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                FilterChip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(tr('All domains')),
+                  selected: _domainFilter == null,
+                  onSelected: (_) => setState(() {
+                    _domainFilter = null;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  }),
+                ),
+                for (final domain in domains) ...[
+                  const SizedBox(width: 6),
+                  FilterChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text(domain),
+                    selected: _domainFilter == domain,
+                    onSelected: (on) => setState(() {
+                      _domainFilter = on ? domain : null;
+                      _studyIndex = 0;
+                      _studyRevealed = false;
+                    }),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+        if (card == null)
+          Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium)
+        else ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Text('${idx + 1} / ${cards.length}', style: theme.textTheme.labelMedium),
+                      const Spacer(),
+                      Text(card.domain, style: theme.textTheme.labelSmall),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    card.sourceForm,
+                    style: readingStyle(context, card.sourceLanguage, 26),
+                    textDirection: _isRtl(card.sourceLanguage, card.sourceScript)
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                  ),
+                  if (card.sourceTransliteration.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(card.sourceTransliteration, style: theme.textTheme.bodySmall),
+                    ),
+                  if (_studyRevealed) ...[
+                    const Divider(height: 24),
+                    Text(
+                      card.targetForm,
+                      key: const ValueKey('study-card-answer'),
+                      style: readingStyle(context, card.targetLanguage, 24),
+                      textDirection: _isRtl(card.targetLanguage, card.targetScript)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                    ),
+                    if (card.targetTransliteration.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(card.targetTransliteration, style: theme.textTheme.bodySmall),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(card.label, style: theme.textTheme.titleMedium),
+                    if (card.sense.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(card.sense, style: theme.textTheme.bodyMedium),
+                      ),
+                    if (card.loci.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '${tr('Canonical loci')}: ${card.loci.join(' · ')}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                  ],
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton(
+                        key: const ValueKey('study-prev'),
+                        onPressed: idx > 0
+                            ? () => setState(() {
+                                _studyIndex = idx - 1;
+                                _studyRevealed = false;
+                              })
+                            : null,
+                        child: Text(tr('Previous')),
+                      ),
+                      FilledButton(
+                        key: const ValueKey('study-flip'),
+                        onPressed: () => setState(() => _studyRevealed = !_studyRevealed),
+                        child: Text(_studyRevealed ? tr('Hide answer') : tr('Show answer')),
+                      ),
+                      OutlinedButton(
+                        key: const ValueKey('study-next'),
+                        onPressed: idx + 1 < cards.length
+                            ? () => setState(() {
+                                _studyIndex = idx + 1;
+                                _studyRevealed = false;
+                              })
+                            : null,
+                        child: Text(tr('Next')),
+                      ),
+                      TextButton.icon(
+                        key: const ValueKey('study-view-passages'),
+                        icon: const Icon(Icons.menu_book_outlined, size: 16),
+                        label: Text(tr('View passages')),
+                        onPressed: () => setState(() {
+                          _studying = false;
+                          _selectedId = card.conceptId;
+                          _loadedForId = null;
+                        }),
+                      ),
+                      TextButton.icon(
+                        key: const ValueKey('study-copy-anki'),
+                        icon: const Icon(Icons.copy, size: 16),
+                        label: Text(tr('Copy Anki TSV')),
+                        onPressed: () => unawaited(
+                          Clipboard.setData(ClipboardData(text: exportTerminologyAnkiTsv(cards))),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  Future<void> _runWorkIndex(Shelf shelf, String workId, TerminologyConcordance concordance) async {
+    final key = '$workId|${concordance.concepts.length}';
+    if (_indexLoadedKey == key) return;
+    final generation = ++_indexGeneration;
+    _indexLoadedKey = key;
+    setState(() {
+      _indexLoading = true;
+      _workProfile = null;
+    });
+    WorkTermProfile? profile;
+    try {
+      final pack = await shelf.openTransient(workId);
+      if (!mounted || _indexGeneration != generation) return;
+      profile = concordance.profileWork(pack, maxRefsPerConcept: 8);
+    } catch (_) {
+      profile = null;
+    }
+    if (!mounted || _indexGeneration != generation) return;
+    setState(() {
+      _workProfile = profile;
+      _indexLoading = false;
+    });
+  }
+
+  Widget _buildWorkIndexBody(
+    BuildContext context,
+    ThemeData theme,
+    Shelf? shelf,
+    TerminologyConcordance concordance,
+  ) {
+    final readable = _readablePacks(shelf);
+    if (shelf == null || readable.isEmpty) {
+      return Padding(
+        padding: const EdgeInsets.all(24),
+        child: Text(
+          tr('Install an edition to index philosophical concepts.'),
+          style: theme.textTheme.bodyMedium,
+        ),
+      );
+    }
+    final ids = {for (final p in readable) p.id};
+    final workId = ids.contains(_indexWorkId) ? _indexWorkId! : readable.first.id;
+    final expectedKey = '$workId|${concordance.concepts.length}';
+    if (_indexLoadedKey != expectedKey) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) unawaited(_runWorkIndex(shelf, workId, concordance));
+      });
+    }
+    final loading = _indexLoading || _indexLoadedKey != expectedKey;
+    final profile = _workProfile;
+    final allEntries = profile?.entries ?? const <WorkTermProfileEntry>[];
+    final visible = [
+      for (final e in allEntries)
+        if (_indexDomainFilter == null || e.domain == _indexDomainFilter) e,
+    ];
+    final domainEntries = profile == null
+        ? const <MapEntry<String, int>>[]
+        : (profile.domainCounts.entries.toList()..sort((a, b) => b.value.compareTo(a.value)));
+
+    return ListView.builder(
+      padding: const EdgeInsets.all(16),
+      itemCount: 1 + (loading ? 0 : visible.length),
+      itemBuilder: (context, index) {
+        if (index > 0) {
+          final entry = visible[index - 1];
+          return Card(
+            margin: const EdgeInsets.only(bottom: 10),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Container(
+                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
+                        decoration: BoxDecoration(
+                          color: theme.colorScheme.primaryContainer,
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                        child: Text(
+                          '${entry.passageCount}×',
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: theme.colorScheme.onPrimaryContainer,
+                            fontWeight: FontWeight.w600,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              entry.label,
+                              style: theme.textTheme.titleSmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(
+                              entry.domain,
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                color: theme.colorScheme.onSurfaceVariant,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                      TextButton(
+                        key: ValueKey('index-inspect-${entry.conceptId}'),
+                        onPressed: () => setState(() {
+                          _indexing = false;
+                          _selectedId = entry.conceptId;
+                          _loadedForId = null;
+                        }),
+                        child: Text(tr('Inspect term')),
+                      ),
+                    ],
+                  ),
+                  if (entry.matchedForms.isNotEmpty) ...[
+                    const SizedBox(height: 6),
+                    Text(
+                      entry.matchedForms.join(' · '),
+                      style: readingStyle(context, profile?.language ?? '', 14),
+                      textDirection: _isRtl(profile?.language ?? '')
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                    ),
+                  ],
+                  if (entry.sampleRefs.isNotEmpty) ...[
+                    const SizedBox(height: 8),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        for (final ref in entry.sampleRefs)
+                          ActionChip(
+                            key: ValueKey('index-ref-${entry.conceptId}-$ref'),
+                            visualDensity: VisualDensity.compact,
+                            avatar: const Icon(Icons.menu_book_outlined, size: 14),
+                            label: Text(ref),
+                            onPressed: () => unawaited(openReader(context, workId, ref: ref)),
+                          ),
+                      ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+          );
+        }
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            DropdownButtonFormField<String>(
+              key: ValueKey('index-work-$workId'),
+              initialValue: workId,
+              isExpanded: true,
+              decoration: InputDecoration(labelText: tr('Edition')),
+              items: [
+                for (final p in readable)
+                  DropdownMenuItem(
+                    value: p.id,
+                    child: Text(p.shownTitle, overflow: TextOverflow.ellipsis),
+                  ),
+              ],
+              onChanged: (v) {
+                if (v == null) return;
+                setState(() {
+                  _indexWorkId = v;
+                  _indexDomainFilter = null;
+                  _indexLoadedKey = null;
+                });
+              },
+            ),
+            const SizedBox(height: 12),
+            if (loading)
+              const Padding(
+                padding: EdgeInsets.all(24),
+                child: Center(child: CircularProgressIndicator()),
+              )
+            else if (profile == null || profile.entries.isEmpty)
+              Padding(
+                padding: const EdgeInsets.symmetric(vertical: 16),
+                child: Text(
+                  tr('No registered philosophical terms found in this edition.'),
+                  style: theme.textTheme.bodyMedium,
+                ),
+              )
+            else ...[
+              Text(
+                '${profile.entries.length} · '
+                '${profile.passagesWithTerms}/${profile.totalPassages}',
+                style: theme.textTheme.bodySmall?.copyWith(
+                  color: theme.colorScheme.onSurfaceVariant,
+                ),
+              ),
+              if (domainEntries.length > 1) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      FilterChip(
+                        key: const ValueKey('index-domain-all'),
+                        visualDensity: VisualDensity.compact,
+                        label: Text(tr('All domains')),
+                        selected: _indexDomainFilter == null,
+                        onSelected: (_) => setState(() => _indexDomainFilter = null),
+                      ),
+                      for (final d in domainEntries) ...[
+                        const SizedBox(width: 6),
+                        FilterChip(
+                          key: ValueKey('index-domain-${d.key}'),
+                          visualDensity: VisualDensity.compact,
+                          label: Text('${d.key} (${d.value})'),
+                          selected: _indexDomainFilter == d.key,
+                          onSelected: (on) =>
+                              setState(() => _indexDomainFilter = on ? d.key : null),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              const SizedBox(height: 12),
+            ],
+          ],
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -234,7 +980,11 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final concordance = _activeConcordance(context);
     final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
-    if (selected != null && _loadedForId != selected.id) {
+    if (!_comparing &&
+        !_studying &&
+        !_indexing &&
+        selected != null &&
+        _loadedForId != selected.id) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_scan(selected, concordance));
       });
@@ -267,8 +1017,52 @@ class _TerminologyPageState extends State<TerminologyPage> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(tr('Terminology concordance')),
+        title: Text(_indexing ? tr('Concepts in this text') : tr('Terminology concordance')),
         actions: [
+          if (shelf != null)
+            IconButton(
+              key: const ValueKey('toggle-work-index-mode'),
+              tooltip: tr('Concepts in this text'),
+              icon: Icon(_indexing ? Icons.menu_book_outlined : Icons.analytics_outlined),
+              onPressed: () => setState(() {
+                _indexing = !_indexing;
+                if (_indexing) {
+                  _comparing = false;
+                  _studying = false;
+                }
+              }),
+            ),
+          IconButton(
+            key: const ValueKey('toggle-study-mode'),
+            tooltip: tr('Study terms'),
+            icon: Icon(_studying ? Icons.menu_book_outlined : Icons.school_outlined),
+            onPressed: () => setState(() {
+              _studying = !_studying;
+              if (_studying) {
+                _comparing = false;
+                _indexing = false;
+              }
+            }),
+          ),
+          if (shelf != null)
+            IconButton(
+              key: const ValueKey('toggle-compare-mode'),
+              tooltip: tr('Compare editions'),
+              icon: Icon(_comparing ? Icons.menu_book_outlined : Icons.compare_arrows),
+              onPressed: () => setState(() {
+                _comparing = !_comparing;
+                if (_comparing) {
+                  _studying = false;
+                  _indexing = false;
+                }
+              }),
+            ),
+          IconButton(
+            key: const ValueKey('glossary-exchange'),
+            tooltip: tr('Import or export glossary'),
+            icon: const Icon(Icons.import_export),
+            onPressed: () => unawaited(_openExchangeDialog(context, concordance)),
+          ),
           if (widget.concordance == null && shelf != null)
             IconButton(
               key: const ValueKey('add-custom-term'),
@@ -278,191 +1072,202 @@ class _TerminologyPageState extends State<TerminologyPage> {
             ),
         ],
       ),
-      body: ListView.builder(
-        padding: const EdgeInsets.all(16),
-        itemCount: 1 + (showCards ? attestations.length : 0),
-        itemBuilder: (context, index) {
-          if (index > 0) {
-            return _buildAttestationCard(context, theme, attestations[index - 1]);
-          }
-          return Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
-            children: [
-              TextField(
-                controller: _controller,
-                decoration: InputDecoration(
-                  prefixIcon: const Icon(Icons.search),
-                  hintText: tr('Search philosophical term in any language…'),
-                  suffixIcon: _query.isEmpty
-                      ? null
-                      : IconButton(
-                          tooltip: tr('Clear'),
-                          icon: const Icon(Icons.clear),
-                          onPressed: () {
-                            _controller.clear();
-                            setState(() => _query = '');
-                          },
-                        ),
-                ),
-                onChanged: (value) => setState(() => _query = value.trim()),
-              ),
-              if (domains.length > 1) ...[
-                const SizedBox(height: 8),
-                SingleChildScrollView(
-                  scrollDirection: Axis.horizontal,
-                  child: Row(
-                    children: [
-                      FilterChip(
-                        key: const ValueKey('domain-filter-all'),
-                        visualDensity: VisualDensity.compact,
-                        label: Text(tr('All domains')),
-                        selected: _domainFilter == null,
-                        onSelected: (_) => setState(() => _domainFilter = null),
+      body: _indexing
+          ? _buildWorkIndexBody(context, theme, shelf, concordance)
+          : _studying
+          ? _buildStudyBody(context, theme, concordance)
+          : _comparing
+          ? _buildCompareBody(context, theme, shelf, concordance)
+          : ListView.builder(
+              padding: const EdgeInsets.all(16),
+              itemCount: 1 + (showCards ? attestations.length : 0),
+              itemBuilder: (context, index) {
+                if (index > 0) {
+                  return _buildAttestationCard(context, theme, attestations[index - 1]);
+                }
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _controller,
+                      decoration: InputDecoration(
+                        prefixIcon: const Icon(Icons.search),
+                        hintText: tr('Search philosophical term in any language…'),
+                        suffixIcon: _query.isEmpty
+                            ? null
+                            : IconButton(
+                                tooltip: tr('Clear'),
+                                icon: const Icon(Icons.clear),
+                                onPressed: () {
+                                  _controller.clear();
+                                  setState(() => _query = '');
+                                },
+                              ),
                       ),
-                      for (final domain in domains) ...[
-                        const SizedBox(width: 6),
-                        FilterChip(
-                          key: ValueKey('domain-filter-$domain'),
-                          visualDensity: VisualDensity.compact,
-                          label: Text(domain),
-                          selected: _domainFilter == domain,
-                          onSelected: (on) => setState(() => _domainFilter = on ? domain : null),
+                      onChanged: (value) => setState(() => _query = value.trim()),
+                    ),
+                    if (domains.length > 1) ...[
+                      const SizedBox(height: 8),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          children: [
+                            FilterChip(
+                              key: const ValueKey('domain-filter-all'),
+                              visualDensity: VisualDensity.compact,
+                              label: Text(tr('All domains')),
+                              selected: _domainFilter == null,
+                              onSelected: (_) => setState(() => _domainFilter = null),
+                            ),
+                            for (final domain in domains) ...[
+                              const SizedBox(width: 6),
+                              FilterChip(
+                                key: ValueKey('domain-filter-$domain'),
+                                visualDensity: VisualDensity.compact,
+                                label: Text(domain),
+                                selected: _domainFilter == domain,
+                                onSelected: (on) =>
+                                    setState(() => _domainFilter = on ? domain : null),
+                              ),
+                            ],
+                          ],
+                        ),
+                      ),
+                    ],
+                    const SizedBox(height: 8),
+                    SingleChildScrollView(
+                      scrollDirection: Axis.horizontal,
+                      child: Row(
+                        children: [
+                          for (final (idx, c) in concepts.indexed) ...[
+                            if (idx > 0) const SizedBox(width: 6),
+                            ChoiceChip(
+                              visualDensity: VisualDensity.compact,
+                              label: Text(c.label),
+                              selected: selected?.id == c.id,
+                              onSelected: (_) => setState(() {
+                                _selectedId = c.id;
+                                _statusFilter = null;
+                                _languageFilter = null;
+                              }),
+                            ),
+                          ],
+                        ],
+                      ),
+                    ),
+                    if (selected == null) ...[
+                      const SizedBox(height: 24),
+                      Text(
+                        tr('No matching terminology concept.'),
+                        style: theme.textTheme.bodyMedium,
+                      ),
+                    ] else ...[
+                      const SizedBox(height: 12),
+                      Row(
+                        children: [
+                          Expanded(child: Text(selected.label, style: theme.textTheme.titleLarge)),
+                          if (isCustom && shelf != null)
+                            IconButton(
+                              key: const ValueKey('remove-custom-term'),
+                              tooltip: tr('Remove custom term'),
+                              icon: const Icon(Icons.delete_outline, size: 20),
+                              onPressed: () {
+                                unawaited(shelf.removeCustomTerm(selected.id));
+                                setState(() {
+                                  _selectedId = null;
+                                  _loadedForId = null;
+                                });
+                              },
+                            ),
+                        ],
+                      ),
+                      if (selected.domain.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 2),
+                          child: Text(selected.domain, style: theme.textTheme.bodySmall),
+                        ),
+                      if (selected.sense.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 6),
+                          child: Text(selected.sense, style: theme.textTheme.bodyMedium),
+                        ),
+                      if (selected.loci.isNotEmpty)
+                        Padding(
+                          padding: const EdgeInsets.only(top: 4),
+                          child: Text(
+                            '${tr('Canonical loci')}: ${selected.loci.join(' · ')}',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ),
+                      const SizedBox(height: 10),
+                      Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
+                      const SizedBox(height: 4),
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        children: [
+                          for (final e in selected.expressions)
+                            ConstrainedBox(
+                              constraints: const BoxConstraints(maxWidth: 320),
+                              child: FilterChip(
+                                key: ValueKey('expr-${e.language}-${e.script}'),
+                                visualDensity: VisualDensity.compact,
+                                selected: _languageFilter == e.language,
+                                label: Text(
+                                  [
+                                    '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
+                                    if (e.transliteration.isNotEmpty) e.transliteration,
+                                  ].join(' · '),
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                                onSelected: (on) =>
+                                    setState(() => _languageFilter = on ? e.language : null),
+                              ),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 12),
+                      Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
+                      if (allAttestations.isNotEmpty) ...[
+                        const SizedBox(height: 6),
+                        Wrap(
+                          spacing: 6,
+                          runSpacing: 6,
+                          children: [
+                            FilterChip(
+                              label: Text(tr('All')),
+                              selected: _statusFilter == null && _languageFilter == null,
+                              onSelected: (_) => setState(() {
+                                _statusFilter = null;
+                                _languageFilter = null;
+                              }),
+                            ),
+                            for (final status in TermReviewStatus.values)
+                              FilterChip(
+                                label: Text(_statusLabel(status)),
+                                selected: _statusFilter == status,
+                                onSelected: (on) =>
+                                    setState(() => _statusFilter = on ? status : null),
+                              ),
+                          ],
                         ),
                       ],
-                    ],
-                  ),
-                ),
-              ],
-              const SizedBox(height: 8),
-              SingleChildScrollView(
-                scrollDirection: Axis.horizontal,
-                child: Row(
-                  children: [
-                    for (final (idx, c) in concepts.indexed) ...[
-                      if (idx > 0) const SizedBox(width: 6),
-                      ChoiceChip(
-                        visualDensity: VisualDensity.compact,
-                        label: Text(c.label),
-                        selected: selected?.id == c.id,
-                        onSelected: (_) => setState(() {
-                          _selectedId = c.id;
-                          _statusFilter = null;
-                          _languageFilter = null;
-                        }),
-                      ),
-                    ],
-                  ],
-                ),
-              ),
-              if (selected == null) ...[
-                const SizedBox(height: 24),
-                Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium),
-              ] else ...[
-                const SizedBox(height: 12),
-                Row(
-                  children: [
-                    Expanded(child: Text(selected.label, style: theme.textTheme.titleLarge)),
-                    if (isCustom && shelf != null)
-                      IconButton(
-                        key: const ValueKey('remove-custom-term'),
-                        tooltip: tr('Remove custom term'),
-                        icon: const Icon(Icons.delete_outline, size: 20),
-                        onPressed: () {
-                          unawaited(shelf.removeCustomTerm(selected.id));
-                          setState(() {
-                            _selectedId = null;
-                            _loadedForId = null;
-                          });
-                        },
-                      ),
-                  ],
-                ),
-                if (selected.domain.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 2),
-                    child: Text(selected.domain, style: theme.textTheme.bodySmall),
-                  ),
-                if (selected.sense.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 6),
-                    child: Text(selected.sense, style: theme.textTheme.bodyMedium),
-                  ),
-                if (selected.loci.isNotEmpty)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 4),
-                    child: Text(
-                      '${tr('Canonical loci')}: ${selected.loci.join(' · ')}',
-                      style: theme.textTheme.bodySmall,
-                    ),
-                  ),
-                const SizedBox(height: 10),
-                Text(tr('Cross-language expressions'), style: theme.textTheme.titleSmall),
-                const SizedBox(height: 4),
-                Wrap(
-                  spacing: 6,
-                  runSpacing: 4,
-                  children: [
-                    for (final e in selected.expressions)
-                      ConstrainedBox(
-                        constraints: const BoxConstraints(maxWidth: 320),
-                        child: FilterChip(
-                          key: ValueKey('expr-${e.language}-${e.script}'),
-                          visualDensity: VisualDensity.compact,
-                          selected: _languageFilter == e.language,
-                          label: Text(
-                            [
-                              '${trLanguage(e.language)}${e.script.isNotEmpty ? ' (${e.script})' : ''}: ${e.form}',
-                              if (e.transliteration.isNotEmpty) e.transliteration,
-                            ].join(' · '),
-                            overflow: TextOverflow.ellipsis,
-                          ),
-                          onSelected: (on) =>
-                              setState(() => _languageFilter = on ? e.language : null),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 12),
-                Text(tr('Attested passages'), style: theme.textTheme.titleSmall),
-                if (allAttestations.isNotEmpty) ...[
-                  const SizedBox(height: 6),
-                  Wrap(
-                    spacing: 6,
-                    runSpacing: 6,
-                    children: [
-                      FilterChip(
-                        label: Text(tr('All')),
-                        selected: _statusFilter == null && _languageFilter == null,
-                        onSelected: (_) => setState(() {
-                          _statusFilter = null;
-                          _languageFilter = null;
-                        }),
-                      ),
-                      for (final status in TermReviewStatus.values)
-                        FilterChip(
-                          label: Text(_statusLabel(status)),
-                          selected: _statusFilter == status,
-                          onSelected: (on) => setState(() => _statusFilter = on ? status : null),
+                      const SizedBox(height: 6),
+                      if (loading)
+                        const Padding(
+                          padding: EdgeInsets.symmetric(vertical: 16),
+                          child: Center(child: CircularProgressIndicator()),
+                        )
+                      else if (attestations.isEmpty)
+                        Text(
+                          tr('No installed edition attests this term yet.'),
+                          style: theme.textTheme.bodyMedium,
                         ),
                     ],
-                  ),
-                ],
-                const SizedBox(height: 6),
-                if (loading)
-                  const Padding(
-                    padding: EdgeInsets.symmetric(vertical: 16),
-                    child: Center(child: CircularProgressIndicator()),
-                  )
-                else if (attestations.isEmpty)
-                  Text(
-                    tr('No installed edition attests this term yet.'),
-                    style: theme.textTheme.bodyMedium,
-                  ),
-              ],
-            ],
-          );
-        },
-      ),
+                  ],
+                );
+              },
+            ),
     );
   }
 }
@@ -562,6 +1367,100 @@ class _AddTermDialogState extends State<_AddTermDialog> {
           onPressed: _submit,
           child: Text(tr('Save')),
         ),
+      ],
+    );
+  }
+}
+
+class _GlossaryExchangeDialog extends StatefulWidget {
+  const _GlossaryExchangeDialog({required this.concepts, required this.canImport});
+
+  final List<TermConcept> concepts;
+  final bool canImport;
+
+  @override
+  State<_GlossaryExchangeDialog> createState() => _GlossaryExchangeDialogState();
+}
+
+class _GlossaryExchangeDialogState extends State<_GlossaryExchangeDialog> {
+  final _inputCtrl = TextEditingController();
+  String? _status;
+
+  @override
+  void dispose() {
+    _inputCtrl.dispose();
+    super.dispose();
+  }
+
+  Future<void> _copy(String data, String label) async {
+    await Clipboard.setData(ClipboardData(text: data));
+    if (!mounted) return;
+    setState(() => _status = label);
+  }
+
+  void _import() {
+    final raw = _inputCtrl.text.trim();
+    if (raw.isEmpty) return;
+    try {
+      final parsed = parseTermsAuto(raw);
+      if (parsed.isEmpty) return;
+      Navigator.of(context).pop(parsed);
+    } on FormatException catch (e) {
+      setState(() => _status = e.message);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      title: Text(tr('Import or export glossary')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: [
+                OutlinedButton.icon(
+                  key: const ValueKey('glossary-copy-tsv'),
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: Text(tr('Copy TSV')),
+                  onPressed: () => unawaited(_copy(exportTermsTsv(widget.concepts), 'TSV')),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('glossary-copy-json'),
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: Text(tr('Copy JSON')),
+                  onPressed: () => unawaited(_copy(exportTermsJson(widget.concepts), 'JSON')),
+                ),
+              ],
+            ),
+            if (widget.canImport) ...[
+              const SizedBox(height: 12),
+              TextField(
+                key: const ValueKey('glossary-import-input'),
+                controller: _inputCtrl,
+                maxLines: 5,
+                decoration: InputDecoration(labelText: tr('Paste TSV or JSON glossary')),
+              ),
+            ],
+            if (_status != null) ...[
+              const SizedBox(height: 8),
+              Text(_status!, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Close'))),
+        if (widget.canImport)
+          FilledButton(
+            key: const ValueKey('glossary-import-submit'),
+            onPressed: _import,
+            child: Text(tr('Import')),
+          ),
       ],
     );
   }

@@ -8,6 +8,7 @@ const germanMessages = {
       "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",
   "Unsupported dataset e-text": "Nicht unterstütztes Textformat im Datensatz",
+  "Incomplete OpenITI header": "Unvollständiger OpenITI-Kopfbereich",
   "A prophet.": "Ein Prophet.",
   "Prophecy or prophethood, the office or gift of a prophet.":
       "Prophetie oder Prophetentum, das Amt oder die Gabe eines Propheten.",

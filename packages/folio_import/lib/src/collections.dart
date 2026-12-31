@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -19,6 +20,7 @@ import 'gutenberg.dart';
 import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
+import 'islamicate.dart';
 import 'loader.dart';
 import 'lta.dart';
 import 'mended.dart';
@@ -277,25 +279,29 @@ Future<List<Work>?> Function(String)? _readerIndex;
 void setReaderIndexLoader(Future<List<Work>?> Function(String)? reader) {
   _readerIndex = reader;
   _loadedWorks.clear();
+  _loadingWorks.clear();
   _worksByIdCache.clear();
 }
 
 Future<List<Work>> worksOf(Collection collection) async {
   final id = collection.id;
   if (_loadedWorks[id] case final cached?) return cached;
+  final pending = _loadingWorks[id] ??= () async {
+    if (await _readerIndex?.call(id) case final works?) {
+      return _loadedWorks[id] = List<Work>.unmodifiable(works);
+    }
+    final rows = await index.rowsOf(id);
+    return _loadedWorks[id] = List<Work>.unmodifiable([
+      for (final row in const LineSplitter().convert(rows))
+        if (row.isNotEmpty) Work(row),
+    ]);
+  }();
   try {
-    return await (_loadingWorks[id] ??= () async {
-      if (await _readerIndex?.call(id) case final works?) {
-        return _loadedWorks[id] = List<Work>.unmodifiable(works);
-      }
-      final rows = await index.rowsOf(id);
-      return _loadedWorks[id] = List<Work>.unmodifiable([
-        for (final row in const LineSplitter().convert(rows))
-          if (row.isNotEmpty) Work(row),
-      ]);
-    }());
+    return await pending;
   } finally {
-    _loadingWorks.remove(id);
+    if (identical(_loadingWorks[id], pending)) {
+      unawaited(_loadingWorks.remove(id));
+    }
   }
 }
 
@@ -1496,7 +1502,15 @@ final datasetEtextCollection = Collection(
             : path.endsWith('.txt')
             ? 'plain'
             : '');
-    if (!const {'plain', 'tei', 'tei-cited', 'alto', 'sefaria', 'gutenberg'}.contains(parser)) {
+    if (!const {
+      'plain',
+      'tei',
+      'tei-cited',
+      'alto',
+      'sefaria',
+      'gutenberg',
+      'openiti',
+    }.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
     final uri = Uri.https(
@@ -1508,12 +1522,17 @@ final datasetEtextCollection = Collection(
       throw FormatException('Edition differs from the verified copy of ${work.title}');
     }
     final source = utf8.decode(path.endsWith('.gz') ? unpacked(bytes) : bytes);
+    if (parser == 'openiti' &&
+        (!source.startsWith('######OpenITI#') || !source.contains('#META#Header#End#'))) {
+      throw const FormatException('Incomplete OpenITI header');
+    }
     final result = switch (parser) {
       'tei' => importTei(source, info, paragraphs: true),
       'tei-cited' => importTei(source, info, cited: true, headingsAbove: true),
       'alto' => importAlto(source, info),
       'sefaria' => importSefaria(source, info),
       'gutenberg' => importGutenberg(source, info),
+      'openiti' => importOpenIti(source, info),
       _ => importOcr(source, info),
     };
     if (result.pack.tokenCount == 0) {

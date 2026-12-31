@@ -1347,6 +1347,10 @@ void main() {
       'historical-dict': {'query': 'Lewis & Short'},
       'topics': {'query': 'creation'},
       'alignment-export': {'text': 'gnt', 'target': 'gnt', 'limit': 2},
+      'lxx': {'book': 'JER.46.1'},
+      'dependence': {'query': 'λόγος', 'text': 'gnt', 'source': 'gnt'},
+      'marks-evidence': {'text': 'gnt'},
+      'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -2959,8 +2963,290 @@ void main() {
       expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
       expect(shown, contains('Tugend'));
       expect(shown, contains('Glückseligkeit'));
+
+      // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
+      final tsvGlossary = await cmd.run(lib, {
+        'domain': 'Ethics',
+        'language': 'sa',
+        'format': 'tsv',
+      });
+      expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
+      expect(cmd.show(tsvGlossary), contains('virtue-arete'));
+
+      final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
+      final customAudit = await cmd.run(lib, {
+        'text': 'ethics-fa',
+        'with': 'ethics-de',
+        'glossary': customTsv,
+        'query': 'custom-akhlaq',
+        'format': 'tsv',
+      });
+      expect(customAudit['matchedCount'], 1);
+      expect(cmd.show(customAudit), contains('custom-akhlaq'));
+      expect(cmd.show(customAudit), contains('\tmatched\t'));
+
+      // Whole-work concept profile when --text is passed without --ref.
+      final profiled = await cmd.run(lib, {'text': 'ethics-de'});
+      final profile = profiled['profile']! as Map<String, Object?>;
+      expect(profile['editionId'], 'ethics-de');
+      expect(profile['passagesWithTerms'], 1);
+      expect(cmd.show(profiled), contains('Concept profile:'));
+
+      // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
+      final ankiDeck = await cmd.run(lib, {
+        'domain': 'Ethics',
+        'language': 'grc,ar',
+        'format': 'anki',
+      });
+      expect(ankiDeck['sourceLanguage'], 'grc');
+      expect(ankiDeck['targetLanguage'], 'ar');
+      expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
+      expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
+      expect(cmd.show(ankiDeck), contains('grc-ar'));
     },
   );
+
+  test('BIB-10, MED-33, EVD-03 CLI/MCP commands: lxx, dependence, and marks-evidence', () async {
+    // 1. BIB-10: MT + LXX packs with Strong's links across Psalm numbering shift
+    final mtBuilder = PackBuilder(
+      PackInfo(
+        id: 'mt-cli',
+        title: 'MT CLI Fixture',
+        language: 'he',
+        references: 'bible',
+        numbering: 'original',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'MT Fixture',
+        source: 'fixture',
+      ),
+    );
+    mtBuilder.passage('PSA.23.6');
+    mtBuilder
+      ..token('טוֹב', after: ' ')
+      ..token('וָחֶסֶד', after: '');
+    mtBuilder
+      ..layer('lemma~', ['טוֹב', 'חֶסֶד'])
+      ..layer('strong', ['H2896', 'H2617']);
+
+    final lxxBuilder = PackBuilder(
+      PackInfo(
+        id: 'lxx-cli',
+        title: 'LXX CLI Fixture',
+        language: 'grc',
+        references: 'bible',
+        numbering: 'lxx',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'LXX Fixture',
+        source: 'fixture',
+      ),
+    );
+    lxxBuilder.passage('PSA.22.6');
+    lxxBuilder
+      ..token('τὸ', after: ' ')
+      ..token('ἔλεος', after: '');
+    lxxBuilder
+      ..layer('lemma~', ['ὁ', 'ἔλεος'])
+      ..layer('strong', ['', 'H2617']);
+
+    // 2. MED-33: Latin source + scholastic citing pack with verbatim quote & paraphrase
+    final srcBuilder = PackBuilder(
+      PackInfo(
+        id: 'da-la',
+        title: 'De anima Latin (13th century)',
+        author: 'Aristotle',
+        language: 'la',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Aristotle Fixture',
+        source: 'fixture',
+        edition: 'Critical philosophy edition 1260',
+      ),
+    );
+    srcBuilder.passage('3.5');
+    for (final (i, w) in const [
+      'intellectus',
+      'agens',
+      'separabilis',
+      'impassibilis',
+      'immixtus',
+      'substantia',
+    ].indexed) {
+      srcBuilder.token(w, after: i < 5 ? ' ' : '');
+    }
+    srcBuilder.layer('lemma~', [
+      'intellectus',
+      'agens',
+      'separabilis',
+      'impassibilis',
+      'immixtus',
+      'substantia',
+    ]);
+
+    final citeBuilder = PackBuilder(
+      PackInfo(
+        id: 'st-la',
+        title: 'Summa theologiae (13th century)',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Aquinas Fixture',
+        source: 'fixture',
+        edition: 'Critical philosophy edition 1270',
+      ),
+    );
+    citeBuilder.passage('q79.a4');
+    for (final (i, w) in const [
+      'substantiam',
+      'intellectus',
+      'agentis',
+      'separabilem',
+      'immixtam',
+    ].indexed) {
+      citeBuilder.token(w, after: i < 4 ? ' ' : '');
+    }
+    citeBuilder.layer('lemma~', ['substantia', 'intellectus', 'agens', 'separabilis', 'immixtus']);
+
+    // 3. EVD-03: Arabic pack with editorial case ending + generated lexical final sukūn
+    final arBuilder = PackBuilder(
+      PackInfo(
+        id: 'ar-evd',
+        title: 'Kitab al-Shifa (11th century)',
+        author: 'Ibn Sina',
+        language: 'ar',
+        references: 'numbers',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Ibn Sina Fixture',
+        source: 'fixture',
+        edition: 'Cairo 1952 critical philosophy edition',
+      ),
+    );
+    arBuilder.passage('1');
+    arBuilder
+      ..token('كِتَابٌ', after: ' ')
+      ..token('من', after: '');
+    arBuilder
+      ..layer(markedLayer, ['', 'مِنْ'])
+      ..layer(marksLayer, ['', '*95']);
+
+    final lib = MemoryLibrary([
+      Pack.open(mtBuilder.build()),
+      Pack.open(lxxBuilder.build()),
+      Pack.open(srcBuilder.build()),
+      Pack.open(citeBuilder.build()),
+      Pack.open(arBuilder.build()),
+    ]);
+
+    // Verify `lxx` divergence mode and lexical correspondence mode
+    final lxxCmd = commands.firstWhere((c) => c.name == 'lxx');
+    final jerDiv = await lxxCmd.run(lib, {'book': 'JER.46.1'});
+    expect((jerDiv['divergences']! as List), isNotEmpty);
+    expect(lxxCmd.show(jerDiv), contains('JER 46–51'));
+
+    final lxxLex = await lxxCmd.run(lib, {'hebrew': 'mt-cli', 'greek': 'lxx-cli', 'query': 'חסד'});
+    final renderings = (lxxLex['renderings']! as List).cast<Json>();
+    expect(renderings.single['targetLemma'], 'ἔλεος');
+    expect(renderings.single['editorialCount'], 1);
+    expect(lxxCmd.show(lxxLex), contains('ἔλεος'));
+
+    // Verify `dependence` combined lemma + paraphrase command
+    final depCmd = commands.firstWhere((c) => c.name == 'dependence');
+    final dep = await depCmd.run(lib, {
+      'query': 'intellectus,agens',
+      'text': 'st-la',
+      'source': 'da-la',
+      'match_all': 'yes',
+    });
+    expect((dep['concordanceHits']! as List), hasLength(2));
+    expect((dep['paraphrases']! as List), hasLength(1));
+    expect(depCmd.show(dep), contains('Paraphrase candidates (unreviewed)'));
+
+    // Verify `marks-evidence` single-edition audit AND catalogue filtering
+    final evdCmd = commands.firstWhere((c) => c.name == 'marks-evidence');
+    final audit = await evdCmd.run(lib, {'text': 'ar-evd'});
+    final metrics = audit['metrics']! as Json;
+    expect(metrics['editorialMarkedWords'], 1);
+    expect(metrics['generatedMarkedWords'], 1);
+    expect(metrics['grammaticalCaseEndingCount'], 1);
+    expect(metrics['visibleFinalMarkCount'], 2);
+    expect(metrics['lexicalFinalMarkCount'], 1);
+    expect(evdCmd.show(audit), contains('caseEndings=1'));
+
+    final cat = await evdCmd.run(lib, {
+      'language': 'ar',
+      'genre': 'philosophy',
+      'century_min': 10,
+      'century_max': 12,
+    });
+    final eds = (cat['editions']! as List).cast<Json>();
+    expect(eds.map((e) => e['id']), ['ar-evd']);
+    expect(evdCmd.show(cat), contains('ar-evd'));
+  });
+
+  test('CAT-05 citation CLI/MCP command formats Chicago/MLA and reports page evidence', () async {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'farabi-ara',
+        title: 'Kitab al-Siyasa',
+        author: 'Abu Nasr al-Farabi',
+        language: 'ar',
+        references: 'numbers',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Arabic Wikisource contributors',
+        source: 'Arabic Wikisource',
+        revision: '09d1faf2',
+        edition: 'Beirut 1964',
+      ),
+    );
+    builder.passage('1');
+    builder.token('المبادئ', after: ' ');
+    builder.token('الأولى', after: '');
+    builder.annotations.add(Annotation('page', 0, 1, {'n': 'p. 31', 'edition': 'Beirut 1964'}));
+    builder.passage('2');
+    builder.token('الثاني', after: '');
+    builder.annotations.add(
+      Annotation('page', 2, 2, {'n': 'scan-0032', 'canvas': 'https://iiif.example/32'}),
+    );
+
+    final lib = MemoryLibrary([Pack.open(builder.build())]);
+    final cmd = commands.firstWhere((c) => c.name == 'citation');
+    expect(cmd.tool, 'format_citation');
+
+    // Verified printed pagination with optional reviewed native & transliterated titles
+    final printed = await cmd.run(lib, {
+      'text': 'farabi-ara',
+      'ref': '1',
+      'native_title': 'كتاب السياسة المدنية',
+      'transliterated_title': 'Kitāb al-Siyāsa al-Madaniyya',
+    });
+    expect(printed['editionId'], 'farabi-ara');
+    expect(printed['sourceVersion'], '09d1faf2');
+    final evPrint = printed['pageEvidence']! as Json;
+    expect(evPrint['kind'], 'editionPrintPage');
+    expect(evPrint['verifiedPrintPagination'], isTrue);
+    expect(evPrint['labels'], ['p. 31']);
+    final styles = printed['styles']! as Json;
+    expect(styles['chicagoNote'], contains('p. 31'));
+    expect(styles['chicagoNote'], contains('كتاب السياسة المدنية'));
+    expect(styles['chicagoNote'], contains('[Kitāb al-Siyāsa al-Madaniyya]'));
+    expect(styles['mlaWorksCited'], contains('rev. 09d1faf2'));
+    final shownAll = cmd.show(printed);
+    expect(shownAll, contains('Chicago (note):'));
+    expect(shownAll, contains('MLA (works cited):'));
+    expect(shownAll, contains('Edition print page (p. 31)'));
+
+    // Scan-only passage omits printed pagination with explicit explanation
+    final scan = await cmd.run(lib, {'text': 'farabi-ara', 'ref': '2', 'style': 'mla_in_text'});
+    expect(scan['selectedStyle'], 'mlaInText');
+    final evScan = scan['pageEvidence']! as Json;
+    expect(evScan['kind'], 'scanImage');
+    expect(evScan['verifiedPrintPagination'], isFalse);
+    expect(evScan['omissionReason'], isNotNull);
+    final shownMla = cmd.show(scan);
+    expect(shownMla, contains('al-Farabi'));
+    expect(shownMla, isNot(contains('Chicago (note):')));
+    expect(shownMla, contains('Note:'));
+  });
 }
 
 /// Has a model that says the words backwards.

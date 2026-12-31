@@ -37,6 +37,7 @@ class PassageText extends StatefulWidget {
     this.places = false,
     this.suggestedLines = const [],
     this.citations = const [],
+    this.termHighlights = const [],
     this.onWord,
     this.onCitation,
     this.cursor = true,
@@ -95,6 +96,10 @@ class PassageText extends StatefulWidget {
 
   /// Verified inline citations in this passage that link to installed texts.
   final List<ResolvedCitation> citations;
+
+  /// Optional character ranges (relative to `pack.passageText(passage)`) of
+  /// philosophical terminology matches to render with a subtle dotted underline.
+  final List<({int start, int end})> termHighlights;
   final void Function(int token)? onWord;
   final void Function(ResolvedCitation citation)? onCitation;
 
@@ -217,6 +222,7 @@ class _PassageTextState extends State<PassageText> {
       _builtPlaces = false;
   List<LineProjection> _builtSuggestedLines = const [];
   List<ResolvedCitation> _builtCitations = const [];
+  List<({int start, int end})> _builtTermHighlights = const [];
   String _builtLanguage = '';
 
   List<int>? _counterpartsInStretch() {
@@ -455,6 +461,7 @@ class _PassageTextState extends State<PassageText> {
     final isAristotle = widget.places && hasBekkerColumns(pack);
     final hasPlaces = widget.places && passage != null && pack.places.isNotEmpty;
     final hasCitations = widget.citations.isNotEmpty && passage != null;
+    final hasTermHighlights = widget.termHighlights.isNotEmpty && passage != null;
     final doubted = widget.points && pack.hasLayer(marksLayer);
     var hasSpecialAnnotation = false;
     for (final a in annotations) {
@@ -466,6 +473,7 @@ class _PassageTextState extends State<PassageText> {
 
     if (!hasSpecialAnnotation &&
         !hasCitations &&
+        !hasTermHighlights &&
         !widget.diplomatic &&
         scoreReader == null &&
         widget.learningProfile == null &&
@@ -551,6 +559,7 @@ class _PassageTextState extends State<PassageText> {
           ? const []
           : List.of(widget.suggestedLines);
       _builtCitations = const [];
+      _builtTermHighlights = const [];
       _builtLanguage = appLanguage;
       return;
     }
@@ -651,7 +660,8 @@ class _PassageTextState extends State<PassageText> {
     _wordLengths.clear();
     _citationRanges.clear();
     var rawPos = 0;
-    if (hasCitations) {
+    final trackRawPos = hasCitations || hasTermHighlights;
+    if (trackRawPos) {
       final passageStart = pack.start(passage);
       rawPos = widget.from == passageStart
           ? 0
@@ -679,21 +689,41 @@ class _PassageTextState extends State<PassageText> {
     Color? color;
     var doubtful = false;
     ResolvedCitation? activeCitation;
-    void flush(Color? next, {bool nextDoubtful = false, ResolvedCitation? nextCitation}) {
+    var activeTerm = false;
+    void flush(
+      Color? next, {
+      bool nextDoubtful = false,
+      ResolvedCitation? nextCitation,
+      bool nextTerm = false,
+    }) {
       if (run.isNotEmpty) {
         final linkColor = activeCitation == null
             ? null
             : citationColor(context, activeCitation!.citation.kind);
+        final termUnderline = linkColor == null && activeTerm;
         spans.add(
           TextSpan(
             text: run.toString(),
-            style: color == null && !doubtful && linkColor == null && scoreColor == null
+            style:
+                color == null &&
+                    !doubtful &&
+                    linkColor == null &&
+                    !termUnderline &&
+                    scoreColor == null
                 ? null
                 : TextStyle(
                     backgroundColor: color,
                     color: linkColor ?? scoreColor ?? (doubtful ? colors.onSurfaceVariant : null),
-                    decoration: linkColor == null ? null : TextDecoration.underline,
-                    decorationColor: linkColor?.withValues(alpha: 0.7),
+                    decoration: linkColor != null || termUnderline
+                        ? TextDecoration.underline
+                        : null,
+                    decorationStyle: termUnderline ? TextDecorationStyle.dotted : null,
+                    decorationColor: linkColor != null
+                        ? linkColor.withValues(alpha: 0.7)
+                        : termUnderline
+                        ? colors.tertiary.withValues(alpha: 0.85)
+                        : null,
+                    decorationThickness: termUnderline ? 1.6 : null,
                   ),
           ),
         );
@@ -702,12 +732,22 @@ class _PassageTextState extends State<PassageText> {
       color = next;
       doubtful = nextDoubtful;
       activeCitation = nextCitation;
+      activeTerm = nextTerm;
     }
 
-    void writePlain(String s, Color? bg, bool doubt, ResolvedCitation? citation) {
+    void writePlain(
+      String s,
+      Color? bg,
+      bool doubt,
+      ResolvedCitation? citation, [
+      bool isTerm = false,
+    ]) {
       if (s.isEmpty) return;
-      if (bg != color || doubt != doubtful || !identical(citation, activeCitation)) {
-        flush(bg, nextDoubtful: doubt, nextCitation: citation);
+      if (bg != color ||
+          doubt != doubtful ||
+          !identical(citation, activeCitation) ||
+          isTerm != activeTerm) {
+        flush(bg, nextDoubtful: doubt, nextCitation: citation, nextTerm: isTerm);
       }
       if (citation != null) {
         citationStarts.putIfAbsent(citation, () => length);
@@ -718,25 +758,62 @@ class _PassageTextState extends State<PassageText> {
     }
 
     void writePiece(String shown, int rawLen, Color? bg, bool doubt) {
-      if (!hasCitations || shown.isEmpty) {
+      if (!trackRawPos || shown.isEmpty) {
         writePlain(shown, bg, doubt, null);
         rawPos += rawLen;
         return;
       }
       final pieceRawStart = rawPos;
       final pieceRawEnd = rawPos + rawLen;
-      var cursor = 0;
-      for (final r in widget.citations) {
-        final c = r.citation;
-        if (c.end <= pieceRawStart || c.start >= pieceRawEnd) continue;
-        final s = (c.start - pieceRawStart).clamp(0, shown.length);
-        final e = (c.end - pieceRawStart).clamp(0, shown.length);
-        if (e <= s) continue;
-        if (s > cursor) writePlain(shown.substring(cursor, s), bg, doubt, null);
-        writePlain(shown.substring(s, e), bg, doubt, r);
-        cursor = e;
+      final points = <int>{0, shown.length};
+      var hasOverlap = false;
+      if (hasCitations) {
+        for (final r in widget.citations) {
+          final c = r.citation;
+          if (c.end <= pieceRawStart || c.start >= pieceRawEnd) continue;
+          hasOverlap = true;
+          points.add((c.start - pieceRawStart).clamp(0, shown.length));
+          points.add((c.end - pieceRawStart).clamp(0, shown.length));
+        }
       }
-      if (cursor < shown.length) writePlain(shown.substring(cursor), bg, doubt, null);
+      if (hasTermHighlights) {
+        for (final h in widget.termHighlights) {
+          if (h.end <= pieceRawStart || h.start >= pieceRawEnd) continue;
+          hasOverlap = true;
+          points.add((h.start - pieceRawStart).clamp(0, shown.length));
+          points.add((h.end - pieceRawStart).clamp(0, shown.length));
+        }
+      }
+      if (!hasOverlap) {
+        writePlain(shown, bg, doubt, null);
+        rawPos = pieceRawEnd;
+        return;
+      }
+      final sorted = points.toList()..sort();
+      for (var i = 0; i + 1 < sorted.length; i++) {
+        final s = sorted[i], e = sorted[i + 1];
+        if (e <= s) continue;
+        final rawAt = pieceRawStart + s;
+        ResolvedCitation? cite;
+        if (hasCitations) {
+          for (final r in widget.citations) {
+            if (rawAt >= r.citation.start && rawAt < r.citation.end) {
+              cite = r;
+              break;
+            }
+          }
+        }
+        var isTerm = false;
+        if (cite == null && hasTermHighlights) {
+          for (final h in widget.termHighlights) {
+            if (rawAt >= h.start && rawAt < h.end) {
+              isTerm = true;
+              break;
+            }
+          }
+        }
+        writePlain(shown.substring(s, e), bg, doubt, cite, isTerm);
+      }
       rawPos = pieceRawEnd;
     }
 
@@ -814,7 +891,7 @@ class _PassageTextState extends State<PassageText> {
         flush(null);
         scoreColor = score.color(colors, widget.scoreLimits);
       }
-      writePiece(rendered, hasCitations ? rawText.value(t).length : 0, next, doubt);
+      writePiece(rendered, trackRawPos ? rawText.value(t).length : 0, next, doubt);
       if (score != null) {
         if (widget.scoreColors || widget.scoreLabels) flush(null);
         scoreColor = null;
@@ -882,6 +959,9 @@ class _PassageTextState extends State<PassageText> {
         ? const []
         : List.of(widget.suggestedLines);
     _builtCitations = widget.citations.isEmpty ? const [] : List.of(widget.citations);
+    _builtTermHighlights = widget.termHighlights.isEmpty
+        ? const []
+        : List.of(widget.termHighlights);
     _builtLanguage = appLanguage;
   }
 
@@ -912,6 +992,7 @@ class _PassageTextState extends State<PassageText> {
         _builtPlaces == widget.places &&
         listEquals(_builtSuggestedLines, widget.suggestedLines) &&
         listEquals(_builtCitations, widget.citations) &&
+        listEquals(_builtTermHighlights, widget.termHighlights) &&
         _builtLanguage == appLanguage;
 
     final highlightCacheHit =

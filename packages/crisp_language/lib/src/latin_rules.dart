@@ -1,23 +1,14 @@
 part of '../classical.dart';
 
-final _word = RegExp(
-  r'[\p{Script=Latin}][\p{Script=Latin}\p{M}]*',
-  unicode: true,
-);
+final _word = RegExp(r'[\p{Script=Latin}][\p{Script=Latin}\p{M}]*', unicode: true);
 const _vowels = 'aeiouyAEIOUY', _long = 'āēīōūȳĀĒĪŌŪȲ';
-String _plain(String s) => s
-    .split('')
-    .map((c) => _long.contains(c) ? _vowels[_long.indexOf(c)] : c)
-    .join()
-    .toLowerCase();
+String _plain(String s) =>
+    s.split('').map((c) => _long.contains(c) ? _vowels[_long.indexOf(c)] : c).join().toLowerCase();
 
 Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
   if (token.readings.isEmpty || token.preferred!.source == 'spelling') return;
   final word = token.text;
-  final forms =
-      predict ||
-          token.evidence.contains('choice') ||
-          token.evidence.contains('edition')
+  final forms = predict || token.evidence.contains('choice') || token.evidence.contains('edition')
       ? token.readings.take(1)
       : token.readings;
   if (forms.any((r) => _plain(r.form) != _plain(word))) return;
@@ -25,18 +16,11 @@ Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
     final index = _vowels.indexOf(word[i]);
     if (index < 0 ||
         (i + 1 < word.length &&
-            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) !=
-                null)) {
+            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) != null)) {
       continue;
     }
-    if (forms.every(
-      (r) => r.form[i].toLowerCase() == _long[index].toLowerCase(),
-    )) {
-      yield (
-        start: token.start + i,
-        end: token.start + i + 1,
-        replacement: _long[index],
-      );
+    if (forms.every((r) => r.form[i].toLowerCase() == _long[index].toLowerCase())) {
+      yield (start: token.start + i, end: token.start + i + 1, replacement: _long[index]);
     }
   }
 }
@@ -44,16 +28,7 @@ Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
 /// Case cues for unambiguous uses. Two-way spatial prepositions abstain.
 String? governedLatinCase(String preceding) {
   final key = _plain(preceding);
-  if (const {
-    'apud',
-    'ante',
-    'ad',
-    'contra',
-    'inter',
-    'per',
-    'post',
-    'propter',
-  }.contains(key)) {
+  if (const {'apud', 'ante', 'ad', 'contra', 'inter', 'per', 'post', 'propter'}.contains(key)) {
     return 'Acc';
   }
   if (const {'ab', 'a', 'cum', 'de', 'ex', 'e', 'pro', 'sine'}.contains(key)) {
@@ -93,9 +68,7 @@ List<Reading> _lookup(String word) {
     return [];
   }
   final restored = <Reading>[];
-  for (final m in RegExp(
-    'ae|oe|e|ti(?=[aeou])|ci(?=[aeou])|y',
-  ).allMatches(key)) {
+  for (final m in RegExp('ae|oe|e|ti(?=[aeou])|ci(?=[aeou])|y').allMatches(key)) {
     final variants = switch (m[0]) {
       'e' => ['ae', 'oe'],
       'ti' => ['ci'],
@@ -152,8 +125,7 @@ LanguageAnalysis _latin(
     final edition = supplied[match.start];
     final candidates = <String, Reading>{
       ?edition?.id: edition!,
-      for (final r in cache.putIfAbsent(surface, () => _lookup(surface)))
-        r.id: r,
+      for (final r in cache.putIfAbsent(surface, () => _lookup(surface))) r.id: r,
     }.values.toList();
     tokens.add(
       AnalysisToken._(
@@ -178,9 +150,7 @@ LanguageAnalysis _latin(
   for (final (i, t) in tokens.indexed) {
     final p = t.prediction;
     final pos = _pos(p?['pos'] as String? ?? '');
-    final previous = adjacent(i - 1, i)
-        ? governedLatinCase(tokens[i - 1].text)
-        : null;
+    final previous = adjacent(i - 1, i) ? governedLatinCase(tokens[i - 1].text) : null;
     final expected =
         previous ??
         switch (p?['dep']) {
@@ -191,8 +161,7 @@ LanguageAnalysis _latin(
           _ => null,
         };
     int score(Reading r) =>
-        (r.pos == pos ? 4 : 0) +
-        (expected != null && r.feature('Case') == expected ? 2 : 0);
+        (r.pos == pos ? 4 : 0) + (expected != null && r.feature('Case') == expected ? 2 : 0);
     final ordered = t.readings.toList();
     final evidence = <String>[];
     if (ordered.isNotEmpty) {
@@ -228,17 +197,13 @@ LanguageAnalysis _latin(
         if (!(j < i ? adjacent(j, i) : adjacent(i, j))) continue;
         final noun = tokens[j];
         if (predictions != null &&
-            (p?['dep'] != 'amod' ||
-                head != j ||
-                noun.prediction?['pos'] != 'NOUN')) {
+            (p?['dep'] != 'amod' || head != j || noun.prediction?['pos'] != 'NOUN')) {
           continue;
         }
         if (predictions == null && noun.preferred?.pos != 'noun') continue;
         if (noun.preferred?.source == 'spelling') continue;
         final selected = choices[noun.start];
-        final candidates = noun.readings.where(
-          (x) => selected == null || x.id == selected,
-        );
+        final candidates = noun.readings.where((x) => selected == null || x.id == selected);
         final g = agreementGender(r, candidates);
         if (g == null) continue;
         if (partner != null) {
@@ -295,15 +260,11 @@ List<String> latinSyllables(String text) {
   for (int i = 0; i < plain.length; i++) {
     if (!'aeiouy'.contains(plain[i])) continue;
     if (i > 0 && plain[i - 1] == 'q' && plain[i] == 'u') continue;
-    if (i == 0 &&
-        plain.startsWith('i') &&
-        plain.length > 1 &&
-        'aeou'.contains(plain[1])) {
+    if (i == 0 && plain.startsWith('i') && plain.length > 1 && 'aeou'.contains(plain[1])) {
       continue;
     }
     final two =
-        i + 1 < plain.length &&
-        const {'ae', 'au', 'oe'}.contains(plain.substring(i, i + 2));
+        i + 1 < plain.length && const {'ae', 'au', 'oe'}.contains(plain.substring(i, i + 2));
     peaks.add((i, i + (two ? 2 : 1)));
     if (two) i++;
   }
@@ -331,8 +292,7 @@ List<String> latinSyllables(String text) {
 String latinWeight(String syllable) {
   if (syllable.isEmpty) return 'unknown';
   final s = syllable.toLowerCase();
-  if (RegExp('[āēīōūȳ]|ae|au|oe').hasMatch(s) ||
-      !_vowels.contains(s[s.length - 1])) {
+  if (RegExp('[āēīōūȳ]|ae|au|oe').hasMatch(s) || !_vowels.contains(s[s.length - 1])) {
     return 'heavy';
   }
   return 'unknown';

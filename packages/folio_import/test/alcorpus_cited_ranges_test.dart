@@ -178,4 +178,25 @@ void main() {
     skip: snapshot == null,
     timeout: const Timeout(Duration(minutes: 5)),
   );
+  test('Anatoli Munich Cod. hebr. 106 f. 32v TEI witness imports cleanly', () {
+    final direct = File('docs/witnesses/anatoli-munich-32v.xml');
+    final source = (direct.existsSync() ? direct : File('../../${direct.path}')).readAsStringSync();
+    final info = PackInfo(
+      id: 'anatoli.munich-32v.he',
+      title: 'Middle Commentary on De interpretatione (Hebrew manuscript excerpt)',
+      author: 'Averroes',
+      language: 'he',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: 'München, Bayerische Staatsbibliothek, Cod. hebr. 106, f. 32v',
+      source: 'https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/manifest',
+    );
+    final result = importTei(source, info);
+    expect(result.warnings, isEmpty);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 1);
+    expect(pack.refs[0], '32v.1');
+    expect(pack.tokenCount, greaterThanOrEqualTo(60));
+    expect(pack.passageText(0), startsWith('ונאמר שהתיבות'));
+    expect(pack.passageText(0), endsWith('בטבע לכל'));
+  });
 }

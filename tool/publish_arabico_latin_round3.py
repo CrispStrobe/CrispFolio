@@ -67,6 +67,11 @@ def fetch(d,cache):
                 raw=extract("adfontes",raw)
         if len(raw)!=d["bytes"]: raise ValueError("unexpected source length")
         if d.get("sha256") and sha(raw)!=d["sha256"]: raise ValueError("audited SHA-256 mismatch")
+        if d.get("git_blob_sha"):
+            blob=hashlib.sha1(f"blob {len(raw)}\0".encode()+raw).hexdigest()
+            if blob!=d["git_blob_sha"]: raise ValueError("audited Git blob SHA mismatch")
+            decoded=raw.decode("utf-8-sig")
+            if not decoded.startswith("######OpenITI#") or "#META#Header#End#" not in decoded: raise ValueError("missing OpenITI header")
         if d.get("md5") and hashlib.md5(raw).hexdigest()!=d["md5"]: raise ValueError("IA reported MD5 mismatch")
         if d["format"]=="pdf":
             if not raw.startswith(b"%PDF-") or b"%%EOF" not in raw[-4096:]: raise ValueError("not a complete PDF")
@@ -76,7 +81,7 @@ def fetch(d,cache):
     except Exception as exc:
         print("Held",d["id"],str(exc)[:300],flush=True);return d,None,str(exc)[:400]
 def main():
-    global ACO_OK, OPENITI_OK
+    global ACO_OK, OPENITI_OK, DATE
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument("--registry",type=Path,default=REGISTRY)
     ap.add_argument("--cached",type=Path)
@@ -84,6 +89,11 @@ def main():
     ap.add_argument("--publish",action="store_true")
     args=ap.parse_args()
     candidates=json.loads(args.registry.read_text())
+    round4=args.registry.name=="arabico_latin_round4_openiti.json"
+    if round4: DATE="2026-12-31"
+    receipt_prefix="arabico-latin-round4-openiti-" if round4 else "arabico-latin-round3-"
+    if round4 and any(d.get('provider')!='openiti' or not d.get('git_blob_sha') or not d.get('sha256') for d in candidates):
+        raise ValueError('Round 4 OpenITI registry requires exact SHA-256 and Git blob SHA for each source')
     if args.publish:
         from huggingface_hub import HfApi, CommitOperationAdd, hf_hub_download
         api=HfApi(token=os.environ["HF_TOKEN"])
@@ -185,7 +195,7 @@ def main():
     if not added:
         print("No new files to publish",flush=True);return
     receipt_raw=(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n").encode()
-    receipt_path="audit/arabico-latin-round3-"+sha(receipt_raw)[:16]+".json"
+    receipt_path="audit/"+receipt_prefix+sha(receipt_raw)[:16]+".json"
     new_files[receipt_path]=receipt_raw
     for t,rows in new_rows.items():
         if rows:
@@ -196,7 +206,7 @@ def main():
             if remote(path)==raw: continue
             if path not in paths.values(): raise RuntimeError("refusing overwrite "+path)
         ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=raw))
-    result=api.create_commit(repo_id=REPO,repo_type="dataset",revision="main",parent_commit=parent,operations=ops,commit_message=f"ALP round 3: {len(added)} historical and licensed Arabic, Latin, Hebrew and German witnesses")
+    result=api.create_commit(repo_id=REPO,repo_type="dataset",revision="main",parent_commit=parent,operations=ops,commit_message=(f"ALP round 4: {len(added)} licensed Arabic OpenITI witnesses" if round4 else f"ALP round 3: {len(added)} historical and licensed Arabic, Latin, Hebrew and German witnesses"))
     print("Committed HF revision:",result.oid,"receipt:",receipt_path,flush=True)
     # Verify catalogs and receipt byte for byte; verify each uploaded large LFS payload by repo metadata SHA-256 (or byte readback for regular git objects).
     for path in [receipt_path,*[paths[t] for t,rs in new_rows.items() if rs]]:

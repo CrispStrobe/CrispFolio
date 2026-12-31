@@ -1,0 +1,686 @@
+{
+  "stage": "qualification",
+  "sourceRevision": "59b18c5af5845728c275d5b7178ad0d024172b1f",
+  "sourcePins": {
+    "StatResGNT": {
+      "gitBlob": "74ef371856d6adaed034423d3452f9ec777fcb4f",
+      "sha256": "841cbc58df4a04542f7b06cd635e1690595f26bb94c65708d6646e70bc6a5d61",
+      "bytes": 2314589,
+      "file": "formats/csv/StatResGNT.csv"
+    },
+    "Tyndale": {
+      "gitBlob": "8a656638b0b12015d60090eb4f8d4f01e58af8e2",
+      "sha256": "f710bb9ed199ce7f8f6f404bc921e84af416d746b137baf72d06137ea7a216f4",
+      "bytes": 1427268,
+      "file": "formats/csv/Tyndale.csv"
+    },
+    "Darby": {
+      "gitBlob": "6e5450042f2110729c3727264901b2deca3f46c6",
+      "sha256": "5c5c723ecb1f475d5c73d6b50f5ad88209a0500e7e7bcbc1677cf812e00a4400",
+      "bytes": 4615619,
+      "file": "formats/csv/Darby.csv"
+    },
+    "FreStapfer1889": {
+      "gitBlob": "919c4d4a307cae9fec3fb3ef5568d61d376b3988",
+      "sha256": "7ec55e9ca61d1c550237bfc97d5e29de7eb2c05f745a231a84c324dbb3813c70",
+      "bytes": 1528637,
+      "file": "formats/csv/FreStapfer1889.csv"
+    },
+    "GerElb1871": {
+      "gitBlob": "cd494a5c96a388d4a9cd2dd1c632ad8b54c2ef9d",
+      "sha256": "3321ae097f855875b4cfa7873934b2077a0d9280e217886b449ed496b55cc990",
+      "bytes": 4810646,
+      "file": "formats/csv/GerElb1871.csv"
+    },
+    "SpaRV1865": {
+      "gitBlob": "0701594af94e978a1bf6d2fb1876ca02bf61d98d",
+      "sha256": "68c65de84f8a13a740e89b8ab0995e80be9f812a3a1634746cfdc64cae25db83",
+      "bytes": 4438570,
+      "file": "formats/csv/SpaRV1865.csv"
+    }
+  },
+  "reference": "same book/chapter/verse number; variant absence unknown; synthetic displacement",
+  "sourceLicense": "StatResGNT CC BY 4.0; targets Public Domain per source metadata",
+  "coverage": {
+    "Tyndale:Mark:8-9": {
+      "groups": 88,
+      "units": [
+        86,
+        88
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        2
+      ],
+      "sampledPanels": [
+        3,
+        3
+      ],
+      "sampledUnits": [
+        38,
+        40
+      ]
+    },
+    "Tyndale:Mark:11-12": {
+      "groups": 76,
+      "units": [
+        76,
+        76
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        2,
+        2
+      ],
+      "sampledUnits": [
+        28,
+        28
+      ]
+    },
+    "Darby:John:10-11": {
+      "groups": 99,
+      "units": [
+        99,
+        99
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        3,
+        3
+      ],
+      "sampledUnits": [
+        35,
+        35
+      ]
+    },
+    "Darby:John:13-14": {
+      "groups": 69,
+      "units": [
+        69,
+        69
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        2,
+        2
+      ],
+      "sampledUnits": [
+        21,
+        21
+      ]
+    },
+    "FreStapfer1889:Luke:10-11": {
+      "groups": 96,
+      "units": [
+        96,
+        96
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        3,
+        3
+      ],
+      "sampledUnits": [
+        48,
+        48
+      ]
+    },
+    "FreStapfer1889:Luke:14-15": {
+      "groups": 67,
+      "units": [
+        67,
+        67
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        2,
+        2
+      ],
+      "sampledUnits": [
+        19,
+        19
+      ]
+    },
+    "GerElb1871:Matthew:13-14": {
+      "groups": 94,
+      "units": [
+        94,
+        94
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        3,
+        3
+      ],
+      "sampledUnits": [
+        46,
+        46
+      ]
+    },
+    "GerElb1871:Matthew:18-19": {
+      "groups": 65,
+      "units": [
+        64,
+        65
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        1
+      ],
+      "sampledPanels": [
+        2,
+        2
+      ],
+      "sampledUnits": [
+        32,
+        17
+      ]
+    },
+    "SpaRV1865:Acts:9-10": {
+      "groups": 91,
+      "units": [
+        91,
+        91
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        3,
+        3
+      ],
+      "sampledUnits": [
+        43,
+        43
+      ]
+    },
+    "SpaRV1865:Acts:13-14": {
+      "groups": 80,
+      "units": [
+        80,
+        80
+      ],
+      "multiGroups": 0,
+      "nullGroups": 0,
+      "nullUnits": [
+        0,
+        0
+      ],
+      "unknownUnits": [
+        0,
+        0
+      ],
+      "sampledPanels": [
+        2,
+        2
+      ],
+      "sampledUnits": [
+        32,
+        32
+      ]
+    }
+  },
+  "parentSha256": "9c09d419d11adbd1aa518bafe6e46ca7421f949ce359d911d5085bc596702758",
+  "refinedSha256": "c7e5dffb34dbc8c2a4bc37035be117e184c2914f6e9de01f8be20ff99fea09a9",
+  "guardSha256": "bce6a42f229e85224bca827fcaa99cf30a0ad3ccc4f8f83e0f1afb8e902a0391",
+  "rescueSha256": "6faf0290c7d8ae1913b56e113cbec6da543ee079744df4d275a3dcb5d146c3ab",
+  "e5Pins": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "minilmPins": {
+    "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "onnx/model_quint8_avx2.onnx": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+    "sentence_bert_config.json": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f",
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+  },
+  "additionPolicy": [
+    "either",
+    3,
+    0.8,
+    0.8,
+    0.45,
+    0.075,
+    0.075,
+    "any",
+    6,
+    1
+  ],
+  "vetoPolicy": null,
+  "additionRestriction": "post-collision outside original pool only",
+  "encodings": {
+    "original": {
+      "e5": {
+        "count": 3283,
+        "skippedOverlength": 0,
+        "maxTokens": 504,
+        "runtime": "1.23.2",
+        "batching": "stable-length-buckets-2048-token-budget-v1",
+        "inputSha256": "00092e00c26066b2eb5e190c36cccc1f36d1b7d61688a4d2914efae1858dd4ab",
+        "vectorSha256": "4537bb3a8e29a376b04799d691ee2780476e57ca9811ea0ea1b27e660a3426ab",
+        "seconds": 47.06
+      },
+      "minilm": {
+        "count": 1645,
+        "skippedOverlength": 9,
+        "maxTokens": 154,
+        "runtime": "1.23.2",
+        "batching": "stable-length-buckets-2048-token-budget-v1",
+        "inputSha256": "c8c0b6209ae6320b690a69fd0895f37509ad7e9ae3e88b4325f68eeb7ff1ec85",
+        "vectorSha256": "f5fbe507d7dfd3eead4bb7d72eb37c37e8280b2ebf1f31c8473243afc2b39af0",
+        "seconds": 11.28
+      },
+      "overlengthE5Unique": 0,
+      "contextViewsShortened": 0
+    },
+    "supplement": {
+      "e5": null,
+      "minilm": null,
+      "overlengthE5Unique": 0,
+      "contextViewsShortened": 0
+    }
+  },
+  "report": {
+    "totals": {
+      "fullGold": 4008,
+      "poolGold": 670,
+      "expandedGold": 2623,
+      "baselineCorrect": 222,
+      "baselineWrong": 88,
+      "baselineUnknown": 0,
+      "vetoCorrect": 0,
+      "vetoWrong": 0,
+      "vetoUnknown": 0,
+      "addCorrect": 2,
+      "addWrong": 0,
+      "addUnknown": 0,
+      "outsideCorrect": 2,
+      "outsideWrong": 0,
+      "outsideUnknown": 0,
+      "uniqueCorrect": 1,
+      "uniqueOutsideCorrect": 1,
+      "uniqueRejectedWrong": 0,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "removedWrong": 0,
+      "safe": true
+    },
+    "perWork": {
+      "Tyndale:Mark:8-9": {
+        "fullGold": 456,
+        "poolGold": 76,
+        "expandedGold": 298,
+        "baselineCorrect": 4,
+        "baselineWrong": 4,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "Tyndale:Mark:11-12": {
+        "fullGold": 336,
+        "poolGold": 56,
+        "expandedGold": 220,
+        "baselineCorrect": 4,
+        "baselineWrong": 10,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "Darby:John:10-11": {
+        "fullGold": 420,
+        "poolGold": 70,
+        "expandedGold": 274,
+        "baselineCorrect": 26,
+        "baselineWrong": 10,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "Darby:John:13-14": {
+        "fullGold": 252,
+        "poolGold": 42,
+        "expandedGold": 164,
+        "baselineCorrect": 18,
+        "baselineWrong": 1,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "FreStapfer1889:Luke:10-11": {
+        "fullGold": 576,
+        "poolGold": 96,
+        "expandedGold": 378,
+        "baselineCorrect": 30,
+        "baselineWrong": 5,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "FreStapfer1889:Luke:14-15": {
+        "fullGold": 228,
+        "poolGold": 38,
+        "expandedGold": 148,
+        "baselineCorrect": 16,
+        "baselineWrong": 6,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "GerElb1871:Matthew:13-14": {
+        "fullGold": 552,
+        "poolGold": 92,
+        "expandedGold": 362,
+        "baselineCorrect": 38,
+        "baselineWrong": 15,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "GerElb1871:Matthew:18-19": {
+        "fullGold": 288,
+        "poolGold": 50,
+        "expandedGold": 189,
+        "baselineCorrect": 18,
+        "baselineWrong": 4,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 2,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 2,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "SpaRV1865:Acts:9-10": {
+        "fullGold": 516,
+        "poolGold": 86,
+        "expandedGold": 338,
+        "baselineCorrect": 44,
+        "baselineWrong": 20,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "SpaRV1865:Acts:13-14": {
+        "fullGold": 384,
+        "poolGold": 64,
+        "expandedGold": 252,
+        "baselineCorrect": 24,
+        "baselineWrong": 13,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      }
+    },
+    "perScenario": {
+      "projected": {
+        "fullGold": 668,
+        "poolGold": 666,
+        "expandedGold": 668,
+        "baselineCorrect": 220,
+        "baselineWrong": 0,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "shifted_one": {
+        "fullGold": 668,
+        "poolGold": 2,
+        "expandedGold": 668,
+        "baselineCorrect": 1,
+        "baselineWrong": 25,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 1,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 1,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "shifted_two_mixed": {
+        "fullGold": 668,
+        "poolGold": 0,
+        "expandedGold": 668,
+        "baselineCorrect": 0,
+        "baselineWrong": 17,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "withheld": {
+        "fullGold": 668,
+        "poolGold": 2,
+        "expandedGold": 619,
+        "baselineCorrect": 1,
+        "baselineWrong": 25,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 1,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 1,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "far": {
+        "fullGold": 668,
+        "poolGold": 0,
+        "expandedGold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 11,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      },
+      "cross_absent": {
+        "fullGold": 668,
+        "poolGold": 0,
+        "expandedGold": 0,
+        "baselineCorrect": 0,
+        "baselineWrong": 10,
+        "baselineUnknown": 0,
+        "vetoCorrect": 0,
+        "vetoWrong": 0,
+        "vetoUnknown": 0,
+        "addCorrect": 0,
+        "addWrong": 0,
+        "addUnknown": 0,
+        "outsideCorrect": 0,
+        "outsideWrong": 0,
+        "outsideUnknown": 0
+      }
+    },
+    "changedEdges": [
+      [
+        "GerElb1871:Matthew:18-19",
+        3,
+        0,
+        "shifted_one",
+        56,
+        "GerElb1871:Matthew:18-19",
+        57,
+        "add",
+        "correct",
+        true
+      ],
+      [
+        "GerElb1871:Matthew:18-19",
+        3,
+        0,
+        "withheld",
+        56,
+        "GerElb1871:Matthew:18-19",
+        57,
+        "add",
+        "correct",
+        true
+      ]
+    ]
+  },
+  "readerPromotion": false
+}

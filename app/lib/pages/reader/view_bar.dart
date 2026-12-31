@@ -483,6 +483,9 @@ class _ViewBar extends StatelessWidget {
                       case 'places':
                         shelf.showPlaces = !shelf.showPlaces;
                         unawaited(shelf.saveSettings());
+                      case 'terms':
+                        shelf.showTerms = !shelf.showTerms;
+                        unawaited(shelf.saveSettings());
                       case 'judaeoArabic':
                         shelf.showJudaeoArabicScript = !shelf.showJudaeoArabicScript;
                         unawaited(shelf.saveSettings());
@@ -618,6 +621,7 @@ class _ViewBar extends StatelessWidget {
                           tr(aristotle ? 'Citation marks' : 'Columns and leaves'),
                           shelf.showPlaces,
                         ),
+                      _checkItem('terms', tr('Philosophical terms'), shelf.showTerms),
                       if (judaeoArabic)
                         _checkItem(
                           'judaeoArabic',

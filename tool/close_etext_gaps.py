@@ -312,10 +312,11 @@ def main():
     full_tree = set(api.list_repo_files(REPO, repo_type="dataset", revision=revision))
     mapped = reader_paths(ROOT)
     generic_count = 0
+    reader_ledger = []
     # When the web reader-index builder is present, audit the same generic
     # admission rules that the Pages build uses, not just compiled shards.
     try:
-        from build_dataset_index import additional_reader_rows, reader_rows
+        from build_dataset_index import additional_reader_rows, reader_gap_ledger, reader_rows
     except ImportError:
         pass
     else:
@@ -323,6 +324,9 @@ def main():
         extra = additional_reader_rows(tables["authors"], tables["works"], tables["sources"],
                                        tables["variants"], generated, revision)
         generic_count = len(extra)
+        reader_ledger = reader_gap_ledger(tables['authors'], tables['works'], tables['sources'],
+                                          tables['variants'], generated + extra)
+        write_rows(args.out / 'reader-admission-ledger.jsonl', reader_ledger)
         mapped.update(row.split("\t")[6].split("|")[0] for _, row in extra)
     gaps = reconcile(tables["variants"], mapped, full_tree)
     write_rows(args.out / "gaps.jsonl", gaps)
@@ -332,6 +336,7 @@ def main():
     variant_paths = {r["path"] for r in tables["variants"]}
     summary = dict(revision=revision, counts=dict(Counter(r["status"] for r in gaps)),
                    total_variants=len(tables["variants"]), generic_reader_mappings=generic_count,
+                   reader_admission_status_counts=dict(Counter(r['status'] for r in reader_ledger)),
                    pdfs=sum(fmt(r) == "pdf" for r in tables["variants"]),
                    unmapped_text_formats=dict(Counter(r["format"] for r in gaps
                                                      if r["status"] == "text-candidate-unmapped")),

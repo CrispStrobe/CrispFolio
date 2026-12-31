@@ -11,6 +11,7 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'fold.dart';
@@ -549,6 +550,119 @@ class TerminologyConcordance {
     return out;
   }
 
+  /// Picks the canonical [TermExpression] for [langSpec] (supporting script-qualified
+  /// tags like `ar-Hebr` or `jrb` as well as plain ISO codes like `ar`, `grc`, `sa`).
+  static TermExpression? _expressionForSpec(TermConcept concept, String langSpec) {
+    final trimmed = langSpec.trim();
+    if (trimmed.isEmpty) return null;
+    if (trimmed.toLowerCase() == 'jrb' || trimmed.toLowerCase() == 'ar-hebr') {
+      return concept.expressions.where((e) => e.language == 'ar' && e.script == 'Hebr').firstOrNull;
+    }
+    final dash = trimmed.indexOf('-');
+    final normLang = _normLang(dash > 0 ? trimmed.substring(0, dash) : trimmed);
+    final script = dash > 0 ? trimmed.substring(dash + 1) : '';
+    for (final e in concept.expressions) {
+      if (_normLang(e.language) == normLang &&
+          (script.isEmpty ? e.script.isEmpty : e.script.toLowerCase() == script.toLowerCase())) {
+        return e;
+      }
+    }
+    return concept.forLanguage(normLang).firstOrNull;
+  }
+
+  /// Builds cross-language study flashcards (`SCH-03` × `LEARN`) for every
+  /// concept that carries both [sourceLanguage] and [targetLanguage]
+  /// (accepting `ar`, `ar-Hebr`/`jrb`, `he`, `grc`, `la`, `fa`, `syc`, `sa`,
+  /// `en`, `de`, `fr`), optionally filtered by [domain].
+  List<TermFlashcard> buildFlashcards({
+    required String sourceLanguage,
+    required String targetLanguage,
+    String? domain,
+  }) {
+    final dom = (domain ?? '').trim().toLowerCase();
+    final out = <TermFlashcard>[];
+    for (final c in concepts) {
+      if (dom.isNotEmpty && !c.domain.toLowerCase().contains(dom)) continue;
+      final src = _expressionForSpec(c, sourceLanguage);
+      final tgt = _expressionForSpec(c, targetLanguage);
+      if (src == null || tgt == null) continue;
+      out.add(
+        TermFlashcard(
+          conceptId: c.id,
+          label: c.label,
+          domain: c.primaryDomain,
+          sense: c.sense,
+          loci: c.loci,
+          sourceLanguage: src.language,
+          sourceScript: src.script,
+          sourceForm: src.form,
+          sourceTransliteration: src.transliteration,
+          targetLanguage: tgt.language,
+          targetScript: tgt.script,
+          targetForm: tgt.form,
+          targetTransliteration: tgt.transliteration,
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// Scans an entire [pack] and builds a ranked philosophical concept profile:
+  /// total occurrences per concept, primary domain totals, and sample passage
+  /// references (up to [maxRefsPerConcept] per concept).
+  WorkTermProfile profileWork(Pack pack, {int maxRefsPerConcept = 5}) {
+    final counts = <String, int>{};
+    final conceptsById = <String, TermConcept>{};
+    final refsById = <String, List<String>>{};
+    final matchedForms = <String, Set<String>>{};
+    var passagesWithTerms = 0;
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final hits = conceptsInPassage(pack, p);
+      if (hits.isEmpty) continue;
+      passagesWithTerms++;
+      final ref = pack.refs[p];
+      for (final h in hits) {
+        final id = h.concept.id;
+        conceptsById[id] = h.concept;
+        counts[id] = (counts[id] ?? 0) + 1;
+        final refs = refsById.putIfAbsent(id, () => <String>[]);
+        if (refs.length < maxRefsPerConcept) refs.add(ref);
+        (matchedForms[id] ??= <String>{}).add(h.matchedForm);
+      }
+    }
+
+    final domainCounts = <String, int>{};
+    final entries = <WorkTermProfileEntry>[];
+    for (final MapEntry(key: id, value: count) in counts.entries) {
+      final c = conceptsById[id]!;
+      domainCounts[c.primaryDomain] = (domainCounts[c.primaryDomain] ?? 0) + count;
+      entries.add(
+        WorkTermProfileEntry(
+          conceptId: id,
+          label: c.label,
+          domain: c.primaryDomain,
+          passageCount: count,
+          sampleRefs: refsById[id] ?? const [],
+          matchedForms: (matchedForms[id] ?? const <String>{}).toList(),
+        ),
+      );
+    }
+    entries.sort((a, b) {
+      final cmp = b.passageCount.compareTo(a.passageCount);
+      return cmp != 0 ? cmp : a.label.compareTo(b.label);
+    });
+    return WorkTermProfile(
+      editionId: pack.info.id,
+      editionTitle: pack.info.title,
+      language: pack.info.language,
+      totalPassages: pack.passageCount,
+      passagesWithTerms: passagesWithTerms,
+      domainCounts: domainCounts,
+      entries: entries,
+    );
+  }
+
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
   List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
@@ -562,14 +676,19 @@ class TerminologyConcordance {
       if (foldedMap != null) {
         final f = fold(trimmed, norm);
         if (f.isNotEmpty) {
-          final ids = foldedMap[f];
-          if (ids != null) hitIndices.addAll(ids);
+          for (final stem in _TermMatcher._semiticStemCandidates(f, norm)) {
+            final ids = foldedMap[stem];
+            if (ids != null) hitIndices.addAll(ids);
+          }
         }
       }
       if (norm == 'ar' || norm == 'he' || norm == 'jrb') {
-        for (final key in judaeoArabicSearchKeys(trimmed)) {
-          final ids = index.byJaKey[key];
-          if (ids != null) hitIndices.addAll(ids);
+        final f = fold(trimmed, norm);
+        for (final stem in _TermMatcher._semiticStemCandidates(f, norm)) {
+          for (final key in judaeoArabicSearchKeys(stem)) {
+            final ids = index.byJaKey[key];
+            if (ids != null) hitIndices.addAll(ids);
+          }
         }
       }
     }
@@ -789,6 +908,53 @@ class _TermMatcher {
 
   bool get isEmpty => _lengths.isEmpty;
 
+  static Iterable<String> _semiticStemCandidates(String folded, String language) sync* {
+    yield folded;
+    if (folded.length < 3) return;
+    final seen = <String>{folded};
+    bool ok(String s) => s.length >= 2 && seen.add(s);
+    if (language == 'ar' || language == 'jrb') {
+      const singles = {'و', 'ف', 'ب', 'ك', 'ل'};
+      const doubles = {'وب', 'وك', 'ول', 'فب', 'فك', 'فل'};
+      if (folded.startsWith('لل') && folded.length >= 4) {
+        final al = 'ال${folded.substring(2)}';
+        if (ok(al)) yield al;
+      }
+      if (folded.length >= 4 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (s.length >= 3 && ok(s)) yield s;
+      }
+      if (folded.length >= 5 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (s.length >= 3 && ok(s)) yield s;
+      }
+    }
+    if (language == 'he' || language == 'jrb') {
+      const singles = {'ו', 'ב', 'כ', 'ל', 'מ', 'ה', 'ש'};
+      const doubles = {'וב', 'וכ', 'ול', 'ומ', 'וה', 'וש', 'שב', 'שכ', 'של', 'שמ', 'שה'};
+      if (folded.length >= 3 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (ok(s)) yield s;
+      }
+      if (folded.length >= 4 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (ok(s)) yield s;
+      }
+    }
+    if (language == 'syc') {
+      const singles = {'ܘ', 'ܒ', 'ܕ', 'ܠ'};
+      const doubles = {'ܘܒ', 'ܘܕ', 'ܘܠ'};
+      if (folded.length >= 3 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (ok(s)) yield s;
+      }
+      if (folded.length >= 4 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (ok(s)) yield s;
+      }
+    }
+  }
+
   /// Whether [term] contains any word matching a possible phrase start.
   bool termMatchesFirstWord(String term) {
     if (term.isEmpty) return false;
@@ -802,7 +968,9 @@ class _TermMatcher {
     }
     if (asciiAlnum) return _lengths.containsKey(fold(term, language));
     for (final m in _words.allMatches(term)) {
-      if (_lengths.containsKey(fold(m[0]!, language))) return true;
+      for (final stem in _semiticStemCandidates(fold(m[0]!, language), language)) {
+        if (_lengths.containsKey(stem)) return true;
+      }
     }
     return false;
   }
@@ -812,24 +980,28 @@ class _TermMatcher {
     final words = _words.allMatches(text).iterator;
     while (words.moveNext()) {
       final word = words.current;
-      final widths = _lengths[fold(word[0]!, language)];
-      if (widths == null) continue;
-      // Only scan ahead after a possible first word. Punctuation between
-      // terms cannot turn two separate sentences into an attestation.
-      var end = word.end;
-      for (var width = 1; ; width++) {
-        if (widths.contains(width)) {
-          final phrase = text.substring(word.start, end).replaceAll(_spaces, ' ');
-          final key = fold(phrase, language);
-          if (_direct.contains(key)) return (word.start, end, false);
-          if (_converted.contains(key)) alternative ??= (word.start, end, true);
+      final firstFolded = fold(word[0]!, language);
+      for (final stem in _semiticStemCandidates(firstFolded, language)) {
+        final widths = _lengths[stem];
+        if (widths == null) continue;
+        // Only scan ahead after a possible first word. Punctuation between
+        // terms cannot turn two separate sentences into an attestation.
+        var end = word.end;
+        for (var width = 1; ; width++) {
+          if (widths.contains(width)) {
+            final key = width == 1
+                ? stem
+                : '$stem ${fold(text.substring(word.end, end).trim().replaceAll(_spaces, ' '), language)}';
+            if (_direct.contains(key)) return (word.start, end, false);
+            if (_converted.contains(key)) alternative ??= (word.start, end, true);
+          }
+          if (!widths.any((n) => n > width)) break;
+          final gap = _spaces.matchAsPrefix(text, end);
+          if (gap == null) break;
+          final next = _words.matchAsPrefix(text, gap.end);
+          if (next == null) break;
+          end = next.end;
         }
-        if (!widths.any((n) => n > width)) break;
-        final gap = _spaces.matchAsPrefix(text, end);
-        if (gap == null) break;
-        final next = _words.matchAsPrefix(text, gap.end);
-        if (next == null) break;
-        end = next.end;
       }
     }
     return alternative;
@@ -848,4 +1020,310 @@ String _excerpt(String text, int start, int end) {
   final a = from < 0 || from > start ? start : from;
   final b = to < end ? end : to;
   return '${a == 0 ? '' : '…'}${text.substring(a, b).trim()}${b == text.length ? '' : '…'}';
+}
+
+String _tsvCell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes [concepts] to a human-editable UTF-8 TSV table (`SCH-03`):
+/// `id\tlabel\tdomain\tsense\tloci\texpressions`.
+///
+/// Expressions are formatted as `lang: form` or `lang-Script: form` (with
+/// optional `|variant1|variant2`), separated by `; `.
+String exportTermsTsv(List<TermConcept> concepts) {
+  final out = StringBuffer('id\tlabel\tdomain\tsense\tloci\texpressions\n');
+  for (final c in concepts) {
+    final exprs = [
+      for (final e in c.expressions)
+        '${e.script.isEmpty ? e.language : '${e.language}-${e.script}'}: '
+            '${[e.form, ...e.variants].join('|')}',
+    ].join('; ');
+    out.writeln(
+      [
+        _tsvCell(c.id),
+        _tsvCell(c.label),
+        _tsvCell(c.domain),
+        _tsvCell(c.sense),
+        _tsvCell(c.loci.join('; ')),
+        _tsvCell(exprs),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Parses concepts from a UTF-8 TSV glossary created by [exportTermsTsv] or a
+/// spreadsheet (`id\tlabel\tdomain\tsense\tloci\texpressions`, or compact 4-column
+/// `id\tlabel\tdomain\texpressions`).
+List<TermConcept> parseTermsTsv(String tsv) {
+  final out = <TermConcept>[];
+  final lines = const LineSplitter().convert(tsv);
+  var first = true;
+  for (final raw in lines) {
+    final line = raw.trim();
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final cols = raw.split('\t');
+    if (first &&
+        cols.isNotEmpty &&
+        cols[0].trim().toLowerCase() == 'id' &&
+        cols.length >= 2 &&
+        cols[1].trim().toLowerCase() == 'label') {
+      first = false;
+      continue;
+    }
+    first = false;
+    if (cols.length < 4) continue;
+    final id = cols[0].trim();
+    final label = cols[1].trim();
+    final domain = cols[2].trim();
+    final String sense;
+    final List<String> loci;
+    final String exprCol;
+    if (cols.length >= 6) {
+      sense = cols[3].trim();
+      loci = [
+        for (final l in cols[4].split(';'))
+          if (l.trim().isNotEmpty) l.trim(),
+      ];
+      exprCol = cols[5];
+    } else if (cols.length == 5) {
+      sense = cols[3].trim();
+      loci = const [];
+      exprCol = cols[4];
+    } else {
+      sense = '';
+      loci = const [];
+      exprCol = cols[3];
+    }
+    final exprs = <TermExpression>[];
+    for (final part in exprCol.split(';')) {
+      final idx = part.indexOf(':');
+      if (idx <= 0) continue;
+      final langRaw = part.substring(0, idx).trim();
+      final formsRaw = part.substring(idx + 1).trim();
+      if (langRaw.isEmpty || formsRaw.isEmpty) continue;
+      final forms = [
+        for (final f in formsRaw.split('|'))
+          if (f.trim().isNotEmpty) f.trim(),
+      ];
+      if (forms.isEmpty) continue;
+      final dash = langRaw.indexOf('-');
+      final language = dash > 0 ? langRaw.substring(0, dash).trim() : langRaw;
+      final script = dash > 0 ? langRaw.substring(dash + 1).trim() : '';
+      exprs.add(
+        TermExpression(
+          language: language,
+          script: script,
+          form: forms.first,
+          variants: forms.length > 1 ? forms.sublist(1) : const [],
+        ),
+      );
+    }
+    if (id.isEmpty || label.isEmpty || exprs.isEmpty) continue;
+    out.add(
+      TermConcept(
+        id: id,
+        label: label,
+        domain: domain.isEmpty ? 'Custom' : domain,
+        sense: sense,
+        loci: loci,
+        expressions: exprs,
+      ),
+    );
+  }
+  return out;
+}
+
+/// Serializes [concepts] to full-fidelity pretty JSON (`SCH-03`).
+String exportTermsJson(List<TermConcept> concepts) => const JsonEncoder.withIndent('  ').convert({
+  'concepts': [for (final c in concepts) c.toJson()],
+});
+
+/// Parses concepts from JSON (`{"concepts": [...]}` or a bare JSON list `[...]`).
+List<TermConcept> parseTermsJson(String source) {
+  final decoded = jsonDecode(source);
+  final List<Object?> items;
+  if (decoded is List<Object?>) {
+    items = decoded;
+  } else if (decoded is Map<Object?, Object?> && decoded['concepts'] is List<Object?>) {
+    items = decoded['concepts']! as List<Object?>;
+  } else {
+    throw const FormatException('Expected a JSON list or {"concepts": [...]} object.');
+  }
+  final out = <TermConcept>[];
+  for (final item in items) {
+    if (item is! Map<Object?, Object?>) continue;
+    final c = TermConcept.fromJson(item.cast<String, Object?>());
+    if (c.id.isNotEmpty && c.label.isNotEmpty && c.expressions.isNotEmpty) {
+      out.add(c);
+    }
+  }
+  return out;
+}
+
+/// Auto-detects JSON vs. TSV glossary text and parses [TermConcept] entries.
+List<TermConcept> parseTermsAuto(String raw) {
+  final trimmed = raw.trimLeft();
+  if (trimmed.isEmpty) return const [];
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    return parseTermsJson(trimmed);
+  }
+  return parseTermsTsv(raw);
+}
+
+/// Serializes cross-edition terminology comparison results to UTF-8 TSV.
+String exportComparisonTsv(List<TerminologyComparisonHit> hits) {
+  final out = StringBuffer(
+    'ref\tconcept_id\tconcept\tdomain\tstatus\tsource_lang\tsource_form\ttarget_lang\ttarget_form\tsource_excerpt\ttarget_excerpt\n',
+  );
+  for (final h in hits) {
+    out.writeln(
+      [
+        _tsvCell(h.ref),
+        _tsvCell(h.conceptId),
+        _tsvCell(h.conceptLabel),
+        _tsvCell(h.domain),
+        h.matched ? 'matched' : 'unmatched',
+        _tsvCell(h.sourceLanguage),
+        _tsvCell(h.sourceForm),
+        _tsvCell(h.targetLanguage),
+        _tsvCell(h.targetForm),
+        _tsvCell(h.sourceExcerpt),
+        _tsvCell(h.targetExcerpt),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// One cross-language study flashcard generated from a [TermConcept] (`SCH-03` × `LEARN`).
+class TermFlashcard {
+  const TermFlashcard({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.sense,
+    required this.loci,
+    required this.sourceLanguage,
+    required this.sourceScript,
+    required this.sourceForm,
+    required this.sourceTransliteration,
+    required this.targetLanguage,
+    required this.targetScript,
+    required this.targetForm,
+    required this.targetTransliteration,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final String sense;
+  final List<String> loci;
+  final String sourceLanguage;
+  final String sourceScript;
+  final String sourceForm;
+  final String sourceTransliteration;
+  final String targetLanguage;
+  final String targetScript;
+  final String targetForm;
+  final String targetTransliteration;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    if (sense.isNotEmpty) 'sense': sense,
+    if (loci.isNotEmpty) 'loci': loci,
+    'sourceLanguage': sourceLanguage,
+    if (sourceScript.isNotEmpty) 'sourceScript': sourceScript,
+    'sourceForm': sourceForm,
+    if (sourceTransliteration.isNotEmpty) 'sourceTransliteration': sourceTransliteration,
+    'targetLanguage': targetLanguage,
+    if (targetScript.isNotEmpty) 'targetScript': targetScript,
+    'targetForm': targetForm,
+    if (targetTransliteration.isNotEmpty) 'targetTransliteration': targetTransliteration,
+  };
+}
+
+/// Frequency and sample passages for one philosophical concept inside a work.
+class WorkTermProfileEntry {
+  const WorkTermProfileEntry({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.passageCount,
+    required this.sampleRefs,
+    required this.matchedForms,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final int passageCount;
+  final List<String> sampleRefs;
+  final List<String> matchedForms;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    'passageCount': passageCount,
+    'sampleRefs': sampleRefs,
+    'matchedForms': matchedForms,
+  };
+}
+
+/// Ranked philosophical concept index for an entire installed edition (`SCH-03`).
+class WorkTermProfile {
+  const WorkTermProfile({
+    required this.editionId,
+    required this.editionTitle,
+    required this.language,
+    required this.totalPassages,
+    required this.passagesWithTerms,
+    required this.domainCounts,
+    required this.entries,
+  });
+
+  final String editionId;
+  final String editionTitle;
+  final String language;
+  final int totalPassages;
+  final int passagesWithTerms;
+  final Map<String, int> domainCounts;
+  final List<WorkTermProfileEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'editionId': editionId,
+    'editionTitle': editionTitle,
+    'language': language,
+    'totalPassages': totalPassages,
+    'passagesWithTerms': passagesWithTerms,
+    'domainCounts': domainCounts,
+    'entries': [for (final e in entries) e.toJson()],
+  };
+}
+
+/// Serializes cross-language terminology flashcards to Anki-ready UTF-8 TSV
+/// (`Front\tBack\tTransliteration\tSense\tLoci\tTags`).
+String exportTerminologyAnkiTsv(List<TermFlashcard> cards) {
+  final out = StringBuffer('#separator:tab\n#html:false\n#tags column:6\n');
+  for (final c in cards) {
+    final translits = [
+      if (c.sourceTransliteration.isNotEmpty) c.sourceTransliteration,
+      if (c.targetTransliteration.isNotEmpty) c.targetTransliteration,
+    ].join(' → ');
+    final domTag = c.domain.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+    final tags = 'crispfolio terminology $domTag ${c.sourceLanguage}-${c.targetLanguage}';
+    out.writeln(
+      [
+        _tsvCell(c.sourceForm),
+        _tsvCell(c.targetForm),
+        _tsvCell(translits),
+        _tsvCell(c.sense.isNotEmpty ? '${c.label}: ${c.sense}' : c.label),
+        _tsvCell(c.loci.join('; ')),
+        _tsvCell(tags),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
 }

@@ -1,0 +1,45 @@
+name: Compact oversized ALTO and remaining source markup
+on:
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: Maximum ALTO books to process (pilot 3; maximum 56)
+        default: '3'
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-vetera-library-publish
+  cancel-in-progress: false
+jobs:
+  convert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
+      - run: |
+          python3 -m unittest discover -s tool -p test_compact_alto_readings.py
+          python3 -m unittest discover -s tool -p test_build_dataset_index.py
+          python3 -m unittest discover -s tool -p test_convert_dataset_wikitext.py
+      - name: Convert reviewed wikitext
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/convert_dataset_wikitext.py --publish
+      - name: Convert pilot OCR books and verify dataset readback
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          BATCH_LIMIT: ${{ inputs.limit || '3' }}
+        run: python3 tool/compact_alto_readings.py --publish --limit "$BATCH_LIMIT"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: compact-alto-receipt
+          path: |
+            compact-alto-report/*.json
+            wikitext-report/receipt.json
