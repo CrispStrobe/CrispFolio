@@ -143,4 +143,29 @@ void main() {
       isTrue,
     );
   });
+
+  test('folio tag-external tags a pack via --cmd and persists it to FolderLibrary', () async {
+    if (!Platform.isLinux && !Platform.isMacOS) return;
+    final dir = await Directory.systemTemp.createTemp('folio_tag_ext_');
+    addTearDown(() => dir.delete(recursive: true));
+    final folder = FolderLibrary(dir);
+    await folder.store(p1.bytes);
+
+    final code = await runCli([
+      'tag-external',
+      'wit.a',
+      '--backend=udpipe',
+      '--cmd=/bin/cat',
+      '--json',
+    ], library: folder);
+    expect(code, 0);
+
+    final reloaded = await folder.open('wit.a');
+    expect(reloaded.layer('lemma')?.value(2), 'creo');
+    expect(
+      reloaded.annotations.any((a) => a.type == 'nlp-provenance' && a.data['backend'] == 'udpipe'),
+      isTrue,
+    );
+    await folder.close();
+  });
 }

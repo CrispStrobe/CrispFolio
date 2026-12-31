@@ -54,7 +54,7 @@ folio sketch sblgnt λόγος --limit=15
 folio textometry aug --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
-In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering, and Juilland's $D$ / Gries's $DP$ with visual dispersion bars.
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, Juilland's $D$ / Gries's $DP$ dispersion bars, a 5-metric collocation switcher on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage`) and **Text reuse** (`ReusePage`).
 
 ---
 
@@ -73,7 +73,7 @@ folio reuse vul,aug,thom --mode=hybrid --feature=spelling --cluster=yes
 folio reuse thom --against=all --mode=verbatim --min-tokens=4
 ```
 
-Confirmed reuse matches can be written back as persistent `fontes` standoff annotations (`addFontiumAnnotation`) to populate an edition's *apparatus fontium*.
+In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts, choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe, switch between tier-badged **Matches** and Passim-style **Clusters**, and jump straight into `ReaderPage`. Confirmed reuse matches can also be written back as persistent `fontes` standoff annotations (`addFontiumAnnotation`) to populate an edition's *apparatus fontium*.
 
 ---
 
@@ -83,10 +83,11 @@ Confirmed reuse matches can be written back as persistent `fontes` standoff anno
 
 - **Lossless CoNLL-U Round-Trip (`DH-06`):** Maps `FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD` (canonical 0-based absolute token index, empty for root), `DEPREL` (`relation`), `SpaceAfter=No`, and `NER`/`Entity` cleanly to and from `Pack` layers.
 - **Linguistically Annotated TEI (`tei-ling`):** Exports `<w xml:id="..." lemma="..." pos="..." msd="..." ana="#deprel" corresp="#head">`.
-- **External Stdio NLP Bridge (`DH-07`):** `runExternalConlluNlp` (with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`) pipes a pack's tokens as CoNLL-U to an external CLI tool and non-destructively merges returned UD layers back onto the pack with `nlp-provenance` metadata.
+- **External Stdio NLP Bridge (`DH-07`, `DH-16`):** `folio tag-external` (backed by `runExternalConlluNlp`, with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`, or a custom `--cmd="..."`) pipes a pack's tokens as CoNLL-U to an external CLI tool, merges returned UD layers back onto the pack with `nlp-provenance` metadata, and saves the updated pack.
 
 ```sh
 folio import treebank.conllu --id=my.tb --title="My Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
+folio tag-external my.tb --backend=udpipe --model=latin-perseus.udpipe
 folio export my.tb --format=conllu --out=out.conllu
 folio export my.tb --format=tei-ling --out=out.xml
 ```
@@ -97,7 +98,7 @@ folio export my.tb --format=tei-ling --out=out.xml
 
 *Covers CollateX, Stemmaweb, SplitsTree/PAUP*, Classical Text Editor (CTE), and TEI Publisher workflows.*
 
-### Multi-Witness Variant-Graph Collation (`DH-08`)
+### Multi-Witness Variant-Graph Collation (`DH-08`, `DH-15`)
 `folio collate-multi` aligns 2 or more installed witnesses simultaneously into a variant graph with historical spelling normalization, editorial variant categorization (`orthographic`, `omission`, `addition`, `transposition`, `substantive`), and transposition detection:
 
 ```sh
@@ -106,6 +107,8 @@ folio collate-multi wit.a,wit.b,wit.c --format=graphml    # Stemmaweb-compatible
 folio collate-multi wit.a,wit.b,wit.c --format=dot        # Graphviz DOT
 folio collate-multi wit.a,wit.b,wit.c --format=csv        # Alignment table CSV
 ```
+
+In the Flutter GUI, **Collate** (`CollationPage`) includes a **Multi-witness** mode where you can select additional installed witnesses, step through passages, filter by `VariantCategory` or variants-only, and copy TEI parallel-segmentation XML, GraphML, or CSV alignment tables directly.
 
 ### Phylogenetic Stemmatology & Contamination Analysis (`DH-09`)
 Complements CrispFolio's existing **CBGM** genealogy (`folio family`) with undirected phylogenetic methods that work even without manual editorial priority judgements and explicitly expose **manuscript contamination**:
@@ -120,7 +123,7 @@ folio stemma wit.a,wit.b,wit.c,wit.d --export=nexus
 folio stemma wit.a,wit.b,wit.c,wit.d --export=newick
 ```
 
-In the Flutter GUI, **Family of the witnesses** (`FamilyPage`) includes a **Phylogeny & splits** tab showing the Neighbor-Joining Newick string, Fitch parsimony score, contamination check, and weighted non-trivial splits.
+In the Flutter GUI, **Family of the witnesses** (`FamilyPage`) includes a **Phylogeny & splits** toggle showing the Neighbor-Joining Newick string, Fitch parsimony score, contamination check, and weighted non-trivial splits.
 
 ### Multi-Layer Critical Editions & Publishing (`DH-10`–`DH-12`)
 `CriticalEdition` unites four synchronized apparatus streams — *apparatus criticus*, *apparatus fontium* (from `<cit>`/`<bibl>` and confirmed reuse matches), *apparatus testimoniorum*, and commentary — and exports to:

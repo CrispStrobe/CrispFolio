@@ -1,3 +1,6 @@
+import 'dart:async';
+import 'dart:math' as math;
+
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -7,7 +10,9 @@ import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'phrases_page.dart';
+import 'reuse_page.dart';
 import 'search_page.dart';
+import 'word_sketch_page.dart';
 
 /// Counts the words of a text, or what stands near the matches of [hits].
 class StatisticsPage extends StatefulWidget {
@@ -41,7 +46,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
   late final _dispersion = widget.hits == null ? null : computeDispersion(_pack, widget.hits!);
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
+  String _teiGroupBy = 'text';
+  StructureAggregateResult? _teiAggregate;
   late LexicalRichness _richness;
+  AssociationMetric _collocMetric = AssociationMetric.logDice;
+  List<CollocationScore> _metricCollocs = const [];
+  bool _showCa = false;
+  CorrespondenceAnalysisResult? _ca;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
   @override
@@ -73,13 +84,57 @@ class _StatisticsPageState extends State<StatisticsPage> {
     _richness = lexicalRichness(
       Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
     );
+    if (_structureTag != null) {
+      _teiAggregate = aggregateStructure(
+        _pack,
+        tag: _structureTag!,
+        groupBy: _teiGroupBy,
+        limit: 25,
+      );
+    } else {
+      _teiAggregate = null;
+    }
     if (widget.hits case final hits?) {
       _telling = _statistics.near(hits);
+      if (widget.query case final q? when q.trim().isNotEmpty) {
+        try {
+          _metricCollocs = collocationsFor(
+            [_pack],
+            Query.parse(q),
+            sortBy: _collocMetric,
+            minFreq: 1,
+            limit: 25,
+          );
+        } catch (_) {
+          _metricCollocs = const [];
+        }
+      }
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
     _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40);
     _frequent = _statistics.frequent(passages: passages, limit: 40);
+  }
+
+  void _computeCa() {
+    if (_ca != null || _parts.length < 2) return;
+    final useLemmas = _pack.layerNames.contains('lemma~');
+    final layer = useLemmas
+        ? (_pack.layer('lemma~') ?? _pack.layer('form')!)
+        : (_pack.layer('word') ?? _pack.layer('form')!);
+    final table = <String, Map<String, int>>{};
+    for (final part in _parts.take(24)) {
+      final counts = <String, int>{};
+      for (final p in _passagesOf(part)) {
+        for (var t = _pack.start(p); t < _pack.end(p); t++) {
+          final w = layer.value(t);
+          if (w.isEmpty) continue;
+          counts.update(w, (n) => n + 1, ifAbsent: () => 1);
+        }
+      }
+      if (counts.isNotEmpty) table[_name(part)] = counts;
+    }
+    _ca = correspondenceAnalysis(table, dims: 2, maxColumns: 60);
   }
 
   List<PackInfo> _othersFor(List<ShelfItem> items) {
@@ -117,6 +172,22 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   String _name(String part) => shownRef(part, _pack.info.references);
 
+  String _metricLabel(AssociationMetric m) => switch (m) {
+    AssociationMetric.logDice => 'LogDice',
+    AssociationMetric.mi => 'MI',
+    AssociationMetric.mi3 => 'MI³',
+    AssociationMetric.tScore => 't-score',
+    AssociationMetric.logLikelihood => 'G²',
+  };
+
+  double _metricValue(CollocationScore c, AssociationMetric m) => switch (m) {
+    AssociationMetric.logDice => c.logDice,
+    AssociationMetric.mi => c.mi,
+    AssociationMetric.mi3 => c.mi3,
+    AssociationMetric.tScore => c.tScore,
+    AssociationMetric.logLikelihood => c.logLikelihood,
+  };
+
   @override
   Widget build(BuildContext context) {
     final info = _pack.info, hits = widget.hits;
@@ -130,11 +201,31 @@ class _StatisticsPageState extends State<StatisticsPage> {
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
+            tooltip: 'Word Sketch',
+            icon: const Icon(Icons.hub_outlined),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => WordSketchPage(pack: _pack, initialWord: widget.query),
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Text reuse',
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => ReusePage(pack: _pack))),
+            ),
+          ),
+          IconButton(
             tooltip: tr('Phrases'),
             icon: const Icon(Icons.repeat),
-            onPressed: () =>
-                Navigator.of(context)
-                    .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: _pack))),
+            onPressed: () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: _pack))),
+            ),
           ),
         ],
       ),
@@ -154,6 +245,41 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   info: info,
                   onTap: _search,
                 ),
+                if (_metricCollocs.isNotEmpty) ...[
+                  const SizedBox(height: 24),
+                  _Heading(
+                    'Collocation association metrics',
+                    'Switch between LogDice, MI, MI³, t-score, and Dunning G².',
+                  ),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final m in AssociationMetric.values)
+                        ChoiceChip(
+                          label: Text(_metricLabel(m)),
+                          selected: _collocMetric == m,
+                          onSelected: (_) => setState(() {
+                            _collocMetric = m;
+                            _count();
+                          }),
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                  for (final c in _metricCollocs.take(15))
+                    InkWell(
+                      onTap: () => _search(c.word),
+                      child: _Row(
+                        Text(
+                          c.word,
+                          style: readingStyle(context, info.language, 18).copyWith(height: 1.3),
+                        ),
+                        c.cooccurrence,
+                        '${_metricLabel(_collocMetric)} ${_metricValue(c, _collocMetric).toStringAsFixed(2)}',
+                      ),
+                    ),
+                ],
                 if (_spread.length > 1 && _parts.isNotEmpty) ...[
                   const SizedBox(height: 28),
                   _Heading(
@@ -193,39 +319,117 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                 ),
                 if (_teiTags.isNotEmpty) ...[
-                  DropdownMenu<String?>(
-                    key: ValueKey('tei $_structureTag'),
-                    label: const Text('TEI tag'),
-                    initialSelection: _structureTag,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      const DropdownMenuEntry(value: null, label: 'All text'),
-                      for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      DropdownMenu<String?>(
+                        key: ValueKey('tei $_structureTag'),
+                        label: const Text('TEI tag'),
+                        initialSelection: _structureTag,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          const DropdownMenuEntry(value: null, label: 'All text'),
+                          for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
+                        ],
+                        onSelected: (t) => setState(() {
+                          _structureTag = t;
+                          _teiGroupBy = t == 'cit'
+                              ? 'bibl/@corresp'
+                              : t == 'said'
+                              ? '@who'
+                              : 'text';
+                          _count();
+                        }),
+                      ),
+                      if (_structureTag != null)
+                        DropdownMenu<String>(
+                          key: ValueKey('group $_teiGroupBy'),
+                          label: const Text('Group by'),
+                          initialSelection: _teiGroupBy,
+                          requestFocusOnTap: false,
+                          dropdownMenuEntries: const [
+                            DropdownMenuEntry(value: 'text', label: 'text'),
+                            DropdownMenuEntry(value: 'part', label: 'part'),
+                            DropdownMenuEntry(value: '@type', label: '@type'),
+                            DropdownMenuEntry(value: '@corresp', label: '@corresp'),
+                            DropdownMenuEntry(value: '@who', label: '@who'),
+                            DropdownMenuEntry(value: 'bibl/@corresp', label: 'bibl/@corresp'),
+                          ],
+                          onSelected: (g) {
+                            if (g == null) return;
+                            setState(() {
+                              _teiGroupBy = g;
+                              _count();
+                            });
+                          },
+                        ),
                     ],
-                    onSelected: (t) => setState(() {
-                      _structureTag = t;
-                      _count();
-                    }),
                   ),
+                  if (_teiAggregate case final agg? when agg.buckets.isNotEmpty) ...[
+                    const SizedBox(height: 12),
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.stretch,
+                          children: [
+                            _Heading(
+                              'TEI <${agg.selector}> by ${agg.groupBy}',
+                              '${agg.totalMatches} spans · ${agg.distinctGroups} distinct groups',
+                            ),
+                            for (final b in agg.buckets.take(12))
+                              _Row(
+                                Text(b.key, overflow: TextOverflow.ellipsis),
+                                b.count,
+                                '${b.tokens} words',
+                              ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ],
                   const SizedBox(height: 16),
                 ],
-                if (_parts.isNotEmpty)
-                  DropdownMenu<String?>(
-                    key: ValueKey('part $_part'),
-                    label: Text(tr('Part')),
-                    initialSelection: _part,
-                    requestFocusOnTap: false,
-                    dropdownMenuEntries: [
-                      DropdownMenuEntry(value: null, label: tr('The whole text')),
-                      for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                if (_parts.isNotEmpty) ...[
+                  Wrap(
+                    spacing: 12,
+                    runSpacing: 8,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      DropdownMenu<String?>(
+                        key: ValueKey('part $_part'),
+                        label: Text(tr('Part')),
+                        initialSelection: _part,
+                        requestFocusOnTap: false,
+                        dropdownMenuEntries: [
+                          DropdownMenuEntry(value: null, label: tr('The whole text')),
+                          for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
+                        ],
+                        onSelected: (p) => setState(() {
+                          _part = p;
+                          _other = null;
+                          _error = null;
+                          _count();
+                        }),
+                      ),
+                      if (_parts.length >= 2)
+                        FilterChip(
+                          label: const Text('Correspondence Analysis'),
+                          selected: _showCa,
+                          onSelected: (v) => setState(() {
+                            _showCa = v;
+                            if (v) _computeCa();
+                          }),
+                        ),
                     ],
-                    onSelected: (p) => setState(() {
-                      _part = p;
-                      _other = null;
-                      _error = null;
-                      _count();
-                    }),
                   ),
+                  if (_showCa && _ca != null && _ca!.rowCoords.length >= 2) ...[
+                    const SizedBox(height: 16),
+                    _CaScatterCard(ca: _ca!),
+                  ],
+                ],
                 if (others.isNotEmpty) ...[
                   const SizedBox(height: 16),
                   DropdownMenu<String?>(
@@ -266,12 +470,150 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   void _search(String word) {
     final query = WordStatistics.hasLemmas(_pack) ? 'lemma:$word' : word;
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => SearchPage(pack: _pack, query: query),
+    unawaited(
+      Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) => SearchPage(pack: _pack, query: query),
+        ),
       ),
     );
   }
+}
+
+class _CaScatterCard extends StatelessWidget {
+  const _CaScatterCard({required this.ca});
+
+  final CorrespondenceAnalysisResult ca;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final d1 = ca.explainedInertia.isNotEmpty ? (ca.explainedInertia[0] * 100) : 0.0;
+    final d2 = ca.explainedInertia.length > 1 ? (ca.explainedInertia[1] * 100) : 0.0;
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'Correspondence Analysis (2D)',
+              'Dim 1: ${d1.toStringAsFixed(1)}% · Dim 2: ${d2.toStringAsFixed(1)}% inertia · '
+                  '${ca.rowCoords.length} parts, ${ca.colCoords.length} words',
+            ),
+            SizedBox(
+              height: 260,
+              child: CustomPaint(
+                painter: _CaScatterPainter(
+                  ca: ca,
+                  rowColor: colors.primary,
+                  colColor: colors.tertiary,
+                  axisColor: colors.outlineVariant,
+                  textColor: colors.onSurface,
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _CaScatterPainter extends CustomPainter {
+  _CaScatterPainter({
+    required this.ca,
+    required this.rowColor,
+    required this.colColor,
+    required this.axisColor,
+    required this.textColor,
+  });
+
+  final CorrespondenceAnalysisResult ca;
+  final Color rowColor, colColor, axisColor, textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    const pad = 28.0;
+    final plot = Rect.fromLTWH(pad, pad, size.width - pad * 2, size.height - pad * 2);
+    if (plot.width <= 0 || plot.height <= 0) return;
+
+    double xOf(List<double> v) => v.isEmpty ? 0.0 : v[0];
+    double yOf(List<double> v) => v.length > 1 ? v[1] : 0.0;
+
+    var maxAbsX = 0.01;
+    var maxAbsY = 0.01;
+    final colSubset = ca.colCoords.entries.take(12).toList();
+    for (final v in [...ca.rowCoords.values, for (final e in colSubset) e.value]) {
+      maxAbsX = math.max(maxAbsX, xOf(v).abs());
+      maxAbsY = math.max(maxAbsY, yOf(v).abs());
+    }
+
+    Offset toCanvas(double x, double y) => Offset(
+      plot.center.dx + (x / maxAbsX) * (plot.width * 0.44),
+      plot.center.dy - (y / maxAbsY) * (plot.height * 0.44),
+    );
+
+    final axisPaint = Paint()
+      ..color = axisColor
+      ..strokeWidth = 1;
+    canvas.drawRect(plot, axisPaint..style = PaintingStyle.stroke);
+    canvas.drawLine(
+      Offset(plot.left, plot.center.dy),
+      Offset(plot.right, plot.center.dy),
+      axisPaint,
+    );
+    canvas.drawLine(
+      Offset(plot.center.dx, plot.top),
+      Offset(plot.center.dx, plot.bottom),
+      axisPaint,
+    );
+
+    void drawLabel(String text, Offset pos, Color color, {bool bold = false}) {
+      final tp = TextPainter(
+        text: TextSpan(
+          text: text,
+          style: TextStyle(
+            color: color,
+            fontSize: 10,
+            fontWeight: bold ? FontWeight.w600 : FontWeight.normal,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: 110);
+      final dx = (pos.dx + 5)
+          .clamp(plot.left + 2, math.max(plot.left + 2, plot.right - tp.width))
+          .toDouble();
+      final dy = (pos.dy - tp.height / 2)
+          .clamp(plot.top + 2, math.max(plot.top + 2, plot.bottom - tp.height))
+          .toDouble();
+      tp.paint(canvas, Offset(dx, dy));
+    }
+
+    final colPaint = Paint()
+      ..color = colColor
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = 1.5;
+    for (final e in colSubset) {
+      final pt = toCanvas(xOf(e.value), yOf(e.value));
+      canvas.drawCircle(pt, 3, colPaint);
+      drawLabel(e.key, pt, colColor);
+    }
+
+    final rowPaint = Paint()
+      ..color = rowColor
+      ..style = PaintingStyle.fill;
+    for (final e in ca.rowCoords.entries) {
+      final pt = toCanvas(xOf(e.value), yOf(e.value));
+      canvas.drawCircle(pt, 4.5, rowPaint);
+      drawLabel(e.key, pt, textColor, bold: true);
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CaScatterPainter oldDelegate) => oldDelegate.ca != ca;
 }
 
 class _Heading extends StatelessWidget {

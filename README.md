@@ -90,7 +90,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
 | **Search, Textometry, Reuse & Terminology** | `search`, `study`, `kwic`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `textometry`, `reuse`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
-| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `nlp`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
+| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `nlp`, `tag-external`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
 | **Textual Criticism, Reception & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `collate`, `collate-multi`, `family`, `stemma`, `arose`, `shelfmarks`, `reception`, `publish` |
 | **Import, Translate & Export** | `import`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
 | **Assistant Integration** | `mcp` |
