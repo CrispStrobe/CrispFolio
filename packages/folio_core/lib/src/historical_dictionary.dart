@@ -256,6 +256,20 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['lane-ar', 'Lane', "Lane's Lexicon", 'Lane’s Arabic–English Lexicon'],
   ),
   HistoricalDictionaryEdition(
+    id: 'qamus-ar',
+    title: 'al-Qāmūs al-muḥīṭ',
+    author: 'Al-Fīrūzābādī',
+    edition: 'ILC4CLARIN, selected Arabic articles from 26 sections',
+    publicationYear: '2019',
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    licence: 'CC-BY-SA-4.0',
+    attribution:
+        'Al-Fīrūzābādī, digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi',
+    sourceUrl: 'https://hdl.handle.net/20.500.11752/ILC-97',
+    aliases: ['al-Qamus al-Muhit', 'Qamus', 'القاموس المحيط'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'lisan-ar',
     title: 'Lisān al-ʿArab',
     author: 'Ibn Manẓūr',

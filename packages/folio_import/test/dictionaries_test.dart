@@ -15,6 +15,25 @@ PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
 );
 
 void main() {
+  test('Arabic TEI exposes only unambiguous roots and keeps credits out of senses', () {
+    final pack = Pack.open(
+      importTeiDictionary(
+        '<TEI><entry><form><orth>كَتَبَ</orth></form>'
+        '<gramGrp><pos>verb</pos><gram type="root">ك ت ب</gram></gramGrp>'
+        '<sense><def>كتب</def><note>credit</note></sense></entry>'
+        '<entry><form><orth>نبي</orth></form><gramGrp>'
+        '<gram type="root">ن ب و</gram><gram type="root">ن ب ء</gram></gramGrp>'
+        '<sense><def>نبي</def></sense></entry></TEI>',
+        qamusInfo(),
+      ).pack.build(),
+    );
+    expect(pack.layer('root')!.value(0), 'كتب');
+    expect(pack.layer('root')!.value(pack.start(1)), isEmpty);
+    expect(pack.layer('teiSense')!.value(2), '1');
+    expect(pack.layer('teiSense')!.value(3), isEmpty);
+    expect(pack.passageText(0), contains('credit'));
+  });
+
   test('only explicit senses survive as selectable lines across nested TEI', () {
     final pack = Pack.open(
       importTeiDictionary(
