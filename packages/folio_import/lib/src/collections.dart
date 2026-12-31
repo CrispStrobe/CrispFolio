@@ -1021,7 +1021,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = '5529f656044f7cf2a5be195362fd19acb3d617c4';
+const _catalogCommit = 'd2600e6efc49a5ebbc31df4bcabf3bdb79412e7f';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
