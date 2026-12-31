@@ -29,8 +29,27 @@ const importFormats = {
   'tafsir': 'Tafsir (JSON)',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
+  'tf': 'Text-Fabric corpus (.tf directory or ZIP)',
   'text': 'Plain text',
 };
+
+/// Imports a ZIP archive containing Text-Fabric `.tf` feature files.
+ImportResult importTextFabricZip(List<int> zipBytes, PackInfo info) {
+  final archive = ZipDecoder().decodeBytes(zipBytes);
+  final files = <String, String>{};
+  for (final entry in archive) {
+    if (!entry.isFile || !entry.name.endsWith('.tf')) continue;
+    final base = entry.name.split('/').last;
+    if (base.isEmpty || base.startsWith('.')) continue;
+    files[base] = utf8.decode(entry.content as List<int>);
+  }
+  if (!files.containsKey('otype.tf') || !files.containsKey('oslots.tf')) {
+    throw UserError('Text-Fabric archive must contain otype.tf and oslots.tf');
+  }
+  final result = importTextFabric(files, info);
+  if (result.pack.tokenCount == 0) throw UserError('No slots found in Text-Fabric archive');
+  return result;
+}
 
 /// The content of a user's file as text. TUSTEP's own files become the exchange
 /// format, and spreadsheets a table with tabs; everything else must be UTF-8.
@@ -65,15 +84,27 @@ ImportResult importText(
   String? codes,
   String? footnotes,
   String? base,
+  bool preserveGraph = false,
 }) {
   final characters = entities == null
       ? const <String, String>{}
       : parseEntities(entities, hexWithoutX: true);
   final result = switch (format) {
     'tei' when isTeiDictionary(source) => importTeiDictionary(source, info),
-    'tei' => importTei(source, info, entities: characters),
-    'alto' => importAlto(source, info),
-    'page' => importPageXml(source, info),
+    'tei' =>
+      preserveGraph
+          ? importTeiWithGraph(source, info, entities: characters)
+          : importTei(source, info, entities: characters),
+    'alto' => () {
+      final r = importAlto(source, info);
+      if (preserveGraph) attachGraphFromPackBuilder(r.pack, sourceFormat: 'alto');
+      return r;
+    }(),
+    'page' => () {
+      final r = importPageXml(source, info);
+      if (preserveGraph) attachGraphFromPackBuilder(r.pack, sourceFormat: 'page');
+      return r;
+    }(),
     'lector' => importLector(source, info),
     'tustep' => importTustep(
       source,

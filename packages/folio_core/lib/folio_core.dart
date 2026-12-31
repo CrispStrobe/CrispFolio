@@ -124,3 +124,7 @@ export 'src/catalogue_facet_pilot.dart';
 export 'src/search_scopes.dart';
 export 'src/arabic_names.dart';
 export 'src/search_export.dart';
+export 'src/corpus_graph.dart';
+export 'src/corpus_profile.dart';
+export 'src/graph_query.dart';
+export 'src/lazy_pack.dart';
