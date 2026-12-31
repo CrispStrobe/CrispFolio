@@ -2995,12 +2995,27 @@ void main() {
       expect(cmd.show(customAudit), contains('custom-akhlaq'));
       expect(cmd.show(customAudit), contains('\tmatched\t'));
 
-      // Whole-work concept profile when --text is passed without --ref.
+      // Whole-work concept profile when --text is passed without --ref (plus TSV & co-occurrences).
       final profiled = await cmd.run(lib, {'text': 'ethics-de'});
       final profile = profiled['profile']! as Map<String, Object?>;
       expect(profile['editionId'], 'ethics-de');
       expect(profile['passagesWithTerms'], 1);
+      expect(profile['coOccurrences'], isNotEmpty);
       expect(cmd.show(profiled), contains('Concept profile:'));
+      expect(cmd.show(profiled), contains('Co-occurring concepts:'));
+      final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
+      expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+
+      // Cross-work concept profile comparison across Persian & German via --profile_with.
+      final profileCmp = await cmd.run(lib, {
+        'text': 'ethics-fa',
+        'profile_with': 'ethics-de',
+        'format': 'tsv',
+      });
+      final cmpMap = profileCmp['profileComparison']! as Map<String, Object?>;
+      expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
+      expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
+      expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {

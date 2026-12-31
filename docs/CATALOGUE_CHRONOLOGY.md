@@ -41,6 +41,20 @@ Reviewed 2026-12-31. The pilot contains bare factual year assertions, expressed 
 - George Berkeley: [SEP, George Berkeley](https://plato.stanford.edu/entries/berkeley/), revision 2026-08-12: birth (`1685 CE`), *Principles of Human Knowledge* (`1710 CE`), and death (`1753 CE`).
 - David Hume: [SEP, David Hume](https://plato.stanford.edu/entries/hume/), first published 2026-06-16: birth (`1711 CE`), *Treatise of Human Nature* (`1739–1740 CE`), and death (`1776 CE`).
 - Georg Wilhelm Friedrich Hegel: [SEP, Georg Wilhelm Friedrich Hegel](https://plato.stanford.edu/entries/hegel/), revision 2025-09-19: birth (`1770 CE`), *Phenomenology of Spirit* (`1807 CE`), and death (`1831 CE`).
+- Origen: [SEP, Origen](https://plato.stanford.edu/entries/origen/), revision 2026-07-21: approximate birth (`c. 185 CE`), departure from Alexandria for Caesarea (`216 CE`), and competing death proposals (`c. 253 CE` under Gallus; `254 CE` 70th-year dating) kept separate.
+- Suhrawardī: [SEP, Suhrawardi](https://plato.stanford.edu/entries/suhrawardi/), revision 2019-03-29: approximate birth (`c. 1154 CE`), *Philosophy of Illumination* (`1186 CE`), and execution in Aleppo (`1191–1192 CE`).
+- Mullā Ṣadrā: [SEP, Mulla Sadra](https://plato.stanford.edu/entries/mulla-sadra/), revision 2019-02-05: approximate birth (`c. 1571–1572 CE` / 979 AH), completion of *al-Asfār al-arbaʿa* (`1628 CE` / 1038 AH), and competing death windows (`1635–1636 CE` / 1045 AH; `1640–1641 CE` / 1050 AH) kept separate without bridging the interval.
+- Ibn ʿArabī: [SEP, Ibn 'Arabi](https://plato.stanford.edu/entries/ibn-arabi/), revision 2025-12-05: birth (`1165 CE`), settlement in Damascus (`1223 CE`), and death (`1240 CE`).
+- Desiderius Erasmus: [SEP, Desiderius Erasmus](https://plato.stanford.edu/entries/erasmus/), revision 2025-09-19: birth (`1469 CE`), Greek New Testament (`1516 CE`), and death (`1536 CE`).
+- Blaise Pascal: [SEP, Blaise Pascal](https://plato.stanford.edu/entries/pascal/), first published 2015-06-22: birth (`1623 CE`), *Provincial Letters* (`1656–1657 CE`), and death (`1662 CE`).
+- Nicolas Malebranche: [SEP, Nicolas Malebranche](https://plato.stanford.edu/entries/malebranche/), revision 2026-03-02: birth (`1638 CE`), *De la recherche de la vérité* (`1674–1675 CE`), and death (`1715 CE`).
+- Montesquieu: [SEP, Baron de Montesquieu, Charles-Louis de Secondat](https://plato.stanford.edu/entries/montesquieu/), revision 2014-04-02: birth (`1689 CE`), *The Spirit of the Laws* (`1748 CE`), and death (`1755 CE`).
+- Jean-Jacques Rousseau: [SEP, Jean Jacques Rousseau](https://plato.stanford.edu/entries/rousseau/), revision 2023-04-21: birth (`1712 CE`), *The Social Contract* and *Emile* (`1762 CE`), and death (`1778 CE`).
+- Johann Gottlieb Fichte: [SEP, Johann Gottlieb Fichte](https://plato.stanford.edu/entries/johann-fichte/), revision 2022-02-18: birth (`1762 CE`), *Foundation of the Entire Wissenschaftslehre* (`1794–1795 CE`), and death (`1814 CE`).
+- Friedrich Wilhelm Joseph Schelling: [SEP, Friedrich Wilhelm Joseph von Schelling](https://plato.stanford.edu/entries/schelling/), revision 2023-02-09: birth (`1775 CE`), *System of Transcendental Idealism* (`1800 CE`), and death (`1854 CE`).
+- Arthur Schopenhauer: [SEP, Arthur Schopenhauer](https://plato.stanford.edu/entries/schopenhauer/), revision 2026-11-23: birth (`1788 CE`), *The World as Will and Representation* (`1818–1819 CE`), and death (`1860 CE`).
+- Søren Kierkegaard: [SEP, Søren Kierkegaard](https://plato.stanford.edu/entries/kierkegaard/), revision 2023-05-22: birth (`1813 CE`), *Either/Or* and *Fear and Trembling* (`1843 CE`), and death (`1855 CE`).
+- Friedrich Nietzsche: [SEP, Friedrich Nietzsche](https://plato.stanford.edu/entries/nietzsche/), revision 2026-06-25: birth (`1844 CE`), *On the Genealogy of Morality* (`1887 CE`), and death (`1900 CE`).
 - Intentionally undated canonical authorities: Baḥya ibn Paqūda, Patañjali, and Aśvaghoṣa remain without event claims pending independent biographical sources.
 
 ## Search and ordering

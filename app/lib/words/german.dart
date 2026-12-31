@@ -2367,4 +2367,14 @@ const german = {
   'Search related texts': 'Verwandte Texte durchsuchen',
   'Search scope only — does not assert alignment, authorship, or dependence.':
       'Nur Suchbereich – behauptet keine Stellenausrichtung, Autorschaft oder Abhängigkeit.',
+  'Epistemology': 'Erkenntnistheorie',
+  'Apologetics': 'Apologetik',
+  'Mysticism': 'Mystik',
+  'Apology': 'Apologie',
+  'Primary subject': 'Hauptfachgebiet',
+  'Sort': 'Sortieren',
+  'Default order': 'Standardreihenfolge',
+  'Author A–Z': 'Autor A–Z',
+  'Title A–Z': 'Titel A–Z',
+  'Most editions': 'Meiste Ausgaben',
 };

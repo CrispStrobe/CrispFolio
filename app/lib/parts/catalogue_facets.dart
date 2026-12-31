@@ -15,6 +15,7 @@ String _dimensionLabel(CatalogueFacetDimension dimension) => switch (dimension) 
 String _tagLabel(String path) => switch (path) {
   'philosophy' => tr('Philosophy'),
   'ethics' => tr('Ethics'),
+  'epistemology' => tr('Epistemology'),
   'metaphysics' => tr('Metaphysics'),
   'natural-philosophy' => tr('Natural philosophy'),
   'political-philosophy' => tr('Political philosophy'),
@@ -23,6 +24,8 @@ String _tagLabel(String path) => switch (path) {
   'religious-law' => tr('Religious law'),
   'religion' => tr('Religion'),
   'theology' => tr('Theology'),
+  'apologetics' => tr('Apologetics'),
+  'mysticism' => tr('Mysticism'),
   'dialogue' => tr('Dialogue'),
   'autobiography' => tr('Autobiography'),
   'poetry' => tr('Poetry'),
@@ -30,6 +33,8 @@ String _tagLabel(String path) => switch (path) {
   'aphorisms' => tr('Aphorisms'),
   'scholastic-question' => tr('Scholastic question'),
   'treatise' => tr('Treatise'),
+  'refutation' => tr('Refutation'),
+  'apology' => tr('Apology'),
   _ => path,
 };
 
@@ -87,7 +92,9 @@ class CatalogueFacetEvidence extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    '${_dimensionLabel(claim.dimension)}: ${claim.path == null ? tr('Verified absence') : _pathLabel(claim.path!)}',
+                    '${_dimensionLabel(claim.dimension)}: '
+                    '${claim.path == null ? tr('Verified absence') : _pathLabel(claim.path!)}'
+                    '${claim.primary ? ' (${tr('Primary subject')})' : ''}',
                     style: theme.bodyMedium,
                   ),
                   SelectableText(

@@ -952,6 +952,10 @@ final List<Command> _studyCommands = [
         'Optional aligned target text ID to compare philosophical terminology rendering against text',
       ),
       Param(
+        'profile_with',
+        'Optional second edition ID (same or different language) to compare whole-work philosophical concept profiles',
+      ),
+      Param(
         'glossary',
         'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
       ),
@@ -965,6 +969,18 @@ final List<Command> _studyCommands = [
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
+      if (r['profileComparison'] case final Map<Object?, Object?> cmp) {
+        final shared = (cmp['shared'] as List? ?? const []).cast<Map<Object?, Object?>>();
+        final pct = (((cmp['jaccardSimilarity'] as num? ?? 0) * 100)).toStringAsFixed(0);
+        return [
+          'Work concept comparison: ${cmp['firstTitle']} (${cmp['firstLanguage']}) ↔ '
+              '${cmp['secondTitle']} (${cmp['secondLanguage']}) · '
+              '${cmp['sharedCount']} shared, ${cmp['onlyInFirstCount']} only-first, '
+              '${cmp['onlyInSecondCount']} only-second (Jaccard $pct%)',
+          for (final s in shared.take(15))
+            '  [↔] ${s['label']} (${s['domain']}): ${s['firstPassageCount']}× vs ${s['secondPassageCount']}×',
+        ].join('\n');
+      }
       if (r['comparison'] case final List<Object?> rawComp) {
         final hits = rawComp.cast<Map<String, Object?>>();
         if (hits.isEmpty) {
@@ -986,6 +1002,11 @@ final List<Command> _studyCommands = [
           'Concept profile: ${profile['editionTitle']} (${profile['passagesWithTerms']}/${profile['totalPassages']} passages)',
           for (final e in (profile['entries'] as List? ?? const []).take(10))
             '  ${(e as Map)['passageCount']}× ${e['label']} (${e['domain']}) · ${(e['sampleRefs'] as List).join(', ')}',
+          if ((profile['coOccurrences'] as List? ?? const []).isNotEmpty) ...[
+            'Co-occurring concepts:',
+            for (final co in (profile['coOccurrences'] as List).take(8))
+              '  ${(co as Map)['sharedPassageCount']}× ${co['firstLabel']} + ${co['secondLabel']} · ${(co['sampleRefs'] as List).join(', ')}',
+          ],
         ],
         for (final c in concepts) ...[
           '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
@@ -1560,7 +1581,27 @@ Future<Json> _terms(Library library, Json a) async {
   final textId = (a['text'] as String? ?? '').trim();
   final ref = (a['ref'] as String? ?? '').trim();
   final withId = (a['with'] as String? ?? '').trim();
+  final profileWithId = (a['profile_with'] as String? ?? '').trim();
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (profileWithId.isNotEmpty) {
+    if (textId.isEmpty) {
+      throw UserError(
+        'Comparing concept profiles needs a source text: folio terms --text=<id> --profile_with=<id>',
+      );
+    }
+    final firstPack = await library.open(textId);
+    final secondPack = await library.open(profileWithId);
+    final cmp = compareWorkProfiles(
+      concordance.profileWork(firstPack),
+      concordance.profileWork(secondPack),
+    );
+    return {
+      'profileComparison': cmp.toJson(),
+      if (format == 'tsv') 'tsv': exportWorkComparisonTsv(cmp),
+      if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(cmp.toJson()),
+    };
+  }
 
   if (withId.isNotEmpty) {
     if (textId.isEmpty) {
@@ -1697,12 +1738,15 @@ Future<Json> _terms(Library library, Json a) async {
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
+  final exportProfileTsv =
+      profile != null && query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
   return {
     'concepts': concepts,
     'domains': concordance.domains,
     'languages': concordance.languages,
     if (profile != null) 'profile': profile.toJson(),
-    if (format == 'tsv') 'tsv': exportTermsTsv(filteredForExport),
+    if (format == 'tsv')
+      'tsv': exportProfileTsv ? exportWorkProfileTsv(profile) : exportTermsTsv(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
