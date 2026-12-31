@@ -2310,4 +2310,16 @@ const german = {
   'No registered philosophical terms found in this edition.':
       'In dieser Ausgabe wurden keine erfassten philosophischen Begriffe gefunden.',
   'Inspect term': 'Begriff prüfen',
+  'Cite passage': 'Stelle zitieren',
+  'Page evidence': 'Seitennachweis',
+  'Chicago (note)': 'Chicago (Fußnote)',
+  'Chicago (bibliography)': 'Chicago (Bibliographie)',
+  'MLA (in-text)': 'MLA (Kurzbeleg)',
+  'MLA (works cited)': 'MLA (Literaturverzeichnis)',
+  'Citation (JSON)': 'Zitierung (JSON)',
+  'Copy': 'Kopieren',
+  'Edition print page': 'Druckseite der Ausgabe',
+  'Facsimile scan / image': 'Faksimile-Scan / Bild',
+  'Canonical passage': 'Kanonische Stellenangabe',
+  'Synthetic segmentation': 'Synthetische Abschnittszählung',
 };
