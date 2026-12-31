@@ -187,7 +187,9 @@ class _LatinSentenceState extends State<_LatinSentence> {
               ),
             ],
           ),
-          if (_glosses && !ShelfScope.of(context).has('whitaker-la'))
+          if (_glosses &&
+              (!ShelfScope.of(context).has('whitaker-la') ||
+                  !ShelfScope.of(context).has('lewis-short')))
             const LatinDictionaryDownloads(),
           if (_quantities && !_predicted) SelectableText(_preview(span), style: theme.titleMedium),
           if (model != null) ...[
@@ -282,6 +284,37 @@ class _LatinSentenceState extends State<_LatinSentence> {
       }
     }
     final rows = <Widget>[];
+    final article = _glosses ? ShelfScope.of(context).packById('lewis-short') : null;
+    if (article != null) {
+      var byte = utf8.encode(span.lead).length;
+      final targets = <Json>[];
+      for (var t = span.from; t < span.to; t++) {
+        final word = words.value(t);
+        final end = byte + utf8.encode(word).length;
+        final supplied = _pack.layer('lemma')?.value(t) ?? '';
+        final lemmas = _candidates(t).map((r) => r.lemma).toSet();
+        final lemma = _chosen[t]?.lemma ?? (supplied.isNotEmpty ? supplied : lemmas.singleOrNull);
+        if (lemma != null &&
+            !_meanings.containsKey(t) &&
+            (_pack.layer('gloss')?.value(t) ?? '').isEmpty &&
+            RegExp(r'^\p{L}+$', unicode: true).hasMatch(word) &&
+            (modelIndex[t] == null || tokens![modelIndex[t]!]['pos'] != 'PROPN')) {
+          targets.add({
+            'start': byte,
+            'end': end,
+            'text': word,
+            'lemma': lemma,
+            'position': t - span.from + 1,
+          });
+        }
+        byte = end + utf8.encode(after.value(t)).length;
+      }
+      if (targets.isNotEmpty) {
+        rows.add(
+          LatinBert(span.text, targets, key: ValueKey((article, span.from, jsonEncode(targets)))),
+        );
+      }
+    }
     final previewReadings = <int, List<LatinReading>>{};
     for (var token = span.from; token < span.to; token++) {
       final i = modelIndex[token];

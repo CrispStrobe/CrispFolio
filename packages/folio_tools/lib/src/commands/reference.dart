@@ -1351,3 +1351,43 @@ Future<Json> _variants(Library library, Json a) async {
   final source = {..._source(info), 'url': info.source, 'revision': ?info.revision};
   return {'source': source, 'total': total, 'counts': counts, 'readings': hits};
 }
+
+/// A Lewis & Short section is specific to its numbered article. Pack reference
+/// suffixes are collision counters and do not encode that number.
+String? latinSectionHint(Pack dictionary, String lemma, String key, String section) {
+  if (dictionary.info.id != 'lewis-short' ||
+      dictionary.layer('lemma~') == null ||
+      (section != 'I' && section != 'II')) {
+    return null;
+  }
+  final parts = RegExp(r'^([a-z]+)([0-9]*)$').firstMatch(key);
+  if (parts == null || fold(parts[1]!, 'la') != fold(lemma, 'la')) return null;
+  final text = dictionary.layer('text');
+  if (text == null) return null;
+  String? found;
+  for (final p in _definitionPassages(dictionary, lemma)) {
+    final first = dictionary.start(p) + 1, end = dictionary.end(p);
+    if (first >= end) continue;
+    final header = RegExp(
+      r'^(?:(\d+)\.\s+)?(\p{L}+)(?=[\s,.(])',
+      unicode: true,
+    ).firstMatch(text.value(first).trim());
+    if (header == null ||
+        (header[1] ?? '') != parts[2] ||
+        fold(header[2]!, 'la') != fold(lemma, 'la')) {
+      continue;
+    }
+    final headings = <String, String>{};
+    for (var i = first + 1; i < end; i++) {
+      final line = text.value(i).trim();
+      final m = RegExp(r'^(II?)\.\s+\S').firstMatch(line);
+      if (m == null) continue;
+      if (headings.containsKey(m[1])) return null;
+      headings[m[1]!] = line;
+    }
+    if (found != null || headings.length != 2) return null;
+    final line = headings[section]!;
+    found = line.length <= 200 ? line : '${String.fromCharCodes(line.runes.take(196))}…';
+  }
+  return found;
+}

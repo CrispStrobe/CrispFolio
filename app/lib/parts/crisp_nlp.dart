@@ -10,6 +10,7 @@ import '../data/shelf.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'common.dart';
+import 'latin_bert.dart';
 import 'latin_dictionary.dart';
 import 'model_offer.dart' show showModelAbout;
 import 'reading_grammar.dart';
