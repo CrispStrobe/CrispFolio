@@ -141,7 +141,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
 
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
-class _BrowserModels implements ModelStore {
+class _BrowserModels implements ModelStore, ArabicEditionPredictor {
   _BrowserModels(this._storage);
 
   final Storage _storage;
@@ -303,6 +303,14 @@ class _BrowserModels implements ModelStore {
     cancel: cancel,
     terminateOnCancel: true,
   );
+
+  @override
+  Future<Json> predictArabic(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel,
+    String candidates,
+  ) => predictBrowserNlp(_storage, model, text, cancel, candidates: candidates);
 
   @override
   Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>

@@ -31,6 +31,7 @@ import 'analysis.dart';
 import 'columns.dart';
 import 'compact_lexical_assets.dart';
 import 'corrections.dart';
+import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';

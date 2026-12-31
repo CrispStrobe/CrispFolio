@@ -983,11 +983,13 @@ class _WordDetailsState extends State<_WordDetails> {
     final stored = _decoded.putIfAbsent(raw, () => decodeArabicCandidates(raw));
     if (stored.isEmpty) return null;
     final style = readingStyle(context, _pack.info.language, 21, typed: true);
+    final live = _classical ? _shelf.liveArabicReading(_pack, widget.detail.passage, token) : null;
     final (:candidates, :canRank, :chosen) = arabicCandidates(
       _pack,
       token,
       stored,
       modern: !_classical,
+      live: live,
     );
     final source = _pack.layer('text')!.value(token);
     final contextual = candidates.indexWhere(
@@ -1085,6 +1087,8 @@ class _WordDetailsState extends State<_WordDetails> {
       ),
       if (useContext)
         tr('CAMeLBERT-CA suggestion (experimental)')
+      else if (live != null && chosen == null)
+        'CrispNLP · CAMeL Morph'
       else if (canRank)
         tr(
           _classical

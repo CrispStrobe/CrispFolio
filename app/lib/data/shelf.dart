@@ -290,7 +290,19 @@ class Shelf extends ChangeNotifier
   // The detail pane is replaced when moving between passage and word study.
   // Remember one explicit prediction, without retaining its book or saving
   // any text to settings. Pasted input never enters this cache.
-  ({WeakReference<Pack> book, int passage, Json result})? _arabicPrediction;
+  ({WeakReference<Pack> book, int passage, Json result, Map<int, String> hints})? _arabicPrediction;
+
+  String? liveArabicReading(Pack book, int passage, int token) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != passageModel('ar')?.id ||
+        !installedModels.contains(last.result['model'])) {
+      return null;
+    }
+    return last.hints[token];
+  }
 
   Json? arabicPrediction(Pack book, int passage, String model) {
     final last = _arabicPrediction;
@@ -306,10 +318,20 @@ class Shelf extends ChangeNotifier
 
   void rememberArabicPrediction(Pack book, int passage, Json? result) {
     if (result != null) {
-      _arabicPrediction = (book: WeakReference(book), passage: passage, result: result);
+      final hints = arabicEditionSuggestions(book, passage, result);
+      final refresh = hints.isNotEmpty || (_arabicPrediction?.hints.isNotEmpty ?? false);
+      _arabicPrediction = (
+        book: WeakReference(book),
+        passage: passage,
+        result: result,
+        hints: hints,
+      );
+      if (refresh) notifyListeners();
     } else if (identical(_arabicPrediction?.book.target, book) &&
         _arabicPrediction?.passage == passage) {
+      final refresh = _arabicPrediction!.hints.isNotEmpty;
       _arabicPrediction = null;
+      if (refresh) notifyListeners();
     }
   }
 
@@ -1275,8 +1297,27 @@ class Shelf extends ChangeNotifier
 
   bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
-  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      _models.predictPassage(model, text, cancel);
+  Future<Json> predictPassage(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel, {
+    Pack? book,
+    int? passage,
+    ArabicNlpInput? input,
+  }) {
+    final models = _models;
+    if (model.language == 'ar' &&
+        book != null &&
+        passage != null &&
+        models is build.ArabicEditionPredictor &&
+        (input?.source ?? text) == book.passageText(passage)) {
+      final rows = arabicRankInput(book, passage, input: input);
+      if (rows != null) {
+        return (models as build.ArabicEditionPredictor).predictArabic(model, text, cancel, rows);
+      }
+    }
+    return models.predictPassage(model, text, cancel);
+  }
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
