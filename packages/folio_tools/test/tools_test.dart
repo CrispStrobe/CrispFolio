@@ -1343,6 +1343,7 @@ void main() {
       'lxx': {'book': 'JER.46.1'},
       'dependence': {'query': 'λόγος', 'text': 'gnt', 'source': 'gnt'},
       'marks-evidence': {'text': 'gnt'},
+      'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3173,6 +3174,71 @@ void main() {
     final eds = (cat['editions']! as List).cast<Json>();
     expect(eds.map((e) => e['id']), ['ar-evd']);
     expect(evdCmd.show(cat), contains('ar-evd'));
+  });
+
+  test('CAT-05 citation CLI/MCP command formats Chicago/MLA and reports page evidence', () async {
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'farabi-ara',
+        title: 'Kitab al-Siyasa',
+        author: 'Abu Nasr al-Farabi',
+        language: 'ar',
+        references: 'numbers',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Arabic Wikisource contributors',
+        source: 'Arabic Wikisource',
+        revision: '09d1faf2',
+        edition: 'Beirut 1964',
+      ),
+    );
+    builder.passage('1');
+    builder.token('المبادئ', after: ' ');
+    builder.token('الأولى', after: '');
+    builder.annotations.add(Annotation('page', 0, 1, {'n': 'p. 31', 'edition': 'Beirut 1964'}));
+    builder.passage('2');
+    builder.token('الثاني', after: '');
+    builder.annotations.add(
+      Annotation('page', 2, 2, {'n': 'scan-0032', 'canvas': 'https://iiif.example/32'}),
+    );
+
+    final lib = MemoryLibrary([Pack.open(builder.build())]);
+    final cmd = commands.firstWhere((c) => c.name == 'citation');
+    expect(cmd.tool, 'format_citation');
+
+    // Verified printed pagination with optional reviewed native & transliterated titles
+    final printed = await cmd.run(lib, {
+      'text': 'farabi-ara',
+      'ref': '1',
+      'native_title': 'كتاب السياسة المدنية',
+      'transliterated_title': 'Kitāb al-Siyāsa al-Madaniyya',
+    });
+    expect(printed['editionId'], 'farabi-ara');
+    expect(printed['sourceVersion'], '09d1faf2');
+    final evPrint = printed['pageEvidence']! as Json;
+    expect(evPrint['kind'], 'editionPrintPage');
+    expect(evPrint['verifiedPrintPagination'], isTrue);
+    expect(evPrint['labels'], ['p. 31']);
+    final styles = printed['styles']! as Json;
+    expect(styles['chicagoNote'], contains('p. 31'));
+    expect(styles['chicagoNote'], contains('كتاب السياسة المدنية'));
+    expect(styles['chicagoNote'], contains('[Kitāb al-Siyāsa al-Madaniyya]'));
+    expect(styles['mlaWorksCited'], contains('rev. 09d1faf2'));
+    final shownAll = cmd.show(printed);
+    expect(shownAll, contains('Chicago (note):'));
+    expect(shownAll, contains('MLA (works cited):'));
+    expect(shownAll, contains('Edition print page (p. 31)'));
+
+    // Scan-only passage omits printed pagination with explicit explanation
+    final scan = await cmd.run(lib, {'text': 'farabi-ara', 'ref': '2', 'style': 'mla_in_text'});
+    expect(scan['selectedStyle'], 'mlaInText');
+    final evScan = scan['pageEvidence']! as Json;
+    expect(evScan['kind'], 'scanImage');
+    expect(evScan['verifiedPrintPagination'], isFalse);
+    expect(evScan['omissionReason'], isNotNull);
+    final shownMla = cmd.show(scan);
+    expect(shownMla, contains('al-Farabi'));
+    expect(shownMla, isNot(contains('Chicago (note):')));
+    expect(shownMla, contains('Note:'));
   });
 }
 

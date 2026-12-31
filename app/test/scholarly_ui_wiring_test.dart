@@ -600,4 +600,82 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'CAT-05: PassageDetails Cite passage dialog shows Chicago/MLA styles and explicit page evidence',
+    (tester) async {
+      final packBuilder = PackBuilder(
+        PackInfo(
+          id: 'cat05-ui-test',
+          title: 'Quaestiones disputatae',
+          author: 'Thomas Aquinas',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Open Latin',
+          source: 'https://example.org/qd',
+          references: 'plain',
+          revision: 'rev-1',
+        ),
+      );
+      packBuilder
+        ..passage('q1.a1')
+        ..token('Veritas', after: ' ')
+        ..token('est', after: ' ')
+        ..token('adaequatio');
+
+      final shelf = await shelfWith([ImportResult(packBuilder)]);
+      addTearDown(shelf.dispose);
+      final pack = await shelf.open('cat05-ui-test');
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('cat05-dialog'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final citeButton = find.byTooltip('Cite passage');
+      if (citeButton.evaluate().isNotEmpty) {
+        await tester.tap(citeButton.first);
+      } else {
+        await tester.tap(find.byTooltip('Passage actions').first);
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Cite passage'));
+      }
+      await tester.pumpAndSettle();
+
+      final evidenceCard = find.byKey(const ValueKey('citation-page-evidence'));
+      expect(evidenceCard, findsOneWidget);
+      expect(
+        find.descendant(of: evidenceCard, matching: find.textContaining('Synthetic segmentation')),
+        findsOneWidget,
+      );
+      expect(
+        find.descendant(
+          of: evidenceCard,
+          matching: find.textContaining('No verified print-edition page mapping'),
+        ),
+        findsOneWidget,
+      );
+      expect(find.byKey(const ValueKey('copy-chicago-note')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-chicago-bib')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-mla-intext')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-mla-works')), findsOneWidget);
+      expect(find.byKey(const ValueKey('copy-citation-json')), findsOneWidget);
+      expect(find.textContaining('Aquinas, Thomas. Quaestiones disputatae.'), findsWidgets);
+      expect(find.textContaining('(Aquinas sec. q1.a1)'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

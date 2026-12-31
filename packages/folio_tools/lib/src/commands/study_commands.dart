@@ -1371,6 +1371,46 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'citation',
+    'format_citation',
+    'Formats a passage citation in Chicago (note & bibliography), MLA (in-text & works cited), '
+        'and JSON with explicit page-evidence classification (print page vs. scan image vs. '
+        'canonical passage vs. synthetic segmentation), omitting unverified printed pagination '
+        'with an explicit explanation (CAT-05).',
+    const [
+      _text,
+      Param('ref', 'Starting passage reference', required: true),
+      Param('end_ref', 'Optional ending passage reference for a range'),
+      Param(
+        'style',
+        'all, chicago_note, chicago_bibliography, mla_in_text, or mla_works_cited',
+        fallback: 'all',
+      ),
+      Param('native_title', 'Optional reviewed native-script title to include'),
+      Param('transliterated_title', 'Optional reviewed transliterated title to include'),
+    ],
+    _citation,
+    (r) {
+      final styles = r['styles']! as Json;
+      final selected = r['selectedStyle'] as String?;
+      final ev = r['pageEvidence']! as Json;
+      final lines = <String>[
+        if (selected != null && styles.containsKey(selected))
+          styles[selected]! as String
+        else ...[
+          'Chicago (note): ${styles['chicagoNote']}',
+          'Chicago (bibliography): ${styles['chicagoBibliography']}',
+          'MLA (in-text): ${styles['mlaInText']}',
+          'MLA (works cited): ${styles['mlaWorksCited']}',
+        ],
+        'Page evidence: ${ev['label']}'
+            '${(ev['labels'] as List).isEmpty ? '' : ' (${(ev['labels'] as List).join(', ')})'}',
+        if (ev['omissionReason'] case final String reason) 'Note: $reason',
+      ];
+      return lines.join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1893,5 +1933,51 @@ Future<Json> _marksEvidence(Library library, Json a) async {
           'licence': info.licence.id,
         },
     ],
+  };
+}
+
+Future<Json> _citation(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final startRef = (a['ref'] as String? ?? '').trim();
+  final endRef = (a['end_ref'] as String? ?? '').trim();
+  final startMatches = pack.resolve(startRef);
+  if (startMatches.isEmpty) {
+    throw UserError('No passage "$startRef" in ${pack.info.id}');
+  }
+  final first = startMatches.first;
+  var last = startMatches.last;
+  if (endRef.isNotEmpty) {
+    final endMatches = pack.resolve(endRef);
+    if (endMatches.isEmpty) {
+      throw UserError('No passage "$endRef" in ${pack.info.id}');
+    }
+    last = endMatches.last;
+    if (last < first) {
+      throw UserError('Ending reference "$endRef" precedes "$startRef"');
+    }
+  }
+  final styleRaw = (a['style'] as String? ?? 'all').trim().toLowerCase();
+  final selectedStyle = switch (styleRaw) {
+    '' || 'all' => null,
+    'chicago_note' => 'chicagoNote',
+    'chicago_bibliography' => 'chicagoBibliography',
+    'mla_in_text' => 'mlaInText',
+    'mla_works_cited' => 'mlaWorksCited',
+    _ => throw UserError(
+      'Unknown style "$styleRaw": use all, chicago_note, chicago_bibliography, '
+      'mla_in_text, or mla_works_cited',
+    ),
+  };
+  final nativeTitle = (a['native_title'] as String?)?.trim();
+  final transliteratedTitle = (a['transliterated_title'] as String?)?.trim();
+  final citation = EditionCitation.passages(pack, first, last);
+  return {
+    ...citation.toJson(
+      nativeTitle: (nativeTitle == null || nativeTitle.isEmpty) ? null : nativeTitle,
+      transliteratedTitle: (transliteratedTitle == null || transliteratedTitle.isEmpty)
+          ? null
+          : transliteratedTitle,
+    ),
+    'selectedStyle': ?selectedStyle,
   };
 }
