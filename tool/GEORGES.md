@@ -84,6 +84,24 @@ corpus-wide recall, exclude false positives or establish correct assignment
 to individual senses. Keep the candidate corpus separate until an independent
 sample supports broader use.
 
+## Mirrored candidate corpus
+
+The full candidate extraction from both ETH PDM volumes is mirrored in
+`cstr/crispfolio-sources` at commit `579ba337866a387d1685fefef0b2ab0a2c3464ab`
+under `lexicons/a/georges-1843/`: `entries.jsonl` (42,432,174 bytes,
+SHA-256 `2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33`),
+`Georges-1843-OCR.xml` (25,760,612 bytes, SHA-256
+`b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4`),
+the 12-article reviewed sample `Georges-1843.xml` (27,496 bytes, SHA-256
+`149b89b5e336924579be2403ebc5379d41ee06f59445ee4cad5f2b67f2776d24`), and
+`metadata.json`; receipt `tool/georges1843_published.json` records the
+parent and file digests. `tool/mirror_georges1843.py` verifies and
+republishes the staged files. The two volumes yield 33,688 candidate
+articles, 63,646 senses and 54,454 snippets; 67 reviewed senses remain
+separate from unreviewed OCR, and no app catalogue entry was added. Use
+only `reviewed` senses as checked text; the mirrored corpus is
+provenance-preserving candidate OCR, not a gold-label lexicon.
+
 ## Local import and contextual suggestions
 
 Use the generated JSONL directly with the [CrispNLP Georges helper](https://github.com/CrispStrobe/CrispEmbed/blob/d1da9d999cc28fd393c25d16c4d0d37dff6abe68/tools/nlp/GEORGES.md). This uses the shared WORDS morphology, trains local Latin BERT sense prototypes and keeps multilingual Lewis & Short alignment suggestions in a separate review file. With the helper running, open **Study this sentence → Glosses** and send the sentence to local Latin BERT. Choose **Georges 1843 (DE)** if Lewis & Short is also installed. The margin compares the two best mean cosine scores. A larger gap means the examples favored one sense more strongly. The reader does not replace the edition or the reader's own glosses.

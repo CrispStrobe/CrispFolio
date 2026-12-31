@@ -1020,7 +1020,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
+const _catalogCommit = '5529f656044f7cf2a5be195362fd19acb3d617c4';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -1359,6 +1359,11 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
 
+Future<ImportResult> _earlyModern(PackInfo info, Work work, Loader fetch) async =>
+    work.place.endsWith('.xml')
+    ? importTei(await fetch(_catalog(work.place)), info, cited: true, headingsAbove: true)
+    : importGutenberg(await fetch(_catalog(work.place)), info);
+
 Future<ImportResult> _gutenbergWitness(PackInfo info, Work work, Loader fetch) async {
   final text = await _verifiedWitness(work, fetch);
   info.revision = work.place.split('|')[1];
@@ -1634,22 +1639,26 @@ final List<Collection> collections = [
     title: 'Early modern philosophy and theology',
     about:
         'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther '
-        'in public-domain editions',
+        'from Project Gutenberg, plus 3803 early modern English theology and philosophy works '
+        'from EEBO-TCP',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Public-domain texts and translations from Project Gutenberg (PG License retained '
-        'verbatim); provenance and clearance per work',
-    source: 'https://www.gutenberg.org',
+        'verbatim) and EEBO-TCP TEI transcriptions from the Text Creation Partnership '
+        '(CC0 1.0); provenance and clearance per work',
+    source: 'https://www.gutenberg.org and https://github.com/textcreationpartnership',
     notes: const [
       'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
           'underlying works and translations are public domain.',
-      'The collection mixes original-language texts (French, Latin) with English translations; '
-          'each work states its source edition and translator.',
-      'All texts here are public domain in the US and EU/UK; see '
+      '3803 early modern English books come from EEBO-TCP (Text Creation Partnership) '
+          'TEI P5 files under CC0 1.0; no OCL copy is mirrored. TEI headers, old spelling and '
+          'transcription errors remain; original page images are not mirrored.',
+      'The collection mixes original-language texts (French, Latin, English) with English '
+          'translations; each work states its source edition, tradition, subject and translator.',
+      'All texts here are public domain or CC0 in the US and EU/UK; see '
           'cstr/crispfolio-sources/audit/early_modern_works.json.',
     ],
-    build: (info, work, fetch) async =>
-        importGutenberg(await fetch(_additionalSource(work.place)), info),
+    build: _earlyModern,
   ),
   Collection(
     id: 'aristotle',
@@ -1702,7 +1711,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-latinLit',
-    build: _cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
+    build: _cts('PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a'),
   ),
   Collection(
     id: 'first1k',

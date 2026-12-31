@@ -15,6 +15,7 @@ import 'byzantine_nt.g.dart' deferred as byzantine_nt;
 import 'christian_commentaries.g.dart' deferred as christian_commentaries;
 import 'christian_sermons.g.dart' deferred as christian_sermons;
 import 'church_fathers.g.dart' deferred as church_fathers;
+import 'classical_history.g.dart' deferred as classical_history;
 import 'coptic.g.dart' deferred as coptic;
 import 'creeds_and_councils.g.dart' deferred as creeds_and_councils;
 import 'csel.g.dart' deferred as csel;
@@ -23,7 +24,10 @@ import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
 import 'early_english_books.g.dart' deferred as early_english_books;
 import 'early_modern_tcp.g.dart' deferred as early_modern_tcp;
-import 'early_modern_thought.g.dart' deferred as early_modern_thought;
+import 'early_modern_thought_1.g.dart' deferred as early_modern_thought_1;
+import 'early_modern_thought_2.g.dart' deferred as early_modern_thought_2;
+import 'early_modern_thought_3.g.dart' deferred as early_modern_thought_3;
+import 'early_modern_thought_4.g.dart' deferred as early_modern_thought_4;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
@@ -245,6 +249,9 @@ Future<String> rowsOf(String collection) async {
     case 'judaica-etext-b':
       await judaica_etext_b.loadLibrary();
       return judaica_etext_b.rows;
+    case 'classical-history':
+      await classical_history.loadLibrary();
+      return classical_history.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -258,8 +265,11 @@ Future<String> rowsOf(String collection) async {
       await political_philosophy.loadLibrary();
       return political_philosophy.rows;
     case 'early-modern-thought':
-      await early_modern_thought.loadLibrary();
-      return early_modern_thought.rows;
+      await early_modern_thought_1.loadLibrary();
+      await early_modern_thought_2.loadLibrary();
+      await early_modern_thought_3.loadLibrary();
+      await early_modern_thought_4.loadLibrary();
+      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows;
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;

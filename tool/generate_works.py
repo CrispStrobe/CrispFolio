@@ -1881,6 +1881,13 @@ def plato():
                       group=shelf, description=f"{note} {v.get('note', '')}".strip())
 
 
+def classical_history():
+    data = json.loads(read(HERE + '/tool/classical_history_works.json'))
+    for w in data['works']:
+        yield row('classical-history.' + w['id'], w.get('language', 'en'), w['bytes'], w['author'],
+                  w['title'], w['edition_title'], w['mirror_path'], w['licence'], w['credit'])
+
+
 def philosophy_translations():
     data = json.loads(read(HERE + '/tool/philosophy_works.json'))
     for w in data['works']:
@@ -1982,6 +1989,7 @@ COLLECTIONS = {
     'otzar-dicta': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-dicta'),
     'judaica-etext-a': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-a'),
     'judaica-etext-b': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-b'),
+    'classical-history': classical_history,
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
@@ -1990,7 +1998,7 @@ COLLECTIONS = {
     'christian-commentaries': lambda: christian_gutenberg('christian-commentaries'),
     'christian-sermons': lambda: christian_gutenberg('christian-sermons'),
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
-    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
+    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
     'glaux': glaux,
     'diorisis': diorisis,

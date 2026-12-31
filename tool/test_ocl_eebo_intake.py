@@ -186,6 +186,14 @@ class OclEeboIntakeTest(unittest.TestCase):
         self.assertEqual(2, sum(e["tradition"] == "Catholic" for e in doc["entries"]))
         self.assertTrue(all(e["licence"] == "CC0-1.0" for e in doc["entries"]))
 
+    def test_repeat_authors_eighth_batch(self):
+        doc = json.loads((BATCH_DIR / "ocl-repeat-authors-b08.json").read_text(encoding="utf-8"))
+        validate_registry(doc)
+        self.assertEqual(198, len(doc["entries"]))
+        self.assertTrue(doc["selection"]["include_used_authors"])
+        self.assertEqual(1, sum(e["tradition"] == "Catholic" for e in doc["entries"]))
+        self.assertTrue(all(e["licence"] == "CC0-1.0" for e in doc["entries"]))
+
     def test_corporate_authors_rejected(self):
         for author in ("England and Wales", "England and Wales. Parliament", "Scotland",
                        "Holy Roman Empire", "Pope Sixtus V", "Anonymous"):

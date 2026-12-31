@@ -2083,9 +2083,9 @@ void main() {
     expect(bresil.title, 'Le langaige du Bresil');
     expect(bresil.place, 'wikisource-fr/langaige-du-bresil.xml');
   });
-  test('Early modern collection holds its fourteen Project Gutenberg works', () async {
+  test('Early modern collection holds 3838 works across Project Gutenberg and EEBO-TCP', () async {
     final works = await worksOf(named('early-modern-thought'));
-    expect(works, hasLength(14));
+    expect(works, hasLength(3838));
     expect(
       works.map((w) => w.id),
       containsAll([
@@ -2103,14 +2103,24 @@ void main() {
         'early-modern-thought.pg24526',
         'early-modern-thought.pg1911',
         'early-modern-thought.pg274',
+        'early-modern-thought.eebo-a62548',
+        'early-modern-thought.eebo-b01212',
+        'early-modern-thought.eebo-a37083',
+        'early-modern-thought.eebo-a17698',
       ]),
     );
-    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final pg = works.where((w) => w.id.startsWith('early-modern-thought.pg'));
+    expect(pg, hasLength(35));
+    expect(pg.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final eebo = works.where((w) => w.id.startsWith('early-modern-thought.eebo-'));
+    expect(eebo, hasLength(3803));
+    expect(eebo.every((w) => w.licence == 'CC0-1.0'), isTrue);
     expect(
       named('early-modern-thought').entry(works.first).info().licence.id,
       'LicenseRef-Public-Domain',
     );
   });
+
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
       for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
