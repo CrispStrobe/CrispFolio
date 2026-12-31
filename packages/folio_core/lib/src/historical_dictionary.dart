@@ -6,6 +6,7 @@ library;
 
 import 'fold.dart';
 import 'pack.dart';
+import 'scholarly_identity.dart';
 import 'unicode.dart';
 
 /// Review provenance of a dictionary sense or citation record (`SCH-08`).
@@ -772,11 +773,106 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo)\.(?:\s+[A-Z][a-zA-Z]+\.)?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Avic|Ghaz|Averr|Maim)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
-  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|ST)'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|ST|SCG|KrV)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
 );
+
+/// Filters [historicalDictionaryRegister] by optional [query],
+/// [sourceLanguage], and [targetLanguage] (`SCH-08`).
+List<HistoricalDictionaryEdition> lookupHistoricalDictionaries({
+  String? query,
+  String? sourceLanguage,
+  String? targetLanguage,
+}) {
+  final needle = (query ?? '').trim().toLowerCase();
+  final src = (sourceLanguage ?? '').trim().toLowerCase();
+  final tgt = (targetLanguage ?? '').trim().toLowerCase();
+  bool langMatch(String actual, String filter) {
+    if (filter.isEmpty) return true;
+    final a = actual.toLowerCase();
+    if (a == filter) return true;
+    if ((filter == 'he' || filter == 'hbo') && (a == 'he' || a == 'hbo')) return true;
+    return false;
+  }
+
+  return [
+    for (final d in historicalDictionaryRegister)
+      if (langMatch(d.sourceLanguage, src) &&
+          langMatch(d.targetLanguage, tgt) &&
+          (needle.isEmpty ||
+              d.id.toLowerCase().contains(needle) ||
+              d.title.toLowerCase().contains(needle) ||
+              d.author.toLowerCase().contains(needle) ||
+              d.aliases.any((a) => a.toLowerCase().contains(needle))))
+        d,
+  ];
+}
+
+const Map<String, String> _citationWorkAbbreviations = {
+  'arist. metaph.': 'work:aristotle/metaphysics',
+  'arist. en': 'work:aristotle/nicomachean-ethics',
+  'arist. eth. nic.': 'work:aristotle/nicomachean-ethics',
+  'arist. da': 'work:aristotle/de-anima',
+  'arist. an.': 'work:aristotle/de-anima',
+  'arist. cat.': 'work:aristotle/categories',
+  'arist. phys.': 'work:aristotle/physics',
+  'arist. pol.': 'work:aristotle/politics',
+  'arist. an. pr.': 'work:aristotle/prior-analytics',
+  'arist. an. post.': 'work:aristotle/posterior-analytics',
+  'arist. de int.': 'work:aristotle/de-interpretatione',
+  'plat. resp.': 'work:plato/republic',
+  'pl. resp.': 'work:plato/republic',
+  'plat. tim.': 'work:plato/timaeus',
+  'pl. tim.': 'work:plato/timaeus',
+  'plat. phd.': 'work:plato/phaedo',
+  'pl. phd.': 'work:plato/phaedo',
+  'plat. symp.': 'work:plato/symposium',
+  'pl. symp.': 'work:plato/symposium',
+  'plat. parm.': 'work:plato/parmenides',
+  'plat. tht.': 'work:plato/theaetetus',
+  'plat. leg.': 'work:plato/laws',
+  'porph. isag.': 'work:porphyry/isagoge',
+  'plot. enn.': 'work:plotinus/enneads',
+  'procl. et': 'work:proclus/elements-of-theology',
+  'cic. tusc.': 'work:cicero/tusculanae-disputationes',
+  'cic. off.': 'work:cicero/de-officiis',
+  'boeth. cons.': 'work:boethius/consolatio-philosophiae',
+  'aug. civ.': 'work:augustine/de-civitate-dei',
+  'aug. conf.': 'work:augustine/confessiones',
+  'aug. trin.': 'work:augustine/de-trinitate',
+  'thom. st': 'work:thomas-aquinas/summa-theologiae',
+  'aqu. st': 'work:thomas-aquinas/summa-theologiae',
+  'st': 'work:thomas-aquinas/summa-theologiae',
+  'thom. scg': 'work:thomas-aquinas/summa-contra-gentiles',
+  'scg': 'work:thomas-aquinas/summa-contra-gentiles',
+  'avic. shifa': 'work:ibn-sina/kitab-al-shifa',
+  'avic. isharat': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+  'ghaz. tahafut': 'work:al-ghazali/tahafut-al-falasifa',
+  'averr. tt': 'work:ibn-rushd/tahafut-al-tahafut',
+  'maim. guide': 'work:maimonides/guide-for-the-perplexed',
+  'maim. mt': 'work:maimonides/mishneh-torah',
+  'ys': 'work:patanjali/yogasutra',
+  'bsb': 'work:shankara/brahmasutrabhashya',
+  'mmk': 'work:nagarjuna/mulamadhyamakakarika',
+  'krv': 'work:kant/kritik-der-reinen-vernunft',
+};
+
+/// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
+/// `Cic. Tusc.`, `Thom. ST`, `Maim. Guide`, `YS`, `BSB`) to a canonical
+/// `SCH-04` [ScholarlyWorkRecord.id], or `null` if no verified match exists
+/// (`SCH-08 × SCH-04`).
+String? resolveCitationWorkId(HistoricalDictionaryCitation citation) {
+  final raw = citation.work.trim().replaceAll(RegExp(r'\s+'), ' ');
+  if (raw.isEmpty) return null;
+  final lower = raw.toLowerCase();
+  final direct = _citationWorkAbbreviations[lower] ?? _citationWorkAbbreviations['$lower.'];
+  if (direct != null) {
+    return lookupScholarlyWork(direct)?.id;
+  }
+  return lookupScholarlyWork(raw)?.id;
+}
 
 /// Extracts candidate primary-source citations embedded inside raw historical
 /// dictionary prose when explicit `sense` annotations are absent (`SCH-08`).

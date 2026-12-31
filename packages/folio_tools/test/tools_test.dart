@@ -3038,6 +3038,27 @@ void main() {
       expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
       expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
       expect(dipCmd.show(dipRes), contains('quod est tamen'));
+
+      // SCH-08 × SCH-04: folio historical-dict filters by language and resolves inline citations.
+      final hdCmd = commands.firstWhere((c) => c.name == 'historical-dict');
+      final hdFiltered = await hdCmd.run(lib, {'language': 'la', 'target_language': 'de'});
+      expect(
+        (hdFiltered['dictionaries']! as List).cast<Map<String, Object?>>().map((d) => d['id']),
+        containsAll(['georges', 'georges-1843']),
+      );
+      final hdCites = await hdCmd.run(lib, {
+        'citations': 'See Arist. Metaph. 1028a; Porph. Isag. 2.15; BSB II.2.31.',
+      });
+      final extracted = (hdCites['extractedCitations']! as List).cast<Map<String, Object?>>();
+      expect(
+        extracted.map((c) => c['canonicalWorkId']),
+        containsAll([
+          'work:aristotle/metaphysics',
+          'work:porphyry/isagoge',
+          'work:shankara/brahmasutrabhashya',
+        ]),
+      );
+      expect(hdCmd.show(hdCites), contains('→ work:porphyry/isagoge'));
     },
   );
 

@@ -138,12 +138,12 @@ void main() {
   const fixture = String.fromEnvironment('GEORGES_PASSAGES_BASE64');
   if (fixture.isNotEmpty) {
     final cases = (jsonDecode(utf8.decode(base64Decode(fixture))) as List).cast<Json>();
-    test('Clementine sample includes both candidate errors and confirmed matches', () {
+    test('Passage sample includes both candidate errors and confirmed matches', () {
       expect(cases.where((row) => row['category'] == 'mismatch'), isNotEmpty);
       expect(cases.where((row) => row['matched'] == true), isNotEmpty);
     });
     for (final row in cases) {
-      testWidgets('Clementine target ${row['ref']}', (tester) async {
+      testWidgets('Passage target ${row['ref']}', (tester) async {
         final token = row['token'] as Json;
         final word = token['text'] as String;
         await _open(tester, _Offline(), row['text'] as String, 0, focusWord: word);
