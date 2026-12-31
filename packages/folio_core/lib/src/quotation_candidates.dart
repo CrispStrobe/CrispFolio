@@ -203,6 +203,7 @@ List<QuotationCandidate> extractQuotationCandidates(
   Pack source, {
   int minSharedTokens = 4,
   int maxCandidates = 200,
+  bool stripSemiticProclitics = false,
 }) {
   if (minSharedTokens < 2 || citing.passageCount == 0 || source.passageCount == 0) {
     return const [];
@@ -216,7 +217,10 @@ List<QuotationCandidate> extractQuotationCandidates(
   final index = <String, List<(int passage, int offset)>>{};
   for (var sp = 0; sp < source.passageCount; sp++) {
     final sStart = source.start(sp), sEnd = source.end(sp);
-    final tokens = [for (var t = sStart; t < sEnd; t++) _normToken(sourceText.value(t), lang)];
+    final tokens = [
+      for (var t = sStart; t < sEnd; t++)
+        _normToken(sourceText.value(t), lang, stripSemiticProclitics: stripSemiticProclitics),
+    ];
     sourceFolded.add(tokens);
     if (tokens.length < minSharedTokens) continue;
     for (var i = 0; i <= tokens.length - minSharedTokens; i++) {
@@ -233,7 +237,10 @@ List<QuotationCandidate> extractQuotationCandidates(
 
   for (var cp = 0; cp < citing.passageCount && results.length < maxCandidates; cp++) {
     final cStart = citing.start(cp), cEnd = citing.end(cp);
-    final cTokens = [for (var t = cStart; t < cEnd; t++) _normToken(citingText.value(t), lang)];
+    final cTokens = [
+      for (var t = cStart; t < cEnd; t++)
+        _normToken(citingText.value(t), lang, stripSemiticProclitics: stripSemiticProclitics),
+    ];
     if (cTokens.length < minSharedTokens) continue;
 
     // Track best longest contiguous match per source passage.
@@ -606,6 +613,7 @@ QuotationBenchmarkReport runQuotationBenchmark(
   List<QuotationBenchmarkPanel> panels, {
   int minSharedTokens = 4,
   int maxCandidatesPerPanel = 500,
+  bool stripSemiticProclitics = false,
 }) {
   final results = <QuotationBenchmarkPanelResult>[];
   var tp = 0;
@@ -622,6 +630,7 @@ QuotationBenchmarkReport runQuotationBenchmark(
       panel.source,
       minSharedTokens: minSharedTokens,
       maxCandidates: maxCandidatesPerPanel,
+      stripSemiticProclitics: stripSemiticProclitics,
     );
     final eval = evaluateQuotationCandidates(candidates, panel.gold);
     results.add(
@@ -656,6 +665,25 @@ QuotationBenchmarkReport runQuotationBenchmark(
   );
 }
 
-String _normToken(String token, String lang) => fold(token.replaceAll(_nonWord, ''), lang).trim();
+String _normToken(String token, String lang, {bool stripSemiticProclitics = false}) {
+  var folded = fold(token.replaceAll(_nonWord, ''), lang).trim();
+  if (!stripSemiticProclitics || folded.length < 4) return folded;
+  final base = lang.toLowerCase().split(RegExp(r'[-_]')).first;
+  if (base == 'ar' || base == 'arb' || base == 'ara') {
+    const prefixes = {'و', 'ف', 'ب', 'ك', 'ل'};
+    if (folded.startsWith('لل') && folded.length >= 4) {
+      return 'ال${folded.substring(2)}';
+    }
+    if (prefixes.contains(folded[0]) && folded.length >= 4) {
+      return folded.substring(1);
+    }
+  } else if (base == 'he' || base == 'hbo' || base == 'heb' || base == 'jrb') {
+    const prefixes = {'ו', 'ב', 'כ', 'ל', 'מ', 'ש'};
+    if (prefixes.contains(folded[0]) && folded.length >= 4) {
+      return folded.substring(1);
+    }
+  }
+  return folded;
+}
 
 final _nonWord = RegExp(r'[^\p{L}\p{N}]+', unicode: true);

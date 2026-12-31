@@ -388,6 +388,124 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     sourceUrl: 'https://github.com/bradystephenson/bible-data',
     aliases: ['Nave', "Nave's Topical Bible"],
   ),
+  HistoricalDictionaryEdition(
+    id: 'steingass-fa',
+    title: 'A Comprehensive Persian-English Dictionary',
+    author: 'Francis Joseph Steingass',
+    edition: 'London: Routledge & Kegan Paul, 1892',
+    publicationYear: '1892',
+    sourceLanguage: 'fa',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Francis Joseph Steingass (1892). Print edition only.',
+    sourceUrl: 'https://dsal.uchicago.edu/dictionaries/steingass/',
+    aliases: ['Steingass Persian', 'Steingass 1892'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'steingass-ar',
+    title: 'The Student’s Arabic-English Dictionary',
+    author: 'Francis Joseph Steingass',
+    edition: 'London: W. H. Allen, 1884',
+    publicationYear: '1884',
+    sourceLanguage: 'ar',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Francis Joseph Steingass (1884). Print edition only.',
+    sourceUrl: 'https://archive.org/details/studentsarabicen00steiuoft',
+    aliases: ['Steingass Arabic', 'Steingass 1884'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'wahrmund-ar',
+    title: 'Handwörterbuch der neu-arabischen und deutschen Sprache',
+    author: 'Adolf Wahrmund',
+    edition: '2nd ed., Giessen: J. Ricker, 1887',
+    publicationYear: '1887',
+    sourceLanguage: 'ar',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Adolf Wahrmund (1887). Print edition only.',
+    sourceUrl: 'https://archive.org/details/handwrterbuchder01wahruoft',
+    aliases: ['Wahrmund', 'Wahrmund 1887'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'payne-smith-syc',
+    title: 'A Compendious Syriac Dictionary',
+    author: 'Robert Payne Smith & Jessie Payne Margoliouth',
+    edition: 'Oxford: Clarendon Press, 1903',
+    publicationYear: '1903',
+    sourceLanguage: 'syc',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'J. Payne Smith (Mrs. Margoliouth), Oxford 1903. Print edition only.',
+    sourceUrl: 'https://archive.org/details/compendioussyria00smituoft',
+    aliases: ['Payne Smith', 'Margoliouth', 'CSD'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'monier-williams-sa',
+    title: 'A Sanskrit-English Dictionary',
+    author: 'Monier Monier-Williams',
+    edition: 'New ed., Oxford: Clarendon Press, 1899',
+    publicationYear: '1899',
+    sourceLanguage: 'sa',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Monier Monier-Williams (1899), Cologne Digital Sanskrit Dictionaries (CDSL)',
+    sourceUrl: 'https://www.sanskrit-lexicon.uni-koeln.de/scans/MWScan/',
+    aliases: ['Monier-Williams', 'MW', 'MW99'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'gesenius-buhl',
+    title: 'Hebräisches und aramäisches Handwörterbuch über das Alte Testament',
+    author: 'Wilhelm Gesenius & Frants Buhl',
+    edition: '16th ed., Leipzig: F. C. W. Vogel, 1915',
+    publicationYear: '1915',
+    sourceLanguage: 'hbo',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Wilhelm Gesenius & Frants Buhl (1915). Print edition only.',
+    sourceUrl: 'https://archive.org/details/hebraischesundar00gese',
+    aliases: ['Gesenius', 'Gesenius-Buhl', 'Gesenius 1915'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'jastrow',
+    title:
+        'A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature',
+    author: 'Marcus Jastrow',
+    edition: 'London: Luzac / New York: Putnam, 1903',
+    publicationYear: '1903',
+    sourceLanguage: 'he',
+    targetLanguage: 'en',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Marcus Jastrow (1903). Print edition only.',
+    sourceUrl: 'https://archive.org/details/dictionaryoftarg01jast',
+    aliases: ['Jastrow', 'Jastrow 1903'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'thayer',
+    title: 'A Greek-English Lexicon of the New Testament',
+    author: 'Joseph Henry Thayer (after C. G. Wilke & C. L. W. Grimm)',
+    edition: 'Corrected ed., New York: Harper & Brothers, 1889',
+    publicationYear: '1889',
+    sourceLanguage: 'grc',
+    targetLanguage: 'en',
+    licence: 'CC0-1.0',
+    attribution: 'Joseph Henry Thayer (1889), public domain',
+    sourceUrl: 'https://archive.org/details/greekenglishlexi00thayuoft',
+    aliases: ['Thayer', 'Thayer 1889', 'Grimm-Thayer'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'grimm-dwb',
+    title: 'Deutsches Wörterbuch',
+    author: 'Jacob Grimm & Wilhelm Grimm',
+    edition: 'Leipzig: S. Hirzel, 1854–1961 (Digitalisierte Fassung Trier)',
+    publicationYear: '1854',
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution: 'Jacob & Wilhelm Grimm, Deutsches Wörterbuch (1854–1961), Wörterbuchnetz Trier',
+    sourceUrl: 'https://woerterbuchnetz.de/?sigle=DWB',
+    aliases: ['Grimm', 'DWB', 'Deutsches Wörterbuch'],
+  ),
 ];
 
 /// Looks up a historical dictionary edition record by ID, title, or alias.
@@ -557,7 +675,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
       final def = (a.data['definition'] ?? a.data['text'] ?? gloss).trim();
       final domain = (a.data['domain'] ?? '').trim();
       final citeRaw = (a.data['citation'] ?? a.data['citations'] ?? '').trim();
-      final citations = _parseCitations(citeRaw, edition: edition);
+      final citations = parseHistoricalDictionaryCitations(citeRaw, edition: edition);
       final statusRaw = (a.data['status'] ?? '').trim().toLowerCase();
       final status = switch (statusRaw) {
         'reviewed' || 'verified' => DictionarySenseStatus.reviewed,
@@ -579,12 +697,16 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
     final articleText = dictionary.passageText(p).trim();
     if (senses.isEmpty) {
       final gloss = (glossLayer?.value(start) ?? '').trim();
+      final extractedCitations = extractInlineDictionaryCitations(articleText, edition: edition);
       senses.add(
         HistoricalDictionarySense(
           id: '1',
           definition: articleText,
           gloss: gloss,
-          status: DictionarySenseStatus.editorial,
+          citations: extractedCitations,
+          status: extractedCitations.isEmpty
+              ? DictionarySenseStatus.editorial
+              : DictionarySenseStatus.candidate,
         ),
       );
     }
@@ -611,7 +733,12 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
   return results;
 }
 
-List<HistoricalDictionaryCitation> _parseCitations(String raw, {required String edition}) {
+/// Parses semicolon-delimited citation annotations (either `work|ref|quote` or
+/// `Author Work ref`) from a historical dictionary `sense` annotation (`SCH-08`).
+List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
+  String raw, {
+  String edition = '',
+}) {
   if (raw.isEmpty) return const [];
   final out = <HistoricalDictionaryCitation>[];
   for (final piece in raw.split(';')) {
@@ -639,6 +766,33 @@ List<HistoricalDictionaryCitation> _parseCitations(String raw, {required String 
         out.add(HistoricalDictionaryCitation(work: trimmed, ref: '', edition: edition));
       }
     }
+  }
+  return out;
+}
+
+final _inlineCitationPattern = RegExp(
+  r'\b('
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo)\.(?:\s+[A-Z][a-zA-Z]+\.)?'
+  r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|ST)'
+  r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
+);
+
+/// Extracts candidate primary-source citations embedded inside raw historical
+/// dictionary prose when explicit `sense` annotations are absent (`SCH-08`).
+List<HistoricalDictionaryCitation> extractInlineDictionaryCitations(
+  String articleText, {
+  String edition = '',
+}) {
+  if (articleText.isEmpty) return const [];
+  final out = <HistoricalDictionaryCitation>[];
+  final seen = <String>{};
+  for (final m in _inlineCitationPattern.allMatches(articleText)) {
+    final work = m.group(1)!.trim();
+    final ref = m.group(2)!.trim();
+    final key = '$work|$ref';
+    if (!seen.add(key)) continue;
+    out.add(HistoricalDictionaryCitation(work: work, ref: ref, edition: edition));
   }
   return out;
 }

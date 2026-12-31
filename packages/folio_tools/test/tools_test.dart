@@ -2996,6 +2996,19 @@ void main() {
       expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
       expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
       expect(cmd.show(ankiDeck), contains('grc-ar'));
+
+      // SCH-10 × SCH-03: folio reception --trace=yes --terms maps concepts across the reception chain.
+      final recCmd = commands.firstWhere((c) => c.name == 'reception');
+      final recRes = await recCmd.run(lib, {
+        'query': 'work:aristotle/de-anima',
+        'trace': 'yes',
+        'reviewed': 'yes',
+        'terms': 'active intellect',
+      });
+      final bridge = recRes['terminologyBridge']! as Map<String, Object?>;
+      expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
+      expect(recCmd.show(recRes), contains('Terminology bridge'));
+      expect(recCmd.show(recRes), contains('العقل الفعّال'));
     },
   );
 
