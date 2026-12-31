@@ -236,5 +236,62 @@ void main() {
       expect(g2.nodesWithFeature('typ', 'WayX', type: 'clause'), hasLength(1));
       expect(g2.edgesIn('dep', 2).single.value, 'subj');
     });
+
+    test('search_graph resolves CAT-07 named and inline search scopes', () async {
+      final latinPb = PackBuilder(
+        PackInfo(
+          id: 'latin-plain',
+          title: 'Latin Plain Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      latinPb.passage('1');
+      latinPb.token('arma', after: ' ');
+      latinPb.token('virumque', after: ' ');
+      final latinPack = Pack.open(latinPb.build());
+
+      final store = SearchScopeStore();
+      store.upsertScope(
+        SearchScope(
+          id: 'hebrew-study',
+          name: 'Hebrew Study',
+          editionIds: const ['bhsa-demo', 'latin-plain'],
+        ),
+      );
+      final scopedServer = McpServer(MemoryLibrary([pack, latinPack], searchScopes: store));
+
+      // Saved named scope spanning both editions: matches bhsa-demo and cleanly skips latin-plain
+      // (which lacks the 'clause' node type).
+      final bySaved = await _rpc(scopedServer, 'tools/call', {
+        'name': 'search_graph',
+        'arguments': {
+          'text': 'scope:hebrew-study',
+          'query': 'clause\n  word sp=verb',
+          'count_only': 'yes',
+        },
+      });
+      final savedBody = (bySaved['result']! as Json)['structuredContent']! as Json;
+      expect((savedBody['scope']! as Json)['scopeName'], 'Hebrew Study');
+      final results = (savedBody['results']! as List).cast<Json>();
+      expect(results, hasLength(1));
+      expect(results.single['totalMatches'], 1);
+      expect(
+        (savedBody['skipped']! as Json)['latin-plain'],
+        contains('Unknown node type "clause"'),
+      );
+
+      // Inline facet scope (lang:hbo) selects only bhsa-demo with nothing skipped.
+      final byInline = await _rpc(scopedServer, 'tools/call', {
+        'name': 'search_graph',
+        'arguments': {'text': 'scope:lang:hbo', 'query': 'clause typ=WayX', 'count_only': 'yes'},
+      });
+      final inlineBody = (byInline['result']! as Json)['structuredContent']! as Json;
+      expect((inlineBody['results']! as List), hasLength(1));
+      expect(((inlineBody['results']! as List).first as Json)['totalMatches'], 1);
+      expect(inlineBody.containsKey('skipped'), isFalse);
+    });
   });
 }
