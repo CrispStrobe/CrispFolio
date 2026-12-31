@@ -41,8 +41,8 @@ import warnings.
 ## Next transmission witness
 
 Jacob Anatoli's Hebrew translation of Averroes's *Middle Commentary on De
-interpretatione* would add a third reading language to the pair already in
-CrispFolio. The Arabic and William of Luna Latin editions have 68 verified
+interpretatione* is the source of the [Hebrew manuscript pilot](witnesses/anatoli-munich-32v.xml).
+The Arabic and William of Luna Latin editions in CrispFolio have 68 verified
 ranges. The first runs from Latin `1.1.1` to `1.1.2`, with Arabic
 `1.1.head1` to `1.1.2` and cited Arabic pages 57–58. After installing both editions, use the
 [Arabic–Latin reader link](https://crispstrobe.github.io/CrispFolio/#/read/alcorpus-aver-mcint.la,alcorpus-aver-mcint.ar/1.1.1?parallel=1.1.head1)
@@ -58,11 +58,18 @@ supercommentaries. [Penn LJS 229](https://colenda.library.upenn.edu/catalog/8143
 is a witness to an anonymous supercommentary and records a different
 relationship to the Arabic work. [Mahadurot](https://mahadurot.com/) lists
 Farissol's commentary as an in-progress critical edition. These findings
-supply bibliographic leads. No redistributable edited Hebrew e-text or
-reviewed Hebrew passage coordinates were available in these sources.
+supply bibliographic leads for finding further Hebrew witnesses.
 
 ### Hebrew folio and edition review
 
+- [Munich, Bayerische Staatsbibliothek, Cod. hebr. 106](https://opacplus.bsb-muenchen.de/title/BV040215341)
+  names Anatoli as translator. The [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/manifest)
+  credits München, Bayerische Staatsbibliothek and marks the scans with
+  [Public Domain Mark 1.0](https://creativecommons.org/publicdomain/mark/1.0/).
+  [Canvas 70](https://www.digitale-sammlungen.de/en/view/bsb00095513?page=70)
+  is f. 32v. The pilot starts at `ונאמר שהתיבות` in the right column and
+  ends at `בטבע לכל` near the top of the left column. The TEI records
+  that column transition and the physical line breaks.
 - [Vatican Library, Urb. ebr. 37](https://digi.vatlib.it/view/MSS_Urb.ebr.37)
   is a securely identified mid-fourteenth-century witness. The
   [Vatican Hebrew manuscript catalogue, p. 622](https://www.nli.org.il/media/26037/vaticanhebmss.pdf#page=650)
@@ -91,25 +98,22 @@ gli Studi Orientali*, vol. II (1874), pp. 234–267.
 [Steinschneider, p. 61 n. 116](https://archive.org/details/diehebraeischenu01stei)
 locates the excerpt on pp. 5–9 of the separately paginated continuation.
 The [Lasinio bibliography](https://www.treccani.it/enciclopedia/fausto-lasinio_%28Dizionario-Biografico%29/)
-confirms that these studies include Arabic and Hebrew excerpts. Ask for
-the title page and the article in the 1874 volume, then verify which
-Hebrew lines the printing contains before transcribing it. The
+confirms that these studies include Arabic and Hebrew excerpts. The
 [ZDB holdings record](https://zdb-katalog.de/title.xhtml?idn=015346757)
 lists the second volume at Heidelberg UB (E 36), Göttingen SUB
 (8 H AS I, 229) and Leipzig UB (Orient.Lit.899-em). Heidelberg handles
 scan inquiries through its [digitisation department](https://www.ub.uni-heidelberg.de/en/ueber-uns/funktionsbereiche/digitalisierung?overlay=contact).
-Only catalogue and bibliographic evidence has been obtained for the
-printed excerpt. A scan and a checked transcription are pending.
+The exact printed Hebrew lines still need to be located. The print is a
+candidate for checking the Munich transcription.
 
 The pilot's Arabic and Latin anchor is
 [passage `1.1.2` in both editions](https://crispstrobe.github.io/CrispFolio/#/read/alcorpus-aver-mcint.la,alcorpus-aver-mcint.ar/1.1.2?parallel=1.1.2).
-The passage around Aristotle 16a3–8 appears on Cairo p. 57, lines 7–13,
-and Hissette pp. 1–2, lines 6–15. In both editions the enclosing
-paragraph continues beyond the Cairo p. 58 boundary, into the discussion
-of what belongs to *De anima*. The first closed Arabic–Latin range ends
-at that boundary. The pinned corpus
+The Hebrew selection corresponds to Cairo p. 57, lines 7–13, ending at
+`بالطبع للجميع`, and Hissette pp. 1–2, lines 6–15, ending at `naturam omnibus`.
+In both editions the enclosing paragraph continues with the discussion
+of what belongs to *De anima*. The Cairo p. 58 boundary falls inside that
+discussion and ends the first closed Arabic–Latin range. The pinned corpus
 replay verified the byte count, SHA-256 and embedded licence of all 209
 TEI sources (80,540,322 bytes) and reproduced the 68 Averroes page-label
-pairs. The pilot has an Arabic–Latin reader anchor and a scholarly
-Hebrew folio reference. A Hebrew reader range still requires verified
-Hebrew text and edition-specific addresses.
+pairs. The TEI opens through the reader's local import as `32v.1`.
+Collation against a second Hebrew witness is pending.
