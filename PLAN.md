@@ -29,6 +29,8 @@ weights or network access. Preserve supplied readings, user choices and original
 spelling. Use independently licensed code for the shared package. Keep Folio-only
 edition rules in the reader until a shared replacement demonstrates parity.
 
+- [ ] **NLP-10** Audit competing Latin candidates by feature and lemma. Expose compatible additional readings in word study while preserving the original first choice and supplied grammar. Measure added coverage, ambiguity and first-choice changes on the six development corpora. Test on the VM and in Chromium.
+
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
 - [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
