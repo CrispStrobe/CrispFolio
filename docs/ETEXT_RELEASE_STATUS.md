@@ -70,6 +70,18 @@ supply bibliographic leads for finding further Hebrew witnesses.
   is f. 32v. The pilot starts at `ונאמר שהתיבות` in the right column and
   ends at `בטבע לכל` near the top of the left column. The TEI records
   that column transition and the physical line breaks.
+- [Munich, Bayerische Staatsbibliothek, Cod. hebr. 64, f. 129r](https://www.digitale-sammlungen.de/en/view/bsb00095509?page=263)
+  contains the same passage from `ונאמר` through `בטבע לכל` in lines 4–13
+  of the main text.
+  The [manuscript description](https://cja.huji.ac.il/browser.php?id=21343&mode=set)
+  identifies Anatoli's translation in the miscellany. The
+  [IIIF manifest](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/manifest)
+  marks the scans with Public Domain Mark 1.0. The comparison used
+  [canvas 263](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/263),
+  image SHA-256 `6c0d56f5cb09e7947cc0b00bae03e5b767356ef9c3a11a8c8ca278767cbca2d4`.
+  Cod. hebr. 64 places `תחלה` before `מורות` at the start and repeats
+  `הם אחדים בעצמם` after `אשר בנפש` in the clause about existing things.
+  The pilot retains Cod. hebr. 106's wording.
 - [Vatican Library, Urb. ebr. 37](https://digi.vatlib.it/view/MSS_Urb.ebr.37)
   is a securely identified mid-fourteenth-century witness. The
   [Vatican Hebrew manuscript catalogue, p. 622](https://www.nli.org.il/media/26037/vaticanhebmss.pdf#page=650)
@@ -116,4 +128,3 @@ discussion and ends the first closed Arabic–Latin range. The pinned corpus
 replay verified the byte count, SHA-256 and embedded licence of all 209
 TEI sources (80,540,322 bytes) and reproduced the 68 Averroes page-label
 pairs. The TEI opens through the reader's local import as `32v.1`.
-Collation against a second Hebrew witness is pending.
