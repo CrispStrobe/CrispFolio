@@ -19,6 +19,7 @@ const importFormats = {
   'tei': 'TEI XML, also dictionaries',
   'alto': 'ALTO XML (OCR/HTR)',
   'page': 'PAGE XML (HTR)',
+  'witness-ocr': 'Witness OCR job result',
   'lector': 'Lector Markdown (OCR/HTR)',
   'stardict': 'Dictionary (StarDict)',
   'dictan': 'Dictionary (Dictan .fdb)',

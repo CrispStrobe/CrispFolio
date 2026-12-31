@@ -44,6 +44,7 @@ export 'src/services.dart';
 export 'src/text_translation.dart';
 export 'src/translation.dart';
 export 'src/version.dart';
+export 'src/witness_ocr.dart';
 export 'src/whole_texts.dart' show Listener, machinesFor, placesOf;
 export 'src/parallel_navigation.dart';
 export 'src/parallel_history.dart';

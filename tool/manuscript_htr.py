@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run RTL Kraken manuscript HTR from a pinned page map or fetch-iiif inventory."""
+"""Run Kraken manuscript HTR from a pinned page map or fetch-iiif inventory."""
 
 import argparse
 import base64
@@ -75,7 +75,7 @@ def line_report(primary, alternative, cutoff):
 
 
 class Kraken:
-    def __init__(self, models, layout, device, threads):
+    def __init__(self, models, layout, device, threads, direction="rtl"):
         from kraken import binarization, serialization
         from PIL import Image
         import torch
@@ -84,6 +84,8 @@ class Kraken:
         self.image = Image
         self.binarize = binarization.nlbin
         self.serialize = serialization.serialize
+        text_direction = "horizontal-rl" if direction == "rtl" else "horizontal-lr"
+        bidi = "R" if direction == "rtl" else "L"
         major = int(importlib.metadata.version("kraken").split(".")[0])
         if major >= 7:
             from kraken.configs import RecognitionInferenceConfig, SegmentationInferenceConfig
@@ -95,9 +97,9 @@ class Kraken:
             if layout:
                 segmenter = SegmentationTaskModel.load_model(layout)
                 self.segment = partial(segmenter.predict, config=SegmentationInferenceConfig(
-                    text_direction="horizontal-rl", raise_on_error=True, **settings,
+                    text_direction=text_direction, raise_on_error=True, **settings,
                 ))
-            cfg = RecognitionInferenceConfig(bidi_reordering="R", num_line_workers=0, **settings)
+            cfg = RecognitionInferenceConfig(bidi_reordering=bidi, num_line_workers=0, **settings)
             networks = [RecognitionTaskModel.load_model(model) for model in models]
             self.recognizers = [(net.one_channel_mode, partial(net.predict, config=cfg))
                                 for net in networks]
@@ -107,10 +109,10 @@ class Kraken:
 
             if layout:
                 segmenter = vgsl.TorchVGSLModel.load_model(layout)
-                self.segment = partial(blla.segment, text_direction="horizontal-rl", model=segmenter,
+                self.segment = partial(blla.segment, text_direction=text_direction, model=segmenter,
                                        device=device, raise_on_error=True)
             networks = [kraken_models.load_any(model, device=device) for model in models]
-            self.recognizers = [(net.nn.one_channel_mode, partial(rpred.rpred, net, bidi_reordering="R"))
+            self.recognizers = [(net.nn.one_channel_mode, partial(rpred.rpred, net, bidi_reordering=bidi))
                                 for net in networks]
 
     def recognize(self, raw, filename, cutoff, layout_xml):
@@ -127,11 +129,12 @@ class Kraken:
             layout = self.segment(im)
         if not layout.lines:
             raise ValueError("No baselines detected")
-        # All recognizers see the same layout and line IDs in logical RTL order.
-        layout = dataclasses.replace(layout, lines=[
-            dataclasses.replace(line, id=f"l{index:04}")
-            for index, line in enumerate(layout.lines, 1)
-        ])
+        # A reviewed XML already has stable IDs that can be cited across reruns.
+        if not layout_xml:
+            layout = dataclasses.replace(layout, lines=[
+                dataclasses.replace(line, id=f"l{index:04}")
+                for index, line in enumerate(layout.lines, 1)
+            ])
         binary = self.binarize(im) if any(mode == "1" for mode, _ in self.recognizers) else None
         readings = [list(predict(binary if mode == "1" else im, layout))
                     for mode, predict in self.recognizers]
@@ -278,6 +281,7 @@ def main():
     parser.add_argument("--layout", type=Path, help="Kraken baseline model for pages without layout_xml")
     parser.add_argument("--device", default="cpu")
     parser.add_argument("--threads", type=int, default=2)
+    parser.add_argument("--direction", choices=("ltr", "rtl"), default="rtl")
     parser.add_argument("--review-confidence", type=float, default=0.8)
     parser.add_argument("--start", type=int, default=1, help="1-based position in manifest order")
     parser.add_argument("--limit", type=int, help="maximum number of pages in this shard")
@@ -305,13 +309,15 @@ def main():
         "models": [{"file": p.name, "sha256": digest(p)} for p in recognition_models],
         "review_confidence": args.review_confidence,
     }
+    if args.direction != "rtl":
+        config["direction"] = args.direction
     args.out.mkdir(parents=True, exist_ok=True)
     engine = None
 
     def recognize(raw, filename, cutoff, layout_xml):
         nonlocal engine
         if engine is None:
-            engine = Kraken(recognition_models, args.layout, args.device, args.threads)
+            engine = Kraken(recognition_models, args.layout, args.device, args.threads, args.direction)
         return engine.recognize(raw, filename, cutoff, layout_xml)
 
     failures = 0

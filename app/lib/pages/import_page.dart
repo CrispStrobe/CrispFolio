@@ -42,9 +42,16 @@ class ImportSnapshot implements Library {
 
 /// Turns files of the user into texts on the shelf.
 class ImportPage extends StatefulWidget {
-  const ImportPage({super.key, this.format = 'auto', this.ayah, this.parallel});
+  const ImportPage({
+    super.key,
+    this.format = 'auto',
+    this.ayah,
+    this.parallel,
+    this.initialFiles = const [],
+  });
   final String format;
   final String? ayah, parallel;
+  final List<UserFile> initialFiles;
 
   @override
   State<ImportPage> createState() => _ImportPageState();
@@ -55,7 +62,7 @@ class _ImportPageState extends State<ImportPage> {
   final _title = TextEditingController(),
       _author = TextEditingController(),
       _credit = TextEditingController();
-  List<UserFile> _files = const [];
+  late List<UserFile> _files = widget.initialFiles;
   Map<String, Map<String, String>>? _manifest;
   String? _error, _entities, _codes, _footnotes;
   late String _format = widget.format;
@@ -98,8 +105,9 @@ class _ImportPageState extends State<ImportPage> {
       );
       return;
     }
-    final files = unzipped([for (final f in picked) (name: f.name, bytes: await f.readAsBytes())])
-        .toList();
+    final files = unzipped([
+      for (final f in picked) (name: f.name, bytes: await f.readAsBytes()),
+    ]).toList();
     if (!mounted) return;
     setState(() {
       _files = files;
@@ -338,9 +346,9 @@ class _ImportPageState extends State<ImportPage> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              onPressed: () =>
-                  Navigator.of(context)
-                      .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
+              onPressed: () => Navigator.of(
+                context,
+              ).push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
               icon: const Icon(Icons.document_scanner_outlined),
               label: Text(tr('Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP')),
             ),

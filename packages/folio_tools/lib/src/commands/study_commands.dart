@@ -655,6 +655,7 @@ final List<Command> _studyCommands = [
       _text,
       Param('witness', 'Id of the second witness or edition to compare against', required: true),
       Param('ref', 'Only this passage or chapter in both texts; without it, the whole texts'),
+      Param('witness_ref', 'Reference of the corresponding passage in the second witness'),
       Param('layer', 'Layer to collate: text or edition', fallback: 'text'),
       Param('witness_layer', 'Layer of the witness if different from layer'),
       Param('spelling', 'Include spelling-only differences: yes or no', fallback: 'yes'),

@@ -80,7 +80,42 @@ def words(line):
             for node in line.iter() if node.get('class') == 'ocrx_word' and BOX.search(node.get('title', ''))]
 
 
-def crop_page(witness, scan, files):
+def repeated_gutters(lines, width, height):
+    """Find persistent gaps with substantial text to either side on the same row."""
+    bands = {}
+    for line in lines:
+        for (x0, y0, x1, y1), _ in words(line):
+            if 0.1 * height < y0 < 0.9 * height:
+                bands.setdefault(round((y0 + y1) / (0.024 * height)), []).append((x0, x1))
+    support = [0] * 100
+    usable = 0
+    for band in bands.values():
+        if len(band) < 6:
+            continue
+        band.sort()
+        if band[-1][1] - band[0][0] < width * 0.50:
+            continue
+        usable += 1
+        for (_, right), (left, _) in zip(band[2:-3], band[3:-2]):
+            if 0.028 * width < left - right < 0.18 * width:
+                for position in range(max(20, ceil(right / width * 100)), min(81, floor(left / width * 100))):
+                    support[position] += 1
+    threshold = max(8, ceil(0.48 * usable))
+    runs = []
+    for position, hits in enumerate(support):
+        if hits >= threshold:
+            if not runs or runs[-1][-1] != position - 1:
+                runs.append([])
+            runs[-1].append(position)
+    peaks = sorted((max(support[i] for i in run), median(run) / 100) for run in runs if len(run) >= 2)
+    result = []
+    for _, position in reversed(peaks):
+        if all(abs(position - other) >= 0.16 for other in result):
+            result.append(position)
+    return tuple(sorted(result[:2]))
+
+
+def crop_page(witness, scan, files, layout_mode='pilot', diagnostics=None):
     image, hocr, origin = files
     root = ET.parse(hocr)
     page = next(node for node in root.iter() if node.get('class') == 'ocr_page')
@@ -95,6 +130,8 @@ def crop_page(witness, scan, files):
     else:
         left, right, first = 0, width, 0
     gutters = BAMBERG_INDEX_GUTTERS.get(scan, ()) if witness == 'bsb11396763' else ()
+    if layout_mode == 'adaptive' and not gutters:
+        gutters = repeated_gutters(lines, width, height)
     rows = []
     with image.open('rb') as binary:
         image_sha = file_digest(binary, 'sha256').hexdigest()
@@ -135,6 +172,20 @@ def crop_page(witness, scan, files):
                 rows.append(dict(id=key, bbox=coords, region=region, scan=scan,
                                  layout=origin, library_ocr=' '.join(t for _, t in grouped)))
     rows.sort(key=lambda row: (row['bbox'][1], row['bbox'][0]))
+    if diagnostics is not None:
+        body = [r for r in rows if r['region'] == 'body']
+        steps = [b['bbox'][1] - a['bbox'][1] for a, b in zip(body, body[1:])
+                 if b['bbox'][1] > a['bbox'][1]]
+        typical = median(steps) if steps else 0
+        diagnostics.update(
+            gutters=list(gutters), detected_lines=len(lines), cropped_lines=len(rows),
+            flags=[
+                *(['no-lines'] if not rows else []),
+                *(['lines-without-crops'] if len(rows) < len(lines) * 0.9 else []),
+                *(['large-body-line-gap'] if len(steps) >= 12 and max(steps) > 2.8 * typical else []),
+                *(['multiple-columns'] if gutters else []),
+            ],
+        )
     return rows, image_sha, image_size
 
 
@@ -164,6 +215,8 @@ def main():
     parser.add_argument('--output', default='stock')
     parser.add_argument('--line-batch-size', type=int, default=8)
     parser.add_argument('--batch-pages', type=int, default=12)
+    parser.add_argument('--device', default='cuda:0')
+    parser.add_argument('--layout-mode', choices=('pilot', 'adaptive'), default='pilot')
     parser.add_argument('witness_ranges', nargs='+', help='MDZ id:first:last, inclusive')
     args = parser.parse_args()
     root = args.root.resolve()
@@ -174,7 +227,7 @@ def main():
     with weights.open('rb') as stream:
         model_sha = file_digest(stream, 'sha256').hexdigest()
     model = RecognitionTaskModel.load_model(weights)
-    accelerator, devices = to_ptl_device('cuda:0')
+    accelerator, devices = to_ptl_device(args.device)
     config = model.resolve_config(RecognitionInferenceConfig(accelerator=accelerator, device=devices,
         batch_size=args.line_batch_size, num_line_workers=0, bidi_reordering='L'))
     model.net.prepare_for_inference(config)
@@ -182,8 +235,16 @@ def main():
         witness, first, last = interval.split(':')
         destination = output / witness
         destination.mkdir(exist_ok=True)
-        pages = [scan for scan in range(int(first), int(last) + 1)
-                 if not (destination / f'{scan:05d}.json').exists()]
+        pages = []
+        for scan in range(int(first), int(last) + 1):
+            checkpoint = destination / f'{scan:05d}.json'
+            if not checkpoint.exists():
+                pages.append(scan)
+                continue
+            data = json.loads(checkpoint.read_bytes())
+            if (data['model_sha256'] != model_sha or data['scan'] != scan or data['witness'] != witness
+                    or data.get('layout_mode', 'pilot') != args.layout_mode):
+                raise ValueError(f'Checkpoint for {witness}:{scan} uses different inputs')
         for start in range(0, len(pages), args.batch_pages):
             candidates = pages[start:start + args.batch_pages]
             prepared = []
@@ -192,19 +253,21 @@ def main():
                 for scan, request in zip(candidates, requests, strict=True):
                     try:
                         files = request.result()
-                        lines, image_sha, image_size = crop_page(witness, scan, files)
-                        prepared.append((scan, files[0], files[2], lines, image_sha, image_size))
+                        diagnostics = {}
+                        lines, image_sha, image_size = crop_page(witness, scan, files, args.layout_mode, diagnostics)
+                        prepared.append((scan, files[0], files[2], lines, image_sha, image_size, diagnostics))
                     except Exception as exc:
                         dump(destination / f'{scan:05d}.error', {'scan': scan, 'error': str(exc)})
                         print(f'{witness} {scan} intake failed {exc}', flush=True)
-            for scan, image, layout, lines, image_sha, image_size in prepared:
+            for scan, image, layout, lines, image_sha, image_size, diagnostics in prepared:
                 rows = recognize(model, image, lines)
                 dump(destination / f'{scan:05d}.json', dict(scan=scan, witness=witness, layout=layout,
                      source_url=f'https://www.digitale-sammlungen.de/en/view/{witness}?page={scan}',
-                     image_sha256=image_sha, image_size=image_size, model_sha256=model_sha, lines=rows))
+                     image_sha256=image_sha, image_size=image_size, model_sha256=model_sha, lines=rows,
+                     layout_mode=args.layout_mode, layout_diagnostics=diagnostics))
                 (destination / f'{scan:05d}.error').unlink(missing_ok=True)
             print(f'{witness} {args.output} {candidates[0]}–{candidates[-1]} complete: '
-                  f'{len(prepared)} pages, {sum(len(lines) for _, _, _, lines, _, _ in prepared)} lines', flush=True)
+                  f'{len(prepared)} pages, {sum(len(page[3]) for page in prepared)} lines', flush=True)
 
 
 if __name__ == '__main__':

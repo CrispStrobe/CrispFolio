@@ -12,6 +12,7 @@ import 'package:folio_translate/folio_translate.dart'
 import 'package:folio_translate/native.dart' show NativeHtrEngine;
 import 'package:http/http.dart' as http;
 
+import '../witness_ocr_io.dart';
 import 'arud_io.dart';
 import 'cancel.dart';
 import 'crisp_nlp.dart';
@@ -137,6 +138,24 @@ Future<int> runCli(
           return await _import(shelf, rest, cancel: token);
         case 'historical-ocr':
           return await historicalBatchCli(shelf, rest, token, client);
+        case 'witness-ocr':
+          final args = (ArgParser()..addOption('out')).parse(rest);
+          final output = args.option('out');
+          if (args.rest.length != 1 || output == null) throw UserError(_help('witness-ocr'));
+          final destination = File(output);
+          if (await destination.exists()) throw UserError('Output already exists: $output');
+          final plan = await File(args.rest.single).readAsString();
+          final result = await runWitnessOcrWorker(plan, cancel: token, progress: stderr.writeln);
+          token.throwIfCancelled();
+          final staged = await destination.parent.createTemp('.witness-ocr-');
+          try {
+            final file = await File('${staged.path}/result').writeAsString(result, flush: true);
+            if (await destination.exists()) throw UserError('Output already exists: $output');
+            await file.rename(destination.path);
+          } finally {
+            await staged.delete(recursive: true);
+          }
+          return 0;
         case 'transcribe':
           return await _transcribe(
             shelf,
@@ -231,6 +250,11 @@ final _own = {
   'historical-ocr': (
     'Exports historical scans or saved OCR to ALTO, TEI and a diplomatic pack',
     historicalBatchHelp,
+  ),
+  'witness-ocr': (
+    'Run a pinned OCR job with a configured worker and save its importable result',
+    'folio witness-ocr <plan.witness-ocr.json> --out=<result.witness-ocr.json>\n'
+        'Set FOLIO_WITNESS_OCR_WORKER to the worker or remote relay executable.',
   ),
   'transcribe': (
     'Diplomatically transcribes manuscript scans or IIIF manifests with CrispEmbed HTR or two-pass LLM OCR',

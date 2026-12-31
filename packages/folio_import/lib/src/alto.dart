@@ -498,6 +498,9 @@ ImportResult importManuscriptPages(
           if (page.image.isNotEmpty) 'image': page.image,
           if (page.width != null) 'width': '${page.width}',
           if (page.height != null) 'height': '${page.height}',
+          'canvas': ?page.metadata['canvas'],
+          'scan': ?page.metadata['scan'],
+          'printed_folio': ?page.metadata['printed_folio'],
         }),
       );
     }

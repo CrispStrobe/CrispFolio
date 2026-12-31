@@ -1,0 +1,314 @@
+#!/usr/bin/env python3
+"""Plan, run, and package a private OCR draft for one physical witness."""
+
+import argparse
+import fcntl
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import signal
+import subprocess
+import sys
+import tempfile
+import time
+from urllib.parse import urlparse
+from urllib.request import Request, urlopen
+
+from dux_1520.export import export
+from htr_benchmark import parse_iiif_manifest
+
+
+SCHEMA = 'crispfolio.witness-ocr.v1'
+ROOT = Path(__file__).resolve().parent
+PIN = re.compile(r'[0-9a-f]{64}')
+ID = re.compile(r'[a-z0-9][a-z0-9._-]*')
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def write_json(path, obj):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as output:
+        scratch = Path(output.name)
+        output.write((json.dumps(obj, ensure_ascii=False, indent=2) + '\n').encode())
+    try:
+        scratch.replace(path)
+    finally:
+        scratch.unlink(missing_ok=True)
+
+
+def web_url(value):
+    parsed = urlparse(value)
+    if parsed.scheme != 'https' or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f'Expected an HTTPS library URL: {value}')
+    return value
+
+
+def download(url, limit):
+    with urlopen(Request(web_url(url), headers={'User-Agent': 'CrispFolio witness OCR/1'}),
+                 timeout=25) as response:
+        web_url(response.geturl())
+        data = response.read(limit + 1)
+    if not data or len(data) > limit:
+        raise ValueError(f'Unexpected download size at {url}')
+    return data
+
+
+def selected_scans(spec, count):
+    if not spec:
+        return list(range(1, count + 1))
+    scans = set()
+    for interval in spec.split(','):
+        ends = [int(value) for value in interval.split('-')]
+        if len(ends) > 2 or not 1 <= ends[0] <= ends[-1] <= count:
+            raise ValueError(f'Invalid scan interval {interval} for {count} canvases')
+        scans.update(range(ends[0], ends[-1] + 1))
+    return sorted(scans)
+
+
+def make_plan(args):
+    spec = json.loads(args.spec.read_bytes())
+    manifest_url = web_url(spec['manifest']['url'])
+    data = args.manifest_file.read_bytes() if args.manifest_file else download(manifest_url, 24 << 20)
+    parsed = parse_iiif_manifest(json.loads(data), args.max_height)
+    canvases = parsed['canvases']
+    scans = selected_scans(args.scans, len(canvases))
+    reviewed = spec.pop('printed_folios', {})
+    pages = []
+    for scan in scans:
+        canvas = canvases[scan - 1]
+        printed = reviewed.get(str(scan))
+        page = {'id': f'canvas-{scan:05}', 'scan': scan, 'reference': str(scan),
+                'canvas': web_url(canvas['canvas_id']), 'image': web_url(canvas['image_url']),
+                'label': canvas['label']}
+        if printed:
+            page['printed_folio'] = printed
+        pages.append(page)
+    spec['manifest'] = {'url': manifest_url, 'sha256': sha(data),
+                        'rights': web_url(spec['manifest'].get('rights') or parsed['rights'])}
+    plan = {'schema': SCHEMA, **spec, 'pages': pages}
+    validate(plan)
+    write_json(args.output, plan)
+    print(f'{plan["witness"]["id"]}: {len(pages)} of {len(canvases)} manifest canvases')
+
+
+def read_plan(path):
+    raw = path.read_bytes()
+    plan = json.loads(raw)
+    validate(plan)
+    return raw, plan
+
+
+def validate(plan):
+    if plan['schema'] != SCHEMA or 'result' in plan:
+        raise ValueError('Expected an unexecuted CrispFolio witness OCR plan')
+    recipe = plan['recipe']
+    if not (ID.fullmatch(plan['witness']['id']) and PIN.fullmatch(plan['manifest']['sha256'])
+            and ID.fullmatch(recipe['recognizer']['name']) and PIN.fullmatch(recipe['recognizer']['sha256'])):
+        raise ValueError('Invalid witness ID, model basename or checksum')
+    for key in ('url', 'rights'):
+        web_url(plan['manifest'][key])
+    pages = plan['pages']
+    scans = [page['scan'] for page in pages]
+    if (not scans or scans != sorted(set(scans)) or scans[0] < 1
+            or len({p['reference'] for p in pages}) != len(scans)
+            or len({p['canvas'] for p in pages}) != len(scans)):
+        raise ValueError('Expected distinct pages in increasing scan order')
+    for page in pages:
+        if page['id'] != f'canvas-{page["scan"]:05}':
+            raise ValueError('Page ID must match its scan position')
+        web_url(page['canvas'])
+        web_url(page['image'])
+
+
+def artifact(path, format, pages):
+    data = path.read_bytes()
+    return {'format': format, 'pages': pages, 'sha256': sha(data), 'xml': data.decode('utf-8')}
+
+
+def seal(raw, plan, artifacts, output):
+    expected = [page['id'] for page in plan['pages']]
+    if [page for entry in artifacts for page in entry['pages']] != expected:
+        raise ValueError('The result must cover the selected pages in order')
+    write_json(output, {**plan, 'result': {'plan_sha256': sha(raw), 'artifacts': artifacts}})
+    print(f'{len(expected)} pages packaged in {output}', flush=True)
+
+
+def seal_alto(raw, plan, alto, receipt, output):
+    details = json.loads(receipt.read_bytes())
+    if details['model_sha256'] != [plan['recipe']['recognizer']['sha256']]:
+        raise ValueError('ALTO recognition model differs from plan')
+    if [page['scan'] for page in plan['pages']] != [p['scan'] for p in details['page_sources']]:
+        raise ValueError('ALTO receipt does not cover the planned scans')
+    if details['witness'] != plan['recipe']['provider_id']:
+        raise ValueError('ALTO receipt belongs to a different witness')
+    seal(raw, plan, [artifact(alto, 'alto', [p['id'] for p in plan['pages']])], output)
+
+
+def seal_kraken(raw, plan, reports, output):
+    artifacts = []
+    for page in plan['pages']:
+        directory = reports / page['id']
+        result = json.loads((directory / 'report.json').read_bytes())
+        source = result['source']
+        if source.get('canvas') != page['canvas'] or source.get('image_url') != page['image']:
+            raise ValueError(f'{page["id"]} belongs to a different canvas or derivative')
+        if result['config']['models'][0]['sha256'] != plan['recipe']['recognizer']['sha256']:
+            raise ValueError(f'{page["id"]} uses a different recognition model')
+        entry = artifact(directory / 'page.xml', 'page', [page['id']])
+        if entry['sha256'] != result['page_sha256']:
+            raise ValueError(f'{page["id"]} PAGE XML failed its checksum')
+        artifacts.append(entry)
+    seal(raw, plan, artifacts, output)
+
+
+def execute(*command):
+    child = subprocess.Popen(command)
+    try:
+        code = child.wait()
+        if code:
+            raise subprocess.CalledProcessError(code, command)
+    except BaseException:
+        if child.poll() is None:
+            child.terminate()
+            try:
+                child.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait()
+        raise
+
+
+def checked_weight(directory, entry):
+    name = entry['name']
+    if not ID.fullmatch(name) or not PIN.fullmatch(entry['sha256']):
+        raise ValueError('Expected a pinned weight basename')
+    path = directory / name
+    with path.open('rb') as stream:
+        if hashlib.file_digest(stream, 'sha256').hexdigest() != entry['sha256']:
+            raise ValueError(f'{name} differs from the planned weights')
+    return path
+
+
+def run_kraken(raw, plan, root, model, weights, output):
+    recipe = plan['recipe']
+    layout = checked_weight(weights, recipe['layout_model'])
+    images = root / 'images'
+    images.mkdir(exist_ok=True)
+    rows = []
+    for page in plan['pages']:
+        path = images / f'{page["id"]}.jpg'
+        receipt = images / f'{page["id"]}.sha256'
+        if not receipt.exists():
+            data = download(page['image'], 24 << 20)
+            path.write_bytes(data)
+            receipt.write_text(sha(data))
+            print(f'Prepared {page["id"]}', flush=True)
+            time.sleep(0.7)
+        rows.append({'id': page['id'], 'image': str(path.relative_to(root)),
+                     'image_url': page['image'], 'canvas': page['canvas'],
+                     'leaf': page['reference'], 'sha256': receipt.read_text()})
+        reviewed = root / 'reviewed' / f'{page["id"]}.xml'
+        if reviewed.is_file():
+            rows[-1]['layout_xml'] = str(reviewed.relative_to(root))
+            # Keep machine output from the first pass under its original revision.
+            rows[-1]['layout_sha256'] = sha(reviewed.read_bytes())
+    page_map = root / 'pages.json'
+    write_json(page_map, {'pages': rows})
+    revision = sha(json.dumps([row.get('layout_sha256') for row in rows]).encode())[:16]
+    reports = root / 'recognition' / revision
+    execute(sys.executable, ROOT / 'manuscript_htr.py', page_map, '--out', reports,
+            '--layout', layout, '--model', model, '--direction', recipe.get('direction', 'ltr'),
+            '--device', os.environ.get('FOLIO_OCR_DEVICE', 'cpu'),
+            '--threads', os.environ.get('FOLIO_OCR_THREADS', '2'))
+    seal_kraken(raw, plan, reports, output)
+
+
+def run_mdz(raw, plan, root, model, output):
+    provider = plan['recipe']['provider_id']
+    if not re.fullmatch(r'bsb[0-9]+', provider) or provider not in plan['manifest']['url'].split('/'):
+        raise ValueError('MDZ job must pin the corresponding MDZ manifest')
+    scans = [p['scan'] for p in plan['pages']]
+    first, last = scans[0], scans[-1]
+    if scans != list(range(first, last + 1)):
+        raise ValueError('Use a contiguous scan range for the MDZ print recipe')
+    execute(sys.executable, ROOT / 'dux_1520' / 'recognize.py', '--root', root, '--weights', model,
+            '--device', os.environ.get('FOLIO_OCR_DEVICE', 'cpu'),
+            '--layout-mode', 'adaptive', f'{provider}:{first}:{last}')
+    out = root / 'export'
+    export(root / 'out' / 'stock' / provider, out, provider, first, last)
+    seal_alto(raw, plan, out / f'dux-1520-{provider}.alto.xml', out / f'dux-1520-{provider}.json', output)
+
+
+def run(plan_path, output):
+    raw, plan = read_plan(plan_path)
+    base = Path(os.environ.get('FOLIO_OCR_CACHE', Path.home() / '.cache' / 'crispfolio-witness-ocr'))
+    weights = Path(os.environ.get('FOLIO_OCR_WEIGHTS_DIR', base / 'weights')).resolve()
+    model = checked_weight(weights, plan['recipe']['recognizer'])
+    root = base / sha(raw)
+    root.mkdir(parents=True, exist_ok=True)
+    with (root / '.worker.lock').open('a') as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        manifest = root / 'manifest.json'
+        data = manifest.read_bytes() if manifest.exists() else download(plan['manifest']['url'], 24 << 20)
+        if sha(data) != plan['manifest']['sha256']:
+            raise ValueError('Library manifest differs from the pinned job')
+        manifest.write_bytes(data)
+        recipe = plan['recipe']['id']
+        print(f'{plan["witness"]["id"]}: {len(plan["pages"])} scans in {root}', flush=True)
+        if recipe == 'kraken-page':
+            run_kraken(raw, plan, root, model, weights, output)
+        elif recipe == 'mdz-dux-print':
+            run_mdz(raw, plan, root, model, output)
+        else:
+            raise ValueError(f'Unknown witness OCR recipe: {recipe}')
+
+
+def main(argv):
+    if len(argv) == 2 and argv[0].endswith('.json'):
+        # Desktop/CLI worker contract. The file names are supplied by CrispFolio.
+        run(Path(argv[0]), Path(argv[1]))
+        return
+    parser = argparse.ArgumentParser(description=__doc__)
+    modes = parser.add_subparsers(dest='mode', required=True)
+    plan = modes.add_parser('plan')
+    plan.add_argument('spec', type=Path)
+    plan.add_argument('output', type=Path)
+    plan.add_argument('--manifest-file', type=Path)
+    plan.add_argument('--scans', help='Ordinal scan positions, e.g. 13-470 or 8,12-15')
+    plan.add_argument('--max-height', type=int, default=1900)
+    recognition = modes.add_parser('run')
+    recognition.add_argument('plan', type=Path)
+    recognition.add_argument('output', type=Path)
+    alto = modes.add_parser('seal-alto')
+    for name in ('plan', 'alto', 'receipt', 'output'):
+        alto.add_argument(name, type=Path)
+    page = modes.add_parser('seal-page')
+    for name in ('plan', 'reports', 'output'):
+        page.add_argument(name, type=Path)
+    args = parser.parse_args(argv)
+    if args.mode == 'plan':
+        make_plan(args)
+    elif args.mode == 'run':
+        run(args.plan, args.output)
+    else:
+        raw, plan = read_plan(args.plan)
+        if args.mode == 'seal-alto':
+            seal_alto(raw, plan, args.alto, args.receipt, args.output)
+        else:
+            seal_kraken(raw, plan, args.reports, args.output)
+
+
+if __name__ == '__main__':
+    def interrupt(_signal, _frame):
+        raise KeyboardInterrupt
+
+    signal.signal(signal.SIGTERM, interrupt)
+    try:
+        main(sys.argv[1:])
+    except (OSError, ValueError, KeyError, subprocess.CalledProcessError) as error:
+        raise SystemExit(str(error)) from error

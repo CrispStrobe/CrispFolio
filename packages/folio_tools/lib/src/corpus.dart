@@ -8,6 +8,7 @@ import 'package:folio_import/folio_import.dart';
 
 import 'import_text.dart';
 import 'library.dart';
+import 'witness_ocr.dart';
 
 /// A file of the user. [name] may have folders in front.
 typedef UserFile = ({String name, Uint8List bytes});
@@ -213,6 +214,7 @@ bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
 String formatOf(UserFile f) {
   if (_isFolioFile(f)) return 'folio';
   final fileName = f.name.toLowerCase();
+  if (fileName.endsWith(witnessOcrSuffix)) return 'witness-ocr';
   if (fileName.endsWith('.fdb')) return 'dictan';
   if (fileName.endsWith('.dictionary') || fileName.split('/').last == 'body.data') {
     return 'dictunifier';
@@ -291,6 +293,13 @@ class CorpusImport {
 
   /// The text that [file] would replace.
   PackInfo? earlier(UserFile file) {
+    if (_isWitnessOcr(file)) {
+      try {
+        return _ids[WitnessOcrJob.parse(readText(file.name, file.bytes)).info.id];
+      } on FormatException {
+        return null;
+      }
+    }
     if (_isPack(file)) {
       try {
         return _ids[Pack.open(file.bytes).info.id];
@@ -325,7 +334,24 @@ class CorpusImport {
 
   bool _isPack(UserFile file) => format == 'folio' || (format == 'auto' && _isFolioFile(file));
 
+  bool _isWitnessOcr(UserFile file) =>
+      format == 'witness-ocr' ||
+      (format == 'auto' && file.name.toLowerCase().endsWith(witnessOcrSuffix));
+
   Imported _add(UserFile file) {
+    if (_isWitnessOcr(file)) {
+      final job = WitnessOcrJob.parse(readText(file.name, file.bytes));
+      final revision = 'sha256:${sha256.convert(file.bytes)}';
+      if (_ids[job.info.id]?.revision == revision && !again) {
+        return Imported(file.name, same: job.info.id);
+      }
+      final id = _free(job.info.id, fixed: replace);
+      final converted = job.toPack(id: id, revision: revision);
+      if (converted.pack.tokenCount == 0) throw UserError('No text found in this file');
+      final bytes = converted.pack.build();
+      _taken.add(id);
+      return Imported(file.name, packs: [bytes], warnings: converted.warnings);
+    }
     if (_isPack(file)) {
       final pack = Pack.open(file.bytes);
       final base = pack.info.id;
