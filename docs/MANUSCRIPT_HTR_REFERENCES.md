@@ -54,6 +54,8 @@ Start the next VPS run with a small shard of each target hand. Measure pages per
 
 ## First Colab run
 
+The [Munich review packet](ANATOLI_HTR_REVIEW.md) defines the first handwritten Hebrew split and the PAGE review and export commands.
+
 Use an approved training bundle in a GPU runtime, starting with Kraken 7.3.0 and a pinned PP-OCRv6 small checkpoint. Start with one script and compare the unmodified checkpoint, the fine-tuned model and the strongest specialist on the same locked panel. Hebrew is the first target because CrispFolio has a real ingestion case and native parity already demonstrated on twelve crops. The first GPU run depends on a reviewed Anatoli training set and an independently reviewed test set. [Kraken recognition training](https://kraken.re/main/user_guide/training_recognition.html) · [Colab runtime versions](https://research.google.com/colaboratory/runtime-version-faq.html)
 
 For training with approved image crops, export PNG with adjacent UTF-8 `<stem>.gt.txt` transcriptions. Build newline-delimited lists of image paths for each frozen split. Use the same normalization and direction during training and evaluation. Audit any characters absent from the model codec before opting into `--resize union`. PP-OCRv6 was pretrained on baseline polygons. Prefer `-f page` and lists of XML paths for production datasets with checked baselines and source scans, and compare the resulting geometry path separately from a bounding-box run.
