@@ -96,6 +96,7 @@ Future<Shelf> _open(
   ValueChanged<int>? onWord,
   ImportResult? dictionary,
   String? editionGloss,
+  String? focusWord,
 }) async {
   final builder = PackBuilder(info('book', 'la', 'bible'));
   if (editionGloss == null) {
@@ -107,6 +108,12 @@ Future<Shelf> _open(
   }
   final shelf = await shelfWith([ImportResult(builder), ?dictionary], models: models);
   final pack = await shelf.open('book');
+  if (focusWord != null) {
+    token = [
+      for (var i = pack.start(0); i < pack.end(0); i++)
+        if (pack.layer('text')!.value(i) == focusWord) i,
+    ].single;
+  }
   await tester.pumpWidget(
     ShelfScope(
       shelf: shelf,
@@ -128,6 +135,36 @@ Future<Shelf> _open(
 }
 
 void main() {
+  const fixture = String.fromEnvironment('GEORGES_PASSAGES_BASE64');
+  if (fixture.isNotEmpty) {
+    final cases = (jsonDecode(utf8.decode(base64Decode(fixture))) as List).cast<Json>();
+    test('Clementine sample includes both candidate errors and confirmed matches', () {
+      expect(cases.where((row) => row['category'] == 'mismatch'), isNotEmpty);
+      expect(cases.where((row) => row['matched'] == true), isNotEmpty);
+    });
+    for (final row in cases) {
+      testWidgets('Clementine target ${row['ref']}', (tester) async {
+        final token = row['token'] as Json;
+        final word = token['text'] as String;
+        await _open(tester, _Offline(), row['text'] as String, 0, focusWord: word);
+        await tapVisible(tester, find.text('Glosses'));
+        final hits = <Json>[];
+        for (final request in tester.widgetList<LatinBert>(find.byType(LatinBert))) {
+          final bytes = utf8.encode(request.text);
+          for (final t in request.tokens) {
+            expect(utf8.decode(bytes.sublist(t['start'] as int, t['end'] as int)), t['text']);
+            if (t['text'] == word &&
+                (t['lemma'] as String).toLowerCase().replaceAll('v', 'u') == token['lemma']) {
+              hits.add(t);
+            }
+          }
+        }
+        if (row['category'] == 'mismatch') expect(hits, isEmpty);
+        if (row['matched'] == true) expect(hits, hasLength(1));
+      });
+    }
+  }
+
   Future<void> openPrivate(WidgetTester tester, {String? editionGloss}) async {
     await _open(
       tester,

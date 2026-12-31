@@ -21,7 +21,7 @@ Active, scoped work ahead for CrispFolio.
 
 - [ ] Review the [171 newly supported lemma and word-class pairs](tool/GEORGES.md#additional-latin-spans-and-a-second-sample) against ETH page images. Keep both the unverified OCR and the second scan sample outside the default model until validated.
 - [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
-- [ ] Measure contextual German suggestions and abstentions on unseen passages before expanding the default selection.
+- [ ] Independently review the [Clementine sample](tool/GEORGES.md#real-passage-checks) and collect genuine *lego* contexts. Require new held-out passages for any changes to the current threshold.
 
 ## Dictionary source work
 

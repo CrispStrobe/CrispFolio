@@ -135,3 +135,15 @@ dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$C
 ```
 
 Use a separate model directory containing the Latin BERT source files for this trial. Prepare with --entries pointing to second.jsonl and --forms pointing to second-forms.jsonl. Pass --second-sample to the CrispNLP evaluator to test the additional lemmas.
+
+## Real passage checks
+
+The [CrispNLP evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/9e50fc5a3/tools/nlp/GEORGES.md#clementine-passage-evaluation) drew 42 Clementine verses from the latVUC USFM archive. Provisional AI labels identified 24 targets with one indexed sense. Three received a correct suggestion, all for *creo*. The predictor abstained on the remaining 21. Of eight ambiguous examples one received a suggestion. The two missing senses and eight mistaken lemma candidates received none. Keep the current threshold pending independent review.
+
+To check Folio’s own target selection, run the linked evaluation with `--reader-fixture /tmp/georges-reader.json`. From app/ run the following command.
+
+```sh
+flutter test --no-pub --dart-define="GEORGES_PASSAGES_BASE64=$(base64 </tmp/georges-reader.json | tr -d '\n')" test/latin_sentence_test.dart
+```
+
+This offline widget test uses the selected word’s actual Folio token index. It checks UTF-8 ranges in emitted requests, excludes mismatched lemma candidates and requires each successful model target to be present once. It tests reader selection separately from model accuracy. The predictor receives whole verses in the evaluation while Folio sends individual sentences.
