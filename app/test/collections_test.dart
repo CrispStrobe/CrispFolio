@@ -231,6 +231,15 @@ void main() {
     expect(find.text('Historical dates · Death year'), findsOneWidget);
     expect(find.byType(OfferTile), findsWidgets);
     expect(find.text('Export (TSV)'), findsOneWidget);
+    expect(find.text('More formats'), findsOneWidget);
+    await tester.tap(find.text('More formats'));
+    await tester.pumpAndSettle();
+    expect(find.text('Workbook (XLSX)'), findsOneWidget);
+    expect(find.text('Editions (JSONL)'), findsOneWidget);
+    expect(find.text('Authors (TSV)'), findsOneWidget);
+    expect(find.text('Authors (JSONL)'), findsOneWidget);
+    await tester.tapAt(const Offset(10, 10));
+    await tester.pumpAndSettle();
 
     await tester.tap(find.text('Historical dates · Death year'));
     await tester.pumpAndSettle();

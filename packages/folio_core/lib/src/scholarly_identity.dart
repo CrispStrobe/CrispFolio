@@ -594,6 +594,165 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'la': ['Immanuel Kantius'],
     },
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:cicero',
+    preferredName: 'Cicero',
+    floruit: '106–43 BCE',
+    aliases: ['Marcus Tullius Cicero', 'Cicero, Marcus Tullius', 'M. Tullius Cicero'],
+    scriptVariants: {
+      'la': ['Marcus Tullius Cicero'],
+      'grc': ['Κικέρων'],
+      'de': ['Marcus Tullius Cicero'],
+      'fr': ['Cicéron'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:seneca',
+    preferredName: 'Seneca',
+    floruit: 'c. 1 BCE–65 CE',
+    aliases: [
+      'Lucius Annaeus Seneca',
+      'Seneca, Lucius Annaeus',
+      'Seneca Minor',
+      'Seneca the Younger',
+    ],
+    scriptVariants: {
+      'la': ['Lucius Annaeus Seneca'],
+      'de': ['Seneca der Jüngere'],
+      'fr': ['Sénèque'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:epictetus',
+    preferredName: 'Epictetus',
+    floruit: 'c. 50s–135 CE',
+    aliases: ['Epiktet', 'Épictète'],
+    scriptVariants: {
+      'grc': ['Ἐπίκτητος'],
+      'la': ['Epictetus'],
+      'de': ['Epiktet'],
+      'fr': ['Épictète'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:marcus-aurelius',
+    preferredName: 'Marcus Aurelius',
+    floruit: '121–180 CE',
+    aliases: ['Marcus Aurelius Antoninus', 'Marcus Aurelius Antoninus Imperator'],
+    scriptVariants: {
+      'grc': ['Μᾶρκος Αὐρήλιος'],
+      'la': ['Marcus Aurelius Antoninus'],
+      'de': ['Mark Aurel'],
+      'fr': ['Marc Aurèle'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:plotinus',
+    preferredName: 'Plotinus',
+    floruit: 'c. 204–270 CE',
+    aliases: ['Plotin', 'Plotinos'],
+    scriptVariants: {
+      'grc': ['Πλωτῖνος'],
+      'la': ['Plotinus'],
+      'ar': ['أفلوطين'],
+      'de': ['Plotin'],
+      'fr': ['Plotin'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:proclus',
+    preferredName: 'Proclus',
+    floruit: '412–485 CE',
+    aliases: ['Proclus of Athens', 'Proclus Lycaeus', 'Proklos'],
+    scriptVariants: {
+      'grc': ['Πρόκλος'],
+      'la': ['Proclus Diadochus', 'Proclus'],
+      'ar': ['برقلس'],
+      'de': ['Proklos'],
+      'fr': ['Proclus'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:solomon-ibn-gabirol',
+    preferredName: 'Solomon ibn Gabirol',
+    floruit: 'c. 1021–1058',
+    aliases: [
+      'Solomon Ibn Gabirol',
+      'Solomon ben Judah Ibn Gabirol',
+      'Avicebron',
+      'Avencebrol',
+      'Ibn Gabirol',
+    ],
+    scriptVariants: {
+      'he': ['שלמה אבן גבירול', 'רשב״ג'],
+      'ar': ['أبو أيوب سليمان بن يحيى بن جبيرول', 'ابن جبيرول'],
+      'la': ['Avicebron', 'Avencebrol'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:francis-bacon',
+    preferredName: 'Francis Bacon',
+    floruit: '1561–1626',
+    aliases: ['Franciscus Bacon', 'Lord Verulam'],
+    scriptVariants: {
+      'la': ['Franciscus Bacon', 'Franciscus de Verulamio'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:thomas-hobbes',
+    preferredName: 'Thomas Hobbes',
+    floruit: '1588–1679',
+    aliases: ['Hobbes', 'Thomas Hobbes of Malmesbury'],
+    scriptVariants: {
+      'la': ['Thomas Hobbes Malmesburiensis'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:john-locke',
+    preferredName: 'John Locke',
+    floruit: '1632–1704',
+    aliases: ['Locke'],
+    scriptVariants: {
+      'la': ['Ioannes Lockius'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:leibniz',
+    preferredName: 'Gottfried Wilhelm Leibniz',
+    floruit: '1646–1716',
+    aliases: ['Leibniz', 'Gottfried Wilhelm von Leibniz'],
+    scriptVariants: {
+      'la': ['Godefridus Guilielmus Leibnitius'],
+      'de': ['Gottfried Wilhelm Leibniz'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:george-berkeley',
+    preferredName: 'George Berkeley',
+    floruit: '1685–1753',
+    aliases: ['Berkeley', 'Bishop Berkeley'],
+    scriptVariants: {
+      'en': ['George Berkeley, Bishop of Cloyne'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:david-hume',
+    preferredName: 'David Hume',
+    floruit: '1711–1776',
+    aliases: ['Hume'],
+    scriptVariants: {
+      'en': ['David Hume'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:hegel',
+    preferredName: 'Georg Wilhelm Friedrich Hegel',
+    floruit: '1770–1831',
+    aliases: ['Hegel', 'G. W. F. Hegel'],
+    scriptVariants: {
+      'de': ['Georg Wilhelm Friedrich Hegel'],
+    },
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).
