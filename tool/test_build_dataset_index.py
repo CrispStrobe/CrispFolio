@@ -143,6 +143,29 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertEqual(sum(catalog["counts"]["readerStatusCounts"].values()), len(variants))
         self.assertEqual(catalog["works"][0][4][0][8], "source-markup-with-reader")
 
+    def test_compact_alto_requires_pinned_parent_and_reading_signature(self):
+        authors = [{"id": "a", "name": "Author"}]
+        works = [{"id": "a/w", "title": "Work"}]
+        sources = [{"id": "a/w/blb-3", "title": "BLB", "licence": "public_domain",
+                    "rights": {"basis": "historical print"}}]
+        original = dict(id="original", author="a", work="w", source="blb-3", language="und",
+                        path="authors/a/works/w/blb-3/und-alto.xml", format="xml", licence="public_domain",
+                        bytes=70_000_000, sha256="f"*64, credit="BLB", quality="raw OCR")
+        derivative = dict(original, id="compact", path="authors/a/works/w/blb-3/und-lines-alto.xml",
+                          bytes=2_000_000, sha256="e"*64, derived_from=original["path"],
+                          derived_from_sha256=original["sha256"], conversion_type="alto-line-reading-v1",
+                          conversion_verified=True, conversion_coverage={"pages":2,"blocks":3,"lines":4,
+                              "characters":50,"reading_sha256":"b"*64})
+        def build(v):
+            return additional_reader_rows(authors, works, sources, [original,v], [], "a"*40, {})
+        readers = build(derivative)
+        self.assertEqual(len(readers),1)
+        self.assertEqual(readers[0][1].split("\t")[-1],"alto")
+        self.assertFalse(build(dict(derivative,derived_from_sha256="b"*64)))
+        self.assertFalse(build(dict(derivative,conversion_coverage={})))
+        ledger = reader_gap_ledger(authors, works, sources, [original,derivative], readers, {})
+        self.assertEqual([r["status"] for r in ledger],["source-markup-with-reader","reader-mapped"])
+
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:
             root = Path(folder)

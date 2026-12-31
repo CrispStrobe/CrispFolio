@@ -248,8 +248,20 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
                   and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
                   and original.get("sha256") == v.get("derived_from_sha256")
                   and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence")))
+    coverage = v.get("conversion_coverage") or {}
+    alto_conversion = (v.get("conversion_type") == "alto-line-reading-v1"
+                       and v.get("conversion_verified") is True
+                       and parser == dataset_parser(original) == "alto"
+                       and v.get("licence") == "public_domain"
+                       and v.get("bytes", 0) < original.get("bytes", 0)
+                       and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
+                       and original.get("sha256") == v.get("derived_from_sha256")
+                       and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence"))
+                       and re.fullmatch(r"[a-f0-9]{64}", coverage.get("reading_sha256") or "")
+                       and all(isinstance(coverage.get(k), int) and coverage[k] > 0
+                               for k in ("pages", "blocks", "lines", "characters")))
     if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (
-            conversion or (v.get("page_coverage") or {}).get("pass_gate")):
+            conversion or alto_conversion or (v.get("page_coverage") or {}).get("pass_gate")):
         return "derivation-quality-held", parser, licence
     return None, parser, licence
 
@@ -282,6 +294,11 @@ def reader_gap_ledger(authors, works, sources, variants, reader, reviewed=None):
             status = "source-markup-with-reader" if derived else "source-markup-needs-conversion"
         elif path in mapped:
             status = "reader-mapped"
+        elif any(by_path.get(p, {}).get("conversion_type") == "alto-line-reading-v1"
+                 and by_path[p].get("derived_from") == path
+                 and by_path[p].get("derived_from_sha256") == v.get("sha256")
+                 for p in siblings):
+            status = "source-markup-with-reader"
         else:
             status, _, _ = generic_reader_hold(v, names, work_map, source_map, by_path, reviewed)
             status = status or "eligible-but-unmapped"

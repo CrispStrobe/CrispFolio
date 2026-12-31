@@ -73,10 +73,13 @@ Future<void> main(List<String> args) async {
   // strings. Every import must be nonempty and pass the exact supplied digest.
   final byParser = <String, String>{};
   final openiti = <String>[];
+  final compactAlto = <String>[];
   for (final row in rows.where((row) => row.startsWith('dataset-etext\t'))) {
     final parser = row.split('\t').last;
     if (parser == 'openiti') {
       openiti.add(row);
+    } else if (parser == 'alto' && row.split('\t')[7].contains('-lines-alto.xml|')) {
+      compactAlto.add(row);
     } else {
       byParser.putIfAbsent(parser, () => row);
     }
@@ -87,6 +90,7 @@ Future<void> main(List<String> args) async {
     final samples = [
       ...byParser.entries,
       for (final row in openiti) MapEntry('openiti', row),
+      for (final row in compactAlto) MapEntry('alto-compact', row),
     ];
     for (final MapEntry(:key, :value) in samples) {
       final entry = entryOf(value);
