@@ -2371,4 +2371,18 @@ const french = {
   'No matching Arabic personal names.': 'Aucun nom personnel arabe correspondant.',
   'Component evidence only — not an identity verdict.':
       'Indices de composantes uniquement — pas un verdict d’identité.',
+  'Query builder': 'Constructeur de requête',
+  'Alternatives (comma-separated)': 'Alternatives (séparées par des virgules)',
+  'Form': 'Forme',
+  'Exact': 'Exact',
+  'Wildcard': 'Joker',
+  'Clitic-aware': 'Inclure les clitiques',
+  'Same passage': 'Même passage',
+  'Ordered proximity': 'Proximité ordonnée',
+  'Unordered proximity': 'Proximité non ordonnée',
+  'Max gap': 'Écart max.',
+  'Apply query': 'Appliquer la requête',
+  'Export TSV': 'Exporter TSV',
+  'Export XLSX': 'Exporter XLSX',
+  'Exported {0} of {1} matches': '{0} occurrences exportées sur {1}',
 };
