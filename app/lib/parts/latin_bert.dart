@@ -52,9 +52,14 @@ Future<List<String>> queryLatinBert(
   List<Json> tokens,
   Future<Pack> Function() dictionary,
 ) async {
+  final data = await _ask(text, tokens, 'latin-senses');
+  return latinBertHints(await dictionary(), tokens, data);
+}
+
+Future<Json> _ask(String text, List<Json> tokens, String endpoint) async {
   final client = http.Client();
   try {
-    final request = http.Request('POST', Uri.parse('http://127.0.0.1:8766/v1/latin-senses'))
+    final request = http.Request('POST', Uri.parse('http://127.0.0.1:8766/v1/$endpoint'))
       ..followRedirects = false
       ..headers['Content-Type'] = 'application/json'
       ..bodyBytes = utf8.encode(jsonEncode({'text': text, 'tokens': tokens}));
@@ -64,11 +69,77 @@ Future<List<String>> queryLatinBert(
         .timeout(const Duration(seconds: 60));
     if (response.statusCode != 200) throw const FormatException();
     final data = jsonDecode(utf8.decode(response.bodyBytes)) as Json;
-    return latinBertHints(await dictionary(), tokens, data);
+    return data;
   } finally {
     client.close();
   }
 }
+
+typedef GeorgesHint = ({
+  String word,
+  String definition,
+  List<String> alternatives,
+  Uri source,
+  double gap,
+  bool reviewed,
+});
+
+List<GeorgesHint> georgesHints(List<Json> tokens, Json response) {
+  if (response['model'] != 'georges-1843-v1' ||
+      response['source'] != 'georges-1843' ||
+      response['results'] is! List) {
+    return [];
+  }
+  final results = (response['results'] as List).whereType<Json>();
+  final hints = <GeorgesHint>[];
+  final id = RegExp(r'^georges-1843\.(28179890|28180910)\.tl\d+-\d+\.\d+$');
+  for (final token in tokens) {
+    final r = results
+        .where((v) => v['start'] == token['start'] && v['end'] == token['end'])
+        .singleOrNull;
+    if (r == null || r['text'] != token['text'] || r['lemma'] != token['lemma']) continue;
+    final gap = r['gap'], url = r['url'], definition = r['definition'];
+    if (gap is! num ||
+        !gap.isFinite ||
+        gap < 0.035 ||
+        gap > 2 ||
+        definition is! String ||
+        definition.trim().isEmpty ||
+        r['id'] is! String ||
+        !id.hasMatch(r['id'] as String) ||
+        url is! String ||
+        !RegExp(r'^https://www\.e-rara\.ch/zut/content/pageview/\d+$').hasMatch(url) ||
+        r['reviewed'] is! bool ||
+        r['alternatives'] is! List) {
+      continue;
+    }
+    final alternatives = <String>{};
+    for (final a in (r['alternatives'] as List).whereType<Json>()) {
+      final other = a['definition'];
+      if (a['id'] is String &&
+          a['id'] != r['id'] &&
+          id.hasMatch(a['id'] as String) &&
+          a['reviewed'] == r['reviewed'] &&
+          other is String &&
+          other.isNotEmpty &&
+          other != definition) {
+        alternatives.add(other);
+      }
+    }
+    hints.add((
+      word: "${token['text']} (#${token['position']})",
+      definition: definition,
+      alternatives: alternatives.take(3).toList(),
+      source: Uri.parse(url),
+      gap: gap.toDouble(),
+      reviewed: r['reviewed'] as bool,
+    ));
+  }
+  return hints;
+}
+
+Future<List<GeorgesHint>> queryGeorges(String text, List<Json> tokens) async =>
+    georgesHints(tokens, await _ask(text, tokens, 'georges'));
 
 class LatinBert extends StatefulWidget {
   const LatinBert(this.text, this.tokens, {super.key});
@@ -79,52 +150,98 @@ class LatinBert extends StatefulWidget {
 }
 
 class _LatinBertState extends State<LatinBert> {
-  Future<List<String>>? _future;
+  Future<List<Object>>? _future;
+  bool _german = true;
+
+  Future<void> _open(Uri url) async {
+    if (!await launchUrl(url, mode: LaunchMode.externalApplication).catchError((_) => false) &&
+        mounted) {
+      ShelfScope.of(context).notices.say(url.toString(), kind: NoticeKind.error);
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
-    return FutureBuilder<List<String>>(
+    final english = shelf.has('lewis-short');
+    void run(bool german) => setState(() {
+      _german = german;
+      _future = german
+          ? queryGeorges(widget.text, widget.tokens)
+          : queryLatinBert(widget.text, widget.tokens, () => shelf.openTransient('lewis-short'));
+    });
+    final prompt = tr('Send this sentence to local Latin BERT (127.0.0.1)');
+    return FutureBuilder<List<Object>>(
       future: _future,
       builder: (context, snapshot) => Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (snapshot.connectionState == ConnectionState.waiting)
             const LinearProgressIndicator()
-          else if (snapshot.hasData) ...[
-            Text(
-              tr('Latin BERT suggestions · Lewis & Short'),
-              style: Theme.of(context).textTheme.labelLarge,
-            ),
-            if (snapshot.data!.isEmpty) Text(tr('No clear section match.')),
-            for (final line in snapshot.data!) SelectableText(line),
-          ] else ...[
-            TextButton(
-              onPressed: () => setState(
-                () => _future = queryLatinBert(
-                  widget.text,
-                  widget.tokens,
-                  () => shelf.openTransient('lewis-short'),
+          else ...[
+            if (english)
+              PopupMenuButton<bool>(
+                tooltip: prompt,
+                onSelected: run,
+                itemBuilder: (_) => const [
+                  PopupMenuItem(value: true, child: Text('Georges 1843 (DE)')),
+                  PopupMenuItem(value: false, child: Text('Lewis & Short (EN)')),
+                ],
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 10),
+                  child: Text(
+                    '$prompt ▾',
+                    style: TextStyle(color: Theme.of(context).colorScheme.primary),
+                  ),
                 ),
+              )
+            else
+              TextButton(onPressed: () => run(true), child: Text('$prompt · Georges 1843 (DE)')),
+            if (snapshot.hasData) ...[
+              Text(
+                _german
+                    ? tr('Latin BERT suggestions · Georges 1843')
+                    : tr('Latin BERT suggestions · Lewis & Short'),
+                style: Theme.of(context).textTheme.labelLarge,
               ),
-              child: Text(tr('Send this sentence to local Latin BERT (127.0.0.1)')),
-            ),
+              if (snapshot.data!.isEmpty) Text(tr('No clear section match.')),
+              for (final line in snapshot.data!)
+                if (line is GeorgesHint) ...[
+                  SelectableText('${line.word} · ${line.definition}'),
+                  if (!line.reviewed) Text(tr('Unverified OCR')),
+                  if (line.alternatives.isNotEmpty)
+                    Text(tr('Other meanings · {0}', [line.alternatives.join(' · ')])),
+                  Wrap(
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text(
+                        tr('Cosine margin · {0}', [line.gap.toStringAsFixed(3)]),
+                        style: Theme.of(context).textTheme.bodySmall,
+                      ),
+                      TextButton.icon(
+                        onPressed: () => _open(line.source),
+                        icon: const Icon(Icons.open_in_new, size: 16),
+                        label: const Text('ETH Zürich'),
+                      ),
+                    ],
+                  ),
+                ] else
+                  SelectableText(line as String),
+            ],
             if (snapshot.hasError) ...[
-              Text(tr('Check the local Latin BERT helper and Lewis & Short dictionary.')),
+              Text(
+                _german
+                    ? tr('Check the local Georges citation index and Latin BERT helper.')
+                    : tr('Check the local Latin BERT helper and Lewis & Short dictionary.'),
+              ),
               TextButton.icon(
                 icon: const Icon(Icons.open_in_new, size: 16),
                 label: Text(tr('Documentation')),
-                onPressed: () async {
-                  final url = Uri.parse(
-                    'https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/LATIN_WSD.md',
-                  );
-                  if (!await launchUrl(
-                        url,
-                        mode: LaunchMode.externalApplication,
-                      ).catchError((_) => false) &&
-                      context.mounted) {
-                    shelf.notices.say(url.toString(), kind: NoticeKind.error);
-                  }
-                },
+                onPressed: () => _open(
+                  Uri.parse(
+                    'https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/${_german ? 'GEORGES' : 'LATIN_WSD'}.md',
+                  ),
+                ),
               ),
             ],
           ],

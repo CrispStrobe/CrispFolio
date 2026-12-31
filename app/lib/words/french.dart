@@ -1534,6 +1534,12 @@ const french = {
       'Envoyer cette phrase à Latin BERT en local (127.0.0.1)',
   'Check the local Latin BERT helper and Lewis & Short dictionary.':
       'Vérifiez le service local Latin BERT et le dictionnaire Lewis & Short.',
+  'Latin BERT suggestions · Georges 1843': 'Suggestions de Latin BERT · Georges 1843',
+  'Other meanings · {0}': 'Autres sens · {0}',
+  'Unverified OCR': 'Reconnaissance de texte non vérifiée',
+  'Cosine margin · {0}': 'Écart des cosinus · {0}',
+  'Check the local Georges citation index and Latin BERT helper.':
+      'Vérifiez l’index local des citations de Georges et le service Latin BERT.',
   'Show long vowels': 'Afficher les voyelles longues',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',

@@ -75,3 +75,7 @@ The [evidence fixture](../tool/data/lexicon_evidence.json) contains independent 
 On [column 989](https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg), compare OCR lines 14007–14009 with the type. The verb *crĕo* and the name *Crĕo od. Crĕon* share a folded form. Preserve both, including their different parts of speech. Map the inflected *creavit* to the verb. Store image coordinates, original OCR and subsequent corrections separately.
 
 In Hatch–Redpath the Hebrew index sends ברא qal to 1154a. There the key 5a under ποιεῖν points to ברא, while 33a points to עשה. Genesis 1:1 and 1:21 have 5a, while 1:7 has 33a. Preserve the printed infinitive and the normalized lemma ποιέω as separate fields.
+
+### Georges follow-up, 31 December 2026
+
+A repeat query of the public TextGrid catalogue for titles containing [Georges](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22Georges%22&limit=100), [lateinisch-deutsches](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22lateinisch-deutsches%22&limit=100) and [Handwörterbuch](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22Handw%C3%B6rterbuch%22&limit=100) did not establish a reusable Georges 1913 object. The [UZH Dictan page](https://www.iaka.uzh.ch/de/klph/it/mls.html) still includes a noncommercial qualification. Keep that edition external pending source clarification. The [1843 extraction and contextual model](../tool/GEORGES.md) use the ETH scans independently.

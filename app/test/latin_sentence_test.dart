@@ -128,6 +128,53 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('Georges is independent of Lewis and Short and validates source and bytes', (
+    tester,
+  ) async {
+    await _open(tester, _Offline(), '«Deus creavit caelum et terram.»', 1);
+    await tapVisible(tester, find.text('Glosses'));
+    final targets = tester.widget<LatinBert>(find.byType(LatinBert)).tokens;
+    final token = targets.singleWhere((t) => t['text'] == 'creavit');
+    expect(token['start'], 7);
+    expect(token['lemma'], 'creo');
+    expect(token['pos'], 'VERB');
+    const id = 'georges-1843.28179890.tl513-7';
+    final row = <String, dynamic>{
+      ...token,
+      'id': '$id.1',
+      'definition': 'erschaffen',
+      'gap': 0.051,
+      'reviewed': true,
+      'url': 'https://www.e-rara.ch/zut/content/pageview/28180404',
+      'alternatives': [
+        {'id': '$id.4', 'definition': 'erwählen', 'reviewed': true},
+      ],
+    };
+    List<GeorgesHint> resolve(List<Json> results) => georgesHints(targets, {
+      'model': 'georges-1843-v1',
+      'source': 'georges-1843',
+      'results': results,
+    });
+    final hint = resolve([row]).single;
+    expect(hint.definition, 'erschaffen');
+    expect(hint.alternatives, ['erwählen']);
+    expect(resolve([row, row]), isEmpty);
+    for (final change in <Json>[
+      {'start': 6},
+      {'lemma': 'creon'},
+      {'id': 'n11543.1'},
+      {'url': 'https://example.org/'},
+      {'gap': 0.003},
+    ]) {
+      expect(
+        resolve([
+          {...row, ...change},
+        ]),
+        isEmpty,
+      );
+    }
+  });
+
   testWidgets('Latin BERT matches a numbered article and a unique byte range only', (tester) async {
     final dictionary = PackBuilder(entryOf('lewis-short').info())
       ..passage('in')
