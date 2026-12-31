@@ -20,6 +20,7 @@ import 'gutenberg.dart';
 import 'hadith.dart';
 import 'hq_etext.dart';
 import 'inscriptions.dart';
+import 'islamicate.dart';
 import 'loader.dart';
 import 'lta.dart';
 import 'mended.dart';
@@ -1506,7 +1507,15 @@ final datasetEtextCollection = Collection(
             : path.endsWith('.txt')
             ? 'plain'
             : '');
-    if (!const {'plain', 'tei', 'tei-cited', 'alto', 'sefaria', 'gutenberg'}.contains(parser)) {
+    if (!const {
+      'plain',
+      'tei',
+      'tei-cited',
+      'alto',
+      'sefaria',
+      'gutenberg',
+      'openiti',
+    }.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
     final uri = Uri.https(
@@ -1518,12 +1527,17 @@ final datasetEtextCollection = Collection(
       throw FormatException('Edition differs from the verified copy of ${work.title}');
     }
     final source = utf8.decode(path.endsWith('.gz') ? unpacked(bytes) : bytes);
+    if (parser == 'openiti' &&
+        (!source.startsWith('######OpenITI#') || !source.contains('#META#Header#End#'))) {
+      throw const FormatException('Incomplete OpenITI header');
+    }
     final result = switch (parser) {
       'tei' => importTei(source, info, paragraphs: true),
       'tei-cited' => importTei(source, info, cited: true, headingsAbove: true),
       'alto' => importAlto(source, info),
       'sefaria' => importSefaria(source, info),
       'gutenberg' => importGutenberg(source, info),
+      'openiti' => importOpenIti(source, info),
       _ => importOcr(source, info),
     };
     if (result.pack.tokenCount == 0) {

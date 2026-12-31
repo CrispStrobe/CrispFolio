@@ -72,13 +72,27 @@ Future<void> main(List<String> args) async {
   // Read actual pinned bytes for one ticket per generic parser, not only fixture
   // strings. Every import must be nonempty and pass the exact supplied digest.
   final byParser = <String, String>{};
+  final openiti = <String>[];
+  final compactAlto = <String>[];
   for (final row in rows.where((row) => row.startsWith('dataset-etext\t'))) {
     final parser = row.split('\t').last;
-    byParser.putIfAbsent(parser, () => row);
+    if (parser == 'openiti') {
+      openiti.add(row);
+    } else if (parser == 'alto' && row.split('\t')[7].contains('-lines-alto.xml|')) {
+      compactAlto.add(row);
+    } else {
+      byParser.putIfAbsent(parser, () => row);
+    }
   }
   final client = HttpClient();
   try {
-    for (final MapEntry(:key, :value) in byParser.entries) {
+    if (openiti.isEmpty) throw StateError('No reviewed OpenITI rows in current dataset');
+    final samples = [
+      ...byParser.entries,
+      for (final row in openiti) MapEntry('openiti', row),
+      for (final row in compactAlto) MapEntry('alto-compact', row),
+    ];
+    for (final MapEntry(:key, :value) in samples) {
       final entry = entryOf(value);
       final result = await entry.build((uri, {range}) async {
         final request = await client.getUrl(uri);
@@ -90,7 +104,15 @@ Future<void> main(List<String> args) async {
             .then((bytes) => Uint8List.fromList(bytes));
       });
       if (result.pack.tokenCount == 0) throw StateError('Empty sample for $key');
-      stdout.writeln('REAL SAMPLE $key: ${result.pack.tokenCount} tokens');
+      if (key == 'openiti') {
+        final info = entry.info();
+        if (info.licence.id != 'CC-BY-NC-SA-4.0' || info.licence.storeSafe) {
+          throw StateError('OpenITI edition escaped Tier B: ${info.id}');
+        }
+        stdout.writeln('REAL OPENITI ${info.author} | ${info.title} | ${result.pack.tokenCount} tokens');
+      } else {
+        stdout.writeln('REAL SAMPLE $key: ${result.pack.tokenCount} tokens');
+      }
     }
   } finally {
     client.close(force: true);

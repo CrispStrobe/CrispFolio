@@ -23,15 +23,22 @@
   <a href="../">CrispFolio reader</a>
   <h1>Dataset catalogue</h1>
   <p id="status" role="status">Loading the dataset metadata…</p>
-  <p class="muted">Search authors, titles, scripts, languages, historical edition identifiers and source paths. This catalogue includes facsimiles and source-only records as well as reader editions. It does not imply that each source has a reader importer.</p>
+  <p class="muted">Read verified reader editions, or inspect all source records including facsimiles. OCR and transcription quality vary by edition.</p>
   <label for="query">Author, work or source</label>
   <input id="query" type="search" autocomplete="off" disabled>
   <label for="language">Language</label>
   <select id="language"><option value="">All languages</option></select>
+  <label for="availability">Availability</label>
+  <select id="availability">
+    <option value="reader">Reader e-texts</option>
+    <option value="all">All source records</option>
+    <option value="gaps">Needs conversion or review</option>
+    <option value="evidence">Source evidence with reader</option>
+  </select>
   <p id="count" aria-live="polite"></p>
   <div id="results"></div>
   <button id="more" hidden>Show more</button>
-  <p><a href="catalog.json">Machine-readable catalogue</a> · <a href="summary.json">Revision and counts</a></p>
+  <p><a href="catalog.json">Machine-readable catalogue</a> · <a href="summary.json">Revision and counts</a> · <a href="reader-gaps.jsonl">Gap ledger (JSONL)</a></p>
   <script>
     'use strict';
     const el = id => document.getElementById(id);
@@ -61,18 +68,29 @@
       const exact = exactAuthors.get(normalized);
       const q = normalized.split(' ').filter(Boolean);
       const lang = el('language').value;
+      const availability = el('availability').value;
+      const statusOf = v => v[8] || (v[6].length ? 'reader-mapped' : 'unclassified');
+      const available = v => {
+        if (lang && v[2] !== lang) return false;
+        const status = statusOf(v);
+        if (availability === 'reader') return status === 'reader-mapped' && v[6].length;
+        if (availability === 'evidence') return status === 'facsimile-with-reader' || status === 'source-markup-with-reader';
+        if (availability === 'gaps') return status !== 'reader-mapped' && status !== 'facsimile-with-reader' && status !== 'source-markup-with-reader';
+        return true;
+      };
       matches = indexed.filter(({key, row}) =>
         (exact ? exact.has(row[1]) : q.every(word => key.includes(' ' + word))) &&
-        (!lang || row[4].some(v => v[2] === lang)));
+        row[4].some(available));
       const fragment = document.createDocumentFragment();
       for (const {row} of matches.slice(0, limit)) {
         const [id, authorId, author, title, variants] = row;
         const item = document.createElement('details');
-        item.append(text('summary', title + ' — ' + author + ' (' + variants.length + ' variants)'));
+        const shown = variants.filter(available);
+        item.append(text('summary', title + ' — ' + author + ' (' + shown.length + ' of ' + variants.length + ' variants)'));
         item.append(text('small', id));
         const list = document.createElement('ul');
-        for (const v of variants.filter(v => !lang || v[2] === lang)) {
-          const [vid, path, language, licence, format, bytes, readers, sourceId] = v;
+        for (const v of shown) {
+          const [vid, path, language, licence, format, bytes, readers, sourceId, status, quality] = v;
           const source = catalog.sources[sourceId] || [];
           const li = document.createElement('li');
           const metadata = [language, format, licence, bytes ? Math.round(bytes / 1000) + ' kB' : null].filter(Boolean).join(' · ');
@@ -89,7 +107,17 @@
           li.append(text('div', metadata));
           const edition = source.slice(0, 5).filter(Boolean).join(' · ');
           if (edition) li.append(text('div', edition));
-          li.append(text('small', readers.length ? 'Exact path in reader index: ' + readers.join(', ') : 'No exact path match in reader index (may still be available through another source).'));
+          if (quality) li.append(text('div', quality));
+          li.append(text('small', (statusOf(v) || 'unclassified').replace(/-/g, ' ')));
+          if (statusOf(v) === 'reader-mapped') {
+            for (const id of readers) {
+              const line = document.createElement('div');
+              const link = text('a', 'Open in CrispFolio');
+              link.href = '../#/read/' + encodeURIComponent(id);
+              line.append(link, text('small', ' · ' + id));
+              li.append(line);
+            }
+          }
           list.append(li);
         }
         item.append(list);
@@ -102,6 +130,7 @@
     function reset() { limit = 80; render(); }
     el('query').addEventListener('input', reset);
     el('language').addEventListener('change', reset);
+    el('availability').addEventListener('change', reset);
     el('more').addEventListener('click', () => { limit += 80; render(); });
     (async () => {
       const response = await fetch('catalog.json', {cache: 'no-cache'});
@@ -119,7 +148,8 @@
       }
       const c = catalog.counts;
       el('status').textContent = c.authors.toLocaleString() + ' authors · ' + c.works.toLocaleString() +
-        ' works · ' + c.variants.toLocaleString() + ' variants · revision ' + catalog.revision.slice(0, 12);
+        ' works · ' + c.variants.toLocaleString() + ' source variants · ' +
+        (c.worksWithReader ?? 0).toLocaleString() + ' works with reader texts · revision ' + catalog.revision.slice(0, 12);
       el('query').disabled = false;
       reset();
     })().catch(error => { el('status').textContent = 'Could not load the current catalogue. ' + error.message; });

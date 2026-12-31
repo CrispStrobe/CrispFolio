@@ -42,6 +42,22 @@ plain-text/TEI readers. These figures are snapshots at different revisions.
    JSON/CSV/TSV, ambiguous XML and restricted sources still need a format-
    and rights-specific reader. Refresh coverage after each verified publish.
 
+The Pages index now emits `reader-gaps.jsonl` containing a primary admission
+reason per unresolved/source-only variant. `summary.json` reports the status
+counts and works with an actual reader mapping. The catalogue defaults to
+reader e-texts, offers direct reader links, and exposes all source evidence
+and gap reasons independently of the reading results. The daily audit writes
+`reader-admission-ledger.jsonl` using the same actual reader admission gate.
+
+OpenITI round-3 entries are admitted as **Tier B only** using the existing
+OpenITI mARkdown importer: the publisher's exact reviewed registry, source and
+variant licence/rights, URL, byte length, SHA-256, source revision, credits and
+explicit non-store/non-commercial-training flags must all agree. Reading
+preserves the existing importer's structural headings and page annotations;
+metadata and technical markup are not treated as reading text. This is not
+blanket admission of other NC-SA files or independently verified underlying
+editions.
+
 ## Priority witnesses
 
 - Dieterici 1883–1886, three Arabic **selections** of the Ikhwān al-Ṣafāʾ
