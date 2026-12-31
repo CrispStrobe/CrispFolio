@@ -1,0 +1,31 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.4095301",
+  "authors": [
+    "Aleksandros Papazoglou",
+    "Ioannis Pratikakis",
+    "Kleopatra Markou",
+    "Lazaros Tsochatzidis"
+  ],
+  "publisher_archive_md5": "e172aa8b4017436e37cf25991b5bf8b8",
+  "exposure": "EPARCHOS appears in the base PP-OCRv6 training inventory.",
+  "intent": "Rehearsal of transfer from published PAGE polygon annotations to Kraken crop manifests.",
+  "page_counts": {
+    "train": 90,
+    "validation": 12,
+    "test": 12
+  },
+  "line_counts": {
+    "train": 1702,
+    "validation": 228,
+    "test": 228
+  },
+  "excluded": [],
+  "gap_indices": [
+    91,
+    92,
+    93,
+    106,
+    107,
+    108
+  ]
+}

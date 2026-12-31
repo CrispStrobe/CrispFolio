@@ -12,14 +12,14 @@ import shutil
 import tempfile
 import xml.etree.ElementTree as ET
 
-from htr_benchmark import _parse_points
+from htr_benchmark import LineRecord, _parse_points, crop_line_image
 
 
 REQUIRED_SPLITS = ("train", "validation", "test")
 SPLITS = (*REQUIRED_SPLITS, "transfer")
 
 
-def image_and_line_count(xml: Path, image: Path) -> int:
+def reviewed_lines(xml: Path, image: Path, output_format: str) -> list[LineRecord]:
     from PIL import Image
 
     root = ET.parse(xml).getroot()
@@ -35,25 +35,36 @@ def image_and_line_count(xml: Path, image: Path) -> int:
     ):
         raise ValueError("PAGE image filename or dimensions differ from the pinned scan")
 
-    lines = page.findall(".//{*}TextLine")
-    if not lines:
+    elements = page.findall(".//{*}TextLine")
+    if not elements:
         raise ValueError("PAGE has no annotated lines")
+    required_geometry = {"Coords": 3}
+    if output_format == "page":
+        required_geometry["Baseline"] = 2
+    lines = []
     line_ids = set()
-    for line in lines:
+    for index, line in enumerate(elements, 1):
         line_id = line.get("id")
         if not line_id or line_id in line_ids:
             raise ValueError(f"Missing or duplicate PAGE line ID {line_id!r}")
         line_ids.add(line_id)
-        if not line.findtext("{*}TextEquiv/{*}Unicode", "").strip():
+        text = line.findtext("{*}TextEquiv/{*}Unicode", "").strip()
+        if not text:
             raise ValueError(f"Line {line_id} has no transcription")
-        for tag, minimum in (("Baseline", 2), ("Coords", 3)):
+        geometry = {}
+        for tag, minimum in required_geometry.items():
             element = line.find(f"{{*}}{tag}")
             points = _parse_points(element.get("points") if element is not None else None)
             if len(set(points)) < minimum or any(
                 not (0 <= x <= width and 0 <= y <= height) for x, y in points
             ):
                 raise ValueError(f"Line {line_id} has invalid {tag} for the pinned scan")
-    return len(lines)
+            geometry[tag] = points
+        lines.append(LineRecord(
+            id=line_id, folio=image.stem, region="", region_type="", line_index=index,
+            text=text, polygon=geometry["Coords"], baseline=geometry.get("Baseline", []),
+        ))
+    return lines
 
 
 def approved_rows(review_file: Path) -> list[dict]:
@@ -116,7 +127,10 @@ def index_page_exports(directory: Path) -> dict[str, Path]:
     return exports
 
 
-def record_reviews(review_file: Path, reviewer: str, page_ids: list[str], xml_dir: Path | None = None) -> None:
+def record_reviews(
+    review_file: Path, reviewer: str, page_ids: list[str], xml_dir: Path | None = None,
+    output_format: str = "page",
+) -> None:
     reviewer = reviewer.strip()
     if not reviewer:
         raise ValueError("Expected reviewer attribution")
@@ -141,7 +155,7 @@ def record_reviews(review_file: Path, reviewer: str, page_ids: list[str], xml_di
             digest = sha256_file(annotation)
             if sha256_file(image) != row["sha256"].lower():
                 raise ValueError(f"{page_id}: SHA-256 mismatch for {image.name}")
-            image_and_line_count(annotation, image)
+            reviewed_lines(annotation, image, output_format)
             previous = row.get("reviewed_by", []) if row.get("page_sha256") == digest else []
             reviewers = list(dict.fromkeys([*previous, reviewer]))
             row.update(status="reviewed", page_sha256=digest, reviewed_by=reviewers,
@@ -160,12 +174,27 @@ def copy_pinned(source: Path, destination: Path, expected_digest: str) -> None:
         raise ValueError(f"SHA-256 mismatch for {source.name}")
 
 
-def freeze_bundle(review_file: Path, output: Path) -> dict[str, int]:
+def export_line_crops(staging: Path, scan: Path, lines: list[LineRecord]) -> list[str]:
+    from PIL import Image
+
+    crops = []
+    with Image.open(staging / scan) as source:
+        image = source.convert("RGB")
+    for line in lines:
+        crop = scan.parent / "crops" / f"line-{line.line_index:04d}.png"
+        crop_line_image(image, line, staging / crop, mode="polygon-mask")
+        (staging / crop.with_suffix(".gt.txt")).write_text(line.text + "\n", encoding="utf-8")
+        crops.append(crop.as_posix())
+    return crops
+
+
+def freeze_bundle(review_file: Path, output: Path, output_format: str = "page") -> dict[str, int]:
     if output.exists():
         raise ValueError(f"Output already exists: {output}")
     rows = approved_rows(review_file)
     output.parent.mkdir(parents=True, exist_ok=True)
     split_paths = {split: [] for split in SPLITS}
+    split_pages = dict.fromkeys(SPLITS, 0)
     frozen_rows = []
     with tempfile.TemporaryDirectory(dir=output.parent, prefix=".htr-freeze-") as temp:
         staging = Path(temp) / "bundle"
@@ -180,21 +209,29 @@ def freeze_bundle(review_file: Path, output: Path) -> dict[str, int]:
             try:
                 copy_pinned(scan_source, staging / scan, row["sha256"])
                 copy_pinned(xml_source, staging / xml, row["page_sha256"])
-                count = image_and_line_count(staging / xml, staging / scan)
+                lines = reviewed_lines(staging / xml, staging / scan, output_format)
+                artifacts = [xml.as_posix()] if output_format == "page" else export_line_crops(staging, scan, lines)
             except (ValueError, ET.ParseError, OSError) as exc:
                 raise ValueError(f"{page_id}: {exc}") from exc
-            frozen_rows.append({
-                **row, "image": scan.as_posix(), "page_xml": xml.as_posix(), "lines": count,
-            })
-            split_paths[split].append(xml.as_posix())
+            frozen = {
+                **row, "image": scan.as_posix(), "page_xml": xml.as_posix(), "lines": len(lines),
+            }
+            if output_format == "path":
+                frozen["line_crops"] = [
+                    {"id": line.id, "image": crop} for line, crop in zip(lines, artifacts, strict=True)
+                ]
+            frozen_rows.append(frozen)
+            split_paths[split].extend(artifacts)
+            split_pages[split] += 1
         for split, paths in split_paths.items():
             if paths:
                 (staging / f"{split}.txt").write_text("\n".join(paths) + "\n", encoding="utf-8")
         (staging / "panel.json").write_text(
-            json.dumps({"pages": frozen_rows}, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+            json.dumps({"format": output_format, "pages": frozen_rows}, ensure_ascii=False, indent=2) + "\n",
+            encoding="utf-8",
         )
         staging.rename(output)
-    return {split: len(paths) for split, paths in split_paths.items() if paths}
+    return {split: count for split, count in split_pages.items() if count}
 
 
 def main() -> None:
@@ -208,13 +245,16 @@ def main() -> None:
     freeze = commands.add_parser("freeze", help="Package pinned scans and reviewed PAGE XML")
     freeze.add_argument("review_file", type=Path, help="Reviewed page manifest with scan and PAGE SHA-256 pins")
     freeze.add_argument("--out", type=Path, required=True, help="New portable Kraken bundle directory")
+    for command in (review, freeze):
+        command.add_argument("--format", choices=("page", "path"), default="page",
+                             help="Baseline PAGE annotations or approved polygon crops")
     args = parser.parse_args()
     try:
         if args.command == "review":
-            record_reviews(args.review_file, args.reviewer, args.page_ids, args.xml_dir)
+            record_reviews(args.review_file, args.reviewer, args.page_ids, args.xml_dir, args.format)
             print(f"Recorded review of {len(set(args.page_ids))} pages")
         else:
-            split_counts = freeze_bundle(args.review_file, args.out)
+            split_counts = freeze_bundle(args.review_file, args.out, args.format)
             print(", ".join(f"{split} {count}" for split, count in split_counts.items()))
     except (ValueError, KeyError, TypeError, OSError, ET.ParseError) as exc:
         parser.exit(1, f"{exc}\n")

@@ -40,9 +40,9 @@ class TrainingBundleTest(unittest.TestCase):
                 "split": split, "status": "reviewed", "reviewed_by": ["fixture"],
             })
 
-    def freeze(self):
+    def freeze(self, output_format="page"):
         self.review.write_text(json.dumps({"pages": self.rows}), encoding="utf-8")
-        return freeze_bundle(self.review, self.output)
+        return freeze_bundle(self.review, self.output, output_format)
 
     def test_freezes_portable_manifests_with_separate_evaluation(self):
         self.assertEqual(self.freeze(), {"train": 1, "validation": 1, "test": 1, "transfer": 1})
@@ -93,6 +93,20 @@ class TrainingBundleTest(unittest.TestCase):
         self.assertEqual(updated["reviewed_by"], ["adjudicator"])
         self.assertEqual(updated["page_sha256"], sha256(edited.read_bytes()).hexdigest())
         self.assertEqual(updated["page_xml"], "export/editor-generated-filename.xml")
+
+    def test_polygon_only_page_can_supply_crops(self):
+        row = self.rows[0]
+        annotation = self.root / row["page_xml"]
+        annotation.write_text(annotation.read_text().replace('<Baseline points="1,16 30,16"/>', ""))
+        row["page_sha256"] = sha256(annotation.read_bytes()).hexdigest()
+        with self.assertRaisesRegex(ValueError, "invalid Baseline"):
+            self.freeze()
+        self.assertEqual(self.freeze("path")["train"], 1)
+        relative = (self.output / "train.txt").read_text().strip()
+        self.assertEqual((self.output / relative).with_suffix(".gt.txt").read_text(), "λόγος\n")
+        self.assertTrue((self.output / relative).is_file())
+        panel = json.loads((self.output / "panel.json").read_bytes())
+        self.assertEqual(panel["pages"][0]["line_crops"], [{"id": "line", "image": relative}])
 
 
 if __name__ == "__main__":
