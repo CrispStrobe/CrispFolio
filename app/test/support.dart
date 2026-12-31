@@ -258,12 +258,19 @@ class FakeModels implements ModelStore, Translator, Encoder {
   }
 }
 
-Future<void> show(WidgetTester tester, Shelf shelf, Size size, {String? route}) async {
+Future<void> show(
+  WidgetTester tester,
+  Shelf shelf,
+  Size size, {
+  String? route,
+  AssetBundle? assets,
+}) async {
   tester.view
     ..physicalSize = size
     ..devicePixelRatio = 1;
   addTearDown(tester.view.reset);
-  await tester.pumpWidget(FolioApp(shelf: shelf, initialRoute: route));
+  final app = FolioApp(shelf: shelf, initialRoute: route);
+  await tester.pumpWidget(assets == null ? app : DefaultAssetBundle(bundle: assets, child: app));
   await tester.pumpAndSettle();
 }
 

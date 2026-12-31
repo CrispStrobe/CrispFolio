@@ -160,7 +160,8 @@ class _ReaderState extends State<_Reader> {
 
   Future<void> _findFacsimiles() async {
     final shelf = ShelfScope.of(context);
-    final readings = await medievalReadings();
+    // Optional on a cold offline launch. Retry when the reader reopens.
+    final readings = await medievalReadings().onError((_, _) => const <MedievalReading>[]);
     // Closing a reader disposes its widget while the registry may still be loading.
     if (!mounted) return;
     final found = [
@@ -176,7 +177,8 @@ class _ReaderState extends State<_Reader> {
   void didChangeDependencies() {
     super.didChangeDependencies();
     if (_controller != null) return;
-    unawaited(_findFacsimiles());
+    // Private dictionaries work without a downloaded manuscript registry.
+    if (widget.pack.info.references != 'lexicon') unawaited(_findFacsimiles());
     final shelf = _shelf = ShelfScope.of(context);
     final controller = _controller = ReaderController(
       pack: widget.pack,

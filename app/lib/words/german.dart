@@ -842,6 +842,7 @@ const german = {
   'Stop': 'Anhalten',
 
   // Texts
+  'File formats': 'Dateiformate',
   'Open files': 'Dateien öffnen',
   'No texts installed yet.': 'Noch keine Texte installiert.',
   'Library': 'Bibliothek',
@@ -997,6 +998,7 @@ const german = {
   'and others': 'und andere',
   'Download all {0} books ({1})': 'Alle {0} Bücher herunterladen ({1})',
   'Update {0}': '{0} aktualisieren',
+  'Georges 1843 · Latin–German (selected entries)': 'Georges 1843 · Latein–Deutsch (Auswahl)',
   'Download {0}': '{0} herunterladen',
   '{0} more': 'Noch {0}',
   'Analysed by a program: {0}': 'Von einem Programm bestimmt: {0}',
@@ -1534,6 +1536,12 @@ const german = {
       'Diesen Satz an das lokale Latin BERT senden (127.0.0.1)',
   'Check the local Latin BERT helper and Lewis & Short dictionary.':
       'Lokalen Latin-BERT-Dienst und Wörterbuch von Lewis & Short prüfen.',
+  'Latin BERT suggestions · Georges 1843': 'Vorschläge von Latin BERT · Georges 1843',
+  'Other meanings · {0}': 'Weitere Bedeutungen · {0}',
+  'Unverified OCR': 'Ungeprüfte Texterkennung',
+  'Cosine margin · {0}': 'Abstand der Kosinuswerte · {0}',
+  'Check the local Georges citation index and Latin BERT helper.':
+      'Lokalen Georges-Belegindex und Latin-BERT-Dienst prüfen.',
   'Show long vowels': 'Lange Vokale anzeigen',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

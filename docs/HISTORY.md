@@ -4,6 +4,14 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Kept private dictionary readers independent of the manuscript and edition registries after an offline browser test exposed a failed asset fetch.
+- Added [Georges 1843 article and sense extraction](../tool/GEORGES.md), a local citation index, candidate links to Lewis & Short and opt-in German suggestions. The [line index](../tool/georges1843/README.md#search-both-ocr-volumes-locally) is a separate tool for checking OCR and locating source lines.
+
+- Indexed [both ETH Georges volumes](../tool/georges1843/README.md#search-both-ocr-volumes-locally) for local review. Verified 1,944 page IDs, 275,018 OCR lines and 22 separate source anchors. The uncorrected search matched 19 sample keys at their exact lines.
+
+- Added 22 [Georges 1843 entries](../tool/georges1843/README.md) from both ETH volumes to the Latin dictionary menu. Verified the German reading of *creavit* in the word pane. Kept the later edition external after checking the [available grants](LEXICON_SOURCES.md).
+- Added direct, private import of Dictan FDB v3 and DictUnifier Body.data files and zipped Mac dictionary bundles. Checked the full UZH file through the Dart pack builder and all three Mac dictionaries through the record parser.
+
 - Restored the external Georges article link and verified the deployed Genesis lookup for *creavit*. Added [local dictionary converters](LEXICON_SOURCES.md#bring-your-own-file) for Dictan and DictUnifier. Converted 54,743 and 54,815 records respectively in private tests and verified that the two Zürich *creo* entries survive packing.
 - Recorded [dictionary rights and edition evidence](LEXICON_SOURCES.md), including two Georges 1843 homographs and three Hebrew–Greek concordance links checked against the scans.
 

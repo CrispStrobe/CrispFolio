@@ -51,6 +51,7 @@ flutter:
   uses-material-design: true
   assets:
     - assets/icon.png
+    - assets/georges-1843-sample.xml
     - assets/engines.txt
     - assets/crispasr.json
     - assets/crispfolio.txt
