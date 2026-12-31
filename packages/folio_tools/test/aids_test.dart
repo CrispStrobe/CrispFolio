@@ -134,6 +134,7 @@ void main() {
         'lisan-ar',
         'arabic-chainbank',
       ]);
+      expect(ids(_info('ar'), AidKind.dictionary), contains('qamus-ilc-pilot'));
     }
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.

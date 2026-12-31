@@ -4,7 +4,7 @@ Apply [the corpus tiers](CORPUS_LICENCE_TIERS.md) separately to each dataset, mo
 
 ## Classical dictionary pilot
 
-[Al-Fīrūzābādī, al-Qāmūs al-muḥīṭ](https://hdl.handle.net/20.500.11752/ILC-97), digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. Four ILC4CLARIN child records were individually checked for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The resulting Arabic excerpt dictionary stays under that licence, separately distributed in Tier B. No archive or dictionary content is bundled in the app.
+[Al-Fīrūzābādī, al-Qāmūs al-muḥīṭ](https://hdl.handle.net/20.500.11752/ILC-97), digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. Four ILC4CLARIN child records were individually checked for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The resulting Arabic excerpt dictionary stays under that licence, separately distributed in Tier B. The raw reviewed sections, generated TEI and optional pack are mirrored in `cstr/crispfolio-sources` at `lexicons/b/qamus-ilc-pilot/` and `packs/qamus-ilc-pilot.folio.gz` (Tier B, `27e90e5c`); no archive or dictionary content is bundled in the app.
 
 | Section by final radical | Included | Incomplete |
 |---|---:|---:|
