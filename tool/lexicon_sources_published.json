@@ -1,6 +1,6 @@
 {
-  "revision": "f8ec9de6a16c57e5f49cb5fc820fc38b08a71cac",
-  "parent": "1a869761c5413f732d1155cf7b38355981a6594e",
+  "revision": "7798ec4e88e35051cf5d398cdf4cd18510cc25c9",
+  "parent": "605ea28177cd4fb6723ee2c145f1dd687cb1b327",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -22,6 +22,42 @@
     "lexicons/a/elyot-1538/metadata.json": {
       "bytes": 664,
       "sha256": "a6abadf45ccf7d08c73d470e7e26ecb6a09a84f34380e25adefc2023184125c7"
+    },
+    "lexicons/a/gesenius-buhl/CITATION.cff": {
+      "bytes": 556,
+      "sha256": "badae74ae1a7ea5dd03923b1ffcdd8522e0c4b92eb7bc55a6bf15c20865f81ce"
+    },
+    "lexicons/a/gesenius-buhl/LICENSE": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "lexicons/a/gesenius-buhl/README.md": {
+      "bytes": 7654,
+      "sha256": "35c90aef6dd4bf9098de26ccaf5ada3e0939335ae0b60f3fd1eaa979a7cadea1"
+    },
+    "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml": {
+      "bytes": 7454681,
+      "sha256": "83e44c6552c1dab473c9fa5157bab49dc9a47fca2e8571c1720c24cb7747fcb6"
+    },
+    "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml": {
+      "bytes": 7939492,
+      "sha256": "b0a547ccc9be6c06fc7ad0202d605601f1133ce5bab84ebe2c0eb59a5e025529"
+    },
+    "lexicons/a/gesenius-buhl/gesenius_buhl.jsonl.gz": {
+      "bytes": 5821890,
+      "sha256": "ba98505d38cb87295e8b94d602ff5c6d2a7aa6dfc78d07139661fde10d727723"
+    },
+    "lexicons/a/gesenius-buhl/manifest.json": {
+      "bytes": 3138,
+      "sha256": "2d2971e3ae8afeb61c42076928d7aab0c6370e76801150dea5e865664607d4ec"
+    },
+    "lexicons/a/gesenius-buhl/metadata.json": {
+      "bytes": 2714,
+      "sha256": "aa90a50d032b6cbceed01a9bd0ddf2c87e085a535c15c22804bfba3e04d38268"
+    },
+    "lexicons/a/gesenius-buhl/rbt-hebrew-lexicons-jsonl.zip": {
+      "bytes": 27053943,
+      "sha256": "fbe29e9fb2c8b4f90e823cd1ba5e5f6609b2361418d70cc66cf05bb52d4e274f"
     },
     "lexicons/a/hebrew-strong/HebrewStrong.xml": {
       "bytes": 2749042,
@@ -106,6 +142,186 @@
     "lexicons/b/elementary-lewis/metadata.json": {
       "bytes": 699,
       "sha256": "64cd9384eaaaf271324c9ff139d4a16d1a274a9eab23cc59825a1012ed653c45"
+    },
+    "lexicons/b/freedict-ara-eng/AUTHORS": {
+      "bytes": 849,
+      "sha256": "48a9ad3afdae1fd363b10cee5ad0ce98931e4e08f77799c3f56a1ac46b7b5a7f"
+    },
+    "lexicons/b/freedict-ara-eng/COPYING": {
+      "bytes": 18487,
+      "sha256": "5aab25807293519364ffc97cf092cd6bd5bcc8aac512009637f2c335a80c5108"
+    },
+    "lexicons/b/freedict-ara-eng/ChangeLog": {
+      "bytes": 338,
+      "sha256": "d3a0123c29df28edba06d03e6ec6567144b6c3c327fe4584f4149233b6dc13bd"
+    },
+    "lexicons/b/freedict-ara-eng/README": {
+      "bytes": 202,
+      "sha256": "ee1ba4eb4d5941ae0141de39a64250262fcd4ee62113eae718d32e1556d22065"
+    },
+    "lexicons/b/freedict-ara-eng/ara-eng-0.6.3.src.tar.xz": {
+      "bytes": 817392,
+      "sha256": "17fe0b62bb63fecd0dd180d2370ddec4bf9793f837e8385277c300e39dbcab7e"
+    },
+    "lexicons/b/freedict-ara-eng/ara-eng.tei": {
+      "bytes": 15481504,
+      "sha256": "83215918918264ccbe550ad170f8832dcc11a11a3c80010b1d7e2968f770f44b"
+    },
+    "lexicons/b/freedict-ara-eng/metadata.json": {
+      "bytes": 1891,
+      "sha256": "7062390992b4fa4fd21d1965eeea20f2acab4c3397e58399eb3355d93902d547"
+    },
+    "lexicons/b/freedict-ell-lat/COPYING": {
+      "bytes": 22459,
+      "sha256": "41a8f57655bae359bea4a7e99c7a2aed171687d3dfb49614214538ba6dcbe75b"
+    },
+    "lexicons/b/freedict-ell-lat/ChangeLog": {
+      "bytes": 137,
+      "sha256": "08c8b04a5f6ea5d94005a7855d5f4ec127c3a7513eec8cac0171d8a22703cda9"
+    },
+    "lexicons/b/freedict-ell-lat/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-ell-lat/ell-lat-2026.12.07.src.tar.xz": {
+      "bytes": 267496,
+      "sha256": "cc0fffbddfc85b9d9f64ab5597c784c78004f2159117ab03f7158605af8e479a"
+    },
+    "lexicons/b/freedict-ell-lat/ell-lat.tei": {
+      "bytes": 3400161,
+      "sha256": "d7add652b1e308ddbfa16929b633564b602f1ec024ac8a1f1875c0da46629d2e"
+    },
+    "lexicons/b/freedict-ell-lat/metadata.json": {
+      "bytes": 1796,
+      "sha256": "e1e666627129c260e6aba53713f4d5cc68afc4a927629106f4312e2a70f8c449"
+    },
+    "lexicons/b/freedict-lat-deu/AUTHORS": {
+      "bytes": 51,
+      "sha256": "d0e0dee2eff39fff20a458c746a52cd132319130c5b85b1207b63449b3ab82fb"
+    },
+    "lexicons/b/freedict-lat-deu/COPYING": {
+      "bytes": 35147,
+      "sha256": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    },
+    "lexicons/b/freedict-lat-deu/ChangeLog": {
+      "bytes": 621,
+      "sha256": "a60b80461a8412c87ba4535b29347b6443581ae7271fbbb04a2e61c20bbf9d1f"
+    },
+    "lexicons/b/freedict-lat-deu/NEWS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-lat-deu/README": {
+      "bytes": 542,
+      "sha256": "5ae40ed276e2ea0800b7b127abafad662b2c61aa475d36b00b38ed2b3002bd8f"
+    },
+    "lexicons/b/freedict-lat-deu/lat-deu-1.0.3.src.tar.xz": {
+      "bytes": 316152,
+      "sha256": "01cec93a23d82d15b2df6f711c84779d09fe9d8f9d4faf99662b48c5dd3a53e4"
+    },
+    "lexicons/b/freedict-lat-deu/lat-deu.tei": {
+      "bytes": 3548232,
+      "sha256": "90aa478f4ae8abc7fe37ecdc7e41fae2704ce04bebd6c40ab323e19cc2174184"
+    },
+    "lexicons/b/freedict-lat-deu/metadata.json": {
+      "bytes": 2080,
+      "sha256": "79b5d141b3788420b50d531d52447aa87c5b8ffa95bf573e793879ff53153931"
+    },
+    "lexicons/b/freedict-lat-eng/AUTHORS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-lat-eng/COPYING": {
+      "bytes": 17982,
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad"
+    },
+    "lexicons/b/freedict-lat-eng/ChangeLog": {
+      "bytes": 55,
+      "sha256": "d6d86050f3e7e2affd6c601ef89359d1157a85b85d4da133d0042d1a7f458d1f"
+    },
+    "lexicons/b/freedict-lat-eng/NEWS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-lat-eng/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-lat-eng/lat-eng-0.1.2.src.tar.xz": {
+      "bytes": 86584,
+      "sha256": "7ecc14bc60fd54a7ed00aa953f1689c57157d1d8129b2c345092c90490d014cc"
+    },
+    "lexicons/b/freedict-lat-eng/lat-eng.tei": {
+      "bytes": 811730,
+      "sha256": "ba4fa341cc1d4da05fe54389da73065ee6424f71cba15167c09089a0abefa18a"
+    },
+    "lexicons/b/freedict-lat-eng/metadata.json": {
+      "bytes": 2084,
+      "sha256": "0fd97db86178208edda4858b8e3ed5f72be93486f3b3f7c53447e0996385a595"
+    },
+    "lexicons/b/freedict-tur-deu/AUTHORS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-deu/COPYING": {
+      "bytes": 17982,
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad"
+    },
+    "lexicons/b/freedict-tur-deu/ChangeLog": {
+      "bytes": 181,
+      "sha256": "9617af77b353650b815a48bffc461ea73b46fc915ca75cb8cf073658fc986690"
+    },
+    "lexicons/b/freedict-tur-deu/NEWS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-deu/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-deu/metadata.json": {
+      "bytes": 2079,
+      "sha256": "8e9b55ee8292821d93a83860ca9e92f171f08e910de0874eb715a1d05a17ba77"
+    },
+    "lexicons/b/freedict-tur-deu/tur-deu-0.2.3.src.tar.xz": {
+      "bytes": 69412,
+      "sha256": "98dfcb8a16cecafd2ee6b23374417122c481dab51bccb0e691fcab307e1042e0"
+    },
+    "lexicons/b/freedict-tur-deu/tur-deu.tei": {
+      "bytes": 306544,
+      "sha256": "a3f0d376563b9880d5fc942a0b55eda1348028dd79fe08fede3c28af85280e7f"
+    },
+    "lexicons/b/freedict-tur-eng/AUTHORS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-eng/COPYING": {
+      "bytes": 17982,
+      "sha256": "91df39d1816bfb17a4dda2d3d2c83b1f6f2d38d53e53e41e8f97ad5ac46a0cad"
+    },
+    "lexicons/b/freedict-tur-eng/ChangeLog": {
+      "bytes": 55,
+      "sha256": "d6d86050f3e7e2affd6c601ef89359d1157a85b85d4da133d0042d1a7f458d1f"
+    },
+    "lexicons/b/freedict-tur-eng/NEWS": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-eng/README": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lexicons/b/freedict-tur-eng/metadata.json": {
+      "bytes": 2071,
+      "sha256": "cff56049fbec288c951fc96e7e53a1a948b4455c07133d816463c71c606cb9b4"
+    },
+    "lexicons/b/freedict-tur-eng/tur-eng-0.3.src.tar.xz": {
+      "bytes": 68924,
+      "sha256": "7d3bf41290bb1a085a05bc0d463aad8460347112cf7a53d62ed9694ac4272ffd"
+    },
+    "lexicons/b/freedict-tur-eng/tur-eng.tei": {
+      "bytes": 317831,
+      "sha256": "a9cc5988fe83bdb25721696cd321b1fe70d72b7cfa472318419608050338e6f1"
     },
     "lexicons/b/qamus-ilc-pilot/metadata.json": {
       "bytes": 1953,

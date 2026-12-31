@@ -7,6 +7,10 @@ const _jastrowPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c34d9f86ab40ed8ec1d6628bf33da81d39034cd4/packs';
 const _qamusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27e90e5c2628a778fc85f3719012f1c5c176fbd5/packs';
+const _geseniusBuhlPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
+const _freeDictPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/605ea28177cd4fb6723ee2c145f1dd687cb1b327/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -210,6 +214,229 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _freeDictAraEng = CatalogueEntry.made(
+  4.6,
+  () => PackInfo(
+    id: 'freedict-ara-eng',
+    title: 'Arabic–English FreeDict Dictionary',
+    author: 'Arabeyes.org',
+    edition: 'FreeDict 0.6.3 · 52,996 headwords',
+    language: 'ar',
+    licence: Licence.parse('GPL-2.0-or-later'),
+    attribution:
+        'Arabeyes.org Wordlist, converted to FreeDict TEI by FreeDict contributors, '
+        'GPL-2.0-or-later. Copyright (C) 1999–2017 by the authors listed in AUTHORS; '
+        'source and licence files mirrored with the raw archive.',
+    source: 'https://download.freedict.org/dictionaries/ara-eng/0.6.3/',
+    revision:
+        '0.6.3 · TEI SHA-256 83215918918264ccbe550ad170f8832dcc11a11a3c80010b1d7e2968f770f44b',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Modern Standard Arabic wordlist; basic English glosses, not a historical or vocalized edition. Raw FreeDict .src.tar.xz and TEI are mirrored.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '942047c106b47137e73eb3e454c1117a060fcdc71e0dfb0a50e09e26bc91a12e',
+);
+
+final _freeDictTurEng = CatalogueEntry.made(
+  0.1,
+  () => PackInfo(
+    id: 'freedict-tur-eng',
+    title: 'Turkish–English FreeDict Dictionary',
+    author: 'FreeDict / Ergane project',
+    edition: 'FreeDict 0.3 · 1,026 headwords',
+    language: 'tr',
+    licence: Licence.parse('GPL-2.0-or-later'),
+    attribution:
+        'Turkish–English FreeDict Dictionary, derived from the Ergane project and maintained '
+        'by FreeDict contributors, GPL-2.0-or-later. Copyright (C) 1999–2017 authors in '
+        'AUTHORS/ChangeLog; source and licence files mirrored.',
+    source: 'https://download.freedict.org/dictionaries/tur-eng/0.3/',
+    revision: '0.3 · TEI SHA-256 a9cc5988fe83bdb25721696cd321b1fe70d72b7cfa472318419608050338e6f1',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Small legacy Ergane/FreeDict wordlist (1,026 headwords); not a substitute for Redhouse or Meninski.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '8d1e23e09a5ceb7b1278b15a413cc4bb288177f67548968f0fc5ea4c21b5d7d7',
+);
+
+final _freeDictTurDeu = CatalogueEntry.made(
+  0.1,
+  () => PackInfo(
+    id: 'freedict-tur-deu',
+    title: 'Turkish–German FreeDict Dictionary',
+    author: 'FreeDict / Ergane project',
+    edition: 'FreeDict 0.2.3 · 941 headwords',
+    language: 'tr',
+    licence: Licence.parse('GPL-2.0-or-later'),
+    attribution:
+        'Turkish–German FreeDict Dictionary, derived from the Ergane project and maintained '
+        'by FreeDict contributors, GPL-2.0-or-later. Copyright (C) 1999–2019 authors in '
+        'AUTHORS/ChangeLog; source and licence files mirrored.',
+    source: 'https://download.freedict.org/dictionaries/tur-deu/0.2.3/',
+    revision:
+        '0.2.3 · TEI SHA-256 a3f0d376563b9880d5fc942a0b55eda1348028dd79fe08fede3c28af85280e7f',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Small legacy Ergane/FreeDict wordlist (941 headwords); not a full historical Turkish–German dictionary.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '2fa17b877a9f88f924a0e7b71b8ab2cacc09d28ae6d59562f9ca601a83fd5ca8',
+);
+
+final _freeDictEllLat = CatalogueEntry.made(
+  1.0,
+  () => PackInfo(
+    id: 'freedict-ell-lat',
+    title: 'Greek–Latin FreeDict+WikDict Dictionary',
+    author: 'Wiktionary contributors; Karl Bartel (WikDict)',
+    edition: 'FreeDict+WikDict 2026.12.07 · 10,783 headwords',
+    language: 'el',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Modern Greek–Latin FreeDict+WikDict Dictionary. Automatic creation by Karl Bartel '
+        '(WikDict), base data from Wiktionary via DBnary; Wiktionary contributors, '
+        'CC BY-SA 4.0. Copyright (C) 2002–2026 Wiktionary contributors and '
+        '2014–2026 Karl Bartel.',
+    source: 'https://download.freedict.org/dictionaries/ell-lat/2026.12.07/',
+    revision:
+        '2026.12.07 · TEI SHA-256 d7add652b1e308ddbfa16929b633564b602f1ec024ac8a1f1875c0da46629d2e',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'This is Modern Greek (el) → Latin, generated from Wiktionary via DBnary; it is not an Ancient Greek (grc) dictionary. Keep separate from classical Greek aids.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '02175c509582ba2ba00437cc365a47a7ac6a9630b2b94c865c26bff6cdcb1228',
+);
+
+final _freeDictLatDeu = CatalogueEntry.made(
+  0.5,
+  () => PackInfo(
+    id: 'freedict-lat-deu',
+    title: 'Latin–German FreeDict Dictionary',
+    author: 'Sebastian Humenda',
+    edition: 'FreeDict 1.0.3 · 5,500 headwords',
+    language: 'la',
+    licence: Licence.parse('GPL-3.0-or-later'),
+    attribution:
+        'Sebastian Humenda, Lateinisch-Deutsch FreeDict-Wörterbuch, FreeDict 1.0.3, '
+        '© 2009–2017 Sebastian Humenda, GPL-3.0-or-later. Created from Humenda’s notes '
+        'and checked against some reference sources; source and licence mirrored.',
+    source: 'https://download.freedict.org/dictionaries/lat-deu/1.0.3/',
+    revision:
+        '1.0.3 · TEI SHA-256 90aa478f4ae8abc7fe37ecdc7e41fae2704ce04bebd6c40ab323e19cc2174184',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-3.0-or-later: download-only, omitted from store builds.',
+      'Condensed modern learner-oriented FreeDict dictionary; not a historical edition. Regular a-conjugation verbs appear only in infinitive and first-person form; some translations give only the masculine form. See README.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: 'b4b4015d58d55d4f4737907201a098be7124c956534caa47ef6cbbdae56d08c9',
+);
+
+final _freeDictLatEng = CatalogueEntry.made(
+  0.2,
+  () => PackInfo(
+    id: 'freedict-lat-eng',
+    title: 'Latin–English FreeDict Dictionary',
+    author: 'FreeDict / Ergane project',
+    edition: 'FreeDict 0.1.2 · 2,305 headwords',
+    language: 'la',
+    licence: Licence.parse('GPL-2.0-or-later'),
+    attribution:
+        'Latin–English FreeDict Dictionary, converted from the Ergane dictionaries and '
+        'maintained by FreeDict contributors, GPL-2.0-or-later. Copyright (C) 1999–2017 '
+        'authors in AUTHORS/ChangeLog; source and licence files mirrored.',
+    source: 'https://download.freedict.org/dictionaries/lat-eng/0.1.2/',
+    revision:
+        '0.1.2 · TEI SHA-256 ba4fa341cc1d4da05fe54389da73065ee6424f71cba15167c09089a0abefa18a',
+    references: 'lexicon',
+    notes: const [
+      'Tier B GPL-2.0-or-later: download-only, omitted from store builds.',
+      'Small legacy Ergane/FreeDict Latin–English wordlist (2,305 headwords); Lewis & Short and Elementary Lewis remain the main Latin–English dictionaries.',
+    ],
+  ),
+  madeAt: _freeDictPacks,
+  madeSha256: '0e46480538267cb9560208169a3142428a8adfc278f8e2ec0a896a83621044cc',
+);
+
+final _geseniusBuhlDe = CatalogueEntry.made(
+  2.8,
+  () => PackInfo(
+    id: 'gesenius-buhl-de',
+    title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · German',
+    author: 'Wilhelm Gesenius; Frants Buhl',
+    edition: '17th ed., Leipzig 1915 · RBT transcription, 10,237 entries',
+    language: 'hbo',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'Wilhelm Gesenius and Frants Buhl, Hebräisches und aramäisches Handwörterbuch '
+        'über das Alte Testament, 17th ed. (Leipzig 1915). Digitized and transcribed by '
+        'the Real Bible Translation Project, https://www.realbible.tech, CC BY 4.0 '
+        'https://creativecommons.org/licenses/by/4.0/. CrispFolio TEI and pack '
+        'conversion; the German text is an AI-assisted transcription.',
+    source: 'https://github.com/matt1260/rbt-hebrew-lexicons',
+    revision: 'v2.0.0',
+    references: 'lexicon',
+    notes: const [
+      'Raw RBT release zip and extracted gesenius_buhl.jsonl.gz are mirrored at '
+          'lexicons/a/gesenius-buhl/; this TEI and pack are generated by '
+          'tool/gesenius_buhl.py and tool/gesenius_buhl_pack.dart.',
+      'Hebrew (9,489) and Aramaic (748) lexical entries; prefatory matter and the '
+          'German–Hebrew index are not included.',
+      'German transcription is AI-assisted and may contain reading errors; each '
+          'entry keeps its printed page and Strong references. Check the page scans '
+          'before quoting.',
+    ],
+  ),
+  madeAt: _geseniusBuhlPacks,
+  madeSha256: 'b4cb3c166341876bd6b42a4210df29c3116faa4560ab10c18c8c3f6d5110213d',
+);
+
+final _geseniusBuhlEn = CatalogueEntry.made(
+  2.8,
+  () => PackInfo(
+    id: 'gesenius-buhl-en',
+    title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)',
+    author: 'Wilhelm Gesenius; Frants Buhl',
+    edition: '17th ed., Leipzig 1915 · RBT English AI translation, 10,237 entries',
+    language: 'hbo',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'Wilhelm Gesenius and Frants Buhl, Hebräisches und aramäisches Handwörterbuch '
+        'über das Alte Testament, 17th ed. (Leipzig 1915). Digitized and transcribed by '
+        'the Real Bible Translation Project, https://www.realbible.tech, CC BY 4.0 '
+        'https://creativecommons.org/licenses/by/4.0/. CrispFolio TEI and pack '
+        'conversion; the German text is an AI-assisted transcription. English text is '
+        'an AI translation made by the Real Bible Translation Project, not a historical '
+        'translation; check the German and scans.',
+    source: 'https://github.com/matt1260/rbt-hebrew-lexicons',
+    revision: 'v2.0.0',
+    references: 'lexicon',
+    notes: const [
+      'Raw RBT release zip and extracted gesenius_buhl.jsonl.gz are mirrored at '
+          'lexicons/a/gesenius-buhl/; this TEI and pack are generated by '
+          'tool/gesenius_buhl.py and tool/gesenius_buhl_pack.dart.',
+      'Hebrew (9,489) and Aramaic (748) lexical entries; prefatory matter and the '
+          'German–Hebrew index are not included.',
+      'English is an AI translation supplied by the RBT dataset, not an independent '
+          'English edition; check the German and page scans before quoting.',
+    ],
+  ),
+  madeAt: _geseniusBuhlPacks,
+  madeSha256: '212d43a4d368d8dd7884221b42b57437cc4ae5c8e9c0dfa5742e47d56fdc3d18',
 );
 
 final _qamus = CatalogueEntry.made(

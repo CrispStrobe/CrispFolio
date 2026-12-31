@@ -46,6 +46,8 @@ void main() {
       'elyot-1538',
       'ramminger-nlw',
       'wikt-la',
+      'freedict-lat-deu',
+      'freedict-lat-eng',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -55,6 +57,8 @@ void main() {
       'ramminger-nlw',
       'wikt-la',
       'wikt-la-de',
+      'freedict-lat-deu',
+      'freedict-lat-eng',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);
@@ -85,7 +89,14 @@ void main() {
     final hebrew = _info('hbo', 'bible');
     expect(
       ids(hebrew, AidKind.dictionary),
-      containsAll(['hebrew-strong', 'bdb', 'wikt-he', 'wikt-arc']),
+      containsAll([
+        'hebrew-strong',
+        'bdb',
+        'gesenius-buhl-de',
+        'gesenius-buhl-en',
+        'wikt-he',
+        'wikt-arc',
+      ]),
     );
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
@@ -119,7 +130,11 @@ void main() {
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
-    expect(ids(_info('el'), AidKind.dictionary), contains('wikt-el'));
+    expect(ids(_info('el'), AidKind.dictionary), containsAll(['wikt-el', 'freedict-ell-lat']));
+    expect(
+      ids(_info('tr'), AidKind.dictionary),
+      containsAll(['wikt-tr', 'wikt-tr-de', 'freedict-tur-deu', 'freedict-tur-eng']),
+    );
     expect(ids(_info('pi'), AidKind.dictionary), ['wikt-pi']);
     expect(ids(_info('got'), AidKind.dictionary), ['wikt-got']);
     expect(ids(_info('non'), AidKind.dictionary), ['wikt-non']);
@@ -147,6 +162,7 @@ void main() {
         'arabic-chainbank',
       ]);
       expect(ids(_info('ar'), AidKind.dictionary), contains('qamus-ilc-pilot'));
+      expect(ids(_info('ar'), AidKind.dictionary), contains('freedict-ara-eng'));
     }
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.
