@@ -168,8 +168,8 @@ CanonicalShelfmark normalizeShelfmark(String raw) {
   // USTC, Hain, Copinger, Reichling, Migne PL / PG.
   final printMatch = _printPattern.firstMatch(cleaned);
   if (printMatch != null) {
-    final repo = printMatch[1]!.toUpperCase();
-    final id = _compactId(printMatch[2]!);
+    final repo = (printMatch[1] ?? printMatch[3])!.toUpperCase();
+    final id = _compactId((printMatch[2] ?? printMatch[4])!);
     return CanonicalShelfmark(
       kind: WitnessRefKind.printReference,
       repository: repo,
@@ -444,9 +444,39 @@ String _compactId(String raw) => raw
 String _keyPart(String raw) => fold(raw, 'en').replaceAll(RegExp(r'[^a-z0-9]+'), '').trim();
 
 final _printPattern = RegExp(
-  r'^(GW|ISTC|VD16|VD17|VD18|USTC|PL|PG|Hain|HC|C|R)\s*[:.,]?\s*([A-Za-z0-9./\- ]+)$',
+  r'^(?:(GW|ISTC|VD16|VD17|VD18|USTC|ESTC|STC|Wing|CSEL|CCSL|CCCM|MGH|PL|PG|Hain|HC)(?:\s*[:.,]\s*|\s+)([A-Za-z0-9./\- ]+)|(C|R)(?:\s*[:.,]\s*|\s+)(\d[A-Za-z0-9./\- ]*))$',
   caseSensitive: false,
 );
+
+/// Serializes a [ShelfmarkReconciliationReport] to a UTF-8 TSV table preserving
+/// every reference variant, authority conflict, and IIIF manifest (`SCH-06`).
+String exportReconciliationTsv(ShelfmarkReconciliationReport report) {
+  String cell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  final out = StringBuffer(
+    'canonical_key\tkind\trepository\tcollection\tidentifier\tclaim_count\thas_conflicts\tvariants\tconflicts\tmanifests\n',
+  );
+  for (final w in report.witnesses) {
+    final conflictsText = [
+      for (final c in w.conflicts)
+        '${c.field}: ${c.valuesByAuthority.entries.map((e) => '${e.key}=${e.value}').join(' vs ')}',
+    ].join('; ');
+    out.writeln(
+      [
+        cell(w.canonical.key),
+        cell(w.canonical.kind.name),
+        cell(w.canonical.repository),
+        cell(w.canonical.collection),
+        cell(w.canonical.identifier),
+        '${w.claims.length}',
+        w.hasConflicts ? 'yes' : 'no',
+        cell(w.referenceVariants.join(' | ')),
+        cell(conflictsText),
+        cell(w.manifests.join(' | ')),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
 
 final List<(RegExp, String)> _repoAliases = [
   (
@@ -479,6 +509,7 @@ final List<(RegExp, String)> _repoAliases = [
   ),
   (RegExp(r'(?:London[,\s]+)?(?:British\s+Library|\bBL\b)', caseSensitive: false), 'BL'),
   (RegExp(r'(?:Oxford[,\s]+)?(?:Bodleian(?:\s+Library)?|Bodl\.?)\b', caseSensitive: false), 'Bodl'),
+  (RegExp(r'(?:Cambridge[,\s]+)?(?:University\s+Library|\bCUL\b)', caseSensitive: false), 'CUL'),
   (
     RegExp(
       r'(?:Leiden[,\s]+)?(?:Universiteitsbibliotheek|UB\s+Leiden|Leiden)\b',
@@ -504,7 +535,88 @@ final List<(RegExp, String)> _repoAliases = [
     ),
     'Erfurt',
   ),
-  // Additional repositories attested across SCTA, DRCS, PiK, and Steinschneider exports.
+  // Additional repositories attested across SCTA, DRCS, PiK, Steinschneider, DARE, and Geniza exports.
+  (
+    RegExp(
+      r'(?:Istanbul[,\s]+)?(?:S[üu]leymaniye(?:\s+(?:K[üu]t[üu]phanesi|Yazma\s+Eser\s+K[üu]t[üu]phanesi|Library))?)\b',
+      caseSensitive: false,
+    ),
+    'Süleymaniye',
+  ),
+  (
+    RegExp(
+      r'(?:El\s+)?Escorial(?:[,\s]+(?:Real\s+Biblioteca|RBME))?|\bRBME\b',
+      caseSensitive: false,
+    ),
+    'Escorial',
+  ),
+  (
+    RegExp(
+      r'(?:Jerusalem[,\s]+)?(?:National\s+Library\s+of\s+Israel|\bNLI\b|\bJNUL\b)',
+      caseSensitive: false,
+    ),
+    'NLI',
+  ),
+  (
+    RegExp(
+      r'(?:New\s+York[,\s]+)?(?:Jewish\s+Theological\s+Seminary|\bJTS\b|\bJTSA\b)',
+      caseSensitive: false,
+    ),
+    'JTS',
+  ),
+  (
+    RegExp(
+      r'(?:St\.?\s*Petersburg[,\s]+)?(?:National\s+Library\s+of\s+Russia|\bNLR\b|\bRNL\b)',
+      caseSensitive: false,
+    ),
+    'NLR',
+  ),
+  (
+    RegExp(
+      r'(?:Moscow|Moskau)[,\s]+(?:Russian\s+State\s+Library|\bRSL\b|\bRGB\b)|\bRSL\b',
+      caseSensitive: false,
+    ),
+    'RSL',
+  ),
+  (
+    RegExp(
+      r'(?:Milano|Milan|Mailand)[,\s]+(?:Biblioteca\s+Ambrosiana|Bibl\.?\s*Ambros\.?)|\bAmbrosiana\b',
+      caseSensitive: false,
+    ),
+    'Ambrosiana',
+  ),
+  (
+    RegExp(
+      r'(?:Venezia|Venice|Venedig)[,\s]+(?:Biblioteca\s+(?:Nazionale\s+)?Marciana|BNM)|\bMarciana\b',
+      caseSensitive: false,
+    ),
+    'Marciana',
+  ),
+  (
+    RegExp(
+      r'(?:Madrid[,\s]+)?(?:Biblioteca\s+Nacional\s+de\s+Espa[ñn]a|\bBNE\b)',
+      caseSensitive: false,
+    ),
+    'BNE',
+  ),
+  (
+    RegExp(
+      r'(?:Heidelberg[,\s]+)?(?:Universit[äa]tsbibliothek\s+Heidelberg|UB\s+Heidelberg)\b',
+      caseSensitive: false,
+    ),
+    'Heidelberg',
+  ),
+  (
+    RegExp(
+      r'(?:Praha|Prague|Prag)[,\s]+(?:N[áa]rodn[íi]\s+knihovna|\bNK\s*CR\b|\bNK\b)',
+      caseSensitive: false,
+    ),
+    'Prague',
+  ),
+  (
+    RegExp(r'(?:Gent|Ghent)[,\s]+(?:Universiteitsbibliotheek|UB\s+Gent)\b', caseSensitive: false),
+    'Ghent',
+  ),
   (
     RegExp(
       r'(?:Berlin[,\s]+)?(?:SBB(?:-PK)?|Staatsbibliothek\s+zu\s+Berlin)\b',
@@ -593,15 +705,19 @@ final List<(RegExp, String)> _repoAliases = [
   (RegExp(r'\bM[üu]nchen\b|\bMunich\b', caseSensitive: false), 'BSB'),
   (RegExp(r'\bWien\b|\bVienna\b', caseSensitive: false), 'ÖNB'),
   (RegExp(r'\bParis\b', caseSensitive: false), 'BnF'),
+  (RegExp(r'\bCambridge\b', caseSensitive: false), 'CUL'),
   (RegExp(r'\bParma\b', caseSensitive: false), 'Parma'),
   (RegExp(r'\bTroyes\b', caseSensitive: false), 'Troyes'),
   (RegExp(r'\bAssisi\b', caseSensitive: false), 'Assisi'),
   (RegExp(r'\bBasel\b', caseSensitive: false), 'Basel'),
+  (RegExp(r'\bHeidelberg\b', caseSensitive: false), 'Heidelberg'),
 ];
 
 final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Clm\.?\s*', caseSensitive: false), 'Clm', 'BSB'),
   (RegExp(r'^Cgm\.?\s*', caseSensitive: false), 'Cgm', 'BSB'),
+  (RegExp(r'^Cpg\.?\s*', caseSensitive: false), 'Cpg', 'Heidelberg'),
+  (RegExp(r'^Cpl\.?\s*', caseSensitive: false), 'Cpl', 'Heidelberg'),
   (RegExp(r'^(?:Chm\.?|Cod\.?\s*hebr\.?)\s*', caseSensitive: false), 'Cod. hebr.', ''),
   (RegExp(r'^Vat\.?\s*lat\.?\s*', caseSensitive: false), 'Vat. lat.', 'BAV'),
   (RegExp(r'^Vat\.?\s*ebr\.?\s*', caseSensitive: false), 'Vat. ebr.', 'BAV'),
@@ -611,7 +727,19 @@ final List<(RegExp, String, String)> _collectionAliases = [
   (RegExp(r'^Cod\.?\s*Cus\.?\s*', caseSensitive: false), 'Cod. Cus.', 'Kues'),
   (RegExp(r'^Amplon\.?\s*', caseSensitive: false), 'Amplon.', 'Erfurt'),
   (RegExp(r'^De\s+Rossi\.?\s*', caseSensitive: false), 'De Rossi', 'Parma'),
-  (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?)\s*', caseSensitive: false), 'héb.', ''),
+  (RegExp(r'^Ayasofya\.?\s*', caseSensitive: false), 'Ayasofya', 'Süleymaniye'),
+  (RegExp(r'^Carullah\.?\s*', caseSensitive: false), 'Carullah', 'Süleymaniye'),
+  (RegExp(r'^Feyzullah(?:\s+Efendi)?\.?\s*', caseSensitive: false), 'Feyzullah', 'Süleymaniye'),
+  (RegExp(r'^Esad\s+Efendi\.?\s*', caseSensitive: false), 'Esad Efendi', 'Süleymaniye'),
+  (RegExp(r'^Rag[ıi]p\s+Pa[şs]a\.?\s*', caseSensitive: false), 'Ragıp Paşa', 'Süleymaniye'),
+  (RegExp(r'^Der(?:enbourg)?\.?\s*', caseSensitive: false), 'Der.', 'Escorial'),
+  (RegExp(r'^T-?S\.?\s*', caseSensitive: false), 'T-S', 'CUL'),
+  (RegExp(r'^(?:Guenzburg|G[üu]nzburg|Ginzburg)\.?\s*', caseSensitive: false), 'Guenzburg', 'RSL'),
+  (RegExp(r'^(?:EVR|Evr|Firk(?:ovich)?)\.?\s*', caseSensitive: false), 'Evr.', 'NLR'),
+  (RegExp(r'^Marc\.?\s*gr\.?\s*', caseSensitive: false), 'Marc. gr.', 'Marciana'),
+  (RegExp(r'^Marc\.?\s*lat\.?\s*', caseSensitive: false), 'Marc. lat.', 'Marciana'),
+  (RegExp(r'^Ambros\.?\s*', caseSensitive: false), 'Ambros.', 'Ambrosiana'),
+  (RegExp(r'^(?:h[ée]b(?:r(?:eu)?)?\.?|hebr\.?|Heb\.?)\s*', caseSensitive: false), 'héb.', ''),
   (RegExp(r'^(?:Ms\.?\s*)?germ\.?\s*', caseSensitive: false), 'germ.', ''),
   (RegExp(r'^(?:Ms\.?\s*)?theol\.?\s*', caseSensitive: false), 'theol.', ''),
   (RegExp(r'^Neubauer\.?\s*', caseSensitive: false), 'Neubauer', 'Bodl'),
