@@ -102,7 +102,10 @@ void main() {
       final path = 'authors/sample/works/book/edition/$name';
       final bytes = utf8.encode(text);
       final digest = sha256.convert(bytes);
-      final cells = at('$path|$revision|$digest', language: parser == 'openiti' ? 'ar' : 'la').row.split('\t');
+      final cells = at(
+        '$path|$revision|$digest',
+        language: parser == 'openiti' ? 'ar' : 'la',
+      ).row.split('\t');
       while (cells.length < 15) {
         cells.add('');
       }

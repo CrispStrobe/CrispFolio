@@ -1497,7 +1497,15 @@ final datasetEtextCollection = Collection(
             : path.endsWith('.txt')
             ? 'plain'
             : '');
-    if (!const {'plain', 'tei', 'tei-cited', 'alto', 'sefaria', 'gutenberg', 'openiti'}.contains(parser)) {
+    if (!const {
+      'plain',
+      'tei',
+      'tei-cited',
+      'alto',
+      'sefaria',
+      'gutenberg',
+      'openiti',
+    }.contains(parser)) {
       throw const FormatException('Unsupported dataset e-text');
     }
     final uri = Uri.https(

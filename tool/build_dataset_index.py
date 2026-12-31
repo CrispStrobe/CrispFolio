@@ -24,8 +24,10 @@ SCAN_FORMATS = {"pdf", "djvu", "djv", "tif", "tiff", "jpg", "jpeg", "png", "webp
 
 
 def reviewed_openiti():
-    """The ALP round-3 publisher reviewed these exact source URLs and bytes."""
-    registry = json.loads((ROOT / "tool/arabico_latin_round3.json").read_text(encoding="utf-8"))
+    """Only specifically reviewed ALP acquisition records, with exact source URLs and bytes."""
+    registry = []
+    for name in ("arabico_latin_round3.json", "arabico_latin_round4_openiti.json"):
+        registry.extend(json.loads((ROOT / "tool" / name).read_text(encoding="utf-8")))
     return {f"authors/{r['author']}/works/{r['work']}/openiti-{r['item'].lower().replace('_', '-')}/ar-openiti-markdown.txt": r
             for r in registry if r.get("provider") == "openiti"}
 
