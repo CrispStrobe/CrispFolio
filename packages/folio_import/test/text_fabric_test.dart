@@ -244,5 +244,27 @@ void main() {
       expect(g.featureValue('region_type', region), 'paragraph');
       expect(g.levDown(region, type: 'line'), hasLength(2));
     });
+
+    test('preserves sequential cursor across blank lines and handles {before}{text}{after}', () {
+      final n1904Like = <String, String>{
+        'otext.tf': '@config\n@fmt:text-orig-full={before}{text}{after}\n',
+        'otype.tf': '@node\n@valueType=str\n\n1-4\tword\n',
+        'oslots.tf': '@edge\n@valueType=str\n\n',
+        'before.tf': '@node\n@valueType=str\n\n2\t(\n',
+        'text.tf': '@node\n@valueType=str\n\nἘν\nἀρχῇ\nἦν\nΛόγος\n',
+        'after.tf': '@node\n@valueType=str\n\n \n \n \n.\n',
+        'trans.tf': '@node\n@valueType=str\n\nin\n\nwas\nWord\n',
+      };
+      final pack = Pack.open(
+        importTextFabric(n1904Like, _info('n1904-mini', language: 'grc')).pack.build(),
+      );
+      final g = CorpusGraph.of(pack);
+      expect(pack.passageText(0), 'Ἐν ἀρχῇ ἦν Λόγος.');
+      expect(g.featureValue('before', 1), '(');
+      expect(g.featureValue('trans', 0), 'in');
+      expect(g.featureValue('trans', 1), isNull);
+      expect(g.featureValue('trans', 2), 'was');
+      expect(g.featureValue('trans', 3), 'Word');
+    });
   });
 }

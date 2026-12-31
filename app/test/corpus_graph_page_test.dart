@@ -62,7 +62,32 @@ void main() {
     await tester.tap(find.text('Structural Query'));
     await tester.pumpAndSettle();
     expect(find.text('Run query'), findsOneWidget);
+    expect(find.text('Copy TSV'), findsOneWidget);
     expect(find.textContaining('matches'), findsOneWidget);
+
+    // Inline Group-by aggregation
+    await tester.tap(find.text('No grouping'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Group: @type').last);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Aggregation by @type'), findsOneWidget);
+    expect(find.text('Copy counts TSV'), findsOneWidget);
+
+    // Clickable embedded (levDown) chip navigates the node inspector
+    final embeddedChip = find.widgetWithText(ActionChip, 'word#1');
+    await tester.scrollUntilVisible(embeddedChip, 150, scrollable: find.byType(Scrollable).last);
+    await tester.ensureVisible(embeddedChip.first);
+    await tester.pumpAndSettle();
+    expect(find.text('Embedded (levDown):'), findsOneWidget);
+    await tester.tap(embeddedChip.first);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Node #1 · word'), findsOneWidget);
+
+    await tester.scrollUntilVisible(
+      find.byIcon(Icons.open_in_new).first,
+      200,
+      scrollable: find.byType(Scrollable).last,
+    );
     final openBtn = find.byIcon(Icons.open_in_new).first;
     await tester.ensureVisible(openBtn);
     await tester.pumpAndSettle();
