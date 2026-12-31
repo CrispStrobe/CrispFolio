@@ -676,14 +676,19 @@ class TerminologyConcordance {
       if (foldedMap != null) {
         final f = fold(trimmed, norm);
         if (f.isNotEmpty) {
-          final ids = foldedMap[f];
-          if (ids != null) hitIndices.addAll(ids);
+          for (final stem in _TermMatcher._semiticStemCandidates(f, norm)) {
+            final ids = foldedMap[stem];
+            if (ids != null) hitIndices.addAll(ids);
+          }
         }
       }
       if (norm == 'ar' || norm == 'he' || norm == 'jrb') {
-        for (final key in judaeoArabicSearchKeys(trimmed)) {
-          final ids = index.byJaKey[key];
-          if (ids != null) hitIndices.addAll(ids);
+        final f = fold(trimmed, norm);
+        for (final stem in _TermMatcher._semiticStemCandidates(f, norm)) {
+          for (final key in judaeoArabicSearchKeys(stem)) {
+            final ids = index.byJaKey[key];
+            if (ids != null) hitIndices.addAll(ids);
+          }
         }
       }
     }
@@ -903,6 +908,53 @@ class _TermMatcher {
 
   bool get isEmpty => _lengths.isEmpty;
 
+  static Iterable<String> _semiticStemCandidates(String folded, String language) sync* {
+    yield folded;
+    if (folded.length < 3) return;
+    final seen = <String>{folded};
+    bool ok(String s) => s.length >= 2 && seen.add(s);
+    if (language == 'ar' || language == 'jrb') {
+      const singles = {'و', 'ف', 'ب', 'ك', 'ل'};
+      const doubles = {'وب', 'وك', 'ول', 'فب', 'فك', 'فل'};
+      if (folded.startsWith('لل') && folded.length >= 4) {
+        final al = 'ال${folded.substring(2)}';
+        if (ok(al)) yield al;
+      }
+      if (folded.length >= 4 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (s.length >= 3 && ok(s)) yield s;
+      }
+      if (folded.length >= 5 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (s.length >= 3 && ok(s)) yield s;
+      }
+    }
+    if (language == 'he' || language == 'jrb') {
+      const singles = {'ו', 'ב', 'כ', 'ל', 'מ', 'ה', 'ש'};
+      const doubles = {'וב', 'וכ', 'ול', 'ומ', 'וה', 'וש', 'שב', 'שכ', 'של', 'שמ', 'שה'};
+      if (folded.length >= 3 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (ok(s)) yield s;
+      }
+      if (folded.length >= 4 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (ok(s)) yield s;
+      }
+    }
+    if (language == 'syc') {
+      const singles = {'ܘ', 'ܒ', 'ܕ', 'ܠ'};
+      const doubles = {'ܘܒ', 'ܘܕ', 'ܘܠ'};
+      if (folded.length >= 3 && singles.contains(folded[0])) {
+        final s = folded.substring(1);
+        if (ok(s)) yield s;
+      }
+      if (folded.length >= 4 && doubles.contains(folded.substring(0, 2))) {
+        final s = folded.substring(2);
+        if (ok(s)) yield s;
+      }
+    }
+  }
+
   /// Whether [term] contains any word matching a possible phrase start.
   bool termMatchesFirstWord(String term) {
     if (term.isEmpty) return false;
@@ -916,7 +968,9 @@ class _TermMatcher {
     }
     if (asciiAlnum) return _lengths.containsKey(fold(term, language));
     for (final m in _words.allMatches(term)) {
-      if (_lengths.containsKey(fold(m[0]!, language))) return true;
+      for (final stem in _semiticStemCandidates(fold(m[0]!, language), language)) {
+        if (_lengths.containsKey(stem)) return true;
+      }
     }
     return false;
   }
@@ -926,24 +980,28 @@ class _TermMatcher {
     final words = _words.allMatches(text).iterator;
     while (words.moveNext()) {
       final word = words.current;
-      final widths = _lengths[fold(word[0]!, language)];
-      if (widths == null) continue;
-      // Only scan ahead after a possible first word. Punctuation between
-      // terms cannot turn two separate sentences into an attestation.
-      var end = word.end;
-      for (var width = 1; ; width++) {
-        if (widths.contains(width)) {
-          final phrase = text.substring(word.start, end).replaceAll(_spaces, ' ');
-          final key = fold(phrase, language);
-          if (_direct.contains(key)) return (word.start, end, false);
-          if (_converted.contains(key)) alternative ??= (word.start, end, true);
+      final firstFolded = fold(word[0]!, language);
+      for (final stem in _semiticStemCandidates(firstFolded, language)) {
+        final widths = _lengths[stem];
+        if (widths == null) continue;
+        // Only scan ahead after a possible first word. Punctuation between
+        // terms cannot turn two separate sentences into an attestation.
+        var end = word.end;
+        for (var width = 1; ; width++) {
+          if (widths.contains(width)) {
+            final key = width == 1
+                ? stem
+                : '$stem ${fold(text.substring(word.end, end).trim().replaceAll(_spaces, ' '), language)}';
+            if (_direct.contains(key)) return (word.start, end, false);
+            if (_converted.contains(key)) alternative ??= (word.start, end, true);
+          }
+          if (!widths.any((n) => n > width)) break;
+          final gap = _spaces.matchAsPrefix(text, end);
+          if (gap == null) break;
+          final next = _words.matchAsPrefix(text, gap.end);
+          if (next == null) break;
+          end = next.end;
         }
-        if (!widths.any((n) => n > width)) break;
-        final gap = _spaces.matchAsPrefix(text, end);
-        if (gap == null) break;
-        final next = _words.matchAsPrefix(text, gap.end);
-        if (next == null) break;
-        end = next.end;
       }
     }
     return alternative;

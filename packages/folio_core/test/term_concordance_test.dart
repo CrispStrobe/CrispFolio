@@ -402,10 +402,11 @@ void main() {
     },
   );
 
-  test('registry scales to 80 concepts across 11 languages with lossless TSV/JSON glossary I/O', () {
+  test('registry scales to 100 concepts across 11 languages with lossless TSV/JSON glossary I/O', () {
     final concordance = TerminologyConcordance();
-    expect(concordance.concepts.length, greaterThanOrEqualTo(80));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(100));
     expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+    var withSanskrit = 0;
     for (final c in concordance.concepts) {
       final langs = {for (final e in c.expressions) e.language};
       expect(
@@ -418,15 +419,27 @@ void main() {
         isTrue,
         reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
       );
+      if (langs.contains('sa')) withSanskrit++;
     }
+    expect(withSanskrit, greaterThanOrEqualTo(96));
 
-    // Spot-check newly added concepts across traditions.
+    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, and Indian traditions.
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
     expect(concordance.lookup('Besonnenheit').map((c) => c.id), contains('temperance-sophrosyne'));
     expect(concordance.lookup('shunyata').map((c) => c.id), contains('void-kenon'));
     expect(concordance.lookup('amritatva').map((c) => c.id), contains('immortality-athanasia'));
+    expect(concordance.lookup('εἱμαρμένη').map((c) => c.id), contains('fate-heimarmene'));
+    expect(concordance.lookup('الجوهر الفرد').map((c) => c.id), contains('atom-jawhar-fard'));
+    expect(concordance.lookup('אלכסב').map((c) => c.id), contains('acquisition-kasb'));
+    expect(concordance.lookup('דבקות').map((c) => c.id), contains('conjunction-ittisal'));
+    expect(concordance.lookup('الإشراق').map((c) => c.id), contains('illumination-ishraq'));
+    expect(concordance.lookup('anumana').map((c) => c.id), contains('inference-anumana'));
+    expect(concordance.lookup('मोक्ष').map((c) => c.id), contains('liberation-moksha'));
+    expect(concordance.lookup('caitanya').map((c) => c.id), contains('consciousness-cit'));
+    expect(concordance.lookup('Gewissen').map((c) => c.id), contains('conscience-syneidesis'));
+    expect(concordance.lookup('sensus litteralis').map((c) => c.id), contains('exoteric-zahir'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -437,11 +450,11 @@ void main() {
     expect(fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'), isTrue);
 
     // JSON round-trip preserves full fidelity including transliterations & loci.
-    final jsonText = exportTermsJson(concordance.concepts.skip(70).toList());
+    final jsonText = exportTermsJson(concordance.concepts.skip(80).toList());
     final fromJson = parseTermsAuto(jsonText);
-    expect(fromJson, hasLength(concordance.concepts.length - 70));
-    expect(fromJson.last.id, 'immortality-athanasia');
-    expect(fromJson.last.loci, contains('Plato, Phaedo'));
+    expect(fromJson, hasLength(concordance.concepts.length - 80));
+    expect(fromJson.last.id, 'consciousness-cit');
+    expect(fromJson.last.loci, contains('Plotinus, Enn. V.3'));
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -449,7 +462,7 @@ void main() {
       targetLanguage: 'ar',
       domain: 'Metaphysics',
     );
-    expect(grcAr.length, greaterThanOrEqualTo(10));
+    expect(grcAr.length, greaterThanOrEqualTo(12));
     expect(grcAr.first.sourceLanguage, 'grc');
     expect(grcAr.first.targetLanguage, 'ar');
     final anki = exportTerminologyAnkiTsv(grcAr);
@@ -495,4 +508,111 @@ void main() {
     expect(profile.entries.first.sampleRefs, ['1', '2']);
     expect(profile.domainCounts['Ethics'], greaterThanOrEqualTo(4));
   });
+
+  test(
+    'multi-tradition realistic passage fixtures maintain recall and precision across scripts',
+    () {
+      final concordance = TerminologyConcordance();
+      final cases = <({String lang, String text, List<String> expected})>[
+        (
+          lang: 'grc',
+          text: 'τὸ ἕν καὶ ἡ ἀπάθεια καὶ ἡ εἱμαρμένη',
+          expected: ['the-one-hen', 'apatheia-equanimity', 'fate-heimarmene'],
+        ),
+        (
+          lang: 'ar',
+          text: 'قال المتكلمون بالجوهر الفرد والكسب وإجراء العادة والتوحيد',
+          expected: [
+            'atom-jawhar-fard',
+            'acquisition-kasb',
+            'custom-ada-occasionalism',
+            'divine-unity-tawhid',
+          ],
+        ),
+        (
+          lang: 'jrb',
+          text: 'אלגוהר אלפרד ואלעאדה ואלתוחיד ואלבאטן ואלטאהר',
+          expected: [
+            'atom-jawhar-fard',
+            'custom-ada-occasionalism',
+            'divine-unity-tawhid',
+            'esoteric-batin',
+            'exoteric-zahir',
+          ],
+        ),
+        (
+          lang: 'he',
+          text: 'הדבקות והאור והסוד והפשט והגאולה',
+          expected: [
+            'conjunction-ittisal',
+            'light-nur-or',
+            'esoteric-batin',
+            'exoteric-zahir',
+            'liberation-moksha',
+          ],
+        ),
+        (
+          lang: 'la',
+          text: 'sensus litteralis et sensus mysticus atque ius naturale et conscientia',
+          expected: [
+            'exoteric-zahir',
+            'esoteric-batin',
+            'natural-right-ius',
+            'conscience-syneidesis',
+          ],
+        ),
+        (
+          lang: 'sa',
+          text: 'अनुमान शब्द मोक्ष कर्मन् चित् प्रकाश',
+          expected: [
+            'inference-anumana',
+            'testimony-sabda',
+            'liberation-moksha',
+            'action-karma',
+            'consciousness-cit',
+            'light-nur-or',
+          ],
+        ),
+        (
+          lang: 'fa',
+          text: 'حکمت اشراق و نور الانوار و آگاهی',
+          expected: ['illumination-ishraq', 'consciousness-cit'],
+        ),
+        (
+          lang: 'syc',
+          text: 'ܬܐܪܬܐ ܘܢܘܗܪܐ ܘܦܘܪܩܢܐ',
+          expected: ['conscience-syneidesis', 'illumination-ishraq', 'liberation-moksha'],
+        ),
+        (
+          lang: 'de',
+          text: 'Pflicht und Gewissen und Naturrecht und Bewusstsein',
+          expected: [
+            'duty-kathekon',
+            'conscience-syneidesis',
+            'natural-right-ius',
+            'consciousness-cit',
+          ],
+        ),
+        (
+          lang: 'fr',
+          text: 'devoir et droit naturel et sens littéral et conscience de soi',
+          expected: ['duty-kathekon', 'natural-right-ius', 'exoteric-zahir', 'consciousness-cit'],
+        ),
+      ];
+
+      for (final c in cases) {
+        final pack = _pack('fx-${c.lang}', 'Fixture ${c.lang}', c.lang, '1', c.text);
+        final detected = concordance.conceptsInPassage(pack, 0).map((h) => h.concept.id).toSet();
+        expect(
+          detected,
+          containsAll(c.expected),
+          reason: 'Missing expected concepts in ${c.lang}: "${c.text}" (got $detected)',
+        );
+      }
+
+      // Precision check: neutral non-philosophical prose yields zero hits.
+      final neutral = _pack('fx-neutral', 'Chronicle', 'en', '1', 'The river crossed the valley.');
+      expect(concordance.conceptsInPassage(neutral, 0), isEmpty);
+    },
+  );
 }

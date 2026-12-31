@@ -3,6 +3,7 @@ import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
+import 'package:crispfolio/parts/passage_text.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -597,6 +598,109 @@ void main() {
       }
       expect(find.byKey(const ValueKey('lxx-divergence-banner')), findsOneWidget);
       expect(find.textContaining('MT JER 46–51 ↔ LXX JER 25:14–31:44'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage Work Concept Index ranks concepts, filters domains, and PassageText renders opt-in dotted term underlines',
+    (tester) async {
+      final storage = MemoryStorage();
+      final eth =
+          PackBuilder(
+              PackInfo(
+                id: 'ethica-de',
+                title: 'Ethik',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Pflicht', after: ' ')
+            ..token('und', after: ' ')
+            ..token('Gewissen')
+            ..passage('2')
+            ..token('Pflicht', after: ' ')
+            ..token('und', after: ' ')
+            ..token('Bewusstsein');
+
+      final shelf = await shelfWith([ImportResult(eth)], storage: storage);
+      addTearDown(shelf.dispose);
+
+      // Persist opt-in showTerms toggle through Shelf reload.
+      expect(shelf.showTerms, isFalse);
+      shelf.showTerms = true;
+      await shelf.saveSettings();
+      final reloaded = Shelf(storage, openModels: (_) => FakeModels());
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.showTerms, isTrue);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      // Launch TerminologyPage directly in Work Concept Index mode for ethica-de.
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: reloaded,
+          child: const MaterialApp(home: TerminologyPage(initialWorkId: 'ethica-de')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('Concepts in this text'), findsOneWidget);
+      expect(find.text('Moral Duty / Appropriate Action'), findsOneWidget);
+      expect(find.text('2×'), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-ref-duty-kathekon-1')), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-ref-duty-kathekon-2')), findsOneWidget);
+
+      // Filter by Philosophy of Mind domain -> keeps Consciousness, hides Duty.
+      await tapVisible(tester, find.byKey(const ValueKey('index-domain-Philosophy of Mind')));
+      await tester.pumpAndSettle();
+      expect(find.text('Consciousness / Self-Awareness'), findsOneWidget);
+      expect(find.text('Moral Duty / Appropriate Action'), findsNothing);
+
+      // Inspect term switches back to Browse mode focused on that concept.
+      await tapVisible(tester, find.byKey(const ValueKey('index-inspect-consciousness-cit')));
+      await tester.pumpAndSettle();
+      expect(find.text('Cross-language expressions'), findsOneWidget);
+
+      // PassageText renders dotted underlines for detected philosophical term spans.
+      final pack = await reloaded.open('ethica-de');
+      final hits = reloaded.terminology.conceptsInPassage(pack, 0);
+      expect(hits, hasLength(2));
+      await tester.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: PassageText(
+              pack: pack,
+              from: pack.start(0),
+              to: pack.end(0),
+              passage: 0,
+              style: const TextStyle(fontSize: 16),
+              termHighlights: [for (final h in hits) (start: h.start, end: h.end)],
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final rich = tester.widget<RichText>(find.byType(RichText));
+      final root = rich.text as TextSpan;
+      final dotted = (root.children ?? const <InlineSpan>[])
+          .whereType<TextSpan>()
+          .where(
+            (s) =>
+                s.style?.decoration == TextDecoration.underline &&
+                s.style?.decorationStyle == TextDecorationStyle.dotted,
+          )
+          .map((s) => s.text)
+          .toList();
+      expect(dotted, containsAll(['Pflicht', 'Gewissen']));
       expect(tester.takeException(), isNull);
     },
   );

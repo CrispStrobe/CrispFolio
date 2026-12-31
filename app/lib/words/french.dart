@@ -2293,4 +2293,10 @@ const french = {
   'Automatic': 'Automatique',
   'Cross-edition concordance': 'Concordance inter-éditions',
   'Septuagint / Masoretic structure': 'Structure Septante / Massorétique',
+  'Concepts in this text': 'Concepts dans ce texte',
+  'Install an edition to index philosophical concepts.':
+      'Installez une édition pour indexer les concepts philosophiques.',
+  'No registered philosophical terms found in this edition.':
+      'Aucun terme philosophique répertorié n’a été trouvé dans cette édition.',
+  'Inspect term': 'Examiner le terme',
 };

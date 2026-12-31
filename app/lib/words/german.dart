@@ -2304,4 +2304,10 @@ const german = {
   'Automatic': 'Automatisch',
   'Cross-edition concordance': 'Editionsübergreifende Konkordanz',
   'Septuagint / Masoretic structure': 'Septuaginta-/Masora-Aufbau',
+  'Concepts in this text': 'Begriffe in diesem Text',
+  'Install an edition to index philosophical concepts.':
+      'Installieren Sie eine Ausgabe, um philosophische Begriffe zu indizieren.',
+  'No registered philosophical terms found in this edition.':
+      'In dieser Ausgabe wurden keine erfassten philosophischen Begriffe gefunden.',
+  'Inspect term': 'Begriff prüfen',
 };
