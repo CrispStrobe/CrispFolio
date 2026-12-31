@@ -434,6 +434,8 @@ const frenchTitles = {
       'Wiktionnaire : moyen anglais, définitions anglaises',
   'Wiktionary: Middle Dutch, with English definitions':
       'Wiktionnaire : moyen néerlandais, définitions anglaises',
+  'Wiktionary: Greek, with English definitions': 'Wiktionnaire : grec, définitions anglaises',
+  'Wiktionary: Pali, with English definitions': 'Wiktionnaire : pāli, définitions anglaises',
   'The Dictionary of Sir Thomas Elyot': 'Le dictionnaire de Sir Thomas Elyot',
   '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
   'An Elementary Latin Dictionary': 'Dictionnaire latin élémentaire',

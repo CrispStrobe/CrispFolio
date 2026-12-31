@@ -430,6 +430,8 @@ const germanTitles = {
       'Wiktionary: Mittelenglisch, englisch erklärt',
   'Wiktionary: Middle Dutch, with English definitions':
       'Wiktionary: Mittelniederländisch, englisch erklärt',
+  'Wiktionary: Greek, with English definitions': 'Wiktionary: Griechisch, englisch erklärt',
+  'Wiktionary: Pali, with English definitions': 'Wiktionary: Pali, englisch erklärt',
   'The Dictionary of Sir Thomas Elyot': 'Das Wörterbuch des Sir Thomas Elyot',
   '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
   'An Elementary Latin Dictionary': 'Lateinisches Elementarwörterbuch',

@@ -119,6 +119,8 @@ void main() {
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
+    expect(ids(_info('el'), AidKind.dictionary), contains('wikt-el'));
+    expect(ids(_info('pi'), AidKind.dictionary), ['wikt-pi']);
     if (!storeBuild) {
       expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
         'lane-ar',
