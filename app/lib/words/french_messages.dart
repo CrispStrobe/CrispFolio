@@ -507,11 +507,13 @@ const frenchMessages = {
   'Wrong size for dictionary block {0}': 'Taille incorrecte du bloc {0} du dictionnaire',
   'Missing record size in block {0}': 'Taille de la fiche absente du bloc {0}',
   'Invalid record size in block {0}': 'Taille de fiche incorrecte dans le bloc {0}',
-  'Unexpected data after the last dictionary block': 'Données inattendues après le dernier bloc du dictionnaire',
+  'Unexpected data after the last dictionary block':
+      'Données inattendues après le dernier bloc du dictionnaire',
   'Incomplete or invalid dictionary record': 'Fiche de dictionnaire incomplète ou incorrecte',
   'Expected one d:entry per dictionary record': 'Un élément d:entry est requis par fiche',
   'Missing headword or definition': 'Vedette ou définition manquante',
-  'Invalid or unsupported Dictan FDB dictionary': 'Dictionnaire Dictan FDB incorrect ou non pris en charge',
+  'Invalid or unsupported Dictan FDB dictionary':
+      'Dictionnaire Dictan FDB incorrect ou non pris en charge',
   'Unsupported SQLite integer': 'Entier SQLite non pris en charge',
   'Dictionary (StarDict)': 'Dictionnaire (StarDict)',
   'SWORD module': 'Module SWORD',

@@ -507,11 +507,13 @@ const germanMessages = {
   'Wrong size for dictionary block {0}': 'Falsche Größe des Wörterbuchblocks {0}',
   'Missing record size in block {0}': 'Größenangabe in Block {0} fehlt',
   'Invalid record size in block {0}': 'Ungültige Datensatzgröße in Block {0}',
-  'Unexpected data after the last dictionary block': 'Unerwartete Daten nach dem letzten Wörterbuchblock',
+  'Unexpected data after the last dictionary block':
+      'Unerwartete Daten nach dem letzten Wörterbuchblock',
   'Incomplete or invalid dictionary record': 'Unvollständiger oder ungültiger Wörterbucheintrag',
   'Expected one d:entry per dictionary record': 'Pro Wörterbucheintrag wird ein d:entry erwartet',
   'Missing headword or definition': 'Stichwort oder Definition fehlt',
-  'Invalid or unsupported Dictan FDB dictionary': 'Ungültiges oder nicht unterstütztes Dictan-Wörterbuch',
+  'Invalid or unsupported Dictan FDB dictionary':
+      'Ungültiges oder nicht unterstütztes Dictan-Wörterbuch',
   'Unsupported SQLite integer': 'Nicht unterstützte SQLite-Ganzzahl',
   'Dictionary (StarDict)': 'Wörterbuch (StarDict)',
   'SWORD module': 'SWORD-Modul',
