@@ -1,0 +1,15 @@
+[
+  {"id":"bsb11396763-00006-018-body","before":"Puteo cuius aqua","after":"Puteo cuius aquæ","reason":"Final e ligature on the facsimile"},
+  {"id":"bsb11396763-00006-020-body","before":"funein funi","after":"funem funi","reason":"Read the printed final m against the scan"},
+  {"id":"bsb11396763-00015-044-body","before":"N proſecutiõe","after":"In proſecutiõe","reason":"Woodcut initial I to the left of the line crop"},
+  {"id":"bsb11396763-00015-051-body","before":"Ncapitulo","after":"In capitulo","reason":"Woodcut initial I to the left of the line crop"},
+  {"id":"bsb11396763-00015-051-body","before":"pettę","after":"petrę","reason":"Printed r and e caudata"},
+  {"id":"bsb11396763-00015-052-body","before":"ſi licem","after":"ſilicem","reason":"Read the uninterrupted printed word"},
+  {"id":"bsb11396763-00016-024-body","before":"N proſecutione","after":"In proſecutione","reason":"Woodcut initial I to the left of the line crop"},
+  {"id":"bsb11396763-00021-028-body","before":"Cias","after":"Scias","reason":"Woodcut initial S to the left of the line crop"},
+  {"id":"bsb11396763-00077-014-body","before":"Ropoſitiones","after":"Propoſitiones","reason":"Woodcut initial P to the left of the line crop"},
+  {"id":"bsb11396763-00077-019-body","before":"cũ cis:","after":"cũ eis:","reason":"Read e from the image"},
+  {"id":"bsb11396763-00227-005-body","before":"AEc ſunt","after":"Hæc ſunt","reason":"Woodcut initial H and ae ligature in the scan"},
+  {"id":"bsb11396763-00177-057-body","before":"'","after":"m","region":"gathering-signature","reason":"Printed gathering signature in the lower margin"},
+  {"id":"bsb11396763-00229-042-body","before":"~","after":"112","reason":"Printed list number below 111 and above 113"}
+]
