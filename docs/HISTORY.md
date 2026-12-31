@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Added [Abbott-Smith and HebrewStrong downloads](LEXICON_SOURCES.md#installing-the-two-biblical-dictionaries). Verified all 5,896 Greek and 8,674 Hebrew and Aramaic articles through import and reopening, plus word and Strong number lookups and first-tap reader tests.
+- Verified the [Jastrow 1903 local import](../tool/jastrow/README.md) against the publisher’s database metadata and all 32,512 linked records. Kept printed homograph labels separate from lookup keys. Recorded two equivalences and four gaps.
 - Added [offline sentence dictionary choices](LATIN_WORDS.md#choosing-a-definition-in-a-sentence) for Georges and private Latin lexicons. Imported TEI definitions and translations can be selected per occurrence. Readers can inspect examples and notes alongside them. The optional model skips manually glossed targets and edition glosses remain protected.
 - Added WORDS-assisted citation recovery across both Georges volumes. Recovery on the original 212 selected snippets increased from 54 to 71. A second opt-in selection covers four more articles with 25 Latin snippets. [Reproduction and limitations](../tool/GEORGES.md).
 - Compared the shared Georges ranker with and without paradigm and infinitive checks on 35 development sentences and 21 new sentences. On the second set each version suggested four correct senses and abstained on 17. These authored cases do not establish accuracy on real editions.

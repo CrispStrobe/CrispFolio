@@ -29,10 +29,10 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 - [ ] Check public releases for a Georges TextGrid object with reuse terms or an unambiguous UZH licence and documented transcription source.
 - [ ] Extend the 22-entry Georges 1843 sample across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
+
 ### Machine-readable dictionaries
 
-- [ ] Verify and import Sefaria’s public-domain London 1903 Jastrow. Preserve Hebrew and Aramaic headwords, variants, homographs, rabbinic citations and edition attribution. Check full export coverage against the edition.
-- [ ] Build separate packs for Abbott-Smith TEI and Open Scriptures HebrewStrong. Test Greek accents, Hebrew pointing, Aramaic, Strong numbers, cross-references and reader lookup after restart. Check source hashes, import counts and licences before publishing.
+- [ ] Collate the [Jastrow snapshot](tool/jastrow/README.md) with the London 1903 print edition, including the four missing definitions and two equivalences. Verify variant lookups and citations before publishing an installable pack.
 - [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings. Import the keyed CC0 Elyot 1538 TEI with historical spellings intact.
 - [ ] Evaluate Arabic WordNet 4.0 as an optional Modern Standard Arabic semantic index. Check AI-translated senses against independent examples and preserve upstream notices and edition boundaries.
 - [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.

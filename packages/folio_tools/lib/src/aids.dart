@@ -174,7 +174,7 @@ List<Aid> aidsFor(
     // enough: what they have of Liddell, Scott and Jones are the full articles.
     bool fitsLess(PackInfo d) => text.references == 'bible'
         ? d.id == 'lsj-full'
-        : const {'tbesg', 'lsj', 'dodson-greek-lexicon'}.contains(d.id) ||
+        : const {'tbesg', 'lsj', 'dodson-greek-lexicon', 'abbott-smith'}.contains(d.id) ||
               d.id.startsWith('ubs-greek');
     final buckets = List.generate(4, (_) => <Aid>[]);
     final primary = readers.firstOrNull;

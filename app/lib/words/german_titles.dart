@@ -164,6 +164,10 @@ const germanTitles = {
   // Dictionaries
   'Latin dictionary': 'Lateinisches Wörterbuch',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, lateinisch-englisch',
+  'Strong’s Hebrew and Aramaic Dictionary': 'Strongs hebräisches und aramäisches Wörterbuch',
+  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
+  'A Manual Greek Lexicon of the New Testament': 'Griechisches Handwörterbuch zum Neuen Testament',
+  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
   'Brief lexicon of biblical Greek': 'Kurzes Wörterbuch des biblischen Griechisch',
   'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith':
       'Translators Brief lexicon of Extended Strongs for Greek, nach Abbott-Smith',
