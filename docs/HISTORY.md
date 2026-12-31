@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-06 Typed base-work ↔ derivative navigation and related research scope.**
+  - Extended [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) with
+    `gloss`, `verseAdaptation`, and `continuation` relation kinds, external work title fields for
+    unresolved external base works, directional `WorkRelationView` (`baseWorks`, `derivatives`,
+    and `translations` kept under their established work grouping), and `toSearchScope()` exporting
+    matched installed editions into a CAT-07 `SearchScope` with an explicit non-assertion
+    disclaimer (tested in
+    [`reception_links_test.dart`](../packages/folio_core/test/reception_links_test.dart)).
+  - Extended `reception` / `trace_reception` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) with
+    `direction`, `relation`, directional `relations` JSON, and `save_scope` (tested in
+    [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Upgraded `_ReceptionLinksSection` in
+    [`authors_page.dart`](../app/lib/pages/authors_page.dart) and added `initialScopeId` handoff in
+    [`search_all_page.dart`](../app/lib/pages/search_all_page.dart) with German/French translations
+    and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **CAT-07 Reusable search scopes and local query history.**
   - Added [`search_scopes.dart`](../packages/folio_core/lib/src/search_scopes.dart) (`SearchScope`,
     `SearchScopeFacets`, `ResolvedSearchScope`, `SearchQueryEntry`, `SearchScopeStore`) supporting

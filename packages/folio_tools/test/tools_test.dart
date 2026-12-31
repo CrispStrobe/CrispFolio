@@ -3366,6 +3366,67 @@ void main() {
     expect(hist['recentQueries'], isEmpty);
     expect(scopesCmd.show(hist), contains('History logging: paused'));
   });
+
+  test(
+    'CAT-06 reception CLI/MCP filters base/derivatives/translations and saves related scope',
+    () async {
+      final shifa =
+          PackBuilder(
+              PackInfo(
+                id: 'shifa-ar-cli',
+                title: 'Kitab al-Shifa',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final isharat =
+          PackBuilder(
+              PackInfo(
+                id: 'isharat-ar-cli',
+                title: 'al-Isharat wa-l-tanbihat',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final lib = MemoryLibrary([Pack.open(shifa.build()), Pack.open(isharat.build())]);
+      final recCmd = commands.firstWhere((c) => c.name == 'reception');
+      final searchCmd = commands.firstWhere((c) => c.name == 'search');
+
+      // Directional base works for al-Isharat includes Kitab al-Shifa and saves a related scope.
+      final res = await recCmd(lib, {
+        'query': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+        'direction': 'base',
+        'save_scope': 'Isharat Circle',
+      });
+      final relations = res['relations']! as Json;
+      expect((relations['baseWorks']! as List), isNotEmpty);
+      expect(
+        (relations['matchedInstalledIds']! as List),
+        containsAll(['shifa-ar-cli', 'isharat-ar-cli']),
+      );
+      final savedScope = res['savedScope']! as Json;
+      expect((savedScope['resolved']! as Json)['scopeId'], 'isharat-circle');
+      expect(recCmd.show(res), contains('Saved related scope Isharat Circle'));
+
+      // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
+      final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
+      expect((searchRes['texts']! as List), hasLength(2));
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

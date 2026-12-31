@@ -1,5 +1,6 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/authors_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
@@ -899,6 +900,100 @@ void main() {
       expect(reloaded.searchScopes.historyEnabled, isFalse);
       expect(reloaded.searchScopes.scopes.map((s) => s.id), contains('plato-only'));
       expect(reloaded.searchScopes.savedQueries.map((q) => q.query), ['logos']);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-06: WorkPage groups base works, derivatives, and translations and opens SearchAllPage with related scope',
+    (tester) async {
+      final guideInfo = PackInfo(
+        id: 'guide-he-cat06',
+        title: 'Guide for the Perplexed',
+        author: 'Maimonides',
+        language: 'he',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+      final summaInfo = PackInfo(
+        id: 'summa-la-cat06',
+        title: 'Summa Theologiae',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+      final unrelatedInfo = PackInfo(
+        id: 'unrelated-grc-cat06',
+        title: 'Unrelated Poem',
+        author: 'Anonymous',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+
+      final shelf = await shelfWith([
+        ImportResult(
+          PackBuilder(guideInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+        ImportResult(
+          PackBuilder(summaInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+        ImportResult(
+          PackBuilder(unrelatedInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+      ]);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        CorpusText.single(
+          CatalogueEntry(0.1, () => guideInfo, (_, _) async => throw UnimplementedError()),
+        ),
+      ]);
+      final guide = corpus.authors.first.works.first;
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(guide)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Directional groups keep base works, derivatives, and translations cleanly distinct.
+      expect(find.text('Base works'), findsOneWidget);
+      expect(find.text('Derivatives'), findsOneWidget);
+      expect(find.text('Translations'), findsOneWidget);
+      expect(
+        find.text('Search scope only — does not assert alignment, authorship, or dependence.'),
+        findsOneWidget,
+      );
+
+      // Tapping "Search related texts" saves a CAT-07 scope and opens SearchAllPage pre-scoped.
+      await tester.tap(find.byKey(const ValueKey('search-related-scope')));
+      await tester.pumpAndSettle();
+      expect(find.byType(SearchAllPage), findsOneWidget);
+      expect(shelf.searchScopes.scopes, hasLength(1));
+      final savedScope = shelf.searchScopes.scopes.single;
+      expect(savedScope.editionIds, containsAll(['guide-he-cat06', 'summa-la-cat06']));
+      expect(savedScope.editionIds, isNot(contains('unrelated-grc-cat06')));
       expect(tester.takeException(), isNull);
     },
   );

@@ -2350,4 +2350,14 @@ const german = {
   'Resume history': 'Verlauf fortsetzen',
   'History paused': 'Verlauf pausiert',
   'Delete scope': 'Suchbereich löschen',
+  'Gloss': 'Glosse',
+  'Verse adaptation': 'Versbearbeitung',
+  'Continuation': 'Fortsetzung',
+  'Base works': 'Grundwerke',
+  'Derivatives': 'Folgewerke',
+  'Translations': 'Übersetzungen',
+  'External / unresolved': 'Extern / nicht zugeordnet',
+  'Search related texts': 'Verwandte Texte durchsuchen',
+  'Search scope only — does not assert alignment, authorship, or dependence.':
+      'Nur Suchbereich – behauptet keine Stellenausrichtung, Autorschaft oder Abhängigkeit.',
 };

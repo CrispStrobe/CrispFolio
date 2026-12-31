@@ -1114,8 +1114,9 @@ final List<Command> _studyCommands = [
   Command(
     'reception',
     'trace_reception',
-    'Lists reviewed, citable translation and reception links aligned with canonical SCH-04 work '
-        'identifiers, optionally tracing downstream transmission chains (SCH-10).',
+    'Lists reviewed, citable translation, base-work, and derivative links aligned with canonical '
+        'SCH-04 work identifiers, optionally tracing downstream chains or saving matched related '
+        'editions as a reusable CAT-07 search scope (SCH-10 / CAT-06).',
     const [
       Param('query', 'Work title or canonical work: ID; without it, lists all reviewed links'),
       Param(
@@ -1124,6 +1125,16 @@ final List<Command> _studyCommands = [
         fallback: 'no',
       ),
       Param('reviewed', 'yes: include only reviewed links', fallback: 'no'),
+      Param('direction', 'all, base (base works), derivatives, or translations', fallback: 'all'),
+      Param(
+        'relation',
+        'Optional relation filter: translation, commentary, gloss, abridgement, verseAdaptation, '
+            'continuation, quotation, refutation, reception',
+      ),
+      Param(
+        'save_scope',
+        'Optional scope name to save matched installed related editions as a reusable search scope',
+      ),
       Param(
         'terms',
         'Optional philosophical concept query (or "yes") to map SCH-03 terms across the chain’s languages',
@@ -1133,7 +1144,10 @@ final List<Command> _studyCommands = [
     (r) {
       final items = _list(r, 'links');
       final bridge = r['terminologyBridge'] as Json?;
-      if (items.isEmpty && bridge == null) return 'No matching reception links.';
+      final savedScope = r['savedScope'] as Json?;
+      if (items.isEmpty && bridge == null && savedScope == null) {
+        return 'No matching reception links.';
+      }
       final lines = <String>[
         if (r['work'] case final Json w) '${w['preferredTitle']} (${w['id']})',
         for (final l in items) ...[
@@ -1145,6 +1159,14 @@ final List<Command> _studyCommands = [
           if (l['citation'] != null) '  Citation: ${l['citation']}',
         ],
       ];
+      if (savedScope case final Json ss) {
+        final res = ss['resolved'] as Json? ?? const {};
+        final matched = (res['matchedIds'] as List?)?.cast<String>() ?? const [];
+        lines.add(
+          'Saved related scope ${res['scopeName']} (${res['scopeId']}): '
+          '${matched.length} matched edition(s)',
+        );
+      }
       if (bridge != null) {
         final langs = (bridge['languages'] as List? ?? const []).join(' → ');
         lines.add('Terminology bridge ($langs):');
@@ -1778,22 +1800,87 @@ Future<Json> _reception(Library library, Json a) async {
   final query = (a['query'] as String? ?? '').trim();
   final trace = a['trace'] == 'yes';
   final onlyReviewed = a['reviewed'] == 'yes';
+  final direction = (a['direction'] as String? ?? 'all').trim().toLowerCase();
+  if (!const {'all', 'base', 'derivatives', 'translations'}.contains(direction)) {
+    throw UserError('Unknown direction "$direction": use all, base, derivatives, or translations');
+  }
+  final relationRaw = (a['relation'] as String? ?? '').trim();
+  Set<ReceptionRelationKind>? relationFilter;
+  if (relationRaw.isNotEmpty) {
+    final parsed = <ReceptionRelationKind>{};
+    for (final raw in relationRaw.split(',')) {
+      final token = raw.trim().toLowerCase();
+      if (token.isEmpty) continue;
+      final match = ReceptionRelationKind.values
+          .where((k) => k.name.toLowerCase() == token)
+          .firstOrNull;
+      if (match == null) {
+        throw UserError('Unknown relation "$raw"');
+      }
+      parsed.add(match);
+    }
+    if (parsed.isNotEmpty) relationFilter = parsed;
+  }
+  final saveScopeName = (a['save_scope'] as String? ?? '').trim();
   final termsRaw = (a['terms'] as String? ?? '').trim();
   if (query.isEmpty) {
-    final links = onlyReviewed
-        ? [
-            for (final l in graph.links)
-              if (l.status == ReceptionReviewStatus.reviewed) l,
-          ]
-        : graph.links;
+    final links = [
+      for (final l in graph.links)
+        if ((!onlyReviewed || l.status == ReceptionReviewStatus.reviewed) &&
+            (relationFilter == null || relationFilter.contains(l.relation)))
+          l,
+    ];
     return {
       'links': [for (final l in links) l.toJson()],
     };
   }
   final found = graph.lookup(query, onlyReviewed: onlyReviewed);
-  final links = found.work != null && trace
-      ? graph.traceFrom(found.work!.id, onlyReviewed: onlyReviewed)
-      : found.links;
+  WorkRelationView? view;
+  if (found.work != null) {
+    view = graph.relationsFor(
+      found.work!.id,
+      installed: library.packs,
+      onlyReviewed: onlyReviewed,
+      relations: relationFilter,
+    );
+  }
+  List<ReceptionLink> links;
+  if (found.work != null && trace) {
+    links = [
+      for (final l in graph.traceFrom(found.work!.id, onlyReviewed: onlyReviewed))
+        if (relationFilter == null || relationFilter.contains(l.relation)) l,
+    ];
+  } else if (view != null) {
+    links = switch (direction) {
+      'base' => [for (final n in view.baseWorks) n.link],
+      'derivatives' => [for (final n in view.derivatives) n.link],
+      'translations' => [for (final n in view.translations) n.link],
+      _ => [
+        for (final n in view.baseWorks) n.link,
+        for (final n in view.derivatives) n.link,
+        for (final n in view.translations) n.link,
+      ],
+    };
+  } else {
+    links = found.links;
+  }
+  Json? savedScopeJson;
+  if (saveScopeName.isNotEmpty) {
+    if (view == null) {
+      throw UserError('Cannot save related scope: unknown canonical work "$query"');
+    }
+    final scope = view.toSearchScope(name: saveScopeName, installed: library.packs);
+    if (library is SearchScopeLibrary) {
+      final persisted = library.searchScopes.upsertScope(scope);
+      await library.saveSearchScopes();
+      savedScopeJson = {
+        'scope': persisted.toJson(),
+        'resolved': persisted.resolve(library.packs).toJson(),
+      };
+    } else {
+      savedScopeJson = {'scope': scope.toJson(), 'resolved': scope.resolve(library.packs).toJson()};
+    }
+  }
   ReceptionTerminologyBridge? bridge;
   if (found.work != null && termsRaw.isNotEmpty) {
     final conceptQuery = termsRaw.toLowerCase() == 'yes' ? null : termsRaw;
@@ -1808,6 +1895,8 @@ Future<Json> _reception(Library library, Json a) async {
     'query': query,
     if (found.work != null) 'work': found.work!.toJson(),
     'links': [for (final l in links) l.toJson()],
+    if (view != null) 'relations': view.toJson(),
+    'savedScope': ?savedScopeJson,
     if (bridge != null) 'terminologyBridge': bridge.toJson(),
   };
 }

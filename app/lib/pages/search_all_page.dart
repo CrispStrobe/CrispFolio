@@ -23,10 +23,11 @@ typedef _Found = ({List<(Pack, List<Hit>)> texts, List<String> nothing, List<Str
 
 /// Searches every text at once, a saved [SearchScope], or the [books] of one work.
 class SearchAllPage extends StatefulWidget {
-  const SearchAllPage({super.key, this.initialQuery, this.books});
+  const SearchAllPage({super.key, this.initialQuery, this.books, this.initialScopeId});
 
   final String? initialQuery;
   final ({String title, List<String> ids})? books;
+  final String? initialScopeId;
 
   @override
   State<SearchAllPage> createState() => _SearchAllPageState();
@@ -38,7 +39,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
   String? _error;
   Future<_Found>? _found;
   var _ranInitial = false;
-  String? _activeScopeId;
+  late String? _activeScopeId = widget.initialScopeId;
   String? _deletedScopeNotice;
 
   @override

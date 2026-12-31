@@ -2338,4 +2338,14 @@ const french = {
   'Resume history': 'Reprendre l’historique',
   'History paused': 'Historique suspendu',
   'Delete scope': 'Supprimer le périmètre',
+  'Gloss': 'Glose',
+  'Verse adaptation': 'Adaptation en vers',
+  'Continuation': 'Continuation',
+  'Base works': 'Œuvres de base',
+  'Derivatives': 'Œuvres dérivées',
+  'Translations': 'Traductions',
+  'External / unresolved': 'Externe / non résolu',
+  'Search related texts': 'Chercher dans les textes liés',
+  'Search scope only — does not assert alignment, authorship, or dependence.':
+      'Périmètre de recherche uniquement — n’affirme ni alignement, ni paternité, ni dépendance.',
 };
