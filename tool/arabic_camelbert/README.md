@@ -356,3 +356,71 @@ the new reading has the correct genitive but retains جُمْعَة instead of
 the source's جُمُعَة. Of 155 residual misses, 96 have an exact candidate
 elsewhere in the list. The remaining 59 need an orthographic or lexical
 coverage audit before interpreting them as ranking failures.
+
+### Follow-up on prose and candidate coverage
+
+The [prose sample](prose.tsv) contains three contiguous excerpts from the
+[Hindawi / Hallberg corpus](https://doi.org/10.5878/7rbh-gy93), Andreas Hallberg,
+*The Arabic E-Book Corpus* v1 (2024), Hindawi Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The work identifiers refer to [Ibn Sīnā](https://www.hindawi.org/books/18403864/),
+[al-Ghazālī](https://www.hindawi.org/books/51616319/) and
+[Ibn Shaddād](https://www.hindawi.org/books/20851796/). Each excerpt occurs
+once after removing marks from the corresponding CrispFolio edition at
+dataset revision `76acb123673ed714576ae4ca84b9eb70591af9f9`.
+AI supplied the vocalization before seeing predictions. Treat the readings
+as provisional, especially connected pronunciation, personal names and case.
+The sample is small and purposive. All three hadith collections now count
+as development data.
+
+Add `--include-prose` to the paired command above with fresh output paths.
+For each strict coverage miss, the JSON field `inventory` reports whether a
+possible spelling or liaison variant was selected, available elsewhere, or
+unresolved. The comparison allows dagger alif, initial kasra on bare alif,
+final sukūn on plural wāw's silent alif or on -hum/-him/-kum, and selected liaison
+vowels before alif. These are diagnostic hypotheses. A spelling match alone
+cannot establish the same morphological analysis. All three categories
+remain strict misses.
+
+The [first paired run](prose_audit.tsv) compares CrispEmbed `22f8725` with
+`ec276f9`. The latter adds tagged vocatives, particles, prepositions and
+temporal expressions. Of 59 strict coverage misses on al-Tirmidhī and
+Abū Dāwūd in the baseline, 20 were possible variants already selected, 26 had
+a variant elsewhere and 13 remained unresolved. The other 96 baseline
+misses had exact candidates. The follow-up gained 14 strict matches in those
+collections and two in Muslim. On the fresh prose it gained just one,
+بِهِ in Ibn Shaddād. No strict matches were lost. The prose became development
+data once these results were inspected.
+
+The [second run](construct_audit.tsv) compares the same baseline with
+[`e0eb153`](https://github.com/CrispStrobe/CrispEmbed/commit/e0eb15305ab2d337369ade35aa10ccdab5c6111b).
+It adds genitive chains after prepositions. Reproduce either TSV by using
+the indicated binaries with `--previous` and `--include-prose`.
+
+| Sample | Tokens | Exact candidate | Baseline | First run | Second run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Muslim | 145 | 121 | 70 | 72 | 72 |
+| al-Tirmidhī | 123 | 87 | 39 | 46 | 46 |
+| Abū Dāwūd | 133 | 110 | 62 | 69 | 69 |
+| Ibn Sīnā | 41 | 36 | 15 | 15 | 15 |
+| al-Ghazālī | 37 | 35 | 16 | 16 | 23 |
+| Ibn Shaddād | 36 | 29 | 15 | 16 | 16 |
+
+All seven additional gains occur in one excerpt used for development.
+In two further places the case improved but the reader still selected
+النَّفَسِ (breath) where the context calls for النَّفْسِ (soul).
+A new independent sample is needed to assess generalization.
+
+### Second, unseen passages
+
+After freezing the C++ changes, we selected [three further excerpts](prose_check.tsv)
+from the same credited editions and supplied AI readings before prediction.
+These passages deliberately include prepositional constructions, so they
+test the rule on new examples within the same works. They cannot estimate
+accuracy across genres. Run the same command with `--prose-check-only`
+instead of `--include-prose` to reproduce the [audit](check_audit.tsv).
+
+Strict agreement rose from 37 to 44 of 81 words. Ibn Sīnā gained five
+(8 to 13 of 23), Ibn Shaddād two (12 to 14 of 30) and al-Ghazālī stayed
+at 17 of 28. No strict matches were lost. All gains came from the
+genitive rule. One additional case change left the internal vowel
+difference in الظُّلُمَاتِ unresolved. Seventy exact readings were available.
