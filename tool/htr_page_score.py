@@ -45,6 +45,23 @@ def overlap(a, b):
     return inter / ((a[2] - a[0]) * (a[3] - a[1]) + (b[2] - b[0]) * (b[3] - b[1]) - inter)
 
 
+def two_column_order(lines, size, direction):
+    geometry = boxes(lines, size)
+    if len(geometry) != len(lines):
+        return lines
+    starts = sorted((box[0] if direction == 'ltr' else -box[2], index)
+                    for index, box in geometry.items())
+    minimum = max(4, len(lines) // 5)
+    gap, split = max(((starts[i][0] - starts[i - 1][0], i)
+                      for i in range(minimum, len(starts) - minimum + 1)), default=(0, 0))
+    if gap < 0.08:
+        return lines
+    # Keep every line, including a merged crop that crosses the gutter. Its
+    # leading edge identifies the column containing the start of the line.
+    return [lines[i] for band in (starts[:split], starts[split:])
+            for _, i in sorted(band, key=lambda pair: (geometry[pair[1]][1], pair[1]))]
+
+
 def layout_scores(reference, predicted, reference_size, prediction_size):
     gold, found = boxes(reference, reference_size), boxes(predicted, prediction_size)
     candidates = []
@@ -86,7 +103,7 @@ def rates(row):
             for mode in ('nfc', 'nfd')}
 
 
-def score_panel(panel_file, predictions, reading='primary'):
+def score_panel(panel_file, predictions, reading='primary', order='page-xml'):
     summaries = defaultdict(lambda: defaultdict(int))
     results, seen = [], set()
     for item in json.loads(panel_file.read_bytes())['pages']:
@@ -106,6 +123,8 @@ def score_panel(panel_file, predictions, reading='primary'):
         if prediction.is_file():
             data = prediction.read_bytes()
             lines, prediction_size = page_lines(data)
+            if order != 'page-xml':
+                lines = two_column_order(lines, prediction_size, order.rsplit('-', 1)[-1])
             output = manuscript_reading(folder, lines, data, reading)
         else:
             lines, prediction_size, output = [], reference_size, []
@@ -124,7 +143,7 @@ def score_panel(panel_file, predictions, reading='primary'):
             summaries[(scope, split)][field] += value
     if not results:
         raise ValueError('The reference panel has no folios')
-    return {'reading': reading, 'layout_match': 'greedy normalized bounding-box IoU ≥ 0.3',
+    return {'reading': reading, 'order': order, 'layout_match': 'greedy normalized bounding-box IoU ≥ 0.3',
             'pages': results, 'summaries': [{'scope': scope, 'split': split, **row, **rates(row)}
                                              for (scope, split), row in sorted(summaries.items())]}
 
@@ -134,9 +153,11 @@ def main():
     parser.add_argument('references', type=Path, help='JSON inventory of pinned PAGE XML or ALTO references')
     parser.add_argument('predictions', type=Path, help='Worker directory with <page-id>/page.xml')
     parser.add_argument('--reading', choices=('primary', 'alternative'), default='primary')
+    parser.add_argument('--order', choices=('page-xml', 'two-column-ltr', 'two-column-rtl'),
+                        default='page-xml', help='Compare a geometric two-column reading order')
     parser.add_argument('--out', type=Path)
     args = parser.parse_args()
-    report = score_panel(args.references, args.predictions, args.reading)
+    report = score_panel(args.references, args.predictions, args.reading, args.order)
     output = json.dumps(report, ensure_ascii=False, indent=2)
     if args.out:
         args.out.write_text(output + '\n', encoding='utf-8')

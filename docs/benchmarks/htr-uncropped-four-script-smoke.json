@@ -1,0 +1,219 @@
+{
+  "reference_inventory": "htr-reference-smoke.json",
+  "purpose": "Four-script uncropped integration comparison on published annotations.",
+  "image_preparation": "Full original field of view, downscaled to a maximum of 1800 pixels high; PNG images encoded as JPEG for recognition.",
+  "layout_match": "greedy normalized bounding-box IoU ≥ 0.3",
+  "execution": {
+    "ltr": {
+      "schema_version": 1,
+      "kraken": "7.3",
+      "torch": "2.9.1+cpu",
+      "execution": {
+        "device": "cpu",
+        "threads": 1
+      },
+      "layout": {
+        "file": "blla.mlmodel",
+        "sha256": "77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056"
+      },
+      "models": [
+        {
+          "file": "medium.safetensors",
+          "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+        },
+        {
+          "file": "small.safetensors",
+          "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3"
+        }
+      ],
+      "review_confidence": 0.8,
+      "direction": "ltr"
+    },
+    "rtl": {
+      "schema_version": 1,
+      "kraken": "7.3",
+      "torch": "2.9.1+cpu",
+      "execution": {
+        "device": "cpu",
+        "threads": 1
+      },
+      "layout": {
+        "file": "blla.mlmodel",
+        "sha256": "77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056"
+      },
+      "models": [
+        {
+          "file": "medium.safetensors",
+          "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+        },
+        {
+          "file": "small.safetensors",
+          "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3"
+        }
+      ],
+      "review_confidence": 0.8
+    }
+  },
+  "samples": [
+    {
+      "script": "latin",
+      "witness": "Arras, Bibliothèque municipale, MS 861",
+      "label": "56r",
+      "source_url": "https://github.com/HTR-United/CREMMA-Medieval-LAT/tree/292525969ad98380b398e6606a9c2a36d51913ae/data/Arras-861",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training and is represented in CATMuS.",
+      "original_image_sha256": "33b15dcef3f90b1b8beb34e964e43aa0fa040d60c0ae4c040ac8921497e6064c",
+      "derivative_sha256": "738773fc8be666c5768f3baebc51d6b5db49b88d2f7aaf509824d4bf4de6e858",
+      "annotation_sha256": "58aac4ffad3206b2e7267fecac3283cc8a24127c3f3ec69dad890c1d77202b1b",
+      "scope": "annotated-text",
+      "split": "in-domain",
+      "reference_lines": 71,
+      "prediction_lines": 70,
+      "geometry_reference_lines": 71,
+      "geometry_prediction_lines": 70,
+      "geometry_matched_lines": 70,
+      "unmatched_reference_boxes": 1,
+      "unmatched_prediction_boxes": 0,
+      "reading_order_pairs": 2415,
+      "reading_order_inversions": 101,
+      "medium": {
+        "nfc_edits": 288,
+        "nfc_reference_characters": 2825,
+        "nfc_cer": 0.10194690265486726,
+        "nfd_edits": 286,
+        "nfd_reference_characters": 2958,
+        "nfd_cer": 0.0966869506423259
+      },
+      "small": {
+        "nfc_edits": 335,
+        "nfc_reference_characters": 2825,
+        "nfc_cer": 0.11858407079646018,
+        "nfd_edits": 335,
+        "nfd_reference_characters": 2958,
+        "nfd_cer": 0.11325219743069642
+      }
+    },
+    {
+      "script": "greek",
+      "witness": "British Library Add MS 6791",
+      "label": "6791 (1)",
+      "source_url": "https://zenodo.org/records/4095301",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training.",
+      "original_image_sha256": "456d4f9489a272e27ef62dc4f2539b31290a79e8065e0fff0a66ec2cdffe3006",
+      "derivative_sha256": "4f8c20cbeef32d490a43fdf660d7c8ace6156e600e3d82f22faf463e59424bd1",
+      "annotation_sha256": "e9df399ece0750cf1664cf871df14b30c4f31452836bed2d692f1d61cb77fd8d",
+      "scope": "annotated-text",
+      "split": "in-domain",
+      "reference_lines": 16,
+      "prediction_lines": 18,
+      "geometry_reference_lines": 16,
+      "geometry_prediction_lines": 18,
+      "geometry_matched_lines": 16,
+      "unmatched_reference_boxes": 0,
+      "unmatched_prediction_boxes": 2,
+      "reading_order_pairs": 120,
+      "reading_order_inversions": 0,
+      "medium": {
+        "nfc_edits": 249,
+        "nfc_reference_characters": 777,
+        "nfc_cer": 0.3204633204633205,
+        "nfd_edits": 266,
+        "nfd_reference_characters": 941,
+        "nfd_cer": 0.2826780021253985
+      },
+      "small": {
+        "nfc_edits": 274,
+        "nfc_reference_characters": 777,
+        "nfc_cer": 0.35263835263835264,
+        "nfd_edits": 299,
+        "nfd_reference_characters": 941,
+        "nfd_cer": 0.3177470775770457
+      }
+    },
+    {
+      "script": "arabic",
+      "witness": "BULAC MS.ARA.1977",
+      "label": "BULAC_MS_ARA_1977_0012",
+      "source_url": "https://github.com/calfa-co/rasam-dataset/blob/c670eb6e6b3292899873d8b98c6575b8defce96f/page/rasam1/BULAC_MS_ARA_1977_0012.xml",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training.",
+      "original_image_sha256": "13cc063d152bfc48cdea0d124b825578fc305565c785ecc79364e2fcb88755b6",
+      "derivative_sha256": "13cc063d152bfc48cdea0d124b825578fc305565c785ecc79364e2fcb88755b6",
+      "annotation_sha256": "1ec56fd912e403680340a4cdaf8908853f93b16137e10f024b30adebf4f8f3f3",
+      "scope": "annotated-text",
+      "split": "in-domain",
+      "reference_lines": 32,
+      "prediction_lines": 32,
+      "geometry_reference_lines": 32,
+      "geometry_prediction_lines": 32,
+      "geometry_matched_lines": 31,
+      "unmatched_reference_boxes": 1,
+      "unmatched_prediction_boxes": 1,
+      "reading_order_pairs": 465,
+      "reading_order_inversions": 0,
+      "medium": {
+        "nfc_edits": 133,
+        "nfc_reference_characters": 2614,
+        "nfc_cer": 0.050879877582249426,
+        "nfd_edits": 134,
+        "nfd_reference_characters": 2617,
+        "nfd_cer": 0.05120366832250669
+      },
+      "small": {
+        "nfc_edits": 250,
+        "nfc_reference_characters": 2614,
+        "nfc_cer": 0.09563886763580719,
+        "nfd_edits": 250,
+        "nfd_reference_characters": 2617,
+        "nfd_cer": 0.09552923194497516
+      }
+    },
+    {
+      "script": "hebrew",
+      "witness": "Pinkas dataset community register",
+      "label": "Page 132_1",
+      "source_url": "https://zenodo.org/records/3569694",
+      "exposure": "PP-OCRv6 pretraining overlap is unverified. This page is used by HebOCRBench as a public Pinkas test sample.",
+      "original_image_sha256": "87129d6203378a4bf20ecf82f197c8eca6b3f7dde087ca0963e94849b9e697f7",
+      "derivative_sha256": "7679dea57d27948b6c841318d647afcecbff98a5ac83b33bd4fc3550bf531ced",
+      "annotation_sha256": "97012de884d16b1946f3dc009c7e8c4395561b8179375207a544494efeb82ffb",
+      "scope": "annotated-text",
+      "split": "unverified",
+      "reference_lines": 39,
+      "prediction_lines": 46,
+      "geometry_reference_lines": 39,
+      "geometry_prediction_lines": 46,
+      "geometry_matched_lines": 34,
+      "unmatched_reference_boxes": 5,
+      "unmatched_prediction_boxes": 12,
+      "reading_order_pairs": 561,
+      "reading_order_inversions": 10,
+      "medium": {
+        "nfc_edits": 810,
+        "nfc_reference_characters": 2500,
+        "nfc_cer": 0.324,
+        "nfd_edits": 810,
+        "nfd_reference_characters": 2500,
+        "nfd_cer": 0.324
+      },
+      "small": {
+        "nfc_edits": 950,
+        "nfc_reference_characters": 2500,
+        "nfc_cer": 0.38,
+        "nfd_edits": 950,
+        "nfd_reference_characters": 2500,
+        "nfd_cer": 0.38
+      }
+    }
+  ],
+  "latin_ordering_experiment": {
+    "purpose": "Development comparison on the same in-domain Latin page, keeping all predicted lines.",
+    "order": "two-column-ltr",
+    "baseline_inversions": 101,
+    "reading_order_inversions": 0,
+    "nfc_edits": 186,
+    "nfc_reference_characters": 2825,
+    "nfc_cer": 0.06584070796460177,
+    "nfd_edits": 180,
+    "nfd_reference_characters": 2958,
+    "nfd_cer": 0.060851926977687626
+  }
+}

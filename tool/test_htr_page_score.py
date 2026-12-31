@@ -2,9 +2,10 @@ import json
 from hashlib import sha256
 from pathlib import Path
 import tempfile
+from types import SimpleNamespace
 import unittest
 
-from htr_page_score import page_lines, score_panel
+from htr_page_score import page_lines, score_panel, two_column_order
 
 
 def page(rows, size=100):
@@ -20,6 +21,13 @@ def page(rows, size=100):
 
 
 class FolioScores(unittest.TestCase):
+    def test_column_order_keeps_a_crop_that_spans_the_gutter(self):
+        left = [SimpleNamespace(bbox=(10, y, 65 if y == 40 else 30, 5)) for y in (10, 20, 30, 40)]
+        right = [SimpleNamespace(bbox=(60, y, 30, 5)) for y in (10, 20, 30, 40)]
+        mixed = left[:3] + right + left[3:]
+        self.assertEqual(left + right, two_column_order(mixed, (100, 100), 'ltr'))
+        self.assertEqual(left, two_column_order(left, (100, 100), 'ltr'))
+
     def test_reads_an_alto_reference_at_its_original_image_size(self):
         lines, size = page_lines(b'<alto><Layout><Page WIDTH="100" HEIGHT="200">'
                                  b'<PrintSpace><TextBlock><TextLine HPOS="1" VPOS="2" WIDTH="10" HEIGHT="5">'

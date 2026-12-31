@@ -104,3 +104,14 @@ python3 tool/htr_page_score.py references.json prediction-dir --reading alternat
 ```
 
 It scores the full ordered text against the reference with NFC and NFD, including missing pages and extra text. It also reports line counts, approximate line-box correspondence and order inversions among matched boxes. The two OCR passes over three uncropped Dresden scans found 66 lines for 61 reference lines. Sixty boxes matched, with no order inversions among them. Medium scored **37.74% NFC CER** and small **42.60%** against the annotated text. Model exposure to this manuscript is unverified. These results identify recognition as the larger error source on this sample and keep extra regions visible for review. [Uncropped run receipt](benchmarks/dresden-uncropped-page-score.json) · [Scholarly transcription](https://github.com/HTR-School-Vienna/2023--byzantine-greek/blob/c6d72fb1d28aa33bf67572f360c7d4c3dabcf11a/GroundTruth_Dresden_A_151_30.01.24.xml)
+
+The four original format checks also ran from uncropped scans with the same automatic layout and both PP-OCRv6 models. Each row represents one page and its published annotation scope. The first three collections appear in the model training inventory. Pinkas pretraining exposure is unverified. [Four-script result receipt](benchmarks/htr-uncropped-four-script-smoke.json)
+
+| Witness | Medium NFC CER | Small NFC CER | Reference / predicted lines |
+| --- | ---: | ---: | ---: |
+| Latin · Arras MS 861 | 10.19% | 11.86% | 71 / 70 |
+| Greek · Add MS 6791 | 32.05% | 35.26% | 16 / 18 |
+| Arabic · BULAC MS.ARA.1977 | 5.09% | 9.56% | 32 / 32 |
+| Hebrew · Pinkas | 32.40% | 38.00% | 39 / 46 |
+
+On the Arras development page, `--order=two-column-ltr` sorted the same 70 predictions by detected column starts. It reduced order inversions from 101 to zero and CER from 10.19% to 6.58%. One reference line still had no separate crop. Keep the existing reading order as the default and test the column alternative on independently reviewed multi-column folios before adopting it. [Column-order evidence](benchmarks/htr-uncropped-four-script-smoke.json)
