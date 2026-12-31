@@ -35,6 +35,7 @@ class _FamilyPageState extends State<FamilyPage> {
   late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
 
   var _view = _View.tree;
+  var _showSplits = false;
 
   /// Whether the text of the edition counts as the oldest where it says nothing.
   var _suppose = false;
@@ -47,6 +48,10 @@ class _FamilyPageState extends State<FamilyPage> {
   late List<(int, Branch)> _tree;
   int _deepest = 1;
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
+  late CharacterMatrix _matrix;
+  late String _njNewick;
+  late int _parsimony;
+  late SplitNetwork _splitNetwork;
 
   @override
   void initState() {
@@ -83,6 +88,11 @@ class _FamilyPageState extends State<FamilyPage> {
       final more = b.origins.first.length - a.origins.first.length;
       return more != 0 ? more : order[a]! - order[b]!;
     });
+    _matrix = CharacterMatrix.fromTextStates(_states, hands: _hands);
+    final nj = neighborJoining(_matrix);
+    _njNewick = nj.toNewick();
+    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(nj, _matrix);
+    _splitNetwork = splitDecomposition(_matrix);
   }
 
   void _set(VoidCallback change) => setState(() {
@@ -119,8 +129,11 @@ class _FamilyPageState extends State<FamilyPage> {
     final info = _pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
     final enough = _family.witnesses.length > 1 && _family.places.isNotEmpty;
     final known = _family.hasDirection;
+    final nonTrivialSplits = _splitNetwork.splits.where((s) => !s.isTrivial).toList();
     final rows = !enough
         ? 0
+        : _showSplits
+        ? nonTrivialSplits.length + 1
         : !known
         ? _family.witnesses.length
         : _view == _View.tree
@@ -171,6 +184,12 @@ class _FamilyPageState extends State<FamilyPage> {
                             selected: _suppose,
                             onSelected: (v) => _set(() => _suppose = v),
                           ),
+                        if (enough)
+                          FilterChip(
+                            label: const Text('Phylogeny & splits'),
+                            selected: _showSplits,
+                            onSelected: (v) => setState(() => _showSplits = v),
+                          ),
                       ],
                     ),
                     if (_hasAnyOrder)
@@ -188,7 +207,7 @@ class _FamilyPageState extends State<FamilyPage> {
                         tr('The edition does not tell of two witnesses here that can be compared.'),
                       )
                     else ...[
-                      if (known) ...[
+                      if (known && !_showSplits) ...[
                         ViewSwitch<_View>(
                           label: tr('What is shown'),
                           value: _view,
@@ -201,7 +220,10 @@ class _FamilyPageState extends State<FamilyPage> {
                         const SizedBox(height: 12),
                       ],
                       Text(
-                        !known
+                        _showSplits
+                            ? 'Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition '
+                                  'for detecting manuscript contamination.'
+                            : !known
                             ? tr(
                                 'The edition does not say which reading arose from which. So only agreements are counted, '
                                 'and nobody stands above another.',
@@ -240,6 +262,42 @@ class _FamilyPageState extends State<FamilyPage> {
                     ]),
                     style: small,
                   ),
+                );
+              }
+              if (_showSplits) {
+                if (i == 1) {
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          SelectableText(_njNewick, style: small),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Contamination: ${_splitNetwork.incompatiblePairs} incompatible split pairs '
+                            '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
+                            style: small,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                final split = nonTrivialSplits[i - 2];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '{${split.sideA.map((w) => _name(_states, w)).join(', ')}}  |  '
+                    '{${split.sideB.map((w) => _name(_states, w)).join(', ')}}',
+                  ),
+                  subtitle: Text('Split weight ${split.weight.toStringAsFixed(4)}'),
                 );
               }
               if (!known) return _nearest(_family.witnesses[i - 1]);

@@ -1,0 +1,606 @@
+part of '../commands.dart';
+
+final List<Command> _dhCommands = [
+  _sketchCommand,
+  _textometryCommand,
+  _reuseCommand,
+  _collateMultiCommand,
+  _stemmaCommand,
+  _publishCommand,
+];
+
+const _sketchCommand = Command(
+  'sketch',
+  'word_sketch',
+  'Sketch Engine-style Word Sketch for a word or lemma across one or more installed texts. '
+      'Groups collocates by Universal Dependencies grammatical relation (nsubj, obj, amod, obl, '
+      'etc.) ranked by LogDice, or falls back to immediate positional context when syntax layers '
+      'are absent.',
+  [
+    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('word', 'Target word or lemma', required: true),
+    Param(
+      'limit',
+      'Most partners per grammatical relation, up to 50',
+      type: 'integer',
+      fallback: 15,
+    ),
+  ],
+  _sketch,
+  _showSketch,
+);
+
+Future<Json> _sketch(Library library, Json a) async {
+  final word = (a['word'] as String).trim();
+  final limit = a['limit'] as int;
+  if (word.isEmpty) throw UserError('Expected a target word or lemma');
+  if (limit > 50) throw UserError('At most 50 partners per relation');
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final res = wordSketch(packs, word, limitPerRelation: limit);
+  return {
+    'target': res.target,
+    'occurrences': res.totalOccurrences,
+    'has_syntax': res.hasSyntax,
+    'relations': {
+      for (final e in res.relations.entries)
+        e.key: [
+          for (final p in e.value)
+            {
+              'word': p.word,
+              'count': p.count,
+              'log_dice': double.parse(p.logDice.toStringAsFixed(2)),
+              'sample_ref': ?p.sampleRef,
+            },
+        ],
+    },
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showSketch(Json r) {
+  final rels = (r['relations'] as Map).cast<String, Object?>();
+  final lines = <String>[
+    'Word Sketch for "${r['target']}" (${r['occurrences']} occurrences · '
+        '${r['has_syntax'] == true ? 'dependency relations' : 'positional fallback'})',
+  ];
+  for (final e in rels.entries) {
+    final partners = (e.value as List).cast<Json>();
+    lines.add('  ${e.key}:');
+    for (final p in partners) {
+      lines.add(
+        '    ${'${p['count']}'.padLeft(5)}  ${p['word']}  (LogDice ${p['log_dice']})'
+        '${p['sample_ref'] == null ? '' : '  e.g. ${p['sample_ref']}'}',
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
+const _textometryCommand = Command(
+  'textometry',
+  'corpus_textometry',
+  'Corpus textometry across one or more texts or a TEI structural subcorpus: lexical richness '
+      '(TTR, MATTR, hapax), multi-metric collocations (LogDice, MI, MI3, t-score, log-likelihood), '
+      'dispersion (Juilland D, Gries DP), and Correspondence Analysis (CA) coordinates.',
+  [
+    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('query', 'Optional query for collocation and dispersion analysis'),
+    Param('structure', 'Optional TEI structural subcorpus selector (e.g. quote or -quote)'),
+    Param(
+      'metric',
+      'Collocation sort metric: logdice, mi, mi3, tscore, or ll',
+      fallback: 'logdice',
+    ),
+    Param('window', 'Collocation window radius in tokens (1-20)', type: 'integer', fallback: 5),
+    Param('ca', 'yes: compute 2D Correspondence Analysis across texts/parts', fallback: 'no'),
+    Param('limit', 'Most collocates to return, up to 100', type: 'integer', fallback: 25),
+  ],
+  _textometry,
+  _showTextometry,
+);
+
+Future<Json> _textometry(Library library, Json a) async {
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final structure = a['structure'] as String?;
+  final metricName = (a['metric'] as String).trim().toLowerCase();
+  final metric = switch (metricName) {
+    'logdice' => AssociationMetric.logDice,
+    'mi' => AssociationMetric.mi,
+    'mi3' => AssociationMetric.mi3,
+    'tscore' => AssociationMetric.tScore,
+    'll' => AssociationMetric.logLikelihood,
+    _ => throw UserError('Unknown metric "$metricName": use logdice, mi, mi3, tscore, or ll'),
+  };
+  final window = a['window'] as int;
+  if (window < 1 || window > 20) throw UserError('Window must be between 1 and 20');
+  final limit = a['limit'] as int;
+  if (limit > 100) throw UserError('At most 100 collocates');
+  final runCa = (a['ca'] as String).trim().toLowerCase() == 'yes';
+
+  final sub = Subcorpus.ofPacks(
+    structure == null || structure.trim().isEmpty ? 'corpus' : structure.trim(),
+    packs,
+    structure: structure,
+  );
+  final rich = lexicalRichness(sub);
+
+  final out = <String, Object?>{
+    'subcorpus': sub.name,
+    'richness': {
+      'tokens': rich.tokens,
+      'types': rich.types,
+      'hapax': rich.hapax,
+      'ttr': double.parse(rich.ttr.toStringAsFixed(4)),
+      'mattr': double.parse(rich.mattr.toStringAsFixed(4)),
+      'mattr_window': rich.mattrWindow,
+    },
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+
+  final rawQuery = (a['query'] as String?)?.trim();
+  if (rawQuery != null && rawQuery.isNotEmpty) {
+    final Query q;
+    try {
+      q = Query.parse(rawQuery);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    final colls = collocationsFor(packs, q, window: window, sortBy: metric, limit: limit);
+    out['query'] = rawQuery;
+    out['metric'] = metricName;
+    out['collocations'] = [
+      for (final c in colls)
+        {
+          'word': c.word,
+          'cooccurrence': c.cooccurrence,
+          'corpus_freq': c.corpusFreq,
+          'log_dice': double.parse(c.logDice.toStringAsFixed(2)),
+          'mi': double.parse(c.mi.toStringAsFixed(2)),
+          'mi3': double.parse(c.mi3.toStringAsFixed(2)),
+          't_score': double.parse(c.tScore.toStringAsFixed(2)),
+          'll': double.parse(c.logLikelihood.toStringAsFixed(2)),
+        },
+    ];
+    if (packs.length == 1) {
+      final disp = computeDispersion(packs.single, q.run(packs.single));
+      out['dispersion'] = {
+        'matches': disp.totalMatches,
+        'parts': disp.partsCount,
+        'parts_with_hits': disp.partsWithHits,
+        'juilland_d': double.parse(disp.juillandD.toStringAsFixed(4)),
+        'gries_dp': double.parse(disp.griesDP.toStringAsFixed(4)),
+      };
+    }
+  }
+
+  if (runCa) {
+    final table = <String, Map<String, int>>{};
+    if (packs.length > 1) {
+      for (final p in packs) {
+        final layer = p.layer('lemma~') ?? p.layer('form')!;
+        final counts = <String, int>{};
+        for (var t = 0; t < p.tokenCount; t++) {
+          final k = layer.value(t);
+          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
+        }
+        table[p.info.id] = counts;
+      }
+    } else if (packs.length == 1) {
+      final p = packs.single;
+      final layer = p.layer('lemma~') ?? p.layer('form')!;
+      for (var i = 0; i < p.passageCount; i++) {
+        final part = p.partOf(i);
+        final counts = table.putIfAbsent(part, () => {});
+        for (var t = p.start(i); t < p.end(i); t++) {
+          final k = layer.value(t);
+          if (k.isNotEmpty) counts.update(k, (n) => n + 1, ifAbsent: () => 1);
+        }
+      }
+    }
+    final ca = correspondenceAnalysis(table);
+    out['correspondence_analysis'] = {
+      'eigenvalues': [for (final v in ca.eigenvalues) double.parse(v.toStringAsFixed(4))],
+      'explained_inertia_pct': [
+        for (final v in ca.explainedInertia) double.parse(v.toStringAsFixed(2)),
+      ],
+      'rows': {
+        for (final e in ca.rowCoords.entries)
+          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
+      },
+      'columns': {
+        for (final e in ca.colCoords.entries.take(30))
+          e.key: [for (final v in e.value) double.parse(v.toStringAsFixed(4))],
+      },
+    };
+  }
+
+  return out;
+}
+
+String _showTextometry(Json r) {
+  final rich = r['richness'] as Json;
+  final lines = <String>[
+    'Subcorpus "${r['subcorpus']}": ${rich['tokens']} tokens · ${rich['types']} types · '
+        '${rich['hapax']} hapax · TTR ${rich['ttr']} · MATTR(${rich['mattr_window']}) ${rich['mattr']}',
+  ];
+  if (r['dispersion'] case final Json disp) {
+    lines.add(
+      'Dispersion: ${disp['matches']} matches in ${disp['parts_with_hits']}/${disp['parts']} parts · '
+      'Juilland D ${disp['juilland_d']} · Gries DP ${disp['gries_dp']}',
+    );
+  }
+  final colls = _list(r, 'collocations');
+  if (colls.isNotEmpty) {
+    lines.add('Collocations (sorted by ${r['metric']}):');
+    for (final c in colls) {
+      lines.add(
+        '  ${'${c['cooccurrence']}'.padLeft(5)}  ${c['word']}  '
+        '(LogDice ${c['log_dice']}, MI ${c['mi']}, t ${c['t_score']}, G² ${c['ll']})',
+      );
+    }
+  }
+  if (r['correspondence_analysis'] case final Json ca) {
+    final inertia = (ca['explained_inertia_pct'] as List).join('%, ');
+    final rows = (ca['rows'] as Map).cast<String, Object?>();
+    lines.add('Correspondence Analysis (inertia: $inertia%):');
+    for (final e in rows.entries) {
+      lines.add('  ${e.key}: ${(e.value as List).join(', ')}');
+    }
+  }
+  return lines.join('\n');
+}
+
+/// Resolves a comma-separated list of pack IDs (or `all`) to open [Pack]s.
+Future<List<Pack>> _resolveTextPacks(Library library, String spec) async {
+  final requested = spec.split(',').map((s) => s.trim()).toSet();
+  if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
+    throw UserError('Choose text ids or all');
+  }
+  final ids = requested.contains('all') ? _readable(library) : requested;
+  final packs = <Pack>[];
+  for (final id in ids) {
+    packs.add(await openOnce(library, id));
+  }
+  if (packs.isEmpty) throw UserError('No installed texts found');
+  return packs;
+}
+
+const _reuseCommand = Command(
+  'reuse',
+  'corpus_text_reuse',
+  'Corpus-wide text reuse and unnamed-citation detection (Passim / TRACER / Tesserae). '
+      'Combines a winnowing shingle index + OCR-tolerant Smith-Waterman local alignment with '
+      'rare-word allusion scoring and connected-component reuse clustering.',
+  [
+    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('against', 'Optional target text IDs to scan against (default: all-pairs across text)'),
+    Param('mode', 'verbatim, allusion, or hybrid', fallback: 'hybrid'),
+    Param('feature', 'auto, surface, spelling, lemma, or domain', fallback: 'auto'),
+    Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
+    Param(
+      'cluster',
+      'yes: group overlapping reused passages into transmission clusters',
+      fallback: 'yes',
+    ),
+    Param('limit', 'Most reuse matches to return, up to 200', type: 'integer', fallback: 30),
+  ],
+  _reuse,
+  _showReuse,
+);
+
+Future<Json> _reuse(Library library, Json a) async {
+  final mode = ReuseMode.values.where((m) => m.name == (a['mode'] as String).trim()).firstOrNull;
+  if (mode == null) {
+    throw UserError('Unknown mode "${a['mode']}": use verbatim, allusion, or hybrid');
+  }
+  final feature = ReuseFeature.values
+      .where((f) => f.name == (a['feature'] as String).trim())
+      .firstOrNull;
+  if (feature == null) {
+    throw UserError(
+      'Unknown feature "${a['feature']}": use auto, surface, spelling, lemma, or domain',
+    );
+  }
+  final minTokens = a['min_tokens'] as int;
+  final limit = a['limit'] as int;
+  if (limit > 200) throw UserError('At most 200 matches');
+  final doCluster = (a['cluster'] as String).trim().toLowerCase() == 'yes';
+
+  final primaryPacks = await _resolveTextPacks(library, a['text'] as String);
+  final againstSpec = (a['against'] as String?)?.trim();
+  final recipe = ReuseRecipe(
+    mode: mode,
+    feature: feature,
+    minAlignedTokens: minTokens < 2 ? 2 : minTokens,
+    maxResults: limit,
+  );
+
+  final List<ReuseMatch> matches;
+  if (againstSpec == null || againstSpec.isEmpty) {
+    final index = ReuseIndex.build(primaryPacks, recipe: recipe);
+    matches = index.scanAll();
+  } else {
+    final againstPacks = await _resolveTextPacks(library, againstSpec);
+    final index = ReuseIndex.build(againstPacks, recipe: recipe);
+    final combined = <ReuseMatch>[];
+    for (final p in primaryPacks) {
+      combined.addAll(index.scan(p));
+    }
+    combined.sort((x, y) => y.score.compareTo(x.score));
+    matches = combined.take(limit).toList();
+  }
+
+  final clusters = doCluster ? clusterReuses(matches) : const <ReuseCluster>[];
+  return {
+    'recipe': recipe.toJson(),
+    'matches': [
+      for (final m in matches)
+        {
+          'tier': m.tier,
+          'score': double.parse(m.score.toStringAsFixed(2)),
+          'identity': double.parse(m.identity.toStringAsFixed(3)),
+          'aligned_tokens': m.alignedTokens,
+          'source': {'text': m.sourceId, 'ref': m.sourceRef, 'snippet': m.sourceText},
+          'target': {'text': m.targetId, 'ref': m.targetRef, 'snippet': m.targetText},
+        },
+    ],
+    if (doCluster)
+      'clusters': [
+        for (final c in clusters)
+          {
+            'id': c.id,
+            'size': c.members.length,
+            'members': [
+              for (final mem in c.members)
+                {'text': mem.packId, 'ref': mem.ref, 'snippet': mem.text},
+            ],
+          },
+      ],
+  };
+}
+
+String _showReuse(Json r) {
+  final matches = _list(r, 'matches');
+  final clusters = _list(r, 'clusters');
+  final lines = <String>[
+    '${matches.length} reuse matches'
+        '${clusters.isEmpty ? '' : ' across ${clusters.length} clusters'}',
+  ];
+  for (final m in matches) {
+    final s = m['source'] as Json, t = m['target'] as Json;
+    lines.add(
+      '  [${m['tier']} · score ${m['score']} · ${(100 * (m['identity'] as num)).toStringAsFixed(0)}%] '
+      '${s['text']} ${s['ref']} ↔ ${t['text']} ${t['ref']}',
+    );
+    lines.add('    A: ${s['snippet']}');
+    lines.add('    B: ${t['snippet']}');
+  }
+  return lines.join('\n');
+}
+
+const _collateMultiCommand = Command(
+  'collate-multi',
+  'collate_multiple_witnesses',
+  'Collate 2 or more installed witness texts simultaneously into a variant graph (CollateX style) '
+      'with historical spelling normalization and transposition detection. Supports alignment table, '
+      'TEI parallel-segmentation XML, Stemmaweb GraphML, Graphviz DOT, and CSV output.',
+  [
+    Param('text', 'Comma-separated installed witness text IDs (at least 2)', required: true),
+    Param('ref', 'Optional passage reference to collate (default: whole texts)'),
+    Param('spelling', 'yes: normalize historical spelling before alignment', fallback: 'yes'),
+    Param('format', 'Output format: table, tei, graphml, dot, or csv', fallback: 'table'),
+  ],
+  _collateMulti,
+  _showCollateMulti,
+);
+
+Future<Json> _collateMulti(Library library, Json a) async {
+  final rawIds = (a['text'] as String)
+      .split(',')
+      .map((s) => s.trim())
+      .where((s) => s.isNotEmpty)
+      .toList();
+  if (rawIds.length < 2) throw UserError('Provide at least two comma-separated witness text IDs');
+  final packs = <Pack>[];
+  for (final id in rawIds) {
+    packs.add(await openOnce(library, id));
+  }
+  final ref = (a['ref'] as String?)?.trim();
+  final normSpelling = (a['spelling'] as String).trim().toLowerCase() != 'no';
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'table', 'tei', 'graphml', 'dot', 'csv'}.contains(format)) {
+    throw UserError('Unknown format "$format": use table, tei, graphml, dot, or csv');
+  }
+
+  final seenCount = <String, int>{};
+  final inputs = <WitnessInput>[];
+  for (final p in packs) {
+    int? passage;
+    if (ref != null && ref.isNotEmpty) {
+      passage = p.findExact(ref) ?? _find(p, ref).first;
+    }
+    final n = seenCount.update(p.info.id, (v) => v + 1, ifAbsent: () => 1);
+    final label = n == 1 ? p.info.id : '${p.info.id}#$n';
+    inputs.add(WitnessInput.fromPack(label, p, passage: passage));
+  }
+
+  final collation = collateMultipleWitnesses(
+    inputs,
+    language: packs.first.info.language,
+    normalizeSpelling: normSpelling,
+  );
+
+  final payload = switch (format) {
+    'tei' => collation.toTeiParallelSegmentation(ref: ref),
+    'graphml' => collation.toGraphMl(),
+    'dot' => collation.toDot(),
+    'csv' => collation.toCsv(),
+    _ => null,
+  };
+
+  return {'format': format, ...collation.toJson(), 'output': ?payload};
+}
+
+String _showCollateMulti(Json r) {
+  if (r['output'] case final String out) return out;
+  final segs = _list(r, 'segments');
+  final trans = _list(r, 'transpositions');
+  final lines = <String>[
+    'Collated ${(r['witnesses'] as List).join(', ')} — ${segs.length} segments '
+        '(${r['variant_count']} variant${trans.isEmpty ? '' : ', ${trans.length} transpositions'})',
+  ];
+  for (final s in segs) {
+    if (s['variant'] != true) continue;
+    final readings = (s['readings'] as Map).cast<String, Object?>();
+    final summary = [for (final e in readings.entries) '${e.key}:"${e.value}"'].join(' | ');
+    lines.add('  #${s['index']} [${s['category']}]  $summary');
+  }
+  return lines.join('\n');
+}
+
+const _stemmaCommand = Command(
+  'stemma',
+  'witness_stemma',
+  'Phylogenetic stemmatology and contamination analysis (Neighbor-Joining, UPGMA, Fitch '
+      'parsimony, and Bandelt-Dress Split Decomposition / SplitsTree) over an apparatus pack '
+      'or multiple collated witness packs. Exports summary, Newick, NEXUS, or NEXUS SPLITS.',
+  [
+    Param(
+      'text',
+      'One apparatus text ID, or 2+ comma-separated witness text IDs to collate first',
+      required: true,
+    ),
+    Param('method', 'nj, upgma, or splits', fallback: 'splits'),
+    Param('ignore_orthographic', 'yes: exclude orthographic-only sites', fallback: 'yes'),
+    Param('export', 'Output view: summary, newick, nexus, or splits-nexus', fallback: 'summary'),
+  ],
+  _stemma,
+  _showStemma,
+);
+
+Future<Json> _stemma(Library library, Json a) async {
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final method = (a['method'] as String).trim().toLowerCase();
+  final ignoreOrtho = (a['ignore_orthographic'] as String).trim().toLowerCase() != 'no';
+  final export = (a['export'] as String).trim().toLowerCase();
+  if (!const {'nj', 'upgma', 'splits'}.contains(method)) {
+    throw UserError('Unknown method "$method": use nj, upgma, or splits');
+  }
+  if (!const {'summary', 'newick', 'nexus', 'splits-nexus'}.contains(export)) {
+    throw UserError('Unknown export "$export": use summary, newick, nexus, or splits-nexus');
+  }
+
+  final CharacterMatrix matrix;
+  if (packs.length == 1) {
+    final states = TextStates.of(packs.single);
+    matrix = CharacterMatrix.fromTextStates(states, ignoreOrthographic: ignoreOrtho);
+  } else {
+    final collation = collateMultipleWitnesses(
+      [for (final p in packs) WitnessInput.fromPack(p.info.id, p)],
+      language: packs.first.info.language,
+      normalizeSpelling: ignoreOrtho,
+    );
+    matrix = CharacterMatrix.fromCollation(collation, ignoreOrthographic: ignoreOrtho);
+  }
+
+  final njTree = neighborJoining(matrix);
+  final upgmaTree = upgma(matrix);
+  final chosenTree = method == 'upgma' ? upgmaTree : njTree;
+  final parsimony = matrix.sites.isEmpty ? 0 : fitchParsimonyScore(chosenTree, matrix);
+  final net = splitDecomposition(matrix);
+
+  final exported = switch (export) {
+    'newick' => chosenTree.toNewick(),
+    'nexus' => matrix.toNexus(),
+    'splits-nexus' => net.toNexusSplits(),
+    _ => null,
+  };
+
+  return {
+    'method': method,
+    'export': export,
+    'witnesses': matrix.witnesses,
+    'informative_sites': matrix.sites.length,
+    'newick': chosenTree.toNewick(),
+    'fitch_parsimony': parsimony,
+    'incompatible_splits': net.incompatiblePairs,
+    'reticulation_ratio': double.parse(net.reticulationRatio.toStringAsFixed(3)),
+    'splits': [
+      for (final s in net.splits)
+        {
+          'side_a': s.sideA,
+          'side_b': s.sideB,
+          'weight': double.parse(s.weight.toStringAsFixed(4)),
+          'trivial': s.isTrivial,
+        },
+    ],
+    'output': ?exported,
+  };
+}
+
+String _showStemma(Json r) {
+  if (r['output'] case final String out) return out;
+  final wits = (r['witnesses'] as List).cast<String>();
+  final splits = _list(r, 'splits');
+  final lines = <String>[
+    'Stemma (${r['method']}): ${wits.length} witnesses · ${r['informative_sites']} informative sites · '
+        'Fitch parsimony ${r['fitch_parsimony']}',
+    'Newick: ${r['newick']}',
+    'Contamination check: ${r['incompatible_splits']} incompatible split pairs · '
+        'reticulation ratio ${r['reticulation_ratio']}',
+  ];
+  for (final s in splits.where((x) => x['trivial'] != true)) {
+    final a = (s['side_a'] as List).join(' ');
+    final b = (s['side_b'] as List).join(' ');
+    lines.add('  split ${s['weight']}: {$a} | {$b}');
+  }
+  return lines.join('\n');
+}
+
+const _publishCommand = Command(
+  'publish',
+  'publish_critical_edition',
+  'Generate a multi-layer critical edition (apparatus criticus, fontium, testimoniorum, and '
+      'commentary) as a standalone interactive HTML5 web edition (TEI Publisher style), Typst '
+      'critical source, or LaTeX reledmac source.',
+  [
+    _text,
+    Param('translation', 'Optional installed translation text ID for side-by-side web edition'),
+    Param('format', 'web-edition, typst, or reledmac', fallback: 'web-edition'),
+  ],
+  _publish,
+  _showPublish,
+);
+
+Future<Json> _publish(Library library, Json a) async {
+  final id = (a['text'] as String).trim();
+  final pack = await openOnce(library, id);
+  final transId = (a['translation'] as String?)?.trim();
+  final translation = (transId == null || transId.isEmpty)
+      ? null
+      : await openOnce(library, transId);
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'web-edition', 'typst', 'reledmac'}.contains(format)) {
+    throw UserError('Unknown format "$format": use web-edition, typst, or reledmac');
+  }
+  final edition = CriticalEdition.fromPack(pack);
+  final output = switch (format) {
+    'typst' => exportTypstCritical(edition),
+    'reledmac' => exportReledmacCritical(edition),
+    _ => exportWebEdition(edition, translation: translation),
+  };
+  return {
+    'format': format,
+    'source': _source(pack.info),
+    'streams': {
+      'criticus': edition.stream(ApparatusStream.criticus).length,
+      'fontium': edition.stream(ApparatusStream.fontium).length,
+      'testimoniorum': edition.stream(ApparatusStream.testimoniorum).length,
+      'commentary': edition.stream(ApparatusStream.commentary).length,
+    },
+    'bytes': utf8.encode(output).length,
+    'output': output,
+  };
+}
+
+String _showPublish(Json r) => r['output'] as String;

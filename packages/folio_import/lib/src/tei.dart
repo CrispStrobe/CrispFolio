@@ -770,6 +770,9 @@ class _TeiWalker {
   final _text = StringBuffer();
   final _fixed = <FixedToken>[];
   final _marks = <({int start, int end, String type, Map<String, String> data})>[];
+  final _openStructures = <_OpenStructure>[];
+  final _closingStructures =
+      <({int startToken, int endChar, Map<String, String> data, bool hasRefAttr})>[];
   String? _ref;
 
   /// The reference of the numbered part whose paragraphs are one passage.
@@ -1092,6 +1095,31 @@ class _TeiWalker {
             start: from,
             end: _text.length,
             layers: {'lemma': ?e.getAttribute('lemma'), 'pos': ?pos, 'morph': ?morph},
+          ));
+        }
+      case _ when teiStructuralTags.contains(name):
+        final (:data, :hasRefAttr) = _structureData(e, name);
+        final open = _OpenStructure(_text.length, data, hasRefAttr: hasRefAttr);
+        _openStructures.add(open);
+        _children(e);
+        _openStructures.removeLast();
+        if (open.startToken == null) {
+          if (_text.length > open.startChar || open.hasRefAttr) {
+            _mark(teiStructureType, open.startChar, open.data);
+          }
+        } else if (_text.isEmpty) {
+          final endToken = _result.pack.tokenCount;
+          if (endToken > open.startToken! || open.hasRefAttr) {
+            _result.pack.annotations.add(
+              Annotation(teiStructureType, open.startToken!, endToken, open.data),
+            );
+          }
+        } else {
+          _closingStructures.add((
+            startToken: open.startToken!,
+            endChar: _text.length,
+            data: open.data,
+            hasRefAttr: open.hasRefAttr,
           ));
         }
       default:
@@ -1473,7 +1501,9 @@ class _TeiWalker {
     // Page and column breaks between passages wait for the next one.
     if (ref != null &&
         (text.isNotEmpty ||
-            _marks.any((m) => !const {'page', 'column', _namedPlace}.contains(m.type)))) {
+            _marks.any(
+              (m) => !const {'page', 'column', _namedPlace, teiStructureType}.contains(m.type),
+            ))) {
       final pack = _result.pack;
       final fixed = [
         for (final f in _fixed)
@@ -1483,6 +1513,9 @@ class _TeiWalker {
       final first = pack.tokenCount;
       final spans = tokenSpans(text, fixed: fixed);
       addPassage(pack, ref, text, fixed: fixed);
+      for (final open in _openStructures) {
+        open.startToken ??= first + _firstEndingAfter(spans, open.startChar);
+      }
       for (final m in _pendingBoundaries) {
         final lo = _firstEndingAfter(spans, m.offset);
         final within = lo < spans.length && spans[lo].start < m.offset
@@ -1508,6 +1541,19 @@ class _TeiWalker {
       for (var m in _marks) {
         if (_exact.contains(m.type)) {
           pack.annotations.add(exactMark(m, first, spans, text, pack.lastRef));
+          continue;
+        }
+        if (m.type == teiStructureType) {
+          final lo = _firstEndingAfter(spans, m.start);
+          if (m.end > m.start && lo < spans.length && spans[lo].start < m.end) {
+            final lastIdx = _lastStartingBefore(spans, m.end, lo);
+            pack.annotations.add(
+              Annotation(teiStructureType, first + lo, first + lastIdx + 1, m.data),
+            );
+          } else if (_hasStructureRef(m.data)) {
+            final pos = first + lo;
+            pack.annotations.add(Annotation(teiStructureType, pos, pos, m.data));
+          }
           continue;
         }
         if (m.type == _namedPlace && spans.isNotEmpty) {
@@ -1559,7 +1605,27 @@ class _TeiWalker {
         }
       }
       _marks.clear();
+      for (final c in _closingStructures) {
+        final lastIdx = _lastStartingBefore(spans, c.endChar, 0);
+        final endToken = lastIdx >= 0 ? first + lastIdx + 1 : first;
+        if (endToken > c.startToken || c.hasRefAttr) {
+          pack.annotations.add(Annotation(teiStructureType, c.startToken, endToken, c.data));
+        }
+      }
+      _closingStructures.clear();
     } else {
+      for (final open in _openStructures) {
+        if (open.startToken == null) open.startChar = 0;
+      }
+      for (final c in _closingStructures) {
+        final endToken = _result.pack.tokenCount;
+        if (endToken > c.startToken || c.hasRefAttr) {
+          _result.pack.annotations.add(
+            Annotation(teiStructureType, c.startToken, endToken, c.data),
+          );
+        }
+      }
+      _closingStructures.clear();
       for (var i = 0; i < _pendingBoundaries.length; i++) {
         _pendingBoundaries[i] = (id: _pendingBoundaries[i].id, offset: 0);
       }
@@ -1578,4 +1644,31 @@ class _TeiWalker {
     _watchStart = -1;
     _watchWasSpace = false;
   }
+
+  static const _refAttributes = {'corresp', 'target', 'ref', 'key', 'source'};
+
+  static bool _hasStructureRef(Map<String, String> data) => data.keys.any(_refAttributes.contains);
+
+  static ({Map<String, String> data, bool hasRefAttr}) _structureData(XmlElement e, String name) {
+    final data = <String, String>{'tag': name};
+    var hasRefAttr = false;
+    for (final a in e.attributes) {
+      final attrName = a.localName;
+      if (!teiStructuralAttributes.contains(attrName)) continue;
+      final value = a.value.trim();
+      if (value.isEmpty) continue;
+      data[attrName] = value;
+      if (_refAttributes.contains(attrName)) hasRefAttr = true;
+    }
+    return (data: data, hasRefAttr: hasRefAttr);
+  }
+}
+
+class _OpenStructure {
+  _OpenStructure(this.startChar, this.data, {required this.hasRefAttr});
+
+  int startChar;
+  int? startToken;
+  final Map<String, String> data;
+  final bool hasRefAttr;
 }

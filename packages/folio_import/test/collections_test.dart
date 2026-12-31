@@ -736,9 +736,13 @@ void main() {
     final pack = Pack.open(r.pack.build());
     expect(pack.passageText(0), 'ΕΥΘ. τί νεώτερον;\nΣΩ. οὔτοι γε.\nΕΥΘ. τί φῄς;');
     expect(
-      {for (final a in pack.annotations) a.data['n'] ?? a.type: pack.token(a.start)['text']},
+      {
+        for (final a in pack.annotations)
+          if (a.type != teiStructureType) a.data['n'] ?? a.type: pack.token(a.start)['text'],
+      },
       {'2a': 'ΕΥΘ', 'note': 'γε', '2b': 'φῄς'},
     );
+    expect(StructureIndex.of(pack).byTag('said').map((s) => s.attributes['who']), ['#a', '#b']);
   });
 
   test('a table of contents does not take the numbers of the text', () {

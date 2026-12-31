@@ -330,7 +330,17 @@ class _ExportPageState extends State<ExportPage> {
           ),
         ],
       ],
-      if (_beside.length == 1 && _format != 'tei' && !_keepsLayout)
+      if (_beside.length == 1 &&
+          !const {
+            'tei',
+            'tei-ms',
+            'tei-ling',
+            'conllu',
+            'typst',
+            'reledmac',
+            'web-edition',
+          }.contains(_format) &&
+          !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _sentences,

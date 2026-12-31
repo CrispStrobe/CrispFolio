@@ -24,6 +24,7 @@ import 'corpus.dart';
 import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
+import 'external_nlp_io.dart';
 import 'folder.dart';
 import 'historical_batch_io.dart';
 import 'historical_ocr.dart';
@@ -176,6 +177,8 @@ Future<int> runCli(
           );
         case 'export':
           return await _export(shelf, rest);
+        case 'tag-external':
+          return await _tagExternal(shelf, rest);
         case 'services':
           return await _setUpServices(shelf, rest);
       }
@@ -228,6 +231,13 @@ final _own = {
         'folio nlp ar-tafsir-encoder.\n'
         'The earlier Qurʾanic model is available as nlp-ar-v3-tafsir (folio nlp ar-tafsir).\n'
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
+  ),
+  'tag-external': (
+    'Tags and parses a pack using an external CoNLL-U NLP pipeline (UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
+    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--json]\n\n'
+        'Exports <text> as Universal Dependencies CoNLL-U to stdin of the selected external NLP\n'
+        'process and merges the returned lemma, POS, morphology, head, and relation layers back\n'
+        'into the pack with provenance.',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -1204,4 +1214,88 @@ Future<int> _expand(
   } finally {
     await ownedResource?.close();
   }
+}
+
+List<String> _splitCommandLine(String cmd) {
+  final parts = <String>[];
+  final buf = StringBuffer();
+  String? quote;
+  for (var i = 0; i < cmd.length; i++) {
+    final ch = cmd[i];
+    if (quote != null) {
+      if (ch == quote) {
+        quote = null;
+      } else {
+        buf.write(ch);
+      }
+    } else if (ch == '"' || ch == "'") {
+      quote = ch;
+    } else if (ch.trim().isEmpty) {
+      if (buf.isNotEmpty) {
+        parts.add(buf.toString());
+        buf.clear();
+      }
+    } else {
+      buf.write(ch);
+    }
+  }
+  if (buf.isNotEmpty) parts.add(buf.toString());
+  return parts;
+}
+
+Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('backend')
+    ..addOption('cmd')
+    ..addOption('model')
+    ..addFlag('json', negatable: false);
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.length != 1) throw UserError(_help('tag-external'));
+  final id = parsed.rest.single;
+  final backend = parsed.option('backend')?.trim().toLowerCase();
+  final cmd = parsed.option('cmd')?.trim();
+  final model = parsed.option('model')?.trim();
+
+  late final String executable;
+  late final List<String> args;
+  late final String label;
+
+  if (cmd != null && cmd.isNotEmpty) {
+    final split = _splitCommandLine(cmd);
+    if (split.isEmpty) throw UserError('Give a non-empty --cmd executable.');
+    executable = split.first;
+    args = [...split.skip(1), if (model != null && model.isNotEmpty) model];
+    label = backend != null && backend.isNotEmpty ? backend : executable;
+  } else if (backend != null && externalNlpPresets.containsKey(backend)) {
+    final preset = externalNlpPresets[backend]!;
+    executable = preset.first;
+    args = [...preset.skip(1), if (model != null && model.isNotEmpty) model];
+    label = backend;
+  } else {
+    throw UserError(
+      'Give --backend=${externalNlpPresets.keys.join('|')} or --cmd="<executable> [args…]".',
+    );
+  }
+
+  final pack = await library.open(id);
+  final result = await runExternalConlluNlp(
+    pack,
+    executable: executable,
+    arguments: args,
+    backendLabel: label,
+  );
+  await library.store(result.pack.build());
+
+  if (parsed.flag('json')) {
+    stdout.writeln(
+      const JsonEncoder.withIndent(
+        '  ',
+      ).convert({'text': id, 'backend': result.backend, 'tokens': result.tokenCount}),
+    );
+  } else {
+    stdout.writeln(
+      'Tagged $id (${result.tokenCount} tokens) via ${result.backend} and saved pack.',
+    );
+  }
+  return 0;
 }
