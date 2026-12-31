@@ -1,0 +1,614 @@
+import 'dart:convert';
+
+import 'pack.dart';
+import 'phylogeny.dart';
+import 'structure.dart';
+import 'text_reuse.dart';
+
+/// Synchronized scholarly apparatus streams (Classical Text Editor / TEI critical model).
+enum ApparatusStream {
+  /// Textual variants, witness sigla, hands, and editorial conjectures (`\Afootnote`).
+  criticus,
+
+  /// Identified sources and quotations (`\Bfootnote`).
+  fontium,
+
+  /// Indirect tradition, parallels, and reception links (`\Cfootnote`).
+  testimoniorum,
+
+  /// Editorial commentary and explanatory notes (`\Dfootnote`).
+  commentary,
+}
+
+/// One entry in a multi-layer critical edition apparatus.
+class CriticalApparatusEntry {
+  const CriticalApparatusEntry({
+    required this.stream,
+    required this.passage,
+    required this.ref,
+    required this.start,
+    required this.end,
+    required this.lemma,
+    required this.body,
+    this.witnesses = const [],
+    this.sourceRef,
+    this.category,
+  });
+
+  final ApparatusStream stream;
+  final int passage;
+  final String ref;
+  final int start, end;
+  final String lemma;
+  final String body;
+  final List<String> witnesses;
+  final String? sourceRef;
+  final String? category;
+
+  Map<String, Object?> toJson() => {
+    'stream': stream.name,
+    'passage': passage,
+    'ref': ref,
+    'start': start,
+    'end': end,
+    'lemma': lemma,
+    'body': body,
+    if (witnesses.isNotEmpty) 'witnesses': witnesses,
+    'source_ref': ?sourceRef,
+    'category': ?category,
+  };
+}
+
+/// Adds a confirmed text-reuse match as a persistent `fontes` standoff annotation
+/// on [builder] (closing the loop from DH-05 reuse discovery into DH-10 apparatus fontium).
+void addFontiumAnnotation(PackBuilder builder, ReuseMatch match, {String? note}) {
+  builder.annotations.add(
+    Annotation('fontes', match.targetStart, match.targetEnd, {
+      'source': match.sourceId,
+      'source_ref': match.sourceRef,
+      'tier': match.tier,
+      'text': note ?? '${match.sourceId} ${match.sourceRef}: ${match.sourceText}',
+    }),
+  );
+}
+
+/// Adds a testimonium / indirect-tradition reception entry onto [builder].
+void addTestimoniumAnnotation(
+  PackBuilder builder, {
+  required int start,
+  required int end,
+  required String witness,
+  required String text,
+  String? sourceRef,
+}) {
+  builder.annotations.add(
+    Annotation('testimonium', start, end, {
+      'witness': witness,
+      'text': text,
+      'source_ref': ?sourceRef,
+    }),
+  );
+}
+
+/// A multi-layer critical edition extracted from a [Pack] with synchronized
+/// *apparatus criticus*, *apparatus fontium*, *apparatus testimoniorum*, and commentary.
+class CriticalEdition {
+  const CriticalEdition({required this.pack, required this.entries, required this.witnesses});
+
+  final Pack pack;
+  final List<CriticalApparatusEntry> entries;
+  final List<TextState> witnesses;
+
+  /// Builds a [CriticalEdition] from [pack], automatically populating all four
+  /// apparatus streams from `TextStates`, `StructureIndex` (`<cit>`/`<bibl>`),
+  /// `fontes`/`testimonium`/`note` annotations, and optional [reuseFontium] matches.
+  factory CriticalEdition.fromPack(
+    Pack pack, {
+    List<ReuseMatch> reuseFontium = const [],
+    List<CriticalApparatusEntry> extraEntries = const [],
+  }) {
+    final entries = <CriticalApparatusEntry>[...extraEntries];
+    final states = TextStates.of(pack);
+
+    // 1. Apparatus criticus from TextStates variation places.
+    for (final place in states.places) {
+      if (place.marked) continue;
+      final passage =
+          place.passage ??
+          (pack.tokenCount == 0
+              ? 0
+              : pack.passageOf(place.start < pack.tokenCount ? place.start : pack.tokenCount - 1));
+      final ref = pack.passageCount == 0 ? '' : pack.refs[passage];
+      final lemma = place.lemmaOf(pack);
+      final variants = <String>[];
+      final allWits = <String>{};
+      String? cat;
+      for (final r in place.readings) {
+        cat ??= r.data['type'];
+        allWits.addAll(r.states);
+        if (r.shown) continue;
+        final label = r.text.isEmpty ? 'om.' : r.text;
+        final wits = r.states.join(' ');
+        variants.add(wits.isEmpty ? label : '$label $wits');
+      }
+      if (variants.isEmpty) continue;
+      entries.add(
+        CriticalApparatusEntry(
+          stream: ApparatusStream.criticus,
+          passage: passage,
+          ref: ref,
+          start: place.start,
+          end: place.end,
+          lemma: lemma,
+          body: variants.join(' | '),
+          witnesses: allWits.toList()..sort(),
+          category: cat,
+        ),
+      );
+    }
+
+    // 2. Apparatus fontium from TEI <cit> / <bibl> structural spans.
+    final structIdx = StructureIndex.of(pack);
+    for (final cit in structIdx.byTag('cit')) {
+      final bibls = structIdx.descendantsOf(cit, selector: StructureSelector.parse('bibl'));
+      final quotes = structIdx.descendantsOf(cit, selector: StructureSelector.parse('quote'));
+      final lemma = quotes.isNotEmpty ? quotes.first.textIn(pack) : cit.textIn(pack);
+      final biblText = [
+        for (final b in bibls) b['corresp'] ?? b['target'] ?? b.textIn(pack),
+      ].where((s) => s.isNotEmpty).join('; ');
+      if (biblText.isEmpty) continue;
+      final p = cit.passageIn(pack);
+      entries.add(
+        CriticalApparatusEntry(
+          stream: ApparatusStream.fontium,
+          passage: p,
+          ref: pack.passageCount == 0 ? '' : pack.refs[p],
+          start: cit.start,
+          end: cit.end,
+          lemma: lemma,
+          body: biblText,
+          sourceRef: bibls.firstOrNull?['corresp'],
+        ),
+      );
+    }
+
+    // 3. Explicit fontes, testimonium, and commentary note annotations.
+    for (final a in pack.annotations) {
+      if (a.type == 'fontes' || a.type == 'testimonium' || a.type == 'note') {
+        final body = a.data['text']?.trim() ?? '';
+        if (body.isEmpty) continue;
+        final p = pack.tokenCount == 0
+            ? 0
+            : pack.passageOf(a.start < pack.tokenCount ? a.start : pack.tokenCount - 1);
+        final lemma = a.end > a.start ? _tokensText(pack, a.start, a.end) : '';
+        final stream = switch (a.type) {
+          'fontes' => ApparatusStream.fontium,
+          'testimonium' => ApparatusStream.testimoniorum,
+          _ => ApparatusStream.commentary,
+        };
+        entries.add(
+          CriticalApparatusEntry(
+            stream: stream,
+            passage: p,
+            ref: pack.passageCount == 0 ? '' : pack.refs[p],
+            start: a.start,
+            end: a.end,
+            lemma: lemma,
+            body: body,
+            witnesses: a.data['witness'] == null ? const [] : [a.data['witness']!],
+            sourceRef: a.data['source_ref'],
+          ),
+        );
+      }
+    }
+
+    // 4. Optional reuse matches promoted directly into apparatus fontium.
+    for (final m in reuseFontium) {
+      if (m.targetId != pack.info.id) continue;
+      final p = pack.tokenCount == 0
+          ? 0
+          : pack.passageOf(m.targetStart < pack.tokenCount ? m.targetStart : pack.tokenCount - 1);
+      entries.add(
+        CriticalApparatusEntry(
+          stream: ApparatusStream.fontium,
+          passage: p,
+          ref: m.targetRef,
+          start: m.targetStart,
+          end: m.targetEnd,
+          lemma: m.targetText,
+          body: 'cf. ${m.sourceId} ${m.sourceRef} (${m.tier}): "${m.sourceText}"',
+          sourceRef: '${m.sourceId}:${m.sourceRef}',
+        ),
+      );
+    }
+
+    entries.sort((a, b) {
+      final p = a.passage.compareTo(b.passage);
+      if (p != 0) return p;
+      final s = a.start.compareTo(b.start);
+      return s != 0 ? s : a.stream.index.compareTo(b.stream.index);
+    });
+
+    return CriticalEdition(pack: pack, entries: entries, witnesses: states.states.values.toList());
+  }
+
+  List<CriticalApparatusEntry> stream(ApparatusStream kind) => [
+    for (final e in entries)
+      if (e.stream == kind) e,
+  ];
+
+  Map<int, List<CriticalApparatusEntry>> entriesByPassage() {
+    final out = <int, List<CriticalApparatusEntry>>{};
+    for (final e in entries) {
+      (out[e.passage] ??= []).add(e);
+    }
+    return out;
+  }
+
+  static String _tokensText(Pack pack, int start, int end) {
+    final text = pack.layer('text')!, after = pack.layer('after')!;
+    final stop = end <= pack.tokenCount ? end : pack.tokenCount;
+    final buf = StringBuffer();
+    for (var t = start; t < stop; t++) {
+      buf.write(text.value(t));
+      if (t + 1 < stop) buf.write(after.value(t));
+    }
+    return buf.toString().trim();
+  }
+}
+
+/// Exports [edition] to a print-ready **Typst** critical edition source file
+/// with line numbering, RTL support, and multi-layer apparatus streams (DH-11 / CTE parity).
+String exportTypstCritical(CriticalEdition edition, {Iterable<int>? passages}) {
+  final pack = edition.pack;
+  final info = pack.info;
+  final byPassage = edition.entriesByPassage();
+  final chosen = passages ?? [for (var p = 0; p < pack.passageCount; p++) p];
+
+  String esc(String s) => s
+      .replaceAll(r'\', r'\\')
+      .replaceAll('#', r'\#')
+      .replaceAll('*', r'\*')
+      .replaceAll('_', r'\_')
+      .replaceAll('[', r'\[')
+      .replaceAll(']', r'\]')
+      .replaceAll('<', r'\<')
+      .replaceAll('>', r'\>')
+      .replaceAll('@', r'\@')
+      .replaceAll(r'$', r'\$');
+
+  final out = StringBuffer()
+    ..writeln('// CrispFolio Critical Edition — Typst source')
+    ..writeln('#set page(paper: "a4", margin: 2.4cm, numbering: "1")')
+    ..writeln(
+      '#set text(size: 11pt, lang: "${info.language.split('-').first}"'
+      '${info.rightToLeft ? ', dir: rtl' : ''})',
+    )
+    ..writeln('#set par(justify: true, leading: 0.7em)')
+    ..writeln('#set par.line(numbering: "5", number-clearance: 10pt)')
+    ..writeln()
+    ..writeln('= ${esc(info.title)}');
+  if (info.author != null && info.author!.isNotEmpty) {
+    out.writeln('_${esc(info.author!)}_');
+  }
+  out.writeln();
+
+  if (edition.witnesses.isNotEmpty) {
+    out.writeln('== Conspectus Siglorum');
+    for (final w in edition.witnesses) {
+      out.writeln('- *${esc(w.sign)}*${w.name == null ? '' : ': ${esc(w.name!)}'}');
+    }
+    out.writeln();
+  }
+
+  for (final p in chosen) {
+    final ref = pack.refs[p];
+    final body = pack.passageText(p);
+    out.write('*${esc(ref)}* ${esc(body)}');
+    final pEntries = byPassage[p] ?? const <CriticalApparatusEntry>[];
+    for (final e in pEntries) {
+      final prefix = switch (e.stream) {
+        ApparatusStream.criticus => 'Crit.',
+        ApparatusStream.fontium => 'Font.',
+        ApparatusStream.testimoniorum => 'Test.',
+        ApparatusStream.commentary => 'Comm.',
+      };
+      final lem = e.lemma.isEmpty ? '' : '*${esc(e.lemma)}*] ';
+      out.write('#footnote[_${prefix}_ ${esc(ref)}: $lem${esc(e.body)}]');
+    }
+    out
+      ..writeln()
+      ..writeln();
+  }
+
+  out
+    ..writeln('#line(length: 100%)')
+    ..writeln('#text(size: 8.5pt)[Licence: ${esc(info.licence.id)} · ${esc(info.attribution)}]');
+  return out.toString();
+}
+
+/// Exports [edition] to a compilable XeLaTeX/LuaLaTeX **`reledmac`** critical edition
+/// with four synchronized apparatus footnote layers (`\Afootnote`–`\Dfootnote`) (DH-11 / CTE parity).
+String exportReledmacCritical(CriticalEdition edition, {Iterable<int>? passages}) {
+  final pack = edition.pack;
+  final info = pack.info;
+  final byPassage = edition.entriesByPassage();
+  final chosen = passages ?? [for (var p = 0; p < pack.passageCount; p++) p];
+
+  String esc(String s) => s
+      .replaceAll(r'\', r'\textbackslash{}')
+      .replaceAll('{', r'\{')
+      .replaceAll('}', r'\}')
+      .replaceAll('#', r'\#')
+      .replaceAll(r'$', r'\$')
+      .replaceAll('%', r'\%')
+      .replaceAll('&', r'\&')
+      .replaceAll('_', r'\_')
+      .replaceAll('^', r'\textasciicircum{}')
+      .replaceAll('~', r'\textasciitilde{}');
+
+  final out = StringBuffer()
+    ..writeln(r'% CrispFolio Critical Edition — LaTeX reledmac source')
+    ..writeln(r'\documentclass[11pt,a4paper]{article}')
+    ..writeln(r'\usepackage{fontspec}')
+    ..writeln(r'\usepackage[series={A,B,C,D}]{reledmac}')
+    ..writeln(r'\Xarrangement[A]{paragraph}')
+    ..writeln(r'\Xarrangement[B]{paragraph}')
+    ..writeln(r'\Xarrangement[C]{paragraph}')
+    ..writeln(r'\Xarrangement[D]{normal}')
+    ..writeln('\\title{${esc(info.title)}}')
+    ..writeln('\\author{${esc(info.author ?? '')}}')
+    ..writeln(r'\date{}')
+    ..writeln(r'\begin{document}')
+    ..writeln(r'\maketitle');
+
+  if (edition.witnesses.isNotEmpty) {
+    out
+      ..writeln(r'\section*{Conspectus Siglorum}')
+      ..writeln(r'\begin{itemize}');
+    for (final w in edition.witnesses) {
+      out.writeln('  \\item \\textbf{${esc(w.sign)}}${w.name == null ? '' : ': ${esc(w.name!)}'}');
+    }
+    out.writeln(r'\end{itemize}');
+  }
+
+  out.writeln(r'\beginnumbering');
+  for (final p in chosen) {
+    final ref = pack.refs[p];
+    final pEntries = byPassage[p] ?? const <CriticalApparatusEntry>[];
+    out.write('\\pstart\n\\textbf{${esc(ref)}} ');
+    if (pEntries.isEmpty) {
+      out.writeln(esc(pack.passageText(p)));
+    } else {
+      // Emit tokens with inline \edtext wrappers for anchored entries.
+      final pStart = pack.start(p), pEnd = pack.end(p);
+      final text = pack.layer('text')!, after = pack.layer('after')!;
+      final byStart = <int, List<CriticalApparatusEntry>>{};
+      final unanchored = <CriticalApparatusEntry>[];
+      for (final e in pEntries) {
+        if (e.start >= pStart && e.start < pEnd) {
+          (byStart[e.start] ??= []).add(e);
+        } else {
+          unanchored.add(e);
+        }
+      }
+      for (var t = pStart; t < pEnd; t++) {
+        final anchored = byStart[t];
+        final surf = esc(text.value(t));
+        if (anchored == null || anchored.isEmpty) {
+          out.write(surf);
+        } else {
+          final notes = StringBuffer();
+          for (final e in anchored) {
+            final macro = switch (e.stream) {
+              ApparatusStream.criticus => r'\Afootnote',
+              ApparatusStream.fontium => r'\Bfootnote',
+              ApparatusStream.testimoniorum => r'\Cfootnote',
+              ApparatusStream.commentary => r'\Dfootnote',
+            };
+            final lemPrefix = e.lemma.isNotEmpty && e.end > t + 1 ? '\\lemma{${esc(e.lemma)}}' : '';
+            notes.write('$lemPrefix$macro{${esc(e.body)}}');
+          }
+          out.write('\\edtext{$surf}{$notes}');
+        }
+        out.write(esc(after.value(t)));
+      }
+      for (final e in unanchored) {
+        final macro = switch (e.stream) {
+          ApparatusStream.criticus => r'\Afootnote',
+          ApparatusStream.fontium => r'\Bfootnote',
+          ApparatusStream.testimoniorum => r'\Cfootnote',
+          ApparatusStream.commentary => r'\Dfootnote',
+        };
+        out.write('\\edtext{}{$macro{${esc(e.body)}}}');
+      }
+      out.writeln();
+    }
+    out.writeln(r'\pend');
+  }
+  out
+    ..writeln(r'\endnumbering')
+    ..writeln(
+      '\\bigskip\\noindent\\footnotesize{Licence: ${esc(info.licence.id)} --- ${esc(info.attribution)}}',
+    )
+    ..writeln(r'\end{document}');
+  return out.toString();
+}
+
+/// Exports [edition] as a self-contained, zero-dependency interactive static HTML5
+/// critical web edition (DH-12 / TEI Publisher parity) with toggleable multi-layer
+/// apparatus, optional diplomatic/normalized switch, optional side-by-side translation,
+/// live search, canonical `#ref` deep links, and embedded stemmatology panel.
+String exportWebEdition(CriticalEdition edition, {Pack? translation, Iterable<int>? passages}) {
+  final pack = edition.pack;
+  final info = pack.info;
+  final hasEditionLayer = pack.layerNames.contains(editionLayer);
+  final chosen = (passages ?? [for (var p = 0; p < pack.passageCount; p++) p]).toList();
+  final byPassage = edition.entriesByPassage();
+
+  // Compute stemma summary if the edition has multiple witnesses.
+  final matrix = CharacterMatrix.fromTextStates(TextStates.of(pack));
+  final hasStemma = matrix.witnesses.length >= 2 && matrix.sites.isNotEmpty;
+  final njNewick = hasStemma ? neighborJoining(matrix).toNewick() : '';
+  final splitNet = hasStemma ? splitDecomposition(matrix) : null;
+
+  String esc(String s) => s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  final passageData = <Map<String, Object?>>[];
+  for (final p in chosen) {
+    final ref = pack.refs[p];
+    final dipl = pack.passageText(p);
+    String? norm;
+    if (hasEditionLayer) {
+      final ed = pack.layer(editionLayer)!, txt = pack.layer('text')!, aft = pack.layer('after')!;
+      final buf = StringBuffer();
+      for (var t = pack.start(p); t < pack.end(p); t++) {
+        final w = ed.value(t);
+        buf.write(w.isEmpty ? txt.value(t) : w);
+        buf.write(aft.value(t));
+      }
+      norm = buf.toString().trim();
+    }
+    String? trans;
+    if (translation != null) {
+      final q = translation.findExact(ref);
+      if (q != null) trans = translation.passageText(q);
+    }
+    passageData.add({
+      'ref': ref,
+      'text': dipl,
+      'norm': ?norm,
+      'trans': ?trans,
+      'app': [for (final e in byPassage[p] ?? const <CriticalApparatusEntry>[]) e.toJson()],
+    });
+  }
+
+  final payloadJson = jsonEncode({
+    'title': info.title,
+    'author': info.author,
+    'language': info.language,
+    'rtl': info.rightToLeft,
+    'licence': info.licence.id,
+    'attribution': info.attribution,
+    'hasEdition': hasEditionLayer,
+    'hasTranslation': translation != null,
+    'witnesses': [
+      for (final w in edition.witnesses) {'sign': w.sign, 'name': w.name},
+    ],
+    'stemma': hasStemma
+        ? {
+            'newick': njNewick,
+            'incompatibleSplits': splitNet!.incompatiblePairs,
+            'reticulationRatio': splitNet.reticulationRatio,
+            'splits': [
+              for (final s in splitNet.splits)
+                if (!s.isTrivial) {'a': s.sideA, 'b': s.sideB, 'w': s.weight},
+            ],
+          }
+        : null,
+    'passages': passageData,
+  }).replaceAll('</', r'<\/');
+
+  return '''<!DOCTYPE html>
+<html lang="${esc(info.language)}"${info.rightToLeft ? ' dir="rtl"' : ''}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>${esc(info.title)} — Critical Web Edition</title>
+<style>
+  :root{--bg:#faf8f4;--fg:#1d1b18;--muted:#686258;--accent:#7a2e1d;--card:#fff;--border:#e2ddd3}
+  *{box-sizing:border-box} body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.65 Georgia,serif}
+  header{background:var(--card);border-bottom:1px solid var(--border);padding:14px 24px;position:sticky;top:0;z-index:10;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+  header h1{margin:0;font-size:1.15rem} .controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font:13px system-ui,sans-serif}
+  .controls label{display:inline-flex;gap:4px;align-items:center;cursor:pointer}
+  .controls input[type=search]{padding:4px 8px;border:1px solid var(--border);border-radius:4px}
+  main{display:grid;grid-template-columns:1fr 340px;max-width:1280px;margin:0 auto;gap:24px;padding:24px}
+  @media(max-width:900px){main{grid-template-columns:1fr}}
+  .passage{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:14px 18px;margin-bottom:14px}
+  .passage.selected{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent)}
+  .ref{font:600 12px system-ui,sans-serif;color:var(--accent);text-decoration:none;margin-inline-end:8px}
+  .trans{margin-top:8px;padding-top:8px;border-top:1px dashed var(--border);color:var(--muted);font-size:.95rem}
+  aside{position:sticky;top:72px;align-self:start;max-height:calc(100vh - 96px);overflow:auto;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:16px;font:14px/1.5 system-ui,sans-serif}
+  .badge{display:inline-block;padding:1px 6px;border-radius:3px;font-size:11px;font-weight:600;margin-inline-end:6px;background:#efeae0;color:#4a3d2a}
+  .entry{padding:8px 0;border-bottom:1px solid var(--border)} .entry:last-child{border-bottom:none}
+  .stemma{margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-size:12px;color:var(--muted)}
+  footer{max-width:1280px;margin:0 auto;padding:16px 24px 36px;color:var(--muted);font:12px system-ui,sans-serif}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>${esc(info.title)}</h1>${info.author == null ? '' : '<small style="color:var(--muted)">${esc(info.author!)}</small>'}</div>
+  <div class="controls">
+    <input id="q" type="search" placeholder="Filter passages…">
+    ${hasEditionLayer ? '<label><input id="norm" type="checkbox"> Normalized</label>' : ''}
+    <label><input type="checkbox" class="stream" value="criticus" checked> Criticus</label>
+    <label><input type="checkbox" class="stream" value="fontium" checked> Fontium</label>
+    <label><input type="checkbox" class="stream" value="testimoniorum" checked> Testimoniorum</label>
+    <label><input type="checkbox" class="stream" value="commentary" checked> Commentary</label>
+  </div>
+</header>
+<main>
+  <section id="text"></section>
+  <aside>
+    <strong id="app-title">Apparatus</strong>
+    <div id="app"></div>
+    <div id="stemma" class="stemma"></div>
+  </aside>
+</main>
+<footer>Published with CrispFolio · Licence: ${esc(info.licence.id)} · ${esc(info.attribution)}</footer>
+<script>
+const DATA = $payloadJson;
+const textEl = document.getElementById('text');
+const appEl = document.getElementById('app');
+const appTitle = document.getElementById('app-title');
+const qEl = document.getElementById('q');
+const normEl = document.getElementById('norm');
+let activeRef = location.hash ? decodeURIComponent(location.hash.slice(1)) : (DATA.passages[0]?.ref || '');
+function activeStreams(){ return new Set([...document.querySelectorAll('.stream:checked')].map(x=>x.value)); }
+function renderApp(p){
+  const streams = activeStreams();
+  appTitle.textContent = p ? ('Apparatus · ' + p.ref) : 'Apparatus';
+  const items = (p?.app || []).filter(e => streams.has(e.stream));
+  appEl.innerHTML = items.length ? items.map(e =>
+    '<div class="entry"><span class="badge">' + e.stream + '</span>' +
+    (e.lemma ? '<strong>' + e.lemma + '</strong>] ' : '') + e.body + '</div>'
+  ).join('') : '<p style="color:var(--muted)">No apparatus entries in selected streams.</p>';
+}
+function render(){
+  const q = (qEl.value || '').trim().toLowerCase();
+  const useNorm = normEl && normEl.checked;
+  textEl.innerHTML = '';
+  let activeObj = null;
+  for (const p of DATA.passages) {
+    const txt = (useNorm && p.norm) ? p.norm : p.text;
+    if (q && !txt.toLowerCase().includes(q) && !p.ref.toLowerCase().includes(q)) continue;
+    if (p.ref === activeRef) activeObj = p;
+    const div = document.createElement('article');
+    div.className = 'passage' + (p.ref === activeRef ? ' selected' : '');
+    div.id = p.ref;
+    div.innerHTML = '<a class="ref" href="#' + encodeURIComponent(p.ref) + '">' + p.ref + '</a>' +
+      '<span>' + txt + '</span>' + (p.trans ? '<div class="trans">' + p.trans + '</div>' : '');
+    div.onclick = () => { activeRef = p.ref; history.replaceState(null, '', '#' + encodeURIComponent(p.ref)); render(); };
+    textEl.appendChild(div);
+  }
+  renderApp(activeObj || DATA.passages[0]);
+}
+if (DATA.stemma) {
+  const s = DATA.stemma;
+  document.getElementById('stemma').innerHTML =
+    '<strong>Stemma (Neighbor-Joining)</strong><div><code>' + s.newick + '</code></div>' +
+    '<div>Contamination splits: ' + s.incompatibleSplits + ' (reticulation ' + (s.reticulationRatio*100).toFixed(1) + '%)</div>';
+}
+qEl.oninput = render;
+if (normEl) normEl.onchange = render;
+document.querySelectorAll('.stream').forEach(el => el.onchange = render);
+render();
+</script>
+</body>
+</html>
+''';
+}

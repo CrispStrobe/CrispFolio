@@ -6,6 +6,7 @@ import 'pack.dart';
 import 'similar.dart';
 import 'speakers.dart';
 import 'strongs.dart';
+import 'structure.dart';
 
 /// Tokens [start] up to [end] that match one part of a query.
 typedef Span = ({int start, int end});
@@ -24,6 +25,8 @@ typedef Hit = ({int passage, List<Span> spans});
 /// * `domain:trust`, `domain:speak,_talk`: words by what they mean, where a
 ///   dictionary said it
 /// * `speaker:Origen θεος`: only in extracts from him, where a commentary names whom it quotes
+/// * `in:quote θεος`, `in:cit[type=biblical]`: only inside preserved TEI structural elements
+/// * `-in:quote θεος`: only outside preserved TEI `<quote>` elements
 /// * `gloss:"to kill"`, or `gloss:to_kill`: a value of several words
 /// * `text=λόγος`: exact spelling with `=`
 /// * `iustitia~`: also spelled as scribes and early printers do, `iusticia`;
@@ -42,7 +45,8 @@ class Query {
     for (final u in _units)
       for (final p in u.phrases)
         for (final w in p.words)
-          for (final t in w.tests) ?t.layer,
+          for (final t in w.tests)
+            if (t.layer != null && t.layer != _structureLayer) t.layer!,
   };
 
   /// Throws if the query names a layer that [pack] does not have. Without
@@ -75,9 +79,26 @@ class Query {
       for (final u in units)
         if (u.isSpeaker) u,
     ];
-    final others = units.any((u) => !u.negative && !u.isSpeaker);
+    final structures = [
+      for (final u in units)
+        if (u.isStructure) u,
+    ];
+    final others = units.any((u) => !u.negative && !u.isSpeaker && !u.isStructure);
     for (final unit in units) {
-      final here = unit.byPassage(found);
+      if (unit.isStructure && others) {
+        if (unit.negative) continue;
+        // Positive structural scope filters passages & spans of the other units.
+        final here = unit.structurePassages();
+        final earlier = found;
+        if (earlier != null) {
+          here.removeWhere((passage, _) => !earlier.containsKey(passage));
+          here.forEach((passage, spans) => spans.addAll(earlier[passage]!));
+        }
+        found = here;
+        if (found.isEmpty) return const [];
+        continue;
+      }
+      final here = unit.isStructure ? unit.structureSpansByPassage() : unit.byPassage(found);
       if (unit.isSpeaker) {
         if (others) {
           if (unit.negative) continue;
@@ -86,14 +107,25 @@ class Query {
           // A mark for each turn is enough.
           here.updateAll((_, spans) => _turns(spans));
         }
-      } else if (speakers.isNotEmpty && !unit.negative) {
-        here.updateAll(
-          (_, spans) => [
-            for (final s in spans)
-              if (speakers.every((u) => u.speaks(s.start) != u.negative)) s,
-          ],
-        );
-        here.removeWhere((_, spans) => spans.isEmpty);
+      } else if (!unit.negative) {
+        if (speakers.isNotEmpty) {
+          here.updateAll(
+            (_, spans) => [
+              for (final s in spans)
+                if (speakers.every((u) => u.speaks(s.start) != u.negative)) s,
+            ],
+          );
+          here.removeWhere((_, spans) => spans.isEmpty);
+        }
+        if (structures.isNotEmpty && !unit.isStructure) {
+          here.updateAll(
+            (_, spans) => [
+              for (final s in spans)
+                if (structures.every((u) => u.matchesStructure(s))) s,
+            ],
+          );
+          here.removeWhere((_, spans) => spans.isEmpty);
+        }
       }
       if (unit.negative) {
         here.keys.forEach(found!.remove);
@@ -114,6 +146,8 @@ class Query {
   }
 }
 
+const _structureLayer = 'in';
+
 /// Phrases joined by NEAR, or a single phrase. A word is a phrase of one.
 class _Unit {
   _Unit(this.negative, this.phrases, this.distances);
@@ -126,20 +160,36 @@ class _Unit {
   bool get isSpeaker =>
       phrases.every((p) => p.words.every((w) => w.tests.every((t) => t.layer == speakerLayer)));
 
-  _BoundUnit bind(Pack pack) =>
-      _BoundUnit(pack, negative, isSpeaker, [for (final p in phrases) p.bind(pack)], distances);
+  /// Whether it asks only for TEI structural scope (`in:<selector>`).
+  bool get isStructure =>
+      phrases.length == 1 &&
+      phrases.single.words.length == 1 &&
+      phrases.single.words.single.tests.every((t) => t.layer == _structureLayer);
+
+  _BoundUnit bind(Pack pack) => _BoundUnit(pack, negative, isSpeaker, isStructure, [
+    for (final p in phrases) p.bind(pack),
+  ], distances);
 }
 
 class _BoundUnit {
-  _BoundUnit(this._pack, this.negative, this.isSpeaker, this._phrases, this._distances);
+  _BoundUnit(
+    this._pack,
+    this.negative,
+    this.isSpeaker,
+    this.isStructure,
+    this._phrases,
+    this._distances,
+  );
 
   final Pack _pack;
-  final bool negative, isSpeaker;
+  final bool negative, isSpeaker, isStructure;
   final List<_BoundPhrase> _phrases;
   final List<int> _distances;
 
   /// Positions that have to be looked at.
-  late final int cost = _phrases.map((p) => p.cost).reduce((a, b) => a < b ? a : b);
+  late final int cost = isStructure
+      ? _structureSpans.fold(0, (sum, s) => sum + (s.end > s.start ? s.end - s.start : 1))
+      : _phrases.map((p) => p.cost).reduce((a, b) => a < b ? a : b);
 
   /// Whether the word at [token] is by whom this asks for: by its own mark, or if it has
   /// none, by those of its passage.
@@ -154,6 +204,69 @@ class _BoundUnit {
 
   late final _names = _pack.layer(speakerLayer);
   bool _saidAt(int token) => _phrases.any((p) => p.words.first.end(token) >= 0);
+
+  late final List<StructureSpan> _structureSpans = () {
+    if (!isStructure) return const <StructureSpan>[];
+    final tests = _phrases.single.words.single._tests;
+    if (tests.isEmpty) return const <StructureSpan>[];
+    final all = <StructureSpan>[];
+    final seen = <StructureSpan>{};
+    for (final s in tests.first._structureSpans) {
+      if (tests
+          .skip(1)
+          .every(
+            (t) => t._structureSpans.any((o) => o.containsSpan(s.start, s.end) || identical(o, s)),
+          )) {
+        if (seen.add(s)) all.add(s);
+      }
+    }
+    return all;
+  }();
+
+  bool matchesStructure(Span span) {
+    if (negative) {
+      return !_structureSpans.any((s) => s.start < span.end && s.end > span.start);
+    }
+    return _structureSpans.any((s) => s.containsSpan(span.start, span.end));
+  }
+
+  Map<int, List<Span>> structurePassages() {
+    final out = <int, List<Span>>{};
+    if (_pack.passageCount == 0) return out;
+    for (final s in _structureSpans) {
+      if (s.isPoint) {
+        out.putIfAbsent(s.passageIn(_pack), () => []);
+        continue;
+      }
+      final first = _pack.passageOf(s.start < _pack.tokenCount ? s.start : _pack.tokenCount - 1);
+      final last = _pack.passageOf(s.end - 1 < _pack.tokenCount ? s.end - 1 : _pack.tokenCount - 1);
+      for (var p = first; p <= last; p++) {
+        out.putIfAbsent(p, () => []);
+      }
+    }
+    return out;
+  }
+
+  Map<int, List<Span>> structureSpansByPassage() {
+    final out = <int, List<Span>>{};
+    if (_pack.passageCount == 0) return out;
+    for (final s in _structureSpans) {
+      if (s.isPoint) {
+        final p = s.passageIn(_pack);
+        final tok = s.start < _pack.tokenCount ? s.start : _pack.tokenCount;
+        (out[p] ??= []).add((start: tok, end: tok));
+        continue;
+      }
+      final first = _pack.passageOf(s.start < _pack.tokenCount ? s.start : _pack.tokenCount - 1);
+      final last = _pack.passageOf(s.end - 1 < _pack.tokenCount ? s.end - 1 : _pack.tokenCount - 1);
+      for (var p = first; p <= last; p++) {
+        final from = s.start > _pack.start(p) ? s.start : _pack.start(p);
+        final to = s.end < _pack.end(p) ? s.end : _pack.end(p);
+        if (to > from) (out[p] ??= []).add((start: from, end: to));
+      }
+    }
+    return out;
+  }
 
   /// Matches by passage. With [only], other passages may be left out.
   Map<int, List<Span>> byPassage(Map<int, List<Span>>? only) {
@@ -226,12 +339,22 @@ class _BoundPhrase {
   final List<_BoundWord> words;
   final List<int> gaps;
 
-  int get cost => words.map((w) => w.cost).reduce((a, b) => a < b ? a : b);
+  late final bool _isGeneral = words.any((w) => w.isQuantified || w.isWildcard || !w.canBeAnchor);
 
-  /// The word, if there is only one.
-  _BoundWord? get single => words.length == 1 ? words.single : null;
+  int get cost {
+    int? best;
+    for (final w in words) {
+      if (!w.canBeAnchor) continue;
+      if (best == null || w.cost < best) best = w.cost;
+    }
+    return best ?? pack.tokenCount;
+  }
+
+  /// The word, if there is only one simple anchored word.
+  _BoundWord? get single => words.length == 1 && !_isGeneral ? words.single : null;
 
   List<Span> match() {
+    if (_isGeneral) return _matchGeneral();
     if (words.any((w) => w.cost == 0)) return const [];
     // Walk the rarest word and test its neighbours in the columns: no other
     // position list has to be read.
@@ -276,55 +399,178 @@ class _BoundPhrase {
     }
     return out;
   }
+
+  /// CQL-capable matcher supporting quantifiers (`{m,n}`, `?`, `+`, `*`),
+  /// wildcard tokens (`[]`), and negated predicates (`pos!="PUNCT"`).
+  List<Span> _matchGeneral() {
+    var pivot = -1;
+    for (var i = 0; i < words.length; i++) {
+      final w = words[i];
+      if (!w.canBeAnchor) continue;
+      if (w.cost == 0) return const [];
+      if (pivot < 0 || w.cost < words[pivot].cost) pivot = i;
+    }
+
+    int matchForward(int i, int at, int limit) {
+      if (i == words.length) return at;
+      final w = words[i];
+      // Collect valid cumulative end positions for 0..w.max consecutive matches.
+      final ends = <int>[at];
+      var pos = at;
+      for (var rep = 0; rep < w.max && pos < limit; rep++) {
+        final next = w.end(pos);
+        if (next < 0 || next > limit) break;
+        pos = next;
+        ends.add(pos);
+      }
+      // Greedy: prefer longest repetition count first.
+      for (var rep = ends.length - 1; rep >= w.min; rep--) {
+        final after = ends[rep];
+        if (i + 1 == words.length) return after;
+        for (var gap = 0; gap <= gaps[i] && after + gap <= limit; gap++) {
+          final done = matchForward(i + 1, after + gap, limit);
+          if (done >= 0) return done;
+        }
+      }
+      return -1;
+    }
+
+    final starts = <int>{};
+    if (pivot < 0) {
+      for (var t = 0; t < pack.tokenCount; t++) {
+        starts.add(t);
+      }
+    } else {
+      void matchLeft(int i, int at, int floor) {
+        if (i < 0) {
+          starts.add(at);
+          return;
+        }
+        final w = words[i];
+        void stepRep(int rep, int cur) {
+          if (rep >= w.min) matchLeft(i - 1, cur, floor);
+          if (rep >= w.max) return;
+          for (var length = 1; length <= w.longest && cur - length >= floor; length++) {
+            final prev = cur - length;
+            if (w.end(prev) == cur) stepRep(rep + 1, prev);
+          }
+        }
+
+        for (var gap = 0; gap <= gaps[i] && at - gap >= floor; gap++) {
+          stepRep(0, at - gap);
+        }
+      }
+
+      for (final at in words[pivot].candidates()) {
+        if (words[pivot].end(at) < 0) continue;
+        final passage = pack.passageOf(at);
+        final floor = pack.start(passage);
+        // `at` can be any of the repetitions (1..max) of the pivot element.
+        var cur = at;
+        matchLeft(pivot - 1, cur, floor);
+        for (var prior = 1; prior < words[pivot].max; prior++) {
+          var matchedPrev = -1;
+          for (var length = 1; length <= words[pivot].longest && cur - length >= floor; length++) {
+            final prev = cur - length;
+            if (words[pivot].end(prev) == cur) {
+              matchedPrev = prev;
+              break;
+            }
+          }
+          if (matchedPrev < 0) break;
+          cur = matchedPrev;
+          matchLeft(pivot - 1, cur, floor);
+        }
+      }
+    }
+
+    final out = <Span>[];
+    for (final start in starts.toList()..sort()) {
+      if (start >= pack.tokenCount) continue;
+      if (out.isNotEmpty && start < out.last.end) continue;
+      final limit = pack.end(pack.passageOf(start));
+      final end = matchForward(0, start, limit);
+      if (end > start) out.add((start: start, end: end));
+    }
+    return out;
+  }
 }
 
-/// Conditions on one word.
+/// Conditions on one word (with optional CQL repetition bounds `[min, max]`).
 class _Word {
-  _Word(this.tests);
+  _Word(this.tests, {this.min = 1, this.max = 1});
 
   final List<_Test> tests;
+  final int min, max;
 
-  _BoundWord bind(Pack pack) => _BoundWord(pack, [for (final t in tests) t.bind(pack)]);
+  _BoundWord bind(Pack pack) =>
+      _BoundWord(pack, [for (final t in tests) t.bind(pack)], min: min, max: max);
 }
 
 class _BoundWord {
-  _BoundWord(this._pack, this._tests) {
+  _BoundWord(this._pack, this._tests, {this.min = 1, this.max = 1}) {
     for (final t in _tests) {
-      if (t.cost < _cheapest.cost) _cheapest = t;
+      if (t.negated) continue;
+      if (_cheapestPositive == null || t.cost < _cheapestPositive!.cost) {
+        _cheapestPositive = t;
+      }
     }
   }
 
   final Pack _pack;
   final List<_BoundTest> _tests;
-  late _BoundTest _cheapest = _tests.first;
+  final int min, max;
+  _BoundTest? _cheapestPositive;
 
-  int get cost => _cheapest.cost;
+  bool get isWildcard => _tests.isEmpty;
+  bool get isQuantified => min != 1 || max != 1;
+  bool get canBeAnchor => min >= 1 && _cheapestPositive != null;
+
+  int get cost => _cheapestPositive?.cost ?? _pack.tokenCount;
 
   /// Most tokens one written word may consist of.
   late final int longest = _pack.hasLayer('word') ? 8 : 1;
 
-  Uint32List candidates() => _cheapest.positions();
+  Uint32List candidates() => _cheapestPositive?.positions() ?? Uint32List(0);
 
   /// The end of the match that starts at [token], or -1.
   int end(int token) {
+    if (token < 0 || token >= _pack.tokenCount) return -1;
+    if (_tests.isEmpty) return token + 1;
     var end = token + 1;
     for (final t in _tests) {
       final e = t.end(token);
-      if (e < 0) return -1;
-      if (e > end) end = e;
+      if (t.negated) {
+        if (e >= 0) return -1;
+      } else {
+        if (e < 0) return -1;
+        if (e > end) end = e;
+      }
     }
     return end;
   }
 }
 
 class _Test {
-  _Test(this.layer, this.exact, this.values);
+  _Test(this.layer, this.exact, this.values, {this.negated = false});
 
   final String? layer;
   final bool exact;
   final List<String> values;
+  final bool negated;
 
   _BoundTest bind(Pack pack) {
+    if (layer == _structureLayer) {
+      final index = StructureIndex.of(pack);
+      final spans = <StructureSpan>[];
+      final seen = <StructureSpan>{};
+      for (final v in values) {
+        for (final s in index.match(StructureSelector.parse(v))) {
+          if (seen.add(s)) spans.add(s);
+        }
+      }
+      return _BoundTest(pack, const [], structures: spans, negated: negated);
+    }
     if (layer == null) {
       final folded = {
         for (final v in values) ...judaeoArabicSearchForms(v, targetLanguage: pack.info.language),
@@ -339,12 +585,13 @@ class _Test {
           final w? => _Matches(w, folded, pack.info.language),
           null => null,
         },
+        negated: negated,
       );
     }
     // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.
     final companion = exact && pack.layer(layer!)?.indexed != false ? null : pack.layer('$layer~');
     final target = companion ?? pack.layer(layer!);
-    if (target == null || !target.indexed) return _BoundTest(pack, const []);
+    if (target == null || !target.indexed) return _BoundTest(pack, const [], negated: negated);
     // A blank ends a word of the query, so `_` stands for one.
     final spaced = {
       for (final v in values) ...[v, v.replaceAll('_', ' ')],
@@ -361,7 +608,7 @@ class _Test {
           pack.info.language,
           where: (t) => companion.value(t).isEmpty && edition.value(t).isNotEmpty,
         ),
-      ]);
+      ], negated: negated);
     }
     final english = const {'gloss', 'sense', 'domain'}.contains(layer);
     final language = english ? 'en' : pack.info.language;
@@ -377,7 +624,7 @@ class _Test {
             const {'sense', 'domain'}.contains(layer) ||
             layer == 'morph' && values.any((v) => v.contains('=')),
       ),
-    ]);
+    ], negated: negated);
   }
 
   /// Folds around the wildcards, which folding must not touch.
@@ -386,9 +633,15 @@ class _Test {
 }
 
 class _BoundTest {
-  _BoundTest(this._pack, List<_Matches> layers, {_Matches? word})
-    : _layers = [...layers, ?word],
-      _word = word;
+  _BoundTest(
+    this._pack,
+    List<_Matches> layers, {
+    _Matches? word,
+    List<StructureSpan> structures = const [],
+    this.negated = false,
+  }) : _layers = [...layers, ?word],
+       _word = word,
+       _structureSpans = structures;
 
   final Pack _pack;
   final List<_Matches> _layers;
@@ -396,11 +649,29 @@ class _BoundTest {
   /// Matches of whole written words, at their first part.
   final _Matches? _word;
 
+  /// Matched TEI structural spans when this test is `in:<selector>`.
+  final List<StructureSpan> _structureSpans;
+
+  /// Whether this predicate must NOT match the token (`pos!="PUNCT"`).
+  final bool negated;
+
   late final Layer _after = _pack.layer('after')!;
 
-  late final int cost = _layers.fold(0, (sum, m) => sum + m.cost);
+  late final int cost = _structureSpans.isNotEmpty
+      ? _structureSpans.fold(0, (sum, s) => sum + s.tokenCount)
+      : _layers.fold(0, (sum, m) => sum + m.cost);
 
   Uint32List positions() {
+    if (_structureSpans.isNotEmpty) {
+      final tokens = <int>[];
+      for (final s in _structureSpans) {
+        final stop = s.end <= _pack.tokenCount ? s.end : _pack.tokenCount;
+        for (var t = s.start; t < stop; t++) {
+          tokens.add(t);
+        }
+      }
+      return _sortedUnique(Uint32List.fromList(tokens));
+    }
     if (_layers.length == 1) return _layers.first.positions();
     final all = Uint32List(cost);
     var at = 0;
@@ -413,6 +684,12 @@ class _BoundTest {
   }
 
   int end(int token) {
+    if (_structureSpans.isNotEmpty) {
+      for (var i = 0; i < _structureSpans.length; i++) {
+        if (_structureSpans[i].containsToken(token)) return token + 1;
+      }
+      return -1;
+    }
     // The whole written word wins over its first part.
     if (_word?.contains(token) ?? false) {
       final limit = _pack.end(_pack.passageOf(token));
@@ -586,43 +863,217 @@ class _Parser {
   static final _near = RegExp(r'^NEAR/(\d{1,3})$');
   static final _gap = RegExp(r'^\.\.(\d{1,3})$');
   static final _layer = RegExp(r'^([a-z]+)([:=])(.*)$', dotAll: true);
+  static final _cqlClause = RegExp(r'^(!)?([a-z]+)\s*(!=|==|=|:)\s*(.*)$', dotAll: true);
+  static final _braceQuant = RegExp(r'^\{(\d+)(?:,(\d*))?\}');
+
+  static const _maxRepeat = 20;
+  static const _unboundedRepeat = 8;
 
   Never _fail(String why) => throw FormatException('$why in query', source);
 
   static final _quotedValue = RegExp(r'(?<=(?:^|[\s\-&])[a-z]+[:=])"([^"]*)"');
 
   List<_Unit> parse() {
-    final source = this.source.replaceAllMapped(
+    final s = source.replaceAllMapped(
       _quotedValue,
       (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_'),
     );
     final units = <_Unit>[];
     int? near;
-    for (final m in RegExp(r'(-?)(?:"([^"]*)"|(\S+))').allMatches(source)) {
-      final quoted = m[2], bare = m[3];
-      if (bare != null) {
-        if (bare.contains('"')) _fail('Unclosed or misplaced quotation mark');
-        final n = _near.firstMatch(bare);
-        if (n != null) {
-          if (units.isEmpty || near != null) _fail('NEAR needs a word on both sides');
-          near = int.parse(n[1]!);
-          continue;
-        }
-      }
-      final phrase = _phrase(quoted ?? bare!);
-      if (near != null) {
-        if (m[1]!.isNotEmpty) _fail('NEAR cannot be followed by an exclusion');
-        units.last
-          ..phrases.add(phrase)
-          ..distances.add(near);
-        near = null;
-      } else {
-        units.add(_Unit(m[1]!.isNotEmpty, [phrase], []));
+    var i = 0;
+    final len = s.length;
+
+    void skipWs() {
+      while (i < len && _isSpace(s.codeUnitAt(i))) {
+        i++;
       }
     }
+
+    void addPhrase(bool negative, _Phrase phrase) {
+      if (near != null) {
+        if (negative) _fail('NEAR cannot be followed by an exclusion');
+        units.last
+          ..phrases.add(phrase)
+          ..distances.add(near!);
+        near = null;
+      } else {
+        units.add(_Unit(negative, [phrase], []));
+      }
+    }
+
+    while (true) {
+      skipWs();
+      if (i >= len) break;
+      final neg = s.codeUnitAt(i) == 0x2D; // '-'
+      if (neg) i++;
+      if (i >= len || _isSpace(s.codeUnitAt(i))) _fail('Missing word after -');
+
+      // CQL sequence: one or more `[...]` token patterns with optional quantifiers.
+      if (s.codeUnitAt(i) == 0x5B) {
+        final words = <_Word>[];
+        final gaps = <int>[];
+        while (true) {
+          final (word, nextIdx) = _parseCqlToken(s, i);
+          if (words.isNotEmpty) gaps.add(0);
+          words.add(word);
+          i = nextIdx;
+          final saved = i;
+          skipWs();
+          if (i < len && s.codeUnitAt(i) == 0x5B) continue;
+          i = saved;
+          break;
+        }
+        addPhrase(neg, _Phrase(words, gaps));
+        continue;
+      }
+
+      // Quoted phrase `"..."`.
+      if (s.codeUnitAt(i) == 0x22) {
+        final start = ++i;
+        while (i < len && s.codeUnitAt(i) != 0x22) {
+          i++;
+        }
+        if (i >= len) _fail('Unclosed or misplaced quotation mark');
+        final quoted = s.substring(start, i++);
+        addPhrase(neg, _phrase(quoted));
+        continue;
+      }
+
+      // Bare token (`\S+`).
+      final start = i;
+      while (i < len && !_isSpace(s.codeUnitAt(i))) {
+        i++;
+      }
+      final bare = s.substring(start, i);
+      if (bare.contains('"')) _fail('Unclosed or misplaced quotation mark');
+      final n = _near.firstMatch(bare);
+      if (n != null && !neg) {
+        if (units.isEmpty || near != null) _fail('NEAR needs a word on both sides');
+        near = int.parse(n[1]!);
+        continue;
+      }
+      addPhrase(neg, _phrase(bare));
+    }
+
     if (near != null) _fail('NEAR needs a word on both sides');
     if (units.every((u) => u.negative)) _fail('Nothing to look for');
     return units;
+  }
+
+  static bool _isSpace(int cu) => cu == 0x20 || cu == 0x09 || cu == 0x0A || cu == 0x0D;
+
+  /// Parses one CQL `[...]` token and its optional quantifier starting at [start].
+  (_Word, int) _parseCqlToken(String s, int start) {
+    var i = start + 1; // skip '['
+    final len = s.length;
+    var quote = 0;
+    while (i < len) {
+      final cu = s.codeUnitAt(i);
+      if (quote != 0) {
+        if (cu == quote) quote = 0;
+      } else if (cu == 0x22 || cu == 0x27) {
+        quote = cu;
+      } else if (cu == 0x5D) {
+        break;
+      }
+      i++;
+    }
+    if (i >= len || s.codeUnitAt(i) != 0x5D) _fail('Unclosed [ in CQL token');
+    final body = s.substring(start + 1, i).trim();
+    i++; // skip ']'
+
+    // Optional quantifier: ?, +, *, {m}, {m,n}, {m,}
+    var min = 1, max = 1;
+    if (i < len) {
+      final ch = s.codeUnitAt(i);
+      if (ch == 0x3F) {
+        min = 0;
+        max = 1;
+        i++;
+      } else if (ch == 0x2B) {
+        min = 1;
+        max = _unboundedRepeat;
+        i++;
+      } else if (ch == 0x2A) {
+        min = 0;
+        max = _unboundedRepeat;
+        i++;
+      } else if (ch == 0x7B) {
+        final qm = _braceQuant.firstMatch(s.substring(i));
+        if (qm == null) _fail('Invalid CQL quantifier');
+        min = int.parse(qm[1]!);
+        final hi = qm[2];
+        if (hi == null) {
+          max = min;
+        } else if (hi.isEmpty) {
+          max = min > _unboundedRepeat ? min : _unboundedRepeat;
+        } else {
+          max = int.parse(hi);
+        }
+        if (max < min || max > _maxRepeat || max == 0) {
+          _fail('Invalid CQL repetition bounds {$min,$max}');
+        }
+        i += qm.end;
+      }
+    }
+
+    if (body.isEmpty) return (_Word(const [], min: min, max: max), i);
+
+    final clauses = _splitCqlClauses(body);
+    final tests = [for (final c in clauses) _cqlTest(c)];
+    return (_Word(tests, min: min, max: max), i);
+  }
+
+  /// Splits CQL conjunction clauses on `&` (or `&&`), ignoring `&` inside quotes.
+  List<String> _splitCqlClauses(String body) {
+    final out = <String>[];
+    var start = 0, quote = 0;
+    for (var i = 0; i < body.length; i++) {
+      final cu = body.codeUnitAt(i);
+      if (quote != 0) {
+        if (cu == quote) quote = 0;
+      } else if (cu == 0x22 || cu == 0x27) {
+        quote = cu;
+      } else if (cu == 0x26) {
+        final part = body.substring(start, i).trim();
+        if (part.isEmpty) _fail('Empty CQL clause');
+        out.add(part);
+        if (i + 1 < body.length && body.codeUnitAt(i + 1) == 0x26) i++;
+        start = i + 1;
+      }
+    }
+    if (quote != 0) _fail('Unclosed quote in CQL token');
+    final tail = body.substring(start).trim();
+    if (tail.isEmpty) _fail('Empty CQL clause');
+    out.add(tail);
+    return out;
+  }
+
+  _Test _cqlTest(String clause) {
+    final m = _cqlClause.firstMatch(clause);
+    if (m == null) _fail('Invalid CQL predicate "$clause"');
+    final bang = m[1] != null;
+    final layer = m[2]!;
+    final op = m[3]!;
+    var rawVal = m[4]!.trim();
+    if (rawVal.length >= 2 &&
+        ((rawVal.startsWith('"') && rawVal.endsWith('"')) ||
+            (rawVal.startsWith("'") && rawVal.endsWith("'")))) {
+      rawVal = rawVal.substring(1, rawVal.length - 1);
+    }
+    final negated = bang != (op == '!=');
+    final exact = op == '==';
+    final values = rawVal.split('|');
+    if (values.any((v) => v.isEmpty)) _fail('Missing value in CQL predicate "$clause"');
+    if (layer == _structureLayer) {
+      for (final v in values) {
+        StructureSelector.parse(v);
+      }
+      return _Test(layer, exact, values, negated: negated);
+    }
+    // `word="foo"` in CQL maps to default form matching (`layer: null`).
+    final targetLayer = layer == 'word' ? null : layer;
+    return _Test(targetLayer, exact, values, negated: negated);
   }
 
   _Phrase _phrase(String text) {
@@ -649,6 +1100,12 @@ class _Parser {
     final m = _layer.firstMatch(text);
     final values = (m == null ? text : m[3]!).split('|');
     if (values.any((v) => v.isEmpty || v.startsWith('~'))) _fail('Missing value');
+    if (m != null && m[1] == _structureLayer) {
+      for (final v in values) {
+        StructureSelector.parse(v);
+      }
+      return _Test(m[1], m[2] == '=', values);
+    }
     if (values.any(_tilde.hasMatch)) {
       if (m != null && (m[2] == '=' || !const {'lemma', 'gloss'}.contains(m[1]))) {
         _fail('~ works for words, lemma: and gloss:');

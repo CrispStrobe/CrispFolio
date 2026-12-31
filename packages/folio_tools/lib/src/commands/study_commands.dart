@@ -2,6 +2,7 @@ part of '../commands.dart';
 
 final List<Command> _studyCommands = [
   _kwicCommand,
+  _aggregateCommand,
   Command(
     'align',
     'align_translation',

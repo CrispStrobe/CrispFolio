@@ -11,7 +11,7 @@ import '../parts/status_bar.dart';
 import '../words/words.dart';
 import 'order_page.dart';
 
-enum _View { tree, changes }
+enum _View { tree, changes, splits }
 
 /// How the witnesses of a text are related: a tree of all, the kin of each, and the changes that were made
 /// more than once.
@@ -32,7 +32,9 @@ class _FamilyPageState extends State<FamilyPage> {
   late TextStates _states = TextStates.of(_pack);
   late bool _hasAnyOrder = _states.places.any(hasOrder);
   late final _parts = _pack.outline;
-  late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
+  late final _hasHands = _states.states.values.any(
+    (s) => s.kind == StateKind.hand,
+  );
 
   var _view = _View.tree;
 
@@ -47,6 +49,10 @@ class _FamilyPageState extends State<FamilyPage> {
   late List<(int, Branch)> _tree;
   int _deepest = 1;
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
+  late CharacterMatrix _matrix;
+  late String _njNewick;
+  late int _parsimony;
+  late SplitNetwork _splitNetwork;
 
   @override
   void initState() {
@@ -68,7 +74,10 @@ class _FamilyPageState extends State<FamilyPage> {
     );
     _tree = [
       if (_family.hasDirection)
-        for (final top in Genealogy.treeOf(_family.witnesses.map(_family.descentOf))) ...top.walk(),
+        for (final top in Genealogy.treeOf(
+          _family.witnesses.map(_family.descentOf),
+        ))
+          ...top.walk(),
     ];
     _deepest = _tree.fold(1, (d, b) => max(d, b.$1));
     _changes = [
@@ -83,6 +92,11 @@ class _FamilyPageState extends State<FamilyPage> {
       final more = b.origins.first.length - a.origins.first.length;
       return more != 0 ? more : order[a]! - order[b]!;
     });
+    _matrix = CharacterMatrix.fromTextStates(_states, hands: _hands);
+    final nj = neighborJoining(_matrix);
+    _njNewick = nj.toNewick();
+    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(nj, _matrix);
+    _splitNetwork = splitDecomposition(_matrix);
   }
 
   void _set(VoidCallback change) => setState(() {
@@ -92,13 +106,15 @@ class _FamilyPageState extends State<FamilyPage> {
 
   void _open(String witness) => Navigator.of(context).push(
     MaterialPageRoute<void>(
-      builder: (_) => _KinPage(family: _family, states: _states, witness: witness),
+      builder: (_) =>
+          _KinPage(family: _family, states: _states, witness: witness),
     ),
   );
 
   Future<void> _judge(Shelf shelf) async {
-    await Navigator.of(context)
-        .push(MaterialPageRoute<void>(builder: (_) => OrderPage(pack: _pack)));
+    await Navigator.of(
+      context,
+    ).push(MaterialPageRoute<void>(builder: (_) => OrderPage(pack: _pack)));
     if (!mounted || !canEditReadings(shelf, _pack)) return;
     final now = await shelf.open(_pack.info.id);
     if (!mounted || identical(now, _pack)) return;
@@ -116,11 +132,18 @@ class _FamilyPageState extends State<FamilyPage> {
 
   @override
   Widget build(BuildContext context) {
-    final info = _pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
+    final info = _pack.info,
+        theme = Theme.of(context),
+        small = theme.textTheme.bodySmall;
     final enough = _family.witnesses.length > 1 && _family.places.isNotEmpty;
     final known = _family.hasDirection;
+    final nonTrivialSplits = _splitNetwork.splits
+        .where((s) => !s.isTrivial)
+        .toList();
     final rows = !enough
         ? 0
+        : _view == _View.splits
+        ? nonTrivialSplits.length + 1
         : !known
         ? _family.witnesses.length
         : _view == _View.tree
@@ -167,7 +190,9 @@ class _FamilyPageState extends State<FamilyPage> {
                           ),
                         if (enough && (!known || _suppose))
                           FilterChip(
-                            label: Text(tr('Take the text of the edition as the oldest')),
+                            label: Text(
+                              tr('Take the text of the edition as the oldest'),
+                            ),
                             selected: _suppose,
                             onSelected: (v) => _set(() => _suppose = v),
                           ),
@@ -179,29 +204,34 @@ class _FamilyPageState extends State<FamilyPage> {
                         child: TextButton.icon(
                           icon: const Icon(Icons.low_priority, size: 18),
                           label: Text(tr('Order of the readings…')),
-                          onPressed: () => unawaited(_judge(ShelfScope.read(context))),
+                          onPressed: () =>
+                              unawaited(_judge(ShelfScope.read(context))),
                         ),
                       ),
                     const SizedBox(height: 12),
                     if (!enough)
                       Message(
-                        tr('The edition does not tell of two witnesses here that can be compared.'),
+                        tr(
+                          'The edition does not tell of two witnesses here that can be compared.',
+                        ),
                       )
                     else ...[
-                      if (known) ...[
-                        ViewSwitch<_View>(
-                          label: tr('What is shown'),
-                          value: _view,
-                          options: [
-                            (_View.tree, tr('Tree')),
-                            (_View.changes, tr('Repeated changes')),
-                          ],
-                          onChanged: (v) => setState(() => _view = v),
-                        ),
-                        const SizedBox(height: 12),
-                      ],
+                      ViewSwitch<_View>(
+                        label: tr('What is shown'),
+                        value: _view,
+                        options: [
+                          (_View.tree, tr('Tree')),
+                          if (known) (_View.changes, tr('Repeated changes')),
+                          (_View.splits, 'Phylogeny & splits'),
+                        ],
+                        onChanged: (v) => setState(() => _view = v),
+                      ),
+                      const SizedBox(height: 12),
                       Text(
-                        !known
+                        _view == _View.splits
+                            ? 'Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition '
+                                  'for detecting manuscript contamination.'
+                            : !known
                             ? tr(
                                 'The edition does not say which reading arose from which. So only agreements are counted, '
                                 'and nobody stands above another.',
@@ -221,7 +251,9 @@ class _FamilyPageState extends State<FamilyPage> {
                       ),
                       const SizedBox(height: 4),
                       Text(
-                        tr('{0} places are compared.', [grouped(_family.places.length)]),
+                        tr('{0} places are compared.', [
+                          grouped(_family.places.length),
+                        ]),
                         style: small,
                       ),
                     ],
@@ -242,8 +274,48 @@ class _FamilyPageState extends State<FamilyPage> {
                   ),
                 );
               }
+              if (_view == _View.splits) {
+                if (i == 1) {
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 4),
+                          SelectableText(_njNewick, style: small),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Contamination: ${_splitNetwork.incompatiblePairs} incompatible split pairs '
+                            '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
+                            style: small,
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                final split = nonTrivialSplits[i - 2];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '{${split.sideA.map((w) => _name(_states, w)).join(', ')}}  |  '
+                    '{${split.sideB.map((w) => _name(_states, w)).join(', ')}}',
+                  ),
+                  subtitle: Text(
+                    'Split weight ${split.weight.toStringAsFixed(4)}',
+                  ),
+                );
+              }
               if (!known) return _nearest(_family.witnesses[i - 1]);
-              return _view == _View.tree ? _branch(theme, i - 1) : _change(theme, i - 1);
+              return _view == _View.tree
+                  ? _branch(theme, i - 1)
+                  : _change(theme, i - 1);
             },
           ),
         ),
@@ -252,12 +324,17 @@ class _FamilyPageState extends State<FamilyPage> {
   }
 
   Widget _nearest(String witness) {
-    final kin = _family.kinOf(witness).reduce((a, b) => b.agreement > a.agreement ? b : a);
+    final kin = _family
+        .kinOf(witness)
+        .reduce((a, b) => b.agreement > a.agreement ? b : a);
     return ListTile(
       contentPadding: EdgeInsets.zero,
       title: Text(_name(_states, witness)),
       subtitle: Text(
-        tr('nearest to {0}, {1} % the same', [_name(_states, kin.other), _percent(kin)]),
+        tr('nearest to {0}, {1} % the same', [
+          _name(_states, kin.other),
+          _percent(kin),
+        ]),
       ),
       onTap: () => _open(witness),
     );
@@ -282,7 +359,9 @@ class _FamilyPageState extends State<FamilyPage> {
                     width: step,
                     decoration: BoxDecoration(
                       border: BorderDirectional(
-                        start: BorderSide(color: theme.colorScheme.outlineVariant),
+                        start: BorderSide(
+                          color: theme.colorScheme.outlineVariant,
+                        ),
                       ),
                     ),
                   ),
@@ -298,7 +377,8 @@ class _FamilyPageState extends State<FamilyPage> {
                             TextSpan(
                               text: [
                                 '   ${steps == 1 ? tr('1 change') : tr('{0} changes', [grouped(steps)])}',
-                                if (mixed.isNotEmpty) tr('also from {0}', [mixed.join(', ')]),
+                                if (mixed.isNotEmpty)
+                                  tr('also from {0}', [mixed.join(', ')]),
                               ].join(' · '),
                               style: theme.textTheme.bodySmall,
                             ),
@@ -335,7 +415,9 @@ class _FamilyPageState extends State<FamilyPage> {
               origins.reading.shown
                   ? words(origins.reading.text)
                   : '${words(edition ?? place.lemmaOf(_pack))} → ${words(origins.reading.text)}',
-              textDirection: info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+              textDirection: info.rightToLeft
+                  ? TextDirection.rtl
+                  : TextDirection.ltr,
               style: theme.textTheme.bodyLarge,
             ),
             Text(
@@ -352,14 +434,19 @@ class _FamilyPageState extends State<FamilyPage> {
   }
 }
 
-String _name(TextStates states, String id) =>
-    id == Genealogy.edition ? tr('Text of the edition') : stateLabel(id, states.states[id]!.label);
+String _name(TextStates states, String id) => id == Genealogy.edition
+    ? tr('Text of the edition')
+    : stateLabel(id, states.states[id]!.label);
 
 String _percent(Kinship k) => (k.agreement * 100).toStringAsFixed(1);
 
 /// One witness and all others, the most similar ones first.
 class _KinPage extends StatelessWidget {
-  const _KinPage({required this.family, required this.states, required this.witness});
+  const _KinPage({
+    required this.family,
+    required this.states,
+    required this.witness,
+  });
 
   final Genealogy family;
   final TextStates states;
@@ -368,9 +455,12 @@ class _KinPage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context), name = _name(states, witness);
-    final kin = [...family.kinOf(witness)]..sort((a, b) => b.agreement.compareTo(a.agreement));
+    final kin = [...family.kinOf(witness)]
+      ..sort((a, b) => b.agreement.compareTo(a.agreement));
     final descent = family.descentOf(witness);
-    final parents = descent.parents.map((k) => _name(states, k.other)).join(', ');
+    final parents = descent.parents
+        .map((k) => _name(states, k.other))
+        .join(', ');
     return Scaffold(
       appBar: AppBar(title: Text(name)),
       bottomNavigationBar: const StatusBar(),
@@ -392,7 +482,10 @@ class _KinPage extends StatelessWidget {
                             ? tr('No other text is older on the whole.')
                             : descent.steps == 1
                             ? tr('From {0}, with 1 change', [parents])
-                            : tr('From {0}, with {1} changes', [parents, grouped(descent.steps)]),
+                            : tr('From {0}, with {1} changes', [
+                                parents,
+                                grouped(descent.steps),
+                              ]),
                         style: theme.textTheme.titleMedium,
                       ),
                       if (descent.parents.isNotEmpty)
@@ -406,7 +499,9 @@ class _KinPage extends StatelessWidget {
                                 grouped(descent.unexplained),
                               ]),
                             if (!descent.isExact)
-                              tr('There may be a shorter explanation: not all were tried.'),
+                              tr(
+                                'There may be a shorter explanation: not all were tried.',
+                              ),
                           ].join(' '),
                           style: theme.textTheme.bodySmall,
                         ),
@@ -421,15 +516,28 @@ class _KinPage extends StatelessWidget {
                 title: Text(_name(states, k.other)),
                 subtitle: Text(
                   [
-                    tr('the same at {0} of {1} places', [grouped(k.agreeing), grouped(k.shared)]),
+                    tr('the same at {0} of {1} places', [
+                      grouped(k.agreeing),
+                      grouped(k.shared),
+                    ]),
                     if (family.hasDirection)
-                      tr('older at {0}, younger at {1}', [grouped(k.younger), grouped(k.older)]),
+                      tr('older at {0}, younger at {1}', [
+                        grouped(k.younger),
+                        grouped(k.older),
+                      ]),
                   ].join(' · '),
                 ),
-                trailing: Text('${_percent(k)} %', style: theme.textTheme.titleSmall),
+                trailing: Text(
+                  '${_percent(k)} %',
+                  style: theme.textTheme.titleSmall,
+                ),
                 onTap: () => Navigator.of(context).pushReplacement(
                   MaterialPageRoute<void>(
-                    builder: (_) => _KinPage(family: family, states: states, witness: k.other),
+                    builder: (_) => _KinPage(
+                      family: family,
+                      states: states,
+                      witness: k.other,
+                    ),
                   ),
                 ),
               );
