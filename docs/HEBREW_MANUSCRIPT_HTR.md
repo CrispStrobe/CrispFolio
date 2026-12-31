@@ -39,7 +39,10 @@ derivative each made 116 letter edits in a reference run using their
 baseline transforms. LightOnOCR-3 4B made 103 letter edits when scored in
 column order and returned four output lines for twelve physical lines.
 Nuqta 4B returned Arabic for the three-line left crop. The LightOn and
-Nuqta results are from their publisher demos.
+Nuqta results are from their publisher demos. The pinned upstream
+LightOnOCR-3 0.8B checkpoint loaded locally, but both the MPS run and
+the bounded CPU attempt timed out during generation. The 0.8B Hebrew
+accuracy remains unmeasured.
 
 Start with PP-OCRv6 small. Kraken reports 6.50% and 5.06% CER for small and
 medium respectively on its 3,426-line Hebrew sample. CrispEmbed already has
@@ -112,8 +115,10 @@ unchanged PAGE XML. Enable this only for scans cleared for the chosen service.
 Use OpenCode or Hermes to inspect logs or compare selected examples. The batch
 can run under Screen without an agent session.
 
-The VPS pilot completed both Munich folios under Screen and replayed the
-cached outputs. The local PP-OCRv6 run of f. 32v produced 48 line records,
+The VPS pilot completed both Munich folios under Screen with Kraken 7.3
+and CPU-only PyTorch, then replayed the cached outputs. The VPS and Mac
+produced the same two readings for all 48 line IDs on f. 32v. This
+PP-OCRv6 run produced 48 line records,
 flagged 26 and saved two DeepSeek proposals. CrispFolio imported 46 passages
 and reported two empty lines. All 48 geometries remain in the batch report.
 The generic BLLA layout sometimes splits or omits lines. Verify coverage and
