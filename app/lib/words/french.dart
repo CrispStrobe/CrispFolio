@@ -2193,6 +2193,10 @@ const french = {
   'Install at least two editions to compare terminology.':
       'Installez au moins deux éditions pour comparer la terminologie.',
   'No comparable philosophical concepts found.': 'Aucun concept philosophique comparable trouvé.',
+  'Study terms': 'Étudier les termes',
+  'Hide answer': 'Masquer la réponse',
+  'Copy Anki TSV': 'Copier en TSV Anki',
+  'View passages': 'Voir les passages',
   'No matching terminology concept.': 'Aucun concept terminologique correspondant.',
   'Cross-language expressions': 'Équivalents multilingues',
   'Attested passages': 'Passages attestés',

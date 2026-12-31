@@ -402,57 +402,97 @@ void main() {
     },
   );
 
-  test(
-    'registry scales to 80 concepts across 11 languages with lossless TSV/JSON glossary I/O',
-    () {
-      final concordance = TerminologyConcordance();
-      expect(concordance.concepts.length, greaterThanOrEqualTo(80));
-      expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
-      for (final c in concordance.concepts) {
-        final langs = {for (final e in c.expressions) e.language};
-        expect(
-          langs,
-          containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
-          reason: 'Concept ${c.id} missing core language',
-        );
-        expect(
-          c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
-          isTrue,
-          reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
-        );
-      }
-
-      // Spot-check newly added concepts across traditions.
+  test('registry scales to 80 concepts across 11 languages with lossless TSV/JSON glossary I/O', () {
+    final concordance = TerminologyConcordance();
+    expect(concordance.concepts.length, greaterThanOrEqualTo(80));
+    expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+    for (final c in concordance.concepts) {
+      final langs = {for (final e in c.expressions) e.language};
       expect(
-        concordance.lookup('haecceitas').map((c) => c.id),
-        contains('individuation-haecceitas'),
+        langs,
+        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
+        reason: 'Concept ${c.id} missing core language',
       );
-      expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
-      expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
       expect(
-        concordance.lookup('Besonnenheit').map((c) => c.id),
-        contains('temperance-sophrosyne'),
-      );
-      expect(concordance.lookup('shunyata').map((c) => c.id), contains('void-kenon'));
-      expect(concordance.lookup('amritatva').map((c) => c.id), contains('immortality-athanasia'));
-
-      // TSV round-trip preserves concept IDs, scripts, variants, and loci.
-      final sample = concordance.concepts.take(5).toList();
-      final tsv = exportTermsTsv(sample);
-      final fromTsv = parseTermsAuto(tsv);
-      expect(fromTsv, hasLength(sample.length));
-      expect(fromTsv.first.id, sample.first.id);
-      expect(
-        fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+        c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
         isTrue,
+        reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
       );
+    }
 
-      // JSON round-trip preserves full fidelity including transliterations & loci.
-      final jsonText = exportTermsJson(concordance.concepts.skip(70).toList());
-      final fromJson = parseTermsAuto(jsonText);
-      expect(fromJson, hasLength(concordance.concepts.length - 70));
-      expect(fromJson.last.id, 'immortality-athanasia');
-      expect(fromJson.last.loci, contains('Plato, Phaedo'));
-    },
-  );
+    // Spot-check newly added concepts across traditions.
+    expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
+    expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
+    expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
+    expect(concordance.lookup('Besonnenheit').map((c) => c.id), contains('temperance-sophrosyne'));
+    expect(concordance.lookup('shunyata').map((c) => c.id), contains('void-kenon'));
+    expect(concordance.lookup('amritatva').map((c) => c.id), contains('immortality-athanasia'));
+
+    // TSV round-trip preserves concept IDs, scripts, variants, and loci.
+    final sample = concordance.concepts.take(5).toList();
+    final tsv = exportTermsTsv(sample);
+    final fromTsv = parseTermsAuto(tsv);
+    expect(fromTsv, hasLength(sample.length));
+    expect(fromTsv.first.id, sample.first.id);
+    expect(fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'), isTrue);
+
+    // JSON round-trip preserves full fidelity including transliterations & loci.
+    final jsonText = exportTermsJson(concordance.concepts.skip(70).toList());
+    final fromJson = parseTermsAuto(jsonText);
+    expect(fromJson, hasLength(concordance.concepts.length - 70));
+    expect(fromJson.last.id, 'immortality-athanasia');
+    expect(fromJson.last.loci, contains('Plato, Phaedo'));
+
+    // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
+    final grcAr = concordance.buildFlashcards(
+      sourceLanguage: 'grc',
+      targetLanguage: 'ar',
+      domain: 'Metaphysics',
+    );
+    expect(grcAr.length, greaterThanOrEqualTo(10));
+    expect(grcAr.first.sourceLanguage, 'grc');
+    expect(grcAr.first.targetLanguage, 'ar');
+    final anki = exportTerminologyAnkiTsv(grcAr);
+    expect(anki, startsWith('#separator:tab\n#html:false\n#tags column:6\n'));
+    expect(anki, contains('grc-ar'));
+
+    final jrbSa = concordance.buildFlashcards(
+      sourceLanguage: 'ar-Hebr',
+      targetLanguage: 'sa',
+      domain: 'Ethics',
+    );
+    expect(jrbSa, isNotEmpty);
+    expect(jrbSa.every((c) => c.sourceScript == 'Hebr' && c.targetLanguage == 'sa'), isTrue);
+
+    // Whole-work concept profile ranks concepts by passage frequency.
+    final workBuilder =
+        PackBuilder(
+            PackInfo(
+              id: 'eth-work',
+              title: 'Ethica',
+              language: 'de',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'Fixture',
+              source: 'test',
+              references: 'numbers',
+            ),
+          )
+          ..passage('1')
+          ..token('Tugend', after: ' ')
+          ..token('und', after: ' ')
+          ..token('Gerechtigkeit')
+          ..passage('2')
+          ..token('Tugend', after: ' ')
+          ..token('und', after: ' ')
+          ..token('Freundschaft')
+          ..passage('3')
+          ..token('Alltag');
+    final profile = concordance.profileWork(Pack.open(workBuilder.build()));
+    expect(profile.totalPassages, 3);
+    expect(profile.passagesWithTerms, 2);
+    expect(profile.entries.first.conceptId, 'virtue-arete');
+    expect(profile.entries.first.passageCount, 2);
+    expect(profile.entries.first.sampleRefs, ['1', '2']);
+    expect(profile.domainCounts['Ethics'], greaterThanOrEqualTo(4));
+  });
 }

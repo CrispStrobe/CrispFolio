@@ -50,6 +50,25 @@ class _TerminologyPageState extends State<TerminologyPage> {
   String? _compareLoadedKey;
   int _compareGeneration = 0;
 
+  bool _studying = false;
+  String _studySourceLang = 'grc';
+  String _studyTargetLang = 'ar';
+  int _studyIndex = 0;
+  bool _studyRevealed = false;
+  static const _studyLanguages = [
+    ('grc', ''),
+    ('la', ''),
+    ('ar', ''),
+    ('ar-Hebr', 'Hebr'),
+    ('he', ''),
+    ('fa', ''),
+    ('syc', ''),
+    ('sa', ''),
+    ('en', ''),
+    ('de', ''),
+    ('fr', ''),
+  ];
+
   TerminologyConcordance _activeConcordance(BuildContext context) =>
       widget.concordance ?? ShelfScope.maybeOf(context)?.terminology ?? TerminologyConcordance();
 
@@ -477,6 +496,233 @@ class _TerminologyPageState extends State<TerminologyPage> {
     );
   }
 
+  static String _studyLangLabel(String spec, String script) {
+    final base = spec.split('-').first;
+    final name = trLanguage(base);
+    return script.isEmpty ? name : '$name ($script)';
+  }
+
+  Widget _buildStudyBody(
+    BuildContext context,
+    ThemeData theme,
+    TerminologyConcordance concordance,
+  ) {
+    final domains = concordance.domains;
+    final cards = concordance.buildFlashcards(
+      sourceLanguage: _studySourceLang,
+      targetLanguage: _studyTargetLang,
+      domain: _domainFilter,
+    );
+    final idx = cards.isEmpty ? 0 : _studyIndex.clamp(0, cards.length - 1);
+    final card = cards.isEmpty ? null : cards[idx];
+
+    return ListView(
+      padding: const EdgeInsets.all(16),
+      children: [
+        Row(
+          children: [
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('study-source-$_studySourceLang'),
+                initialValue: _studySourceLang,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: tr('Source')),
+                items: [
+                  for (final (code, script) in _studyLanguages)
+                    DropdownMenuItem(
+                      value: code,
+                      child: Text(_studyLangLabel(code, script), overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() {
+                    _studySourceLang = v;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  });
+                },
+              ),
+            ),
+            const SizedBox(width: 12),
+            Expanded(
+              child: DropdownButtonFormField<String>(
+                key: ValueKey('study-target-$_studyTargetLang'),
+                initialValue: _studyTargetLang,
+                isExpanded: true,
+                decoration: InputDecoration(labelText: tr('Target')),
+                items: [
+                  for (final (code, script) in _studyLanguages)
+                    DropdownMenuItem(
+                      value: code,
+                      child: Text(_studyLangLabel(code, script), overflow: TextOverflow.ellipsis),
+                    ),
+                ],
+                onChanged: (v) {
+                  if (v == null) return;
+                  setState(() {
+                    _studyTargetLang = v;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  });
+                },
+              ),
+            ),
+          ],
+        ),
+        if (domains.length > 1) ...[
+          const SizedBox(height: 10),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: Row(
+              children: [
+                FilterChip(
+                  visualDensity: VisualDensity.compact,
+                  label: Text(tr('All domains')),
+                  selected: _domainFilter == null,
+                  onSelected: (_) => setState(() {
+                    _domainFilter = null;
+                    _studyIndex = 0;
+                    _studyRevealed = false;
+                  }),
+                ),
+                for (final domain in domains) ...[
+                  const SizedBox(width: 6),
+                  FilterChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text(domain),
+                    selected: _domainFilter == domain,
+                    onSelected: (on) => setState(() {
+                      _domainFilter = on ? domain : null;
+                      _studyIndex = 0;
+                      _studyRevealed = false;
+                    }),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        ],
+        const SizedBox(height: 16),
+        if (card == null)
+          Text(tr('No matching terminology concept.'), style: theme.textTheme.bodyMedium)
+        else ...[
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(20),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Row(
+                    children: [
+                      Text('${idx + 1} / ${cards.length}', style: theme.textTheme.labelMedium),
+                      const Spacer(),
+                      Text(card.domain, style: theme.textTheme.labelSmall),
+                    ],
+                  ),
+                  const SizedBox(height: 14),
+                  Text(
+                    card.sourceForm,
+                    style: readingStyle(context, card.sourceLanguage, 26),
+                    textDirection: _isRtl(card.sourceLanguage, card.sourceScript)
+                        ? TextDirection.rtl
+                        : TextDirection.ltr,
+                  ),
+                  if (card.sourceTransliteration.isNotEmpty)
+                    Padding(
+                      padding: const EdgeInsets.only(top: 4),
+                      child: Text(card.sourceTransliteration, style: theme.textTheme.bodySmall),
+                    ),
+                  if (_studyRevealed) ...[
+                    const Divider(height: 24),
+                    Text(
+                      card.targetForm,
+                      key: const ValueKey('study-card-answer'),
+                      style: readingStyle(context, card.targetLanguage, 24),
+                      textDirection: _isRtl(card.targetLanguage, card.targetScript)
+                          ? TextDirection.rtl
+                          : TextDirection.ltr,
+                    ),
+                    if (card.targetTransliteration.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(card.targetTransliteration, style: theme.textTheme.bodySmall),
+                      ),
+                    const SizedBox(height: 8),
+                    Text(card.label, style: theme.textTheme.titleMedium),
+                    if (card.sense.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(card.sense, style: theme.textTheme.bodyMedium),
+                      ),
+                    if (card.loci.isNotEmpty)
+                      Padding(
+                        padding: const EdgeInsets.only(top: 4),
+                        child: Text(
+                          '${tr('Canonical loci')}: ${card.loci.join(' · ')}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                      ),
+                  ],
+                  const SizedBox(height: 16),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      OutlinedButton(
+                        key: const ValueKey('study-prev'),
+                        onPressed: idx > 0
+                            ? () => setState(() {
+                                _studyIndex = idx - 1;
+                                _studyRevealed = false;
+                              })
+                            : null,
+                        child: Text(tr('Previous')),
+                      ),
+                      FilledButton(
+                        key: const ValueKey('study-flip'),
+                        onPressed: () => setState(() => _studyRevealed = !_studyRevealed),
+                        child: Text(_studyRevealed ? tr('Hide answer') : tr('Show answer')),
+                      ),
+                      OutlinedButton(
+                        key: const ValueKey('study-next'),
+                        onPressed: idx + 1 < cards.length
+                            ? () => setState(() {
+                                _studyIndex = idx + 1;
+                                _studyRevealed = false;
+                              })
+                            : null,
+                        child: Text(tr('Next')),
+                      ),
+                      TextButton.icon(
+                        key: const ValueKey('study-view-passages'),
+                        icon: const Icon(Icons.menu_book_outlined, size: 16),
+                        label: Text(tr('View passages')),
+                        onPressed: () => setState(() {
+                          _studying = false;
+                          _selectedId = card.conceptId;
+                          _loadedForId = null;
+                        }),
+                      ),
+                      TextButton.icon(
+                        key: const ValueKey('study-copy-anki'),
+                        icon: const Icon(Icons.copy, size: 16),
+                        label: Text(tr('Copy Anki TSV')),
+                        onPressed: () => unawaited(
+                          Clipboard.setData(ClipboardData(text: exportTerminologyAnkiTsv(cards))),
+                        ),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
@@ -484,7 +730,7 @@ class _TerminologyPageState extends State<TerminologyPage> {
     final concordance = _activeConcordance(context);
     final concepts = _filtered(concordance);
     final selected = concepts.where((c) => c.id == _selectedId).firstOrNull ?? concepts.firstOrNull;
-    if (!_comparing && selected != null && _loadedForId != selected.id) {
+    if (!_comparing && !_studying && selected != null && _loadedForId != selected.id) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (mounted) unawaited(_scan(selected, concordance));
       });
@@ -519,12 +765,24 @@ class _TerminologyPageState extends State<TerminologyPage> {
       appBar: AppBar(
         title: Text(tr('Terminology concordance')),
         actions: [
+          IconButton(
+            key: const ValueKey('toggle-study-mode'),
+            tooltip: tr('Study terms'),
+            icon: Icon(_studying ? Icons.menu_book_outlined : Icons.school_outlined),
+            onPressed: () => setState(() {
+              _studying = !_studying;
+              if (_studying) _comparing = false;
+            }),
+          ),
           if (shelf != null)
             IconButton(
               key: const ValueKey('toggle-compare-mode'),
               tooltip: tr('Compare editions'),
               icon: Icon(_comparing ? Icons.menu_book_outlined : Icons.compare_arrows),
-              onPressed: () => setState(() => _comparing = !_comparing),
+              onPressed: () => setState(() {
+                _comparing = !_comparing;
+                if (_comparing) _studying = false;
+              }),
             ),
           IconButton(
             key: const ValueKey('glossary-exchange'),
@@ -541,7 +799,9 @@ class _TerminologyPageState extends State<TerminologyPage> {
             ),
         ],
       ),
-      body: _comparing
+      body: _studying
+          ? _buildStudyBody(context, theme, concordance)
+          : _comparing
           ? _buildCompareBody(context, theme, shelf, concordance)
           : ListView.builder(
               padding: const EdgeInsets.all(16),
