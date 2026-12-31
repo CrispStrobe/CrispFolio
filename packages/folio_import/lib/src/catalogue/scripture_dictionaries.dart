@@ -5,6 +5,8 @@ part of '../catalogue.dart';
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
 const _jastrowPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c34d9f86ab40ed8ec1d6628bf33da81d39034cd4/packs';
+const _qamusPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27e90e5c2628a778fc85f3719012f1c5c176fbd5/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -208,6 +210,26 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _qamus = CatalogueEntry.made(
+  1,
+  () => PackInfo(
+    id: 'qamus-ilc-pilot',
+    title: 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+    edition: 'ILC4CLARIN pilot · final hamza, sīn, wāw and yāʾ',
+    language: 'ar',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Al-Fīrūzābādī. Digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. '
+        'ILC4CLARIN ILC-98, ILC-110, ILC-115 and ILC-128. Selected Arabic articles '
+        'reformatted by CrispFolio, without the automatic translation links. '
+        'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
+    source: 'https://hdl.handle.net/20.500.11752/ILC-97',
+    references: 'lexicon',
+  ),
+  madeAt: _qamusPacks,
+  madeSha256: 'c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3',
 );
 
 final _ramminger = _scriptureDictionary(

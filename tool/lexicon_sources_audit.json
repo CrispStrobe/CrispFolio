@@ -542,6 +542,30 @@
       "pack_sha256": "f3b5b0f5d124f745f4431561d29fd0179fe02660d2dfed0f061decdcee433597",
       "catalogue_id": "wikt-uga",
       "articles": 1032
+    },
+    {
+      "id": "qamus-ilc-pilot",
+      "direction": "ar->ar",
+      "format": "Arabic TEI + folio pack from four ILC4CLARIN XML sections",
+      "source": "https://hdl.handle.net/20.500.11752/ILC-97",
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "articles": 6771,
+      "notes": "Al-Firuzabadi al-Qamus al-Muhit, digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi; four individually checked CC BY-SA 4.0 ILC4CLARIN sections (ILC-98, ILC-110, ILC-115, ILC-128). Selected Arabic articles reformatted by tool/qamus.py; automatic translation links omitted; counts include homographs and incomplete source records are skipped. Raw ZIPs + generated TEI mirrored at lexicons/b/qamus-ilc-pilot/. Tier B share-alike, download-only, omitted from store builds.",
+      "status": "integrated",
+      "hf_revision": "20475aec5b1f81647191dc17a0e63e2af8879691",
+      "hf_path": "lexicons/b/qamus-ilc-pilot/qamus.xml",
+      "hf_derived": [
+        "lexicons/b/qamus-ilc-pilot/sources/ILC-98.zip",
+        "lexicons/b/qamus-ilc-pilot/sources/ILC-110.zip",
+        "lexicons/b/qamus-ilc-pilot/sources/ILC-115.zip",
+        "lexicons/b/qamus-ilc-pilot/sources/ILC-128.zip"
+      ],
+      "pack_revision": "27e90e5c2628a778fc85f3719012f1c5c176fbd5",
+      "pack_path": "packs/qamus-ilc-pilot.folio.gz",
+      "pack_bytes": 783929,
+      "pack_sha256": "c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3",
+      "catalogue_id": "qamus-ilc-pilot"
     }
   ],
   "held_or_unclear": [

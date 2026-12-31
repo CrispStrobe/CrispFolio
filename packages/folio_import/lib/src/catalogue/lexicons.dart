@@ -410,6 +410,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     madeAt: CatalogueEntry.arabicPacks,
     alsoMade: true,
   ),
+  _qamus,
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),

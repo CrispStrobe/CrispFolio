@@ -29,6 +29,7 @@ import 'whole_texts.dart' show Listener;
 class FolderLibrary
     implements
         WritableLibrary,
+        SearchScopeLibrary,
         CompactLexicalLibrary,
         TransientLibrary,
         ModelLibrary,
@@ -51,6 +52,34 @@ class FolderLibrary
   final Directory folder;
   final bool useMmap;
   final PackCache<Pack> _open;
+  SearchScopeStore? _searchScopes;
+
+  File get _searchScopesFile => File('${folder.path}/search_scopes.json');
+
+  @override
+  SearchScopeStore get searchScopes {
+    if (_searchScopes case final existing?) return existing;
+    final store = SearchScopeStore();
+    if (_searchScopesFile.existsSync()) {
+      try {
+        final decoded = jsonDecode(_searchScopesFile.readAsStringSync());
+        if (decoded is Map<Object?, Object?>) {
+          store.restore(decoded.cast<String, Object?>());
+        }
+      } on FormatException {
+        // Recover cleanly from a corrupt local file rather than blocking CLI/MCP.
+      }
+    }
+    return _searchScopes = store;
+  }
+
+  @override
+  Future<void> saveSearchScopes() async {
+    folder.createSync(recursive: true);
+    _searchScopesFile.writeAsStringSync(
+      '${const JsonEncoder.withIndent('  ').convert(searchScopes.toJson())}\n',
+    );
+  }
 
   @override
   Future<CompactLexicalResult> lookupCompact(

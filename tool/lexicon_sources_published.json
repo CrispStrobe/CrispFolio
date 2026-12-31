@@ -1,6 +1,6 @@
 {
-  "revision": "01dcb04cae6538266afb4c4967fa0d8663d927a8",
-  "parent": "7338264dd7401d4fdc4edb8103b890735247b4d3",
+  "revision": "20475aec5b1f81647191dc17a0e63e2af8879691",
+  "parent": "27e90e5c2628a778fc85f3719012f1c5c176fbd5",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -106,6 +106,30 @@
     "lexicons/b/elementary-lewis/metadata.json": {
       "bytes": 699,
       "sha256": "64cd9384eaaaf271324c9ff139d4a16d1a274a9eab23cc59825a1012ed653c45"
+    },
+    "lexicons/b/qamus-ilc-pilot/metadata.json": {
+      "bytes": 1953,
+      "sha256": "2b03ab81a48286926686620a8fd2da38229493b0f5e9afbdf09ee75b02d7df0d"
+    },
+    "lexicons/b/qamus-ilc-pilot/qamus.xml": {
+      "bytes": 4021913,
+      "sha256": "f0417bf19b20fd15db492b462c5d22f02712d9954fc25e880a9fafbf6a190588"
+    },
+    "lexicons/b/qamus-ilc-pilot/sources/ILC-110.zip": {
+      "bytes": 563305,
+      "sha256": "525591b9f9d36847583976b6a9d1734ce2b7fc5c7ef272261027e3be22b6513e"
+    },
+    "lexicons/b/qamus-ilc-pilot/sources/ILC-115.zip": {
+      "bytes": 474606,
+      "sha256": "9139db5f46bd991cc1c2072222a702abfc270f1995c1e85a697fe9492410cfb6"
+    },
+    "lexicons/b/qamus-ilc-pilot/sources/ILC-128.zip": {
+      "bytes": 453784,
+      "sha256": "d4519eaf7242e9c4b4aa8cc3324d04ef2a085d34e00728552b5a61a553e74837"
+    },
+    "lexicons/b/qamus-ilc-pilot/sources/ILC-98.zip": {
+      "bytes": 277367,
+      "sha256": "2e07d348aa8b91d93680d37fb484364f123f8007ede186723e9354e418a300ce"
     },
     "lexicons/b/ramminger-nlw/NLW.ttl": {
       "bytes": 45793720,
