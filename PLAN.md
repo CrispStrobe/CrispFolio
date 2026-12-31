@@ -39,6 +39,8 @@ edition rules in the reader until a shared replacement demonstrates parity.
 
 - [x] **NLP-13** Compare WORDS noun entries against the edition or unambiguous reading gender. Keep compatible alternatives, offer a resettable meaning choice per occurrence in sentence study and protect edition glosses. Evaluate with the pinned dictionary and Vulgate, unit tests and Chromium. Keep the WORDS pack adapter and selection state in Folio.
 
+- [ ] **NLP-14** Evaluate contextual sense ranking on the pinned Lewis and Short binary citation set. Compare Latin BERT with frequency and surface baselines using disjoint normalized contexts. Add a reusable local CrispNLP inference tool with exact occurrence selection. Connect Folio to optional installed Lewis and Short sections, keep source identifiers distinct from WORDS and Georges, preserve editorial and manual choices, and abstain on ambiguous mappings. Test actual weights, dictionary, native and browser behavior.
+
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
 - [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
