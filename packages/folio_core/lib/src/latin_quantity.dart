@@ -73,6 +73,7 @@ const _perfectStems = {
   'duco': 'dūx',
 };
 const _longVowels = {'a': 'ā', 'e': 'ē', 'i': 'ī', 'o': 'ō', 'u': 'ū', 'y': 'ȳ'};
+final _combining = RegExp(r'\p{M}', unicode: true);
 
 /// A display spelling for a single analysis. All insertions are one-to-one
 /// substitutions of matching vowels. Keep the edition's case, u/v, i/j,
@@ -92,7 +93,9 @@ String latinQuantityForm(String word, LatinReading reading) {
     final original = word[i];
     final lower = original.toLowerCase();
     final long = _longVowels[lower];
-    if (long != null && lower == plain[i]) {
+    if (long != null &&
+        lower == plain[i] &&
+        (i + 1 >= word.length || _combining.matchAsPrefix(word, i + 1) == null)) {
       result[i] = lower == original ? long : long.toUpperCase();
     }
   }

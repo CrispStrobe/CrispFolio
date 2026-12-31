@@ -865,6 +865,9 @@ class Shelf extends ChangeNotifier
   /// Whether the columns and leaves of a print or a manuscript are shown within the text.
   bool showPlaces = true;
 
+  /// Whether registered philosophical terms are underlined inline in the reader.
+  bool showTerms = false;
+
   /// Whether the sentence of a word is shown as a tree.
   bool showSentence = false;
 
@@ -1140,6 +1143,7 @@ class Shelf extends ChangeNotifier
       offlineOnly = s['offlineOnly'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showPlaces = s['placeMarks'] as bool? ?? true;
+      showTerms = s['philosophicalTerms'] as bool? ?? false;
       showSentence = s['sentence'] as bool? ?? false;
       glossary = s['glossary'] as String? ?? '';
       wishes = s['wishes'] as String? ?? '';
@@ -1713,6 +1717,7 @@ class Shelf extends ChangeNotifier
       'offlineOnly': offlineOnly,
       'edition': showEdition,
       'placeMarks': showPlaces,
+      'philosophicalTerms': showTerms,
       'sentence': showSentence,
       'glossary': glossary,
       'wishes': wishes,

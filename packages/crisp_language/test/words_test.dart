@@ -22,8 +22,7 @@ void main() {
       lemma: 'creo',
       citation: 'creare',
       form: 'creāvit',
-      features:
-          'Mood=Ind|Number=Sing|Person=3|Tense=Perf|VerbForm=Fin|Voice=Act',
+      features: 'Mood=Ind|Number=Sing|Person=3|Tense=Perf|VerbForm=Fin|Voice=Act',
       pos: 'verb',
     ));
     expect(wordForms('crea\u0304uit'), [form]);
@@ -34,10 +33,7 @@ void main() {
   test('nominal ambiguity and five declensions', () {
     final earth = wordForms('terra');
     expect(earth.first.features, 'Case=Nom|Gender=Fem|Number=Sing');
-    expect(
-      earth.singleWhere((f) => f.features.contains('Case=Abl')).form,
-      'terrā',
-    );
+    expect(earth.singleWhere((f) => f.features.contains('Case=Abl')).form, 'terrā');
     reading('terrarum', 'terra', 'noun', 'Case=Gen|Number=Plur');
     reading('virumque', 'vir', 'noun', 'Case=Acc|Number=Sing');
     reading('regis', 'rex', 'noun', 'Case=Gen');
@@ -86,16 +82,7 @@ void main() {
   });
 
   test('both directions agree across irregular stem and prefix changes', () {
-    for (final lemma in [
-      'creo',
-      'terra',
-      'omnis',
-      'bonus',
-      'sum',
-      'ego',
-      'fero',
-      'esse',
-    ]) {
+    for (final lemma in ['creo', 'terra', 'omnis', 'bonus', 'sum', 'ego', 'fero', 'esse']) {
       final generated = inflections(lemma);
       expect(generated, isNotEmpty);
       for (final item in generated) {

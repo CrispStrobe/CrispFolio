@@ -62,6 +62,7 @@ class _RowStyle {
     showCaseEndings = shelf.showCaseEndings;
     showEdition = shelf.showEdition;
     showPlaces = shelf.showPlaces;
+    showTerms = shelf.showTerms;
     showTransliteration = shelf.showTransliteration;
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;
@@ -141,6 +142,7 @@ class _RowStyle {
       showCaseEndings,
       showEdition,
       showPlaces,
+      showTerms,
       showTransliteration,
       showJudaeoArabicScript,
       showGlosses,
@@ -152,6 +154,28 @@ class _RowStyle {
       sourceIsArabic,
       besideLinked;
   late final ScoreLimits scoreLimits;
+
+  static final _termHighlightCaches =
+      Expando<({int conceptCount, Map<int, List<({int start, int end})>> byPassage})>();
+
+  List<({int start, int end})> termHighlightsOf(Pack pack, int passage) {
+    if (!showTerms) return const [];
+    final concordance = shelf.terminology;
+    final count = concordance.concepts.length;
+    var cache = _termHighlightCaches[pack];
+    if (cache == null || cache.conceptCount != count) {
+      cache = (conceptCount: count, byPassage: <int, List<({int start, int end})>>{});
+      _termHighlightCaches[pack] = cache;
+    }
+    return cache.byPassage.putIfAbsent(passage, () {
+      final hits = concordance.conceptsInPassage(pack, passage);
+      if (hits.isEmpty) return const [];
+      return [
+        for (final h in hits)
+          if (h.end > h.start) (start: h.start, end: h.end),
+      ];
+    });
+  }
 
   bool hasEditionOf(Pack pack, bool isSource) => isSource
       ? sourceHasEdition
@@ -630,6 +654,7 @@ class _RowState extends State<_Row> {
       places: rs.showPlaces,
       suggestedLines: rs.showPlaces ? _suggestedLines(pack, passage) : const [],
       citations: isSource ? widget.citations : const [],
+      termHighlights: rs.termHighlightsOf(pack, passage),
       onWord: (token) => widget.onWord(pack, token),
       onCitation: isSource ? widget.onCitation : null,
       cursor: false,
