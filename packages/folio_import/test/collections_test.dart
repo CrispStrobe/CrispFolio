@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
@@ -1108,18 +1109,1055 @@ void main() {
       final life = bonaventure.where((w) => w.title.contains('Life of Christ')).single;
       expect(life.author, 'Pseudo-Bonaventure');
       final publicDomain = await worksOf(named('public-domain'));
-      expect(publicDomain, hasLength(15));
+      expect(publicDomain, hasLength(520));
       expect(publicDomain.any((w) => w.id == 'public-domain.cusanus-opera-1514'), isTrue);
+      expect(publicDomain.any((w) => w.id == 'public-domain.bkv-ambr-virg-bkv'), isTrue);
+      expect(publicDomain.any((w) => w.id == 'public-domain.bkv-gegen-die-heiden-bkv'), isFalse);
+      expect(
+        publicDomain.any(
+          (w) => w.id == 'public-domain.bkv-einleitung-die-griechische-markusliturgie',
+        ),
+        isTrue,
+      );
+      expect(
+        publicDomain.any((w) => w.id == 'public-domain.bkv-die-griechische-markusliturgie-bkv'),
+        isFalse,
+      );
       final scta = await worksOf(named('scta'));
-      expect(scta, hasLength(211));
-      expect(scta.any((w) => w.place == 'summahalensis'), isFalse);
+      expect(scta, hasLength(222));
+      expect(scta.any((w) => w.id == 'scta.summahalensis'), isTrue);
+      expect(scta.any((w) => w.id == 'scta.x53goz'), isTrue);
+      expect(scta.any((w) => w.id == 'scta.guqs8x'), isFalse);
+      expect(scta.any((w) => w.id == 'scta.glossaordinaria'), isTrue);
+      expect(scta.any((w) => w.id == 'scta.ud1xh4.de'), isTrue);
       expect(named('scta').entry(scta.first).info().licence.id, 'CC-BY-NC-SA-4.0');
+      expect(
+        named('scta').entry(scta.singleWhere((w) => w.id == 'scta.da-3')).info().licence.id,
+        'CC-BY-SA-4.0',
+      );
       expect(
         named('bonaventure').entry(bonaventure.first).info().licence.id,
         'LicenseRef-Public-Domain',
       );
     },
   );
+  test('CAMENA is Tier B and reads ISO-8859-1 TEI.2', () async {
+    final collection = named('camena');
+    final works = await worksOf(collection);
+    expect(works, hasLength(1508));
+    final work = works.firstWhere((w) => w.id == 'camena.cera-acidalius-epistolae');
+    expect(work.language, 'la');
+    expect(collection.entry(work).info().licence.id, 'CC-BY-SA-4.0');
+    expect(collection.entry(work).info().licence.storeSafe, isFalse);
+    expect(work.group, 'CERA');
+    final sample = latin1.encode(
+      "<?xml version='1.0' encoding='ISO-8859-1'?>\n"
+      "<TEI.2><teiHeader><fileDesc><titleStmt><title>Carmina</title></titleStmt>"
+      "</fileDesc></teiHeader><text><body><div><head>I</head><p>caf\xe9</p>"
+      "</div></body></text></TEI.2>",
+    );
+    Uri? asked;
+    final result = await collection.entry(work).build((uri, {range}) async {
+      asked = uri;
+      return sample;
+    });
+    expect(asked.toString(), contains('huggingface.co/datasets/cstr/crispfolio-sources'));
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageText(0), contains('café'));
+  });
+
+  test('Inscriptions of Aphrodisias is Tier A and reads its EpiDoc ZIP', () async {
+    final collection = named('aphrodisias');
+    final works = await worksOf(collection);
+    expect(works, hasLength(1));
+    final work = works.single;
+    expect(work.id, 'aphrodisias.inscriptions');
+    expect(collection.entry(work).info().licence.id, 'CC-BY-4.0');
+    expect(collection.entry(work).info().licence.storeSafe, isTrue);
+    final archive = Archive();
+    archive.addFile(
+      ArchiveFile.string(
+        'iAph010001.xml',
+        "<?xml version='1.0' encoding='UTF-8'?><TEI.2 id='iAph010001'>"
+            "<teiHeader><fileDesc><titleStmt><title>Boundary marker</title></titleStmt>"
+            "</fileDesc></teiHeader><text><body>"
+            "<div type='description' n='date'><p><date>Roman</date></p></div>"
+            "<div type='edition' lang='grc'><ab><w>λόγος</w></ab></div>"
+            "</body></text></TEI.2>",
+      ),
+    );
+    archive.addFile(
+      ArchiveFile.string(
+        'iAph150364.xml',
+        "<?xml version='1.0' encoding='UTF-8'?><TEI.2 id='iAph150364'>"
+            "<teiHeader><fileDesc><titleStmt><title>Epitaph</title></titleStmt>"
+            "</fileDesc></teiHeader><text><body>"
+            "<div type='edition' lang='grc'><ab><w>μνῆμα</w></ab></div>"
+            "</body></text></TEI.2>",
+      ),
+    );
+    final zip = Uint8List.fromList(ZipEncoder().encode(archive));
+    final result = await collection.entry(work).build((uri, {range}) async => zip);
+    final pack = Pack.open(result.pack.build());
+    expect([for (var i = 0; i < pack.passageCount; i++) pack.refs[i]], ['1.1', '15.364']);
+    expect(pack.passageText(0), 'λόγος');
+    expect(pack.passageText(1), 'μνῆμα');
+  });
+
+  test('Index Thomisticus Treebank is Tier B and reads UD Latin', () async {
+    final collection = named('ittb');
+    final works = await worksOf(collection);
+    expect(works, hasLength(3));
+    final work = works.firstWhere((w) => w.id == 'ittb.ud-dev');
+    expect(collection.entry(work).info().licence.id, 'CC-BY-NC-SA-3.0');
+    expect(collection.entry(work).info().licence.storeSafe, isFalse);
+    final sample =
+        '# sent_id = dev-s1\n'
+        '# text = quod sit\n'
+        '1\tquod\tqui\tPRON\tF1\tCase=Nom|Number=Sing\t2\tnsubj\t_\t_\n'
+        '2\tsit\tsum\tAUX\tN3\tMood=Sub|Number=Sing\t0\troot\t_\t_\n'
+        '\n';
+    Uri? asked;
+    final result = await collection.entry(work).build((uri, {range}) async {
+      asked = uri;
+      return utf8.encode(sample);
+    });
+    expect(asked.toString(), contains('huggingface.co/datasets/cstr/crispfolio-sources'));
+    final pack = Pack.open(result.pack.build());
+    expect(pack.refs[0], 'ittb.dev-s1');
+    expect(pack.passageText(0), 'quod sit');
+    expect(pack.token(0)['text'], 'quod');
+    expect(pack.token(0)['lemma'], 'qui');
+    expect(pack.token(0)['morph'], 'Case=Nom|Number=Sing');
+  });
+
+  test('Universal Dependencies Latin and Greek treebanks are Tier B', () async {
+    final collection = named('ud');
+    final works = await worksOf(collection);
+    expect(works, hasLength(7));
+    final latin = works.firstWhere((w) => w.id == 'ud.latin-perseus');
+    final llct = works.firstWhere((w) => w.id == 'ud.latin-llct');
+    expect(collection.entry(latin).info().licence.id, 'CC-BY-NC-SA-2.5');
+    expect(collection.entry(latin).info().licence.storeSafe, isFalse);
+    expect(collection.entry(llct).info().licence.id, 'CC-BY-SA-4.0');
+    final sample =
+        '# sent_id = train-s1\n'
+        '# text = arma virumque\n'
+        '1\tarma\tarma\tNOUN\tF1\tCase=Nom|Number=Plur\t2\tnsubj\t_\t_\n'
+        '2\tvirumque\tvir\tNOUN\tF1\tCase=Acc|Number=Sing\t0\troot\t_\t_\n'
+        '\n';
+    final result = await collection.entry(latin).build((uri, {range}) async {
+      expect(
+        uri.pathSegments.last,
+        anyOf('la_perseus-ud-train.conllu', 'la_perseus-ud-test.conllu'),
+      );
+      return utf8.encode(sample);
+    });
+    final pack = Pack.open(result.pack.build());
+    expect([for (var i = 0; i < pack.passageCount; i++) pack.refs[i]], ['train.1', 'test.1']);
+    expect(pack.token(0)['lemma'], 'arma');
+  });
+
+  test('Classical history translations are public domain and complete', () async {
+    final collection = named('classical-history');
+    final works = await worksOf(collection);
+    expect(works, hasLength(150));
+    final josephus = works.firstWhere((w) => w.id == 'classical-history.pg2848');
+    final livy = works.firstWhere((w) => w.id == 'classical-history.pg10907');
+    expect(collection.entry(josephus).info().licence.id, 'LicenseRef-Public-Domain');
+    expect(collection.entry(josephus).info().licence.storeSafe, isTrue);
+    expect(collection.entry(livy).info().translator, contains('Edmonds'));
+    expect(josephus.place, contains('authors/flavius-josephus/'));
+  });
+
+  test('Political philosophy collection holds its thirteen Project Gutenberg works', () async {
+    final works = await worksOf(named('political-philosophy'));
+    expect(works, hasLength(13));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'political-philosophy.pg1232',
+        'political-philosophy.pg3207',
+        'political-philosophy.pg7370',
+        'political-philosophy.pg3300',
+        'political-philosophy.pg34901',
+        'political-philosophy.pg61',
+        'political-philosophy.pg147',
+        'political-philosophy.pg3420',
+        'political-philosophy.pg10827',
+        'political-philosophy.pg62757',
+        'political-philosophy.pg11224',
+        'political-philosophy.pg67363',
+        'political-philosophy.pg3742',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(
+      named('political-philosophy').entry(works.first).info().licence.id,
+      'LicenseRef-Public-Domain',
+    );
+    expect(works.first.place, contains('/project-gutenberg/'));
+  });
+  test('French Wikisource includes Porete and La Coche from Chantilly manuscripts', () async {
+    final collection = named('wikisource-french');
+    final works = await worksOf(collection);
+    expect(works, hasLength(234));
+    final porete = works.singleWhere((w) => w.id.endsWith('.porete-mirouer-des-simples-ames'));
+    expect(porete.author, 'Marguerite Porete');
+    expect(porete.language, 'fr');
+    expect(porete.title, 'Le Mirouer des simples ames anienties');
+    expect(porete.place, 'wikisource-fr/porete-mirouer-des-simples-ames.xml');
+    expect(collection.entry(porete).info().licence.id, 'LicenseRef-Public-Domain');
+    final coche = works.singleWhere((w) => w.id.endsWith('.la-coche-manuscrit-1542'));
+    expect(coche.author, 'Marguerite de Navarre');
+    expect(coche.language, 'fr');
+    expect(coche.title, 'La Coche (manuscrit 1542)');
+    expect(coche.place, 'wikisource-fr/la-coche-manuscrit-1542.xml');
+    expect(collection.entry(coche).info().licence.id, 'LicenseRef-Public-Domain');
+    final esperitz = works.singleWhere((w) => w.id.endsWith('.livre-des-esperitz'));
+    expect(esperitz.author, 'Anonymous');
+    expect(esperitz.language, 'fr');
+    expect(esperitz.title, 'Le Livre des esperitz');
+    expect(esperitz.place, 'wikisource-fr/livre-des-esperitz.xml');
+    expect(collection.entry(esperitz).info().licence.id, 'LicenseRef-Public-Domain');
+    final roland = works.singleWhere((w) => w.id.endsWith('.chanson-de-roland-oxford'));
+    expect(roland.author, 'Turold');
+    expect(roland.title, 'La Chanson de Roland (manuscrit d’Oxford)');
+    expect(roland.place, 'wikisource-fr/chanson-de-roland-oxford.xml');
+    final grivoise = works.singleWhere((w) => w.id.endsWith('.grivoise-du-temps-charoloise'));
+    expect(grivoise.language, 'fr');
+    expect(grivoise.title, 'La Grivoise du temps ou la Charoloise (manuscrit 1747)');
+    expect(grivoise.place, 'wikisource-fr/grivoise-du-temps-charoloise.xml');
+    expect(collection.entry(grivoise).info().licence.id, 'LicenseRef-Public-Domain');
+    final villard = works.singleWhere((w) => w.id.endsWith('.villard-de-honnecourt-planches'));
+    expect(villard.author, 'Villard de Honnecourt');
+    expect(villard.place, 'wikisource-fr/villard-de-honnecourt-planches.xml');
+    final vitae = works.singleWhere((w) => w.id.endsWith('.vitae-sanctorum-ms149'));
+    expect(vitae.language, 'la');
+    expect(vitae.title, 'Vitae sanctorum (MS 149, partial)');
+    expect(vitae.place, 'wikisource-fr/vitae-sanctorum-ms149.xml');
+    final bresil = works.singleWhere((w) => w.id.endsWith('.langaige-du-bresil'));
+    expect(bresil.language, 'fr');
+    expect(bresil.title, 'Le langaige du Bresil');
+    expect(bresil.place, 'wikisource-fr/langaige-du-bresil.xml');
+  });
+  test(
+    'German thought collection holds its 797 works across PG, DTA, BBAW, Wikisource and Schleiermacher OCR',
+    () async {
+      final collection = named('german-thought');
+      final works = await worksOf(collection);
+      expect(works, hasLength(797));
+      expect(
+        works.map((w) => w.id),
+        containsAll([
+          'german-thought.pg43821',
+          'german-thought.pg6342',
+          'german-thought.pg6343',
+          'german-thought.pg48210',
+          'german-thought.pg47861',
+          'german-thought.pg55925',
+          'german-thought.pg49543',
+          'german-thought.pg56182',
+          'german-thought.dta-kant-naturgeschichte-1755',
+          'german-thought.dta-kant-paedagogik-1803',
+          'german-thought.dta-schleiermacher-hermeneutik-1838',
+          'german-thought.dta-bogatzky-gueldenes-1739',
+          'german-thought.dta-jung-lebensgeschichte-1835',
+          'german-thought.dta-feuerbach-christentum-1841',
+          'german-thought.dta-wolff-voelckerrecht-1754',
+          'german-thought.dta-moritz-nachahmung-1788',
+          'german-thought.dta-lavater-fragmente01-1775',
+          'german-thought.dta-swedenborg-schriften01-1776',
+          'german-thought.dta-simmel-george-1898',
+          'german-thought.dta-luther-enchiridion-1524',
+          'german-thought.dta-fessler-eleusinien01-1802',
+          'german-thought.dta-nietzsche-zarathustra01-1883',
+          'german-thought.dta-vischer-aesthetik01-1846',
+          'german-thought.dta-humboldt-kosmos01-1845',
+          'german-thought.dta-fichte-wissenschaftslehre-1794',
+          'german-thought.dta-hegel-phaenomenologie-1807',
+          'german-thought.dta-herder-geschichte01-1784',
+          'german-thought.dta-schiller-erziehung01-1795',
+          'german-thought.dta-kant-rvernunft-1781',
+          'german-thought.dta-nietzsche-homer-1869',
+          'german-thought.dta-spener-bedencken01-1700',
+          'german-thought.dta-luther-thesen-1557',
+          'german-thought.dta-luther-betbuechlein-1604',
+          'german-thought.dta-loehe-predigt-1873',
+          'german-thought.dta-santa-judas02-1689',
+          'german-thought.dta-goethe-divan-1819',
+          'german-thought.dta-heine-lieder-1827',
+          'german-thought.dta-droste-gedichte-1844',
+          'german-thought.dta-moerike-gedichte-1838',
+          'german-thought.dta-fleming-poemata-1642',
+          'german-thought.dta-rueckert-brahmane01-1836',
+          'german-thought.dta-arnim-wunderhorn01-1806',
+          'german-thought.pg47406',
+          'german-thought.dta-pufendorf-einleitung-1691',
+          'german-thought.dta-dannhauer-catechismus04-1653',
+          'german-thought.dta-bullinger-haussbuoch-1558',
+          'german-thought.dta-luther-septembertestament-1522',
+          'german-thought.dta-bengel-abriss01-1751',
+          'german-thought.dta-benner-herrnhuterey01-1746',
+          'german-thought.pg6889',
+          'german-thought.pg9326',
+          'german-thought.pg9950',
+          'german-thought.pg15028',
+          'german-thought.pg15070',
+          'german-thought.pg27532',
+          'german-thought.pg45163',
+          'german-thought.pg46203',
+          'german-thought.pg64440',
+          'german-thought.pg65541',
+          'german-thought.pg77042',
+          'german-thought.pg75055',
+          'german-thought.pg71601',
+          'german-thought.pg76878',
+          'german-thought.pg68262',
+          'german-thought.pg68263',
+          'german-thought.pg68258',
+          'german-thought.schleiermacher-reden-ueber-die-religion-1799',
+          'german-thought.schleiermacher-der-christliche-glaube-1821-01',
+          'german-thought.schleiermacher-dialektik-1839',
+          'german-thought.schleiermacher-die-christliche-sitte-1843',
+          'german-thought.schleiermacher-der-christliche-glaube-1828-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1828-02',
+          'german-thought.schleiermacher-der-christliche-glaube-1830-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1835-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1836-02',
+          'german-thought.schleiermacher-der-christliche-glaube-1842-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1843-02',
+          'german-thought.schleiermacher-der-christliche-glaube-1861',
+          'german-thought.schleiermacher-der-christliche-glaube-1884-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1884-02',
+          'german-thought.schleiermacher-der-christliche-glaube-1889-01',
+          'german-thought.schleiermacher-der-christliche-glaube-1889-04',
+          'german-thought.schleiermacher-der-christliche-glaube-1897',
+          'german-thought.schleiermacher-dialektik-1903',
+          'german-thought.bbaw-schleiermacher-aesthetik-1819-kollegheft',
+          'german-thought.bbaw-schleiermacher-ethik-1805-boeckh',
+          'german-thought.bbaw-schleiermacher-praktische-theologie-1821-klamroth',
+          'german-thought.bbaw-schleiermacher-christliche-sittenlehre-1822-beerbaum',
+          'german-thought.bbaw-schleiermacher-christliche-sitte-jonas',
+          'german-thought.bbaw-schleiermacher-tageskalender-1808',
+          'german-thought.bbaw-schleiermacher-tageskalender-1817-reisebericht',
+          'german-thought.bbaw-schleiermacher-tageskalender-1834',
+          'german-thought.pg69172',
+          'german-thought.pg71354',
+          'german-thought.pg71355',
+          'german-thought.pg68402',
+          'german-thought.pg68403',
+          'german-thought.pg61584',
+          'german-thought.pg69320',
+          'german-thought.pg77678',
+          'german-thought.pg77679',
+          'german-thought.pg62772',
+          'german-thought.pg68400',
+          'german-thought.pg60306',
+          'german-thought.pg64698',
+          'german-thought.pg77152',
+          'german-thought.pg79821',
+          'german-thought.pg78886',
+          'german-thought.pg79067',
+          'german-thought.pg77226',
+          'german-thought.pg62131',
+          'german-thought.pg70687',
+          'german-thought.pg72163',
+          'german-thought.pg73374',
+          'german-thought.pg74299',
+          'german-thought.pg75891',
+          'german-thought.pg76335',
+          'german-thought.pg79605',
+          'german-thought.pg79837',
+          'german-thought.pg67261',
+          'german-thought.pg77700',
+          'german-thought.pg75841',
+          'german-thought.pg60062',
+          'german-thought.pg60357',
+          'german-thought.pg66573',
+          'german-thought.pg63744',
+          'german-thought.pg66501',
+          'german-thought.pg58351',
+          'german-thought.pg76558',
+          'german-thought.pg79513',
+          'german-thought.pg63800',
+          'german-thought.pg63801',
+          'german-thought.pg77888',
+          'german-thought.pg68838',
+          'german-thought.pg69894',
+          'german-thought.pg64204',
+          'german-thought.pg77701',
+          'german-thought.pg77850',
+          'german-thought.pg79254',
+          'german-thought.pg78423',
+          'german-thought.pg78739',
+          'german-thought.pg45488',
+          'german-thought.pg46307',
+          'german-thought.pg67262',
+          'german-thought.pg67289',
+          'german-thought.pg67666',
+          'german-thought.pg53428',
+          'german-thought.pg54127',
+          'german-thought.pg57952',
+          'german-thought.pg59493',
+          'german-thought.pg79332',
+          'german-thought.pg79333',
+          'german-thought.pg79334',
+          'german-thought.pg76196',
+          'german-thought.pg76968',
+          'german-thought.pg74123',
+          'german-thought.pg70845',
+          'german-thought.pg76423',
+          'german-thought.pg30762',
+          'german-thought.pg24017',
+          'german-thought.pg55559',
+          'german-thought.pg35939',
+          'german-thought.pg79972',
+          'german-thought.pg21801',
+          'german-thought.pg12012',
+          'german-thought.pg46308',
+          'german-thought.pg25048',
+          'german-thought.pg50691',
+          'german-thought.pg53483',
+          'german-thought.pg49085',
+          'german-thought.pg23396',
+          'german-thought.pg64327',
+          'german-thought.pg39816',
+          'german-thought.pg78140',
+          'german-thought.pg50081',
+          'german-thought.pg6110',
+          'german-thought.pg59838',
+          'german-thought.pg20613',
+          'german-thought.pg10055',
+          'german-thought.pg75352',
+          'german-thought.pg40739',
+          'german-thought.pg8298',
+          'german-thought.pg8375',
+          'german-thought.pg40920',
+          'german-thought.pg59547',
+          'german-thought.pg26949',
+          'german-thought.pg35636',
+          'german-thought.pg7202',
+          'german-thought.pg60360',
+          'german-thought.pg55014',
+          'german-thought.pg48765',
+          'german-thought.pg44575',
+          'german-thought.pg60879',
+          'german-thought.pg39441',
+          'german-thought.pg77203',
+          'german-thought.dta-pufendorf-einleitung-1682',
+          'german-thought.dta-leibniz-sprache-1717',
+          'german-thought.dta-treviranus-biologie01-1802',
+          'german-thought.dta-zeiller-centuria01-1658',
+          'german-thought.dta-bucer-dialogus-1521',
+          'german-thought.dta-thomasius-ernsthaffte01-1723',
+          'german-thought.pg18255',
+          'german-thought.pg51359',
+          'german-thought.pg6728',
+          'german-thought.pg49428',
+          'german-thought.pg51119',
+          'german-thought.pg45191',
+          'german-thought.dta-lambert-organon02-1764',
+          'german-thought.dta-hesshus-bekendtnus-1578',
+          'german-thought.dta-kirchner-histori-1591',
+          'german-thought.dta-magirus-widerlegung-1580',
+          'german-thought.dta-sattler-auslegung-1582',
+          'german-thought.dta-haeckel-schoepfungsgeschichte-1868',
+          'german-thought.dta-dilthey-poetik-1887',
+          'german-thought.dta-schelling-kunst-1859',
+          'german-thought.dta-schiller-naive01-1795',
+          'german-thought.dta-tuckermann-predigt-1613',
+          'german-thought.dta-tuckermann-leichpredigt-1621',
+          'german-thought.dta-tuckermann-huldigungspredigt-1616',
+          'german-thought.dta-luetkemann-vermaehlung-1652',
+          'german-thought.dta-luetkemann-dunst-1647',
+          'german-thought.dta-pahl-philosophen-1796',
+          'german-thought.dta-tuckermann-predigt-1616',
+          'german-thought.dta-tuckermann-predigt-1617',
+          'german-thought.dta-heinroth-seelenzustaende-1847',
+          'german-thought.dta-tuckermann-predigt-1622',
+          'german-thought.dta-tuckermann-predigt-1619',
+          'german-thought.dta-hasak-predigtkirche-1893',
+          'german-thought.dta-hofmann-anzeigungen-1597',
+          'german-thought.dta-moritz-erfahrungsseelenkunde01-1783',
+          'german-thought.dta-moritz-erfahrungsseelenkunde0903-1792',
+          'german-thought.dta-wsge-vampyr-1732',
+          'german-thought.dta-schmidt-rockenphilosophia01-1705',
+          'german-thought.dta-modestinus-unterredungen-1737',
+          'german-thought.dta-tuckermann-antwort-1619',
+          'german-thought.dta-schroeder-logik01-1890',
+          'german-thought.dta-gall-untersuchungen-1791',
+          'german-thought.dta-busoni-entwurf-1916',
+          'german-thought.dta-dohm-erziehung-1910',
+          'german-thought.dta-keppler-tertius-1610',
+          'german-thought.dta-bremscheid-mann-1901',
+          'german-thought.dta-zeller-turnkunst-1817',
+          'german-thought.dta-braunschweig-kirchenordnung-1569',
+          'german-thought.dta-fabricius-bericht-1711',
+          'german-thought.dta-sonnemann-ablehnung-1709',
+          'german-thought.dta-guenther-sendschreiben-1711',
+          'german-thought.dta-niviandts-schwerd-1708',
+          'german-thought.dta-braunschweig-kirchenordnung01-1709',
+          'german-thought.dta-anonym-fuehrer-1921',
+          'german-thought.dta-nn-schulgebete-1792',
+          'german-thought.dta-wuerttemberg-landtsordnung-1552',
+          'german-thought.dta-humboldt-aequinoktial01-1859',
+          'german-thought.dta-feuerbach-recht-1801',
+          'german-thought.dta-weber-besuch-1888',
+          'german-thought.dta-marbach-refutatio-1583',
+          'german-thought.dta-hug-familie-1896',
+          'german-thought.dta-oest-kinder-1787',
+          'german-thought.dta-nn-erklaerung-1586',
+          'german-thought.dta-ideler-auswahl-1854',
+          'german-thought.dta-marx-manifestws-1848',
+          'german-thought.dta-marx-kapital01-1867',
+          'german-thought.dta-egger-mutter-1914',
+          'german-thought.dta-weber-wissenschaft-1919',
+          'german-thought.dta-toennies-gemeinschaft-1887',
+          'german-thought.dta-mendelssohn-aufklaeren-1784',
+          'german-thought.dta-humboldt-grenzen-1851',
+          'german-thought.dta-crosner-sermon-1531',
+          'german-thought.dta-wundt-grundriss-1896',
+          'german-thought.dta-herbart-psychologie01-1824',
+          'german-thought.dta-natorp-sozialpaedagogik-1899',
+          'german-thought.dta-freud-hysterie-1895',
+          'german-thought.dta-becher-psychosophia-1683',
+          'german-thought.bbaw-b01p01-text',
+          'german-thought.bbaw-b01p05-trans',
+          'german-thought.bbaw-b01p11-text',
+          'german-thought.alter-heidelberger-liederhandschrift',
+          'german-thought.codex-manesse-auswahl',
+          'german-thought.codex-manesse-aufgeloeste-lettern',
+        ]),
+      );
+      expect(
+        works
+            .where(
+              (w) =>
+                  !w.id.startsWith('german-thought.dta-') &&
+                  !w.id.startsWith('german-thought.bbaw-'),
+            )
+            .every((w) => w.licence == 'LicenseRef-Public-Domain'),
+        isTrue,
+      );
+      expect(works.where((w) => w.id.startsWith('german-thought.dta-')), hasLength(487));
+      expect(
+        works
+            .where((w) => w.id.startsWith('german-thought.dta-'))
+            .every(
+              (w) => const {
+                'CC-BY-SA-4.0',
+                'CC-BY-SA-3.0',
+                'CC-BY-SA-2.0',
+                'CC-BY-4.0',
+                'CC-BY-NC-3.0',
+                'CC-BY-NC-SA-4.0',
+                'CC0-1.0',
+                'LicenseRef-Public-Domain',
+              }.contains(w.licence),
+            ),
+        isTrue,
+      );
+      final naturgeschichte = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-kant-naturgeschichte-1755',
+      );
+      expect(naturgeschichte.licence, 'CC-BY-SA-4.0');
+      expect(naturgeschichte.place.endsWith('.xml'), isTrue);
+      expect(collection.entry(naturgeschichte).info().licence.id, 'CC-BY-SA-4.0');
+      final paedagogik = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-kant-paedagogik-1803',
+      );
+      expect(paedagogik.licence, 'CC0-1.0');
+      expect(paedagogik.place.endsWith('.xml'), isTrue);
+      expect(collection.entry(paedagogik).info().licence.id, 'CC0-1.0');
+      final simmel = works.singleWhere((w) => w.id == 'german-thought.dta-simmel-george-1898');
+      expect(simmel.licence, 'CC-BY-4.0');
+      expect(collection.entry(simmel).info().licence.id, 'CC-BY-4.0');
+      final lutherEnchiridion = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-luther-enchiridion-1524',
+      );
+      expect(lutherEnchiridion.licence, 'CC0-1.0');
+      final herzl = works.singleWhere((w) => w.id == 'german-thought.dta-herzl-judenstaat-1896');
+      expect(herzl.licence, 'LicenseRef-Public-Domain');
+      final schiller = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-schiller-erziehung01-1795',
+      );
+      expect(schiller.licence, 'CC-BY-SA-2.0');
+      expect(collection.entry(schiller).info().licence.id, 'CC-BY-SA-2.0');
+      final herder = works.singleWhere((w) => w.id == 'german-thought.dta-herder-gedanke-1767');
+      expect(herder.licence, 'CC-BY-4.0');
+      final nietzscheHomer = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-nietzsche-homer-1869',
+      );
+      expect(nietzscheHomer.licence, 'CC0-1.0');
+      final lutherThesen = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-luther-thesen-1557',
+      );
+      expect(lutherThesen.licence, 'CC0-1.0');
+      final lutherBetbuechlein = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-luther-betbuechlein-1604',
+      );
+      expect(lutherBetbuechlein.licence, 'CC-BY-SA-3.0');
+      final lutherPassional = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-luther-passional-1521',
+      );
+      expect(lutherPassional.licence, 'CC-BY-SA-2.0');
+      final loehe = works.singleWhere((w) => w.id == 'german-thought.dta-loehe-predigt-1873');
+      expect(loehe.licence, 'CC0-1.0');
+      final fontane = works.singleWhere((w) => w.id == 'german-thought.dta-fontane-helden-1850');
+      expect(fontane.licence, 'CC-BY-4.0');
+      final rilke = works.singleWhere((w) => w.id == 'german-thought.dta-rilke-advent-1898');
+      expect(rilke.licence, 'CC0-1.0');
+      final trakl = works.singleWhere((w) => w.id == 'german-thought.dta-trakl-gedichte-1913');
+      expect(trakl.licence, 'CC0-1.0');
+      final bullinger = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-bullinger-haussbuoch-1558',
+      );
+      expect(bullinger.licence, 'CC-BY-NC-3.0');
+      expect(collection.entry(bullinger).info().licence.id, 'CC-BY-NC-3.0');
+      final schopenhauer = works.singleWhere((w) => w.id == 'german-thought.pg47406');
+      expect(schopenhauer.licence, 'LicenseRef-Public-Domain');
+      final leibniz = works.singleWhere((w) => w.id == 'german-thought.dta-leibniz-sprache-1717');
+      expect(leibniz.licence, 'CC-BY-NC-3.0');
+      final nietzsche = works.singleWhere((w) => w.id == 'german-thought.pg7202');
+      expect(nietzsche.licence, 'LicenseRef-Public-Domain');
+      final fichte = works.singleWhere((w) => w.id == 'german-thought.pg18255');
+      expect(fichte.licence, 'LicenseRef-Public-Domain');
+      final haeckel = works.singleWhere(
+        (w) => w.id == 'german-thought.dta-haeckel-schoepfungsgeschichte-1868',
+      );
+      expect(haeckel.licence, 'CC-BY-SA-4.0');
+      expect(works.where((w) => w.id.startsWith('german-thought.bbaw-')), hasLength(56));
+      final bbawKant = works.where((w) => w.id.startsWith('german-thought.bbaw-b01'));
+      expect(bbawKant, hasLength(14));
+      expect(bbawKant.every((w) => w.licence == 'CC-BY-NC-SA-4.0'), isTrue);
+      final bbawSchleiermacher = works.where(
+        (w) => w.id.startsWith('german-thought.bbaw-schleiermacher-'),
+      );
+      expect(bbawSchleiermacher, hasLength(42));
+      expect(bbawSchleiermacher.every((w) => w.licence == 'CC-BY-SA-4.0'), isTrue);
+      final bbawLatin = works.singleWhere((w) => w.id == 'german-thought.bbaw-b01p05-text');
+      expect(bbawLatin.language, 'la');
+      expect(bbawLatin.place.endsWith('.xml'), isTrue);
+      expect(collection.entry(bbawLatin).info().licence.id, 'CC-BY-NC-SA-4.0');
+      final bbawTranslation = works.singleWhere((w) => w.id == 'german-thought.bbaw-b01p05-trans');
+      expect(bbawTranslation.language, 'de');
+      expect(bbawTranslation.place.endsWith('.xml'), isTrue);
+      final bbawAesthetik = works.singleWhere(
+        (w) => w.id == 'german-thought.bbaw-schleiermacher-aesthetik-1819-kollegheft',
+      );
+      expect(bbawAesthetik.language, 'de');
+      expect(bbawAesthetik.place.endsWith('.xml'), isTrue);
+      expect(collection.entry(bbawAesthetik).info().licence.id, 'CC-BY-SA-4.0');
+      final bbawCalendar = works.singleWhere(
+        (w) => w.id == 'german-thought.bbaw-schleiermacher-tageskalender-1834',
+      );
+      expect(bbawCalendar.place.endsWith('.xml'), isTrue);
+      expect(collection.entry(bbawCalendar).info().licence.id, 'CC-BY-SA-4.0');
+      final cleanedGlaube = works.singleWhere(
+        (w) => w.id == 'german-thought.schleiermacher-der-christliche-glaube-1884-01',
+      );
+      expect(cleanedGlaube.licence, 'LicenseRef-Public-Domain');
+      expect(cleanedGlaube.place, contains('/schleiermacher-ocr-clean/'));
+      final halpernDialektik = works.singleWhere(
+        (w) => w.id == 'german-thought.schleiermacher-dialektik-1903',
+      );
+      expect(halpernDialektik.place, contains('/schleiermacher-ocr-clean/'));
+      expect(works.where((w) => w.id.startsWith('german-thought.schleiermacher-')), hasLength(33));
+      final mhg = works.singleWhere(
+        (w) => w.id == 'german-thought.alter-heidelberger-liederhandschrift',
+      );
+      expect(mhg.language, 'gmh');
+      expect(mhg.place, 'wikisource-de/alter-heidelberger-liederhandschrift.xml');
+      expect(collection.entry(mhg).info().licence.id, 'LicenseRef-Public-Domain');
+      final codex = works.singleWhere((w) => w.id == 'german-thought.codex-manesse-auswahl');
+      expect(codex.language, 'gmh');
+      expect(codex.place, 'wikisource-de/codex-manesse-auswahl.xml');
+      final codexMore = works.singleWhere(
+        (w) => w.id == 'german-thought.codex-manesse-aufgeloeste-lettern',
+      );
+      expect(codexMore.language, 'gmh');
+      expect(codexMore.place, 'wikisource-de/codex-manesse-aufgeloeste-lettern.xml');
+      expect(codexMore.licence, 'LicenseRef-Public-Domain');
+    },
+  );
+  test('Early modern collection holds 3640 works across Project Gutenberg and EEBO-TCP', () async {
+    final collection = named('early-modern-thought');
+    final works = await worksOf(collection);
+    expect(works, hasLength(3640));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'early-modern-thought.pg3600',
+        'early-modern-thought.pg23306',
+        'early-modern-thought.pg70091',
+        'early-modern-thought.pg4650',
+        'early-modern-thought.pg14913',
+        'early-modern-thought.pg9105',
+        'early-modern-thought.pg46921',
+        'early-modern-thought.pg45001',
+        'early-modern-thought.pg64392',
+        'early-modern-thought.pg19690',
+        'early-modern-thought.pg35110',
+        'early-modern-thought.pg24526',
+        'early-modern-thought.pg1911',
+        'early-modern-thought.pg274',
+        'early-modern-thought.eebo-a03590',
+        'early-modern-thought.eebo-a12167',
+        'early-modern-thought.eebo-a57966',
+        'early-modern-thought.eebo-a54206',
+        'early-modern-thought.eebo-a06502',
+        'early-modern-thought.eebo-a48874',
+        'early-modern-thought.eebo-a33338',
+        'early-modern-thought.eebo-a81350',
+        'early-modern-thought.eebo-a52682',
+        'early-modern-thought.eebo-a13955',
+        'early-modern-thought.pg131',
+        'early-modern-thought.pg23772',
+        'early-modern-thought.pg53346',
+        'early-modern-thought.pg4723',
+        'early-modern-thought.pg4705',
+        'early-modern-thought.pg3800',
+        'early-modern-thought.pg73957',
+        'early-modern-thought.pg67363',
+        'early-modern-thought.eebo-a14150',
+        'early-modern-thought.eebo-a19571',
+        'early-modern-thought.eebo-a91003',
+        'early-modern-thought.eebo-b17467',
+        'early-modern-thought.eebo-a64185',
+        'early-modern-thought.eebo-a10878',
+        'early-modern-thought.eebo-a49801',
+        'early-modern-thought.eebo-a84357',
+        'early-modern-thought.eebo-a05575',
+        'early-modern-thought.eebo-a88989',
+        'early-modern-thought.eebo-b09837',
+        'early-modern-thought.eebo-a47642',
+        'early-modern-thought.eebo-a11015',
+        'early-modern-thought.eebo-a06467',
+        'early-modern-thought.eebo-b28206',
+        'early-modern-thought.eebo-a44524',
+        'early-modern-thought.eebo-a44443',
+        'early-modern-thought.eebo-a33748',
+        'early-modern-thought.eebo-b28942',
+        'early-modern-thought.eebo-a80581',
+        'early-modern-thought.eebo-a44786',
+        'early-modern-thought.eebo-a01203',
+        'early-modern-thought.eebo-a16102',
+        'early-modern-thought.eebo-b29161',
+        'early-modern-thought.eebo-a01883',
+        'early-modern-thought.eebo-a28173',
+        'early-modern-thought.eebo-a06405',
+        'early-modern-thought.eebo-a63067',
+        'early-modern-thought.eebo-a50530',
+        'early-modern-thought.eebo-a14258',
+        'early-modern-thought.eebo-a05817',
+        'early-modern-thought.eebo-a81085',
+        'early-modern-thought.eebo-a35565',
+        'early-modern-thought.eebo-a86498',
+        'early-modern-thought.eebo-a42773',
+        'early-modern-thought.eebo-b14216',
+        'early-modern-thought.eebo-a13104',
+        'early-modern-thought.eebo-b27421',
+        'early-modern-thought.eebo-a68845',
+        'early-modern-thought.eebo-a14347',
+        'early-modern-thought.eebo-a81113',
+        'early-modern-thought.eebo-a42781',
+        'early-modern-thought.eebo-a30905',
+        'early-modern-thought.eebo-a39847',
+        'early-modern-thought.eebo-a76991',
+        'early-modern-thought.eebo-b11412',
+        'early-modern-thought.eebo-a07696',
+        'early-modern-thought.eebo-a44563',
+        'early-modern-thought.eebo-a47235',
+        'early-modern-thought.eebo-a10971',
+        'early-modern-thought.eebo-a94351',
+        'early-modern-thought.eebo-a52074',
+        'early-modern-thought.eebo-a81400',
+        'early-modern-thought.eebo-a70256',
+        'early-modern-thought.eebo-a14212',
+        'early-modern-thought.eebo-a16537',
+        'early-modern-thought.eebo-a65993',
+        'early-modern-thought.eebo-a93117',
+        'early-modern-thought.eebo-a44781',
+        'early-modern-thought.eebo-a50491',
+        'early-modern-thought.eebo-b13694',
+        'early-modern-thought.eebo-b14200',
+        'early-modern-thought.eebo-a46728',
+        'early-modern-thought.eebo-b13906',
+        'early-modern-thought.eebo-b14420',
+        'early-modern-thought.eebo-a87884',
+        'early-modern-thought.eebo-b13579',
+        'early-modern-thought.eebo-a85867',
+        'early-modern-thought.eebo-a19392',
+        'early-modern-thought.eebo-a14265',
+        'early-modern-thought.eebo-a49440',
+        'early-modern-thought.eebo-a35714',
+        'early-modern-thought.eebo-a65705',
+        'early-modern-thought.eebo-a15514',
+        'early-modern-thought.eebo-a08318',
+        'early-modern-thought.eebo-a07722',
+        'early-modern-thought.eebo-a53662',
+        'early-modern-thought.eebo-a49577',
+        'early-modern-thought.eebo-a26335',
+        'early-modern-thought.eebo-a29187',
+        'early-modern-thought.eebo-a09836',
+        'early-modern-thought.eebo-a05371',
+        'early-modern-thought.eebo-a18501',
+        'early-modern-thought.eebo-a00909',
+        'early-modern-thought.eebo-a16632',
+        'early-modern-thought.eebo-a19758',
+        'early-modern-thought.eebo-a28875',
+        'early-modern-thought.eebo-a09859',
+        'early-modern-thought.eebo-a69220',
+        'early-modern-thought.eebo-a62395',
+        'early-modern-thought.eebo-a35353',
+        'early-modern-thought.eebo-a19569',
+        'early-modern-thought.eebo-a17371',
+        'early-modern-thought.eebo-b00772',
+        'early-modern-thought.eebo-a43314',
+        'early-modern-thought.eebo-a09215',
+        'early-modern-thought.eebo-a21266',
+        'early-modern-thought.eebo-b10079',
+        'early-modern-thought.eebo-b22621',
+        'early-modern-thought.eebo-b13601',
+        'early-modern-thought.eebo-a41460',
+        'early-modern-thought.eebo-a40356',
+        'early-modern-thought.eebo-a18346',
+        'early-modern-thought.eebo-a47207',
+        'early-modern-thought.eebo-a26780',
+        'early-modern-thought.eebo-b03902',
+        'early-modern-thought.eebo-a49562',
+        'early-modern-thought.eebo-a50537',
+        'early-modern-thought.eebo-a75725',
+        'early-modern-thought.eebo-a05259',
+        'early-modern-thought.eebo-a44762',
+        'early-modern-thought.eebo-a85295',
+        'early-modern-thought.eebo-a46612',
+        'early-modern-thought.eebo-a09195',
+        'early-modern-thought.eebo-a03057',
+        'early-modern-thought.eebo-a87560',
+        'early-modern-thought.eebo-a14576',
+        'early-modern-thought.eebo-a09000',
+        'early-modern-thought.eebo-a09898',
+        'early-modern-thought.eebo-a62729',
+        'early-modern-thought.eebo-a63031',
+        'early-modern-thought.eebo-a00049',
+        'early-modern-thought.eebo-a33986',
+        'early-modern-thought.eebo-a11474',
+        'early-modern-thought.eebo-b17774',
+        'early-modern-thought.eebo-a62912',
+        'early-modern-thought.eebo-a29149',
+        'early-modern-thought.eebo-a73871',
+        'early-modern-thought.eebo-a54669',
+        'early-modern-thought.eebo-a03171',
+        'early-modern-thought.eebo-a04651',
+        'early-modern-thought.eebo-a20823',
+        'early-modern-thought.eebo-a70820',
+        'early-modern-thought.eebo-a76198',
+        'early-modern-thought.eebo-a02339',
+        'early-modern-thought.eebo-a40288',
+        'early-modern-thought.eebo-a09592',
+        'early-modern-thought.eebo-a00381',
+        'early-modern-thought.eebo-a41597',
+        'early-modern-thought.eebo-a09061',
+        'early-modern-thought.eebo-a02296',
+        'early-modern-thought.eebo-a96371',
+        'early-modern-thought.eebo-a00341',
+        'early-modern-thought.eebo-b03484',
+        'early-modern-thought.eebo-a09103',
+        'early-modern-thought.eebo-a02315',
+        'early-modern-thought.eebo-a00327',
+        'early-modern-thought.eebo-b23614',
+        'early-modern-thought.eebo-a50030',
+        'early-modern-thought.eebo-a02294',
+        'early-modern-thought.eebo-a00349',
+        'early-modern-thought.eebo-a41626',
+        'early-modern-thought.eebo-a50031',
+        'early-modern-thought.eebo-a02299',
+        'early-modern-thought.eebo-a00382',
+        'early-modern-thought.eebo-a41600',
+        'early-modern-thought.eebo-a91489',
+        'early-modern-thought.eebo-a20957',
+        'early-modern-thought.eebo-a59662',
+        'early-modern-thought.eebo-a18226',
+        'early-modern-thought.eebo-a41603',
+        'early-modern-thought.eebo-a20939',
+      ]),
+    );
+    final pg = works.where((w) => w.id.startsWith('early-modern-thought.pg'));
+    expect(pg, hasLength(35));
+    expect(pg.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    final eebo = works.where((w) => w.id.startsWith('early-modern-thought.eebo-'));
+    expect(eebo, hasLength(3605));
+    expect(eebo.every((w) => w.licence == 'CC0-1.0'), isTrue);
+    expect(eebo.every((w) => w.place.endsWith('.xml')), isTrue);
+    expect(collection.entry(works.first).info().licence.id, 'LicenseRef-Public-Domain');
+    final hooker = works.singleWhere((w) => w.id == 'early-modern-thought.eebo-a03590');
+    expect(hooker.language, 'en');
+    expect(hooker.place.endsWith('.xml'), isTrue);
+    expect(collection.entry(hooker).info().licence.id, 'CC0-1.0');
+  });
+  test('Biblical commentaries collection holds its 116 Project Gutenberg works', () async {
+    final collection = named('christian-commentaries');
+    final works = await worksOf(collection);
+    expect(works, hasLength(116));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'christian-commentaries.pg39395',
+        'christian-commentaries.pg42319',
+        'christian-commentaries.pg33420',
+        'christian-commentaries.pg39196',
+        'christian-commentaries.pg44103',
+        'christian-commentaries.pg32968',
+        'christian-commentaries.pg32016',
+        'christian-commentaries.pg40775',
+        'christian-commentaries.pg44027',
+        'christian-commentaries.pg42189',
+        'christian-commentaries.pg25221',
+        'christian-commentaries.pg16878',
+        'christian-commentaries.pg24890',
+        'christian-commentaries.pg4732',
+        'christian-commentaries.pg46337',
+        'christian-commentaries.pg37915',
+        'christian-commentaries.pg48193',
+        'christian-commentaries.pg28536',
+        'christian-commentaries.pg9880',
+        'christian-commentaries.pg39288',
+        'christian-commentaries.pg36857',
+        'christian-commentaries.pg49045',
+        'christian-commentaries.pg39967',
+        'christian-commentaries.pg43533',
+        'christian-commentaries.pg1493',
+        'christian-commentaries.pg1494',
+        'christian-commentaries.pg75892',
+        'christian-commentaries.pg26639',
+        'christian-commentaries.pg37494',
+        'christian-commentaries.pg7168',
+        'christian-commentaries.pg7482',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(works.every((w) => w.place.contains('/project-gutenberg/')), isTrue);
+    expect(collection.entry(works.first).info().licence.id, 'LicenseRef-Public-Domain');
+  });
+  test('Christian sermons collection holds its 150 Project Gutenberg works', () async {
+    final collection = named('christian-sermons');
+    final works = await worksOf(collection);
+    expect(works, hasLength(150));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'christian-sermons.pg7954',
+        'christian-sermons.pg42657',
+        'christian-sermons.pg9057',
+        'christian-sermons.pg24256',
+        'christian-sermons.pg10274',
+        'christian-sermons.pg28464',
+        'christian-sermons.pg73353',
+        'christian-sermons.pg13204',
+        'christian-sermons.pg3150',
+        'christian-sermons.pg49112',
+        'christian-sermons.pg24238',
+        'christian-sermons.pg68976',
+        'christian-sermons.pg1886',
+        'christian-sermons.pg7042',
+        'christian-sermons.pg54736',
+        'christian-sermons.pg71140',
+        'christian-sermons.pg69816',
+        'christian-sermons.pg9393',
+        'christian-sermons.pg16739',
+        'christian-sermons.pg34743',
+        'christian-sermons.pg56993',
+        'christian-sermons.pg63763',
+        'christian-sermons.pg21987',
+        'christian-sermons.pg14139',
+        'christian-sermons.pg21024',
+        'christian-sermons.pg33024',
+        'christian-sermons.pg77041',
+        'christian-sermons.pg52465',
+        'christian-sermons.pg60267',
+        'christian-sermons.pg34573',
+        'christian-sermons.pg38334',
+        'christian-sermons.pg58812',
+        'christian-sermons.pg17194',
+        'christian-sermons.pg11580',
+        'christian-sermons.pg16309',
+        'christian-sermons.pg48370',
+        'christian-sermons.pg1959',
+        'christian-sermons.pg24373',
+        'christian-sermons.pg49664',
+        'christian-sermons.pg77103',
+        'christian-sermons.pg33515',
+        'christian-sermons.pg62223',
+        'christian-sermons.pg57823',
+        'christian-sermons.pg60038',
+        'christian-sermons.pg14535',
+        'christian-sermons.pg36926',
+        'christian-sermons.pg22075',
+        'christian-sermons.pg20430',
+        'christian-sermons.pg20402',
+        'christian-sermons.pg49427',
+        'christian-sermons.pg33296',
+        'christian-sermons.pg69453',
+        'christian-sermons.pg34923',
+        'christian-sermons.pg17122',
+        'christian-sermons.pg31490',
+        'christian-sermons.pg59991',
+        'christian-sermons.pg28104',
+        'christian-sermons.pg47109',
+        'christian-sermons.pg60484',
+        'christian-sermons.pg57397',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(works.every((w) => w.place.contains('/project-gutenberg/')), isTrue);
+    expect(collection.entry(works.first).info().licence.id, 'LicenseRef-Public-Domain');
+  });
+  test('Christian theology collection holds its 184 Project Gutenberg works', () async {
+    final collection = named('christian-theology');
+    final works = await worksOf(collection);
+    expect(works, hasLength(184));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'christian-theology.pg46536',
+        'christian-theology.pg52757',
+        'christian-theology.pg31053',
+        'christian-theology.pg34022',
+        'christian-theology.pg73519',
+        'christian-theology.pg28548',
+        'christian-theology.pg1637',
+        'christian-theology.pg989',
+        'christian-theology.pg74236',
+        'christian-theology.pg3743',
+        'christian-theology.pg1722',
+        'christian-theology.pg26726',
+      ]),
+    );
+    expect(works.every((w) => w.licence == 'LicenseRef-Public-Domain'), isTrue);
+    expect(works.every((w) => w.place.contains('/project-gutenberg/')), isTrue);
+    expect(collection.entry(works.first).info().licence.id, 'LicenseRef-Public-Domain');
+  });
+  test('Philosophy Gutenberg collection holds its 30 public-domain works', () async {
+    final collection = named('philosophy-gutenberg');
+    final works = await worksOf(collection);
+    expect(works, hasLength(30));
+    expect(
+      works.map((w) => w.id),
+      containsAll([
+        'philosophy-gutenberg.pg575',
+        'philosophy-gutenberg.pg4543',
+        'philosophy-gutenberg.pg10615',
+        'philosophy-gutenberg.pg35420',
+        'philosophy-gutenberg.pg64858',
+        'philosophy-gutenberg.pg73877',
+        'philosophy-gutenberg.pg52998',
+      ]),
+    );
+    expect(collection.entry(works.first).info().licence.id, 'LicenseRef-Public-Domain');
+  });
+
   test('scans whose misread words are corrected are finished packs', () async {
     final corrected = {
       for (final name in ['bonaventure', 'public-domain', 'patrologia-latina-migne'])
@@ -1204,7 +2242,7 @@ void main() {
         continue;
       }
       final [path, revision, digest] = work.place.split('|');
-      expect(path, endsWith('/la-tei.xml'));
+      expect(path, matches(RegExp(r'/(?:de|en|la)-tei\.xml$')));
       expect(revision, matches(RegExp(r'^[0-9a-f]{40}$')));
       expect(digest, hasLength(64));
       expect(entry.info().licence.id, anyOf('CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'));
@@ -1331,7 +2369,7 @@ void main() {
     expect(
       '$fetched',
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-          'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/'
+          '7440b7ea4558fa940815a134eae2671ed7df4e11/'
           'authors/bonaventure/works/bonaventure-breviloquium/vetera-novis/la-tei.xml',
     );
     final pack = Pack.open(built.pack.build());

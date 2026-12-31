@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart' show listEquals;
 import 'package:flutter/rendering.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show stateMark;
@@ -109,8 +110,10 @@ Map<int, String> _placesIn(Pack pack, int from, int to) {
   return out;
 }
 
+final _bekkerLine = RegExp(r'[ab](\d+)$');
+
 class _PassageTextState extends State<PassageText> {
-  final _key = GlobalKey();
+  BuildContext? _paragraphContext;
 
   /// Where each token starts in the shown text, and its rendered length.
   final _offsets = <int>[];
@@ -119,25 +122,52 @@ class _PassageTextState extends State<PassageText> {
   /// Rendered character ranges of verified inline citations in this paragraph.
   final _citationRanges = <({int start, int end, ResolvedCitation citation})>[];
 
-  String _word(int token, {int? passage, List<Annotation> annotations = const []}) {
-    if (widget.edition) {
-      final ed = widget.pack.layer(editionLayer)?.value(token);
-      if (ed != null && ed.isNotEmpty) return ed;
+  List<TextSpan> _spans = const [];
+  List<(int, int, WordScore)> _ranges = const [];
+
+  // Cached inputs for [_spans] so unrelated parent rebuilds avoid re-building
+  // spans and re-shaping paragraphs.
+  Pack? _builtPack;
+  int _builtFrom = -1, _builtTo = -1;
+  String _builtLead = '';
+  double? _builtFontSize;
+  ColorScheme? _builtColors;
+  Color? _builtMarkedColor;
+  (int, int)? _builtSelected;
+  List<int>? _builtCounterparts;
+  List<Span> _builtMarked = const [];
+  String? _builtScoreSource;
+  ScoreLimits _builtScoreLimits = const (mt: .5, al: .5);
+  bool _builtScoreColors = false,
+      _builtScoreLabels = false,
+      _builtPoints = false,
+      _builtCaseEndings = true,
+      _builtEdition = false,
+      _builtDiplomatic = false,
+      _builtPlaces = false;
+  List<LineProjection> _builtSuggestedLines = const [];
+  List<ResolvedCitation> _builtCitations = const [];
+  String _builtLanguage = '';
+
+  List<int>? _counterpartsInStretch() {
+    final set = widget.counterparts;
+    if (set.isEmpty) return null;
+    List<int>? hits;
+    for (var t = widget.from; t < widget.to; t++) {
+      if (set.contains(t)) (hits ??= []).add(t);
     }
-    final shown = shownWord(
-      widget.pack,
-      token,
-      marks: widget.points,
-      caseEndings: widget.caseEndings,
-    );
-    if (widget.diplomatic && passage != null && annotations.isNotEmpty) {
-      return formatLeidenToken(widget.pack, passage, token, shown, annotations);
-    }
-    return shown;
+    return hits;
+  }
+
+  (int, int)? _selectedInStretch() {
+    final s = widget.selected;
+    if (s == null || s.$2 <= widget.from || s.$1 >= widget.to) return null;
+    return s;
   }
 
   void _tap(TapUpDetails details) {
-    final box = _key.currentContext!.findRenderObject()! as RenderParagraph;
+    final box = _paragraphContext?.findRenderObject();
+    if (box is! RenderParagraph) return;
     final offset = box.getPositionForOffset(details.localPosition).offset;
     if (widget.onCitation != null) {
       for (final range in _citationRanges) {
@@ -166,22 +196,49 @@ class _PassageTextState extends State<PassageText> {
     }
   }
 
-  @override
-  Widget build(BuildContext context) {
+  void _rebuildSpans(
+    BuildContext context,
+    ColorScheme colors,
+    Color markedColor,
+    (int, int)? effectiveSelected,
+    List<int>? effectiveCounterparts,
+  ) {
     final pack = widget.pack;
     final rawText = pack.layer('text')!;
     final after = pack.layer('after')!;
-    final colors = Theme.of(context).colorScheme;
-    final markedColor = markColor(context);
+    final editionLayerRef = widget.edition ? pack.layer(editionLayer) : null;
+    final markedLayerRef = widget.points ? pack.layer(markedLayer) : null;
+    final stripCaseEndings = !widget.caseEndings && hasCaseEndings(pack.info.language);
+    final checkScores = widget.scoreColors || widget.scoreLabels;
+    final scoreReader = checkScores ? WordScoreReader.of(pack, widget.scoreSource) : null;
+
+    String wordOf(int token, {int? passage, List<Annotation> annotations = const []}) {
+      if (editionLayerRef != null) {
+        final ed = editionLayerRef.value(token);
+        if (ed.isNotEmpty) return ed;
+      }
+      final marked = markedLayerRef?.value(token) ?? '';
+      var shown = marked.isEmpty ? rawText.value(token) : marked;
+      if (stripCaseEndings) shown = withoutArabicCaseEndings(shown);
+      if (widget.diplomatic && passage != null && annotations.isNotEmpty) {
+        return formatLeidenToken(pack, passage, token, shown, annotations);
+      }
+      return shown;
+    }
+
     // In the text of a manuscript or a stage: where it is not that of the edition, and where nobody knows.
     final differing = <int>{}, unrecorded = <int>{}, without = <int, String>{};
+    final hasCounterparts = effectiveCounterparts != null;
+    final hasMarked = widget.marked.isNotEmpty;
     Color? colorOf(int token) {
-      if (widget.selected case final s? when token >= s.$1 && token < s.$2) {
+      if (effectiveSelected case final s? when token >= s.$1 && token < s.$2) {
         return colors.primaryContainer;
       }
-      if (widget.counterparts.contains(token)) return colors.secondaryContainer;
-      if (widget.marked.any((m) => token >= m.start && token < m.end)) return markedColor;
-      return differing.contains(token) ? colors.tertiaryContainer : null;
+      if (hasCounterparts && widget.counterparts.contains(token)) return colors.secondaryContainer;
+      if (hasMarked && widget.marked.any((m) => token >= m.start && token < m.end)) {
+        return markedColor;
+      }
+      return differing.isNotEmpty && differing.contains(token) ? colors.tertiaryContainer : null;
     }
 
     final passage = widget.from < widget.to ? pack.passageOf(widget.from) : null;
@@ -202,15 +259,15 @@ class _PassageTextState extends State<PassageText> {
     final passageNotes = widget.diplomatic ? annotations : const <Annotation>[];
     // For ordinary prose keep the citation gutter inline rather than forcing
     // artificial source line breaks. Never suppress the stored full anchors.
-    final isAristotle = hasBekkerColumns(pack);
+    final isAristotle = widget.places && hasBekkerColumns(pack);
     final lineAt = <int, List<String>>{};
     final storedLines = <String>{};
     bool shownLine(String n) {
-      final line = int.tryParse(RegExp(r'[ab](\d+)$').firstMatch(n)?[1] ?? '');
+      final line = int.tryParse(_bekkerLine.firstMatch(n)?[1] ?? '');
       return line != null && (line == 1 || line % 5 == 0);
     }
 
-    if (widget.places && isAristotle) {
+    if (isAristotle) {
       for (final a in annotations) {
         if (a.type != 'milestone' || a.data['unit'] != 'line') continue;
         final n = a.data['n'];
@@ -245,7 +302,7 @@ class _PassageTextState extends State<PassageText> {
         }
       }
     }
-    final places = widget.places && passage != null
+    final places = widget.places && passage != null && pack.places.isNotEmpty
         ? _placesIn(pack, widget.from, widget.to)
         : null;
     final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
@@ -274,10 +331,12 @@ class _PassageTextState extends State<PassageText> {
     Color? scoreColor;
     final run = StringBuffer();
     var length = 0;
-    final doubted = widget.points && pack.layerNames.contains(marksLayer);
+    final doubted = widget.points && pack.layer(marksLayer) != null;
+    final hasUnrecorded = unrecorded.isNotEmpty;
     bool isDoubtful(int token) =>
-        unrecorded.contains(token) ||
-        doubted && (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false);
+        (hasUnrecorded && unrecorded.contains(token)) ||
+        (doubted &&
+            (AddedMarks.of(pack, token, caseEndings: widget.caseEndings)?.doubtful ?? false));
     Color? color;
     var doubtful = false;
     ResolvedCitation? activeCitation;
@@ -344,6 +403,11 @@ class _PassageTextState extends State<PassageText> {
 
     writePiece(widget.lead, widget.lead.length, null, false);
 
+    final hasWithout = without.isNotEmpty;
+    final hasLineAt = lineAt.isNotEmpty;
+    final hasPassageNotes = passageNotes.isNotEmpty;
+    final fontSize = widget.style.fontSize ?? 16;
+
     for (var t = widget.from; t < widget.to; t++) {
       if (places?[t] case final place?) {
         flush(null);
@@ -354,7 +418,7 @@ class _PassageTextState extends State<PassageText> {
             text: shown,
             style: TextStyle(
               color: colors.primary,
-              fontSize: (widget.style.fontSize ?? 16) * .7,
+              fontSize: fontSize * .7,
               fontFeatures: const [FontFeature.liningFigures()],
               fontStyle: FontStyle.normal,
             ),
@@ -362,11 +426,19 @@ class _PassageTextState extends State<PassageText> {
         );
         length += shown.length;
       }
-      if (without[t] case final sign?) writePlain('$sign ', colors.tertiaryContainer, false, null);
-      for (final label in lineAt[t] ?? const <String>[]) {
-        writePlain('$label ', null, true, null);
+      if (hasWithout) {
+        if (without[t] case final sign?) {
+          writePlain('$sign ', colors.tertiaryContainer, false, null);
+        }
       }
-      if (passageNotes.isNotEmpty) {
+      if (hasLineAt) {
+        if (lineAt[t] case final labels?) {
+          for (final label in labels) {
+            writePlain('$label ', null, true, null);
+          }
+        }
+      }
+      if (hasPassageNotes) {
         for (final a in passageNotes) {
           if (a.start != t || a.end != t) continue;
           if (a.type == 'milestone' && a.data['unit'] == 'line' && a.data['at'] == null) {
@@ -390,20 +462,20 @@ class _PassageTextState extends State<PassageText> {
         }
       }
       final next = colorOf(t), doubt = isDoubtful(t);
-      final rendered = _word(t, passage: passage, annotations: passageNotes);
+      final rendered = wordOf(t, passage: passage, annotations: passageNotes);
       _offsets.add(length);
       _wordLengths.add(rendered.length);
-      final score = WordScore.read(pack, t, widget.scoreSource);
+      final score = scoreReader?.read(t);
       if (score != null && widget.scoreColors) {
         flush(null);
         scoreColor = score.color(colors, widget.scoreLimits);
       }
-      writePiece(rendered, rawText.value(t).length, next, doubt);
+      writePiece(rendered, hasCitations ? rawText.value(t).length : 0, next, doubt);
       if (score != null) {
         if (widget.scoreColors || widget.scoreLabels) flush(null);
         scoreColor = null;
         if (widget.scoreLabels) {
-          final tag = score.tag(widget.style.fontSize ?? 16, colors);
+          final tag = score.tag(fontSize, colors);
           spans.add(tag);
           length += tag.text!.length;
         }
@@ -416,10 +488,10 @@ class _PassageTextState extends State<PassageText> {
       // Hemistichs are joined by a stroke in the text and stand on lines here.
       writePiece(gap == ' / ' ? '\n' : gap, rawGap.length, gapColor, false);
     }
-    if (widget.to == end && without[end] != null) {
+    if (hasWithout && widget.to == end && without[end] != null) {
       writePlain(' ${without[end]}', colors.tertiaryContainer, false, null);
     }
-    if (passageNotes.isNotEmpty && widget.to == end) {
+    if (hasPassageNotes && widget.to == end) {
       for (final a in passageNotes) {
         if (a.type == 'gap' && a.start == end && a.end == end) {
           writePlain(' ${formatLeidenGap(a.data)}', null, true, null);
@@ -435,23 +507,91 @@ class _PassageTextState extends State<PassageText> {
       }
     }
 
+    _spans = spans;
+    _ranges = ranges;
+    _builtPack = pack;
+    _builtFrom = widget.from;
+    _builtTo = widget.to;
+    _builtLead = widget.lead;
+    _builtFontSize = widget.style.fontSize;
+    _builtColors = colors;
+    _builtMarkedColor = markedColor;
+    _builtSelected = effectiveSelected;
+    _builtCounterparts = effectiveCounterparts;
+    _builtMarked = widget.marked.isEmpty ? const [] : List.of(widget.marked);
+    _builtScoreSource = widget.scoreSource;
+    _builtScoreLimits = widget.scoreLimits;
+    _builtScoreColors = widget.scoreColors;
+    _builtScoreLabels = widget.scoreLabels;
+    _builtPoints = widget.points;
+    _builtCaseEndings = widget.caseEndings;
+    _builtEdition = widget.edition;
+    _builtDiplomatic = widget.diplomatic;
+    _builtPlaces = widget.places;
+    _builtSuggestedLines = widget.suggestedLines.isEmpty
+        ? const []
+        : List.of(widget.suggestedLines);
+    _builtCitations = widget.citations.isEmpty ? const [] : List.of(widget.citations);
+    _builtLanguage = appLanguage;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final pack = widget.pack;
+    final colors = Theme.of(context).colorScheme;
+    final markedColor = markColor(context);
+    final effectiveSelected = _selectedInStretch();
+    final effectiveCounterparts = _counterpartsInStretch();
+
+    final cacheHit =
+        identical(_builtPack, pack) &&
+        _builtFrom == widget.from &&
+        _builtTo == widget.to &&
+        _builtLead == widget.lead &&
+        _builtFontSize == widget.style.fontSize &&
+        _builtColors == colors &&
+        _builtMarkedColor == markedColor &&
+        _builtSelected == effectiveSelected &&
+        listEquals(_builtCounterparts, effectiveCounterparts) &&
+        listEquals(_builtMarked, widget.marked) &&
+        _builtScoreSource == widget.scoreSource &&
+        _builtScoreLimits == widget.scoreLimits &&
+        _builtScoreColors == widget.scoreColors &&
+        _builtScoreLabels == widget.scoreLabels &&
+        _builtPoints == widget.points &&
+        _builtCaseEndings == widget.caseEndings &&
+        _builtEdition == widget.edition &&
+        _builtDiplomatic == widget.diplomatic &&
+        _builtPlaces == widget.places &&
+        listEquals(_builtSuggestedLines, widget.suggestedLines) &&
+        listEquals(_builtCitations, widget.citations) &&
+        _builtLanguage == appLanguage;
+
+    if (!cacheHit) {
+      _rebuildSpans(context, colors, markedColor, effectiveSelected, effectiveCounterparts);
+    }
+
     final registrar = SelectionContainer.maybeOf(context);
-    final paragraph = RichText(
-      key: _key,
-      text: TextSpan(style: widget.style, children: spans),
-      textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-      textScaler: MediaQuery.textScalerOf(context),
-      selectionRegistrar: registrar,
-      selectionColor: registrar == null
-          ? null
-          : DefaultSelectionStyle.of(context).selectionColor ??
-                colors.primary.withValues(alpha: 0.3),
+    final paragraph = Builder(
+      builder: (paragraphContext) {
+        _paragraphContext = paragraphContext;
+        return RichText(
+          text: TextSpan(style: widget.style, children: _spans),
+          textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+          textScaler: MediaQuery.textScalerOf(context),
+          selectionRegistrar: registrar,
+          selectionColor: registrar == null
+              ? null
+              : DefaultSelectionStyle.of(context).selectionColor ??
+                    colors.primary.withValues(alpha: 0.3),
+        );
+      },
     );
     if (widget.reveal case final request?
         when request.pending && request.token >= widget.from && request.token < widget.to) {
       WidgetsBinding.instance.addPostFrameCallback((_) {
         if (!mounted || !identical(widget.reveal, request) || !request.pending) return;
-        final box = _key.currentContext?.findRenderObject();
+        final box = _paragraphContext?.findRenderObject();
         final index = request.token - widget.from;
         if (box is! RenderParagraph ||
             index < 0 ||
@@ -468,7 +608,7 @@ class _PassageTextState extends State<PassageText> {
         if (boxes.isNotEmpty) request.show(context, box, boxes.first.toRect());
       });
     }
-    final content = ranges.isEmpty ? paragraph : ScoreHints(ranges: ranges, child: paragraph);
+    final content = _ranges.isEmpty ? paragraph : ScoreHints(ranges: _ranges, child: paragraph);
     if (widget.onWord == null && widget.onCitation == null) return content;
     return MouseRegion(
       cursor: SystemMouseCursors.click,

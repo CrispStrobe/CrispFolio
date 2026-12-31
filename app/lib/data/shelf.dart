@@ -264,9 +264,16 @@ class Shelf extends ChangeNotifier
 
   /// Places the reader marked, text by text and in the order of each text.
   List<Mark> marks = [];
+  List<Mark>? _indexedMarks;
+  Map<(String, String), Mark> _marksIndex = const {};
 
-  Mark? markAt(String text, String ref) =>
-      marks.where((m) => m.text == text && m.ref == ref).firstOrNull;
+  Mark? markAt(String text, String ref) {
+    if (!identical(_indexedMarks, marks)) {
+      _indexedMarks = marks;
+      _marksIndex = {for (final m in marks) (m.text, m.ref): m};
+    }
+    return _marksIndex[(text, ref)];
+  }
 
   /// Adds [mark], or puts it in place of the one there.
   Future<void> setMark(Mark mark) async {
@@ -620,16 +627,32 @@ class Shelf extends ChangeNotifier
   /// How much is done, for translations whose words are being linked.
   final linking = <(String, String), double>{};
 
+  List<ShelfItem>? _indexedItems;
+  List<PackInfo> _cachedPacks = const [];
+  Set<String> _cachedItemIds = const {};
+
+  void _syncItemCache() {
+    if (identical(_indexedItems, items)) return;
+    _indexedItems = items;
+    _cachedPacks = List.unmodifiable([for (final i in items) i.info]);
+    _cachedItemIds = {for (final i in items) i.info.id};
+  }
+
   @override
-  List<PackInfo> get packs => [for (final i in items) i.info];
+  List<PackInfo> get packs {
+    _syncItemCache();
+    return _cachedPacks;
+  }
 
   /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
-  bool has(String id) =>
-      items.any((i) => i.info.id == id) ||
-      switch (stateOfId(id)) {
-        (final text, _) => items.any((i) => i.info.id == text),
-        _ => false,
-      };
+  bool has(String id) {
+    _syncItemCache();
+    return _cachedItemIds.contains(id) ||
+        switch (stateOfId(id)) {
+          (final text, _) => _cachedItemIds.contains(text),
+          _ => false,
+        };
+  }
 
   Future<void> load() async {
     final (index, meaning, storedService, storedMarks, storedChoices, s) = await (

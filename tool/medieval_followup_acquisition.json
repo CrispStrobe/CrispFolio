@@ -1,5 +1,5 @@
 {
-  "checked": "2026-12-27",
+  "checked": "2026-12-31",
   "blb": {
     "catalogue": [
       "6877008",
@@ -2905,8 +2905,337 @@
         "https://creativecommons.org/licenses/by-nc-sa/4.0": 134
       },
       "held": []
+    },
+    {
+      "id": "guqs8x",
+      "title": "De unico vocationis modo",
+      "author": "Bartolomé de las Casas",
+      "language": "la",
+      "kilobytes": 2,
+      "author_id": "bartolome-de-las-casas",
+      "url": "https://scta.info/api/corpus/v1/texts/guqs8x?format=xml",
+      "bytes": 2115,
+      "sha256": "bf3321746390d6facb88dd886c3937d1a9e90cd3be5ca041a4dcb649047ecf7f",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 1
+      },
+      "held": []
+    },
+    {
+      "id": "turrettinusinstitutio",
+      "title": "Institutio theologiae elencticae",
+      "author": "Franciscus Turrettinus",
+      "language": "la",
+      "kilobytes": 173,
+      "author_id": "franciscus-turrettinus",
+      "url": "https://scta.info/api/corpus/v1/texts/turrettinusinstitutio?format=xml",
+      "bytes": 172505,
+      "sha256": "d951edbddf38478fe950aa55d60e1bab7b4435acb774562dc8ceb91bad532e42",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 13
+      },
+      "held": []
+    },
+    {
+      "id": "x53goz",
+      "title": "Introductio ad logicam vulgo dialecticam",
+      "author": "Stefan Yavorskyi",
+      "language": "la",
+      "kilobytes": 25,
+      "author_id": "stefan-yavorskyi",
+      "url": "https://scta.info/api/corpus/v1/texts/x53goz?format=xml",
+      "bytes": 25245,
+      "sha256": "4c5feb8871a7ba640d14a14244ee3927697e2d6b518533f4ac5afc6d3eb60555",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 1
+      },
+      "held": []
+    },
+    {
+      "id": "summahalensis",
+      "title": "Summa Halensis",
+      "author": "Alexander of Hales",
+      "language": "la",
+      "kilobytes": 31149,
+      "author_id": "alexander-of-hales",
+      "url": "https://scta.info/api/corpus/v1/texts/summahalensis?format=xml",
+      "bytes": 31148517,
+      "sha256": "894ef5dd3efb096fa5a0a82a5a65303d1a9721325485cbc7293550b7b79d18ba",
+      "coverage": {
+        "https://creativecommons.org/licenses/by-nc-sa/4.0": 2389
+      },
+      "held": []
     }
   ],
   "scta_policy": "https://scta.info/community/policy/cla/",
-  "berlin_policy": "https://lab.sbb.berlin/datensets-transkribathon/"
+  "berlin_policy": "https://lab.sbb.berlin/datensets-transkribathon/",
+  "scta_research": [
+    {
+      "id": "candiasentcommentary",
+      "record_id": "scta-candiasentcommentary",
+      "work_id": "peter-of-candia/scta-candiasentcommentary",
+      "title": "Sentences Commentary",
+      "author": "Peter of Candia",
+      "author_id": "peter-of-candia",
+      "url": "https://scta.info/resource/candiasentcommentary",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/peter-of-candia/works/scta-candiasentcommentary/scta-research-reading/la-tei.xml",
+          "bytes": 781693,
+          "sha256": "5264c9e143836a32be50a48f49d89cb80b9c3ac1e2289e995e3676b90974e294",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 2,
+          "total_components": 2,
+          "notes": "SCTA reading text, 2/2 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-NC-SA-4.0": 2
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/candiasentcommentary?format=xml",
+      "raw_source_bytes": 781693,
+      "raw_source_sha256": "5264c9e143836a32be50a48f49d89cb80b9c3ac1e2289e995e3676b90974e294",
+      "held_components": 0,
+      "total_components": 2,
+      "total_rendered_components": 2
+    },
+    {
+      "id": "da-28",
+      "record_id": "scta-da-28",
+      "work_id": "john-of-jandun/scta-da-28",
+      "title": "Quaestiones in De anima Aristotelis, redactio secunda",
+      "author": "John of Jandun",
+      "author_id": "john-of-jandun",
+      "url": "https://scta.info/resource/da-28",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/john-of-jandun/works/scta-da-28/scta-research-reading/la-tei.xml",
+          "bytes": 186881,
+          "sha256": "5bf058fd0fc0350f6d51c37affd4d5863b315424b2690bf133cde3ba4fd66a64",
+          "licence": "CC-BY-SA-4.0",
+          "components": 8,
+          "total_components": 8,
+          "notes": "SCTA reading text, 8/8 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-SA-4.0": 8
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/da-28?format=xml",
+      "raw_source_bytes": 186881,
+      "raw_source_sha256": "5bf058fd0fc0350f6d51c37affd4d5863b315424b2690bf133cde3ba4fd66a64",
+      "held_components": 0,
+      "total_components": 8,
+      "total_rendered_components": 8
+    },
+    {
+      "id": "da-3",
+      "record_id": "scta-da-3",
+      "work_id": "guillelmus-hedonensis/scta-da-3",
+      "title": "Tractatus de anima",
+      "author": "Guillelmus Hedonensis",
+      "author_id": "guillelmus-hedonensis",
+      "url": "https://scta.info/resource/da-3",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/guillelmus-hedonensis/works/scta-da-3/scta-research-reading/la-tei.xml",
+          "bytes": 101193,
+          "sha256": "f986eaa8f971ffa91713e73c7ac71b6cd8c68c56e7aae18d32714e43145bbdbd",
+          "licence": "CC-BY-SA-4.0",
+          "components": 1,
+          "total_components": 1,
+          "notes": "SCTA reading text, 1/1 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-SA-4.0": 1
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/da-3?format=xml",
+      "raw_source_bytes": 101193,
+      "raw_source_sha256": "f986eaa8f971ffa91713e73c7ac71b6cd8c68c56e7aae18d32714e43145bbdbd",
+      "held_components": 0,
+      "total_components": 1,
+      "total_rendered_components": 1
+    },
+    {
+      "id": "glossaordinaria",
+      "record_id": "scta-glossaordinaria",
+      "work_id": "anonymous-glossa-ordinaria/scta-glossaordinaria",
+      "title": "Glossa ordinaria interlinearia",
+      "author": "Anonymous",
+      "author_id": "anonymous-glossa-ordinaria",
+      "url": "https://scta.info/resource/glossaordinaria",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/anonymous-glossa-ordinaria/works/scta-glossaordinaria/scta-research-reading/la-tei.xml",
+          "bytes": 50971,
+          "sha256": "0ce7d9fc02ae6cf228358a6d646460d78c5cc52e835756245bb3ba1595640663",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 15,
+          "total_components": 15,
+          "notes": "SCTA reading text, 15/15 source components in this language variant. Draft transcription; retained individual TEI grants. Latin assigned from reviewed transcription; no XML language declaration."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-NC-SA-4.0": 15
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/glossaordinaria?format=xml",
+      "raw_source_bytes": 50971,
+      "raw_source_sha256": "0ce7d9fc02ae6cf228358a6d646460d78c5cc52e835756245bb3ba1595640663",
+      "held_components": 0,
+      "total_components": 15,
+      "total_rendered_components": 15
+    },
+    {
+      "id": "p8h6b5",
+      "record_id": "scta-p8h6b5",
+      "work_id": "porphyry/scta-p8h6b5",
+      "title": "Isagoge (SCTA: Isogoge)",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "url": "https://scta.info/resource/P8h6b5",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/porphyry/works/scta-p8h6b5/scta-research-reading/la-tei.xml",
+          "bytes": 64649,
+          "sha256": "fa480defe11ae19374e7b5cb8364d31c7698809dd324fcb585186e2647dfcc0a",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 1,
+          "total_components": 1,
+          "notes": "SCTA reading text, 1/1 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-NC-SA-4.0": 1
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/P8h6b5?format=xml",
+      "raw_source_bytes": 64649,
+      "raw_source_sha256": "fa480defe11ae19374e7b5cb8364d31c7698809dd324fcb585186e2647dfcc0a",
+      "held_components": 0,
+      "total_components": 1,
+      "total_rendered_components": 1
+    },
+    {
+      "id": "ud1xh4",
+      "record_id": "scta-ud1xh4",
+      "work_id": "heinrich-bullinger/scta-ud1xh4",
+      "title": "Sermonum decades",
+      "author": "Heinrich Bullinger",
+      "author_id": "heinrich-bullinger",
+      "url": "https://scta.info/resource/UD1xh4",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "de-tei",
+          "language": "de",
+          "path": "authors/heinrich-bullinger/works/scta-ud1xh4/scta-research-reading/de-tei.xml",
+          "bytes": 242765,
+          "sha256": "5a42a570b41449793856d1458f686a0b6f9c55db75e453da7c23a70145ca2eb4",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 4,
+          "total_components": 50,
+          "notes": "SCTA reading text, 4/50 source components in this language variant. Draft transcription; retained individual TEI grants."
+        },
+        {
+          "variant": "en-tei",
+          "language": "en",
+          "path": "authors/heinrich-bullinger/works/scta-ud1xh4/scta-research-reading/en-tei.xml",
+          "bytes": 329368,
+          "sha256": "c05e1c96c127a0f8fedb753115683f7788dd10ea9dec6e8297d1d0b0230717c0",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 2,
+          "total_components": 50,
+          "notes": "SCTA reading text, 2/50 source components in this language variant. Draft transcription; retained individual TEI grants."
+        },
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/heinrich-bullinger/works/scta-ud1xh4/scta-research-reading/la-tei.xml",
+          "bytes": 4285948,
+          "sha256": "95e088e81e02a4d8ec68d92c9244133739b7225aade96ef4e8db29e85894f911",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 44,
+          "total_components": 50,
+          "notes": "SCTA reading text, 44/50 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-NC-SA-4.0": 50
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/UD1xh4?format=xml",
+      "raw_source_bytes": 4621135,
+      "raw_source_sha256": "e927b571c8f3f883170420f3c73ef4750139827120904979b27370c019205407",
+      "held_components": 0,
+      "total_components": 150,
+      "total_rendered_components": 50
+    },
+    {
+      "id": "zef3dd",
+      "record_id": "scta-zef3dd",
+      "work_id": "johann-gerhard/scta-zef3dd",
+      "title": "Loci Theologici",
+      "author": "Johann Gerhard",
+      "author_id": "johann-gerhard",
+      "url": "https://scta.info/resource/zef3dd",
+      "source": "scta-research-reading",
+      "collection": "scta-research-expansion",
+      "revision": "63167d63524d9b3913e9d940604723d6752b368c",
+      "receipt": "audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json",
+      "variants": [
+        {
+          "variant": "la-tei",
+          "language": "la",
+          "path": "authors/johann-gerhard/works/scta-zef3dd/scta-research-reading/la-tei.xml",
+          "bytes": 6042947,
+          "sha256": "93d38c8494a4a21770ad4d4f8a3ec374720c58ebc9437b64dd88a443b4de2e07",
+          "licence": "CC-BY-NC-SA-4.0",
+          "components": 64,
+          "total_components": 64,
+          "notes": "SCTA reading text, 64/64 source components in this language variant. Draft transcription; retained individual TEI grants."
+        }
+      ],
+      "licence_counts": {
+        "CC-BY-NC-SA-4.0": 64
+      },
+      "raw_source_url": "https://scta.info/api/corpus/v1/texts/zef3dd?format=xml",
+      "raw_source_bytes": 6042947,
+      "raw_source_sha256": "93d38c8494a4a21770ad4d4f8a3ec374720c58ebc9437b64dd88a443b4de2e07",
+      "held_components": 0,
+      "total_components": 64,
+      "total_rendered_components": 64
+    }
+  ]
 }

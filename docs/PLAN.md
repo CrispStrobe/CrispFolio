@@ -102,9 +102,6 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
 - **GRC-OCR-5**. Learn the [Greek and Latin word links](DESIGN.md#collections)
   again with `word_pairs.dart` when some ten more volumes are read, and compare
   with the figures there.
-- **GRC-OCR-6**. Rebuild the affected Latin packs of the Patrologia Graeca
-  with the next batch. Check the [opening lines below tables of contents](GREEK_OCR.md#what-becomes-of-it)
-  against the scans in both languages.
 
 ### Next verification
 
@@ -218,9 +215,17 @@ See [GREEK_OCR.md](GREEK_OCR.md): how to run, how to put together, what to check
     - Reprocess the Seville images of volume 2, part 2 of Cusanus’s 1514 *Opera*
       (Archive.org `ARes38417`). Find a scan of the *Excitationes*. Locate open
       transcriptions for further Cusanus editions, Baumgarten and Drey.
-    - Review the *Summa Halensis* CC BY-NC-ND notice and other held-back works
-      before inclusion. Extract the large BKV *Summa* editions and clean the OCR
-      before producing packs.
+    - Extend the SCTA review only to further newly available offline-enabled works.
+      The four missing SCTA works were published at `e2b1e049`; the seven remote
+      `scta-research-reading` works were audited from live XML and pinned at
+      `63167d63` (141 components, zero held; local `scta.g.dart` has 222 works), and
+      the *Summa Halensis* CC BY-NC-SA question is resolved. Continue BKV clearance
+      for the 150 pending EPUBs (28 Genoude Tertullian texts were published at
+      `0469c7f7`, 11 Schermann introductions at `2369e42c`; `bkv-de-loraison-dominicale-2`
+      is held for modern notes and the three Hörmann Epiphanius items for conflicting
+      authority records) and extract
+      the two cleared Aquinas *Summa* editions from BKV division HTML before
+      producing packs.
     - Review the recent editions behind Vetera Novis texts against the life-plus-70
       criterion in `tool/hf_clearance.json`. Check Dodds’ Proclus, Gauthier’s Aquinas,
       the Grottaferrata Lombard, Staats’ *Great Letter* and d’Alverny’s sermon.

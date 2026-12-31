@@ -522,7 +522,7 @@ const _scannedPacks =
 
 Uri _mirrored(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-  'ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2/$place',
+  '7440b7ea4558fa940815a134eae2671ed7df4e11/$place',
 );
 
 Future<ImportResult> _veteraNovis(PackInfo info, Work work, Loader fetch) async =>
@@ -572,7 +572,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = 'f6bef505cf1e977965a31dbbe545a1c726bb13e1';
+const _catalogCommit = '7440b7ea4558fa940815a134eae2671ed7df4e11';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -592,11 +592,19 @@ const _fathersCommit = '4a701d2e73bade7de82eb7f96dc2437e05d3f60a';
 /// Where the older translations are, as tool/early_tei.py makes them.
 const _earlyCommit = '0413d676b0af4fae0eb3368f0ed01cd016fb62a5';
 
+/// Inscriptions of Aphrodisias deposit mirrored in cstr/crispfolio-sources.
+const _aphrodisiasCommit = '2bad8847665253b6f98a8196359650604e5768e8';
+
+String _aphrodisiasRef(String filename) {
+  final match = RegExp(r'^iAph(\d{2})(\d+)\.xml$').firstMatch(filename)!;
+  return '${int.parse(match[1]!)}.${int.parse(match[2]!)}';
+}
+
 /// Where the translations from Wikisource are, as tool/wikisource_tei.py makes them.
 const _wikisourceCommit = '796a786921ee2cb6b55fd770e817606bccf7ab8a';
 
 /// Where the French translations from Wikisource are.
-const _wikisourceFrenchCommit = '03620ec7a9eb621d307d76c3dea92daadfe7c24a';
+const _wikisourceFrenchCommit = '7440b7ea4558fa940815a134eae2671ed7df4e11';
 
 // Pointed Sefaria editions and historical witnesses share a verified snapshot.
 const _historicalCorpusCommit = 'd11db1a9ffda71abe68f26daa5afb88e03022364';
@@ -752,6 +760,19 @@ Future<ImportResult> _philosophy(PackInfo info, Work work, Loader fetch) async =
     work.place.contains('/project-gutenberg/')
     ? importGutenberg(await fetch(_catalog(work.place)), info)
     : importOcr(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _earlyModern(PackInfo info, Work work, Loader fetch) async =>
+    work.place.endsWith('.xml')
+    ? importTei(await fetch(_catalog(work.place)), info, cited: true, headingsAbove: true)
+    : importGutenberg(await fetch(_catalog(work.place)), info);
+
+Future<ImportResult> _germanThought(PackInfo info, Work work, Loader fetch) async =>
+    work.place.endsWith('.xml')
+    ? importTei(await fetch(_catalog(work.place)), info, cited: true, headingsAbove: true)
+    : work.place.contains('/schleiermacher-ocr/') ||
+          work.place.contains('/schleiermacher-ocr-clean/')
+    ? importOcr(await fetch(_catalog(work.place)), info)
+    : importGutenberg(await fetch(_catalog(work.place)), info);
 
 /// Pages of Wikisource that an automatic translation into Italian has damaged, with their words and
 /// sentences restored after the scan of the volume. The README there says how.
@@ -929,6 +950,378 @@ final List<Collection> collections = [
     build: _philosophy,
   ),
   Collection(
+    id: 'political-philosophy',
+    title: 'Political philosophy in English',
+    about:
+        'Public-domain political thought from Machiavelli, Hobbes, Locke, Smith, Mill, Marx and '
+        'Engels, Paine and Wollstonecraft',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain texts from Project Gutenberg (PG License retained verbatim); provenance '
+        'and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works and translations are public domain.',
+      'Introductions and editorial notes in the PG editions remain as printed; references are '
+          'editorial, not aligned to modern critical editions.',
+      'All texts here are public domain in the US and EU/UK; see '
+          'cstr/crispfolio-sources/audit/political_philosophy_works.json.',
+    ],
+    build: _philosophy,
+  ),
+  Collection(
+    id: 'german-thought',
+    title: 'German thought, poetry and Middle High German',
+    about:
+        'German philosophy, poetry and theology: Kant, Schopenhauer, Nietzsche, Hartmann, Eucken, '
+        'Fechner, Wundt, Leibniz, Fichte, Schelling, Hegel, Herder, Schiller, Pufendorf, Dannhauer, '
+        'Bullinger, Brenz, Treviranus, Bucer, Selnecker, Hesshus, Goethe, Heine, Droste-Hülshoff, '
+        'Hölderlin, Mörike, Klopstock, Rückert, Storm, Fontane, Lessing, Marcus Aurelius, Descartes, Spengler, Tagore, Kandinsky, Hippel, Blumenbach, Bugenhagen, Herbart, Natorp, Wundt, Breuer, Freud, Bleuler, Kraepelin, Wernicke, Lipps, Hanslick, Haeckel, Scheffler, Liebermann, Deri, Andreas-Salomé, Bölsche, Garve, Humboldt, Funke, Max Weber, Tönnies, Steinthal, Mendelssohn, Mach, Helmholtz, Wilhelm von Humboldt, Diesterweg, Crosner, Omar al Raschid Bey, Huxley, Bode, Marx, Engels, Campe, Guts Muths, Jahn, Eiselen, Olearius, Algermann, Egger, Cramer, Koch, Heinroth, Hug, Oest, Ideler, Cundisius, Tuckermann, Machiavelli, Gomperz, Neumann, Hauff, Feuerbach, Mathilde Weber, Marbach, Kirchner, Selnecker, Rathenau, Anton Ulrich, Rochholz, Busch, Soldan, Heppe, Gurlitt, Wurzer, Huhnhäuser, Fabricius, Sonnemann, Günther, Niviandts, Bunyan, Barmführ, Blumauer, Krier, Bremscheid, Lindworsky, Kemmerich, Zell, Schröder, Gall, Johannes Müller, Busoni, Hedwig Dohm, Helene Lange, Henriette Goldschmidt, Kepler, Seiler, Fabricius, Schönaich, Schmidt, Modestinus, Wengeroff, Buschan, Dannemann, Moritz, Knigge, Einstein, Schubart, Rolfes, Hasak, Daniel Hofmann, Lippmann, Gräbner, Bücher, Göhre, Wettstein-Adelt, Houben, Holitscher, Diesel, Grimm, Mogk, Volz, Wustmann, Saltarino, Carus, Max Simon, Faraday, Meyer, Steinhausen, Burckhardt, Haupt, Andree, Sybel, Spiess, Hertwig, Hirschfeld, Bloch, Lyon, Oldenbourg, Kotz, Schultze, Nansen, Pahl, Darwin, Bronn, Mathilde Mann, Hedin, Maeterlinck, Oppeln-Bronikowski, Lütkemann, Emil Fischer, Bergmann, Cohn-Wiener, Lotze, Hamann, '
+        'Schleiermacher, Feuerbach, Strauß, Dilthey, Thomasius, Wolff, Lambert, Tetens, Spener, '
+        'Arndt, Scriver, Abraham a Sancta Clara, Löhe, Lavater, Swedenborg, Haeckel, Simmel, '
+        'Vischer, Humboldt, Fessler, Novalis, Angelus Silesius, Martin Luther and Middle High '
+        'German songbooks',
+    licence: 'CC-BY-NC-SA-4.0',
+    credit:
+        'Project Gutenberg e-texts (PG License retained verbatim), Deutsches Textarchiv TEI '
+        'editions (CC BY-SA 4.0, CC BY-SA 3.0, CC BY-SA 2.0, CC BY 4.0, CC BY-NC 3.0 DE, CC0 1.0 or public domain), BBAW/TELOTA Kant-Edition '
+        'Abt. I, Bd. 1 TEI (CC BY-NC-SA 4.0, Tier B), BBAW schleiermacher digital TEI '
+        '(CC BY-SA 4.0, Tier B), German Wikisource TEI editions and Internet Archive OCR '
+        'editions of Friedrich Schleiermacher (public-domain 19th-century editions, including '
+        'the located Dialektik and Glaubenslehre editions); provenance and clearance per work',
+    source:
+        'https://www.gutenberg.org, https://www.deutschestextarchiv.de, '
+        'https://github.com/telota/kant, https://schleiermacher-digital.de, '
+        'https://de.wikisource.org and https://archive.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying texts and editions are public domain.',
+      'Kant’s Kritik der reinen Vernunft is offered in its 1781 and 1787 editions, with his '
+          'Kritik der Urteilskraft, Kritik der praktischen Vernunft, Religion innerhalb der Grenzen '
+          'der bloßen Vernunft, the DTA first editions of the Allgemeine Naturgeschichte (1755) and '
+          'Über Pädagogik (1803), and shorter essays.',
+      'The Deutsches Textarchiv TEI files are kept verbatim with their DTA headers and '
+          'attribution. The DTA asks to be named as the creator of the electronic version and '
+          'states that pure plain-text versions are public domain; the TEI XML files are '
+          'CC BY-SA 4.0, CC BY-SA 3.0, CC BY-SA 2.0, CC BY 4.0, CC BY-NC 3.0 DE, CC0 1.0 or public domain per work.',
+      'Fourteen BBAW Kant-Edition TEI files from Abteilung I, Band 1 (11 works, including 3 '
+          'German translations of Latin dissertations) are mirrored from github.com/telota/kant '
+          'at commit 1ff6cc0 under CC BY-NC-SA 4.0. These are Tier B, download-only, and omitted '
+          'from store builds; the separate editorial apparatus files are not mirrored.',
+      'Forty-two BBAW schleiermacher digital TEI files — 22 lecture/transcript documents '
+          '(Aesthetics, Ethics 1805/06, Practical Theology 1821/22, Christian Ethics, Church '
+          'Statistics) and all 20 surviving Tageskalender years (1808–1811, 1817 travel report, '
+          '1820–1834) — are mirrored verbatim from schleiermacher-digital.de under CC BY-SA 4.0. '
+          'They are Tier B, share-alike, and omitted from store builds. Facsimile images are not '
+          'mirrored: the Tageskalender facsimiles are separately CC BY-NC-SA 3.0.',
+      'DTA first-edition TEI files for Fichte, Schelling, Hegel, Herder, Schiller and additional '
+          'Kant works are separate witnesses alongside the complete editions in idealism-edition '
+          'and Project Gutenberg.',
+      'Bullinger’s Haußbuoch and Leibniz’s language essay are DTA works under CC BY-NC 3.0 DE '
+          '(Tier B, non-commercial), kept as separate editions with attribution.',
+      'The Novalis PG volume contains Hymnen an die Nacht and the short prose essay Die '
+          'Christenheit oder Europa. No German prose fiction is included; Nietzsche’s Also sprach '
+          'Zarathustra is included as DTA-classified philosophy in literary prose.',
+      'Die alte Heidelberger Liederhandschrift is a complete German Wikisource transcription of '
+          'Franz Pfeiffer’s 1844 edition of the Middle High German songbook Cod. Pal. germ. 357.',
+      'The Codex Manesse selection contains 201 German Wikisource poem pages labelled '
+          '“(Mit aufgelösten Abbreviaturen)”; a second Codex Manesse work adds 1,210 further '
+          'expanded-letter poem pages marked “Mit aufgelösten Lettern” (1,411 distinct poems in '
+          'total). It is not the whole manuscript.',
+      'Thirty-three Friedrich Schleiermacher works are OCR of public-domain 19th-century editions '
+          'from the Internet Archive, including the 1799 Reden, the Hermeneutik und Kritik from '
+          'DTA, Monologen, Kurze Darstellung, Christliche Sitte, Praktische Theologie, Leben Jesu, '
+          'Psychologie, Aesthetik, Lehre vom Staat, Erziehungslehre and other philosophical works. '
+          'Seventeen keep raw OCR; sixteen added editions — all located Dialektik and '
+          'Glaubenslehre editions, including the 1839 Jonas Dialektik, the 1903 Halpern '
+          'Dialektik, the 1821/22 first Glaubenslehre, the 1828 Reutlingen reprint, the 1830/31 '
+          'second edition (Bd. 1 only), the 1835/36 third, 1842/43 fourth, 1861 fifth, 1884 '
+          'sixth and 1889 four-part editions, and the 1897 Hendel reprint — use a deterministic '
+          'reading-layer cleanup (modern umlauts/long s, Fraktur hyphen normalisation, removal of '
+          'page numbers and running headers). No OCR text is proofread and Fraktur errors remain.',
+    ],
+    build: _germanThought,
+  ),
+  Collection(
+    id: 'early-modern-thought',
+    title: 'Early modern philosophy and theology',
+    about:
+        'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther '
+        'from Project Gutenberg, plus 3605 early modern English theology and philosophy works '
+        'from EEBO-TCP (Hooker, Jewel, Andrewes, Perkins, Sibbes, Owen, Baxter, Bunyan, '
+        'Rutherford, Calvin, Bullinger, Bèze, Du Moulin, Knox, Penn, Fox, Harding, Luther, '
+        'Böhme, Bacon, Hobbes, Locke, Robert Leighton, Robert Rollock, Robert Southwell, '
+        'Francis de Sales, Edward Pococke, Hugh Binning, Ignatius of Loyola, Jean Taffin, '
+        'George Rust, John Trapp, Joseph Mede, Lewis Bayly, Juan de Valdés, Mary Cary, '
+        'Meric Casaubon, Thomas More, Robert Barclay, Ralph Cudworth, Richard Gilpin, '
+        'Pierre Viret, Pietro Martire Vermigli, Walter Marshall, William Dewsbury, Thomas Wilcox, '
+        'Zacharias Ursinus, John Howes, Matthew Mead, Richard Gardiner, Richard James, '
+        'Thomas Jekyll, John Floyd, John Gaule, Richard Cosin, Cipriano de Valera, '
+        'William Lucy, Charles Stanley Derby, Daniel Whitby, Edward Knott, Edward Norris '
+        'James Morice, James Owen, James Picton, Jean Gailhard, Joannes Fabricius and '
+        'Heinrich Cornelius Agrippa von Nettesheim, Leonardus Lessius, Pierre Charron, '
+        'Francis Boyle Shannon, Miguel de Luna, Anne Wyndham, Antonio Daza, Arthur Browne '
+        'Reginald Scot, Richard Culmer, Robert Abbot, Robert Butterfield, Alexander '
+        'Henderson, Edward Elton, William Morgan and many others), plus 21 additional public-domain '
+        'Project Gutenberg editions of Bunyan, Donne, Butler, Barclay, Derham, James I, '
+        'Frith, Campion, Carey, Doddridge, Duché, Berkeley, Hume, Spinoza, Hobbes and '
+        'Adam Smith',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain texts and translations from Project Gutenberg (PG License retained '
+        'verbatim) and EEBO-TCP TEI transcriptions from the Text Creation Partnership '
+        '(CC0 1.0); provenance and clearance per work',
+    source: 'https://www.gutenberg.org and https://github.com/textcreationpartnership',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works and translations are public domain.',
+      '3605 early modern English books come from EEBO-TCP (Text Creation Partnership) '
+          'TEI P5 files under CC0 1.0. They were discovered through the Christian Open Library '
+          'catalogue but fetched from the original Text Creation Partnership repositories; no '
+          'OCL copy is mirrored. The TEI headers, old spelling and transcription errors remain; '
+          'original page images are not mirrored.',
+      'The collection mixes original-language texts (French, Latin, English) with English '
+          'translations; each work states its source edition, tradition, subject and translator.',
+      'All texts here are public domain or CC0 in the US and EU/UK; see '
+          'cstr/crispfolio-sources/audit/early_modern_works.json.',
+    ],
+    build: _earlyModern,
+  ),
+  Collection(
+    id: 'camena',
+    title: 'CAMENA Neo-Latin texts',
+    about:
+        '1,508 Latin works from the CAMENA project (Heidelberg / Mannheim): poetry, history, '
+        'politics, letters, dictionaries and handbooks of the 15th–18th centuries',
+    licence: 'CC-BY-SA-4.0',
+    credit:
+        'CAMENA – Corpus Automatum Multiplex Electorum Neolatinitatis Auctorum, Heidelberg '
+        'University and University of Mannheim; XML archive by Neven Jovanović; CC BY-SA 4.0',
+    source: 'https://github.com/nevenjovanovic/camena-neolatinlit',
+    notes: const [
+      'Tier B (share-alike): downloadable only, omitted from store builds.',
+      '1,508 substantive texts from 1,751 TEI P4 XML files; front/back/index fragments and '
+          'files under 300 words are left out. Original spelling and transcription errors remain.',
+      'The TEI P4 XML files are mirrored verbatim in cstr/crispfolio-sources; the source page '
+          'images and the original CAMENA web interface are not mirrored. Attribution and '
+          'share-alike terms from the repository LICENSE.md apply.',
+    ],
+    build: (info, work, fetch) async =>
+        importTei(await fetch.xml(_catalog(work.place)), info, cited: true, headingsAbove: true),
+  ),
+  Collection(
+    id: 'ittb',
+    title: 'Index Thomisticus Treebank',
+    about:
+        'Annotated Latin of Thomas Aquinas: 26,977 sentences and 450,517 tokens from the '
+        'Index Thomisticus Treebank, with lemmas, morphology, syntax and dependency heads',
+    licence: 'CC-BY-NC-SA-3.0',
+    credit:
+        'Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore (Marco '
+        'Passarotti, Daniel Zeman, Berta González Saavedra, Flavio Massimiliano Cecchini); '
+        'Universal Dependencies release r2.19; CC BY-NC-SA 3.0',
+    source: 'https://github.com/UniversalDependencies/UD_Latin-ITTB',
+    notes: const [
+      'Tier B (non-commercial share-alike): download-only, omitted from store builds.',
+      'Three official UD files: development and test sets (first 4,202 sentences of the Summa '
+          'contra Gentiles) and the training set (remaining Summa contra Gentiles and the '
+          'concordances of forma).',
+      'Annotated treebank text, not a critical edition; UD conversion conventions and occasional '
+          'annotation errors remain.',
+      'All three CoNLL-U source files are mirrored verbatim in cstr/crispfolio-sources.',
+    ],
+    build: (info, work, fetch) async => importConllu(
+      info,
+      [await fetch(_catalog(work.place))],
+      names: const ['ittb'],
+      preserveSentIds: true,
+    ),
+  ),
+  Collection(
+    id: 'ud',
+    title: 'Universal Dependencies: Latin and Greek treebanks',
+    about:
+        'Seven annotated treebanks from the Universal Dependencies r2.19 release: Perseus, '
+        'PROIEL and late-antique Latin, Dante Latin, Perseus and PROIEL Greek, and PTNK New '
+        'Testament Greek, with lemmas, morphology, syntax and dependency heads',
+    licence: 'CC-BY-NC-SA-3.0',
+    credit:
+        'Universal Dependencies r2.19 (Perseus, PROIEL, LLCT, UDante and PTNK projects); '
+        'individual work licences are CC BY-NC-SA 2.5/3.0 or CC BY-SA 4.0',
+    source: 'https://github.com/UniversalDependencies',
+    notes: const [
+      'Tier B (non-commercial and/or share-alike): download-only, omitted from store builds.',
+      'Seven official UD r2.19 treebanks; all files preserve lemmas, part of speech, morphology, '
+          'syntax and dependency heads, with the release annotation conventions.',
+      'Classical and late-antique literary texts; the CoNLL-U files are mirrored verbatim in '
+          'cstr/crispfolio-sources under ud/<repository>/<file>.',
+    ],
+    build: (info, work, fetch) async {
+      final parts = work.place.split('|');
+      final repo = parts[0];
+      final files = parts[2].split(',');
+      final texts = await fetch.all([for (final file in files) _catalog('ud/$repo/$file')]);
+      return importConllu(
+        info,
+        texts,
+        names: [for (final file in files) file.split('-ud-').last.replaceAll('.conllu', '')],
+      );
+    },
+  ),
+  Collection(
+    id: 'classical-history',
+    title: 'Greek and Roman history in English',
+    about:
+        'Public-domain English translations of Josephus, Ammianus Marcellinus, Polybius, '
+        'Strabo, Livy and Tacitus from Project Gutenberg',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Project Gutenberg e-texts, with translations by William Whiston, C. D. Yonge, '
+        'Evelyn S. Shuckburgh, H. C. Hamilton and W. Falconer, Daniel Spillan, Cyrus R. '
+        'Edmonds and Thomas Gordon; PG License retained verbatim',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with the Project Gutenberg License; the '
+          'underlying translations are public domain in the US and EU/UK (translators died '
+          'before 1956; editions appeared before 1931).',
+      'The 14 texts are mirrored in cstr/crispfolio-sources; see '
+          'audit/classical_history_works.json.',
+    ],
+    build: (info, work, fetch) async => importGutenberg(await fetch(_catalog(work.place)), info),
+  ),
+  Collection(
+    id: 'christian-commentaries',
+    title: 'Biblical commentaries and expositions',
+    about:
+        'Public-domain English expositions of Scripture: 116 works — Expositor’s Bible volumes, '
+        'classic commentaries and biblical-history studies by Dods, Blaikie, Chadwick, Findlay, '
+        'Farrar, Bennett, Ball, Cox, Denney, Edwards, Gibson, Burton, Gore, Alexander, Maclaren, '
+        'Horton, Kellogg, Maclear, Maurice, Meyer, Milligan, Moule, Plummer, Rainy, Skinner, '
+        'George Adam Smith, Stokes, Watson, Lightfoot, Newton, Tyndale, Wellhausen, Spurgeon, '
+        'MacRory, Mackintosh, Luther, Machen, Barton, Cheyne, Conway, Cowles, Oesterley, '
+        'Hurlbut, Hodges, Gordon, Pullan, Robertson, Maunder, Pinches, George Smith, Stanton, '
+        'Hudson Taylor, Bacon, A. L. O. E., Gaebelein, Johns, Tweedie, Macduff, Lyman Abbott, '
+        'Thomas Pelham Dale, John Boys, Andrew Harper, George Foot Moore, Louis Ginzberg, '
+        'Robert Cleaver Chapman, S. Baring-Gould, Sylvester Bliss, Walter Richard Cassels, '
+        'John Edgar McFadyen, Isaac Landman and William E. Barton',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain English biblical commentaries from Project Gutenberg (PG License '
+        'retained verbatim); provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying commentaries are public domain in the US and EU/UK (authors died before '
+          '1956; selected editions appeared before 1931).',
+      'The collection is chiefly the Expositor’s Bible series (1880s–1900s), with additional '
+          'commentaries and expositions by Andrew Harper, George Foot Moore, Louis Ginzberg, Robert '
+          'Cleaver Chapman, S. Baring-Gould, Sylvester Bliss, John Edgar McFadyen, Isaac Landman '
+          'and William E. Barton.',
+      'The commentary text is historical exposition, not a modern critical edition; references '
+          'and notes are those of the printed PG source editions.',
+      'See cstr/crispfolio-sources/audit/commentary_works.json.',
+    ],
+    build: _philosophy,
+  ),
+  Collection(
+    id: 'christian-sermons',
+    title: 'Christian sermons and addresses',
+    about:
+        'Public-domain English sermons and addresses: 150 works from Project Gutenberg by '
+        'Charles Kingsley, C. H. Spurgeon, D. L. Moody, Alexander Whyte, George MacDonald, '
+        'John Henry Newman, J. B. Lightfoot, Isaac Barrow, Hugh Latimer, Martin Luther, '
+        'John Wesley, Richard Hurd, W. G. T. Shedd, Phillips Brooks, Thomas Arnold, Joseph '
+        'Butler, John Keble, J. H. Jowett, Hugh Binning, John Bunyan, George Whitefield, '
+        'Henry Drummond, Henry Van Dyke, Henry Ward Beecher, Henry Alford, Edward Hoare, '
+        'C. J. Vaughan, S. Baring-Gould, T. De Witt Talmage, Thomas Guthrie, Theodore Parker, '
+        'Aelfric, the Paulist Fathers, Francis Asbury Baker, Frederick Temple, George Jackson, '
+        'Henry Wace, J. Wilbur Chapman, James Stalker, John Percival, John William Burgon, '
+        'Robert Hugh Benson, Andrew Snape, Daniel Defoe, E. H. Chapin, Francis Greenwood '
+        'Peabody, Francis J. Grimké, Henry Benjamin Whipple, Isaac Watts, James Baldwin '
+        'Brown, James Slade, James Walker, John Brown, John Stoughton, John Tulloch, Lyman '
+        'Hotchkiss Atwater, Mark Hopkins, Minot J. Savage, Nathan Perkins, Newell Dwight '
+        'Hillis, Robert Cushman, Robert Louis Stevenson, William Bengo\' Collyer, William '
+        'Dealtry, William Jennings Bryan, William Morley Punshon, William Osler, William Penn, '
+        'H. J. Wilmot-Buxton, Arthur F. Winnington Ingram, Charles Beard, Frederic Rowland '
+        'Marvin, Charles Edward Jefferson, Charles Reynolds Brown, Daniel Alexander Payne, '
+        'Edward Meyrick Goulburn, Francis Aidan Gasquet, H. C. Beeching, John Codman, John '
+        'Bovee Dods, Joseph Holden Pott, Norman Maclean, Philip H. Wicksteed, Ezra S. Gannett, '
+        'C. A. Bartol, William Henry Furness, George Tybout Purves, Joseph F. Smith, Mary Baker '
+        'Eddy, B. H. Roberts, Booker T. Washington, Albert Parker Fitch, Emilius Bayley, John '
+        'Philip Newman and Richard De Courcy',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain English sermons and addresses from Project Gutenberg (PG License '
+        'retained verbatim); provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying sermons and addresses are public domain in the US and EU/UK (authors, '
+          'translators and editors died before 1956; selected editions appeared before 1931).',
+      'The collection spans Anglican, Puritan, Presbyterian, Methodist, Lutheran, Reformed, '
+          'Baptist and Congregational preaching from the sixteenth to the early twentieth '
+          'century.',
+      'The sermon text is historical, not a modern critical edition; introductions, notes and '
+          'references are those of the printed PG source editions.',
+      'See cstr/crispfolio-sources/audit/sermon_works.json.',
+    ],
+    build: _philosophy,
+  ),
+  Collection(
+    id: 'christian-theology',
+    title: 'Christian theology and devotion',
+    about:
+        'Public-domain Christian theology, devotion and church history: 184 Project Gutenberg '
+        'works by cleared authors including B. H. Roberts, Charles Henry Mackintosh, Daniel '
+        'Defoe, Edward Hoare, Henry Drummond, John Wesley, Mary Baker Eddy, S. Baring-Gould, '
+        'Walter Richard Cassels, Booker T. Washington, Charles Kingsley, Francis Aidan Gasquet, '
+        'Jesse Lyman Hurlbut, John Stoughton and John Henry Newman',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain Christian theology and devotion from Project Gutenberg (PG License '
+        'retained verbatim); provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works are public domain in the US and EU/UK (authors died before 1956; '
+          'selected editions appeared before 1931).',
+      'Works were discovered through the Christian Open Library catalogue but fetched from '
+          'Project Gutenberg; no OCL files or catalogue rows are mirrored.',
+      'Authors were restricted to authors already verified in existing CrispFolio PG '
+          'snapshots; each PG header was checked and any translator, editor or contributor '
+          'credit had to name a person with a verified death date of 1955 or earlier.',
+      'See cstr/crispfolio-sources/audit/theology_works.json.',
+    ],
+    build: _philosophy,
+  ),
+  Collection(
+    id: 'philosophy-gutenberg',
+    title: 'Philosophy and moral thought from Project Gutenberg',
+    about:
+        'Public-domain philosophy, moral and political thought: 30 Project Gutenberg works by '
+        'Francis Bacon, George Berkeley, René Descartes, Richard Hurd, David Hume, John Locke, '
+        'John Stuart Mill, Adam Smith, Thomas Hobbes, Voltaire, Robert Louis Stevenson, '
+        'John Brown and Charles Kingsley',
+    licence: 'LicenseRef-Public-Domain',
+    credit:
+        'Public-domain philosophy and moral thought from Project Gutenberg (PG License retained '
+        'verbatim); provenance and clearance per work',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
+          'underlying works and translations are public domain in the US and EU/UK (authors died '
+          'before 1956; selected editions appeared before 1931).',
+      'Works were discovered through the Christian Open Library catalogue but fetched from '
+          'Project Gutenberg; no OCL files or catalogue rows are mirrored.',
+      'Authors were restricted to authors already verified in existing CrispFolio PG snapshots; '
+          'editor, translator and contributor credits were accepted only for named people with a '
+          'verified death date of 1955 or earlier. Duplicate Mill editions were skipped.',
+      'See cstr/crispfolio-sources/audit/philosophy_gutenberg_works.json.',
+    ],
+    build: _philosophy,
+  ),
+  Collection(
     id: 'aristotle',
     title: 'Aristotle: complete works',
     about:
@@ -977,7 +1370,7 @@ final List<Collection> collections = [
     licence: 'CC-BY-SA-4.0',
     credit: _perseus,
     source: 'https://github.com/PerseusDL/canonical-latinLit',
-    build: _cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
+    build: _cts('PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a'),
   ),
   Collection(
     id: 'first1k',
@@ -1474,7 +1867,9 @@ final List<Collection> collections = [
     title: 'Ancient and Medieval Works in French (Wikisource)',
     about:
         'Older translations of Plato, Aristotle, Xenophon, Plutarch’s Lives, Herodotus, Homer, the Greek dramatists, Plotinus, '
-        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others',
+        'Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, the Qur’an, Ibn Battuta, the Rigveda, the Edda and others, with '
+        'manuscript transcriptions and editions including Porete’s Mirouer des simples ames, La Coche, the Livre des esperitz, '
+        'the Chanson de Roland and La Grivoise du temps',
     licence: 'LicenseRef-Public-Domain',
     credit: 'The volunteers of the French Wikisource; divided and numbered for this program',
     source: 'https://fr.wikisource.org',
@@ -1484,6 +1879,21 @@ final List<Collection> collections = [
       'p1, p2 are paragraphs, counted by the program; 38b, 38c are the parts of a long passage 38; c1, c2 are chapters of '
           'the translation where the original is cited by other numbers.',
       'Of Couat’s Marcus Aurelius only the first ten books are here: nobody has yet compared the last two with the print.',
+      'Marguerite Porete’s Mirouer des simples ames is the Middle French original, from Chantilly, Musée Condé, Ms 157; '
+          'its table of contents and chapter rubrics are kept, while modern editorial comments and marginal notes are left out.',
+      'Marguerite de Navarre’s La Coche is from Chantilly, Musée Condé, Ms 522 (1542); its sections are the manuscript folios '
+          '2r–45v and verse lines are kept with line breaks.',
+      'The anonymous Livre des esperitz is from Cambridge, Trinity College, MS O.8.29 (mid-15th century); its eight sections '
+          'are the scan pages p1–p8.',
+      'The Chanson de Roland (MS Oxford) has mixed Wikisource proofreading: 65 pages at level 3 and 78 pages at level 1; '
+          'errors and unverified readings remain.',
+      'La Grivoise du temps ou la Charoloise is an 18th-century manuscript dated 1747, added for manuscript coverage; '
+          'its transcription is at Wikisource level 3 throughout.',
+      'Villard de Honnecourt’s Carnet is only a plate-list finding aid: 66 modern editorial captions are included, but the '
+          'manuscript drawings and Old French captions are not transcribed.',
+      'Vitae sanctorum (Clermont MS 149) is partial: only pages 9–19 transcribed on Latin Wikisource are included '
+          '(11 of 402 pages); the rest is untranscribed.',
+      'Le langaige du Bresil (BnF fr. 24269, c. 1540) is a short French-Tupi vocabulary; its three sections are folios 53r–54r.',
     ],
     build: (info, work, fetch) async => importTei(
       await fetch(
@@ -1514,6 +1924,35 @@ final List<Collection> collections = [
       return importEpidoc([
         for (final (i, n) in numbers.indexed)
           (ref: n, source: sources[i], heading: inscriptionHeading(sources[i])),
+      ], info);
+    },
+  ),
+  Collection(
+    id: 'aphrodisias',
+    title: 'Inscriptions of Aphrodisias',
+    about:
+        '1,505 Greek and Latin inscriptions from Aphrodisias in Caria (IAph2007), with the '
+        'EpiDoc editions of Joyce Reynolds, Charlotte Roueché and Gabriel Bodard',
+    licence: 'CC-BY-4.0',
+    credit:
+        'Joyce Reynolds, Charlotte Roueché and Gabriel Bodard, Inscriptions of Aphrodisias '
+        '(2007), King’s College London; CC BY 4.0 deposit / CC BY 2.5 XML notices',
+    source: 'https://doi.org/10.18742/28256156',
+    notes: const [
+      '`supplied:yes` finds text that the editors restored.',
+      'The corpus has 1,505 EpiDoc files; files without legible words are skipped by the importer.',
+    ],
+    build: (info, work, fetch) async {
+      final entries = await fetch.zipEntries(
+        Uri.parse(
+          'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_aphrodisiasCommit/aphrodisias/IAph2007inscriptionsXML.zip',
+        ),
+        '.xml',
+      );
+      return importEpidoc([
+        for (final (name, source) in entries)
+          if (RegExp(r'^iAph\d+\.xml$').hasMatch(name))
+            (ref: _aphrodisiasRef(name), source: source, heading: inscriptionHeading(source)),
       ], info);
     },
   ),
@@ -1650,7 +2089,8 @@ final List<Collection> collections = [
     title: 'Public-domain theology and classics',
     about:
         'Aquinas, Boethius, Bernard of Clairvaux, Thomas à Kempis, Julian of Norwich, Benedict, '
-        'Jacobus de Voragine and Nicholas of Cusa in audited public-domain editions',
+        'Jacobus de Voragine, Nicholas of Cusa and Church Fathers from the Bibliothek der '
+        'Kirchenväter (Ambrose, Athanasius, Augustine and others) in audited public-domain editions',
     licence: 'LicenseRef-Public-Domain',
     credit:
         'Audited public-domain editions: Archive.org scans, Bibliothek der Kirchenväter and '
@@ -1659,7 +2099,8 @@ final List<Collection> collections = [
     notes: const [
       'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
           'underlying translations and editions are public domain.',
-      'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source.',
+      'BKV texts are converted from the BKV EPUB; BKV asks users to cite the source. Page numbers, '
+          'chapter headings and endnotes are kept as marks.',
       'OCR transcriptions and older translations: quality varies and the text is not proofread.',
     ],
     packs: (

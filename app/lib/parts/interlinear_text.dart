@@ -197,6 +197,9 @@ class InterlinearText extends StatelessWidget {
       append(TextSpan(text: rendered.isEmpty ? '–' : rendered));
     } else {
       final after = other.layer('after')!;
+      final scoreReader = (scoreColors || scoreLabels)
+          ? WordScoreReader.of(other, pack.info.id)
+          : null;
       for (final (i, token) in unit.words.indexed) {
         if (i > 0) {
           final prev = unit.words[i - 1];
@@ -210,7 +213,7 @@ class InterlinearText extends StatelessWidget {
             ),
           );
         }
-        final score = WordScore.read(other, token, pack.info.id);
+        final score = scoreReader?.read(token);
         final start = length;
         append(
           TextSpan(

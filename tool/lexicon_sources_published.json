@@ -1,0 +1,123 @@
+{
+  "revision": "f9a556d7cf5f14362ed8abddcf1bb18b718fc3ef",
+  "parent": "454ddede3ed41108e05168ff7a8b7583824e3345",
+  "checked": "2026-12-31",
+  "files": {
+    "lexicons/a/abbott-smith/README.md": {
+      "bytes": 4416,
+      "sha256": "8c67a8c904d8cbf2b66a9a6eaaed19cc5462b24edec3dc07ee689d30140f2c59"
+    },
+    "lexicons/a/abbott-smith/abbott-smith.tei.xml": {
+      "bytes": 5698817,
+      "sha256": "99821bee411626b4aa3e674040297b54b267eff86cb4f9b7ef69a8bdb18b6f90"
+    },
+    "lexicons/a/abbott-smith/metadata.json": {
+      "bytes": 732,
+      "sha256": "f70494dcc237a45a513c45b5b66de9eae183cd4431f81eadb3002708170879a4"
+    },
+    "lexicons/a/elyot-1538/A21313.xml": {
+      "bytes": 4289921,
+      "sha256": "b2b6b3eecc22041770e30b8156306e84b1ea9f74ed22364468385815ee4919dc"
+    },
+    "lexicons/a/elyot-1538/metadata.json": {
+      "bytes": 664,
+      "sha256": "a6abadf45ccf7d08c73d470e7e26ecb6a09a84f34380e25adefc2023184125c7"
+    },
+    "lexicons/a/hebrew-strong/HebrewStrong.xml": {
+      "bytes": 2749042,
+      "sha256": "a628f4f89f8bdaf2483fd3faf1abc8653cc6717758dfc9f24beb7571d9bdd0c4"
+    },
+    "lexicons/a/hebrew-strong/README.md": {
+      "bytes": 2503,
+      "sha256": "9a129c25674387c494571c3828aa3a8eb78459c165e275c313ae26994ce8ff22"
+    },
+    "lexicons/a/hebrew-strong/metadata.json": {
+      "bytes": 649,
+      "sha256": "f32827d79bca5d83396add381200ebfd1dab11bebdcc0eee1568f512a54e6801"
+    },
+    "lexicons/a/jastrow/Jastrow-1903-collated.xml": {
+      "bytes": 22927862,
+      "sha256": "9c12ece49ea8f8d7754721e13d7ba24df76615d19f71c5af393fc4a04a6b2afe"
+    },
+    "lexicons/a/jastrow/Jastrow-1903.xml": {
+      "bytes": 22927222,
+      "sha256": "055800054db19571724b0ab17f2069bb1be919237374f95ddf82d1b5fb98bf2b"
+    },
+    "lexicons/a/jastrow/README.md": {
+      "bytes": 6562,
+      "sha256": "e59e35eb18ee2afa3dc2e59b90e425f8a165127b94fc84521da3f38f81058204"
+    },
+    "lexicons/a/jastrow/collation.json": {
+      "bytes": 2546,
+      "sha256": "58cbd41c414d9701b3e6e925d7742b3c17b0e7ab26f9922c4500065a15dd4790"
+    },
+    "lexicons/a/jastrow/metadata.json": {
+      "bytes": 1835,
+      "sha256": "3f526e22a12dc6adc0dbac1a62b876712777c7fbc32584ae9de182ffd5ff1b28"
+    },
+    "lexicons/a/sophocles/README.md": {
+      "bytes": 4272,
+      "sha256": "54dae96a330d77cf1fc3adbfb1e9748157883723efad2bf6dd7c562a670110df"
+    },
+    "lexicons/a/sophocles/SOURCES_README.md": {
+      "bytes": 4336,
+      "sha256": "9ede659bab18354ec4cd77f937f66db6c65a0e1519afc30ce40d02d82407f7b1"
+    },
+    "lexicons/a/sophocles/Sophocles.json": {
+      "bytes": 9631282,
+      "sha256": "b920350c59ed427e393c8bd40b5902e95e6f3fe72c52e5bc417bc4071363a9f8"
+    },
+    "lexicons/a/sophocles/metadata.json": {
+      "bytes": 1194,
+      "sha256": "676fed22a3a59e8a908469e10a462f536861a4e55f256144113680cacb459ed7"
+    },
+    "lexicons/a/thayer-grc/README.md": {
+      "bytes": 2521,
+      "sha256": "bc1dea427d632875c0e3d7d23717b060908a9d70f233633bef9f93d38578178a"
+    },
+    "lexicons/a/thayer-grc/metadata.json": {
+      "bytes": 848,
+      "sha256": "5a81c08bf275647bb99a4cb23338490c83a000b14d62c7e4e6c299ecdbcf1a60"
+    },
+    "lexicons/a/thayer-grc/thayer_lexicon.jsonl": {
+      "bytes": 15789792,
+      "sha256": "837eceefc48f1a05b0f6aa031214c4c675536f3e4bfa0ea2b00dae1c22675526"
+    },
+    "lexicons/b/autenrieth/metadata.json": {
+      "bytes": 936,
+      "sha256": "b801bf9f6bf50f299d35b3487486bca530c7f5bb7a48294810b9fecfe54bc44a"
+    },
+    "lexicons/b/autenrieth/uautenrieth.xml": {
+      "bytes": 4286227,
+      "sha256": "c08cd0fc2880328ae82bf04c9f62d7bec4cc39b63f7c2ec26a4bb0ef3c27e960"
+    },
+    "lexicons/b/elementary-lewis/README.md": {
+      "bytes": 705,
+      "sha256": "11f2e61a2514e75979798e42e75a449d8cf189340ebd0eeacc95235c3c352635"
+    },
+    "lexicons/b/elementary-lewis/elementary-lewis.xml": {
+      "bytes": 14537285,
+      "sha256": "f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e"
+    },
+    "lexicons/b/elementary-lewis/metadata.json": {
+      "bytes": 699,
+      "sha256": "64cd9384eaaaf271324c9ff139d4a16d1a274a9eab23cc59825a1012ed653c45"
+    },
+    "lexicons/b/ramminger-nlw/NLW.ttl": {
+      "bytes": 45793720,
+      "sha256": "e9a6eff5cf0da081c620778bdb3812a059c872e66ac8d6c4a24de302248f640b"
+    },
+    "lexicons/b/ramminger-nlw/README.md": {
+      "bytes": 996,
+      "sha256": "036ab6b663e0b890d7760c74c35eafadf3123ce2191435325bd510f1177a9b36"
+    },
+    "lexicons/b/ramminger-nlw/metadata.json": {
+      "bytes": 1304,
+      "sha256": "cf6d4cdf9715f680fff33f273231685e613a9f9e2b403b02dafabad5052e897d"
+    },
+    "lexicons/b/ramminger-nlw/nlw.jsonl": {
+      "bytes": 4639845,
+      "sha256": "ea57297575add3921c85a19b711ad7adafdf9dba2abd1f98fbbbf67339c228f9"
+    }
+  }
+}

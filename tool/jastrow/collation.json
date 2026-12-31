@@ -1,0 +1,53 @@
+{
+  "checked": "2026-12-31",
+  "source_xml_sha256": "055800054db19571724b0ab17f2069bb1be919237374f95ddf82d1b5fb98bf2b",
+  "print_edition": "Marcus Jastrow, A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature (London: Luzac, 1903)",
+  "print_scans": {
+    "volume_1": "https://archive.org/details/dictionaryoftarg01jastuoft",
+    "volume_2": "https://archive.org/details/dictionaryoftarg02jastuoft"
+  },
+  "entries": [
+    {
+      "rid": "A01175",
+      "degree": "verified_equivalence",
+      "page": "45",
+      "finding": "London 1903 print carries the equivalence אידרעא = אדרעא; the Sefaria xr field matches."
+    },
+    {
+      "rid": "A01345",
+      "degree": "verified_equivalence",
+      "page": "51",
+      "finding": "London 1903 print carries the equivalence אימנון = המנון; the Sefaria xr field matches."
+    },
+    {
+      "rid": "H00049",
+      "degree": "definition_recovered",
+      "page": "418",
+      "finding": "The printed entry defines the proper name; Sefaria's sense was empty.",
+      "definition": "Hăbay. Yeb. 115ᵇ bot. (a name of frequent occurrence in Mahuza). — B. Kam. 72ᵃ Ms. M. (ed. חביבי); Erub. 57ᵃ Ms. M. (ed. חֲנִינָא).",
+      "collation_note": "London 1903 print, p. 418: definition added from the scan; printer's citations preserved."
+    },
+    {
+      "rid": "P01112",
+      "degree": "print_bare_heading",
+      "page": "1102",
+      "finding": "The printed entry gives only the headword pair עצורי, עצרי without a gloss; no definition was manufactured.",
+      "collation_note": "London 1903 print, p. 1102: the printed entry has only the headword pair without a gloss."
+    },
+    {
+      "rid": "Q00078",
+      "degree": "definition_recovered",
+      "page": "774-775",
+      "finding": "The printed entry defines the word and continues across pages 774-775; Sefaria's sense was empty.",
+      "definition": "(μέλαν, τό) black pigment, ink. — Pl. פִּגְמִינִין. Gen. R. s. 1; Yalk. Num. 766; Y'lamd. to Num. XXIII, 9.",
+      "collation_note": "London 1903 print, pp. 774–775: definition and citations recovered from the scan."
+    },
+    {
+      "rid": "U00622",
+      "degree": "print_bare_heading",
+      "page": "1545",
+      "finding": "The printed entry gives only the headword pair שחון, שחן without a gloss; no definition was manufactured.",
+      "collation_note": "London 1903 print, p. 1545: the printed entry has only the headword pair without a gloss."
+    }
+  ]
+}

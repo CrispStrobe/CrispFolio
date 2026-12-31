@@ -1326,6 +1326,106 @@ def philosophy_translations():
                   w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
+def german_thought():
+    data = json.loads(read(HERE + '/tool/german_thought_works.json'))
+    for w in data['works']:
+        yield row('german-thought.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+    manuscripts = json.loads(read(HERE + '/tool/wikisource_manuscripts_works.json'))
+    for w in manuscripts['works']:
+        if w['mirror_path'].startswith('wikisource-de/'):
+            yield row('german-thought.' + w['id'].split('.', 1)[-1], w['language'], w['bytes'],
+                      w['author'], w['title'], w.get('edition_title') or '', w['mirror_path'],
+                      w['licence'], w['credit'])
+
+
+def political_philosophy():
+    data = json.loads(read(HERE + '/tool/political_philosophy_works.json'))
+    for w in data['works']:
+        yield row('political-philosophy.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def early_modern_thought():
+    data = json.loads(read(HERE + '/tool/early_modern_works.json'))
+    for w in data['works']:
+        yield row('early-modern-thought.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def camena():
+    data = json.loads(read(HERE + '/tool/camena_works.json'))
+    for w in data['works']:
+        yield row('camena.' + w['id'], w['language'], w['bytes'], w['author'], w['title'],
+                  w.get('edition') or '', w.get('mirror_path') or w['path'],
+                  w.get('licence') or '', group=w.get('section') or '')
+
+
+def aphrodisias():
+    data = json.loads(read(HERE + '/tool/aphrodisias_works.json'))
+    for w in data['works']:
+        yield row('aphrodisias.' + w['id'], w['language'], w['bytes'], w['author'], w['title'],
+                  w.get('edition') or '', 'zip', w['licence'], w['credit'])
+
+
+def ittb():
+    data = json.loads(read(HERE + '/tool/ittb_works.json'))
+    for w in data['works']:
+        yield row('ittb.' + w['id'], w.get('language', 'la'), w['bytes'], data['author'], w['title'],
+                  w.get('edition') or '', w.get('mirror_path') or w['path'], data['licence'],
+                  w.get('credit') or
+                  'Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore; '
+                  'CC BY-NC-SA 3.0')
+
+
+def ud_treebanks():
+    data = json.loads(read(HERE + '/tool/ud_treebanks.json'))
+    for w in data['works']:
+        files = ','.join(f['name'] for f in w['files'])
+        edition = (f"UD r2.19 · {len(w['files'])} files · {w['sentences']:,} sentences, "
+                   f"{w['tokens']:,} tokens · {w['description']}")
+        yield row('ud.' + w['id'], w['language'], sum(f['bytes'] for f in w['files']),
+                  w['author'], w['title'], edition,
+                  f"{w['repo']}|{w['commit']}|{files}", w['licence'],
+                  f"{w['author']}; Universal Dependencies r2.19; {w['licence']}")
+
+
+def classical_history():
+    data = json.loads(read(HERE + '/tool/classical_history_works.json'))
+    for w in data['works']:
+        yield row('classical-history.' + w['id'], w['language'], w['bytes'],
+                  w['author'], w['title'], w.get('edition_title') or '',
+                  w['mirror_path'], w['licence'], w['credit'])
+
+
+def christian_commentaries():
+    data = json.loads(read(HERE + '/tool/commentary_works.json'))
+    for w in data['works']:
+        yield row('christian-commentaries.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def christian_sermons():
+    data = json.loads(read(HERE + '/tool/sermon_works.json'))
+    for w in data['works']:
+        yield row('christian-sermons.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def christian_theology():
+    data = json.loads(read(HERE + '/tool/theology_works.json'))
+    for w in data['works']:
+        yield row('christian-theology.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
+def philosophy_gutenberg():
+    data = json.loads(read(HERE + '/tool/philosophy_gutenberg_works.json'))
+    for w in data['works']:
+        yield row('philosophy-gutenberg.' + w['id'], w['language'], w['bytes'], w['author'],
+                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+
+
 def hq_editions(name):
     # The generator also runs under python -I, without tool/ on sys.path.
     return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
@@ -1341,8 +1441,20 @@ COLLECTIONS = {
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
+    'political-philosophy': political_philosophy,
+    'german-thought': german_thought,
+    'early-modern-thought': early_modern_thought,
+    'camena': camena,
+    'aphrodisias': aphrodisias,
+    'ittb': ittb,
+    'ud': ud_treebanks,
+    'classical-history': classical_history,
+    'christian-commentaries': christian_commentaries,
+    'christian-sermons': christian_sermons,
+    'christian-theology': christian_theology,
+    'philosophy-gutenberg': philosophy_gutenberg,
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
-    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
+    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
     'glaux': glaux,
     'diorisis': diorisis,

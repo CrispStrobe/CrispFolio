@@ -1,6 +1,7 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
 import 'alcorpus.g.dart' deferred as alcorpus;
+import 'aphrodisias.g.dart' deferred as aphrodisias;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
 import 'aristotle.g.dart' deferred as aristotle;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
@@ -9,15 +10,25 @@ import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
 import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
+import 'camena.g.dart' deferred as camena;
+import 'christian_commentaries.g.dart' deferred as christian_commentaries;
+import 'christian_sermons.g.dart' deferred as christian_sermons;
+import 'christian_theology.g.dart' deferred as christian_theology;
 import 'church_fathers.g.dart' deferred as church_fathers;
+import 'classical_history.g.dart' deferred as classical_history;
 import 'coptic.g.dart' deferred as coptic;
 import 'csel.g.dart' deferred as csel;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
+import 'early_modern_thought_1.g.dart' deferred as early_modern_thought_1;
+import 'early_modern_thought_2.g.dart' deferred as early_modern_thought_2;
+import 'early_modern_thought_3.g.dart' deferred as early_modern_thought_3;
+import 'early_modern_thought_4.g.dart' deferred as early_modern_thought_4;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'german_thought.g.dart' deferred as german_thought;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
 import 'hadith.g.dart' deferred as hadith;
@@ -30,6 +41,7 @@ import 'hq_arabic.g.dart' deferred as hq_arabic;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
+import 'ittb.g.dart' deferred as ittb;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
@@ -54,8 +66,10 @@ import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
+import 'philosophy_gutenberg.g.dart' deferred as philosophy_gutenberg;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
+import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
 import 'salamanca.g.dart' deferred as salamanca;
@@ -70,6 +84,7 @@ import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
+import 'ud.g.dart' deferred as ud;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
@@ -107,6 +122,45 @@ Future<String> rowsOf(String collection) async {
     case 'philosophy-translations':
       await philosophy_translations.loadLibrary();
       return philosophy_translations.rows;
+    case 'political-philosophy':
+      await political_philosophy.loadLibrary();
+      return political_philosophy.rows;
+    case 'german-thought':
+      await german_thought.loadLibrary();
+      return german_thought.rows;
+    case 'early-modern-thought':
+      await early_modern_thought_1.loadLibrary();
+      await early_modern_thought_2.loadLibrary();
+      await early_modern_thought_3.loadLibrary();
+      await early_modern_thought_4.loadLibrary();
+      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows;
+    case 'camena':
+      await camena.loadLibrary();
+      return camena.rows;
+    case 'aphrodisias':
+      await aphrodisias.loadLibrary();
+      return aphrodisias.rows;
+    case 'ittb':
+      await ittb.loadLibrary();
+      return ittb.rows;
+    case 'ud':
+      await ud.loadLibrary();
+      return ud.rows;
+    case 'classical-history':
+      await classical_history.loadLibrary();
+      return classical_history.rows;
+    case 'christian-commentaries':
+      await christian_commentaries.loadLibrary();
+      return christian_commentaries.rows;
+    case 'christian-sermons':
+      await christian_sermons.loadLibrary();
+      return christian_sermons.rows;
+    case 'christian-theology':
+      await christian_theology.loadLibrary();
+      return christian_theology.rows;
+    case 'philosophy-gutenberg':
+      await philosophy_gutenberg.loadLibrary();
+      return philosophy_gutenberg.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;

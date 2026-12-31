@@ -1,9 +1,11 @@
 /// Importers from scholarly formats to CrispFolio packs. Pure Dart.
 library;
 
+export 'src/abbott_smith.dart';
 export 'src/acai.dart';
 export 'src/alcorpus_links.dart';
 export 'src/anthology.dart';
+export 'src/autenrieth.dart';
 export 'src/arabic_coverage.dart';
 export 'src/aristotle.dart';
 export 'src/alto.dart';
@@ -17,6 +19,7 @@ export 'src/dictionary.dart';
 export 'src/documents.dart'
     hide PlacedBlock, attributeOf, elementsNamed, openArchive, partOf, placeBlocks, tidyText;
 export 'src/docx.dart';
+export 'src/elyot.dart';
 export 'src/collections.dart';
 export 'src/conllu.dart';
 export 'src/cross_references.dart';
@@ -24,6 +27,7 @@ export 'src/diorisis.dart';
 export 'src/forms.dart';
 export 'src/gutenberg.dart';
 export 'src/hadith.dart';
+export 'src/hebrew_strong.dart';
 export 'src/graeca_contents.dart';
 export 'src/greek_edition.dart';
 export 'src/fragments.dart';
@@ -55,14 +59,17 @@ export 'src/ocr.dart' hide brokenWords;
 export 'src/perseus_lexicon.dart' show PerseusLexicon;
 export 'src/persian.dart';
 export 'src/plato.dart';
+export 'src/ramminger.dart';
 export 'src/report.dart';
 export 'src/scta.dart';
 export 'src/paged_tei.dart';
 export 'src/sefaria.dart';
+export 'src/sophocles.dart';
 export 'src/sword.dart';
 export 'src/tatoeba.dart';
 export 'src/tei.dart';
 export 'src/tei_states.dart' show TeiStates;
+export 'src/thayer.dart';
 export 'src/tokenise.dart' show addPassage, FixedToken;
 export 'src/quran_morphology.dart';
 export 'src/translations.dart';

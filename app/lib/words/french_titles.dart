@@ -266,4 +266,33 @@ const frenchTitles = {
   "Apology of the Augsburg Confession": "Apologie de la Confession d’Augsbourg",
   "Heidelberg Catechism": "Catéchisme de Heidelberg",
   "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
+  'Strong’s Hebrew and Aramaic Dictionary': 'Dictionnaire hébreu et araméen de Strong',
+  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
+  'A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature':
+      'Dictionnaire du Targoum, du Talmud et du Midrash de Jastrow',
+  'London: Luzac, 1903 · Sefaria TEI, print-collated':
+      'Londres : Luzac 1903 · TEI Sefaria, collationné avec l’imprimé',
+  'A Manual Greek Lexicon of the New Testament': 'Lexique grec du Nouveau Testament',
+  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
+  'Thayer’s Greek-English Lexicon of the New Testament':
+      'Lexique grec-anglais du Nouveau Testament de Thayer',
+  '1889 · digitized CC0 text': '1889 · texte numérisé CC0',
+  'Greek–English Lexicon of the New Testament': 'Lexique grec-anglais du Nouveau Testament',
+  'Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML':
+      'Dodson 2010, Sandborg-Petersen 2012, XML de Biblical Humanities',
+  'Wiktionary: Turkish, with English definitions': 'Wiktionnaire : turc, définitions anglaises',
+  'Wiktionary: Turkish, with German definitions': 'Wiktionnaire : turc, définitions allemandes',
+  'Wiktionary: Arabic, with German definitions': 'Wiktionnaire : arabe, définitions allemandes',
+  'The Dictionary of Sir Thomas Elyot': 'Le dictionnaire de Sir Thomas Elyot',
+  '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
+  'An Elementary Latin Dictionary': 'Dictionnaire latin élémentaire',
+  'Elementary Lewis 1890 · Perseus TEI': 'Elementary Lewis 1890 · Perseus TEI',
+  'Neulateinische Wortliste': 'Neulateinische Wortliste',
+  'NLW · LiLa RDF (2024-09-30)': 'NLW · LiLa RDF (30.09.2024)',
+  'A Homeric Dictionary': 'Dictionnaire homérique',
+  '1891 · Perseus/Alpheios TEI': '1891 · Perseus/Alpheios TEI',
+  'Greek Lexicon of the Roman and Byzantine Periods':
+      'Lexique grec des périodes romaine et byzantine',
+  '1887 · Ionian University OCR/TEI, PTA':
+      '1887 · OCR/TEI de l’université ionienne, PTA',
 };

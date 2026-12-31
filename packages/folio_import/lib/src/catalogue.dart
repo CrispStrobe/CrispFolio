@@ -3,22 +3,30 @@ import 'dart:convert';
 import 'package:archive/archive.dart';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:xml/xml.dart';
 
+import 'abbott_smith.dart';
+import 'autenrieth.dart';
 import 'biblical.dart';
 import 'church.dart';
 import 'conllu.dart';
 import 'cross_references.dart';
 import 'dictionary.dart';
+import 'elyot.dart';
 import 'forms.dart';
+import 'hebrew_strong.dart';
 import 'inscriptions.dart';
 import 'islamicate.dart';
 import 'lexicon.dart';
 import 'loader.dart';
 import 'ocp.dart';
+import 'ramminger.dart';
 import 'report.dart';
 import 'sefaria.dart';
+import 'sophocles.dart';
 import 'sword.dart';
 import 'tatoeba.dart';
+import 'thayer.dart';
 import 'translations.dart';
 import 'ubs.dart';
 import 'usfm.dart';
@@ -29,6 +37,8 @@ part 'catalogue/biblical.dart';
 part 'catalogue/church.dart';
 part 'catalogue/critical.dart';
 part 'catalogue/lexicons.dart';
+part 'catalogue/dodson.dart';
+part 'catalogue/scripture_dictionaries.dart';
 part 'catalogue/corpora.dart';
 part 'catalogue/openiti.dart';
 part 'catalogue/transmission.dart';
@@ -54,7 +64,7 @@ class CatalogueEntry {
   /// `tool/publish_assets.py` adds files and prints the next one.
   static const ourFiles =
       'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
-      'b19dc9ccff504b28c79f89829f382187a2774fc9';
+      '31f83ebec7f959656216eeb7b14fe757b373f994';
   static const ourPacks = '$ourFiles/packs';
 
   /// Optional, versioned downloads served separately from the app.

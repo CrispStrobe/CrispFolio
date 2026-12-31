@@ -71,6 +71,7 @@ class _ReaderState extends State<_Reader> {
 
   /// Rows on screen, to find out which passage is at the top.
   final _rows = <int, BuildContext>{};
+  final _layoutCache = _RowLayoutCache();
 
   ReaderController? _controller;
   Shelf? _shelf;
@@ -80,6 +81,8 @@ class _ReaderState extends State<_Reader> {
   final _folioImages = <String, Uint8List>{};
   final _citationsCache = <int, List<ResolvedCitation>>{};
   final _citationsPending = <int>{};
+  List<PackInfo>? _citationsPacks;
+  bool _hasCitationPeers = false;
   String _citationsLibraryKey = '';
 
   /// Something was added to the words of the text. Places stay the same.
@@ -272,6 +275,9 @@ class _ReaderState extends State<_Reader> {
 
   @override
   void dispose() {
+    _saveTimer?.cancel();
+    if (_placeDirty) unawaited(_shelf?.saveSettings(quiet: true));
+    _layoutCache.clear();
     _scroll.dispose();
     _updates.dispose();
     _controller
@@ -281,14 +287,22 @@ class _ReaderState extends State<_Reader> {
   }
 
   bool _tracking = false;
+  final _trackWatch = Stopwatch();
+  Timer? _saveTimer;
+  bool _placeDirty = false;
 
   /// While scrolling is announced, rows still stand where they were.
   void _trackSoon() {
     if (_tracking) return;
+    if (_trackWatch.isRunning && _trackWatch.elapsedMilliseconds < 100) return;
     _tracking = true;
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _tracking = false;
-      if (mounted) _track();
+      if (!mounted) return;
+      _trackWatch
+        ..reset()
+        ..start();
+      _track();
     });
   }
 
@@ -307,6 +321,8 @@ class _ReaderState extends State<_Reader> {
 
   void _jump(int passage) {
     _clearTokenReveal();
+    _saveTimer?.cancel();
+    _placeDirty = false;
     if (!_controller!.jump(passage)) {
       if (mounted) setState(() {});
       return;
@@ -332,6 +348,8 @@ class _ReaderState extends State<_Reader> {
   void _goBack() {
     if (!_controller!.goBack()) return;
     _clearTokenReveal();
+    _saveTimer?.cancel();
+    _placeDirty = false;
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _syncRouteUrl();
   }
@@ -339,13 +357,22 @@ class _ReaderState extends State<_Reader> {
   void _goForward() {
     if (!_controller!.goForward()) return;
     _clearTokenReveal();
+    _saveTimer?.cancel();
+    _placeDirty = false;
     if (_scroll.hasClients) _scroll.jumpTo(0);
     _syncRouteUrl();
   }
 
-  void _savePlace() {
-    _controller!.savePlace();
-    _syncRouteUrl();
+  void _savePlaceDebounced() {
+    _controller!.savePlace(persist: false);
+    _placeDirty = true;
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 700), () {
+      _placeDirty = false;
+      if (!mounted) return;
+      unawaited(_shelf!.saveSettings(quiet: true));
+      _syncRouteUrl();
+    });
   }
 
   List<String> _routeComparedIds() {
@@ -978,16 +1005,36 @@ class _ReaderState extends State<_Reader> {
     final shelf = ShelfScope.of(context);
     final view = _view;
     final beside = view == ReadingView.text ? null : controller.beside;
+    final extraColumns = view == ReadingView.columns ? controller.extraColumns : const <Pack>[];
     final counterparts = beside == null ? null : controller.counterparts;
     final detail = controller.detail;
     final anchor = controller.anchor;
+    final packs = shelf.packs;
+    if (!identical(packs, _citationsPacks)) {
+      _citationsPacks = packs;
+      _hasCitationPeers = hasCitationPeers(shelf, _info);
+      final libKey = _hasCitationPeers ? [for (final p in packs) p.id].join('\x00') : '';
+      if (libKey != _citationsLibraryKey) {
+        _citationsLibraryKey = libKey;
+        _citationsCache.clear();
+        _citationsPending.clear();
+      }
+    }
+    final rowStyle = _RowStyle(
+      context: context,
+      shelf: shelf,
+      pack: _pack,
+      view: view,
+      beside: beside,
+      extraColumns: extraColumns,
+    );
     final list = NotificationListener<ScrollEndNotification>(
       onNotification: (_) {
         WidgetsBinding.instance.addPostFrameCallback((_) {
           if (!mounted) return;
           _track();
           controller.settleStudy();
-          _savePlace();
+          _savePlaceDebounced();
         });
         return false;
       },
@@ -996,18 +1043,25 @@ class _ReaderState extends State<_Reader> {
           key: _listKey,
           controller: _scroll,
           center: _anchorKey,
+          scrollCacheExtent: const ScrollCacheExtent.pixels(600),
           slivers: [
             SliverList.builder(
+              addAutomaticKeepAlives: false,
               itemCount: anchor,
-              itemBuilder: (_, i) => _row(anchor - 1 - i, view, counterparts),
+              itemBuilder: (_, i) => _row(anchor - 1 - i, view, counterparts, rowStyle),
             ),
             SliverList.builder(
               key: _anchorKey,
+              addAutomaticKeepAlives: false,
               itemCount: _pack.passageCount - anchor,
-              itemBuilder: (_, i) => _row(anchor + i, view, counterparts),
+              itemBuilder: (_, i) => _row(anchor + i, view, counterparts, rowStyle),
             ),
             // Made only when somebody comes near the end.
-            SliverList.builder(itemCount: 1, itemBuilder: (_, _) => _NextBook(_info)),
+            SliverList.builder(
+              addAutomaticKeepAlives: false,
+              itemCount: 1,
+              itemBuilder: (_, _) => _NextBook(_info),
+            ),
             const SliverToBoxAdapter(child: SizedBox(height: 80)),
           ],
         ),
@@ -1503,21 +1557,34 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  static bool _hasAsciiDigit(String s) {
+    for (var i = 0; i < s.length; i++) {
+      final c = s.codeUnitAt(i);
+      if (c >= 0x30 && c <= 0x39) return true;
+    }
+    return false;
+  }
+
+  static bool _passageHasDigit(Pack pack, int passage) {
+    if (_hasAsciiDigit(pack.lead(passage))) return true;
+    final text = pack.layer('text')!, after = pack.layer('after')!;
+    final end = pack.end(passage);
+    for (var t = pack.start(passage); t < end; t++) {
+      if (_hasAsciiDigit(text.value(t)) || _hasAsciiDigit(after.value(t))) return true;
+    }
+    return false;
+  }
+
   List<ResolvedCitation> _citationsFor(int passage) {
     final shelf = _shelf;
-    if (shelf == null || !hasCitationPeers(shelf, _info)) return const [];
-    final libKey = [for (final p in shelf.packs) p.id].join('\x00');
-    if (libKey != _citationsLibraryKey) {
-      _citationsLibraryKey = libKey;
-      _citationsCache.clear();
-      _citationsPending.clear();
-    }
+    if (shelf == null || !_hasCitationPeers) return const [];
     final cached = _citationsCache[passage];
     if (cached != null) return cached;
     final pack = _pack;
-    if (findCitations(pack.passageText(passage)).isEmpty) {
+    if (!_passageHasDigit(pack, passage) || findCitations(pack.passageText(passage)).isEmpty) {
       return _citationsCache[passage] = const [];
     }
+    final libKey = _citationsLibraryKey;
     if (_citationsPending.add(passage)) {
       unawaited(
         resolvePassageCitations(shelf, pack, passage).then((resolved) {
@@ -1642,12 +1709,19 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
-  Widget _row(int passage, ReadingView view, (Pack, Set<int>)? counterparts) {
+  Widget _row(
+    int passage,
+    ReadingView view,
+    (Pack, Set<int>)? counterparts,
+    _RowStyle rowStyle,
+  ) {
     final controller = _controller!;
     final detail = controller.detail;
     return _Row(
       key: ValueKey(passage),
       rows: _rows,
+      layoutCache: _layoutCache,
+      rowStyle: rowStyle,
       pack: _pack,
       passage: passage,
       view: view,

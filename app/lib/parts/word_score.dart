@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:flutter/rendering.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -19,8 +19,10 @@ Future<int?> nextReviewPassage(
 ) async {
   final watch = Stopwatch()..start();
   bool flagged(Pack p, String? source, int from, int to) {
+    final reader = WordScoreReader.of(p, source);
+    if (reader == null) return false;
     for (var t = from; t < to; t++) {
-      if (WordScore.read(p, t, source)?.needsReview(limits) ?? false) return true;
+      if (reader.read(t)?.needsReview(limits) ?? false) return true;
     }
     return false;
   }
@@ -50,23 +52,8 @@ class WordScore {
   final double? translation, alignment;
   final bool doubtful;
 
-  static WordScore? read(Pack pack, int token, String? source) {
-    double? score(String key) {
-      final raw = pack.layer(key)?.value(token);
-      final v = raw == null ? null : double.tryParse(raw);
-      return v != null && v >= 0 && v <= 1 ? v : null;
-    }
-
-    final mt = score('mt-score');
-    final corrected =
-        source == null ||
-        (pack.layer(correctedLinkLayer(source))?.value(token).isNotEmpty ?? false);
-    final link = corrected ? null : pack.layer(linkLayer(source))?.value(token);
-    final doubtful = link?.contains('?') ?? false;
-    final alignment = link == null || link.isEmpty ? null : score('alignment-score:$source');
-    if (mt == null && alignment == null && !doubtful) return null;
-    return WordScore(mt, alignment, doubtful, pack.layer('mt-alternative')?.value(token));
-  }
+  static WordScore? read(Pack pack, int token, String? source) =>
+      WordScoreReader.of(pack, source)?.read(token);
 
   String get label => [
     if (translation case final p?) 'MT ${(p * 100).toStringAsFixed(1)}%',
@@ -114,6 +101,44 @@ class WordScore {
   );
 }
 
+/// Hoists layer lookups once per passage so reading [WordScore] across tokens
+/// avoids repeated layer-name scans and string interpolations.
+class WordScoreReader {
+  WordScoreReader._(this._mt, this._corrected, this._link, this._alignment, this._alternative);
+
+  final Layer? _mt, _corrected, _link, _alignment, _alternative;
+
+  static WordScoreReader? of(Pack pack, String? source) {
+    final mt = pack.layer('mt-score');
+    final link = source == null ? null : pack.layer(linkLayer(source));
+    if (mt == null && link == null) return null;
+    return WordScoreReader._(
+      mt,
+      source == null ? null : pack.layer(correctedLinkLayer(source)),
+      link,
+      source == null ? null : pack.layer('alignment-score:$source'),
+      pack.layer('mt-alternative'),
+    );
+  }
+
+  static double? _parse(Layer? layer, int token) {
+    final raw = layer?.value(token);
+    if (raw == null || raw.isEmpty) return null;
+    final v = double.tryParse(raw);
+    return v != null && v >= 0 && v <= 1 ? v : null;
+  }
+
+  WordScore? read(int token) {
+    final mt = _parse(_mt, token);
+    final corrected = _link == null || (_corrected?.value(token).isNotEmpty ?? false);
+    final link = corrected ? null : _link.value(token);
+    final doubtful = link != null && link.contains('?');
+    final alignment = link == null || link.isEmpty ? null : _parse(_alignment, token);
+    if (mt == null && alignment == null && !doubtful) return null;
+    return WordScore(mt, alignment, doubtful, _alternative?.value(token));
+  }
+}
+
 /// Hit-test actual glyph boxes so line breaks, RTL and selection still work.
 class ScoreHints extends StatefulWidget {
   const ScoreHints({super.key, required this.ranges, required this.child});
@@ -125,7 +150,7 @@ class ScoreHints extends StatefulWidget {
 
 class _ScoreHintsState extends State<ScoreHints> {
   OverlayEntry? _entry;
-  final _paragraph = GlobalKey();
+  BuildContext? _paragraphContext;
   Timer? _timer;
   WordScore? _active;
 
@@ -138,7 +163,10 @@ class _ScoreHintsState extends State<ScoreHints> {
   }
 
   void _show(Offset pos, bool touch) {
-    final render = _paragraph.currentContext?.findRenderObject();
+    if (!touch && Scrollable.recommendDeferredLoadingForContext(context)) return;
+    final childContext = _paragraphContext;
+    if (childContext == null || !childContext.mounted) return;
+    final render = childContext.findRenderObject();
     if (render is! RenderParagraph) return;
     final index = render.getPositionForOffset(pos).offset;
     for (final (start, end, score) in widget.ranges) {
@@ -191,7 +219,12 @@ class _ScoreHintsState extends State<ScoreHints> {
     onHover: (event) => _show(event.localPosition, false),
     child: GestureDetector(
       onLongPressStart: (event) => _show(event.localPosition, true),
-      child: KeyedSubtree(key: _paragraph, child: widget.child),
+      child: Builder(
+        builder: (childContext) {
+          _paragraphContext = childContext;
+          return widget.child;
+        },
+      ),
     ),
   );
 }

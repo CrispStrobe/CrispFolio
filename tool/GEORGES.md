@@ -1,0 +1,167 @@
+# Georges 1843 scan extraction
+
+Karl Ernst Georges, *Lateinisch-deutsches Handwörterbuch*, Leipzig, 1843.
+ETH-Bibliothek Zürich, Rar 45845, [DOI](https://doi.org/10.3931/e-rara-102286).
+[Volume I, A–J](https://www.e-rara.ch/zut/content/titleinfo/28179890) and
+[volume II, K–Z](https://www.e-rara.ch/zut/content/titleinfo/28180910)
+carry Public Domain Mark 1.0. Preserve this credit with derivatives.
+See the [source review](../docs/LEXICON_SOURCES.md) for reuse requests. This
+extraction is independent of later Georges editions and their databases.
+
+## Reproduce
+
+Use Python 3.11 or newer. From the repository root, save the two ALTO XML
+files outside the repository. The command creates a new file each time.
+Keep the originals for inspection and discard incomplete output on error.
+
+```sh
+dir="$(mktemp -d)"
+for id in 28179890 28180910
+do
+  curl -fL "https://www.e-rara.ch/zut/download/ftpack/alto/$id" -o "$dir/$id.xml"
+done
+python3 tool/georges1843.py "$dir" "$dir/entries.jsonl"
+python3 tool/georges1843.py "$dir" "$dir/ocr.jsonl" --ocr-only
+python3 tool/audit_georges1843.py "$dir/ocr.jsonl"
+python3 -m unittest discover -s tool -p test_georges1843.py
+```
+
+The importer verifies both SHA-256 pins, reads one page at a time, skips
+front and back matter, separates the two columns using their physical
+coordinates, estimates local indentation and recognizes grammar patterns.
+Running heads, marks protruding into the margin and broken words need care.
+OCR substitutions can create false lemmas or fuse adjacent articles. The
+parser keeps unknown grammar as X and treats extracted meanings and phrases
+before author abbreviations as candidates. It cannot reliably identify all
+languages in mixed German and Latin text.
+
+## Records and corrections
+
+Each JSON line records a volume and ALTO line based ID, head, lookup lemma,
+part of speech, grammar, IIIF canvas URI and an array of senses. Each sense
+has a local ID, label, German definition, example snippets and review flag.
+The ordinal suffix belongs only to this extraction. Rebuild any dependent
+index after changing the reviews, source or extractor. Never infer a
+Lewis & Short section from these labels.
+
+The field `ocr` preserves line breaks in the reconstructed text, including
+hyphens. The original XML retains all discarded marks and ALTO metadata.
+Each `lines` item contains page ID, ALTO line ID, x, y, width and height in
+pixels. A line crossing the gutter has a .l or .r suffix. Retrieve an image
+using `https://www.e-rara.ch/i3f/v20/PAGE/X,Y,WIDTH,HEIGHT/full/0/default.jpg`.
+
+[Scan excerpts](data/georges1843_reviews.json) supply independent corrections.
+Each group identifies a scan region and SHA-256, with a second region where
+needed. Each article gives its inclusive line interval and a selection of
+short definitions and citations. These are abbreviated excerpts checked
+against the images by an AI agent. They have no human editorial sign-off.
+Punctuation, quantity marks, capitalisation and whitespace may be normalized.
+A selection can omit submeanings and continued text. The `explicit` map lists
+zero-based positions of snippets containing the Latin target for each label.
+
+Use only senses flagged `reviewed` for the experimental local helper. Each
+`citation_modes` array parallels the `citations` array. Use `explicit` for
+occurrence matching after verifying the form. A `fragment` can be a bare
+object with no verb, an abbreviation or a placeholder. Keep any expansion
+distinct from a quotation. A `candidate` has no scan check. Never expose
+raw candidates as verified translations or use them as gold labels.
+
+## Baseline
+
+With the supplied excerpts the importer produces 33,688 distinct article
+candidates (18,339 and 15,349), 63,646 sense rows and 54,454 snippets.
+Twelve article selections from eight pages contain 67 checked sense excerpts
+and 212 snippets. The JSONL SHA-256 is
+`2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33`.
+
+Before corrections the heuristic finds the exact start of 10 of those 12
+articles. Eight have both expected endpoints and nine have the expected
+folded lemma. Within matching articles the audit finds 36 of 67 German
+excerpts as normalized substrings and 54 of 212 snippets as whole normalized
+strings. The audit ignores accents, case, punctuation and spaces. These
+are diagnostic counts on deliberately selected examples. They do not measure
+corpus-wide recall, exclude false positives or establish correct assignment
+to individual senses. Keep the candidate corpus separate until an independent
+sample supports broader use.
+
+## Mirrored candidate corpus
+
+The full candidate extraction from both ETH PDM volumes is mirrored in
+`cstr/crispfolio-sources` at commit `579ba337866a387d1685fefef0b2ab0a2c3464ab`
+under `lexicons/a/georges-1843/`: `entries.jsonl` (42,432,174 bytes,
+SHA-256 `2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33`),
+`Georges-1843-OCR.xml` (25,760,612 bytes, SHA-256
+`b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4`),
+the 12-article reviewed sample `Georges-1843.xml` (27,496 bytes, SHA-256
+`149b89b5e336924579be2403ebc5379d41ee06f59445ee4cad5f2b67f2776d24`), and
+`metadata.json`; receipt `tool/georges1843_published.json` records the
+parent and file digests. `tool/mirror_georges1843.py` verifies and
+republishes the staged files. The two volumes yield 33,688 candidate
+articles, 63,646 senses and 54,454 snippets; 67 reviewed senses remain
+separate from unreviewed OCR, and no app catalogue entry was added. Use
+only `reviewed` senses as checked text; the mirrored corpus is
+provenance-preserving candidate OCR, not a gold-label lexicon.
+
+## Local import and contextual suggestions
+
+Use the generated JSONL directly with the [CrispNLP Georges helper](https://github.com/CrispStrobe/CrispEmbed/blob/d1da9d999cc28fd393c25d16c4d0d37dff6abe68/tools/nlp/GEORGES.md). This uses the shared WORDS morphology, trains local Latin BERT sense prototypes and keeps multilingual Lewis & Short alignment suggestions in a separate review file. With the helper running, open **Study this sentence → Glosses** and send the sentence to local Latin BERT. Choose **Georges 1843 (DE)** if Lewis & Short is also installed. The margin compares the two best mean cosine scores. A larger gap means the examples favored one sense more strongly. The reader does not replace the edition or the reader's own glosses.
+
+To read the scan excerpts independently of the model, import the following XML as a TEI dictionary with Latin headwords.
+
+```sh
+python3 tool/georges_tei.py "$dir/entries.jsonl" "$dir/Georges-1843.xml"
+```
+
+The default export has 12 articles. For local transcription work only, add --include-ocr and choose a different output filename. The experimental XML retains 33,595 records with a nonempty lemma and at least one sense. Labels distinguish unchecked OCR from scan excerpts in the reader, and source notes identify pages. Keep the full JSONL for geometry, omitted records, original text and correction history. These extracts and the independent [22-entry reading sample](georges1843/README.md) overlap. Their sense numbering is local to each selection.
+
+To exercise live integration from app/ with both indexes running and an unpacked Lewis & Short dictionary, run the following.
+
+```sh
+flutter test --dart-define=GEORGES_LIVE=true --dart-define=LATIN_LS_PACK=/path/to/lewis-short.folio test/local_bert_live_test.dart
+```
+
+The Chromium widget test accepts the re-encoded bundled XML through a test AssetBundle because the Flutter browser test server omits the application asset directory. Run from app/ with the shared browser.
+
+```sh
+CHROME_EXECUTABLE="$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH" flutter test --platform chrome --no-pub --dart-define="GEORGES_SAMPLE_BASE64=$(base64 <assets/georges-1843-sample.xml | tr -d '\n')" test/latin_dictionary_test.dart test/latin_sentence_test.dart
+```
+
+The development run produced 176 candidate Lewis & Short links for 61 scan-checked Georges senses, including 22 links with a matching normalized quotation or fragment. With unchecked OCR included the review queue grew to 56,261 links for 27,486 sense records. These counts do not measure correctness. The default helper does not consume any of these links.
+
+## Additional Latin spans and a second sample
+
+Some articles put the German explanation between a Latin example and its author. With --latin-words the importer also checks earlier comma-separated spans in the same clause. It requires two or more words recognized by WORDS and excludes common German function words. This is a review aid. It can miss legitimate forms or recognize German fragments as Latin. The candidate additions leave the original definitions, article boundaries, sense IDs and checked records intact.
+
+Use the same directory as above with the unmodified entries.jsonl and ocr.jsonl. Set CE to a CrispEmbed checkout with the crisp_language dependencies installed.
+
+```sh
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" --ocr "$dir/ocr.jsonl" > "$dir/latin-words"
+python3 tool/georges1843.py "$dir" "$dir/extended-ocr.jsonl" --ocr-only --latin-words "$dir/latin-words"
+python3 tool/audit_georges1843.py "$dir/extended-ocr.jsonl"
+python3 tool/georges1843.py "$dir" "$dir/extended.jsonl" --latin-words "$dir/latin-words"
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" "$dir/extended.jsonl" > "$dir/extended-forms.jsonl"
+python3 "$CE/tools/nlp/georges_review.py" "$dir/entries.jsonl" "$dir/extended.jsonl" "$dir/extended-forms.jsonl" > "$dir/review.jsonl"
+```
+
+On both raw volumes this added 10,906 candidates to the existing 54,380. The scan comparison found 71 of 212 selected snippets instead of 54. This is a recovery count, not precision. The queue identifies 171 additional lemma and word-class pairs for inspection.
+
+Use --second-sample without --ocr-only for four further AI-checked article excerpts from the queue. These remain outside the default preparation. The [scan regions and digests](data/georges1843_second_sample.json) cover *admiratio*, *miseria* and two distinct entries for *saltus*. The OCR pass found 20 of their 25 snippets compared with 13 originally. Selection from the queue favors articles with more detected examples, so these four are not an independent random sample.
+
+```sh
+python3 tool/georges1843.py "$dir" "$dir/second.jsonl" --second-sample
+dart --packages="$CE/packages/crisp_language/.dart_tool/package_config.json" "$CE/tools/nlp/georges_forms.dart" "$dir/second.jsonl" > "$dir/second-forms.jsonl"
+```
+
+Use a separate model directory containing the Latin BERT source files for this trial. Prepare with --entries pointing to second.jsonl and --forms pointing to second-forms.jsonl. Pass --second-sample to the CrispNLP evaluator to test the additional lemmas.
+
+## Real passage checks
+
+The [CrispNLP evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/9e50fc5a3/tools/nlp/GEORGES.md#clementine-passage-evaluation) drew 42 Clementine verses from the latVUC USFM archive. Provisional AI labels identified 24 targets with one indexed sense. Three received a correct suggestion, all for *creo*. The predictor abstained on the remaining 21. Of eight ambiguous examples one received a suggestion. The two missing senses and eight mistaken lemma candidates received none. Keep the current threshold pending independent review.
+
+To check Folio’s own target selection, run the linked evaluation with `--reader-fixture /tmp/georges-reader.json`. From app/ run the following command.
+
+```sh
+flutter test --no-pub --dart-define="GEORGES_PASSAGES_BASE64=$(base64 </tmp/georges-reader.json | tr -d '\n')" test/latin_sentence_test.dart
+```
+
+This offline widget test uses the selected word’s actual Folio token index. It checks UTF-8 ranges in emitted requests, excludes mismatched lemma candidates and requires each successful model target to be present once. It tests reader selection separately from model accuracy. The predictor receives whole verses in the evaluation while Folio sends individual sentences.

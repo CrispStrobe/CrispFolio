@@ -1,0 +1,31 @@
+{
+  "revision": "579ba337866a387d1685fefef0b2ab0a2c3464ab",
+  "parent": "2ba999cb6610516cbc99192b3662ecd527bc0864",
+  "checked": "2026-12-31",
+  "files": [
+    {
+      "path": "lexicons/a/georges-1843/entries.jsonl",
+      "bytes": 42432174,
+      "sha256": "2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33",
+      "role": "candidate articles with reviewed sample corrections; OCR candidates marked reviewed=false remain separate"
+    },
+    {
+      "path": "lexicons/a/georges-1843/Georges-1843-OCR.xml",
+      "bytes": 25760612,
+      "sha256": "b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4",
+      "role": "TEI dictionary with all 33,595 articles; senses labelled KI review or OCR ungeprüft"
+    },
+    {
+      "path": "lexicons/a/georges-1843/Georges-1843.xml",
+      "bytes": 27496,
+      "sha256": "149b89b5e336924579be2403ebc5379d41ee06f59445ee4cad5f2b67f2776d24",
+      "role": "TEI dictionary of the 12 reviewed sample articles"
+    },
+    {
+      "path": "lexicons/a/georges-1843/metadata.json",
+      "bytes": 1596,
+      "sha256": "d7bd19b08a07ecf59c7ed0b0ddc267ba68df9fe566503d1b1c213e4af0b29f03",
+      "role": "licence, provenance, extraction summary and candidate warnings"
+    }
+  ]
+}

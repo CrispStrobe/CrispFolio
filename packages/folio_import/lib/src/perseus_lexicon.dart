@@ -187,7 +187,7 @@ class _Sense {
   final text = StringBuffer();
 }
 
-final _entry = RegExp(r'<entryFree\b.*?</entryFree>', dotAll: true);
+final _entry = RegExp(r'<entryFree\b.*?</entryFree>|<entry\b.*?</entry>', dotAll: true);
 
 /// What readers do not need: remarks on the file, and misprints that are corrected.
 const _hidden = {'note', 'sic', 'figure'};

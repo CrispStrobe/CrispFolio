@@ -1,0 +1,35 @@
+{
+  "checked": "2026-12-31",
+  "publications": [
+    {
+      "revision": "31f83ebec7f959656216eeb7b14fe757b373f994",
+      "files": [
+        {
+          "path": "packs/wikt-tr.folio.gz",
+          "bytes": 4551809,
+          "sha256": "7d813e75b6b74e85755a61eb626201a8767d1413b1d97b1ef0d28fba64f98e0d"
+        },
+        {
+          "path": "packs/wikt-tr-de.folio.gz",
+          "bytes": 84860,
+          "sha256": "d299298fc8016e3206311a7b4d7db2ff419225e91b653289d1d2f9fada16963d"
+        },
+        {
+          "path": "packs/wikt-ar-de.folio.gz",
+          "bytes": 52173,
+          "sha256": "046c0aa993833b43c6ad4b6e9f6afc7c4f49622c79d06258650565497d74f121"
+        }
+      ]
+    },
+    {
+      "revision": "8861e76040cf889538339bcda318fb93ed56313c",
+      "files": [
+        {
+          "path": "packs/elementary-lewis.folio.gz",
+          "bytes": 4169473,
+          "sha256": "5f0548547972d1773dcbb8cb2c7b372d2aabda7b9b1ef4f972f956911148b5ad"
+        }
+      ]
+    }
+  ]
+}

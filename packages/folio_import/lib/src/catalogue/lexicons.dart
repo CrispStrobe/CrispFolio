@@ -169,6 +169,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       );
     },
   ),
+  _hebrewStrong,
+  _jastrow,
   _stepLexicon(
     24,
     'lsj',
@@ -177,6 +179,11 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
+  _abbottSmith,
+  _thayerGrc,
+  _autenrieth,
+  _sophocles,
+  _dodsonLexicon,
   _perseusLexicon(
     31,
     'lsj-full',
@@ -194,6 +201,31 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'la',
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
+  CatalogueEntry.made(
+    4,
+    () => PackInfo(
+      id: 'elementary-lewis',
+      title: 'An Elementary Latin Dictionary',
+      author: 'Charlton T. Lewis',
+      edition: 'Elementary Lewis 1890 · Perseus TEI',
+      language: 'la',
+      licence: Licence.parse('CC-BY-SA-4.0'),
+      attribution:
+          'Charlton T. Lewis, An Elementary Latin Dictionary (New York 1890). Text provided by '
+          'Perseus Digital Library, http://www.perseus.tufts.edu, CC BY-SA 4.0. Converted for '
+          'CrispFolio: one line for each meaning, other spellings lead to their article',
+      source: 'https://github.com/PerseusDL/lexica',
+      revision: '1c34cdf756c63cf37db61bd366d733431dbd7aa0',
+      references: 'lexicon',
+      notes: const [
+        'Pinned XML SHA-256 f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e.',
+        'Digitised from the printed book, with some errors in numbers and capitals.',
+      ],
+    ),
+    madeAt: _perseusPacks,
+  ),
+  _elyot,
+  _ramminger,
   for (final language in ubsLanguages.keys) ...[
     _ubs(
       17,
@@ -371,6 +403,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
+  _wiktionary(8, 'wikt-tr', 'tr', 'Turkish'),
+  _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true),
+  _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true),
   _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
   _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
@@ -628,7 +663,7 @@ CatalogueEntry _perseusLexicon(
 );
 
 const _perseusPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,
