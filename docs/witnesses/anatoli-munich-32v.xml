@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title>Middle Commentary on De interpretatione (Hebrew manuscript excerpt)</title>
+        <author>Averroes</author>
+        <respStmt>
+          <resp>Hebrew translation</resp>
+          <name>Jacob Anatoli</name>
+        </respStmt>
+      </titleStmt>
+      <editionStmt>
+        <edition>Single-witness pilot from Munich, BSB Cod. hebr. 106, f. 32v</edition>
+      </editionStmt>
+      <publicationStmt>
+        <publisher>CrispFolio</publisher>
+        <availability status="free">
+          <licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</licence>
+        </availability>
+      </publicationStmt>
+      <sourceDesc>
+        <bibl>
+          <name>München, Bayerische Staatsbibliothek</name>,
+          <idno>Cod. hebr. 106</idno>, <biblScope unit="folio">32v</biblScope>.
+          <ref target="https://opacplus.bsb-muenchen.de/title/BV040215341">Catalogue</ref>.
+          <ref target="https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/manifest">IIIF manifest and scan rights</ref>.
+          <ref target="https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095513/canvas/70">Canvas 70</ref>.
+          <idno type="SHA-256">d456c4de7f13ea7204b8ddb6873ae34b2eec6e70c258a4f98456cb7257f6f451</idno>
+        </bibl>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Transcribed from the scan in right-to-left column order. The excerpt ends before the discussion of De anima. Word spacing and the abbreviation mark are represented with standard Unicode. The anticipatory letters at the end of the first line of the left column are encoded as a line filler. The transcription retains the reading of Cod. hebr. 106. The <ref target="https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb00095509/canvas/263">parallel locus in Cod. hebr. 64, f. 129r</ref> was checked against the scan.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage><language ident="he">Hebrew</language></langUsage>
+    </profileDesc>
+  </teiHeader>
+  <text xml:lang="he">
+    <body>
+      <p n="32v.1" xml:id="f32v-pilot">
+        <pb n="32v" facs="https://api.digitale-sammlungen.de/iiif/image/v2/bsb00095513_00070/full/full/0/default.jpg"/>
+        <cb n="right"/>
+        <lb/>ונאמר שהתיבות שידובר בהם מורות
+        <lb/>תחלה על הענינים אשר בנפש והאותיות
+        <lb/>הנכתבות מורות תחלה על אלו התיבות
+        <lb/>וכמו שהאותיות הנכתבות <abbr>ר״ל</abbr> הכתב
+        <lb/>אינו אחד בעצמו לכל האומות כן
+        <lb/>התיבות שיסופר בם על הענינים אינם
+        <lb/>אחדות בעצמן אצל כל האומות ולזה
+        <lb/>היתה הוראת אלו בהסכמה לא בטבע
+        <lb/>אבל הענינים אשר בנפש הם אחדים
+        <cb n="left"/>
+        <lb/>בעצמם לכל כמו שהנמצאים <fw type="lineFiller" place="line-end">שה</fw>
+        <lb/>שהענינים אשר בנפש המשלים להם
+        <lb/>והמורים עליהם הם אחדים ונמצאים
+        <lb/>בטבע לכל
+      </p>
+    </body>
+  </text>
+</TEI>
