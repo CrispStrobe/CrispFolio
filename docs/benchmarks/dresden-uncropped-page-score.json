@@ -1,0 +1,148 @@
+{
+  "witness": "Dresden, SLUB Mscr.Dresd.A.151",
+  "reference_receipt": "dresden-greek-crop-check.json",
+  "scope": "annotated-text",
+  "split": "unverified",
+  "execution": {
+    "schema_version": 1,
+    "kraken": "7.3",
+    "torch": "2.9.1+cpu",
+    "execution": {
+      "device": "cpu",
+      "threads": 1
+    },
+    "layout": {
+      "file": "blla.mlmodel",
+      "sha256": "77a638a83c9e535620827a09e410ed36391e9e8e8126d5796a0f15b978186056"
+    },
+    "models": [
+      {
+        "file": "medium.safetensors",
+        "sha256": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+      },
+      {
+        "file": "small.safetensors",
+        "sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3"
+      }
+    ],
+    "review_confidence": 0.8,
+    "direction": "ltr"
+  },
+  "layout_match": "greedy normalized bounding-box IoU ≥ 0.3",
+  "pages": [
+    {
+      "id": "dresden-43",
+      "folio": "Seite 15r",
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0043",
+      "reference_sha256": "25e032d33032d4c7ad0fddec5534e333abb78288d20433144f996df2848bb600",
+      "image_sha256": "a866905e8cae04d46c499abf6b4df6a198d04300d0bb390f8a0195a284c397c1",
+      "reference_lines": 20,
+      "prediction_lines": 23,
+      "geometry_reference_lines": 20,
+      "geometry_prediction_lines": 23,
+      "geometry_matched_lines": 20,
+      "unmatched_reference_boxes": 0,
+      "unmatched_prediction_boxes": 3,
+      "reading_order_pairs": 190,
+      "reading_order_inversions": 0,
+      "medium": {
+        "nfc_edits": 329,
+        "nfc_reference_characters": 767,
+        "nfc_cer": 0.42894393741851367,
+        "nfd_edits": 361,
+        "nfd_reference_characters": 924,
+        "nfd_cer": 0.3906926406926407
+      },
+      "small": {
+        "nfc_edits": 359,
+        "nfc_reference_characters": 767,
+        "nfc_cer": 0.4680573663624511,
+        "nfd_edits": 395,
+        "nfd_reference_characters": 924,
+        "nfd_cer": 0.4274891774891775
+      }
+    },
+    {
+      "id": "dresden-44",
+      "folio": "Seite 15v",
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0044",
+      "reference_sha256": "b9b9c1ab269e6b8d303112fc824e506134de76c8ba18743ab3b9bcf7776d23e5",
+      "image_sha256": "6dd7e9cfc65630fbe69d882e2bfae7babc442b993ba43eb8e4247fc11419b7f7",
+      "reference_lines": 21,
+      "prediction_lines": 22,
+      "geometry_reference_lines": 21,
+      "geometry_prediction_lines": 22,
+      "geometry_matched_lines": 20,
+      "unmatched_reference_boxes": 1,
+      "unmatched_prediction_boxes": 2,
+      "reading_order_pairs": 190,
+      "reading_order_inversions": 0,
+      "medium": {
+        "nfc_edits": 300,
+        "nfc_reference_characters": 810,
+        "nfc_cer": 0.37037037037037035,
+        "nfd_edits": 334,
+        "nfd_reference_characters": 967,
+        "nfd_cer": 0.3453981385729059
+      },
+      "small": {
+        "nfc_edits": 349,
+        "nfc_reference_characters": 810,
+        "nfc_cer": 0.4308641975308642,
+        "nfd_edits": 384,
+        "nfd_reference_characters": 967,
+        "nfd_cer": 0.39710444674250256
+      }
+    },
+    {
+      "id": "dresden-45",
+      "folio": "Seite 16r",
+      "canvas": "https://iiif.slub-dresden.de/iiif/2/345703170/canvas/PHYS_0045",
+      "reference_sha256": "d68b73ae5c62260cf515a83c7083f70352babbe8400fd22e2649b69ed1dfc8d7",
+      "image_sha256": "fe047e3202f0461a3d7ee195d23af262f9a7e88a1b9e5568a9287662a7df9de4",
+      "reference_lines": 20,
+      "prediction_lines": 21,
+      "geometry_reference_lines": 20,
+      "geometry_prediction_lines": 21,
+      "geometry_matched_lines": 20,
+      "unmatched_reference_boxes": 0,
+      "unmatched_prediction_boxes": 1,
+      "reading_order_pairs": 190,
+      "reading_order_inversions": 0,
+      "medium": {
+        "nfc_edits": 241,
+        "nfc_reference_characters": 728,
+        "nfc_cer": 0.33104395604395603,
+        "nfd_edits": 251,
+        "nfd_reference_characters": 870,
+        "nfd_cer": 0.2885057471264368
+      },
+      "small": {
+        "nfc_edits": 274,
+        "nfc_reference_characters": 728,
+        "nfc_cer": 0.37637362637362637,
+        "nfd_edits": 284,
+        "nfd_reference_characters": 870,
+        "nfd_cer": 0.3264367816091954
+      }
+    }
+  ],
+  "combined": {
+    "medium": {
+      "nfc_edits": 870,
+      "nfc_reference_characters": 2305,
+      "nfc_cer": 0.3774403470715835,
+      "nfd_edits": 946,
+      "nfd_reference_characters": 2761,
+      "nfd_cer": 0.3426294820717131
+    },
+    "small": {
+      "nfc_edits": 982,
+      "nfc_reference_characters": 2305,
+      "nfc_cer": 0.4260303687635575,
+      "nfd_edits": 1063,
+      "nfd_reference_characters": 2761,
+      "nfd_cer": 0.38500543281419775
+    }
+  }
+}

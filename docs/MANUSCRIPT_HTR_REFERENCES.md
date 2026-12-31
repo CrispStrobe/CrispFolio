@@ -93,3 +93,14 @@ Starting from the published PP-OCRv6 medium weights, the T4 run used 1,702 EPARC
 | Dresden SLUB A. 151 | 61 | 41.62% | 52.42% | 45.30% | 55.59% |
 
 EPARCHOS is in the published training inventory of the base model. The improvement measures performance on supplied same-codex crops under the dataset's editorial policy. Dresden uses a separate manuscript and a diplomatic TEI reference aligned to its polygons. The adapted weights increased error on those crops. Compare mixed-hand training with another same-hand adaptation while keeping the Dresden and EPARCHOS test folios out of further training. [Training roadmap](../PLAN.md#manuscript-htr-training) · [Dresden reference receipt](benchmarks/dresden-greek-crop-check.json)
+
+## Scoring uncropped manuscript pages
+
+`tool/htr_page_score.py` scores the PAGE XML output of `tool/manuscript_htr.py` in reading order. Its reference JSON lists each page's worker `id`, PAGE `reference` path, `sha256`, training-exposure `split` and `scope` (`whole-page` or `annotated-text`). Run it on the primary PAGE reading or the pinned alternate from the worker report.
+
+```sh
+python3 tool/htr_page_score.py references.json prediction-dir --out primary.json
+python3 tool/htr_page_score.py references.json prediction-dir --reading alternative --out alternate.json
+```
+
+It scores the full ordered text against the reference with NFC and NFD, including missing pages and extra text. It also reports line counts, approximate line-box correspondence and order inversions among matched boxes. The two OCR passes over three uncropped Dresden scans found 66 lines for 61 reference lines. Sixty boxes matched, with no order inversions among them. Medium scored **37.74% NFC CER** and small **42.60%** against the annotated text. Model exposure to this manuscript is unverified. These results identify recognition as the larger error source on this sample and keep extra regions visible for review. [Uncropped run receipt](benchmarks/dresden-uncropped-page-score.json) · [Scholarly transcription](https://github.com/HTR-School-Vienna/2023--byzantine-greek/blob/c6d72fb1d28aa33bf67572f360c7d4c3dabcf11a/GroundTruth_Dresden_A_151_30.01.24.xml)

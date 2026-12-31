@@ -279,14 +279,15 @@ def parse_page_xml(xml_text: str, folio: str = "", source: str = "") -> list[Lin
             custom = region.attrib.get("custom", "")
             m = re.search(r"structure\s*\{\s*type:([^;}\s]+)", custom)
             region_type = m.group(1) if m else "MainZone"
-        line_num = 0
-        for child in region:
-            if _local_name(child.tag) != "TextLine":
-                continue
-            line_num += 1
+        lines = [child for child in region if _local_name(child.tag) == "TextLine"]
+        order = [re.search(r"readingOrder\s*\{\s*index:\s*(\d+)", line.get("custom", ""))
+                 for line in lines]
+        if all(order) and len({int(entry.group(1)) for entry in order}) == len(lines):
+            lines = [line for _, line in sorted(zip(order, lines), key=lambda pair: int(pair[0].group(1)))]
+        for line_num, child in enumerate(lines, 1):
             polygon: list[tuple[int, int]] = []
             baseline: list[tuple[int, int]] = []
-            text = ""
+            readings = []
             for sub in child:
                 name = _local_name(sub.tag)
                 if name == "Coords":
@@ -296,7 +297,9 @@ def parse_page_xml(xml_text: str, folio: str = "", source: str = "") -> list[Lin
                 elif name == "TextEquiv":
                     for uni in sub:
                         if _local_name(uni.tag) == "Unicode" and uni.text is not None:
-                            text = uni.text.strip()
+                            index = sub.get("index", "")
+                            readings.append((int(index) if index.isdecimal() else 0, uni.text.strip()))
+            text = min(readings, key=lambda reading: reading[0])[1] if readings else ""
             records.append(
                 LineRecord(
                     id=child.attrib.get("id", f"{folio_label}_{region_id}_{line_num}"),
