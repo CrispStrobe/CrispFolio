@@ -1219,20 +1219,30 @@ final List<Command> _studyCommands = [
     const [
       Param('query', 'Lemma or dictionary name/ID; without it, lists the dictionary register'),
       Param('text', 'Optional installed lexicon pack ID to search'),
+      Param('language', 'Optional source language filter (e.g. la, grc, ar, he, fa, syc, sa, de)'),
+      Param('target_language', 'Optional gloss language filter (e.g. en, de, fr, la, ar)'),
+      Param(
+        'citations',
+        'Optional dictionary article prose to extract inline primary-source citations and resolve SCH-04 work IDs',
+      ),
       Param('limit', 'Maximum entries to return', type: 'integer', fallback: 20),
     ],
     _historicalDict,
     (r) {
       final entries = _list(r, 'entries');
       final dicts = _list(r, 'dictionaries');
+      final extracted = _list(r, 'extractedCitations');
       final lines = <String>[
+        for (final c in extracted)
+          '${c['work']} ${c['ref']}${c['canonicalWorkId'] != null ? ' → ${c['canonicalWorkId']}' : ''}',
         for (final e in entries) ...[
           '${e['lemma']} (${e['dictionaryId']} · ${e['edition']}) [${e['licence']}]',
           for (final s in _list(e, 'senses'))
             '  ${s['id']}. ${s['definition']}${s['status'] != null ? ' (${s['status']})' : ''}',
         ],
-        if (entries.isEmpty)
-          for (final d in dicts) '${d['id']} — ${d['title']} (${d['edition']}) [${d['licence']}]',
+        if (entries.isEmpty && extracted.isEmpty)
+          for (final d in dicts)
+            '${d['id']} — ${d['title']} (${d['sourceLanguage']}→${d['targetLanguage']}, ${d['edition']}) [${d['licence']}]',
       ];
       return lines.isEmpty ? 'No matching historical dictionary entries.' : lines.join('\n');
     },
@@ -1953,6 +1963,9 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
 Future<Json> _historicalDict(Library library, Json a) async {
   final query = (a['query'] as String? ?? '').trim();
   final textId = (a['text'] as String? ?? '').trim();
+  final sourceLang = (a['language'] as String? ?? '').trim();
+  final targetLang = (a['target_language'] as String? ?? '').trim();
+  final citationsProse = (a['citations'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
   final entries = <Json>[];
   if (textId.isNotEmpty) {
@@ -1973,11 +1986,28 @@ Future<Json> _historicalDict(Library library, Json a) async {
       }
     }
   }
-  final matchedDict = query.isEmpty ? null : lookupHistoricalDictionary(query);
-  final dicts = matchedDict != null
-      ? [matchedDict.toJson()]
-      : [for (final d in historicalDictionaryRegister) d.toJson()];
-  return {if (query.isNotEmpty) 'query': query, 'entries': entries, 'dictionaries': dicts};
+  final extractedCitations = <Json>[
+    for (final c in extractInlineDictionaryCitations(citationsProse))
+      {...c.toJson(), if (resolveCitationWorkId(c) case final String wid) 'canonicalWorkId': wid},
+  ];
+  final filteredDicts = lookupHistoricalDictionaries(
+    query: query.isEmpty || entries.isNotEmpty ? null : query,
+    sourceLanguage: sourceLang,
+    targetLanguage: targetLang,
+  );
+  final dicts = [
+    for (final d
+        in filteredDicts.isNotEmpty || sourceLang.isNotEmpty || targetLang.isNotEmpty
+            ? filteredDicts
+            : historicalDictionaryRegister)
+      d.toJson(),
+  ];
+  return {
+    if (query.isNotEmpty) 'query': query,
+    if (extractedCitations.isNotEmpty) 'extractedCitations': extractedCitations,
+    'entries': entries,
+    'dictionaries': dicts,
+  };
 }
 
 Future<Json> _topics(Library library, Json a) async {

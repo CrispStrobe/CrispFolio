@@ -423,7 +423,8 @@ void main() {
     }
     expect(withSanskrit, greaterThanOrEqualTo(96));
 
-    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, and Indian traditions.
+    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, and Indian traditions.
+    expect(concordance.concepts.length, greaterThanOrEqualTo(120));
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
@@ -440,6 +441,15 @@ void main() {
     expect(concordance.lookup('caitanya').map((c) => c.id), contains('consciousness-cit'));
     expect(concordance.lookup('Gewissen').map((c) => c.id), contains('conscience-syneidesis'));
     expect(concordance.lookup('sensus litteralis').map((c) => c.id), contains('exoteric-zahir'));
+    expect(concordance.lookup('ܓܢܣܐ').map((c) => c.id), contains('genus-genos'));
+    expect(concordance.lookup('intentio').map((c) => c.id), contains('intentionality-intentio'));
+    expect(concordance.lookup('التأويل').map((c) => c.id), contains('interpretation-hermeneia'));
+    expect(concordance.lookup('היקש').map((c) => c.id), contains('analogy-qiyas'));
+    expect(concordance.lookup('शून्यता').map((c) => c.id), contains('emptiness-sunyata'));
+    expect(
+      concordance.lookup('प्रतीत्यसमुत्पाद').map((c) => c.id),
+      contains('dependent-origination-pratityasamutpada'),
+    );
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -453,8 +463,11 @@ void main() {
     final jsonText = exportTermsJson(concordance.concepts.skip(80).toList());
     final fromJson = parseTermsAuto(jsonText);
     expect(fromJson, hasLength(concordance.concepts.length - 80));
-    expect(fromJson.last.id, 'consciousness-cit');
-    expect(fromJson.last.loci, contains('Plotinus, Enn. V.3'));
+    expect(
+      fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
+      contains('Plotinus, Enn. V.3'),
+    );
+    expect(fromJson.last.id, 'dependent-origination-pratityasamutpada');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
