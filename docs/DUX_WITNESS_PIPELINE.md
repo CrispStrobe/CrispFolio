@@ -12,7 +12,7 @@ The [Dux pilot](DUX_1520_OCR.md) uses MDZ hOCR with a Tesseract fallback and Kra
 
 ## Run and edit a witness
 
-The input spec names `witness`, `work`, `expression`, `shelfmark`, `coverage`, `manifest` and `recipe`. The worker expands the selected positions against the library's manifest, pins its bytes, and records each canvas and image URL. `printed_folios` comes from image review. `folio_labels` records written foliation when the manuscript mapping is verified. For Kraken, pin the model and layout checkpoint by SHA-256. Store downloaded models in `FOLIO_OCR_WEIGHTS_DIR` and keep `FOLIO_OCR_CACHE` on the worker so the same job can resume.
+The input spec names `witness`, `work`, `expression`, `shelfmark`, `coverage`, `manifest` and `recipe`. The worker expands the selected positions against the library's manifest, pins its bytes, and records each canvas and image URL. `printed_folios` comes from image review. `folio_labels` records written foliation when the manuscript mapping is verified. For Kraken, pin the model and layout checkpoint by SHA-256. An optional `recipe.comparison` pins a second recognizer on the same line geometry. Store downloaded models in `FOLIO_OCR_WEIGHTS_DIR` and keep `FOLIO_OCR_CACHE` on the worker so the same job can resume.
 
 ```sh
 python3 tool/witness_ocr.py plan holding.spec.json holding-plan.witness-ocr.json --scans 15-22
@@ -43,7 +43,7 @@ The three MDZ runs cover 742 scan positions, including blanks. The local packs r
 
 An image-checked print regression covers 46 selected body lines across all seven requested passages. Strict NFC with collapsed whitespace measured 1.54% CER on the raw output and 1.02% with existing image corrections. On 31 identical crops, stock scored 1.54% and the earlier fine-tune 2.67%. Three illustrated initials dropped by the line crops were audited separately. Use these lines as fixed regression examples. The quality gate still needs complete held-out pages and independent layout annotations.
 
-The Paris A-588 provider-OCR sample covers scans 8, 18, 22 and 32. The Sorbonne I.30 sample covers images 51–52, folios 25v–26r. On the Sorbonne scans the opening is on the right of 25v at `l0084` and the ending is on the left of 26r at `l0025`. The first draft earned 55 edits on 114 base letters across three image-checked lines after folding abbreviation marks, punctuation, and spaces. This measures a narrow diagnostic on exact lines. The layout also interleaved several margin detections with the right column, so chapter alignment needs body-zone boundaries. [Sorbonne facsimile](https://nubis.bis-sorbonne.fr/ark:/15733/150n) · [Critical apparatus](https://doi.org/10.4000/yod.4061)
+The Paris A-588 provider-OCR sample covers scans 8, 18, 22 and 32. The Sorbonne I.30 sample covers images 51–52, folios 25v–26r. On the Sorbonne scans the opening is on the right of 25v at `l0084` and the ending is on the left of 26r at `l0025`. The first draft had 55 edits on 114 base letters across three image-checked lines after folding abbreviation marks, punctuation, and spaces. PP-OCRv6 medium reduced that to 25 edits at both tested resolutions. This is a narrow diagnostic on exact lines. The layout also interleaved several margin detections with the right column, so chapter alignment needs body-zone boundaries. [Sorbonne facsimile](https://nubis.bis-sorbonne.fr/ark:/15733/150n) · [Critical apparatus](https://doi.org/10.4000/yod.4061)
 
 ## Automatic layout and evaluation
 

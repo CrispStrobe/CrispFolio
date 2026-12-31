@@ -163,14 +163,18 @@ def seal_alto(raw, plan, alto, receipt, output):
 
 def seal_kraken(raw, plan, reports, output):
     artifacts = []
+    recipe = plan['recipe']
+    models = [recipe['recognizer']['sha256']]
+    if recipe.get('comparison'):
+        models.append(recipe['comparison']['sha256'])
     for page in plan['pages']:
         directory = reports / page['id']
         result = json.loads((directory / 'report.json').read_bytes())
         source = result['source']
         if source.get('canvas') != page['canvas'] or source.get('image_url') != page['image']:
             raise ValueError(f'{page["id"]} belongs to a different canvas or derivative')
-        if result['config']['models'][0]['sha256'] != plan['recipe']['recognizer']['sha256']:
-            raise ValueError(f'{page["id"]} uses a different recognition model')
+        if [model['sha256'] for model in result['config']['models']] != models:
+            raise ValueError(f'{page["id"]} uses different recognition models')
         entry = artifact(directory / 'page.xml', 'page', [page['id']])
         if entry['sha256'] != result['page_sha256']:
             raise ValueError(f'{page["id"]} PAGE XML failed its checksum')
@@ -242,10 +246,11 @@ def run_kraken(raw, plan, root, model, weights, output):
     layouts = [root / 'reviewed' / f'{page["id"]}.xml' for page in plan['pages']]
     revision = sha(json.dumps([sha(p.read_bytes()) if p.is_file() else None for p in layouts]).encode())[:16]
     reports = root / 'recognition' / revision
+    comparison = ('--compare', checked_weight(weights, recipe['comparison'])) if recipe.get('comparison') else ()
     execute(sys.executable, ROOT / 'manuscript_htr.py', page_map, '--out', reports,
             '--layout', layout, '--model', model, '--direction', recipe.get('direction', 'ltr'),
             '--device', os.environ.get('FOLIO_OCR_DEVICE', 'cpu'),
-            '--threads', os.environ.get('FOLIO_OCR_THREADS', '2'))
+            '--threads', os.environ.get('FOLIO_OCR_THREADS', '2'), *comparison)
     if missing:
         raise ValueError(f'{len(missing)} source scans could not be downloaded; recognized pages are cached')
     seal_kraken(raw, plan, reports, output)

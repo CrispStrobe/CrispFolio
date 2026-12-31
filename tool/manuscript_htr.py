@@ -143,24 +143,27 @@ class Kraken:
         else:
             from shapely.errors import GEOSException
 
-            try:
-                layout = self.segment(im)
-            except GEOSException:
-                # Integer-scale polygon postprocessing can produce touching or
-                # self-intersecting contours. Rerun geometry on a new raster,
-                # then project valid polygons back to the original scan.
-                for factor in (0.85, 1.15):
-                    derivative = im.resize(tuple(round(d * factor) for d in im.size), self.image.Resampling.BICUBIC)
-                    try:
-                        candidate = self.segment(derivative)
-                    except GEOSException:
-                        continue
-                    if candidate.lines:
-                        layout = resize_layout(candidate, derivative.size, im.size)
-                        print(f'{filename}: layout recovered at {derivative.width}×{derivative.height}', flush=True)
-                        break
-                else:
-                    raise
+            # Recompute rejected polygons at another scale, then project valid
+            # baselines and polygons onto the original raster for recognition.
+            factors = (1, 0.85, 1.15, 0.72)
+            for factor in factors:
+                derivative = im if factor == 1 else im.resize(
+                    tuple(round(d * factor) for d in im.size), self.image.Resampling.BICUBIC,
+                )
+                try:
+                    layout = self.segment(derivative)
+                except Exception as error:
+                    invalid_geometry = isinstance(error, GEOSException) or str(error).startswith(
+                        'Invalid bounding polygon computed:',
+                    )
+                    if not invalid_geometry or factor == factors[-1]:
+                        raise
+                    continue
+                if layout.lines and factor != 1:
+                    layout = resize_layout(layout, derivative.size, im.size)
+                    print(f'{filename}: layout recovered at {derivative.width}×{derivative.height}', flush=True)
+                if layout.lines:
+                    break
         if not layout.lines:
             raise ValueError("No baselines detected")
         # A reviewed XML already has stable IDs that can be cited across reruns.
