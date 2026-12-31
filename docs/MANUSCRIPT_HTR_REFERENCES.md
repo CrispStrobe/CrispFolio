@@ -96,7 +96,7 @@ EPARCHOS is in the published training inventory of the base model. The improveme
 
 ## Scoring uncropped manuscript pages
 
-`tool/htr_page_score.py` scores the PAGE XML output of `tool/manuscript_htr.py` in reading order. Its reference JSON lists each page's worker `id`, PAGE `reference` path, `sha256`, training-exposure `split` and `scope` (`whole-page` or `annotated-text`). Run it on the primary PAGE reading or the pinned alternate from the worker report.
+`tool/htr_page_score.py` scores the PAGE XML output of `tool/manuscript_htr.py` in reading order. Its reference JSON lists each page's worker `id`, PAGE XML or ALTO `reference` path, `sha256`, training-exposure `split` and `scope` (`whole-page` or `annotated-text`). Run it on the primary PAGE reading or the pinned alternate from the worker report.
 
 ```sh
 python3 tool/htr_page_score.py references.json prediction-dir --out primary.json
