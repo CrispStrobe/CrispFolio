@@ -4,6 +4,22 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-05 Citation styles and explicit page evidence.**
+  - Extended [`edition_citation.dart`](../packages/folio_core/lib/src/edition_citation.dart) with
+    `CitationStyle` (`chicagoNote`, `chicagoBibliography`, `mlaInText`, `mlaWorksCited`),
+    `CitationLocationKind`, and `CitationPageEvidence` distinguishing `editionPrintPage`,
+    `scanImage`, `canonicalPassage`, and `syntheticSegment`, preserving non-numeric volume/folio
+    labels, omitting unverified printed pagination with an explicit `omissionReason`, and including
+    stable `editionId`, `sourceVersion`, licence, and attribution in structured JSON export (tested
+    in [`edition_citation_test.dart`](../packages/folio_core/test/edition_citation_test.dart)).
+  - Wired `citation` / `format_citation` into
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the reader
+    `Cite passage` dialog with one-tap style/JSON copy and explicit page-evidence badge to
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **BIB-10 / MED-33 / EVD-03 CLI/MCP + reader UI wiring and `crisp_language` format CI fix.**
   - Formatted all 11 unformatted Dart files in `packages/crisp_language/` to restore green
     `dart format --output=none --set-exit-if-changed -l 100 .` on `main`.
