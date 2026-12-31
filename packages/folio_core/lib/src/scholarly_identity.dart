@@ -607,7 +607,7 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
       'ar': ['دلالة الحائرين'],
       'jrb': ['דלאלה אלחאירין', 'דלאלת אלחאירין'],
       'he': ['מורה נבוכים', 'מורה הנבוכים'],
-      'la': ['Dux neutrorum', 'Doctor perplexorum'],
+      'la': ['Dux neutrorum', 'Dux seu Director dubitantium aut perplexorum', 'Doctor perplexorum'],
       'en': ['The Guide for the Perplexed', 'Guide of the Perplexed'],
       'de': ['Führer der Unschlüssigen'],
       'fr': ['Le Guide des égarés'],

@@ -74,6 +74,23 @@ void main() {
     expect(json['translator'], 'Samuel ibn Tibbon');
   });
 
+  test('the 1520 Dux OCR packs share the Guide authority and retain their copy IDs', () {
+    final copies = ['bamberg', 'munich-sample', 'regensburg-sample'];
+    final editions = [
+      for (final copy in copies)
+        ScholarlyIdentity.fromPackInfo(
+          _pack(
+            'maimonides-dux-1520-$copy',
+            'Dux seu Director dubitantium aut perplexorum',
+            author: 'Moses Maimonides',
+            language: 'la',
+          ),
+        ),
+    ];
+    expect(editions.map((e) => e.workId).toSet(), {'work:maimonides/guide-for-the-perplexed'});
+    expect(editions.map((e) => e.editionId), copies.map((copy) => 'maimonides-dux-1520-$copy'));
+  });
+
   test(
     'SCH-04 cross-script lookup resolves Arabic, Judaeo-Arabic, Hebrew, Greek, Latin, and Sanskrit',
     () {

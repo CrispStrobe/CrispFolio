@@ -276,7 +276,7 @@ See [`docs/LEARNING.md`](docs/LEARNING.md). Keep private progress local.
 
 ## 5. OCR, Scansion & Importers
 
-The [Dux neutrorum pilot](docs/DUX_1520_OCR.md) records the print witnesses, manuscript checks, and OCR import workflow.
+The [Dux neutrorum pilot](docs/DUX_1520_OCR.md) records the print witnesses, manuscript checks, and OCR import workflow. The [witness pipeline plan](docs/DUX_WITNESS_PIPELINE.md) describes the shared CLI and GUI entry points, automatic layout, and how to scale this to more copies and manuscripts.
 
 - [ ] **DREY-01 / DREY-02** Compare UB Tübingen Gd 37 against Internet Archive scans for Drey (1819, PD), complete pagination preflight across all 265 canvases, run Fraktur OCR/review, regenerate TEI/ALTO/pack, and publish if rights review clears ([checklist](docs/PLAN.md#historical-ocr-and-release-checks)).
 - [ ] **OCR-LLM-02 & Phase 2b** Verify two-pass OCR on desktop/web with an authorized key; compare Dart vs. Python outputs over 50 pages and Lector Q4_K vs. Q8 (plus Medusa on handwritten lines); qualify the [six Lector aliases](docs/LECTOR.md) with fresh caches/offline reuse; add downloadable GGUF OCR entries and an on-demand `tesseract.js` web worker; verify the 1:1 active-line magnifier in `FolioScanView` on real high-DPI scans and report fixed-scan CER for `latin`, `grc`, `fraktur`, `hbo`, and `ar`.
