@@ -14,6 +14,31 @@ The reader links to [the individual Georges article](https://poliorcetes.github.
 | [BSB 11644711](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11644711/manifest), 1880 | The IIIF manifest marks this I–Z scan [NoC-NC](https://rightsstatements.org/vocab/NoC-NC/1.0/). The same marker occurs in the manifests for the [historical list](https://de.wikipedia.org/wiki/Lateinisch-deutsches_und_deutsch-lateinisches_Handwörterbuch) IDs 11105135, 10586700, 11105172, 11105173, 10586698, 10586699, 10625426 and 10625427. Keep links. |
 | [1913–18](https://catalogue.nli.ie/Record/vtls000398937) | Distinct expanded edition revised by Heinrich Georges. Print is public domain. No verified reusable digital file found in this review. |
 
+## Additional Georges files and local import
+
+| Source | Evidence and decision |
+| --- | --- |
+| [UZH Mittellatein](https://www.iaka.uzh.ch/de/klph/it/mls.html) | Philipp Roelli's Dictan files include Georges 1913, v5, with corrections credited to Ph. Verkerk and others. The page links [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), which permits commercial use, while its German wording restricts use to noncommercial purposes. Obtain clarification of the exact grant and source transcription before distribution. The Perseus attribution for LSJ does not establish a Perseus origin for Georges. |
+| [pharos-alexandria/wb](https://github.com/pharos-alexandria/wb) | Mac Dictionary conversions from [Hu Zheng's StarDict collection](http://download.huzheng.org/de/). Its three archive headers identify Georges Latin → German 1913–18 (54,815 entries), German → Latin 1910 (26,608) and Pape Greek → German (98,893). The headers give no transcription credits or redistribution terms. |
+| [Latin dictionaries, Georges 1910](https://latin-dict.github.io/dictionaries/Georges1910.html) | **German → Latin**. The project cites Zeno, marks the work with [PDM 1.0](https://creativecommons.org/publicdomain/mark/1.0/) and flags about 600 incomplete keys. The mark records an assessment. The [repository's software dedication](https://github.com/latin-dict/Georges1910) leaves the source of the electronic text unresolved. Hold redistribution pending evidence for the transcription and any applicable [database rights](https://www.gesetze-im-internet.de/urhg/__87b.html). |
+| [FireDict](https://tuxor1337.frama.io/firedict/dictionaries.html) | Latin dictionaries credits Thomas Vogt for a compact StarDict version. His [Dictmaster Zeno plugin](https://framagit.org/tuxor1337/dictmaster/-/blob/06999c3f446e1f6af000303890fa749dd068de25/dictmaster/plugins/zeno.py#L32-58) explicitly handles Georges 1913, Georges 1910 and Pape. FireDict lists 54,831 Latin → German entries. Counts and names alone cannot establish the chain of custody of a specific file. |
+| [Würzburg Digitale Bibliothek](https://www.germanistik.uni-wuerzburg.de/computerphilologie/forschung/projekte/digibib/) | The project describes TextGrid acquiring Zeno texts and lists both editions. Public title searches for [Handwörterbuch](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3AHandw%C3%B6rterbuch&limit=20) and [lateinisch-deutsches](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22lateinisch-deutsches%22&limit=20) did not identify a released Georges object. Obtain the edition identifiers and object-level terms from TextGrid. |
+| [Propylaeum BSB 11280473](https://www.propylaeumsearch.de/propylaeumsearch/Search2Record/bsb11280473) | 1855 Latin → German. Both [volume I](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11280473/manifest) and [volume II](https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11280474/manifest) have [NoC-NC](https://rightsstatements.org/vocab/NoC-NC/1.0/) scan restrictions. Keep links. |
+
+### Bring your own file
+
+Use a copy you have permission to convert. Keep its original notices and source details. Run either command from the repository root with Python 3.11 or later, then import the resulting XML as a TEI dictionary. The commands work offline, create a new file, and never publish it.
+
+```sh
+python3 tool/import_dictan.py Georges.fdb local-fdb.xml --language la --georges
+python3 tool/import_apple_dictionary.py Georges_lat-de.dictionary local-mac.xml --language la --numbered-headwords
+```
+
+- Dictan supports single-part FDB v3 with sequential word IDs, zlib blocks and UTF-8 articles. Media, mappings, relations and abbreviation tables are unsupported. The optional Georges flag strips final commas and superscript numbers from keys.
+- The Mac converter reads unprotected DictUnifier bundles or their Body.data files. The optional numbered-headwords flag strips trailing parenthesized numbers from keys.
+- Both preserve the original label in TEI `entry/@n` and emit separate articles for homographs. Formatting becomes plain text. Set the headword language to `de` for German → Latin and `grc` for ancient Greek.
+- For StarDict, import a ZIP of the matching .ifo, .idx and .dict or .dict.dz files. Extract .tar.bz2 archives before zipping. TEI dictionaries with `entry` or `entryFree` and `orth` already have a reader.
+
 ## Other Latin resources
 
 The [Zürich resource list](https://www.ub.uzh.ch/apps/fachinformationen/de/api/collection/397.html?version=1.0) points to Zeno for Georges and Perseus for Lewis & Short. [FU Berlin](https://www.geisteswissenschaften.fu-berlin.de/we02/studium/links/latein/index.html) lists a campus-access Georges service. A library subscription, an external link to Orbis Latinus or Forcellini, or [free TLL PDF access](https://thesaurus.badw.de/tll-digital/tll-open-access.html) supplies no blanket redistribution grant. Keep these services external pending file-specific evidence.

@@ -15,6 +15,23 @@ PackInfo _info(String language, [String references = 'lexicon']) => PackInfo(
 );
 
 void main() {
+  test('local TEI imports keep numbered homographs and their definitions separate', () {
+    const source =
+        '<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>'
+        '<entry n="test,¹"><form><orth xml:lang="la">test</orth></form>'
+        '<sense><def>first</def><def>second</def></sense></entry>'
+        '<entry n="test (2)"><form><orth xml:lang="la">test</orth></form>'
+        '<sense><def>other</def></sense></entry></body></text></TEI>';
+    expect(isTeiDictionary(source), isTrue);
+    expect(teiDictionaryLanguage(source), 'la');
+    final result = importTeiDictionary(source, _info('la'));
+    expect(result.warnings, isEmpty);
+    final pack = Pack.open(result.pack.build());
+    expect(pack.passageCount, 2);
+    expect(pack.text(0, pack.end(0)), 'test\nfirst\nsecond');
+    expect(pack.text(pack.start(1), pack.end(1)), 'test\nother');
+  });
+
   test('Arabic lexical imports retain root, sense and verb-pattern evidence', () {
     final chain = importArabicChainBank(
       'PAR_LEMMA_AR,PAR_POS,ROOT,LEMMA_Ar,POS,GLOSS\n'
