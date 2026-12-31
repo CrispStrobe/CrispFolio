@@ -4,6 +4,23 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-09 Guided structured query builder and formula-safe search-result TSV/XLSX export.**
+  - Added [`search_export.dart`](../packages/folio_core/lib/src/search_export.dart)
+    (`GuidedQuerySpec`, `GuidedQueryTerm`, `expandArabicClitics`, `QueryLayerAudit`,
+    `buildSearchResultExport`, `exportSearchResultsTsv`, `exportSearchResultsXlsx`) compiling
+    mixed `form`/`exact`/`lemma`/`root` terms, alternatives, wildcards, Arabic clitic-aware
+    proclitic expansion, and ordered/unordered proximity onto CrispFolio's `Query` AST, auditing
+    missing pack layers, flagging cross-page spans (`crossesPageBoundary`), and exporting
+    formula-safe TSV and two-sheet OOXML `.xlsx` (`Results`, `Info`) with explicit row-limit
+    truncation disclosure and zero extra data transfer (tested in
+    [`search_export_test.dart`](../packages/folio_core/test/search_export_test.dart)).
+  - Registered `search-export` / `export_search_results` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart) (tested
+    in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)) and added the
+    `_GuidedQueryBuilderDialog` + `Export TSV` / `Export XLSX` actions to
+    [`search_page.dart`](../app/lib/pages/search_page.dart) with German/French translations and
+    widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **CAT-08 Structured Arabic personal-name queries and contradiction evidence.**
   - Added [`arabic_names.dart`](../packages/folio_core/lib/src/arabic_names.dart)
     (`ArabicNameProfile`, `ArabicNameQuery`, `ArabicNameMatch`, `ArabicNameDirectory`,
