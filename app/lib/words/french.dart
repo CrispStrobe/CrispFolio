@@ -2136,4 +2136,5 @@ const french = {
   '{0} primary citations': '{0} citations primaires',
   'Automatic': 'Automatique',
   'Cross-edition concordance': 'Concordance inter-éditions',
+  'Septuagint / Masoretic structure': 'Structure Septante / Massorétique',
 };
