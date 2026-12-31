@@ -500,6 +500,11 @@ const frenchMessages = {
   'TEI XML, also dictionaries': 'TEI XML, y compris dictionnaires',
   'TEI XML (dictionaries: TEI Lex-0)': 'TEI XML (dictionnaires : TEI Lex-0)',
   'TEI XML (diplomatic manuscript)': 'TEI XML (manuscrit diplomatique)',
+  'TEI XML (linguistic <w> annotations)': 'TEI XML (annotations linguistiques <w>)',
+  'Universal Dependencies (CoNLL-U)': 'Universal Dependencies (CoNLL-U)',
+  'Typst critical edition (PDF source)': 'Édition critique Typst (source PDF)',
+  'LaTeX reledmac critical edition': 'Édition critique LaTeX (reledmac)',
+  'Standalone interactive web edition (HTML)': 'Édition web interactive autonome (HTML)',
   'ALTO XML (OCR/HTR)': 'ALTO XML (OCR/HTR)',
   'PAGE XML (HTR)': 'PAGE XML (HTR)',
   'Lector Markdown (OCR/HTR)': 'Markdown Lector (OCR/HTR)',
@@ -1044,6 +1049,7 @@ const frenchMessages = {
   'The model file is incomplete': 'Le fichier du modèle est incomplet',
 
   // Files that cannot be read
+  'External NLP backend "{0}" timed out': 'Délai dépassé pour le moteur NLP externe « {0} »',
   'No readable TEI text or sourceDoc lines':
       'Aucun texte lisible ni aucune ligne sourceDoc dans le document TEI',
   'Malformed TEI XML: {0}': 'XML TEI invalide : {0}',

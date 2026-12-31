@@ -16,9 +16,16 @@ import '../words/words.dart';
 
 /// Saves a text as a file, with other texts beside it.
 class ExportPage extends StatefulWidget {
-  const ExportPage(this.info, {super.key, this.pickAlignmentJson, this.onSaveFile});
+  const ExportPage(
+    this.info, {
+    super.key,
+    this.initialFormat,
+    this.pickAlignmentJson,
+    this.onSaveFile,
+  });
 
   final PackInfo info;
+  final String? initialFormat;
   final Future<String?> Function()? pickAlignmentJson;
   final Future<bool> Function(String name, Uint8List bytes, {Rect? from})? onSaveFile;
 
@@ -28,7 +35,9 @@ class ExportPage extends StatefulWidget {
 
 class _ExportPageState extends State<ExportPage> {
   late final Shelf _shelf = ShelfScope.of(context);
-  String _format = 'docx';
+  late String _format = exportFormats.containsKey(widget.initialFormat)
+      ? widget.initialFormat!
+      : 'docx';
   bool _keepLocalEdits = true;
   late final _beside = {
     for (final id in [?_shelf.beside[widget.info.id]])
@@ -330,7 +339,17 @@ class _ExportPageState extends State<ExportPage> {
           ),
         ],
       ],
-      if (_beside.length == 1 && _format != 'tei' && !_keepsLayout)
+      if (_beside.length == 1 &&
+          !const {
+            'tei',
+            'tei-ms',
+            'tei-ling',
+            'conllu',
+            'typst',
+            'reledmac',
+            'web-edition',
+          }.contains(_format) &&
+          !_keepsLayout)
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: _sentences,

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math';
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -9,6 +10,7 @@ import '../parts/common.dart';
 import '../parts/edit_reading.dart' show canEditReadings;
 import '../parts/status_bar.dart';
 import '../words/words.dart';
+import 'export_page.dart';
 import 'order_page.dart';
 
 enum _View { tree, changes }
@@ -35,6 +37,7 @@ class _FamilyPageState extends State<FamilyPage> {
   late final _hasHands = _states.states.values.any((s) => s.kind == StateKind.hand);
 
   var _view = _View.tree;
+  var _showSplits = false;
 
   /// Whether the text of the edition counts as the oldest where it says nothing.
   var _suppose = false;
@@ -47,6 +50,11 @@ class _FamilyPageState extends State<FamilyPage> {
   late List<(int, Branch)> _tree;
   int _deepest = 1;
   late List<({int passage, VariationPlace place, Origins origins})> _changes;
+  late CharacterMatrix _matrix;
+  late PhyloNode _njTree;
+  late String _njNewick;
+  late int _parsimony;
+  late SplitNetwork _splitNetwork;
 
   @override
   void initState() {
@@ -83,6 +91,11 @@ class _FamilyPageState extends State<FamilyPage> {
       final more = b.origins.first.length - a.origins.first.length;
       return more != 0 ? more : order[a]! - order[b]!;
     });
+    _matrix = CharacterMatrix.fromTextStates(_states, hands: _hands);
+    _njTree = neighborJoining(_matrix);
+    _njNewick = _njTree.toNewick();
+    _parsimony = _matrix.sites.isEmpty ? 0 : fitchParsimonyScore(_njTree, _matrix);
+    _splitNetwork = splitDecomposition(_matrix);
   }
 
   void _set(VoidCallback change) => setState(() {
@@ -119,8 +132,11 @@ class _FamilyPageState extends State<FamilyPage> {
     final info = _pack.info, theme = Theme.of(context), small = theme.textTheme.bodySmall;
     final enough = _family.witnesses.length > 1 && _family.places.isNotEmpty;
     final known = _family.hasDirection;
+    final nonTrivialSplits = _splitNetwork.splits.where((s) => !s.isTrivial).toList();
     final rows = !enough
         ? 0
+        : _showSplits
+        ? nonTrivialSplits.length + 1
         : !known
         ? _family.witnesses.length
         : _view == _View.tree
@@ -171,6 +187,12 @@ class _FamilyPageState extends State<FamilyPage> {
                             selected: _suppose,
                             onSelected: (v) => _set(() => _suppose = v),
                           ),
+                        if (enough)
+                          FilterChip(
+                            label: const Text('Phylogeny & splits'),
+                            selected: _showSplits,
+                            onSelected: (v) => setState(() => _showSplits = v),
+                          ),
                       ],
                     ),
                     if (_hasAnyOrder)
@@ -188,7 +210,7 @@ class _FamilyPageState extends State<FamilyPage> {
                         tr('The edition does not tell of two witnesses here that can be compared.'),
                       )
                     else ...[
-                      if (known) ...[
+                      if (known && !_showSplits) ...[
                         ViewSwitch<_View>(
                           label: tr('What is shown'),
                           value: _view,
@@ -201,7 +223,10 @@ class _FamilyPageState extends State<FamilyPage> {
                         const SizedBox(height: 12),
                       ],
                       Text(
-                        !known
+                        _showSplits
+                            ? 'Unrooted Neighbor-Joining tree, Fitch parsimony, and Split Decomposition '
+                                  'for detecting manuscript contamination.'
+                            : !known
                             ? tr(
                                 'The edition does not say which reading arose from which. So only agreements are counted, '
                                 'and nobody stands above another.',
@@ -240,6 +265,107 @@ class _FamilyPageState extends State<FamilyPage> {
                     ]),
                     style: small,
                   ),
+                );
+              }
+              if (_showSplits) {
+                if (i == 1) {
+                  final shelf = ShelfScope.read(context);
+                  final colors = theme.colorScheme;
+                  return Card(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    child: Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            'Neighbor-Joining · Fitch parsimony: $_parsimony changes',
+                            style: theme.textTheme.titleSmall,
+                          ),
+                          const SizedBox(height: 8),
+                          if (_matrix.witnesses.length >= 2)
+                            SizedBox(
+                              height: (_matrix.witnesses.length * 28.0).clamp(140.0, 320.0),
+                              child: CustomPaint(
+                                painter: _PhylogenyTreePainter(
+                                  root: _njTree,
+                                  labelOf: (id) => _name(_states, id),
+                                  lineColor: colors.primary,
+                                  nodeColor: colors.secondary,
+                                  textColor: colors.onSurface,
+                                ),
+                              ),
+                            ),
+                          const SizedBox(height: 6),
+                          SelectableText(_njNewick, style: small),
+                          const SizedBox(height: 6),
+                          Text(
+                            'Contamination: ${_splitNetwork.incompatiblePairs} incompatible split pairs '
+                            '(reticulation ${(_splitNetwork.reticulationRatio * 100).toStringAsFixed(1)}%)',
+                            style: small,
+                          ),
+                          const SizedBox(height: 10),
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            children: [
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.account_tree_outlined, size: 16),
+                                label: const Text('Copy Newick'),
+                                onPressed: () {
+                                  unawaited(Clipboard.setData(ClipboardData(text: _njNewick)));
+                                  shelf.notices.say('Copied Newick tree');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.code, size: 16),
+                                label: const Text('Copy NEXUS'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(ClipboardData(text: _matrix.toNexus())),
+                                  );
+                                  shelf.notices.say('Copied NEXUS character matrix');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.hub_outlined, size: 16),
+                                label: const Text('Copy SplitsTree'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(
+                                      ClipboardData(text: _splitNetwork.toNexusSplits()),
+                                    ),
+                                  );
+                                  shelf.notices.say('Copied SplitsTree NEXUS splits');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.publish_outlined, size: 16),
+                                label: const Text('Publish edition'),
+                                onPressed: () => unawaited(
+                                  Navigator.of(context).push(
+                                    MaterialPageRoute<void>(
+                                      builder: (_) =>
+                                          ExportPage(_pack.info, initialFormat: 'web-edition'),
+                                    ),
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ],
+                      ),
+                    ),
+                  );
+                }
+                final split = nonTrivialSplits[i - 2];
+                return ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(
+                    '{${split.sideA.map((w) => _name(_states, w)).join(', ')}}  |  '
+                    '{${split.sideB.map((w) => _name(_states, w)).join(', ')}}',
+                  ),
+                  subtitle: Text('Split weight ${split.weight.toStringAsFixed(4)}'),
                 );
               }
               if (!known) return _nearest(_family.witnesses[i - 1]);
@@ -439,4 +565,119 @@ class _KinPage extends StatelessWidget {
       ),
     );
   }
+}
+
+class _PhylogenyTreePainter extends CustomPainter {
+  _PhylogenyTreePainter({
+    required this.root,
+    required this.labelOf,
+    required this.lineColor,
+    required this.nodeColor,
+    required this.textColor,
+  });
+
+  final PhyloNode root;
+  final String Function(String id) labelOf;
+  final Color lineColor, nodeColor, textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final leaves = <PhyloNode>[];
+    void collect(PhyloNode n) {
+      if (n.isLeaf) {
+        leaves.add(n);
+      } else {
+        for (final c in n.children) {
+          collect(c);
+        }
+      }
+    }
+
+    collect(root);
+    if (leaves.isEmpty) return;
+
+    final depth = <PhyloNode, double>{};
+    var maxDepth = 0.0;
+    void measure(PhyloNode n, double d) {
+      depth[n] = d;
+      if (d > maxDepth) maxDepth = d;
+      for (final c in n.children) {
+        measure(c, d + max(0.05, c.branchLength));
+      }
+    }
+
+    measure(root, 0.0);
+    if (maxDepth <= 0) maxDepth = 1.0;
+
+    const leftPad = 14.0;
+    const rightReserve = 120.0;
+    const topPad = 14.0;
+    const bottomPad = 14.0;
+    final usableW = max(40.0, size.width - leftPad - rightReserve);
+    final usableH = max(20.0, size.height - topPad - bottomPad);
+
+    final yPos = <PhyloNode, double>{};
+    for (var i = 0; i < leaves.length; i++) {
+      yPos[leaves[i]] = leaves.length == 1
+          ? topPad + usableH / 2
+          : topPad + (usableH * i) / (leaves.length - 1);
+    }
+
+    double assignY(PhyloNode n) {
+      if (yPos.containsKey(n)) return yPos[n]!;
+      var sum = 0.0;
+      for (final c in n.children) {
+        sum += assignY(c);
+      }
+      final y = n.children.isEmpty ? topPad + usableH / 2 : sum / n.children.length;
+      yPos[n] = y;
+      return y;
+    }
+
+    assignY(root);
+
+    double xOf(PhyloNode n) => leftPad + (depth[n]! / maxDepth) * usableW;
+
+    final stroke = Paint()
+      ..color = lineColor
+      ..strokeWidth = 1.6
+      ..style = PaintingStyle.stroke;
+    final dot = Paint()
+      ..color = nodeColor
+      ..style = PaintingStyle.fill;
+
+    void drawNode(PhyloNode n) {
+      final x = xOf(n), y = yPos[n]!;
+      if (n.isLeaf) {
+        canvas.drawCircle(Offset(x, y), 3.5, dot);
+        final text = n.label == null ? '?' : labelOf(n.label!);
+        final tp = TextPainter(
+          text: TextSpan(
+            text: text,
+            style: TextStyle(color: textColor, fontSize: 11, fontWeight: FontWeight.w500),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout(maxWidth: max(40.0, size.width - x - 10));
+        tp.paint(canvas, Offset(x + 7, y - tp.height / 2));
+        return;
+      }
+      var minY = double.infinity, maxY = -double.infinity;
+      for (final c in n.children) {
+        final cy = yPos[c]!;
+        if (cy < minY) minY = cy;
+        if (cy > maxY) maxY = cy;
+        canvas.drawLine(Offset(x, cy), Offset(xOf(c), cy), stroke);
+        drawNode(c);
+      }
+      if (n.children.length >= 2) {
+        canvas.drawLine(Offset(x, minY), Offset(x, maxY), stroke);
+      }
+      canvas.drawCircle(Offset(x, y), 2.5, dot);
+    }
+
+    drawNode(root);
+  }
+
+  @override
+  bool shouldRepaint(covariant _PhylogenyTreePainter oldDelegate) => oldDelegate.root != root;
 }

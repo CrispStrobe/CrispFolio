@@ -10,6 +10,7 @@ import '../parts/status_bar.dart';
 import '../parts/typed.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'reuse_page.dart';
 import 'search_page.dart';
 
 /// Words that stand together again and again in a text, or more often than in
@@ -136,7 +137,19 @@ class _PhrasesPageState extends State<PhrasesPage> {
           item.info,
     ];
     return Scaffold(
-      appBar: AppBar(title: Text(tr('Phrases'), overflow: TextOverflow.ellipsis)),
+      appBar: AppBar(
+        title: Text(tr('Phrases'), overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: 'Text reuse',
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => unawaited(
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => ReusePage(pack: _pack))),
+            ),
+          ),
+        ],
+      ),
       bottomNavigationBar: const StatusBar(),
       body: Align(
         alignment: Alignment.topCenter,
