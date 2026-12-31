@@ -121,3 +121,7 @@ export 'src/passage_text_offsets.dart';
 
 export 'src/catalogue_facets.dart';
 export 'src/catalogue_facet_pilot.dart';
+export 'src/corpus_graph.dart';
+export 'src/corpus_profile.dart';
+export 'src/graph_query.dart';
+export 'src/lazy_pack.dart';

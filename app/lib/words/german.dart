@@ -859,6 +859,7 @@ const german = {
   'Close this message': 'Diese Meldung schließen',
   'Earlier messages': 'Frühere Meldungen',
   'Close': 'Schließen',
+  'Schema & graph': 'Schema & Graph',
   'Cancel': 'Abbrechen',
   'Keep': 'Behalten',
   'Remove': 'Entfernen',

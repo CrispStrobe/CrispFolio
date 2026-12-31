@@ -20,6 +20,7 @@ import 'library.dart';
 import 'link_models.dart';
 import 'marks.dart';
 import 'meaning.dart';
+import 'mmap.dart';
 import 'models.dart';
 import 'services.dart';
 import 'whole_texts.dart' show Listener;
@@ -37,7 +38,7 @@ class FolderLibrary
         ServiceLibrary,
         Listener,
         Closeable {
-  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024})
+  FolderLibrary(this.folder, {int cacheBytes = 256 * 1024 * 1024, this.useMmap = true})
     : _open = PackCache<Pack>(maxBytes: cacheBytes);
 
   /// `$FOLIO_HOME`, or `.crispfolio` in the home folder.
@@ -48,6 +49,7 @@ class FolderLibrary
   }
 
   final Directory folder;
+  final bool useMmap;
   final PackCache<Pack> _open;
 
   @override
@@ -179,7 +181,8 @@ class FolderLibrary
     }
     // Its other language may come to stand beside it.
     if (sameVolume(id).isNotEmpty) await WordPairs.load();
-    return Pack.open(await file.readAsBytes());
+    final mapped = useMmap ? mmapReadOnlyFile(file.path) : null;
+    return Pack.open(mapped ?? await file.readAsBytes());
   }
 
   @override

@@ -58,6 +58,13 @@ class PackBuilder {
     }
     annotations.addAll(pack.annotations);
     states.addAll(pack.states);
+    for (final name in pack.sectionNames) {
+      if (name.startsWith('graph.')) {
+        if (pack.rawSection(name) case final bytes?) {
+          extraSections[name] = bytes;
+        }
+      }
+    }
   }
 
   final PackInfo info;
@@ -74,6 +81,9 @@ class PackBuilder {
   bool _startsModified = false;
   Pack? _encodedReadings;
   final annotations = <Annotation>[];
+
+  /// Optional aligned binary sections (e.g. `graph.*`) embedded in `FOLIO1`.
+  final extraSections = <String, Uint8List>{};
 
   /// The witnesses, hands and stages that the readings name.
   final states = <TextState>[];
@@ -406,7 +416,33 @@ class PackBuilder {
     }
 
     sections['annotations'] = utf8.encode(jsonEncode(annotations));
+    if (annotations.isNotEmpty) {
+      final sorted = [...annotations]
+        ..sort((a, b) => a.start != b.start ? a.start.compareTo(b.start) : a.end.compareTo(b.end));
+      final starts = Uint32List(sorted.length);
+      final ends = Uint32List(sorted.length);
+      final maxEnd = Uint32List(sorted.length);
+      final types = <String>[];
+      final data = <String>[];
+      var runningMax = 0;
+      for (var i = 0; i < sorted.length; i++) {
+        final a = sorted[i];
+        starts[i] = a.start < 0 ? 0 : a.start;
+        final e = a.end < a.start ? a.start : a.end;
+        ends[i] = e;
+        if (e > runningMax) runningMax = e;
+        maxEnd[i] = runningMax;
+        types.add(a.type);
+        data.add(a.data.isEmpty ? '' : jsonEncode(a.data));
+      }
+      sections['ann.starts'] = starts.buffer.asUint8List();
+      sections['ann.ends'] = ends.buffer.asUint8List();
+      sections['ann.maxend'] = maxEnd.buffer.asUint8List();
+      _strings(sections, 'ann.types', types);
+      _strings(sections, 'ann.data', data);
+    }
     if (states.isNotEmpty) sections['states'] = utf8.encode(jsonEncode(states));
+    sections.addAll(extraSections);
 
     final table = <String, List<int>>{};
     var offset = 0;
