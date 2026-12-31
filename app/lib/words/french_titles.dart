@@ -168,6 +168,8 @@ const frenchTitles = {
       'Schèmes verbaux attestés et transitivité par racine',
   // Dictionaries
   'Latin dictionary': 'Dictionnaire latin',
+  'Georges (Latin–German)': 'Georges (latin–allemand)',
+  'Hannover, 1913–1918': 'Hanovre, 1913–1918',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, dictionnaire latin-anglais',
   'Brief lexicon of biblical Greek': 'Petit lexique du grec biblique',
   'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith':

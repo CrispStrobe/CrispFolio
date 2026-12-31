@@ -163,6 +163,8 @@ const germanTitles = {
       'Belegte Verbstämme und Transitivität nach Wurzeln',
   // Dictionaries
   'Latin dictionary': 'Lateinisches Wörterbuch',
+  'Georges (Latin–German)': 'Georges (Latein–Deutsch)',
+  'Hannover, 1913–1918': 'Hannover, 1913–1918',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, lateinisch-englisch',
   'Brief lexicon of biblical Greek': 'Kurzes Wörterbuch des biblischen Griechisch',
   'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith':

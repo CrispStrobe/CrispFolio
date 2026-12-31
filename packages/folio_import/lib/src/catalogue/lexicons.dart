@@ -71,7 +71,7 @@ final CatalogueEntry _georges = CatalogueEntry(
   63.8,
   () => PackInfo(
     id: 'georges',
-    title: 'Georges · Ausführliches lateinisch-deutsches Handwörterbuch',
+    title: 'Georges (Latin–German)',
     edition: 'Hannover, 1913–1918',
     language: 'la',
     licence: Licence.parse('LicenseRef-Public-Domain'),

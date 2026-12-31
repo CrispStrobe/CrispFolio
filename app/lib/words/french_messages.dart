@@ -160,6 +160,9 @@ const frenchMessages = {
   "Moss reader payload differs from the verified edition":
       "Les données du manuel de Moss diffèrent de l’édition vérifiée",
   "Unexpected Moss reading row": "Ligne inattendue dans le manuel de Moss",
+  'Empty Georges article: {0}': 'Article vide dans Georges : {0}',
+  'Georges: invalid part {0}': 'Georges : somme de contrôle incorrecte pour la partie {0}',
+  'Incomplete Georges dictionary': 'Dictionnaire de Georges incomplet',
   "Incomplete Moss reader": "Manuel de Moss incomplet",
   "Sefaria and the individual contributors named in each edition.":
       "Sefaria et les contributeurs mentionnés dans chaque édition.",

@@ -598,7 +598,6 @@ const german = {
   "Downloaded": "Heruntergeladen",
   "Predict without vowel marks": "Ohne Vokalzeichen vorhersagen",
   "Compare with edition tags": "Mit den Wortarten der Ausgabe vergleichen",
-  "Prediction": "Vorhersage",
   "Bible dictionaries": "Bibellexika",
   "All dictionaries": "Alle Wörterbücher",
   "Talmud commentaries": "Talmudkommentare",

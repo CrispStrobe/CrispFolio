@@ -592,7 +592,6 @@ const french = {
   "Downloaded": "Téléchargé",
   "Predict without vowel marks": "Prédire sans les signes de vocalisation",
   "Compare with edition tags": "Comparer avec les étiquettes de l’édition",
-  "Prediction": "Prédiction",
   "Bible dictionaries": "Dictionnaires bibliques",
   "All dictionaries": "Tous les dictionnaires",
   "Talmud commentaries": "Commentaires du Talmud",

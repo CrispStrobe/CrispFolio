@@ -374,8 +374,7 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la'});
     expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
     await tapWord(tester, 'cano');
@@ -392,10 +391,7 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Analyse'), findsOneWidget);
     await choose(tester, 'Model', 'LatinCy la_core_web_md (Latin, vectors) · 70 MB');
-    await tester.ensureVisible(find.text('Analyse'));
-    await tester.pumpAndSettle();
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la-md'});
     expect(find.textContaining('Analysed by a program: LatinCy la_core_web_md'), findsOneWidget);
     // Another one can still do it again.
@@ -411,8 +407,7 @@ void main() {
     expect(find.textContaining('what it depends on, and names'), findsOneWidget);
     const names = 'Find the names of persons, places and peoples';
     expect(find.text(names), findsNothing);
-    await tester.tap(find.text('Analyse'));
-    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Analyse'));
     // This one found none, as those did that were used before.
     expect(find.text(names), findsOneWidget);
     await tester.ensureVisible(find.text('Find').last);

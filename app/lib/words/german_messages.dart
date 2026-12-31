@@ -161,6 +161,9 @@ const germanMessages = {
   "Moss reader payload differs from the verified edition":
       "Die Daten des Moss-Lesebuchs weichen von der geprüften Ausgabe ab",
   "Unexpected Moss reading row": "Unerwartete Zeile im Moss-Lesebuch",
+  'Empty Georges article: {0}': 'Leerer Georges-Artikel {0}',
+  'Georges: invalid part {0}': 'Georges: Prüfsumme für Teil {0} stimmt nicht',
+  'Incomplete Georges dictionary': 'Unvollständiges Wörterbuch von Georges',
   "Incomplete Moss reader": "Unvollständiges Moss-Lesebuch",
   "Sefaria and the individual contributors named in each edition.":
       "Sefaria und die in der jeweiligen Ausgabe genannten Mitwirkenden.",
