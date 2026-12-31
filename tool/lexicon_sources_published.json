@@ -1,6 +1,6 @@
 {
-  "revision": "71cebcef742b11df9207b0f65bca0c2ce8f9021a",
-  "parent": "5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc",
+  "revision": "47ba2523e56aa05e5d89e2be203bcb78af5c8715",
+  "parent": "896284ef9220ade2275686ee66764a6ffe1bff07",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -122,6 +122,22 @@
     "lexicons/b/ramminger-nlw/nlw.jsonl": {
       "bytes": 4639845,
       "sha256": "ea57297575add3921c85a19b711ad7adafdf9dba2abd1f98fbbbf67339c228f9"
+    },
+    "lexicons/b/wikt-dum/metadata.json": {
+      "bytes": 891,
+      "sha256": "0a3bb5f2d3ff0a7e6b4831d9fb46f31b89022de9940cc842cc18d49df995f525"
+    },
+    "lexicons/b/wikt-dum/wikt-dum.jsonl.gz": {
+      "bytes": 705874,
+      "sha256": "850dedc9390db3914524e56fb060345ec14a5885a96161ea2a221ba2c8d8ad72"
+    },
+    "lexicons/b/wikt-enm/metadata.json": {
+      "bytes": 900,
+      "sha256": "cd23ce0843682837f8a94da529facf90bac5666fe22f686ddd0e19e54ce317ba"
+    },
+    "lexicons/b/wikt-enm/wikt-enm.jsonl.gz": {
+      "bytes": 8320451,
+      "sha256": "e01228e2232a73f3f36e01272abd3a50a35507cc784e6a7be6c3d0b01360eed4"
     },
     "lexicons/b/wikt-sa/metadata.json": {
       "bytes": 872,
