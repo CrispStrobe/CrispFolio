@@ -37,6 +37,8 @@ edition rules in the reader until a shared replacement demonstrates parity.
 
 - [ ] **NLP-12** Measure how often readers need extra alternatives and how easily they can distinguish them. Reserve new works for the 133 target combinations without a repeat. Require evidence for lexical sense choice before automatic promotion.
 
+- [ ] **NLP-13** Compare WORDS noun entries against the edition or unambiguous reading gender. Keep compatible alternatives, offer a resettable meaning choice per occurrence in sentence study and protect edition glosses. Evaluate with the pinned dictionary and Vulgate, unit tests and Chromium. Keep the WORDS pack adapter and selection state in Folio.
+
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
 - [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
