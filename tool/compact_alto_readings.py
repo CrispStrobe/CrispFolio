@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import time
 from pathlib import Path
 from lxml import etree as ET
 from build_dataset_index import dataset_parser, generic_reader_hold, reviewed_openiti
@@ -179,7 +180,7 @@ def run(out, publish, limit):
             held.append(dict(path=v['path'],reason=str(exc)[:400]));print('HELD',v['path'],str(exc)[:400],flush=True)
     (out/'screening.json').write_text(json.dumps(dict(source_revision=rev,candidates=len(candidates),staged=[v for _,v,_ in staged],held=held),ensure_ascii=False,indent=2))
     if not publish or not staged: return
-    for attempt in range(5):
+    for attempt in range(8):
         parent=api.dataset_info(REPO).sha
         variants=read(parent,'catalog/variants.jsonl'); manifests=read(parent,'manifest.jsonl')
         current_sources={s['id']:s for s in read(parent,'catalog/sources.jsonl')}
@@ -204,7 +205,10 @@ def run(out, publish, limit):
         operations.append(CommitOperationAdd(path_in_repo='audit/compact-alto-'+file_sha(receipt)+'.json',path_or_fileobj=receipt))
         try: commit=api.create_commit(REPO,repo_type='dataset',parent_commit=parent,operations=operations,commit_message=f'Publish {len(added)} exact line-preserving oversized ALTO OCR reading derivatives')
         except HfHubHTTPError as err:
-            if err.response is None or err.response.status_code not in (409,412) or attempt==4:raise
+            if err.response is None or err.response.status_code not in (409,412) or attempt==7:raise
+            delay = min(45, 5 * (attempt + 1))
+            print(f'COMMIT CONFLICT ({err.response.status_code}), retrying in {delay}s (attempt {attempt + 1}/8)', flush=True)
+            time.sleep(delay)
             continue
         for v in added:
             path=Path(hf_hub_download(REPO,v['path'],repo_type='dataset',revision=commit.oid))

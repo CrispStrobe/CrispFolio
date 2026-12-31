@@ -2348,4 +2348,14 @@ const french = {
   'Search related texts': 'Chercher dans les textes liés',
   'Search scope only — does not assert alignment, authorship, or dependence.':
       'Périmètre de recherche uniquement — n’affirme ni alignement, ni paternité, ni dépendance.',
+  'Epistemology': 'Épistémologie',
+  'Apologetics': 'Apologétique',
+  'Mysticism': 'Mystique',
+  'Apology': 'Apologie',
+  'Primary subject': 'Discipline principale',
+  'Sort': 'Trier',
+  'Default order': 'Ordre par défaut',
+  'Author A–Z': 'Auteur A–Z',
+  'Title A–Z': 'Titre A–Z',
+  'Most editions': 'Plus grand nombre d’éditions',
 };

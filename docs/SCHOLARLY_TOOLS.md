@@ -6,24 +6,24 @@ CrispFolio’s scholarly toolkit shares a single pure-Dart engine across the **F
 
 ## 1. Philosophical Terminology Registry (`SCH-03`)
 
-The built-in philosophical terminology registry covers **120 canonical cross-tradition concepts across 11 languages and scripts**:
+The built-in philosophical terminology registry covers **140 canonical cross-tradition concepts across 11 languages and scripts**:
 
 | Code | Language / Script | Examples |
 |---|---|---|
-| `ar` | Classical Arabic | `العقل الفعّال`, `واجب الوجود`, `الجوهر الفرد`, `المعنى`, `التأويل`, `الإشراق` |
-| `ar-Hebr` / `jrb` | Judaeo-Arabic (Hebrew script) | `אלעקל אלפעאל`, `אלגוהר אלפרד`, `אלמעני`, `אלתאויל`, `אלבאטן` |
-| `he` | Medieval & Philosophical Hebrew | `השכל הפועל`, `עצם`, `דבקות`, `היקש`, `כוונה`, `סוד`, `פשט` |
-| `grc` | Ancient Greek (polytonic) | `νοῦς ποιητικός`, `οὐσία`, `γένος`, `διαφορά`, `ἕξις`, `τὸ ἕν` |
-| `la` | Classical & Scholastic Latin | `intellectus agens`, `substantia`, `intentio`, `habitus`, `haecceitas`, `ius naturale` |
-| `fa` | Classical Persian | `عقل فعال`, `واجب‌الوجود`, `معنی`, `حکمت اشراق`, `آگاهی` |
-| `syc` | Classical Syriac | `ܗܘܢܐ ܥܒܘܕܐ`, `ܓܢܣܐ`, `ܣܘܟܠܐ`, `ܟܝܢܐ`, `ܬܐܪܬܐ` |
-| `sa` | Sanskrit (Devanagari & IAST) | `सत्`, `जाति`, `अनुमान`, `शब्द`, `मोक्ष`, `शून्यता`, `प्रतीत्यसमुत्पाद` |
-| `en` | English | `active intellect`, `substance`, `intentionality`, `habit`, `dependent origination` |
-| `de` | German | `tätiger Verstand`, `Substanz`, `Intentionalität`, `Habitus`, `Leerheit` |
-| `fr` | French | `intellect agent`, `substance`, `intentionnalité`, `habitus`, `vacuité` |
+| `ar` | Classical Arabic | `العقل الفعّال`, `واجب الوجود`, `الجوهر الفرد`, `المعنى`, `التأويل`, `الاستقراء`, `الإشراق` |
+| `ar-Hebr` / `jrb` | Judaeo-Arabic (Hebrew script) | `אלעקל אלפעאל`, `אלגוהר אלפרד`, `אלמעני`, `אלתאויל`, `אלגהל`, `אלבאטן` |
+| `he` | Medieval & Philosophical Hebrew | `השכל הפועל`, `עצם`, `דבקות`, `היקש`, `כוונה`, `תופעה`, `יושר` |
+| `grc` | Ancient Greek (polytonic) | `νοῦς ποιητικός`, `οὐσία`, `γένος`, `φαινόμενον`, `ἐποχή`, `μίμησις`, `ἐπιείκεια` |
+| `la` | Classical & Scholastic Latin | `intellectus agens`, `substantia`, `intentio`, `transcendentalis`, `aequitas`, `haecceitas` |
+| `fa` | Classical Persian | `عقل فعال`, `واجب‌الوجود`, `معنی`, `پدیده`, `محاکات`, `حکمت اشراق`, `آگاهی` |
+| `syc` | Classical Syriac | `ܗܘܢܐ ܥܒܘܕܐ`, `ܓܢܣܐ`, `ܣܘܟܠܐ`, `ܪܘܟܒܐ`, `ܟܝܢܐ`, `ܬܐܪܬܐ` |
+| `sa` | Sanskrit (Devanagari & IAST) | `सत्`, `अविद्या`, `माया`, `आत्मन्`, `ब्रह्मन्`, `दुःख`, `शून्यता`, `प्रतीत्यसमुत्पाद` |
+| `en` | English | `active intellect`, `substance`, `intentionality`, `autonomy`, `mimesis`, `dependent origination` |
+| `de` | German | `tätiger Verstand`, `Erscheinung`, `Ding an sich`, `Sittengesetz`, `Billigkeit`, `Leerheit` |
+| `fr` | French | `intellect agent`, `phénomène`, `noumène`, `loi morale`, `équité`, `vacuité` |
 
 ### Traditions & Domains Covered
-Peripatetic / Aristotelian Metaphysics, Porphyrian Predicables & Modality (`γένος`, `εἶδος`, `διαφορά`, `ἀνάγκη`, `ἐνδεχόμενον`), Semantics & Hermeneutics (`maʿnā` / `intentio`, `dalāla` / `signum`, `maǧāz`, `taʾwīl` / `hermēneia`, `iǧmāʿ`, `qiyās`), Stoic & Moral Psychology (`ἕξις` / `habitus`, `ὄρεξις`, `ἡδονή`, `ἀπάθεια`, `syneidēsis`), Islamic Kalām (`al-ǧawhar al-fard`, `kasb`, `ʿāda`, `tawḥīd`), Illuminationism (`išrāq`), Neoplatonism & Mysticism (`τὸ ἕν`, `ittiṣāl` / `devequt`, `nūr` / `lux`, `bāṭin` / `ẓāhir`), Scholasticism (`haecceitas`, `synderesis`, `sensus litteralis`), Political Philosophy (`polis`, `nomos`, `imperium` / `riyāsa`), and Indian Pramāṇavāda, Vedānta & Madhyamaka Buddhism (`anumāna`, `śabda`, `mokṣa`, `karman`, `cit`, `śūnyatā`, `pratītyasamutpāda`).
+Peripatetic / Aristotelian Metaphysics, Porphyrian Predicables & Modality (`γένος`, `εἶδος`, `διαφορά`, `ἀνάγκη`, `ἐνδεχόμενον`), Semantics & Hermeneutics (`maʿnā` / `intentio`, `dalāla` / `signum`, `maǧāz`, `taʾwīl` / `hermēneia`, `iǧmāʿ`, `qiyās`), Epistemology & Logic (`synthesis`, `analysis`, `induction`, `deduction`, `epochē`), Aesthetics & Rhetoric (`μίμησις`, `κάθαρσις`, `ῥητορική`), Stoic & Moral Psychology (`ἕξις` / `habitus`, `ὄρεξις`, `ἡδονή`, `ἀπάθεια`, `syneidēsis`), Kantian & Idealist Philosophy (`Erscheinung`, `Ding an sich`, `transzendental`, `Autonomie`, `Sittengesetz`), Islamic Kalām (`al-ǧawhar al-fard`, `kasb`, `ʿāda`, `tawḥīd`), Illuminationism (`išrāq`), Neoplatonism & Mysticism (`τὸ ἕν`, `ittiṣāl` / `devequt`, `nūr` / `lux`, `bāṭin` / `ẓāhir`), Scholasticism (`haecceitas`, `synderesis`, `sensus litteralis`), Political & Legal Philosophy (`polis`, `nomos`, `imperium`, `epieikeia`, `pactum`), and Indian Pramāṇavāda, Vedānta & Madhyamaka Buddhism (`anumāna`, `śabda`, `avidyā`, `māyā`, `ātman`, `brahman`, `duḥkha`, `mokṣa`, `karman`, `cit`, `śūnyatā`, `pratītyasamutpāda`).
 
 ### Detection Capabilities
 - **Diacritic-, transliteration-, and script-tolerant lookup:** Accepts native scripts, DIN 31635 / IJMES / IAST transliterations (`wāǧib`/`wajib`, `śūnyatā`/`shunyata`, `prakṛti`/`prakriti`), and Judaeo-Arabic ↔ Arabic script bridging.
@@ -33,10 +33,10 @@ Peripatetic / Aristotelian Metaphysics, Porphyrian Predicables & Modality (`γέ
 ### Reader GUI Workflows
 - **Inline Reader Highlights (opt-in):** Enable **Philosophical terms** in the reader’s view menu (`Shelf.showTerms`, persisted in `settings.json`) to render subtle dotted underlines on detected philosophical terms in both primary and parallel columns. Tapping any underlined word opens **Word details** with cross-language equivalents and a one-tap jump to the full entry.
 - **Passage & Word Study Pane:** `PassageDetails` lists every philosophical concept detected in the active passage; `WordDetails` shows concepts matching the tapped token or lemma.
-- **Concepts in this text (Work Concept Index):** From any open edition in the reader menu, select **Concepts in this text** to open `TerminologyPage` ranked by concept frequency (`profileWork`), with domain filter chips, `Inspect term`, and clickable passage references jumping straight back into the reader.
+- **Concepts in this text (Work Concept Index):** From any open edition in the reader menu, select **Concepts in this text** to open `TerminologyPage` ranked by concept frequency (`profileWork`), with domain filter chips, clickable **Co-occurring concept pair** chips (`conceptCoOccurrences`), one-tap **Copy TSV** (`exportWorkProfileTsv`), `Inspect term`, and clickable passage references jumping straight back into the reader.
 - **Terminology Concordance (`TerminologyPage`):**
   - **Browse:** Search in any of the 11 languages, filter by domain, language chip, or review status (`Reviewed equivalent` / `Editorial glossary` / `Automatic suggestion`), inspect primary-source `loci`, mark attestations reviewed (persisted in `terminology.json`), and add custom multilingual concepts.
-  - **Compare editions:** Audit terminology consistency across any two aligned installed editions (matched vs. unmatched renderings, side-by-side excerpts, and TSV export).
+  - **Compare editions:** Audit terminology consistency across any two aligned installed editions (matched vs. unmatched renderings, side-by-side excerpts, and one-tap **Copy TSV**).
   - **Study terms:** Interactive 11-language flashcard drill with flip reveal, RTL script rendering, `View passages`, and one-click **Copy Anki TSV**.
   - **Import / Export Glossary:** Lossless UTF-8 TSV and JSON import/export (`exportTermsTsv`, `exportTermsJson`, `parseTermsAuto`).
 
@@ -44,9 +44,11 @@ Peripatetic / Aristotelian Metaphysics, Porphyrian Predicables & Modality (`γέ
 ```sh
 folio terms "active intellect"                      # look up a concept across all 11 languages + installed attestations
 folio terms --domain=Metaphysics --language=ar      # filter by philosophical domain and language
-folio terms --text=arist-met                        # whole-work concept frequency profile (WorkTermProfile)
+folio terms --text=arist-met                        # whole-work concept frequency profile + co-occurring pairs
+folio terms --text=arist-met --format=tsv           # export whole-work concept profile as TSV
+folio terms --text=arist-met --profile_with=kant-krv --format=tsv  # cross-language work concept comparison (Jaccard + shared/distinct)
 folio terms --text=arist-met --ref=1028a            # detect all philosophical concepts in one passage
-folio terms --text=phys-grc --with=phys-de --format=tsv   # cross-edition terminology consistency audit
+folio terms --text=phys-grc --with=phys-de --format=tsv   # aligned cross-edition terminology consistency audit
 folio terms --domain=Ethics --language=grc,ar --format=anki > ethics_grc_ar.tsv  # Anki flashcard deck
 folio terms --glossary=custom_terms.tsv --format=json     # merge a custom TSV/JSON glossary
 ```

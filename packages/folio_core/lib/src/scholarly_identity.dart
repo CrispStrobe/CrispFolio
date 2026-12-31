@@ -904,6 +904,111 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
       'la': ['Gregorius Barhebraeus'],
     },
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:origen',
+    preferredName: 'Origen',
+    floruit: 'c. 185–253/254 CE',
+    aliases: ['Origenes', 'Origen of Alexandria', 'Origenes Adamantius'],
+    scriptVariants: {
+      'grc': ['Ὠριγένης', 'Ωριγενης'],
+      'la': ['Origenes', 'Origenes Alexandrinus'],
+      'de': ['Origenes'],
+      'fr': ['Origène'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:erasmus',
+    preferredName: 'Desiderius Erasmus',
+    floruit: '1469–1536',
+    aliases: ['Erasmus', 'Erasmus of Rotterdam', 'Desiderius Erasmus Roterodamus'],
+    scriptVariants: {
+      'la': ['Desiderius Erasmus Roterodamus'],
+      'de': ['Erasmus von Rotterdam'],
+      'fr': ['Érasme'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:pascal',
+    preferredName: 'Blaise Pascal',
+    floruit: '1623–1662',
+    aliases: ['Pascal'],
+    scriptVariants: {
+      'fr': ['Blaise Pascal'],
+      'la': ['Blasius Pascalis'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:malebranche',
+    preferredName: 'Nicolas Malebranche',
+    floruit: '1638–1715',
+    aliases: ['Malebranche'],
+    scriptVariants: {
+      'fr': ['Nicolas Malebranche'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:montesquieu',
+    preferredName: 'Montesquieu',
+    floruit: '1689–1755',
+    aliases: ['Charles-Louis de Secondat, Baron de Montesquieu', 'Charles de Secondat'],
+    scriptVariants: {
+      'fr': ['Montesquieu', 'Charles-Louis de Secondat'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:rousseau',
+    preferredName: 'Jean-Jacques Rousseau',
+    floruit: '1712–1778',
+    aliases: ['Rousseau', 'Jean Jacques Rousseau'],
+    scriptVariants: {
+      'fr': ['Jean-Jacques Rousseau'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:fichte',
+    preferredName: 'Johann Gottlieb Fichte',
+    floruit: '1762–1814',
+    aliases: ['Fichte'],
+    scriptVariants: {
+      'de': ['Johann Gottlieb Fichte'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:schelling',
+    preferredName: 'Friedrich Wilhelm Joseph Schelling',
+    floruit: '1775–1854',
+    aliases: ['Schelling', 'Friedrich Wilhelm Joseph von Schelling', 'F. W. J. Schelling'],
+    scriptVariants: {
+      'de': ['Friedrich Wilhelm Joseph Schelling'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:schopenhauer',
+    preferredName: 'Arthur Schopenhauer',
+    floruit: '1788–1860',
+    aliases: ['Schopenhauer'],
+    scriptVariants: {
+      'de': ['Arthur Schopenhauer'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:kierkegaard',
+    preferredName: 'Søren Kierkegaard',
+    floruit: '1813–1855',
+    aliases: ['Soren Kierkegaard', 'Kierkegaard', 'Søren Aabye Kierkegaard'],
+    scriptVariants: {
+      'da': ['Søren Kierkegaard', 'Søren Aabye Kierkegaard'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:nietzsche',
+    preferredName: 'Friedrich Nietzsche',
+    floruit: '1844–1900',
+    aliases: ['Nietzsche', 'Friedrich Wilhelm Nietzsche'],
+    scriptVariants: {
+      'de': ['Friedrich Nietzsche', 'Friedrich Wilhelm Nietzsche'],
+    },
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).
@@ -1822,6 +1927,120 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
       'de': ['Phänomenologie des Geistes'],
       'en': ['Phenomenology of Spirit'],
       'fr': ['Phénoménologie de l’esprit'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:origen/on-first-principles',
+    authorId: 'author:origen',
+    preferredTitle: 'On First Principles',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Περὶ ἀρχῶν'],
+      'la': ['De principiis'],
+      'de': ['Vier Bücher von den Prinzipien'],
+      'fr': ['Traité des principes'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:origen/contra-celsum',
+    authorId: 'author:origen',
+    preferredTitle: 'Contra Celsum',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Κατὰ Κέλσου'],
+      'la': ['Contra Celsum'],
+      'en': ['Against Celsus'],
+      'de': ['Gegen Celsus'],
+      'fr': ['Contre Celse'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:pascal/pensees',
+    authorId: 'author:pascal',
+    preferredTitle: 'Pensées',
+    originalLanguage: 'fr',
+    titleVariants: {
+      'fr': ['Pensées'],
+      'en': ['Pensees', 'Thoughts'],
+      'de': ['Gedanken'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:thomas-hobbes/leviathan',
+    authorId: 'author:thomas-hobbes',
+    preferredTitle: 'Leviathan',
+    originalLanguage: 'en',
+    titleVariants: {
+      'en': ['Leviathan'],
+      'la': ['Leviathan'],
+      'fr': ['Léviathan'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:john-locke/essay-concerning-human-understanding',
+    authorId: 'author:john-locke',
+    preferredTitle: 'An Essay Concerning Human Understanding',
+    originalLanguage: 'en',
+    titleVariants: {
+      'en': ['Essay Concerning Human Understanding'],
+      'de': ['Versuch über den menschlichen Verstand'],
+      'fr': ['Essai sur l’entendement humain'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:david-hume/treatise-of-human-nature',
+    authorId: 'author:david-hume',
+    preferredTitle: 'A Treatise of Human Nature',
+    originalLanguage: 'en',
+    titleVariants: {
+      'en': ['Treatise of Human Nature'],
+      'de': ['Ein Traktat über die menschliche Natur'],
+      'fr': ['Traité de la nature humaine'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:rousseau/social-contract',
+    authorId: 'author:rousseau',
+    preferredTitle: 'Du contrat social',
+    originalLanguage: 'fr',
+    titleVariants: {
+      'fr': ['Du contrat social'],
+      'en': ['The Social Contract', 'Of the Social Contract'],
+      'de': ['Vom Gesellschaftsvertrag'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:schopenhauer/world-as-will-and-representation',
+    authorId: 'author:schopenhauer',
+    preferredTitle: 'Die Welt als Wille und Vorstellung',
+    originalLanguage: 'de',
+    titleVariants: {
+      'de': ['Die Welt als Wille und Vorstellung'],
+      'en': ['The World as Will and Representation', 'The World as Will and Idea'],
+      'fr': ['Le Monde comme volonté et comme représentation'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:kierkegaard/fear-and-trembling',
+    authorId: 'author:kierkegaard',
+    preferredTitle: 'Frygt og Bæven',
+    originalLanguage: 'da',
+    titleVariants: {
+      'da': ['Frygt og Bæven'],
+      'en': ['Fear and Trembling'],
+      'de': ['Furcht und Zittern'],
+      'fr': ['Crainte et Tremblement'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:nietzsche/genealogy-of-morality',
+    authorId: 'author:nietzsche',
+    preferredTitle: 'Zur Genealogie der Moral',
+    originalLanguage: 'de',
+    titleVariants: {
+      'de': ['Zur Genealogie der Moral'],
+      'en': ['On the Genealogy of Morality', 'On the Genealogy of Morals'],
+      'fr': ['La Généalogie de la morale'],
     },
   ),
 ];
