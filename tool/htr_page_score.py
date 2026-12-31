@@ -10,13 +10,20 @@ from pathlib import Path
 import re
 from xml.etree import ElementTree as ET
 
-from htr_benchmark import levenshtein, normalize_text, parse_page_xml
+from htr_benchmark import levenshtein, normalize_text, parse_xml_gt
 
 
 def page_lines(data):
     root = ET.fromstring(data)
-    page = next(e for e in root.iter() if e.tag.rsplit('}', 1)[-1] == 'Page')
-    return parse_page_xml(data.decode('utf-8')), (int(page.get('imageWidth')), int(page.get('imageHeight')))
+    pages = [e for e in root.iter() if e.tag.rsplit('}', 1)[-1] == 'Page']
+    if len(pages) != 1:
+        raise ValueError('Expected one image and page per folio XML file')
+    page = pages[0]
+    width = int(page.get('imageWidth') or page.get('WIDTH') or '0')
+    height = int(page.get('imageHeight') or page.get('HEIGHT') or '0')
+    if width <= 0 or height <= 0:
+        raise ValueError('A page needs positive image dimensions')
+    return parse_xml_gt(data.decode('utf-8')), (width, height)
 
 
 def boxes(lines, size):
@@ -92,7 +99,7 @@ def score_panel(panel_file, predictions, reading='primary'):
             raise ValueError(f'{key}: expected a reference scope and training-exposure split')
         reference_bytes = (panel_file.parent / item['reference']).read_bytes()
         if sha256(reference_bytes).hexdigest() != item['sha256']:
-            raise ValueError(f'{key}: reference PAGE checksum failed')
+            raise ValueError(f'{key}: reference XML checksum failed')
         reference, reference_size = page_lines(reference_bytes)
         folder = predictions / key
         prediction = folder / 'page.xml'
@@ -124,7 +131,7 @@ def score_panel(panel_file, predictions, reading='primary'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('references', type=Path, help='JSON inventory of pinned PAGE references')
+    parser.add_argument('references', type=Path, help='JSON inventory of pinned PAGE XML or ALTO references')
     parser.add_argument('predictions', type=Path, help='Worker directory with <page-id>/page.xml')
     parser.add_argument('--reading', choices=('primary', 'alternative'), default='primary')
     parser.add_argument('--out', type=Path)

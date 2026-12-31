@@ -4,7 +4,7 @@ from pathlib import Path
 import tempfile
 import unittest
 
-from htr_page_score import score_panel
+from htr_page_score import page_lines, score_panel
 
 
 def page(rows, size=100):
@@ -20,6 +20,13 @@ def page(rows, size=100):
 
 
 class FolioScores(unittest.TestCase):
+    def test_reads_an_alto_reference_at_its_original_image_size(self):
+        lines, size = page_lines(b'<alto><Layout><Page WIDTH="100" HEIGHT="200">'
+                                 b'<PrintSpace><TextBlock><TextLine HPOS="1" VPOS="2" WIDTH="10" HEIGHT="5">'
+                                 b'<String CONTENT="alpha"/></TextLine></TextBlock></PrintSpace>'
+                                 b'</Page></Layout></alto>')
+        self.assertEqual(((100, 200), 'alpha', (1, 2, 10, 5)), (size, lines[0].text, lines[0].bbox))
+
     def test_orders_lines_and_counts_extra_lines_and_missing_folios(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -43,7 +50,7 @@ class FolioScores(unittest.TestCase):
             self.assertEqual((1, 1.0, 0.0), (missing['missing_pages'], missing['nfc_cer'], exact['nfc_cer']))
             self.assertEqual(30, result['summaries'][0]['nfc_reference_characters'])
             (root / 'one.xml').write_text('changed')
-            with self.assertRaisesRegex(ValueError, 'reference PAGE checksum failed'):
+            with self.assertRaisesRegex(ValueError, 'reference XML checksum failed'):
                 score_panel(panel, predictions)
 
 
