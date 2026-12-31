@@ -143,6 +143,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _bibleDictionary('hastings', 'Hastings’ Dictionary of the Bible', 'HAS', 5033, 6.3),
   _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
   _naveTopics,
+  _abbottSmith,
+  _hebrewStrong,
   _stepLexicon(
     5,
     'tbesg',

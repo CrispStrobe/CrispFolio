@@ -79,3 +79,21 @@ In Hatch–Redpath the Hebrew index sends ברא qal to 1154a. There the key 5a 
 ### Georges follow-up, 31 December 2026
 
 A repeat query of the public TextGrid catalogue for titles containing [Georges](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22Georges%22&limit=100), [lateinisch-deutsches](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22lateinisch-deutsches%22&limit=100) and [Handwörterbuch](https://textgridlab.org/1.0/tgsearch-public/search?q=title%3A%22Handw%C3%B6rterbuch%22&limit=100) did not establish a reusable Georges 1913 object. The [UZH Dictan page](https://www.iaka.uzh.ch/de/klph/it/mls.html) still includes a noncommercial qualification. Keep that edition external pending source clarification. The [1843 extraction and contextual model](../tool/GEORGES.md) use the ETH scans independently.
+
+## Installing the two biblical dictionaries
+
+Search the library for `abbott-smith` or `hebrew-strong`. Each download uses the publisher’s XML at a fixed revision. The [catalogue](../packages/folio_import/lib/src/catalogue/scripture_dictionaries.dart) records the source, attribution, byte count, SHA-256 and expected article count. Both checks run before the reader saves a dictionary.
+
+- Abbott-Smith includes 5,896 articles from the TEI body. Of these, 5,441 carry at least one Strong number. Lookup by headword also covers the other 455. The conjugation appendix stays outside the headword index. The importer keeps sense numbering, cross-references and OSIS references. Individual New Testament verse citations also have text offsets for navigation. The abridged Greek lexicon has its own catalogue entry.
+- HebrewStrong includes 8,674 articles. The XML labels 5,393 as Hebrew, 653 as Aramaic and 2,628 as proper names. The pack retains those labels, vocalization, transliteration, pronunciation, grammatical codes and references to other Strong numbers. Editorial notes stay in a separate layer.
+
+To check downloads, save the two source files as `abbott.xml` and `hebrew.xml` in the same directory. From the repository root run
+
+```sh
+export FOLIO_LEXICON_XML=/path/to/directory
+export ABBOTT_SMITH_TEI="$FOLIO_LEXICON_XML/abbott.xml"
+dart test -j1 packages/folio_import/test/abbott_smith_test.dart packages/folio_tools/test/scripture_dictionaries_test.dart
+(cd app && flutter test -j1 test/scripture_dictionaries_test.dart)
+```
+
+For rabbinic Hebrew and Aramaic, the [Jastrow source audit and local conversion instructions](../tool/jastrow/README.md) track the 1903 edition separately.
