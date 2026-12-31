@@ -51,6 +51,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   late LexicalRichness _richness;
   AssociationMetric _collocMetric = AssociationMetric.logDice;
   List<CollocationScore> _metricCollocs = const [];
+  bool _showMetricCollocs = false;
   bool _showCa = false;
   CorrespondenceAnalysisResult? _ca;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
@@ -246,39 +247,50 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   onTap: _search,
                 ),
                 if (_metricCollocs.isNotEmpty) ...[
-                  const SizedBox(height: 24),
-                  _Heading(
-                    'Collocation association metrics',
-                    'Switch between LogDice, MI, MI³, t-score, and Dunning G².',
-                  ),
-                  Wrap(
-                    spacing: 8,
-                    runSpacing: 6,
-                    children: [
-                      for (final m in AssociationMetric.values)
-                        ChoiceChip(
-                          label: Text(_metricLabel(m)),
-                          selected: _collocMetric == m,
-                          onSelected: (_) => setState(() {
-                            _collocMetric = m;
-                            _count();
-                          }),
-                        ),
-                    ],
-                  ),
-                  const SizedBox(height: 8),
-                  for (final c in _metricCollocs.take(15))
-                    InkWell(
-                      onTap: () => _search(c.word),
-                      child: _Row(
-                        Text(
-                          c.word,
-                          style: readingStyle(context, info.language, 18).copyWith(height: 1.3),
-                        ),
-                        c.cooccurrence,
-                        '${_metricLabel(_collocMetric)} ${_metricValue(c, _collocMetric).toStringAsFixed(2)}',
-                      ),
+                  const SizedBox(height: 16),
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: FilterChip(
+                      label: const Text('Association metrics'),
+                      selected: _showMetricCollocs,
+                      onSelected: (v) => setState(() => _showMetricCollocs = v),
                     ),
+                  ),
+                  if (_showMetricCollocs) ...[
+                    const SizedBox(height: 12),
+                    _Heading(
+                      'Collocation association metrics',
+                      'Switch between LogDice, MI, MI³, t-score, and Dunning G².',
+                    ),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        for (final m in AssociationMetric.values)
+                          ChoiceChip(
+                            label: Text(_metricLabel(m)),
+                            selected: _collocMetric == m,
+                            onSelected: (_) => setState(() {
+                              _collocMetric = m;
+                              _count();
+                            }),
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 8),
+                    for (final c in _metricCollocs.take(15))
+                      InkWell(
+                        onTap: () => _search(c.word),
+                        child: _Row(
+                          Text(
+                            c.word,
+                            style: readingStyle(context, info.language, 18).copyWith(height: 1.3),
+                          ),
+                          c.cooccurrence,
+                          '${_metricLabel(_collocMetric)} ${_metricValue(c, _collocMetric).toStringAsFixed(2)}',
+                        ),
+                      ),
+                  ],
                 ],
                 if (_spread.length > 1 && _parts.isNotEmpty) ...[
                   const SizedBox(height: 28),

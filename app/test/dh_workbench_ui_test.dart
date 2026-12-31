@@ -159,6 +159,8 @@ void main() {
       );
       expect(find.textContaining('Juilland D'), findsOneWidget);
       expect(find.textContaining('Gries DP'), findsOneWidget);
+      await tester.tap(find.text('Association metrics'));
+      await tester.pumpAndSettle();
       expect(find.text('Collocation association metrics'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
