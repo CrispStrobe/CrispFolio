@@ -11,6 +11,8 @@ const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/605ea28177cd4fb6723ee2c145f1dd687cb1b327/packs';
+const _dehkhodaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -214,6 +216,37 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _dehkhodaFaEn = CatalogueEntry.made(
+  3.6,
+  () => PackInfo(
+    id: 'dehkhoda-fa-en',
+    title: 'Dehkhoda Persian–English Lexicon (AI-assisted)',
+    author: 'Ali-Akbar Dehkhoda; Maani curation',
+    edition: 'Maani/Dehkhoda-Lexicon 2025 · 19,895 entries',
+    language: 'fa',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Ali-Akbar Dehkhoda (Dehkhoda Dictionary); Maani/Dehkhoda-Lexicon '
+        '(https://huggingface.co/datasets/Maani/Dehkhoda-Lexicon), curated with '
+        'AI-assisted English translations, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. CrispFolio TEI/pack '
+        'conversion preserves every source row and labels the English AI-assisted.',
+    source: 'https://huggingface.co/datasets/Maani/Dehkhoda-Lexicon',
+    revision: '201a7147736f15d8464cbb590f51a7e3449e76c0',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'AI-assisted English translations of Persian headwords, synonyms and antonyms; '
+          'not a full translation of Dehkhoda definitions and not proofread as a '
+          'critical dictionary. Check Persian and independent dictionaries before quoting.',
+      'Raw JSON and dataset README are mirrored at lexicons/b/dehkhoda-fa-en/; '
+          '19,895 source rows preserved, including homographs.',
+    ],
+  ),
+  madeAt: _dehkhodaPacks,
+  madeSha256: 'aad92799b722517ea5f942f65d929f4631b19002b68c2d148cb52762b17582cd',
 );
 
 final _freeDictAraEng = CatalogueEntry.made(

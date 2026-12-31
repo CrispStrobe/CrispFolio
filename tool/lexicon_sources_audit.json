@@ -1024,6 +1024,31 @@
       "pack_sha256": "0e46480538267cb9560208169a3142428a8adfc278f8e2ec0a896a83621044cc",
       "catalogue_id": "freedict-lat-eng",
       "articles": 2305
+    },
+    {
+      "id": "dehkhoda-fa-en",
+      "direction": "fa->en",
+      "format": "JSON (Maani/Dehkhoda-Lexicon; converted to TEI + folio pack)",
+      "source": "https://huggingface.co/datasets/Maani/Dehkhoda-Lexicon",
+      "bytes_gzip": 9913321,
+      "sha256": "530fb457e4054b3d30abf8f627bade0153927155a0a44efba3127ddb224e4bdf",
+      "records": 19895,
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "notes": "Dehkhoda Persian–English lexicon dataset curated by Maani with AI-assisted English translations; 19,895 source rows (19,529 unique headwords, homographs preserved). Each row contains a Persian headword with synonyms/antonyms and English equivalents; it is a lexical/thesaurus resource, not a full English translation of Dehkhoda definitions. Raw JSON, README and generated TEI by tool/dehkhoda.py are mirrored at lexicons/b/dehkhoda-fa-en/. Pack packs/dehkhoda-fa-en.folio.gz built by tool/dehkhoda_pack.dart; Tier B share-alike/download-only, omitted from store builds.",
+      "status": "integrated",
+      "hf_revision": "39b02811ea746be38654e2e1c353e4e90e00f7ec",
+      "hf_path": "lexicons/b/dehkhoda-fa-en/Dehkhoda_Lexicon.json",
+      "hf_derived": [
+        "lexicons/b/dehkhoda-fa-en/README.md",
+        "lexicons/b/dehkhoda-fa-en/dehkhoda-fa-en.xml"
+      ],
+      "pack_revision": "e0b529deaf517059e5255ffe3d4fe0316f17e937",
+      "pack_path": "packs/dehkhoda-fa-en.folio.gz",
+      "pack_bytes": 3570129,
+      "pack_sha256": "aad92799b722517ea5f942f65d929f4631b19002b68c2d148cb52762b17582cd",
+      "catalogue_id": "dehkhoda-fa-en",
+      "articles": 19895
     }
   ],
   "held_or_unclear": [

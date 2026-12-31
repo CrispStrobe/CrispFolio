@@ -1,6 +1,6 @@
 {
-  "revision": "7798ec4e88e35051cf5d398cdf4cd18510cc25c9",
-  "parent": "605ea28177cd4fb6723ee2c145f1dd687cb1b327",
+  "revision": "39b02811ea746be38654e2e1c353e4e90e00f7ec",
+  "parent": "e0b529deaf517059e5255ffe3d4fe0316f17e937",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -130,6 +130,22 @@
     "lexicons/b/autenrieth/uautenrieth.xml": {
       "bytes": 4286227,
       "sha256": "c08cd0fc2880328ae82bf04c9f62d7bec4cc39b63f7c2ec26a4bb0ef3c27e960"
+    },
+    "lexicons/b/dehkhoda-fa-en/Dehkhoda_Lexicon.json": {
+      "bytes": 9913321,
+      "sha256": "530fb457e4054b3d30abf8f627bade0153927155a0a44efba3127ddb224e4bdf"
+    },
+    "lexicons/b/dehkhoda-fa-en/README.md": {
+      "bytes": 5675,
+      "sha256": "ed31d7f651c551c53bcafae2af8764e73cb26d764fe56ad5ec2c9abade7102f9"
+    },
+    "lexicons/b/dehkhoda-fa-en/dehkhoda-fa-en.xml": {
+      "bytes": 10428534,
+      "sha256": "fa075dd3247716fbb7fd43de97dac28f484733cc9a066e27aea1bc52e6ec0ced"
+    },
+    "lexicons/b/dehkhoda-fa-en/metadata.json": {
+      "bytes": 1448,
+      "sha256": "952eefa452e318ba16d8fd2adb4fd4369f1dc45c0d43e849d9efc06bd6150bd5"
     },
     "lexicons/b/elementary-lewis/README.md": {
       "bytes": 705,

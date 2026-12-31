@@ -126,7 +126,7 @@ void main() {
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
-    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa', 'dehkhoda-fa-en']);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
