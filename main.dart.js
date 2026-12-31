@@ -12176,7 +12176,7 @@ if(f.iK(p).S(0,new A.d1m(a)))continue
 n.t(0,h)}return A.cr(new A.K(B.qi,n.geW(n),A.u(B.qi).i("K<1>")),o)},
 dgg(a){return new A.Z(A.a(a.split(""),t.s),new A.cKN(),t.a4).bB(0).toLowerCase()},
 dhJ(a){var s=A.dgg(a)
-if(B.fk7.m(0,s))return"Acc"
+if(B.fk6.m(0,s))return"Acc"
 if(B.fjD.m(0,s))return"Abl"
 return null},
 dgR(a,b){var s,r,q,p,o,n=null
@@ -12755,7 +12755,7 @@ if(a==="onkelos")return B.ace.m(0,b)
 if(a==="wycliffe")return B.ace.m(0,b)||B.flr.m(0,b)
 if(B.fmW.m(0,a))return p
 s=B.fmB.m(0,b)
-if(a==="lxx-swete")return p&&b!=="ECC"||s||B.fk1.m(0,b)
+if(a==="lxx-swete")return p&&b!=="ECC"||s||B.fk0.m(0,b)
 if(a==="lxx-brenton"||a==="brenton")return p&&b!=="NEH"&&b!=="EST"&&b!=="DAN"||s||B.fj8.m(0,b)
 if(p||q)return!0
 A:{if("vulgata"===a||"douay"===a){r=s
@@ -13156,7 +13156,7 @@ for(;;)switch(s){case 0:s=3
 return A.m($.mT().lL("reader-index.tsv.gz"),$async$cHg)
 case 3:d=b
 c=B.bc.a5(B.E.bx(new A.rx().jb(J.f2(B.ct.gab(d),d.byteOffset,d.byteLength))))
-if(c.length===0||B.a.gB(c)!=="crispfolio-reader-index-v2\t978d2cc9fd8f744cc7624d168110c81477680155\t695c7604faad3d7b19324e13700940ff393dc6d5")throw A.o(B.atL)
+if(c.length===0||B.a.gB(c)!=="crispfolio-reader-index-v2\te87bf715943d21e2a5dbcaa6d77747aaffe1177c\tbe07fef1976cf25d31b996ddce7e3a37e78b8322")throw A.o(B.atL)
 p=t.N
 o=t.eP
 n=A.n(p,o)
@@ -13864,7 +13864,7 @@ d34:function d34(){},
 d35:function d35(a){this.a=a},
 d3_:function d3_(){},
 xz(a,b){var s=a instanceof A.f3
-if(s&&B.fjF.m(0,a.a))return null
+if(s&&B.fkZ.m(0,a.a))return null
 if(s||a.as!=null)return B.Id
 if(a.r)s=a instanceof A.fh
 else s=!1
@@ -14343,7 +14343,7 @@ for(;;)switch(s){case 0:p=B.a.gI(a.split("."))
 o=t.o
 m=A
 s=4
-return A.m(A.hn(import(A.v1().ag("scan_document.mjs?v=978d2cc9f").v(0)),o),$async$aPP)
+return A.m(A.hn(import(A.v1().ag("scan_document.mjs?v=e87bf7159").v(0)),o),$async$aPP)
 case 4:s=3
 return A.m(m.hn(d.openScan(p.toLowerCase(),b),o),$async$aPP)
 case 3:n=d
@@ -15195,8 +15195,8 @@ bRp:function bRp(a){this.a=a},
 bRo:function bRo(a){this.a=a},
 aMP:function aMP(){},
 dEH(a){return A.ar(a,!1).bH(A.c1(new A.d3L(),null,t.H))},
-dFt(){var s=B.b.ct(B.b.ct("2026-12-31T11:31:55Z","T"," "),"Z"," UTC")
-return s.length===0?"Version 0.3.0+3 (gh 978d2cc9f)":"Version 0.3.0+3 (gh 978d2cc9f) \xb7 "+s},
+dFt(){var s=B.b.ct(B.b.ct("2026-12-31T13:40:43Z","T"," "),"Z"," UTC")
+return s.length===0?"Version 0.3.0+3 (gh e87bf7159)":"Version 0.3.0+3 (gh e87bf7159) \xb7 "+s},
 adO(a,b){return A.erX(a,b)},
 erX(a,b){var s=0,r=A.G(t.H),q,p=2,o=[],n,m,l,k,j,i,h,g
 var $async$adO=A.A(function(c,d){if(c===1){o.push(d)
@@ -17074,7 +17074,7 @@ p=J.mP(q)
 if(p.A(q,"rights")||p.A(q,"license")){o=r.b
 o=n.b(o)?o:[o]
 r=J.aa(o)
-if(r.gZ(o)||!r.bc(o,new A.cEy()))return!1}else if(!B.fkL.m(0,q))if(!A.dfC(r.b))return!1}return!0},
+if(r.gZ(o)||!r.bc(o,new A.cEy()))return!1}else if(!B.fkK.m(0,q))if(!A.dfC(r.b))return!1}return!0},
 eke(a,b){var s,r,q,p,o,n,m
 if(!a.gGJ())throw A.o(B.KX)
 s=B.o.bF(b,null)
@@ -24240,7 +24240,7 @@ break A}if("forms"===q){s=A.f($.h).l("One entry for the forms of each word",B.d)
 break A}s=A.f($.h).l("The numbers of the edition",B.d)
 break A}return s},
 drm(a){var s=null
-return new A.PM(!0,a,s,s,B.fkn,s,s,s)},
+return new A.PM(!0,a,s,s,B.fkm,s,s,s)},
 dd7(a,b,c,d,e,f){return new A.PM(!1,a,b,c,d,e,f,null)},
 e5y(a,b){var s,r
 if(a===b)return!0
@@ -41932,7 +41932,7 @@ if(r<48||r>57)return!1}return!0},
 e6P(a,b,c){if(!A.ecd(b))return!1
 if(A.ebY(a))return!(c==="en"&&a==="I")
 if(c==="de"&&A.ecb(a))return!0
-return B.fjN.m(0,a)},
+return B.fjM.m(0,a)},
 cGm(a,b){var s,r,q,p,o,n=a.N("text")
 for(s=b.a,r=b.b,q=n.b,p=n.c,o=0;s<r;++s)o+=q.h(0,p[s]).length
 return o},
@@ -42785,7 +42785,7 @@ dA6(a,b,c,d){var s,r,q,p,o=A.Q(b,".","").toLowerCase()
 if(a.length===0)s=""
 else{r=$.dQY()
 s=A.Q(a,r,"").toLowerCase()}r=!1
-if(s.length===0)if(!d)if(B.fmn.m(0,o))r=!(c&&B.fjH.m(0,o))
+if(s.length===0)if(!d)if(B.fmn.m(0,o))r=!(c&&B.fjG.m(0,o))
 if(r)return null
 q=$.eg6.h(0,s)
 p=(q==null?s:q)+o
@@ -45534,7 +45534,7 @@ s=B.b.u(s.b.h(0,s.c[a8-1])).length===0}else s=!1
 r=s?A.aU(a2.h(0,a3[a8-1]),a):""
 A:{if("creatura"===a6&&B.fli.m(0,r)){a2="Abl"
 break A}q="creaturae"===a6
-if(q&&B.fkk.m(0,r)){a2="Nom"
+if(q&&B.fkj.m(0,r)){a2="Nom"
 break A}if(q&&B.flh.m(0,r)){a2="Dat"
 break A}if(q){a2="Gen"
 break A}a2=b
@@ -45575,7 +45575,7 @@ i=k.$2$comma(-1,!0)
 B:{if("satana"===a6){s=!0
 if(i!=="uade")if(!(i==="me"&&B.abM.m(0,k.$1(-2))&&J.t(k.$1(-3),"uade")))s=a8===a7.gU()[p]&&J.a4(k.$2$comma(1,!0))!==0&&J.t(k.$1(2),"es")}else s=!1
 if(s){s="Voc"
-break B}if("antiochia"===a6)if(!B.abv.m(0,j))s=B.fjP.m(0,j)&&B.abv.m(0,k.$1(-2))
+break B}if("antiochia"===a6)if(!B.abv.m(0,j))s=B.fjO.m(0,j)&&B.abv.m(0,k.$1(-2))
 else s=!0
 else s=!1
 if(s){s="Abl"
@@ -45714,7 +45714,7 @@ if(j==="ne"){s=A.av(b.h(0,k+1).h(0,"text"))
 i=A.aU(s==null?"":s,"la")
 if(i==="c"||i==="que")return B.fd
 s=A.O(r).i("K<1>")
-return A.cz(new A.K(r,new A.cAu(),s),s.i("I.E"))}if(!B.fkC.m(0,j)||!B.a.S(r,new A.cAv()))return B.fd
+return A.cz(new A.K(r,new A.cAu(),s),s.i("I.E"))}if(!B.fkB.m(0,j)||!B.a.S(r,new A.cAv()))return B.fd
 s=A.O(r).i("K<1>")
 return A.cz(new A.K(r,new A.cAw(),s),s.i("I.E"))},
 dyV(a,b,c){var s,r=b.h(0,c),q=r.h(0,"head"),p=!0
@@ -45751,7 +45751,7 @@ l=A.L(a3.fw(a4,r),t.Qi)
 B.a.q(l,a3.fw(a4,new A.d5j(r)))
 return l}k=s.h(0,"head")
 j=A.U(t.N)
-if(A.dk(k)&&k>=0&&k<a5.gp(a5)&&k!==a6&&B.fk5.m(0,n)){i=a5.h(0,k)
+if(A.dk(k)&&k>=0&&k<a5.gp(a5)&&k!==a6&&B.fk4.m(0,n)){i=a5.h(0,k)
 h=A.av(i.h(0,"pos"))
 if(h==null)h=""
 a3=A.pM(A.a5(i.h(0,"text")))
@@ -46083,7 +46083,7 @@ for(a7=A.bO(o,o.r,o.$ti.c),o=t.s,n=a7.$ti.c;a7.k();){m=a7.d
 m=A.UR(A.a([m==null?n.a(m):m],o),a9,a1)
 if(m!=null)a6.push(m)}return a6}}if(a6)o=B.b.G(r,"zel")||r==="haeres"
 else o=!1
-if(o){g=r==="haeres"?B.fkh:B.fjB
+if(o){g=r==="haeres"?B.fkg:B.fjB
 o=J.ix(b0,new A.d1X(),t.N).l_(0,g.geW(g))
 f=A.cz(o,o.$ti.i("I.E"))
 if(f.a!==0){a6=A.a([],t.R2)
@@ -48821,7 +48821,7 @@ o=d?a0:A.deI(a0)
 c=new A.cai(e,a0,q,o)
 if("\u05d5"===a){c=A.a([],t.wY)
 if(q){n=A.Q(a0,f,"")
-c.push(new A.i("and","\u05b4",A.Q(n,g,"")))}else if(r||B.fkj.m(0,e))c.push(new A.i("and",f,p))
+c.push(new A.i("and","\u05b4",A.Q(n,g,"")))}else if(r||B.fki.m(0,e))c.push(new A.i("and",f,p))
 else c.push(new A.i("and",s==null?g:s,p))
 if(B.fiM.m(0,e)){n=e==="\u05d0"?"\u05b8":"\u05b7"
 c.push(new A.i("then",n,q?a0:o))}return c}if("\u05d1"===a||"\u05db"===a||"\u05dc"===a){n=new A.cak(a==="\u05dc"?"":f)
@@ -49885,7 +49885,7 @@ if(o.$1(a6)){if(p.$1(a6)*200>=a8){f=a9||a8<3
 b0=f}}else if(a9){if(!o.$1(a4))if(B.b.G(a3,A.q("[-=]",!0,!1,!1,!1))){f=$.dlj()
 f=f.b.test(a5)}else f=b0
 else f=b0
-b0=f}if(b0&&a4===a4.toLowerCase()&&!B.fkw.m(0,a4)){b[i]=c.length+1
+b0=f}if(b0&&a4===a4.toLowerCase()&&!B.fkv.m(0,a4)){b[i]=c.length+1
 j=r.h(0,k[i])
 g=A.q(b7,!0,!1,!1,!1)
 j=A.d9(j,g,"",0)
@@ -55230,7 +55230,7 @@ r=s==null
 q=r?null:$.ade.h(0,s)
 if(q!=null)return q
 if(m)p=A.eb5(a)
-else{o=B.fkx.m(0,b)
+else{o=B.fkw.m(0,b)
 p=A.e7b(!c&&B.dq.m(0,b)?A.vz(a):a,o)}if(r)return p
 if($.ade.a>=4096)$.ade.L(0,new A.aF($.ade,A.u($.ade).i("aF<1>")).gB(0))
 $.ade.j(0,s,p)
@@ -56283,7 +56283,7 @@ return a},
 cMI(a){var s,r,q="Bible",p=a.a,o=p[4]
 if(o==="bible")return q
 if(o!=="plain")return null
-if(B.fkd.m(0,A.dwk(p[2])))return q
+if(B.fkc.m(0,A.dwk(p[2])))return q
 s=A.cW(p[2]).toLowerCase()
 if(s!=="quran")o=B.b.G(s,"quran-")&&!B.b.m(s,".")
 else o=!0
@@ -56652,7 +56652,7 @@ r.j(0,a,s)
 r=s}else r=s
 return r},
 de2(a,b,c){var s,r,q
-if(!B.fm5.m(0,a.a)||!B.fkN.m(0,c))return null
+if(!B.fm5.m(0,a.a)||!B.fkM.m(0,c))return null
 s=a.d
 r=s.h(0,b?"targetWork":"sourceWork")
 q=s.h(0,b?"normalized_target":"chunk_id")
@@ -57517,7 +57517,7 @@ a1=a0.h(0,"n")
 a2=a0.h(0,"offset")
 if(typeof a1!="string"||a1.length===0||!A.dk(a2)||a2<0||a2>=e.length||e[a2]>=a){b2.cq("Invalid line milestone")
 continue}a3=a0.h(0,"placement")
-if(B.fkm.m(0,a3)){A.a5(a3)
+if(B.fkl.m(0,a3)){A.a5(a3)
 a4=a3}else a4=k?"source":"approximate"
 d.push(new A.i(a1,e[a2],a4))}B.a.ak(d,new A.cY7())
 b=o.h(0,b1)
@@ -57940,7 +57940,7 @@ a8=a7.a
 a9=a7.b
 b0=A.n(s,s)
 if(B.b.G(a8,"+ "))b1=a4+B.b.a4(a8,2)
-else b1=B.fk6.m(0,a8)?a4+a8:a8
+else b1=B.fk5.m(0,a8)?a4+a8:a8
 b0.j(0,b3,b1)
 if(a9.length!==0)b0.j(0,"wit",a9)
 q.push(new A.aV("reading",a2,a3,b0))}}},
@@ -58526,7 +58526,7 @@ q=A.Q(q.toLowerCase(),"\u03c2","\u03c3")
 p=A.q("[^\u03b1-\u03c9]",!0,!1,!1,!1)
 g.push(A.Q(q,p,""))}o=b
 for(;;){s=!1
-if(o<g.length)if(!B.fkq.m(0,g[o])){if(g[o].length===0){s=$.dMd()
+if(o<g.length)if(!B.fkp.m(0,g[o])){if(g[o].length===0){s=$.dMd()
 q=a[o]
 s=!s.b.test(q)}}else s=!0
 if(!s)break;++o}if(o===g.length||B.fnu.m(0,g[o]))return i
@@ -61997,7 +61997,7 @@ b=A.Q(f,e,"")
 r=m!=null&&c<=l?5:6
 break
 case 5:f=g[3]
-if(B.fkZ.m(0,f)){if(j.length===0)j=b}else if(k.length===0&&!B.abT.m(0,f))k=b
+if(B.fkY.m(0,f)){if(j.length===0)j=b}else if(k.length===0&&!B.abT.m(0,f))k=b
 if(c<l){r=3
 break}a0=k.length===0?j:k
 r=a0.length!==0?7:8
@@ -62616,7 +62616,7 @@ else a0=!1
 if(a0)throw A.o(B.ati)
 switch(B.a.gI(o.split("."))){case"xml":a0=p?B.fhY:A.bU([h],t.N)
 break
-case"json":a0=f?B.fkE:B.fiC
+case"json":a0=f?B.fkD:B.fiC
 break
 default:a0=i?A.bU([h],t.N):B.wO
 break}p=a1.f
@@ -63810,7 +63810,7 @@ cMt:function cMt(a){this.a=a},
 cMu:function cMu(){},
 eon(a,b){var s,r,q={}
 q.a=null
-s=A.eR(a,b,!1,B.i,!1,!1,!0,new A.cZw(q),B.fkz,null)
+s=A.eR(a,b,!1,B.i,!1,!1,!0,new A.cZw(q),B.fky,null)
 q=q.a
 r=q==null?null:q.c
 if(r==null)r=0
@@ -64563,7 +64563,7 @@ a0.toString
 if(!A.bf(a0,"\n",0)&&!m.m(0,a4+a5)){p=4
 break}if(f&&B.fj7.m(0,a5))a6="- "
 else{a0=!1
-if(!m.m(0,a4+a5))if(!l.m(0,a4+"-"+a5)){if(e)if(m.m(0,a4))a0=B.fik.m(0,a4)||B.fjL.m(0,a5)}else a0=!0
+if(!m.m(0,a4+a5))if(!l.m(0,a4+"-"+a5)){if(e)if(m.m(0,a4))a0=B.fik.m(0,a4)||B.fjK.m(0,a5)}else a0=!0
 a6=a0?"-":""}p=6
 return a9.b=new A.aFv(a6,i,a1),1
 case 6:case 4:a8.length===g||(0,A.l)(a8),++d
@@ -66737,7 +66737,7 @@ for(s=a.y1$.a,r=A.O(s),s=new J.bS(s,s.length,r.i("bS<1>")),r=r.c;s.k();){q=s.d
 if(q==null)q=r.a(q)
 p=q.a
 if(B.fny.m(0,p.gjh())){o=p.gjh()
-p=B.fkH.m(0,p.gjh())
+p=B.fkG.m(0,p.gjh())
 q=q.b
 if(p){p=$.dJV()
 q=A.Q(q,p,"")}n.j(0,o,q)}}return n},
@@ -70724,14 +70724,14 @@ if(J.t(a,a0[0])){q=q?a5:e.h(0,"lex")
 a0=!J.t(q,a0[3])
 q=a0}else q=b}else q=b}else q=!1
 if(q)return-1
-if(B.fkt.m(0,k)){if(!J.t(d.h(0,a6),"prep")||!b3.$1(m-1))return-1
+if(B.fks.m(0,k)){if(!J.t(d.h(0,a6),"prep")||!b3.$1(m-1))return-1
 a1=a9.N("after")
 for(q=l+4,b=a1.b,a=a1.c;f<=q;++f){a2=b.h(0,a[f])
 if(!A.bf(a2,"\u061f",0))a0=A.bf(a2,"?",0)
 else a0=!0
 if(a0)return-1
-if(!b3.$1(f))break}}if(B.fkM.m(0,k)&&!J.t(d.h(0,"lex"),"\u0643\u064f\u0644\u0651"))return-1
-if(B.fk9.m(0,k)&&!J.t(d.h(0,a6),"noun"))return-1
+if(!b3.$1(f))break}}if(B.fkL.m(0,k)&&!J.t(d.h(0,"lex"),"\u0643\u064f\u0644\u0651"))return-1
+if(B.fk8.m(0,k)&&!J.t(d.h(0,a6),"noun"))return-1
 if(b0===l){q=A.h6(a9,m,!0)
 if((q==null?a5:q.f)===!0)if(!(!r&&!J.t(d.h(0,a8),j)))r=c&&!J.t(d.h(0,a8),i.a[2])
 else r=!0
@@ -70973,7 +70973,7 @@ else o=!0
 if(o)return B.a9d
 if(J.t(n.$1(-1),"\u0644\u0645")&&B.b.af(r.b.h(0,r.c[b]),"\u0647\u0627"))for(k=4;k<=6;++k){j=n.$2$reported(-k,!0)
 if(j.length===0)break
-if(B.fjG.m(0,j)&&B.flL.m(0,n.$2$reported(1-k,!0))&&B.fmU.m(0,n.$2$reported(2-k,!0)))return B.a9d}break}return null},
+if(B.fjF.m(0,j)&&B.flL.m(0,n.$2$reported(1-k,!0))&&B.fmU.m(0,n.$2$reported(2-k,!0)))return B.a9d}break}return null},
 ejk(a,b){var s=a.h(0,"gen"),r=J.mP(s)
 if(!r.A(s,"m")&&!r.A(s,"f"))return null
 if(J.t(a.h(0,"pos"),"verb")&&B.a.S(b,new A.cSS(s,a)))return null
@@ -74949,7 +74949,7 @@ e=B.a.d5(l,new A.cEk(a5))
 if(e<0)return-1
 d=a3.h(0,a4[s])
 c=A.qT(d,k,r?m:a1)
-if(c==null||!J.t(c.h(0,"pos"),"verb")||typeof c.h(0,"lex")!="string"||!B.fkF.m(0,c.h(0,"mod")))return-1
+if(c==null||!J.t(c.h(0,"pos"),"verb")||typeof c.h(0,"lex")!="string"||!B.fkE.m(0,c.h(0,"mod")))return-1
 a3=new A.cEn(a5,a7,a9,m,d,c)
 b=A.eih(a6,s,c)
 a4={}
@@ -75017,7 +75017,7 @@ if(a8>=0)return a8}if(e!=null)a9=e9===e||a6.$1(e9-1)
 else a9=!1
 if(a9){a8=A.e9F(e8,e9,f0,e,a6)
 if(a8>=0)return a8}a9=!1
-if(a2)if(!B.mz.J(m))if(a6.$1(e9))if(a6.$1(e9-1))if(!J.t(a4.h(0,d8),e0))a9=J.t(a4.h(0,d8),"verb")&&B.fku.m(0,m)
+if(a2)if(!B.mz.J(m))if(a6.$1(e9))if(a6.$1(e9-1))if(!J.t(a4.h(0,d8),e0))a9=J.t(a4.h(0,d8),"verb")&&B.fkt.m(0,m)
 else a9=!0
 if(a9){b1=B.a.d5(f0,new A.cAa(p))
 if(b1>=0)return b1}if(a3){b2=a1?e9:e9-1
@@ -75174,7 +75174,7 @@ else e7=!0
 if(e7)return-1
 return b1},
 Ua(a,b,c){var s,r=c.h(0,"diac"),q=!0
-if(typeof r=="string")if(c.h(0,"lex")!=null)if(B.fjQ.m(0,c.h(0,"cas"))){q=r.length
+if(typeof r=="string")if(c.h(0,"lex")!=null)if(B.fjP.m(0,c.h(0,"cas"))){q=r.length
 q=q===0||!B.b.m("\u064d\u064e\u064c\u064f\u0650",r[q-1])}if(q)return-1
 s=B.b.M(r,0,r.length-1)+"\u0650"
 if(!A.pK(a,s))return-1
@@ -79279,7 +79279,7 @@ r=a.c
 if(r.length===0){i.push("page must contain at least one text block")
 return i}for(q=0,p=0;p<r.length;){o=r[p]
 n=o.a
-if(!B.fkA.m(0,n))i.push("block "+(p+1)+": invalid type "+n)
+if(!B.fkz.m(0,n))i.push("block "+(p+1)+": invalid type "+n)
 n=o.b
 if(n.length===0)i.push("block "+(p+1)+": empty or missing lines")
 for(++p,m="block "+p+" line ",l=0;l<n.length;++l){k=n[l]
@@ -80810,7 +80810,7 @@ if(m==="Yalkut")return B.fm8.m(0,b)?"LEV.1.1":n
 s=t.s
 r=A.a(b.split("."),s)
 if(m==="Chomat"){if(r.length!==3||B.a.gB(r)!==r[1])return n
-if(B.a.gI(r)!=="1")s=!(B.a.gI(r)==="2"&&B.fkY.m(0,B.a.gB(r)))
+if(B.a.gI(r)!=="1")s=!(B.a.gI(r)==="2"&&B.fkX.m(0,B.a.gB(r)))
 else s=!1
 if(s)return n
 return B.bWK.h(0,B.a.gB(r))}q=m==="Torah"?B.bZb.h(0,B.a.f2(r,0)):m
@@ -81467,7 +81467,7 @@ s=4
 return A.m(n.aCX(t.H),$async$adl)
 case 4:if(!k)if(d.a)A.C(B.a1)
 m=b.b.v(0)+" answered "+o
-if(!B.fke.m(0,o))throw A.o(A.aC(m))
+if(!B.fkd.m(0,o))throw A.o(A.aC(m))
 k=p.e.h(0,"retry-after")
 l=A.br(k==null?"":k,null)
 throw A.o(new A.a4y(m,A.jh(0,0,0,B.e.aP(l==null?0:l,0,60))))
@@ -83920,7 +83920,7 @@ if(o.b.test(l))p.push("CRISPEMBED_QWEN35_QUANT")
 q=A.a([],q)
 for(o=p.length,n=0;n<p.length;p.length===o||(0,A.l)(p),++n){m=p[n]
 b.h(0,m)
-if(B.fk_.m(0,"".toLowerCase()))q.push(m)}return q},
+if(B.fjZ.m(0,"".toLowerCase()))q.push(m)}return q},
 rz:function rz(a,b){this.a=a
 this.b=b},
 ake:function ake(a,b,c,d,e){var _=this
@@ -97436,7 +97436,7 @@ if(l==null)return!1
 if(B.a.gB(m)==="PSA"){p=m[1]
 p=p==="118"||p==="119"}else p=!1
 if(p)return l===1+8*s
-if(B.a.gB(m)!=="LAM"||!B.fkX.m(0,m[1]))return!1
+if(B.a.gB(m)!=="LAM"||!B.fkW.m(0,m[1]))return!1
 p=m[1]
 if(p!=="1")o=s===15||s===16
 else o=!1
@@ -100742,7 +100742,7 @@ $2(a,b){this.a.$2(B.a.h8(a,t.o),b)},
 $S:842}
 A.cQU.prototype={
 $1(a){var s=A.bZ(a,0,null)
-if(B.fk2.m(0,B.a.gI(s.gxu())))return s.v(0)
+if(B.fk1.m(0,B.a.gI(s.gxu())))return s.v(0)
 v.G.window.console.error("URL rejected by TrustedTypes policy flutter-engine: "+a+"(download prevented)")
 return null},
 $S:65}
@@ -106318,7 +106318,7 @@ a02(a){var s,r=this.a
 if(r.a===0)return!0
 s=$.f4
 if((s==null?$.f4=A.kp():s).b)return!0
-if(!B.fkP.m(0,a.type))return!0
+if(!B.fkO.m(0,a.type))return!0
 s=A.u(r).i("b_<2>")
 if(!A.cz(new A.b_(r,s),s.i("I.E")).m(0,a.target))return!0
 r=$.f4;(r==null?$.f4=A.kp():r).sa0V(!0)
@@ -128589,7 +128589,7 @@ Pe(a,b,c,d,e,f){return this.bGP(a,b,c,d,e,f)},
 bGP(a,b,c,d,e,f){var s=0,r=A.G(t.oG),q,p,o,n,m
 var $async$Pe=A.A(function(g,h){if(g===1)return A.D(h,r)
 for(;;)switch(s){case 0:s=3
-return A.m(A.hn(import(A.v1().ag("ocr_browser.mjs?v=978d2cc9f").v(0)),t.o),$async$Pe)
+return A.m(A.hn(import(A.v1().ag("ocr_browser.mjs?v=e87bf7159").v(0)),t.o),$async$Pe)
 case 3:p=h
 o=A
 n=t.f
@@ -130975,7 +130975,7 @@ A.lG.prototype={
 boA(){var s,r,q,p=this,o=new A.cF(new A.b7($.b9,t.Ks),t.Qr)
 p.c=o
 s=o
-try{r=new v.G.Worker("worker.js?v=978d2cc9f")
+try{r=new v.G.Worker("worker.js?v=e87bf7159")
 r.onmessage=A.iu(new A.aXj(p,r,s))
 r.onerror=A.iu(new A.aXk(p,s,r))
 p.b=r}catch(q){p.d=!0
@@ -130987,7 +130987,7 @@ if(!q.gaFo())q.ky(a)}},
 baG(a,b,c){var s,r,q,p,o=this,n=null
 if(c.length===1){if((b.a.a&30)!==0)return
 s=A.a5(B.a.gaB(c))
-if(s!=="ready:978d2cc9fd8f744cc7624d168110c81477680155"){a.terminate()
+if(s!=="ready:e87bf715943d21e2a5dbcaa6d77747aaffe1177c"){a.terminate()
 o.b=null
 o.d=!0
 b.hA(n)
@@ -135973,7 +135973,7 @@ $1(a){return B.af6},
 $S:1956}
 A.Mj.prototype={
 O(a){var s=null,r=A.W(a).ok,q=new A.aQJ(r),p=A.f($.h).l("About CrispFolio",B.d),o=A.ddd(s,s,new A.VU("assets/icon.png",s,s),!1),n=r.Q,m=t.p,l=A.a([A.p("CrispFolio",s,s,s,s,s,s,r.r,s,s,s),A.p(A.dFt(),s,s,s,s,s,s,n,s,s,s)],m)
-l.push(A.p("Dataset "+B.b.M("695c7604faad3d7b19324e13700940ff393dc6d5",0,12),s,s,s,s,s,s,n,s,s,s))
+l.push(A.p("Dataset "+B.b.M("be07fef1976cf25d31b996ddce7e3a37e78b8322",0,12),s,s,s,s,s,s,n,s,s,s))
 l.push(A.p(A.f($.h).l("Read, search and compare classical texts",B.d),s,s,s,s,s,s,s,s,s,s))
 o=A.a([A.bg(A.a([new A.C4(o,s,s,56,56,s,!0,s),B.foM,A.bB(A.aw(l,B.T,s,B.k,B.l,0),1)],m),B.u,B.k,B.l,0,s)],m)
 o.push(new A.bR(B.a_,s,s,A.nY(B.Bl,s,A.p(A.f($.h).l("Hard reload",B.d),s,s,s,s,s,s,s,s,s,s),new A.aQH(a)),s))
@@ -135992,7 +135992,7 @@ o.push(new A.Ah(A.f($.h).l("Privacy policy",B.d),"https://crispstrobe.github.io/
 o.push(new A.dS(A.f($.h).l("Licence",B.d),s))
 o.push(q.$1(A.f($.h).l('CrispFolio is free software under GNU AGPLv3 with a Section 7 app marketplace exception. It comes "as is", without warranty of any kind.\n\nTexts, dictionaries and models have licences of their own. Each is named under Texts, in the menu beside it.',B.d)))
 q=A.f($.h).l("Source code",B.d)
-o.push(new A.Ah(q,"https://github.com/CrispStrobe/CrispFolio/tree/978d2cc9fd8f744cc7624d168110c81477680155",s))
+o.push(new A.Ah(q,"https://github.com/CrispStrobe/CrispFolio/tree/e87bf715943d21e2a5dbcaa6d77747aaffe1177c",s))
 q=A.is(s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,s,B.q,s,s,s,s,s,s,s,s)
 o.push(new A.bR(B.c5,s,s,A.bb(!1,A.p(A.f($.h).l("Software and font licences",B.d),s,s,s,s,s,s,s,s,s,s),s,s,!0,s,s,s,new A.aQI(a),s,q),s))
 return new A.i4(p,o,s,s)}}
@@ -144735,7 +144735,7 @@ return s==null?B.j:s},
 gzk(){var s=this
 return s.e_("status")==="cleared"&&s.e_("id")==="wroclaw-if724"&&s.e_("provider")==="wroclaw"&&s.e_("shelfmark")==="Wroc\u0142aw I F 724"&&s.e_("source")==="https://bibliotekacyfrowa.pl/dlibra/publication/32901/"&&s.e_("rights_evidence")===s.e_("source")&&s.e_("credit").length!==0&&s.e_("image_rights")===u.N&&s.e_("pdf_url")==="https://bibliotekacyfrowa.pl/Content/41059/PDF/document.pdf#page=166"&&s.e_("pdf_sha256")==="d89a662719ec895d5e5f54aae4c3faf079e5eb0c681b2c4f5e2521a4aa2d83e4"&&J.t(s.a.h(0,"pdf_pages"),203)},
 gHo(){var s,r=this,q=r.e_("historical_path"),p=!0
-if(r.e_("status")==="cleared")if(r.e_("provider")==="historical-arabic-judaica")if(A.U8(r.e_("image_rights"))===u.N)if(r.e_("credit").length!==0)if(A.adg(r.e_("source"),B.fhW))if(A.adg(r.e_("rights_evidence"),B.fjR)){s=A.q("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9_-]+/[a-z]+-facsimile\\.pdf$",!0,!1,!1,!1)
+if(r.e_("status")==="cleared")if(r.e_("provider")==="historical-arabic-judaica")if(A.U8(r.e_("image_rights"))===u.N)if(r.e_("credit").length!==0)if(A.adg(r.e_("source"),B.fhW))if(A.adg(r.e_("rights_evidence"),B.fjQ)){s=A.q("^authors/[a-z0-9-]+/works/[a-z0-9-]+/[a-z0-9_-]+/[a-z]+-facsimile\\.pdf$",!0,!1,!1,!1)
 if(s.b.test(q)){p=A.q("^[0-9a-f]{64}$",!0,!1,!1,!1)
 s=r.e_("pdf_sha256")
 p=!p.b.test(s)}}if(p)return null
@@ -161403,7 +161403,7 @@ k=(k==null?j.a(k):k).c
 p.push(A.f($.h).by(k))}else if(m&&k.a==="reason"){k=k.b
 p.push(A.f($.h).by(k))}else if(m&&k.a==="conf"&&A.fM(k.b)!=null)p.push(""+B.h.az(A.tO(k.b)*100)+" %")
 else{j=k.a
-if(!B.fiQ.m(0,j)){j=l&&B.fkp.m(0,j)
+if(!B.fiQ.m(0,j)){j=l&&B.fko.m(0,j)
 k=k.b
 p.push(j?A.esE(h.a.c.a,k):k)}}}p=B.a.E(p,", ")
 break}q=A.a([r],q)
@@ -198151,7 +198151,7 @@ if(g.f){s=g.c.a.a
 s=B.b.bj(g.e,s.length)
 $.aQ.toString
 $.cZ()
-r=B.fjY.m(0,A.bY())
+r=B.fjX.m(0,A.bY())
 if(r){q=i.y1>0?i.y2:h
 if(q!=null&&q>=0&&q<s.length){g=q+1
 s=B.b.iR(s,q,g,B.b.M(i.a.c.a.a,q,g))}}g=i.fr
@@ -210387,7 +210387,7 @@ a.dy=s.gaBr()
 a.at=B.k1},
 $S:450}
 A.blr.prototype={
-$0(){return A.alT(this.a,B.fkI)},
+$0(){return A.alT(this.a,B.fkH)},
 $S:286}
 A.bls.prototype={
 $1(a){var s=this.a
@@ -219757,7 +219757,7 @@ else p=a2
 else p=a2
 if(!p)A.C(A.az("Compact lexical pack: bad source metadata",null,null))
 p=!B.fla.m(0,m)
-if(p)B.fjI.m(0,m)
+if(p)B.fjH.m(0,m)
 if(p)A.C(A.az("Compact lexical pack: excluded licence or Tier B opt-in required",null,null))
 p=A.db(m==="PDM-1.0"?"LicenseRef-Public-Domain":m).ghf()
 if(p===B.c7)A.C(A.az("Compact lexical pack: licence policy",null,null))
@@ -221663,7 +221663,7 @@ for(;;){if(!(g<=(m?5:3)))break
 s=k+a*g
 if(!l.$1(m?s-1:s))break
 r=n.$1(s)
-if(B.fkb.m(0,r))break
+if(B.fka.m(0,r))break
 if(g>3&&!h)break
 if(g===1)q=m?i:j
 else q=A.LQ(r,null,!0)
@@ -221708,7 +221708,7 @@ $1(a){return a.a[3]!=="noun"},
 $S:19}
 A.cKb.prototype={
 $1(a){var s,r,q,p,o=this
-if(o.a==="leui"){if(B.fjO.m(0,o.b))return a.a[3]==="name"
+if(o.a==="leui"){if(B.fjN.m(0,o.b))return a.a[3]==="name"
 s=o.c
 r=s+1
 q=!1
@@ -221886,7 +221886,7 @@ A.cLq.prototype={
 $1(a){return J.t(a.h(0,"text"),"?")},
 $S:22}
 A.cLr.prototype={
-$1(a){return J.t(a.h(0,"head"),this.a)&&B.fkK.m(0,A.ad3(a))},
+$1(a){return J.t(a.h(0,"head"),this.a)&&B.fkJ.m(0,A.ad3(a))},
 $S:22}
 A.cLs.prototype={
 $1(a){var s=a.a
@@ -226024,7 +226024,7 @@ A.bbD.prototype={
 $1(a){return a.b==="w"&&a.a==="v"},
 $S:342}
 A.bbM.prototype={
-$1(a){return B.fka.m(0,a.b+":"+a.a)},
+$1(a){return B.fk9.m(0,a.b+":"+a.a)},
 $S:342}
 A.bc0.prototype={
 $0(){var s=this.a,r=this.b
@@ -228973,7 +228973,7 @@ if(r)q=f
 else{q=A.a([],h)
 for(i=f.length,p=0;p<f.length;f.length===i||(0,A.l)(f),++p)q.push(A.dvr(f[p],e))}i=b==="speaker"&&!s
 s=b==="strong"&&!s
-if(!B.fjK.m(0,b))b=b==="morph"&&B.a.S(j,new A.cpU())
+if(!B.fjJ.m(0,b))b=b==="morph"&&B.a.S(j,new A.cpU())
 else b=!0
 return A.bEM(a,A.a([A.a6Q(k,q,e,r,i,s,b,c)],t.iu),c)}}
 A.cpT.prototype={
@@ -233576,7 +233576,7 @@ A.cDX.prototype={
 $1(a){return A.UA(a).length},
 $S:38}
 A.cCH.prototype={
-$1(a){return B.fkg.m(0,a.toLowerCase())},
+$1(a){return B.fkf.m(0,a.toLowerCase())},
 $S:1}
 A.cxM.prototype={
 $1(a){var s=a.length
@@ -234134,7 +234134,7 @@ m=b.bh(15)
 if(m==null){j=A.q("[.-]tei\\.xml(?:\\.gz)?$",!0,!1,!1,!1)
 if(j.b.test(n))m="tei"
 else{j=B.b.af(n,".txt")?"plain":""
-m=j}}if(!B.fjS.m(0,m))throw A.o(B.aro)
+m=j}}if(!B.fjR.m(0,m))throw A.o(B.aro)
 s=3
 return A.m(c.a.$1(A.hF("https","huggingface.co",u.j+A.v(p)+"/"+A.v(n),null)),$async$$3)
 case 3:l=e
@@ -235714,7 +235714,7 @@ if(("usg"===k||"gramGrp"===k||"lbl"===k)&&c.length===0){l=A.cM(l)
 j=$.ra()
 c.push("("+B.b.u(A.Q(l,j," "))+")")
 continue}if("cit"===k){j=l.b9("type",null)
-j=B.fjZ.m(0,j==null?null:j.b)}else j=!1
+j=B.fjY.m(0,j==null?null:j.b)}else j=!1
 if(j){m=m||new A.aM(new A.ck(l),s).S(0,new A.cy6())
 j=c.length===0||B.b.G(B.a.gI(c),"(")?"":", "
 c.push(j+A.v(p.$1(new A.dV(new A.K(new A.aM(new A.ck(l),s),new A.cy7(),o),new A.cy8(),n))))
@@ -240165,7 +240165,7 @@ $S:96}
 A.cyz.prototype={
 $1(a){var s,r,q
 if(a instanceof A.bM){s=a.b.c
-if(B.fk0.m(0,s))return
+if(B.fk_.m(0,s))return
 if(B.abD.m(0,s)||new A.aM(new A.ck(a),t.C).S(0,A.et_())){B.a.aq(a.y2$.a,this)
 return}}else if(!(a instanceof A.eB)&&!(a instanceof A.kC))return
 s=this.a
@@ -240210,7 +240210,7 @@ if(a0!=null)d.push(a0)}}m.push(new A.e(h,d))
 l.q(0,d)
 continue}if("person"===g||"bibl"===g||"biblStruct"===g||"editor"===g||"org"===g){a1=A.zH(h)
 if(a1!=null)n.j(0,a1,A.bsG(h,B.ff,a3,a3))}}},
-bbR(a){return a.cm("from")!=null||a.cm("loc")!=null||B.fkW.m(0,this.w)||new A.aM(new A.jd(a),t.C).S(0,new A.bsR())},
+bbR(a){return a.cm("from")!=null||a.cm("loc")!=null||B.fkV.m(0,this.w)||new A.aM(new A.jd(a),t.C).S(0,new A.bsR())},
 Mq(a){return this.c.aE(a.a,new A.bsA(a))},
 bst(a){var s,r,q,p,o,n,m,l=null,k=A.zH(a)
 if(k==null){s=a.cm("n")
@@ -240640,7 +240640,7 @@ A.bt2.prototype={
 $1(a){return B.fhQ.m(0,a.b.c)},
 $S:7}
 A.bsR.prototype={
-$1(a){return B.fkf.m(0,a.b.c)},
+$1(a){return B.fke.m(0,a.b.c)},
 $S:7}
 A.bsS.prototype={
 $1(a){return a.b.c==="revisionDesc"},
@@ -241652,7 +241652,7 @@ a3=B.b.u(A.Q(c.charCodeAt(0)==0?c:c,b," "))
 b0.a=""
 if(d!=="x"&&a3.length!==0)h.push(new A.e(m.a.length,a3))
 if(a9.a==="verse")a6.Gj(a2,e)
-d=""}else if(!B.fky.m(0,a)){c=B.a.gB(a2.split("|"))
+d=""}else if(!B.fkx.m(0,a)){c=B.a.gB(a2.split("|"))
 b0.a+=c}continue}A:{if(("f"===a||"fe"===a||"x"===a||"ef"===a)&&!a0){if(a9.a==="heading")s.$0()
 d=a
 break A}if("id"===a){a6.ME()
@@ -241821,7 +241821,7 @@ else if(a instanceof A.bM){s=a.b.c
 if(s==="note")return
 if(B.fiI.m(0,s))o.a.a+=" "
 for(r=a.y2$.a,q=A.O(r),r=new J.bS(r,r.length,q.i("bS<1>")),q=q.c;r.k();){p=r.d
-o.$1(p==null?q.a(p):p)}if(B.fkO.m(0,s))o.a.a+=" "}},
+o.$1(p==null?q.a(p):p)}if(B.fkN.m(0,s))o.a.a+=" "}},
 $S:68}
 A.d0k.prototype={
 $0(){var s=this.a.a,r=A.q("\\s+",!0,!1,!1,!1)
@@ -243614,7 +243614,7 @@ $1(a){return this.$2$reported(a,!1)},
 $S:1723}
 A.cRc.prototype={
 $1(a){var s,r=this.a,q=r.$1(a)
-if(B.fkr.m(0,q))return!0
+if(B.fkq.m(0,q))return!0
 if(q!=="\u0639\u0644\u0649")return!1
 s=r.$1(a+1)
 return B.fnk.m(0,s)||B.a.S(B.aM5,B.b.gAG(s))},
@@ -246855,7 +246855,7 @@ else n=!0
 if(n)q.push(' xml:id="'+("p"+c+"."+(B.a.aR(a.x,b)+1))+'"')
 q.push(r.$2("n",k))
 if(s.h(0,f)==="missing"&&b.a.length!==0)q.push(' type="lacuna"')
-else if(b.gxd()&&!B.fkS.m(0,l)){n=B.b.u(l)
+else if(b.gxd()&&!B.fkR.m(0,l)){n=B.b.u(l)
 m=$.dk6()
 q.push(r.$2("type",A.Q(n,m,"-")))}q.push(r.$2("wit",g.LF(d.iK(e))))
 q.push(r.$2("source",g.LF(e)))
@@ -248464,7 +248464,7 @@ var $async$$0=A.A(function(a,b){if(a===1)return A.D(b,r)
 for(;;)switch(s){case 0:o=p.c
 n=p.d
 s=3
-return A.m(A.adl(p.b,A.PW("GET",A.bZ(p.a,0,null)),o,n,B.fkQ),$async$$0)
+return A.m(A.adl(p.b,A.PW("GET",A.bZ(p.a,0,null)),o,n,B.fkP),$async$$0)
 case 3:m=b.w.lo(o)
 o=n==null?null:n.WF(m,t.L)
 q=o==null?m:o
@@ -254078,8 +254078,8 @@ r.f=!1
 B.a.a3(r.e)
 r.r="no quirks"
 s=r.w
-if(s!=null){if(B.fkc.m(0,s))q.x=q.gDw()
-else if(B.fkG.m(0,r.w))q.x=q.gPE()
+if(s!=null){if(B.fkb.m(0,s))q.x=q.gDw()
+else if(B.fkF.m(0,r.w))q.x=q.gPE()
 else if(r.w==="plaintext")q.x=q.gaHn()
 q=r.ga2u()
 r.x=q
@@ -283164,7 +283164,7 @@ if(q!==B.a8O)if(q!==B.a8P){s=r&&q===B.EX
 p=s}return this.OV(a,!0,!0,b.b.c,q===B.a8Q,p,p,b.d)}}
 A.bwO.prototype={
 bHU(a,b){var s,r=A.kA(a),q=r==null?null:r.gi4()
-if(B.fkB.m(0,q))return!1
+if(B.fkA.m(0,q))return!1
 if(b==null)s=this.b&&B.fhD.m(0,q)?"_top":""
 else s=b
 this.a.open(a,s,"noopener,noreferrer")
@@ -290656,10 +290656,10 @@ B.ctD={de:0,en:1,nl:2,fr:3,es:4,it:5,pt:6,ro:7,ca:8,pl:9,cs:10,ru:11,uk:12,hu:13
 B.fnb=new A.a1(B.ctD,26,t.M)
 B.fKV=new A.jc(B.jG,B.abq,B.fnb,"links-ugarit","UGARIT grc-alignment (XLM-R multilingual)",272,"CC-BY-4.0","Ancient Greek alignment model by Ugarit (Tariq Yousef et al.), CC BY 4.0, converted by cstr","https://huggingface.co/cstr/ugarit-grc-alignment-GGUF/resolve/main/ugarit-grc-alignment-q8_0.gguf",!1,"model.safetensors",null,null,1,"021729056d2364a2ec7fd714e4323db8faf8abaf262d82d5d311009eb9019e2d",null)
 B.cBW={de:0,fr:1,ro:2,zh:3}
-B.fjJ=new A.a1(B.cBW,4,t.M)
+B.fjI=new A.a1(B.cBW,4,t.M)
 B.Ez={en:0}
 B.nb=new A.a1(B.Ez,1,t.M)
-B.fKW=new A.jc(B.jG,B.fjJ,B.nb,"links-awesome","awesome-align-co (mBERT)",161,"BSD-3-Clause","awesome-align with CO by aneuraz, multilingual BERT, converted by cstr","https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",!1,"model.safetensors",null,null,1,u.C,null)
+B.fKW=new A.jc(B.jG,B.fjI,B.nb,"links-awesome","awesome-align-co (mBERT)",161,"BSD-3-Clause","awesome-align with CO by aneuraz, multilingual BERT, converted by cstr","https://huggingface.co/cstr/awesome-align-co-GGUF/resolve/6cba192511c60c3299235ea8767c23cc87efeb61/awesome-align-co-q8_0.gguf",!1,"model.safetensors",null,null,1,u.C,null)
 B.kn=s([B.fKU,B.fKV,B.fKW],t.h8)
 B.aOn=s(["A program read the printed pages, with an error in every 100 to 200 letters, and more on bad pages. Only volume 9 was corrected by hand. Lines that the program was unsure of are marked.","The Latin translation, the prefaces and the notes of Migne are left out.","The files count the columns of some works wrongly. CrispFolio gives them the numbers of the print."],t.s)
 B.cz=s(["January","February","March","April","May","June","July","August","September","October","November","December"],t.s)
@@ -296662,12 +296662,12 @@ B.brj=s(["Pilgerbuch der Seele zu Gott"],t.s)
 B.bj1=s(["Itin\xe9raire de l\u2019esprit vers Dieu"],t.s)
 B.c6h=new A.w(B.pC,[B.bc1,B.aQd,B.brj,B.bj1],t.O)
 B.fga=new A.h4(u.ds,"author:bonaventure","Itinerarium mentis in Deum","la",B.c6h)
-B.csV={ar:0,jrb:1,he:2,en:3}
+B.csU={ar:0,jrb:1,he:2,en:3}
 B.bd0=s(["\u0643\u062a\u0627\u0628 \u0627\u0644\u0623\u0645\u0627\u0646\u0627\u062a \u0648\u0627\u0644\u0627\u0639\u062a\u0642\u0627\u062f\u0627\u062a"],t.s)
 B.bpc=s(["\u05db\u05ea\u05d0\u05d1 \u05d0\u05dc\u05d0\u05de\u05d0\u05e0\u05d0\u05ea \u05d5\u05d0\u05dc\u05d0\u05e2\u05ea\u05e7\u05d0\u05d3\u05d0\u05ea"],t.s)
 B.btF=s(["\u05e1\u05e4\u05e8 \u05d4\u05d0\u05de\u05d5\u05e0\u05d5\u05ea \u05d5\u05d4\u05d3\u05e2\u05d5\u05ea","\u05d4\u05d0\u05de\u05d5\u05e0\u05d5\u05ea \u05d5\u05d4\u05d3\u05e2\u05d5\u05ea"],t.s)
 B.aWY=s(["Book of Beliefs and Opinions","Emunot ve-Deot"],t.s)
-B.c6q=new A.w(B.csV,[B.bd0,B.bpc,B.btF,B.aWY],t.O)
+B.c6q=new A.w(B.csU,[B.bd0,B.bpc,B.btF,B.aWY],t.O)
 B.fgg=new A.h4(u.Q,"author:saadia-gaon","Book of Beliefs and Opinions","jrb",B.c6q)
 B.bf6=s(["\u0643\u062a\u0627\u0628 \u0627\u0644\u062d\u062c\u0629 \u0648\u0627\u0644\u062f\u0644\u064a\u0644 \u0641\u064a \u0646\u0635\u0631\u0629 \u0627\u0644\u062f\u064a\u0646 \u0627\u0644\u0630\u0644\u064a\u0644"],t.s)
 B.aPh=s(["\u05e1\u05e4\u05e8 \u05d4\u05db\u05d5\u05d6\u05e8\u05d9","\u05d4\u05db\u05d5\u05d6\u05e8\u05d9"],t.s)
@@ -299643,8 +299643,8 @@ B.dh6=new A.e("lexical-group","The commandment of procreation.1\nThe commandment
 B.bNa=new A.w(B.cqP,[B.w,B.w,B.w,B.doW,B.w,B.w,B.dpp,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.dmh,B.w,B.w,B.w,B.dlG,B.w,B.w,B.w,B.dnG,B.w,B.w,B.w,B.d_r,B.cNM,B.w,B.w,B.w,B.drf,B.w,B.dnj,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.dqy,B.w,B.w,B.w,B.w,B.dpq,B.w,B.w,B.dqJ,B.w,B.w,B.dm6,B.w,B.dmy,B.w,B.w,B.w,B.w,B.dmd,B.w,B.w,B.w,B.w,B.w,B.w,B.dmk,B.w,B.w,B.dnt,B.w,B.w,B.dkN,B.w,B.w,B.w,B.w,B.w,B.w,B.drn,B.dsB,B.w,B.w,B.ds2,B.w,B.w,B.w,B.w,B.d_s,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.dpN,B.w,B.doT,B.w,B.w,B.w,B.w,B.w,B.w,B.dsz,B.w,B.w,B.w,B.w,B.dlw,B.w,B.w,B.w,B.dre,B.w,B.don,B.dne,B.w,B.w,B.w,B.dqD,B.w,B.w,B.w,B.w,B.dpU,B.ds9,B.w,B.w,B.drp,B.w,B.w,B.dmP,B.w,B.w,B.dku,B.w,B.dsi,B.w,B.w,B.w,B.w,B.dqV,B.w,B.w,B.dnF,B.drb,B.w,B.w,B.w,B.w,B.w,B.w,B.dn2,B.dqc,B.w,B.w,B.w,B.w,B.w,B.dkP,B.w,B.w,B.dmH,B.w,B.w,B.w,B.drw,B.dlm,B.w,B.dob,B.w,B.w,B.diD,B.w,B.diB,B.w,B.dcZ,B.w,B.w,B.dmA,B.w,B.w,B.w,B.w,B.w,B.d4Y,B.w,B.w,B.w,B.dm7,B.dmC,B.w,B.dnQ,B.dkw,B.w,B.dqp,B.w,B.dgZ,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.dn0,B.w,B.w,B.deW,B.dql,B.dlU,B.dqA,B.dsC,B.w,B.doX,B.w,B.dm0,B.w,B.w,B.w,B.dsc,B.w,B.w,B.dnD,B.w,B.dpy,B.dkz,B.w,B.w,B.dmb,B.w,B.w,B.drD,B.w,B.dkO,B.diz,B.w,B.w,B.w,B.w,B.w,B.dh6,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w,B.w],t.dM)
 B.csy={"N 1 1":0,"N 1 6":1,"N 1 7":2,"N 1 8":3,"N 2 1":4,"N 2 2":5,"N 2 4":6,"N 2 5":7,"N 2 6":8,"N 2 7":9,"N 2 8":10,"N 2 9":11,"N 4 1":12,"N 4 2":13,"N 4 3":14,"N 5 1":15,"ADJ 1 1":16,"ADJ 1 3":17,"ADJ 1 5":18,"ADJ 2 6":19,"ADJ 2 7":20,"ADJ 2 8":21,"ADJ 3 2":22,"V 1 1":23,"V 2 1":24,"V 3 1":25,"V 3 2":26,"V 3 3":27,"V 3 4":28,"V 5 1":29,"V 5 2":30,"V 6 1":31,"V 6 2":32,"V 7 1":33,"V 7 3":34,"V 8 1":35,"V 8 2":36,"V 8 3":37,"NUM 1 1":38,"NUM 1 2":39,"NUM 1 3":40,"NUM 1 4":41,"PRON 3 1":42,"PRON 4 1":43,"PRON 4 2":44,"PRON 5 3":45,"PRON 6 1":46,"PRON 6 2":47}
 B.a_m=new A.w(B.csy,["a","e","es","as","us","um","us","us","os","os","on","us","us","u","us","es","us","us","us","os","os","os","is","o","eo","o","o","o","o","um","um","o","o","o","o","o","eo","o","us","o","es","i","ic","s","dem","os","e","e"],t.w)
-B.ct3={C:0,S:1}
-B.bNp=new A.w(B.ct3,["comparative","superlative"],t.w)
+B.ct2={C:0,S:1}
+B.bNp=new A.w(B.ct2,["comparative","superlative"],t.w)
 B.cuy={nsubj:0,"nsubj:pass":1,csubj:2,obj:3,dobj:4,iobj:5,dative:6,obl:7,"obl:agent":8,"obl:arg":9,agent:10,advmod:11,advcl:12,"advcl:abs":13,amod:14,nmod:15,nummod:16,appos:17,acl:18,"acl:relcl":19,relcl:20,det:21,case:22,prep:23,pobj:24,mark:25,cc:26,conj:27,cop:28,aux:29,"aux:pass":30,auxpass:31,xcomp:32,ccomp:33,discourse:34,vocative:35,parataxis:36,orphan:37,fixed:38,flat:39,compound:40,dislocated:41,expl:42,pred:43,sbj:44,atr:45,adv:46,atv:47,atvv:48,pnom:49,ocomp:50,coord:51,apos:52,exd:53,auxp:54,auxc:55,auxv:56,auxy:57,auxz:58,auxg:59,voc:60,sb:61,sbp:62,oa:63,da:64,og:65,op:66,oc:67,pd:68,mo:69,mnr:70,nk:71,ag:72,cj:73,cd:74,cp:75,rc:76,ng:77,svp:78,app:79,pnc:80}
 B.a_n=new A.w(B.cuy,["subject","subject of the passive","clause as subject","object","object","indirect object","indirect object","adverbial noun","agent","complement","agent","adverb","adverbial clause","ablative or genitive absolute","attribute","noun complement","numeral","apposition","clause about the noun","relative clause","relative clause","determiner","preposition","preposition","object of the preposition","word that opens the clause","conjunction","joined to it","copula","auxiliary","auxiliary of the passive","auxiliary of the passive","predicate or infinitive complement","clause as object","particle","address","inserted clause","left without its verb","part of an expression","part of a name","part of a compound","put in front","expletive or reflexive","predicate of the sentence","subject","attribute","adverbial","predicative complement","predicative complement","predicate noun","complement of the object","joins words or clauses","apposition","its head is left out","preposition","conjunction","auxiliary","particle of the sentence","emphasising particle","sign","address","subject","agent of the passive","accusative object","dative","genitive object","prepositional object","clause or infinitive as object","predicate","modifier","modifier of the noun","part of the noun phrase","genitive attribute","joined to it","conjunction","word that opens the clause","relative clause","negation","separated prefix","apposition","part of a name"],t.w)
 B.crj={"alcorpus-albu-intro-her.la":0,"alcorpus-albu-intro-js.la":1,"alcorpus-albu-intro.ar":2,"alcorpus-alex-sens.ar":3,"alcorpus-alex-sens.la":4,"alcorpus-aver-mcint.ar":5,"alcorpus-aver-mcint.la":6,"alcorpus-avic-an.ar":7,"alcorpus-avic-an.la":8,"alcorpus-fara-int.ar":9,"alcorpus-fara-int.la":10,"alcorpus-fara-scien-gc.la":11,"alcorpus-fara-scien.ar":12,"alcorpus-jazzar-obl.ar":13,"alcorpus-jazzar-obl.la":14,"alcorpus-juzjani-prol.ar":15,"alcorpus-juzjani-prol.la":16}
@@ -300335,12 +300335,12 @@ B.cH4={"3.45-47":0,"19.16-21":1,"12.4-6":2,"12.19-20":3,"20.9-14":4,"28.7-13":5,
 B.bPS=new A.w(B.cH4,["LUK.1.26-38","LUK.1.26-38","GEN.37.5-11","GEN.37.25-28","EXO.3.1-6","EXO.2.1-10","GEN.7.1-24"],t.w)
 B.csd={N:0,G:1,D:2,A:3,V:4}
 B.a_K=new A.w(B.csd,["nominative","genitive","dative","accusative","vocative"],t.w)
-B.ct7={he:0,fa:1,la:2,ar:3}
+B.ct6={he:0,fa:1,la:2,ar:3}
 B.an0=new A.f3("he","distilled","nlp-he-v3-distilled","CrispNLP v3 distilled (Hebrew)",9,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/he_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"9755c059e8a95090d3c3492bf0b57569c58286ccd34946d20bd136e0173a8c9a",null)
 B.amU=new A.f3("fa","distilled","nlp-fa-v3-distilled","CrispNLP v3 distilled (Persian)",9,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/fa_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"b0cdc57464ef69c17ee785f33f1dbd54d79764243121352f9e8f2f2033afaec4",null)
 B.an3=new A.f3("la","distilled","nlp-la-v3-distilled","CrispNLP v3 distilled (Latin)",6,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/la_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"6b52435c6663f52f38a70dbf51c921a7bac047ce29ae98a7abc1aa41cdcb63de",null)
 B.an1=new A.f3("ar","distilled","nlp-ar-v3-distilled","CrispNLP v3 distilled (Arabic)",13,"MIT","CrispStrobe, CrispNLP v3 compact Q8_0","https://huggingface.co/cstr/CrispNLP-GGUF/resolve/934d40a24a42e39d5a577bf756dae58f9e01f211/distilled/ar_v3_distilled-q8_0.gguf",!1,"model.safetensors",null,null,1,"a6924808a59a4b6ad920eeedb60c0a0201230f3f58484a218685bb3e52d156fe",null)
-B.a_L=new A.w(B.ct7,[B.an0,B.amU,B.an3,B.an1],t.S8)
+B.a_L=new A.w(B.ct6,[B.an0,B.amU,B.an3,B.an1],t.S8)
 B.cDC={"Person=1":0,"Person=2":1,"Person=3":2,"Case=Nom":3,"Case=Gen":4,"Case=Dat":5,"Case=Acc":6,"Case=Voc":7,"Case=Abl":8,"Case=Loc":9,"Number=Sing":10,"Number=Plur":11,"Number=Dual":12,"Gender=Masc":13,"Gender=Fem":14,"Gender=Neut":15,"Gender=Com":16,"Tense=Pres":17,"Tense=Past":18,"Tense=Fut":19,"Tense=Imp":20,"Tense=Pqp":21,"Tense=FutPerf":22,"Tense=Aor":23,"Tense=Perf":24,"Aspect=Imp":25,"Aspect=Perf":26,"Aspect=Prog":27,"Mood=Ind":28,"Mood=Sub":29,"Mood=Opt":30,"Mood=Imp":31,"Mood=Cnd":32,"Mood=Jus":33,"VerbForm=Fin":34,"VerbForm=Inf":35,"VerbForm=Part":36,"VerbForm=Ger":37,"VerbForm=Gdv":38,"VerbForm=Sup":39,"VerbForm=Conv":40,"VerbForm=Vnoun":41,"Voice=Act":42,"Voice=Pass":43,"Voice=Mid":44,"Degree=Pos":45,"Degree=Cmp":46,"Degree=Sup":47,"Degree=Abs":48,"PronType=Prs":49,"PronType=Dem":50,"PronType=Rel":51,"PronType=Int":52,"PronType=Ind":53,"PronType=Art":54,"PronType=Rcp":55,"PronType=Tot":56,"PronType=Neg":57,"Definite=Def":58,"Definite=Ind":59,"Definite=Cons":60,"Poss=Yes":61,"Reflex=Yes":62,"Polarity=Neg":63,"Abbr=Yes":64,"AdpType=Prep":65,"NumType=Card":66,"NumType=Ord":67,"Foreign=Yes":68,"HebBinyan=PAAL":69,"HebBinyan=NIFAL":70,"HebBinyan=PIEL":71,"HebBinyan=PUAL":72,"HebBinyan=HIFIL":73,"HebBinyan=HUFAL":74,"HebBinyan=HITPAEL":75}
 B.bQ6=new A.w(B.cDC,["1st person","2nd person","3rd person","nominative","genitive","dative","accusative","vocative","ablative","locative","singular","plural","dual","masculine","feminine","neuter","common","present","past","future","imperfect","pluperfect","future perfect","aorist","perfect","imperfective","perfective","progressive","indicative","subjunctive","optative","imperative","conditional","jussive","finite","infinitive","participle","gerund","gerundive","supine","converb","verbal noun","active","passive","middle","positive","comparative","superlative","absolute superlative","personal","demonstrative","relative","interrogative","indefinite","article","reciprocal","total","negative","definite","indefinite","construct","possessive","reflexive","negation","abbreviation","preposition","cardinal","ordinal","foreign word","paal","nifal","piel","pual","hifil","hufal","hitpael"],t.w)
 B.cAV={"mohtasham.divan":0,"saeb.divan":1}
@@ -300910,9 +300910,9 @@ B.cFt={"Defense of Palamedes":0,"Encomium of Helen":1}
 B.bal=s(["Testimonia"],t.s)
 B.bam=s(["Testimonium"],t.s)
 B.bQD=new A.w(B.cFt,[B.bal,B.bam],t.O)
-B.ctf={Cynegetica:0}
+B.cte={Cynegetica:0}
 B.aVP=s(["Cynegeticon"],t.s)
-B.bID=new A.w(B.ctf,[B.aVP],t.O)
+B.bID=new A.w(B.cte,[B.aVP],t.O)
 B.cvB={"Adversus Eunomianos":0,"Christus Patiens [Dub.]":1,"De Spiritu Sancto":2,"De Theologia":3,"Oratio I: In sanctum Pascha et in tarditatem":4,"Oratio II: Apologetica":5,"Oratio III: Ad eos qui ipsum acciverant nec occurrerant":6,"Oratio VII: In laudem Caesarii fratris":7,"Oratio VIII: In laudem sororis Gorgoniae":8,"Oratio XII: Ad patrem, cum ei curam ecclesiae commisisset":9,"Oratio XVI: In patrem tacentem propter plagam grandinis":10,"Oratio XVIII: Funebris in patrem":11,"Oratio XXI: In laudem Athanasii":12,"Oratio XXXIII: Contra Arianos et de seipso":13,"Oratio XXXIV: In Aegyptiorum adventum":14,"Oratio XXXVII: In dictum Evangelii: Cum consummasset Jesus hos sermones":15,"Oratio XXXVIII: In Theophania":16,"Oratio XXXIX: In sancta Lumina":17,"Oratio XL: In sanctum Baptisma":18,"Oratio XLI: In Pentecosten":19,"Oratio XLII: Supremum vale":20,"Oratio XLIII: Funebris in laudem Basilii Magni":21,"Oratio XLV: In sanctum Pascha":22,Epistolae:23}
 B.bEi=s(["Oratio XXVII: Theologica I: Adversus Eunomianos","Oration 27: The First Theological Oration, Against the Eunomians"],t.s)
 B.aV9=s(["Christus Patiens; Tragoedia Christiana, Quae Inscribi Solet"],t.s)
@@ -301158,18 +301158,18 @@ B.bKB=new A.w(B.cvb,[B.aSi],t.O)
 B.cF_={"De vita contemplativa":0}
 B.boA=s(["De Vita Contemplativa Libri Tres"],t.s)
 B.bTx=new A.w(B.cF_,[B.boA],t.O)
-B.ctr={"De Partibus Divinae Legis Liber Duo":0}
+B.ctq={"De Partibus Divinae Legis Liber Duo":0}
 B.bFH=s(["Instituta regularia divinae legis"],t.s)
-B.ceT=new A.w(B.ctr,[B.bFH],t.O)
+B.ceT=new A.w(B.ctq,[B.bFH],t.O)
 B.cAw={"Apologia I":0,"Dialogue with Trypho":1,"Apologia secunda":2}
 B.b_0=s(["Apologia prima pro Christianis","The First Apology"],t.s)
 B.bEX=s(["Dialogus cum Tryphone Judaeo"],t.s)
 B.aJd=s(["The Second Apology"],t.s)
 B.bSG=new A.w(B.cAw,[B.b_0,B.bEX,B.aJd],t.O)
-B.ct8={Codex:0,Digest:1}
+B.ct7={Codex:0,Digest:1}
 B.bpI=s(["Codex of Justinian"],t.s)
 B.bez=s(["Digest of Justinian"],t.s)
-B.c3z=new A.w(B.ct8,[B.bpI,B.bez],t.O)
+B.c3z=new A.w(B.ct7,[B.bpI,B.bez],t.O)
 B.cBN={"In Cantica Canticorum Salomonis Explicatio Mystica":0}
 B.bno=s(["Explicatio in Cantica canticorum"],t.s)
 B.c6R=new A.w(B.cBN,[B.bno],t.O)
@@ -301228,9 +301228,9 @@ B.c1e=new A.w(B.cCF,[B.bE6],t.O)
 B.cFV={"Das Wesen des Christentums":0}
 B.brx=s(["Essence du christianisme"],t.s)
 B.c6d=new A.w(B.cFV,[B.brx],t.O)
-B.ct2={"Ad Se Ipsum":0}
+B.ct1={"Ad Se Ipsum":0}
 B.aI9=s(["Thoughts of Marcus Aurelius"],t.s)
-B.c5C=new A.w(B.ct2,[B.aI9],t.O)
+B.c5C=new A.w(B.ct1,[B.aI9],t.O)
 B.cyq={"Ad Iustinum contra duo principia Manichaeorum":0,"De generatione divini Verbi":1,"De homoousio recipiendo":2,"De physicis":3,Hymni:4,"In Epistola Pauli ad Galatas":5,"In Epistolam Pauli ad Ephesios":6,"In epistulam Pauli ad Philippenses":7}
 B.baC=s(["Ad Justinum Manichaeum Contra Duo Principia Manichaeorum"],t.s)
 B.bs0=s(["De Generatione Divini Verbi. ad Candidum Arianum"],t.s)
@@ -301426,18 +301426,18 @@ B.bqr=s(["Epistola ad Philippenses; Fragmenta","Epistle to the Philippians"],t.s
 B.bSc=new A.w(B.cwR,[B.bqr],t.O)
 B.cx7={"De chorographia":0}
 B.bPJ=new A.w(B.cx7,[B.T1],t.O)
-B.ctq={"Vita Caecilii Cypriani":0}
+B.ctp={"Vita Caecilii Cypriani":0}
 B.aTK=s(["De vita et passione Cypriani"],t.s)
-B.cd4=new A.w(B.ctq,[B.aTK],t.O)
+B.cd4=new A.w(B.ctp,[B.aTK],t.O)
 B.cwA={"De contemptu mundi sive de miseria conditionis humanae":0}
 B.bq9=s(["De Miseria Condicionis Humane","The Mirror of Man\u2019s Life"],t.s)
 B.c5E=new A.w(B.cwA,[B.bq9],t.O)
 B.czs={"Commentaria in Apocalypsim":0}
 B.aOD=s(["Commentariorum Super Apocalypsim Beati Joannis Liber Quinque"],t.s)
 B.c19=new A.w(B.czs,[B.aOD],t.O)
-B.ct4={Cento:0}
+B.ct3={Cento:0}
 B.aZq=s(["Centones Virgiliani Ad Testimonium Veteris Et Novi Testamenti"],t.s)
-B.c6L=new A.w(B.ct4,[B.aZq],t.O)
+B.c6L=new A.w(B.ct3,[B.aZq],t.O)
 B.cAA={"De Bellis":0,"Historia Arcana":1}
 B.bBV=s(["History of the Wars"],t.s)
 B.aUE=s(["Secret History"],t.s)
@@ -301449,9 +301449,9 @@ B.bij=s(["Pro Defensione Augustini Contra Cassiani Presbyteri Librum / Liber Con
 B.brg=s(["Sententiarum Ex Operibus Augustini Delibatarum Liber Unus","Sententiae ex operibus S. Augustini"],t.s)
 B.aPG=s(["De Vocatione Omnium Gentium"],t.s)
 B.bRD=new A.w(B.cvS,[B.boR,B.aNm,B.bij,B.brg,B.aPG],t.O)
-B.cti={"Liber de causis":0}
+B.cth={"Liber de causis":0}
 B.bs7=s(["Discourse on the Pure Good"],t.s)
-B.clY=new A.w(B.cti,[B.bs7],t.O)
+B.clY=new A.w(B.cth,[B.bs7],t.O)
 B.ctA={"Periplus maris Erythraei":0}
 B.aMu=s(["Anonymi (Arriani, ut fertur) periplus maris Erythraei"],t.s)
 B.cny=new A.w(B.ctA,[B.aMu],t.O)
@@ -301523,9 +301523,9 @@ B.c0O=new A.w(B.cCN,[B.aI0,B.b9Z],t.O)
 B.cyC={"De Gubernatione Dei":0,Epistulae:1}
 B.aQH=s(["On the Government of God"],t.s)
 B.bZ5=new A.w(B.cyC,[B.aQH,B.oQ],t.O)
-B.csZ={"Hymnus II.":0}
+B.csY={"Hymnus II.":0}
 B.b45=s(["A solis ortus cardine"],t.s)
-B.cmb=new A.w(B.csZ,[B.b45],t.O)
+B.cmb=new A.w(B.csY,[B.b45],t.O)
 B.crU={"De Beneficiis":0,"De Brevitate Vitae":1,"De Clementia":2,"De Ira":3,"De Otio":4,"De Providentia":5,"De Tranquillitate Animi":6,"De Vita Beata":7,Epistulae:8,"Hercules Oetaeus":9,"Quaestiones Naturales":10,Troades:11}
 B.beA=s(["On Benefits"],t.s)
 B.aS0=s(["On the Brevity of Life"],t.s)
@@ -301623,9 +301623,9 @@ B.cdp=new A.w(B.cC9,[B.bG0],t.O)
 B.cvr={"Vita Hludowici Imperatoris":0}
 B.aWH=s(["Thegan, Die Taten Kaiser Ludwigs. Astronomus, Das Leben Kaiser Ludwigs"],t.s)
 B.cfc=new A.w(B.cvr,[B.aWH],t.O)
-B.csY={"\u0395\u1f30\u03b4\u03cd\u03bb\u03bb\u03b9\u03b1":0}
+B.csX={"\u0395\u1f30\u03b4\u03cd\u03bb\u03bb\u03b9\u03b1":0}
 B.b0c=s(["Idylls"],t.s)
-B.bZf=new A.w(B.csY,[B.b0c],t.O)
+B.bZf=new A.w(B.csX,[B.b0c],t.O)
 B.ctK={"De providentia orationes X":0}
 B.by1=s(["On Providence, Extracts"],t.s)
 B.bQA=new A.w(B.ctK,[B.by1],t.O)
@@ -301675,9 +301675,9 @@ B.bse=s(["Contra Eutychetem Libri Quinqe"],t.s)
 B.brk=s(["Contra Marivadum Arianum Diaconum Libri Tres"],t.s)
 B.bb5=s(["De Trinitate Libri Duodecim"],t.s)
 B.bNd=new A.w(B.cCm,[B.bD6,B.bse,B.brk,B.bb5],t.O)
-B.ct9={Commonitorium:0}
+B.ct8={Commonitorium:0}
 B.b26=s(["Commonitoria","Commonitorium Primum [ex Editione Baluziana]","The Commonitory"],t.s)
-B.coA=new A.w(B.ct9,[B.b26],t.O)
+B.coA=new A.w(B.ct8,[B.b26],t.O)
 B.cFM={Aeneid:0,Eclogues:1,Georgics:2}
 B.aT3=s(["Aeneis"],t.s)
 B.aXf=s(["Eclogae"],t.s)
@@ -302477,8 +302477,8 @@ B.cxy={"Didymus the Blind":0,"John Chrysostom":1,"Cyril of Alexandria":2,"Severu
 B.bY4=new A.w(B.cxy,["1.p4","1.p6","1.p13","1.p23","1.p26","3.p9","4.p16","5.p12","6.p11","10.p9"],t.w)
 B.czf={Origen:0,"John Chrysostom":1,"Cyril of Alexandria":2,"Basil of Caesarea":3,"Eusebius of Caesarea":4,"Theodoret of Cyrus":5,"Severus of Antioch":6,"Didymus the Blind":7,"Hesychius of Jerusalem":8,"Ammonius of Alexandria":9,"Athanasius of Alexandria":10}
 B.bTk=new A.w(B.czf,["1.p9","1.p17","1.p19","2.p19","2.p20","2.p21","3.p4","3.p19","7.p8","7.p43","8.p3"],t.w)
-B.ctj={"John Chrysostom":0,"Cyril of Alexandria":1,"Hesychius of Jerusalem":2,"Severus of Antioch":3,"Eusebius of Emesa":4,"Eusebius of Caesarea":5,"Athanasius of Alexandria":6}
-B.ce2=new A.w(B.ctj,["1.p6","2.p11","3.p16","3.p25","3.p40","4.p6","4.p12"],t.w)
+B.cti={"John Chrysostom":0,"Cyril of Alexandria":1,"Hesychius of Jerusalem":2,"Severus of Antioch":3,"Eusebius of Emesa":4,"Eusebius of Caesarea":5,"Athanasius of Alexandria":6}
+B.ce2=new A.w(B.cti,["1.p6","2.p11","3.p16","3.p25","3.p40","4.p6","4.p12"],t.w)
 B.csA={"Severus of Antioch":0,"Cyril of Alexandria":1,Origen:2,"John Chrysostom":3}
 B.cjE=new A.w(B.csA,["1.p3","2.p4","2.p19","3.p42"],t.w)
 B.cv_={"Basil of Caesarea":0,"Severus of Antioch":1}
@@ -307253,11 +307253,11 @@ B.aPZ=s(["Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e8\u05d0\u05e9
 B.bnS=s(["Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.2","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.3","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.4","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.5","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.6","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.7","Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.8"],t.s)
 B.b6D=s(["Prohibition of the sciatic nerve.\u05d7\u05dc\u05e7 \u05e9\u05e0\u05d9.9"],t.s)
 B.a14=new A.w(B.cye,[B.bfs,B.bv6,B.b2d,B.b_t,B.aS6,B.b2e,B.b2b,B.bBp,B.aSX,B.aRx,B.aKG,B.bkv,B.bgF,B.bCK,B.aPa,B.aL6,B.b6r,B.b8p,B.aUv,B.bxQ,B.aZb,B.aUw,B.aZc,B.b41,B.b0n,B.b3u,B.aPZ,B.bnS,B.b6D],t.O)
-B.csX={"gltp-plato-euthyphro-burnet":0,"gltp-plato-apology-burnet":1,"gltp-plato-crito-burnet":2,"gltp-plato-phaedo-burnet":3,"gltp-plato-symposium-burnet":4,"gltp-plato-meno-burnet":5,"gltp-plato-ion-burnet":6,"gltp-plato-republic-burnet":7,"gltp-epictetus-handbook-schenkl":8,"gltp-epictetus-handbook-long":9,"gltp-epictetus-handbook-higginson":10,"gltp-rouse-greek-boy-1909":11,"rouse-greek-boy-at-home-exocortex":12,"rouse-greek-reader-exocortex":13}
+B.csW={"gltp-plato-euthyphro-burnet":0,"gltp-plato-apology-burnet":1,"gltp-plato-crito-burnet":2,"gltp-plato-phaedo-burnet":3,"gltp-plato-symposium-burnet":4,"gltp-plato-meno-burnet":5,"gltp-plato-ion-burnet":6,"gltp-plato-republic-burnet":7,"gltp-epictetus-handbook-schenkl":8,"gltp-epictetus-handbook-long":9,"gltp-epictetus-handbook-higginson":10,"gltp-rouse-greek-boy-1909":11,"rouse-greek-boy-at-home-exocortex":12,"rouse-greek-reader-exocortex":13}
 B.jw=new A.e("Plato","Q859")
 B.F3=new A.e("Epictetus","Q183144")
 B.F6=new A.e("William Henry Denham Rouse","Q7945630")
-B.c5n=new A.w(B.csX,[B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.F3,B.F3,B.F3,B.F6,B.F6,B.F6],t.dM)
+B.c5n=new A.w(B.csW,[B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.jw,B.F3,B.F3,B.F3,B.F6,B.F6,B.F6],t.dM)
 B.cqx={"\u0623\u0646":0,"\u0648\u0623\u0646":1,"\u0641\u0623\u0646":2,"\u0625\u0646":3,"\u0648\u0625\u0646":4,"\u0641\u0625\u0646":5}
 B.diC=new A.e("\u0623\u064e\u0646\u0651\u064e","conj_sub")
 B.dqn=new A.e("\u0648\u064e\u0623\u064e\u0646\u0651\u064e","conj_sub")
@@ -310399,8 +310399,8 @@ B.b4R=s([B.p3,null,null,B.pa],t.ia)
 B.bkL=s([B.p4,null,null,B.pc],t.ia)
 B.aQv=s([B.i7,B.i7,B.jh,null],t.ia)
 B.caV=new A.k(["*",B.aO5,"+",B.bo4,"-",B.b_B,".",B.bc2,"/",B.aHS,"0",B.by3,"1",B.bsD,"2",B.aPe,"3",B.bBP,"4",B.bsu,"5",B.aOS,"6",B.aKH,"7",B.aSJ,"8",B.boo,"9",B.bpQ,"Alt",B.aQs,"AltGraph",B.by7,"ArrowDown",B.b4M,"ArrowLeft",B.b4N,"ArrowRight",B.b4O,"ArrowUp",B.bzZ,"Clear",B.brY,"Control",B.aQt,"Delete",B.bhq,"End",B.b4P,"Enter",B.aOw,"Home",B.b4Q,"Insert",B.brZ,"Meta",B.aQu,"PageDown",B.b4R,"PageUp",B.bkL,"Shift",B.aQv],A.at("k<c,r<a2?>>"))
-B.ct5={AElig:0,"AElig;":1,AMP:2,"AMP;":3,Aacute:4,"Aacute;":5,"Abreve;":6,Acirc:7,"Acirc;":8,"Acy;":9,"Afr;":10,Agrave:11,"Agrave;":12,"Alpha;":13,"Amacr;":14,"And;":15,"Aogon;":16,"Aopf;":17,"ApplyFunction;":18,Aring:19,"Aring;":20,"Ascr;":21,"Assign;":22,Atilde:23,"Atilde;":24,Auml:25,"Auml;":26,"Backslash;":27,"Barv;":28,"Barwed;":29,"Bcy;":30,"Because;":31,"Bernoullis;":32,"Beta;":33,"Bfr;":34,"Bopf;":35,"Breve;":36,"Bscr;":37,"Bumpeq;":38,"CHcy;":39,COPY:40,"COPY;":41,"Cacute;":42,"Cap;":43,"CapitalDifferentialD;":44,"Cayleys;":45,"Ccaron;":46,Ccedil:47,"Ccedil;":48,"Ccirc;":49,"Cconint;":50,"Cdot;":51,"Cedilla;":52,"CenterDot;":53,"Cfr;":54,"Chi;":55,"CircleDot;":56,"CircleMinus;":57,"CirclePlus;":58,"CircleTimes;":59,"ClockwiseContourIntegral;":60,"CloseCurlyDoubleQuote;":61,"CloseCurlyQuote;":62,"Colon;":63,"Colone;":64,"Congruent;":65,"Conint;":66,"ContourIntegral;":67,"Copf;":68,"Coproduct;":69,"CounterClockwiseContourIntegral;":70,"Cross;":71,"Cscr;":72,"Cup;":73,"CupCap;":74,"DD;":75,"DDotrahd;":76,"DJcy;":77,"DScy;":78,"DZcy;":79,"Dagger;":80,"Darr;":81,"Dashv;":82,"Dcaron;":83,"Dcy;":84,"Del;":85,"Delta;":86,"Dfr;":87,"DiacriticalAcute;":88,"DiacriticalDot;":89,"DiacriticalDoubleAcute;":90,"DiacriticalGrave;":91,"DiacriticalTilde;":92,"Diamond;":93,"DifferentialD;":94,"Dopf;":95,"Dot;":96,"DotDot;":97,"DotEqual;":98,"DoubleContourIntegral;":99,"DoubleDot;":100,"DoubleDownArrow;":101,"DoubleLeftArrow;":102,"DoubleLeftRightArrow;":103,"DoubleLeftTee;":104,"DoubleLongLeftArrow;":105,"DoubleLongLeftRightArrow;":106,"DoubleLongRightArrow;":107,"DoubleRightArrow;":108,"DoubleRightTee;":109,"DoubleUpArrow;":110,"DoubleUpDownArrow;":111,"DoubleVerticalBar;":112,"DownArrow;":113,"DownArrowBar;":114,"DownArrowUpArrow;":115,"DownBreve;":116,"DownLeftRightVector;":117,"DownLeftTeeVector;":118,"DownLeftVector;":119,"DownLeftVectorBar;":120,"DownRightTeeVector;":121,"DownRightVector;":122,"DownRightVectorBar;":123,"DownTee;":124,"DownTeeArrow;":125,"Downarrow;":126,"Dscr;":127,"Dstrok;":128,"ENG;":129,ETH:130,"ETH;":131,Eacute:132,"Eacute;":133,"Ecaron;":134,Ecirc:135,"Ecirc;":136,"Ecy;":137,"Edot;":138,"Efr;":139,Egrave:140,"Egrave;":141,"Element;":142,"Emacr;":143,"EmptySmallSquare;":144,"EmptyVerySmallSquare;":145,"Eogon;":146,"Eopf;":147,"Epsilon;":148,"Equal;":149,"EqualTilde;":150,"Equilibrium;":151,"Escr;":152,"Esim;":153,"Eta;":154,Euml:155,"Euml;":156,"Exists;":157,"ExponentialE;":158,"Fcy;":159,"Ffr;":160,"FilledSmallSquare;":161,"FilledVerySmallSquare;":162,"Fopf;":163,"ForAll;":164,"Fouriertrf;":165,"Fscr;":166,"GJcy;":167,GT:168,"GT;":169,"Gamma;":170,"Gammad;":171,"Gbreve;":172,"Gcedil;":173,"Gcirc;":174,"Gcy;":175,"Gdot;":176,"Gfr;":177,"Gg;":178,"Gopf;":179,"GreaterEqual;":180,"GreaterEqualLess;":181,"GreaterFullEqual;":182,"GreaterGreater;":183,"GreaterLess;":184,"GreaterSlantEqual;":185,"GreaterTilde;":186,"Gscr;":187,"Gt;":188,"HARDcy;":189,"Hacek;":190,"Hat;":191,"Hcirc;":192,"Hfr;":193,"HilbertSpace;":194,"Hopf;":195,"HorizontalLine;":196,"Hscr;":197,"Hstrok;":198,"HumpDownHump;":199,"HumpEqual;":200,"IEcy;":201,"IJlig;":202,"IOcy;":203,Iacute:204,"Iacute;":205,Icirc:206,"Icirc;":207,"Icy;":208,"Idot;":209,"Ifr;":210,Igrave:211,"Igrave;":212,"Im;":213,"Imacr;":214,"ImaginaryI;":215,"Implies;":216,"Int;":217,"Integral;":218,"Intersection;":219,"InvisibleComma;":220,"InvisibleTimes;":221,"Iogon;":222,"Iopf;":223,"Iota;":224,"Iscr;":225,"Itilde;":226,"Iukcy;":227,Iuml:228,"Iuml;":229,"Jcirc;":230,"Jcy;":231,"Jfr;":232,"Jopf;":233,"Jscr;":234,"Jsercy;":235,"Jukcy;":236,"KHcy;":237,"KJcy;":238,"Kappa;":239,"Kcedil;":240,"Kcy;":241,"Kfr;":242,"Kopf;":243,"Kscr;":244,"LJcy;":245,LT:246,"LT;":247,"Lacute;":248,"Lambda;":249,"Lang;":250,"Laplacetrf;":251,"Larr;":252,"Lcaron;":253,"Lcedil;":254,"Lcy;":255,"LeftAngleBracket;":256,"LeftArrow;":257,"LeftArrowBar;":258,"LeftArrowRightArrow;":259,"LeftCeiling;":260,"LeftDoubleBracket;":261,"LeftDownTeeVector;":262,"LeftDownVector;":263,"LeftDownVectorBar;":264,"LeftFloor;":265,"LeftRightArrow;":266,"LeftRightVector;":267,"LeftTee;":268,"LeftTeeArrow;":269,"LeftTeeVector;":270,"LeftTriangle;":271,"LeftTriangleBar;":272,"LeftTriangleEqual;":273,"LeftUpDownVector;":274,"LeftUpTeeVector;":275,"LeftUpVector;":276,"LeftUpVectorBar;":277,"LeftVector;":278,"LeftVectorBar;":279,"Leftarrow;":280,"Leftrightarrow;":281,"LessEqualGreater;":282,"LessFullEqual;":283,"LessGreater;":284,"LessLess;":285,"LessSlantEqual;":286,"LessTilde;":287,"Lfr;":288,"Ll;":289,"Lleftarrow;":290,"Lmidot;":291,"LongLeftArrow;":292,"LongLeftRightArrow;":293,"LongRightArrow;":294,"Longleftarrow;":295,"Longleftrightarrow;":296,"Longrightarrow;":297,"Lopf;":298,"LowerLeftArrow;":299,"LowerRightArrow;":300,"Lscr;":301,"Lsh;":302,"Lstrok;":303,"Lt;":304,"Map;":305,"Mcy;":306,"MediumSpace;":307,"Mellintrf;":308,"Mfr;":309,"MinusPlus;":310,"Mopf;":311,"Mscr;":312,"Mu;":313,"NJcy;":314,"Nacute;":315,"Ncaron;":316,"Ncedil;":317,"Ncy;":318,"NegativeMediumSpace;":319,"NegativeThickSpace;":320,"NegativeThinSpace;":321,"NegativeVeryThinSpace;":322,"NestedGreaterGreater;":323,"NestedLessLess;":324,"NewLine;":325,"Nfr;":326,"NoBreak;":327,"NonBreakingSpace;":328,"Nopf;":329,"Not;":330,"NotCongruent;":331,"NotCupCap;":332,"NotDoubleVerticalBar;":333,"NotElement;":334,"NotEqual;":335,"NotEqualTilde;":336,"NotExists;":337,"NotGreater;":338,"NotGreaterEqual;":339,"NotGreaterFullEqual;":340,"NotGreaterGreater;":341,"NotGreaterLess;":342,"NotGreaterSlantEqual;":343,"NotGreaterTilde;":344,"NotHumpDownHump;":345,"NotHumpEqual;":346,"NotLeftTriangle;":347,"NotLeftTriangleBar;":348,"NotLeftTriangleEqual;":349,"NotLess;":350,"NotLessEqual;":351,"NotLessGreater;":352,"NotLessLess;":353,"NotLessSlantEqual;":354,"NotLessTilde;":355,"NotNestedGreaterGreater;":356,"NotNestedLessLess;":357,"NotPrecedes;":358,"NotPrecedesEqual;":359,"NotPrecedesSlantEqual;":360,"NotReverseElement;":361,"NotRightTriangle;":362,"NotRightTriangleBar;":363,"NotRightTriangleEqual;":364,"NotSquareSubset;":365,"NotSquareSubsetEqual;":366,"NotSquareSuperset;":367,"NotSquareSupersetEqual;":368,"NotSubset;":369,"NotSubsetEqual;":370,"NotSucceeds;":371,"NotSucceedsEqual;":372,"NotSucceedsSlantEqual;":373,"NotSucceedsTilde;":374,"NotSuperset;":375,"NotSupersetEqual;":376,"NotTilde;":377,"NotTildeEqual;":378,"NotTildeFullEqual;":379,"NotTildeTilde;":380,"NotVerticalBar;":381,"Nscr;":382,Ntilde:383,"Ntilde;":384,"Nu;":385,"OElig;":386,Oacute:387,"Oacute;":388,Ocirc:389,"Ocirc;":390,"Ocy;":391,"Odblac;":392,"Ofr;":393,Ograve:394,"Ograve;":395,"Omacr;":396,"Omega;":397,"Omicron;":398,"Oopf;":399,"OpenCurlyDoubleQuote;":400,"OpenCurlyQuote;":401,"Or;":402,"Oscr;":403,Oslash:404,"Oslash;":405,Otilde:406,"Otilde;":407,"Otimes;":408,Ouml:409,"Ouml;":410,"OverBar;":411,"OverBrace;":412,"OverBracket;":413,"OverParenthesis;":414,"PartialD;":415,"Pcy;":416,"Pfr;":417,"Phi;":418,"Pi;":419,"PlusMinus;":420,"Poincareplane;":421,"Popf;":422,"Pr;":423,"Precedes;":424,"PrecedesEqual;":425,"PrecedesSlantEqual;":426,"PrecedesTilde;":427,"Prime;":428,"Product;":429,"Proportion;":430,"Proportional;":431,"Pscr;":432,"Psi;":433,QUOT:434,"QUOT;":435,"Qfr;":436,"Qopf;":437,"Qscr;":438,"RBarr;":439,REG:440,"REG;":441,"Racute;":442,"Rang;":443,"Rarr;":444,"Rarrtl;":445,"Rcaron;":446,"Rcedil;":447,"Rcy;":448,"Re;":449,"ReverseElement;":450,"ReverseEquilibrium;":451,"ReverseUpEquilibrium;":452,"Rfr;":453,"Rho;":454,"RightAngleBracket;":455,"RightArrow;":456,"RightArrowBar;":457,"RightArrowLeftArrow;":458,"RightCeiling;":459,"RightDoubleBracket;":460,"RightDownTeeVector;":461,"RightDownVector;":462,"RightDownVectorBar;":463,"RightFloor;":464,"RightTee;":465,"RightTeeArrow;":466,"RightTeeVector;":467,"RightTriangle;":468,"RightTriangleBar;":469,"RightTriangleEqual;":470,"RightUpDownVector;":471,"RightUpTeeVector;":472,"RightUpVector;":473,"RightUpVectorBar;":474,"RightVector;":475,"RightVectorBar;":476,"Rightarrow;":477,"Ropf;":478,"RoundImplies;":479,"Rrightarrow;":480,"Rscr;":481,"Rsh;":482,"RuleDelayed;":483,"SHCHcy;":484,"SHcy;":485,"SOFTcy;":486,"Sacute;":487,"Sc;":488,"Scaron;":489,"Scedil;":490,"Scirc;":491,"Scy;":492,"Sfr;":493,"ShortDownArrow;":494,"ShortLeftArrow;":495,"ShortRightArrow;":496,"ShortUpArrow;":497,"Sigma;":498,"SmallCircle;":499,"Sopf;":500,"Sqrt;":501,"Square;":502,"SquareIntersection;":503,"SquareSubset;":504,"SquareSubsetEqual;":505,"SquareSuperset;":506,"SquareSupersetEqual;":507,"SquareUnion;":508,"Sscr;":509,"Star;":510,"Sub;":511,"Subset;":512,"SubsetEqual;":513,"Succeeds;":514,"SucceedsEqual;":515,"SucceedsSlantEqual;":516,"SucceedsTilde;":517,"SuchThat;":518,"Sum;":519,"Sup;":520,"Superset;":521,"SupersetEqual;":522,"Supset;":523,THORN:524,"THORN;":525,"TRADE;":526,"TSHcy;":527,"TScy;":528,"Tab;":529,"Tau;":530,"Tcaron;":531,"Tcedil;":532,"Tcy;":533,"Tfr;":534,"Therefore;":535,"Theta;":536,"ThickSpace;":537,"ThinSpace;":538,"Tilde;":539,"TildeEqual;":540,"TildeFullEqual;":541,"TildeTilde;":542,"Topf;":543,"TripleDot;":544,"Tscr;":545,"Tstrok;":546,Uacute:547,"Uacute;":548,"Uarr;":549,"Uarrocir;":550,"Ubrcy;":551,"Ubreve;":552,Ucirc:553,"Ucirc;":554,"Ucy;":555,"Udblac;":556,"Ufr;":557,Ugrave:558,"Ugrave;":559,"Umacr;":560,"UnderBar;":561,"UnderBrace;":562,"UnderBracket;":563,"UnderParenthesis;":564,"Union;":565,"UnionPlus;":566,"Uogon;":567,"Uopf;":568,"UpArrow;":569,"UpArrowBar;":570,"UpArrowDownArrow;":571,"UpDownArrow;":572,"UpEquilibrium;":573,"UpTee;":574,"UpTeeArrow;":575,"Uparrow;":576,"Updownarrow;":577,"UpperLeftArrow;":578,"UpperRightArrow;":579,"Upsi;":580,"Upsilon;":581,"Uring;":582,"Uscr;":583,"Utilde;":584,Uuml:585,"Uuml;":586,"VDash;":587,"Vbar;":588,"Vcy;":589,"Vdash;":590,"Vdashl;":591,"Vee;":592,"Verbar;":593,"Vert;":594,"VerticalBar;":595,"VerticalLine;":596,"VerticalSeparator;":597,"VerticalTilde;":598,"VeryThinSpace;":599,"Vfr;":600,"Vopf;":601,"Vscr;":602,"Vvdash;":603,"Wcirc;":604,"Wedge;":605,"Wfr;":606,"Wopf;":607,"Wscr;":608,"Xfr;":609,"Xi;":610,"Xopf;":611,"Xscr;":612,"YAcy;":613,"YIcy;":614,"YUcy;":615,Yacute:616,"Yacute;":617,"Ycirc;":618,"Ycy;":619,"Yfr;":620,"Yopf;":621,"Yscr;":622,"Yuml;":623,"ZHcy;":624,"Zacute;":625,"Zcaron;":626,"Zcy;":627,"Zdot;":628,"ZeroWidthSpace;":629,"Zeta;":630,"Zfr;":631,"Zopf;":632,"Zscr;":633,aacute:634,"aacute;":635,"abreve;":636,"ac;":637,"acE;":638,"acd;":639,acirc:640,"acirc;":641,acute:642,"acute;":643,"acy;":644,aelig:645,"aelig;":646,"af;":647,"afr;":648,agrave:649,"agrave;":650,"alefsym;":651,"aleph;":652,"alpha;":653,"amacr;":654,"amalg;":655,amp:656,"amp;":657,"and;":658,"andand;":659,"andd;":660,"andslope;":661,"andv;":662,"ang;":663,"ange;":664,"angle;":665,"angmsd;":666,"angmsdaa;":667,"angmsdab;":668,"angmsdac;":669,"angmsdad;":670,"angmsdae;":671,"angmsdaf;":672,"angmsdag;":673,"angmsdah;":674,"angrt;":675,"angrtvb;":676,"angrtvbd;":677,"angsph;":678,"angst;":679,"angzarr;":680,"aogon;":681,"aopf;":682,"ap;":683,"apE;":684,"apacir;":685,"ape;":686,"apid;":687,"apos;":688,"approx;":689,"approxeq;":690,aring:691,"aring;":692,"ascr;":693,"ast;":694,"asymp;":695,"asympeq;":696,atilde:697,"atilde;":698,auml:699,"auml;":700,"awconint;":701,"awint;":702,"bNot;":703,"backcong;":704,"backepsilon;":705,"backprime;":706,"backsim;":707,"backsimeq;":708,"barvee;":709,"barwed;":710,"barwedge;":711,"bbrk;":712,"bbrktbrk;":713,"bcong;":714,"bcy;":715,"bdquo;":716,"becaus;":717,"because;":718,"bemptyv;":719,"bepsi;":720,"bernou;":721,"beta;":722,"beth;":723,"between;":724,"bfr;":725,"bigcap;":726,"bigcirc;":727,"bigcup;":728,"bigodot;":729,"bigoplus;":730,"bigotimes;":731,"bigsqcup;":732,"bigstar;":733,"bigtriangledown;":734,"bigtriangleup;":735,"biguplus;":736,"bigvee;":737,"bigwedge;":738,"bkarow;":739,"blacklozenge;":740,"blacksquare;":741,"blacktriangle;":742,"blacktriangledown;":743,"blacktriangleleft;":744,"blacktriangleright;":745,"blank;":746,"blk12;":747,"blk14;":748,"blk34;":749,"block;":750,"bne;":751,"bnequiv;":752,"bnot;":753,"bopf;":754,"bot;":755,"bottom;":756,"bowtie;":757,"boxDL;":758,"boxDR;":759,"boxDl;":760,"boxDr;":761,"boxH;":762,"boxHD;":763,"boxHU;":764,"boxHd;":765,"boxHu;":766,"boxUL;":767,"boxUR;":768,"boxUl;":769,"boxUr;":770,"boxV;":771,"boxVH;":772,"boxVL;":773,"boxVR;":774,"boxVh;":775,"boxVl;":776,"boxVr;":777,"boxbox;":778,"boxdL;":779,"boxdR;":780,"boxdl;":781,"boxdr;":782,"boxh;":783,"boxhD;":784,"boxhU;":785,"boxhd;":786,"boxhu;":787,"boxminus;":788,"boxplus;":789,"boxtimes;":790,"boxuL;":791,"boxuR;":792,"boxul;":793,"boxur;":794,"boxv;":795,"boxvH;":796,"boxvL;":797,"boxvR;":798,"boxvh;":799,"boxvl;":800,"boxvr;":801,"bprime;":802,"breve;":803,brvbar:804,"brvbar;":805,"bscr;":806,"bsemi;":807,"bsim;":808,"bsime;":809,"bsol;":810,"bsolb;":811,"bsolhsub;":812,"bull;":813,"bullet;":814,"bump;":815,"bumpE;":816,"bumpe;":817,"bumpeq;":818,"cacute;":819,"cap;":820,"capand;":821,"capbrcup;":822,"capcap;":823,"capcup;":824,"capdot;":825,"caps;":826,"caret;":827,"caron;":828,"ccaps;":829,"ccaron;":830,ccedil:831,"ccedil;":832,"ccirc;":833,"ccups;":834,"ccupssm;":835,"cdot;":836,cedil:837,"cedil;":838,"cemptyv;":839,cent:840,"cent;":841,"centerdot;":842,"cfr;":843,"chcy;":844,"check;":845,"checkmark;":846,"chi;":847,"cir;":848,"cirE;":849,"circ;":850,"circeq;":851,"circlearrowleft;":852,"circlearrowright;":853,"circledR;":854,"circledS;":855,"circledast;":856,"circledcirc;":857,"circleddash;":858,"cire;":859,"cirfnint;":860,"cirmid;":861,"cirscir;":862,"clubs;":863,"clubsuit;":864,"colon;":865,"colone;":866,"coloneq;":867,"comma;":868,"commat;":869,"comp;":870,"compfn;":871,"complement;":872,"complexes;":873,"cong;":874,"congdot;":875,"conint;":876,"copf;":877,"coprod;":878,copy:879,"copy;":880,"copysr;":881,"crarr;":882,"cross;":883,"cscr;":884,"csub;":885,"csube;":886,"csup;":887,"csupe;":888,"ctdot;":889,"cudarrl;":890,"cudarrr;":891,"cuepr;":892,"cuesc;":893,"cularr;":894,"cularrp;":895,"cup;":896,"cupbrcap;":897,"cupcap;":898,"cupcup;":899,"cupdot;":900,"cupor;":901,"cups;":902,"curarr;":903,"curarrm;":904,"curlyeqprec;":905,"curlyeqsucc;":906,"curlyvee;":907,"curlywedge;":908,curren:909,"curren;":910,"curvearrowleft;":911,"curvearrowright;":912,"cuvee;":913,"cuwed;":914,"cwconint;":915,"cwint;":916,"cylcty;":917,"dArr;":918,"dHar;":919,"dagger;":920,"daleth;":921,"darr;":922,"dash;":923,"dashv;":924,"dbkarow;":925,"dblac;":926,"dcaron;":927,"dcy;":928,"dd;":929,"ddagger;":930,"ddarr;":931,"ddotseq;":932,deg:933,"deg;":934,"delta;":935,"demptyv;":936,"dfisht;":937,"dfr;":938,"dharl;":939,"dharr;":940,"diam;":941,"diamond;":942,"diamondsuit;":943,"diams;":944,"die;":945,"digamma;":946,"disin;":947,"div;":948,divide:949,"divide;":950,"divideontimes;":951,"divonx;":952,"djcy;":953,"dlcorn;":954,"dlcrop;":955,"dollar;":956,"dopf;":957,"dot;":958,"doteq;":959,"doteqdot;":960,"dotminus;":961,"dotplus;":962,"dotsquare;":963,"doublebarwedge;":964,"downarrow;":965,"downdownarrows;":966,"downharpoonleft;":967,"downharpoonright;":968,"drbkarow;":969,"drcorn;":970,"drcrop;":971,"dscr;":972,"dscy;":973,"dsol;":974,"dstrok;":975,"dtdot;":976,"dtri;":977,"dtrif;":978,"duarr;":979,"duhar;":980,"dwangle;":981,"dzcy;":982,"dzigrarr;":983,"eDDot;":984,"eDot;":985,eacute:986,"eacute;":987,"easter;":988,"ecaron;":989,"ecir;":990,ecirc:991,"ecirc;":992,"ecolon;":993,"ecy;":994,"edot;":995,"ee;":996,"efDot;":997,"efr;":998,"eg;":999,egrave:1000,"egrave;":1001,"egs;":1002,"egsdot;":1003,"el;":1004,"elinters;":1005,"ell;":1006,"els;":1007,"elsdot;":1008,"emacr;":1009,"empty;":1010,"emptyset;":1011,"emptyv;":1012,"emsp13;":1013,"emsp14;":1014,"emsp;":1015,"eng;":1016,"ensp;":1017,"eogon;":1018,"eopf;":1019,"epar;":1020,"eparsl;":1021,"eplus;":1022,"epsi;":1023,"epsilon;":1024,"epsiv;":1025,"eqcirc;":1026,"eqcolon;":1027,"eqsim;":1028,"eqslantgtr;":1029,"eqslantless;":1030,"equals;":1031,"equest;":1032,"equiv;":1033,"equivDD;":1034,"eqvparsl;":1035,"erDot;":1036,"erarr;":1037,"escr;":1038,"esdot;":1039,"esim;":1040,"eta;":1041,eth:1042,"eth;":1043,euml:1044,"euml;":1045,"euro;":1046,"excl;":1047,"exist;":1048,"expectation;":1049,"exponentiale;":1050,"fallingdotseq;":1051,"fcy;":1052,"female;":1053,"ffilig;":1054,"fflig;":1055,"ffllig;":1056,"ffr;":1057,"filig;":1058,"fjlig;":1059,"flat;":1060,"fllig;":1061,"fltns;":1062,"fnof;":1063,"fopf;":1064,"forall;":1065,"fork;":1066,"forkv;":1067,"fpartint;":1068,frac12:1069,"frac12;":1070,"frac13;":1071,frac14:1072,"frac14;":1073,"frac15;":1074,"frac16;":1075,"frac18;":1076,"frac23;":1077,"frac25;":1078,frac34:1079,"frac34;":1080,"frac35;":1081,"frac38;":1082,"frac45;":1083,"frac56;":1084,"frac58;":1085,"frac78;":1086,"frasl;":1087,"frown;":1088,"fscr;":1089,"gE;":1090,"gEl;":1091,"gacute;":1092,"gamma;":1093,"gammad;":1094,"gap;":1095,"gbreve;":1096,"gcirc;":1097,"gcy;":1098,"gdot;":1099,"ge;":1100,"gel;":1101,"geq;":1102,"geqq;":1103,"geqslant;":1104,"ges;":1105,"gescc;":1106,"gesdot;":1107,"gesdoto;":1108,"gesdotol;":1109,"gesl;":1110,"gesles;":1111,"gfr;":1112,"gg;":1113,"ggg;":1114,"gimel;":1115,"gjcy;":1116,"gl;":1117,"glE;":1118,"gla;":1119,"glj;":1120,"gnE;":1121,"gnap;":1122,"gnapprox;":1123,"gne;":1124,"gneq;":1125,"gneqq;":1126,"gnsim;":1127,"gopf;":1128,"grave;":1129,"gscr;":1130,"gsim;":1131,"gsime;":1132,"gsiml;":1133,gt:1134,"gt;":1135,"gtcc;":1136,"gtcir;":1137,"gtdot;":1138,"gtlPar;":1139,"gtquest;":1140,"gtrapprox;":1141,"gtrarr;":1142,"gtrdot;":1143,"gtreqless;":1144,"gtreqqless;":1145,"gtrless;":1146,"gtrsim;":1147,"gvertneqq;":1148,"gvnE;":1149,"hArr;":1150,"hairsp;":1151,"half;":1152,"hamilt;":1153,"hardcy;":1154,"harr;":1155,"harrcir;":1156,"harrw;":1157,"hbar;":1158,"hcirc;":1159,"hearts;":1160,"heartsuit;":1161,"hellip;":1162,"hercon;":1163,"hfr;":1164,"hksearow;":1165,"hkswarow;":1166,"hoarr;":1167,"homtht;":1168,"hookleftarrow;":1169,"hookrightarrow;":1170,"hopf;":1171,"horbar;":1172,"hscr;":1173,"hslash;":1174,"hstrok;":1175,"hybull;":1176,"hyphen;":1177,iacute:1178,"iacute;":1179,"ic;":1180,icirc:1181,"icirc;":1182,"icy;":1183,"iecy;":1184,iexcl:1185,"iexcl;":1186,"iff;":1187,"ifr;":1188,igrave:1189,"igrave;":1190,"ii;":1191,"iiiint;":1192,"iiint;":1193,"iinfin;":1194,"iiota;":1195,"ijlig;":1196,"imacr;":1197,"image;":1198,"imagline;":1199,"imagpart;":1200,"imath;":1201,"imof;":1202,"imped;":1203,"in;":1204,"incare;":1205,"infin;":1206,"infintie;":1207,"inodot;":1208,"int;":1209,"intcal;":1210,"integers;":1211,"intercal;":1212,"intlarhk;":1213,"intprod;":1214,"iocy;":1215,"iogon;":1216,"iopf;":1217,"iota;":1218,"iprod;":1219,iquest:1220,"iquest;":1221,"iscr;":1222,"isin;":1223,"isinE;":1224,"isindot;":1225,"isins;":1226,"isinsv;":1227,"isinv;":1228,"it;":1229,"itilde;":1230,"iukcy;":1231,iuml:1232,"iuml;":1233,"jcirc;":1234,"jcy;":1235,"jfr;":1236,"jmath;":1237,"jopf;":1238,"jscr;":1239,"jsercy;":1240,"jukcy;":1241,"kappa;":1242,"kappav;":1243,"kcedil;":1244,"kcy;":1245,"kfr;":1246,"kgreen;":1247,"khcy;":1248,"kjcy;":1249,"kopf;":1250,"kscr;":1251,"lAarr;":1252,"lArr;":1253,"lAtail;":1254,"lBarr;":1255,"lE;":1256,"lEg;":1257,"lHar;":1258,"lacute;":1259,"laemptyv;":1260,"lagran;":1261,"lambda;":1262,"lang;":1263,"langd;":1264,"langle;":1265,"lap;":1266,laquo:1267,"laquo;":1268,"larr;":1269,"larrb;":1270,"larrbfs;":1271,"larrfs;":1272,"larrhk;":1273,"larrlp;":1274,"larrpl;":1275,"larrsim;":1276,"larrtl;":1277,"lat;":1278,"latail;":1279,"late;":1280,"lates;":1281,"lbarr;":1282,"lbbrk;":1283,"lbrace;":1284,"lbrack;":1285,"lbrke;":1286,"lbrksld;":1287,"lbrkslu;":1288,"lcaron;":1289,"lcedil;":1290,"lceil;":1291,"lcub;":1292,"lcy;":1293,"ldca;":1294,"ldquo;":1295,"ldquor;":1296,"ldrdhar;":1297,"ldrushar;":1298,"ldsh;":1299,"le;":1300,"leftarrow;":1301,"leftarrowtail;":1302,"leftharpoondown;":1303,"leftharpoonup;":1304,"leftleftarrows;":1305,"leftrightarrow;":1306,"leftrightarrows;":1307,"leftrightharpoons;":1308,"leftrightsquigarrow;":1309,"leftthreetimes;":1310,"leg;":1311,"leq;":1312,"leqq;":1313,"leqslant;":1314,"les;":1315,"lescc;":1316,"lesdot;":1317,"lesdoto;":1318,"lesdotor;":1319,"lesg;":1320,"lesges;":1321,"lessapprox;":1322,"lessdot;":1323,"lesseqgtr;":1324,"lesseqqgtr;":1325,"lessgtr;":1326,"lesssim;":1327,"lfisht;":1328,"lfloor;":1329,"lfr;":1330,"lg;":1331,"lgE;":1332,"lhard;":1333,"lharu;":1334,"lharul;":1335,"lhblk;":1336,"ljcy;":1337,"ll;":1338,"llarr;":1339,"llcorner;":1340,"llhard;":1341,"lltri;":1342,"lmidot;":1343,"lmoust;":1344,"lmoustache;":1345,"lnE;":1346,"lnap;":1347,"lnapprox;":1348,"lne;":1349,"lneq;":1350,"lneqq;":1351,"lnsim;":1352,"loang;":1353,"loarr;":1354,"lobrk;":1355,"longleftarrow;":1356,"longleftrightarrow;":1357,"longmapsto;":1358,"longrightarrow;":1359,"looparrowleft;":1360,"looparrowright;":1361,"lopar;":1362,"lopf;":1363,"loplus;":1364,"lotimes;":1365,"lowast;":1366,"lowbar;":1367,"loz;":1368,"lozenge;":1369,"lozf;":1370,"lpar;":1371,"lparlt;":1372,"lrarr;":1373,"lrcorner;":1374,"lrhar;":1375,"lrhard;":1376,"lrm;":1377,"lrtri;":1378,"lsaquo;":1379,"lscr;":1380,"lsh;":1381,"lsim;":1382,"lsime;":1383,"lsimg;":1384,"lsqb;":1385,"lsquo;":1386,"lsquor;":1387,"lstrok;":1388,lt:1389,"lt;":1390,"ltcc;":1391,"ltcir;":1392,"ltdot;":1393,"lthree;":1394,"ltimes;":1395,"ltlarr;":1396,"ltquest;":1397,"ltrPar;":1398,"ltri;":1399,"ltrie;":1400,"ltrif;":1401,"lurdshar;":1402,"luruhar;":1403,"lvertneqq;":1404,"lvnE;":1405,"mDDot;":1406,macr:1407,"macr;":1408,"male;":1409,"malt;":1410,"maltese;":1411,"map;":1412,"mapsto;":1413,"mapstodown;":1414,"mapstoleft;":1415,"mapstoup;":1416,"marker;":1417,"mcomma;":1418,"mcy;":1419,"mdash;":1420,"measuredangle;":1421,"mfr;":1422,"mho;":1423,micro:1424,"micro;":1425,"mid;":1426,"midast;":1427,"midcir;":1428,middot:1429,"middot;":1430,"minus;":1431,"minusb;":1432,"minusd;":1433,"minusdu;":1434,"mlcp;":1435,"mldr;":1436,"mnplus;":1437,"models;":1438,"mopf;":1439,"mp;":1440,"mscr;":1441,"mstpos;":1442,"mu;":1443,"multimap;":1444,"mumap;":1445,"nGg;":1446,"nGt;":1447,"nGtv;":1448,"nLeftarrow;":1449,"nLeftrightarrow;":1450,"nLl;":1451,"nLt;":1452,"nLtv;":1453,"nRightarrow;":1454,"nVDash;":1455,"nVdash;":1456,"nabla;":1457,"nacute;":1458,"nang;":1459,"nap;":1460,"napE;":1461,"napid;":1462,"napos;":1463,"napprox;":1464,"natur;":1465,"natural;":1466,"naturals;":1467,nbsp:1468,"nbsp;":1469,"nbump;":1470,"nbumpe;":1471,"ncap;":1472,"ncaron;":1473,"ncedil;":1474,"ncong;":1475,"ncongdot;":1476,"ncup;":1477,"ncy;":1478,"ndash;":1479,"ne;":1480,"neArr;":1481,"nearhk;":1482,"nearr;":1483,"nearrow;":1484,"nedot;":1485,"nequiv;":1486,"nesear;":1487,"nesim;":1488,"nexist;":1489,"nexists;":1490,"nfr;":1491,"ngE;":1492,"nge;":1493,"ngeq;":1494,"ngeqq;":1495,"ngeqslant;":1496,"nges;":1497,"ngsim;":1498,"ngt;":1499,"ngtr;":1500,"nhArr;":1501,"nharr;":1502,"nhpar;":1503,"ni;":1504,"nis;":1505,"nisd;":1506,"niv;":1507,"njcy;":1508,"nlArr;":1509,"nlE;":1510,"nlarr;":1511,"nldr;":1512,"nle;":1513,"nleftarrow;":1514,"nleftrightarrow;":1515,"nleq;":1516,"nleqq;":1517,"nleqslant;":1518,"nles;":1519,"nless;":1520,"nlsim;":1521,"nlt;":1522,"nltri;":1523,"nltrie;":1524,"nmid;":1525,"nopf;":1526,not:1527,"not;":1528,"notin;":1529,"notinE;":1530,"notindot;":1531,"notinva;":1532,"notinvb;":1533,"notinvc;":1534,"notni;":1535,"notniva;":1536,"notnivb;":1537,"notnivc;":1538,"npar;":1539,"nparallel;":1540,"nparsl;":1541,"npart;":1542,"npolint;":1543,"npr;":1544,"nprcue;":1545,"npre;":1546,"nprec;":1547,"npreceq;":1548,"nrArr;":1549,"nrarr;":1550,"nrarrc;":1551,"nrarrw;":1552,"nrightarrow;":1553,"nrtri;":1554,"nrtrie;":1555,"nsc;":1556,"nsccue;":1557,"nsce;":1558,"nscr;":1559,"nshortmid;":1560,"nshortparallel;":1561,"nsim;":1562,"nsime;":1563,"nsimeq;":1564,"nsmid;":1565,"nspar;":1566,"nsqsube;":1567,"nsqsupe;":1568,"nsub;":1569,"nsubE;":1570,"nsube;":1571,"nsubset;":1572,"nsubseteq;":1573,"nsubseteqq;":1574,"nsucc;":1575,"nsucceq;":1576,"nsup;":1577,"nsupE;":1578,"nsupe;":1579,"nsupset;":1580,"nsupseteq;":1581,"nsupseteqq;":1582,"ntgl;":1583,ntilde:1584,"ntilde;":1585,"ntlg;":1586,"ntriangleleft;":1587,"ntrianglelefteq;":1588,"ntriangleright;":1589,"ntrianglerighteq;":1590,"nu;":1591,"num;":1592,"numero;":1593,"numsp;":1594,"nvDash;":1595,"nvHarr;":1596,"nvap;":1597,"nvdash;":1598,"nvge;":1599,"nvgt;":1600,"nvinfin;":1601,"nvlArr;":1602,"nvle;":1603,"nvlt;":1604,"nvltrie;":1605,"nvrArr;":1606,"nvrtrie;":1607,"nvsim;":1608,"nwArr;":1609,"nwarhk;":1610,"nwarr;":1611,"nwarrow;":1612,"nwnear;":1613,"oS;":1614,oacute:1615,"oacute;":1616,"oast;":1617,"ocir;":1618,ocirc:1619,"ocirc;":1620,"ocy;":1621,"odash;":1622,"odblac;":1623,"odiv;":1624,"odot;":1625,"odsold;":1626,"oelig;":1627,"ofcir;":1628,"ofr;":1629,"ogon;":1630,ograve:1631,"ograve;":1632,"ogt;":1633,"ohbar;":1634,"ohm;":1635,"oint;":1636,"olarr;":1637,"olcir;":1638,"olcross;":1639,"oline;":1640,"olt;":1641,"omacr;":1642,"omega;":1643,"omicron;":1644,"omid;":1645,"ominus;":1646,"oopf;":1647,"opar;":1648,"operp;":1649,"oplus;":1650,"or;":1651,"orarr;":1652,"ord;":1653,"order;":1654,"orderof;":1655,ordf:1656,"ordf;":1657,ordm:1658,"ordm;":1659,"origof;":1660,"oror;":1661,"orslope;":1662,"orv;":1663,"oscr;":1664,oslash:1665,"oslash;":1666,"osol;":1667,otilde:1668,"otilde;":1669,"otimes;":1670,"otimesas;":1671,ouml:1672,"ouml;":1673,"ovbar;":1674,"par;":1675,para:1676,"para;":1677,"parallel;":1678,"parsim;":1679,"parsl;":1680,"part;":1681,"pcy;":1682,"percnt;":1683,"period;":1684,"permil;":1685,"perp;":1686,"pertenk;":1687,"pfr;":1688,"phi;":1689,"phiv;":1690,"phmmat;":1691,"phone;":1692,"pi;":1693,"pitchfork;":1694,"piv;":1695,"planck;":1696,"planckh;":1697,"plankv;":1698,"plus;":1699,"plusacir;":1700,"plusb;":1701,"pluscir;":1702,"plusdo;":1703,"plusdu;":1704,"pluse;":1705,plusmn:1706,"plusmn;":1707,"plussim;":1708,"plustwo;":1709,"pm;":1710,"pointint;":1711,"popf;":1712,pound:1713,"pound;":1714,"pr;":1715,"prE;":1716,"prap;":1717,"prcue;":1718,"pre;":1719,"prec;":1720,"precapprox;":1721,"preccurlyeq;":1722,"preceq;":1723,"precnapprox;":1724,"precneqq;":1725,"precnsim;":1726,"precsim;":1727,"prime;":1728,"primes;":1729,"prnE;":1730,"prnap;":1731,"prnsim;":1732,"prod;":1733,"profalar;":1734,"profline;":1735,"profsurf;":1736,"prop;":1737,"propto;":1738,"prsim;":1739,"prurel;":1740,"pscr;":1741,"psi;":1742,"puncsp;":1743,"qfr;":1744,"qint;":1745,"qopf;":1746,"qprime;":1747,"qscr;":1748,"quaternions;":1749,"quatint;":1750,"quest;":1751,"questeq;":1752,quot:1753,"quot;":1754,"rAarr;":1755,"rArr;":1756,"rAtail;":1757,"rBarr;":1758,"rHar;":1759,"race;":1760,"racute;":1761,"radic;":1762,"raemptyv;":1763,"rang;":1764,"rangd;":1765,"range;":1766,"rangle;":1767,raquo:1768,"raquo;":1769,"rarr;":1770,"rarrap;":1771,"rarrb;":1772,"rarrbfs;":1773,"rarrc;":1774,"rarrfs;":1775,"rarrhk;":1776,"rarrlp;":1777,"rarrpl;":1778,"rarrsim;":1779,"rarrtl;":1780,"rarrw;":1781,"ratail;":1782,"ratio;":1783,"rationals;":1784,"rbarr;":1785,"rbbrk;":1786,"rbrace;":1787,"rbrack;":1788,"rbrke;":1789,"rbrksld;":1790,"rbrkslu;":1791,"rcaron;":1792,"rcedil;":1793,"rceil;":1794,"rcub;":1795,"rcy;":1796,"rdca;":1797,"rdldhar;":1798,"rdquo;":1799,"rdquor;":1800,"rdsh;":1801,"real;":1802,"realine;":1803,"realpart;":1804,"reals;":1805,"rect;":1806,reg:1807,"reg;":1808,"rfisht;":1809,"rfloor;":1810,"rfr;":1811,"rhard;":1812,"rharu;":1813,"rharul;":1814,"rho;":1815,"rhov;":1816,"rightarrow;":1817,"rightarrowtail;":1818,"rightharpoondown;":1819,"rightharpoonup;":1820,"rightleftarrows;":1821,"rightleftharpoons;":1822,"rightrightarrows;":1823,"rightsquigarrow;":1824,"rightthreetimes;":1825,"ring;":1826,"risingdotseq;":1827,"rlarr;":1828,"rlhar;":1829,"rlm;":1830,"rmoust;":1831,"rmoustache;":1832,"rnmid;":1833,"roang;":1834,"roarr;":1835,"robrk;":1836,"ropar;":1837,"ropf;":1838,"roplus;":1839,"rotimes;":1840,"rpar;":1841,"rpargt;":1842,"rppolint;":1843,"rrarr;":1844,"rsaquo;":1845,"rscr;":1846,"rsh;":1847,"rsqb;":1848,"rsquo;":1849,"rsquor;":1850,"rthree;":1851,"rtimes;":1852,"rtri;":1853,"rtrie;":1854,"rtrif;":1855,"rtriltri;":1856,"ruluhar;":1857,"rx;":1858,"sacute;":1859,"sbquo;":1860,"sc;":1861,"scE;":1862,"scap;":1863,"scaron;":1864,"sccue;":1865,"sce;":1866,"scedil;":1867,"scirc;":1868,"scnE;":1869,"scnap;":1870,"scnsim;":1871,"scpolint;":1872,"scsim;":1873,"scy;":1874,"sdot;":1875,"sdotb;":1876,"sdote;":1877,"seArr;":1878,"searhk;":1879,"searr;":1880,"searrow;":1881,sect:1882,"sect;":1883,"semi;":1884,"seswar;":1885,"setminus;":1886,"setmn;":1887,"sext;":1888,"sfr;":1889,"sfrown;":1890,"sharp;":1891,"shchcy;":1892,"shcy;":1893,"shortmid;":1894,"shortparallel;":1895,shy:1896,"shy;":1897,"sigma;":1898,"sigmaf;":1899,"sigmav;":1900,"sim;":1901,"simdot;":1902,"sime;":1903,"simeq;":1904,"simg;":1905,"simgE;":1906,"siml;":1907,"simlE;":1908,"simne;":1909,"simplus;":1910,"simrarr;":1911,"slarr;":1912,"smallsetminus;":1913,"smashp;":1914,"smeparsl;":1915,"smid;":1916,"smile;":1917,"smt;":1918,"smte;":1919,"smtes;":1920,"softcy;":1921,"sol;":1922,"solb;":1923,"solbar;":1924,"sopf;":1925,"spades;":1926,"spadesuit;":1927,"spar;":1928,"sqcap;":1929,"sqcaps;":1930,"sqcup;":1931,"sqcups;":1932,"sqsub;":1933,"sqsube;":1934,"sqsubset;":1935,"sqsubseteq;":1936,"sqsup;":1937,"sqsupe;":1938,"sqsupset;":1939,"sqsupseteq;":1940,"squ;":1941,"square;":1942,"squarf;":1943,"squf;":1944,"srarr;":1945,"sscr;":1946,"ssetmn;":1947,"ssmile;":1948,"sstarf;":1949,"star;":1950,"starf;":1951,"straightepsilon;":1952,"straightphi;":1953,"strns;":1954,"sub;":1955,"subE;":1956,"subdot;":1957,"sube;":1958,"subedot;":1959,"submult;":1960,"subnE;":1961,"subne;":1962,"subplus;":1963,"subrarr;":1964,"subset;":1965,"subseteq;":1966,"subseteqq;":1967,"subsetneq;":1968,"subsetneqq;":1969,"subsim;":1970,"subsub;":1971,"subsup;":1972,"succ;":1973,"succapprox;":1974,"succcurlyeq;":1975,"succeq;":1976,"succnapprox;":1977,"succneqq;":1978,"succnsim;":1979,"succsim;":1980,"sum;":1981,"sung;":1982,sup1:1983,"sup1;":1984,sup2:1985,"sup2;":1986,sup3:1987,"sup3;":1988,"sup;":1989,"supE;":1990,"supdot;":1991,"supdsub;":1992,"supe;":1993,"supedot;":1994,"suphsol;":1995,"suphsub;":1996,"suplarr;":1997,"supmult;":1998,"supnE;":1999,"supne;":2000,"supplus;":2001,"supset;":2002,"supseteq;":2003,"supseteqq;":2004,"supsetneq;":2005,"supsetneqq;":2006,"supsim;":2007,"supsub;":2008,"supsup;":2009,"swArr;":2010,"swarhk;":2011,"swarr;":2012,"swarrow;":2013,"swnwar;":2014,szlig:2015,"szlig;":2016,"target;":2017,"tau;":2018,"tbrk;":2019,"tcaron;":2020,"tcedil;":2021,"tcy;":2022,"tdot;":2023,"telrec;":2024,"tfr;":2025,"there4;":2026,"therefore;":2027,"theta;":2028,"thetasym;":2029,"thetav;":2030,"thickapprox;":2031,"thicksim;":2032,"thinsp;":2033,"thkap;":2034,"thksim;":2035,thorn:2036,"thorn;":2037,"tilde;":2038,times:2039,"times;":2040,"timesb;":2041,"timesbar;":2042,"timesd;":2043,"tint;":2044,"toea;":2045,"top;":2046,"topbot;":2047,"topcir;":2048,"topf;":2049,"topfork;":2050,"tosa;":2051,"tprime;":2052,"trade;":2053,"triangle;":2054,"triangledown;":2055,"triangleleft;":2056,"trianglelefteq;":2057,"triangleq;":2058,"triangleright;":2059,"trianglerighteq;":2060,"tridot;":2061,"trie;":2062,"triminus;":2063,"triplus;":2064,"trisb;":2065,"tritime;":2066,"trpezium;":2067,"tscr;":2068,"tscy;":2069,"tshcy;":2070,"tstrok;":2071,"twixt;":2072,"twoheadleftarrow;":2073,"twoheadrightarrow;":2074,"uArr;":2075,"uHar;":2076,uacute:2077,"uacute;":2078,"uarr;":2079,"ubrcy;":2080,"ubreve;":2081,ucirc:2082,"ucirc;":2083,"ucy;":2084,"udarr;":2085,"udblac;":2086,"udhar;":2087,"ufisht;":2088,"ufr;":2089,ugrave:2090,"ugrave;":2091,"uharl;":2092,"uharr;":2093,"uhblk;":2094,"ulcorn;":2095,"ulcorner;":2096,"ulcrop;":2097,"ultri;":2098,"umacr;":2099,uml:2100,"uml;":2101,"uogon;":2102,"uopf;":2103,"uparrow;":2104,"updownarrow;":2105,"upharpoonleft;":2106,"upharpoonright;":2107,"uplus;":2108,"upsi;":2109,"upsih;":2110,"upsilon;":2111,"upuparrows;":2112,"urcorn;":2113,"urcorner;":2114,"urcrop;":2115,"uring;":2116,"urtri;":2117,"uscr;":2118,"utdot;":2119,"utilde;":2120,"utri;":2121,"utrif;":2122,"uuarr;":2123,uuml:2124,"uuml;":2125,"uwangle;":2126,"vArr;":2127,"vBar;":2128,"vBarv;":2129,"vDash;":2130,"vangrt;":2131,"varepsilon;":2132,"varkappa;":2133,"varnothing;":2134,"varphi;":2135,"varpi;":2136,"varpropto;":2137,"varr;":2138,"varrho;":2139,"varsigma;":2140,"varsubsetneq;":2141,"varsubsetneqq;":2142,"varsupsetneq;":2143,"varsupsetneqq;":2144,"vartheta;":2145,"vartriangleleft;":2146,"vartriangleright;":2147,"vcy;":2148,"vdash;":2149,"vee;":2150,"veebar;":2151,"veeeq;":2152,"vellip;":2153,"verbar;":2154,"vert;":2155,"vfr;":2156,"vltri;":2157,"vnsub;":2158,"vnsup;":2159,"vopf;":2160,"vprop;":2161,"vrtri;":2162,"vscr;":2163,"vsubnE;":2164,"vsubne;":2165,"vsupnE;":2166,"vsupne;":2167,"vzigzag;":2168,"wcirc;":2169,"wedbar;":2170,"wedge;":2171,"wedgeq;":2172,"weierp;":2173,"wfr;":2174,"wopf;":2175,"wp;":2176,"wr;":2177,"wreath;":2178,"wscr;":2179,"xcap;":2180,"xcirc;":2181,"xcup;":2182,"xdtri;":2183,"xfr;":2184,"xhArr;":2185,"xharr;":2186,"xi;":2187,"xlArr;":2188,"xlarr;":2189,"xmap;":2190,"xnis;":2191,"xodot;":2192,"xopf;":2193,"xoplus;":2194,"xotime;":2195,"xrArr;":2196,"xrarr;":2197,"xscr;":2198,"xsqcup;":2199,"xuplus;":2200,"xutri;":2201,"xvee;":2202,"xwedge;":2203,yacute:2204,"yacute;":2205,"yacy;":2206,"ycirc;":2207,"ycy;":2208,yen:2209,"yen;":2210,"yfr;":2211,"yicy;":2212,"yopf;":2213,"yscr;":2214,"yucy;":2215,yuml:2216,"yuml;":2217,"zacute;":2218,"zcaron;":2219,"zcy;":2220,"zdot;":2221,"zeetrf;":2222,"zeta;":2223,"zfr;":2224,"zhcy;":2225,"zigrarr;":2226,"zopf;":2227,"zscr;":2228,"zwj;":2229,"zwnj;":2230}
-B.a27=new A.w(B.ct5,["\xc6","\xc6","&","&","\xc1","\xc1","\u0102","\xc2","\xc2","\u0410","\ud835\udd04","\xc0","\xc0","\u0391","\u0100","\u2a53","\u0104","\ud835\udd38","\u2061","\xc5","\xc5","\ud835\udc9c","\u2254","\xc3","\xc3","\xc4","\xc4","\u2216","\u2ae7","\u2306","\u0411","\u2235","\u212c","\u0392","\ud835\udd05","\ud835\udd39","\u02d8","\u212c","\u224e","\u0427","\xa9","\xa9","\u0106","\u22d2","\u2145","\u212d","\u010c","\xc7","\xc7","\u0108","\u2230","\u010a","\xb8","\xb7","\u212d","\u03a7","\u2299","\u2296","\u2295","\u2297","\u2232","\u201d","\u2019","\u2237","\u2a74","\u2261","\u222f","\u222e","\u2102","\u2210","\u2233","\u2a2f","\ud835\udc9e","\u22d3","\u224d","\u2145","\u2911","\u0402","\u0405","\u040f","\u2021","\u21a1","\u2ae4","\u010e","\u0414","\u2207","\u0394","\ud835\udd07","\xb4","\u02d9","\u02dd","`","\u02dc","\u22c4","\u2146","\ud835\udd3b","\xa8","\u20dc","\u2250","\u222f","\xa8","\u21d3","\u21d0","\u21d4","\u2ae4","\u27f8","\u27fa","\u27f9","\u21d2","\u22a8","\u21d1","\u21d5","\u2225","\u2193","\u2913","\u21f5","\u0311","\u2950","\u295e","\u21bd","\u2956","\u295f","\u21c1","\u2957","\u22a4","\u21a7","\u21d3","\ud835\udc9f","\u0110","\u014a","\xd0","\xd0","\xc9","\xc9","\u011a","\xca","\xca","\u042d","\u0116","\ud835\udd08","\xc8","\xc8","\u2208","\u0112","\u25fb","\u25ab","\u0118","\ud835\udd3c","\u0395","\u2a75","\u2242","\u21cc","\u2130","\u2a73","\u0397","\xcb","\xcb","\u2203","\u2147","\u0424","\ud835\udd09","\u25fc","\u25aa","\ud835\udd3d","\u2200","\u2131","\u2131","\u0403",">",">","\u0393","\u03dc","\u011e","\u0122","\u011c","\u0413","\u0120","\ud835\udd0a","\u22d9","\ud835\udd3e","\u2265","\u22db","\u2267","\u2aa2","\u2277","\u2a7e","\u2273","\ud835\udca2","\u226b","\u042a","\u02c7","^","\u0124","\u210c","\u210b","\u210d","\u2500","\u210b","\u0126","\u224e","\u224f","\u0415","\u0132","\u0401","\xcd","\xcd","\xce","\xce","\u0418","\u0130","\u2111","\xcc","\xcc","\u2111","\u012a","\u2148","\u21d2","\u222c","\u222b","\u22c2","\u2063","\u2062","\u012e","\ud835\udd40","\u0399","\u2110","\u0128","\u0406","\xcf","\xcf","\u0134","\u0419","\ud835\udd0d","\ud835\udd41","\ud835\udca5","\u0408","\u0404","\u0425","\u040c","\u039a","\u0136","\u041a","\ud835\udd0e","\ud835\udd42","\ud835\udca6","\u0409","<","<","\u0139","\u039b","\u27ea","\u2112","\u219e","\u013d","\u013b","\u041b","\u27e8","\u2190","\u21e4","\u21c6","\u2308","\u27e6","\u2961","\u21c3","\u2959","\u230a","\u2194","\u294e","\u22a3","\u21a4","\u295a","\u22b2","\u29cf","\u22b4","\u2951","\u2960","\u21bf","\u2958","\u21bc","\u2952","\u21d0","\u21d4","\u22da","\u2266","\u2276","\u2aa1","\u2a7d","\u2272","\ud835\udd0f","\u22d8","\u21da","\u013f","\u27f5","\u27f7","\u27f6","\u27f8","\u27fa","\u27f9","\ud835\udd43","\u2199","\u2198","\u2112","\u21b0","\u0141","\u226a","\u2905","\u041c","\u205f","\u2133","\ud835\udd10","\u2213","\ud835\udd44","\u2133","\u039c","\u040a","\u0143","\u0147","\u0145","\u041d","\u200b","\u200b","\u200b","\u200b","\u226b","\u226a","\n","\ud835\udd11","\u2060","\xa0","\u2115","\u2aec","\u2262","\u226d","\u2226","\u2209","\u2260","\u2242\u0338","\u2204","\u226f","\u2271","\u2267\u0338","\u226b\u0338","\u2279","\u2a7e\u0338","\u2275","\u224e\u0338","\u224f\u0338","\u22ea","\u29cf\u0338","\u22ec","\u226e","\u2270","\u2278","\u226a\u0338","\u2a7d\u0338","\u2274","\u2aa2\u0338","\u2aa1\u0338","\u2280","\u2aaf\u0338","\u22e0","\u220c","\u22eb","\u29d0\u0338","\u22ed","\u228f\u0338","\u22e2","\u2290\u0338","\u22e3","\u2282\u20d2","\u2288","\u2281","\u2ab0\u0338","\u22e1","\u227f\u0338","\u2283\u20d2","\u2289","\u2241","\u2244","\u2247","\u2249","\u2224","\ud835\udca9","\xd1","\xd1","\u039d","\u0152","\xd3","\xd3","\xd4","\xd4","\u041e","\u0150","\ud835\udd12","\xd2","\xd2","\u014c","\u03a9","\u039f","\ud835\udd46","\u201c","\u2018","\u2a54","\ud835\udcaa","\xd8","\xd8","\xd5","\xd5","\u2a37","\xd6","\xd6","\u203e","\u23de","\u23b4","\u23dc","\u2202","\u041f","\ud835\udd13","\u03a6","\u03a0","\xb1","\u210c","\u2119","\u2abb","\u227a","\u2aaf","\u227c","\u227e","\u2033","\u220f","\u2237","\u221d","\ud835\udcab","\u03a8",'"','"',"\ud835\udd14","\u211a","\ud835\udcac","\u2910","\xae","\xae","\u0154","\u27eb","\u21a0","\u2916","\u0158","\u0156","\u0420","\u211c","\u220b","\u21cb","\u296f","\u211c","\u03a1","\u27e9","\u2192","\u21e5","\u21c4","\u2309","\u27e7","\u295d","\u21c2","\u2955","\u230b","\u22a2","\u21a6","\u295b","\u22b3","\u29d0","\u22b5","\u294f","\u295c","\u21be","\u2954","\u21c0","\u2953","\u21d2","\u211d","\u2970","\u21db","\u211b","\u21b1","\u29f4","\u0429","\u0428","\u042c","\u015a","\u2abc","\u0160","\u015e","\u015c","\u0421","\ud835\udd16","\u2193","\u2190","\u2192","\u2191","\u03a3","\u2218","\ud835\udd4a","\u221a","\u25a1","\u2293","\u228f","\u2291","\u2290","\u2292","\u2294","\ud835\udcae","\u22c6","\u22d0","\u22d0","\u2286","\u227b","\u2ab0","\u227d","\u227f","\u220b","\u2211","\u22d1","\u2283","\u2287","\u22d1","\xde","\xde","\u2122","\u040b","\u0426","\t","\u03a4","\u0164","\u0162","\u0422","\ud835\udd17","\u2234","\u0398","\u205f\u200a","\u2009","\u223c","\u2243","\u2245","\u2248","\ud835\udd4b","\u20db","\ud835\udcaf","\u0166","\xda","\xda","\u219f","\u2949","\u040e","\u016c","\xdb","\xdb","\u0423","\u0170","\ud835\udd18","\xd9","\xd9","\u016a","_","\u23df","\u23b5","\u23dd","\u22c3","\u228e","\u0172","\ud835\udd4c","\u2191","\u2912","\u21c5","\u2195","\u296e","\u22a5","\u21a5","\u21d1","\u21d5","\u2196","\u2197","\u03d2","\u03a5","\u016e","\ud835\udcb0","\u0168","\xdc","\xdc","\u22ab","\u2aeb","\u0412","\u22a9","\u2ae6","\u22c1","\u2016","\u2016","\u2223","|","\u2758","\u2240","\u200a","\ud835\udd19","\ud835\udd4d","\ud835\udcb1","\u22aa","\u0174","\u22c0","\ud835\udd1a","\ud835\udd4e","\ud835\udcb2","\ud835\udd1b","\u039e","\ud835\udd4f","\ud835\udcb3","\u042f","\u0407","\u042e","\xdd","\xdd","\u0176","\u042b","\ud835\udd1c","\ud835\udd50","\ud835\udcb4","\u0178","\u0416","\u0179","\u017d","\u0417","\u017b","\u200b","\u0396","\u2128","\u2124","\ud835\udcb5","\xe1","\xe1","\u0103","\u223e","\u223e\u0333","\u223f","\xe2","\xe2","\xb4","\xb4","\u0430","\xe6","\xe6","\u2061","\ud835\udd1e","\xe0","\xe0","\u2135","\u2135","\u03b1","\u0101","\u2a3f","&","&","\u2227","\u2a55","\u2a5c","\u2a58","\u2a5a","\u2220","\u29a4","\u2220","\u2221","\u29a8","\u29a9","\u29aa","\u29ab","\u29ac","\u29ad","\u29ae","\u29af","\u221f","\u22be","\u299d","\u2222","\xc5","\u237c","\u0105","\ud835\udd52","\u2248","\u2a70","\u2a6f","\u224a","\u224b","'","\u2248","\u224a","\xe5","\xe5","\ud835\udcb6","*","\u2248","\u224d","\xe3","\xe3","\xe4","\xe4","\u2233","\u2a11","\u2aed","\u224c","\u03f6","\u2035","\u223d","\u22cd","\u22bd","\u2305","\u2305","\u23b5","\u23b6","\u224c","\u0431","\u201e","\u2235","\u2235","\u29b0","\u03f6","\u212c","\u03b2","\u2136","\u226c","\ud835\udd1f","\u22c2","\u25ef","\u22c3","\u2a00","\u2a01","\u2a02","\u2a06","\u2605","\u25bd","\u25b3","\u2a04","\u22c1","\u22c0","\u290d","\u29eb","\u25aa","\u25b4","\u25be","\u25c2","\u25b8","\u2423","\u2592","\u2591","\u2593","\u2588","=\u20e5","\u2261\u20e5","\u2310","\ud835\udd53","\u22a5","\u22a5","\u22c8","\u2557","\u2554","\u2556","\u2553","\u2550","\u2566","\u2569","\u2564","\u2567","\u255d","\u255a","\u255c","\u2559","\u2551","\u256c","\u2563","\u2560","\u256b","\u2562","\u255f","\u29c9","\u2555","\u2552","\u2510","\u250c","\u2500","\u2565","\u2568","\u252c","\u2534","\u229f","\u229e","\u22a0","\u255b","\u2558","\u2518","\u2514","\u2502","\u256a","\u2561","\u255e","\u253c","\u2524","\u251c","\u2035","\u02d8","\xa6","\xa6","\ud835\udcb7","\u204f","\u223d","\u22cd","\\","\u29c5","\u27c8","\u2022","\u2022","\u224e","\u2aae","\u224f","\u224f","\u0107","\u2229","\u2a44","\u2a49","\u2a4b","\u2a47","\u2a40","\u2229\ufe00","\u2041","\u02c7","\u2a4d","\u010d","\xe7","\xe7","\u0109","\u2a4c","\u2a50","\u010b","\xb8","\xb8","\u29b2","\xa2","\xa2","\xb7","\ud835\udd20","\u0447","\u2713","\u2713","\u03c7","\u25cb","\u29c3","\u02c6","\u2257","\u21ba","\u21bb","\xae","\u24c8","\u229b","\u229a","\u229d","\u2257","\u2a10","\u2aef","\u29c2","\u2663","\u2663",":","\u2254","\u2254",",","@","\u2201","\u2218","\u2201","\u2102","\u2245","\u2a6d","\u222e","\ud835\udd54","\u2210","\xa9","\xa9","\u2117","\u21b5","\u2717","\ud835\udcb8","\u2acf","\u2ad1","\u2ad0","\u2ad2","\u22ef","\u2938","\u2935","\u22de","\u22df","\u21b6","\u293d","\u222a","\u2a48","\u2a46","\u2a4a","\u228d","\u2a45","\u222a\ufe00","\u21b7","\u293c","\u22de","\u22df","\u22ce","\u22cf","\xa4","\xa4","\u21b6","\u21b7","\u22ce","\u22cf","\u2232","\u2231","\u232d","\u21d3","\u2965","\u2020","\u2138","\u2193","\u2010","\u22a3","\u290f","\u02dd","\u010f","\u0434","\u2146","\u2021","\u21ca","\u2a77","\xb0","\xb0","\u03b4","\u29b1","\u297f","\ud835\udd21","\u21c3","\u21c2","\u22c4","\u22c4","\u2666","\u2666","\xa8","\u03dd","\u22f2","\xf7","\xf7","\xf7","\u22c7","\u22c7","\u0452","\u231e","\u230d","$","\ud835\udd55","\u02d9","\u2250","\u2251","\u2238","\u2214","\u22a1","\u2306","\u2193","\u21ca","\u21c3","\u21c2","\u2910","\u231f","\u230c","\ud835\udcb9","\u0455","\u29f6","\u0111","\u22f1","\u25bf","\u25be","\u21f5","\u296f","\u29a6","\u045f","\u27ff","\u2a77","\u2251","\xe9","\xe9","\u2a6e","\u011b","\u2256","\xea","\xea","\u2255","\u044d","\u0117","\u2147","\u2252","\ud835\udd22","\u2a9a","\xe8","\xe8","\u2a96","\u2a98","\u2a99","\u23e7","\u2113","\u2a95","\u2a97","\u0113","\u2205","\u2205","\u2205","\u2004","\u2005","\u2003","\u014b","\u2002","\u0119","\ud835\udd56","\u22d5","\u29e3","\u2a71","\u03b5","\u03b5","\u03f5","\u2256","\u2255","\u2242","\u2a96","\u2a95","=","\u225f","\u2261","\u2a78","\u29e5","\u2253","\u2971","\u212f","\u2250","\u2242","\u03b7","\xf0","\xf0","\xeb","\xeb","\u20ac","!","\u2203","\u2130","\u2147","\u2252","\u0444","\u2640","\ufb03","\ufb00","\ufb04","\ud835\udd23","\ufb01","fj","\u266d","\ufb02","\u25b1","\u0192","\ud835\udd57","\u2200","\u22d4","\u2ad9","\u2a0d","\xbd","\xbd","\u2153","\xbc","\xbc","\u2155","\u2159","\u215b","\u2154","\u2156","\xbe","\xbe","\u2157","\u215c","\u2158","\u215a","\u215d","\u215e","\u2044","\u2322","\ud835\udcbb","\u2267","\u2a8c","\u01f5","\u03b3","\u03dd","\u2a86","\u011f","\u011d","\u0433","\u0121","\u2265","\u22db","\u2265","\u2267","\u2a7e","\u2a7e","\u2aa9","\u2a80","\u2a82","\u2a84","\u22db\ufe00","\u2a94","\ud835\udd24","\u226b","\u22d9","\u2137","\u0453","\u2277","\u2a92","\u2aa5","\u2aa4","\u2269","\u2a8a","\u2a8a","\u2a88","\u2a88","\u2269","\u22e7","\ud835\udd58","`","\u210a","\u2273","\u2a8e","\u2a90",">",">","\u2aa7","\u2a7a","\u22d7","\u2995","\u2a7c","\u2a86","\u2978","\u22d7","\u22db","\u2a8c","\u2277","\u2273","\u2269\ufe00","\u2269\ufe00","\u21d4","\u200a","\xbd","\u210b","\u044a","\u2194","\u2948","\u21ad","\u210f","\u0125","\u2665","\u2665","\u2026","\u22b9","\ud835\udd25","\u2925","\u2926","\u21ff","\u223b","\u21a9","\u21aa","\ud835\udd59","\u2015","\ud835\udcbd","\u210f","\u0127","\u2043","\u2010","\xed","\xed","\u2063","\xee","\xee","\u0438","\u0435","\xa1","\xa1","\u21d4","\ud835\udd26","\xec","\xec","\u2148","\u2a0c","\u222d","\u29dc","\u2129","\u0133","\u012b","\u2111","\u2110","\u2111","\u0131","\u22b7","\u01b5","\u2208","\u2105","\u221e","\u29dd","\u0131","\u222b","\u22ba","\u2124","\u22ba","\u2a17","\u2a3c","\u0451","\u012f","\ud835\udd5a","\u03b9","\u2a3c","\xbf","\xbf","\ud835\udcbe","\u2208","\u22f9","\u22f5","\u22f4","\u22f3","\u2208","\u2062","\u0129","\u0456","\xef","\xef","\u0135","\u0439","\ud835\udd27","\u0237","\ud835\udd5b","\ud835\udcbf","\u0458","\u0454","\u03ba","\u03f0","\u0137","\u043a","\ud835\udd28","\u0138","\u0445","\u045c","\ud835\udd5c","\ud835\udcc0","\u21da","\u21d0","\u291b","\u290e","\u2266","\u2a8b","\u2962","\u013a","\u29b4","\u2112","\u03bb","\u27e8","\u2991","\u27e8","\u2a85","\xab","\xab","\u2190","\u21e4","\u291f","\u291d","\u21a9","\u21ab","\u2939","\u2973","\u21a2","\u2aab","\u2919","\u2aad","\u2aad\ufe00","\u290c","\u2772","{","[","\u298b","\u298f","\u298d","\u013e","\u013c","\u2308","{","\u043b","\u2936","\u201c","\u201e","\u2967","\u294b","\u21b2","\u2264","\u2190","\u21a2","\u21bd","\u21bc","\u21c7","\u2194","\u21c6","\u21cb","\u21ad","\u22cb","\u22da","\u2264","\u2266","\u2a7d","\u2a7d","\u2aa8","\u2a7f","\u2a81","\u2a83","\u22da\ufe00","\u2a93","\u2a85","\u22d6","\u22da","\u2a8b","\u2276","\u2272","\u297c","\u230a","\ud835\udd29","\u2276","\u2a91","\u21bd","\u21bc","\u296a","\u2584","\u0459","\u226a","\u21c7","\u231e","\u296b","\u25fa","\u0140","\u23b0","\u23b0","\u2268","\u2a89","\u2a89","\u2a87","\u2a87","\u2268","\u22e6","\u27ec","\u21fd","\u27e6","\u27f5","\u27f7","\u27fc","\u27f6","\u21ab","\u21ac","\u2985","\ud835\udd5d","\u2a2d","\u2a34","\u2217","_","\u25ca","\u25ca","\u29eb","(","\u2993","\u21c6","\u231f","\u21cb","\u296d","\u200e","\u22bf","\u2039","\ud835\udcc1","\u21b0","\u2272","\u2a8d","\u2a8f","[","\u2018","\u201a","\u0142","<","<","\u2aa6","\u2a79","\u22d6","\u22cb","\u22c9","\u2976","\u2a7b","\u2996","\u25c3","\u22b4","\u25c2","\u294a","\u2966","\u2268\ufe00","\u2268\ufe00","\u223a","\xaf","\xaf","\u2642","\u2720","\u2720","\u21a6","\u21a6","\u21a7","\u21a4","\u21a5","\u25ae","\u2a29","\u043c","\u2014","\u2221","\ud835\udd2a","\u2127","\xb5","\xb5","\u2223","*","\u2af0","\xb7","\xb7","\u2212","\u229f","\u2238","\u2a2a","\u2adb","\u2026","\u2213","\u22a7","\ud835\udd5e","\u2213","\ud835\udcc2","\u223e","\u03bc","\u22b8","\u22b8","\u22d9\u0338","\u226b\u20d2","\u226b\u0338","\u21cd","\u21ce","\u22d8\u0338","\u226a\u20d2","\u226a\u0338","\u21cf","\u22af","\u22ae","\u2207","\u0144","\u2220\u20d2","\u2249","\u2a70\u0338","\u224b\u0338","\u0149","\u2249","\u266e","\u266e","\u2115","\xa0","\xa0","\u224e\u0338","\u224f\u0338","\u2a43","\u0148","\u0146","\u2247","\u2a6d\u0338","\u2a42","\u043d","\u2013","\u2260","\u21d7","\u2924","\u2197","\u2197","\u2250\u0338","\u2262","\u2928","\u2242\u0338","\u2204","\u2204","\ud835\udd2b","\u2267\u0338","\u2271","\u2271","\u2267\u0338","\u2a7e\u0338","\u2a7e\u0338","\u2275","\u226f","\u226f","\u21ce","\u21ae","\u2af2","\u220b","\u22fc","\u22fa","\u220b","\u045a","\u21cd","\u2266\u0338","\u219a","\u2025","\u2270","\u219a","\u21ae","\u2270","\u2266\u0338","\u2a7d\u0338","\u2a7d\u0338","\u226e","\u2274","\u226e","\u22ea","\u22ec","\u2224","\ud835\udd5f","\xac","\xac","\u2209","\u22f9\u0338","\u22f5\u0338","\u2209","\u22f7","\u22f6","\u220c","\u220c","\u22fe","\u22fd","\u2226","\u2226","\u2afd\u20e5","\u2202\u0338","\u2a14","\u2280","\u22e0","\u2aaf\u0338","\u2280","\u2aaf\u0338","\u21cf","\u219b","\u2933\u0338","\u219d\u0338","\u219b","\u22eb","\u22ed","\u2281","\u22e1","\u2ab0\u0338","\ud835\udcc3","\u2224","\u2226","\u2241","\u2244","\u2244","\u2224","\u2226","\u22e2","\u22e3","\u2284","\u2ac5\u0338","\u2288","\u2282\u20d2","\u2288","\u2ac5\u0338","\u2281","\u2ab0\u0338","\u2285","\u2ac6\u0338","\u2289","\u2283\u20d2","\u2289","\u2ac6\u0338","\u2279","\xf1","\xf1","\u2278","\u22ea","\u22ec","\u22eb","\u22ed","\u03bd","#","\u2116","\u2007","\u22ad","\u2904","\u224d\u20d2","\u22ac","\u2265\u20d2",">\u20d2","\u29de","\u2902","\u2264\u20d2","<\u20d2","\u22b4\u20d2","\u2903","\u22b5\u20d2","\u223c\u20d2","\u21d6","\u2923","\u2196","\u2196","\u2927","\u24c8","\xf3","\xf3","\u229b","\u229a","\xf4","\xf4","\u043e","\u229d","\u0151","\u2a38","\u2299","\u29bc","\u0153","\u29bf","\ud835\udd2c","\u02db","\xf2","\xf2","\u29c1","\u29b5","\u03a9","\u222e","\u21ba","\u29be","\u29bb","\u203e","\u29c0","\u014d","\u03c9","\u03bf","\u29b6","\u2296","\ud835\udd60","\u29b7","\u29b9","\u2295","\u2228","\u21bb","\u2a5d","\u2134","\u2134","\xaa","\xaa","\xba","\xba","\u22b6","\u2a56","\u2a57","\u2a5b","\u2134","\xf8","\xf8","\u2298","\xf5","\xf5","\u2297","\u2a36","\xf6","\xf6","\u233d","\u2225","\xb6","\xb6","\u2225","\u2af3","\u2afd","\u2202","\u043f","%",".","\u2030","\u22a5","\u2031","\ud835\udd2d","\u03c6","\u03d5","\u2133","\u260e","\u03c0","\u22d4","\u03d6","\u210f","\u210e","\u210f","+","\u2a23","\u229e","\u2a22","\u2214","\u2a25","\u2a72","\xb1","\xb1","\u2a26","\u2a27","\xb1","\u2a15","\ud835\udd61","\xa3","\xa3","\u227a","\u2ab3","\u2ab7","\u227c","\u2aaf","\u227a","\u2ab7","\u227c","\u2aaf","\u2ab9","\u2ab5","\u22e8","\u227e","\u2032","\u2119","\u2ab5","\u2ab9","\u22e8","\u220f","\u232e","\u2312","\u2313","\u221d","\u221d","\u227e","\u22b0","\ud835\udcc5","\u03c8","\u2008","\ud835\udd2e","\u2a0c","\ud835\udd62","\u2057","\ud835\udcc6","\u210d","\u2a16","?","\u225f",'"','"',"\u21db","\u21d2","\u291c","\u290f","\u2964","\u223d\u0331","\u0155","\u221a","\u29b3","\u27e9","\u2992","\u29a5","\u27e9","\xbb","\xbb","\u2192","\u2975","\u21e5","\u2920","\u2933","\u291e","\u21aa","\u21ac","\u2945","\u2974","\u21a3","\u219d","\u291a","\u2236","\u211a","\u290d","\u2773","}","]","\u298c","\u298e","\u2990","\u0159","\u0157","\u2309","}","\u0440","\u2937","\u2969","\u201d","\u201d","\u21b3","\u211c","\u211b","\u211c","\u211d","\u25ad","\xae","\xae","\u297d","\u230b","\ud835\udd2f","\u21c1","\u21c0","\u296c","\u03c1","\u03f1","\u2192","\u21a3","\u21c1","\u21c0","\u21c4","\u21cc","\u21c9","\u219d","\u22cc","\u02da","\u2253","\u21c4","\u21cc","\u200f","\u23b1","\u23b1","\u2aee","\u27ed","\u21fe","\u27e7","\u2986","\ud835\udd63","\u2a2e","\u2a35",")","\u2994","\u2a12","\u21c9","\u203a","\ud835\udcc7","\u21b1","]","\u2019","\u2019","\u22cc","\u22ca","\u25b9","\u22b5","\u25b8","\u29ce","\u2968","\u211e","\u015b","\u201a","\u227b","\u2ab4","\u2ab8","\u0161","\u227d","\u2ab0","\u015f","\u015d","\u2ab6","\u2aba","\u22e9","\u2a13","\u227f","\u0441","\u22c5","\u22a1","\u2a66","\u21d8","\u2925","\u2198","\u2198","\xa7","\xa7",";","\u2929","\u2216","\u2216","\u2736","\ud835\udd30","\u2322","\u266f","\u0449","\u0448","\u2223","\u2225","\xad","\xad","\u03c3","\u03c2","\u03c2","\u223c","\u2a6a","\u2243","\u2243","\u2a9e","\u2aa0","\u2a9d","\u2a9f","\u2246","\u2a24","\u2972","\u2190","\u2216","\u2a33","\u29e4","\u2223","\u2323","\u2aaa","\u2aac","\u2aac\ufe00","\u044c","/","\u29c4","\u233f","\ud835\udd64","\u2660","\u2660","\u2225","\u2293","\u2293\ufe00","\u2294","\u2294\ufe00","\u228f","\u2291","\u228f","\u2291","\u2290","\u2292","\u2290","\u2292","\u25a1","\u25a1","\u25aa","\u25aa","\u2192","\ud835\udcc8","\u2216","\u2323","\u22c6","\u2606","\u2605","\u03f5","\u03d5","\xaf","\u2282","\u2ac5","\u2abd","\u2286","\u2ac3","\u2ac1","\u2acb","\u228a","\u2abf","\u2979","\u2282","\u2286","\u2ac5","\u228a","\u2acb","\u2ac7","\u2ad5","\u2ad3","\u227b","\u2ab8","\u227d","\u2ab0","\u2aba","\u2ab6","\u22e9","\u227f","\u2211","\u266a","\xb9","\xb9","\xb2","\xb2","\xb3","\xb3","\u2283","\u2ac6","\u2abe","\u2ad8","\u2287","\u2ac4","\u27c9","\u2ad7","\u297b","\u2ac2","\u2acc","\u228b","\u2ac0","\u2283","\u2287","\u2ac6","\u228b","\u2acc","\u2ac8","\u2ad4","\u2ad6","\u21d9","\u2926","\u2199","\u2199","\u292a","\xdf","\xdf","\u2316","\u03c4","\u23b4","\u0165","\u0163","\u0442","\u20db","\u2315","\ud835\udd31","\u2234","\u2234","\u03b8","\u03d1","\u03d1","\u2248","\u223c","\u2009","\u2248","\u223c","\xfe","\xfe","\u02dc","\xd7","\xd7","\u22a0","\u2a31","\u2a30","\u222d","\u2928","\u22a4","\u2336","\u2af1","\ud835\udd65","\u2ada","\u2929","\u2034","\u2122","\u25b5","\u25bf","\u25c3","\u22b4","\u225c","\u25b9","\u22b5","\u25ec","\u225c","\u2a3a","\u2a39","\u29cd","\u2a3b","\u23e2","\ud835\udcc9","\u0446","\u045b","\u0167","\u226c","\u219e","\u21a0","\u21d1","\u2963","\xfa","\xfa","\u2191","\u045e","\u016d","\xfb","\xfb","\u0443","\u21c5","\u0171","\u296e","\u297e","\ud835\udd32","\xf9","\xf9","\u21bf","\u21be","\u2580","\u231c","\u231c","\u230f","\u25f8","\u016b","\xa8","\xa8","\u0173","\ud835\udd66","\u2191","\u2195","\u21bf","\u21be","\u228e","\u03c5","\u03d2","\u03c5","\u21c8","\u231d","\u231d","\u230e","\u016f","\u25f9","\ud835\udcca","\u22f0","\u0169","\u25b5","\u25b4","\u21c8","\xfc","\xfc","\u29a7","\u21d5","\u2ae8","\u2ae9","\u22a8","\u299c","\u03f5","\u03f0","\u2205","\u03d5","\u03d6","\u221d","\u2195","\u03f1","\u03c2","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u03d1","\u22b2","\u22b3","\u0432","\u22a2","\u2228","\u22bb","\u225a","\u22ee","|","|","\ud835\udd33","\u22b2","\u2282\u20d2","\u2283\u20d2","\ud835\udd67","\u221d","\u22b3","\ud835\udccb","\u2acb\ufe00","\u228a\ufe00","\u2acc\ufe00","\u228b\ufe00","\u299a","\u0175","\u2a5f","\u2227","\u2259","\u2118","\ud835\udd34","\ud835\udd68","\u2118","\u2240","\u2240","\ud835\udccc","\u22c2","\u25ef","\u22c3","\u25bd","\ud835\udd35","\u27fa","\u27f7","\u03be","\u27f8","\u27f5","\u27fc","\u22fb","\u2a00","\ud835\udd69","\u2a01","\u2a02","\u27f9","\u27f6","\ud835\udccd","\u2a06","\u2a04","\u25b3","\u22c1","\u22c0","\xfd","\xfd","\u044f","\u0177","\u044b","\xa5","\xa5","\ud835\udd36","\u0457","\ud835\udd6a","\ud835\udcce","\u044e","\xff","\xff","\u017a","\u017e","\u0437","\u017c","\u2128","\u03b6","\ud835\udd37","\u0436","\u21dd","\ud835\udd6b","\ud835\udccf","\u200d","\u200c"],t.w)
+B.ct4={AElig:0,"AElig;":1,AMP:2,"AMP;":3,Aacute:4,"Aacute;":5,"Abreve;":6,Acirc:7,"Acirc;":8,"Acy;":9,"Afr;":10,Agrave:11,"Agrave;":12,"Alpha;":13,"Amacr;":14,"And;":15,"Aogon;":16,"Aopf;":17,"ApplyFunction;":18,Aring:19,"Aring;":20,"Ascr;":21,"Assign;":22,Atilde:23,"Atilde;":24,Auml:25,"Auml;":26,"Backslash;":27,"Barv;":28,"Barwed;":29,"Bcy;":30,"Because;":31,"Bernoullis;":32,"Beta;":33,"Bfr;":34,"Bopf;":35,"Breve;":36,"Bscr;":37,"Bumpeq;":38,"CHcy;":39,COPY:40,"COPY;":41,"Cacute;":42,"Cap;":43,"CapitalDifferentialD;":44,"Cayleys;":45,"Ccaron;":46,Ccedil:47,"Ccedil;":48,"Ccirc;":49,"Cconint;":50,"Cdot;":51,"Cedilla;":52,"CenterDot;":53,"Cfr;":54,"Chi;":55,"CircleDot;":56,"CircleMinus;":57,"CirclePlus;":58,"CircleTimes;":59,"ClockwiseContourIntegral;":60,"CloseCurlyDoubleQuote;":61,"CloseCurlyQuote;":62,"Colon;":63,"Colone;":64,"Congruent;":65,"Conint;":66,"ContourIntegral;":67,"Copf;":68,"Coproduct;":69,"CounterClockwiseContourIntegral;":70,"Cross;":71,"Cscr;":72,"Cup;":73,"CupCap;":74,"DD;":75,"DDotrahd;":76,"DJcy;":77,"DScy;":78,"DZcy;":79,"Dagger;":80,"Darr;":81,"Dashv;":82,"Dcaron;":83,"Dcy;":84,"Del;":85,"Delta;":86,"Dfr;":87,"DiacriticalAcute;":88,"DiacriticalDot;":89,"DiacriticalDoubleAcute;":90,"DiacriticalGrave;":91,"DiacriticalTilde;":92,"Diamond;":93,"DifferentialD;":94,"Dopf;":95,"Dot;":96,"DotDot;":97,"DotEqual;":98,"DoubleContourIntegral;":99,"DoubleDot;":100,"DoubleDownArrow;":101,"DoubleLeftArrow;":102,"DoubleLeftRightArrow;":103,"DoubleLeftTee;":104,"DoubleLongLeftArrow;":105,"DoubleLongLeftRightArrow;":106,"DoubleLongRightArrow;":107,"DoubleRightArrow;":108,"DoubleRightTee;":109,"DoubleUpArrow;":110,"DoubleUpDownArrow;":111,"DoubleVerticalBar;":112,"DownArrow;":113,"DownArrowBar;":114,"DownArrowUpArrow;":115,"DownBreve;":116,"DownLeftRightVector;":117,"DownLeftTeeVector;":118,"DownLeftVector;":119,"DownLeftVectorBar;":120,"DownRightTeeVector;":121,"DownRightVector;":122,"DownRightVectorBar;":123,"DownTee;":124,"DownTeeArrow;":125,"Downarrow;":126,"Dscr;":127,"Dstrok;":128,"ENG;":129,ETH:130,"ETH;":131,Eacute:132,"Eacute;":133,"Ecaron;":134,Ecirc:135,"Ecirc;":136,"Ecy;":137,"Edot;":138,"Efr;":139,Egrave:140,"Egrave;":141,"Element;":142,"Emacr;":143,"EmptySmallSquare;":144,"EmptyVerySmallSquare;":145,"Eogon;":146,"Eopf;":147,"Epsilon;":148,"Equal;":149,"EqualTilde;":150,"Equilibrium;":151,"Escr;":152,"Esim;":153,"Eta;":154,Euml:155,"Euml;":156,"Exists;":157,"ExponentialE;":158,"Fcy;":159,"Ffr;":160,"FilledSmallSquare;":161,"FilledVerySmallSquare;":162,"Fopf;":163,"ForAll;":164,"Fouriertrf;":165,"Fscr;":166,"GJcy;":167,GT:168,"GT;":169,"Gamma;":170,"Gammad;":171,"Gbreve;":172,"Gcedil;":173,"Gcirc;":174,"Gcy;":175,"Gdot;":176,"Gfr;":177,"Gg;":178,"Gopf;":179,"GreaterEqual;":180,"GreaterEqualLess;":181,"GreaterFullEqual;":182,"GreaterGreater;":183,"GreaterLess;":184,"GreaterSlantEqual;":185,"GreaterTilde;":186,"Gscr;":187,"Gt;":188,"HARDcy;":189,"Hacek;":190,"Hat;":191,"Hcirc;":192,"Hfr;":193,"HilbertSpace;":194,"Hopf;":195,"HorizontalLine;":196,"Hscr;":197,"Hstrok;":198,"HumpDownHump;":199,"HumpEqual;":200,"IEcy;":201,"IJlig;":202,"IOcy;":203,Iacute:204,"Iacute;":205,Icirc:206,"Icirc;":207,"Icy;":208,"Idot;":209,"Ifr;":210,Igrave:211,"Igrave;":212,"Im;":213,"Imacr;":214,"ImaginaryI;":215,"Implies;":216,"Int;":217,"Integral;":218,"Intersection;":219,"InvisibleComma;":220,"InvisibleTimes;":221,"Iogon;":222,"Iopf;":223,"Iota;":224,"Iscr;":225,"Itilde;":226,"Iukcy;":227,Iuml:228,"Iuml;":229,"Jcirc;":230,"Jcy;":231,"Jfr;":232,"Jopf;":233,"Jscr;":234,"Jsercy;":235,"Jukcy;":236,"KHcy;":237,"KJcy;":238,"Kappa;":239,"Kcedil;":240,"Kcy;":241,"Kfr;":242,"Kopf;":243,"Kscr;":244,"LJcy;":245,LT:246,"LT;":247,"Lacute;":248,"Lambda;":249,"Lang;":250,"Laplacetrf;":251,"Larr;":252,"Lcaron;":253,"Lcedil;":254,"Lcy;":255,"LeftAngleBracket;":256,"LeftArrow;":257,"LeftArrowBar;":258,"LeftArrowRightArrow;":259,"LeftCeiling;":260,"LeftDoubleBracket;":261,"LeftDownTeeVector;":262,"LeftDownVector;":263,"LeftDownVectorBar;":264,"LeftFloor;":265,"LeftRightArrow;":266,"LeftRightVector;":267,"LeftTee;":268,"LeftTeeArrow;":269,"LeftTeeVector;":270,"LeftTriangle;":271,"LeftTriangleBar;":272,"LeftTriangleEqual;":273,"LeftUpDownVector;":274,"LeftUpTeeVector;":275,"LeftUpVector;":276,"LeftUpVectorBar;":277,"LeftVector;":278,"LeftVectorBar;":279,"Leftarrow;":280,"Leftrightarrow;":281,"LessEqualGreater;":282,"LessFullEqual;":283,"LessGreater;":284,"LessLess;":285,"LessSlantEqual;":286,"LessTilde;":287,"Lfr;":288,"Ll;":289,"Lleftarrow;":290,"Lmidot;":291,"LongLeftArrow;":292,"LongLeftRightArrow;":293,"LongRightArrow;":294,"Longleftarrow;":295,"Longleftrightarrow;":296,"Longrightarrow;":297,"Lopf;":298,"LowerLeftArrow;":299,"LowerRightArrow;":300,"Lscr;":301,"Lsh;":302,"Lstrok;":303,"Lt;":304,"Map;":305,"Mcy;":306,"MediumSpace;":307,"Mellintrf;":308,"Mfr;":309,"MinusPlus;":310,"Mopf;":311,"Mscr;":312,"Mu;":313,"NJcy;":314,"Nacute;":315,"Ncaron;":316,"Ncedil;":317,"Ncy;":318,"NegativeMediumSpace;":319,"NegativeThickSpace;":320,"NegativeThinSpace;":321,"NegativeVeryThinSpace;":322,"NestedGreaterGreater;":323,"NestedLessLess;":324,"NewLine;":325,"Nfr;":326,"NoBreak;":327,"NonBreakingSpace;":328,"Nopf;":329,"Not;":330,"NotCongruent;":331,"NotCupCap;":332,"NotDoubleVerticalBar;":333,"NotElement;":334,"NotEqual;":335,"NotEqualTilde;":336,"NotExists;":337,"NotGreater;":338,"NotGreaterEqual;":339,"NotGreaterFullEqual;":340,"NotGreaterGreater;":341,"NotGreaterLess;":342,"NotGreaterSlantEqual;":343,"NotGreaterTilde;":344,"NotHumpDownHump;":345,"NotHumpEqual;":346,"NotLeftTriangle;":347,"NotLeftTriangleBar;":348,"NotLeftTriangleEqual;":349,"NotLess;":350,"NotLessEqual;":351,"NotLessGreater;":352,"NotLessLess;":353,"NotLessSlantEqual;":354,"NotLessTilde;":355,"NotNestedGreaterGreater;":356,"NotNestedLessLess;":357,"NotPrecedes;":358,"NotPrecedesEqual;":359,"NotPrecedesSlantEqual;":360,"NotReverseElement;":361,"NotRightTriangle;":362,"NotRightTriangleBar;":363,"NotRightTriangleEqual;":364,"NotSquareSubset;":365,"NotSquareSubsetEqual;":366,"NotSquareSuperset;":367,"NotSquareSupersetEqual;":368,"NotSubset;":369,"NotSubsetEqual;":370,"NotSucceeds;":371,"NotSucceedsEqual;":372,"NotSucceedsSlantEqual;":373,"NotSucceedsTilde;":374,"NotSuperset;":375,"NotSupersetEqual;":376,"NotTilde;":377,"NotTildeEqual;":378,"NotTildeFullEqual;":379,"NotTildeTilde;":380,"NotVerticalBar;":381,"Nscr;":382,Ntilde:383,"Ntilde;":384,"Nu;":385,"OElig;":386,Oacute:387,"Oacute;":388,Ocirc:389,"Ocirc;":390,"Ocy;":391,"Odblac;":392,"Ofr;":393,Ograve:394,"Ograve;":395,"Omacr;":396,"Omega;":397,"Omicron;":398,"Oopf;":399,"OpenCurlyDoubleQuote;":400,"OpenCurlyQuote;":401,"Or;":402,"Oscr;":403,Oslash:404,"Oslash;":405,Otilde:406,"Otilde;":407,"Otimes;":408,Ouml:409,"Ouml;":410,"OverBar;":411,"OverBrace;":412,"OverBracket;":413,"OverParenthesis;":414,"PartialD;":415,"Pcy;":416,"Pfr;":417,"Phi;":418,"Pi;":419,"PlusMinus;":420,"Poincareplane;":421,"Popf;":422,"Pr;":423,"Precedes;":424,"PrecedesEqual;":425,"PrecedesSlantEqual;":426,"PrecedesTilde;":427,"Prime;":428,"Product;":429,"Proportion;":430,"Proportional;":431,"Pscr;":432,"Psi;":433,QUOT:434,"QUOT;":435,"Qfr;":436,"Qopf;":437,"Qscr;":438,"RBarr;":439,REG:440,"REG;":441,"Racute;":442,"Rang;":443,"Rarr;":444,"Rarrtl;":445,"Rcaron;":446,"Rcedil;":447,"Rcy;":448,"Re;":449,"ReverseElement;":450,"ReverseEquilibrium;":451,"ReverseUpEquilibrium;":452,"Rfr;":453,"Rho;":454,"RightAngleBracket;":455,"RightArrow;":456,"RightArrowBar;":457,"RightArrowLeftArrow;":458,"RightCeiling;":459,"RightDoubleBracket;":460,"RightDownTeeVector;":461,"RightDownVector;":462,"RightDownVectorBar;":463,"RightFloor;":464,"RightTee;":465,"RightTeeArrow;":466,"RightTeeVector;":467,"RightTriangle;":468,"RightTriangleBar;":469,"RightTriangleEqual;":470,"RightUpDownVector;":471,"RightUpTeeVector;":472,"RightUpVector;":473,"RightUpVectorBar;":474,"RightVector;":475,"RightVectorBar;":476,"Rightarrow;":477,"Ropf;":478,"RoundImplies;":479,"Rrightarrow;":480,"Rscr;":481,"Rsh;":482,"RuleDelayed;":483,"SHCHcy;":484,"SHcy;":485,"SOFTcy;":486,"Sacute;":487,"Sc;":488,"Scaron;":489,"Scedil;":490,"Scirc;":491,"Scy;":492,"Sfr;":493,"ShortDownArrow;":494,"ShortLeftArrow;":495,"ShortRightArrow;":496,"ShortUpArrow;":497,"Sigma;":498,"SmallCircle;":499,"Sopf;":500,"Sqrt;":501,"Square;":502,"SquareIntersection;":503,"SquareSubset;":504,"SquareSubsetEqual;":505,"SquareSuperset;":506,"SquareSupersetEqual;":507,"SquareUnion;":508,"Sscr;":509,"Star;":510,"Sub;":511,"Subset;":512,"SubsetEqual;":513,"Succeeds;":514,"SucceedsEqual;":515,"SucceedsSlantEqual;":516,"SucceedsTilde;":517,"SuchThat;":518,"Sum;":519,"Sup;":520,"Superset;":521,"SupersetEqual;":522,"Supset;":523,THORN:524,"THORN;":525,"TRADE;":526,"TSHcy;":527,"TScy;":528,"Tab;":529,"Tau;":530,"Tcaron;":531,"Tcedil;":532,"Tcy;":533,"Tfr;":534,"Therefore;":535,"Theta;":536,"ThickSpace;":537,"ThinSpace;":538,"Tilde;":539,"TildeEqual;":540,"TildeFullEqual;":541,"TildeTilde;":542,"Topf;":543,"TripleDot;":544,"Tscr;":545,"Tstrok;":546,Uacute:547,"Uacute;":548,"Uarr;":549,"Uarrocir;":550,"Ubrcy;":551,"Ubreve;":552,Ucirc:553,"Ucirc;":554,"Ucy;":555,"Udblac;":556,"Ufr;":557,Ugrave:558,"Ugrave;":559,"Umacr;":560,"UnderBar;":561,"UnderBrace;":562,"UnderBracket;":563,"UnderParenthesis;":564,"Union;":565,"UnionPlus;":566,"Uogon;":567,"Uopf;":568,"UpArrow;":569,"UpArrowBar;":570,"UpArrowDownArrow;":571,"UpDownArrow;":572,"UpEquilibrium;":573,"UpTee;":574,"UpTeeArrow;":575,"Uparrow;":576,"Updownarrow;":577,"UpperLeftArrow;":578,"UpperRightArrow;":579,"Upsi;":580,"Upsilon;":581,"Uring;":582,"Uscr;":583,"Utilde;":584,Uuml:585,"Uuml;":586,"VDash;":587,"Vbar;":588,"Vcy;":589,"Vdash;":590,"Vdashl;":591,"Vee;":592,"Verbar;":593,"Vert;":594,"VerticalBar;":595,"VerticalLine;":596,"VerticalSeparator;":597,"VerticalTilde;":598,"VeryThinSpace;":599,"Vfr;":600,"Vopf;":601,"Vscr;":602,"Vvdash;":603,"Wcirc;":604,"Wedge;":605,"Wfr;":606,"Wopf;":607,"Wscr;":608,"Xfr;":609,"Xi;":610,"Xopf;":611,"Xscr;":612,"YAcy;":613,"YIcy;":614,"YUcy;":615,Yacute:616,"Yacute;":617,"Ycirc;":618,"Ycy;":619,"Yfr;":620,"Yopf;":621,"Yscr;":622,"Yuml;":623,"ZHcy;":624,"Zacute;":625,"Zcaron;":626,"Zcy;":627,"Zdot;":628,"ZeroWidthSpace;":629,"Zeta;":630,"Zfr;":631,"Zopf;":632,"Zscr;":633,aacute:634,"aacute;":635,"abreve;":636,"ac;":637,"acE;":638,"acd;":639,acirc:640,"acirc;":641,acute:642,"acute;":643,"acy;":644,aelig:645,"aelig;":646,"af;":647,"afr;":648,agrave:649,"agrave;":650,"alefsym;":651,"aleph;":652,"alpha;":653,"amacr;":654,"amalg;":655,amp:656,"amp;":657,"and;":658,"andand;":659,"andd;":660,"andslope;":661,"andv;":662,"ang;":663,"ange;":664,"angle;":665,"angmsd;":666,"angmsdaa;":667,"angmsdab;":668,"angmsdac;":669,"angmsdad;":670,"angmsdae;":671,"angmsdaf;":672,"angmsdag;":673,"angmsdah;":674,"angrt;":675,"angrtvb;":676,"angrtvbd;":677,"angsph;":678,"angst;":679,"angzarr;":680,"aogon;":681,"aopf;":682,"ap;":683,"apE;":684,"apacir;":685,"ape;":686,"apid;":687,"apos;":688,"approx;":689,"approxeq;":690,aring:691,"aring;":692,"ascr;":693,"ast;":694,"asymp;":695,"asympeq;":696,atilde:697,"atilde;":698,auml:699,"auml;":700,"awconint;":701,"awint;":702,"bNot;":703,"backcong;":704,"backepsilon;":705,"backprime;":706,"backsim;":707,"backsimeq;":708,"barvee;":709,"barwed;":710,"barwedge;":711,"bbrk;":712,"bbrktbrk;":713,"bcong;":714,"bcy;":715,"bdquo;":716,"becaus;":717,"because;":718,"bemptyv;":719,"bepsi;":720,"bernou;":721,"beta;":722,"beth;":723,"between;":724,"bfr;":725,"bigcap;":726,"bigcirc;":727,"bigcup;":728,"bigodot;":729,"bigoplus;":730,"bigotimes;":731,"bigsqcup;":732,"bigstar;":733,"bigtriangledown;":734,"bigtriangleup;":735,"biguplus;":736,"bigvee;":737,"bigwedge;":738,"bkarow;":739,"blacklozenge;":740,"blacksquare;":741,"blacktriangle;":742,"blacktriangledown;":743,"blacktriangleleft;":744,"blacktriangleright;":745,"blank;":746,"blk12;":747,"blk14;":748,"blk34;":749,"block;":750,"bne;":751,"bnequiv;":752,"bnot;":753,"bopf;":754,"bot;":755,"bottom;":756,"bowtie;":757,"boxDL;":758,"boxDR;":759,"boxDl;":760,"boxDr;":761,"boxH;":762,"boxHD;":763,"boxHU;":764,"boxHd;":765,"boxHu;":766,"boxUL;":767,"boxUR;":768,"boxUl;":769,"boxUr;":770,"boxV;":771,"boxVH;":772,"boxVL;":773,"boxVR;":774,"boxVh;":775,"boxVl;":776,"boxVr;":777,"boxbox;":778,"boxdL;":779,"boxdR;":780,"boxdl;":781,"boxdr;":782,"boxh;":783,"boxhD;":784,"boxhU;":785,"boxhd;":786,"boxhu;":787,"boxminus;":788,"boxplus;":789,"boxtimes;":790,"boxuL;":791,"boxuR;":792,"boxul;":793,"boxur;":794,"boxv;":795,"boxvH;":796,"boxvL;":797,"boxvR;":798,"boxvh;":799,"boxvl;":800,"boxvr;":801,"bprime;":802,"breve;":803,brvbar:804,"brvbar;":805,"bscr;":806,"bsemi;":807,"bsim;":808,"bsime;":809,"bsol;":810,"bsolb;":811,"bsolhsub;":812,"bull;":813,"bullet;":814,"bump;":815,"bumpE;":816,"bumpe;":817,"bumpeq;":818,"cacute;":819,"cap;":820,"capand;":821,"capbrcup;":822,"capcap;":823,"capcup;":824,"capdot;":825,"caps;":826,"caret;":827,"caron;":828,"ccaps;":829,"ccaron;":830,ccedil:831,"ccedil;":832,"ccirc;":833,"ccups;":834,"ccupssm;":835,"cdot;":836,cedil:837,"cedil;":838,"cemptyv;":839,cent:840,"cent;":841,"centerdot;":842,"cfr;":843,"chcy;":844,"check;":845,"checkmark;":846,"chi;":847,"cir;":848,"cirE;":849,"circ;":850,"circeq;":851,"circlearrowleft;":852,"circlearrowright;":853,"circledR;":854,"circledS;":855,"circledast;":856,"circledcirc;":857,"circleddash;":858,"cire;":859,"cirfnint;":860,"cirmid;":861,"cirscir;":862,"clubs;":863,"clubsuit;":864,"colon;":865,"colone;":866,"coloneq;":867,"comma;":868,"commat;":869,"comp;":870,"compfn;":871,"complement;":872,"complexes;":873,"cong;":874,"congdot;":875,"conint;":876,"copf;":877,"coprod;":878,copy:879,"copy;":880,"copysr;":881,"crarr;":882,"cross;":883,"cscr;":884,"csub;":885,"csube;":886,"csup;":887,"csupe;":888,"ctdot;":889,"cudarrl;":890,"cudarrr;":891,"cuepr;":892,"cuesc;":893,"cularr;":894,"cularrp;":895,"cup;":896,"cupbrcap;":897,"cupcap;":898,"cupcup;":899,"cupdot;":900,"cupor;":901,"cups;":902,"curarr;":903,"curarrm;":904,"curlyeqprec;":905,"curlyeqsucc;":906,"curlyvee;":907,"curlywedge;":908,curren:909,"curren;":910,"curvearrowleft;":911,"curvearrowright;":912,"cuvee;":913,"cuwed;":914,"cwconint;":915,"cwint;":916,"cylcty;":917,"dArr;":918,"dHar;":919,"dagger;":920,"daleth;":921,"darr;":922,"dash;":923,"dashv;":924,"dbkarow;":925,"dblac;":926,"dcaron;":927,"dcy;":928,"dd;":929,"ddagger;":930,"ddarr;":931,"ddotseq;":932,deg:933,"deg;":934,"delta;":935,"demptyv;":936,"dfisht;":937,"dfr;":938,"dharl;":939,"dharr;":940,"diam;":941,"diamond;":942,"diamondsuit;":943,"diams;":944,"die;":945,"digamma;":946,"disin;":947,"div;":948,divide:949,"divide;":950,"divideontimes;":951,"divonx;":952,"djcy;":953,"dlcorn;":954,"dlcrop;":955,"dollar;":956,"dopf;":957,"dot;":958,"doteq;":959,"doteqdot;":960,"dotminus;":961,"dotplus;":962,"dotsquare;":963,"doublebarwedge;":964,"downarrow;":965,"downdownarrows;":966,"downharpoonleft;":967,"downharpoonright;":968,"drbkarow;":969,"drcorn;":970,"drcrop;":971,"dscr;":972,"dscy;":973,"dsol;":974,"dstrok;":975,"dtdot;":976,"dtri;":977,"dtrif;":978,"duarr;":979,"duhar;":980,"dwangle;":981,"dzcy;":982,"dzigrarr;":983,"eDDot;":984,"eDot;":985,eacute:986,"eacute;":987,"easter;":988,"ecaron;":989,"ecir;":990,ecirc:991,"ecirc;":992,"ecolon;":993,"ecy;":994,"edot;":995,"ee;":996,"efDot;":997,"efr;":998,"eg;":999,egrave:1000,"egrave;":1001,"egs;":1002,"egsdot;":1003,"el;":1004,"elinters;":1005,"ell;":1006,"els;":1007,"elsdot;":1008,"emacr;":1009,"empty;":1010,"emptyset;":1011,"emptyv;":1012,"emsp13;":1013,"emsp14;":1014,"emsp;":1015,"eng;":1016,"ensp;":1017,"eogon;":1018,"eopf;":1019,"epar;":1020,"eparsl;":1021,"eplus;":1022,"epsi;":1023,"epsilon;":1024,"epsiv;":1025,"eqcirc;":1026,"eqcolon;":1027,"eqsim;":1028,"eqslantgtr;":1029,"eqslantless;":1030,"equals;":1031,"equest;":1032,"equiv;":1033,"equivDD;":1034,"eqvparsl;":1035,"erDot;":1036,"erarr;":1037,"escr;":1038,"esdot;":1039,"esim;":1040,"eta;":1041,eth:1042,"eth;":1043,euml:1044,"euml;":1045,"euro;":1046,"excl;":1047,"exist;":1048,"expectation;":1049,"exponentiale;":1050,"fallingdotseq;":1051,"fcy;":1052,"female;":1053,"ffilig;":1054,"fflig;":1055,"ffllig;":1056,"ffr;":1057,"filig;":1058,"fjlig;":1059,"flat;":1060,"fllig;":1061,"fltns;":1062,"fnof;":1063,"fopf;":1064,"forall;":1065,"fork;":1066,"forkv;":1067,"fpartint;":1068,frac12:1069,"frac12;":1070,"frac13;":1071,frac14:1072,"frac14;":1073,"frac15;":1074,"frac16;":1075,"frac18;":1076,"frac23;":1077,"frac25;":1078,frac34:1079,"frac34;":1080,"frac35;":1081,"frac38;":1082,"frac45;":1083,"frac56;":1084,"frac58;":1085,"frac78;":1086,"frasl;":1087,"frown;":1088,"fscr;":1089,"gE;":1090,"gEl;":1091,"gacute;":1092,"gamma;":1093,"gammad;":1094,"gap;":1095,"gbreve;":1096,"gcirc;":1097,"gcy;":1098,"gdot;":1099,"ge;":1100,"gel;":1101,"geq;":1102,"geqq;":1103,"geqslant;":1104,"ges;":1105,"gescc;":1106,"gesdot;":1107,"gesdoto;":1108,"gesdotol;":1109,"gesl;":1110,"gesles;":1111,"gfr;":1112,"gg;":1113,"ggg;":1114,"gimel;":1115,"gjcy;":1116,"gl;":1117,"glE;":1118,"gla;":1119,"glj;":1120,"gnE;":1121,"gnap;":1122,"gnapprox;":1123,"gne;":1124,"gneq;":1125,"gneqq;":1126,"gnsim;":1127,"gopf;":1128,"grave;":1129,"gscr;":1130,"gsim;":1131,"gsime;":1132,"gsiml;":1133,gt:1134,"gt;":1135,"gtcc;":1136,"gtcir;":1137,"gtdot;":1138,"gtlPar;":1139,"gtquest;":1140,"gtrapprox;":1141,"gtrarr;":1142,"gtrdot;":1143,"gtreqless;":1144,"gtreqqless;":1145,"gtrless;":1146,"gtrsim;":1147,"gvertneqq;":1148,"gvnE;":1149,"hArr;":1150,"hairsp;":1151,"half;":1152,"hamilt;":1153,"hardcy;":1154,"harr;":1155,"harrcir;":1156,"harrw;":1157,"hbar;":1158,"hcirc;":1159,"hearts;":1160,"heartsuit;":1161,"hellip;":1162,"hercon;":1163,"hfr;":1164,"hksearow;":1165,"hkswarow;":1166,"hoarr;":1167,"homtht;":1168,"hookleftarrow;":1169,"hookrightarrow;":1170,"hopf;":1171,"horbar;":1172,"hscr;":1173,"hslash;":1174,"hstrok;":1175,"hybull;":1176,"hyphen;":1177,iacute:1178,"iacute;":1179,"ic;":1180,icirc:1181,"icirc;":1182,"icy;":1183,"iecy;":1184,iexcl:1185,"iexcl;":1186,"iff;":1187,"ifr;":1188,igrave:1189,"igrave;":1190,"ii;":1191,"iiiint;":1192,"iiint;":1193,"iinfin;":1194,"iiota;":1195,"ijlig;":1196,"imacr;":1197,"image;":1198,"imagline;":1199,"imagpart;":1200,"imath;":1201,"imof;":1202,"imped;":1203,"in;":1204,"incare;":1205,"infin;":1206,"infintie;":1207,"inodot;":1208,"int;":1209,"intcal;":1210,"integers;":1211,"intercal;":1212,"intlarhk;":1213,"intprod;":1214,"iocy;":1215,"iogon;":1216,"iopf;":1217,"iota;":1218,"iprod;":1219,iquest:1220,"iquest;":1221,"iscr;":1222,"isin;":1223,"isinE;":1224,"isindot;":1225,"isins;":1226,"isinsv;":1227,"isinv;":1228,"it;":1229,"itilde;":1230,"iukcy;":1231,iuml:1232,"iuml;":1233,"jcirc;":1234,"jcy;":1235,"jfr;":1236,"jmath;":1237,"jopf;":1238,"jscr;":1239,"jsercy;":1240,"jukcy;":1241,"kappa;":1242,"kappav;":1243,"kcedil;":1244,"kcy;":1245,"kfr;":1246,"kgreen;":1247,"khcy;":1248,"kjcy;":1249,"kopf;":1250,"kscr;":1251,"lAarr;":1252,"lArr;":1253,"lAtail;":1254,"lBarr;":1255,"lE;":1256,"lEg;":1257,"lHar;":1258,"lacute;":1259,"laemptyv;":1260,"lagran;":1261,"lambda;":1262,"lang;":1263,"langd;":1264,"langle;":1265,"lap;":1266,laquo:1267,"laquo;":1268,"larr;":1269,"larrb;":1270,"larrbfs;":1271,"larrfs;":1272,"larrhk;":1273,"larrlp;":1274,"larrpl;":1275,"larrsim;":1276,"larrtl;":1277,"lat;":1278,"latail;":1279,"late;":1280,"lates;":1281,"lbarr;":1282,"lbbrk;":1283,"lbrace;":1284,"lbrack;":1285,"lbrke;":1286,"lbrksld;":1287,"lbrkslu;":1288,"lcaron;":1289,"lcedil;":1290,"lceil;":1291,"lcub;":1292,"lcy;":1293,"ldca;":1294,"ldquo;":1295,"ldquor;":1296,"ldrdhar;":1297,"ldrushar;":1298,"ldsh;":1299,"le;":1300,"leftarrow;":1301,"leftarrowtail;":1302,"leftharpoondown;":1303,"leftharpoonup;":1304,"leftleftarrows;":1305,"leftrightarrow;":1306,"leftrightarrows;":1307,"leftrightharpoons;":1308,"leftrightsquigarrow;":1309,"leftthreetimes;":1310,"leg;":1311,"leq;":1312,"leqq;":1313,"leqslant;":1314,"les;":1315,"lescc;":1316,"lesdot;":1317,"lesdoto;":1318,"lesdotor;":1319,"lesg;":1320,"lesges;":1321,"lessapprox;":1322,"lessdot;":1323,"lesseqgtr;":1324,"lesseqqgtr;":1325,"lessgtr;":1326,"lesssim;":1327,"lfisht;":1328,"lfloor;":1329,"lfr;":1330,"lg;":1331,"lgE;":1332,"lhard;":1333,"lharu;":1334,"lharul;":1335,"lhblk;":1336,"ljcy;":1337,"ll;":1338,"llarr;":1339,"llcorner;":1340,"llhard;":1341,"lltri;":1342,"lmidot;":1343,"lmoust;":1344,"lmoustache;":1345,"lnE;":1346,"lnap;":1347,"lnapprox;":1348,"lne;":1349,"lneq;":1350,"lneqq;":1351,"lnsim;":1352,"loang;":1353,"loarr;":1354,"lobrk;":1355,"longleftarrow;":1356,"longleftrightarrow;":1357,"longmapsto;":1358,"longrightarrow;":1359,"looparrowleft;":1360,"looparrowright;":1361,"lopar;":1362,"lopf;":1363,"loplus;":1364,"lotimes;":1365,"lowast;":1366,"lowbar;":1367,"loz;":1368,"lozenge;":1369,"lozf;":1370,"lpar;":1371,"lparlt;":1372,"lrarr;":1373,"lrcorner;":1374,"lrhar;":1375,"lrhard;":1376,"lrm;":1377,"lrtri;":1378,"lsaquo;":1379,"lscr;":1380,"lsh;":1381,"lsim;":1382,"lsime;":1383,"lsimg;":1384,"lsqb;":1385,"lsquo;":1386,"lsquor;":1387,"lstrok;":1388,lt:1389,"lt;":1390,"ltcc;":1391,"ltcir;":1392,"ltdot;":1393,"lthree;":1394,"ltimes;":1395,"ltlarr;":1396,"ltquest;":1397,"ltrPar;":1398,"ltri;":1399,"ltrie;":1400,"ltrif;":1401,"lurdshar;":1402,"luruhar;":1403,"lvertneqq;":1404,"lvnE;":1405,"mDDot;":1406,macr:1407,"macr;":1408,"male;":1409,"malt;":1410,"maltese;":1411,"map;":1412,"mapsto;":1413,"mapstodown;":1414,"mapstoleft;":1415,"mapstoup;":1416,"marker;":1417,"mcomma;":1418,"mcy;":1419,"mdash;":1420,"measuredangle;":1421,"mfr;":1422,"mho;":1423,micro:1424,"micro;":1425,"mid;":1426,"midast;":1427,"midcir;":1428,middot:1429,"middot;":1430,"minus;":1431,"minusb;":1432,"minusd;":1433,"minusdu;":1434,"mlcp;":1435,"mldr;":1436,"mnplus;":1437,"models;":1438,"mopf;":1439,"mp;":1440,"mscr;":1441,"mstpos;":1442,"mu;":1443,"multimap;":1444,"mumap;":1445,"nGg;":1446,"nGt;":1447,"nGtv;":1448,"nLeftarrow;":1449,"nLeftrightarrow;":1450,"nLl;":1451,"nLt;":1452,"nLtv;":1453,"nRightarrow;":1454,"nVDash;":1455,"nVdash;":1456,"nabla;":1457,"nacute;":1458,"nang;":1459,"nap;":1460,"napE;":1461,"napid;":1462,"napos;":1463,"napprox;":1464,"natur;":1465,"natural;":1466,"naturals;":1467,nbsp:1468,"nbsp;":1469,"nbump;":1470,"nbumpe;":1471,"ncap;":1472,"ncaron;":1473,"ncedil;":1474,"ncong;":1475,"ncongdot;":1476,"ncup;":1477,"ncy;":1478,"ndash;":1479,"ne;":1480,"neArr;":1481,"nearhk;":1482,"nearr;":1483,"nearrow;":1484,"nedot;":1485,"nequiv;":1486,"nesear;":1487,"nesim;":1488,"nexist;":1489,"nexists;":1490,"nfr;":1491,"ngE;":1492,"nge;":1493,"ngeq;":1494,"ngeqq;":1495,"ngeqslant;":1496,"nges;":1497,"ngsim;":1498,"ngt;":1499,"ngtr;":1500,"nhArr;":1501,"nharr;":1502,"nhpar;":1503,"ni;":1504,"nis;":1505,"nisd;":1506,"niv;":1507,"njcy;":1508,"nlArr;":1509,"nlE;":1510,"nlarr;":1511,"nldr;":1512,"nle;":1513,"nleftarrow;":1514,"nleftrightarrow;":1515,"nleq;":1516,"nleqq;":1517,"nleqslant;":1518,"nles;":1519,"nless;":1520,"nlsim;":1521,"nlt;":1522,"nltri;":1523,"nltrie;":1524,"nmid;":1525,"nopf;":1526,not:1527,"not;":1528,"notin;":1529,"notinE;":1530,"notindot;":1531,"notinva;":1532,"notinvb;":1533,"notinvc;":1534,"notni;":1535,"notniva;":1536,"notnivb;":1537,"notnivc;":1538,"npar;":1539,"nparallel;":1540,"nparsl;":1541,"npart;":1542,"npolint;":1543,"npr;":1544,"nprcue;":1545,"npre;":1546,"nprec;":1547,"npreceq;":1548,"nrArr;":1549,"nrarr;":1550,"nrarrc;":1551,"nrarrw;":1552,"nrightarrow;":1553,"nrtri;":1554,"nrtrie;":1555,"nsc;":1556,"nsccue;":1557,"nsce;":1558,"nscr;":1559,"nshortmid;":1560,"nshortparallel;":1561,"nsim;":1562,"nsime;":1563,"nsimeq;":1564,"nsmid;":1565,"nspar;":1566,"nsqsube;":1567,"nsqsupe;":1568,"nsub;":1569,"nsubE;":1570,"nsube;":1571,"nsubset;":1572,"nsubseteq;":1573,"nsubseteqq;":1574,"nsucc;":1575,"nsucceq;":1576,"nsup;":1577,"nsupE;":1578,"nsupe;":1579,"nsupset;":1580,"nsupseteq;":1581,"nsupseteqq;":1582,"ntgl;":1583,ntilde:1584,"ntilde;":1585,"ntlg;":1586,"ntriangleleft;":1587,"ntrianglelefteq;":1588,"ntriangleright;":1589,"ntrianglerighteq;":1590,"nu;":1591,"num;":1592,"numero;":1593,"numsp;":1594,"nvDash;":1595,"nvHarr;":1596,"nvap;":1597,"nvdash;":1598,"nvge;":1599,"nvgt;":1600,"nvinfin;":1601,"nvlArr;":1602,"nvle;":1603,"nvlt;":1604,"nvltrie;":1605,"nvrArr;":1606,"nvrtrie;":1607,"nvsim;":1608,"nwArr;":1609,"nwarhk;":1610,"nwarr;":1611,"nwarrow;":1612,"nwnear;":1613,"oS;":1614,oacute:1615,"oacute;":1616,"oast;":1617,"ocir;":1618,ocirc:1619,"ocirc;":1620,"ocy;":1621,"odash;":1622,"odblac;":1623,"odiv;":1624,"odot;":1625,"odsold;":1626,"oelig;":1627,"ofcir;":1628,"ofr;":1629,"ogon;":1630,ograve:1631,"ograve;":1632,"ogt;":1633,"ohbar;":1634,"ohm;":1635,"oint;":1636,"olarr;":1637,"olcir;":1638,"olcross;":1639,"oline;":1640,"olt;":1641,"omacr;":1642,"omega;":1643,"omicron;":1644,"omid;":1645,"ominus;":1646,"oopf;":1647,"opar;":1648,"operp;":1649,"oplus;":1650,"or;":1651,"orarr;":1652,"ord;":1653,"order;":1654,"orderof;":1655,ordf:1656,"ordf;":1657,ordm:1658,"ordm;":1659,"origof;":1660,"oror;":1661,"orslope;":1662,"orv;":1663,"oscr;":1664,oslash:1665,"oslash;":1666,"osol;":1667,otilde:1668,"otilde;":1669,"otimes;":1670,"otimesas;":1671,ouml:1672,"ouml;":1673,"ovbar;":1674,"par;":1675,para:1676,"para;":1677,"parallel;":1678,"parsim;":1679,"parsl;":1680,"part;":1681,"pcy;":1682,"percnt;":1683,"period;":1684,"permil;":1685,"perp;":1686,"pertenk;":1687,"pfr;":1688,"phi;":1689,"phiv;":1690,"phmmat;":1691,"phone;":1692,"pi;":1693,"pitchfork;":1694,"piv;":1695,"planck;":1696,"planckh;":1697,"plankv;":1698,"plus;":1699,"plusacir;":1700,"plusb;":1701,"pluscir;":1702,"plusdo;":1703,"plusdu;":1704,"pluse;":1705,plusmn:1706,"plusmn;":1707,"plussim;":1708,"plustwo;":1709,"pm;":1710,"pointint;":1711,"popf;":1712,pound:1713,"pound;":1714,"pr;":1715,"prE;":1716,"prap;":1717,"prcue;":1718,"pre;":1719,"prec;":1720,"precapprox;":1721,"preccurlyeq;":1722,"preceq;":1723,"precnapprox;":1724,"precneqq;":1725,"precnsim;":1726,"precsim;":1727,"prime;":1728,"primes;":1729,"prnE;":1730,"prnap;":1731,"prnsim;":1732,"prod;":1733,"profalar;":1734,"profline;":1735,"profsurf;":1736,"prop;":1737,"propto;":1738,"prsim;":1739,"prurel;":1740,"pscr;":1741,"psi;":1742,"puncsp;":1743,"qfr;":1744,"qint;":1745,"qopf;":1746,"qprime;":1747,"qscr;":1748,"quaternions;":1749,"quatint;":1750,"quest;":1751,"questeq;":1752,quot:1753,"quot;":1754,"rAarr;":1755,"rArr;":1756,"rAtail;":1757,"rBarr;":1758,"rHar;":1759,"race;":1760,"racute;":1761,"radic;":1762,"raemptyv;":1763,"rang;":1764,"rangd;":1765,"range;":1766,"rangle;":1767,raquo:1768,"raquo;":1769,"rarr;":1770,"rarrap;":1771,"rarrb;":1772,"rarrbfs;":1773,"rarrc;":1774,"rarrfs;":1775,"rarrhk;":1776,"rarrlp;":1777,"rarrpl;":1778,"rarrsim;":1779,"rarrtl;":1780,"rarrw;":1781,"ratail;":1782,"ratio;":1783,"rationals;":1784,"rbarr;":1785,"rbbrk;":1786,"rbrace;":1787,"rbrack;":1788,"rbrke;":1789,"rbrksld;":1790,"rbrkslu;":1791,"rcaron;":1792,"rcedil;":1793,"rceil;":1794,"rcub;":1795,"rcy;":1796,"rdca;":1797,"rdldhar;":1798,"rdquo;":1799,"rdquor;":1800,"rdsh;":1801,"real;":1802,"realine;":1803,"realpart;":1804,"reals;":1805,"rect;":1806,reg:1807,"reg;":1808,"rfisht;":1809,"rfloor;":1810,"rfr;":1811,"rhard;":1812,"rharu;":1813,"rharul;":1814,"rho;":1815,"rhov;":1816,"rightarrow;":1817,"rightarrowtail;":1818,"rightharpoondown;":1819,"rightharpoonup;":1820,"rightleftarrows;":1821,"rightleftharpoons;":1822,"rightrightarrows;":1823,"rightsquigarrow;":1824,"rightthreetimes;":1825,"ring;":1826,"risingdotseq;":1827,"rlarr;":1828,"rlhar;":1829,"rlm;":1830,"rmoust;":1831,"rmoustache;":1832,"rnmid;":1833,"roang;":1834,"roarr;":1835,"robrk;":1836,"ropar;":1837,"ropf;":1838,"roplus;":1839,"rotimes;":1840,"rpar;":1841,"rpargt;":1842,"rppolint;":1843,"rrarr;":1844,"rsaquo;":1845,"rscr;":1846,"rsh;":1847,"rsqb;":1848,"rsquo;":1849,"rsquor;":1850,"rthree;":1851,"rtimes;":1852,"rtri;":1853,"rtrie;":1854,"rtrif;":1855,"rtriltri;":1856,"ruluhar;":1857,"rx;":1858,"sacute;":1859,"sbquo;":1860,"sc;":1861,"scE;":1862,"scap;":1863,"scaron;":1864,"sccue;":1865,"sce;":1866,"scedil;":1867,"scirc;":1868,"scnE;":1869,"scnap;":1870,"scnsim;":1871,"scpolint;":1872,"scsim;":1873,"scy;":1874,"sdot;":1875,"sdotb;":1876,"sdote;":1877,"seArr;":1878,"searhk;":1879,"searr;":1880,"searrow;":1881,sect:1882,"sect;":1883,"semi;":1884,"seswar;":1885,"setminus;":1886,"setmn;":1887,"sext;":1888,"sfr;":1889,"sfrown;":1890,"sharp;":1891,"shchcy;":1892,"shcy;":1893,"shortmid;":1894,"shortparallel;":1895,shy:1896,"shy;":1897,"sigma;":1898,"sigmaf;":1899,"sigmav;":1900,"sim;":1901,"simdot;":1902,"sime;":1903,"simeq;":1904,"simg;":1905,"simgE;":1906,"siml;":1907,"simlE;":1908,"simne;":1909,"simplus;":1910,"simrarr;":1911,"slarr;":1912,"smallsetminus;":1913,"smashp;":1914,"smeparsl;":1915,"smid;":1916,"smile;":1917,"smt;":1918,"smte;":1919,"smtes;":1920,"softcy;":1921,"sol;":1922,"solb;":1923,"solbar;":1924,"sopf;":1925,"spades;":1926,"spadesuit;":1927,"spar;":1928,"sqcap;":1929,"sqcaps;":1930,"sqcup;":1931,"sqcups;":1932,"sqsub;":1933,"sqsube;":1934,"sqsubset;":1935,"sqsubseteq;":1936,"sqsup;":1937,"sqsupe;":1938,"sqsupset;":1939,"sqsupseteq;":1940,"squ;":1941,"square;":1942,"squarf;":1943,"squf;":1944,"srarr;":1945,"sscr;":1946,"ssetmn;":1947,"ssmile;":1948,"sstarf;":1949,"star;":1950,"starf;":1951,"straightepsilon;":1952,"straightphi;":1953,"strns;":1954,"sub;":1955,"subE;":1956,"subdot;":1957,"sube;":1958,"subedot;":1959,"submult;":1960,"subnE;":1961,"subne;":1962,"subplus;":1963,"subrarr;":1964,"subset;":1965,"subseteq;":1966,"subseteqq;":1967,"subsetneq;":1968,"subsetneqq;":1969,"subsim;":1970,"subsub;":1971,"subsup;":1972,"succ;":1973,"succapprox;":1974,"succcurlyeq;":1975,"succeq;":1976,"succnapprox;":1977,"succneqq;":1978,"succnsim;":1979,"succsim;":1980,"sum;":1981,"sung;":1982,sup1:1983,"sup1;":1984,sup2:1985,"sup2;":1986,sup3:1987,"sup3;":1988,"sup;":1989,"supE;":1990,"supdot;":1991,"supdsub;":1992,"supe;":1993,"supedot;":1994,"suphsol;":1995,"suphsub;":1996,"suplarr;":1997,"supmult;":1998,"supnE;":1999,"supne;":2000,"supplus;":2001,"supset;":2002,"supseteq;":2003,"supseteqq;":2004,"supsetneq;":2005,"supsetneqq;":2006,"supsim;":2007,"supsub;":2008,"supsup;":2009,"swArr;":2010,"swarhk;":2011,"swarr;":2012,"swarrow;":2013,"swnwar;":2014,szlig:2015,"szlig;":2016,"target;":2017,"tau;":2018,"tbrk;":2019,"tcaron;":2020,"tcedil;":2021,"tcy;":2022,"tdot;":2023,"telrec;":2024,"tfr;":2025,"there4;":2026,"therefore;":2027,"theta;":2028,"thetasym;":2029,"thetav;":2030,"thickapprox;":2031,"thicksim;":2032,"thinsp;":2033,"thkap;":2034,"thksim;":2035,thorn:2036,"thorn;":2037,"tilde;":2038,times:2039,"times;":2040,"timesb;":2041,"timesbar;":2042,"timesd;":2043,"tint;":2044,"toea;":2045,"top;":2046,"topbot;":2047,"topcir;":2048,"topf;":2049,"topfork;":2050,"tosa;":2051,"tprime;":2052,"trade;":2053,"triangle;":2054,"triangledown;":2055,"triangleleft;":2056,"trianglelefteq;":2057,"triangleq;":2058,"triangleright;":2059,"trianglerighteq;":2060,"tridot;":2061,"trie;":2062,"triminus;":2063,"triplus;":2064,"trisb;":2065,"tritime;":2066,"trpezium;":2067,"tscr;":2068,"tscy;":2069,"tshcy;":2070,"tstrok;":2071,"twixt;":2072,"twoheadleftarrow;":2073,"twoheadrightarrow;":2074,"uArr;":2075,"uHar;":2076,uacute:2077,"uacute;":2078,"uarr;":2079,"ubrcy;":2080,"ubreve;":2081,ucirc:2082,"ucirc;":2083,"ucy;":2084,"udarr;":2085,"udblac;":2086,"udhar;":2087,"ufisht;":2088,"ufr;":2089,ugrave:2090,"ugrave;":2091,"uharl;":2092,"uharr;":2093,"uhblk;":2094,"ulcorn;":2095,"ulcorner;":2096,"ulcrop;":2097,"ultri;":2098,"umacr;":2099,uml:2100,"uml;":2101,"uogon;":2102,"uopf;":2103,"uparrow;":2104,"updownarrow;":2105,"upharpoonleft;":2106,"upharpoonright;":2107,"uplus;":2108,"upsi;":2109,"upsih;":2110,"upsilon;":2111,"upuparrows;":2112,"urcorn;":2113,"urcorner;":2114,"urcrop;":2115,"uring;":2116,"urtri;":2117,"uscr;":2118,"utdot;":2119,"utilde;":2120,"utri;":2121,"utrif;":2122,"uuarr;":2123,uuml:2124,"uuml;":2125,"uwangle;":2126,"vArr;":2127,"vBar;":2128,"vBarv;":2129,"vDash;":2130,"vangrt;":2131,"varepsilon;":2132,"varkappa;":2133,"varnothing;":2134,"varphi;":2135,"varpi;":2136,"varpropto;":2137,"varr;":2138,"varrho;":2139,"varsigma;":2140,"varsubsetneq;":2141,"varsubsetneqq;":2142,"varsupsetneq;":2143,"varsupsetneqq;":2144,"vartheta;":2145,"vartriangleleft;":2146,"vartriangleright;":2147,"vcy;":2148,"vdash;":2149,"vee;":2150,"veebar;":2151,"veeeq;":2152,"vellip;":2153,"verbar;":2154,"vert;":2155,"vfr;":2156,"vltri;":2157,"vnsub;":2158,"vnsup;":2159,"vopf;":2160,"vprop;":2161,"vrtri;":2162,"vscr;":2163,"vsubnE;":2164,"vsubne;":2165,"vsupnE;":2166,"vsupne;":2167,"vzigzag;":2168,"wcirc;":2169,"wedbar;":2170,"wedge;":2171,"wedgeq;":2172,"weierp;":2173,"wfr;":2174,"wopf;":2175,"wp;":2176,"wr;":2177,"wreath;":2178,"wscr;":2179,"xcap;":2180,"xcirc;":2181,"xcup;":2182,"xdtri;":2183,"xfr;":2184,"xhArr;":2185,"xharr;":2186,"xi;":2187,"xlArr;":2188,"xlarr;":2189,"xmap;":2190,"xnis;":2191,"xodot;":2192,"xopf;":2193,"xoplus;":2194,"xotime;":2195,"xrArr;":2196,"xrarr;":2197,"xscr;":2198,"xsqcup;":2199,"xuplus;":2200,"xutri;":2201,"xvee;":2202,"xwedge;":2203,yacute:2204,"yacute;":2205,"yacy;":2206,"ycirc;":2207,"ycy;":2208,yen:2209,"yen;":2210,"yfr;":2211,"yicy;":2212,"yopf;":2213,"yscr;":2214,"yucy;":2215,yuml:2216,"yuml;":2217,"zacute;":2218,"zcaron;":2219,"zcy;":2220,"zdot;":2221,"zeetrf;":2222,"zeta;":2223,"zfr;":2224,"zhcy;":2225,"zigrarr;":2226,"zopf;":2227,"zscr;":2228,"zwj;":2229,"zwnj;":2230}
+B.a27=new A.w(B.ct4,["\xc6","\xc6","&","&","\xc1","\xc1","\u0102","\xc2","\xc2","\u0410","\ud835\udd04","\xc0","\xc0","\u0391","\u0100","\u2a53","\u0104","\ud835\udd38","\u2061","\xc5","\xc5","\ud835\udc9c","\u2254","\xc3","\xc3","\xc4","\xc4","\u2216","\u2ae7","\u2306","\u0411","\u2235","\u212c","\u0392","\ud835\udd05","\ud835\udd39","\u02d8","\u212c","\u224e","\u0427","\xa9","\xa9","\u0106","\u22d2","\u2145","\u212d","\u010c","\xc7","\xc7","\u0108","\u2230","\u010a","\xb8","\xb7","\u212d","\u03a7","\u2299","\u2296","\u2295","\u2297","\u2232","\u201d","\u2019","\u2237","\u2a74","\u2261","\u222f","\u222e","\u2102","\u2210","\u2233","\u2a2f","\ud835\udc9e","\u22d3","\u224d","\u2145","\u2911","\u0402","\u0405","\u040f","\u2021","\u21a1","\u2ae4","\u010e","\u0414","\u2207","\u0394","\ud835\udd07","\xb4","\u02d9","\u02dd","`","\u02dc","\u22c4","\u2146","\ud835\udd3b","\xa8","\u20dc","\u2250","\u222f","\xa8","\u21d3","\u21d0","\u21d4","\u2ae4","\u27f8","\u27fa","\u27f9","\u21d2","\u22a8","\u21d1","\u21d5","\u2225","\u2193","\u2913","\u21f5","\u0311","\u2950","\u295e","\u21bd","\u2956","\u295f","\u21c1","\u2957","\u22a4","\u21a7","\u21d3","\ud835\udc9f","\u0110","\u014a","\xd0","\xd0","\xc9","\xc9","\u011a","\xca","\xca","\u042d","\u0116","\ud835\udd08","\xc8","\xc8","\u2208","\u0112","\u25fb","\u25ab","\u0118","\ud835\udd3c","\u0395","\u2a75","\u2242","\u21cc","\u2130","\u2a73","\u0397","\xcb","\xcb","\u2203","\u2147","\u0424","\ud835\udd09","\u25fc","\u25aa","\ud835\udd3d","\u2200","\u2131","\u2131","\u0403",">",">","\u0393","\u03dc","\u011e","\u0122","\u011c","\u0413","\u0120","\ud835\udd0a","\u22d9","\ud835\udd3e","\u2265","\u22db","\u2267","\u2aa2","\u2277","\u2a7e","\u2273","\ud835\udca2","\u226b","\u042a","\u02c7","^","\u0124","\u210c","\u210b","\u210d","\u2500","\u210b","\u0126","\u224e","\u224f","\u0415","\u0132","\u0401","\xcd","\xcd","\xce","\xce","\u0418","\u0130","\u2111","\xcc","\xcc","\u2111","\u012a","\u2148","\u21d2","\u222c","\u222b","\u22c2","\u2063","\u2062","\u012e","\ud835\udd40","\u0399","\u2110","\u0128","\u0406","\xcf","\xcf","\u0134","\u0419","\ud835\udd0d","\ud835\udd41","\ud835\udca5","\u0408","\u0404","\u0425","\u040c","\u039a","\u0136","\u041a","\ud835\udd0e","\ud835\udd42","\ud835\udca6","\u0409","<","<","\u0139","\u039b","\u27ea","\u2112","\u219e","\u013d","\u013b","\u041b","\u27e8","\u2190","\u21e4","\u21c6","\u2308","\u27e6","\u2961","\u21c3","\u2959","\u230a","\u2194","\u294e","\u22a3","\u21a4","\u295a","\u22b2","\u29cf","\u22b4","\u2951","\u2960","\u21bf","\u2958","\u21bc","\u2952","\u21d0","\u21d4","\u22da","\u2266","\u2276","\u2aa1","\u2a7d","\u2272","\ud835\udd0f","\u22d8","\u21da","\u013f","\u27f5","\u27f7","\u27f6","\u27f8","\u27fa","\u27f9","\ud835\udd43","\u2199","\u2198","\u2112","\u21b0","\u0141","\u226a","\u2905","\u041c","\u205f","\u2133","\ud835\udd10","\u2213","\ud835\udd44","\u2133","\u039c","\u040a","\u0143","\u0147","\u0145","\u041d","\u200b","\u200b","\u200b","\u200b","\u226b","\u226a","\n","\ud835\udd11","\u2060","\xa0","\u2115","\u2aec","\u2262","\u226d","\u2226","\u2209","\u2260","\u2242\u0338","\u2204","\u226f","\u2271","\u2267\u0338","\u226b\u0338","\u2279","\u2a7e\u0338","\u2275","\u224e\u0338","\u224f\u0338","\u22ea","\u29cf\u0338","\u22ec","\u226e","\u2270","\u2278","\u226a\u0338","\u2a7d\u0338","\u2274","\u2aa2\u0338","\u2aa1\u0338","\u2280","\u2aaf\u0338","\u22e0","\u220c","\u22eb","\u29d0\u0338","\u22ed","\u228f\u0338","\u22e2","\u2290\u0338","\u22e3","\u2282\u20d2","\u2288","\u2281","\u2ab0\u0338","\u22e1","\u227f\u0338","\u2283\u20d2","\u2289","\u2241","\u2244","\u2247","\u2249","\u2224","\ud835\udca9","\xd1","\xd1","\u039d","\u0152","\xd3","\xd3","\xd4","\xd4","\u041e","\u0150","\ud835\udd12","\xd2","\xd2","\u014c","\u03a9","\u039f","\ud835\udd46","\u201c","\u2018","\u2a54","\ud835\udcaa","\xd8","\xd8","\xd5","\xd5","\u2a37","\xd6","\xd6","\u203e","\u23de","\u23b4","\u23dc","\u2202","\u041f","\ud835\udd13","\u03a6","\u03a0","\xb1","\u210c","\u2119","\u2abb","\u227a","\u2aaf","\u227c","\u227e","\u2033","\u220f","\u2237","\u221d","\ud835\udcab","\u03a8",'"','"',"\ud835\udd14","\u211a","\ud835\udcac","\u2910","\xae","\xae","\u0154","\u27eb","\u21a0","\u2916","\u0158","\u0156","\u0420","\u211c","\u220b","\u21cb","\u296f","\u211c","\u03a1","\u27e9","\u2192","\u21e5","\u21c4","\u2309","\u27e7","\u295d","\u21c2","\u2955","\u230b","\u22a2","\u21a6","\u295b","\u22b3","\u29d0","\u22b5","\u294f","\u295c","\u21be","\u2954","\u21c0","\u2953","\u21d2","\u211d","\u2970","\u21db","\u211b","\u21b1","\u29f4","\u0429","\u0428","\u042c","\u015a","\u2abc","\u0160","\u015e","\u015c","\u0421","\ud835\udd16","\u2193","\u2190","\u2192","\u2191","\u03a3","\u2218","\ud835\udd4a","\u221a","\u25a1","\u2293","\u228f","\u2291","\u2290","\u2292","\u2294","\ud835\udcae","\u22c6","\u22d0","\u22d0","\u2286","\u227b","\u2ab0","\u227d","\u227f","\u220b","\u2211","\u22d1","\u2283","\u2287","\u22d1","\xde","\xde","\u2122","\u040b","\u0426","\t","\u03a4","\u0164","\u0162","\u0422","\ud835\udd17","\u2234","\u0398","\u205f\u200a","\u2009","\u223c","\u2243","\u2245","\u2248","\ud835\udd4b","\u20db","\ud835\udcaf","\u0166","\xda","\xda","\u219f","\u2949","\u040e","\u016c","\xdb","\xdb","\u0423","\u0170","\ud835\udd18","\xd9","\xd9","\u016a","_","\u23df","\u23b5","\u23dd","\u22c3","\u228e","\u0172","\ud835\udd4c","\u2191","\u2912","\u21c5","\u2195","\u296e","\u22a5","\u21a5","\u21d1","\u21d5","\u2196","\u2197","\u03d2","\u03a5","\u016e","\ud835\udcb0","\u0168","\xdc","\xdc","\u22ab","\u2aeb","\u0412","\u22a9","\u2ae6","\u22c1","\u2016","\u2016","\u2223","|","\u2758","\u2240","\u200a","\ud835\udd19","\ud835\udd4d","\ud835\udcb1","\u22aa","\u0174","\u22c0","\ud835\udd1a","\ud835\udd4e","\ud835\udcb2","\ud835\udd1b","\u039e","\ud835\udd4f","\ud835\udcb3","\u042f","\u0407","\u042e","\xdd","\xdd","\u0176","\u042b","\ud835\udd1c","\ud835\udd50","\ud835\udcb4","\u0178","\u0416","\u0179","\u017d","\u0417","\u017b","\u200b","\u0396","\u2128","\u2124","\ud835\udcb5","\xe1","\xe1","\u0103","\u223e","\u223e\u0333","\u223f","\xe2","\xe2","\xb4","\xb4","\u0430","\xe6","\xe6","\u2061","\ud835\udd1e","\xe0","\xe0","\u2135","\u2135","\u03b1","\u0101","\u2a3f","&","&","\u2227","\u2a55","\u2a5c","\u2a58","\u2a5a","\u2220","\u29a4","\u2220","\u2221","\u29a8","\u29a9","\u29aa","\u29ab","\u29ac","\u29ad","\u29ae","\u29af","\u221f","\u22be","\u299d","\u2222","\xc5","\u237c","\u0105","\ud835\udd52","\u2248","\u2a70","\u2a6f","\u224a","\u224b","'","\u2248","\u224a","\xe5","\xe5","\ud835\udcb6","*","\u2248","\u224d","\xe3","\xe3","\xe4","\xe4","\u2233","\u2a11","\u2aed","\u224c","\u03f6","\u2035","\u223d","\u22cd","\u22bd","\u2305","\u2305","\u23b5","\u23b6","\u224c","\u0431","\u201e","\u2235","\u2235","\u29b0","\u03f6","\u212c","\u03b2","\u2136","\u226c","\ud835\udd1f","\u22c2","\u25ef","\u22c3","\u2a00","\u2a01","\u2a02","\u2a06","\u2605","\u25bd","\u25b3","\u2a04","\u22c1","\u22c0","\u290d","\u29eb","\u25aa","\u25b4","\u25be","\u25c2","\u25b8","\u2423","\u2592","\u2591","\u2593","\u2588","=\u20e5","\u2261\u20e5","\u2310","\ud835\udd53","\u22a5","\u22a5","\u22c8","\u2557","\u2554","\u2556","\u2553","\u2550","\u2566","\u2569","\u2564","\u2567","\u255d","\u255a","\u255c","\u2559","\u2551","\u256c","\u2563","\u2560","\u256b","\u2562","\u255f","\u29c9","\u2555","\u2552","\u2510","\u250c","\u2500","\u2565","\u2568","\u252c","\u2534","\u229f","\u229e","\u22a0","\u255b","\u2558","\u2518","\u2514","\u2502","\u256a","\u2561","\u255e","\u253c","\u2524","\u251c","\u2035","\u02d8","\xa6","\xa6","\ud835\udcb7","\u204f","\u223d","\u22cd","\\","\u29c5","\u27c8","\u2022","\u2022","\u224e","\u2aae","\u224f","\u224f","\u0107","\u2229","\u2a44","\u2a49","\u2a4b","\u2a47","\u2a40","\u2229\ufe00","\u2041","\u02c7","\u2a4d","\u010d","\xe7","\xe7","\u0109","\u2a4c","\u2a50","\u010b","\xb8","\xb8","\u29b2","\xa2","\xa2","\xb7","\ud835\udd20","\u0447","\u2713","\u2713","\u03c7","\u25cb","\u29c3","\u02c6","\u2257","\u21ba","\u21bb","\xae","\u24c8","\u229b","\u229a","\u229d","\u2257","\u2a10","\u2aef","\u29c2","\u2663","\u2663",":","\u2254","\u2254",",","@","\u2201","\u2218","\u2201","\u2102","\u2245","\u2a6d","\u222e","\ud835\udd54","\u2210","\xa9","\xa9","\u2117","\u21b5","\u2717","\ud835\udcb8","\u2acf","\u2ad1","\u2ad0","\u2ad2","\u22ef","\u2938","\u2935","\u22de","\u22df","\u21b6","\u293d","\u222a","\u2a48","\u2a46","\u2a4a","\u228d","\u2a45","\u222a\ufe00","\u21b7","\u293c","\u22de","\u22df","\u22ce","\u22cf","\xa4","\xa4","\u21b6","\u21b7","\u22ce","\u22cf","\u2232","\u2231","\u232d","\u21d3","\u2965","\u2020","\u2138","\u2193","\u2010","\u22a3","\u290f","\u02dd","\u010f","\u0434","\u2146","\u2021","\u21ca","\u2a77","\xb0","\xb0","\u03b4","\u29b1","\u297f","\ud835\udd21","\u21c3","\u21c2","\u22c4","\u22c4","\u2666","\u2666","\xa8","\u03dd","\u22f2","\xf7","\xf7","\xf7","\u22c7","\u22c7","\u0452","\u231e","\u230d","$","\ud835\udd55","\u02d9","\u2250","\u2251","\u2238","\u2214","\u22a1","\u2306","\u2193","\u21ca","\u21c3","\u21c2","\u2910","\u231f","\u230c","\ud835\udcb9","\u0455","\u29f6","\u0111","\u22f1","\u25bf","\u25be","\u21f5","\u296f","\u29a6","\u045f","\u27ff","\u2a77","\u2251","\xe9","\xe9","\u2a6e","\u011b","\u2256","\xea","\xea","\u2255","\u044d","\u0117","\u2147","\u2252","\ud835\udd22","\u2a9a","\xe8","\xe8","\u2a96","\u2a98","\u2a99","\u23e7","\u2113","\u2a95","\u2a97","\u0113","\u2205","\u2205","\u2205","\u2004","\u2005","\u2003","\u014b","\u2002","\u0119","\ud835\udd56","\u22d5","\u29e3","\u2a71","\u03b5","\u03b5","\u03f5","\u2256","\u2255","\u2242","\u2a96","\u2a95","=","\u225f","\u2261","\u2a78","\u29e5","\u2253","\u2971","\u212f","\u2250","\u2242","\u03b7","\xf0","\xf0","\xeb","\xeb","\u20ac","!","\u2203","\u2130","\u2147","\u2252","\u0444","\u2640","\ufb03","\ufb00","\ufb04","\ud835\udd23","\ufb01","fj","\u266d","\ufb02","\u25b1","\u0192","\ud835\udd57","\u2200","\u22d4","\u2ad9","\u2a0d","\xbd","\xbd","\u2153","\xbc","\xbc","\u2155","\u2159","\u215b","\u2154","\u2156","\xbe","\xbe","\u2157","\u215c","\u2158","\u215a","\u215d","\u215e","\u2044","\u2322","\ud835\udcbb","\u2267","\u2a8c","\u01f5","\u03b3","\u03dd","\u2a86","\u011f","\u011d","\u0433","\u0121","\u2265","\u22db","\u2265","\u2267","\u2a7e","\u2a7e","\u2aa9","\u2a80","\u2a82","\u2a84","\u22db\ufe00","\u2a94","\ud835\udd24","\u226b","\u22d9","\u2137","\u0453","\u2277","\u2a92","\u2aa5","\u2aa4","\u2269","\u2a8a","\u2a8a","\u2a88","\u2a88","\u2269","\u22e7","\ud835\udd58","`","\u210a","\u2273","\u2a8e","\u2a90",">",">","\u2aa7","\u2a7a","\u22d7","\u2995","\u2a7c","\u2a86","\u2978","\u22d7","\u22db","\u2a8c","\u2277","\u2273","\u2269\ufe00","\u2269\ufe00","\u21d4","\u200a","\xbd","\u210b","\u044a","\u2194","\u2948","\u21ad","\u210f","\u0125","\u2665","\u2665","\u2026","\u22b9","\ud835\udd25","\u2925","\u2926","\u21ff","\u223b","\u21a9","\u21aa","\ud835\udd59","\u2015","\ud835\udcbd","\u210f","\u0127","\u2043","\u2010","\xed","\xed","\u2063","\xee","\xee","\u0438","\u0435","\xa1","\xa1","\u21d4","\ud835\udd26","\xec","\xec","\u2148","\u2a0c","\u222d","\u29dc","\u2129","\u0133","\u012b","\u2111","\u2110","\u2111","\u0131","\u22b7","\u01b5","\u2208","\u2105","\u221e","\u29dd","\u0131","\u222b","\u22ba","\u2124","\u22ba","\u2a17","\u2a3c","\u0451","\u012f","\ud835\udd5a","\u03b9","\u2a3c","\xbf","\xbf","\ud835\udcbe","\u2208","\u22f9","\u22f5","\u22f4","\u22f3","\u2208","\u2062","\u0129","\u0456","\xef","\xef","\u0135","\u0439","\ud835\udd27","\u0237","\ud835\udd5b","\ud835\udcbf","\u0458","\u0454","\u03ba","\u03f0","\u0137","\u043a","\ud835\udd28","\u0138","\u0445","\u045c","\ud835\udd5c","\ud835\udcc0","\u21da","\u21d0","\u291b","\u290e","\u2266","\u2a8b","\u2962","\u013a","\u29b4","\u2112","\u03bb","\u27e8","\u2991","\u27e8","\u2a85","\xab","\xab","\u2190","\u21e4","\u291f","\u291d","\u21a9","\u21ab","\u2939","\u2973","\u21a2","\u2aab","\u2919","\u2aad","\u2aad\ufe00","\u290c","\u2772","{","[","\u298b","\u298f","\u298d","\u013e","\u013c","\u2308","{","\u043b","\u2936","\u201c","\u201e","\u2967","\u294b","\u21b2","\u2264","\u2190","\u21a2","\u21bd","\u21bc","\u21c7","\u2194","\u21c6","\u21cb","\u21ad","\u22cb","\u22da","\u2264","\u2266","\u2a7d","\u2a7d","\u2aa8","\u2a7f","\u2a81","\u2a83","\u22da\ufe00","\u2a93","\u2a85","\u22d6","\u22da","\u2a8b","\u2276","\u2272","\u297c","\u230a","\ud835\udd29","\u2276","\u2a91","\u21bd","\u21bc","\u296a","\u2584","\u0459","\u226a","\u21c7","\u231e","\u296b","\u25fa","\u0140","\u23b0","\u23b0","\u2268","\u2a89","\u2a89","\u2a87","\u2a87","\u2268","\u22e6","\u27ec","\u21fd","\u27e6","\u27f5","\u27f7","\u27fc","\u27f6","\u21ab","\u21ac","\u2985","\ud835\udd5d","\u2a2d","\u2a34","\u2217","_","\u25ca","\u25ca","\u29eb","(","\u2993","\u21c6","\u231f","\u21cb","\u296d","\u200e","\u22bf","\u2039","\ud835\udcc1","\u21b0","\u2272","\u2a8d","\u2a8f","[","\u2018","\u201a","\u0142","<","<","\u2aa6","\u2a79","\u22d6","\u22cb","\u22c9","\u2976","\u2a7b","\u2996","\u25c3","\u22b4","\u25c2","\u294a","\u2966","\u2268\ufe00","\u2268\ufe00","\u223a","\xaf","\xaf","\u2642","\u2720","\u2720","\u21a6","\u21a6","\u21a7","\u21a4","\u21a5","\u25ae","\u2a29","\u043c","\u2014","\u2221","\ud835\udd2a","\u2127","\xb5","\xb5","\u2223","*","\u2af0","\xb7","\xb7","\u2212","\u229f","\u2238","\u2a2a","\u2adb","\u2026","\u2213","\u22a7","\ud835\udd5e","\u2213","\ud835\udcc2","\u223e","\u03bc","\u22b8","\u22b8","\u22d9\u0338","\u226b\u20d2","\u226b\u0338","\u21cd","\u21ce","\u22d8\u0338","\u226a\u20d2","\u226a\u0338","\u21cf","\u22af","\u22ae","\u2207","\u0144","\u2220\u20d2","\u2249","\u2a70\u0338","\u224b\u0338","\u0149","\u2249","\u266e","\u266e","\u2115","\xa0","\xa0","\u224e\u0338","\u224f\u0338","\u2a43","\u0148","\u0146","\u2247","\u2a6d\u0338","\u2a42","\u043d","\u2013","\u2260","\u21d7","\u2924","\u2197","\u2197","\u2250\u0338","\u2262","\u2928","\u2242\u0338","\u2204","\u2204","\ud835\udd2b","\u2267\u0338","\u2271","\u2271","\u2267\u0338","\u2a7e\u0338","\u2a7e\u0338","\u2275","\u226f","\u226f","\u21ce","\u21ae","\u2af2","\u220b","\u22fc","\u22fa","\u220b","\u045a","\u21cd","\u2266\u0338","\u219a","\u2025","\u2270","\u219a","\u21ae","\u2270","\u2266\u0338","\u2a7d\u0338","\u2a7d\u0338","\u226e","\u2274","\u226e","\u22ea","\u22ec","\u2224","\ud835\udd5f","\xac","\xac","\u2209","\u22f9\u0338","\u22f5\u0338","\u2209","\u22f7","\u22f6","\u220c","\u220c","\u22fe","\u22fd","\u2226","\u2226","\u2afd\u20e5","\u2202\u0338","\u2a14","\u2280","\u22e0","\u2aaf\u0338","\u2280","\u2aaf\u0338","\u21cf","\u219b","\u2933\u0338","\u219d\u0338","\u219b","\u22eb","\u22ed","\u2281","\u22e1","\u2ab0\u0338","\ud835\udcc3","\u2224","\u2226","\u2241","\u2244","\u2244","\u2224","\u2226","\u22e2","\u22e3","\u2284","\u2ac5\u0338","\u2288","\u2282\u20d2","\u2288","\u2ac5\u0338","\u2281","\u2ab0\u0338","\u2285","\u2ac6\u0338","\u2289","\u2283\u20d2","\u2289","\u2ac6\u0338","\u2279","\xf1","\xf1","\u2278","\u22ea","\u22ec","\u22eb","\u22ed","\u03bd","#","\u2116","\u2007","\u22ad","\u2904","\u224d\u20d2","\u22ac","\u2265\u20d2",">\u20d2","\u29de","\u2902","\u2264\u20d2","<\u20d2","\u22b4\u20d2","\u2903","\u22b5\u20d2","\u223c\u20d2","\u21d6","\u2923","\u2196","\u2196","\u2927","\u24c8","\xf3","\xf3","\u229b","\u229a","\xf4","\xf4","\u043e","\u229d","\u0151","\u2a38","\u2299","\u29bc","\u0153","\u29bf","\ud835\udd2c","\u02db","\xf2","\xf2","\u29c1","\u29b5","\u03a9","\u222e","\u21ba","\u29be","\u29bb","\u203e","\u29c0","\u014d","\u03c9","\u03bf","\u29b6","\u2296","\ud835\udd60","\u29b7","\u29b9","\u2295","\u2228","\u21bb","\u2a5d","\u2134","\u2134","\xaa","\xaa","\xba","\xba","\u22b6","\u2a56","\u2a57","\u2a5b","\u2134","\xf8","\xf8","\u2298","\xf5","\xf5","\u2297","\u2a36","\xf6","\xf6","\u233d","\u2225","\xb6","\xb6","\u2225","\u2af3","\u2afd","\u2202","\u043f","%",".","\u2030","\u22a5","\u2031","\ud835\udd2d","\u03c6","\u03d5","\u2133","\u260e","\u03c0","\u22d4","\u03d6","\u210f","\u210e","\u210f","+","\u2a23","\u229e","\u2a22","\u2214","\u2a25","\u2a72","\xb1","\xb1","\u2a26","\u2a27","\xb1","\u2a15","\ud835\udd61","\xa3","\xa3","\u227a","\u2ab3","\u2ab7","\u227c","\u2aaf","\u227a","\u2ab7","\u227c","\u2aaf","\u2ab9","\u2ab5","\u22e8","\u227e","\u2032","\u2119","\u2ab5","\u2ab9","\u22e8","\u220f","\u232e","\u2312","\u2313","\u221d","\u221d","\u227e","\u22b0","\ud835\udcc5","\u03c8","\u2008","\ud835\udd2e","\u2a0c","\ud835\udd62","\u2057","\ud835\udcc6","\u210d","\u2a16","?","\u225f",'"','"',"\u21db","\u21d2","\u291c","\u290f","\u2964","\u223d\u0331","\u0155","\u221a","\u29b3","\u27e9","\u2992","\u29a5","\u27e9","\xbb","\xbb","\u2192","\u2975","\u21e5","\u2920","\u2933","\u291e","\u21aa","\u21ac","\u2945","\u2974","\u21a3","\u219d","\u291a","\u2236","\u211a","\u290d","\u2773","}","]","\u298c","\u298e","\u2990","\u0159","\u0157","\u2309","}","\u0440","\u2937","\u2969","\u201d","\u201d","\u21b3","\u211c","\u211b","\u211c","\u211d","\u25ad","\xae","\xae","\u297d","\u230b","\ud835\udd2f","\u21c1","\u21c0","\u296c","\u03c1","\u03f1","\u2192","\u21a3","\u21c1","\u21c0","\u21c4","\u21cc","\u21c9","\u219d","\u22cc","\u02da","\u2253","\u21c4","\u21cc","\u200f","\u23b1","\u23b1","\u2aee","\u27ed","\u21fe","\u27e7","\u2986","\ud835\udd63","\u2a2e","\u2a35",")","\u2994","\u2a12","\u21c9","\u203a","\ud835\udcc7","\u21b1","]","\u2019","\u2019","\u22cc","\u22ca","\u25b9","\u22b5","\u25b8","\u29ce","\u2968","\u211e","\u015b","\u201a","\u227b","\u2ab4","\u2ab8","\u0161","\u227d","\u2ab0","\u015f","\u015d","\u2ab6","\u2aba","\u22e9","\u2a13","\u227f","\u0441","\u22c5","\u22a1","\u2a66","\u21d8","\u2925","\u2198","\u2198","\xa7","\xa7",";","\u2929","\u2216","\u2216","\u2736","\ud835\udd30","\u2322","\u266f","\u0449","\u0448","\u2223","\u2225","\xad","\xad","\u03c3","\u03c2","\u03c2","\u223c","\u2a6a","\u2243","\u2243","\u2a9e","\u2aa0","\u2a9d","\u2a9f","\u2246","\u2a24","\u2972","\u2190","\u2216","\u2a33","\u29e4","\u2223","\u2323","\u2aaa","\u2aac","\u2aac\ufe00","\u044c","/","\u29c4","\u233f","\ud835\udd64","\u2660","\u2660","\u2225","\u2293","\u2293\ufe00","\u2294","\u2294\ufe00","\u228f","\u2291","\u228f","\u2291","\u2290","\u2292","\u2290","\u2292","\u25a1","\u25a1","\u25aa","\u25aa","\u2192","\ud835\udcc8","\u2216","\u2323","\u22c6","\u2606","\u2605","\u03f5","\u03d5","\xaf","\u2282","\u2ac5","\u2abd","\u2286","\u2ac3","\u2ac1","\u2acb","\u228a","\u2abf","\u2979","\u2282","\u2286","\u2ac5","\u228a","\u2acb","\u2ac7","\u2ad5","\u2ad3","\u227b","\u2ab8","\u227d","\u2ab0","\u2aba","\u2ab6","\u22e9","\u227f","\u2211","\u266a","\xb9","\xb9","\xb2","\xb2","\xb3","\xb3","\u2283","\u2ac6","\u2abe","\u2ad8","\u2287","\u2ac4","\u27c9","\u2ad7","\u297b","\u2ac2","\u2acc","\u228b","\u2ac0","\u2283","\u2287","\u2ac6","\u228b","\u2acc","\u2ac8","\u2ad4","\u2ad6","\u21d9","\u2926","\u2199","\u2199","\u292a","\xdf","\xdf","\u2316","\u03c4","\u23b4","\u0165","\u0163","\u0442","\u20db","\u2315","\ud835\udd31","\u2234","\u2234","\u03b8","\u03d1","\u03d1","\u2248","\u223c","\u2009","\u2248","\u223c","\xfe","\xfe","\u02dc","\xd7","\xd7","\u22a0","\u2a31","\u2a30","\u222d","\u2928","\u22a4","\u2336","\u2af1","\ud835\udd65","\u2ada","\u2929","\u2034","\u2122","\u25b5","\u25bf","\u25c3","\u22b4","\u225c","\u25b9","\u22b5","\u25ec","\u225c","\u2a3a","\u2a39","\u29cd","\u2a3b","\u23e2","\ud835\udcc9","\u0446","\u045b","\u0167","\u226c","\u219e","\u21a0","\u21d1","\u2963","\xfa","\xfa","\u2191","\u045e","\u016d","\xfb","\xfb","\u0443","\u21c5","\u0171","\u296e","\u297e","\ud835\udd32","\xf9","\xf9","\u21bf","\u21be","\u2580","\u231c","\u231c","\u230f","\u25f8","\u016b","\xa8","\xa8","\u0173","\ud835\udd66","\u2191","\u2195","\u21bf","\u21be","\u228e","\u03c5","\u03d2","\u03c5","\u21c8","\u231d","\u231d","\u230e","\u016f","\u25f9","\ud835\udcca","\u22f0","\u0169","\u25b5","\u25b4","\u21c8","\xfc","\xfc","\u29a7","\u21d5","\u2ae8","\u2ae9","\u22a8","\u299c","\u03f5","\u03f0","\u2205","\u03d5","\u03d6","\u221d","\u2195","\u03f1","\u03c2","\u228a\ufe00","\u2acb\ufe00","\u228b\ufe00","\u2acc\ufe00","\u03d1","\u22b2","\u22b3","\u0432","\u22a2","\u2228","\u22bb","\u225a","\u22ee","|","|","\ud835\udd33","\u22b2","\u2282\u20d2","\u2283\u20d2","\ud835\udd67","\u221d","\u22b3","\ud835\udccb","\u2acb\ufe00","\u228a\ufe00","\u2acc\ufe00","\u228b\ufe00","\u299a","\u0175","\u2a5f","\u2227","\u2259","\u2118","\ud835\udd34","\ud835\udd68","\u2118","\u2240","\u2240","\ud835\udccc","\u22c2","\u25ef","\u22c3","\u25bd","\ud835\udd35","\u27fa","\u27f7","\u03be","\u27f8","\u27f5","\u27fc","\u22fb","\u2a00","\ud835\udd69","\u2a01","\u2a02","\u27f9","\u27f6","\ud835\udccd","\u2a06","\u2a04","\u25b3","\u22c1","\u22c0","\xfd","\xfd","\u044f","\u0177","\u044b","\xa5","\xa5","\ud835\udd36","\u0457","\ud835\udd6a","\ud835\udcce","\u044e","\xff","\xff","\u017a","\u017e","\u0437","\u017c","\u2128","\u03b6","\ud835\udd37","\u0436","\u21dd","\ud835\udd6b","\ud835\udccf","\u200d","\u200c"],t.w)
 B.cGX={"2B":0,Ab:1,Ar:2,Bg:3,Gg:4,Gh:5,Gh1:6,Gh2:7,Ghk:8,Go:9,MTM:10,Ma:11,Mat:12,Md:13,Mf:14,Mm:15,Mn:16,Mo:17,Mq:18,Ms:19,Pk:20,Q:21,QQt:22,Qt:23,R:24,Tb:25,Tj:26,Tk:27,Tz:28,dobeytiha:29,ghaside:30,ghete:31,"ghete-vahi":32,masnavi:33,mofradat:34,mot:35,parakandea:36,robaee:37,"robaee-vahi":38,robaeev:39,tarjee:40,"tarjeeat-vahi":41}
 B.a9j=new A.e("dobeyti","\u062f\u0648\u0628\u06cc\u062a\u06cc\u200c\u0647\u0627")
 B.a9e=new A.e("abyat","\u0627\u0628\u06cc\u0627\u062a \u067e\u0631\u0627\u06a9\u0646\u062f\u0647")
@@ -310696,8 +310696,8 @@ B.bS6=new A.w(B.cAB,["1","108.2"],t.w)
 B.cdL=new A.w(B.a4d,["3.2"],t.w)
 B.cys={"stoa0292p.stoa001":0,"stoa0292p.stoa002":1}
 B.bMO=new A.w(B.cys,["59","63"],t.w)
-B.ctd={"latin-library.fortunat":0,"migne-fathers.venantius-miscellanea":1,"migne-fathers.venantius-vita-martini":2,"stoa0171.stoa003":3,"tmp1363.tmp1363.opp-lat1":4,"tmp992.tmp992.opp-lat1":5}
-B.bJO=new A.w(B.ctd,["34","1","293","59.2","69.3","19"],t.w)
+B.ctc={"latin-library.fortunat":0,"migne-fathers.venantius-miscellanea":1,"migne-fathers.venantius-vita-martini":2,"stoa0171.stoa003":3,"tmp1363.tmp1363.opp-lat1":4,"tmp992.tmp992.opp-lat1":5}
+B.bJO=new A.w(B.ctc,["34","1","293","59.2","69.3","19"],t.w)
 B.bK2=new A.w(B.a4u,["11.2"],t.w)
 B.cxY={"latin-library.iordanes1":0,"latin-library.iordanes2":1}
 B.cfm=new A.w(B.cxY,["53","1"],t.w)
@@ -310743,8 +310743,8 @@ B.cvv={"latin-library.livy-liv-per2":0}
 B.bZ_=new A.w(B.cvv,["1.17s.head1"],t.w)
 B.cDh={"tlg0557.tlg001":0,"tlg0557.tlg002":1}
 B.chh=new A.w(B.cDh,["front.8","front.233"],t.w)
-B.ctc={"stoa0255.stoa012":0,"stoa0255.stoa009":1,"stoa0255.stoa010":2,"stoa0255.stoa007":3,"stoa0255.stoa014":4,"stoa0255.stoa011":5,"stoa0255.stoa013":6,"stoa0255.stoa004":7,"stoa0255.stoa006":8,"stoa0255.stoa008":9,"latin-library.sen-sen-clem":10}
-B.clx=new A.w(B.ctc,["1.1","2.1","3.1.1","6.1","7.1","8.1","9.1","10.1","11.1","12.1","13.1"],t.w)
+B.ctb={"stoa0255.stoa012":0,"stoa0255.stoa009":1,"stoa0255.stoa010":2,"stoa0255.stoa007":3,"stoa0255.stoa014":4,"stoa0255.stoa011":5,"stoa0255.stoa013":6,"stoa0255.stoa004":7,"stoa0255.stoa006":8,"stoa0255.stoa008":9,"latin-library.sen-sen-clem":10}
+B.clx=new A.w(B.ctb,["1.1","2.1","3.1.1","6.1","7.1","8.1","9.1","10.1","11.1","12.1","13.1"],t.w)
 B.cFo={"tlg0059.tlg012":0,"tlg0059.tlg020":1,"tlg0059.tlg022":2,"tlg0059.tlg019":3}
 B.cjd=new A.w(B.cFo,["32","894","1036","1382"],t.w)
 B.cyu={"tlg0059.tlg018":0,"tlg0059.tlg001":1,"tlg0059.tlg009":2,"tlg0059.tlg002":3,"tlg0059.tlg003":4,"tlg0059.tlg027":5,"tlg0059.tlg026":6,"tlg0059.tlg015":7,"tlg0059.tlg033":8,"tlg0059.tlg014":9}
@@ -310795,8 +310795,8 @@ B.nd=new A.a1(B.cr6,7,t.M)
 B.cE8={"\u0648":0,"\u0641":1,"\u0628":2,"\u0644":3,"\u0643":4,"\u0633":5,"\u0627":6}
 B.flV=new A.a1(B.cE8,7,t.M)
 B.ccZ=new A.w(B.cBE,[B.nd,B.flV],t.IZ)
-B.ctn={"4.87":0,"10.33":1,"12.89":2,"14.22":3}
-B.cd3=new A.w(B.ctn,["4.87","10.33","12.92","14.21"],t.w)
+B.ctm={"4.87":0,"10.33":1,"12.89":2,"14.22":3}
+B.cd3=new A.w(B.ctm,["4.87","10.33","12.92","14.21"],t.w)
 B.cq6={"f-lv10":0,"f-wpad":1,bsb00106067:2,bsb00083909:3,bsb00140532:4,"ald-fragment":5,"f-u0ji":6,"f-jdwh":7,"f-boxn":8,"f-ylvg":9,"f-4gqc":10,"f-fdre":11,"f-7odh":12,"f-r4bb":13,bsb00126898:14}
 B.dsy=new A.e(2,"f109d970ff5545b5191b87ad0c539632d8ea658ebe867e61b63f5a47641a9f22")
 B.dpC=new A.e(6,"0923c87a9ca8b27d63b141233fa7d1341c178f1c8b24ec1e16e8f11c4a248451")
@@ -310814,10 +310814,10 @@ B.dcX=new A.e(4,"7ae57a8cfa4d22e727ef679bbfdf1a3259383b420a26cd3eb3ca79d231c8e9d
 B.dm5=new A.e(2,"2783188c86ace7d99d2b750169d59e84a92dbf08f36cc049b9537c82d92325b5")
 B.dm2=new A.e(294,"11df8a699492c796626426015e7241d8c5c5c99652cac5d53ef3a650bc6e46de")
 B.cd5=new A.w(B.cq6,[B.dsy,B.dpC,B.dp3,B.dpJ,B.dns,B.dsn,B.dqu,B.dmc,B.dmD,B.dq8,B.dnB,B.dix,B.dcX,B.dm5,B.dm2],A.at("w<c,+(d,c)>"))
-B.cta={wlc:0,"lxx-swete":1,sblgnt:2,vulgata:3,luther:4,kjv:5,segond:6,"reina-valera":7,vandyck:8,nestle1904:9,elberfelder:10,kautzsch:11,ylt:12,douay:13,"lxx-brenton":14,brenton:15,bsb:16,"persian-bible":17}
-B.E4=new A.w(B.cta,[9,11,3,14,12,14,12,12,12,3,12,12,12,14,11,11,12,12],t.eL)
-B.cte={MAT:0,MRK:1,LUK:2,JHN:3,ACT:4,ROM:5,"1CO":6,"2CO":7,GAL:8,EPH:9,PHP:10,COL:11,"1TH":12,"2TH":13,"1TI":14,"2TI":15,TIT:16,PHM:17,HEB:18,JAS:19,"1PE":20,"2PE":21,"1JN":22,"2JN":23,"3JN":24,JUD:25,REV:26}
-B.E5=new A.w(B.cte,["Matt","Mark","Luke","John","Acts","Rom","1Cor","2Cor","Gal","Eph","Phil","Col","1Thess","2Thess","1Tim","2Tim","Titus","Phlm","Heb","Jas","1Pet","2Pet","1John","2John","3John","Jude","Rev"],t.w)
+B.ct9={wlc:0,"lxx-swete":1,sblgnt:2,vulgata:3,luther:4,kjv:5,segond:6,"reina-valera":7,vandyck:8,nestle1904:9,elberfelder:10,kautzsch:11,ylt:12,douay:13,"lxx-brenton":14,brenton:15,bsb:16,"persian-bible":17}
+B.E4=new A.w(B.ct9,[9,11,3,14,12,14,12,12,12,3,12,12,12,14,11,11,12,12],t.eL)
+B.ctd={MAT:0,MRK:1,LUK:2,JHN:3,ACT:4,ROM:5,"1CO":6,"2CO":7,GAL:8,EPH:9,PHP:10,COL:11,"1TH":12,"2TH":13,"1TI":14,"2TI":15,TIT:16,PHM:17,HEB:18,JAS:19,"1PE":20,"2PE":21,"1JN":22,"2JN":23,"3JN":24,JUD:25,REV:26}
+B.E5=new A.w(B.ctd,["Matt","Mark","Luke","John","Acts","Rom","1Cor","2Cor","Gal","Eph","Phil","Col","1Thess","2Thess","1Tim","2Tim","Titus","Phlm","Heb","Jas","1Pet","2Pet","1John","2John","3John","Jude","Rev"],t.w)
 B.cur={attributename:0,attributetype:1,basefrequency:2,baseprofile:3,calcmode:4,clippathunits:5,contentscripttype:6,contentstyletype:7,diffuseconstant:8,edgemode:9,externalresourcesrequired:10,filterres:11,filterunits:12,glyphref:13,gradienttransform:14,gradientunits:15,kernelmatrix:16,kernelunitlength:17,keypoints:18,keysplines:19,keytimes:20,lengthadjust:21,limitingconeangle:22,markerheight:23,markerunits:24,markerwidth:25,maskcontentunits:26,maskunits:27,numoctaves:28,pathlength:29,patterncontentunits:30,patterntransform:31,patternunits:32,pointsatx:33,pointsaty:34,pointsatz:35,preservealpha:36,preserveaspectratio:37,primitiveunits:38,refx:39,refy:40,repeatcount:41,repeatdur:42,requiredextensions:43,requiredfeatures:44,specularconstant:45,specularexponent:46,spreadmethod:47,startoffset:48,stddeviation:49,stitchtiles:50,surfacescale:51,systemlanguage:52,tablevalues:53,targetx:54,targety:55,textlength:56,viewbox:57,viewtarget:58,xchannelselector:59,ychannelselector:60,zoomandpan:61}
 B.cdx=new A.w(B.cur,["attributeName","attributeType","baseFrequency","baseProfile","calcMode","clipPathUnits","contentScriptType","contentStyleType","diffuseConstant","edgeMode","externalResourcesRequired","filterRes","filterUnits","glyphRef","gradientTransform","gradientUnits","kernelMatrix","kernelUnitLength","keyPoints","keySplines","keyTimes","lengthAdjust","limitingConeAngle","markerHeight","markerUnits","markerWidth","maskContentUnits","maskUnits","numOctaves","pathLength","patternContentUnits","patternTransform","patternUnits","pointsAtX","pointsAtY","pointsAtZ","preserveAlpha","preserveAspectRatio","primitiveUnits","refX","refY","repeatCount","repeatDur","requiredExtensions","requiredFeatures","specularConstant","specularExponent","spreadMethod","startOffset","stdDeviation","stitchTiles","surfaceScale","systemLanguage","tableValues","targetX","targetY","textLength","viewBox","viewTarget","xChannelSelector","yChannelSelector","zoomAndPan"],t.w)
 B.cqN={hujuscemodi:0,huiusmodi:1,ejusmodi:2,istiusmodi:3,cujusmodi:4,cuiuscemodi:5,lux:6,lumen:7,nomen:8,mater:9,rex:10,lex:11,pax:12,vox:13,vita:14,filius:15,filia:16,amicus:17,amica:18,sol:19,luna:20,donum:21,forma:22,natura:23,hora:24,fama:25,regina:26,regnum:27,primus:28,unus:29,totus:30,verus:31,finis:32,virtus:33,salus:34,spiritus:35,non:36,sic:37,si:38,de:39,pro:40,cur:41,nos:42,vos:43}
@@ -310906,8 +310906,8 @@ B.a2A=new A.w(B.cAE,["https://doi.org/10.17619/UNIPB/1-1912","https://doi.org/10
 B.cec=new A.w(B.cEh,[B.cd0,B.c6e,B.bT2,B.a2A,B.a2A],t.vb)
 B.ctE={n:0,v:1,a:2,d:3,l:4,g:5,c:6,b:7,r:8,p:9,m:10,i:11}
 B.ceo=new A.w(B.ctE,["noun","verb","adj","adv","det","ptcl","conj","conj","prep","pron","num","intj"],t.w)
-B.ct6={un:0,prim:1,secund:2,alter:3,terti:4,quart:5,quint:6,sext:7,septim:8,octav:9,non:10,decim:11,undecim:12,duodecim:13,duodevigesim:14,duodevicesim:15,undevigesim:16,undevicesim:17,vigesim:18,vicesim:19,trigesim:20,tricesim:21,quadragesim:22}
-B.cet=new A.w(B.ct6,[1,1,2,2,3,4,5,6,7,8,9,10,11,12,18,18,19,19,20,20,30,30,40],t.eL)
+B.ct5={un:0,prim:1,secund:2,alter:3,terti:4,quart:5,quint:6,sext:7,septim:8,octav:9,non:10,decim:11,undecim:12,duodecim:13,duodevigesim:14,duodevicesim:15,undevigesim:16,undevicesim:17,vigesim:18,vicesim:19,trigesim:20,tricesim:21,quadragesim:22}
+B.cet=new A.w(B.ct5,[1,1,2,2,3,4,5,6,7,8,9,10,11,12,18,18,19,19,20,20,30,30,40],t.eL)
 B.csI={GEN:0,EXO:1,LEV:2,NUM:3,DEU:4,JOS:5,JDG:6,RUT:7,"1SA":8,"2SA":9,"1KI":10,"2KI":11,"1CH":12,"2CH":13,EZR:14,NEH:15,EST:16,JOB:17,PSA:18,PRO:19,ECC:20,SNG:21,ISA:22,JER:23,LAM:24,EZK:25,DAN:26,HOS:27,JOL:28,AMO:29,OBA:30,JON:31,MIC:32,NAM:33,HAB:34,ZEP:35,HAG:36,ZEC:37,MAL:38,TOB:39,JDT:40,WIS:41,SIR:42,BAR:43,LJE:44,SUS:45,BEL:46,"1MA":47,"2MA":48,"3MA":49,"4MA":50,"1ES":51,ODA:52,PSS:53,MAT:54,MRK:55,LUK:56,JHN:57,ACT:58,ROM:59,"1CO":60,"2CO":61,GAL:62,EPH:63,PHP:64,COL:65,"1TH":66,"2TH":67,"1TI":68,"2TI":69,TIT:70,PHM:71,HEB:72,JAS:73,"1PE":74,"2PE":75,"1JN":76,"2JN":77,"3JN":78,JUD:79,REV:80}
 B.vZ=new A.w(B.csI,["Gen Gn Genesis Gen\xe8se 1Mose","Ex Exod Exodus Exode 2Mose","Lev Lv Leviticus L\xe9vitique 3Mose","Num Nm Nb Numbers Numeri Nombres 4Mose","Deut Dtn Dt Deuteronomy Deuteronomium Deut\xe9ronome 5Mose","Josh Jos Joshua Josua Josu\xe9","Judg Ri Judges Richter Juges Jdc Idc","Ruth Rut Ru Rt","1Sam 1Samuel 1Kgdms 1Sm 1Rg","2Sam 2Samuel 2Kgdms 2Sm 2Rg","1Kgs 1K\xf6n 1Kings 1K\xf6nige 1Rois 1R 3Kgdms 3Rg","2Kgs 2K\xf6n 2Kings 2K\xf6nige 2Rois 2R 4Kgdms 4Rg","1Chr 1Chronicles 1Chronik 1Chroniques 1Par","2Chr 2Chronicles 2Chronik 2Chroniques 2Par","Ezra Esr Esra Esdras","Neh Nehemiah Nehemia N\xe9h\xe9mie","Esth Est Esther Ester","Job Ijob Hiob Hi Jb Iob","Ps Pss Psalm Psalms Psalmen Psaumes","Prov Spr Proverbs Spr\xfcche Proverbes Prv","Eccl Koh Qoh Ecclesiastes Kohelet Eccl\xe9siaste Prediger Ecl","Song Hld Cant Cantique Hoheslied Ct SongofSongs SongofSolomon Cantiquedescantiques Canticumcanticorum","Isa Jes Isaiah Jesaja \xc9sa\xefe Isa\xefe Is Es","Jer Jeremiah Jeremia J\xe9r\xe9mie Jr Ier","Lam Klgl Lamentations Klagelieder","Ezek Ez Ezekiel Ezechiel \xc9z\xe9chiel Hesekiel","Dan Dn Daniel","Hos Hosea Os\xe9e Os","Joel Jo\xebl Jl Ioel","Amos Am","Obad Obd Obadiah Obadja Abdias Abd","Jonah Jona Jonas Ion","Mic Mi Micah Micha Mich\xe9e","Nah Nahum Na","Hab Habakkuk Habakuk Habacuc","Zeph Zef Zephaniah Zefanja Sophonie So Soph","Hag Haggai Agg\xe9e Agg","Zech Sach Zechariah Sacharja Zacharie Za","Mal Malachi Maleachi Malachie","Tob Tobit Tobie Tb","Jdt Judith Judit","Wis Weish Wisdom Weisheit Sagesse Sg Sap","Sir Sirach Siracide Si JesusSirach Ecclesiasticus","Bar Baruch","EpJer","Sus Susanna Suzanne","Bel","1Macc 1Makk 1Makkab\xe4er 1Maccabees 1Maccab\xe9es 1Mcc","2Macc 2Makk 2Makkab\xe4er 2Maccabees 2Maccab\xe9es 2Mcc","3Macc 3Makk 3Makkab\xe4er 3Maccabees 3Maccab\xe9es","4Macc 4Makk 4Makkab\xe4er 4Maccabees 4Maccab\xe9es","1Esd 1Esdras","Odes Oden","PssSol","Matt Mt Matthew Matth\xe4us Matthieu","Mark Mk Mr Markus Marc Mc","Luke Lk Lukas Luc Lc","John Joh Jn Johannes Jean Jo Io","Acts Actes Ac Apg Apostelgeschichte","Rom R\xf6m Romans R\xf6mer Romains Rm","1Cor 1Kor 1Corinthians 1Korinther 1Corinthiens","2Cor 2Kor 2Corinthians 2Korinther 2Corinthiens","Gal Ga Galatians Galater Galates","Eph Ep Ephesians Epheser \xc9ph\xe9siens","Phil Ph Philippians Philipper Philippiens","Col Kol Colossians Kolosser Colossiens","1Thess 1Thessalonians 1Thessalonicher 1Thessaloniciens","2Thess 2Thessalonians 2Thessalonicher 2Thessaloniciens","1Tim 1Timothy 1Timotheus 1Timoth\xe9e 1Tm","2Tim 2Timothy 2Timotheus 2Timoth\xe9e 2Tm","Titus Tite Tit Tt","Phlm Philemon Phil\xe9mon","Heb Hebr Hebrews Hebr\xe4er H\xe9breux Hbr","Jas Jak James Jakobus Jacques Jac Iac","1Pet 1Petr 1Peter 1Petrus 1Pierre 1Pt","2Pet 2Petr 2Peter 2Petrus 2Pierre 2Pt","1John 1Joh 1Johannes 1Jean 1Jn 1Jo 1Io","2John 2Joh 2Johannes 2Jean 2Jn 2Jo 2Io","3John 3Joh 3Johannes 3Jean 3Jn 3Jo 3Io","Jude Jud Judas Iud","Rev Offb Apk Ap Revelation Offenbarung Apocalypse Apc Apoc"],t.w)
 B.cGh={PER:0,PERSON:1,LOC:2,GPE:3,FAC:4,NORP:5,ORG:6,MISC:7,WORK_OF_ART:8,EVENT:9,LAW:10,PRODUCT:11}
@@ -311112,11 +311112,11 @@ B.dCR=new A.i("Gen",25,26)
 B.dH3=new A.i("Nom",36,36)
 B.cfr=new A.w(B.cCi,[B.dyY,B.F9,B.a9O,B.dzb,B.dzj,B.dH2,B.a9X,B.Fb,B.a9O,B.dzq,B.dzh,B.dHc,B.dB3,B.dH_,B.aa0,B.dD_,B.a9W,B.a9X,B.aa2,B.dz7,B.aa4,B.pW,B.dH1,B.dyU,B.dB2,B.a9Z,B.dHa,B.a9Z,B.dCY,B.dz9,B.dH7,B.dLG,B.dzs,B.dCZ,B.dCV,B.dzf,B.Fb,B.a9T,B.wA,B.dH5,B.dz0,B.dH8,B.dH0,B.pW,B.dLF,B.dD6,B.aa5,B.aa5,B.aa_,B.aa3,B.aa0,B.dz8,B.a9Q,B.dCE,B.dzo,B.dz6,B.a9Y,B.dza,B.dzp,B.wA,B.dzd,B.a9Y,B.dz_,B.dyZ,B.Fa,B.dD0,B.aa1,B.dzi,B.dyW,B.Fa,B.dCN,B.dD4,B.aa1,B.aa3,B.dD2,B.dD5,B.dCD,B.dCU,B.pW,B.Fe,B.a9T,B.aa_,B.dz1,B.dHb,B.dCW,B.Fa,B.dCC,B.Fd,B.a9R,B.aa4,B.Fc,B.pW,B.dCK,B.dD3,B.dz3,B.dzl,B.dz2,B.wA,B.Fc,B.a9V,B.dzr,B.dz4,B.dH6,B.dCF,B.dB4,B.dzm,B.Fd,B.dD1,B.dzk,B.dGZ,B.dB5,B.a9Q,B.dCI,B.dCH,B.dCJ,B.dCO,B.a9R,B.a9S,B.dzc,B.dz5,B.dCM,B.dCL,B.dCT,B.dzg,B.dH9,B.dze,B.a9P,B.dyV,B.wA,B.dCP,B.dH4,B.dzn,B.dCS,B.Fc,B.dCQ,B.a9V,B.dCX,B.a9P,B.dCG,B.F9,B.Fb,B.aa2,B.Fd,B.pW,B.a9W,B.Fe,B.dCR,B.dH3,B.a9S,B.F9,B.Fe],A.at("w<c,+(c,d,d)>"))
 B.cg5=new A.k([B.acs,B.yV,B.nh,B.nQ,B.fM,B.zZ,B.fN,B.zY,B.hp,B.JS,B.hq,B.JR],t.Fp)
-B.ctl={"12":0,"57":1,"171":2}
+B.ctk={"12":0,"57":1,"171":2}
 B.dEH=new A.i("19dc7e1049efcef195041e85f07965eb1f82a59f419d16d64e038b9b0149badf","p. 22, ll. 10\u201322","\u039f\u1f50 \u03b3\u03ac\u03c1 \u03c0\u03c9, \u03ba\u03c1\u03b5\u03af\u03c3\u03c3\u03c9\u03bd \u03bf\u1f56\u03c3\u03b1 \u03ba\u03b1\u1f76 \u1f51\u03c0\u1f72\u03c1 \u03c4\u1f00\u03b3\u03b1\u03b8\u03cc\u03bd, \u03ba\u03b1\u03c4\u03b1\u03b4\u03b5\u03ad\u03c3\u03c4\u03b5\u03c1\u03cc\u03bd \u03c4\u03b9 \u03b4\u03af\u03b4\u03c9\u03c3\u03b9 \u03c4\u03bf\u1fd6\u03c2 \u03b4\u03b5\u03c5\u03c4\u03ad\u03c1\u03bf\u03b9\u03c2, \u1f67\u03bd \u03c4\u1f78 \u03bc\u03b5\u03c4\u1fbd \u03b1\u1f50\u03c4\u1f74\u03bd \u03b4\u03af\u03b4\u03c9\u03c3\u03b9.\n\n\u039a\u03b1\u1f76 \u03c4\u03af \u1f02\u03bd \u03b3\u03ad\u03bd\u03bf\u03b9\u03c4\u03bf \u03c4\u1fc6\u03c2 \u1f00\u03b3\u03b1\u03b8\u03cc\u03c4\u03b7\u03c4\u03bf\u03c2 \u03ba\u03c1\u03b5\u1fd6\u03c3\u03c3\u03bf\u03bd; \u1f10\u03c0\u03b5\u1f76 \u03ba\u03b1\u1f76 \u03b1\u1f50\u03c4\u1f78 \u03c4\u1f78 \u03ba\u03c1\u03b5\u1fd6\u03c3\u03c3\u03bf\u03bd \u03c4\u1f78 \u03bc\u03b5\u03b9\u03b6\u03cc\u03bd\u03c9\u03c2 \u1f00\u03b3\u03b1\u03b8\u03bf\u1fe6 \u03bc\u03b5\u03c4\u03b5\u03b9\u03bb\u03b7\u03c6\u1f78\u03c2 \u03b5\u1f36\u03bd\u03b1\u03b9 \u03bb\u03ad\u03b3\u03bf\u03bc\u03b5\u03bd. \u0395\u1f30 \u03bf\u1f56\u03bd \u03bf\u1f50\u03b4\u1f72 \u03ba\u03c1\u03b5\u1fd6\u03c3\u03c3\u03bf\u03bd \u03bb\u03ad\u03b3\u03bf\u03b9\u03c4\u03bf \u03c4\u1f78 \u03bc\u1f74 \u1f00\u03b3\u03b1\u03b8\u03cc\u03bd, \u03c4\u03bf\u1fe6 \u1f00\u03b3\u03b1\u03b8\u03bf\u1fe6 \u03c0\u03ac\u03bd\u03c4\u03c9\u03c2 \u03b4\u03b5\u03cd\u03c4\u03b5\u03c1\u03bf\u03bd\xb7 \u03b5\u1f30 \u03b4\u1f72 \u03ba\u03b1\u1f76 \u03c4\u1f70 \u1f44\u03bd\u03c4\u03b1 \u03c0\u03ac\u03bd\u03c4\u03b1 \u03c4\u03bf\u1fe6 \u1f00\u03b3\u03b1\u03b8\u03bf\u1fe6 \u1f10\u03c6\u03af\u03b5\u03c4\u03b1\u03b9, \u03c0\u1ff6\u03c2 \u1f14\u03c4\u03b9 \u03c0\u03c1\u1f78 \u03c4\u1fc6\u03c2 \u03b1\u1f30\u03c4\u03af\u03b1\u03c2 \u03c4\u03b1\u03cd\u03c4\u03b7\u03c2 \u03b5\u1f36\u03bd\u03b1\u03af \u03c4\u03b9 \u03b4\u03c5\u03bd\u03b1\u03c4\u03cc\u03bd; \u03b5\u1f34\u03c4\u03b5 \u03b3\u1f70\u03c1 \u1f10\u03c6\u03af\u03b5\u03c4\u03b1\u03b9 \u03ba\u1f00\u03ba\u03b5\u03af\u03bd\u03bf\u03c5, \u03c0\u1ff6\u03c2 \u03c4\u03bf\u1fe6 \u1f00\u03b3\u03b1\u03b8\u03bf\u1fe6 \u03bc\u03ac\u03bb\u03b9\u03c3\u03c4\u03b1; \u03b5\u1f34\u03c4\u03b5 \u03bc\u1f74 \u1f10\u03c6\u03af\u03b5\u03c4\u03b1\u03b9, \u03c0\u1ff6\u03c2 \u03c4\u1fc6\u03c2 \u03c0\u03ac\u03bd\u03c4\u03c9\u03bd \u03b1\u1f30\u03c4\u03af\u03b1\u03c2 \u03bf\u1f50\u03ba \u1f10\u03c6\u03af\u03b5\u03c4\u03b1\u03b9, \u03c0\u03c1\u03bf\u03b5\u03bb\u03b8\u03cc\u03bd\u03c4\u03b1 \u1f00\u03c0\u1fbd \u03b1\u1f50\u03c4\u1fc6\u03c2; \u03b5\u1f30 \u03b4\u1f72 \u1f00\u03b3\u03b1\u03b8\u03cc\u03bd \u1f10\u03c3\u03c4\u03b9\u03bd, \u1f00\u03c6\u1fbd \u03bf\u1f57 \u03c0\u03ac\u03bd\u03c4\u03b1 \u1f10\u03be\u03ae\u03c1\u03c4\u03b7\u03c4\u03b1\u03b9 \u03c4\u1f70 \u1f44\u03bd\u03c4\u03b1, \u1f00\u03c1\u03c7\u1f74 \u03ba\u03b1\u1f76 \u03b1\u1f30\u03c4\u03af\u03b1 \u03c0\u03c1\u03c9\u03c4\u03af\u03c3\u03c4\u03b7 \u03c4\u1ff6\u03bd \u03c0\u03ac\u03bd\u03c4\u03c9\u03bd \u1f10\u03c3\u03c4\u1f76 \u03c4\u1f00\u03b3\u03b1\u03b8\u03cc\u03bd.")
 B.dG8=new A.i("bbcde8ba0456d5f9e47f8aa862feb6032c84bf845f81459c2e1e9b30dc3ad76c","p. 92, ll. 1\u20134","\u039a\u03b1\u1f76 \u03b4\u1f74 \u03ba\u03b1\u1f76 \u1f45\u03c3\u03c9\u03bd \u03bd\u03bf\u1fe6\u03c2 \u03b1\u1f34\u03c4\u03b9\u03bf\u03c2, \u03ba\u03b1\u1f76 \u03c4\u1f78 \u1f00\u03b3\u03b1\u03b8\u1f78\u03bd \u03b1\u1f34\u03c4\u03b9\u03bf\u03bd\xb7 \u03bf\u1f50\u03ba \u1f14\u03bc\u03c0\u03b1\u03bb\u03b9\u03bd \u03b4\u03ad. \u03ba\u03b1\u1f76 \u03b3\u1f70\u03c1 \u03b1\u1f31 \u03c3\u03c4\u03b5\u03c1\u03ae\u03c3\u03b5\u03b9\u03c2 \u03c4\u1ff6\u03bd \u03b5\u1f30\u03b4\u1ff6\u03bd \u1f10\u03ba\u03b5\u1fd6\u03b8\u03b5\u03bd. \u03a0\u03ac\u03bd\u03c4\u03b1 \u03b3\u1f70\u03c1 \u1f10\u03ba\u03b5\u1fd6\u03b8\u03b5\u03bd\xb7 \u03bd\u03bf\u1fe6\u03c2 \u03b4\u1f72 \u03c3\u03c4\u03b5\u03c1\u03ae\u03c3\u03b5\u03c9\u03c2 \u1f51\u03c0\u03bf\u03c3\u03c4\u03ac\u03c4\u03b7\u03c2 \u03bf\u1f50\u03ba \u1f14\u03c3\u03c4\u03b9\u03bd, \u03b5\u1f36\u03b4\u03bf\u03c2 \u1f64\u03bd.")
 B.dGn=new A.i("deb10620b9012326aed549ff5fda3175184c56db2f8d0946fe4c4074f8187158","p. 256, ll. 1\u20132","\u0395\u1f30 \u03bf\u1f56\u03bd \u03ba\u03b1\u1f76 \u03c0\u03bb\u1fc6\u03b8\u03bf\u03c2 \u1f05\u03c0\u03b1\u03c2 \u03bd\u03bf\u1fe6\u03c2, \u1f00\u03bb\u03bb\u1fbd \u1f21\u03bd\u03c9\u03bc\u03ad\u03bd\u03bf\u03bd \u03c0\u03bb\u1fc6\u03b8\u03bf\u03c2\xb7 \u03c0\u03c1\u1f78 \u03b3\u1f70\u03c1 \u03c4\u03bf\u1fe6 \u03b4\u03b9\u1fc3\u03c1\u03b7\u03bc\u03ad\u03bd\u03bf\u03c5 \u03c3\u03c5\u03bd\u03b5\u03c0\u03c4\u03c5\u03b3\u03bc\u03ad\u03bd\u03bf\u03bd \u03ba\u03b1\u1f76 \u1f10\u03b3\u03b3\u03c5\u03c4\u03ad\u03c1\u03c9 \u03c4\u03bf\u1fe6 \u1f11\u03bd\u03cc\u03c2.")
-B.a2E=new A.w(B.ctl,[B.dEH,B.dG8,B.dGn],t.Lr)
+B.a2E=new A.w(B.ctk,[B.dEH,B.dG8,B.dGn],t.Lr)
 B.cEJ={"001":0,"002":1,"005":2}
 B.bBs=s(["1","2","3","3a","4","4a","4b"],t.s)
 B.bbL=s(["1","6","8","10","11","15a","15b","21"],t.s)
@@ -311131,7 +311131,7 @@ B.cBD={he:0,heb:1}
 B.cgV=new A.w(B.cBD,["hbo","hbo"],t.w)
 B.cCK={mdz:0,fragmentarium:1,"fragmentarium-leuven":2,"fragmentarium-ghent":3,"fragmentarium-leipzig":4}
 B.csz={"api.digitale-sammlungen.de":0}
-B.fjT=new A.a1(B.csz,1,t.M)
+B.fjS=new A.a1(B.csz,1,t.M)
 B.cE9={"fragmentarium.ms":0}
 B.fnw=new A.a1(B.cE9,1,t.M)
 B.czQ={"fragmentarium.ms":0,"lib.is":1}
@@ -311140,7 +311140,7 @@ B.cC4={"fragmentarium.ms":0,"adore.ugent.be":1}
 B.fie=new A.a1(B.cC4,2,t.M)
 B.cyx={"fragmentarium.ms":0,"iiif.ub.uni-leipzig.de":1}
 B.fhT=new A.a1(B.cyx,2,t.M)
-B.a2H=new A.w(B.cCK,[B.fjT,B.fnw,B.fja,B.fie,B.fhT],t.IZ)
+B.a2H=new A.w(B.cCK,[B.fjS,B.fnw,B.fja,B.fie,B.fhT],t.IZ)
 B.ch3=new A.k([84,"ADJ",85,"ADP",86,"ADV",87,"AUX",88,"CONJ",89,"CCONJ",90,"DET",91,"INTJ",92,"NOUN",93,"NUM",94,"PART",95,"PRON",96,"PROPN",97,"PUNCT",98,"SCONJ",99,"SYM",100,"VERB",101,"X",102,"EOL",103,"SPACE"],t.u)
 B.a42={"1":0,"2":1,"3":2,"4":3,"5":4,"6":5,"7":6,"8":7,"9":8,"10":9,"11":10,"12":11,"13":12,"14":13,"15":14}
 B.chq=new A.w(B.a42,["dans une seule tradition","dans plusieurs traditions qui suivent une m\xeame interpr\xe9tation","plusieurs formes issues d\u2019une forme plus ancienne","texte simplifi\xe9","assimil\xe9 \xe0 un passage parall\xe8le","adapt\xe9 en traduisant","modifi\xe9 pour interpr\xe9ter","langue mal comprise","histoire mal comprise","omission accidentelle","r\xe9p\xe9tition accidentelle","autre erreur de scribe","deux le\xe7ons r\xe9unies","conjecture","texte inexplicable"],t.w)
@@ -311213,15 +311213,15 @@ B.fll=new A.a1(B.cuK,1,t.M)
 B.crP={"\u0642\u064e\u0648\u0652\u0644":0}
 B.fjx=new A.a1(B.crP,1,t.M)
 B.cAZ={"\u0644\u064e\u0639\u0652\u0628":0}
-B.fkl=new A.a1(B.cAZ,1,t.M)
+B.fkk=new A.a1(B.cAZ,1,t.M)
 B.cA3={"\u0634\u064f\u0631\u0652\u0628":0}
-B.fk4=new A.a1(B.cA3,1,t.M)
+B.fk3=new A.a1(B.cA3,1,t.M)
 B.cE5={"\u062e\u064f\u0631\u064f\u0648\u062c":0}
-B.fk3=new A.a1(B.cE5,1,t.M)
+B.fk2=new A.a1(B.cE5,1,t.M)
 B.cvT={"\u062f\u064f\u062e\u064f\u0648\u0644":0}
-B.fkU=new A.a1(B.cvT,1,t.M)
+B.fkT=new A.a1(B.cvT,1,t.M)
 B.cxr={"\u0639\u0650\u062f\u064e\u0629":0}
-B.fkR=new A.a1(B.cxr,1,t.M)
+B.fkQ=new A.a1(B.cxr,1,t.M)
 B.cDp={"\u0631\u064e\u0645\u0652\u064a":0,"\u0631\u0650\u0645\u064e\u0627\u064a\u064e\u0629":1}
 B.fi5=new A.a1(B.cDp,2,t.M)
 B.cFm={"\u0633\u064e\u0639\u0652\u064a":0}
@@ -311237,9 +311237,9 @@ B.fhx=new A.a1(B.cwt,1,t.M)
 B.czq={"\u0639\u064e\u0648\u0652\u062f":0}
 B.fmt=new A.a1(B.czq,1,t.M)
 B.cqj={"\u0628\u064e\u064a\u0652\u0639":0}
-B.fko=new A.a1(B.cqj,1,t.M)
+B.fkn=new A.a1(B.cqj,1,t.M)
 B.cCe={"\u0646\u064e\u0648\u0652\u0645":0}
-B.fks=new A.a1(B.cCe,1,t.M)
+B.fkr=new A.a1(B.cCe,1,t.M)
 B.ctB={"\u0645\u064e\u062c\u0650\u064a\u0621":0}
 B.fnv=new A.a1(B.ctB,1,t.M)
 B.cwe={"\u0639\u0650\u0644\u0652\u0645":0}
@@ -311249,11 +311249,11 @@ B.fiF=new A.a1(B.cCf,2,t.M)
 B.cwD={"\u062c\u064f\u0644\u064f\u0648\u0633":0}
 B.fmM=new A.a1(B.cwD,1,t.M)
 B.czN={"\u0630\u064e\u0647\u064e\u0627\u0628":0}
-B.fkT=new A.a1(B.czN,1,t.M)
+B.fkS=new A.a1(B.czN,1,t.M)
 B.cDR={"\u0634\u064e\u062f\u0651":0}
 B.fm1=new A.a1(B.cDR,1,t.M)
 B.czi={"\u0645\u064e\u062f\u0651":0}
-B.fjV=new A.a1(B.czi,1,t.M)
+B.fjU=new A.a1(B.czi,1,t.M)
 B.cCs={"\u0648\u0650\u0642\u064e\u0627\u064a\u064e\u0629":0}
 B.fi2=new A.a1(B.cCs,1,t.M)
 B.cym={"\u0635\u064e\u064a\u0652\u0631\u064f\u0648\u0631\u064e\u0629":0}
@@ -311261,9 +311261,9 @@ B.fhM=new A.a1(B.cym,1,t.M)
 B.cqn={"\u0639\u064e\u0645\u064e\u0644":0}
 B.fjh=new A.a1(B.cqn,1,t.M)
 B.cCS={"\u0639\u0650\u0628\u064e\u0627\u062f\u064e\u0629":0}
-B.fkv=new A.a1(B.cCS,1,t.M)
+B.fku=new A.a1(B.cCS,1,t.M)
 B.cv3={"\u0633\u064e\u0645\u0652\u0639":0,"\u0633\u064e\u0645\u064e\u0627\u0639":1}
-B.fjM=new A.a1(B.cv3,2,t.M)
+B.fjL=new A.a1(B.cv3,2,t.M)
 B.cF4={"\u0633\u064f\u0624\u064e\u0627\u0644":0}
 B.fl9=new A.a1(B.cF4,1,t.M)
 B.czj={"\u062d\u0650\u0641\u0652\u0638":0}
@@ -311271,23 +311271,23 @@ B.fme=new A.a1(B.czj,1,t.M)
 B.cqZ={"\u0631\u064f\u0643\u064f\u0648\u0639":0}
 B.fjr=new A.a1(B.cqZ,1,t.M)
 B.cqh={"\u062d\u064e\u062c\u0651":0}
-B.fk8=new A.a1(B.cqh,1,t.M)
+B.fk7=new A.a1(B.cqh,1,t.M)
 B.cvF={"\u0639\u064e\u064a\u0652\u0634":0}
 B.flj=new A.a1(B.cvF,1,t.M)
 B.cz_={"\u0645\u064e\u0648\u0652\u062a":0}
-B.fkV=new A.a1(B.cz_,1,t.M)
+B.fkU=new A.a1(B.cz_,1,t.M)
 B.cDX={"\u062d\u064e\u0645\u0652\u0644":0}
-B.fkD=new A.a1(B.cDX,1,t.M)
+B.fkC=new A.a1(B.cDX,1,t.M)
 B.cx0={"\u0646\u064e\u0638\u064e\u0631":0}
 B.flb=new A.a1(B.cx0,1,t.M)
 B.cv8={"\u0633\u064f\u0643\u0652\u0646\u064e\u0649":0,"\u0633\u064f\u0643\u064f\u0648\u0646":1}
-B.fki=new A.a1(B.cv8,2,t.M)
+B.fkh=new A.a1(B.cv8,2,t.M)
 B.cvs={"\u0646\u064e\u0635\u0652\u0631":0}
 B.fmZ=new A.a1(B.cvs,1,t.M)
 B.cB2={"\u0645\u064e\u063a\u0652\u0641\u0650\u0631\u064e\u0629":0,"\u063a\u064f\u0641\u0652\u0631\u064e\u0627\u0646":1}
 B.fiA=new A.a1(B.cB2,2,t.M)
 B.cDa={"\u062e\u064e\u0644\u0652\u0642":0}
-B.fjW=new A.a1(B.cDa,1,t.M)
+B.fjV=new A.a1(B.cDa,1,t.M)
 B.cuG={"\u0631\u064f\u062c\u064f\u0648\u0639":0}
 B.fmj=new A.a1(B.cuG,1,t.M)
 B.cCB={"\u0646\u064f\u0632\u064f\u0648\u0644":0}
@@ -311302,7 +311302,7 @@ B.cGa={"\u0637\u064e\u0644\u064e\u0628":0}
 B.fii=new A.a1(B.cGa,1,t.M)
 B.cA7={"\u0648\u064f\u0635\u064f\u0648\u0644":0}
 B.fmK=new A.a1(B.cA7,1,t.M)
-B.cid=new A.k([B.db8,B.fll,B.dpo,B.fjx,B.dmR,B.fkl,B.dkK,B.fk4,B.diE,B.fk3,B.d8m,B.fkU,B.drv,B.fkR,B.dss,B.fi5,B.dkf,B.fjj,B.dmz,B.fhz,B.dpG,B.flc,B.drR,B.fma,B.deX,B.fhx,B.d_j,B.fmt,B.drc,B.fko,B.doo,B.fks,B.cNL,B.fnv,B.doD,B.fiU,B.dgz,B.fiF,B.dl0,B.fmM,B.dkA,B.fkT,B.dmI,B.fm1,B.dlp,B.fjV,B.dkt,B.fi2,B.dop,B.fhM,B.diy,B.fjh,B.dmg,B.fkv,B.dkg,B.fjM,B.df_,B.fl9,B.ds7,B.fme,B.dqa,B.fjr,B.dlP,B.fk8,B.dsp,B.flj,B.dl4,B.fkV,B.drJ,B.fkD,B.d_m,B.flb,B.dlh,B.fki,B.db3,B.fmZ,B.dnu,B.fiA,B.dlA,B.fjW,B.dp1,B.fmj,B.dl9,B.fj3,B.dqt,B.flA,B.dkc,B.fmm,B.dnU,B.flD,B.doZ,B.fii,B.dng,B.fmK],A.at("k<+(c,c),bx<c>>"))
+B.cid=new A.k([B.db8,B.fll,B.dpo,B.fjx,B.dmR,B.fkk,B.dkK,B.fk3,B.diE,B.fk2,B.d8m,B.fkT,B.drv,B.fkQ,B.dss,B.fi5,B.dkf,B.fjj,B.dmz,B.fhz,B.dpG,B.flc,B.drR,B.fma,B.deX,B.fhx,B.d_j,B.fmt,B.drc,B.fkn,B.doo,B.fkr,B.cNL,B.fnv,B.doD,B.fiU,B.dgz,B.fiF,B.dl0,B.fmM,B.dkA,B.fkS,B.dmI,B.fm1,B.dlp,B.fjU,B.dkt,B.fi2,B.dop,B.fhM,B.diy,B.fjh,B.dmg,B.fku,B.dkg,B.fjL,B.df_,B.fl9,B.ds7,B.fme,B.dqa,B.fjr,B.dlP,B.fk7,B.dsp,B.flj,B.dl4,B.fkU,B.drJ,B.fkC,B.d_m,B.flb,B.dlh,B.fkh,B.db3,B.fmZ,B.dnu,B.fiA,B.dlA,B.fjV,B.dp1,B.fmj,B.dl9,B.fj3,B.dqt,B.flA,B.dkc,B.fmm,B.dnU,B.flD,B.doZ,B.fii,B.dng,B.fmK],A.at("k<+(c,c),bx<c>>"))
 B.cGW={"0":0,"1":1,"2":2,"3":3,"4":4,"5":5,"6":6,"7":7,"8":8,"9":9,"+":10,"-":11,n:12,m:13,"\u2032":14," ":15}
 B.cj4=new A.w(B.cGW,["\u2070","\xb9","\xb2","\xb3","\u2074","\u2075","\u2076","\u2077","\u2078","\u2079","\u207a","\u207b","\u207f","\u1d50","\u2032"," "],t.w)
 B.cyF={I:0,S:1,O:2,M:3,D:4,N:5,P:6}
@@ -311619,8 +311619,8 @@ B.cuA={Heraclea:0,monk:1}
 B.bNu=new A.w(B.cuA,["Theodore of Heraclea","Theodore the Monk"],t.w)
 B.ctT={Emesa:0}
 B.bZi=new A.w(B.ctT,["Eusebius of Emesa"],t.w)
-B.cts={Damascus:0}
-B.c1A=new A.w(B.cts,["John of Damascus"],t.w)
+B.ctr={Damascus:0}
+B.c1A=new A.w(B.ctr,["John of Damascus"],t.w)
 B.cv2={Jerusalem:0}
 B.bSB=new A.w(B.cv2,["Cyril of Jerusalem"],t.w)
 B.cwa={Nyssa:0,Nazianzus:1}
@@ -311682,10 +311682,10 @@ B.coC=new A.k([B.dp6,B.e6c,B.dp8,B.e70,B.dp9,B.e6X],t.Hs)
 B.cAL={BU:0,DD:1,FX:2,TP:3,YD:4,ZR:5}
 B.ie=new A.w(B.cAL,["MM","DE","FR","TL","YE","CD"],t.w)
 B.cEX={hebrew:0,arabic:1,greek:2}
-B.fjU=new A.dB([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t.Ih)
-B.fjX=new A.dB([1611,1612,1613,1614,1615,1616,1617,1618,1648],t.Ih)
-B.fkJ=new A.dB([768,769,776,787,788,834,837],t.Ih)
-B.w9=new A.w(B.cEX,[B.fjU,B.fjX,B.fkJ],A.at("w<c,bx<d>>"))
+B.fjT=new A.dB([1456,1457,1458,1459,1460,1461,1462,1463,1464,1465,1466,1467,1468,1473,1474,1479],t.Ih)
+B.fjW=new A.dB([1611,1612,1613,1614,1615,1616,1617,1618,1648],t.Ih)
+B.fkI=new A.dB([768,769,776,787,788,834,837],t.Ih)
+B.w9=new A.w(B.cEX,[B.fjT,B.fjW,B.fkI],A.at("w<c,bx<d>>"))
 B.cCR={"null-character":0,"invalid-codepoint":1,"incorrectly-placed-solidus":2,"incorrect-cr-newline-entity":3,"illegal-windows-1252-entity":4,"cant-convert-numeric-entity":5,"illegal-codepoint-for-numeric-entity":6,"numeric-entity-without-semicolon":7,"expected-numeric-entity-but-got-eof":8,"expected-numeric-entity":9,"named-entity-without-semicolon":10,"expected-named-entity":11,"attributes-in-end-tag":12,"self-closing-flag-on-end-tag":13,"expected-tag-name-but-got-right-bracket":14,"expected-tag-name-but-got-question-mark":15,"expected-tag-name":16,[u.gF]:17,"expected-closing-tag-but-got-eof":18,"expected-closing-tag-but-got-char":19,"eof-in-tag-name":20,"expected-attribute-name-but-got-eof":21,"eof-in-attribute-name":22,"invalid-character-in-attribute-name":23,"duplicate-attribute":24,"expected-end-of-tag-name-but-got-eof":25,"expected-attribute-value-but-got-eof":26,[u.mU]:27,"equals-in-unquoted-attribute-value":28,[u.m6]:29,"invalid-character-after-attribute-name":30,[u.fP]:31,"unexpected-EOF-after-attribute-value":32,"eof-in-attribute-value-double-quote":33,"eof-in-attribute-value-single-quote":34,"eof-in-attribute-value-no-quotes":35,"unexpected-EOF-after-solidus-in-tag":36,[u.a8]:37,"expected-dashes-or-doctype":38,[u.ja]:39,"unexpected-space-after-double-dash-in-comment":40,"incorrect-comment":41,"eof-in-comment":42,"eof-in-comment-end-dash":43,[u.jb]:44,"eof-in-comment-double-dash":45,"eof-in-comment-end-space-state":46,"eof-in-comment-end-bang-state":47,"unexpected-char-in-comment":48,"need-space-after-doctype":49,[u.dF]:50,"expected-doctype-name-but-got-eof":51,"eof-in-doctype-name":52,"eof-in-doctype":53,[u.db]:54,"unexpected-end-of-doctype":55,"unexpected-char-in-doctype":56,"eof-in-innerhtml":57,"unexpected-doctype":58,"non-html-root":59,"expected-doctype-but-got-eof":60,"unknown-doctype":61,"expected-doctype-but-got-chars":62,"expected-doctype-but-got-start-tag":63,"expected-doctype-but-got-end-tag":64,"end-tag-after-implied-root":65,"expected-named-closing-tag-but-got-eof":66,"two-heads-are-not-better-than-one":67,"unexpected-end-tag":68,"unexpected-start-tag-out-of-my-head":69,"unexpected-start-tag":70,"missing-end-tag":71,"missing-end-tags":72,"unexpected-start-tag-implies-end-tag":73,"unexpected-start-tag-treated-as":74,"deprecated-tag":75,"unexpected-start-tag-ignored":76,"expected-one-end-tag-but-got-another":77,"end-tag-too-early":78,"end-tag-too-early-named":79,"end-tag-too-early-ignored":80,"adoption-agency-1.1":81,"adoption-agency-1.2":82,"adoption-agency-1.3":83,"unexpected-end-tag-treated-as":84,"no-end-tag":85,"unexpected-implied-end-tag-in-table":86,"unexpected-implied-end-tag-in-table-body":87,"unexpected-char-implies-table-voodoo":88,"unexpected-hidden-input-in-table":89,"unexpected-form-in-table":90,[u.mT]:91,"unexpected-end-tag-implies-table-voodoo":92,"unexpected-cell-in-table-body":93,"unexpected-cell-end-tag":94,"unexpected-end-tag-in-table-body":95,"unexpected-implied-end-tag-in-table-row":96,"unexpected-end-tag-in-table-row":97,"unexpected-select-in-select":98,"unexpected-input-in-select":99,"unexpected-start-tag-in-select":100,"unexpected-end-tag-in-select":101,[u.it]:102,[u.h7]:103,"unexpected-char-after-body":104,"unexpected-start-tag-after-body":105,"unexpected-end-tag-after-body":106,"unexpected-char-in-frameset":107,"unexpected-start-tag-in-frameset":108,[u.pp]:109,"unexpected-end-tag-in-frameset":110,"unexpected-char-after-frameset":111,"unexpected-start-tag-after-frameset":112,"unexpected-end-tag-after-frameset":113,"unexpected-end-tag-after-body-innerhtml":114,"expected-eof-but-got-char":115,"expected-eof-but-got-start-tag":116,"expected-eof-but-got-end-tag":117,"eof-in-table":118,"eof-in-select":119,"eof-in-frameset":120,"eof-in-script-in-script":121,"eof-in-foreign-lands":122,"non-void-element-with-trailing-solidus":123,[u.n0]:124,"unexpected-end-tag-before-html":125,"undefined-error":126}
 B.a3t=new A.w(B.cCR,["Null character in input stream, replaced with U+FFFD.","Invalid codepoint in stream.","Solidus (/) incorrectly placed in tag.","Incorrect CR newline entity, replaced with LF.","Entity used with illegal number (windows-1252 reference).","Numeric entity couldn't be converted to character (codepoint U+%(charAsInt)08x).","Numeric entity represents an illegal codepoint: U+%(charAsInt)08x.","Numeric entity didn't end with ';'.","Numeric entity expected. Got end of file instead.","Numeric entity expected but none found.","Named entity didn't end with ';'.","Named entity expected. Got none.","End tag contains unexpected attributes.","End tag contains unexpected self-closing flag.","Expected tag name. Got '>' instead.","Expected tag name. Got '?' instead. (HTML doesn't support processing instructions.)","Expected tag name. Got something else instead","Expected closing tag. Got '>' instead. Ignoring '</>'.","Expected closing tag. Unexpected end of file.","Expected closing tag. Unexpected character '%(data)s' found.","Unexpected end of file in the tag name.","Unexpected end of file. Expected attribute name instead.","Unexpected end of file in attribute name.","Invalid character in attribute name","Dropped duplicate attribute on tag.","Unexpected end of file. Expected = or end of tag.","Unexpected end of file. Expected attribute value.","Expected attribute value. Got '>' instead.","Unexpected = in unquoted attribute","Unexpected character in unquoted attribute","Unexpected character after attribute name.","Unexpected character after attribute value.","Unexpected end of file after attribute value.",'Unexpected end of file in attribute value (".',"Unexpected end of file in attribute value (').","Unexpected end of file in attribute value.","Unexpected end of file in tag. Expected >","Unexpected character after / in tag. Expected >","Expected '--' or 'DOCTYPE'. Not found.","Unexpected ! after -- in comment","Unexpected space after -- in comment","Incorrect comment.","Unexpected end of file in comment.","Unexpected end of file in comment (-)","Unexpected '-' after '--' found in comment.","Unexpected end of file in comment (--).","Unexpected end of file in comment.","Unexpected end of file in comment.","Unexpected character in comment found.","No space after literal string 'DOCTYPE'.","Unexpected > character. Expected DOCTYPE name.","Unexpected end of file. Expected DOCTYPE name.","Unexpected end of file in DOCTYPE name.","Unexpected end of file in DOCTYPE.","Expected space or '>'. Got '%(data)s'","Unexpected end of DOCTYPE.","Unexpected character in DOCTYPE.","XXX innerHTML EOF","Unexpected DOCTYPE. Ignored.","html needs to be the first start tag.","Unexpected End of file. Expected DOCTYPE.","Erroneous DOCTYPE.","Unexpected non-space characters. Expected DOCTYPE.","Unexpected start tag (%(name)s). Expected DOCTYPE.","Unexpected end tag (%(name)s). Expected DOCTYPE.","Unexpected end tag (%(name)s) after the (implied) root element.","Unexpected end of file. Expected end tag (%(name)s).","Unexpected start tag head in existing head. Ignored.","Unexpected end tag (%(name)s). Ignored.","Unexpected start tag (%(name)s) that can be in head. Moved.","Unexpected start tag (%(name)s).","Missing end tag (%(name)s).","Missing end tags (%(name)s).","Unexpected start tag (%(startName)s) implies end tag (%(endName)s).","Unexpected start tag (%(originalName)s). Treated as %(newName)s.","Unexpected start tag %(name)s. Don't use it!","Unexpected start tag %(name)s. Ignored.","Unexpected end tag (%(gotName)s). Missing end tag (%(expectedName)s).","End tag (%(name)s) seen too early. Expected other end tag.","Unexpected end tag (%(gotName)s). Expected end tag (%(expectedName)s).","End tag (%(name)s) seen too early. Ignored.","End tag (%(name)s) violates step 1, paragraph 1 of the adoption agency algorithm.","End tag (%(name)s) violates step 1, paragraph 2 of the adoption agency algorithm.","End tag (%(name)s) violates step 1, paragraph 3 of the adoption agency algorithm.","Unexpected end tag (%(originalName)s). Treated as %(newName)s.","This element (%(name)s) has no end tag.","Unexpected implied end tag (%(name)s) in the table phase.","Unexpected implied end tag (%(name)s) in the table body phase.","Unexpected non-space characters in table context caused voodoo mode.","Unexpected input with type hidden in table context.","Unexpected form in table context.","Unexpected start tag (%(name)s) in table context caused voodoo mode.","Unexpected end tag (%(name)s) in table context caused voodoo mode.","Unexpected table cell start tag (%(name)s) in the table body phase.","Got table cell end tag (%(name)s) while required end tags are missing.","Unexpected end tag (%(name)s) in the table body phase. Ignored.","Unexpected implied end tag (%(name)s) in the table row phase.","Unexpected end tag (%(name)s) in the table row phase. Ignored.","Unexpected select start tag in the select phase treated as select end tag.","Unexpected input start tag in the select phase.","Unexpected start tag token (%(name)s in the select phase. Ignored.","Unexpected end tag (%(name)s) in the select phase. Ignored.","Unexpected table element start tag (%(name)s) in the select in table phase.","Unexpected table element end tag (%(name)s) in the select in table phase.","Unexpected non-space characters in the after body phase.","Unexpected start tag token (%(name)s) in the after body phase.","Unexpected end tag token (%(name)s) in the after body phase.","Unexpected characters in the frameset phase. Characters ignored.","Unexpected start tag token (%(name)s) in the frameset phase. Ignored.","Unexpected end tag token (frameset) in the frameset phase (innerHTML).","Unexpected end tag token (%(name)s) in the frameset phase. Ignored.","Unexpected non-space characters in the after frameset phase. Ignored.","Unexpected start tag (%(name)s) in the after frameset phase. Ignored.","Unexpected end tag (%(name)s) in the after frameset phase. Ignored.","Unexpected end tag after body(innerHtml)","Unexpected non-space characters. Expected end of file.","Unexpected start tag (%(name)s). Expected end of file.","Unexpected end tag (%(name)s). Expected end of file.","Unexpected end of file. Expected table content.","Unexpected end of file. Expected select content.","Unexpected end of file. Expected frameset content.","Unexpected end of file. Expected script content.","Unexpected end of file. Expected foreign content","Trailing solidus not allowed on element %(name)s","Element %(name)s not allowed in a non-html context","Unexpected end tag (%(name)s) before html.","Undefined error (this sucks and should be fixed)"],t.w)
 B.crd={abbrev_mark:0,long_s:1,ligature:2,stray_script:3,hyphen_seam:4,capital_v:5}
@@ -312566,8 +312566,8 @@ B.cGu={ich:0,du:1,wir:2,ihr:3,sie:4,die:5,das:6,"da\xdf":7,und:8,oder:9,aber:10,
 B.fhV=new A.a1(B.cGu,17,t.M)
 B.crc={"archive.org":0}
 B.fhW=new A.a1(B.crc,1,t.M)
-B.ctp={absque:0,abusque:1,adaeque:2,adusque:3,aeque:4,antique:5,atque:6,circumundique:7,conseque:8,cuicumque:9,cuique:10,cuiuscumque:11,cuiusque:12,cumque:13,cunque:14,denique:15,deque:16,donique:17,hucusque:18,inique:19,inseque:20,itaque:21,longinque:22,namque:23,neque:24,oblique:25,peraeque:26,pleraeque:27,pleramque:28,pleraque:29,plerarumque:30,plerasque:31,plerique:32,plerisque:33,pleroque:34,plerorumque:35,plerosque:36,plerumque:37,plerusque:38,praecoque:39,propinque:40,quacumque:41,quaecumque:42,quaeque:43,qualiscumque:44,quamcumque:45,quamque:46,quandocumque:47,quandoque:48,quantuluscumque:49,quantumcumque:50,quantuscumque:51,quaque:52,quarumcumque:53,quarumque:54,quascumque:55,quasque:56,quemcumque:57,quemque:58,quibuscumque:59,quibusque:60,quicque:61,quicumque:62,quidcumque:63,quidque:64,quinque:65,quique:66,quisque:67,quocumque:68,quodcumque:69,quodque:70,quomodocumque:71,quomque:72,quoque:73,quorumcumque:74,quorumque:75,quoscumque:76,quosque:77,quotacumque:78,quotcumque:79,quotienscumque:80,quotiensque:81,quotusquisque:82,quousque:83,relinque:84,simulatque:85,torque:86,ubicumque:87,ubique:88,unamquamque:89,unaquaeque:90,unaquaque:91,undecumque:92,undique:93,unicuique:94,uniuscuiusque:95,unoquoque:96,unumquemque:97,unumquidque:98,unumquodque:99,unusquisque:100,usque:101,usquequaque:102,utcumque:103,utercumque:104,uterque:105,utique:106,utraeque:107,utramque:108,utraque:109,utrarumque:110,utrasque:111,utrimque:112,utrique:113,utrisque:114,utriusque:115,utrobique:116,utroque:117,utrorumque:118,utrosque:119,utrubique:120,utrumque:121}
-B.fhX=new A.a1(B.ctp,122,t.M)
+B.cto={absque:0,abusque:1,adaeque:2,adusque:3,aeque:4,antique:5,atque:6,circumundique:7,conseque:8,cuicumque:9,cuique:10,cuiuscumque:11,cuiusque:12,cumque:13,cunque:14,denique:15,deque:16,donique:17,hucusque:18,inique:19,inseque:20,itaque:21,longinque:22,namque:23,neque:24,oblique:25,peraeque:26,pleraeque:27,pleramque:28,pleraque:29,plerarumque:30,plerasque:31,plerique:32,plerisque:33,pleroque:34,plerorumque:35,plerosque:36,plerumque:37,plerusque:38,praecoque:39,propinque:40,quacumque:41,quaecumque:42,quaeque:43,qualiscumque:44,quamcumque:45,quamque:46,quandocumque:47,quandoque:48,quantuluscumque:49,quantumcumque:50,quantuscumque:51,quaque:52,quarumcumque:53,quarumque:54,quascumque:55,quasque:56,quemcumque:57,quemque:58,quibuscumque:59,quibusque:60,quicque:61,quicumque:62,quidcumque:63,quidque:64,quinque:65,quique:66,quisque:67,quocumque:68,quodcumque:69,quodque:70,quomodocumque:71,quomque:72,quoque:73,quorumcumque:74,quorumque:75,quoscumque:76,quosque:77,quotacumque:78,quotcumque:79,quotienscumque:80,quotiensque:81,quotusquisque:82,quousque:83,relinque:84,simulatque:85,torque:86,ubicumque:87,ubique:88,unamquamque:89,unaquaeque:90,unaquaque:91,undecumque:92,undique:93,unicuique:94,uniuscuiusque:95,unoquoque:96,unumquemque:97,unumquidque:98,unumquodque:99,unusquisque:100,usque:101,usquequaque:102,utcumque:103,utercumque:104,uterque:105,utique:106,utraeque:107,utramque:108,utraque:109,utrarumque:110,utrasque:111,utrimque:112,utrique:113,utrisque:114,utriusque:115,utrobique:116,utroque:117,utrorumque:118,utrosque:119,utrubique:120,utrumque:121}
+B.fhX=new A.a1(B.cto,122,t.M)
 B.czB={ar:0,la:1}
 B.fhY=new A.a1(B.czB,2,t.M)
 B.fhZ=new A.dB([B.iw],t.Jn)
@@ -312633,8 +312633,8 @@ B.cFr={FRT:0,BAK:1,OTH:2,INT:3,CNC:4,GLO:5,TDX:6,NDX:7,XXA:8,XXB:9,XXC:10,XXD:11
 B.fir=new A.a1(B.cFr,15,t.M)
 B.cwI={admiror:0,adulor:1,aerumnor:2,aemulor:3,altercor:4,amplector:5,ancillor:6,arbitror:7,architector:8,assentor:9,auspicor:10,auxilior:11,auocor:12,bacchor:13,calumnior:14,causor:15,celor:16,cogitor:17,comitor:18,commentor:19,comminiscor:20,comprecor:21,conor:22,contemplor:23,conuiuor:24,criminor:25,cunctor:26,demiror:27,depopulor:28,deprecor:29,detestor:30,dignor:31,dominor:32,eluctor:33,emulor:34,epulor:35,exhereditor:36,exsecror:37,fabricor:38,fabulor:39,faneror:40,for:41,frustror:42,furor:43,glorior:44,gratulor:45,hortor:46,hospitior:47,imitor:48,immoror:49,imprecor:50,indignor:51,insidior:52,interpretor:53,iocor:54,irascor:55,laetor:56,lamentor:57,latrocinor:58,luctor:59,machinor:60,meditor:61,mercor:62,metor:63,minitor:64,minor:65,miror:66,misereor:67,moderor:68,modulor:69,moror:70,mutuor:71,negotior:72,nidulor:73,nugor:74,obstetricor:75,obtrector:76,ominor:77,opinor:78,oscitor:79,osculor:80,pabulor:81,palor:82,parasitor:83,peregrinor:84,periclitor:85,philosophor:86,pigneror:87,populor:88,praedor:89,precor:90,prosternor:91,ratiocinor:92,rimor:93,rusticor:94,sciscitor:95,scrutor:96,sector:97,sermocinor:98,solor:99,spatior:100,speculor:101,stipulor:102,stomachor:103,suffragor:104,suspicor:105,testificor:106,testor:107,tumultuor:108,tutor:109,uador:110,uagor:111,ueneror:112,uersor:113,uociferor:114,confiteor:115,fateor:116,liceor:117,mereor:118,polliceor:119,profiteor:120,reor:121,tueor:122,uereor:123,adipiscor:124,complector:125,consequor:126,defungor:127,egredior:128,eloquor:129,experior:130,fruor:131,fungor:132,gradior:133,labor:134,loquor:135,morior:136,nanciscor:137,nascor:138,nitor:139,obliuiscor:140,obsequor:141,paciscor:142,pascor:143,patior:144,perfruor:145,perfungor:146,persequor:147,plector:148,proficiscor:149,queror:150,reminiscor:151,reuertor:152,ringor:153,sequor:154,ulciscor:155,utor:156,uescor:157,assentior:158,blandior:159,largior:160,metior:161,molior:162,opperior:163,ordior:164,orior:165,partior:166,potior:167,sortior:168}
 B.fis=new A.a1(B.cwI,169,t.M)
-B.ct1={"..":0,first:1,last:2}
-B.fit=new A.a1(B.ct1,3,t.M)
+B.ct0={"..":0,first:1,last:2}
+B.fit=new A.a1(B.ct0,3,t.M)
 B.cFa={do:0,circumdo:1,pessumdo:2,venumdo:3,satisdo:4}
 B.fiu=new A.a1(B.cFa,5,t.M)
 B.cAe={columns:0,lines:1}
@@ -312671,8 +312671,8 @@ B.cFJ={toc:0,MSS:1}
 B.fiL=new A.a1(B.cFJ,2,t.M)
 B.cEd={"\u05d9":0,"\u05ea":1,"\u05e0":2,"\u05d0":3}
 B.fiM=new A.a1(B.cEd,4,t.M)
-B.ctb={"Summa logicae":0,"De nominum analogia":1,"De sphaera":2,"De motu supercaelestium":3}
-B.fiN=new A.a1(B.ctb,4,t.M)
+B.cta={"Summa logicae":0,"De nominum analogia":1,"De sphaera":2,"De motu supercaelestium":3}
+B.fiN=new A.a1(B.cta,4,t.M)
 B.cFz={a:0,ab:1,de:2,ex:3,e:4,in:5}
 B.abv=new A.a1(B.cFz,6,t.M)
 B.cB0={lexicon:0,forms:1,crossrefs:2}
@@ -312786,52 +312786,50 @@ B.fjB=new A.a1(B.cwY,3,t.M)
 B.fjC=new A.dB([null,"","primary"],A.at("dB<c?>"))
 B.cBu={ab:0,a:1,cum:2,de:3,ex:4,e:5,pro:6,sine:7}
 B.fjD=new A.a1(B.cBu,8,t.M)
-B.csU={"nlp-la-v3":0,"nlp-la-v3-distilled":1,"nlp-ar-v3":2,"nlp-ar-v3-distilled":3,"nlp-ar-v3-continued":4}
-B.fjF=new A.a1(B.csU,5,t.M)
 B.cA9={"\u062d\u0643\u064a":0,"\u0648\u062d\u0643\u064a":1,"\u0631\u0648\u064a":2,"\u0648\u0631\u0648\u064a":3,"\u0642\u064a\u0644":4,"\u0648\u0642\u064a\u0644":5}
-B.fjG=new A.a1(B.cA9,6,t.M)
+B.fjF=new A.a1(B.cA9,6,t.M)
 B.cyK={ex:0,is:1,ac:2,os:3,ga:4,mi:5,ru:6,ph:7,jo:8}
-B.fjH=new A.a1(B.cyK,9,t.M)
-B.ctm={"CC-BY-SA-3.0":0,"CC-BY-SA-3.0-US":1,"CC-BY-SA-4.0":2,"CC-BY-NC-3.0":3,"CC-BY-NC-4.0":4,"CC-BY-NC-SA-3.0":5,"CC-BY-NC-SA-4.0":6,"GPL-2.0-only":7,"GPL-2.0-or-later":8,"GPL-3.0-only":9,"GPL-3.0-or-later":10,"LGPL-2.1-only":11,"LGPL-3.0-only":12}
-B.fjI=new A.a1(B.ctm,13,t.M)
+B.fjG=new A.a1(B.cyK,9,t.M)
+B.ctl={"CC-BY-SA-3.0":0,"CC-BY-SA-3.0-US":1,"CC-BY-SA-4.0":2,"CC-BY-NC-3.0":3,"CC-BY-NC-4.0":4,"CC-BY-NC-SA-3.0":5,"CC-BY-NC-SA-4.0":6,"GPL-2.0-only":7,"GPL-2.0-or-later":8,"GPL-3.0-only":9,"GPL-3.0-or-later":10,"LGPL-2.1-only":11,"LGPL-3.0-only":12}
+B.fjH=new A.a1(B.ctl,13,t.M)
 B.cFl={sense:0,domain:1}
-B.fjK=new A.a1(B.cFl,2,t.M)
+B.fjJ=new A.a1(B.cFl,2,t.M)
 B.cyd={"m\xeame":0,"m\xeames":1,je:2,tu:3,il:4,elle:5,nous:6,vous:7,ils:8,elles:9,moi:10,toi:11,lui:12,leur:13,"l\xe0":14,ci:15}
-B.fjL=new A.a1(B.cyd,16,t.M)
+B.fjK=new A.a1(B.cyd,16,t.M)
 B.cqq={Ap:0,Cn:1,Mam:2,Ser:3,Sex:4,Sp:5,Ti:6,Tib:7,Kal:8,Id:9,Mr:10,Mrs:11,Messrs:12,Dr:13,St:14,vol:15,ch:16,cf:17,viz:18,Mme:19,Mgr:20,bzw:21,ca:22,Hl:23,hl:24,Hr:25,Fr:26,Nr:27,Bd:28,Kap:29,vgl:30,Vgl:31,sog:32,evtl:33,Prof:34}
-B.fjN=new A.a1(B.cqq,35,t.M)
+B.fjM=new A.a1(B.cqq,35,t.M)
 B.cBg={tribu:0,filii:1,filios:2,filiorum:3}
-B.fjO=new A.a1(B.cBg,4,t.M)
+B.fjN=new A.a1(B.cBg,4,t.M)
 B.cpO={oppido:0,urbe:1,ciuitate:2}
-B.fjP=new A.a1(B.cpO,3,t.M)
+B.fjO=new A.a1(B.cpO,3,t.M)
 B.cqt={div:0,p:1,l:2,lg:3,ab:4,sp:5,line:6,zone:7,surface:8,list:9,item:10,table:11,row:12,cell:13,body:14,text:15,group:16,front:17,back:18}
 B.abD=new A.a1(B.cqt,19,t.M)
 B.cBb={g:0,n:1}
-B.fjQ=new A.a1(B.cBb,2,t.M)
+B.fjP=new A.a1(B.cBb,2,t.M)
 B.cwZ={"archive.org":0,"commons.wikimedia.org":1}
-B.fjR=new A.a1(B.cwZ,2,t.M)
+B.fjQ=new A.a1(B.cwZ,2,t.M)
 B.cGq={refers:0,subject:1,frame:2,head:3}
 B.FQ=new A.a1(B.cGq,4,t.M)
 B.cE2={"-":0,"\u2013":1,"\u2014":2,"\u2205":3,"om.":4,"[om.]":5,"(om.)":6}
 B.FR=new A.a1(B.cE2,7,t.M)
 B.cBK={plain:0,tei:1,"tei-cited":2,alto:3,sefaria:4,gutenberg:5}
-B.fjS=new A.a1(B.cBK,6,t.M)
-B.fjY=new A.dB([B.b9,B.cQ,B.aA],t.MA)
+B.fjR=new A.a1(B.cBK,6,t.M)
+B.fjX=new A.dB([B.b9,B.cQ,B.aA],t.MA)
 B.csl={trans:0,translation:1,translationEquivalent:2}
-B.fjZ=new A.a1(B.csl,3,t.M)
-B.fk_=new A.dB(["","0","false","off","no"],A.at("dB<c>"))
+B.fjY=new A.a1(B.csl,3,t.M)
+B.fjZ=new A.dB(["","0","false","off","no"],A.at("dB<c>"))
 B.cv0={"=":0,'"':1,"\u3003":2,"\u2033":3}
 B.abF=new A.a1(B.cv0,4,t.M)
 B.cwq={speaker:0,head:1,note:2,anchor:3,pb:4,fw:5}
-B.fk0=new A.a1(B.cwq,6,t.M)
+B.fk_=new A.a1(B.cwq,6,t.M)
 B.cFg={"1ES":0,"3MA":1,"4MA":2,ODA:3,PSS:4,LJE:5,SUS:6,BEL:7,DanTh:8,SusTh:9,BelTh:10}
-B.fk1=new A.a1(B.cFg,11,t.M)
+B.fk0=new A.a1(B.cFg,11,t.M)
 B.cAT={"\u064a":0,"\u062a":1,"\u0646":2,"\u0627":3}
 B.abG=new A.a1(B.cAT,4,t.M)
 B.cFB={PL:0,PG:1,leaf:2}
 B.wT=new A.a1(B.cFB,3,t.M)
 B.cqB={"canvaskit.js":0}
-B.fk2=new A.a1(B.cqB,1,t.M)
+B.fk1=new A.a1(B.cqB,1,t.M)
 B.abH=new A.dB([B.lq],t.Jn)
 B.a96=new A.e("http://www.w3.org/1998/Math/MathML","mi")
 B.a9v=new A.e("http://www.w3.org/1998/Math/MathML","mo")
@@ -312840,119 +312838,121 @@ B.a94=new A.e("http://www.w3.org/1998/Math/MathML","ms")
 B.a9B=new A.e("http://www.w3.org/1998/Math/MathML","mtext")
 B.FS=new A.dB([B.a96,B.a9v,B.a9C,B.a94,B.a9B],t.W_)
 B.cx5={amod:0,det:1,nsubj:2,conj:3}
-B.fk5=new A.a1(B.cx5,4,t.M)
+B.fk4=new A.a1(B.cx5,4,t.M)
 B.cHl={"\u03c5\u1f31\u03bf\u1fe6 \u03c4\u03bf\u1fe6 \u03b8\u03b5\u03bf\u1fe6":0,"\u03b1\u1f50\u03c4\u1f78\u03bd \u03ba\u03b1\u1f76":1,"\u03ba\u03b1\u1f76 \u03c4\u03c1\u03ac\u03b3\u03c9\u03bd":2}
-B.fk6=new A.a1(B.cHl,3,t.M)
+B.fk5=new A.a1(B.cHl,3,t.M)
 B.cya={"lac.":0,"[lac.]":1,"(lac.)":2,"[...]":3,"[\u2026]":4,"illeg.":5}
 B.FT=new A.a1(B.cya,6,t.M)
 B.cBQ={apud:0,ante:1,ad:2,contra:3,inter:4,per:5,post:6,propter:7}
-B.fk7=new A.a1(B.cBQ,8,t.M)
+B.fk6=new A.a1(B.cBQ,8,t.M)
 B.czM={"\u0631\u0623\u064a":0,"\u0625\u064a\u0645\u0627\u0646":1}
-B.fk9=new A.a1(B.czM,2,t.M)
+B.fk8=new A.a1(B.czM,2,t.M)
 B.cGO={"a:\xe4":0,"o:\xf6":1,"u:\xfc":2,"r:n":3,"n:r":4,"e:o":5,"z:g":6,"g:z":7,"m:n":8,"e:\xe6":9,"a:o":10,"o:a":11,"o:u":12,"u:o":13,"s:e":14,"e:s":15,"d:t":16,"t:s":17,"a:s":18,"s:a":19,"n:a":20,"a:n":21}
-B.fka=new A.a1(B.cGO,22,t.M)
+B.fk9=new A.a1(B.cGO,22,t.M)
 B.cDy={".":0,",":1,";":2,":":3,"!":4,"?":5,"\u2014":6}
-B.fkb=new A.a1(B.cDy,7,t.M)
+B.fka=new A.a1(B.cDy,7,t.M)
 B.cAI={Philosophia:0,Theologia:1,Carmina:2,Polonia:3,Textus:4,"Annotationes.":5,Annotamenta:6}
 B.abI=new A.a1(B.cAI,7,t.M)
 B.cFG={title:0,textarea:1}
-B.fkc=new A.a1(B.cFG,2,t.M)
+B.fkb=new A.a1(B.cFG,2,t.M)
 B.czA={ar:0,ara:1}
 B.dq=new A.a1(B.czA,2,t.M)
 B.cFH={tlg0031:0,tlg0527:1}
-B.fkd=new A.a1(B.cFH,2,t.M)
-B.fke=new A.dB([429,500,502,503,504],t.Ih)
+B.fkc=new A.a1(B.cFH,2,t.M)
+B.fkd=new A.dB([429,500,502,503,504],t.Ih)
 B.cD6={listApp:0,standOff:1}
-B.fkf=new A.a1(B.cD6,2,t.M)
+B.fke=new A.a1(B.cD6,2,t.M)
 B.cwk={text:0,edition:1,lemma:2,lem:3,base:4,"base text":5,basis:6,basistext:7,leittext:8,ausgabe:9}
-B.fkg=new A.a1(B.cwk,10,t.M)
+B.fkf=new A.a1(B.cwk,10,t.M)
 B.cBF={heres:0,haereo:1}
-B.fkh=new A.a1(B.cBF,2,t.M)
+B.fkg=new A.a1(B.cBF,2,t.M)
 B.cq8={"\u05d1":0,"\u05de":1,"\u05e4":2,"\u05d5":3}
-B.fkj=new A.a1(B.cq8,4,t.M)
+B.fki=new A.a1(B.cq8,4,t.M)
 B.cEl={omnes:0,aliae:1,ipsae:2,hae:3,uniuersae:4}
-B.fkk=new A.a1(B.cEl,5,t.M)
+B.fkj=new A.a1(B.cEl,5,t.M)
 B.crK={source:0,printed:1,reviewed:2,aligned:3,approximate:4}
-B.fkm=new A.a1(B.crK,5,t.M)
-B.fkn=new A.dB([B.eF],t.Jn)
+B.fkl=new A.a1(B.crK,5,t.M)
+B.fkm=new A.dB([B.eF],t.Jn)
 B.cGJ={wit:0,source:1}
-B.fkp=new A.a1(B.cGJ,2,t.M)
+B.fko=new A.a1(B.cGJ,2,t.M)
 B.cHb={"\u03b5\u03be":0,"\u03c4\u03bf\u03c5":1,"\u03bf\u03c5":2,"\u03c5":3,"\u03c4\u03bf":4,"\u03c4\u03bf\u03c4":5,"\u03b5\u03bd":6,"\u03b1\u03b3\u03b9\u03bf\u03c5":7,"\u03b1\u03b3\u03b9\u03bf\u03b9\u03c3":8,"\u03bc\u03b1\u03ba\u03b1\u03c1\u03b9\u03bf\u03c5":9,"\u03c0\u03b1\u03c4\u03c1\u03bf\u03c3":10,"\u03b7\u03bc\u03c9\u03bd":11,"\u03b1\u03b2\u03b2\u03b1":12,"\u03bf\u03c3\u03b9\u03bf\u03c5":13}
-B.fkq=new A.a1(B.cHb,14,t.M)
+B.fkp=new A.a1(B.cHb,14,t.M)
 B.L=new A.eV(6,"disabled")
 B.nc=new A.dB([B.L],t.El)
 B.cyP={"\u0639\u0644\u064a\u0647":0,"\u0639\u0644\u064a\u0647\u0627":1,"\u0639\u0644\u064a\u0647\u0645":2,"\u0639\u0644\u064a\u0647\u0645\u0627":3,"\u0639\u0644\u064a\u0643":4}
-B.fkr=new A.a1(B.cyP,5,t.M)
+B.fkq=new A.a1(B.cyP,5,t.M)
 B.czD={auto:0,tustep:1}
 B.FU=new A.a1(B.czD,2,t.M)
 B.cxJ={"\u0639\u0644\u0649":0,"\u0625\u0644\u0649":1}
-B.fkt=new A.a1(B.cxJ,2,t.M)
+B.fks=new A.a1(B.cxJ,2,t.M)
 B.cCu={"\u0639\u0644\u0645":0,"\u0627\u0639\u0644\u0645":1,"\u064a\u0639\u0644\u0645":2,"\u062a\u0639\u0644\u0645":3,"\u0639\u0644\u0645\u062a":4,"\u0623\u0639\u0644\u0645":5,"\u0638\u0646":6,"\u0638\u0646\u0646\u062a":7,"\u064a\u0638\u0646":8,"\u0641\u064a\u0638\u0646":9,"\u0648\u064a\u0638\u0646":10,"\u064a\u0632\u0639\u0645":11,"\u062a\u0632\u0639\u0645":12,"\u0648\u064a\u0632\u0639\u0645":13,"\u0632\u0639\u0645":14,"\u064a\u0632\u0639\u0645\u0648\u0646":15,"\u064a\u062f\u0639\u064a":16,"\u064a\u062f\u0639\u0648\u0646":17,"\u0627\u0639\u062a\u0642\u062f":18,"\u064a\u0639\u062a\u0642\u062f":19,"\u0639\u0631\u0641":20,"\u064a\u0639\u0631\u0641":21}
-B.fku=new A.a1(B.cCu,22,t.M)
-B.ctg={"spiritual-texts.pg2526":0,[u.lz]:1,"mtp-sanskrit-b.bhoja.rajamartanda":2}
-B.qf=new A.a1(B.ctg,3,t.M)
+B.fkt=new A.a1(B.cCu,22,t.M)
+B.ctf={"spiritual-texts.pg2526":0,[u.lz]:1,"mtp-sanskrit-b.bhoja.rajamartanda":2}
+B.qf=new A.a1(B.ctf,3,t.M)
 B.cyI={und:0,oder:1,noch:2,bis:3,als:4}
-B.fkw=new A.a1(B.cyI,5,t.M)
+B.fkv=new A.a1(B.cyI,5,t.M)
 B.cGU={fa:0,fas:1,per:2}
-B.fkx=new A.a1(B.cGU,3,t.M)
+B.fkw=new A.a1(B.cGU,3,t.M)
 B.abJ=new A.dB([B.fa,B.df,B.c4,B.eb,B.dp],t.Lu)
 B.cr0={"\xe6":0,"\xc6":1,"\u0153":2,"\u0152":3,a:4,e:5,i:6,o:7,u:8,y:9,A:10,E:11,I:12,O:13,U:14,Y:15}
 B.jB=new A.a1(B.cr0,16,t.M)
 B.cFf={f:0,fr:1,fe:2,xo:3}
-B.fky=new A.a1(B.cFf,4,t.M)
+B.fkx=new A.a1(B.cFf,4,t.M)
 B.cDG={"\u05d2\u05de\u05e8\u05d0":0,"\u05d2\u05de":1,"\u05d1\u05d2\u05de":2,"\u05de\u05ea\u05e0\u05d9\u05ea\u05d9\u05df":3,"\u05de\u05ea\u05e0\u05d9":4,"\u05de\u05e9\u05e0\u05d4":5,"\u05d1\u05de\u05e9\u05e0\u05d4":6,"\u05e4\u05d9\u05e1\u05e7\u05d0":7,"\u05ea\u05d5\u05e1":8,"\u05ea\u05d5\u05e1\u05e4\u05d5\u05ea":9,"\u05d1\u05ea\u05d5\u05e1":10,"\u05e8\u05e9\u05d9":11,"\u05d1\u05e8\u05e9\u05d9":12,"\u05e4\u05d9":13,"\u05e9\u05dd":14,"\u05d4\u05d2":15,"\u05d4\u05d0":16,"\u05d3\u05d0\u05de\u05e8\u05d9\u05e0\u05df":17}
 B.abK=new A.a1(B.cDG,18,t.M)
 B.cEb={part:0}
-B.fkz=new A.a1(B.cEb,1,t.M)
+B.fky=new A.a1(B.cEb,1,t.M)
 B.cvE={heading:0,paragraph:1,footnote:2,quote:3,list:4,other:5}
-B.fkA=new A.a1(B.cvE,6,t.M)
+B.fkz=new A.a1(B.cvE,6,t.M)
 B.cAC={"\u0644\u0627":0,"\u0648\u0644\u0627":1,"\u0641\u0644\u0627":2}
 B.FV=new A.a1(B.cAC,3,t.M)
 B.cCn={javascript:0}
-B.fkB=new A.a1(B.cCn,1,t.M)
+B.fkA=new A.a1(B.cCn,1,t.M)
 B.cwG={cum:0,si:1,nisi:2}
-B.fkC=new A.a1(B.cwG,3,t.M)
+B.fkB=new A.a1(B.cwG,3,t.M)
 B.csj={he:0,en:1,de:2,fr:3,ar:4,jrb:5,arc:6}
-B.fkE=new A.a1(B.csj,7,t.M)
+B.fkD=new A.a1(B.csj,7,t.M)
 B.czG={i:0,s:1,j:2}
-B.fkF=new A.a1(B.czG,3,t.M)
+B.fkE=new A.a1(B.czG,3,t.M)
 B.cqT={style:0,script:1,xmp:2,iframe:3,noembed:4,noframes:5,noscript:6}
-B.fkG=new A.a1(B.cqT,7,t.M)
-B.ctk={hand:0,change:1,resp:2}
-B.fkH=new A.a1(B.ctk,3,t.M)
-B.fkI=new A.dB([B.c4,B.df,B.fa],t.Lu)
+B.fkF=new A.a1(B.cqT,7,t.M)
+B.ctj={hand:0,change:1,resp:2}
+B.fkG=new A.a1(B.ctj,3,t.M)
+B.fkH=new A.dB([B.c4,B.df,B.fa],t.Lu)
 B.cEu={case:0,amod:1,det:2,nmod:3}
-B.fkK=new A.a1(B.cEu,4,t.M)
+B.fkJ=new A.a1(B.cEu,4,t.M)
 B.cuR={metadata:0,description:1,requiredStatement:2,"@context":3}
-B.fkL=new A.a1(B.cuR,4,t.M)
+B.fkK=new A.a1(B.cuR,4,t.M)
 B.qg=new A.a1(B.a4v,3,t.M)
 B.cD4={"\u0643\u0644":0,"\u0648\u0643\u0644":1}
-B.fkM=new A.a1(B.cD4,2,t.M)
+B.fkL=new A.a1(B.cD4,2,t.M)
 B.cAP={en:0,la:1}
-B.fkN=new A.a1(B.cAP,2,t.M)
+B.fkM=new A.a1(B.cAP,2,t.M)
 B.cqk={p:0,item:1,cell:2,row:3}
-B.fkO=new A.a1(B.cqk,4,t.M)
+B.fkN=new A.a1(B.cqk,4,t.M)
 B.cEx={click:0,keyup:1,keydown:2,mouseup:3,mousedown:4,pointerdown:5,pointerup:6}
-B.fkP=new A.a1(B.cEx,7,t.M)
+B.fkO=new A.a1(B.cEx,7,t.M)
 B.cyi={dico:0,lego:1,appello:2,volo:3}
 B.qh=new A.a1(B.cyi,4,t.M)
-B.fkQ=new A.dB([200],t.Ih)
+B.fkP=new A.dB([200],t.Ih)
 B.cAG={ref:0,id:1,n:2,nr:3,no:4,number:5,nummer:6,stelle:7,passage:8,verse:9}
 B.abL=new A.a1(B.cAG,10,t.M)
 B.czP={base:0,surplus:1}
-B.fkS=new A.a1(B.czP,2,t.M)
+B.fkR=new A.a1(B.czP,2,t.M)
 B.cEn={post:0,retro:1}
 B.abM=new A.a1(B.cEn,2,t.M)
 B.csb={'\u05d4\u05d2"\u05d4':0,"\u05d4\u05d2\u05d4":1,'\u05d4\u05d2\u05d4"\u05d4':2,"\u05d4\u05d2\u05d4\u05d4":3,'\u05e8\u05de"\u05d0':4,"\u05de\u05d7\u05d1\u05e8":5,"\u05d4\u05de\u05d7\u05d1\u05e8":6,'\u05e9\u05d5"\u05e2':7,'\u05e9"\u05e2':8,'\u05d4\u05e9"\u05e2':9,'\u05d4\u05e9\u05d5"\u05e2':10}
 B.abN=new A.a1(B.csb,11,t.M)
 B.cvl={"double-end-point":0,"location-referenced":1}
-B.fkW=new A.a1(B.cvl,2,t.M)
+B.fkV=new A.a1(B.cvl,2,t.M)
 B.cqm={"1":0,"2":1,"3":2,"4":3}
-B.fkX=new A.a1(B.cqm,4,t.M)
+B.fkW=new A.a1(B.cqm,4,t.M)
 B.cCh={"I Samuel 21:5":0,"Song of Songs 5:1":1}
-B.fkY=new A.a1(B.cCh,2,t.M)
+B.fkX=new A.a1(B.cCh,2,t.M)
 B.cza={ADP:0,CCONJ:1,SCONJ:2,PART:3,PRON:4,DET:5,AUX:6}
-B.fkZ=new A.a1(B.cza,7,t.M)
+B.fkY=new A.a1(B.cza,7,t.M)
+B.cts={"nlp-grc-v3":0,"nlp-grc-v3-expanded":1,"nlp-la-v3":2,"nlp-la-v3-distilled":3,"nlp-ar-v3":4,"nlp-ar-v3-distilled":5,"nlp-ar-v3-continued":6}
+B.fkZ=new A.a1(B.cts,7,t.M)
 B.fl_=new A.dB([768,769,834],t.Ih)
 B.cx1={tbesg:0,lsj:1,"dodson-greek-lexicon":2,"abbott-smith":3}
 B.fl0=new A.a1(B.cx1,4,t.M)
@@ -313081,8 +313081,8 @@ B.flS=new A.a1(B.cpY,7,t.M)
 B.flT=new A.dB([9,10,11,12,13,32,5760,8192,8193,8194,8195,8196,8197,8198,8200,8201,8202,8232,8233,8287,12288],t.Ih)
 B.cvw={"\xe6":0,"\xc6":1,"\u0153":2,"\u0152":3}
 B.flU=new A.a1(B.cvw,4,t.M)
-B.cth={page:0,column:1,"\x00place":2}
-B.flW=new A.a1(B.cth,3,t.M)
+B.ctg={page:0,column:1,"\x00place":2}
+B.flW=new A.a1(B.ctg,3,t.M)
 B.cAh={open:0,closed:1,hidden:2}
 B.flX=new A.a1(B.cAh,3,t.M)
 B.csG={"\u05e1\u05e2\u05d9\u05e3":0,"\u05e1\u05e2\u05d9'":1,"\u05e1\u05e2'":2,"\u05e1\u05e1\u05e2\u05d9'":3,"\u05e1'":4}
@@ -313128,14 +313128,14 @@ B.fmh=new A.a1(B.cwW,5,t.M)
 B.csS={aligned:0,approximate:1,projected:2}
 B.ac0=new A.a1(B.csS,3,t.M)
 B.ac1=new A.dB([B.dX,B.eF,B.ix,B.nH,B.nI],t.Jn)
-B.csW={sum:0,possum:1,fio:2,adsum:3,absum:4}
-B.fmk=new A.a1(B.csW,5,t.M)
+B.csV={sum:0,possum:1,fio:2,adsum:3,absum:4}
+B.fmk=new A.a1(B.csV,5,t.M)
 B.csc={docx:0,html:1,markdown:2,text:3}
 B.ac2=new A.a1(B.csc,4,t.M)
 B.cwg={"\u0627\u0646\u0628\u064a\u0627\u0621":0,"\u0646\u0628\u064a\u0648\u0646":1,"\u0646\u0628\u064a\u064a\u0646":2,"\u0631\u0633\u0627\u064a\u0644":3,"\u0636\u0644\u0627\u0644\u0627\u062a":4,"\u062d\u0642\u0627\u064a\u0642":5,"\u0628\u0631\u0627\u0647\u064a\u0646":6,"\u0627\u062f\u0644\u0629":7,"\u062f\u0644\u0627\u064a\u0644":8}
 B.fml=new A.a1(B.cwg,9,t.M)
-B.ct0={exact:0,partial:1,conservative:2}
-B.FZ=new A.a1(B.ct0,3,t.M)
+B.ct_={exact:0,partial:1,conservative:2}
+B.FZ=new A.a1(B.ct_,3,t.M)
 B.cql={is:0,es:1,am:2,so:3,na:4,si:5,hi:6,ex:7,est:8,os:9,ac:10,ga:11,mi:12,ru:13,ba:14,da:15,to:16,ph:17,jo:18,io:19}
 B.fmn=new A.a1(B.cql,20,t.M)
 B.cz0={"\u03a6\u03b8\u03b9\u03bd\u03cc\u03c0\u03c9\u03c1\u03bf (\u03a7\u03b1\u03c4\u03b6\u03cc\u03c0\u03bf\u03c5\u03bb\u03bf\u03c2)":0,"\u03a4\u03bf \u03c4\u03b1\u03be\u03af\u03b4\u03b9 \u03bc\u03bf\u03c5":1}
@@ -313252,8 +313252,8 @@ B.csB={reg:0,corr:1,expan:2}
 B.fne=new A.a1(B.csB,3,t.M)
 B.cGL={"":0,que:1,ue:2,ne:3}
 B.fnf=new A.a1(B.cGL,4,t.M)
-B.ct_={CM:0,CL:1}
-B.fng=new A.a1(B.ct_,2,t.M)
+B.csZ={CM:0,CL:1}
+B.fng=new A.a1(B.csZ,2,t.M)
 B.cy0={quis:0,quid:1,quod:2,cuius:3,cui:4,quem:5,quam:6,qua:7,quae:8}
 B.fni=new A.a1(B.cy0,9,t.M)
 B.cDm={"(":0,"[":1,"<":2,"\u27e8":3,"\xab":4,"\u201c":5,"\u2018":6,"{":7}
@@ -313301,8 +313301,8 @@ B.cqC={eastAsianLayout:0,specVanish:1,oMath:2,rPrChange:3}
 B.acg=new A.a1(B.cqC,4,t.M)
 B.cyb={"\u03b1":0,"\u03b5":1,"\u03b7":2,"\u03b9":3,"\u03bf":4,"\u03c5":5,"\u03c9":6}
 B.fnx=new A.a1(B.cyb,7,t.M)
-B.cto={h1:0,h2:1,h3:2,h4:3,h5:4,h6:5}
-B.ach=new A.a1(B.cto,6,t.M)
+B.ctn={h1:0,h2:1,h3:2,h4:3,h5:4,h6:5}
+B.ach=new A.a1(B.ctn,6,t.M)
 B.cGw={reason:0,hand:1,resp:2,cert:3,extent:4,quantity:5,unit:6,place:7,change:8,instant:9}
 B.fny=new A.a1(B.cGw,10,t.M)
 B.cGG={"\u05d0\u05d1\u05e8\u05d1\u05e0\u05d0\u05dc":0,"\u05ea\u05d5\u05db\u05d7\u05ea \u05d7\u05d9\u05d9\u05dd":1,'\u05d3\u05e8\u05e9\u05d5\u05ea \u05d4\u05e8"\u05df':2,"\u05de\u05d5\u05e2\u05d3 \u05dc\u05db\u05dc \u05d7\u05d9":3,"\u05e2\u05e9\u05e8\u05d4 \u05de\u05d0\u05de\u05e8\u05d5\u05ea":4,"\u05e1\u05e4\u05e8 \u05d1\u05e8\u05d9\u05ea \u05de\u05e0\u05d5\u05d7\u05d4":5,"\u05d9\u05d5\u05e9\u05e8 \u05d3\u05d1\u05e8\u05d9 \u05d0\u05de\u05ea":6,"\u05e0\u05e8 \u05de\u05e6\u05d5\u05d4":7}
@@ -314945,7 +314945,7 @@ for(q=$.la(),p=q.length,o=0;o<q.length;q.length===p||(0,A.l)(q),++o){n=q[o]
 m=A.hm(n)
 if(m.z==="bible")l.j(0,m.a,n)}return l})
 s($,"eCY","dMF",()=>A.eh("catalogueEntryInfo"))
-s($,"eMI","aQs",()=>{var q,p,o,n=A.a([],t.WR),m=B.b.gb4("978d2cc9fd8f744cc7624d168110c81477680155")
+s($,"eMI","aQs",()=>{var q,p,o,n=A.a([],t.WR),m=B.b.gb4("e87bf715943d21e2a5dbcaa6d77747aaffe1177c")
 if(m)n.push($.aQt())
 for(m=$.rb(),q=m.length,p=0;p<m.length;m.length===q||(0,A.l)(m),++p){o=m[p]
 if(!o.x||o.y)n.push(o)}return n})

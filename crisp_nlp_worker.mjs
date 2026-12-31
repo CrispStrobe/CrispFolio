@@ -4,7 +4,7 @@ import createModule from './crispnlp/crispnlp.mjs';
 
 self.onmessage = async ({ data: [bytes, expected, text, language, edition] }) => {
   try {
-    if (language !== 'ar' && language !== 'la') throw Error('Unsupported CrispNLP language.');
+    if (!['ar', 'la', 'grc'].includes(language)) throw Error('Unsupported CrispNLP language.');
     const digest = new Uint8Array(await crypto.subtle.digest('SHA-256', bytes));
     if (Array.from(digest, b => b.toString(16).padStart(2, '0')).join('') !== expected) {
       throw Error('CrispNLP model checksum mismatch.');
