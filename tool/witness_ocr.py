@@ -15,6 +15,7 @@ import tempfile
 import time
 from urllib.parse import urlparse
 from urllib.request import Request, urlopen
+from xml.etree import ElementTree as ET
 
 from dux_1520.export import export
 from htr_benchmark import parse_iiif_manifest
@@ -48,6 +49,14 @@ def web_url(value):
     return value
 
 
+def identifier_url(value):
+    # IIIF v2 canvas identifiers and historical rights URIs can retain HTTP.
+    parsed = urlparse(value)
+    if parsed.scheme not in ('http', 'https') or not parsed.hostname or parsed.username or parsed.password:
+        raise ValueError(f'Expected a library identifier: {value}')
+    return value
+
+
 def download(url, limit):
     with urlopen(Request(web_url(url), headers={'User-Agent': 'CrispFolio witness OCR/1'}),
                  timeout=25) as response:
@@ -78,18 +87,21 @@ def make_plan(args):
     canvases = parsed['canvases']
     scans = selected_scans(args.scans, len(canvases))
     reviewed = spec.pop('printed_folios', {})
+    folios = spec.pop('folio_labels', {})
     pages = []
     for scan in scans:
         canvas = canvases[scan - 1]
         printed = reviewed.get(str(scan))
-        page = {'id': f'canvas-{scan:05}', 'scan': scan, 'reference': str(scan),
-                'canvas': web_url(canvas['canvas_id']), 'image': web_url(canvas['image_url']),
+        page = {'id': f'canvas-{scan:05}', 'scan': scan, 'reference': folios.get(str(scan), str(scan)),
+                'canvas': identifier_url(canvas['canvas_id']), 'image': web_url(canvas['image_url']),
                 'label': canvas['label']}
         if printed:
             page['printed_folio'] = printed
         pages.append(page)
     spec['manifest'] = {'url': manifest_url, 'sha256': sha(data),
-                        'rights': web_url(spec['manifest'].get('rights') or parsed['rights'])}
+                        'rights': identifier_url(spec['manifest'].get('rights') or parsed['rights'])}
+    if spec['recipe']['id'] == 'gallica-alto':
+        spec['recipe']['recognizer']['sha256'] = sha(data)
     plan = {'schema': SCHEMA, **spec, 'pages': pages}
     validate(plan)
     write_json(args.output, plan)
@@ -110,8 +122,8 @@ def validate(plan):
     if not (ID.fullmatch(plan['witness']['id']) and PIN.fullmatch(plan['manifest']['sha256'])
             and ID.fullmatch(recipe['recognizer']['name']) and PIN.fullmatch(recipe['recognizer']['sha256'])):
         raise ValueError('Invalid witness ID, model basename or checksum')
-    for key in ('url', 'rights'):
-        web_url(plan['manifest'][key])
+    web_url(plan['manifest']['url'])
+    identifier_url(plan['manifest']['rights'])
     pages = plan['pages']
     scans = [page['scan'] for page in pages]
     if (not scans or scans != sorted(set(scans)) or scans[0] < 1
@@ -121,7 +133,7 @@ def validate(plan):
     for page in pages:
         if page['id'] != f'canvas-{page["scan"]:05}':
             raise ValueError('Page ID must match its scan position')
-        web_url(page['canvas'])
+        identifier_url(page['canvas'])
         web_url(page['image'])
 
 
@@ -200,11 +212,17 @@ def run_kraken(raw, plan, root, model, weights, output):
     images = root / 'images'
     images.mkdir(exist_ok=True)
     rows = []
+    missing = []
     for page in plan['pages']:
         path = images / f'{page["id"]}.jpg'
         receipt = images / f'{page["id"]}.sha256'
-        if not receipt.exists():
-            data = download(page['image'], 24 << 20)
+        if not receipt.exists() or not path.exists():
+            try:
+                data = download(page['image'], 24 << 20)
+            except (OSError, ValueError) as error:
+                print(f'{page["id"]} intake failed: {error}', flush=True)
+                missing.append(page['id'])
+                continue
             path.write_bytes(data)
             receipt.write_text(sha(data))
             print(f'Prepared {page["id"]}', flush=True)
@@ -218,13 +236,18 @@ def run_kraken(raw, plan, root, model, weights, output):
             # Keep machine output from the first pass under its original revision.
             rows[-1]['layout_sha256'] = sha(reviewed.read_bytes())
     page_map = root / 'pages.json'
+    if not rows:
+        raise ValueError('No scan was available for recognition')
     write_json(page_map, {'pages': rows})
-    revision = sha(json.dumps([row.get('layout_sha256') for row in rows]).encode())[:16]
+    layouts = [root / 'reviewed' / f'{page["id"]}.xml' for page in plan['pages']]
+    revision = sha(json.dumps([sha(p.read_bytes()) if p.is_file() else None for p in layouts]).encode())[:16]
     reports = root / 'recognition' / revision
     execute(sys.executable, ROOT / 'manuscript_htr.py', page_map, '--out', reports,
             '--layout', layout, '--model', model, '--direction', recipe.get('direction', 'ltr'),
             '--device', os.environ.get('FOLIO_OCR_DEVICE', 'cpu'),
             '--threads', os.environ.get('FOLIO_OCR_THREADS', '2'))
+    if missing:
+        raise ValueError(f'{len(missing)} source scans could not be downloaded; recognized pages are cached')
     seal_kraken(raw, plan, reports, output)
 
 
@@ -240,15 +263,55 @@ def run_mdz(raw, plan, root, model, output):
             '--device', os.environ.get('FOLIO_OCR_DEVICE', 'cpu'),
             '--layout-mode', 'adaptive', f'{provider}:{first}:{last}')
     out = root / 'export'
-    export(root / 'out' / 'stock' / provider, out, provider, first, last)
+    export(root / 'out' / 'stock' / provider, out, provider, first, last, page_xml=root / 'page-xml')
     seal_alto(raw, plan, out / f'dux-1520-{provider}.alto.xml', out / f'dux-1520-{provider}.json', output)
+
+
+def run_gallica(raw, plan, root, output):
+    url = plan['manifest']['url']
+    if (urlparse(url).hostname != 'openapi.bnf.fr' or not url.endswith('/manifest.json')
+            or '/presentation/iiif/gallica/' not in url):
+        raise ValueError('This recipe requires the BnF Gallica OpenAPI IIIF manifest')
+    if plan['recipe']['recognizer']['sha256'] != plan['manifest']['sha256']:
+        raise ValueError('Gallica OCR is pinned to the provider manifest')
+    provider = root / 'provider-alto'
+    provider.mkdir(exist_ok=True)
+    artifacts = []
+    missing = []
+    next_request = 0.0
+    for page in plan['pages']:
+        scan = page['scan']
+        source = f'{url.removesuffix("/manifest.json")}/f{scan}/alto.xml'
+        path = provider / f'{page["id"]}.xml'
+        try:
+            if not path.exists():
+                time.sleep(max(0, next_request - time.monotonic()))
+                next_request = time.monotonic() + 13.0
+                data = download(source, 12 << 20)
+                ET.fromstring(data)
+                path.write_bytes(data)
+            data = path.read_bytes()
+            tree = ET.fromstring(data)
+            parsed = [p for p in tree.iter() if p.tag.rsplit('}', 1)[-1] == 'Page']
+            if len(parsed) != 1:
+                raise ValueError('Expected one provider ALTO page')
+            parsed[0].set('PRINTED_IMG_NR', str(scan))
+            xml = ET.tostring(tree, encoding='unicode')
+            artifacts.append({'format': 'alto', 'pages': [page['id']], 'sha256': sha(xml.encode()),
+                              'source': source, 'source_sha256': sha(data), 'xml': xml})
+            print(f'Gallica {page["id"]}', flush=True)
+        except (OSError, ValueError, ET.ParseError) as error:
+            missing.append(scan)
+            print(f'Gallica {page["id"]} unavailable: {error}', flush=True)
+    if missing:
+        raise ValueError(f'No provider OCR for {len(missing)} selected scans: {missing}')
+    seal(raw, plan, artifacts, output)
 
 
 def run(plan_path, output):
     raw, plan = read_plan(plan_path)
     base = Path(os.environ.get('FOLIO_OCR_CACHE', Path.home() / '.cache' / 'crispfolio-witness-ocr'))
     weights = Path(os.environ.get('FOLIO_OCR_WEIGHTS_DIR', base / 'weights')).resolve()
-    model = checked_weight(weights, plan['recipe']['recognizer'])
     root = base / sha(raw)
     root.mkdir(parents=True, exist_ok=True)
     with (root / '.worker.lock').open('a') as lock:
@@ -257,9 +320,17 @@ def run(plan_path, output):
         data = manifest.read_bytes() if manifest.exists() else download(plan['manifest']['url'], 24 << 20)
         if sha(data) != plan['manifest']['sha256']:
             raise ValueError('Library manifest differs from the pinned job')
+        canvases = parse_iiif_manifest(json.loads(data))['canvases']
+        if any(page['scan'] > len(canvases) or page['canvas'] != canvases[page['scan'] - 1]['canvas_id']
+               for page in plan['pages']):
+            raise ValueError('Planned canvases do not match the pinned manifest')
         manifest.write_bytes(data)
         recipe = plan['recipe']['id']
         print(f'{plan["witness"]["id"]}: {len(plan["pages"])} scans in {root}', flush=True)
+        if recipe == 'gallica-alto':
+            run_gallica(raw, plan, root, output)
+            return
+        model = checked_weight(weights, plan['recipe']['recognizer'])
         if recipe == 'kraken-page':
             run_kraken(raw, plan, root, model, weights, output)
         elif recipe == 'mdz-dux-print':

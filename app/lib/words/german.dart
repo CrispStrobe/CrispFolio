@@ -1865,6 +1865,12 @@ const german = {
   'Revert to raw OCR': 'Auf Roh-OCR zurücksetzen',
   'Reviewer': 'Prüfende Person',
   'Run OCR': 'OCR ausführen',
+  'Open witness OCR job': 'OCR-Auftrag für einen Textzeugen öffnen',
+  'Run witness OCR job?': 'OCR-Auftrag für diesen Textzeugen ausführen?',
+  'Run this job on an OCR worker and open the completed result.':
+      'Diesen Auftrag auf einem OCR-Rechner ausführen und das fertige Ergebnis öffnen.',
+  'Witness ranges': 'Textbereiche der Textzeugen',
+  'No passage at this reference': 'Keine Textstelle zu dieser Referenz',
   'Save & mark proofread': 'Speichern & als geprüft markieren',
   'Save contribution archive (.zip)': 'Beitragsarchiv speichern (.zip)',
   'Scholarly edition': 'Wissenschaftliche Ausgabe',

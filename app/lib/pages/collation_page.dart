@@ -90,6 +90,7 @@ class _CollationPageState extends State<CollationPage> {
   VariantKind? _variantKind;
   bool _multiMode = false;
   String? _multiRef;
+  final _multiRanges = <String, String>{};
   VariantCategory? _multiCategory;
   bool _multiVariantsOnly = false;
   final Map<String, Pack> _extraWitnesses = {};
@@ -131,7 +132,8 @@ class _CollationPageState extends State<CollationPage> {
     final options = [
       if (pack.layerNames.contains(editionLayer))
         (id: _selfEditionChoice, label: tr('Diplomatic → Edition')),
-      for (final p in _witnesses(shelf, pack.info)) (id: p.id, label: p.shownTitle),
+      for (final p in _witnesses(shelf, pack.info))
+        (id: p.id, label: p.title == pack.info.title ? p.edition ?? p.id : p.shownTitle),
       for (final s in TextStates.of(pack).states.values)
         (id: stateId(pack.info.id, s.id), label: stateLabel(s.id, s.label)),
     ];
@@ -735,10 +737,42 @@ class _CollationPageState extends State<CollationPage> {
     final ref = _multiRef ?? widget.pack.refs[0];
     final packs = <Pack>[widget.pack, if (!isSelf) data.witness, ..._extraWitnesses.values];
     final inputs = <WitnessInput>[];
+    final selected = _passageForRef(widget.pack, ref);
+    String? printedFolio;
+    if (selected != null) {
+      final start = widget.pack.start(selected);
+      for (final mark in widget.pack.annotations) {
+        if (mark.type == 'page' && mark.start <= start) printedFolio = mark.data['printed_folio'];
+      }
+    }
     for (final p in packs) {
+      if (_multiRanges[p.info.id] case final range?) {
+        final passages = p.resolve(range);
+        if (passages.isNotEmpty) {
+          inputs.add(WitnessInput.fromPassages(p.info.id, p, passages));
+        }
+        continue;
+      }
+      if (printedFolio != null) {
+        final marks = p.annotations.where((a) => a.type == 'page').toList();
+        final page = marks.indexWhere((a) => a.data['printed_folio'] == printedFolio);
+        if (page < 0) continue;
+        final first = p.passageOf(marks[page].start);
+        final last = page + 1 == marks.length ? p.passageCount : p.passageOf(marks[page + 1].start);
+        if (last > first) {
+          inputs.add(
+            WitnessInput.fromPassages(
+              p.info.id,
+              p,
+              Iterable<int>.generate(last - first, (offset) => first + offset),
+            ),
+          );
+        }
+        continue;
+      }
       final idx = _passageForRef(p, ref);
       if (idx == null) continue;
-      inputs.add(WitnessInput.fromPack(p.info.shownTitle, p, passage: idx));
+      inputs.add(WitnessInput.fromPack(p.info.id, p, passage: idx));
     }
     if (inputs.length < 2) return null;
     return collateMultipleWitnesses(inputs, language: widget.pack.info.language);
@@ -796,7 +830,12 @@ class _CollationPageState extends State<CollationPage> {
                       style: readingStyle(context, language, shelf.textSize * 0.92, typed: true),
                     ),
                     Text(
-                      wits.join(', '),
+                      wits
+                          .map((id) {
+                            final info = shelf.packs.where((pack) => pack.id == id).firstOrNull;
+                            return info?.edition ?? id;
+                          })
+                          .join(', '),
                       style: theme.textTheme.bodySmall?.copyWith(color: colors.primary),
                     ),
                   ],
@@ -1021,6 +1060,41 @@ class _CollationPageState extends State<CollationPage> {
                                         ),
                                         const SizedBox(height: 10),
                                       ],
+                                      if (data != null)
+                                        ExpansionTile(
+                                          tilePadding: EdgeInsets.zero,
+                                          title: Text(tr('Witness ranges')),
+                                          children: [
+                                            for (final pack in [
+                                              widget.pack,
+                                              if (!isSelf) data.witness,
+                                              ..._extraWitnesses.values,
+                                            ])
+                                              TextFormField(
+                                                key: ValueKey(pack.info.id),
+                                                initialValue: _multiRanges[pack.info.id],
+                                                decoration: InputDecoration(
+                                                  labelText:
+                                                      pack.info.edition ?? pack.info.shownTitle,
+                                                  errorText: switch (_multiRanges[pack.info.id]) {
+                                                    final String range
+                                                        when pack.resolve(range).isEmpty =>
+                                                      tr('No passage at this reference'),
+                                                    _ => null,
+                                                  },
+                                                ),
+                                                textInputAction: TextInputAction.done,
+                                                onFieldSubmitted: (value) => setState(() {
+                                                  final ref = value.trim();
+                                                  if (ref.isEmpty) {
+                                                    _multiRanges.remove(pack.info.id);
+                                                  } else {
+                                                    _multiRanges[pack.info.id] = ref;
+                                                  }
+                                                }),
+                                              ),
+                                          ],
+                                        ),
                                       if (multi != null) ...[
                                         Text(
                                           '${multi.witnesses.length} witnesses · '

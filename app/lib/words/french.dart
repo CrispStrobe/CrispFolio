@@ -1861,6 +1861,12 @@ const french = {
   'Revert to raw OCR': 'Revenir à l’OCR brute',
   'Reviewer': 'Relecteur',
   'Run OCR': 'Lancer l’OCR',
+  'Open witness OCR job': 'Ouvrir une tâche d’OCR pour un témoin',
+  'Run witness OCR job?': 'Lancer l’OCR pour ce témoin ?',
+  'Run this job on an OCR worker and open the completed result.':
+      'Exécutez cette tâche sur une machine de reconnaissance et ouvrez le résultat.',
+  'Witness ranges': 'Plages des témoins',
+  'No passage at this reference': 'Aucun passage à cette référence',
   'Save & mark proofread': 'Enregistrer et marquer relu',
   'Save contribution archive (.zip)': 'Enregistrer l’archive (.zip)',
   'Scholarly edition': 'Édition scientifique',

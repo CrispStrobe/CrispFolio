@@ -74,6 +74,21 @@ def line_report(primary, alternative, cutoff):
     }
 
 
+def resize_layout(layout, reduced_size, original_size):
+    width, height = original_size
+    sx, sy = width / reduced_size[0], height / reduced_size[1]
+
+    def scale(points):
+        return [(min(width - 1, max(0, round(x * sx))), min(height - 1, max(0, round(y * sy))))
+                for x, y in points]
+
+    lines = [dataclasses.replace(line, baseline=scale(line.baseline), boundary=scale(line.boundary))
+             for line in layout.lines]
+    regions = {role: [dataclasses.replace(region, boundary=scale(region.boundary)) for region in areas]
+               for role, areas in (layout.regions or {}).items()}
+    return dataclasses.replace(layout, lines=lines, regions=regions)
+
+
 class Kraken:
     def __init__(self, models, layout, device, threads, direction="rtl"):
         from kraken import binarization, serialization
@@ -126,7 +141,26 @@ class Kraken:
                 raise ValueError("Reviewed layout dimensions differ from scan")
             layout = edited.to_container()
         else:
-            layout = self.segment(im)
+            from shapely.errors import GEOSException
+
+            try:
+                layout = self.segment(im)
+            except GEOSException:
+                # Integer-scale polygon postprocessing can produce touching or
+                # self-intersecting contours. Rerun geometry on a new raster,
+                # then project valid polygons back to the original scan.
+                for factor in (0.85, 1.15):
+                    derivative = im.resize(tuple(round(d * factor) for d in im.size), self.image.Resampling.BICUBIC)
+                    try:
+                        candidate = self.segment(derivative)
+                    except GEOSException:
+                        continue
+                    if candidate.lines:
+                        layout = resize_layout(candidate, derivative.size, im.size)
+                        print(f'{filename}: layout recovered at {derivative.width}×{derivative.height}', flush=True)
+                        break
+                else:
+                    raise
         if not layout.lines:
             raise ValueError("No baselines detected")
         # A reviewed XML already has stable IDs that can be cited across reruns.

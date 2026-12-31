@@ -31,6 +31,15 @@ class WitnessInput {
     final end = passage == null ? pack.tokenCount : pack.end(passage);
     return WitnessInput(siglum, [for (var t = start; t < end; t++) text.value(t)]);
   }
+
+  /// Keeps the tokens of the selected witness-local passages in their order.
+  factory WitnessInput.fromPassages(String siglum, Pack pack, Iterable<int> passages) {
+    final text = pack.layer('text')!;
+    return WitnessInput(siglum, [
+      for (final p in passages)
+        for (var t = pack.start(p); t < pack.end(p); t++) text.value(t),
+    ]);
+  }
 }
 
 /// A detected transposition of tokens in [witness] between two variation segments.

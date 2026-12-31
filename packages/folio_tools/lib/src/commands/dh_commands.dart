@@ -387,6 +387,7 @@ const _collateMultiCommand = Command(
   [
     Param('text', 'Comma-separated installed witness text IDs (at least 2)', required: true),
     Param('ref', 'Optional passage reference to collate (default: whole texts)'),
+    Param('refs', 'Comma-separated corresponding ranges, one per witness in input order'),
     Param('spelling', 'yes: normalize historical spelling before alignment', fallback: 'yes'),
     Param('format', 'Output format: table, tei, graphml, dot, or csv', fallback: 'table'),
   ],
@@ -406,6 +407,10 @@ Future<Json> _collateMulti(Library library, Json a) async {
     packs.add(await openOnce(library, id));
   }
   final ref = (a['ref'] as String?)?.trim();
+  final refs = (a['refs'] as String?)?.split(',').map((r) => r.trim()).toList();
+  if (refs != null && (ref != null || refs.length != packs.length || refs.any((r) => r.isEmpty))) {
+    throw UserError('Set one nonempty range per witness with --refs, or one shared --ref');
+  }
   final normSpelling = (a['spelling'] as String).trim().toLowerCase() != 'no';
   final format = (a['format'] as String).trim().toLowerCase();
   if (!const {'table', 'tei', 'graphml', 'dot', 'csv'}.contains(format)) {
@@ -414,14 +419,15 @@ Future<Json> _collateMulti(Library library, Json a) async {
 
   final seenCount = <String, int>{};
   final inputs = <WitnessInput>[];
-  for (final p in packs) {
-    int? passage;
-    if (ref != null && ref.isNotEmpty) {
-      passage = p.findExact(ref) ?? _find(p, ref).first;
-    }
+  for (final (i, p) in packs.indexed) {
+    final witnessRef = refs?[i] ?? ref;
     final n = seenCount.update(p.info.id, (v) => v + 1, ifAbsent: () => 1);
     final label = n == 1 ? p.info.id : '${p.info.id}#$n';
-    inputs.add(WitnessInput.fromPack(label, p, passage: passage));
+    inputs.add(
+      witnessRef == null || witnessRef.isEmpty
+          ? WitnessInput.fromPack(label, p)
+          : WitnessInput.fromPassages(label, p, _find(p, witnessRef)),
+    );
   }
 
   final collation = collateMultipleWitnesses(
@@ -431,14 +437,14 @@ Future<Json> _collateMulti(Library library, Json a) async {
   );
 
   final payload = switch (format) {
-    'tei' => collation.toTeiParallelSegmentation(ref: ref),
+    'tei' => collation.toTeiParallelSegmentation(ref: ref ?? refs?.first),
     'graphml' => collation.toGraphMl(),
     'dot' => collation.toDot(),
     'csv' => collation.toCsv(),
     _ => null,
   };
 
-  return {'format': format, ...collation.toJson(), 'output': ?payload};
+  return {'format': format, ...collation.toJson(), 'witness_refs': ?refs, 'output': ?payload};
 }
 
 String _showCollateMulti(Json r) {

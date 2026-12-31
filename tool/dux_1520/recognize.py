@@ -226,11 +226,7 @@ def main():
     weights = root / args.weights
     with weights.open('rb') as stream:
         model_sha = file_digest(stream, 'sha256').hexdigest()
-    model = RecognitionTaskModel.load_model(weights)
-    accelerator, devices = to_ptl_device(args.device)
-    config = model.resolve_config(RecognitionInferenceConfig(accelerator=accelerator, device=devices,
-        batch_size=args.line_batch_size, num_line_workers=0, bidi_reordering='L'))
-    model.net.prepare_for_inference(config)
+    model = None
     for interval in args.witness_ranges:
         witness, first, last = interval.split(':')
         destination = output / witness
@@ -245,6 +241,17 @@ def main():
             if (data['model_sha256'] != model_sha or data['scan'] != scan or data['witness'] != witness
                     or data.get('layout_mode', 'pilot') != args.layout_mode):
                 raise ValueError(f'Checkpoint for {witness}:{scan} uses different inputs')
+            image = cache / witness / f'{scan:05d}.jpg'
+            if image.exists():
+                with image.open('rb') as binary:
+                    if file_digest(binary, 'sha256').hexdigest() != data['image_sha256']:
+                        raise ValueError(f'Image changed for cached {witness}:{scan}')
+        if pages and model is None:
+            model = RecognitionTaskModel.load_model(weights)
+            accelerator, devices = to_ptl_device(args.device)
+            config = model.resolve_config(RecognitionInferenceConfig(accelerator=accelerator, device=devices,
+                batch_size=args.line_batch_size, num_line_workers=0, bidi_reordering='L'))
+            model.net.prepare_for_inference(config)
         for start in range(0, len(pages), args.batch_pages):
             candidates = pages[start:start + args.batch_pages]
             prepared = []

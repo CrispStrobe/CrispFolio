@@ -2,6 +2,7 @@
 """Export page OCR as CrispFolio-compatible ALTO and searchable reading text."""
 import argparse
 from collections import Counter
+from datetime import datetime, timezone
 import json
 from pathlib import Path
 import re
@@ -22,6 +23,7 @@ REGIONS = {
     'gathering-signature': 'BottomMargin',
 }
 ALTO = 'http://www.loc.gov/standards/alto/ns-v4#'
+PAGE = 'http://schema.primaresearch.org/PAGE/gts/pagecontent/2019-07-15'
 
 
 def geometry(boxes):
@@ -65,7 +67,38 @@ def apply_review(pages, corrections):
             row['region'] = correction['region']
 
 
-def export(source, output, witness, first, last, corrections=(), image_sizes=None):
+def write_page_xml(path, image, size, groups):
+    root = ET.Element('PcGts', xmlns=PAGE)
+    metadata = ET.SubElement(root, 'Metadata')
+    ET.SubElement(metadata, 'Creator').text = 'CrispFolio witness OCR'
+    timestamp = datetime.now(timezone.utc).isoformat(timespec='seconds')
+    ET.SubElement(metadata, 'Created').text = timestamp
+    ET.SubElement(metadata, 'LastChange').text = timestamp
+    page = ET.SubElement(root, 'Page', imageFilename=image, imageWidth=str(size[0]), imageHeight=str(size[1]))
+    if groups:
+        order = ET.SubElement(ET.SubElement(page, 'ReadingOrder'), 'OrderedGroup', id='reading-order')
+
+    def coords(parent, box):
+        x0, y0, x1, y1 = box
+        ET.SubElement(parent, 'Coords', points=f'{x0},{y0} {x1},{y0} {x1},{y1} {x0},{y1}')
+
+    for index, (region, rows) in enumerate(groups):
+        rid = f'region-{region}'
+        ET.SubElement(order, 'RegionRefIndexed', index=str(index), regionRef=rid)
+        node = ET.SubElement(page, 'TextRegion', id=rid, custom=f'structure {{type:{REGIONS[region]};}}')
+        boxes = [row['bbox'] for row in rows]
+        coords(node, (min(b[0] for b in boxes), min(b[1] for b in boxes),
+                      max(b[2] for b in boxes), max(b[3] for b in boxes)))
+        for row in rows:
+            line = ET.SubElement(node, 'TextLine', id=row['id'])
+            coords(line, row['bbox'])
+            text = ET.SubElement(line, 'TextEquiv')
+            ET.SubElement(text, 'Unicode').text = row['prediction']
+    ET.indent(root)
+    ET.ElementTree(root).write(path, encoding='utf-8', xml_declaration=True)
+
+
+def export(source, output, witness, first, last, corrections=(), image_sizes=None, page_xml=None):
     output.mkdir(parents=True, exist_ok=True)
     pages = {}
     for path in sorted(source.glob('*.json')):
@@ -79,6 +112,8 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
     if absent:
         raise ValueError(f'Missing scan results: {absent}. Obtain the pages or export an explicit subset.')
     apply_review(pages, corrections)
+    if page_xml:
+        page_xml.mkdir(parents=True, exist_ok=True)
     tree = ET.Element('alto', {'xmlns': ALTO})
     description = ET.SubElement(tree, 'Description')
     ET.SubElement(description, 'MeasurementUnit').text = 'pixel'
@@ -110,7 +145,7 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
         unknown = {row['region'] for row in data['lines']} - REGIONS.keys()
         if unknown:
             raise ValueError(f'Scan {scan} contains unknown regions: {sorted(unknown)}')
-        reading_blocks = []
+        reading_blocks, groups = [], []
         if not any(row['prediction'].strip() for row in data['lines']):
             receipt['blank_results'].append(scan)
             raw.append('[No text detected]')
@@ -120,6 +155,7 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
                 continue
             tabular = region.startswith('index-') or (witness == 'bsb11396763' and region == 'body' and 227 <= scan <= 236)
             group = reading_order(group, table=tabular)
+            groups.append((region, group))
             lines = [row['prediction'] for row in group]
             if region in ('body', 'colophon') or region.startswith('index-'):
                 reading_blocks.append(reading_text(lines))
@@ -132,6 +168,10 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
                 line = ET.SubElement(block, 'TextLine', ID=row['id'], **bounds)
                 ET.SubElement(line, 'String', ID=f'{row["id"]}-text', CONTENT=row['prediction'], **bounds)
             receipt['lines'] += len(group)
+        if page_xml:
+            if not size:
+                raise ValueError(f'Cannot write PAGE XML without dimensions for scan {scan}')
+            write_page_xml(page_xml / f'{scan:05d}.xml', image, size, groups)
         if reading_blocks:
             sections.append(f'Scan {scan}\n' + '\n\n'.join(reading_blocks))
         raw.append('')
@@ -158,10 +198,11 @@ def main():
     parser.add_argument('last', type=int)
     parser.add_argument('--review', type=Path, help='JSON list of image-verified line corrections')
     parser.add_argument('--image-sizes', type=Path, help='JSON size index for OCR archives without embedded dimensions')
+    parser.add_argument('--page-xml', type=Path, help='Write editable PAGE XML per scan alongside ALTO')
     args = parser.parse_args()
     corrections = json.loads(args.review.read_text(encoding='utf-8')) if args.review else ()
     sizes = json.loads(args.image_sizes.read_text(encoding='utf-8')) if args.image_sizes else None
-    export(args.source, args.output, args.witness, args.first, args.last, corrections, sizes)
+    export(args.source, args.output, args.witness, args.first, args.last, corrections, sizes, args.page_xml)
 
 
 if __name__ == '__main__':

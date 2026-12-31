@@ -1201,6 +1201,7 @@ const germanMessages = {
   'Judaica witness language mismatch': 'Sprache des Judaica-Textzeugen stimmt nicht überein',
   'Unverified mixed Hebrew/Aramaic edition': 'Ungeprüfte gemischt hebräisch-aramäische Ausgabe',
   'Text-Fabric corpus (.tf directory or ZIP)': 'Text-Fabric-Korpus (.tf-Ordner oder ZIP)',
+  'Witness OCR job result': 'OCR-Ergebnis für einen Textzeugen',
   'Text-Fabric corpus (.tf ZIP archive)': 'Text-Fabric-Korpus (.tf-ZIP-Archiv)',
   'Empty .tf file "{0}"': 'Leere .tf-Datei „{0}“',
   'Expected @node, @edge or @config in "{0}", found "{1}"':

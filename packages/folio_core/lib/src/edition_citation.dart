@@ -93,14 +93,22 @@ class EditionCitation {
     final marks = <({String reference, String unit, String evidence})>[];
     final printLabels = <String>[];
     final scanLabels = <String>[];
+    Annotation? containingPage;
+    for (final a in pack.annotations) {
+      if (a.type != 'page' || a.start > from) continue;
+      if (containingPage == null || a.start >= containingPage.start) containingPage = a;
+    }
+    if (containingPage?.data['scan'] == null) containingPage = null;
 
     for (final a in pack.annotations) {
       final rawN = a.data['n']?.trim() ?? '';
-      if (rawN.isEmpty || a.start < from || a.start >= to) continue;
+      final continuesPage = a.type == 'page' && a.start == containingPage?.start;
+      if (rawN.isEmpty || a.start < from && !continuesPage || a.start >= to) continue;
       if (a.type == 'page') {
         final vol = (a.data['vol'] ?? a.data['volume'] ?? '').trim();
-        final label = vol.isEmpty ? rawN : 'vol. $vol, $rawN';
         final isScan = _isScanPageAnnotation(a.data, rawN);
+        final scan = isScan ? a.data['scan'] ?? rawN : rawN;
+        final label = vol.isEmpty ? scan : 'vol. $vol, $scan';
         marks.add((
           reference: label,
           unit: isScan ? 'scan' : 'page',
@@ -108,6 +116,10 @@ class EditionCitation {
         ));
         if (isScan) {
           if (!scanLabels.contains(label)) scanLabels.add(label);
+          if (a.data['printed_folio'] case final printed?) {
+            if (!printLabels.contains(printed)) printLabels.add(printed);
+            marks.add((reference: printed, unit: 'page', evidence: 'reviewed'));
+          }
         } else {
           if (!printLabels.contains(label)) printLabels.add(label);
         }

@@ -9,8 +9,8 @@ The source edition is the Latin *Dux seu Director dubitantium aut perplexorum*, 
 | Staatsbibliothek Bamberg `.5 C 11#2` | [MDZ bsb11396763](https://www.digitale-sammlungen.de/en/view/bsb11396763), 244 canvases | Primary transcript |
 | Bayerische Staatsbibliothek `2 A.hebr. 180` | [MDZ bsb10140241](https://www.digitale-sammlungen.de/en/view/bsb10140241), 246 canvases | Same printing, independent scan and copy |
 | Staatliche Bibliothek Regensburg `999/2Theol.syst.277` | [MDZ bsb11059947](https://www.digitale-sammlungen.de/en/view/bsb11059947), 252 canvases | Same printing, independent scan and copy |
-| Bibliothèque nationale de France `A-588` | [Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k8703449v) | Additional same-print copy |
-| Biblioteca Universitaria de Granada | [Biblioteca Virtual Miguel de Cervantes](https://www.cervantesvirtual.com/obra/rabi-mossei-aegyptij-dux-seu-director-dubitatium-aut-perplexorum-in-treis-libros-diuisus/) | Additional same-print copy |
+| Bibliothèque nationale de France `A-588` | [Gallica](https://gallica.bnf.fr/ark:/12148/bpt6k8703449v) · [IIIF](https://openapi.bnf.fr/presentation/iiif/gallica/1.0.0/presentation/v3/ark:/12148/bpt6k8703449v/manifest.json), 264 canvases | Provider ALTO responds. The image API returned 502 during the access check. |
+| Biblioteca Universitaria de Granada `BHR/A-029-182` | [Library record and PDF link](https://granatensis.ugr.es/nde/fulldisplay?context=L&vid=34CBUA_UGR%3ANDE&lang=es&search_scope=MyInstitution&tab=Granada&docid=alma991005430559704990) · [DIGIBUG](https://hdl.handle.net/10481/4030) | The record identifies the 1520 print. The PDF endpoint closed the connection during the access check. |
 
 Align the three printed copies by printed folio and side, using the running title and text when the printed number is obscured. Use aligned copies to resolve damage, bleed-through and missed characters. Copy-specific pen notes, ownership marks, missing leaves, and possible press variants retain their own provenance. Keep the notes linking a correction to the supporting scan. The three MDZ manifestations carry the NoC-NC 1.0 statement. The generated pack is for local import with a source acknowledgement. [MDZ reuse information](https://www.digitale-sammlungen.de/en/download-possibilities) · [NoC-NC 1.0](https://rightsstatements.org/vocab/NoC-NC/1.0/)
 
@@ -18,18 +18,18 @@ Align the three printed copies by printed folio and side, using the running titl
 
 | Siglum | Holding | Digital access | Chapter I.30 in *Yod* |
 | --- | --- | --- | --- |
-| A | Vatican, Ott. lat. 644 | [Scans](https://digi.vatlib.it/view/MSS_Ott.lat.644) · [IIIF](https://digi.vatlib.it/iiif/MSS_Ott.lat.644/manifest.json) | 22r–23r |
-| B | BnF, lat. 15973 | Cited in the edition. Public facsimile unverified. | 17r–18r |
-| C | Saint-Omer, Ms. 0608 | [Library viewer](https://bibliotheque-numerique.bibliotheque-agglo-stomer.fr/viewer/21988/) · [Catalogue](https://bibliotheque-numerique.bibliotheque-agglo-stomer.fr/idurl/1/21988) | 11r–11v |
-| D | Munich, Clm 7936b | Cited in the edition. Public facsimile unverified. | — |
-| E | Sorbonne, Ms. 601 | Cited in the edition. Public facsimile unverified. | 25v–26r |
-| F | Cambridge University Library, Ii.1.19 | [Catalogue and viewer](https://medieval.lib.cam.ac.uk/catalogue/University%20Library/MS-II-00001-00019) · [IIIF](https://cudl.lib.cam.ac.uk/iiif/MS-II-00001-00019) | — |
-| G | Graz, II 482 | [Full facsimile](https://unipub.uni-graz.at/urn/urn:nbn:at:at-ubg:2-30598) · [Catalogue](https://manuscripta.at/?ID=23536) | [22v](https://unipub.uni-graz.at/obvugrscript/content/pageview/6758367) |
-| H | Todi, Ms. 32 | Cited in the edition. Public facsimile unverified. | — |
-| I | Oxford, Bodl. 437 | Cited in the edition. Public facsimile unverified. | — |
-| K | Vatican, Vat. lat. 1124 | [Scans](https://digi.vatlib.it/view/MSS_Vat.lat.1124) · [IIIF](https://digi.vatlib.it/iiif/MSS_Vat.lat.1124/manifest.json) | 11r–11v |
-| L | Vatican, Vat. lat. 4274 | [Scans](https://digi.vatlib.it/view/MSS_Vat.lat.4274) · [IIIF](https://digi.vatlib.it/iiif/MSS_Vat.lat.4274/manifest.json) | 19r–20r |
-| M | Cambridge Trinity, O.8.37 | Cited in the edition. Public facsimile unverified. | — |
+| A | Vatican, Ott. lat. 644 | [Scans](https://digi.vatlib.it/view/MSS_Ott.lat.644) · [IIIF](https://digi.vatlib.it/iiif/MSS_Ott.lat.644/manifest.json), positions 3–583, ff. 1r–291r | 22r–23r |
+| B | BnF, lat. 15973 | [IRHT record](https://arca.irht.cnrs.fr/ark:/63955/md84zg64xx09) lists no digital reproduction. | 17r–18r |
+| C | Saint-Omer, Ms. 0608 | [Library viewer](https://bibliotheque-numerique.bibliotheque-agglo-stomer.fr/viewer/21988/) · [IRHT IIIF](https://api.irht.cnrs.fr/ark:/63955/fkskhugl7cwl/manifest.json), positions 6–127, right half of the first spread to left half of the last | 11r–11v |
+| D | Munich, Clm 7936b | [Handschriftenportal](https://resolver.staatsbibliothek-berlin.de/HSP000409C600000000) · [MDZ IIIF](https://api.digitale-sammlungen.de/iiif/presentation/v3/bsb00060119/manifest), scans 3–252 include the Dux. | — |
+| E | Sorbonne, Ms. 601 | [NuBIS](https://nubis.bis-sorbonne.fr/ark:/15733/150n) · [IIIF](https://nubis.bis-sorbonne.fr/iiif/2/45533/manifest), positions 42–207, ff. 21r–103v | 25v–26r, positions 51–52 |
+| F | Cambridge University Library, Ii.1.19 | [Catalogue and viewer](https://medieval.lib.cam.ac.uk/catalogue/University%20Library/MS-II-00001-00019) · [IIIF](https://cudl.lib.cam.ac.uk/iiif/MS-II-00001-00019), positions 7–372. The last scan also starts the next work. | — |
+| G | Graz, II 482 | [Full facsimile](https://unipub.uni-graz.at/urn/urn:nbn:at:at-ubg:2-30598) · [IIIF](https://unipub.uni-graz.at/i3f/v20/6758318/manifest), positions 34–197, ff. 16va–98rb | [22v](https://unipub.uni-graz.at/obvugrscript/content/pageview/6758367) |
+| H | Todi, Ms. 32 | [IRHT record](https://arca.irht.cnrs.fr/ark:/63955/md44bn99dt17) lists no digital reproduction. | — |
+| I | Oxford, Bodl. 437 | [Digital Bodleian](https://digital.bodleian.ox.ac.uk/objects/c8c30142-568a-495e-8f30-a37a365ce639/) · [IIIF](https://iiif.bodleian.ox.ac.uk/iiif/manifest/c8c30142-568a-495e-8f30-a37a365ce639.json), positions 1–238 include the Dux and precepts. | — |
+| K | Vatican, Vat. lat. 1124 | [Scans](https://digi.vatlib.it/view/MSS_Vat.lat.1124) · [IIIF](https://digi.vatlib.it/iiif/MSS_Vat.lat.1124/manifest.json), positions 7–256, ff. 1r–125v | 11r–11v |
+| L | Vatican, Vat. lat. 4274 | [Scans](https://digi.vatlib.it/view/MSS_Vat.lat.4274) · [IIIF](https://digi.vatlib.it/iiif/MSS_Vat.lat.4274/manifest.json), positions 5–505. The first folio also has lines closing Philo. | 19r–20r |
+| M | Cambridge Trinity, O.8.37 | [College catalogue](https://mss-cat.trin.cam.ac.uk/Manuscript/O.8.37) · [IIIF](https://mss-cat.trin.cam.ac.uk/Manuscript/O.8.37/manifest.json), positions 13–470, ff. 1r–229v | — |
 | N | Kassel, 2° Ms. theol. 67 | [Scans](https://orka.bibliothek.uni-kassel.de/viewer/fullscreen/1522149416689/34/) · [IIIF](https://orka.bibliothek.uni-kassel.de/viewer/api/v1/records/1522149416689/manifest/) | Outside the seven-manuscript apparatus in the *Yod* excerpt |
 
 The Kassel link opens f. 15v. The passage on approaching and touching is near the bottom and also has *accedere*. The precepts start at [Kassel scan 573, f. 285r](https://orka.bibliothek.uni-kassel.de/viewer/fullscreen/1522149416689/573/). It gives *plurima* and goes from *affirmatiua* to *inducunt bonas opiniones* without the counts included in the quoted 1520 passage. Joseph Perles’s 1875 publication supplies excerpts and selected readings from Munich Clm 7936b as a textual reference. The first volume of Diana Di Segni’s dissertation supplies a broader critical text and apparatus for I.1–59. The edition’s Pars II introduction lists all thirteen manuscripts. [Yod I.30](https://doi.org/10.4000/yod.4061) · [Perles excerpts](https://sammlungen.ub.uni-frankfurt.de/cm/download/pdf/2868486) · [Critical edition dissertation](https://kups.ub.uni-koeln.de/11382/) · [Pars II witness list](https://api.pageplace.de/preview/DT0400.9789042951648_A49456965/preview-9789042951648_A49456965.pdf#page=23)

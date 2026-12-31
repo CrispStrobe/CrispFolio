@@ -149,12 +149,13 @@ class _BatchOcrPageState extends State<BatchOcrPage> {
           );
         } finally {
           _witnessCancel = null;
-          if (mounted)
+          if (mounted) {
             setState(() {
               _opening = false;
               _progress = null;
               _stop = false;
             });
+          }
         }
       }
       if (!mounted) return;

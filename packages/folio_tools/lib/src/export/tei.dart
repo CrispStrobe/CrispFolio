@@ -794,7 +794,7 @@ String exportManuscriptTei(
 
   // Pre-collect facsimile surfaces and zones in document order.
   final surfaces =
-      <({String id, String n, String image, String? width, String? height, List<String> zones})>[];
+      <({String id, String n, String image, Map<String, String> provenance, List<String> zones})>[];
   final pageSurfaceId = <Annotation, String>{};
   final annZoneId = <Annotation, String>{};
   var activeSurfaceIndex = -1;
@@ -812,8 +812,7 @@ String exportManuscriptTei(
           id: sid,
           n: folio,
           image: image.isNotEmpty ? image : rawFacs,
-          width: a.data['width'],
-          height: a.data['height'],
+          provenance: a.data,
           zones: <String>[],
         ));
         activeSurfaceIndex = surfaces.length - 1;
@@ -851,13 +850,21 @@ String exportManuscriptTei(
   if (includeFacsimile && surfaces.isNotEmpty) {
     out.add('<facsimile>');
     for (final s in surfaces) {
-      final dims = s.width != null && s.height != null
-          ? ' ulx="0" uly="0" lrx="${_attribute(s.width!)}" lry="${_attribute(s.height!)}"'
+      final width = s.provenance['width'], height = s.provenance['height'];
+      final dims = width != null && height != null
+          ? ' ulx="0" uly="0" lrx="${_attribute(width)}" lry="${_attribute(height)}"'
           : '';
+      final canvas = s.provenance['canvas'];
       out.add(
         '  <surface xml:id="${_attribute(s.id)}"'
-        '${s.n.isNotEmpty ? ' n="${_attribute(s.n)}"' : ''}$dims>',
+        '${s.n.isNotEmpty ? ' n="${_attribute(s.n)}"' : ''}'
+        '${canvas != null ? ' corresp="${_attribute(canvas)}"' : ''}$dims>',
       );
+      for (final key in ['scan', 'printed_folio']) {
+        if (s.provenance[key] case final value?) {
+          out.add('    <desc type="${key.replaceAll('_', '-')}">${_x(value)}</desc>');
+        }
+      }
       if (s.image.isNotEmpty) {
         out.add('    <graphic url="${_attribute(s.image)}"/>');
       }

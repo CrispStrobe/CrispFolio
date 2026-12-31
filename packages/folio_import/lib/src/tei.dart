@@ -435,7 +435,16 @@ void _attachEditionLayer(PackBuilder pack) {
   ]);
 }
 
-typedef _TeiSurface = ({String id, String n, String image, String? width, String? height});
+typedef _TeiSurface = ({
+  String id,
+  String n,
+  String image,
+  String? width,
+  String? height,
+  String? canvas,
+  String? scan,
+  String? printedFolio,
+});
 typedef _TeiZone = ({String id, String surfaceId, String bbox});
 
 ({Map<String, _TeiSurface> surfaces, Map<String, _TeiZone> zones}) _parseFacsimile(
@@ -456,7 +465,27 @@ typedef _TeiZone = ({String id, String surfaceId, String bbox});
       final width = lrx != null && lrx > ulx ? '${lrx - ulx}' : null;
       final height = lry != null && lry > uly ? '${lry - uly}' : null;
       if (sid.isNotEmpty) {
-        surfaces[sid] = (id: sid, n: n, image: image, width: width, height: height);
+        final descriptions = {
+          for (final child in s.childElements)
+            if (child.localName == 'desc' && child.innerText.trim().isNotEmpty)
+              child.getAttribute('type'): child.innerText.trim(),
+        };
+        final corresp = s.getAttribute('corresp')?.trim();
+        final url = Uri.tryParse(corresp ?? '');
+        final canvas =
+            url != null && url.hasAuthority && (url.isScheme('https') || url.isScheme('http'))
+            ? corresp
+            : null;
+        surfaces[sid] = (
+          id: sid,
+          n: n,
+          image: image,
+          width: width,
+          height: height,
+          canvas: canvas,
+          scan: descriptions['scan'],
+          printedFolio: descriptions['printed-folio'],
+        );
       }
       for (final z in s.descendantElements.where((e) => e.localName == 'zone')) {
         final zid = (z.getAttribute('xml:id') ?? z.getAttribute('id') ?? '').trim();
@@ -1011,6 +1040,9 @@ class _TeiWalker {
           'image': ?resolvedImage,
           'width': ?surface?.width,
           'height': ?surface?.height,
+          'canvas': ?surface?.canvas,
+          'scan': ?surface?.scan,
+          'printed_folio': ?surface?.printedFolio,
         });
         _break(e);
         _children(e);
