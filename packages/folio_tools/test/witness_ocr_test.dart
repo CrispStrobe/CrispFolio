@@ -92,6 +92,36 @@ void main() {
     expect(page.data, containsPair('printed_folio', 'VIIIr'));
   });
 
+  test('a repaired PAGE artifact records its physical scan for review', () {
+    const pageXml =
+        '<PcGts><Page imageWidth="100" imageHeight="200">'
+        '<TextRegion id="r"><TextLine id="l">'
+        '<Coords points="1,1 70,1 70,20 1,20"/>'
+        '<TextEquiv><Unicode>scias</Unicode></TextEquiv>'
+        '</TextLine></TextRegion></Page></PcGts>';
+    final job = WitnessOcrJob.parse(
+      jsonEncode({
+        ...plan,
+        'result': {
+          'plan_sha256': _sha(jsonEncode(plan)),
+          'artifacts': [
+            {
+              'format': 'page',
+              'pages': ['canvas-00015'],
+              'xml': pageXml,
+              'sha256': _sha(pageXml),
+              'layout_repair': true,
+            },
+          ],
+        },
+      }),
+    );
+    final pack = Pack.open(job.toPack().pack.build());
+    final page = pack.annotations.singleWhere((a) => a.type == 'page');
+    expect(page.data, containsPair('layout_repair', 'kraken-line-envelopes'));
+    expect(pack.info.notes, contains('Review automatic line-envelope repair on scans 15.'));
+  });
+
   test('a plan and an artifact with a mismatched checksum cannot produce a pack', () {
     expect(() => WitnessOcrJob.parse(jsonEncode(plan)).toPack(), throwsFormatException);
     final job = WitnessOcrJob.parse(

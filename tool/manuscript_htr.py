@@ -188,13 +188,18 @@ class Kraken:
                     )
                     if not invalid_geometry:
                         raise
+                    if factor == 1 and isinstance(error, GEOSException):
+                        try:
+                            layout, repairs = repair_kraken_layout(self.segment, im)
+                        except GEOSException:
+                            pass
+                        else:
+                            if layout.lines and repairs:
+                                geometry_repairs = repairs
+                                print(f'{filename}: repaired {repairs} line envelopes', flush=True)
+                                break
                     if factor == factors[-1]:
-                        if not isinstance(error, GEOSException):
-                            raise
-                        layout, geometry_repairs = repair_kraken_layout(self.segment, im)
-                        if geometry_repairs:
-                            print(f'{filename}: repaired {geometry_repairs} line envelopes', flush=True)
-                        break
+                        raise
                     continue
                 if layout.lines and factor != 1:
                     layout = resize_layout(layout, derivative.size, im.size)

@@ -501,6 +501,7 @@ ImportResult importManuscriptPages(
           'canvas': ?page.metadata['canvas'],
           'scan': ?page.metadata['scan'],
           'printed_folio': ?page.metadata['printed_folio'],
+          'layout_repair': ?page.metadata['layout_repair'],
         }),
       );
     }

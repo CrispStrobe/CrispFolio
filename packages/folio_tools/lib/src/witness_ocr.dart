@@ -92,6 +92,7 @@ class WitnessOcrJob {
     if (result == null) throw const FormatException('Run this witness OCR job before importing it');
     final declared = {for (final page in pages) page.id: page};
     final recognized = <String, ManuscriptPage>{};
+    final repairedScans = <int>[];
     for (final raw in _list(result['artifacts'], 'OCR artifacts')) {
       final artifact = _object(raw, 'OCR artifact');
       final xml = _text(artifact['xml'], 'OCR XML');
@@ -108,6 +109,7 @@ class WitnessOcrJob {
       if (parsed.length != pageIds.length) {
         throw const FormatException('Witness OCR artifact page count differs from the job');
       }
+      final repaired = format == 'page' && artifact['layout_repair'] == true;
       for (final (i, parsedPage) in parsed.indexed) {
         final page = declared[pageIds[i]];
         if (page == null ||
@@ -115,6 +117,7 @@ class WitnessOcrJob {
             format == 'alto' && parsedPage.folio != '${page.scan}') {
           throw const FormatException('Unexpected, duplicate or out-of-order OCR page');
         }
+        if (repaired) repairedScans.add(page.scan);
         recognized[page.id] = ManuscriptPage(
           folio: page.reference,
           regions: parsedPage.regions,
@@ -125,6 +128,7 @@ class WitnessOcrJob {
             'canvas': page.canvas,
             'scan': '${page.scan}',
             'printed_folio': ?page.printedFolio,
+            if (repaired) 'layout_repair': 'kraken-line-envelopes',
           },
         );
       }
@@ -145,6 +149,8 @@ class WitnessOcrJob {
           'Expression ${document['expression']}',
           'Shelfmark ${document['shelfmark']}',
           'IIIF ${_object(document['manifest'], 'manifest')['url']}',
+          if (repairedScans.isNotEmpty)
+            'Review automatic line-envelope repair on scans ${repairedScans.join(', ')}.',
         ],
       }),
     );
