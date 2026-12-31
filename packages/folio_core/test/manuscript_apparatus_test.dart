@@ -314,6 +314,28 @@ void main() {
       expect(summary.countsByKind[VariantKind.lacuna], 1);
       expect(summary.countsByKind[VariantKind.substitution], 1);
       expect(summary.witnessSigla, ['O', 'P', 'V']);
+
+      // Critical-apparatus formatter, TSV & Markdown exports.
+      final formatted = p0.map(formatCriticalApparatusEntry).toList();
+      expect(formatted.first, contains('prima causa movet ] tr. causa prima movet  P V'));
+      final tsv = exportApparatusTsv(pack, witnesses: const {'V'});
+      expect(tsv, startsWith('ref\tkind\tstart\tend\tlemma\treading\twitnesses\t'));
+      expect(tsv, contains('transposition'));
+      expect(tsv, contains('universa'));
+      expect(tsv, isNot(contains('humana mens')));
+      final md = exportApparatusMarkdown(pack, passage: 0);
+      expect(md, contains('### 1'));
+      expect(md, contains('] add. semper  O'));
+
+      // Pairwise witness agreement matrix separates exact, orthographic, and substantive matches.
+      final matrix = witnessAgreementMatrix([base, witB, witD]);
+      expect(matrix, hasLength(3));
+      final baseVsD = matrix.singleWhere((m) => m.witnessA == 'ms-base' && m.witnessB == 'ms-d');
+      expect(baseVsD.orthographicOnlyMatches, 1);
+      expect(baseVsD.substantiveAgreement, 1.0);
+      final baseVsB = matrix.singleWhere((m) => m.witnessA == 'ms-base' && m.witnessB == 'ms-b');
+      expect(baseVsB.substantiveDivergences, 1);
+      expect(baseVsB.substantiveAgreement, 0.0);
     },
   );
 }

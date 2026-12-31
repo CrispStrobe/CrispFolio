@@ -3024,6 +3024,34 @@ void main() {
       expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
       expect(recCmd.show(recRes), contains('Terminology bridge'));
       expect(recCmd.show(recRes), contains('العقل الفعّال'));
+
+      // SCH-06: folio shelfmarks --format=tsv reconciles Süleymaniye & CUL Geniza variants.
+      final shelfCmd = commands.firstWhere((c) => c.name == 'shelfmarks');
+      final shelfTsv = await shelfCmd.run(lib, {
+        'references':
+            'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
+            'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
+            'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
+        'format': 'tsv',
+      });
+      expect(shelfCmd.show(shelfTsv), startsWith('canonical_key\tkind\trepository\t'));
+      expect(shelfCmd.show(shelfTsv), contains('ms:suleymaniye:ayasofya:2457'));
+      expect(shelfCmd.show(shelfTsv), contains('ms:cul:ts:ar. 43.1'));
+
+      // SCH-07: folio diplomatic --rules=medieval --summary=yes expands scholastic contractions.
+      final msPack = open(importPlain('ꝙ ē tñ', info('ms-la', 'la', 'numbers')));
+      final msLib = MemoryLibrary([msPack]);
+      final dipCmd = commands.firstWhere((c) => c.name == 'diplomatic');
+      final dipRes = await dipCmd.run(msLib, {
+        'text': 'ms-la',
+        'rules': 'medieval',
+        'summary': 'yes',
+      });
+      final dipSummary = dipRes['summary']! as Map<String, Object?>;
+      expect(dipSummary['offsetsVerified'], isTrue);
+      expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
+      expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
+      expect(dipCmd.show(dipRes), contains('quod est tamen'));
     },
   );
 

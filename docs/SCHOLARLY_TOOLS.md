@@ -77,21 +77,22 @@ folio dependence --query=substantia --text=aquinas-st --source=aristotle-la
 
 ## 4. Manuscript Shelfmark Reconciliation (`SCH-06`)
 
-Normalizes repository, fonds, and shelfmark identifiers across **SCTA**, **DRCS**, **PiK**, and **Steinschneider** exports (`parseCatalogueWitnessJson`, `parseCatalogueWitnessTsv`, `reconcileCatalogueExports`), surfacing witness matches alongside explicit metadata conflicts.
+Normalizes repository, fonds, and shelfmark identifiers across **SCTA**, **DRCS**, **PiK**, **Steinschneider**, **DARE**, and **Cairo Geniza** exports (`parseCatalogueWitnessJson`, `parseCatalogueWitnessTsv`, `reconcileCatalogueExports`, `exportReconciliationTsv`) — covering major European, Islamic, Oriental, and Judaica repositories (`BSB`, `BnF`, `ÖNB`, `BAV`, `BL`, `Bodl`, `CUL` / `T-S`, `Leiden`, `Süleymaniye` / `Ayasofya` / `Carullah` / `Feyzullah`, `Escorial`, `NLI`, `JTS`, `NLR` / `Firkovich`, `RSL` / `Günzburg`, `Ambrosiana`, `Marciana`, `BNE`, `Heidelberg`, `Prague`, `Ghent`, `SBB`, `HAB`, `WLB`, `BNU`, `Basel`, `StGallen`, `Troyes`, `Assisi`, `Parma`, `BML`, `BNCF`, `BJ`) and print bibliographies (`GW`, `ISTC`, `VD16–18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), surfacing witness matches alongside explicit metadata conflicts.
 
 ```sh
-folio shelfmarks --input=witnesses.tsv
+folio shelfmarks --references="$(cat witnesses.tsv)"
+folio shelfmarks --references="$(cat witnesses.tsv)" --format=tsv > reconciled.tsv
 ```
 
 ---
 
 ## 5. Diplomatic / Normalized Synchronization (`SCH-07`)
 
-Preserves diplomatic transcriptions verbatim alongside expanded/normalized `edition` layers with reversible character offsets to ALTO/PAGE or IIIF scan coordinates and explicit expansion provenance (`DiplomaticPageSync`, `folio expand`, `folio diplomatic`).
+Preserves diplomatic transcriptions verbatim alongside expanded/normalized `edition` layers with reversible character offsets to ALTO/PAGE or IIIF scan coordinates and explicit expansion provenance (`DiplomaticPageSync`, `reviewedEarlyPrintExpansionRules`, `reviewedMedievalExpansionRules`, `verifyDiplomaticOffsets`, `summarizeDiplomaticSync`, `folio expand`, `folio diplomatic`).
 
 ```sh
 folio expand ms-pack
-folio diplomatic ms-pack --ref=f1r
+folio diplomatic ms-pack --ref=f1r --rules=medieval --summary=yes
 ```
 
 ---
@@ -109,7 +110,7 @@ folio historical-dict ratio --text=lewis-short
 
 ## 7. Multi-Witness Apparatus (`SCH-09`)
 
-Compares manuscript and print witnesses (`compareWitnessPassages`), tracks omissions, additions, substitutions, transpositions, and overlapping variant ranges (`overlappingApparatus`), filters by witness siglum or variant kind (`filterApparatus`), and summarizes apparatus profiles (`summarizeApparatus`).
+Compares manuscript and print witnesses (`compareWitnessPassages`), tracks omissions, additions, substitutions, transpositions, and overlapping variant ranges (`overlappingApparatus`), filters by witness siglum or variant kind (`filterApparatus`), summarizes apparatus profiles (`summarizeApparatus`), formats standard critical-edition notation (`formatCriticalApparatusEntry`), exports filtered TSV/Markdown (`exportApparatusTsv`, `exportApparatusMarkdown`), and computes pairwise witness agreement matrices (`witnessAgreementMatrix`).
 
 ```sh
 folio states <text>
@@ -123,7 +124,7 @@ folio witness <text>
 
 Maintains **42 reviewed, citable translation, commentary, abridgement, refutation, and reception links** anchored to canonical `SCH-04` `work:` IDs across Greek, Latin, Arabic, Judaeo-Arabic, Hebrew, and French traditions (Aristotle, Plato, Boethius, Calcidius, al-Fārābī, Ibn Sīnā, al-Ġazālī, Ibn Rušd, Saadia Gaon, Baḥya ibn Paqūda, Judah Halevi, Maimonides, Augustine, Bonaventure, Thomas Aquinas).
 
-`ReceptionGraph.traceTerminology` bridges any work’s multi-hop reception chain directly into the `SCH-03` Philosophical Terminology Registry, showing how concepts travel across every language hop in the chain (`grc → ar → jrb → he → la → fr`).
+`ReceptionGraph.traceTerminology` bridges any work’s multi-hop reception chain directly into the `SCH-03` Philosophical Terminology Registry — available via `folio reception --terms` and directly inside `WorkPage` / `AuthorsPage` as clickable concept chips showing how philosophical terms travel across every language hop (`grc → ar → jrb → he → la → fr`).
 
 ```sh
 folio reception "Moreh Nevukhim"

@@ -1096,9 +1096,11 @@ final List<Command> _studyCommands = [
         'One shelfmark/print reference per line, or authority|reference|workId|author|folioRange|date',
         required: true,
       ),
+      Param('format', 'Output format: text (default) or tsv', fallback: 'text'),
     ],
     _shelfmarks,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
       final witnesses = _list(r, 'witnesses');
       if (witnesses.isEmpty) return 'No shelfmarks to reconcile.';
       return [
@@ -1167,19 +1169,26 @@ final List<Command> _studyCommands = [
       _text,
       Param('ref', 'Optional passage reference or folio name to synchronize'),
       Param('limit', 'Maximum synchronized pages to return', type: 'integer', fallback: 5),
+      Param('rules', 'Optional built-in reviewed expansion register: early-print or medieval'),
+      Param('summary', 'yes: include offset verification and provenance summary', fallback: 'no'),
     ],
     _diplomaticSync,
     (r) {
       final pages = _list(r, 'pages');
       if (pages.isEmpty) return 'No passages to synchronize.';
-      return [
+      final lines = <String>[
+        if (r['summary'] case final Json s)
+          'Summary: ${s['pageCount']} page(s), ${s['tokenCount']} tokens, '
+              '${s['expandedCount']} expanded, offsetsVerified=${s['offsetsVerified']}, '
+              'scanCoverage=${((s['scanGeometryCoverage'] as num) * 100).toStringAsFixed(0)}%',
         for (final p in pages) ...[
           '${p['editionId']}${p['folio'] != null ? ' · fol. ${p['folio']}' : ''} '
               '(${p['expandedCount']} expanded, ${p['reviewedExpansionCount']} reviewed)',
           '  diplomatic: ${p['diplomaticText']}',
           '  normalized: ${p['normalizedText']}',
         ],
-      ].join('\n');
+      ];
+      return lines.join('\n');
     },
   ),
   Command(
@@ -1699,7 +1708,11 @@ Future<Json> _shelfmarks(Library library, Json a) async {
     }
   }
   final report = reconcileCatalogueExports(claims);
-  return report.toJson();
+  final out = report.toJson();
+  if ((a['format'] as String? ?? 'text').trim().toLowerCase() == 'tsv') {
+    out['tsv'] = exportReconciliationTsv(report);
+  }
+  return out;
 }
 
 Future<Json> _reception(Library library, Json a) async {
@@ -1745,26 +1758,47 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final ref = (a['ref'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
+  final rulesSpec = (a['rules'] as String? ?? '').trim().toLowerCase();
+  final includeSummary = a['summary'] == 'yes';
+  final (reviewedRules, expansionSource) = switch (rulesSpec) {
+    '' => (const <AbbreviationRule>[], ''),
+    'early-print' => (
+      reviewedEarlyPrintExpansionRules(),
+      'CrispFolio reviewed early-print register',
+    ),
+    'medieval' => (reviewedMedievalExpansionRules(), 'CrispFolio reviewed medieval Latin register'),
+    _ => throw UserError('Unknown rules "$rulesSpec": use early-print or medieval'),
+  };
+  final List<DiplomaticPageSync> pages;
   if (ref.isNotEmpty) {
     final resolved = pack.resolve(ref);
     if (resolved.isNotEmpty) {
-      final page = synchronizeDiplomaticPassages(pack, resolved.first, resolved.last);
-      return {
-        'editionId': pack.info.id,
-        'pages': [page.toJson()],
-      };
+      pages = [
+        synchronizeDiplomaticPassages(
+          pack,
+          resolved.first,
+          resolved.last,
+          reviewedRules: reviewedRules,
+          expansionSource: expansionSource,
+        ),
+      ];
+    } else {
+      pages = synchronizeDiplomaticPages(
+        pack,
+        reviewedRules: reviewedRules,
+        expansionSource: expansionSource,
+      ).where((p) => p.folio.toLowerCase() == ref.toLowerCase()).take(limit).toList();
     }
-    final byFolio = synchronizeDiplomaticPages(
+  } else {
+    pages = synchronizeDiplomaticPages(
       pack,
-    ).where((p) => p.folio.toLowerCase() == ref.toLowerCase()).take(limit).toList();
-    return {
-      'editionId': pack.info.id,
-      'pages': [for (final p in byFolio) p.toJson()],
-    };
+      reviewedRules: reviewedRules,
+      expansionSource: expansionSource,
+    ).take(limit).toList();
   }
-  final pages = synchronizeDiplomaticPages(pack).take(limit).toList();
   return {
     'editionId': pack.info.id,
+    if (includeSummary) 'summary': summarizeDiplomaticSync(pages).toJson(),
     'pages': [for (final p in pages) p.toJson()],
   };
 }

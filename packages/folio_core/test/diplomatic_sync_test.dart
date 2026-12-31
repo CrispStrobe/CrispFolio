@@ -156,4 +156,53 @@ dꝫ\tdebet\ttoken\tenclitic -et glyph
     expect(json['expandedCount'], 3);
     expect((json['tokens'] as List).length, 7);
   });
+
+  test(
+    'SCH-07: reviewedMedievalExpansionRules expand scholastic contractions and summarizeDiplomaticSync verifies offsets',
+    () {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'incun-1485',
+          title: 'Quaestiones',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      b
+        ..passage('1')
+        ..token('ſcientia', after: ' ')
+        ..token('ē', after: ' ')
+        ..token('ꝑfectio', after: ' ')
+        ..token('ꝙ', after: ' ')
+        ..token('dñs', after: ' ')
+        ..token('verū', after: '.');
+      b.annotations.addAll([
+        Annotation('page', 0, 6, const {'n': '1r', 'image': '1r.png'}),
+        Annotation('line', 0, 6, const {'bbox': '50,80,700,40', 'region': 'TextLine_1'}),
+      ]);
+      final pack = Pack.open(b.build());
+
+      final pages = synchronizeDiplomaticPages(
+        pack,
+        reviewedRules: reviewedMedievalExpansionRules(),
+        expansionSource: 'CrispFolio reviewed medieval Latin register',
+      );
+      expect(pages, hasLength(1));
+      final page = pages.single;
+      expect(page.diplomaticText, 'ſcientia ē ꝑfectio ꝙ dñs verū.');
+      expect(page.normalizedText, 'scientia est perfectio quod dominus verum.');
+      expect(verifyDiplomaticOffsets(page), isEmpty);
+
+      final summary = summarizeDiplomaticSync(pages);
+      expect(summary.pageCount, 1);
+      expect(summary.tokenCount, 6);
+      expect(summary.expandedCount, 6);
+      expect(summary.offsetsVerified, isTrue);
+      expect(summary.scanGeometryCoverage, 1.0);
+      expect(summary.countsByProvenance[ExpansionProvenance.reviewed], 6);
+    },
+  );
 }

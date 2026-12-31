@@ -181,4 +181,58 @@ Steinschneider-Rev\tMünchen, BSB, Cod. hebr. 95\tmaimonides-guide\tMoses Maimon
       expect(chm.conflicts.single.field, 'date');
     },
   );
+
+  test(
+    'SCH-06: normalizes Süleymaniye, Escorial, Geniza CUL T-S, NLR Firkovich, Marciana, ESTC/CCCM and exports TSV',
+    () {
+      expect(
+        normalizeShelfmark('Istanbul, Süleymaniye, Ayasofya 2457').key,
+        normalizeShelfmark('Ayasofya 2457').key,
+      );
+      expect(
+        normalizeShelfmark('Cambridge, University Library, T-S Ar. 43.1').key,
+        normalizeShelfmark('CUL T-S Ar. 43.1').key,
+      );
+      expect(
+        normalizeShelfmark('El Escorial, RBME, Der. 632').key,
+        normalizeShelfmark('Escorial Derenbourg 632').key,
+      );
+      expect(
+        normalizeShelfmark('Venezia, Biblioteca Marciana, Marc. gr. 200').key,
+        normalizeShelfmark('Marc. gr. 200').key,
+      );
+      expect(
+        normalizeShelfmark('St. Petersburg, NLR, EVR I 12').key,
+        normalizeShelfmark('Firkovich I 12').key,
+      );
+      expect(
+        normalizeShelfmark('St. Petersburg, NLR, EVR I 12').key,
+        isNot(normalizeShelfmark('St. Petersburg, NLR, EVR II 12').key),
+      );
+      expect(normalizeShelfmark('Clm 13501').key, 'ms:bsb:clm:13501');
+      expect(normalizeShelfmark('C 1234').key, 'print:c:1234');
+      expect(normalizeShelfmark('ESTC S111234').kind, WitnessRefKind.printReference);
+      expect(normalizeShelfmark('CCCM 231').key, 'print:cccm:231');
+
+      final report = reconcileCatalogueExports(const [
+        WitnessClaim(
+          authority: 'DARE',
+          reference: 'Istanbul, Süleymaniye, Ayasofya 2457',
+          workId: 'work:ibn-rushd/tahafut-al-tahafut',
+          date: '13th c.',
+        ),
+        WitnessClaim(
+          authority: 'OpenITI',
+          reference: 'Ayasofya 2457',
+          workId: 'work:ibn-rushd/tahafut-al-tahafut',
+          date: '1289',
+        ),
+      ]);
+      final tsv = exportReconciliationTsv(report);
+      expect(tsv, startsWith('canonical_key\tkind\trepository\t'));
+      expect(tsv, contains('ms:suleymaniye:ayasofya:2457'));
+      expect(tsv, contains('\tyes\t'));
+      expect(tsv, contains('date: DARE=13th c. vs OpenITI=1289'));
+    },
+  );
 }

@@ -556,3 +556,211 @@ double? _positiveDouble(String? raw) {
   final n = double.tryParse(raw ?? '');
   return n != null && n.isFinite && n > 0 ? n : null;
 }
+
+/// Reviewed conservative early-print typographic normalization rules (long-s,
+/// standard typographic ligatures, and Latin diphthongs) (`SCH-07`).
+List<AbbreviationRule> reviewedEarlyPrintExpansionRules() => [
+  AbbreviationRule(pattern: 'ſ', expansion: 's', note: 'long-s'),
+  AbbreviationRule(pattern: 'ﬀ', expansion: 'ff', note: 'ligature ff'),
+  AbbreviationRule(pattern: 'ﬁ', expansion: 'fi', note: 'ligature fi'),
+  AbbreviationRule(pattern: 'ﬂ', expansion: 'fl', note: 'ligature fl'),
+  AbbreviationRule(pattern: 'ﬃ', expansion: 'ffi', note: 'ligature ffi'),
+  AbbreviationRule(pattern: 'ﬄ', expansion: 'ffl', note: 'ligature ffl'),
+  AbbreviationRule(pattern: 'ﬅ', expansion: 'st', note: 'ligature st'),
+  AbbreviationRule(pattern: 'æ', expansion: 'ae', note: 'ligature ae'),
+  AbbreviationRule(pattern: 'œ', expansion: 'oe', note: 'ligature oe'),
+  AbbreviationRule(pattern: '&', expansion: 'et', kind: AbbreviationKind.token, note: 'ampersand'),
+];
+
+/// Reviewed medieval & incunabula Latin abbreviation expansion register
+/// extending [reviewedEarlyPrintExpansionRules] with Cappelli-standard
+/// scholastic contractions (`SCH-07`).
+List<AbbreviationRule> reviewedMedievalExpansionRules() => [
+  ...reviewedEarlyPrintExpansionRules(),
+  AbbreviationRule(pattern: 'ꝑ', expansion: 'per', note: 'barred p (per)'),
+  AbbreviationRule(pattern: 'ꝓ', expansion: 'pro', note: 'hooked p (pro)'),
+  AbbreviationRule(
+    pattern: 'ꝙ',
+    expansion: 'quod',
+    kind: AbbreviationKind.token,
+    note: 'crossed q (quod)',
+  ),
+  AbbreviationRule(
+    pattern: 'ꝗ',
+    expansion: 'qui',
+    kind: AbbreviationKind.token,
+    note: 'barred q (qui)',
+  ),
+  AbbreviationRule(
+    pattern: 'ꝫ',
+    expansion: 'et',
+    kind: AbbreviationKind.token,
+    note: 'Tironian et',
+  ),
+  AbbreviationRule(
+    pattern: '⁊',
+    expansion: 'et',
+    kind: AbbreviationKind.token,
+    note: 'Tironian et',
+  ),
+  AbbreviationRule(
+    pattern: 'q̃',
+    expansion: 'quae',
+    kind: AbbreviationKind.token,
+    note: 'q-tilde (quae)',
+  ),
+  AbbreviationRule(
+    pattern: 'ē',
+    expansion: 'est',
+    kind: AbbreviationKind.token,
+    note: 'macron e (est)',
+  ),
+  AbbreviationRule(
+    pattern: 'tñ',
+    expansion: 'tamen',
+    kind: AbbreviationKind.token,
+    note: 'tamen contraction',
+  ),
+  AbbreviationRule(
+    pattern: 'dñs',
+    expansion: 'dominus',
+    kind: AbbreviationKind.token,
+    note: 'nomen sacrum dominus',
+  ),
+  AbbreviationRule(
+    pattern: 'iħs',
+    expansion: 'Iesus',
+    kind: AbbreviationKind.token,
+    note: 'nomen sacrum Iesus',
+  ),
+  AbbreviationRule(
+    pattern: 'xps',
+    expansion: 'Christus',
+    kind: AbbreviationKind.token,
+    note: 'nomen sacrum Christus',
+  ),
+  AbbreviationRule(
+    pattern: 'scʒ',
+    expansion: 'scilicet',
+    kind: AbbreviationKind.token,
+    note: 'scilicet contraction',
+  ),
+  AbbreviationRule(
+    pattern: r'ũ$',
+    expansion: 'um',
+    kind: AbbreviationKind.regex,
+    note: 'final nasal u-tilde',
+  ),
+  AbbreviationRule(
+    pattern: r'ū$',
+    expansion: 'um',
+    kind: AbbreviationKind.regex,
+    note: 'final nasal u-macron',
+  ),
+];
+
+/// Aggregate verification summary over one or more [DiplomaticPageSync] pages (`SCH-07`).
+class DiplomaticSyncSummary {
+  const DiplomaticSyncSummary({
+    required this.pageCount,
+    required this.tokenCount,
+    required this.expandedCount,
+    required this.tokensWithScanGeometry,
+    required this.countsByProvenance,
+    required this.offsetVerificationErrors,
+  });
+
+  final int pageCount;
+  final int tokenCount;
+  final int expandedCount;
+  final int tokensWithScanGeometry;
+  final Map<ExpansionProvenance, int> countsByProvenance;
+  final List<String> offsetVerificationErrors;
+
+  double get scanGeometryCoverage => tokenCount == 0 ? 0.0 : tokensWithScanGeometry / tokenCount;
+  bool get offsetsVerified => offsetVerificationErrors.isEmpty;
+
+  Map<String, Object?> toJson() => {
+    'pageCount': pageCount,
+    'tokenCount': tokenCount,
+    'expandedCount': expandedCount,
+    'tokensWithScanGeometry': tokensWithScanGeometry,
+    'scanGeometryCoverage': double.parse(scanGeometryCoverage.toStringAsFixed(4)),
+    'offsetsVerified': offsetsVerified,
+    'countsByProvenance': {for (final e in countsByProvenance.entries) e.key.name: e.value},
+    if (offsetVerificationErrors.isNotEmpty) 'offsetVerificationErrors': offsetVerificationErrors,
+  };
+}
+
+/// Verifies every token's diplomatic/normalized UTF-16 slice alignment and
+/// reversible offset lookup on [page], returning any discrepancies (empty list
+/// means 100% verified) (`SCH-07`).
+List<String> verifyDiplomaticOffsets(DiplomaticPageSync page) {
+  final errors = <String>[];
+  for (final t in page.tokens) {
+    if (t.diplomaticStart < 0 ||
+        t.diplomaticEnd > page.diplomaticText.length ||
+        t.diplomaticEnd < t.diplomaticStart) {
+      errors.add(
+        'Token ${t.tokenIndex}: invalid diplomatic span [${t.diplomaticStart}, ${t.diplomaticEnd})',
+      );
+      continue;
+    }
+    final dipSlice = page.diplomaticText.substring(t.diplomaticStart, t.diplomaticEnd);
+    if (dipSlice != t.diplomatic) {
+      errors.add('Token ${t.tokenIndex}: diplomatic slice "$dipSlice" != "${t.diplomatic}"');
+    }
+    if (t.normalizedStart < 0 ||
+        t.normalizedEnd > page.normalizedText.length ||
+        t.normalizedEnd < t.normalizedStart) {
+      errors.add(
+        'Token ${t.tokenIndex}: invalid normalized span [${t.normalizedStart}, ${t.normalizedEnd})',
+      );
+      continue;
+    }
+    final normSlice = page.normalizedText.substring(t.normalizedStart, t.normalizedEnd);
+    if (normSlice != t.normalized) {
+      errors.add('Token ${t.tokenIndex}: normalized slice "$normSlice" != "${t.normalized}"');
+    }
+    if (t.diplomaticEnd > t.diplomaticStart) {
+      final mapped = page.mapDiplomaticRangeToNormalized(t.diplomaticStart, t.diplomaticEnd);
+      if (mapped == null || mapped.start != t.normalizedStart || mapped.end != t.normalizedEnd) {
+        errors.add('Token ${t.tokenIndex}: diplomatic→normalized mapping mismatch');
+      }
+      final back = page.mapNormalizedRangeToDiplomatic(t.normalizedStart, t.normalizedEnd);
+      if (back == null || back.start != t.diplomaticStart || back.end != t.diplomaticEnd) {
+        errors.add('Token ${t.tokenIndex}: normalized→diplomatic round-trip mismatch');
+      }
+    }
+  }
+  return errors;
+}
+
+/// Computes an aggregate [DiplomaticSyncSummary] across [pages], running
+/// [verifyDiplomaticOffsets] on every page (`SCH-07`).
+DiplomaticSyncSummary summarizeDiplomaticSync(List<DiplomaticPageSync> pages) {
+  var tokens = 0;
+  var expanded = 0;
+  var withGeo = 0;
+  final byProv = <ExpansionProvenance, int>{};
+  final errors = <String>[];
+  for (final page in pages) {
+    tokens += page.tokens.length;
+    expanded += page.expandedCount;
+    for (final t in page.tokens) {
+      if (t.scanRegion != null) withGeo++;
+      byProv[t.provenance] = (byProv[t.provenance] ?? 0) + 1;
+    }
+    for (final err in verifyDiplomaticOffsets(page)) {
+      errors.add('${page.folio.isNotEmpty ? 'fol. ${page.folio}: ' : ''}$err');
+    }
+  }
+  return DiplomaticSyncSummary(
+    pageCount: pages.length,
+    tokenCount: tokens,
+    expandedCount: expanded,
+    tokensWithScanGeometry: withGeo,
+    countsByProvenance: Map<ExpansionProvenance, int>.unmodifiable(byProv),
+    offsetVerificationErrors: List<String>.unmodifiable(errors),
+  );
+}

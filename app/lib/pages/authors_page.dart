@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -11,6 +13,7 @@ import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../words/words.dart';
+import 'terminology_page.dart';
 
 /// Opens the page of the work that [info] is a text of.
 Future<void> openWork(BuildContext context, PackInfo info) async {
@@ -500,6 +503,48 @@ class _ReceptionLinksSection extends StatelessWidget {
                 ),
               ),
           ],
+          Builder(
+            builder: (context) {
+              final concordance =
+                  ShelfScope.maybeOf(context)?.terminology ?? TerminologyConcordance();
+              final bridge = ReceptionGraph().traceTerminology(workId, concordance, limit: 6);
+              if (bridge.languages.length < 2 || bridge.concepts.isEmpty) {
+                return const SizedBox.shrink();
+              }
+              return Padding(
+                padding: const EdgeInsets.only(top: 10),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      '${tr('Philosophical terms')} · ${bridge.languages.join(' → ')}',
+                      style: textTheme.labelMedium?.copyWith(color: scheme.primary),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 6,
+                      runSpacing: 4,
+                      children: [
+                        for (final item in bridge.concepts)
+                          ActionChip(
+                            key: ValueKey('reception-term-${item.concept.id}'),
+                            visualDensity: VisualDensity.compact,
+                            label: Text(item.concept.label),
+                            onPressed: () => unawaited(
+                              Navigator.of(context).push(
+                                MaterialPageRoute<void>(
+                                  builder: (_) => TerminologyPage(initialQuery: item.concept.label),
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                  ],
+                ),
+              );
+            },
+          ),
         ],
       ),
     );
