@@ -4,6 +4,7 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Measured the Georges predictor on [42 Clementine passages](../tool/GEORGES.md#real-passage-checks). Three of 24 singly labelled targets received correct suggestions, all for *creo*. The other 21 received none. Kept the existing scope and threshold.
 - Added [Abbott-Smith and HebrewStrong downloads](LEXICON_SOURCES.md#installing-the-two-biblical-dictionaries). Verified all 5,896 Greek and 8,674 Hebrew and Aramaic articles through import and reopening, plus word and Strong number lookups and first-tap reader tests.
 - Verified the [Jastrow 1903 local import](../tool/jastrow/README.md) against the publisher’s database metadata and all 32,512 linked records. Kept printed homograph labels separate from lookup keys. Recorded two equivalences and four gaps.
 - Added [offline sentence dictionary choices](LATIN_WORDS.md#choosing-a-definition-in-a-sentence) for Georges and private Latin lexicons. Imported TEI definitions and translations can be selected per occurrence. Readers can inspect examples and notes alongside them. The optional model skips manually glossed targets and edition glosses remain protected.
