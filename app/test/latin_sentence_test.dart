@@ -1,6 +1,7 @@
 import 'dart:convert';
 
 import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/parts/latin_bert.dart';
 import 'package:crispfolio/parts/crisp_nlp.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -127,6 +128,56 @@ Future<Shelf> _open(
 }
 
 void main() {
+  testWidgets('Latin BERT matches a numbered article and a unique byte range only', (tester) async {
+    final dictionary = PackBuilder(entryOf('lewis-short').info())
+      ..passage('in')
+      ..token('in', layers: {'lemma': 'in'})
+      ..token('1. in (prep.)')
+      ..token('I. With abl.')
+      ..token('II. With acc.');
+    final shelf = await _open(
+      tester,
+      _Offline(),
+      'In urbe manet et in urbem venit.',
+      0,
+      dictionary: ImportResult(dictionary),
+    );
+    expect(find.byType(LatinBert), findsNothing);
+    await tapVisible(tester, find.text('Glosses'));
+    final targets = tester.widget<LatinBert>(find.byType(LatinBert)).tokens;
+    final occurrences = targets.where((t) => t['lemma'] == 'in').toList();
+    expect(occurrences.map((t) => t['start']), [0, 17]);
+    final pack = await shelf.open('lewis-short');
+    final result = <String, dynamic>{
+      ...occurrences.last,
+      'key': 'in1',
+      'section': 'II',
+      'gap': 0.04,
+    };
+    List<String> resolve(List<Json> results) => latinBertHints(pack, targets, {
+      'source': 'lewis-short',
+      'model': 'latin-bert-ls-v1',
+      'results': results,
+    });
+    expect(resolve([result]), ['in (#5) · II. With acc.']);
+    expect(resolve([result, result]), isEmpty);
+    for (final change in <Json>[
+      {'key': 'in2'},
+      {'key': 'in'},
+      {'gap': 0.001},
+      {'text': 'In'},
+      {'end': 20},
+      {'section': 'III'},
+    ]) {
+      expect(
+        resolve([
+          {...result, ...change},
+        ]),
+        isEmpty,
+      );
+    }
+  });
+
   testWidgets('gender agreement stays separate from the common adjective', (tester) async {
     await _open(tester, _Offline(), 'omnis terra.', 0);
     expect(find.textContaining('nominative, singular, common'), findsOneWidget);

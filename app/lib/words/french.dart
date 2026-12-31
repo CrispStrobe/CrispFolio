@@ -1526,6 +1526,12 @@ const french = {
   'Include predicted lengths': 'Inclure les longueurs prédites',
   'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.': 'Les macrons facultatifs suivent la lecture choisie ou classée en tête. La scansion, les formes et les finales de quatre lettres ajoutent des longueurs, sauf si la scansion indique une brève.',
   'Possible analysis from spelling': 'Analyse possible selon la graphie',
+  'Latin BERT suggestions · Lewis & Short': 'Suggestions de Latin BERT · Lewis & Short',
+  'No clear section match.': 'Aucune section ne correspond clairement.',
+  'Send this sentence to local Latin BERT (127.0.0.1)':
+      'Envoyer cette phrase à Latin BERT en local (127.0.0.1)',
+  'Check the local Latin BERT helper and Lewis & Short dictionary.':
+      'Vérifiez le service local Latin BERT et le dictionnaire Lewis & Short.',
   'Show long vowels': 'Afficher les voyelles longues',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',

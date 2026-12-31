@@ -1528,6 +1528,12 @@ const german = {
   'Include predicted lengths': 'Vermutete Längen einbeziehen',
   'Optional macrons use your reading or the first ranked form. Scansion, word forms and four-letter endings supply additional lengths. Explicit short vowels in the scansion block those additions.': 'Optionale Makra folgen der gewählten oder erstgereihten Lesart. Skansion, Wortformen und Endungen aus vier Buchstaben ergänzen Längen. Eine explizite Kürze in der Skansion sperrt solche Ergänzungen.',
   'Possible analysis from spelling': 'Mögliche Analyse nach der Schreibweise',
+  'Latin BERT suggestions · Lewis & Short': 'Vorschläge von Latin BERT · Lewis & Short',
+  'No clear section match.': 'Kein eindeutiger Wörterbuchabschnitt gefunden.',
+  'Send this sentence to local Latin BERT (127.0.0.1)':
+      'Diesen Satz an das lokale Latin BERT senden (127.0.0.1)',
+  'Check the local Latin BERT helper and Lewis & Short dictionary.':
+      'Lokalen Latin-BERT-Dienst und Wörterbuch von Lewis & Short prüfen.',
   'Show long vowels': 'Lange Vokale anzeigen',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

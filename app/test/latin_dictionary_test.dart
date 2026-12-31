@@ -2,11 +2,18 @@ import 'package:crispfolio/parts/latin_dictionary.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
-import 'package:material_ui/material_ui.dart' show SelectableText;
 
 import 'support.dart';
 
 void main() {
+  test('Georges is an external article link only', () {
+    expect(catalogue.any((e) => e.info().id == 'georges'), isFalse);
+    expect(
+      georgesArticle('013203').toString(),
+      'https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_013203',
+    );
+  });
+
   testWidgets('Nun at a stanza boundary opens the Hebrew letter offline', (tester) async {
     const source = 'Nun Lucerna pedibus meis verbum tuum.';
     final shelf = await shelfWith([
@@ -137,7 +144,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/vulgata/DAN.1.9');
     await tapWord(tester, 'Danieli');
     expect(find.text('Daniel, a personal name'), findsOneWidget);
-    expect(find.textContaining('Georges (de)'), findsOneWidget);
+    expect(find.text('Georges (de)'), findsOneWidget);
     expect(shelf.has('whitaker-la'), isFalse);
     expect((await shelf.open('vulgata')).passageText(0), source);
   });
@@ -229,44 +236,6 @@ void main() {
     expect(shelf.has('whitaker-la'), isFalse);
   });
 
-  testWidgets('Georges opens the exact local article with its full text for creavit', (
-    tester,
-  ) async {
-    final dictionary = PackBuilder(entryOf('georges').info());
-    addGeorgesArticles(dictionary, [
-      {
-        'id': 'georges_013204',
-        'lemma': 'creo [2]',
-        'lemma_sauber': 'creo',
-        'volltext': 'Other sense',
-      },
-      {
-        'id': 'georges_013203',
-        'lemma': 'creo [1]',
-        'lemma_sauber': 'creo',
-        'volltext': 'schaffen, erschaffen = erzeugen',
-      },
-    ]);
-    final shelf = await shelfWith([
-      importVerseLines('In principio creavit Deus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
-      ImportResult(dictionary),
-    ]);
-    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
-    await tapWord(tester, 'creavit');
-    expect(find.textContaining('schaffen, erschaffen', findRichText: true), findsWidgets);
-    await tapVisible(tester, find.text('Georges (de)'));
-    expect(find.text('Georges · creo [1]'), findsOneWidget);
-    expect(find.text('schaffen, erschaffen = erzeugen'), findsWidgets);
-    expect(
-      find.byWidgetPredicate(
-        (w) => w is SelectableText && w.semanticsLabel == 'schaffen, erschaffen = erzeugen',
-      ),
-      findsOneWidget,
-    );
-    await tapVisible(tester, find.text('Close').last);
-    expect(find.text('creāvit · from creo'), findsOneWidget);
-  });
-
   testWidgets('Genesis links a finite verb to a German infinitive article', (tester) async {
     final dictionary = PackBuilder(entryOf('wikt-la-de').info())
       ..passage('creare')
@@ -279,7 +248,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
     await tapWord(tester, 'creavit');
     expect(find.text('creāvit · from creo'), findsOneWidget);
-    expect(find.textContaining('Georges (de)'), findsOneWidget);
+    expect(find.text('Georges (de)'), findsOneWidget);
     expect(find.textContaining('erschaffen', findRichText: true), findsWidgets);
     expect((await shelf.open('vulgata')).passageText(0), 'In principio creavit Deus.');
   });
