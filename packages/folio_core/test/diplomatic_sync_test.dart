@@ -45,6 +45,9 @@ Pack _earlyPrintPack() {
   builder.annotations.addAll([
     Annotation('page', 0, 7, const {
       'n': '12r',
+      'scan': '27',
+      'printed_folio': 'XIIr',
+      'canvas': 'https://example.org/iiif/canvas/27',
       'image': 'venice1495_012r.jpg',
       'width': '1200',
       'height': '1800',
@@ -53,6 +56,7 @@ Pack _earlyPrintPack() {
     Annotation('line', 4, 7, const {'region': 'MainZone_1', 'bbox': '100,200,800,60'}),
     Annotation('page', 7, 9, const {
       'n': '12v',
+      'scan': '28',
       'image': 'venice1495_012v.jpg',
       'width': '1200',
       'height': '1800',
@@ -73,6 +77,17 @@ Pack _earlyPrintPack() {
 }
 
 void main() {
+  test('physical page filters use scan and printed folio evidence', () {
+    final pack = _earlyPrintPack();
+    final found = synchronizeDiplomaticPages(pack, folio: 'xiir', scanNumber: 27).single;
+    expect(found.folio, '12r');
+    expect(found.toJson(), containsPair('printedFolio', 'XIIr'));
+    expect(found.toJson(), containsPair('scanNumber', 27));
+    expect(found.toJson(), containsPair('canvas', 'https://example.org/iiif/canvas/27'));
+    expect(synchronizeDiplomaticPages(pack, folio: 'XIIr', scanNumber: 28), isEmpty);
+    expect(synchronizeDiplomaticPages(pack, folio: '12v').single.scanNumber, 28);
+  });
+
   test('SCH-07: synchronizes diplomatic and normalized offsets reversibly across ALTO pages', () {
     final pack = _earlyPrintPack();
     final reviewedRules = parseAbbreviationTable('''

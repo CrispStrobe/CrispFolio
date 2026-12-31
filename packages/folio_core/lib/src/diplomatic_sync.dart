@@ -109,6 +109,9 @@ class DiplomaticPageSync {
     required this.diplomaticText,
     required this.normalizedText,
     required this.tokens,
+    this.scanNumber,
+    this.printedFolio = '',
+    this.canvas = '',
   });
 
   final String editionId;
@@ -118,6 +121,9 @@ class DiplomaticPageSync {
   final double? height;
   final int firstPassage;
   final int lastPassage;
+  final int? scanNumber;
+  final String printedFolio;
+  final String canvas;
 
   /// Exact diplomatic transcription preserving original spelling and signs.
   final String diplomaticText;
@@ -240,6 +246,9 @@ class DiplomaticPageSync {
   Map<String, Object?> toJson() => {
     'editionId': editionId,
     if (folio.isNotEmpty) 'folio': folio,
+    if (scanNumber != null) 'scanNumber': scanNumber,
+    if (printedFolio.isNotEmpty) 'printedFolio': printedFolio,
+    if (canvas.isNotEmpty) 'canvas': canvas,
     if (image.isNotEmpty) 'image': image,
     if (width != null) 'width': width,
     if (height != null) 'height': height,
@@ -270,6 +279,9 @@ DiplomaticPageSync synchronizeDiplomaticPassages(
   String image = '',
   double? width,
   double? height,
+  int? scanNumber,
+  String printedFolio = '',
+  String canvas = '',
 }) {
   if (pack.passageCount == 0 ||
       firstPassage < 0 ||
@@ -283,6 +295,9 @@ DiplomaticPageSync synchronizeDiplomaticPassages(
       height: height,
       firstPassage: firstPassage,
       lastPassage: lastPassage,
+      scanNumber: scanNumber,
+      printedFolio: printedFolio,
+      canvas: canvas,
       diplomaticText: '',
       normalizedText: '',
       tokens: const [],
@@ -405,6 +420,9 @@ DiplomaticPageSync synchronizeDiplomaticPassages(
     height: height,
     firstPassage: firstPassage,
     lastPassage: lastPassage,
+    scanNumber: scanNumber,
+    printedFolio: printedFolio,
+    canvas: canvas,
     diplomaticText: dipBuf.toString(),
     normalizedText: normBuf.toString(),
     tokens: List<DiplomaticTokenSync>.unmodifiable(synced),
@@ -417,6 +435,9 @@ List<DiplomaticPageSync> synchronizeDiplomaticPages(
   Pack pack, {
   List<AbbreviationRule> reviewedRules = const [],
   String expansionSource = '',
+  String? folio,
+  int? scanNumber,
+  int? limit,
 }) {
   if (pack.passageCount == 0) return const [];
   final pages = [
@@ -425,6 +446,7 @@ List<DiplomaticPageSync> synchronizeDiplomaticPages(
   ]..sort((a, b) => a.start.compareTo(b.start));
 
   if (pages.isEmpty) {
+    if (folio != null || scanNumber != null) return const [];
     return [
       synchronizeDiplomaticPassages(
         pack,
@@ -437,8 +459,19 @@ List<DiplomaticPageSync> synchronizeDiplomaticPages(
   }
 
   final out = <DiplomaticPageSync>[];
+  final requestedFolio = folio?.toLowerCase();
   for (var i = 0; i < pages.length; i++) {
     final ann = pages[i];
+    final label = ann.data['n'] ?? '${i + 1}';
+    final printed = ann.data['printed_folio'] ?? '';
+    final scan = int.tryParse(ann.data['scan'] ?? '');
+    if (limit != null && out.length >= limit) break;
+    if (requestedFolio != null &&
+        label.toLowerCase() != requestedFolio &&
+        printed.toLowerCase() != requestedFolio) {
+      continue;
+    }
+    if (scanNumber != null && scanNumber != scan) continue;
     final firstPassage = pack.passageOf(ann.start);
     final nextStart = i + 1 < pages.length ? pages[i + 1].start : pack.tokenCount;
     final lastToken = (nextStart - 1).clamp(ann.start, pack.tokenCount - 1);
@@ -452,10 +485,13 @@ List<DiplomaticPageSync> synchronizeDiplomaticPages(
         lastPassage,
         reviewedRules: reviewedRules,
         expansionSource: expansionSource,
-        folio: ann.data['n'] ?? '${i + 1}',
+        folio: label,
         image: ann.data['image'] ?? '',
         width: width,
         height: height,
+        scanNumber: scan,
+        printedFolio: printed,
+        canvas: ann.data['canvas'] ?? '',
       ),
     );
   }

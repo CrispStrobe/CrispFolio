@@ -1168,6 +1168,8 @@ final List<Command> _studyCommands = [
     const [
       _text,
       Param('ref', 'Optional passage reference or folio name to synchronize'),
+      Param('folio', 'Select a page by its manuscript label or verified printed folio'),
+      Param('scan', 'Select a page by its recorded scan number', type: 'integer'),
       Param('limit', 'Maximum synchronized pages to return', type: 'integer', fallback: 5),
       Param('rules', 'Optional built-in reviewed expansion register: early-print or medieval'),
       Param('summary', 'yes: include offset verification and provenance summary', fallback: 'no'),
@@ -1181,13 +1183,21 @@ final List<Command> _studyCommands = [
           'Summary: ${s['pageCount']} page(s), ${s['tokenCount']} tokens, '
               '${s['expandedCount']} expanded, offsetsVerified=${s['offsetsVerified']}, '
               'scanCoverage=${((s['scanGeometryCoverage'] as num) * 100).toStringAsFixed(0)}%',
-        for (final p in pages) ...[
-          '${p['editionId']}${p['folio'] != null ? ' · fol. ${p['folio']}' : ''} '
-              '(${p['expandedCount']} expanded, ${p['reviewedExpansionCount']} reviewed)',
+      ];
+      for (final p in pages) {
+        final folio = p['printedFolio'] ?? p['folio'];
+        final scan = p['scanNumber'];
+        final location = [
+          p['editionId'],
+          if (folio != null && folio != '$scan') 'fol. $folio',
+          if (scan != null) 'scan $scan',
+        ].join(' · ');
+        lines.addAll([
+          '$location (${p['expandedCount']} expanded, ${p['reviewedExpansionCount']} reviewed)',
           '  diplomatic: ${p['diplomaticText']}',
           '  normalized: ${p['normalizedText']}',
-        ],
-      ];
+        ]);
+      }
       return lines.join('\n');
     },
   ),
@@ -1757,6 +1767,12 @@ Future<Json> _reception(Library library, Json a) async {
 Future<Json> _diplomaticSync(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
   final ref = (a['ref'] as String? ?? '').trim();
+  final folio = (a['folio'] as String? ?? '').trim();
+  final scan = a['scan'] as int?;
+  if (ref.isNotEmpty && (folio.isNotEmpty || scan != null)) {
+    throw UserError('Set a passage reference or a physical page selector');
+  }
+  if (scan != null && scan < 1) throw UserError('The scan number must be positive');
   final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
   final rulesSpec = (a['rules'] as String? ?? '').trim().toLowerCase();
   final includeSummary = a['summary'] == 'yes';
@@ -1787,14 +1803,19 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
         pack,
         reviewedRules: reviewedRules,
         expansionSource: expansionSource,
-      ).where((p) => p.folio.toLowerCase() == ref.toLowerCase()).take(limit).toList();
+        folio: ref,
+        limit: limit,
+      );
     }
   } else {
     pages = synchronizeDiplomaticPages(
       pack,
       reviewedRules: reviewedRules,
       expansionSource: expansionSource,
-    ).take(limit).toList();
+      folio: folio.isEmpty ? null : folio,
+      scanNumber: scan,
+      limit: limit,
+    );
   }
   return {
     'editionId': pack.info.id,
