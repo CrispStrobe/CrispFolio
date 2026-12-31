@@ -5,7 +5,7 @@ import tempfile
 import unittest
 
 from build_crispasr_catalog import (
-    DICTIONARIES, DICTS, HF, MODEL, VOICES, combine, pinned, registry, resolve,
+    DICTIONARIES, DICTS, HF, MODEL, VOICES, PIPER_REVIEWED, combine, pinned, registry, resolve,
 )
 
 
@@ -19,9 +19,9 @@ class SpeechManifestTest(unittest.TestCase):
         # These counts cover the complete pinned registry and catalogue union.
         rows = self.rows
         urls = [url for r in rows for url in (r['url'], *r.get('mirrors', []))]
-        self.assertEqual(len(urls), 709)
+        self.assertEqual(len(urls), 701)
         self.assertEqual(len(set(urls)), len(urls))
-        self.assertEqual(len(rows), 691)
+        self.assertEqual(len(rows), 683)
         self.assertEqual(len({r['sha256'] for r in rows}), len(rows))
         for url in urls:
             self.assertRegex(url, r'^https://(?:huggingface.co/.+/resolve|raw.githubusercontent.com/CrispStrobe/CrispASR)/[a-f0-9]{40}/')
@@ -33,6 +33,14 @@ class SpeechManifestTest(unittest.TestCase):
             self.assertIsInstance(row['license'], str)
             self.assertFalse(set(row['languages']) & {'jp', 'sp', 'kr'})
         self.assertTrue(any({'zh', 'yue'} <= set(r['languages']) for r in rows))
+
+    def test_piper_exact_reviewed_payloads(self):
+        rows = {r['url'].rsplit('/', 1)[-1]: r for r in self.rows if r['backend'] == 'piper'}
+        self.assertEqual(set(rows), set(PIPER_REVIEWED))
+        for filename, reviewed in PIPER_REVIEWED.items():
+            for key, value in reviewed.items():
+                self.assertEqual(rows[filename][key], value)
+            self.assertEqual(len(rows[filename]['languages']), 1)
 
     def test_playback_bundle(self):
         def asset(base, path):
