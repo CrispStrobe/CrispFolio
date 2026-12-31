@@ -182,13 +182,40 @@ DICTIONARIES = {
 }
 
 
+PIPER_REVIEWED = {'piper-en_GB-cori-medium-f16.gguf': {'url': 'https://huggingface.co/cstr/piper-voices-GGUF/resolve/e1c43ca8996facbc317bc8f058f27c09e6d4a5fa/piper-en_GB-cori-medium-f16.gguf',
+                                      'bytes': 31419552,
+                                      'sha256': 'aa66b20f43f2107ae646a89d5e98c2fe995230799a4487af32ea62223fc4f0c7',
+                                      'license': 'MIT (upstream collection tag); CC-BY-4.0 dataset: Hi-Fi TTS, SLR109',
+                                      'languages': ['en']},
+ 'piper-de_DE-thorsten_emotional-medium-f16.gguf': {'url': 'https://huggingface.co/cstr/piper-voices-GGUF/resolve/e1c43ca8996facbc317bc8f058f27c09e6d4a5fa/piper-de_DE-thorsten_emotional-medium-f16.gguf',
+                                                    'bytes': 38205312,
+                                                    'sha256': 'cefdb20c93c8e3f64abbd38200dc3b7683d66d1cc8440e5329e787b90463aafc',
+                                                    'license': 'MIT (upstream collection tag); CC0 dataset: '
+                                                               'Thorsten-Voice / rdh',
+                                                    'languages': ['de']},
+ 'piper-de_DE-mls-medium-f16.gguf': {'url': 'https://huggingface.co/cstr/piper-voices-GGUF/resolve/e1c43ca8996facbc317bc8f058f27c09e6d4a5fa/piper-de_DE-mls-medium-f16.gguf',
+                                     'bytes': 38440928,
+                                     'sha256': '0e93cef771a0330de3d87cf1ce209787af498c35ec8e5960d0dc30e78c825112',
+                                     'license': 'MIT (upstream collection tag); CC-BY-4.0 dataset: MLS, SLR94',
+                                     'languages': ['de']}}
+
 def records(cpp, weaver):
+    # The upstream collection tag does not express per-voice training rights.
+    # Only the exact, source-bound December conversions are offered. Do not
+    # permit a refreshed repo listing to introduce an unreviewed voice.
+    for name, reviewed in PIPER_REVIEWED.items():
+        yield dict(reviewed, title=name, backend='piper', kind='tts')
+
     for entry in weaver:
+        if entry['backend'] == 'piper':
+            continue
         yield dict(url=entry['url'], title=entry['displayName'], backend=entry['backend'],
                    kind=entry['kind'], languages=entry.get('languages', []),
                    bytes=entry['sizeBytes'], sha256=entry.get('checksum') or '',
                    license=entry.get('license', ''))
     for backend, name, url, license, companion in registry(cpp):
+        if backend == 'piper':
+            continue
         yield dict(url=url, title=name, backend=backend,
                    kind=model_kind(backend, name, companion), languages=[],
                    bytes=0, sha256='', license=license)
