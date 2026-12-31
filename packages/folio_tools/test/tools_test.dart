@@ -1368,6 +1368,14 @@ void main() {
         'mode': 'declare',
       },
       'learn-tsv': {'text': 'gnt'},
+      'profile': {'text': 'gnt'},
+      'features': {'text': 'gnt'},
+      'values': {'text': 'gnt', 'feature': 'text'},
+      'graph-search': {'text': 'gnt', 'query': 'passage\n  word'},
+      'node': {'text': 'gnt', 'node': 0},
+      'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
+      'aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
+      'doc': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

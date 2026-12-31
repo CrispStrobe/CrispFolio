@@ -1,0 +1,463 @@
+part of '../commands.dart';
+
+final List<Command> _graphCommands = [
+  Command(
+    'profile',
+    'describe_corpus',
+    'Inspect an installed text\'s annotated corpus graph schema: node types (otype), overlapping '
+        'hierarchy matrix, token/node/edge features, value distributions, verified example queries, '
+        'and edition/licence provenance. Fully offline, no LLM required.',
+    const [
+      _text,
+      Param('top', 'Most frequent values to show per feature', type: 'integer', fallback: 10),
+      Param('samples', 'Sample attested nodes per type', type: 'integer', fallback: 3),
+      Param('format', 'json or markdown', fallback: 'json'),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final profile = CorpusProfile.of(
+        pack,
+        topValues: (a['top'] as int).clamp(1, 100),
+        sampleNodes: (a['samples'] as int).clamp(0, 20),
+      );
+      final json = profile.toJson();
+      if (a['format'] == 'markdown') {
+        return {...json, 'markdown': profile.toMarkdown()};
+      }
+      return json;
+    },
+    (r) => r['markdown'] is String
+        ? r['markdown']! as String
+        : const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'features',
+    'list_features',
+    'List all token layers, node features, and directed edge features in an installed text, '
+        'with value types, coverage, cardinalities, and descriptions.',
+    const [_text, Param('kind', 'Filter: all, node, token, or edge', fallback: 'all')],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final profile = CorpusProfile.of(pack, topValues: 5, sampleNodes: 0);
+      final kind = (a['kind'] as String).toLowerCase();
+      final items = <Map<String, Object?>>[
+        if (kind == 'all' || kind == 'node' || kind == 'token')
+          for (final f in profile.features)
+            if (kind == 'all' ||
+                (kind == 'token' && f.kind == 'token_layer') ||
+                (kind == 'node' && f.kind == 'node_feature'))
+              f.toJson(),
+        if (kind == 'all' || kind == 'edge')
+          for (final e in profile.edges) e.toJson(),
+      ];
+      return {
+        'source': _source(pack.info),
+        'nodeTypes': [
+          for (final t in profile.nodeTypes) {'type': t.type, 'count': t.count},
+        ],
+        'features': items,
+      };
+    },
+    (r) => [
+      for (final f in _list(r, 'features'))
+        '${'${f['name']}'.padRight(18)} ${'${f['kind']}'.padRight(13)} '
+            '${'${f['valueType']}'.padRight(5)} ${f['populatedCount']} values '
+            '(${f['distinctCount']} distinct)  ${f['description'] ?? ''}',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'values',
+    'feature_values',
+    'Return the exact value frequency distribution, tagset glosses, and sample nodes for one '
+        'feature in an installed text.',
+    const [
+      _text,
+      Param('feature', 'Feature name (from list_features)', required: true),
+      Param('type', 'Optional node type filter (e.g. clause, word, verse)'),
+      Param('limit', 'Most frequent values to show', type: 'integer', fallback: 30),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final g = CorpusGraph.of(pack);
+      final feat = a['feature'] as String;
+      final nodeType = a['type'] as String?;
+      if (nodeType != null && !g.nodeTypes.contains(nodeType)) {
+        throw UserError('Unknown node type "$nodeType". Available: ${g.nodeTypes.join(', ')}');
+      }
+      if (!g.nodeFeatureNames.contains(feat)) {
+        throw UserError('Unknown feature "$feat". Available: ${g.nodeFeatureNames.join(', ')}');
+      }
+      final counts = g.featureValueCounts(feat, type: nodeType);
+      final sorted = counts.entries.toList()
+        ..sort((x, y) => y.value != x.value ? y.value.compareTo(x.value) : x.key.compareTo(y.key));
+      final limit = (a['limit'] as int).clamp(1, 500);
+      final total = counts.values.fold<int>(0, (x, y) => x + y);
+      return {
+        'source': _source(pack.info),
+        'feature': feat,
+        'type': ?nodeType,
+        'totalPopulated': total,
+        'distinctCount': counts.length,
+        'values': [
+          for (final e in sorted.take(limit))
+            {'value': e.key, 'count': e.value, 'gloss': ?decodeKnownTag(feat, e.key)},
+        ],
+        if (sorted.length > limit) 'more': sorted.length - limit,
+      };
+    },
+    (r) => [
+      '${r['feature']}: ${r['totalPopulated']} populated, ${r['distinctCount']} distinct',
+      for (final v in _list(r, 'values'))
+        '  ${'${v['count']}'.padLeft(7)}  ${v['value']}${v['gloss'] == null ? '' : '  (${v['gloss']})'}',
+      if (r['more'] != null) '  … ${r['more']} more values',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'graph-search',
+    'search_graph',
+    'Run a declarative structural and topological graph query (Text-Fabric template syntax) '
+        'across overlapping hierarchies, discontinuous spans, directed edges, and quantifiers '
+        '(/without/, /with/, /or/). Supports count_only dry-run, pagination, and multi-text scopes.',
+    const [
+      Param(
+        'text',
+        'Id of one installed text, or comma-separated edition IDs (reusable search scope)',
+        required: true,
+      ),
+      Param(
+        'query',
+        'Structural query template (indentation = containment [[; <> = crosses boundary; -edge> = edge)',
+        required: true,
+      ),
+      Param('count_only', 'yes: return exact hit counts without listing matches', fallback: 'no'),
+      Param('offset', 'Matches to skip for pagination', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum matches to return per text', type: 'integer', fallback: 25),
+    ],
+    (library, a) async {
+      final rawQuery = a['query'] as String;
+      final GraphQuery parsed;
+      try {
+        parsed = GraphQuery.parse(rawQuery);
+      } on FormatException catch (e) {
+        throw UserError('Invalid graph query: ${e.message}');
+      }
+      final countOnly = (a['count_only'] as String).toLowerCase() == 'yes';
+      final offset = a['offset'] as int;
+      final limit = (a['limit'] as int).clamp(1, 500);
+      final ids = (a['text'] as String)
+          .split(',')
+          .map((s) => s.trim())
+          .where((s) => s.isNotEmpty)
+          .toList();
+      if (ids.isEmpty) throw UserError('Provide at least one text ID');
+
+      final results = <Json>[];
+      for (final id in ids) {
+        final pack = await library.open(id);
+        final g = CorpusGraph.of(pack);
+        try {
+          parsed.validate(g);
+        } on FormatException catch (e) {
+          throw UserError('${pack.info.id}: ${e.message}');
+        }
+        if (countOnly) {
+          final total = parsed.count(g, isCancelled: isRequestCancelled);
+          results.add({'source': _source(pack.info), 'totalMatches': total});
+        } else {
+          final hits = parsed
+              .run(g, offset: offset, limit: limit + 1, isCancelled: isRequestCancelled)
+              .toList();
+          final hasMore = hits.length > limit;
+          final page = hasMore ? hits.sublist(0, limit) : hits;
+          results.add({
+            'source': _source(pack.info),
+            'returned': page.length,
+            'offset': offset,
+            'hasMore': hasMore,
+            'matches': [for (final m in page) m.toJson(g)],
+          });
+        }
+      }
+      return ids.length == 1
+          ? {...results.single, 'query': rawQuery}
+          : {'query': rawQuery, 'results': results};
+    },
+    (r) {
+      String formatOne(Json item) {
+        if (item['totalMatches'] != null) {
+          return '${item['totalMatches']} matches\n${_credit(item)}';
+        }
+        final lines = <String>[];
+        for (final m in _list(item, 'matches')) {
+          final nodes = _list(m, 'nodes');
+          final summary = [
+            for (final n in nodes) '${n['type']}#${n['id']} "${n['text']}"',
+          ].join('  ->  ');
+          lines.add('${m['ref'] ?? '-'}  $summary');
+        }
+        if (item['hasMore'] == true) lines.add('… more matches available (increase --offset)');
+        lines.add(_credit(item));
+        return lines.join('\n');
+      }
+
+      if (r['results'] != null) {
+        return [for (final item in _list(r, 'results')) formatOne(item)].join('\n\n');
+      }
+      return formatOne(r);
+    },
+  ),
+  Command(
+    'node',
+    'inspect_node',
+    'Inspect one node in a corpus graph: its type, slots, surface text, all node/token features, '
+        'incoming/outgoing edges, and enclosing (levUp) / embedded (levDown) overlapping contexts.',
+    const [
+      _text,
+      Param('node', 'Zero-based node ID', type: 'integer', required: true),
+      Param('context', 'yes: include levUp and levDown node summaries', fallback: 'yes'),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final g = CorpusGraph.of(pack);
+      final node = a['node'] as int;
+      if (node < 0 || node >= g.nodeCount) {
+        throw UserError('Node $node out of range 0..${g.nodeCount - 1}');
+      }
+      final includeContext = (a['context'] as String).toLowerCase() != 'no';
+      return {
+        'source': _source(pack.info),
+        'node': {
+          'id': node,
+          'type': g.nodeType(node),
+          'ref': g.passageRefOf(node),
+          'firstSlot': g.firstSlot(node),
+          'lastSlot': g.lastSlot(node),
+          'slotCount': g.slotCountOf(node),
+          'discontinuous': g.isDiscontinuous(node),
+          if (g.slotCountOf(node) <= 64) 'slots': g.slotsOf(node),
+          'text': g.textOf(node),
+          'features': g.nodeFeaturesOf(node),
+          'edgesOut': {
+            for (final e in g.allEdgesOut(node).entries)
+              e.key: [
+                for (final edge in e.value)
+                  {
+                    'to': edge.to,
+                    'toType': g.nodeType(edge.to),
+                    if (edge.value != null) 'value': edge.value,
+                  },
+              ],
+          },
+          'edgesIn': {
+            for (final e in g.allEdgesIn(node).entries)
+              e.key: [
+                for (final edge in e.value)
+                  {
+                    'from': edge.from,
+                    'fromType': g.nodeType(edge.from),
+                    if (edge.value != null) 'value': edge.value,
+                  },
+              ],
+          },
+          if (includeContext) ...{
+            'levUp': [
+              for (final u in g.levUp(node).take(30))
+                {'id': u, 'type': g.nodeType(u), 'slots': g.slotCountOf(u)},
+            ],
+            'levDown': [
+              for (final d in g.levDown(node).take(40))
+                {'id': d, 'type': g.nodeType(d), 'slots': g.slotCountOf(d)},
+            ],
+          },
+        },
+      };
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'traverse',
+    'traverse_graph',
+    'Traverse outward/inward edges or overlapping topological neighborhoods (levUp, levDown, '
+        'overlapping, crossing) from a specific node.',
+    const [
+      _text,
+      Param('node', 'Zero-based starting node ID', type: 'integer', required: true),
+      Param(
+        'relation',
+        'levUp, levDown, overlapping, crossing, or an edge feature name',
+        required: true,
+      ),
+      Param('direction', 'For edges: out or in', fallback: 'out'),
+      Param('type', 'Optional target node type filter'),
+      Param('limit', 'Maximum related nodes to return', type: 'integer', fallback: 50),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final g = CorpusGraph.of(pack);
+      final node = a['node'] as int;
+      if (node < 0 || node >= g.nodeCount) {
+        throw UserError('Node $node out of range 0..${g.nodeCount - 1}');
+      }
+      final rel = a['relation'] as String;
+      final dir = (a['direction'] as String).toLowerCase();
+      final wantType = a['type'] as String?;
+      final limit = (a['limit'] as int).clamp(1, 500);
+
+      final items = <Json>[];
+      switch (rel) {
+        case 'levUp':
+          for (final n in g.levUp(node, type: wantType).take(limit)) {
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+          }
+        case 'levDown':
+          for (final n in g.levDown(node, type: wantType).take(limit)) {
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+          }
+        case 'overlapping':
+          for (final n in g.overlapping(node, type: wantType).take(limit)) {
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+          }
+        case 'crossing':
+          for (final n in g.overlapping(node, type: wantType)) {
+            if (!g.crossesBoundary(node, n)) continue;
+            items.add({
+              'id': n,
+              'type': g.nodeType(n),
+              'ref': g.passageRefOf(n),
+              'text': g.textOf(n),
+            });
+            if (items.length >= limit) break;
+          }
+        default:
+          if (!g.edgeFeatureNames.contains(rel)) {
+            throw UserError(
+              'Unknown relation "$rel". Use levUp, levDown, overlapping, crossing, or an edge: '
+              '${g.edgeFeatureNames.isEmpty ? 'none' : g.edgeFeatureNames.join(', ')}',
+            );
+          }
+          final edges = dir == 'in' ? g.edgesIn(rel, node) : g.edgesOut(rel, node);
+          for (final e in edges) {
+            final target = dir == 'in' ? e.from : e.to;
+            if (wantType != null && g.nodeType(target) != wantType) continue;
+            items.add({
+              'id': target,
+              'type': g.nodeType(target),
+              'ref': g.passageRefOf(target),
+              if (e.value != null) 'edgeValue': e.value,
+              'text': g.textOf(target),
+            });
+            if (items.length >= limit) break;
+          }
+      }
+      return {
+        'source': _source(pack.info),
+        'from': {'id': node, 'type': g.nodeType(node)},
+        'relation': rel,
+        'count': items.length,
+        'nodes': items,
+      };
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'aggregate',
+    'aggregate_graph',
+    'Compute exact in-engine frequency counts or 2D cross-tabulations over structural GraphQuery '
+        'matches (group by any feature, @ref, @section, or @type).',
+    const [
+      _text,
+      Param('query', 'Structural GraphQuery template', required: true),
+      Param('group_by', 'Feature name or @ref / @section / @type', required: true),
+      Param('cross_by', 'Optional second feature for 2D cross-tabulation'),
+      Param('node_index', 'Zero-based query atom index for group_by', type: 'integer', fallback: 0),
+      Param(
+        'cross_node_index',
+        'Zero-based query atom index for cross_by (defaults to node_index)',
+        type: 'integer',
+      ),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      final g = CorpusGraph.of(pack);
+      final GraphQuery parsed;
+      try {
+        parsed = GraphQuery.parse(a['query'] as String);
+        parsed.validate(g);
+      } on FormatException catch (e) {
+        throw UserError('Invalid graph query: ${e.message}');
+      }
+      final agg = parsed.aggregate(
+        g,
+        groupBy: a['group_by'] as String,
+        crossBy: a['cross_by'] as String?,
+        nodeIndex: a['node_index'] as int,
+        crossNodeIndex: a['cross_node_index'] as int?,
+        isCancelled: isRequestCancelled,
+      );
+      return {'source': _source(pack.info), ...agg.toJson()};
+    },
+    (r) => [
+      '${r['totalMatches']} matches grouped by ${r['groupBy']}',
+      for (final c in _list(r, 'counts')) '  ${'${c['count']}'.padLeft(7)}  ${c['value']}',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'doc',
+    'document_corpus',
+    'Generate structured human- and AI-readable corpus documentation (Doc4CF style): offline '
+        'measured feature inventory + value distributions + verified query recipes, with optional '
+        'opt-in LLM enrichment via a configured service (folio services).',
+    const [
+      _text,
+      Param(
+        'service',
+        'Optional configured LLM service name (omit for offline deterministic docs)',
+      ),
+      Param('format', 'markdown or json', fallback: 'markdown'),
+    ],
+    (library, a) async {
+      final pack = await library.open(a['text'] as String);
+      TranslationService? service;
+      if (a['service'] case final String svcName when svcName.trim().isNotEmpty) {
+        if (library is! ServiceLibrary) {
+          throw UserError('Configured LLM services are not available in this library');
+        }
+        final chosen = library.serviceNamed(svcName.trim());
+        if (chosen == null) {
+          throw UserError('No configured service "$svcName". Set one up with: folio services');
+        }
+        if (chosen is! TranslationService) {
+          throw UserError('Service "$svcName" does not support LLM documentation prompts');
+        }
+        service = chosen;
+      }
+      final doc = await generateCorpusDoc(pack, service: service);
+      final json = doc.toJson();
+      if (a['format'] == 'markdown') {
+        return {...json, 'markdown': doc.toMarkdown()};
+      }
+      return json;
+    },
+    (r) => r['markdown'] is String
+        ? r['markdown']! as String
+        : const JsonEncoder.withIndent('  ').convert(r),
+  ),
+];

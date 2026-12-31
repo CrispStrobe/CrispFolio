@@ -1,0 +1,72 @@
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:crispfolio/pages/corpus_graph_page.dart';
+
+Pack _samplePack() {
+  final pb = PackBuilder(
+    PackInfo(
+      id: 'ui-bhsa',
+      title: 'Genesis Graph Demo',
+      language: 'hbo',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'local',
+    ),
+  );
+  pb.passage('GEN.1.1');
+  pb.token('בְּ', after: '', layers: {'sp': 'prep'});
+  pb.token('רֵאשִׁית', after: ' ', layers: {'sp': 'subs'});
+  pb.token('בָּרָא', after: ' ', layers: {'sp': 'verb'});
+  pb.passage('GEN.1.2');
+  pb.token('אֱלֹהִים', after: ' ', layers: {'sp': 'subs'});
+
+  final gb = CorpusGraphBuilder(slotCount: pb.tokenCount, slotType: 'word');
+  final v1 = gb.addContiguousNode('verse', 0, 3);
+  final v2 = gb.addContiguousNode('verse', 3, 4);
+  gb.setIntNodeFeature('verse_no', v1, 1);
+  gb.setIntNodeFeature('verse_no', v2, 2);
+  final c = gb.addContiguousNode('clause', 1, 4);
+  gb.setNodeFeature('typ', c, 'WayX');
+  gb.writeTo(pb);
+  return Pack.open(pb.build());
+}
+
+void main() {
+  testWidgets('CorpusGraphPage shows schema, runs structural query, and shows docs', (
+    tester,
+  ) async {
+    final pack = _samplePack();
+    final doc = CorpusDoc(
+      profile: CorpusProfile.of(pack),
+      aiOverview: 'Sample AI overview.',
+      aiGenerated: true,
+    );
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CorpusGraphPage(pack: pack, doc: doc),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Schema & Features tab
+    expect(find.textContaining('Native FOLIO1 corpus graph'), findsOneWidget);
+    expect(find.textContaining('overlaps_crossing'), findsOneWidget);
+    expect(find.text('clause'), findsOneWidget);
+
+    // Structural Query tab
+    await tester.tap(find.text('Structural Query'));
+    await tester.pumpAndSettle();
+    expect(find.text('Run query'), findsOneWidget);
+    expect(find.textContaining('matches'), findsOneWidget);
+
+    // Corpus Docs tab
+    await tester.tap(find.text('Corpus Docs'));
+    await tester.pumpAndSettle();
+    expect(find.text(aiUnreviewedProvenance), findsOneWidget);
+    expect(find.textContaining('Sample AI overview.'), findsOneWidget);
+  });
+}

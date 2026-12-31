@@ -10,6 +10,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/catalogue_cache.dart';
 import '../data/notices.dart';
 import '../data/shelf.dart';
+import '../pages/corpus_graph_page.dart';
 import '../pages/meaning_page.dart';
 import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
@@ -476,7 +477,20 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? p
             ),
           ),
         ),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        actions: [
+          if (pack != null)
+            TextButton(
+              onPressed: () {
+                final navigator = Navigator.of(context);
+                navigator.pop();
+                navigator.push(
+                  MaterialPageRoute<void>(builder: (_) => CorpusGraphPage(pack: pack)),
+                );
+              },
+              child: Text(tr('Schema & graph')),
+            ),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+        ],
       );
     },
   );

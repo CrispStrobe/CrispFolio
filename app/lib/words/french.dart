@@ -854,6 +854,7 @@ const french = {
   'Close this message': 'Fermer ce message',
   'Earlier messages': 'Messages précédents',
   'Close': 'Fermer',
+  'Schema & graph': 'Schéma et graphe',
   'Cancel': 'Annuler',
   'Keep': 'Conserver',
   'Remove': 'Supprimer',

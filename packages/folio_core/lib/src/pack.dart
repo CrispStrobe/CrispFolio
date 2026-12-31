@@ -255,7 +255,14 @@ class Section {
 
 /// A text opened for reading and searching.
 class Pack {
-  Pack._(this.info, this.tokenCount, this.layerNames, this.bytes, this._section);
+  Pack._(
+    this.info,
+    this.tokenCount,
+    this.layerNames,
+    this.bytes,
+    this._section,
+    this._sectionNames,
+  );
 
   factory Pack.open(Uint8List bytes) {
     if (Endian.host != Endian.little) throw UnsupportedError('big-endian host');
@@ -301,6 +308,7 @@ class Pack {
       layersRaw.cast<String>(),
       data.asUnmodifiableView(),
       section,
+      List.unmodifiable(table.keys),
     );
   }
 
@@ -314,10 +322,20 @@ class Pack {
   /// Read-only encoded pack for content fingerprinting, without a copy.
   final Uint8List bytes;
   final Uint8List? Function(String) _section;
+  final List<String> _sectionNames;
   final _layers = <String, Layer>{};
   late final Set<String> _layerNameSet = layerNames.toSet();
   late final Layer? _textLayer = layer('text');
   late final Layer? _afterLayer = layer('after');
+
+  /// Names of all binary sections present in this pack.
+  List<String> get sectionNames => _sectionNames;
+
+  /// Read-only view of raw aligned binary section [name], or null if absent.
+  Uint8List? rawSection(String name) => _section(name);
+
+  /// Whether this pack contains native `FOLIO1` corpus graph sections.
+  bool get hasGraph => _section('graph.meta') != null;
 
   Uint8List _require(String name) =>
       _section(name) ?? (throw const FormatException('Truncated pack'));
@@ -366,6 +384,71 @@ class Pack {
     for (final a in jsonDecode(utf8.decode(_require('annotations'))) as List<Object?>)
       Annotation.fromJson(a as Map<String, Object?>),
   ];
+
+  late final ({Uint32List starts, Uint32List ends, Uint32List maxEnd, Strings types, Strings data})?
+  _annIndex = () {
+    if (_section('ann.starts') == null) return null;
+    final starts = _words('ann.starts');
+    final ends = _words('ann.ends');
+    final maxEnd = _words('ann.maxend');
+    if (starts.length != ends.length || starts.length != maxEnd.length) {
+      throw const FormatException('Truncated pack');
+    }
+    return (
+      starts: starts,
+      ends: ends,
+      maxEnd: maxEnd,
+      types: _table('ann.types'),
+      data: _table('ann.data'),
+    );
+  }();
+
+  /// Annotations overlapping token range `[start, end)` (or point annotations
+  /// with `start <= a.start < end`), using the binary span index when present
+  /// to avoid eagerly decoding all JSON annotations.
+  List<Annotation> annotationsInRange(int start, int end, {String? type}) {
+    final idx = _annIndex;
+    if (idx == null) {
+      return [
+        for (final a in annotations)
+          if ((type == null || a.type == type) &&
+              (a.start == a.end
+                  ? (a.start >= start && a.start < end)
+                  : (a.start < end && a.end > start)))
+            a,
+      ];
+    }
+    final n = idx.starts.length;
+    if (n == 0 || end <= start) return const [];
+    // Find upper bound: first index with starts[i] >= end.
+    var lo = 0, hi = n;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      idx.starts[mid] < end ? lo = mid + 1 : hi = mid;
+    }
+    final upper = lo;
+    // Find lower bound using prefix maxEnd: first index with maxEnd[i] >= start.
+    lo = 0;
+    hi = upper;
+    while (lo < hi) {
+      final mid = (lo + hi) >> 1;
+      idx.maxEnd[mid] < start ? lo = mid + 1 : hi = mid;
+    }
+    final out = <Annotation>[];
+    for (var i = lo; i < upper; i++) {
+      final s = idx.starts[i], e = idx.ends[i];
+      final overlaps = s == e ? (s >= start && s < end) : (s < end && e > start);
+      if (!overlaps) continue;
+      final t = idx.types[i];
+      if (type != null && t != type) continue;
+      final rawData = idx.data[i];
+      final map = rawData.isEmpty
+          ? const <String, String>{}
+          : (jsonDecode(rawData) as Map<String, Object?>).cast<String, String>();
+      out.add(Annotation(t, s, e, map));
+    }
+    return out;
+  }
 
   /// The witnesses, hands and stages that the readings name, with what the edition says about them.
   /// [TextStates.of] has those as well that it only names.
