@@ -429,6 +429,18 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-akk', 'akk', 'Akkadian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-sux', 'sux', 'Sumerian', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-uga', 'uga', 'Ugaritic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-ang', 'ang', 'Old English', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-egy', 'egy', 'Egyptian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-peo', 'peo', 'Old Persian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-hit', 'hit', 'Hittite', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-sga', 'sga', 'Old Irish', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-osx', 'osx', 'Old Saxon', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-cu', 'cu', 'Old Church Slavonic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-orv', 'orv', 'Old East Slavic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-pro', 'pro', 'Old Occitan', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-mga', 'mga', 'Middle Irish', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-wlm', 'wlm', 'Middle Welsh', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-nci', 'nci', 'Classical Nahuatl', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
   _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
@@ -700,7 +712,7 @@ const _modernGreekPacks =
 const _paliPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a/packs';
 const _ancientPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/af24a805e4fafc0a15a140817db45e2e715f6550/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/483c084bc5817e09b434f6fc62d54d456f287e0d/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

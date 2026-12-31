@@ -4,6 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Twelve more ancient/medieval Wiktionary dictionaries (Tier B, HF-mirrored).**
+  - Added English Wiktionary kaikki/Wiktextract exports with raw gzip mirrors under `lexicons/b/` at HF commit `f8ec9de6a16c57e5f49cb5fc820fc38b08a71cac` and packs/index at HF commit `483c084bc5817e09b434f6fc62d54d456f287e0d`:
+    - `wikt-ang` Old English (68,904 records; 16,303 articles; pack 2,367,140 bytes)
+    - `wikt-egy` Ancient Egyptian (5,459 records; 4,814 articles; pack 602,964 bytes)
+    - `wikt-peo` Old Persian (587 records; 524 articles; pack 83,215 bytes)
+    - `wikt-hit` Hittite (515 records; 468 articles; pack 78,636 bytes)
+    - `wikt-sga` Old Irish (6,716 records; 3,324 articles; pack 498,701 bytes)
+    - `wikt-osx` Old Saxon (2,337 records; 1,808 articles; pack 216,667 bytes)
+    - `wikt-cu` Old Church Slavonic (4,635 records; 3,471 articles; pack 473,683 bytes)
+    - `wikt-orv` Old East Slavic (901 records; 698 articles; pack 95,980 bytes)
+    - `wikt-pro` Old Occitan (695 records; 596 articles; pack 67,539 bytes)
+    - `wikt-mga` Middle Irish (794 records; 609 articles; pack 80,739 bytes)
+    - `wikt-wlm` Middle Welsh (1,164 records; 492 articles; pack 59,134 bytes)
+    - `wikt-nci` Classical Nahuatl (4,697 records; 2,683 articles; pack 354,408 bytes)
+  - All are CC BY-SA 4.0, Tier B (download-only, omitted from store builds), with raw SHA-256 digests in `tool/lexicon_sources_audit.json` and sources/metadata mirrored. Added catalogue entries, source URLs, German/French localisations, language names and aid tests for all twelve; the existing seven ancient packs remain available at the new pack revision.
+
+- **Automated OCL EEBO-TCP intake, broader early-modern thought batch 3.** Added `ocl-extra-thought-b03.json` with **200 further CC0 EEBO-TCP works** (71.3 MB) from Literature and philosophy 82 and Other 118: Anglican 40, Catholic 39, Reformed 38, Presbyterian 36, Quaker 18, Lutheran 15, Baptist 10 and Congregational 4. Includes multiple works by Desiderius Erasmus (Moriæ Encomium, Seven New Colloquies, Catonis Disticha and others). `early-modern-thought` now has **5,591 works** (35 Project Gutenberg + 5,556 EEBO-TCP, 2,403.8 MB). Published at `1a86976` (200 new files, 71.3 MB); citation pins updated to `1a86976`.
+
 - **al-Qāmūs al-muḥīṭ ILC4CLARIN sections integrated (qamus-ilc-pilot, Tier B, HF-mirrored).**
   - Synthesized the four individually CC BY-SA 4.0 checked ILC4CLARIN Arabic XML sections (ILC-98 hamza, ILC-110 sīn, ILC-115 wāw, ILC-128 yāʾ) with `tool/qamus.py`: **1,222 + 2,031 + 1,865 + 1,653 = 6,771 articles**; generated TEI `qamus.xml` (4,021,913 bytes, SHA-256 `f0417bf19b20fd15db492b462c5d22f02712d9954fc25e880a9fafbf6a190588`) and pack `packs/qamus-ilc-pilot.folio.gz` (783,929 bytes, SHA-256 `c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3`) via `tool/qamus_pack.dart`.
   - Raw ZIPs (98, 110, 115, 128), generated TEI and metadata mirrored under `lexicons/b/qamus-ilc-pilot/` at HF commit `20475aec5b1f81647191dc17a0e63e2af8879691`; pack and `packs/index.jsonl` pinned at HF commit `27e90e5c2628a778fc85f3719012f1c5c176fbd5` with read-back verification. Added catalogue entry `qamus-ilc-pilot` (Arabic, Tier B, CC BY-SA 4.0) and aid test. Automatic translation links remain omitted; homographs preserved.
@@ -123,6 +141,7 @@ Completed plan items and lanes, newest first.
     [`search_all_page.dart`](../app/lib/pages/search_all_page.dart) with German/French translations
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
+- Tested [24 genuine verb uses and four forms of *lex*](../tool/GEORGES.md#verb-challenge) alongside the original 42 passages. The helper correctly withheld all four false matches. Neither ranking method justified a default change.
 - **CAT-07 Reusable search scopes and local query history.**
   - Added [`search_scopes.dart`](../packages/folio_core/lib/src/search_scopes.dart) (`SearchScope`,
     `SearchScopeFacets`, `ResolvedSearchScope`, `SearchQueryEntry`, `SearchScopeStore`) supporting
@@ -143,13 +162,14 @@ Completed plan items and lanes, newest first.
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
 - **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
-  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 100 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling (`profileWork`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 120 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling (`profileWork`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Expanded [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) (`SCH-04`) to 54 canonical cross-script authors and 77 canonical works spanning Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, English, German, and French with shared short-name collision guards.
   - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.
   - Expanded [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) across Islamic, Geniza (`CUL T-S`), Oriental, and European repositories, `ESTC`/`STC`/`CSEL`/`CCSL`/`CCCM`/`MGH` bibliographies, and `exportReconciliationTsv` (`folio shelfmarks --format=tsv`).
   - Added reviewed early-print & medieval Latin abbreviation registers, `verifyDiplomaticOffsets`, and `summarizeDiplomaticSync` in [`diplomatic_sync.dart`](../packages/folio_core/lib/src/diplomatic_sync.dart) (`SCH-07`, `folio diplomatic --rules --summary`).
-  - Expanded [`historical_dictionary.dart`](../packages/folio_core/lib/src/historical_dictionary.dart) (`SCH-08`) to 25 canonical historical dictionaries and inline prose citation extraction (`extractInlineDictionaryCitations`).
+  - Expanded [`historical_dictionary.dart`](../packages/folio_core/lib/src/historical_dictionary.dart) (`SCH-08` × `SCH-04`) to 25 canonical historical dictionaries with language filtering (`lookupHistoricalDictionaries`), inline prose citation extraction (`extractInlineDictionaryCitations`), canonical work-ID resolution (`resolveCitationWorkId`), and `folio historical-dict --language --target_language --citations`.
   - Added critical-edition formatter, TSV/Markdown apparatus exporters, and pairwise `witnessAgreementMatrix` to [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart) (`SCH-09`).
-  - Expanded [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) (`SCH-10`) to 42 reviewed citable links, added `ReceptionGraph.traceTerminology` (`folio reception --terms` + clickable bridge chips in [`authors_page.dart`](../app/lib/pages/authors_page.dart)), and published [`docs/SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md).
+  - Expanded [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) (`SCH-10`) to 62 reviewed citable links (including Porphyry’s *Isagoge* `grc → syc → ar → he → la`, Avicenna → Bar Hebraeus, Suhrawardī → Mullā Ṣadrā, Maimonides → Gersonides → Crescas → Spinoza, Anselm → Descartes → Kant, and Nāgārjuna → Śaṅkara), added `ReceptionGraph.traceTerminology` (`folio reception --terms` + clickable bridge chips in [`authors_page.dart`](../app/lib/pages/authors_page.dart)), and published [`docs/SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md).
 
 - **Crisp Diacritics `Polytonic Gentium 6.108` & `FOLIO-LATIN-031`.**
   - Pinned `Polytonic Gentium 6.108` (`31dcf62c...` from `CrispStrobe/crisp-diacritics` `e8c1b9d7`) alongside `Niqqud Noto 2.008`, `Crisp Tashkeel Prose 0.200`, and `Crisp Arud 1.001` in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart) with SHA-256 verification and corrupted-cache recovery (tested in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart)).

@@ -107,6 +107,37 @@ void main() {
       expect(forms['he'], contains('השכל הפועל'));
       expect(forms['la'], contains('intellectus agens'));
       expect(forms['fr'], contains('intellect agent'));
+
+      // Expanded 62+ links cover Porphyry Isagoge (grc -> syc -> ar -> he -> la),
+      // Maimonides -> Gersonides -> Crescas -> Spinoza, and Anselm -> Descartes -> Kant.
+      expect(graph.links.length, greaterThanOrEqualTo(62));
+      final isagogeBridge = graph.traceTerminology(
+        'work:porphyry/isagoge',
+        TerminologyConcordance(),
+        conceptQuery: 'genus',
+      );
+      expect(isagogeBridge.languages, containsAll(['grc', 'syc', 'ar', 'he', 'la']));
+      expect(isagogeBridge.concepts.single.formsByLanguage['syc'], contains('ܓܢܣܐ'));
+      expect(isagogeBridge.concepts.single.formsByLanguage['ar'], contains('الجنس'));
+
+      final jewishToSpinoza = graph.traceFrom(
+        'work:maimonides/guide-for-the-perplexed',
+        maxDepth: 4,
+      );
+      expect(
+        jewishToSpinoza.map((l) => l.targetWorkId),
+        containsAll([
+          'work:gersonides/milhamot-hashem',
+          'work:hasdai-crescas/or-hashem',
+          'work:spinoza/ethica',
+        ]),
+      );
+
+      final ontologicalChain = graph.traceFrom('work:anselm-of-canterbury/proslogion', maxDepth: 3);
+      expect(
+        ontologicalChain.map((l) => l.targetWorkId),
+        containsAll(['work:descartes/meditationes', 'work:kant/kritik-der-reinen-vernunft']),
+      );
     },
   );
 
