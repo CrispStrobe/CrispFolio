@@ -245,3 +245,197 @@ String _showKwic(Json result) => [
   ],
   for (final item in (result['skipped'] as Map).entries) 'Skipped ${item.key} · ${item.value}',
 ].join('\n');
+
+const _aggregateCommand = Command(
+  'aggregate',
+  'aggregate_tei_structure',
+  'Count and group preserved TEI structural spans (<cit>, <quote>, <bibl>, <persName>, etc.) '
+      'across one or more installed texts. Supports attribute predicates (cit[type=biblical]), '
+      'child paths (cit/bibl), and grouping by tag, text, part, ref, @attr, or child/@attr '
+      '(such as --tag=cit --group-by=bibl/@corresp).',
+  [
+    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param(
+      'tag',
+      'Structural selector: *, quote, cit, persName, cit[type=biblical], or cit/bibl',
+      fallback: '*',
+    ),
+    Param(
+      'group_by',
+      'Grouping key: tag, text, part, ref, @attr (e.g. @corresp), or child/@attr (e.g. bibl/@corresp)',
+      fallback: 'tag',
+    ),
+    Param('limit', 'Most groups to show, up to 200', type: 'integer', fallback: 50),
+    Param('samples', 'Sample spans per group, up to 10', type: 'integer', fallback: 3),
+    Param('format', 'Display format: text, csv, or markdown', fallback: 'text'),
+  ],
+  _aggregate,
+  _showAggregate,
+);
+
+Future<Json> _aggregate(Library library, Json a) async {
+  final tag = (a['tag'] as String).trim();
+  final groupBy = (a['group_by'] as String).trim();
+  final limit = a['limit'] as int;
+  final sampleLimit = a['samples'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (limit > 200) throw UserError('At most 200 groups');
+  if (sampleLimit > 10) throw UserError('At most 10 samples per group');
+  if (!const {'text', 'csv', 'markdown'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, csv, or markdown');
+  }
+
+  // Validate selector syntax up front.
+  try {
+    StructureSelector.parse(tag);
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+
+  final rawText = (a['text'] as String).trim();
+  ResolvedSearchScope? resolvedScope;
+  final readable = _readable(library).toSet();
+  final Set<String> ids;
+  if (rawText.startsWith('scope:')) {
+    resolvedScope = _resolveScopeSpec(library, rawText);
+    ids = resolvedScope.matchedIds.toSet();
+  } else {
+    final requested = rawText.split(',').map((s) => s.trim()).toSet();
+    if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
+      throw UserError('Choose text ids, all, or scope:<name>');
+    }
+    ids = requested.contains('all') ? readable : requested;
+  }
+
+  final counts = <String, int>{};
+  final tokenTotals = <String, int>{};
+  final samples = <String, List<Json>>{};
+  final availableTags = <String>{};
+  final sources = <Json>[];
+  final skipped = <String, String>{};
+  var totalMatches = 0;
+  var unmatchedGroup = 0;
+
+  for (final id in ids) {
+    if (isRequestCancelled()) throw UserError('Aggregation cancelled');
+    if (!readable.contains(id)) {
+      skipped[id] = 'No installed base text';
+      continue;
+    }
+    final pack = await openOnce(library, id);
+    sources.add(_source(pack.info));
+    availableTags.addAll(StructureIndex.of(pack).tags);
+    final StructureAggregateResult res;
+    try {
+      res = aggregateStructure(
+        pack,
+        tag: tag,
+        groupBy: groupBy,
+        limit: 100000,
+        sampleLimit: sampleLimit,
+      );
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    totalMatches += res.totalMatches;
+    unmatchedGroup += res.unmatchedGroup;
+    for (final bucket in res.buckets) {
+      counts.update(bucket.key, (n) => n + bucket.count, ifAbsent: () => bucket.count);
+      tokenTotals.update(bucket.key, (n) => n + bucket.tokens, ifAbsent: () => bucket.tokens);
+      final list = samples.putIfAbsent(bucket.key, () => []);
+      for (final s in bucket.samples) {
+        if (list.length >= sampleLimit) break;
+        list.add({'text': id, 'ref': s.ref, 'snippet': s.text});
+      }
+    }
+  }
+
+  final sorted = counts.entries.toList()
+    ..sort((x, y) {
+      final byCount = y.value.compareTo(x.value);
+      return byCount != 0 ? byCount : x.key.compareTo(y.key);
+    });
+
+  return {
+    'selector': tag,
+    'group_by': groupBy,
+    'format': format,
+    'total': totalMatches,
+    'distinct_groups': counts.length,
+    'unmatched_group': unmatchedGroup,
+    'available_tags': availableTags.toList()..sort(),
+    'groups': [
+      for (final e in sorted.take(limit))
+        {
+          'key': e.key,
+          'count': e.value,
+          'tokens': tokenTotals[e.key] ?? 0,
+          'samples': samples[e.key] ?? const [],
+        },
+    ],
+    'sources': sources,
+    'skipped': skipped,
+    'scope': ?resolvedScope?.toJson(),
+  };
+}
+
+String _csvCell(Object? value) {
+  final s = '${value ?? ''}';
+  if (s.contains(',') || s.contains('"') || s.contains('\n') || s.contains('\r')) {
+    return '"${s.replaceAll('"', '""')}"';
+  }
+  return s;
+}
+
+String _mdCell(Object? value) => '${value ?? ''}'.replaceAll('|', r'\|').replaceAll('\n', ' ');
+
+String _showAggregate(Json result) {
+  final format = (result['format'] as String?) ?? 'text';
+  final groups = _list(result, 'groups');
+  if (format == 'csv') {
+    final rows = <String>['key,count,tokens,sample_ref,sample_text'];
+    for (final g in groups) {
+      final samples = _list(g, 'samples');
+      final ref = samples.isEmpty ? '' : samples.first['ref'];
+      final snippet = samples.isEmpty ? '' : samples.first['snippet'];
+      rows.add([g['key'], g['count'], g['tokens'], ref, snippet].map(_csvCell).join(','));
+    }
+    return rows.join('\n');
+  }
+  if (format == 'markdown') {
+    final rows = <String>['| Key | Count | Tokens | Sample |', '| --- | ---: | ---: | --- |'];
+    for (final g in groups) {
+      final samples = _list(g, 'samples');
+      final sample = samples.isEmpty
+          ? ''
+          : '${samples.first['ref']}'
+                '${(samples.first['snippet'] as String).isEmpty ? '' : ': ${samples.first['snippet']}'}';
+      rows.add('| ${_mdCell(g['key'])} | ${g['count']} | ${g['tokens']} | ${_mdCell(sample)} |');
+    }
+    return rows.join('\n');
+  }
+  final total = result['total'] as int;
+  final distinct = result['distinct_groups'] as int;
+  final unmatched = result['unmatched_group'] as int;
+  final available = (result['available_tags'] as List).cast<String>();
+  final lines = <String>[
+    '${result['selector']} grouped by ${result['group_by']} — '
+        '$total matches across $distinct groups'
+        '${unmatched > 0 ? ' ($unmatched without group value)' : ''}',
+  ];
+  for (final g in groups) {
+    final samples = _list(g, 'samples');
+    final preview = samples.isEmpty
+        ? ''
+        : '  e.g. ${samples.first['ref']}'
+              '${(samples.first['snippet'] as String).isEmpty ? '' : ' "${samples.first['snippet']}"'}';
+    lines.add('  ${'${g['count']}'.padLeft(6)}  ${g['key']}  (${g['tokens']} tokens)$preview');
+  }
+  if (total == 0 && available.isNotEmpty) {
+    lines.add('Available TEI tags: ${available.join(', ')}');
+  }
+  for (final item in (result['skipped'] as Map).entries) {
+    lines.add('Skipped ${item.key} · ${item.value}');
+  }
+  return lines.join('\n');
+}

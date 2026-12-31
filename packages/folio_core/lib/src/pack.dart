@@ -672,7 +672,7 @@ class Pack {
   late final Map<int, List<Annotation>> _byPassage = () {
     final out = <int, List<Annotation>>{};
     for (final a in annotations) {
-      if (a.type == 'page' || passageCount == 0) continue;
+      if (a.type == 'page' || a.type == 'tei' || passageCount == 0) continue;
       final empty = a.end > a.start ? null : emptyPassage(a.data['in'] ?? a.data['sourceRef']);
       var first = empty ?? passageOf(a.start < tokenCount ? a.start : tokenCount), last = first;
       if (a.end > a.start) {

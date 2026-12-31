@@ -794,6 +794,13 @@ void main(List<String> arguments) {
           '86fd6480447898509b2bbb7cd68b3b826bd991935cb3e6dc84f8adc27d79fec0') {
         problems.add('$path: review changed excerpt benchmark metadata');
       }
+    } else if (path == 'docs/benchmarks/window-expansion-development.json') {
+      // Frozen development scores and audit metadata only. Qualification
+      // reports reference these exact bytes in test_semantic_window_expansion.py.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '9c09d419d11adbd1aa518bafe6e46ca7421f949ce359d911d5085bc596702758') {
+        problems.add('$path: review changed window expansion benchmark metadata');
+      }
     } else if (path == 'tool/scholarly_etext_ren-first_receipt.json') {
       // Exact CC BY 4.0 ReN metadata and publication receipt (80 editions).
       // The raw text payloads remain on the dataset; require review if this

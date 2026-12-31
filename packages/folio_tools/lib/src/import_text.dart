@@ -29,6 +29,7 @@ const importFormats = {
   'tafsir': 'Tafsir (JSON)',
   'usfm': 'USFM (Bible)',
   'openiti': 'OpenITI mARkdown',
+  'conllu': 'Universal Dependencies (CoNLL-U)',
   'text': 'Plain text',
 };
 
@@ -95,6 +96,7 @@ ImportResult importText(
     ),
     'usfm' => importUsfm([source], _bible(info, source)),
     'openiti' => importOpenIti(source, info),
+    'conllu' => ImportResult(parseConllu(source, info)),
     'text' => importPlain(source, info),
     'html' => readHtml(source).$1(info),
     'markdown' => readMarkdown(source).$1(info),
@@ -110,6 +112,10 @@ String guessFormat(String source) {
   if (isQuranMorphology(source)) return 'qac';
   if (isCollateX(source)) return 'collation';
   if (source.startsWith('######OpenITI#')) return 'openiti';
+  if (RegExp(r'^#\s*sent_id\s*=', multiLine: true).hasMatch(source) &&
+      RegExp(r'^1\t[^\t]+\t[^\t]+\t[^\t]+\t', multiLine: true).hasMatch(source)) {
+    return 'conllu';
+  }
   if (RegExp(r'^\uFEFF?\s*\\id\s+[A-Z0-9]{3}').hasMatch(source)) return 'usfm';
   if (source.contains(RegExp(r'<tmx[\s>]'))) return 'tmx';
   if (isAltoXml(source)) return 'alto';

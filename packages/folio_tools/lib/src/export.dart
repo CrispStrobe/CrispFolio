@@ -29,6 +29,11 @@ const exportFormats = {
   'tmx': ('Translation memory (TMX)', 'tmx'),
   'tei': ('TEI XML (dictionaries: TEI Lex-0)', 'xml'),
   'tei-ms': ('TEI XML (diplomatic manuscript)', 'xml'),
+  'tei-ling': ('TEI XML (linguistic <w> annotations)', 'xml'),
+  'conllu': ('Universal Dependencies (CoNLL-U)', 'conllu'),
+  'typst': ('Typst critical edition (PDF source)', 'typ'),
+  'reledmac': ('LaTeX reledmac critical edition', 'tex'),
+  'web-edition': ('Standalone interactive web edition (HTML)', 'html'),
 };
 
 /// A stretch of text, and the note that stands after it.
@@ -304,6 +309,19 @@ Uint8List exportText(
       ),
     ),
     'tei-ms' => utf8.encode(exportManuscriptTei(pack, passages: passages)),
+    'tei-ling' => utf8.encode(exportTeiLing(pack, passages: passages)),
+    'conllu' => utf8.encode(exportConllu(pack, passages: passages)),
+    'typst' => utf8.encode(exportTypstCritical(CriticalEdition.fromPack(pack), passages: passages)),
+    'reledmac' => utf8.encode(
+      exportReledmacCritical(CriticalEdition.fromPack(pack), passages: passages),
+    ),
+    'web-edition' => utf8.encode(
+      exportWebEdition(
+        CriticalEdition.fromPack(pack),
+        translation: beside.firstOrNull,
+        passages: passages,
+      ),
+    ),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
 }

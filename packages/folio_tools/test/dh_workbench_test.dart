@@ -1,0 +1,216 @@
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/io.dart';
+import 'package:test/test.dart';
+
+Pack _pack(String id, List<(String ref, List<(String w, Map<String, String> layers)>)> passages) {
+  final info = PackInfo(
+    id: id,
+    title: id,
+    language: 'la',
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'DH Workbench Test',
+    source: 'none',
+  );
+  final b = PackBuilder(info);
+  for (final (ref, tokens) in passages) {
+    b.passage(ref);
+    for (var i = 0; i < tokens.length; i++) {
+      b.token(tokens[i].$1, after: i + 1 == tokens.length ? '' : ' ', layers: tokens[i].$2);
+    }
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  final p1 = _pack('wit.a', [
+    (
+      '1.1',
+      [
+        ('In', {'lemma': 'in', 'pos': 'ADP', 'head': '1', 'relation': 'case'}),
+        ('principio', {'lemma': 'principium', 'pos': 'NOUN', 'head': '2', 'relation': 'obl'}),
+        ('creavit', {'lemma': 'creo', 'pos': 'VERB', 'relation': 'root'}),
+        ('Deus', {'lemma': 'deus', 'pos': 'NOUN', 'head': '2', 'relation': 'nsubj'}),
+        ('caelum', {'lemma': 'caelum', 'pos': 'NOUN', 'head': '2', 'relation': 'obj'}),
+      ],
+    ),
+  ]);
+  final p2 = _pack('wit.b', [
+    (
+      '1.1',
+      [
+        ('In', {'lemma': 'in', 'pos': 'ADP'}),
+        ('principio', {'lemma': 'principium', 'pos': 'NOUN'}),
+        ('fecit', {'lemma': 'facio', 'pos': 'VERB'}),
+        ('Deus', {'lemma': 'deus', 'pos': 'NOUN'}),
+        ('celum', {'lemma': 'caelum', 'pos': 'NOUN'}),
+      ],
+    ),
+  ]);
+  final p3 = _pack('wit.c', [
+    (
+      '1.1',
+      [
+        ('In', {'lemma': 'in', 'pos': 'ADP'}),
+        ('principio', {'lemma': 'principium', 'pos': 'NOUN'}),
+        ('creavit', {'lemma': 'creo', 'pos': 'VERB'}),
+        ('Deus', {'lemma': 'deus', 'pos': 'NOUN'}),
+        ('caelum', {'lemma': 'caelum', 'pos': 'NOUN'}),
+      ],
+    ),
+  ]);
+
+  final library = MemoryLibrary([p1, p2, p3]);
+  Command cmd(String name) => commands.singleWhere((c) => c.name == name);
+
+  test('sketch and textometry commands work end-to-end', () async {
+    final sketch = await cmd('sketch')(library, {'text': 'wit.a', 'word': 'creo'});
+    expect(sketch['has_syntax'], isTrue);
+    final rels = sketch['relations'] as Map;
+    expect(rels.keys, containsAll(['nsubj', 'obj', 'obl']));
+    expect(cmd('sketch').show(sketch), contains('Word Sketch for "creo"'));
+
+    final textom = await cmd('textometry')(library, {
+      'text': 'wit.a,wit.b,wit.c',
+      'query': 'deus',
+      'ca': 'yes',
+    });
+    expect((textom['richness'] as Map)['tokens'], 15);
+    expect(textom['correspondence_analysis'], isNotNull);
+    expect(cmd('textometry').show(textom), contains('Correspondence Analysis'));
+  });
+
+  test('reuse, collate-multi, stemma, and publish commands work end-to-end', () async {
+    final reuse = await cmd('reuse')(library, {
+      'text': 'wit.a,wit.b,wit.c',
+      'mode': 'verbatim',
+      'feature': 'spelling',
+      'min_tokens': 3,
+    });
+    expect((reuse['matches'] as List), isNotEmpty);
+    expect((reuse['clusters'] as List), isNotEmpty);
+
+    final collTei = await cmd('collate-multi')(library, {
+      'text': 'wit.a,wit.b,wit.c',
+      'format': 'tei',
+    });
+    expect(collTei['output'], contains('<app '));
+
+    final stemma = await cmd('stemma')(library, {'text': 'wit.a,wit.b,wit.c', 'export': 'nexus'});
+    expect(stemma['output'], contains('#NEXUS'));
+    expect(stemma['newick'], endsWith(';'));
+
+    final webEd = await cmd('publish')(library, {
+      'text': 'wit.a',
+      'translation': 'wit.b',
+      'format': 'web-edition',
+    });
+    expect(webEd['output'], contains('<!DOCTYPE html>'));
+
+    final typst = await cmd('publish')(library, {'text': 'wit.a', 'format': 'typst'});
+    expect(typst['output'], contains('#set par.line('));
+
+    final reledmac = await cmd('publish')(library, {'text': 'wit.a', 'format': 'reledmac'});
+    expect(reledmac['output'], contains(r'\usepackage[series={A,B,C,D}]{reledmac}'));
+  });
+
+  test('exportText and importText support conllu, tei-ling, typst, reledmac, web-edition', () {
+    final conlluBytes = exportText(p1, 'conllu');
+    final conlluText = utf8.decode(conlluBytes);
+    expect(guessFormat(conlluText), 'conllu');
+    final imported = importText('conllu', conlluText, p1.info);
+    final reopened = Pack.open(imported.pack.build());
+    expect(reopened.layer('relation')?.value(3), 'nsubj');
+
+    expect(utf8.decode(exportText(p1, 'tei-ling')), contains('lemma="deus"'));
+    expect(utf8.decode(exportText(p1, 'typst')), contains('#set page('));
+    expect(utf8.decode(exportText(p1, 'reledmac')), contains(r'\beginnumbering'));
+    expect(utf8.decode(exportText(p1, 'web-edition')), contains('<!DOCTYPE html>'));
+  });
+
+  test('runExternalConlluNlp pipes CoNLL-U through stdio process and tags provenance', () async {
+    if (!Platform.isLinux && !Platform.isMacOS) return;
+    final res = await runExternalConlluNlp(p1, executable: '/bin/cat', backendLabel: 'mock-udpipe');
+    final merged = Pack.open(res.pack.build());
+    expect(merged.layer('lemma')?.value(2), 'creo');
+    expect(
+      merged.annotations.any(
+        (a) => a.type == 'nlp-provenance' && a.data['backend'] == 'mock-udpipe',
+      ),
+      isTrue,
+    );
+  });
+
+  test('folio tag-external tags a pack via --cmd and persists it to FolderLibrary', () async {
+    if (!Platform.isLinux && !Platform.isMacOS) return;
+    final dir = await Directory.systemTemp.createTemp('folio_tag_ext_');
+    addTearDown(() => dir.delete(recursive: true));
+    final folder = FolderLibrary(dir);
+    await folder.store(p1.bytes);
+
+    final code = await runCli([
+      'tag-external',
+      'wit.a',
+      '--backend=udpipe',
+      '--cmd=/bin/cat',
+      '--json',
+    ], library: folder);
+    expect(code, 0);
+
+    final reloaded = await folder.open('wit.a');
+    expect(reloaded.layer('lemma')?.value(2), 'creo');
+    expect(
+      reloaded.annotations.any((a) => a.type == 'nlp-provenance' && a.data['backend'] == 'udpipe'),
+      isTrue,
+    );
+    await folder.close();
+  });
+
+  test('DH-20: DH commands accept CAT-07 scope:<name> reusable subcorpora', () async {
+    final dir = await Directory.systemTemp.createTemp('folio_dh_scope_');
+    addTearDown(() => dir.delete(recursive: true));
+    final folder = FolderLibrary(dir);
+    await folder.store(p1.bytes);
+    await folder.store(p2.bytes);
+    await folder.store(p3.bytes);
+    folder.searchScopes.upsertScope(
+      SearchScope(
+        id: 'latin-wits',
+        name: 'Latin Witnesses',
+        facets: SearchScopeFacets(languages: ['la']),
+      ),
+    );
+    await folder.saveSearchScopes();
+
+    final sk = await cmd('sketch')(folder, {
+      'text': 'scope:latin-wits',
+      'word': 'creo',
+      'network': 'graphml',
+    });
+    expect(sk['network_export'], contains('<graphml'));
+
+    final diff = await cmd('sketch-diff')(folder, {
+      'text': 'scope:latin-wits',
+      'word': 'creo',
+      'other': 'deus',
+    });
+    expect(diff['word_a'], 'creo');
+    expect(diff['word_b'], 'deus');
+
+    final reuse = await cmd('reuse')(folder, {
+      'text': 'scope:latin-wits',
+      'mode': 'verbatim',
+      'feature': 'spelling',
+      'min_tokens': 3,
+      'cluster': 'yes',
+    });
+    expect(reuse['matches'], isNotEmpty);
+
+    final agg = await cmd('aggregate')(folder, {'text': 'scope:latin-wits'});
+    expect((agg['scope'] as Map)['scopeId'], 'latin-wits');
+    await folder.close();
+  });
+}
