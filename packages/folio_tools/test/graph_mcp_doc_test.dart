@@ -51,6 +51,16 @@ Future<Json> _rpc(McpServer server, String method, [Json params = const {}]) asy
 }
 
 void main() {
+  test('CLI names for graph and TEI aggregation are unique', () {
+    expect(
+      commands.singleWhere((command) => command.name == 'aggregate').tool,
+      'aggregate_tei_structure',
+    );
+    expect(
+      commands.singleWhere((command) => command.name == 'graph-aggregate').tool,
+      'aggregate_graph',
+    );
+  });
   group('MCP Graph Server, Offline Profiler & Doc4CF (GRAPH-05, 06, 07)', () {
     late Pack pack;
     late McpServer server;

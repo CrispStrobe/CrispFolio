@@ -7,7 +7,7 @@ const _kwicCommand = Command(
       'words of context on either side within the passage. Counts include parallel editions '
       'separately. Missing lexical layers are reported. Only base tokens are counted.',
   [
-    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('text', 'Comma-separated installed text IDs, scope:<name>, or all', required: true),
     Param('word', 'One written word, lemma or Strong number', required: true),
     Param('mode', 'form (folded), exact, lemma or strong', fallback: 'form'),
     Param('language', 'Optional primary language code such as grc'),
@@ -254,7 +254,7 @@ const _aggregateCommand = Command(
       'child paths (cit/bibl), and grouping by tag, text, part, ref, @attr, or child/@attr '
       '(such as --tag=cit --group-by=bibl/@corresp).',
   [
-    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('text', 'Comma-separated installed text IDs, scope:<name>, or all', required: true),
     Param(
       'tag',
       'Structural selector: *, quote, cit, persName, cit[type=biblical], or cit/bibl',

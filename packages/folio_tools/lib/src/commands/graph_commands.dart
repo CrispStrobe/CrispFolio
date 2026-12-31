@@ -377,7 +377,7 @@ final List<Command> _graphCommands = [
     (r) => const JsonEncoder.withIndent('  ').convert(r),
   ),
   Command(
-    'aggregate',
+    'graph-aggregate',
     'aggregate_graph',
     'Compute exact in-engine frequency counts or 2D cross-tabulations over structural GraphQuery '
         'matches (group by any feature, @ref, @section, or @type).',
