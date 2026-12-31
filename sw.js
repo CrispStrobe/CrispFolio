@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-62e37bf5-2369e42c98577ec21137ba211421b6804857095b';
+const CACHE_VERSION = '0.3.0+3-d7de8da5-6f7d135923a3d6fb25e0fe40e95d2705aef898d1';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -9,7 +9,7 @@ const RELOAD = self.location?.search;
 const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
 const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-ixyhcR9o1B03DN+EsFkWTxMog7E3Gf4QCA3q4XhmRVI=", "./flutter_bootstrap.js": "sha256-UskRpuWSbfmLntGvPITGQiguK02G0wiwPkQbek8zepE=", "./main.dart.mjs": "sha256-SoiG0futrdUHIDSqH3OISkV6DJX1OJo35mWMVMw1AkM=", "./assets/ui-de.json": "sha256-/IV6Y3/u47GvuKFYYVYrbcH6TJgCAFfFeKV8XBiqe8Y=", "./assets/ui-fr.json": "sha256-N+tc0F8HEgfO2OayxSh4IdAgWfjyH65wQPNCNov8kfM=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
+const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-ETFftdW4b6QA3FiyhAbYNYgqiFlsZrmEiHVIb1hUxFI=", "./flutter_bootstrap.js": "sha256-7na0sRvlFCN/9yn8RQCzJVIKBim0IN6R6bTninJhSiE=", "./main.dart.mjs": "sha256-SoiG0futrdUHIDSqH3OISkV6DJX1OJo35mWMVMw1AkM=", "./assets/ui-de.json": "sha256-Ew+InyjhoXk9GN1FAwaaKYZgv5mSZraaZI4zxzIE6dU=", "./assets/ui-fr.json": "sha256-rO5y2KRjFu9W7T60HQUCMzJl/WKM1dWSAtAQKqd1gqA=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -42,6 +42,7 @@ const PRECACHE_URLS = [
   "./assets/assets/fonts/OFL-scheherazadenew.txt",
   "./assets/assets/fonts/PoetryKitab.ttf",
   "./assets/assets/fonts/ScheherazadeNew-Regular.ttf",
+  "./assets/assets/georges-1843-sample.xml",
   "./assets/assets/historical_arabic_judaica_facsimiles.json",
   "./assets/assets/icon.png",
   "./assets/assets/medieval_sources.json",
