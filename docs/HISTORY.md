@@ -21,6 +21,7 @@ Completed plan items and lanes, newest first.
     [`search_all_page.dart`](../app/lib/pages/search_all_page.dart) with German/French translations
     and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
 
+- Tested [24 genuine verb uses and four forms of *lex*](../tool/GEORGES.md#verb-challenge) alongside the original 42 passages. The helper correctly withheld all four false matches. Neither ranking method justified a default change.
 - **CAT-07 Reusable search scopes and local query history.**
   - Added [`search_scopes.dart`](../packages/folio_core/lib/src/search_scopes.dart) (`SearchScope`,
     `SearchScopeFacets`, `ResolvedSearchScope`, `SearchQueryEntry`, `SearchScopeStore`) supporting
