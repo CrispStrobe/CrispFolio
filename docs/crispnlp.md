@@ -358,6 +358,14 @@ continue to handle old packs, changed context and native abstentions.
 Rebuild the layer when replacing analyses. Compare against an original
 pack when measuring agreement with Dart.
 
+The [published Munqidh layer](https://github.com/CrispStrobe/CrispFolio/commit/090cf56)
+contains 1,574 native suggestions. Replay against the original pack reproduced
+all 1,574 candidate indices and found no changes made only by Dart. This checks
+implementation agreement on one edition. On the 49 labelled words the reader
+matched 31, including all 22 matches of the stored order. Existing installations
+can select **Download classical Arabic rankings** in the word pane. The upgrade
+retains annotations and manually chosen readings.
+
 For standalone native text analysis with an Arabic GGUF, set
 `CRISPNLP_CLASSICAL=1`, `CRISPNLP_AR_MANIFEST` to a local morphology
 manifest, `CRISPNLP_AR_SHA256` to its lowercase digest and
