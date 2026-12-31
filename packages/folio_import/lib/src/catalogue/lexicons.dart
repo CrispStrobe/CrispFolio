@@ -58,6 +58,46 @@ String _two(int n) => '$n'.padLeft(2, '0');
 const _step =
     'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
 
+const _georgesRepo = 'poliorcetes/Georges-Lateinisch-Deutsch';
+const _georgesRevision = '12133d2db3984d951fa40942a836130cb64469fe';
+const _georgesDigests = [
+  '81cae8e3db6e033e196bf8d120b88c98b1d47a279f5b2e0b26dd11b5666159ba',
+  '2ea10ab73b0574b6992d2e87ab95c7ce670a6d22940e53e8d3818ce8a8735a2a',
+  '2ca9bdcce14df48aa888aab74d3721bd760191092c72b4aae65ff18bf1fbea24',
+  'ec2c777357ca5796d664554523d27ffd9b12392019ed73c02ec305341a093de2',
+];
+
+final CatalogueEntry _georges = CatalogueEntry(
+  63.8,
+  () => PackInfo(
+    id: 'georges',
+    title: 'Georges · Ausführliches lateinisch-deutsches Handwörterbuch',
+    edition: 'Hannover, 1913–1918',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Karl Ernst Georges, 8. Auflage, bearbeitet von Heinrich Georges, Hannover 1913–1918. Digital: poliorcetes.',
+    source: 'https://github.com/$_georgesRepo/tree/$_georgesRevision',
+    revision: _georgesRevision,
+    references: 'lexicon',
+  ),
+  (info, fetch) async {
+    final pack = PackBuilder(info);
+    for (final (i, digest) in _georgesDigests.indexed) {
+      final bytes = await fetch.bytes(
+        raw('$_georgesRepo/$_georgesRevision/georges_teil${i + 1}.json'),
+      );
+      if (sha256.convert(bytes).toString() != digest) {
+        throw FormatException('Georges: invalid part ${i + 1}');
+      }
+      final data = jsonDecode(utf8.decode(bytes)) as Map<String, Object?>;
+      addGeorgesArticles(pack, (data['eintraege']! as List<Object?>).cast<Map<String, Object?>>());
+    }
+    if (pack.passageCount != 54831) throw const FormatException('Incomplete Georges dictionary');
+    return ImportResult(pack);
+  },
+);
+
 const _wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';
 final CatalogueEntry _whitakerLa = CatalogueEntry(
   6.1,

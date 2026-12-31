@@ -18,7 +18,7 @@ part 'arabic_sentence.dart';
 part 'latin_sentence.dart';
 
 /// Keep method details selectable and available to assistive technology.
-Widget analysisInfo(BuildContext context, String message, {String? title}) => IconButton(
+Widget analysisInfo(BuildContext context, String message, {String? title, Json? raw}) => IconButton(
   tooltip: title ?? message,
   visualDensity: VisualDensity.compact,
   icon: const Icon(Icons.info_outline, size: 18),
@@ -29,7 +29,14 @@ Widget analysisInfo(BuildContext context, String message, {String? title}) => Ic
       title: title == null ? null : Text(title),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 620),
-        child: SelectableText(message, semanticsLabel: message),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SelectableText(message, semanticsLabel: message),
+            if (raw != null) _AnalysisJson(raw),
+          ],
+        ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
     ),
@@ -88,7 +95,8 @@ class PassageNlp extends StatelessWidget {
 }
 
 class _ModelPicker extends StatelessWidget {
-  const _ModelPicker(this.model, {this.onRemove});
+  const _ModelPicker(this.model, {this.onRemove, this.compact = false});
+  final bool compact;
   final CrispNlpModel model;
   final VoidCallback? onRemove;
 
@@ -111,38 +119,37 @@ class _ModelPicker extends StatelessWidget {
         ? '$title · ${model.variant}'
         : title;
     final theme = Theme.of(context);
-    return Row(
-      children: [
-        Expanded(
-          child: PopupMenuButton<CrispNlpModel>(
-            tooltip: tr('Choose prediction model'),
-            initialValue: model,
-            onSelected: shelf.selectPassageModel,
-            itemBuilder: (_) => [
-              for (final option in [
-                ...available.where((m) => installed.contains(m.id)),
-                ...available.where((m) => !installed.contains(m.id)),
-                ...unavailable,
-              ]) ...[
-                if (option == unavailable.firstOrNull) ...[
-                  if (available.isNotEmpty) const PopupMenuDivider(),
-                  PopupMenuItem(enabled: false, child: Text(helper)),
-                ],
-                CheckedPopupMenuItem<CrispNlpModel>(
-                  value: option,
-                  enabled: available.contains(option),
-                  checked: option == model,
-                  child: Text(
-                    [
-                      trMessage(option.title),
-                      '${option.id} · ${option.megabytes} MB',
-                      if (installed.contains(option.id)) tr('Downloaded'),
-                    ].join('\n'),
-                  ),
-                ),
-              ],
-            ],
-            child: Container(
+    final menu = PopupMenuButton<CrispNlpModel>(
+      tooltip: tr('Choose analysis model'),
+      initialValue: model,
+      onSelected: shelf.selectPassageModel,
+      itemBuilder: (_) => [
+        for (final option in [
+          ...available.where((m) => installed.contains(m.id)),
+          ...available.where((m) => !installed.contains(m.id)),
+          ...unavailable,
+        ]) ...[
+          if (option == unavailable.firstOrNull) ...[
+            if (available.isNotEmpty) const PopupMenuDivider(),
+            PopupMenuItem(enabled: false, child: Text(helper)),
+          ],
+          CheckedPopupMenuItem<CrispNlpModel>(
+            value: option,
+            enabled: available.contains(option),
+            checked: option == model,
+            child: Text(
+              [
+                trMessage(option.title),
+                '${option.id} · ${option.megabytes} MB',
+                if (installed.contains(option.id)) tr('Downloaded'),
+              ].join('\n'),
+            ),
+          ),
+        ],
+      ],
+      child: compact
+          ? const Padding(padding: EdgeInsets.all(10), child: Icon(Icons.tune, size: 19))
+          : Container(
               constraints: const BoxConstraints(minHeight: 48),
               padding: const EdgeInsets.symmetric(horizontal: 8),
               decoration: BoxDecoration(
@@ -163,8 +170,11 @@ class _ModelPicker extends StatelessWidget {
                 ],
               ),
             ),
-          ),
-        ),
+    );
+    return Row(
+      mainAxisSize: compact ? MainAxisSize.min : MainAxisSize.max,
+      children: [
+        if (compact) menu else Expanded(child: menu),
         IconButton(
           tooltip: tr('Technical metadata'),
           icon: const Icon(Icons.info_outline, size: 18),
@@ -297,11 +307,16 @@ class _PredictionState extends State<_Prediction> {
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
     final selected = tokens == null ? null : _selected(tokens);
+    final compact = widget.sentenceWords != null;
+    final picker = _ModelPicker(
+      model,
+      compact: compact,
+      onRemove: ready ? () => _run(shelf, model, remove: true) : null,
+    );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        if (_active == null)
-          _ModelPicker(model, onRemove: ready ? () => _run(shelf, model, remove: true) : null),
+        if (_active == null && !compact) picker,
         Wrap(
           crossAxisAlignment: WrapCrossAlignment.center,
           children: [
@@ -328,15 +343,11 @@ class _PredictionState extends State<_Prediction> {
                   tokens != null
                       ? tr(widget.sentence ? 'Hide syntax' : 'Hide word classes')
                       : ready
-                      ? tr(
-                          widget.sentence
-                              ? 'Predict sentence syntax with CrispNLP'
-                              : 'Predict word classes with CrispNLP',
-                        )
+                      ? tr(widget.sentence ? 'Show syntax' : 'Show word classes')
                       : tr(
                           widget.sentence
-                              ? 'Download {0} ({1} MB) and predict syntax'
-                              : 'Download {0} ({1} MB) and predict word classes',
+                              ? 'Download {0} ({1} MB) · Syntax'
+                              : 'Download {0} ({1} MB) · Word classes',
                           ['CrispNLP v3', model.megabytes],
                         ),
                 ),
@@ -370,7 +381,9 @@ class _PredictionState extends State<_Prediction> {
                       "$i  ${t['text']}  [${t['start']}, ${t['end']})  ${t['pos']}  ${t['dep']} → ${t['head']}",
                   ].join('\n'),
                   title: tr('Syntax'),
+                  raw: _document,
                 ),
+              if (compact) picker,
             ],
           ],
         ),
@@ -413,7 +426,6 @@ class _PredictionState extends State<_Prediction> {
                 ),
               ],
             ),
-          _AnalysisJson(_document!),
         ],
         ...?widget.sentenceWords?.call(_document?['text'] == widget.source.read() ? tokens : null),
       ],
@@ -458,7 +470,10 @@ class _PredictionState extends State<_Prediction> {
         : _genealogyObject(tokens, index)
         ? 'obj'
         : latinRelationHint(tokens, index);
-    final role = hint == null ? null : trGrammar(explainRelation(hint));
+    final relation = hint ?? (unknown ? null : token['dep'] as String?);
+    final role = relation == null || relation == 'root'
+        ? null
+        : trGrammar(explainRelation(relation));
     return [
       '${index + 1}. ${token['text']}',
       if (parts.length > 1)
@@ -468,10 +483,7 @@ class _PredictionState extends State<_Prediction> {
       if (token['lemma'] case final String lemma when lemma.isNotEmpty && lemma != '_') lemma,
       if (token['feats'] case final String feats when feats.contains('='))
         trGrammar(explainFeatures(feats)),
-      if (role != null && role.toLowerCase() != label.toLowerCase())
-        '$role*'
-      else if (!unknown && token['dep'] != 'root')
-        trGrammar(explainRelation(token['dep']! as String)),
+      if (role != null && role.toLowerCase() != label.toLowerCase()) hint == null ? role : '$role*',
       if (head != index) '→ ${head + 1}. ${tokens[head]['text']}',
     ].join('   ');
   }

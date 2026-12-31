@@ -387,7 +387,13 @@ class _LatinSentenceState extends State<_LatinSentence> {
                 children: [
                   Flexible(child: Text(word, style: theme.textTheme.titleSmall)),
                   if (ranked && choice == null)
-                    analysisInfo(context, tr('Suggestions ranked by CrispNLP syntax')),
+                    analysisInfo(
+                      context,
+                      tr(
+                        'The reader matches the word and its UTF-8 byte range to a syntax token, then reorders local readings using the token’s word class and dependencies.',
+                      ),
+                      title: tr('Suggestions ranked by CrispNLP syntax'),
+                    ),
                   if (canChoose)
                     PopupMenuButton<int>(
                       tooltip: tr('Choose a reading for {0}', [word]),
@@ -432,7 +438,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
                   overflow: TextOverflow.ellipsis,
                   style: theme.textTheme.bodyMedium?.copyWith(color: theme.colorScheme.primary),
                 ),
-              if (supplied.isNotEmpty)
+              if (supplied.isNotEmpty && (!guessed || lines.isEmpty))
                 Text(
                   [if (!guessed) tr('Edition'), ...supplied].join(' · '),
                   style: theme.textTheme.bodySmall,

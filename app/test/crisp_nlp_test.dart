@@ -275,11 +275,11 @@ void main() {
       await show(original, 1);
       expect(find.textContaining('→ 1. الحق'), findsOneWidget);
       await show(book(), 1);
-      expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
+      expect(find.text('Show syntax'), findsOneWidget);
       await show(original, 0);
       await tapVisible(tester, find.text('Hide syntax'));
       await show(original, 1);
-      expect(find.text('Predict sentence syntax with CrispNLP'), findsOneWidget);
+      expect(find.text('Show syntax'), findsOneWidget);
     },
   );
 
@@ -382,7 +382,7 @@ void main() {
 
     await open('hbo');
     expect(find.textContaining('Download CrispNLP'), findsNothing);
-    await tapVisible(tester, find.byTooltip('Choose prediction model'));
+    await tapVisible(tester, find.byTooltip('Choose analysis model'));
     final entries = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(
       find.byType(CheckedPopupMenuItem<CrispNlpModel>),
     );
@@ -392,7 +392,7 @@ void main() {
     await tester.binding.handlePopRoute();
     await tester.pumpAndSettle();
     await open('el');
-    expect(find.byTooltip('Choose prediction model'), findsNothing);
+    expect(find.byTooltip('Choose analysis model'), findsNothing);
     expect(shelf.installedModels, isEmpty);
   });
 
@@ -416,7 +416,7 @@ void main() {
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
     expect(find.textContaining('   noun'), findsOneWidget);
-    await tester.tap(find.byTooltip('Choose prediction model'));
+    await tester.tap(find.byTooltip('Choose analysis model'));
     await tester.pumpAndSettle();
     final options = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(
       find.byType(CheckedPopupMenuItem<CrispNlpModel>),
@@ -462,7 +462,7 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(shelf.passageModel(lang), isNot(selected));
-      await tester.tap(find.byTooltip('Choose prediction model'));
+      await tester.tap(find.byTooltip('Choose analysis model'));
       await tester.pumpAndSettle();
       final option = find.byWidgetPredicate(
         (w) => w is CheckedPopupMenuItem<CrispNlpModel> && w.value == selected,

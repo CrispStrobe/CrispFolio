@@ -135,3 +135,18 @@ const _entities = {
   'nbsp': '\u00A0',
   'shy': '', //
 };
+
+/// Use the edition's identifiers, not row numbers. IDs are not consecutive.
+/// Keep the article as plain text, never interpreting the source HTML.
+void addGeorgesArticles(PackBuilder pack, Iterable<Map<String, Object?>> articles) {
+  for (final article in articles) {
+    final ref = article['id']! as String;
+    final lemma = (article['lemma_sauber']! as String).trim();
+    final body = (article['volltext']! as String).trim();
+    if (lemma.isEmpty || body.isEmpty) throw FormatException('Empty Georges article: $ref');
+    pack.passage(ref);
+    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': lemma}));
+    pack.token(article['lemma']! as String, after: '\n', layers: {'lemma': lemma});
+    pack.token(body, after: '');
+  }
+}

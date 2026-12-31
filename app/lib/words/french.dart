@@ -588,7 +588,7 @@ const french = {
   "Models unavailable on this device": "Modèles indisponibles sur cet appareil",
   "Vocalized": "Vocalisé",
   "Unvocalized": "Non vocalisé",
-  "Choose prediction model": "Choisir un modèle de prédiction",
+  "Choose analysis model": "Choisir le modèle d’analyse",
   "Downloaded": "Téléchargé",
   "Predict without vowel marks": "Prédire sans les signes de vocalisation",
   "Compare with edition tags": "Comparer avec les étiquettes de l’édition",
@@ -754,9 +754,8 @@ const french = {
   'Word and search form': 'Mot et forme de recherche',
   'Enter one or more words.': 'Saisissez un ou plusieurs mots.',
   'Hide word classes': 'Masquer les classes de mots',
-  'Predict word classes with CrispNLP': 'Prédire les classes de mots avec CrispNLP',
-  'Download {0} ({1} MB) and predict word classes':
-      'Télécharger {0} ({1} Mo) et prédire les classes de mots',
+  'Show word classes': 'Afficher les classes de mots',
+  'Download {0} ({1} MB) · Word classes': 'Télécharger {0} ({1} Mo) · Classes de mots',
   'Remove {0}': 'Supprimer {0}',
   'Variant reading': 'Variante textuelle',
   'Spelling variant': 'Variante orthographique',
@@ -1515,6 +1514,8 @@ const french = {
   'Hide the sentence': 'Masquer la phrase',
   'Role unspecified': 'Rôle indéterminé',
   'Possible agreement with {0} ({1})': 'Accord possible avec {0} ({1})',
+  'The reader matches the word and its UTF-8 byte range to a syntax token, then reorders local readings using the token’s word class and dependencies.': 'Le lecteur identifie le mot dans l’analyse syntaxique par son texte et ses octets UTF-8, puis classe les lectures locales selon sa catégorie et ses dépendances.',
+  'Local Latin forms are ranked in context. The edition’s lemma and word class filter these forms when supplied by the editor.': 'Le contexte détermine l’ordre des formes latines locales. Le lemme et la catégorie grammaticale fournis par l’éditeur filtrent ces formes.',
   'Suggestions ranked by CrispNLP syntax':
       'Suggestions classées selon la syntaxe prédite par CrispNLP',
   'Sentence boundaries use punctuation and citation abbreviations. Macrons mark vowels shared by all candidate readings. Glosses come from the selected reading and local dictionaries.': 'La ponctuation et les abréviations des références déterminent les limites de phrase. Les macrons indiquent les longueurs communes à toutes les lectures. Les gloses proviennent de la lecture choisie et des dictionnaires locaux.',
@@ -1532,8 +1533,8 @@ const french = {
   'Sentence {0} of {1}': 'Phrase {0} sur {1}',
   'Could not open Whitaker’s WORDS. Built-in glosses are still available.':
       'Impossible d’ouvrir Whitaker’s WORDS. Les gloses intégrées restent disponibles.',
-  'Predict sentence syntax with CrispNLP': 'Prédire la syntaxe avec CrispNLP',
-  'Download {0} ({1} MB) and predict syntax': 'Télécharger {0} ({1} Mo) et prédire la syntaxe',
+  'Show syntax': 'Afficher la syntaxe',
+  'Download {0} ({1} MB) · Syntax': 'Télécharger {0} ({1} Mo) · Syntaxe',
   'The sentence as a tree': 'La phrase en arbre',
   'No dictionary article found for this form.':
       'Aucun article de dictionnaire trouvé pour cette forme.',

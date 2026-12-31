@@ -201,7 +201,7 @@ class _LookupPageState extends State<LookupPage> {
           ),
         ),
         if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
-        for (final hint in hints) LatinHintLine(hint, standalone: true),
+        for (final hint in hints) LatinHintLine(hint, standalone: true, onInstalled: _run),
         if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
         if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hints.isEmpty)

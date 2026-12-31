@@ -433,9 +433,16 @@ class _WordDetailsState extends State<_WordDetails> {
                 const SizedBox(width: 6),
                 analysisInfo(
                   context,
-                  pos == 'name' || pos == 'letter' || lemma == 'setim'
-                      ? tr('Suggested analyses')
-                      : "${tr('Suggested analyses')} · Whitaker’s WORDS",
+                  [
+                    tr(
+                      'Local Latin forms are ranked in context. The edition’s lemma and word class filter these forms when supplied by the editor.',
+                    ),
+                    '',
+                    for (final r in _latin)
+                      if (r.lemma == lemma && r.pos == pos)
+                        [r.lemma, r.pos, r.features].where((s) => s.isNotEmpty).join(' · '),
+                  ].join('\n'),
+                  title: tr('Morphology'),
                 ),
               ],
             ),
@@ -526,7 +533,16 @@ class _WordDetailsState extends State<_WordDetails> {
           ),
         ),
         if (_latin.isEmpty && _parts.any((part) => _guessed(part) || part[nameLayer] != null))
-          analysisInfo(context, tr('Prediction')),
+          analysisInfo(
+            context,
+            [
+              _pack.info.shownTitle,
+              for (final part in _parts)
+                for (final layer in ['text', 'lemma', 'pos', 'morph', 'guess', nameLayer])
+                  if (part[layer] case final value?) '$layer · $value',
+            ].join('\n'),
+            title: tr('Morphology'),
+          ),
         if (learningKey != null)
           IconButton(
             tooltip: tr('Learn this word'),

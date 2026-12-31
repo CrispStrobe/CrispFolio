@@ -135,7 +135,7 @@ void main() {
 
   testWidgets('a predicted adjective requires an aligned noun for agreement', (tester) async {
     await _open(tester, _Syntax(), 'omnis terra.', 0);
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     expect(find.text('Possible agreement with terra (feminine)'), findsOneWidget);
   });
 
@@ -180,7 +180,7 @@ void main() {
   testWidgets('a predicted proper name preserves the phrase gloss for inter maria', (tester) async {
     await _open(tester, _Syntax(), 'inter maria.', 1);
     await tapVisible(tester, find.text('Glosses'));
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     expect(find.textContaining(' · seas'), findsOneWidget);
     expect(find.textContaining('Mary or Miriam'), findsNothing);
     expect(find.byTooltip('Suggestions ranked by CrispNLP syntax'), findsNothing);
@@ -193,7 +193,7 @@ void main() {
     String senses() => tester.widget<Text>(find.textContaining('volāre · fly')).data!;
     final original = senses();
     expect(original.indexOf('velle · want'), lessThan(original.indexOf('volāre · fly')));
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     final ranked = senses();
     expect(ranked.indexOf('volāre · fly'), lessThan(ranked.indexOf('velle · want')));
     await tapVisible(tester, find.text('Hide syntax'));
@@ -360,7 +360,7 @@ void main() {
     await _open(tester, _Syntax(), 'Fiat lux. «terra movet terra.»', 2);
     final label = find.byTooltip('Suggestions ranked by CrispNLP syntax');
     expect(label, findsNothing);
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     // The second occurrence shares its model token with punctuation.
     expect(label, findsOneWidget);
     expect(find.textContaining('More readings ('), findsAtLeastNWidgets(2));
@@ -372,18 +372,23 @@ void main() {
     tester,
   ) async {
     await _open(tester, _Syntax(), 'Isaac autem genuit Jacob.', 2);
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     expect(find.textContaining('object*   → 3. genuit'), findsOneWidget);
     expect(find.textContaining('particle   particle'), findsNothing);
     expect(find.textContaining('Prediction ·'), findsNothing);
+    expect(find.text('Analysis as JSON'), findsNothing);
+    expect(find.textContaining('CrispNLP v3 distilled'), findsNothing);
+    expect(find.textContaining('Offline suggestions'), findsNothing);
+    expect(find.textContaining('CrispNLP predicts syntax'), findsNothing);
     final details = find.byTooltip('Syntax');
     await tapVisible(tester, details);
+    expect(find.text('Analysis as JSON'), findsOneWidget);
     expect(find.textContaining('Jacob  [19, 24)  NOUN  nsubj → 2'), findsOneWidget);
   });
 
   testWidgets('unspecified Latin roles are marked as suggestions', (tester) async {
     await _open(tester, _Syntax(), 'Terra bona est.', 2);
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     expect(find.textContaining('copula*   → 2. bona'), findsOneWidget);
     await tapVisible(tester, find.text('Hide syntax'));
     expect(find.textContaining('Possible role'), findsNothing);
@@ -397,7 +402,7 @@ void main() {
     expect(find.textContaining('These links can be wrong.'), findsNothing);
     await tapVisible(tester, find.text('Show long vowels'));
     expect(find.textContaining('creāvit'), findsWidgets);
-    await tapVisible(tester, find.textContaining('and predict syntax'));
+    await tapVisible(tester, find.textContaining('· Syntax'));
     expect(models.inputs, ['Deus creavit.']);
     expect(find.textContaining('subject   → 2. creavit'), findsOneWidget);
     await tapVisible(tester, find.byTooltip('Previous sentence'));

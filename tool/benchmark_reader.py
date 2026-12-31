@@ -115,8 +115,8 @@ def measure_page(page, url, mobile, commit, lookup_only, arabic_syntax=False):
     result["deferred_through_lookup"] = page.evaluate(modules)
     if arabic_syntax:
         # Use the reader's model installer and the same panel opened by a word tap.
-        start = tap(button("Download CrispNLP.*Arabic.*predict syntax"))
-        button("Hide predicted syntax").wait_for(state="visible", timeout=90000)
+        start = tap(button("Download CrispNLP.*Syntax"))
+        button("Hide syntax").wait_for(state="visible", timeout=90000)
         result["analysis_ms"] = elapsed(start)
         tap(button("^Syntax"))
         page.wait_for_function("""() => {
