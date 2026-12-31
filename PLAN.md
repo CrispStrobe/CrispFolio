@@ -19,12 +19,8 @@ Active, scoped work ahead for CrispFolio.
 
 ## Georges contextual German readings
 
-- [x] Extract both ETH 1843 volumes into versioned records with headwords, grammar, numbered senses, citations, page coordinates and separate corrections. Measure extraction against scan samples before promoting candidates.
-- [x] Build a Georges-specific citation index in CrispNLP, evaluate on disjoint quotations and abstain when evidence is weak. Keep German definitions and sense IDs independent of Lewis & Short.
-- [x] Align the two dictionaries using lemmas, morphology, shared quotations and multilingual definition embeddings. Record candidate links separately from reviewed links.
-- [x] Offer opt-in local German suggestions, alternatives and confidence evidence in Folio and Office. Preserve manual choices and existing dictionary behavior. Exercise both clients and live models.
-
-See [extraction and live test instructions](tool/GEORGES.md). Broader release still needs independent transcription checks, review of proposed sense links and evaluation on unseen passages. The scan excerpts are a development sample.
+- [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
+- [ ] Measure contextual German suggestions and abstentions on unseen passages before expanding the default selection.
 
 ## Dictionary source work
 

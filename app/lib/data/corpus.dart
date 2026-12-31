@@ -170,7 +170,7 @@ Future<Corpus<CorpusText>> corpusFor(Shelf shelf) async {
 
 /// The work that [info] is a text of, with all its texts, or null.
 Future<CorpusWork?> workWith(Shelf shelf, PackInfo info) async =>
-    (await corpusFor(shelf)).workOf(factsOf(info));
+    info.references == 'lexicon' ? null : (await corpusFor(shelf)).workOf(factsOf(info));
 
 List<PackInfo>? _localCorpusPacks;
 Corpus<PackInfo>? _localCorpus;
