@@ -1344,6 +1344,7 @@ void main() {
       'dependence': {'query': 'λόγος', 'text': 'gnt', 'source': 'gnt'},
       'marks-evidence': {'text': 'gnt'},
       'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'scopes': {'action': 'list'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3252,6 +3253,90 @@ void main() {
     expect(shownMla, contains('al-Farabi'));
     expect(shownMla, isNot(contains('Chicago (note):')));
     expect(shownMla, contains('Note:'));
+  });
+
+  test('CAT-07 scopes CLI/MCP command saves/resolves scopes and powers search & kwic', () async {
+    final grc = PackBuilder(
+      PackInfo(
+        id: 'plato-grc',
+        title: 'Republic',
+        author: 'Plato',
+        language: 'grc',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Perseus',
+        revision: 'r1',
+      ),
+    );
+    grc
+      ..passage('1')
+      ..token('λόγος', after: ' ')
+      ..token('ἀληθής', after: '');
+
+    final lat = PackBuilder(
+      PackInfo(
+        id: 'aquinas-la',
+        title: 'Summa',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Open Latin',
+        revision: 'r2',
+      ),
+    );
+    lat
+      ..passage('1')
+      ..token('veritas', after: ' ')
+      ..token('ratio', after: '');
+
+    final lib = MemoryLibrary([Pack.open(grc.build()), Pack.open(lat.build())]);
+    final scopesCmd = commands.firstWhere((c) => c.name == 'scopes');
+    final searchCmd = commands.firstWhere((c) => c.name == 'search');
+    final kwicCmd = commands.firstWhere((c) => c.name == 'kwic');
+    expect(scopesCmd.tool, 'search_scopes');
+
+    // Save a named scope including one installed pack and one missing pack.
+    final saved = await scopesCmd(lib, {
+      'action': 'save',
+      'name': 'Greek Philosophy',
+      'editions': 'plato-grc,plotinus-missing',
+    });
+    final resolved = saved['resolved']! as Json;
+    expect(resolved['scopeId'], 'greek-philosophy');
+    expect(resolved['matchedIds'], ['plato-grc']);
+    expect(resolved['missingIds'], ['plotinus-missing']);
+    expect(scopesCmd.show(saved), contains('missing: plotinus-missing'));
+
+    // Search via scope:<id> searches only matched packs and records recent history.
+    final searchRes = await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'λόγος'});
+    expect((searchRes['texts']! as List), hasLength(1));
+    expect((searchRes['scope']! as Json)['missingIds'], ['plotinus-missing']);
+
+    // Concordance (kwic) via inline facet scope expression.
+    final kwicRes = await kwicCmd(lib, {'text': 'scope:lang:la', 'word': 'veritas'});
+    expect(kwicRes['occurrences'], 1);
+    expect((kwicRes['scope']! as Json)['matchedIds'], ['aquinas-la']);
+
+    // Star a query, clear recent history (keeping starred), pause logging.
+    await scopesCmd(lib, {
+      'action': 'star',
+      'name': 'greek-philosophy',
+      'query': 'λόγος',
+      'label': 'Logos study',
+    });
+    final cleared = await scopesCmd(lib, {'action': 'clear_history'});
+    expect(cleared['recentQueries'], isEmpty);
+    expect((cleared['savedQueries']! as List), hasLength(1));
+
+    await scopesCmd(lib, {'action': 'pause_history'});
+    await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'ἀληθής'});
+    final hist = await scopesCmd(lib, {'action': 'history'});
+    expect(hist['historyEnabled'], isFalse);
+    expect(hist['recentQueries'], isEmpty);
+    expect(scopesCmd.show(hist), contains('History logging: paused'));
   });
 }
 

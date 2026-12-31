@@ -4,6 +4,25 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **CAT-07 Reusable search scopes and local query history.**
+  - Added [`search_scopes.dart`](../packages/folio_core/lib/src/search_scopes.dart) (`SearchScope`,
+    `SearchScopeFacets`, `ResolvedSearchScope`, `SearchQueryEntry`, `SearchScopeStore`) supporting
+    named sets of stable edition IDs and declarative metadata facets with missing/offered pack and
+    revision-drift detection, plus local-only recent/starred query history with pause/resume logging
+    and deleted-scope safety (tested in
+    [`search_scopes_test.dart`](../packages/folio_core/test/search_scopes_test.dart)).
+  - Added `SearchScopeLibrary` (`search_scopes.json` in `FolderLibrary` and `Shelf`, separate from
+    reading workspaces), registered `scopes` / `search_scopes` in
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart), and
+    enabled `text="scope:<name|facet-expr>"` in
+    [`reading.dart`](../packages/folio_tools/lib/src/commands/reading.dart) and
+    [`concordance.dart`](../packages/folio_tools/lib/src/commands/concordance.dart) (tested in
+    [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Wired scope chips, live-preview scope dialog, missing/changed pack warning banner, starred
+    queries, and pause/clear recent history controls into
+    [`search_all_page.dart`](../app/lib/pages/search_all_page.dart) with German/French translations
+    and widget tests in [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - **Crisp Diacritics `Polytonic Gentium 6.108` & `FOLIO-LATIN-031`.**
   - Pinned `Polytonic Gentium 6.108` (`31dcf62c...` from `CrispStrobe/crisp-diacritics` `e8c1b9d7`) alongside `Niqqud Noto 2.008`, `Crisp Tashkeel Prose 0.200`, and `Crisp Arud 1.001` in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart) with SHA-256 verification and corrupted-cache recovery (tested in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart)).
   - Completed **`FOLIO-LATIN-031`**: guarded [`latinQuantityForm`](../packages/folio_core/lib/src/latin_quantity.dart) against vowels followed by Unicode combining marks (e.g. NFD `vita\u0304`, `vita\u0301`, `vita\u0306`, `a\u0304`, `a\u0301`) and added reversible-edit contract tests in [`latin_pipeline_test.dart`](../packages/folio_core/test/latin_pipeline_test.dart) matching `crisp_diacritics.latinMarkChanges` / `reverseLatinMarkChanges` (706/706 `folio_core` tests passing).
