@@ -469,7 +469,8 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('Canonical ID: author:maimonides'), findsOneWidget);
-      expect(find.text('1138–1204'), findsOneWidget);
+      expect(find.text('Date evidence'), findsOneWidget);
+      expect(find.textContaining('1204 CE'), findsOneWidget);
       expect(find.text('Script variants'), findsOneWidget);
       expect(find.textContaining('מורה', findRichText: true), findsNothing);
       expect(find.textContaining('רמב״ם'), findsOneWidget);

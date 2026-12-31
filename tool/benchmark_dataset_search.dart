@@ -23,9 +23,25 @@ Future<void> main(List<String> args) async {
   final index = WorkSearchIndex(works);
   final indexed = clock.elapsedMicroseconds;
   const queries = [
-    'Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'Ibn Rusd', 'Ibn Rushd',
-    'Averroes', 'ابن رشد', 'אבן רשד', 'De intellectu', 'Virtuous City', 'a',
-    'th', 'Aristotle', 'Maimonides', 'Plato', 'Augustine', 'Bonaventure', 'zzzzzzz',
+    'Alfarabi',
+    'al-Fārābī',
+    'Alpharabius',
+    'الفارابي',
+    'Ibn Rusd',
+    'Ibn Rushd',
+    'Averroes',
+    'ابن رشد',
+    'אבן רשד',
+    'De intellectu',
+    'Virtuous City',
+    'a',
+    'th',
+    'Aristotle',
+    'Maimonides',
+    'Plato',
+    'Augustine',
+    'Bonaventure',
+    'zzzzzzz',
   ];
   // Compare exact rows, including language/edition variants, not just totals.
   for (final aliases in [
@@ -56,29 +72,45 @@ Future<void> main(List<String> args) async {
   }
   times.sort();
   int percentile(double n) => times[((times.length - 1) * n).round()];
-  stdout.writeln(jsonEncode({
-    'platform': 'Dart VM',
-    'header': lines.first,
-    'compressedBytes': data.length,
-    'readerRows': works.length,
-    'decompressMs': decompressed / 1000,
-    'parseMs': (parsed - decompressed) / 1000,
-    'indexConstructionMs': (indexed - parsed) / 1000,
-    'warmQueryP50Ms': percentile(.50) / 1000,
-    'warmQueryP95Ms': percentile(.95) / 1000,
-    'warmQueryMaxMs': times.last / 1000,
-    'queries': counts,
-  }));
+  stdout.writeln(
+    jsonEncode({
+      'platform': 'Dart VM',
+      'header': lines.first,
+      'compressedBytes': data.length,
+      'readerRows': works.length,
+      'decompressMs': decompressed / 1000,
+      'parseMs': (parsed - decompressed) / 1000,
+      'indexConstructionMs': (indexed - parsed) / 1000,
+      'warmQueryP50Ms': percentile(.50) / 1000,
+      'warmQueryP95Ms': percentile(.95) / 1000,
+      'warmQueryMaxMs': times.last / 1000,
+      'queries': counts,
+    }),
+  );
   // Read actual pinned bytes for one ticket per generic parser, not only fixture
   // strings. Every import must be nonempty and pass the exact supplied digest.
   final byParser = <String, String>{};
+  final openiti = <String>[];
+  final compactAlto = <String>[];
   for (final row in rows.where((row) => row.startsWith('dataset-etext\t'))) {
     final parser = row.split('\t').last;
-    byParser.putIfAbsent(parser, () => row);
+    if (parser == 'openiti') {
+      openiti.add(row);
+    } else if (parser == 'alto' && row.split('\t')[7].contains('-lines-alto.xml|')) {
+      compactAlto.add(row);
+    } else {
+      byParser.putIfAbsent(parser, () => row);
+    }
   }
   final client = HttpClient();
   try {
-    for (final MapEntry(:key, :value) in byParser.entries) {
+    if (openiti.isEmpty) throw StateError('No reviewed OpenITI rows in current dataset');
+    final samples = [
+      ...byParser.entries,
+      for (final row in openiti) MapEntry('openiti', row),
+      for (final row in compactAlto) MapEntry('alto-compact', row),
+    ];
+    for (final MapEntry(:key, :value) in samples) {
       final entry = entryOf(value);
       final result = await entry.build((uri, {range}) async {
         final request = await client.getUrl(uri);
@@ -86,11 +118,22 @@ Future<void> main(List<String> args) async {
         if (response.statusCode != 200) {
           throw HttpException('HTTP ${response.statusCode}', uri: uri);
         }
-        return await response.fold(<int>[], (bytes, chunk) => bytes..addAll(chunk))
+        return await response
+            .fold(<int>[], (bytes, chunk) => bytes..addAll(chunk))
             .then((bytes) => Uint8List.fromList(bytes));
       });
       if (result.pack.tokenCount == 0) throw StateError('Empty sample for $key');
-      stdout.writeln('REAL SAMPLE $key: ${result.pack.tokenCount} tokens');
+      if (key == 'openiti') {
+        final info = entry.info();
+        if (info.licence.id != 'CC-BY-NC-SA-4.0' || info.licence.storeSafe) {
+          throw StateError('OpenITI edition escaped Tier B: ${info.id}');
+        }
+        stdout.writeln(
+          'REAL OPENITI ${info.author} | ${info.title} | ${result.pack.tokenCount} tokens',
+        );
+      } else {
+        stdout.writeln('REAL SAMPLE $key: ${result.pack.tokenCount} tokens');
+      }
     }
   } finally {
     client.close(force: true);

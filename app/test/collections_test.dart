@@ -194,6 +194,68 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('catalogue chronology includes BCE editions, excludes CE dates and resets', (
+    tester,
+  ) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Plato Republic');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsWidgets);
+
+    await tester.tap(find.text('Historical dates'));
+    await tester.pumpAndSettle();
+    final dialog = find.byType(AlertDialog);
+    final years = find.descendant(of: dialog, matching: find.byType(TextField));
+    await tester.enterText(years.first, '400');
+    await tester.enterText(years.last, '300');
+    await tester.tap(find.text('Apply date filters'));
+    await tester.pumpAndSettle();
+    expect(find.text('The date range is reversed.'), findsOneWidget);
+
+    final eras = find.descendant(
+      of: dialog,
+      matching: find.byType(DropdownButton<HistoricalDateEra>),
+    );
+    for (final era in [eras.first, eras.last]) {
+      await tester.ensureVisible(era);
+      await tester.tap(era);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('BCE').last);
+      await tester.pumpAndSettle();
+    }
+    await tester.tap(find.text('Apply date filters'));
+    await tester.pumpAndSettle();
+    expect(find.text('Historical dates · Death year'), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+    expect(find.text('Export (TSV)'), findsOneWidget);
+
+    await tester.tap(find.text('Historical dates · Death year'));
+    await tester.pumpAndSettle();
+    final ce = find.descendant(
+      of: dialog,
+      matching: find.byType(DropdownButton<HistoricalDateEra>),
+    );
+    for (final era in [ce.first, ce.last]) {
+      await tester.ensureVisible(era);
+      await tester.tap(era);
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('CE').last);
+      await tester.pumpAndSettle();
+    }
+    await tester.enterText(years.first, '300');
+    await tester.enterText(years.last, '400');
+    await tester.tap(find.text('Apply date filters'));
+    await tester.pumpAndSettle();
+    expect(find.text('Nothing found'), findsOneWidget);
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Historical dates'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   test('works of closed servers are only hidden in browsers', () {
     expect(collectionsHere, hasLength(collections.length));
   });

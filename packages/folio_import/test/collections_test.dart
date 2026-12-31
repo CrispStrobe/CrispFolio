@@ -87,6 +87,12 @@ void main() {
       ),
       ('sefaria', 'he-json.json', '{"text":[["שלום עולם"]],"sectionNames":["Chapter","Verse"]}'),
       (
+        'openiti',
+        'ar-openiti-markdown.txt',
+        '######OpenITI#\n#META# 020.BookTITLE :: Test\n#META#Header#End#\n'
+            '### | مقدمة\n# هذا نص عربي.\n~~ من كتاب الحكمة. PageV01P003',
+      ),
+      (
         'gutenberg',
         'en-pg123.txt',
         '*** START OF THE PROJECT GUTENBERG EBOOK TEST ***\n\n'
@@ -96,14 +102,22 @@ void main() {
       final path = 'authors/sample/works/book/edition/$name';
       final bytes = utf8.encode(text);
       final digest = sha256.convert(bytes);
-      final cells = at('$path|$revision|$digest', language: 'la').row.split('\t');
+      final cells = at(
+        '$path|$revision|$digest',
+        language: parser == 'openiti' ? 'ar' : 'la',
+      ).row.split('\t');
       while (cells.length < 15) {
         cells.add('');
       }
       cells.add(parser);
+      if (parser == 'openiti') cells[7] = 'CC-BY-NC-SA-4.0';
       final entry = entryOf('dataset-etext\t${cells.join('\t')}');
       final imported = await entry.build(Files({path: bytes}).call);
       expect(imported.pack.tokenCount, greaterThan(0), reason: parser);
+      if (parser == 'openiti') {
+        expect(entry.info().licence.availableInCorpus(forStore: true), isFalse);
+        expect(entry.info().licence.availableInCorpus(forStore: false), isTrue);
+      }
       await expectLater(entry.build(Files({path: 'corrupt'}).call), throwsFormatException);
     }
   });
