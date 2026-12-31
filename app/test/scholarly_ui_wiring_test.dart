@@ -438,4 +438,84 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'SCH-03: TerminologyPage Compare editions audits terminology consistency and Imports TSV glossaries',
+    (tester) async {
+      final grc =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-grc',
+                title: 'Physica (Greek)',
+                language: 'grc',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('κινήσεσι', after: ' ')
+            ..token('καὶ', after: ' ')
+            ..token('ἀληθείας')
+            ..layer('lemma', ['κίνησις', 'καί', 'ἀλήθεια']);
+
+      final de =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-de',
+                title: 'Physik (Deutsch)',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Von', after: ' ')
+            ..token('der', after: ' ')
+            ..token('Bewegung');
+
+      final shelf = await shelfWith([ImportResult(grc), ImportResult(de)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch to Compare editions mode -> finds matched Bewegung and unmatched Truth.
+      await tester.tap(find.byKey(const ValueKey('toggle-compare-mode')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('κινήσεσι → Bewegung'), findsOneWidget);
+      expect(find.textContaining('Truth: ἀληθείας'), findsOneWidget);
+
+      // Filter to Unmatched only -> hides matched Bewegung row.
+      await tapVisible(tester, find.byKey(const ValueKey('compare-filter-unmatched')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Truth: ἀληθείας'), findsOneWidget);
+      expect(find.textContaining('κινήσεσι → Bewegung'), findsNothing);
+
+      // Open Import/Export glossary dialog and import a TSV entry.
+      await tester.tap(find.byKey(const ValueKey('glossary-exchange')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('glossary-import-input')),
+        'custom-dasein\tDasein\tOntology\tla: existentia; de: Dasein; en: being-there',
+      );
+      await tester.tap(find.byKey(const ValueKey('glossary-import-submit')));
+      await tester.pumpAndSettle();
+      expect(shelf.customTerms.map((c) => c.id), contains('custom-dasein'));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

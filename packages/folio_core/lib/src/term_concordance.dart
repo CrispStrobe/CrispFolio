@@ -11,6 +11,7 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'dart:convert';
 import 'dart:typed_data';
 
 import 'fold.dart';
@@ -848,4 +849,177 @@ String _excerpt(String text, int start, int end) {
   final a = from < 0 || from > start ? start : from;
   final b = to < end ? end : to;
   return '${a == 0 ? '' : '…'}${text.substring(a, b).trim()}${b == text.length ? '' : '…'}';
+}
+
+String _tsvCell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes [concepts] to a human-editable UTF-8 TSV table (`SCH-03`):
+/// `id\tlabel\tdomain\tsense\tloci\texpressions`.
+///
+/// Expressions are formatted as `lang: form` or `lang-Script: form` (with
+/// optional `|variant1|variant2`), separated by `; `.
+String exportTermsTsv(List<TermConcept> concepts) {
+  final out = StringBuffer('id\tlabel\tdomain\tsense\tloci\texpressions\n');
+  for (final c in concepts) {
+    final exprs = [
+      for (final e in c.expressions)
+        '${e.script.isEmpty ? e.language : '${e.language}-${e.script}'}: '
+            '${[e.form, ...e.variants].join('|')}',
+    ].join('; ');
+    out.writeln(
+      [
+        _tsvCell(c.id),
+        _tsvCell(c.label),
+        _tsvCell(c.domain),
+        _tsvCell(c.sense),
+        _tsvCell(c.loci.join('; ')),
+        _tsvCell(exprs),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Parses concepts from a UTF-8 TSV glossary created by [exportTermsTsv] or a
+/// spreadsheet (`id\tlabel\tdomain\tsense\tloci\texpressions`, or compact 4-column
+/// `id\tlabel\tdomain\texpressions`).
+List<TermConcept> parseTermsTsv(String tsv) {
+  final out = <TermConcept>[];
+  final lines = const LineSplitter().convert(tsv);
+  var first = true;
+  for (final raw in lines) {
+    final line = raw.trim();
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final cols = raw.split('\t');
+    if (first &&
+        cols.isNotEmpty &&
+        cols[0].trim().toLowerCase() == 'id' &&
+        cols.length >= 2 &&
+        cols[1].trim().toLowerCase() == 'label') {
+      first = false;
+      continue;
+    }
+    first = false;
+    if (cols.length < 4) continue;
+    final id = cols[0].trim();
+    final label = cols[1].trim();
+    final domain = cols[2].trim();
+    final String sense;
+    final List<String> loci;
+    final String exprCol;
+    if (cols.length >= 6) {
+      sense = cols[3].trim();
+      loci = [
+        for (final l in cols[4].split(';'))
+          if (l.trim().isNotEmpty) l.trim(),
+      ];
+      exprCol = cols[5];
+    } else if (cols.length == 5) {
+      sense = cols[3].trim();
+      loci = const [];
+      exprCol = cols[4];
+    } else {
+      sense = '';
+      loci = const [];
+      exprCol = cols[3];
+    }
+    final exprs = <TermExpression>[];
+    for (final part in exprCol.split(';')) {
+      final idx = part.indexOf(':');
+      if (idx <= 0) continue;
+      final langRaw = part.substring(0, idx).trim();
+      final formsRaw = part.substring(idx + 1).trim();
+      if (langRaw.isEmpty || formsRaw.isEmpty) continue;
+      final forms = [
+        for (final f in formsRaw.split('|'))
+          if (f.trim().isNotEmpty) f.trim(),
+      ];
+      if (forms.isEmpty) continue;
+      final dash = langRaw.indexOf('-');
+      final language = dash > 0 ? langRaw.substring(0, dash).trim() : langRaw;
+      final script = dash > 0 ? langRaw.substring(dash + 1).trim() : '';
+      exprs.add(
+        TermExpression(
+          language: language,
+          script: script,
+          form: forms.first,
+          variants: forms.length > 1 ? forms.sublist(1) : const [],
+        ),
+      );
+    }
+    if (id.isEmpty || label.isEmpty || exprs.isEmpty) continue;
+    out.add(
+      TermConcept(
+        id: id,
+        label: label,
+        domain: domain.isEmpty ? 'Custom' : domain,
+        sense: sense,
+        loci: loci,
+        expressions: exprs,
+      ),
+    );
+  }
+  return out;
+}
+
+/// Serializes [concepts] to full-fidelity pretty JSON (`SCH-03`).
+String exportTermsJson(List<TermConcept> concepts) => const JsonEncoder.withIndent('  ').convert({
+  'concepts': [for (final c in concepts) c.toJson()],
+});
+
+/// Parses concepts from JSON (`{"concepts": [...]}` or a bare JSON list `[...]`).
+List<TermConcept> parseTermsJson(String source) {
+  final decoded = jsonDecode(source);
+  final List<Object?> items;
+  if (decoded is List<Object?>) {
+    items = decoded;
+  } else if (decoded is Map<Object?, Object?> && decoded['concepts'] is List<Object?>) {
+    items = decoded['concepts']! as List<Object?>;
+  } else {
+    throw const FormatException('Expected a JSON list or {"concepts": [...]} object.');
+  }
+  final out = <TermConcept>[];
+  for (final item in items) {
+    if (item is! Map<Object?, Object?>) continue;
+    final c = TermConcept.fromJson(item.cast<String, Object?>());
+    if (c.id.isNotEmpty && c.label.isNotEmpty && c.expressions.isNotEmpty) {
+      out.add(c);
+    }
+  }
+  return out;
+}
+
+/// Auto-detects JSON vs. TSV glossary text and parses [TermConcept] entries.
+List<TermConcept> parseTermsAuto(String raw) {
+  final trimmed = raw.trimLeft();
+  if (trimmed.isEmpty) return const [];
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    return parseTermsJson(trimmed);
+  }
+  return parseTermsTsv(raw);
+}
+
+/// Serializes cross-edition terminology comparison results to UTF-8 TSV.
+String exportComparisonTsv(List<TerminologyComparisonHit> hits) {
+  final out = StringBuffer(
+    'ref\tconcept_id\tconcept\tdomain\tstatus\tsource_lang\tsource_form\ttarget_lang\ttarget_form\tsource_excerpt\ttarget_excerpt\n',
+  );
+  for (final h in hits) {
+    out.writeln(
+      [
+        _tsvCell(h.ref),
+        _tsvCell(h.conceptId),
+        _tsvCell(h.conceptLabel),
+        _tsvCell(h.domain),
+        h.matched ? 'matched' : 'unmatched',
+        _tsvCell(h.sourceLanguage),
+        _tsvCell(h.sourceForm),
+        _tsvCell(h.targetLanguage),
+        _tsvCell(h.targetForm),
+        _tsvCell(h.sourceExcerpt),
+        _tsvCell(h.targetExcerpt),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
 }

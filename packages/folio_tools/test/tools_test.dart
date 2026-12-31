@@ -2952,6 +2952,27 @@ void main() {
       expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
       expect(shown, contains('Tugend'));
       expect(shown, contains('Glückseligkeit'));
+
+      // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
+      final tsvGlossary = await cmd.run(lib, {
+        'domain': 'Ethics',
+        'language': 'sa',
+        'format': 'tsv',
+      });
+      expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
+      expect(cmd.show(tsvGlossary), contains('virtue-arete'));
+
+      final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
+      final customAudit = await cmd.run(lib, {
+        'text': 'ethics-fa',
+        'with': 'ethics-de',
+        'glossary': customTsv,
+        'query': 'custom-akhlaq',
+        'format': 'tsv',
+      });
+      expect(customAudit['matchedCount'], 1);
+      expect(cmd.show(customAudit), contains('custom-akhlaq'));
+      expect(cmd.show(customAudit), contains('\tmatched\t'));
     },
   );
 }

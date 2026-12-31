@@ -392,6 +392,67 @@ void main() {
       final truthComp = comp.firstWhere((c) => c.conceptId == 'truth-aletheia');
       expect(truthComp.matched, isFalse);
       expect(truthComp.targetForm, isEmpty);
+
+      // TSV comparison export includes matched and unmatched rows cleanly.
+      final compTsv = exportComparisonTsv(comp);
+      expect(compTsv, contains('ref\tconcept_id\tconcept\tdomain\tstatus'));
+      expect(compTsv, contains('motion-kinesis'));
+      expect(compTsv, contains('\tmatched\t'));
+      expect(compTsv, contains('\tunmatched\t'));
+    },
+  );
+
+  test(
+    'registry scales to 80 concepts across 11 languages with lossless TSV/JSON glossary I/O',
+    () {
+      final concordance = TerminologyConcordance();
+      expect(concordance.concepts.length, greaterThanOrEqualTo(80));
+      expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+      for (final c in concordance.concepts) {
+        final langs = {for (final e in c.expressions) e.language};
+        expect(
+          langs,
+          containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
+          reason: 'Concept ${c.id} missing core language',
+        );
+        expect(
+          c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+          isTrue,
+          reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
+        );
+      }
+
+      // Spot-check newly added concepts across traditions.
+      expect(
+        concordance.lookup('haecceitas').map((c) => c.id),
+        contains('individuation-haecceitas'),
+      );
+      expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
+      expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
+      expect(
+        concordance.lookup('Besonnenheit').map((c) => c.id),
+        contains('temperance-sophrosyne'),
+      );
+      expect(concordance.lookup('shunyata').map((c) => c.id), contains('void-kenon'));
+      expect(concordance.lookup('amritatva').map((c) => c.id), contains('immortality-athanasia'));
+
+      // TSV round-trip preserves concept IDs, scripts, variants, and loci.
+      final sample = concordance.concepts.take(5).toList();
+      final tsv = exportTermsTsv(sample);
+      final fromTsv = parseTermsAuto(tsv);
+      expect(fromTsv, hasLength(sample.length));
+      expect(fromTsv.first.id, sample.first.id);
+      expect(
+        fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+        isTrue,
+      );
+
+      // JSON round-trip preserves full fidelity including transliterations & loci.
+      final jsonText = exportTermsJson(concordance.concepts.skip(70).toList());
+      final fromJson = parseTermsAuto(jsonText);
+      expect(fromJson, hasLength(concordance.concepts.length - 70));
+      expect(fromJson.last.id, 'immortality-athanasia');
+      expect(fromJson.last.loci, contains('Plato, Phaedo'));
     },
   );
 }

@@ -2192,6 +2192,18 @@ const german = {
       'Entsprechungen (z. B. la: ens; de: Sein; ar: وجود)',
   'Remove custom term': 'Eigenen Begriff entfernen',
   'Canonical loci': 'Kanonische Belegstellen',
+  'Compare editions': 'Ausgaben vergleichen',
+  'Import or export glossary': 'Glossar importieren oder exportieren',
+  'Paste TSV or JSON glossary': 'TSV- oder JSON-Glossar einfügen',
+  'Copy TSV': 'TSV kopieren',
+  'Copy JSON': 'JSON kopieren',
+  'Target': 'Ziel',
+  'Matched': 'Übereinstimmend',
+  'Unmatched': 'Abweichend',
+  'Install at least two editions to compare terminology.':
+      'Mindestens zwei Ausgaben installieren, um Terminologie zu vergleichen.',
+  'No comparable philosophical concepts found.':
+      'Keine vergleichbaren philosophischen Begriffe gefunden.',
   'No matching terminology concept.': 'Kein passender Fachbegriff gefunden.',
   'Cross-language expressions': 'Sprachübergreifende Entsprechungen',
   'Attested passages': 'Belegte Stellen',

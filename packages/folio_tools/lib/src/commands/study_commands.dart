@@ -949,9 +949,16 @@ final List<Command> _studyCommands = [
         'with',
         'Optional aligned target text ID to compare philosophical terminology rendering against text',
       ),
+      Param(
+        'glossary',
+        'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
+      ),
+      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
     ],
     _terms,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['json'] case final String rawJson) return rawJson.trimRight();
       if (r['comparison'] case final List<Object?> rawComp) {
         final hits = rawComp.cast<Map<String, Object?>>();
         if (hits.isEmpty) {
@@ -1229,13 +1236,24 @@ final List<Command> _studyCommands = [
 ];
 
 Future<Json> _terms(Library library, Json a) async {
-  final concordance = TerminologyConcordance();
+  final glossaryRaw = (a['glossary'] as String? ?? '').trim();
+  final extraTerms = glossaryRaw.isEmpty ? const <TermConcept>[] : parseTermsAuto(glossaryRaw);
+  final concordance = extraTerms.isEmpty
+      ? TerminologyConcordance()
+      : TerminologyConcordance(
+          concepts: [
+            for (final c in pilotPhilosophicalTerms)
+              if (!extraTerms.any((e) => e.id == c.id)) c,
+            ...extraTerms,
+          ],
+        );
   final query = (a['query'] as String? ?? '').trim();
   final domain = (a['domain'] as String? ?? '').trim().toLowerCase();
   final language = (a['language'] as String? ?? '').trim();
   final textId = (a['text'] as String? ?? '').trim();
   final ref = (a['ref'] as String? ?? '').trim();
   final withId = (a['with'] as String? ?? '').trim();
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
 
   if (withId.isNotEmpty) {
     if (textId.isEmpty) {
@@ -1270,6 +1288,9 @@ Future<Json> _terms(Library library, Json a) async {
       'matchedCount': matchedCount,
       'unmatchedCount': hits.length - matchedCount,
       'comparison': [for (final h in hits) h.toJson()],
+      if (format == 'tsv') 'tsv': exportComparisonTsv(hits),
+      if (format == 'json')
+        'json': const JsonEncoder.withIndent('  ').convert([for (final h in hits) h.toJson()]),
     };
   }
 
@@ -1310,6 +1331,7 @@ Future<Json> _terms(Library library, Json a) async {
   }
 
   final concepts = <Json>[];
+  final filteredForExport = <TermConcept>[];
   for (final c in matched) {
     final langs = language.isNotEmpty ? {language} : {for (final e in c.expressions) e.language};
     final packs = <Pack>[];
@@ -1323,13 +1345,33 @@ Future<Json> _terms(Library library, Json a) async {
     }
     final attestations = concordance.extractAttestations(packs, c);
     final exprs = language.isEmpty ? c.expressions : c.forLanguage(language);
+    filteredForExport.add(
+      language.isEmpty
+          ? c
+          : TermConcept(
+              id: c.id,
+              label: c.label,
+              domain: c.domain,
+              sense: c.sense,
+              ili: c.ili,
+              notes: c.notes,
+              loci: c.loci,
+              expressions: exprs,
+            ),
+    );
     concepts.add({
       ...c.toJson(),
       if (language.isNotEmpty) 'expressions': [for (final e in exprs) e.toJson()],
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
-  return {'concepts': concepts, 'domains': concordance.domains, 'languages': concordance.languages};
+  return {
+    'concepts': concepts,
+    'domains': concordance.domains,
+    'languages': concordance.languages,
+    if (format == 'tsv') 'tsv': exportTermsTsv(filteredForExport),
+    if (format == 'json') 'json': exportTermsJson(filteredForExport),
+  };
 }
 
 Future<Json> _identity(Library library, Json a) async {
