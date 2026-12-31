@@ -119,11 +119,12 @@ final List<Command> _graphCommands = [
     'search_graph',
     'Run a declarative structural and topological graph query (Text-Fabric template syntax) '
         'across overlapping hierarchies, discontinuous spans, directed edges, and quantifiers '
-        '(/without/, /with/, /or/). Supports count_only dry-run, pagination, and multi-text scopes.',
+        '(/without/, /with/, /or/). Supports count_only dry-run, pagination, and reusable '
+        'named search scopes (scope:<name|facet-expr>).',
     const [
       Param(
         'text',
-        'Id of one installed text, or comma-separated edition IDs (reusable search scope)',
+        'Id of one installed text, comma-separated edition IDs, all, or scope:<name|facet-expr>',
         required: true,
       ),
       Param(
@@ -146,21 +147,32 @@ final List<Command> _graphCommands = [
       final countOnly = (a['count_only'] as String).toLowerCase() == 'yes';
       final offset = a['offset'] as int;
       final limit = (a['limit'] as int).clamp(1, 500);
-      final ids = (a['text'] as String)
-          .split(',')
-          .map((s) => s.trim())
-          .where((s) => s.isNotEmpty)
-          .toList();
-      if (ids.isEmpty) throw UserError('Provide at least one text ID');
+      final rawText = (a['text'] as String).trim();
+      ResolvedSearchScope? resolvedScope;
+      final List<String> ids;
+      var singleExplicit = false;
+      if (rawText.startsWith('scope:')) {
+        resolvedScope = _resolveScopeSpec(library, rawText);
+        ids = resolvedScope.matchedIds;
+      } else {
+        final wanted = rawText.split(',').map((s) => s.trim()).where((s) => s.isNotEmpty).toList();
+        if (wanted.isEmpty) throw UserError('Provide at least one text ID');
+        final all = wanted.contains('all');
+        ids = all ? _readable(library) : wanted;
+        singleExplicit = !all && wanted.length == 1;
+      }
 
       final results = <Json>[];
+      final skipped = <String, String>{};
       for (final id in ids) {
-        final pack = await library.open(id);
+        final pack = singleExplicit ? await library.open(id) : await openOnce(library, id);
         final g = CorpusGraph.of(pack);
         try {
           parsed.validate(g);
         } on FormatException catch (e) {
-          throw UserError('${pack.info.id}: ${e.message}');
+          if (singleExplicit) throw UserError('${pack.info.id}: ${e.message}');
+          skipped[id] = e.message;
+          continue;
         }
         if (countOnly) {
           final total = parsed.count(g, isCancelled: isRequestCancelled);
@@ -180,9 +192,13 @@ final List<Command> _graphCommands = [
           });
         }
       }
-      return ids.length == 1
-          ? {...results.single, 'query': rawQuery}
-          : {'query': rawQuery, 'results': results};
+      if (singleExplicit) return {...results.single, 'query': rawQuery};
+      return {
+        'query': rawQuery,
+        'results': results,
+        if (skipped.isNotEmpty) 'skipped': skipped,
+        if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+      };
     },
     (r) {
       String formatOne(Json item) {
@@ -203,7 +219,13 @@ final List<Command> _graphCommands = [
       }
 
       if (r['results'] != null) {
-        return [for (final item in _list(r, 'results')) formatOne(item)].join('\n\n');
+        final parts = [for (final item in _list(r, 'results')) formatOne(item)];
+        if (r['skipped'] case final Map<Object?, Object?> skipped when skipped.isNotEmpty) {
+          parts.add(
+            ['Skipped:', for (final e in skipped.entries) '  ${e.key}: ${e.value}'].join('\n'),
+          );
+        }
+        return parts.join('\n\n');
       }
       return formatOne(r);
     },
