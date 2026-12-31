@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-210911d3a-6f7d135923a3d6fb25e0fe40e95d2705aef898d1';
+const CACHE_VERSION = '0.3.0+3-978d2cc9f-695c7604faad3d7b19324e13700940ff393dc6d5';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -9,7 +9,7 @@ const RELOAD = self.location?.search;
 const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
 const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-+IhJ3tk+DbNA/krtsjAhxQBkKcvr+sMAeXpqbgJAQQ8=", "./flutter_bootstrap.js": "sha256-fDk5Q+MaNGlymMtoL9Nkp4/PoWLW8QrjGjgwBNVc/PU=", "./main.dart.mjs": "sha256-SoiG0futrdUHIDSqH3OISkV6DJX1OJo35mWMVMw1AkM=", "./assets/ui-de.json": "sha256-jCMOeArgWA/pOwJoFEtgizrHoeQML49QBieaXjF0xxM=", "./assets/ui-fr.json": "sha256-u4e1Q4y2BUeHY1TmlNL8VcMRFTLT3Wj5fzrTkwXq4/s=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
+const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-swZbuUNXjn+60+p5Xy6F3FfipTRCZNZjFZBAjpec/c8=", "./flutter_bootstrap.js": "sha256-Pw0pwaRKetuqbT+0/F6G+e1NUiqTnAj1T9xBxQiWutU=", "./main.dart.mjs": "sha256-SoiG0futrdUHIDSqH3OISkV6DJX1OJo35mWMVMw1AkM=", "./assets/ui-de.json": "sha256-ThYrri+I0bSV94d8gbrPkOTJ0gkfcOPwW874hXiU9+c=", "./assets/ui-fr.json": "sha256-8kK+wkuAUr6iaVmjLG0T0zOX5BnAvxq7wyCL2QFY05A=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
