@@ -13,11 +13,11 @@ An offline-first toolkit for classical, biblical, Islamic, Judaic, and historica
 | **Read & Compare** | Author → Work → Language/Edition hierarchy; simultaneous multi-column parallel reading (e.g. `Lutherbibel \| Vulgata \| SBLGNT` or Plato Burnet + Loeb + Jowett) with deep links (`/read/a,b,c/REF`); sentence, line-by-line, and word-by-word interlinear views; sentence trees; folio scans; bookmarks, notes, reading plans, and comparative topics; `Crisp Diacritics` OpenType shaping fonts (`Tashkeel Kitab`, `Poetry Kitab`, `Niqqud Noto`, `Polytonic Gentium`) |
 | **Offline-First Storage** | Installable PWA and local device storage with favorites, resumable downloads, usage/licence screening (`folio usage`), and private local backups |
 | **Study & Lexicons** | [Latin word and sentence analysis](docs/LATIN_WORDS.md), Synchronized passage study pane (**Words**, **Compare**, **Notes**, **Readings**, **Related passages**); full concordance (`folio study`, `folio kwic`); classical, biblical, Arabic, and Hebrew dictionaries (LSJ, BDB, Lane, Lisān al-ʿArab, Arabic ChainBank, Arabic WordNet, Easton, Smith, Nave, etc.); corpus-based vocabulary learning & Anki export ([`docs/LEARNING.md`](docs/LEARNING.md)) |
-| **Textual Criticism** | Critical apparatus & witness reconstruction (`folio states`, `folio manuscripts`, `folio family`, `folio reading`, `folio witness`); diplomatic vs. normalised EpiDoc/TEI switching; historical commentaries & Talmudic supercommentaries; Greek/Latin hexameter & Arabic arūḍ scanning |
-| **Search** | Exact, folded, lemma, morphology, Strong’s numbers, proximity (`NEAR/n`), fuzzy/OCR-tolerant (`~`), Arabic Latin-script input (`mar7aba`), recurrent phrases, unmarked parallels, quotation checks, and cross-lingual semantic search (`folio meaning`) |
-| **Analyse & Vocalize** | Pure-Dart spaCy pipelines (`odyCy`, `LatinCy`, `spaCy`, plus `greCy` in full open builds), `DictaBERT`, offline Arabic clitic/root inspection (`folio inspect`), optional desktop `CrispNLP` (`folio nlp`), and diacritics/vocalization transfer (`folio marks` via corpus transfer, rules, Ichkil, Nakdimon, rabbinic/Greek models, and experimental `CrispTashkeel`) |
+| **Textual Criticism** | Critical apparatus & witness reconstruction (`folio states`, `folio manuscripts`, `folio family`, `folio reading`, `folio witness`); multi-witness variant-graph collation (`folio collate-multi` → TEI, GraphML, DOT, CSV); CBGM + phylogenetic stemmatology (`folio stemma`: Neighbor-Joining, UPGMA, Fitch parsimony, Split Decomposition contamination networks, NEXUS/Newick); diplomatic vs. normalised EpiDoc/TEI switching; historical commentaries & Talmudic supercommentaries; Greek/Latin hexameter & Arabic arūḍ scanning |
+| **Search & Corpus Lab** | Exact, folded, lemma, morphology, Strong’s numbers, proximity (`NEAR/n`), fuzzy/OCR-tolerant (`~`), Arabic Latin-script input (`mar7aba`), TEI structural scoping (`in:quote`, `in:cit[type=biblical]`, `-in:quote`), CQL token sequences (`[pos="ADJ"] [pos="NOUN"]{1,2}`), structured tag/citation counting (`folio aggregate`), textometry & Word Sketches (`folio textometry`, `folio sketch`: MATTR, Juilland's D, Gries's DP, LogDice/MI, Correspondence Analysis), Passim/TRACER-style corpus reuse clustering (`folio reuse`), recurrent phrases, unmarked parallels, quotation checks, and cross-lingual semantic search (`folio meaning`) |
+| **Analyse & Vocalize** | Pure-Dart spaCy pipelines (`odyCy`, `LatinCy`, `spaCy`, plus `greCy` in full open builds), `DictaBERT`, offline Arabic clitic/root inspection (`folio inspect`), optional desktop `CrispNLP` (`folio nlp`), lossless Universal Dependencies CoNLL-U & TEI `<w>` round-trip + stdio external-NLP bridge (`udpipe`, `stanza`, `spacy`, `cltk`, `treetagger`), and diacritics/vocalization transfer (`folio marks` via corpus transfer, rules, Ichkil, Nakdimon, rabbinic/Greek models, and experimental `CrispTashkeel`) |
 | **OCR & Proofreading** | Local native OCR (`CrispEmbed` / `Lector`), browser Wasm OCR, side-by-side scan proofreading, and ALTO/PAGE XML support ([`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md), [`docs/WEB_OCR.md`](docs/WEB_OCR.md)) |
-| **Import, Translate & Export** | Import TEI, TUSTEP, OpenITI, DOCX, EPUB, HTML, Markdown, CSV/XLSX, TMX, ALTO/PAGE XML, StarDict/TEI Lex-0, and SWORD; translate via on-device models (Opus-MT, MADLAD via CrispASR, Ollama) or your own API keys with word alignment (`PhilBerta`, `Ugarit`, Strong’s); export DOCX (including layout-preserving in-place translation), HTML, Markdown, CSV, JSONL, TMX, and TEI with critical apparatus |
+| **Import, Translate & Export** | Import TEI (preserving `<cit>`, `<quote>`, `<bibl>`, `<persName>`, etc.), CoNLL-U, TUSTEP, OpenITI, DOCX, EPUB, HTML, Markdown, CSV/XLSX, TMX, ALTO/PAGE XML, StarDict/TEI Lex-0, and SWORD; translate via on-device models (Opus-MT, MADLAD via CrispASR, Ollama) or your own API keys with word alignment (`PhilBerta`, `Ugarit`, Strong’s); export DOCX (including layout-preserving in-place translation), HTML, Markdown, CSV, JSONL, TMX, CoNLL-U, TEI (`tei`, `tei-ms`, `tei-ling`) with critical apparatus, print-ready **Typst** & LaTeX **`reledmac`** critical editions, and standalone interactive HTML5 web editions (`folio publish`) |
 
 ---
 
@@ -74,6 +74,10 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio search sblgnt 'lemma:λεγω NEAR/3 lemma:κυριος'
 ./folio study sblgnt G3056 --section=JHN
 ./folio kwic all θεος --language=grc --limit=3
+./folio aggregate all --tag=cit --group-by=bibl/@corresp
+./folio sketch sblgnt λόγος
+./folio reuse all --mode=hybrid --cluster=yes
+./folio stemma apparatus --method=splits
 ./folio help                            # list all commands (use `folio help <cmd>` for details)
 ```
 
@@ -83,13 +87,13 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 |---|---|
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings` |
-| **Search & Concordance** | `search`, `study`, `kwic`, `quote`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch` |
+| **Search, Textometry & Reuse** | `search`, `study`, `kwic`, `aggregate`, `sketch`, `textometry`, `reuse`, `quote`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch` |
 | **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `nlp`, `marks`, `add-marks`, `choose-reading`, `correct`, `expand` |
-| **Textual Criticism** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `family`, `arose` |
+| **Textual Criticism & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `collate`, `collate-multi`, `family`, `stemma`, `arose`, `publish` |
 | **Import, Translate & Export** | `import`, `align`, `services`, `translate`, `translate-text`, `check`, `export` |
 | **Assistant Integration** | `mcp` |
 
-For detailed command recipes (GLAUx morphology transfer, TUSTEP/SWORD/collocation imports, TAGNT variant filtering, CAMeL Morph pre-ranking, local Quran morphology & `*.tafsir.json` imports, and benchmark scripts), run `./folio help <command>` or see the archived reference walkthroughs in [`docs/HISTORY.md`](docs/HISTORY.md#archived-development-notes-and-reference-walkthroughs-moved-from-readmemd-and-planmd).
+For detailed command recipes (GLAUx morphology transfer, TUSTEP/SWORD/collocation imports, TAGNT variant filtering, CAMeL Morph pre-ranking, local Quran morphology & `*.tafsir.json` imports, and benchmark scripts), run `./folio help <command>` or see [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) and the archived reference walkthroughs in [`docs/HISTORY.md`](docs/HISTORY.md#archived-development-notes-and-reference-walkthroughs-moved-from-readmemd-and-planmd).
 
 ### MCP Server (AI Assistants)
 
@@ -107,7 +111,7 @@ An assistant can use translation services configured via `folio services`, witho
 
 | Path | Role |
 |---|---|
-| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search, quotation checks, word alignment, parallels, apparatus/genealogy, learning, and statistics. Zero dependencies; no `dart:io`. |
+| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search (CQL + TEI structural scoping), quotation checks, word alignment, parallels & text reuse, multi-witness collation, apparatus/CBGM/phylogenetic stemmatology, CoNLL-U, critical edition publishing, learning, and textometry. Zero dependencies; no `dart:io`. |
 | [`packages/folio_import`](packages/folio_import) | Format importers (TEI, TUSTEP, OpenITI, DOCX, EPUB, SWORD, ALTO/PAGE, StarDict, Lex-0, etc.), source catalogue (`CatalogueEntry`), and collection index. |
 | [`packages/folio_translate`](packages/folio_translate) | Translation engines, cross-lingual semantic search, Hebrew analysis, and vocalization/diacritics models. |
 | [`packages/folio_analysis`](packages/folio_analysis) | Lemma, POS, morphology, NER, and dependency syntax via pure-Dart spaCy and transformer pipelines. |
@@ -145,6 +149,7 @@ CrispFolio works in pure Dart out of the box (using a small Wasm math module in 
 |---|---|
 | [`PLAN.md`](PLAN.md) | Active, actionable roadmap items ahead |
 | [`docs/PLAN.md`](docs/PLAN.md) | Manual device, browser, and field verification checklists |
+| [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | Digital Humanities & Corpus Linguistics Workbench (TEI structure, CQL, textometry, Word Sketches, text reuse, CoNLL-U, multi-witness collation, phylogenetic stemmatology, Typst/`reledmac`/web editions) |
 | [`docs/HISTORY.md`](docs/HISTORY.md) | Changelog, completed milestones, and archived development notes & walkthroughs |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, design decisions, and accuracy measurements |
 | [`docs/SOURCES.md`](docs/SOURCES.md) | Corpora, editions, provenance, and licences |

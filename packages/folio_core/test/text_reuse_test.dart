@@ -44,7 +44,10 @@ void main() {
       ('1.2', 'Aliud capitulum de tempore et aeternitate sine ulla similitudine'),
     ]);
     final aquinas = _pack('thom', [
-      ('q1.a1', 'Respondeo dicendum quod in principio creavit Deus caelum et terram sicut scriptura docet'),
+      (
+        'q1.a1',
+        'Respondeo dicendum quod in principio creavit Deus caelum et terram sicut scriptura docet',
+      ),
     ]);
 
     const recipe = ReuseRecipe(

@@ -99,10 +99,7 @@ void main() {
     });
     expect(collTei['output'], contains('<app '));
 
-    final stemma = await cmd('stemma')(library, {
-      'text': 'wit.a,wit.b,wit.c',
-      'export': 'nexus',
-    });
+    final stemma = await cmd('stemma')(library, {'text': 'wit.a,wit.b,wit.c', 'export': 'nexus'});
     expect(stemma['output'], contains('#NEXUS'));
     expect(stemma['newick'], endsWith(';'));
 
@@ -136,15 +133,13 @@ void main() {
 
   test('runExternalConlluNlp pipes CoNLL-U through stdio process and tags provenance', () async {
     if (!Platform.isLinux && !Platform.isMacOS) return;
-    final res = await runExternalConlluNlp(
-      p1,
-      executable: '/bin/cat',
-      backendLabel: 'mock-udpipe',
-    );
+    final res = await runExternalConlluNlp(p1, executable: '/bin/cat', backendLabel: 'mock-udpipe');
     final merged = Pack.open(res.pack.build());
     expect(merged.layer('lemma')?.value(2), 'creo');
     expect(
-      merged.annotations.any((a) => a.type == 'nlp-provenance' && a.data['backend'] == 'mock-udpipe'),
+      merged.annotations.any(
+        (a) => a.type == 'nlp-provenance' && a.data['backend'] == 'mock-udpipe',
+      ),
       isTrue,
     );
   });

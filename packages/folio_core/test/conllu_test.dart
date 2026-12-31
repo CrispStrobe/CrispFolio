@@ -51,7 +51,10 @@ void main() {
     // Round-trip back to CoNLL-U and re-parse.
     final exported = exportConllu(pack);
     expect(exported, contains('# sent_id = 1.1'));
-    expect(exported, contains('1\tDeus\tdeus\tNOUN\tN-SM\tCase=Nom|Number=Sing\t3\tnsubj\t_\tNER=B-PER'));
+    expect(
+      exported,
+      contains('1\tDeus\tdeus\tNOUN\tN-SM\tCase=Nom|Number=Sing\t3\tnsubj\t_\tNER=B-PER'),
+    );
     expect(exported, contains('SpaceAfter=No'));
     final reparsed = Pack.open(parseConllu(exported, info).build());
     expect(reparsed.tokenCount, pack.tokenCount);

@@ -38,9 +38,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Object? _error;
   late List<WordCount> _telling, _frequent;
   late final _spread = spread(_pack, widget.hits!);
-  late final _dispersion = widget.hits == null
-      ? null
-      : computeDispersion(_pack, widget.hits!);
+  late final _dispersion = widget.hits == null ? null : computeDispersion(_pack, widget.hits!);
   late final _teiTags = StructureIndex.of(_pack).tags;
   String? _structureTag;
   late LexicalRichness _richness;
@@ -73,36 +71,27 @@ class _StatisticsPageState extends State<StatisticsPage> {
 
   void _count() {
     _richness = lexicalRichness(
-      Subcorpus('view', [
-        SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag),
-      ]),
+      Subcorpus('view', [SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag)]),
     );
     if (widget.hits case final hits?) {
       _telling = _statistics.near(hits);
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
-    _telling = passages == null
-        ? const []
-        : _statistics.characteristicOf(passages, limit: 40);
+    _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40);
     _frequent = _statistics.frequent(passages: passages, limit: 40);
   }
 
   List<PackInfo> _othersFor(List<ShelfItem> items) {
     final info = _pack.info;
-    if (_othersCache case (
-      final cachedItems,
-      final cachedId,
-      final others,
-    ) when identical(cachedItems, items) && cachedId == info.id) {
+    if (_othersCache case (final cachedItems, final cachedId, final others)
+        when identical(cachedItems, items) && cachedId == info.id) {
       return others;
     }
     final lang = info.language.split('-').first;
     final others = [
       for (final i in items)
-        if (i.info.id != info.id &&
-            isText(i.info) &&
-            i.info.language.split('-').first == lang)
+        if (i.info.id != info.id && isText(i.info) && i.info.language.split('-').first == lang)
           i.info,
     ];
     _othersCache = (items, info.id, others);
@@ -120,10 +109,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
     try {
       final other = await ShelfScope.of(context).open(id);
       if (!mounted || _other != id) return;
-      setState(
-        () =>
-            _telling = WordStatistics.characteristic(_pack, [other], limit: 40),
-      );
+      setState(() => _telling = WordStatistics.characteristic(_pack, [other], limit: 40));
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -141,17 +127,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
         : 0.0;
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          widget.query ?? info.shownTitle,
-          overflow: TextOverflow.ellipsis,
-        ),
+        title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
           IconButton(
             tooltip: tr('Phrases'),
             icon: const Icon(Icons.repeat),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: _pack)),
-            ),
+            onPressed: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => PhrasesPage(pack: _pack))),
           ),
         ],
       ),
@@ -166,9 +149,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),
-                  tr(
-                    'Up to five words away, more often than chance would have it.',
-                  ),
+                  tr('Up to five words away, more often than chance would have it.'),
                   _telling,
                   info: info,
                   onTap: _search,
@@ -187,9 +168,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         _Row(
                           Text(_name(p.part)),
                           p.matches,
-                          tr('{0} in 10,000 words', [
-                            decimal(p.rate.toStringAsFixed(1)),
-                          ]),
+                          tr('{0} in 10,000 words', [decimal(p.rate.toStringAsFixed(1))]),
                         ),
                         if (maxRate > 0)
                           Padding(
@@ -221,8 +200,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
                       const DropdownMenuEntry(value: null, label: 'All text'),
-                      for (final t in _teiTags)
-                        DropdownMenuEntry(value: t, label: '<$t>'),
+                      for (final t in _teiTags) DropdownMenuEntry(value: t, label: '<$t>'),
                     ],
                     onSelected: (t) => setState(() {
                       _structureTag = t;
@@ -238,12 +216,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     initialSelection: _part,
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
-                      DropdownMenuEntry(
-                        value: null,
-                        label: tr('The whole text'),
-                      ),
-                      for (final p in _parts)
-                        DropdownMenuEntry(value: p, label: _name(p)),
+                      DropdownMenuEntry(value: null, label: tr('The whole text')),
+                      for (final p in _parts) DropdownMenuEntry(value: p, label: _name(p)),
                     ],
                     onSelected: (p) => setState(() {
                       _part = p;
@@ -260,21 +234,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     initialSelection: _other,
                     requestFocusOnTap: false,
                     dropdownMenuEntries: [
-                      DropdownMenuEntry(
-                        value: null,
-                        label: tr('No other text'),
-                      ),
-                      for (final o in others)
-                        DropdownMenuEntry(value: o.id, label: o.shownTitle),
+                      DropdownMenuEntry(value: null, label: tr('No other text')),
+                      for (final o in others) DropdownMenuEntry(value: o.id, label: o.shownTitle),
                     ],
                     onSelected: _compare,
                   ),
                 ],
                 if (_error != null)
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Text(explain(_error!)),
-                  ),
+                  Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
                 const SizedBox(height: 28),
                 if (_part != null || _other != null) ...[
                   _Words(
@@ -288,13 +255,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                   const SizedBox(height: 28),
                 ],
-                _Words(
-                  tr('Most frequent words'),
-                  null,
-                  _frequent,
-                  info: info,
-                  onTap: _search,
-                ),
+                _Words(tr('Most frequent words'), null, _frequent, info: info, onTap: _search),
               ],
             ],
           ),
@@ -325,25 +286,15 @@ class _Heading extends StatelessWidget {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Semantics(
-          header: true,
-          child: Text(title, style: Theme.of(context).textTheme.titleMedium),
-        ),
-        if (explanation != null)
-          Text(explanation!, style: Theme.of(context).textTheme.bodySmall),
+        Semantics(header: true, child: Text(title, style: Theme.of(context).textTheme.titleMedium)),
+        if (explanation != null) Text(explanation!, style: Theme.of(context).textTheme.bodySmall),
       ],
     ),
   );
 }
 
 class _Words extends StatelessWidget {
-  const _Words(
-    this.title,
-    this.explanation,
-    this.words, {
-    required this.info,
-    required this.onTap,
-  });
+  const _Words(this.title, this.explanation, this.words, {required this.info, required this.onTap});
 
   final String title;
   final String? explanation;
@@ -361,18 +312,9 @@ class _Words extends StatelessWidget {
         InkWell(
           onTap: () => onTap(w.word),
           child: _Row(
-            Text(
-              w.word,
-              style: readingStyle(
-                context,
-                info.language,
-                19,
-              ).copyWith(height: 1.3),
-            ),
+            Text(w.word, style: readingStyle(context, info.language, 19).copyWith(height: 1.3)),
             w.count,
-            w.weight == 0
-                ? null
-                : tr('{0} expected', [decimal(w.expected.toStringAsFixed(1))]),
+            w.weight == 0 ? null : tr('{0} expected', [decimal(w.expected.toStringAsFixed(1))]),
           ),
         ),
     ],
@@ -403,9 +345,7 @@ class _Row extends StatelessWidget {
             style: theme.bodySmall?.copyWith(fontFeatures: figures),
           );
     // Large letters on a phone leave no room for three columns.
-    final below =
-        MediaQuery.sizeOf(context).width <
-        MediaQuery.textScalerOf(context).scale(340);
+    final below = MediaQuery.sizeOf(context).width < MediaQuery.textScalerOf(context).scale(340);
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 7),
       child: Row(

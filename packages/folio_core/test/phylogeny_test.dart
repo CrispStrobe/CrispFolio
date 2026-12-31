@@ -34,7 +34,9 @@ void main() {
     expect(net.incompatiblePairs, 0);
     expect(net.reticulationRatio, 0.0);
     expect(
-      net.splits.any((s) => s.sideA.toSet().containsAll(['A', 'B']) && s.sideB.toSet().containsAll(['C', 'D'])),
+      net.splits.any(
+        (s) => s.sideA.toSet().containsAll(['A', 'B']) && s.sideB.toSet().containsAll(['C', 'D']),
+      ),
       isTrue,
     );
     expect(net.toNexusSplits(), contains('BEGIN SPLITS;'));

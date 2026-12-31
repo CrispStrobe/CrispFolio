@@ -1,0 +1,153 @@
+# Digital Humanities & Corpus Linguistics Workbench
+
+CrispFolio unifies the four core digital-humanities workflows — **TEI corpus analysis & citation counting**, **text reuse & unnamed-citation detection**, **Universal Dependencies morphology/syntax**, and **multi-witness collation, stemmatology & critical publishing** — on top of a single offline-first `FOLIO1` pack engine (`packages/folio_core`) shared identically by the CLI (`folio`), MCP server (`folio mcp`), and Flutter GUI (`app/`).
+
+---
+
+## 1. TEI Corpus Analysis, Textometry & Explicit Citations
+
+*Replaces fragmented workflows across TXM, BaseX, Voyant Tools, AntConc/#LancsBox, and Sketch Engine.*
+
+### Preserved TEI Structural Spans (`DH-01`)
+Importing TEI XML (`folio import ... --format=tei`) automatically preserves semantic inline and cross-passage elements — `<cit>`, `<quote>`, `<q>`, `<bibl>`, `<ref>`, `<persName>`, `<placeName>`, `<foreign>`, `<term>`, `<title>`, `<rs>`, `<date>`, and `<said>` — together with key attributes (`type`, `subtype`, `corresp`, `target`, `ref`, `key`, `source`, `who`, `xml:lang`, `xml:id`, `ana`, `when`, `n`, `role`) as backward-compatible `tei` standoff annotations inside the `FOLIO1` pack. Passage footnote/apparatus views (`Pack.annotationsOf`) exclude `tei` spans automatically.
+
+### Structural Query Scoping & CQL Sequences (`DH-02`)
+`folio search` (and the app Search page) supports both structural scoping and CQL-style token sequences:
+
+```sh
+# Search only inside <quote> or exclude <quote>
+folio search aug 'in:quote lemma:deus'
+folio search aug '-in:quote lemma:deus'
+
+# Attribute predicates and nested paths
+folio search aug 'in:cit[type=biblical] "in principio"'
+folio search aug 'in:cit/bibl JHN'
+
+# CQL token sequences with quantifiers ({m,n}, ?, +, *), wildcards ([]), and negation (!=)
+folio search aug '[pos="ADP"] [pos="NOUN"]{1,2}'
+folio search aug '[lemma="deus"] []{0,2} [pos="VERB"]'
+folio search aug 'in:quote [pos="NOUN" & lemma!="deus"]'
+```
+
+### Structured Tag & Citation Counting (`folio aggregate`)
+Count explicit TEI citations or any structural markup across one or more texts (with text, JSON, CSV, or Markdown output):
+
+```sh
+# Inventory of all preserved TEI tags in a text
+folio aggregate aug
+
+# Top cited sources inside <cit><bibl corresp="..."> across the whole library
+folio aggregate all --tag=cit --group-by=bibl/@corresp --format=markdown
+
+# Prosopography counts exported as CSV
+folio aggregate plato --tag=persName --group-by=@ref --format=csv
+```
+
+### Textometry, Virtual Subcorpora, Word Sketches & Correspondence Analysis (`DH-03`)
+- **Lexical richness & dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, and Gries's $DP$ across works, parts, or TEI structural subcorpora (`--structure=quote` / `--structure=-quote`).
+- **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
+- **Word Sketches (`folio sketch`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent).
+- **Correspondence Analysis (`--ca=yes`):** Pure-Dart Jacobi SVD factorial coordinates across texts or parts.
+
+```sh
+folio sketch sblgnt λόγος --limit=15
+folio textometry aug --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
+```
+
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering, and Juilland's $D$ / Gries's $DP$ with visual dispersion bars.
+
+---
+
+## 2. Text Reuse, Parallels & Unnamed Citations
+
+*Unifies Passim, TRACER, text-matcher, and Tesserae workflows offline.*
+
+- **Winnowing Shingle Index + Local Alignment (`DH-04`):** `ReuseIndex` indexes token or spelling-normalized (`spellingKey`) $n$-gram fingerprints across installed packs and aligns candidate windows with OCR-tolerant **Smith-Waterman** local sequence alignment (`smithWatermanTokens`).
+- **Configurable Hybrid Pipeline (`DH-05`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`) and groups overlapping reused passages across multiple works into connected transmission clusters (`clusterReuses`).
+
+```sh
+# All-pairs reuse clustering across installed texts (OCR-tolerant spelling normalization)
+folio reuse vul,aug,thom --mode=hybrid --feature=spelling --cluster=yes
+
+# Scan one work against all installed editions
+folio reuse thom --against=all --mode=verbatim --min-tokens=4
+```
+
+Confirmed reuse matches can be written back as persistent `fontes` standoff annotations (`addFontiumAnnotation`) to populate an edition's *apparatus fontium*.
+
+---
+
+## 3. Universal Dependencies, CoNLL-U & External NLP Bridges
+
+*Interoperates cleanly with UDPipe, Stanza, spaCy, CLTK, and TreeTagger alongside CrispFolio's built-in `CrispNLP` and pure-Dart spaCy pipelines.*
+
+- **Lossless CoNLL-U Round-Trip (`DH-06`):** Maps `FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD` (canonical 0-based absolute token index, empty for root), `DEPREL` (`relation`), `SpaceAfter=No`, and `NER`/`Entity` cleanly to and from `Pack` layers.
+- **Linguistically Annotated TEI (`tei-ling`):** Exports `<w xml:id="..." lemma="..." pos="..." msd="..." ana="#deprel" corresp="#head">`.
+- **External Stdio NLP Bridge (`DH-07`):** `runExternalConlluNlp` (with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`) pipes a pack's tokens as CoNLL-U to an external CLI tool and non-destructively merges returned UD layers back onto the pack with `nlp-provenance` metadata.
+
+```sh
+folio import treebank.conllu --id=my.tb --title="My Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
+folio export my.tb --format=conllu --out=out.conllu
+folio export my.tb --format=tei-ling --out=out.xml
+```
+
+---
+
+## 4. Multi-Witness Collation, Stemmatology & Critical Publishing
+
+*Covers CollateX, Stemmaweb, SplitsTree/PAUP*, Classical Text Editor (CTE), and TEI Publisher workflows.*
+
+### Multi-Witness Variant-Graph Collation (`DH-08`)
+`folio collate-multi` aligns 2 or more installed witnesses simultaneously into a variant graph with historical spelling normalization, editorial variant categorization (`orthographic`, `omission`, `addition`, `transposition`, `substantive`), and transposition detection:
+
+```sh
+folio collate-multi wit.a,wit.b,wit.c,wit.d --format=tei
+folio collate-multi wit.a,wit.b,wit.c --format=graphml    # Stemmaweb-compatible GraphML
+folio collate-multi wit.a,wit.b,wit.c --format=dot        # Graphviz DOT
+folio collate-multi wit.a,wit.b,wit.c --format=csv        # Alignment table CSV
+```
+
+### Phylogenetic Stemmatology & Contamination Analysis (`DH-09`)
+Complements CrispFolio's existing **CBGM** genealogy (`folio family`) with undirected phylogenetic methods that work even without manual editorial priority judgements and explicitly expose **manuscript contamination**:
+
+- **Character Matrix & NEXUS I/O:** Excludes orthographic-only sites by default; exports `TAXA`, `CHARACTERS`, and `DISTANCES` NEXUS blocks readable by SplitsTree, PAUP*, and RAxML.
+- **Trees & Parsimony:** Saitou–Nei **Neighbor-Joining**, **UPGMA**, **Newick** round-trip, and exact **Fitch (1971) maximum parsimony** scoring.
+- **Split Decomposition:** Bandelt–Dress split network computation reporting incompatible split pairs and reticulation ratio (`--export=splits-nexus` for SplitsTree).
+
+```sh
+folio stemma my.apparatus --method=splits
+folio stemma wit.a,wit.b,wit.c,wit.d --export=nexus
+folio stemma wit.a,wit.b,wit.c,wit.d --export=newick
+```
+
+In the Flutter GUI, **Family of the witnesses** (`FamilyPage`) includes a **Phylogeny & splits** tab showing the Neighbor-Joining Newick string, Fitch parsimony score, contamination check, and weighted non-trivial splits.
+
+### Multi-Layer Critical Editions & Publishing (`DH-10`–`DH-12`)
+`CriticalEdition` unites four synchronized apparatus streams — *apparatus criticus*, *apparatus fontium* (from `<cit>`/`<bibl>` and confirmed reuse matches), *apparatus testimoniorum*, and commentary — and exports to:
+
+- **Typst (`--format=typst`):** Print-ready source with line numbering, RTL support, Conspectus Siglorum, and tagged footnote streams.
+- **LaTeX `reledmac` (`--format=reledmac`):** Compilable XeLaTeX/LuaLaTeX source using `\Afootnote`–`\Dfootnote` (`series={A,B,C,D}`).
+- **Standalone Interactive Web Edition (`--format=web-edition`):** Zero-dependency HTML5/CSS/JS scholarly reader with toggleable apparatus streams, diplomatic/normalized toggle, optional side-by-side translation, live filtering, canonical `#ref` deep links, and embedded stemmatology panel.
+
+```sh
+folio publish my.edition --format=web-edition > edition.html
+folio publish my.edition --translation=my.trans --format=web-edition > bilingual_edition.html
+folio export my.edition --format=typst --out=edition.typ
+folio export my.edition --format=reledmac --out=edition.tex
+```
+
+---
+
+## MCP Tool Mapping
+
+Every CLI command is exposed identically over `folio mcp`:
+
+| CLI Command | MCP Tool Name |
+|---|---|
+| `folio aggregate` | `aggregate_tei_structure` |
+| `folio sketch` | `word_sketch` |
+| `folio textometry` | `corpus_textometry` |
+| `folio reuse` | `corpus_text_reuse` |
+| `folio collate-multi` | `collate_multiple_witnesses` |
+| `folio stemma` | `witness_stemma` |
+| `folio publish` | `publish_critical_edition` |

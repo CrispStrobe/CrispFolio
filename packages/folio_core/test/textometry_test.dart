@@ -18,27 +18,43 @@ Pack _syntaxPack() {
   b.token('Deus', layers: {'lemma': 'deus', 'pos': 'NOUN', 'head': '2', 'relation': 'nsubj'});
   b.token('bonus', layers: {'lemma': 'bonus', 'pos': 'ADJ', 'head': '0', 'relation': 'amod'});
   b.token('creavit', layers: {'lemma': 'creo', 'pos': 'VERB', 'relation': 'root'});
-  b.token('mundum', after: '.', layers: {'lemma': 'mundus', 'pos': 'NOUN', 'head': '2', 'relation': 'obj'});
+  b.token(
+    'mundum',
+    after: '.',
+    layers: {'lemma': 'mundus', 'pos': 'NOUN', 'head': '2', 'relation': 'obj'},
+  );
 
   b.passage('1.2');
   // 4:Deus 5:bonus 6:creavit 7:lucem
   b.token('Deus', layers: {'lemma': 'deus', 'pos': 'NOUN', 'head': '6', 'relation': 'nsubj'});
   b.token('bonus', layers: {'lemma': 'bonus', 'pos': 'ADJ', 'head': '4', 'relation': 'amod'});
   b.token('creavit', layers: {'lemma': 'creo', 'pos': 'VERB', 'relation': 'root'});
-  b.token('lucem', after: '.', layers: {'lemma': 'lux', 'pos': 'NOUN', 'head': '6', 'relation': 'obj'});
+  b.token(
+    'lucem',
+    after: '.',
+    layers: {'lemma': 'lux', 'pos': 'NOUN', 'head': '6', 'relation': 'obj'},
+  );
 
   // Part 2: different vocabulary (rex / bellum) to test dispersion and CA.
   b.passage('2.1');
   // 8:Rex 9:gessit 10:bellum
   b.token('Rex', layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '9', 'relation': 'nsubj'});
   b.token('gessit', layers: {'lemma': 'gero', 'pos': 'VERB', 'relation': 'root'});
-  b.token('bellum', after: '.', layers: {'lemma': 'bellum', 'pos': 'NOUN', 'head': '9', 'relation': 'obj'});
+  b.token(
+    'bellum',
+    after: '.',
+    layers: {'lemma': 'bellum', 'pos': 'NOUN', 'head': '9', 'relation': 'obj'},
+  );
 
   b.passage('2.2');
   // 11:Rex 12:vicit 13:hostem
   b.token('Rex', layers: {'lemma': 'rex', 'pos': 'NOUN', 'head': '12', 'relation': 'nsubj'});
   b.token('vicit', layers: {'lemma': 'vinco', 'pos': 'VERB', 'relation': 'root'});
-  b.token('hostem', after: '.', layers: {'lemma': 'hostis', 'pos': 'NOUN', 'head': '12', 'relation': 'obj'});
+  b.token(
+    'hostem',
+    after: '.',
+    layers: {'lemma': 'hostis', 'pos': 'NOUN', 'head': '12', 'relation': 'obj'},
+  );
 
   b.annotations.add(Annotation(teiStructureType, 0, 4, {'tag': 'quote'}));
   return Pack.open(b.build());
