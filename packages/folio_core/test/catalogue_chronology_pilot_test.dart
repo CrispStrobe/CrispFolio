@@ -14,8 +14,8 @@ PackInfo edition(String id, String? author) => PackInfo(
 void main() {
   test('every pilot factual claim has a reviewed authority, rights and evidence', () {
     final ids = canonicalScholarlyAuthors.map((a) => a.id).toSet();
-    expect(cataloguePilotDateClaims, hasLength(110));
-    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(37));
+    expect(cataloguePilotDateClaims, hasLength(154));
+    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(51));
     for (final claim in cataloguePilotDateClaims) {
       expect(ids, contains(claim.authorId));
       expect(claim.licence.storeSafe, isTrue);
@@ -40,12 +40,29 @@ void main() {
     for (final name in ['Proclus', 'Πρόκλος', 'برقلس']) {
       expect(chronology.authorIdForName(name), 'author:proclus');
     }
+    for (final name in ['Origen', 'Origenes', 'Ὠριγένης', 'Origène']) {
+      expect(chronology.authorIdForName(name), 'author:origen');
+    }
+    for (final name in ['Suhrawardī', 'السهروردي', 'سهروردی']) {
+      expect(chronology.authorIdForName(name), 'author:suhrawardi');
+    }
+    for (final name in ['Mullā Ṣadrā', 'صدر الدين الشيرازي', 'ملاصدرا']) {
+      expect(chronology.authorIdForName(name), 'author:mulla-sadra');
+    }
+    for (final name in ['Ibn ʿArabī', 'Ibn Arabi', 'ابن عربي']) {
+      expect(chronology.authorIdForName(name), 'author:ibn-arabi');
+    }
+    for (final name in ['Desiderius Erasmus', 'Erasmus', 'Érasme']) {
+      expect(chronology.authorIdForName(name), 'author:erasmus');
+    }
     expect(chronology.authorIdForName('Anselm of Canterbury'), 'author:anselm-of-canterbury');
     expect(chronology.authorIdForName('Anselm of Laon'), isNull);
     expect(chronology.authorIdForName('Seneca'), 'author:seneca');
     expect(chronology.authorIdForName('Seneca the Elder'), isNull);
     expect(chronology.authorIdForName('Francis Bacon'), 'author:francis-bacon');
     expect(chronology.authorIdForName('Roger Bacon'), isNull);
+    expect(chronology.authorIdForName('Nicolas Malebranche'), 'author:malebranche');
+    expect(chronology.authorIdForName('Nicholas'), isNull);
     expect(chronology.authorIdFor(edition('unknown', null)), isNull);
     expect(chronology.authorIdFor(edition('ambiguous', 'Thomas')), isNull);
     expect(chronology.authorIdFor(edition('ambiguous-albert', 'Albert')), isNull);
@@ -62,6 +79,8 @@ void main() {
     final bonaventure = chronology.authorIdForName('Bonaventure')!;
     final shankara = chronology.authorIdForName('Śaṅkara')!;
     final gabirol = chronology.authorIdForName('Solomon ibn Gabirol')!;
+    final sadra = chronology.authorIdForName('Mullā Ṣadrā')!;
+    final origen = chronology.authorIdForName('Origen')!;
     bool inYear(String id, int year, {HistoricalDateKind kind = birth}) => index.matches(
       id,
       kind,
@@ -90,6 +109,13 @@ void main() {
     expect(inYear(gabirol, 1058, kind: death), isTrue);
     expect(inYear(gabirol, 1065, kind: death), isFalse);
     expect(inYear(gabirol, 1070, kind: death), isTrue);
+    expect(index.claimsFor(sadra, death), hasLength(2));
+    expect(inYear(sadra, 1635, kind: death), isTrue);
+    expect(inYear(sadra, 1638, kind: death), isFalse);
+    expect(inYear(sadra, 1640, kind: death), isTrue);
+    expect(index.claimsFor(origen, death), hasLength(2));
+    expect(inYear(origen, 253, kind: death), isTrue);
+    expect(inYear(origen, 254, kind: death), isTrue);
     expect(index.matches(ghazali, death, range: HistoricalDateBounds(latest: 1059)), isFalse);
   });
 

@@ -295,4 +295,30 @@ void main() {
     expect(find.text('Reset'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('CAT-03 catalogue sort modes reorder results and reset cleanly', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'Plato Republic');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.byType(OfferTile), findsWidgets);
+
+    await tester.tap(find.byTooltip('Sort'));
+    await tester.pumpAndSettle();
+    expect(find.text('Author A–Z'), findsOneWidget);
+    expect(find.text('Title A–Z'), findsOneWidget);
+    expect(find.text('Most editions'), findsOneWidget);
+
+    await tester.tap(find.text('Title A–Z'));
+    await tester.pumpAndSettle();
+    expect(find.text('Title A–Z'), findsOneWidget);
+    expect(find.byType(OfferTile), findsWidgets);
+
+    await tester.tap(find.text('Reset'));
+    await tester.pumpAndSettle();
+    expect(find.text('Sort'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

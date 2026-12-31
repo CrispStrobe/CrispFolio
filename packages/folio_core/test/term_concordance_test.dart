@@ -424,7 +424,7 @@ void main() {
     expect(withSanskrit, greaterThanOrEqualTo(96));
 
     // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, and Indian traditions.
-    expect(concordance.concepts.length, greaterThanOrEqualTo(120));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(140));
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
@@ -450,6 +450,14 @@ void main() {
       concordance.lookup('प्रतीत्यसमुत्पाद').map((c) => c.id),
       contains('dependent-origination-pratityasamutpada'),
     );
+    expect(concordance.lookup('Ding an sich').map((c) => c.id), contains('noumenon-nooumenon'));
+    expect(concordance.lookup('Sittengesetz').map((c) => c.id), contains('moral-law-lex-moralis'));
+    expect(concordance.lookup('المحاكاة').map((c) => c.id), contains('mimesis-imitation'));
+    expect(concordance.lookup('ἐπιείκεια').map((c) => c.id), contains('equity-epieikeia'));
+    expect(concordance.lookup('अविद्या').map((c) => c.id), contains('ignorance-agnoia'));
+    expect(concordance.lookup('माया').map((c) => c.id), contains('illusion-maya'));
+    expect(concordance.lookup('ब्रह्मन्').map((c) => c.id), contains('absolute-brahman'));
+    expect(concordance.lookup('दुःख').map((c) => c.id), contains('suffering-duhkha'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -467,7 +475,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'dependent-origination-pratityasamutpada');
+    expect(fromJson.last.id, 'suffering-duhkha');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -490,7 +498,7 @@ void main() {
     expect(jrbSa, isNotEmpty);
     expect(jrbSa.every((c) => c.sourceScript == 'Hebr' && c.targetLanguage == 'sa'), isTrue);
 
-    // Whole-work concept profile ranks concepts by passage frequency.
+    // Whole-work concept profile ranks concepts by passage frequency and tracks co-occurrences.
     final workBuilder =
         PackBuilder(
             PackInfo(
@@ -513,13 +521,54 @@ void main() {
           ..token('Freundschaft')
           ..passage('3')
           ..token('Alltag');
-    final profile = concordance.profileWork(Pack.open(workBuilder.build()));
+    final deWork = Pack.open(workBuilder.build());
+    final profile = concordance.profileWork(deWork);
     expect(profile.totalPassages, 3);
     expect(profile.passagesWithTerms, 2);
     expect(profile.entries.first.conceptId, 'virtue-arete');
     expect(profile.entries.first.passageCount, 2);
     expect(profile.entries.first.sampleRefs, ['1', '2']);
     expect(profile.domainCounts['Ethics'], greaterThanOrEqualTo(4));
+    expect(profile.coOccurrences, isNotEmpty);
+    expect(
+      profile.coOccurrences.any(
+        (c) =>
+            (c.firstConceptId == 'justice-dikaiosyne' && c.secondConceptId == 'virtue-arete') ||
+            (c.firstConceptId == 'virtue-arete' && c.secondConceptId == 'justice-dikaiosyne'),
+      ),
+      isTrue,
+    );
+    final profileTsv = exportWorkProfileTsv(profile);
+    expect(profileTsv, startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+    expect(profileTsv, contains('virtue-arete\t'));
+
+    // Cross-work philosophical profile comparison across German vs Greek.
+    final grcWorkBuilder =
+        PackBuilder(
+            PackInfo(
+              id: 'eth-grc',
+              title: 'Ethica Nicomachea',
+              language: 'grc',
+              licence: Licence.parse('CC0-1.0'),
+              attribution: 'Fixture',
+              source: 'test',
+              references: 'numbers',
+            ),
+          )
+          ..passage('1')
+          ..token('ἀρετή', after: ' ')
+          ..token('καὶ', after: ' ')
+          ..token('εὐδαιμονία');
+    final grcProfile = concordance.profileWork(Pack.open(grcWorkBuilder.build()));
+    final cmp = compareWorkProfiles(profile, grcProfile);
+    expect(cmp.shared.map((s) => s.conceptId), contains('virtue-arete'));
+    expect(cmp.onlyInFirst.map((e) => e.conceptId), contains('justice-dikaiosyne'));
+    expect(cmp.onlyInSecond.map((e) => e.conceptId), contains('happiness-eudaimonia'));
+    expect(cmp.jaccardSimilarity, greaterThan(0));
+    final cmpTsv = exportWorkComparisonTsv(cmp);
+    expect(cmpTsv, startsWith('status\tconcept_id\tlabel\tdomain\t'));
+    expect(cmpTsv, contains('shared\tvirtue-arete\t'));
+    expect(cmpTsv, contains('only_second\thappiness-eudaimonia\t'));
   });
 
   test(

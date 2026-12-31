@@ -617,11 +617,16 @@ class TerminologyConcordance {
     final matchedForms = <String, Set<String>>{};
     var passagesWithTerms = 0;
 
+    final pairCounts = <String, int>{};
+    final pairRefs = <String, List<String>>{};
+    final pairIds = <String, (String, String)>{};
+
     for (var p = 0; p < pack.passageCount; p++) {
       final hits = conceptsInPassage(pack, p);
       if (hits.isEmpty) continue;
       passagesWithTerms++;
       final ref = pack.refs[p];
+      final uniqueIds = <String>[];
       for (final h in hits) {
         final id = h.concept.id;
         conceptsById[id] = h.concept;
@@ -629,6 +634,18 @@ class TerminologyConcordance {
         final refs = refsById.putIfAbsent(id, () => <String>[]);
         if (refs.length < maxRefsPerConcept) refs.add(ref);
         (matchedForms[id] ??= <String>{}).add(h.matchedForm);
+        if (!uniqueIds.contains(id)) uniqueIds.add(id);
+      }
+      uniqueIds.sort();
+      for (var i = 0; i < uniqueIds.length; i++) {
+        for (var j = i + 1; j < uniqueIds.length; j++) {
+          final a = uniqueIds[i], b = uniqueIds[j];
+          final key = '$a|$b';
+          pairIds[key] = (a, b);
+          pairCounts[key] = (pairCounts[key] ?? 0) + 1;
+          final pRefs = pairRefs.putIfAbsent(key, () => <String>[]);
+          if (pRefs.length < maxRefsPerConcept) pRefs.add(ref);
+        }
       }
     }
 
@@ -652,6 +669,23 @@ class TerminologyConcordance {
       final cmp = b.passageCount.compareTo(a.passageCount);
       return cmp != 0 ? cmp : a.label.compareTo(b.label);
     });
+    final coOccurrences = <ConceptCoOccurrence>[
+      for (final MapEntry(key: key, value: count) in pairCounts.entries)
+        ConceptCoOccurrence(
+          firstConceptId: pairIds[key]!.$1,
+          firstLabel: conceptsById[pairIds[key]!.$1]!.label,
+          secondConceptId: pairIds[key]!.$2,
+          secondLabel: conceptsById[pairIds[key]!.$2]!.label,
+          sharedPassageCount: count,
+          sampleRefs: pairRefs[key] ?? const [],
+        ),
+    ];
+    coOccurrences.sort((a, b) {
+      final cmp = b.sharedPassageCount.compareTo(a.sharedPassageCount);
+      if (cmp != 0) return cmp;
+      final c1 = a.firstLabel.compareTo(b.firstLabel);
+      return c1 != 0 ? c1 : a.secondLabel.compareTo(b.secondLabel);
+    });
     return WorkTermProfile(
       editionId: pack.info.id,
       editionTitle: pack.info.title,
@@ -660,8 +694,14 @@ class TerminologyConcordance {
       passagesWithTerms: passagesWithTerms,
       domainCounts: domainCounts,
       entries: entries,
+      coOccurrences: coOccurrences.take(25).toList(),
     );
   }
+
+  /// Returns top pairs of philosophical concepts co-occurring inside the same
+  /// passages of [pack], ordered by shared passage frequency (`SCH-03`).
+  List<ConceptCoOccurrence> conceptCoOccurrences(Pack pack, {int limit = 25, int maxRefs = 5}) =>
+      profileWork(pack, maxRefsPerConcept: maxRefs).coOccurrences.take(limit).toList();
 
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
@@ -1272,6 +1312,35 @@ class WorkTermProfileEntry {
   };
 }
 
+/// Pair of philosophical concepts co-occurring in the same passages of a work
+/// (`SCH-03`).
+class ConceptCoOccurrence {
+  const ConceptCoOccurrence({
+    required this.firstConceptId,
+    required this.firstLabel,
+    required this.secondConceptId,
+    required this.secondLabel,
+    required this.sharedPassageCount,
+    required this.sampleRefs,
+  });
+
+  final String firstConceptId;
+  final String firstLabel;
+  final String secondConceptId;
+  final String secondLabel;
+  final int sharedPassageCount;
+  final List<String> sampleRefs;
+
+  Map<String, Object?> toJson() => {
+    'firstConceptId': firstConceptId,
+    'firstLabel': firstLabel,
+    'secondConceptId': secondConceptId,
+    'secondLabel': secondLabel,
+    'sharedPassageCount': sharedPassageCount,
+    'sampleRefs': sampleRefs,
+  };
+}
+
 /// Ranked philosophical concept index for an entire installed edition (`SCH-03`).
 class WorkTermProfile {
   const WorkTermProfile({
@@ -1282,6 +1351,7 @@ class WorkTermProfile {
     required this.passagesWithTerms,
     required this.domainCounts,
     required this.entries,
+    this.coOccurrences = const [],
   });
 
   final String editionId;
@@ -1291,6 +1361,7 @@ class WorkTermProfile {
   final int passagesWithTerms;
   final Map<String, int> domainCounts;
   final List<WorkTermProfileEntry> entries;
+  final List<ConceptCoOccurrence> coOccurrences;
 
   Map<String, Object?> toJson() => {
     'editionId': editionId,
@@ -1300,7 +1371,208 @@ class WorkTermProfile {
     'passagesWithTerms': passagesWithTerms,
     'domainCounts': domainCounts,
     'entries': [for (final e in entries) e.toJson()],
+    if (coOccurrences.isNotEmpty) 'coOccurrences': [for (final c in coOccurrences) c.toJson()],
   };
+}
+
+/// One shared philosophical concept appearing across two compared works,
+/// potentially in completely different languages (`SCH-03`).
+class SharedConceptEntry {
+  const SharedConceptEntry({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.firstPassageCount,
+    required this.secondPassageCount,
+    required this.firstForms,
+    required this.secondForms,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final int firstPassageCount;
+  final int secondPassageCount;
+  final List<String> firstForms;
+  final List<String> secondForms;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    'firstPassageCount': firstPassageCount,
+    'secondPassageCount': secondPassageCount,
+    'firstForms': firstForms,
+    'secondForms': secondForms,
+  };
+}
+
+/// Cross-work philosophical vocabulary comparison between two [WorkTermProfile]s,
+/// working across any pair of the 11 supported languages (`SCH-03`).
+class WorkTermProfileComparison {
+  const WorkTermProfileComparison({
+    required this.firstEditionId,
+    required this.firstTitle,
+    required this.firstLanguage,
+    required this.secondEditionId,
+    required this.secondTitle,
+    required this.secondLanguage,
+    required this.jaccardSimilarity,
+    required this.shared,
+    required this.onlyInFirst,
+    required this.onlyInSecond,
+  });
+
+  final String firstEditionId;
+  final String firstTitle;
+  final String firstLanguage;
+  final String secondEditionId;
+  final String secondTitle;
+  final String secondLanguage;
+  final double jaccardSimilarity;
+  final List<SharedConceptEntry> shared;
+  final List<WorkTermProfileEntry> onlyInFirst;
+  final List<WorkTermProfileEntry> onlyInSecond;
+
+  Map<String, Object?> toJson() => {
+    'firstEditionId': firstEditionId,
+    'firstTitle': firstTitle,
+    'firstLanguage': firstLanguage,
+    'secondEditionId': secondEditionId,
+    'secondTitle': secondTitle,
+    'secondLanguage': secondLanguage,
+    'jaccardSimilarity': jaccardSimilarity,
+    'sharedCount': shared.length,
+    'onlyInFirstCount': onlyInFirst.length,
+    'onlyInSecondCount': onlyInSecond.length,
+    'shared': [for (final s in shared) s.toJson()],
+    'onlyInFirst': [for (final e in onlyInFirst) e.toJson()],
+    'onlyInSecond': [for (final e in onlyInSecond) e.toJson()],
+  };
+}
+
+/// Compares the philosophical concept profiles of two works (in the same or
+/// different languages) (`SCH-03`).
+WorkTermProfileComparison compareWorkProfiles(WorkTermProfile first, WorkTermProfile second) {
+  final firstById = {for (final e in first.entries) e.conceptId: e};
+  final secondById = {for (final e in second.entries) e.conceptId: e};
+  final shared = <SharedConceptEntry>[];
+  final onlyInFirst = <WorkTermProfileEntry>[];
+  final onlyInSecond = <WorkTermProfileEntry>[];
+
+  for (final e in first.entries) {
+    final other = secondById[e.conceptId];
+    if (other != null) {
+      shared.add(
+        SharedConceptEntry(
+          conceptId: e.conceptId,
+          label: e.label,
+          domain: e.domain,
+          firstPassageCount: e.passageCount,
+          secondPassageCount: other.passageCount,
+          firstForms: e.matchedForms,
+          secondForms: other.matchedForms,
+        ),
+      );
+    } else {
+      onlyInFirst.add(e);
+    }
+  }
+  for (final e in second.entries) {
+    if (!firstById.containsKey(e.conceptId)) {
+      onlyInSecond.add(e);
+    }
+  }
+  shared.sort((a, b) {
+    final sumCmp = (b.firstPassageCount + b.secondPassageCount).compareTo(
+      a.firstPassageCount + a.secondPassageCount,
+    );
+    return sumCmp != 0 ? sumCmp : a.label.compareTo(b.label);
+  });
+  final unionSize = firstById.length + onlyInSecond.length;
+  final jaccard = unionSize == 0 ? 0.0 : shared.length / unionSize;
+  return WorkTermProfileComparison(
+    firstEditionId: first.editionId,
+    firstTitle: first.editionTitle,
+    firstLanguage: first.language,
+    secondEditionId: second.editionId,
+    secondTitle: second.editionTitle,
+    secondLanguage: second.language,
+    jaccardSimilarity: jaccard,
+    shared: shared,
+    onlyInFirst: onlyInFirst,
+    onlyInSecond: onlyInSecond,
+  );
+}
+
+/// Serializes a [WorkTermProfile] to UTF-8 TSV (`SCH-03`).
+String exportWorkProfileTsv(WorkTermProfile profile) {
+  final out = StringBuffer(
+    'concept_id\tlabel\tdomain\tpassage_count\tmatched_forms\tsample_refs\n',
+  );
+  for (final e in profile.entries) {
+    out.writeln(
+      [
+        _tsvCell(e.conceptId),
+        _tsvCell(e.label),
+        _tsvCell(e.domain),
+        '${e.passageCount}',
+        _tsvCell(e.matchedForms.join('; ')),
+        _tsvCell(e.sampleRefs.join(', ')),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Serializes a [WorkTermProfileComparison] to UTF-8 TSV (`SCH-03`).
+String exportWorkComparisonTsv(WorkTermProfileComparison cmp) {
+  final out = StringBuffer(
+    'status\tconcept_id\tlabel\tdomain\tfirst_count\tsecond_count\tfirst_forms\tsecond_forms\n',
+  );
+  for (final s in cmp.shared) {
+    out.writeln(
+      [
+        'shared',
+        _tsvCell(s.conceptId),
+        _tsvCell(s.label),
+        _tsvCell(s.domain),
+        '${s.firstPassageCount}',
+        '${s.secondPassageCount}',
+        _tsvCell(s.firstForms.join('; ')),
+        _tsvCell(s.secondForms.join('; ')),
+      ].join('\t'),
+    );
+  }
+  for (final e in cmp.onlyInFirst) {
+    out.writeln(
+      [
+        'only_first',
+        _tsvCell(e.conceptId),
+        _tsvCell(e.label),
+        _tsvCell(e.domain),
+        '${e.passageCount}',
+        '0',
+        _tsvCell(e.matchedForms.join('; ')),
+        '',
+      ].join('\t'),
+    );
+  }
+  for (final e in cmp.onlyInSecond) {
+    out.writeln(
+      [
+        'only_second',
+        _tsvCell(e.conceptId),
+        _tsvCell(e.label),
+        _tsvCell(e.domain),
+        '0',
+        '${e.passageCount}',
+        '',
+        _tsvCell(e.matchedForms.join('; ')),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
 }
 
 /// Serializes cross-language terminology flashcards to Anki-ready UTF-8 TSV

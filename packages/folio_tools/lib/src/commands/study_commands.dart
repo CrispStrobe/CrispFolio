@@ -950,6 +950,10 @@ final List<Command> _studyCommands = [
         'Optional aligned target text ID to compare philosophical terminology rendering against text',
       ),
       Param(
+        'profile_with',
+        'Optional second edition ID (same or different language) to compare whole-work philosophical concept profiles',
+      ),
+      Param(
         'glossary',
         'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
       ),
@@ -963,6 +967,18 @@ final List<Command> _studyCommands = [
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
+      if (r['profileComparison'] case final Map<Object?, Object?> cmp) {
+        final shared = (cmp['shared'] as List? ?? const []).cast<Map<Object?, Object?>>();
+        final pct = (((cmp['jaccardSimilarity'] as num? ?? 0) * 100)).toStringAsFixed(0);
+        return [
+          'Work concept comparison: ${cmp['firstTitle']} (${cmp['firstLanguage']}) ↔ '
+              '${cmp['secondTitle']} (${cmp['secondLanguage']}) · '
+              '${cmp['sharedCount']} shared, ${cmp['onlyInFirstCount']} only-first, '
+              '${cmp['onlyInSecondCount']} only-second (Jaccard $pct%)',
+          for (final s in shared.take(15))
+            '  [↔] ${s['label']} (${s['domain']}): ${s['firstPassageCount']}× vs ${s['secondPassageCount']}×',
+        ].join('\n');
+      }
       if (r['comparison'] case final List<Object?> rawComp) {
         final hits = rawComp.cast<Map<String, Object?>>();
         if (hits.isEmpty) {
@@ -984,6 +1000,11 @@ final List<Command> _studyCommands = [
           'Concept profile: ${profile['editionTitle']} (${profile['passagesWithTerms']}/${profile['totalPassages']} passages)',
           for (final e in (profile['entries'] as List? ?? const []).take(10))
             '  ${(e as Map)['passageCount']}× ${e['label']} (${e['domain']}) · ${(e['sampleRefs'] as List).join(', ')}',
+          if ((profile['coOccurrences'] as List? ?? const []).isNotEmpty) ...[
+            'Co-occurring concepts:',
+            for (final co in (profile['coOccurrences'] as List).take(8))
+              '  ${(co as Map)['sharedPassageCount']}× ${co['firstLabel']} + ${co['secondLabel']} · ${(co['sampleRefs'] as List).join(', ')}',
+          ],
         ],
         for (final c in concepts) ...[
           '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
@@ -1528,6 +1549,45 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'arabic-names',
+    'search_arabic_names',
+    'Structured Arabic personal-name search over kunya, ism, nasab, laqab, nisba, and known-name '
+        'aliases with optional loose/strict mode, OCR/hamza tolerance, and death-date bounds '
+        'applied only where reviewed death metadata exists. Reports matched and contradictory '
+        'components strictly as evidence, never as identity verdicts (CAT-08).',
+    const [
+      Param('query', 'Optional free-text Arabic or transliterated personal name to parse'),
+      Param('kunya', 'Teknonymic (e.g. "Abū al-Walīd", "أبو علي")'),
+      Param('ism', 'Given name (e.g. "Muḥammad", "الحسين")'),
+      Param('nasab', 'Patronymic (e.g. "ibn Rushd", "ابن سينا")'),
+      Param('laqab', 'Honorific/epithet (e.g. "al-Ḥafīd", "الشيخ الرئيس")'),
+      Param('nisba', 'Relational/geographic adjective (e.g. "al-Qurṭubī", "الغزالي")'),
+      Param('alias', 'Known-name shuhra alias (e.g. "Averroes", "Avicenna")'),
+      Param('mode', 'loose (default) or strict', fallback: 'loose'),
+      Param('death_from', 'Optional earliest reviewed death year (integer)', type: 'integer'),
+      Param('death_through', 'Optional latest reviewed death year (integer)', type: 'integer'),
+      Param('era', 'Calendar era for death bounds: ce (default) or ah', fallback: 'ce'),
+      Param(
+        'text',
+        'Optional installed pack ID to also include parsed person names from that pack',
+      ),
+    ],
+    _arabicNames,
+    (r) {
+      final matches = _list(r, 'matches');
+      if (matches.isEmpty) return 'No matching Arabic personal-name profiles.';
+      return [
+        for (final m in matches) ...[
+          '${(m['profile'] as Json)['displayName']} (${(m['profile'] as Json)['id']})'
+              '${m['reviewedDeathLabel'] != null ? ' · d. ${m['reviewedDeathLabel']}' : ''}',
+          for (final ev in _list(m, 'matchedEvidence')) '  + ${ev['explanation']}',
+          for (final ev in _list(m, 'incompatibleEvidence')) '  ! ${ev['explanation']}',
+        ],
+        ArabicNameMatch.nonVerdictNotice,
+      ].join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -1548,7 +1608,27 @@ Future<Json> _terms(Library library, Json a) async {
   final textId = (a['text'] as String? ?? '').trim();
   final ref = (a['ref'] as String? ?? '').trim();
   final withId = (a['with'] as String? ?? '').trim();
+  final profileWithId = (a['profile_with'] as String? ?? '').trim();
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (profileWithId.isNotEmpty) {
+    if (textId.isEmpty) {
+      throw UserError(
+        'Comparing concept profiles needs a source text: folio terms --text=<id> --profile_with=<id>',
+      );
+    }
+    final firstPack = await library.open(textId);
+    final secondPack = await library.open(profileWithId);
+    final cmp = compareWorkProfiles(
+      concordance.profileWork(firstPack),
+      concordance.profileWork(secondPack),
+    );
+    return {
+      'profileComparison': cmp.toJson(),
+      if (format == 'tsv') 'tsv': exportWorkComparisonTsv(cmp),
+      if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(cmp.toJson()),
+    };
+  }
 
   if (withId.isNotEmpty) {
     if (textId.isEmpty) {
@@ -1685,12 +1765,15 @@ Future<Json> _terms(Library library, Json a) async {
       'attestations': [for (final att in attestations) att.toJson()],
     });
   }
+  final exportProfileTsv =
+      profile != null && query.isEmpty && domain.isEmpty && language.isEmpty && ref.isEmpty;
   return {
     'concepts': concepts,
     'domains': concordance.domains,
     'languages': concordance.languages,
     if (profile != null) 'profile': profile.toJson(),
-    if (format == 'tsv') 'tsv': exportTermsTsv(filteredForExport),
+    if (format == 'tsv')
+      'tsv': exportProfileTsv ? exportWorkProfileTsv(profile) : exportTermsTsv(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
@@ -2395,4 +2478,62 @@ Future<Json> _searchScopes(Library library, Json a) async {
         'clear_history, pause_history, resume_history, or star',
       );
   }
+}
+
+Future<Json> _arabicNames(Library library, Json a) async {
+  final modeRaw = (a['mode'] as String? ?? 'loose').trim().toLowerCase();
+  final mode = switch (modeRaw) {
+    '' || 'loose' => ArabicNameMatchMode.loose,
+    'strict' => ArabicNameMatchMode.strict,
+    _ => throw UserError('Unknown mode "$modeRaw": use loose or strict'),
+  };
+  final eraRaw = (a['era'] as String? ?? 'ce').trim().toLowerCase();
+  final era = switch (eraRaw) {
+    '' || 'ce' => HistoricalDateEra.ce,
+    'ah' => HistoricalDateEra.ah,
+    _ => throw UserError('Unknown era "$eraRaw": use ce or ah'),
+  };
+  final deathFrom = a['death_from'] as int?;
+  final deathThrough = a['death_through'] as int?;
+  HistoricalDateBounds? deathBounds;
+  if (deathFrom != null || deathThrough != null) {
+    try {
+      deathBounds = HistoricalDateBounds.fromYears(
+        from: deathFrom == null ? null : HistoricalYear(deathFrom, era),
+        through: deathThrough == null ? null : HistoricalYear(deathThrough, era),
+      );
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+  final query = ArabicNameQuery(
+    freeText: a['query'] as String?,
+    kunya: a['kunya'] as String?,
+    ism: a['ism'] as String?,
+    nasab: a['nasab'] as String?,
+    laqab: a['laqab'] as String?,
+    nisba: a['nisba'] as String?,
+    alias: a['alias'] as String?,
+    mode: mode,
+    deathBounds: deathBounds,
+  );
+  if (query.isEmpty) {
+    throw UserError(
+      'Specify query or at least one name component (kunya, ism, nasab, laqab, nisba, alias)',
+    );
+  }
+  final profiles = [...buildPilotArabicNameProfiles()];
+  final textId = (a['text'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    profiles.addAll(ArabicNameDirectory.profilesFromPack(pack));
+  }
+  final dir = ArabicNameDirectory(profiles: profiles);
+  final matches = dir.search(query);
+  return {
+    'mode': mode.name,
+    'parsedComponents': {for (final e in query.effectiveComponents().entries) e.key.name: e.value},
+    'matches': [for (final m in matches) m.toJson()],
+    'evidenceNotice': ArabicNameMatch.nonVerdictNotice,
+  };
 }

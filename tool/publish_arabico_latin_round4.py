@@ -189,23 +189,55 @@ def main():
         print(json.dumps({"held":held,"already_present":skipped},ensure_ascii=False,indent=2));return
     if not added:
         print("No new files to publish",flush=True);return
-    receipt_raw=(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n").encode()
-    receipt_path="audit/arabico-latin-round4-"+sha(receipt_raw)[:16]+".json"
-    new_files[receipt_path]=receipt_raw
-    for t,rows in new_rows.items():
-        if rows:
-            new_files[paths[t]]=original[t].rstrip(b"\n")+b"\n"+("\n".join(json.dumps(r,ensure_ascii=False) for r in rows)+"\n").encode()
-    ops=[]
-    for path,raw in new_files.items():
-        if path in files:
-            if remote(path)==raw: continue
-            if path not in paths.values(): raise RuntimeError("refusing overwrite "+path)
-        ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=raw))
-    result=api.create_commit(repo_id=REPO,repo_type="dataset",revision="main",parent_commit=parent,operations=ops,commit_message=f"ALP round 4: {len(added)} historical Arabic-Latin and Baeumker-series witnesses")
+    from huggingface_hub.errors import HfHubHTTPError
+    payload_files={dest:raw for dest,raw in new_files.items()}
+    result=None; receipt_path=""; commit_files={}
+    for attempt in range(8):
+        if attempt>0:
+            parent=api.repo_info(REPO,repo_type="dataset").sha
+            files=set(api.list_repo_files(REPO,repo_type="dataset",revision=parent))
+            original={t:remote(p,parent) for t,p in paths.items()}
+            tables={t:[json.loads(line) for line in raw.splitlines() if line.strip()] for t,raw in original.items()}
+            cur_ids={t:{r["id"] for r in rows if "id" in r} for t,rows in tables.items()}
+            cur_hashes={r.get("sha256") for r in tables["variants"] if r.get("sha256")}
+            filtered_added=[v for v in added if v["id"] not in cur_ids["variants"] and v["sha256"] not in cur_hashes]
+            if not filtered_added:
+                print("All witnesses already present on updated main",flush=True);return
+            keep_vids={v["id"] for v in filtered_added}
+            added=filtered_added
+            new_rows["variants"]=[r for r in new_rows["variants"] if r["id"] in keep_vids]
+            new_rows["manifest"]=[r for r in new_rows["manifest"] if r["id"] in keep_vids]
+            new_rows["translations"]=[r for r in new_rows["translations"] if r["variant_id"] in keep_vids and r["id"] not in cur_ids["translations"]]
+            for t in ("authors","works","sources"):
+                new_rows[t]=[r for r in new_rows[t] if r["id"] not in cur_ids[t]]
+            payload_files={v["path"]:payload_files[v["path"]] for v in added}
+        receipt={"plan":PLAN,"date":DATE,"parent":parent,"added":added,"already_present":skipped,"held":held,"planned_candidates":len(candidates),"manifest_before":len(tables["manifest"]),"manifest_after":len(tables["manifest"])+len(new_rows["manifest"]),"rights_notes":"Historical facsimiles retain provider credit and notices; non-PDM historical editions independently reviewed and conservatively tier B. All variants are store-ineligible and not commercial-training candidates. Secondary scholarship, raw OCR and composite volumes are not training-ready aligned text."}
+        receipt_raw=(json.dumps(receipt,ensure_ascii=False,indent=2)+"\n").encode()
+        receipt_path="audit/arabico-latin-round4-"+sha(receipt_raw)[:16]+".json"
+        commit_files=dict(payload_files)
+        commit_files[receipt_path]=receipt_raw
+        for t,rows in new_rows.items():
+            if rows:
+                commit_files[paths[t]]=original[t].rstrip(b"\n")+b"\n"+("\n".join(json.dumps(r,ensure_ascii=False) for r in rows)+"\n").encode()
+        ops=[]
+        for path,raw in commit_files.items():
+            if path in files:
+                if remote(path,parent)==raw: continue
+                if path not in paths.values(): raise RuntimeError("refusing overwrite "+path)
+            ops.append(CommitOperationAdd(path_in_repo=path,path_or_fileobj=raw))
+        try:
+            result=api.create_commit(repo_id=REPO,repo_type="dataset",revision="main",parent_commit=parent,operations=ops,commit_message=f"ALP round 4: {len(added)} historical Arabic-Latin and Baeumker-series witnesses")
+            break
+        except HfHubHTTPError as err:
+            code=err.response.status_code if err.response is not None else None
+            if code not in (409,412) or attempt==7: raise
+            delay=min(45,5*(attempt+1))
+            print(f"Commit conflict ({code}), refreshing parent and retrying in {delay}s (attempt {attempt+1}/8)",flush=True)
+            time.sleep(delay)
     print("Committed HF revision:",result.oid,"receipt:",receipt_path,flush=True)
     # Verify catalogs and receipt byte for byte; verify each uploaded large LFS payload by repo metadata SHA-256 (or byte readback for regular git objects).
     for path in [receipt_path,*[paths[t] for t,rs in new_rows.items() if rs]]:
-        if sha(remote(path,result.oid))!=sha(new_files[path]): raise RuntimeError("read-back mismatch: "+path)
+        if sha(remote(path,result.oid))!=sha(commit_files[path]): raise RuntimeError("read-back mismatch: "+path)
     infos={i.path:i for i in api.get_paths_info(REPO,[v["path"] for v in added],repo_type="dataset",revision=result.oid)}
     for v in added:
         info=infos.get(v["path"])

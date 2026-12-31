@@ -493,6 +493,16 @@ class _TerminologyPageState extends State<TerminologyPage> {
                   selected: _compareMatchedFilter == false,
                   onSelected: (on) => setState(() => _compareMatchedFilter = on ? false : null),
                 ),
+                if (visible.isNotEmpty)
+                  ActionChip(
+                    key: const ValueKey('compare-copy-tsv'),
+                    visualDensity: VisualDensity.compact,
+                    avatar: const Icon(Icons.copy, size: 14),
+                    label: Text(tr('Copy TSV')),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(ClipboardData(text: exportComparisonTsv(visible))),
+                    ),
+                  ),
               ],
             ),
             const SizedBox(height: 12),
@@ -930,12 +940,26 @@ class _TerminologyPageState extends State<TerminologyPage> {
                 ),
               )
             else ...[
-              Text(
-                '${profile.entries.length} · '
-                '${profile.passagesWithTerms}/${profile.totalPassages}',
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: theme.colorScheme.onSurfaceVariant,
-                ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      '${profile.entries.length} · '
+                      '${profile.passagesWithTerms}/${profile.totalPassages}',
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: theme.colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                  ),
+                  TextButton.icon(
+                    key: const ValueKey('index-copy-tsv'),
+                    icon: const Icon(Icons.copy, size: 16),
+                    label: Text(tr('Copy TSV')),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(ClipboardData(text: exportWorkProfileTsv(profile))),
+                    ),
+                  ),
+                ],
               ),
               if (domainEntries.length > 1) ...[
                 const SizedBox(height: 8),
@@ -959,6 +983,32 @@ class _TerminologyPageState extends State<TerminologyPage> {
                           selected: _indexDomainFilter == d.key,
                           onSelected: (on) =>
                               setState(() => _indexDomainFilter = on ? d.key : null),
+                        ),
+                      ],
+                    ],
+                  ),
+                ),
+              ],
+              if (profile.coOccurrences.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                SingleChildScrollView(
+                  scrollDirection: Axis.horizontal,
+                  child: Row(
+                    children: [
+                      for (final (ci, co) in profile.coOccurrences.take(8).indexed) ...[
+                        if (ci > 0) const SizedBox(width: 6),
+                        ActionChip(
+                          key: ValueKey('index-cooccur-${co.firstConceptId}-${co.secondConceptId}'),
+                          visualDensity: VisualDensity.compact,
+                          avatar: const Icon(Icons.hub_outlined, size: 14),
+                          label: Text(
+                            '${co.firstLabel} + ${co.secondLabel} (${co.sharedPassageCount})',
+                          ),
+                          onPressed: () => setState(() {
+                            _indexing = false;
+                            _selectedId = co.firstConceptId;
+                            _loadedForId = null;
+                          }),
                         ),
                       ],
                     ],

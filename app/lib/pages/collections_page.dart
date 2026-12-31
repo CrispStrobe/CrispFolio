@@ -70,6 +70,8 @@ Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workC
 
 enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommercial }
 
+enum _CatalogueSort { defaultOrder, authorAsc, titleAsc, editionCountDesc }
+
 const _catalogueFilterId = ':catalogue';
 
 /// Scholarly source browser and search across the catalogue and all collections,
@@ -143,6 +145,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
   String? _language;
   ArabicCoverageFilter? _coverage;
   _LicenceFilter _licence = _LicenceFilter.all;
+  _CatalogueSort _sort = _CatalogueSort.defaultOrder;
 
   /// The first letter of the authors to show.
   String? _letter;
@@ -169,6 +172,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _coverage != null ||
       _letter != null ||
       _licence != _LicenceFilter.all ||
+      _sort != _CatalogueSort.defaultOrder ||
       _facets.isNotEmpty ||
       _dates.active;
 
@@ -191,6 +195,13 @@ class _CollectionsPageState extends State<CollectionsPage> {
     _LicenceFilter.ccBy => 'CC BY',
     _LicenceFilter.shareAlike => 'CC BY-SA',
     _LicenceFilter.nonCommercial => 'CC BY-NC',
+  };
+
+  static String _sortLabel(_CatalogueSort s) => switch (s) {
+    _CatalogueSort.defaultOrder => tr('Default order'),
+    _CatalogueSort.authorAsc => tr('Author A–Z'),
+    _CatalogueSort.titleAsc => tr('Title A–Z'),
+    _CatalogueSort.editionCountDesc => tr('Most editions'),
   };
 
   static bool _matchesQueryInfo(PackInfo info, String query) {
@@ -508,6 +519,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   : tr('Historical dates'),
             ),
           ),
+          PopupMenuButton<_CatalogueSort>(
+            tooltip: tr('Sort'),
+            onSelected: (v) => setState(() => _sort = v),
+            itemBuilder: (_) => [
+              for (final s in _CatalogueSort.values)
+                PopupMenuItem(value: s, child: Text(_sortLabel(s))),
+            ],
+            child: _filterChip(
+              context,
+              label: _sort == _CatalogueSort.defaultOrder ? tr('Sort') : _sortLabel(_sort),
+              active: _sort != _CatalogueSort.defaultOrder,
+            ),
+          ),
           if (_hasFilters)
             TextButton(
               onPressed: () {
@@ -520,6 +544,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   _coverage = null;
                   _letter = null;
                   _licence = _LicenceFilter.all;
+                  _sort = _CatalogueSort.defaultOrder;
                   _facets.clear();
                   _dates = CatalogueDateSelection();
                 });
@@ -631,23 +656,58 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
       }
     }
-    if (_dates.sorts) {
-      int compareNames(String a, String b) => _dates.compare(
-        _chronology,
-        _chronology.authorIdForName(a),
-        _chronology.authorIdForName(b),
-      );
+    int authorEditions(AuthorGroup<CorpusText> g) =>
+        g.works.fold(0, (sum, w) => sum + w.variants.length);
+    if (_dates.sorts || _sort != _CatalogueSort.defaultOrder) {
+      int compareNames(String a, String b) => _dates.sorts
+          ? _dates.compare(
+              _chronology,
+              _chronology.authorIdForName(a),
+              _chronology.authorIdForName(b),
+            )
+          : 0;
       authors.sort((a, b) {
         final date = compareNames(a.author, b.author);
-        return date != 0 ? date : a.author.compareTo(b.author);
+        if (date != 0) return date;
+        return switch (_sort) {
+          _CatalogueSort.editionCountDesc =>
+            authorEditions(b).compareTo(authorEditions(a)) != 0
+                ? authorEditions(b).compareTo(authorEditions(a))
+                : plainName(a.author).compareTo(plainName(b.author)),
+          _CatalogueSort.titleAsc =>
+            plainName(a.works.first.shownTitle).compareTo(plainName(b.works.first.shownTitle)) != 0
+                ? plainName(a.works.first.shownTitle).compareTo(plainName(b.works.first.shownTitle))
+                : plainName(a.author).compareTo(plainName(b.author)),
+          _CatalogueSort.authorAsc ||
+          _CatalogueSort.defaultOrder => plainName(a.author).compareTo(plainName(b.author)),
+        };
       });
       works.sort((a, b) {
         final date = compareNames(a.author, b.author);
-        return date != 0 ? date : a.key.compareTo(b.key);
+        if (date != 0) return date;
+        return switch (_sort) {
+          _CatalogueSort.editionCountDesc =>
+            b.variants.length.compareTo(a.variants.length) != 0
+                ? b.variants.length.compareTo(a.variants.length)
+                : plainName(a.shownTitle).compareTo(plainName(b.shownTitle)),
+          _CatalogueSort.titleAsc => plainName(a.shownTitle).compareTo(plainName(b.shownTitle)),
+          _CatalogueSort.authorAsc =>
+            plainName(a.author).compareTo(plainName(b.author)) != 0
+                ? plainName(a.author).compareTo(plainName(b.author))
+                : plainName(a.shownTitle).compareTo(plainName(b.shownTitle)),
+          _CatalogueSort.defaultOrder => a.key.compareTo(b.key),
+        };
       });
       parts.sort((a, b) {
-        final date = _compareDates(a.info, b.info);
-        return date != 0 ? date : a.id.compareTo(b.id);
+        final date = _dates.sorts ? _compareDates(a.info, b.info) : 0;
+        if (date != 0) return date;
+        return switch (_sort) {
+          _CatalogueSort.titleAsc => plainName(a.facts.title).compareTo(plainName(b.facts.title)),
+          _CatalogueSort.authorAsc => plainName(
+            a.info.author ?? '',
+          ).compareTo(plainName(b.info.author ?? '')),
+          _ => a.id.compareTo(b.id),
+        };
       });
     }
     if (authors.isEmpty && works.isEmpty) {
@@ -995,11 +1055,42 @@ class _CollectionsPageState extends State<CollectionsPage> {
               if (_matchesFacets(row.$1.info())) row,
           ];
 
-    if (_dates.sorts) {
+    if (_dates.sorts || _sort != _CatalogueSort.defaultOrder) {
+      final authorCounts = _sort == _CatalogueSort.editionCountDesc
+          ? <String, int>{
+              for (final row in found) plainName(authorGroupOf(cachedEntryInfo(row.$1))): 0,
+            }
+          : const <String, int>{};
+      if (_sort == _CatalogueSort.editionCountDesc) {
+        for (final row in found) {
+          final key = plainName(authorGroupOf(cachedEntryInfo(row.$1)));
+          authorCounts[key] = (authorCounts[key] ?? 0) + 1;
+        }
+      }
       found.sort((a, b) {
         final x = cachedEntryInfo(a.$1), y = cachedEntryInfo(b.$1);
-        final date = _compareDates(x, y);
-        return date != 0 ? date : x.id.compareTo(y.id);
+        final date = _dates.sorts ? _compareDates(x, y) : 0;
+        if (date != 0) return date;
+        return switch (_sort) {
+          _CatalogueSort.authorAsc =>
+            plainName(authorGroupOf(x)).compareTo(plainName(authorGroupOf(y))) != 0
+                ? plainName(authorGroupOf(x)).compareTo(plainName(authorGroupOf(y)))
+                : plainName(x.shownTitle).compareTo(plainName(y.shownTitle)),
+          _CatalogueSort.titleAsc =>
+            plainName(x.shownTitle).compareTo(plainName(y.shownTitle)) != 0
+                ? plainName(x.shownTitle).compareTo(plainName(y.shownTitle))
+                : x.id.compareTo(y.id),
+          _CatalogueSort.editionCountDesc =>
+            (authorCounts[plainName(authorGroupOf(y))] ?? 0).compareTo(
+                      authorCounts[plainName(authorGroupOf(x))] ?? 0,
+                    ) !=
+                    0
+                ? (authorCounts[plainName(authorGroupOf(y))] ?? 0).compareTo(
+                    authorCounts[plainName(authorGroupOf(x))] ?? 0,
+                  )
+                : plainName(authorGroupOf(x)).compareTo(plainName(authorGroupOf(y))),
+          _CatalogueSort.defaultOrder => x.id.compareTo(y.id),
+        };
       });
     }
 

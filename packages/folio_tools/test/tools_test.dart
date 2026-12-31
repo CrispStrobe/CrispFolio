@@ -1345,6 +1345,7 @@ void main() {
       'marks-evidence': {'text': 'gnt'},
       'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'scopes': {'action': 'list'},
+      'arabic-names': {'nasab': 'ibn Rushd'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -2979,12 +2980,27 @@ void main() {
       expect(cmd.show(customAudit), contains('custom-akhlaq'));
       expect(cmd.show(customAudit), contains('\tmatched\t'));
 
-      // Whole-work concept profile when --text is passed without --ref.
+      // Whole-work concept profile when --text is passed without --ref (plus TSV & co-occurrences).
       final profiled = await cmd.run(lib, {'text': 'ethics-de'});
       final profile = profiled['profile']! as Map<String, Object?>;
       expect(profile['editionId'], 'ethics-de');
       expect(profile['passagesWithTerms'], 1);
+      expect(profile['coOccurrences'], isNotEmpty);
       expect(cmd.show(profiled), contains('Concept profile:'));
+      expect(cmd.show(profiled), contains('Co-occurring concepts:'));
+      final profileTsv = await cmd.run(lib, {'text': 'ethics-de', 'format': 'tsv'});
+      expect(cmd.show(profileTsv), startsWith('concept_id\tlabel\tdomain\tpassage_count\t'));
+
+      // Cross-work concept profile comparison across Persian & German via --profile_with.
+      final profileCmp = await cmd.run(lib, {
+        'text': 'ethics-fa',
+        'profile_with': 'ethics-de',
+        'format': 'tsv',
+      });
+      final cmpMap = profileCmp['profileComparison']! as Map<String, Object?>;
+      expect(cmpMap['sharedCount'], greaterThanOrEqualTo(2));
+      expect(cmd.show(profileCmp), startsWith('status\tconcept_id\tlabel\tdomain\t'));
+      expect(cmd.show(profileCmp), contains('shared\tvirtue-arete\t'));
 
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
@@ -3446,6 +3462,39 @@ void main() {
       // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
       final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
       expect((searchRes['texts']! as List), hasLength(2));
+    },
+  );
+
+  test(
+    'CAT-08 arabic-names CLI/MCP disambiguates Ibn Rushd, reports contradictions, and filters by reviewed death dates',
+    () async {
+      final cmd = commands.firstWhere((c) => c.name == 'arabic-names');
+      expect(cmd.tool, 'search_arabic_names');
+
+      final loose = await cmd(_library, {
+        'kunya': 'Abū al-Walīd',
+        'nasab': 'ibn Rushd',
+        'laqab': 'al-Ḥafīd',
+        'mode': 'loose',
+      });
+      final matches = (loose['matches']! as List).cast<Json>();
+      expect(matches.length, greaterThanOrEqualTo(2));
+      expect((matches.first['profile']! as Json)['id'], 'author:ibn-rushd');
+      final jadd = matches.firstWhere(
+        (m) => (m['profile']! as Json)['id'] == 'author:ibn-rushd-al-jadd',
+      );
+      expect(jadd['hasContradictions'], isTrue);
+      expect(cmd.show(loose), contains('evidence only, not identity verdicts'));
+
+      // Date-bounded AH death filter (500–530 AH -> keeps Ibn Rushd al-Jadd d. 520 AH, excludes al-Hafid d. 595 AH).
+      final dated = await cmd(_library, {
+        'nasab': 'ibn Rushd',
+        'death_from': 500,
+        'death_through': 530,
+        'era': 'ah',
+      });
+      final datedMatches = (dated['matches']! as List).cast<Json>();
+      expect(datedMatches.map((m) => (m['profile']! as Json)['id']), ['author:ibn-rushd-al-jadd']);
     },
   );
 }
