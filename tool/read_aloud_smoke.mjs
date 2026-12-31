@@ -1,4 +1,4 @@
-// Explicit opt-in smoke test. Uses the shared Chromium and ~226 MB of voice data.
+// Explicit opt-in smoke test. Uses the shared Chromium and ~280 MB of voice data.
 // NODE_PATH=... node tool/read_aloud_smoke.mjs https://crispstrobe.github.io/CrispFolio/
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
@@ -21,7 +21,7 @@ try {
     document.head.append(base);
   },root.href);
   await page.addScriptTag({url:new URL('read_aloud.js',root).href});
-  for (const [language,text] of [['en','In the beginning.'],['de','Im Anfang.']]) {
+  for (const [language,text] of [['en','In the beginning.'],['de','Im Anfang.'],['fr','Au début.'],['es','Al principio.']]) {
     const button=await page.evaluateHandle(({language,text})=>{
       const button=document.createElement('button');
       button.textContent=language;

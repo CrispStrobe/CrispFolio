@@ -2,7 +2,10 @@ import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../data/asset_store.dart';
 import '../data/learning_voice.dart';
+import '../data/speech_assets.dart';
+import '../pages/asset_manager_page.dart';
 import '../data/read_aloud.dart';
 import '../words/words.dart';
 
@@ -34,14 +37,24 @@ class _ReadAloudState extends State<ReadAloud> {
   Future<void> load() async {
     final current = ++ticket;
     final options = await localLearningVoices(language);
+    final neural = <(String, String)>[];
+    if (kIsWeb && !storeBuild) {
+      try {
+        final assets = await SpeechAssets.load();
+        final installed = await installedAssets().catchError((_) => <String>{});
+        final choices = assets.voices.values.where((v) => v.language == language).toList();
+        choices.sort((a, b) => a.missing(installed).compareTo(b.missing(installed)));
+        for (final v in choices) {
+          neural.add((v.key, v.label(installed)));
+        }
+      } catch (_) {
+        // Device voices can still read if the optional catalogue is unavailable.
+      }
+    }
     if (!mounted || current != ticket) return;
     setState(() {
-      voices = [
-        ...options,
-        if (kIsWeb && language == 'en') ('folio:kokoro', 'CrispASR · Kokoro · Heart · 160 MB'),
-        if (kIsWeb && language == 'de') ('folio:kokoro', 'CrispASR · Kokoro · Eva · 226 MB'),
-      ];
-      voice = voices.firstOrNull?.$1;
+      voices = [...options, ...neural];
+      if (!voices.any((v) => v.$1 == voice)) voice = voices.firstOrNull?.$1;
       loading = false;
     });
   }
@@ -94,7 +107,26 @@ class _ReadAloudState extends State<ReadAloud> {
     final (pack, start) = selected;
     final last = readingLimit(pack.passageCount, (i) => pack.refs[i], start) - 1;
     return AlertDialog(
-      title: Text(tr('Read aloud')),
+      title: Row(
+        children: [
+          Expanded(child: Text(tr('Read aloud'))),
+          if (kIsWeb && !storeBuild)
+            IconButton(
+              tooltip: tr('Asset manager'),
+              icon: const Icon(Icons.storage_outlined),
+              onPressed: running
+                  ? null
+                  : () async {
+                      await Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => AssetManagerPage(language: language, readerOnly: true),
+                        ),
+                      );
+                      if (mounted) await load();
+                    },
+            ),
+        ],
+      ),
       content: SizedBox(
         width: 360,
         child: SingleChildScrollView(

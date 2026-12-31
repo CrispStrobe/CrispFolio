@@ -2,6 +2,11 @@
 
 Completed plan items and lanes, newest first.
 
+## 2026-12-31
+
+- Added the [asset manager](LEARNING-SPEECH.md#asset-manager) for CrispASR and GGUF downloads, with verified file sizes and digests, shared playback files and searchable language filters in both catalogues.
+- Added German voice choices and French and Spanish voices to web playback.
+
 ## 2026-12-30
 
 - Connected passage playback to system voices on Apple platforms, Android and Linux. Each completed utterance advances the queue. Stop cancels pending segments.

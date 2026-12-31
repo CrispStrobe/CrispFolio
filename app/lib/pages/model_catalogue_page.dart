@@ -9,8 +9,10 @@ import '../data/model_catalogue.dart';
 import '../data/ocr_weights.dart' as ocr;
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/model_language.dart';
 import '../parts/model_offer.dart';
 import '../words/words.dart';
+import 'asset_manager_page.dart';
 
 class ModelCataloguePage extends StatefulWidget {
   const ModelCataloguePage({super.key, this.pickOcr = false, this.protectedOcrPaths = const {}});
@@ -26,6 +28,7 @@ class ModelCataloguePage extends StatefulWidget {
 class _ModelCataloguePageState extends State<ModelCataloguePage> {
   late ModelTask? _task = widget.pickOcr ? ModelTask.ocr : null;
   String _query = '';
+  String? _languageCode;
   bool _installedOnly = false;
   bool _loading = true;
   Object? _loadError;
@@ -119,7 +122,10 @@ class _ModelCataloguePageState extends State<ModelCataloguePage> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     final terms = _query.toLowerCase().split(RegExp(r'[\s→↔]+')).where((term) => term.isNotEmpty);
+    final codes = {for (final entry in modelCatalogue) ...entry.languages}..remove('*');
+    final languages = codes.toList()..sort((a, b) => _language(a).compareTo(_language(b)));
     final entries = modelCatalogue.where((entry) {
+      if (_languageCode != null && !entry.languages.contains(_languageCode)) return false;
       if (_task != null &&
           !entry.tasks.contains(_task) &&
           !(_task == ModelTask.ocr && entry.tasks.contains(ModelTask.layout))) {
@@ -130,6 +136,16 @@ class _ModelCataloguePageState extends State<ModelCataloguePage> {
     });
     return PageFrame(
       title: tr('Model catalogue'),
+      actions: [
+        if (!widget.pickOcr)
+          IconButton(
+            icon: const Icon(Icons.storage_outlined),
+            tooltip: tr('Asset manager'),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(builder: (_) => AssetManagerPage(language: _languageCode)),
+            ),
+          ),
+      ],
       children: [
         TextField(
           key: const ValueKey('model-catalogue-search'),
@@ -153,6 +169,11 @@ class _ModelCataloguePageState extends State<ModelCataloguePage> {
                 for (final task in ModelTask.values) (task, _taskName(task)),
               ],
               onChanged: (task) => setState(() => _task = task),
+            ),
+            ModelLanguage(
+              codes: languages,
+              value: _languageCode,
+              onChanged: (v) => setState(() => _languageCode = v),
             ),
             FilterChip(
               label: Text(tr('Installed')),

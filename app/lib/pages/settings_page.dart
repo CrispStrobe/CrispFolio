@@ -15,6 +15,7 @@ import '../parts/service_settings.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
+import 'asset_manager_page.dart';
 import 'marks_page.dart';
 import 'model_catalogue_page.dart';
 
@@ -282,6 +283,16 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
           ],
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.storage_outlined),
+          title: Text(tr('Asset manager')),
+          subtitle: const Text('CrispASR · GGUF'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const AssetManagerPage())),
         ),
         ListTile(
           contentPadding: EdgeInsets.zero,

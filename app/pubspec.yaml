@@ -50,6 +50,7 @@ flutter:
   assets:
     - assets/icon.png
     - assets/engines.txt
+    - assets/crispasr.json
     - assets/crispfolio.txt
     - assets/medieval_sources.json
     - assets/eiw_quran_coverage.json.gz

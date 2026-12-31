@@ -9,7 +9,7 @@ from urllib.request import urlopen
 
 
 NLP_RUNTIME = {'crispnlp/crispnlp.mjs', 'crispnlp/crispnlp.wasm', 'crispnlp/LICENSE.txt'}
-SPEECH_RUNTIME = {'read_aloud.js', 'crispasr/reader.js', 'crispasr/libwhisper.js',
+SPEECH_RUNTIME = {'assets/assets/crispasr.json', 'read_aloud.js', 'crispasr/reader.js', 'crispasr/libwhisper.js',
                   'crispasr/libwhisper.wasm', 'crispasr/LICENSE', 'crispasr/THIRD_PARTY_NOTICES.txt'}
 UI_LANGUAGES = {'assets/ui-fr.json', 'assets/ui-de.json'}
 RECOVERY = {'readings/update/index.html', 'readings/update/recover.mjs', 'readings/update/standby.js'}

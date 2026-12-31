@@ -30,8 +30,8 @@ chapter boundary or 50 passages, whichever comes first. Stop and Close cancel
 pending speech. In parallel view, each edition starts at its aligned passage.
 
 On the web, local browser voices appear alongside optional CrispASR Kokoro
-voices for English and German. The first use downloads about 160 MB for English
-or 226 MB for German, with the runtime, model and English dictionary shared.
+voices for English, French, German and Spanish. The first use downloads about 146 MB for English
+or 211 MB for German, with the runtime, model and English dictionary shared.
 The [worker](../app/web/crispasr/reader.js) verifies the files and synthesizes
 speech locally. Model files live in the browser's Cache Storage under
 `folio-voices-v1`. The app's hard reset preserves these downloads.
@@ -40,3 +40,21 @@ On Android, iOS and macOS, the native player waits for the selected device
 voice to complete each segment. Linux uses the installed eSpeak NG program.
 Run the optional [browser smoke test](../tool/read_aloud_smoke.mjs) with the
 site root as its argument to verify non-silent audio and cached voice reuse.
+
+## Asset manager
+
+Open Settings → Asset manager or the storage icon in Read aloud. Search by
+model name, backend or language. Combine the language, task, GGUF, installed
+and read-aloud filters. Open a row to inspect file URLs, sizes and checksums.
+A voice download includes its missing dictionaries and shared model. Removing
+a voice leaves the shared files available. The Installed filter lists each
+file separately. Turn off Read aloud to see shared files.
+
+The [asset list](../app/assets/crispasr.json) combines the CrispASR registry
+and CrisperWeaver catalogue. Files with the same digest share one entry.
+Only the Read aloud subset runs in the browser reader. Other downloads are
+available for storage and reuse. Native file paths are shown in the details.
+
+Run `python3 tool/build_crispasr_catalog.py` to replay the pinned sources.
+Use `--refresh` to resolve updated Hugging Face metadata, review the diff,
+and run `python3 -m unittest discover -s tool -p test_build_crispasr_catalog.py`.
