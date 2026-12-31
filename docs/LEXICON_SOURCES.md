@@ -76,6 +76,18 @@ The [Zürich resource list](https://www.ub.uzh.ch/apps/fachinformationen/de/api/
 
 The current Latin→German additions are `wikt-la-de`, `freedict-lat-deu`, `ingerslev-de` (OCR, `needs_review`) and the `georges-1843` candidate corpus (reviewed sample only, not a catalogue dictionary). Latin→English additionally has `freedict-lat-eng` and `wikt-la` alongside `lewis-short`, `elementary-lewis`, `whitaker-la` and `elyot-1538`.
 
+### Gesenius editions and repositories compared (31 December 2026)
+
+| Source | What it contains | Status |
+| --- | --- | --- |
+| [RBT Hebrew Lexicons](https://github.com/matt1260/rbt-hebrew-lexicons) v2.0.0 | Gesenius–Buhl 1915 German + English (10,237 lexical entries), Fürst 1867 full English (12,293), Gesenius–Tregelles 1857 **short extracts** (7,506), BDB (8,037) | Integrated: `gesenius-buhl-de`, `gesenius-buhl-en`, `fuerst-1867-en`, `gesenius-tregelles-en`; release scans and tables mirrored. |
+| [yesudas/bible-dictionary-app](https://github.com/yesudas/bible-dictionary-app/tree/da1cd42f36dc75affa0dae8ff8b43972b1c08c7e/gesenius-hebrew-dictionary) `gesenius-hebrew-dictionary` | **Full 1857 Tregelles transcription**, 8,642 source words, HTML paragraphs and cross-reference links; MIT repository licence; underlying print public domain; source wordofgod.in | **Integrated** as `gesenius-hebrew-en` (8,641 nonempty entries; one empty פ row omitted): raw subset archive/TEI at `ddb79d58`, pack at `1f0eed2a`. Not independently collated against print. |
+| [machshev/gesenius-lexicon](https://github.com/machshev/gesenius-lexicon) | Apache-2.0 OCR pipeline with Robinson 1854 machine corpus: only **620 entries / 597 headwords** (620 all `machine` review state), pilot and selected pages; Tregelles not processed; full books not verified | **Not integrated**: incomplete OCR draft, different edition (Robinson 1854); useful future OCR comparison but not a complete dictionary. |
+| [CambridgeSemiticsLab/Gesenius_data](https://github.com/CambridgeSemiticsLab/Gesenius_data) | Linguistic analysis data/Python workflow for the Oxford Grammar of Biblical Hebrew project; BHSA derived data (CC BY-NC 4.0), alignment/tense output; no Gesenius lexicon transcription | **Not a lexicon**: no dictionary entries to import. |
+| [Bohooslav/gesenius](https://github.com/Bohooslav/gesenius) | MIT website/notes for **Gesenius' Hebrew Grammar** (not the lexicon) | **Not a lexicon**: grammar reference only. |
+
+The RBT short extracts and yesudas full transcription are kept as separate catalogue entries; do not treat the 7,506 RBT extract rows as the full Gesenius. The full yesudas file is useful for lookup but is an uncollated transcription: verify against printed page scans before citation.
+
 ## Other language pairs
 
 | Direction | File-level evidence and next use |

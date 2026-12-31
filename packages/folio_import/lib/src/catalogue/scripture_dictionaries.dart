@@ -19,6 +19,8 @@ const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/560ff04527d9c01af7d32f43b4676914f31955e7/packs';
+const _geseniusFullPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -253,6 +255,39 @@ final _doederleinSynonymes = CatalogueEntry.made(
   ),
   madeAt: _doederleinPacks,
   madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
+);
+
+final _geseniusHebrewEn = CatalogueEntry.made(
+  2.2,
+  () => PackInfo(
+    id: 'gesenius-hebrew-en',
+    title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)',
+    author: 'Wilhelm Gesenius; translated by S. P. Tregelles',
+    edition: '1857 · yesudas/bible-dictionary-app transcription, 8,641 entries',
+    language: 'hbo',
+    licence: Licence.parse('MIT'),
+    attribution:
+        'Wilhelm Gesenius, A Hebrew and Chaldee Lexicon to the Old Testament '
+        'Scriptures, translated by Samuel Prideaux Tregelles (1857), public domain. '
+        'Transcription distributed in yesudas/bible-dictionary-app '
+        '(https://github.com/yesudas/bible-dictionary-app at '
+        'da1cd42f36dc75affa0dae8ff8b43972b1c08c7e), MIT License; source '
+        'wordofgod.in. CrispFolio converted HTML paragraphs to plain Unicode text.',
+    source: 'https://github.com/yesudas/bible-dictionary-app',
+    revision: 'da1cd42f36dc75affa0dae8ff8b43972b1c08c7e',
+    references: 'lexicon',
+    notes: const [
+      'Full article transcription, not independently collated against printed '
+          'Gesenius 1857; check printed page scans before quoting. One source row '
+          'for letter פ is empty in the dataset and omitted (8,642 source words -> '
+          '8,641 entries).',
+      'Raw repository subset archive and generated TEI are mirrored at '
+          'lexicons/a/gesenius-hebrew-en/. The separate RBT `gesenius-tregelles-en` '
+          'pack contains short extracts (7,506), not this full transcription.',
+    ],
+  ),
+  madeAt: _geseniusFullPacks,
+  madeSha256: '199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f',
 );
 
 final _fuerstEn = CatalogueEntry.made(

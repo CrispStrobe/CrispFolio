@@ -1148,6 +1148,34 @@
       "pack_sha256": "434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6",
       "catalogue_id": "gesenius-tregelles-en",
       "articles": 7506
+    },
+    {
+      "id": "gesenius-hebrew-en",
+      "direction": "hbo->en",
+      "format": "directory of JSON word files + Dictionary.json (converted to TEI + folio pack)",
+      "source": "https://github.com/yesudas/bible-dictionary-app/tree/da1cd42f36dc75affa0dae8ff8b43972b1c08c7e/gesenius-hebrew-dictionary",
+      "raw_archive_bytes": 3134758,
+      "raw_archive_sha256": "017a99a0d5673fd45b80d1bf590fc9b9a48a530324af4ce040fccc994d3ffbe8",
+      "index_sha256": "61221e81bf338503f64ef0357892048ab70a63eeef2219b55db29c030793ff12",
+      "records": 8642,
+      "entries": 8641,
+      "licence": "MIT",
+      "tier": "A",
+      "notes": "Full 1857 Gesenius–Tregelles Hebrew and Chaldee Lexicon transcription distributed in yesudas/bible-dictionary-app under MIT (underlying print public domain; source wordofgod.in). 8,642 source words; one empty letter row פ omitted; HTML paragraphs and cross-references converted to plain text. Not independently collated against printed edition. Raw repository subset archive (gesenius-hebrew-dictionary files + LICENSE + README), generated TEI and metadata mirrored at lexicons/a/gesenius-hebrew-en/; pack packs/gesenius-hebrew-en.folio.gz built by tool/gesenius_full_pack.dart. Compare: RBT gesenius-tregelles (7,506 short extracts) vs this full 8,641-entry transcription; machshev pilot only 620 entries; CambridgeSemiticsLab and Bohooslav are not lexicons.",
+      "status": "integrated",
+      "hf_revision": "ddb79d5815f20e162d54ea88a3aea4d9eae113ab",
+      "hf_path": "lexicons/a/gesenius-hebrew-en/gesenius-hebrew-data.tar.gz",
+      "hf_derived": [
+        "lexicons/a/gesenius-hebrew-en/gesenius-hebrew-full.xml",
+        "lexicons/a/gesenius-hebrew-en/LICENSE",
+        "lexicons/a/gesenius-hebrew-en/README.md"
+      ],
+      "pack_revision": "1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a",
+      "pack_path": "packs/gesenius-hebrew-en.folio.gz",
+      "pack_bytes": 2234932,
+      "pack_sha256": "199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f",
+      "catalogue_id": "gesenius-hebrew-en",
+      "articles": 8641
     }
   ],
   "held_or_unclear": [

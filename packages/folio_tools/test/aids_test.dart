@@ -97,6 +97,7 @@ void main() {
         'hebrew-strong',
         'bdb',
         'fuerst-1867-en',
+        'gesenius-hebrew-en',
         'gesenius-tregelles-en',
         'gesenius-buhl-de',
         'gesenius-buhl-en',

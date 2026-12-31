@@ -147,6 +147,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _hebrewStrong,
   _jastrow,
   _fuerstEn,
+  _geseniusHebrewEn,
   _geseniusTregellesEn,
   _geseniusBuhlDe,
   _geseniusBuhlEn,

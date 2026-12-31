@@ -1,6 +1,6 @@
 {
-  "revision": "25af4ef850988021b3ad9e4322e8ea63c4b1d4aa",
-  "parent": "560ff04527d9c01af7d32f43b4676914f31955e7",
+  "revision": "ddb79d5815f20e162d54ea88a3aea4d9eae113ab",
+  "parent": "1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -94,6 +94,26 @@
     "lexicons/a/gesenius-buhl/rbt-hebrew-lexicons-jsonl.zip": {
       "bytes": 27053943,
       "sha256": "fbe29e9fb2c8b4f90e823cd1ba5e5f6609b2361418d70cc66cf05bb52d4e274f"
+    },
+    "lexicons/a/gesenius-hebrew-en/LICENSE": {
+      "bytes": 1072,
+      "sha256": "808dcc8cd5d37bce752fe5bb5fa639b93a8a7d6579118dac87ef1f7c28610437"
+    },
+    "lexicons/a/gesenius-hebrew-en/README.md": {
+      "bytes": 11179,
+      "sha256": "083c1971b40f0dabc911098bc0af89b8694e29079327755cf5c478fe7883d151"
+    },
+    "lexicons/a/gesenius-hebrew-en/gesenius-hebrew-data.tar.gz": {
+      "bytes": 3134758,
+      "sha256": "017a99a0d5673fd45b80d1bf590fc9b9a48a530324af4ce040fccc994d3ffbe8"
+    },
+    "lexicons/a/gesenius-hebrew-en/gesenius-hebrew-full.xml": {
+      "bytes": 5468991,
+      "sha256": "091f208407a5bd83a95c265c4c27c5966e54457c0fcc9053be8504bdad41e4a2"
+    },
+    "lexicons/a/gesenius-hebrew-en/metadata.json": {
+      "bytes": 1987,
+      "sha256": "3cfdd74d5c611d813bfa3b0c3c27f4071c8c728f8e32325748b729f595482938"
     },
     "lexicons/a/gesenius-tregelles-1857/CITATION.cff": {
       "bytes": 556,
