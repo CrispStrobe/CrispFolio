@@ -15,11 +15,26 @@ abstract interface class WritableLibrary implements Library {
   Future<void> store(Uint8List bytes);
 }
 
+/// A library that persists local named [SearchScope]s and local query history
+/// (CAT-07). Kept separate from reading workspaces and never synced remotely.
+abstract interface class SearchScopeLibrary implements Library {
+  SearchScopeStore get searchScopes;
+  Future<void> saveSearchScopes();
+}
+
 /// A library of packs already in memory.
-class MemoryLibrary implements WritableLibrary {
-  MemoryLibrary(Iterable<Pack> packs) : _packs = {for (final p in packs) p.info.id: p};
+class MemoryLibrary implements WritableLibrary, SearchScopeLibrary {
+  MemoryLibrary(Iterable<Pack> packs, {SearchScopeStore? searchScopes})
+    : _packs = {for (final p in packs) p.info.id: p},
+      searchScopes = searchScopes ?? SearchScopeStore();
 
   final Map<String, Pack> _packs;
+
+  @override
+  final SearchScopeStore searchScopes;
+
+  @override
+  Future<void> saveSearchScopes() async {}
 
   @override
   List<PackInfo> get packs => [for (final p in _packs.values) p.info];
