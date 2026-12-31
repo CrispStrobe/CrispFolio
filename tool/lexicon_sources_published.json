@@ -1,6 +1,6 @@
 {
-  "revision": "ddb79d5815f20e162d54ea88a3aea4d9eae113ab",
-  "parent": "1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a",
+  "revision": "350d74ffd6d84e2a59fc229e09c1f6c4a0cf4d05",
+  "parent": "cd8dbb7c9de346290005ab494146d365d247cd12",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -14,6 +14,22 @@
     "lexicons/a/abbott-smith/metadata.json": {
       "bytes": 732,
       "sha256": "f70494dcc237a45a513c45b5b66de9eae183cd4431f81eadb3002708170879a4"
+    },
+    "lexicons/a/bdb-unabridged/README.md": {
+      "bytes": 3524,
+      "sha256": "c52b20a9356089a3d041b806576066b5eacd40eeef6c7e993f7ad540136f9fb8"
+    },
+    "lexicons/a/bdb-unabridged/bdb-unabridged.xml": {
+      "bytes": 9532969,
+      "sha256": "6dc179297591eb2bc0afb96aa3d887f4f5335b763cff09c0f2991542d0626ea1"
+    },
+    "lexicons/a/bdb-unabridged/metadata.json": {
+      "bytes": 1687,
+      "sha256": "3c307e0a32c901ccef2f719fdfe304e3c61056d733a86d9ace634c48004acc3e"
+    },
+    "lexicons/a/bdb-unabridged/unabridged-BDB-Hebrew-lexicon.csv.zip": {
+      "bytes": 6735645,
+      "sha256": "056276bd606cb394a8b5026dfd3401c3a8e27e9d3f858e45a20a48ce520a98e6"
     },
     "lexicons/a/doederlein-synonymes/33197-0.txt": {
       "bytes": 579151,

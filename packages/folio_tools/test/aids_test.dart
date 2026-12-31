@@ -96,6 +96,7 @@ void main() {
       containsAll([
         'hebrew-strong',
         'bdb',
+        'bdb-unabridged',
         'fuerst-1867-en',
         'gesenius-hebrew-en',
         'gesenius-tregelles-en',

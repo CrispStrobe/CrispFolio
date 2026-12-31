@@ -1176,6 +1176,34 @@
       "pack_sha256": "199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f",
       "catalogue_id": "gesenius-hebrew-en",
       "articles": 8641
+    },
+    {
+      "id": "bdb-unabridged",
+      "direction": "hbo->en",
+      "format": "tab-separated CSV in ZIP (converted to TEI + folio pack)",
+      "source": "https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon",
+      "raw_archive_bytes": 6735645,
+      "raw_archive_sha256": "056276bd606cb394a8b5026dfd3401c3a8e27e9d3f858e45a20a48ce520a98e6",
+      "csv_bytes": 33717788,
+      "csv_sha256": "5e865974edbc704b58e6b33c2ccf96690fe1e2cda2fbc3442d2a30e8b2292ccc",
+      "records": 10022,
+      "entries": 10022,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Francis Brown, S. R. Driver and Charles A. Briggs, A Hebrew and English Lexicon of the Old Testament (1906), public domain. Unabridged transcription by Tim Morton (Bible Analyzer), revised/formatted by Eliran Wong, public-domain document, commit 6e8326c6884f8ef1399c7a365d660da9bb9e2d01. HTML stripped to plain Unicode by tool/bdb_unabridged.py, 10,022 entries with Strong numbers where supplied; not independently collated. Raw CSV ZIP, README and generated TEI mirrored at lexicons/a/bdb-unabridged/; pack packs/bdb-unabridged.folio.gz built by tool/bdb_unabridged_pack.dart. Separate from and fuller than existing OpenScriptures bdb entry.",
+      "status": "integrated",
+      "hf_revision": "350d74ffd6d84e2a59fc229e09c1f6c4a0cf4d05",
+      "hf_path": "lexicons/a/bdb-unabridged/unabridged-BDB-Hebrew-lexicon.csv.zip",
+      "hf_derived": [
+        "lexicons/a/bdb-unabridged/README.md",
+        "lexicons/a/bdb-unabridged/bdb-unabridged.xml"
+      ],
+      "pack_revision": "9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca",
+      "pack_path": "packs/bdb-unabridged.folio.gz",
+      "pack_bytes": 3598195,
+      "pack_sha256": "8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d",
+      "catalogue_id": "bdb-unabridged",
+      "articles": 10022
     }
   ],
   "held_or_unclear": [

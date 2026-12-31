@@ -21,6 +21,8 @@ const _rbtHebrewPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/560ff04527d9c01af7d32f43b4676914f31955e7/packs';
 const _geseniusFullPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
+const _bdbUnabridgedPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -255,6 +257,38 @@ final _doederleinSynonymes = CatalogueEntry.made(
   ),
   madeAt: _doederleinPacks,
   madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
+);
+
+final _bdbUnabridged = CatalogueEntry.made(
+  3.6,
+  () => PackInfo(
+    id: 'bdb-unabridged',
+    title: 'Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)',
+    author: 'Francis Brown; S. R. Driver; Charles A. Briggs',
+    edition: 'Oxford 1906 · unabridged transcription, 10,022 entries',
+    language: 'hbo',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Francis Brown, S. R. Driver and Charles A. Briggs, A Hebrew and English '
+        'Lexicon of the Old Testament (Oxford: Clarendon Press, 1906), public domain. '
+        'Unabridged transcription provided by Tim Morton (Bible Analyzer), revised and '
+        'formatted by Eliran Wong (eliranwong/unabridged-BDB-Hebrew-lexicon), '
+        'public-domain document. CrispFolio stripped HTML to plain Unicode text; not '
+        'independently collated against print.',
+    source: 'https://github.com/eliranwong/unabridged-BDB-Hebrew-lexicon',
+    revision: '6e8326c6884f8ef1399c7a365d660da9bb9e2d01',
+    references: 'lexicon',
+    notes: const [
+      'Unabridged BDB, separate from and fuller than the existing OpenScriptures '
+          '`bdb` catalogue entry; 10,022 entries with Strong numbers where supplied. '
+          'No modern editorial changes to the BDB text beyond formatting/refs in the source.',
+      'HTML markup and navigation boxes stripped; scripture references remain text '
+          'and unresolved placeholders may remain. Raw CSV zip, README and TEI are '
+          'mirrored at lexicons/a/bdb-unabridged/.',
+    ],
+  ),
+  madeAt: _bdbUnabridgedPacks,
+  madeSha256: '8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d',
 );
 
 final _geseniusHebrewEn = CatalogueEntry.made(
