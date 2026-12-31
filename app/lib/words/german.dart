@@ -1542,6 +1542,11 @@ const german = {
   'Cosine margin · {0}': 'Abstand der Kosinuswerte · {0}',
   'Check the local Georges citation index and Latin BERT helper.':
       'Lokalen Georges-Belegindex und Latin-BERT-Dienst prüfen.',
+  'Sentence dictionary': 'Wörterbuch für den Satz',
+  'Default glosses': 'Standardbedeutungen',
+  'Could not open the selected dictionary.':
+      'Das ausgewählte Wörterbuch konnte nicht geöffnet werden.',
+  'Look up {0} in {1}': '{0} in {1} nachschlagen',
   'Show long vowels': 'Lange Vokale anzeigen',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

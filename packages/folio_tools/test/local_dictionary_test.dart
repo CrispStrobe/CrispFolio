@@ -24,6 +24,9 @@ void main() {
     expect(pack.info.references, 'lexicon');
     expect(pack.info.licence.id, 'LicenseRef-Unknown');
     expect(pack.passageCount, 100);
+    final articles = latinDictionaryArticles(pack, ['test', 'TEST']);
+    expect(articles.map((a) => a.passage), [0, 1]);
+    expect(articles.expand((a) => a.lines).any((line) => line.definition), isFalse);
     expect(pack.passageText(0), 'test\nWörter & 0');
     expect(pack.passageText(1), 'test\nWörter & 1');
     expect(pack.passageText(99), startsWith('word99\nWörter & 99'));

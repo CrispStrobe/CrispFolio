@@ -1391,3 +1391,49 @@ String? latinSectionHint(Pack dictionary, String lemma, String key, String secti
   }
   return found;
 }
+
+/// Entry lines stay in source order. Only explicit definitions can be chosen
+/// as a sentence gloss. Plain-text imports remain readable as whole articles.
+typedef LatinArticle = ({String head, int passage, List<({String text, bool definition})> lines});
+
+List<LatinArticle> latinDictionaryArticles(Pack pack, Iterable<String> lemmas) {
+  final text = pack.layer('text');
+  if (pack.info.references != 'lexicon' ||
+      familyOf(pack.info.language) != 'latin' ||
+      pack.layer('lemma~') == null ||
+      text == null) {
+    return [];
+  }
+  final senses = pack.layer('teiSense');
+  final legacySample =
+      senses == null &&
+      pack.info.id == 'georges-1843-sample' &&
+      pack.info.source == 'https://doi.org/10.3931/e-rara-102286';
+  final articles = <LatinArticle>[];
+  final seen = <int>{};
+  for (final lemma in lemmas) {
+    if (lemma.isEmpty) continue;
+    for (final p in _definitionPassages(pack, lemma)) {
+      if (!seen.add(p)) continue;
+      final start = pack.start(p);
+      final label = pack
+          .annotationsOf(p)
+          .where((a) => a.type == 'head')
+          .firstOrNull
+          ?.data['articleLabel'];
+      final lines = <({String text, bool definition})>[];
+      for (var i = start + 1; i < pack.end(p); i++) {
+        final line = text.value(i);
+        lines.add((
+          text: line,
+          definition:
+              senses?.value(i) == '1' || (legacySample && RegExp(r'^\d+\.\s+').hasMatch(line)),
+        ));
+      }
+      if (lines.isNotEmpty) {
+        articles.add((head: label ?? text.value(start), passage: p, lines: lines));
+      }
+    }
+  }
+  return articles;
+}

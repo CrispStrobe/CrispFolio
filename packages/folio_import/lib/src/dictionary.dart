@@ -23,14 +23,25 @@ class _Articles {
 
   final ImportResult result;
 
-  void add(String word, Iterable<String> lines, {Map<String, String> layers = const {}}) {
+  void add(
+    String word,
+    Iterable<String> lines, {
+    Map<String, String> layers = const {},
+    Set<int> definitions = const {},
+    String? label,
+  }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
     final pack = result.pack..passage(head.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    pack.annotations.add(
+      Annotation('head', pack.tokenCount, pack.tokenCount, {
+        'text': head,
+        if (label != null && label.isNotEmpty) 'articleLabel': label,
+      }),
+    );
     pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
-    for (final text in body) {
-      pack.token(text, after: '\n');
+    for (final (i, text) in body.indexed) {
+      pack.token(text, after: '\n', layers: {if (definitions.contains(i)) 'teiSense': '1'});
     }
   }
 }
@@ -455,7 +466,9 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       out.result.warn('entry without a word or text left out');
       continue;
     }
-    out.add(form.innerText, _article(e, form));
+    final definitions = <int>{};
+    final body = _article(e, form, definitions);
+    out.add(form.innerText, body, definitions: definitions, label: e.getAttribute('n'));
   }
   return out.result;
 }
@@ -463,8 +476,15 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
 Iterable<XmlElement> _named(XmlElement e, Set<String> names) =>
     e.childElements.where((c) => names.contains(c.localName));
 
-List<String> _article(XmlElement entry, XmlElement head) {
+List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
   final out = <String>[];
+  // Keep the offsets aligned with the non-empty tokens written by _Articles.
+  void writeLine(String value, {bool definition = false}) {
+    if (_line(value).isEmpty) return;
+    if (definition) definitions.add(out.length);
+    out.add(value);
+  }
+
   String joined(Iterable<String> texts, [String between = ', ']) =>
       {for (final t in texts) _line(t)}.where((t) => t.isNotEmpty).join(between);
   final forms = entry.descendantElements.where((x) => x.localName == 'orth' && x != head);
@@ -473,7 +493,7 @@ List<String> _article(XmlElement entry, XmlElement head) {
       .expand((g) => g.childElements.isEmpty ? [g] : g.childElements)
       .map((g) => g.innerText);
   final sound = entry.descendantElements.where((x) => x.localName == 'pron').firstOrNull;
-  out.add(
+  writeLine(
     [
       joined(grammar),
       if (sound != null && sound.innerText.trim().isNotEmpty)
@@ -484,7 +504,9 @@ List<String> _article(XmlElement entry, XmlElement head) {
 
   void sense(XmlElement s, String mark) {
     final inner = _named(s, {'sense'}).toList();
-    final said = <String>[], remarks = <String>[];
+    final said = <String>[];
+    final remarks = <(String, bool)>[];
+    var hasDefinition = false;
     if (s.childElements.isEmpty) said.add(s.innerText);
     for (final c in s.childElements) {
       switch (c.localName) {
@@ -498,22 +520,31 @@ List<String> _article(XmlElement entry, XmlElement head) {
               'translation',
               'translationEquivalent',
             }.contains(c.getAttribute('type')):
+          hasDefinition =
+              hasDefinition ||
+              c.descendantElements.any(
+                (q) =>
+                    const {'quote', 'orth'}.contains(q.localName) && q.innerText.trim().isNotEmpty,
+              );
           said.add(
             '${said.isEmpty || said.last.startsWith('(') ? '' : ', '}'
             '${joined(c.descendantElements.where((q) => const {'quote', 'orth'}.contains(q.localName)).map((q) => q.innerText))}',
           );
         // Two definitions are two lines, but labels stay with what follows.
         case 'def' when said.any((t) => !t.startsWith('(')):
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), true));
         case 'def':
+          hasDefinition = hasDefinition || c.innerText.trim().isNotEmpty;
           said.add(_line(c.innerText));
         default:
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), false));
       }
     }
     final text = said.join(' ').replaceAll(_spaceBeforePunct, '');
-    if (text.isNotEmpty) out.add('$mark$text');
-    out.addAll(remarks);
+    if (text.isNotEmpty) writeLine('$mark$text', definition: hasDefinition);
+    for (final (value, definition) in remarks) {
+      writeLine(value, definition: definition);
+    }
     for (final (i, child) in inner.indexed) {
       sense(child, inner.length == 1 ? '– ' : '– ${i + 1}. ');
     }
@@ -526,14 +557,14 @@ List<String> _article(XmlElement entry, XmlElement head) {
     if (c.localName == 'sense') {
       sense(c, senses == 1 && c.getAttribute('n') == null ? '' : '${++n}. ');
     } else if (c.localName == 'etym') {
-      out.add('Etymology: ${_line(c.innerText)}');
+      writeLine('Etymology: ${_line(c.innerText)}');
     } else if (c.localName != 'form' && c.localName != 'gramGrp') {
-      out.add(c.innerText);
+      writeLine(c.innerText, definition: c.localName == "def");
     }
   }
   // An article may be plain text around its headword.
   for (final t in entry.children.whereType<XmlText>()) {
-    out.add(t.value);
+    writeLine(t.value);
   }
   return out;
 }
