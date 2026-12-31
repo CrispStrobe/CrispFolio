@@ -4,7 +4,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../words/words.dart';
 
@@ -106,8 +108,25 @@ class _LatinBertState extends State<LatinBert> {
               ),
               child: Text(tr('Send this sentence to local Latin BERT (127.0.0.1)')),
             ),
-            if (snapshot.hasError)
+            if (snapshot.hasError) ...[
               Text(tr('Check the local Latin BERT helper and Lewis & Short dictionary.')),
+              TextButton.icon(
+                icon: const Icon(Icons.open_in_new, size: 16),
+                label: Text(tr('Documentation')),
+                onPressed: () async {
+                  final url = Uri.parse(
+                    'https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/LATIN_WSD.md',
+                  );
+                  if (!await launchUrl(
+                        url,
+                        mode: LaunchMode.externalApplication,
+                      ).catchError((_) => false) &&
+                      context.mounted) {
+                    shelf.notices.say(url.toString(), kind: NoticeKind.error);
+                  }
+                },
+              ),
+            ],
           ],
         ],
       ),
