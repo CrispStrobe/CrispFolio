@@ -285,7 +285,7 @@ class CorpusProfile {
             : (same > 0 && nestAB == 0 && nestBA == 0)
             ? 'identical'
             : (nestAB > 0 && nestBA > 0)
-            ? 'overlaps_crossing'
+            ? 'mutually_nested'
             : 'disjoint';
         hierarchy.add(
           HierarchyPairProfile(
@@ -399,8 +399,11 @@ class CorpusProfile {
   ) {
     final candidates = <(String title, String query)>[];
 
-    // Recipe 1: top non-slot container + top slot feature.
-    final nonSlot = g.nodeTypes.where((t) => t != g.slotType).firstOrNull;
+    // Recipe 1: representative container + top slot feature.
+    const preferredContainers = ['clause', 'verse', 'sentence', 'passage', 'phrase', 'line'];
+    final nonSlot =
+        preferredContainers.where((t) => g.nodeCountOfType(t) > 0).firstOrNull ??
+        g.nodeTypes.where((t) => t != g.slotType).firstOrNull;
     final posFeat = features.where((f) => f.name == 'pos' || f.name == 'sp').firstOrNull;
     if (nonSlot != null && posFeat != null && posFeat.topValues.isNotEmpty) {
       final topPos = posFeat.topValues.first.value;
@@ -410,9 +413,13 @@ class CorpusProfile {
       ));
     }
 
-    // Recipe 2: crossing-boundary query if overlapping hierarchies were detected!
-    final crossing = hierarchy.where((h) => h.relation == 'overlaps_crossing').firstOrNull;
-    if (crossing != null) {
+    // Recipe 2: crossing-boundary query if true boundary-crossing pairs exist.
+    final crossings = [
+      for (final h in hierarchy)
+        if (h.crossingCount > 0) h,
+    ]..sort((a, b) => b.crossingCount.compareTo(a.crossingCount));
+    if (crossings.isNotEmpty) {
+      final crossing = crossings.first;
       candidates.add((
         '${crossing.typeA} crossing ${crossing.typeB} boundaries',
         'a:${crossing.typeA}\nb:${crossing.typeB}\na <> b',

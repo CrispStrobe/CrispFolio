@@ -70,12 +70,19 @@ TfFile parseTfFile(String name, String content) {
     return TfFile(name: name, kind: kind, metadata: Map.unmodifiable(meta));
   }
 
+  final bodyEnd = lines.length > bodyStart && lines.last.isEmpty ? lines.length - 1 : lines.length;
+
   if (kind == TfFileKind.node) {
     final values = <int, String>{};
     var cursor = 1;
-    for (var i = bodyStart; i < lines.length; i++) {
+    for (var i = bodyStart; i < bodyEnd; i++) {
       final line = lines[i];
-      if (line.isEmpty) continue;
+      if (line.isEmpty) {
+        // In Text-Fabric format, a blank body line represents an empty value
+        // for the current sequential node and MUST advance the cursor.
+        cursor++;
+        continue;
+      }
       final tab = line.indexOf('\t');
       if (tab < 0) {
         values[cursor] = _unescapeTf(line);
@@ -85,7 +92,7 @@ TfFile parseTfFile(String name, String content) {
         final val = _unescapeTf(line.substring(tab + 1));
         final nodes = _parseNodeSpec(spec);
         for (final n in nodes) {
-          values[n] = val;
+          if (val.isNotEmpty) values[n] = val;
           if (n >= cursor) cursor = n + 1;
         }
       }
@@ -97,9 +104,12 @@ TfFile parseTfFile(String name, String content) {
   final hasValues = meta.containsKey('edgeValues');
   final edges = <int, List<({int to, String? value})>>{};
   var cursor = 1;
-  for (var i = bodyStart; i < lines.length; i++) {
+  for (var i = bodyStart; i < bodyEnd; i++) {
     final line = lines[i];
-    if (line.isEmpty) continue;
+    if (line.isEmpty) {
+      cursor++;
+      continue;
+    }
     final tab = line.indexOf('\t');
     final List<int> fromNodes;
     final String targetPart;
@@ -138,6 +148,82 @@ List<int> _parseNodeSpec(String spec) {
         for (var n = a; n <= b; n++) {
           out.add(n);
         }
+      }
+    }
+  }
+  return out;
+}
+
+List<(int start, int end)> _parseSlotRanges(String spec) {
+  final out = <(int, int)>[];
+  for (final part in spec.split(',')) {
+    final trimmed = part.trim();
+    if (trimmed.isEmpty) continue;
+    final dash = trimmed.indexOf('-');
+    if (dash < 0) {
+      final n = int.tryParse(trimmed);
+      if (n != null) out.add((n, n));
+    } else {
+      final a = int.tryParse(trimmed.substring(0, dash));
+      final b = int.tryParse(trimmed.substring(dash + 1));
+      if (a != null && b != null && b >= a) {
+        out.add((a, b));
+      }
+    }
+  }
+  return out;
+}
+
+/// Fast compact parser for `oslots.tf` that preserves contiguous slot ranges
+/// without expanding 10k-slot books/chapters into per-slot edge records.
+Map<int, List<(int start, int end)>> _parseOslotsRanges(String content) {
+  final lines = content.replaceAll('\r\n', '\n').replaceAll('\r', '\n').split('\n');
+  if (lines.isEmpty || lines.first.trim() != '@edge') {
+    throw const FormatException('Text-Fabric corpus requires oslots.tf (@edge)');
+  }
+  var bodyStart = lines.length;
+  for (var i = 1; i < lines.length; i++) {
+    final line = lines[i];
+    if (line.trim().isEmpty) {
+      bodyStart = i + 1;
+      break;
+    }
+    if (!line.startsWith('@')) {
+      bodyStart = i;
+      break;
+    }
+  }
+  final bodyEnd = lines.length > bodyStart && lines.last.isEmpty ? lines.length - 1 : lines.length;
+  final out = <int, List<(int, int)>>{};
+  var cursor = 1;
+  for (var i = bodyStart; i < bodyEnd; i++) {
+    final line = lines[i];
+    if (line.isEmpty) {
+      cursor++;
+      continue;
+    }
+    final tab = line.indexOf('\t');
+    final List<int> fromNodes;
+    final String targetPart;
+    if (tab < 0) {
+      fromNodes = [cursor];
+      targetPart = line;
+      cursor++;
+    } else {
+      fromNodes = _parseNodeSpec(line.substring(0, tab));
+      targetPart = line.substring(tab + 1);
+      for (final n in fromNodes) {
+        if (n >= cursor) cursor = n + 1;
+      }
+    }
+    final ranges = _parseSlotRanges(targetPart);
+    if (ranges.isEmpty) continue;
+    for (final from in fromNodes) {
+      final existing = out[from];
+      if (existing == null) {
+        out[from] = fromNodes.length == 1 ? ranges : List<(int, int)>.of(ranges);
+      } else {
+        existing.addAll(ranges);
       }
     }
   }
@@ -212,18 +298,22 @@ ImportResult importTextFabric(
   String? afterFeature,
 }) {
   final parsed = <String, TfFile>{};
+  Map<int, List<(int start, int end)>>? oslotsRanges;
   for (final e in files.entries) {
     final name = _featureBaseName(e.key);
     if (name.isEmpty) continue;
+    if (name == 'oslots') {
+      oslotsRanges = _parseOslotsRanges(e.value);
+      continue;
+    }
     parsed[name] = parseTfFile(name, e.value);
   }
 
   final otype = parsed['otype'];
-  final oslots = parsed['oslots'];
   if (otype == null || otype.kind != TfFileKind.node) {
     throw const FormatException('Text-Fabric corpus requires otype.tf (@node)');
   }
-  if (oslots == null || oslots.kind != TfFileKind.edge) {
+  if (oslotsRanges == null) {
     throw const FormatException('Text-Fabric corpus requires oslots.tf (@edge)');
   }
   final otext = parsed['otext'];
@@ -272,35 +362,43 @@ ImportResult importTextFabric(
       for (final e in otype.nodeValues.entries)
         if (e.key > slotCount && e.value == finest) e.key,
     ]..sort();
-    // Map higher section types by slot to compose dotted refs like Genesis.1.1.
-    final higherBySlot = <int, List<String>>{};
+    // Map higher section types via compact flat arrays per level.
+    final higherLevels = <List<String?>>[];
     for (var level = 0; level < sectionTypes.length - 1; level++) {
       final t = sectionTypes[level];
       final fName = level < sectionFeatures.length ? sectionFeatures[level] : null;
       final f = fName == null ? null : parsed[fName];
+      final bySlot = List<String?>.filled(slotCount, null);
       for (final e in otype.nodeValues.entries) {
         if (e.key <= slotCount || e.value != t) continue;
         final label = f?.nodeValues[e.key] ?? '${e.key}';
-        final edges = oslots.edgeValues[e.key] ?? const [];
-        for (final edge in edges) {
-          final s = edge.to - 1;
-          if (s >= 0 && s < slotCount) {
-            (higherBySlot[s] ??= []).add(label);
+        final ranges = oslotsRanges[e.key];
+        if (ranges == null) continue;
+        for (final (ra, rb) in ranges) {
+          final lo = ra < 1 ? 0 : ra - 1;
+          final hi = rb > slotCount ? slotCount : rb;
+          for (var s = lo; s < hi; s++) {
+            bySlot[s] = label;
           }
         }
       }
+      higherLevels.add(bySlot);
     }
     final leafFeatName = sectionFeatures.length >= sectionTypes.length
         ? sectionFeatures[sectionTypes.length - 1]
         : null;
     final leafFeat = leafFeatName == null ? null : parsed[leafFeatName];
     for (final node in sectionNodes) {
-      final edges = oslots.edgeValues[node] ?? const [];
-      if (edges.isEmpty) continue;
-      final firstSlot = edges.map((e) => e.to - 1).reduce((a, b) => a < b ? a : b);
+      final ranges = oslotsRanges[node];
+      if (ranges == null || ranges.isEmpty) continue;
+      var firstSlot = slotCount;
+      for (final (ra, _) in ranges) {
+        final s = ra - 1;
+        if (s >= 0 && s < firstSlot) firstSlot = s;
+      }
       if (firstSlot < 0 || firstSlot >= slotCount) continue;
       final parts = <String>[
-        ...(higherBySlot[firstSlot] ?? const []),
+        for (final levelArr in higherLevels) ?levelArr[firstSlot],
         leafFeat?.nodeValues[node] ?? '$node',
       ];
       passageStarts.putIfAbsent(firstSlot, () => parts.join('.'));
@@ -342,21 +440,47 @@ ImportResult importTextFabric(
 
   for (final tfNode in nonSlotIds) {
     final type = otype.nodeValues[tfNode]!;
-    final rawSlots = <int>[
-      for (final edge in oslots.edgeValues[tfNode] ?? const <({int to, String? value})>[])
-        if (edge.to >= 1 && edge.to <= slotCount) edge.to - 1,
-    ];
-    if (rawSlots.isEmpty) {
+    final ranges = oslotsRanges[tfNode];
+    if (ranges == null || ranges.isEmpty) {
       result.warn('Skipped TF node $tfNode ($type) with empty oslots');
       continue;
     }
-    tfToBuilder[tfNode] = gb.addNode(type, rawSlots);
+    if (ranges.length == 1) {
+      final (ra, rb) = ranges.first;
+      final start = ra < 1 ? 0 : ra - 1;
+      final end = rb > slotCount ? slotCount : rb;
+      if (end <= start) {
+        result.warn('Skipped TF node $tfNode ($type) with empty oslots');
+        continue;
+      }
+      tfToBuilder[tfNode] = gb.addContiguousNode(type, start, end);
+    } else {
+      final rawSlots = <int>[];
+      for (final (ra, rb) in ranges) {
+        final start = ra < 1 ? 0 : ra - 1;
+        final end = rb > slotCount ? slotCount : rb;
+        for (var s = start; s < end; s++) {
+          rawSlots.add(s);
+        }
+      }
+      if (rawSlots.isEmpty) {
+        result.warn('Skipped TF node $tfNode ($type) with empty oslots');
+        continue;
+      }
+      tfToBuilder[tfNode] = gb.addNode(type, rawSlots);
+    }
   }
 
   // Attach all node features (preserving int vs str and descriptions).
   for (final MapEntry(key: name, value: file) in parsed.entries) {
     if (name == 'otype' || name == 'oslots' || name == 'otext') continue;
     if (file.kind == TfFileKind.node) {
+      // Avoid duplicating slot-only features that already live verbatim in
+      // FOLIO1's primary token columns (CorpusGraph reads them directly).
+      if ((name == 'text' && txtFeatName == 'text' || name == 'after' && aftFeatName == 'after') &&
+          file.nodeValues.keys.every((k) => k <= slotCount)) {
+        continue;
+      }
       for (final e in file.nodeValues.entries) {
         final bId = tfToBuilder[e.key];
         if (bId == null) continue;
@@ -387,6 +511,8 @@ ImportResult importTextFabric(
 }
 
 (String?, String?) _detectTextFeatures(Map<String, TfFile> files, Map<String, String> config) {
+  const textCandidates = ['text', 'g_word_utf8', 'unicode', 'word', 'surface', 'form'];
+  const afterCandidates = ['after', 'trailer_utf8', 'trailer', 'punc'];
   // Check otext fmt:text-orig-full or first fmt:text-* entry.
   String? fmt = config['fmt:text-orig-full'];
   if (fmt == null) {
@@ -398,14 +524,22 @@ ImportResult importTextFabric(
     }
   }
   if (fmt != null) {
-    final matches = [for (final m in RegExp(r'\{([A-Za-z0-9_.-]+)\}').allMatches(fmt)) m[1]!];
-    if (matches.isNotEmpty && files.containsKey(matches.first)) {
-      final second = matches.length > 1 && files.containsKey(matches[1]) ? matches[1] : null;
-      return (matches.first, second);
+    final matches = [
+      for (final m in RegExp(r'\{([A-Za-z0-9_.-]+)\}').allMatches(fmt))
+        if (files.containsKey(m[1]!)) m[1]!,
+    ];
+    if (matches.isNotEmpty) {
+      // Handle 3-part patterns like `{before}{text}{after}` cleanly by
+      // preferring known surface/trailer feature names over prefix features.
+      final txt =
+          matches.where((m) => textCandidates.contains(m)).firstOrNull ??
+          (matches.length >= 3 ? matches[1] : matches.first);
+      final aft =
+          matches.where((m) => m != txt && afterCandidates.contains(m)).firstOrNull ??
+          (matches.length > 1 && matches.last != txt ? matches.last : null);
+      return (txt, aft);
     }
   }
-  const textCandidates = ['text', 'g_word_utf8', 'unicode', 'word', 'surface', 'form'];
-  const afterCandidates = ['after', 'trailer_utf8', 'trailer', 'punc'];
   final txt = textCandidates.where(files.containsKey).firstOrNull;
   final aft = afterCandidates.where(files.containsKey).firstOrNull;
   return (txt, aft);
