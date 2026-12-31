@@ -91,7 +91,10 @@ Future<Shelf> shelfWith(
 Future<void> chooseInMenu(WidgetTester tester, String entry) async {
   await tester.tap(find.byTooltip('Menu'));
   await tester.pumpAndSettle();
-  await tester.tap(find.text(entry).last);
+  final target = find.text(entry).last;
+  await tester.ensureVisible(target);
+  await tester.pumpAndSettle();
+  await tester.tap(target);
   await tester.pumpAndSettle();
 }
 

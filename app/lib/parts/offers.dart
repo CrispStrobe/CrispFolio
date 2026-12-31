@@ -345,7 +345,13 @@ class OfferTile extends StatelessWidget {
 
 /// Everything known about a text: scholarly provenance, technical identifiers,
 /// layers, annotations, and licence terms.
-Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? pack}) {
+Future<void> showAbout(
+  BuildContext context,
+  PackInfo info, {
+  int? words,
+  Pack? pack,
+  void Function(String ref)? onOpenRef,
+}) {
   final forStore = storeBuild || (ShelfScope.maybeRead(context)?.forStore ?? false);
   final claims = catalogueEvidenceFor([info], forStore: forStore);
   final chronology = CatalogueAuthorChronology(forStore: forStore);
@@ -484,7 +490,17 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? p
                 final navigator = Navigator.of(context);
                 navigator.pop();
                 navigator.push(
-                  MaterialPageRoute<void>(builder: (_) => CorpusGraphPage(pack: pack)),
+                  MaterialPageRoute<void>(
+                    builder: (_) => CorpusGraphPage(
+                      pack: pack,
+                      onOpenRef: onOpenRef == null
+                          ? null
+                          : (ref) {
+                              navigator.pop();
+                              onOpenRef(ref);
+                            },
+                    ),
+                  ),
                 );
               },
               child: Text(tr('Schema & graph')),
