@@ -50,7 +50,8 @@ and the [edition-specific ranges](benchmarks/ari06-cited-reader-ranges.json)
 as the starting point.
 
 [National Library of Israel, manuscript B 74](https://www.nli.org.il/en/discover/manuscripts/hebrew-manuscripts/itempage?docId=PNX_MANUSCRIPTS990000833830205171&scope=PNX_MANUSCRIPTS&vid=MANUSCRIPTS)
-catalogues the 19th-century Hebrew witness and names Anatoli as translator.
+catalogues the 19th-century Hebrew witness at ff. 120r–140r and names
+Anatoli as translator. Ktiv lists the item as readable in the library.
 [Penn's exhibit](https://exhibits.judaicadhpenn.org/13th-century-entanglements/)
 documents the 1232 translation and identifies related Hebrew
 supercommentaries. [Penn LJS 229](https://colenda.library.upenn.edu/catalog/81431-p3zk55n01)
@@ -60,7 +61,6 @@ Farissol's commentary as an in-progress critical edition. These findings
 supply bibliographic leads. No redistributable edited Hebrew e-text or
 reviewed Hebrew passage coordinates were available in these sources.
 
-
 ### Hebrew folio and edition review
 
 - [Vatican Library, Urb. ebr. 37](https://digi.vatlib.it/view/MSS_Urb.ebr.37)
@@ -69,14 +69,47 @@ reviewed Hebrew passage coordinates were available in these sources.
   assigns Anatoli's *De interpretatione* to ff. 1r–40v and the *Prior
   Analytics* from f. 41r. The digital viewer requires permission for
   image publication. The provider viewer is an external reading reference.
-- [Yehuda Halper's manuscript citation](https://learningroads.cfs.unipi.it/wp-content/uploads/2020/01/SGA_9_2019_HALPER_243-260.pdf#page=15)
-  identifies Munich, BSB Cod. hebr. 106, ff. 32v–33r for the passage
-  corresponding to Aristotle 16a3–8. This is a philological control
-  for a future independent transcription. No Hebrew coordinates were
-  added to the reader.
+- [Yehuda Halper's manuscript citation, p. 253 n. 40](https://learningroads.cfs.unipi.it/wp-content/uploads/2020/01/SGA_9_2019_HALPER_243-260.pdf#page=15)
+  identifies Munich, BSB Cod. hebr. 106, ff. 32v–33r, and Paris, BnF
+  Hébreu 929, ff. 9r–9v, for Aristotle 16a3–8. The Paris record links
+  to the [Gallica scan](https://gallica.bnf.fr/view3if/ga/ark:/12148/btv1b10545863v).
+  Gallica specifies separate terms for AI use of its digital content.
+  [Paris manuscript record](https://www.hebrewpalaeography.com/data/items/467/) ·
+  [Gallica terms](https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica).
 - [Asher Ravitzky's bibliography](https://jewish-faculty.biu.ac.il/sites/jewish-faculty/files/shared/ravitsky.pdf#page=17)
   identifies Yitzhak Grinshpan's 1977 Hebrew University master's thesis
   as a critical edition with introduction and notes. A [published review](https://isamveri.org/pdfdkm/23/DKM230098.pdf#page=23)
   reports scholarly circulation of a preliminary edition edited by
   Shalom Rosenberg. Neither lead supplied an edition-level redistribution
   grant or a retrievable approved e-text.
+
+### Historical printed excerpt and reader anchor
+
+Fausto Lasinio printed an excerpt of the opening of the *De interpretatione*
+commentary in *Studii sopra Averroe*, *Annuario della Società Italiana per
+gli Studi Orientali*, vol. II (1874), pp. 234–267.
+[Steinschneider, p. 61 n. 116](https://archive.org/details/diehebraeischenu01stei)
+locates the excerpt on pp. 5–9 of the separately paginated continuation.
+The [Lasinio bibliography](https://www.treccani.it/enciclopedia/fausto-lasinio_%28Dizionario-Biografico%29/)
+confirms that these studies include Arabic and Hebrew excerpts. Ask for
+the title page and the article in the 1874 volume, then verify which
+Hebrew lines the printing contains before transcribing it. The
+[ZDB holdings record](https://zdb-katalog.de/title.xhtml?idn=015346757)
+lists the second volume at Heidelberg UB (E 36), Göttingen SUB
+(8 H AS I, 229) and Leipzig UB (Orient.Lit.899-em). Heidelberg handles
+scan inquiries through its [digitisation department](https://www.ub.uni-heidelberg.de/en/ueber-uns/funktionsbereiche/digitalisierung?overlay=contact).
+Only catalogue and bibliographic evidence has been obtained for the
+printed excerpt. A scan and a checked transcription are pending.
+
+The pilot's Arabic and Latin anchor is
+[passage `1.1.2` in both editions](https://crispstrobe.github.io/CrispFolio/#/read/alcorpus-aver-mcint.la,alcorpus-aver-mcint.ar/1.1.2?parallel=1.1.2).
+The passage around Aristotle 16a3–8 appears on Cairo p. 57, lines 7–13,
+and Hissette pp. 1–2, lines 6–15. In both editions the enclosing
+paragraph continues beyond the Cairo p. 58 boundary, into the discussion
+of what belongs to *De anima*. The first closed Arabic–Latin range ends
+at that boundary. The pinned corpus
+replay verified the byte count, SHA-256 and embedded licence of all 209
+TEI sources (80,540,322 bytes) and reproduced the 68 Averroes page-label
+pairs. The pilot has an Arabic–Latin reader anchor and a scholarly
+Hebrew folio reference. A Hebrew reader range still requires verified
+Hebrew text and edition-specific addresses.
