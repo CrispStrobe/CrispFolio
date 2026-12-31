@@ -1,0 +1,34 @@
+{
+  "georges-1843": {
+    "credit": "Karl Ernst Georges, Lateinisch-deutsches Handwörterbuch, Leipzig 1843, ETH-Bibliothek Zürich, Rar 45845, https://doi.org/10.3931/e-rara-102286, Public Domain Mark 1.0",
+    "volumes": [
+      {"id":"28179890","sha256":"42cba307951d27e0ef2147796ef34ab2ef1142089bf0158ddecdd9d5651dc24c","canvases":1018},
+      {"id":"28180910","sha256":"e305005b35d849ba8195b53fe2258c4dafc687003e0857f7f21a6c842ff991bf","canvases":926}
+    ],
+    "canvas": "https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404",
+    "region": "https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg",
+    "region_sha256": "b849cf9ad2ba24e8369d2562b06ea2adeec868a82379ef8e4d5d8df0300c6819",
+    "column": 989,
+    "status": "Partial transcription from the page image, normalized spacing, needs second review",
+    "entries": [
+      {"id":"georges-1843.1.989.3","head":"crĕo","lemma":"creo","pos":"VERB","ocr_line":14007,"ocr_start":"cr£o, avi, atnm, are, 1)","principal_parts":"avi, atum, are","excerpts":["hervorbringen, erschaffen","zeugen, gebären","erzeugen, bereiten, verursachen","erwählen"]},
+      {"id":"georges-1843.1.989.4","head":"Crĕo od. Crĕon","lemma":"Creo","pos":"PROPN","ocr_line":14009,"ocr_start":"Cr£o od. Cr£on","excerpts":["König von Korinth"]}
+    ]
+  },
+  "hatch-redpath": {
+    "credit": "E. Hatch and H. A. Redpath, A Concordance to the Septuagint, Oxford, Hebrew index p. 226 and Greek text p. 1154. Wikimedia Commons, public domain.",
+    "images": [
+      {"file":"HatchRedpath3-4Heb-226.png","url":"https://upload.wikimedia.org/wikipedia/commons/3/32/HatchRedpath3-4Heb-226.png","sha256":"7bb0669d27e4d4ccbb1a0d5357a45e8dc4512a31d536c4734dab6c6421b8f392"},
+      {"file":"HatchRedpath2-16pi-1154.png","url":"https://upload.wikimedia.org/wikipedia/commons/f/f9/HatchRedpath2-16pi-1154.png","sha256":"d436149fcf780d561d58ec2d9cc44d506e6e562174f937667cd962198e174073"}
+    ],
+    "status": "Sample concordance links, needs second review",
+    "printed_head":"ποιεῖν",
+    "lemma":"ποιέω",
+    "form":"ἐποίησεν",
+    "references":[
+      {"verse":"GEN.1.1","hebrew":"ברא","stem":"qal","key":"5a"},
+      {"verse":"GEN.1.7","hebrew":"עשה","stem":"qal","key":"33a"},
+      {"verse":"GEN.1.21","hebrew":"ברא","stem":"qal","key":"5a"}
+    ]
+  }
+}

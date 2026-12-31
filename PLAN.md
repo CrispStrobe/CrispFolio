@@ -17,6 +17,16 @@ Active, scoped work ahead for CrispFolio.
 
 ---
 
+## Dictionary source work
+
+Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
+
+- [ ] Transcribe a stratified sample of Georges 1843 from both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
+- [ ] Import Open Scriptures HebrewStrong and Abbott-Smith TEI as distinct dictionaries. Verify language, Strong numbers and lookup after a restart.
+- [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.
+- [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.
+- [ ] Compare mixed-script transcription on Pape, Sen, Steingass and Wahrmund and check remaining volumes. Seek a documented Persian–German source.
+
 ## Shared CrispNLP analysis for reading and writing
 
 [Integration, reproduction steps and six-corpus results](docs/SHARED_LANGUAGE.md).

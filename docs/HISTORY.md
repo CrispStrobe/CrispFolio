@@ -4,6 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Recorded [dictionary rights and edition evidence](LEXICON_SOURCES.md), including two Georges 1843 homographs and three Hebrew–Greek concordance links checked against the scans.
+
 - Restored external Georges article links and withdrew the four-file download pending documentation of the digital edition’s provenance. Existing local dictionaries remain on the device.
 - Distinguished the 1843 ETH Georges and the 1913–18 print edition in the bibliographic register. Recorded the separate Lewis elementary edition and corrected the digital Lane attribution.
 - Moved raw syntax JSON into the syntax information dialog, combined the Latin sentence controls and removed duplicate grammar labels.
