@@ -189,6 +189,7 @@ def select_candidates(
     tradition_priority: list[str] | tuple[str, ...] | None = None,
     title_include: str | None = None,
     include_used_authors: bool = False,
+    works_per_author: int = 1,
 ) -> list[dict[str, object]]:
     """Select one work per rights-cleared named author, deterministically."""
     target = {subject} if subject else set(subjects or ())
@@ -204,6 +205,8 @@ def select_candidates(
         allowed_traditions &= set(priority)
     if limit <= 0:
         raise ValueError("limit must be positive")
+    if works_per_author <= 0:
+        raise ValueError("works_per_author must be positive")
     include = re.compile(title_include, re.I) if title_include else None
     candidates = []
     for row in rows:
@@ -237,7 +240,8 @@ def select_candidates(
     by_author: dict[str, list[dict[str, object]]] = {}
     for row in candidates:
         by_author.setdefault(str(row["author"]), []).append(row)
-    selected = []
+    selected: list[dict[str, object]] = []
+    selected_tcp: set[str] = set()
     def author_key(name: str) -> tuple[int, int, str]:
         tradition = str(by_author[name][0]["tradition"])
         rank = priority.index(tradition) if tradition in priority else len(priority)
@@ -245,12 +249,17 @@ def select_candidates(
     for author in sorted(by_author, key=author_key):
         if not include_used_authors and author in used_authors:
             continue
-        row = sorted(by_author[author], key=lambda item: (str(item["year"]), str(item["title"])))[0]
-        if row["tcp"] in {item["tcp"] for item in selected}:
-            continue
-        selected.append(row)
-        if len(selected) == limit:
-            break
+        taken = 0
+        for row in sorted(by_author[author], key=lambda item: (str(item["year"]), str(item["title"]))):
+            if row["tcp"] in selected_tcp:
+                continue
+            selected.append(row)
+            selected_tcp.add(str(row["tcp"]))
+            taken += 1
+            if len(selected) == limit:
+                return selected
+            if taken >= works_per_author:
+                break
     return selected
 
 
@@ -286,12 +295,14 @@ def build_registry(
     tradition_priority: list[str] | tuple[str, ...] | None = None,
     title_include: str | None = None,
     include_used_authors: bool = False,
+    works_per_author: int = 1,
 ) -> dict[str, object]:
     selected = select_candidates(
         rows, subject=subject, subjects=subjects, limit=limit,
         used_tcp=used_tcp, used_authors=used_authors,
         traditions=traditions, tradition_priority=tradition_priority,
         title_include=title_include, include_used_authors=include_used_authors,
+        works_per_author=works_per_author,
     )
     if len(selected) != limit:
         raise RuntimeError(f"only {len(selected)} candidates available, wanted {limit}")
@@ -363,7 +374,8 @@ def build_registry(
             "limit": limit,
             "year_min": 1530,
             "year_max": 1700,
-            "one_work_per_author": True,
+            "one_work_per_author": works_per_author == 1,
+            "works_per_author": works_per_author,
             "include_used_authors": include_used_authors,
             "licence": "CC0-1.0 verified in original EEBO-TCP TEI header",
         },
@@ -375,7 +387,7 @@ def validate_registry(doc: dict[str, object]) -> None:
     if not isinstance(doc.get("entries"), list) or not doc["entries"]:
         raise ValueError("batch registry has no entries")
     seen_tcp: set[str] = set()
-    seen_authors: set[str] = set()
+    seen_authors: dict[str, str] = {}
     seen_works: set[str] = set()
     for entry in doc["entries"]:
         if not isinstance(entry, dict):
@@ -401,9 +413,11 @@ def validate_registry(doc: dict[str, object]) -> None:
             raise ValueError(f"{tcp}: missing sha256")
         if not isinstance(entry.get("bytes"), int) or entry["bytes"] <= 0:
             raise ValueError(f"{tcp}: missing bytes")
-        if entry["author_id"] in seen_authors or entry["work_id"] in seen_works:
-            raise ValueError(f"{tcp}: duplicate author or work id")
-        seen_authors.add(entry["author_id"])
+        if entry["author_id"] in seen_authors and seen_authors[entry["author_id"]] != entry["author"]:
+            raise ValueError(f"{tcp}: conflicting author for author id")
+        if entry["work_id"] in seen_works:
+            raise ValueError(f"{tcp}: duplicate work id")
+        seen_authors[entry["author_id"]] = entry["author"]
         seen_works.add(entry["work_id"])
 
 
@@ -423,6 +437,8 @@ def main() -> int:
     parser.add_argument("--limit", type=int, default=100)
     parser.add_argument("--include-existing-authors", action="store_true",
                         help="allow named authors already present in earlier batches or snapshots, taking a further work by each")
+    parser.add_argument("--works-per-author", type=int, default=1,
+                        help="up to this many additional works per author in the new batch (default 1)")
     parser.add_argument("--batch-id", required=True)
     parser.add_argument("--output", type=Path, default=None)
     parser.add_argument("--replace", action="store_true")
@@ -463,6 +479,7 @@ def main() -> int:
             traditions=traditions, tradition_priority=tradition_priority,
             title_include=args.title_include,
             include_used_authors=args.include_existing_authors,
+            works_per_author=args.works_per_author,
         )
         label = args.subjects or args.subject or "mixed"
         print(f"selected {len(selected)} candidates for {label}; first: "
@@ -475,6 +492,7 @@ def main() -> int:
         traditions=traditions, tradition_priority=tradition_priority,
         title_include=args.title_include,
         include_used_authors=args.include_existing_authors,
+        works_per_author=args.works_per_author,
     )
     validate_registry(registry)
     output.parent.mkdir(parents=True, exist_ok=True)

@@ -130,6 +130,7 @@ import 'vn_spanish_wikisource.g.dart' deferred as vn_spanish_wikisource;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
+import 'world_literature.g.dart' deferred as world_literature;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 import 'zwingli_oll.g.dart' deferred as zwingli_oll;
@@ -252,6 +253,9 @@ Future<String> rowsOf(String collection) async {
     case 'classical-history':
       await classical_history.loadLibrary();
       return classical_history.rows;
+    case 'world-literature':
+      await world_literature.loadLibrary();
+      return world_literature.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
