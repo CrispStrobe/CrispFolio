@@ -135,10 +135,11 @@ final _thayerGrc = _scriptureDictionary(
   readme: 'README.md',
   length: 15789792,
   digest: '837eceefc48f1a05b0f6aa031214c4c675536f3e4bfa0ea2b00dae1c22675526',
-  articles: 6134,
+  articles: 5927,
   parse: importThayerJsonl,
   notes: const [
     'Machine-assisted OCR extraction marked needs_review; entries are unproofread and provisional T ids lack Strong mappings.',
+    'The 6,134 source rows contain 191 ids split over pages or duplicated by overlapping page extraction; the importer merges matching rows into 5,927 articles while retaining every source page and keeping differing lemma readings separate.',
   ],
 );
 

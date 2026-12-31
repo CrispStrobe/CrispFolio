@@ -1,6 +1,6 @@
 {
-  "revision": "f9a556d7cf5f14362ed8abddcf1bb18b718fc3ef",
-  "parent": "454ddede3ed41108e05168ff7a8b7583824e3345",
+  "revision": "bdd110e0502910a6191bb7d7d8308d4977ecd4ff",
+  "parent": "4c956a4494c5cdfb9d2553248eacc3f6d16e4c8e",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -76,12 +76,16 @@
       "sha256": "bc1dea427d632875c0e3d7d23717b060908a9d70f233633bef9f93d38578178a"
     },
     "lexicons/a/thayer-grc/metadata.json": {
-      "bytes": 848,
-      "sha256": "5a81c08bf275647bb99a4cb23338490c83a000b14d62c7e4e6c299ecdbcf1a60"
+      "bytes": 1042,
+      "sha256": "62cb48f67813f4cba5ba54a2a880a8f0b81f4adc43ecbd2b1cf77dc152e37cac"
     },
     "lexicons/a/thayer-grc/thayer_lexicon.jsonl": {
       "bytes": 15789792,
       "sha256": "837eceefc48f1a05b0f6aa031214c4c675536f3e4bfa0ea2b00dae1c22675526"
+    },
+    "lexicons/a/thayer-grc/thayer_review.json": {
+      "bytes": 5373,
+      "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
     },
     "lexicons/b/autenrieth/metadata.json": {
       "bytes": 936,
@@ -118,6 +122,46 @@
     "lexicons/b/ramminger-nlw/nlw.jsonl": {
       "bytes": 4639845,
       "sha256": "ea57297575add3921c85a19b711ad7adafdf9dba2abd1f98fbbbf67339c228f9"
+    },
+    "lexicons/b/wikt-dum/metadata.json": {
+      "bytes": 891,
+      "sha256": "0a3bb5f2d3ff0a7e6b4831d9fb46f31b89022de9940cc842cc18d49df995f525"
+    },
+    "lexicons/b/wikt-dum/wikt-dum.jsonl.gz": {
+      "bytes": 705874,
+      "sha256": "850dedc9390db3914524e56fb060345ec14a5885a96161ea2a221ba2c8d8ad72"
+    },
+    "lexicons/b/wikt-el/metadata.json": {
+      "bytes": 867,
+      "sha256": "989c00bff70e2da5463c249a31b36906a1ae3c3c86560de8f82d13c2f8ae7501"
+    },
+    "lexicons/b/wikt-el/wikt-el.jsonl.gz": {
+      "bytes": 25208708,
+      "sha256": "cbf73c15005e143c496dc46c155a593e8d59880ef2059761d26e89fe2f96ff25"
+    },
+    "lexicons/b/wikt-enm/metadata.json": {
+      "bytes": 900,
+      "sha256": "cd23ce0843682837f8a94da529facf90bac5666fe22f686ddd0e19e54ce317ba"
+    },
+    "lexicons/b/wikt-enm/wikt-enm.jsonl.gz": {
+      "bytes": 8320451,
+      "sha256": "e01228e2232a73f3f36e01272abd3a50a35507cc784e6a7be6c3d0b01360eed4"
+    },
+    "lexicons/b/wikt-pi/metadata.json": {
+      "bytes": 855,
+      "sha256": "9efddaefc0a49fe652cacaaef40f4b151fd289c8a086f83bb145501c455c7d70"
+    },
+    "lexicons/b/wikt-pi/wikt-pi.jsonl.gz": {
+      "bytes": 3372700,
+      "sha256": "4bbc9a54511c1fa81361dd816dd6b956540630a3a5481d4556445cfeb273cb35"
+    },
+    "lexicons/b/wikt-sa/metadata.json": {
+      "bytes": 872,
+      "sha256": "e2fed8c966a5608493f02466540b39cc156184bffb67075d44eed4f155ef4eb5"
+    },
+    "lexicons/b/wikt-sa/wikt-sa.jsonl.gz": {
+      "bytes": 16250755,
+      "sha256": "4b3c033ca581e199c47018d0db9e1c4490a368e2763ded22065c25d0879bdd86"
     }
   }
 }

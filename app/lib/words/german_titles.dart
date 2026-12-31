@@ -417,6 +417,13 @@ const germanTitles = {
   'Wiktionary: Turkish, with English definitions': 'Wiktionary: Türkisch, englisch erklärt',
   'Wiktionary: Turkish, with German definitions': 'Wiktionary: Türkisch, deutsch erklärt',
   'Wiktionary: Arabic, with German definitions': 'Wiktionary: Arabisch, deutsch erklärt',
+  'Wiktionary: Sanskrit, with English definitions': 'Wiktionary: Sanskrit, englisch erklärt',
+  'Wiktionary: Middle English, with English definitions':
+      'Wiktionary: Mittelenglisch, englisch erklärt',
+  'Wiktionary: Middle Dutch, with English definitions':
+      'Wiktionary: Mittelniederländisch, englisch erklärt',
+  'Wiktionary: Greek, with English definitions': 'Wiktionary: Griechisch, englisch erklärt',
+  'Wiktionary: Pali, with English definitions': 'Wiktionary: Pali, englisch erklärt',
   'The Dictionary of Sir Thomas Elyot': 'Das Wörterbuch des Sir Thomas Elyot',
   '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
   'An Elementary Latin Dictionary': 'Lateinisches Elementarwörterbuch',

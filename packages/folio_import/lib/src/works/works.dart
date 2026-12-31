@@ -28,6 +28,7 @@ import 'early_modern_thought_1.g.dart' deferred as early_modern_thought_1;
 import 'early_modern_thought_2.g.dart' deferred as early_modern_thought_2;
 import 'early_modern_thought_3.g.dart' deferred as early_modern_thought_3;
 import 'early_modern_thought_4.g.dart' deferred as early_modern_thought_4;
+import 'early_modern_thought_5.g.dart' deferred as early_modern_thought_5;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
@@ -130,6 +131,7 @@ import 'vn_spanish_wikisource.g.dart' deferred as vn_spanish_wikisource;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
 import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
+import 'world_literature.g.dart' deferred as world_literature;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
 import 'zwingli_oll.g.dart' deferred as zwingli_oll;
@@ -252,6 +254,9 @@ Future<String> rowsOf(String collection) async {
     case 'classical-history':
       await classical_history.loadLibrary();
       return classical_history.rows;
+    case 'world-literature':
+      await world_literature.loadLibrary();
+      return world_literature.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -269,7 +274,8 @@ Future<String> rowsOf(String collection) async {
       await early_modern_thought_2.loadLibrary();
       await early_modern_thought_3.loadLibrary();
       await early_modern_thought_4.loadLibrary();
-      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows;
+      await early_modern_thought_5.loadLibrary();
+      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows + early_modern_thought_5.rows;
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;

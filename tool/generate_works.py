@@ -1888,6 +1888,13 @@ def classical_history():
                   w['title'], w['edition_title'], w['mirror_path'], w['licence'], w['credit'])
 
 
+def world_literature():
+    data = json.loads(read(HERE + '/tool/world_literature_works.json'))
+    for w in data['works']:
+        yield row('world-literature.' + w['id'], w.get('language', 'en'), w['bytes'], w['author'],
+                  w['title'], w['edition_title'], w['mirror_path'], w['licence'], w['credit'])
+
+
 def philosophy_translations():
     data = json.loads(read(HERE + '/tool/philosophy_works.json'))
     for w in data['works']:
@@ -1990,6 +1997,7 @@ COLLECTIONS = {
     'judaica-etext-a': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-a'),
     'judaica-etext-b': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-b'),
     'classical-history': classical_history,
+    'world-literature': world_literature,
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,

@@ -1021,7 +1021,7 @@ Future<ImportResult> _medievalEtext(PackInfo info, Work work, Loader fetch) asyn
 
 /// A file of our own catalog mirror at a fixed commit. The catalog was reorganized
 /// by author/work/source/variant; older pinned addresses above remain valid.
-const _catalogCommit = 'd2600e6efc49a5ebbc31df4bcabf3bdb79412e7f';
+const _catalogCommit = 'aabb2d4e5ef00da2888be1506d99a02be19cdc37';
 Uri _catalog(String place) => Uri.parse(
   'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_catalogCommit/$place',
 );
@@ -1653,7 +1653,7 @@ final List<Collection> collections = [
     title: 'Early modern philosophy and theology',
     about:
         'Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther '
-        'from Project Gutenberg, plus 3803 early modern English theology and philosophy works '
+        'from Project Gutenberg, plus 4518 early modern English theology and philosophy works '
         'from EEBO-TCP',
     licence: 'LicenseRef-Public-Domain',
     credit:
@@ -1664,7 +1664,7 @@ final List<Collection> collections = [
     notes: const [
       'Project Gutenberg e-texts are kept verbatim with their Project Gutenberg License; the '
           'underlying works and translations are public domain.',
-      '3803 early modern English books come from EEBO-TCP (Text Creation Partnership) '
+      '4518 early modern English books come from EEBO-TCP (Text Creation Partnership) '
           'TEI P5 files under CC0 1.0; no OCL copy is mirrored. TEI headers, old spelling and '
           'transcription errors remain; original page images are not mirrored.',
       'The collection mixes original-language texts (French, Latin, English) with English '
@@ -1708,6 +1708,42 @@ final List<Collection> collections = [
           'For morphology or lemmata, add the matching GLAUx or Perseus edition as an aid.',
     ],
     build: _aristotle,
+  ),
+  Collection(
+    id: 'classical-history',
+    title: 'Greek and Roman history and literature in English',
+    about:
+        'Public-domain English translations of Greek, Roman, late-antique and early medieval '
+        'history, literature, philosophy, medicine and theology from Project Gutenberg',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg; Project Gutenberg License retained verbatim in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Each text is a historical public-domain English translation; the raw Project Gutenberg '
+          'file and its licence are kept verbatim.',
+      'Translators were checked individually for death dates; see '
+          'cstr/crispfolio-sources/audit/classical_history_works.json.',
+    ],
+    build: (info, work, fetch) async =>
+        importGutenberg(await fetch(_catalog(work.place)), info),
+  ),
+  Collection(
+    id: 'world-literature',
+    title: 'World literature in English',
+    about:
+        'Public-domain English translations of medieval and world classics, epics, romances and '
+        'travel literature from Project Gutenberg',
+    licence: 'LicenseRef-Public-Domain',
+    credit: 'Project Gutenberg; Project Gutenberg License retained verbatim in each source file',
+    source: 'https://www.gutenberg.org',
+    notes: const [
+      'Each text is a historical public-domain English translation; the raw Project Gutenberg '
+          'file and its licence are kept verbatim.',
+      'Translators were checked individually for death dates; see '
+          'cstr/crispfolio-sources/audit/world_literature_works.json.',
+    ],
+    build: (info, work, fetch) async =>
+        importGutenberg(await fetch(_catalog(work.place)), info),
   ),
   Collection(
     id: 'perseus-greek',

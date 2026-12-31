@@ -90,17 +90,22 @@ void main() {
         'id': 'G2532',
         'strongs': null,
         'lemma': 'καί',
-        'text': 'repeated entry',
-        'paragraphs': ['repeated entry'],
+        'text': 'and a second paragraph',
+        'paragraphs': ['and a second paragraph'],
+        'source': {
+          'print_pages': ['316'],
+        },
+        'extraction': {'review_status': 'needs_review'},
       }),
     ].join('\n');
     final result = importThayerJsonl(source, _info('thayer-grc', 'grc'));
     final pack = Pack.open(result.pack.build());
-    expect(List.generate(pack.passageCount, (i) => pack.refs[i]), ['G2532', 'T0001', 'G2532~2']);
+    expect(List.generate(pack.passageCount, (i) => pack.refs[i]), ['G2532', 'T0001']);
     expect(pack.layer('strong')!.value(pack.start(0)), 'G2532');
     expect(pack.layer('lemma')!.value(pack.start(0)), 'καί');
     expect(pack.layer('review')!.value(pack.start(0)), 'needs_review');
-    expect(pack.layer('source-page')!.value(pack.start(0)), '315');
+    expect(pack.layer('source-page')!.value(pack.start(0)), '315, 316');
+    expect(pack.passageText(0), contains('and, even, also'));
     expect(pack.passageText(0), contains('a second paragraph'));
     expect(pack.layer('strong')?.value(pack.start(1)), isEmpty);
   });
@@ -167,7 +172,7 @@ void main() {
   for (final (id, count, article, word) in [
     ('hebrew-strong', 8674, 'H0001', 'אָב'),
     ('abbott-smith', 5896, 'G3056', 'λόγος'),
-    ('thayer-grc', 6134, 'G3056', 'λόγος'),
+    ('thayer-grc', 5927, 'G3056', 'λόγος'),
     ('elyot-1538', 26338, 'Abatis,', 'Abatis,'),
     ('ramminger-nlw', 21396, 'l_93133', 'cathedrarius'),
     ('autenrieth', 9824, 'ἀάατος', 'ἀάατος'),
@@ -186,6 +191,11 @@ void main() {
       final found = opened.find(article);
       expect(found, isNotEmpty);
       expect(opened.layer('lemma')!.value(opened.start(found.single)), word);
+      if (id == 'thayer-grc') {
+        final g792 = opened.find('G792').single;
+        expect(opened.layer('source-page')!.value(opened.start(g792)), '81, 82');
+        expect(opened.passageText(g792), contains('down]; a star'));
+      }
     }, skip: root == null ? 'Set FOLIO_LEXICON_SOURCES to the staged mirror root' : false);
   }
 }

@@ -97,10 +97,11 @@ void main() {
     expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     // The Bible needs fewer words than Homer.
-    expect(
-      ids(_info('grc'), AidKind.dictionary).take(3),
-      ['wikt-grc-de', 'thayer-grc', 'autenrieth'],
-    );
+    expect(ids(_info('grc'), AidKind.dictionary).take(3), [
+      'wikt-grc-de',
+      'thayer-grc',
+      'autenrieth',
+    ]);
     expect(
       ids(_info('grc'), AidKind.dictionary, ['en']),
       containsAllInOrder(['lsj-full', 'wikt-grc', 'dodson-greek-lexicon']),
@@ -115,6 +116,11 @@ void main() {
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
+    expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
+    expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);
+    expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
+    expect(ids(_info('el'), AidKind.dictionary), contains('wikt-el'));
+    expect(ids(_info('pi'), AidKind.dictionary), ['wikt-pi']);
     if (!storeBuild) {
       expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
         'lane-ar',
