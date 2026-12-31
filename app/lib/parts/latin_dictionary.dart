@@ -1,5 +1,6 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, importTeiDictionary;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -8,6 +9,25 @@ import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../words/words.dart';
 import 'offers.dart';
+
+const _sampleId = 'georges-1843-sample';
+Future<void> _installSample(Shelf shelf) async {
+  final xml = await rootBundle.loadString('assets/georges-1843-sample.xml');
+  final dictionary = importTeiDictionary(
+    xml,
+    PackInfo(
+      id: _sampleId,
+      title: 'Georges 1843 · Lateinisch-deutsches Handwörterbuch (Auszüge)',
+      author: 'Karl Ernst Georges',
+      edition: 'Leipzig 1843',
+      language: 'la',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: 'Karl Ernst Georges, Leipzig 1843 · ETH-Bibliothek Zürich, Rar 45845 · PDM 1.0',
+      source: 'https://doi.org/10.3931/e-rara-102286',
+    ),
+  );
+  if (!shelf.has(_sampleId)) await shelf.add(dictionary.pack.build());
+}
 
 final _lexica = [
   for (final entry in catalogue)
@@ -42,20 +62,39 @@ class LatinDictionaryDownloads extends StatelessWidget {
                 info.licence.availableInCorpus(forStore: shelf.forStore || storeBuild))
           entry,
     ];
-    if (choices.isEmpty) return const SizedBox.shrink();
+    if (choices.isEmpty && shelf.has(_sampleId)) return const SizedBox.shrink();
     final title = trTitle('Latin dictionary');
     return Align(
       alignment: AlignmentDirectional.centerStart,
-      child: PopupMenuButton<CatalogueEntry>(
+      child: PopupMenuButton<String>(
         tooltip: tr('Download {0}', [title]),
-        onSelected: (entry) async {
-          await getEntry(shelf, entry);
-          if (context.mounted && shelf.has(cachedEntryInfo(entry).id)) onInstalled?.call();
+        onSelected: (id) async {
+          if (id == _sampleId) {
+            try {
+              await _installSample(shelf);
+            } catch (error) {
+              shelf.notices.say(error.toString(), kind: NoticeKind.error);
+              return;
+            }
+          } else {
+            await getEntry(shelf, choices.firstWhere((e) => cachedEntryInfo(e).id == id));
+          }
+          if (context.mounted && shelf.has(id)) onInstalled?.call();
         },
         itemBuilder: (_) => [
+          if (!shelf.has(_sampleId))
+            PopupMenuItem(
+              value: _sampleId,
+              child: ListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(tr('Georges 1843 · Latin–German (selected entries)')),
+                subtitle: const Text('ETH-Bibliothek Zürich · PDM 1.0'),
+                trailing: const Icon(Icons.add, size: 18),
+              ),
+            ),
           for (final entry in choices)
             PopupMenuItem(
-              value: entry,
+              value: cachedEntryInfo(entry).id,
               enabled: !shelf.downloads.containsKey(cachedEntryInfo(entry).id),
               child: Builder(
                 builder: (context) {

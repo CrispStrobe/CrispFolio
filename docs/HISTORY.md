@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Added 22 [Georges 1843 entries](../tool/georges1843/README.md) from both ETH volumes to the Latin dictionary menu. Verified the German reading of *creavit* in the word pane. Kept the later edition external after checking the [available grants](LEXICON_SOURCES.md).
+- Added direct, private import of Dictan FDB v3 and DictUnifier Body.data files and zipped Mac dictionary bundles. Checked the full UZH file through the Dart pack builder and all three Mac dictionaries through the record parser.
+
 - Restored the external Georges article link and verified the deployed Genesis lookup for *creavit*. Added [local dictionary converters](LEXICON_SOURCES.md#bring-your-own-file) for Dictan and DictUnifier. Converted 54,743 and 54,815 records respectively in private tests and verified that the two Zürich *creo* entries survive packing.
 - Recorded [dictionary rights and edition evidence](LEXICON_SOURCES.md), including two Georges 1843 homographs and three Hebrew–Greek concordance links checked against the scans.
 

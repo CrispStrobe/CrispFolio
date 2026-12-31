@@ -2,8 +2,8 @@
 import argparse
 import json
 from pathlib import Path
-from benchmark_transfer_recall import (ROOT, packet, windows, encode, MODEL, BASE)
-from benchmark_overlap import infer, summarize
+from prepare_global_review import ROOT, packet
+from prepare_parallel_robustness import windows
 
 # Arabic and Latin start, Latin count, local Latin IDs for each Arabic paragraph.
 # Latin 0 in Juzjani is a translator's preface without an Arabic counterpart.
@@ -64,6 +64,7 @@ def cases(works):
 
 
 def evaluate(works, small, base):
+    from benchmark_overlap import infer, summarize
     for name, case, a, b in cases(works):
         def bind(v):
             return tuple([(r,v[s]) for r,s in side] for side in (a,b))
@@ -72,6 +73,7 @@ def evaluate(works, small, base):
 
 
 def main():
+    from benchmark_transfer_recall import encode, MODEL, BASE
     parser = argparse.ArgumentParser(description=__doc__)
     for key in ("source", "encoder", "small", "base"):
         parser.add_argument(key, type=Path)
@@ -87,3 +89,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

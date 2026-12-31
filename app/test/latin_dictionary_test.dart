@@ -6,7 +6,23 @@ import 'package:folio_import/folio_import.dart';
 import 'support.dart';
 
 void main() {
-  test('Georges is an external article link only', () {
+  testWidgets('install ETH excerpts from creavit without closing the word', (tester) async {
+    final shelf = await shelfWith([
+      importVerseLines('In principio creavit Deus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
+    ], forStore: true);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'creavit');
+    await tapVisible(tester, find.byTooltip('Download Latin dictionary').first);
+    await tapVisible(tester, find.text('Georges 1843 · Latin–German (selected entries)'));
+    await tester.pumpAndSettle();
+    final pack = await shelf.open('georges-1843-sample');
+    expect(pack.info.references, 'lexicon');
+    expect(pack.info.source, 'https://doi.org/10.3931/e-rara-102286');
+    expect(find.text('Georges (de)'), findsOneWidget);
+    expect(find.textContaining('hervorbringen, erschaffen', findRichText: true), findsWidgets);
+  });
+
+  test('the later Georges edition remains external', () {
     expect(catalogue.any((e) => e.info().id == 'georges'), isFalse);
     expect(
       georgesArticle('013203').toString(),
