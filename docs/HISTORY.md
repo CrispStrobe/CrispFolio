@@ -4,7 +4,8 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
-- Integrated the [Georges Latin–German dictionary](https://github.com/poliorcetes/Georges-Lateinisch-Deutsch/tree/12133d2db3984d951fa40942a836130cb64469fe) as an optional offline download. All 54,831 entries retain their original article IDs and are indexed by lemma.
+- Restored external Georges article links and withdrew the four-file download pending documentation of the digital edition’s provenance. Existing local dictionaries remain on the device.
+- Distinguished the 1843 ETH Georges and the 1913–18 print edition in the bibliographic register. Recorded the separate Lewis elementary edition and corrected the digital Lane attribution.
 - Moved raw syntax JSON into the syntax information dialog, combined the Latin sentence controls and removed duplicate grammar labels.
 
 - Added the [asset manager](LEARNING-SPEECH.md#asset-manager) for CrispASR and GGUF downloads, with verified file sizes and digests, shared playback files and searchable language filters in both catalogues.

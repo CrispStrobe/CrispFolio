@@ -60,6 +60,10 @@ void main() {
     expect(lookupHistoricalDictionary('whitaker-la')?.licence, 'LicenseRef-WORDS');
     expect(lookupHistoricalDictionary('bible-easton')?.publicationYear, '1897');
     expect(lookupHistoricalDictionary('Georges 1913')?.id, 'georges');
+    expect(lookupHistoricalDictionary('Georges 1913')?.licence, 'LicenseRef-Public-Domain');
+    expect(lookupHistoricalDictionary('Georges 1843')?.id, 'georges-1843');
+    expect(lookupHistoricalDictionary('Lewis 1890')?.licence, 'CC-BY-SA-4.0');
+    expect(lookupHistoricalDictionary('lane-ar')?.licence, 'CC-BY-SA-3.0-US');
     expect(lookupHistoricalDictionary('Du Cange')?.licence, 'CC-BY-NC-SA-3.0');
   });
 

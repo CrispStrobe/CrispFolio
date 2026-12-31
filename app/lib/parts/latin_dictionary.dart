@@ -1,8 +1,10 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue;
 import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 import '../data/catalogue_cache.dart';
+import '../data/notices.dart' show NoticeKind;
 import '../data/shelf.dart';
 import '../words/words.dart';
 import 'offers.dart';
@@ -116,42 +118,21 @@ String? latinGuessText(String word) {
   return [tr('Possible analysis from spelling'), ...lines].join('\n');
 }
 
-final _georges = _lexica.firstWhere((e) => cachedEntryInfo(e).id == 'georges');
+Uri georgesArticle(String id) => Uri.https(
+  'poliorcetes.github.io',
+  '/Georges-Lateinisch-Deutsch/',
+).replace(fragment: 'georges_$id');
 
-/// Keep the reader on the selected word, including during first installation.
+/// Opening the external dictionary is always an explicit action.
+/// Only the numeric article fragment is added to the fixed site address.
 class LatinHintLine extends StatelessWidget {
-  const LatinHintLine(this.hint, {super.key, this.standalone = false, this.onInstalled});
+  const LatinHintLine(this.hint, {super.key, this.standalone = false});
 
   final LatinHint hint;
   final bool standalone;
-  final VoidCallback? onInstalled;
-
-  Future<void> _article(BuildContext context, Shelf shelf, String id) async {
-    if (!shelf.has('georges')) {
-      await getEntry(shelf, _georges);
-      if (!context.mounted || !shelf.has('georges')) return;
-      onInstalled?.call();
-    }
-    final pack = await shelf.open('georges');
-    if (!context.mounted) return;
-    final passage = pack.findExact('georges_$id');
-    if (passage == null) return;
-    final text = pack.text(pack.start(passage) + 1, pack.end(passage));
-    await showDialog<void>(
-      context: context,
-      builder: (context) => AlertDialog(
-        title: Text('Georges · ${pack.layer('text')!.value(pack.start(passage))}'),
-        scrollable: true,
-        content: SizedBox(width: 580, child: SelectableText(text, semanticsLabel: text)),
-        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-      ),
-    );
-  }
 
   @override
   Widget build(BuildContext context) {
-    final shelf = ShelfScope.of(context);
-    final ready = shelf.has('georges');
     final prefix = standalone ? "${trLanguage('la')} · " : '';
     final text = hint.gloss.startsWith('${hint.lemma}, ')
         ? hint.gloss
@@ -163,11 +144,15 @@ class LatinHintLine extends StatelessWidget {
         Text('$prefix$text', style: Theme.of(context).textTheme.titleMedium),
         if (hint.article case final id?)
           TextButton.icon(
-            icon: Icon(ready ? Icons.menu_book_outlined : Icons.download_outlined, size: 16),
-            label: Text(ready ? 'Georges (de)' : 'Georges (de) · ${decimal(_georges.size)}'),
-            onPressed: shelf.downloads.containsKey('georges')
-                ? null
-                : () => _article(context, shelf, id),
+            icon: const Icon(Icons.open_in_new, size: 16),
+            label: const Text('Georges (de)'),
+            onPressed: () async {
+              final address = georgesArticle(id);
+              if (!await launchUrl(address, mode: LaunchMode.externalApplication) &&
+                  context.mounted) {
+                ShelfScope.of(context).notices.say(address.toString(), kind: NoticeKind.error);
+              }
+            },
           ),
       ],
     );

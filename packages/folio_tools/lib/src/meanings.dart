@@ -34,7 +34,7 @@ CatalogueEntry? meaningsFor(PackInfo text, {List<String> readers = const ['en']}
 
 /// The language in which a dictionary or commentary explains things.
 String explainsIn(PackInfo info) {
-  if (info.id == 'georges' || info.title.contains('with German')) return 'de';
+  if (info.title.contains('with German')) return 'de';
   for (final MapEntry(key: code, value: name) in ubsLanguages.entries) {
     if (info.title.endsWith(', in $name')) return code;
   }
