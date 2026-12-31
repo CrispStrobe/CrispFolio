@@ -15,6 +15,7 @@ import '../pages/names_page.dart';
 import '../pages/reader_page.dart';
 import '../words/words.dart';
 import 'catalogue_facets.dart';
+import 'catalogue_chronology.dart';
 import 'common.dart';
 import 'model_offer.dart';
 import 'paderborn_reading.dart';
@@ -346,6 +347,8 @@ class OfferTile extends StatelessWidget {
 Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? pack}) {
   final forStore = storeBuild || (ShelfScope.maybeRead(context)?.forStore ?? false);
   final claims = catalogueEvidenceFor([info], forStore: forStore);
+  final chronology = CatalogueAuthorChronology(forStore: forStore);
+  final dateClaims = chronology.claimsFor(chronology.authorIdFor(info));
   return showDialog<void>(
     context: context,
     builder: (context) {
@@ -392,6 +395,7 @@ Future<void> showAbout(BuildContext context, PackInfo info, {int? words, Pack? p
                 if (info.shownEdition case final e?) line(tr('Edition'), e),
                 line(tr('Reference scheme'), _places(info)),
                 CatalogueFacetEvidence(claims),
+                CatalogueAuthorDateEvidence(dateClaims),
                 if (pack != null)
                   line(
                     tr('Size'),

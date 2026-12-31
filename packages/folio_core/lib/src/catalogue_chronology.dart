@@ -151,12 +151,18 @@ class CatalogueChronologyIndex {
   CatalogueChronologyIndex(Iterable<AuthorDateClaim> claims, {required bool forStore}) {
     for (final claim in claims) {
       if (claim.licence.availableInCorpus(forStore: forStore)) {
-        (_claims[(claim.authorId, claim.kind)] ??= []).add(claim);
+        final key = (claim.authorId, claim.kind);
+        (_claims[key] ??= []).add(claim);
+        final earliest = claim.bounds.earliest;
+        if (earliest != null && (_first[key] == null || earliest < _first[key]!)) {
+          _first[key] = earliest;
+        }
       }
     }
   }
 
   final _claims = <(String, HistoricalDateKind), List<AuthorDateClaim>>{};
+  final _first = <(String, HistoricalDateKind), int>{};
 
   List<AuthorDateClaim> claimsFor(String authorId, HistoricalDateKind kind) =>
       List.unmodifiable(_claims[(authorId, kind)] ?? const <AuthorDateClaim>[]);
@@ -179,16 +185,7 @@ class CatalogueChronologyIndex {
   /// Sort by the earliest stated lower bound of this event. Authors without a
   /// lower bound belong at the end in both directions, with a stable ID tie-break.
   int compareAuthors(String a, String b, HistoricalDateKind kind, {bool descending = false}) {
-    int? first(String id) {
-      int? result;
-      for (final claim in claimsFor(id, kind)) {
-        final earliest = claim.bounds.earliest;
-        if (earliest != null && (result == null || earliest < result)) result = earliest;
-      }
-      return result;
-    }
-
-    final x = first(a), y = first(b);
+    final x = _first[(a, kind)], y = _first[(b, kind)];
     if (x == null || y == null) {
       if (x == null && y != null) return 1;
       if (y == null && x != null) return -1;
