@@ -25,6 +25,7 @@ Future<void> main(List<String> args) async {
             'whitaker-la',
           ).build((uri, {range}) => File(source).readAsBytes())).pack.build(),
         );
+  int alternatives = 0, reordered = 0, withheld = 0, withheldChanges = 0;
   var local = 0, wordsGlosses = 0, names = 0;
   final counts = <String, int>{};
   final words = book.layer('text')!;
@@ -68,7 +69,25 @@ Future<void> main(List<String> args) async {
   final unglossed = <String, int>{};
   for (final MapEntry(key: word, value: count) in counts.entries) {
     final readings = latinReadings(word);
-    final gloss = latinSentenceGloss(word, 'en', readings, dictionary: dictionary);
+    final meanings = latinSentenceGlosses(word, 'en', readings, dictionary: dictionary);
+    final gloss = meanings.firstOrNull;
+    if (meanings.length > 1) {
+      alternatives += count;
+      final prior = latinSentenceGlosses(
+        word,
+        'en',
+        readings,
+        dictionary: dictionary,
+        useGender: false,
+      );
+      final ask = latinNeedsMeaningChoice(word, readings, meanings);
+      if (ask) withheld += count;
+      if (prior.first != gloss) {
+        if (ask) withheldChanges += count;
+        reordered += count;
+        stdout.writeln('Gender preference $word ($count) ${prior.first.text} → ${gloss!.text}');
+      }
+    }
     if (gloss != null) {
       if (gloss.words) {
         wordsGlosses += count;
@@ -93,9 +112,18 @@ Future<void> main(List<String> args) async {
       if (readings.length > 1) multiple += count;
     }
   }
+  stdout.writeln(
+    'Distinct WORDS choices on $alternatives tokens, gender changed $reordered defaults',
+  );
+  stdout.writeln(
+    'Ambiguous capitalized nouns awaiting selection $withheld, including $withheldChanges gender changes',
+  );
   stdout.writeln('Tokens with hints $hints and Georges links $links of ${book.tokenCount}');
   stdout.writeln(
     'First-reading glosses: $local built-in + $wordsGlosses WORDS = ${local + wordsGlosses}/${book.tokenCount}',
+  );
+  stdout.writeln(
+    'Automatic glosses after capitalization check ${local + wordsGlosses - withheld}/${book.tokenCount}',
   );
   stdout.writeln('Biblical name glosses included in built-in count: $names');
   final gaps = unglossed.entries.toList()

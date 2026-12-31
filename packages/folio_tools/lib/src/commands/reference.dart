@@ -187,14 +187,164 @@ Future<Json> _define(Library library, Json a) async {
   return {'entries': entries.values.expand((e) => e).toList()};
 }
 
+typedef LatinGloss = ({String lemma, String text, bool words});
+
+/// A capitalized form may be a name missing from the installed dictionary.
+/// Leave competing noun meanings for the reader until the edition or the
+/// reader identifies the form. A model's proper-name tag is a second cue.
+bool latinNeedsMeaningChoice(
+  String word,
+  List<LatinReading> readings,
+  List<LatinGloss> meanings, {
+  bool identified = false,
+  bool possibleName = false,
+}) =>
+    !identified &&
+    meanings.length > 1 &&
+    meanings.first.words &&
+    readings.firstOrNull?.pos == 'noun' &&
+    (possibleName || RegExp(r'^\p{Lu}', unicode: true).hasMatch(word));
+
 /// A short, local gloss for the first reading in sentence study.
 /// A supplied lemma constrains the lookup. Never search another lemma just
 /// because its definition is available. The full article stays in word study.
-({String lemma, String text, bool words})? latinSentenceGloss(
+LatinGloss? latinSentenceGloss(
   String word,
   String language,
   List<LatinReading> readings, {
   Pack? dictionary,
+  String? lemma,
+  String? pos,
+  String? morphology,
+}) {
+  final options = latinSentenceGlosses(
+    word,
+    language,
+    readings,
+    dictionary: dictionary,
+    lemma: lemma,
+    pos: pos,
+    morphology: morphology,
+  );
+  if (latinNeedsMeaningChoice(
+    word,
+    readings,
+    options,
+    identified: lemma != null || pos != null || morphology != null,
+  )) {
+    return null;
+  }
+  return options.firstOrNull;
+}
+
+/// Local hints take precedence. For WORDS return distinct short article
+/// meanings, keeping all homographs available for per-occurrence review.
+List<LatinGloss> latinSentenceGlosses(
+  String word,
+  String language,
+  List<LatinReading> readings, {
+  Pack? dictionary,
+  String? lemma,
+  String? pos,
+  String? morphology,
+  bool useGender = true,
+}) {
+  final first = pos == null
+      ? readings.firstOrNull
+      : readings.where((r) => r.pos == pos).firstOrNull;
+  final key = lemma ?? first?.lemma ?? word;
+  final hint = _localSentenceGloss(
+    word,
+    language,
+    readings,
+    lemma: lemma,
+    pos: pos,
+    morphology: morphology,
+  );
+  if (hint != null) return [hint];
+  if (dictionary == null ||
+      dictionary.info.id != 'whitaker-la' ||
+      dictionary.layer('lemma~')?.indexed != true) {
+    return const [];
+  }
+  final gloss = dictionary.layer('gloss');
+  if (gloss == null) return const [];
+  final expected = pos ?? (lemma == null ? first?.pos : null);
+  // Avoid turning a proper name into a similarly spelled common noun.
+  if (expected == 'name') return const [];
+  // The reader inflects ordinals as adjectives. WORDS indexes the
+  // corresponding headwords as numerals, separate from the cardinals.
+  final features = morphology ?? (lemma == null || lemma == first?.lemma ? first?.features : null);
+  final code = switch (expected) {
+    'adj' when features?.split('|').contains('NumType=Ord') == true => 'NUM',
+    'noun' => 'N',
+    'verb' => 'V',
+    'intj' => 'INTERJ',
+    _ => expected?.toUpperCase(),
+  };
+  final frequency = dictionary.layer('words-frequency');
+  final classes = dictionary.layer('pos');
+  final entries = <({int passage, String brief, String frequency})>[];
+  for (final passage in _definitionPassages(dictionary, key)) {
+    final t = dictionary.start(passage);
+    if (code != null && classes?.value(t) != code) continue;
+    final value = gloss.value(t).trim();
+    if (value.isEmpty || value.startsWith('|')) continue;
+    final brief = value.split(';').first.trim();
+    if (brief.isEmpty) continue;
+    entries.add((passage: passage, brief: brief, frequency: frequency?.value(t) ?? ''));
+  }
+  if (entries.isEmpty) return const [];
+  final gender = useGender && code == 'N' && entries.length > 1
+      ? _glossGender(key, readings, morphology)
+      : null;
+  final conflicts = <int>{};
+  if (gender != null) {
+    for (final entry in entries) {
+      final head = dictionary
+          .annotationsOf(entry.passage)
+          .where((a) => a.type == 'head')
+          .firstOrNull;
+      final label = head?.data['morph']?.split(' ').last;
+      if ((const {'M', 'F', 'N'}.contains(label) && label != gender) ||
+          (label == 'C' && gender == 'N')) {
+        conflicts.add(entry.passage);
+      }
+    }
+  }
+  entries.sort((a, b) {
+    if (conflicts.contains(a.passage) != conflicts.contains(b.passage)) {
+      return conflicts.contains(a.passage) ? 1 : -1;
+    }
+    if (a.frequency.isEmpty != b.frequency.isEmpty) return a.frequency.isEmpty ? 1 : -1;
+    final byFrequency = a.frequency.compareTo(b.frequency);
+    return byFrequency != 0 ? byFrequency : a.passage.compareTo(b.passage);
+  });
+  return [
+    for (final text in entries.map((e) => e.brief).toSet()) (lemma: key, text: text, words: true),
+  ];
+}
+
+String? _glossGender(String key, List<LatinReading> readings, String? morphology) {
+  String? tag(String features) =>
+      switch (features.split('|').where((t) => t.startsWith('Gender=')).firstOrNull) {
+        'Gender=Fem' => 'F',
+        'Gender=Masc' => 'M',
+        'Gender=Neut' => 'N',
+        _ => null,
+      };
+  if (morphology != null) return tag(morphology);
+  final values = {
+    for (final r in readings)
+      if (r.pos == 'noun' && fold(r.lemma, 'la') == fold(key, 'la')) tag(r.features),
+  };
+  return values.length == 1 ? values.single : null;
+}
+
+LatinGloss? _localSentenceGloss(
+  String word,
+  String language,
+  List<LatinReading> readings, {
   String? lemma,
   String? pos,
   String? morphology,
@@ -237,42 +387,7 @@ Future<Json> _define(Library library, Json a) async {
       ? null
       : latinReadingHint([key], language, pos: pos ?? first?.pos);
   if (local != null) return (lemma: local.lemma, text: local.gloss, words: false);
-  if (dictionary == null ||
-      dictionary.info.id != 'whitaker-la' ||
-      dictionary.layer('lemma~')?.indexed != true) {
-    return null;
-  }
-  final gloss = dictionary.layer('gloss');
-  if (gloss == null) return null;
-  final expected = pos ?? (lemma == null ? first?.pos : null);
-  // Avoid turning a proper name into a similarly spelled common noun.
-  if (expected == 'name') return null;
-  // The reader inflects ordinals as adjectives. WORDS indexes the
-  // corresponding headwords as numerals, separate from the cardinals.
-  final features = morphology ?? (lemma == null || lemma == first?.lemma ? first?.features : null);
-  final code = switch (expected) {
-    'adj' when features?.split('|').contains('NumType=Ord') == true => 'NUM',
-    'noun' => 'N',
-    'verb' => 'V',
-    'intj' => 'INTERJ',
-    _ => expected?.toUpperCase(),
-  };
-  final frequency = dictionary.layer('words-frequency');
-  final classes = dictionary.layer('pos');
-  String? best, rank;
-  for (final passage in _definitionPassages(dictionary, key)) {
-    final t = dictionary.start(passage);
-    if (code != null && classes?.value(t) != code) continue;
-    final value = gloss.value(t).trim();
-    if (value.isEmpty || value.startsWith('|')) continue;
-    final f = frequency?.value(t) ?? '';
-    if (rank != null && (f.isEmpty || (rank.isNotEmpty && rank.compareTo(f) <= 0))) continue;
-    final brief = value.split(';').first.trim();
-    if (brief.isEmpty) continue;
-    best = brief;
-    rank = f;
-  }
-  return best == null ? null : (lemma: key, text: best, words: true);
+  return null;
 }
 
 /// Distinct result shape from dictionary articles: source-scoped records and

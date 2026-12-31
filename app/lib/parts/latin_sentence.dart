@@ -88,6 +88,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   final _expanded = <int>{};
   // This state belongs to one open passage. Never write a choice into the edition.
   final _chosen = <int, LatinReading>{};
+  final _meanings = <int, LatinGloss>{};
   bool _open = false;
   bool _quantities = false;
   bool _predicted = false;
@@ -299,7 +300,17 @@ class _LatinSentenceState extends State<_LatinSentence> {
         }
       }
       if (_predicted) previewReadings[token] = ordered;
-      rows.add(_word(context, token, ordered, !identical(ordered, readings), dictionary, head));
+      rows.add(
+        _word(
+          context,
+          token,
+          ordered,
+          !identical(ordered, readings),
+          dictionary,
+          head,
+          i != null && tokens != null && tokens[i]['pos'] == 'PROPN',
+        ),
+      );
     }
     if (_predicted) {
       rows.insert(
@@ -320,6 +331,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     bool ranked,
     Pack? dictionary,
     int? head,
+    bool possibleName,
   ) {
     final theme = Theme.of(context);
     final selected = token == widget.source.selectedToken;
@@ -337,8 +349,8 @@ class _LatinSentenceState extends State<_LatinSentence> {
     final canChoose = (guessed || supplied.isEmpty) && readings.length > 1;
     final choice = canChoose ? _chosen[token] : null;
     final ordered = choice == null ? readings : [choice, ...readings.where((r) => r != choice)];
-    final gloss = _glosses && suppliedGloss.isEmpty
-        ? latinSentenceGloss(
+    final meanings = _glosses && suppliedGloss.isEmpty
+        ? latinSentenceGlosses(
             word,
             appLanguage,
             choice == null ? readings : [choice],
@@ -347,7 +359,17 @@ class _LatinSentenceState extends State<_LatinSentence> {
             pos: !guessed && pos.isNotEmpty ? wordClassOf(pos) : null,
             morphology: !guessed && morph.isNotEmpty ? morph : null,
           )
-        : null;
+        : const <LatinGloss>[];
+    final saved = _meanings[token];
+    final selectedMeaning = saved != null && meanings.contains(saved) ? saved : null;
+    final needsChoice = latinNeedsMeaningChoice(
+      word,
+      ordered,
+      meanings,
+      identified: choice != null || (!guessed && supplied.isNotEmpty),
+      possibleName: possibleName,
+    );
+    final gloss = selectedMeaning ?? (needsChoice ? null : meanings.firstOrNull);
     String describe(LatinReading reading, {bool menu = false}) => [
       if (_quantities || menu) latinQuantityForm(word, reading),
       reading.lemma,
@@ -394,10 +416,43 @@ class _LatinSentenceState extends State<_LatinSentence> {
                       ),
                       title: tr('Suggestions ranked by CrispNLP syntax'),
                     ),
+                  if (meanings.length > 1)
+                    PopupMenuButton<int>(
+                      tooltip: tr('Choose a meaning for {0}', [word]),
+                      icon: Icon(
+                        selectedMeaning == null
+                            ? Icons.menu_book_outlined
+                            : Icons.bookmark_added_outlined,
+                        size: 19,
+                        color: selectedMeaning == null ? null : theme.colorScheme.primary,
+                      ),
+                      onSelected: (index) => setState(() {
+                        if (index < 0) {
+                          _meanings.remove(token);
+                        } else {
+                          _meanings[token] = meanings[index];
+                        }
+                      }),
+                      itemBuilder: (_) => [
+                        CheckedPopupMenuItem<int>(
+                          value: -1,
+                          checked: selectedMeaning == null,
+                          child: Text(tr('Automatic suggestion')),
+                        ),
+                        const PopupMenuDivider(),
+                        for (final (index, meaning) in meanings.indexed)
+                          CheckedPopupMenuItem<int>(
+                            value: index,
+                            checked: selectedMeaning == meaning,
+                            child: Text(meaning.text),
+                          ),
+                      ],
+                    ),
                   if (canChoose)
                     PopupMenuButton<int>(
                       tooltip: tr('Choose a reading for {0}', [word]),
                       onSelected: (index) => setState(() {
+                        _meanings.remove(token);
                         if (index < 0) {
                           _chosen.remove(token);
                         } else {

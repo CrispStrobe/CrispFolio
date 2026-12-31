@@ -208,6 +208,55 @@ void main() {
     expect(find.textContaining('want or fly'), findsNothing);
   });
 
+  testWidgets('capitalized noun homographs keep possible names unglossed until selected', (
+    tester,
+  ) async {
+    String line(String gloss, String rank) =>
+        "${'silv'.padRight(76)}${'N 1 1 F T'.padRight(24)}X X X $rank O $gloss;";
+    final dictionary = importWordsLexicon(
+      [line('forest', 'A'), line('woodland', 'D')].join('\n'),
+      entryOf('whitaker-la').info(),
+    );
+    await _open(tester, _Offline(), 'Silvam vidit.', 0, dictionary: dictionary);
+    await tapVisible(tester, find.text('Glosses'));
+    final forest = find.text('WORDS (EN) · silva · forest');
+    expect(forest, findsNothing);
+    await tapVisible(tester, find.byTooltip('Choose a meaning for Silvam'));
+    await tapVisible(
+      tester,
+      find.ancestor(of: find.text('forest'), matching: find.byType(CheckedPopupMenuItem<int>)),
+    );
+    expect(forest, findsOneWidget);
+  });
+
+  testWidgets('homograph choices are local to the selected occurrence and resettable', (
+    tester,
+  ) async {
+    String line(String gloss, String rank) =>
+        "${'silv'.padRight(76)}${'N 1 1 F T'.padRight(24)}X X X $rank O $gloss;";
+    final dictionary = importWordsLexicon(
+      [line('forest', 'A'), line('woodland', 'D')].join('\n'),
+      entryOf('whitaker-la').info(),
+    );
+    final shelf = await _open(tester, _Offline(), 'silvam et silvam.', 0, dictionary: dictionary);
+    await tapVisible(tester, find.text('Glosses'));
+    final menus = find.byTooltip('Choose a meaning for silvam');
+    final forest = find.text('WORDS (EN) · silva · forest');
+    final woodland = find.text('WORDS (EN) · silva · woodland');
+    expect(menus, findsNWidgets(2));
+    expect(forest, findsNWidgets(2));
+    await tapVisible(tester, menus.last);
+    Finder meaning(String text) =>
+        find.ancestor(of: find.text(text), matching: find.byType(CheckedPopupMenuItem<int>));
+    await tapVisible(tester, meaning('woodland'));
+    expect(woodland, findsOneWidget);
+    expect(forest, findsOneWidget);
+    await tapVisible(tester, menus.last);
+    await tapVisible(tester, meaning('Automatic suggestion'));
+    expect(forest, findsNWidgets(2));
+    expect((await shelf.open('book')).passageText(0), 'silvam et silvam.');
+  });
+
   testWidgets('sentence glosses use the installed dictionary only on request', (tester) async {
     final dictionary = importWordsLexicon(
       "${'silv'.padRight(76)}${'N 1 1 F T'.padRight(24)}X X X A O forest; wood;",

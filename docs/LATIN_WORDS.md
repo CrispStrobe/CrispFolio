@@ -512,9 +512,38 @@ still opens its full analysis and dictionary articles.
 
 The fallback searches the local lemma index and matches the word class
 when available. It skips suggested proper names and continuation lines.
-For matching headwords it shows the first short meaning from the most
-frequent entry, marked **WORDS (EN)**. A likely reading can still have
-the wrong sense for a particular sentence.
+For matching headwords, a book icon appears when **WORDS (EN)** has
+multiple distinct short meanings. Open it to choose a meaning for this
+occurrence. **Automatic suggestion** restores the default. Changing the
+grammatical reading clears that occurrence’s choice. Choices last for the
+open passage and leave the edition untouched.
+
+Each option uses the first short definition from one dictionary entry.
+The menu skips duplicate definitions and continuation lines. For nouns
+with a known gender, conflicting dictionary entries follow the other
+entries. The reader uses explicit morphology when present. Otherwise it
+requires agreement across all readings of that noun or an explicit
+selection. Frequency orders entries within each group. This cannot
+resolve two senses with identical grammar.
+
+The Vulgate scan found multiple short WORDS definitions at 14,035 of
+612,221 occurrences. Gender changed the order of 11. Seven were forms
+of *palus* where the marsh entry moved ahead of the stake entry. Three
+were *pecudibus*, where the feminine entry is grammatically compatible
+but its short gloss “sheep” can be too narrow for the passage.
+
+One was *Cos* in 1 Chronicles 4:8, a personal name. Neither “consul” nor
+“flint-stone” is appropriate there. For ambiguous nouns that are
+capitalized or tagged as proper names by aligned syntax, sentence study
+waits for a choice unless the edition or reader has identified the form.
+This also affects some sentence-initial common nouns. The book icon
+still opens the list.
+
+The scan counts standalone spelling lookups weighted by occurrence.
+Of 600,679 tokens with a gloss available, 415 meet the capitalization
+guard, leaving 600,264 automatic glosses. These figures do not measure
+semantic accuracy, actual reader selections or the effect of syntax,
+manual choices and supplied annotations.
 
 In Genesis 2:17, *quocumque* leads to
 [*quicumque*](https://poliorcetes.github.io/Georges-Lateinisch-Deutsch/#georges_042157)

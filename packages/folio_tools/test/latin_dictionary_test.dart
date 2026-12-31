@@ -200,10 +200,51 @@ void main() {
     );
   });
 
+  test('noun agreement moves conflicting articles behind matching ones without dropping them', () {
+    final pack = Pack.open(
+      importWordsLexicon(
+        [
+          line('mal', 'N 2 1 M T', 'A', 'mast; beam;'),
+          line('mal', 'N 2 1 F T', 'C', 'apple tree;'),
+          line('mal', 'N 2 1 F T', 'D', 'apple tree; other text;'),
+          line('mal', 'N 2 1 F T', 'C', '|continuation'),
+        ].join('\n'),
+        dictionary,
+      ).pack.build(),
+    );
+    LatinReading form(String gender) => (
+      lemma: 'malus',
+      pos: 'noun',
+      form: 'malo',
+      features: 'Case=Abl|Number=Sing|Gender=$gender',
+    );
+    List<String> options(List<LatinReading> readings, {String? morphology}) => latinSentenceGlosses(
+      'malo',
+      'en',
+      readings,
+      dictionary: pack,
+      pos: 'noun',
+      morphology: morphology,
+    ).map((g) => g.text).toList();
+    expect(options([form('Fem')]), ['apple tree', 'mast']);
+    expect(options([form('Masc')]), ['mast', 'apple tree']);
+    expect(options([form('Fem'), form('Masc')]), ['mast', 'apple tree']);
+    expect(options([form('Masc')], morphology: 'Gender=Fem'), ['apple tree', 'mast']);
+    expect(options([form('Fem')], morphology: 'Gender=Com'), ['mast', 'apple tree']);
+  });
+
   test('sentence glosses match ranked lemmas, word class and frequency', () async {
     final pack = await lib.open('whitaker-la');
     final readings = latinReadings('silvam');
     expect(latinSentenceGloss('silvam', 'en', readings), isNull);
+    final options = latinSentenceGlosses('Silvam', 'en', readings, dictionary: pack);
+    expect(options.map((g) => g.text), ['forest', 'woodland']);
+    expect(latinSentenceGloss('Silvam', 'en', readings, dictionary: pack), isNull);
+    expect(
+      latinSentenceGloss('Silvam', 'en', readings, dictionary: pack, pos: 'noun')?.text,
+      'forest',
+    );
+    expect(latinNeedsMeaningChoice('silvam', readings, options, possibleName: true), isTrue);
     final hit = latinSentenceGloss('silvam', 'en', readings, dictionary: pack);
     expect(hit, (lemma: 'silva', text: 'forest', words: true));
     expect(
