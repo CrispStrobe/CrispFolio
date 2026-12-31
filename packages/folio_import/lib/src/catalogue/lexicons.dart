@@ -421,6 +421,13 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
   _wiktionary(9, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
   _wiktionary(1, 'wikt-pi', 'pi', 'Pali', madeAt: _paliPacks),
+  _wiktionary(1, 'wikt-got', 'got', 'Gothic', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-non', 'non', 'Old Norse', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-fro', 'fro', 'Old French', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-frm', 'frm', 'Middle French', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-akk', 'akk', 'Akkadian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-sux', 'sux', 'Sumerian', madeAt: _ancientPacks),
+  _wiktionary(1, 'wikt-uga', 'uga', 'Ugaritic', madeAt: _ancientPacks),
   _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
   _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
@@ -691,6 +698,8 @@ const _modernGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27c62e943b6bffad605adef6b19dd52ed32c5d65/packs';
 const _paliPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a/packs';
+const _ancientPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/af24a805e4fafc0a15a140817db45e2e715f6550/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

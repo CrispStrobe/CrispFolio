@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Seven smaller ancient/medieval Wiktionary dictionaries (Tier B, HF-mirrored).**
+  - Added English Wiktionary kaikki/Wiktextract exports with raw gzip mirrors under `lexicons/b/` at HF commit `01dcb04cae6538266afb4c4967fa0d8663d927a8` and packs/index at HF commit `af24a805e4fafc0a15a140817db45e2e715f6550`:
+    - `wikt-got` Gothic (23,034 records; 3,649 articles; pack 570,962 bytes)
+    - `wikt-non` Old Norse (11,403 records; 4,800 articles; pack 703,127 bytes)
+    - `wikt-fro` Old French (9,280 records; 5,842 articles; pack 772,100 bytes)
+    - `wikt-frm` Middle French (4,956 records; 3,836 articles; pack 467,684 bytes)
+    - `wikt-akk` Akkadian (1,353 records; 842 articles; pack 138,361 bytes)
+    - `wikt-sux` Sumerian (2,503 records; 1,040 articles; pack 94,409 bytes)
+    - `wikt-uga` Ugaritic (1,108 records; 1,032 articles; pack 111,710 bytes)
+  - All are CC BY-SA 4.0, Tier B (download-only, omitted from store builds), with raw SHA-256 digests recorded in `tool/lexicon_sources_audit.json` and sources/metadata mirrored. Added catalogue entries, source URLs, German/French localisations and aid tests for all seven.
+
+- **Automated OCL EEBO-TCP intake, broader early-modern thought batch.** Extended `tool/ocl_eebo_intake.py` subject filters to `Literature and philosophy` and `Other`; added `ocl-extra-thought-b01.json` with **200 further CC0 EEBO-TCP works** (96.1 MB) across moral philosophy, political thought, logic, natural philosophy, essays and religion: Anglican 129, Catholic 43, Presbyterian 11, Reformed 8, Lutheran 7 and Quaker 2; subjects Literature and philosophy 107 and Other 93. Includes Antoine Le Grand, Guillaume Du Vair, Marin Cureau de La Chambre, Robert Boyle, Mary Astell, John Donne, Henry Ainsworth and others. `early-modern-thought` now has **5,191 works** (35 Project Gutenberg + 5,156 EEBO-TCP, 2,194.5 MB). Published at `48f46c8` (200 new files, 96.1 MB); citation pins updated to `48f46c8`.
+
 - **Pali Wiktionary dictionary (wikt-pi, Tier B, HF-mirrored).**
   - Added the English Wiktionary Pali→English kaikki/Wiktextract export: 10,706 JSONL records, 3,372,700 bytes gzip, SHA-256 `4bbc9a54511c1fa81361dd816dd6b956540630a3a5481d4556445cfeb273cb35`; pack `packs/wikt-pi.folio.gz` has **4,014 articles**, 484,046 bytes, SHA-256 `3167a45af08dffe557a08ab4976b248e7d5c8c90e2df6329f3b17aeac01518c4`.
   - CC BY-SA 4.0, Tier B (download-only, omitted from store builds). Raw gzip and metadata are mirrored under `lexicons/b/wikt-pi/` at HF commit `bdd110e0502910a6191bb7d7d8308d4977ecd4ff`; pack and `packs/index.jsonl` are pinned at HF commit `8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a` with read-back verification. Added catalogue entry `wikt-pi`, source URL, German/French localisations and aid test.
