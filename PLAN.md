@@ -21,7 +21,7 @@ Active, scoped work ahead for CrispFolio.
 
 [Integration, reproduction steps and six-corpus results](docs/SHARED_LANGUAGE.md).
 Both clients consume the same pinned package. Keep the older reader ranking
-while evaluating 4,905 competing candidates and 161 reader-only matches.
+while evaluating 455 remaining competing cases and 161 reader-only matches.
 The multilingual checks use fixtures outside Latin.
 
 Deliver each step with regression tests. Keep offline analysis available without
@@ -29,7 +29,9 @@ weights or network access. Preserve supplied readings, user choices and original
 spelling. Use independently licensed code for the shared package. Keep Folio-only
 edition rules in the reader until a shared replacement demonstrates parity.
 
-- [ ] **NLP-10** Audit competing Latin candidates by feature and lemma. Expose compatible additional readings in word study while preserving the original first choice and supplied grammar. Measure added coverage, ambiguity and first-choice changes on the six development corpora. Test on the VM and in Chromium.
+- [x] **NLP-10** Audit competing Latin candidates by feature and lemma. Expose compatible additional readings in word study while preserving the original first choice and supplied grammar. Measure added coverage, ambiguity and first-choice changes on the six development corpora. Test on the VM and in Chromium.
+
+- [ ] **NLP-11** Validate the remaining 261 lemma, 75 word class and 119 inflection cases on independent sentences before changing the preferred reading.
 
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.

@@ -399,10 +399,15 @@ class _WordDetailsState extends State<_WordDetails> {
 
   List<Widget> _latinSuggestions(BuildContext context) {
     final groups = <(String, String, String), Set<String>>{};
+    final genders = latinStudyGenders(_parts.single['text']!, _latin);
     for (final r in _latin) {
       // A shared spelling can hide a change of stem quantity between tenses.
       final display = latinQuantityForm(_parts.single['text']!, r);
-      (groups[(display, r.lemma, r.pos)] ??= {}).add(explainFeatures(r.features));
+      final lines = groups[(display, r.lemma, r.pos)] ??= {};
+      lines.add(explainFeatures(r.features));
+      if (genders[r] case final options?) {
+        lines.add(explainFeatures(latinWithGender(r, options.join(','))));
+      }
     }
     final entries = <Widget>[];
     for (final MapEntry(key: (form, lemma, pos), value: readings) in groups.entries) {

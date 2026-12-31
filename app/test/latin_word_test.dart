@@ -35,6 +35,20 @@ class _LatinModels extends FakeModels {
 }
 
 void main() {
+  testWidgets('word study groups possible pronoun genders under more readings', (tester) async {
+    final text = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('eius');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'eius');
+    final genders = find.textContaining('feminine or masculine or neuter');
+    expect(genders, findsNothing);
+    await tapVisible(tester, find.text('More readings').first);
+    expect(genders, findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('a supplied lemma retains the parse above one row of word tools', (tester) async {
     final text = PackBuilder(info('vulgata', 'la', 'bible'))
       ..passage('GEN.1.1')

@@ -21,6 +21,19 @@ Pack _phrase(String phrase, {bool split = false, String gap = ' '}) {
 }
 
 void main() {
+  test('study alternatives preserve the current reading and its case', () {
+    final prior = latinStudyReadings('omnis');
+    final snapshot = prior.toList();
+    final options = latinStudyGenders('omnis', prior);
+    expect(prior, snapshot);
+    expect(options[prior.first], unorderedEquals(['Masc', 'Fem']));
+    final gen = prior.firstWhere((r) => r.features.contains('Case=Gen'));
+    expect(options[gen], unorderedEquals(['Masc', 'Fem', 'Neut']));
+    expect(latinWithGender(prior.first, 'Fem'), 'Case=Nom|Number=Sing|Gender=Fem');
+    expect(latinStudyGenders('creavit', latinStudyReadings('creavit')), isEmpty);
+    expect(latinStudyGenders('omnis', const []), isEmpty);
+  });
+
   test('a common adjective supports masculine and feminine independently', () {
     final reading = latinReadings('omnis').first;
     expect(latinGenderHint(_phrase('omnis terra'), 0, reading), (noun: 1, gender: 'Gender=Fem'));

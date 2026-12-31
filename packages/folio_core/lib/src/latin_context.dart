@@ -136,6 +136,31 @@ List<LatinReading> latinStudyReadings(String word) {
   return prior.isEmpty ? _sharedForms(word) : prior;
 }
 
+/// Additional possibilities for word study. Do not feed gender alternatives
+/// back into ranking, dictionary lookup, or a user's saved choice.
+Map<LatinReading, List<String>> latinStudyGenders(String word, List<LatinReading> readings) {
+  late final forms = shared.lookupLatin(word);
+  final result = <LatinReading, List<String>>{};
+  for (final r in readings) {
+    if (!r.features.contains('Case=') ||
+        (r.features.contains('Gender=') && !r.features.contains('Gender=Com'))) {
+      continue;
+    }
+    final options = shared.latinGenderOptions(
+      shared.Reading(lemma: r.lemma, pos: r.pos, features: r.features, form: r.form),
+      forms,
+    );
+    if (options.length > 1) result[r] = options;
+  }
+  return result;
+}
+
+String latinWithGender(LatinReading r, String gender) => [
+  for (final tag in r.features.split('|'))
+    if (!tag.startsWith('Gender=')) tag,
+  'Gender=$gender',
+].join('|');
+
 List<LatinReading> _sharedForms(String word) => [
   for (final r in shared.lookupLatin(word))
     (lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),

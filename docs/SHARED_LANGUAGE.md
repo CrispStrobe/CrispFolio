@@ -1,7 +1,7 @@
 # Latin analysis across CrispNLP, Folio and Office
 
 The supplier lives in [CrispEmbed](https://github.com/CrispStrobe/CrispEmbed/tree/main/packages/crisp_language).
-Folio and Office vendor version 0.2.0 for offline builds. The exact supplier
+Folio and Office vendor version 0.2.1 for offline builds. The exact supplier
 tree and per-file digests are recorded in
 [UPSTREAM.json](../packages/crisp_language/UPSTREAM.json). From the supplier
 package, run `python3 tool/sync.py PATH_TO_CLIENT` and repeat with `--check`.
@@ -53,9 +53,33 @@ counts. This is diagnostic data used during development.
 
 A match requires the folded lemma and all compared features in a single
 candidate. This metric ignores ranking and extra features. The fallback
-therefore recovers 158 strict matches. The 4,905 competing cases need
-ranking and precision evaluation before merging candidate lists into
-the reader. Keep the existing tables until then.
+therefore recovers 158 strict matches. The remaining competing readings are evaluated separately below.
+
+## Gender alternatives in word study
+
+Open *eius* and expand **More readings**. The genitive singular pronoun
+can refer to any of three genders. The reader groups these alternatives
+on one line. For common gender it permits masculine and feminine only.
+A shared form must match the lemma, word class and every other supplied
+feature of that candidate. The comparison tolerates an omitted positive
+degree or pronoun subclass. Concrete gender, supplied grammar and saved
+choices retain priority.
+
+Running the same six files with `--shared` now reports `genderAlternatives`.
+Across 6,619 affected tokens the study helper grouped 37,748 gender options
+into 13,966 groups before display deduplication. No first choice changed.
+The additional possibilities gave a strict match for 4,450 of the 4,905
+tokens with competing readings. Of those, 2,716 lacked a gender, 1,215
+had a gender conflict and 519 had multiple possible mismatch categories.
+
+The total with a matching candidate rose from 49,714 to 54,164 of 71,261
+(69.8% to 76.0%). This measures candidate availability in standalone
+lookup. It gives no estimate of the precision of gender disambiguation
+in context. Of the 455 remaining cases, 261 lack the matching lemma in Folio,
+75 have that lemma under a different word class and 119 share the lemma
+and class but differ in their inflectional analysis. The audit reports
+these as `remaining` with the original mismatch reason. Validate each
+category on independent sentences before changing the default ranking.
 
 Of 1,450 single-field case conflicts, 493 had ablative/dative candidates
 against accusative, 356 had ablative/nominative/vocative against accusative,
