@@ -82,3 +82,14 @@ ketos -d cuda:0 test -f path -m "$BEST_WEIGHTS" \
 Use `--base-dir L` for Latin and Greek. Set `BEST_WEIGHTS` to the `best_*.safetensors` file reported by the current training run. Persist that file, a resumable training checkpoint, the split manifests, exact package versions, hashes, GPU/runtime details, and validation log outside the runtime. Re-run the frozen-reference scorer and test the selected export against Kraken and CrispEmbed before adopting the weights for a VPS batch.
 
 A Kraken 7.3 CPU check on the Mac and under Screen on the VPS trained one batch on two annotated EPARCHOS word crops and ran `ketos test` on the exported Safetensors using a third crop. Both runs completed training, export and reload. The Mac's PyTorch 2.7.1 lacks the default Muon optimizer, so both checks used explicit AdamW. The [Munich Colab pilot](HEBREW_AGENT_REVIEW.md#colab-fine-tune) tested adaptation on AI-assisted labels. A GPU run on reviewed target-hand data is the next training milestone.
+
+## Greek Colab follow-up
+
+Starting from the published PP-OCRv6 medium weights, the T4 run used 1,702 EPARCHOS training crops and 228 validation crops. It trained for two epochs with AdamW at 0.00005 and selected the checkpoint on validation. The same Kraken 7.3 recognition and scoring harness evaluated both checkpoints on the fixed crops below. Both models produced every expected line. [Run receipt](benchmarks/manuscript-colab-followup-greek.json)
+
+| Evaluation set | Lines | Base NFD CER | Adapted NFD CER | Base NFC CER | Adapted NFC CER |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| EPARCHOS test folios | 228 | 27.67% | 6.88% | 33.30% | 8.50% |
+| Dresden SLUB A. 151 | 61 | 41.62% | 52.42% | 45.30% | 55.59% |
+
+EPARCHOS is in the published training inventory of the base model. The improvement measures performance on supplied same-codex crops under the dataset's editorial policy. Dresden uses a separate manuscript and a diplomatic TEI reference aligned to its polygons. The adapted weights increased error on those crops. Compare mixed-hand training with another same-hand adaptation while keeping the Dresden and EPARCHOS test folios out of further training. [Training roadmap](../PLAN.md#manuscript-htr-training) · [Dresden reference receipt](benchmarks/dresden-greek-crop-check.json)
