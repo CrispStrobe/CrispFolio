@@ -1100,6 +1100,54 @@
       "pack_sha256": "fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470",
       "catalogue_id": "doederlein-synonymes",
       "articles": 3535
+    },
+    {
+      "id": "fuerst-1867-en",
+      "direction": "hbo->en",
+      "format": "JSONL gzip (RBT) + generated TEI/folio pack",
+      "source": "https://github.com/matt1260/rbt-hebrew-lexicons/releases/tag/v2.0.0",
+      "bytes_gzip": 5368278,
+      "sha256": "d06429c89548fbb46a9436e6490a4d34e244d0fbde80103de5895e37aefe7355",
+      "records": 12293,
+      "licence": "CC-BY-4.0",
+      "tier": "A",
+      "notes": "RBT full-text AI-assisted transcription of Fürst 1867, CC BY 4.0, 12,293 entries (11,443 Hebrew, 850 Aramaic; 1,094 cross-references). Raw fuerst.jsonl.gz and generated TEI mirrored at lexicons/a/fuerst-1867/; release zip mirrored with gesenius-buhl. Pack packs/fuerst-1867-en.folio.gz built by tool/rbt_extra_pack.dart. Check named page scans before quoting.",
+      "status": "integrated",
+      "hf_revision": "25af4ef850988021b3ad9e4322e8ea63c4b1d4aa",
+      "hf_path": "lexicons/a/fuerst-1867-en/fuerst.jsonl.gz",
+      "hf_derived": [
+        "lexicons/a/fuerst-1867-en/fuerst-1867.xml"
+      ],
+      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_path": "packs/fuerst-1867-en.folio.gz",
+      "pack_bytes": 3257135,
+      "pack_sha256": "5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd",
+      "catalogue_id": "fuerst-1867-en",
+      "articles": 12293
+    },
+    {
+      "id": "gesenius-tregelles-en",
+      "direction": "hbo->en",
+      "format": "JSONL gzip (RBT) + generated TEI/folio pack",
+      "source": "https://github.com/matt1260/rbt-hebrew-lexicons/releases/tag/v2.0.0",
+      "bytes_gzip": 606681,
+      "sha256": "342edf9740dd6a1b0df86bc2096c574f9575740d42e9aac91f16c2621203d5b8",
+      "records": 7506,
+      "licence": "CC-BY-4.0",
+      "tier": "A",
+      "notes": "RBT short extracts, all unchecked/needs_review, CC BY 4.0; condensed extracts, not full articles. Raw gesenius_tregelles.jsonl.gz and generated TEI mirrored at lexicons/a/gesenius-tregelles-1857/; release zip mirrored with gesenius-buhl. Pack packs/gesenius-tregelles-en.folio.gz built by tool/rbt_extra_pack.dart; consult page scans for full articles.",
+      "status": "integrated",
+      "hf_revision": "25af4ef850988021b3ad9e4322e8ea63c4b1d4aa",
+      "hf_path": "lexicons/a/gesenius-tregelles-en/gesenius_tregelles.jsonl.gz",
+      "hf_derived": [
+        "lexicons/a/gesenius-tregelles-en/gesenius-tregelles-1857.xml"
+      ],
+      "pack_revision": "560ff04527d9c01af7d32f43b4676914f31955e7",
+      "pack_path": "packs/gesenius-tregelles-en.folio.gz",
+      "pack_bytes": 960787,
+      "pack_sha256": "434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6",
+      "catalogue_id": "gesenius-tregelles-en",
+      "articles": 7506
     }
   ],
   "held_or_unclear": [

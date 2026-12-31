@@ -17,6 +17,8 @@ const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
+const _rbtHebrewPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/560ff04527d9c01af7d32f43b4676914f31955e7/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -251,6 +253,63 @@ final _doederleinSynonymes = CatalogueEntry.made(
   ),
   madeAt: _doederleinPacks,
   madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
+);
+
+final _fuerstEn = CatalogueEntry.made(
+  3.3,
+  () => PackInfo(
+    id: 'fuerst-1867-en',
+    title: 'Fürst Hebrew and Chaldee Lexicon (1867) · English',
+    author: 'Julius Fürst; translated by Samuel Davidson',
+    edition: 'London 1867 · RBT full-text transcription, 12,293 entries',
+    language: 'hbo',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'Julius Fürst, A Hebrew & Chaldee Lexicon to the Old Testament, translated by '
+        'Samuel Davidson (1867). Real Bible Translation Project, '
+        'https://www.realbible.tech, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. '
+        'Printed work public domain. CrispFolio TEI/pack conversion from the RBT '
+        'release v2.0.0. Includes Aramaic entries and cross-references.',
+    source: 'https://github.com/matt1260/rbt-hebrew-lexicons',
+    revision: 'v2.0.0',
+    references: 'lexicon',
+    notes: const [
+      'RBT transcription is AI-assisted; check the named page scan before quoting. '
+          'Full articles include etymologies, cognates, citations and cross-references.',
+      'Raw fuerst.jsonl.gz and generated TEI are mirrored at lexicons/a/fuerst-1867/.',
+    ],
+  ),
+  madeAt: _rbtHebrewPacks,
+  madeSha256: '5920053f5f5cc554f4047414e08d05935b7b53394e73b95cada0d7faefca84dd',
+);
+
+final _geseniusTregellesEn = CatalogueEntry.made(
+  1.0,
+  () => PackInfo(
+    id: 'gesenius-tregelles-en',
+    title: 'Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)',
+    author: 'Wilhelm Gesenius; translated by S. P. Tregelles',
+    edition: '1857 · RBT short extracts, needs_review, 7,506 entries',
+    language: 'hbo',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'Wilhelm Gesenius, Hebrew and Chaldee Lexicon to the Old Testament Scriptures, '
+        'translated by S. P. Tregelles (1857). Real Bible Translation Project, '
+        'https://www.realbible.tech, CC BY 4.0 https://creativecommons.org/licenses/by/4.0/. '
+        'Printed work public domain. CrispFolio TEI/pack conversion from the RBT '
+        'release v2.0.0.',
+    source: 'https://github.com/matt1260/rbt-hebrew-lexicons',
+    revision: 'v2.0.0',
+    references: 'lexicon',
+    notes: const [
+      'Short extracts, not full articles; RBT marks every row unchecked/needs_review. '
+          'Use the named page scans for the full printed articles.',
+      'Raw gesenius_tregelles.jsonl.gz and generated TEI are mirrored at '
+          'lexicons/a/gesenius-tregelles-1857/.',
+    ],
+  ),
+  madeAt: _rbtHebrewPacks,
+  madeSha256: '434fe9d3614420d5048c61fc40eeb3b631bc9bd005aeae839a4e744a0124bcd6',
 );
 
 final _ingerslevDe = CatalogueEntry.made(

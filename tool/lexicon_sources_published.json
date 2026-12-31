@@ -1,6 +1,6 @@
 {
-  "revision": "9ad4c34b7268bfb53f52dc4379e454a1f267017c",
-  "parent": "fa656ad8cb69a178239320b319401f6dee1cda99",
+  "revision": "25af4ef850988021b3ad9e4322e8ea63c4b1d4aa",
+  "parent": "560ff04527d9c01af7d32f43b4676914f31955e7",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -34,6 +34,30 @@
     "lexicons/a/elyot-1538/metadata.json": {
       "bytes": 664,
       "sha256": "a6abadf45ccf7d08c73d470e7e26ecb6a09a84f34380e25adefc2023184125c7"
+    },
+    "lexicons/a/fuerst-1867/CITATION.cff": {
+      "bytes": 556,
+      "sha256": "badae74ae1a7ea5dd03923b1ffcdd8522e0c4b92eb7bc55a6bf15c20865f81ce"
+    },
+    "lexicons/a/fuerst-1867/LICENSE": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "lexicons/a/fuerst-1867/README.md": {
+      "bytes": 7654,
+      "sha256": "35c90aef6dd4bf9098de26ccaf5ada3e0939335ae0b60f3fd1eaa979a7cadea1"
+    },
+    "lexicons/a/fuerst-1867/fuerst-1867.xml": {
+      "bytes": 9212695,
+      "sha256": "2f4fea74d1705e14eca9c10f3ae3aed8632db8a0f0b82cdc8a7a924062b3c190"
+    },
+    "lexicons/a/fuerst-1867/fuerst.jsonl.gz": {
+      "bytes": 5368278,
+      "sha256": "d06429c89548fbb46a9436e6490a4d34e244d0fbde80103de5895e37aefe7355"
+    },
+    "lexicons/a/fuerst-1867/metadata.json": {
+      "bytes": 1803,
+      "sha256": "fd1f6514bbdac46676a7a9ec26b2cebd6651a181e1490830b01313dab0fc43b3"
     },
     "lexicons/a/gesenius-buhl/CITATION.cff": {
       "bytes": 556,
@@ -70,6 +94,30 @@
     "lexicons/a/gesenius-buhl/rbt-hebrew-lexicons-jsonl.zip": {
       "bytes": 27053943,
       "sha256": "fbe29e9fb2c8b4f90e823cd1ba5e5f6609b2361418d70cc66cf05bb52d4e274f"
+    },
+    "lexicons/a/gesenius-tregelles-1857/CITATION.cff": {
+      "bytes": 556,
+      "sha256": "badae74ae1a7ea5dd03923b1ffcdd8522e0c4b92eb7bc55a6bf15c20865f81ce"
+    },
+    "lexicons/a/gesenius-tregelles-1857/LICENSE": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "lexicons/a/gesenius-tregelles-1857/README.md": {
+      "bytes": 7654,
+      "sha256": "35c90aef6dd4bf9098de26ccaf5ada3e0939335ae0b60f3fd1eaa979a7cadea1"
+    },
+    "lexicons/a/gesenius-tregelles-1857/gesenius-tregelles-1857.xml": {
+      "bytes": 2918427,
+      "sha256": "2a35b4438d6f21b59c1945ff1c2e5507e4604d6cadafb59cec5080e8ee0c7a26"
+    },
+    "lexicons/a/gesenius-tregelles-1857/gesenius_tregelles.jsonl.gz": {
+      "bytes": 606681,
+      "sha256": "342edf9740dd6a1b0df86bc2096c574f9575740d42e9aac91f16c2621203d5b8"
+    },
+    "lexicons/a/gesenius-tregelles-1857/metadata.json": {
+      "bytes": 1932,
+      "sha256": "89481484f526a597b9584d9aed7cc885c58c10a83546b61d5c1f317c2ac9bc9a"
     },
     "lexicons/a/hebrew-strong/HebrewStrong.xml": {
       "bytes": 2749042,

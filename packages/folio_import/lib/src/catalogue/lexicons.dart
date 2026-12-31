@@ -146,6 +146,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _abbottSmith,
   _hebrewStrong,
   _jastrow,
+  _fuerstEn,
+  _geseniusTregellesEn,
   _geseniusBuhlDe,
   _geseniusBuhlEn,
   _stepLexicon(

@@ -43,7 +43,7 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 - [ ] Apply the scan workflow to Sen 1841 Persian–English and Steingass 1884 Arabic–English. Verify complete volume sets and seek a documented Persian–German source.
 - [x] Integrate **Döderlein’s Hand-book of Latin Synonymes** from Project Gutenberg #33197 as `doederlein-synonymes` (3,535 entries; see `docs/HISTORY.md`).
 - [ ] Pursue independently cleared OCR/transcription of requested public-domain Latin works (Smith & Hall, Horae Latinae, Forcellini, Du Cange scans) where useful; holdings/rights audit in `docs/LEXICON_SOURCES.md`. Modern Blaise/Firminus/Souter/Montepessulanus editions and the ND Du Cange XML remain held.
-- [ ] Find edition-level reuse evidence for Gesenius, Fürst, Schleusner, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell. Record each witness, language direction and licence in the source audit.
+- [ ] Find edition-level reuse evidence for remaining witnesses (Schleusner, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell); RBT Fürst/Gesenius–Buhl/Gesenius–Tregelles CC BY 4.0 editions are recorded and integrated in the source audit.
 - [ ] Add stable edition, entry and sense IDs, morphology, source-page links and citation anchors. Evaluate CrispNLP and CrispEmbed sense ranking separately from reviewed equivalences.
 - [ ] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν. Preserve surface forms, lemmas, chosen editions, alignment methods and passage evidence. Check each link against its verse and avoid automatic transitive glosses.
 
