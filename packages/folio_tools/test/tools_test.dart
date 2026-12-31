@@ -1344,6 +1344,7 @@ void main() {
       'dependence': {'query': 'λόγος', 'text': 'gnt', 'source': 'gnt'},
       'marks-evidence': {'text': 'gnt'},
       'citation': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'scopes': {'action': 'list'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3281,6 +3282,151 @@ void main() {
     expect(shownMla, isNot(contains('Chicago (note):')));
     expect(shownMla, contains('Note:'));
   });
+
+  test('CAT-07 scopes CLI/MCP command saves/resolves scopes and powers search & kwic', () async {
+    final grc = PackBuilder(
+      PackInfo(
+        id: 'plato-grc',
+        title: 'Republic',
+        author: 'Plato',
+        language: 'grc',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Perseus',
+        revision: 'r1',
+      ),
+    );
+    grc
+      ..passage('1')
+      ..token('λόγος', after: ' ')
+      ..token('ἀληθής', after: '');
+
+    final lat = PackBuilder(
+      PackInfo(
+        id: 'aquinas-la',
+        title: 'Summa',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        references: 'plain',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'Open Latin',
+        revision: 'r2',
+      ),
+    );
+    lat
+      ..passage('1')
+      ..token('veritas', after: ' ')
+      ..token('ratio', after: '');
+
+    final lib = MemoryLibrary([Pack.open(grc.build()), Pack.open(lat.build())]);
+    final scopesCmd = commands.firstWhere((c) => c.name == 'scopes');
+    final searchCmd = commands.firstWhere((c) => c.name == 'search');
+    final kwicCmd = commands.firstWhere((c) => c.name == 'kwic');
+    expect(scopesCmd.tool, 'search_scopes');
+
+    // Save a named scope including one installed pack and one missing pack.
+    final saved = await scopesCmd(lib, {
+      'action': 'save',
+      'name': 'Greek Philosophy',
+      'editions': 'plato-grc,plotinus-missing',
+    });
+    final resolved = saved['resolved']! as Json;
+    expect(resolved['scopeId'], 'greek-philosophy');
+    expect(resolved['matchedIds'], ['plato-grc']);
+    expect(resolved['missingIds'], ['plotinus-missing']);
+    expect(scopesCmd.show(saved), contains('missing: plotinus-missing'));
+
+    // Search via scope:<id> searches only matched packs and records recent history.
+    final searchRes = await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'λόγος'});
+    expect((searchRes['texts']! as List), hasLength(1));
+    expect((searchRes['scope']! as Json)['missingIds'], ['plotinus-missing']);
+
+    // Concordance (kwic) via inline facet scope expression.
+    final kwicRes = await kwicCmd(lib, {'text': 'scope:lang:la', 'word': 'veritas'});
+    expect(kwicRes['occurrences'], 1);
+    expect((kwicRes['scope']! as Json)['matchedIds'], ['aquinas-la']);
+
+    // Star a query, clear recent history (keeping starred), pause logging.
+    await scopesCmd(lib, {
+      'action': 'star',
+      'name': 'greek-philosophy',
+      'query': 'λόγος',
+      'label': 'Logos study',
+    });
+    final cleared = await scopesCmd(lib, {'action': 'clear_history'});
+    expect(cleared['recentQueries'], isEmpty);
+    expect((cleared['savedQueries']! as List), hasLength(1));
+
+    await scopesCmd(lib, {'action': 'pause_history'});
+    await searchCmd(lib, {'text': 'scope:greek-philosophy', 'query': 'ἀληθής'});
+    final hist = await scopesCmd(lib, {'action': 'history'});
+    expect(hist['historyEnabled'], isFalse);
+    expect(hist['recentQueries'], isEmpty);
+    expect(scopesCmd.show(hist), contains('History logging: paused'));
+  });
+
+  test(
+    'CAT-06 reception CLI/MCP filters base/derivatives/translations and saves related scope',
+    () async {
+      final shifa =
+          PackBuilder(
+              PackInfo(
+                id: 'shifa-ar-cli',
+                title: 'Kitab al-Shifa',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final isharat =
+          PackBuilder(
+              PackInfo(
+                id: 'isharat-ar-cli',
+                title: 'al-Isharat wa-l-tanbihat',
+                author: 'Ibn Sina',
+                language: 'ar',
+                references: 'plain',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+              ),
+            )
+            ..passage('1')
+            ..token('الوجود', after: '');
+
+      final lib = MemoryLibrary([Pack.open(shifa.build()), Pack.open(isharat.build())]);
+      final recCmd = commands.firstWhere((c) => c.name == 'reception');
+      final searchCmd = commands.firstWhere((c) => c.name == 'search');
+
+      // Directional base works for al-Isharat includes Kitab al-Shifa and saves a related scope.
+      final res = await recCmd(lib, {
+        'query': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
+        'direction': 'base',
+        'save_scope': 'Isharat Circle',
+      });
+      final relations = res['relations']! as Json;
+      expect((relations['baseWorks']! as List), isNotEmpty);
+      expect(
+        (relations['matchedInstalledIds']! as List),
+        containsAll(['shifa-ar-cli', 'isharat-ar-cli']),
+      );
+      final savedScope = res['savedScope']! as Json;
+      expect((savedScope['resolved']! as Json)['scopeId'], 'isharat-circle');
+      expect(recCmd.show(res), contains('Saved related scope Isharat Circle'));
+
+      // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
+      final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
+      expect((searchRes['texts']! as List), hasLength(2));
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

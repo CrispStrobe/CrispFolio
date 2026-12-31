@@ -1,5 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/search_all_page.dart';
 import 'package:crispfolio/pages/terminology_page.dart';
 import 'package:crispfolio/parts/details.dart';
 import 'package:crispfolio/parts/entries.dart';
@@ -779,6 +781,219 @@ void main() {
       expect(find.byKey(const ValueKey('copy-citation-json')), findsOneWidget);
       expect(find.textContaining('Aquinas, Thomas. Quaestiones disputatae.'), findsWidgets);
       expect(find.textContaining('(Aquinas sec. q1.a1)'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-07: SearchAllPage saves/filters scopes, flags missing packs, and persists local query history',
+    (tester) async {
+      final storage = MemoryStorage();
+      final greek =
+          PackBuilder(
+              PackInfo(
+                id: 'plato-grc-ui',
+                title: 'Republic',
+                author: 'Plato',
+                language: 'grc',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'Perseus',
+                references: 'plain',
+                revision: 'r1',
+              ),
+            )
+            ..passage('1')
+            ..token('logos', after: ' ')
+            ..token('aletheia');
+
+      final latin =
+          PackBuilder(
+              PackInfo(
+                id: 'aquinas-la-ui',
+                title: 'Summa',
+                author: 'Thomas Aquinas',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'Open Latin',
+                references: 'plain',
+                revision: 'r2',
+              ),
+            )
+            ..passage('1')
+            ..token('logos', after: ' ')
+            ..token('veritas');
+
+      final shelf = await shelfWith([ImportResult(greek), ImportResult(latin)], storage: storage);
+      addTearDown(shelf.dispose);
+
+      // Seed a saved scope containing an uninstalled pack to verify missing-pack warning.
+      await shelf.upsertSearchScope(
+        SearchScope(
+          id: 'greek-missing',
+          name: 'Greek + Missing',
+          editionIds: ['plato-grc-ui', 'plotinus-uninstalled'],
+        ),
+      );
+
+      tester.view
+        ..physicalSize = const Size(1000, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: SearchAllPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // 1. Open Save scope dialog and create a Greek-only scope.
+      await tester.tap(find.byKey(const ValueKey('save-scope-chip')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('scope-name-field')), 'Plato Only');
+      await tester.tap(find.byKey(const ValueKey('scope-edition-plato-grc-ui')));
+      await tester.pumpAndSettle();
+      expect(find.text('Matches 1 installed texts'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('scope-dialog-save')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('scope-chip-plato-only')), findsOneWidget);
+
+      // 2. Search for "logos" under Plato Only -> hits Republic only, NOT Summa.
+      await tester.enterText(find.byType(TextField).first, 'logos');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Republic'), findsWidgets);
+      expect(find.text('Summa'), findsNothing);
+
+      // 3. Switch to Greek + Missing -> shows missing-pack warning banner.
+      await tester.tap(find.byKey(const ValueKey('scope-chip-greek-missing')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('scope-warning-banner')), findsOneWidget);
+      expect(find.textContaining('plotinus-uninstalled'), findsOneWidget);
+
+      // 4. Star current query, clear search field to view history, clear recents (starred stays), pause logging.
+      await tester.tap(find.byKey(const ValueKey('star-current-query')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, '');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+      expect(find.text('Starred queries'), findsOneWidget);
+      expect(find.text('Recent queries'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('clear-recent-history')));
+      await tester.pumpAndSettle();
+      expect(shelf.searchScopes.recentQueries, isEmpty);
+      expect(shelf.searchScopes.savedQueries, hasLength(1));
+
+      await tester.tap(find.byKey(const ValueKey('toggle-history-logging')));
+      await tester.pumpAndSettle();
+      expect(shelf.searchScopes.historyEnabled, isFalse);
+      expect(find.text('History paused'), findsOneWidget);
+
+      // 5. Verify full persistence across Shelf reload (search_scopes.json).
+      final reloaded = Shelf(storage, openModels: (_) => FakeModels());
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.searchScopes.historyEnabled, isFalse);
+      expect(reloaded.searchScopes.scopes.map((s) => s.id), contains('plato-only'));
+      expect(reloaded.searchScopes.savedQueries.map((q) => q.query), ['logos']);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'CAT-06: WorkPage groups base works, derivatives, and translations and opens SearchAllPage with related scope',
+    (tester) async {
+      final guideInfo = PackInfo(
+        id: 'guide-he-cat06',
+        title: 'Guide for the Perplexed',
+        author: 'Maimonides',
+        language: 'he',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+      final summaInfo = PackInfo(
+        id: 'summa-la-cat06',
+        title: 'Summa Theologiae',
+        author: 'Thomas Aquinas',
+        language: 'la',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+      final unrelatedInfo = PackInfo(
+        id: 'unrelated-grc-cat06',
+        title: 'Unrelated Poem',
+        author: 'Anonymous',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture',
+        source: 'fixture',
+        references: 'plain',
+      );
+
+      final shelf = await shelfWith([
+        ImportResult(
+          PackBuilder(guideInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+        ImportResult(
+          PackBuilder(summaInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+        ImportResult(
+          PackBuilder(unrelatedInfo)
+            ..passage('1')
+            ..token('intellectus'),
+        ),
+      ]);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        CorpusText.single(
+          CatalogueEntry(0.1, () => guideInfo, (_, _) async => throw UnimplementedError()),
+        ),
+      ]);
+      final guide = corpus.authors.first.works.first;
+
+      tester.view
+        ..physicalSize = const Size(900, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(guide)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Directional groups keep base works, derivatives, and translations cleanly distinct.
+      expect(find.text('Base works'), findsOneWidget);
+      expect(find.text('Derivatives'), findsOneWidget);
+      expect(find.text('Translations'), findsOneWidget);
+      expect(
+        find.text('Search scope only — does not assert alignment, authorship, or dependence.'),
+        findsOneWidget,
+      );
+
+      // Tapping "Search related texts" saves a CAT-07 scope and opens SearchAllPage pre-scoped.
+      await tester.tap(find.byKey(const ValueKey('search-related-scope')));
+      await tester.pumpAndSettle();
+      expect(find.byType(SearchAllPage), findsOneWidget);
+      expect(shelf.searchScopes.scopes, hasLength(1));
+      final savedScope = shelf.searchScopes.scopes.single;
+      expect(savedScope.editionIds, containsAll(['guide-he-cat06', 'summa-la-cat06']));
+      expect(savedScope.editionIds, isNot(contains('unrelated-grc-cat06')));
       expect(tester.takeException(), isNull);
     },
   );

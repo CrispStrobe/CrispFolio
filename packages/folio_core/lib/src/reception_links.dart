@@ -8,20 +8,33 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'pack.dart';
 import 'scholarly_identity.dart';
+import 'search_scopes.dart';
 import 'term_concordance.dart';
 
 /// Scholarly relationship between a source work/passage and a receiving work,
-/// translation, commentary, or refutation (`SCH-10`).
+/// translation, commentary, gloss, abridgement, verse adaptation, continuation,
+/// or refutation (`SCH-10` / `CAT-06`).
 enum ReceptionRelationKind {
-  /// Direct translation from one language/script into another.
+  /// Direct translation from one language/script into another (kept under the
+  /// established work grouping rather than counted as an independent work).
   translation,
 
   /// Running or thematic commentary on the source work.
   commentary,
 
+  /// Marginal, interlinear, or supercommentary gloss (ḥāshiya / glossa).
+  gloss,
+
   /// Epitome, paraphrase, or abridgement.
   abridgement,
+
+  /// Versified didactic or poetic adaptation (manẓūma / urjūza / hexameter).
+  verseAdaptation,
+
+  /// Explicit sequel, supplement, or continuation (dhayl / takmila / supplementum).
+  continuation,
 
   /// Explicit quotation or cited passage dependence.
   quotation,
@@ -60,6 +73,8 @@ class ReceptionLink {
     this.targetRef = '',
     this.sourceEditionId = '',
     this.targetEditionId = '',
+    this.externalSourceTitle = '',
+    this.externalTargetTitle = '',
     this.agent = '',
     this.date = '',
     this.citation = '',
@@ -67,11 +82,12 @@ class ReceptionLink {
 
   final String id;
 
-  /// Canonical source work ID (`work:<author>/<work>`).
+  /// Canonical source work ID (`work:<author>/<work>`, or `external:<slug>`
+  /// when referencing an unresolved external base work).
   final String sourceWorkId;
 
-  /// Canonical receiving work ID (`work:<author>/<work>`, or same work ID for
-  /// a translation into a new target language).
+  /// Canonical receiving work ID (`work:<author>/<work>`, same work ID for
+  /// a translation into a new target language, or `external:<slug>`).
   final String targetWorkId;
 
   final ReceptionRelationKind relation;
@@ -86,6 +102,14 @@ class ReceptionLink {
   final String targetRef;
   final String sourceEditionId;
   final String targetEditionId;
+
+  /// Human-readable title for an unresolved external base work when
+  /// [sourceWorkId] is not in the canonical work registry.
+  final String externalSourceTitle;
+
+  /// Human-readable title for an unresolved external derivative work when
+  /// [targetWorkId] is not in the canonical work registry.
+  final String externalTargetTitle;
 
   /// Translator, commentator, or intermediary (e.g. `Samuel ibn Tibbon`).
   final String agent;
@@ -109,6 +133,8 @@ class ReceptionLink {
     if (targetRef.isNotEmpty) 'targetRef': targetRef,
     if (sourceEditionId.isNotEmpty) 'sourceEditionId': sourceEditionId,
     if (targetEditionId.isNotEmpty) 'targetEditionId': targetEditionId,
+    if (externalSourceTitle.isNotEmpty) 'externalSourceTitle': externalSourceTitle,
+    if (externalTargetTitle.isNotEmpty) 'externalTargetTitle': externalTargetTitle,
     if (agent.isNotEmpty) 'agent': agent,
     if (date.isNotEmpty) 'date': date,
     if (citation.isNotEmpty) 'citation': citation,
@@ -133,6 +159,8 @@ class ReceptionLink {
     targetRef: json['targetRef'] as String? ?? '',
     sourceEditionId: json['sourceEditionId'] as String? ?? '',
     targetEditionId: json['targetEditionId'] as String? ?? '',
+    externalSourceTitle: json['externalSourceTitle'] as String? ?? '',
+    externalTargetTitle: json['externalTargetTitle'] as String? ?? '',
     agent: json['agent'] as String? ?? '',
     date: json['date'] as String? ?? '',
     citation: json['citation'] as String? ?? '',
@@ -924,6 +952,102 @@ class ReceptionGraph {
     );
   }
 
+  /// Directional base-work ↔ derivative ↔ translation view for [workId]
+  /// (`CAT-06`), linking canonical works, verified installed editions,
+  /// evidence/review states, and unresolved external base works without
+  /// conflating translations with separate derivative works.
+  WorkRelationView relationsFor(
+    String workId, {
+    Iterable<PackInfo> installed = const [],
+    bool onlyReviewed = false,
+    Set<ReceptionRelationKind>? relations,
+  }) {
+    final installedList = installed.toList(growable: false);
+    final workByPackId = <String, String>{};
+    for (final p in installedList) {
+      final rec = lookupScholarlyWork(p.title, author: p.author);
+      if (rec != null) workByPackId[p.id] = rec.id;
+    }
+
+    List<String> matchedEditions(String targetWorkId, String explicitEditionId) {
+      final ids = <String>[];
+      final seen = <String>{};
+      if (explicitEditionId.isNotEmpty) {
+        for (final p in installedList) {
+          if (p.id == explicitEditionId && seen.add(p.id)) ids.add(p.id);
+        }
+      }
+      for (final p in installedList) {
+        if (workByPackId[p.id] == targetWorkId && seen.add(p.id)) ids.add(p.id);
+      }
+      return List.unmodifiable(ids);
+    }
+
+    final baseWorks = <WorkRelationNode>[];
+    final derivatives = <WorkRelationNode>[];
+    final translations = <WorkRelationNode>[];
+
+    for (final l in forWork(workId, onlyReviewed: onlyReviewed)) {
+      if (relations != null && !relations.contains(l.relation)) continue;
+      if (l.relation == ReceptionRelationKind.translation) {
+        final otherId = l.sourceWorkId == workId ? l.targetWorkId : l.sourceWorkId;
+        final otherWork = lookupScholarlyWork(otherId);
+        final explicitEd = l.sourceWorkId == workId ? l.targetEditionId : l.sourceEditionId;
+        final extTitle = l.sourceWorkId == workId ? l.externalTargetTitle : l.externalSourceTitle;
+        translations.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.translation,
+            relatedWorkId: otherId,
+            relatedTitle: otherWork?.preferredTitle ?? (extTitle.isNotEmpty ? extTitle : otherId),
+            relatedWork: otherWork,
+            isExternalUnresolved: otherWork == null || otherId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(otherId, explicitEd),
+          ),
+        );
+      } else if (l.targetWorkId == workId && l.sourceWorkId != workId) {
+        final baseWork = lookupScholarlyWork(l.sourceWorkId);
+        baseWorks.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.baseWork,
+            relatedWorkId: l.sourceWorkId,
+            relatedTitle:
+                baseWork?.preferredTitle ??
+                (l.externalSourceTitle.isNotEmpty ? l.externalSourceTitle : l.sourceWorkId),
+            relatedWork: baseWork,
+            isExternalUnresolved: baseWork == null || l.sourceWorkId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(l.sourceWorkId, l.sourceEditionId),
+          ),
+        );
+      } else if (l.sourceWorkId == workId && l.targetWorkId != workId) {
+        final derivWork = lookupScholarlyWork(l.targetWorkId);
+        derivatives.add(
+          WorkRelationNode(
+            link: l,
+            direction: WorkLinkDirection.derivative,
+            relatedWorkId: l.targetWorkId,
+            relatedTitle:
+                derivWork?.preferredTitle ??
+                (l.externalTargetTitle.isNotEmpty ? l.externalTargetTitle : l.targetWorkId),
+            relatedWork: derivWork,
+            isExternalUnresolved: derivWork == null || l.targetWorkId.startsWith('external:'),
+            matchedInstalledIds: matchedEditions(l.targetWorkId, l.targetEditionId),
+          ),
+        );
+      }
+    }
+
+    return WorkRelationView(
+      workId: workId,
+      work: lookupScholarlyWork(workId),
+      focalInstalledIds: matchedEditions(workId, ''),
+      baseWorks: List.unmodifiable(baseWorks),
+      derivatives: List.unmodifiable(derivatives),
+      translations: List.unmodifiable(translations),
+    );
+  }
+
   Map<String, Object?> toJson() => {
     'links': [for (final l in links) l.toJson()],
   };
@@ -934,4 +1058,158 @@ class ReceptionGraph {
         ReceptionLink.fromJson((raw as Map).cast<String, Object?>()),
     ],
   );
+}
+
+/// Direction of a typed relation relative to the focal work (`CAT-06`).
+enum WorkLinkDirection {
+  /// Upstream source/base work that the focal work comments on, glosses,
+  /// abridges, adapts, continues, or refutes.
+  baseWork,
+
+  /// Downstream derivative work derived from the focal work.
+  derivative,
+
+  /// Translation of the focal work (kept under the work's established grouping).
+  translation,
+}
+
+/// One typed directional relation node attached to a focal work (`CAT-06`).
+class WorkRelationNode {
+  const WorkRelationNode({
+    required this.link,
+    required this.direction,
+    required this.relatedWorkId,
+    required this.relatedTitle,
+    required this.relatedWork,
+    required this.isExternalUnresolved,
+    required this.matchedInstalledIds,
+  });
+
+  final ReceptionLink link;
+  final WorkLinkDirection direction;
+  final String relatedWorkId;
+  final String relatedTitle;
+  final ScholarlyWorkRecord? relatedWork;
+  final bool isExternalUnresolved;
+  final List<String> matchedInstalledIds;
+
+  Map<String, Object?> toJson() => {
+    'direction': direction.name,
+    'relation': link.relation.name,
+    'status': link.status.name,
+    'relatedWorkId': relatedWorkId,
+    'relatedTitle': relatedTitle,
+    'isExternalUnresolved': isExternalUnresolved,
+    if (matchedInstalledIds.isNotEmpty) 'matchedInstalledIds': matchedInstalledIds,
+    'link': link.toJson(),
+  };
+}
+
+/// Directional base-work ↔ derivative ↔ translation view for a canonical work,
+/// with one-step export to a reusable CAT-07 [SearchScope] (`CAT-06`).
+class WorkRelationView {
+  const WorkRelationView({
+    required this.workId,
+    required this.work,
+    required this.focalInstalledIds,
+    required this.baseWorks,
+    required this.derivatives,
+    required this.translations,
+  });
+
+  final String workId;
+  final ScholarlyWorkRecord? work;
+  final List<String> focalInstalledIds;
+  final List<WorkRelationNode> baseWorks;
+  final List<WorkRelationNode> derivatives;
+  final List<WorkRelationNode> translations;
+
+  /// Explicit non-assertion notice attached to every related-work search scope.
+  static const String scopeDisclaimer =
+      'Groups related editions as a search scope without asserting paragraph '
+      'alignment, authorship, or textual dependence.';
+
+  List<WorkRelationNode> get unresolvedExternalBaseWorks => [
+    for (final n in baseWorks)
+      if (n.isExternalUnresolved) n,
+  ];
+
+  bool get isEmpty => baseWorks.isEmpty && derivatives.isEmpty && translations.isEmpty;
+
+  /// Deduplicated installed edition IDs across the focal work and its related
+  /// base works, derivatives, and translations.
+  List<String> installedIds({
+    bool includeFocal = true,
+    bool includeBaseWorks = true,
+    bool includeDerivatives = true,
+    bool includeTranslations = true,
+  }) {
+    final ids = <String>[];
+    final seen = <String>{};
+    void addAll(Iterable<String> items) {
+      for (final id in items) {
+        if (seen.add(id)) ids.add(id);
+      }
+    }
+
+    if (includeFocal) addAll(focalInstalledIds);
+    if (includeBaseWorks) {
+      for (final n in baseWorks) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    if (includeDerivatives) {
+      for (final n in derivatives) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    if (includeTranslations) {
+      for (final n in translations) {
+        addAll(n.matchedInstalledIds);
+      }
+    }
+    return List.unmodifiable(ids);
+  }
+
+  /// Builds a reusable CAT-07 [SearchScope] selecting the matched installed
+  /// editions for this work and its related works, explicitly disclaiming
+  /// paragraph alignment, authorship, or textual dependence.
+  SearchScope toSearchScope({
+    String? name,
+    Iterable<PackInfo> installed = const [],
+    bool includeFocal = true,
+    bool includeBaseWorks = true,
+    bool includeDerivatives = true,
+    bool includeTranslations = true,
+  }) {
+    final label = (name == null || name.trim().isEmpty)
+        ? 'Related: ${work?.preferredTitle ?? workId}'
+        : name.trim();
+    final editions = installedIds(
+      includeFocal: includeFocal,
+      includeBaseWorks: includeBaseWorks,
+      includeDerivatives: includeDerivatives,
+      includeTranslations: includeTranslations,
+    );
+    return SearchScope(
+      id: SearchScope.slugFor(label),
+      name: label,
+      description: scopeDisclaimer,
+      editionIds: editions,
+      pinnedRevisions: SearchScope.snapshotRevisions(editions, installed),
+    );
+  }
+
+  Map<String, Object?> toJson() => {
+    'workId': workId,
+    if (work != null) 'preferredTitle': work!.preferredTitle,
+    if (focalInstalledIds.isNotEmpty) 'focalInstalledIds': focalInstalledIds,
+    'baseWorks': [for (final n in baseWorks) n.toJson()],
+    'derivatives': [for (final n in derivatives) n.toJson()],
+    'translations': [for (final n in translations) n.toJson()],
+    if (unresolvedExternalBaseWorks.isNotEmpty)
+      'unresolvedExternalBaseWorks': [for (final n in unresolvedExternalBaseWorks) n.toJson()],
+    'matchedInstalledIds': installedIds(),
+    'scopeDisclaimer': scopeDisclaimer,
+  };
 }

@@ -13,6 +13,7 @@ import '../parts/offers.dart';
 import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../words/words.dart';
+import 'search_all_page.dart';
 import 'terminology_page.dart';
 
 /// Opens the page of the work that [info] is a text of.
@@ -403,7 +404,8 @@ class _ScholarlyAuthorityStrip extends StatelessWidget {
   }
 }
 
-/// Reviewed, citable translation and reception links for a canonical work (`SCH-10`).
+/// Reviewed, citable directional base-work ↔ derivative ↔ translation links
+/// with one-tap CAT-07 search-scope creation (`SCH-10` / `CAT-06`).
 class _ReceptionLinksSection extends StatelessWidget {
   const _ReceptionLinksSection({required this.workId, required this.links});
 
@@ -413,7 +415,10 @@ class _ReceptionLinksSection extends StatelessWidget {
   String _relationLabel(ReceptionRelationKind relation) => switch (relation) {
     ReceptionRelationKind.translation => tr('Translation'),
     ReceptionRelationKind.commentary => tr('Commentary'),
+    ReceptionRelationKind.gloss => tr('Gloss'),
     ReceptionRelationKind.abridgement => tr('Abridgement'),
+    ReceptionRelationKind.verseAdaptation => tr('Verse adaptation'),
+    ReceptionRelationKind.continuation => tr('Continuation'),
     ReceptionRelationKind.quotation => tr('Quotation'),
     ReceptionRelationKind.refutation => tr('Refutation'),
     ReceptionRelationKind.reception => tr('Reception'),
@@ -425,12 +430,110 @@ class _ReceptionLinksSection extends StatelessWidget {
     ReceptionReviewStatus.candidate => tr('Candidate'),
   };
 
-  String _workLabel(String id) => lookupScholarlyWork(id)?.preferredTitle ?? id;
+  Widget _nodeTile(BuildContext context, WorkRelationNode node, {required bool showDivider}) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    final link = node.link;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (showDivider) const Divider(height: 14),
+        Wrap(
+          spacing: 6,
+          runSpacing: 4,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+              decoration: BoxDecoration(
+                color: scheme.secondaryContainer,
+                borderRadius: BorderRadius.circular(6),
+              ),
+              child: Text(
+                _relationLabel(link.relation),
+                style: textTheme.labelSmall?.copyWith(color: scheme.onSecondaryContainer),
+              ),
+            ),
+            Text(
+              _statusLabel(link.status),
+              style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            if (node.isExternalUnresolved)
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                decoration: BoxDecoration(
+                  color: scheme.surfaceContainerHighest,
+                  borderRadius: BorderRadius.circular(6),
+                ),
+                child: Text(
+                  tr('External / unresolved'),
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ),
+            Text(
+              '${link.sourceLanguage} → ${link.targetLanguage}',
+              style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            if (link.agent.isNotEmpty)
+              Text(
+                link.date.isEmpty ? link.agent : '${link.agent} (${link.date})',
+                style: textTheme.bodySmall,
+              ),
+          ],
+        ),
+        if (link.sourceWorkId != link.targetWorkId)
+          Padding(
+            padding: const EdgeInsets.only(top: 3),
+            child: Text(
+              node.direction == WorkLinkDirection.baseWork
+                  ? '← ${node.relatedTitle}'
+                  : '→ ${node.relatedTitle}',
+              style: textTheme.bodyMedium,
+            ),
+          ),
+        if (link.evidence.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(link.evidence, style: textTheme.bodySmall),
+          ),
+        if (link.citation.isNotEmpty)
+          Padding(
+            padding: const EdgeInsets.only(top: 2),
+            child: Text(
+              link.citation,
+              style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _groupBlock(BuildContext context, String heading, List<WorkRelationNode> nodes) {
+    if (nodes.isEmpty) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Padding(
+      padding: const EdgeInsets.only(top: 8),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(heading, style: textTheme.labelMedium?.copyWith(color: scheme.onSurfaceVariant)),
+          const SizedBox(height: 4),
+          for (final (idx, node) in nodes.indexed) _nodeTile(context, node, showDivider: idx > 0),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
+    final shelf = ShelfScope.maybeOf(context);
+    final graph = ReceptionGraph(links: links);
+    final view = graph.relationsFor(workId, installed: shelf?.packs ?? const []);
+    final relatedInstalled = view.installedIds();
+
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
       decoration: BoxDecoration(
@@ -441,72 +544,48 @@ class _ReceptionLinksSection extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(
-            tr('Translation and reception'),
-            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                tr('Translation and reception'),
+                style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+              ),
+              if (shelf != null && relatedInstalled.isNotEmpty)
+                ActionChip(
+                  key: const ValueKey('search-related-scope'),
+                  visualDensity: VisualDensity.compact,
+                  avatar: const Icon(Icons.saved_search, size: 16),
+                  label: Text(tr('Search related texts')),
+                  onPressed: () async {
+                    final scope = view.toSearchScope(installed: shelf.packs);
+                    final persisted = await shelf.upsertSearchScope(scope);
+                    if (!context.mounted) return;
+                    await Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SearchAllPage(initialScopeId: persisted.id),
+                      ),
+                    );
+                  },
+                ),
+            ],
           ),
-          const SizedBox(height: 6),
-          for (final (idx, link) in links.indexed) ...[
-            if (idx > 0) const Divider(height: 14),
-            Wrap(
-              spacing: 6,
-              runSpacing: 4,
-              crossAxisAlignment: WrapCrossAlignment.center,
-              children: [
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: scheme.secondaryContainer,
-                    borderRadius: BorderRadius.circular(6),
-                  ),
-                  child: Text(
-                    _relationLabel(link.relation),
-                    style: textTheme.labelSmall?.copyWith(color: scheme.onSecondaryContainer),
-                  ),
-                ),
-                Text(
-                  _statusLabel(link.status),
-                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-                Text(
-                  '${link.sourceLanguage} → ${link.targetLanguage}',
-                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-                if (link.agent.isNotEmpty)
-                  Text(
-                    link.date.isEmpty ? link.agent : '${link.agent} (${link.date})',
-                    style: textTheme.bodySmall,
-                  ),
-              ],
+          if (shelf != null && relatedInstalled.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 2),
+              child: Text(
+                tr('Search scope only — does not assert alignment, authorship, or dependence.'),
+                style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+              ),
             ),
-            if (link.sourceWorkId != link.targetWorkId)
-              Padding(
-                padding: const EdgeInsets.only(top: 3),
-                child: Text(
-                  link.sourceWorkId == workId
-                      ? '→ ${_workLabel(link.targetWorkId)}'
-                      : '← ${_workLabel(link.sourceWorkId)}',
-                  style: textTheme.bodyMedium,
-                ),
-              ),
-            if (link.evidence.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(link.evidence, style: textTheme.bodySmall),
-              ),
-            if (link.citation.isNotEmpty)
-              Padding(
-                padding: const EdgeInsets.only(top: 2),
-                child: Text(
-                  link.citation,
-                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
-                ),
-              ),
-          ],
+          _groupBlock(context, tr('Base works'), view.baseWorks),
+          _groupBlock(context, tr('Derivatives'), view.derivatives),
+          _groupBlock(context, tr('Translations'), view.translations),
           Builder(
             builder: (context) {
-              final concordance =
-                  ShelfScope.maybeOf(context)?.terminology ?? TerminologyConcordance();
+              final concordance = shelf?.terminology ?? TerminologyConcordance();
               final bridge = ReceptionGraph().traceTerminology(workId, concordance, limit: 6);
               if (bridge.languages.length < 2 || bridge.concepts.isEmpty) {
                 return const SizedBox.shrink();
