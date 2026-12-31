@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Crisp Diacritics `Polytonic Gentium 6.108` & `FOLIO-LATIN-031`.**
+  - Pinned `Polytonic Gentium 6.108` (`31dcf62c...` from `CrispStrobe/crisp-diacritics` `e8c1b9d7`) alongside `Niqqud Noto 2.008`, `Crisp Tashkeel Prose 0.200`, and `Crisp Arud 1.001` in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart) with SHA-256 verification and corrupted-cache recovery (tested in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart)).
+  - Completed **`FOLIO-LATIN-031`**: guarded [`latinQuantityForm`](../packages/folio_core/lib/src/latin_quantity.dart) against vowels followed by Unicode combining marks (e.g. NFD `vita\u0304`, `vita\u0301`, `vita\u0306`, `a\u0304`, `a\u0301`) and added reversible-edit contract tests in [`latin_pipeline_test.dart`](../packages/folio_core/test/latin_pipeline_test.dart) matching `crisp_diacritics.latinMarkChanges` / `reverseLatinMarkChanges` (706/706 `folio_core` tests passing).
+
 - **CAT-05 Citation styles and explicit page evidence.**
   - Extended [`edition_citation.dart`](../packages/folio_core/lib/src/edition_citation.dart) with
     `CitationStyle` (`chicagoNote`, `chicagoBibliography`, `mlaInText`, `mlaWorksCited`),
