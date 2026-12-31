@@ -117,6 +117,9 @@ class ArabicNlpInput {
   late final String input;
   final _original = <int, int>{0: 0};
 
+  /// Translate edition word boundaries for a prediction without vowel marks.
+  Map<int, int> get modelOffsets => {for (final e in _original.entries) e.value: e.key};
+
   /// Keep model spelling explicit and revalidate the complete source ranges.
   Json restore(Json document) {
     _validate(input, document);
@@ -159,6 +162,31 @@ Iterable<({int start, int end, int from, int to})> editionWordSpans(Pack pack, i
     if (byte > start) yield (start: start, end: byte, from: from, to: to);
     byte += utf8.encode(gap.value(to - 1)).length;
   }
+}
+
+/// The worker decodes candidate JSON off the UI thread. Only submit entire,
+/// unpointed, unedited words. Missing spans break the worker's context.
+String? arabicRankInput(Pack pack, int passage, {ArabicNlpInput? input}) {
+  final layer = pack.layer('camelCandidates');
+  if (layer == null || pack.info.language != 'ar') return null;
+  final offsets = input?.modelOffsets;
+  final text = pack.layer('text')!;
+  final rows = <List<Object>>[];
+  final letters = RegExp(r'^[ء-غف-ي]+$');
+  var size = 0;
+  for (final span in editionWordSpans(pack, passage)) {
+    if (span.to != span.from + 1) continue;
+    final word = text.value(span.from);
+    if (!letters.hasMatch(word) || AddedMarks.of(pack, span.from)?.chosen == true) continue;
+    final raw = layer.value(span.from);
+    if (raw.isEmpty || raw.length > 128 * 1024) continue;
+    size += raw.length;
+    if (size > 4 * 1024 * 1024) return null;
+    final start = offsets == null ? span.start : offsets[span.start];
+    final end = offsets == null ? span.end : offsets[span.end];
+    if (start != null && end != null) rows.add([start, end, word, raw]);
+  }
+  return rows.isEmpty ? null : jsonEncode(rows);
 }
 
 /// Never transfer a token's analysis to a different edition, a partial

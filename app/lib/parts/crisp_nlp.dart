@@ -282,7 +282,14 @@ class _PredictionState extends State<_Prediction> {
         await shelf.getModel(model, cancel: cancel);
       }
       cancel.throwIfCancelled();
-      final result = await shelf.predictPassage(model, input?.input ?? text, cancel);
+      final result = await shelf.predictPassage(
+        model,
+        input?.input ?? text,
+        cancel,
+        book: widget.source.pack,
+        passage: widget.source.passage,
+        input: input,
+      );
       cancel.throwIfCancelled();
       final document = {...(input?.restore(result) ?? result), 'model': model.id};
       if (widget.source.pack case final book?) {

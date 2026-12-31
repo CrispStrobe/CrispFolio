@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:crispfolio/data/build.dart' show ArabicEditionPredictor;
 import 'package:crispfolio/data/model_catalogue.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
@@ -66,7 +67,61 @@ class _ArabicBrowserModels extends FakeModels {
   }
 }
 
+class _RankedArabic extends _ArabicBrowserModels implements ArabicEditionPredictor {
+  @override
+  Future<Json> predictArabic(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel,
+    String candidates,
+  ) async {
+    expect((jsonDecode(candidates) as List).length, 2);
+    final doc = await predictPassage(model, text, cancel);
+    (doc['tokens'] as List).last['editionRank'] = [1, 'prepositional-case'];
+    return doc;
+  }
+}
+
 void main() {
+  testWidgets('sentence and word panels share only the matched live reading until hidden', (
+    tester,
+  ) async {
+    final layer = {
+      'camelCandidates': jsonEncode([
+        {'diac': 'الحَقُّ', 'pos': 'noun', 'cas': 'n'},
+        {'diac': 'الحَقِّ', 'pos': 'noun', 'cas': 'g'},
+      ]),
+    };
+    final pack = Pack.open(
+      (PackBuilder(info('context', 'ar', 'plain'))
+            ..passage('1.8')
+            ..token('الحق', after: ' ', layers: layer)
+            ..token('الحق', after: '', layers: layer))
+          .build(),
+    );
+    final shelf = await shelfWith([], models: _RankedArabic());
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: SingleChildScrollView(child: PassageNlp(pack, 0, selectedToken: 1))),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.textContaining('Download CrispNLP v3'));
+    await tester.pumpAndSettle();
+    await tapVisible(tester, find.text('Study this sentence'));
+    await tester.pumpAndSettle();
+    expect(shelf.liveArabicReading(pack, 0, 0), isNull);
+    expect(shelf.liveArabicReading(pack, 0, 1), isNotNull);
+    expect(find.text('الحَقِّ'), findsOneWidget);
+    await tapVisible(tester, find.text('Hide syntax'));
+    await tester.pumpAndSettle();
+    expect(shelf.liveArabicReading(pack, 0, 1), isNull);
+    expect(find.text('الحَقِّ'), findsNothing);
+  });
+
   testWidgets('the ranked reading of منها shows both parts despite competing nouns', (
     tester,
   ) async {

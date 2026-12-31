@@ -405,9 +405,10 @@ List<Json> decodeArabicCandidates(String raw) {
 ({String? form, ArabicPronounAnalysis? split, String? mood, Json? reading}) arabicReadingPreview(
   Pack pack,
   int token,
-  List<Json> forms,
-) {
-  final ranked = arabicCandidates(pack, token, forms, modern: false);
+  List<Json> forms, {
+  String? live,
+}) {
+  final ranked = arabicCandidates(pack, token, forms, modern: false, live: live);
   final reading = _firstArabicReading(
     pack.layer('text')!.value(token),
     ranked.candidates,
@@ -1059,6 +1060,7 @@ int _constructIndex(String source, List<Json> forms, Json top) {
   int token,
   List<Json> stored, {
   required bool modern,
+  String? live,
 }) {
   final candidates = stored.toList();
   final canRank = _canRankArabic(candidates);
@@ -1069,11 +1071,16 @@ int _constructIndex(String source, List<Json> forms, Json top) {
     });
   }
   final chosen = AddedMarks.of(pack, token)?.chosen == true ? shownWholeWord(pack, token) : null;
-  final cached = canRank && !modern && chosen == null
-      ? _cachedClassical(pack, token, candidates)
+  final suggestion = !modern && chosen == null && live != null
+      ? _cachedClassical(pack, token, candidates, live)
+      : -1;
+  final cached = canRank && !modern && chosen == null && suggestion < 0
+      ? _cachedClassical(pack, token, candidates, pack.layer(classicalLayer)?.value(token))
       : -1;
   final selected = chosen != null
       ? candidates.indexWhere((c) => c['diac'] == chosen)
+      : suggestion >= 0
+      ? suggestion
       : cached >= 0
       ? cached
       : canRank && !modern

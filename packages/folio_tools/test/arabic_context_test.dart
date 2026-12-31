@@ -104,6 +104,45 @@ void main() {
     expect(first(cached(p, '{'), 1)['diac'], 'بَلْدَةٌ');
   });
 
+  test('live ranks respect exact edition occurrences and preserve the original order', () {
+    final pack = _phrase([inside, town, town]);
+    final span = editionWordSpans(pack, 0).last;
+    Json doc(int end, int index) => {
+      'text': pack.passageText(0),
+      'tokens': [
+        {
+          'start': span.start,
+          'end': end,
+          'text': town.$1,
+          'editionRank': [index, 'prepositional-case'],
+        },
+      ],
+    };
+    final hints = arabicEditionSuggestions(pack, 0, doc(span.end, 2));
+    expect(hints.keys, [2]);
+    final stored = decodeArabicCandidates(pack.layer('camelCandidates')!.value(2));
+    expect(arabicReadingPreview(pack, 2, stored, live: hints[2]).form, 'بَلْدَةٍ');
+    expect(
+      arabicCandidates(pack, 2, stored, live: hints[2], modern: true).candidates.first['diac'],
+      'بَلْدَةٌ',
+    );
+    expect(arabicEditionSuggestions(pack, 0, doc(span.end - 2, 2)), isEmpty);
+    expect(arabicEditionSuggestions(pack, 0, doc(span.end, 99)), isEmpty);
+    final edited = Pack.open(withReading(pack, [2], 'بَلْدَةِ'));
+    expect(arabicEditionSuggestions(edited, 0, doc(span.end, 2)), isEmpty);
+    expect(arabicReadingPreview(edited, 2, stored, live: hints[2]).form, 'بَلْدَةِ');
+    expect(stored.first['diac'], 'بَلْدَةٌ');
+  });
+
+  test('unpointed prediction remaps byte offsets and skips words with source marks', () {
+    final pack = _phrase([('فِي', inside.$2), town]);
+    final input = ArabicNlpInput(pack.passageText(0));
+    final rows = jsonDecode(arabicRankInput(pack, 0, input: input)!) as List;
+    expect(rows.single.take(3), [5, 13, 'بلدة']);
+    final edited = Pack.open(withReading(pack, [1], 'بَلْدَةِ'));
+    expect(arabicRankInput(edited, 0), isNull);
+  });
+
   test('nested genitives require a governor and respect selected tanwin', () {
     const book = (
       'كتاب',

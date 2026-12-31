@@ -82,6 +82,7 @@ class _ArabicWordsState extends State<_ArabicWords> {
     final theme = Theme.of(context);
     final arabic = readingStyle(context, book.info.language, 19);
     final candidates = book.layer('camelCandidates');
+    final shelf = ShelfScope.of(context);
     Widget row(int i) {
       final span = _spans[i];
       final active = selected != null && selected >= span.from && selected < span.to;
@@ -90,7 +91,12 @@ class _ArabicWordsState extends State<_ArabicWords> {
       final forms = raw == null || raw.isEmpty ? null : decodeArabicCandidates(raw);
       final source = book.layer('text')!.value(span.from);
       final evidence = forms == null ? null : arabicCandidateEvidence(source, forms);
-      final preview = forms == null ? null : arabicReadingPreview(book, span.from, forms);
+      final live = index == null
+          ? null
+          : shelf.liveArabicReading(book, widget.source.passage!, span.from);
+      final preview = forms == null
+          ? null
+          : arabicReadingPreview(book, span.from, forms, live: live);
       final split = preview?.split;
       final grammar = preview?.reading == null
           ? ''
@@ -118,7 +124,10 @@ class _ArabicWordsState extends State<_ArabicWords> {
                       Text('${i + 1}', style: theme.textTheme.labelSmall),
                       if (preview?.form case final form?
                           when form != shown || split != null || grammar.isNotEmpty) ...[
-                        Text(tr('CAMeL Morph readings'), style: theme.textTheme.labelSmall),
+                        Text(
+                          [tr('CAMeL Morph readings'), if (live != null) 'CrispNLP'].join(' · '),
+                          style: theme.textTheme.labelSmall,
+                        ),
                         if (split != null)
                           ArabicPronounDetails(split)
                         else if (form != shown)
