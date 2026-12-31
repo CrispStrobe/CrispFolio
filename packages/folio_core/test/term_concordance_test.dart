@@ -423,8 +423,8 @@ void main() {
     }
     expect(withSanskrit, greaterThanOrEqualTo(96));
 
-    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, and Indian traditions.
-    expect(concordance.concepts.length, greaterThanOrEqualTo(140));
+    // Spot-check newly added concepts across Stoic, Kalām, Mystical/Kabbalistic, Porphyrian, Semantics, Scholastic, and Indian traditions.
+    expect(concordance.concepts.length, greaterThanOrEqualTo(160));
     expect(concordance.lookup('haecceitas').map((c) => c.id), contains('individuation-haecceitas'));
     expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
     expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
@@ -458,6 +458,14 @@ void main() {
     expect(concordance.lookup('माया').map((c) => c.id), contains('illusion-maya'));
     expect(concordance.lookup('ब्रह्मन्').map((c) => c.id), contains('absolute-brahman'));
     expect(concordance.lookup('दुःख').map((c) => c.id), contains('suffering-duhkha'));
+    expect(concordance.lookup('שיתוף השם').map((c) => c.id), contains('equivocation-homonymia'));
+    expect(concordance.lookup('univocatio').map((c) => c.id), contains('univocity-synonymia'));
+    expect(concordance.lookup('الكون').map((c) => c.id), contains('generation-genesis'));
+    expect(concordance.lookup('الفساد').map((c) => c.id), contains('corruption-phthora'));
+    expect(concordance.lookup('المزاج').map((c) => c.id), contains('mixture-mixis'));
+    expect(concordance.lookup('التكليف').map((c) => c.id), contains('commandment-entole'));
+    expect(concordance.lookup('श्रुति').map((c) => c.id), contains('revelation-apokalypsis'));
+    expect(concordance.lookup('Menschenwürde').map((c) => c.id), contains('dignity-dignitas'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -475,7 +483,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'suffering-duhkha');
+    expect(fromJson.last.id, 'dignity-dignitas');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
