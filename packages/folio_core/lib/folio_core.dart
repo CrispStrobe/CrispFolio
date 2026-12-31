@@ -123,3 +123,4 @@ export 'src/catalogue_facets.dart';
 export 'src/catalogue_facet_pilot.dart';
 export 'src/search_scopes.dart';
 export 'src/arabic_names.dart';
+export 'src/search_export.dart';
