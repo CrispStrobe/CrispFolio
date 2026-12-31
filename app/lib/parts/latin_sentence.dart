@@ -285,16 +285,32 @@ class _LatinSentenceState extends State<_LatinSentence> {
     }
     final rows = <Widget>[];
     final article = _glosses ? ShelfScope.of(context).packById('lewis-short') : null;
-    if (article != null) {
+    if (_glosses) {
       var byte = utf8.encode(span.lead).length;
       final targets = <Json>[];
       for (var t = span.from; t < span.to; t++) {
         final word = words.value(t);
         final end = byte + utf8.encode(word).length;
         final supplied = _pack.layer('lemma')?.value(t) ?? '';
-        final lemmas = _candidates(t).map((r) => r.lemma).toSet();
+        final readings = _candidates(t);
+        final lemmas = readings.map((r) => r.lemma).toSet();
+        final editionPos = _pack.layer('pos')?.value(t) ?? '';
+        final pos =
+            _chosen[t]?.pos ??
+            (editionPos.isNotEmpty ? editionPos : readings.map((r) => r.pos).toSet().singleOrNull);
+        final upos =
+            const {
+              'verb': 'VERB',
+              'noun': 'NOUN',
+              'adj': 'ADJ',
+              'adv': 'ADV',
+              'name': 'PROPN',
+              'prep': 'ADP',
+            }[pos?.toLowerCase()] ??
+            pos?.toUpperCase();
         final lemma = _chosen[t]?.lemma ?? (supplied.isNotEmpty ? supplied : lemmas.singleOrNull);
         if (lemma != null &&
+            upos != "PROPN" &&
             !_meanings.containsKey(t) &&
             (_pack.layer('gloss')?.value(t) ?? '').isEmpty &&
             RegExp(r'^\p{L}+$', unicode: true).hasMatch(word) &&
@@ -305,6 +321,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
             'text': word,
             'lemma': lemma,
             'position': t - span.from + 1,
+            'pos': ?upos,
           });
         }
         byte = end + utf8.encode(after.value(t)).length;

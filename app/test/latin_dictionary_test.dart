@@ -1,16 +1,43 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:crispfolio/parts/latin_dictionary.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart' show CachingAssetBundle, rootBundle;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
 import 'support.dart';
 
+// Browser widget tests do not serve the application bundle. Only substitute
+// this XML, leaving all other asset requests on the normal Flutter path.
+class _Sample extends CachingAssetBundle {
+  @override
+  Future<ByteData> load(String key) async {
+    if (key != 'assets/georges-1843-sample.xml') return rootBundle.load(key);
+    const source = String.fromEnvironment('GEORGES_SAMPLE_BASE64');
+    final content = source.isEmpty
+        ? utf8.encode(
+            '<TEI><entry><form><orth>creo</orth></form><sense><def>hervorbringen, erschaffen</def></sense></entry></TEI>',
+          )
+        : base64Decode(source);
+    return ByteData.sublistView(content);
+  }
+}
+
 void main() {
   testWidgets('install ETH excerpts from creavit without closing the word', (tester) async {
     final shelf = await shelfWith([
       importVerseLines('In principio creavit Deus.', 'GEN 1:1', info('vulgata', 'la', 'bible')),
     ], forStore: true);
-    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await show(
+      tester,
+      shelf,
+      desktop,
+      route: '/read/vulgata/GEN.1.1',
+      assets: kIsWeb ? _Sample() : null,
+    );
     await tapWord(tester, 'creavit');
     await tapVisible(tester, find.byTooltip('Download Latin dictionary').first);
     await tapVisible(tester, find.text('Georges 1843 · Latin–German (selected entries)'));

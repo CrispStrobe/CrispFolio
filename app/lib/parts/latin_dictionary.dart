@@ -1,6 +1,5 @@
-import 'package:flutter/services.dart' show rootBundle;
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, importTeiDictionary;
+import 'package:folio_import/folio_import.dart' show catalogue, importTeiDictionary;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -11,8 +10,8 @@ import '../words/words.dart';
 import 'offers.dart';
 
 const _sampleId = 'georges-1843-sample';
-Future<void> _installSample(Shelf shelf) async {
-  final xml = await rootBundle.loadString('assets/georges-1843-sample.xml');
+Future<void> _installSample(Shelf shelf, AssetBundle assets) async {
+  final xml = await assets.loadString('assets/georges-1843-sample.xml');
   final dictionary = importTeiDictionary(
     xml,
     PackInfo(
@@ -71,7 +70,7 @@ class LatinDictionaryDownloads extends StatelessWidget {
         onSelected: (id) async {
           if (id == _sampleId) {
             try {
-              await _installSample(shelf);
+              await _installSample(shelf, DefaultAssetBundle.of(context));
             } catch (error) {
               shelf.notices.say(error.toString(), kind: NoticeKind.error);
               return;

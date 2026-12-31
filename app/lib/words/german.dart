@@ -1536,6 +1536,12 @@ const german = {
       'Diesen Satz an das lokale Latin BERT senden (127.0.0.1)',
   'Check the local Latin BERT helper and Lewis & Short dictionary.':
       'Lokalen Latin-BERT-Dienst und Wörterbuch von Lewis & Short prüfen.',
+  'Latin BERT suggestions · Georges 1843': 'Vorschläge von Latin BERT · Georges 1843',
+  'Other meanings · {0}': 'Weitere Bedeutungen · {0}',
+  'Unverified OCR': 'Ungeprüfte Texterkennung',
+  'Cosine margin · {0}': 'Abstand der Kosinuswerte · {0}',
+  'Check the local Georges citation index and Latin BERT helper.':
+      'Lokalen Georges-Belegindex und Latin-BERT-Dienst prüfen.',
   'Show long vowels': 'Lange Vokale anzeigen',
   'Study this sentence': 'Diesen Satz untersuchen',
   'Previous sentence': 'Vorheriger Satz',

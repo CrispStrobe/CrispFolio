@@ -247,10 +247,7 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
     return out.result;
   }
 
-  return (
-    make,
-    {if (db.title case final t?) 'title': t, if (db.language case final l?) 'language': l},
-  );
+  return (make, {'title': ?db.title, 'language': ?db.language});
 }
 
 ImportResult importDictUnifier(Uint8List bytes, PackInfo info) {

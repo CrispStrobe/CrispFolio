@@ -1,0 +1,111 @@
+# Georges 1843 scan extraction
+
+Karl Ernst Georges, *Lateinisch-deutsches Handwörterbuch*, Leipzig, 1843.
+ETH-Bibliothek Zürich, Rar 45845, [DOI](https://doi.org/10.3931/e-rara-102286).
+[Volume I, A–J](https://www.e-rara.ch/zut/content/titleinfo/28179890) and
+[volume II, K–Z](https://www.e-rara.ch/zut/content/titleinfo/28180910)
+carry Public Domain Mark 1.0. Preserve this credit with derivatives.
+See the [source review](../docs/LEXICON_SOURCES.md) for reuse requests. This
+extraction is independent of later Georges editions and their databases.
+
+## Reproduce
+
+Use Python 3.11 or newer. From the repository root, save the two ALTO XML
+files outside the repository. The command creates a new file each time.
+Keep the originals for inspection and discard incomplete output on error.
+
+```sh
+dir="$(mktemp -d)"
+for id in 28179890 28180910
+do
+  curl -fL "https://www.e-rara.ch/zut/download/ftpack/alto/$id" -o "$dir/$id.xml"
+done
+python3 tool/georges1843.py "$dir" "$dir/entries.jsonl"
+python3 tool/georges1843.py "$dir" "$dir/ocr.jsonl" --ocr-only
+python3 tool/audit_georges1843.py "$dir/ocr.jsonl"
+python3 -m unittest discover -s tool -p test_georges1843.py
+```
+
+The importer verifies both SHA-256 pins, reads one page at a time, skips
+front and back matter, separates the two columns using their physical
+coordinates, estimates local indentation and recognizes grammar patterns.
+Running heads, marks protruding into the margin and broken words need care.
+OCR substitutions can create false lemmas or fuse adjacent articles. The
+parser keeps unknown grammar as X and treats extracted meanings and phrases
+before author abbreviations as candidates. It cannot reliably identify all
+languages in mixed German and Latin text.
+
+## Records and corrections
+
+Each JSON line records a volume and ALTO line based ID, head, lookup lemma,
+part of speech, grammar, IIIF canvas URI and an array of senses. Each sense
+has a local ID, label, German definition, example snippets and review flag.
+The ordinal suffix belongs only to this extraction. Rebuild any dependent
+index after changing the reviews, source or extractor. Never infer a
+Lewis & Short section from these labels.
+
+The field `ocr` preserves line breaks in the reconstructed text, including
+hyphens. The original XML retains all discarded marks and ALTO metadata.
+Each `lines` item contains page ID, ALTO line ID, x, y, width and height in
+pixels. A line crossing the gutter has a .l or .r suffix. Retrieve an image
+using `https://www.e-rara.ch/i3f/v20/PAGE/X,Y,WIDTH,HEIGHT/full/0/default.jpg`.
+
+[Scan excerpts](data/georges1843_reviews.json) supply independent corrections.
+Each group identifies a scan region and SHA-256, with a second region where
+needed. Each article gives its inclusive line interval and a selection of
+short definitions and citations. These are abbreviated excerpts checked
+against the images by an AI agent. They have no human editorial sign-off.
+Punctuation, quantity marks, capitalisation and whitespace may be normalized.
+A selection can omit submeanings and continued text. The `explicit` map lists
+zero-based positions of snippets containing the Latin target for each label.
+
+Use only senses flagged `reviewed` for the experimental local helper. Each
+`citation_modes` array parallels the `citations` array. Use `explicit` for
+occurrence matching after verifying the form. A `fragment` can be a bare
+object with no verb, an abbreviation or a placeholder. Keep any expansion
+distinct from a quotation. A `candidate` has no scan check. Never expose
+raw candidates as verified translations or use them as gold labels.
+
+## Baseline
+
+With the supplied excerpts the importer produces 33,688 distinct article
+candidates (18,339 and 15,349), 63,646 sense rows and 54,454 snippets.
+Twelve article selections from eight pages contain 67 checked sense excerpts
+and 212 snippets. The JSONL SHA-256 is
+`2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33`.
+
+Before corrections the heuristic finds the exact start of 10 of those 12
+articles. Eight have both expected endpoints and nine have the expected
+folded lemma. Within matching articles the audit finds 36 of 67 German
+excerpts as normalized substrings and 54 of 212 snippets as whole normalized
+strings. The audit ignores accents, case, punctuation and spaces. These
+are diagnostic counts on deliberately selected examples. They do not measure
+corpus-wide recall, exclude false positives or establish correct assignment
+to individual senses. Keep the candidate corpus separate until an independent
+sample supports broader use.
+
+## Local import and contextual suggestions
+
+Use the generated JSONL directly with the [CrispNLP Georges helper](https://github.com/CrispStrobe/CrispEmbed/blob/d1da9d999cc28fd393c25d16c4d0d37dff6abe68/tools/nlp/GEORGES.md). This uses the shared WORDS morphology, trains local Latin BERT sense prototypes and keeps multilingual Lewis & Short alignment suggestions in a separate review file. With the helper running, open **Study this sentence → Glosses** and send the sentence to local Latin BERT. Choose **Georges 1843 (DE)** if Lewis & Short is also installed. The margin compares the two best mean cosine scores. A larger gap means the examples favored one sense more strongly. The reader does not replace the edition or the reader's own glosses.
+
+To read the scan excerpts independently of the model, import the following XML as a TEI dictionary with Latin headwords.
+
+```sh
+python3 tool/georges_tei.py "$dir/entries.jsonl" "$dir/Georges-1843.xml"
+```
+
+The default export has 12 articles. For local transcription work only, add --include-ocr and choose a different output filename. The experimental XML retains 33,595 records with a nonempty lemma and at least one sense. Labels distinguish unchecked OCR from scan excerpts in the reader, and source notes identify pages. Keep the full JSONL for geometry, omitted records, original text and correction history. These extracts and the independent [22-entry reading sample](georges1843/README.md) overlap. Their sense numbering is local to each selection.
+
+To exercise live integration from app/ with both indexes running and an unpacked Lewis & Short dictionary, run the following.
+
+```sh
+flutter test --dart-define=GEORGES_LIVE=true --dart-define=LATIN_LS_PACK=/path/to/lewis-short.folio test/local_bert_live_test.dart
+```
+
+The Chromium widget test accepts the re-encoded bundled XML through a test AssetBundle because the Flutter browser test server omits the application asset directory. Run from app/ with the shared browser.
+
+```sh
+CHROME_EXECUTABLE="$PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH" flutter test --platform chrome --no-pub --dart-define="GEORGES_SAMPLE_BASE64=$(base64 <assets/georges-1843-sample.xml | tr -d '\n')" test/latin_dictionary_test.dart test/latin_sentence_test.dart
+```
+
+The development run produced 176 candidate Lewis & Short links for 61 scan-checked Georges senses, including 22 links with a matching normalized quotation or fragment. With unchecked OCR included the review queue grew to 56,261 links for 27,486 sense records. These counts do not measure correctness. The default helper does not consume any of these links.

@@ -38,6 +38,12 @@ Finder _shown(String text) =>
     find.byWidgetPredicate((w) => w is PassageText && w.pack.text(w.from, w.to).startsWith(text));
 
 void main() {
+  test('a private dictionary does not request the remote editions of a book', () async {
+    final text = _plato('plato-grc', 'grc', 'τί').pack.info;
+    final dictionary = PackInfo.fromJson({...text.toJson(), 'references': 'lexicon'});
+    expect(await workWith(await shelfWith([]), dictionary), isNull);
+  });
+
   test('retry restores missing indexes in order, preserving successful and empty lists', () async {
     final sources = collectionsHere.take(3).toList();
     final calls = <Collection>[];
