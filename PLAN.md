@@ -19,6 +19,10 @@ Active, scoped work ahead for CrispFolio.
 
 ## Georges contextual German readings
 
+- [ ] Freeze a separate Latin contrast set across every current model lemma. Reject overlapping training contexts and measure suggestions, omissions and wrong senses by lemma.
+- [ ] Use shared inflection evidence to distinguish homographs before scoring. Compare against the frozen baseline and retain abstention where evidence conflicts.
+- [ ] Improve citation extraction across the two volumes using general rules. Measure gains against the existing scan excerpts and keep newly extracted candidates separate from default predictions.
+
 - [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
 - [ ] Measure contextual German suggestions and abstentions on unseen passages before expanding the default selection.
 
