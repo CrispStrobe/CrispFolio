@@ -390,3 +390,22 @@ misses had exact candidates. The follow-up gained 14 strict matches in those
 collections and two in Muslim. On the fresh prose it gained just one,
 بِهِ in Ibn Shaddād. No strict matches were lost. The prose became development
 data once these results were inspected.
+
+The [second run](construct_audit.tsv) compares the same baseline with
+[`e0eb153`](https://github.com/CrispStrobe/CrispEmbed/commit/e0eb15305ab2d337369ade35aa10ccdab5c6111b).
+It adds genitive chains after prepositions. Reproduce either TSV by using
+the indicated binaries with `--previous` and `--include-prose`.
+
+| Sample | Tokens | Exact candidate | Baseline | First run | Second run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Muslim | 145 | 121 | 70 | 72 | 72 |
+| al-Tirmidhī | 123 | 87 | 39 | 46 | 46 |
+| Abū Dāwūd | 133 | 110 | 62 | 69 | 69 |
+| Ibn Sīnā | 41 | 36 | 15 | 15 | 15 |
+| al-Ghazālī | 37 | 35 | 16 | 16 | 23 |
+| Ibn Shaddād | 36 | 29 | 15 | 16 | 16 |
+
+All seven additional gains occur in one excerpt used for development.
+In two further places the case improved but the reader still selected
+النَّفَسِ (breath) where the context calls for النَّفْسِ (soul).
+A new independent sample is needed to assess generalization.

@@ -11,6 +11,31 @@ class TransferTest(unittest.TestCase):
     def test_prose_sample(self):
         self.assertEqual([len(WORD.findall(text)) for _, text in prose()], [41, 37, 36])
 
+    def test_followup_replays(self):
+        def read(name):
+            with Path(__file__).with_name(name + "_audit.tsv").open(encoding="utf-8") as source:
+                return list(csv.DictReader(source, delimiter="\t"))
+
+        old = read("transfer")
+        first, final = read("prose"), read("construct")
+        expected = [(r["ref"], r["token"], r["edition"]) for r in old]
+        expected.extend((ref, str(i), word) for ref, text in prose()
+                        for i, word in enumerate(WORD.findall(text)))
+        for rows, gains in [(first, 17), (final, 24)]:
+            self.assertEqual([(r["ref"], r["token"], r["edition"]) for r in rows], expected)
+            self.assertEqual([r["previous"] for r in rows[:len(old)]], [r["revised"] for r in old])
+            self.assertEqual(sum(r["result"] == "gain" for r in rows), gains)
+            for r in rows:
+                before = key(r["previous"]) == key(r["edition"])
+                after = key(r["revised"]) == key(r["edition"])
+                self.assertFalse(before and not after)
+                self.assertEqual(r["result"] == "gain", after and not before)
+        for a, b in zip(first, final, strict=True):
+            self.assertEqual(a["previous"], b["previous"])
+            if a["revised"] != b["revised"]:
+                self.assertEqual(b["rule"], "prepositional-construct")
+                self.assertNotEqual(key(a["revised"]), key(a["edition"]))
+
     def test_inventory_is_explanatory_only(self):
         for a, b in [("هَذَا", "هَٰذَا"), ("هُمْ", "هُم"), ("صَلُّوا", "صَلُّواْ"),
                      ("ابْتَدَرَ", "اِبْتَدَرَ")]:

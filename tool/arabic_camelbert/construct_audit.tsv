@@ -1,0 +1,516 @@
+ref	token	edition	previous	revised	rule	result
+muslim/5/1426/0	0	شَغَلُونَا	شَغَّلُونَا	شَغَّلُونَا		ranking
+muslim/5/1426/0	1	عَنِ	عَنْ	عَنْ		coverage
+muslim/5/1426/0	2	الصَّلاَةِ	الصَّلَاةِ	الصَّلَاةِ	prepositional-case	match
+muslim/5/1426/0	3	الْوُسْطَى	الوُسْطَى	الوُسْطَى		match
+muslim/5/1426/0	4	صَلاَةِ	صَلَاةٌ	صَلَاةٌ		ranking
+muslim/5/1426/0	5	الْعَصْرِ	العَصْرُ	العَصْرُ		ranking
+muslim/5/1426/0	6	مَلأَ	مَلَأَ	مَلَأَ		coverage
+muslim/5/1426/0	7	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+muslim/5/1426/0	8	أَجْوَافَهُمْ	أَجْوَافُهُم	أَجْوَافُهُم		coverage
+muslim/5/1426/0	9	وَقُبُورَهُمْ	وَقُبُورُهُم	وَقُبُورُهُم		coverage
+muslim/5/1426/0	10	نَارًا	نَاراً	نَاراً		match
+muslim/5/1325/1	0	إِنَّ	إِنَّ	إِنَّ	emphatic-particle	match
+muslim/5/1325/1	1	الرَّجُلَ	الرَّجُلُ	الرَّجُلَ	accusative-subject	gain
+muslim/5/1325/1	2	إِذَا	إِذَا	إِذَا		match
+muslim/5/1325/1	3	غَرِمَ	غَرَّمَ	غَرَّمَ		ranking
+muslim/5/1325/1	4	حَدَّثَ	حَدَثٌ	حَدَثٌ		ranking
+muslim/5/1325/1	5	فَكَذَبَ	فَكِذْبٌ	فَكِذْبٌ		ranking
+muslim/5/1325/1	6	وَوَعَدَ	وُوعِدَ	وُوعِدَ		ranking
+muslim/5/1325/1	7	فَأَخْلَفَ	فَأَخْلَفَ	فَأَخْلَفَ		match
+muslim/6/1695/0	0	مَنْ	مَنٌّ	مَنٌّ		ranking
+muslim/6/1695/0	1	صَلَّى	صَلَّى	صَلَّى		match
+muslim/6/1695/0	2	فِي	فِي	فِي		match
+muslim/6/1695/0	3	يَوْمٍ	يَوْمٌ	يَوْمٌ		ranking
+muslim/6/1695/0	4	ثِنْتَىْ	ثُنَّتِي	ثُنَّتِي		coverage
+muslim/6/1695/0	5	عَشْرَةَ	عَشَرَةٌ	عَشَرَةٌ		ranking
+muslim/6/1695/0	6	سَجْدَةً	سَجْدَةٌ	سَجْدَةٌ		ranking
+muslim/6/1695/0	7	تَطَوُّعًا	تَطَوُّعاً	تَطَوُّعاً		match
+muslim/6/1695/0	8	بُنِيَ	بَنِيَّ	بَنِيَّ		ranking
+muslim/6/1695/0	9	لَهُ	لَهُ	لَهُ	attached-preposition	match
+muslim/6/1695/0	10	بَيْتٌ	بَيْتٌ	بَيْتٌ		match
+muslim/6/1695/0	11	فِي	فِي	فِي		match
+muslim/6/1695/0	12	الْجَنَّةِ	الجَنَّةِ	الجَنَّةِ	prepositional-case	match
+muslim/2/584/0	0	السَّلاَمُ	السَّلَامُ	السَّلَامُ		match
+muslim/2/584/0	1	عَلَيْكُمْ	عَلِيُّكُم	عَلَيْكُم	attached-preposition	coverage
+muslim/2/584/0	2	دَارَ	دَارٌ	دَارٌ		ranking
+muslim/2/584/0	3	قَوْمٍ	قَوْمٌ	قَوْمٌ		ranking
+muslim/2/584/0	4	مُؤْمِنِينَ	مُؤَمَّنَيْنِ	مُؤَمَّنَيْنِ		ranking
+muslim/2/584/0	5	وَإِنَّا	وَإِنَّا	وَإِنَّا		match
+muslim/2/584/0	6	إِنْ	إِنْ	إِنْ		match
+muslim/2/584/0	7	شَاءَ	شَاءَ	شَاءَ		match
+muslim/2/584/0	8	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+muslim/2/584/0	9	بِكُمْ	بَكَمٌ	بِكُم	attached-preposition	coverage
+muslim/2/584/0	10	لاَحِقُونَ	لَاحِقُونَ	لَاحِقُونَ		match
+muslim/2/584/0	11	وَدِدْتُ	وَدِدْتُ	وَدِدْتُ		match
+muslim/2/584/0	12	أَنَّا	أَنَا	أَنَا		ranking
+muslim/2/584/0	13	قَدْ	قَدٌّ	قَدٌّ		ranking
+muslim/2/584/0	14	رَأَيْنَا	رَأْيُنَا	رَأْيُنَا		ranking
+muslim/2/584/0	15	إِخْوَانَنَا	إِخْوَانُنَا	إِخْوَانُنَا		ranking
+muslim/4/1102/0	0	اعْتَدِلُوا	اِعْتَدَلُواْ	اِعْتَدَلُواْ		coverage
+muslim/4/1102/0	1	فِي	فِي	فِي		match
+muslim/4/1102/0	2	السُّجُودِ	السُّجُودِ	السُّجُودِ	prepositional-case	match
+muslim/4/1102/0	3	وَلاَ	وَلَا	وَلَا		match
+muslim/4/1102/0	4	يَبْسُطْ	يَبْسُطُ	يَبْسُطُ		ranking
+muslim/4/1102/0	5	أَحَدُكُمْ	أَحَدُكُم	أَحَدُكُم		coverage
+muslim/4/1102/0	6	ذِرَاعَيْهِ	ذِرَاعَيْهِ	ذِرَاعَيْهِ		match
+muslim/4/1102/0	7	انْبِسَاطَ	اِنْبِسَاطٌ	اِنْبِسَاطٌ		coverage
+muslim/4/1102/0	8	الْكَلْبِ	الكَلَبُ	الكَلَبُ		ranking
+muslim/2/535/0	0	لاَ	لَا	لَا		match
+muslim/2/535/0	1	تُقْبَلُ	تَقَبَّلَ	تَقَبَّلَ		ranking
+muslim/2/535/0	2	صَلاَةٌ	صَلَاةٌ	صَلَاةٌ		match
+muslim/2/535/0	3	بِغَيْرِ	بِغَيْرٍ	بِغَيْرٍ		ranking
+muslim/2/535/0	4	طُهُورٍ	طَهُورٌ	طَهُورٌ		coverage
+muslim/2/535/0	5	وَلاَ	وَلَا	وَلَا		match
+muslim/2/535/0	6	صَدَقَةٌ	صَدَقَةٌ	صَدَقَةٌ		match
+muslim/2/535/0	7	مِنْ	مِنْ	مِنْ		match
+muslim/2/535/0	8	غُلُولٍ	غُلُولٍ	غُلُولٍ	prepositional-case	match
+muslim/5/1485/0	0	لَقَدْ	لِقَدٍّ	لِقَدٍّ		ranking
+muslim/5/1485/0	1	هَمَمْتُ	هَمَمْتُ	هَمَمْتُ		match
+muslim/5/1485/0	2	أَنْ	أَنَّ	أَنَّ		ranking
+muslim/5/1485/0	3	آمُرَ	آمِرٌ	آمِرٌ		ranking
+muslim/5/1485/0	4	رَجُلاً	رَجُلاً	رَجُلاً		match
+muslim/5/1485/0	5	يُصَلِّي	يَصْلِي	يَصْلِي		ranking
+muslim/5/1485/0	6	بِالنَّاسِ	بِالنَّاسِ	بِالنَّاسِ		match
+muslim/5/1485/0	7	ثُمَّ	ثُمَّ	ثُمَّ		match
+muslim/5/1485/0	8	أُحَرِّقَ	أَحْرَقَ	أَحْرَقَ		ranking
+muslim/5/1485/0	9	عَلَى	عَلَى	عَلَى		match
+muslim/5/1485/0	10	رِجَالٍ	رِجَالٍ	رِجَالٍ	prepositional-case	match
+muslim/5/1485/0	11	يَتَخَلَّفُونَ	يَتَخَلَّفُونَ	يَتَخَلَّفُونَ		match
+muslim/5/1485/0	12	عَنِ	عَنْ	عَنْ		coverage
+muslim/5/1485/0	13	الْجُمُعَةِ	الجُمْعَةِ	الجُمْعَةِ	prepositional-case	coverage
+muslim/5/1485/0	14	بُيُوتَهُمْ	بُيُوتُهُم	بُيُوتُهُم		coverage
+muslim/6/1862/0	0	الْمَاهِرُ	المَاهِرُ	المَاهِرُ		match
+muslim/6/1862/0	1	بِالْقُرْآنِ	بِالقُرْآنِ	بِالقُرْآنِ		match
+muslim/6/1862/0	2	مَعَ	مَعَ	مَعَ	adverbial	match
+muslim/6/1862/0	3	السَّفَرَةِ	السَّفْرَةِ	السَّفْرَةِ	adverbial-complement	coverage
+muslim/6/1862/0	4	الْكِرَامِ	الكِرَامُ	الكِرَامُ		ranking
+muslim/6/1862/0	5	الْبَرَرَةِ	البَرَرَةُ	البَرَرَةُ		ranking
+muslim/6/1862/0	6	وَالَّذِي	وَالَّذِي	وَالَّذِي	definite-relative	match
+muslim/6/1862/0	7	يَقْرَأُ	يَقْرَأُ	يَقْرَأُ		match
+muslim/6/1862/0	8	الْقُرْآنَ	القُرْآنُ	القُرْآنُ		ranking
+muslim/6/1862/0	9	وَيَتَتَعْتَعُ				coverage
+muslim/6/1862/0	10	فِيهِ	فِيهِ	فِيهِ	attached-preposition	match
+muslim/6/1862/0	11	وَهُوَ	وَهُوَ	وَهُوَ	conjoined-pronoun	match
+muslim/6/1862/0	12	عَلَيْهِ	عَلَيْهِ	عَلَيْهِ	attached-preposition	match
+muslim/6/1862/0	13	شَاقٌّ	شَاقٌّ	شَاقٌّ		match
+muslim/6/1862/0	14	لَهُ	لَهُ	لَهُ	attached-preposition	match
+muslim/6/1862/0	15	أَجْرَانِ	أَجْرَانِ	أَجْرَانِ		match
+muslim/6/1857/0	0	اقْرَأْ	اِقْرَأْ	اِقْرَأْ		coverage
+muslim/6/1857/0	1	فُلاَنُ	فَلَّانِ	فَلَّانِ		ranking
+muslim/6/1857/0	2	فَإِنَّهَا	فَإِنَّهَا	فَإِنَّهَا		match
+muslim/6/1857/0	3	السَّكِينَةُ	السَّكِينَةُ	السَّكِينَةُ		match
+muslim/6/1857/0	4	تَنَزَّلَتْ	تَنَزَّلْتُ	تَنَزَّلْتُ		ranking
+muslim/6/1857/0	5	عِنْدَ	عِنْدٌ	عِنْدٌ		ranking
+muslim/6/1857/0	6	الْقُرْآنِ	القُرْآنُ	القُرْآنُ		ranking
+muslim/6/1857/0	7	أَوْ	أَوْ	أَوْ		match
+muslim/6/1857/0	8	تَنَزَّلَتْ	تَنَزَّلْتُ	تَنَزَّلْتُ		ranking
+muslim/6/1857/0	9	لِلْقُرْآنِ	لِلقُرْآنِ	لِلقُرْآنِ		match
+muslim/6/1783/0	0	قَدْ	قَدْ	قَدْ	verbal-particle	match
+muslim/6/1783/0	1	رَأَيْتُ	رَأَيْتُ	رَأَيْتُ		match
+muslim/6/1783/0	2	الَّذِي	الَّذِي	الَّذِي	definite-relative	match
+muslim/6/1783/0	3	صَنَعْتُمْ	صَنَّعْتُمْ	صَنَّعْتُمْ		ranking
+muslim/6/1783/0	4	فَلَمْ	فَلَمْ	فَلَمْ	mood-governor	match
+muslim/6/1783/0	5	يَمْنَعْنِي	يَمْنَعْنِي	يَمْنَعْنِي	jussive	match
+muslim/6/1783/0	6	مِنَ	مِنْ	مِنْ		coverage
+muslim/6/1783/0	7	الْخُرُوجِ	الخُرُوجِ	الخُرُوجِ	prepositional-case	match
+muslim/6/1783/0	8	إِلَيْكُمْ	إلَيْكُم	إلَيْكُم		coverage
+muslim/6/1783/0	9	إِلاَّ	إِلَّا	إِلَّا	closed-class	match
+muslim/6/1783/0	10	أَنِّي	أُنِيَ	أُنِيَ		ranking
+muslim/6/1783/0	11	خَشِيتُ	خَشَّيْتُ	خَشَّيْتُ		ranking
+muslim/6/1783/0	12	أَنْ	أَنْ	أَنْ	mood-governor	match
+muslim/6/1783/0	13	تُفْرَضَ	تَفْرِضَ	تَفْرِضَ	subjunctive	ranking
+muslim/6/1783/0	14	عَلَيْكُمْ	عَلِيُّكُم	عَلِيُّكُم		coverage
+muslim/3/804/0	0	لاَ	لَا	لَا		match
+muslim/3/804/0	1	يَنْصَرِفُ	يَنْصَرِفُ	يَنْصَرِفُ		match
+muslim/3/804/0	2	حَتَّى	حَتَّى	حَتَّى		match
+muslim/3/804/0	3	يَسْمَعَ	يَسْمَعُ	يَسْمَعُ		ranking
+muslim/3/804/0	4	صَوْتًا	صُوَّتَا	صُوَّتَا		ranking
+muslim/3/804/0	5	أَوْ	أَوْ	أَوْ		match
+muslim/3/804/0	6	يَجِدَ	يَجِدُّ	يَجِدُّ		ranking
+muslim/3/804/0	7	رِيحًا	رِيحاً	رِيحاً		match
+muslim/6/1887/0	0	إِنَّ	إِنْ	إِنَّ	emphatic-particle	gain
+muslim/6/1887/0	1	اللَّهَ	اللَّٰهُ	اللَّٰهَ	accusative-subject	coverage
+muslim/6/1887/0	2	جَزَّأَ	جَزَّأَ	جَزَّأَ		match
+muslim/6/1887/0	3	الْقُرْآنَ	القُرْآنُ	القُرْآنُ		ranking
+muslim/6/1887/0	4	ثَلاَثَةَ	ثَلَاثَةٌ	ثَلَاثَةٌ		ranking
+muslim/6/1887/0	5	أَجْزَاءٍ	أَجْزَاءٌ	أَجْزَاءٌ		ranking
+muslim/6/1887/0	6	فَجَعَلَ	فَجَعَلَ	فَجَعَلَ		match
+muslim/6/1887/0	7	قُلْ	قِلٌّ	قِلٌّ		ranking
+muslim/6/1887/0	8	هُوَ	هُوَ	هُوَ		match
+muslim/6/1887/0	9	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+muslim/6/1887/0	10	أَحَدٌ	أَحَدٌ	أَحَدٌ		match
+muslim/6/1887/0	11	جُزْءًا	جُزْءاً	جُزْءاً		match
+muslim/6/1887/0	12	مِنْ	مِنْ	مِنْ		match
+muslim/6/1887/0	13	أَجْزَاءِ	أَجْزَاءٌ	أَجْزَاءٌ		ranking
+muslim/6/1887/0	14	الْقُرْآنِ	القُرْآنُ	القُرْآنُ		ranking
+tirmidhi/3/453/0	0	إِنَّ	إِنْ	إِنَّ	emphatic-particle	gain
+tirmidhi/3/453/0	1	اللَّهَ	اللَّٰهُ	اللَّٰهَ	accusative-subject	coverage
+tirmidhi/3/453/0	2	وِتْرٌ	وَتَرٌ	وَتَرٌ		ranking
+tirmidhi/3/453/0	3	يُحِبُّ	يَحِبُّ	يَحِبُّ		ranking
+tirmidhi/3/453/0	4	الْوِتْرَ	الوَتَرُ	الوَتَرُ		ranking
+tirmidhi/3/453/0	5	فَأَوْتِرُوا	فَأَوْتَرُواْ	فَأَوْتَرُواْ		coverage
+tirmidhi/3/453/0	6	يَا	ياً	يَا	vocative	gain
+tirmidhi/3/453/0	7	أَهْلَ	أَهْلٌ	أَهْلَ	vocative-construct	gain
+tirmidhi/3/453/0	8	الْقُرْآنِ	القُرْآنُ	القُرْآنِ	vocative-complement	gain
+tirmidhi/2/175/0	0	الَّذِي	الَّذِي	الَّذِي	definite-relative	match
+tirmidhi/2/175/0	1	تَفُوتُهُ	تَفُوتُهُ	تَفُوتُهُ		match
+tirmidhi/2/175/0	2	صَلاَةُ	صَلَاةٌ	صَلَاةٌ		ranking
+tirmidhi/2/175/0	3	الْعَصْرِ	العَصْرُ	العَصْرُ		ranking
+tirmidhi/2/175/0	4	فَكَأَنَّمَا	فَكَأَنَّمَا	فَكَأَنَّمَا		match
+tirmidhi/2/175/0	5	وُتِرَ	وَتَرٌ	وَتَرٌ		ranking
+tirmidhi/2/175/0	6	أَهْلَهُ	أَهْلُهُ	أَهْلُهُ		ranking
+tirmidhi/2/175/0	7	وَمَالَهُ	وَمَالُهُ	وَمَالُهُ		ranking
+tirmidhi/2/404/4	0	وَالَّذِي	وَالَّذِي	وَالَّذِي	definite-relative	match
+tirmidhi/2/404/4	1	نَفْسِي	نَفْسِيٌّ	نَفْسِيٌّ		ranking
+tirmidhi/2/404/4	2	بِيَدِهِ	بَيْدُهُ	بَيْدُهُ		ranking
+tirmidhi/2/404/4	3	لَقَدِ	لَقَدْ	لَقَدْ	verbal-particle	coverage
+tirmidhi/2/404/4	4	ابْتَدَرَهَا	اِبْتَدَرَهَا	اِبْتَدَرَهَا		coverage
+tirmidhi/2/404/4	5	بِضْعَةٌ	بِضْعَةٌ	بِضْعَةٌ		match
+tirmidhi/2/404/4	6	وَثَلاَثُونَ	وَثَلَاثُونَ	وَثَلَاثُونَ		match
+tirmidhi/2/404/4	7	مَلَكًا	مَلِكاً	مَلِكاً		coverage
+tirmidhi/2/404/4	8	أَيُّهُمْ	أَيُّهُم	أَيُّهُم		coverage
+tirmidhi/2/404/4	9	يَصْعَدُ	يَصْعَدُ	يَصْعَدُ		match
+tirmidhi/2/404/4	10	بِهَا	بَهَا	بِهَا	attached-preposition	gain
+tirmidhi/6/616/0	0	اتَّقُوا	اِتَّقَوْاْ	اِتَّقَوْاْ		coverage
+tirmidhi/6/616/0	1	اللَّهَ	اللَّٰهُ	اللَّٰهُ		coverage
+tirmidhi/6/616/0	2	رَبَّكُمْ	رُبُّكُم	رُبُّكُم		coverage
+tirmidhi/6/616/0	3	وَصَلُّوا	وَصَّلُواْ	وَصَّلُواْ		coverage
+tirmidhi/6/616/0	4	خَمْسَكُمْ	خُمُسُكُم	خُمُسُكُم		coverage
+tirmidhi/6/616/0	5	وَصُومُوا	وَصُومُواْ	وَصُومُواْ		coverage
+tirmidhi/6/616/0	6	شَهْرَكُمْ	شَهْرُكُم	شَهْرُكُم		coverage
+tirmidhi/6/616/0	7	وَأَدُّوا	وَأَدُواْ	وَأَدُواْ		coverage
+tirmidhi/6/616/0	8	زَكَاةَ	زَكَاةٌ	زَكَاةٌ		ranking
+tirmidhi/6/616/0	9	أَمْوَالِكُمْ	أَمْوَالُكُم	أَمْوَالُكُم		coverage
+tirmidhi/6/616/0	10	وَأَطِيعُوا	وَأُطِيعُواْ	وَأُطِيعُواْ		coverage
+tirmidhi/6/616/0	11	ذَا	ذَا	ذَا		match
+tirmidhi/6/616/0	12	أَمْرِكُمْ	أَمْرُكُم	أَمْرُكُم		coverage
+tirmidhi/6/616/0	13	تَدْخُلُوا	تَدَخَّلُواْ	تَدَخَّلُواْ		coverage
+tirmidhi/6/616/0	14	جَنَّةَ	جَنَّةٌ	جَنَّةٌ		ranking
+tirmidhi/6/616/0	15	رَبِّكُمْ	رُبُّكُم	رُبُّكُم		coverage
+tirmidhi/2/316/0	0	إِذَا	إِذَا	إِذَا		match
+tirmidhi/2/316/0	1	جَاءَ	جَاءَ	جَاءَ		match
+tirmidhi/2/316/0	2	أَحَدُكُمُ	أَحَدُكُم	أَحَدُكُم		coverage
+tirmidhi/2/316/0	3	الْمَسْجِدَ	المَسْجِدُ	المَسْجِدُ		ranking
+tirmidhi/2/316/0	4	فَلْيَرْكَعْ	فَلَيَرْكَعَ	فَلَيَرْكَعَ		ranking
+tirmidhi/2/316/0	5	رَكْعَتَيْنِ	رَكْعَتَيْنِ	رَكْعَتَيْنِ		match
+tirmidhi/2/316/0	6	قَبْلَ	قِبَلٌ	قَبْلَ	adverbial	gain
+tirmidhi/2/316/0	7	أَنْ	أَنْ	أَنْ	mood-governor	match
+tirmidhi/2/316/0	8	يَجْلِسَ	يَجْلِسَ	يَجْلِسَ	subjunctive	match
+tirmidhi/2/326/0	0	لاَ	لَا	لَا		match
+tirmidhi/2/326/0	1	تُشَدُّ	تَشِدُّ	تَشِدُّ		ranking
+tirmidhi/2/326/0	2	الرِّحَالُ	الرِّحَالُ	الرِّحَالُ		match
+tirmidhi/2/326/0	3	إِلاَّ	إِلَّا	إِلَّا	closed-class	match
+tirmidhi/2/326/0	4	إِلَى	إِلَى	إِلَى		match
+tirmidhi/2/326/0	5	ثَلاَثَةِ	ثَلَاثَةٌ	ثَلَاثَةٌ		ranking
+tirmidhi/2/326/0	6	مَسَاجِدَ	مَسَاجِدُ	مَسَاجِدُ		ranking
+tirmidhi/2/326/0	7	مَسْجِدِ	مَسْجِدٌ	مَسْجِدٌ		ranking
+tirmidhi/2/326/0	8	الْحَرَامِ	الحَرَامُ	الحَرَامُ		ranking
+tirmidhi/2/326/0	9	وَمَسْجِدِي	وَمَسْجِدِي	وَمَسْجِدِي		match
+tirmidhi/2/326/0	10	هَذَا	هَٰذَا	هَٰذَا		coverage
+tirmidhi/2/326/0	11	وَمَسْجِدِ	وَمَسْجِدٌ	وَمَسْجِدٌ		ranking
+tirmidhi/2/326/0	12	الأَقْصَى	الأَقْصَى	الأَقْصَى		match
+tirmidhi/4/523/1	0	مَنْ	مَنٌّ	مَنٌّ		ranking
+tirmidhi/4/523/1	1	كَانَ	كَانَ	كَانَ		match
+tirmidhi/4/523/1	2	مِنْكُمْ	مَنُّكُم	مَنُّكُم		coverage
+tirmidhi/4/523/1	3	مُصَلِّيًا	مَصْلِيّاً	مَصْلِيّاً		ranking
+tirmidhi/4/523/1	4	بَعْدَ	بَعْدَ	بَعْدَ	adverbial	match
+tirmidhi/4/523/1	5	الْجُمُعَةِ	الجُمْعَةِ	الجُمْعَةِ	adverbial-complement	coverage
+tirmidhi/4/523/1	6	فَلْيُصَلِّ	فَلَيَصِلَ	فَلَيَصِلَ		ranking
+tirmidhi/4/523/1	7	أَرْبَعًا	أَرَبَّعَا	أَرَبَّعَا		ranking
+tirmidhi/2/158/2	0	إِنَّ	إِنَّ	إِنَّ		match
+tirmidhi/2/158/2	1	شِدَّةَ	شِدَّةٌ	شِدَّةٌ		ranking
+tirmidhi/2/158/2	2	الْحَرِّ	الحُرُّ	الحُرُّ		ranking
+tirmidhi/2/158/2	3	مِنْ	مِنْ	مِنْ		match
+tirmidhi/2/158/2	4	فَيْحِ	فُيْحٌ	فُيْحٌ		coverage
+tirmidhi/2/158/2	5	جَهَنَّمَ	جَهَنَّمُ	جَهَنَّمُ		ranking
+tirmidhi/2/158/2	6	فَأَبْرِدُوا	فَأَبْرَدُواْ	فَأَبْرَدُواْ		coverage
+tirmidhi/2/158/2	7	عَنِ	عَنْ	عَنْ		coverage
+tirmidhi/2/158/2	8	الصَّلاَةِ	الصَّلَاةِ	الصَّلَاةِ	prepositional-case	match
+tirmidhi/4/527/1	0	لَوْ	لَوِّ	لَوْ	conditional-particle	gain
+tirmidhi/4/527/1	1	أَنْفَقْتَ	أَنْفَقْتُ	أَنْفَقْتُ		ranking
+tirmidhi/4/527/1	2	مَا	ماٌ	ماٌ		ranking
+tirmidhi/4/527/1	3	فِي	فِي	فِي		match
+tirmidhi/4/527/1	4	الأَرْضِ	الأَرْضِ	الأَرْضِ	prepositional-case	match
+tirmidhi/4/527/1	5	جَمِيعًا	جَمِيعاً	جَمِيعاً		match
+tirmidhi/4/527/1	6	مَا	ماٌ	ماٌ		ranking
+tirmidhi/4/527/1	7	أَدْرَكْتَ	أَدْرَكْتُ	أَدْرَكْتُ		ranking
+tirmidhi/4/527/1	8	فَضْلَ	فَضْلٌ	فَضْلٌ		ranking
+tirmidhi/4/527/1	9	غَدْوَتِهِمْ	غَدْوَتُهُم	غَدْوَتُهُم		coverage
+tirmidhi/2/295/0	0	السَّلاَمُ	السَّلَامُ	السَّلَامُ		match
+tirmidhi/2/295/0	1	عَلَيْكُمْ	عَلِيُّكُم	عَلَيْكُم	attached-preposition	coverage
+tirmidhi/2/295/0	2	وَرَحْمَةُ	وَرَحْمَةٌ	وَرَحْمَةٌ		ranking
+tirmidhi/2/295/0	3	اللَّهِ	اللَّٰهُ	اللَّٰهُ		coverage
+tirmidhi/2/295/0	4	السَّلاَمُ	السَّلَامُ	السَّلَامُ		match
+tirmidhi/2/295/0	5	عَلَيْكُمْ	عَلِيُّكُم	عَلَيْكُم	attached-preposition	coverage
+tirmidhi/2/295/0	6	وَرَحْمَةُ	وَرَحْمَةٌ	وَرَحْمَةٌ		ranking
+tirmidhi/2/295/0	7	اللَّهِ	اللَّٰهُ	اللَّٰهُ		coverage
+tirmidhi/2/420/0	0	إِذَا	إِذَا	إِذَا		match
+tirmidhi/2/420/0	1	صَلَّى	صَلَّى	صَلَّى		match
+tirmidhi/2/420/0	2	أَحَدُكُمْ	أَحَدُكُم	أَحَدُكُم		coverage
+tirmidhi/2/420/0	3	رَكْعَتَىِ	رَكْعَتِي	رَكْعَتِي		coverage
+tirmidhi/2/420/0	4	الْفَجْرِ	الفَجْرُ	الفَجْرُ		ranking
+tirmidhi/2/420/0	5	فَلْيَضْطَجِعْ	فَلَيَضْطَجِعَ	فَلَيَضْطَجِعَ		ranking
+tirmidhi/2/420/0	6	عَلَى	عَلَى	عَلَى		match
+tirmidhi/2/420/0	7	يَمِينِهِ	يَمِينُهُ	يَمِينُهُ		ranking
+tirmidhi/4/490/0	0	إِنَّ	إِنْ	إِنْ		ranking
+tirmidhi/4/490/0	1	فِي	فِي	فِي		match
+tirmidhi/4/490/0	2	الْجُمُعَةِ	الجُمْعَةِ	الجُمْعَةِ	prepositional-case	coverage
+tirmidhi/4/490/0	3	سَاعَةً	سَاعَةٌ	سَاعَةٌ		ranking
+tirmidhi/4/490/0	4	لاَ	لَا	لَا		match
+tirmidhi/4/490/0	5	يَسْأَلُ	يَسْأَلُ	يَسْأَلُ		match
+tirmidhi/4/490/0	6	اللَّهَ	اللَّٰهُ	اللَّٰهُ		coverage
+tirmidhi/4/490/0	7	الْعَبْدُ	العَبْدُ	العَبْدُ		match
+tirmidhi/4/490/0	8	فِيهَا	فِيهَا	فِيهَا	attached-preposition	match
+tirmidhi/4/490/0	9	شَيْئًا	شَيْئَا	شَيْئَا		ranking
+tirmidhi/4/490/0	10	إِلاَّ	إِلَّا	إِلَّا	closed-class	match
+tirmidhi/4/490/0	11	آتَاهُ	آتَاهُ	آتَاهُ		match
+tirmidhi/4/490/0	12	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+tirmidhi/4/490/0	13	إِيَّاهُ	إياُهُ	إياُهُ		ranking
+abudawud/2/821/1	0	قَالَ	قَالَ	قَالَ		match
+abudawud/2/821/1	1	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+abudawud/2/821/1	2	تَعَالَى	تَعَالَى	تَعَالَى		match
+abudawud/2/821/1	3	قَسَمْتُ	قَسَّمْتُ	قَسَّمْتُ		ranking
+abudawud/2/821/1	4	الصَّلاَةَ	الصَّلَاةُ	الصَّلَاةُ		ranking
+abudawud/2/821/1	5	بَيْنِي	بَيْنِي	بَيْنِي		match
+abudawud/2/821/1	6	وَبَيْنَ	وَبَيْنٌ	وَبَيْنٌ		ranking
+abudawud/2/821/1	7	عَبْدِي	عَبْدِي	عَبْدِي		match
+abudawud/2/821/1	8	نِصْفَيْنِ	نَصَفَيْنِ	نَصَفَيْنِ		ranking
+abudawud/2/821/1	9	فَنِصْفُهَا	فَنَصَفُهَا	فَنَصَفُهَا		ranking
+abudawud/2/821/1	10	لِي	لِي	لِي		match
+abudawud/2/821/1	11	وَنِصْفُهَا	وَنَصَفُهَا	وَنَصَفُهَا		ranking
+abudawud/2/821/1	12	لِعَبْدِي	لِعَبْدِي	لِعَبْدِي		match
+abudawud/2/821/1	13	وَلِعَبْدِي	وَلِعَبْدِي	وَلِعَبْدِي		match
+abudawud/2/821/1	14	مَا	ماٌ	ماٌ		ranking
+abudawud/2/821/1	15	سَأَلَ	سَأَلَ	سَأَلَ		match
+abudawud/2/821/0	0	مَنْ	مِنْ	مِنْ		ranking
+abudawud/2/821/0	1	صَلَّى	صَلَّى	صَلَّى		match
+abudawud/2/821/0	2	صَلاَةً	صَلَاةٌ	صَلَاةٌ		ranking
+abudawud/2/821/0	3	لَمْ	لَمْ	لَمْ	mood-governor	match
+abudawud/2/821/0	4	يَقْرَأْ	يَقْرَأْ	يَقْرَأْ	jussive	match
+abudawud/2/821/0	5	فِيهَا	فِيهَا	فِيهَا	attached-preposition	match
+abudawud/2/821/0	6	بِأُمِّ	بِأُمٍّ	بِأُمٍّ		ranking
+abudawud/2/821/0	7	الْقُرْآنِ	القُرْآنُ	القُرْآنُ		ranking
+abudawud/2/821/0	8	فَهِيَ	فَهِيَ	فَهِيَ	conjoined-pronoun	match
+abudawud/2/821/0	9	خِدَاجٌ	خِدَاجٌ	خِدَاجٌ		match
+abudawud/2/821/0	10	فَهِيَ	فَهِيَ	فَهِيَ	conjoined-pronoun	match
+abudawud/2/821/0	11	خِدَاجٌ	خِدَاجٌ	خِدَاجٌ		match
+abudawud/2/821/0	12	فَهِيَ	فَهِيَ	فَهِيَ	conjoined-pronoun	match
+abudawud/2/821/0	13	خِدَاجٌ	خِدَاجٌ	خِدَاجٌ		match
+abudawud/2/821/0	14	غَيْرُ	غَيْرٌ	غَيْرٌ		ranking
+abudawud/2/821/0	15	تَمَامٍ	تَمَامٌ	تَمَامٌ		ranking
+abudawud/2/763/1	0	لَقَدْ	لِقَدٍّ	لِقَدٍّ		ranking
+abudawud/2/763/1	1	رَأَيْتُ	رَأَيْتُ	رَأَيْتُ		match
+abudawud/2/763/1	2	اثْنَىْ	اِثْنَيَّ	اِثْنَيَّ		coverage
+abudawud/2/763/1	3	عَشَرَ	عَشَرٌ	عَشَرٌ		ranking
+abudawud/2/763/1	4	مَلَكًا	مَلِكاً	مَلِكاً		coverage
+abudawud/2/763/1	5	يَبْتَدِرُونَهَا	يَبْتَدِرُونَهَا	يَبْتَدِرُونَهَا		match
+abudawud/2/763/1	6	أَيُّهُمْ	أَيُّهُم	أَيُّهُم		coverage
+abudawud/2/763/1	7	يَرْفَعُهَا	يَرْفَعُهَا	يَرْفَعُهَا		match
+abudawud/4/1229/0	0	يَا	ياً	يَا	vocative	gain
+abudawud/4/1229/0	1	أَهْلَ	أَهْلٌ	أَهْلَ	vocative-construct	gain
+abudawud/4/1229/0	2	الْبَلَدِ	البَلَدُ	البَلَدِ	vocative-complement	gain
+abudawud/4/1229/0	3	صَلُّوا	صَلَّوْاْ	صَلَّوْاْ		coverage
+abudawud/4/1229/0	4	أَرْبَعًا	أَرَبْعاً	أَرَبْعاً		ranking
+abudawud/4/1229/0	5	فَإِنَّا	فَإِنَّا	فَإِنَّا		match
+abudawud/4/1229/0	6	قَوْمٌ	قَوْمٌ	قَوْمٌ		match
+abudawud/4/1229/0	7	سَفْرٌ	سَفَرٌ	سَفَرٌ		coverage
+abudawud/2/875/0	0	أَقْرَبُ	أَقْرَبُ	أَقْرَبُ		match
+abudawud/2/875/0	1	مَا	ماٌ	ماٌ		ranking
+abudawud/2/875/0	2	يَكُونُ	يَكُونَ	يَكُونَ		ranking
+abudawud/2/875/0	3	الْعَبْدُ	العَبْدُ	العَبْدُ		match
+abudawud/2/875/0	4	مِنْ	مِنْ	مِنْ		match
+abudawud/2/875/0	5	رَبِّهِ	رُبُّهُ	رُبُّهُ		ranking
+abudawud/2/875/0	6	وَهُوَ	وَهُوَ	وَهُوَ	conjoined-pronoun	match
+abudawud/2/875/0	7	سَاجِدٌ	سَاجِدٌ	سَاجِدٌ		match
+abudawud/2/875/0	8	فَأَكْثِرُوا	فَأُكْثِرُواْ	فَأُكْثِرُواْ		coverage
+abudawud/2/875/0	9	الدُّعَاءَ	الدُّعَاءُ	الدُّعَاءُ		ranking
+abudawud/2/760/1	0	اللَّهُمَّ	اللَّهْمُ	اللَّهْمُ		coverage
+abudawud/2/760/1	1	لَكَ	لُكْ	لُكْ		ranking
+abudawud/2/760/1	2	رَكَعْتُ	رَكَّعْتُ	رَكَّعْتُ		ranking
+abudawud/2/760/1	3	وَبِكَ	وَبَكِّ	وَبَكِّ		ranking
+abudawud/2/760/1	4	آمَنْتُ	آمَنْتُ	آمَنْتُ		match
+abudawud/2/760/1	5	وَلَكَ	وَلُكْ	وَلُكْ		ranking
+abudawud/2/760/1	6	أَسْلَمْتُ	أُسْلِمْتُ	أُسْلِمْتُ		ranking
+abudawud/2/760/1	7	خَشَعَ	خَشَّعَ	خَشَّعَ		ranking
+abudawud/2/760/1	8	لَكَ	لُكْ	لُكْ		ranking
+abudawud/2/760/1	9	سَمْعِي	سَمْعِيٌّ	سَمْعِيٌّ		ranking
+abudawud/2/760/1	10	وَبَصَرِي	وَبَصَرِي	وَبَصَرِي		match
+abudawud/2/760/1	11	وَمُخِّي	وَمُخِّي	وَمُخِّي		match
+abudawud/2/760/1	12	وَعِظَامِي	وَعِظَامِي	وَعِظَامِي		match
+abudawud/2/760/1	13	وَعَصَبِي	وَعَصَبِي	وَعَصَبِي		match
+abudawud/5/1342/0	0	لَقَدْ	لَقَدْ	لَقَدْ	verbal-particle	match
+abudawud/5/1342/0	1	كَانَ	كَانَ	كَانَ		match
+abudawud/5/1342/0	2	لَكُمْ	لَكْمٌ	لَكُم	attached-preposition	coverage
+abudawud/5/1342/0	3	فِي	فِي	فِي		match
+abudawud/5/1342/0	4	رَسُولِ	رَسُولٌ	رَسُولٌ		ranking
+abudawud/5/1342/0	5	اللَّهِ	اللَّٰهُ	اللَّٰهُ		coverage
+abudawud/5/1342/0	6	أُسْوَةٌ	أُسْوَةٌ	أُسْوَةٌ		match
+abudawud/5/1342/0	7	حَسَنَةٌ	حَسَنَةٌ	حَسَنَةٌ		match
+abudawud/5/1261/0	0	إِذَا	إِذَا	إِذَا		match
+abudawud/5/1261/0	1	صَلَّى	صَلَّى	صَلَّى		match
+abudawud/5/1261/0	2	أَحَدُكُمُ	أَحَدُكُم	أَحَدُكُم		coverage
+abudawud/5/1261/0	3	الرَّكْعَتَيْنِ	الرَّكْعَتَيْنِ	الرَّكْعَتَيْنِ		match
+abudawud/5/1261/0	4	قَبْلَ	قِبَلٌ	قَبْلَ	adverbial	gain
+abudawud/5/1261/0	5	الصُّبْحِ	الصُّبْحُ	الصُّبْحِ	adverbial-complement	gain
+abudawud/5/1261/0	6	فَلْيَضْطَجِعْ	فَلَيَضْطَجِعَ	فَلَيَضْطَجِعَ		ranking
+abudawud/5/1261/0	7	عَلَى	عَلَى	عَلَى		match
+abudawud/5/1261/0	8	يَمِينِهِ	يَمِينُهُ	يَمِينُهُ		ranking
+abudawud/2/608/0	0	رُدُّوا	رَدُّواْ	رَدُّواْ		coverage
+abudawud/2/608/0	1	هَذَا	هَٰذَا	هَٰذَا		coverage
+abudawud/2/608/0	2	فِي	فِي	فِي	genitive-preposition	match
+abudawud/2/608/0	3	وِعَائِهِ	وِعَائِهِ	وِعَائِهِ		match
+abudawud/2/608/0	4	وَهَذَا	وَهَٰذَا	وَهَٰذَا		coverage
+abudawud/2/608/0	5	فِي	فِي	فِي	genitive-preposition	match
+abudawud/2/608/0	6	سِقَائِهِ	سِقَائِهِ	سِقَائِهِ		match
+abudawud/2/608/0	7	فَإِنِّي	فَإِنِّي	فَإِنِّي		match
+abudawud/2/608/0	8	صَائِمٌ	صَائِمٌ	صَائِمٌ		match
+abudawud/2/1052/0	0	مَنْ	مِنْ	مِنْ		ranking
+abudawud/2/1052/0	1	تَرَكَ	تَرْكٌ	تَرْكٌ		ranking
+abudawud/2/1052/0	2	ثَلاَثَ	ثَلَاثٌ	ثَلَاثٌ		ranking
+abudawud/2/1052/0	3	جُمَعٍ	جَمْعٌ	جَمْعٌ		ranking
+abudawud/2/1052/0	4	تَهَاوُنًا	تَهَاوُناً	تَهَاوُناً		match
+abudawud/2/1052/0	5	بِهَا	بَهَا	بِهَا	attached-preposition	gain
+abudawud/2/1052/0	6	طَبَعَ	طَبْعٌ	طَبْعٌ		ranking
+abudawud/2/1052/0	7	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+abudawud/2/1052/0	8	عَلَى	عَلَى	عَلَى		match
+abudawud/2/1052/0	9	قَلْبِهِ	قَلْبُهُ	قَلْبُهُ		ranking
+abudawud/2/531/0	0	أَنْتَ	أَنْتَ	أَنْتَ		match
+abudawud/2/531/0	1	إِمَامُهُمْ	إِمَامُهُم	إِمَامُهُم		coverage
+abudawud/2/531/0	2	وَاقْتَدِ	وَاِقْتَدَّ	وَاِقْتَدَّ		coverage
+abudawud/2/531/0	3	بِأَضْعَفِهِمْ	بِأَضْعَفِهِم	بِأَضْعَفِهِم		coverage
+abudawud/2/531/0	4	وَاتَّخِذْ	وَاِتَّخَذَ	وَاِتَّخَذَ		coverage
+abudawud/2/531/0	5	مُؤَذِّنًا	مُؤَذِّناً	مُؤَذِّناً		match
+abudawud/2/531/0	6	لاَ	لَا	لَا		match
+abudawud/2/531/0	7	يَأْخُذُ	يَأْخُذُ	يَأْخُذُ		match
+abudawud/2/531/0	8	عَلَى	عَلَى	عَلَى		match
+abudawud/2/531/0	9	أَذَانِهِ	أَذَانُهُ	أَذَانُهُ		ranking
+abudawud/2/531/0	10	أَجْرًا	أَجْراً	أَجْراً		match
+abudawud/3/1185/0	0	إِنَّمَا	إِنَّمَا	إِنَّمَا	closed-class	match
+abudawud/3/1185/0	1	هَذِهِ	هَٰذِهِ	هَٰذِهِ		coverage
+abudawud/3/1185/0	2	الآيَاتُ	الآيَاتُ	الآيَاتُ		match
+abudawud/3/1185/0	3	يُخَوِّفُ	يُخَوِّفُ	يُخَوِّفُ		match
+abudawud/3/1185/0	4	اللَّهُ	اللَّٰهُ	اللَّٰهُ		coverage
+abudawud/3/1185/0	5	بِهَا	بَهَا	بِهَا	attached-preposition	gain
+abudawud/3/1185/0	6	فَإِذَا	فَإِذَا	فَإِذَا		match
+abudawud/3/1185/0	7	رَأَيْتُمُوهَا	رَأَيْتُمُوهَا	رَأَيْتُمُوهَا		match
+abudawud/3/1185/0	8	فَصَلُّوا	فَصَّلُواْ	فَصَّلُواْ		coverage
+abudawud/3/1185/0	9	كَأَحْدَثِ	كَأَحْدَثَ	كَأَحْدَثَ		ranking
+abudawud/3/1185/0	10	صَلاَةٍ	صَلَاةٌ	صَلَاةٌ		ranking
+abudawud/3/1185/0	11	صَلَّيْتُمُوهَا	صَلَّيْتُمُوهَا	صَلَّيْتُمُوهَا		match
+abudawud/3/1185/0	12	مِنَ	مِنْ	مِنْ		coverage
+abudawud/3/1185/0	13	الْمَكْتُوبَةِ	المَكْتُوبَةُ	المَكْتُوبَةُ		ranking
+hindawi-18403864/0	0	فَنَقُولُ	فَنُقُولٌ	فَنُقُولٌ		ranking
+hindawi-18403864/0	1	الْمُرَادُ	المَرَّادُ	المَرَّادُ		ranking
+hindawi-18403864/0	2	بِالنَّفْسِ	بِالنَّفَسِ	بِالنَّفَسِ		ranking
+hindawi-18403864/0	3	مَا	ماٌ	ماٌ		ranking
+hindawi-18403864/0	4	يُشِيرُ	يُشِيرُ	يُشِيرُ		match
+hindawi-18403864/0	5	إِلَيْهِ	إِلَيْهِ	إِلَيْهِ	attached-preposition	match
+hindawi-18403864/0	6	كُلُّ	كُلٌّ	كُلٌّ		ranking
+hindawi-18403864/0	7	أَحَدٍ	أَحَدٌ	أَحَدٌ		ranking
+hindawi-18403864/0	8	بِقَوْلِهِ	بُقُولُهُ	بُقُولُهُ		ranking
+hindawi-18403864/0	9	أَنَا	أَنَا	أَنَا		match
+hindawi-18403864/0	10	وَقَدِ	وَقَدٌ	وَقَدٌ		ranking
+hindawi-18403864/0	11	اخْتَلَفَ	اِخْتَلَفَ	اِخْتَلَفَ		coverage
+hindawi-18403864/0	12	أَهْلُ	أَهْلٌ	أَهْلٌ		ranking
+hindawi-18403864/0	13	الْعِلْمِ	العَلَمُ	العَلَمُ		ranking
+hindawi-18403864/0	14	فِي	فِي	فِي		match
+hindawi-18403864/0	15	أَنَّ	أَنَّ	أَنَّ		match
+hindawi-18403864/0	16	الْمُشَارَ	المُشَارُ	المُشَارُ		ranking
+hindawi-18403864/0	17	إِلَيْهِ	إِلَيْهِ	إِلَيْهِ	attached-preposition	match
+hindawi-18403864/0	18	بِهَذَا	بِهَٰذَا	بِهَٰذَا		coverage
+hindawi-18403864/0	19	اللَّفْظِ	اللَّفْظُ	اللَّفْظُ		ranking
+hindawi-18403864/0	20	هُوَ	هُوَ	هُوَ		match
+hindawi-18403864/0	21	هَذَا	هَٰذَا	هَٰذَا		coverage
+hindawi-18403864/0	22	الْبَدَنُ	البَدَنُ	البَدَنُ		match
+hindawi-18403864/0	23	الْمُشَاهَدُ	المُشَاهِدُ	المُشَاهِدُ		ranking
+hindawi-18403864/0	24	الْمَحْسُوسُ	المَحْسُوسُ	المَحْسُوسُ		match
+hindawi-18403864/0	25	أَوْ	أَوْ	أَوْ		match
+hindawi-18403864/0	26	غَيْرُهُ	غَيْرُهُ	غَيْرُهُ		match
+hindawi-18403864/0	27	أَمَّا	أَمَا	أَمَا		ranking
+hindawi-18403864/0	28	الْأَوَّلُ	الأُوَلُ	الأُوَلُ		ranking
+hindawi-18403864/0	29	فَقَدْ	فَقْدٌ	فَقْدٌ		ranking
+hindawi-18403864/0	30	ظَنَّ	ظُنَّ	ظُنَّ		ranking
+hindawi-18403864/0	31	أَكْثَرُ	أَكَثَرٍّ	أَكَثَرٍّ		ranking
+hindawi-18403864/0	32	النَّاسِ	النَّاسُ	النَّاسُ		ranking
+hindawi-18403864/0	33	وَكَثِيرٌ	وَكَثِيرٌ	وَكَثِيرٌ		match
+hindawi-18403864/0	34	مِنَ	مِنْ	مِنْ		coverage
+hindawi-18403864/0	35	الْمُتَكَلِّمِينَ	المُتَكَلِّمَيْنِ	المُتَكَلِّمَيْنِ		ranking
+hindawi-18403864/0	36	أَنَّ	أَنَّ	أَنَّ		match
+hindawi-18403864/0	37	الْإِنْسَانَ	الإِنْسَانِ	الإِنْسَانِ		ranking
+hindawi-18403864/0	38	هُوَ	هُوَ	هُوَ		match
+hindawi-18403864/0	39	هَذَا	هَٰذَا	هَٰذَا		coverage
+hindawi-18403864/0	40	الْبَدَنُ	البَدَنُ	البَدَنُ		match
+hindawi-51616319/0	0	وَنَحْنُ	وَنُحْنَ	وَنُحْنَ		ranking
+hindawi-51616319/0	1	نَعْرُجُ	نَعْرُجُ	نَعْرُجُ		match
+hindawi-51616319/0	2	فِي	فِي	فِي	demonstrative-preposition	match
+hindawi-51616319/0	3	هَذَا	هَٰذَا	هَٰذَا	demonstrative	coverage
+hindawi-51616319/0	4	الْكِتَابِ	الكِتَابِ	الكِتَابِ	demonstrative-agreement	match
+hindawi-51616319/0	5	مِنْ	مِنْ	مِنْ		match
+hindawi-51616319/0	6	مَدَارِجِ	مَدَارِجُ	مَدَارِجِ	prepositional-construct	gain
+hindawi-51616319/0	7	مَعْرِفَةِ	مَعْرِفَةٌ	مَعْرِفَةِ	prepositional-construct	gain
+hindawi-51616319/0	8	النَّفْسِ	النَّفَسُ	النَّفَسِ	prepositional-construct	ranking
+hindawi-51616319/0	9	إِلَى	إِلَى	إِلَى		match
+hindawi-51616319/0	10	مَعْرِفَةِ	مَعْرِفَةٌ	مَعْرِفَةِ	prepositional-construct	gain
+hindawi-51616319/0	11	الْحَقِّ	الحَقُّ	الحَقِّ	prepositional-construct	gain
+hindawi-51616319/0	12	جَلَّ	جَلَّ	جَلَّ		match
+hindawi-51616319/0	13	جَلَالُهُ	جَلَالُهُ	جَلَالُهُ		match
+hindawi-51616319/0	14	وَنَذْكُرُ	وَنَذْكُرُ	وَنَذْكُرُ		match
+hindawi-51616319/0	15	مُخَّ	مُخٌّ	مُخٌّ		ranking
+hindawi-51616319/0	16	مَا	ماٌ	ماٌ		ranking
+hindawi-51616319/0	17	تُؤَدِّي	تُؤُدِّيَ	تُؤُدِّيَ		ranking
+hindawi-51616319/0	18	إِلَيْهِ	إِلَيْهِ	إِلَيْهِ	attached-preposition	match
+hindawi-51616319/0	19	الْبَرَاهِينُ	البَرَاهِينُ	البَرَاهِينُ		match
+hindawi-51616319/0	20	مِنْ	مِنْ	مِنْ		match
+hindawi-51616319/0	21	حَالِ	حَالٌ	حَالِ	prepositional-construct	gain
+hindawi-51616319/0	22	النَّفْسِ	النَّفَسُ	النَّفَسِ	prepositional-construct	ranking
+hindawi-51616319/0	23	الْإِنْسَانِيَّةِ	الإِنْسَانِيَّةُ	الإِنْسَانِيَّةُ		ranking
+hindawi-51616319/0	24	وَلُبَابَ	وَلِبَابٍ	وَلِبَابٍ		coverage
+hindawi-51616319/0	25	مَا	ماٌ	ماٌ		ranking
+hindawi-51616319/0	26	وَقَفَ	وَقَّفَ	وَقَّفَ		ranking
+hindawi-51616319/0	27	عَلَيْهِ	عَلَيْهِ	عَلَيْهِ	attached-preposition	match
+hindawi-51616319/0	28	الْبَحْثُ	البَحْثُ	البَحْثُ		match
+hindawi-51616319/0	29	الشَّافِي	الشَّافِي	الشَّافِي		match
+hindawi-51616319/0	30	مِنْ	مِنْ	مِنْ		match
+hindawi-51616319/0	31	أَمْرِهَا	أَمْرُهَا	أَمْرُهَا		ranking
+hindawi-51616319/0	32	وَكَوْنِهَا	وُكُونُهَا	وُكُونُهَا		ranking
+hindawi-51616319/0	33	مُنَزَّهَةً	مُنَزَّهَةٌ	مُنَزَّهَةٌ		ranking
+hindawi-51616319/0	34	عَنْ	عَنْ	عَنْ		match
+hindawi-51616319/0	35	صِفَاتِ	صِفَاتٌ	صِفَاتِ	prepositional-construct	gain
+hindawi-51616319/0	36	الْأَجْسَامِ	الأَجْسَامُ	الأَجْسَامِ	prepositional-construct	gain
+hindawi-20851796/0	0	وَعَلِمُوا	وَعَلَّمُواْ	وَعَلَّمُواْ		coverage
+hindawi-20851796/0	1	أَنَّهُ	أَنَّهُ	أَنَّهُ		match
+hindawi-20851796/0	2	لَا	لَا	لَا		match
+hindawi-20851796/0	3	سَبِيلَ	سَبِيلٌ	سَبِيلٌ		ranking
+hindawi-20851796/0	4	إِلَى	إِلَى	إِلَى		match
+hindawi-20851796/0	5	الِاسْتِيلَاءِ	الاِسْتِيلَاءِ	الاِسْتِيلَاءِ	prepositional-case	coverage
+hindawi-20851796/0	6	عَلَى	عَلَى	عَلَى		match
+hindawi-20851796/0	7	الْبِلَادِ	البِلَادِ	البِلَادِ	prepositional-case	match
+hindawi-20851796/0	8	مَعَ	مَعٌ	مَعٌ		ranking
+hindawi-20851796/0	9	بَقَاءِ	بَقَاءٌ	بَقَاءٌ		ranking
+hindawi-20851796/0	10	شَاوَرَ	شَاوَرَ	شَاوَرَ		match
+hindawi-20851796/0	11	فَأَجْمَعُوا	فَأَجْمَعُواْ	فَأَجْمَعُواْ		coverage
+hindawi-20851796/0	12	أَمْرَهُمْ	أَمْرُهُم	أَمْرُهُم		coverage
+hindawi-20851796/0	13	عَلَى	عَلَى	عَلَى		match
+hindawi-20851796/0	14	قَبْضِهِ	قَبْضُهُ	قَبْضُهُ		ranking
+hindawi-20851796/0	15	إِنْ	إِنْ	إِنْ		match
+hindawi-20851796/0	16	خَرَجَ	خَرَّجَ	خَرَّجَ		ranking
+hindawi-20851796/0	17	إِلَيْهِمْ	إلَيْهِم	إِلَيْهِم	attached-preposition	coverage
+hindawi-20851796/0	18	وَكَانُوا	وَكَانُواْ	وَكَانُواْ		coverage
+hindawi-20851796/0	19	هُمْ	هُم	هُم		coverage
+hindawi-20851796/0	20	يَتَرَدَّدُونَ	يَتَرَدَّدُونَ	يَتَرَدَّدُونَ		match
+hindawi-20851796/0	21	إِلَى	إِلَى	إِلَى		match
+hindawi-20851796/0	22	خِدْمَتِهِ	خَدَّمْتُهُ	خَدَّمْتُهُ		ranking
+hindawi-20851796/0	23	دُونَ	دُونٌ	دُونٌ		ranking
+hindawi-20851796/0	24	أَسَدِ	أَسَدٌ	أَسَدٌ		ranking
+hindawi-20851796/0	25	الدِّينِ	الدَّيْنُ	الدَّيْنُ		ranking
+hindawi-20851796/0	26	وَهُوَ	وَهُوَ	وَهُوَ	conjoined-pronoun	match
+hindawi-20851796/0	27	يَخْرُجُ	يَخْرُجُ	يَخْرُجُ		match
+hindawi-20851796/0	28	فِي	فِي	فِي		match
+hindawi-20851796/0	29	بَعْضِ	بَعْضٌ	بَعْضٌ		ranking
+hindawi-20851796/0	30	الْأَحْيَانِ	الأَحْيَانُ	الأَحْيَانُ		ranking
+hindawi-20851796/0	31	إِلَى	إِلَى	إِلَى		match
+hindawi-20851796/0	32	أَسَدِ	أَسَدٌ	أَسَدٌ		ranking
+hindawi-20851796/0	33	الدِّينِ	الدَّيْنُ	الدَّيْنُ		ranking
+hindawi-20851796/0	34	يَجْتَمِعُ	يَجْتَمِعُ	يَجْتَمِعُ		match
+hindawi-20851796/0	35	بِهِ	بَهْ	بِهِ	attached-preposition	gain
