@@ -89,6 +89,35 @@ def resize_layout(layout, reduced_size, original_size):
     return dataclasses.replace(layout, lines=lines, regions=regions)
 
 
+def repair_kraken_layout(segment, image):
+    from kraken.lib import segmentation
+    from shapely import make_valid
+    from shapely.errors import GEOSException
+
+    union = segmentation.unary_union
+    repairs = 0
+
+    def checked_union(shapes):
+        nonlocal repairs
+        try:
+            return union(shapes)
+        except GEOSException:
+            # Kraken combines two line envelopes before seam extraction. Keep its
+            # detected baseline and repair only the invalid polygon inputs.
+            if len(shapes) != 2 or not all(shape.geom_type == 'Polygon' for shape in shapes):
+                raise
+            fixed = union([shape if shape.is_valid else make_valid(shape) for shape in shapes])
+            repairs += 1
+            return fixed
+
+    # This worker performs layout sequentially. Limit the Kraken hook to one call.
+    segmentation.unary_union = checked_union
+    try:
+        return segment(image), repairs
+    finally:
+        segmentation.unary_union = union
+
+
 class Kraken:
     def __init__(self, models, layout, device, threads, direction="rtl"):
         from kraken import binarization, serialization
@@ -133,6 +162,7 @@ class Kraken:
     def recognize(self, raw, filename, cutoff, layout_xml):
         with self.image.open(io.BytesIO(raw)) as source:
             im = source.convert("RGB")
+        geometry_repairs = 0
         if layout_xml:
             from kraken.lib.xml import XMLPage
 
@@ -156,8 +186,15 @@ class Kraken:
                     invalid_geometry = isinstance(error, GEOSException) or str(error).startswith(
                         'Invalid bounding polygon computed:',
                     )
-                    if not invalid_geometry or factor == factors[-1]:
+                    if not invalid_geometry:
                         raise
+                    if factor == factors[-1]:
+                        if not isinstance(error, GEOSException):
+                            raise
+                        layout, geometry_repairs = repair_kraken_layout(self.segment, im)
+                        if geometry_repairs:
+                            print(f'{filename}: repaired {geometry_repairs} line envelopes', flush=True)
+                        break
                     continue
                 if layout.lines and factor != 1:
                     layout = resize_layout(layout, derivative.size, im.size)
@@ -181,6 +218,9 @@ class Kraken:
         primary = readings[0]
         alternative = readings[1] if len(readings) > 1 else [None] * len(primary)
         lines = [line_report(a, b, cutoff) for a, b in zip(primary, alternative, strict=True)]
+        if geometry_repairs:
+            for line in lines:
+                line['review'].append('layout_repair')
         draft = dataclasses.replace(layout, imagename=filename, lines=primary)
         return self.serialize(draft, image_size=im.size, template="pagexml"), lines
 

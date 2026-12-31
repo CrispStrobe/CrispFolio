@@ -194,6 +194,8 @@ def seal_kraken(raw, plan, reports, output, compact=False):
         entry = artifact(directory / 'page.xml', 'page', [page['id']])
         if entry['sha256'] != result['page_sha256']:
             raise ValueError(f'{page["id"]} PAGE XML failed its checksum')
+        if any('layout_repair' in line['review'] for line in result['lines']):
+            entry['layout_repair'] = True
         artifacts.append(compact_page_xml(entry) if compact else entry)
     seal(raw, plan, artifacts, output)
 
