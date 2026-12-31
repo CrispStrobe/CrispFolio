@@ -61,7 +61,16 @@ jobs:
           import gzip,collections
           with gzip.open('index-check/assets/reader-index.tsv.gz','rt') as f:
               next(f)
-              print('GENERIC PARSERS',collections.Counter(line.rstrip('\n').split('\t')[-1] for line in f if line.startswith('dataset-etext\t')))
+              rows=[line.rstrip('\n').split('\t') for line in f if line.startswith('dataset-etext\t')]
+          print('GENERIC PARSERS',collections.Counter(row[-1] for row in rows))
+          import json
+          from pathlib import Path
+          reviewed=[r for name in ('arabico_latin_round3.json','arabico_latin_round4_openiti.json') for r in json.loads((Path('tool')/name).read_text()) if r.get('provider')=='openiti']
+          expected={f"authors/{r['author']}/works/{r['work']}/openiti-{r['item'].lower().replace('_','-')}/ar-openiti-markdown.txt" for r in reviewed}
+          actual={row[7].split('|',1)[0] for row in rows if row[-1]=='openiti'}
+          missing=expected-actual
+          if missing: raise RuntimeError(f'Missing {len(missing)} exact reviewed OpenITI readers: {sorted(missing)}')
+          print('EXACT REVIEWED OPENITI COVERAGE',len(expected),'/',len(expected))
           PY
       - name: Measure warm search and replay real pinned examples
         run: |
