@@ -45,9 +45,10 @@ void main() {
       aiGenerated: true,
     );
 
+    final jumped = <String>[];
     await tester.pumpWidget(
       MaterialApp(
-        home: CorpusGraphPage(pack: pack, doc: doc),
+        home: CorpusGraphPage(pack: pack, doc: doc, onOpenRef: jumped.add),
       ),
     );
     await tester.pumpAndSettle();
@@ -62,6 +63,12 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Run query'), findsOneWidget);
     expect(find.textContaining('matches'), findsOneWidget);
+    final openBtn = find.byIcon(Icons.open_in_new).first;
+    await tester.ensureVisible(openBtn);
+    await tester.pumpAndSettle();
+    await tester.tap(openBtn);
+    await tester.pumpAndSettle();
+    expect(jumped, isNotEmpty);
 
     // Corpus Docs tab
     await tester.tap(find.text('Corpus Docs'));
