@@ -255,10 +255,8 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
   Widget build(BuildContext context) {
     FolioWords.of(context);
     final all = catalog?.all ?? const <SpeechAsset>[];
-    final languages = {
-      if (language != null) language!,
-      for (final f in all) ...f.languages,
-    }.toList()..sort((a, b) => _name(a).compareTo(_name(b)));
+    final languages = {?language, for (final f in all) ...f.languages}.toList()
+      ..sort((a, b) => _name(a).compareTo(_name(b)));
     final tasks = all.map((f) => f.kind).toSet().toList()
       ..sort((a, b) => _task(a).compareTo(_task(b)));
     final rows =
