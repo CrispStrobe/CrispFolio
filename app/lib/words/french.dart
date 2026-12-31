@@ -2358,4 +2358,17 @@ const french = {
   'Author A–Z': 'Auteur A–Z',
   'Title A–Z': 'Titre A–Z',
   'Most editions': 'Plus grand nombre d’éditions',
+  'Arabic personal names': 'Noms personnels arabes',
+  'Kunya': 'Kunya',
+  'Ism': 'Ism',
+  'Nasab': 'Nasab',
+  'Laqab': 'Laqab',
+  'Nisba': 'Nisba',
+  'Loose': 'Souple',
+  'Strict': 'Strict',
+  'Matched evidence': 'Indices concordants',
+  'Incompatible components': 'Composantes incompatibles',
+  'No matching Arabic personal names.': 'Aucun nom personnel arabe correspondant.',
+  'Component evidence only — not an identity verdict.':
+      'Indices de composantes uniquement — pas un verdict d’identité.',
 };

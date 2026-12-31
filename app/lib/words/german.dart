@@ -2370,4 +2370,17 @@ const german = {
   'Author A–Z': 'Autor A–Z',
   'Title A–Z': 'Titel A–Z',
   'Most editions': 'Meiste Ausgaben',
+  'Arabic personal names': 'Arabische Personennamen',
+  'Kunya': 'Kunya',
+  'Ism': 'Ism',
+  'Nasab': 'Nasab',
+  'Laqab': 'Laqab',
+  'Nisba': 'Nisba',
+  'Loose': 'Tolerant',
+  'Strict': 'Streng',
+  'Matched evidence': 'Übereinstimmende Belege',
+  'Incompatible components': 'Widersprechende Bestandteile',
+  'No matching Arabic personal names.': 'Keine passenden arabischen Personennamen gefunden.',
+  'Component evidence only — not an identity verdict.':
+      'Nur Bestandteilsbelege – kein Identitätsurteil.',
 };
