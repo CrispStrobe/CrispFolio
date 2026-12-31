@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- Added WORDS-assisted citation recovery across both Georges volumes. Recovery on the original 212 selected snippets increased from 54 to 71. A second opt-in selection covers four more articles with 25 Latin snippets. [Reproduction and limitations](../tool/GEORGES.md).
+- Compared the shared Georges ranker with and without paradigm and infinitive checks on 35 development sentences and 21 new sentences. On the second set each version suggested four correct senses and abstained on 17. These authored cases do not establish accuracy on real editions.
+
 - Kept private dictionary readers independent of the manuscript and edition registries after an offline browser test exposed a failed asset fetch.
 - Added [Georges 1843 article and sense extraction](../tool/GEORGES.md), a local citation index, candidate links to Lewis & Short and opt-in German suggestions. The [line index](../tool/georges1843/README.md#search-both-ocr-volumes-locally) is a separate tool for checking OCR and locating source lines.
 

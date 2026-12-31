@@ -1,0 +1,54 @@
+[
+  {
+    "volume":"28179890","page":"28179957","region":[250,1850,740,455],
+    "sha256":"09f312b17a35f0d7fc08a29c7a512961624b4e1731c08176cc1fb7864014350d",
+    "articles":[
+      {"start":"tl66-51","end":"tl66-61","head":"admīrātĭo","lemma":"admiratio","pos":"NOUN","grammar":"ōnis, f.",
+       "explicit":{"1":[0,1,2],"2":[0,1]},
+       "senses":[
+        ["1","die Bewunderung",["admirationes efficere","admiratione affici","injicere cuivis admirationem sui"]],
+        ["1.b","die Leidenschaft für etwas",["divitiarum"]],
+        ["2","die Verwunderung",["admirationem habere","admiratio consulem incessit"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910","page":"28181039","region":[190,1330,740,410],
+    "sha256":"4a0196342fac3eac80cab52d7f518afa548625d427c995199f03fce37ec3718a",
+    "articles":[
+      {"start":"tl128-33","end":"tl128-41","head":"mĭsĕrĭa","lemma":"miseria","pos":"NOUN","grammar":"ae, f.",
+       "explicit":{"1":[0,1,2,3],"2":[0,1],"2.b":[0]},
+       "senses":[
+        ["1","das Elend, der Jammer",["in miseria esse","in miseriis versari","oneri miseriaeque fuere","miseriâ praeditus"]],
+        ["2","die Mühseligkeit, Beschwerlichkeit",["est nimiae miseriae","miseriam capere"]],
+        ["2.b","die Aengstlichkeit",["sollicitudine et miseriâ"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910","page":"28181480","region":[770,770,735,385],
+    "sha256":"f1a972fc476486203560063634e5f144d75c2548c6d1401eb7cd01a19eb926b2",
+    "articles":[
+      {"start":"tl569-89","end":"tl569-97","head":"1. saltus","lemma":"saltus","pos":"NOUN","grammar":"us, m.",
+       "explicit":{"1":[0,1,2]},
+       "senses":[
+        ["1","das Springen, der Sprung",["saltu venit super ardua Pergama","saltum dare","saltu corpora ad terram misere"]]
+       ]}
+    ]
+  },
+  {
+    "volume":"28180910","page":"28181480","region":[770,1110,735,880],
+    "sha256":"0c45f0f6eb70816b83b0105d2d69746e7a2240d8d2541199be1911feabd4739e",
+    "articles":[
+      {"start":"tl569-98","end":"tl569-119","head":"2. saltus","lemma":"saltus","pos":"NOUN","grammar":"us, m.",
+       "explicit":{"I":[0,1,2],"I.1":[0,1],"I.1.b":[0],"III":[0]},
+       "senses":[
+        ["I","ein waldiges Gebirge, Waldgebirge",["silvis aut saltibus","saltus silvasque","montes saltusque"]],
+        ["I.1","ein Forst, eine Waldung, worin Vieh weidet",["saltibus in vacuis pascant","saltibus silvestribus delectantur"]],
+        ["I.1.b","ein Landgut, Vorwerk, das Viehtriften hat",["de saltu agroque dejicitur"]],
+        ["I.2","der Ausgang od. Eingang eines Waldes od. engen Passes",["Thermopylarum","nemorum"]],
+        ["III","von einer bedenklichen Sache",["ex hoc saltu damni eliciam foras"]]
+       ]}
+    ]
+  }
+]

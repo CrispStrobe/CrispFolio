@@ -195,7 +195,25 @@ def citation_candidates(body):
             yield candidate
 
 
-def senses(body):
+def corroborated_phrases(part, vocabulary):
+    """Additional OCR spans with a source tag and full Latin lexical support."""
+    for author in AUTHOR.finditer(part):
+        # A translation can intervene between Latin wording and its author.
+        # Look back only to the last clause break, keeping comma boundaries.
+        clause = re.split(
+            r"[:;!?—]", part[max(0, author.start() - 240) : author.start()]
+        )[-1]
+        for piece in clause.split(",")[-3:]:
+            text = piece.strip()
+            if not re.fullmatch(r"[^\W\d_]+(?:\s+[^\W\d_]+){1,13}", text):
+                continue
+            if NON_LATIN.search(text):
+                continue
+            if all(word.lower() in vocabulary for word in text.split()):
+                yield text
+
+
+def senses(body, vocabulary=None):
     labels = list(MARKER.finditer(body))
     for i, marker in enumerate(labels or [None]):
         part = body[
@@ -210,6 +228,12 @@ def senses(body):
         if examples:
             definition = definition.split(", " + examples[0], 1)[0]
         if definition:
+            if vocabulary:
+                examples.extend(
+                    q
+                    for q in corroborated_phrases(part, vocabulary)
+                    if q not in examples and fold(q) != fold(definition)
+                )
             yield marker[1] if marker else "", definition, examples
 
 
@@ -219,7 +243,7 @@ def merge(article):
     )
 
 
-def export(article, volume, review=None):
+def export(article, volume, review=None, vocabulary=None):
     line = article[0]
     key = f"georges-1843.{volume}.{line.ident}"
     source = f"https://www.e-rara.ch/i3f/v20/{volume}/canvas/{line.page}"
@@ -231,7 +255,7 @@ def export(article, volume, review=None):
         rows = review["senses"]
     else:
         head, lemma, pos, grammar, body = split_head(raw)
-        rows = list(senses(body))
+        rows = list(senses(body, vocabulary))
     analyses = []
     for i, (label, definition, citations) in enumerate(rows, 1):
         modes = review["explicit"].get(label, []) if review else []
@@ -261,7 +285,7 @@ def export(article, volume, review=None):
     )
 
 
-def entries(stream, volume, corrections):
+def entries(stream, volume, corrections, vocabulary=None):
     remaining = dict(corrections)
     current = []
     review = None
@@ -281,7 +305,7 @@ def entries(stream, volume, corrections):
                 )
             ):
                 if current:
-                    yield export(current, volume)
+                    yield export(current, volume, vocabulary=vocabulary)
                 current = [line]
                 review = corrected
                 if review and review["page"] != line.page:
@@ -297,7 +321,7 @@ def entries(stream, volume, corrections):
     if remaining or review:
         raise ValueError(f"Unmatched review {list(remaining)} or missing end")
     if current:
-        yield export(current, volume)
+        yield export(current, volume, vocabulary=vocabulary)
 
 
 def reviews(path, volume):
@@ -319,13 +343,27 @@ def main():
         "--reviews", type=Path, default=DATA / "georges1843_reviews.json"
     )
     parser.add_argument("--ocr-only", action="store_true")
+    parser.add_argument("--second-sample", action="store_true")
+    parser.add_argument("--latin-words", type=Path)
     args = parser.parse_args()
+    vocabulary = (
+        set(args.latin_words.read_text(encoding="utf8").splitlines())
+        if args.latin_words
+        else None
+    )
+    if args.ocr_only and args.second_sample:
+        parser.error("Choose either --ocr-only or --second-sample")
     with args.output.open("x", encoding="utf-8") as out:
         for volume in VOLUMES:
             path = args.folder / (volume + ".xml")
             index = reviews(None if args.ocr_only else args.reviews, volume)
+            if args.second_sample:
+                extra = reviews(DATA / "georges1843_second_sample.json", volume)
+                if extra.keys() & index.keys():
+                    raise ValueError("Duplicate review anchors")
+                index.update(extra)
             count = 0
-            for record in entries(lines(path, volume), volume, index):
+            for record in entries(lines(path, volume), volume, index, vocabulary):
                 print(
                     json.dumps(record, ensure_ascii=False, separators=(",", ":")),
                     file=out,
