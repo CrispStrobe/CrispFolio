@@ -13,8 +13,7 @@ void main() {
     final host = NativeCrispNlpHost(directory: root);
     addTearDown(host.close);
     const model = CrispNlpModel.arabic;
-    final file = File('${root.path}/${model.filename}')
-      ..writeAsStringSync('broken');
+    final file = File('${root.path}/${model.filename}')..writeAsStringSync('broken');
     await expectLater(host.install(model), throwsFormatException);
     expect(file.readAsStringSync(), 'broken');
   });
@@ -25,8 +24,7 @@ void main() {
     addTearDown(host.close);
     const model = CrispNlpModel.arabic;
     final target = File('${root.path}/external')..writeAsStringSync('keep');
-    final link = Link('${root.path}/${model.filename}')
-      ..createSync(target.path);
+    final link = Link('${root.path}/${model.filename}')..createSync(target.path);
     await expectLater(host.repair(model), throwsFormatException);
     expect(target.readAsStringSync(), 'keep');
     target.deleteSync();

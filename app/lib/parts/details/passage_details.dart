@@ -783,46 +783,87 @@ class _PassageDetailsState extends State<_PassageDetails> {
               'compare',
               tr('Compare'),
               available: show(_StudyTask.compare) || task == _StudyTask.compare,
-              builder: () => [
-                if (_bible && show(_StudyTask.compare))
-                  if (bibleDownloads(shelf, info, _ref) case final entries when entries.isNotEmpty)
-                    Align(
-                      alignment: AlignmentDirectional.centerStart,
-                      child: TextButton.icon(
-                        icon: const Icon(Icons.download_outlined, size: 18),
-                        label: Text('${tr('Texts to download')} (${entries.length})'),
-                        onPressed: () async {
-                          final entry = await findBibleEdition(context, entries);
-                          if (entry != null && mounted) await getEntry(shelf, entry);
-                        },
+              builder: () {
+                final lxxDivergences = _bible && show(_StudyTask.compare)
+                    ? septuagintDivergencesForRef(
+                        _ref,
+                        isLxx: info.numbering?.startsWith('lxx') ?? false,
+                      )
+                    : const <SeptuagintDivergence>[];
+                return [
+                  if (lxxDivergences.isNotEmpty)
+                    Container(
+                      key: const ValueKey('lxx-divergence-banner'),
+                      margin: const EdgeInsets.only(bottom: 10),
+                      padding: const EdgeInsets.all(10),
+                      decoration: BoxDecoration(
+                        color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Text(
+                            tr('Septuagint / Masoretic structure'),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                              color: theme.colorScheme.primary,
+                            ),
+                          ),
+                          const SizedBox(height: 4),
+                          for (final d in lxxDivergences) ...[
+                            Text(
+                              'MT ${d.mtRange} ↔ LXX ${d.lxxRange}',
+                              style: theme.textTheme.bodySmall?.copyWith(
+                                fontWeight: FontWeight.w600,
+                              ),
+                            ),
+                            Text(d.summary, style: theme.textTheme.bodySmall),
+                          ],
+                        ],
                       ),
                     ),
-                if (show(_StudyTask.compare))
-                  Later<List<Json>>(
-                    _editions,
-                    explain: explain,
-                    (rows) => Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: [
-                        if (rows.isEmpty && task == _StudyTask.compare)
-                          Message(tr('No other installed edition covers this passage.')),
-                        if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
-                        for (final (index, e) in _ordered(rows).indexed)
-                          if (index < 2) ...[
-                            _editionTitle(context, e, task),
-                            _edition(context, e),
-                          ] else
-                            ExpansionTile(
-                              tilePadding: EdgeInsets.zero,
-                              key: ValueKey(e['id']),
-                              title: _editionTitle(context, e, task),
-                              children: [_edition(context, e)],
-                            ),
-                      ],
+                  if (_bible && show(_StudyTask.compare))
+                    if (bibleDownloads(shelf, info, _ref) case final entries
+                        when entries.isNotEmpty)
+                      Align(
+                        alignment: AlignmentDirectional.centerStart,
+                        child: TextButton.icon(
+                          icon: const Icon(Icons.download_outlined, size: 18),
+                          label: Text('${tr('Texts to download')} (${entries.length})'),
+                          onPressed: () async {
+                            final entry = await findBibleEdition(context, entries);
+                            if (entry != null && mounted) await getEntry(shelf, entry);
+                          },
+                        ),
+                      ),
+                  if (show(_StudyTask.compare))
+                    Later<List<Json>>(
+                      _editions,
+                      explain: explain,
+                      (rows) => Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          if (rows.isEmpty && task == _StudyTask.compare)
+                            Message(tr('No other installed edition covers this passage.')),
+                          if (rows.isNotEmpty) SectionTitle(tr('Translations and other editions')),
+                          for (final (index, e) in _ordered(rows).indexed)
+                            if (index < 2) ...[
+                              _editionTitle(context, e, task),
+                              _edition(context, e),
+                            ] else
+                              ExpansionTile(
+                                tilePadding: EdgeInsets.zero,
+                                key: ValueKey(e['id']),
+                                title: _editionTitle(context, e, task),
+                                children: [_edition(context, e)],
+                              ),
+                        ],
+                      ),
                     ),
-                  ),
-                if (task == _StudyTask.compare) _moreSources(context, notes: false),
-              ],
+                  if (task == _StudyTask.compare) _moreSources(context, notes: false),
+                ];
+              },
             ),
             StudySection.lazy(
               'notes',

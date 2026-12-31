@@ -78,12 +78,7 @@ enum CrispNlpModel {
     9401376,
     'a5c14372cc9359b6b77c2ca6e39d14116e6142ce6084bdf81eccf024728fa16d',
   ),
-  latin(
-    'la',
-    'Latin',
-    6107584,
-    '11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85',
-  );
+  latin('la', 'Latin', 6107584, '11e420f236ba67bc17ea78ade712dbe297ccd3e616f036293b76cbb592391e85');
 
   const CrispNlpModel(this.code, this.label, this._bytes, this._sha256);
   final String code;
@@ -148,37 +143,13 @@ enum CrispNlpModel {
   ({String variant, int size, String hash})? get _alternative =>
       (switch (this) {
         biblicalHebrew => (variant: 'biblical', size: _bytes, hash: _sha256),
-        broaderBiblicalHebrew => (
-          variant: 'biblical-broader',
-          size: _bytes,
-          hash: _sha256,
-        ),
-        libraryBiblicalHebrew => (
-          variant: 'biblical-library',
-          size: _bytes,
-          hash: _sha256,
-        ),
-        namesBiblicalHebrew => (
-          variant: 'biblical-library-names',
-          size: _bytes,
-          hash: _sha256,
-        ),
-        expandedBiblicalHebrew => (
-          variant: 'biblical-expanded',
-          size: _bytes,
-          hash: _sha256,
-        ),
-        cliticBiblicalHebrew => (
-          variant: 'biblical-clitics',
-          size: _bytes,
-          hash: _sha256,
-        ),
+        broaderBiblicalHebrew => (variant: 'biblical-broader', size: _bytes, hash: _sha256),
+        libraryBiblicalHebrew => (variant: 'biblical-library', size: _bytes, hash: _sha256),
+        namesBiblicalHebrew => (variant: 'biblical-library-names', size: _bytes, hash: _sha256),
+        expandedBiblicalHebrew => (variant: 'biblical-expanded', size: _bytes, hash: _sha256),
+        cliticBiblicalHebrew => (variant: 'biblical-clitics', size: _bytes, hash: _sha256),
         tafsirArabic => (variant: 'tafsir', size: _bytes, hash: _sha256),
-        tafsirArabicEncoder => (
-          variant: 'tafsir-encoder',
-          size: _bytes,
-          hash: _sha256,
-        ),
+        tafsirArabicEncoder => (variant: 'tafsir-encoder', size: _bytes, hash: _sha256),
         _ => null,
       }) ??
       (useContinuedNlp ? _continued[code] : null) ??
@@ -193,41 +164,26 @@ enum CrispNlpModel {
   };
   static const revision = '87678f0c067aca28ae0e8730777e9a775290ea35';
   static const _updated = 'b077e72a6a20e0814ed8a4982213e0e1cd4d6127/refinement';
-  static const _distilledPath =
-      '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
+  static const _distilledPath = '934d40a24a42e39d5a577bf756dae58f9e01f211/distilled';
   String get _path => switch (_alternative?.variant) {
     null => revision,
     'continued' => '534282385c96b41eda3925255e86c92f7f6634fc/followup',
     'distilled' => _distilledPath,
     'tafsir' => 'f6149b46a98e797c736fdaca165c133b1f2ba4a2/arabic-tafsir',
-    'tafsir-encoder' =>
-      '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder',
+    'tafsir-encoder' => '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder',
     'biblical' => 'a63f88828904e1e6f10325caf844c6f6d5e92772/hebrew-biblical',
-    'biblical-broader' =>
-      'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader',
-    'biblical-library' =>
-      'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library',
+    'biblical-broader' => 'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader',
+    'biblical-library' => 'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library',
     'biblical-library-names' =>
       '411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names',
-    'biblical-expanded' =>
-      '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded',
-    'biblical-clitics' =>
-      '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics',
+    'biblical-expanded' => '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded',
+    'biblical-clitics' => '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics',
     _ => _updated,
   };
-  Uri get uri => Uri.https(
-    'huggingface.co',
-    '/cstr/CrispNLP-GGUF/resolve/$_path/$filename',
-  );
+  Uri get uri => Uri.https('huggingface.co', '/cstr/CrispNLP-GGUF/resolve/$_path/$filename');
 }
 
-typedef ClassicalReading = ({
-  String diac,
-  String lemma,
-  String root,
-  String pos,
-  String rule,
-});
+typedef ClassicalReading = ({String diac, String lemma, String root, String pos, String rule});
 
 ClassicalReading? _classicalReading(Map<String, Object?> token) {
   final rule = token['classical_rule'];
@@ -241,11 +197,7 @@ ClassicalReading? _classicalReading(Map<String, Object?> token) {
       selected >= 0 &&
       selected < analyses.length) {
     final row = analyses[selected];
-    if (row case {
-      'diac': final String diac,
-      'lex': final String lemma,
-      'pos': final String pos,
-    }) {
+    if (row case {'diac': final String diac, 'lex': final String lemma, 'pos': final String pos}) {
       final root = row['root'];
       return (
         diac: diac,
@@ -302,11 +254,7 @@ CrispNlpResult decodeCrispNlp(String source, String json) {
   (int, int) span(Map<String, Object?> item) {
     final a = item['start'];
     final b = item['end'];
-    if (a is int &&
-        b is int &&
-        a < b &&
-        offsets.containsKey(a) &&
-        offsets.containsKey(b)) {
+    if (a is int && b is int && a < b && offsets.containsKey(a) && offsets.containsKey(b)) {
       return (offsets[a]!, offsets[b]!);
     }
     throw const FormatException('Invalid UTF-8 span');
