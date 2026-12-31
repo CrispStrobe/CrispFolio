@@ -2322,4 +2322,14 @@ const german = {
   'Facsimile scan / image': 'Faksimile-Scan / Bild',
   'Canonical passage': 'Kanonische Stellenangabe',
   'Synthetic segmentation': 'Synthetische Abschnittszählung',
+  'More export formats': 'Weitere Exportformate',
+  'More formats': 'Weitere Formate',
+  'Workbook (XLSX)': 'Arbeitsmappe (XLSX)',
+  'Editions (JSONL)': 'Ausgaben (JSONL)',
+  'Authors (TSV)': 'Autoren (TSV)',
+  'Authors (JSONL)': 'Autoren (JSONL)',
+  'Partial index': 'Teilindex',
+  'Some collection indexes are still loading; export may be incomplete.':
+      'Einige Sammlungsindizes werden noch geladen; der Export kann unvollständig sein.',
+  '{0} is ready (partial index)': '{0} ist bereit (Teilindex)',
 };

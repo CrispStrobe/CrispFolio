@@ -1123,12 +1123,17 @@ final List<Command> _studyCommands = [
         fallback: 'no',
       ),
       Param('reviewed', 'yes: include only reviewed links', fallback: 'no'),
+      Param(
+        'terms',
+        'Optional philosophical concept query (or "yes") to map SCH-03 terms across the chain’s languages',
+      ),
     ],
     _reception,
     (r) {
       final items = _list(r, 'links');
-      if (items.isEmpty) return 'No matching reception links.';
-      return [
+      final bridge = r['terminologyBridge'] as Json?;
+      if (items.isEmpty && bridge == null) return 'No matching reception links.';
+      final lines = <String>[
         if (r['work'] case final Json w) '${w['preferredTitle']} (${w['id']})',
         for (final l in items) ...[
           '${l['sourceWorkId']} (${l['sourceLanguage']}) —[${l['relation']}, ${l['status']}]→ '
@@ -1138,7 +1143,18 @@ final List<Command> _studyCommands = [
           '  ${l['evidence']}',
           if (l['citation'] != null) '  Citation: ${l['citation']}',
         ],
-      ].join('\n');
+      ];
+      if (bridge != null) {
+        final langs = (bridge['languages'] as List? ?? const []).join(' → ');
+        lines.add('Terminology bridge ($langs):');
+        for (final c in _list(bridge, 'concepts')) {
+          final forms = (c['formsByLanguage'] as Json? ?? const {}).entries
+              .map((e) => '${e.key}: ${e.value}')
+              .join(' | ');
+          lines.add('  ${c['label']} [${c['domain']}]: $forms');
+        }
+      }
+      return lines.join('\n');
     },
   ),
   Command(
@@ -1690,6 +1706,7 @@ Future<Json> _reception(Library library, Json a) async {
   final query = (a['query'] as String? ?? '').trim();
   final trace = a['trace'] == 'yes';
   final onlyReviewed = a['reviewed'] == 'yes';
+  final termsRaw = (a['terms'] as String? ?? '').trim();
   if (query.isEmpty) {
     final links = onlyReviewed
         ? [
@@ -1705,10 +1722,21 @@ Future<Json> _reception(Library library, Json a) async {
   final links = found.work != null && trace
       ? graph.traceFrom(found.work!.id, onlyReviewed: onlyReviewed)
       : found.links;
+  ReceptionTerminologyBridge? bridge;
+  if (found.work != null && termsRaw.isNotEmpty) {
+    final conceptQuery = termsRaw.toLowerCase() == 'yes' ? null : termsRaw;
+    bridge = graph.traceTerminology(
+      found.work!.id,
+      TerminologyConcordance(),
+      conceptQuery: conceptQuery,
+      onlyReviewed: onlyReviewed,
+    );
+  }
   return {
     'query': query,
     if (found.work != null) 'work': found.work!.toJson(),
     'links': [for (final l in links) l.toJson()],
+    if (bridge != null) 'terminologyBridge': bridge.toJson(),
   };
 }
 

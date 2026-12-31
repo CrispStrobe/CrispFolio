@@ -103,4 +103,53 @@ void main() {
       expect(roundTripped.senses[0].citations.single.quote, 'rationem reddere');
     },
   );
+
+  test(
+    'SCH-08: expanded 25-dictionary register covers Persian, Syriac, Sanskrit, Rabbinic & German and extracts inline prose citations as candidates',
+    () {
+      expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(25));
+      expect(lookupHistoricalDictionary('Steingass 1892')?.sourceLanguage, 'fa');
+      expect(lookupHistoricalDictionary('Payne Smith')?.sourceLanguage, 'syc');
+      expect(lookupHistoricalDictionary('Monier-Williams')?.sourceLanguage, 'sa');
+      expect(lookupHistoricalDictionary('Wahrmund')?.targetLanguage, 'de');
+      expect(lookupHistoricalDictionary('Gesenius-Buhl')?.sourceLanguage, 'hbo');
+      expect(lookupHistoricalDictionary('Jastrow')?.publicationYear, '1903');
+      expect(lookupHistoricalDictionary('Thayer')?.licence, 'CC0-1.0');
+      expect(lookupHistoricalDictionary('Grimm')?.id, 'grimm-dwb');
+
+      final rawDict = PackBuilder(
+        PackInfo(
+          id: 'monier-williams-sa',
+          title: 'A Sanskrit-English Dictionary',
+          language: 'sa',
+          references: 'lexicon',
+          attribution: 'Monier-Williams (1899)',
+          source: 'fixture',
+          licence: Licence.parse('LicenseRef-Public-Domain'),
+        ),
+      );
+      rawDict
+        ..passage('dharma')
+        ..token('dharma:', after: ' ')
+        ..token('law,', after: ' ')
+        ..token('order', after: ' (')
+        ..token('RV', after: ' ')
+        ..token('1.1.1;', after: ' ')
+        ..token('BG', after: ' ')
+        ..token('2.31;', after: ' ')
+        ..token('Arist.', after: ' ')
+        ..token('Metaph.', after: ' ')
+        ..token('1028a)');
+      rawDict.layer('lemma', List.filled(10, 'dharma'));
+
+      final entries = extractHistoricalDictionaryEntries(Pack.open(rawDict.build()), 'dharma');
+      expect(entries, hasLength(1));
+      final sense = entries.single.senses.single;
+      expect(sense.status, DictionarySenseStatus.candidate);
+      expect(
+        sense.citations.map((c) => '${c.work} ${c.ref}'),
+        containsAll(['RV 1.1.1', 'BG 2.31', 'Arist. Metaph. 1028a']),
+      );
+    },
+  );
 }
