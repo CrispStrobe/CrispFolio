@@ -38,6 +38,31 @@ class _ReusePageState extends State<ReusePage> {
   List<ReuseMatch> _matches = const [];
   List<ReuseCluster> _clusters = const [];
   Map<String, PackInfo> _infoById = const {};
+  final Set<String> _recorded = {};
+
+  String _matchKey(ReuseMatch m) =>
+      '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
+
+  Future<void> _recordFontium(Shelf shelf, ReuseMatch m) async {
+    try {
+      final targetPack = m.targetId == widget.pack.info.id
+          ? widget.pack
+          : await shelf.open(m.targetId);
+      final builder = PackBuilder.from(targetPack);
+      addFontiumAnnotation(builder, m);
+      await shelf.add(builder.build());
+      if (!mounted) return;
+      setState(() => _recorded.add(_matchKey(m)));
+      shelf.notices.say('Recorded apparatus fontium on ${_titleFor(m.targetId)} ${m.targetRef}');
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  void _copyCsv(Shelf shelf) {
+    unawaited(Clipboard.setData(ClipboardData(text: exportReuseCsv(_matches))));
+    shelf.notices.say('Copied ${_matches.length} reuse matches as CSV');
+  }
 
   String get _baseLang => widget.pack.info.language.split('-').first;
 
@@ -135,6 +160,12 @@ class _ReusePageState extends State<ReusePage> {
       appBar: AppBar(
         title: const Text('Text reuse', overflow: TextOverflow.ellipsis),
         actions: [
+          if (_matches.isNotEmpty)
+            IconButton(
+              tooltip: 'Copy CSV',
+              icon: const Icon(Icons.table_chart_outlined),
+              onPressed: () => _copyCsv(shelf),
+            ),
           IconButton(
             tooltip: 'Copy recipe JSON',
             icon: const Icon(Icons.code),
@@ -290,6 +321,22 @@ class _ReusePageState extends State<ReusePage> {
                                     'score ${m.score.toStringAsFixed(1)} · '
                                     '${(m.identity * 100).round()}% · ${m.alignedTokens} words',
                                     style: theme.textTheme.bodySmall,
+                                  ),
+                                  TextButton.icon(
+                                    icon: Icon(
+                                      _recorded.contains(_matchKey(m))
+                                          ? Icons.bookmark_added
+                                          : Icons.bookmark_add_outlined,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      _recorded.contains(_matchKey(m))
+                                          ? 'Recorded'
+                                          : 'Record fontium',
+                                    ),
+                                    onPressed: _recorded.contains(_matchKey(m))
+                                        ? null
+                                        : () => unawaited(_recordFontium(shelf, m)),
                                   ),
                                 ],
                               ),

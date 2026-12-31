@@ -1294,6 +1294,7 @@ void main() {
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'aggregate': {'text': 'gnt'},
       'sketch': {'text': 'gnt', 'word': 'ἀρχή'},
+      'sketch-diff': {'text': 'gnt', 'word': 'ἀρχή', 'other': 'λόγος'},
       'textometry': {'text': 'gnt'},
       'reuse': {'text': 'gnt'},
       'collate-multi': {'text': 'gnt,gnt'},

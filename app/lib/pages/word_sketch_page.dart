@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'dart:math' as math;
 
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -11,8 +13,8 @@ import '../words/words.dart';
 import 'reader_page.dart';
 import 'search_page.dart';
 
-/// Interactive Sketch Engine-style Word Sketch and multi-metric collocation
-/// explorer (DH-14).
+/// Interactive Sketch Engine-style Word Sketch, Sketch Diff, and #LancsBox-style
+/// 2-hop Collocation Network explorer (DH-14, DH-17).
 class WordSketchPage extends StatefulWidget {
   const WordSketchPage({super.key, required this.pack, this.initialWord});
 
@@ -27,9 +29,13 @@ class _WordSketchPageState extends State<WordSketchPage> {
   late final TextEditingController _controller = TextEditingController(
     text: widget.initialWord ?? '',
   );
+  final TextEditingController _compareController = TextEditingController();
   AssociationMetric _metric = AssociationMetric.logDice;
   int _window = 5;
+  bool _showNetwork = false;
   WordSketchResult? _sketch;
+  SketchDiffResult? _diff;
+  CollocationNetwork? _network;
   List<CollocationScore> _collocations = const [];
   String? _queryError;
 
@@ -44,14 +50,18 @@ class _WordSketchPageState extends State<WordSketchPage> {
   @override
   void dispose() {
     _controller.dispose();
+    _compareController.dispose();
     super.dispose();
   }
 
   void _run() {
     final raw = _controller.text.trim();
+    final cmp = _compareController.text.trim();
     if (raw.isEmpty) {
       setState(() {
         _sketch = null;
+        _diff = null;
+        _network = null;
         _collocations = const [];
         _queryError = null;
       });
@@ -59,6 +69,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
     }
     try {
       final sketch = wordSketch([widget.pack], raw, limitPerRelation: 15);
+      final diff = cmp.isEmpty ? null : sketchDiff([widget.pack], raw, cmp, limitPerRelation: 15);
       final qStr = WordStatistics.hasLemmas(widget.pack) && !raw.contains(':') ? 'lemma:$raw' : raw;
       final q = Query.parse(qStr);
       final collocs = collocationsFor(
@@ -69,8 +80,21 @@ class _WordSketchPageState extends State<WordSketchPage> {
         minFreq: 1,
         limit: 30,
       );
+      final net = _showNetwork
+          ? collocationNetwork(
+              [widget.pack],
+              raw,
+              depth: 2,
+              window: _window,
+              maxNeighbors: 6,
+              metric: _metric,
+              minFreq: 1,
+            )
+          : null;
       setState(() {
         _sketch = sketch;
+        _diff = diff;
+        _network = net;
         _collocations = collocs;
         _queryError = null;
       });
@@ -108,9 +132,13 @@ class _WordSketchPageState extends State<WordSketchPage> {
 
   @override
   Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
     final theme = Theme.of(context);
+    final colors = theme.colorScheme;
     final info = widget.pack.info;
     final sketch = _sketch;
+    final diff = _diff;
+    final net = _network;
 
     return Scaffold(
       appBar: AppBar(
@@ -120,26 +148,51 @@ class _WordSketchPageState extends State<WordSketchPage> {
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 820),
+          constraints: const BoxConstraints(maxWidth: 840),
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
-              Row(
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
                 children: [
-                  Expanded(
+                  SizedBox(
+                    width: 260,
                     child: TextField(
                       controller: _controller,
                       decoration: const InputDecoration(
                         labelText: 'Word or lemma',
-                        hintText: 'Enter a word or lemma to sketch',
+                        hintText: 'Primary word / lemma',
                         prefixIcon: Icon(Icons.hub_outlined),
                       ),
                       textInputAction: TextInputAction.search,
                       onSubmitted: (_) => _run(),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  SizedBox(
+                    width: 240,
+                    child: TextField(
+                      controller: _compareController,
+                      decoration: const InputDecoration(
+                        labelText: 'Compare with (Sketch Diff)',
+                        hintText: 'Optional 2nd word',
+                        prefixIcon: Icon(Icons.compare_arrows),
+                      ),
+                      textInputAction: TextInputAction.search,
+                      onSubmitted: (_) => _run(),
+                    ),
+                  ),
                   FilledButton(onPressed: _run, child: const Text('Sketch')),
+                  if (sketch != null)
+                    FilterChip(
+                      label: const Text('Collocation Network'),
+                      selected: _showNetwork,
+                      onSelected: (v) {
+                        setState(() => _showNetwork = v);
+                        _run();
+                      },
+                    ),
                 ],
               ),
               const SizedBox(height: 12),
@@ -147,8 +200,8 @@ class _WordSketchPageState extends State<WordSketchPage> {
                 Message(e, icon: Icons.error_outline)
               else if (sketch == null)
                 const Message(
-                  'Enter any word or lemma above to inspect its grammatical partners (Universal Dependencies) '
-                  'and multi-metric collocations (LogDice, MI, MI³, t-score, G²).',
+                  'Enter any word or lemma above to inspect its grammatical partners (Universal Dependencies), '
+                  'compare two words with Sketch Diff, or render a 2-hop Collocation Network.',
                 )
               else ...[
                 Text(
@@ -156,6 +209,130 @@ class _WordSketchPageState extends State<WordSketchPage> {
                   '${sketch.hasSyntax ? 'dependency syntax' : 'positional context (no syntax layer)'}',
                   style: theme.textTheme.bodySmall,
                 ),
+                if (diff != null) ...[
+                  const SizedBox(height: 16),
+                  Text(
+                    'Sketch Diff: ${diff.wordA} (${diff.occurrencesA}) vs ${diff.wordB} (${diff.occurrencesB})',
+                    style: theme.textTheme.titleMedium,
+                  ),
+                  const SizedBox(height: 8),
+                  if (diff.relations.isEmpty)
+                    const Message('No grammatical partners to compare.')
+                  else
+                    Wrap(
+                      spacing: 12,
+                      runSpacing: 12,
+                      children: [
+                        for (final MapEntry(key: rel, value: entries) in diff.relations.entries)
+                          SizedBox(
+                            width: 260,
+                            child: Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(12),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                                  children: [
+                                    Text(
+                                      rel,
+                                      style: theme.textTheme.titleSmall?.copyWith(
+                                        color: colors.primary,
+                                      ),
+                                    ),
+                                    const Divider(height: 12),
+                                    for (final e in entries)
+                                      Padding(
+                                        padding: const EdgeInsets.symmetric(vertical: 3),
+                                        child: Row(
+                                          children: [
+                                            Expanded(
+                                              child: Text(
+                                                e.word,
+                                                style: readingStyle(
+                                                  context,
+                                                  info.language,
+                                                  16,
+                                                ).copyWith(height: 1.2),
+                                                overflow: TextOverflow.ellipsis,
+                                              ),
+                                            ),
+                                            Text(
+                                              '${e.countA}/${e.countB} · '
+                                              'Δ${e.deltaLogDice >= 0 ? '+' : ''}${e.deltaLogDice.toStringAsFixed(1)}',
+                                              style: theme.textTheme.bodySmall?.copyWith(
+                                                color: e.deltaLogDice > 0.5
+                                                    ? colors.primary
+                                                    : e.deltaLogDice < -0.5
+                                                    ? colors.tertiary
+                                                    : colors.onSurfaceVariant,
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                  ],
+                                ),
+                              ),
+                            ),
+                          ),
+                      ],
+                    ),
+                ],
+                if (_showNetwork && net != null && net.edges.isNotEmpty) ...[
+                  const SizedBox(height: 16),
+                  Card(
+                    child: Padding(
+                      padding: const EdgeInsets.all(14),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          Wrap(
+                            spacing: 8,
+                            runSpacing: 6,
+                            crossAxisAlignment: WrapCrossAlignment.center,
+                            children: [
+                              Text(
+                                'Collocation Network (${net.nodes.length} nodes · ${net.edges.length} edges)',
+                                style: theme.textTheme.titleMedium,
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.hub_outlined, size: 16),
+                                label: const Text('Copy GraphML'),
+                                onPressed: () {
+                                  unawaited(
+                                    Clipboard.setData(ClipboardData(text: net.toGraphMl())),
+                                  );
+                                  shelf.notices.say('Copied collocation network GraphML');
+                                },
+                              ),
+                              OutlinedButton.icon(
+                                icon: const Icon(Icons.code, size: 16),
+                                label: const Text('Copy DOT'),
+                                onPressed: () {
+                                  unawaited(Clipboard.setData(ClipboardData(text: net.toDot())));
+                                  shelf.notices.say('Copied collocation network DOT');
+                                },
+                              ),
+                            ],
+                          ),
+                          const SizedBox(height: 8),
+                          SizedBox(
+                            height: 280,
+                            child: CustomPaint(
+                              painter: _CollocationNetworkPainter(
+                                network: net,
+                                seedColor: colors.primary,
+                                hop1Color: colors.secondary,
+                                hop2Color: colors.tertiary,
+                                edgeColor: colors.outlineVariant,
+                                textColor: colors.onSurface,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
                 const SizedBox(height: 16),
                 Text('Grammatical relations', style: theme.textTheme.titleMedium),
                 const SizedBox(height: 8),
@@ -178,7 +355,7 @@ class _WordSketchPageState extends State<WordSketchPage> {
                                   Text(
                                     rel,
                                     style: theme.textTheme.titleSmall?.copyWith(
-                                      color: theme.colorScheme.primary,
+                                      color: colors.primary,
                                     ),
                                   ),
                                   const Divider(height: 12),
@@ -285,4 +462,102 @@ class _WordSketchPageState extends State<WordSketchPage> {
       ),
     );
   }
+}
+
+class _CollocationNetworkPainter extends CustomPainter {
+  _CollocationNetworkPainter({
+    required this.network,
+    required this.seedColor,
+    required this.hop1Color,
+    required this.hop2Color,
+    required this.edgeColor,
+    required this.textColor,
+  });
+
+  final CollocationNetwork network;
+  final Color seedColor, hop1Color, hop2Color, edgeColor, textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (network.nodes.isEmpty) return;
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = math.min(size.width, size.height) * 0.42;
+
+    final positions = <String, Offset>{network.seed: center};
+    final hop1 = [
+      for (final n in network.nodes)
+        if (network.nodeDepth[n] == 1) n,
+    ];
+    final hop2 = [
+      for (final n in network.nodes)
+        if ((network.nodeDepth[n] ?? 2) >= 2) n,
+    ];
+
+    for (var i = 0; i < hop1.length; i++) {
+      final a = (2 * math.pi * i) / math.max(1, hop1.length) - math.pi / 2;
+      positions[hop1[i]] = Offset(
+        center.dx + math.cos(a) * radius * 0.52,
+        center.dy + math.sin(a) * radius * 0.52,
+      );
+    }
+    for (var i = 0; i < hop2.length; i++) {
+      final a = (2 * math.pi * i) / math.max(1, hop2.length) - math.pi / 3;
+      positions[hop2[i]] = Offset(
+        center.dx + math.cos(a) * radius * 0.94,
+        center.dy + math.sin(a) * radius * 0.94,
+      );
+    }
+
+    var maxScore = 1.0;
+    for (final e in network.edges) {
+      maxScore = math.max(maxScore, e.score.abs());
+    }
+
+    for (final e in network.edges) {
+      final a = positions[e.source];
+      final b = positions[e.target];
+      if (a == null || b == null) continue;
+      final w = 0.8 + 2.4 * (e.score.abs() / maxScore).clamp(0.0, 1.0);
+      final paint = Paint()
+        ..color = e.hop == 1 ? seedColor.withValues(alpha: 0.45) : edgeColor
+        ..strokeWidth = w;
+      canvas.drawLine(a, b, paint);
+    }
+
+    for (final n in network.nodes) {
+      final pos = positions[n];
+      if (pos == null) continue;
+      final d = network.nodeDepth[n] ?? 2;
+      final color = d == 0
+          ? seedColor
+          : d == 1
+          ? hop1Color
+          : hop2Color;
+      final r = d == 0
+          ? 7.0
+          : d == 1
+          ? 5.0
+          : 3.5;
+      canvas.drawCircle(pos, r, Paint()..color = color);
+
+      final tp = TextPainter(
+        text: TextSpan(
+          text: n,
+          style: TextStyle(
+            color: textColor,
+            fontSize: d == 0 ? 12 : 10,
+            fontWeight: d == 0 ? FontWeight.w700 : FontWeight.w500,
+          ),
+        ),
+        textDirection: TextDirection.ltr,
+      )..layout(maxWidth: 100);
+      final dx = (pos.dx - tp.width / 2).clamp(2.0, math.max(2.0, size.width - tp.width - 2));
+      final dy = (pos.dy + r + 2).clamp(2.0, math.max(2.0, size.height - tp.height - 2));
+      tp.paint(canvas, Offset(dx.toDouble(), dy.toDouble()));
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _CollocationNetworkPainter oldDelegate) =>
+      oldDelegate.network != network;
 }

@@ -135,4 +135,23 @@ void main() {
     expect(x1 * x2, greaterThan(0));
     expect(x1 * x3, lessThan(0));
   });
+
+  test('sketchDiff compares grammatical partners and computes deltaLogDice (DH-17)', () {
+    final diff = sketchDiff([pack], 'deus', 'creo');
+    expect(diff.wordA, 'deus');
+    expect(diff.wordB, 'creo');
+    expect(diff.relations.containsKey('amod'), isTrue);
+    expect(diff.relations['amod']!.first.word, 'bonus');
+    expect(diff.relations['amod']!.first.deltaLogDice, greaterThan(0));
+    expect(diff.relations.containsKey('obj'), isTrue);
+    expect(diff.relations['obj']!.first.deltaLogDice, lessThan(0));
+  });
+
+  test('collocationNetwork builds 2-hop graph and exports GraphML and DOT (DH-17)', () {
+    final net = collocationNetwork([pack], 'deus', depth: 2, window: 2, minFreq: 1);
+    expect(net.nodes, contains('deus'));
+    expect(net.edges, isNotEmpty);
+    expect(net.toGraphMl(), contains('<graphml'));
+    expect(net.toDot(), contains('graph CollocationNetwork'));
+  });
 }

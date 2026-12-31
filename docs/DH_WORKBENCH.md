@@ -46,24 +46,25 @@ folio aggregate plato --tag=persName --group-by=@ref --format=csv
 ### Textometry, Virtual Subcorpora, Word Sketches & Correspondence Analysis (`DH-03`)
 - **Lexical richness & dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, and Gries's $DP$ across works, parts, or TEI structural subcorpora (`--structure=quote` / `--structure=-quote`).
 - **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
-- **Word Sketches (`folio sketch`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent).
+- **Word Sketches, Sketch Diff & Collocation Networks (`folio sketch`, `folio sketch-diff`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words or subcorpora via `sketchDiff` (`deltaLogDice`), and builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`).
 - **Correspondence Analysis (`--ca=yes`):** Pure-Dart Jacobi SVD factorial coordinates across texts or parts.
 
 ```sh
-folio sketch sblgnt λόγος --limit=15
+folio sketch sblgnt λόγος --limit=15 --network=graphml
+folio sketch-diff sblgnt λόγος σοφία
 folio textometry aug --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
-In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, Juilland's $D$ / Gries's $DP$ dispersion bars, a 5-metric collocation switcher on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage`) and **Text reuse** (`ReusePage`).
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage` — including side-by-side **Sketch Diff** and a radial **Collocation Network** canvas with GraphML/DOT copy) and **Text reuse** (`ReusePage`).
 
 ---
 
 ## 2. Text Reuse, Parallels & Unnamed Citations
 
-*Unifies Passim, TRACER, text-matcher, and Tesserae workflows offline.*
+*Unifies Passim, TRACER, text-matcher, Tesserae, and embedding paraphrase workflows offline.*
 
 - **Winnowing Shingle Index + Local Alignment (`DH-04`):** `ReuseIndex` indexes token or spelling-normalized (`spellingKey`) $n$-gram fingerprints across installed packs and aligns candidate windows with OCR-tolerant **Smith-Waterman** local sequence alignment (`smithWatermanTokens`).
-- **Configurable Hybrid Pipeline (`DH-05`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`) and groups overlapping reused passages across multiple works into connected transmission clusters (`clusterReuses`).
+- **Configurable Hybrid Pipeline & Embedding Paraphrase Fusion (`DH-05`, `DH-18`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`), cosine-similarity paraphrase matching (`semanticParaphraseMatches`, `tier: 'paraphrase'`), RFC-4180 CSV export (`exportReuseCsv`), and connected transmission clustering (`clusterReuses`).
 
 ```sh
 # All-pairs reuse clustering across installed texts (OCR-tolerant spelling normalization)
@@ -73,7 +74,7 @@ folio reuse vul,aug,thom --mode=hybrid --feature=spelling --cluster=yes
 folio reuse thom --against=all --mode=verbatim --min-tokens=4
 ```
 
-In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts, choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe, switch between tier-badged **Matches** and Passim-style **Clusters**, and jump straight into `ReaderPage`. Confirmed reuse matches can also be written back as persistent `fontes` standoff annotations (`addFontiumAnnotation`) to populate an edition's *apparatus fontium*.
+In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts, choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe or **Copy CSV**, switch between tier-badged **Matches** and Passim-style **Clusters**, jump straight into `ReaderPage`, and click **Record fontium** on any match to persist a standoff `fontes` annotation (`addFontiumAnnotation`) directly onto the target pack's *apparatus fontium*.
 
 ---
 
@@ -110,7 +111,7 @@ folio collate-multi wit.a,wit.b,wit.c --format=csv        # Alignment table CSV
 
 In the Flutter GUI, **Collate** (`CollationPage`) includes a **Multi-witness** mode where you can select additional installed witnesses, step through passages, filter by `VariantCategory` or variants-only, and copy TEI parallel-segmentation XML, GraphML, or CSV alignment tables directly.
 
-### Phylogenetic Stemmatology & Contamination Analysis (`DH-09`)
+### Phylogenetic Stemmatology & Contamination Analysis (`DH-09`, `DH-19`)
 Complements CrispFolio's existing **CBGM** genealogy (`folio family`) with undirected phylogenetic methods that work even without manual editorial priority judgements and explicitly expose **manuscript contamination**:
 
 - **Character Matrix & NEXUS I/O:** Excludes orthographic-only sites by default; exports `TAXA`, `CHARACTERS`, and `DISTANCES` NEXUS blocks readable by SplitsTree, PAUP*, and RAxML.
@@ -123,7 +124,7 @@ folio stemma wit.a,wit.b,wit.c,wit.d --export=nexus
 folio stemma wit.a,wit.b,wit.c,wit.d --export=newick
 ```
 
-In the Flutter GUI, **Family of the witnesses** (`FamilyPage`) includes a **Phylogeny & splits** toggle showing the Neighbor-Joining Newick string, Fitch parsimony score, contamination check, and weighted non-trivial splits.
+In the Flutter GUI, **Family of the witnesses** (`FamilyPage`) includes a **Phylogeny & splits** toggle rendering a visual Neighbor-Joining phylogram canvas alongside the Newick string, Fitch parsimony score, contamination check, weighted non-trivial splits, **Copy Newick** / **Copy NEXUS** / **Copy SplitsTree** buttons, and a one-click **Publish edition** shortcut into `ExportPage`.
 
 ### Multi-Layer Critical Editions & Publishing (`DH-10`–`DH-12`)
 `CriticalEdition` unites four synchronized apparatus streams — *apparatus criticus*, *apparatus fontium* (from `<cit>`/`<bibl>` and confirmed reuse matches), *apparatus testimoniorum*, and commentary — and exports to:
@@ -149,6 +150,7 @@ Every CLI command is exposed identically over `folio mcp`:
 |---|---|
 | `folio aggregate` | `aggregate_tei_structure` |
 | `folio sketch` | `word_sketch` |
+| `folio sketch-diff` | `word_sketch_diff` |
 | `folio textometry` | `corpus_textometry` |
 | `folio reuse` | `corpus_text_reuse` |
 | `folio collate-multi` | `collate_multiple_witnesses` |

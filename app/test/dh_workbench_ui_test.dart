@@ -219,6 +219,70 @@ void main() {
     expect(find.textContaining('Neighbor-Joining · Fitch parsimony:'), findsOneWidget);
     expect(find.textContaining('Contamination:'), findsOneWidget);
     expect(find.textContaining('incompatible split pairs'), findsOneWidget);
+    expect(find.text('Copy Newick'), findsOneWidget);
+    expect(find.text('Copy NEXUS'), findsOneWidget);
+    expect(find.text('Copy SplitsTree'), findsOneWidget);
+    expect(find.text('Publish edition'), findsOneWidget);
+
+    await tester.tap(find.text('Publish edition'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ExportPage), findsOneWidget);
+    expect(find.text('Standalone interactive web edition (HTML)'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-17: WordSketchPage supports Sketch Diff and 2-hop Collocation Network', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('lat-diff', 'Diff Corpus', const [
+        ('1.1', ['creavit', 'deus', 'caelum']),
+        ('1.2', ['creavit', 'deus', 'terram']),
+        ('1.3', ['dixit', 'dominus', 'verbum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('lat-diff');
+    await _pumpPage(tester, shelf, WordSketchPage(pack: pack, initialWord: 'creavit'));
+
+    await tester.enterText(find.byType(TextField).at(1), 'dixit');
+    await tester.tap(find.text('Sketch'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Sketch Diff: creavit'), findsOneWidget);
+
+    await tester.tap(find.text('Collocation Network'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Collocation Network ('), findsOneWidget);
+    expect(find.text('Copy GraphML'), findsOneWidget);
+    expect(find.text('Copy DOT'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-18: ReusePage records apparatus fontium onto target pack and exposes Copy CSV', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('r-a', 'Alpha', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+      _richLatinPack('r-b', 'Beta', const [
+        ('2.1', ['et', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+    ]);
+    final pack = await shelf.open('r-a');
+    await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+    expect(find.byTooltip('Copy CSV'), findsOneWidget);
+    expect(find.text('Record fontium'), findsWidgets);
+    await tester.tap(find.text('Record fontium').first);
+    await tester.pumpAndSettle();
+    expect(find.text('Recorded'), findsWidgets);
+
+    final updatedA = await shelf.open('r-a');
+    final updatedB = await shelf.open('r-b');
+    final hasFontes =
+        updatedA.annotations.any((a) => a.type == 'fontes') ||
+        updatedB.annotations.any((a) => a.type == 'fontes');
+    expect(hasFontes, isTrue);
     expect(tester.takeException(), isNull);
   });
 
