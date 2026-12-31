@@ -1,0 +1,29 @@
+name: Check learning session recovery
+on:
+  push:
+    branches: [learn-resume-check-20261229]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 14
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          cache: true
+      - run: cd app && flutter pub get
+      - name: Verify IndexedDB restarts
+        run: |
+          python -m pip install -q playwright
+          python tool/verify_learning_web.py --browser "$(which google-chrome)"
+      - name: Analyze learning code
+        if: always()
+        run: cd app && dart analyze lib/data/learning_profiles.dart lib/data/learning_session.dart lib/pages/learn_page.dart test/learning_session_test.dart test/learn_page_test.dart test/learning_storage_io_test.dart tool/check_learning_web.dart
+      - name: Flutter learning regressions
+        if: always()
+        run: cd app && flutter test --no-pub -r expanded test/learning_session_test.dart test/learning_storage_io_test.dart test/learn_page_test.dart

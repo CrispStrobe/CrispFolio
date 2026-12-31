@@ -3,13 +3,12 @@ part of '../catalogue.dart';
 /// Dictionary source bytes mirrored in cstr/crispfolio-sources at this commit.
 /// See tool/mirror_lexicon_sources.py and tool/lexicon_sources_published.json.
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
-const _lexiconSources =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$_lexiconSourcesRevision/lexicons';
 const _jastrowPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c34d9f86ab40ed8ec1d6628bf33da81d39034cd4/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
+  String? sourceRevision,
   required String id,
   required String title,
   required String author,
@@ -26,7 +25,10 @@ CatalogueEntry _scriptureDictionary({
   required ImportResult Function(String, PackInfo) parse,
   List<String> notes = const [],
 }) {
-  final uri = Uri.parse('$_lexiconSources/$path');
+  final sourcePin = sourceRevision ?? _lexiconSourcesRevision;
+  final uri = Uri.parse(
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$sourcePin/lexicons/$path',
+  );
   return CatalogueEntry(
     length / 1000000,
     () => PackInfo(
@@ -39,7 +41,7 @@ CatalogueEntry _scriptureDictionary({
       licence: Licence.parse(licence),
       attribution: attribution,
       source: uri.toString(),
-      revision: _lexiconSourcesRevision,
+      revision: sourcePin,
       notes: ['https://github.com/$repository/blob/$revision/$readme', ...notes],
     ),
     (info, fetch) async {
@@ -96,6 +98,7 @@ final _jastrow = CatalogueEntry.made(
     ],
   ),
   madeAt: _jastrowPacks,
+  madeSha256: '06a32c034a8b6a086a66f12f719941a467308ed9068cb2b7018f4923f2dc53a9',
 );
 
 final _abbottSmith = _scriptureDictionary(
@@ -195,6 +198,7 @@ final _sophocles = _scriptureDictionary(
       'E. A. Sophocles, A Greek Lexicon of the Roman and Byzantine Periods (from B.C. 146 to A.D. 1100) (New York: Charles Scribner’s Sons, 1887; memorial edition 1914), public domain · OCR/TEI by the Ionian University Sophocles Lexicon project, via open-greek/dilemma@6e56044 · compiled by PatristicTextArchive/pta_lexika@7697f2df',
   repository: 'PatristicTextArchive/pta_lexika',
   revision: '7697f2df412ddd5386fc4902b13f50e702b34cba',
+  sourceRevision: 'f9a556d7cf5f14362ed8abddcf1bb18b718fc3ef',
   readme: 'README.md',
   length: 9631282,
   digest: 'b920350c59ed427e393c8bd40b5902e95e6f3fe72c52e5bc417bc4071363a9f8',

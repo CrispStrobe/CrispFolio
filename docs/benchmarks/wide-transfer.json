@@ -1,0 +1,2160 @@
+{
+  "development": {
+    "IA": {
+      "totals": {
+        "baseline": {
+          "gold": 86,
+          "correct": 56,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "center": {
+          "gold": 86,
+          "correct": 68,
+          "wrong": 3,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 1
+        },
+        "corroborated": {
+          "gold": 86,
+          "correct": 64,
+          "wrong": 1,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "two": {
+          "gold": 86,
+          "correct": 64,
+          "wrong": 1,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "unanchored": {
+          "gold": 86,
+          "correct": 64,
+          "wrong": 1,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "bracketed": {
+          "gold": 86,
+          "correct": 64,
+          "wrong": 1,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "length": {
+          "gold": 86,
+          "correct": 64,
+          "wrong": 1,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "lengthCenter": {
+          "gold": 86,
+          "correct": 68,
+          "wrong": 1,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "relative": {
+          "gold": 86,
+          "correct": 68,
+          "wrong": 1,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        }
+      },
+      "changes": {
+        "triple-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-2-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-2-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "missingParent-2-1to3": {
+          "center": [
+            0,
+            2
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 4,
+        "missingMember": 4,
+        "missingParent": 4,
+        "swap": 4
+      }
+    },
+    "Spir": {
+      "totals": {
+        "baseline": {
+          "gold": 86,
+          "correct": 37,
+          "wrong": 7,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "center": {
+          "gold": 86,
+          "correct": 45,
+          "wrong": 11,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 4,
+          "negativeWrong": 1
+        },
+        "corroborated": {
+          "gold": 86,
+          "correct": 45,
+          "wrong": 9,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 1
+        },
+        "two": {
+          "gold": 86,
+          "correct": 45,
+          "wrong": 7,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "unanchored": {
+          "gold": 86,
+          "correct": 57,
+          "wrong": 9,
+          "addedCorrect": 20,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 1
+        },
+        "bracketed": {
+          "gold": 86,
+          "correct": 51,
+          "wrong": 7,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        },
+        "length": {
+          "gold": 86,
+          "correct": 57,
+          "wrong": 9,
+          "addedCorrect": 20,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 1
+        },
+        "lengthCenter": {
+          "gold": 86,
+          "correct": 57,
+          "wrong": 9,
+          "addedCorrect": 20,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "negativeWrong": 1
+        },
+        "relative": {
+          "gold": 86,
+          "correct": 57,
+          "wrong": 7,
+          "addedCorrect": 20,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 1
+        }
+      },
+      "changes": {
+        "triple-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "missingParent-1-3to1": {
+          "center": [
+            0,
+            2
+          ],
+          "corroborated": [
+            0,
+            2
+          ],
+          "unanchored": [
+            0,
+            2
+          ],
+          "length": [
+            0,
+            2
+          ],
+          "lengthCenter": [
+            0,
+            2
+          ]
+        },
+        "swap-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "missingParent-1-1to3": {
+          "center": [
+            0,
+            2
+          ]
+        },
+        "swap-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-2-3to1": {
+          "unanchored": [
+            3,
+            0
+          ],
+          "bracketed": [
+            3,
+            0
+          ],
+          "length": [
+            3,
+            0
+          ],
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        },
+        "swap-2-3to1": {
+          "unanchored": [
+            3,
+            0
+          ],
+          "length": [
+            3,
+            0
+          ],
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        },
+        "triple-2-1to3": {
+          "unanchored": [
+            3,
+            0
+          ],
+          "bracketed": [
+            3,
+            0
+          ],
+          "length": [
+            3,
+            0
+          ],
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        },
+        "swap-2-1to3": {
+          "unanchored": [
+            3,
+            0
+          ],
+          "length": [
+            3,
+            0
+          ],
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 4,
+        "missingMember": 4,
+        "missingParent": 4,
+        "swap": 4
+      }
+    },
+    "Saffar": {
+      "totals": {
+        "baseline": {
+          "gold": 276,
+          "correct": 166,
+          "wrong": 10,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "center": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "corroborated": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "two": {
+          "gold": 276,
+          "correct": 170,
+          "wrong": 10,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "unanchored": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "bracketed": {
+          "gold": 276,
+          "correct": 172,
+          "wrong": 10,
+          "addedCorrect": 6,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "length": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "lengthCenter": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "relative": {
+          "gold": 276,
+          "correct": 174,
+          "wrong": 10,
+          "addedCorrect": 8,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        }
+      },
+      "changes": {
+        "triple-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-5-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-5-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "Plato": {
+      "totals": {
+        "baseline": {
+          "gold": 10,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "center": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "corroborated": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "two": {
+          "gold": 10,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "unanchored": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "bracketed": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "length": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "lengthCenter": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "relative": {
+          "gold": 10,
+          "correct": 6,
+          "wrong": 1,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "changes": {
+        "natural": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "natural": 1
+      }
+    }
+  },
+  "audits": [
+    {
+      "manifestSha256": "17d0b6889d70dfc7bbd5132391b55ae4b09cfccccdbb232eaf000a342b55bac2",
+      "encodingSha256": "7581d993ca7d9113c1b6acbbd22a350270d2f3bc883a0cd62ed9a25b38f7f45a",
+      "vectorSha256": "eacaa489ae852ce85eac016917b42fd8c5648fc1d93e4f53a75beeadd589c092",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 663,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    {
+      "manifestSha256": "62e5ca92327e24e6ee96e9af50bb70b4357d691b7ef2755d552a610821a03646",
+      "encodingSha256": "cb4f5b03b1843a9337ab35542215722d90d30042d3ee9f43fb6ebbf083df4d5e",
+      "vectorSha256": "926db8037545a07a3797f758e04e6edaad09856bb10bb024d09ebcd57cc51f49",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 130,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    }
+  ],
+  "selected": "bracketed",
+  "transfer": {
+    "Chester": {
+      "totals": {
+        "baseline": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "center": {
+          "gold": 251,
+          "correct": 44,
+          "wrong": 60,
+          "addedCorrect": 1,
+          "lostCorrect": 0,
+          "newWrong": 1,
+          "negativeWrong": 2
+        },
+        "corroborated": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "two": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "unanchored": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "bracketed": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "length": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "lengthCenter": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "relative": {
+          "gold": 251,
+          "correct": 43,
+          "wrong": 59,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      },
+      "changes": {
+        "missingParent-7-1to3": {
+          "center": [
+            1,
+            1
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "Giles": {
+      "totals": {
+        "baseline": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "center": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "corroborated": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "two": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "unanchored": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "bracketed": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "length": {
+          "gold": 451,
+          "correct": 307,
+          "wrong": 5,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "lengthCenter": {
+          "gold": 451,
+          "correct": 313,
+          "wrong": 5,
+          "addedCorrect": 6,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        },
+        "relative": {
+          "gold": 451,
+          "correct": 313,
+          "wrong": 5,
+          "addedCorrect": 6,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 4
+        }
+      },
+      "changes": {
+        "triple-1-3to1": {
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        },
+        "swap-1-3to1": {
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "Astrolabe": {
+      "totals": {
+        "baseline": {
+          "gold": 376,
+          "correct": 150,
+          "wrong": 53,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "center": {
+          "gold": 376,
+          "correct": 154,
+          "wrong": 53,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "corroborated": {
+          "gold": 376,
+          "correct": 154,
+          "wrong": 53,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "two": {
+          "gold": 376,
+          "correct": 150,
+          "wrong": 53,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "unanchored": {
+          "gold": 376,
+          "correct": 154,
+          "wrong": 53,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "bracketed": {
+          "gold": 376,
+          "correct": 152,
+          "wrong": 53,
+          "addedCorrect": 2,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "length": {
+          "gold": 376,
+          "correct": 154,
+          "wrong": 53,
+          "addedCorrect": 4,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "lengthCenter": {
+          "gold": 376,
+          "correct": 160,
+          "wrong": 53,
+          "addedCorrect": 10,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        },
+        "relative": {
+          "gold": 376,
+          "correct": 160,
+          "wrong": 53,
+          "addedCorrect": 10,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 5
+        }
+      },
+      "changes": {
+        "triple-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-7-1to3": {
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        },
+        "swap-7-1to3": {
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "boundary": {
+      "totals": {
+        "baseline": {
+          "gold": 8,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "center": {
+          "gold": 8,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "corroborated": {
+          "gold": 8,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "two": {
+          "gold": 8,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "unanchored": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "bracketed": {
+          "gold": 8,
+          "correct": 1,
+          "wrong": 1,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "length": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "lengthCenter": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        },
+        "relative": {
+          "gold": 8,
+          "correct": 4,
+          "wrong": 1,
+          "addedCorrect": 3,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 0
+        }
+      },
+      "changes": {
+        "natural": {
+          "unanchored": [
+            3,
+            0
+          ],
+          "length": [
+            3,
+            0
+          ],
+          "lengthCenter": [
+            3,
+            0
+          ],
+          "relative": [
+            3,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "natural": 1
+      }
+    },
+    "crossWork": {
+      "totals": {
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "center": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "corroborated": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "two": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "unanchored": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "bracketed": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "length": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "lengthCenter": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        },
+        "relative": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 25,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 25
+        }
+      },
+      "changes": {},
+      "counts": {
+        "Chester": 2,
+        "Giles": 2,
+        "Astrolabe": 2
+      }
+    }
+  },
+  "audit": {
+    "manifestSha256": "0b50a229becd76c5e24bcf0d886765098275e53de20f74d810a1cd40a97b8eac",
+    "encodingSha256": "e20bc233e6e811a7c4d6a8b3bd10913f3b7ff9a4bfb54778cb70b98e880bd279",
+    "vectorSha256": "fa0053aa4f11f91aa8538e95d4d9c426bed08c7c716c759cff153842417601f6",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 456,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "inputs": {
+    "algorismi-algebra.ar": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-algorismi-e3667c13e6/works/alcorpus-algorismi-algebra/alcorpus-v040-ar/ar-tei.xml",
+      "sha256": "67313fc47f530a4c92dd3ca6118688365ec39d65fc2171aa7169514ef140cc61",
+      "licence": "CC-BY-SA-4.0"
+    },
+    "algorismi-algebra-rc.la": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-algorismi-e3667c13e6/works/alcorpus-algorismi-algebra-rc/alcorpus-v040-la/la-tei.xml",
+      "sha256": "783eaf314e34486f2216ed26bed95eca15f216d03a91b1cfc3e82327ec60ad9d",
+      "licence": "CC-BY-SA-4.0"
+    },
+    "mesue-aph.ar": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph/alcorpus-v040-ar/ar-tei.xml",
+      "sha256": "7b98aa0d492a9de53105f8951393096cf6d18dd2f270db3424ecf0ef20e9892d",
+      "licence": "CC-BY-SA-4.0"
+    },
+    "mesue-aph-b.la": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-mesue-8dff8d0b12/works/alcorpus-mesue-aph-b/alcorpus-v040-la/la-tei.xml",
+      "sha256": "921fcdd561fc15d0439ae7cbeca043511768de0ab7c1633483220d334b2757ac",
+      "licence": "CC-BY-SA-4.0"
+    },
+    "saffar-astrolab.ar": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab/alcorpus-v040-ar/ar-tei.xml",
+      "sha256": "7485667889769993a12a399e5aabf2d1290370fed18da05f9e90ec023d5e2268",
+      "licence": "CC-BY-SA-4.0"
+    },
+    "saffar-astrolab-js.la": {
+      "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-saffar-f5cf8fc18e/works/alcorpus-saffar-astrolab-js/alcorpus-v040-la/la-tei.xml",
+      "sha256": "b21bfb8c3c7006c3895d95f6396842c29e52586c7642b6c1d87697ae7b2bd8b5",
+      "licence": "CC-BY-SA-4.0"
+    }
+  },
+  "secondRule": "bracketed",
+  "confirmation": {
+    "Giles": {
+      "totals": {
+        "baseline": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "center": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "corroborated": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "two": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "unanchored": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "bracketed": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "length": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "lengthCenter": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        },
+        "relative": {
+          "gold": 426,
+          "correct": 170,
+          "wrong": 67,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 3
+        }
+      },
+      "changes": {},
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "Astrolabe": {
+      "totals": {
+        "baseline": {
+          "gold": 301,
+          "correct": 243,
+          "wrong": 6,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "center": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "corroborated": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "two": {
+          "gold": 301,
+          "correct": 253,
+          "wrong": 6,
+          "addedCorrect": 10,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "unanchored": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "bracketed": {
+          "gold": 301,
+          "correct": 255,
+          "wrong": 6,
+          "addedCorrect": 12,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "length": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "lengthCenter": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        },
+        "relative": {
+          "gold": 301,
+          "correct": 257,
+          "wrong": 6,
+          "addedCorrect": 14,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 2
+        }
+      },
+      "changes": {
+        "triple-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-3to1": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-1-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "two": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "triple-9-3to1": {
+          "center": [
+            1,
+            0
+          ],
+          "corroborated": [
+            1,
+            0
+          ],
+          "two": [
+            1,
+            0
+          ],
+          "unanchored": [
+            1,
+            0
+          ],
+          "bracketed": [
+            1,
+            0
+          ],
+          "length": [
+            1,
+            0
+          ],
+          "lengthCenter": [
+            1,
+            0
+          ],
+          "relative": [
+            1,
+            0
+          ]
+        },
+        "swap-9-3to1": {
+          "center": [
+            1,
+            0
+          ],
+          "corroborated": [
+            1,
+            0
+          ],
+          "two": [
+            1,
+            0
+          ],
+          "unanchored": [
+            1,
+            0
+          ],
+          "bracketed": [
+            1,
+            0
+          ],
+          "length": [
+            1,
+            0
+          ],
+          "lengthCenter": [
+            1,
+            0
+          ],
+          "relative": [
+            1,
+            0
+          ]
+        },
+        "triple-9-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "bracketed": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        },
+        "swap-9-1to3": {
+          "center": [
+            2,
+            0
+          ],
+          "corroborated": [
+            2,
+            0
+          ],
+          "unanchored": [
+            2,
+            0
+          ],
+          "length": [
+            2,
+            0
+          ],
+          "lengthCenter": [
+            2,
+            0
+          ],
+          "relative": [
+            2,
+            0
+          ]
+        }
+      },
+      "counts": {
+        "intact": 1,
+        "disjoint": 1,
+        "triple": 6,
+        "missingMember": 6,
+        "missingParent": 6,
+        "swap": 6
+      }
+    },
+    "crossWork": {
+      "totals": {
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "center": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "corroborated": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "two": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "unanchored": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "bracketed": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "length": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "lengthCenter": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        },
+        "relative": {
+          "gold": 0,
+          "correct": 0,
+          "wrong": 12,
+          "addedCorrect": 0,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "negativeWrong": 12
+        }
+      },
+      "changes": {},
+      "counts": {
+        "Giles": 1,
+        "Astrolabe": 1
+      }
+    }
+  },
+  "confirmationAudit": {
+    "manifestSha256": "287599c46b182a1e3bf3e42d9ca937ef0ab671a430e9d9e48a4d07948fadb4ea",
+    "encodingSha256": "660ae53abd1a7b301bc691a43bf4a90a45f7d20243a5cb4ff46c9317daf7483f",
+    "vectorSha256": "441595f961b17020c015077d4d61e92dd4ef0a3a601c857c153f963d910976ed",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 324,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  }
+}

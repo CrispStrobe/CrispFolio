@@ -11,12 +11,14 @@ packages/folio_import/tool/check_works.dart makes.
 """
 import collections
 import glob
+import hashlib
 import html
 import json
 import os
 import re
 import runpy
 import sys
+import urllib.parse
 import zipfile
 from concurrent.futures import ProcessPoolExecutor
 
@@ -52,6 +54,13 @@ def short(s, most=110):
 
 def natural(s):
     return [int(p) if p.isdigit() else p for p in re.split(r'(\d+)', s)]
+
+
+def numbered(part):
+    """The rows of a part in Wikimedia's dump, `7`, with the chapter, if each has one, `7*2`."""
+    if 'chapters' not in part:
+        return map(str, part['rows'])
+    return (f'{row}*{chapter}' for row, chapter in zip(part['rows'], part['chapters'], strict=True))
 
 
 def ranges(numbers):
@@ -551,6 +560,13 @@ def persian():
                   f"{w['persian_title']}، {w['persian_author']}", '|'.join([w['file'], *through, *chapters]))
 
 
+def ganjoor():
+    """What the Persian Digital Library lacks, from Ganjoor, made into TEI by tool/ganjoor_tei.py."""
+    for w in json.loads(read(HERE + '/tool/ganjoor_works.json'))['works']:
+        yield row(w['id'], 'fa', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  f"{w['persian_title']}، {w['persian_author']}", w['file'])
+
+
 def church_fathers():
     """The English Church Fathers of Philip Schaff's volumes, made into TEI by tool/fathers_tei.py."""
     series = {'ANF': ('Ante-Nicene Fathers', 'Roberts, Donaldson and Coxe'),
@@ -579,8 +595,48 @@ def early_writings():
 def wikisource_translations(file='wikisource_works.json', language='en'):
     """Translations of ancient and medieval works from Wikisource, made into TEI by tool/wikisource_tei.py."""
     for w in json.loads(read(f'{HERE}/tool/{file}'))['works']:
-        yield row(w['id'], language, os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
-                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), w['file'])
+        licence = credit = source_url = ''
+        place = w['file']
+        description = ''
+        if w.get('form') == 'raw-ocr':
+            if not re.fullmatch(r'[a-f0-9]{40}', w['revision']) or not re.fullmatch(r'[a-f0-9]{64}', w['sha256']):
+                raise ValueError(f"Unpinned OCR edition: {w['id']}")
+            place = f"{place}|{w['revision']}|{w['sha256']}"
+            licence, credit, source_url = 'LicenseRef-Public-Domain', w['credit'], w['source_url']
+            description = 'Uncorrected independent print OCR; no Persian passage alignment.'
+        elif 'perseus' in w:
+            licence = 'CC-BY-SA-3.0-US'
+            credit = 'Perseus Digital Library, Maryam Foradi and Saeed Majidi, CC BY-SA 3.0 US'
+            source_url = f"https://github.com/PerseusDL/canonical-farsiLit/blob/master/data/hafez/divan/{w['perseus']}.xml"
+        elif file == 'persian_translations_works.json':
+            if 'gutenberg' in w:
+                credit = f"Project Gutenberg eBook {w['gutenberg']}; public-domain historical translation; see https://www.gutenberg.org/license for the Gutenberg terms"
+                source_url = f"https://www.gutenberg.org/ebooks/{w['gutenberg']}"
+            elif 'archive' in w or 'scans' in w:
+                scans = w.get('archive') or w['scans']
+                credit = f'Internet Archive, {scans}; public-domain historical translation'
+                source_url = f"https://archive.org/details/{scans.split(',')[0].strip()}"
+        yield row(w['id'], w.get('language', language), os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'],
+                  w['source'] + (f"; tr. {' and '.join(w['translators'])}" if 'translators' in w else ''), place, licence, credit,
+                  description=description, source_url=source_url)
+
+
+def german_fathers():
+    """German translations of the Church Fathers, made into TEI by tool/german_fathers_tei.py."""
+    from german_fathers_tei import source
+    for w in json.loads(read(f'{HERE}/tool/german_fathers_works.json'))['works']:
+        book, translator = source(w)
+        yield row(w['id'], 'de', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'], f'{book}; tr. {translator}', w['file'])
+
+
+def german_scans():
+    """German translations of the Church Fathers, read from scans and made into TEI by tool/fraktur_scans."""
+    d = json.loads(read(f'{HERE}/tool/german_scans_works.json'))
+    sys.path.insert(0, f'{HERE}/tool/fraktur_scans')
+    from tei import source
+    for w in d['works']:
+        book, translator = source(w, d['volumes'])
+        yield row(w['id'], 'de', os.path.getsize(f"{SRC}crispfolio-sources/{w['file']}"), w['author'], w['title'], f'{book}; tr. {translator}', w['file'])
 
 
 def isicily():
@@ -710,12 +766,20 @@ SEFARIA = {
 def sefaria():
     books = json.loads(read(SRC + 'Sefaria-Export/books.json'))
     books = books['books'] if isinstance(books, dict) else books
+    audited_mishnah = {
+        (r['title'], r['edition'], r['path'])
+        for r in json.loads(read(HERE + '/tool/torahcloud_tractate_rights.json'))['tractates']
+        if r['id'].startswith('sefaria.mishnah.') and r.get('current_license') == 'Public Domain'
+    }
     for b in books:
         c = b.get('categories', [])
         kind = c[0] if c[:1] == ['Mishnah'] and len(c) == 2 else c[1] if c[:1] == ['Talmud'] and len(c) < 4 else ''
         if kind not in SEFARIA or b['language'] != 'Hebrew' or b['versionTitle'] != SEFARIA[kind][0]:
             continue
         edition, licence, credit, language, name = SEFARIA[kind]
+        if kind == 'Mishnah':
+            key = (b['title'], edition, b['json_url'].split('/json/')[1])
+            licence = 'LicenseRef-Public-Domain' if key in audited_mishnah else 'LicenseRef-Unknown'
         title = re.sub(r'^(Mishnah|Jerusalem Talmud) ', '', b['title'])
         whole = {'mishnah': 'Mishnah', 'bavli': 'Babylonian Talmud', 'yerushalmi': 'Jerusalem Talmud'}[name]
         size = {'mishnah': 60_000, 'bavli': 900_000, 'yerushalmi': 500_000}[name]
@@ -742,10 +806,12 @@ def bonaventure():
         yield row('bonaventure.' + item['id'].removeprefix('bonaventure-'), item['language'], size,
                   item['author'], item['title'], edition, item['mirror_path'],
                   'LicenseRef-Public-Domain', digitised_by(item['source']))
-    yield row('bonaventure.sentences-scta', 'la', 19_000_000, 'Bonaventure',
-              'Commentaria in quatuor libros Sententiarum',
-              'Quaracchi 1882–1889, SCTA transcription', 'scta:bonaventurecommentary',
-              'CC-BY-NC-SA-4.0', 'Scholastic Commentaries and Texts Archive (SCTA), CC BY-NC-SA 4.0')
+    # Both collection entries must follow the same reviewed SCTA witness.
+    witness = next(r for r in medieval_witnesses('scta') if r[0] == 'scta.bonaventurecommentary')
+    witness[0] = 'bonaventure.sentences-scta'
+    witness[4] = 'Commentaria in quatuor libros Sententiarum'
+    witness[5] = 'Quaracchi 1882–1889, SCTA transcription'
+    yield witness
 
 
 def wroot_bonaventure():
@@ -782,17 +848,29 @@ def public_domain():
 
 def scta():
     data = json.loads(read(HERE + '/tool/scta_works.json'))
-    pins = {r[0]:r for r in medieval_witnesses('scta')}
+    pins = {}
+    for r in medieval_witnesses('scta'):
+        if r[0] in pins:
+            raise ValueError('Duplicate SCTA pin ' + r[0])
+        pins[r[0]] = r
+    review = json.loads(read(HERE + '/tool/medieval_scta_sentences_audit.json'))
+    for e in review['editions']:
+        key = 'scta.' + e['id'].lower()
+        pin = pins.get(key)
+        digest = e['selection_sha256' if e['held'] else 'sha256']
+        if not pin or pin[7] != 'CC-BY-NC-SA-4.0' or pin[6].split('|')[-1] != digest:
+            raise ValueError('Missing or changed SCTA selection ' + key)
+    if not os.path.exists(HERE + '/tool/medieval_scta_remaining_published.json'):
+        raise ValueError('Missing verified SCTA publication')
     for work in data['works']:
-        if work.get('excluded_reason'):
+        if work.get('excluded_reason') or work['id'] in review['holds']:
             continue
         key = 'scta.' + work['id'].lower()
         if key in pins:
             yield pins.pop(key)
-        elif key not in {'scta.plaoulcommentary', 'scta.plaoulreportatio'}:
-            yield row(key, work.get('language', 'la'), work['kilobytes'] * 1000,
-                      work.get('author') or '', work['title'], 'SCTA reading text', work['id'])
     yield from pins.values()
+    if os.path.exists(HERE + '/tool/hallberg_scta_reader.json'):
+        yield from runpy.run_path(HERE + '/tool/hallberg_reader_index.py')['rows']('scta')
 
 
 def patrologia_latina_migne():
@@ -806,6 +884,11 @@ def patrologia_latina_migne():
                   f'Patrologia Latina, vol. {n}',
                   f"Migne, Patrologia Latina {'–'.join(volumes)}",
                   f"ia:{w['identifier']}", 'LicenseRef-Public-Domain', '')
+
+
+GREEK_READ = ('J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
+              'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
+              'https://doi.org/10.5281/zenodo.23999544)')
 
 
 def patrologia_graeca_migne():
@@ -831,19 +914,25 @@ def patrologia_graeca_migne():
             # By the edition a citation finds the columns that are marks.
             if id in CORRECTED:
                 edition = f"Migne, Patrologia Graeca {'–'.join(CORRECTED[id]['columns'])}"
+        if 'read' in CORRECTED.get(id, {}):
+            # The same, but its Greek was read again.
+            credit = GREEK_READ
         yield row(id, language, w['bytes'], 'Patres Ecclesiae Graecae', title, edition, place, licence, credit)
-        if (greek := id + '.grc') in CORRECTED:
+        if (greek := id + '.grc') in CORRECTED and 'read' in CORRECTED[greek]:
             yield row(greek, 'grc', CORRECTED[greek]['bytes'], 'Patres Ecclesiae Graecae', title + ', textus Graecus',
-                      edition, place, licence,
-                      'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); Greek read with the CLLG '
-                      'Polytonic Greek Model (Karamolegkou, Angleraud, Sagot, Laurent, Smith, Gabay, Clérice, CC BY 4.0, '
-                      'https://doi.org/10.5281/zenodo.23999544)')
-        # The Latin columns of a volume whose Greek is there from elsewhere, and a further part.
-        for latin, more in (id + '.la', ', textus Latinus'), (f'{id}.2' if n == 16 else '', ', pars 2'):
-            if latin in CORRECTED:
-                yield row(latin, 'la', CORRECTED[latin]['bytes'], 'Patres Ecclesiae Graecae', title + more,
-                          f"Migne, Patrologia Graeca {'–'.join(CORRECTED[latin]['columns'])}",
-                          f"ia:{CORRECTED[latin]['scan']}", 'LicenseRef-Public-Domain',
+                      edition, place, licence, GREEK_READ)
+        # The Latin columns of a volume whose Greek is there from elsewhere, and further parts.
+        parts = [(f'{id}.{p}', f', pars {p}') for p in (2, 3)] if n == 16 else []
+        # Of these the Internet Archive has another scan whose Greek is legible.
+        greek = [(i + '.grc', more + ', textus Graecus') for i, more in [(id, '')] + parts
+                 if i != id or 'read' not in CORRECTED.get(i + '.grc', {})]
+        for more_id, more in [(id + '.la', ', textus Latinus')] + parts + greek:
+            if more_id in CORRECTED:
+                yield row(more_id, 'grc' if more_id.endswith('.grc') else 'la', CORRECTED[more_id]['bytes'],
+                          'Patres Ecclesiae Graecae', title + more,
+                          f"Migne, Patrologia Graeca {'–'.join(CORRECTED[more_id]['columns'])}",
+                          f"ia:{CORRECTED[more_id]['scan']}", 'LicenseRef-Public-Domain',
+                          GREEK_READ if 'read' in CORRECTED[more_id] else
                           'J.-P. Migne, Patrologiae cursus completus, Series Graeca (public domain); OCR Internet Archive')
 
 
@@ -874,6 +963,19 @@ MIGNE_NAMES = {
 }
 
 
+def printed_columns(work, columns):
+    """The first and last column of a work as Migne has them, by the list that `importMigneGreek` uses."""
+    line = re.search(rf'^{re.escape(work)} (.+)$', read(HERE + '/packages/folio_import/lib/src/migne_columns.dart'), re.M)
+    out = []
+    for c in map(int, columns.split('-')):
+        for m in re.finditer(r'(?:(\d*)-(\d*):)?([+-]\d+)(?: |$)', line[1] if line else ''):
+            if int(m[1] or 0) <= c <= int(m[2] or 9999):
+                c += int(m[3])
+                break
+        out.append(str(c))
+    return '-'.join(out)
+
+
 def patrologia_graeca_works():
     top = SRC + 'Patrologiae-Graecae-Patris-Migne/texts/'
     for file in sorted(glob.glob(top + 'PG*/works.tsv')):
@@ -898,6 +1000,7 @@ def patrologia_graeca_works():
             if folder == 'PG087_2':
                 # The files count from 22, and Migne from 1545, as `importMigneGreek` does.
                 columns = '-'.join(str(int(c) + 1523) for c in columns.split('-'))
+            columns = printed_columns(f'pg{number.replace(".", "-")}.{slug(name)}', columns)
             yield row(f'pg{number.replace(".", "-")}.{slug(name)}', 'grc', os.path.getsize(text), author, title,
                       f'PG {number}, {columns.replace("-", "–")}', f'{folder}/works/{name}.md')
 
@@ -933,6 +1036,11 @@ def vetera_novis(collection):
     for w in data['works']:
         # Some are there in translation only: their files have headings and no text.
         if w['collection'] != collection or w['language'] not in w['available_languages']:
+            continue
+        # The Dodds source credit clears only propositions 1–65, but the
+        # historical HF payload contains all 211. No reader offer until a
+        # separately verified scope-limited witness is published (VN-12).
+        if (w['slug'], w['language']) == ('elementatio-theologica-proclus', 'grc'):
             continue
         credit = w.get('credit') or ''
         if credit in ('', 'Vetera Novis (veteranovis.org)'):
@@ -995,6 +1103,42 @@ def blb_prints():
 def medieval_witnesses(collection):
     prints = blb_prints() if collection == 'medieval-ocr' else {}
     batches = json.loads(read(HERE + '/tool/medieval_witness_published.json'))
+    if collection == 'scta':
+        prefix = HERE + '/tool/medieval_scta_doctrina_'
+        split_batch = json.loads(read(prefix + 'published.json'))
+        review = json.loads(read(prefix + 'audit.json'))
+        parts = {p['id']:p for e in review['editions'] for p in e['parts']}
+        if (not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', split_batch['receipt'])
+                or len(split_batch['files']) != len(parts)
+                or {w['id'] for w in split_batch['files']} != set(parts)):
+            raise ValueError('Incomplete SCTA selection')
+        for w in split_batch['files']:
+            part = parts[w['id']]
+            licence = 'LicenseRef-Public-Domain' if part['licence'] == 'public_domain' else part['licence']
+            if licence != w['licence'] or any(w[k] != part[k] for k in ('path','bytes','sha256','edition')):
+                raise ValueError('Unverified SCTA selection')
+        batches.append(split_batch)
+        sentences = json.loads(read(HERE + '/tool/medieval_scta_sentences_published.json'))
+        if not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', sentences['receipt']):
+            raise ValueError('Missing SCTA receipt')
+        batches.append(sentences)
+        remaining_path = HERE + '/tool/medieval_scta_remaining_published.json'
+        remaining_batch = None
+        if os.path.exists(remaining_path):
+            remaining_batch = json.loads(read(remaining_path))
+            remainder = json.loads(read(HERE + '/tool/medieval_scta_remaining_audit.json'))
+            parts = {p['id']:p for e in remainder['editions'] for p in e.get('parts', [])}
+            if (not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', remaining_batch['receipt'])
+                    or len(remaining_batch['files']) != len(parts)
+                    or {w['id'] for w in remaining_batch['files']} != set(parts)):
+                raise ValueError('Incomplete remaining SCTA selections')
+            for w in remaining_batch['files']:
+                p = parts[w['id']]
+                licence = 'LicenseRef-Public-Domain' if p['licence']=='public_domain' else p['licence']
+                if w['licence'] != licence or any(w[k] != p[k] for k in
+                        ('path','bytes','sha256','edition','language','components','tier')):
+                    raise ValueError('Unverified remaining SCTA selection '+w['id'])
+            batches.append(remaining_batch)
     for batch in batches:
         revision = batch['revision']
         if not re.fullmatch(r'[0-9a-f]{40}', revision):
@@ -1005,6 +1149,8 @@ def medieval_witnesses(collection):
             ocr = collection == 'medieval-ocr'
             expected = ({'LicenseRef-Public-Domain'} if ocr else
                         {'CC-BY-NC-SA-4.0', 'CC-BY-SA-4.0'} if collection == 'scta' else {'CC0-1.0'})
+            if collection == 'scta' and (batch is split_batch or batch is remaining_batch):
+                expected |= {'LicenseRef-Public-Domain', 'CC-BY-4.0'}
             if (w['licence'] not in expected or not w['path'].endswith('-ocr.txt' if ocr else '-tei.xml')
                     or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
                 raise ValueError('Unverified witness ' + w['id'])
@@ -1020,6 +1166,206 @@ def medieval_witnesses(collection):
                       place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
 
 
+def reichenau_ground_truth():
+    receipt = json.loads(read(HERE + '/tool/reichenau_ground_truth_published.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Unpinned Reichenau ground truth')
+    titles = {'de': 'German', 'mul': 'Latin–German', 'la': 'Latin'}
+    seen = set()
+    for w in receipt['files']:
+        lang = w['language']
+        if (lang not in titles or w['licence'] != 'CC-BY-SA-4.0' or w['tier'] != 'B'
+                or w['quality'] != 'ground-truth-excerpts'
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']) or w['bytes'] <= 0):
+            raise ValueError('Unverified Reichenau ground truth ' + w['id'])
+        if w['variant'] == lang + '-page-xml':
+            continue  # Preserve source PAGE separately; do not make a duplicate reader entry.
+        if (w['variant'] != lang + '-tei' or not w['path'].endswith('/' + lang + '-tei.xml')
+                or lang in seen):
+            raise ValueError('Unexpected Reichenau reading edition ' + w['id'])
+        seen.add(lang)
+        yield row('reichenau-ground-truth.' + lang, lang, w['bytes'], '',
+                  'Reichenau ground truth: ' + titles[lang] + ' training excerpts',
+                  'BLB corrected training pages, v1 (2024)', '|'.join((w['path'], revision, w['sha256'])),
+                  w['licence'], w['credit'], description=w['notes'], source_url=w['source_url'])
+    if seen != set(titles):
+        raise ValueError('Missing Reichenau reading partition')
+
+
+def lta_annotated():
+    yield from _lta_batch('expansion')
+    if os.path.exists(HERE + '/tool/medieval_lta_monastic_published.json'):
+        yield from _lta_batch('monastic')
+    if os.path.exists(HERE + '/tool/medieval_lta_doctrina_published.json'):
+        yield from _lta_batch('doctrina')
+
+
+def _lta_batch(batch):
+    receipt = json.loads(read(HERE + f'/tool/medieval_lta_{batch}_published.json'))
+    revision = receipt['revision']
+    if (not re.fullmatch(r'[0-9a-f]{40}', revision)
+            or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', receipt['receipt'])):
+        raise ValueError('Unpinned LTA expansion')
+    audit = json.loads(read(HERE + f'/tool/medieval_lta_{batch}_audit.json'))
+    approved = {'lta-annotated.' + e['id'].lower().replace('_', '-'): e
+                for e in audit['editions'] if e['decision'] == 'publish-tier-b'}
+    if len(receipt['files']) != len(approved) or {w['id'] for w in receipt['files']} != set(approved):
+        raise ValueError('Incomplete LTA expansion receipt')
+    for w in receipt['files']:
+        e = approved[w['id']]
+        if (w['bytes'] != e['bytes'] or w['sha256'] != e['sha256']
+                or w['licence'] != 'CC-BY-NC-4.0'
+                or w['tier'] != 'B' or w['language'] != 'la'
+                or w['quality'] not in ('annotated-analytical-tei', 'annotated-edition-tei')
+                or w['path'] != f"authors/{e['author_id']}/works/{e['work_id']}/lta-{e['id'].replace('_','-')}/la-tei.xml" or w['bytes'] <= 0
+                or not re.fullmatch(r'[0-9a-f]{64}', w['sha256'])):
+            raise ValueError('Unverified LTA reader edition ' + w['id'])
+        yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                  '|'.join((w['path'], revision, w['sha256'])), w['licence'], w['credit'],
+                  description=w['notes'], source_url=w['url'])
+
+def author_expansion():
+    receipt=json.loads(read(HERE+'/tool/author_expansion_published.json'))
+    h=json.loads(read(HERE+'/tool/hammer_correspondence_audit.json'))
+    lta=json.loads(read(HERE+'/tool/medieval_lta_chartres_audit.json'))
+    revision=receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned author expansion')
+    expected={e['path']:e for e in h['editions'] if e['decision']=='publish-tier-b'}
+    for e in lta['editions']:
+        if e['decision']=='publish-tier-b':
+            expected[f"authors/{e['author_id']}/works/{e['work_id']}/lta-{e['id'].replace('_','-')}/la-tei.xml"]=e
+    if len(receipt['files'])!=len(expected) or {v['path'] for v in receipt['files']}!=set(expected):
+        raise ValueError('Incomplete author expansion receipt')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-NC-4.0'
+                or v['tier']!='B' or v['language']!=e.get('language','la') or v['format']!='xml'
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified author edition '+v['path'])
+        is_letter='letter_characters' in e
+        ident=('letter-' if is_letter else 'lta-')+e['id'].replace('_','-')
+        title=v['reader_title']+(' (attributed)' if e['id']=='70585_188_4491' else '')
+        yield row('author-expansion.'+ident,v['language'],v['bytes'],v['reader_author'],title,
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+    # Additional GAMS letters are independently pinned; the original 42-entry
+    # receipt and its exact expected set remain untouched.
+    extra_path=HERE+'/tool/hammer_expansion_published.json'
+    if os.path.exists(extra_path):
+        extra=json.loads(read(extra_path))
+        audit=json.loads(read(HERE+'/tool/scta_priority_audit.json'))['hammer']
+        expected={e['path']:e for e in audit['editions'] if e['decision']=='publish-tier-b'}
+        if not re.fullmatch(r'[0-9a-f]{40}',extra['revision']) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',extra['receipt']):
+            raise ValueError('Unpinned further Graz letters')
+        if len(extra['files'])!=len(expected) or {v['path'] for v in extra['files']}!=set(expected):
+            raise ValueError('Incomplete further Graz letters')
+        for v in extra['files']:
+            e=expected[v['path']]
+            if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-NC-4.0'
+                    or v['id']!='author-expansion.letter-'+e['id'] or v['language']!=e['language']):
+                raise ValueError('Unverified further Graz letter '+v['path'])
+            yield row(v['id'],v['language'],v['bytes'],v['author'],v['title'],v['edition'],
+                      '|'.join((v['path'],extra['revision'],v['sha256'])),v['licence'],v['credit'],
+                      description=v['notes'],source_url=v['url'])
+
+
+def ref_transcriptions():
+    receipt = json.loads(read(HERE+'/tool/ref_transcriptions_published.json'))
+    audit = json.loads(read(HERE+'/tool/ref_transcriptions_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned ReF publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete ReF publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='CC-BY-SA-4.0'
+                or v['tier']!='B' or v['language']!='de' or v['format']!='xml'
+                or v['source_pdf_sha256']!=e['source_pdf_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified ReF witness '+v['path'])
+        yield row('ref-transcriptions.'+e['id'],'de',v['bytes'],v['reader_author'],v['reader_title']+' (excerpt)',
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+def zwingli_oll():
+    receipt = json.loads(read(HERE+'/tool/zwingli_oll_published.json'))
+    audit = json.loads(read(HERE+'/tool/zwingli_oll_audit.json'))
+    revision = receipt['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}',revision) or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json',receipt['receipt']):
+        raise ValueError('Unpinned Zwingli publication')
+    expected = {e['path']:e for e in audit['editions']}
+    if len(receipt['files']) != len(expected) or {v['path'] for v in receipt['files']} != set(expected):
+        raise ValueError('Incomplete Zwingli publication')
+    for v in receipt['files']:
+        e=expected[v['path']]
+        if (v['sha256']!=e['sha256'] or v['bytes']!=e['bytes'] or v['licence']!='LicenseRef-Public-Domain'
+                or v['tier']!='A' or v['language']!='en' or v['format']!='xml'
+                or v['source_epub_sha256']!=e['source_epub_sha256']
+                or not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or v['bytes']<=0):
+            raise ValueError('Unverified Zwingli witness '+v['path'])
+        yield row('zwingli-oll.'+e['id'],'en',v['bytes'],v['reader_author'],v['reader_title'],
+                  v['reader_edition'],'|'.join((v['path'],revision,v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['reader_source'])
+
+
+def scholarly_etexts():
+    """Only enable reader rows from independently verified immutable receipts."""
+    seen=set()
+    seen_paths=set()
+    for pins in sorted(glob.glob(HERE+'/tool/scholarly_etext*_published.json')):
+        base=pins.removesuffix('published.json')
+        for cells in scholarly_etext_batch(base):
+            path=cells[6].split('|')[0]
+            if cells[0] in seen or path in seen_paths:
+                raise ValueError('Duplicate scholarly witness '+cells[0])
+            seen.add(cells[0])
+            seen_paths.add(path)
+            yield cells
+
+
+def scholarly_etext_batch(base):
+    audit=json.loads(read(base+'audit.json'))
+    pin=json.loads(read(base+'published.json'))
+    with open(base+'receipt.json','rb') as f:
+        raw=f.read()
+    receipt=json.loads(raw)
+    expected={'scholarly-etexts.'+e['id']:e for e in audit['editions']
+              if e['decision']=='publish-tier-a'}
+    recorded={v['reader_id']:v for v in receipt['published']}
+    if (receipt['registry']!=audit
+            or pin['receipt']!='audit/medieval_'+hashlib.sha256(raw).hexdigest()+'.json'
+            or not re.fullmatch(r'[0-9a-f]{40}',pin['revision'])
+            or len(recorded)!=len(receipt['published'])
+            or len(expected)!=len(pin['files'])
+            or set(recorded)!=set(expected)
+            or {v['id'] for v in pin['files']}!=set(expected)):
+        raise ValueError('Unverified scholarly e-text batch')
+    for v in pin['files']:
+        e=expected[v['id']]
+        r=recorded[v['id']]
+        if (v['tier']!='A' or v['licence'] not in
+                ('CC0-1.0','CC-BY-3.0','CC-BY-4.0','LicenseRef-Public-Domain')
+                or any(v[k]!=r[k] for k in ('path','sha256','bytes','credit','notes','tier',
+                                           'language','licence','source_sha256','body_units'))
+                or any(v[k]!=e[k] for k in ('path','credit','notes','language','licence',
+                                            'source_sha256','body_units','author','edition'))
+                or v['title']!=e['title'] or v['url']!=e['edition_url']
+                or r['uncompressed_sha256']!=e['uncompressed_sha256']
+                or not v['path'].endswith('/'+v['language']+'-tei.xml.gz')
+                or v['bytes']<=0 or not re.fullmatch(r'[0-9a-f]{64}',v['sha256'])):
+            raise ValueError('Unverified scholarly e-text '+v['id'])
+        yield row(v['id'],v['language'],v['bytes'],v['author'],v['title'],v['edition'],
+                  '|'.join((v['path'],pin['revision'],v['sha256'])),v['licence'],v['credit'],
+                  description=v['notes'],source_url=v['url'])
+
+
 def medieval_priority(collection):
     receipt = json.loads(read(HERE + '/tool/medieval_priority_published.json'))
     for w in receipt['files']:
@@ -1028,10 +1374,119 @@ def medieval_priority(collection):
         expected = ('CC-BY-4.0',) if collection == 'medieval-tei' else ('CC-BY-NC-4.0', 'CC-BY-NC-SA-4.0')
         if w['licence'] not in expected or not re.fullmatch(r'[0-9a-f]{64}', w['sha256']):
             raise ValueError('Unverified medieval edition ' + w['id'])
+        # LTA has a separate importer for its source-declared lexical analyses.
+        # Pin its bytes in addition to the immutable revision.
+        place = ('|'.join((w['path'], receipt['revision'], w['sha256']))
+                 if w['id'].startswith('medieval-tei-research.lta-') else w['path'])
         yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
-                  w['path'], w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+                  place, w['licence'], w['credit'], description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei-research' and os.path.exists(HERE + '/tool/medieval_textor_published.json'):
+        batch = json.loads(read(HERE + '/tool/medieval_textor_published.json'))
+        review = json.loads(read(HERE + '/tool/medieval_textor_audit.json'))
+        expected = {w['reader_id']: w for w in review['editions'] if w['decision']=='publish-tier-b'}
+        if (not re.fullmatch(r'[0-9a-f]{40}', batch['revision'])
+                or not re.fullmatch(r'audit/medieval_[0-9a-f]{64}\.json', batch['receipt'])
+                or len(batch['files']) != len(expected)
+                or {w['id'] for w in batch['files']} != set(expected)):
+            raise ValueError('Incomplete Textor publication')
+        for w in batch['files']:
+            e = expected[w['id']]
+            if (w['licence'] != 'CC-BY-NC-SA-4.0' or w['tier'] != 'B' or w['language'] != 'la'
+                    or any(w[k] != e[k] for k in ('path','sha256','bytes','uncompressed_bytes','uncompressed_sha256'))
+                    or not w['path'].endswith('/la-tei.xml.gz') or w['bytes'] <= 0):
+                raise ValueError('Unverified Textor witness ' + w['id'])
+            yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                      '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
+                      description=w['notes'], source_url=w['url'])
+    if collection == 'medieval-tei-research':
+        yield from verified_textor_batches()
+        yield from verified_digiliblt_batches()
     if collection == 'medieval-tei':
         yield from medieval_witnesses(collection)
+
+
+def verified_textor_batches():
+    """Only import immutable publication receipts and their matching reader pins."""
+    seen = set()
+    for pins_path in sorted(glob.glob(HERE + '/tool/medieval_textor_*_published.json')):
+        base = pins_path.removesuffix('_published.json')
+        with open(base + '_receipt.json', 'rb') as f:
+            raw = f.read()
+        receipt = json.loads(raw)
+        batch = json.loads(read(pins_path))
+        review = json.loads(read(base + '_audit.json'))
+        expected = {w['reader_id']: w for w in receipt['published']}
+        if (receipt['registry'] != review
+                or batch['receipt'] != 'audit/medieval_' + hashlib.sha256(raw).hexdigest() + '.json'
+                or not re.fullmatch(r'[0-9a-f]{40}', batch['revision'])
+                or len(expected) != len(receipt['published'])
+                or len(batch['files']) != len(expected)
+                or {w['id'] for w in batch['files']} != set(expected)):
+            raise ValueError('Unverified Textor batch: ' + pins_path)
+        for w in batch['files']:
+            e = expected[w['id']]
+            if (w['id'] in seen or not w['id'].startswith('medieval-tei-research.textor-')
+                    or w['licence'] not in ('CC-BY-NC-SA-4.0','CC-BY-SA-4.0')
+                    or w['tier'] != 'B' or w['language'] != 'la'
+                    or any(w[k] != e[k] for k in ('path','sha256','bytes','licence','tier','language',
+                                                  'uncompressed_bytes','uncompressed_sha256','source_sha256',
+                                                  'credit','notes'))
+                    or not w['path'].endswith('/la-tei.xml.gz') or w['bytes'] <= 0):
+                raise ValueError('Unverified Textor witness ' + w['id'])
+            seen.add(w['id'])
+            yield row(w['id'], 'la', w['bytes'], w['author'], w['title'], w['edition'],
+                      '|'.join((w['path'], batch['revision'], w['sha256'])), w['licence'], w['credit'],
+                      description=w['notes'], source_url=w['url'])
+
+
+def verified_digiliblt_batches():
+    """Only activate exact original digilibLT receipts with ported file grants."""
+    from mirror_digiliblt import GRANTS, PREFIX, reader_id
+    seen = set()
+    for pins_path in sorted(glob.glob(HERE + '/tool/medieval_digiliblt_*_published.json')):
+        base = pins_path.removesuffix('_published.json')
+        batch = json.loads(read(pins_path))
+        rev = batch['revision']
+        expected = {f['reader_id']: f for f in batch['files']}
+        if (not re.fullmatch(r'[0-9a-f]{40}', rev) or
+                len(expected) != len(batch['files']) or len(expected) != batch['approved']):
+            raise ValueError('Unverified digilibLT batch: ' + pins_path)
+        activated = set()
+        for shard in batch['receipts']:
+            with open(base + '_receipt_' + shard['batch'] + '.json', 'rb') as f:
+                raw = f.read()
+            receipt = json.loads(raw)
+            if shard['receipt'] != 'audit/medieval_' + hashlib.sha256(raw).hexdigest()+'.json':
+                raise ValueError('Wrong digilibLT receipt hash')
+            ed = {reader_id(e): e for e in receipt['registry']['editions'] if e['decision']=='publish-tier-b'}
+            if (len(receipt['registry']['editions']) != shard['reviewed'] or
+                    len(ed) != len(receipt['published']) or len(ed)!=shard['approved'] or
+                    set(ed) != {v['reader_id'] for v in receipt['published']}):
+                raise ValueError('Incomplete digilibLT receipt')
+            for v in receipt['published']:
+                k = v['reader_id']
+                e = ed[k]
+                pin = expected[k]
+                if (k in seen or not k.startswith(PREFIX) or
+                        v['tier']!='B' or v['language']!='la' or
+                        e['file_grant'] not in GRANTS or v['licence']!=GRANTS[e['file_grant']] or
+                        not e['double_proofread'] or
+                        v['source_sha256']!=e['source_sha256'] or
+                        v['uncompressed_sha256']!=e['source_sha256'] or
+                        v['uncompressed_bytes']!=e['source_bytes'] or
+                        v['handle']!=e['lead']['handle'] or
+                        any(pin[p]!=v[p] for p in ('reader_id','handle','path','sha256','licence')) or
+                        not re.fullmatch(r'[0-9a-f]{64}',v['sha256']) or
+                        not v['path'].endswith('/la-tei.xml.gz') or v['bytes']<=0):
+                    raise ValueError('Unverified digilibLT witness '+k)
+                seen.add(k);activated.add(k)
+                name={'Boethius (Anicius Manlius Seuerinus Boethius)':'Boethius',
+                      'Cassiodorus (Flauius Magnus Aurelius Cassiodorus Senator)':'Cassiodorus'}.get(e['author'],e['author'])
+                yield row(k,'la',v['bytes'],name,e['title'],'digilibLT · source-proofread TEI',
+                          '|'.join((v['path'],rev,v['sha256'])),v['licence'],v['credit'],
+                          description=v['notes'],source_url=e['lead']['record'])
+        if activated != set(expected):
+            raise ValueError('Unactivated digilibLT receipt records')
 
 
 def medieval_ocr():
@@ -1084,6 +1539,45 @@ def idealism_edition():
         edition = w.get('original_title') or w.get('edition_title') or 'Edition Deutscher Idealismus'
         yield row(f"idealism-edition.{w['author']}.{w['work_slug']}", 'de', w['bytes'],
                   w['author_name'], w['title'], edition, w['file'], 'CC-BY-4.0', w['credit'])
+
+
+def german_thought():
+    data = json.loads(read(HERE + '/tool/german_thought_works.json'))
+    archive = 'Deutsches Textarchiv, Berlin-Brandenburgische Akademie der Wissenschaften, '
+    credit = {n: f'{archive}https://www.deutschestextarchiv.de/{n}'
+              for n in [w['id'] for w in data['works']] + ['luther_septembertestament_1522']}
+
+    def place(w):
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        return f"{w['file']}|{data['revision']}|{w['sha256']}"
+
+    for w in data['works']:
+        yield row('german-thought.' + w['id'], 'de', w['bytes'], w['author'], w['title'], w['edition'],
+                  place(w), w['licence'], credit[w['id']])
+    new = data['testament']
+    greek = json.loads(read(HERE + '/tool/byztxt_works.json'))['works']
+    titles = {w['work_id']: w['title'] for w in greek}
+    for w in new['books']:
+        name = 'german-thought.luther-1522-' + w['id']
+        rights = new['licence'], credit['luther_septembertestament_1522']
+        if w['id'] == 'prefaces':
+            yield row(name, 'de', w['bytes'], 'Martin Luther', 'Vorreden zum Neuen Testament', new['edition'],
+                      place(w), *rights)
+        else:
+            yield row(name, 'de', w['bytes'], 'New Testament', titles[w['id']], new['edition'] + '; tr. Martin Luther',
+                      place(w), *rights, 'bible', GREEK_BOOKS[w['id']])
+
+
+def french_thought():
+    data = json.loads(read(HERE + '/tool/french_thought_works.json'))
+    for w in data['works']:
+        if not re.fullmatch('[0-9a-f]{64}', w['sha256']):
+            raise ValueError(f"Unexpected work: {w['id']}")
+        page = 'https://fr.wikisource.org/wiki/Livre:' + w['index'].replace(' ', '_')
+        yield row('french-thought.' + w['id'], 'fr', w['bytes'], w['author'], w['title'], w['edition'],
+                  f"{w['file']}|{data['revision']}|{w['sha256']}", 'LicenseRef-Public-Domain',
+                  'The volunteers of the French Wikisource, ' + page)
 
 
 def byztxt():
@@ -1143,8 +1637,12 @@ def greek_nt_editions():
 
 def sefaria_hebrew(collection):
     data = json.loads(read(HERE + '/tool/sefaria_hebrew_works.json'))
+    rights = runpy.run_path(f'{HERE}/tool/judaica_rights_holds.py')
+    holds = rights['holds'](f'{HERE}/tool')
     for w in data['works']:
         if w['collection'] != collection:
+            continue
+        if rights['pinned_held'](holds, collection + '.' + w['work_id'], dict(w, path=w['file'])):
             continue
         edition = ' · '.join(x for x in (w.get('source_title'), w.get('edition_title')) if x)
         yield row(collection + '.' + w['work_id'], w['language'], w['bytes'], w['author'],
@@ -1217,11 +1715,16 @@ def sefaria_vocalized():
 
 def sefaria_files(collection, snapshot='sefaria_bible_works'):
     data = json.loads(read(f'{HERE}/tool/{snapshot}.json'))
+    rights = runpy.run_path(f'{HERE}/tool/judaica_rights_holds.py')
+    holds = rights['holds'](f'{HERE}/tool')
     for w in data['works']:
         if w['collection'] != collection:
             continue
-        # The tractate is read for its lines only.
-        files = {code: f for code, f in w['files'].items() if code != 'Talmud'}
+        if rights['direct_held'](holds, f"{collection}.{w['id']}", w):
+            continue
+        w['files'] = {code: {**data.get('usual', {}), **f} for code, f in w['files'].items()}
+        # Beside a file without a name, there is only the text that it explains, for the places.
+        files = {'': w['files']['']} if '' in w['files'] else w['files']
         versions = list(dict.fromkeys(re.sub(r' (?:on|to) .*? ?-- ?', ', ', f['version']) for f in files.values()))
         few = versions if len(versions) < 5 else versions[:3] + [f'and {len(versions) - 3} more']
         after = ([' Metsudah Publications and others'] if any('Metsudah' in v for v in versions) else []) + (
@@ -1231,6 +1734,64 @@ def sefaria_files(collection, snapshot='sefaria_bible_works'):
                   '|'.join(f"{code}={f['path']}" for code, f in w['files'].items()), w['licence'],
                   'Sefaria, https://www.sefaria.org' + (', after' + ' and'.join(after) if after else ''),
                   {'targums': 'bible', 'bible-commentaries': 'commentary'}.get(collection, ''))
+
+
+def on_maimonides():
+    # These two are from Hebrew Wikisource. They are the best known, so they come first.
+    works = json.loads(read(f'{HERE}/tool/wikisource_maimonides.json'))
+    for work, author, title in (('kessef-mishneh', 'Joseph Karo', 'Kessef Mishneh'),
+                                ('maggid-mishneh', 'Vidal of Tolosa', 'Maggid Mishneh, some chapters,')):
+        for slug, book in works[work].items():
+            parts = book['treatises']
+            yield row(f'mishneh-torah-commentaries.{work}.{slug}', 'he', sum(p['bytes'] for p in parts.values()),
+                      author, f"{title} on Mishneh Torah: {book['title']}", 'Hebrew Wikisource, December 2023',
+                      '|'.join(f"{name}={'+'.join(numbered(p))}:{p['sha256']}:{p['text']}"
+                               for name, p in parts.items()), 'CC-BY-SA-4.0',
+                      'Hebrew Wikisource contributors, CC BY-SA 4.0, https://he.wikisource.org')
+    yield from sefaria_files('mishneh-torah-commentaries', 'sefaria_maimonides_works')
+
+
+def wikisource(language, code, kinds):
+    """The place is `digest;Name=row:number*pages|…`, by the order for reading; see wikisource.dart."""
+    def verses(absent, twice):
+        return '~' + '.'.join(map(str, absent)) + '+' * bool(twice) + '.'.join(map(str, twice))
+
+    for w in json.loads(read(f'{HERE}/tool/{language.lower()}_wikisource.json'))['works']:
+        parts = '|'.join(f"{name}={at}" + (f':{number}' if number else '') + (f'*{pages}' if pages > 1 else '')
+                         + (verses(*lines) if any(lines) else '') for name, at, number, pages, *lines in w['parts'])
+        r = row(f"{language.lower()}-wikisource.{w['id']}", w.get('lang', code), w['bytes'], w['author'], w['title'],
+                f'{language} Wikisource, December 2023' + (f", {w['edition']}" if w['edition'] else '')
+                + (f"; tr. {w['translator']}" if w.get('translator') else ''), f"{w['sha256']};{parts}")
+        yield [*r, *[''] * (12 - len(r)), kinds[w['kind']], '',
+               f'https://{code}.wikisource.org/wiki/' + urllib.parse.quote(w['page'].replace(' ', '_'))]
+
+
+def hebrew_wikisource():
+    return wikisource('Hebrew', 'he', {'midrash': 'Midrash', 'thought': 'Thought', 'bible': 'On the Bible', 'law': 'Law',
+                                       'talmud': 'On the Talmud', 'mysticism': 'Kabbalah and Hasidism', 'poetry': 'Poetry',
+                                       'history': 'History'})
+
+
+def arabic_wikisource():
+    return wikisource('Arabic', 'ar', {'history': 'History', 'geography': 'Geography and travel', 'literature': 'Literature',
+                                       'language': 'Language', 'thought': 'Law, theology and philosophy',
+                                       'law': 'Law and its principles', 'hadith': 'Hadith and its scholars',
+                                       'science': 'Science and learning'})
+
+
+def persian_wikisource():
+    return wikisource('Persian', 'fa', {'literature': 'Literature', 'religion': 'Religion', 'history': 'History'})
+
+
+def latin_wikisource():
+    return wikisource('Latin', 'la', {'ancient': 'Antiquity', 'philosophy': 'Philosophy', 'religion': 'Religion',
+                                      'history': 'History and travel', 'law': 'Law', 'literature': 'Literature',
+                                      'poetry': 'Poetry and drama', 'science': 'Science'})
+
+
+def greek_wikisource():
+    return wikisource('Greek', 'el', {'translation': 'Translations', 'history': 'History, essays and travel', 'story': 'Novels and stories',
+                                      'drama': 'Drama and poetry', 'patristic': 'Patristic and Byzantine Greek'})
 
 
 def hadith():
@@ -1268,9 +1829,13 @@ def aristotle():
             edition = v.get('edition') or ''
             if v.get('translator') and v['translator'] not in edition:
                 edition = (edition + '; ' if edition else '') + v['translator']
+            place, source_url = v['file'], ''
+            if v.get('format') == 'peters-tei':
+                place = '|'.join(('peters-tei', v['hf_revision'], v['sha256'], place))
+                source_url = v['source_url']
             yield row(f"{w['base_id']}.{v['pack_suffix']}", v['language'], v['bytes'], w['author'],
-                      w['title'], edition, v['file'], v['licence'], v['credit'],
-                      group=shelf, description=note)
+                      w['title'], edition, place, v['licence'], v['credit'],
+                      group=shelf, description=note, source_url=source_url)
 
 
 PLATO_SHELVES = {
@@ -1326,19 +1891,6 @@ def philosophy_translations():
                   w['title'], edition, w['mirror_path'], w['licence'], w['credit'])
 
 
-def german_thought():
-    data = json.loads(read(HERE + '/tool/german_thought_works.json'))
-    for w in data['works']:
-        yield row('german-thought.' + w['id'], w['language'], w['bytes'], w['author'],
-                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
-    manuscripts = json.loads(read(HERE + '/tool/wikisource_manuscripts_works.json'))
-    for w in manuscripts['works']:
-        if w['mirror_path'].startswith('wikisource-de/'):
-            yield row('german-thought.' + w['id'].split('.', 1)[-1], w['language'], w['bytes'],
-                      w['author'], w['title'], w.get('edition_title') or '', w['mirror_path'],
-                      w['licence'], w['credit'])
-
-
 def political_philosophy():
     data = json.loads(read(HERE + '/tool/political_philosophy_works.json'))
     for w in data['works']:
@@ -1353,77 +1905,29 @@ def early_modern_thought():
                   w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
 
 
-def camena():
-    data = json.loads(read(HERE + '/tool/camena_works.json'))
-    for w in data['works']:
-        yield row('camena.' + w['id'], w['language'], w['bytes'], w['author'], w['title'],
-                  w.get('edition') or '', w.get('mirror_path') or w['path'],
-                  w.get('licence') or '', group=w.get('section') or '')
-
-
-def aphrodisias():
-    data = json.loads(read(HERE + '/tool/aphrodisias_works.json'))
-    for w in data['works']:
-        yield row('aphrodisias.' + w['id'], w['language'], w['bytes'], w['author'], w['title'],
-                  w.get('edition') or '', 'zip', w['licence'], w['credit'])
-
-
-def ittb():
-    data = json.loads(read(HERE + '/tool/ittb_works.json'))
-    for w in data['works']:
-        yield row('ittb.' + w['id'], w.get('language', 'la'), w['bytes'], data['author'], w['title'],
-                  w.get('edition') or '', w.get('mirror_path') or w['path'], data['licence'],
-                  w.get('credit') or
-                  'Index Thomisticus Treebank, CIRCSE, Università Cattolica del Sacro Cuore; '
-                  'CC BY-NC-SA 3.0')
-
-
-def ud_treebanks():
-    data = json.loads(read(HERE + '/tool/ud_treebanks.json'))
-    for w in data['works']:
-        files = ','.join(f['name'] for f in w['files'])
-        edition = (f"UD r2.19 · {len(w['files'])} files · {w['sentences']:,} sentences, "
-                   f"{w['tokens']:,} tokens · {w['description']}")
-        yield row('ud.' + w['id'], w['language'], sum(f['bytes'] for f in w['files']),
-                  w['author'], w['title'], edition,
-                  f"{w['repo']}|{w['commit']}|{files}", w['licence'],
-                  f"{w['author']}; Universal Dependencies r2.19; {w['licence']}")
-
-
-def classical_history():
-    data = json.loads(read(HERE + '/tool/classical_history_works.json'))
-    for w in data['works']:
-        yield row('classical-history.' + w['id'], w['language'], w['bytes'],
-                  w['author'], w['title'], w.get('edition_title') or '',
-                  w['mirror_path'], w['licence'], w['credit'])
-
-
-def christian_commentaries():
-    data = json.loads(read(HERE + '/tool/commentary_works.json'))
-    for w in data['works']:
-        yield row('christian-commentaries.' + w['id'], w['language'], w['bytes'], w['author'],
-                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
-
-
-def christian_sermons():
-    data = json.loads(read(HERE + '/tool/sermon_works.json'))
-    for w in data['works']:
-        yield row('christian-sermons.' + w['id'], w['language'], w['bytes'], w['author'],
-                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
-
-
-def christian_theology():
-    data = json.loads(read(HERE + '/tool/theology_works.json'))
-    for w in data['works']:
-        yield row('christian-theology.' + w['id'], w['language'], w['bytes'], w['author'],
-                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
-
-
-def philosophy_gutenberg():
-    data = json.loads(read(HERE + '/tool/philosophy_gutenberg_works.json'))
-    for w in data['works']:
-        yield row('philosophy-gutenberg.' + w['id'], w['language'], w['bytes'], w['author'],
-                  w['title'], w.get('edition_title') or '', w['mirror_path'], w['licence'], w['credit'])
+def christian_gutenberg(collection):
+    """Offer the exact published plain text, with its licence attached."""
+    data = json.loads(read(HERE + '/tool/christian_gutenberg_works.json'))
+    revision = data['revision']
+    if not re.fullmatch(r'[0-9a-f]{40}', revision):
+        raise ValueError('Invalid Gutenberg publication revision')
+    seen = set()
+    for work in data['collections'][collection]:
+        ident, path, digest = (work[key] for key in ('id', 'mirror_path', 'sha256'))
+        number = re.fullmatch(r'pg([1-9][0-9]+)', ident)
+        if (number is None or ident in seen
+                or not re.fullmatch(rf'authors/[a-z0-9-]+/works/[a-z0-9-]+/project-gutenberg/en-{ident}\.txt', path)
+                or not re.fullmatch(r'[0-9a-f]{64}', digest)
+                or type(work['bytes']) is not int or work['bytes'] <= 0
+                or work['source_page'] != 'https://www.gutenberg.org/ebooks/' + number[1]):
+            raise ValueError('Invalid Gutenberg edition pin ' + ident)
+        seen.add(ident)
+        source = f'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/{revision}/{path}'
+        description = ' '.join(filter(None, (data['notice'], work['notes'], work['rights_basis'])))
+        yield row(f'{collection}.{ident}', 'en', work['bytes'], work['author'],
+                  work['title'], work['edition_title'], f'{path}|{revision}|{digest}',
+                  'LicenseRef-Public-Domain', work['credit'], description=description,
+                  source_url=source)
 
 
 def hq_editions(name):
@@ -1431,30 +1935,62 @@ def hq_editions(name):
     return runpy.run_path(HERE + '/tool/hq_etext_index.py')['rows'](name)
 
 
+def mtp_editions(*modules):
+    # Load audited imports with their sibling dependencies under python -I.
+    sys.path.insert(0, HERE + '/tool')
+    try:
+        for module in modules:
+            yield from runpy.run_path(HERE + '/tool/' + module + '.py')['rows']()
+    finally:
+        sys.path.pop(0)
+
+
 COLLECTIONS = {
+    **({'mtp-classics-a': lambda: mtp_editions('publish_mtp_macaulay')}
+       if os.path.exists(HERE + '/tool/mtp_macaulay_revision.json') else {}),
+    **({'mtp-sanskrit-a': lambda: mtp_editions('mirror_mtp_ambuda', 'mirror_mtp_shankara', 'mirror_mtp_venkatesha', 'mirror_mtp_hymns')}
+       if any(os.path.exists(HERE + '/tool/mtp_' + batch + '_revision.json')
+              for batch in ('ambuda_a01', 'shankara_a01', 'venkatesha_a01', 'hymns_a01')) else {}),
+    **({'mtp-sanskrit-b': lambda: mtp_editions('mirror_mtp_sarit', 'mirror_mtp_cowell')}
+       if os.path.exists(HERE + '/tool/mtp_sarit_b01_revision.json') else {}),
     'arabic-vocalized': arabic_vocalized,
     'tafsir': lambda: tafsir_rows('tafsir'),
     'quran-studies': lambda: tafsir_rows('quran-studies'),
     'hq-arabic': lambda: hq_editions('hq-arabic'),
     'alcorpus': lambda: runpy.run_path(HERE + '/tool/alcorpus_index.py')['rows'](),
+    'vetera-library-a': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-a'),
+    'vetera-library-b': lambda: runpy.run_path(HERE + '/tool/vetera_library_index.py')['rows']('vetera-library-b'),
+    'reformed-library-a': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-a'),
+    'reformed-library-b': lambda: runpy.run_path(HERE + '/tool/reformed_library_index.py')['rows']('reformed-library-b'),
+    'early-modern-tcp': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows']('early-modern-tcp'),
+    'creeds-and-councils': lambda: runpy.run_path(HERE + '/tool/early_modern_tcp_index.py')['rows']('creeds-and-councils'),
+    'neoplatonic': lambda: runpy.run_path(HERE + '/tool/neoplatonic_index.py')['rows'](),
+    **({'vn-independent-replacements': lambda: runpy.run_path(HERE + '/tool/vn_replacements_index.py')['rows']()}
+       if os.path.exists(HERE + '/tool/vn_replacements_revision.json') else {}),
+    **({'spiritual-texts': lambda: runpy.run_path(HERE + '/tool/spiritual_texts.py')['rows']()}
+       if os.path.exists(HERE + '/tool/spiritual_texts.json') else {}),
+    **({'vn-spanish-wikisource': lambda: runpy.run_path(HERE + '/tool/vn_spanish_index.py')['rows']()}
+       if os.path.exists(HERE + '/tool/vn_spanish_revision.json') else {}),
+    'vetera-commentaries-a': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-a'),
+    'vetera-commentaries-b': lambda: runpy.run_path(HERE + '/tool/vetera_commentaries_index.py')['rows']('vetera-commentaries-b'),
+    'dcgas': lambda: runpy.run_path(HERE + '/tool/dcgas_index.py')['rows'](),
+    'humarec': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('humarec'),
+    'ayn-nazar': lambda: runpy.run_path(HERE + '/tool/scholarly_tei_index.py')['rows']('ayn-nazar'),
     'hq-hebrew': lambda: hq_editions('hq-hebrew'),
+    'otzar-etext-a': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-etext-a'),
+    'otzar-etext-b': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-etext-b'),
+    'otzar-dicta': lambda: runpy.run_path(HERE + '/tool/otzar_index.py')['rows']('otzar-dicta'),
+    'judaica-etext-a': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-a'),
+    'judaica-etext-b': lambda: runpy.run_path(HERE + '/tool/torahcloud_index.py')['rows']('judaica-etext-b'),
     'aristotle': aristotle,
     'plato': plato,
     'philosophy-translations': philosophy_translations,
     'political-philosophy': political_philosophy,
-    'german-thought': german_thought,
     'early-modern-thought': early_modern_thought,
-    'camena': camena,
-    'aphrodisias': aphrodisias,
-    'ittb': ittb,
-    'ud': ud_treebanks,
-    'classical-history': classical_history,
-    'christian-commentaries': christian_commentaries,
-    'christian-sermons': christian_sermons,
-    'christian-theology': christian_theology,
-    'philosophy-gutenberg': philosophy_gutenberg,
+    'christian-commentaries': lambda: christian_gutenberg('christian-commentaries'),
+    'christian-sermons': lambda: christian_gutenberg('christian-sermons'),
     'perseus-greek': lambda: cts('PerseusDL/canonical-greekLit/7d430e754771db61a4ae6dc3e79965bf937623e9'),
-    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/b90cd90b1721c76bbf692540a9d006a2373c1e8a'),
+    'perseus-latin': lambda: cts('PerseusDL/canonical-latinLit/64c1f4f9bd0e152c178c4bb5903b9f7a2beae3c9'),
     'first1k': lambda: cts('OpenGreekAndLatin/First1KGreek/7d1ceb0a8849a07f79705836bd573917432bd173'),
     'glaux': glaux,
     'diorisis': diorisis,
@@ -1473,12 +2009,21 @@ COLLECTIONS = {
     'medieval-ocr': medieval_ocr,
     'medieval-tei': lambda: medieval_priority('medieval-tei'),
     'medieval-tei-research': lambda: medieval_priority('medieval-tei-research'),
+    **({'lta-annotated': lta_annotated} if os.path.exists(HERE + '/tool/medieval_lta_expansion_published.json') else {}),
+
+    **({'author-expansion': author_expansion} if os.path.exists(HERE+'/tool/author_expansion_published.json') else {}),
+    **({'ref-transcriptions': ref_transcriptions} if os.path.exists(HERE+'/tool/ref_transcriptions_published.json') else {}),
+    **({'scholarly-etexts': scholarly_etexts} if os.path.exists(HERE+'/tool/scholarly_etext_published.json') else {}),
+    **({'zwingli-oll': zwingli_oll} if os.path.exists(HERE+'/tool/zwingli_oll_published.json') else {}),
+    'reichenau-ground-truth': reichenau_ground_truth,
     'historical-arabic-judaica': historical_arabic_judaica,
     'openmgh': lambda: medieval_etexts('openmgh'),
     'salamanca': lambda: medieval_etexts('salamanca'),
     'vetera-novis': vetera_novis_safe,
     'vetera-novis-sa': vetera_novis_sa,
     'idealism-edition': idealism_edition,
+    'german-thought': german_thought,
+    'french-thought': french_thought,
     'byzantine-nt': byztxt,
     'ben-yehuda': ben_yehuda,
     'ben-yehuda-pointed': ben_yehuda_pointed,
@@ -1494,10 +2039,17 @@ COLLECTIONS = {
     'sefaria-pointed': lambda: sefaria_files('sefaria-pointed'),
     'talmud-commentaries': lambda: sefaria_files('talmud-commentaries', 'sefaria_talmud_works'),
     'talmud-novellae': lambda: sefaria_files('talmud-novellae', 'sefaria_talmud_works'),
+    'talmud-acharonim': lambda: sefaria_files('talmud-acharonim', 'sefaria_acharonim_works'),
+    'mishneh-torah-commentaries': on_maimonides,
     'mishneh-torah': lambda: sefaria_files('mishneh-torah', 'sefaria_talmud_works'),
     **{collection: lambda collection=collection: sefaria_files(collection, 'sefaria_library_works') for collection in (
         'hebrew-law', 'hebrew-responsa', 'hebrew-thought', 'hebrew-mysticism', 'mishnah-commentaries')},
     'yerushalmi-commentaries': lambda: sefaria_files('yerushalmi-commentaries', 'sefaria_yerushalmi_works'),
+    'hebrew-wikisource': hebrew_wikisource,
+    'arabic-wikisource': arabic_wikisource,
+    'persian-wikisource': persian_wikisource,
+    'latin-wikisource': latin_wikisource,
+    'greek-wikisource': greek_wikisource,
     'hadith': hadith,
     'editions': editions,
     'dfhg': dfhg,
@@ -1505,10 +2057,16 @@ COLLECTIONS = {
     'latin-library': latin_library,
     'papyri': papyri,
     'persian': persian,
+    'ganjoor': ganjoor,
+    'persian-translations': lambda: wikisource_translations('persian_translations_works.json'),
     'church-fathers': church_fathers,
     'early-writings': early_writings,
+    'early-english-books': lambda: wikisource_translations('early_english_works.json'),
     'wikisource-translations': wikisource_translations,
     'wikisource-french': lambda: wikisource_translations('wikisource_french_works.json', 'fr'),
+    'wikisource-german': lambda: wikisource_translations('wikisource_german_works.json', 'de'),
+    'german-fathers': german_fathers,
+    'german-fathers-scans': german_scans,
     'isicily': isicily,
     'edcs': edcs,
     'syriac': syriac,
@@ -1556,6 +2114,19 @@ def write_library():
         f.write('// Made by tool/generate_works.py. Do not change by hand.\n\n')
         for file in sorted(p for ps in parts.values() for p in ps):
             f.write(f"import '{file}' deferred as {alias(file)};\n")
+        for name in ('mtp-classics-a', 'mtp-sanskrit-a', 'mtp-sanskrit-b'):
+            flag = ''.join(word.title() for word in name.split('-'))
+            f.write(f"\nconst has{flag} = {str(bool(parts.get(name))).lower()};\n")
+        f.write(f"\nconst hasLtaExpansion = {str(bool(parts.get('lta-annotated'))).lower()};\n")
+
+        f.write(f"\nconst hasAuthorExpansion = {str(bool(parts.get('author-expansion'))).lower()};\n")
+        f.write(f"\nconst hasVnIndependentReplacements = {str(bool(parts.get('vn-independent-replacements'))).lower()};\n")
+        f.write(f"\nconst hasSpiritualTexts = {str(bool(parts.get('spiritual-texts'))).lower()};\n")
+        f.write(f"\nconst hasVnSpanishWikisource = {str(bool(parts.get('vn-spanish-wikisource'))).lower()};\n")
+
+        f.write(f"\nconst hasRefTranscriptions = {str(bool(parts.get('ref-transcriptions'))).lower()};\n")
+        f.write(f"\nconst hasScholarlyEtexts = {str(bool(parts.get('scholarly-etexts'))).lower()};\n")
+        f.write(f"\nconst hasZwingliOll = {str(bool(parts.get('zwingli-oll'))).lower()};\n")
         f.write(
             '\n/// The index of a collection, a work on each line, loaded on demand.\n'
             'Future<String> rowsOf(String collection) async {\n'

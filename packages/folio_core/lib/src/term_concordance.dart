@@ -1,0 +1,1025 @@
+/// Evidence-backed multilingual terminology concordance across Arabic,
+/// Judaeo-Arabic, Hebrew, Ancient Greek, Latin, Persian, Classical Syriac,
+/// Sanskrit, English, German, and French (`SCH-03`).
+///
+/// Pilots classical, medieval, and early-modern philosophical terminology
+/// (starting with `العقل الفعّال` / `השכל הפועל` / `νοῦς ποιητικός` /
+/// `intellectus agens`) while strictly separating reviewed concept
+/// correspondences from unreviewed candidate attestations extracted from actual
+/// installed [Pack] passages. Never fabricates citations.
+///
+/// Pure Dart, no `dart:io`.
+library;
+
+import 'dart:convert';
+import 'dart:typed_data';
+
+import 'fold.dart';
+import 'judaeo_arabic.dart';
+import 'pack.dart';
+
+part 'term_concordance_terms.dart';
+
+/// Review status of a terminology attestation or cross-language correspondence.
+enum TermReviewStatus {
+  /// Confirmed by a named human/scholarly review.
+  reviewed,
+
+  /// Directly attested in an editorial glossary or apparatus.
+  editorial,
+
+  /// Automatically matched candidate requiring scholarly review.
+  candidate,
+}
+
+/// A canonical lexical expression for a concept in one language/script.
+class TermExpression {
+  const TermExpression({
+    required this.language,
+    required this.form,
+    this.script = '',
+    this.transliteration = '',
+    this.variants = const [],
+  });
+
+  /// ISO 639 code (`ar`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`).
+  final String language;
+
+  /// Canonical written form in its native script.
+  final String form;
+
+  /// Optional script code (e.g. `'Hebr'` for Judaeo-Arabic in Hebrew script).
+  final String script;
+
+  /// Optional scholarly transliteration (e.g. DMG for Arabic, IAST for Sanskrit).
+  final String transliteration;
+
+  /// Orthographic or morphological variants matched for this concept.
+  final List<String> variants;
+
+  List<String> get allForms => [form, ...variants];
+
+  Map<String, Object?> toJson() => {
+    'language': language,
+    'form': form,
+    if (script.isNotEmpty) 'script': script,
+    if (transliteration.isNotEmpty) 'transliteration': transliteration,
+    if (variants.isNotEmpty) 'variants': variants,
+  };
+
+  factory TermExpression.fromJson(Map<String, Object?> json) => TermExpression(
+    language: json['language'] as String? ?? '',
+    form: json['form'] as String? ?? '',
+    script: json['script'] as String? ?? '',
+    transliteration: json['transliteration'] as String? ?? '',
+    variants: (json['variants'] as List? ?? const []).cast<String>(),
+  );
+}
+
+/// A scholarly concept linking equivalent technical terms across languages.
+class TermConcept {
+  const TermConcept({
+    required this.id,
+    required this.label,
+    required this.domain,
+    required this.expressions,
+    this.sense = '',
+    this.ili = '',
+    this.notes = '',
+    this.loci = const [],
+  });
+
+  final String id;
+  final String label;
+  final String domain;
+  final List<TermExpression> expressions;
+  final String sense;
+  final String ili;
+  final String notes;
+
+  /// Canonical primary-source loci where this concept is classically defined
+  /// or debated (e.g. `Aristotle, De anima III.5`, `Ibn Sīnā, Ilāhiyyāt I.6`).
+  final List<String> loci;
+
+  /// Primary domain category before any `' / '` subdivision (e.g. `Metaphysics`).
+  String get primaryDomain => domain.split('/').first.trim();
+
+  /// Returns all expressions for [language] (normalizing `arb`→`ar`, `hbo`→`he`,
+  /// `fas`→`fa`, `syr`→`syc`, `san`→`sa`, `deu`→`de`, `eng`→`en`, `fra`→`fr`).
+  List<TermExpression> forLanguage(String language) {
+    final norm = _normLang(language);
+    return [
+      for (final e in expressions)
+        if (_normLang(e.language) == norm || (norm == 'jrb' && _normLang(e.language) == 'ar')) e,
+    ];
+  }
+
+  Map<String, Object?> toJson() => {
+    'id': id,
+    'label': label,
+    'domain': domain,
+    'expressions': [for (final e in expressions) e.toJson()],
+    if (sense.isNotEmpty) 'sense': sense,
+    if (ili.isNotEmpty) 'ili': ili,
+    if (notes.isNotEmpty) 'notes': notes,
+    if (loci.isNotEmpty) 'loci': loci,
+  };
+
+  factory TermConcept.fromJson(Map<String, Object?> json) => TermConcept(
+    id: json['id'] as String? ?? '',
+    label: json['label'] as String? ?? '',
+    domain: json['domain'] as String? ?? '',
+    expressions: [
+      for (final e in (json['expressions'] as List? ?? const []))
+        TermExpression.fromJson((e as Map).cast<String, Object?>()),
+    ],
+    sense: json['sense'] as String? ?? '',
+    ili: json['ili'] as String? ?? '',
+    notes: json['notes'] as String? ?? '',
+    loci: (json['loci'] as List? ?? const []).cast<String>(),
+  );
+}
+
+/// An evidence-backed attestation of a [TermConcept] in a real passage of a
+/// specific edition, carrying attribution, passage citation, review status,
+/// and confidence.
+class TermAttestation {
+  const TermAttestation({
+    required this.conceptId,
+    required this.language,
+    required this.matchedForm,
+    required this.editionId,
+    required this.editionTitle,
+    required this.ref,
+    required this.passageExcerpt,
+    required this.attribution,
+    required this.licence,
+    required this.confidence,
+    this.status = TermReviewStatus.candidate,
+    this.sense = '',
+    this.note = '',
+  });
+
+  final String conceptId;
+  final String language;
+  final String matchedForm;
+  final String editionId;
+  final String editionTitle;
+  final String ref;
+  final String passageExcerpt;
+  final String attribution;
+  final String licence;
+
+  /// Confidence score in `[0.0, 1.0]`.
+  final double confidence;
+  final TermReviewStatus status;
+  final String sense;
+  final String note;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'language': language,
+    'matchedForm': matchedForm,
+    'editionId': editionId,
+    'editionTitle': editionTitle,
+    'ref': ref,
+    'passageExcerpt': passageExcerpt,
+    'attribution': attribution,
+    'licence': licence,
+    'confidence': confidence,
+    'status': status.name,
+    if (sense.isNotEmpty) 'sense': sense,
+    if (note.isNotEmpty) 'note': note,
+  };
+
+  factory TermAttestation.fromJson(Map<String, Object?> json) => TermAttestation(
+    conceptId: json['conceptId'] as String? ?? '',
+    language: json['language'] as String? ?? '',
+    matchedForm: json['matchedForm'] as String? ?? '',
+    editionId: json['editionId'] as String? ?? '',
+    editionTitle: json['editionTitle'] as String? ?? '',
+    ref: json['ref'] as String? ?? '',
+    passageExcerpt: json['passageExcerpt'] as String? ?? '',
+    attribution: json['attribution'] as String? ?? '',
+    licence: json['licence'] as String? ?? '',
+    confidence: (json['confidence'] as num?)?.toDouble() ?? 0.0,
+    status: TermReviewStatus.values.firstWhere(
+      (s) => s.name == json['status'],
+      orElse: () => TermReviewStatus.candidate,
+    ),
+    sense: json['sense'] as String? ?? '',
+    note: json['note'] as String? ?? '',
+  );
+}
+
+/// One philosophical concept matched inside a specific passage (`SCH-03`).
+class PassageTermHit {
+  const PassageTermHit({
+    required this.concept,
+    required this.matchedForm,
+    required this.start,
+    required this.end,
+    required this.crossScript,
+    this.viaLemma = false,
+  });
+
+  final TermConcept concept;
+  final String matchedForm;
+  final int start;
+  final int end;
+  final bool crossScript;
+
+  /// True when matched through the pack's `lemma` layer rather than an exact
+  /// surface spelling (e.g. inflected Greek `ἀληθείας` → lemma `ἀλήθεια`).
+  final bool viaLemma;
+}
+
+/// Cross-edition terminology comparison for one philosophical concept at an
+/// aligned passage reference (`SCH-03`), checking whether [targetForm] renders
+/// [sourceForm] using a registered equivalent in the target language.
+class TerminologyComparisonHit {
+  const TerminologyComparisonHit({
+    required this.conceptId,
+    required this.conceptLabel,
+    required this.domain,
+    required this.ref,
+    required this.sourceLanguage,
+    required this.targetLanguage,
+    required this.sourceForm,
+    required this.targetForm,
+    required this.sourceExcerpt,
+    required this.targetExcerpt,
+    required this.matched,
+    this.sourceViaLemma = false,
+    this.targetViaLemma = false,
+  });
+
+  final String conceptId;
+  final String conceptLabel;
+  final String domain;
+  final String ref;
+  final String sourceLanguage;
+  final String targetLanguage;
+  final String sourceForm;
+  final String targetForm;
+  final String sourceExcerpt;
+  final String targetExcerpt;
+
+  /// True when the aligned target passage attests a registered equivalent in
+  /// [targetLanguage]; false when the target paraphrases, diverges, or omits it.
+  final bool matched;
+  final bool sourceViaLemma;
+  final bool targetViaLemma;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'conceptLabel': conceptLabel,
+    'domain': domain,
+    'ref': ref,
+    'sourceLanguage': sourceLanguage,
+    'targetLanguage': targetLanguage,
+    'sourceForm': sourceForm,
+    'targetForm': targetForm,
+    'sourceExcerpt': sourceExcerpt,
+    'targetExcerpt': targetExcerpt,
+    'matched': matched,
+    if (sourceViaLemma) 'sourceViaLemma': true,
+    if (targetViaLemma) 'targetViaLemma': true,
+  };
+}
+
+/// Evidence-backed multilingual terminology concordance.
+class TerminologyConcordance {
+  TerminologyConcordance({List<TermConcept>? concepts, List<TermAttestation>? attestations})
+    : concepts = List<TermConcept>.unmodifiable(concepts ?? pilotPhilosophicalTerms),
+      _attestations = List<TermAttestation>.from(attestations ?? const []);
+
+  final List<TermConcept> concepts;
+  final List<TermAttestation> _attestations;
+
+  /// Distinct primary domains across [concepts], sorted alphabetically.
+  List<String> get domains => ({
+    for (final c in concepts)
+      if (c.primaryDomain.isNotEmpty) c.primaryDomain,
+  }.toList()..sort());
+
+  /// Distinct normalized language codes covered across [concepts].
+  List<String> get languages => [
+    for (final lang in {
+      for (final c in concepts)
+        for (final e in c.expressions) _normLang(e.language),
+    })
+      lang,
+  ];
+
+  late final ({
+    Map<String, Map<String, List<int>>> byLangFold,
+    Map<String, List<int>> byJaKey,
+    Map<String, List<int>> byMetaKey,
+  })
+  _lookupIndex = () {
+    final byLangFold = <String, Map<String, List<int>>>{};
+    final byJaKey = <String, List<int>>{};
+    final byMetaKey = <String, List<int>>{};
+    void addMeta(String raw, int i) {
+      final k = fold(raw, 'en').trim();
+      if (k.isEmpty) return;
+      final list = byMetaKey[k] ??= <int>[];
+      if (list.isEmpty || list.last != i) list.add(i);
+    }
+
+    for (var i = 0; i < concepts.length; i++) {
+      final c = concepts[i];
+      addMeta(c.id, i);
+      addMeta(c.label, i);
+      for (final expr in c.expressions) {
+        final lang = _normLang(expr.language);
+        final langMap = byLangFold[lang] ??= <String, List<int>>{};
+        final isJaLang = lang == 'ar' || lang == 'he';
+        if (expr.transliteration.isNotEmpty) {
+          final cleaned = expr.transliteration.replaceAll(RegExp(r'\s*\([^)]*\)'), '');
+          void addTranslit(String s) {
+            addMeta(s, i);
+            final alt = s
+                .replaceAll('ǧ', 'j')
+                .replaceAll('Ǧ', 'J')
+                .replaceAll('š', 'sh')
+                .replaceAll('Š', 'Sh')
+                .replaceAll('ḫ', 'kh')
+                .replaceAll('Ḫ', 'Kh')
+                .replaceAll('ṛ', 'ri')
+                .replaceAll('Ṛ', 'Ri')
+                .replaceAll('ś', 'sh')
+                .replaceAll('Ś', 'Sh')
+                .replaceAll('ṣ', 'sh')
+                .replaceAll('Ṣ', 'Sh');
+            if (alt != s) addMeta(alt, i);
+            final riOnly = s.replaceAll('ṛ', 'ri').replaceAll('Ṛ', 'Ri');
+            if (riOnly != s && riOnly != alt) addMeta(riOnly, i);
+          }
+
+          addTranslit(cleaned);
+          for (final part in cleaned.split(RegExp(r'\s*[/,;]\s*'))) {
+            addTranslit(part);
+          }
+        }
+        for (final form in expr.allForms) {
+          final f = fold(form, lang);
+          if (f.isNotEmpty) {
+            final list = langMap[f] ??= <int>[];
+            if (list.isEmpty || list.last != i) list.add(i);
+          }
+          if (isJaLang) {
+            for (final key in judaeoArabicSearchKeys(form)) {
+              final list = byJaKey[key] ??= <int>[];
+              if (list.isEmpty || list.last != i) list.add(i);
+            }
+          }
+        }
+      }
+    }
+    return (byLangFold: byLangFold, byJaKey: byJaKey, byMetaKey: byMetaKey);
+  }();
+
+  final Map<String, List<({TermConcept concept, _TermMatcher matcher})>> _matchersByLang = {};
+
+  List<({TermConcept concept, _TermMatcher matcher})> _matchersFor(String language) {
+    final norm = _normLang(language);
+    return _matchersByLang.putIfAbsent(norm, () {
+      final out = <({TermConcept concept, _TermMatcher matcher})>[];
+      for (final c in concepts) {
+        final exprs = c.forLanguage(norm);
+        if (exprs.isEmpty) continue;
+        final matcher = _TermMatcher(exprs, norm);
+        if (!matcher.isEmpty) out.add((concept: c, matcher: matcher));
+      }
+      return out;
+    });
+  }
+
+  List<TermAttestation> get attestations => List<TermAttestation>.unmodifiable(_attestations);
+
+  /// Records a verified or candidate attestation.
+  void addAttestation(TermAttestation attestation) => _attestations.add(attestation);
+
+  /// Finds matching concepts for a query in any supported language/script,
+  /// including concept IDs, labels, scholarly transliterations, and
+  /// cross-script Judaeo-Arabic ↔ Arabic normalization.
+  List<TermConcept> lookup(String query) {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
+    final index = _lookupIndex;
+    final hitIndices = <int>{};
+    final metaFold = fold(trimmed, 'en').trim();
+    if (metaFold.isNotEmpty) {
+      final ids = index.byMetaKey[metaFold];
+      if (ids != null) hitIndices.addAll(ids);
+    }
+    for (final MapEntry(key: lang, value: foldedMap) in index.byLangFold.entries) {
+      final qFold = fold(trimmed, lang);
+      if (qFold.isNotEmpty) {
+        final ids = foldedMap[qFold];
+        if (ids != null) hitIndices.addAll(ids);
+      }
+    }
+    if (index.byJaKey.isNotEmpty) {
+      for (final key in judaeoArabicSearchKeys(trimmed)) {
+        final ids = index.byJaKey[key];
+        if (ids != null) hitIndices.addAll(ids);
+      }
+    }
+    if (hitIndices.isEmpty) return const [];
+    if (hitIndices.length == 1) return [concepts[hitIndices.first]];
+    final sorted = hitIndices.toList()..sort();
+    return [for (final i in sorted) concepts[i]];
+  }
+
+  /// Detects all philosophical [TermConcept]s occurring inside [passage] of
+  /// [pack] in any supported language (`SCH-03`), returning matched spans
+  /// ordered by position in the passage. When [pack] carries a `lemma` layer,
+  /// inflected tokens whose lemma matches a registered expression are also
+  /// detected (`viaLemma: true`) with their exact surface form.
+  List<PassageTermHit> conceptsInPassage(Pack pack, int passage) {
+    if (passage < 0 || passage >= pack.passageCount) return const [];
+    final text = pack.passageText(passage);
+    if (text.trim().isEmpty) return const [];
+    final matchers = _matchersFor(pack.info.language);
+    final hits = <PassageTermHit>[];
+    final seenIds = <String>{};
+    for (final entry in matchers) {
+      final match = entry.matcher.find(text);
+      if (match == null) continue;
+      final (start, end, crossScript) = match;
+      seenIds.add(entry.concept.id);
+      hits.add(
+        PassageTermHit(
+          concept: entry.concept,
+          matchedForm: text.substring(start, end),
+          start: start,
+          end: end,
+          crossScript: crossScript,
+        ),
+      );
+    }
+    final lemmaLayer = pack.layer('lemma');
+    final textLayer = pack.layer('text');
+    if (lemmaLayer != null && textLayer != null) {
+      final afterLayer = pack.layer('after');
+      final from = pack.start(passage);
+      final to = pack.end(passage);
+      var offset = 0;
+      for (var t = from; t < to; t++) {
+        final surface = textLayer.value(t);
+        final after = afterLayer?.value(t) ?? '';
+        final lemma = lemmaLayer.value(t);
+        if (lemma.isNotEmpty) {
+          final start = text.indexOf(surface, offset);
+          final pos = start >= 0 ? start : offset;
+          final end = pos + surface.length;
+          for (final c in conceptsForWord(surface, pack.info.language, lemma: lemma)) {
+            if (!seenIds.add(c.id)) continue;
+            hits.add(
+              PassageTermHit(
+                concept: c,
+                matchedForm: surface,
+                start: pos,
+                end: end <= text.length ? end : text.length,
+                crossScript: false,
+                viaLemma: true,
+              ),
+            );
+          }
+          offset = end;
+        } else {
+          final start = text.indexOf(surface, offset);
+          offset = (start >= 0 ? start : offset) + surface.length;
+        }
+        offset += after.length;
+      }
+    }
+    hits.sort((a, b) => a.start.compareTo(b.start));
+    return hits;
+  }
+
+  /// Compares philosophical terminology usage between [source] and an aligned
+  /// [target] edition across shared passage references (or a specific [ref]).
+  ///
+  /// For every concept detected in [source], checks whether the aligned passage
+  /// in [target] attests a registered equivalent in `target.info.language`.
+  List<TerminologyComparisonHit> compareTerminology(Pack source, Pack target, {String? ref}) {
+    final passages = (ref == null || ref.trim().isEmpty)
+        ? [for (var i = 0; i < source.passageCount; i++) i]
+        : source.find(ref.trim());
+    final out = <TerminologyComparisonHit>[];
+    for (final p in passages) {
+      final srcRef = source.refs[p];
+      final targetPassages = target.find(srcRef);
+      if (targetPassages.isEmpty) continue;
+      final srcHits = conceptsInPassage(source, p);
+      if (srcHits.isEmpty) continue;
+      final srcText = source.passageText(p);
+      final tgtIndex = targetPassages.first;
+      final tgtText = target.passageText(tgtIndex);
+      final tgtByConcept = <String, PassageTermHit>{
+        for (final tp in targetPassages)
+          for (final th in conceptsInPassage(target, tp)) th.concept.id: th,
+      };
+      for (final hit in srcHits) {
+        final tgtHit = tgtByConcept[hit.concept.id];
+        out.add(
+          TerminologyComparisonHit(
+            conceptId: hit.concept.id,
+            conceptLabel: hit.concept.label,
+            domain: hit.concept.primaryDomain,
+            ref: srcRef,
+            sourceLanguage: source.info.language,
+            targetLanguage: target.info.language,
+            sourceForm: hit.matchedForm,
+            targetForm: tgtHit?.matchedForm ?? '',
+            sourceExcerpt: _excerpt(srcText, hit.start, hit.end),
+            targetExcerpt: tgtHit != null
+                ? _excerpt(tgtText, tgtHit.start, tgtHit.end)
+                : _excerpt(tgtText, 0, tgtText.length > 160 ? 160 : tgtText.length),
+            matched: tgtHit != null,
+            sourceViaLemma: hit.viaLemma,
+            targetViaLemma: tgtHit?.viaLemma ?? false,
+          ),
+        );
+      }
+    }
+    return out;
+  }
+
+  /// Returns all philosophical concepts matching a tapped [word] (and optional
+  /// [lemma]) in [language] (`SCH-03`).
+  List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
+    final norm = _normLang(language);
+    final index = _lookupIndex;
+    final foldedMap = index.byLangFold[norm];
+    final hitIndices = <int>{};
+    for (final raw in [word, if (lemma != null && lemma.isNotEmpty) lemma]) {
+      final trimmed = raw.trim();
+      if (trimmed.isEmpty) continue;
+      if (foldedMap != null) {
+        final f = fold(trimmed, norm);
+        if (f.isNotEmpty) {
+          final ids = foldedMap[f];
+          if (ids != null) hitIndices.addAll(ids);
+        }
+      }
+      if (norm == 'ar' || norm == 'he' || norm == 'jrb') {
+        for (final key in judaeoArabicSearchKeys(trimmed)) {
+          final ids = index.byJaKey[key];
+          if (ids != null) hitIndices.addAll(ids);
+        }
+      }
+    }
+    if (hitIndices.isEmpty) return const [];
+    final sorted = hitIndices.toList()..sort();
+    return [for (final i in sorted) concepts[i]];
+  }
+
+  /// Scans actual installed [packs] for real passage attestations of [concept],
+  /// returning candidate [TermAttestation] records with exact edition ID,
+  /// reference, passage excerpt, attribution, and licence.
+  List<TermAttestation> extractAttestations(List<Pack> packs, TermConcept concept) {
+    final found = <TermAttestation>[];
+    for (final pack in packs) {
+      if (pack.passageCount == 0) continue;
+      final packLang = _normLang(pack.info.language);
+      final exprs = concept.forLanguage(packLang);
+      if (exprs.isEmpty) continue;
+      final matcher = _TermMatcher(exprs, packLang);
+      if (matcher.isEmpty) continue;
+      final candidates = _candidatePassages(pack, matcher);
+      if (candidates != null) {
+        for (final p in candidates) {
+          _recordIfMatched(pack, p, concept, matcher, found);
+        }
+      } else {
+        for (var p = 0; p < pack.passageCount; p++) {
+          _recordIfMatched(pack, p, concept, matcher, found);
+        }
+      }
+    }
+    return found;
+  }
+
+  static void _recordIfMatched(
+    Pack pack,
+    int p,
+    TermConcept concept,
+    _TermMatcher matcher,
+    List<TermAttestation> out,
+  ) {
+    final text = pack.passageText(p);
+    final match = matcher.find(text);
+    if (match == null) return;
+    final (start, end, crossScript) = match;
+    out.add(
+      TermAttestation(
+        conceptId: concept.id,
+        language: pack.info.language,
+        matchedForm: text.substring(start, end),
+        editionId: pack.info.id,
+        editionTitle: pack.info.title,
+        ref: pack.refs[p],
+        passageExcerpt: _excerpt(text, start, end),
+        attribution: pack.info.attribution,
+        licence: pack.info.licence.id,
+        confidence: crossScript ? 0.75 : 0.9,
+        status: TermReviewStatus.candidate,
+        sense: concept.sense,
+        note: crossScript ? 'Matched via reversible Judaeo-Arabic script key' : '',
+      ),
+    );
+  }
+
+  /// Returns all recorded attestations for [conceptId], optionally filtered by
+  /// [language] or [status].
+  List<TermAttestation> attestationsFor(
+    String conceptId, {
+    String? language,
+    TermReviewStatus? status,
+  }) {
+    final norm = language == null ? null : _normLang(language);
+    return [
+      for (final a in _attestations)
+        if (a.conceptId == conceptId &&
+            (norm == null || _normLang(a.language) == norm) &&
+            (status == null || a.status == status))
+          a,
+    ];
+  }
+
+  Map<String, Object?> toJson() => {
+    'concepts': [for (final c in concepts) c.toJson()],
+    'attestations': [for (final a in _attestations) a.toJson()],
+  };
+
+  factory TerminologyConcordance.fromJson(Map<String, Object?> json) => TerminologyConcordance(
+    concepts: [
+      for (final c in (json['concepts'] as List? ?? const []))
+        TermConcept.fromJson((c as Map).cast<String, Object?>()),
+    ],
+    attestations: [
+      for (final a in (json['attestations'] as List? ?? const []))
+        TermAttestation.fromJson((a as Map).cast<String, Object?>()),
+    ],
+  );
+}
+
+final _langSep = RegExp(r'[-_]');
+
+// A non-empty `after` gap can alter or bridge `_TermMatcher._words` matches
+// only if it contains a letter/mark/digit or consists purely of word-internal
+// joiners (`'`, `’`, `\u05be`) that connect directly to the next token.
+final _afterCanJoin = RegExp(r"[\p{L}\p{M}\p{N}]|^['’\u05be]+$", unicode: true);
+
+/// Returns sorted, deduplicated candidate passages in [pack] that could match
+/// [matcher] using the indexed `text` (and `word`, if split clitics exist)
+/// vocabulary, or `null` if a safe fallback to scanning every passage is needed.
+List<int>? _candidatePassages(Pack pack, _TermMatcher matcher) {
+  final textLayer = pack.layer('text');
+  final afterLayer = pack.layer('after');
+  if (textLayer == null || !textLayer.indexed || afterLayer == null) return null;
+
+  final afterTerms = afterLayer.terms;
+  for (var i = 0; i < afterTerms.length; i++) {
+    final gap = afterTerms[i];
+    if (gap.isNotEmpty && _afterCanJoin.hasMatch(gap)) return null;
+  }
+
+  Layer? wordLayer;
+  if (pack.hasLayer('word')) {
+    if (pack.info.references == 'lexicon' ||
+        familyOf(pack.info.language) != familyOf(matcher.language)) {
+      return null;
+    }
+    wordLayer = pack.layer('word');
+    if (wordLayer == null || !wordLayer.indexed) return null;
+  }
+
+  final candidates = <int>{};
+  void collectFrom(Layer layer) {
+    final terms = layer.terms;
+    final matchedIds = <int>[];
+    var maxCount = 0;
+    for (var id = 0; id < terms.length; id++) {
+      if (!matcher.termMatchesFirstWord(terms[id])) continue;
+      final c = layer.count(id);
+      if (c <= 0) continue;
+      matchedIds.add(id);
+      if (c > maxCount) maxCount = c;
+    }
+    if (matchedIds.isEmpty) return;
+    final buf = Uint32List(maxCount);
+    for (final id in matchedIds) {
+      final written = layer.positions(id, buf, 0);
+      var lastEnd = -1;
+      for (var i = 0; i < written; i++) {
+        final tok = buf[i];
+        if (tok < lastEnd) continue;
+        final p = pack.passageOf(tok);
+        lastEnd = pack.end(p);
+        candidates.add(p);
+      }
+      if (candidates.length == pack.passageCount) return;
+    }
+  }
+
+  collectFrom(textLayer);
+  if (wordLayer != null && candidates.length < pack.passageCount) {
+    collectFrom(wordLayer);
+  }
+  if (candidates.isEmpty) return const [];
+  if (candidates.length == 1) return [candidates.first];
+  return candidates.toList()..sort();
+}
+
+String _normLang(String raw) {
+  final base = raw.trim().toLowerCase().split(_langSep).first;
+  return switch (base) {
+    'arb' || 'ara' => 'ar',
+    'hbo' || 'heb' => 'he',
+    'lat' => 'la',
+    'ell' || 'gre' => 'grc',
+    'fas' || 'per' => 'fa',
+    'syr' => 'syc',
+    'san' => 'sa',
+    'deu' || 'ger' || 'gmh' => 'de',
+    'eng' || 'enm' => 'en',
+    'fra' || 'fre' || 'frm' || 'fro' => 'fr',
+    _ => base,
+  };
+}
+
+/// Precompute variants for the expression only. Each hit retains offsets into
+/// the unmodified source, even when folding removed marks or expanded ligatures.
+class _TermMatcher {
+  _TermMatcher(List<TermExpression> expressions, this.language) {
+    for (final expression in expressions) {
+      for (final form in expression.allForms) {
+        final phrase = form.trim().replaceAll(_spaces, ' ');
+        if (phrase.isEmpty) continue;
+        final keys = judaeoArabicSearchForms(phrase, targetLanguage: language);
+        for (final key in keys) {
+          if (key.isEmpty) continue;
+          final words = key.split(' ');
+          final widths = _lengths[words.first] ??= {};
+          widths.add(words.length);
+          if (key == keys.first) {
+            _direct.add(key);
+          } else {
+            _converted.add(key);
+          }
+        }
+      }
+    }
+  }
+
+  final String language;
+  final _direct = <String>{};
+  final _converted = <String>{};
+  final _lengths = <String, Set<int>>{};
+  static final _spaces = RegExp(r'\s+');
+  static final _words = RegExp(
+    r"[\p{L}\p{M}\p{N}]+(?:['’\u05be][\p{L}\p{M}\p{N}]+)*",
+    unicode: true,
+  );
+
+  bool get isEmpty => _lengths.isEmpty;
+
+  /// Whether [term] contains any word matching a possible phrase start.
+  bool termMatchesFirstWord(String term) {
+    if (term.isEmpty) return false;
+    var asciiAlnum = true;
+    for (var i = 0; i < term.length; i++) {
+      final c = term.codeUnitAt(i);
+      if (!((c >= 0x61 && c <= 0x7A) || (c >= 0x41 && c <= 0x5A) || (c >= 0x30 && c <= 0x39))) {
+        asciiAlnum = false;
+        break;
+      }
+    }
+    if (asciiAlnum) return _lengths.containsKey(fold(term, language));
+    for (final m in _words.allMatches(term)) {
+      if (_lengths.containsKey(fold(m[0]!, language))) return true;
+    }
+    return false;
+  }
+
+  (int, int, bool)? find(String text) {
+    (int, int, bool)? alternative;
+    final words = _words.allMatches(text).iterator;
+    while (words.moveNext()) {
+      final word = words.current;
+      final widths = _lengths[fold(word[0]!, language)];
+      if (widths == null) continue;
+      // Only scan ahead after a possible first word. Punctuation between
+      // terms cannot turn two separate sentences into an attestation.
+      var end = word.end;
+      for (var width = 1; ; width++) {
+        if (widths.contains(width)) {
+          final phrase = text.substring(word.start, end).replaceAll(_spaces, ' ');
+          final key = fold(phrase, language);
+          if (_direct.contains(key)) return (word.start, end, false);
+          if (_converted.contains(key)) alternative ??= (word.start, end, true);
+        }
+        if (!widths.any((n) => n > width)) break;
+        final gap = _spaces.matchAsPrefix(text, end);
+        if (gap == null) break;
+        final next = _words.matchAsPrefix(text, gap.end);
+        if (next == null) break;
+        end = next.end;
+      }
+    }
+    return alternative;
+  }
+}
+
+String _excerpt(String text, int start, int end) {
+  const size = 240;
+  if (text.length <= size) return text;
+  final context = (size - (end - start)).clamp(0, size) ~/ 2;
+  final left = (start - context).clamp(0, text.length - size);
+  final right = (left + size).clamp(end, text.length);
+  // Trim only at word boundaries, including for non-BMP letters.
+  final from = left == 0 ? 0 : text.indexOf(_TermMatcher._spaces, left);
+  final to = right == text.length ? right : text.lastIndexOf(_TermMatcher._spaces, right);
+  final a = from < 0 || from > start ? start : from;
+  final b = to < end ? end : to;
+  return '${a == 0 ? '' : '…'}${text.substring(a, b).trim()}${b == text.length ? '' : '…'}';
+}
+
+String _tsvCell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes [concepts] to a human-editable UTF-8 TSV table (`SCH-03`):
+/// `id\tlabel\tdomain\tsense\tloci\texpressions`.
+///
+/// Expressions are formatted as `lang: form` or `lang-Script: form` (with
+/// optional `|variant1|variant2`), separated by `; `.
+String exportTermsTsv(List<TermConcept> concepts) {
+  final out = StringBuffer('id\tlabel\tdomain\tsense\tloci\texpressions\n');
+  for (final c in concepts) {
+    final exprs = [
+      for (final e in c.expressions)
+        '${e.script.isEmpty ? e.language : '${e.language}-${e.script}'}: '
+            '${[e.form, ...e.variants].join('|')}',
+    ].join('; ');
+    out.writeln(
+      [
+        _tsvCell(c.id),
+        _tsvCell(c.label),
+        _tsvCell(c.domain),
+        _tsvCell(c.sense),
+        _tsvCell(c.loci.join('; ')),
+        _tsvCell(exprs),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Parses concepts from a UTF-8 TSV glossary created by [exportTermsTsv] or a
+/// spreadsheet (`id\tlabel\tdomain\tsense\tloci\texpressions`, or compact 4-column
+/// `id\tlabel\tdomain\texpressions`).
+List<TermConcept> parseTermsTsv(String tsv) {
+  final out = <TermConcept>[];
+  final lines = const LineSplitter().convert(tsv);
+  var first = true;
+  for (final raw in lines) {
+    final line = raw.trim();
+    if (line.isEmpty || line.startsWith('#')) continue;
+    final cols = raw.split('\t');
+    if (first &&
+        cols.isNotEmpty &&
+        cols[0].trim().toLowerCase() == 'id' &&
+        cols.length >= 2 &&
+        cols[1].trim().toLowerCase() == 'label') {
+      first = false;
+      continue;
+    }
+    first = false;
+    if (cols.length < 4) continue;
+    final id = cols[0].trim();
+    final label = cols[1].trim();
+    final domain = cols[2].trim();
+    final String sense;
+    final List<String> loci;
+    final String exprCol;
+    if (cols.length >= 6) {
+      sense = cols[3].trim();
+      loci = [
+        for (final l in cols[4].split(';'))
+          if (l.trim().isNotEmpty) l.trim(),
+      ];
+      exprCol = cols[5];
+    } else if (cols.length == 5) {
+      sense = cols[3].trim();
+      loci = const [];
+      exprCol = cols[4];
+    } else {
+      sense = '';
+      loci = const [];
+      exprCol = cols[3];
+    }
+    final exprs = <TermExpression>[];
+    for (final part in exprCol.split(';')) {
+      final idx = part.indexOf(':');
+      if (idx <= 0) continue;
+      final langRaw = part.substring(0, idx).trim();
+      final formsRaw = part.substring(idx + 1).trim();
+      if (langRaw.isEmpty || formsRaw.isEmpty) continue;
+      final forms = [
+        for (final f in formsRaw.split('|'))
+          if (f.trim().isNotEmpty) f.trim(),
+      ];
+      if (forms.isEmpty) continue;
+      final dash = langRaw.indexOf('-');
+      final language = dash > 0 ? langRaw.substring(0, dash).trim() : langRaw;
+      final script = dash > 0 ? langRaw.substring(dash + 1).trim() : '';
+      exprs.add(
+        TermExpression(
+          language: language,
+          script: script,
+          form: forms.first,
+          variants: forms.length > 1 ? forms.sublist(1) : const [],
+        ),
+      );
+    }
+    if (id.isEmpty || label.isEmpty || exprs.isEmpty) continue;
+    out.add(
+      TermConcept(
+        id: id,
+        label: label,
+        domain: domain.isEmpty ? 'Custom' : domain,
+        sense: sense,
+        loci: loci,
+        expressions: exprs,
+      ),
+    );
+  }
+  return out;
+}
+
+/// Serializes [concepts] to full-fidelity pretty JSON (`SCH-03`).
+String exportTermsJson(List<TermConcept> concepts) => const JsonEncoder.withIndent('  ').convert({
+  'concepts': [for (final c in concepts) c.toJson()],
+});
+
+/// Parses concepts from JSON (`{"concepts": [...]}` or a bare JSON list `[...]`).
+List<TermConcept> parseTermsJson(String source) {
+  final decoded = jsonDecode(source);
+  final List<Object?> items;
+  if (decoded is List<Object?>) {
+    items = decoded;
+  } else if (decoded is Map<Object?, Object?> && decoded['concepts'] is List<Object?>) {
+    items = decoded['concepts']! as List<Object?>;
+  } else {
+    throw const FormatException('Expected a JSON list or {"concepts": [...]} object.');
+  }
+  final out = <TermConcept>[];
+  for (final item in items) {
+    if (item is! Map<Object?, Object?>) continue;
+    final c = TermConcept.fromJson(item.cast<String, Object?>());
+    if (c.id.isNotEmpty && c.label.isNotEmpty && c.expressions.isNotEmpty) {
+      out.add(c);
+    }
+  }
+  return out;
+}
+
+/// Auto-detects JSON vs. TSV glossary text and parses [TermConcept] entries.
+List<TermConcept> parseTermsAuto(String raw) {
+  final trimmed = raw.trimLeft();
+  if (trimmed.isEmpty) return const [];
+  if (trimmed.startsWith('{') || trimmed.startsWith('[')) {
+    return parseTermsJson(trimmed);
+  }
+  return parseTermsTsv(raw);
+}
+
+/// Serializes cross-edition terminology comparison results to UTF-8 TSV.
+String exportComparisonTsv(List<TerminologyComparisonHit> hits) {
+  final out = StringBuffer(
+    'ref\tconcept_id\tconcept\tdomain\tstatus\tsource_lang\tsource_form\ttarget_lang\ttarget_form\tsource_excerpt\ttarget_excerpt\n',
+  );
+  for (final h in hits) {
+    out.writeln(
+      [
+        _tsvCell(h.ref),
+        _tsvCell(h.conceptId),
+        _tsvCell(h.conceptLabel),
+        _tsvCell(h.domain),
+        h.matched ? 'matched' : 'unmatched',
+        _tsvCell(h.sourceLanguage),
+        _tsvCell(h.sourceForm),
+        _tsvCell(h.targetLanguage),
+        _tsvCell(h.targetForm),
+        _tsvCell(h.sourceExcerpt),
+        _tsvCell(h.targetExcerpt),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}

@@ -1,5 +1,6 @@
 import 'dart:typed_data';
 
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:test/test.dart';
@@ -75,18 +76,31 @@ ba <cb ed="#V" n="b"/> sunt.</p><pb ed="#S" n="plate"/><cb ed="#S" n="a"/><p xml
     expect([for (final i in p.resolve('fol. 12v')) p.refs[i]], ['p1', 'p2']);
   });
 
-  test('the SCTA collection fetches the reading XML and cites paragraph ids', () async {
+  test('SCTA verifies the pinned reading XML and preserves paragraph ids', () async {
     final collection = collections.firstWhere((c) => c.id == 'scta');
-    final work = Work('scta.test\tla\t1\t\tTest\t\tAgCMfu');
+    const revision = '765ef5789e4c38d8638c8d403a0e922d051cee13';
+    const path = 'authors/augustine/works/scta-agcmfu/scta-reading/la-tei.xml';
+    final xml = Uint8List.fromList(
+      '<teiCorpus><TEI><text><body><p xml:id="a-1">Primus paragraphus.</p></body></text></TEI></teiCorpus>'
+          .codeUnits,
+    );
+    final work = Work('scta.test\tla\t1\t\tTest\t\t$path|$revision|${sha256.convert(xml)}');
     final r = await collection.entry(work).build((address, {range}) async {
-      expect('$address', 'https://scta.info/api/corpus/v1/texts/AgCMfu?format=xml');
-      return Uint8List.fromList(
-        '<teiCorpus><TEI><text><body><p xml:id="a-1">Primus paragraphus.</p></body></text></TEI></teiCorpus>'
-            .codeUnits,
+      expect(
+        '$address',
+        'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/$revision/$path',
       );
+      return xml;
     });
     final p = Pack.open(r.pack.build());
+    expect(p.info.revision, revision);
     expect([for (var i = 0; i < p.passageCount; i++) p.refs[i]], ['a-1']);
     expect(p.passageText(0), 'Primus paragraphus.');
+    await expectLater(
+      collection.entry(work).build((address, {range}) async => Uint8List.fromList([...xml, 32])),
+      throwsA(
+        isA<FormatException>().having((e) => e.message, 'message', contains('verified copy')),
+      ),
+    );
   });
 }

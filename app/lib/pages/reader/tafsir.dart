@@ -9,6 +9,26 @@ class _TafsirPage extends StatefulWidget {
 }
 
 class _TafsirState extends State<_TafsirPage> {
+  // The web release leaves this face out of Flutter's eager font manifest.
+  // Native builds and flutter run already register it with the regular face.
+  static Future<void>? _italic;
+
+  @override
+  void initState() {
+    super.initState();
+    if (const bool.fromEnvironment('FOLIO_DEFER_ITALIC')) {
+      _italic ??=
+          (FontLoader('Gentium Plus')
+                ..addFont(rootBundle.load('assets/fonts/GentiumPlus-Italic.ttf')))
+              .load()
+              .catchError((Object error) {
+                // Keep the commentary readable with fallback styling and retry
+                // on the next visit after a failed download.
+                _italic = null;
+              });
+    }
+  }
+
   late String verse = widget.keys.first;
   String filter = '';
   final selected = <String, Future<Pack>>{};

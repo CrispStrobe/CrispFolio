@@ -91,7 +91,9 @@ def coverage_file(records):
 def catalogue_rows():
     # OpenITI originals stay at the upstream repository. Their counts come
     # from the reopened reading packs, excluding the mARkdown header.
-    for index in (INDEX, INDEX.with_name('openiti_coverage.jsonl')):
+    for index in (INDEX, INDEX.with_name('openiti_coverage.jsonl'), INDEX.with_name('dcgas_full_coverage.jsonl'), INDEX.with_name('hallberg_mixed_coverage.jsonl')):
+        if not index.is_file():
+            continue
         yield from map(json.loads, index.read_text().splitlines())
 
 

@@ -367,7 +367,7 @@ String _marked(String text, List<({int at, String n})> marks) {
 /// The number of the left column of each page, from what was [read] in the
 /// heads of the pages: any numbers, misread ones among them.
 ///
-/// Two columns to a page, the numbers go up by two. Where a book leaves out
+/// Two columns to a page, the numbers go up by two, or by two with every other page. Where a book leaves out
 /// numbers or has a page without them, they go on from another one.
 ///
 /// In a scan of several [volumes] they begin again in each, and nowhere else.
@@ -375,12 +375,34 @@ List<int?> columnNumbers(List<List<int>> read, {int volumes = 1}) => [
   for (final p in _places(read, volumes)) p?.number,
 ];
 
+/// How the numbers of the columns go on from page to page: by two on each, or, in most volumes of Chrysostom, where a
+/// page of Latin faces one of Greek that has the same numbers, by two on every other one. That can begin on a page
+/// with an even or an odd place in the book.
+enum _Pace {
+  each,
+  even,
+  odd;
+
+  /// How far the numbers have come at the [page].
+  int at(int page) => switch (this) {
+    each => 2 * page,
+    even => page ~/ 2 * 2,
+    odd => (page + 1) ~/ 2 * 2,
+  };
+
+  /// How many pages a hundred columns have.
+  int get hundred => this == each ? 50 : 100;
+}
+
 /// The number of the left column of each page as [columnNumbers] has it, and in the how many
 /// of the [volumes] it is.
 List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
-  // What the number of a page is ahead of twice its place in the book.
-  Iterable<int> ahead(int page) => {for (final n in read[page]) (n.isOdd ? n : n - 1) - 2 * page};
-  final votes = <int, int>{};
+  // What the number of a page is ahead of its place in the book.
+  Iterable<(_Pace, int)> ahead(int page) => {
+    for (final n in read[page])
+      for (final pace in _Pace.values) (pace, (n.isOdd ? n : n - 1) - pace.at(page)),
+  };
+  final votes = <(_Pace, int), int>{};
   for (var i = 0; i < read.length; i++) {
     for (final a in ahead(i)) {
       votes[a] = (votes[a] ?? 0) + 1;
@@ -389,24 +411,27 @@ List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
   final starts = [
     for (final MapEntry(:key, :value) in votes.entries)
       if (value >= 3) key,
-  ]..sort();
+  ];
   final out = List<({int number, int volume})?>.filled(read.length, null);
   if (starts.isEmpty) return out;
+  int numberAt(int start, int page) => starts[start].$2 + starts[start].$1.at(page);
 
   // The way through the book with the most numbers that fit and the fewest changes. Each
   // state is one of the starts in one of the volumes.
   const change = 4.0;
   final count = starts.length;
   var score = [for (var s = 0; s < count * volumes; s++) s < count ? 0.0 : double.negativeInfinity];
-  final before = <List<int>>[];
+  final before = <List<int>>[], order = [for (var s = 0; s < count; s++) s];
   for (var i = 0; i < read.length; i++) {
     final here = ahead(i).toSet();
     final next = List.filled(score.length, 0.0), from = List.filled(score.length, 0);
+    final numbers = [for (var s = 0; s < count; s++) numberAt(s, i)];
+    order.sort((a, b) => numbers[a] != numbers[b] ? numbers[a] - numbers[b] : a - b);
     for (var v = 0; v < volumes; v++) {
       final first = v * count;
       // The best one from which the numbers go on. A page may be scanned twice, so that they
       // go back a little.
-      var on = first, behind = 0;
+      var on = first + order.first, behind = 0;
       // The best one of the volume before from which they begin again.
       int? again;
       if (v > 0) {
@@ -414,9 +439,9 @@ List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
           if (again == null || score[s] > score[again]) again = s;
         }
       }
-      for (var s = 0; s < count; s++) {
-        while (behind < count && starts[behind] <= starts[s] + 100) {
-          if (score[first + behind] > score[on]) on = first + behind;
+      for (final s in order) {
+        while (behind < count && numbers[order[behind]] <= numbers[s] + 100) {
+          if (score[first + order[behind]] > score[on]) on = first + order[behind];
           behind++;
         }
         final state = first + s;
@@ -435,13 +460,64 @@ List<({int number, int volume})?> _places(List<List<int>> read, int volumes) {
   for (var s = 1; s < score.length; s++) {
     if (score[s] > score[state]) state = s;
   }
+  final states = List.filled(read.length, 0);
   for (var i = read.length - 1; i >= 0; i--) {
-    final number = starts[state % count] + 2 * i;
-    out[i] = number > 0 ? (number: number, volume: state ~/ count) : null;
+    states[i] = state;
     state = before[i][state];
   }
+  // Where a type is read wrongly on every page, as the 3 of old print as a 5, a whole hundred seems to be another one:
+  // the numbers are off by just so many hundreds, for no more than the pages of one.
+  final right = [...states];
+  final runs = <(int, int)>[];
+  for (var from = 0, to = 0; from < states.length; from = to) {
+    while (to < states.length && states[to] == states[from]) {
+      to++;
+    }
+    runs.add((from, to));
+  }
+  void compare((int, int) run, int beside) {
+    final (from, to) = run;
+    final (pace, start) = starts[right[from] % count];
+    // The pages after the last number say nothing.
+    var end = to;
+    while (end > from && !ahead(end - 1).contains((pace, start))) {
+      end--;
+    }
+    bool isOff(int page) =>
+        (numberAt(right[from] % count, page) - numberAt(beside % count, page)) % 100 == 0;
+    if (end - from <= pace.hundred + 5 &&
+        isOff(from) &&
+        isOff(to - 1) &&
+        beside ~/ count == right[from] ~/ count) {
+      right.fillRange(from, to, beside);
+    }
+  }
+
+  // Where the numbers go on afterwards as before, what is between is wrong.
+  for (var i = 0; i < runs.length; i++) {
+    final own = right[runs[i].$1];
+    final again = runs.indexWhere((r) => right[r.$1] == own, i + 2);
+    if (again < 0) continue;
+    for (final run in runs.sublist(i + 1, again)) {
+      compare(run, own);
+    }
+  }
+  for (final run in runs.reversed.skip(1)) {
+    // Numbers that go up to those after them can be right: the book leaves some out before.
+    final (_, to) = run;
+    if (numberAt(right[to - 1] % count, to - 1) > numberAt(right[to] % count, to)) {
+      compare(run, right[to]);
+    }
+  }
+  for (final run in runs.skip(1)) {
+    compare(run, right[run.$1 - 1]);
+  }
+  for (final (i, s) in right.indexed) {
+    final number = numberAt(s % count, i);
+    out[i] = number > 0 ? (number: number, volume: s ~/ count) : null;
+  }
   // Title pages and plates before the first and after the last number that fits have none.
-  bool fits(int i) => ahead(i).contains(out[i]!.number - 2 * i);
+  bool fits(int i) => ahead(i).contains(starts[states[i] % count]);
   for (var v = 0; v < volumes; v++) {
     final pages = [
       for (var i = 0; i < out.length; i++)
@@ -507,14 +583,17 @@ Iterable<({int width, int height, List<List<_Word>> lines})> _pages(String xml) 
 
 /// The lines in Greek of a volume of the Patrologia Graeca whose scan was read with Latin letters: what stands in
 /// them is illegible, but their places are known, so that a program that knows Greek can read them on the picture.
+///
+/// Of a volume that was read with Greek letters, these are the lines that look Greek.
 Iterable<({int width, int height, List<ScannedBox> lines})> illegibleLines(String xml) sync* {
-  for (final p in _allPages(xml)) {
+  final pages = _allPages(xml), greek = _knewGreek(xml, pages.length);
+  for (final p in pages) {
     final lines = <ScannedBox>[];
     for (final part in p.parts) {
-      final latin = {for (final r in legibleRows(part.rows, 'la')) r.y};
+      final read = {for (final r in legibleRows(part.rows, greek ? 'grc' : 'la')) r.y};
       lines.addAll([
         for (final r in part.rows)
-          if (!latin.contains(r.y)) r.box,
+          if (read.contains(r.y) == greek) r.box,
       ]);
     }
     yield (width: p.width, height: p.height, lines: lines);
@@ -533,13 +612,16 @@ List<({List<String> rows, List<({int at, String n})> marks})> greekPlaces(
   final pages = _allPages(xml);
   _findAllLetters(pages);
   final places = _places([for (final p in pages) p.numbers], 1);
-  // In a few volumes it was the Greek that was read, and the Latin is illegible.
-  final greek = RegExp('[α-ω]{4}').allMatches(xml).length > 10 * pages.length;
+  final greek = _knewGreek(xml, pages.length);
   return [
     for (final (i, page) in pages.indexed)
       if (_greekMarks(page, places[i]?.number, volume, legible: greek) case final here) here,
   ];
 }
+
+/// Whether the program that read the scan knew Greek: in a few volumes it was the Greek that was read, and the Latin is
+/// illegible.
+bool _knewGreek(String xml, int pages) => RegExp('[α-ω]{4}').allMatches(xml).length > 10 * pages;
 
 ({List<String> rows, List<({int at, String n})> marks}) _greekMarks(
   _Page page,

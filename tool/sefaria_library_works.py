@@ -119,6 +119,8 @@ LEFT_OUT = {
     "Letter of Aristeas": "names no translator",
     "The Testaments of the Twelve Patriarchs": "names no translator",
 }
+# Titles that say what the file has.
+TITLES = {"Mishnah Berurah": "Mishnah Berurah, chapters 187–697"}
 FEWEST = 12_000  # Bytes: about a thousand words.
 
 # The beginnings of the versions to take, with what they have of the work.
@@ -229,6 +231,30 @@ ON_JERUSALEM = {
     "Haggahot RaDO": ("rado", "David Oppenheim", "Haggahot RaDO"),
     "Haggahot YaFeM": ("yafem", "Mordechai Yafeh Margaliyot", "Haggahot YaFeM"),
 }
+# Commentaries on the Shulchan Arukh whose numbers stand as marks in its Lemberg edition, with their names in these. The
+# import takes the places from there.
+MARKED = {
+    "Orach Chayim": ["Ateret Zekenim", "Be'er HaGolah", "Chok Yaakov", "Eshel Avraham", "Magen Avraham", "Mishnah Berurah",
+                     "Sha'arei Teshuvah", "Turei Zahav"],
+    "Yoreh De'ah": ["Be'er HaGolah", "Beur HaGra", "Chiddushei Hilkhot Niddah", "Kereti", "Peleti", "Pitchei Teshuva",
+                    "Siftei Kohen", "Torat HaShlamim", "Turei Zahav"],
+    "Even HaEzer": ["Be'er HaGolah", "Beit Shmuel", "Beur HaGra", "Chelkat Mechokek", "Pitchei Teshuva", "Turei Zahav"],
+    "Choshen Mishpat": ["Be'er HaGolah", "Beur HaGra", "Ketzot HaChoshen", "Me'irat Einayim", "Netivot HaMishpat, Beurim",
+                        "Netivot HaMishpat, Hidushim", "Pitchei Teshuva", "Siftei Kohen", "Urim VeTumim, Tumim",
+                        "Urim VeTumim, Urim"],
+}
+# Glosses that say at their beginning what they explain, and the commentary that most of them are on. The import finds the
+# section by that (packages/folio_import/lib/src/glosses.dart). Left out are those of which it finds too few: Beit Meir,
+# Dagul MeRevava, Eliyah Rabbah, Ezer MiKodesh; and Tiferet Yisrael, whose numbers are not those of the sections.
+GLOSSES = {
+    "Orach Chayim": {"Chatam Sofer": "", "Chokhmat Shlomo": "", "Levushei Serad": "Magen Avraham", "Netiv Chayim": "",
+                     "Rabbi Akiva Eiger": "", "Yad Ephraim": "Magen Avraham"},
+    "Yoreh De'ah": {"Mateh Yehonatan": "", "Nekudot HaKesef": "Turei Zahav", "Rabbi Akiva Eiger": "", "Yad Avraham": "",
+                    "Yad Ephraim": ""},
+    "Even HaEzer": {"Chokhmat Shlomo": "", "Rabbi Akiva Eiger": ""},
+    "Choshen Mishpat": {"Chatam Sofer": "", "Chokhmat Shlomo": "", "Haggahot Imrei Barukh": "", "Kessef HaKodashim": "",
+                        "Rabbi Akiva Eiger": ""},
+}
 ONE_TRACTATE = [
     ("rashi-on-avot", "Rashi", "Rashi on Avot", "Rashi on Avot"),
     ("shemaiah-on-middot", "Shemaiah of Troyes", "Rabbi Shemaiah on Middot", "R' Shemaiah on Mishnah Middot"),
@@ -313,6 +339,25 @@ def main() -> None:
         out.append({"collection": collection, "id": work, "author": author, "title": title, "licence": NAMES[licence],
                     "files": {code: {k: v for k, v in f.items() if k not in ("dated", "shelf")} for code, f in files.items()}})
 
+    def marks(title: str, of: str = "") -> dict:
+        """The part of the Shulchan Arukh or the Tur that has the marks of this commentary, after its name there."""
+        # In Choshen Mishpat, the comments have the numbers of the sections themselves, but those of Darkhei Moshe.
+        if title in ("Bach", "Beit Yosef", "Darkhei Moshe", "Drisha", "Prisha") and of != "Choshen Mishpat":
+            [begin] = [begin for begin, part in PARTS["Tur"].items() if part == of]
+            [file] = [f for f in versions["Tur"] if (f["version"] + "$").startswith(begin)]
+            return {title: file}
+        for part, names in MARKED.items():
+            if (name := title.removesuffix(f" on Shulchan Arukh, {part}")) in names and (name != title or " on " not in title):
+                if name == title and sum(title in names for names in MARKED.values()) > 1:
+                    continue
+                [file] = [f for f in versions[f"Shulchan Arukh, {part}"] if "Lemberg" in f["version"]]
+                return {name.replace("Pitchei", "Pithei"): file}
+        for part, names in GLOSSES.items():
+            if (name := title.replace("Yoreh Deah", "Yoreh De'ah").removesuffix(f" on Shulchan Arukh, {part}")) in names:
+                [file] = [f for f in versions[f"Shulchan Arukh, {part}"] if "Lemberg" in f["version"]]
+                return {f"Glosses on {names[name]}".removesuffix(" on "): file}
+        return {}
+
     grouped = set()
     for work, collection, author, title, pattern, order in GROUPS:
         files = {}
@@ -375,12 +420,12 @@ def main() -> None:
             continue
         author, shelf = "; ".join(n for n, _ in authors), SHELVES[fit[0]["shelf"]]
         if title not in PARTS:
-            add(shelf, slug(title), author, title, {"": max(fit, key=lambda f: f["bytes"])})
+            add(shelf, slug(title), author, TITLES.get(title, title), {"": max(fit, key=lambda f: f["bytes"])} | marks(title))
             continue
         for begin, part in PARTS[title].items():
             [file] = [f for f in fit if (f["version"] + "$").startswith(begin)]
             whole = f"{title}, {part}" if part else title
-            add(shelf, slug(whole), author, whole, {"": file})
+            add(shelf, slug(whole), author, whole, {"": file} | marks(title, part))
     ids = collections.Counter((w["collection"], w["id"]) for w in out)
     if twice := [i for i, n in ids.items() if n > 1]:
         raise SystemExit(f"Two works with one id: {twice}")

@@ -1,0 +1,106 @@
+{
+  "split": "qualification",
+  "source": "Arabic and Latin Corpus v0.4.0",
+  "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+  "doi": "10.5281/zenodo.21065898",
+  "licence": "CC-BY-SA-4.0",
+  "witnesses": {
+    "alcorpus-averiunior-int": {
+      "ar": {
+        "id": "alcorpus-averiunior-int.ar",
+        "sha256": "a32b29243ec724e25fad471926c9143a67cd4ebb909c73db26773afdb84271c7",
+        "bytes": 21620,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Charles Burnett and Mauro Zonta, \u2018Ab\u016b Mu\u1e25ammad \u02bfAbdall\u0101h Ibn Ru\u0161d (Averroes junior) on Whether the Active Intellect Unites with the Material Intellect whilst It Is Clothed with the Body: A Critical Edition of the Three Extant Medieval Versions, together with an English Translation\u2019, in: Archives d\u2019histoire doctrinale et litt\u00e9raire du Moyen \u00c2ge 67 (2000), pp. 295\u2013335, here pp. 298\u2013306.; transcribed by: Kaddour Alkassem",
+        "fullWindows": 50,
+        "sampledWindows": 24
+      },
+      "la": {
+        "id": "alcorpus-averiunior-int.la",
+        "sha256": "dd3a3b0bf003889cfb785d4f894e477ffce83a0b68ba3523e4cdcb2452f7eb91",
+        "bytes": 21745,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Charles Burnett and Mauro Zonta, \u2018Ab\u016b Mu\u1e25ammad \u02bfAbdall\u0101h Ibn Ru\u0161d (Averroes junior) on Whether the Active Intellect Unites with the Material Intellect whilst It Is Clothed with the Body: A Critical Edition of the Three Extant Medieval Versions, together with an English Translation\u2019, in: Archives d\u2019histoire doctrinale et litt\u00e9raire du Moyen \u00c2ge 67 (2000), pp. 295\u2013335, here pp. 319\u2013327.; translated by: anonymous; transcribed by: Carolin Helmer",
+        "fullWindows": 64,
+        "sampledWindows": 24
+      }
+    },
+    "alcorpus-avic-log": {
+      "ar": {
+        "id": "alcorpus-avic-log.ar",
+        "sha256": "88e1bca03aadb2ce6a1ce170329c3305983e5b456734d21b65d43aaaa3342976",
+        "bytes": 257605,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Man\u1e6diq 1 \u2013 al-Mad\u1e2bal, ed. Ibrahim Madkour et al. (Cairo, 1952).; transcribed by: Azzam Hasan; and: Kaddour Alkassem",
+        "fullWindows": 723,
+        "sampledWindows": 24
+      },
+      "la": {
+        "id": "alcorpus-avic-log.la",
+        "sha256": "3426132a254bb686be26bd1e0f8cad1d577d7bd90581d3bfccf32c9059b39269",
+        "bytes": 225235,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Logyca, in: Id., Avicenne perhypatetici philosophi ac medicorum facile primi opera in lucem redacta ac nuper quantum ars niti potuit per canonicos emendata (Venice, 1508, repr. Frankfurt a. M., 1961), ff. 2ra\u201312vb.; Ibn S\u012bn\u0101 (Avicenna), al-\u0160if\u0101\u02be: al-Man\u1e6diq 1 \u2013 al-Mad\u1e2bal, ed. Ibrahim Madkour (Cairo, 1952).; translated by: anonymous, surely Dominicus Gundisalvi; transcribed by: Monika Is\u00e9py; and: Eva Sahr",
+        "fullWindows": 798,
+        "sampledWindows": 24
+      }
+    },
+    "alcorpus-avic-qual": {
+      "ar": {
+        "id": "alcorpus-avic-qual.ar",
+        "sha256": "0e87f2bd709f591b8a7b129b4ea36ca2172033d025c47b75c7641c17597599ce",
+        "bytes": 140712,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id., al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t 2\u20134, ed. Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; transcribed by: Kaddour Alkassem; ,: Samer Alsaj; and: Azzam Hasan",
+        "fullWindows": 380,
+        "sampledWindows": 24
+      },
+      "la": {
+        "id": "alcorpus-avic-qual.la",
+        "sha256": "1c5875eda0274511709b6909a59464f8006c60c3d1bb8364221fa8b4fc9fa769",
+        "bytes": 136976,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn S\u012bn\u0101 (Avicenna), Liber quartus naturalium De actionibus et passionibus qualitatum primarum, ed. Simone Van Riet (Louvain-La-Neuve/Leiden, 1989).; Ibn S\u012bn\u0101 (Avicenna), al-Af\u02bf\u0101l wa-l-infi\u02bf\u0101l\u0101t, in: Id. al-\u0160if\u0101\u02be: al-\u1e6cab\u012b\u02bfiyy\u0101t, ed. Ibrahim Madkour and Mahmoud Q\u0101sim (Cairo, 1969, repr. Cairo, 1983), pp. 201\u2013267.; translated by: anonymous, probably Juan Gonzalves de Burgos; and: Salomon; transcribed by: Carolin Helmer; and: Katrin Fischer; and: Anna Plate",
+        "fullWindows": 506,
+        "sampledWindows": 24
+      }
+    },
+    "alcorpus-gazali-maqasid": {
+      "ar": {
+        "id": "alcorpus-gazali-maqasid.ar",
+        "sha256": "750fedf670dc52768ff533f4c00b66bd6288dcb091846eca218e66eb79a3afb5",
+        "bytes": 613901,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-\u0120az\u0101l\u012b (Algazel), Maq\u0101\u1e63id al-fal\u0101sifa, ed. Mu\u1e25y\u012b ad-D\u012bn \u1e62. al-Kurd\u012b (Cairo, 1936).; transcribed by: Samer Alsaj; and: Azzam Hasan",
+        "fullWindows": 1758,
+        "sampledWindows": 24
+      },
+      "la": {
+        "id": "alcorpus-gazali-maqasid.la",
+        "sha256": "b1f4801d99f42c5d41c5a6eb1f977b5a1638db1a8fc90a521a529aef4716a594",
+        "bytes": 474346,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; al-\u0120az\u0101l\u012b (Algazel), Algazel\u2019s Metaphysics: A Mediaeval Translation, ed. Joseph T. Muckle (Toronto, 1933).; MS Vatican, BAV, Vat. lat. 4481.; translated by: Dominicus Gundisalvi; and: Magister Iohannes; transcribed by: Carolin Helmer",
+        "fullWindows": 1806,
+        "sampledWindows": 24
+      }
+    },
+    "alcorpus-ibntum-unione": {
+      "ar": {
+        "id": "alcorpus-ibntum-unione.ar",
+        "sha256": "c9be6838d6f1330e7386a77bd70f0ac0eead6c6d570a891a44ba3cf7e84ce8fd",
+        "bytes": 38079,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Ibn T\u016bmart (Habentometus), \u02bfAq\u012bda, in: Id., Le livre de Mohammed ibn Toumert, Mahdi des Almohades, ed. Ign\u00e1c Goldziher (Algiers, 1903), pp. 229\u2013244.; transcribed by: Kaddour Alkassem; and: Samer Alsaj, with minor adjustments to modern notation",
+        "fullWindows": 96,
+        "sampledWindows": 24
+      },
+      "la": {
+        "id": "alcorpus-ibntum-unione.la",
+        "sha256": "a9c5eca46e232a9e86be9f40ac6d77f76c93ffb7b4b58cc046a2cf07996a4dd3",
+        "bytes": 45390,
+        "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas B\u00fcttner and Irina Galynina; Institute of Philosophy, University of W\u00fcrzburg; https://doi.org/10.5281/zenodo.21065898; Marie-Th\u00e9r\u00e8se d\u2019Alverny, \u2018Marc de Tol\u00e8de, traducteur d\u2019Ibn T\u016bmart\u2019, in: Ead., La connaissance de l\u2019Islam dans l\u2019Occident m\u00e9di\u00e9val, ed. Charles Burnett (Aldershot, 1994), pp. 1\u2013148, art. II, here pp. 53\u201367.; MS Paris, BM, 780, ff. 108vb\u2013113rb.; translated by: Mark of Toledo; transcribed by: Carolin Helmer",
+        "fullWindows": 133,
+        "sampledWindows": 24
+      }
+    }
+  },
+  "manifestSha256": "56981c35d099f9024460b8d29c28404b4dccf4d3d27f17ace77cf204163b8436",
+  "unitsSha256": "83cd8f947b9c5b966c16fc6158e8e1f648ba1720e33346047be5ea779c650103",
+  "groupsPerSide": 8,
+  "maxWindowsPerGroup": 3,
+  "windowWords": 32,
+  "uniqueWindows": 240,
+  "referenceType": "Work identity only; no exhaustive passage-null or alignment labels."
+}

@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "date": "2026-12-28",
+  "works": [
+    {
+      "parser": "adfontes-davidson-1887",
+      "filename": "davidson.html",
+      "author": "Bonaventure",
+      "author_id": "bonaventure",
+      "work_title": "Itinerarium mentis in Deum",
+      "work_id": "itinerarium-mentis-in-deum",
+      "source_id": "davidson-1887-adfontes",
+      "title": "The Soul's Progress in God — Thomas Davidson (1887)",
+      "translator": "Thomas Davidson (1840–1900)",
+      "year": "1887",
+      "source_url": "https://adfonteslibrary.org/work-bonaventure-itinerarium",
+      "licence": "LicenseRef-Public-Domain",
+      "rights_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "Source work page labels the historical English translation Public domain and names translator, dated journal and pages. 1887 publication, translator died 1900. Only translation body, no modern alignment numbering, site copy or Latin.",
+      "credit": "Bonaventure, translated by Thomas Davidson, The Soul's Progress in God, Journal of Speculative Philosophy 21(3), July 1887, pp. 288–324 (source cites through 325); Ad Fontes Library historical English e-text.",
+      "scope": "Prologue and chapters I–VII (69 source paragraphs). Historical translator introduction and print footnotes not included in the digital body; modern paragraph numbers removed, chapter labels generated. No lexical alignment or independent gold claim.",
+      "quality": "historical-translation-review-required",
+      "paragraph_counts": [
+        5,
+        15,
+        13,
+        7,
+        8,
+        8,
+        7,
+        6
+      ],
+      "body_sha256": "ea0a2c5a3018ecd81e177172fa06755111801a310ed2305c2fccd1a7a1145b2e",
+      "observed_html_sha256": "05da6365a0896cf3e5aee6db4cab759042e74147cfd1a93c2a1235e67374561e",
+      "comparison": {
+        "print": "https://archive.org/details/sim_journal-of-speculative-philosophy_1887-07_21_3",
+        "ocr_sha256": "963d984aadae0d22f3a03e91e77f73357cafa24d2bb980e6e8cd9f7f03a5c250",
+        "normalized_etext_tokens": 13792,
+        "normalized_ocr_tokens": 14303,
+        "sequence_matching_tokens": 13697,
+        "sequence_match_ratio": 0.9750489410927211,
+        "note": "OCR comparator includes headers, note markers, and footnotes; not an error rate or manual collation. Beginning and ending confirmed. OCR not imported."
+      },
+      "bytes": 82776,
+      "sha256": "b8e5089488ffddf2d5c40ad272654e7129d2ad797b654a133d8ae7055546027e"
+    }
+  ]
+}

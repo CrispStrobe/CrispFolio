@@ -1,4 +1,5 @@
 import 'dart:convert';
+import 'dart:math';
 import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
@@ -29,6 +30,39 @@ class LocalScans {
 
   Future<Uint8List?> read(ScanProof proof, String label) =>
       storage.read('${proof.localId}.${proof.page(label)['index'] as int}.scan');
+
+  /// Follows a change of the lines of [pack]: old line i is now line `moved[i]`
+  /// of [count]. The paragraphs of the reading text stay with their pages.
+  Future<void> moveLines(Pack pack, List<int> moved, int count) async {
+    final id = base(pack.info.id);
+    final bytes = id == null ? null : await storage.read('$id.index');
+    if (bytes == null) return;
+    final data = jsonDecode(utf8.decode(bytes)) as Map<String, dynamic>;
+    final spans = [for (final s in data['spans'] as List) List<Object?>.of(s as List)];
+    if (data['lines'] != moved.length || pack.info.id != id) return;
+    var last = 0;
+    final starts = <int>[];
+    for (final (i, span) in spans.indexed) {
+      final from = span[2] as int;
+      final to = i + 1 < spans.length ? spans[i + 1][2] as int : moved.length;
+      // The first of its lines in the new order. Later spans never go back.
+      final start = [for (var l = from; l < to; l++) moved[l]].fold(count, min);
+      starts.add(last = start == count ? last : max(last, start));
+    }
+    // A page begins with its first line, even if that was new.
+    for (final (i, span) in spans.indexed) {
+      if (i > 0 && spans[i - 1][1] == span[1]) continue;
+      final from = span[2] as int;
+      starts[i] = from == 0 ? 0 : moved.take(from).fold(-1, max) + 1;
+    }
+    for (final (i, span) in spans.indexed) {
+      span[2] = starts[i];
+    }
+    await storage.write(
+      '$id.index',
+      utf8.encode(jsonEncode({...data, 'spans': spans, 'lines': count})),
+    );
+  }
 
   Future<void> delete(String id) async {
     final bytes = await storage.read('$id.index');
@@ -113,12 +147,7 @@ class LocalScans {
           final pair = await recognize(i, bytes, hash);
           final page = pair.primary;
           final rows = printedLines(page);
-          final alternatives = pair.second == null
-              ? null
-              : alignReadings(rows, printedLines(pair.second!));
-          final evidence = [
-            for (final (j, row) in rows.indexed) lineEvidence(row, pair, alternatives?[j]),
-          ];
+          final evidence = reviewEvidence(rows, pair);
           if (evidence.any((e) => e.containsKey('reason'))) pages[n]!['uncertain'] = true;
           var paragraph = 0;
           for (var j = 0; j < rows.length; j++) {

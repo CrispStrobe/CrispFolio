@@ -2,8 +2,18 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 /// The columns [odd], [odd] + 2 … of a volume, each with the letters A to D of [words] words, one passage for [line]
-/// words. The words tell their place: `501B3`.
-Pack volume(String id, String language, int odd, {int pages = 4, int words = 10, int line = 5}) {
+/// words. The words tell their place: `501B3`. With [step] 1 it has every column,
+/// and those between with [stray] words, if given.
+Pack volume(
+  String id,
+  String language,
+  int odd, {
+  int pages = 4,
+  int words = 10,
+  int line = 5,
+  int step = 2,
+  int? stray,
+}) {
   final pack = PackBuilder(
     PackInfo(
       id: id,
@@ -16,7 +26,7 @@ Pack volume(String id, String language, int odd, {int pages = 4, int words = 10,
   );
   var at = 0;
   for (var page = 0; page < pages; page++) {
-    final column = odd + 2 * page;
+    final column = odd + step * page;
     for (final letter in ['A', 'B', 'C', 'D']) {
       pack.annotations.add(
         Annotation('milestone', at, at, {
@@ -24,7 +34,7 @@ Pack volume(String id, String language, int odd, {int pages = 4, int words = 10,
           'n': '124.$column${letter == 'A' ? '' : letter}',
         }),
       );
-      for (var w = 0; w < words; w++, at++) {
+      for (var w = 0; w < (page.isOdd ? stray ?? words : words); w++, at++) {
         if (at % line == 0) pack.passage('$id${at ~/ line}');
         pack.token('$column$letter$w', after: at % 5 == 4 ? '. ' : ' ');
       }
@@ -142,6 +152,34 @@ void main() {
       expect(word(b, interlinear(a, 8, b)[1].words.single), inLatin(241));
     });
 
+    test(
+      'one that nobody knows is linked if the words around it leave one place, but this is doubtful',
+      () {
+        WordPairs.greekLatin = WordPairs.parse(
+          [
+            for (var n = 0; n < 480; n++)
+              if (n % 10 != 5) '${inGreek(n)} ${inLatin(n)}6070',
+            '',
+          ].join('\n'),
+        );
+        // In the same order, so that a single place is left.
+        final a = greek(), b = told('l', 'la', 502, [for (var n = 0; n < 480; n++) inLatin(n)]);
+        final there = linksOf(a, 8, b).toList(), back = linksOf(b, 8, a).toList();
+        String pair(Pack one, Pack two, ({int source, int word, bool sure}) l) =>
+            '${word(one, l.source)} ${word(two, l.word)} ${l.sure}';
+        expect(there, hasLength(30));
+        for (final n in [245, 255, 265]) {
+          expect([
+            for (final l in there) pair(a, b, l),
+          ], contains('${inGreek(n)} ${inLatin(n)} false'));
+          expect([
+            for (final l in back) pair(b, a, l),
+          ], contains('${inLatin(n)} ${inGreek(n)} false'));
+        }
+        expect(there.where((l) => l.sure), hasLength(27));
+      },
+    );
+
     test('they say where the translation stands', () {
       // How many words the places are off, all in all.
       double off() {
@@ -158,6 +196,24 @@ void main() {
       final better = off();
       WordPairs.greekLatin = null;
       expect(better, lessThan(off() * .6));
+    });
+
+    test('columns with wrong numbers are found all the same', () {
+      final a = greek(), b = latin();
+      List<String> renderings(Pack latin) => [
+        for (var n = 130; n < 350; n += 10)
+          shown(latin, FacingColumns.of(a, latin)!.beside(n, n + 10)),
+      ];
+      final right = renderings(b);
+      // The same Latin, but its columns are counted a page further.
+      final words = [for (var t = 0; t < b.tokenCount; t++) word(b, t)];
+      final counted = renderings(told('l', 'la', 504, words));
+      var same = 0;
+      for (final (i, r) in right.indexed) {
+        final other = counted[i].split(' ').toSet();
+        if (r.split(' ').where(other.contains).length * 2 > other.length) same++;
+      }
+      expect(same, greaterThan(right.length * .9));
     });
 
     test('what stands beside one part ends where that of the next begins', () {
@@ -178,6 +234,37 @@ void main() {
     });
   });
 
+  test('the words in half the room are the same', () {
+    // Enough words for numbers with two and with three digits.
+    final latin = [for (var n = 0; n < 9000; n++) 'v${1000 + n}'];
+    final lines = [
+      'λογ ${latin[8999]}4238 ${latin[0]}0611 ${latin[17]}9900',
+      'βιβλ ${latin[4000]}0099',
+      for (final (n, l) in latin.indexed) 'α$n ${l}5005',
+    ];
+    final plain = WordPairs.parse(lines.join('\n')),
+        small = WordPairs.compacted(WordPairs.compact(lines));
+    List<int> shares(WordPairs p, String greek, String word) {
+      final g = p.number(greek, first: true), l = p.number(word, first: false);
+      final by = p.partners(g, first: true)[l]!, of = p.partners(l, first: false)[g]!;
+      expect(of, by % 100 * 100 + by ~/ 100);
+      return [by ~/ 100, by % 100];
+    }
+
+    for (final line in lines) {
+      final [greek, ...pairs] = line.split(' ');
+      expect(
+        small.partners(small.number(greek, first: true), first: true),
+        hasLength(pairs.length),
+      );
+      for (final pair in pairs) {
+        final word = pair.substring(0, pair.length - 4);
+        final a = shares(plain, greek, word), b = shares(small, greek, word);
+        expect((a[0] - b[0]).abs() + (a[1] - b[1]).abs(), lessThan(3), reason: '$greek $word');
+      }
+    }
+  });
+
   test('the words of Greek and Latin that come with the program are there', () async {
     await WordPairs.load();
     final pairs = WordPairs.greekLatin!;
@@ -196,6 +283,19 @@ void main() {
     expect(pairs.partners(-1, first: true), isEmpty);
   });
 
+  test('where whole pages face each other, the same columns do', () {
+    // As in most volumes of Chrysostom.
+    final a = volume('g', 'grc', 501, pages: 8, step: 1);
+    final b = volume('l', 'la', 501, pages: 8, step: 1, words: 15, line: 30);
+    expect(shown(b, partBeside(a, a.passageOf(40 + 15), b)), startsWith('502B8'));
+    expect(shown(a, partBeside(b, b.passageOf(60), a)), startsWith('502A0'));
+  });
+
+  test('a few stray words in the columns between do not make pages that face each other', () {
+    final b = volume('l', 'la', 502, pages: 7, step: 1, stray: 1);
+    expect(shown(b, partBeside(greek, greek.passageOf(40 + 15), b)), startsWith('504B'));
+  });
+
   test('only columns of one opening face each other', () {
     // 501 and 502 stand on one page, 502 and 503 do not.
     expect(FacingColumns.of(greek, volume('l', 'la', 500, pages: 1)), isNull);
@@ -203,6 +303,35 @@ void main() {
     expect(FacingColumns.of(greek, volume('l', 'grc', 502)), isNull);
     expect(FacingColumns.of(greek, latin), isNotNull);
     expect(standTogether(greek, latin), isTrue);
+  });
+
+  test('running numbers of paragraphs do not make volumes stand together', () {
+    Pack numbered(String id, String language) {
+      final pack = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: language,
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'nobody',
+          source: 'test',
+        ),
+      );
+      for (var p = 1; p <= 20; p++) {
+        pack.passage('$p');
+        for (var w = 0; w < 5; w++) {
+          pack.token('w$p$w');
+        }
+      }
+      return Pack.open(pack.build());
+    }
+
+    final latin = numbered('migne-graeca.88.la', 'la');
+    expect(standTogether(numbered('migne-graeca.88', 'grc'), latin), isFalse);
+    expect(standTogether(latin, numbered('migne-graeca.88', 'grc')), isFalse);
+    expect(standTogether(numbered('pg88.agathias', 'grc'), latin), isFalse);
+    // Other texts with the same numbers do.
+    expect(standTogether(numbered('other', 'grc'), latin), isTrue);
   });
 
   test('volumes know each other by their ids', () {

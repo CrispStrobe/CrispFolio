@@ -3,8 +3,10 @@ import 'package:folio_core/folio_core.dart';
 import 'catalogue.dart';
 import 'collections.dart';
 import 'church_contents.dart';
+import 'mgh_contents.dart';
 import 'graeca_contents.dart';
 import 'translators.dart';
+import 'vn_links.g.dart';
 
 /// A text to download: one line of a [collection], or an entry of the catalogue.
 /// Or a facsimile of a work, which is only looked at.
@@ -64,10 +66,13 @@ class CorpusText {
 }
 
 /// All texts to read, of the catalogue and of the collections in [from].
-Future<List<CorpusText>> corpusTexts(Iterable<Collection> from) async {
+Future<List<CorpusText>> corpusTexts(
+  Iterable<Collection> from, {
+  Future<List<Work>> Function(Collection) read = worksOf,
+}) async {
   // Each index is a file of its own on the web, so they come side by side.
   final works = await Future.wait([
-    for (final c in from) worksOf(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
+    for (final c in from) read(c).then((works) => [for (final w in works) CorpusText.of(c, w)]),
   ]);
   return [
     for (final e in catalogue)
@@ -81,14 +86,19 @@ Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
   texts,
   (t) => t.facts,
   translatorOf: (t) => t.translator,
-  within: {
-    ...churchContents,
-    ...worksInGraeca([
-      for (final t in texts)
-        if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
-    ]),
-  },
+  within: volumeContents(texts),
 );
+
+/// Which works the volumes hold that are named after none of them. Those of the Patrologia Graeca
+/// are told by the places of [texts].
+Map<String, List<WorkWithin>> volumeContents(Iterable<CorpusText> texts) => {
+  ...churchContents,
+  ...mghContents,
+  ...worksInGraeca([
+    for (final t in texts)
+      if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
+  ]),
+};
 
 /// Edition IDs for work-level commentary links. Chapter numbering can differ.
 const commentariesByText = <String, List<String>>{
@@ -113,7 +123,7 @@ extension Books on WorkGroup<CorpusText> {
   Set<String> get relatedIds {
     final ids = variants.map((t) => t.id).toSet();
     final related = <String>{};
-    for (final entry in commentariesByText.entries) {
+    for (final entry in [...commentariesByText.entries, ...greekCommentariesByText.entries]) {
       if (ids.contains(entry.key)) related.addAll(entry.value);
       if (entry.value.any(ids.contains)) related.add(entry.key);
     }

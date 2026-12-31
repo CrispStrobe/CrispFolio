@@ -4,11 +4,149 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// up as a whole, so that the titles of other texts stay as they are.
 const frenchTitles = {
   if (!storeBuild)
+    "Salamis in Easy Attic Greek (readings only)":
+        "Salamine en attique facile (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Tales from Herodotus (readings only)":
+        "Récits tirés d’Hérodote (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A First Greek Course (readings only)": "Premier cours de grec (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Stories in Attic Greek (readings only)":
+        "Récits en grec attique (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1877":
+        "Transcription Exocortex avec lien vers le fac-similé de 1877",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1883":
+        "Transcription Exocortex avec lien vers le fac-similé de 1883",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1892":
+        "Transcription Exocortex avec lien vers le fac-similé de 1892",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1913":
+        "Transcription Exocortex avec lien vers le fac-similé de 1913",
+  if (!storeBuild)
+    "First Greek Reader: easy selections adapted from Xenophon and Thucydides (readings only)": "Premier livre de lecture grecque, extraits faciles adaptés de Xénophon et de Thucydide (textes de lecture uniquement)",
+  if (!storeBuild)
+    "First Greek Reader, with Notes and Vocabulary (readings only)":
+        "Premier livre de lecture grecque avec notes et vocabulaire (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A Greek Boy at Home (readings only)":
+        "Un enfant grec à la maison (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A Greek Reader (readings only)": "Livre de lecture grecque (textes de lecture uniquement)",
+  if (!storeBuild)
+    "A First Greek Reading Book: tales, anecdotes, fables, mythology, Grecian history (readings only)": "Premier livre de lecture grecque, contes, anecdotes, fables, mythologie et histoire grecque (textes de lecture uniquement)",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1872":
+        "Transcription Exocortex avec lien vers le fac-similé de 1872",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1873":
+        "Transcription Exocortex avec lien vers le fac-similé de 1873",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1882":
+        "Transcription Exocortex avec lien vers le fac-similé de 1882",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1907":
+        "Transcription Exocortex avec lien vers le fac-similé de 1907",
+  if (!storeBuild)
+    "Exocortex transcription, linked scan 1909":
+        "Transcription Exocortex avec lien vers le fac-similé de 1909",
+  "Constitution of Medina": "Constitution de Médine",
+  "Farewell Sermon": "Sermon d’adieu",
+  "Bānat Suʿād": "Bānat Suʿād · Suʿād est partie",
+  "Early Islamic Works: authors, works, manuscripts and evidence":
+      "Early Islamic Works · Auteurs, œuvres, manuscrits et témoignages",
+  "Catalogue snapshot 2026-12-29": "Catalogue du 29 décembre 2026",
+  if (!storeBuild)
+    "EIW/OpenITI Ibn Hishām recension, EIW row order":
+        "EIW/OpenITI · Recension d’Ibn Hishām, ordre des vers selon EIW",
+  "Greek–English Lexicon of the New Testament": "Lexique grec-anglais du Nouveau Testament",
+  "Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML":
+      "Dodson 2010, Sandborg-Petersen 2012, XML de Biblical Humanities",
+  if (!storeBuild) ...{
+    "Euthyphro": "Euthyphron",
+    "John Burnet, Platonis Opera 1, Oxford 1906 (GLTP source header)":
+        "John Burnet, Platonis Opera 1, Oxford 1906 (en-tête de la source GLTP)",
+    "Apology": "Apologie de Socrate",
+    "Crito": "Criton",
+    "Phaedo": "Phédon",
+    "Symposium": "Le Banquet",
+    "John Burnet, Platonis Opera 2, Oxford 1910 (GLTP source header)":
+        "John Burnet, Platonis Opera 2, Oxford 1910 (en-tête de la source GLTP)",
+    "Meno": "Ménon",
+    "John Burnet, Platonis Opera 3, Oxford 1903 (GLTP source header)":
+        "John Burnet, Platonis Opera 3, Oxford 1903 (en-tête de la source GLTP)",
+    "Ion": "Ion",
+    "Republic": "La République",
+    "John Burnet, Platonis Opera 4, Oxford 1905 (GLTP source header)":
+        "John Burnet, Platonis Opera 4, Oxford 1905 (en-tête de la source GLTP)",
+    "Enchiridion (Schenkl)": "Manuel (Schenkl)",
+    "Heinrich Schenkl, Teubner, 1916, GLTP reference-text edition":
+        "Heinrich Schenkl, Teubner, 1916, édition GLTP avec références",
+    "Enchiridion (Long)": "Manuel (Long)",
+    "George Long, George Bell and Sons, 1890, GLTP reference-text edition":
+        "George Long, George Bell and Sons, 1890, édition GLTP avec références",
+    "Enchiridion (Higginson)": "Manuel (Higginson)",
+    "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, GLTP reference-text edition":
+        "Thomas Wentworth Higginson, Thomas Nelson and Sons, 1890, édition GLTP avec références",
+    "A Greek Boy at Home": "Un enfant grec à la maison",
+    "London, Blackie, 1909. Binns transcription formatted by Hardison":
+        "Londres, Blackie, 1909. Transcription de Binns mise en forme par Hardison",
+    "Stories and Legends (selected readings)": "Histoires et légendes (sélection)",
+    "1908 as identified by the GLTP project. Partial transcription":
+        "1908 selon le GLTP. Transcription partielle",
+    "An Epitome of the New Testament": "Abrégé du Nouveau Testament",
+    "Notre Dame, University Press, preface dated May 1900. GLTP transcription":
+        "Notre Dame, University Press, préface de mai 1900. Transcription du GLTP",
+    "An Epitome of the New Testament (Greek–English vocabulary)":
+        "Abrégé du Nouveau Testament (vocabulaire grec-anglais)",
+    "Salamis in Easy Attic Greek": "Salamine en attique facile",
+    "Adapted by Gerald Maclean Edwards, Cambridge University Press 1913":
+        "Adaptation de Gerald Maclean Edwards, Cambridge University Press 1913",
+    "The Greek War of Independence (1821–1827)": "La guerre d’indépendance grecque (1821–1827)",
+    "London, Swan Sonnenschein, 1906; GLTP corrected OCR":
+        "Londres, Swan Sonnenschein, 1906 · OCR corrigée par le GLTP",
+    "Stories in Attic Greek": "Récits en grec attique",
+    "London, Rivingtons, 1883; corrected GLTP transcription":
+        "Londres, Rivingtons, 1883 · transcription corrigée du GLTP",
+    "Tales from Herodotus: with Attic Dialectical Forms":
+        "Récits tirés d’Hérodote avec des formes du dialecte attique",
+    "Macmillan, London and New York, 1895; GLTP transcription":
+        "Macmillan, Londres et New York, 1895 · transcription du GLTP",
+    "Formulae Colloquiorum Puerilium (Greek translation)":
+        "Formulae Colloquiorum Puerilium (traduction grecque)",
+    "Ruland, Augsburg 1556; modern teaching edition by Fergus Walsh":
+        "Ruland, Augsbourg 1556 · édition pédagogique moderne de Fergus Walsh",
+    "1 Clement": "Première épître de Clément",
+    "Open Apostolic Fathers (2019), corrected Lake 1912–1913":
+        "Open Apostolic Fathers (2019) · édition corrigée d’après Lake 1912–1913",
+    "2 Clement": "Deuxième épître de Clément",
+    "Ignatius to the Ephesians": "Ignace aux Éphésiens",
+    "Ignatius to the Magnesians": "Ignace aux Magnésiens",
+    "Ignatius to the Trallians": "Ignace aux Tralliens",
+    "Ignatius to the Romans": "Ignace aux Romains",
+    "Ignatius to the Philadelphians": "Ignace aux Philadelphiens",
+    "Ignatius to the Smyrnaeans": "Ignace aux Smyrniotes",
+    "Ignatius to Polycarp": "Ignace à Polycarpe",
+    "Polycarp to the Philippians": "Polycarpe aux Philippiens",
+    "Didache": "Didachè",
+    "Epistle of Barnabas": "Épître de Barnabé",
+    "Shepherd of Hermas": "Le Pasteur d’Hermas",
+    "Martyrdom of Polycarp": "Martyre de Polycarpe",
+    "Epistle to Diognetus": "Épître à Diognète",
+  },
+  if (!storeBuild)
     "Bonaventure: Wroot citation and authority index":
         "Bonaventure : index Wroot des citations et des autorités",
   if (!storeBuild)
     "Wroot source ledger (unverified editorial evidence)":
         "Registre des sources Wroot (données éditoriales non vérifiées)",
+  if (!storeBuild) "A First Greek Reader (readings)": "A First Greek Reader (textes de lecture)",
+  if (!storeBuild)
+    "Exocortex transcription; exact print impression unconfirmed":
+        "Transcription Exocortex ; tirage imprimé exact non confirmé",
   'Kurze Einleitung in das Studium der Theologie · 1819 · Lesetext':
       'Brève introduction à l’étude de la théologie · 1819 · Texte de lecture',
   'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch':
@@ -31,6 +169,10 @@ const frenchTitles = {
   // Dictionaries
   'Latin dictionary': 'Dictionnaire latin',
   "Whitaker's WORDS, dictionary of Latin": 'Whitaker’s WORDS, dictionnaire latin-anglais',
+  'Strong’s Hebrew and Aramaic Dictionary': 'Dictionnaire hébreu et araméen de Strong',
+  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
+  'A Manual Greek Lexicon of the New Testament': 'Lexique grec du Nouveau Testament',
+  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
   'Brief lexicon of biblical Greek': 'Petit lexique du grec biblique',
   'Translators Brief lexicon of Extended Strongs for Greek, based on Abbott-Smith':
       'Translators Brief lexicon of Extended Strongs for Greek, d’après Abbott-Smith',
@@ -138,6 +280,10 @@ const frenchTitles = {
   'Knesset protocols with syntax and named entities':
       'Procès-verbaux de la Knesset avec syntaxe et entités nommées',
   'Tatoeba English and German': 'Tatoeba, anglais et allemand',
+  'Tatoeba Arabic and German': 'Tatoeba, arabe et allemand',
+  'Tatoeba Arabic and English': 'Tatoeba, arabe et anglais',
+  'Tatoeba linked Arabic and German sentences': 'Phrases arabes et allemandes alignées de Tatoeba',
+  'Tatoeba linked Arabic and English sentences': 'Phrases arabes et anglaises alignées de Tatoeba',
   'Tatoeba: linked English and German sentences':
       'Tatoeba : phrases anglaises et allemandes alignées',
   'Masnavi-ye Maʿnavi, book 1': 'Masnavi-ye Maʿnavi, livre 1',

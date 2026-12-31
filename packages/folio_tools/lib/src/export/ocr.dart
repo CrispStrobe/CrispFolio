@@ -115,24 +115,42 @@ Uint8List exportOcr(Pack pack, OcrExport format) {
     final full = '0,0 $width,0 $width,$height 0,$height';
     // PAGE requires line coordinates. Consecutive unlocated VLM rows belong
     // in the region transcript, never in artificial full-width line boxes.
-    for (var j = 0; j < page.lines.length;) {
-      final located = _outline(page.lines[j]) != null;
-      out.write('<TextRegion id="r$j"><Coords points="$full"/>');
-      final text = <String>[];
-      do {
-        final line = page.lines[j];
-        final outline = _outline(line);
-        text.add(line.text);
-        if (outline != null) {
-          out.write('<TextLine id="l$j"><Coords points="$outline"/>');
+    final regions = <List<_ScanLine>>[];
+    for (final (j, line) in page.lines.indexed) {
+      if (j == 0 || !_sameRegion(page.lines[j - 1], line)) regions.add([]);
+      regions.last.add(line);
+    }
+    out.write('<ReadingOrder><OrderedGroup id="order">');
+    for (var j = 0; j < regions.length; j++) {
+      out.write('<RegionRefIndexed index="$j" regionRef="r$j"/>');
+    }
+    out.write('</OrderedGroup></ReadingOrder>');
+    var n = 0;
+    for (final (j, lines) in regions.indexed) {
+      final kind = lines.first.evidence['region'] ?? '';
+      final type = _pageType(kind);
+      out.write('<TextRegion id="r$j"');
+      if (type != null) out.write(' type="$type"');
+      // Names that PAGE does not have stay readable for eScriptorium and Transkribus.
+      if (kind.isNotEmpty && kind != type) {
+        out.write(
+          ' custom="structure {type:${_attribute(kind.replaceAll(RegExp(r'[{};]'), ' '))};}"',
+        );
+      }
+      final outlines = [for (final line in lines) _outline(line)];
+      out.write('><Coords points="${_around(outlines.nonNulls) ?? full}"/>');
+      for (final (k, line) in lines.indexed) {
+        if (outlines[k] case final outline?) {
+          out.write('<TextLine id="l${n + k}"><Coords points="$outline"/>');
           if (_points(line.evidence['baseline'], 2) case final base?) {
             out.write('<Baseline points="$base"/>');
           }
           out.write('<TextEquiv><Unicode>${_x(line.text)}</Unicode></TextEquiv></TextLine>');
         }
-        j++;
-      } while (j < page.lines.length && (_outline(page.lines[j]) != null) == located);
-      out.write('<TextEquiv><Unicode>${_x(text.join('\n'))}</Unicode></TextEquiv></TextRegion>');
+      }
+      n += lines.length;
+      final text = lines.map((line) => line.text).join('\n');
+      out.write('<TextEquiv><Unicode>${_x(text)}</Unicode></TextEquiv></TextRegion>');
     }
     final bytes = utf8.encode('${out.toString()}</Page></PcGts>');
     archive.addFile(
@@ -149,6 +167,55 @@ Uint8List exportOcr(Pack pack, OcrExport format) {
     throw const FormatException('Missing page dimensions. Export TEI or JSON instead.');
   }
   return (width, height);
+}
+
+/// Whether two consecutive lines stand in the same region of the page.
+bool _sameRegion(_ScanLine a, _ScanLine b) {
+  for (final key in const ['region', 'regionId', 'column']) {
+    if (a.evidence[key] != b.evidence[key]) return false;
+  }
+  final first = _outline(a), second = _outline(b);
+  if (first == null || second == null) return first == second;
+  if (a.evidence['regionId'] != null) return true;
+  // Without names for the regions, a line beside the last one starts another column.
+  final (left1, _, right1, _) = _extent([first]);
+  final (left2, _, right2, _) = _extent([second]);
+  return left1 < right2 && left2 < right1;
+}
+
+(int, int, int, int) _extent(Iterable<String> outlines) {
+  final points = [
+    for (final outline in outlines)
+      for (final point in outline.split(' ')) point.split(',').map(int.parse).toList(),
+  ];
+  final xs = points.map((p) => p[0]), ys = points.map((p) => p[1]);
+  return (xs.reduce(min), ys.reduce(min), xs.reduce(max), ys.reduce(max));
+}
+
+String? _around(Iterable<String> outlines) {
+  if (outlines.isEmpty) return null;
+  final (left, top, right, bottom) = _extent(outlines);
+  return '$left,$top $right,$top $right,$bottom $left,$bottom';
+}
+
+/// The kinds of text regions that PAGE knows, by their name there or in SegmOnto.
+String? _pageType(String kind) {
+  final name = kind.split(RegExp(r'[:#]')).first.trim();
+  const segmonto = {
+    'MainZone': 'paragraph',
+    'MarginTextZone': 'marginalia',
+    'RunningTitleZone': 'header',
+    'TitlePageZone': 'heading',
+    'NumberingZone': 'page-number',
+    'QuireMarksZone': 'signature-mark',
+    'DropCapitalZone': 'drop-capital',
+  };
+  const known = {
+    'paragraph', 'heading', 'caption', 'header', 'footer', 'page-number', 'drop-capital', //
+    'credit', 'floating', 'signature-mark', 'catch-word', 'marginalia', 'footnote',
+    'footnote-continued', 'endnote', 'TOC-entry', 'list-label', 'other',
+  };
+  return known.contains(name) ? name : segmonto[name];
 }
 
 String? _outline(_ScanLine line) {

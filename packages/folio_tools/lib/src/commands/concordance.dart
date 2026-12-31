@@ -67,36 +67,136 @@ Future<Json> _kwic(Library library, Json a) async {
     if (target.isEmpty) throw UserError('The search word has no searchable characters');
     final hits = <Json>[];
     final surface = pack.layer('text')!, pos = pack.layer('pos');
+    final foldedLemma = mode == 'lemma' ? pack.layer('lemma~') : null;
     var count = 0, places = 0, covered = 0, tokens = 0;
-    for (var p = 0; p < pack.passageCount; p++) {
-      if (p % 1024 == 0 && isRequestCancelled()) throw UserError('Concordance cancelled');
-      final ref = pack.refs[p];
-      if (section != null && studySection(ref) != section) continue;
-      final before = count;
-      for (var t = pack.start(p); t < pack.end(p); t++) {
-        tokens++;
-        final key = keys.value(t);
-        if (key.isEmpty || (morph != null && tags!.value(t).isEmpty)) continue;
-        covered++;
-        if (morph != null && tags!.value(t) != morph) continue;
-        if (strong != null
-            ? !strong(key)
-            : (mode == 'lemma' ? fold(key, info.language) : key) != target) {
-          continue;
+
+    // Indexed fast path when scanning the whole pack without a morph filter.
+    final matchLayer = mode == 'lemma' ? (foldedLemma ?? keys) : keys;
+    if (section == null && morph == null && keys.indexed && matchLayer.indexed) {
+      tokens = pack.passageCount == 0 ? 0 : pack.tokenCount;
+      final emptyCount = keys.terms.length > 0 && keys.terms[0].isEmpty ? keys.count(0) : 0;
+      covered = tokens - emptyCount;
+      Uint32List? positions;
+      if (strong != null) {
+        final matchedIds = <int>[];
+        var matchedCount = 0;
+        final terms = keys.terms;
+        for (var i = 0; i < terms.length; i++) {
+          final raw = terms[i];
+          if (raw.isNotEmpty && strong(raw)) {
+            matchedIds.add(i);
+            matchedCount += keys.count(i);
+          }
         }
-        count++;
-        if (count <= offset || hits.length >= limit) continue;
-        hits.add(
-          studyContext(pack, (
-            ref: ref,
-            token: t,
-            form: surface.value(t),
-            pos: pos?.value(t) ?? '',
-            morph: tags?.value(t) ?? '',
-          )),
-        );
+        if (matchedCount > 0) {
+          positions = Uint32List(matchedCount);
+          var at = 0;
+          for (final termId in matchedIds) {
+            at = keys.positions(termId, positions, at);
+          }
+          if (matchedIds.length > 1) positions.sort();
+          count = at;
+        }
+      } else if (mode == 'lemma' && foldedLemma == null) {
+        final matchedIds = <int>[];
+        var matchedCount = 0;
+        final terms = keys.terms;
+        for (var i = 0; i < terms.length; i++) {
+          final raw = terms[i];
+          if (raw.isNotEmpty && fold(raw, info.language) == target) {
+            matchedIds.add(i);
+            matchedCount += keys.count(i);
+          }
+        }
+        if (matchedCount > 0) {
+          positions = Uint32List(matchedCount);
+          var at = 0;
+          for (final termId in matchedIds) {
+            at = keys.positions(termId, positions, at);
+          }
+          if (matchedIds.length > 1) positions.sort();
+          count = at;
+        }
+      } else {
+        final at = matchLayer.terms.lowerBound(target);
+        if (at < matchLayer.terms.length && matchLayer.terms[at] == target) {
+          count = matchLayer.count(at);
+          if (count > 0) {
+            positions = Uint32List(count);
+            matchLayer.positions(at, positions, 0);
+          }
+        }
       }
-      if (count > before) places++;
+      if (positions != null && count > 0) {
+        var lastPassage = -1, lastPassageEnd = 0;
+        for (var i = 0; i < count; i++) {
+          if (i % 4096 == 0 && isRequestCancelled()) throw UserError('Concordance cancelled');
+          final t = positions[i];
+          if (t >= lastPassageEnd) {
+            lastPassage = pack.passageOf(t);
+            lastPassageEnd = pack.end(lastPassage);
+            places++;
+          }
+          if (i >= offset && hits.length < limit) {
+            hits.add(
+              studyContext(pack, (
+                ref: pack.refs[lastPassage],
+                token: t,
+                form: surface.value(t),
+                pos: pos?.value(t) ?? '',
+                morph: tags?.value(t) ?? '',
+              )),
+            );
+          }
+        }
+      }
+    } else {
+      final emptyKeyId = keys.terms.length > 0 && keys.terms[0].isEmpty ? 0 : -1;
+      final emptyMorphId = tags != null && tags.terms.length > 0 && tags.terms[0].isEmpty ? 0 : -1;
+      final int morphId;
+      if (morph != null) {
+        final mAt = tags!.terms.lowerBound(morph);
+        morphId = mAt < tags.terms.length && tags.terms[mAt] == morph ? mAt : -1;
+      } else {
+        morphId = -1;
+      }
+      final int? targetId;
+      if (strong == null && (mode != 'lemma' || foldedLemma != null)) {
+        final tAt = matchLayer.terms.lowerBound(target);
+        targetId = tAt < matchLayer.terms.length && matchLayer.terms[tAt] == target ? tAt : -1;
+      } else {
+        targetId = null;
+      }
+      for (var p = 0; p < pack.passageCount; p++) {
+        if (p % 1024 == 0 && isRequestCancelled()) throw UserError('Concordance cancelled');
+        final ref = pack.refs[p];
+        if (section != null && studySection(ref) != section) continue;
+        final before = count;
+        for (var t = pack.start(p); t < pack.end(p); t++) {
+          tokens++;
+          if (keys.id(t) == emptyKeyId || (morph != null && tags!.id(t) == emptyMorphId)) continue;
+          covered++;
+          if (morph != null && tags!.id(t) != morphId) continue;
+          if (targetId != null) {
+            if (matchLayer.id(t) != targetId) continue;
+          } else {
+            final key = keys.value(t);
+            if (strong != null ? !strong(key) : fold(key, info.language) != target) continue;
+          }
+          count++;
+          if (count <= offset || hits.length >= limit) continue;
+          hits.add(
+            studyContext(pack, (
+              ref: ref,
+              token: t,
+              form: surface.value(t),
+              pos: pos?.value(t) ?? '',
+              morph: tags?.value(t) ?? '',
+            )),
+          );
+        }
+        if (count > before) places++;
+      }
     }
     total += count;
     passages += places;

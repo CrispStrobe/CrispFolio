@@ -1,0 +1,127 @@
+// tool/web_startup.py fills in the revision and the shell assets at build time.
+const CACHE_VERSION = '__CRISPFOLIO_CACHE_VERSION__';
+const SCOPE = self.registration.scope;
+const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
+const PREFIX = 'crispfolio-' + SCOPE + '|';
+// A manual reload alternates between two names so a failed refresh can
+// never overwrite the live shell, even when both builds have the same hash.
+const RELOAD = self.location?.search;
+const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
+const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
+const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
+const INTEGRITY = /*__CRISPFOLIO_INTEGRITY__*/ {};
+const PRECACHE_URLS = /*__CRISPFOLIO_PRECACHE_URLS__*/ [
+  './',
+  './index.html',
+  './manifest.json',
+  './favicon.png',
+  './flutter_bootstrap.js',
+];
+const VERSIONED_MANIFESTS = new Set(['version.json', 'reader-release.json', 'model-inventory.json']);
+const SKIP_PATH = /^(sources|readings|models|packs|meaning|dataset-index)\//;
+const WORKER_PATH = /^worker(_bootstrap)?\.(m?js|wasm)$/;
+
+const DOCUMENT_LOADERS = new Set(['scan_document.mjs', 'ocr_browser.mjs']);
+
+let cachePromise;
+function openCache() {
+  return cachePromise || (cachePromise = caches.open(CACHE_NAME).catch(error => {
+    cachePromise = undefined;
+    throw error;
+  }));
+}
+
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const existing = await caches.has(CACHE_NAME);
+    const cache = await openCache();
+    // Keep the last working shell if this deployment is incomplete. Limit
+    // concurrent requests on a slow link. Optional resources load on demand.
+    const queue = PRECACHE_URLS.slice();
+    let failure;
+    async function fill() {
+      while (queue.length && !failure) {
+        const path = queue.shift();
+        try {
+          // Fetch the small entry points afresh. A mixed deployment must
+          // fail installation even when the stale response has status 200.
+          // Larger assets can still reuse their HTTP cache body after a 304.
+          const integrity = INTEGRITY[path];
+          const cacheMode = integrity || HARD_RELOAD ? 'reload' : 'no-cache';
+          await cache.add(new Request(path, {cache: cacheMode, integrity}));
+        } catch (error) {
+          failure = error;
+        }
+      }
+    }
+    // Finish any outstanding writes before reclaiming a failed installation.
+    await Promise.all([fill(), fill(), fill()]);
+    if (failure) {
+      if (!existing) {
+        cachePromise = undefined;
+        await caches.delete(CACHE_NAME);
+      }
+      throw failure;
+    }
+  })());
+  // An old reader can still be editing a transcription or using deferred
+  // modules. Switch versions together once those tabs have closed.
+});
+
+// Only the explicit recovery window can promote its verified waiting worker.
+// Subsequent automatic checks of the same script still wait for open readers.
+if (RESET) {
+  self.addEventListener('message', event => {
+    if (event.data === RELOAD && event.source?.url.startsWith(SCOPE + 'readings/update/')) {
+      event.waitUntil(self.skipWaiting());
+    }
+  });
+}
+
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    const keys = await caches.keys();
+    for (const key of keys) {
+      if (key.startsWith(PREFIX) && key !== CACHE_NAME) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || request.headers.has('Range') ||
+      request.headers.has('Authorization') || request.cache === 'no-store') return;
+  const url = new URL(request.url);
+  if (!url.href.startsWith(SCOPE)) return;
+  const path = url.pathname.slice(SCOPE_PATH_LEN);
+  // The reader owns installed texts and models. Duplicating them here can
+  // exhaust the browser's storage and make a removed resource reappear.
+  if (SKIP_PATH.test(path)) return;
+  event.respondWith((async () => {
+    const cache = await openCache();
+    if (request.mode === 'navigate') {
+      return (await cache.match('./index.html')) || fetch(request);
+    }
+    if (VERSIONED_MANIFESTS.has(path)) {
+      try {
+        return await fetch(request);
+      } catch {
+        return (await cache.match(request, {ignoreSearch: true})) || Response.error();
+      }
+    }
+    // Dart imports these two shell files with ?v=<git hash>. Resolve only
+    // those requests to the installed URL. Codec and model keys stay exact.
+    const loader = DOCUMENT_LOADERS.has(path) && /^\?v=[0-9a-f]+$/.test(url.search);
+    const cached = await cache.match(loader ? './' + path : request, {
+      ignoreSearch: WORKER_PATH.test(path),
+    });
+    if (cached) return cached;
+    const response = await fetch(request);
+    if (response.status === 200 && response.type === 'basic') {
+      // A full cache must not break reading online.
+      try { await cache.put(request, response.clone()); } catch {}
+    }
+    return response;
+  })());
+});

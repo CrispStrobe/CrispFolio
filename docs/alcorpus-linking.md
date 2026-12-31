@@ -130,7 +130,9 @@ For the optional reader checks, set `ALCORPUS_LINK_SNAPSHOT` to the verified cor
 
 Successful comparisons put the two editions at the top of each other’s chooser. Use the history button to remove a recent comparison. Use **Save passage link** on a preview to keep the corresponding passage in both directions. Saved passages appear first. Tap the filled bookmark to remove the link. Several links can share a passage. Different previews of one long passage share a single bookmark.
 
-These preferences live in the device’s shelf settings. They store edition IDs, references and fingerprints. They contain no passage text or model vectors. A reference can move within an edition. The reader suppresses a link if it no longer resolves or if the passage text, language, numbering, reference scheme or revision changed. Removing an edition removes its comparisons and links. Clearing a recent comparison leaves explicit links intact. Unconfirmed suggestions are recomputed. The CLI JSON remains a separate portable result.
+These preferences live in the device’s shelf settings. They store edition IDs, references and fingerprints. They contain no passage text or model vectors. A reference can move within an edition. The reader suppresses a link if it no longer resolves or if the passage text, language, numbering, reference scheme or revision changed. Removing an edition removes its comparisons and links. Clearing a recent comparison leaves explicit links intact. For general comparisons of up to 4,096 source passages, the reader saves a local map for each direction on first use. Each row records a method, predicted token and target passage range, or a gap. This reuses positions learned from recurring words without storing the words themselves. The reader verifies both complete packs and the map with SHA-256 before reuse. An edit, a format change or damaged data causes a rebuild. Forgetting the comparison clears both directions.
+
+Larger sources use on-demand matching to bound startup time. Editions with shared addresses or verse numbering keep their direct lookup. Saved links always appear first, and optional semantic ranking runs on request. The CLI JSON remains a separate portable result.
 
 ### Test across languages
 
@@ -166,3 +168,15 @@ To reproduce, use a local directory with the following fixtures. The benchmark v
 dart run packages/folio_tools/tool/benchmark_parallel_navigation.dart /path/to/fixtures
 dart test packages/folio_tools/test/parallel_history_test.dart
 ```
+
+### Using saved links as bounds
+
+When the only suggestion is based on whole-text position, two saved links can narrow the search. The reader estimates the corresponding token by relative length inside the nearest surrounding links. It excludes both endpoints and never extrapolates. A crossing or ambiguous link disables interpolation wherever it conflicts with either boundary. Reordering entirely before or after both bounds in both editions leaves the interval usable. Changed endpoints are ignored. These estimates remain unverified and are recalculated after cache lookup, so removing a link takes effect on the next comparison.
+
+### Moved groups of chapters
+
+For 6–40 corresponding leaf headings the reader also checks whether a contiguous group of chapters moved past another group. It compares normalized chapter token totals, so the two editions can divide the prose into different numbers of paragraphs. Printed order retains priority. A group move must have total variation distance at most 0.025 and beat competing accepted moves by at least 0.005. This is a structural suggestion only.
+
+### A missing chapter
+
+If the usual division and split checks fail and one edition has exactly one more leaf heading, the reader tries leaving out each chapter in turn for up to 101 headings. Interior and final omissions require the remaining chapters to stay in order. Only an introductory omission can also include a move. The best accepted fit must have distance at most 0.03 and lead its nearest alternative by at least 0.005. The omitted chapter has no automatic match, and reverse previews exclude its passages. Larger works retain the introductory check only.

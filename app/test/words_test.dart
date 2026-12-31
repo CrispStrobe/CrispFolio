@@ -1,5 +1,6 @@
 import 'dart:io';
 
+import 'package:crispfolio/data/model_catalogue.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/main.dart';
 import 'package:crispfolio/words/french.dart';
@@ -96,8 +97,44 @@ const _translations = [
 void main() {
   tearDown(() => appLanguage = 'en');
 
+  test('saved Vetera library editions disclose AI and preserve partial coverage', () {
+    String? shown(String edition) => PackInfo(
+      id: 'vetera-library-a.example',
+      title: 'Example',
+      language: 'en',
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: 'Vetera Novis',
+      source: 'https://example.org',
+      edition: edition,
+    ).shownEdition;
+
+    expect(shown('Provisional working translation'), 'Provisional AI working translation');
+    for (final label in [
+      'Provisional working translation (partial)',
+      'Provisional AI working translation (partial)',
+    ]) {
+      appLanguage = 'de';
+      expect(shown(label), 'Vorläufige KI-Arbeitsübersetzung (Auszug)');
+      appLanguage = 'fr';
+      expect(shown(label), 'Traduction de travail provisoire par IA (extrait)');
+    }
+  });
+
+  test('a quoted title cannot inject a second translation placeholder', () {
+    expect(const FolioWords('en').tr('{0} / {1}', ['Book {1}', 'Part']), 'Book {1} / Part');
+  });
+
   test('all words of the app are there in German and French, and no others', () {
-    final told = {for (final code in _code('lib')) ..._told(code)};
+    final told = {
+      for (final code in _code('lib')) ..._told(code),
+      // The catalogue is also exported by the command-line inventory tool,
+      // so it supplies keys for tr() at runtime, without importing Flutter.
+      for (final entry in modelCatalogue) ...[
+        if (entry.delivery == ModelDelivery.builtIn) entry.title,
+        ?entry.notes,
+        ?entry.evidence,
+      ],
+    };
     expect(told.length, greaterThan(300));
     for (final lang in _translations) {
       expect(told.difference({...lang.words.keys}), isEmpty, reason: 'without ${lang.name}');
@@ -130,7 +167,7 @@ void main() {
             for (final (title, _) in exportFormats.values) title,
             for (final d in Doubt.values) d.reason,
             for (final m in allModels) m.title,
-            for (final c in collections) ...[c.title, c.about],
+            for (final c in collections) ...[c.title, c.about, ?c.licenceSummary],
             for (final l in languageNames.values)
               if (!lang.words.containsKey(l)) l,
             for (final s in ServiceKind.values)
@@ -169,7 +206,15 @@ void main() {
 
   test('the works in the catalogue have their titles in German and French, and no others', () {
     // Names of works and editions, and what is written in other languages.
-    const same = {
+    final same = {
+      // Preserve the reviewed Arabic titles and bibliographic edition labels
+      // verbatim. These records have their own source-specific audit notes.
+      for (final entry in catalogue)
+        if (entry.ticket.startsWith('openiti-eiw-') && entry.info().notes.isNotEmpty) ...[
+          entry.info().title,
+          ?entry.info().edition,
+        ],
+      'Muir 1894', 'Lane-Poole 1882', 'Redhouse 1881',
       'Novum Testamentum Graece', 'Novum Testamentum Graece 1904', 'Biblia Hebraica', //
       'Septuaginta', 'Open Scriptures Hebrew Lexicon', 'OdeNet, Offenes Deutsches Wordnet',
       'Open English WordNet', 'Hebrew Old Testament Text Project', 'Ganjoor',
@@ -254,6 +299,14 @@ void main() {
       'Yesod Mora VeSod HaTorah',
       'Yesod Mora; Hokhmat Yisra\'el, Jerusalem 1931',
       // Arabic titles, transliterations and stable edition identifiers.
+      'كتاب الأصل · Kitāb al-Aṣl',
+      'OpenITI · 0189MuhammadShaybani.Asl.Sham19Y0014285-ara1.mARkdown',
+      'الأم · al-Umm',
+      'OpenITI · 0204Shafici.Umm.JK000147-ara1',
+      'غريب الحديث · Ġarīb al-ḥadīṯ',
+      'OpenITI · 0224QasimIbnSallam.GharibHadith.JK000718-ara1',
+      'الرد على النصارى · al-Radd ʿalā l-Naṣārā',
+      'OpenITI · 0246QasimRassi.RaddCalaNasara.Zaydiyya0000075BK5-ara1',
       'السياسة · al-Siyāsa',
       'OpenITI · 0428IbnSina.Siyasa.JK001313-ara1',
       'التعليقات · al-Taʿlīqāt',
@@ -330,8 +383,21 @@ void main() {
     expect(trTitle('My notes, in French'), 'My notes, in French');
   });
 
-  test('the packages still say what is translated', () {
+  test('the packages still say what is translated', () async {
+    // ShownInfo.shownEdition translates these labels from generated rows.
+    // _code intentionally excludes generated sources and translation tables.
+    final editions = <String>{
+      for (final collection in collections)
+        if (collection.id.startsWith('vetera-commentaries-') ||
+            collection.id.startsWith('vetera-library-'))
+          for (final work in await worksOf(collection)) ?work.edition,
+    };
+    expect(editions, isNotEmpty);
+    for (final lang in _translations) {
+      expect(editions.difference(lang.messages.keys.toSet()), isEmpty, reason: lang.name);
+    }
     final said = [
+      ...editions,
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
       ..._code('lib'),

@@ -1,0 +1,21 @@
+{
+  "repository": "https://github.com/PerseusDL/canonical-latinLit",
+  "revision": "b90cd90b1721c76bbf692540a9d006a2373c1e8a",
+  "licence": "CC-BY-SA-4.0",
+  "edition": "W. A. Falconer, 1923 printing, 1927 reprint",
+  "inputs": [
+    {
+      "file": "phi0474.phi052.perseus-lat2.xml",
+      "bytes": 95199,
+      "sha256": "31822cc94664b55dda848888c96d3fed7e0e3630b9cd3d70ef9a79a201b72426"
+    },
+    {
+      "file": "phi0474.phi052.perseus-eng2.xml",
+      "bytes": 131716,
+      "sha256": "11a5a71567491cbd41e9e1204500aa0c19b56786d2aa5e1e82ebc623f4a91d02"
+    }
+  ],
+  "rows": 104,
+  "convertedBytes": 153605,
+  "convertedSha256": "0a580fc329052ed98333aa6cb4e56f9d6217d5cf7a99c308df3a91916ef3b82b"
+}

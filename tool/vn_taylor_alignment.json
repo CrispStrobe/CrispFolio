@@ -1,0 +1,2048 @@
+{
+  "left": {
+    "id": "vetera-novis.proclus-in-platonis-cratylum",
+    "sha256": "8ef852cc806e8300f3918e536e75e0f2b165a7b55faff65b1c241b747976c1aa",
+    "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+    "refs": "CrispFolio importVeteraNovis passage references"
+  },
+  "right": {
+    "id": "greek-commentary.proclus-cratylus-taylor",
+    "sha256": "8d5c2ba6fe43a85ed1e37795314c27e7607b0c5d5b305147d7c463f243f76d55",
+    "refs": "Numbered Taylor paragraphs and separate notes.N references",
+    "publication": "Verified HF payload, catalogue and manifest",
+    "reader_id": "neoplatonic.cratylus-taylor",
+    "revision": "6a0e6c7bdb36030f42cd098a82f91a151082cdf1"
+  },
+  "status": "agent-reviewed excerpt correspondence; no independent human review, no token-level alignment",
+  "pairs": [
+    {
+      "left": [
+        "1.1",
+        "2.1"
+      ],
+      "right": [
+        "2"
+      ],
+      "evidence": "Scope of dialogue and its dialectical character; English groups Greek chapters 1–2."
+    },
+    {
+      "left": [
+        "3.1"
+      ],
+      "right": [
+        "3"
+      ],
+      "evidence": "Intellect as originator of dialectic."
+    },
+    {
+      "left": [
+        "4.1"
+      ],
+      "right": [
+        "4"
+      ],
+      "evidence": "Aristotle and Plato on the two forms of rhetoric/dialectic."
+    },
+    {
+      "left": [
+        "6.1"
+      ],
+      "right": [
+        "5"
+      ],
+      "evidence": "Learning correctness of names as the starting point for dialectic."
+    },
+    {
+      "left": [
+        "7.1"
+      ],
+      "right": [
+        "6"
+      ],
+      "evidence": "Parmenides and the investigation of names and things."
+    },
+    {
+      "left": [
+        "8.1"
+      ],
+      "right": [
+        "7"
+      ],
+      "evidence": "Principles of things and dialectic."
+    },
+    {
+      "left": [
+        "9.1"
+      ],
+      "right": [
+        "8"
+      ],
+      "evidence": "Question about despising names and the example of division."
+    },
+    {
+      "left": [
+        "10.1"
+      ],
+      "right": [
+        "9"
+      ],
+      "evidence": "Cratylus, Heraclitean position and natural versus stipulated names."
+    },
+    {
+      "left": [
+        "10.2"
+      ],
+      "right": [
+        "10"
+      ],
+      "evidence": "Names as form and matter, derived from nature and convention."
+    },
+    {
+      "left": [
+        "11.1"
+      ],
+      "right": [
+        "11"
+      ],
+      "evidence": "Heaven, poles and movement of earth."
+    },
+    {
+      "left": [
+        "12.1"
+      ],
+      "right": [
+        "12"
+      ],
+      "evidence": "Each type of name participates in both convention and nature."
+    },
+    {
+      "left": [
+        "14.1"
+      ],
+      "right": [
+        "13"
+      ],
+      "evidence": "Brevity characteristic of Heracliteans."
+    },
+    {
+      "left": [
+        "15.1"
+      ],
+      "right": [
+        "14"
+      ],
+      "evidence": "Apollo’s series and rule of Jupiter."
+    },
+    {
+      "left": [
+        "16.1"
+      ],
+      "right": [
+        "15"
+      ],
+      "evidence": "Cratylus and Hermogenes have different philosophical allies. Both list Pythagoras and Epicurus against Democritus and Aristotle."
+    },
+    {
+      "left": [
+        "16.2"
+      ],
+      "right": [
+        "16"
+      ],
+      "evidence": "Democritus argues for convention by four arguments, beginning with homonymy."
+    },
+    {
+      "left": [
+        "17.1"
+      ],
+      "right": [
+        "17"
+      ],
+      "evidence": "Four senses of natural existence, beginning with animals and plants, their parts and powers."
+    },
+    {
+      "left": [
+        "18.1"
+      ],
+      "right": [
+        "18"
+      ],
+      "evidence": "An etymology of Cratylus links his name to tenacity in holding Heraclitean doctrines."
+    },
+    {
+      "left": [
+        "19.1"
+      ],
+      "right": [
+        "19"
+      ],
+      "evidence": "Powers or activities name eternal things. Use and association name generated things."
+    },
+    {
+      "left": [
+        "20.1"
+      ],
+      "right": [
+        "20"
+      ],
+      "evidence": "Imitation requires knowledge of the archetype and of productive art."
+    },
+    {
+      "left": [
+        "22.1"
+      ],
+      "right": [
+        "21"
+      ],
+      "evidence": "Theodorus and Hermogenes accuse the Heracliteans of arrogance, dissimulation and contempt."
+    },
+    {
+      "left": [
+        "23.1"
+      ],
+      "right": [
+        "22"
+      ],
+      "evidence": "Socrates defends the study of names with the proverb about the difficulty of beautiful things."
+    },
+    {
+      "left": [
+        "25.1"
+      ],
+      "right": [
+        "23"
+      ],
+      "evidence": "Maia bestows inquiry and the series of Hermes bestows discovery."
+    },
+    {
+      "left": [
+        "26.1"
+      ],
+      "right": [
+        "24"
+      ],
+      "evidence": "Sophistic display and philosophical dialogue lead to a discussion of eristic imitation."
+    },
+    {
+      "left": [
+        "28.1"
+      ],
+      "right": [
+        "25"
+      ],
+      "evidence": "Three ranks of gifts of Hermes begin with intellectual goods and the perfection of discursive reasoning."
+    },
+    {
+      "left": [
+        "29.1"
+      ],
+      "right": [
+        "26"
+      ],
+      "evidence": "The philosopher ascends from particulars to the study of universals."
+    },
+    {
+      "left": [
+        "30.1"
+      ],
+      "right": [
+        "27"
+      ],
+      "evidence": "Hermogenes argues from changing names to their conventional and symbolic character."
+    },
+    {
+      "left": [
+        "36.1"
+      ],
+      "right": [
+        "28"
+      ],
+      "evidence": "The truth of an assertion in Aristotle is distinguished from the sense used here by Plato."
+    },
+    {
+      "left": [
+        "37.1"
+      ],
+      "right": [
+        "29"
+      ],
+      "evidence": "Antisthenes argues against contradiction by equating saying something with saying what is."
+    },
+    {
+      "left": [
+        "40.1"
+      ],
+      "right": [
+        "30"
+      ],
+      "evidence": "Opening extract only. Vice is blind to itself and others. Taylor omits the subsequent Socrates and Anytus example."
+    },
+    {
+      "left": [
+        "41.1"
+      ],
+      "right": [
+        "31"
+      ],
+      "evidence": "Protagoras and Euthydemus differ in their premises yet reach the same result."
+    },
+    {
+      "left": [
+        "42.1"
+      ],
+      "right": [
+        "32"
+      ],
+      "evidence": "First infinity produces procession and limit circumscribes it, leading to truth and falsehood."
+    },
+    {
+      "left": [
+        "43.1"
+      ],
+      "right": [
+        "33"
+      ],
+      "evidence": "The verbs πράττειν and ποιεῖν distinguish rational agency from making in general."
+    },
+    {
+      "left": [
+        "44.1"
+      ],
+      "right": [
+        "34"
+      ],
+      "evidence": "Speech is classified under action by dividing activities of the soul with and without the body."
+    },
+    {
+      "left": [
+        "184.1"
+      ],
+      "right": [
+        "35"
+      ],
+      "evidence": "Transposed excerpt. Athena, Hephaestus and Ares share warfare. Taylor uses their Roman names, then the same Aphrodite and parentage arguments."
+    },
+    {
+      "left": [
+        "102.1"
+      ],
+      "right": [
+        "36"
+      ],
+      "evidence": "Transposed excerpt. World soul gives motion to things moved by others. Both cite Phaedrus and Laws, then distinguish the demiurge as giver of life."
+    },
+    {
+      "left": [
+        "47.1"
+      ],
+      "right": [
+        "37"
+      ],
+      "evidence": "An argument against Aristotle draws consequences for sentences if names are conventional signs."
+    },
+    {
+      "left": [
+        "48.1"
+      ],
+      "right": [
+        "38"
+      ],
+      "evidence": "The act of naming requires an instrument and leads to knowledge of things."
+    },
+    {
+      "left": [
+        "49.1"
+      ],
+      "right": [
+        "39"
+      ],
+      "evidence": "Partial extract from the argument about physical organs, voice and naming. The tongue, windpipe and lungs precede the distinction between maker and user."
+    },
+    {
+      "left": [
+        "49.2"
+      ],
+      "right": [
+        "40"
+      ],
+      "evidence": "Partial extract. The name as product and instrument mediates between teacher and learner. Taylor stops before the three motions."
+    },
+    {
+      "left": [
+        "50.1"
+      ],
+      "right": [
+        "41"
+      ],
+      "evidence": "Shuttle and drill serve as models for the separating and penetrating functions of names."
+    },
+    {
+      "left": [
+        "51.1"
+      ],
+      "right": [
+        "42"
+      ],
+      "evidence": "Socrates and Callicles in the Gorgias supply the parallel between law and nature."
+    },
+    {
+      "left": [
+        "51.2",
+        "51.3"
+      ],
+      "right": [
+        "43"
+      ],
+      "evidence": "Taylor combines the Ambrosius, Athanasius and Polychronius examples with the discussion of the name-making art and assimilation."
+    },
+    {
+      "left": [
+        "51.4"
+      ],
+      "right": [
+        "44"
+      ],
+      "evidence": "Plato likens the legislator to the universal demiurge, ending with sameness and difference."
+    },
+    {
+      "left": [
+        "52.1"
+      ],
+      "right": [
+        "45"
+      ],
+      "evidence": "The demiurgic intellect has a twofold power of assimilation, extending to naming."
+    },
+    {
+      "left": [
+        "53.1"
+      ],
+      "right": [
+        "46"
+      ],
+      "evidence": "Extract on paradigms of artifacts and the inventor of the shuttle. Taylor stops before the closing questions about recollection."
+    },
+    {
+      "left": [
+        "53.2"
+      ],
+      "right": [
+        "47"
+      ],
+      "evidence": "The arts imitate intellectual forms, with shuttles corresponding to forms of opinion."
+    },
+    {
+      "left": [
+        "55.1"
+      ],
+      "right": [
+        "48"
+      ],
+      "evidence": "Twofold creation of the cosmos and the principles that complete the whole."
+    },
+    {
+      "left": [
+        "56.1"
+      ],
+      "right": [
+        "49"
+      ],
+      "evidence": "The shuttle images the divine power of distinguishing wholes and particulars."
+    },
+    {
+      "left": [
+        "57.1"
+      ],
+      "right": [
+        "50"
+      ],
+      "evidence": "Proportions among things correspond to those among names in different regional dialects."
+    },
+    {
+      "left": [
+        "62.1"
+      ],
+      "right": [
+        "51"
+      ],
+      "evidence": "The user of an instrument outranks its maker. Both discuss the relation of whole and divisible arts."
+    },
+    {
+      "left": [
+        "63.1"
+      ],
+      "right": [
+        "52",
+        "53",
+        "54",
+        "55"
+      ],
+      "evidence": "Partial extract. The dialectician and judge use the lawgiver’s work differently. Taylor separates the Orphic line and its gloss before continuing with Saturn’s division and collection."
+    },
+    {
+      "left": [
+        "64.1"
+      ],
+      "right": [
+        "56"
+      ],
+      "evidence": "Essential intellect knows all at once, in contrast to intermittent knowledge of truth."
+    },
+    {
+      "left": [
+        "65.1"
+      ],
+      "right": [
+        "57"
+      ],
+      "evidence": "Five cognitive dispositions from double ignorance through discovery."
+    },
+    {
+      "left": [
+        "66.1"
+      ],
+      "right": [
+        "58"
+      ],
+      "evidence": "The expert guides the learner to discovery in imitation of Hermes."
+    },
+    {
+      "left": [
+        "67.1"
+      ],
+      "right": [
+        "59"
+      ],
+      "evidence": "Socrates is compared to intellect and Hermogenes to irrational opinion, followed by Callias."
+    },
+    {
+      "left": [
+        "70.1",
+        "71.1"
+      ],
+      "right": [
+        "60"
+      ],
+      "evidence": "Taylor joins the Republic question on Homeric poets to the introduction of names hidden in the gods."
+    },
+    {
+      "left": [
+        "71.2"
+      ],
+      "right": [
+        "61"
+      ],
+      "evidence": "The gods’ ineffable unity and productive power are distinguished from the nature that receives them."
+    },
+    {
+      "left": [
+        "71.3"
+      ],
+      "right": [
+        "62"
+      ],
+      "evidence": "Impressions illuminated by powers mediate between the ineffable and the expressible."
+    },
+    {
+      "left": [
+        "71.4"
+      ],
+      "right": [
+        "63"
+      ],
+      "evidence": "The third kind of divine names reaches human beings in different languages. Taylor omits the Greek paragraph’s closing summary."
+    },
+    {
+      "left": [
+        "71.5"
+      ],
+      "right": [
+        "64",
+        "65",
+        "66",
+        "67"
+      ],
+      "evidence": "The limits of naming the gods lead to two Orphic verses on Metis and Phanes, printed separately with their gloss in Taylor."
+    },
+    {
+      "left": [
+        "71.6"
+      ],
+      "right": [
+        "68"
+      ],
+      "evidence": "Names abiding in the gods allow subordinate beings to invoke superior ones."
+    },
+    {
+      "left": [
+        "71.7"
+      ],
+      "right": [
+        "69"
+      ],
+      "evidence": "The second and third ranks of names originate in partial souls under inspiration."
+    },
+    {
+      "left": [
+        "71.8"
+      ],
+      "right": [
+        "70"
+      ],
+      "evidence": "Smoothness and brevity of divine names are illustrated by Xanthus and Scamander, Chalcis and Cymindis."
+    },
+    {
+      "left": [
+        "72.1"
+      ],
+      "right": [
+        "71"
+      ],
+      "evidence": "Divine nature lacks figure and colour. The scope of dialectic is considered in relation to generation."
+    },
+    {
+      "left": [
+        "73.1"
+      ],
+      "right": [
+        "72"
+      ],
+      "evidence": "Incorporeal gods and those using spherical bodies lead to the contrast with rectilinear vehicles."
+    },
+    {
+      "left": [
+        "73.2"
+      ],
+      "right": [
+        "73"
+      ],
+      "evidence": "Gods and daemons know prayers in advance through their causes."
+    },
+    {
+      "left": [
+        "74.1"
+      ],
+      "right": [
+        "74"
+      ],
+      "evidence": "The goat-footed Pans and the appearance to the courier Philippides at Mount Parthenion."
+    },
+    {
+      "left": [
+        "75.1"
+      ],
+      "right": [
+        "75"
+      ],
+      "evidence": "Forms of guardian daemons and the distinct motions of the humans in their care."
+    },
+    {
+      "left": [
+        "76.1"
+      ],
+      "right": [
+        "76"
+      ],
+      "evidence": "Theologians preserve names the gods use, including those for dependent daemons."
+    },
+    {
+      "left": [
+        "77.1"
+      ],
+      "right": [
+        "77"
+      ],
+      "evidence": "Divine communication with humans requires no bodily organs and proceeds intellectually."
+    },
+    {
+      "left": [
+        "78.1"
+      ],
+      "right": [
+        "78"
+      ],
+      "evidence": "Opening extract on Homer’s all-seeing and all-hearing sun. The closing discussion of smell and taste is absent."
+    },
+    {
+      "left": [
+        "79.1"
+      ],
+      "right": [
+        "79"
+      ],
+      "evidence": "Knowledge descends through intermediaries, illustrated by a Homeric example."
+    },
+    {
+      "left": [
+        "80.1"
+      ],
+      "right": [
+        "80"
+      ],
+      "evidence": "Astyanax and Hector illustrate agreement in meaning despite different sounds."
+    },
+    {
+      "left": [
+        "81.1"
+      ],
+      "right": [
+        "81"
+      ],
+      "evidence": "The name-giver attends to forms and the soul’s entire course of life. Both use the example of Heracles."
+    },
+    {
+      "left": [
+        "82.1"
+      ],
+      "right": [
+        "82"
+      ],
+      "evidence": "The names of generated things depend upon their causes and the degree of departure from nature."
+    },
+    {
+      "left": [
+        "85.1"
+      ],
+      "right": [
+        "83"
+      ],
+      "evidence": "Abridged rules for etymology include dialects, poetic usage and the distinction between simple and compound names."
+    },
+    {
+      "left": [
+        "87.1"
+      ],
+      "right": [
+        "84"
+      ],
+      "evidence": "Theophilus and Mnesitheus illustrate contrasting dispositions toward the gods."
+    },
+    {
+      "left": [
+        "88.1"
+      ],
+      "right": [
+        "85"
+      ],
+      "evidence": "Extended division of names into those of eternal things and the other class. Taylor abbreviates the discussion."
+    },
+    {
+      "left": [
+        "89.1"
+      ],
+      "right": [
+        "86"
+      ],
+      "evidence": "Plato explains the thing signified before finding traces in syllables, illustrated by Agamemnon."
+    },
+    {
+      "left": [
+        "90.1"
+      ],
+      "right": [
+        "87"
+      ],
+      "evidence": "Form takes priority over matter in Plato’s etymologies, allowing contrary analyses."
+    },
+    {
+      "left": [
+        "91.1"
+      ],
+      "right": [
+        "88"
+      ],
+      "evidence": "The soul and bodily features are contrasted as sources for personal names."
+    },
+    {
+      "left": [
+        "92.1"
+      ],
+      "right": [
+        "89"
+      ],
+      "evidence": "Moral assessment of Orestes, Agamemnon and Atreus, with Agamemnon’s anger directed at foreign enemies."
+    },
+    {
+      "left": [
+        "93.1"
+      ],
+      "right": [
+        "90"
+      ],
+      "evidence": "The case of Pelops teaches disregard for appearances and turns to divine worship."
+    },
+    {
+      "left": [
+        "94.1"
+      ],
+      "right": [
+        "91"
+      ],
+      "evidence": "The story of Tantalus signifies the ascent of a soul and its limitations."
+    },
+    {
+      "left": [
+        "95.1"
+      ],
+      "right": [
+        "92"
+      ],
+      "evidence": "A life receives a name by chance. The Homeric messenger of Zeus follows."
+    },
+    {
+      "left": [
+        "96.1"
+      ],
+      "right": [
+        "93"
+      ],
+      "evidence": "Opening extract on divine names as statues and the flower of intellect. Taylor leaves out the closing contrast of kinds of soul."
+    },
+    {
+      "left": [
+        "97.1"
+      ],
+      "right": [
+        "94"
+      ],
+      "evidence": "Zeus is father of those who preserve his form of life."
+    },
+    {
+      "left": [
+        "98.1"
+      ],
+      "right": [
+        "95"
+      ],
+      "evidence": "First part of Taylor 95. Paternal causality descends from the hidden gods, with Heracles as an example and three kinds of fatherhood."
+    },
+    {
+      "left": [
+        "99.1"
+      ],
+      "right": [
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "105",
+        "106",
+        "107",
+        "108",
+        "109",
+        "110",
+        "111"
+      ],
+      "evidence": "Beginning within Taylor 95, Phanes and the three Nights introduce the ordering of the gods. Themis, Hera and Poseidon appear in separate verses, ending with the demiurgic bond."
+    },
+    {
+      "left": [
+        "99.2",
+        "100.1"
+      ],
+      "right": [
+        "112"
+      ],
+      "evidence": "Taylor joins adherence to the conception of Zeus to the Timaeus comparison of knowing the demiurge and knowing his name."
+    },
+    {
+      "left": [
+        "101.1"
+      ],
+      "right": [
+        "113"
+      ],
+      "evidence": "The soul knows divine action in parts. The passage ends with the undivided ruler of the three."
+    },
+    {
+      "left": [
+        "101.2",
+        "101.3"
+      ],
+      "right": [
+        "114"
+      ],
+      "evidence": "The paternal triad leads to the twofold divine name and Orpheus’s sceptre of twenty-four measures."
+    },
+    {
+      "left": [
+        "102.1",
+        "104.1"
+      ],
+      "right": [
+        "115"
+      ],
+      "evidence": "The opening repeats the world-soul passage of Taylor 36. It continues directly with divine generation without diminution, skipping the accusative wordplay of chapter 103."
+    },
+    {
+      "left": [
+        "105.1"
+      ],
+      "right": [
+        "116",
+        "117",
+        "118"
+      ],
+      "evidence": "Socrates considers the name of Kronos insulting. Taylor isolates the Greek line in which Zeus appoints a king."
+    },
+    {
+      "left": [
+        "106.1"
+      ],
+      "right": [
+        "119"
+      ],
+      "evidence": "Divine greatness is understood intellectually, extending to the most particular beings."
+    },
+    {
+      "left": [
+        "107.1"
+      ],
+      "right": [
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125",
+        "126",
+        "127",
+        "128"
+      ],
+      "evidence": "Three analyses of the name Kronos, with the Chaldaean verses on fire, thunderbolts and Hecate printed separately."
+    },
+    {
+      "left": [
+        "107.2"
+      ],
+      "right": [
+        "129"
+      ],
+      "evidence": "Kronos contains the seven fountains and is intelligible in relation to intellectual gods."
+    },
+    {
+      "left": [
+        "108.1"
+      ],
+      "right": [
+        "130"
+      ],
+      "evidence": "Three states of intellect are mapped to rest, movement and the combination of both."
+    },
+    {
+      "left": [
+        "109.1"
+      ],
+      "right": [
+        "131"
+      ],
+      "evidence": "Kronos is indivisible, unitary, paternal and beneficent. Both end with the relation of once to one."
+    },
+    {
+      "left": [
+        "110.1",
+        "110.2"
+      ],
+      "right": [
+        "132"
+      ],
+      "evidence": "Uranus as the father of Kronos understands himself. Taylor continues with his likeness to visible heaven."
+    },
+    {
+      "left": [
+        "110.3",
+        "110.4",
+        "110.5"
+      ],
+      "right": [
+        "133"
+      ],
+      "evidence": "Taylor joins the explanation of meteorologists and the unifying power of Uranus to the opening discussion of divine activities and intellectual circulation."
+    },
+    {
+      "left": [
+        "110.5"
+      ],
+      "right": [
+        "134"
+      ],
+      "evidence": "Continuation on each god containing all the others, with Zeus’s providence, Kronos’s self-reversion and the ascent in Phaedrus."
+    },
+    {
+      "left": [
+        "111.1"
+      ],
+      "right": [
+        "135"
+      ],
+      "evidence": "The three fathers and kings are distinguished by how Kronos receives rule."
+    },
+    {
+      "left": [
+        "113.2"
+      ],
+      "right": [
+        "136"
+      ],
+      "evidence": "The supercelestial place is characterized by ineffable symbols or named as unknown, ending with the limits of knowledge."
+    },
+    {
+      "left": [
+        "114.1"
+      ],
+      "right": [
+        "137"
+      ],
+      "evidence": "Homer stops at the order of Kronos and describes self-reversion."
+    },
+    {
+      "left": [
+        "115.1"
+      ],
+      "right": [
+        "138",
+        "139",
+        "140"
+      ],
+      "evidence": "Orphic mythology and the Hesiodic verse on the origin of Chaos. Taylor sets the verse on its own line."
+    },
+    {
+      "left": [
+        "116.1"
+      ],
+      "right": [
+        "141"
+      ],
+      "evidence": "Three kinds of discourse about the gods culminate in inquiry into truth."
+    },
+    {
+      "left": [
+        "117.1"
+      ],
+      "right": [
+        "142"
+      ],
+      "evidence": "Orders join at their extremities. The archangelic monad Hermes and different kinds of soul illustrate the principle."
+    },
+    {
+      "left": [
+        "118.1"
+      ],
+      "right": [
+        "143"
+      ],
+      "evidence": "The gods transcend secondary beings. The examples end with deer and serpents."
+    },
+    {
+      "left": [
+        "118.2"
+      ],
+      "right": [
+        "144"
+      ],
+      "evidence": "Divine and mortal unions lead to the fettered circle of sameness and distorted circle of difference."
+    },
+    {
+      "left": [
+        "118.3"
+      ],
+      "right": [
+        "145"
+      ],
+      "evidence": "Heroic souls divided between two circles, ending with Minos and Rhadamanthus."
+    },
+    {
+      "left": [
+        "119.1"
+      ],
+      "right": [
+        "146"
+      ],
+      "evidence": "The name of heroes is derived from Eros as the principle connecting different kinds."
+    },
+    {
+      "left": [
+        "120.1"
+      ],
+      "right": [
+        "147"
+      ],
+      "evidence": "Two senses of κομψόν and the related term for an ingenious contrivance."
+    },
+    {
+      "left": [
+        "121.1"
+      ],
+      "right": [
+        "148"
+      ],
+      "evidence": "Angels purify souls by cutting away impediments. Both end with the place of fallen souls."
+    },
+    {
+      "left": [
+        "122.1"
+      ],
+      "right": [
+        "149"
+      ],
+      "evidence": "The revelation of divine nature by daemons makes the truth of beings clearer."
+    },
+    {
+      "left": [
+        "123.1",
+        "123.2"
+      ],
+      "right": [
+        "150"
+      ],
+      "evidence": "Taylor combines the division of names of perpetual and corruptible things with names derived from chance and art."
+    },
+    {
+      "left": [
+        "124.1"
+      ],
+      "right": [
+        "151"
+      ],
+      "evidence": "Three ranks of intellection, with the winged chariot and observation of the sun and moon as examples."
+    },
+    {
+      "left": [
+        "125.1"
+      ],
+      "right": [
+        "152"
+      ],
+      "evidence": "Refusal to honour the heavenly bodies, followed by Tartarus and the allotment of Justice."
+    },
+    {
+      "left": [
+        "126.1"
+      ],
+      "right": [
+        "153",
+        "154",
+        "155"
+      ],
+      "evidence": "The name for a god extends beyond visible gods. Taylor separates the verse about motion and the alternative etymology."
+    },
+    {
+      "left": [
+        "127.1",
+        "128.1"
+      ],
+      "right": [
+        "156"
+      ],
+      "evidence": "The gods’ unceasing activity leads to subordinate genera and the derivation of the name of daemon from division."
+    },
+    {
+      "left": [
+        "129.1"
+      ],
+      "right": [
+        "157"
+      ],
+      "evidence": "Three modes of existence of the superior genera and their distorted, irrational counterparts."
+    },
+    {
+      "left": [
+        "130.1"
+      ],
+      "right": [
+        "158"
+      ],
+      "evidence": "Plato’s treatment of heroes and daemons excludes the material class."
+    },
+    {
+      "left": [
+        "131.1"
+      ],
+      "right": [
+        "159"
+      ],
+      "evidence": "The ancient spelling of the name of daemons with alpha in place of the diphthong."
+    },
+    {
+      "left": [
+        "132.1"
+      ],
+      "right": [
+        "160"
+      ],
+      "evidence": "Syllables and letters are related to essence, accents to the powers of names."
+    },
+    {
+      "left": [
+        "133.1"
+      ],
+      "right": [
+        "161"
+      ],
+      "evidence": "The human intellect is Dionysiac and an image of Dionysus."
+    },
+    {
+      "left": [
+        "134.1"
+      ],
+      "right": [
+        "162"
+      ],
+      "evidence": "More universal divine genera are easier to grasp than particular ones."
+    },
+    {
+      "left": [
+        "135.1"
+      ],
+      "right": [
+        "163"
+      ],
+      "evidence": "Divine self-knowledge extends to knowledge of the others and the giving of names."
+    },
+    {
+      "left": [
+        "136.1"
+      ],
+      "right": [
+        "164"
+      ],
+      "evidence": "The sun supplies light to the world and Apollo supplies truth."
+    },
+    {
+      "left": [
+        "137.1"
+      ],
+      "right": [
+        "165"
+      ],
+      "evidence": "The first part of Taylor 165 ranks names according to the beings and knowledge of gods, angels, daemons and souls."
+    },
+    {
+      "left": [
+        "138.1"
+      ],
+      "right": [
+        "165",
+        "166",
+        "167"
+      ],
+      "evidence": "The end of Taylor 165 translates the invocation to the eldest, Hestia. The Greek verse and its explanation follow separately."
+    },
+    {
+      "left": [
+        "139.1"
+      ],
+      "right": [
+        "168"
+      ],
+      "evidence": "Kronos and Rhea produce Hestia and Hera. Taylor calls them Saturn, Rhea, Vesta and Juno."
+    },
+    {
+      "left": [
+        "140.1"
+      ],
+      "right": [
+        "169"
+      ],
+      "evidence": "Hestia signifies stable abiding, contrasted with Hera’s being in another."
+    },
+    {
+      "left": [
+        "141.1"
+      ],
+      "right": [
+        "170"
+      ],
+      "evidence": "Hesiod’s theological account begins with Rhea as monad."
+    },
+    {
+      "left": [
+        "142.1"
+      ],
+      "right": [
+        "171"
+      ],
+      "evidence": "The interpretation of streams and motions ends with the point at which a river begins."
+    },
+    {
+      "left": [
+        "143.1"
+      ],
+      "right": [
+        "172",
+        "173",
+        "174",
+        "175",
+        "176"
+      ],
+      "evidence": "A Chaldaean oracle on Rhea as source and stream follows the account of the intellectual gods."
+    },
+    {
+      "left": [
+        "143.2"
+      ],
+      "right": [
+        "177"
+      ],
+      "evidence": "Rhea’s diffusion of life and the ease of divine living. Taylor omits the final reference to watercourses."
+    },
+    {
+      "left": [
+        "144.1",
+        "144.2"
+      ],
+      "right": [
+        "178"
+      ],
+      "evidence": "Taylor joins Ocean’s vigorous activity and the distinction between the rule of Ocean and of Poseidon."
+    },
+    {
+      "left": [
+        "145.1"
+      ],
+      "right": [
+        "179"
+      ],
+      "evidence": "Kronos relates differently to Rhea and Zeus, as generative power and intelligible to intellect."
+    },
+    {
+      "left": [
+        "146.1"
+      ],
+      "right": [
+        "180"
+      ],
+      "evidence": "The marriages of Ocean and Tethys, Zeus and Hera, illustrate theological usage."
+    },
+    {
+      "left": [
+        "147.1"
+      ],
+      "right": [
+        "181"
+      ],
+      "evidence": "Tethys is explained by filtering and the omission of two initial syllables."
+    },
+    {
+      "left": [
+        "148.1"
+      ],
+      "right": [
+        "182",
+        "183",
+        "184",
+        "185",
+        "186",
+        "187",
+        "188",
+        "189"
+      ],
+      "evidence": "Kronos and the three brothers. The Homeric verses on their common birth and the threefold division occur separately in Taylor."
+    },
+    {
+      "left": [
+        "149.1"
+      ],
+      "right": [
+        "190"
+      ],
+      "evidence": "The Titanic order separates from the connective order. The passage ends with union and stable permanence."
+    },
+    {
+      "left": [
+        "150.1"
+      ],
+      "right": [
+        "191"
+      ],
+      "evidence": "The demiurgic triad divides the cosmos and differentiates created things."
+    },
+    {
+      "left": [
+        "151.1"
+      ],
+      "right": [
+        "192",
+        "193",
+        "194",
+        "195"
+      ],
+      "evidence": "Three etymologies of Poseidon, the trident-bearer. Taylor sets the Homeric verse on Zeus’s seniority and its translation apart."
+    },
+    {
+      "left": [
+        "152.1"
+      ],
+      "right": [
+        "196"
+      ],
+      "evidence": "Poseidon as intellectual demiurge receives souls descending into generation."
+    },
+    {
+      "left": [
+        "153.1"
+      ],
+      "right": [
+        "197"
+      ],
+      "evidence": "The common derivations of Pluto from earthly wealth and Hades from invisibility are criticized. The paragraph ends in circular motion."
+    },
+    {
+      "left": [
+        "155.1"
+      ],
+      "right": [
+        "198"
+      ],
+      "evidence": "Attachment to the body and the concluding Chaldaean oracle on ascent."
+    },
+    {
+      "left": [
+        "156.1"
+      ],
+      "right": [
+        "199"
+      ],
+      "evidence": "Desire appears in each part of the soul."
+    },
+    {
+      "left": [
+        "157.1"
+      ],
+      "right": [
+        "200"
+      ],
+      "evidence": "The gods’ will and love coincide with necessity against which no god fights."
+    },
+    {
+      "left": [
+        "158.1"
+      ],
+      "right": [
+        "201"
+      ],
+      "evidence": "The three kinds of Sirens begin with the heavenly rank."
+    },
+    {
+      "left": [
+        "159.1"
+      ],
+      "right": [
+        "202"
+      ],
+      "evidence": "Zeus, Hades and Eros illustrate the honourable use of the name sophist."
+    },
+    {
+      "left": [
+        "160.1"
+      ],
+      "right": [
+        "203"
+      ],
+      "evidence": "Only some disembodied souls receive Pluto’s care, while others experience painful purification."
+    },
+    {
+      "left": [
+        "161.1"
+      ],
+      "right": [
+        "204"
+      ],
+      "evidence": "Zeus as ruler of the demiurges and his bond with Kronos."
+    },
+    {
+      "left": [
+        "162.1"
+      ],
+      "right": [
+        "205"
+      ],
+      "evidence": "Two modes of ascent of the soul, beginning with purification and return to being."
+    },
+    {
+      "left": [
+        "163.1"
+      ],
+      "right": [
+        "206"
+      ],
+      "evidence": "Poseidon’s knowledge is placed between that of Zeus and Hades."
+    },
+    {
+      "left": [
+        "164.1",
+        "165.1"
+      ],
+      "right": [
+        "207"
+      ],
+      "evidence": "The interpretation of Pluto and Apollo leads to the gods’ nourishment by intellectual plenitude in Phaedrus."
+    },
+    {
+      "left": [
+        "166.1"
+      ],
+      "right": [
+        "208"
+      ],
+      "evidence": "The aim of the Cratylus concerns properties manifest in divine names."
+    },
+    {
+      "left": [
+        "167.1"
+      ],
+      "right": [
+        "209",
+        "210",
+        "211",
+        "212",
+        "213",
+        "214"
+      ],
+      "evidence": "Orpheus identifies Demeter with Rhea. Taylor isolates the Greek and English verses before giving Hesiod’s account."
+    },
+    {
+      "left": [
+        "167.2"
+      ],
+      "right": [
+        "215"
+      ],
+      "evidence": "The opening of Taylor 215 treats the demiurgic intellect, Hera and Hestia as principles of life and nourishment."
+    },
+    {
+      "left": [
+        "168.1"
+      ],
+      "right": [
+        "215",
+        "216",
+        "217",
+        "218",
+        "219",
+        "220",
+        "221",
+        "222",
+        "223",
+        "224",
+        "225"
+      ],
+      "evidence": "From the reference to Night in Taylor 215, Demeter’s nourishment includes verses on nectar and bees and concludes with maternal milk."
+    },
+    {
+      "left": [
+        "169.1"
+      ],
+      "right": [
+        "226",
+        "227",
+        "228",
+        "229"
+      ],
+      "evidence": "Three unions of the demiurgic intellect with life-giving causes, including the Homeric profession of love for Hera."
+    },
+    {
+      "left": [
+        "170.1"
+      ],
+      "right": [
+        "230",
+        "231",
+        "232",
+        "233"
+      ],
+      "evidence": "Hera’s series extends to the sublunary air and voice, including the Homeric lines on sending the sun to Ocean."
+    },
+    {
+      "left": [
+        "171.1"
+      ],
+      "right": [
+        "233"
+      ],
+      "evidence": "The end of Taylor 233 groups Demeter, Hera and Persephone as mother, sister and daughter of the demiurge. The order of their closing predicates differs."
+    },
+    {
+      "left": [
+        "171.2"
+      ],
+      "right": [
+        "234"
+      ],
+      "evidence": "The last of the three goddesses has triple powers, ending with their cosmic manifestation."
+    },
+    {
+      "left": [
+        "172.1"
+      ],
+      "right": [
+        "235"
+      ],
+      "evidence": "Piety requires attention to correct naming to avoid Socrates’ rebuke."
+    },
+    {
+      "left": [
+        "173.1"
+      ],
+      "right": [
+        "236"
+      ],
+      "evidence": "Persephone separates forms. The account concludes with Kore’s virginity."
+    },
+    {
+      "left": [
+        "174.1"
+      ],
+      "right": [
+        "237",
+        "238",
+        "239"
+      ],
+      "evidence": "Apollo follows Persephone because their divine series are connected. Demeter’s Orphic address follows in Greek."
+    },
+    {
+      "left": [
+        "174.1"
+      ],
+      "right": [
+        "241",
+        "242",
+        "243",
+        "244"
+      ],
+      "evidence": "Taylor translates the Orphic address and resumes the question about communion between the divinities."
+    },
+    {
+      "left": [
+        "174.2"
+      ],
+      "right": [
+        "245",
+        "246",
+        "247",
+        "248"
+      ],
+      "evidence": "Apollo as the unifier of multiplicity, the verses on disease and decay, and the restoration of symmetry."
+    },
+    {
+      "left": [
+        "174.3"
+      ],
+      "right": [
+        "249"
+      ],
+      "evidence": "Prophecy in heaven, the sun, and Apollo’s arrows reaching all things."
+    },
+    {
+      "left": [
+        "174.4",
+        "174.5"
+      ],
+      "right": [
+        "250"
+      ],
+      "evidence": "Taylor combines the choir of the Muses and harmonic power with the distribution of Apollo’s powers among subordinate ranks."
+    },
+    {
+      "left": [
+        "174.6"
+      ],
+      "right": [
+        "251"
+      ],
+      "evidence": "Abridged analysis of the individual powers of music, archery, medicine and prophecy. The closing application to the demiurge is absent."
+    },
+    {
+      "left": [
+        "174.7"
+      ],
+      "right": [
+        "252"
+      ],
+      "evidence": "The powers preexist in Zeus and are differentiated in Apollo and the other gods."
+    },
+    {
+      "left": [
+        "176.1"
+      ],
+      "right": [
+        "253",
+        "254",
+        "255",
+        "256"
+      ],
+      "evidence": "Medical and prophetic purification lead to the Greek verses about the priest and sea water, followed by their translation."
+    },
+    {
+      "left": [
+        "176.2"
+      ],
+      "right": [
+        "257"
+      ],
+      "evidence": "The transition from Apollo to the Muses and the cause of universal harmony."
+    },
+    {
+      "left": [
+        "177.1"
+      ],
+      "right": [
+        "258"
+      ],
+      "evidence": "Plato calls philosophy the greatest music. Etymology of the Muses and the varieties of harmony follow."
+    },
+    {
+      "left": [
+        "178.1"
+      ],
+      "right": [
+        "259"
+      ],
+      "evidence": "Leto is a life-giving fountain contained in Demeter, called Latona and Ceres by Taylor."
+    },
+    {
+      "left": [
+        "178.2"
+      ],
+      "right": [
+        "260"
+      ],
+      "evidence": "The question of identifying Leto with matter ends with forgetting material things."
+    },
+    {
+      "left": [
+        "179.1"
+      ],
+      "right": [
+        "261",
+        "262",
+        "263"
+      ],
+      "evidence": "Artemis’s three properties and the line on the nine flower-producing daughters, continued by the account of perpetual virginity."
+    },
+    {
+      "left": [
+        "179.2"
+      ],
+      "right": [
+        "263"
+      ],
+      "evidence": "In the later part of Taylor 263 Orpheus associates Artemis with Hecate and Kore. The full Greek quotation is omitted."
+    },
+    {
+      "left": [
+        "180.1"
+      ],
+      "right": [
+        "264"
+      ],
+      "evidence": "Dionysus and Aphrodite are paired through love, under the Roman names Bacchus and Venus."
+    },
+    {
+      "left": [
+        "181.1"
+      ],
+      "right": [
+        "265"
+      ],
+      "evidence": "The youth’s apparently trivial question about Dionysus leads to the gods’ cosmic allotments."
+    },
+    {
+      "left": [
+        "182.1"
+      ],
+      "right": [
+        "266",
+        "267",
+        "268"
+      ],
+      "evidence": "Dionysus is named wine after one of his gifts. Taylor gives the middle of the three Greek quotations and its translation."
+    },
+    {
+      "left": [
+        "182.2"
+      ],
+      "right": [
+        "269"
+      ],
+      "evidence": "The middle and first activities of Dionysus and the undivided heart surviving the Titans’ dismemberment. Taylor includes Greek as well as English."
+    },
+    {
+      "left": [
+        "183.1",
+        "183.2"
+      ],
+      "right": [
+        "270"
+      ],
+      "evidence": "A playful reading of Aphrodite’s birth from foam precedes a turn to a divine interpretation."
+    },
+    {
+      "left": [
+        "183.3"
+      ],
+      "right": [
+        "271"
+      ],
+      "evidence": "The two causes of the first Aphrodite and the image of foam as the highest flower of life."
+    },
+    {
+      "left": [
+        "185.1"
+      ],
+      "right": [
+        "272"
+      ],
+      "evidence": "Athena’s protective and perfecting powers in the closing extract. The Greek witness ends with a lacuna."
+    }
+  ],
+  "abstentions": {
+    "left": [
+      "5.1",
+      "13.1",
+      "21.1",
+      "24.1",
+      "27.1",
+      "31.1",
+      "32.1",
+      "33.1",
+      "34.1",
+      "35.1",
+      "38.1",
+      "39.1",
+      "45.1",
+      "46.1",
+      "54.1",
+      "58.1",
+      "59.1",
+      "60.1",
+      "61.1",
+      "68.1",
+      "69.1",
+      "83.1",
+      "84.1",
+      "86.1",
+      "103.1",
+      "112.1",
+      "113.1",
+      "154.1",
+      "175.1"
+    ],
+    "right": [
+      "1",
+      "240",
+      "273"
+    ],
+    "note": "Excerpts only. Unmatched Greek paragraphs through chapter 185 and Taylor paragraphs through 273 remain unlinked. Taylor 1 and 273 are paratext. Taylor 240 is a bare transition between a quotation and its translation. Taylor 35 and 36 occur out of Greek order. Taylor 115 repeats part of Taylor 36. Some links are to excerpts only, and a single paragraph can bridge multiple Greek sections. No lexical or complete equivalence claim."
+  },
+  "section_view": {
+    "id": "vetera-commentaries-a.proclus-in-platonis-cratylum-grc",
+    "refs": {
+      "1.1": "section-93134",
+      "2.1": "section-93135",
+      "3.1": "section-93136",
+      "4.1": "section-93137",
+      "6.1": "section-93139",
+      "7.1": "section-93140",
+      "8.1": "section-93141",
+      "9.1": "section-93142",
+      "10.1": "section-93143",
+      "10.2": "section-93143",
+      "11.1": "section-93144",
+      "12.1": "section-93145",
+      "14.1": "section-93147",
+      "15.1": "section-93148",
+      "16.1": "section-93149",
+      "16.2": "section-93149",
+      "17.1": "section-93150",
+      "18.1": "section-93151",
+      "19.1": "section-93152",
+      "20.1": "section-93153",
+      "22.1": "section-93155",
+      "23.1": "section-93156",
+      "25.1": "section-93158",
+      "26.1": "section-93159",
+      "28.1": "section-93161",
+      "29.1": "section-93162",
+      "30.1": "section-93163",
+      "36.1": "section-93169",
+      "37.1": "section-93170",
+      "40.1": "section-93173",
+      "41.1": "section-93174",
+      "42.1": "section-93175",
+      "43.1": "section-93176",
+      "44.1": "section-93177",
+      "47.1": "section-93180",
+      "48.1": "section-93181",
+      "49.1": "section-93182",
+      "49.2": "section-93182",
+      "50.1": "section-93183",
+      "51.1": "section-93184",
+      "51.2": "section-93184",
+      "51.3": "section-93184",
+      "51.4": "section-93184",
+      "52.1": "section-93185",
+      "53.1": "section-93186",
+      "53.2": "section-93186",
+      "55.1": "section-93188",
+      "56.1": "section-93189",
+      "57.1": "section-93190",
+      "62.1": "section-93195",
+      "63.1": "section-93196",
+      "64.1": "section-93197",
+      "65.1": "section-93198",
+      "66.1": "section-93199",
+      "67.1": "section-93200",
+      "70.1": "section-93203",
+      "71.1": "section-93204",
+      "71.2": "section-93204",
+      "71.3": "section-93204",
+      "71.4": "section-93204",
+      "71.5": "section-93204",
+      "71.6": "section-93204",
+      "71.7": "section-93204",
+      "71.8": "section-93204",
+      "72.1": "section-93205",
+      "73.1": "section-93206",
+      "73.2": "section-93206",
+      "74.1": "section-93207",
+      "75.1": "section-93208",
+      "76.1": "section-93209",
+      "77.1": "section-93210",
+      "78.1": "section-93211",
+      "79.1": "section-93212",
+      "80.1": "section-93213",
+      "81.1": "section-93214",
+      "82.1": "section-93215",
+      "85.1": "section-93218",
+      "87.1": "section-93220",
+      "88.1": "section-93221",
+      "89.1": "section-93222",
+      "90.1": "section-93223",
+      "91.1": "section-93224",
+      "92.1": "section-93225",
+      "93.1": "section-93226",
+      "94.1": "section-93227",
+      "95.1": "section-93228",
+      "96.1": "section-93229",
+      "97.1": "section-93230",
+      "98.1": "section-93231",
+      "99.1": "section-93232",
+      "99.2": "section-93232",
+      "100.1": "section-93233",
+      "101.1": "section-93234",
+      "101.2": "section-93234",
+      "101.3": "section-93234",
+      "102.1": "section-93235",
+      "104.1": "section-93237",
+      "105.1": "section-93238",
+      "106.1": "section-93239",
+      "107.1": "section-93240",
+      "107.2": "section-93240",
+      "108.1": "section-93241",
+      "109.1": "section-93242",
+      "110.1": "section-93243",
+      "110.2": "section-93243",
+      "110.3": "section-93243",
+      "110.4": "section-93243",
+      "110.5": "section-93243",
+      "111.1": "section-93244",
+      "113.2": "section-93246",
+      "114.1": "section-93247",
+      "115.1": "section-93248",
+      "116.1": "section-93249",
+      "117.1": "section-93250",
+      "118.1": "section-93251",
+      "118.2": "section-93251",
+      "118.3": "section-93251",
+      "119.1": "section-93252",
+      "120.1": "section-93253",
+      "121.1": "section-93254",
+      "122.1": "section-93255",
+      "123.1": "section-93256",
+      "123.2": "section-93256",
+      "124.1": "section-93257",
+      "125.1": "section-93258",
+      "126.1": "section-93259",
+      "127.1": "section-93260",
+      "128.1": "section-93261",
+      "129.1": "section-93262",
+      "130.1": "section-93263",
+      "131.1": "section-93264",
+      "132.1": "section-93265",
+      "133.1": "section-93266",
+      "134.1": "section-93267",
+      "135.1": "section-93268",
+      "136.1": "section-93269",
+      "137.1": "section-93270",
+      "138.1": "section-93271",
+      "139.1": "section-93272",
+      "140.1": "section-93273",
+      "141.1": "section-93274",
+      "142.1": "section-93275",
+      "143.1": "section-93276",
+      "143.2": "section-93276",
+      "144.1": "section-93277",
+      "144.2": "section-93277",
+      "145.1": "section-93278",
+      "146.1": "section-93279",
+      "147.1": "section-93280",
+      "148.1": "section-93281",
+      "149.1": "section-93282",
+      "150.1": "section-93283",
+      "151.1": "section-93284",
+      "152.1": "section-93285",
+      "153.1": "section-93286",
+      "155.1": "section-93288",
+      "156.1": "section-93289",
+      "157.1": "section-93290",
+      "158.1": "section-93291",
+      "159.1": "section-93292",
+      "160.1": "section-93293",
+      "161.1": "section-93294",
+      "162.1": "section-93295",
+      "163.1": "section-93296",
+      "164.1": "section-93297",
+      "165.1": "section-93298",
+      "166.1": "section-93299",
+      "167.1": "section-93300",
+      "167.2": "section-93300",
+      "168.1": "section-93301",
+      "169.1": "section-93302",
+      "170.1": "section-93303",
+      "171.1": "section-93304",
+      "171.2": "section-93304",
+      "172.1": "section-93305",
+      "173.1": "section-93306",
+      "174.1": "section-93307",
+      "174.2": "section-93307",
+      "174.3": "section-93307",
+      "174.4": "section-93307",
+      "174.5": "section-93307",
+      "174.6": "section-93307",
+      "174.7": "section-93307",
+      "176.1": "section-93309",
+      "176.2": "section-93309",
+      "177.1": "section-93310",
+      "178.1": "section-93311",
+      "178.2": "section-93311",
+      "179.1": "section-93312",
+      "179.2": "section-93312",
+      "180.1": "section-93313",
+      "181.1": "section-93314",
+      "182.1": "section-93315",
+      "182.2": "section-93315",
+      "183.1": "section-93316",
+      "183.2": "section-93316",
+      "183.3": "section-93316",
+      "184.1": "section-93317",
+      "185.1": "section-93318"
+    }
+  }
+}

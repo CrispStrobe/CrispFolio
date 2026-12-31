@@ -61,8 +61,6 @@ def main() -> int:
     ap.add_argument("--staging", type=Path, default=None)
     ap.add_argument("--works-json", type=Path, action="append", default=[],
                     help="snapshot JSON of additional cleared works (e.g. political_philosophy_works.json)")
-    ap.add_argument("--asset", action="append", default=[], metavar="DEST=LOCAL",
-                    help="additional standalone file to upload (LOCAL relative to --output or absolute)")
     ap.add_argument("--dry-run", action="store_true")
     args = ap.parse_args()
 
@@ -205,14 +203,10 @@ def main() -> int:
                 "id": f"{aid}/{wid}", "author": aid, "work": wid,
                 "title": w["title"], "directory": f"authors/{aid}/works/{wid}",
             })
-            publisher = w.get("publisher") or {
-                "project_gutenberg": "Project Gutenberg",
-                "deutsches_textarchiv": "Deutsches Textarchiv (BBAW)",
-            }.get(w.get("source_kind"), "Internet Archive scan")
             source_rec = sources.setdefault(f"{aid}/{wid}/{sid}", {
                 "id": f"{aid}/{wid}/{sid}", "author": aid, "work": wid, "source": sid,
                 "title": w["source_title"], "edition": w.get("edition_title"),
-                "publisher": publisher,
+                "publisher": "Project Gutenberg" if w["source_kind"] == "project_gutenberg" else "Internet Archive scan",
                 "year": w.get("year"), "translator": w.get("translator") or None,
                 "translator_dates": w.get("translator_dates") or None,
                 "licence": w["licence"], "credit": w["credit"],
@@ -224,7 +218,7 @@ def main() -> int:
             })
             var_rec = {
                 "id": key, "author": aid, "work": wid, "source": sid, "variant": vid,
-                "path": rel, "language": w["language"], "format": rel.rsplit(".", 1)[-1],
+                "path": rel, "language": w["language"], "format": "txt",
                 "licence": w["licence"], "credit": w["credit"], "bytes": size, "sha256": digest,
                 "quality": w.get("quality", ""), "notes": w.get("notes", ""),
                 "source_url": w["source_url"], "rights_basis": w.get("rights_basis", ""),
@@ -250,18 +244,6 @@ def main() -> int:
         extra_metadata.append(audit_name)
         snapshot_meta.append((snapshot, snapshot_path, len(snapshot_additions) - before))
 
-    assets = []
-    for spec in args.asset:
-        if "=" not in spec:
-            raise SystemExit(f"--asset needs DEST=LOCAL: {spec}")
-        dest, local_name = spec.split("=", 1)
-        local = Path(local_name)
-        if not local.is_file():
-            local = args.output / local_name
-        if not local.is_file():
-            raise FileNotFoundError(local)
-        assets.append((local, dest))
-
     write_jsonl(staging / "catalog/authors.jsonl", authors)
     write_jsonl(staging / "catalog/works.jsonl", works)
     write_jsonl(staging / "catalog/sources.jsonl", sources)
@@ -276,40 +258,28 @@ def main() -> int:
 
     readme = Path(remote["README.md"]).read_text(encoding="utf-8")
     mirrored = sum(1 for i in registry["items"] if i.get("mirror"))
-    mirrored_bkv = sum(1 for i in registry["items"] if i.get("mirror") and i["id"].startswith("bkv-"))
     new_bkv = sum(1 for i, _l, _r in additions if i["id"].startswith("bkv-"))
     all_new = additions + snapshot_additions
-    new_bytes = (sum(i["mirror_bytes"] for i, _l, _r in additions)
-                 + sum(w["bytes"] for w, _l, _r in snapshot_additions)
-                 + sum(local.stat().st_size for local, _ in assets))
+    new_bytes = sum(i["mirror_bytes"] for i, _l, _r in additions) + sum(w["bytes"] for w, _l, _r in snapshot_additions)
     readme = re.sub(
         r"(\*\*Cleared public-domain texts and transcriptions:\*\* )\d+( files)",
         lambda m: f"{m.group(1)}{mirrored}{m.group(2)}", readme, count=1,
     )
     if new_bkv:
-        relabeled, count = re.subn(
-            r"and \d+ Bibliothek der Kirchenväter translations",
-            f"and {mirrored_bkv} Bibliothek der Kirchenväter translations",
-            readme,
-            count=1,
+        readme = readme.replace(
+            "Nicholas of Cusa's Paris 1514 *Opera*; BKV and Project",
+            f"Nicholas of Cusa's Paris 1514 *Opera*, and {new_bkv} Bibliothek der Kirchenväter translations; BKV and Project",
+            1,
         )
-        if count:
-            readme = relabeled
-        else:
-            readme = readme.replace(
-                "Nicholas of Cusa's Paris 1514 *Opera*; BKV and Project",
-                f"Nicholas of Cusa's Paris 1514 *Opera*, and {mirrored_bkv} Bibliothek der Kirchenväter translations; BKV and Project",
-                1,
-            )
     for snapshot, snapshot_path, added_count in snapshot_meta:
-        if not added_count and not snapshot.get("readme_bullet"):
+        if not added_count:
             continue
         collection_title = snapshot.get("collection_title", "Political philosophy in English")
         collection_description = snapshot.get(
             "collection_description",
             "Machiavelli, Hobbes, Locke, Adam Smith, Mill, Marx and Engels, Paine and Wollstonecraft.",
         )
-        snapshot_bullet = snapshot.get("readme_bullet") or (
+        snapshot_bullet = (
             f"- **{collection_title}:** {len(snapshot['works'])} public-domain works from Project "
             f"Gutenberg — {collection_description} The PG License is retained verbatim. "
             f"Snapshot: `audit/{snapshot_path.name}`.\n\n"
@@ -325,12 +295,11 @@ def main() -> int:
             readme = readme.replace(
                 "Cataloged source texts total **", snapshot_bullet + "Cataloged source texts total **", 1
             )
-    total_new_files = len(all_new) + len(assets)
-    if total_new_files:
+    if all_new:
         readme = re.sub(
             r"Cataloged source texts total \*\*([\d,]+) files\*\* and \*\*([\d.]+) MB\*\*\.",
             lambda m: (
-                f"Cataloged source texts total **{int(m.group(1).replace(',', '')) + total_new_files:,} files** "
+                f"Cataloged source texts total **{int(m.group(1).replace(',', '')) + len(all_new):,} files** "
                 f"and **{float(m.group(2)) + new_bytes / 1e6:.1f} MB**."
             ),
             readme, count=1,
@@ -338,9 +307,9 @@ def main() -> int:
     (staging / "README.md").write_text(readme, encoding="utf-8")
 
     print(
-        f"new files: {len(all_new) + len(assets)} ({new_bytes / 1e6:.1f} MB), "
+        f"new files: {len(all_new)} ({new_bytes / 1e6:.1f} MB), "
         f"skipped existing: {skipped_existing}, new BKV: {new_bkv}, "
-        f"snapshot: {len(snapshot_additions)}, assets: {len(assets)}, "
+        f"snapshot: {len(snapshot_additions)}, "
         f"new translations: {len(new_translation_lines)}, variants total: {len(variants)}"
     )
     if args.dry_run:
@@ -348,17 +317,15 @@ def main() -> int:
         return 0
 
     ops = [CommitOperationAdd(path_in_repo=rel, path_or_fileobj=str(local)) for _i, local, rel in all_new]
-    for local, dest in assets:
-        ops.append(CommitOperationAdd(path_in_repo=dest, path_or_fileobj=str(local)))
     for name in names + extra_metadata:
         ops.append(CommitOperationAdd(path_in_repo=name, path_or_fileobj=str(staging / name)))
     label = "texts" if not new_bkv else f"Bibliothek der Kirchenväter texts and catalog updates"
     commit = api.create_commit(
         repo_id=args.repo, repo_type="dataset", revision=args.revision,
         operations=ops, parent_commit=parent,
-        commit_message=f"Add {total_new_files} cleared {label}",
+        commit_message=f"Add {len(all_new)} cleared {label}",
         commit_description=(
-            f"Adds {total_new_files} cleared public-domain text files, updates the catalog, manifest, "
+            f"Adds {len(all_new)} cleared public-domain text files, updates the catalog, manifest, "
             "translations index, clearance registry, README and snapshots."
         ),
     )

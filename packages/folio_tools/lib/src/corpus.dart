@@ -13,7 +13,7 @@ import 'library.dart';
 typedef UserFile = ({String name, Uint8List bytes});
 
 /// What is known of a text: `id`, `title`, `author`, `edition`, `language`,
-/// `licence`, `attribution`, `source`.
+/// `licence`, `attribution`, `source`, and `base`, the witness whose words the text of a collation has.
 const textFacts = [
   'id',
   'title',
@@ -23,6 +23,7 @@ const textFacts = [
   'licence',
   'attribution',
   'source',
+  'base',
 ];
 
 /// What became of a file.
@@ -148,10 +149,23 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     }
     archive = TarDecoder().decodeBytes(tar);
   }
+  // Keep the bundle name, omit indexes and other binary resources.
+  final bundle = RegExp(
+    r'^(.*\.dictionary)/Contents/(?:Resources/)?Body\.data$',
+    caseSensitive: false,
+  );
+  final bundles = <String>{};
+  for (final part in archive) {
+    final match = bundle.firstMatch(part.name);
+    if (match == null || !part.isFile || part.name.startsWith('__MACOSX/')) continue;
+    bundles.add(match[1]!);
+  }
   var total = 0;
   for (final part in archive) {
     final name = part.name.split('/').last;
     if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
+    final bundleName = bundle.firstMatch(part.name)?[1];
+    if (bundleName == null && bundles.any((b) => part.name.startsWith('$b/'))) continue;
     if (part.size > maxBytes - total) {
       throw UserError('${f.name} is too large to unpack');
     }
@@ -160,7 +174,7 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     if (total > maxBytes) {
       throw UserError('${f.name} is too large to unpack');
     }
-    yield (name: part.name, bytes: Uint8List.fromList(content));
+    yield (name: bundleName ?? part.name, bytes: Uint8List.fromList(content));
   }
 }
 
@@ -184,6 +198,7 @@ bool _isZip(List<int> bytes) => bytes.length > 4 && bytes[0] == 0x50 && bytes[1]
 String? _zipFormat(Archive archive) {
   final names = {for (final p in archive) p.name};
   if (names.contains('word/document.xml')) return 'docx';
+  if (isSpreadsheet(archive)) return 'table';
   // What [unzipped] has put together lies in no folder.
   if (names.every((n) => !n.contains('/'))) {
     if (names.any((n) => n.toLowerCase().endsWith('.ifo'))) return 'stardict';
@@ -197,6 +212,12 @@ bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
   if (_isFolioFile(f)) return 'folio';
+  final fileName = f.name.toLowerCase();
+  if (fileName.endsWith('.fdb')) return 'dictan';
+  if (fileName.endsWith('.dictionary') || fileName.split('/').last == 'body.data') {
+    return 'dictunifier';
+  }
+  if (isSpreadsheetFile(f.bytes)) return _tableFormat(readText(f.name, f.bytes));
   if (_isZip(f.bytes)) {
     return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
         (throw UserError('${f.name} is an archive of a kind we do not know'));
@@ -206,13 +227,27 @@ String formatOf(UserFile f) {
   }
   if (f.name.toLowerCase().endsWith('.tafsir.json')) return 'tafsir';
   final guess = guessFormat(readText(f.name, f.bytes));
-  if (guess == 'qac') return guess;
+  if (guess == 'qac' || guess == 'collation') return guess;
   final ending = f.name.split('.').last.toLowerCase();
   return switch (ending) {
     'md' || 'markdown' when guess == 'text' => 'markdown',
-    'csv' || 'tsv' || 'tab' || 'jsonl' || 'ndjson' => 'table',
+    'csv' || 'tsv' || 'tab' || 'jsonl' || 'ndjson' => _tableFormat(readText(f.name, f.bytes)),
     _ => guess,
   };
+}
+
+/// In a collation, the columns or the rows have much the same words. A text and its translations do not.
+String _tableFormat(String source) => readCollation(source) == null ? 'table' : 'collation';
+
+/// The signs of the witnesses if [f] is a collation, else nothing. With [sure], the user says that it is one.
+List<String> witnessesIn(UserFile f, {bool sure = false}) {
+  try {
+    if (!sure && formatOf(f) != 'collation') return const [];
+    return readCollation(readText(f.name, f.bytes), sure: sure)?.witnesses ?? const [];
+  } on Exception {
+    // The import says what is wrong with the file.
+    return const [];
+  }
 }
 
 /// Imports many files, one after the other, in the order given. A file that
@@ -314,7 +349,10 @@ class CorpusImport {
       throw UserError('"$base" is not an id: use a-z, 0-9, "-", "_" and "."');
     }
     // Avoid expanding a large typed byte buffer into a list of boxed integers.
-    final input = footnotes == null ? file.bytes : [...file.bytes, ...utf8.encode(footnotes!)];
+    final leading = own['base'] ?? facts['base'];
+    final input = footnotes == null && leading == null
+        ? file.bytes
+        : [...file.bytes, ...utf8.encode('${footnotes ?? ''}${leading ?? ''}')];
     final revision = 'sha256:${sha256.convert(input)}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
     final kind = format != 'auto'
@@ -342,6 +380,20 @@ class CorpusImport {
         );
       case 'tmx':
         parallel = readTmx(readText(file.name, file.bytes));
+      case 'dictan':
+        dictionary = true;
+        (make, about) = readDictan(file.bytes);
+      case 'dictunifier':
+        dictionary = true;
+        final pair = RegExp(
+          r'_(lat|la|de|grc|gr)-[a-z]+\.dictionary$',
+          caseSensitive: false,
+        ).firstMatch(short);
+        if (pair != null) {
+          final code = pair[1]!.toLowerCase();
+          about = {'language': code == 'gr' ? 'grc' : code};
+        }
+        make = (info) => importDictUnifier(file.bytes, info);
       case 'stardict' || 'sword':
         if (!_isZip(file.bytes)) throw UserError('Choose all files of ${file.name} together');
         final parts = {
@@ -358,8 +410,15 @@ class CorpusImport {
           about = {...about}..remove('language');
           if (teiDictionaryLanguage(source) case final l?) about['language'] = l;
         }
-        make = (info) =>
-            importText(kind, source, info, entities: entities, codes: codes, footnotes: footnotes);
+        make = (info) => importText(
+          kind,
+          source,
+          info,
+          entities: entities,
+          codes: codes,
+          footnotes: footnotes,
+          base: leading,
+        );
     }
     // Names such as `lat-deu` say which language is explained.
     if (dictionary && !about.containsKey('language')) {

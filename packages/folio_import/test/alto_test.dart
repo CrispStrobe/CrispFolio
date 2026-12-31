@@ -78,6 +78,13 @@ void main() {
   </Layout>
 </alto>''';
 
+    test('encoding damage remains doubtful even at high confidence', () {
+      final result = importAlto(sampleAlto.replaceFirst('CONTENT="In"', 'CONTENT="I�n"'), _info());
+      final pack = Pack.open(result.pack.build());
+      final doubts = pack.annotations.where((a) => a.type == 'doubt');
+      expect(doubts.map((a) => a.data['reason']), contains('unreadable character'));
+    });
+
     test('imports two-column diplomatic lines, coordinates, doubts and marginalia', () {
       expect(isAltoXml(sampleAlto), isTrue);
       expect(isPageXml(sampleAlto), isFalse);

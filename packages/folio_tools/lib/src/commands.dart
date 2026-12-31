@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'package:crisp_language/classical.dart' as shared;
+import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
@@ -20,14 +22,16 @@ import 'package:folio_import/folio_import.dart'
         worksOf,
         worksWith,
         translatorOfPack,
-        worksInGraeca;
+        volumeContents;
 import 'package:http/http.dart' as http;
 
 import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'columns.dart';
+import 'compact_lexical_assets.dart';
 import 'corrections.dart';
+import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
@@ -37,6 +41,7 @@ import 'marks.dart';
 import 'mcp.dart' show currentCancellationToken, isRequestCancelled, reportProgress;
 import 'meaning.dart';
 import 'models.dart';
+import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
@@ -44,6 +49,12 @@ import 'whole_texts.dart';
 part 'commands/inspect.dart';
 part 'commands/reading.dart';
 part 'commands/words.dart';
+part 'commands/arabic_adverbs.dart';
+part 'commands/arabic_clauses.dart';
+part 'commands/arabic_demonstratives.dart';
+part 'commands/arabic_quantifiers.dart';
+part 'commands/classical_layer.dart';
+part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
 part 'commands/concordance.dart';
@@ -51,6 +62,7 @@ part 'commands/browse.dart';
 part 'commands/editorial.dart';
 part 'commands/text_commands.dart';
 part 'commands/study_commands.dart';
+part 'commands/learning_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -175,7 +187,12 @@ const _markModelParam = Param(
   fallback: 'yes',
 );
 
-final List<Command> commands = [..._textCommands, ..._studyCommands, ..._inspectionCommands];
+final List<Command> commands = [
+  ..._textCommands,
+  ..._studyCommands,
+  ..._inspectionCommands,
+  ..._learningCommands,
+];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
 

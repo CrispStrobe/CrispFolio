@@ -1,0 +1,458 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:test/test.dart';
+
+Pack _pack(
+  String id,
+  String title,
+  String lang,
+  String ref,
+  String text, {
+  String attribution = 'Ed.',
+}) {
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: title,
+      language: lang,
+      licence: Licence.parse('CC-BY-4.0'),
+      attribution: attribution,
+      source: 'test',
+      references: 'numbers',
+    ),
+  );
+  b.passage(ref);
+  final words = text.split(' ');
+  for (var i = 0; i < words.length; i++) {
+    b.token(words[i], after: i + 1 < words.length ? ' ' : '');
+  }
+  return Pack.open(b.build());
+}
+
+void main() {
+  test(
+    'pilot concordance links Arabic, Judaeo-Arabic, Hebrew, Greek and Latin Active Intellect',
+    () {
+      final concordance = TerminologyConcordance();
+      for (final q in const [
+        'العقل الفعّال',
+        'العقل الفعال',
+        'אלעקל אלפעאל',
+        'השכל הפועל',
+        'νοῦς ποιητικός',
+        'intellectus agens',
+      ]) {
+        final hits = concordance.lookup(q);
+        expect(hits.map((c) => c.id), contains('active-intellect'), reason: 'query=$q');
+      }
+    },
+  );
+
+  test(
+    'extractAttestations collects real passage citations with attribution and review status',
+    () {
+      final concordance = TerminologyConcordance();
+      final concept = concordance.lookup('intellectus agens').single;
+      final packs = [
+        _pack(
+          'farabi-ar',
+          'Al-Fārābī',
+          'ar',
+          '1.4',
+          'وهو العقل الفعال الذي يخرج المعقولات',
+          attribution: 'Al-Fārābī ed.',
+        ),
+        _pack(
+          'guide-ja',
+          'Guide (Judaeo-Arabic)',
+          'ar',
+          '2.4',
+          'פי אלעקל אלפעאל ואלנבוה',
+          attribution: 'Munk',
+        ),
+        _pack(
+          'guide-he',
+          'Moreh Nevukhim',
+          'he',
+          '2.4',
+          'והנה השכל הפועל משפיע עליו',
+          attribution: 'Ibn Tibbon',
+        ),
+        _pack(
+          'alex-grc',
+          'Alexander De anima',
+          'grc',
+          '89.1',
+          'ὁ νοῦς ποιητικός ἐστιν αἴτιος',
+          attribution: 'Bruns',
+        ),
+        _pack(
+          'aquinas-la',
+          'De unitate intellectus',
+          'la',
+          '1.2',
+          'Et hic est intellectus agens separatus',
+          attribution: 'Leonine',
+        ),
+      ];
+
+      final found = concordance.extractAttestations(packs, concept);
+      expect(found, hasLength(5));
+      expect(
+        found.map((a) => a.editionId),
+        containsAll(['farabi-ar', 'guide-ja', 'guide-he', 'alex-grc', 'aquinas-la']),
+      );
+      expect(found.every((a) => a.status == TermReviewStatus.candidate), isTrue);
+      expect(found.every((a) => a.attribution.isNotEmpty && a.licence == 'CC-BY-4.0'), isTrue);
+
+      for (final a in found) {
+        concordance.addAttestation(a);
+      }
+      final roundTrip = TerminologyConcordance.fromJson(concordance.toJson());
+      expect(roundTrip.attestationsFor('active-intellect'), hasLength(5));
+      expect(roundTrip.attestationsFor('active-intellect', language: 'la').single.ref, '1.2');
+    },
+  );
+
+  test('real jrb tags preserve source script and rank direct spelling over conversion', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('intellectus agens').single;
+    final result = terms.extractAttestations([
+      _pack('guide', 'Guide', 'jrb-Hebr', '2.4', 'פי אלעקל אלפעאל ואלנבוה'),
+    ], concept).single;
+    expect(result.language, 'jrb-Hebr');
+    expect(result.matchedForm, 'אלעקל אלפעאל');
+    expect(result.note, isEmpty);
+    terms.addAttestation(result);
+    expect(terms.attestationsFor(concept.id, language: 'jrb'), [result]);
+    expect(terms.attestationsFor(concept.id, language: 'ar'), isEmpty);
+  });
+
+  test('unlisted script variants are candidates and retain their actual source spelling', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('causa prima').single;
+    final result = terms.extractAttestations([
+      _pack('cause', 'Cause', 'jrb', '7', 'אלסבב אלאול'),
+    ], concept).single;
+    expect(result.matchedForm, 'אלסבב אלאול');
+    expect(result.status, TermReviewStatus.candidate);
+    expect(result.note, contains('script key'));
+  });
+
+  test('match whole words and keep late pointed forms in their source excerpt', () {
+    final terms = TerminologyConcordance();
+    final concept = terms.lookup('intellectus agens').single;
+    const source = 'Intelléctus  AGĒNS';
+    final passage = "${'📚 scholium ' * 60}($source), ${'de anima ' * 60}";
+    final matches = terms.extractAttestations([
+      _pack('prefix', 'A', 'lat', '1', 'praeintellectus agens'),
+      _pack('suffix', 'B', 'la', '2', 'intellectus agensque'),
+      _pack('stop', 'C', 'la', '3', 'Intellectus. Agens'),
+      _pack('actual', 'D', 'la', '4', passage),
+    ], concept);
+    final hit = matches.single;
+    expect(hit.editionId, 'actual');
+    expect(hit.matchedForm, source);
+    expect(hit.passageExcerpt, contains(source));
+    expect(hit.passageExcerpt, startsWith('…'));
+    expect(hit.passageExcerpt, endsWith('…'));
+    expect(hit.passageExcerpt.runes, isNot(contains(0xfffd)));
+    expect(hit.passageExcerpt.length, lessThanOrEqualTo(242));
+  });
+
+  test('expanded SCH-03 lexicon covers 24 concepts across Arabic, Hebrew, Greek and Latin', () {
+    final concordance = TerminologyConcordance();
+    expect(concordance.concepts.length, greaterThanOrEqualTo(24));
+    expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+    for (final c in concordance.concepts) {
+      expect(c.expressions.length, greaterThanOrEqualTo(4), reason: 'Concept ${c.id}');
+    }
+
+    final checks = <String, String>{
+      'واجب الوجود': 'necessary-existent',
+      'מחויב המציאות': 'necessary-existent',
+      'necesse esse': 'necessary-existent',
+      'possibile esse': 'possible-existent',
+      'esse': 'being-existence',
+      'המציאות': 'being-existence',
+      'quidditas': 'essence-quiddity',
+      'الماهية': 'essence-quiddity',
+      'οὐσία': 'substance',
+      'الجوهر': 'substance',
+      'accidens': 'accident',
+      'πρώτη ὕλη': 'prime-matter',
+      'unitas': 'unity-oneness',
+      'האחדות': 'unity-oneness',
+      'philosophia prima': 'first-philosophy',
+      'الفلسفة الأولى': 'first-philosophy',
+      'εἶδος': 'form-hylomorphism',
+      'forma substantialis': 'form-hylomorphism',
+      'ἐνέργεια': 'actuality-entelechy',
+      'بالفعل': 'actuality-entelechy',
+      'δύναμις': 'potentiality',
+      'בכח': 'potentiality',
+      'causa finalis': 'final-cause',
+      'العلة الغائية': 'final-cause',
+      'causa efficiens': 'efficient-cause',
+      'ἀπόδειξις': 'demonstration-proof',
+      'برهان': 'demonstration-proof',
+      'מופת': 'demonstration-proof',
+      'συλλογισμός': 'syllogism',
+      'قياس': 'syllogism',
+      'ψυχή': 'soul-psyche',
+      'النفس الناطقة': 'rational-soul',
+      'הנפש המדברת': 'rational-soul',
+      'فيض': 'emanation-overflow',
+      'שפע': 'emanation-overflow',
+      'aeternitas mundi': 'eternity-of-world',
+      'قدم العالم': 'eternity-of-world',
+      'קדמות העולם': 'eternity-of-world',
+      'attributa divina': 'divine-attributes',
+      'صفات الله': 'divine-attributes',
+    };
+    for (final MapEntry(key: query, value: id) in checks.entries) {
+      expect(
+        concordance.lookup(query).map((c) => c.id),
+        contains(id),
+        reason: 'Expected $id for $query',
+      );
+    }
+  });
+  test('all-language SCH-03 registry covers 30 concepts across 11 languages and scripts', () {
+    final concordance = TerminologyConcordance();
+    expect(concordance.concepts.length, greaterThanOrEqualTo(30));
+    expect(
+      concordance.languages,
+      containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+    );
+    expect(
+      concordance.domains,
+      containsAll(['Epistemology', 'Ethics', 'Logic', 'Metaphysics', 'Psychology']),
+    );
+    var sanskritCount = 0;
+    for (final c in concordance.concepts) {
+      final langs = {for (final e in c.expressions) e.language};
+      expect(
+        langs,
+        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
+        reason: 'Concept ${c.id} missing one of the 9 core language families',
+      );
+      expect(
+        c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+        isTrue,
+        reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
+      );
+      if (langs.contains('sa')) sanskritCount++;
+    }
+    expect(sanskritCount, greaterThanOrEqualTo(26));
+
+    // Lookup works across Persian, Syriac, Sanskrit, English, German, French,
+    // scholarly transliteration (with or without diacritics), and canonical concept IDs.
+    final multiChecks = <String, String>{
+      // Persian
+      'عقل فعال': 'active-intellect',
+      'واجب‌الوجود': 'necessary-existent',
+      'حقیقت': 'truth-aletheia',
+      'فضیلت': 'virtue-arete',
+      'سعادت': 'happiness-eudaimonia',
+      // Classical Syriac
+      'ܗܘܢܐ ܥܒܘܕܐ': 'active-intellect',
+      'ܐܘܣܝܐ': 'substance',
+      'ܫܪܪܐ': 'truth-aletheia',
+      'ܡܝܬܪܘܬܐ': 'virtue-arete',
+      'ܟܐܢܘܬܐ': 'justice-dikaiosyne',
+      // Sanskrit (Devanagari & IAST / folded transliteration)
+      'आत्मन्': 'soul-psyche',
+      'atman': 'soul-psyche',
+      'सत्य': 'truth-aletheia',
+      'satya': 'truth-aletheia',
+      'धर्म': 'justice-dikaiosyne',
+      'dharma': 'justice-dikaiosyne',
+      'द्रव्य': 'substance',
+      'प्रमाण': 'demonstration-proof',
+      // English, German, French
+      'necessary being': 'necessary-existent',
+      'Notwendig Seiendes': 'necessary-existent',
+      'être nécessaire': 'necessary-existent',
+      'Tätiger Intellekt': 'active-intellect',
+      'intellect agent': 'active-intellect',
+      'Glückseligkeit': 'happiness-eudaimonia',
+      'libre arbitre': 'free-will-choice',
+      'Willensfreiheit': 'free-will-choice',
+      // Transliterations & concept IDs
+      'wajib al-wujud': 'necessary-existent',
+      'active-intellect': 'active-intellect',
+      'eudaimonia': 'happiness-eudaimonia',
+      'aletheia': 'truth-aletheia',
+    };
+    for (final MapEntry(key: query, value: id) in multiChecks.entries) {
+      expect(
+        concordance.lookup(query).map((c) => c.id),
+        contains(id),
+        reason: 'Expected $id for $query',
+      );
+    }
+  });
+
+  test('conceptsInPassage and conceptsForWord detect concepts in reader passages and tokens', () {
+    final concordance = TerminologyConcordance();
+
+    final dePack = _pack(
+      'kant-de',
+      'Kritik',
+      'de',
+      '1',
+      'Die Tugend und die Glückseligkeit stehen unter der Willensfreiheit.',
+    );
+    final deHits = concordance.conceptsInPassage(dePack, 0);
+    expect(
+      deHits.map((h) => h.concept.id),
+      containsAll(['virtue-arete', 'happiness-eudaimonia', 'free-will-choice']),
+    );
+    expect(deHits.first.start, lessThan(deHits.last.start));
+
+    final saPack = _pack('upanishad-sa', 'Upaniṣad', 'sa', '1', 'सत्य धर्म तथा आत्मन्');
+    final saHits = concordance.conceptsInPassage(saPack, 0);
+    expect(
+      saHits.map((h) => h.concept.id),
+      containsAll(['truth-aletheia', 'justice-dikaiosyne', 'soul-psyche']),
+    );
+
+    final grcWordHits = concordance.conceptsForWord('ἀληθείας', 'grc', lemma: 'ἀλήθεια');
+    expect(grcWordHits.map((c) => c.id), contains('truth-aletheia'));
+
+    final faWordHits = concordance.conceptsForWord('سعادت', 'fa');
+    expect(faWordHits.map((c) => c.id), contains('happiness-eudaimonia'));
+
+    final sycWordHits = concordance.conceptsForWord('ܫܪܪܐ', 'syc');
+    expect(sycWordHits.map((c) => c.id), contains('truth-aletheia'));
+  });
+
+  test(
+    'registry scales to 50 concepts with loci, lemma-aware detection, and compareTerminology',
+    () {
+      final concordance = TerminologyConcordance();
+      expect(concordance.concepts.length, greaterThanOrEqualTo(50));
+      expect(
+        concordance.domains,
+        containsAll([
+          'Epistemology',
+          'Ethics',
+          'Logic',
+          'Metaphysics',
+          'Natural Philosophy',
+          'Philosophical Theology',
+          'Psychology',
+        ]),
+      );
+      expect(concordance.lookup('prakriti').map((c) => c.id), contains('nature-physis'));
+      expect(concordance.lookup('השגחה').map((c) => c.id), contains('providence-pronoia'));
+      expect(
+        concordance.lookup('Einbildungskraft').map((c) => c.id),
+        contains('imagination-phantasia'),
+      );
+      final nature = concordance.lookup('nature-physis').single;
+      expect(nature.loci, contains('Aristotle, Phys. II.1'));
+
+      // Lemma-aware passage detection picks up inflected forms absent from surface variants.
+      final grcB =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-grc',
+                title: 'Physica',
+                language: 'grc',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Bekker',
+                source: 'test',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('ἀληθείας', after: ' ')
+            ..token('καὶ', after: ' ')
+            ..token('κινήσεσι')
+            ..layer('lemma', ['ἀλήθεια', 'καί', 'κίνησις']);
+      final grcPack = Pack.open(grcB.build());
+
+      final hits = concordance.conceptsInPassage(grcPack, 0);
+      expect(hits.map((h) => h.concept.id), containsAll(['truth-aletheia', 'motion-kinesis']));
+      final motionHit = hits.firstWhere((h) => h.concept.id == 'motion-kinesis');
+      expect(motionHit.matchedForm, 'κινήσεσι');
+      expect(motionHit.viaLemma, isTrue);
+
+      // Cross-edition terminology comparison: matches Bewegung for κινήσεσι, flags missing Wahrheit.
+      final dePack = _pack('phys-de', 'Physik', 'de', '1', 'Von der Bewegung in der Welt');
+      final comp = concordance.compareTerminology(grcPack, dePack);
+      expect(comp, hasLength(2));
+      final motionComp = comp.firstWhere((c) => c.conceptId == 'motion-kinesis');
+      expect(motionComp.matched, isTrue);
+      expect(motionComp.sourceForm, 'κινήσεσι');
+      expect(motionComp.targetForm, 'Bewegung');
+      expect(motionComp.sourceViaLemma, isTrue);
+
+      final truthComp = comp.firstWhere((c) => c.conceptId == 'truth-aletheia');
+      expect(truthComp.matched, isFalse);
+      expect(truthComp.targetForm, isEmpty);
+
+      // TSV comparison export includes matched and unmatched rows cleanly.
+      final compTsv = exportComparisonTsv(comp);
+      expect(compTsv, contains('ref\tconcept_id\tconcept\tdomain\tstatus'));
+      expect(compTsv, contains('motion-kinesis'));
+      expect(compTsv, contains('\tmatched\t'));
+      expect(compTsv, contains('\tunmatched\t'));
+    },
+  );
+
+  test(
+    'registry scales to 80 concepts across 11 languages with lossless TSV/JSON glossary I/O',
+    () {
+      final concordance = TerminologyConcordance();
+      expect(concordance.concepts.length, greaterThanOrEqualTo(80));
+      expect(concordance.concepts.map((c) => c.id).toSet().length, concordance.concepts.length);
+      for (final c in concordance.concepts) {
+        final langs = {for (final e in c.expressions) e.language};
+        expect(
+          langs,
+          containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'en', 'de', 'fr']),
+          reason: 'Concept ${c.id} missing core language',
+        );
+        expect(
+          c.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+          isTrue,
+          reason: 'Concept ${c.id} missing Judaeo-Arabic (ar/Hebr)',
+        );
+      }
+
+      // Spot-check newly added concepts across traditions.
+      expect(
+        concordance.lookup('haecceitas').map((c) => c.id),
+        contains('individuation-haecceitas'),
+      );
+      expect(concordance.lookup('التشكيك').map((c) => c.id), contains('analogy-analogia'));
+      expect(concordance.lookup('שיתוף').map((c) => c.id), contains('participation-methexis'));
+      expect(
+        concordance.lookup('Besonnenheit').map((c) => c.id),
+        contains('temperance-sophrosyne'),
+      );
+      expect(concordance.lookup('shunyata').map((c) => c.id), contains('void-kenon'));
+      expect(concordance.lookup('amritatva').map((c) => c.id), contains('immortality-athanasia'));
+
+      // TSV round-trip preserves concept IDs, scripts, variants, and loci.
+      final sample = concordance.concepts.take(5).toList();
+      final tsv = exportTermsTsv(sample);
+      final fromTsv = parseTermsAuto(tsv);
+      expect(fromTsv, hasLength(sample.length));
+      expect(fromTsv.first.id, sample.first.id);
+      expect(
+        fromTsv.first.expressions.any((e) => e.language == 'ar' && e.script == 'Hebr'),
+        isTrue,
+      );
+
+      // JSON round-trip preserves full fidelity including transliterations & loci.
+      final jsonText = exportTermsJson(concordance.concepts.skip(70).toList());
+      final fromJson = parseTermsAuto(jsonText);
+      expect(fromJson, hasLength(concordance.concepts.length - 70));
+      expect(fromJson.last.id, 'immortality-athanasia');
+      expect(fromJson.last.loci, contains('Plato, Phaedo'));
+    },
+  );
+}

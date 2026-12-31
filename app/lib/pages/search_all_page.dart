@@ -12,8 +12,10 @@ import '../parts/hits.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'lexicon_page.dart';
+import 'bilingual_concordance_page.dart';
 import 'meaning_page.dart';
 import 'search_page.dart';
+import 'terminology_page.dart';
 import '../parts/typed.dart';
 
 /// What a search in all texts found.
@@ -79,12 +81,14 @@ class _SearchAllPageState extends State<SearchAllPage> {
 
   List<PackInfo> _texts(Shelf shelf) => switch (widget.books) {
     null => shelf.packs.where(isText).toList(),
-    final books => [for (final id in books.ids) ...shelf.packs.where((p) => p.id == id)],
+    final books => [for (final id in books.ids) ?shelf.packById(id)],
   };
 
   static Future<_Found> _search(Shelf shelf, Query query, List<PackInfo> from) async {
     final texts = <(Pack, List<Hit>)>[], nothing = <String>[], skipped = <String>[];
-    for (final info in from) {
+    for (var i = 0; i < from.length; i++) {
+      if (i > 0) await Future<void>.delayed(Duration.zero);
+      final info = from[i];
       final pack = await shelf.open(info.id);
       if (query.layers.any((l) => !pack.queryLayers.contains(l))) {
         skipped.add(info.shownTitle);
@@ -118,7 +122,7 @@ class _SearchAllPageState extends State<SearchAllPage> {
             textDirection: direction,
             textInputAction: TextInputAction.search,
             onSubmitted: (_) => _run(),
-            style: readingStyle(context, 'grc', 19).copyWith(height: 1.3),
+            style: readingStyle(context, 'grc', 19, typed: true).copyWith(height: 1.3),
             decoration: InputDecoration(
               labelText: widget.books == null ? tr('Search in all your texts') : tr('Search'),
               errorText: _error,
@@ -191,6 +195,24 @@ class _SearchAllPageState extends State<SearchAllPage> {
             onTap: () =>
                 Navigator.of(context)
                     .push(MaterialPageRoute<void>(builder: (_) => const MeaningPage())),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.compare_arrows),
+            title: Text(tr('Bilingual concordance')),
+            subtitle: Text(tr('Search stored word links across installed editions.')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const LibraryConcordancePage())),
+          ),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const Icon(Icons.translate_outlined),
+            title: Text(tr('Terminology concordance')),
+            subtitle: Text(tr('Browse multilingual concepts and attributed passage matches.')),
+            onTap: () =>
+                Navigator.of(context)
+                    .push(MaterialPageRoute<void>(builder: (_) => const TerminologyPage())),
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,

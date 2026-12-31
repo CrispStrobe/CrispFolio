@@ -3,18 +3,25 @@
 library;
 
 export 'package:folio_translate/folio_translate.dart' show WordMatching;
+
 export 'src/aids.dart';
 export 'src/align_benchmark.dart';
+export 'src/alignment_calibration.dart';
+export 'src/ugarit_benchmark.dart';
 export 'src/analysis.dart';
+export 'src/arabic_principal.dart';
 export 'src/arabic_typing/latin_arabic.dart';
 export 'src/font_rules/rule_marker.dart';
 export 'src/cancel.dart';
 export 'src/commands.dart';
 export 'src/contribution.dart';
+export 'src/compact_lexical_assets.dart';
+export 'src/compact_lexical_examples.dart';
 export 'src/corpus.dart';
 export 'src/corrections.dart';
 export 'src/crisp_nlp.dart';
 export 'src/download.dart';
+export 'src/edition_switch.dart';
 export 'src/evaluate_translation.dart';
 export 'src/export.dart';
 export 'src/guide.dart';
@@ -40,3 +47,8 @@ export 'src/version.dart';
 export 'src/whole_texts.dart' show Listener, machinesFor, placesOf;
 export 'src/parallel_navigation.dart';
 export 'src/parallel_history.dart';
+export 'src/parallel_refinement.dart';
+
+export 'src/library_concordance.dart';
+
+export 'src/parallel_scroll.dart';

@@ -52,6 +52,7 @@ Json inspectWords(String language, String text, {bool mixedText = false}) {
   if (words.isEmpty) throw UserError('Enter one or more words.');
   return {
     'language': code,
+    if (code == 'la') 'analysis': shared.analyzeLatin(text).toJson(),
     'text': text,
     'transliteration': ?transliterate(text, code),
     'words': [
@@ -109,6 +110,16 @@ final _inspectionCommands = [
             if (m['root'] != null) 'possible root ${m['root']}',
           ],
         ].join('   '),
+      if (r['analysis'] case final Json analysis)
+        for (final token in _list(analysis, 'tokens'))
+          for (final reading in _list(token, 'readings'))
+            [
+              token['text'],
+              reading['lemma'],
+              reading['pos'],
+              reading['features'],
+              reading['form'],
+            ].join('   '),
       if (r['metre'] case final Json scan) _showMetre(scan),
     ].join('\n'),
   ),

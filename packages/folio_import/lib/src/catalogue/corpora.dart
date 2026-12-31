@@ -1,5 +1,40 @@
 part of '../catalogue.dart';
 
+// Built by tool/arabic_tatoeba.dart from the credited snapshot at this
+// revision, so phones never have to fetch whole weekly language exports.
+const _arabicTatoebaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/'
+    'f6386aedea224dd6841c7654f9348eeb32c6523b/packs';
+
+CatalogueEntry _arabicTatoeba(String language, String name, num size, int count) =>
+    CatalogueEntry.made(
+      size,
+      () => PackInfo(
+        id: 'tatoeba-ar-$language',
+        title: 'Tatoeba Arabic and $name',
+        edition: 'Tatoeba linked Arabic and $name sentences',
+        language: 'ar',
+        licence: Licence.parse('CC-BY-2.0-FR'),
+        attribution:
+            'Tatoeba contributors, CC BY 2.0 FR or CC0 1.0 per sentence, https://tatoeba.org',
+        source: 'https://tatoeba.org/en/downloads',
+        revision: '2026-12-26',
+        notes: [
+          '$count direct links, one $name translation per Arabic sentence. Text unchanged.',
+          'Community contributions. Sentences and links may contain errors.',
+          'Individual credits and terms are in the Tatoeba annotations.',
+          'https://creativecommons.org/licenses/by/2.0/fr/',
+          'https://creativecommons.org/publicdomain/zero/1.0/',
+        ],
+      ),
+      madeAt: _arabicTatoebaPacks,
+      madeSha256: switch (language) {
+        'de' => 'a8fac816a597e7d3d57a3f05ac816a31bb67aa780f9783e4e5f19d9f7bd173cd',
+        'en' => '00e4b487f4a79b628baaf02e359ddacd66b0f4cdbe8b8217ce8ab6aeda39ca19',
+        _ => throw ArgumentError.value(language),
+      },
+    );
+
 const _iahltKnessetRepo = 'IAHLT/UD_Hebrew-IAHLTKnesset';
 const _iahltKnessetRevision = '604cb05eacc95e2fc83a5b7b888815f22953b829';
 
@@ -56,13 +91,15 @@ final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
     ],
   ),
   (info, fetch) async {
-    const base = 'https://downloads.tatoeba.org/exports/per_language';
+    const exports = 'https://downloads.tatoeba.org/exports';
+    const base = '$exports/per_language';
     final files = await Future.wait([
-      fetch.bytes(Uri.parse('$base/eng/eng_sentences.tsv.bz2')),
-      fetch.bytes(Uri.parse('$base/deu/deu_sentences.tsv.bz2')),
+      fetch.bytes(Uri.parse('$base/eng/eng_sentences_detailed.tsv.bz2')),
+      fetch.bytes(Uri.parse('$base/deu/deu_sentences_detailed.tsv.bz2')),
       fetch.bytes(Uri.parse('$base/deu/deu-eng_links.tsv.bz2')),
+      fetch.bytes(Uri.parse('$exports/sentences_CC0.tsv.bz2')),
     ]);
-    final [english, german, links] = [
+    final [english, german, links, cc0] = [
       for (final file in files) utf8.decode(BZip2Decoder().decodeBytes(file)),
     ];
     return importTatoeba(
@@ -72,6 +109,8 @@ final CatalogueEntry _tatoebaEnDe = CatalogueEntry(
       links: links,
       sourceLanguage: 'en',
       translationLanguage: 'de',
+      cc0SentenceIds: parseTatoebaCc0Ids(cc0),
+      requireAttribution: true,
     );
   },
 );

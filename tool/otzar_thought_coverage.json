@@ -1,0 +1,72 @@
+{
+  "catalogue_articles": 2477,
+  "unique_sefaria_link_targets": 3697,
+  "matched_sefaria_titles": 3670,
+  "unmatched_link_targets": 27,
+  "category_counts": {
+    "Chasidut": 44,
+    "Halakhah": 990,
+    "Jewish Thought": 33,
+    "Kabbalah": 32,
+    "Liturgy": 6,
+    "Midrash": 44,
+    "Mishnah": 834,
+    "Musar": 34,
+    "Reference": 5,
+    "Responsa": 61,
+    "Second Temple": 3,
+    "Talmud": 1055,
+    "Tanakh": 369,
+    "Tosefta": 160
+  },
+  "version_path_counts": {
+    "matched_versions": 6915,
+    "unreconciled": 6467,
+    "exact_remote": 398,
+    "local_registered": 50
+  },
+  "note": "Exact URL path matches, not proof of completeness or rights; catalogue metadata not mirrored.",
+  "dicta_manifest": {
+    "records": 1205,
+    "paired_urls": 1205,
+    "category_counts": {
+      "Responsa": 415,
+      "Halakha and Minhaggim": 205,
+      "Miscellaneous": 65,
+      "Derashot (Homilies)": 49,
+      "Chassidut": 64,
+      "Tanakh and Commentaries": 56,
+      "Kabbala": 18,
+      "Talmud and Commentaries": 252,
+      "Rabbinic Literature": 21,
+      "Jewish Thought and Ethics": 12,
+      "Rambam": 43,
+      "General Topics": 5
+    }
+  },
+  "held": [
+    {
+      "title": "Kav HaYashar",
+      "version": "Kav Hayashar. Frankfurt a.m., 1705",
+      "status": "tiny unidentified excerpt (10 segments, 800 words; empty preface)"
+    },
+    {
+      "title": "Guide for the Perplexed",
+      "version": "Judeo Arabic, Paris, 1856 [jrb]",
+      "status": "stale bulk export excluded; replacement from exact live licensed sections staged separately"
+    }
+  ],
+  "hf_parent_reviewed": "53879f98fbbf37d88e2d05e9874eb2b66d1fc68d",
+  "staged": {
+    "variants": 18,
+    "tier_counts": {
+      "A": 5,
+      "B": 13
+    },
+    "bytes": 12161987,
+    "nonempty_segments": 19779,
+    "reader_passages": 19775,
+    "hebrew_script_words": 1320455,
+    "wiki_pages": 201
+  }
+}

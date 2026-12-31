@@ -1,0 +1,26 @@
+name: Publish independent Hafis OCR
+on:
+  push:
+    branches: [corpus/hafez-rights-ocr-20261228]
+    paths:
+      - '.github/workflows/hafez-ocr-publish.yml'
+      - 'tool/hafez_independent_ocr.json'
+      - 'tool/publish_hafez_ocr.py'
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-hafez-publish
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install 'huggingface_hub==0.36.0'
+      - name: Verify source OCR and publish to the existing dataset
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 tool/publish_hafez_ocr.py --publish

@@ -9,7 +9,7 @@ import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 
-const _fields = ['lex', 'diac', 'root', 'pos', 'gen', 'num', 'cas', 'vox', 'mod'];
+const _fields = ['lex', 'diac', 'root', 'pos', 'gen', 'num', 'cas', 'vox', 'mod', 'per', 'asp'];
 const _clitics = ['prc0', 'prc1', 'prc1.5', 'prc2', 'prc3', 'enc0', 'enc1', 'enc2', 'stt'];
 const _credit =
     'Arabic analyses: Camel Morph MSA v1.0, NYU Abu Dhabi, CC BY 4.0. '

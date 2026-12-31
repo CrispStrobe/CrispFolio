@@ -1,0 +1,1095 @@
+{
+  "checked": "2026-12-28",
+  "source": "https://veteranovis.org/library",
+  "policy": "Per-language TEI source and rights, corrected Greek not independent gold, provisional translations reader only; exact previous bodies reused.",
+  "works": [
+    {
+      "slug": "alexander-de-anima",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "De anima cum Mantissa",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-alexander-de-anima-grc",
+        "title": "Alexander of Aphrodisias, De anima liber cum mantissa (First1KGreek, after Bruns, Supplementum Aristotelicum II.1)",
+        "source_url": "https://github.com/OpenGreekAndLatin/First1KGreek/tree/master/data/tlg0732",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg010.1st1K-grc1.xml and tlg0732.tlg011.1st1K-grc1.xml, based on Alexandri Aphrodisiensis praeter commentaria scripta minora: De anima liber cum mantissa, ed. Ivo Bruns (Supplementum Aristotelicum II.1, Berlin: Reimer, 1887), pp. 1-186, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 48,
+      "bytes": 765266,
+      "sha256": "d8b43cf0bfb744c63ddbe0b565ca93e8ae5dfc48aa41c2992e65a906a9294f23",
+      "metrics": {
+        "sections": 48,
+        "paragraphs": 62,
+        "alignment_sha256": "749ab792f6b9cb5303754aa8751adf84ac406f8a66998a8e08576f80d44ab455",
+        "body_sha256": "babf2fd543a24dc8b6cec31abc2131a6cc21686de7701c10cbd5a9b2b2626860"
+      }
+    },
+    {
+      "slug": "alexander-de-anima",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "De anima cum Mantissa",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-alexander-de-anima-en",
+        "title": "Alexander of Aphrodisias, On the Soul and Mantissa (English translation)",
+        "source_url": "https://archive.org/details/supplementumaris02akad",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Ivo Bruns, Supplementum Aristotelicum II.1, Berlin: Georg Reimer, 1887."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 48,
+      "bytes": 508890,
+      "sha256": "547c2a30d2cbc57765bf1a792eb49061c57d6ecfd2c4cc4e3e68b7685239d9eb",
+      "metrics": {
+        "sections": 48,
+        "paragraphs": 62,
+        "alignment_sha256": "749ab792f6b9cb5303754aa8751adf84ac406f8a66998a8e08576f80d44ab455",
+        "body_sha256": "e743d92545b20a766a6f2bd2466596dc40b8ee56856b42fc1ca7cd6f452c4c52"
+      }
+    },
+    {
+      "slug": "alexander-de-sensu",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In librum De sensu commentarium",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-alexander-de-sensu-grc",
+        "title": "Alexander of Aphrodisias, In librum De sensu commentarium (First1KGreek, after Wendland, CAG III.1)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg007/tlg0732.tlg007.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg007.1st1K-grc1.xml, based on Alexander of Aphrodisias, In librum De sensu commentarium, ed. Paul Wendland (Commentaria in Aristotelem Graeca III.1, Berlin: Reimer, 1901), pp. 1-173, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 72,
+      "bytes": 618155,
+      "sha256": "753b178f75179c5d61881e3170923980059f932cc6174e9980d4a8708c1477d5",
+      "metrics": {
+        "sections": 72,
+        "paragraphs": 297,
+        "alignment_sha256": "3b0f381f53ff59a9a44802a5180304bbedad41b42191db0cd2eb3a4b9ddf8fd8",
+        "body_sha256": "18066add3c9e1c7416632df8dda0c91b7d235963219bbe58382ae0df9077868a"
+      }
+    },
+    {
+      "slug": "alexander-de-sensu",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In librum De sensu commentarium",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-alexander-de-sensu-en",
+        "title": "Alexander of Aphrodisias, Commentary on Aristotle's On Sense and Sensible Objects (English translation)",
+        "source_url": "https://archive.org/details/p1commentariainari03bero",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Paul Wendland (Commentaria in Aristotelem Graeca III.1, Berlin: Reimer, 1901)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 72,
+      "bytes": 413787,
+      "sha256": "c3cfd2c8f12a63044b1c2b7d0780a536f461d3503c896d64bbec7630da049dbb",
+      "metrics": {
+        "sections": 72,
+        "paragraphs": 297,
+        "alignment_sha256": "3b0f381f53ff59a9a44802a5180304bbedad41b42191db0cd2eb3a4b9ddf8fd8",
+        "body_sha256": "eaf9e21c9b2fd6e7c703e1c496a89a6faaba2d72c5f9d11e8f00f0e3fc0666e1"
+      }
+    },
+    {
+      "slug": "alexander-in-metaphysica",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-alexander-in-metaphysica-grc",
+        "title": "Alexander of Aphrodisias, In Metaphysica commentaria (First1KGreek, after Hayduck, CAG I)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg004/tlg0732.tlg004.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg004.1st1K-grc1.xml, based on Alexander of Aphrodisias, In Aristotelis Metaphysica commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca I, Berlin: Reimer, 1891), pp. 1-439, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 325,
+      "bytes": 1987564,
+      "sha256": "d4505127a1f0c971e33b01a8d4ad8e06e576dacaf1400c1631947ce1de0e25bc",
+      "metrics": {
+        "sections": 325,
+        "paragraphs": 653,
+        "alignment_sha256": "4cb122f5e326ee92dc27f0b1a9101ad74e2aaea867acbaf0de279a764e8269e0",
+        "body_sha256": "1ff3e9c4d82d4767748bb6938bf2b54f3ab4796986eb19b47cba0b61c809e311"
+      }
+    },
+    {
+      "slug": "alexander-in-metaphysica",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-alexander-in-metaphysica-en",
+        "title": "Alexander of Aphrodisias, On Aristotle's Metaphysics I–V (English translation)",
+        "source_url": "https://archive.org/details/commentariaina01akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca I, Berlin: Georg Reimer, 1891."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 325,
+      "bytes": 1379103,
+      "sha256": "3681a46a598fa200e74c76f4822c3bbf32e1df742797c36c75fedcbd954647e6",
+      "metrics": {
+        "sections": 325,
+        "paragraphs": 653,
+        "alignment_sha256": "4cb122f5e326ee92dc27f0b1a9101ad74e2aaea867acbaf0de279a764e8269e0",
+        "body_sha256": "88c3061ab86e01f3da916035cf7349e236f903d339a3daa15b3c89c7d9d3aec2"
+      }
+    },
+    {
+      "slug": "alexander-in-meteorologica",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In Aristotelis Meteorologicorum libros commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-alexander-in-meteorologica-grc",
+        "title": "Alexander of Aphrodisias, In Aristotelis Meteorologicorum libros commentaria (First1KGreek, after Hayduck, CAG III.2)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg008/tlg0732.tlg008.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg008.1st1K-grc1.xml, based on Alexander of Aphrodisias, In Aristotelis Meteorologicorum libros commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca III.2, Berlin: Reimer, 1899), pp. 1-227, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 95,
+      "bytes": 1022474,
+      "sha256": "973bf7ed29bf7a48cdc41ab153b531c511881e59fd06ef53c696b515060e8c02",
+      "metrics": {
+        "sections": 95,
+        "paragraphs": 273,
+        "alignment_sha256": "2028a251a1e8b48fe4871de3b4b41a2f3791da5594455a8e9eda0e0809c1df0d",
+        "body_sha256": "1dc226028405aa9b1b52c119e4392d2b312139fe43646ddcd07afc7582828871"
+      }
+    },
+    {
+      "slug": "alexander-in-meteorologica",
+      "author": "Alexander of Aphrodisias",
+      "author_id": "alexander-of-aphrodisias",
+      "title": "In Aristotelis Meteorologicorum libros commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-alexander-in-meteorologica-en",
+        "title": "Alexander of Aphrodisias, Commentary on Aristotle's Meteorology (English translation)",
+        "source_url": "https://archive.org/details/commentariaina03pt2akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca III.2, Berlin: Georg Reimer, 1899."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 95,
+      "bytes": 650111,
+      "sha256": "380ccc1aa14bb581a65ad2e21aebbb14a634c75b34c54f58b002e0bdb108b5ff",
+      "metrics": {
+        "sections": 95,
+        "paragraphs": 273,
+        "alignment_sha256": "2028a251a1e8b48fe4871de3b4b41a2f3791da5594455a8e9eda0e0809c1df0d",
+        "body_sha256": "3c25aa79754e0ee6558db8a600b888f444d6cc437630f3eddcd3cecb691e3644"
+      }
+    },
+    {
+      "slug": "ammonius-de-interpretatione",
+      "author": "Ammonius Hermiae",
+      "author_id": "ammonius-hermiae",
+      "title": "In Aristotelis De interpretatione commentarius",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-ammonius-de-interpretatione-grc",
+        "title": "Ammonius, In Aristotelis De interpretatione commentarius (First1KGreek, after Busse, CAG IV.5)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4016/tlg003/tlg4016.tlg003.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4016.tlg003.1st1K-grc1.xml, based on Ammonius, In Aristotelis De interpretatione commentarius, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.5, Berlin: Reimer, 1897), pp. 1-272, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 66,
+      "bytes": 1209946,
+      "sha256": "a6c22aa153c33928cfb9ea2ed7988ef5e08c494ebfff13ebb6486f6afb3e04d5",
+      "metrics": {
+        "sections": 66,
+        "paragraphs": 326,
+        "alignment_sha256": "ed1e2a300f88a73a08410c338636647db8cc682c8ec762e2086a531953cff63d",
+        "body_sha256": "ef1642c63b03970cf03a1e4ebbd57e7490e38307841d60b9210905ebf4f8447f"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/ammonius-hermiae/works/ammonius-de-interpretatione/vetera-novis/grc-tei.xml",
+        "bytes": 1209946,
+        "sha256": "6a6ea09eca820e77ac58982186e00922c6d7e29a0c3cbaa620fecc107fe29b5d"
+      }
+    },
+    {
+      "slug": "ammonius-de-interpretatione",
+      "author": "Ammonius Hermiae",
+      "author_id": "ammonius-hermiae",
+      "title": "In Aristotelis De interpretatione commentarius",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-ammonius-de-interpretatione-en",
+        "title": "Commentary on Aristotle's On Interpretation (English translation)",
+        "source_url": "https://archive.org/details/commentariainari04akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.5, Berlin: Reimer, 1897)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 66,
+      "bytes": 769221,
+      "sha256": "4db17f3c985c21eb4dc9a507256d23399a982be4188c2b7f08b9d2896cffb82d",
+      "metrics": {
+        "sections": 66,
+        "paragraphs": 326,
+        "alignment_sha256": "ed1e2a300f88a73a08410c338636647db8cc682c8ec762e2086a531953cff63d",
+        "body_sha256": "e8750d6955fb7e4da51608a1c1ab8e2f94f06eeb99988afc3d577dd7f5f4c16d"
+      }
+    },
+    {
+      "slug": "ammonius-in-categorias",
+      "author": "Ammonius Hermiae",
+      "author_id": "ammonius-hermiae",
+      "title": "In Aristotelis Categorias commentarius",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-ammonius-in-categorias-grc",
+        "title": "Ammonius, In Aristotelis Categorias commentarius (First1KGreek, after Busse, CAG IV.4)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4016/tlg002/tlg4016.tlg002.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4016.tlg002.1st1K-grc1.xml, based on Ammonius, In Aristotelis Categorias commentarius, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.4, Berlin: Reimer, 1895), pp. 1-106, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 200,
+      "bytes": 400647,
+      "sha256": "046c511937a7f6ff2c8e85faa9852fa61b2638210b7a24d6bbb1e7e96be30ff0",
+      "metrics": {
+        "sections": 200,
+        "paragraphs": 441,
+        "alignment_sha256": "5a1565f1d11819a6eb5b5b0d3ace5237a634517646cc7160be97bea673b7ead7",
+        "body_sha256": "fe05bcd15e763fd2ead87f21dedeeaacc5550dfae6f31facdc1da854c0dada5b"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/ammonius-hermiae/works/ammonius-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 400647,
+        "sha256": "5f23483bf2098519af28a324579e7b85d33b3484991a439de5e0b09c0e2fdc8a"
+      }
+    },
+    {
+      "slug": "ammonius-in-categorias",
+      "author": "Ammonius Hermiae",
+      "author_id": "ammonius-hermiae",
+      "title": "In Aristotelis Categorias commentarius",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-ammonius-in-categorias-en",
+        "title": "Ammonius, Commentary on Aristotle's Categories (English translation)",
+        "source_url": "https://archive.org/details/commentariainari04akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.4, Berlin: Reimer, 1895)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 200,
+      "bytes": 277389,
+      "sha256": "271f88284b44f5e51c3c7ec444f55559a77cf3f5f28b7ddb51260e46cc35ee83",
+      "metrics": {
+        "sections": 200,
+        "paragraphs": 441,
+        "alignment_sha256": "5a1565f1d11819a6eb5b5b0d3ace5237a634517646cc7160be97bea673b7ead7",
+        "body_sha256": "cc0de75b377cc9815d6768c52fe776dc463ff3af7c62e7a8f527d2a8c119bc6b"
+      }
+    },
+    {
+      "slug": "asclepius-in-metaphysica",
+      "author": "Asclepius of Tralles",
+      "author_id": "asclepius-of-tralles",
+      "title": "In Aristotelis Metaphysicorum libros I–VII commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-asclepius-in-metaphysica-grc",
+        "title": "Asclepius, In Metaphysicorum libros A–Z commentaria (First1KGreek, after Hayduck, CAG VI.2)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4018/tlg001/tlg4018.tlg001.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4018.tlg001.1st1K-grc1.xml, based on Asclepius, In Aristotelis Metaphysicorum libros A–Z commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca VI.2, Berlin: Reimer, 1888), pp. 1-452, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 555,
+      "bytes": 2313830,
+      "sha256": "ac1408e1d2f5c1ddb5c0557343cca7c1a29eb3203908f6f31182799c8fe2eb09",
+      "metrics": {
+        "sections": 555,
+        "paragraphs": 1146,
+        "alignment_sha256": "3c940a930d305758c2301e1977e9a0e6c0f4bdcc00479ff50614e2147f70212a",
+        "body_sha256": "4c2fe2f091b661fb026e09b4bd499e07c7ffd46c0dac290941fadfb2afaff0f2"
+      }
+    },
+    {
+      "slug": "asclepius-in-metaphysica",
+      "author": "Asclepius of Tralles",
+      "author_id": "asclepius-of-tralles",
+      "title": "In Aristotelis Metaphysicorum libros I–VII commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-asclepius-in-metaphysica-en",
+        "title": "Asclepius of Tralles, On Aristotle's Metaphysics I–VII (English translation)",
+        "source_url": "https://archive.org/details/commentariaina06pt12akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca VI.2, Berlin: Georg Reimer, 1888."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 555,
+      "bytes": 1575977,
+      "sha256": "dbaba156b7d421e5fdbb26c7b5ed71cb1f48d223e4632cdb7ea9c074b921bcbb",
+      "metrics": {
+        "sections": 555,
+        "paragraphs": 1146,
+        "alignment_sha256": "3c940a930d305758c2301e1977e9a0e6c0f4bdcc00479ff50614e2147f70212a",
+        "body_sha256": "30115e31c206ed209e7fac9a8676fde7165852dd6b8db91265ce5ece382c72a4"
+      }
+    },
+    {
+      "slug": "dexippus-in-categorias",
+      "author": "Dexippus",
+      "author_id": "dexippus",
+      "title": "In Aristotelis Categorias dubitationes et solutiones",
+      "language": "grc",
+      "source": {
+        "source_key": "cag-dev-dexippus-in-categorias-grc",
+        "title": "Dexippus, In Aristotelis Categorias dubitationes et solutiones (OpenGreekAndLatin, after Busse, CAG IV.2)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/cag-dev/master/commentaria_04_2.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin cag-dev, commentaria_04_2.xml, based on Dexippus, In Aristotelis Categorias dubitationes et solutiones, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.2, Berlin: Reimer, 1888), pp. 1-71, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 97,
+      "bytes": 310701,
+      "sha256": "dd16912e0193e643a7c58e8fd17a3e90cea85377a66233761ece1d2ff95ed3da",
+      "metrics": {
+        "sections": 97,
+        "paragraphs": 382,
+        "alignment_sha256": "1e836e4a427e3587627d294776382a395209e93b7262247e0d7a7284bb873ca4",
+        "body_sha256": "10251596e1bec5544c416a7042748d409d1ef3c6de2efb07e1d555ea2145195c"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/dexippus/works/dexippus-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 310701,
+        "sha256": "d6f72a2b8389e643069882eea841872f8551f60ce254efcb520ac2cb38a59539"
+      }
+    },
+    {
+      "slug": "dexippus-in-categorias",
+      "author": "Dexippus",
+      "author_id": "dexippus",
+      "title": "In Aristotelis Categorias dubitationes et solutiones",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-dexippus-in-categorias-en",
+        "title": "Dexippus, Questions and Answers on Aristotle's Categories (English translation)",
+        "source_url": "https://archive.org/details/p2dexippiinarist04dexi",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.2, Berlin: Reimer, 1888)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 97,
+      "bytes": 212681,
+      "sha256": "15c9da87e983410c7609a06f2e2b23e380723921bc335b9c3827733d08097c10",
+      "metrics": {
+        "sections": 97,
+        "paragraphs": 382,
+        "alignment_sha256": "1e836e4a427e3587627d294776382a395209e93b7262247e0d7a7284bb873ca4",
+        "body_sha256": "6e9d8af1fc909bfc31fed4a5ff503abeddd45b4dfb5b31288a46b1a526c32b66"
+      }
+    },
+    {
+      "slug": "philoponus-in-de-anima",
+      "author": "John Philoponus",
+      "author_id": "john-philoponus",
+      "title": "In Aristotelis De anima libros commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-philoponus-in-de-anima-grc",
+        "title": "Ioannes Philoponus, In Aristotelis De anima libros commentaria (First1KGreek, after Hayduck, CAG XV)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4015/tlg008/tlg4015.tlg008.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4015.tlg008.1st1K-grc1.xml, based on Ioannis Philoponi in Aristotelis De anima libros commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca XV, Berlin: Reimer, 1897), pp. 1-607, available under CC BY-SA 4.0; corrected against the print, and page 24 supplied from it, by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 656,
+      "bytes": 2993748,
+      "sha256": "e7ebb754a08b1f3e4ad5b6e51560968cf83d8ec2ebac7ddc6f6d69e499d8cd63",
+      "metrics": {
+        "sections": 656,
+        "paragraphs": 1385,
+        "alignment_sha256": "cdbbd41491113452c59d9f4aefe92591fa90257e0c6bb63f83a2dceb6a01f56f",
+        "body_sha256": "1313ca69d6a9db584bb6325259ddb88fdabf01b8fd05ab64e794034a9b18a32f"
+      }
+    },
+    {
+      "slug": "philoponus-in-de-anima",
+      "author": "John Philoponus",
+      "author_id": "john-philoponus",
+      "title": "In Aristotelis De anima libros commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-philoponus-in-de-anima-en",
+        "title": "John Philoponus, Commentary on Aristotle's On the Soul (English translation)",
+        "source_url": "https://archive.org/details/commentariaina15akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca XV, Berlin: Georg Reimer, 1897."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 656,
+      "bytes": 2014162,
+      "sha256": "52a1ffe7fa49306d9ba0a51b76f25e7707862751be18121b8c4116c84d9da66f",
+      "metrics": {
+        "sections": 656,
+        "paragraphs": 1385,
+        "alignment_sha256": "cdbbd41491113452c59d9f4aefe92591fa90257e0c6bb63f83a2dceb6a01f56f",
+        "body_sha256": "39f85afd0170ec4cf67037c13b6f7043a78782c260f6ee000af10d98a5da9e8d"
+      }
+    },
+    {
+      "slug": "porphyry-in-categorias",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "title": "In Aristotelis Categorias expositio per interrogationem et responsionem",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-porphyry-in-categorias-grc",
+        "title": "Porphyry, In Aristotelis Categorias expositio per interrogationem et responsionem (First1KGreek, after Busse, CAG IV.1)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg007/tlg2034.tlg007.opp-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2034.tlg007.opp-grc1.xml, based on Porphyry, In Aristotelis Categorias expositio per interrogationem et responsionem, ed. Adolf Busse (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887), pp. 55-142, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 66,
+      "bytes": 387037,
+      "sha256": "436bee5e041942544db68bd7715314ee14b457779af4da4d7acf3feee9d19ac7",
+      "metrics": {
+        "sections": 66,
+        "paragraphs": 844,
+        "alignment_sha256": "3511648a9a69d4a750718816faa1ba561c995328cd7c9f04c0c34b4ff365a04f",
+        "body_sha256": "af6d869e4bfe355006be92f21b17074a9bb042f974d6b735cca84eefaee283be"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/porphyry/works/porphyry-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 387037,
+        "sha256": "cf20e947cf7e45765bdb8b07b46fd5e81b53883ba9d3875b2e1550a16b876be6"
+      }
+    },
+    {
+      "slug": "porphyry-in-categorias",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "title": "In Aristotelis Categorias expositio per interrogationem et responsionem",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-porphyry-in-categorias-en",
+        "title": "Porphyry, On Aristotle's Categories by Question and Answer (English translation)",
+        "source_url": "https://archive.org/details/p1porphyriiisago04porp",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Adolf Busse (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 66,
+      "bytes": 262928,
+      "sha256": "7077aeb41be43c2993dd9a43f060c77f7f54d485317524cc7bbc681a0430b4c6",
+      "metrics": {
+        "sections": 66,
+        "paragraphs": 844,
+        "alignment_sha256": "3511648a9a69d4a750718816faa1ba561c995328cd7c9f04c0c34b4ff365a04f",
+        "body_sha256": "11884079c619143c9f039b830bf49d50f9c8b276ac9f8e0d9386fe1f394921e8"
+      }
+    },
+    {
+      "slug": "porphyry-isagoge",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "title": "Isagoge",
+      "language": "grc",
+      "source": {
+        "source_key": "ogl-first1k-tlg2034-tlg006-grc",
+        "title": "Porphyry, Isagoge (ed. A. Busse, 1887)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2034/tlg006/tlg2034.tlg006.opp-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2034.tlg006.opp-grc1.xml, based on Adolf Busse, Porphyrii Isagoge et in Aristotelis Categorias commentarium (Commentaria in Aristotelem Graeca IV.1, Berlin: Reimer, 1887), available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 27,
+      "bytes": 73244,
+      "sha256": "2ee0e68e690c74b2a12c4d2297c9868a987039875f9d0cd48f1a1c7909e98916",
+      "metrics": {
+        "sections": 27,
+        "paragraphs": 43,
+        "alignment_sha256": "c4292896822046599fbba88436705bd0cc0a25353b30fc885423970c3ad0fb81",
+        "body_sha256": "2bbe1b06b358143c7d14a01f9e89df9c195f33f8d2eb093ff501698f167c97ae"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/porphyry/works/porphyry-isagoge/vetera-novis/grc-tei.xml",
+        "bytes": 73244,
+        "sha256": "7b13284f7832541ee9602be3e6f813cde5312add534fc45138b8203fb666e457"
+      }
+    },
+    {
+      "slug": "porphyry-isagoge",
+      "author": "Porphyry",
+      "author_id": "porphyry",
+      "title": "Isagoge",
+      "language": "en",
+      "source": {
+        "source_key": "owen-isagoge-en-1853",
+        "title": "The Introduction of Porphyry (O. F. Owen)",
+        "source_url": "https://github.com/johnhboyer-sys/aristotle-reader/tree/6c251a5/sources/isa-owen",
+        "license_code": "public_domain",
+        "license_url": null,
+        "rights_basis": "public_domain_life_70",
+        "attribution_text": "English translation by Octavius Freire Owen, in The Organon, or Logical Treatises, of Aristotle, with the Introduction of Porphyry, vol. II (London: Henry G. Bohn, 1853), pp. 609-633, public domain."
+      },
+      "quality": "historical-human-translation",
+      "sections": 27,
+      "bytes": 48905,
+      "sha256": "b6546c794fd6ed29a422cb2748f271f2029b00ffab107717f2480a6a7d23e215",
+      "metrics": {
+        "sections": 27,
+        "paragraphs": 43,
+        "alignment_sha256": "c4292896822046599fbba88436705bd0cc0a25353b30fc885423970c3ad0fb81",
+        "body_sha256": "35fd0c63b13632edad95ddadfd8e8537d998ac8c7297216bd61fabc91aa8ac1d"
+      }
+    },
+    {
+      "slug": "proclus-in-platonis-cratylum",
+      "author": "Proclus",
+      "author_id": "proclus",
+      "title": "In Platonis Cratylum commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "pasquali-1908-proclus-in-cratylum-grc",
+        "title": "Procli Diadochi in Platonis Cratylum commentaria, ed. Georgius Pasquali, Leipzig: Teubner, 1908",
+        "source_url": "https://archive.org/details/proclidiadochii00pasqgoog",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "public_domain_edition",
+        "attribution_text": "Proclus, In Platonis Cratylum commentaria, from the edition of Giorgio Pasquali (Leipzig: Teubner, 1908), pp. 1-113. Transcription by Vetera Novis (veteranovis.org), CC BY 4.0."
+      },
+      "quality": "digital-edition-review-required",
+      "sections": 185,
+      "bytes": 397091,
+      "sha256": "cd036000275dbdac8e9303b88b55a89784f1f9d0f795f571e4f6f89d2cd3339f",
+      "metrics": {
+        "sections": 185,
+        "paragraphs": 228,
+        "alignment_sha256": "ccacf1b52f1cfac9bca09b7e5a8bc8f065dea848327db42a092755ee5f0d763b",
+        "body_sha256": "8eeaa3190d6a3865265a661c212fabdd72af1c39d5dcfad076cf2de72da541f5"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/proclus/works/proclus-in-platonis-cratylum/vetera-novis/grc-tei.xml",
+        "bytes": 397091,
+        "sha256": "8ef852cc806e8300f3918e536e75e0f2b165a7b55faff65b1c241b747976c1aa"
+      }
+    },
+    {
+      "slug": "proclus-in-platonis-cratylum",
+      "author": "Proclus",
+      "author_id": "proclus",
+      "title": "In Platonis Cratylum commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "taylor-1804-proclus-cratylus-en",
+        "title": "Additional Notes on the Cratylus, from the Manuscript Scholia of Proclus (Thomas Taylor)",
+        "source_url": "https://archive.org/details/vol5worksofplato00plat",
+        "license_code": "public_domain",
+        "license_url": null,
+        "rights_basis": "public_domain_life_70",
+        "attribution_text": "English translation by Thomas Taylor, in The Works of Plato, vol. V (London: R. Wilks, 1804), pp. 641-720, public domain. The words in brackets, which Taylor leaves out, are translated from the Greek by Vetera Novis (veteranovis.org)."
+      },
+      "quality": "historical-human-translation",
+      "sections": 185,
+      "bytes": 285991,
+      "sha256": "855e9b765b8652b04c691fba27f836db7c300a01bd5aae692cec25773510d583",
+      "metrics": {
+        "sections": 185,
+        "paragraphs": 228,
+        "alignment_sha256": "ccacf1b52f1cfac9bca09b7e5a8bc8f065dea848327db42a092755ee5f0d763b",
+        "body_sha256": "2794370e9c0cff318dff3aa535e8592f161c7207334ef54e42b9a1c036a8f2c1"
+      }
+    },
+    {
+      "slug": "pseudo-alexander-in-metaphysica",
+      "author": "Michael of Ephesus",
+      "author_id": "michael-of-ephesus",
+      "title": "In Aristotelis Metaphysicorum libros VI–XIV commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-pseudo-alexander-in-metaphysica-grc",
+        "title": "Pseudo-Alexander (Michael of Ephesus), In Metaphysica commentaria, books E–N (First1KGreek, after Hayduck, CAG I)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg0732/tlg004/tlg0732.tlg004.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg0732.tlg004.1st1K-grc1.xml, based on (Pseudo-)Alexander of Aphrodisias, In Aristotelis Metaphysica commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca I, Berlin: Reimer, 1891), pp. 440-837, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 278,
+      "bytes": 2106977,
+      "sha256": "acfee06bb6caba1ea33503fb51b628da439bdfe9f7cc09aaff631fd145c4df26",
+      "metrics": {
+        "sections": 278,
+        "paragraphs": 595,
+        "alignment_sha256": "65b1f7f156306eb254d5529b48dceb726a2c3ad2e46eb1f074739797c35b685c",
+        "body_sha256": "51390f328be2539cf9774e084b9474a3871e897ed5019b6f9018d93c310eac1c"
+      }
+    },
+    {
+      "slug": "pseudo-alexander-in-metaphysica",
+      "author": "Michael of Ephesus",
+      "author_id": "michael-of-ephesus",
+      "title": "In Aristotelis Metaphysicorum libros VI–XIV commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-pseudo-alexander-in-metaphysica-en",
+        "title": "Michael of Ephesus, On Aristotle's Metaphysics VI–XIV (English translation)",
+        "source_url": "https://archive.org/details/commentariaina01akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca I, Berlin: Georg Reimer, 1891."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 278,
+      "bytes": 1419986,
+      "sha256": "da058d34bd2793cf17bc487e81d5521b1abd835086c0c3eee9609862b260bc26",
+      "metrics": {
+        "sections": 278,
+        "paragraphs": 595,
+        "alignment_sha256": "65b1f7f156306eb254d5529b48dceb726a2c3ad2e46eb1f074739797c35b685c",
+        "body_sha256": "e502176778831cdd0fb71067326670f0312e7c2cc89b29b8c7f0491c8f8fa2b3"
+      }
+    },
+    {
+      "slug": "pseudo-simplicius-in-de-anima",
+      "author": "Pseudo-Simplicius",
+      "author_id": "pseudo-simplicius",
+      "title": "In libros Aristotelis De anima commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-pseudo-simplicius-in-de-anima-grc",
+        "title": "Simplicius [attributed], In libros Aristotelis De anima commentaria (First1KGreek, after Hayduck, CAG XI)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg005/tlg4013.tlg005.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg005.1st1K-grc1.xml, based on Simplicii in libros Aristotelis De anima commentaria, ed. Michael Hayduck (Commentaria in Aristotelem Graeca XI, Berlin: Reimer, 1882), pp. 1-329, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 566,
+      "bytes": 1815108,
+      "sha256": "6fa76b154929c86ea256c3fb5fff49f62587e3cf4ec12750a33a4b4ac8a57a6e",
+      "metrics": {
+        "sections": 566,
+        "paragraphs": 1138,
+        "alignment_sha256": "700a9db94304612fdc1a22dce956af353fe23fe7580b3b6f7c1ba79e206d7235",
+        "body_sha256": "483c9efed7f7b9f9808e2edc1ec79bbd972dccb61f8b6ca86ad4770688c7c4bf"
+      }
+    },
+    {
+      "slug": "pseudo-simplicius-in-de-anima",
+      "author": "Pseudo-Simplicius",
+      "author_id": "pseudo-simplicius",
+      "title": "In libros Aristotelis De anima commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-pseudo-simplicius-in-de-anima-en",
+        "title": "Pseudo-Simplicius, Commentary on Aristotle's On the Soul (English translation)",
+        "source_url": "https://archive.org/details/commentariaina11akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Michael Hayduck, Commentaria in Aristotelem Graeca XI, Berlin: Georg Reimer, 1882."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 566,
+      "bytes": 1303111,
+      "sha256": "28fa69a736389e44bc17bc7e746d6a35cab07b63000aabd5df87cd5c3db6b97b",
+      "metrics": {
+        "sections": 566,
+        "paragraphs": 1138,
+        "alignment_sha256": "700a9db94304612fdc1a22dce956af353fe23fe7580b3b6f7c1ba79e206d7235",
+        "body_sha256": "0320e5c5db051bc23d785ee5317ec468704530de1b59b6d37c4ded16c105d417"
+      }
+    },
+    {
+      "slug": "simplicius-in-categorias",
+      "author": "Simplicius of Cilicia",
+      "author_id": "simplicius-of-cilicia",
+      "title": "In Aristotelis Categorias commentarium",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-simplicius-in-categorias-grc",
+        "title": "Simplicius, In Aristotelis Categorias commentarium (First1KGreek, after Kalbfleisch, CAG VIII)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg003/tlg4013.tlg003.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg003.1st1K-grc1.xml, based on Simplicius, In Aristotelis Categorias commentarium, ed. Karl Kalbfleisch (Commentaria in Aristotelem Graeca VIII, Berlin: Reimer, 1907), pp. 1-438, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 67,
+      "bytes": 2024513,
+      "sha256": "cbfb776f66f326ce8c52d9eda94ebf3e62f90f2c9eb96f05864d68e423a946a1",
+      "metrics": {
+        "sections": 67,
+        "paragraphs": 560,
+        "alignment_sha256": "1d52bc4307e808b586be1263cfe21a12e08eed8d20c3bcd9f55e642beee55e10",
+        "body_sha256": "9bcd506ba21361cfd60c3e43b7cf205948e9da7a30ba89a25b45d01304d1225c"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/simplicius-of-cilicia/works/simplicius-in-categorias/vetera-novis/grc-tei.xml",
+        "bytes": 2024513,
+        "sha256": "d4a31c18238abed8bd4134579c6fa56bf1a6d2f15e4264565f3f693b5b8b3556"
+      }
+    },
+    {
+      "slug": "simplicius-in-categorias",
+      "author": "Simplicius of Cilicia",
+      "author_id": "simplicius-of-cilicia",
+      "title": "In Aristotelis Categorias commentarium",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-simplicius-in-categorias-en",
+        "title": "Simplicius, Commentary on Aristotle's Categories (English translation)",
+        "source_url": "https://archive.org/details/inaristoteliscat08simp",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Karl Kalbfleisch (Commentaria in Aristotelem Graeca VIII, Berlin: Reimer, 1907)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 67,
+      "bytes": 1343023,
+      "sha256": "3865eb3c0d267ec16d6b1905b0465ea11984af4d636fdf442de0a115201ad5c2",
+      "metrics": {
+        "sections": 67,
+        "paragraphs": 560,
+        "alignment_sha256": "1d52bc4307e808b586be1263cfe21a12e08eed8d20c3bcd9f55e642beee55e10",
+        "body_sha256": "627b9f3982713374e715c56c7e44fea7811a39a416d13aa40183b282b7ab6df4"
+      }
+    },
+    {
+      "slug": "simplicius-in-de-caelo",
+      "author": "Simplicius of Cilicia",
+      "author_id": "simplicius-of-cilicia",
+      "title": "In Aristotelis De caelo commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-simplicius-in-de-caelo-grc",
+        "title": "Simplicius, In Aristotelis De caelo commentaria (First1KGreek, after Heiberg, CAG VII)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4013/tlg001/tlg4013.tlg001.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4013.tlg001.1st1K-grc1.xml, based on Simplicii in Aristotelis De caelo commentaria, ed. J. L. Heiberg (Commentaria in Aristotelem Graeca VII, Berlin: Reimer, 1894), pp. 1-731, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 307,
+      "bytes": 3277039,
+      "sha256": "5b0804df2a2b556af0bcf661b4b3650210f2c66370963d3f0e49c535031f7b57",
+      "metrics": {
+        "sections": 307,
+        "paragraphs": 1080,
+        "alignment_sha256": "67a4cae6febc37b51d1cd9a09b7337fd52b12288c1249abab1f496f52482d0ae",
+        "body_sha256": "d25da5eb264270c7d9dbb2871a2c77556982184f85c51bce7baba506c3e20770"
+      }
+    },
+    {
+      "slug": "simplicius-in-de-caelo",
+      "author": "Simplicius of Cilicia",
+      "author_id": "simplicius-of-cilicia",
+      "title": "In Aristotelis De caelo commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-simplicius-in-de-caelo-en",
+        "title": "Simplicius, Commentary on Aristotle's On the Heavens (English translation)",
+        "source_url": "https://archive.org/details/commentariaina07akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of J. L. Heiberg, Commentaria in Aristotelem Graeca VII, Berlin: Georg Reimer, 1894."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 307,
+      "bytes": 2193556,
+      "sha256": "292b7ab995fbd60819975a5fef7dc0e917b41503b114ea42848f642ffa7ad741",
+      "metrics": {
+        "sections": 307,
+        "paragraphs": 1080,
+        "alignment_sha256": "67a4cae6febc37b51d1cd9a09b7337fd52b12288c1249abab1f496f52482d0ae",
+        "body_sha256": "636290c902e4e2c2599d3c7c7f24cb62de8dae52dd9c74fa2f3f45d16d579765"
+      }
+    },
+    {
+      "slug": "syrianus-in-metaphysica",
+      "author": "Syrianus",
+      "author_id": "syrianus",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-syrianus-in-metaphysica-grc",
+        "title": "Syrianus, In Metaphysica commentaria (First1KGreek, after Kroll, CAG VI.1)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg4017/tlg001/tlg4017.tlg001.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg4017.tlg001.1st1K-grc1.xml, based on Syrianus, In Metaphysica commentaria, ed. Wilhelm Kroll (Commentaria in Aristotelem Graeca VI.1, Berlin: Reimer, 1902), pp. 1-195, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 262,
+      "bytes": 1000508,
+      "sha256": "30490132d5fccedb680830f78e77b7497b09d0df4f40334ec7c52e09761b02c7",
+      "metrics": {
+        "sections": 262,
+        "paragraphs": 578,
+        "alignment_sha256": "bb6ec1474f774c498b09282dabb26cd2af6f80e22ff03755268bb57eeef391dc",
+        "body_sha256": "dbbfc26ffcff5427fa909e143c92ff98c3875b1f22f9dfb5c0c3828395b5f5fd"
+      },
+      "reuse": {
+        "revision": "ddcb4899a1c22bb6ebe4d3b75502f6021de8b0d2",
+        "file": "authors/syrianus/works/syrianus-in-metaphysica/vetera-novis/grc-tei.xml",
+        "bytes": 1000508,
+        "sha256": "49229059ed7a8c5028019cd6440eb2aca2af54aa8d0365459e5805fb3f63436f"
+      }
+    },
+    {
+      "slug": "syrianus-in-metaphysica",
+      "author": "Syrianus",
+      "author_id": "syrianus",
+      "title": "In Aristotelis Metaphysica commentaria",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-syrianus-in-metaphysica-en",
+        "title": "Syrianus, Commentary on Aristotle's Metaphysics (English translation)",
+        "source_url": "https://archive.org/details/commentariaina06pt12akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Wilhelm Kroll (Commentaria in Aristotelem Graeca VI.1, Berlin: Reimer, 1902)."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 262,
+      "bytes": 680659,
+      "sha256": "74a3a9a0ebd5ffe7b840fc3f344d703db5ddabcadfef67824f07dea2deb8f50f",
+      "metrics": {
+        "sections": 262,
+        "paragraphs": 578,
+        "alignment_sha256": "bb6ec1474f774c498b09282dabb26cd2af6f80e22ff03755268bb57eeef391dc",
+        "body_sha256": "88bb09416f21e4e264780a690bc9da81c564a3b7bb91584fd56505b6695655b8"
+      }
+    },
+    {
+      "slug": "themistius-in-analytica-posteriora",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "Analyticorum posteriorum paraphrasis",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-themistius-in-analytica-posteriora-grc",
+        "title": "Themistius, Analyticorum posteriorum paraphrasis (First1KGreek, after Wallies, CAG V.1)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg038/tlg2001.tlg038.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg038.1st1K-grc1.xml, based on Themistius, Analyticorum posteriorum paraphrasis, ed. Maximilian Wallies (Commentaria in Aristotelem Graeca V.1, Berlin: Reimer, 1900), pp. 1-66, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 51,
+      "bytes": 292405,
+      "sha256": "11da16e0b38ebe3c1fa7938c626b9286983a94603f3f1cdf4bf3625771d87a91",
+      "metrics": {
+        "sections": 51,
+        "paragraphs": 82,
+        "alignment_sha256": "57627d34270a3c0b1b6465e2db0a1ae44f570c8751834869e5d078e948e51617",
+        "body_sha256": "0a8fbbb7c36e8272ceb0e4b6bf4e73f53ea9b565b9924dbed1f4aa3ac8799e11"
+      }
+    },
+    {
+      "slug": "themistius-in-analytica-posteriora",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "Analyticorum posteriorum paraphrasis",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-themistius-in-analytica-posteriora-en",
+        "title": "Themistius, Paraphrase of Aristotle's Posterior Analytics (English translation)",
+        "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Maximilian Wallies, Commentaria in Aristotelem Graeca V.1, Berlin: Georg Reimer, 1900."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 51,
+      "bytes": 197126,
+      "sha256": "88b3a5e6f9a80bed64a55fb7e8a7392f4f8d1e679ea35d3922467428a3230d88",
+      "metrics": {
+        "sections": 51,
+        "paragraphs": 82,
+        "alignment_sha256": "57627d34270a3c0b1b6465e2db0a1ae44f570c8751834869e5d078e948e51617",
+        "body_sha256": "986e91071ef477f40eb0b7c583b53903002bf4bb34847414476e6f32b5695c13"
+      }
+    },
+    {
+      "slug": "themistius-in-de-anima",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "In libros Aristotelis De anima paraphrasis",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-themistius-in-de-anima-grc",
+        "title": "Themistius, In libros Aristotelis De anima paraphrasis (First1KGreek, after Heinze, CAG V.3)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg040/tlg2001.tlg040.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg040.1st1K-grc1.xml, based on Themistius, In libros Aristotelis De anima paraphrasis, ed. Richard Heinze (Commentaria in Aristotelem Graeca V.3, Berlin: Reimer, 1899), pp. 1-126, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 31,
+      "bytes": 639316,
+      "sha256": "2e2d19ac242d2434493aa364c932814e2c6d5e2692d9de5eadc69b94b18e174a",
+      "metrics": {
+        "sections": 31,
+        "paragraphs": 136,
+        "alignment_sha256": "9e930de90e5a65f95576a0ad2f42ad460235b8888403237fc6d639598ce61190",
+        "body_sha256": "d97e7559b8f2a6b205ae3eadd6d95b68ae660c380d0cfba5569d837e888bc3ef"
+      }
+    },
+    {
+      "slug": "themistius-in-de-anima",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "In libros Aristotelis De anima paraphrasis",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-themistius-in-de-anima-en",
+        "title": "Themistius, Paraphrase of Aristotle's On the Soul (English translation)",
+        "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Richard Heinze, Commentaria in Aristotelem Graeca V.3, Berlin: Georg Reimer, 1899."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 31,
+      "bytes": 419944,
+      "sha256": "87755c08d7b51ab662fab2652f4331d6cc6764a983c6006073d0b5f2294a8946",
+      "metrics": {
+        "sections": 31,
+        "paragraphs": 136,
+        "alignment_sha256": "9e930de90e5a65f95576a0ad2f42ad460235b8888403237fc6d639598ce61190",
+        "body_sha256": "1014fda0e5c907e302bcf2216e32086dfca0deab9a2e5d06b9ad95c7547603e3"
+      }
+    },
+    {
+      "slug": "themistius-in-physica",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "In Aristotelis Physica paraphrasis",
+      "language": "grc",
+      "source": {
+        "source_key": "first1k-themistius-in-physica-grc",
+        "title": "Themistius, In Aristotelis Physica paraphrasis (First1KGreek, after Schenkl, CAG V.2)",
+        "source_url": "https://raw.githubusercontent.com/OpenGreekAndLatin/First1KGreek/master/data/tlg2001/tlg039/tlg2001.tlg039.1st1K-grc1.xml",
+        "license_code": "CC-BY-SA-4.0",
+        "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "rights_basis": "open_license",
+        "attribution_text": "Greek text from OpenGreekAndLatin First1KGreek, tlg2001.tlg039.1st1K-grc1.xml, based on Themistius, In Aristotelis Physica paraphrasis, ed. Heinrich Schenkl (Commentaria in Aristotelem Graeca V.2, Berlin: Reimer, 1900), pp. 1-236, available under CC BY-SA 4.0; corrected against the print by Vetera Novis."
+      },
+      "quality": "corrected-digital-edition",
+      "sections": 69,
+      "bytes": 956628,
+      "sha256": "20f736110d8de7d2a74dc08b1a70759bd0af85aeb660b4e4d376d4cf6fd4e990",
+      "metrics": {
+        "sections": 69,
+        "paragraphs": 158,
+        "alignment_sha256": "49dc0bace6d763ed2d323dc9e91e12c2b71cfb813c38eef251ea8e1978f61672",
+        "body_sha256": "cee2ee3cafdd14a23491eb120abb58f3b550410d27f59486db92eea6096e9887"
+      }
+    },
+    {
+      "slug": "themistius-in-physica",
+      "author": "Themistius",
+      "author_id": "themistius",
+      "title": "In Aristotelis Physica paraphrasis",
+      "language": "en",
+      "source": {
+        "source_key": "vetera-novis-themistius-in-physica-en",
+        "title": "Themistius, Paraphrase of Aristotle's Physics (English translation)",
+        "source_url": "https://archive.org/details/commentariaina05pt13akaduoft",
+        "license_code": "CC-BY-4.0",
+        "license_url": "https://creativecommons.org/licenses/by/4.0/",
+        "rights_basis": "own_contribution",
+        "attribution_text": "English translation by Vetera Novis (veteranovis.org), from the Greek text of Heinrich Schenkl, Commentaria in Aristotelem Graeca V.2, Berlin: Georg Reimer, 1900."
+      },
+      "quality": "provisional-ai-translation",
+      "sections": 69,
+      "bytes": 643707,
+      "sha256": "723c71fdd84caf167b949ed5a69de8db8b3f68a9cf9c6b8d39e96141c20afefd",
+      "metrics": {
+        "sections": 69,
+        "paragraphs": 158,
+        "alignment_sha256": "49dc0bace6d763ed2d323dc9e91e12c2b71cfb813c38eef251ea8e1978f61672",
+        "body_sha256": "920e9b557427cc8f71e76a0d3bd9313f0e0eb5b39ed86545cef85fc4221bb049"
+      }
+    }
+  ]
+}

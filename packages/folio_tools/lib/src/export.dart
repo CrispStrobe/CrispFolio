@@ -5,6 +5,7 @@ import 'dart:typed_data';
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
+import 'package:xml/xml.dart';
 
 import 'columns.dart';
 import 'library.dart';
@@ -14,6 +15,7 @@ part 'export/docx.dart';
 part 'export/ocr.dart';
 part 'export/tei.dart';
 part 'export/tei_apparatus.dart';
+part 'export/tei_validate.dart';
 part 'export/text_formats.dart';
 
 /// Formats a text can be written in, with their names and file endings.
@@ -55,6 +57,29 @@ typedef _Row = ({
   List<List<String>> words,
 });
 
+/// Identifies companions in [beside] whose alignment to [pack] is estimated
+/// rather than verified exact passage correspondence (ARI-07).
+Map<String, String> estimatedAlignments(Pack pack, List<Pack> beside) => {
+  for (final other in beside)
+    if (registeredEditorialAlignment(pack, other) != null)
+      other.info.id: 'chapter-estimate'
+    else if (FacingColumns.of(pack, other) != null)
+      other.info.id: 'facing-column-estimate'
+    else if (LineGroups.of(pack, other) != null && !dividedAlike(pack, other))
+      other.info.id: 'line-group-estimate',
+};
+
+bool _hasEstimatedRowMarker(Pack pack, int passage) => pack.annotationsOf(passage).any((a) {
+  if (a.type != 'alignment' && a.type != 'editorial-alignment') return false;
+  final status = (a.data['status'] ?? a.data['method'] ?? '').toLowerCase();
+  final verified = (a.data['verified'] ?? '').toLowerCase();
+  return verified == 'false' ||
+      status == 'estimated' ||
+      status == 'chapter-estimate' ||
+      status == 'projected' ||
+      status == 'candidate';
+});
+
 /// Writes [passages] of [pack], or all, together with their counterparts in
 /// the texts [beside]. Editions, licences and credits always go with them.
 ///
@@ -66,6 +91,11 @@ typedef _Row = ({
 ///
 /// Word by word, a translation can have its original beside it. Then [original]
 /// says what stands below each word of that.
+///
+/// When [format] is `'tmx'`, estimated alignments are refused by default so
+/// estimated rows never enter verified translation memory units. Passing
+/// [excludeEstimated] as `true` drops estimated companions and estimated rows
+/// while keeping verified translation units.
 Uint8List exportText(
   Pack pack,
   String format, {
@@ -76,8 +106,49 @@ Uint8List exportText(
   bool marks = false,
   bool caseEndings = true,
   bool edition = false,
+  bool excludeEstimated = false,
   Set<OriginalLine> original = const {...OriginalLine.values},
 }) {
+  final structure = {
+    for (final other in beside)
+      if (registeredEditorialAlignment(pack, other) != null) other.info.id: 'chapter-estimate',
+  };
+  final estimated = estimatedAlignments(pack, beside);
+  // A translation memory must never assert verified units for estimated cuts or rows.
+  if (format == 'tmx') {
+    if (estimated.isNotEmpty) {
+      if (!excludeEstimated) {
+        throw UserError(
+          'Export estimated chapter comparisons as documents, TEI, CSV or JSONL, or export each edition separately.',
+        );
+      }
+      beside = [
+        for (final other in beside)
+          if (!estimated.containsKey(other.info.id)) other,
+      ];
+      if (beside.isEmpty) {
+        throw UserError(
+          'No verified translation companions remain after excluding estimated alignments.',
+        );
+      }
+    }
+    final requested = passages ?? Iterable<int>.generate(pack.passageCount);
+    passages = [
+      for (final p in requested)
+        if (!_hasEstimatedRowMarker(pack, p)) p,
+    ];
+  }
+  if (structure.isNotEmpty && format == 'tei') {
+    return utf8.encode(
+      _comparisonTei(
+        [pack, ...beside],
+        passages ?? Iterable<int>.generate(pack.passageCount),
+        marks: marks,
+        caseEndings: caseEndings,
+        edition: edition && pack.layerNames.contains(editionLayer),
+      ),
+    );
+  }
   final document = const {'docx', 'html', 'markdown', 'text'}.contains(format);
   final byWord = document && layout == ExportLayout.words;
   final one = beside.length == 1 ? beside.single : null;
@@ -215,8 +286,8 @@ Uint8List exportText(
     'markdown' => utf8.encode(_markdown(texts, rows, credits)),
     'text' => utf8.encode(_plain(texts, rows, credits)),
     // Spreadsheets need the mark at the beginning to see that it is UTF-8.
-    'csv' => utf8.encode('\uFEFF${_csv(texts, rows)}'),
-    'jsonl' => utf8.encode(_jsonl(texts, rows)),
+    'csv' => utf8.encode('\uFEFF${_csv(texts, rows, structure)}'),
+    'jsonl' => utf8.encode(_jsonl(texts, rows, structure)),
     'tmx' => utf8.encode(_tmx(texts, rows, credits)),
     'tei' => utf8.encode(
       _tei(
@@ -264,6 +335,8 @@ String _exportWord(
   return shownWord(pack, token, marks: marks, caseEndings: caseEndings);
 }
 
+final _pieceSpace = RegExp(r'\s');
+
 /// The words of [part] of a passage, divided at its notes.
 List<_Piece> _pieces(
   Pack pack,
@@ -274,10 +347,18 @@ List<_Piece> _pieces(
   required bool edition,
 }) {
   final start = pack.start(passage), end = pack.end(passage);
-  final notes = [
-    for (final a in pack.annotationsOf(passage))
-      if (a.type == 'note' && (a.data['text'] ?? '').isNotEmpty) a,
-  ];
+  Map<int, List<String>>? notesByToken;
+  if (start < end && part.from < part.to) {
+    for (final a in pack.annotationsOf(passage)) {
+      if (a.type == 'note') {
+        final text = a.data['text'] ?? '';
+        if (text.isNotEmpty) {
+          final target = a.end > a.start ? a.end : a.start.clamp(start + 1, end);
+          ((notesByToken ??= <int, List<String>>{})[target] ??= <String>[]).add(text);
+        }
+      }
+    }
+  }
   final out = <_Piece>[];
   final after = pack.layer('after')!;
   final buffer = StringBuffer(
@@ -285,18 +366,15 @@ List<_Piece> _pieces(
   );
   for (var t = part.from; t < part.to; t++) {
     buffer.write(_exportWord(pack, t, marks: marks, caseEndings: caseEndings, edition: edition));
-    final here = [
-      for (final n in notes)
-        if ((n.end > n.start ? n.end : n.start.clamp(start + 1, end)) == t + 1) n.data['text']!,
-    ];
+    final here = notesByToken?[t + 1];
     final whole = after.value(t);
     final gap = t + 1 == part.to && part.to < end ? closing(whole) : whole;
-    if (here.isEmpty) {
+    if (here == null) {
       buffer.write(gap);
       continue;
     }
     // The sign of a note stands after the punctuation.
-    final space = gap.indexOf(RegExp(r'\s'));
+    final space = gap.indexOf(_pieceSpace);
     buffer.write(space < 0 ? gap : gap.substring(0, space));
     out.add((text: buffer.toString(), note: here.join(' ')));
     buffer
@@ -313,6 +391,9 @@ String _text(_Row r) => r.pieces.map((p) => p.text).join().trim();
 /// With [marks], also who added the marks of the first text. With [edition],
 /// also how the edition layer was derived.
 List<String> _credits(List<Pack> texts, {bool marks = false, bool edition = false}) => [
+  for (final other in texts.skip(1))
+    if (registeredEditorialAlignment(texts.first, other) != null)
+      '${other.info.id}: shared book and chapter, estimated position within the chapter; not a verified sentence or word alignment.',
   for (final (i, t) in texts.indexed) ...[
     [
       '${t.info.title}${t.info.author == null ? '' : ', ${t.info.author}'}',

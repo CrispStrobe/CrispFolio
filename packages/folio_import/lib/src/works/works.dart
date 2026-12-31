@@ -1,52 +1,65 @@
 // Made by tool/generate_works.py. Do not change by hand.
 
 import 'alcorpus.g.dart' deferred as alcorpus;
-import 'aphrodisias.g.dart' deferred as aphrodisias;
 import 'arabic_vocalized.g.dart' deferred as arabic_vocalized;
+import 'arabic_wikisource.g.dart' deferred as arabic_wikisource;
 import 'aristotle.g.dart' deferred as aristotle;
+import 'author_expansion.g.dart' deferred as author_expansion;
+import 'ayn_nazar.g.dart' deferred as ayn_nazar;
 import 'ben_yehuda.g.dart' deferred as ben_yehuda;
 import 'ben_yehuda_classics.g.dart' deferred as ben_yehuda_classics;
 import 'ben_yehuda_pointed.g.dart' deferred as ben_yehuda_pointed;
 import 'bible_commentaries.g.dart' deferred as bible_commentaries;
 import 'bonaventure.g.dart' deferred as bonaventure;
 import 'byzantine_nt.g.dart' deferred as byzantine_nt;
-import 'camena.g.dart' deferred as camena;
 import 'christian_commentaries.g.dart' deferred as christian_commentaries;
 import 'christian_sermons.g.dart' deferred as christian_sermons;
-import 'christian_theology.g.dart' deferred as christian_theology;
 import 'church_fathers.g.dart' deferred as church_fathers;
-import 'classical_history.g.dart' deferred as classical_history;
 import 'coptic.g.dart' deferred as coptic;
+import 'creeds_and_councils.g.dart' deferred as creeds_and_councils;
 import 'csel.g.dart' deferred as csel;
+import 'dcgas.g.dart' deferred as dcgas;
 import 'dfhg.g.dart' deferred as dfhg;
 import 'diorisis.g.dart' deferred as diorisis;
-import 'early_modern_thought_1.g.dart' deferred as early_modern_thought_1;
-import 'early_modern_thought_2.g.dart' deferred as early_modern_thought_2;
-import 'early_modern_thought_3.g.dart' deferred as early_modern_thought_3;
-import 'early_modern_thought_4.g.dart' deferred as early_modern_thought_4;
+import 'early_english_books.g.dart' deferred as early_english_books;
+import 'early_modern_tcp.g.dart' deferred as early_modern_tcp;
+import 'early_modern_thought.g.dart' deferred as early_modern_thought;
 import 'early_writings.g.dart' deferred as early_writings;
 import 'edcs.g.dart' deferred as edcs;
 import 'editions.g.dart' deferred as editions;
 import 'first1k.g.dart' deferred as first1k;
+import 'french_thought.g.dart' deferred as french_thought;
+import 'ganjoor.g.dart' deferred as ganjoor;
+import 'german_fathers.g.dart' deferred as german_fathers;
+import 'german_fathers_scans.g.dart' deferred as german_fathers_scans;
 import 'german_thought.g.dart' deferred as german_thought;
 import 'glaux.g.dart' deferred as glaux;
 import 'greek_nt_editions.g.dart' deferred as greek_nt_editions;
+import 'greek_wikisource.g.dart' deferred as greek_wikisource;
 import 'hadith.g.dart' deferred as hadith;
 import 'hebrew_law.g.dart' deferred as hebrew_law;
 import 'hebrew_mysticism.g.dart' deferred as hebrew_mysticism;
 import 'hebrew_responsa.g.dart' deferred as hebrew_responsa;
 import 'hebrew_thought.g.dart' deferred as hebrew_thought;
+import 'hebrew_wikisource.g.dart' deferred as hebrew_wikisource;
 import 'historical_arabic_judaica.g.dart' deferred as historical_arabic_judaica;
-import 'hq_arabic.g.dart' deferred as hq_arabic;
+import 'hq_arabic_1.g.dart' deferred as hq_arabic_1;
+import 'hq_arabic_2.g.dart' deferred as hq_arabic_2;
+import 'hq_arabic_3.g.dart' deferred as hq_arabic_3;
 import 'hq_hebrew.g.dart' deferred as hq_hebrew;
+import 'humarec.g.dart' deferred as humarec;
 import 'idealism_edition.g.dart' deferred as idealism_edition;
 import 'isicily.g.dart' deferred as isicily;
-import 'ittb.g.dart' deferred as ittb;
+import 'judaica_etext_a.g.dart' deferred as judaica_etext_a;
+import 'judaica_etext_b.g.dart' deferred as judaica_etext_b;
 import 'lacus_curtius.g.dart' deferred as lacus_curtius;
 import 'latin_library.g.dart' deferred as latin_library;
+import 'latin_wikisource.g.dart' deferred as latin_wikisource;
+import 'lta_annotated.g.dart' deferred as lta_annotated;
 import 'medieval_ocr.g.dart' deferred as medieval_ocr;
 import 'medieval_tei.g.dart' deferred as medieval_tei;
-import 'medieval_tei_research.g.dart' deferred as medieval_tei_research;
+import 'medieval_tei_research_1.g.dart' deferred as medieval_tei_research_1;
+import 'medieval_tei_research_2.g.dart' deferred as medieval_tei_research_2;
 import 'midrash.g.dart' deferred as midrash;
 import 'migne_carolingian.g.dart' deferred as migne_carolingian;
 import 'migne_councils.g.dart' deferred as migne_councils;
@@ -56,7 +69,16 @@ import 'migne_popes.g.dart' deferred as migne_popes;
 import 'minor_tractates.g.dart' deferred as minor_tractates;
 import 'mishnah_commentaries.g.dart' deferred as mishnah_commentaries;
 import 'mishneh_torah.g.dart' deferred as mishneh_torah;
+import 'mishneh_torah_commentaries.g.dart' deferred as mishneh_torah_commentaries;
+import 'mtp_classics_a.g.dart' deferred as mtp_classics_a;
+import 'mtp_sanskrit_a.g.dart' deferred as mtp_sanskrit_a;
+import 'mtp_sanskrit_b.g.dart' deferred as mtp_sanskrit_b;
+import 'neoplatonic.g.dart' deferred as neoplatonic;
 import 'openmgh.g.dart' deferred as openmgh;
+import 'otzar_dicta.g.dart' deferred as otzar_dicta;
+import 'otzar_etext_a_1.g.dart' deferred as otzar_etext_a_1;
+import 'otzar_etext_a_2.g.dart' deferred as otzar_etext_a_2;
+import 'otzar_etext_b.g.dart' deferred as otzar_etext_b;
 import 'papyri.g.dart' deferred as papyri;
 import 'patrologia_graeca.g.dart' deferred as patrologia_graeca;
 import 'patrologia_graeca_migne.g.dart' deferred as patrologia_graeca_migne;
@@ -66,35 +88,82 @@ import 'patrologia_latina_migne.g.dart' deferred as patrologia_latina_migne;
 import 'perseus_greek.g.dart' deferred as perseus_greek;
 import 'perseus_latin.g.dart' deferred as perseus_latin;
 import 'persian.g.dart' deferred as persian;
-import 'philosophy_gutenberg.g.dart' deferred as philosophy_gutenberg;
+import 'persian_translations.g.dart' deferred as persian_translations;
+import 'persian_wikisource.g.dart' deferred as persian_wikisource;
 import 'philosophy_translations.g.dart' deferred as philosophy_translations;
 import 'plato.g.dart' deferred as plato;
 import 'political_philosophy.g.dart' deferred as political_philosophy;
 import 'public_domain.g.dart' deferred as public_domain;
 import 'quran_studies.g.dart' deferred as quran_studies;
+import 'ref_transcriptions.g.dart' deferred as ref_transcriptions;
+import 'reformed_library_a.g.dart' deferred as reformed_library_a;
+import 'reformed_library_b.g.dart' deferred as reformed_library_b;
+import 'reichenau_ground_truth.g.dart' deferred as reichenau_ground_truth;
 import 'salamanca.g.dart' deferred as salamanca;
+import 'scholarly_etexts_1.g.dart' deferred as scholarly_etexts_1;
+import 'scholarly_etexts_2.g.dart' deferred as scholarly_etexts_2;
 import 'scta.g.dart' deferred as scta;
 import 'sefaria.g.dart' deferred as sefaria;
 import 'sefaria_classics.g.dart' deferred as sefaria_classics;
 import 'sefaria_pointed.g.dart' deferred as sefaria_pointed;
 import 'sefaria_vocalized.g.dart' deferred as sefaria_vocalized;
+import 'spiritual_texts.g.dart' deferred as spiritual_texts;
 import 'syriac.g.dart' deferred as syriac;
 import 'tafsir.g.dart' deferred as tafsir;
+import 'talmud_acharonim.g.dart' deferred as talmud_acharonim;
 import 'talmud_commentaries.g.dart' deferred as talmud_commentaries;
 import 'talmud_novellae.g.dart' deferred as talmud_novellae;
 import 'targums.g.dart' deferred as targums;
 import 'tosefta.g.dart' deferred as tosefta;
-import 'ud.g.dart' deferred as ud;
+import 'vetera_commentaries_a.g.dart' deferred as vetera_commentaries_a;
+import 'vetera_commentaries_b.g.dart' deferred as vetera_commentaries_b;
+import 'vetera_library_a.g.dart' deferred as vetera_library_a;
+import 'vetera_library_b.g.dart' deferred as vetera_library_b;
 import 'vetera_novis.g.dart' deferred as vetera_novis;
 import 'vetera_novis_sa.g.dart' deferred as vetera_novis_sa;
+import 'vn_independent_replacements.g.dart' deferred as vn_independent_replacements;
+import 'vn_spanish_wikisource.g.dart' deferred as vn_spanish_wikisource;
 import 'wikisource_french.g.dart' deferred as wikisource_french;
+import 'wikisource_german.g.dart' deferred as wikisource_german;
 import 'wikisource_translations.g.dart' deferred as wikisource_translations;
 import 'wroot_bonaventure.g.dart' deferred as wroot_bonaventure;
 import 'yerushalmi_commentaries.g.dart' deferred as yerushalmi_commentaries;
+import 'zwingli_oll.g.dart' deferred as zwingli_oll;
+
+const hasMtpClassicsA = true;
+
+const hasMtpSanskritA = true;
+
+const hasMtpSanskritB = true;
+
+const hasLtaExpansion = true;
+
+const hasAuthorExpansion = true;
+
+const hasVnIndependentReplacements = true;
+
+const hasSpiritualTexts = true;
+
+const hasVnSpanishWikisource = true;
+
+const hasRefTranscriptions = true;
+
+const hasScholarlyEtexts = true;
+
+const hasZwingliOll = true;
 
 /// The index of a collection, a work on each line, loaded on demand.
 Future<String> rowsOf(String collection) async {
   switch (collection) {
+    case 'mtp-classics-a':
+      await mtp_classics_a.loadLibrary();
+      return mtp_classics_a.rows;
+    case 'mtp-sanskrit-a':
+      await mtp_sanskrit_a.loadLibrary();
+      return mtp_sanskrit_a.rows;
+    case 'mtp-sanskrit-b':
+      await mtp_sanskrit_b.loadLibrary();
+      return mtp_sanskrit_b.rows;
     case 'arabic-vocalized':
       await arabic_vocalized.loadLibrary();
       return arabic_vocalized.rows;
@@ -105,14 +174,77 @@ Future<String> rowsOf(String collection) async {
       await quran_studies.loadLibrary();
       return quran_studies.rows;
     case 'hq-arabic':
-      await hq_arabic.loadLibrary();
-      return hq_arabic.rows;
+      await hq_arabic_1.loadLibrary();
+      await hq_arabic_2.loadLibrary();
+      await hq_arabic_3.loadLibrary();
+      return hq_arabic_1.rows + hq_arabic_2.rows + hq_arabic_3.rows;
     case 'alcorpus':
       await alcorpus.loadLibrary();
       return alcorpus.rows;
+    case 'vetera-library-a':
+      await vetera_library_a.loadLibrary();
+      return vetera_library_a.rows;
+    case 'vetera-library-b':
+      await vetera_library_b.loadLibrary();
+      return vetera_library_b.rows;
+    case 'reformed-library-a':
+      await reformed_library_a.loadLibrary();
+      return reformed_library_a.rows;
+    case 'reformed-library-b':
+      await reformed_library_b.loadLibrary();
+      return reformed_library_b.rows;
+    case 'early-modern-tcp':
+      await early_modern_tcp.loadLibrary();
+      return early_modern_tcp.rows;
+    case 'creeds-and-councils':
+      await creeds_and_councils.loadLibrary();
+      return creeds_and_councils.rows;
+    case 'neoplatonic':
+      await neoplatonic.loadLibrary();
+      return neoplatonic.rows;
+    case 'vn-independent-replacements':
+      await vn_independent_replacements.loadLibrary();
+      return vn_independent_replacements.rows;
+    case 'spiritual-texts':
+      await spiritual_texts.loadLibrary();
+      return spiritual_texts.rows;
+    case 'vn-spanish-wikisource':
+      await vn_spanish_wikisource.loadLibrary();
+      return vn_spanish_wikisource.rows;
+    case 'vetera-commentaries-a':
+      await vetera_commentaries_a.loadLibrary();
+      return vetera_commentaries_a.rows;
+    case 'vetera-commentaries-b':
+      await vetera_commentaries_b.loadLibrary();
+      return vetera_commentaries_b.rows;
+    case 'dcgas':
+      await dcgas.loadLibrary();
+      return dcgas.rows;
+    case 'humarec':
+      await humarec.loadLibrary();
+      return humarec.rows;
+    case 'ayn-nazar':
+      await ayn_nazar.loadLibrary();
+      return ayn_nazar.rows;
     case 'hq-hebrew':
       await hq_hebrew.loadLibrary();
       return hq_hebrew.rows;
+    case 'otzar-etext-a':
+      await otzar_etext_a_1.loadLibrary();
+      await otzar_etext_a_2.loadLibrary();
+      return otzar_etext_a_1.rows + otzar_etext_a_2.rows;
+    case 'otzar-etext-b':
+      await otzar_etext_b.loadLibrary();
+      return otzar_etext_b.rows;
+    case 'otzar-dicta':
+      await otzar_dicta.loadLibrary();
+      return otzar_dicta.rows;
+    case 'judaica-etext-a':
+      await judaica_etext_a.loadLibrary();
+      return judaica_etext_a.rows;
+    case 'judaica-etext-b':
+      await judaica_etext_b.loadLibrary();
+      return judaica_etext_b.rows;
     case 'aristotle':
       await aristotle.loadLibrary();
       return aristotle.rows;
@@ -125,42 +257,15 @@ Future<String> rowsOf(String collection) async {
     case 'political-philosophy':
       await political_philosophy.loadLibrary();
       return political_philosophy.rows;
-    case 'german-thought':
-      await german_thought.loadLibrary();
-      return german_thought.rows;
     case 'early-modern-thought':
-      await early_modern_thought_1.loadLibrary();
-      await early_modern_thought_2.loadLibrary();
-      await early_modern_thought_3.loadLibrary();
-      await early_modern_thought_4.loadLibrary();
-      return early_modern_thought_1.rows + early_modern_thought_2.rows + early_modern_thought_3.rows + early_modern_thought_4.rows;
-    case 'camena':
-      await camena.loadLibrary();
-      return camena.rows;
-    case 'aphrodisias':
-      await aphrodisias.loadLibrary();
-      return aphrodisias.rows;
-    case 'ittb':
-      await ittb.loadLibrary();
-      return ittb.rows;
-    case 'ud':
-      await ud.loadLibrary();
-      return ud.rows;
-    case 'classical-history':
-      await classical_history.loadLibrary();
-      return classical_history.rows;
+      await early_modern_thought.loadLibrary();
+      return early_modern_thought.rows;
     case 'christian-commentaries':
       await christian_commentaries.loadLibrary();
       return christian_commentaries.rows;
     case 'christian-sermons':
       await christian_sermons.loadLibrary();
       return christian_sermons.rows;
-    case 'christian-theology':
-      await christian_theology.loadLibrary();
-      return christian_theology.rows;
-    case 'philosophy-gutenberg':
-      await philosophy_gutenberg.loadLibrary();
-      return philosophy_gutenberg.rows;
     case 'perseus-greek':
       await perseus_greek.loadLibrary();
       return perseus_greek.rows;
@@ -216,8 +321,28 @@ Future<String> rowsOf(String collection) async {
       await medieval_tei.loadLibrary();
       return medieval_tei.rows;
     case 'medieval-tei-research':
-      await medieval_tei_research.loadLibrary();
-      return medieval_tei_research.rows;
+      await medieval_tei_research_1.loadLibrary();
+      await medieval_tei_research_2.loadLibrary();
+      return medieval_tei_research_1.rows + medieval_tei_research_2.rows;
+    case 'lta-annotated':
+      await lta_annotated.loadLibrary();
+      return lta_annotated.rows;
+    case 'author-expansion':
+      await author_expansion.loadLibrary();
+      return author_expansion.rows;
+    case 'ref-transcriptions':
+      await ref_transcriptions.loadLibrary();
+      return ref_transcriptions.rows;
+    case 'scholarly-etexts':
+      await scholarly_etexts_1.loadLibrary();
+      await scholarly_etexts_2.loadLibrary();
+      return scholarly_etexts_1.rows + scholarly_etexts_2.rows;
+    case 'zwingli-oll':
+      await zwingli_oll.loadLibrary();
+      return zwingli_oll.rows;
+    case 'reichenau-ground-truth':
+      await reichenau_ground_truth.loadLibrary();
+      return reichenau_ground_truth.rows;
     case 'historical-arabic-judaica':
       await historical_arabic_judaica.loadLibrary();
       return historical_arabic_judaica.rows;
@@ -236,6 +361,12 @@ Future<String> rowsOf(String collection) async {
     case 'idealism-edition':
       await idealism_edition.loadLibrary();
       return idealism_edition.rows;
+    case 'german-thought':
+      await german_thought.loadLibrary();
+      return german_thought.rows;
+    case 'french-thought':
+      await french_thought.loadLibrary();
+      return french_thought.rows;
     case 'byzantine-nt':
       await byzantine_nt.loadLibrary();
       return byzantine_nt.rows;
@@ -281,6 +412,12 @@ Future<String> rowsOf(String collection) async {
     case 'talmud-novellae':
       await talmud_novellae.loadLibrary();
       return talmud_novellae.rows;
+    case 'talmud-acharonim':
+      await talmud_acharonim.loadLibrary();
+      return talmud_acharonim.rows;
+    case 'mishneh-torah-commentaries':
+      await mishneh_torah_commentaries.loadLibrary();
+      return mishneh_torah_commentaries.rows;
     case 'mishneh-torah':
       await mishneh_torah.loadLibrary();
       return mishneh_torah.rows;
@@ -302,6 +439,21 @@ Future<String> rowsOf(String collection) async {
     case 'yerushalmi-commentaries':
       await yerushalmi_commentaries.loadLibrary();
       return yerushalmi_commentaries.rows;
+    case 'hebrew-wikisource':
+      await hebrew_wikisource.loadLibrary();
+      return hebrew_wikisource.rows;
+    case 'arabic-wikisource':
+      await arabic_wikisource.loadLibrary();
+      return arabic_wikisource.rows;
+    case 'persian-wikisource':
+      await persian_wikisource.loadLibrary();
+      return persian_wikisource.rows;
+    case 'latin-wikisource':
+      await latin_wikisource.loadLibrary();
+      return latin_wikisource.rows;
+    case 'greek-wikisource':
+      await greek_wikisource.loadLibrary();
+      return greek_wikisource.rows;
     case 'hadith':
       await hadith.loadLibrary();
       return hadith.rows;
@@ -323,18 +475,36 @@ Future<String> rowsOf(String collection) async {
     case 'persian':
       await persian.loadLibrary();
       return persian.rows;
+    case 'ganjoor':
+      await ganjoor.loadLibrary();
+      return ganjoor.rows;
+    case 'persian-translations':
+      await persian_translations.loadLibrary();
+      return persian_translations.rows;
     case 'church-fathers':
       await church_fathers.loadLibrary();
       return church_fathers.rows;
     case 'early-writings':
       await early_writings.loadLibrary();
       return early_writings.rows;
+    case 'early-english-books':
+      await early_english_books.loadLibrary();
+      return early_english_books.rows;
     case 'wikisource-translations':
       await wikisource_translations.loadLibrary();
       return wikisource_translations.rows;
     case 'wikisource-french':
       await wikisource_french.loadLibrary();
       return wikisource_french.rows;
+    case 'wikisource-german':
+      await wikisource_german.loadLibrary();
+      return wikisource_german.rows;
+    case 'german-fathers':
+      await german_fathers.loadLibrary();
+      return german_fathers.rows;
+    case 'german-fathers-scans':
+      await german_fathers_scans.loadLibrary();
+      return german_fathers_scans.rows;
     case 'isicily':
       await isicily.loadLibrary();
       return isicily.rows;

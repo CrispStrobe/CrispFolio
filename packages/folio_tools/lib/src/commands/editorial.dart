@@ -336,6 +336,82 @@ Uint8List _checked(Uint8List Function() make) {
   }
 }
 
+/// Writes down which reading of a place arose from which.
+Future<Json> _arose(Library library, Json a) async {
+  if (library is! WritableLibrary) throw UserError('This library cannot be changed');
+  final pack = await library.open(a['text'] as String), ref = a['ref'] as String;
+  final passages = _find(pack, ref).toSet();
+  final reading = (a['reading'] as String).trim(), from = (a['from'] as String?)?.trim();
+  final words = (a['words'] as String?)?.trim();
+  final remove = _yesNo(a['remove'] as String, 'remove');
+  final open = _yesNo(a['open'] as String, 'open');
+  if ([from != null, remove, open].where((x) => x).length != 1) {
+    throw UserError('Say from which reading it arose, or open=yes or remove=yes');
+  }
+  String plain(String s) => fold(s, pack.info.language);
+  String? shape(VariationPlace p, String text) {
+    final all = [
+      for (final r in p.readings)
+        if (r.isText) r.text,
+    ];
+    return all.where((t) => t == text).firstOrNull ??
+        all.where((t) => plain(t) == plain(text)).firstOrNull;
+  }
+
+  int passageOf(VariationPlace p) =>
+      p.passage ?? pack.passageOf(math.min(p.start, pack.tokenCount - 1));
+  final here = [
+    for (final p in TextStates.of(pack).places)
+      if (p.group != null && !p.loose && passages.contains(passageOf(p))) p,
+  ];
+  final found = [
+    for (final p in here)
+      if (shape(p, reading) != null &&
+          (from == null || shape(p, from) != null) &&
+          (words == null || plain(p.wordsOf(pack)) == plain(words)))
+        p,
+  ];
+  if (found.isEmpty) {
+    throw UserError(
+      'No place in $ref has ${from == null ? 'the reading' : 'both readings'}. There are: '
+      '${[
+        for (final p in here) [for (final r in p.readings)
+            if (r.isText) r.text.isEmpty ? '–' : r.text].join(' / '),
+      ].join('; ')}',
+    );
+  }
+  if (found.length > 1) {
+    throw UserError(
+      'Several places in $ref have it. Say with words what the edition has there: '
+      '${[for (final p in found) p.lemmaOf(pack)].join('; ')}',
+    );
+  }
+  final place = found.single, young = shape(place, reading)!;
+  final bytes = _checked(
+    () => withDescent(
+      pack,
+      place,
+      remove
+          ? null
+          : [
+              for (final pair in place.order)
+                if (pair.$1 != young) pair,
+              if (from != null) (young, shape(place, from)!),
+            ],
+    ),
+  );
+  await library.store(bytes);
+  final now = TextStates.of(Pack.open(bytes)).places.firstWhere((p) => p.group == place.group);
+  return {
+    'stored': pack.info.id,
+    'ref': pack.refs[passageOf(place)],
+    'edition': place.lemmaOf(pack),
+    'order': [
+      for (final (young, old) in now.order) {'reading': young, 'from': old},
+    ],
+  };
+}
+
 /// Compares a transcript with an edition, and writes all that it has otherwise into it.
 Future<Json> _witness(Library library, Json a) async {
   if (library is! WritableLibrary) throw UserError('This library cannot be changed');

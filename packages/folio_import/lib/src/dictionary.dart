@@ -8,6 +8,8 @@ import 'package:html/parser.dart' as html;
 import 'package:xml/xml.dart';
 
 import 'csv_row.dart';
+import 'dictan.dart';
+import 'dictunifier.dart';
 import 'documents.dart' show About;
 import 'report.dart';
 
@@ -21,19 +23,35 @@ class _Articles {
 
   final ImportResult result;
 
-  void add(String word, Iterable<String> lines, {Map<String, String> layers = const {}}) {
+  void add(
+    String word,
+    Iterable<String> lines, {
+    Map<String, String> layers = const {},
+    Set<int> definitions = const {},
+    String? label,
+  }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
     final pack = result.pack..passage(head.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head}));
+    pack.annotations.add(
+      Annotation('head', pack.tokenCount, pack.tokenCount, {
+        'text': head,
+        if (label != null && label.isNotEmpty) 'articleLabel': label,
+      }),
+    );
     pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
-    for (final text in body) {
-      pack.token(text, after: '\n');
+    for (final (i, text) in body.indexed) {
+      pack.token(text, after: '\n', layers: {if (definitions.contains(i)) 'teiSense': '1'});
     }
   }
 }
 
-String _line(String text) => text.replaceAll(RegExp(r'\s+'), ' ').trim();
+final _spaces = RegExp(r'\s+');
+final _listPrefix = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $');
+final _pronBrackets = RegExp(r'^[/\[]|[/\]]$');
+final _spaceBeforePunct = RegExp(r'\s+(?=[,;])');
+
+String _line(String text) => text.replaceAll(_spaces, ' ').trim();
 
 /// Imports the Arabic headwords and root headings in Alpheios's Lane TEI.
 Future<ImportResult> importLane(Stream<String> documents, PackInfo info) async {
@@ -229,6 +247,28 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
   return out.result;
 }
 
+/// Local imports keep separate articles with matching headwords.
+(ImportResult Function(PackInfo), About) readDictan(Uint8List bytes) {
+  final db = Dictan(bytes);
+  ImportResult make(PackInfo info) {
+    final out = _Articles(info);
+    for (final (word, body) in db.articles()) {
+      out.add(word, _marked(body));
+    }
+    return out.result;
+  }
+
+  return (make, {'title': ?db.title, 'language': ?db.language});
+}
+
+ImportResult importDictUnifier(Uint8List bytes, PackInfo info) {
+  final out = _Articles(info);
+  for (final (word, body) in dictUnifierArticles(bytes)) {
+    out.add(word, body.split('\n'));
+  }
+  return out.result;
+}
+
 /// Reads a dictionary in the format of StarDict from [files], which are the
 /// `.ifo`, `.idx`, `.dict` and perhaps `.syn` of one dictionary by their names.
 /// The last three may be packed as `.gz` or `.dz`.
@@ -355,27 +395,39 @@ const _lines = {
 List<String> _marked(String source) {
   final out = <String>[];
   final text = StringBuffer();
+  var hasNonSpace = false;
   void flush() {
-    if (text.toString().trim().isEmpty) return;
+    if (!hasNonSpace) return;
     out.add(text.toString());
     text.clear();
+    hasNonSpace = false;
   }
 
   void walk(dom.Node node, int depth) {
-    if (node is dom.Text) text.write(node.data);
+    if (node is dom.Text) {
+      text.write(node.data);
+      if (!hasNonSpace && node.data.trim().isNotEmpty) hasNonSpace = true;
+    }
     if (node is! dom.Element) return;
     final name = node.localName!;
     // The headword stands above the article already.
     if (const {'script', 'style', 'k'}.contains(name)) return;
     if (name == 'br') return flush();
     // What a number has announced stays on its line.
-    final numbered = RegExp(r'^\s*(\d+\.|[a-z]+\))( [a-z]+\))? $').hasMatch(text.toString());
-    if (_lines.contains(name) && !numbered) flush();
+    if (_lines.contains(name) && hasNonSpace) {
+      final current = text.toString();
+      if (!_listPrefix.hasMatch(current)) {
+        out.add(current);
+        text.clear();
+        hasNonSpace = false;
+      }
+    }
     var n = 0;
     for (final child in node.nodes) {
       if (name == 'ol' && child is dom.Element && child.localName == 'li') {
         final letter = n < 26 ? String.fromCharCode(97 + n) : '${n + 1}';
         text.write(depth == 0 ? '${++n}. ' : '$letter) ');
+        hasNonSpace = true;
         if (depth > 0) n++;
       }
       walk(child, name == 'ol' ? depth + 1 : depth);
@@ -414,7 +466,9 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       out.result.warn('entry without a word or text left out');
       continue;
     }
-    out.add(form.innerText, _article(e, form));
+    final definitions = <int>{};
+    final body = _article(e, form, definitions);
+    out.add(form.innerText, body, definitions: definitions, label: e.getAttribute('n'));
   }
   return out.result;
 }
@@ -422,8 +476,15 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
 Iterable<XmlElement> _named(XmlElement e, Set<String> names) =>
     e.childElements.where((c) => names.contains(c.localName));
 
-List<String> _article(XmlElement entry, XmlElement head) {
+List<String> _article(XmlElement entry, XmlElement head, Set<int> definitions) {
   final out = <String>[];
+  // Keep the offsets aligned with the non-empty tokens written by _Articles.
+  void writeLine(String value, {bool definition = false}) {
+    if (_line(value).isEmpty) return;
+    if (definition) definitions.add(out.length);
+    out.add(value);
+  }
+
   String joined(Iterable<String> texts, [String between = ', ']) =>
       {for (final t in texts) _line(t)}.where((t) => t.isNotEmpty).join(between);
   final forms = entry.descendantElements.where((x) => x.localName == 'orth' && x != head);
@@ -432,18 +493,20 @@ List<String> _article(XmlElement entry, XmlElement head) {
       .expand((g) => g.childElements.isEmpty ? [g] : g.childElements)
       .map((g) => g.innerText);
   final sound = entry.descendantElements.where((x) => x.localName == 'pron').firstOrNull;
-  out.add(
+  writeLine(
     [
       joined(grammar),
       if (sound != null && sound.innerText.trim().isNotEmpty)
-        '[${_line(sound.innerText).replaceAll(RegExp(r'^[/\[]|[/\]]$'), '')}]',
+        '[${_line(sound.innerText).replaceAll(_pronBrackets, '')}]',
       if (joined(forms.map((f) => f.innerText)) case final more when more.isNotEmpty) '($more)',
     ].where((s) => s.isNotEmpty).join(' '),
   );
 
   void sense(XmlElement s, String mark) {
     final inner = _named(s, {'sense'}).toList();
-    final said = <String>[], remarks = <String>[];
+    final said = <String>[];
+    final remarks = <(String, bool)>[];
+    var hasDefinition = false;
     if (s.childElements.isEmpty) said.add(s.innerText);
     for (final c in s.childElements) {
       switch (c.localName) {
@@ -457,22 +520,31 @@ List<String> _article(XmlElement entry, XmlElement head) {
               'translation',
               'translationEquivalent',
             }.contains(c.getAttribute('type')):
+          hasDefinition =
+              hasDefinition ||
+              c.descendantElements.any(
+                (q) =>
+                    const {'quote', 'orth'}.contains(q.localName) && q.innerText.trim().isNotEmpty,
+              );
           said.add(
             '${said.isEmpty || said.last.startsWith('(') ? '' : ', '}'
             '${joined(c.descendantElements.where((q) => const {'quote', 'orth'}.contains(q.localName)).map((q) => q.innerText))}',
           );
         // Two definitions are two lines, but labels stay with what follows.
         case 'def' when said.any((t) => !t.startsWith('(')):
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), true));
         case 'def':
+          hasDefinition = hasDefinition || c.innerText.trim().isNotEmpty;
           said.add(_line(c.innerText));
         default:
-          remarks.add(_line(c.innerText));
+          remarks.add((_line(c.innerText), false));
       }
     }
-    final text = said.join(' ').replaceAll(RegExp(r'\s+(?=[,;])'), '');
-    if (text.isNotEmpty) out.add('$mark$text');
-    out.addAll(remarks);
+    final text = said.join(' ').replaceAll(_spaceBeforePunct, '');
+    if (text.isNotEmpty) writeLine('$mark$text', definition: hasDefinition);
+    for (final (value, definition) in remarks) {
+      writeLine(value, definition: definition);
+    }
     for (final (i, child) in inner.indexed) {
       sense(child, inner.length == 1 ? '– ' : '– ${i + 1}. ');
     }
@@ -485,14 +557,14 @@ List<String> _article(XmlElement entry, XmlElement head) {
     if (c.localName == 'sense') {
       sense(c, senses == 1 && c.getAttribute('n') == null ? '' : '${++n}. ');
     } else if (c.localName == 'etym') {
-      out.add('Etymology: ${_line(c.innerText)}');
+      writeLine('Etymology: ${_line(c.innerText)}');
     } else if (c.localName != 'form' && c.localName != 'gramGrp') {
-      out.add(c.innerText);
+      writeLine(c.innerText, definition: c.localName == "def");
     }
   }
   // An article may be plain text around its headword.
   for (final t in entry.children.whereType<XmlText>()) {
-    out.add(t.value);
+    writeLine(t.value);
   }
   return out;
 }

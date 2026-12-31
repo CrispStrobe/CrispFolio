@@ -1,3 +1,42 @@
+CrispFolio
+Copyright (c) 2026 CrispFolio contributors
+
+The first-party software and associated documentation are distributed
+under the GNU Affero General Public License version 3 with the additional
+Section 7 permission for app marketplaces in LICENSE. This covers the app,
+CLI, packages, server, native code, tools and Arabic dictionary integration.
+Source and build instructions: https://github.com/CrispStrobe/CrispFolio
+For a release, use its exact commit or the matching source archive at
+https://github.com/CrispStrobe/CrispFolio/releases.
+
+Prior distributions retain their original terms. The following notice is
+retained for portions originally distributed under MIT.
+
+MIT License
+
+Copyright (c) 2026 CrispFolio contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+Third-party software, fonts, datasets, models and editions retain their
+own terms. The marketplace permission applies only to covered software.
+
 packages/folio_core/lib/src/unicode_data.g.dart is derived from the Unicode
 Character Database, © Unicode, Inc., under the Unicode License v3
 (https://www.unicode.org/license.txt).
@@ -18,13 +57,18 @@ project, Copyright (c) 2008-2009 Tanzil.info, under CC BY
 
 packages/folio_core/lib/src/greek_latin.g.dart holds words and how often they render each other, counted
 by packages/folio_tools/tool/word_pairs.dart in volumes of the Patrologia Graeca: the Latin from scans
-of the Internet Archive (public domain), the Greek as recognised by Calfa and GREgORI
-(https://doi.org/10.5281/zenodo.19915273, CC BY 4.0), and that of volumes 10, 19, 40, 131, 132, 142 and 143 with the CLLG model
-(https://doi.org/10.5281/zenodo.23999544, CC BY 4.0).
+of the Internet Archive (public domain), the Greek of 95 volumes by clement315
+(https://github.com/clement315/Patrologiae-Graecae-Patris-Migne, CC BY 4.0), of 18 as recognised by Calfa and
+GREgORI (https://doi.org/10.5281/zenodo.19915273, CC BY 4.0), and of 31, which tool/read_greek.py read, with
+the CLLG model (https://doi.org/10.5281/zenodo.23999544, CC BY 4.0).
 
 packages/folio_core/lib/src/numbering.g.dart is generated from the versification
 tables of sillsdev/machine.py, Copyright (c) SIL Global, under the MIT licence
 in packages/folio_core/lib/LICENSE-SIL.txt.
+
+packages/folio_core/lib/src/genealogy.dart follows the rules of open-cbgm by Joey McCollum (MIT,
+https://github.com/jjmccollum/open-cbgm) for the Coherence-Based Genealogical Method of Gerd Mink. The code
+is our own; its test uses the small example of that project and the numbers its tests expect.
 
 The tokenizer and the model converter in packages/folio_translate follow
 CrispASR, and its matrix kernel onnx_runtime_dart, by the owner of this project,
@@ -71,9 +115,33 @@ Alegreya Sans, Gentium Plus, Noto Serif Hebrew, Noto Sans Syriac, Noto Sans Copt
 Noto Sans Thai, Scheherazade New, and Tashkeel Kitab and Poetry Kitab by ieasybooks, which derive from
 Scheherazade New.
 
+Edition Titles and Edition Kana Hangul are renamed subsets of Noto Sans SC and KR from google/fonts,
+copyright 2014-2021 Adobe, licensed under the SIL Open Font License 1.1.
+See app/assets/fonts/OFL-editiontitles.txt and tool/subset_edition_titles.py.
+
 packages/folio_tools/lib/src/font_rules and arabic_typing come from crisp-diacritics (MIT), by the
 owner of this project. The rules for Hebrew themselves are downloaded, as models are; their file is
 under the SIL Open Font License 1.1. The list of words of arabic_typing, packages/folio_tools/lib/arabic_words.xz, holds words and how
 frequent they are, counted from Wikipedia in Arabic and Moroccan Arabic (CC BY-SA 4.0), from
 "arabic_tweets_dialects" by amgadhasan (MIT) and from the Arabic Dialects Dataset by Mahmoud
 El-Haj, Paul Rayson and Mariam Aboelezz (CC BY 4.0).
+
+Latin stem and inflection data in packages/folio_core/lib/src/latin_verbs.g.dart
+Extracted from DICTLINE.GEN and INFLECTS.LAT at
+https://github.com/mk270/whitakers-words/tree/e958a5bbc17327884dacfcfe8ec5df789a30eaa4
+
+WORDS, a Latin dictionary, by Colonel William Whitaker (USAF, Retired)
+
+Copyright William A. Whitaker (1936-2010)
+
+This is a free program, which means it is proper to copy it and pass
+it on to your friends. Consider it a developmental item for which
+there is no charge. However, just for form, it is Copyrighted
+(c). Permission is hereby freely given for any and all use of program
+and data. You can sell it as your own, but at least tell me.
+
+This version is distributed without obligation, but the developer
+would appreciate comments and suggestions.
+
+All parts of the WORDS system, source code and data files, are made freely
+available to anyone who wishes to use them, for whatever purpose.

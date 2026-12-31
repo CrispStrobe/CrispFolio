@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 import 'dart:typed_data';
 
-import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/foundation.dart' show compute, kIsWeb, mapEquals, setEquals;
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:folio_tools/folio_tools.dart';
@@ -12,15 +12,25 @@ import 'package:material_ui/material_ui.dart';
 
 import '../words/words.dart';
 import 'arabic_letters.dart';
+import 'arabic_study.dart';
+import 'compact_dictionaries.dart';
 import 'build.dart' as build;
 import 'diacritics_fonts.dart';
+import 'learning_profiles.dart';
 import 'mark.dart';
 import 'notices.dart';
 import 'reading_view.dart';
+import 'reading_workspace.dart';
 import 'secrets.dart';
+import 'sessions.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
+import 'study_preset.dart';
+
+({ParallelSuggestions result, Uint8List? replacement}) _comparePacks(
+  (Pack, int, Pack, Uint8List?) job,
+) => compareWithMap(job.$1, job.$2, job.$3, job.$4);
 
 typedef AddTo = Future<Uint8List> Function(build.TextJob job, {CancellationToken? cancel});
 typedef Linker = Future<Uint8List> Function(
@@ -137,7 +147,25 @@ class Shelf extends ChangeNotifier
   final bool forStore;
 
   final Storage _storage;
+  late final arabicStudy = ArabicStudy(
+    CompactDictionaries(_storage, isOfflineOnly: () => offlineOnly),
+  );
   late final scans = LocalScans(_storage);
+
+  late final _study = LearningProfiles(_storage, notifyListeners);
+  LearningProfiles get study => _study;
+  LearningProfile? get learningProfile => _study.learningProfile;
+  List<String> get learningProfiles => _study.learningProfiles;
+  String get activeLearner => _study.activeLearner;
+  bool get learningOverlay => _study.learningOverlay;
+  Future<LearningProfile> openLearningProfile() => _study.openLearningProfile();
+  Future<void> selectLearner(String name) => _study.selectLearner(name);
+  Future<void> updateLearningProfile(void Function(LearningProfile) edit) =>
+      _study.updateLearningProfile(edit);
+  Future<void> replaceLearningProfile(LearningProfile profile) =>
+      _study.replaceLearningProfile(profile);
+  Future<void> toggleLearningOverlay() => _study.toggleLearningOverlay();
+
   final SecretStore? _secrets;
   final Downloader _download;
   final Linker _link;
@@ -187,8 +215,62 @@ class Shelf extends ChangeNotifier
   /// Scoped notifier for bookmarks and notes.
   final marksNotifier = MarksNotifier();
 
+  /// Persistent reading/study sessions, favorite assets, and managed download queue.
+  late final SessionStore sessions = SessionStore(
+    persist: (json) => _save('sessions.json', json),
+    hasAsset: has,
+    installEntry: (entry, {cancel}) => install(entry, cancel: cancel),
+    cancelActive: cancelDownload,
+  );
+
   /// Per-task progress notifiers that never trigger full [Shelf] rebuilds.
   final progress = TaskProgressNotifier();
+
+  /// Persisted scholarly terminology review overrides (`SCH-03`), keyed by
+  /// `conceptId|editionId|ref|matchedForm`.
+  final Map<String, TermReviewStatus> terminologyReviews = {};
+
+  /// User-authored multilingual philosophical concepts persisted locally (`SCH-03`).
+  final List<TermConcept> customTerms = [];
+  TerminologyConcordance? _terminology;
+
+  /// Active terminology concordance combining built-in and custom concepts.
+  TerminologyConcordance get terminology => _terminology ??= TerminologyConcordance(
+    concepts: [...pilotPhilosophicalTerms, ...customTerms],
+  );
+
+  Future<void> _saveTerminology() => _save('terminology.json', {
+    'reviews': {for (final e in terminologyReviews.entries) e.key: e.value.name},
+    'customTerms': [for (final c in customTerms) c.toJson()],
+  });
+
+  /// Records or clears a scholarly review status for a terminology attestation.
+  Future<void> setTerminologyReview(String key, TermReviewStatus? status) async {
+    if (status == null) {
+      terminologyReviews.remove(key);
+    } else {
+      terminologyReviews[key] = status;
+    }
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Adds or updates a user-authored philosophical concept and persists it locally.
+  Future<void> addCustomTerm(TermConcept concept) async {
+    customTerms.removeWhere((c) => c.id == concept.id);
+    customTerms.add(concept);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
+
+  /// Removes a user-authored philosophical concept by [id] and persists the change.
+  Future<void> removeCustomTerm(String id) async {
+    customTerms.removeWhere((c) => c.id == id);
+    _terminology = null;
+    notifyListeners();
+    await _saveTerminology();
+  }
 
   /// Bytes received so far, for texts being downloaded.
   final downloads = <String, int>{};
@@ -203,7 +285,56 @@ class Shelf extends ChangeNotifier
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
+  StudyPreset studyPreset = StudyPreset.automatic;
   final studyLayouts = <String, Map<String, String>>{};
+  // The detail pane is replaced when moving between passage and word study.
+  // Remember one explicit prediction, without retaining its book or saving
+  // any text to settings. Pasted input never enters this cache.
+  ({WeakReference<Pack> book, int passage, Json result, Map<int, String> hints})? _arabicPrediction;
+
+  String? liveArabicReading(Pack book, int passage, int token) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != passageModel('ar')?.id ||
+        !installedModels.contains(last.result['model'])) {
+      return null;
+    }
+    return last.hints[token];
+  }
+
+  Json? arabicPrediction(Pack book, int passage, String model) {
+    final last = _arabicPrediction;
+    if (last == null ||
+        !identical(last.book.target, book) ||
+        last.passage != passage ||
+        last.result['model'] != model ||
+        !installedModels.contains(model)) {
+      return null;
+    }
+    return last.result;
+  }
+
+  void rememberArabicPrediction(Pack book, int passage, Json? result) {
+    if (result != null) {
+      final hints = arabicEditionSuggestions(book, passage, result);
+      final refresh = hints.isNotEmpty || (_arabicPrediction?.hints.isNotEmpty ?? false);
+      _arabicPrediction = (
+        book: WeakReference(book),
+        passage: passage,
+        result: result,
+        hints: hints,
+      );
+      if (refresh) notifyListeners();
+    } else if (identical(_arabicPrediction?.book.target, book) &&
+        _arabicPrediction?.passage == passage) {
+      final refresh = _arabicPrediction!.hints.isNotEmpty;
+      _arabicPrediction = null;
+      if (refresh) notifyListeners();
+    }
+  }
+
   final _nlpSelections = <String, String>{};
 
   CrispNlpModel? passageModel(String language) {
@@ -215,6 +346,9 @@ class Shelf extends ChangeNotifier
 
   Future<void> selectPassageModel(CrispNlpModel model) async {
     if (!crispNlpOptions(model.language).contains(model)) return;
+    if (model.language == 'ar' && _arabicPrediction?.result['model'] != model.id) {
+      _arabicPrediction = null;
+    }
     _nlpSelections[model.language] = model.id;
     await saveSettings();
   }
@@ -236,10 +370,10 @@ class Shelf extends ChangeNotifier
   }
 
   void recordReading(String id) {
+    final item = itemById(id);
     if (recentTexts.firstOrNull == id ||
-        !items.any(
-          (i) => i.info.id == id && const {'plain', 'bible'}.contains(i.info.references),
-        )) {
+        item == null ||
+        !const {'plain', 'bible'}.contains(item.info.references)) {
       return;
     }
     recentTexts = [id, ...recentTexts.where((other) => other != id && has(other)).take(4)];
@@ -249,6 +383,125 @@ class Shelf extends ChangeNotifier
   /// The text shown beside another one.
   Map<String, String> beside = {};
   final parallelHistory = ParallelHistory();
+
+  Future<ParallelSuggestions> comparePassages(Pack a, int passage, Pack b) async {
+    final name = parallelMapName(a.info.id, b.info.id);
+    Uint8List? cached;
+    try {
+      cached = await _storage.read(name);
+    } catch (_) {
+      // Cache access is optional, including on read-only storage.
+    }
+    final job = (a, passage, b, cached);
+    final match = a.tokenCount + b.tokenCount < 2000
+        ? _comparePacks(job)
+        : await compute(_comparePacks, job);
+    if (match.replacement case final bytes?) {
+      try {
+        await _storage.write(name, bytes);
+      } catch (_) {
+        // A storage quota must not hide an available comparison.
+      }
+    }
+    return match.result;
+  }
+
+  /// Refine one bounded window, reusing checked model and edition bytes.
+  /// Derived proposals live in disposable local storage, not in either pack.
+  Future<ParallelRefinement?> refineParallel(
+    Pack a,
+    int passage,
+    Pack b, {
+    MeaningSearchModel? model,
+  }) async {
+    final window = refinementWindow(a, passage, b);
+    if (window == null) return null;
+    final key = refinementModelKey(model);
+    final name = '${parallelMapName(a.info.id, b.info.id)}.refined';
+    final entry = key == null ? null : refinementMapName(a, b, window, key);
+    Future<Map<String, String>> cached() async {
+      try {
+        final bytes = await _storage.read(name);
+        if (bytes != null && bytes.length <= 4 * 1024 * 1024) {
+          final data = jsonDecode(utf8.decode(bytes));
+          if (data is Map<String, dynamic>) {
+            return {
+              for (final e in data.entries)
+                if (e.value is String) e.key: e.value as String,
+            };
+          }
+        }
+      } catch (_) {
+        // Old, unavailable or damaged derived cache.
+      }
+      return {};
+    }
+
+    if (entry != null) {
+      final data = await cached();
+      if (data[entry] case final encoded?) {
+        try {
+          final found = ParallelRefinement.decode(a, b, window, key!, base64Decode(encoded));
+          if (found != null) return found;
+        } on FormatException {
+          // Recompute damaged entries.
+        }
+      }
+    }
+    final result = await ParallelRefinement.build(
+      a,
+      b,
+      window,
+      model: model,
+      encoder: model == null ? null : await encoder(model),
+    );
+    final bytes = entry == null ? null : result.encode(a, b);
+    if (entry != null && bytes != null) {
+      try {
+        final data = await cached();
+        data.remove(entry);
+        data[entry] = base64Encode(bytes);
+        while (data.length > 64) {
+          data.remove(data.keys.first);
+        }
+        final encoded = Uint8List.fromList(utf8.encode(jsonEncode(data)));
+        if (encoded.length <= 4 * 1024 * 1024) await _storage.write(name, encoded);
+      } catch (_) {
+        // Storage is optional.
+      }
+    }
+    return result;
+  }
+
+  Future<void> forgetComparison(String a, String b) async {
+    parallelHistory.forget(a, b);
+    for (final name in [
+      parallelMapName(a, b),
+      parallelMapName(b, a),
+      '${parallelMapName(a, b)}.refined',
+      '${parallelMapName(b, a)}.refined',
+    ]) {
+      try {
+        await _storage.delete(name);
+      } catch (_) {
+        // Disposable files must not prevent edition removal.
+      }
+    }
+  }
+
+  final workspaces = <ReadingWorkspace>[];
+
+  Future<void> saveWorkspace(ReadingWorkspace item) {
+    workspaces.removeWhere((w) => w.source == item.source && w.name == item.name);
+    workspaces.insert(0, item);
+    return saveSettings(quiet: true);
+  }
+
+  Future<void> deleteWorkspace(ReadingWorkspace item) {
+    workspaces.remove(item);
+    return saveSettings();
+  }
+
   // Only hashes live here. The actual links are layers on installed packs.
   final _alignmentCache = <(String, String), (String, String, String)>{};
 
@@ -280,9 +533,9 @@ class Shelf extends ChangeNotifier
     final others = marks.where((m) => m.text != mark.text || m.ref != mark.ref).toList();
     final pack = has(mark.text) ? await open(mark.text) : null;
     final count = pack?.passageCount ?? 0;
-    final at = {for (var i = 0; i < count; i++) pack!.refs[i]: i};
+    int pos(String ref) => pack == null ? count : (pack.find(ref).firstOrNull ?? count);
     final same = [...others.where((m) => m.text == mark.text), mark]
-      ..sort((a, b) => (at[a.ref] ?? count).compareTo(at[b.ref] ?? count));
+      ..sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
     marks = [...others.where((m) => m.text != mark.text), ...same];
     await _saveMarks();
   }
@@ -341,10 +594,9 @@ class Shelf extends ChangeNotifier
       for (final textId in touchedTexts) {
         if (!has(textId)) continue;
         final pack = await open(textId);
-        final at = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]: i};
-        byText[textId]!.sort(
-          (a, b) => (at[a.ref] ?? pack.passageCount).compareTo(at[b.ref] ?? pack.passageCount),
-        );
+        final count = pack.passageCount;
+        int pos(String ref) => pack.find(ref).firstOrNull ?? count;
+        byText[textId]!.sort((a, b) => pos(a.ref).compareTo(pos(b.ref)));
       }
       marks = [for (final list in byText.values) ...list];
       await _saveMarks();
@@ -428,6 +680,7 @@ class Shelf extends ChangeNotifier
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true;
+  bool showJudaeoArabicScript = false;
   final glossEditions = <String>{};
 
   /// Whether words are shown with the points or accents that were added.
@@ -442,15 +695,37 @@ class Shelf extends ChangeNotifier
   /// The letters in which Arabic is shown.
   ArabicLetters arabicLetters = ArabicLetters.plain;
 
-  /// Chooses the letters for Arabic and loads their font.
-  Future<void> showArabicIn(ArabicLetters letters) async {
+  /// Chooses the letters for Arabic and loads their font (bundled or on-demand).
+  Future<void> showArabicIn(
+    ArabicLetters letters, {
+    Future<Uint8List> Function(String url)? fetch,
+    Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
+  }) async {
     final previous = arabicLetters;
     arabicLetters = letters;
     await saveSettings();
     try {
-      await letters.load();
+      if (letters.fileName != null && letters.downloadUrl != null) {
+        await notices.during(
+          tr('Loading font: {0}', [letters.family]),
+          DiacriticsFontLoader.ensureLoaded(
+            family: letters.family,
+            version: letters.version!,
+            fileName: letters.fileName!,
+            downloadUrl: letters.downloadUrl!,
+            storage: _storage,
+            expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+            fetch: fetch ?? _offlineFontGuard,
+            register: register,
+          ),
+        );
+      } else {
+        await letters.load();
+      }
+      if (!_disposed) notifyListeners();
     } catch (error) {
-      notices.say(explain(error));
+      notices.say(explain(error), kind: NoticeKind.error);
       if (arabicLetters == letters) {
         arabicLetters = previous;
         await saveSettings();
@@ -465,10 +740,12 @@ class Shelf extends ChangeNotifier
   /// - [hebrewNoDagesh] (`ss01`): vowels & shin/sin dots only
   /// - [hebrewKnownOnly] (`ss03`): known lexicon words only
   /// - [hebrewBareYhwh] (`ss04`): leave the Tetragrammaton bare
+  /// - [hebrewDotsOnly] (`ss05`): dagesh, mappiq & shin/sin dots only
   /// - [hebrewMishnah] (`ss06`): the Mishnah as in the Kaufmann manuscript
   bool hebrewNoDagesh = false,
       hebrewKnownOnly = false,
       hebrewBareYhwh = false,
+      hebrewDotsOnly = false,
       hebrewMishnah = false;
 
   /// Chooses the font for Hebrew texts and loads it on demand (cached locally).
@@ -476,6 +753,7 @@ class Shelf extends ChangeNotifier
     HebrewLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = hebrewLetters;
     hebrewLetters = letters;
@@ -490,11 +768,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (hebrewLetters == letters) {
@@ -519,6 +798,7 @@ class Shelf extends ChangeNotifier
     GreekLetters letters, {
     Future<Uint8List> Function(String url)? fetch,
     Future<void> Function(String family, Uint8List bytes)? register,
+    String? expectedSha256,
   }) async {
     final previous = greekLetters;
     greekLetters = letters;
@@ -533,11 +813,12 @@ class Shelf extends ChangeNotifier
           fileName: letters.fileName!,
           downloadUrl: letters.downloadUrl!,
           storage: _storage,
-          fetch: fetch,
+          expectedSha256: expectedSha256 ?? (fetch == null ? letters.sha256 : null),
+          fetch: fetch ?? _offlineFontGuard,
           register: register,
         ),
       );
-      notifyListeners();
+      if (!_disposed) notifyListeners();
     } catch (error) {
       notices.say(explain(error), kind: NoticeKind.error);
       if (greekLetters == letters) {
@@ -547,8 +828,26 @@ class Shelf extends ChangeNotifier
     }
   }
 
+  bool _disposed = false;
+
   /// Whether Latin letters become Arabic in fields for words of any language.
   bool typesArabic = false;
+
+  /// Whether all outbound network downloads and remote requests are blocked
+  /// (`PARITY-08`). Locally installed packs, cached fonts, and local imports
+  /// remain fully usable.
+  bool offlineOnly = false;
+
+  Future<Uint8List> Function(String url)? get _offlineFontGuard => offlineOnly
+      ? (_) => Future<Uint8List>.error(UserError(tr('Offline-only mode is enabled')))
+      : null;
+
+  /// Enables or disables offline-only mode and persists the preference.
+  Future<void> setOfflineOnly(bool value) async {
+    if (offlineOnly == value) return;
+    offlineOnly = value;
+    await saveSettings();
+  }
 
   Future<LatinToArabic>? _arabicReader;
 
@@ -571,6 +870,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Set<String> installedModels = {};
+  Set<String> storedModels = {};
 
   /// How much is done, for models being downloaded.
   final modelDownloads = <String, double>{};
@@ -630,12 +930,14 @@ class Shelf extends ChangeNotifier
   List<ShelfItem>? _indexedItems;
   List<PackInfo> _cachedPacks = const [];
   Set<String> _cachedItemIds = const {};
+  Map<String, ShelfItem> _cachedItemsById = const {};
 
   void _syncItemCache() {
     if (identical(_indexedItems, items)) return;
     _indexedItems = items;
     _cachedPacks = List.unmodifiable([for (final i in items) i.info]);
     _cachedItemIds = {for (final i in items) i.info.id};
+    _cachedItemsById = {for (final i in items) i.info.id: i};
   }
 
   @override
@@ -643,6 +945,13 @@ class Shelf extends ChangeNotifier
     _syncItemCache();
     return _cachedPacks;
   }
+
+  ShelfItem? itemById(String id) {
+    _syncItemCache();
+    return _cachedItemsById[id];
+  }
+
+  PackInfo? packById(String id) => itemById(id)?.info;
 
   /// Whether the text [id] is here. So is each state of a text that is here, see [packOfState].
   bool has(String id) {
@@ -655,14 +964,55 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> load() async {
-    final (index, meaning, storedService, storedMarks, storedChoices, s) = await (
-      _json('index.json'),
-      _json('meaning.json'),
-      _loadService(),
-      _json('marks.json'),
-      _json('choices.json'),
-      _json('settings.json'),
-    ).wait;
+    // Restore only the overlay profile at startup. Corrupt learner data must
+    // not block the rest of the library or be silently overwritten.
+    try {
+      await _study.restoreOverlay();
+    } catch (_) {
+      // Learn reports the stored failure when the learner opens it.
+    }
+    final Json? index, meaning, storedMarks, storedChoices, s, storedSessions, storedTerminology;
+    final TranslationService? storedService;
+    if (_storage case final BatchStorage batch) {
+      final files = await batch.readMany(const [
+        'index.json',
+        'meaning.json',
+        'service.json',
+        'marks.json',
+        'choices.json',
+        'settings.json',
+        'sessions.json',
+        'terminology.json',
+      ]);
+      index = _decodeJson(files['index.json']);
+      meaning = _decodeJson(files['meaning.json']);
+      storedService = await _loadServiceFrom(_decodeJson(files['service.json']));
+      storedMarks = _decodeJson(files['marks.json']);
+      storedChoices = _decodeJson(files['choices.json']);
+      s = _decodeJson(files['settings.json']);
+      storedSessions = _decodeJson(files['sessions.json']);
+      storedTerminology = _decodeJson(files['terminology.json']);
+    } else {
+      (
+        index,
+        meaning,
+        storedService,
+        storedMarks,
+        storedChoices,
+        s,
+        storedSessions,
+        storedTerminology,
+      ) = await (
+        _json('index.json'),
+        _json('meaning.json'),
+        _loadService(),
+        _json('marks.json'),
+        _json('choices.json'),
+        _json('settings.json'),
+        _json('sessions.json'),
+        _json('terminology.json'),
+      ).wait;
+    }
     items = [for (final i in (index?['items'] as List? ?? const [])) ShelfItem.fromJson(i as Json)];
     _setPrepared(meaning);
     service = storedService;
@@ -670,19 +1020,44 @@ class Shelf extends ChangeNotifier
       for (final m in (storedMarks?['marks'] as List? ?? const [])) Mark.fromJson(m as Json),
     ];
     choices = {...?storedChoices?.cast()};
+    sessions.restore(storedSessions);
+    terminologyReviews.clear();
+    customTerms.clear();
+    _terminology = null;
+    if (storedTerminology?['reviews'] case final Map<Object?, Object?> rawReviews) {
+      for (final entry in rawReviews.entries) {
+        final status = TermReviewStatus.values.asNameMap()[entry.value];
+        if (entry.key is String && status != null) {
+          terminologyReviews[entry.key! as String] = status;
+        }
+      }
+    }
+    if (storedTerminology?['customTerms'] case final List<Object?> rawTerms) {
+      for (final raw in rawTerms) {
+        if (raw is Map<Object?, Object?>) {
+          final concept = TermConcept.fromJson(raw.cast<String, Object?>());
+          if (concept.id.isNotEmpty && concept.expressions.isNotEmpty) {
+            customTerms.add(concept);
+          }
+        }
+      }
+    }
     if (s != null) {
-      theme = ThemeMode.values.asNameMap()[s['theme']] ?? theme;
-      textSize = (s['textSize'] as num?)?.toDouble() ?? textSize;
+      final settings = s;
+      theme = ThemeMode.values.asNameMap()[settings['theme']] ?? theme;
+      textSize = (settings['textSize'] as num?)?.toDouble() ?? textSize;
       Set<String> installed(String key) =>
-          (s[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
+          (settings[key] as List?)?.whereType<String>().where(has).toSet() ?? {};
       final readable = {
         for (final p in packs)
           if (const {'plain', 'bible'}.contains(p.references)) p.id,
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
       preferredSources = installed('preferredSources');
+      studyPreset =
+          StudyPreset.values.asNameMap()[settings['studyPreset']] ?? StudyPreset.automatic;
       studyLayouts.clear();
-      if (s['studyLayouts'] case final Json layouts) {
+      if (settings['studyLayouts'] case final Json layouts) {
         for (final entry in layouts.entries) {
           if (entry.value case final Json rows) {
             studyLayouts[entry.key] = {
@@ -694,20 +1069,24 @@ class Shelf extends ChangeNotifier
         }
       }
       _nlpSelections.clear();
-      if (s['nlpSelections'] case final Json choices) {
+      if (settings['nlpSelections'] case final Json choices) {
         for (final m in allModels.whereType<CrispNlpModel>()) {
           if (choices[m.language] == m.id) _nlpSelections[m.language] = m.id;
         }
       }
       studyTasks = {
-        for (final e in (s['studyTasks'] as Json? ?? const {}).entries)
+        for (final e in (settings['studyTasks'] as Json? ?? const {}).entries)
           if (has(e.key) && e.value is String) e.key: e.value as String,
       };
-      places = {...?(s['places'] as Json?)?.cast()};
-      beside = {...?(s['beside'] as Json?)?.cast()};
-      parallelHistory.restore(s['parallelHistory']);
+      places = {...?(settings['places'] as Json?)?.cast()};
+      beside = {...?(settings['beside'] as Json?)?.cast()};
+      parallelHistory.restore(settings['parallelHistory']);
+      workspaces.clear();
+      if (settings['workspaces'] case final List<Object?> saved) {
+        workspaces.addAll(saved.map(ReadingWorkspace.parse).whereType<ReadingWorkspace>());
+      }
       _alignmentCache.clear();
-      if (s['alignmentCache'] case final List<Object?> entries) {
+      if (settings['alignmentCache'] case final List<Object?> entries) {
         for (final entry in entries.take(128)) {
           if (entry case [
             final String a,
@@ -723,21 +1102,22 @@ class Shelf extends ChangeNotifier
       final byName = ReadingView.values.asNameMap();
       views = {
         // How earlier versions kept it.
-        for (final id in s['interlinear'] as List? ?? const <Object?>[])
+        for (final id in settings['interlinear'] as List? ?? const <Object?>[])
           id! as String: ReadingView.words,
         for (final MapEntry(:key, :value)
-            in ((s['views'] as Json?) ?? const <String, Object?>{}).entries)
+            in ((settings['views'] as Json?) ?? const <String, Object?>{}).entries)
           key: ?byName[value],
       };
-      bySentence = s['bySentence'] as bool? ?? true;
-      linkAlone = s['linkAlone'] as bool? ?? true;
-      showTransliteration = s['transliteration'] as bool? ?? true;
+      bySentence = settings['bySentence'] as bool? ?? true;
+      linkAlone = settings['linkAlone'] as bool? ?? true;
+      showTransliteration = settings['transliteration'] as bool? ?? true;
+      showJudaeoArabicScript = settings['judaeoArabicScript'] as bool? ?? false;
       glossEditions
         ..clear()
-        ..addAll((s['glossEditions'] as List? ?? const []).whereType<String>());
-      showPoints = s['points'] as bool? ?? true;
+        ..addAll((settings['glossEditions'] as List? ?? const []).whereType<String>());
+      showPoints = settings['points'] as bool? ?? true;
       double limit(String key) {
-        final n = s[key];
+        final n = settings[key];
         return n is num && n >= 0.05 && n <= 0.95 ? n.toDouble() : .5;
       }
 
@@ -750,12 +1130,14 @@ class Shelf extends ChangeNotifier
       hebrewNoDagesh = s['hebrewNoDagesh'] as bool? ?? false;
       hebrewKnownOnly = s['hebrewKnownOnly'] as bool? ?? false;
       hebrewBareYhwh = s['hebrewBareYhwh'] as bool? ?? false;
+      hebrewDotsOnly = s['hebrewDotsOnly'] as bool? ?? false;
       hebrewMishnah = s['hebrewMishnah'] as bool? ?? false;
       greekLetters = GreekLetters.values.asNameMap()[s['greekLetters']] ?? greekLetters;
       greekBreathingsOnly = s['greekBreathingsOnly'] as bool? ?? false;
       greekAcuteOnly = s['greekAcuteOnly'] as bool? ?? false;
       greekBareOnly = s['greekBareOnly'] as bool? ?? false;
       typesArabic = s['typesArabic'] as bool? ?? false;
+      offlineOnly = s['offlineOnly'] as bool? ?? false;
       showEdition = s['edition'] as bool? ?? true;
       showPlaces = s['placeMarks'] as bool? ?? true;
       showSentence = s['sentence'] as bool? ?? false;
@@ -777,30 +1159,53 @@ class Shelf extends ChangeNotifier
         readers = readersOf(WidgetsBinding.instance.platformDispatcher.locales);
       }
     }
-    unawaited(arabicLetters.load().catchError((Object _) {}));
+    void notifyOnLoaded(Future<void> job) => unawaited(
+      job.then((_) {
+        if (!_disposed) notifyListeners();
+      }, onError: (Object _) {}),
+    );
+    if (arabicLetters.fileName != null && arabicLetters.downloadUrl != null) {
+      notifyOnLoaded(
+        DiacriticsFontLoader.ensureLoaded(
+          family: arabicLetters.family,
+          version: arabicLetters.version!,
+          fileName: arabicLetters.fileName!,
+          downloadUrl: arabicLetters.downloadUrl!,
+          storage: _storage,
+          expectedSha256: arabicLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
+      );
+    } else if (arabicLetters != ArabicLetters.plain) {
+      notifyOnLoaded(arabicLetters.load());
+    }
     if (hebrewLetters.fileName != null && hebrewLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: hebrewLetters.family,
           version: hebrewLetters.version!,
           fileName: hebrewLetters.fileName!,
           downloadUrl: hebrewLetters.downloadUrl!,
           storage: _storage,
-        ).catchError((Object _) {}),
+          expectedSha256: hebrewLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
       );
     }
     if (greekLetters.fileName != null && greekLetters.downloadUrl != null) {
-      unawaited(
+      notifyOnLoaded(
         DiacriticsFontLoader.ensureLoaded(
           family: greekLetters.family,
           version: greekLetters.version!,
           fileName: greekLetters.fileName!,
           downloadUrl: greekLetters.downloadUrl!,
           storage: _storage,
-        ).catchError((Object _) {}),
+          expectedSha256: greekLetters.sha256,
+          fetch: _offlineFontGuard,
+        ),
       );
     }
-    speak();
+    await _speak();
   }
 
   /// The effective UI language code (`en`, `de`, or `fr`).
@@ -808,19 +1213,42 @@ class Shelf extends ChangeNotifier
       ? language!
       : languageFor(WidgetsBinding.instance.platformDispatcher.locales);
 
+  int _languageRequest = 0;
+
   /// Sets the language of the app, as chosen or as on the device.
-  void speak() {
-    appLanguage = activeLanguage;
-    appearance.update(theme, activeLanguage);
+  void speak() => unawaited(_speak());
+
+  Future<void> _speak() async {
+    final request = ++_languageRequest;
+    final code = activeLanguage;
+    if (!languageReady(code)) {
+      try {
+        await prepareLanguage(code);
+      } catch (error) {
+        if (request != _languageRequest) return;
+        appearance.update(theme, appLanguage);
+        notices.say(explain(error), kind: NoticeKind.error);
+        return;
+      }
+      if (request != _languageRequest) return;
+    }
+    appLanguage = code;
+    appearance.update(theme, code);
     library.notify();
     marksNotifier.notify();
     notifyListeners();
   }
 
-  Future<Json?> _json(String name) async {
-    final bytes = await _storage.read(name);
-    return bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
-  }
+  /// Reading progress belongs to the exact installed edition and stays local.
+  Future<Json?> readReadingProgress(String id) => _json('reading-plan-$id.json');
+
+  Future<void> writeReadingProgress(String id, Json progress) =>
+      _save('reading-plan-$id.json', progress);
+
+  static Json? _decodeJson(Uint8List? bytes) =>
+      bytes == null ? null : jsonDecode(utf8.decode(bytes)) as Json;
+
+  Future<Json?> _json(String name) async => _decodeJson(await _storage.read(name));
 
   Future<void> _save(String name, Json value) =>
       _storage.write(name, utf8.encode(jsonEncode(value)));
@@ -838,11 +1266,24 @@ class Shelf extends ChangeNotifier
   /// Finds out which models there are. Opening the folder can wait until
   /// somebody wants to translate.
   Future<void> loadModels() async {
+    final wasKnown = _modelsKnown;
+    final prevModels = installedModels;
+    final prevStored = storedModels;
+    final prevPrepared = prepared;
     installedModels = await _models.installed();
+    storedModels = switch (_models) {
+      build.StoredModelFiles(:final storedFiles) => storedFiles,
+      _ => installedModels,
+    };
     _modelsKnown = true;
     await _loadPrepared();
-    library.notify();
-    notifyListeners();
+    if (!wasKnown ||
+        !setEquals(prevModels, installedModels) ||
+        !setEquals(prevStored, storedModels) ||
+        !mapEquals(prevPrepared, prepared)) {
+      library.notify();
+      notifyListeners();
+    }
   }
 
   Future<void> _loadPrepared() async => _setPrepared(await _json('meaning.json'));
@@ -856,8 +1297,27 @@ class Shelf extends ChangeNotifier
 
   bool canHold(LocalModel model) => (!forStore || model.storeSafe) && _models.canHold(model);
 
-  Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      _models.predictPassage(model, text, cancel);
+  Future<Json> predictPassage(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel, {
+    Pack? book,
+    int? passage,
+    ArabicNlpInput? input,
+  }) {
+    final models = _models;
+    if (model.language == 'ar' &&
+        book != null &&
+        passage != null &&
+        models is build.ArabicEditionPredictor &&
+        (input?.source ?? text) == book.passageText(passage)) {
+      final rows = arabicRankInput(book, passage, input: input);
+      if (rows != null) {
+        return (models as build.ArabicEditionPredictor).predictArabic(model, text, cancel, rows);
+      }
+    }
+    return models.predictPassage(model, text, cancel);
+  }
 
   /// Whether models link words with the native library, much faster.
   bool get linksFast => _models.linksFast;
@@ -879,8 +1339,10 @@ class Shelf extends ChangeNotifier
   final _modelsComing = <String, Future<void>>{};
 
   /// Downloads [model]. If that is under way, waits for it.
-  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) =>
-      _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  Future<void> getModel(LocalModel model, {CancellationToken? cancel}) {
+    if (offlineOnly) return Future<void>.error(UserError(tr('Offline-only mode is enabled')));
+    return _once(_modelsComing, model.id, () => _getModel(model, cancel), cancel);
+  }
 
   /// Does [work], unless it is among those [underWay] already. Then waits for
   /// that, and [cancel] ends only the waiting.
@@ -933,6 +1395,7 @@ class Shelf extends ChangeNotifier
       if (engine is Closeable) await engine.close();
     }
     await _models.remove(id);
+    if (_arabicPrediction?.result['model'] == id) _arabicPrediction = null;
     await loadModels();
   }
 
@@ -958,6 +1421,7 @@ class Shelf extends ChangeNotifier
 
   @override
   Future<Uint8List?> finishedDirections(Uri address) async {
+    if (offlineOnly) return null;
     final client = http.Client();
     try {
       return await fetchFile(address, client);
@@ -1056,8 +1520,10 @@ class Shelf extends ChangeNotifier
   /// The service that may translate, if the user has chosen one.
   TranslationService? service;
 
-  Future<TranslationService?> _loadService() async {
-    final loaded = TranslationService.fromJson(await _json('service.json'));
+  Future<TranslationService?> _loadService() async => _loadServiceFrom(await _json('service.json'));
+
+  Future<TranslationService?> _loadServiceFrom(Json? raw) async {
+    final loaded = TranslationService.fromJson(raw);
     final secrets = _secrets;
     if (loaded == null || secrets == null) return loaded;
     if (loaded.key.isNotEmpty) {
@@ -1114,7 +1580,8 @@ class Shelf extends ChangeNotifier
   List<Machine> machinesFor(PackInfo text, String target) => [
     for (final m in models)
       if (installedModels.contains(m.id) && m.fits(text, target)) LocalMachine(this, m),
-    if (service case final s? when s.missing == null) s,
+    if (!offlineOnly)
+      if (service case final s? when s.missing == null) s,
   ];
 
   static bool isMachine(String id) => id.endsWith('-machine');
@@ -1142,6 +1609,9 @@ class Shelf extends ChangeNotifier
     bool ifBetter = false,
     List<int> notesIn = const [],
   }) async {
+    if (offlineOnly && machine is! LocalMachine) {
+      throw UserError(tr('Offline-only mode is enabled'));
+    }
     if (translating.containsKey(source)) return null;
     translating[source] = (0, passages.length);
     progress.setTranslating(source, (0, passages.length));
@@ -1197,7 +1667,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> saveSettings({bool quiet = false}) {
-    appearance.update(theme, activeLanguage);
+    appearance.update(theme, languageReady(activeLanguage) ? activeLanguage : appLanguage);
     if (!quiet) notifyListeners();
     return _save('settings.json', {
       'theme': theme.name,
@@ -1206,10 +1676,12 @@ class Shelf extends ChangeNotifier
       'recentTexts': recentTexts,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
+      'studyPreset': studyPreset.name,
       'studyLayouts': studyLayouts,
       'nlpSelections': _nlpSelections,
       'beside': beside,
       'parallelHistory': parallelHistory.toJson(),
+      'workspaces': [for (final item in workspaces) item.toJson()],
       'alignmentCache': [
         for (final e in _alignmentCache.entries)
           [e.key.$1, e.key.$2, e.value.$1, e.value.$2, e.value.$3],
@@ -1218,6 +1690,7 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
+      'judaeoArabicScript': showJudaeoArabicScript,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,
       'mtLimit': scoreLimits.mt,
@@ -1230,12 +1703,14 @@ class Shelf extends ChangeNotifier
       'hebrewNoDagesh': hebrewNoDagesh,
       'hebrewKnownOnly': hebrewKnownOnly,
       'hebrewBareYhwh': hebrewBareYhwh,
+      'hebrewDotsOnly': hebrewDotsOnly,
       'hebrewMishnah': hebrewMishnah,
       'greekLetters': greekLetters.name,
       'greekBreathingsOnly': greekBreathingsOnly,
       'greekAcuteOnly': greekAcuteOnly,
       'greekBareOnly': greekBareOnly,
       'typesArabic': typesArabic,
+      'offlineOnly': offlineOnly,
       'edition': showEdition,
       'placeMarks': showPlaces,
       'sentence': showSentence,
@@ -1302,6 +1777,7 @@ class Shelf extends ChangeNotifier
 
   /// Makes sure that nobody gets the text [id] as it was.
   void _forget(String id) {
+    if (_arabicPrediction?.book.target?.info.id == id) _arabicPrediction = null;
     for (final own in _made.where((m) => stateOfId(m)!.$1 == id).toList()) {
       _made.remove(own);
       _forget(own);
@@ -1349,6 +1825,9 @@ class Shelf extends ChangeNotifier
     if (!_allowed(entry)) {
       throw UserError('This version of the app cannot offer texts under ${info.licence.name}');
     }
+    if (archive == null && offlineOnly) {
+      throw UserError(tr('Offline-only mode is enabled'));
+    }
     if (archive != null && has(info.id)) return const <String, int>{};
     return _once(_coming, info.id, () => _install(entry, info.id, cancel, archive), cancel);
   }
@@ -1362,14 +1841,20 @@ class Shelf extends ChangeNotifier
     final token = _downloadCancels[id] = cancel ?? CancellationToken();
     downloads[id] = 0;
     progress.setDownload(id, 0);
+    sessions.trackDownloadStart(entry);
     notifyListeners();
+    Object? failure;
+    var cancelled = false;
     try {
       final built = archive != null
           ? await verifiedLocalArchive(entry, archive, cancel: token)
           : await _download(entry.ticket, (bytes) {
               final before = downloads[id] ?? 0;
               downloads[id] = bytes;
-              if (bytes ~/ 500000 != before ~/ 500000) progress.setDownload(id, bytes);
+              if (bytes ~/ 500000 != before ~/ 500000) {
+                progress.setDownload(id, bytes);
+                sessions.trackDownloadProgress(id, bytes);
+              }
             }, cancel: token);
       token.throwIfCancelled();
       if (archive != null) {
@@ -1395,10 +1880,17 @@ class Shelf extends ChangeNotifier
         await add(await _withOwnReadings(built.bytes));
       }
       return built.warnings;
+    } on CancelledException {
+      cancelled = true;
+      rethrow;
+    } catch (e) {
+      failure = e;
+      rethrow;
     } finally {
       _downloadCancels.remove(id);
       downloads.remove(id);
       progress.setDownload(id, null);
+      sessions.trackDownloadFinished(id, error: failure, cancelled: cancelled);
       notifyListeners();
     }
   }
@@ -1640,10 +2132,13 @@ class Shelf extends ChangeNotifier
     });
   }
 
-  static bool _sameWords(Pack a, Pack b) =>
-      a.tokenCount == b.tokenCount &&
-      a.passageCount == b.passageCount &&
-      [for (var p = 0; p < a.passageCount; p++) a.start(p) == b.start(p)].every((same) => same);
+  static bool _sameWords(Pack a, Pack b) {
+    if (a.tokenCount != b.tokenCount || a.passageCount != b.passageCount) return false;
+    for (var p = 0; p < a.passageCount; p++) {
+      if (a.start(p) != b.start(p)) return false;
+    }
+    return true;
+  }
 
   /// How often each text was stored.
   final _versions = <String, int>{};
@@ -1666,7 +2161,7 @@ class Shelf extends ChangeNotifier
   }
 
   Future<void> _findLemmas(String id, CancellationToken cancel) async {
-    final info = packs.firstWhere((p) => p.id == id);
+    final info = packById(id)!;
     if ((await lemmaSources(this, info)).isEmpty) await install(formsFor(info)!, cancel: cancel);
     cancel.throwIfCancelled();
     if (inflectionFor(info) case final tables? when _allowed(tables) && !has(tables.info().id)) {
@@ -1704,7 +2199,7 @@ class Shelf extends ChangeNotifier
     final sources = <Uint8List>[];
     // More words than these make it slower, and hardly better.
     var words = 0;
-    for (final i in _correctors(items.firstWhere((i) => i.info.id == id))) {
+    for (final i in _correctors(itemById(id)!)) {
       if (words > 3000000) break;
       words += i.words;
       sources.add(await _bytes(i.info.id));
@@ -1770,7 +2265,7 @@ class Shelf extends ChangeNotifier
     bool mishnah,
     MarkModel? selected,
   ) async {
-    final info = packs.firstWhere((p) => p.id == id), entry = marksFor(info)!;
+    final info = packById(id)!, entry = marksFor(info)!;
     if (selected != null) {
       if (mishnah ||
           !markModelsFor(info.language).contains(selected) ||
@@ -1872,13 +2367,87 @@ class Shelf extends ChangeNotifier
     return open(id);
   }
 
+  /// Exports word-level alignments (including reader edits, unaligned spans,
+  /// and provenance) between [sourceId] and [targetId] as a portable
+  /// [AlignmentExchangeDocument] (`EVD-02`).
+  Future<AlignmentExchangeDocument> exportAlignmentExchange(
+    String sourceId,
+    String targetId, {
+    bool includeUnaligned = true,
+  }) async {
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Install both editions before exporting alignments.');
+    }
+    final first = await open(sourceId);
+    final second = await open(targetId);
+    // Preserve the stored direction when links reside on the first pack.
+    final (
+      source,
+      target,
+    ) = linkLayerBetween(first, second) == null && linkLayerBetween(second, first) != null
+        ? (second, first)
+        : (first, second);
+    return AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: includeUnaligned,
+    );
+  }
+
+  /// Imports a portable [AlignmentExchangeDocument] JSON payload, merges it
+  /// with local alignments according to [policy], and persists accepted edits
+  /// into the target edition's corrected link layer (`EVD-02`).
+  Future<AlignmentMergeResult> importAlignmentExchange(
+    String jsonText, {
+    AlignmentConflictResolution policy = AlignmentConflictResolution.keepReaderEdits,
+  }) async {
+    final AlignmentExchangeDocument incoming;
+    try {
+      incoming = AlignmentExchangeDocument.decodeJson(jsonText);
+    } on FormatException catch (e) {
+      throw UserError('Invalid alignment exchange file: ${e.message}');
+    }
+    final sourceId = incoming.provenance.sourceEditionId;
+    final targetId = incoming.provenance.targetEditionId;
+    if (!has(sourceId) || !has(targetId)) {
+      throw UserError('Alignment file requires installed editions "$sourceId" and "$targetId".');
+    }
+    final source = await open(sourceId);
+    final target = await open(targetId);
+    final local = AlignmentExchangeDocument.extractWordLinks(
+      source,
+      target,
+      includeUnaligned: true,
+    );
+    final localByAnchor = {for (final u in local.units) u.anchorKey: u};
+    final result = local.merge(incoming, policy: policy);
+
+    // Apply all reader-edited units plus any newly added or policy-accepted incoming units.
+    final toApply = [
+      for (final u in result.document.units)
+        if (u.editedByReader ||
+            !localByAnchor.containsKey(u.anchorKey) ||
+            localByAnchor[u.anchorKey]!.conflictKey != u.conflictKey)
+          u,
+    ];
+    final changes = AlignmentExchangeDocument(
+      schemaVersion: result.document.schemaVersion,
+      provenance: result.document.provenance,
+      units: toApply,
+    ).toLinkChanges(source, target);
+    if (changes.isNotEmpty) {
+      await correctLinks((stored: targetId, source: sourceId, links: changes));
+    }
+    return result;
+  }
+
   /// Adds what each word means at its place. Downloads the dictionary that
   /// knows it if it is not there yet.
   Future<void> addMeanings(String id) =>
       _adding(id, AidKind.meanings, (cancel) => _addMeanings(id, cancel));
 
   Future<void> _addMeanings(String id, CancellationToken cancel) async {
-    final text = packs.firstWhere((p) => p.id == id);
+    final text = packById(id)!;
     final entry = meaningsFor(text, readers: readers)!, dictionary = entry.info().id;
     if (!has(dictionary)) await install(entry, cancel: cancel);
     await _change(
@@ -2009,6 +2578,9 @@ class Shelf extends ChangeNotifier
     studyTasks.remove(id);
     views.remove(id);
     beside.removeWhere((a, b) => a == id || b == id || stateOfId(b)?.$1 == id);
+    for (final partner in parallelHistory.partners(id)) {
+      await forgetComparison(id, partner);
+    }
     parallelHistory.removeEdition(id);
     _alignmentCache.removeWhere((k, v) => k.$1 == id || k.$2 == id || v.$2 == id);
     await _saveIndex();
@@ -2023,6 +2595,8 @@ class Shelf extends ChangeNotifier
 
   @override
   void dispose() {
+    _disposed = true;
+    _languageRequest++;
     // Disposing a shelf must never open a model store just to close it.
     if (_openedModels case Closeable store) unawaited(store.close());
     for (final t in [
@@ -2033,9 +2607,11 @@ class Shelf extends ChangeNotifier
     ]) {
       t.cancel();
     }
+    arabicStudy.dispose();
     appearance.dispose();
     library.dispose();
     marksNotifier.dispose();
+    sessions.dispose();
     progress.dispose();
     super.dispose();
   }
@@ -2056,6 +2632,10 @@ class ShelfScope extends InheritedNotifier<Shelf> {
   /// Reads the [Shelf] without subscribing [context] to rebuilds.
   static Shelf read(BuildContext context) =>
       context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
+
+  /// Reads the [Shelf] without subscribing if a [ShelfScope] is present.
+  static Shelf? maybeRead(BuildContext context) =>
+      context.getInheritedWidgetOfExactType<ShelfScope>()?.notifier;
 }
 
 /// What went wrong, in words for the reader.

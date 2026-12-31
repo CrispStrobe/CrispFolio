@@ -1,0 +1,28 @@
+name: Publish historical Indic e-texts
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/mirror-indic-pg.yml'
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-indic-pg
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install Hugging Face client
+        run: python -m pip install 'huggingface_hub>=0.27,<2'
+      - name: Verify and publish pinned historical text editions with canonical licence codes
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: |
+          test -n "$HF_TOKEN"
+          python tool/mirror_indic_pg.py --batch b05 --output "$RUNNER_TEMP/indic-pg" --publish

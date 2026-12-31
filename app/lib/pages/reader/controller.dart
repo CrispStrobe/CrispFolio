@@ -2,13 +2,14 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show CatalogueEntry, catalogue, stateOfId;
+import 'package:folio_import/folio_import.dart' show CatalogueEntry, stateOfId;
 import 'package:folio_tools/folio_tools.dart' show TextTranslation, UserError, machineId;
 
+import '../../data/bible_editions.dart';
 import '../../data/reading_view.dart';
+import '../../data/reading_workspace.dart';
 import '../../data/shelf.dart';
 import '../../parts/details.dart';
-import '../../words/words.dart';
 
 /// Outcome of attempting to show another text beside the current one.
 sealed class BesideOutcome {
@@ -161,13 +162,13 @@ class ReaderController extends ChangeNotifier {
     if (lo < 0 || hi >= _pack.passageCount) return;
     _citedRange = (start: lo, end: hi);
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void clearCitedRange() {
     if (_citedRange == null) return;
     _citedRange = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   void dismissLinkNotices() {
@@ -175,7 +176,7 @@ class ReaderController extends ChangeNotifier {
     _missingCompared = const [];
     _incompatibleCompared = const [];
     _missingRef = null;
-    notifyListeners();
+    _notifyLayout();
   }
 
   Detail? _detail;
@@ -183,6 +184,30 @@ class ReaderController extends ChangeNotifier {
 
   bool _following = false;
   bool get following => _following;
+
+  /// Incremented on every [detail] or [following] change so only the study pane
+  /// and affected passage rows rebuild when tapping a word or following study.
+  final detailChanges = ValueNotifier<int>(0);
+
+  /// Incremented on structural reader changes (pack, parallel texts, view,
+  /// anchor, cited range, link notices, or opening/closing the detail pane).
+  final layoutChanges = ValueNotifier<int>(0);
+
+  (Pack, Set<int>)? _cachedCounterparts;
+  Detail? _counterpartsDetail;
+  Pack? _counterpartsBeside;
+  Pack? _counterpartsPack;
+
+  void _notifyLayout() {
+    layoutChanges.value++;
+    detailChanges.value++;
+    notifyListeners();
+  }
+
+  void _notifyDetail() {
+    detailChanges.value++;
+    notifyListeners();
+  }
 
   Detail get currentStudy => Detail.passage(
     _pack,
@@ -195,7 +220,7 @@ class ReaderController extends ChangeNotifier {
   void followStudy() {
     _following = true;
     _detail = currentStudy;
-    notifyListeners();
+    _notifyDetail();
   }
 
   /// Update after scrolling settles so that intermediate verses do not start
@@ -210,10 +235,12 @@ class ReaderController extends ChangeNotifier {
   /// Additional Bible editions displayed alongside [_beside] in multi-column
   /// side-by-side comparison (e.g. Luther + Vulgate + Greek NT).
   final _extraColumns = <Pack>[];
-  List<Pack> get extraColumns => List.unmodifiable(_extraColumns);
+  List<Pack> get extraColumns =>
+      _extraColumns.isEmpty ? const [] : List.unmodifiable(_extraColumns);
 
   /// All texts chosen to stand beside [pack].
-  List<Pack> get compared => [?_beside, ..._extraColumns];
+  List<Pack> get compared =>
+      _beside == null && _extraColumns.isEmpty ? const [] : [?_beside, ..._extraColumns];
 
   /// Those of them that [view] has room for: only columns show more than one.
   List<Pack> comparedIn(ReadingView view) => switch (view) {
@@ -250,7 +277,7 @@ class ReaderController extends ChangeNotifier {
         _ => null,
       };
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   var _closed = false;
@@ -278,7 +305,7 @@ class ReaderController extends ChangeNotifier {
     if (fresh[shelf.beside[info.id]] == null && fresh.containsKey(shelf.beside[info.id])) {
       shelf.beside.remove(info.id);
     }
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Updates the tracked top visible passage without rebuilding the full reader.
@@ -316,7 +343,7 @@ class ReaderController extends ChangeNotifier {
     current.value = passage;
     if (_following) _detail = currentStudy;
     savePlace();
-    notifyListeners();
+    _notifyLayout();
   }
 
   /// Persists the current passage reference and returns it. When [persist] is
@@ -332,7 +359,7 @@ class ReaderController extends ChangeNotifier {
     if (!_following && identical(_detail, detail)) return;
     _following = false;
     _detail = detail;
-    notifyListeners();
+    _notifyDetail();
   }
 
   void clearDetail() => selectDetail(null);
@@ -346,6 +373,10 @@ class ReaderController extends ChangeNotifier {
     return chosen ?? (roomy ? ReadingView.columns : ReadingView.lines);
   }
 
+  Pack? _othersPack;
+  List<PackInfo>? _othersShelfPacks;
+  List<PackInfo> _cachedOthers = const [];
+
   /// Texts of the same work (or Bibles for a Bible); derived texts come first, and what Migne
   /// printed beside this one.
   /// Unrelated authored works (e.g. Augustine vs Kant) are never offered as
@@ -353,8 +384,14 @@ class ReaderController extends ChangeNotifier {
   /// `la`) come first so scholars can directly compare a translation with its
   /// source.
   List<PackInfo> get others {
+    final packs = shelf.packs;
+    if (identical(_othersPack, _pack) && identical(_othersShelfPacks, packs)) {
+      return _cachedOthers;
+    }
+    _othersPack = _pack;
+    _othersShelfPacks = packs;
     final all = [
-      for (final p in shelf.packs)
+      for (final p in packs)
         if (isParallelCandidate(info, p)) p,
     ];
     if (info.references == 'bible') {
@@ -363,12 +400,12 @@ class ReaderController extends ChangeNotifier {
         if (byRank != 0) return byRank;
         return a.title.compareTo(b.title);
       });
-      return all;
+      return _cachedOthers = all;
     }
     final volumes = sameVolume(info.id);
     bool made(PackInfo p) =>
         volumes.contains(p.id) || p.id.startsWith('${info.id}-') || p.id.endsWith('-as-${info.id}');
-    return [...all.where(made), ...all.where((p) => !made(p))];
+    return _cachedOthers = [...all.where(made), ...all.where((p) => !made(p))];
   }
 
   /// Whether [other] can stand beside this text as it is. A commentary has nothing on many lines,
@@ -376,42 +413,27 @@ class ReaderController extends ChangeNotifier {
   bool _fitsBeside(Pack other) =>
       explains(other.info, info) || explains(info, other.info) || standTogether(_pack, other);
 
-  /// The original texts and the great versions of the Bible that are not
-  /// installed yet, for the menu of texts to compare with. Only those that have
-  /// what is read: the Hebrew Bible has no Gospels.
-  List<CatalogueEntry> get suggestedBibles {
-    if (info.references != 'bible') return const [];
-    final (old, young) = _testaments;
-    final core = [
-      if (young) ...['sblgnt', 'nestle1904'],
-      if (old) ...['wlc', 'lxx-swete'],
-      'vulgata',
-      if (appLanguage == 'de') 'luther',
-      if (appLanguage == 'fr') 'segond',
-      'kjv',
-    ];
-    return [
-      for (final id in core)
-        for (final e in catalogue)
-          if (e.info().id == id &&
-              !shelf.has(id) &&
-              (!shelf.forStore || e.info().licence.storeSafe))
-            e,
-    ];
-  }
-
-  /// Whether the text has books of the Old and of the New Testament.
-  (bool, bool) get _testaments {
-    final books = {for (var i = 0; i < _pack.passageCount; i++) _pack.refs[i].split('.').first};
-    return (!books.every(inNewTestament), books.any(inNewTestament));
-  }
+  /// Read at menu-open time because scrolling can cross into another book
+  /// without rebuilding the reader.
+  List<CatalogueEntry> get suggestedBibles =>
+      _pack.passageCount == 0 ? const [] : bibleDownloads(shelf, info, _pack.refs[current.value]);
 
   /// Words of the other text that correspond to the currently selected word.
   (Pack, Set<int>)? get counterparts {
+    if (identical(_counterpartsDetail, _detail) &&
+        identical(_counterpartsBeside, _beside) &&
+        identical(_counterpartsPack, _pack)) {
+      return _cachedCounterparts;
+    }
+    _counterpartsDetail = _detail;
+    _counterpartsBeside = _beside;
+    _counterpartsPack = _pack;
     final word = _detail?.word, other = _beside;
-    if (word == null || other == null || !linked(_pack, other)) return null;
+    if (word == null || other == null || !linked(_pack, other)) {
+      return _cachedCounterparts = null;
+    }
     final (sourcePack, from, to) = word;
-    return identical(sourcePack, _pack)
+    return _cachedCounterparts = identical(sourcePack, _pack)
         ? (other, linkedTo(_pack, from, to, other))
         : (_pack, linkedTo(other, from, to, _pack));
   }
@@ -420,7 +442,7 @@ class ReaderController extends ChangeNotifier {
   Future<void> setView(ReadingView view) async {
     shelf.views[info.id] = view;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings();
   }
 
@@ -435,7 +457,7 @@ class ReaderController extends ChangeNotifier {
       _anchor = current.value;
       _beside = null;
       _extraColumns.clear();
-      notifyListeners();
+      _notifyLayout();
       return const BesideCleared();
     }
     // Whoever chooses a text wants to see it.
@@ -449,8 +471,60 @@ class ReaderController extends ChangeNotifier {
     _anchor = current.value;
     _beside = other;
     _extraColumns.removeWhere((p) => p.info.id == other.info.id);
-    notifyListeners();
+    _notifyLayout();
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
+  }
+
+  ReadingWorkspace snapshot(String name, {required bool roomy}) => ReadingWorkspace(
+    name: name.trim(),
+    source: info.id,
+    ref: _pack.refs[current.value],
+    start: citedRangeStartRef,
+    end: citedRangeEndRef,
+    editions: [for (final p in compared) p.info.id, for (final c in requestedCommentaries) c.id],
+    alignments: {for (final p in compared) p.info.id: ReadingWorkspace.alignment(_pack, p)},
+    view: viewFor(roomy: roomy),
+    preset: shelf.studyPreset,
+    bySentence: shelf.bySentence,
+  );
+
+  /// Leave the current study untouched if its saved reference no longer resolves.
+  /// Stale columns are cleared even when every requested edition is missing.
+  Future<CompareResult?> restoreWorkspace(ReadingWorkspace item, {required bool roomy}) async {
+    if (item.source != info.id) return null;
+    int? resolve(String? ref) {
+      if (ref == null) return null;
+      final matches = _pack.find(ref);
+      return matches.length == 1 && _pack.refs[matches.single] == ref ? matches.single : null;
+    }
+
+    final at = resolve(item.ref), start = resolve(item.start), end = resolve(item.end);
+    if (at == null || item.start != null && start == null || item.end != null && end == null) {
+      return null;
+    }
+    final result = await compareWith(item.editions, roomy: roomy, replace: true);
+    if (_closed) return null;
+    _citedRange = start == null ? null : (start: start, end: end ?? start);
+    _missingRef = null;
+    _detail = null;
+    _following = false;
+    shelf.studyPreset = item.preset;
+    shelf.bySentence = item.bySentence;
+    if (_beside == null) {
+      shelf.beside.remove(info.id);
+    } else {
+      shelf.beside[info.id] = _beside!.info.id;
+    }
+    shelf.views[info.id] = item.view;
+    if (current.value != at) {
+      _earlier.add(current.value);
+      _later.clear();
+    }
+    _anchor = current.value = at;
+    savePlace(persist: false);
+    notifyListeners();
+    await shelf.saveSettings();
+    return result;
   }
 
   /// Puts the texts with [ids] beside this one, as a link asks for: one in any
@@ -458,12 +532,16 @@ class ReaderController extends ChangeNotifier {
   /// Burnet + Loeb + Jowett, etc.) side by side in columns. Commentaries are
   /// tracked for the study-notes pane, and missing or incompatible editions are
   /// recorded explicitly without silently substituting another edition.
-  Future<CompareResult> compareWith(Iterable<String> ids, {required bool roomy}) async {
+  Future<CompareResult> compareWith(
+    Iterable<String> ids, {
+    required bool roomy,
+    bool replace = false,
+  }) async {
     final others = <Pack>[];
     final commentaries = <PackInfo>[];
     final missing = <String>[];
     final incompatible = <PackInfo>[];
-    for (final id in ids) {
+    for (final id in ids.toSet()) {
       if (id == info.id) continue;
       final Pack other;
       if (shelf.has(id)) {
@@ -493,13 +571,20 @@ class ReaderController extends ChangeNotifier {
         incompatible.add(other.info);
       }
     }
+    if (_closed) return const CompareResult();
+    if (replace) {
+      _beside = null;
+      _extraColumns.clear();
+    }
     _requestedCommentaries = commentaries;
     _missingCompared = missing;
     _incompatibleCompared = incompatible;
     if (others.isNotEmpty) {
       if (others.length > 1) {
         shelf.views[info.id] = ReadingView.columns;
-      } else if (viewFor(roomy: roomy) == ReadingView.text) {
+      } else if (shelf.views[info.id] == ReadingView.text) {
+        // Before attaching the second text, viewFor falls back to text even
+        // for an explicit lines or columns preference. Preserve that choice.
         shelf.views.remove(info.id);
       }
       _anchor = current.value;
@@ -508,7 +593,7 @@ class ReaderController extends ChangeNotifier {
         ..clear()
         ..addAll(others.skip(1));
     }
-    notifyListeners();
+    _notifyLayout();
     return CompareResult(
       opened: others,
       commentaries: commentaries,
@@ -535,7 +620,7 @@ class ReaderController extends ChangeNotifier {
     if (extra != null) {
       _extraColumns.removeWhere((p) => p.info.id == id);
       _anchor = current.value;
-      notifyListeners();
+      _notifyLayout();
       return _beside == null
           ? const BesideCleared()
           : BesideShown(_beside!, isMachine: Shelf.isMachine(_beside!.info.id));
@@ -547,7 +632,7 @@ class ReaderController extends ChangeNotifier {
         await shelf.saveSettings(quiet: true);
         _beside = next;
         _anchor = current.value;
-        notifyListeners();
+        _notifyLayout();
         return BesideShown(next, isMachine: Shelf.isMachine(next.info.id));
       }
       return setBeside(null, roomy: roomy);
@@ -565,7 +650,7 @@ class ReaderController extends ChangeNotifier {
     if (!compared.any((p) => p.info.id == id)) _extraColumns.add(other);
     shelf.views[info.id] = ReadingView.columns;
     _anchor = current.value;
-    notifyListeners();
+    _notifyLayout();
     await shelf.saveSettings(quiet: true);
     return BesideShown(other, isMachine: Shelf.isMachine(other.info.id));
   }
@@ -574,24 +659,33 @@ class ReaderController extends ChangeNotifier {
   Future<BesideOutcome> toggleBibleColumn(String id, {required bool roomy}) =>
       toggleColumn(id, roomy: roomy);
 
-  /// Takes the text beside anew after links were added to it. The page stays
-  /// where it is.
-  Future<void> renewBeside() async {
-    final id = _beside?.info.id;
-    if (id == null || !shelf.has(id)) return;
+  /// Refresh only the column whose word links changed. Never resurrect an
+  /// edition removed while the aligner or the shelf was busy.
+  Future<void> renewBeside({Pack? column, String? linkedId}) async {
+    final previous = column ?? _beside;
+    if (previous == null || !compared.contains(previous)) return;
+    final id = linkedId ?? previous.info.id;
+    if (!shelf.has(id)) return;
     final next = await shelf.open(id);
-    if (_beside?.info.id != id || identical(_beside, next)) return;
-    if (_detail case final d? when d.token != null && identical(d.pack, _beside)) {
-      _detail = Detail.word(next, d.token!);
+    if (_closed || identical(previous, next) || !compared.contains(previous)) return;
+    if (id != previous.info.id && compared.any((p) => p.info.id == id)) return;
+    if (_detail case final d? when d.token != null && identical(d.pack, previous)) {
+      _detail = id == previous.info.id ? Detail.word(next, d.token!) : null;
     }
-    _beside = next;
-    notifyListeners();
+    if (identical(_beside, previous)) {
+      _beside = next;
+    } else {
+      _extraColumns[_extraColumns.indexOf(previous)] = next;
+    }
+    _notifyLayout();
   }
 
   @override
   void dispose() {
     _closed = true;
     current.dispose();
+    detailChanges.dispose();
+    layoutChanges.dispose();
     super.dispose();
   }
 }

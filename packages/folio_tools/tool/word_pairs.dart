@@ -1,6 +1,7 @@
 import 'dart:io';
 import 'dart:isolate';
 import 'dart:math' as math;
+import 'dart:typed_data';
 
 import 'package:folio_core/folio_core.dart';
 
@@ -11,8 +12,10 @@ import 'package:folio_core/folio_core.dart';
 ///
 /// It is the first model of IBM (Brown and others 1993) in both directions: every word is rendered by one near its
 /// place, at first by any, then by those that often stand there. The places come from [FacingColumns] and are
-/// corrected by the links as soon as there are some. Each volume learns by itself, which finds the first words, and
-/// then all go through once more with what they know together. Eighteen volumes take some ten minutes.
+/// corrected by the links as soon as there are some, and before that by the words that are known already ([WordPairs.load]).
+/// Each volume learns by itself, which finds the words, and then all go through once more with what they know together.
+/// The second time finds no new pairs, so nothing is won by taking fewer volumes for the first. 147 volumes take two
+/// hours. A volume whose columns do not fit is left out, and named.
 Future<void> main(List<String> files) async {
   if (files.isEmpty || files.length.isOdd) {
     stderr.writeln('dart run tool/word_pairs.dart greek latin [greek latin …]');
@@ -25,7 +28,7 @@ Future<void> main(List<String> files) async {
   File('../folio_core/lib/src/greek_latin.g.dart').writeAsStringSync(
     '// Made by packages/folio_tools/tool/word_pairs.dart. Whose texts were counted: see the file NOTICE.\n\n'
     '/// See WordPairs.\n'
-    "const greekLatinWords = r'''\n${lines.join('\n')}\n''';\n",
+    "const greekLatinWords = r'''\n${WordPairs.compact(lines)}\n''';\n",
   );
   print('${lines.length} Greek words');
 }
@@ -35,8 +38,17 @@ Future<_Counts> _all(List<(String, String)> volumes, _Counts? known) async {
   Future<void> work() async {
     while (left.isNotEmpty) {
       final (greek, latin) = left.removeLast();
-      sum.add(await Isolate.run(() => _learn(greek, latin, known)));
-      stderr.writeln(greek);
+      try {
+        sum.add(
+          await Isolate.run(() async {
+            await WordPairs.load();
+            return _learn(greek, latin, known);
+          }),
+        );
+        stderr.writeln(greek);
+      } on Object catch (e) {
+        stderr.writeln('$greek left out: $e');
+      }
     }
   }
 
@@ -78,8 +90,8 @@ class _Counts {
       ..latinWords.addAll(latinWords);
   }
 
-  /// The lines that [WordPairs.parse] reads: pairs of which one stands for the other in a fifth of all cases, and at
-  /// least three times.
+  /// The lines that [WordPairs.parse] reads: pairs of which one stands for the other in a twentieth of all cases, and at
+  /// least ten times.
   Iterable<String> lines() sync* {
     double share(
       Map<String, Map<String, double>> all,
@@ -99,10 +111,10 @@ class _Counts {
     for (final g in pairs.keys.toList()..sort()) {
       final line = <String>[];
       for (final l in pairs[g]!.toList()..sort()) {
-        // What was there once or twice may be misread, and helps nowhere.
-        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 3) continue;
+        // What was there a few times only may be misread, and helps hardly anywhere.
+        if (math.max(greek[g]?[l] ?? 0, latin[l]?[g] ?? 0) < 10) continue;
         final a = share(greek, greekWords, g, l), b = share(latin, latinWords, l, g);
-        if (math.max(a, b) >= .2) line.add('$l${two(a)}${two(b)}');
+        if (math.max(a, b) >= .05) line.add('$l${two(a)}${two(b)}');
       }
       if (line.isNotEmpty) yield '$g ${line.join(' ')}';
     }
@@ -226,7 +238,11 @@ class _Explained {
 }
 
 _Counts _learn(String greekFile, String latinFile, _Counts? known) {
-  Pack open(String file) => Pack.open(File(file).readAsBytesSync());
+  Pack open(String file) {
+    final bytes = File(file).readAsBytesSync();
+    return Pack.open(file.endsWith('.gz') ? Uint8List.fromList(gzip.decode(bytes)) : bytes);
+  }
+
   final one = open(greekFile), two = open(latinFile), looks = <String, int>{};
   final greek = _Side(one, two, looks), latin = _Side(two, one, looks);
   _Table numbered(

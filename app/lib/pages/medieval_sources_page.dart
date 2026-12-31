@@ -10,6 +10,7 @@ import 'package:http/http.dart' as http;
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../data/shelf.dart';
 import '../parts/common.dart';
 import '../words/words.dart';
 
@@ -560,7 +561,7 @@ class _FacsimilePage extends StatefulWidget {
 }
 
 class _FacsimilePageState extends State<_FacsimilePage> {
-  late final _manifest = _loadManifest(widget.entry);
+  Future<IiifManifest>? _manifest;
   late int _index = widget.entry.openingIndex;
   int? _preview;
   bool _boost = false;
@@ -597,10 +598,17 @@ class _FacsimilePageState extends State<_FacsimilePage> {
   @override
   Widget build(BuildContext context) {
     FolioWords.of(context);
+    if (ShelfScope.maybeOf(context)?.offlineOnly ?? false) {
+      return PageFrame(
+        title: widget.entry.shelfmark,
+        children: [Message(tr('Offline-only mode is enabled'), icon: Icons.cloud_off)],
+      );
+    }
+    final manifestFuture = _manifest ??= _loadManifest(widget.entry);
     return PageFrame(
       title: widget.entry.shelfmark,
       children: [
-        Later(_manifest, (manifest) {
+        Later(manifestFuture, (manifest) {
           final canvas = manifest.canvases[_index];
           final image = Image.network(
             _imageAddress(widget.entry, canvas, _index),

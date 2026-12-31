@@ -72,7 +72,13 @@ void main() {
     ('church-fathers', 'fathers_works.json', 'fathers.'),
     ('early-writings', 'early_works.json', 'early.'),
     ('wikisource-translations', 'wikisource_works.json', 'wikisource.'),
+    ('early-english-books', 'early_english_works.json', 'eebo.'),
     ('wikisource-french', 'wikisource_french_works.json', 'wikisource-fr.'),
+    ('wikisource-german', 'wikisource_german_works.json', 'wikisource-de.'),
+    ('ganjoor', 'ganjoor_works.json', 'ganjoor.'),
+    ('persian-translations', 'persian_translations_works.json', 'persian-'),
+    ('german-fathers', 'german_fathers_works.json', 'bkv.'),
+    ('german-fathers-scans', 'german_scans_works.json', 'bkv-scan.'),
   ]) {
     test('The list of $collection is that of the catalogue, and its originals are there', () async {
       // CI runs the tests from the root, `dart test` in the package from there.
@@ -88,9 +94,18 @@ void main() {
           for (final w in a.works)
             if (w.variants.any((t) => !t.id.startsWith(prefix))) ...w.variants.map((t) => t.id),
       };
+      final together = {
+        for (final a in corpus.authors)
+          for (final w in a.works)
+            for (final t in w.variants) t.id: {for (final o in w.variants) o.id},
+      };
       for (final (i, w) in sources.indexed) {
-        expect(works[i].place, endsWith(w['file']! as String));
-        if (w.containsKey('of')) {
+        expect(works[i].place.split('|').first, endsWith(w['file']! as String));
+        final of = w['of'];
+        if (of is String && of.startsWith(prefix)) {
+          // Two translations of one work in the same collection.
+          expect(together[w['id']], contains(of), reason: '${w['id']} stands without $of');
+        } else if (of != null) {
           expect(beside, contains(w['id']), reason: '${w['id']} stands alone');
         }
       }

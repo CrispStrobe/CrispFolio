@@ -6,12 +6,32 @@
 /// scholars can inspect how a word behaves grammatically across a work.
 library;
 
+import 'dart:typed_data';
+
 import 'fold.dart';
+import 'latin_verbs.dart';
 import 'pack.dart';
 import 'strongs.dart';
 
+final _foldedTermIds = Expando<Map<String, List<int>>>();
+
+Map<String, List<int>> _foldedIndex(Layer layer, String language) => _foldedTermIds[layer] ??= () {
+  final out = <String, List<int>>{};
+  final terms = layer.terms;
+  for (var i = 0; i < terms.length; i++) {
+    final raw = terms[i].trim();
+    if (raw.isEmpty) continue;
+    (out[fold(raw, language)] ??= []).add(i);
+  }
+  return out;
+}();
+
 /// One sample occurrence of the studied word.
 typedef StudySample = ({String ref, String form, String pos, String morph, int token});
+
+/// Stored features of one spelling. Mixed Hebrew and Aramaic editions can
+/// switch morphology scheme within a verse.
+typedef FormReading = ({String language, String pos, String morph});
 
 /// Grammatical and distributional profile of one lemma or Strong's number in a
 /// single [Pack].
@@ -21,6 +41,7 @@ class WordStudy {
     required this.byStrong,
     required this.total,
     required this.forms,
+    this.readings = const {},
     required this.pos,
     required this.features,
     required this.sections,
@@ -39,6 +60,10 @@ class WordStudy {
   /// Distinct written surface forms, ordered most frequent first.
   final Map<String, int> forms;
 
+  /// Reading frequencies per form across all matches, independent of the
+  /// limit on sample passages. Empty for unannotated words.
+  final Map<String, Map<FormReading, int>> readings;
+
   /// Part-of-speech distribution, ordered most frequent first.
   final Map<String, int> pos;
 
@@ -52,9 +77,58 @@ class WordStudy {
   final List<StudySample> samples;
 }
 
-/// Computes a Perseus / BibleWorks-style grammatical breakdown for [query] in
-/// [pack]. Automatically switches to the `strong` layer when [byStrong] is true
-/// or [query] looks like a Strong's number (`G3056`, `H7225`).
+// One entry per distinct spelling and candidate lemma, never per token.
+// Built on demand and released with the edition, including in the web reader.
+typedef _LatinIndex = ({Map<String, List<int>> forms, Uint8List ambiguous});
+final _latinIndexes = Expando<Future<_LatinIndex>>();
+
+Future<_LatinIndex> _indexLatin(Layer text) async {
+  final index = <String, List<int>>{};
+  final slice = Stopwatch()..start();
+  final terms = text.terms;
+  final ambiguous = Uint8List(terms.length);
+  for (var id = 0; id < terms.length; id++) {
+    final form = terms[id];
+    final lemmas = {for (final r in latinReadings(form)) fold(r.lemma, 'la')};
+    if (lemmas.length > 1) ambiguous[id] = 1;
+    for (final lemma in lemmas) {
+      (index[lemma] ??= []).add(id);
+    }
+    if (slice.elapsedMilliseconds >= 8) {
+      await Future<void>.delayed(Duration.zero);
+      slice.reset();
+    }
+  }
+  return (forms: index, ambiguous: ambiguous);
+}
+
+/// Ambiguity concerns distinct dictionary lemmas, not different parses of one verb.
+enum LatinFormGroup { all, singleLemma, multipleLemmas }
+
+/// Possible Latin forms in editions without supplied lemma data. Each token
+/// counts once even when its spelling admits several parses of the same lemma.
+Future<WordStudy> studyLatinForms(
+  Pack pack,
+  String lemma, {
+  int maxSamples = 10,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
+}) async {
+  final text = pack.layer('text')!;
+  final index = await (_latinIndexes[text] ??= _indexLatin(text));
+  return _studyWord(
+    pack,
+    lemma,
+    byForm: true,
+    maxSamples: maxSamples,
+    candidates: index.forms[fold(lemma.trim(), 'la')] ?? const [],
+    ambiguous: index.ambiguous,
+    group: group,
+    guessedEdition: guessedEdition,
+  );
+}
+
+/// Grammatical breakdown for a supplied lemma, form or Strong's number.
 /// [distinctPassages] samples one occurrence per passage while counting all.
 WordStudy studyWord(
   Pack pack,
@@ -62,6 +136,26 @@ WordStudy studyWord(
   bool? byStrong,
   bool byForm = false,
   int maxSamples = 10,
+  bool distinctPassages = false,
+}) => _studyWord(
+  pack,
+  query,
+  byStrong: byStrong,
+  byForm: byForm,
+  maxSamples: maxSamples,
+  distinctPassages: distinctPassages,
+);
+
+WordStudy _studyWord(
+  Pack pack,
+  String query, {
+  bool? byStrong,
+  bool byForm = false,
+  required int maxSamples,
+  List<int>? candidates,
+  Uint8List? ambiguous,
+  LatinFormGroup group = LatinFormGroup.all,
+  bool guessedEdition = false,
   bool distinctPassages = false,
 }) {
   final trimmed = query.trim();
@@ -72,7 +166,7 @@ WordStudy studyWord(
       ? 'strong'
       : 'lemma';
   final keyLayer = pack.layer(layerName);
-  if (keyLayer == null || trimmed.isEmpty) {
+  if (keyLayer == null || trimmed.isEmpty || pack.passageCount == 0) {
     return WordStudy(
       target: trimmed,
       byStrong: useStrong,
@@ -86,10 +180,41 @@ WordStudy studyWord(
   }
 
   final wanted = useStrong ? trimmed.toUpperCase() : fold(trimmed, pack.info.language);
-  final isWanted = strongMatcher(wanted) ?? (_) => false;
+  final List<int> ids;
+  if (candidates != null) {
+    ids = candidates;
+  } else if (useStrong) {
+    final isWanted = strongMatcher(wanted);
+    if (isWanted == null) {
+      ids = const [];
+    } else {
+      final terms = keyLayer.terms;
+      ids = [
+        for (var i = 0; i < terms.length; i++)
+          if (terms[i].trim() case final raw when raw.isNotEmpty && isWanted(raw)) i,
+      ];
+    }
+  } else {
+    ids = _foldedIndex(keyLayer, pack.info.language)[wanted] ?? const [];
+  }
+  if (ids.isEmpty) {
+    return WordStudy(
+      target: trimmed,
+      byStrong: useStrong,
+      total: 0,
+      forms: const {},
+      pos: const {},
+      features: const {},
+      sections: const {},
+      samples: const [],
+    );
+  }
+
   final textLayer = pack.layer('text');
   final posLayer = pack.layer('pos');
   final morphLayer = pack.layer('morph');
+  final languages = pack.layer('lang');
+  final readings = <String, Map<FormReading, int>>{};
 
   var total = 0;
   String? canonical;
@@ -99,42 +224,97 @@ WordStudy studyWord(
   final sections = <String, int>{};
   final samples = <StudySample>[];
 
-  for (var p = 0; p < pack.passageCount; p++) {
-    final ref = pack.refs[p];
-    final section = studySection(ref);
-    for (var t = pack.start(p); t < pack.end(p); t++) {
-      final raw = keyLayer.value(t).trim();
-      if (raw.isEmpty) continue;
-      final matched = useStrong ? isWanted(raw) : fold(raw, pack.info.language) == wanted;
-      if (!matched) continue;
+  final passageCount = pack.passageCount;
+  var p = -1;
+  var pEnd = 0;
+  var ref = '';
+  var section = '';
 
-      total++;
-      canonical ??= useStrong ? wanted : raw;
-
-      final form = textLayer?.value(t).trim() ?? '';
-      if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);
-
-      final pos = posLayer?.value(t).trim() ?? '';
-      if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
-
-      final morph = morphLayer?.value(t).trim() ?? '';
-      if (morph.isNotEmpty) {
-        for (final part in morph.split('|')) {
-          final eq = part.indexOf('=');
-          if (eq <= 0 || eq + 1 >= part.length) continue;
-          final k = part.substring(0, eq).trim();
-          final v = part.substring(eq + 1).trim();
-          if (k.isEmpty || v.isEmpty) continue;
-          features.putIfAbsent(k, () => {}).update(v, (n) => n + 1, ifAbsent: () => 1);
-        }
+  final supplied = candidates == null || guessedEdition ? null : pack.layer('lemma');
+  final guesses = supplied == null ? null : pack.layer('guess');
+  void visit(int t) {
+    if (ambiguous != null) {
+      final lemma = guesses?.value(t).isNotEmpty == true ? '' : supplied?.value(t).trim() ?? '';
+      if (lemma.isNotEmpty && fold(lemma, 'la') != wanted) return;
+      if (group != LatinFormGroup.all) {
+        final unresolved = lemma.isEmpty && ambiguous[keyLayer.id(t)] != 0;
+        if (unresolved != (group == LatinFormGroup.multipleLemmas)) return;
       }
-
-      if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
-
-      if (samples.length < maxSamples &&
-          (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
-        samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
+    }
+    if (t >= pEnd) {
+      if (p >= 0 && p + 1 < passageCount && pack.start(p + 1) <= t && t < pack.end(p + 1)) {
+        p++;
+      } else {
+        p = pack.passageOf(t);
       }
+      pEnd = pack.end(p);
+      ref = pack.refs[p];
+      section = studySection(ref);
+    }
+
+    total++;
+    canonical ??= candidates != null
+        ? trimmed
+        : useStrong
+        ? wanted
+        : keyLayer.value(t).trim();
+
+    final form = textLayer?.value(t).trim() ?? '';
+    if (form.isNotEmpty) forms.update(form, (n) => n + 1, ifAbsent: () => 1);
+
+    final pos = posLayer?.value(t).trim() ?? '';
+    if (pos.isNotEmpty) posCounts.update(pos, (n) => n + 1, ifAbsent: () => 1);
+
+    final morph = morphLayer?.value(t).trim() ?? '';
+    if (form.isNotEmpty && (pos.isNotEmpty || morph.isNotEmpty)) {
+      final lang = languages?.value(t) ?? '';
+      final reading = (language: lang.isEmpty ? pack.info.language : lang, pos: pos, morph: morph);
+      readings.putIfAbsent(form, () => {}).update(reading, (n) => n + 1, ifAbsent: () => 1);
+    }
+    if (morph.isNotEmpty) {
+      for (final part in morph.split('|')) {
+        final eq = part.indexOf('=');
+        if (eq <= 0 || eq + 1 >= part.length) continue;
+        final k = part.substring(0, eq).trim();
+        final v = part.substring(eq + 1).trim();
+        if (k.isEmpty || v.isEmpty) continue;
+        features.putIfAbsent(k, () => {}).update(v, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+
+    if (section.isNotEmpty) sections.update(section, (n) => n + 1, ifAbsent: () => 1);
+
+    if (samples.length < maxSamples &&
+        (!distinctPassages || samples.isEmpty || samples.last.ref != ref)) {
+      samples.add((ref: ref, form: form, pos: pos, morph: morph, token: t));
+    }
+  }
+
+  if (keyLayer.indexed) {
+    var count = 0;
+    for (final id in ids) {
+      count += keyLayer.count(id);
+    }
+    if (count > 0) {
+      final buf = Uint32List(count);
+      var at = 0;
+      for (final id in ids) {
+        at = keyLayer.positions(id, buf, at);
+      }
+      if (ids.length > 1) buf.sort();
+      for (var i = 0; i < at; i++) {
+        visit(buf[i]);
+      }
+    }
+  } else if (ids.length == 1) {
+    final onlyId = ids.first;
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (keyLayer.id(t) == onlyId) visit(t);
+    }
+  } else {
+    final idSet = ids.toSet();
+    for (var t = 0; t < pack.tokenCount; t++) {
+      if (idSet.contains(keyLayer.id(t))) visit(t);
     }
   }
 
@@ -153,6 +333,7 @@ WordStudy studyWord(
     byStrong: useStrong,
     total: total,
     forms: sortedDesc(forms),
+    readings: readings,
     pos: sortedDesc(posCounts),
     features: sortedFeatures,
     sections: sortedDesc(sections),

@@ -8,45 +8,71 @@ import 'common.dart';
 
 /// Shows full technical identifiers (model ID, basis, SHA-256, source URI,
 /// licence) for a [LocalModel] behind an `(i)` button.
-Future<void> showModelAbout(BuildContext context, LocalModel model, {String? details}) =>
-    showDialog<void>(
-      context: context,
-      builder: (context) {
-        final theme = Theme.of(context).textTheme;
-        Widget line(String label, String value) => Padding(
-          padding: const EdgeInsets.only(bottom: 12),
+Future<void> showModelAbout(
+  BuildContext context,
+  LocalModel model, {
+  String? details,
+  String? evaluationLink,
+}) => showModelMetadata(
+  context,
+  title: trMessage(model.title),
+  details: details,
+  fields: [
+    (tr('Identifier'), model.id),
+    (tr('Size'), '${model.megabytes} MB'),
+    (tr('Licence'), model.licence),
+    (tr('Credit'), model.credit),
+    if (model.sha256 case final sha? when sha.isNotEmpty) ('SHA-256', sha),
+  ],
+  links: [
+    (tr('Source'), model.address),
+    if (evaluationLink != null) (tr('Evaluation report'), evaluationLink),
+  ],
+);
+
+Future<void> showModelMetadata(
+  BuildContext context, {
+  required String title,
+  required List<(String, String)> fields,
+  required List<(String, String)> links,
+  String? details,
+}) => showDialog<void>(
+  context: context,
+  builder: (context) {
+    final theme = Theme.of(context).textTheme;
+    return AlertDialog(
+      title: Text(title),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisSize: MainAxisSize.min,
             children: [
-              Text(label, style: theme.bodySmall),
-              SelectableText(value, style: theme.bodyMedium),
+              if (details != null) Text(details),
+              for (final (label, value) in fields)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 12),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(label, style: theme.bodySmall),
+                      SelectableText(value, style: theme.bodyMedium),
+                    ],
+                  ),
+                ),
+              for (final (label, address) in links) ...[
+                Text(label, style: theme.bodySmall),
+                ModelSource(address, label: label),
+              ],
             ],
           ),
-        );
-        return AlertDialog(
-          title: Text(trMessage(model.title)),
-          content: SizedBox(
-            width: 560,
-            child: SingleChildScrollView(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  if (details != null) Text(details),
-                  line(tr('Identifier'), model.id),
-                  line(tr('Size'), '${model.megabytes} MB'),
-                  line(tr('Licence'), model.licence),
-                  line(tr('Credit'), model.credit),
-                  ModelSource(model.address),
-                  if (model.sha256 case final sha? when sha.isNotEmpty) line('SHA-256', sha),
-                ],
-              ),
-            ),
-          ),
-          actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-        );
-      },
+        ),
+      ),
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
     );
+  },
+);
 
 /// Offers to download a model, with technical basis and an `(i)` metadata button.
 class ModelOffer extends StatelessWidget {
@@ -95,8 +121,10 @@ class ModelOffer extends StatelessWidget {
 }
 
 class ModelSource extends StatelessWidget {
-  const ModelSource(this.address, {super.key});
+  const ModelSource(this.address, {super.key, this.label});
+
   final String address;
+  final String? label;
 
   @override
   Widget build(BuildContext context) {
@@ -106,7 +134,7 @@ class ModelSource extends StatelessWidget {
         Expanded(child: SelectableText(address, style: Theme.of(context).textTheme.bodySmall)),
         if (url != null && url.hasAuthority && {'https', 'http'}.contains(url.scheme))
           IconButton(
-            tooltip: tr('Source'),
+            tooltip: label ?? tr('Source'),
             icon: const Icon(Icons.open_in_new, size: 18),
             onPressed: () => launchUrl(url),
           ),

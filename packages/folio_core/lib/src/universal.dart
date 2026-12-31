@@ -1,61 +1,98 @@
 /// The names of Universal Dependencies in words.
 library;
 
+const _featuresCacheLimit = 1024;
+final _featuresCache = <String, String>{};
+
 /// Explains features such as `Case=Nom|Number=Sing`. What has no name here is
 /// shown as it is.
 String explainFeatures(String features) {
-  // Such as `Person[suffix]=3`, for a pronoun at the end of a Hebrew word.
-  if (features.contains('[suffix]')) {
-    final (own, suffix) = (<String>[], <String>[]);
-    for (final f in features.split('|')) {
-      f.contains('[suffix]') ? suffix.add(f.replaceFirst('[suffix]', '')) : own.add(f);
+  final cached = _featuresCache[features];
+  if (cached != null) return cached;
+  final result = _explainFeatures(features);
+  if (_featuresCache.length >= _featuresCacheLimit) _featuresCache.clear();
+  return _featuresCache[features] = result;
+}
+
+String _explainFeatures(String features) {
+  // Keep agreement on a suffix (Hebrew) or a possessor (Latin ITTB,
+  // Coptic Scriptorium) separate from the features of the word itself.
+  final own = <String, String>{};
+  Map<String, String>? suffix, possessor;
+  for (final feature in features.split('|')) {
+    final at = feature.indexOf('=');
+    if (at <= 0) continue;
+    final name = feature.substring(0, at), value = feature.substring(at + 1);
+    if (name.endsWith('[suffix]')) {
+      (suffix ??= {})[name.substring(0, name.indexOf('['))] = value;
+    } else if (name.endsWith('[psor]')) {
+      (possessor ??= {})[name.substring(0, name.indexOf('['))] = value;
+    } else {
+      own[name] = value;
     }
-    return [
-      if (own.isNotEmpty) explainFeatures(own.join('|')),
-      'with suffix: ${explainFeatures(suffix.join('|'))}',
-    ].join(', ');
   }
-  final values = {
-    for (final f in features.split('|'))
-      if (f.indexOf('=') case final at when at > 0) f.substring(0, at): f.substring(at + 1),
-  };
+  return [
+    if (own.isNotEmpty) _describeFeatures(own),
+    if (suffix != null) 'with suffix: ${_describeFeatures(suffix)}',
+    if (possessor != null) 'possessor: ${_describeFeatures(possessor)}',
+  ].join(', ');
+}
+
+String _describeFeatures(Map<String, String> features) {
   final out = <String>[];
   for (final name in _order) {
-    final value = values.remove(name);
-    if (value == null) continue;
-    out.add(
-      value
-          .split(',')
-          .map((v) => name == 'Person' ? _persons[v] ?? v : _values['$name=$v'] ?? _values[v] ?? v)
-          .join(' or '),
-    );
+    final value = features.remove(name);
+    if (value != null) out.add(_describeFeature(name, value));
   }
-  for (final MapEntry(key: name, value: value) in values.entries) {
-    if (_values['$name=$value'] case final known?) out.add(known);
+  for (final MapEntry(key: name, value: value) in features.entries) {
+    out.add(_describeFeature(name, value));
   }
   return out.join(', ');
+}
+
+String _describeFeature(String name, String value) {
+  // Local Arabic analysis records the clitic itself in these three fields.
+  switch (name) {
+    case 'Conj':
+      return 'conjunction $value';
+    case 'Prep':
+      return 'preposition $value';
+    case 'Pron':
+      return 'pronominal suffix $value';
+  }
+  // Feature names matter. Imp can denote a tense, a mood or an aspect.
+  return value.split(',').map((v) => _values['$name=$v'] ?? '$name=$v').join(' or ');
 }
 
 const _order = [
   'Degree', 'Tense', 'Aspect', 'Mood', 'VerbForm', 'Voice', 'Person', //
   'Case', 'Number', 'Gender',
 ];
-const _persons = {'1': '1st person', '2': '2nd person', '3': '3rd person'};
 const _values = {
-  'Nom': 'nominative', 'Gen': 'genitive', 'Dat': 'dative', 'Acc': 'accusative', //
-  'Voc': 'vocative', 'Abl': 'ablative', 'Loc': 'locative',
-  'Sing': 'singular', 'Plur': 'plural', 'Dual': 'dual',
-  'Masc': 'masculine', 'Fem': 'feminine', 'Neut': 'neuter', 'Com': 'common',
-  'Pres': 'present', 'Past': 'past', 'Fut': 'future', 'Imp': 'imperfect', 'Pqp': 'pluperfect',
-  'FutPerf': 'future perfect', 'Aor': 'aorist', 'Perf': 'perfect',
+  'Person=1': '1st person', 'Person=2': '2nd person', 'Person=3': '3rd person',
+  'Case=Nom': 'nominative',
+  'Case=Gen': 'genitive',
+  'Case=Dat': 'dative',
+  'Case=Acc': 'accusative', //
+  'Case=Voc': 'vocative', 'Case=Abl': 'ablative', 'Case=Loc': 'locative',
+  'Number=Sing': 'singular', 'Number=Plur': 'plural', 'Number=Dual': 'dual',
+  'Gender=Masc': 'masculine',
+  'Gender=Fem': 'feminine',
+  'Gender=Neut': 'neuter',
+  'Gender=Com': 'common',
+  'Tense=Pres': 'present',
+  'Tense=Past': 'past',
+  'Tense=Fut': 'future',
+  'Tense=Imp': 'imperfect',
+  'Tense=Pqp': 'pluperfect',
+  'Tense=FutPerf': 'future perfect', 'Tense=Aor': 'aorist', 'Tense=Perf': 'perfect',
   'Aspect=Imp': 'imperfective', 'Aspect=Perf': 'perfective', 'Aspect=Prog': 'progressive',
   'Mood=Ind': 'indicative', 'Mood=Sub': 'subjunctive', 'Mood=Opt': 'optative',
   'Mood=Imp': 'imperative', 'Mood=Cnd': 'conditional', 'Mood=Jus': 'jussive',
   'VerbForm=Fin': 'finite', 'VerbForm=Inf': 'infinitive', 'VerbForm=Part': 'participle',
   'VerbForm=Ger': 'gerund', 'VerbForm=Gdv': 'gerundive', 'VerbForm=Sup': 'supine',
-  'VerbForm=Conv': 'converb',
+  'VerbForm=Conv': 'converb', 'VerbForm=Vnoun': 'verbal noun',
   'Voice=Act': 'active', 'Voice=Pass': 'passive', 'Voice=Mid': 'middle',
-  'Voice=Mid,Pass': 'middle or passive',
   'Degree=Pos': 'positive', 'Degree=Cmp': 'comparative', 'Degree=Sup': 'superlative',
   'Degree=Abs': 'absolute superlative',
   'PronType=Prs': 'personal', 'PronType=Dem': 'demonstrative', 'PronType=Rel': 'relative',
@@ -63,6 +100,7 @@ const _values = {
   'PronType=Rcp': 'reciprocal', 'PronType=Tot': 'total', 'PronType=Neg': 'negative',
   'Definite=Def': 'definite', 'Definite=Ind': 'indefinite', 'Definite=Cons': 'construct',
   'Poss=Yes': 'possessive', 'Reflex=Yes': 'reflexive', 'Polarity=Neg': 'negation',
+  'Abbr=Yes': 'abbreviation', 'AdpType=Prep': 'preposition',
   'NumType=Card': 'cardinal', 'NumType=Ord': 'ordinal', 'Foreign=Yes': 'foreign word',
   'HebBinyan=PAAL': 'paal', 'HebBinyan=NIFAL': 'nifal', 'HebBinyan=PIEL': 'piel',
   'HebBinyan=PUAL': 'pual', 'HebBinyan=HIFIL': 'hifil', 'HebBinyan=HUFAL': 'hufal',
@@ -85,26 +123,42 @@ String wordClassOf(String upos) =>
     upos.toLowerCase();
 
 /// A class of words as the texts name it, in words.
-String explainWordClass(String pos) =>
-    const {
-      'adj': 'adjective',
-      'adv': 'adverb',
-      'aux': 'auxiliary verb',
-      'conj': 'conjunction',
-      'det': 'article or determiner',
-      'intj': 'interjection',
-      'name': 'proper noun',
-      'num': 'numeral',
-      'prep': 'preposition',
-      'pron': 'pronoun',
-      'ptcl': 'particle',
-    }[pos] ??
-    pos;
+String explainWordClass(String pos) {
+  if (pos == 'SCONJ') return 'subordinating conjunction';
+  return const {
+        'noun': 'noun',
+        'verb': 'verb',
+        'adj': 'adjective',
+        'adv': 'adverb',
+        'aux': 'auxiliary verb',
+        'conj': 'conjunction',
+        'det': 'article or determiner',
+        'intj': 'interjection',
+        'name': 'proper noun',
+        'num': 'numeral',
+        'prep': 'preposition',
+        'pron': 'pronoun',
+        'ptcl': 'particle',
+        'noun_prop': 'proper noun',
+        'conj_sub': 'subordinating conjunction',
+        'part_restrict': 'restrictive particle',
+        'part_interrog': 'interrogative particle',
+        'part_neg': 'negative particle',
+        'pron_rel': 'relative pronoun',
+      }[wordClassOf(pos)] ??
+      pos;
+}
 
 /// What a word is to the one it depends on, such as `nsubj`.
 String explainRelation(String relation) {
-  final parts = relation.split(':');
-  return _relations[relation] ?? _relations[parts.first] ?? relation;
+  final exact = _relations[relation];
+  if (exact != null) return exact;
+  final colon = relation.indexOf(':');
+  if (colon >= 0) {
+    final base = _relations[relation.substring(0, colon)];
+    if (base != null) return base;
+  }
+  return relation;
 }
 
 const _relations = {

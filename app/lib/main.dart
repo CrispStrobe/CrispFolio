@@ -1,7 +1,10 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
+import 'data/corpus.dart';
 import 'data/routes.dart';
 import 'data/secrets.dart';
 import 'data/shelf.dart';
@@ -9,13 +12,18 @@ import 'data/storage.dart';
 import 'home.dart';
 import 'pages/marks_page.dart';
 import 'pages/reader_page.dart';
+import 'pages/sessions_page.dart';
 import 'parts/status_bar.dart';
 import 'theme.dart';
 import 'words/words.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  initializeWebReaderIndex();
   LicenseRegistry.addLicense(() async* {
+    yield LicenseEntryWithLineBreaks(const [
+      'CrispFolio',
+    ], await rootBundle.loadString('assets/crispfolio.txt'));
     const fonts = {
       'Alegreya Sans': 'alegreyasans',
       'Gentium Plus': 'gentiumplus',
@@ -33,6 +41,8 @@ Future<void> main() async {
     yield LicenseEntryWithLineBreaks([
       'Tashkeel Kitab',
       'Poetry Kitab',
+      'Crisp Tashkeel Prose (Crisp Diacritics)',
+      'Crisp Arud (Crisp Diacritics)',
     ], await rootBundle.loadString('assets/fonts/OFL-scheherazadenew.txt'));
     yield LicenseEntryWithLineBreaks([
       'Niqqud Noto (Crisp Diacritics)',
@@ -69,6 +79,7 @@ Future<void> main() async {
   final shelf = Shelf(await openStorage(), secrets: openSecretStore());
   await shelf.load();
   runApp(FolioApp(shelf: shelf));
+  if (deferScriptFonts) unawaited(loadFallbackScripts());
 }
 
 class FolioApp extends StatefulWidget {
@@ -82,10 +93,26 @@ class FolioApp extends StatefulWidget {
 }
 
 class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
+  static final _lightTheme = folioTheme(Brightness.light);
+  static final _darkTheme = folioTheme(Brightness.dark);
+
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
+    _bindSessionResolver(widget.shelf);
+  }
+
+  @override
+  void didUpdateWidget(FolioApp oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.shelf, widget.shelf)) {
+      _bindSessionResolver(widget.shelf);
+    }
+  }
+
+  static void _bindSessionResolver(Shelf shelf) {
+    shelf.sessions.entryResolver = (id) async => (await knownText(shelf, id))?.$2?.entry;
   }
 
   @override
@@ -104,17 +131,40 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
         settings: RouteSettings(name: tabRouteName(index, query: query)),
         builder: (_) => HomePage(initialTab: index, initialSearch: query),
       ),
-      ReadRoute(:final id, :final compared, :final ref, :final endRef, :final query) =>
+      ReadRoute(
+        :final id,
+        :final compared,
+        :final ref,
+        :final endRef,
+        :final parallelRef,
+        :final query,
+      ) =>
         MaterialPageRoute<void>(
           settings: RouteSettings(
-            name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
+            name: readerRouteName(
+              id,
+              compared: compared,
+              ref: ref,
+              endRef: endRef,
+              parallelRef: parallelRef,
+            ),
           ),
-          builder: (_) =>
-              ReaderPage(id: id, compared: compared, ref: ref, endRef: endRef, query: query),
+          builder: (_) => ReaderPage(
+            id: id,
+            compared: compared,
+            ref: ref,
+            endRef: endRef,
+            parallelRef: parallelRef,
+            query: query,
+          ),
         ),
       MarksRoute() => MaterialPageRoute<void>(
         settings: const RouteSettings(name: '/marks'),
         builder: (_) => const MarksPage(),
+      ),
+      SessionsRoute() => MaterialPageRoute<void>(
+        settings: const RouteSettings(name: '/sessions'),
+        builder: (_) => const SessionsPage(),
       ),
     };
   }
@@ -123,7 +173,7 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
     final parsed = parseFolioRoute(initialRouteName);
     return switch (parsed) {
       HomeTabRoute() => [_routeFor(RouteSettings(name: initialRouteName))],
-      ReadRoute() || MarksRoute() => [
+      ReadRoute() || MarksRoute() || SessionsRoute() => [
         MaterialPageRoute<void>(
           settings: const RouteSettings(name: '/'),
           builder: (_) => const HomePage(),
@@ -141,8 +191,8 @@ class _FolioAppState extends State<FolioApp> with WidgetsBindingObserver {
       builder: (context, _) => MaterialApp(
         title: 'CrispFolio',
         debugShowCheckedModeBanner: false,
-        theme: folioTheme(Brightness.light),
-        darkTheme: folioTheme(Brightness.dark),
+        theme: _lightTheme,
+        darkTheme: _darkTheme,
         themeMode: widget.shelf.appearance.theme,
         locale: Locale(widget.shelf.appearance.language),
         supportedLocales: [for (final l in appLanguages.keys) Locale(l)],

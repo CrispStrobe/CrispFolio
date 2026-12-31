@@ -152,7 +152,12 @@ class _PhrasesPageState extends State<PhrasesPage> {
                   controller: _find,
                   textDirection: direction,
                   onSubmitted: (_) => ArabicTyping.finish(_find),
-                  style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
+                  style: readingStyle(
+                    context,
+                    info.language,
+                    19,
+                    typed: true,
+                  ).copyWith(height: 1.3),
                   decoration: InputDecoration(
                     labelText: tr('Find a phrase'),
                     prefixIcon: const Icon(Icons.search),

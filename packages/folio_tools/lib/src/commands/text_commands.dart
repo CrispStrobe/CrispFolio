@@ -2,6 +2,75 @@ part of '../commands.dart';
 
 final List<Command> _textCommands = [
   Command(
+    'themes',
+    'thematic_dossiers',
+    'List comparative reading topics with edition-local editorial candidate references, not claims of influence.',
+    const [Param('topic', 'Optional topic id')],
+    (library, a) async => {
+      'topics': [
+        for (final topic in thematicDossiers)
+          if (a['topic'] == null || a['topic'] == topic.id)
+            {
+              ...topic.toJson(),
+              'anchors': [
+                for (final anchor in topic.anchors)
+                  {
+                    ...anchor.toJson(),
+                    'installed': library.packs.any((p) => p.id == anchor.edition),
+                  },
+              ],
+            },
+      ],
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'usage',
+    'edition_usage',
+    'Screen usage rights and edition-specific provider grant status from metadata, without sending or returning text.',
+    const [
+      _text,
+      Param(
+        'provider',
+        'Optional provider ID to screen against reviewed edition-specific grants (default: local)',
+      ),
+    ],
+    (library, a) async {
+      final textId = a['text'] as String;
+      final providerId = (a['provider'] as String? ?? 'local').trim();
+      final provider = LocalPassageProvider(list: () => library.packs, open: library.open);
+      if (!library.packs.any((p) => p.id == textId)) {
+        throw UserError('No such installed edition');
+      }
+      final report = (await provider.usage(textId)).toJson();
+      final now = DateTime.now().toUtc();
+      final permission = providerId.isEmpty || providerId == 'local'
+          ? ProviderPermissionDecision(
+              provider: 'local',
+              edition: textId,
+              status: ProviderPermissionStatus.active,
+              reason: 'Installed local edition requires no remote provider grant.',
+              checkedAt: now,
+            )
+          : ProviderPermissionRegistry().evaluate(providerId, textId, now: now);
+      return {...report, 'providerPermission': permission.toJson()};
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
+    'plan',
+    'reading_plan',
+    'Generate a source-order reading plan from an installed edition, with exact local references.',
+    const [_text, Param('days', 'Requested days (1–366)', type: 'integer', fallback: 30)],
+    (library, a) async {
+      final days = a['days'] as int;
+      if (days < 1 || days > 366) throw UserError('Days must be between 1 and 366');
+      final pack = await library.open(a['text'] as String);
+      return ReadingPlan.forPack(pack, days, sha256.convert(pack.bytes).toString()).toJson();
+    },
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
+  ),
+  Command(
     'texts',
     'list_texts',
     'Lists the installed texts and dictionaries with language, edition and licence.',

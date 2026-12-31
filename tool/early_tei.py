@@ -30,7 +30,9 @@ SUMMARY = re.compile(r'(?:\b[IVXLC]+\.?(?:\s?\d+)?(?:[-–,.\s]+))+(?:[A-Z][^.]*
 VERSES = {'dot': re.compile(BEFORE + r'\(?(\d{1,3})\s?(?:[ab]\s?)?\.\)?\s+(?=[\[(“‘"\'A-Za-zÀ-ÖØ-öø-ÿŒœ«*…<\d])'),
           'bare': re.compile(r'(?:^|(?<=[.?!;:,”’"\'\])—/*\n]\s)|(?<=\n))(\d{1,3})\s?[ab]?\s+(?=[\[(“‘"\'A-Za-z*…<])'),
           'round': re.compile(BEFORE + r'\((\d{1,3})\)\s+(?=\S)'),
-          'raised': re.compile(r'(?:^|(?<=\s))(\d{1,2})(?=[A-Z“‘"\[(])')}
+          'raised': re.compile(r'(?:^|(?<=\s))(\d{1,2})(?=[A-Z“‘"\[(])'),
+          # Only at the beginning of a paragraph.
+          'beginning': re.compile(r'(?:^|(?<=\n))(\d{1,3})\s?\.\s+(?=\S)')}
 
 
 def roman(s):
@@ -228,7 +230,7 @@ def divided(found):
     for ref, s in found:
         parts = ['']
         for p in s.split('\n'):
-            if len(re.findall(r'\w+', parts[-1] + p)) > 600 and re.search(r'\w', parts[-1]):
+            if len(re.findall(r'\w+', parts[-1] + p)) > 600 and re.search(r'\w', re.sub('\x04[^\x05]*\x05', '', parts[-1])):
                 parts.append('')
             parts[-1] += ('\n' if parts[-1] else '') + p
         out += [(ref + (LETTERS[i] if i else ''), p) for i, p in enumerate(parts)]

@@ -1,0 +1,476 @@
+{
+  "checked": "2026-12-28",
+  "registry_sha256": "b885cfd2f9d0312bf819fb89fc8107a5c2b186b9e6cc17c8a7d86086fef6afa7",
+  "hf_revision": "52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
+  "publisher": {
+    "job_id": 162035048817,
+    "run_id": 52385054410,
+    "conclusion": "success",
+    "sha256_readback": "Verified 29 language witnesses; 31231461 bytes; Verified HF revision: 52eae6068369245d9cabd7db4c1f30bf5e4bfa2b"
+  },
+  "independent_remote_object_checks": [
+    {
+      "revision": "52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
+      "objects": [
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-cur-deus-homo/vetera-novis-library-en/en-tei.xml",
+          "size": 205151,
+          "sha256": "26fe1abbed83c1c410d74fa14a150ecf9da4bc76e5b6644e7b7fe27433a058ea",
+          "git_oid": "fc0e8ef9b5baed43210111f28ad0553220f1846c",
+          "remote_oid": "fc0e8ef9b5baed43210111f28ad0553220f1846c",
+          "remote_size": 205151
+        },
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-monologion/vetera-novis-library-en/en-tei.xml",
+          "size": 191671,
+          "sha256": "e8fd85d89e247d65b37fd36b3f3a173ee1f6c12131f91a72e88bbab7cf74e617",
+          "git_oid": "982f96bfcace40b258661eb18b16515e4981a2df",
+          "remote_oid": "982f96bfcace40b258661eb18b16515e4981a2df",
+          "remote_size": 191671
+        },
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-proslogion/vetera-novis-library-en/en-tei.xml",
+          "size": 55012,
+          "sha256": "e2c85c2a980899b5118898deb4f510992defd5f892fef4169b86785f80ee516c",
+          "git_oid": "4bc7d416de15e7eb82ae3cc3102e2d90644c490d",
+          "remote_oid": "4bc7d416de15e7eb82ae3cc3102e2d90644c490d",
+          "remote_size": 55012
+        },
+        {
+          "path": "authors/bonaventure/works/bonaventure-breviloquium/vetera-novis-library-en/en-tei.xml",
+          "size": 625212,
+          "sha256": "c73883e8b32784b70fe31ab7bebbcb36b180fbecac196de390c3e36c03dcbc8a",
+          "git_oid": "c518f45d3785c41272b84e8f6df75576f1690c39",
+          "remote_oid": "c518f45d3785c41272b84e8f6df75576f1690c39",
+          "remote_size": 625212
+        },
+        {
+          "path": "authors/bonaventure/works/bonaventure-breviloquium/vetera-novis-library-es/es-tei.xml",
+          "size": 631580,
+          "sha256": "2ade7ce319c30172000f5bb1d0a05c9864713b669385b8d1321befda9c040b64",
+          "git_oid": "b82f67fed0b0486e8aedbe870c5662cd22489aa2",
+          "remote_oid": "b82f67fed0b0486e8aedbe870c5662cd22489aa2",
+          "remote_size": 631580
+        },
+        {
+          "path": "authors/bonaventure/works/bonaventure-de-reductione-artium-ad-theologiam/vetera-novis-library-en/en-tei.xml",
+          "size": 60038,
+          "sha256": "109ca4dc47c933471912a5c2cd0c38c9e3d2d0cde9b83fdf4163e709655c7656",
+          "git_oid": "896d0a08c90e8bb9b23a1f32b9488bbde19d2eb4",
+          "remote_oid": "896d0a08c90e8bb9b23a1f32b9488bbde19d2eb4",
+          "remote_size": 60038
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-primam-partem/vetera-novis-library-es/es-tei.xml",
+          "size": 2578520,
+          "sha256": "132828cc83bcf0048248922386046b80c028999242f7231663a1fe6d86a8e19c",
+          "git_oid": "40066062e6de1311223e39267a363c8572f861e5",
+          "remote_oid": "40066062e6de1311223e39267a363c8572f861e5",
+          "remote_size": 2578520
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-primam-secundae/vetera-novis-library-en/en-tei.xml",
+          "size": 1878583,
+          "sha256": "451991ad9e156232ab413e140105defa8bfb069558aa9d121592637e7c665428",
+          "git_oid": "5d001f1b88155c439cdfaf50df1fe532199924d3",
+          "remote_oid": "5d001f1b88155c439cdfaf50df1fe532199924d3",
+          "remote_size": 1878583
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-reliquum-peri-hermeneias/vetera-novis-library-en/en-tei.xml",
+          "size": 286396,
+          "sha256": "dd98c9e747fa7b1976c47ef5959735252346592e0735e108fed0909e7935bbaa",
+          "git_oid": "cbab8f2a2601c00c491f759cba1110849b191937",
+          "remote_oid": "cbab8f2a2601c00c491f759cba1110849b191937",
+          "remote_size": 286396
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-secundam-secundae/vetera-novis-library-en/en-tei.xml",
+          "size": 5062910,
+          "sha256": "dd03797932e8aba8210da92e5cb19cc45e0b330dc5245398a0b378be162ca852",
+          "git_oid": "f29b3b56adfeb2aed23911481d5b593b072dd2c2",
+          "remote_oid": "f29b3b56adfeb2aed23911481d5b593b072dd2c2",
+          "remote_size": 5062910
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-tertiam-partem/vetera-novis-library-en/en-tei.xml",
+          "size": 2862960,
+          "sha256": "073d98b9cbfac3823a6c4af0478f7392617417d0157e73f802d9bf1d704b9d04",
+          "git_oid": "f85352a52ad2b89c4482b4e4a7a664ad9cce9a86",
+          "remote_oid": "f85352a52ad2b89c4482b4e4a7a664ad9cce9a86",
+          "remote_size": 2862960
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-quaestiones-de-sacramentis/vetera-novis-library-en/en-tei.xml",
+          "size": 16687,
+          "sha256": "47a74a3d3ab4805a151418a3587036923971bfdabcf9f4a3cc04653b46c503a4",
+          "git_oid": "7083688d1fab827a50f8b946bf085e3e84e57015",
+          "remote_oid": "7083688d1fab827a50f8b946bf085e3e84e57015",
+          "remote_size": 16687
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/cajetan-in-analytica-posteriora-aristotelis/vetera-novis-library-la/la-tei.xml",
+          "size": 975690,
+          "sha256": "b4beb640f83e0172a76d0f1e1cebb480be90ecab7718764dfbaa36c07706adab",
+          "git_oid": "c33917ddb4902eef8df775204ab25e8720dfd9c9",
+          "remote_oid": "c33917ddb4902eef8df775204ab25e8720dfd9c9",
+          "remote_size": 975690
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/cajetan-in-categorias-aristotelis/vetera-novis-library-la/la-tei.xml",
+          "size": 378800,
+          "sha256": "67a586e8d7e603e28bdfdffb387f2382505c549acfcf6e8f7384734c56e60a51",
+          "git_oid": "400d7fcb0e907e0f34aa2bccb6d46bbe314ed181",
+          "remote_oid": "400d7fcb0e907e0f34aa2bccb6d46bbe314ed181",
+          "remote_size": 378800
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/cajetan-in-isagogen-porphyrii/vetera-novis-library-la/la-tei.xml",
+          "size": 199883,
+          "sha256": "77b174d39b0a7855ce5423f5d5c5c5d0da2a3c3a3eecdab34c2d53b1aeeb2143",
+          "git_oid": "40aec7d02a114848fd6d8f63a958c85b2258ccaf",
+          "remote_oid": "40aec7d02a114848fd6d8f63a958c85b2258ccaf",
+          "remote_size": 199883
+        },
+        {
+          "path": "authors/bonaventure/works/compendiosum-principium-in-libros-sententiarum/vetera-novis-library-en/en-tei.xml",
+          "size": 18746,
+          "sha256": "db285b7e16f5102bb40451ee3e0529aaecd5f5948abd0df640f2b4a36acb022f",
+          "git_oid": "00f6236305f070156723c16fba3f7b222b6eb504",
+          "remote_oid": "00f6236305f070156723c16fba3f7b222b6eb504",
+          "remote_size": 18746
+        },
+        {
+          "path": "authors/salmanticenses/works/cursus-theologicus-salmanticensis-tomus-i/vetera-novis-library-en/en-tei.xml",
+          "size": 3522253,
+          "sha256": "093fc11fbc3167867175b63516c697a413cf53b396b935d2f779867eba4502a6",
+          "git_oid": "8e7f87909f5a8e59b2b6aacd3865abc8400ae71d",
+          "remote_oid": "8e7f87909f5a8e59b2b6aacd3865abc8400ae71d",
+          "remote_size": 3522253
+        },
+        {
+          "path": "authors/salmanticenses/works/cursus-theologicus-salmanticensis-tomus-ii/vetera-novis-library-en/en-tei.xml",
+          "size": 2839053,
+          "sha256": "8e97b6a2a0590bf5426ead2d73e9e2145c26a68d764003cd8fcab45c9fb75125",
+          "git_oid": "ddfcb29b8cf5b829250a5d899234190f520bb999",
+          "remote_oid": "ddfcb29b8cf5b829250a5d899234190f520bb999",
+          "remote_size": 2839053
+        },
+        {
+          "path": "authors/john-of-st-thomas/works/cursus-theologicus-tomus-i/vetera-novis-library-en/en-tei.xml",
+          "size": 2826706,
+          "sha256": "4930351ed1cdbec47c7df5dc4be6e6be2cf96874a7c8300ec39ba71f279db526",
+          "git_oid": "ae31dcacc3ef36a8eb69d2f4df04218056d0b858",
+          "remote_oid": "ae31dcacc3ef36a8eb69d2f4df04218056d0b858",
+          "remote_size": 2826706
+        },
+        {
+          "path": "authors/nicholas-of-cusa/works/de-docta-ignorantia/vetera-novis-library-en/en-tei.xml",
+          "size": 299266,
+          "sha256": "0a53a08ca6dcc57a05ffca4f38d690ce1be9c3d8ecc366ab92ce9f80f2d3c034",
+          "git_oid": "1b332361baabf72321d07aeb8f3a40295248baa3",
+          "remote_oid": "1b332361baabf72321d07aeb8f3a40295248baa3",
+          "remote_size": 299266
+        },
+        {
+          "path": "authors/nicholas-of-cusa/works/de-visione-dei/vetera-novis-library-en/en-tei.xml",
+          "size": 139453,
+          "sha256": "846e0962179c501eacae8fd9df66f4a3a7cd66b2dac7d118ac8422252a50d197",
+          "git_oid": "dedfeb142d3f499323b168620e6ed233d4b67ae4",
+          "remote_oid": "dedfeb142d3f499323b168620e6ed233d4b67ae4",
+          "remote_size": 139453
+        },
+        {
+          "path": "authors/nicholas-of-cusa/works/de-visione-dei/vetera-novis-library-es/es-tei.xml",
+          "size": 142459,
+          "sha256": "0af88265a717e5f6bf98d4ab817d432a64de01f5bba740046695c029ff5248bd",
+          "git_oid": "98580f4c5e38ce5d1b6e70255f9fe32654438298",
+          "remote_oid": "98580f4c5e38ce5d1b6e70255f9fe32654438298",
+          "remote_size": 142459
+        },
+        {
+          "path": "authors/domingo-banez/works/declaracion-y-replica-del-padre-banez-1594/vetera-novis-library-en/en-tei.xml",
+          "size": 139254,
+          "sha256": "780914f93506a78a6eac112c4c303089047795bff0fbf218be663ccb8dd57231",
+          "git_oid": "575b0cb7c63a0f6fca2668a678a50f8011018a0a",
+          "remote_oid": "575b0cb7c63a0f6fca2668a678a50f8011018a0a",
+          "remote_size": 139254
+        },
+        {
+          "path": "authors/domingo-banez/works/disputatio-de-efficacia-praevenientis-auxilii-gratiae/vetera-novis-library-en/en-tei.xml",
+          "size": 99268,
+          "sha256": "91b60321db1ec29461f228a7fe9077a96690ee1bf393e6403fbf71c94bc0c0a0",
+          "git_oid": "358479ba1153e8cfb99ba81711cf4a24396fb96f",
+          "remote_oid": "358479ba1153e8cfb99ba81711cf4a24396fb96f",
+          "remote_size": 99268
+        },
+        {
+          "path": "authors/bonaventure/works/lignum-vitae/vetera-novis-library-en/en-tei.xml",
+          "size": 80283,
+          "sha256": "5f5b35cb285cf4a74b97e1d642aa059f1081494c308963d065daf6d001d49206",
+          "git_oid": "f011b8f4bfabc2f1421d6e0838727d91d8b2fe1b",
+          "remote_oid": "f011b8f4bfabc2f1421d6e0838727d91d8b2fe1b",
+          "remote_size": 80283
+        },
+        {
+          "path": "authors/luis-de-molina/works/molina-concordia-liberi-arbitrii/vetera-novis-library-la/la-tei.xml",
+          "size": 2084161,
+          "sha256": "54b7412a5409486be717a39a20cbb68fb4343e0a15540777a6fabe191d429440",
+          "git_oid": "bf7b606bb5998a600e531e669925f165f04660e7",
+          "remote_oid": "bf7b606bb5998a600e531e669925f165f04660e7",
+          "remote_size": 2084161
+        },
+        {
+          "path": "authors/domingo-de-soto/works/soto-de-natura-et-gratia/vetera-novis-library-en/en-tei.xml",
+          "size": 1617337,
+          "sha256": "e0b71bc1ca647e1ea2aa7e90430f84ea6d3f984212251f116473c9c0c8154a1d",
+          "git_oid": "afd3e4ea579ad092da15ba46fd61af6552800b7a",
+          "remote_oid": "afd3e4ea579ad092da15ba46fd61af6552800b7a",
+          "remote_size": 1617337
+        },
+        {
+          "path": "authors/charles-rene-billuart/works/summa-summae-s-thomae-tomus-iii/vetera-novis-library-en/en-tei.xml",
+          "size": 1227697,
+          "sha256": "e37d6108d26ad3164ac591a486aff4f1088fe03b9aa6d83a9e7a906697c5df8f",
+          "git_oid": "e28f0563bb0636e2b8b5e020fda6d3ab781e455b",
+          "remote_oid": "e28f0563bb0636e2b8b5e020fda6d3ab781e455b",
+          "remote_size": 1227697
+        },
+        {
+          "path": "authors/domingo-banez/works/tractatus-de-vera-et-legitima-concordia/vetera-novis-library-en/en-tei.xml",
+          "size": 186432,
+          "sha256": "5cc99bc560aba316db5680ab6d10862805d1c138938972d2c7f512d1df3ae462",
+          "git_oid": "04633524b3d2442baf6db11fa16418ead1c708ab",
+          "remote_oid": "04633524b3d2442baf6db11fa16418ead1c708ab",
+          "remote_size": 186432
+        },
+        {
+          "path": "audit/vetera-library-b885cfd2f9d0312bf819fb89fc8107a5c2b186b9e6cc17c8a7d86086fef6afa7.json",
+          "size": 161564,
+          "sha256": "b885cfd2f9d0312bf819fb89fc8107a5c2b186b9e6cc17c8a7d86086fef6afa7",
+          "git_oid": "1944acd89c53565bb52ab14203f6e217cfaea0bf",
+          "remote_oid": "1944acd89c53565bb52ab14203f6e217cfaea0bf",
+          "remote_size": 161564
+        }
+      ]
+    },
+    {
+      "revision": "e438e02337a12158049d72d64e626a657f250efc",
+      "objects": [
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-cur-deus-homo/vetera-novis/la-tei.xml",
+          "size": 184803,
+          "sha256": "cc0bba28aabd283b4f2044fb60f64711247d1924c3818d1b1894635009a91c52",
+          "git_oid": "38e2414079c5c897153b90c52b15e3313bce1257",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "38e2414079c5c897153b90c52b15e3313bce1257",
+          "remote_size": 184803
+        },
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-monologion/vetera-novis/la-tei.xml",
+          "size": 154826,
+          "sha256": "8f427026b8ab2113d75d95cb7bfe923260ba88578802a939d144a941d9b562a6",
+          "git_oid": "7f2ef4852edc0f69007b2aa9f8df0ee6950e678f",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "7f2ef4852edc0f69007b2aa9f8df0ee6950e678f",
+          "remote_size": 154826
+        },
+        {
+          "path": "authors/anselm-of-canterbury/works/anselm-proslogion/vetera-novis/la-tei.xml",
+          "size": 45664,
+          "sha256": "b2b60591efecac58111e66e1c4b71b60d8480b3cdc7ff9fa0972b4fd3cbfacc8",
+          "git_oid": "71bdfd1d5b706ba5e79c165950a02e622bec5fa5",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "71bdfd1d5b706ba5e79c165950a02e622bec5fa5",
+          "remote_size": 45664
+        },
+        {
+          "path": "authors/bonaventure/works/bonaventure-breviloquium/vetera-novis/la-tei.xml",
+          "size": 549423,
+          "sha256": "bdf9bbbd49a2ebc32a3238e9d0029bb17682a3eed2cdf487f79eabb6248bf26c",
+          "git_oid": "28cb9e1359183222e4b716ead4478b03b352fca7",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "28cb9e1359183222e4b716ead4478b03b352fca7",
+          "remote_size": 549423
+        },
+        {
+          "path": "authors/bonaventure/works/bonaventure-de-reductione-artium-ad-theologiam/vetera-novis/la-tei.xml",
+          "size": 55023,
+          "sha256": "3235dea5174d8da17727e477d38da80cb575bc959d3b557a3f576eb47e9ea745",
+          "git_oid": "38f9fcf513b5ad6b707e273ccd2ce2a69d9e2038",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "38f9fcf513b5ad6b707e273ccd2ce2a69d9e2038",
+          "remote_size": 55023
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-primam-partem/vetera-novis/la-tei.xml",
+          "size": 3836223,
+          "sha256": "5d62a79dc8ce38d73bcbc9913d158dee327bae62f106dc72cfbaaefc6e600d87",
+          "git_oid": "69aeba63f08f020e10485521a57455011d364eb0",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "69aeba63f08f020e10485521a57455011d364eb0",
+          "remote_size": 3836223
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-primam-secundae/vetera-novis/la-tei.xml",
+          "size": 1676790,
+          "sha256": "2d98ab666ddda39535fb5e3cc21d18c7d06c7015e37ffde3474d7645d4eb876f",
+          "git_oid": "78b6ab69fd9fd520d25f2d2b5986260a6f3b6429",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "78b6ab69fd9fd520d25f2d2b5986260a6f3b6429",
+          "remote_size": 1676790
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-reliquum-peri-hermeneias/vetera-novis/la-tei.xml",
+          "size": 249363,
+          "sha256": "5d9585b83c1303989ab4efe967387713b864352ad924b0401edc21857f7c9e3e",
+          "git_oid": "a21fee7a99602d08bb0ca56bd7671b19cae3c5e7",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "a21fee7a99602d08bb0ca56bd7671b19cae3c5e7",
+          "remote_size": 249363
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-secundam-secundae/vetera-novis/la-tei.xml",
+          "size": 4502372,
+          "sha256": "4bcedfbc258993d3854dcf57ade2c98c783ff13abbedb49963a46a6cbbb5f797",
+          "git_oid": "de79ec5fd1214d40935dacc6d011c898d59614f4",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "de79ec5fd1214d40935dacc6d011c898d59614f4",
+          "remote_size": 4502372
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-commentaria-in-tertiam-partem/vetera-novis/la-tei.xml",
+          "size": 2511039,
+          "sha256": "a3c5ec0f7a3ea8e99199fb88058d8b70a167c56409d7b48a4d84bdf93cafcb24",
+          "git_oid": "d703133f1cae80b2b4b2400ee0093302505f9ae6",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "d703133f1cae80b2b4b2400ee0093302505f9ae6",
+          "remote_size": 2511039
+        },
+        {
+          "path": "authors/tommaso-de-vio-cajetan/works/caietani-quaestiones-de-sacramentis/vetera-novis/la-tei.xml",
+          "size": 272405,
+          "sha256": "5ec94e19bfc257fb1124da93a4c85ecfe751ce80c1d2cf5d29339661dda494f7",
+          "git_oid": "30234995d1ecc3f8adf7543bc8cfa0027bce2a68",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "30234995d1ecc3f8adf7543bc8cfa0027bce2a68",
+          "remote_size": 272405
+        },
+        {
+          "path": "authors/bonaventure/works/compendiosum-principium-in-libros-sententiarum/vetera-novis/la-tei.xml",
+          "size": 16928,
+          "sha256": "c45b539b510373abcfb9d5925e863d8716d573a2bcb695fb5c0ec6842e663035",
+          "git_oid": "e8c71e9c43e4fc8b31f35afd1697b7a3263efe3f",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "e8c71e9c43e4fc8b31f35afd1697b7a3263efe3f",
+          "remote_size": 16928
+        },
+        {
+          "path": "authors/salmanticenses/works/cursus-theologicus-salmanticensis-tomus-i/vetera-novis/la-tei.xml",
+          "size": 3103579,
+          "sha256": "18acb32e774e0b07b5f3decab5b2e7c3125b6c0a3bda15cd84e3df69e3174bd7",
+          "git_oid": "eeaff61a308967044ce09976230eaef849acf87f",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "eeaff61a308967044ce09976230eaef849acf87f",
+          "remote_size": 3103579
+        },
+        {
+          "path": "authors/salmanticenses/works/cursus-theologicus-salmanticensis-tomus-ii/vetera-novis/la-tei.xml",
+          "size": 2458668,
+          "sha256": "18885e852cba0ae09b11dc17c4f393a69cd843db87ad6626370369356ad9c822",
+          "git_oid": "a54b6312a43af4edd5d3411bccbceadb206e08d7",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "a54b6312a43af4edd5d3411bccbceadb206e08d7",
+          "remote_size": 2458668
+        },
+        {
+          "path": "authors/john-of-st-thomas/works/cursus-theologicus-tomus-i/vetera-novis/la-tei.xml",
+          "size": 2515494,
+          "sha256": "8045360d3dd58d7c62e8d17afe0162120a02299d6171e32ecddfc0610ac3c136",
+          "git_oid": "0942f5857f2a0829de44fa77715838ee52794fc2",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "0942f5857f2a0829de44fa77715838ee52794fc2",
+          "remote_size": 2515494
+        },
+        {
+          "path": "authors/nicholas-of-cusa/works/de-docta-ignorantia/vetera-novis/la-tei.xml",
+          "size": 273271,
+          "sha256": "976565f5d18eb45d0eb2a69f414e5ecdab28b15f2ac302d3e80ee027e955b27d",
+          "git_oid": "e38accd86e639e180ace6ab9dd641e3f45976184",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "e38accd86e639e180ace6ab9dd641e3f45976184",
+          "remote_size": 273271
+        },
+        {
+          "path": "authors/nicholas-of-cusa/works/de-visione-dei/vetera-novis/la-tei.xml",
+          "size": 127293,
+          "sha256": "2483be72de81109b3afc39d5566847fc1e4fbb290ca18d387df11c8caae4e269",
+          "git_oid": "b47abdecafeff23247e6fe4af39a9473a1891916",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "b47abdecafeff23247e6fe4af39a9473a1891916",
+          "remote_size": 127293
+        },
+        {
+          "path": "authors/domingo-banez/works/declaracion-y-replica-del-padre-banez-1594/vetera-novis/es-tei.xml",
+          "size": 135481,
+          "sha256": "a57961f72444d52bc4a95c1949c8ee37d76c86c83fb9fda37d1bd93964497219",
+          "git_oid": "7c98ba56b665b3001b0ff8d68b3a04b5b3187aef",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "7c98ba56b665b3001b0ff8d68b3a04b5b3187aef",
+          "remote_size": 135481
+        },
+        {
+          "path": "authors/domingo-banez/works/disputatio-de-efficacia-praevenientis-auxilii-gratiae/vetera-novis/la-tei.xml",
+          "size": 90175,
+          "sha256": "e5d7ca6255b7abca25904785241abe9856edc6e885c85afa8649f82d5250e77d",
+          "git_oid": "a47a88a6dd0ddf7242a4d97e6ac19fc62e0c25b8",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "a47a88a6dd0ddf7242a4d97e6ac19fc62e0c25b8",
+          "remote_size": 90175
+        },
+        {
+          "path": "authors/bonaventure/works/lignum-vitae/vetera-novis/la-tei.xml",
+          "size": 72220,
+          "sha256": "537b54de4b285d66abc87162283f33751ce120c5d8dd2704e8bf6c32298f9e71",
+          "git_oid": "23b77c165e53180736c144ba63060b46cae36941",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "23b77c165e53180736c144ba63060b46cae36941",
+          "remote_size": 72220
+        },
+        {
+          "path": "authors/domingo-de-soto/works/soto-de-natura-et-gratia/vetera-novis/la-tei.xml",
+          "size": 1470690,
+          "sha256": "1b5197d067493fdff15e87d51d3247c5d406cbc4fdcbc295ad1dd176a8bdb359",
+          "git_oid": "a570d35b5d0934bf7b8f8366a3fb0a45e8c8a2a0",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "a570d35b5d0934bf7b8f8366a3fb0a45e8c8a2a0",
+          "remote_size": 1470690
+        },
+        {
+          "path": "authors/charles-rene-billuart/works/summa-summae-s-thomae-tomus-iii/vetera-novis/la-tei.xml",
+          "size": 1069249,
+          "sha256": "b41e43b239899a70585b3b2d0ec7dba812284ebe10217991905b701a93c4b546",
+          "git_oid": "d741b0571f2bb706a5f3df06cf151c4b52c44cdf",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "d741b0571f2bb706a5f3df06cf151c4b52c44cdf",
+          "remote_size": 1069249
+        },
+        {
+          "path": "authors/domingo-banez/works/tractatus-de-vera-et-legitima-concordia/vetera-novis/la-tei.xml",
+          "size": 171348,
+          "sha256": "d8d4684960a029f11e6883c055d3cc37d63d937056c90a71cda38673abe30f68",
+          "git_oid": "c2092c5a3eda5537fbe842d5f892319f3f5ccb75",
+          "revision": "e438e02337a12158049d72d64e626a657f250efc",
+          "remote_oid": "c2092c5a3eda5537fbe842d5f892319f3f5ccb75",
+          "remote_size": 171348
+        }
+      ]
+    }
+  ],
+  "independent_byte_readback": {
+    "witnesses": 29,
+    "hf_revision": "52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
+    "result": "Independently verified 29 VN witnesses at 52eae6068369245d9cabd7db4c1f30bf5e4bfa2b",
+    "catalogue_manifest_audit_and_originals_verified": true
+  }
+}

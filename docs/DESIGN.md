@@ -6,7 +6,8 @@
   gives back the source; folded forms are extra layers.
 - Nothing is dropped silently. Importers report what they could not read.
 - Every answer names edition and licence.
-- Code we use is MIT, BSD, Apache or MPL. LGPL needs a decision, because a
+- First-party code uses [AGPLv3 with the marketplace permission](../LICENSE).
+- External software dependencies use MIT, BSD, Apache or MPL. LGPL needs a decision, because a
   store build links statically. `tool/licence_check.dart` enforces the list.
 - Only public domain and CC0 texts may ship inside the app. Everything else is
   a pack that the user downloads (`Licence.distribution`).
@@ -32,7 +33,10 @@ are in English and indexed only folded. `refers`, `subject`, `frame` and `head` 
 numbers of other words of the text (`wordLayers`), `relation` says what a word is to its head.
 `speaker` names the author of an extract, at the words that name them in the text, and in plays and
 dialogues the speaker at each word of a turn: a word without one belongs to all whom its passage names.
-In Athenaeus it names whom he quotes, and `Athenaeus` at everything else, quotations without a certain author included.
+In Athenaeus and Gellius it names whom they quote, and `Athenaeus` or `Gellius` at everything else, quotations without a certain author included. In the narrated dialogue of Macrobius' *Saturnalia* the speakers are the guests, and `Macrobius` is at what he says himself.
+GLAUx analyses every word but leaves the speakers out. `carrySpeakers` takes them from the edition of the same work in
+Perseus (`_spoken` in `collections.dart`): `sameWords` finds the words that both have, and one that only GLAUx has
+gets the speaker around it. Under 80 % in common, it says nothing.
 
 In dictionaries made from Wiktionary and the wordnets a token is a line, not a word, and
 lines are not folded. That halves their size. `places` has the citations of such a line.
@@ -69,6 +73,9 @@ TEI has all this in several forms, and `importTei` reads them into one:
 | `note` in `app`, `graph` with `arc` | remarks on a reading, and which arose from which |
 | `del`, `add`, `subst`, `restore`, `hand`, `change`, `listChange` | the text before all changes (`first`), after each stage or hand, and at the end (`last`) |
 | `surplus` | words that all witnesses have and the editor strikes out |
+| `witStart`, `witEnd`, `lacunaStart`, `lacunaEnd` in `rdg` | where an excerpt or a damaged witness has no text |
+| `delSpan`, `addSpan` | the same as `del` and `add`, over several lines |
+| `transpose` with `ptr` | a reading with the words in the new order |
 
 Hands that are only named by their sign go back to their witness: `01C2` to `01C1` and `01`, `Mc` to `M`. If the edition
 names only `Mac` and `Mc`, `M` has what `Mac` has.
@@ -77,9 +84,16 @@ names only `Mac` and `Mc`, `M` has what `Mac` has.
 and adds what the page had as readings of the kind `damaged`, whose witness is the site. The words are found by the words
 around them, so it does not matter how the importer divides the text. If the list does not fit the page, the import stops.
 
-Not read yet, and reported at the import: beginnings and ends of fragmentary witnesses (`lacunaStart`, `witEnd`), deletions over
-several elements (`delSpan`), and transpositions. The order in which hands without a list of stages wrote is not known, so each
-has only its own changes on the text of the writer.
+**Witnesses that have only a part.** From `lacunaStart` or `witEnd` to the next `lacunaEnd` or `witStart` a witness has no text, and
+neither has it before its first `witStart` or after its last `witEnd`. The other end is never guessed: a `lacunaEnd` alone is
+reported at the import. Where the edition names the witness for some words within such a gap, it has these.
+
+**Verses that an editor strikes out.** Prints mark with `delSpan` what the editor holds to be spurious, sometimes a whole scene with its
+numbers. These words stay in the text, are shown in a lighter colour, and the details of the passage say so (`isStruckOut`). Only if
+the mark names a hand, a stage or how the words were crossed out, or if the file is a transcript (`sourceDoc`), was it done in the source. Then
+the words are no longer in the last text, as with `del`.
+
+The order in which hands without a list of stages wrote is not known, so each has only its own changes on the text of the writer.
 
 `folio states <text>` lists the states, with `--state=` and `--ref=` shows one, and with `--ref=` alone all texts of a passage.
 
@@ -120,6 +134,33 @@ apparatus: it leaves out differences in spelling, and does not say which of seve
 The live apparatus from Münster was tested against Münster's own transcripts, which it does not use: 52 texts of nine manuscripts in eight verses of Mark,
 Acts and Jude. 48 are equal as far as the apparatus tells, apart from spelling. One more has οὐκ for οὐχ. In Acts 2:38 the
 apparatus and the transcripts of 33 and P74 contradict each other, and in Mark 2:5 the apparatus does not mention a slip of the pen in 02.
+
+**How the witnesses are related** (`genealogy.dart`). Scribes used several copies, so a tree with lost ancestors rarely fits. The Coherence-Based
+Genealogical Method of Münster asks for each text which other ones explain it:
+
+- At each place the edition says which reading arose from which (`graph` and `arc` in TEI). Slips and spelling count as agreement. Where an editor left the order
+  open, it stays open.
+- `kinOf`: two witnesses agree at so many places, and at others one of them has the older reading. Who has more older ones has the older *text*. That
+  says nothing about the age of the manuscript.
+- `descentOf`: the fewest changes from older texts by which every reading of a witness is explained. The search is exact, but stops after 400,000 steps
+  and then says so. The tree puts each witness below the one of them with which it agrees most, and names the others.
+- `originsAt`: who has a reading though the nearest ancestors have another one. Three such witnesses mean that the change was made three times, or that
+  copies were mixed, or that the order of the readings is wrong.
+
+Witnesses with words at less than a third of the places are left out and named, since a small fragment agrees with everybody. A witness that is named for two readings of a
+place does not count there. Most editions do not say in which order the readings arose. Then we only count agreements, unless the reader decides that the text of the edition
+is the oldest. We never decide that ourselves: for a printed manuscript it would be wrong.
+
+**Readers judge themselves** which reading arose from which: `withDescent` puts one `descent` mark at a place, with pairs of a reading and the older one. It counts instead
+of what the edition says there, which stays in the pack, and `TextStates` gives it as the `parent` of each reading. So the family, the export to TEI and a new
+download (`keepOwnReadings`) need nothing more. An empty `parent` means that the order is open, which is something else than that nobody has said anything.
+A circle is refused.
+
+`folio family <text>` shows the tree, `--witness=` one of them, `--ref=` a passage, and `--within=` counts one book only. In the app it is behind
+*Manuscripts, hands and stages…*. The numbers were tested in three ways: with the example of open-cbgm and what its tests expect; with a second program, written from the
+rules in another language, on 3 John (137 witnesses, 95 places, all pairs, ancestors and smallest explanations equal, but for 1505, which that
+edition names for two readings of one place); and with random families, in which all possible explanations were tried. We have not compared our numbers with those that open-cbgm
+itself gives for 3 John.
 
 ## Search
 
@@ -438,7 +479,36 @@ for passages like one in such a text, no model is needed then; for words of one'
   Many translations are divided less finely than their source (Caesar 5.47 for 5.47.1 to 5.47.4).
   `alongside` then gives the larger passage; the parts are divided together, and each shows only what
   renders it.
-  `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
+  The same holds for a passage that has several numbers: `19.2.38-47` of FitzGerald's Attar stands
+  beside each of these ten couplets (`Pack.spanning`), whatever order the two texts have. The numbers
+  may also be those of sections: `19.2-4` stands beside `19.3.1`.
+- Lines beside groups of lines (`LineGroups`). A prose translation of Homer or of a Greek play has a
+  number only every five lines or so, as the reference of a paragraph or as a mark within it. What
+  stands from 35 to 40 renders the lines 35 to 39. The numbers that both texts have, in the longest
+  row with the same order in both, divide them into groups; a line belongs to the last such number
+  before it. `alongside` and `alignedLines` go by the groups wherever they tell more than the
+  references. Groups must cover most of a text, and what stands beside them must have the length of
+  the whole group and not of its first line; so a translation that leaves out sections has none.
+  With the marks within the paragraphs hidden, the comparison of sentences puts 83 to 85 % of the
+  words of the *Iliad* and the *Odyssey* into their own five lines, and nearly all others into the
+  next ones; with the marks, all stand there. Links between words count the words of the passage with
+  the same number first and then the rest of the group (`linkPlaces`), so older links stay right.
+- Paragraphs within sections (`LineGroups` too). Prose is often cited by sections, and only the import
+  numbers the paragraphs in them. If a section has seven in one text and eight in the other, the third
+  need not render the third. Then the section is one group, and the comparison of sentences divides it;
+  it may cut at the end of a paragraph more easily than within one. Headings and names of speakers that
+  only one text has do not count as paragraphs. With the paragraphs of a section put together in one
+  text, 98.3 % of the words of works that were not used for tuning stand beside their own paragraph,
+  and 51.3 % by the numbers alone.
+- Numbers that are off. An edition may leave out a number, so that all sections from 40 to 60 are one
+  too high. The lengths show it: a neighbour fits clearly better than what has the same number, or a
+  row of twelve fits hardly better than if it were shuffled. Such a stretch becomes one group as well.
+  Of the words in stretches that were shifted for a test, 94.4 % stand beside their translation, and
+  5.4 % by number; around them it is 99.4 %. Texts whose sections all have much the same length keep
+  their numbers, as do those where one text lacks many of them.
+- `dividedAlike` holds if such groups cover more than 70 % of both texts. Otherwise a text is matched
+  anew, sentence by sentence.
+- `onlyBeside` finds passages that only the translation has, so that none is left out silently. The
   app, `folio read --with`, `read_passage` in MCP and the export use the same two functions.
 - `fillDocx` puts a translation into the Word document that a text was imported from. It finds
   the paragraphs as the import does, and changes only those whose text is still the same.
@@ -452,6 +522,24 @@ for passages like one in such a text, no model is needed then; for words of one'
 - Machine translation runs on the device. A model gets one sentence at a time. Models that
   know a language only from Bibles are offered for Bibles alone: given Plato, they make up
   verses.
+
+### Who speaks in a scanned translation
+
+`tool/src/who_speaks.dart` gives a translation the layer `speaker` by the original's. In Schleiermacher's Plato the
+names before what is said are in spaced small capitals, which the scan read in hundreds of ways, and some it left out.
+
+- What could be a name is set beside the turns of the original, so that as many as possible fit in the same order, and
+  in the same section or up to three away. How alike two names are is told by the letters that this scan confuses.
+  A word that also occurs in small letters (`Also.`, `Freilich.`) is no name.
+- From one name to the next is one turn only if the two follow each other in the original. If one
+  between them is missing, only the first sentence is sure, and where the original has one speaker in this section and in
+  those beside it, the whole of it (a funeral speech goes on for 13 pages). The rest has no
+  speaker, which counts as anybody's: a wrong name would be worse.
+- A misread name is put right in the text, and `misread` keeps what was read.
+
+A check that does not depend on the names: nobody calls to himself. Of 523 times that someone is called by name (`o
+Sokrates`) in the 20 dialogues without a narrator, 484 are said by another, 30 have no speaker, and 9 are in the mouth of
+the one called: all of them quote what somebody else says or might say.
 
 ## Analysis
 
@@ -733,6 +821,22 @@ is right if all its marks are:
 | `wlc`, 57 tractates of `mishnah` | the other six tractates (14,085 words) | 87.3 % | 86.0 % |
 
   The last row hardly happens in practice: a Mishnah is recognized as a quotation of `mishnah`, which has all tractates.
+- On pointed texts from Wikisource, which came later and are of kinds not tested before. "Agreeing" also counts words where the printed text only
+  leaves marks out, such as the sukun in الْ. The Hebrew was tested after `wlc` and `mishnah`, with rules and third model, the Arabic after `vandyck` with
+  `marks-arabic`. None of the Hebrew is in what the third model learnt from; Ichkil may have seen the Arabic books:
+
+| Tested on | Right | Agreeing | Sure | of these right |
+|---|---|---|---|---|
+| Hebrew poems of the Middle Ages (6,671 words) | 73.1 % | 76.4 % | 46 % | 88.3 % |
+| Aboab, *Menorat HaMaor*, every 40th part (7,499 words) | 80.6 % | 82.9 % | 52 % | 93.6 % |
+| al-Ġazālī, *al-Mustaṣfā*, samples (8,475 words) | 88.2 % | 92.1 % | 80 % | 93.5 % |
+| Abū l-ʿArab, *al-Miḥan*, samples (7,558 words) | 83.6 % | 92.1 % | 76 % | 89.2 % |
+| al-Rāzī, *Muḫtār al-Ṣiḥāḥ*, samples (5,699 words) | 83.6 % | 84.1 % | 61 % | 97.0 % |
+| al-Fayyūmī, *al-Miṣbāḥ*, samples (5,891 words) | 80.2 % | 83.6 % | 61 % | 91.9 % |
+
+  Verse is the weak point: rare forms, and endings that only the sense decides. The poems have 63.3 % with the model alone, and 58.6 % with
+  `marks-hebrew`, so the rules matter most here. More context hardly helps: four lines read together instead of one give 65.0 % with the model alone, but 0.2 points with the rules.
+  *Kinnot* to learn from gains nothing, and the prayer book gains 1.1 points, mostly because it has some of these poems.
 - Without the rules it does so as well (`MarkModel.overrules`). Words right on samples, after `wlc` and
   `mishnah` or, for the Mishnah, `wlc` and `rashi`; in brackets with Sefer HaChinukh as well:
 
@@ -969,11 +1073,77 @@ commentaries without lines, it finds:
 | | | Ri Migash | 69.8 % |
 
 On a page twenty pages further on, 2 to 4 % are "found". Nobody has checked the lines of these commentaries; they quote less
-strictly than Rashi, so some more will be wrong. Commentaries on Rashi and Tosafot, such as Maharsha's *Chidushei Halachot*, reach
-only 63 to 68 %, and Meiri 36 %, so they are not offered.
+strictly than Rashi, so some more will be wrong. Meiri reaches only 36 % and is not offered.
+
+Later commentaries (`talmud-acharonim`) also explain Rashi and the Tosafists, whose words do not stand in the Talmud. For them
+`TalmudLines` gets these texts, too, whose lines are known. "רש"י", "רשב"ם", "תוס'" or "גמ'" at the beginning of a comment says which
+text it is on, until another one does; a line then has the share of the best comment of that text on it. Where the text changes, a
+comment may go back on the page, at a cost of 0.3. "בא"ד" (in the same comment) keeps the line.
+
+Sefaria publishes places for two thirds of these comments (`links/` in its export), often found by programs as well. We only
+compare with them. The rules were made on Shabbat, Bava Kamma, Gittin and Chullin. On the other tractates:
+
+| Commentary | Places | At most one line off, by the Talmud only | With Rashi and Tosafot | The same line |
+| --- | ---: | ---: | ---: | ---: |
+| Rashash | 12,096 | 73.9 % | 91.9 % | 88.9 % |
+| Maharsha, *Chidushei Halachot* | 7,455 | 79.3 % | 90.9 % | 87.4 % |
+| *Chokhmat Shlomo* | 5,947 | 73.1 % | 92.9 % | 89.9 % |
+| *Shita Mekubetzet* | 5,514 | 94.6 % | 94.4 % | 89.8 % |
+| *Penei Yehoshua* | 4,446 | 94.1 % | 97.5 % | 95.7 % |
+| Chatam Sofer | 2,702 | 95.1 % | 94.6 % | 91.6 % |
+| *Gilyon HaShas* | 2,531 | 81.7 % | 91.5 % | 89.2 % |
+| Maharam | 1,870 | 78.8 % | 93.2 % | 90.0 % |
+| Maharam Schiff | 1,492 | 71.0 % | 92.7 % | 91.0 % |
+| *Be'er Sheva* | 1,076 | 98.6 % | 98.5 % | 97.0 % |
+| *Gevurat Ari* | 981 | 91.6 % | 91.8 % | 86.6 % |
+| Akiva Eiger | 583 | 87.3 % | 93.3 % | 90.4 % |
+| All | 46,693 | 81.9 % | 93.1 % | 90.0 % |
+| Not offered: *Haflaah* | 1,068 | 81.0 % | 86.3 % | 81.2 % |
+| Not offered: *Chiddushei HaRim* | 3,232 | 67.1 % | 65.2 % | 47.9 % |
+
+The earlier commentaries gain nothing from this, so they are placed as before.
 
 `explains` finds the tractate by the id of the commentary, not by the numbers: many lines have no comment, and
 a comment can be ten times as long as its line, so `dividedAlike` would refuse 34 of the 77 texts of `talmud-commentaries`.
+
+### Glosses on the Shulchan Arukh
+
+Glosses such as those of Akiva Eiger have no marks in the text, and only a count of their own. But most begin with what they are on.
+`Glosses` (`glosses.dart`) reads that, in this order:
+
+| What they say | Glosses | The section |
+| --- | ---: | --- |
+| The chapter has one section | 612 | that |
+| "Section 2" | 4,127 | that |
+| "Magen Avraham, note 11" | 6,768 | where the Lemberg edition has the mark of note 11. If it lacks it, that of notes 10 and 12, if they are together |
+| "There" and no more | 2,299 | that of the gloss before |
+| Words of the Shulchan Arukh | 1,722 | the one with these words, by `TalmudLines`, in the order of the glosses, between those already placed. Not if two fit alike |
+
+A section that is named after a note belongs to what the gloss quotes. "There, in the gloss of Isserles" can be another section, so it goes by its
+words. These numbers are without the glosses on appendices.
+
+To see how often the words are right, we hid from the program all that 4,127 glosses say about their section. It found one for 87 % of them, and
+96 % of these were the same. That the glosses before and after are on one section did not tell enough: 6 of 36 were right, so that is not used.
+Of the "there", 91 % agree with the words, where these were found. At most 4 % of the glosses of a work go back in their
+chapter, partly because some explain all of *Magen Avraham* first and then the Taz.
+
+Works with a section for less than four in five glosses are not placed: *Beit Meir*, *Dagul MeRevava*, *Eliyah Rabbah* and *Ezer MiKodesh*. The numbers
+in *Tiferet Yisrael* are not those of the sections: its words agree in 13 %.
+
+### Kessef Mishneh and Maggid Mishneh
+
+Hebrew Wikisource has Joseph Karo's commentary by chapters, without the numbers of the halakhot. But a comment begins with the words of Maimonides
+that it is on: "וכל שליח שאמר וכו'". `commentsByWords` finds these as `TalmudLines` does for the Talmud, in the order of the
+halakhot, after it has taken off "and what our master wrote". A comment whose words are not found goes with the one before it, since most of
+them carry it on.
+
+Sefaria has another copy, with numbers, but only for non-commercial use, so we take nothing from it. For 15,044 comments we
+compared the places with it on our own machine: 93 % are the same, and 98 % at most one halakhah off. Some of the latter are differences of the prints.
+Of the comments with words that were found, 95 % were right; of those that only went with the one before, about two in three.
+
+Hebrew Wikisource has 71 chapters of *Maggid Mishneh* with comments, and most of them have the numbers. We hid the numbers of 17 chapters whose comments quote
+the code as those without numbers do: 94 % of 434 comments came to the right place. Eleven other chapters do not quote, so
+a test there says nothing. The page of *Leavened and Unleavened Bread* 6 has the comments on chapter 5; the tool puts it there.
 
 ### Finished files
 
@@ -1113,16 +1283,19 @@ before it if there are several, and the siglum of the book as `witness`).
   96 % within sixteen.
 - `FacingColumns` (`facing_columns.dart`) sets the Latin of Migne beside his Greek, without preparation, if one text has
   the columns of one language and the other those of the other. He printed both on a page, line by line at the same
-  height: `124.501B` faces `124.502B`. Within a letter, a word is as far from its beginning as its translation is, in
-  proportion. Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
+  height: `124.501B` faces `124.502B`. In Chrysostom's volumes 47 to 64 whole pages face each other and have the same numbers, `53.103` and `53.103`; the numbers
+  around tell which it is. Within a letter, a word is as far from its beginning as its translation is, in
+  proportion. Before that, `_Linker.follow` corrects the columns: for each 40 words it
+  counts the translations, by `WordPairs`, of words that are not frequent, at each place up to 900 words away, and takes the way with the most of them, where a change of place has its price.
+  Words that look alike in both languages, such as names, or `ἀπόστολος` and `apostolus`, and stand once in
   each say it more exactly. Measured in six volumes with one half of those words, while the other half served as fixed points:
   half of them are within 4 to 8 words of the place, three of four within 9 to 22. By the height alone it was 5 to 12, and 10 to 26. What
   is farther off than 150 words was not counted, as it may be another word. Of 40 lines picked at random from ten volumes and read, by the
   height alone, 31 have their translation there or within a line. The others are farther off, mostly near
   footnotes, or the scans are too bad to tell.
 
-  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 12,000 beginnings of Greek words with the
-  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of twenty-four
+  If the two are Greek and Latin, single words are linked as well (`WordPairs`, `greek_latin.g.dart`): 19,000 Greek words without their endings, with the
+  Latin ones that render them, and how often. The program `word_pairs.dart` in `folio_tools/tool` learns them from the columns of 144
   volumes themselves, by the first model of IBM in both directions; a word is known by what stays of it without its ending (`pairStem`). When a page is shown, each
   word is explained by those near its place, two that explain each other best are linked, and the links correct the places. That takes
   a few milliseconds for a letter of a column, so nothing is prepared or stored. A reader cannot correct these links, as they are in no file.
@@ -1134,7 +1307,34 @@ before it if there are several, and the siglum of the book as `witness`).
   instead of length (8, 18 and 34 words for the half, three quarters and nine tenths either way), and to let fewer or more neighbours decide a place.
   Until then a word was known by its first six letters. Without endings instead, 35 % of the Greek words are linked where it was 31 %, and 16 % in
   volume 134 where it was 13 %. Of the held-out ones among them 92 to 94 % are right instead of 95 or 96 %, but more in number. Learned from eight volumes, measured in three others.
-  Articles, particles and καί are mostly not linked, since there is always another one near.
+  With words from forty-five volumes instead of twenty-four, one Greek word in a hundred more is linked, just as reliably.
+
+  Since the columns of 313 works are right and 144 volumes can be counted, the list is a new one. Pairs belong to it that stand together ten times at least, and in a twentieth of all cases
+  of one of the two words. It was a fifth: that left out many a good rendering of words with several. Measured with the steps below, by the New Testament (links found, links right) and by the
+  words linked in Theodoret on Romans, his church history, Agathias and Cosmas, which were not counted, and in Chrysostom's tenth homily on Romans, which was:
+
+  | List | Found | Right | Theodoret | History | Agathias | Chrysostom | Cosmas |
+  |---|---|---|---|---|---|---|---|
+  | 45 volumes, a fifth | 78.5 % | 95.6 % | 59 % | 31 % | 26 % | 51 % | 42 % |
+  | 144 volumes, a fifth | 80.2 % | 95.7 % | 62 % | 32 % | 28 % | 55 % | 45 % |
+  | 144 volumes, a tenth | 83.7 % | 95.7 % | 67 % | 36 % | 32 % | 61 % | 49 % |
+  | 144 volumes, a twentieth | 85.5 % | 95.7 % | 70 % | 38 % | 34 % | 63 % | 51 % |
+  | 144 volumes, a fiftieth | 86.4 % | 95.8 % | 71 % | 33 % | 35 % | 64 % | 52 % |
+
+  With the Latin 5,000 words off, so that nothing is right, 10 to 20 % are linked, mostly small words, by the first list 8 to 15 %: a part of what a looser list links by chance, but most
+  of the gain is real. Of names, whose likeness was hidden, 97 to 100 % are linked rightly by each list. The second round of the learning finds no pairs that the first has not
+  found, so the first needs all volumes, too: with 14 in the first, the list was shorter than the old one.
+  Volumes 36, 82, 88, 104, 108, 149 and 156 are not counted, to measure by.
+  In the code the list is written with numbers for the Latin words (`WordPairs.compact`): 474 KB instead of 901, of which a browser loads 275, and only for a text with its Latin beside it.
+
+  Small words such as καί have another one near always, so these two rounds leave most of them out. Two more steps link them: `_between` takes, for a word that is left, the
+  partner that stands where the two linked words before and after it say; `_opposite` links a word that stands alone between two linked ones, articles aside, with the single
+  word between their partners, whatever the two are. Such a link is a doubtful one (`sure` .1): the app marks it, and `Renderings` does not count it.
+
+  Measured by the Greek New Testament and the Vulgate, linked by hand in the PROIEL treebank (CC BY-NC-SA, so not in this repository), where 68 % of the Greek words have a partner:
+  with the list of 45 volumes, the links found went from 64 % to 71 % by `_between` and to 78.5 % by `_opposite`, and 96 % of the links are right before and after. The words left over may not be more than
+  one: with two or three in a row fewer are right. Migne's Latin is freer. In five works, with the likeness of names hidden from the
+  program, 98 to 100 % of the links by known words and 68 of 85 by place alone are right. All words can never be linked: every seventh word is an article, which Latin does not have.
 
   `Renderings` counts from the links how a word is rendered throughout a text, for any two texts with linked words. It takes the forms of a word
   together, by lemmas or without endings, leaves out small words such as articles, and looks at 400 places of a frequent word in the app.
@@ -1236,6 +1436,21 @@ left out: a citation of a whole book says nothing about its lines.
 cited alike are compared as a whole; `sharesText` tells first whether they are the same work,
 since comparing two different works takes very long and tells nothing. The app only offers texts
 in the same language.
+
+### Collations
+
+`readCollation` reads the words of several witnesses side by side, and `importCollation` makes one text with readings of them.
+
+- **Which way round.** The Java version of CollateX writes a column for each witness, the Python version a row, and people do both. The names do not tell. So we look
+  whether the cells beside or below each other have the same words. A text and its translations have none in common, and stay a table for `readTable`.
+- **Signs in cells.** Editors write `om.` or `–` for words that are left out, `lac.` for a lost page and `=` for the words of the first witness. An empty cell means
+  words left out. But if a witness has nothing in a whole passage, and nobody wrote `om.`, the passage is lost in it.
+- **Whole verses** in a cell are divided at the words that the witnesses share. We do so if half of the cells that differ have five words or more. The places of finer
+  tables stay as their editors made them.
+- **Stops** are those of the leading witness. If only these differ, it is counted and not taken over, as in the comparison of two texts.
+- **Checks.** We read in again 420 files that CollateX made of random texts, in five formats and both ways round, and 180 tables with whole verses, as CSV,
+  Excel and LibreOffice files. Every witness had its own words again, with each of two leading witnesses. So had the 140 witnesses of 3 John in one table with a verse in each cell. In the TEI
+  format CollateX does not name a witness that never has words of its own, so there it is missing, and the import says so.
 
 ## App
 

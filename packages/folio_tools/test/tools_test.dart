@@ -11,6 +11,8 @@ import 'package:folio_tools/src/meaning_styles.g.dart';
 import 'package:folio_translate/folio_translate.dart';
 import 'package:test/test.dart';
 
+import 'compact_fixture_library.dart';
+
 PackInfo info(String id, String language, String references) => PackInfo(
   id: id,
   title: id,
@@ -53,6 +55,57 @@ Future<Json> run(String name, Json arguments) =>
     commands.singleWhere((c) => c.name == name)(_library, arguments);
 
 void main() {
+  test('learning commands preserve context and reject unsupported skills and stale IDs', () async {
+    final deck = await run('learn-deck', {'text': 'gnt'});
+    final words = (deck['words'] as List).cast<Json>();
+    final first = words.first;
+    final example = (first['attestations'] as List).first as Json;
+    expect(example['gloss'], first['gloss']);
+    expect(example['edition'], 'gnt');
+    for (final skill in ['recognition', 'production', 'morphology', 'spelling']) {
+      final result = await run('learn-review', {'text': 'gnt', 'skill': skill});
+      final question = (result['exercises'] as List).cast<Json>().first;
+      expect(question['edition'], 'gnt');
+      final args = <String, Object?>{
+        'text': 'gnt',
+        'skill': skill,
+        'id': question['id'],
+        'answer': question['answer'],
+        'context': question['context'],
+      };
+      final updated = LearningProfile.fromJson(await run('learn-answer', args));
+      final key = LearningDeck(await _library.open('gnt')).word(question['id'] as String)!.key;
+      expect(
+        updated
+            .review(
+              key,
+              LearningSkill.values.byName(skill),
+              contextId: question['context'] as String,
+            )
+            ?.streak,
+        1,
+      );
+      if (skill == 'morphology') {
+        await expectLater(
+          run('learn-answer', {...args, 'context': 'missing'}),
+          throwsA(isA<UserError>()),
+        );
+      }
+    }
+    await expectLater(
+      run('learn-review', {'text': 'gnt', 'skill': 'missing'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run('learn-answer', {'text': 'gnt', 'id': first['id'], 'skill': 'missing'}),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run('learn-answer', {'text': 'gnt', 'id': '["grc","ἐν",""]', 'mode': 'declare'}),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('a passage says in which column of Migne it stands', () async {
     final text = PackBuilder(info('policraticus', 'la', 'plain'));
     for (final p in ['1', '2']) {
@@ -1162,6 +1215,9 @@ void main() {
       {'Friedrich Schleiermacher'},
     );
     expect(showCorpus(ion), contains('\nde\n translated by Friedrich Schleiermacher\n'));
+    // A work in a collective volume, with the place where it begins.
+    final agnellus = await run('corpus', {'query': 'agnellus liber pontificalis'});
+    expect(showCorpus(agnellus), contains('from 265'));
     // Whoever is no author, and in no title, may be a translator.
     final scorso = await run('corpus', {'query': 'francesco scorso'});
     expect(showCorpus(scorso), contains('Theophanes Cerameus'));
@@ -1229,7 +1285,7 @@ void main() {
   });
 
   test('every result can be shown and sent as JSON', () async {
-    const arguments = {
+    final arguments = <String, Json>{
       'texts': <String, Object?>{},
       'works': {'query': 'plato ion'},
       'corpus': {'query': 'plato ion'},
@@ -1238,8 +1294,11 @@ void main() {
       'kwic': {'text': 'gnt', 'word': 'λόγος'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
+      'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
       'variants': {'text': 'gnt', 'within': 'JHN.1.1'},
       'states': {'text': 'apparatus', 'state': 'B', 'ref': '1'},
+      'arose': {'text': 'apparatus', 'ref': '1', 'reading': 'c', 'from': 'b'},
+      'family': {'text': 'apparatus'},
       'compare': {'ref': 'JHN.1.1'},
       'notes': {'ref': 'JHN.1.1'},
       'attested': {'text': 'gnt', 'ref': 'JHN.1.1'},
@@ -1271,8 +1330,31 @@ void main() {
       'paradigm': {'text': 'gnt', 'word': 'λόγος'},
       'inspect': {'language': 'ar', 'words': 'الكتاب'},
       'metre': {'text': 'gnt', 'ref': 'JHN.1.1'},
+      'themes': <String, Object?>{},
+      'terms': {'query': 'intellect'},
+      'identity': {'query': 'Maimonides'},
+      'quotations': {'text': 'gnt', 'source': 'gnt'},
+      'shelfmarks': {'references': 'SCTA|Paris, BnF, MS lat. 15880|w1;DRCS|BnF lat. 15880|w2'},
+      'reception': {'query': 'Dux neutrorum'},
+      'diplomatic': {'text': 'gnt', 'ref': 'John.1.1'},
+      'historical-dict': {'query': 'Lewis & Short'},
+      'topics': {'query': 'creation'},
+      'alignment-export': {'text': 'gnt', 'target': 'gnt', 'limit': 2},
+      'usage': {'text': 'gnt'},
+      'plan': {'text': 'gnt', 'days': 30},
+      'learn-deck': {'text': 'gnt'},
+      'learn-coverage': {'text': 'gnt'},
+      'learn-preferences': {'skill': 'spelling', 'new': 0, 'multiple': 'no'},
+      'learn-sections': {'text': 'gnt'},
+      'learn-review': {'text': 'gnt'},
+      'learn-answer': {
+        'text': 'gnt',
+        'id': LearningKey.at(await _library.open('gnt'), 0)!.id,
+        'mode': 'declare',
+      },
+      'learn-tsv': {'text': 'gnt'},
     };
-    final library = MemoryLibrary([
+    final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
       open(importVerseLines('Im Anfang', 'JHN 1:1', info('gnt-de', 'de', 'bible'))),
       open(
@@ -1345,6 +1427,76 @@ void main() {
       () => command(library, {'text': 'aen', 'state': 'Z', 'ref': '1'}),
       throwsA(isA<UserError>()),
     );
+  });
+
+  test('the witnesses of a text are put in a family', () async {
+    String app(String first, String second, {bool arrow = true}) =>
+        '<app><rdg n="a" wit="$first">unus</rdg><rdg n="b" wit="$second">duo</rdg>'
+        '${arrow ? '<note><graph><arc from="a" to="b"/></graph></note>' : ''}</app>';
+    Pack text(String id, {required bool arrow}) => Pack.open(
+      importTei(
+        '<TEI><teiHeader><listWit>${[for (final w in 'ABCDEF'.split('')) '<witness n="$w"/>'].join()}</listWit>'
+        '</teiHeader><text><body><p n="1">${[for (var i = 0; i < 6; i++) app('A B C', 'D E', arrow: arrow), app('A C D E', 'B', arrow: arrow)].join(' ')}</p><p n="2">${app('A B D', 'C E', arrow: arrow)}</p></body></text></TEI>',
+        info(id, 'la', 'numbers'),
+      ).pack.build(),
+    );
+    final library = MemoryLibrary([text('stated', arrow: true), text('open', arrow: false)]);
+    final command = commands.singleWhere((c) => c.name == 'family');
+    Future<Json> run(String id, [Json a = const {}]) => command(library, {'text': id, ...a});
+
+    final all = await run('stated');
+    expect(all, allOf(containsPair('order', 'stated'), containsPair('places', 8)));
+    expect(all['left_out'], ['F']);
+    expect(
+      [
+        for (final b in (all['tree'] as List).cast<Json>())
+          '${b['depth']}${b['witness']}${b['from']}',
+      ],
+      ['0A[]', '1B[A]', '1C[A]', '1D[A]', '2E[D]'],
+    );
+    expect(command.show(all), contains('\n    E  1 changes'));
+    // The numbers tell of the other one: A has the older reading at seven places.
+    final e = await run('stated', {'witness': 'E'});
+    expect(e, allOf(containsPair('changes', 1), containsPair('from', ['D'])));
+    expect(
+      (e['kin'] as List).cast<Json>().singleWhere((k) => k['witness'] == 'A'),
+      allOf(containsPair('older', 7), containsPair('younger', 0), containsPair('agreement', 12.5)),
+    );
+    final place = await run('stated', {'ref': '2'});
+    expect((place['readings'] as List).last, containsPair('first', ['C', 'E']));
+    expect(await run('stated', {'within': '2'}), containsPair('places', 1));
+    await expectLater(run('stated', {'witness': 'F'}), throwsA(isA<UserError>()));
+
+    final open = await run('open');
+    expect(open, allOf(containsPair('order', 'unknown'), isNot(contains('tree'))));
+    expect((open['nearest'] as List).cast<Json>().last, containsPair('to', 'D'));
+    await expectLater(run('open', {'ref': '2'}), throwsA(isA<UserError>()));
+    final supposed = await run('open', {'original': 'yes'});
+    expect(supposed, containsPair('order', 'supposed'));
+    expect(supposed['tree'], all['tree']);
+
+    // The reader sees it the other way round, and the export takes it along.
+    Future<Json> arose(Json a) => commands.singleWhere((c) => c.name == 'arose')(library, {
+      'text': 'open',
+      'ref': '2',
+      'reading': 'unus',
+      ...a,
+    });
+    expect((await arose({'from': 'DUO'}))['order'], [
+      {'reading': 'unus', 'from': 'duo'},
+    ]);
+    final now = await run('open', {'within': '2'});
+    expect(now, allOf(containsPair('order', 'stated'), containsPair('stated_places', 1)));
+    final xml = utf8.decode(exportText(await library.open('open'), 'tei'));
+    final again = Pack.open(importTei(xml, info('again', 'la', 'numbers')).pack.build());
+    expect(TextStates.of(again).places.last.order, [('unus', 'duo')]);
+    await expectLater(arose({'from': 'tres'}), throwsA(isA<UserError>()));
+    await expectLater(arose({}), throwsA(isA<UserError>()));
+    expect((await arose({'open': 'yes'}))['order'], isEmpty);
+    await arose({'remove': 'yes'});
+    expect(await run('open'), containsPair('order', 'unknown'));
+    // Seven places of the first passage are alike.
+    await expectLater(arose({'ref': '1', 'from': 'duo'}), throwsA(isA<UserError>()));
   });
 
   test('transcripts and readings make an apparatus, which goes to TEI', () async {
@@ -2694,6 +2846,135 @@ void main() {
       isNonZero,
     );
   });
+
+  test(
+    'SCH-04 identity resolves four-level IDs, cross-script variants, and ambiguity guards',
+    () async {
+      final guide =
+          PackBuilder(
+              PackInfo(
+                id: 'guide-he-tibbon',
+                title: 'מורה נבוכים',
+                author: 'רמב״ם',
+                translator: 'Samuel ibn Tibbon',
+                language: 'he',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('שכל');
+      final lib = MemoryLibrary([Pack.open(guide.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'identity');
+
+      final byText = await cmd.run(lib, {'text': 'guide-he-tibbon'});
+      final ed = byText['edition']! as Map<String, Object?>;
+      expect(ed['authorId'], 'author:maimonides');
+      expect(ed['workId'], 'work:maimonides/guide-for-the-perplexed');
+      expect(
+        ed['translationId'],
+        'translation:maimonides/guide-for-the-perplexed:he:samuel-ibn-tibbon',
+      );
+      expect(ed['editionId'], 'guide-he-tibbon');
+
+      final byArabic = await cmd.run(lib, {'query': 'دلالة الحائرين'});
+      expect(
+        (byArabic['work']! as Map<String, Object?>)['id'],
+        'work:maimonides/guide-for-the-perplexed',
+      );
+      expect((byArabic['editions']! as List).length, 1);
+
+      final bare = await cmd.run(lib, {'query': 'Gregory'});
+      expect(bare['ambiguous'], isTrue);
+      expect(cmd.show(bare), contains('Ambiguous bare short author name'));
+    },
+  );
+
+  test('PARITY-01 usage screens local vs ungranted remote providers fail-closed', () async {
+    final cmd = commands.firstWhere((c) => c.name == 'usage');
+    final localUsage = await cmd.run(_library, {'text': 'gnt'});
+    final localPerm = localUsage['providerPermission']! as Map<String, Object?>;
+    expect(localPerm['provider'], 'local');
+    expect(localPerm['allowed'], isTrue);
+    expect(localPerm['status'], 'active');
+
+    final remoteUsage = await cmd.run(_library, {'text': 'gnt', 'provider': 'remote-api'});
+    final remotePerm = remoteUsage['providerPermission']! as Map<String, Object?>;
+    expect(remotePerm['provider'], 'remote-api');
+    expect(remotePerm['allowed'], isFalse);
+    expect(remotePerm['status'], 'missing');
+  });
+
+  test(
+    'SCH-03 terms supports domain, language, and passage concept detection across languages',
+    () async {
+      final faPack = open(
+        importPlain('سعادت و فضیلت در فلسفه اخلاق', info('ethics-fa', 'fa', 'numbers')),
+      );
+      final dePack = open(
+        importPlain('Die Tugend und die Glückseligkeit', info('ethics-de', 'de', 'numbers')),
+      );
+      final lib = MemoryLibrary([faPack, dePack]);
+      final cmd = commands.firstWhere((c) => c.name == 'terms');
+
+      // Domain + language filter
+      final ethicsSa = await cmd.run(lib, {'domain': 'Ethics', 'language': 'sa'});
+      final ethicsConcepts = (ethicsSa['concepts']! as List).cast<Map<String, Object?>>();
+      expect(
+        ethicsConcepts.map((c) => c['id']),
+        containsAll(['virtue-arete', 'justice-dikaiosyne', 'happiness-eudaimonia']),
+      );
+      for (final c in ethicsConcepts) {
+        final exprs = (c['expressions']! as List).cast<Map<String, Object?>>();
+        expect(exprs.every((e) => e['language'] == 'sa'), isTrue);
+      }
+      expect(
+        (ethicsSa['languages']! as List).cast<String>(),
+        containsAll(['ar', 'he', 'grc', 'la', 'fa', 'syc', 'sa', 'en', 'de', 'fr']),
+      );
+
+      // Passage detection on Persian text finds virtue-arete and happiness-eudaimonia
+      // and collects attestations from both Persian and German installed editions.
+      final detected = await cmd.run(lib, {'text': 'ethics-fa', 'ref': '1'});
+      final found = (detected['concepts']! as List).cast<Map<String, Object?>>();
+      expect(found.map((c) => c['id']), containsAll(['virtue-arete', 'happiness-eudaimonia']));
+      final virtue = found.firstWhere((c) => c['id'] == 'virtue-arete');
+      final atts = (virtue['attestations']! as List).cast<Map<String, Object?>>();
+      expect(atts.map((a) => a['editionId']), containsAll(['ethics-fa', 'ethics-de']));
+
+      // Cross-edition terminology audit (`--with`) matches فضیلت → Tugend and سعادت → Glückseligkeit.
+      final audit = await cmd.run(lib, {'text': 'ethics-fa', 'with': 'ethics-de'});
+      expect(audit['matchedCount'], greaterThanOrEqualTo(2));
+      expect(audit['unmatchedCount'], 0);
+      final shown = cmd.show(audit);
+      expect(shown, contains('Terminology comparison: ethics-fa → ethics-de'));
+      expect(shown, contains('Tugend'));
+      expect(shown, contains('Glückseligkeit'));
+
+      // TSV output for both glossary export and --with comparison audit, plus inline --glossary.
+      final tsvGlossary = await cmd.run(lib, {
+        'domain': 'Ethics',
+        'language': 'sa',
+        'format': 'tsv',
+      });
+      expect(cmd.show(tsvGlossary), contains('id\tlabel\tdomain\tsense\tloci\texpressions'));
+      expect(cmd.show(tsvGlossary), contains('virtue-arete'));
+
+      final customTsv = 'custom-akhlaq\tMoral Character\tEthics\tfa: اخلاق; de: Tugend';
+      final customAudit = await cmd.run(lib, {
+        'text': 'ethics-fa',
+        'with': 'ethics-de',
+        'glossary': customTsv,
+        'query': 'custom-akhlaq',
+        'format': 'tsv',
+      });
+      expect(customAudit['matchedCount'], 1);
+      expect(cmd.show(customAudit), contains('custom-akhlaq'));
+      expect(cmd.show(customAudit), contains('\tmatched\t'));
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

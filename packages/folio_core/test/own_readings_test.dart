@@ -222,6 +222,73 @@ void main() {
     },
   );
 
+  test('a reader says which reading arose from which, and the edition stays as it is', () {
+    Pack text(List<String> words) => _pack(
+      {'1': words.join(' '), '2': 'qui primus ab oris'},
+      also: (b) => b.annotations.addAll([
+        Annotation('reading', 1, 2, {
+          'app': '7',
+          'text': 'virumque',
+          'wit': 'A',
+          'shown': 'yes',
+          'key': 'a',
+        }),
+        Annotation('reading', 1, 2, {
+          'app': '7',
+          'text': 'virum',
+          'wit': 'B',
+          'key': 'b',
+          'parent': 'a',
+        }),
+        Annotation('reading', 1, 2, {'app': '7', 'text': 'viros', 'wit': 'C'}),
+      ]),
+    );
+    final pack = text(['Arma', 'virumque', 'cano']);
+    VariationPlace first(Pack p) => TextStates.of(p).places.first;
+    expect(first(pack).order, [('virum', 'virumque')]);
+    final own = Pack.open(
+      withDescent(pack, first(pack), const [('virumque', 'virum'), ('viros', 'virum')]),
+    );
+    expect(first(own).order, [('virumque', 'virum'), ('viros', 'virum')]);
+    expect(ownDescent(own, first(own)), first(own).order);
+    expect(hasOwnReadings(own), isTrue);
+    expect(Genealogy.of(TextStates.of(own), least: 0).ancestorsOf('A').map((k) => k.other), ['B']);
+
+    // It is kept in a new version, if the passage is the same there.
+    final (:bytes, :kept, :lost) = keepOwnReadings(own, text(['Arma', 'virumque', 'cano']))!;
+    expect((kept, lost), (1, 0));
+    expect(first(Pack.open(bytes)).order, first(own).order);
+    expect(keepOwnReadings(own, text(['Arma', 'virumque', 'canto']))!.lost, 1);
+
+    // Open is something else than nothing said.
+    final open = Pack.open(withDescent(own, first(own), const []));
+    expect(first(open).order, isEmpty);
+    final supposed = Genealogy.of(TextStates.of(open), least: 0, priority: Priority.edition);
+    expect(supposed.hasDirection, isFalse);
+    expect(first(Pack.open(withDescent(open, first(open), null))).order, first(pack).order);
+
+    expect(
+      () => withDescent(pack, first(pack), const [('viros', 'virum'), ('virum', 'viros')]),
+      throwsFormatException,
+    );
+    expect(() => withDescent(pack, first(pack), const [('viros', 'vir')]), throwsFormatException);
+  });
+
+  test('the order of readings goes with the last of them', () {
+    const place = ReadingPlace.of(1, 2);
+    var pack = Pack.open(
+      withReadings(edition, [
+        const OwnReading(place, 'virum', ['M']),
+      ]),
+    );
+    pack = Pack.open(
+      withDescent(pack, TextStates.of(pack).places.single, const [('virum', 'virumque')]),
+    );
+    expect(TextStates.of(pack).places.single.order, [('virum', 'virumque')]);
+    final left = Pack.open(withoutReadings(pack, const ['M'], place: place));
+    expect(hasOwnReadings(left), isFalse);
+  });
+
   test('signs with spaces are refused', () {
     expect(problemOfSign('P 66'), isNotNull);
     expect(problemOfSign('P66'), isNull);

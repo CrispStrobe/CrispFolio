@@ -1,0 +1,1924 @@
+{
+  "schema": "dual-frozen-agreement-confirmation-v1",
+  "rule": "Intersection of the separately frozen lexical-only and checkpoint-only predictions, with unchanged baseline. No refit; post-observation replay on roster three is not qualification. Fourth roster must introduce zero wrong edges, lose zero prior correct edges, and add at least one correct edge.",
+  "developmentReceiptSha256": "5d51a9f2e39e8d6ffc444e347a3f9c706bdee20f9a009fa0d7e780b4f58c256f",
+  "thirdReceiptSha256": "0aba473a4215f92abab0590f72df8a8dcc9fb385bdbc2ad7e7d674c46f0347ac",
+  "selected": {
+    "lexical": {
+      "family": "lexical",
+      "smallFloor": 0.7,
+      "rank": 5,
+      "anchors": 2,
+      "coverage": 0.35,
+      "lexicalFloor": 0.0,
+      "wordMatches": 3,
+      "lexicalGap": 0.0,
+      "baseFloor": 0.0,
+      "baseGap": 0.0
+    },
+    "checkpoint": {
+      "family": "checkpoint",
+      "smallFloor": 0.7,
+      "rank": 3,
+      "anchors": 2,
+      "coverage": 0.35,
+      "lexicalFloor": 0.0,
+      "wordMatches": 2,
+      "lexicalGap": 0.0,
+      "baseFloor": 0.65,
+      "baseGap": 0.005
+    }
+  },
+  "postObservationReplay": {
+    "addedCorrect": 2,
+    "newWrong": 0,
+    "lostCorrect": 0
+  },
+  "lexicalOverlapAudit": {
+    "encoderInputSha256": "6a738d0567951d46c7a0271ca110451e9590abdf167dbffefe66f8b47a0f4bfd",
+    "queryUnits": 80,
+    "trainingOverlap": 0,
+    "priorQueryOverlap": 0,
+    "originalInputSha256": [
+      "66a0a8679e66a3b461a05d25e0efa3535543082134dae5eb609f21a3be49a6d5",
+      "830197aa3a23fd4aeed6dc35ce922d10c7749505ca532ab50b3558576679528d",
+      "a96e6e09fe54deddbdd7219347191206b297f07aedfdc5bf89bcc052b7d5e035"
+    ],
+    "trainingAuditSha256": "e500daa2e58dc005beb82a2e4c096e6f8f54a6944a8b8b88e374981c5a628b59"
+  },
+  "audits": {
+    "small": {
+      "manifestSha256": "704325c5dffed19907295446a4dd5ab54553583434c3f3cbeebe5795ca7f8dce",
+      "encodingSha256": "6a738d0567951d46c7a0271ca110451e9590abdf167dbffefe66f8b47a0f4bfd",
+      "vectorSha256": "ae25eeafd724e4adc7a967d24a0ac3d526c550f67a4237ed6702fccaaf2f2122",
+      "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+      "vectors": 112,
+      "dimension": 384,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-small-GGUF",
+      "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+      "modelLicence": "MIT"
+    },
+    "base": {
+      "manifestSha256": "704325c5dffed19907295446a4dd5ab54553583434c3f3cbeebe5795ca7f8dce",
+      "encodingSha256": "6a738d0567951d46c7a0271ca110451e9590abdf167dbffefe66f8b47a0f4bfd",
+      "vectorSha256": "452ffbb3f6cafa522f6f4f0b480cea039ae934b95a666d0129cb2411eca97be7",
+      "modelSha256": "30d86626b15209ccabd0ff286153b32cfa3e7509e787a8e7d85d031275722abf",
+      "vectors": 112,
+      "dimension": 768,
+      "truncated": 0,
+      "modelRepository": "cstr/multilingual-e5-base-GGUF",
+      "modelRevision": "da4250447f282af221d862c22984cfdcab15c637",
+      "modelLicence": "MIT"
+    }
+  },
+  "panels": [
+    {
+      "id": "ugarit-dual-confirm-grc-eng",
+      "pair": "grc-eng",
+      "labelKind": "independent candidate sentence pairs; retrieval-held-out rows",
+      "availablePairs": 182,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-eng/grc-eng-goldstandards.json",
+          "bytes": 167981,
+          "sha256": "20f274234b87e05aa04b43f3f7f4a3069e24d792856bfd01f0c5cc5622e2ce45",
+          "licence": "CC-BY-SA-4.0 annotations; local only",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "5",
+        "59",
+        "111",
+        "160",
+        "213",
+        "268"
+      ]
+    },
+    {
+      "id": "ugarit-dual-confirm-grc-lat",
+      "pair": "grc-la",
+      "labelKind": "independent candidate sentence pairs; retrieval-held-out rows",
+      "availablePairs": 16,
+      "inputs": [
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/grc-lat/grc-lat-goldstandards.json",
+          "bytes": 51376,
+          "sha256": "281ba6e9b0e49d08c21d0b3b303b76c700dda9f8c098579521395a102a362978",
+          "licence": "CC-BY-SA-4.0 annotations; local only",
+          "credit": "Palladino, Shamsian, Yousef, Wright, d’Orange Ferreira and dos Reis"
+        },
+        {
+          "url": "https://raw.githubusercontent.com/UgaritAlignment/Alignment-Gold-Standards/71ecd92479ae7025a6d3a3b340edf14ffe148281/LICENSE-CC-BY-SA.md",
+          "bytes": 20132,
+          "sha256": "f68d5a3f2bcfd9d310380132048d079898d0b67c7e457bfc3ee60397b6a3c8bd"
+        }
+      ],
+      "selectedRefs": [
+        "10",
+        "24",
+        "42",
+        "61",
+        "75",
+        "93"
+      ]
+    },
+    {
+      "id": "bible-dual-confirm-heb11",
+      "pair": "ar-la",
+      "labelKind": "common edition verse-reference proxy; no listed TVTMS exceptions in chapter",
+      "availablePairs": 40,
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ],
+      "selectedRefs": [
+        "HEB.11:1",
+        "HEB.11:8",
+        "HEB.11:16",
+        "HEB.11:24",
+        "HEB.11:32",
+        "HEB.11:40"
+      ]
+    },
+    {
+      "id": "bible-dual-confirm-2pe1",
+      "pair": "ar-la",
+      "labelKind": "common edition verse-reference proxy; no listed TVTMS exceptions in chapter",
+      "availablePairs": 21,
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ],
+      "selectedRefs": [
+        "2PE.1:1",
+        "2PE.1:5",
+        "2PE.1:9",
+        "2PE.1:13",
+        "2PE.1:17",
+        "2PE.1:21"
+      ]
+    },
+    {
+      "id": "albu-coni-i2",
+      "pair": "ar-la",
+      "labelKind": "shared editorial tractatus/differentia/paragraph proxy",
+      "availablePairs": 11,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-ar/ar-tei.xml",
+          "bytes": 719025,
+          "sha256": "c6c48600cb590d3037552ada0edb8acf4120c69f9bea914cd55616666453c4ff",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; transcribed by: Samer Alsaj",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-la/la-tei.xml",
+          "bytes": 783072,
+          "sha256": "310130cc8b6b183844798c7441faf8d968e9c13a39917105f192ea33a3baf4e3",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; translated by: anonymous, surely John of Seville; transcribed by: Anna Plate; and: Carolin Helmer",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        }
+      ],
+      "selectedRefs": [
+        "I.2.1",
+        "I.2.3",
+        "I.2.5",
+        "I.2.7",
+        "I.2.10",
+        "I.2.12"
+      ]
+    },
+    {
+      "id": "bible-dual-confirm-heb11-vs-bible-dual-confirm-2pe1",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ]
+    },
+    {
+      "id": "bible-dual-confirm-2pe1-vs-bible-dual-confirm-heb11",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ]
+    },
+    {
+      "id": "bible-dual-confirm-2pe1-vs-albu-coni-i2",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-ar/ar-tei.xml",
+          "bytes": 719025,
+          "sha256": "c6c48600cb590d3037552ada0edb8acf4120c69f9bea914cd55616666453c4ff",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; transcribed by: Samer Alsaj",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-la/la-tei.xml",
+          "bytes": 783072,
+          "sha256": "310130cc8b6b183844798c7441faf8d968e9c13a39917105f192ea33a3baf4e3",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; translated by: anonymous, surely John of Seville; transcribed by: Anna Plate; and: Carolin Helmer",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        }
+      ]
+    },
+    {
+      "id": "albu-coni-i2-vs-bible-dual-confirm-2pe1",
+      "pair": "ar-la",
+      "labelKind": "different works, no expected edition links",
+      "availablePairs": 0,
+      "selectedRefs": [],
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-ar/ar-tei.xml",
+          "bytes": 719025,
+          "sha256": "c6c48600cb590d3037552ada0edb8acf4120c69f9bea914cd55616666453c4ff",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; transcribed by: Samer Alsaj",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/367369bf22532f512d5437ff9c759f08babc27b6/authors/alcorpus-albu-784e0350d9/works/alcorpus-albu-coni/alcorpus-v040-la/la-tei.xml",
+          "bytes": 783072,
+          "sha256": "310130cc8b6b183844798c7441faf8d968e9c13a39917105f192ea33a3baf4e3",
+          "licence": "CC-BY-SA-4.0",
+          "credit": "Arabic and Latin Corpus v0.4.0, edited by Dag Nikolaus Hasse with Jon Bornholdt, Andreas Büttner and Irina Galynina; Institute of Philosophy, University of Würzburg; https://doi.org/10.5281/zenodo.21065898; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 2 (Leiden/Boston/Cologne, 2000).; Abū Maʿšar (Albumasar), On Historical Astrology: The Book of Religions and Dynasties (On the Great Conjunctions), ed. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston/Cologne, 2000).; translated by: anonymous, surely John of Seville; transcribed by: Anna Plate; and: Carolin Helmer",
+          "edition": "Arabic and Latin Corpus v0.4.0 · De magnis coniunctionibus · Kitāb al-Milal wa-l-duwal"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/arb-vd_vpl.zip",
+          "sha256": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "licence": "Public Domain",
+          "credit": "Arabic Van Dyck"
+        },
+        {
+          "url": "https://ebible.org/Scriptures/latVUC_vpl.zip",
+          "sha256": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf",
+          "licence": "Public Domain",
+          "credit": "Clementine Vulgate"
+        },
+        {
+          "url": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+          "sha256": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "licence": "CC-BY-4.0",
+          "credit": "Tyndale House Cambridge and STEPBible.org"
+        }
+      ]
+    }
+  ],
+  "standaloneCheckpoint": {
+    "gold": 230,
+    "correct": 196,
+    "wrong": 24,
+    "lostCorrect": 13,
+    "newWrong": 15,
+    "addedCorrect": 9,
+    "removedWrong": 20,
+    "safe": false,
+    "panels": {
+      "ugarit-dual-confirm-grc-eng": {
+        "gold": 46,
+        "correct": 31,
+        "wrong": 5,
+        "lostCorrect": 8,
+        "newWrong": 4,
+        "addedCorrect": 6,
+        "removedWrong": 4
+      },
+      "ugarit-dual-confirm-grc-lat": {
+        "gold": 46,
+        "correct": 46,
+        "wrong": 1,
+        "lostCorrect": 0,
+        "newWrong": 0,
+        "addedCorrect": 0,
+        "removedWrong": 2
+      },
+      "bible-dual-confirm-heb11": {
+        "gold": 46,
+        "correct": 41,
+        "wrong": 2,
+        "lostCorrect": 5,
+        "newWrong": 0,
+        "addedCorrect": 0,
+        "removedWrong": 1
+      },
+      "bible-dual-confirm-2pe1": {
+        "gold": 46,
+        "correct": 32,
+        "wrong": 3,
+        "lostCorrect": 0,
+        "newWrong": 1,
+        "addedCorrect": 0,
+        "removedWrong": 2
+      },
+      "albu-coni-i2": {
+        "gold": 46,
+        "correct": 46,
+        "wrong": 3,
+        "lostCorrect": 0,
+        "newWrong": 2,
+        "addedCorrect": 3,
+        "removedWrong": 2
+      },
+      "bible-dual-confirm-heb11-vs-bible-dual-confirm-2pe1": {
+        "gold": 0,
+        "correct": 0,
+        "wrong": 2,
+        "lostCorrect": 0,
+        "newWrong": 1,
+        "addedCorrect": 0,
+        "removedWrong": 3
+      },
+      "bible-dual-confirm-2pe1-vs-bible-dual-confirm-heb11": {
+        "gold": 0,
+        "correct": 0,
+        "wrong": 4,
+        "lostCorrect": 0,
+        "newWrong": 4,
+        "addedCorrect": 0,
+        "removedWrong": 1
+      },
+      "bible-dual-confirm-2pe1-vs-albu-coni-i2": {
+        "gold": 0,
+        "correct": 0,
+        "wrong": 2,
+        "lostCorrect": 0,
+        "newWrong": 2,
+        "addedCorrect": 0,
+        "removedWrong": 3
+      },
+      "albu-coni-i2-vs-bible-dual-confirm-2pe1": {
+        "gold": 0,
+        "correct": 0,
+        "wrong": 2,
+        "lostCorrect": 0,
+        "newWrong": 1,
+        "addedCorrect": 0,
+        "removedWrong": 2
+      }
+    }
+  },
+  "result": {
+    "gold": 230,
+    "correct": 201,
+    "wrong": 29,
+    "addedCorrect": 1,
+    "lostCorrect": 0,
+    "newWrong": 0,
+    "safe": true,
+    "cases": [
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 3,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 3,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-eng",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 3,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "ugarit-dual-confirm-grc-lat",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 4,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 3,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 3,
+          "correct": 2,
+          "accepted": 3,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 2,
+          "wrong": 2,
+          "absentSource": 2,
+          "absentTarget": 2
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "intact",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "source-omissions",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "target-omissions",
+        "baseline": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 5,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "contiguous-omission",
+        "baseline": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 4,
+          "correct": 4,
+          "accepted": 4,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "adjacent-swaps",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "global-permutation",
+        "baseline": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "target-corruption",
+        "baseline": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 4,
+          "accepted": 5,
+          "wrong": 1,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "both-corrupted",
+        "baseline": {
+          "gold": 6,
+          "correct": 5,
+          "accepted": 5,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "result": {
+          "gold": 6,
+          "correct": 6,
+          "accepted": 6,
+          "wrong": 0,
+          "absentSource": 0,
+          "absentTarget": 0
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [
+            [
+              2,
+              2
+            ]
+          ],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "mixed",
+        "baseline": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 3,
+          "correct": 3,
+          "accepted": 4,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2",
+        "scenario": "disjoint",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-heb11-vs-bible-dual-confirm-2pe1",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 4,
+          "wrong": 4,
+          "absentSource": 4,
+          "absentTarget": 4
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1-vs-bible-dual-confirm-heb11",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 1,
+          "wrong": 1,
+          "absentSource": 1,
+          "absentTarget": 1
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "bible-dual-confirm-2pe1-vs-albu-coni-i2",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      },
+      {
+        "panel": "albu-coni-i2-vs-bible-dual-confirm-2pe1",
+        "scenario": "cross-work",
+        "baseline": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "result": {
+          "gold": 0,
+          "correct": 0,
+          "accepted": 3,
+          "wrong": 3,
+          "absentSource": 3,
+          "absentTarget": 3
+        },
+        "edgeChanges": {
+          "lostCorrect": [],
+          "newWrong": [],
+          "addedCorrect": [],
+          "removedWrong": []
+        }
+      }
+    ]
+  },
+  "qualified": true,
+  "readerPromotion": false
+}

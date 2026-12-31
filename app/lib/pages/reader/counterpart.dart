@@ -28,6 +28,8 @@ Future<void> _showCounterpart(
   final ref = await showModalBottomSheet<String>(
     context: context,
     showDragHandle: true,
+    isScrollControlled: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
     builder: (context) => StatefulBuilder(
       builder: (context, update) {
         final hits = <int, int>{};
@@ -101,7 +103,92 @@ Future<void> _showCounterpart(
   if (ref != null && context.mounted) await openReader(context, id, ref: ref);
 }
 
-ParallelSuggestions _comparePacks((Pack, int, Pack) job) => suggestParallel(job.$1, job.$2, job.$3);
+/// Exact edition-specific editorial references, never semantic word links.
+Future<void> _showCitedCounterpart(
+  BuildContext context,
+  Shelf shelf,
+  Pack source,
+  int passage,
+  String id,
+) async {
+  final Pack target;
+  try {
+    target = await shelf.openTransient(id);
+  } catch (_) {
+    if (context.mounted) {
+      shelf.notices.say(tr('Could not open the parallel edition.'), kind: NoticeKind.warning);
+    }
+    return;
+  }
+  if (!context.mounted) return;
+  final matches = citedCounterpartRanges(source, passage, target);
+  if (matches.isEmpty) {
+    shelf.notices.say(tr('No cited passage in this edition.'));
+    return;
+  }
+  String excerpt(Pack pack, int from, int to) {
+    final end = math.min(to, from + 45);
+    return '${pack.text(from, end).trim()}${end < to ? " …" : ""}';
+  }
+
+  String refs(CitedCounterpartRange hit) {
+    final first = target.refs[target.passageOf(hit.targetFrom)];
+    final last = target.refs[target.passageOf(hit.targetTo - 1)];
+    return first == last ? first : '$first – $last';
+  }
+
+  final hit = await showModalBottomSheet<CitedCounterpartRange>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .85),
+    builder: (context) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(target.info.shownTitle),
+            subtitle: Text(tr('Select an editorial citation to open the corresponding passages.')),
+          ),
+          for (final match in matches)
+            ListTile(
+              title: Text(refs(match)),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    tr('Citation · {0} → {1} (end excluded)', [
+                      match.citationStart,
+                      match.citationEndExclusive,
+                    ]),
+                  ),
+                  Text(
+                    excerpt(source, match.sourceFrom, match.sourceTo),
+                    textDirection: source.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+                  Text(
+                    excerpt(target, match.targetFrom, match.targetTo),
+                    textDirection: target.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                  ),
+                ],
+              ),
+              onTap: () => Navigator.pop(context, match),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (hit == null || !context.mounted) return;
+  final first = target.refs[target.passageOf(hit.targetFrom)];
+  final last = target.refs[target.passageOf(hit.targetTo - 1)];
+  await openReader(
+    context,
+    id,
+    ref: first,
+    endRef: first == last ? null : last,
+    word: PassageTokenAnchor.capture(target, hit.targetFrom),
+  );
+}
 
 /// Explicitly separate automatic guesses from reviewed edition links.
 Future<void> _chooseParallelText(
@@ -133,7 +220,16 @@ Future<void> _chooseParallelText(
           ? -1
           : i.compareTo(j);
     }
-    final x = sameWork(source.info, a), y = sameWork(source.info, b);
+    final x =
+        hasBibleStudyEvidence(source.info, a) ||
+        teachingReaderPair(source.info, a) ||
+        sharesJudaicaWork(source.info, a) ||
+        sameWork(source.info, a);
+    final y =
+        hasBibleStudyEvidence(source.info, b) ||
+        teachingReaderPair(source.info, b) ||
+        sharesJudaicaWork(source.info, b) ||
+        sameWork(source.info, b);
     return x == y
         ? a.shownTitle.compareTo(b.shownTitle)
         : x
@@ -180,7 +276,7 @@ Future<void> _chooseParallelText(
                                   tooltip: tr('Remove from recent comparisons'),
                                   icon: const Icon(Icons.history),
                                   onPressed: () {
-                                    history.forget(source.info.id, p.id);
+                                    unawaited(shelf.forgetComparison(source.info.id, p.id));
                                     update(() => partners.remove(p.id));
                                     unawaited(persist());
                                   },
@@ -212,12 +308,11 @@ Future<void> _chooseParallelText(
   if (!context.mounted) return;
   final ParallelSuggestions result;
   try {
-    result = source.tokenCount + target.tokenCount < 2000
-        ? suggestParallel(source, passage, target)
-        : await shelf.notices.during(
-            tr('Comparing passages…'),
-            compute(_comparePacks, (source, passage, target)),
-          );
+    final comparison = shelf.comparePassages(source, passage, target);
+    final automatic = source.tokenCount + target.tokenCount < 2000
+        ? await comparison
+        : await shelf.notices.during(tr('Comparing passages…'), comparison);
+    result = history.refine(source, passage, target, automatic);
   } catch (e) {
     if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
     return;
@@ -225,7 +320,13 @@ Future<void> _chooseParallelText(
   if (!context.mounted) return;
   final saved = history.saved(source, passage, target);
   if (result.choices.isEmpty && saved.isEmpty) {
-    shelf.notices.say(tr('No automatic match for this passage.'));
+    shelf.notices.say(
+      tr(
+        isSourceRecensionPair(source.info, target.info)
+            ? 'No source-paired line in this recension.'
+            : 'No automatic match for this passage.',
+      ),
+    );
   }
   history.remember(source.info.id, id);
   await persist();
@@ -234,7 +335,9 @@ Future<void> _chooseParallelText(
       .where((m) => m.languages.isEmpty && shelf.installedModels.contains(m.id))
       .firstOrNull;
   List<ParallelPreview>? ranked;
-  var byMeaning = false, busy = false;
+  ParallelRefinement? refinement;
+  ParallelPreview? refined;
+  var byMeaning = false, busy = false, triedRefinement = false, openPanes = false;
   final hit = await showModalBottomSheet<ParallelPreview>(
     context: context,
     showDragHandle: true,
@@ -254,6 +357,25 @@ Future<void> _chooseParallelText(
               update(() {
                 ranked = hits;
                 byMeaning = true;
+              });
+            }
+          } catch (e) {
+            if (context.mounted) shelf.notices.say(explain(e), kind: NoticeKind.warning);
+          } finally {
+            if (context.mounted) update(() => busy = false);
+          }
+        }
+
+        Future<void> refine() async {
+          update(() => busy = true);
+          try {
+            final map = await shelf.refineParallel(source, passage, target, model: model);
+            final token = (source.start(passage) + source.end(passage)) ~/ 2;
+            if (context.mounted) {
+              update(() {
+                refinement = map;
+                refined = map?.preview(target, token);
+                triedRefinement = true;
               });
             }
           } catch (e) {
@@ -284,11 +406,34 @@ Future<void> _chooseParallelText(
               ListTile(
                 title: Text(target.info.shownTitle),
                 subtitle: Text(switch (result.method) {
+                  'anchors' => tr('Unverified suggestions between two saved passage links.'),
                   'sequence' => tr('Unverified suggestions from nearby passage lengths.'),
                   'reference' => tr('Matched by verse numbering.'),
+                  'source-ref' => tr('Same source reference. The wording may differ.'),
+                  'recension-ref' => tr('Source-paired lines from different recensions.'),
+                  'lexical-ref' => tr(
+                    'Same reference and similar Hebrew wording. Please check the passage.',
+                  ),
+                  'review-candidate' => tr('Possible parallel passage from a limited review.'),
+                  'verse-commentary' => tr('Commentary on this verse or range.'),
+                  'verse-via-note' => tr(
+                    'A linked note cites this verse. The paragraph match is provisional.',
+                  ),
+                  'verse-citation' => tr(
+                    'Explicit Bible citation. The passage may discuss another subject.',
+                  ),
+                  'commentary-quote' => tr(
+                    'Possible commentary link from a matching Hebrew quotation.',
+                  ),
+                  'lexical-group' => tr(
+                    'Similar Hebrew wording across different paragraph divisions.',
+                  ),
                   'none' => tr('Saved passage links'),
                   'lexical' => tr(
                     'Unverified suggestions from division lengths and recurring words.',
+                  ),
+                  'chapter' => tr(
+                    'Shared book and chapter; estimated position within the chapter.',
                   ),
                   'structure' => tr('Unverified suggestions from division lengths.'),
                   'address' => tr('Same editorial address; estimated position within it.'),
@@ -340,6 +485,37 @@ Future<void> _chooseParallelText(
                   ],
                 ),
               ),
+              if (!bibleStudyPair(source.info, target.info) &&
+                  !teachingReaderPair(source.info, target.info) &&
+                  !isSourceRecensionPair(source.info, target.info) &&
+                  result.method != 'commentary-quote' &&
+                  result.method != 'lexical-group')
+                ListTile(
+                  title: Text(tr('Refine sentence suggestions')),
+                  subtitle: Text(
+                    model == null ? tr('Statistical matching') : trMessage(model.title),
+                  ),
+                  onTap: busy || triedRefinement ? null : () => unawaited(refine()),
+                ),
+              if (triedRefinement)
+                if (refined case final proposal?)
+                  ListTile(
+                    title: Text(
+                      '${target.refs[proposal.passage]} · ${tr('Proposed sentence match')}',
+                    ),
+                    subtitle: Text(proposal.text),
+                    onTap: () => Navigator.pop(context, proposal),
+                  )
+                else
+                  ListTile(title: Text(tr('No sufficiently supported sentence match.'))),
+              if (target.passageCount > 0)
+                ListTile(
+                  title: Text(tr('Independent parallel panes')),
+                  onTap: () {
+                    openPanes = true;
+                    Navigator.pop(context, refined ?? result.choices.firstOrNull);
+                  },
+                ),
               if (model != null && result.choices.length > 1)
                 ListTile(
                   title: Text(
@@ -388,12 +564,165 @@ Future<void> _chooseParallelText(
       },
     ),
   );
-  if (hit != null && context.mounted) {
+  if (openPanes && context.mounted) {
+    await Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (_) => ParallelPanesPage(
+          source: source,
+          target: target,
+          sourcePassage: passage,
+          targetPassage: hit?.passage ?? 0,
+          refinement: refinement,
+        ),
+      ),
+    );
+  } else if (hit != null && context.mounted) {
     await openReader(
       context,
       id,
       ref: target.refs[hit.passage],
       word: PassageTokenAnchor.capture(target, hit.token),
     );
+  }
+}
+
+/// Compare only locally installed witnesses. Each excerpt and its notes come
+/// from its own pack, including when a whole chapter replaces one section.
+Future<void> _switchEdition(BuildContext context, Shelf shelf, Pack source, int passage) async {
+  final editions = shelf.packs.where((p) => canSwitchEdition(source.info, p)).toList();
+  final id = await showModalBottomSheet<String>(
+    context: context,
+    showDragHandle: true,
+    builder: (context) => SafeArea(
+      child: ListView(
+        shrinkWrap: true,
+        children: [
+          ListTile(
+            title: Text(tr('Switch edition at this passage')),
+            subtitle: Text('${source.info.shownTitle} · ${source.refs[passage]}'),
+          ),
+          for (final edition in editions)
+            ListTile(
+              title: Text('${edition.shownTitle} · ${edition.language}'),
+              subtitle: Text(edition.translator ?? edition.edition ?? edition.id),
+              trailing: const Icon(Icons.compare_arrows),
+              onTap: () => Navigator.pop(context, edition.id),
+            ),
+        ],
+      ),
+    ),
+  );
+  if (id == null || !context.mounted) return;
+  final Pack target;
+  try {
+    target = await shelf.openTransient(id);
+  } catch (_) {
+    if (context.mounted) {
+      shelf.notices.say(tr('Could not open the parallel edition.'), kind: NoticeKind.warning);
+    }
+    return;
+  }
+  if (!context.mounted) return;
+  final match = editionPassages(source, passage, target);
+  if (match == null) {
+    shelf.notices.say(tr('No unique corresponding passage in this edition.'));
+    return;
+  }
+  final parts = match.passages;
+  final renumbered =
+      !match.exact && editionRenumbered(source.info, source.refs[passage], target.info);
+  final first = target.refs[parts.first];
+  final last = parts.length > 1 ? target.refs[parts.last] : null;
+  final original = match.exact
+      ? [passage]
+      : editionPassages(target, parts.first, source)?.passages ?? [passage];
+  final open = await showModalBottomSheet<bool>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    builder: (context) {
+      Widget excerpt(Pack pack, List<int> positions) {
+        final words = positions.fold<int>(0, (n, p) => n + pack.end(p) - pack.start(p));
+        final minutes = ReadingDay(
+          pack.refs[positions.first],
+          pack.refs[positions.last],
+          words,
+        ).minutes();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              '${pack.info.shownTitle} · ${pack.info.language}',
+              style: Theme.of(context).textTheme.titleMedium,
+            ),
+            Text(pack.info.translator ?? pack.info.edition ?? pack.info.id),
+            Text(tr('About {0} min at 180 words per minute', [minutes])),
+            for (final p in positions) ...[
+              const SizedBox(height: 12),
+              SelectableText('${pack.refs[p]}  ${pack.passageText(p)}'),
+              PassagePlaces(pack, p, p),
+              for (final note in pack.annotationsOf(p))
+                if (note.type == 'note' && note.data['text']?.isNotEmpty == true)
+                  ExpansionTile(
+                    title: Text(tr('Edition note {0}', [note.data['n'] ?? ''])),
+                    children: [SelectableText(note.data['text']!)],
+                  ),
+            ],
+          ],
+        );
+      }
+
+      final left = excerpt(source, original);
+      final right = excerpt(target, parts);
+      return SafeArea(
+        child: FractionallySizedBox(
+          heightFactor: .85,
+          child: Column(
+            children: [
+              ListTile(
+                title: Text(
+                  match.exact
+                      ? tr('Same reference · unreviewed')
+                      : renumbered
+                      ? tr('Different numbering · unreviewed')
+                      : tr('Same chapter · unreviewed'),
+                ),
+                subtitle: Text(renumbered ? '${source.refs[passage]} → $first' : match.reference),
+              ),
+              Expanded(
+                child: LayoutBuilder(
+                  builder: (context, bounds) => ListView(
+                    padding: const EdgeInsets.symmetric(horizontal: 20),
+                    children: [
+                      if (bounds.maxWidth < 640) ...[
+                        left,
+                        const Divider(height: 32),
+                        right,
+                      ] else
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Expanded(child: left),
+                            const SizedBox(width: 24),
+                            Expanded(child: right),
+                          ],
+                        ),
+                    ],
+                  ),
+                ),
+              ),
+              FilledButton(
+                onPressed: () => Navigator.pop(context, true),
+                child: Text(tr('Open at {0}', [last == null ? first : '$first–$last'])),
+              ),
+            ],
+          ),
+        ),
+      );
+    },
+  );
+  if (open == true && context.mounted) {
+    await openReader(context, id, ref: first, endRef: last);
   }
 }

@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'unicode.dart';
 
 /// Reduces [text] to the form used for searching. The text itself is never
@@ -9,10 +11,56 @@ import 'unicode.dart';
 ///
 /// [language] is a BCP 47 or ISO 639 code; subtags are ignored.
 String fold(String text, String language) {
-  final map = _maps[familyOf(language)]!;
+  final family = familyOf(language);
+  final isLatin = family == 'latin';
+  final len = text.length;
+  var ascii = true;
+  var changed = false;
+  for (var i = 0; i < len; i++) {
+    final c = text.codeUnitAt(i);
+    if (c >= 0x80) {
+      ascii = false;
+      break;
+    }
+    if ((c >= 0x41 && c <= 0x5A) || c == 0x27 || (isLatin && (c == 0x6A || c == 0x76))) {
+      changed = true;
+    }
+  }
+  if (ascii) {
+    if (!changed) return text;
+    final codes = Uint8List(len);
+    var n = 0;
+    for (var i = 0; i < len; i++) {
+      var c = text.codeUnitAt(i);
+      if (c == 0x27) continue;
+      if (c >= 0x41 && c <= 0x5A) c += 0x20;
+      if (isLatin) {
+        if (c == 0x6A) {
+          c = 0x69;
+        } else if (c == 0x76) {
+          c = 0x75;
+        }
+      }
+      codes[n++] = c;
+    }
+    return String.fromCharCodes(codes, 0, n);
+  }
+  final map = _maps[family]!;
+  final decomposed = <int>[];
+  decomposeWithoutMarks(text.toLowerCase(), decomposed);
+  var needsMap = false;
+  for (var i = 0; i < decomposed.length; i++) {
+    final rune = decomposed[i];
+    if (_ignored.contains(rune) || map.containsKey(rune)) {
+      needsMap = true;
+      break;
+    }
+  }
+  if (!needsMap) return String.fromCharCodes(decomposed);
   final out = <int>[];
-  for (final rune in decompose(text.toLowerCase())) {
-    if (isMark(rune) || _ignored.contains(rune)) continue;
+  for (var i = 0; i < decomposed.length; i++) {
+    final rune = decomposed[i];
+    if (_ignored.contains(rune)) continue;
     final to = map[rune];
     if (to == null) {
       out.add(rune);
@@ -24,14 +72,17 @@ String fold(String text, String language) {
 }
 
 /// The group of languages that share one folding.
-String familyOf(String language) => switch (language.split('-').first) {
-  'grc' || 'el' || 'cop' => 'greek',
-  'hbo' || 'he' || 'heb' || 'jrb' || 'arc' || 'yi' => 'hebrew',
-  'ar' || 'ara' || 'fa' || 'fas' || 'per' || 'ota' || 'ur' => 'arabic',
-  'la' || 'lat' => 'latin',
-  'de' || 'deu' || 'gmh' || 'goh' || 'gsw' => 'german',
-  _ => 'other',
-};
+String familyOf(String language) {
+  final dash = language.indexOf('-');
+  return switch (dash < 0 ? language : language.substring(0, dash)) {
+    'grc' || 'el' || 'cop' => 'greek',
+    'hbo' || 'he' || 'heb' || 'jrb' || 'arc' || 'yi' => 'hebrew',
+    'ar' || 'ara' || 'fa' || 'fas' || 'per' || 'ota' || 'ur' => 'arabic',
+    'la' || 'lat' => 'latin',
+    'de' || 'deu' || 'gmh' || 'goh' || 'gsw' => 'german',
+    _ => 'other',
+  };
+}
 
 /// Apostrophes, joiners, tatweel, maqaf and similar signs inside words.
 const _ignored = {
@@ -71,9 +122,11 @@ const Map<String, Map<int, List<int>>> _maps = {
   },
   'german': {
     0x17F: [0x73], // long s
+    0xA75B: [0x72], // round r
     0xDF: [0x73, 0x73], // sharp s
   },
   'other': {
     0x17F: [0x73],
+    0xA75B: [0x72],
   },
 };

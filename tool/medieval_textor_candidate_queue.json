@@ -1,0 +1,822 @@
+{
+  "schema": 1,
+  "checked": "2026-12-30",
+  "scope": "All 81 exact XML exports acquired and audited. See medieval_textor_queue81_audit.json for rights and quality; published records are hash-pinned; holds are metadata only.",
+  "summary": {
+    "candidates": 81,
+    "published": 49,
+    "held": 32
+  },
+  "candidates": [
+    {
+      "id": "anselmus-de-orto-iuris-civilis-instrumentum",
+      "author": "Anselmo dall’Orto",
+      "title": "Iuris civilis instrumentum Latin text",
+      "editor_lead": "",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/anselmus-de-orto-iuris-civilis-instrumentum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "hugolinus-summa-super-usibus-feudorum",
+      "author": "Hugolinus",
+      "title": "Summa super usibus feudorum Latin text",
+      "editor_lead": "",
+      "genre": "Legal summa",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/hugolinus-summa-super-usibus-feudorum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "roffredus-beneventanus-summula-de-pugna",
+      "author": "Roffredo of Benevento",
+      "title": "Summula de pugna Latin text",
+      "editor_lead": "",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/roffredus-beneventanus-summula-de-pugna/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-acta-sicula",
+      "author": "Various authors",
+      "title": "Acta imperii inedita, I: Acta Sicula Marseilles excerpts from the registers of Frederick II, formulae of the Magna Curia, statutes of the offices of the Kingdom of Sicily, ed. E. Winkelmann (1880), nos. 757-1011",
+      "editor_lead": "Eduard Winkelmann",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-acta-sicula/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-kaiser-koenige",
+      "author": "Various authors",
+      "title": "Acta imperii inedita, I: Emperors and Kings Documents of Philip of Swabia, Otto IV, Frederick II and the German kings down to Alfonso X (1195-1271), ed. E. Winkelmann (1880), nos. 1-580",
+      "editor_lead": "Eduard Winkelmann",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-kaiser-koenige/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "acta-imperii-inedita-1-winkelmann-reichssachen",
+      "author": "Various authors",
+      "title": "Acta imperii inedita, I: Imperial affairs (Reichssachen) Letters and acts of popes, legates, princes and cities concerning the Empire and the Kingdom of Sicily (1198-1284), ed. E. Winkelmann (1880), nos. 581-756",
+      "editor_lead": "Eduard Winkelmann",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-1-winkelmann-reichssachen/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "acta-imperii-inedita-2-winkelmann-ludwig",
+      "author": "Louis the Bavarian",
+      "title": "Acta imperii inedita, II: Acts of kings and emperors (Louis the Bavarian) Documents of Louis the Bavarian (1314-1347), ed. E. Winkelmann (1885), nos. 448-676",
+      "editor_lead": "Eduard Winkelmann",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-ludwig/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "acta-imperii-inedita-2-winkelmann-philipp-friedrich",
+      "author": "Various authors",
+      "title": "Acta imperii inedita, II: Acts of kings and emperors (Philip – Frederick the Fair) Documents of the kings and emperors from Philip of Swabia to Frederick the Fair (1205-1330), ed. E. Winkelmann (1885), nos. 1-447",
+      "editor_lead": "Eduard Winkelmann",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/acta-imperii-inedita-2-winkelmann-philipp-friedrich/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "vaccella-argumenta-et-contraria-ad-lombardam",
+      "author": "Vaccella",
+      "title": "Argumenta atque contraria ad Lombardam Argumenta atque contraria ad Lombardam in auditorio Vaccellae collecta, edited by E. Besta (BIMAe III, 1901)",
+      "editor_lead": "Enrico Besta",
+      "genre": "Legal glosses",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/vaccella-argumenta-et-contraria-ad-lombardam/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "authenticarum-collectio-antiqua",
+      "author": "Anonymus",
+      "title": "Authenticarum collectio antiqua Authenticarum collectio antiqua with the extravagantes, edited by G. B. Palmieri (BIMAe III, 1901)",
+      "editor_lead": "Giovanni Battista Palmieri",
+      "genre": "Legal collection",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/authenticarum-collectio-antiqua/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "orfino-da-lodi-de-regimine-et-sapientia-potestatis",
+      "author": "Orfinus Laudensis",
+      "title": "De regimine et sapientia potestatis Orfino da Lodi, De regimine et sapientia potestatis, ed. A. Ceruti (Miscellanea di storia italiana, VII, 1869)",
+      "editor_lead": "Antonio Ceruti",
+      "genre": "Political treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/orfino-da-lodi-de-regimine-et-sapientia-potestatis/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "irnerio-formularium-tabellionum",
+      "author": "Irnerius (attributed)",
+      "title": "Formularium tabellionum Wernerii (Irnerii) Formularium tabellionum with thirteenth-century glosses, edited by A. Gaudenzi and G. B. Palmieri (BIMAe I, 1913)",
+      "editor_lead": "Augusto Gaudenzi, Giovanni Battista Palmieri",
+      "genre": "Notarial formulary",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/irnerio-formularium-tabellionum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-i-1",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo I/1 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-1/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-i-2",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo I/2 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-i-2/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-ii-1",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo II/1 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-1/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-ii-2",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo II/2 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-ii-2/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-iii",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo III Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iii/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-iv-1",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo IV/1 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-1/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-iv-2",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo IV/2 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-iv-2/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-v-1",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo V/1 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-1/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-v-2",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo V/2 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-v-2/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-vi-1",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo VI/1 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-1/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "huillard-historia-diplomatica-vi-2",
+      "author": "Fridericus II imperator et alii",
+      "title": "Historia diplomatica Friderici secundi, tomo VI/2 Documents of Frederick II",
+      "editor_lead": "Jean-Louis-Alphonse Huillard-Bréholles; Roberto Delle Donne (ed. digitale)",
+      "genre": "Documents",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/huillard-historia-diplomatica-vi-2/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "pillio-da-medicina-libellus-de-preparatoriis-litium",
+      "author": "Pillius Medicinensis",
+      "title": "Libellus de preparatoriis litium et earum preambulis Pillius, Libellus de preparatoriis litium et earum preambulis, edited by G. B. Palmieri (BIMAe III, 1901)",
+      "editor_lead": "Giovanni Battista Palmieri",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/pillio-da-medicina-libellus-de-preparatoriis-litium/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "giovanni-da-viterbo-liber-de-regimine-civitatum",
+      "author": "John of Viterbo",
+      "title": "Liber de regimine civitatum John of Viterbo, Liber de regimine civitatum, ed. G. Salvemini (1901)",
+      "editor_lead": "Gaetano Salvemini",
+      "genre": "Political treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/giovanni-da-viterbo-liber-de-regimine-civitatum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "alberto-da-gandino-quaestiones-statutorum",
+      "author": "Albertus de Gandino",
+      "title": "Quaestiones statutorum Albertus de Gandino, Quaestiones statutorum, edited by A. Solmi (BIMAe III, 1901)",
+      "editor_lead": "Arrigo Solmi",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/alberto-da-gandino-quaestiones-statutorum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "jacopo-bertaldo-splendor-venetorum-consuetudinum",
+      "author": "Iacobus Bertaldus",
+      "title": "Splendor Venetorum civitatis consuetudinum Iacopo Bertaldo, Splendor Venetorum civitatis consuetudinum, edited by F. Schupfer (BIMAe III, 1901)",
+      "editor_lead": "Francesco Schupfer",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/jacopo-bertaldo-splendor-venetorum-consuetudinum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "summa-de-actionibus",
+      "author": "Anonymus",
+      "title": "Summa de actionibus Summa de actionibus, edited by G. B. Palmieri (BIMAe III, 1901)",
+      "editor_lead": "Giovanni Battista Palmieri",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/summa-de-actionibus/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "summa-notariae-aretina",
+      "author": "Anonymous",
+      "title": "Summa notariae Aretii composita Summa notariae Aretii composita, edited by C. Cicognari (BIMAe III, 1901)",
+      "editor_lead": "Carlo Cicognari",
+      "genre": "Notarial formulary",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/summa-notariae-aretina/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "summa-notariae-bellunese",
+      "author": "Anonymous",
+      "title": "Summa notariae Belluni composita Summa notariae Belluni composita, edited by A. Palmieri (BIMAe III, 1901)",
+      "editor_lead": "Arturo Palmieri",
+      "genre": "Notarial formulary",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/summa-notariae-bellunese/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "hugo-de-porta-ravennate-summula-de-pugna",
+      "author": "Hugo de Porta Ravennate",
+      "title": "Summula de pugna Hugo de Porta Ravennate, Summula de pugna, edited by G. B. Palmieri (BIMAe I, 1913)",
+      "editor_lead": "Giovanni Battista Palmieri",
+      "genre": "Legal treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/hugo-de-porta-ravennate-summula-de-pugna/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "tll-boethius-dacia-de-mundi-aeternitate",
+      "author": "Boethius of Dacia",
+      "title": "De mundi aeternitate Latin text",
+      "editor_lead": "",
+      "genre": "Philosophy",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/tll-boethius-dacia-de-mundi-aeternitate/en",
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-boethius-dacia-de-summo-bono",
+      "author": "Boethius of Dacia",
+      "title": "De summo bono Latin text",
+      "editor_lead": "",
+      "genre": "Philosophy",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/tll-boethius-dacia-de-summo-bono/en",
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-bonaventura-itinerarium",
+      "author": "Bonaventure",
+      "title": "Itinerarium mentis in Deum Latin text",
+      "editor_lead": "",
+      "genre": "Theology",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/tll-bonaventura-itinerarium/en",
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-conches-philosophia-mundi",
+      "author": "William of Conches",
+      "title": "Philosophia mundi (excerpta) Latin text",
+      "editor_lead": "",
+      "genre": "Philosophy",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/tll-conches-philosophia-mundi/en",
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "tll-moralium-dogma-philosophorum",
+      "author": "William of Conches (attr.)",
+      "title": "Moralium dogma philosophorum Latin text",
+      "editor_lead": "",
+      "genre": "Philosophy",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/tll-moralium-dogma-philosophorum/en",
+      "status": "held: Latin Library base does not specify print edition or redistribution grant. Keep metadata/link only; no derivative redistribution."
+    },
+    {
+      "id": "wsla-pomponazzi-de-immortalitate-animae",
+      "author": "Pietro Pomponazzi",
+      "title": "Tractatus de immortalitate animae Latin text",
+      "editor_lead": "",
+      "genre": "Philosophy",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/wsla-pomponazzi-de-immortalitate-animae/en",
+      "status": "held: Wikisource derivative from Bibliotheca Augustana; exact base edition not identified."
+    },
+    {
+      "id": "wsla-paleario-de-animorum-immortalitate",
+      "author": "Aonius Palearius",
+      "title": "De animorum immortalitate libri III Latin text",
+      "editor_lead": "",
+      "genre": "Didactic poetry",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/wsla-paleario-de-animorum-immortalitate/en",
+      "status": "held: Wikisource derivative of Sacré 1992 edition; underlying permission unresolved."
+    },
+    {
+      "id": "gioacchino-da-fiore-tractatus-super-quatuor-evangelia",
+      "author": "Joachim of Fiore",
+      "title": "Tractatus super quatuor Evangelia Joachim of Fiore, Tractatus super quatuor Evangelia, edited by F. Santi (2002)",
+      "editor_lead": "Francesco Santi",
+      "genre": "Biblical exegesis",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/gioacchino-da-fiore-tractatus-super-quatuor-evangelia/en",
+      "status": "held: Santi, ISIME 2002; underlying permission not established."
+    },
+    {
+      "id": "chronicon-hieronymi",
+      "author": "Eusebius of Caesarea, Jerome",
+      "title": "Eusebio-Girolamo, Chronicon Testo di Helm (1913) per le prefazioni e l’apertura 16/17, il resto dal testo di R. Pearse; pagine di Helm e codice O a fronte",
+      "editor_lead": "Fulvio Delle Donne (codifica XML per Textor)",
+      "genre": "universal chronicle",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/chronicon-hieronymi/en",
+      "status": "held: Pearse 2005 digital edition, partly uncollated; unclear exact upstream licence."
+    },
+    {
+      "id": "giacomo-da-viterbo-de-regimine-christiano",
+      "author": "James of Viterbo",
+      "title": "De regimine Christiano James of Viterbo, De regimine Christiano, edited by R. W. Dyson (2009)",
+      "editor_lead": "Robert W. Dyson",
+      "genre": "Political and ecclesiological treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/giacomo-da-viterbo-de-regimine-christiano/en",
+      "status": "held: Dyson, Brill 2009 critical edition; underlying permission not established."
+    },
+    {
+      "id": "vincenzo-di-beauvais-de-morali-principis-institutione",
+      "author": "Vincent of Beauvais",
+      "title": "De morali principis institutione Latin text and critical apparatus from R. J. Schneider’s edition (CCCM 137, 1995)",
+      "editor_lead": "Robert J. Schneider",
+      "genre": "Mirror for princes",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/vincenzo-di-beauvais-de-morali-principis-institutione/en",
+      "status": "held: Schneider 1995 critical edition including apparatus; no independently verified grant."
+    },
+    {
+      "id": "valla-de-falso-credita-donatione-setz",
+      "author": "Lorenzo Valla",
+      "title": "De falso credita et ementita Constantini donatione Edition by Wolfram Setz (MGH, 1976)",
+      "editor_lead": "Wolfram Setz",
+      "genre": "Oration",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/valla-de-falso-credita-donatione-setz/en",
+      "status": "held: Setz critical edition and modern editorial additions; 99.749% match to existing permissive openMGH, no material annotation gain. Keep openMGH."
+    },
+    {
+      "id": "manetti-de-dignitate-et-excellentia-hominis-marcellino",
+      "author": "Giannozzo Manetti",
+      "title": "De dignitate et excellentia hominis Latin text from Giuseppe Marcellino’s edition (Bompiani 2018)",
+      "editor_lead": "Giuseppe Marcellino",
+      "genre": "Treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/manetti-de-dignitate-et-excellentia-hominis-marcellino/en",
+      "status": "held: Marcellino 2018 based on Leonard 1975 critical text; underlying permission not established."
+    },
+    {
+      "id": "pontano-de-fortuna",
+      "author": "Iovianus Pontanus",
+      "title": "De fortuna Digital edition of Giovanni Pontano’s De fortuna",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/pontano-de-fortuna/en",
+      "status": "held: Tateo 2012 critical edition; underlying permission not established."
+    },
+    {
+      "id": "pontano-de-principe",
+      "author": "Iovianus Pontanus",
+      "title": "De principe Digital edition of Giovanni Pontano’s De principe",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/pontano-de-principe/en",
+      "status": "held: Cappelli 2003 critical edition; underlying permission not established."
+    },
+    {
+      "id": "pontano-de-sermone",
+      "author": "Iovianus Pontanus",
+      "title": "De sermone Digital edition of Giovanni Pontano’s De sermone",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "treatise",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/pontano-de-sermone/en",
+      "status": "held: Modern reference edition based on manuscript and early print; exact upstream grant unresolved."
+    },
+    {
+      "id": "pontano-aegidius",
+      "author": "Iovianus Pontanus",
+      "title": "Aegidius Digital edition of Giovanni Pontano’s Aegidius",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "dialogue",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/pontano-aegidius/en",
+      "status": "held: 1507 princeps basis, but modern Tateo 2019 editorial corrections/numbering implicated; verify independent historical text."
+    },
+    {
+      "id": "facio-de-viris-illustribus",
+      "author": "Bartholomaeus Facius",
+      "title": "De viris illustribus Digital edition of Bartolomeo Facio’s De viris illustribus",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "biography",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/facio-de-viris-illustribus/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "niccolo-perotti-rudimenta-grammatices",
+      "author": "Niccolò Perotti",
+      "title": "Rudimenta grammatices Latin text and apparatus from W. Keith Percival’s edition (2010)",
+      "editor_lead": "W. Keith Percival",
+      "genre": "Grammar",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/niccolo-perotti-rudimenta-grammatices/en",
+      "status": "held: Export has an unapproved or ambiguous licence; no reader activation."
+    },
+    {
+      "id": "transmundus-epistolae-ineditae-heathcote",
+      "author": "Transmundus",
+      "title": "Unpublished letters from the Transmundus collection Nine letters (nos. 157-168) of the letter collection attributed to Transmundus, papal notary and monk of Clairvaux, edited by Sheila J. Heathcote (1965)",
+      "editor_lead": "Sheila J. Heathcote",
+      "genre": "Letter collection",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/transmundus-epistolae-ineditae-heathcote/en",
+      "status": "held: Heathcote 1965 critical edition; no independently verified grant."
+    },
+    {
+      "id": "giovanni-capuano-cavensium-abbatum-nomina",
+      "author": "Iohannes Capuanus monachus Cavensis",
+      "title": "Cavensium abbatum nomina versibus comprehensa Text from the edition by Leone Mattei-Cerasoli (RIS² VI/5, 1941)",
+      "editor_lead": "Leone Mattei-Cerasoli",
+      "genre": "Poetry",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/giovanni-capuano-cavensium-abbatum-nomina/en",
+      "status": "held: Mattei-Cerasoli 1941 edition; underlying edition rights unresolved."
+    },
+    {
+      "id": "ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli",
+      "author": "Hugo Venusinus abbas",
+      "title": "Vitae quatuor priorum abbatum Cavensium Text and textual notes from the edition by Leone Mattei-Cerasoli (RIS² VI/5, 1941)",
+      "editor_lead": "Leone Mattei-Cerasoli",
+      "genre": "Hagiography",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/ugo-di-venosa-vitae-abbatum-cavensium-mattei-cerasoli/en",
+      "status": "held: Mattei-Cerasoli 1941 edition; rights unresolved."
+    },
+    {
+      "id": "federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel",
+      "author": "Frederick II",
+      "title": "Ungedruckte Stauferurkunden für S. Giovanni in Fiore Swabian charters for S. Giovanni in Fiore (1206-1250): texts and apparatus from K. Höflinger and J. Spiegel’s edition",
+      "editor_lead": "Klaus Höflinger, Joachim Spiegel",
+      "genre": "Charters",
+      "provider_source_label": "textor",
+      "edition_page": "https://www.cesura.info/textor/federico-ii-urkunden-s-giovanni-in-fiore-hoflinger-spiegel/en",
+      "status": "held: Höflinger–Spiegel 1993 edition; exact underlying grant not established."
+    },
+    {
+      "id": "catalogi-regum-langobardorum-et-italicorum",
+      "author": "Anonymus",
+      "title": "Catalogi regum Langobardorum et Italicorum Digital edition of Catalogi regum Langobardorum et Italicorum",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "catalogues",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/catalogi-regum-langobardorum-et-italicorum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "enrico-di-livonia-chronicon-livoniae",
+      "author": "Henricus Lettus",
+      "title": "Chronicon Livoniae Digital edition of Chronicon Livoniae",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/enrico-di-livonia-chronicon-livoniae/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "chronicon-patriarcharum-gradensium",
+      "author": "Anonymus",
+      "title": "Cronica de singulis patriarchis Novae Aquileiae Digital edition of Cronica de singulis patriarchis Novae Aquileiae",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/chronicon-patriarcharum-gradensium/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "ex-miraculis-sancti-antonini-surrentini",
+      "author": "Anonymus",
+      "title": "Ex miraculis sancti Antonini abbatis Surrentini Digital edition of Ex miraculis sancti Antonini abbatis Surrentini",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/ex-miraculis-sancti-antonini-surrentini/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "ex-vitis-sanctorum-sabini-et-pardi",
+      "author": "Anonymous and Radoin",
+      "title": "Ex vitis sanctorum Sabini et Pardi Digital edition of Ex vitis sanctorum Sabini et Pardi",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/ex-vitis-sanctorum-sabini-et-pardi/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "fundatio-monasterii-sancti-salvatoris-montis-amiati",
+      "author": "Anonymus",
+      "title": "Fundatio monasterii Sancti Salvatoris Montis Amiati Digital edition of Fundatio monasterii Sancti Salvatoris Montis Amiati",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/fundatio-monasterii-sancti-salvatoris-montis-amiati/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "gesta-abbatum-fontanellensium",
+      "author": "Anonymus",
+      "title": "Gesta abbatum Fontanellensium Digital edition of Gesta abbatum Fontanellensium",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/gesta-abbatum-fontanellensium/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "gesta-episcoporum-neapolitanorum",
+      "author": "Anonymous authors and John the Deacon",
+      "title": "Gesta episcoporum Neapolitanorum Digital edition of Gesta episcoporum Neapolitanorum",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/gesta-episcoporum-neapolitanorum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "adamo-di-brema-gesta-hammaburgensis",
+      "author": "Adam Bremensis",
+      "title": "Gesta Hammaburgensis ecclesiae pontificum Digital edition of Gesta Hammaburgensis ecclesiae pontificum",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/adamo-di-brema-gesta-hammaburgensis/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "historiae-langobardorum-fabulosae",
+      "author": "Anonymus",
+      "title": "Historiae Langobardorum fabulosae Digital edition of Historiae Langobardorum fabulosae",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/historiae-langobardorum-fabulosae/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "giovanni-viktring-liber-certarum-historiarum",
+      "author": "Iohannes Victoriensis abbas",
+      "title": "Liber certarum historiarum Digital edition of Liber certarum historiarum",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/giovanni-viktring-liber-certarum-historiarum/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "liber-de-apparitione-sancti-michaelis",
+      "author": "Anonymus",
+      "title": "Liber de apparitione sancti Michaelis in monte Gargano Digital edition of Liber de apparitione sancti Michaelis in monte Gargano",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/liber-de-apparitione-sancti-michaelis/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "giovanni-porta-de-coronatione-karoli-iv",
+      "author": "Jean Porta of Annonay",
+      "title": "Liber de coronatione Karoli IV imperatoris Digital edition of Liber de coronatione Karoli IV imperatoris",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/giovanni-porta-de-coronatione-karoli-iv/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "pauli-historiae-langobardorum-continuationes",
+      "author": "Anonymus",
+      "title": "Pauli Historiae Langobardorum continuationes Digital edition of Pauli Historiae Langobardorum continuationes",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/pauli-historiae-langobardorum-continuationes/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "translationes-beneventi-factae",
+      "author": "Anonymus",
+      "title": "Sanctorum translationes Beneventi factae Digital edition of Sanctorum translationes Beneventi factae",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/translationes-beneventi-factae/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "vita-barbati-episcopi-beneventani",
+      "author": "Anonymus",
+      "title": "Vita Barbati episcopi Beneventani Digital edition of Vita Barbati episcopi Beneventani",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/vita-barbati-episcopi-beneventani/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "autperto-vita-paldonis-tatonis-tasonis",
+      "author": "Ambrosius Autpertus",
+      "title": "Vita Paldonis, Tatonis et Tasonis Digital edition of Vita Paldonis, Tatonis et Tasonis",
+      "editor_lead": "Fulvio Delle Donne",
+      "genre": "hagiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/autperto-vita-paldonis-tatonis-tasonis/en",
+      "status": "verified reader publication"
+    },
+    {
+      "id": "chronica-monasterii-casinensis",
+      "author": "",
+      "title": "Chronica monasterii Casinensis Edizione digitale",
+      "editor_lead": "Hartmut Hoffmann",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/chronica-monasterii-casinensis/en",
+      "status": "held: Modern Hartmut Hoffmann MGH edition; OCR and automatically placed variants; exact upstream grant not established."
+    },
+    {
+      "id": "innsbrucker-briefsammlung-testo",
+      "author": "",
+      "title": "Die Innsbrucker Briefsammlung Edizione digitale",
+      "editor_lead": "Josef Riedmann",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/innsbrucker-briefsammlung-testo/en",
+      "status": "held: Modern Riedmann MGH edition; underlying grant not established."
+    },
+    {
+      "id": "kampanische-briefsammlung-testo",
+      "author": "",
+      "title": "Die Kampanische Briefsammlung (Paris lat. 11867) Edizione digitale",
+      "editor_lead": "Susanne Tuczek",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/kampanische-briefsammlung-testo/en",
+      "status": "held: Tuczek 2010 MGH edition; underlying grant not established."
+    },
+    {
+      "id": "clemente-iv-epistole-dictamina-testo",
+      "author": "",
+      "title": "Epistole et dictamina Clementis pape quarti Edizione digitale",
+      "editor_lead": "Matthias Thumser",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/clemente-iv-epistole-dictamina-testo/en",
+      "status": "held: Modern Matthias Thumser edition; underlying grant not established, OCR reconstruction."
+    },
+    {
+      "id": "tolomeo-lucca-historia-ecclesiastica-nova",
+      "author": "",
+      "title": "Historia ecclesiastica nova Edizione digitale",
+      "editor_lead": "Ottavio Clavuot",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/tolomeo-lucca-historia-ecclesiastica-nova/en",
+      "status": "held: Modern Clavuot MGH edition; underlying grant not established, OCR chapter numbering issues."
+    },
+    {
+      "id": "saba-malaspina-chronik",
+      "author": "Saba Malaspina",
+      "title": "Saba Malaspina, Chronica Critical edition by W. Koller and A. Nitschke (MGH SS 35) – digital edition",
+      "editor_lead": "Walter Koller, August Nitschke",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/saba-malaspina-chronik/en",
+      "status": "held: Koller–Nitschke 1999 MGH edition; exact underlying grant not established."
+    },
+    {
+      "id": "martino-troppau-chronicon",
+      "author": "",
+      "title": "Chronicon pontificum et imperatorum Edizione digitale",
+      "editor_lead": "Anna-Dorothee von den Brincken",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/martino-troppau-chronicon/en",
+      "status": "held: Modern digital MGH edition, including variants; exact upstream grant not established."
+    },
+    {
+      "id": "albert-behaim-brief-und-memorialbuch",
+      "author": "",
+      "title": "Das Brief- und Memorialbuch MGH, Briefe des späteren Mittelalters 1 (2000)",
+      "editor_lead": "Thomas Frenz, Peter Herde",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/albert-behaim-brief-und-memorialbuch/en",
+      "status": "held: Modern 2000 MGH edition; no exact upstream grant independently established."
+    },
+    {
+      "id": "caffaro-de-liberatione-civitatum-orientis",
+      "author": "Cafarus de Caschifellone",
+      "title": "De liberatione civitatum Orientis Edizione digitale",
+      "editor_lead": "Georg Heinrich Pertz",
+      "genre": "historiography",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/caffaro-de-liberatione-civitatum-orientis/en",
+      "status": "held: Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
+    },
+    {
+      "id": "annales-sancti-pantaleonis-coloniensis",
+      "author": "",
+      "title": "Annales S. Pantaleonis Coloniensis Edizione digitale",
+      "editor_lead": "Hermann Cardauns",
+      "genre": "",
+      "provider_source_label": "mgh",
+      "edition_page": "https://www.cesura.info/textor/annales-sancti-pantaleonis-coloniensis/en",
+      "status": "held: Historical MGH print (1872/1863), direct dMGH OCR with automatically reconstructed apparatus. Consistent with prior dMGH holds, require independent base rights evidence or checked openMGH reference before redistribution."
+    }
+  ]
+}

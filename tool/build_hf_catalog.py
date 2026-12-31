@@ -148,6 +148,31 @@ class Catalog:
                 f.write(json.dumps(rec, ensure_ascii=False) + "\n")
 
 
+
+def add_peters_edition(c, aid, wid, sid, v, size, digest):
+    """Do not label Peters' historical TEI as Gutenberg or Bekker-aligned JSON."""
+    if (size, digest) != (v["bytes"], v["sha256"]):
+        raise ValueError("Peters TEI differs from verified publication receipt")
+    c.add_source(aid, wid, sid, {
+        "title": v["source"],
+        "publisher": "Online Library of Liberty",
+        "year": "1893",
+        "translator": v["translator"],
+        "licence": v["licence"],
+        "credit": v["credit"],
+        "url": v["source_url"],
+        "notes": "Historical reading text, fifth edition; edition-local book.chapter.paragraph references, not Bekker.",
+    })
+    c.add_variant(aid, wid, sid, "en-tei", {
+        "path": v["file"], "language": v["language"], "format": "xml",
+        "licence": v["licence"], "credit": v["credit"],
+        "bytes": size, "sha256": digest, "quality": "tei",
+        "edition": v["edition"], "translator": v["translator"],
+        "notes": "Peters milestones, printed page markers, original notes; no inferred Bekker correspondence.",
+        "rights_basis": v["rights_basis"], "source_url": v["source_url"],
+        "revision": v["hf_revision"], "receipt": v["receipt"],
+    })
+
 def add_medieval_editions(c: Catalog) -> int:
     """Retain the complete TEI and each readable volume in a staged rebuild."""
     from mirror_medieval_etexts import REGISTRY, TABLES, append_catalog
@@ -253,15 +278,17 @@ def add_hq_editions(c: Catalog) -> None:
     hebrew = json.loads(he.REGISTRY.read_bytes())
     supplement_path = ar.REGISTRY.with_name('hq_arabic_prose_supplement.json')
     supplement = json.loads(supplement_path.read_bytes())
+    classical_path = ar.REGISTRY.with_name('hq_arabic_classical_supplement.json')
+    classical = json.loads(classical_path.read_bytes())
     tables = {name: getattr(c, name) for name in ar.TABLES}
     manifest = {}
     for rows, merge in [(arabic['books'] + arabic['tei'], ar.merge_catalog),
-                        (supplement['books'], ar.merge_catalog), (hebrew['works'], he.merge)]:
+                        (supplement['books'], ar.merge_catalog), (classical['books'], ar.merge_catalog), (hebrew['works'], he.merge)]:
         for record in rows:
             if c.file_info(record['path']) != (record['bytes'], record['sha256']):
                 raise ValueError('HQ edition checksum mismatch: ' + record['path'])
         merge(tables, manifest, rows)
-    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (supplement_path, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
+    for registry, prefix in [(ar.REGISTRY, 'hq_arabic_etext_'), (supplement_path, 'hq_arabic_etext_'), (classical_path, 'hq_arabic_etext_'), (he.REGISTRY, 'hq_hebrew_etext_')]:
         data = registry.read_bytes()
         dest = os.path.join(c.out, 'audit', prefix + ar.sha(data) + '.json')
         os.makedirs(os.path.dirname(dest), exist_ok=True)
@@ -315,7 +342,10 @@ def main() -> int:
 
     # 2. Vetera Novis mirror.
     vn = json.load(open(os.path.join(ROOT, "tool", "vetera_novis_works.json"), encoding="utf-8"))
+    from vn_legacy_holds import held
     for w in vn["works"]:
+        if held(w):
+            continue
         aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
         path = w["file"]
         size, sha = c.file_info(path)
@@ -578,9 +608,7 @@ def main() -> int:
     phil = json.load(open(os.path.join(ROOT, "tool", "philosophy_works.json"), encoding="utf-8"))
     pol = json.load(open(os.path.join(ROOT, "tool", "political_philosophy_works.json"), encoding="utf-8"))
     early = json.load(open(os.path.join(ROOT, "tool", "early_modern_works.json"), encoding="utf-8"))
-    comments = json.load(open(os.path.join(ROOT, "tool", "commentary_works.json"), encoding="utf-8"))
-    sermons = json.load(open(os.path.join(ROOT, "tool", "sermon_works.json"), encoding="utf-8"))
-    for snapshot in (phil, pol, early, comments, sermons):
+    for snapshot in (phil, pol, early):
         for w in snapshot["works"]:
             aid, wid, sid, vid = w["author_id"], w["work_id"], w["source_id"], w["variant_id"]
             path = w["mirror_path"]
@@ -628,6 +656,9 @@ def main() -> int:
             parts = path.split("/")
             sid = parts[4] if len(parts) > 5 else "aristotle-reader"
             size, sha = c.file_info(path)
+            if v.get("format") == "peters-tei":
+                add_peters_edition(c, aid, wid, sid, v, size, sha)
+                continue
             if sid == "aristotle-reader":
                 source_meta = {
                     "title": "The Aristotle Reader (aligned corpus)",
@@ -696,6 +727,44 @@ def main() -> int:
     from pathlib import Path
     from mirror_alcorpus import restore as restore_alcorpus
     restore_alcorpus(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_dcgas_arabic import restore as restore_dcgas
+    restore_dcgas(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from alcorpus_supplement import restore as restore_alcorpus_supplement
+    restore_alcorpus_supplement(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from dcgas_full import restore as restore_dcgas_full
+    restore_dcgas_full(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from publish_hallberg_scta import restore as restore_hallberg_scta
+    restore_hallberg_scta(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from hallberg_mixed import restore as restore_hallberg_mixed
+    restore_hallberg_mixed(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_scholarly_tei import restore as restore_scholarly
+    restore_scholarly(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_vetera_commentaries import restore as restore_vetera_commentaries
+    restore_vetera_commentaries(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from publish_vetera_library import restore as restore_vetera_library
+    restore_vetera_library(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_neoplatonic_witnesses import restore as restore_neoplatonic
+    restore_neoplatonic(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_vn_replacements import restore as restore_vn_replacements
+    restore_vn_replacements(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_cowell import restore as restore_mtp_cowell
+    from mirror_mtp_sarit import restore as restore_mtp_sarit
+    from mirror_mtp_ambuda import restore as restore_mtp_ambuda
+    from mirror_mtp_shankara import restore as restore_mtp_shankara
+    from mirror_mtp_venkatesha import restore as restore_mtp_venkatesha
+    from publish_mtp_macaulay import restore as restore_mtp_macaulay
+    for restore in (restore_mtp_sarit, restore_mtp_cowell, restore_mtp_ambuda, restore_mtp_shankara, restore_mtp_venkatesha, restore_mtp_macaulay):
+        restore(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from spiritual_texts import restore as restore_spiritual_texts
+    restore_spiritual_texts(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_vn_spanish import restore as restore_vn_spanish
+    restore_vn_spanish(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_mtp_hymns import restore as restore_mtp_hymns
+    restore_mtp_hymns(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_indic_pg import restore as restore_indic_pg
+    restore_indic_pg(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
+    from mirror_indic_sarit import restore as restore_indic_sarit
+    restore_indic_sarit(Path(c.out), {name: getattr(c, name) for name in ("authors", "works", "sources", "variants")})
     c.write()
 
     # Snapshot copies for auditability.
@@ -717,8 +786,6 @@ def main() -> int:
         (os.path.join(ROOT, "tool", "philosophy_works.json"), "philosophy_works.json"),
         (os.path.join(ROOT, "tool", "political_philosophy_works.json"), "political_philosophy_works.json"),
         (os.path.join(ROOT, "tool", "early_modern_works.json"), "early_modern_works.json"),
-        (os.path.join(ROOT, "tool", "commentary_works.json"), "commentary_works.json"),
-        (os.path.join(ROOT, "tool", "sermon_works.json"), "sermon_works.json"),
         (os.path.join(ROOT, "tool", "aristotle_works.json"), "aristotle_works.json"),
         (str(med_registry), "medieval_text_sources_2026-12-25.json"),
         (str(SUPPLEMENT), snapshot(SUPPLEMENT.read_bytes())),
@@ -898,8 +965,11 @@ translation had damaged them, with a list of all changes.
 
 ## Rights and attribution
 
-Every source record carries its licence and credit. Project Gutenberg e-texts are
-kept verbatim with their Project Gutenberg licence; BKV texts retain their source
+Every source record carries its licence and credit. Most Project Gutenberg e-texts are
+kept verbatim with their Project Gutenberg licence. The historical Indic PG batches
+retain the public-domain reading text and credits, remove the Project Gutenberg
+header/footer at explicit markers, normalize line endings, and preserve original
+Git blob hashes and edition scope in `audit/indic-pg-*.json`. BKV texts retain their source
 note; Vetera Novis transcriptions are used under their per-work PD/CC0/CC BY/CC
 BY-SA terms; Edition Deutscher Idealismus TEI is CC BY 4.0 with attribution to
 Giuliano Infantino and the respective edition/version. This repository is a

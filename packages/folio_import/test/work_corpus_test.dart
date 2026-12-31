@@ -7,6 +7,7 @@ import 'dart:isolate';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_import/src/mgh_contents.dart';
 import 'package:test/test.dart';
 
 void main() {
@@ -16,6 +17,69 @@ void main() {
       Uri.parse('package:folio_import/folio_import.dart'),
     );
     root = here!.resolve('../../../');
+  });
+
+  test('Islamicate authorities unite scripts without merging attributed authors', () async {
+    const ids = {'alcorpus', 'dcgas', 'hq-arabic', 'scta', 'arabic-wikisource', 'latin-wikisource'};
+    final sources = collections.where((c) => ids.contains(c.id));
+    final corpus = corpusOf(await corpusTexts(sources));
+    final farabi = corpus.authors.singleWhere((a) => a.author == 'Al-Farabi');
+    final rushd = corpus.authors.singleWhere((a) => a.author == 'Ibn Rushd');
+    for (final spelling in ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي']) {
+      expect(farabi.matchesName(spelling), isTrue);
+    }
+    for (final spelling in ['Ibn Rusd', 'Ibn Rušd', 'Averroes', 'ابن رشد', 'אבן רשד']) {
+      expect(rushd.matchesName(spelling), isTrue);
+    }
+    expect(
+      farabi.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll([
+        'hq-arabic.97152818',
+        'alcorpus-fara-int.ar',
+        'alcorpus-fara-int.la',
+        'dcgas.dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1',
+        'arabic-wikisource.farabi-huruf',
+        'latin-wikisource.alfarabi-de-intellectu',
+      ]),
+    );
+    expect(
+      rushd.works.expand((w) => w.variants).map((t) => t.id),
+      containsAll(['alcorpus-aver-lcan.la', 'scta.cnag1q', 'arabic-wikisource.ibn-rushd-fasl']),
+    );
+    expect(knownAuthor('Abū Muḥammad ʿAbdallāh Ibn Rušd'), isNot('Ibn Rushd'));
+    expect(knownAuthor('anonymous (perhaps al-Fārābī)'), isNot('Al-Farabi'));
+    final all = [for (final source in sources) ...await worksOf(source)];
+    final search = WorkSearchIndex(all);
+    for (final query in [
+      'Alfarabi',
+      'Ibn Rusd',
+      'Averroes',
+      'ابن رشد',
+      'De intellectu',
+      'Virtuous City',
+      'الفارابي',
+      'alcorpus-aver-mcanprio.ar',
+    ]) {
+      expect(
+        search.search(query).map((w) => w.id),
+        orderedEquals(worksWith(all, query).map((w) => w.id)),
+      );
+    }
+    for (final aliases in [
+      ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+      ['Ibn Rusd', 'Ibn Rušd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד', 'אבן רושד'],
+    ]) {
+      final expected = search.search(aliases.first).map((w) => w.row).toList();
+      expect(expected, isNotEmpty);
+      for (final alias in aliases) {
+        expect(search.search(alias).map((w) => w.row), orderedEquals(expected));
+        expect(worksWith(all, alias).map((w) => w.row), orderedEquals(expected));
+      }
+    }
+    expect(
+      search.search('Alfarabi Virtuous City').map((w) => w.id),
+      contains('hq-arabic.97152818'),
+    );
   });
 
   test('commentaries lead back to the work without becoming translations', () async {
@@ -36,6 +100,39 @@ void main() {
     }
   });
 
+  test('Greek commentaries lead to the primary work and do not become translations', () async {
+    const ids = {
+      'aristotle',
+      'plato',
+      'first1k',
+      'vetera-novis',
+      'vetera-novis-sa',
+      'vetera-commentaries-a',
+      'vetera-commentaries-b',
+    };
+    final corpus = corpusOf(await corpusTexts(collections.where((c) => ids.contains(c.id))));
+    final byId = {
+      for (final author in corpus.authors)
+        for (final work in author.works)
+          for (final text in work.variants) text.id: work,
+    };
+    final primary = byId['tlg0086.tlg002.reader-grc']!;
+    for (final id in [
+      'tlg4015.tlg008.1st1k-grc1',
+      'tlg2001.tlg040.1st1k-grc1',
+      'vetera-commentaries-b.philoponus-in-de-anima-grc',
+      'vetera-commentaries-a.philoponus-in-de-anima-en',
+    ]) {
+      expect(primary.relatedIds, contains(id));
+      expect(byId[id]!.relatedIds, contains('tlg0086.tlg002.reader-grc'));
+      expect(primary, isNot(same(byId[id])));
+    }
+    expect(
+      byId['tlg0059.tlg005.plato-grc']!.relatedIds,
+      contains('vetera-novis.proclus-in-platonis-cratylum'),
+    );
+  });
+
   test('the books of an edition, in order', () async {
     final corpus = corpusOf(await corpusTexts(collections));
     List<String> books(String id) => [
@@ -49,6 +146,31 @@ void main() {
     expect(books('latin-library.varro-frag'), isEmpty);
     expect(books('lacus-curtius.varro'), isEmpty);
     expect(books('pg57.hom-in-matthaeum-01'), hasLength(90));
+  });
+
+  test('the works in the collective volumes of the Monumenta are found by their names', () async {
+    final texts = await corpusTexts(collections), byId = {for (final t in texts) t.id: t};
+    final corpus = corpusOf(texts);
+    for (final MapEntry(key: id, value: works) in mghContents.entries) {
+      expect(byId, contains(id));
+      expect({for (final w in works) w.place}, hasLength(works.length), reason: id);
+      for (final w in works) {
+        expect(w.language, byId[id]!.language, reason: id);
+        if (w.work case final work?) expect(byId, contains(work));
+        // Else the list of what our texts have in common has it already.
+        final known = worksWithin[id] ?? const [];
+        expect(known.any((k) => w.work?.startsWith(k) ?? false), isFalse, reason: '$id ${w.work}');
+      }
+    }
+    WorkGroup<CorpusText> called(String author, String title) => corpus.authors
+        .singleWhere((a) => a.author == author)
+        .works
+        .singleWhere((w) => w.title == title);
+    final agnellus = called('Agnellus of Ravenna', 'Liber pontificalis ecclesiae Ravennatis');
+    expect(agnellus.placeIn('openmgh.bsb00000858'), '265');
+    // Lives of the same saint are other works, and one work can be in two volumes.
+    expect(called('Anonymous', 'Vita S. Lupi episcopi Trecensis').variants, hasLength(2));
+    expect(called('Adso of Montier-en-Der', 'Vita S. Frodoberti').variants, hasLength(2));
   });
 
   test('texts with a wrong number or title stand with their work', () async {
@@ -109,8 +231,13 @@ void main() {
           reason: '$id under $work',
         );
       }
-      // Its own work comes to these, unless it is one of them, and authors without a numbered one.
-      final places = {...?authorsWithin[id]?.values, ...?speakersWithin[id]?.values};
+      // Its own work comes to these, unless it is one of them, and authors without a numbered one,
+      // and what its table of contents has.
+      final places = {
+        ...?authorsWithin[id]?.values,
+        ...?speakersWithin[id]?.values,
+        for (final w in mghContents[id] ?? const <WorkWithin>[]) w.place,
+      };
       final others = under.where(
         (w) =>
             places.contains(w.placeIn(id)) &&
@@ -177,7 +304,10 @@ void main() {
     expect(ids('The Astronomer', 'Vita Ludovici Pii'), contains('openmgh.bsb00000712'));
     expect(
       corpus.authors.map((a) => a.author).toSet().intersection({
-        'Hincmarus Remensis', 'Liudprand of Cremona', 'Ruotger', 'Salvian of Marseille', //
+        'Hincmarus Remensis',
+        'Liudprand of Cremona',
+        'Ruotger',
+        'Salvian of Marseille', //
         'Theganus', 'Victor Vitensis',
       }),
       isEmpty,
@@ -197,7 +327,9 @@ void main() {
       expect(
         ids('Aristotle', 'Parts of Animals'),
         containsAll([
-          'alcorpus-aris-anim2.ar', 'alcorpus-aris-anim2.la', 'tlg0086.tlg030.1st1k-grc1', //
+          'alcorpus-aris-anim2.ar',
+          'alcorpus-aris-anim2.la',
+          'tlg0086.tlg030.1st1k-grc1', //
         ]),
       );
       // Called *On the Use of Breathing* there, but it is the book on the pulse.
@@ -221,8 +353,14 @@ void main() {
       expect(ids('Amerigo Vespucci', 'Mundus novus'), hasLength(2)); // Latin and German
       expect(
         authors.keys.toSet().intersection({
-          'Reichenau (collection)', 'Petrus Lombardus', 'Bernardus Claraevallensis', 'al-Ġazālī', //
-          'Claudius Ptolemaeus', 'Pseudo-Thomas', 'Lotario dei Segni', 'Vicentius Lerinensis',
+          'Reichenau (collection)',
+          'Petrus Lombardus',
+          'Bernardus Claraevallensis',
+          'al-Ġazālī', //
+          'Claudius Ptolemaeus',
+          'Pseudo-Thomas',
+          'Lotario dei Segni',
+          'Vicentius Lerinensis',
         }),
         isEmpty,
       );
@@ -230,6 +368,7 @@ void main() {
         ids("Qur'an", "Qur'an"),
         unorderedEquals([
           'bubenheim',
+          'eebo.quran-ross',
           'pickthall',
           'quran',
           'rodwell',
@@ -252,7 +391,11 @@ void main() {
       expect(worksWithin[id], containsAll(places.keys), reason: id);
       expect(
         {for (final w in works) ?w.placeIn(id)},
-        {...places.values, ...?authorsWithin[id]?.values},
+        {
+          ...places.values,
+          ...?authorsWithin[id]?.values,
+          for (final w in mghContents[id] ?? const <WorkWithin>[]) w.place,
+        },
         reason: '$id: each work knows its place',
       );
     });
@@ -315,6 +458,7 @@ void main() {
         final title = switch (id.split('.').first) {
           'tlg7000' => 'Epigram',
           'tlg0008' => 'Apud Athenaeum',
+          'phi1254' => 'Apud Gellium',
           _ => 'Fragmenta in catenis',
         };
         expect(works!.single.title, startsWith(title), reason: name);

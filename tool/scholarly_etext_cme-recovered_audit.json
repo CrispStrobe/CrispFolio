@@ -1,0 +1,905 @@
+{
+  "schema": 1,
+  "checked": "2026-12-30",
+  "scope": "Recovered public-domain Middle English historical editions; original reading divisions and separate grouped Ipomedon witnesses, with explicitly labelled adaptations and fragments; no reconstructed readings or independent critical collation.",
+  "editions": [
+    {
+      "id": "cme-destruction-of-troy-panton-donaldson",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "destruction-of-troy-panton-donaldson",
+      "title": "The Gest Hystoriale of the Destruction of Troy (Panton and Donaldson)",
+      "language": "enm",
+      "year": "1869–1874",
+      "edition": "Corpus of Middle English · historical edition 1869–1874",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Gest hystoriale of the destruction of Troy, ed. G. A. Panton and D. Donaldson, EETS OS 39, 56 (1869, 1874).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/ape7380.xml",
+      "cache": "ape7380.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/ape7380.xml",
+      "base_edition": "The \"Gest hystoriale\" of the destruction of Troy: an alliterative romance tr. from Guido de Colonna's \"Hystoria troiana.\" Now first ed. from the unique ms. in the Hunterian Museum, University of Glasgow, with introduction, notes, and a glossary, by ... Geo. A. Panton, and David Donaldson, esq. Colonne, Guido delle, 13th cent. Huchown, 14th cent. Benoît, de Sainte-More, 12th cent. Panton, George A. Donaldson, David. lxx, 586 p. 22 cm. London, Pub. for the Early English Text Society, by N. Trübner & Co., 1869-1874. Attributed by the editors to Huchown of the Awle Ryale. \"A translation, though not a close and continuous one,\" of Guido delle Colonne's Historia trojana, the original of which was the Roman de Troie of Benoît de Sainte-More. cf. Pref., p. viii, and Brit. mus. Catalogue of romances in the Dept. of mss., p. 35, 40.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2006 APE7380.0001.001 820.6 E13 no.39,56 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Gest hystoriale of the destruction of Troy, ed. G. A. Panton and D. Donaldson, EETS OS 39, 56 (1869, 1874).",
+      "notes": "Middle English alliterative adaptation of Guido delle Colonne; prologue and Books 1–36 as numbered by the edition; omit the editorial index; source ordering retained even where manuscript order differs. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ],
+        [
+          19
+        ],
+        [
+          20
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ],
+        [
+          26
+        ],
+        [
+          27
+        ],
+        [
+          28
+        ],
+        [
+          29
+        ],
+        [
+          30
+        ],
+        [
+          31
+        ],
+        [
+          32
+        ],
+        [
+          33
+        ],
+        [
+          34
+        ],
+        [
+          35
+        ],
+        [
+          36
+        ],
+        [
+          37
+        ]
+      ],
+      "source_bytes": 872726,
+      "source_sha256": "efda5429ea2946d598d8ae160330581fde3a58157b4b69fd1e89184f606b2990",
+      "bytes": 283282,
+      "sha256": "3b59276b9937959c9ba84255a5f98c471eaf4cd69f4b543177f99c73343a28e0",
+      "uncompressed_sha256": "983ba00ad2287509b805db5c944861d8c3dc3fde06893bd2aa300d96e0913f9e",
+      "body_units": 122644,
+      "path": "authors/anonymous/works/destruction-of-troy-panton-donaldson/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-hardyng-chronicle-ellis",
+      "provider": "cme",
+      "author_id": "john-hardyng",
+      "author": "John Hardyng",
+      "work": "hardyng-chronicle-ellis",
+      "title": "The Chronicle of John Hardyng (Ellis edition, verse readings)",
+      "language": "enm",
+      "year": "1812",
+      "edition": "Corpus of Middle English · historical edition 1812",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Chronicle of John Hardyng, ed. Henry Ellis (1812).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00023.xml",
+      "cache": "CME00023.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00023.xml",
+      "base_edition": "The chronicle of Iohn Hardyng. Containing an account of public transactions from the earliest period of English history to the beginning of the reign of King Edward the Fourth. Together with the continuation by Richard Grafton, to the thirty fourth year of King Henry the Eighth. The former part collated with two manuscripts of the author's own time; the last, with Grafton's duplicate edition. To which are added a biographical and literary preface, and an index, by Henry Ellis. Hardyng, John, 1378-1465? Ellis, Henry, 1777-1869, ed. Grafton, Richard, -1572? 2 p.l., xxi, 607, [71] p. plan. 31 x 25 cm. London, Printed for F. C. and J. Rivington [etc.] 1812. Includes reproduction of original t.-p. dated 1543. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00023 00309105 ABH6132 sdr-nyp.b146885375 sdr-hvd002908373 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Chronicle of John Hardyng, ed. Henry Ellis (1812).",
+      "notes": "Proem and verse chronicle, including bracketed variant sections in Ellis’s edition. The source does not contain a separate Grafton continuation in these reading divisions; no claim to a complete 1812 volume. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "source_bytes": 1080734,
+      "source_sha256": "663f924f6227c5df17625b9ff5e2de8516f193abd0a77240005e72feffb0df60",
+      "bytes": 315953,
+      "sha256": "0752eb6c2bbf210a53b90d738ba4160a5342fa300744821406bfe8897f79cd82",
+      "uncompressed_sha256": "df736948b0fc3b804656412a025137bc23ef771b49e118304445dc46ac752c97",
+      "body_units": 127046,
+      "path": "authors/john-hardyng/works/hardyng-chronicle-ellis/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-sir-perceval-of-galles-halliwell",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "sir-perceval-of-galles-halliwell",
+      "title": "Sir Perceval of Galles (Halliwell edition)",
+      "language": "enm",
+      "year": "1844",
+      "edition": "Corpus of Middle English · historical edition 1844",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00026.xml",
+      "cache": "CME00026.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00026.xml",
+      "base_edition": "The Thornton romances. The early English metrical romances of Perceval, Isumbras, Eglamour, and Degrevant. Selected from manuscripts at Lincoln and Cambridge. Ed. by James Orchard Halliwell. Halliwell-Phillipps, J. O. (James Orchard), 1820-1889, ed. Isumbras. Eglamour. Thornton, Robert, fl. 1440. comp. lvi, 312 p. 23 x 17 cm. London, Printed for the Camden society, by J. B. Nichols and son, 1844. \"Descriptions of the Cambridge and Lincoln manuscripts\": p. [xxv]-l. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00026 00587838 ACM9296 sdr-hvd001432411 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "notes": "Separate metrical romance in the 1844 Thornton Romances anthology; includes the source’s variant readings and closing rubric. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 299233,
+      "source_sha256": "07b81c46650df710abb843772d625605d6000a345f68f73b460c90c43b809a75",
+      "bytes": 31368,
+      "sha256": "481b63a24b51379d54115918983533daad6e927b7d5a53f7f97097239f318adb",
+      "uncompressed_sha256": "39174fc4d420a671748f572b342098ca944a89e6959e6da5132605ff414efad3",
+      "body_units": 12692,
+      "path": "authors/anonymous/works/sir-perceval-of-galles-halliwell/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-sir-isumbras-halliwell",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "sir-isumbras-halliwell",
+      "title": "Sir Isumbras (Halliwell edition)",
+      "language": "enm",
+      "year": "1844",
+      "edition": "Corpus of Middle English · historical edition 1844",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00026.xml",
+      "cache": "CME00026.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00026.xml",
+      "base_edition": "The Thornton romances. The early English metrical romances of Perceval, Isumbras, Eglamour, and Degrevant. Selected from manuscripts at Lincoln and Cambridge. Ed. by James Orchard Halliwell. Halliwell-Phillipps, J. O. (James Orchard), 1820-1889, ed. Isumbras. Eglamour. Thornton, Robert, fl. 1440. comp. lvi, 312 p. 23 x 17 cm. London, Printed for the Camden society, by J. B. Nichols and son, 1844. \"Descriptions of the Cambridge and Lincoln manuscripts\": p. [xxv]-l. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00026 00587838 ACM9296 sdr-hvd001432411 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "notes": "Separate metrical romance in the 1844 Thornton Romances anthology; includes the source’s variant readings and closing rubric. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          1
+        ]
+      ],
+      "source_bytes": 299233,
+      "source_sha256": "07b81c46650df710abb843772d625605d6000a345f68f73b460c90c43b809a75",
+      "bytes": 14648,
+      "sha256": "1ce5813236b09f447e90950dfc61989c090aa2edb12828d53dd8085470f4443e",
+      "uncompressed_sha256": "00594ef23fdfa4daf583e2047d2564d32229c7964f1ae37a64bff37c399373de",
+      "body_units": 5169,
+      "path": "authors/anonymous/works/sir-isumbras-halliwell/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-sir-eglamour-of-artois-halliwell",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "sir-eglamour-of-artois-halliwell",
+      "title": "Sir Eglamour of Artois (Halliwell edition)",
+      "language": "enm",
+      "year": "1844",
+      "edition": "Corpus of Middle English · historical edition 1844",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00026.xml",
+      "cache": "CME00026.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00026.xml",
+      "base_edition": "The Thornton romances. The early English metrical romances of Perceval, Isumbras, Eglamour, and Degrevant. Selected from manuscripts at Lincoln and Cambridge. Ed. by James Orchard Halliwell. Halliwell-Phillipps, J. O. (James Orchard), 1820-1889, ed. Isumbras. Eglamour. Thornton, Robert, fl. 1440. comp. lvi, 312 p. 23 x 17 cm. London, Printed for the Camden society, by J. B. Nichols and son, 1844. \"Descriptions of the Cambridge and Lincoln manuscripts\": p. [xxv]-l. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00026 00587838 ACM9296 sdr-hvd001432411 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "notes": "Separate metrical romance in the 1844 Thornton Romances anthology; includes the source’s variant readings and closing rubric. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          2
+        ]
+      ],
+      "source_bytes": 299233,
+      "source_sha256": "07b81c46650df710abb843772d625605d6000a345f68f73b460c90c43b809a75",
+      "bytes": 21762,
+      "sha256": "6242677a729f11b318d5d847d5f3b5e142c0ef294ecc5c7e3341c4dd318a944b",
+      "uncompressed_sha256": "9809b04aae581c838c76c0a43f4fd574fe83423ac1fde7327d37c07f39149ffa",
+      "body_units": 8549,
+      "path": "authors/anonymous/works/sir-eglamour-of-artois-halliwell/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-sir-degrevant-halliwell",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "sir-degrevant-halliwell",
+      "title": "Sir Degrevant (Halliwell edition)",
+      "language": "enm",
+      "year": "1844",
+      "edition": "Corpus of Middle English · historical edition 1844",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00026.xml",
+      "cache": "CME00026.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00026.xml",
+      "base_edition": "The Thornton romances. The early English metrical romances of Perceval, Isumbras, Eglamour, and Degrevant. Selected from manuscripts at Lincoln and Cambridge. Ed. by James Orchard Halliwell. Halliwell-Phillipps, J. O. (James Orchard), 1820-1889, ed. Isumbras. Eglamour. Thornton, Robert, fl. 1440. comp. lvi, 312 p. 23 x 17 cm. London, Printed for the Camden society, by J. B. Nichols and son, 1844. \"Descriptions of the Cambridge and Lincoln manuscripts\": p. [xxv]-l. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00026 00587838 ACM9296 sdr-hvd001432411 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Thornton Romances, ed. James Orchard Halliwell (1844).",
+      "notes": "Separate metrical romance in the 1844 Thornton Romances anthology; includes the source’s variant readings and closing rubric. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          3
+        ]
+      ],
+      "source_bytes": 299233,
+      "source_sha256": "07b81c46650df710abb843772d625605d6000a345f68f73b460c90c43b809a75",
+      "bytes": 27785,
+      "sha256": "2a9a8375af094a9ed2254960d418b61b15c680b16af7b1e905233513f2c5ddf2",
+      "uncompressed_sha256": "3fce8293e06572824a57dc8d842481f05e2825a8ec848bbd379922a540cba557",
+      "body_units": 9705,
+      "path": "authors/anonymous/works/sir-degrevant-halliwell/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-wrights-chaste-wife-furnivall",
+      "provider": "cme",
+      "author_id": "adam-of-cobsam",
+      "author": "Adam of Cobsam",
+      "work": "wrights-chaste-wife-furnivall",
+      "title": "The Wright’s Chaste Wife (Furnivall edition)",
+      "language": "enm",
+      "year": "1875",
+      "edition": "Corpus of Middle English · historical edition 1875",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Wright’s Chaste Wife, ed. F. J. Furnivall (1875).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00054.xml",
+      "cache": "CME00054.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00054.xml",
+      "base_edition": "The wright's chaste wife : or \"A fable of a wryght that was maryde to a pore wydows dowtre the whiche wydow havyng noo good to geve with her gave as for a precyous Johelle to hym a Rose garlond the whyche she affermyd wold never fade while she kept truly her wedlok.\" : a merry tale / by Adam of Cobsam from a ms. in the library of the Archbishop of Canterbury, at Lambeth, about 1462 A.D. ; copied and edited by Frederick J. Furnivall. Adam, of Cobsam, active approximately 1462. Furnivall, Frederick James, 1825-1910. Clouston, W. A. (William Alexander), 1843-1896. Lambeth Palace Library. Manuscript. no. 306. 2nd ed., rev., 1869 viii, 28 p. ; 23 cm. London : Published for the Early English Text Society by N. Trübner, 1865 [i.e. 1869] Early English Text Society (Series). Original series, nos. 12, 84. \"Women,\" a poem from the same manuscript: p. 25-26. Note concerning source: \"Wright's chaste wife\": 1 leaf appended to The Babees book, ed. by F. J. Furnivall, 1868. (Original series, no. 32) Accompanied by \"Additional analogues of 'The wright's chaste wife' / by W. A. Clouston.\" (p. 25-39) (Original series, no. 84)",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00054 02646965 ANZ4597 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The Wright’s Chaste Wife, ed. F. J. Furnivall (1875).",
+      "notes": "Lambeth MS 306, historical reading with the edition’s explanatory marginal and inline notes. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 55003,
+      "source_sha256": "7c59e8ad8ae129c47b70862800bb29f427ba128c1876a6966ebd0ce33314e447",
+      "bytes": 16288,
+      "sha256": "cebffa7a6b262c7b17163ac9785eaae4142a4fc7f428d9d3c8092b2a39f06a48",
+      "uncompressed_sha256": "833eb3ac2149c1174c5d2d4e3d30953013d08d71cfcb64eb4b2a5c271f6b5a60",
+      "body_units": 5711,
+      "path": "authors/adam-of-cobsam/works/wrights-chaste-wife-furnivall/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-arthour-and-merlin-auchinleck-kolbing",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "arthour-and-merlin-auchinleck-kolbing",
+      "title": "Arthour and Merlin (Auchinleck; Kölbing edition)",
+      "language": "enm",
+      "year": "1890",
+      "edition": "Corpus of Middle English · historical edition 1890",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Arthour and Merlin, ed. Eugen Kölbing (1890).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00133.xml",
+      "cache": "CME00133.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00133.xml",
+      "base_edition": "Arthour and Merlin, nach der Auchinleck-hs. Nebst zwei beilagen / hrsg. von Eugen Kölbing. Arthour and Merlin. clxxxix, [1], 503, [1] p. 20 cm. Leipzig, O.R. Reisland, 1890. Zur geschichte der Merlinsage in England.--Arthour and Merlin.--Die jüngere version.--Merlin von Lonelich the Skinner.--Anmerkungen.--Register.--Glossar.--Nachträge und besserungen. Mode of access: Internet.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00133 13206666 sdr-zephir100370353 sdr-hvd001434739 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Arthour and Merlin, ed. Eugen Kölbing (1890).",
+      "notes": "Auchinleck version only; younger versions and editorial supplements excluded. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 856760,
+      "source_sha256": "b5ac5a5fbd7f9d8348d61d118f9a8c455dd6ba9d22632845d6c42956b59ae7a0",
+      "bytes": 146744,
+      "sha256": "a4e171e4502ba74f0165fae217b706044c61a18e1332b2d2aa052050973838a7",
+      "uncompressed_sha256": "66e3b292df8d3db162016d87646271ddc503b583243d49d7d744175ab20f2784",
+      "body_units": 61572,
+      "path": "authors/anonymous/works/arthour-and-merlin-auchinleck-kolbing/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-ipomadon-kolbing",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "ipomadon-kolbing",
+      "title": "Ipomadon (Kölbing’s first metrical version)",
+      "language": "enm",
+      "year": "1889",
+      "edition": "Corpus of Middle English · historical edition 1889",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00025.xml",
+      "cache": "CME00025.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00025.xml",
+      "base_edition": "Ipomedon in drei englischen bearbeitungen / hrsg. von Eugen Kölbing. Ipomedon. English (Middle English) Hue, de Rotelande, active 1170-1190. Kölbing, Eugen, 1846-1899. clxxxi, 484 p. 20 cm. Breslau, W. Koebner, 1889. Contains the metrical versions \"Ipomadon,\" the \"Lyfe of Ipomydon,\" and the prose \"Ipomedon,\" middle English versions of Hue de Rotelande's Hippomédon.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00025 00480287 ACA9850 sdr-umn002246177 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "notes": "First metrical adaptation of Hue de Rotelande’s Anglo-Norman romance. Separate GROUP/TEXT witness; front matter excluded. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "group_path": "EEBO/GROUP",
+      "group_index": 0,
+      "source_bytes": 1098879,
+      "source_sha256": "a0326e31493efce98ba0482df13dbaa77750994380ee5ad42ad23db2ab0d913e",
+      "bytes": 191332,
+      "sha256": "17f937778c6d287b91ef7280642d88950cae4cb2709a0442c89d3139298ee6fe",
+      "uncompressed_sha256": "12497e93312d784baad942b184454dfc0069eb168a33f65b380e09b176da102c",
+      "body_units": 69042,
+      "path": "authors/anonymous/works/ipomadon-kolbing/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-lyfe-of-ipomydon-kolbing",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "lyfe-of-ipomydon-kolbing",
+      "title": "The Lyfe of Ipomydon (Kölbing’s second metrical version)",
+      "language": "enm",
+      "year": "1889",
+      "edition": "Corpus of Middle English · historical edition 1889",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00025.xml",
+      "cache": "CME00025.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00025.xml",
+      "base_edition": "Ipomedon in drei englischen bearbeitungen / hrsg. von Eugen Kölbing. Ipomedon. English (Middle English) Hue, de Rotelande, active 1170-1190. Kölbing, Eugen, 1846-1899. clxxxi, 484 p. 20 cm. Breslau, W. Koebner, 1889. Contains the metrical versions \"Ipomadon,\" the \"Lyfe of Ipomydon,\" and the prose \"Ipomedon,\" middle English versions of Hue de Rotelande's Hippomédon.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00025 00480287 ACA9850 sdr-umn002246177 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "notes": "Second metrical adaptation of Hue de Rotelande’s Anglo-Norman romance. Separate GROUP/TEXT witness; front matter excluded. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "group_path": "EEBO/GROUP",
+      "group_index": 1,
+      "source_bytes": 1098879,
+      "source_sha256": "a0326e31493efce98ba0482df13dbaa77750994380ee5ad42ad23db2ab0d913e",
+      "bytes": 44914,
+      "sha256": "d62cac5351431627f6a6ebb5c2d235c4d9cc8a5c3a709f109399abecbf62b69d",
+      "uncompressed_sha256": "b942d8261bf94abc20ae638fccf88efc28fd9374353f8562211168338b25cc0d",
+      "body_units": 16957,
+      "path": "authors/anonymous/works/lyfe-of-ipomydon-kolbing/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-ipomedon-prose-kolbing",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "ipomedon-prose-kolbing",
+      "title": "Ipomedon (Kölbing’s incomplete prose version)",
+      "language": "enm",
+      "year": "1889",
+      "edition": "Corpus of Middle English · historical edition 1889",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00025.xml",
+      "cache": "CME00025.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00025.xml",
+      "base_edition": "Ipomedon in drei englischen bearbeitungen / hrsg. von Eugen Kölbing. Ipomedon. English (Middle English) Hue, de Rotelande, active 1170-1190. Kölbing, Eugen, 1846-1899. clxxxi, 484 p. 20 cm. Breslau, W. Koebner, 1889. Contains the metrical versions \"Ipomadon,\" the \"Lyfe of Ipomydon,\" and the prose \"Ipomedon,\" middle English versions of Hue de Rotelande's Hippomédon.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00025 00480287 ACA9850 sdr-umn002246177 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Ipomedon in drei englischen bearbeitungen, ed. Eugen Kölbing (1889).",
+      "notes": "Incomplete prose adaptation of Hue de Rotelande’s Anglo-Norman romance. Separate GROUP/TEXT witness; front matter excluded. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "group_path": "EEBO/GROUP",
+      "group_index": 2,
+      "source_bytes": 1098879,
+      "source_sha256": "a0326e31493efce98ba0482df13dbaa77750994380ee5ad42ad23db2ab0d913e",
+      "bytes": 42068,
+      "sha256": "305569bc45be9a57da58d7a0453d17557637f5d86de41b5a614c81a7d67ea596",
+      "uncompressed_sha256": "56dac3d7da5f6c18d53ceca47d1e5d398d2f36f9e60118c9b86c428d02b6e2d0",
+      "body_units": 20984,
+      "path": "authors/anonymous/works/ipomedon-prose-kolbing/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-three-kings-sons-furnivall",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "three-kings-sons-furnivall",
+      "title": "The Three Kings’ Sons (Furnivall edition)",
+      "language": "enm",
+      "year": "1895",
+      "edition": "Corpus of Middle English · historical edition 1895",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The Three Kings’s sons, ed. F. J. Furnivall, EETS ES 67 (1895).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/ThreeKSon.xml",
+      "cache": "ThreeKSon.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/ThreeKSon.xml",
+      "base_edition": "The Three Kings' Sons. Part I. The Text London Early English Text Society Kegan Paul, Trench, Trübner ;& Co. Paternoster House, Charing Cross Road 1895 Early English Text Society (Series). Extra Series no. 67 Call no.: 820.6 E13e no.67 Derived from: MS Harleian 326",
+      "publication_statement": "University of Michigan Humanities Text Initiative Ann Arbor, Mich. ThreeKSon The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu). 1997",
+      "catalogue_citation": "The Three Kings’s sons, ed. F. J. Furnivall, EETS ES 67 (1895).",
+      "notes": "Prose romance from Harleian 326, all numbered source reading sections; leading standalone editorial heading excluded. Closing source scribal additions retained. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          1
+        ],
+        [
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ],
+        [
+          8
+        ],
+        [
+          9
+        ],
+        [
+          10
+        ],
+        [
+          11
+        ],
+        [
+          12
+        ],
+        [
+          13
+        ],
+        [
+          14
+        ],
+        [
+          15
+        ],
+        [
+          16
+        ],
+        [
+          17
+        ],
+        [
+          18
+        ],
+        [
+          19
+        ],
+        [
+          20
+        ],
+        [
+          21
+        ],
+        [
+          22
+        ],
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          25
+        ],
+        [
+          26
+        ],
+        [
+          27
+        ],
+        [
+          28
+        ],
+        [
+          29
+        ],
+        [
+          30
+        ],
+        [
+          31
+        ],
+        [
+          32
+        ],
+        [
+          33
+        ],
+        [
+          34
+        ],
+        [
+          35
+        ],
+        [
+          36
+        ],
+        [
+          37
+        ],
+        [
+          38
+        ],
+        [
+          39
+        ],
+        [
+          40
+        ],
+        [
+          41
+        ],
+        [
+          42
+        ],
+        [
+          43
+        ],
+        [
+          44
+        ],
+        [
+          45
+        ]
+      ],
+      "source_bytes": 567577,
+      "source_sha256": "62e281c1aa766d02cb72e60bb2af284673230841fd27ea06c7f4f17c51170d7c",
+      "bytes": 182081,
+      "sha256": "c6b33bbfab4679b3ab76e5274a3868bc8976ceaa0b815595ba6644d998b66e19",
+      "uncompressed_sha256": "40a4cee580f61818e33e9c13f353e1b5e1230961f9149bc57d844e78d210cff2",
+      "body_units": 107368,
+      "path": "authors/anonymous/works/three-kings-sons-furnivall/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-talk-of-ten-wives-furnivall",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "talk-of-ten-wives-furnivall",
+      "title": "A Talk of Ten Wives on Their Husbands’ Ware",
+      "language": "enm",
+      "year": "1871",
+      "edition": "Corpus of Middle English · historical edition 1871",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; A talk of ten wives on their husbands’ ware, ed. F. J. Furnivall (1871), pp. 29–33.",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/tenwives.xml",
+      "cache": "tenwives.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/tenwives.xml",
+      "base_edition": "A talk of ten wives on their husbands' ware [in] Jyl of Breyntford's testament ... and other short pieces / ed. by Frederick J. Furnivall, p. 29-33. 5 p. of 44 Printed for Private Circulation by Taylor and Co. London 1871 Transcribed from Aberystwyth, National Library of Wales, MS Brogyntyn 2.1 (olim Porkington 10).",
+      "publication_statement": "University of Michigan, Digital Library Production Service Ann Arbor, Michigan 2003 AEH6189 tenwives 1852 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "A talk of ten wives on their husbands’ ware, ed. F. J. Furnivall (1871), pp. 29–33.",
+      "notes": "Separate satirical poem from Brogyntyn 2.1, formerly Porkington 10. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 11815,
+      "source_sha256": "b97aeb99eab5492c3832f4b57adc862ded345045da7e67ba069a3fa179e4e915",
+      "bytes": 3974,
+      "sha256": "c6ac4d0e32305551d015b5fa21fd38997807a10db76b0b9d3e39cfdfe8435140",
+      "uncompressed_sha256": "b3d866bb0e3c39759537b03832718d91f4152e4032c876ce8e0c7c653cdb3c6d",
+      "body_units": 956,
+      "path": "authors/anonymous/works/talk-of-ten-wives-furnivall/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-eye-and-heart-hammond",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "eye-and-heart-hammond",
+      "title": "The Eye and the Heart (Longleat 258; Hammond)",
+      "language": "enm",
+      "year": "1911",
+      "edition": "Corpus of Middle English · historical edition 1911",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The eye and the heart, ed. Eleanor Prescott Hammond, Anglia 34 (1911).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00095.xml",
+      "cache": "CME00095.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00095.xml",
+      "base_edition": "Anglia : zeitschrift für Englische philologie / ed. Eugen Einenkel. Vol. 34, p. [235]-265. [31] p. ; 24 cm. Halle a. S. Max Niemeyer 1911 Title from email of 2000-03-08 ; description based on email note. Corpus of Middle English. \"Eleanor Prescott Hammond.\"--Editor, p. 265.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00095 04078775 BAV4379 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The eye and the heart, ed. Eleanor Prescott Hammond, Anglia 34 (1911).",
+      "notes": "Middle English translation/adaptation from the French as described by the editor; poem division only, excluding introduction and afterword. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          1
+        ]
+      ],
+      "source_bytes": 68333,
+      "source_sha256": "a2bd93040e470a0dede6fde5609ed86d033963f0185fdb31780f1537f136582a",
+      "bytes": 18768,
+      "sha256": "f113c14b80562e2febf4f1deb39e793b13d77f788c8ea9f92119e4d519ec6f0f",
+      "uncompressed_sha256": "05aa98eae78aaa2a25f3d102c1c0e706a42a34a7648dd15f80c67248f0f6439e",
+      "body_units": 7241,
+      "path": "authors/anonymous/works/eye-and-heart-hammond/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-magnificencia-ecclesie-maccracken",
+      "provider": "cme",
+      "author_id": "anonymous",
+      "author": "Anonymous",
+      "work": "magnificencia-ecclesie-maccracken",
+      "title": "Magnificencia Ecclesie (MacCracken edition)",
+      "language": "enm",
+      "year": "1909",
+      "edition": "Corpus of Middle English · historical edition 1909",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Magnificencia ecclesie, ed. H. N. MacCracken, PMLA 24 (1909).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00067.xml",
+      "cache": "CME00067.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00067.xml",
+      "base_edition": "Publications of the Modern Language Association of America / ed. Charles H. Grandgent. Vol. 24, p. 687-698. [12] p. ; 25 cm. Baltimore, MD The Association 1909 Title from email of 2000-03-08 ; description based on email note. Corpus of Middle English. \"Henry Noble MacCracken.\"--Editor, p. 698.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00067 04074230 BAU9468 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Magnificencia ecclesie, ed. H. N. MacCracken, PMLA 24 (1909).",
+      "notes": "Anonymous historical translation from Latin, Trinity MS R.3.21; poem only, excluding introduction. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          1
+        ]
+      ],
+      "source_bytes": 38944,
+      "source_sha256": "77204c5b348505458ed025485bb78ab6a07ba1706f7071b2df8ea49a2eab4ebb",
+      "bytes": 10135,
+      "sha256": "1966662c80bd5576d182e030f0e459d38840e4b209274e40684523cd05f85179",
+      "uncompressed_sha256": "361801a112fef56c9b74f0acab6b671ab880ff4f27b75fc4e8abd4ffb038c6ae",
+      "body_units": 3539,
+      "path": "authors/anonymous/works/magnificencia-ecclesie-maccracken/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-life-of-st-george-hammond",
+      "provider": "cme",
+      "author_id": "john-lydgate",
+      "author": "John Lydgate",
+      "work": "life-of-st-george-hammond",
+      "title": "Life of St George (Bodley 686; Hammond)",
+      "language": "enm",
+      "year": "1910–1911",
+      "edition": "Corpus of Middle English · historical edition 1910–1911",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Two tapestry poems by Lydgate, ed. E. P. Hammond, Englische Studien 43 (1910–1911).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00085.xml",
+      "cache": "CME00085.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00085.xml",
+      "base_edition": "Englische studien : Vol. 43, p. [10]-26. [17] p. ; 23 cm. Leipzig O. R. Reisland 1910-1911 Title from email of 2000-03-08 ; description based on email note. Corpus of Middle English. \"Eleanor Prescott Hammond\"--Editor, p. 26.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00085 04078058 BAV3573 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Two tapestry poems by Lydgate, ed. E. P. Hammond, Englische Studien 43 (1910–1911).",
+      "notes": "Separate poem in Hammond’s edition; separately headed editorial commentary excluded. Source rubrics retained. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 36100,
+      "source_sha256": "dd59d71ec2097b968a193613fd89ecafa0eebfd4dd0350d094531c2ef05b1c17",
+      "bytes": 8193,
+      "sha256": "4f49ca1730c48abdf3a7888aee58710f0f5bb686a337d88abc925e5094d3921c",
+      "uncompressed_sha256": "4e492e504b06cf246c508c61d66c9ffe5d401923cab8c12235fb451a61a978d0",
+      "body_units": 2261,
+      "path": "authors/john-lydgate/works/life-of-st-george-hammond/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-falls-of-seven-princes-hammond",
+      "provider": "cme",
+      "author_id": "john-lydgate",
+      "author": "John Lydgate",
+      "work": "falls-of-seven-princes-hammond",
+      "title": "Falls of Seven Princes (Trinity R.3.20; Hammond)",
+      "language": "enm",
+      "year": "1910–1911",
+      "edition": "Corpus of Middle English · historical edition 1910–1911",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; Two tapestry poems by Lydgate, ed. E. P. Hammond, Englische Studien 43 (1910–1911).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00085.xml",
+      "cache": "CME00085.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00085.xml",
+      "base_edition": "Englische studien : Vol. 43, p. [10]-26. [17] p. ; 23 cm. Leipzig O. R. Reisland 1910-1911 Title from email of 2000-03-08 ; description based on email note. Corpus of Middle English. \"Eleanor Prescott Hammond\"--Editor, p. 26.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00085 04078058 BAV3573 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "Two tapestry poems by Lydgate, ed. E. P. Hammond, Englische Studien 43 (1910–1911).",
+      "notes": "Separate poem in Hammond’s edition; separately headed editorial commentary excluded. Source rubrics retained. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          2
+        ]
+      ],
+      "source_bytes": 36100,
+      "source_sha256": "dd59d71ec2097b968a193613fd89ecafa0eebfd4dd0350d094531c2ef05b1c17",
+      "bytes": 3387,
+      "sha256": "5cf4b4acae19eb04cd928a7f84fda0a6320b8964fb5a5561d77f1bd77648fd26",
+      "uncompressed_sha256": "4f36f0489036ce812d02fc0398d9a9135388c1547a0714962d20dc85c8787c08",
+      "body_units": 517,
+      "path": "authors/john-lydgate/works/falls-of-seven-princes-hammond/cme/enm-tei.xml.gz"
+    },
+    {
+      "id": "cme-complaint-of-god-and-answer-of-man-borgstrom",
+      "provider": "cme",
+      "author_id": "william-lichfield",
+      "author": "William Lichfield",
+      "work": "complaint-of-god-and-answer-of-man-borgstrom",
+      "title": "The Complaint of God to Sinful Man and the Answer of Man (Borgström)",
+      "language": "enm",
+      "year": "1911",
+      "edition": "Corpus of Middle English · historical edition 1911",
+      "licence": "LicenseRef-Public-Domain",
+      "quality": "historical-edition-transcription",
+      "credit": "University of Michigan Library, Corpus of Middle English; The complaint of God to sinful man and the answer of man, ed. E. Borgström, Anglia 34 (1911).",
+      "edition_url": "https://www.medictionary.info/pages/CME_with_URLs.html",
+      "url": "https://www.medictionary.info/texts/CME00089.xml",
+      "cache": "CME00089.xml",
+      "rights_uri": "https://creativecommons.org/publicdomain/mark/1.0/",
+      "rights_evidence": "https://www.medictionary.info/texts/CME00089.xml",
+      "base_edition": "Anglia : zeitschrift für Englische philologie / ed. Eugen Einenkel. Vol. 34, p. [498]-525. [28] p. ; 24 cm. Halle a. S. Max Niemeyer 1911 Title from email of 2000-03-08 ; description based on email note. Corpus of Middle English. \"Edv. Borgström.\"--Editor, p. 525.",
+      "publication_statement": "University of Michigan Library Ann Arbor, Michigan 2018 CME00089 04078754 BAV4358 The University of Michigan Library provides access to these materials in furtherance of its educational and research mission. This work has been identified as being in the public domain, free of known restrictions under copyright law, including all related and neighboring rights. You may copy, modify, distribute and perform the work, even for commercial purposes, all without asking permission. If you have questions about the collection, please contact Digital Content and Collections (mec-info@umich.edu). If you have concerns about the inclusion of an item in this collection, please contact Library Information Technology (LibraryIT-info@umich.edu).",
+      "catalogue_citation": "The complaint of God to sinful man and the answer of man, ed. E. Borgström, Anglia 34 (1911).",
+      "notes": "Historical verse reading including both sections as transcribed. Source division characters, page markers, quotations and inline historical editorial notes retained; not independently collated.",
+      "decision": "publish-tier-a",
+      "reading_paths": [
+        [
+          0
+        ]
+      ],
+      "source_bytes": 41777,
+      "source_sha256": "b6d8850aa518ac3ade968876f846e7eb4c20dbcc470bde70ccf56bfe99c4d871",
+      "bytes": 12771,
+      "sha256": "c6afca358fd6f2ae8edf3358b13f21b98edf778767365a60bb12098916ede3e1",
+      "uncompressed_sha256": "fbe29d6b5f5035bcec5efa830cc2bd2b66d78dc039fab457eee3d54815bb755d",
+      "body_units": 4264,
+      "path": "authors/william-lichfield/works/complaint-of-god-and-answer-of-man-borgstrom/cme/enm-tei.xml.gz"
+    }
+  ],
+  "held": []
+}

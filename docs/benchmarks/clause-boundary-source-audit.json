@@ -1,0 +1,532 @@
+{
+  "dev": {
+    "manifestSha256": "810e28e9595bd255b18d349ecfc0e5b3c6600c0d3d3b43d5a8da248ddcd84d63",
+    "unitsSha256": "d8ff6fe568233d8cbdf2948c8d2fae56a6666b436fe299ac9c917a81cf9fa2a2",
+    "uniqueWindows": 1283,
+    "reusedVerifiedVectors": 373,
+    "newVectors": 910,
+    "panels": {
+      "mat20": {
+        "source": "Previously scored boundary-bridge development/qualification",
+        "crossEdges": [
+          [
+            "4",
+            "5"
+          ]
+        ]
+      },
+      "act24": {
+        "source": "Previously scored boundary-bridge development/qualification",
+        "crossEdges": [
+          [
+            "18",
+            "19"
+          ]
+        ]
+      },
+      "rom3": {
+        "source": "Previously scored boundary-bridge development/qualification",
+        "crossEdges": [
+          [
+            "25",
+            "26"
+          ]
+        ]
+      },
+      "rom7": {
+        "source": "Previously scored boundary-bridge development/qualification",
+        "crossEdges": [
+          [
+            "9",
+            "10"
+          ]
+        ]
+      },
+      "2co10": {
+        "source": "Previously scored boundary-bridge development/qualification",
+        "crossEdges": [
+          [
+            "5",
+            "4"
+          ]
+        ]
+      },
+      "bible-job16": {
+        "source": "Previously scored 1:2 verse subdivisions; not a new held-out split"
+      },
+      "bible-num20": {
+        "source": "Previously scored 1:2 verse subdivisions; not a new held-out split"
+      },
+      "bible-amos6": {
+        "source": "Previously scored 1:2 verse subdivisions; not a new held-out split"
+      }
+    }
+  },
+  "fresh": {
+    "manifestSha256": "d96d0a6ccd790c58d7ac0065e3005bf21875081dfbfbe24d19b610efe371455f",
+    "unitsSha256": "cfcd47951fea9d97f18738d09c41653f4863a054995addffe59b4bf02f763de9",
+    "uniqueWindows": 973,
+    "reusedVerifiedVectors": 0,
+    "newVectors": 973,
+    "panels": {
+      "mat15": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "MAT 15:4\u20138",
+        "referenceEdges": [
+          [
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "5",
+            "6"
+          ],
+          [
+            "6",
+            "6"
+          ],
+          [
+            "7",
+            "7"
+          ],
+          [
+            "8",
+            "8"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "5",
+            "6"
+          ]
+        ],
+        "reason": "The instruction about honoring parents ends Arabic 5 and starts Latin 6.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "luk1": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "LUK 1:72\u201376",
+        "referenceEdges": [
+          [
+            "72",
+            "72"
+          ],
+          [
+            "73",
+            "73"
+          ],
+          [
+            "74",
+            "73"
+          ],
+          [
+            "74",
+            "74"
+          ],
+          [
+            "75",
+            "75"
+          ],
+          [
+            "76",
+            "76"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "74",
+            "73"
+          ]
+        ],
+        "reason": "The grant to us begins Arabic 74 and ends Latin 73.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "luk6": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "LUK 6:16\u201320",
+        "referenceEdges": [
+          [
+            "16",
+            "16"
+          ],
+          [
+            "17",
+            "17"
+          ],
+          [
+            "17",
+            "18"
+          ],
+          [
+            "18",
+            "18"
+          ],
+          [
+            "19",
+            "19"
+          ],
+          [
+            "20",
+            "20"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "17",
+            "18"
+          ]
+        ],
+        "reason": "Hearing and healing are at Arabic 17's end and Latin 18's start.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "act2": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "ACT 2:9\u201313",
+        "referenceEdges": [
+          [
+            "9",
+            "9"
+          ],
+          [
+            "10",
+            "10"
+          ],
+          [
+            "10",
+            "11"
+          ],
+          [
+            "11",
+            "11"
+          ],
+          [
+            "12",
+            "12"
+          ],
+          [
+            "13",
+            "13"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "10",
+            "11"
+          ]
+        ],
+        "reason": "Jews and proselytes end Arabic 10 and start Latin 11.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "act3": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "ACT 3:18\u201322",
+        "referenceEdges": [
+          [
+            "18",
+            "18"
+          ],
+          [
+            "19",
+            "19"
+          ],
+          [
+            "19",
+            "20"
+          ],
+          [
+            "20",
+            "20"
+          ],
+          [
+            "21",
+            "21"
+          ],
+          [
+            "22",
+            "22"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "19",
+            "20"
+          ]
+        ],
+        "reason": "Times of refreshing end Arabic 19 and start Latin 20.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "act5": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "ACT 5:38\u201342",
+        "referenceEdges": [
+          [
+            "38",
+            "38"
+          ],
+          [
+            "39",
+            "39"
+          ],
+          [
+            "40",
+            "39"
+          ],
+          [
+            "40",
+            "40"
+          ],
+          [
+            "41",
+            "41"
+          ],
+          [
+            "42",
+            "42"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "40",
+            "39"
+          ]
+        ],
+        "reason": "The council's agreement starts Arabic 40 and ends Latin 39.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "act13": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "ACT 13:37\u201341",
+        "referenceEdges": [
+          [
+            "37",
+            "37"
+          ],
+          [
+            "38",
+            "38"
+          ],
+          [
+            "39",
+            "38"
+          ],
+          [
+            "39",
+            "39"
+          ],
+          [
+            "40",
+            "40"
+          ],
+          [
+            "41",
+            "41"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "39",
+            "38"
+          ]
+        ],
+        "reason": "Justification from the law of Moses is part of Arabic 39 and Latin 38.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "rom9": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "ROM 9:10\u201314",
+        "referenceEdges": [
+          [
+            "10",
+            "10"
+          ],
+          [
+            "11",
+            "11"
+          ],
+          [
+            "11",
+            "12"
+          ],
+          [
+            "12",
+            "12"
+          ],
+          [
+            "13",
+            "13"
+          ],
+          [
+            "14",
+            "14"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "11",
+            "12"
+          ]
+        ],
+        "reason": "Not from works but from the caller ends Arabic 11 and starts Latin 12.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      },
+      "2co8": {
+        "source": "TVTMS introductory verse-boundary note; inspected actual AVD/Vulgate witnesses and surrounding verses",
+        "passage": "2CO 8:12\u201316",
+        "referenceEdges": [
+          [
+            "12",
+            "12"
+          ],
+          [
+            "13",
+            "13"
+          ],
+          [
+            "14",
+            "13"
+          ],
+          [
+            "14",
+            "14"
+          ],
+          [
+            "15",
+            "14"
+          ],
+          [
+            "15",
+            "15"
+          ],
+          [
+            "16",
+            "16"
+          ]
+        ],
+        "crossEdges": [
+          [
+            "14",
+            "13"
+          ],
+          [
+            "15",
+            "14"
+          ]
+        ],
+        "reason": "Equality starts Arabic 14 and ends Latin 13; the scripture citation formula starts Arabic 15 and ends Latin 14.",
+        "referenceLicence": "CC-BY-4.0",
+        "referenceCredit": "Tyndale House Cambridge and STEPBible.org",
+        "referenceUrl": "https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c/Versification",
+        "editionLicence": "Public Domain",
+        "editionUrls": [
+          "https://ebible.org/details.php?id=arb-vd",
+          "https://ebible.org/details.php?id=latVUC"
+        ],
+        "sourceSha256": {
+          "step-tvtms.txt": "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78",
+          "arb-vd_vpl.zip": "2572abfd1c9c226e2a4aba34e226ca8ef0420ed2bda43e494f2e97b0329dd304",
+          "latVUC_vpl.zip": "e1fcace2c1a39bd37dfb2d4d413ca0ebda086f9a1aa6f71f2eb58fcede7faeaf"
+        }
+      }
+    }
+  }
+}

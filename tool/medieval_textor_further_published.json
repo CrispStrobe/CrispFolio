@@ -1,0 +1,44 @@
+{
+  "revision": "9772ace90617b4035abc137215760517485fa674",
+  "receipt": "audit/medieval_36efd6581c8bc8cbcf128c7b97a63f16cf1fa395cb022d19182fed20ddce84a2.json",
+  "files": [
+    {
+      "id": "medieval-tei-research.textor-einardo-vita-karoli-magni",
+      "author": "Einhard",
+      "title": "Vita Karoli Magni",
+      "edition": "CESURA Textor · annotated openMGH reading",
+      "url": "https://www.cesura.info/textor/einardo-vita-karoli-magni",
+      "path": "authors/einhard/works/openmgh-bsb00000728/cesura-textor/la-tei.xml.gz",
+      "sha256": "51404a05064bcf175a577d1bde145cf83988aa57aa7abc90a44f4ece2314b2d3",
+      "bytes": 32564,
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "language": "la",
+      "credit": "Fulvio Delle Donne (eds.), CESURA Textor, CC BY-NC-SA 4.0; base: Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB), openMGH, CC BY 4.0; https://www.mgh.de/en/digital-mgh/openmgh",
+      "notes": "Compared with pinned MGH SS rer. Germ. 25 (1911). 43 compared pages, 99.7990% matching normalized reference reading tokens; 41 Textor paragraphs vs 0 in the base. 11 openMGH-only and 0 Textor-only pages. Explicit Textor scope verified against page content: Walahfrid prologue, Gerward verses, complete Vita through explicit (pages XXVIII–XXIX, 1–41). Reference-only pages 42–52 are distinct appended poems and letters, not part of the Vita. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain. Retains Latin reading tracks and referenced entity records; excludes separate translations, commentary and stand-off analytical claims. Inline annotations are source-supplied, not independently validated.",
+      "components": 3,
+      "source_sha256": "088501dbdd41c67a676cfc121c011a47c0509aff1132de7f3c2e74bdf6743b86",
+      "uncompressed_bytes": 98521,
+      "uncompressed_sha256": "d1eac0bb163c6653002a0226ac99a328ce23b8eb36c88c47f162e4ca90b32f9a"
+    },
+    {
+      "id": "medieval-tei-research.textor-vita-ottonis-babenbergensis-prueningensis",
+      "author": "Various authors",
+      "title": "Vita Ottonis episcopi Babenbergensis",
+      "edition": "CESURA Textor · annotated openMGH reading",
+      "url": "https://www.cesura.info/textor/vita-ottonis-babenbergensis-prueningensis",
+      "path": "authors/various-authors/works/openmgh-bsb00000718/cesura-textor/la-tei.xml.gz",
+      "sha256": "23ef75046e47f5d5b6f69ae8e3cdaa7ce3cf29a7110c9fcd42be0f82b28b37e7",
+      "bytes": 46932,
+      "licence": "CC-BY-NC-SA-4.0",
+      "tier": "B",
+      "language": "la",
+      "credit": "Fulvio Delle Donne (eds.), CESURA Textor, CC BY-NC-SA 4.0; base: Monumenta Germaniae Historica (MGH) and Bayerische Staatsbibliothek (BSB), openMGH, CC BY 4.0; https://www.mgh.de/en/digital-mgh/openmgh",
+      "notes": "Compared with pinned MGH SS rer. Germ. 71 (1999). 91 compared pages, 99.8190% matching normalized reference reading tokens; 58 Textor paragraphs vs 0 in the base. 0 openMGH-only and 0 Textor-only pages. Annotated derivative, not an independently corrected edition; possible shared OCR errors remain. Retains Latin reading tracks and referenced entity records; excludes separate translations, commentary and stand-off analytical claims. Inline annotations are source-supplied, not independently validated.",
+      "components": 1,
+      "source_sha256": "05c2d7795b6f21d62822b3cf67bcb6ad57ef0daa9073ca5c87206770945a6a0e",
+      "uncompressed_bytes": 143358,
+      "uncompressed_sha256": "9fec803e67b1ce2f8bc876b8af4c2a792e84eec40017f88988fec5082887ab65"
+    }
+  ]
+}

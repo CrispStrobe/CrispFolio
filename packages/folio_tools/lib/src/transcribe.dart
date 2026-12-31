@@ -399,7 +399,9 @@ Future<TranscriptionSummary> transcribeManuscript(
   String? recName;
 
   bool isDoubtful(HtrLine line) =>
-      line.text.trim().isEmpty || (line.confidence >= 0 && line.confidence < doubtThreshold);
+      line.text.contains('�') ||
+      line.text.trim().isEmpty ||
+      (line.confidence >= 0 && line.confidence < doubtThreshold);
 
   for (var i = 0; i < sources.length; i++) {
     cancel?.throwIfCancelled();
@@ -418,7 +420,7 @@ Future<TranscriptionSummary> transcribeManuscript(
         :final recognizerPrompt,
       )) ...[
         segmenterModel,
-        if (layoutModel.isNotEmpty) 'layout=$layoutModel',
+        if (layoutModel.isNotEmpty) 'layout-v2=$layoutModel',
         recognizerModel,
         recognizerKind.name,
         recognizerPrompt,
@@ -471,6 +473,7 @@ Future<TranscriptionSummary> transcribeManuscript(
             final newHasText = newLine.text.trim().isNotEmpty;
             final improved =
                 newHasText &&
+                !newLine.text.contains('�') &&
                 (oldLine.text.trim().isEmpty ||
                     newLine.confidence > oldLine.confidence ||
                     newLine.confidence < 0);
@@ -643,10 +646,11 @@ NativeHtrEngine openNativeHtrEngine({
     recognizer: resolved,
     needSegmenter: needSeg,
     needLayout: needLayout,
+    segmenterModel: segmenterModel,
   )) {
     throw UserError(
       'This CrispEmbed does not export ${resolved.name}'
-      '${needLayout ? ' + Heron' : ''}${needSeg ? ' + Kraken BLLA' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
+      '${needLayout ? ' + Heron' : ''}${needSeg ? ' + line segmenter' : ''} HTR symbols yet. Rebuild with native/build.sh: $lib',
     );
   }
   return NativeHtrEngine(

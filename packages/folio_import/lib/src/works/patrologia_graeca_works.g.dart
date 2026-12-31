@@ -88,7 +88,7 @@ pg12.homiliae-in-jesum-nave	grc	7	Origenes	Homiliae in Jesum Nave (Greek excerpt
 pg12.selecta-et-homiliae-in-judices	grc	4	Origenes	Selecta et homiliae in Judices (Greek excerpts)	PG 12, 949–989	PG012/works/selecta_et_homiliae_in_judices.md
 pg12.selecta-in-regum	grc	49	Origenes	Selecta in primum librum Regum	PG 12, 992–1028	PG012/works/selecta_in_regum.md
 pg12.selecta-in-job	grc	43	Origenes	Selecta in Job	PG 12, 1032–1049	PG012/works/selecta_in_job.md
-pg12.exegetica-in-psalmos	grc	1221	Origenes	Exegetica in Psalmos	PG 12, 1053–1681	PG012/works/exegetica_in_psalmos.md
+pg12.exegetica-in-psalmos	grc	1221	Origenes	Exegetica in Psalmos	PG 12, 1053–1685	PG012/works/exegetica_in_psalmos.md
 pg13.fragmenta-in-proverbia	grc	40	Origenes	Fragmenta in Proverbia	PG 13, 17–33	PG013/works/fragmenta_in_proverbia.md
 pg13.in-canticum-canticorum	grc	44	Origenes	In Canticum canticorum (Greek fragments and excerpts)	PG 13, 36–213	PG013/works/in_canticum_canticorum.md
 pg13.homiliae-in-jeremiam	grc	662	Origenes	Homiliae in Jeremiam	PG 13, 256–541	PG013/works/homiliae_in_jeremiam.md
@@ -110,40 +110,40 @@ pg17.scholia-in-i-joannis	grc	2	Origenes	Scholia in Epistolam I Joannis	PG 17, 3
 pg17.pamphili-apologia	grc	27	Origenes	Pamphili Apologia pro Origene (Greek excerpts)	PG 17, 560–613	PG017/works/pamphili_apologia.md
 pg17.huetii-origeniana	grc	151	Origenes	Danielis Huetii Origeniana (Greek quotations only)	PG 17, 645–1281	PG017/works/huetii_origeniana.md
 pg17.bulli-excerptum	grc	25	Origenes	Georgii Bulli excerptum (Greek quotations only)	PG 17, 1289–1329	PG017/works/bulli_excerptum.md
-pg20.historia-ecclesiastica-1	grc	128	Eusebius Caesariensis	Historia ecclesiastica I	PG 20, 13–98	PG020/works/historia_ecclesiastica_1.md
-pg20.historia-ecclesiastica-2	grc	117	Eusebius Caesariensis	Historia ecclesiastica II	PG 20, 97–180	PG020/works/historia_ecclesiastica_2.md
-pg20.historia-ecclesiastica-3	grc	158	Eusebius Caesariensis	Historia ecclesiastica III	PG 20, 179–270	PG020/works/historia_ecclesiastica_3.md
-pg20.historia-ecclesiastica-4	grc	138	Eusebius Caesariensis	Historia ecclesiastica IV	PG 20, 269–372	PG020/works/historia_ecclesiastica_4.md
-pg20.historia-ecclesiastica-5	grc	171	Eusebius Caesariensis	Historia ecclesiastica V	PG 20, 371–488	PG020/works/historia_ecclesiastica_5.md
-pg20.historia-ecclesiastica-6	grc	174	Eusebius Caesariensis	Historia ecclesiastica VI	PG 20, 487–604	PG020/works/historia_ecclesiastica_6.md
-pg20.historia-ecclesiastica-7	grc	155	Eusebius Caesariensis	Historia ecclesiastica VII	PG 20, 603–706	PG020/works/historia_ecclesiastica_7.md
-pg20.historia-ecclesiastica-8	grc	105	Eusebius Caesariensis	Historia ecclesiastica VIII (with the appendix to book VIII)	PG 20, 705–766	PG020/works/historia_ecclesiastica_8.md
-pg20.historia-ecclesiastica-9	grc	82	Eusebius Caesariensis	Historia ecclesiastica IX	PG 20, 765–810	PG020/works/historia_ecclesiastica_9.md
-pg20.historia-ecclesiastica-10	grc	123	Eusebius Caesariensis	Historia ecclesiastica X	PG 20, 809–872	PG020/works/historia_ecclesiastica_10.md
-pg20.vita-constantini-1	grc	130	Eusebius Caesariensis	De vita Constantini I	PG 20, 873–946	PG020/works/vita_constantini_1.md
-pg20.vita-constantini-2	grc	127	Eusebius Caesariensis	De vita Constantini II	PG 20, 945–1020	PG020/works/vita_constantini_2.md
-pg20.vita-constantini-3	grc	155	Eusebius Caesariensis	De vita Constantini III	PG 20, 1019–1118	PG020/works/vita_constantini_3.md
-pg20.vita-constantini-4	grc	127	Eusebius Caesariensis	De vita Constantini IV	PG 20, 1117–1200	PG020/works/vita_constantini_4.md
-pg20.constantini-oratio-ad-sanctorum-coetum	grc	133	Constantinus imperator	Oratio ad sanctorum coetum	PG 20, 1201–1284	PG020/works/constantini_oratio_ad_sanctorum_coetum.md
-pg20.de-laudibus-constantini	grc	275	Eusebius Caesariensis	De laudibus Constantini (Oratio tricennalis)	PG 20, 1283–1424	PG020/works/de_laudibus_constantini.md
-pg20.de-martyribus-palaestinae	grc	103	Eusebius Caesariensis	De martyribus Palaestinae	PG 20, 1425–1488	PG020/works/de_martyribus_palaestinae.md
-pg20.antiquorum-martyriorum-collectio	grc	60	Eusebius Caesariensis	Antiquorum martyriorum collectio (fragmenta)	PG 20, 1487–1512	PG020/works/antiquorum_martyriorum_collectio.md
-pg20.epistola-ad-constantiam	grc	10	Eusebius Caesariensis	Epistola ad Constantiam Augustam	PG 20, 1513–1518	PG020/works/epistola_ad_constantiam.md
-pg21.praeparatio-evangelica-1	grc	153	Eusebius Caesariensis	Praeparatio evangelica I	PG 21, 9–80	PG021/works/praeparatio_evangelica_1.md
-pg21.praeparatio-evangelica-2	grc	134	Eusebius Caesariensis	Praeparatio evangelica II	PG 21, 79–140	PG021/works/praeparatio_evangelica_2.md
-pg21.praeparatio-evangelica-3	grc	158	Eusebius Caesariensis	Praeparatio evangelica III	PG 21, 139–216	PG021/works/praeparatio_evangelica_3.md
-pg21.praeparatio-evangelica-4	grc	167	Eusebius Caesariensis	Praeparatio evangelica IV	PG 21, 215–296	PG021/works/praeparatio_evangelica_4.md
-pg21.praeparatio-evangelica-5	grc	186	Eusebius Caesariensis	Praeparatio evangelica V	PG 21, 295–392	PG021/works/praeparatio_evangelica_5.md
-pg21.praeparatio-evangelica-6	grc	218	Eusebius Caesariensis	Praeparatio evangelica VI	PG 21, 391–494	PG021/works/praeparatio_evangelica_6.md
-pg21.praeparatio-evangelica-7	grc	178	Eusebius Caesariensis	Praeparatio evangelica VII	PG 21, 493–572	PG021/works/praeparatio_evangelica_7.md
-pg21.praeparatio-evangelica-8	grc	190	Eusebius Caesariensis	Praeparatio evangelica VIII	PG 21, 571–666	PG021/works/praeparatio_evangelica_8.md
-pg21.praeparatio-evangelica-9	grc	181	Eusebius Caesariensis	Praeparatio evangelica IX	PG 21, 665–754	PG021/works/praeparatio_evangelica_9.md
-pg21.praeparatio-evangelica-10	grc	168	Eusebius Caesariensis	Praeparatio evangelica X	PG 21, 753–830	PG021/works/praeparatio_evangelica_10.md
-pg21.praeparatio-evangelica-11	grc	219	Eusebius Caesariensis	Praeparatio evangelica XI	PG 21, 829–932	PG021/works/praeparatio_evangelica_11.md
-pg21.praeparatio-evangelica-12	grc	228	Eusebius Caesariensis	Praeparatio evangelica XII	PG 21, 931–1042	PG021/works/praeparatio_evangelica_12.md
-pg21.praeparatio-evangelica-13	grc	247	Eusebius Caesariensis	Praeparatio evangelica XIII	PG 21, 1041–1160	PG021/works/praeparatio_evangelica_13.md
-pg21.praeparatio-evangelica-14	grc	242	Eusebius Caesariensis	Praeparatio evangelica XIV	PG 21, 1159–1270	PG021/works/praeparatio_evangelica_14.md
-pg21.praeparatio-evangelica-15	grc	237	Eusebius Caesariensis	Praeparatio evangelica XV	PG 21, 1269–1388	PG021/works/praeparatio_evangelica_15.md
+pg20.historia-ecclesiastica-1	grc	128	Eusebius Caesariensis	Historia ecclesiastica I	PG 20, 45–130	PG020/works/historia_ecclesiastica_1.md
+pg20.historia-ecclesiastica-2	grc	117	Eusebius Caesariensis	Historia ecclesiastica II	PG 20, 129–212	PG020/works/historia_ecclesiastica_2.md
+pg20.historia-ecclesiastica-3	grc	158	Eusebius Caesariensis	Historia ecclesiastica III	PG 20, 211–302	PG020/works/historia_ecclesiastica_3.md
+pg20.historia-ecclesiastica-4	grc	138	Eusebius Caesariensis	Historia ecclesiastica IV	PG 20, 301–404	PG020/works/historia_ecclesiastica_4.md
+pg20.historia-ecclesiastica-5	grc	171	Eusebius Caesariensis	Historia ecclesiastica V	PG 20, 403–520	PG020/works/historia_ecclesiastica_5.md
+pg20.historia-ecclesiastica-6	grc	174	Eusebius Caesariensis	Historia ecclesiastica VI	PG 20, 519–636	PG020/works/historia_ecclesiastica_6.md
+pg20.historia-ecclesiastica-7	grc	155	Eusebius Caesariensis	Historia ecclesiastica VII	PG 20, 635–738	PG020/works/historia_ecclesiastica_7.md
+pg20.historia-ecclesiastica-8	grc	105	Eusebius Caesariensis	Historia ecclesiastica VIII (with the appendix to book VIII)	PG 20, 737–798	PG020/works/historia_ecclesiastica_8.md
+pg20.historia-ecclesiastica-9	grc	82	Eusebius Caesariensis	Historia ecclesiastica IX	PG 20, 797–842	PG020/works/historia_ecclesiastica_9.md
+pg20.historia-ecclesiastica-10	grc	123	Eusebius Caesariensis	Historia ecclesiastica X	PG 20, 841–904	PG020/works/historia_ecclesiastica_10.md
+pg20.vita-constantini-1	grc	130	Eusebius Caesariensis	De vita Constantini I	PG 20, 905–978	PG020/works/vita_constantini_1.md
+pg20.vita-constantini-2	grc	127	Eusebius Caesariensis	De vita Constantini II	PG 20, 977–1052	PG020/works/vita_constantini_2.md
+pg20.vita-constantini-3	grc	155	Eusebius Caesariensis	De vita Constantini III	PG 20, 1051–1150	PG020/works/vita_constantini_3.md
+pg20.vita-constantini-4	grc	127	Eusebius Caesariensis	De vita Constantini IV	PG 20, 1149–1232	PG020/works/vita_constantini_4.md
+pg20.constantini-oratio-ad-sanctorum-coetum	grc	133	Constantinus imperator	Oratio ad sanctorum coetum	PG 20, 1233–1316	PG020/works/constantini_oratio_ad_sanctorum_coetum.md
+pg20.de-laudibus-constantini	grc	275	Eusebius Caesariensis	De laudibus Constantini (Oratio tricennalis)	PG 20, 1315–1456	PG020/works/de_laudibus_constantini.md
+pg20.de-martyribus-palaestinae	grc	103	Eusebius Caesariensis	De martyribus Palaestinae	PG 20, 1457–1520	PG020/works/de_martyribus_palaestinae.md
+pg20.antiquorum-martyriorum-collectio	grc	60	Eusebius Caesariensis	Antiquorum martyriorum collectio (fragmenta)	PG 20, 1519–1544	PG020/works/antiquorum_martyriorum_collectio.md
+pg20.epistola-ad-constantiam	grc	10	Eusebius Caesariensis	Epistola ad Constantiam Augustam	PG 20, 1545–1550	PG020/works/epistola_ad_constantiam.md
+pg21.praeparatio-evangelica-1	grc	153	Eusebius Caesariensis	Praeparatio evangelica I	PG 21, 21–92	PG021/works/praeparatio_evangelica_1.md
+pg21.praeparatio-evangelica-2	grc	134	Eusebius Caesariensis	Praeparatio evangelica II	PG 21, 91–152	PG021/works/praeparatio_evangelica_2.md
+pg21.praeparatio-evangelica-3	grc	158	Eusebius Caesariensis	Praeparatio evangelica III	PG 21, 151–228	PG021/works/praeparatio_evangelica_3.md
+pg21.praeparatio-evangelica-4	grc	167	Eusebius Caesariensis	Praeparatio evangelica IV	PG 21, 227–308	PG021/works/praeparatio_evangelica_4.md
+pg21.praeparatio-evangelica-5	grc	186	Eusebius Caesariensis	Praeparatio evangelica V	PG 21, 307–404	PG021/works/praeparatio_evangelica_5.md
+pg21.praeparatio-evangelica-6	grc	218	Eusebius Caesariensis	Praeparatio evangelica VI	PG 21, 403–506	PG021/works/praeparatio_evangelica_6.md
+pg21.praeparatio-evangelica-7	grc	178	Eusebius Caesariensis	Praeparatio evangelica VII	PG 21, 505–584	PG021/works/praeparatio_evangelica_7.md
+pg21.praeparatio-evangelica-8	grc	190	Eusebius Caesariensis	Praeparatio evangelica VIII	PG 21, 583–682	PG021/works/praeparatio_evangelica_8.md
+pg21.praeparatio-evangelica-9	grc	181	Eusebius Caesariensis	Praeparatio evangelica IX	PG 21, 677–766	PG021/works/praeparatio_evangelica_9.md
+pg21.praeparatio-evangelica-10	grc	168	Eusebius Caesariensis	Praeparatio evangelica X	PG 21, 765–842	PG021/works/praeparatio_evangelica_10.md
+pg21.praeparatio-evangelica-11	grc	219	Eusebius Caesariensis	Praeparatio evangelica XI	PG 21, 841–948	PG021/works/praeparatio_evangelica_11.md
+pg21.praeparatio-evangelica-12	grc	228	Eusebius Caesariensis	Praeparatio evangelica XII	PG 21, 947–1058	PG021/works/praeparatio_evangelica_12.md
+pg21.praeparatio-evangelica-13	grc	247	Eusebius Caesariensis	Praeparatio evangelica XIII	PG 21, 1057–1180	PG021/works/praeparatio_evangelica_13.md
+pg21.praeparatio-evangelica-14	grc	242	Eusebius Caesariensis	Praeparatio evangelica XIV	PG 21, 1179–1290	PG021/works/praeparatio_evangelica_14.md
+pg21.praeparatio-evangelica-15	grc	237	Eusebius Caesariensis	Praeparatio evangelica XV	PG 21, 1289–1408	PG021/works/praeparatio_evangelica_15.md
 pg22.demonstratio-evangelica-1	grc	203	Eusebius Caesariensis	Demonstratio evangelica I	PG 22, 11–94	PG022/works/demonstratio_evangelica_1.md
 pg22.demonstratio-evangelica-2	grc	170	Eusebius Caesariensis	Demonstratio evangelica II	PG 22, 93–164	PG022/works/demonstratio_evangelica_2.md
 pg22.demonstratio-evangelica-3	grc	211	Eusebius Caesariensis	Demonstratio evangelica III	PG 22, 163–248	PG022/works/demonstratio_evangelica_3.md
@@ -165,7 +165,7 @@ pg25.expositio-fidei	grc	12	Athanasius Alexandrinus	Expositio fidei	PG 25, 199�
 pg25.in-illud-omnia-mihi-tradita	grc	25	Athanasius Alexandrinus	In illud: Omnia mihi tradita sunt (Mt 11:27)	PG 25, 209–220	PG025/works/in_illud_omnia_mihi_tradita.md
 pg25.epistola-encyclica	grc	36	Athanasius Alexandrinus	Epistola encyclica ad episcopos	PG 25, 221–240	PG025/works/epistola_encyclica.md
 pg25.apologia-contra-arianos	grc	356	Athanasius Alexandrinus	Apologia contra Arianos (Apologia secunda)	PG 25, 247–410	PG025/works/apologia_contra_arianos.md
-pg25.de-decretis	grc	143	Athanasius Alexandrinus	De decretis Nicaenae synodi	PG 25, 415–476	PG025/works/de_decretis.md
+pg25.de-decretis	grc	143	Athanasius Alexandrinus	De decretis Nicaenae synodi	PG 25, 423–476	PG025/works/de_decretis.md
 pg25.de-sententia-dionysii	grc	88	Athanasius Alexandrinus	De sententia Dionysii	PG 25, 479–522	PG025/works/de_sententia_dionysii.md
 pg25.epistola-ad-dracontium	grc	24	Athanasius Alexandrinus	Epistola ad Dracontium	PG 25, 523–534	PG025/works/epistola_ad_dracontium.md
 pg25.ad-episcopos-aegypti-et-libyae	grc	98	Athanasius Alexandrinus	Epistola encyclica ad episcopos Aegypti et Libyae	PG 25, 537–594	PG025/works/ad_episcopos_aegypti_et_libyae.md
@@ -466,7 +466,7 @@ pg47.ad-theodorum-lapsum-i	grc	176	Joannes Chrysostomus	Ad Theodorum lapsum I	PG
 pg47.ad-theodorum-lapsum-ii	grc	36	Joannes Chrysostomus	Ad Theodorum lapsum II	PG 47, 309–316	PG047/works/ad_theodorum_lapsum_ii.md
 pg47.adversus-oppugnatores-i	grc	68	Joannes Chrysostomus	Adversus oppugnatores vitae monasticae I	PG 47, 319–332	PG047/works/adversus_oppugnatores_i.md
 pg47.adversus-oppugnatores-ii	grc	101	Joannes Chrysostomus	Adversus oppugnatores vitae monasticae II: ad patrem infidelem	PG 47, 331–348	PG047/works/adversus_oppugnatores_ii.md
-pg47.adversus-oppugnatores-iii	grc	245	Joannes Chrysostomus	Adversus oppugnatores vitae monasticae III: ad patrem fidelem	PG 47, 349–392	PG047/works/adversus_oppugnatores_iii.md
+pg47.adversus-oppugnatores-iii	grc	245	Joannes Chrysostomus	Adversus oppugnatores vitae monasticae III: ad patrem fidelem	PG 47, 349–390	PG047/works/adversus_oppugnatores_iii.md
 pg47.de-compunctione-i	grc	100	Joannes Chrysostomus	De compunctione I, ad Demetrium	PG 47, 393–410	PG047/works/de_compunctione_i.md
 pg47.de-compunctione-ii	grc	69	Joannes Chrysostomus	De compunctione II, ad Stelechium	PG 47, 411–422	PG047/works/de_compunctione_ii.md
 pg47.ad-stagirium-i	grc	131	Joannes Chrysostomus	Ad Stagirium a daemone vexatum I	PG 47, 425–448	PG047/works/ad_stagirium_i.md
@@ -526,8 +526,8 @@ pg48.spuria-de-sancta-trinitate	grc	59	Joannes Chrysostomus	Spuria: De sancta et
 pg49.ad-populum-antiochenum	grc	1193	Joannes Chrysostomus	Ad populum Antiochenum homiliae XXI (De statuis)	PG 49, 15–224	PG049/works/ad_populum_antiochenum.md
 pg49.catechesis-ad-illuminandos-i	grc	45	Joannes Chrysostomus	Catechesis ad illuminandos I	PG 49, 223–232	PG049/works/catechesis_ad_illuminandos_i.md
 pg49.catechesis-ad-illuminandos-ii	grc	54	Joannes Chrysostomus	Catechesis ad illuminandos II	PG 49, 231–242	PG049/works/catechesis_ad_illuminandos_ii.md
-pg49.de-diabolo-tentatore	grc	165	Joannes Chrysostomus	De diabolo tentatore homiliae III	PG 49, 241–278	PG049/works/de_diabolo_tentatore.md
-pg49.de-poenitentia	grc	380	Joannes Chrysostomus	De poenitentia homiliae IX	PG 49, 277–352	PG049/works/de_poenitentia.md
+pg49.de-diabolo-tentatore	grc	165	Joannes Chrysostomus	De diabolo tentatore homiliae III	PG 49, 243–278	PG049/works/de_diabolo_tentatore.md
+pg49.de-poenitentia	grc	380	Joannes Chrysostomus	De poenitentia homiliae IX	PG 49, 277–354	PG049/works/de_poenitentia.md
 pg49.in-diem-natalem	grc	61	Joannes Chrysostomus	In diem natalem D. N. Jesu Christi	PG 49, 351–364	PG049/works/in_diem_natalem.md
 pg49.de-baptismo-christi	grc	53	Joannes Chrysostomus	De baptismo Christi	PG 49, 363–374	PG049/works/de_baptismo_christi.md
 pg49.de-proditione-judae-i	grc	43	Joannes Chrysostomus	De proditione Judae I	PG 49, 373–382	PG049/works/de_proditione_judae_i.md
@@ -559,11 +559,11 @@ pg50.in-s-romanum-i	grc	33	Joannes Chrysostomus	In S. Romanum martyrem I	PG 50, 
 pg50.in-s-romanum-ii	grc	24	Joannes Chrysostomus	In S. Romanum martyrem II	PG 50, 611–618	PG050/works/in_s_romanum_ii.md
 pg50.in-maccabaeos-i	grc	28	Joannes Chrysostomus	In sanctos Maccabaeos I	PG 50, 617–624	PG050/works/in_maccabaeos_i.md
 pg50.in-maccabaeos-ii	grc	21	Joannes Chrysostomus	In sanctos Maccabaeos II	PG 50, 623–626	PG050/works/in_maccabaeos_ii.md
-pg50.in-maccabaeos-iii	grc	7	Joannes Chrysostomus	In sanctos Maccabaeos III	PG 50, 625–629	PG050/works/in_maccabaeos_iii.md
+pg50.in-maccabaeos-iii	grc	7	Joannes Chrysostomus	In sanctos Maccabaeos III	PG 50, 627–631	PG050/works/in_maccabaeos_iii.md
 pg50.de-ss-bernice-et-prosdoce	grc	69	Joannes Chrysostomus	De SS. Bernice et Prosdoce virginibus et Domnina	PG 50, 628–641	PG050/works/de_ss_bernice_et_prosdoce.md
 pg50.in-quatriduanum-lazarum	grc	57	Joannes Chrysostomus	In quatriduanum Lazarum; De sanctis martyribus (not separated)	PG 50, 640–653	PG050/works/in_quatriduanum_lazarum.md
 pg50.non-esse-ad-gratiam-concionandum	grc	49	Joannes Chrysostomus	Non esse ad gratiam concionandum	PG 50, 652–661	PG050/works/non_esse_ad_gratiam_concionandum.md
-pg50.in-martyres	grc	15	Joannes Chrysostomus	Homilia in martyres	PG 50, 661–665	PG050/works/in_martyres.md
+pg50.in-martyres	grc	15	Joannes Chrysostomus	Homilia in martyres	PG 50, 663–665	PG050/works/in_martyres.md
 pg50.in-s-julianum	grc	50	Joannes Chrysostomus	In S. Julianum martyrem	PG 50, 664–675	PG050/works/in_s_julianum.md
 pg50.in-s-barlaam	grc	36	Joannes Chrysostomus	In S. Barlaam martyrem	PG 50, 674–683	PG050/works/in_s_barlaam.md
 pg50.de-s-droside	grc	55	Joannes Chrysostomus	De S. Droside martyre	PG 50, 682–693	PG050/works/de_s_droside.md
@@ -590,10 +590,10 @@ pg50.spuria-in-joannem-prodromum	grc	29	Joannes Chrysostomus	Spuria: In S. Joann
 pg50.spuria-in-theophania	grc	72	Joannes Chrysostomus	Spuria: In sancta Theophania	PG 50, 804–815	PG050/works/spuria_in_theophania.md
 pg50.spuria-in-venerabilem-crucem	grc	38	Joannes Chrysostomus	Spuria: In venerabilem crucem	PG 50, 815–821	PG050/works/spuria_in_venerabilem_crucem.md
 pg50.spuria-in-triduanam-resurrectionem	grc	21	Joannes Chrysostomus	Spuria: In triduanam resurrectionem Domini	PG 50, 820–823	PG050/works/spuria_in_triduanam_resurrectionem.md
-pg51.de-decem-millium-talentorum-debitore	grc	72	Joannes Chrysostomus	De decem millium talentorum debitore	PG 51, 19–32	PG051/works/de_decem_millium_talentorum_debitore.md
-pg51.in-illud-pater-si-possibile-est	grc	50	Joannes Chrysostomus	In illud: Pater, si possibile est, transeat	PG 51, 33–42	PG051/works/in_illud_pater_si_possibile_est.md
-pg51.de-angusta-porta-et-oratione-dominica	grc	39	Joannes Chrysostomus	In illud: Angusta est porta; et de oratione dominica	PG 51, 43–50	PG051/works/de_angusta_porta_et_oratione_dominica.md
-pg51.in-paralyticum-demissum-per-tectum	grc	81	Joannes Chrysostomus	In paralyticum demissum per tectum	PG 51, 49–66	PG051/works/in_paralyticum_demissum_per_tectum.md
+pg51.de-decem-millium-talentorum-debitore	grc	72	Joannes Chrysostomus	De decem millium talentorum debitore	PG 51, 17–30	PG051/works/de_decem_millium_talentorum_debitore.md
+pg51.in-illud-pater-si-possibile-est	grc	50	Joannes Chrysostomus	In illud: Pater, si possibile est, transeat	PG 51, 31–40	PG051/works/in_illud_pater_si_possibile_est.md
+pg51.de-angusta-porta-et-oratione-dominica	grc	39	Joannes Chrysostomus	In illud: Angusta est porta; et de oratione dominica	PG 51, 41–48	PG051/works/de_angusta_porta_et_oratione_dominica.md
+pg51.in-paralyticum-demissum-per-tectum	grc	81	Joannes Chrysostomus	In paralyticum demissum per tectum	PG 51, 47–64	PG051/works/in_paralyticum_demissum_per_tectum.md
 pg51.in-principium-actorum-i	grc	54	Joannes Chrysostomus	In inscriptionem altaris et in principium Actorum I	PG 51, 67–76	PG051/works/in_principium_actorum_i.md
 pg51.in-principium-actorum-ii	grc	56	Joannes Chrysostomus	In principium Actorum II	PG 51, 77–88	PG051/works/in_principium_actorum_ii.md
 pg51.in-principium-actorum-iii	grc	56	Joannes Chrysostomus	In principium Actorum III: De utilitate lectionis Scripturarum	PG 51, 87–98	PG051/works/in_principium_actorum_iii.md
@@ -627,14 +627,14 @@ pg51.in-illud-in-faciem-ei-restiti	grc	89	Joannes Chrysostomus	In illud: In faci
 pg52.in-eutropium	grc	27	Joannes Chrysostomus	Homilia in Eutropium eunuchum	PG 52, 391–396	PG052/works/in_eutropium.md
 pg52.de-capto-eutropio	grc	97	Joannes Chrysostomus	De capto Eutropio et de divitiarum vanitate	PG 52, 395–414	PG052/works/de_capto_eutropio.md
 pg52.cum-saturninus-et-aurelianus	grc	27	Joannes Chrysostomus	Homilia cum Saturninus et Aurelianus acti essent in exsilium	PG 52, 413–428	PG052/works/cum_saturninus_et_aurelianus.md
-pg52.sermo-antequam-iret-in-exsilium	grc	24	Joannes Chrysostomus	Sermo antequam iret in exsilium	PG 52, 427–436	PG052/works/sermo_antequam_iret_in_exsilium.md
-pg52.sermo-cum-iret-in-exsilium	grc	8	Joannes Chrysostomus	Sermo cum iret in exsilium	PG 52, 435–440	PG052/works/sermo_cum_iret_in_exsilium.md
-pg52.post-reditum-a-priore-exsilio	grc	24	Joannes Chrysostomus	Post reditum a priore exsilio (I-II)	PG 52, 439–444	PG052/works/post_reditum_a_priore_exsilio.md
+pg52.sermo-antequam-iret-in-exsilium	grc	24	Joannes Chrysostomus	Sermo antequam iret in exsilium	PG 52, 429–438	PG052/works/sermo_antequam_iret_in_exsilium.md
+pg52.sermo-cum-iret-in-exsilium	grc	8	Joannes Chrysostomus	Sermo cum iret in exsilium	PG 52, 437–442	PG052/works/sermo_cum_iret_in_exsilium.md
+pg52.post-reditum-a-priore-exsilio	grc	24	Joannes Chrysostomus	Post reditum a priore exsilio (I-II)	PG 52, 443–448	PG052/works/post_reditum_a_priore_exsilio.md
 pg52.de-muliere-chananaea	grc	57	Joannes Chrysostomus	Homilia de muliere Chananaea	PG 52, 449–460	PG052/works/de_muliere_chananaea.md
 pg52.quod-nemo-laeditur	grc	110	Joannes Chrysostomus	Quod nemo laeditur nisi a seipso	PG 52, 459–480	PG052/works/quod_nemo_laeditur.md
 pg52.ad-eos-qui-scandalizati-sunt	grc	255	Joannes Chrysostomus	Ad eos qui scandalizati sunt ob adversitates	PG 52, 479–530	PG052/works/ad_eos_qui_scandalizati_sunt.md
-pg52.epistolae-ad-innocentium	grc	52	Joannes Chrysostomus	Epistolae ad Innocentium papam, with Innocent's letters	PG 52, 529–540	PG052/works/epistolae_ad_innocentium.md
-pg52.epistolae	grc	972	Joannes Chrysostomus	Epistolae: ad Olympiadem XVII, ad diversos CCXLII (with the letter of Constantius presbyter)	PG 52, 549–744	PG052/works/epistolae.md
+pg52.epistolae-ad-innocentium	grc	52	Joannes Chrysostomus	Epistolae ad Innocentium papam, with Innocent's letters	PG 52, 529–544	PG052/works/epistolae_ad_innocentium.md
+pg52.epistolae	grc	972	Joannes Chrysostomus	Epistolae: ad Olympiadem XVII, ad diversos CCXLII (with the letter of Constantius presbyter)	PG 52, 549–746	PG052/works/epistolae.md
 pg52.ad-caesarium-monachum	grc	6	Joannes Chrysostomus	Epistola ad Caesarium monachum (Greek fragments)	PG 52, 757–762	PG052/works/ad_caesarium_monachum.md
 pg52.laus-diodori-episcopi	grc	13	Joannes Chrysostomus	Laus Diodori episcopi	PG 52, 761–766	PG052/works/laus_diodori_episcopi.md
 pg52.in-sanctum-pascha	grc	38	Joannes Chrysostomus	Spuria: In sanctum Pascha	PG 52, 765–774	PG052/works/in_sanctum_pascha.md
@@ -777,7 +777,7 @@ pg55.spuria-in-psalmum-13	grc	276	Joannes Chrysostomus	Spuria: In Psalmum XIII a
 pg55.spuria-in-illud-vovete-et-reddite	grc	234	Joannes Chrysostomus	Spuria: Sermo in illud: Vovete et reddite (Ps 75) and following pieces	PG 55, 593–630	PG055/works/spuria_in_illud_vovete_et_reddite.md
 pg55.spuria-post-admonitionem	grc	339	Joannes Chrysostomus	Spuria and dubia after the Latin admonitio (cols. 629-674)	PG 55, 629–676	PG055/works/spuria_post_admonitionem.md
 pg55.spuria-in-psalmum-118	grc	790	Joannes Chrysostomus	Spuria: In Psalmum CXVIII	PG 55, 675–784	PG055/works/spuria_in_psalmum_118.md
-pg56.interpretatio-in-isaiam	grc	462	Joannes Chrysostomus	Interpretatio in Isaiam prophetam, cap. I-VIII	PG 56, 13–96	PG056/works/interpretatio_in_isaiam.md
+pg56.interpretatio-in-isaiam	grc	462	Joannes Chrysostomus	Interpretatio in Isaiam prophetam, cap. I-VIII	PG 56, 11–94	PG056/works/interpretatio_in_isaiam.md
 pg56.in-illud-vidi-dominum-1	grc	54	Joannes Chrysostomus	Homiliae in illud: Vidi Dominum I	PG 56, 97–108	PG056/works/in_illud_vidi_dominum_1.md
 pg56.in-illud-vidi-dominum-2	grc	74	Joannes Chrysostomus	Homiliae in illud: Vidi Dominum II	PG 56, 107–120	PG056/works/in_illud_vidi_dominum_2.md
 pg56.in-illud-vidi-dominum-3	grc	51	Joannes Chrysostomus	Homiliae in illud: Vidi Dominum III	PG 56, 119–130	PG056/works/in_illud_vidi_dominum_3.md
@@ -786,12 +786,12 @@ pg56.in-illud-vidi-dominum-5	grc	30	Joannes Chrysostomus	Homiliae in illud: Vidi
 pg56.in-illud-vidi-dominum-6	grc	59	Joannes Chrysostomus	Homiliae in illud: Vidi Dominum VI	PG 56, 141–152	PG056/works/in_illud_vidi_dominum_6.md
 pg56.in-illud-domine-non-est-in-homine	grc	47	Joannes Chrysostomus	In illud Jeremiae: Domine, non est in homine via ejus	PG 56, 153–162	PG056/works/in_illud_domine_non_est_in_homine.md
 pg56.in-illud-ego-dominus-deus-feci-lumen	grc	62	Joannes Chrysostomus	In illud Isaiae: Ego Dominus Deus feci lumen	PG 56, 163–176	PG056/works/in_illud_ego_dominus_deus_feci_lumen.md
-pg56.de-prophetiarum-obscuritate	grc	339	Joannes Chrysostomus	De prophetiarum obscuritate (homiliae, with what follows to p. 251)	PG 56, 175–246	PG056/works/de_prophetiarum_obscuritate.md
+pg56.de-prophetiarum-obscuritate	grc	339	Joannes Chrysostomus	De prophetiarum obscuritate (homiliae, with what follows to p. 251)	PG 56, 175–244	PG056/works/de_prophetiarum_obscuritate.md
 pg56.homilia-inc-o-tes-bias	grc	54	Joannes Chrysostomus	Homily beginning «Ὢ τῆς βίας, ὢ τῆς τυραννίδος»	PG 56, 247–256	PG056/works/homilia_inc_o_tes_bias.md
 pg56.homilia-inc-apostoliken-hymin	grc	23	Joannes Chrysostomus	Homily beginning «Ἀποστολικὴν ὑμῖν σήμερον βούλομαι παραθεῖναι»	PG 56, 257–262	PG056/works/homilia_inc_apostoliken_hymin.md
 pg56.contra-ludos-et-theatra	grc	29	Joannes Chrysostomus	Contra ludos et theatra (Πρὸς τοὺς καταλείψαντας τὴν ἐκκλησίαν)	PG 56, 263–270	PG056/works/contra_ludos_et_theatra.md
 pg56.in-illud-hoc-scitote	grc	53	Joannes Chrysostomus	In illud: Hoc autem scitote, quod in novissimis diebus	PG 56, 271–280	PG056/works/in_illud_hoc_scitote.md
-pg56.homilia-inc-pasa-praxis-agathe	grc	54	Joannes Chrysostomus	Homily beginning «Πᾶσα πρᾶξις ἀγαθὴ καρπὸς ἀγάπης»	PG 56, 279–312	PG056/works/homilia_inc_pasa_praxis_agathe.md
+pg56.homilia-inc-pasa-praxis-agathe	grc	54	Joannes Chrysostomus	Homily beginning «Πᾶσα πρᾶξις ἀγαθὴ καρπὸς ἀγάπης»	PG 56, 279–290	PG056/works/homilia_inc_pasa_praxis_agathe.md
 pg56.synopsis-scripturae-sacrae	grc	424	Joannes Chrysostomus	Synopsis Scripturae Sacrae (spuria)	PG 56, 313–396	PG056/works/synopsis_scripturae_sacrae.md
 pg56.spuria-p389	grc	63	Joannes Chrysostomus	Spuria: piece beginning «Τῆς Χριστοῦ βασιλείας τὸ Εὐαγγέλιον κηρύττουσι»	PG 56, 397–410	PG056/works/spuria_p389.md
 pg56.spuria-p404	grc	87	Joannes Chrysostomus	Spuria: piece beginning «Ἀρχὴ σωτηρίας ἀνθρώπων ὁ τοῦ Θεοῦ φόβος»	PG 56, 411–428	PG056/works/spuria_p404.md
@@ -801,7 +801,7 @@ pg56.spuria-p440	grc	55	Joannes Chrysostomus	Spuria: piece beginning «Ὁ μὲ
 pg56.spuria-p449	grc	81	Joannes Chrysostomus	Spuria: piece beginning «Κάμνουσαν ἡμῖν τὴν φωνὴν τῇ προτεραίᾳ»	PG 56, 457–472	PG056/works/spuria_p449.md
 pg56.spuria-p464	grc	76	Joannes Chrysostomus	Spuria: piece beginning «Πολλὰ μὲν καὶ μεγάλα τὰ παρὰ τοῦ φιλανθρώπου Θεοῦ»	PG 56, 471–484	PG056/works/spuria_p464.md
 pg56.spuria-p476	grc	83	Joannes Chrysostomus	Spuria: piece beginning «Φέρε πάλιν τῆς ἐπαγγελίας ἀψώμεθα»	PG 56, 483–500	PG056/works/spuria_p476.md
-pg56.spuria-p492	grc	97	Joannes Chrysostomus	Spuria: piece beginning «Λόγος περὶ τοῦ κατὰ Μωϋσέως ὄφεως»	PG 56, 499–518	PG056/works/spuria_p492.md
+pg56.spuria-p492	grc	97	Joannes Chrysostomus	Spuria: piece beginning «Λόγος περὶ τοῦ κατὰ Μωϋσέως ὄφεως»	PG 56, 499–516	PG056/works/spuria_p492.md
 pg56.spuria-p512	grc	22	Joannes Chrysostomus	Spuria: piece beginning «Καλοὶ τῆς εὐσεβείας οἱ λειμῶνες»	PG 56, 519–522	PG056/works/spuria_p512.md
 pg56.spuria-p513	grc	23	Joannes Chrysostomus	Spuria: piece beginning «Κατ' εἰκόνα Θεοῦ καὶ ὁμοίωσιν γεγονέναι τὸν ἄνθρωπον»	PG 56, 521–526	PG056/works/spuria_p513.md
 pg56.spuria-p517	grc	118	Joannes Chrysostomus	Spuria: piece beginning «Λόγος εἰς τὴν ἀρχὴν τῆς ἁγίας Τεσσαρακοστῆς»	PG 56, 525–542	PG056/works/spuria_p517.md
@@ -983,54 +983,54 @@ pg59.spuria-p677	grc	88	Joannes Chrysostomus	Spuria et dubia: homily beginning �
 pg59.spuria-p689	grc	190	Joannes Chrysostomus	Spuria et dubia: homily beginning «Ὅντως ἐπεφάνη ἡμῖν ἡ χάρις τοῦ Χριστοῦ, καὶ…» (and any following piece whose start was not recognised)	PG 59, 687–714	PG059/works/spuria_p689.md
 pg59.spuria-p714	grc	36	Joannes Chrysostomus	Spuria et dubia: homily beginning «Ἐβουλόμην εἰς τέλος διανῦσαι τοῦ σταυροῦ τὰ…» (and any following piece whose start was not recognised)	PG 59, 713–720	PG059/works/spuria_p714.md
 pg59.spuria-p721	grc	253	Joannes Chrysostomus	Spuria et dubia: homily beginning «Ὦ πόση δύναμις τῆς ἡμετέρας πίστεως! ὢ πόσον…» (and any following piece whose start was not recognised)	PG 59, 719–756	PG059/works/spuria_p721.md
-pg59.spuria-p758	grc	67	Joannes Chrysostomus	Spuria et dubia: homily beginning «Φέρε δὴ, καὶ τῶν ὑμετέρων κρότων τὴν ὑμετέραν…» (and any following piece whose start was not recognised)	PG 59, 757–766	PG059/works/spuria_p758.md
-pg60.hom-in-acta-01	grc	68	Joannes Chrysostomus	Homiliae in Acta Apostolorum I	PG 60, 15–28	PG060/works/hom_in_acta_01.md
-pg60.hom-in-acta-02	grc	41	Joannes Chrysostomus	Homiliae in Acta Apostolorum II	PG 60, 27–36	PG060/works/hom_in_acta_02.md
-pg60.hom-in-acta-03	grc	51	Joannes Chrysostomus	Homiliae in Acta Apostolorum III	PG 60, 35–44	PG060/works/hom_in_acta_03.md
-pg60.hom-in-acta-04	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum IV	PG 60, 43–52	PG060/works/hom_in_acta_04.md
-pg60.hom-in-acta-05	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum V	PG 60, 51–58	PG060/works/hom_in_acta_05.md
-pg60.hom-in-acta-06	grc	44	Joannes Chrysostomus	Homiliae in Acta Apostolorum VI	PG 60, 57–64	PG060/works/hom_in_acta_06.md
-pg60.hom-in-acta-07	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum VII	PG 60, 65–72	PG060/works/hom_in_acta_07.md
-pg60.hom-in-acta-08	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum VIII	PG 60, 71–78	PG060/works/hom_in_acta_08.md
-pg60.hom-in-acta-09	grc	56	Joannes Chrysostomus	Homiliae in Acta Apostolorum IX	PG 60, 77–86	PG060/works/hom_in_acta_09.md
-pg60.hom-in-acta-10	grc	47	Joannes Chrysostomus	Homiliae in Acta Apostolorum X	PG 60, 87–96	PG060/works/hom_in_acta_10.md
-pg60.hom-in-acta-11	grc	37	Joannes Chrysostomus	Homiliae in Acta Apostolorum XI	PG 60, 95–102	PG060/works/hom_in_acta_11.md
-pg60.hom-in-acta-12	grc	33	Joannes Chrysostomus	Homiliae in Acta Apostolorum XII	PG 60, 101–106	PG060/works/hom_in_acta_12.md
-pg60.hom-in-acta-13	grc	40	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIII	PG 60, 107–114	PG060/works/hom_in_acta_13.md
-pg60.hom-in-acta-14	grc	47	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIV	PG 60, 113–122	PG060/works/hom_in_acta_14.md
-pg60.hom-in-acta-15	grc	41	Joannes Chrysostomus	Homiliae in Acta Apostolorum XV	PG 60, 121–130	PG060/works/hom_in_acta_15.md
-pg60.hom-in-acta-16	grc	39	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVI	PG 60, 129–136	PG060/works/hom_in_acta_16.md
-pg60.hom-in-acta-17	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVII	PG 60, 135–142	PG060/works/hom_in_acta_17.md
-pg60.hom-in-acta-18	grc	58	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVIII	PG 60, 143–152	PG060/works/hom_in_acta_18.md
-pg60.hom-in-acta-19	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIX	PG 60, 151–160	PG060/works/hom_in_acta_19.md
-pg60.hom-in-acta-20	grc	37	Joannes Chrysostomus	Homiliae in Acta Apostolorum XX	PG 60, 159–166	PG060/works/hom_in_acta_20.md
-pg60.hom-in-acta-21	grc	50	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXI	PG 60, 165–174	PG060/works/hom_in_acta_21.md
-pg60.hom-in-acta-22	grc	31	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXII	PG 60, 173–180	PG060/works/hom_in_acta_22.md
-pg60.hom-in-acta-23	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIII	PG 60, 179–186	PG060/works/hom_in_acta_23.md
-pg60.hom-in-acta-24	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIV	PG 60, 185–194	PG060/works/hom_in_acta_24.md
-pg60.hom-in-acta-25	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXV	PG 60, 193–200	PG060/works/hom_in_acta_25.md
-pg60.hom-in-acta-26	grc	35	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVI	PG 60, 199–206	PG060/works/hom_in_acta_26.md
-pg60.hom-in-acta-27	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVII	PG 60, 205–212	PG060/works/hom_in_acta_27.md
-pg60.hom-in-acta-28	grc	26	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVIII	PG 60, 211–216	PG060/works/hom_in_acta_28.md
-pg60.hom-in-acta-29-33	grc	184	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIX-XXXIII	PG 60, 215–248	PG060/works/hom_in_acta_29_33.md
-pg60.hom-in-acta-34	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXIV	PG 60, 247–254	PG060/works/hom_in_acta_34.md
-pg60.hom-in-acta-35	grc	28	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXV	PG 60, 253–260	PG060/works/hom_in_acta_35.md
-pg60.hom-in-acta-36	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVI	PG 60, 259–264	PG060/works/hom_in_acta_36.md
-pg60.hom-in-acta-37	grc	28	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVII	PG 60, 263–270	PG060/works/hom_in_acta_37.md
-pg60.hom-in-acta-38	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVIII	PG 60, 269–278	PG060/works/hom_in_acta_38.md
-pg60.hom-in-acta-39	grc	33	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXIX	PG 60, 277–284	PG060/works/hom_in_acta_39.md
-pg60.hom-in-acta-40	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XL	PG 60, 283–290	PG060/works/hom_in_acta_40.md
-pg60.hom-in-acta-41	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLI	PG 60, 289–298	PG060/works/hom_in_acta_41.md
-pg60.hom-in-acta-42-43	grc	66	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLII-XLIII	PG 60, 297–310	PG060/works/hom_in_acta_42_43.md
-pg60.hom-in-acta-44	grc	44	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLIV	PG 60, 309–316	PG060/works/hom_in_acta_44.md
-pg60.hom-in-acta-45-48	grc	135	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLV-XLVIII	PG 60, 315–340	PG060/works/hom_in_acta_45_48.md
-pg60.hom-in-acta-49	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLIX	PG 60, 339–346	PG060/works/hom_in_acta_49.md
-pg60.hom-in-acta-50	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum L	PG 60, 345–354	PG060/works/hom_in_acta_50.md
-pg60.hom-in-acta-51	grc	46	Joannes Chrysostomus	Homiliae in Acta Apostolorum LI	PG 60, 353–360	PG060/works/hom_in_acta_51.md
-pg60.hom-in-acta-52	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum LII	PG 60, 359–368	PG060/works/hom_in_acta_52.md
-pg60.hom-in-acta-53	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum LIII	PG 60, 369–376	PG060/works/hom_in_acta_53.md
-pg60.hom-in-acta-54	grc	35	Joannes Chrysostomus	Homiliae in Acta Apostolorum LIV	PG 60, 375–382	PG060/works/hom_in_acta_54.md
-pg60.hom-in-acta-55	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum LV	PG 60, 381–390	PG060/works/hom_in_acta_55.md
+pg59.spuria-p758	grc	67	Joannes Chrysostomus	Spuria et dubia: homily beginning «Φέρε δὴ, καὶ τῶν ὑμετέρων κρότων τὴν ὑμετέραν…» (and any following piece whose start was not recognised)	PG 59, 759–768	PG059/works/spuria_p758.md
+pg60.hom-in-acta-01	grc	68	Joannes Chrysostomus	Homiliae in Acta Apostolorum I	PG 60, 13–26	PG060/works/hom_in_acta_01.md
+pg60.hom-in-acta-02	grc	41	Joannes Chrysostomus	Homiliae in Acta Apostolorum II	PG 60, 25–34	PG060/works/hom_in_acta_02.md
+pg60.hom-in-acta-03	grc	51	Joannes Chrysostomus	Homiliae in Acta Apostolorum III	PG 60, 33–42	PG060/works/hom_in_acta_03.md
+pg60.hom-in-acta-04	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum IV	PG 60, 41–50	PG060/works/hom_in_acta_04.md
+pg60.hom-in-acta-05	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum V	PG 60, 49–56	PG060/works/hom_in_acta_05.md
+pg60.hom-in-acta-06	grc	44	Joannes Chrysostomus	Homiliae in Acta Apostolorum VI	PG 60, 55–62	PG060/works/hom_in_acta_06.md
+pg60.hom-in-acta-07	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum VII	PG 60, 63–70	PG060/works/hom_in_acta_07.md
+pg60.hom-in-acta-08	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum VIII	PG 60, 69–76	PG060/works/hom_in_acta_08.md
+pg60.hom-in-acta-09	grc	56	Joannes Chrysostomus	Homiliae in Acta Apostolorum IX	PG 60, 75–84	PG060/works/hom_in_acta_09.md
+pg60.hom-in-acta-10	grc	47	Joannes Chrysostomus	Homiliae in Acta Apostolorum X	PG 60, 85–94	PG060/works/hom_in_acta_10.md
+pg60.hom-in-acta-11	grc	37	Joannes Chrysostomus	Homiliae in Acta Apostolorum XI	PG 60, 93–100	PG060/works/hom_in_acta_11.md
+pg60.hom-in-acta-12	grc	33	Joannes Chrysostomus	Homiliae in Acta Apostolorum XII	PG 60, 99–104	PG060/works/hom_in_acta_12.md
+pg60.hom-in-acta-13	grc	40	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIII	PG 60, 105–112	PG060/works/hom_in_acta_13.md
+pg60.hom-in-acta-14	grc	47	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIV	PG 60, 111–120	PG060/works/hom_in_acta_14.md
+pg60.hom-in-acta-15	grc	41	Joannes Chrysostomus	Homiliae in Acta Apostolorum XV	PG 60, 119–128	PG060/works/hom_in_acta_15.md
+pg60.hom-in-acta-16	grc	39	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVI	PG 60, 127–134	PG060/works/hom_in_acta_16.md
+pg60.hom-in-acta-17	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVII	PG 60, 133–140	PG060/works/hom_in_acta_17.md
+pg60.hom-in-acta-18	grc	58	Joannes Chrysostomus	Homiliae in Acta Apostolorum XVIII	PG 60, 141–150	PG060/works/hom_in_acta_18.md
+pg60.hom-in-acta-19	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XIX	PG 60, 149–158	PG060/works/hom_in_acta_19.md
+pg60.hom-in-acta-20	grc	37	Joannes Chrysostomus	Homiliae in Acta Apostolorum XX	PG 60, 157–164	PG060/works/hom_in_acta_20.md
+pg60.hom-in-acta-21	grc	50	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXI	PG 60, 163–172	PG060/works/hom_in_acta_21.md
+pg60.hom-in-acta-22	grc	31	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXII	PG 60, 171–178	PG060/works/hom_in_acta_22.md
+pg60.hom-in-acta-23	grc	42	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIII	PG 60, 177–184	PG060/works/hom_in_acta_23.md
+pg60.hom-in-acta-24	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIV	PG 60, 183–192	PG060/works/hom_in_acta_24.md
+pg60.hom-in-acta-25	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXV	PG 60, 191–198	PG060/works/hom_in_acta_25.md
+pg60.hom-in-acta-26	grc	35	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVI	PG 60, 197–204	PG060/works/hom_in_acta_26.md
+pg60.hom-in-acta-27	grc	34	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVII	PG 60, 203–210	PG060/works/hom_in_acta_27.md
+pg60.hom-in-acta-28	grc	26	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXVIII	PG 60, 209–214	PG060/works/hom_in_acta_28.md
+pg60.hom-in-acta-29-33	grc	184	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXIX-XXXIII	PG 60, 213–246	PG060/works/hom_in_acta_29_33.md
+pg60.hom-in-acta-34	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXIV	PG 60, 245–252	PG060/works/hom_in_acta_34.md
+pg60.hom-in-acta-35	grc	28	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXV	PG 60, 251–258	PG060/works/hom_in_acta_35.md
+pg60.hom-in-acta-36	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVI	PG 60, 257–262	PG060/works/hom_in_acta_36.md
+pg60.hom-in-acta-37	grc	28	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVII	PG 60, 261–268	PG060/works/hom_in_acta_37.md
+pg60.hom-in-acta-38	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXVIII	PG 60, 267–276	PG060/works/hom_in_acta_38.md
+pg60.hom-in-acta-39	grc	33	Joannes Chrysostomus	Homiliae in Acta Apostolorum XXXIX	PG 60, 275–282	PG060/works/hom_in_acta_39.md
+pg60.hom-in-acta-40	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum XL	PG 60, 281–288	PG060/works/hom_in_acta_40.md
+pg60.hom-in-acta-41	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLI	PG 60, 287–296	PG060/works/hom_in_acta_41.md
+pg60.hom-in-acta-42-43	grc	66	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLII-XLIII	PG 60, 295–308	PG060/works/hom_in_acta_42_43.md
+pg60.hom-in-acta-44	grc	44	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLIV	PG 60, 307–314	PG060/works/hom_in_acta_44.md
+pg60.hom-in-acta-45-48	grc	135	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLV-XLVIII	PG 60, 313–338	PG060/works/hom_in_acta_45_48.md
+pg60.hom-in-acta-49	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum XLIX	PG 60, 337–344	PG060/works/hom_in_acta_49.md
+pg60.hom-in-acta-50	grc	43	Joannes Chrysostomus	Homiliae in Acta Apostolorum L	PG 60, 343–352	PG060/works/hom_in_acta_50.md
+pg60.hom-in-acta-51	grc	46	Joannes Chrysostomus	Homiliae in Acta Apostolorum LI	PG 60, 351–358	PG060/works/hom_in_acta_51.md
+pg60.hom-in-acta-52	grc	48	Joannes Chrysostomus	Homiliae in Acta Apostolorum LII	PG 60, 357–366	PG060/works/hom_in_acta_52.md
+pg60.hom-in-acta-53	grc	38	Joannes Chrysostomus	Homiliae in Acta Apostolorum LIII	PG 60, 367–374	PG060/works/hom_in_acta_53.md
+pg60.hom-in-acta-54	grc	35	Joannes Chrysostomus	Homiliae in Acta Apostolorum LIV	PG 60, 373–380	PG060/works/hom_in_acta_54.md
+pg60.hom-in-acta-55	grc	32	Joannes Chrysostomus	Homiliae in Acta Apostolorum LV	PG 60, 379–388	PG060/works/hom_in_acta_55.md
 pg60.hom-in-romanos-argumentum	grc	20	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos: Argumentum	PG 60, 391–394	PG060/works/hom_in_romanos_argumentum.md
 pg60.hom-in-romanos-01-04	grc	156	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos I-IV	PG 60, 395–422	PG060/works/hom_in_romanos_01_04.md
 pg60.hom-in-romanos-05	grc	67	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos V	PG 60, 421–432	PG060/works/hom_in_romanos_05.md
@@ -1049,15 +1049,15 @@ pg60.hom-in-romanos-17	grc	52	Joannes Chrysostomus	Homiliae in Epistolam ad Roma
 pg60.hom-in-romanos-18	grc	61	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XVIII	PG 60, 571–584	PG060/works/hom_in_romanos_18.md
 pg60.hom-in-romanos-19	grc	72	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XIX	PG 60, 583–596	PG060/works/hom_in_romanos_19.md
 pg60.hom-in-romanos-20	grc	36	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XX	PG 60, 595–602	PG060/works/hom_in_romanos_20.md
-pg60.hom-in-romanos-21	grc	53	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXI	PG 60, 601–612	PG060/works/hom_in_romanos_21.md
-pg60.hom-in-romanos-22-24	grc	110	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXII-XXIV	PG 60, 611–630	PG060/works/hom_in_romanos_22_24.md
-pg60.hom-in-romanos-25	grc	53	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXV	PG 60, 629–640	PG060/works/hom_in_romanos_25.md
-pg60.hom-in-romanos-26	grc	36	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVI	PG 60, 639–646	PG060/works/hom_in_romanos_26.md
-pg60.hom-in-romanos-27	grc	32	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVII	PG 60, 645–652	PG060/works/hom_in_romanos_27.md
-pg60.hom-in-romanos-28-30	grc	102	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVIII-XXX	PG 60, 651–670	PG060/works/hom_in_romanos_28_30.md
-pg60.hom-in-romanos-31	grc	47	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXXI	PG 60, 669–678	PG060/works/hom_in_romanos_31.md
-pg60.hom-in-romanos-32	grc	166	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXXII (with any piece up to p. 701 whose start was not recognised)	PG 60, 677–700	PG060/works/hom_in_romanos_32.md
-pg60.spuria-sermo-dominica-tyrophagi	grc	547	Joannes Chrysostomus	Spuria: Sermo in Dominica Tyrophagi, de poenitentia et eleemosyna, and the following pieces	PG 60, 701–778	PG060/works/spuria_sermo_dominica_tyrophagi.md
+pg60.hom-in-romanos-21	grc	53	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXI	PG 60, 599–610	PG060/works/hom_in_romanos_21.md
+pg60.hom-in-romanos-22-24	grc	110	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXII-XXIV	PG 60, 609–628	PG060/works/hom_in_romanos_22_24.md
+pg60.hom-in-romanos-25	grc	53	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXV	PG 60, 627–638	PG060/works/hom_in_romanos_25.md
+pg60.hom-in-romanos-26	grc	36	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVI	PG 60, 637–644	PG060/works/hom_in_romanos_26.md
+pg60.hom-in-romanos-27	grc	32	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVII	PG 60, 643–650	PG060/works/hom_in_romanos_27.md
+pg60.hom-in-romanos-28-30	grc	102	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXVIII-XXX	PG 60, 649–668	PG060/works/hom_in_romanos_28_30.md
+pg60.hom-in-romanos-31	grc	47	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXXI	PG 60, 667–676	PG060/works/hom_in_romanos_31.md
+pg60.hom-in-romanos-32	grc	166	Joannes Chrysostomus	Homiliae in Epistolam ad Romanos XXXII (with any piece up to p. 701 whose start was not recognised)	PG 60, 675–698	PG060/works/hom_in_romanos_32.md
+pg60.spuria-sermo-dominica-tyrophagi	grc	547	Joannes Chrysostomus	Spuria: Sermo in Dominica Tyrophagi, de poenitentia et eleemosyna, and the following pieces	PG 60, 699–776	PG060/works/spuria_sermo_dominica_tyrophagi.md
 pg61.hom-in-1-cor-01	grc	34	Joannes Chrysostomus	Homiliae in Epistolam I ad Corinthios I	PG 61, 11–16	PG061/works/hom_in_1_cor_01.md
 pg61.hom-in-1-cor-02	grc	33	Joannes Chrysostomus	Homiliae in Epistolam I ad Corinthios II	PG 61, 17–22	PG061/works/hom_in_1_cor_02.md
 pg61.hom-in-1-cor-03	grc	45	Joannes Chrysostomus	Homiliae in Epistolam I ad Corinthios III	PG 61, 21–30	PG061/works/hom_in_1_cor_03.md
@@ -1129,8 +1129,8 @@ pg62.hom-in-ephesios-12	grc	31	Joannes Chrysostomus	Homiliae in Epistolam ad Eph
 pg62.hom-in-ephesios-13	grc	39	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XIII	PG 62, 93–100	PG062/works/hom_in_ephesios_13.md
 pg62.hom-in-ephesios-14	grc	30	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XIV	PG 62, 99–106	PG062/works/hom_in_ephesios_14.md
 pg62.hom-in-ephesios-15-18	grc	115	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XV-XVIII	PG 62, 105–128	PG062/works/hom_in_ephesios_15_18.md
-pg62.hom-in-ephesios-19	grc	44	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XIX	PG 62, 127–134	PG062/works/hom_in_ephesios_19.md
-pg62.hom-in-ephesios-20	grc	79	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XX	PG 62, 135–150	PG062/works/hom_in_ephesios_20.md
+pg62.hom-in-ephesios-19	grc	44	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XIX	PG 62, 127–136	PG062/works/hom_in_ephesios_19.md
+pg62.hom-in-ephesios-20	grc	79	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XX	PG 62, 137–150	PG062/works/hom_in_ephesios_20.md
 pg62.hom-in-ephesios-21-24	grc	149	Joannes Chrysostomus	Homiliae in Epistolam ad Ephesios XXI-XXIV	PG 62, 149–178	PG062/works/hom_in_ephesios_21_24.md
 pg62.hom-in-philippenses-00	grc	19	Joannes Chrysostomus	Homiliae in Epistolam ad Philippenses Argumentum	PG 62, 177–182	PG062/works/hom_in_philippenses_00.md
 pg62.hom-in-philippenses-01	grc	37	Joannes Chrysostomus	Homiliae in Epistolam ad Philippenses I	PG 62, 181–190	PG062/works/hom_in_philippenses_01.md
@@ -1217,80 +1217,80 @@ pg63.hom-in-hebraeos-06	grc	40	Joannes Chrysostomus	Homiliae in Epistolam ad Heb
 pg63.hom-in-hebraeos-07	grc	39	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos VII	PG 63, 60–69	PG063/works/hom_in_hebraeos_07.md
 pg63.hom-in-hebraeos-08	grc	45	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos VIII	PG 63, 68–77	PG063/works/hom_in_hebraeos_08.md
 pg63.hom-in-hebraeos-09-18	grc	345	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos IX-XVIII	PG 63, 76–143	PG063/works/hom_in_hebraeos_09_18.md
-pg63.hom-in-hebraeos-19	grc	21	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XIX	PG 63, 142–145	PG063/works/hom_in_hebraeos_19.md
-pg63.hom-in-hebraeos-20	grc	27	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XX	PG 63, 146–151	PG063/works/hom_in_hebraeos_20.md
-pg63.hom-in-hebraeos-21-24	grc	67	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXI-XXIV	PG 63, 150–163	PG063/works/hom_in_hebraeos_21_24.md
-pg63.hom-in-hebraeos-25-26	grc	137	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXV-XXVI	PG 63, 162–187	PG063/works/hom_in_hebraeos_25_26.md
-pg63.hom-in-hebraeos-27	grc	36	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXVII	PG 63, 188–195	PG063/works/hom_in_hebraeos_27.md
-pg63.hom-in-hebraeos-28	grc	64	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXVIII	PG 63, 194–207	PG063/works/hom_in_hebraeos_28.md
-pg63.hom-in-hebraeos-29	grc	31	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXIX	PG 63, 206–211	PG063/works/hom_in_hebraeos_29.md
-pg63.hom-in-hebraeos-30	grc	23	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXX	PG 63, 210–215	PG063/works/hom_in_hebraeos_30.md
-pg63.hom-in-hebraeos-31	grc	32	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXI	PG 63, 216–223	PG063/works/hom_in_hebraeos_31.md
-pg63.hom-in-hebraeos-32	grc	31	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXII	PG 63, 222–227	PG063/works/hom_in_hebraeos_32.md
-pg63.hom-in-hebraeos-33	grc	41	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXIII	PG 63, 228–235	PG063/works/hom_in_hebraeos_33.md
-pg63.hom-in-hebraeos-34	grc	27	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXIV	PG 63, 234–460	PG063/works/hom_in_hebraeos_34.md
-pg63.homiliae-xi-01	grc	41	Joannes Chrysostomus	Homiliae XI nunc primum editae I	PG 63, 459–466	PG063/works/homiliae_xi_01.md
-pg63.homiliae-xi-02	grc	25	Joannes Chrysostomus	Homiliae XI nunc primum editae II	PG 63, 465–470	PG063/works/homiliae_xi_02.md
-pg63.homiliae-xi-03-04	grc	70	Joannes Chrysostomus	Homiliae XI nunc primum editae III-IV	PG 63, 471–482	PG063/works/homiliae_xi_03_04.md
-pg63.homiliae-xi-05	grc	35	Joannes Chrysostomus	Homiliae XI nunc primum editae V	PG 63, 483–488	PG063/works/homiliae_xi_05.md
-pg63.homiliae-xi-06	grc	10	Joannes Chrysostomus	Homiliae XI nunc primum editae VI	PG 63, 489–490	PG063/works/homiliae_xi_06.md
-pg63.homiliae-xi-07	grc	40	Joannes Chrysostomus	Homiliae XI nunc primum editae VII	PG 63, 491–498	PG063/works/homiliae_xi_07.md
-pg63.homiliae-xi-08-11	grc	246	Joannes Chrysostomus	Homiliae XI nunc primum editae VIII-XI	PG 63, 497–542	PG063/works/homiliae_xi_08_11.md
-pg63.other-p455	grc	38	Joannes Chrysostomus	Opera: In illud: In principio erat Verbum, and following pieces	PG 63, 541–548	PG063/works/other_p455.md
-pg63.other-p463	grc	1947	Joannes Chrysostomus	Opera: Eclogae ex diversis homiliis (one file)	PG 63, 549–894	PG063/works/other_p463.md
-pg63.other-p811	grc	224	Joannes Chrysostomus	Opera: Liturgia S. Joannis Chrysostomi (with the pieces up to p. 847)	PG 63, 893–932	PG063/works/other_p811.md
+pg63.hom-in-hebraeos-19	grc	21	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XIX	PG 63, 139–142	PG063/works/hom_in_hebraeos_19.md
+pg63.hom-in-hebraeos-20	grc	27	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XX	PG 63, 143–148	PG063/works/hom_in_hebraeos_20.md
+pg63.hom-in-hebraeos-21-24	grc	67	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXI-XXIV	PG 63, 147–160	PG063/works/hom_in_hebraeos_21_24.md
+pg63.hom-in-hebraeos-25-26	grc	137	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXV-XXVI	PG 63, 159–184	PG063/works/hom_in_hebraeos_25_26.md
+pg63.hom-in-hebraeos-27	grc	36	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXVII	PG 63, 185–192	PG063/works/hom_in_hebraeos_27.md
+pg63.hom-in-hebraeos-28	grc	64	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXVIII	PG 63, 191–204	PG063/works/hom_in_hebraeos_28.md
+pg63.hom-in-hebraeos-29	grc	31	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXIX	PG 63, 203–208	PG063/works/hom_in_hebraeos_29.md
+pg63.hom-in-hebraeos-30	grc	23	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXX	PG 63, 207–212	PG063/works/hom_in_hebraeos_30.md
+pg63.hom-in-hebraeos-31	grc	32	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXI	PG 63, 213–220	PG063/works/hom_in_hebraeos_31.md
+pg63.hom-in-hebraeos-32	grc	31	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXII	PG 63, 219–224	PG063/works/hom_in_hebraeos_32.md
+pg63.hom-in-hebraeos-33	grc	41	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXIII	PG 63, 225–232	PG063/works/hom_in_hebraeos_33.md
+pg63.hom-in-hebraeos-34	grc	27	Joannes Chrysostomus	Homiliae in Epistolam ad Hebraeos XXXIV	PG 63, 231–457	PG063/works/hom_in_hebraeos_34.md
+pg63.homiliae-xi-01	grc	41	Joannes Chrysostomus	Homiliae XI nunc primum editae I	PG 63, 461–468	PG063/works/homiliae_xi_01.md
+pg63.homiliae-xi-02	grc	25	Joannes Chrysostomus	Homiliae XI nunc primum editae II	PG 63, 467–472	PG063/works/homiliae_xi_02.md
+pg63.homiliae-xi-03-04	grc	70	Joannes Chrysostomus	Homiliae XI nunc primum editae III-IV	PG 63, 473–484	PG063/works/homiliae_xi_03_04.md
+pg63.homiliae-xi-05	grc	35	Joannes Chrysostomus	Homiliae XI nunc primum editae V	PG 63, 485–490	PG063/works/homiliae_xi_05.md
+pg63.homiliae-xi-06	grc	10	Joannes Chrysostomus	Homiliae XI nunc primum editae VI	PG 63, 491–492	PG063/works/homiliae_xi_06.md
+pg63.homiliae-xi-07	grc	40	Joannes Chrysostomus	Homiliae XI nunc primum editae VII	PG 63, 493–500	PG063/works/homiliae_xi_07.md
+pg63.homiliae-xi-08-11	grc	246	Joannes Chrysostomus	Homiliae XI nunc primum editae VIII-XI	PG 63, 499–544	PG063/works/homiliae_xi_08_11.md
+pg63.other-p455	grc	38	Joannes Chrysostomus	Opera: In illud: In principio erat Verbum, and following pieces	PG 63, 543–550	PG063/works/other_p455.md
+pg63.other-p463	grc	1947	Joannes Chrysostomus	Opera: Eclogae ex diversis homiliis (one file)	PG 63, 551–900	PG063/works/other_p463.md
+pg63.other-p811	grc	224	Joannes Chrysostomus	Opera: Liturgia S. Joannis Chrysostomi (with the pieces up to p. 847)	PG 63, 899–938	PG063/works/other_p811.md
 pg63.other-p848	grc	29	Joannes Chrysostomus	Opera: De patientia et de consummatione huius saeculi	PG 63, 931–936	PG063/works/other_p848.md
-pg64.homiliae-supplementariae-01	grc	26	Joannes Chrysostomus	Homiliae supplementariae I: De poenitentia	PG 64, 9–14	PG064/works/homiliae_supplementariae_01.md
-pg64.homiliae-supplementariae-02-03	grc	18	Joannes Chrysostomus	Homiliae supplementariae II-III (De iis qui in jejunio temperantes sunt, ...; one file)	PG 64, 13–16	PG064/works/homiliae_supplementariae_02_03.md
-pg64.homiliae-supplementariae-04-06	grc	34	Joannes Chrysostomus	Homiliae supplementariae IV-VI (Quod grave sit Dei benignitate abuti, ...; one file)	PG 64, 15–20	PG064/works/homiliae_supplementariae_04_06.md
-pg64.homiliae-supplementariae-07-08	grc	85	Joannes Chrysostomus	Homiliae supplementariae VII-VIII (In illud: Simile est regnum caelorum, ...; one file)	PG 64, 19–32	PG064/works/homiliae_supplementariae_07_08.md
-pg64.homiliae-supplementariae-09	grc	30	Joannes Chrysostomus	Homiliae supplementariae IX: In illud: Hic est Filius meus dilectus	PG 64, 31–36	PG064/works/homiliae_supplementariae_09.md
-pg64.homiliae-supplementariae-10	grc	67	Joannes Chrysostomus	Homiliae supplementariae X: In dictum evangelicum	PG 64, 35–46	PG064/works/homiliae_supplementariae_10.md
-pg64.homilia-supplementaria-47	grc	30	Joannes Chrysostomus	Homilia (Τοῦ ἐν ἁγίοις πατρὸς ἡμῶν Ἰωάννου …)	PG 64, 45–50	PG064/works/homilia_supplementaria_47.md
-pg64.testimonia-veterum	grc	167	Joannes Chrysostomus	Testimonia veterum de S. Joanne Chrysostomo (mostly Latin; Greek pages only)	PG 64, 51–78	PG064/works/testimonia_veterum.md
-pg64.appendix-homilia-01	grc	15		Appendix homiliarum I	PG 64, 411–418	PG064/works/appendix_homilia_01.md
-pg64.appendix-homilia-02	grc	22		Appendix homiliarum II	PG 64, 417–426	PG064/works/appendix_homilia_02.md
-pg64.appendix-homilia-03	grc	29		Appendix homiliarum III	PG 64, 425–438	PG064/works/appendix_homilia_03.md
-pg64.appendix-homilia-04	grc	23		Appendix homiliarum IV	PG 64, 437–446	PG064/works/appendix_homilia_04.md
-pg64.appendix-homilia-05	grc	18		Appendix homiliarum V	PG 64, 447–454	PG064/works/appendix_homilia_05.md
-pg64.appendix-homilia-06	grc	14		Appendix homiliarum VI	PG 64, 455–460	PG064/works/appendix_homilia_06.md
-pg64.appendix-homilia-07	grc	17		Appendix homiliarum VII	PG 64, 459–466	PG064/works/appendix_homilia_07.md
-pg64.appendix-homilia-08	grc	17		Appendix homiliarum VIII	PG 64, 467–474	PG064/works/appendix_homilia_08.md
-pg64.appendix-homilia-09	grc	43		Appendix homiliarum IX (and the following piece)	PG 64, 473–494	PG064/works/appendix_homilia_09.md
-pg64.fragmenta-in-vetus-testamentum	grc	1253	Joannes Chrysostomus	Fragmenta (eclogae) in libros Veteris Testamenti: Job, Proverbia, Jeremias, etc. (one file)	PG 64, 493–1058	PG064/works/fragmenta_in_vetus_testamentum.md
+pg64.homiliae-supplementariae-01	grc	26	Joannes Chrysostomus	Homiliae supplementariae I: De poenitentia	PG 64, 11–16	PG064/works/homiliae_supplementariae_01.md
+pg64.homiliae-supplementariae-02-03	grc	18	Joannes Chrysostomus	Homiliae supplementariae II-III (De iis qui in jejunio temperantes sunt, ...; one file)	PG 64, 15–18	PG064/works/homiliae_supplementariae_02_03.md
+pg64.homiliae-supplementariae-04-06	grc	34	Joannes Chrysostomus	Homiliae supplementariae IV-VI (Quod grave sit Dei benignitate abuti, ...; one file)	PG 64, 17–22	PG064/works/homiliae_supplementariae_04_06.md
+pg64.homiliae-supplementariae-07-08	grc	85	Joannes Chrysostomus	Homiliae supplementariae VII-VIII (In illud: Simile est regnum caelorum, ...; one file)	PG 64, 21–34	PG064/works/homiliae_supplementariae_07_08.md
+pg64.homiliae-supplementariae-09	grc	30	Joannes Chrysostomus	Homiliae supplementariae IX: In illud: Hic est Filius meus dilectus	PG 64, 33–38	PG064/works/homiliae_supplementariae_09.md
+pg64.homiliae-supplementariae-10	grc	67	Joannes Chrysostomus	Homiliae supplementariae X: In dictum evangelicum	PG 64, 37–48	PG064/works/homiliae_supplementariae_10.md
+pg64.homilia-supplementaria-47	grc	30	Joannes Chrysostomus	Homilia (Τοῦ ἐν ἁγίοις πατρὸς ἡμῶν Ἰωάννου …)	PG 64, 47–52	PG064/works/homilia_supplementaria_47.md
+pg64.testimonia-veterum	grc	167	Joannes Chrysostomus	Testimonia veterum de S. Joanne Chrysostomo (mostly Latin; Greek pages only)	PG 64, 89–116	PG064/works/testimonia_veterum.md
+pg64.appendix-homilia-01	grc	15		Appendix homiliarum I	PG 64, 417–424	PG064/works/appendix_homilia_01.md
+pg64.appendix-homilia-02	grc	22		Appendix homiliarum II	PG 64, 423–432	PG064/works/appendix_homilia_02.md
+pg64.appendix-homilia-03	grc	29		Appendix homiliarum III	PG 64, 431–444	PG064/works/appendix_homilia_03.md
+pg64.appendix-homilia-04	grc	23		Appendix homiliarum IV	PG 64, 443–452	PG064/works/appendix_homilia_04.md
+pg64.appendix-homilia-05	grc	18		Appendix homiliarum V	PG 64, 453–460	PG064/works/appendix_homilia_05.md
+pg64.appendix-homilia-06	grc	14		Appendix homiliarum VI	PG 64, 461–466	PG064/works/appendix_homilia_06.md
+pg64.appendix-homilia-07	grc	17		Appendix homiliarum VII	PG 64, 465–472	PG064/works/appendix_homilia_07.md
+pg64.appendix-homilia-08	grc	17		Appendix homiliarum VIII	PG 64, 473–480	PG064/works/appendix_homilia_08.md
+pg64.appendix-homilia-09	grc	43		Appendix homiliarum IX (and the following piece)	PG 64, 479–500	PG064/works/appendix_homilia_09.md
+pg64.fragmenta-in-vetus-testamentum	grc	1253	Joannes Chrysostomus	Fragmenta (eclogae) in libros Veteris Testamenti: Job, Proverbia, Jeremias, etc. (one file)	PG 64, 501–1058	PG064/works/fragmenta_in_vetus_testamentum.md
 pg64.precationes	grc	24	Joannes Chrysostomus	Precationes (Εὐχαί)	PG 64, 1057–1074	PG064/works/precationes.md
 pg64.meletius-de-natura-hominis	grc	520	Joannes Chrysostomus	De natura hominis (Meletius monachus; printed in this volume)	PG 64, 1073–1310	PG064/works/meletius_de_natura_hominis.md
-pg67.socrates-he-1	grc	260	Socrates Scholasticus	Historia ecclesiastica I	PG 67, 29–172	PG067/works/socrates_he_1.md
-pg67.socrates-he-2	grc	325	Socrates Scholasticus	Historia ecclesiastica II	PG 67, 173–360	PG067/works/socrates_he_2.md
-pg67.socrates-he-3	grc	151	Socrates Scholasticus	Historia ecclesiastica III	PG 67, 359–458	PG067/works/socrates_he_3.md
+pg67.socrates-he-1	grc	260	Socrates Scholasticus	Historia ecclesiastica I	PG 67, 29–180	PG067/works/socrates_he_1.md
+pg67.socrates-he-2	grc	325	Socrates Scholasticus	Historia ecclesiastica II	PG 67, 181–368	PG067/works/socrates_he_2.md
+pg67.socrates-he-3	grc	151	Socrates Scholasticus	Historia ecclesiastica III	PG 67, 367–458	PG067/works/socrates_he_3.md
 pg67.socrates-he-4	grc	185	Socrates Scholasticus	Historia ecclesiastica IV	PG 67, 457–564	PG067/works/socrates_he_4.md
 pg67.socrates-he-5	grc	136	Socrates Scholasticus	Historia ecclesiastica V	PG 67, 563–656	PG067/works/socrates_he_5.md
-pg67.socrates-he-6	grc	129	Socrates Scholasticus	Historia ecclesiastica VI	PG 67, 655–736	PG067/works/socrates_he_6.md
+pg67.socrates-he-6	grc	129	Socrates Scholasticus	Historia ecclesiastica VI	PG 67, 659–736	PG067/works/socrates_he_6.md
 pg67.socrates-he-7	grc	189	Socrates Scholasticus	Historia ecclesiastica VII	PG 67, 735–842	PG067/works/socrates_he_7.md
 pg67.sozomenus-dedicatio	grc	15	Sozomenus	Historia ecclesiastica: dedication to Theodosius II	PG 67, 845–852	PG067/works/sozomenus_dedicatio.md
 pg67.sozomenus-he-1	grc	144	Sozomenus	Historia ecclesiastica I	PG 67, 853–940	PG067/works/sozomenus_he_1.md
-pg67.sozomenus-he-2	grc	201	Sozomenus	Historia ecclesiastica II	PG 67, 939–1032	PG067/works/sozomenus_he_2.md
-pg67.sozomenus-he-3	grc	125	Sozomenus	Historia ecclesiastica III	PG 67, 1033–1110	PG067/works/sozomenus_he_3.md
-pg67.sozomenus-he-4	grc	170	Sozomenus	Historia ecclesiastica IV	PG 67, 1111–1208	PG067/works/sozomenus_he_4.md
-pg67.sozomenus-he-5	grc	139	Sozomenus	Historia ecclesiastica V	PG 67, 1207–1278	PG067/works/sozomenus_he_5.md
-pg67.sozomenus-he-6	grc	199	Sozomenus	Historia ecclesiastica VI	PG 67, 1279–1390	PG067/works/sozomenus_he_6.md
-pg67.sozomenus-he-7	grc	157	Sozomenus	Historia ecclesiastica VII	PG 67, 1391–1506	PG067/works/sozomenus_he_7.md
-pg67.sozomenus-he-8	grc	152	Sozomenus	Historia ecclesiastica VIII	PG 67, 1505–1590	PG067/works/sozomenus_he_8.md
+pg67.sozomenus-he-2	grc	201	Sozomenus	Historia ecclesiastica II	PG 67, 929–1032	PG067/works/sozomenus_he_2.md
+pg67.sozomenus-he-3	grc	125	Sozomenus	Historia ecclesiastica III	PG 67, 1043–1110	PG067/works/sozomenus_he_3.md
+pg67.sozomenus-he-4	grc	170	Sozomenus	Historia ecclesiastica IV	PG 67, 1111–1214	PG067/works/sozomenus_he_4.md
+pg67.sozomenus-he-5	grc	139	Sozomenus	Historia ecclesiastica V	PG 67, 1207–1282	PG067/works/sozomenus_he_5.md
+pg67.sozomenus-he-6	grc	199	Sozomenus	Historia ecclesiastica VI	PG 67, 1279–1416	PG067/works/sozomenus_he_6.md
+pg67.sozomenus-he-7	grc	157	Sozomenus	Historia ecclesiastica VII	PG 67, 1391–1508	PG067/works/sozomenus_he_7.md
+pg67.sozomenus-he-8	grc	152	Sozomenus	Historia ecclesiastica VIII	PG 67, 1505–1592	PG067/works/sozomenus_he_8.md
 pg67.sozomenus-he-9	grc	70	Sozomenus	Historia ecclesiastica IX	PG 67, 1591–1630	PG067/works/sozomenus_he_9.md
-pg68.de-adoratione-01	grc	205	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate I	PG 68, 144–214	PG068/works/de_adoratione_01.md
+pg68.de-adoratione-01	grc	205	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate I	PG 68, 127–214	PG068/works/de_adoratione_01.md
 pg68.de-adoratione-02	grc	172	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate II	PG 68, 213–282	PG068/works/de_adoratione_02.md
 pg68.de-adoratione-03	grc	52	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate III	PG 68, 281–302	PG068/works/de_adoratione_03.md
 pg68.de-adoratione-04	grc	141	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate IV	PG 68, 301–360	PG068/works/de_adoratione_04.md
 pg68.de-adoratione-05	grc	120	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate V	PG 68, 359–408	PG068/works/de_adoratione_05.md
 pg68.de-adoratione-06	grc	184	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate VI	PG 68, 407–482	PG068/works/de_adoratione_06.md
 pg68.de-adoratione-07	grc	132	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate VII	PG 68, 481–534	PG068/works/de_adoratione_07.md
-pg68.de-adoratione-08	grc	156	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate VIII	PG 68, 533–596	PG068/works/de_adoratione_08.md
-pg68.de-adoratione-09	grc	143	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate IX	PG 68, 595–652	PG068/works/de_adoratione_09.md
-pg68.de-adoratione-10	grc	188	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate X	PG 68, 651–728	PG068/works/de_adoratione_10.md
-pg68.de-adoratione-11	grc	138	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XI	PG 68, 727–784	PG068/works/de_adoratione_11.md
-pg68.de-adoratione-12	grc	155	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XII	PG 68, 783–846	PG068/works/de_adoratione_12.md
-pg68.de-adoratione-13	grc	109	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XIII	PG 68, 845–888	PG068/works/de_adoratione_13.md
-pg68.de-adoratione-14	grc	154	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XIV	PG 68, 887–948	PG068/works/de_adoratione_14.md
+pg68.de-adoratione-08	grc	156	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate VIII	PG 68, 533–594	PG068/works/de_adoratione_08.md
+pg68.de-adoratione-09	grc	143	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate IX	PG 68, 593–650	PG068/works/de_adoratione_09.md
+pg68.de-adoratione-10	grc	188	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate X	PG 68, 649–726	PG068/works/de_adoratione_10.md
+pg68.de-adoratione-11	grc	138	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XI	PG 68, 725–782	PG068/works/de_adoratione_11.md
+pg68.de-adoratione-12	grc	155	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XII	PG 68, 781–844	PG068/works/de_adoratione_12.md
+pg68.de-adoratione-13	grc	109	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XIII	PG 68, 843–886	PG068/works/de_adoratione_13.md
+pg68.de-adoratione-14	grc	154	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XIV	PG 68, 885–948	PG068/works/de_adoratione_14.md
 pg68.de-adoratione-15	grc	157	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XV	PG 68, 947–1010	PG068/works/de_adoratione_15.md
 pg68.de-adoratione-16	grc	131	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XVI	PG 68, 1009–1062	PG068/works/de_adoratione_16.md
 pg68.de-adoratione-17	grc	169	Cyrillus Alexandrinus	De adoratione et cultu in spiritu et veritate XVII	PG 68, 1061–1126	PG068/works/de_adoratione_17.md
@@ -1299,16 +1299,16 @@ pg69.glaphyra-in-genesim-2	grc	167	Cyrillus Alexandrinus	Glaphyra in Genesim II	
 pg69.glaphyra-in-genesim-3	grc	141	Cyrillus Alexandrinus	Glaphyra in Genesim III	PG 69, 125–178	PG069/works/glaphyra_in_genesim_3.md
 pg69.glaphyra-in-genesim-4	grc	132	Cyrillus Alexandrinus	Glaphyra in Genesim IV	PG 69, 177–226	PG069/works/glaphyra_in_genesim_4.md
 pg69.glaphyra-in-genesim-5	grc	164	Cyrillus Alexandrinus	Glaphyra in Genesim V	PG 69, 225–286	PG069/works/glaphyra_in_genesim_5.md
-pg69.glaphyra-in-genesim-6	grc	149	Cyrillus Alexandrinus	Glaphyra in Genesim VI	PG 69, 285–340	PG069/works/glaphyra_in_genesim_6.md
-pg69.glaphyra-in-genesim-7	grc	109	Cyrillus Alexandrinus	Glaphyra in Genesim VII	PG 69, 339–382	PG069/works/glaphyra_in_genesim_7.md
-pg69.glaphyra-in-exodum-1	grc	109	Cyrillus Alexandrinus	Glaphyra in Exodum I	PG 69, 381–422	PG069/works/glaphyra_in_exodum_1.md
-pg69.glaphyra-in-exodum-2	grc	216	Cyrillus Alexandrinus	Glaphyra in Exodum II	PG 69, 421–502	PG069/works/glaphyra_in_exodum_2.md
-pg69.glaphyra-in-exodum-3	grc	128	Cyrillus Alexandrinus	Glaphyra in Exodum III	PG 69, 501–550	PG069/works/glaphyra_in_exodum_3.md
-pg69.glaphyra-in-leviticum	grc	122	Cyrillus Alexandrinus	Glaphyra in Leviticum	PG 69, 549–594	PG069/works/glaphyra_in_leviticum.md
-pg69.glaphyra-in-numeros	grc	139	Cyrillus Alexandrinus	Glaphyra in Numeros	PG 69, 593–646	PG069/works/glaphyra_in_numeros.md
-pg69.glaphyra-in-deuteronomium	grc	81	Cyrillus Alexandrinus	Glaphyra in Deuteronomium	PG 69, 645–678	PG069/works/glaphyra_in_deuteronomium.md
-pg69.in-regum-libros	grc	39	Cyrillus Alexandrinus	Fragmenta in libros Regnorum	PG 69, 677–696	PG069/works/in_regum_libros.md
-pg69.explanatio-in-psalmos	grc	1341	Cyrillus Alexandrinus	Explanatio in Psalmos (with the pieces printed after it)	PG 69, 695–1302	PG069/works/explanatio_in_psalmos.md
+pg69.glaphyra-in-genesim-6	grc	149	Cyrillus Alexandrinus	Glaphyra in Genesim VI	PG 69, 285–342	PG069/works/glaphyra_in_genesim_6.md
+pg69.glaphyra-in-genesim-7	grc	109	Cyrillus Alexandrinus	Glaphyra in Genesim VII	PG 69, 341–386	PG069/works/glaphyra_in_genesim_7.md
+pg69.glaphyra-in-exodum-1	grc	109	Cyrillus Alexandrinus	Glaphyra in Exodum I	PG 69, 385–426	PG069/works/glaphyra_in_exodum_1.md
+pg69.glaphyra-in-exodum-2	grc	216	Cyrillus Alexandrinus	Glaphyra in Exodum II	PG 69, 425–506	PG069/works/glaphyra_in_exodum_2.md
+pg69.glaphyra-in-exodum-3	grc	128	Cyrillus Alexandrinus	Glaphyra in Exodum III	PG 69, 505–554	PG069/works/glaphyra_in_exodum_3.md
+pg69.glaphyra-in-leviticum	grc	122	Cyrillus Alexandrinus	Glaphyra in Leviticum	PG 69, 553–598	PG069/works/glaphyra_in_leviticum.md
+pg69.glaphyra-in-numeros	grc	139	Cyrillus Alexandrinus	Glaphyra in Numeros	PG 69, 597–650	PG069/works/glaphyra_in_numeros.md
+pg69.glaphyra-in-deuteronomium	grc	81	Cyrillus Alexandrinus	Glaphyra in Deuteronomium	PG 69, 649–682	PG069/works/glaphyra_in_deuteronomium.md
+pg69.in-regum-libros	grc	39	Cyrillus Alexandrinus	Fragmenta in libros Regnorum	PG 69, 681–700	PG069/works/in_regum_libros.md
+pg69.explanatio-in-psalmos	grc	1341	Cyrillus Alexandrinus	Explanatio in Psalmos (with the pieces printed after it)	PG 69, 699–1310	PG069/works/explanatio_in_psalmos.md
 pg70.in-isaiam-1	grc	792	Cyrillus Alexandrinus	Commentarius in Isaiam prophetam I (orationes VI)	PG 70, 9–304	PG070/works/in_isaiam_1.md
 pg70.in-isaiam-2	grc	671	Cyrillus Alexandrinus	Commentarius in Isaiam prophetam II (tomi V)	PG 70, 303–556	PG070/works/in_isaiam_2.md
 pg70.in-isaiam-3	grc	800	Cyrillus Alexandrinus	Commentarius in Isaiam prophetam III (tomi V)	PG 70, 555–858	PG070/works/in_isaiam_3.md
@@ -1363,16 +1363,16 @@ pg75.de-incarnatione-domini	grc	147	Cyrillus Alexandrinus	De incarnatione Domini
 pg76.adversus-nestorium-1	grc	121	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus I	PG 76, 9–58	PG076/works/adversus_nestorium_1.md
 pg76.adversus-nestorium-2	grc	135	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus II	PG 76, 57–112	PG076/works/adversus_nestorium_2.md
 pg76.adversus-nestorium-3	grc	147	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus III	PG 76, 111–168	PG076/works/adversus_nestorium_3.md
-pg76.adversus-nestorium-4	grc	104	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus IV	PG 76, 167–210	PG076/works/adversus_nestorium_4.md
-pg76.adversus-nestorium-5	grc	104	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus V	PG 76, 209–248	PG076/works/adversus_nestorium_5.md
+pg76.adversus-nestorium-4	grc	104	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus IV	PG 76, 167–208	PG076/works/adversus_nestorium_4.md
+pg76.adversus-nestorium-5	grc	104	Cyrillus Alexandrinus	Adversus Nestorii blasphemias, tomus V	PG 76, 207–248	PG076/works/adversus_nestorium_5.md
 pg76.dialogus-cum-nestorio	grc	11	Cyrillus Alexandrinus	Dialogus cum Nestorio quod sancta Virgo Deipara sit	PG 76, 249–256	PG076/works/dialogus_cum_nestorio.md
 pg76.adversus-nolentes-confiteri-deiparam	grc	88	Cyrillus Alexandrinus	Adversus nolentes confiteri sanctam Virginem esse Deiparam	PG 76, 255–290	PG076/works/adversus_nolentes_confiteri_deiparam.md
 pg76.explicatio-duodecim-capitum	grc	44	Cyrillus Alexandrinus	Explicatio duodecim capitum	PG 76, 293–316	PG076/works/explicatio_duodecim_capitum.md
 pg76.apologeticus-contra-orientales	grc	168	Cyrillus Alexandrinus	Apologeticus pro duodecim capitibus contra Orientales	PG 76, 315–386	PG076/works/apologeticus_contra_orientales.md
 pg76.epistola-ad-euoptium	grc	157	Cyrillus Alexandrinus	Epistola ad Euoptium adversus impugnationem duodecim capitum a Theodoreto editam	PG 76, 385–452	PG076/works/epistola_ad_euoptium.md
-pg76.apologeticus-ad-theodosium	grc	83	Cyrillus Alexandrinus	Apologeticus ad imperatorem Theodosium	PG 76, 453–488	PG076/works/apologeticus_ad_theodosium.md
-pg76.contra-julianum-1	grc	136	Cyrillus Alexandrinus	Pro sancta Christianorum religione adversus libros Juliani I (with the dedication to Theodosius)	PG 76, 505–560	PG076/works/contra_julianum_1.md
-pg76.contra-julianum-2	grc	146	Cyrillus Alexandrinus	Adversus Julianum II	PG 76, 559–614	PG076/works/contra_julianum_2.md
+pg76.apologeticus-ad-theodosium	grc	83	Cyrillus Alexandrinus	Apologeticus ad imperatorem Theodosium	PG 76, 453–486	PG076/works/apologeticus_ad_theodosium.md
+pg76.contra-julianum-1	grc	136	Cyrillus Alexandrinus	Pro sancta Christianorum religione adversus libros Juliani I (with the dedication to Theodosius)	PG 76, 503–558	PG076/works/contra_julianum_1.md
+pg76.contra-julianum-2	grc	146	Cyrillus Alexandrinus	Adversus Julianum II	PG 76, 557–614	PG076/works/contra_julianum_2.md
 pg76.contra-julianum-3	grc	165	Cyrillus Alexandrinus	Adversus Julianum III	PG 76, 613–676	PG076/works/contra_julianum_3.md
 pg76.contra-julianum-4	grc	151	Cyrillus Alexandrinus	Adversus Julianum IV	PG 76, 675–732	PG076/works/contra_julianum_4.md
 pg76.contra-julianum-5	grc	125	Cyrillus Alexandrinus	Adversus Julianum V	PG 76, 731–780	PG076/works/contra_julianum_5.md
@@ -1392,7 +1392,7 @@ pg77.homiliae-paschales	grc	1412	Cyrillus Alexandrinus	Homiliae paschales I-XXX	
 pg77.homiliae-diversae	grc	331	Cyrillus Alexandrinus	Homiliae diversae	PG 77, 981–1120	PG077/works/homiliae_diversae.md
 pg77.dubia-de-trinitate	grc	136	Cyrillus Alexandrinus (dubia)	De Trinitate	PG 77, 1121–1178	PG077/works/dubia_de_trinitate.md
 pg77.collectanea	grc	285	Cyrillus Alexandrinus et alii	Collectanea	PG 77, 1177–1290	PG077/works/collectanea.md
-pg77.theodotus-expositio-symboli	grc	87	Theodotus Ancyranus	Expositio symboli Nicaeni	PG 77, 1307–1350	PG077/works/theodotus_expositio_symboli.md
+pg77.theodotus-expositio-symboli	grc	87	Theodotus Ancyranus	Expositio symboli Nicaeni	PG 77, 1313–1356	PG077/works/theodotus_expositio_symboli.md
 pg77.theodotus-homiliae	grc	156	Theodotus Ancyranus	Homiliae	PG 77, 1349–1412	PG077/works/theodotus_homiliae.md
 pg77.paulus-emesenus-homiliae	grc	27	Paulus Emesenus	Homiliae	PG 77, 1425–1444	PG077/works/paulus_emesenus_homiliae.md
 pg77.acacius-berrhoeensis-epistola	grc	2	Acacius Berrhoeensis	Epistola	PG 77, 1445–1446	PG077/works/acacius_berrhoeensis_epistola.md
@@ -1406,9 +1406,9 @@ pg78.epistolae-3	grc	627	Isidorus Pelusiota	Epistolae, liber III	PG 78, 727–10
 pg78.epistolae-4	grc	490	Isidorus Pelusiota	Epistolae, liber IV	PG 78, 1047–1326	PG078/works/epistolae_4.md
 pg78.epistolae-5	grc	622	Isidorus Pelusiota	Epistolae, liber V	PG 78, 1325–1646	PG078/works/epistolae_5.md
 pg78.zosimus-alloquia	grc	47	Zosimus abbas	Alloquia	PG 78, 1679–1700	PG078/works/zosimus_alloquia.md
-pg79.epistolae-1	grc	375	Nilus Ancyranus	Epistolarum liber I	PG 79, 70–231	PG079/works/epistolae_1.md
-pg79.epistolae-2	grc	444	Nilus Ancyranus	Epistolarum liber II	PG 79, 230–415	PG079/works/epistolae_2.md
-pg79.epistolae-3	grc	364	Nilus Ancyranus	Epistolarum liber III	PG 79, 414–564	PG079/works/epistolae_3.md
+pg79.epistolae-1	grc	375	Nilus Ancyranus	Epistolarum liber I	PG 79, 59–220	PG079/works/epistolae_1.md
+pg79.epistolae-2	grc	444	Nilus Ancyranus	Epistolarum liber II	PG 79, 219–404	PG079/works/epistolae_2.md
+pg79.epistolae-3	grc	364	Nilus Ancyranus	Epistolarum liber III	PG 79, 403–564	PG079/works/epistolae_3.md
 pg79.epistolae-4	grc	42	Nilus Ancyranus	Epistolarum liber IV	PG 79, 563–582	PG079/works/epistolae_4.md
 pg79.narrationes	grc	177	Nilus Ancyranus	Narrationes de caede monachorum in monte Sina	PG 79, 589–696	PG079/works/narrationes.md
 pg79.oratio-in-albianum	grc	28	Nilus Ancyranus	Oratio in Albianum	PG 79, 695–712	PG079/works/oratio_in_albianum.md
@@ -1426,7 +1426,7 @@ pg79.capita-paraenetica	grc	29	Nilus Ancyranus	Capita paraenetica	PG 79, 1249–
 pg79.sermo	grc	34	Nilus Ancyranus	Sermo	PG 79, 1265–1280	PG079/works/sermo.md
 pg79.spuria-tractatus-moralis	grc	13		Spuria: Tractatus moralis	PG 79, 1279–1286	PG079/works/spuria_tractatus_moralis.md
 pg79.spuria-epicteti-manuale	grc	58		Spuria: Epicteti manuale (christianised paraphrase)	PG 79, 1285–1316	PG079/works/spuria_epicteti_manuale.md
-pg79.de-octo-vitiis	grc	124	Nilus Ancyranus	De octo vitiis	PG 79, 1449–1498	PG079/works/de_octo_vitiis.md
+pg79.de-octo-vitiis	grc	124	Nilus Ancyranus	De octo vitiis	PG 79, 1435–1484	PG079/works/de_octo_vitiis.md
 pg79.orationum-fragmenta	grc	11	Nilus Ancyranus	Orationum et homiliarum fragmenta	PG 79, 1497–1502	PG079/works/orationum_fragmenta.md
 pg80.quaestiones-in-genesin	grc	300	Theodoretus Cyrrhensis	Quaestiones in Genesin	PG 80, 75–224	PG080/works/quaestiones_in_genesin.md
 pg80.quaestiones-in-exodum	grc	144	Theodoretus Cyrrhensis	Quaestiones in Exodum	PG 80, 223–296	PG080/works/quaestiones_in_exodum.md
@@ -1442,63 +1442,63 @@ pg80.quaestiones-in-3-regnorum	grc	164	Theodoretus Cyrrhensis	Quaestiones in III
 pg80.quaestiones-in-4-regnorum	grc	88	Theodoretus Cyrrhensis	Quaestiones in IV Regnorum	PG 80, 753–800	PG080/works/quaestiones_in_4_regnorum.md
 pg80.quaestiones-in-paralipomenon	grc	133	Theodoretus Cyrrhensis	Quaestiones in Paralipomenon	PG 80, 799–856	PG080/works/quaestiones_in_paralipomenon.md
 pg80.interpretatio-in-psalmos	grc	2379	Theodoretus Cyrrhensis	Interpretatio in Psalmos	PG 80, 855–1998	PG080/works/interpretatio_in_psalmos.md
-pg81.in-canticum	grc	445	Theodoretus Cyrrhensis	Interpretatio in Canticum canticorum	PG 81, 40–229	PG081/works/in_canticum.md
-pg81.in-isaiam	grc	595	Theodoretus Cyrrhensis	Interpretatio in Isaiam	PG 81, 228–509	PG081/works/in_isaiam.md
-pg81.in-jeremiam	grc	641	Theodoretus Cyrrhensis	Interpretatio in Jeremiam (cum Baruch et Threnis)	PG 81, 508–821	PG081/works/in_jeremiam.md
-pg81.in-ezechielem	grc	1012	Theodoretus Cyrrhensis	Interpretatio in Ezechielem	PG 81, 820–1269	PG081/works/in_ezechielem.md
-pg81.in-danielem	grc	672	Theodoretus Cyrrhensis	Commentarius in visiones Danielis	PG 81, 1268–1559	PG081/works/in_danielem.md
-pg81.in-xii-prophetas-praefatio	grc	11	Theodoretus Cyrrhensis	Interpretatio in XII prophetas minores, praefatio	PG 81, 1558–1565	PG081/works/in_xii_prophetas_praefatio.md
-pg81.in-osee	grc	189	Theodoretus Cyrrhensis	Interpretatio in Osee	PG 81, 1564–1647	PG081/works/in_osee.md
-pg81.in-joel	grc	71	Theodoretus Cyrrhensis	Interpretatio in Joel	PG 81, 1646–1677	PG081/works/in_joel.md
-pg81.in-amos	grc	108	Theodoretus Cyrrhensis	Interpretatio in Amos	PG 81, 1676–1723	PG081/works/in_amos.md
-pg81.in-abdiam	grc	23	Theodoretus Cyrrhensis	Interpretatio in Abdiam	PG 81, 1722–1733	PG081/works/in_abdiam.md
-pg81.in-jonam	grc	51	Theodoretus Cyrrhensis	Interpretatio in Jonam	PG 81, 1732–1755	PG081/works/in_jonam.md
-pg81.in-michaeam	grc	108	Theodoretus Cyrrhensis	Interpretatio in Michaeam	PG 81, 1754–1801	PG081/works/in_michaeam.md
-pg81.in-nahum	grc	50	Theodoretus Cyrrhensis	Interpretatio in Nahum	PG 81, 1800–1823	PG081/works/in_nahum.md
-pg81.in-habacuc	grc	64	Theodoretus Cyrrhensis	Interpretatio in Habacuc	PG 81, 1822–1851	PG081/works/in_habacuc.md
-pg81.in-sophoniam	grc	54	Theodoretus Cyrrhensis	Interpretatio in Sophoniam	PG 81, 1850–1873	PG081/works/in_sophoniam.md
-pg81.in-aggaeum	grc	30	Theodoretus Cyrrhensis	Interpretatio in Aggaeum	PG 81, 1872–1887	PG081/works/in_aggaeum.md
-pg81.in-zachariam	grc	205	Theodoretus Cyrrhensis	Interpretatio in Zachariam	PG 81, 1886–1973	PG081/works/in_zachariam.md
-pg81.in-malachiam	grc	63	Theodoretus Cyrrhensis	Interpretatio in Malachiam	PG 81, 1972–2001	PG081/works/in_malachiam.md
-pg82.in-romanos	grc	446	Theodoretus Cyrrhensis	Interpretatio epistolae ad Romanos (cum praefatione in XIV epistolas)	PG 82, 64–255	PG082/works/in_romanos.md
-pg82.in-1-corinthios	grc	355	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Corinthios	PG 82, 254–409	PG082/works/in_1_corinthios.md
-pg82.in-2-corinthios	grc	193	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Corinthios	PG 82, 408–493	PG082/works/in_2_corinthios.md
-pg82.in-galatas	grc	103	Theodoretus Cyrrhensis	Interpretatio epistolae ad Galatas	PG 82, 492–539	PG082/works/in_galatas.md
-pg82.in-ephesios	grc	120	Theodoretus Cyrrhensis	Interpretatio epistolae ad Ephesios	PG 82, 538–591	PG082/works/in_ephesios.md
-pg82.in-philippenses	grc	75	Theodoretus Cyrrhensis	Interpretatio epistolae ad Philippenses	PG 82, 590–625	PG082/works/in_philippenses.md
-pg82.in-colossenses	grc	85	Theodoretus Cyrrhensis	Interpretatio epistolae ad Colossenses	PG 82, 624–661	PG082/works/in_colossenses.md
-pg82.in-1-thessalonicenses	grc	67	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Thessalonicenses	PG 82, 660–691	PG082/works/in_1_thessalonicenses.md
-pg82.in-2-thessalonicenses	grc	38	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Thessalonicenses	PG 82, 690–707	PG082/works/in_2_thessalonicenses.md
-pg82.in-hebraeos	grc	268	Theodoretus Cyrrhensis	Interpretatio epistolae ad Hebraeos	PG 82, 706–821	PG082/works/in_hebraeos.md
-pg82.in-1-timotheum	grc	101	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Timotheum	PG 82, 820–865	PG082/works/in_1_timotheum.md
-pg82.in-2-timotheum	grc	60	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Timotheum	PG 82, 864–891	PG082/works/in_2_timotheum.md
-pg82.in-titum	grc	29	Theodoretus Cyrrhensis	Interpretatio epistolae ad Titum	PG 82, 890–905	PG082/works/in_titum.md
-pg82.in-philemonem	grc	17	Theodoretus Cyrrhensis	Interpretatio epistolae ad Philemonem	PG 82, 904–915	PG082/works/in_philemonem.md
-pg82.historia-ecclesiastica	grc	952	Theodoretus Cyrrhensis	Historia ecclesiastica	PG 82, 914–1284	PG082/works/historia_ecclesiastica.md
-pg82.historia-religiosa	grc	579	Theodoretus Cyrrhensis	Historia religiosa (Philotheus)	PG 82, 1283–1500	PG082/works/historia_religiosa.md
-pg82.de-divina-caritate	grc	61	Theodoretus Cyrrhensis	Oratio de divina et sancta caritate	PG 82, 1499–1522	PG082/works/de_divina_caritate.md
-pg83.eranistes	grc	662	Theodoretus Cyrrhensis	Eranistes (dialogi I-III)	PG 83, 36–341	PG083/works/eranistes.md
-pg83.haereticarum-fabularum-compendium	grc	508	Theodoretus Cyrrhensis	Haereticarum fabularum compendium	PG 83, 340–561	PG083/works/haereticarum_fabularum_compendium.md
-pg83.de-providentia	grc	593	Theodoretus Cyrrhensis	De providentia orationes X	PG 83, 560–803	PG083/works/de_providentia.md
-pg83.graecarum-affectionum-curatio	grc	853	Theodoretus Cyrrhensis	Graecarum affectionum curatio	PG 83, 806–1154	PG083/works/graecarum_affectionum_curatio.md
+pg81.in-canticum	grc	445	Theodoretus Cyrrhensis	Interpretatio in Canticum canticorum	PG 81, 27–216	PG081/works/in_canticum.md
+pg81.in-isaiam	grc	595	Theodoretus Cyrrhensis	Interpretatio in Isaiam	PG 81, 215–496	PG081/works/in_isaiam.md
+pg81.in-jeremiam	grc	641	Theodoretus Cyrrhensis	Interpretatio in Jeremiam (cum Baruch et Threnis)	PG 81, 495–808	PG081/works/in_jeremiam.md
+pg81.in-ezechielem	grc	1012	Theodoretus Cyrrhensis	Interpretatio in Ezechielem	PG 81, 807–1256	PG081/works/in_ezechielem.md
+pg81.in-danielem	grc	672	Theodoretus Cyrrhensis	Commentarius in visiones Danielis	PG 81, 1255–1546	PG081/works/in_danielem.md
+pg81.in-xii-prophetas-praefatio	grc	11	Theodoretus Cyrrhensis	Interpretatio in XII prophetas minores, praefatio	PG 81, 1545–1552	PG081/works/in_xii_prophetas_praefatio.md
+pg81.in-osee	grc	189	Theodoretus Cyrrhensis	Interpretatio in Osee	PG 81, 1551–1634	PG081/works/in_osee.md
+pg81.in-joel	grc	71	Theodoretus Cyrrhensis	Interpretatio in Joel	PG 81, 1633–1664	PG081/works/in_joel.md
+pg81.in-amos	grc	108	Theodoretus Cyrrhensis	Interpretatio in Amos	PG 81, 1663–1710	PG081/works/in_amos.md
+pg81.in-abdiam	grc	23	Theodoretus Cyrrhensis	Interpretatio in Abdiam	PG 81, 1709–1720	PG081/works/in_abdiam.md
+pg81.in-jonam	grc	51	Theodoretus Cyrrhensis	Interpretatio in Jonam	PG 81, 1719–1742	PG081/works/in_jonam.md
+pg81.in-michaeam	grc	108	Theodoretus Cyrrhensis	Interpretatio in Michaeam	PG 81, 1741–1788	PG081/works/in_michaeam.md
+pg81.in-nahum	grc	50	Theodoretus Cyrrhensis	Interpretatio in Nahum	PG 81, 1787–1810	PG081/works/in_nahum.md
+pg81.in-habacuc	grc	64	Theodoretus Cyrrhensis	Interpretatio in Habacuc	PG 81, 1809–1838	PG081/works/in_habacuc.md
+pg81.in-sophoniam	grc	54	Theodoretus Cyrrhensis	Interpretatio in Sophoniam	PG 81, 1837–1860	PG081/works/in_sophoniam.md
+pg81.in-aggaeum	grc	30	Theodoretus Cyrrhensis	Interpretatio in Aggaeum	PG 81, 1859–1874	PG081/works/in_aggaeum.md
+pg81.in-zachariam	grc	205	Theodoretus Cyrrhensis	Interpretatio in Zachariam	PG 81, 1873–1960	PG081/works/in_zachariam.md
+pg81.in-malachiam	grc	63	Theodoretus Cyrrhensis	Interpretatio in Malachiam	PG 81, 1959–1988	PG081/works/in_malachiam.md
+pg82.in-romanos	grc	446	Theodoretus Cyrrhensis	Interpretatio epistolae ad Romanos (cum praefatione in XIV epistolas)	PG 82, 35–226	PG082/works/in_romanos.md
+pg82.in-1-corinthios	grc	355	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Corinthios	PG 82, 225–376	PG082/works/in_1_corinthios.md
+pg82.in-2-corinthios	grc	193	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Corinthios	PG 82, 375–460	PG082/works/in_2_corinthios.md
+pg82.in-galatas	grc	103	Theodoretus Cyrrhensis	Interpretatio epistolae ad Galatas	PG 82, 459–506	PG082/works/in_galatas.md
+pg82.in-ephesios	grc	120	Theodoretus Cyrrhensis	Interpretatio epistolae ad Ephesios	PG 82, 505–558	PG082/works/in_ephesios.md
+pg82.in-philippenses	grc	75	Theodoretus Cyrrhensis	Interpretatio epistolae ad Philippenses	PG 82, 557–592	PG082/works/in_philippenses.md
+pg82.in-colossenses	grc	85	Theodoretus Cyrrhensis	Interpretatio epistolae ad Colossenses	PG 82, 591–628	PG082/works/in_colossenses.md
+pg82.in-1-thessalonicenses	grc	67	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Thessalonicenses	PG 82, 627–658	PG082/works/in_1_thessalonicenses.md
+pg82.in-2-thessalonicenses	grc	38	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Thessalonicenses	PG 82, 657–674	PG082/works/in_2_thessalonicenses.md
+pg82.in-hebraeos	grc	268	Theodoretus Cyrrhensis	Interpretatio epistolae ad Hebraeos	PG 82, 673–788	PG082/works/in_hebraeos.md
+pg82.in-1-timotheum	grc	101	Theodoretus Cyrrhensis	Interpretatio epistolae I ad Timotheum	PG 82, 787–832	PG082/works/in_1_timotheum.md
+pg82.in-2-timotheum	grc	60	Theodoretus Cyrrhensis	Interpretatio epistolae II ad Timotheum	PG 82, 831–858	PG082/works/in_2_timotheum.md
+pg82.in-titum	grc	29	Theodoretus Cyrrhensis	Interpretatio epistolae ad Titum	PG 82, 857–872	PG082/works/in_titum.md
+pg82.in-philemonem	grc	17	Theodoretus Cyrrhensis	Interpretatio epistolae ad Philemonem	PG 82, 871–882	PG082/works/in_philemonem.md
+pg82.historia-ecclesiastica	grc	952	Theodoretus Cyrrhensis	Historia ecclesiastica	PG 82, 881–1284	PG082/works/historia_ecclesiastica.md
+pg82.historia-religiosa	grc	579	Theodoretus Cyrrhensis	Historia religiosa (Philotheus)	PG 82, 1283–1498	PG082/works/historia_religiosa.md
+pg82.de-divina-caritate	grc	61	Theodoretus Cyrrhensis	Oratio de divina et sancta caritate	PG 82, 1497–1522	PG082/works/de_divina_caritate.md
+pg83.eranistes	grc	662	Theodoretus Cyrrhensis	Eranistes (dialogi I-III)	PG 83, 27–336	PG083/works/eranistes.md
+pg83.haereticarum-fabularum-compendium	grc	508	Theodoretus Cyrrhensis	Haereticarum fabularum compendium	PG 83, 335–556	PG083/works/haereticarum_fabularum_compendium.md
+pg83.de-providentia	grc	593	Theodoretus Cyrrhensis	De providentia orationes X	PG 83, 555–774	PG083/works/de_providentia.md
+pg83.graecarum-affectionum-curatio	grc	853	Theodoretus Cyrrhensis	Graecarum affectionum curatio	PG 83, 777–1154	PG083/works/graecarum_affectionum_curatio.md
 pg83.contra-nestorium-ad-sporacium	grc	26	Theodoretus Cyrrhensis	Contra Nestorium ad Sporacium	PG 83, 1153–1164	PG083/works/contra_nestorium_ad_sporacium.md
 pg83.orationes-xxvii	grc	5	Theodoretus Cyrrhensis	Pentalogium et orationes (fragmenta: Logoi xz' pros diaphorous theseis)	PG 83, 1163–1174	PG083/works/orationes_xxvii.md
 pg83.epistolae	grc	736	Theodoretus Cyrrhensis	Epistolae	PG 83, 1173–1486	PG083/works/epistolae.md
 pg84.auctarium	grc	113	Theodoretus Cyrrhensis	Auctarium (Garnier): sermones, homiliae, epistolae et fragmenta	PG 84, 19–98	PG084/works/auctarium.md
 pg84.synodicon-graeca	grc	28		Synodicon adversus tragoediam Irenaei (Greek passages)	PG 84, 553–834	PG084/works/synodicon_graeca.md
-pg85.basilius-orationes	grc	961	Basilius Seleuciensis	Orationes	PG 85, 36–503	PG085/works/basilius_orationes.md
-pg85.basilius-vita-theclae	grc	190	Basilius Seleuciensis	De vita et miraculis S. Theclae, liber I	PG 85, 506–591	PG085/works/basilius_vita_theclae.md
-pg85.basilius-miracula-theclae	grc	185	Basilius Seleuciensis	De vita et miraculis S. Theclae, liber II (miracula)	PG 85, 590–667	PG085/works/basilius_miracula_theclae.md
-pg85.euthalius-acta	grc	60	Euthalius	Editio Actuum apostolorum	PG 85, 676–715	PG085/works/euthalius_acta.md
-pg85.euthalius-epistolae-catholicae	grc	42	Euthalius	Editio epistolarum catholicarum	PG 85, 714–743	PG085/works/euthalius_epistolae_catholicae.md
-pg85.euthalius-epistolae-pauli	grc	159	Euthalius	Editio epistolarum S. Pauli	PG 85, 742–839	PG085/works/euthalius_epistolae_pauli.md
-pg85.eudocia-de-cypriano	grc	69	Eudocia Augusta	De S. Cypriano libri II	PG 85, 847–888	PG085/works/eudocia_de_cypriano.md
+pg85.basilius-orationes	grc	961	Basilius Seleuciensis	Orationes	PG 85, 27–474	PG085/works/basilius_orationes.md
+pg85.basilius-vita-theclae	grc	190	Basilius Seleuciensis	De vita et miraculis S. Theclae, liber I	PG 85, 477–562	PG085/works/basilius_vita_theclae.md
+pg85.basilius-miracula-theclae	grc	185	Basilius Seleuciensis	De vita et miraculis S. Theclae, liber II (miracula)	PG 85, 561–618	PG085/works/basilius_miracula_theclae.md
+pg85.euthalius-acta	grc	60	Euthalius	Editio Actuum apostolorum	PG 85, 627–666	PG085/works/euthalius_acta.md
+pg85.euthalius-epistolae-catholicae	grc	42	Euthalius	Editio epistolarum catholicarum	PG 85, 665–694	PG085/works/euthalius_epistolae_catholicae.md
+pg85.euthalius-epistolae-pauli	grc	159	Euthalius	Editio epistolarum S. Pauli	PG 85, 693–790	PG085/works/euthalius_epistolae_pauli.md
+pg85.eudocia-de-cypriano	grc	69	Eudocia Augusta	De S. Cypriano libri II	PG 85, 831–872	PG085/works/eudocia_de_cypriano.md
 pg85.aeneas-theophrastus	grc	179	Aeneas Gazaeus	Theophrastus (de immortalitate animae)	PG 85, 887–1012	PG085/works/aeneas_theophrastus.md
 pg85.zacharias-ammonius	grc	173	Zacharias Mitylenaeus	Ammonius (de mundi opificio)	PG 85, 1011–1144	PG085/works/zacharias_ammonius.md
-pg85.gelasius-historia-nicaeni	grc	455	Gelasius Cyzicenus	Historia concilii Nicaeni	PG 85, 1189–1380	PG085/works/gelasius_historia_nicaeni.md
-pg85.ammonius-fragmenta	grc	577	Ammonius Alexandrinus	Fragmenta (in Danielem, in Joannem, in Acta)	PG 85, 1383–1640	PG085/works/ammonius_fragmenta.md
-pg85.gennadius	grc	310	Gennadius Constantinopolitanus	Epistola encyclica et fragmenta	PG 85, 1639–1788	PG085/works/gennadius.md
-pg85.antipater-homiliae	grc	114	Antipater Bostrensis	Homiliae	PG 85, 1791–1854	PG085/works/antipater_homiliae.md
+pg85.gelasius-historia-nicaeni	grc	455	Gelasius Cyzicenus	Historia concilii Nicaeni	PG 85, 1189–1360	PG085/works/gelasius_historia_nicaeni.md
+pg85.ammonius-fragmenta	grc	577	Ammonius Alexandrinus	Fragmenta (in Danielem, in Joannem, in Acta)	PG 85, 1363–1612	PG085/works/ammonius_fragmenta.md
+pg85.gennadius	grc	310	Gennadius Constantinopolitanus	Epistola encyclica et fragmenta	PG 85, 1611–1760	PG085/works/gennadius.md
+pg85.antipater-homiliae	grc	114	Antipater Bostrensis	Homiliae	PG 85, 1763–1826	PG085/works/antipater_homiliae.md
 pg85.joannes-carpathius-ad-monachos	grc	108	Joannes Carpathius	Ad monachos in India capita	PG 85, 1869–1890	PG085/works/joannes_carpathius_ad_monachos.md
 pg85.joannes-carpathius-logos-asceticus	grc	21	Joannes Carpathius	Sermo asceticus	PG 85, 1889–1892	PG085/works/joannes_carpathius_logos_asceticus.md
 pg86-1.timotheus-de-receptione	grc	109	Timotheus presbyter CP	De iis qui ad Ecclesiam accedunt	PG 86.1, 24–85	PG086_1/works/timotheus_de_receptione.md
@@ -1527,30 +1527,30 @@ pg86-2.leontius-adversus-fraudes-apollinaristarum	grc	176	Leontius Byzantinus	Ad
 pg86-2.leontius-et-joannes-de-sacris	grc	231	Leontius presbyter et Joannes	Rerum sacrarum liber II (fragmenta)	PG 86.2, 2019–2118	PG086_2/works/leontius_et_joannes_de_sacris.md
 pg86-2.paulus-silentiarius-descriptio-sophiae	grc	133	Paulus Silentiarius	Descriptio S. Sophiae	PG 86.2, 2119–2252	PG086_2/works/paulus_silentiarius_descriptio_sophiae.md
 pg86-2.paulus-silentiarius-descriptio-ambonis	grc	33	Paulus Silentiarius	Descriptio ambonis	PG 86.2, 2251–2274	PG086_2/works/paulus_silentiarius_descriptio_ambonis.md
-pg86-2.eustratius-vita-eutychii	grc	266	Eustratius presbyter	Vita Eutychii patriarchae CP	PG 86.2, 2273–2386	PG086_2/works/eustratius_vita_eutychii.md
-pg86-2.eutychius-de-paschate	grc	33	Eutychius Constantinopolitanus	Sermo de Paschate et de eucharistia	PG 86.2, 2385–2406	PG086_2/works/eutychius_de_paschate.md
-pg86-2.evagrius-historia-ecclesiastica	grc	735	Evagrius Scholasticus	Historia ecclesiastica	PG 86.2, 2409–2882	PG086_2/works/evagrius_historia_ecclesiastica.md
-pg86-2.eulogius-alexandrinus	grc	110	Eulogius Alexandrinus	Sermo in ramos palmarum, capita de duabus naturis, fragmenta	PG 86.2, 2909–2962	PG086_2/works/eulogius_alexandrinus.md
-pg86-2.symeon-stylita-junior	grc	570	Symeon Stylita junior	Sermones et epistolae	PG 86.2, 2973–3216	PG086_2/works/symeon_stylita_junior.md
-pg86-2.zacharias-hierosol-epistola	grc	21	Zacharias Hierosolymitanus	Epistola	PG 86.2, 3215–3232	PG086_2/works/zacharias_hierosol_epistola.md
-pg86-2.de-persica-captivitate	grc	82		Incerti, De Persica captivitate opusculum	PG 86.2, 3231–3264	PG086_2/works/de_persica_captivitate.md
-pg86-2.modestus-hierosol	grc	66	Modestus Hierosolymitanus	Encomium in sanctas myrophoras et in dormitionem Deiparae	PG 86.2, 3263–3310	PG086_2/works/modestus_hierosol.md
-pg86-2.jobius-monachus	grc	21	Jobius monachus	De Verbi incarnatione (fragmentum)	PG 86.2, 3309–3320	PG086_2/works/jobius_monachus.md
-pg86-2.petrus-laodicenus	grc	23	Petrus Laodicenus	Expositio in orationem dominicam	PG 86.2, 3319–3330	PG086_2/works/petrus_laodicenus.md
-pg87-1.in-genesin	grc	883	Procopius Gazaeus	Commentarii in Genesin	PG 87.1, 34–512	PG087_1/works/in_genesin.md
+pg86-2.eustratius-vita-eutychii	grc	266	Eustratius presbyter	Vita Eutychii patriarchae CP	PG 86.2, 2273–2390	PG086_2/works/eustratius_vita_eutychii.md
+pg86-2.eutychius-de-paschate	grc	33	Eutychius Constantinopolitanus	Sermo de Paschate et de eucharistia	PG 86.2, 2389–2410	PG086_2/works/eutychius_de_paschate.md
+pg86-2.evagrius-historia-ecclesiastica	grc	735	Evagrius Scholasticus	Historia ecclesiastica	PG 86.2, 2413–2886	PG086_2/works/evagrius_historia_ecclesiastica.md
+pg86-2.eulogius-alexandrinus	grc	110	Eulogius Alexandrinus	Sermo in ramos palmarum, capita de duabus naturis, fragmenta	PG 86.2, 2913–2966	PG086_2/works/eulogius_alexandrinus.md
+pg86-2.symeon-stylita-junior	grc	570	Symeon Stylita junior	Sermones et epistolae	PG 86.2, 2977–3220	PG086_2/works/symeon_stylita_junior.md
+pg86-2.zacharias-hierosol-epistola	grc	21	Zacharias Hierosolymitanus	Epistola	PG 86.2, 3219–3236	PG086_2/works/zacharias_hierosol_epistola.md
+pg86-2.de-persica-captivitate	grc	82		Incerti, De Persica captivitate opusculum	PG 86.2, 3235–3268	PG086_2/works/de_persica_captivitate.md
+pg86-2.modestus-hierosol	grc	66	Modestus Hierosolymitanus	Encomium in sanctas myrophoras et in dormitionem Deiparae	PG 86.2, 3267–3314	PG086_2/works/modestus_hierosol.md
+pg86-2.jobius-monachus	grc	21	Jobius monachus	De Verbi incarnatione (fragmentum)	PG 86.2, 3313–3324	PG086_2/works/jobius_monachus.md
+pg86-2.petrus-laodicenus	grc	23	Petrus Laodicenus	Expositio in orationem dominicam	PG 86.2, 3323–3334	PG086_2/works/petrus_laodicenus.md
+pg87-1.in-genesin	grc	883	Procopius Gazaeus	Commentarii in Genesin	PG 87.1, 21–512	PG087_1/works/in_genesin.md
 pg87-1.in-exodum	grc	96	Procopius Gazaeus	Commentarii in Exodum	PG 87.1, 511–688	PG087_1/works/in_exodum.md
 pg87-1.in-leviticum	grc	70	Procopius Gazaeus	Commentarii in Leviticum	PG 87.1, 687–792	PG087_1/works/in_leviticum.md
 pg87-1.in-numeros	grc	79	Procopius Gazaeus	Commentarii in Numeros	PG 87.1, 791–892	PG087_1/works/in_numeros.md
 pg87-1.in-deuteronomium	grc	143	Procopius Gazaeus	Commentarii in Deuteronomium	PG 87.1, 891–992	PG087_1/works/in_deuteronomium.md
 pg87-1.in-josue	grc	106	Procopius Gazaeus	Commentarii in Josue	PG 87.1, 991–1040	PG087_1/works/in_josue.md
 pg87-1.in-judices	grc	89	Procopius Gazaeus	Commentarii in Judices (et Ruth)	PG 87.1, 1039–1020	PG087_1/works/in_judices.md
-pg87-1.in-1-regnorum	grc	84	Procopius Gazaeus	Scholia in I Regnorum	PG 87.1, 1019–1120	PG087_1/works/in_1_regnorum.md
+pg87-1.in-1-regnorum	grc	84	Procopius Gazaeus	Scholia in I Regnorum	PG 87.1, 1079–1120	PG087_1/works/in_1_regnorum.md
 pg87-1.in-2-regnorum	grc	61	Procopius Gazaeus	Scholia in II Regnorum	PG 87.1, 1119–1148	PG087_1/works/in_2_regnorum.md
 pg87-1.in-3-regnorum	grc	71	Procopius Gazaeus	Scholia in III Regnorum	PG 87.1, 1147–1180	PG087_1/works/in_3_regnorum.md
 pg87-1.in-4-regnorum	grc	44	Procopius Gazaeus	Scholia in IV Regnorum	PG 87.1, 1179–1202	PG087_1/works/in_4_regnorum.md
 pg87-1.in-1-paralipomenon	grc	17	Procopius Gazaeus	Scholia in I Paralipomenon	PG 87.1, 1201–1210	PG087_1/works/in_1_paralipomenon.md
 pg87-1.in-2-paralipomenon	grc	19	Procopius Gazaeus	Scholia in II Paralipomenon	PG 87.1, 1209–1222	PG087_1/works/in_2_paralipomenon.md
-pg87-1.in-proverbia	grc	787	Procopius Gazaeus	Commentarii in Proverbia	PG 87.1, 1221–1484	PG087_1/works/in_proverbia.md
+pg87-1.in-proverbia	grc	787	Procopius Gazaeus	Commentarii in Proverbia	PG 87.1, 1221–1544	PG087_1/works/in_proverbia.md
 pg87-2.in-canticum	grc	572	Procopius Gazaeus	Catena in Canticum canticorum	PG 87.2, 1545–1780	PG087_2/works/in_canticum.md
 pg87-2.in-isaiam	grc	2127	Procopius Gazaeus	Commentarii in Isaiam	PG 87.2, 1817–2716	PG087_2/works/in_isaiam.md
 pg87-2.epistolae	grc	215	Procopius Gazaeus	Epistolae	PG 87.2, 2715–2800	PG087_2/works/epistolae.md
@@ -1563,14 +1563,14 @@ pg87-3.sophronius-anacreontica	grc	119	Sophronius Hierosolymitanus	Anacreontica	
 pg87-3.sophronius-triodium	grc	325	Sophronius Hierosolymitanus	Triodium et alia liturgica	PG 87.3, 3841–3986	PG087_3/works/sophronius_triodium.md
 pg87-3.sophronius-commentarius-liturgicus	grc	76	Sophronius Hierosolymitanus	Commentarius liturgicus	PG 87.3, 3985–4020	PG087_3/works/sophronius_commentarius_liturgicus.md
 pg87-3.alexander-de-inventione-crucis	grc	150	Alexander monachus	De inventione sanctae crucis	PG 87.3, 4019–4086	PG087_3/works/alexander_de_inventione_crucis.md
-pg88.cosmas-topographia	grc	1031	Cosmas Indicopleustes	Topographia christiana	PG 88, 56–481	PG088/works/cosmas_topographia.md
-pg88.constantinus-cp-laudatio-martyrum	grc	136	Constantinus diaconus CP	Laudatio omnium martyrum	PG 88, 486–539	PG088/works/constantinus_cp_laudatio_martyrum.md
-pg88.disputatio-photini-et-pauli	grc	118		Disputatio Photini manichaei cum Paulo christiano	PG 88, 538–585	PG088/works/disputatio_photini_et_pauli.md
-pg88.climacus-scala-paradisi	grc	1165	Joannes Climacus	Scala paradisi (cum vita et scholiis)	PG 88, 630–1189	PG088/works/climacus_scala_paradisi.md
-pg88.climacus-ad-pastorem	grc	80	Joannes Climacus	Liber ad pastorem	PG 88, 1188–1233	PG088/works/climacus_ad_pastorem.md
-pg88.agathias-historiae	grc	800	Agathias Scholasticus	Historiae	PG 88, 1304–1665	PG088/works/agathias_historiae.md
-pg88.dorotheus-doctrinae	grc	685	Dorotheus abbas	Doctrinae diversae et epistolae	PG 88, 1666–1947	PG088/works/dorotheus_doctrinae.md
-pg88.gregorius-antiochenus	grc	98	Gregorius Antiochenus	Orationes et demegoria ad exercitum	PG 88, 1946–1995	PG088/works/gregorius_antiochenus.md
+pg88.cosmas-topographia	grc	1031	Cosmas Indicopleustes	Topographia christiana	PG 88, 49–474	PG088/works/cosmas_topographia.md
+pg88.constantinus-cp-laudatio-martyrum	grc	136	Constantinus diaconus CP	Laudatio omnium martyrum	PG 88, 479–532	PG088/works/constantinus_cp_laudatio_martyrum.md
+pg88.disputatio-photini-et-pauli	grc	118		Disputatio Photini manichaei cum Paulo christiano	PG 88, 531–578	PG088/works/disputatio_photini_et_pauli.md
+pg88.climacus-scala-paradisi	grc	1165	Joannes Climacus	Scala paradisi (cum vita et scholiis)	PG 88, 623–1166	PG088/works/climacus_scala_paradisi.md
+pg88.climacus-ad-pastorem	grc	80	Joannes Climacus	Liber ad pastorem	PG 88, 1165–1210	PG088/works/climacus_ad_pastorem.md
+pg88.agathias-historiae	grc	800	Agathias Scholasticus	Historiae	PG 88, 1257–1610	PG088/works/agathias_historiae.md
+pg88.dorotheus-doctrinae	grc	685	Dorotheus abbas	Doctrinae diversae et epistolae	PG 88, 1611–1848	PG088/works/dorotheus_doctrinae.md
+pg88.gregorius-antiochenus	grc	98	Gregorius Antiochenus	Orationes et demegoria ad exercitum	PG 88, 1847–1896	PG088/works/gregorius_antiochenus.md
 pg88.joannes-jejunator	grc	260	Joannes Jejunator	De poenitentia et alia	PG 88, 1994–2097	PG088/works/joannes_jejunator.md
 pg89.anastasius-viae-dux	grc	664	Anastasius Sinaita	Viae dux (Hodegos)	PG 89, 35–314	PG089/works/anastasius_viae_dux.md
 pg89.anastasius-quaestiones	grc	1136	Anastasius Sinaita	Interrogationes et responsiones	PG 89, 313–826	PG089/works/anastasius_quaestiones.md
@@ -1593,13 +1593,13 @@ pg90.capita-theologica-et-oeconomica	grc	191	Maximus Confessor	Capita theologica
 pg90.capita-quinquies-centena	grc	465	Maximus Confessor	Capitum quinquies centenorum centuriae I-V	PG 90, 1175–1394	PG090/works/capita_quinquies_centena.md
 pg90.ad-theopemptum	grc	18	Maximus Confessor	Quaestiones ad Theopemptum	PG 90, 1393–1402	PG090/works/ad_theopemptum.md
 pg90.capita-alia	grc	114	Maximus Confessor	Alia capita (ex codicibus Vaticanis) et ex opere dubiorum	PG 90, 1401–1462	PG090/works/capita_alia.md
-pg91.opuscula-theologica-et-polemica	grc	581	Maximus Confessor	Opuscula theologica et polemica	PG 91, 20–303	PG091/works/opuscula_theologica_et_polemica.md
+pg91.opuscula-theologica-et-polemica	grc	581	Maximus Confessor	Opuscula theologica et polemica	PG 91, 9–292	PG091/works/opuscula_theologica_et_polemica.md
 pg91.disputatio-cum-pyrrho	grc	154	Maximus Confessor	Disputatio cum Pyrrho	PG 91, 302–362	PG091/works/disputatio_cum_pyrrho.md
 pg91.epistolae	grc	678	Maximus Confessor	Epistolae	PG 91, 361–658	PG091/works/epistolae.md
 pg91.mystagogia	grc	139	Maximus Confessor	Mystagogia	PG 91, 657–722	PG091/works/mystagogia.md
-pg91.loci-communes	grc	549	Maximus Confessor	Loci communes (capita theologica)	PG 91, 721–1022	PG091/works/loci_communes.md
-pg91.expositio-fidei-latinorum	grc	15		Expositio fidei Latinorum (appended)	PG 91, 1021–1028	PG091/works/expositio_fidei_latinorum.md
-pg91.ambigua	grc	918	Maximus Confessor	Ambigua (de variis difficilibus locis Dionysii et Gregorii, ad Thomam et ad Joannem)	PG 91, 1035–1428	PG091/works/ambigua.md
+pg91.loci-communes	grc	549	Maximus Confessor	Loci communes (capita theologica)	PG 91, 721–1018	PG091/works/loci_communes.md
+pg91.expositio-fidei-latinorum	grc	15		Expositio fidei Latinorum (appended)	PG 91, 1017–1024	PG091/works/expositio_fidei_latinorum.md
+pg91.ambigua	grc	918	Maximus Confessor	Ambigua (de variis difficilibus locis Dionysii et Gregorii, ad Thomam et ad Joannem)	PG 91, 1031–1426	PG091/works/ambigua.md
 pg91.thalassius-de-caritate	grc	103	Thalassius abbas	De caritate et continentia centuriae IV	PG 91, 1427–1484	PG091/works/thalassius_de_caritate.md
 pg91.theodorus-raithensis	grc	76	Theodorus Raithensis	Praeparatio (de incarnatione)	PG 91, 1483–1534	PG091/works/theodorus_raithensis.md
 pg92.chronicon-paschale	grc	1916		Chronicon paschale	PG 92, 69–1170	PG092/works/chronicon_paschale.md
@@ -1610,29 +1610,29 @@ pg92.hymnus-acathistus	grc	62		Hymnus acathistus	PG 92, 1341–1374	PG092/works/
 pg92.pisida-in-resurrectionem	grc	10	Georgius Pisida	In sanctam Christi resurrectionem	PG 92, 1373–1384	PG092/works/pisida_in_resurrectionem.md
 pg92.pisida-hexaemeron	grc	203	Georgius Pisida	Hexaemeron (de opificio mundi)	PG 92, 1389–1638	PG092/works/pisida_hexaemeron.md
 pg92.pisida-de-vanitate-vitae	grc	27	Georgius Pisida	De vanitate vitae	PG 92, 1637–1678	PG092/works/pisida_de_vanitate_vitae.md
-pg92.pisida-contra-severum	grc	73	Georgius Pisida	Contra impium Severum Antiochenum	PG 92, 1677–1756	PG092/works/pisida_contra_severum.md
+pg92.pisida-contra-severum	grc	73	Georgius Pisida	Contra impium Severum Antiochenum	PG 92, 1621–1680	PG092/works/pisida_contra_severum.md
 pg92.pisida-vita-anastasii	grc	117	Georgius Pisida	Vita et martyrium S. Anastasii Persae	PG 92, 1755–1830	PG092/works/pisida_vita_anastasii.md
 pg92.tzetzes-exegesis	grc	12		Ex Isaacii Tzetzae exegesi (fragmentum)	PG 92, 1829–1856	PG092/works/tzetzes_exegesis.md
-pg93.olympiodorus-in-job	grc	1069	Olympiodorus Alexandrinus	Commentarii in beatum Job	PG 93, 24–490	PG093/works/olympiodorus_in_job.md
-pg93.olympiodorus-in-ecclesiasten	grc	317	Olympiodorus Alexandrinus	Commentarii in Ecclesiasten	PG 93, 489–628	PG093/works/olympiodorus_in_ecclesiasten.md
+pg93.olympiodorus-in-job	grc	1069	Olympiodorus Alexandrinus	Commentarii in beatum Job	PG 93, 26–492	PG093/works/olympiodorus_in_job.md
+pg93.olympiodorus-in-ecclesiasten	grc	317	Olympiodorus Alexandrinus	Commentarii in Ecclesiasten	PG 93, 491–628	PG093/works/olympiodorus_in_ecclesiasten.md
 pg93.olympiodorus-in-jeremiam	grc	328	Olympiodorus Alexandrinus	Fragmenta in Jeremiam, Baruch et Threnos	PG 93, 627–780	PG093/works/olympiodorus_in_jeremiam.md
-pg93.hesychius-fragmenta-in-psalmos	grc	393	Hesychius Hierosolymitanus	Fragmenta in Psalmos	PG 93, 1181–1346	PG093/works/hesychius_fragmenta_in_psalmos.md
-pg93.hesychius-in-xii-prophetas	grc	124	Hesychius Hierosolymitanus	In XII prophetas minores (capita)	PG 93, 1345–1410	PG093/works/hesychius_in_xii_prophetas.md
-pg93.hesychius-quaestiones	grc	126	Hesychius Hierosolymitanus	Collectio difficultatum et solutionum	PG 93, 1409–1466	PG093/works/hesychius_quaestiones.md
-pg93.hesychius-sermones	grc	43	Hesychius Hierosolymitanus	Sermones	PG 93, 1465–1482	PG093/works/hesychius_sermones.md
-pg93.hesychius-de-temperantia	grc	166	Hesychius presbyter	De temperantia et virtute centuriae	PG 93, 1481–1550	PG093/works/hesychius_de_temperantia.md
-pg93.hesychius-martyrium-longini	grc	14	Hesychius Hierosolymitanus	Martyrium S. Longini	PG 93, 1549–1560	PG093/works/hesychius_martyrium_longini.md
-pg93.leontius-sermo-in-symeonem	grc	111	Leontius Neapolitanus	Sermo in Symeonem	PG 93, 1559–1604	PG093/works/leontius_sermo_in_symeonem.md
-pg93.leontius-vita-joannis-eleemosynarii	grc	69	Leontius Neapolitanus	Vita S. Joannis Eleemosynarii	PG 93, 1613–1668	PG093/works/leontius_vita_joannis_eleemosynarii.md
-pg93.leontius-vita-symeonis-sali	grc	177	Leontius Neapolitanus	Vita S. Symeonis Sali	PG 93, 1667–1756	PG093/works/leontius_vita_symeonis_sali.md
-pg94.vita-joannis	grc	86		Vita Joannis Damasceni (auctore Joanne Hierosolymitano)	PG 94, 432–502	PG094/works/vita_joannis.md
+pg93.hesychius-fragmenta-in-psalmos	grc	393	Hesychius Hierosolymitanus	Fragmenta in Psalmos	PG 93, 1181–1352	PG093/works/hesychius_fragmenta_in_psalmos.md
+pg93.hesychius-in-xii-prophetas	grc	124	Hesychius Hierosolymitanus	In XII prophetas minores (capita)	PG 93, 1351–1416	PG093/works/hesychius_in_xii_prophetas.md
+pg93.hesychius-quaestiones	grc	126	Hesychius Hierosolymitanus	Collectio difficultatum et solutionum	PG 93, 1415–1472	PG093/works/hesychius_quaestiones.md
+pg93.hesychius-sermones	grc	43	Hesychius Hierosolymitanus	Sermones	PG 93, 1471–1488	PG093/works/hesychius_sermones.md
+pg93.hesychius-de-temperantia	grc	166	Hesychius presbyter	De temperantia et virtute centuriae	PG 93, 1487–1556	PG093/works/hesychius_de_temperantia.md
+pg93.hesychius-martyrium-longini	grc	14	Hesychius Hierosolymitanus	Martyrium S. Longini	PG 93, 1555–1566	PG093/works/hesychius_martyrium_longini.md
+pg93.leontius-sermo-in-symeonem	grc	111	Leontius Neapolitanus	Sermo in Symeonem	PG 93, 1565–1610	PG093/works/leontius_sermo_in_symeonem.md
+pg93.leontius-vita-joannis-eleemosynarii	grc	69	Leontius Neapolitanus	Vita S. Joannis Eleemosynarii	PG 93, 1619–1674	PG093/works/leontius_vita_joannis_eleemosynarii.md
+pg93.leontius-vita-symeonis-sali	grc	177	Leontius Neapolitanus	Vita S. Symeonis Sali	PG 93, 1673–1762	PG093/works/leontius_vita_symeonis_sali.md
+pg94.vita-joannis	grc	86		Vita Joannis Damasceni (auctore Joanne Hierosolymitano)	PG 94, 439–509	PG094/works/vita_joannis.md
 pg94.testimonia-veterum	grc	15		Testimonia selecta veterum de S. Joanne Damasceno et eius scriptis	PG 94, 503–512	PG094/works/testimonia_veterum.md
-pg94.fons-scientiae-1-dialectica	grc	270	Joannes Damascenus	Fons scientiae (Pege gnoseos), pars I: Dialectica (Capita philosophica)	PG 94, 521–664	PG094/works/fons_scientiae_1_dialectica.md
-pg94.fons-scientiae-2-de-haeresibus	grc	151	Joannes Damascenus	Fons scientiae (Pege gnoseos), pars II: De haeresibus	PG 94, 665–768	PG094/works/fons_scientiae_2_de_haeresibus.md
+pg94.fons-scientiae-1-dialectica	grc	270	Joannes Damascenus	Fons scientiae (Pege gnoseos), pars I: Dialectica (Capita philosophica)	PG 94, 521–676	PG094/works/fons_scientiae_1_dialectica.md
+pg94.fons-scientiae-2-de-haeresibus	grc	151	Joannes Damascenus	Fons scientiae (Pege gnoseos), pars II: De haeresibus	PG 94, 677–780	PG094/works/fons_scientiae_2_de_haeresibus.md
 pg94.fons-scientiae-3-expositio-fidei	grc	707	Joannes Damascenus	Fons scientiae (Pege gnoseos), pars III: Expositio fidei (Ekdosis akribes tes orthodoxou pisteos)	PG 94, 777–1228	PG094/works/fons_scientiae_3_expositio_fidei.md
-pg94.orationes-de-imaginibus	grc	389	Joannes Damascenus	Orationes de imaginibus I-III	PG 94, 1231–1416	PG094/works/orationes_de_imaginibus.md
-pg94.de-recta-sententia	grc	26	Joannes Damascenus	De recta sententia	PG 94, 1417–1428	PG094/works/de_recta_sententia.md
-pg94.contra-jacobitas	grc	139	Joannes Damascenus	Contra Jacobitas	PG 94, 1431–1494	PG094/works/contra_jacobitas.md
+pg94.orationes-de-imaginibus	grc	389	Joannes Damascenus	Orationes de imaginibus I-III	PG 94, 1231–1420	PG094/works/orationes_de_imaginibus.md
+pg94.de-recta-sententia	grc	26	Joannes Damascenus	De recta sententia	PG 94, 1421–1432	PG094/works/de_recta_sententia.md
+pg94.contra-jacobitas	grc	139	Joannes Damascenus	Contra Jacobitas	PG 94, 1437–1500	PG094/works/contra_jacobitas.md
 pg94.contra-manichaeos	grc	181	Joannes Damascenus	Dialogus contra Manichaeos	PG 94, 1497–1584	PG094/works/contra_manichaeos.md
 pg94.disputatio-saraceni	grc	28	Joannes Damascenus	Disputatio Christiani et Saraceni	PG 94, 1587–1602	PG094/works/disputatio_saraceni.md
 pg94.de-draconibus	grc	11	Joannes Damascenus	De draconibus et strygibus	PG 94, 1599–1604	PG094/works/de_draconibus.md
@@ -1647,12 +1647,12 @@ pg95.de-duabus-voluntatibus	grc	129	Joannes Damascenus	De duabus in Christo volu
 pg95.contra-nestorianos	grc	87	Joannes Damascenus	Dissertatio adversus Nestorianorum haeresim	PG 95, 187–224	PG095/works/contra_nestorianos.md
 pg95.fragmenta	grc	26	Joannes Damascenus	Fragmenta (e codice S. Hilarii)	PG 95, 225–238	PG095/works/fragmenta.md
 pg95.epistola-quid-est-homo	grc	6	Joannes Damascenus	Epistola de hoc: Quid est homo?	PG 95, 243–246	PG095/works/epistola_quid_est_homo.md
-pg95.de-his-qui-in-fide-dormierunt	grc	65	Joannes Damascenus	Oratio de his qui in fide dormierunt	PG 95, 249–280	PG095/works/de_his_qui_in_fide_dormierunt.md
+pg95.de-his-qui-in-fide-dormierunt	grc	65	Joannes Damascenus	Oratio de his qui in fide dormierunt	PG 95, 247–278	PG095/works/de_his_qui_in_fide_dormierunt.md
 pg95.epistola-de-confessione	grc	46	Joannes Damascenus	Epistola de confessione	PG 95, 283–302	PG095/works/epistola_de_confessione.md
-pg95.adversus-constantinum-cabalinum	grc	78	Joannes Damascenus	De sacris imaginibus adversus Constantinum Cabalinum	PG 95, 309–342	PG095/works/adversus_constantinum_cabalinum.md
+pg95.adversus-constantinum-cabalinum	grc	78	Joannes Damascenus	De sacris imaginibus adversus Constantinum Cabalinum	PG 95, 309–344	PG095/works/adversus_constantinum_cabalinum.md
 pg95.epistola-ad-theophilum	grc	98	Joannes Damascenus	Epistola ad Theophilum imperatorem de sacris imaginibus	PG 95, 345–386	PG095/works/epistola_ad_theophilum.md
 pg95.de-azymis	grc	24	Joannes Damascenus	De azymis	PG 95, 387–396	PG095/works/de_azymis.md
-pg95.de-corpore-et-sanguine	grc	21	Joannes Damascenus	De corpore et sanguine Christi (ad Zachariam)	PG 95, 401–412	PG095/works/de_corpore_et_sanguine.md
+pg95.de-corpore-et-sanguine	grc	21	Joannes Damascenus	De corpore et sanguine Christi (ad Zachariam)	PG 95, 403–412	PG095/works/de_corpore_et_sanguine.md
 pg95.fragmenta-dogmatica	grc	6	Joannes Damascenus	Fragmenta dogmatica	PG 95, 413–416	PG095/works/fragmenta_dogmatica.md
 pg95.in-romanos	grc	273	Joannes Damascenus	Expositio in Epistolam ad Romanos	PG 95, 441–570	PG095/works/in_romanos.md
 pg95.in-1-corinthios	grc	295	Joannes Damascenus	Expositio in Epistolam I ad Corinthios	PG 95, 569–706	PG095/works/in_1_corinthios.md
@@ -1689,7 +1689,7 @@ pg97.andreas-canones-annae-mariae	grc	39	Andreas Cretensis	Canones in conception
 pg97.andreas-magnus-canon	grc	101	Andreas Cretensis	Magnus canon	PG 97, 1329–1386	PG097/works/andreas_magnus_canon.md
 pg97.andreas-canones-triodia-idiomela	grc	98	Andreas Cretensis	Canon in Lazarum, Triodia majoris hebdomadae, Canon in mediam Pentecosten, Idiomela	PG 97, 1385–1438	PG097/works/andreas_canones_triodia_idiomela.md
 pg97.andreas-iambi-ad-agathonem	grc	12	Andreas Cretensis	Iambi ad Agathonem	PG 97, 1437–1444	PG097/works/andreas_iambi_ad_agathonem.md
-pg97.theodorus-abucara-opuscula	grc	309	Theodorus Abucara	Opuscula	PG 97, 1461–1610	PG097/works/theodorus_abucara_opuscula.md
+pg97.theodorus-abucara-opuscula	grc	309	Theodorus Abucara	Opuscula	PG 97, 1461–1614	PG097/works/theodorus_abucara_opuscula.md
 pg98.germanus-de-imagine-romana	grc	2	Germanus CP (attributed)	De imagine dicta Romana (ex anonymo)	PG 98, 35–40	PG098/works/germanus_de_imagine_romana.md
 pg98.germanus-de-synodis-et-haeresibus	grc	115	Germanus CP	Narratio de synodis et haeresibus	PG 98, 39–90	PG098/works/germanus_de_synodis_et_haeresibus.md
 pg98.germanus-de-vitae-termino	grc	105	Germanus CP	De vitae termino	PG 98, 89–132	PG098/works/germanus_de_vitae_termino.md
@@ -1766,7 +1766,7 @@ pg111.nicephorus-vita-andreae-sali	grc	587	Nicephorus presbyter	Vita S. Andreae 
 pg112.de-cerimoniis-i	grc	1086	Constantinus VII Porphyrogenitus	De cerimoniis aulae Byzantinae, liber I	PG 112, 64–826	PG112/works/de_cerimoniis_i.md
 pg112.de-cerimoniis-i-appendices	grc	151	Constantinus VII Porphyrogenitus	De cerimoniis, appendices ad librum I	PG 112, 825–974	PG112/works/de_cerimoniis_i_appendices.md
 pg112.de-cerimoniis-ii	grc	654	Constantinus VII Porphyrogenitus	De cerimoniis aulae Byzantinae, liber II	PG 112, 973–1442	PG112/works/de_cerimoniis_ii.md
-pg113.de-thematibus	grc	121	Constantinus VII Porphyrogenitus	De thematibus libri II	PG 113, 66–142	PG113/works/de_thematibus.md
+pg113.de-thematibus	grc	121	Constantinus VII Porphyrogenitus	De thematibus libri II	PG 113, 63–142	PG113/works/de_thematibus.md
 pg113.hierocles-synecdemus	grc	32	Hierocles grammaticus	Synecdemus	PG 113, 141–160	PG113/works/hierocles_synecdemus.md
 pg113.de-administrando-imperio	grc	522	Constantinus VII Porphyrogenitus	De administrando imperio	PG 113, 159–430	PG113/works/de_administrando_imperio.md
 pg113.narratio-de-imagine-edessena	grc	75	Constantinus VII Porphyrogenitus (attributed)	Narratio de imagine Edessena	PG 113, 429–458	PG113/works/narratio_de_imagine_edessena.md
@@ -1792,8 +1792,8 @@ pg114.vita-jan-07	grc	45	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, 
 pg114.vita-jan-09	grc	31	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 9, col. 418	PG 114, 417–430	PG114/works/vita_jan_09.md
 pg114.vita-jan-10	grc	64	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 10, col. 430	PG 114, 429–454	PG114/works/vita_jan_10.md
 pg114.vita-jan-11	grc	203	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 11, col. 455	PG 114, 455–554	PG114/works/vita_jan_11.md
-pg114.vita-jan-13	grc	30	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 13, col. 554	PG 114, 553–566	PG114/works/vita_jan_13.md
-pg114.vita-jan-15	grc	35	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 15, col. 567	PG 114, 567–580	PG114/works/vita_jan_15.md
+pg114.vita-jan-13	grc	30	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 13, col. 554	PG 114, 553–568	PG114/works/vita_jan_13.md
+pg114.vita-jan-15	grc	35	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 15, col. 567	PG 114, 569–582	PG114/works/vita_jan_15.md
 pg114.vita-jan-20	grc	316	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 20, col. 583	PG 114, 593–734	PG114/works/vita_jan_20.md
 pg114.vita-jan-22-a	grc	60	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 22 (1), col. 735	PG 114, 735–756	PG114/works/vita_jan_22_a.md
 pg114.vita-jan-22-b	grc	29	Symeon Metaphrastes	Vitae sanctorum: mensis Januarius, die 22 (2), col. 757	PG 114, 761–774	PG114/works/vita_jan_22_b.md
@@ -1817,8 +1817,8 @@ pg114.vita-feb-09	grc	18	Symeon Metaphrastes	Vitae sanctorum: mensis Februarius,
 pg114.vita-feb-14	grc	149	Symeon Metaphrastes	Vitae sanctorum: mensis Februarius, die 14, col. 1375	PG 114, 1375–1438	PG114/works/vita_feb_14.md
 pg114.vita-feb-16	grc	29	Symeon Metaphrastes	Vitae sanctorum: mensis Februarius, die 16, col. 1438	PG 114, 1437–1448	PG114/works/vita_feb_16.md
 pg114.vita-feb-18	grc	6	Symeon Metaphrastes	Vitae sanctorum: mensis Februarius, die 18, col. 1451	PG 114, 1447–1448	PG114/works/vita_feb_18.md
-pg115.vita-mar-12	grc	39	Symeon Metaphrastes	Vitae sanctorum: mensis Martius, die 12, col. 10	PG 115, 16–35	PG115/works/vita_mar_12.md
-pg115.vita-mar-16-a	grc	30	Symeon Metaphrastes	Vitae sanctorum: mensis Martius, die 16 (1), col. 31	PG 115, 36–47	PG115/works/vita_mar_16_a.md
+pg115.vita-mar-12	grc	39	Symeon Metaphrastes	Vitae sanctorum: mensis Martius, die 12, col. 10	PG 115, 11–30	PG115/works/vita_mar_12.md
+pg115.vita-mar-16-a	grc	30	Symeon Metaphrastes	Vitae sanctorum: mensis Martius, die 16 (1), col. 31	PG 115, 31–42	PG115/works/vita_mar_16_a.md
 pg115.vita-mar-16-b	grc	92	Symeon Metaphrastes	Vitae sanctorum: mensis Martius, die 16 (2), col. 43	PG 115, 48–78	PG115/works/vita_mar_16_b.md
 pg115.vita-apr-10	grc	29	Symeon Metaphrastes	Vitae sanctorum: mensis Aprilis, die 10, col. 95	PG 115, 95–106	PG115/works/vita_apr_10.md
 pg115.vita-apr-13	grc	54	Symeon Metaphrastes	Vitae sanctorum: mensis Aprilis, die 13, col. 106	PG 115, 105–126	PG115/works/vita_apr_13.md
@@ -1845,7 +1845,7 @@ pg115.vita-jul-29-b	grc	3	Symeon Metaphrastes	Vitae sanctorum: mensis Julius, di
 pg115.vita-aug-01	grc	44	Symeon Metaphrastes	Vitae sanctorum: mensis Augustus, die 1, col. 498	PG 115, 497–514	PG115/works/vita_aug_01.md
 pg115.vita-aug-12	grc	16	Symeon Metaphrastes	Vitae sanctorum: mensis Augustus, die 12, col. 523	PG 115, 523–530	PG115/works/vita_aug_12.md
 pg115.vita-aug-15	grc	37	Symeon Metaphrastes	Vitae sanctorum: mensis Augustus, die 15, col. 530	PG 115, 529–550	PG115/works/vita_aug_15.md
-pg115.vita-aug-19	grc	16	Symeon Metaphrastes	Vitae sanctorum: mensis Augustus, die 19, col. 595	PG 115, 599–608	PG115/works/vita_aug_19.md
+pg115.vita-aug-19	grc	16	Symeon Metaphrastes	Vitae sanctorum: mensis Augustus, die 19, col. 595	PG 115, 595–604	PG115/works/vita_aug_19.md
 pg115.vita-sep-05	grc	53	Symeon Metaphrastes	Vitae sanctorum: mensis September, die 5, col. 618	PG 115, 619–634	PG115/works/vita_sep_05.md
 pg115.vita-sep-07	grc	13	Symeon Metaphrastes	Vitae sanctorum: mensis September, die 7, col. 634	PG 115, 633–638	PG115/works/vita_sep_07.md
 pg115.vita-sep-09-a	grc	33	Symeon Metaphrastes	Vitae sanctorum: mensis September, die 9 (1), col. 639	PG 115, 639–654	PG115/works/vita_sep_09_a.md
@@ -1891,7 +1891,7 @@ pg116.vita-dec-06	grc	96	Symeon Metaphrastes	Vitae sanctorum: mensis December, d
 pg116.vita-dec-08	grc	25	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 8, col. 357	PG 116, 357–366	PG116/works/vita_dec_08.md
 pg116.vita-dec-10	grc	128	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 10, col. 367	PG 116, 367–416	PG116/works/vita_dec_10.md
 pg116.vita-dec-12	grc	129	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 12, col. 417	PG 116, 417–466	PG116/works/vita_dec_12.md
-pg116.vita-dec-13	grc	100	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 13, col. 467	PG 116, 467–506	PG116/works/vita_dec_13.md
+pg116.vita-dec-13	grc	100	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 13, col. 467	PG 116, 471–506	PG116/works/vita_dec_13.md
 pg116.vita-dec-14	grc	136	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 14, col. 507	PG 116, 507–558	PG116/works/vita_dec_14.md
 pg116.vita-dec-23	grc	17	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 23, col. 565	PG 116, 565–572	PG116/works/vita_dec_23.md
 pg116.vita-dec-25-a	grc	92	Symeon Metaphrastes	Vitae sanctorum: mensis December, die 25 (1), col. 573	PG 116, 573–608	PG116/works/vita_dec_25_a.md
@@ -1911,14 +1911,14 @@ pg116.vita-nov-08	grc	89	Symeon Metaphrastes	Vitae sanctorum (addenda): mensis N
 pg116.vita-nov-25-c	grc	37	Symeon Metaphrastes	Vitae sanctorum (addenda): mensis November, die 25 (3), col. 955	PG 116, 955–968	PG116/works/vita_nov_25_c.md
 pg116.vita-dec-11	grc	175	Symeon Metaphrastes	Vitae sanctorum (addenda): mensis December, die 11, col. 969	PG 116, 969–1036	PG116/works/vita_dec_11.md
 pg116.vita-dec-26-b	grc	113	Symeon Metaphrastes	Vitae sanctorum (addenda): mensis December, die 26 (2), col. 1037	PG 116, 1037–1080	PG116/works/vita_dec_26_b.md
-pg116.passiones-demetrii	grc	63		Passiones S. Demetrii I-III	PG 116, 1169–1202	PG116/works/passiones_demetrii.md
-pg116.miracula-demetrii	grc	391		Miracula S. Demetrii, libri I-III	PG 116, 1203–1398	PG116/works/miracula_demetrii.md
+pg116.passiones-demetrii	grc	63		Passiones S. Demetrii I-III	PG 116, 1169–1204	PG116/works/passiones_demetrii.md
+pg116.miracula-demetrii	grc	391		Miracula S. Demetrii, libri I-III	PG 116, 1207–1398	PG116/works/miracula_demetrii.md
 pg116.analecta-demetrii	grc	26		Analecta de S. Demetrio	PG 116, 1399–1424	PG116/works/analecta_demetrii.md
 pg117.menologium-basilii-i	grc	395		Menologium Graecorum Basilii imperatoris, pars I	PG 117, 18–185	PG117/works/menologium_basilii_i.md
 pg117.menologium-basilii-ii	grc	341		Menologium Graecorum Basilii imperatoris, pars II	PG 117, 186–330	PG117/works/menologium_basilii_ii.md
 pg117.menologium-basilii-iii	grc	665		Menologium Graecorum Basilii imperatoris, pars III	PG 117, 331–614	PG117/works/menologium_basilii_iii.md
 pg117.basilius-novellae	grc	48	Basilius imperator	Novellae constitutiones	PG 117, 613–634	PG117/works/basilius_novellae.md
-pg117.leo-diaconus-historiae	grc	399	Leo Diaconus	Historiae libri X	PG 117, 655–926	PG117/works/leo_diaconus_historiae.md
+pg117.leo-diaconus-historiae	grc	399	Leo Diaconus	Historiae libri X	PG 117, 655–930	PG117/works/leo_diaconus_historiae.md
 pg117.nicephorus-phocas-de-velitatione	grc	153	Nicephorus II Phocas	De velitatione bellica	PG 117, 925–1006	PG117/works/nicephorus_phocas_de_velitatione.md
 pg117.hippolytus-thebanus-fragmenta	grc	32	Hippolytus Thebanus	Fragmenta ex Syntagmate chronologico	PG 117, 1033–1054	PG117/works/hippolytus_thebanus_fragmenta.md
 pg117.georgides-gnomologium	grc	125	Georgides monachus	Gnomologium	PG 117, 1057–1162	PG117/works/georgides_gnomologium.md
@@ -1929,22 +1929,22 @@ pg117.anonymus-versus-animae-dolentis	grc	1	Anonymus	Versus ex parte animae dole
 pg118.prolegomena-in-acta-et-epistolas	grc	49		Prolegomena: epigramma; argumenta in Acta apostolorum; hypothesis epistolarum (iambi)	PG 118, 32–51	PG118/works/prolegomena_in_acta_et_epistolas.md
 pg118.oecumenius-in-acta	grc	656	Oecumenius (attributed)	Commentaria in Acta apostolorum	PG 118, 52–306	PG118/works/oecumenius_in_acta.md
 pg118.euthalius-de-paulo	grc	30	Euthalius diaconus	Prologus; Peregrinatio et martyrium Pauli apostoli	PG 118, 307–318	PG118/works/euthalius_de_paulo.md
-pg118.oecumenius-in-romanos	grc	805	Oecumenius (attributed)	Commentarius in Epistolam ad Romanos	PG 118, 317–632	PG118/works/oecumenius_in_romanos.md
-pg118.oecumenius-in-i-corinthios	grc	678	Oecumenius (attributed)	Commentarius in Epistolam I ad Corinthios	PG 118, 633–904	PG118/works/oecumenius_in_i_corinthios.md
+pg118.oecumenius-in-romanos	grc	805	Oecumenius (attributed)	Commentarius in Epistolam ad Romanos	PG 118, 317–634	PG118/works/oecumenius_in_romanos.md
+pg118.oecumenius-in-i-corinthios	grc	678	Oecumenius (attributed)	Commentarius in Epistolam I ad Corinthios	PG 118, 635–904	PG118/works/oecumenius_in_i_corinthios.md
 pg118.oecumenius-in-ii-corinthios	grc	459	Oecumenius (attributed)	Commentarius in Epistolam II ad Corinthios	PG 118, 905–1090	PG118/works/oecumenius_in_ii_corinthios.md
 pg118.oecumenius-in-galatas	grc	191	Oecumenius (attributed)	Commentarius in Epistolam ad Galatas	PG 118, 1089–1166	PG118/works/oecumenius_in_galatas.md
 pg118.oecumenius-in-ephesios	grc	211	Oecumenius (attributed)	Commentarius in Epistolam ad Ephesios	PG 118, 1165–1254	PG118/works/oecumenius_in_ephesios.md
-pg118.oecumenius-in-philippenses	grc	141	Oecumenius (attributed)	Commentarius in Epistolam ad Philippenses	PG 118, 1255–1312	PG118/works/oecumenius_in_philippenses.md
+pg118.oecumenius-in-philippenses	grc	141	Oecumenius (attributed)	Commentarius in Epistolam ad Philippenses	PG 118, 1255–1326	PG118/works/oecumenius_in_philippenses.md
 pg119.oecumenius-in-colossenses	grc	115	Oecumenius (attributed)	Commentarius in Epistolam ad Colossenses	PG 119, 22–58	PG119/works/oecumenius_in_colossenses.md
 pg119.oecumenius-in-i-thessalonicenses	grc	120	Oecumenius (attributed)	Commentarius in Epistolam I ad Thessalonicenses	PG 119, 57–106	PG119/works/oecumenius_in_i_thessalonicenses.md
 pg119.oecumenius-in-ii-thessalonicenses	grc	65	Oecumenius (attributed)	Commentarius in Epistolam II ad Thessalonicenses	PG 119, 105–134	PG119/works/oecumenius_in_ii_thessalonicenses.md
 pg119.oecumenius-in-i-timotheum	grc	148	Oecumenius (attributed)	Commentarius in Epistolam I ad Timotheum	PG 119, 133–194	PG119/works/oecumenius_in_i_timotheum.md
 pg119.oecumenius-in-ii-timotheum	grc	110	Oecumenius (attributed)	Commentarius in Epistolam II ad Timotheum	PG 119, 195–242	PG119/works/oecumenius_in_ii_timotheum.md
-pg119.oecumenius-in-titum	grc	45	Oecumenius (attributed)	Commentarius in Epistolam ad Titum	PG 119, 241–266	PG119/works/oecumenius_in_titum.md
+pg119.oecumenius-in-titum	grc	45	Oecumenius (attributed)	Commentarius in Epistolam ad Titum	PG 119, 245–270	PG119/works/oecumenius_in_titum.md
 pg119.oecumenius-in-philemonem	grc	30	Oecumenius (attributed)	Commentarius in Epistolam ad Philemonem	PG 119, 265–278	PG119/works/oecumenius_in_philemonem.md
-pg119.oecumenius-in-hebraeos	grc	431	Oecumenius (attributed)	Commentarius in Epistolam ad Hebraeos	PG 119, 279–450	PG119/works/oecumenius_in_hebraeos.md
-pg119.oecumenius-in-jacobi	grc	129	Oecumenius (attributed)	Commentarius in Epistolam Jacobi	PG 119, 451–510	PG119/works/oecumenius_in_jacobi.md
-pg119.oecumenius-in-i-petri	grc	171	Oecumenius (attributed)	Commentarius in Epistolam I Petri	PG 119, 509–578	PG119/works/oecumenius_in_i_petri.md
+pg119.oecumenius-in-hebraeos	grc	431	Oecumenius (attributed)	Commentarius in Epistolam ad Hebraeos	PG 119, 279–458	PG119/works/oecumenius_in_hebraeos.md
+pg119.oecumenius-in-jacobi	grc	129	Oecumenius (attributed)	Commentarius in Epistolam Jacobi	PG 119, 459–514	PG119/works/oecumenius_in_jacobi.md
+pg119.oecumenius-in-i-petri	grc	171	Oecumenius (attributed)	Commentarius in Epistolam I Petri	PG 119, 505–578	PG119/works/oecumenius_in_i_petri.md
 pg119.oecumenius-in-ii-petri	grc	99	Oecumenius (attributed)	Commentarius in Epistolam II Petri	PG 119, 577–618	PG119/works/oecumenius_in_ii_petri.md
 pg119.oecumenius-in-i-joannis	grc	166	Oecumenius (attributed)	Commentarius in Epistolam I Joannis	PG 119, 617–682	PG119/works/oecumenius_in_i_joannis.md
 pg119.oecumenius-in-ii-joannis	grc	32	Oecumenius (attributed)	Commentarius in Epistolam II Joannis	PG 119, 683–698	PG119/works/oecumenius_in_ii_joannis.md

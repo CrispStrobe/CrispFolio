@@ -1,0 +1,1226 @@
+{
+  "schema": 1,
+  "index": "מאירי על הש\"ס",
+  "reviewed_chapter_pages": 68,
+  "rule": "The current editable work index links a historical scan, but that is not proof of each digital chapter's source. First three history revisions were reviewed for each candidate; bulk additions and independently existing Eruvin do not establish reusable exact edition provenance. No new witness cleared by this audit.",
+  "groups": [
+    {
+      "tractate": "ברכות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק א",
+          "revisions": [
+            {
+              "id": 944658,
+              "timestamp": "2020-03-08T19:34:21Z",
+              "size": 9024
+            },
+            {
+              "id": 945243,
+              "timestamp": "2020-03-11T18:24:09Z",
+              "size": 17039
+            },
+            {
+              "id": 945250,
+              "timestamp": "2020-03-11T19:07:18Z",
+              "size": 26404
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ב",
+          "revisions": [
+            {
+              "id": 949939,
+              "timestamp": "2020-04-05T18:50:00Z",
+              "size": 7427
+            },
+            {
+              "id": 949940,
+              "timestamp": "2020-04-05T18:50:58Z",
+              "size": 7517
+            },
+            {
+              "id": 949946,
+              "timestamp": "2020-04-05T19:23:56Z",
+              "size": 15516
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ג",
+          "revisions": [
+            {
+              "id": 953481,
+              "timestamp": "2020-04-26T18:33:36Z",
+              "size": 21509
+            },
+            {
+              "id": 953683,
+              "timestamp": "2020-04-27T18:23:32Z",
+              "size": 35076
+            },
+            {
+              "id": 953935,
+              "timestamp": "2020-04-28T13:40:31Z",
+              "size": 48164
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ד",
+          "revisions": [
+            {
+              "id": 955169,
+              "timestamp": "2020-05-05T08:07:28Z",
+              "size": 7009
+            },
+            {
+              "id": 955230,
+              "timestamp": "2020-05-05T19:51:35Z",
+              "size": 15347
+            },
+            {
+              "id": 955299,
+              "timestamp": "2020-05-06T07:53:00Z",
+              "size": 32638
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ה",
+          "revisions": [
+            {
+              "id": 955952,
+              "timestamp": "2020-05-11T07:40:00Z",
+              "size": 4962
+            },
+            {
+              "id": 955959,
+              "timestamp": "2020-05-11T08:21:53Z",
+              "size": 13768
+            },
+            {
+              "id": 956023,
+              "timestamp": "2020-05-11T11:35:39Z",
+              "size": 21909
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ו",
+          "revisions": [
+            {
+              "id": 956635,
+              "timestamp": "2020-05-13T20:34:15Z",
+              "size": 1222
+            },
+            {
+              "id": 956743,
+              "timestamp": "2020-05-14T11:39:55Z",
+              "size": 17104
+            },
+            {
+              "id": 956809,
+              "timestamp": "2020-05-14T21:42:48Z",
+              "size": 20688
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ז",
+          "revisions": [
+            {
+              "id": 962319,
+              "timestamp": "2020-06-10T16:59:40Z",
+              "size": 9671
+            },
+            {
+              "id": 962330,
+              "timestamp": "2020-06-10T20:21:31Z",
+              "size": 20619
+            },
+            {
+              "id": 962462,
+              "timestamp": "2020-06-11T17:25:02Z",
+              "size": 27138
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ח",
+          "revisions": [
+            {
+              "id": 967145,
+              "timestamp": "2020-07-08T18:53:31Z",
+              "size": 9912
+            },
+            {
+              "id": 967745,
+              "timestamp": "2020-07-12T17:01:28Z",
+              "size": 21394
+            },
+            {
+              "id": 968887,
+              "timestamp": "2020-07-18T20:17:30Z",
+              "size": 27656
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/ברכות/פרק ט",
+          "revisions": [
+            {
+              "id": 974292,
+              "timestamp": "2020-08-01T18:44:07Z",
+              "size": 10540
+            },
+            {
+              "id": 974444,
+              "timestamp": "2020-08-02T06:33:14Z",
+              "size": 15123
+            },
+            {
+              "id": 974452,
+              "timestamp": "2020-08-02T06:59:55Z",
+              "size": 18568
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "משנה חלה",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/משנה חלה/פרק א",
+          "revisions": [
+            {
+              "id": 2963973,
+              "timestamp": "2025-11-18T01:34:04Z",
+              "size": 41207
+            },
+            {
+              "id": 2964093,
+              "timestamp": "2025-11-18T19:15:13Z",
+              "size": 41719
+            },
+            {
+              "id": 2964100,
+              "timestamp": "2025-11-18T19:35:11Z",
+              "size": 41719
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה חלה/פרק ב",
+          "revisions": [
+            {
+              "id": 2963974,
+              "timestamp": "2025-11-18T01:39:23Z",
+              "size": 27575
+            },
+            {
+              "id": 2964094,
+              "timestamp": "2025-11-18T19:19:15Z",
+              "size": 28052
+            },
+            {
+              "id": 2964101,
+              "timestamp": "2025-11-18T19:35:30Z",
+              "size": 28052
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה חלה/פרק ג",
+          "revisions": [
+            {
+              "id": 2963975,
+              "timestamp": "2025-11-18T01:44:36Z",
+              "size": 32792
+            },
+            {
+              "id": 2964007,
+              "timestamp": "2025-11-18T09:37:51Z",
+              "size": 32794
+            },
+            {
+              "id": 2964095,
+              "timestamp": "2025-11-18T19:22:26Z",
+              "size": 33366
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה חלה/פרק ד",
+          "revisions": [
+            {
+              "id": 2963976,
+              "timestamp": "2025-11-18T01:47:34Z",
+              "size": 40599
+            },
+            {
+              "id": 2964096,
+              "timestamp": "2025-11-18T19:25:14Z",
+              "size": 41233
+            },
+            {
+              "id": 2964103,
+              "timestamp": "2025-11-18T19:36:14Z",
+              "size": 41233
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "שבת",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/שבת/פרק א",
+          "revisions": [
+            {
+              "id": 989379,
+              "timestamp": "2020-09-30T10:26:03Z",
+              "size": 2156
+            },
+            {
+              "id": 1010482,
+              "timestamp": "2020-12-21T09:21:55Z",
+              "size": 2156
+            },
+            {
+              "id": 1402214,
+              "timestamp": "2022-05-25T20:04:45Z",
+              "size": 2147
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "עירובין",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק א",
+          "revisions": [
+            {
+              "id": 1036282,
+              "timestamp": "2021-01-18T23:18:09Z",
+              "size": 303346
+            },
+            {
+              "id": 1036294,
+              "timestamp": "2021-01-18T23:26:08Z",
+              "size": 303354
+            },
+            {
+              "id": 1054322,
+              "timestamp": "2021-02-22T13:34:03Z",
+              "size": 305010
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ב",
+          "revisions": [
+            {
+              "id": 1036283,
+              "timestamp": "2021-01-18T23:18:18Z",
+              "size": 110423
+            },
+            {
+              "id": 1054323,
+              "timestamp": "2021-02-22T13:34:10Z",
+              "size": 111387
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ג",
+          "revisions": [
+            {
+              "id": 1036284,
+              "timestamp": "2021-01-18T23:18:28Z",
+              "size": 155800
+            },
+            {
+              "id": 1054324,
+              "timestamp": "2021-02-22T13:34:18Z",
+              "size": 157404
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ד",
+          "revisions": [
+            {
+              "id": 1036285,
+              "timestamp": "2021-01-18T23:18:38Z",
+              "size": 179822
+            },
+            {
+              "id": 1054326,
+              "timestamp": "2021-02-22T13:34:31Z",
+              "size": 181006
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ה",
+          "revisions": [
+            {
+              "id": 1036286,
+              "timestamp": "2021-01-18T23:18:48Z",
+              "size": 166785
+            },
+            {
+              "id": 1054327,
+              "timestamp": "2021-02-22T13:34:46Z",
+              "size": 167695
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ו",
+          "revisions": [
+            {
+              "id": 1036287,
+              "timestamp": "2021-01-18T23:18:58Z",
+              "size": 224555
+            },
+            {
+              "id": 1054328,
+              "timestamp": "2021-02-22T13:35:01Z",
+              "size": 226113
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ז",
+          "revisions": [
+            {
+              "id": 1036288,
+              "timestamp": "2021-01-18T23:19:08Z",
+              "size": 140166
+            },
+            {
+              "id": 1054329,
+              "timestamp": "2021-02-22T13:35:06Z",
+              "size": 140860
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ח",
+          "revisions": [
+            {
+              "id": 1036289,
+              "timestamp": "2021-01-18T23:19:18Z",
+              "size": 173509
+            },
+            {
+              "id": 1054330,
+              "timestamp": "2021-02-22T13:35:20Z",
+              "size": 174265
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק ט",
+          "revisions": [
+            {
+              "id": 1036290,
+              "timestamp": "2021-01-18T23:19:28Z",
+              "size": 110891
+            },
+            {
+              "id": 1054331,
+              "timestamp": "2021-02-22T13:35:26Z",
+              "size": 111585
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/עירובין/פרק י",
+          "revisions": [
+            {
+              "id": 1036291,
+              "timestamp": "2021-01-18T23:19:38Z",
+              "size": 109395
+            },
+            {
+              "id": 1054332,
+              "timestamp": "2021-02-22T13:35:30Z",
+              "size": 110413
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "פסחים",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/פסחים/פרק א",
+          "revisions": [
+            {
+              "id": 965913,
+              "timestamp": "2020-07-02T08:29:36Z",
+              "size": 534
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "משנה שקלים",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק א",
+          "revisions": [
+            {
+              "id": 2969470,
+              "timestamp": "2025-12-23T19:19:37Z",
+              "size": 38998
+            },
+            {
+              "id": 2969536,
+              "timestamp": "2025-12-23T20:52:49Z",
+              "size": 38998
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ב",
+          "revisions": [
+            {
+              "id": 2969471,
+              "timestamp": "2025-12-23T19:21:08Z",
+              "size": 30662
+            },
+            {
+              "id": 2969534,
+              "timestamp": "2025-12-23T20:52:45Z",
+              "size": 30662
+            },
+            {
+              "id": 2969551,
+              "timestamp": "2025-12-23T21:16:14Z",
+              "size": 30642
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ג",
+          "revisions": [
+            {
+              "id": 2969473,
+              "timestamp": "2025-12-23T19:22:24Z",
+              "size": 13993
+            },
+            {
+              "id": 2969532,
+              "timestamp": "2025-12-23T20:52:42Z",
+              "size": 13993
+            },
+            {
+              "id": 2969549,
+              "timestamp": "2025-12-23T21:15:18Z",
+              "size": 13982
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ד",
+          "revisions": [
+            {
+              "id": 2969474,
+              "timestamp": "2025-12-23T19:23:06Z",
+              "size": 24244
+            },
+            {
+              "id": 2969530,
+              "timestamp": "2025-12-23T20:52:37Z",
+              "size": 24244
+            },
+            {
+              "id": 2969548,
+              "timestamp": "2025-12-23T21:14:52Z",
+              "size": 24221
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ה",
+          "revisions": [
+            {
+              "id": 2969475,
+              "timestamp": "2025-12-23T19:23:43Z",
+              "size": 25012
+            },
+            {
+              "id": 2969528,
+              "timestamp": "2025-12-23T20:52:33Z",
+              "size": 25012
+            },
+            {
+              "id": 2969547,
+              "timestamp": "2025-12-23T21:13:56Z",
+              "size": 24997
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ו",
+          "revisions": [
+            {
+              "id": 2969476,
+              "timestamp": "2025-12-23T19:24:19Z",
+              "size": 18569
+            },
+            {
+              "id": 2969526,
+              "timestamp": "2025-12-23T20:52:29Z",
+              "size": 18569
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ז",
+          "revisions": [
+            {
+              "id": 2969478,
+              "timestamp": "2025-12-23T19:24:59Z",
+              "size": 25601
+            },
+            {
+              "id": 2969524,
+              "timestamp": "2025-12-23T20:52:25Z",
+              "size": 25601
+            },
+            {
+              "id": 2969541,
+              "timestamp": "2025-12-23T20:59:43Z",
+              "size": 25756
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה שקלים/פרק ח",
+          "revisions": [
+            {
+              "id": 2969479,
+              "timestamp": "2025-12-23T19:25:32Z",
+              "size": 23231
+            },
+            {
+              "id": 2969521,
+              "timestamp": "2025-12-23T20:48:40Z",
+              "size": 23209
+            },
+            {
+              "id": 2969522,
+              "timestamp": "2025-12-23T20:52:19Z",
+              "size": 23209
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "כתובות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/כתובות/פרק א",
+          "revisions": [
+            {
+              "id": 522669,
+              "timestamp": "2014-01-14T06:30:41Z",
+              "size": 15
+            },
+            {
+              "id": 522671,
+              "timestamp": "2014-01-14T06:36:07Z",
+              "size": 1140
+            },
+            {
+              "id": 522694,
+              "timestamp": "2014-01-14T08:21:40Z",
+              "size": 1197
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "קידושין",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/קידושין/פרק א",
+          "revisions": [
+            {
+              "id": 928103,
+              "timestamp": "2019-11-21T08:30:49Z",
+              "size": 1210
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "בבא בתרא",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/בבא בתרא/פרק א",
+          "revisions": [
+            {
+              "id": 783754,
+              "timestamp": "2017-08-16T20:15:28Z",
+              "size": 888
+            },
+            {
+              "id": 783755,
+              "timestamp": "2017-08-16T20:15:46Z",
+              "size": 905
+            },
+            {
+              "id": 783765,
+              "timestamp": "2017-08-16T20:49:42Z",
+              "size": 964
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "מכות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/מכות/פרק א",
+          "revisions": [
+            {
+              "id": 1058196,
+              "timestamp": "2021-03-03T21:58:38Z",
+              "size": 15541
+            },
+            {
+              "id": 1058785,
+              "timestamp": "2021-03-05T13:18:49Z",
+              "size": 15539
+            },
+            {
+              "id": 1058788,
+              "timestamp": "2021-03-05T14:01:15Z",
+              "size": 27762
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מכות/פרק ב",
+          "revisions": [
+            {
+              "id": 1072571,
+              "timestamp": "2021-04-01T14:25:02Z",
+              "size": 13624
+            },
+            {
+              "id": 1073264,
+              "timestamp": "2021-04-02T12:21:05Z",
+              "size": 21544
+            },
+            {
+              "id": 1074375,
+              "timestamp": "2021-04-06T17:04:26Z",
+              "size": 56882
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מכות/פרק ג",
+          "revisions": [
+            {
+              "id": 1080699,
+              "timestamp": "2021-04-27T21:34:52Z",
+              "size": 4484
+            },
+            {
+              "id": 1081919,
+              "timestamp": "2021-05-01T21:41:36Z",
+              "size": 25951
+            },
+            {
+              "id": 1082363,
+              "timestamp": "2021-05-05T10:16:22Z",
+              "size": 59780
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "שבועות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק א",
+          "revisions": [
+            {
+              "id": 1090370,
+              "timestamp": "2021-05-30T15:46:02Z",
+              "size": 13192
+            },
+            {
+              "id": 1090548,
+              "timestamp": "2021-05-31T14:44:53Z",
+              "size": 49260
+            },
+            {
+              "id": 1090581,
+              "timestamp": "2021-05-31T21:37:53Z",
+              "size": 57166
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ב",
+          "revisions": [
+            {
+              "id": 1091718,
+              "timestamp": "2021-06-03T20:08:09Z",
+              "size": 9641
+            },
+            {
+              "id": 1092252,
+              "timestamp": "2021-06-04T16:09:37Z",
+              "size": 14662
+            },
+            {
+              "id": 1092970,
+              "timestamp": "2021-06-05T20:58:55Z",
+              "size": 25637
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ג",
+          "revisions": [
+            {
+              "id": 1105242,
+              "timestamp": "2021-07-03T19:50:55Z",
+              "size": 23770
+            },
+            {
+              "id": 1106670,
+              "timestamp": "2021-07-05T20:59:05Z",
+              "size": 46588
+            },
+            {
+              "id": 1106868,
+              "timestamp": "2021-07-06T15:17:12Z",
+              "size": 69483
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ד",
+          "revisions": [
+            {
+              "id": 1117389,
+              "timestamp": "2021-07-24T21:59:52Z",
+              "size": 15717
+            },
+            {
+              "id": 1124493,
+              "timestamp": "2021-07-26T13:22:22Z",
+              "size": 26078
+            },
+            {
+              "id": 1124602,
+              "timestamp": "2021-07-27T11:23:15Z",
+              "size": 51815
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ה",
+          "revisions": [
+            {
+              "id": 1126376,
+              "timestamp": "2021-08-06T10:49:42Z",
+              "size": 32932
+            },
+            {
+              "id": 1130528,
+              "timestamp": "2021-08-08T08:40:43Z",
+              "size": 51054
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ו",
+          "revisions": [
+            {
+              "id": 1130695,
+              "timestamp": "2021-08-08T13:38:35Z",
+              "size": 15487
+            },
+            {
+              "id": 1137368,
+              "timestamp": "2021-08-16T06:17:40Z",
+              "size": 54665
+            },
+            {
+              "id": 1137369,
+              "timestamp": "2021-08-16T06:17:53Z",
+              "size": 54655
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ז",
+          "revisions": [
+            {
+              "id": 1178062,
+              "timestamp": "2021-09-11T18:45:19Z",
+              "size": 13755
+            },
+            {
+              "id": 1178523,
+              "timestamp": "2021-09-14T11:18:18Z",
+              "size": 37961
+            },
+            {
+              "id": 1278486,
+              "timestamp": "2021-10-03T18:01:59Z",
+              "size": 119726
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/שבועות/פרק ח",
+          "revisions": [
+            {
+              "id": 1278488,
+              "timestamp": "2021-10-03T18:11:00Z",
+              "size": 11453
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "עבודה זרה",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/עבודה זרה/פרק א",
+          "revisions": [
+            {
+              "id": 563577,
+              "timestamp": "2014-09-12T11:47:45Z",
+              "size": 3300
+            },
+            {
+              "id": 563583,
+              "timestamp": "2014-09-12T12:10:27Z",
+              "size": 3405
+            },
+            {
+              "id": 596777,
+              "timestamp": "2015-02-02T18:36:33Z",
+              "size": 6690
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "אבות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/אבות/פרק א",
+          "revisions": [
+            {
+              "id": 3073324,
+              "timestamp": "2026-08-12T23:19:33Z",
+              "size": 84495
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/אבות/פרק ב",
+          "revisions": [
+            {
+              "id": 3073325,
+              "timestamp": "2026-08-12T23:20:33Z",
+              "size": 52704
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/אבות/פרק ג",
+          "revisions": [
+            {
+              "id": 3073326,
+              "timestamp": "2026-08-12T23:20:58Z",
+              "size": 58811
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/אבות/פרק ד",
+          "revisions": [
+            {
+              "id": 3073327,
+              "timestamp": "2026-08-12T23:21:30Z",
+              "size": 66889
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/אבות/פרק ה",
+          "revisions": [
+            {
+              "id": 3073328,
+              "timestamp": "2026-08-12T23:22:48Z",
+              "size": 82216
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "מידות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/מידות/פרק א",
+          "revisions": [
+            {
+              "id": 2964107,
+              "timestamp": "2025-11-18T19:41:07Z",
+              "size": 69
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מידות/פרק ב",
+          "revisions": [
+            {
+              "id": 2964109,
+              "timestamp": "2025-11-18T19:41:14Z",
+              "size": 69
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מידות/פרק ג",
+          "revisions": [
+            {
+              "id": 2964111,
+              "timestamp": "2025-11-18T19:41:21Z",
+              "size": 69
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מידות/פרק ד",
+          "revisions": [
+            {
+              "id": 2964113,
+              "timestamp": "2025-11-18T19:41:28Z",
+              "size": 69
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/מידות/פרק ה",
+          "revisions": [
+            {
+              "id": 2964115,
+              "timestamp": "2025-11-18T19:41:32Z",
+              "size": 69
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    },
+    {
+      "tractate": "משנה מקוואות",
+      "reviewed": [
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק א",
+          "revisions": [
+            {
+              "id": 2999811,
+              "timestamp": "2026-03-22T23:55:54Z",
+              "size": 30669
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ב",
+          "revisions": [
+            {
+              "id": 2999812,
+              "timestamp": "2026-03-22T23:58:58Z",
+              "size": 30140
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ג",
+          "revisions": [
+            {
+              "id": 2999813,
+              "timestamp": "2026-03-23T00:00:34Z",
+              "size": 17288
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ד",
+          "revisions": [
+            {
+              "id": 2999814,
+              "timestamp": "2026-03-23T00:02:08Z",
+              "size": 23792
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ה",
+          "revisions": [
+            {
+              "id": 2999815,
+              "timestamp": "2026-03-23T00:03:16Z",
+              "size": 29610
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ו",
+          "revisions": [
+            {
+              "id": 2999816,
+              "timestamp": "2026-03-23T00:04:16Z",
+              "size": 30117
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ז",
+          "revisions": [
+            {
+              "id": 2999817,
+              "timestamp": "2026-03-23T00:05:07Z",
+              "size": 26014
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ח",
+          "revisions": [
+            {
+              "id": 2999818,
+              "timestamp": "2026-03-23T00:05:49Z",
+              "size": 17816
+            },
+            {
+              "id": 2999819,
+              "timestamp": "2026-03-23T00:06:06Z",
+              "size": 17818
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק ט",
+          "revisions": [
+            {
+              "id": 2999820,
+              "timestamp": "2026-03-23T00:07:09Z",
+              "size": 27658
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        },
+        {
+          "title": "מאירי על הש\"ס/משנה מקוואות/פרק י",
+          "revisions": [
+            {
+              "id": 2999822,
+              "timestamp": "2026-03-23T00:17:25Z",
+              "size": 32267
+            }
+          ],
+          "status": "hold: source edition and transcription provenance not established by creation histories"
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,8 @@
-import 'package:material_ui/material_ui.dart';
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_tools/folio_tools.dart'
     show folioVersion, folioBuild, folioVersionFull, folioVersionLabel;
+import 'package:http/http.dart' as http;
+import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../data/shelf.dart';
@@ -13,12 +15,47 @@ const appBuild = folioBuild;
 
 /// The commit the app was built from. tool/build_web.sh sets it.
 const _version = folioVersionLabel;
+const _built = String.fromEnvironment('BUILD_UTC');
+const _datasetRevision = String.fromEnvironment('DATASET_REVISION');
 
 const _source = 'https://github.com/CrispStrobe/CrispFolio';
+const _revision = String.fromEnvironment('GIT_HASH_FULL');
 const _web = 'https://crispstrobe.github.io';
 
 Future<void> openAbout(BuildContext context) =>
     Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const AboutPage()));
+
+String get readerBuild {
+  final stamp = _built.replaceFirst('T', ' ').replaceFirst('Z', ' UTC');
+  return stamp.isEmpty ? 'Version $_version' : 'Version $_version · $stamp';
+}
+
+Future<void> reloadReader(BuildContext context, {bool reset = false}) async {
+  final here = Uri.base;
+  final url = here
+      .resolve('readings/update/index.html')
+      .replace(
+        queryParameters: {
+          (reset ? 'reset' : 'reload'): DateTime.now().millisecondsSinceEpoch.toString(),
+        },
+      );
+  try {
+    // The worker always passes readings/ through to the network. Stay in
+    // the working offline reader unless the recovery page is reachable.
+    final response = await http.get(url).timeout(const Duration(seconds: 10));
+    if (!context.mounted || ModalRoute.of(context)?.isCurrent != true) return;
+    if (response.statusCode == 200 &&
+        response.body.contains('recover.mjs') &&
+        await launchUrl(url.replace(fragment: here.fragment), webOnlyWindowName: '_self')) {
+      return;
+    }
+  } catch (_) {
+    // The device may be offline or may disallow opening a link.
+  }
+  if (context.mounted) {
+    ShelfScope.of(context).notices.say(tr('Could not reload CrispFolio. Check your connection.'));
+  }
+}
 
 /// Who offers the app, on which terms, and what it does with data.
 class AboutPage extends StatelessWidget {
@@ -40,13 +77,26 @@ class AboutPage extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text('CrispFolio', style: theme.titleLarge),
-                  Text('Version $_version', style: theme.bodySmall),
+                  Text(readerBuild, style: theme.bodySmall),
+                  if (_datasetRevision.isNotEmpty)
+                    Text('Dataset ${_datasetRevision.substring(0, 12)}', style: theme.bodySmall),
                   Text(tr('Read, search and compare classical texts')),
                 ],
               ),
             ),
           ],
         ),
+        if (kIsWeb)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: OutlinedButton.icon(
+              onPressed: () => reloadReader(context),
+              icon: const Icon(Icons.refresh),
+              label: Text(tr('Hard reload')),
+            ),
+          ),
+        if (kIsWeb && _datasetRevision.isNotEmpty)
+          _Link(tr('Dataset catalogue'), Uri.base.resolve('dataset-index/index.html').toString()),
         SectionTitle(tr('Impressum')),
         text('Anbieter / Provider'),
         text('Christian Ströbele\nNikolausstr. 5\n70190 Stuttgart\nDeutschland / Germany'),
@@ -71,13 +121,13 @@ class AboutPage extends StatelessWidget {
         SectionTitle(tr('Licence')),
         text(
           tr(
-            'CrispFolio is free software under the MIT licence. You may use, change and pass it on. '
+            'CrispFolio is free software under GNU AGPLv3 with a Section 7 app marketplace exception. '
             'It comes "as is", without warranty of any kind.\n\n'
             'Texts, dictionaries and models have licences of their own. Each is named under Texts, '
             'in the menu beside it.',
           ),
         ),
-        _Link(tr('Source code'), _source),
+        _Link(tr('Source code'), _revision.isEmpty ? _source : '$_source/tree/$_revision'),
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton(

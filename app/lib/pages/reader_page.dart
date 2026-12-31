@@ -2,13 +2,27 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/foundation.dart' show compute;
+import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
+import 'package:flutter/rendering.dart'
+    show
+        ClearSelectionEvent,
+        RenderAbstractViewport,
+        RenderParagraph,
+        ScrollDirection,
+        Selectable,
+        SelectionEvent,
+        SelectionRegistrar,
+        SelectionResult,
+        SelectionStatus;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CatalogueEntry,
         CorpusText,
+        CitedCounterpartRange,
+        citedCounterpartEditions,
+        citedCounterpartRanges,
         counterpartCues,
         counterpartEdition,
         counterpartPassages,
@@ -22,11 +36,16 @@ import '../data/daf.dart' show Daf;
 import '../data/parsha.dart';
 import '../data/mark.dart';
 import '../data/notices.dart';
+import '../data/read_aloud.dart' show supportsReading;
 import '../data/reading_view.dart';
+import '../data/reading_workspace.dart';
+import '../data/word_alignment.dart';
 import '../data/routes.dart';
+import '../data/sessions.dart';
 import '../data/arabic_letters.dart';
 import '../data/diacritics_fonts.dart';
 import '../data/shelf.dart';
+import '../parts/bible_downloads.dart';
 import '../parts/citations.dart';
 import '../parts/common.dart';
 import '../parts/word_score.dart';
@@ -40,28 +59,38 @@ import '../parts/model_offer.dart';
 import '../parts/offers.dart';
 import '../parts/passage_text.dart';
 import '../parts/token_reveal.dart';
+import '../parts/read_aloud.dart';
 import '../parts/reader_bar.dart';
 import '../parts/work_texts.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'authors_page.dart';
+import 'bilingual_concordance_page.dart';
 import 'citations_page.dart';
 import 'collation_page.dart';
 import 'collections_page.dart';
 import 'contribute_page.dart';
 import 'daf_page.dart';
 import 'export_page.dart';
+import 'eiw_witness_page.dart';
+import 'family_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
 import 'proofread_page.dart';
 import 'reader/controller.dart';
+import 'reading_plan_dialog.dart';
+import 'learn_page.dart';
 import 'screen_page.dart';
 import 'search_page.dart';
+import 'sessions_page.dart';
 import 'settings_page.dart';
 import 'statistics_page.dart';
+import 'terminology_page.dart';
+import 'thematic_dossier_page.dart';
 import 'translate_page.dart';
 
 part 'reader/body.dart';
 part 'reader/counterpart.dart';
+part 'reader/parallel_panes.dart';
 part 'reader/menu.dart';
 part 'reader/missing.dart';
 part 'reader/next_book.dart';
@@ -69,6 +98,7 @@ part 'reader/row.dart';
 part 'reader/states.dart';
 part 'reader/tafsir.dart';
 part 'reader/view_bar.dart';
+part 'reader/workspaces.dart';
 
 /// Opens a text at [ref] (or cited range `[ref]..[endRef]`), or where the
 /// reader left it. [compared] opens parallel editions alongside it; [query]
@@ -79,22 +109,35 @@ Future<void> openReader(
   List<String> compared = const [],
   String? ref,
   String? endRef,
+  String? parallelRef,
+  String? paneSessionId,
   Query? query,
   PassageTokenAnchor? word,
+  ReadingWorkspace? workspace,
 }) async {
+  assert(workspace == null || workspace.source == id);
   final shelf = context.getInheritedWidgetOfExactType<ShelfScope>()!.notifier!;
   await Navigator.of(context).push(
     MaterialPageRoute<void>(
       settings: RouteSettings(
-        name: readerRouteName(id, compared: compared, ref: ref, endRef: endRef),
+        name: readerRouteName(
+          id,
+          compared: compared,
+          ref: ref,
+          endRef: endRef,
+          parallelRef: parallelRef,
+        ),
       ),
       builder: (_) => ReaderPage(
         id: id,
         compared: compared,
         ref: ref,
         endRef: endRef,
+        parallelRef: parallelRef,
+        paneSessionId: paneSessionId,
         query: query,
         word: word,
+        workspace: workspace,
       ),
     ),
   );
@@ -109,16 +152,21 @@ class ReaderPage extends StatefulWidget {
     this.compared = const [],
     this.ref,
     this.endRef,
+    this.parallelRef,
+    this.paneSessionId,
     this.query,
     this.word,
+    this.workspace,
   });
 
   final String id;
   final List<String> compared;
   final String? ref;
   final String? endRef;
+  final String? parallelRef, paneSessionId;
   final Query? query;
   final PassageTokenAnchor? word;
+  final ReadingWorkspace? workspace;
 
   @override
   State<ReaderPage> createState() => _ReaderPageState();
@@ -144,7 +192,16 @@ class _ReaderPageState extends State<ReaderPage> {
   Widget build(BuildContext context) => FutureBuilder<Pack>(
     key: ValueKey(widget.id),
     future: _pack,
-    builder: (context, s) => s.hasData
+    builder: (context, s) =>
+        s.hasData && widget.parallelRef != null && widget.ref != null && widget.compared.length == 1
+        ? _ReopenPanes(
+            source: s.data!,
+            targetId: widget.compared.single,
+            sourceRef: widget.ref!,
+            targetRef: widget.parallelRef!,
+            sessionId: widget.paneSessionId,
+          )
+        : s.hasData
         ? _Reader(
             pack: s.data!,
             compared: widget.compared,
@@ -152,9 +209,10 @@ class _ReaderPageState extends State<ReaderPage> {
             endRef: widget.endRef,
             query: widget.query,
             word: widget.word,
+            workspace: widget.workspace,
           )
         : !ShelfScope.of(context).has(widget.id)
-        ? _MissingText(widget.id, ref: widget.ref)
+        ? _MissingText(widget.id, ref: widget.ref, compared: widget.compared)
         : Scaffold(
             appBar: AppBar(),
             body: s.hasError

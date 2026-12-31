@@ -1,0 +1,1630 @@
+{
+  "schema": 1,
+  "gams": {
+    "contexts": {
+      "250": [
+        "1778",
+        "2210",
+        "2375",
+        "2423",
+        "2425",
+        "2477",
+        "2479",
+        "2682",
+        "2723",
+        "2882",
+        "2967",
+        "3065",
+        "3109",
+        "3186",
+        "3285",
+        "3312",
+        "3374",
+        "3406",
+        "3464",
+        "3515",
+        "3542",
+        "3585",
+        "3683",
+        "3699",
+        "4047",
+        "4171",
+        "4339",
+        "4419",
+        "4486",
+        "4838",
+        "4903",
+        "4984",
+        "5054",
+        "5203",
+        "5242",
+        "5444"
+      ],
+      "528": [
+        "6223",
+        "6225",
+        "6282",
+        "6311",
+        "6332",
+        "6373",
+        "6417",
+        "6474",
+        "6499",
+        "6561",
+        "6577",
+        "6616",
+        "6664",
+        "6778",
+        "6821",
+        "6888",
+        "6943",
+        "6963",
+        "7120",
+        "7137",
+        "7380",
+        "7483",
+        "7539",
+        "7658",
+        "7821",
+        "7832",
+        "7844",
+        "7929",
+        "7931",
+        "7935",
+        "7948",
+        "7961",
+        "7973",
+        "7990",
+        "7991",
+        "8022",
+        "8033",
+        "8063",
+        "8074"
+      ],
+      "627": [
+        "3100",
+        "3261",
+        "3330",
+        "3391",
+        "3414",
+        "3443",
+        "3583",
+        "3808",
+        "4138",
+        "4648",
+        "4694",
+        "4763",
+        "5051",
+        "5238",
+        "5278",
+        "5446",
+        "5662",
+        "5938",
+        "5987",
+        "6098",
+        "6358",
+        "6544",
+        "6659",
+        "6858",
+        "7014",
+        "7035",
+        "7115",
+        "7210",
+        "7303",
+        "7444",
+        "7472",
+        "7534",
+        "7581",
+        "7584",
+        "7682",
+        "7718",
+        "7720",
+        "7802",
+        "7913"
+      ],
+      "474": [
+        "5616",
+        "5713",
+        "5755",
+        "5781",
+        "5826",
+        "5909",
+        "5910",
+        "5913",
+        "5957",
+        "5970",
+        "6013",
+        "6101",
+        "6154",
+        "6216",
+        "6239",
+        "6326",
+        "6345",
+        "6459",
+        "6644",
+        "6692",
+        "6974",
+        "7044",
+        "7087",
+        "7478",
+        "7530"
+      ]
+    },
+    "letters": [
+      "1778",
+      "2210",
+      "2375",
+      "2423",
+      "2425",
+      "2477",
+      "2479",
+      "2682",
+      "2723",
+      "2882",
+      "2967",
+      "3065",
+      "3109",
+      "3186",
+      "3285",
+      "3312",
+      "3374",
+      "3406",
+      "3464",
+      "3515",
+      "3542",
+      "3585",
+      "3683",
+      "3699",
+      "4047",
+      "4171",
+      "4339",
+      "4419",
+      "4486",
+      "4838",
+      "4903",
+      "4984",
+      "5054",
+      "5203",
+      "5242",
+      "5444",
+      "6223",
+      "6225",
+      "6282",
+      "6311",
+      "6332",
+      "6373",
+      "6417",
+      "6499",
+      "6561",
+      "6664",
+      "6778",
+      "6943",
+      "7120",
+      "7380",
+      "7483",
+      "7539",
+      "7821",
+      "7844",
+      "7929",
+      "7931",
+      "7948"
+    ],
+    "metadata_only": {
+      "3100": "5adc151b858e85275d1dd55d9f02430c4ca4a4ea83a166cf9c8df9ad4ba8d674",
+      "3261": "194047cef74cc76329c94c93c3d80be3492fa98a179e5155fa7b5e5f87c3f1cd",
+      "3330": "3bc8cc8065190464ca67d35d91bc712f1d88e77c8e2e7e6001cf3cb4f939a43b",
+      "3391": "8c99d074b6114a7d8df858d0ecb686612f36f78223796312267eae204cd04ec5",
+      "3414": "75a95f0f3bc928810b2a5b9b11be89218e35844152e2c71ec4deb582f223923e",
+      "3443": "0f643c5997c6dcef47ad34b118e3f3d4fb00183cc9c723ad37546caa3b48b22e",
+      "3583": "13991197fe745a938b8476ab0dbabf4d98f4ffcbaf3f3a98ca343207a30fdf10",
+      "3808": "f4b7edeb720254d32b1b50fa3eb19b5a9565fe66f2dc24c167a3963b73c94979",
+      "4138": "99bfe4a0b0a860d8ea6b7ad59d22e755aa11f2bffc0be1515b8f36c7abcf79dc",
+      "4648": "300dc836cbb3c1dd12d6392cb795b67eff685cf94b228bc49c2f16db96ff7b11",
+      "4694": "0aab3b7e2773ade0bf3cff0d8a0a20aea10d976f1311a2a34cbb227725b1db9e",
+      "4763": "555469e409e0c185b6f50ad3fdd44649aea478ac379c1535a15cb6ceaf431b91",
+      "5051": "bb59846ef89a2cb5c456ad8df62fdcae214b576a1587899cf8ea32ca675b91b4",
+      "5238": "f3092e60ac74907863278691526f3e2baf44c66d51a1dd7bcd1b6776fa089ddf",
+      "5278": "67c11237dcea75a72eb7beaf53af4524544be91997082811f41caa78e8fec885",
+      "5446": "57248e750eb42a996e4bb123c0bf823e958a5f84135a0e9a8a2680386bdce6ba",
+      "5616": "51c6a0c7a4e3a241f3aa0754c5a0810697eb803730ecbd1cd80b2552f0919378",
+      "5662": "65bbc4eacafa062bbbaf8b1bf96d49081a5646dd3b2acff22097dd0f2fd06b7e",
+      "5713": "c768b6019cd52d39c7d169cf9dc8017c35b938141d001323ab94ee3abb50b901",
+      "5755": "0d16c56ce54b1415a9ff83dcc8600283461bdbb1c1df1ab21bcc0ca0cde08a69",
+      "5781": "71a0443e0f1b3e65981a5132e2f11c933f8ad0eec7a578fcf8a0e9d276de2a85",
+      "5826": "47f9551d9bff5b14a34680f1a321a8f1810f90c0393ad0ba1c071120ca8d2d27",
+      "5909": "7c3b461d60ea20ec9946db7280c01a3b5552120ff4fd5455090d1eac11643d60",
+      "5910": "ce779f93b161680197a4d5bbe95086b587f61edc439756c24e2af31492a0eb78",
+      "5913": "23abc4a154022c817e1ca3ea7b7e2a9c45fad7c316d93738ac85efc717249f9b",
+      "5938": "421ccecde67c44a92a5b5cfa72d688a2bfb12027e44fbc0ec687bbb3523a5620",
+      "5957": "b83f3b689fbfc5d983f09cdbd06de8d5fb2c19766ca3002b3a0586e8394294ef",
+      "5970": "3523d6139d4481e48b4ffce4c9f30cbd57d4ee92cb99567350c54ccbdaab26e2",
+      "5987": "bce0b262bc715d3e7609c13dd0f282b33b32f29a030b397b3e09c1408a96f41b",
+      "6013": "25482ef9118fc1fbdd8c160598b8c5066cee7f0585f1b766d3f02229efdbecae",
+      "6098": "712ab9821242e1112ce8962f338c87bf4283490f9f699e639ec2dbb26f23db29",
+      "6101": "7e4fd10f462ae03152be054ee153326d7a6c29f4114bdec66911a9fcfcb37e0e",
+      "6154": "ad8e8bfb901f9ffc839932dabccdb9fad6a23b11384296afd7da0992381da201",
+      "6216": "62e95ab22e42a34eafa4fe9030bcc85d92416955caba62b390d9007f02d8202a",
+      "6239": "295c0158a19614ee1e0021dc24ee99d4a46e5be4e36e2bc02a75fe5aea841110",
+      "6326": "a5529e229bad5f12729789d2add50a8f0baa33d730c47208902db87200032351",
+      "6345": "9f09e0cb9ebb689d83a306760a26c752c72fcfbbd56a18b71c57c9aab6e06385",
+      "6358": "510d1d6887a684016d639538c278c01a1f4048bf0e5351690c410976e27bca33",
+      "6459": "e6052df8ab91494ac59a77479e13f01f057b314dd9fdd522c914b9bc988f26b2",
+      "6474": "d897ab1f631b3b94058ea7adb8e7d58dcb444375ac0d68fb74547e20b46f5f1f",
+      "6544": "5944d87d30f492031c5c657d27a60d595b257f7aecb97181cb047405a99ee2df",
+      "6577": "628e69c6a0bbf2f6bf8b8e86d8ede477dcc123531fe4c060fcc4b6a2a7cc52ff",
+      "6616": "482a4d5916beeeebb08e4a3c5e491725c47f6cf895242855a95d68ee23292d83",
+      "6644": "5842440fbcd098adf07cdf8d24158ec0b471b3416378106eb9dcf46a299367ab",
+      "6659": "4264e3745322e3adabce976b89a9ca61f04a9825e0e2a43e6734ae5fd4e2deb0",
+      "6692": "4f6ce8ab9f492ec41e8033c50a40845eea46c5615a9be4e08469a559fa183314",
+      "6821": "a379408d97f149c53615e0590164078ab01ba037c476c3b5451c3019e5351553",
+      "6858": "b76987349fad3aea1d34894948297dbbb07de4d2b529c992cd2521d5f6d1e9d5",
+      "6888": "81261f806a90e560b5c99b7dcd71dfacef54277c6bfde9847bf794b1800d8f60",
+      "6963": "6c065a9734266b92bf09266e890ce88c089899573e097adcc2e8e97044989cf3",
+      "6974": "a878674aad17169d68f825bb30d1e4dbe294fc0305e5b318bb51493d4d9e23d1",
+      "7014": "5627f564ce0bb42f27f244dcfd2702e5f8984e716d4fdbb933f62e18e13fba3f",
+      "7035": "692f5d24c3a023f9bb81c0c0654f3683080177877327da6fcfb4c810aebae1be",
+      "7044": "fab99355d5d96d41897093ee3b29d69a8544e120b75a7307dccf07cecdbafccc",
+      "7087": "5f968740da60601f8525fa3721da9c6905b2996bd817b01887ddc6a3b32f8479",
+      "7115": "43ab8a0606ee64167ce7a7dd47c52b5196029487ac4db00f8ca60ef39812039a",
+      "7137": "973a51eacdf7d146b92d723cb17fa1cc6879d9f3d9d1c5a5f949b51d17f256be",
+      "7210": "624cb76f8d25e6f5240d78a7f525aaf636e3cfc612ea035c48da4a8814454c94",
+      "7303": "6c8a5b3d2e975d015247f73a43e191871960fc336c9360f6cddb101f3928e804",
+      "7444": "53309da247b5ec12794eb4efad0460d35aaad2d7ba2a006b321b1bcf07f6421f",
+      "7472": "35a8dc6ba093aadd26708755689dba30cb8b14049fedd11459ec3065d38837d9",
+      "7478": "187a2e3d6d19c1d2399b82641934e0d204d8fd5f2e1c89b059f6014a8f4a99fc",
+      "7530": "4b85c322038ed9e0b905930ff223e2f3a87ac9888b7cfc4b540f04306a84c02a",
+      "7534": "c99874d5e05cd5f6f6e5f0a25a5cff44c71b7a28d141522e0a7824cc0b55a124",
+      "7581": "dad42195b6f3a4f4e8c27d7eb708796248b694d4f5c771fca48b609004295b71",
+      "7584": "548614b5d7c4b3ba4ddbc59318449dd0cb2aabd774388be63496f678bb59b5eb",
+      "7658": "a223db44b453cd6631be246e2b698618616099c167fe99762db7daa002542080",
+      "7682": "a60e2522ee1e83493ae8367019ed53e2e6d7603f8b489eea9b4e677fd5f00a3f",
+      "7718": "83f67dfdd8891bf17a4fe1a19bba19e6c07ed89adfe3e490b7b1e432274b73ee",
+      "7720": "31460bdb5969f5623e5d298c93bf5d7592eacc4965ebee849a3b8001cfa0e10d",
+      "7802": "7ab73145e3e0696022f394a23688cc5d1b7de4c4a9354a59fd693d9ceb52c721",
+      "7832": "57aebd99b7b90360c6eb9cad51b9ab1191867be433de5a8d802ae0d14184b8fe",
+      "7913": "79532213c2d190849f3d6c3da9cca3be967c0b362d87843c00a0d1eec6b9f961",
+      "7935": "781544faec8e7d3230fb54840db0d58a46ce73afbdf24a2664b2cec802c12d40",
+      "7961": "2d08f13582d99db6183773ba846d9cc06674773321952d858cf5f0c5e14dcab1",
+      "7973": "4cbbf7f7f16c5e5b233f12dbac2f149affd54dd2d3aa13d5f3983b4cdbe8b71f",
+      "7990": "5096fb99bf18b8a9bf6b5f4ce9a4df065c0fcd92611d6addc3a8302e9acd3649",
+      "7991": "5fafafb06f2be7ffc1167a5dae71f15969693e04167d4dbfcebcacfc55cace05",
+      "8022": "79214b18de5be66e7a3f4848bf6b30b02e17fab8bb5a6403b39785aa98867b74",
+      "8033": "02679a8a491c2f5cac15d59a84ca670acc04b5c6dcac658add6f80657af6e1a3",
+      "8063": "8c7dadb8039622c425d4a369abd4020e12994129f9b4b167f0cdbefbe9100bd0",
+      "8074": "486cf5322944e766c3f1ea4ea7a14fac5ec3a72798a45820ee5f33e5e7e5bc58"
+    }
+  },
+  "held": [
+    {
+      "id": "M322_norm",
+      "reason": "1849 placeholder-only references",
+      "url": "https://linguistics.rub.de/rem/corpus/details.html"
+    },
+    {
+      "id": "MWB-Seuse",
+      "reason": "Free access without explicit reuse terms",
+      "url": "https://mwb.adwmainz.net/exist/apps/mwb/pages/texts/Seuse.xml"
+    },
+    {
+      "id": "MWB-Tauler",
+      "reason": "No explicit electronic redistribution terms",
+      "url": "https://mhdwb-online.de/Etexte/PDF/TAULER.pdf"
+    },
+    {
+      "id": "Cousin-Abelard",
+      "reason": "Wikisource credits a research-only upstream transcription",
+      "revisions": [
+        170172,
+        170190,
+        170059
+      ],
+      "url": "https://individual.utoronto.ca/pking/resources/"
+    },
+    {
+      "id": "BSB-Hammer",
+      "reason": "NoC-NC notice on corresponding digitizations. Do not treat as unrestricted.",
+      "identifiers": [
+        "bub_gb_FQ1RAAAAcAAJ",
+        "bub_gb_kZFMAAAAcAAJ"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "id": "hammer-readings.geschichte-der-ilchane-1",
+      "path": "authors/joseph-von-hammer-purgstall/works/geschichte-der-ilchane-1/proofread-31713/de-tei.xml",
+      "bytes": 934911,
+      "sha256": "1b7ae999ee1c6657d4f85b5ae5565c2a3b04e8c89d1a64b13edefc25f3a00af8",
+      "source_sha256": "c842566398a64b8f2e837238a476f912c656ccec7b95fce97c5ae41add1241fb",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "579f704f5b44e40fccde4476080d3398858db6f5fe24100632e2afb7fad9e1d8"
+    },
+    {
+      "id": "hammer-readings.geschichte-der-assassinen",
+      "path": "authors/joseph-von-hammer-purgstall/works/geschichte-der-assassinen/proofread-53023/en-tei.xml",
+      "bytes": 509324,
+      "sha256": "a76c7d600f108001c833f08d77fe57cee7e6db777f4edd322422cebe7a0969c5",
+      "source_sha256": "8f00e7dc88f7907f2d5c3f464a307b4a22a718279635d0bfbc8bce3002d7b992",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "c20904b04584352ecfa0ea86e7a6a89bb8a12d281ac767dd3c83ed0d131a3f1e"
+    },
+    {
+      "id": "hammer-readings.narrative-of-travels-1",
+      "path": "authors/evliya-celebi/works/narrative-of-travels-1/proofread-53597/en-tei.xml",
+      "bytes": 557935,
+      "sha256": "44799e38fe91ac2a0f7b10c2ad4498d67d6a6edbad2bcd16d553ab757b4d8857",
+      "source_sha256": "3c36fcb5c314cc5f2ca3d5d9766561df502b26957778314f9ac5291c6f02ca97",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "c0de9a7551c4417d597f9d1a62713ceb5df746fc771854c91d8ed7562aa3a4a2"
+    },
+    {
+      "id": "hammer-readings.narrative-of-travels-2",
+      "path": "authors/evliya-celebi/works/narrative-of-travels-2/proofread-54255/en-tei.xml",
+      "bytes": 730465,
+      "sha256": "3d4b7a98cee30593cd0cef6aa3899faff727ca6ea09c51ae9a0ad31bdd05c7a9",
+      "source_sha256": "c4ddc9d8c438a7b0c3fadd5dfb24b54fcd256a39f2333aaf4cbe342c67d7b885",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "df93ae62c595a7b946331e7c5ee47d3bbe3a466233a1f3133410d3b29d5b8488"
+    },
+    {
+      "id": "hammer-readings.gul-and-bulbul",
+      "path": "authors/mohammed-fasli/works/gul-and-bulbul/proofread-56464/en-tei.xml",
+      "bytes": 241999,
+      "sha256": "1c1d6ad33d00d9c2640a3ff9303954f16c86cc800fc0b4a63c4f8e2bf2ab2677",
+      "source_sha256": "e74ea29e7fa0f283ea0c6ff5b2c4f6d6bcd05ee48361d53129a6c03a5f8f0d78",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "2dcbdea4e5373cf7d3be336ab5e379203a61fe98b7e1f5f95acbba51aeff3a1c"
+    },
+    {
+      "id": "scta.hicjds",
+      "path": "authors/antony-hickey/works/scta-hicjds/scta-reading/la-tei.xml",
+      "bytes": 19282450,
+      "sha256": "22d28bb9d8b83b3e12d1a494b725e1cc6648b7036ec70150e02287b05bb1af7e",
+      "source_sha256": "22d28bb9d8b83b3e12d1a494b725e1cc6648b7036ec70150e02287b05bb1af7e",
+      "licence": "CC-BY-NC-SA-4.0",
+      "metadata_sha256": "29bc4aaa952b700e89dd69ae6cc69bf08fda95b684f23f34dc7bec6dc93c9a31"
+    },
+    {
+      "id": "scta.mm30o9",
+      "path": "authors/franciscus-lychetus/works/scta-mm30o9/scta-reading/la-tei.xml",
+      "bytes": 12454750,
+      "sha256": "0cb101180173f8ad456079b4c697dd286bae3591e965f0de40e0f99b5df17231",
+      "source_sha256": "0cb101180173f8ad456079b4c697dd286bae3591e965f0de40e0f99b5df17231",
+      "licence": "CC-BY-NC-SA-4.0",
+      "metadata_sha256": "454a74c625227613b5ebd303233447f7122bf0ecb56f862dc1c7a77762c9074e"
+    },
+    {
+      "id": "scta.pondsc",
+      "path": "authors/joannes-poncius/works/scta-pondsc/scta-reading/la-tei.xml",
+      "bytes": 5312864,
+      "sha256": "6d7725b1de1c2caf5ccfff8640dbc3a9e0b812ae57c32f9dec7fab9d47273a26",
+      "source_sha256": "6d7725b1de1c2caf5ccfff8640dbc3a9e0b812ae57c32f9dec7fab9d47273a26",
+      "licence": "CC-BY-NC-SA-4.0",
+      "metadata_sha256": "cb592bcbd28013bc9520ebc01cf959afac292e56e4105c6614733dd4e73705da"
+    },
+    {
+      "id": "scta.qrdbas",
+      "path": "authors/john-of-bassolis/works/scta-qrdbas/scta-reading/la-tei.xml",
+      "bytes": 16903141,
+      "sha256": "caa5191f36bc030c67998664edaff05d5df43428b64b9784c538b8a6e3c03740",
+      "source_sha256": "caa5191f36bc030c67998664edaff05d5df43428b64b9784c538b8a6e3c03740",
+      "licence": "CC-BY-NC-SA-4.0",
+      "metadata_sha256": "75c64d58d10b5ed209f0587e9928be31b4654b26a63a0a1dc4c7a38c34d54d5e"
+    },
+    {
+      "id": "medieval-readings.cosmographia",
+      "path": "authors/bernardus-silvestris/works/cosmographia/la-wikisource-252944/la-tei.xml",
+      "bytes": 133232,
+      "sha256": "efb7a9d3149135ed694ab3f2408f1f67c8a7960399a653749b6a5b155edb76c0",
+      "source_sha256": "abef41ac4f09482f7bb61346f83a15f777f508f7a85ddbb78746f9517347019c",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "4d275660e02ce30984c73cd84447e9de2423376147d1c8806dfb0e89dee694c5"
+    },
+    {
+      "id": "swiss-readings.auslegung-artikel-18",
+      "path": "authors/huldrych-zwingli/works/auslegung-artikel-18/glaubensstimme-auslegung-artikel-18/de-tei.xml",
+      "bytes": 6562,
+      "sha256": "34d6ee2d82e3d7c346df67919cb11734ba7943689125b7676a58002eb7a741c3",
+      "source_sha256": "d0f6d8d2e75ccb7a6b2aeeb74c94429ab55e3f0bb90be3bbb8ce61348f2e1414",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "eb659fa84586aea84325f8fedacdc95f5e95bb6ae3aed1868189679acced9ffb"
+    },
+    {
+      "id": "swiss-readings.disputation-bilderdienst",
+      "path": "authors/huldrych-zwingli/works/disputation-bilderdienst/glaubensstimme-disputation-bilderdienst/de-tei.xml",
+      "bytes": 3379,
+      "sha256": "6b6e9352554b366331542cd9267ec532d4cb9bd1896d4b570cace91cfb6e97b5",
+      "source_sha256": "c332da4ad765ab34e8ebbec2dd0e92433019d965d4aa1c771b3695c4d14d9d59",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "ec77e0b6ec4fa5114a34b01e2eb93692f2c188e4fbda017f4147740a35809fed"
+    },
+    {
+      "id": "swiss-readings.auslegung-artikel-20",
+      "path": "authors/huldrych-zwingli/works/auslegung-artikel-20/glaubensstimme-auslegung-artikel-20/de-tei.xml",
+      "bytes": 17182,
+      "sha256": "869916f587c63e048fa858e91ef0eb230e22b9807ec74a5ca76760a6f8f445fe",
+      "source_sha256": "18887f2c52f65cf40820e9d22d951316541002028176006e68bd35f5b62b72d5",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "9a18698cd4e01714026b9b788f6a95b0f9106c51c6a395a3b0afdf529ae55193"
+    },
+    {
+      "id": "swiss-readings.auslegung-artikel-21",
+      "path": "authors/huldrych-zwingli/works/auslegung-artikel-21/glaubensstimme-auslegung-artikel-21/de-tei.xml",
+      "bytes": 10774,
+      "sha256": "1b6fc194322e84d65d20fd7aa7ba6dbda97c303f9fa07ae6e9d7853aab284fe0",
+      "source_sha256": "4a35ab41c82203448142f1474f5d6017d0f91c1df406465cef6dbf704305918a",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "7a2e717d227d80c9a07ff7c2696cfd52f94aa19a7f847633d4dec6661f0e8bc5"
+    },
+    {
+      "id": "swiss-readings.aussage-widertaeuffer",
+      "path": "authors/huldrych-zwingli/works/aussage-widertaeuffer/glaubensstimme-aussage-widertaeuffer/de-tei.xml",
+      "bytes": 5297,
+      "sha256": "92f102e0634da1442f7a1d7a67a6b64649de53596f3cab45847e686a164b2c86",
+      "source_sha256": "9c74b92551618c0f70a67a603077640436349c9f3110776ad898cc064ddd2000",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "1222533d6dec6dda9f0b231bd3337da9fc4b18ca6b73cd0b7039e2fa2367bc96"
+    },
+    {
+      "id": "swiss-readings.zuercherisches-sittenmandat",
+      "path": "authors/zurich-council/works/zuercherisches-sittenmandat/glaubensstimme-zuercherisches-sittenmandat/de-tei.xml",
+      "bytes": 2880,
+      "sha256": "1d8cf9227b1bf309875bd7ed7b9df1b4d11d5873f8b0832e8d8ccec13d336c50",
+      "source_sha256": "5847d65a881af91a256d99028ec6c2f8ec19f5057d6cc73cab76d70c75aaf5ed",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "4b600fc14836de4cd32ebe165b281763c9989da23ae09f74ad50c6ebf41eee69"
+    },
+    {
+      "id": "swiss-readings.schlussreden-67-artikel",
+      "path": "authors/huldrych-zwingli/works/schlussreden-67-artikel/glaubensstimme-schlussreden-67-artikel/de-tei.xml",
+      "bytes": 15793,
+      "sha256": "2f197633fbe93d930da9a2674faaf4f482a7cd65220d7aa82b7ef07c77f6f36e",
+      "source_sha256": "8c7be36c7c3e716a0d8af2a2b3c3f88c447e3dd4c94cb2627b0b70a9530e6da1",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b0c84ac204920c4d2a84c3e08e720a164449201679c03c6c091675afe280879d"
+    },
+    {
+      "id": "swiss-readings.vermahnung-schwyz",
+      "path": "authors/huldrych-zwingli/works/vermahnung-schwyz/glaubensstimme-vermahnung-schwyz/de-tei.xml",
+      "bytes": 2209,
+      "sha256": "2cc20ce711b15e2b23eb2a07b195b7c4bd0bf6b2450fdc36fe421c4fa5e64055",
+      "source_sha256": "2cee1957944cc0261dfd1fcec05c6ae87de4db5260ae8b7c42378be2e13c6ed3",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "2e00760f1b49df758a951beec68dd22cb3a8d79725b0b738f0344de7ece28177"
+    },
+    {
+      "id": "swiss-readings.herrnworte-an-luther",
+      "path": "authors/huldrych-zwingli/works/herrnworte-an-luther/glaubensstimme-herrnworte-an-luther/de-tei.xml",
+      "bytes": 3352,
+      "sha256": "e191eedfd814e7f4ce4696ae0f121425c5bf72a044085b8f2e951d5b68abdd7a",
+      "source_sha256": "748ad47ca38616dc65510f46225fe34ff27d3473fd8cd2ed496b127f769d16d8",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "31a7c2a7dc45fc85a8fa97bce20f1b9ab4b5d85a409d994b43edca43e797513e"
+    },
+    {
+      "id": "swiss-readings.gebete-messliturgie",
+      "path": "authors/huldrych-zwingli/works/gebete-messliturgie/glaubensstimme-gebete-messliturgie/de-tei.xml",
+      "bytes": 7769,
+      "sha256": "08b4e355202d6483661bcb3720ad7a0112bffd5f0661b098473dab8b1150a99d",
+      "source_sha256": "8d8387a97f9b42d0b049f85c0cb193d837cd5687b249c468c77e667a7ccaf511",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "dc97c1e93dd39416f2693acc1676ab778c2f615c34e324be5e620108c1a5e18a"
+    },
+    {
+      "id": "swiss-readings.thesen-1522",
+      "path": "authors/huldrych-zwingli/works/thesen-1522/glaubensstimme-thesen-1522/de-tei.xml",
+      "bytes": 5009,
+      "sha256": "a5a65b6cd44282d20e0474649a180455857581e1714f1dd98ee124f330dc9121",
+      "source_sha256": "0191dacb0b1f148511e6dbed1c87a923b3b45cfebce50b1a6353cde62d672ed0",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "cf5b61d86cd54def8eed4ac3eca4dcf95f6c842b9e032e7eea3f1b1413ddd115"
+    },
+    {
+      "id": "swiss-readings.vertheidigung-unwahrheiten",
+      "path": "authors/huldrych-zwingli/works/vertheidigung-unwahrheiten/glaubensstimme-vertheidigung-unwahrheiten/de-tei.xml",
+      "bytes": 15894,
+      "sha256": "5ad7601f05c192042ccec1396512118bfdbffc9a78a956f6c3beca22c4969c2d",
+      "source_sha256": "bf3cc3837e5db0bda9f6bbe44a43e1339fa6868c4197a710750fb33c6049ea48",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "042049b4389f2458bb080f417c57392e5ca0bb9f7a89d8ec20d16dc64c57377c"
+    },
+    {
+      "id": "swiss-readings.abthun-des-gesetzes",
+      "path": "authors/huldrych-zwingli/works/abthun-des-gesetzes/glaubensstimme-abthun-des-gesetzes/de-tei.xml",
+      "bytes": 19046,
+      "sha256": "d31a6f8cc2b28f6007200ce0aac862fb66d4a645bec770303c01f617bee6d429",
+      "source_sha256": "8cac4c05bbe6f35a8dc57a7f383b2fbfdcade4ff31902530f87076afa77670d3",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "7e288e96c3a7cc5b126b8d0ecec26e4373ec1464451a4d69383f5a8617ea8b88"
+    },
+    {
+      "id": "swiss-readings.freie-gnade",
+      "path": "authors/huldrych-zwingli/works/freie-gnade/glaubensstimme-freie-gnade/de-tei.xml",
+      "bytes": 18929,
+      "sha256": "bd3ba27d4d7f90140db00960fb59fbd8eb025d89eea5c4279d54d8a8679dc8e0",
+      "source_sha256": "7215b37d5be744bb9fd7d51de48b093e2c3c010432bba95fae724f17739b4976",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "5b11ef56c84bca72cbdb43bb713d4d61c98c08458ebb73bf6a181313a1e97b5c"
+    },
+    {
+      "id": "swiss-readings.zuercher-chorgerichtsverordnung",
+      "path": "authors/zurich-council/works/zuercher-chorgerichtsverordnung/glaubensstimme-zuercher-chorgerichtsverordnung/de-tei.xml",
+      "bytes": 10589,
+      "sha256": "03032335b6a6661da86e5521813d50d4b5da0ce07e65191b3e842f017a10d389",
+      "source_sha256": "f89d98acb1deb5175753b757cef0ce5af006c4765969ddc989ab9d1cf2def5bf",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "2517b6721243124128b0a243da8fabbb4706c547bf7b50c3ea946eaf45bcae2d"
+    },
+    {
+      "id": "swiss-readings.confessio-tetrapolitana",
+      "path": "authors/martin-bucer-and-wolfgang-capito/works/confessio-tetrapolitana/glaubensstimme-confessio-tetrapolitana/de-tei.xml",
+      "bytes": 87643,
+      "sha256": "44580c8635b522d5f49d40cd3ee9b7d81eb96d6a717b419454be3dda12a29821",
+      "source_sha256": "1b3885a1bcbe9be5ae0544a278220f141d42d65f3e4243dcf2042e53a47d2560",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "684117b56d027269ac82d9223d0a41c2449ff93bec3b5fdfb47fbf1297878d61"
+    },
+    {
+      "id": "swiss-readings.gutachten-luther-carlstadt",
+      "path": "authors/martin-bucer/works/gutachten-luther-carlstadt/glaubensstimme-gutachten-luther-carlstadt/de-tei.xml",
+      "bytes": 18363,
+      "sha256": "f143230a0e5b45110a7d5aaafbed50b313cc30afd0ee554bc1c227e7f02829f0",
+      "source_sha256": "eab2fa2a5facb47d26ccc87d99d1164e26f4e8efb9e294b81c9d8ea046acab0a",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b48c434f9c9c2322c5f757c5c99b73f757b3e36e3b9ce8c50d416aa7194df043"
+    },
+    {
+      "id": "swiss-readings.strassburger-catechismus",
+      "path": "authors/strasbourg-preachers/works/strassburger-catechismus/glaubensstimme-strassburger-catechismus/de-tei.xml",
+      "bytes": 53221,
+      "sha256": "c8aeb7dfd445de04bef020de71a09ddffea8f155e3d8b02cafa02c2637bbd9cc",
+      "source_sha256": "ba41ffc39d966c37c1961c3328ba411347de1862d97b76d8840e4797fb81bde2",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "043e798f11ce5bb0ec95d08e0075bbbf19e5a9cbf52e987b1ebf7bc6b3998ab3"
+    },
+    {
+      "id": "swiss-readings.anleitung-verhoer",
+      "path": "authors/heinrich-bullinger/works/anleitung-verhoer/glaubensstimme-anleitung-verhoer/de-tei.xml",
+      "bytes": 71451,
+      "sha256": "cee91595de635b04cb5d205e6566f967d5b0c76aeff83facc0010faaeef3adc2",
+      "source_sha256": "29715d895ed7e283320fe134b656acf67adce64ab60926b25b1b1fb5e6c4ceec",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "193e0a26e718f7b636238bc7729b6e1cd06e3a9a7225d6132466bef29af91547"
+    },
+    {
+      "id": "swiss-readings.catechismus-hausbuch",
+      "path": "authors/heinrich-bullinger/works/catechismus-hausbuch/glaubensstimme-catechismus-hausbuch/de-tei.xml",
+      "bytes": 200871,
+      "sha256": "54f8e00ac80632ec831852f31ba1717f19d483d6cff5398d130e2906e3bbef1b",
+      "source_sha256": "988256fcb76f073e975bdb38b7d70f8663233c25d38f0e3568ca20482fe419c6",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "9526e61df5ed24f5e722ff3bdca1b2854a2713f6598dbf45968e638bde71ae3a"
+    },
+    {
+      "id": "swiss-readings.handbuch-summa",
+      "path": "authors/heinrich-bullinger/works/handbuch-summa/glaubensstimme-handbuch-summa/de-tei.xml",
+      "bytes": 61494,
+      "sha256": "2f662796518365cc994b5d8be4b5bfaa6d68f84c9ba7cc1e76ca90e768b5d947",
+      "source_sha256": "b222154e985ceaf9ed0e9ea3f4073a3e81cefdd148b0c435a3137e2d8908363e",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "8e9e7c1d9d599ad12387e09c033c2fb887a0f6a53052ec5bcf03910475efe971"
+    },
+    {
+      "id": "swiss-readings.hauptlehren-widertaeufer",
+      "path": "authors/heinrich-bullinger/works/hauptlehren-widertaeufer/glaubensstimme-hauptlehren-widertaeufer/de-tei.xml",
+      "bytes": 6105,
+      "sha256": "a54b6da6c7efa3d1d7ffa1bf6737151fce7a11058d25ab19b1c226fe43990cf0",
+      "source_sha256": "1e9a43d17316062a20a686866708502917e041674f7461f3d3d1045ebfbbf9f4",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "22c305e53e4a2f2288ed04c5c62313ef6230caac8e970ad76219bec9338b146c"
+    },
+    {
+      "id": "swiss-readings.hinrichtung-felix-manz",
+      "path": "authors/heinrich-bullinger/works/hinrichtung-felix-manz/glaubensstimme-hinrichtung-felix-manz/de-tei.xml",
+      "bytes": 3201,
+      "sha256": "bed43fca16e3c1b1a295ebb6a27a7b82ff0d2cadcdb8e8c8ed9f64a13df8bde5",
+      "source_sha256": "8b0d4b3044435d9448f9cd1de2603897d1c3c177ac2ba6e5765665fb623308e2",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "40b208709cc0b51721cafdc9c3a2641e3a8762123021cb4306d0ef1da91924b6"
+    },
+    {
+      "id": "swiss-readings.lehren-muentzers",
+      "path": "authors/heinrich-bullinger/works/lehren-muentzers/glaubensstimme-lehren-muentzers/de-tei.xml",
+      "bytes": 2408,
+      "sha256": "3012813fee18b436fdfc9d809505630a797beed2cfcd93241b29a4bdb6c6fcc4",
+      "source_sha256": "61f1cedf4e88f981495d2f941ac4d67097eb0fdaa80f1599afd95e0b81a9c9a4",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "883755e4cc257a9b23c57a778ac9407fb9e10e68a1f9f37cb4ffb6ac9d04faae"
+    },
+    {
+      "id": "swiss-readings.vaeterliche-vorschriften",
+      "path": "authors/heinrich-bullinger/works/vaeterliche-vorschriften/glaubensstimme-vaeterliche-vorschriften/de-tei.xml",
+      "bytes": 16720,
+      "sha256": "0905fcdee3cb1a23062c4e4dacc7ba3fda552189b51bd27cfb300b6385121edd",
+      "source_sha256": "cb23af5b622a36bca72d02826256eac1f31d79868dbb0f5c4dabe1033d2e1fff",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "f56c2d748c42bc57acb97dfcc51281848956528964784611d62522c564b7edc3"
+    },
+    {
+      "id": "swiss-readings.zwinglis-endschicksal",
+      "path": "authors/heinrich-bullinger/works/zwinglis-endschicksal/glaubensstimme-zwinglis-endschicksal/de-tei.xml",
+      "bytes": 7027,
+      "sha256": "0d4fa8bca1d675fc68fcce24217b720ee28fbd64a5e8fd944123e52810bf8af0",
+      "source_sha256": "9e65977e1e88ac167395a56dea7facb0fb4be19d1c6c4bc567f17e2cd00c6659",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "0ead4fd1a8043e38fa9318f56b4ca4cd8975152282e8ae4790cef1842ecd06f0"
+    },
+    {
+      "id": "swiss-readings.begleitschreiben-abendmahl",
+      "path": "authors/johannes-oecolampadius/works/begleitschreiben-abendmahl/glaubensstimme-begleitschreiben-abendmahl/de-tei.xml",
+      "bytes": 9454,
+      "sha256": "193a88759ef9d7c3468e4b58de9f51bc173936148703f42de82e52bd2f3eb07f",
+      "source_sha256": "f87a1ef2a406078fc883fd4532047fb935cbe1addbc2785a5dad3b07d73da5fe",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "86cd3dcf93bc1a05602015663bda22d5bbc3c1c15ce9da624adca9df4dcab8ee"
+    },
+    {
+      "id": "swiss-readings.bibelstunden-erster-johannesbrief",
+      "path": "authors/johannes-oecolampadius/works/bibelstunden-erster-johannesbrief/glaubensstimme-bibelstunden-erster-johannesbrief/de-tei.xml",
+      "bytes": 342311,
+      "sha256": "aa02e365fb81d6b56d4e1a739f7a23a066797d7d921e6c13d0a9ccded36f4201",
+      "source_sha256": "b2875049df2f8762930cca3df8d2ad1dd339be53216a9f189b7c0a2edf308c99",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "f10aa32110fbd20d72f5b8bd385d5c6af59726479bd5549e4879974d970f85e8"
+    },
+    {
+      "id": "swiss-readings.gleichnis-saeemann",
+      "path": "authors/johannes-oecolampadius/works/gleichnis-saeemann/glaubensstimme-gleichnis-saeemann/de-tei.xml",
+      "bytes": 13950,
+      "sha256": "6e071a57f9824ded117463ea6b6a22a7fd0f4fe2d2f7d3299ac10861d849c507",
+      "source_sha256": "ac2a0d0057ccb8bae8bb9e5c86d8a6608a7edee076e52803a603d8edf541eff6",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "fd5d24c96bdb0d04d4e5e20366a9549d73e24af5838f4a34c710bf793a912587"
+    },
+    {
+      "id": "swiss-readings.kinder-katechismus",
+      "path": "authors/johannes-oecolampadius/works/kinder-katechismus/glaubensstimme-kinder-katechismus/de-tei.xml",
+      "bytes": 9303,
+      "sha256": "afce8aa197860ece647274727927a1267e8ebaad8cd7e152ebeeb1675a941c59",
+      "source_sha256": "756419bf68dff7e443cf9815fddde37014ebf6da4fa539012d305dcfe19c3e5d",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "35462687507e854b239850cf322c855505ba960376a8391d9b2bcbf29c44e3c9"
+    },
+    {
+      "id": "swiss-readings.offene-schuld",
+      "path": "authors/johannes-oecolampadius/works/offene-schuld/glaubensstimme-offene-schuld/de-tei.xml",
+      "bytes": 2029,
+      "sha256": "6f9dbe0484c8f40d5522929b2345608b1670235c86d1d3263080c7f3c5dc490f",
+      "source_sha256": "db92d6d2bbf3200d2c977c97e05cd85003185b9662e0072dca047d6b9906767e",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b5f8b634b12da71563c50bba6a7a74b5c8d56165ab77bd5a44ca7a2069e737bc"
+    },
+    {
+      "id": "swiss-readings.thesen-heiliges-abendmahl",
+      "path": "authors/johannes-oecolampadius/works/thesen-heiliges-abendmahl/glaubensstimme-thesen-heiliges-abendmahl/de-tei.xml",
+      "bytes": 5940,
+      "sha256": "886e3475e0306c96d9decf5bafa74e1ff4f473f8c012652c3213c5bd836fc367",
+      "source_sha256": "300621aa2443665dafabde2f37edc3eb5a82359e6f81b5f664d1c57f96e7a551",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "e48e99f0aff9b1c39e2e37e07dd453c26613139f7053702c606d1cc528e5c889"
+    },
+    {
+      "id": "swiss-readings.stimme-des-rufenden",
+      "path": "authors/johannes-tauler/works/stimme-des-rufenden/glaubensstimme-stimme-des-rufenden/de-tei.xml",
+      "bytes": 6416,
+      "sha256": "fe5f234e93812d791ba11e454a37c1e28dfe46508aa91dad170305162164a347",
+      "source_sha256": "613a1524d6d2e18b5a54cf4b4724939a35b3614701663eed362a7f383d57ebaa",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "66b3c626d8bc9dbb1a418d8bfd0100fcf1ed495e6e9076b35cdccfbe078ca4af"
+    },
+    {
+      "id": "swiss-readings.gottgefaelliges-sehnen",
+      "path": "authors/johannes-tauler/works/gottgefaelliges-sehnen/glaubensstimme-gottgefaelliges-sehnen/de-tei.xml",
+      "bytes": 4018,
+      "sha256": "c42fc10b3648cc257b5e1c81b12c71a9683045773bb3b95cd9c6ba00942efaed",
+      "source_sha256": "f8252858dcf8e32f1d9740b7aafd34fcb313a1afb012e9259cd72933bcb51a8e",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "eeb26944cbff8e7f8dba361070e83269166aeab16ebb4662dd5028104690ac56"
+    },
+    {
+      "id": "swiss-readings.medulla-animae",
+      "path": "authors/johannes-tauler/works/medulla-animae/glaubensstimme-medulla-animae/de-tei.xml",
+      "bytes": 122197,
+      "sha256": "1090f60750c4e0b64dc8e0d49ef52b8f9da7fad5df0e021808e24ad06b61cd10",
+      "source_sha256": "aa6c7741946ce9f09e9ea6b96b44681511276f332a3f73a09da36f4cee32f1ca",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "ab06614d85e42bb9d93e3f69ddea0bc08174d334be08db2cbefbefa8915961e3"
+    },
+    {
+      "id": "swiss-readings.wuerde-seligkeit",
+      "path": "authors/johannes-tauler/works/wuerde-seligkeit/glaubensstimme-wuerde-seligkeit/de-tei.xml",
+      "bytes": 2261,
+      "sha256": "1cad5b20f08b0de283559403cca7c927df19e71e5008ddeb2b8f32858e147f54",
+      "source_sha256": "3b31be5211d65d24f8797c59b546764dbb5dc7ad8d575f571f2fc6ec96df1724",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b4c05f86b3a179de6bb29bf535826f4c512e26debef5c5bc942f6765bb39e2ab"
+    },
+    {
+      "id": "swiss-readings.liebe-gegen-gott",
+      "path": "authors/johannes-tauler/works/liebe-gegen-gott/glaubensstimme-liebe-gegen-gott/de-tei.xml",
+      "bytes": 2845,
+      "sha256": "7c327bd780a4572afad4fd84302b7f5ba04fcd153f7d524ac3a5f0b6306a07e4",
+      "source_sha256": "923ec48d6eae6e53dc235aa81b3647f9bb5f69f93a83269d58867279b873edf5",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "e4b1a85870fd741d1aa0c648febcdf91c22bfadceba26286aeca7f019c3387e2"
+    },
+    {
+      "id": "swiss-readings.gottlose-herzen",
+      "path": "authors/heinrich-seuse/works/gottlose-herzen/glaubensstimme-gottlose-herzen/de-tei.xml",
+      "bytes": 1574,
+      "sha256": "0e4ca7ff3810c15a1c47da36eb49ab9e31cc6e452eed4be7a8472fc219460d93",
+      "source_sha256": "bc39c6c91e383ee61a015f40f59bb7194825553f6f07a6bac9fd09180899590a",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "223526b7fe28596ac33044a9684b5ec7b5fceb543fa760b545d8a62edb7240cf"
+    },
+    {
+      "id": "swiss-readings.guete-liebe-gottes",
+      "path": "authors/heinrich-seuse/works/guete-liebe-gottes/glaubensstimme-guete-liebe-gottes/de-tei.xml",
+      "bytes": 2129,
+      "sha256": "6c9276141825061a61405cff63acde3f37ab3ce981021aeca14309954b220092",
+      "source_sha256": "62e733300d5fef34a6415e10fb7719625503c4a432deec991e5eb0d56e4948d0",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "e826f12d10ad516bbbd0f954ea31e6c2226aae1fd7e14511293a51bd6f66e0b7"
+    },
+    {
+      "id": "swiss-readings.lob-gottes",
+      "path": "authors/heinrich-seuse/works/lob-gottes/glaubensstimme-lob-gottes/de-tei.xml",
+      "bytes": 2162,
+      "sha256": "efa83d86c74e29bc86a9f456a8b1129d43e46c6655bf0d965b4651def342676b",
+      "source_sha256": "8ba6610a5e016acb9049753dcea5e2f997bca7192e666f97c16570af5f424412",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "c167e6bded5974ad0e438f5220efb2524f59ebb9f6bd850a386a67de1cfedf76"
+    },
+    {
+      "id": "rem-readings.rem-m340-dipl",
+      "path": "authors/johannes-tauler/works/rem-m340/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 229423,
+      "sha256": "f7acb39202650818471e50483949246d8a335a1159305961d5d9aee1d5650afb",
+      "source_sha256": "da61da7b293602bdf9e9cba062f8f7b320e6f4957cc8ea6df01740ec71b1a41b",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "a63a4cf2625a40469ec7e57112d5f7dd4fd613b3636eeae5d6469ced5546eb04"
+    },
+    {
+      "id": "rem-readings.rem-m340-mod",
+      "path": "authors/johannes-tauler/works/rem-m340/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 224348,
+      "sha256": "ee15dd5c4878974bd737edd58a98177074373c67fef6690d8c43a943d615f79c",
+      "source_sha256": "3acdaf993bf2d16480314413668834ae5b7828bd8d78a34fd5833166491f4e9c",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "7947acee0fefe8699c15f2b3c895ab78294c00b2c3569e4be286afb4113a1ff5"
+    },
+    {
+      "id": "rem-readings.rem-m340-norm",
+      "path": "authors/johannes-tauler/works/rem-m340/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 228393,
+      "sha256": "45ca07a35335e112df857a5eb5b4400369edcc2fffb6297377d123b552cbd558",
+      "source_sha256": "16d98f936fbde5278b6d4259ce6b0e3caa28c465759f3390dbfd27b68b193f4b",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "81839f96b5e469514d3363d3f6d2de54ac3e93444c828c64aa6fb295394201e8"
+    },
+    {
+      "id": "rem-readings.rem-m322-dipl",
+      "path": "authors/nikolaus-von-strassburg/works/rem-m322/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 307493,
+      "sha256": "d28165a1fb79955e10575d09b29b662550c6a27227c990a60f7a32e1525bb129",
+      "source_sha256": "90c37c71d7274db89c1f5007ba59168d532d92037fac3a60d41550872511ec0e",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "9b437db4cc14525bd19827bf8083ebcf05cd295f9eef98042e9cf757abb89d0e"
+    },
+    {
+      "id": "rem-readings.rem-m322-mod",
+      "path": "authors/nikolaus-von-strassburg/works/rem-m322/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 299079,
+      "sha256": "4832f0d6a250f9f1267bf339f2f4c1965ec2fd8e834370d91213ebf8943ad762",
+      "source_sha256": "dee5d5c38ff90fbc87a945b014f0a5d275a1660422899d9a9b8314035e4e2331",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "703fad2b03e2911943abfde7740c191124e326bac36304ffb0f3b419b32ef9ae"
+    },
+    {
+      "id": "rem-readings.rem-m523-dipl",
+      "path": "authors/hugo-von-konstanz/works/rem-m523/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 87903,
+      "sha256": "1b9b4cff371a51722024802333dee0f5205797454341df40d3aebd7cb5e6d194",
+      "source_sha256": "63f76c3a57160374bca172d4d69620efbe8c56c8dcb78a65ee2a3912ea2dd0f1",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "d203eff8e3066a66dc657cc0b839d38c8923e8bdd02faf555d4834f1eb26f7a8"
+    },
+    {
+      "id": "rem-readings.rem-m523-mod",
+      "path": "authors/hugo-von-konstanz/works/rem-m523/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 86391,
+      "sha256": "cc51edacbd68e2d6e194f0476dd74d909214e6dfc28270286c2006c5f97ad86f",
+      "source_sha256": "ac10f1e29aa88df9b213d47a771c68e8dfc7e508e8d252afe648bd0511ddef8b",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "304981f2d3a2afb59cd8c995a94c77318f42227ba2e7f76107ebae5902aaf574"
+    },
+    {
+      "id": "rem-readings.rem-m523-norm",
+      "path": "authors/hugo-von-konstanz/works/rem-m523/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 89287,
+      "sha256": "810ab11268af6ff85d0df4a3d9d9f9b85901119f7f7d7f4f738fce5deaf4bf9a",
+      "source_sha256": "5c6996b3f2e296f394aa5bd29d1cec6a1bf9443252aed08c23d0e07e184bed89",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "44549b4bc96ee8c16a7888101ff0baa30d74b570b81d0f75a91200d0eb684172"
+    },
+    {
+      "id": "rem-readings.rem-m113-dipl",
+      "path": "authors/anonymous/works/rem-m113/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 121849,
+      "sha256": "b02001e1cf2a5aaede90003e1086776315f95e919434fa566826b0c8e32946f3",
+      "source_sha256": "510df3f7295a787416bc1e46da64a809eaef006904c172d5fc548e8195c0dfec",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "d3ab0341c3e560384d19ca5c1553a5df6539546c80f3425bc0e0e7f3d943e7fe"
+    },
+    {
+      "id": "rem-readings.rem-m113-mod",
+      "path": "authors/anonymous/works/rem-m113/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 119837,
+      "sha256": "7c40ca7be8d5c9ca4ae6ab6aae543216fa17364f7b0078137ea5f7b4cca4cebe",
+      "source_sha256": "81864d02c9d36c7237b333e950292d4d32b84e02eedc7895d0723c26e36368fb",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "5f98fad119a2b08fc3e88bab81afe26ca6926ad50174a26a6002dfb011b3f400"
+    },
+    {
+      "id": "rem-readings.rem-m113-norm",
+      "path": "authors/anonymous/works/rem-m113/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 122957,
+      "sha256": "aeda8fb2acab5a459eca104fd0e1c482f8176da97a26f557e717d2024d7e420a",
+      "source_sha256": "fbea160ba656ea77c048cb8fa93baf97d5336b52c372505282810b4fd755af86",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "7db5cbd94221d2746fd3d650136be120a1d29bcac2f468b0b6c66790f5d1f465"
+    },
+    {
+      "id": "rem-readings.rem-m113y-dipl",
+      "path": "authors/anonymous/works/rem-m113y/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 141696,
+      "sha256": "10eca39d0e248e0284e5c3ba843bb92afcddd96d303514ef2339389b3c50498c",
+      "source_sha256": "1e14f99e347e42195aa047c8f5d2c14585bc73944a39de97d2b85f0c9341e781",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "806b4e4b55b0874069f78954a3ee7c230ee0639663774422a0f29ec6d5282b4c"
+    },
+    {
+      "id": "rem-readings.rem-m113y-mod",
+      "path": "authors/anonymous/works/rem-m113y/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 136758,
+      "sha256": "2c9a5d852fb40bbfd1d231a913bcd7dd81cbfdfaef83b213153a40e067a8a9a4",
+      "source_sha256": "f00fbb196c38341a83f6392e3ff875723bfe2416eb173abd6020af3eeedb52c6",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "724be59b20741526663f3fcc41d4157e1af160a4afd5ebefd6c9a8f574507350"
+    },
+    {
+      "id": "rem-readings.rem-m113y-norm",
+      "path": "authors/anonymous/works/rem-m113y/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 139486,
+      "sha256": "ad2c548721fbb012537caadd1a5ee00980eec11053b65de518ca42294e0df1d6",
+      "source_sha256": "9ee4e1c9b7a9f0e5583804c6a0185d4c1a77962ff6b2d5f1bc2693a293d06a6d",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "3eab442f1299e2cbc9d924ebd231015190713b609abe51381674e48146d495c3"
+    },
+    {
+      "id": "rem-readings.rem-m547-dipl",
+      "path": "authors/anonymous/works/rem-m547/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 106272,
+      "sha256": "ea126c3b19b0909bbd1941e9742d711baaa1f3deb76eb54b6215707c927ccf9d",
+      "source_sha256": "e701b61c8b651de64783b70dc2afbc9c0bf2c0e1de5220369e86afa2783f9a28",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "db2818895c8bb69e4abd8ef11f5bb4d59081f6271343f1af646570a8756394f0"
+    },
+    {
+      "id": "rem-readings.rem-m547-mod",
+      "path": "authors/anonymous/works/rem-m547/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 105845,
+      "sha256": "b3e3bdd7f23be0a1f6c7149c449a204a41760ccc014fb965133c5bf9ffa0f547",
+      "source_sha256": "2db63e391e24abc89b8029718e918e4b993074dd21037b11cd83b1c6df44a14c",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "8cb417dd832e628cdfeac99494453272d741b91b0402251fce7019fcd089815b"
+    },
+    {
+      "id": "rem-readings.rem-m547-norm",
+      "path": "authors/anonymous/works/rem-m547/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 109281,
+      "sha256": "8b902507cf2d64e174fc17ea1abe1056c91f78594229e2ff238dc69a6fae081f",
+      "source_sha256": "94a657e8d7097f4c18dad0d77ab746c1d3a1ec360e60fb7a0a0b32bf1e0e1652",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "c8ac480f4f48a2333e72c4f0762a210fba1efab6f99610a172a8126eef8b84ce"
+    },
+    {
+      "id": "rem-readings.rem-m076a-dipl",
+      "path": "authors/anonymous/works/rem-m076a/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 9595,
+      "sha256": "4831b242b5a1bbe2cf88029983b51bde709e39b4d7503c269f755091a2ec9f5e",
+      "source_sha256": "495b7879466adc26184373b4defce2874dc2598d87ee05cc2684336a65976778",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "c1f7eee001b1e9020315905a0871f7d663ada3a1bc7664bfabb1fad90b50c498"
+    },
+    {
+      "id": "rem-readings.rem-m076a-mod",
+      "path": "authors/anonymous/works/rem-m076a/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 9378,
+      "sha256": "daeeb47711bff231c78cff6918fa21f077f51383ce0b097dfb32ff17c243b9ab",
+      "source_sha256": "dfc851bc7ee4b4db43731c1eef8c98bdbf30c17fa090c865709ec14e1d2694be",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "d93b944d7589dd2839505852ad15cc64302416006de4f09fffaa3fb44c6b3078"
+    },
+    {
+      "id": "rem-readings.rem-m076a-norm",
+      "path": "authors/anonymous/works/rem-m076a/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 9725,
+      "sha256": "22e9cd34018d37db9af90433740667344deedaf246f1ea15325fd58ca052b265",
+      "source_sha256": "0c3ef2435d864696fdf6daa530ed8a249e342eb48b1f6e58ab369e41bbe4f9b8",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "be8a21ee64cb2487d54111f0b49a9cefe44509519b1b4ed431ac4fe50456d0a6"
+    },
+    {
+      "id": "rem-readings.rem-m076b-dipl",
+      "path": "authors/anonymous/works/rem-m076b/rem-2-0-dipl/gmh-tei.xml",
+      "bytes": 3224,
+      "sha256": "ea16f6c4d61fa4ca4ad65902b67221a731a3d040226a069c9c90b6a1b3573f3d",
+      "source_sha256": "d359f7cc69469592c3a2e473526effb832999ebfc9733cba8d15acf7e4e72407",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "e5fd29fa950a1b35739044c25f3254a432b1dbc78c7067b97a4088ccdedce188"
+    },
+    {
+      "id": "rem-readings.rem-m076b-mod",
+      "path": "authors/anonymous/works/rem-m076b/rem-2-0-mod/gmh-tei.xml",
+      "bytes": 3199,
+      "sha256": "193ae013fce88b5d2eb1e46abe7c283036c4ad03df5bb10d611d1ede6a011966",
+      "source_sha256": "faf8680ad45b1cd1a72485248ed6fd01c67aebe2d4fefa204a6a4575812e85c6",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "f618f7aa4082dbdfb20e35c925300cefc970c0d5651c220a3e5d15c8780bc2f6"
+    },
+    {
+      "id": "rem-readings.rem-m076b-norm",
+      "path": "authors/anonymous/works/rem-m076b/rem-2-0-norm/gmh-tei.xml",
+      "bytes": 3251,
+      "sha256": "d5598db4f6f4910d613118e85c00b9882c7dbacf75b94915278c118748411c76",
+      "source_sha256": "0150c4add310494013658072a3ee6645e8e1861baf62ad2ab6a10af104f81fc1",
+      "licence": "CC-BY-SA-4.0",
+      "metadata_sha256": "317e36c861acbe9309dc0d06f776558b1ff84f01c4fe77481c04f7dd796435b7"
+    },
+    {
+      "id": "author-expansion.letter-1778",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-1778/gams-hpe/de-tei.xml",
+      "bytes": 26248,
+      "sha256": "74b15211bd9bc6897b58c12c36ecad1eccc2ef669ec7d03f0e610ee6a2f9a7ff",
+      "source_sha256": "74b15211bd9bc6897b58c12c36ecad1eccc2ef669ec7d03f0e610ee6a2f9a7ff",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "89595bcf9126e565973e0935dab0ab940aaa1a960535b2d66ebf9b3076873716"
+    },
+    {
+      "id": "author-expansion.letter-2210",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2210/gams-hpe/de-tei.xml",
+      "bytes": 24396,
+      "sha256": "230b783999bd869bee846748f90ec6bfdfdb70ba88bc48432c8a40997105dc03",
+      "source_sha256": "230b783999bd869bee846748f90ec6bfdfdb70ba88bc48432c8a40997105dc03",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "4710ce3e5d97f0975bca363d22fa7fd9e2cad66832c1160d99e577d1c9c21bf0"
+    },
+    {
+      "id": "author-expansion.letter-2375",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2375/gams-hpe/de-tei.xml",
+      "bytes": 24908,
+      "sha256": "bb9493d5d06d24806e5428b04ee3a9209d6d8c23daaf2f7526df7d858f04adb5",
+      "source_sha256": "bb9493d5d06d24806e5428b04ee3a9209d6d8c23daaf2f7526df7d858f04adb5",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "abf2dc436194db319895dd6ac74ab27a6f61a6e06df61b63b5ceb1d35be21054"
+    },
+    {
+      "id": "author-expansion.letter-2423",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2423/gams-hpe/de-tei.xml",
+      "bytes": 31290,
+      "sha256": "d69ae851ab0f52dd5a8a4d687e9326dbf20656fc9a02b55de5cc5394a961021b",
+      "source_sha256": "d69ae851ab0f52dd5a8a4d687e9326dbf20656fc9a02b55de5cc5394a961021b",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "d11405a8bf9ce5509ae7c7dd63ff81051718bf707ce24fdbfcdeba7335ee3a77"
+    },
+    {
+      "id": "author-expansion.letter-2425",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2425/gams-hpe/de-tei.xml",
+      "bytes": 21037,
+      "sha256": "a134f5a8130c8d4daa1e07ab844973d831037fa2d8ac593093a8e7bc4f28d431",
+      "source_sha256": "a134f5a8130c8d4daa1e07ab844973d831037fa2d8ac593093a8e7bc4f28d431",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "47d6e0ea55e892afd387c3fe957d2b49541f34c4db52b3412fabe35c09f7e7eb"
+    },
+    {
+      "id": "author-expansion.letter-2477",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2477/gams-hpe/de-tei.xml",
+      "bytes": 34233,
+      "sha256": "5efa7a81f7ce7678ddcc569c1f453660e9318543475c0fa61b638ed6f869e8e5",
+      "source_sha256": "5efa7a81f7ce7678ddcc569c1f453660e9318543475c0fa61b638ed6f869e8e5",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "2ac9fa809abd2f0a9bd2f579035b2c10fc58bca12e16a0618b67977e62cb967b"
+    },
+    {
+      "id": "author-expansion.letter-2479",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2479/gams-hpe/de-tei.xml",
+      "bytes": 20435,
+      "sha256": "ce0d865e98861ea702caaf20d29e71c70433c4b698e10d13cfc05dc7ae52c929",
+      "source_sha256": "ce0d865e98861ea702caaf20d29e71c70433c4b698e10d13cfc05dc7ae52c929",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "bede49376a90bd8aa2428519d44adb4ad173677deda82693869e6c5dda254706"
+    },
+    {
+      "id": "author-expansion.letter-2682",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2682/gams-hpe/de-tei.xml",
+      "bytes": 24821,
+      "sha256": "e891e8d9d0d96d8478450104c62d65b1711007a4f455f43e70358ca7b3ef6d21",
+      "source_sha256": "e891e8d9d0d96d8478450104c62d65b1711007a4f455f43e70358ca7b3ef6d21",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "5ddd8fdae41f6543338fcd3d17d82c8c768a01ab68d462de842056ff8962998f"
+    },
+    {
+      "id": "author-expansion.letter-2723",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2723/gams-hpe/de-tei.xml",
+      "bytes": 17301,
+      "sha256": "cffe020fcb61a814382f9570275f7ae098ca709b649eb160b5d7c0f450949690",
+      "source_sha256": "cffe020fcb61a814382f9570275f7ae098ca709b649eb160b5d7c0f450949690",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "260cf87d46c296130b4ab1b7729cb512a96a1ee80fd5e3347436c58d94d8df10"
+    },
+    {
+      "id": "author-expansion.letter-2882",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2882/gams-hpe/de-tei.xml",
+      "bytes": 21389,
+      "sha256": "afaf3d8a919434efd12569b35bc8cc093a245ae0fed93c2f13381f99905098c0",
+      "source_sha256": "afaf3d8a919434efd12569b35bc8cc093a245ae0fed93c2f13381f99905098c0",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "d1034b2e60b70744d95afdf41948046f248ff78e0f15abfd851ffc4925d9d62e"
+    },
+    {
+      "id": "author-expansion.letter-2967",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-2967/gams-hpe/de-tei.xml",
+      "bytes": 26466,
+      "sha256": "f90b1471a855ee005f2ab9f70fd7be9c48b26548aa410b7ee6862c8024693ed8",
+      "source_sha256": "f90b1471a855ee005f2ab9f70fd7be9c48b26548aa410b7ee6862c8024693ed8",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "a96184a3b3dea2497677abf13f39f92d5792886f7d81b66316494a20370f7243"
+    },
+    {
+      "id": "author-expansion.letter-3065",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3065/gams-hpe/de-tei.xml",
+      "bytes": 14523,
+      "sha256": "2c0bd3f8369877b7c76085eded830c40d2be9ad2f0154505e64330acee871e0c",
+      "source_sha256": "2c0bd3f8369877b7c76085eded830c40d2be9ad2f0154505e64330acee871e0c",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "645c69293aa233684adc0843ff310cf3a08e7cbc1432a20c00e2429252422538"
+    },
+    {
+      "id": "author-expansion.letter-3109",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3109/gams-hpe/de-tei.xml",
+      "bytes": 15626,
+      "sha256": "673b1e256d7c6190239329a9318e7ef3963a32de8eaf275472f7f825e8b4f176",
+      "source_sha256": "673b1e256d7c6190239329a9318e7ef3963a32de8eaf275472f7f825e8b4f176",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "abfb86be2150854516cf00e9ef462ccf2c00c7b1945a3c49cb5f34007b98af2d"
+    },
+    {
+      "id": "author-expansion.letter-3186",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3186/gams-hpe/de-tei.xml",
+      "bytes": 33789,
+      "sha256": "d58b7a20bb0ed10017b327d1be67e7e9e19b8ac076a4763b53fcaeb166b7cecd",
+      "source_sha256": "d58b7a20bb0ed10017b327d1be67e7e9e19b8ac076a4763b53fcaeb166b7cecd",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "1c5cbaa9547f2630127adff4753ca91a4e269664a38a871ac4da051a02581490"
+    },
+    {
+      "id": "author-expansion.letter-3285",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3285/gams-hpe/de-tei.xml",
+      "bytes": 24805,
+      "sha256": "f9afeb34f56714d4622c174eba6ff97663125b920e3f7935bfd40910535daf19",
+      "source_sha256": "f9afeb34f56714d4622c174eba6ff97663125b920e3f7935bfd40910535daf19",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "d43bb9ed54e6d82972703d31dbee0b2ab81a88db28441dbfe3e1144f54add888"
+    },
+    {
+      "id": "author-expansion.letter-3312",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3312/gams-hpe/de-tei.xml",
+      "bytes": 15276,
+      "sha256": "4b435a149672b20fd0da52b1f84c4f8022017b0d7813b1dc6e45d071ed0bbc6d",
+      "source_sha256": "4b435a149672b20fd0da52b1f84c4f8022017b0d7813b1dc6e45d071ed0bbc6d",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "dbbff276b54601fa791c35be72ba57f59d5577357dc330ef049715bf01fc267e"
+    },
+    {
+      "id": "author-expansion.letter-3374",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3374/gams-hpe/de-tei.xml",
+      "bytes": 20189,
+      "sha256": "ca94f3e71436c4616ebe50718c8ac26b7ed7067f797f6870240731856c164a21",
+      "source_sha256": "ca94f3e71436c4616ebe50718c8ac26b7ed7067f797f6870240731856c164a21",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "398bf412010aa102a6f391464a7d8194f34af39b6a443b1369b21a68444d02ce"
+    },
+    {
+      "id": "author-expansion.letter-3406",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3406/gams-hpe/de-tei.xml",
+      "bytes": 33660,
+      "sha256": "1b71ecbc12e0e45ff921be7ab807ad0bb7d3d2c0fa1457641f4339983f677e82",
+      "source_sha256": "1b71ecbc12e0e45ff921be7ab807ad0bb7d3d2c0fa1457641f4339983f677e82",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "ab9c50cf88135f207e2dfe3634e163ef2d7bc53426c3b4c8d0c2834257531ed6"
+    },
+    {
+      "id": "author-expansion.letter-3464",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3464/gams-hpe/de-tei.xml",
+      "bytes": 15321,
+      "sha256": "d1552282bdf1b86bee5c64eb75e74969236df5a4a40e86c34d0aae3999601e6c",
+      "source_sha256": "d1552282bdf1b86bee5c64eb75e74969236df5a4a40e86c34d0aae3999601e6c",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "aa14a00c0666fb04845861df238485fcc2ebd7bb60a97988c21bf5bda59de079"
+    },
+    {
+      "id": "author-expansion.letter-3515",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3515/gams-hpe/de-tei.xml",
+      "bytes": 13315,
+      "sha256": "3436e11d64cab62fc2949dc744400e1ba448cf764c2deed6963e3bda7c25ecd3",
+      "source_sha256": "3436e11d64cab62fc2949dc744400e1ba448cf764c2deed6963e3bda7c25ecd3",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "e292dd23c598793153e3c9344ae747923bd90eef89afa4e0f745fa28115ecdcd"
+    },
+    {
+      "id": "author-expansion.letter-3542",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3542/gams-hpe/de-tei.xml",
+      "bytes": 14494,
+      "sha256": "77244a16a2b27521cd49e6cb5827abb650f468d13e8d98ce4925346bb4ba59c5",
+      "source_sha256": "77244a16a2b27521cd49e6cb5827abb650f468d13e8d98ce4925346bb4ba59c5",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "7b04cdf61d26f5b3a4db01395bd7925694a266e804ce669b43e967d59d647406"
+    },
+    {
+      "id": "author-expansion.letter-3585",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3585/gams-hpe/de-tei.xml",
+      "bytes": 15430,
+      "sha256": "97c3446860ac91f6123b579a9a3611ebe68faa5f0fe99b9f9aea79bff10633d4",
+      "source_sha256": "97c3446860ac91f6123b579a9a3611ebe68faa5f0fe99b9f9aea79bff10633d4",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "06408ac68d3f7302a5e1e96d4da16852faf17945a267577aab7c8dc2a0bcb09b"
+    },
+    {
+      "id": "author-expansion.letter-3683",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3683/gams-hpe/de-tei.xml",
+      "bytes": 16039,
+      "sha256": "ef72a3107530b24c8c66dbcf8b399641d43956eef77ac88fb266f8053b134eaa",
+      "source_sha256": "ef72a3107530b24c8c66dbcf8b399641d43956eef77ac88fb266f8053b134eaa",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "154ab711ade67358f5fae00104bcb2fec2db2d5520b4b5ac23d036797b045380"
+    },
+    {
+      "id": "author-expansion.letter-3699",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-3699/gams-hpe/de-tei.xml",
+      "bytes": 16719,
+      "sha256": "c594ea5134e778aecbcb0803015b5699c9d99d1cbb28bde0a90b07aaa4ae5605",
+      "source_sha256": "c594ea5134e778aecbcb0803015b5699c9d99d1cbb28bde0a90b07aaa4ae5605",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "17ded2bf32b8afc93b8f42ad221753f8edd89755229a2e0cdedc39b85651f8ae"
+    },
+    {
+      "id": "author-expansion.letter-4047",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4047/gams-hpe/de-tei.xml",
+      "bytes": 13917,
+      "sha256": "ac7e746609d6ca576d42b1bad0f894bd7400035bee4f9f04c88f0fd3b52686db",
+      "source_sha256": "ac7e746609d6ca576d42b1bad0f894bd7400035bee4f9f04c88f0fd3b52686db",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "879e69d189967ea1c78eab050af89de5f324f297d7b351b413cf1eb64e7826a8"
+    },
+    {
+      "id": "author-expansion.letter-4171",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4171/gams-hpe/de-tei.xml",
+      "bytes": 14911,
+      "sha256": "b121a928e4bdb01eba343781fca6a50b06a2acf98885e00c7a7ecf0a5ea6297a",
+      "source_sha256": "b121a928e4bdb01eba343781fca6a50b06a2acf98885e00c7a7ecf0a5ea6297a",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "b94276939e7def741f7fcff268d75f5d08a015a960e207630a01a3a4e6d83c52"
+    },
+    {
+      "id": "author-expansion.letter-4339",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4339/gams-hpe/de-tei.xml",
+      "bytes": 13342,
+      "sha256": "7a668a46942430de372c953f0c3e65feb20bb9511811c4af34f5a420b4e158cf",
+      "source_sha256": "7a668a46942430de372c953f0c3e65feb20bb9511811c4af34f5a420b4e158cf",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "c46f9d38b56bf5e5f70dc13454144135fdf5ebc52d4345eb3568d4a6f4e04468"
+    },
+    {
+      "id": "author-expansion.letter-4419",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4419/gams-hpe/de-tei.xml",
+      "bytes": 18054,
+      "sha256": "9bb5dd0f0a0f4245ad2fbf8ebfb05be2b4b55110931cd9e972032304c5d3cd0b",
+      "source_sha256": "9bb5dd0f0a0f4245ad2fbf8ebfb05be2b4b55110931cd9e972032304c5d3cd0b",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "210031d8b0111db311644c41ad9034fa2f13975e15460fe5900565685ddc4df6"
+    },
+    {
+      "id": "author-expansion.letter-4486",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4486/gams-hpe/de-tei.xml",
+      "bytes": 15318,
+      "sha256": "20114c0431b82a8aaad31c64b2f9ccba6a29942fad3b65e6c744009ee8fa84fe",
+      "source_sha256": "20114c0431b82a8aaad31c64b2f9ccba6a29942fad3b65e6c744009ee8fa84fe",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "960be72936dfc5281c952645d125aa35dd9dc36d0155044883535a99ebf5f53d"
+    },
+    {
+      "id": "author-expansion.letter-4838",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4838/gams-hpe/de-tei.xml",
+      "bytes": 17053,
+      "sha256": "e975a80b41220254fcff14d17623bd6d02fda8a486cda071ce6031c5edc295a0",
+      "source_sha256": "e975a80b41220254fcff14d17623bd6d02fda8a486cda071ce6031c5edc295a0",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "d3770ec03e83c1256dfc0d9626f630867ae10b225963b5787e7977f04131ac1d"
+    },
+    {
+      "id": "author-expansion.letter-4903",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4903/gams-hpe/de-tei.xml",
+      "bytes": 24913,
+      "sha256": "ee67fce786c84f0696355b0c2b1fa376b76000c6e9354efc321721a4420cd326",
+      "source_sha256": "ee67fce786c84f0696355b0c2b1fa376b76000c6e9354efc321721a4420cd326",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "cdeb1528b68ec661f2882c284a5fee1eeb2237b5a4e40fc87bcf2ac92d6a9329"
+    },
+    {
+      "id": "author-expansion.letter-4984",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-4984/gams-hpe/de-tei.xml",
+      "bytes": 15179,
+      "sha256": "f46d742f3a4cd297a194180a544a01590a645feee87200ba4217f9639b79437f",
+      "source_sha256": "f46d742f3a4cd297a194180a544a01590a645feee87200ba4217f9639b79437f",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "57e52b984d15f6dc4780b6307d66ecb1f2b3ee52a3996ddf8c2d6463eaafe38f"
+    },
+    {
+      "id": "author-expansion.letter-5054",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5054/gams-hpe/de-tei.xml",
+      "bytes": 15768,
+      "sha256": "679389e28202a20bcf40267d325fa0d6ae635d4e2a032af75e9c0bb92645b2b8",
+      "source_sha256": "679389e28202a20bcf40267d325fa0d6ae635d4e2a032af75e9c0bb92645b2b8",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "39aa9f02afd6c456f418e929a395accb017f3f449c7decb3ab0bc40215dae23a"
+    },
+    {
+      "id": "author-expansion.letter-5203",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5203/gams-hpe/de-tei.xml",
+      "bytes": 21542,
+      "sha256": "94efa0dbb7980a3695a7f578b9a859530685085e5aad079e15e01c502815484e",
+      "source_sha256": "94efa0dbb7980a3695a7f578b9a859530685085e5aad079e15e01c502815484e",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "a7319eb11d6064fe9f6181b8093bfa1534fbb74a4358899b44453c56edb8b2b5"
+    },
+    {
+      "id": "author-expansion.letter-5242",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5242/gams-hpe/de-tei.xml",
+      "bytes": 14531,
+      "sha256": "c6818828321ee66c8777c681bf9b45b44877240c74e9c7baf63f37b3223524f7",
+      "source_sha256": "c6818828321ee66c8777c681bf9b45b44877240c74e9c7baf63f37b3223524f7",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "17d093221353a80af37fdea3e9f47c5249179a697fce6343feec51ee56aac643"
+    },
+    {
+      "id": "author-expansion.letter-5444",
+      "path": "authors/christian-martin-fraehn/works/hammer-purgstall-correspondence-letter-5444/gams-hpe/de-tei.xml",
+      "bytes": 15904,
+      "sha256": "c26595249730fc8242c75ad91e06aaaa4a413ba051f71148b29a086946955753",
+      "source_sha256": "c26595249730fc8242c75ad91e06aaaa4a413ba051f71148b29a086946955753",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "2ae559f1a2dec94e2c3a3f9a750871e82029f69f7d46aeeeb2f4109d6a8ccf01"
+    },
+    {
+      "id": "author-expansion.letter-6223",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6223/gams-hpe/de-tei.xml",
+      "bytes": 19522,
+      "sha256": "764106d6a84668c99fdd6fd7d5cfd24e04fddf8315e1266ae4c498ba2192c724",
+      "source_sha256": "764106d6a84668c99fdd6fd7d5cfd24e04fddf8315e1266ae4c498ba2192c724",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "e3ae69623f52046f0ee8300d3c01a28aca2629672850cd28ecbb23f03bdd6532"
+    },
+    {
+      "id": "author-expansion.letter-6225",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6225/gams-hpe/de-tei.xml",
+      "bytes": 14595,
+      "sha256": "ee7cab26e30d5a72bba5869b70bb9556f8c64149715cb2e93769e1946ad566c6",
+      "source_sha256": "ee7cab26e30d5a72bba5869b70bb9556f8c64149715cb2e93769e1946ad566c6",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "d159debde5ae662ef48321fe2498856a0f775ae35805a93d1a0a9bd7975f9779"
+    },
+    {
+      "id": "author-expansion.letter-6282",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6282/gams-hpe/de-tei.xml",
+      "bytes": 20025,
+      "sha256": "729af3ad8f6112cf972ac87b73740b09d958ac3af507215c73d0d4c760c65c8c",
+      "source_sha256": "729af3ad8f6112cf972ac87b73740b09d958ac3af507215c73d0d4c760c65c8c",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "ee90ec1e8a43812daba43fb03845352c442fb7bc81c08014f284bbad919fb971"
+    },
+    {
+      "id": "author-expansion.letter-6311",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6311/gams-hpe/de-tei.xml",
+      "bytes": 22092,
+      "sha256": "6f5c4306389289549729b49d50234eec2fd6ace3cbc9f64b9d4870ac130a207e",
+      "source_sha256": "6f5c4306389289549729b49d50234eec2fd6ace3cbc9f64b9d4870ac130a207e",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "3b2e33ac898e224230bf50d81a7789b0469dde6c64a845d8fd82f0fd6162d74b"
+    },
+    {
+      "id": "author-expansion.letter-6332",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6332/gams-hpe/de-tei.xml",
+      "bytes": 18343,
+      "sha256": "b8defde7fad5ab6d0dc82e272790c6f48d718f6613f0ca2f039bdee083193c7e",
+      "source_sha256": "b8defde7fad5ab6d0dc82e272790c6f48d718f6613f0ca2f039bdee083193c7e",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "171135b8c15a402d3f15c1538b04578c38420f872b49e91f52ffef3102f46db4"
+    },
+    {
+      "id": "author-expansion.letter-6373",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6373/gams-hpe/de-tei.xml",
+      "bytes": 17592,
+      "sha256": "a7e614806954ed0a4614796e4bd53b7d59a219a9f5126955521317d76fc29450",
+      "source_sha256": "a7e614806954ed0a4614796e4bd53b7d59a219a9f5126955521317d76fc29450",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "3883b442a1b62883067b43f8ea05ba9b9ab7f78dd2d6d66c251b9bd4b085b57d"
+    },
+    {
+      "id": "author-expansion.letter-6417",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6417/gams-hpe/de-tei.xml",
+      "bytes": 18650,
+      "sha256": "d57530a9b0a80ffff371fab8456f3d268fab096de4d9f2c5ce1f3b0bf26918f8",
+      "source_sha256": "d57530a9b0a80ffff371fab8456f3d268fab096de4d9f2c5ce1f3b0bf26918f8",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "58e75d16e236070daf8e2e85a017de1e1def35c2ac212bbaecb278713e5466e6"
+    },
+    {
+      "id": "author-expansion.letter-6499",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6499/gams-hpe/de-tei.xml",
+      "bytes": 22624,
+      "sha256": "040847f277e12a200209a57200de6bad059db5de58e59ea0650513b76f1202a6",
+      "source_sha256": "040847f277e12a200209a57200de6bad059db5de58e59ea0650513b76f1202a6",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "5cf09f966450ca8a9ac35f326dfb29ecc135b7881c9bddaa456febbe61538864"
+    },
+    {
+      "id": "author-expansion.letter-6561",
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-6561/gams-hpe/de-tei.xml",
+      "bytes": 16042,
+      "sha256": "44c400fcc893c6f021da3eeaccf9a6ba15ad81a8d52cc726c7f35ab9c8950b1d",
+      "source_sha256": "44c400fcc893c6f021da3eeaccf9a6ba15ad81a8d52cc726c7f35ab9c8950b1d",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "8900b5151700928d5f3a2a9a1cf0331a9bdaeace66d04d81e3edbab2fef4d74c"
+    },
+    {
+      "id": "author-expansion.letter-6664",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6664/gams-hpe/de-tei.xml",
+      "bytes": 23287,
+      "sha256": "f2db8749e55b246c0f85ae2faae3477d8c7991bb95b918730dc77da005660a92",
+      "source_sha256": "f2db8749e55b246c0f85ae2faae3477d8c7991bb95b918730dc77da005660a92",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "2900f5529bc38cef4b4edd7beb019da336c2fee367d8e7ba6a64950d46c4d244"
+    },
+    {
+      "id": "author-expansion.letter-6778",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6778/gams-hpe/de-tei.xml",
+      "bytes": 18206,
+      "sha256": "4f4f2b20decab51cc77b6a9573f83c92d6330ffa527f17c59a1cbd0a09a3d2e4",
+      "source_sha256": "4f4f2b20decab51cc77b6a9573f83c92d6330ffa527f17c59a1cbd0a09a3d2e4",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "ba4d5e490a17fc3cd0ce05bf302b11b155d0541f1a7f72b2fac828561e2c8c54"
+    },
+    {
+      "id": "author-expansion.letter-6943",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-6943/gams-hpe/de-tei.xml",
+      "bytes": 17912,
+      "sha256": "4e015d2d119e0f1b0fceafcfba62ca7dd0a594cd759ce8ef4f4ccf905f94e44d",
+      "source_sha256": "4e015d2d119e0f1b0fceafcfba62ca7dd0a594cd759ce8ef4f4ccf905f94e44d",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "b291886b80a2089fbf7a699d182515e4b75198d6f956b97310556e9f94dd7935"
+    },
+    {
+      "id": "author-expansion.letter-7120",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7120/gams-hpe/de-tei.xml",
+      "bytes": 20384,
+      "sha256": "65b69cfb9cd42369bb6f803adb05eb7cf6f55b6b3013293cbce89086eaa1d3ba",
+      "source_sha256": "65b69cfb9cd42369bb6f803adb05eb7cf6f55b6b3013293cbce89086eaa1d3ba",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "105c62c5a7fa2181b1f03b4c8512d1bc76ddb3d3befe4f140a2b19259554e74f"
+    },
+    {
+      "id": "author-expansion.letter-7380",
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7380/gams-hpe/de-tei.xml",
+      "bytes": 12626,
+      "sha256": "d197c90319c68507281cd0e6c46de9d5674f8bbc024ec3da9493dacd2e76e240",
+      "source_sha256": "d197c90319c68507281cd0e6c46de9d5674f8bbc024ec3da9493dacd2e76e240",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "84b0a7e23edd425dbadc7f1c98e6ba6b303e968bf88bfd7c6e7d22db7e7a8083"
+    },
+    {
+      "id": "author-expansion.letter-7483",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7483/gams-hpe/de-tei.xml",
+      "bytes": 15256,
+      "sha256": "5a3948a9817a31f4b5f7484a17e7be26d74f2860d3333fd6ef026eb6fbbc0f19",
+      "source_sha256": "5a3948a9817a31f4b5f7484a17e7be26d74f2860d3333fd6ef026eb6fbbc0f19",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "ed409732e12fb496eb10629ff5a6617cb079544eb1e9c5d013c1b4fd07be1228"
+    },
+    {
+      "id": "author-expansion.letter-7539",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7539/gams-hpe/de-tei.xml",
+      "bytes": 13957,
+      "sha256": "f1b24f817df8c67573fe7a108167dbd929c9c9c504ff17abc2bd067022ea9757",
+      "source_sha256": "f1b24f817df8c67573fe7a108167dbd929c9c9c504ff17abc2bd067022ea9757",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "bee0ecf80ac23d6387baf59f37468ea19207db6957ac3b44136688618d15a2e9"
+    },
+    {
+      "id": "author-expansion.letter-7821",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7821/gams-hpe/de-tei.xml",
+      "bytes": 16560,
+      "sha256": "9495cb492dfc85da860808a26eb41d9714926f52b2a84cccc37ac986bc9515f9",
+      "source_sha256": "9495cb492dfc85da860808a26eb41d9714926f52b2a84cccc37ac986bc9515f9",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "e9b586257da96e25ef1bd26c9b6f33c2c813fd4df4e30de905485b3fb8ce1555"
+    },
+    {
+      "id": "author-expansion.letter-7844",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7844/gams-hpe/de-tei.xml",
+      "bytes": 15845,
+      "sha256": "5f9014394cbf4e76dfdb2dfe37567f633ba0aac0f05e6516ed1dcf59fd54c97c",
+      "source_sha256": "5f9014394cbf4e76dfdb2dfe37567f633ba0aac0f05e6516ed1dcf59fd54c97c",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "9113893b0e2735a0bdd5043a441fd30d810155c0cd8eff60758ad26f532adbb5"
+    },
+    {
+      "id": "author-expansion.letter-7929",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7929/gams-hpe/de-tei.xml",
+      "bytes": 15856,
+      "sha256": "574b15462e4720d6f15aa87c951c92ed6368bcf30ab4a3379093c06f7bcddd8c",
+      "source_sha256": "574b15462e4720d6f15aa87c951c92ed6368bcf30ab4a3379093c06f7bcddd8c",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "022de01b41bec90102553ecbec45273d5a6678e3c0c3507ebe6ce3c7d9650b6f"
+    },
+    {
+      "id": "author-expansion.letter-7931",
+      "path": "authors/julius-mohl/works/hammer-purgstall-correspondence-letter-7931/gams-hpe/de-tei.xml",
+      "bytes": 13954,
+      "sha256": "7aec2fb850657ac1b24debb8620b84653500297c2dd327098a87c42a2fe05678",
+      "source_sha256": "7aec2fb850657ac1b24debb8620b84653500297c2dd327098a87c42a2fe05678",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "bafe0a6e7b78cbc7fbf8b1381419862117f65d0ae28d02ab66074e199400a1b9"
+    },
+    {
+      "id": "author-expansion.letter-7948",
+      "path": "authors/joseph-von-hammer-purgstall/works/hammer-purgstall-correspondence-letter-7948/gams-hpe/fr-tei.xml",
+      "bytes": 19894,
+      "sha256": "3c1cebf739338900cb4382ad8b8334dbdf34c4869f6d8e16fed59dbe0bdd5728",
+      "source_sha256": "3c1cebf739338900cb4382ad8b8334dbdf34c4869f6d8e16fed59dbe0bdd5728",
+      "licence": "CC-BY-NC-4.0",
+      "metadata_sha256": "017687d543b24d1702602b72978d899778e94c2b3b7b20332daa7dfcb6b88a24"
+    },
+    {
+      "id": "historical-author-ocr.schoene-redekuenste-persiens",
+      "path": "authors/joseph-von-hammer-purgstall/works/schoene-redekuenste-persiens/ia-geschichtedersch00hamm/de-ocr.txt",
+      "bytes": 1570364,
+      "sha256": "6975cc9693cbd39724d94f3d8bb99000788da46881a72fa818c12b0cc715d7b3",
+      "source_sha256": "6975cc9693cbd39724d94f3d8bb99000788da46881a72fa818c12b0cc715d7b3",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "21940524116f6b3d8df86de40fb16277ae31d528c6f6f10b999d7f764c7f13c8"
+    },
+    {
+      "id": "historical-author-ocr.literaturgeschichte-der-araber-1-1",
+      "path": "authors/joseph-von-hammer-purgstall/works/literaturgeschichte-der-araber-1-1/ia-bub-gb-qppsj-z7fsgc/de-ocr.txt",
+      "bytes": 2106795,
+      "sha256": "770687d84bde5f07a4b7d888d7f5ef3112c254e4207fcebd2c6f7814b917ec86",
+      "source_sha256": "770687d84bde5f07a4b7d888d7f5ef3112c254e4207fcebd2c6f7814b917ec86",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b5e223876526bc4e9bda52c38e45f7b49f03cb13875321cd7c038ae5d84da4e3"
+    },
+    {
+      "id": "historical-author-ocr.literaturgeschichte-der-araber-1-4",
+      "path": "authors/joseph-von-hammer-purgstall/works/literaturgeschichte-der-araber-1-4/ia-bub-gb-mtxcu9r3im0c/de-ocr.txt",
+      "bytes": 2251782,
+      "sha256": "a43929054656b26927f965e7054b1f62cbe2617aefb6aa816fe5b9a08cb1928c",
+      "source_sha256": "a43929054656b26927f965e7054b1f62cbe2617aefb6aa816fe5b9a08cb1928c",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "42dab4e7297cbae957ab1f3c647613ff939f8e8117bd90e584a97ad51cf1c2e0"
+    },
+    {
+      "id": "historical-author-ocr.osmanische-dichtkunst-4",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanische-dichtkunst-4/ia-bub-gb-fadhaaaamaaj/de-ocr.txt",
+      "bytes": 1558074,
+      "sha256": "c18bc7666d173e57a092c814b8869fa9ce6aab42d415417903a9b5553c7db348",
+      "source_sha256": "c18bc7666d173e57a092c814b8869fa9ce6aab42d415417903a9b5553c7db348",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "3ffcfc36b74ed8b2fa356eb185bb2abebe03866ec775f330de3d8c576f081b28"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-2",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-2/ia-bub-gb-zmo8aaaamaaj/de-ocr.txt",
+      "bytes": 1835294,
+      "sha256": "127b4fe51298205a838a803a79ba5b1993b1c6e2ca4bf5fee42164b8a7a38fd2",
+      "source_sha256": "127b4fe51298205a838a803a79ba5b1993b1c6e2ca4bf5fee42164b8a7a38fd2",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "941eb09fe32be0b7e8d35b73c85e08d1bc1abcd32d46e32f2c106e1bb7b83b63"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-3",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-3/ia-bub-gb-xgw8aaaamaaj/de-ocr.txt",
+      "bytes": 2228982,
+      "sha256": "aafb10f61aa08b9eea68b828e87d78a71ff36475978057f7956c11856d5c8e8c",
+      "source_sha256": "aafb10f61aa08b9eea68b828e87d78a71ff36475978057f7956c11856d5c8e8c",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "417202034033b695ed91d70c3c1417cd64cb345a93939544d2e40529f25727c4"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-4",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-4/ia-bub-gb-z208aaaamaaj/de-ocr.txt",
+      "bytes": 1998424,
+      "sha256": "e88a8b586daf16c18aa590e0402eb31a1cd4984563314e6369281a63cdb9532e",
+      "source_sha256": "e88a8b586daf16c18aa590e0402eb31a1cd4984563314e6369281a63cdb9532e",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "7a3ded5877f7dd41e35b6a45197909176c17489f3cc26b179c41236a17851524"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-6",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-6/ia-bub-gb-dreraaaayaaj/de-ocr.txt",
+      "bytes": 2138713,
+      "sha256": "7e8eebbdd832afac7ef1a13d5de800d1308c1dc11974a56154d2e657a55fad4d",
+      "source_sha256": "7e8eebbdd832afac7ef1a13d5de800d1308c1dc11974a56154d2e657a55fad4d",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "f436561deb133f226a3617ba1e9abe8703fb400cf518f25894a390fb04f37fe7"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-7",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-7/ia-bub-gb-ncefaaaaqaaj/de-ocr.txt",
+      "bytes": 1795651,
+      "sha256": "d48bfa17c1e8f3de76b4b8d939125710312744b0857d15ea471974991f94fa46",
+      "source_sha256": "d48bfa17c1e8f3de76b4b8d939125710312744b0857d15ea471974991f94fa46",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "bb2eda39d4e850594b43b844b03e43dc83c985a217777339b144f93638f47951"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-9",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-9/ia-bub-gb-waoraaaayaaj/de-ocr.txt",
+      "bytes": 2067825,
+      "sha256": "49e64c18fc8557390039240e656d834b04463f15bb8af3238a841200e11fb47b",
+      "source_sha256": "49e64c18fc8557390039240e656d834b04463f15bb8af3238a841200e11fb47b",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "7dd1d03750a2ab32a27ac84d3a7cd6b54b2ed830e3375de7b436636d13f9d603"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-10",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-10/ia-bub-gb-v8ifaaaaqaaj/de-ocr.txt",
+      "bytes": 2564442,
+      "sha256": "73d89af39635b88be7b269115dbeacb39cb28698d490fe64f88238beeadfc8a0",
+      "source_sha256": "73d89af39635b88be7b269115dbeacb39cb28698d490fe64f88238beeadfc8a0",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "63e6ac2c289db2801d7c10cca9919e6a5135d4637e6126b566d0dc95cadce8fe"
+    },
+    {
+      "id": "historical-author-ocr.osmanisches-reich-2aufl-3",
+      "path": "authors/joseph-von-hammer-purgstall/works/osmanisches-reich-2aufl-3/ia-bub-gb-gv0paaaaqaaj/de-ocr.txt",
+      "bytes": 2903212,
+      "sha256": "b5174b9d2a2238c95ce0f80cf45d940fc95fa23d0e9e9f85acc62a84a561feb2",
+      "source_sha256": "b5174b9d2a2238c95ce0f80cf45d940fc95fa23d0e9e9f85acc62a84a561feb2",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "9729a936d03a39d8e9b225ab907b132a393cb9465ada25d90d6f5beb2937f102"
+    },
+    {
+      "id": "historical-author-ocr.opera-cousin-vol-1",
+      "path": "authors/abelard-heloise-and-others/works/opera-cousin-vol-1/ia-operahactenusseo01abeluoft/la-ocr.txt",
+      "bytes": 2442395,
+      "sha256": "e19695d477f2b4d70b195b9ac8351000fd62515199ee92cb75029335f0741357",
+      "source_sha256": "e19695d477f2b4d70b195b9ac8351000fd62515199ee92cb75029335f0741357",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "b26df8de545dad3a710a9d85e0ba1ef049954f9aec2a715c209cc8775bbfb9b3"
+    },
+    {
+      "id": "historical-author-ocr.opera-cousin-vol-2",
+      "path": "authors/peter-abelard/works/opera-cousin-vol-2/ia-operahactenusseo00abeluoft/la-ocr.txt",
+      "bytes": 2722215,
+      "sha256": "d5c1116133db3a8ab321aa81cdea3052382feede7ca39ff14add3645c3212d20",
+      "source_sha256": "d5c1116133db3a8ab321aa81cdea3052382feede7ca39ff14add3645c3212d20",
+      "licence": "LicenseRef-Public-Domain",
+      "metadata_sha256": "788f7558dffad342bd6fc3371d4ab88d555232678b959c8f2f8fa05312eecb89"
+    }
+  ]
+}

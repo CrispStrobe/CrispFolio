@@ -272,3 +272,155 @@ This is a local research workflow. Keep the OpenITI credit and NC-SA terms
 in mind before distributing any output. The figures above describe the
 benchmark, before the reader's spelling filter. Evaluating the resulting pack
 on its training passages would overstate performance.
+
+### Check the reader against existing labels
+
+From the repository root, run the following after resolving the Dart workspace
+and downloading the [Munqidh reading pack](https://crispstrobe.github.io/CrispFolio/readings/v1/munqidh.folio.gz).
+
+```sh
+python3 tool/arabic_camelbert/compare_classical.py \
+  packages/folio_tools/tool/export_arabic_preview.dart \
+  --sample munqidh.folio.gz tool/arabic_camelbert/munqidh_readings.tsv
+```
+
+For this adapter the historical output key `native` denotes the first stored
+reading in the supplied pack. The key `classical` denotes the first compatible
+form shown by the reader. Both include missing predictions in the denominator.
+The scorer excludes training rows and checks the passage, token offset and
+source word. Use an unmodified pack because the preview honors reader choices.
+The pilot split predates the current contextual rules. This same-book comparison
+measures agreement on the 49 labelled test words and cannot establish transfer
+to another work.
+
+On the pack pinned by `check_arabic_readings.dart`, the stored forms match
+22/49. The preview at `5e33e0ef` matches 30/49. The particle-aware preview
+at `98787fdc` matches 31/49, including all 22 stored matches. One of the
+49 items is also in the particle development replay. Treat the difference
+as a regression check on this edition.
+
+## Paired transfer check for the live CrispNLP helper
+
+This experiment uses the standalone C++ model on unpointed text. It measures
+the first selected vocalization, including case endings. The offline Munqidh
+pack and Dart fallback receive no new POS tags from this experiment.
+
+Use the CTAN archive described above, the [continued Arabic GGUF](https://huggingface.co/cstr/CrispNLP-GGUF/blob/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf)
+and the [proofing-bin bundle](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04/proofing-bin).
+Build the standalone `crisp-ar` target from `tools/arabic_nlp` at CrispEmbed
+[4d84959](https://github.com/CrispStrobe/CrispEmbed/commit/4d84959483d4963414eb81a7db5fc7dbf9cb51b3)
+and [201ebc9](https://github.com/CrispStrobe/CrispEmbed/commit/201ebc983e07afe09ba9827e8d463f76b9d5fbef).
+From the repository root, supply both binaries and the local data paths.
+
+```sh
+python3 tool/arabic_camelbert/transfer.py ctan-hadith.zip "$new" "$model" "$manifest" \
+  --previous "$old" --details paired.json --audit replay.tsv
+diff -u tool/arabic_camelbert/transfer_audit.tsv replay.tsv
+```
+
+The [token audit](transfer_audit.tsv) uses zero-based offsets within each quotation.
+Its identifiers are collection, chapter, report and zero-based quotation index.
+A coverage miss has no matching form in the candidates. A ranking miss has one.
+Source credit goes to the CTAN hadith package derived from fawazahmed0/hadith-api.
+
+Omit `--previous` to compare standard and classical mode in a single binary.
+The scorer checks archive, sample, model and manifest digests, requires aligned
+tokens and identical candidate lists, and counts abstentions as misses. It uses
+the existing reading normalization and moves a misplaced fatḥa and optional
+shadda from the alif of لا to its lām. It preserves final sukūn, case and hamza.
+Differences in dagger alif and connected pronunciation can still count as misses.
+
+The fixed sample takes 12 quoted passages per collection from chapters 2–6.
+Each has 8–16 words with at least one mark on every word. SHA-256 of collection,
+chapter, report number and quote index determines priority. Passages sharing
+four consecutive unpointed words with an earlier selection are skipped.
+All words count, including repeated words within a passage. The readings are
+from the editions, reviewed by AI before scoring without human adjudication.
+Muslim served for development. The two other collections were scored after the
+rules were frozen. Shared formulas, source conventions and the single genre
+limit the conclusions. Model training overlap is unknown.
+
+| Collection | Words | Available | Standard | Earlier classical | Revised classical | Gains vs earlier | Losses vs earlier |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| Muslim (development) | 145 | 121 | 38 | 55 | 70 | 15 | 0 |
+| al-Tirmidhī | 123 | 87 | 19 | 35 | 39 | 4 | 0 |
+| Abū Dāwūd | 133 | 110 | 44 | 57 | 62 | 5 | 0 |
+| Reserved collections | 256 | 197 | 63 | 92 | 101 | 9 | 0 |
+
+Seven of the 24 reserved quotations improved. Three gains are repetitions
+of فَهِيَ in Abū Dāwūd 2/821. The prepositional case corrections include
+فِي الأَرْضِ in al-Tirmidhī 4/527 and عَنِ الصَّلَاةِ in 2/158.
+Two changed predictions still miss the edition. In 2/404 the isolated
+لَقَدْ precedes a connecting hamza and the source reads لَقَدِ. In 4/490
+the new reading has the correct genitive but retains جُمْعَة instead of
+the source's جُمُعَة. Of 155 residual misses, 96 have an exact candidate
+elsewhere in the list. The remaining 59 need an orthographic or lexical
+coverage audit before interpreting them as ranking failures.
+
+### Follow-up on prose and candidate coverage
+
+The [prose sample](prose.tsv) contains three contiguous excerpts from the
+[Hindawi / Hallberg corpus](https://doi.org/10.5878/7rbh-gy93), Andreas Hallberg,
+*The Arabic E-Book Corpus* v1 (2024), Hindawi Foundation, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The work identifiers refer to [Ibn Sīnā](https://www.hindawi.org/books/18403864/),
+[al-Ghazālī](https://www.hindawi.org/books/51616319/) and
+[Ibn Shaddād](https://www.hindawi.org/books/20851796/). Each excerpt occurs
+once after removing marks from the corresponding CrispFolio edition at
+dataset revision `76acb123673ed714576ae4ca84b9eb70591af9f9`.
+AI supplied the vocalization before seeing predictions. Treat the readings
+as provisional, especially connected pronunciation, personal names and case.
+The sample is small and purposive. All three hadith collections now count
+as development data.
+
+Add `--include-prose` to the paired command above with fresh output paths.
+For each strict coverage miss, the JSON field `inventory` reports whether a
+possible spelling or liaison variant was selected, available elsewhere, or
+unresolved. The comparison allows dagger alif, initial kasra on bare alif,
+final sukūn on plural wāw's silent alif or on -hum/-him/-kum, and selected liaison
+vowels before alif. These are diagnostic hypotheses. A spelling match alone
+cannot establish the same morphological analysis. All three categories
+remain strict misses.
+
+The [first paired run](prose_audit.tsv) compares CrispEmbed `22f8725` with
+`ec276f9`. The latter adds tagged vocatives, particles, prepositions and
+temporal expressions. Of 59 strict coverage misses on al-Tirmidhī and
+Abū Dāwūd in the baseline, 20 were possible variants already selected, 26 had
+a variant elsewhere and 13 remained unresolved. The other 96 baseline
+misses had exact candidates. The follow-up gained 14 strict matches in those
+collections and two in Muslim. On the fresh prose it gained just one,
+بِهِ in Ibn Shaddād. No strict matches were lost. The prose became development
+data once these results were inspected.
+
+The [second run](construct_audit.tsv) compares the same baseline with
+[`e0eb153`](https://github.com/CrispStrobe/CrispEmbed/commit/e0eb15305ab2d337369ade35aa10ccdab5c6111b).
+It adds genitive chains after prepositions. Reproduce either TSV by using
+the indicated binaries with `--previous` and `--include-prose`.
+
+| Sample | Tokens | Exact candidate | Baseline | First run | Second run |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Muslim | 145 | 121 | 70 | 72 | 72 |
+| al-Tirmidhī | 123 | 87 | 39 | 46 | 46 |
+| Abū Dāwūd | 133 | 110 | 62 | 69 | 69 |
+| Ibn Sīnā | 41 | 36 | 15 | 15 | 15 |
+| al-Ghazālī | 37 | 35 | 16 | 16 | 23 |
+| Ibn Shaddād | 36 | 29 | 15 | 16 | 16 |
+
+All seven additional gains occur in one excerpt used for development.
+In two further places the case improved but the reader still selected
+النَّفَسِ (breath) where the context calls for النَّفْسِ (soul).
+A new independent sample is needed to assess generalization.
+
+### Second, unseen passages
+
+After freezing the C++ changes, we selected [three further excerpts](prose_check.tsv)
+from the same credited editions and supplied AI readings before prediction.
+These passages deliberately include prepositional constructions, so they
+test the rule on new examples within the same works. They cannot estimate
+accuracy across genres. Run the same command with `--prose-check-only`
+instead of `--include-prose` to reproduce the [audit](check_audit.tsv).
+
+Strict agreement rose from 37 to 44 of 81 words. Ibn Sīnā gained five
+(8 to 13 of 23), Ibn Shaddād two (12 to 14 of 30) and al-Ghazālī stayed
+at 17 of 28. No strict matches were lost. All gains came from the
+genitive rule. One additional case change left the internal vowel
+difference in الظُّلُمَاتِ unresolved. Seventy exact readings were available.

@@ -1,0 +1,622 @@
+{
+  "schema": "parallel-refinement-v1",
+  "rule": "Treat initial development and failed qualification as examined development. Reuse the initial grid and add explicit pairwise consensus repairs using trimmed, centered, window-scaled and centroid views. Same per-scenario gates: no loss of correct links, no increase of wrong or absent-direction links, positive aggregate gain. Choose highest gain, then greatest wrong-edge reduction, then stable grid order. Freeze before scoring two new works. No reader-default promotion.",
+  "gridSize": 1712,
+  "split": "confirmation",
+  "refinementSha256": "9eb67213cf96df69caef8a78cc40caecf531076eddd40ff7f71a77e080de590a",
+  "audit": {
+    "manifestSha256": "e5dc67dfc40ec3358fc71b9c789ac720c499b6d2c5cc4b9b864172331c1ee620",
+    "encodingSha256": "79c3bfbeb6ceed0cb0b756f1db8b00f59dae84386c92aeabc8ac212f1c16112b",
+    "vectorSha256": "d4657a75d0b53baccb78c99231c492dbd19ff1268ae5c6d07fcc40a53ea1f662",
+    "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+    "vectors": 131,
+    "dimension": 384,
+    "truncated": 0,
+    "modelRepository": "cstr/multilingual-e5-small-GGUF",
+    "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+    "modelLicence": "MIT"
+  },
+  "selected": {
+    "mode": "repair",
+    "floor": 0.84,
+    "windowMargin": 0.0,
+    "centerMargin": 0.04,
+    "anchors": 2,
+    "overlap": 0.25
+  },
+  "panels": [
+    {
+      "id": "Lin",
+      "pair": "grc-eng",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 10,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/lin/aristotle-reader/grc.json",
+          "bytes": 42111,
+          "sha256": "9088b78d0616ae7283d982c23e992dc14adca0f697bab565990fb88cd5dea588",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "I. Bekker, Aristotelis Opera (Berlin, 1831)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/lin/aristotle-reader/eng.json",
+          "bytes": 34192,
+          "sha256": "1b87cc7deab413433af7898765ced377d585b86416e838976cbb474810294674",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "H. H. Joachim (1868–1938) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "H. H. Joachim (Oxford, 1908)"
+        }
+      ],
+      "selectedRefs": [
+        "968a",
+        "968b",
+        "969a",
+        "969b",
+        "970b",
+        "971a",
+        "971b",
+        "972b"
+      ]
+    },
+    {
+      "id": "SE",
+      "pair": "grc-eng",
+      "labelKind": "shared Bekker-column proxy",
+      "availablePairs": 42,
+      "inputs": [
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/se/aristotle-reader/grc.json",
+          "bytes": 205892,
+          "sha256": "0c0841ad881145ae3c86c204c93977dd7045097c82fd2ebb26acb1561b7500a0",
+          "licence": "CC0-1.0",
+          "credit": "Aristotle (and Porphyry, Isagoge), Greek text from The Aristotle Reader's line corpus, released CC0 1.0 by John H. Boyer, https://github.com/johnhboyer-sys/aristotle-reader; editions per work as recorded in the edition field.",
+          "edition": "Ross, Aristotelis Topica et Sophistici Elenchi (OCT, 1958)"
+        },
+        {
+          "url": "https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/authors/aristotle/works/se/aristotle-reader/eng.json",
+          "bytes": 139865,
+          "sha256": "aa07e822cfd4ba9ef4efa5b2294aecdc50fca5e1a03729a303df3b91aca331c6",
+          "licence": "LicenseRef-Public-Domain",
+          "credit": "W. A. Pickard-Cambridge (1873–1952) translation, public domain; row and line alignment from The Aristotle Reader, John H. Boyer",
+          "edition": "W. A. Pickard-Cambridge (Oxford, 1928)"
+        }
+      ],
+      "selectedRefs": [
+        "164a",
+        "166b",
+        "169b",
+        "172b",
+        "175b",
+        "178b",
+        "181b",
+        "184b"
+      ]
+    }
+  ],
+  "safe": false,
+  "gain": 2,
+  "results": [
+    {
+      "panel": "Lin",
+      "scenario": "intact",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 5,
+        "wrong": 2,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "source-omissions",
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 6,
+        "correct": 2,
+        "accepted": 4,
+        "wrong": 2,
+        "absentSource": 0,
+        "absentTarget": 1
+      },
+      "delta": {
+        "correct": -1,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 1
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "target-omissions",
+      "baseline": {
+        "gold": 6,
+        "correct": 2,
+        "accepted": 2,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 6,
+        "correct": 2,
+        "accepted": 3,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "contiguous-omission",
+      "baseline": {
+        "gold": 5,
+        "correct": 4,
+        "accepted": 4,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 5,
+        "correct": 4,
+        "accepted": 4,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "adjacent-swaps",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 5,
+        "wrong": 2,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "global-permutation",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 5,
+        "wrong": 2,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "target-corruption",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 4,
+        "accepted": 5,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 1,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "both-corrupted",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 4,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 4,
+        "accepted": 5,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 1,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "mixed",
+      "baseline": {
+        "gold": 4,
+        "correct": 1,
+        "accepted": 1,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 4,
+        "correct": 2,
+        "accepted": 2,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 1,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "Lin",
+      "scenario": "disjoint",
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 2,
+        "wrong": 2,
+        "absentSource": 2,
+        "absentTarget": 2
+      },
+      "repaired": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 2,
+        "wrong": 2,
+        "absentSource": 2,
+        "absentTarget": 2
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "intact",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "source-omissions",
+      "baseline": {
+        "gold": 6,
+        "correct": 1,
+        "accepted": 2,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 1
+      },
+      "repaired": {
+        "gold": 6,
+        "correct": 1,
+        "accepted": 2,
+        "wrong": 1,
+        "absentSource": 0,
+        "absentTarget": 1
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "target-omissions",
+      "baseline": {
+        "gold": 6,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 6,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "contiguous-omission",
+      "baseline": {
+        "gold": 5,
+        "correct": 2,
+        "accepted": 2,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 5,
+        "correct": 2,
+        "accepted": 2,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "adjacent-swaps",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "global-permutation",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "target-corruption",
+      "baseline": {
+        "gold": 8,
+        "correct": 4,
+        "accepted": 4,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 4,
+        "accepted": 4,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "both-corrupted",
+      "baseline": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "repaired": {
+        "gold": 8,
+        "correct": 3,
+        "accepted": 3,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "mixed",
+      "baseline": {
+        "gold": 4,
+        "correct": 1,
+        "accepted": 3,
+        "wrong": 2,
+        "absentSource": 1,
+        "absentTarget": 2
+      },
+      "repaired": {
+        "gold": 4,
+        "correct": 1,
+        "accepted": 3,
+        "wrong": 2,
+        "absentSource": 1,
+        "absentTarget": 2
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    },
+    {
+      "panel": "SE",
+      "scenario": "disjoint",
+      "baseline": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 1,
+        "wrong": 1,
+        "absentSource": 1,
+        "absentTarget": 1
+      },
+      "repaired": {
+        "gold": 0,
+        "correct": 0,
+        "accepted": 1,
+        "wrong": 1,
+        "absentSource": 1,
+        "absentTarget": 1
+      },
+      "delta": {
+        "correct": 0,
+        "wrong": 0,
+        "absentSource": 0,
+        "absentTarget": 0
+      }
+    }
+  ],
+  "qualified": false
+}

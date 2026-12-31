@@ -16,7 +16,51 @@ import tempfile
 import zipfile
 from xml.etree import ElementTree as ET
 
-import yaml
+try:
+    import yaml
+    _YAML_ERROR = yaml.YAMLError
+    _yaml_load = yaml.safe_load
+except ModuleNotFoundError:  # pragma: no cover - stdlib fallback when PyYAML is absent
+    class _YAML_ERROR(ValueError):
+        pass
+
+    def _yaml_load(text):
+        out = {}
+        for line in text.splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith('#'):
+                continue
+            if ':' not in stripped:
+                raise _YAML_ERROR(f'invalid YAML line: {line}')
+            key, raw_val = stripped.split(':', 1)
+            key, val = key.strip(), raw_val.strip()
+            if not key:
+                raise _YAML_ERROR(f'missing YAML key: {line}')
+            if val.startswith('"'):
+                if len(val) < 2 or not val.endswith('"'):
+                    raise _YAML_ERROR(f'unterminated quote: {line}')
+                inner = val[1:-1]
+                if re.search(r'(?<!\\)"', inner):
+                    raise _YAML_ERROR(f'unescaped quote: {line}')
+                out[key] = inner.replace('\\"', '"')
+            elif val.startswith("'"):
+                if len(val) < 2 or not val.endswith("'"):
+                    raise _YAML_ERROR(f'unterminated quote: {line}')
+                inner = val[1:-1]
+                if "'" in inner.replace("''", ''):
+                    raise _YAML_ERROR(f'unescaped quote: {line}')
+                out[key] = inner.replace("''", "'")
+            elif re.fullmatch(r'-?\d+', val):
+                out[key] = int(val)
+            elif val in ('true', 'True'):
+                out[key] = True
+            elif val in ('false', 'False'):
+                out[key] = False
+            elif val in ('null', 'Null', '~', ''):
+                out[key] = None
+            else:
+                out[key] = val
+        return out
 
 from mirror_medieval_priority import materialize, checked_tei, NC, sha
 from mirror_medieval_priority import publish, REPO
@@ -51,8 +95,8 @@ def load_chunk(path, raw):
         raise ValueError('missing YAML')
     header = m[1]
     try:
-        meta = yaml.safe_load(header)
-    except yaml.YAMLError:
+        meta = _yaml_load(header)
+    except _YAML_ERROR:
         # Review of these three pinned files found only malformed quoting in
         # the single-line transcription_status value; leave original bytes in
         # archive and parse that value literally, never repair text readings.
@@ -61,7 +105,7 @@ def load_chunk(path, raw):
         status = re.findall(r'^transcription_status: "(.*)"$', header, re.M)
         if len(status) != 1:
             raise ValueError('status repair not applicable')
-        meta = yaml.safe_load(re.sub(r'^transcription_status: .*$', '', header, flags=re.M))
+        meta = _yaml_load(re.sub(r'^transcription_status: .*$', '', header, flags=re.M))
         meta['transcription_status'] = status[0]
     if not isinstance(meta, dict) or meta.get('id') != ALIASES.get(path, Path(path).stem) or not re.fullmatch(r'bon-[a-zA-Z0-9-]+', meta['id']):
         raise ValueError('chunk identity')
@@ -205,7 +249,7 @@ def build(root):
             path = p.relative_to(root).as_posix(); raw = p.read_bytes()
             try:
                 meta,sections=load_chunk(path,raw)
-            except (ValueError,yaml.YAMLError) as exc:
+            except (ValueError, _YAML_ERROR) as exc:
                 held.append({'path':path,'reason':str(exc).splitlines()[0]}); continue
             ident = meta['id']
             if ident in seen or meta['volume'] != vol:

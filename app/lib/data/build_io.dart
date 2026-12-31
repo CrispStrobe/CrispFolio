@@ -40,7 +40,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) =>
 
 ModelStore openModels(Storage storage) => _FolderModels(storage.folder!);
 
-class _FolderModels implements ModelStore, Closeable {
+class _FolderModels implements ModelStore, StoredModelFiles, Closeable {
   _FolderModels(this._folder);
 
   final String _folder;
@@ -54,6 +54,12 @@ class _FolderModels implements ModelStore, Closeable {
 
   @override
   Future<Set<String>> installed() async => _library.installedModels;
+
+  @override
+  Set<String> get storedFiles => {
+    for (final m in allModels)
+      if (_library.modelFile(m.id).existsSync()) m.id,
+  };
 
   @override
   Future<void> get(
@@ -144,7 +150,7 @@ class _FolderModels implements ModelStore, Closeable {
     final layout = crops || !resolved.isFullPageVlm ? '' : layoutPath.trim();
     if (!crops && segmenter.isEmpty && !resolved.isFullPageVlm) {
       throw UserError(
-        'Configure a Kraken BLLA segmenter, supply line boxes or use a full-page OCR model.',
+        'Configure a line segmenter, supply line boxes or use a full-page OCR model.',
       );
     }
     final key = (lib, recStamp, resolved, _stamp(segmenter), _stamp(layout));
@@ -169,7 +175,8 @@ class _FolderModels implements ModelStore, Closeable {
         width: 0,
         height: 0,
         regions: const [],
-        lines: await engine.recognizeLines(imageBytes, lines),
+        // Follows the outlines that the reader corrected.
+        lines: await engine.recognizeLines(imageBytes, lines, cropMode: HtrCropMode.baseline),
         recognizer: engine.recognizerName,
       );
     } catch (_) {

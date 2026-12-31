@@ -1,9 +1,12 @@
+import base64
+import hashlib
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from web_startup import MARKER, optimize
+from compare_cold import BOOTSTRAP, MODULE, with_hint
+from web_startup import MARKER, SW_INTEGRITY, SW_PRECACHE_MARKER, SW_VERSION_TOKEN, optimize, write_service_worker
 
 
 class StartupTest(unittest.TestCase):
@@ -18,6 +21,16 @@ class StartupTest(unittest.TestCase):
             {"fonts": [{"asset": "face A.ttf"}, {"asset": "face A.ttf"}]},
         ]))
 
+    def test_alternating_cold_profiles_change_only_the_module_hint(self):
+        for live in (BOOTSTRAP, BOOTSTRAP + MODULE):
+            control = with_hint(live, False)
+            early = with_hint(live, True)
+            self.assertNotIn(MODULE, control)
+            self.assertEqual(early.count(MODULE), 1)
+            self.assertEqual(early.replace('\n  ' + MODULE, ''), control)
+        with self.assertRaises(ValueError):
+            with_hint(BOOTSTRAP + MODULE * 2, False)
+
     def test_preloads_each_required_asset_once_without_a_renderer_assumption(self):
         (self.site / "assets/face A.ttf").touch()
         optimize(self.site)
@@ -27,7 +40,165 @@ class StartupTest(unittest.TestCase):
         self.assertIn('href="assets/FontManifest.json"', text)
         self.assertNotIn(".wasm", text)
 
+    def test_tafsir_italic_is_off_the_startup_path_but_installed_offline(self):
+        manifest = self.site / "assets/FontManifest.json"
+        regular = {"asset": "assets/fonts/GentiumPlus-Regular.ttf"}
+        italic = {"asset": "assets/fonts/GentiumPlus-Italic.ttf", "style": "italic"}
+        arabic = {"asset": "assets/fonts/ScheherazadeNew-Regular.ttf"}
+        faces = [{"family": "Gentium Plus", "fonts": [regular, italic]},
+                 {"family": "Scheherazade New", "fonts": [arabic]}]
+        manifest.write_text(json.dumps(faces))
+        for face in [regular, arabic]:
+            path = self.site / "assets" / face["asset"]
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        with self.assertRaisesRegex(ValueError, "Incomplete Gentium"):
+            optimize(self.site)
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        (self.site / "assets" / italic["asset"]).touch()
+        optimize(self.site)
+        faces[0]["fonts"] = [regular]
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        self.assertNotIn(italic["asset"], self.html.read_text())
+        for face in [regular, arabic]:
+            self.assertIn(face["asset"], self.html.read_text())
+        template = Path(__file__).resolve().parents[1] / "app/web/sw.js"
+        (self.site / "sw.js").write_bytes(template.read_bytes())
+        self.assertIn("./assets/" + italic["asset"], write_service_worker(self.site, "test"))
+
+    def test_script_fallbacks_are_installed_offline_outside_the_startup_manifest(self):
+        from web_startup import SCRIPT_FACES
+        root = Path(__file__).resolve().parents[1]
+        loader = (root / "app/lib/theme.dart").read_text()
+        manifest = self.site / "assets/FontManifest.json"
+        faces = json.loads(manifest.read_text())
+        (self.site / "assets/face A.ttf").touch()
+        scripts = [{"family": family, "fonts": [{"asset": path}]}
+                   for family, path in SCRIPT_FACES.items()]
+        manifest.write_text(json.dumps(faces + scripts))
+        with self.assertRaisesRegex(ValueError, "missing script font"):
+            optimize(self.site)
+        for family, asset in SCRIPT_FACES.items():
+            self.assertIn(f"'{family}': '{asset}'", loader)
+            path = self.site / "assets" / asset
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        optimize(self.site)
+        self.assertEqual(json.loads(manifest.read_text()), faces)
+        (self.site / "sw.js").write_bytes((root / "app/web/sw.js").read_bytes())
+        urls = write_service_worker(self.site, "scripts")
+        for asset in SCRIPT_FACES.values():
+            self.assertNotIn(asset, self.html.read_text())
+            self.assertIn("./assets/" + asset, urls)
+
+    def test_only_complete_wasm_builds_hint_the_support_module(self):
+        (self.site / "assets/face A.ttf").touch()
+        (self.site / "main.dart.js").touch()
+        for module, wasm in [(False, False), (False, True), (True, False), (True, True)]:
+            with self.subTest(module=module, wasm=wasm):
+                self.html.write_text(MARKER)
+                for name, present in [("main.dart.mjs", module), ("main.dart.wasm", wasm)]:
+                    path = self.site / name
+                    if present:
+                        path.touch()
+                    else:
+                        path.unlink(missing_ok=True)
+                optimize(self.site)
+                html = self.html.read_text()
+                hint = '<link rel="modulepreload" href="main.dart.mjs" crossorigin>'
+                self.assertEqual(html.count(hint), int(module and wasm))
+                if module and wasm:
+                    self.assertLess(html.index(hint), html.index("FontManifest.json"))
+                self.assertNotIn(".wasm", html)
+                self.assertNotIn("main.dart.js", html)
+
     def test_missing_font_does_not_leave_partial_html(self):
         with self.assertRaises(ValueError):
             optimize(self.site)
         self.assertEqual(self.html.read_text(), MARKER)
+
+    def test_offline_renderers_cover_normal_and_fallback_engines(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        bootstrap = (template / "flutter_bootstrap.js").read_text()
+        self.assertNotIn("enableWimp", bootstrap)
+        self.assertNotIn("preferWebParagraph", bootstrap)
+        (self.site / "sw.js").write_bytes((template / "sw.js").read_bytes())
+        required = ("skwasm", "skwasm_heavy", "canvaskit", "chromium/canvaskit")
+        optional = ("wimp", "webparagraph/canvaskit")
+        for stem in required + optional:
+            for ext in ("js", "wasm"):
+                path = self.site / "canvaskit" / f"{stem}.{ext}"
+                path.parent.mkdir(exist_ok=True, parents=True)
+                path.touch()
+        urls = write_service_worker(self.site, "test")
+        self.assertCountEqual([u for u in urls if u.startswith("./canvaskit/")],
+                              [f"./canvaskit/{stem}.{ext}" for stem in required
+                               for ext in ("js", "wasm")])
+
+    def test_arabic_input_metre_and_document_loaders_work_on_first_offline_visit(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        (self.site / "sw.js").write_bytes((template / "sw.js").read_bytes())
+        installed = (
+            "assets/assets/fonts/PoetryKitab.ttf",
+            "assets/packages/folio_tools/arabic_words.xz",
+            "scan_document.mjs", "ocr_browser.mjs",
+        )
+        optional = (
+            "assets/assets/fonts/TashkeelKitab.ttf",
+            "scan-codecs/pdf/pdf.min.mjs", "ocr-codecs/tesseract.esm.min.js",
+        )
+        for name in installed + optional:
+            path = self.site / name
+            path.parent.mkdir(parents=True, exist_ok=True)
+            path.touch()
+        urls = write_service_worker(self.site, "0.3.0-abc123")
+        for name in installed:
+            self.assertIn("./" + name, urls)
+        for name in optional:
+            self.assertNotIn("./" + name, urls)
+
+    def test_service_worker_stamps_version_and_skips_optional_corpora(self):
+        sw = self.site / "sw.js"
+        sw.write_text(
+            f"const CACHE_VERSION = '{SW_VERSION_TOKEN}';\n"
+            f"const INTEGRITY = {SW_INTEGRITY};\n"
+            f"const PRECACHE_URLS = {SW_PRECACHE_MARKER} ['./'];\n",
+            encoding="utf-8",
+        )
+        (self.site / "manifest.json").write_text("{}")
+        (self.site / ".github/workflows").mkdir(parents=True)
+        (self.site / ".github/workflows/pages.yml").touch()
+        (self.site / "assets/.previous").mkdir()
+        (self.site / "assets/.previous/font.ttf").touch()
+        (self.site / "reader-release.json").touch()
+        (self.site / "model-inventory.json").touch()
+        (self.site / "main.dart.wasm").write_bytes(b"wasm")
+        (self.site / "main.dart.part.1.wasm").write_bytes(b"deferred")
+        (self.site / "sources").mkdir()
+        (self.site / "sources/big.txt").write_text("x")
+        (self.site / "ocr-codecs").mkdir()
+        (self.site / "ocr-codecs/model.wasm").write_bytes(b"ocr")
+
+        (self.site / "main.dart_module4.wasm").touch()
+        (self.site / "main.dart.js_1.part.js").touch()
+        urls = write_service_worker(self.site, "0.2.0-abc123")
+        rendered = sw.read_text(encoding="utf-8")
+        hashes = json.loads(rendered.split("const INTEGRITY = ")[1].split(";")[0])
+        expected = "sha256-" + base64.b64encode(hashlib.sha256(self.html.read_bytes()).digest()).decode()
+        self.assertEqual(hashes["./"], expected)
+        self.assertEqual(hashes["./index.html"], expected)
+        self.assertNotIn("./main.dart.wasm", hashes)
+        self.assertIn("0.2.0-abc123", rendered)
+        self.assertNotIn(SW_VERSION_TOKEN, rendered)
+        self.assertIn("./manifest.json", urls)
+        self.assertNotIn("./.github/workflows/pages.yml", urls)
+        self.assertNotIn("./assets/.previous/font.ttf", urls)
+        self.assertNotIn("./reader-release.json", urls)
+        self.assertNotIn("./model-inventory.json", urls)
+        self.assertIn("./main.dart.wasm", urls)
+        self.assertNotIn("./sw.js", urls)
+        self.assertNotIn("./main.dart_module4.wasm", urls)
+        self.assertNotIn("./main.dart.js_1.part.js", urls)
+        self.assertNotIn("./main.dart.part.1.wasm", urls)
+        self.assertFalse(any(u.startswith("./sources/") for u in urls))
+        self.assertFalse(any(u.startswith("./ocr-codecs/") for u in urls))

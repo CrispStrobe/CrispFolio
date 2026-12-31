@@ -566,6 +566,10 @@ final _glideI = RegExp(
   r'^(?:ab|ad|con|dis|in|ob|sub|trans|pro|re)(?=i(?:ect|ung|unx|unc|ug|ur|us|ac))',
 );
 
+/// Lexical vowel evidence shared with the optional Latin reading preview.
+/// Do not infer vowel length from a heavy syllable or a metrical foot.
+String? latinScansionQuantity(String plain) => _quantityHints[plain];
+
 // Small original quantity lexicon. Unmarked letters stay ambiguous, including
 // inflectional endings and common variants. No reference or verse is a key.
 final _quantityHints = <String, String>{

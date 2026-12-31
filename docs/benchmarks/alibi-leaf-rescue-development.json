@@ -1,0 +1,4308 @@
+{
+  "stage": "development",
+  "guardSha256": "bce6a42f229e85224bca827fcaa99cf30a0ad3ccc4f8f83e0f1afb8e902a0391",
+  "guardPolicy": [
+    "e5",
+    0.25,
+    0.1,
+    false
+  ],
+  "e5Pins": {
+    "tokenizer.json": "0b44a9d7b51c3c62626640cda0e2c2f70fdacdc25bbbd68038369d14ebdf4c39",
+    "onnx/model_quantized.onnx": "f80102d3f2a1229f387d3c81909990d8945513e347b0eab049f7de3c6f98c193"
+  },
+  "minilmPins": {
+    "tokenizer.json": "2c3387be76557bd40970cec13153b3bbf80407865484b209e655e5e4729076b8",
+    "onnx/model_quint8_avx2.onnx": "98a01d88b7de996cdea58c32ca71208c09968d143798814b2ea09d3439dc334f",
+    "sentence_bert_config.json": "70f4448f31320443fe3557cacea5abf2dcc4915dda8c80646bec9f3bb0aa5a1f",
+    "1_Pooling/config.json": "4be450dde3b0273bb9787637cfbd28fe04a7ba6ab9d36ac48e92b11e350ffc23"
+  },
+  "selected": [
+    3,
+    0.7,
+    0.02,
+    0.84,
+    0.025,
+    "both"
+  ],
+  "grid": [
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.4,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.55,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        2,
+        0.7,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.4,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.55,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.02,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.8,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.84,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 8,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 1,
+        "uniqueMultiTokenSource": 1,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.01,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.01,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.025,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.025,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.05,
+        "e5"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    },
+    {
+      "policy": [
+        3,
+        0.7,
+        0.05,
+        0.88,
+        0.05,
+        "both"
+      ],
+      "totals": {
+        "newCorrect": 0,
+        "newWrong": 0,
+        "newUnknown": 0,
+        "lostCorrect": 0,
+        "uniqueCorrect": 0,
+        "uniqueMultiTokenSource": 0,
+        "safe": true
+      }
+    }
+  ],
+  "readerPromotion": false,
+  "guardedOriginal": {
+    "gold": 17610,
+    "baselineCorrect": 4651,
+    "baselineWrong": 1610,
+    "offeredCorrect": 525,
+    "offeredWrong": 0,
+    "newCorrect": 233,
+    "newWrong": 0,
+    "newUnknown": 0,
+    "lostCorrect": 0,
+    "uniqueCorrect": 65,
+    "uniqueMultiTokenSource": 12,
+    "safe": true
+  },
+  "guardedStress": {
+    "gold": 10944,
+    "baselineCorrect": 3307,
+    "baselineWrong": 187,
+    "offeredCorrect": 195,
+    "offeredWrong": 1,
+    "newCorrect": 79,
+    "newWrong": 0,
+    "newUnknown": 0,
+    "lostCorrect": 0,
+    "uniqueCorrect": 44,
+    "uniqueMultiTokenSource": 9,
+    "safe": true
+  },
+  "original": {
+    "totals": {
+      "newCorrect": 6,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 1,
+      "uniqueMultiTokenSource": 1,
+      "safe": true
+    },
+    "perWork": {
+      "LaBarbeBleue_BlueBeard": {},
+      "ChatBotte_MasterCat": {
+        "newCorrect": 6
+      }
+    },
+    "changes": [
+      [
+        "ChatBotte_MasterCat",
+        51,
+        0,
+        "intact",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        0,
+        "missing_member",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        0,
+        "mixed",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        1,
+        "intact",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        1,
+        "missing_member",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        1,
+        "mixed",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ]
+    ]
+  },
+  "stress": {
+    "totals": {
+      "newCorrect": 2,
+      "newWrong": 0,
+      "newUnknown": 0,
+      "lostCorrect": 0,
+      "uniqueCorrect": 1,
+      "uniqueMultiTokenSource": 1,
+      "safe": true
+    },
+    "perWork": {
+      "LaBarbeBleue_BlueBeard": {},
+      "ChatBotte_MasterCat": {
+        "newCorrect": 2
+      }
+    },
+    "changes": [
+      [
+        "ChatBotte_MasterCat",
+        51,
+        0,
+        "band",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ],
+      [
+        "ChatBotte_MasterCat",
+        51,
+        1,
+        "band",
+        19,
+        "ChatBotte_MasterCat",
+        51,
+        19,
+        true
+      ]
+    ]
+  },
+  "encodings": {
+    "e5": {
+      "count": 7904,
+      "maxTokens": 50,
+      "runtime": "1.23.2",
+      "inputSha256": "4f81f7500844bba9cbe1c07e28705f4e4451760c5af89c4e5ae638081a01dc2a",
+      "vectorSha256": "1408cd580de36b4d661057c8d2d997279e8b6fbc141a9132d6d59b823caff73d",
+      "seconds": 16.84
+    },
+    "minilm": {
+      "count": 2089,
+      "skippedOverlength": 0,
+      "maxTokens": 17,
+      "runtime": "1.23.2",
+      "inputSha256": "a23f6eec86250f33e6c831751307aaaea9c911b27689bce2b3dce2e320a120ae",
+      "vectorSha256": "3a76c6544e37fc34851f26c54804a2e86e127c544780a1b2a4cdf51b971c998b",
+      "seconds": 4.07
+    }
+  }
+}

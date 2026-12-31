@@ -12,6 +12,11 @@ abstract interface class Storage {
   String? get folder;
 }
 
+/// A [Storage] that can read several named files in a single batch.
+abstract interface class BatchStorage implements Storage {
+  Future<Map<String, Uint8List?>> readMany(Iterable<String> names);
+}
+
 Future<Storage> openStorage() => platform.openStorage();
 
 class MemoryStorage implements Storage {

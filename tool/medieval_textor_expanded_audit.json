@@ -1,0 +1,1792 @@
+{
+  "schema": 1,
+  "checked": "2026-12-29",
+  "scope": "Exact live exports, bounded review. Same-base derivatives are enriched reading editions, not independent textual corrections; independent originals retained separately. No claim of independent print collation.",
+  "summary": {
+    "compared": 10,
+    "approved": 18,
+    "reviewed": 47
+  },
+  "editions": [
+    {
+      "id": "abaciologi-sant-marti-de-canigo",
+      "title": "Abaciologi de Sant Martí de Canigó",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=abaciologi-sant-marti-de-canigo&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/abaciologi-sant-marti-de-canigo",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 8053,
+      "source_sha256": "e493ec6972615869c3b1cf5e93c9cb8091ec4999c8f52cf4779fff233a8befea",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "alberto-de-bezanis-cronica",
+      "title": "Cronica pontificum et imperatorum",
+      "author": "Albertus de Bezanis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25022835",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=alberto-de-bezanis-cronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/alberto-de-bezanis-cronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 517815,
+      "source_sha256": "012fd3287f2dba036e4accf64281c5e92a2e7b5aa8c972f510eff08590a88401",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "alberto-of-bezanis",
+      "reader_author": "Alberto of Bezanis",
+      "work": "openmgh-bsb00000757",
+      "reference_id": "openmgh.bsb00000757",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/alberto-of-bezanis/works/openmgh-bsb00000757/openmgh/la-tei.xml",
+      "reference_sha256": "83489a581d34c606d818398e1916f7f68c0026718bd6453921f5332984c942b2",
+      "comparison": {
+        "mgh_sha256": "83489a581d34c606d818398e1916f7f68c0026718bd6453921f5332984c942b2",
+        "textor_sha256": "012fd3287f2dba036e4accf64281c5e92a2e7b5aa8c972f510eff08590a88401",
+        "mgh_page_count": 117,
+        "textor_page_count": 117,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 31335,
+        "textor_total_tokens": 31342,
+        "mgh_tokens": 31335,
+        "textor_tokens": 31341,
+        "compared_pages": 117,
+        "identical_pages": 67,
+        "equal_tokens": 31277,
+        "mgh_changed_tokens": 58,
+        "textor_changed_tokens": 64,
+        "changed_spans": 57,
+        "mgh_markup": {
+          "body": 1,
+          "div": 2,
+          "ab": 1,
+          "pb": 117,
+          "lb": 4125,
+          "w": 1502,
+          "hi": 333,
+          "cb": 2,
+          "anchor": 2
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 24,
+          "head": 24,
+          "p": 246,
+          "pb": 117,
+          "seg": 859,
+          "orgName": 90,
+          "placeName": 1031,
+          "date": 237,
+          "hi": 129
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.796% matched page-anchored tokens; 246 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "andreas-ungarus-descripcio-victorie-beneventi",
+      "title": "Descripcio victorie Beneventi",
+      "author": "Andrea Ungaro",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509742",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=andreas-ungarus-descripcio-victorie-beneventi&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/andreas-ungarus-descripcio-victorie-beneventi",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 467456,
+      "source_sha256": "93fd29b70c30e75ddcb0efecbb2b87ffb66ea293dc97c29c6bbf0a19643231a5",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "apparato": 1,
+        "fonti": 1
+      },
+      "decision": "hold",
+      "review_note": "2014 ISIME printed edition reproduced; underlying publisher rights not separately confirmed."
+    },
+    {
+      "id": "annales-fuldenses",
+      "title": "Annales Fuldenses",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-fuldenses&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-fuldenses",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 390817,
+      "source_sha256": "d2f9ce7e061674e7029419f53f97f207bd90663f8bc1bde73a7ee537ca2624bd",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "various-authors",
+      "reader_author": "Various authors",
+      "work": "openmgh-bsb00000760",
+      "reference_id": "openmgh.bsb00000760",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/various-authors/works/openmgh-bsb00000760/openmgh/la-tei.xml",
+      "reference_sha256": "e9856468d7c0aefb55d3db10cf8d9cc5f5f71fe724167bb81b744ae9f8890484",
+      "comparison": {
+        "mgh_sha256": "e9856468d7c0aefb55d3db10cf8d9cc5f5f71fe724167bb81b744ae9f8890484",
+        "textor_sha256": "d2f9ce7e061674e7029419f53f97f207bd90663f8bc1bde73a7ee537ca2624bd",
+        "mgh_page_count": 137,
+        "textor_page_count": 137,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 32934,
+        "textor_total_tokens": 32898,
+        "mgh_tokens": 32934,
+        "textor_tokens": 32898,
+        "compared_pages": 137,
+        "identical_pages": 81,
+        "equal_tokens": 32864,
+        "mgh_changed_tokens": 70,
+        "textor_changed_tokens": 34,
+        "changed_spans": 66,
+        "mgh_markup": {
+          "body": 1,
+          "div": 83,
+          "ab": 81,
+          "pb": 137,
+          "lb": 4577,
+          "w": 2270,
+          "hi": 58,
+          "cb": 6,
+          "anchor": 6
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 87,
+          "pb": 137,
+          "head": 10,
+          "ab": 12,
+          "p": 171,
+          "persName": 335,
+          "orgName": 282,
+          "placeName": 540,
+          "seg": 342,
+          "hi": 6,
+          "date": 2
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.787% matched page-anchored tokens; 171 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "annales-hildesheimenses",
+      "decision": "hold-export-unavailable",
+      "review_note": "Public edition page described same openMGH base; current XML endpoint returned HTTP 404. Original Tier A remains available."
+    },
+    {
+      "id": "annales-regni-francorum",
+      "title": "Annales regni Francorum",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annales-regni-francorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annales-regni-francorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 375782,
+      "source_sha256": "eb5b38110a27c62168c3a5cac997973a25572b3e6e5f3de6740fa7c044882e01",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "various-authors",
+      "reader_author": "Various authors",
+      "work": "openmgh-bsb00000759",
+      "reference_id": "openmgh.bsb00000759",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/various-authors/works/openmgh-bsb00000759/openmgh/la-tei.xml",
+      "reference_sha256": "6b3ecf70172627fd9ed7be73a5bbc75a6e1f263fea0b74a2f06ebf474afd9b5a",
+      "comparison": {
+        "mgh_sha256": "6b3ecf70172627fd9ed7be73a5bbc75a6e1f263fea0b74a2f06ebf474afd9b5a",
+        "textor_sha256": "eb5b38110a27c62168c3a5cac997973a25572b3e6e5f3de6740fa7c044882e01",
+        "mgh_page_count": 178,
+        "textor_page_count": 178,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 32121,
+        "textor_total_tokens": 32081,
+        "mgh_tokens": 32121,
+        "textor_tokens": 32081,
+        "compared_pages": 178,
+        "equal_tokens": 32035,
+        "mgh_changed_tokens": 86,
+        "textor_changed_tokens": 46,
+        "changed_spans": 82,
+        "identical_pages": 102,
+        "mgh_markup": {
+          "body": 1,
+          "div": 2,
+          "ab": 1,
+          "pb": 178,
+          "lb": 4667,
+          "hi": 157,
+          "w": 2196
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 1,
+          "pb": 178,
+          "head": 1,
+          "ab": 7,
+          "p": 149,
+          "persName": 330,
+          "placeName": 721,
+          "seg": 249,
+          "orgName": 433,
+          "hi": 1,
+          "date": 1
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.732% matched page-anchored tokens; 149 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "annals-de-marsella",
+      "title": "Annals de Marsella",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annals-de-marsella&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annals-de-marsella",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 28699,
+      "source_sha256": "313e83edec17b9268536cc6a802efb629ada7f7c0cfa65f538fbf72e01bb2818",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "annals-de-ripoll-i",
+      "title": "Annals de Ripoll I",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annals-de-ripoll-i&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annals-de-ripoll-i",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 26197,
+      "source_sha256": "41fa1d9bcc9329187890d973721e5e094ad903d854782e67f4cf38fe525bfdcd",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "annals-de-ripoll-ii",
+      "title": "Annals de Ripoll II",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annals-de-ripoll-ii&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annals-de-ripoll-ii",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 67004,
+      "source_sha256": "b80b80ab5706c8089cb0c90fede77756a6345749547b5c912d27adbbf4f75c5e",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "annals-de-roda",
+      "title": "Annals de Roda",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annals-de-roda&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annals-de-roda",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 19844,
+      "source_sha256": "34753e768668b29cab7f774099e511201704b18b602fd7212559b6f536ff6672",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "annals-de-tortosa-ii",
+      "title": "Annals de Tortosa II",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=annals-de-tortosa-ii&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/annals-de-tortosa-ii",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 11959,
+      "source_sha256": "b22df2f7804a1159ed7b1f590eea6730e204e7211cb9412821f610efde71b2a0",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "benzone-alba-ad-heinricum",
+      "title": "Ad Heinricum IV imperatorem libri VII",
+      "author": "Benzo Albensis episcopus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=benzone-alba-ad-heinricum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/benzone-alba-ad-heinricum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 498241,
+      "source_sha256": "9b6dc1391a50a60b2dfb246f0b00b100897cd8a284690eb280f9c3edfedac1d1",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "benzo-of-alba",
+      "reader_author": "Benzo of Alba",
+      "work": "openmgh-bsb00000713",
+      "reference_id": "openmgh.bsb00000713",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/benzo-of-alba/works/openmgh-bsb00000713/openmgh/la-tei.xml",
+      "reference_sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad",
+      "comparison": {
+        "mgh_sha256": "4c7b6815fd5703ecdb99b315f50f22eccbd26e9d3561c93863b94c9bcf7a45ad",
+        "textor_sha256": "9b6dc1391a50a60b2dfb246f0b00b100897cd8a284690eb280f9c3edfedac1d1",
+        "mgh_page_count": 287,
+        "textor_page_count": 287,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 38210,
+        "textor_total_tokens": 38184,
+        "mgh_tokens": 38210,
+        "textor_tokens": 38184,
+        "compared_pages": 287,
+        "identical_pages": 228,
+        "equal_tokens": 38145,
+        "mgh_changed_tokens": 65,
+        "textor_changed_tokens": 39,
+        "changed_spans": 65,
+        "mgh_markup": {
+          "body": 1,
+          "div": 118,
+          "ab": 110,
+          "pb": 287,
+          "lb": 5684,
+          "hi": 799,
+          "w": 1648
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 135,
+          "pb": 287,
+          "head": 94,
+          "ab": 101,
+          "p": 244,
+          "lg": 283,
+          "l": 906,
+          "seg": 558,
+          "hi": 553,
+          "placeName": 269,
+          "persName": 441,
+          "orgName": 111
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.830% matched page-anchored tokens; 244 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "biondo-flavio-de-verbis-romanae-locutionis",
+      "title": "De verbis Romanae locutionis",
+      "author": "Blondus Flavius",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509755",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=biondo-flavio-de-verbis-romanae-locutionis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/biondo-flavio-de-verbis-romanae-locutionis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 95011,
+      "source_sha256": "8de3689566007eb1211e0c95fb1a1a8919aa5bbc6064a2adbc5134b0096b2566",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "apparato": 1,
+        "fonti": 1
+      },
+      "decision": "hold",
+      "review_note": "Reproduces modern ISIME printed edition; underlying publisher rights not independently confirmed."
+    },
+    {
+      "id": "boncompagno-da-signa-amicitia-nathan",
+      "title": "Amicitia",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Sarina Nathan"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-amicitia-nathan&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-amicitia-nathan",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 142763,
+      "source_sha256": "1f9274e1b7004fa12b21001b19355902e8895d415a8a869ef2552cbd11864518",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "1909 Nathan print edition, OCR/Tesseract; correct text quality and source grant require verification."
+    },
+    {
+      "id": "boncompagno-da-signa-boncompagnus-i-basso",
+      "title": "Boncompagnus, liber I",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Martina Basso"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-boncompagnus-i-basso&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-boncompagnus-i-basso",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 492225,
+      "source_sha256": "d2b5a4b4ba40bef0d21e3336549c769a6a5141e361065a2b43d07b3d61c7f80c",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "boncompagnus-book-i",
+      "review_note": "First book only, prologue and chapters I–XXVII; the named critical editor Martina Basso’s own thesis text, based on collated manuscript witnesses. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "boncompagno-da-signa-boncompagnus-iv-piavento",
+      "title": "Boncompagnus, liber IV",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Sabrina Piavento"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-boncompagnus-iv-piavento&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-boncompagnus-iv-piavento",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 157728,
+      "source_sha256": "152e3600d8c45ef48da81325197496426233da987b9c2e49ab429f0e43a7e66b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "boncompagnus-book-iv",
+      "review_note": "Fourth book only; named critical editor Sabrina Piavento’s own thesis text, five manuscripts consulted. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "boncompagno-da-signa-liber-x-tabularum",
+      "title": "Liber .X. tabularum",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Fulvio Delle Donne, Martina Pavoni"
+      ],
+      "doi": "10.5281/zenodo.25509792",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-liber-x-tabularum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-liber-x-tabularum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM"
+      ],
+      "source_bytes": 115149,
+      "source_sha256": "ea32ee8ce3f206dc6a2c7370247d570816a95d8d157f37cd556d8ab5a251f05f",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "traduzione": 1,
+        "fonti": 1,
+        "note": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "liber-x-tabularum",
+      "review_note": "New collation of P, S and Sa; ALIM is consulted only for comparison with the earlier redaction. Scope: prologue and tables I–III through §44, not the complete ten-table work. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "boncompagno-da-signa-notule-auree",
+      "title": "Notule auree",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Fulvio Delle Donne, Martina Pavoni"
+      ],
+      "doi": "10.5281/zenodo.25535075",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-notule-auree&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-notule-auree",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 80430,
+      "source_sha256": "b7e2592e78cb586fb9ddbfaa61cfd40b67b1868ed3818c7a2e3d96c6bdaf6cd5",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "traduzione": 1,
+        "fonti": 1,
+        "note": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "notule-auree",
+      "review_note": "New integral collation of five witnesses, including the prologue omitted in Wight. Selected reading is the named editors’ own critical text. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "boncompagno-da-signa-palma",
+      "title": "Palma",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Fulvio Delle Donne, Martina Pavoni"
+      ],
+      "doi": "10.5281/zenodo.25014253",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-palma&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-palma",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM"
+      ],
+      "source_bytes": 200894,
+      "source_sha256": "815a5e58149ae7a04ffdeb41f6e2972b64e35e835e790e7d9fb46f4ff133332b",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "fonti": 1,
+        "note": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "palma",
+      "review_note": "New collation of three full witnesses against digital reproductions, with further witnesses/excerpts; historical Sutter/Wight/ALIM versions are discussed as comparisons, not the new reading. Source cautions that some readings need manuscript verification. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "boncompagno-da-signa-tractatus-virtutum-siena",
+      "title": "Tractatus virtutum",
+      "author": "Boncompagnus de Signa magister",
+      "editors": [
+        "Fulvio Delle Donne, Martina Pavoni"
+      ],
+      "doi": "10.5281/zenodo.25509790",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=boncompagno-da-signa-tractatus-virtutum-siena&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/boncompagno-da-signa-tractatus-virtutum-siena",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 142916,
+      "source_sha256": "ba13621abd2bbad944c1c2181fa820b89fa697f6ef59ce3a9202ecdbbdaf793d",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "traduzione": 1,
+        "fonti": 1,
+        "note": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "boncompagno-da-signa",
+      "reader_author": "Boncompagno da Signa",
+      "work": "tractatus-virtutum",
+      "review_note": "Named editors’ new manuscript collation and critical reading, not automatic transcription of an external modern edition. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "bonincontro-hystoria",
+      "title": "Hystoria de discordia et persecutione quam habuit Ecclesia cum imperatore Federico Barbarossa",
+      "author": "Bonincontro de’ Bovi",
+      "editors": [
+        "Michele Vescovo"
+      ],
+      "doi": "10.5281/zenodo.25013562",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=bonincontro-hystoria&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/bonincontro-hystoria",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 174954,
+      "source_sha256": "8269d60840876aaab40e5e04b85d9116f210ed969f1cfbb14e4899489d694ac2",
+      "roles": {
+        "testo": 1,
+        "fonti": 1,
+        "commento": 1
+      },
+      "decision": "hold",
+      "review_note": "No introductory track in export; catalogue identifies ALIM. Exact source rights require review."
+    },
+    {
+      "id": "brevis-historia-monasterii-rivipullensis",
+      "title": "Brevis historia monasterii Rivipullensis",
+      "author": "Anonymus",
+      "editors": [
+        "Stefano Maria Cingolani"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=brevis-historia-monasterii-rivipullensis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/brevis-historia-monasterii-rivipullensis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 32215,
+      "source_sha256": "1f96360d9d5c0e393340a31cd369b631a71058c4dfa5cc8cf4475435a7993ccb",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Cingolani 2012 printed edition; OCR and underlying publisher rights require review."
+    },
+    {
+      "id": "codagnello-annales-placentini",
+      "title": "Annales Placentini",
+      "author": "Iohannes Codagnellus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25022825",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=codagnello-annales-placentini&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/codagnello-annales-placentini",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 425081,
+      "source_sha256": "e52d8c433b2873d3333b542dba75d08f115e5b9cca3189175180e1ee572c4b33",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "johannes-codagnellus",
+      "reader_author": "Johannes Codagnellus",
+      "work": "openmgh-bsb00000726",
+      "reference_id": "openmgh.bsb00000726",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/johannes-codagnellus/works/openmgh-bsb00000726/openmgh/la-tei.xml",
+      "reference_sha256": "fe46118820649c8b2d8a8447c910a604f21e842c38e6b1aea41838398d037cca",
+      "comparison": {
+        "mgh_sha256": "fe46118820649c8b2d8a8447c910a604f21e842c38e6b1aea41838398d037cca",
+        "textor_sha256": "e52d8c433b2873d3333b542dba75d08f115e5b9cca3189175180e1ee572c4b33",
+        "mgh_page_count": 116,
+        "textor_page_count": 116,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 27148,
+        "textor_total_tokens": 27171,
+        "mgh_tokens": 27148,
+        "textor_tokens": 27169,
+        "compared_pages": 116,
+        "identical_pages": 62,
+        "equal_tokens": 27101,
+        "mgh_changed_tokens": 47,
+        "textor_changed_tokens": 68,
+        "changed_spans": 67,
+        "mgh_markup": {
+          "body": 1,
+          "div": 2,
+          "ab": 1,
+          "pb": 116,
+          "lb": 3913,
+          "w": 1458,
+          "hi": 12
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 23,
+          "head": 23,
+          "p": 254,
+          "pb": 116,
+          "placeName": 1387,
+          "seg": 829,
+          "orgName": 26,
+          "hi": 12,
+          "date": 3
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.750% matched page-anchored tokens; 254 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "cronache-bavaresi-del-xiv-secolo",
+      "title": "Chronicae Bavaricae saeculi XIV",
+      "author": "Anonymus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=cronache-bavaresi-del-xiv-secolo&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/cronache-bavaresi-del-xiv-secolo",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 3
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 353261,
+      "source_sha256": "f664a14ca8195e3d4704988dbeea41ea7e1f903b0dcdd8e76d34edd084063501",
+      "roles": {
+        "pagina": 3,
+        "testo": 3
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "various-authors",
+      "reader_author": "Various authors",
+      "work": "openmgh-bsb00000723",
+      "reference_id": "openmgh.bsb00000723",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/various-authors/works/openmgh-bsb00000723/openmgh/mul-tei.xml",
+      "reference_sha256": "51e9e524ed495d80dae0d5f0744ad99fe00a8af5618d30a1fd5920f6c197f6fd",
+      "comparison": {
+        "mgh_sha256": "51e9e524ed495d80dae0d5f0744ad99fe00a8af5618d30a1fd5920f6c197f6fd",
+        "textor_sha256": "f664a14ca8195e3d4704988dbeea41ea7e1f903b0dcdd8e76d34edd084063501",
+        "mgh_page_count": 123,
+        "textor_page_count": 123,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 29509,
+        "textor_total_tokens": 29490,
+        "mgh_tokens": 29509,
+        "textor_tokens": 29490,
+        "compared_pages": 123,
+        "identical_pages": 88,
+        "equal_tokens": 29471,
+        "mgh_changed_tokens": 38,
+        "textor_changed_tokens": 19,
+        "changed_spans": 38,
+        "mgh_markup": {
+          "body": 1,
+          "div": 4,
+          "ab": 3,
+          "pb": 123,
+          "lb": 3681,
+          "w": 1678,
+          "hi": 9
+        },
+        "textor_markup": {
+          "body": 3,
+          "div": 3,
+          "pb": 123,
+          "head": 3,
+          "ab": 3,
+          "p": 137,
+          "persName": 241,
+          "date": 43,
+          "seg": 415,
+          "placeName": 213,
+          "orgName": 67,
+          "hi": 7
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.871% matched page-anchored tokens; 137 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Three source-labelled Latin chronicle tracks; the original register has a mixed-language designation. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "dictamina-codice-fitalia",
+      "title": "I dictamina del Codice Fitalia",
+      "author": "",
+      "editors": [
+        "Pietro Colletta, Fulvio Delle Donne, Benoît Grévin"
+      ],
+      "doi": "10.5281/zenodo.25509758",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=dictamina-codice-fitalia&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/dictamina-codice-fitalia",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 2036663,
+      "source_sha256": "d005ffb1a7f2cd952f63bf017796524e52ce5780719965c48974784f92188e81",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "apparato": 1,
+        "fonti": 1,
+        "commento": 1
+      },
+      "decision": "hold",
+      "review_note": "Reproduces modern printed volume; underlying publisher rights not independently confirmed."
+    },
+    {
+      "id": "domenico-di-gravina-chronicon",
+      "title": "Chronicon",
+      "author": "Domenico di Gravina",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509744",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=domenico-di-gravina-chronicon&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/domenico-di-gravina-chronicon",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 1784511,
+      "source_sha256": "17d339a299b366c064ebfdfc8e2de314fd30edc9edb130f664718393e12cce28",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "apparato": 1
+      },
+      "decision": "hold",
+      "review_note": "Reproduces modern SISMEL printed edition; underlying publisher rights not independently confirmed."
+    },
+    {
+      "id": "erchemperto-historia-langobardorum-beneventanorum",
+      "title": "Historia Langobardorum Beneventanorum",
+      "author": "Erchempert",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=erchemperto-historia-langobardorum-beneventanorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/erchemperto-historia-langobardorum-beneventanorum",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 159344,
+      "source_sha256": "5be326b4d50991233c17156af85fd9e75583271656b97a6306b97ec0dd1e3c18",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "erchempert",
+      "reader_author": "Erchempert",
+      "work": "historia-langobardorum-beneventanorum",
+      "reference_id": "openmgh.bsb00000858",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/various-authors/works/openmgh-bsb00000858/openmgh/la-tei.xml",
+      "reference_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+      "comparison": {
+        "mgh_sha256": "9211cd50fa04ee1302a47bc4b9a3b5b7c7a5f283272074702229df1c0b231d16",
+        "textor_sha256": "5be326b4d50991233c17156af85fd9e75583271656b97a6306b97ec0dd1e3c18",
+        "mgh_page_count": 552,
+        "textor_page_count": 32,
+        "mgh_only_pages": 520,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 199608,
+        "textor_total_tokens": 12285,
+        "mgh_tokens": 12292,
+        "textor_tokens": 12285,
+        "compared_pages": 32,
+        "identical_pages": 20,
+        "equal_tokens": 12278,
+        "mgh_changed_tokens": 14,
+        "textor_changed_tokens": 7,
+        "changed_spans": 14,
+        "mgh_markup": {
+          "body": 1,
+          "div": 154,
+          "ab": 138,
+          "pb": 552,
+          "lb": 19420,
+          "w": 5722,
+          "hi": 87,
+          "cb": 71,
+          "anchor": 71
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 82,
+          "pb": 32,
+          "head": 1,
+          "ab": 2,
+          "p": 82,
+          "placeName": 237,
+          "persName": 64,
+          "seg": 122,
+          "orgName": 81,
+          "date": 3,
+          "hi": 1
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.886% matched page-anchored tokens; 82 paragraph elements (openMGH 0). 32-page component in a collected openMGH reference volume, not the full volume. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "grassis-oratio",
+      "title": "Oratio panigerica dicta domino Alfonso",
+      "author": "Angelo de Grassis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463771",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=grassis-oratio&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/grassis-oratio",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 350214,
+      "source_sha256": "73bda69ea9653f349598a1b1e6c59bf4e4b0239265d49542115ec3f1637a263e",
+      "roles": {
+        "pagina": 4,
+        "testo": 1,
+        "traduzione": 1,
+        "fonti": 1,
+        "commento": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "angelo-de-grassis",
+      "reader_author": "Angelo de Grassis",
+      "work": "oratio-panigerica",
+      "review_note": "Critical text on the manuscript with authorial emendations, editor Fulvio Delle Donne; the introduction describes the previously unpublished oration and the editor’s textual method. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "gualtiero-burley-liber-de-vita-et-moribus-philosophorum",
+      "title": "Liber de vita et moribus philosophorum",
+      "author": "Gualtiero Burley",
+      "editors": [
+        "Hermann Knust"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=gualtiero-burley-liber-de-vita-et-moribus-philosophorum&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/gualtiero-burley-liber-de-vita-et-moribus-philosophorum",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 404331,
+      "source_sha256": "4509dfad435d7d5da952631a548061e43c1feaa888b369d2cc9686377b3fa51b",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "1886 Knust edition, OCR/Tesseract; confirm exact upstream scan/OCR grant and independent accuracy."
+    },
+    {
+      "id": "historia-sicula",
+      "title": "Historia Sicula",
+      "author": "Anonimo Vaticano",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24984582",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=historia-sicula&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/historia-sicula",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 735134,
+      "source_sha256": "ab7d8cdc2ce94676784244f4745053b30f10e22b8f022433afb93d8e5a18404a",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "commento": 1
+      },
+      "decision": "hold",
+      "review_note": "Converted from 2024 SISMEL print edition; underlying publisher rights not independently confirmed."
+    },
+    {
+      "id": "maione-bari-expositio-orationis-dominice",
+      "title": "Expositio orationis dominice",
+      "author": "Maione di Bari",
+      "editors": [
+        "Valeria De Fraja"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=maione-bari-expositio-orationis-dominice&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/maione-bari-expositio-orationis-dominice",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 150145,
+      "source_sha256": "afe37e16134c190403cecb95aa133793c6eca7f350f1f8dc5249519ba5b2516a",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "2015 De Fraja printed edition, OCR; publisher rights unresolved."
+    },
+    {
+      "id": "mattia-di-neuenburg-chronica",
+      "title": "Chronica",
+      "author": "Matthias Neoburgensis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=mattia-di-neuenburg-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/mattia-di-neuenburg-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 4
+      },
+      "provenance_flags": [
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 951591,
+      "source_sha256": "19e8e9398d7bb7e11a89b2f56784f4237cc1f53cec91c77910f064c242b06d05",
+      "roles": {
+        "pagina": 3,
+        "testo": 4
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "matthias-of-neuenburg",
+      "reader_author": "Matthias of Neuenburg",
+      "work": "openmgh-bsb00000944",
+      "reference_id": "openmgh.bsb00000944",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/matthias-of-neuenburg/works/openmgh-bsb00000944/openmgh/la-tei.xml",
+      "reference_sha256": "9a81771dd99bdc7d56b883a296269515b46155e77171fea452a0b24bce8415e9",
+      "comparison": {
+        "mgh_sha256": "9a81771dd99bdc7d56b883a296269515b46155e77171fea452a0b24bce8415e9",
+        "textor_sha256": "19e8e9398d7bb7e11a89b2f56784f4237cc1f53cec91c77910f064c242b06d05",
+        "mgh_page_count": 554,
+        "textor_page_count": 554,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 86383,
+        "textor_total_tokens": 86299,
+        "mgh_tokens": 86383,
+        "textor_tokens": 86299,
+        "compared_pages": 554,
+        "identical_pages": 396,
+        "equal_tokens": 86215,
+        "mgh_changed_tokens": 168,
+        "textor_changed_tokens": 84,
+        "changed_spans": 168,
+        "mgh_markup": {
+          "body": 1,
+          "div": 153,
+          "ab": 151,
+          "pb": 554,
+          "lb": 11184,
+          "w": 4630,
+          "hi": 387
+        },
+        "textor_markup": {
+          "body": 4,
+          "div": 151,
+          "ab": 7,
+          "pb": 554,
+          "head": 7,
+          "p": 565,
+          "persName": 2175,
+          "seg": 480,
+          "placeName": 941,
+          "orgName": 889,
+          "hi": 380,
+          "date": 108
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.806% matched page-anchored tokens; 565 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Four source reading tracks. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "ottone-frisinga-chronica",
+      "title": "Chronica sive Historia de duabus civitatibus",
+      "author": "Otto I Frisingensis episcopus",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ottone-frisinga-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ottone-frisinga-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 1454046,
+      "source_sha256": "af244a4d92236b41b7239061c9cc7e76762ba4a1f49d3e65aa32d8c18d6ad49d",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "otto-of-freising",
+      "reader_author": "Otto of Freising",
+      "work": "openmgh-bsb00000746",
+      "reference_id": "openmgh.bsb00000746",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/otto-of-freising/works/openmgh-bsb00000746/openmgh/la-tei.xml",
+      "reference_sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7",
+      "comparison": {
+        "mgh_sha256": "c4ebe9c3917896a27c02c6a2ee46297d22666ddb08ec5d4498ad749ad964a2a7",
+        "textor_sha256": "af244a4d92236b41b7239061c9cc7e76762ba4a1f49d3e65aa32d8c18d6ad49d",
+        "mgh_page_count": 492,
+        "textor_page_count": 492,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 107815,
+        "textor_total_tokens": 107706,
+        "mgh_tokens": 107815,
+        "textor_tokens": 107706,
+        "compared_pages": 492,
+        "equal_tokens": 107593,
+        "mgh_changed_tokens": 222,
+        "textor_changed_tokens": 113,
+        "changed_spans": 212,
+        "identical_pages": 308,
+        "mgh_markup": {
+          "body": 1,
+          "div": 45,
+          "ab": 35,
+          "pb": 492,
+          "lb": 15040,
+          "w": 7042,
+          "hi": 3560,
+          "cb": 38,
+          "anchor": 38
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 325,
+          "p": 1190,
+          "pb": 492,
+          "persName": 3265,
+          "placeName": 1813,
+          "hi": 2075,
+          "seg": 1309,
+          "orgName": 1123,
+          "head": 24,
+          "ab": 13,
+          "name": 9,
+          "lg": 64,
+          "l": 221,
+          "date": 109,
+          "foreign": 13
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.794% matched page-anchored tokens; 1190 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "ottone-san-biagio-chronica",
+      "title": "Chronica",
+      "author": "Otto de Sancto Blasio abbas",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ottone-san-biagio-chronica&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ottone-san-biagio-chronica",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 337873,
+      "source_sha256": "daae191516b899b6d809bb526853c740f3816c2ed9215452caf7efd695cf3f64",
+      "roles": {
+        "pagina": 3,
+        "testo": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "same-base-annotated",
+      "author_id": "otto-of-st-blasien",
+      "reader_author": "Otto of St. Blasien",
+      "work": "openmgh-bsb00000702",
+      "reference_id": "openmgh.bsb00000702",
+      "reference_revision": "e6c5dbef2dc885a0c6ec7813aecfd86548ace6d3",
+      "reference_path": "authors/otto-of-st-blasien/works/openmgh-bsb00000702/openmgh/la-tei.xml",
+      "reference_sha256": "20ef59f39fc289d800b27993975732b835c01133a51569fb3f8353baf5e9e52f",
+      "comparison": {
+        "mgh_sha256": "20ef59f39fc289d800b27993975732b835c01133a51569fb3f8353baf5e9e52f",
+        "textor_sha256": "daae191516b899b6d809bb526853c740f3816c2ed9215452caf7efd695cf3f64",
+        "mgh_page_count": 105,
+        "textor_page_count": 105,
+        "mgh_only_pages": 0,
+        "textor_only_pages": 0,
+        "mgh_total_tokens": 20962,
+        "textor_total_tokens": 20943,
+        "mgh_tokens": 20962,
+        "textor_tokens": 20943,
+        "compared_pages": 105,
+        "identical_pages": 70,
+        "equal_tokens": 20924,
+        "mgh_changed_tokens": 38,
+        "textor_changed_tokens": 19,
+        "changed_spans": 38,
+        "mgh_markup": {
+          "body": 1,
+          "div": 5,
+          "ab": 3,
+          "pb": 105,
+          "lb": 2973,
+          "hi": 117,
+          "w": 1692
+        },
+        "textor_markup": {
+          "body": 1,
+          "div": 54,
+          "pb": 105,
+          "head": 2,
+          "p": 146,
+          "persName": 549,
+          "placeName": 487,
+          "orgName": 169,
+          "seg": 241,
+          "date": 60,
+          "hi": 81,
+          "ab": 2,
+          "lg": 6,
+          "l": 33
+        }
+      },
+      "review_note": "Same openMGH base expressly identified in archived Textor introduction; CC BY 4.0 base and explicit CC BY-NC-SA 4.0 derivative grant. 99.819% matched page-anchored tokens; 146 paragraph elements (openMGH 0). All same-reference pages are represented in this original-language reading. Richer reading and entity markup, not demonstrably higher textual accuracy. Source warns of AI-assisted analyses and possible OCR errors. Keep Tier A original."
+    },
+    {
+      "id": "panormita-dicta",
+      "title": "Alfonsi regis dicta aut facta memoratu digna",
+      "author": "Antonio Panormita",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463805",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=panormita-dicta&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/panormita-dicta",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 5
+      },
+      "provenance_flags": [],
+      "source_bytes": 743154,
+      "source_sha256": "f036d8c3797df41831afaf77e0e4c20c46cf6ee43a517f32c169fc7565bf787d",
+      "roles": {
+        "pagina": 3,
+        "testo": 5,
+        "traduzione": 5
+      },
+      "decision": "hold",
+      "review_note": "Existing published first batch; no second derivative."
+    },
+    {
+      "id": "paolino-veneto-compendium",
+      "title": "Compendium",
+      "author": "Paulinus Minorita",
+      "editors": [
+        "Teresa Potenza"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=paolino-veneto-compendium&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/paolino-veneto-compendium",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 670882,
+      "source_sha256": "def58ffd29329d4e393f18d2eee97734933ef6692f991035dbd4526b660fc801",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "fonti": 1
+      },
+      "decision": "hold",
+      "review_note": "In-progress doctoral edition with explicit lacunae and uncertain readings; hold for high-quality priority."
+    },
+    {
+      "id": "patrizi-de-gerendo-magistratu",
+      "title": "De gerendo magistratu",
+      "author": "Francesco Patrizi",
+      "editors": [
+        "Giovanni De Vita"
+      ],
+      "doi": "10.5281/zenodo.24463842",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=patrizi-de-gerendo-magistratu&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/patrizi-de-gerendo-magistratu",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 297487,
+      "source_sha256": "25d10ed8fe84b6bfad9ac551d9174fc4ba795718b84cec1dba178c0f82355087",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "traduzione": 1
+      },
+      "decision": "publish-tier-b",
+      "kind": "independent-critical",
+      "author_id": "francesco-patrizi",
+      "reader_author": "Francesco Patrizi of Siena",
+      "work": "de-gerendo-magistratu",
+      "review_note": "Previously unedited text; Giovanni De Vita establishes the reading through his own manuscript collation. Explicit per-edition CC BY-NC-SA 4.0 grant; no separate translations or analytical commentary included. Not independently collated against all witnesses."
+    },
+    {
+      "id": "piccolomini-de-viris-illustribus",
+      "title": "De viris illustribus",
+      "author": "Pius II papa",
+      "editors": [
+        "Martina Pavoni"
+      ],
+      "doi": "10.5281/zenodo.25013587",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=piccolomini-de-viris-illustribus&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/piccolomini-de-viris-illustribus",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM"
+      ],
+      "source_bytes": 467942,
+      "source_sha256": "c5a2b8087154f2228ace29ed5df0b5ae60ed3dfcd9b4ce770e8611345169e002",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Direct ALIM 2018 encoding; verify exact underlying edition rights."
+    },
+    {
+      "id": "pier-della-vigna-epistole",
+      "title": "Epistole in 5 libri",
+      "author": "Petrus de Vinea",
+      "editors": [
+        "Debora Riso"
+      ],
+      "doi": "10.5281/zenodo.25013513",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pier-della-vigna-epistole&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pier-della-vigna-epistole",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 2429772,
+      "source_sha256": "4f5aa12e8075c2c2202c84e7cdb5dc3e69dac5eb2ea1cb27dd5793a08aaac347",
+      "roles": {
+        "pagina": 4,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Named editor derives from doctoral thesis and published prize edition; some readings cite other digital resources. Verify print and incorporated material rights."
+    },
+    {
+      "id": "poggio-bracciolini-historia-disceptativa-convivalis",
+      "title": "Historia disceptativa tripartita convivalis",
+      "author": "Poggius Bracciolinus",
+      "editors": [
+        "Fulvio Delle Donne, Teodosio Armignacco, Gian Galeazzo Visconti"
+      ],
+      "doi": "10.5281/zenodo.25509753",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=poggio-bracciolini-historia-disceptativa-convivalis&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/poggio-bracciolini-historia-disceptativa-convivalis",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 407625,
+      "source_sha256": "51f78d289f60000e3067d84641e1d46a0df7594f9c2ad8515dd23b3473ace719",
+      "roles": {
+        "pagina": 2,
+        "testo": 1,
+        "traduzione": 1,
+        "apparato": 1,
+        "fonti": 1
+      },
+      "decision": "hold",
+      "review_note": "Reproduces modern printed critical edition; underlying publisher rights not independently confirmed."
+    },
+    {
+      "id": "pseudo-iamsilla-historia",
+      "title": "Historia",
+      "author": "Pseudo Iamsilla",
+      "editors": [
+        "Teofilo De Angelis"
+      ],
+      "doi": "10.5281/zenodo.24463846",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=pseudo-iamsilla-historia&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/pseudo-iamsilla-historia",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 1481729,
+      "source_sha256": "264d9a52613e7c8167ce7e855da8fe1909db723922ecf71d146316dfe9f498f7",
+      "roles": {
+        "pagina": 2,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Introduction describes Muratori and ongoing critical work, but exact reading/base and completeness require review."
+    },
+    {
+      "id": "ranulphus-higden-ars-componendi-sermones",
+      "title": "Ars componendi sermones",
+      "author": "Ranulphus Higden",
+      "editors": [
+        "Margaret Jennings"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=ranulphus-higden-ars-componendi-sermones&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/ranulphus-higden-ars-componendi-sermones",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 314671,
+      "source_sha256": "7e4dd6403bdf1fe1c7026c25fe822c100e8ecc1c48da2066ff4bf0a2250668ed",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "Modern Jennings edition, OCR; publisher rights unresolved."
+    },
+    {
+      "id": "rockinger-simon-notabilia-super-summa-de-arte-dictandi",
+      "title": "Notabilia magistri Symonis super summa de arte dictandi",
+      "author": "Simon magister",
+      "editors": [
+        "Ludwig Rockinger"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=rockinger-simon-notabilia-super-summa-de-arte-dictandi&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/rockinger-simon-notabilia-super-summa-de-arte-dictandi",
+      "licence": "CC BY-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "OCR",
+        "Tesseract"
+      ],
+      "source_bytes": 28091,
+      "source_sha256": "84325951045eb5019e8e5e22983779d856d9d71de18cd01226c8f6419a5abf63",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "1864 Rockinger excerpt collection, OCR/Tesseract; exact source grant and fragment coverage still under review."
+    },
+    {
+      "id": "shabbatai-donnolo-sefer-hakhmoni",
+      "title": "Sefer Ḥakhmoni",
+      "author": "Shabbatai Donnolo",
+      "editors": [
+        "Piergabriele Mancuso"
+      ],
+      "doi": "",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=shabbatai-donnolo-sefer-hakhmoni&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/shabbatai-donnolo-sefer-hakhmoni",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "he": 1
+      },
+      "provenance_flags": [
+        "OCR"
+      ],
+      "source_bytes": 580800,
+      "source_sha256": "297c1ba2a9ef53ddfc73e47877d1d688eec1aa32e5c1ba7e71f0e01afcb027fb",
+      "roles": {
+        "pagina": 1,
+        "testo": 1
+      },
+      "decision": "hold",
+      "review_note": "2009 Mancuso printed Hebrew edition and apparatus; publisher rights unresolved."
+    },
+    {
+      "id": "silloge-epistolare-ms-paris-lat-8567",
+      "title": "Una silloge epistolare della seconda metà del XIII secolo",
+      "author": "",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.25509770",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=silloge-epistolare-ms-paris-lat-8567&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/silloge-epistolare-ms-paris-lat-8567",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [
+        "ALIM",
+        "riconoscimento ottico"
+      ],
+      "source_bytes": 917997,
+      "source_sha256": "9301fc44a7dad42f3bcd678ea0524da1f214766761fcecceed0318368cdd1dee",
+      "roles": {
+        "pagina": 1,
+        "testo": 1,
+        "apparato": 1,
+        "commento": 1
+      },
+      "decision": "hold",
+      "review_note": "ALIM and OCR provenance flags; prior printed edition rights and reading quality need review."
+    },
+    {
+      "id": "stefaneschi-coronatione",
+      "title": "De Bonifatii pape VIII consecratione et coronatione",
+      "author": "Iacobus Caietanus de Stephanescis",
+      "editors": [
+        "Fulvio Delle Donne"
+      ],
+      "doi": "10.5281/zenodo.24463884",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=stefaneschi-coronatione&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/stefaneschi-coronatione",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 255308,
+      "source_sha256": "8e24122f4d98ccd08258a4e44a312d549fcc4c7d3826e7405438f572b7952c9f",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "traduzione": 1
+      },
+      "decision": "hold",
+      "review_note": "Catalogues as ALIM source; independently verify exact prior digital grant and relation to new edition."
+    },
+    {
+      "id": "vico-orationes",
+      "title": "Orationes inaugurales",
+      "author": "Ioannes Baptista a Vico",
+      "editors": [
+        "Maria Luisa Colangelo"
+      ],
+      "doi": "10.5281/zenodo.24471063",
+      "source_url": "https://www.cesura.info/textor/sito.php?e=vico-orationes&data=tei&lang=en",
+      "edition_url": "https://www.cesura.info/textor/vico-orationes",
+      "licence": "CC BY-NC-SA 4.0",
+      "rights_uri": "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+      "language_counts": {
+        "la": 1
+      },
+      "provenance_flags": [],
+      "source_bytes": 472439,
+      "source_sha256": "d967e778bbbf604924e4c3167126268c7c34fca3da3d725027a9316640444b2a",
+      "roles": {
+        "pagina": 3,
+        "testo": 1,
+        "fonti": 1
+      },
+      "decision": "hold",
+      "review_note": "Previous 2020 BUP digital edition and 2013 Visconti critical reference; upstream rights need checking."
+    }
+  ]
+}

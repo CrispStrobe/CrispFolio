@@ -1,0 +1,733 @@
+{
+  "schema": 1,
+  "source": "https://www.graeco-arabic-studies.org/texts",
+  "licence": "CC-BY-SA-4.0",
+  "tier": "B",
+  "works": [
+    {
+      "author_id": "ibn-al-nadim",
+      "author_name": "Ibn al-Nadīm",
+      "work_id": "al-fihrist",
+      "work_title": "Kitāb al-Fihrist",
+      "source_id": "dcgas-2025-ibnalnadim-fihrist-orig-ar1",
+      "title": "Kitāb al-Fihrist (Flügel, 1871)",
+      "scope": "Flügel, vol. 1 pp. 2–360; spot-checked and corrected. The transcript deliberately removed vocalization and shadda; sparse residual marks are not gold.",
+      "metadata": {
+        "name": "ibnalnadim_fihrist-orig-ar1.xml",
+        "bytes": 1243773,
+        "sha256": "23f6fcf7ece5f3292bf70b9730e4d33acf5eb2772b01085726c93a3cc0d1f791",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Kitāb al-fihrist"
+          }
+        ],
+        "author": "Ibn al-Nadīm",
+        "editor": "Gustav Flügel",
+        "bibliography": "Kitâb al-Fihrist Ibn al-Nadīm Gustav Flügel Verlag von F. C. W. Vogel Leipzig 1 2-360 1871-1872",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript spot-checked and corrected. Printed edition: occasional vocalisation; occasional tašdīd; tanwīn alif unmarked; final yāʾ undotted; hamzah inconsistently marked. Transcript: removed vocalisation and tašdīd. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 117151,
+          "marked_words": 220
+        }
+      }
+    },
+    {
+      "author_id": "aristotle",
+      "author_name": "Aristotle",
+      "work_id": "apo",
+      "work_title": "Posterior Analytics",
+      "source_id": "dcgas-2025-arist-analytpost-transl-ar1",
+      "title": "Kitāb al-Burhān (Arabic)",
+      "scope": "Badawī 1949, pp. 309–465; distinct transcription of the Arabic work also represented by ALCorpus.",
+      "metadata": {
+        "name": "arist_analytpost-transl-ar1.xml",
+        "bytes": 286904,
+        "sha256": "14860ef6750f09c1cf5bd6f8cc1a2c22a60303c95230080703a0a973480593f0",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Analytica posteriora"
+          },
+          {
+            "lang": "gr",
+            "title": "Ἀναλυτικὰ ὕστερα"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb Anūlūṭīqā al-awāḫir ay kitāb al-burhān"
+          }
+        ],
+        "author": "Aristotle",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "Manṭiq Arisṭū: al-ǧuzʾ al-ṯānī Aristotle ʿAbd al-Raḥmān Badawī Maṭbaʿat Dār al-kutub al-miṣrīyah Cairo 309-465 1949 Dirāsāt islāmīyah 7 2 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 1 182-257 1837 P Paris Bibliothèque Nationale arabe 2346 fol. 192r-241r",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd partially marked; hamzah mostly marked; tanwīn alif marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 27263,
+          "marked_words": 5380
+        }
+      }
+    },
+    {
+      "author_id": "aristotle",
+      "author_name": "Aristotle",
+      "work_id": "apr",
+      "work_title": "Prior Analytics",
+      "source_id": "dcgas-2025-arist-analytpriora-transl-ar1",
+      "title": "Kitāb Anūlūṭīqā al-ūlā",
+      "scope": "Badawī 1948, pp. 103–306; Arabic translation.",
+      "metadata": {
+        "name": "arist_analytpriora-transl-ar1.xml",
+        "bytes": 366454,
+        "sha256": "0ef83b0306a61c27bf595223f36bb5515e36137f384ec1b7271a7f119e85e681",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Analytica priora"
+          },
+          {
+            "lang": "gr",
+            "title": "Ἀναλυτικὰ πρότερα"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb Anūlūṭīqā al-ūlā"
+          }
+        ],
+        "author": "Aristotle",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "Manṭiq Arisṭū: al-ǧuzʾ al-awwal Aristotle ʿAbd al-Raḥmān Badawī Maṭbaʿat Dār al-kutub al-miṣrīyah Cairo 103-306 1948 Dirāsāt islāmīyah 7 1 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 1 61-181 1837",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript spot-checked and corrected. Printed edition: occasional vocalisation; occasional tašdīd; tanwīn alif unmarked; final yāʾ undotted. Transcript: removed vocalisation and tašdīd. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 37003,
+          "marked_words": 346
+        }
+      }
+    },
+    {
+      "author_id": "aristotle",
+      "author_name": "Aristotle",
+      "work_id": "da",
+      "work_title": "De Anima",
+      "source_id": "dcgas-2025-arist-deanima-transl-ar1",
+      "title": "Kitāb fī l-nafs",
+      "scope": "Badawī 1954, pp. 3–88; Arabic translation.",
+      "metadata": {
+        "name": "arist_deanima-transl-ar1.xml",
+        "bytes": 219335,
+        "sha256": "2260479503b056dba3cb81bd51cac4ac0a83d9126e19dba96141852f51e1c94d",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "De anima"
+          },
+          {
+            "lang": "gr",
+            "title": "Περὶ ψυχῆς"
+          },
+          {
+            "lang": "ar",
+            "title": "Kitāb fī l-nafs"
+          }
+        ],
+        "author": "Aristotle",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "Arisṭūṭālīs fi l-nafs. al-Ārāʾ al-ṭabīʿīyah al-mansūb ilā Flūṭarḫas. al-Ḥāss wa-l-maḥsūs li-Ibn Rušd. al-Nabāt al-mansūb ilā Arisṭūṭālīs ʿAbd al-Raḥmān Badawī Maktabat al-nahḍah al-miṣrīyah Cairo 3-88 1954 Dirāsāt islāmīyah 16 Aristotelis Opera Aristotle Immanuel Bekker Oxford University Press Oxford 3 158-242 1837",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript spot-checked and corrected. Printed edition: occasional vocalisation; occasional tašdīd; tanwīn alif marked; final yāʾ undotted. Transcript: removed vocalisation and tašdīd. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 21167,
+          "marked_words": 611
+        }
+      }
+    },
+    {
+      "author_id": "al-farabi",
+      "author_name": "al-Fārābī",
+      "work_id": "qawanin-sinaat-al-shuara",
+      "work_title": "Risālah fī qawānīn ṣināʿat al-šuʿarāʾ",
+      "source_id": "dcgas-2025-farabi-arist-poetica-comm-qawanin-ar1",
+      "title": "Risālah fī qawānīn ṣināʿat al-šuʿarāʾ",
+      "scope": "Badawī 1953, pp. 149–158; the edition header lacks titleStmt author but identifies al-Fārābī in the bibliography. Original unnamespaced TEI retained.",
+      "metadata": {
+        "name": "farabi_arist_poetica-comm_qawanin-ar1.xml",
+        "bytes": 23034,
+        "sha256": "76f3ad112786b731ffda81d17b179ed8168a20f2790b197af4f030f8093b5128",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Risālah fī qawānīn ṣināʿat al-šuʿarāʾ"
+          }
+        ],
+        "author": "",
+        "editor": "",
+        "bibliography": "Arisṭūṭālīs: Fann al-šiʿr, maʿa l-tarǧamah al-ʿarabīyah al-qadīmah wa-šurūḥ al-Fārābī wa-bn Sīnā wa-bn Rušd al-Fārābī ʿAbd al-Raḥmān Badawī Maktabat al-nahḍah al-miṣrīyah Cairo 149-158 1953 Dirāsāt islāmīyah 8 I London British Library India Office Islamic 3832 fol. 42v–45r",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 1739,
+          "marked_words": 281
+        }
+      }
+    },
+    {
+      "author_id": "alcorpus-aver-abb8dae7bb",
+      "author_name": "Ibn Rušd",
+      "work_id": "talkhis-al-hass-wa-l-mahsus",
+      "work_title": "Middle Commentary on De sensu",
+      "source_id": "dcgas-2025-ibnrushd-arist-desensuetsensib-comm-talkhis-ar1",
+      "title": "Talḫīṣ kitāb al-ḥāss wa-l-maḥsūs",
+      "scope": "Badawī 1954, pp. 191–293; Arabic commentary, not the Aristotelian source.",
+      "metadata": {
+        "name": "ibnrushd_arist_desensuetsensib-comm_talkhis-ar1.xml",
+        "bytes": 152050,
+        "sha256": "ab7f2062bba8b99ff6882e1fb3b3c27cab2aeb38ccaccbb2fa1d2e21d5c382f2",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Kitāb al-ḥāss wa-l-maḥsūs li-Arisṭū talḫīṣ Ibn Rušd"
+          }
+        ],
+        "author": "Ibn Rušd",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "Arisṭūṭālīs fi l-nafs. Al-Ārāʾ al-ṭabīʿīyah al-mansūb ilā Flūṭarḫas. Al-Ḥāss wa-l-maḥsūs li-Ibn Rušd. Al-Nabāt al-mansūb ilā Arisṭūṭālīs ʿAbd al-Raḥmān Badawī Maktabat al-nahḍah al-miṣrīyah Cairo 191-293 1954 Dirāsāt islāmīyah 16 Y Istanbul Süleymaniye Yeni Cami 1179 fol. 53r–95v",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd unmarked; hamzah mostly marked; tanwīn alif marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 13457,
+          "marked_words": 2709
+        }
+      }
+    },
+    {
+      "author_id": "hunayn-ibn-ishaq",
+      "author_name": "Ḥunayn ibn Isḥāq",
+      "work_id": "risala-galen-translations",
+      "work_title": "Al-Risālah on Galen translations",
+      "source_id": "dcgas-2025-hunayn-risalah-orig-ar1",
+      "title": "Al-Risālah",
+      "scope": "Bergsträsser 1925, Arabic pp. 1–53; historical bibliography of Galenic translations.",
+      "metadata": {
+        "name": "hunayn_risalah-orig-ar1.xml",
+        "bytes": 132745,
+        "sha256": "865f4f1c16cea5dfcf0a1867d6a60f7a543f93e68309df256df0741a12232246",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "al-Risālah"
+          }
+        ],
+        "author": "Ḥunayn ibn Isḥāq",
+        "editor": "Gotthelf Bergsträßer",
+        "bibliography": "Ḥunain ibn Isḥāq über die syrischen und arabischen Galen-Übersetzungen Ḥunayn ibn Isḥāq Gotthelf Bergsträßer Deutsche morgenländische Gesellschaft Leipzig 1-53 [Ar.] 1925 Abhandlungen für die Kunde des Morgenlandes 17 2 A Istanbul Süleymaniye Ayasofya 3631 fol. 2v–27r",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation but partial marking of tašdīd; hamzah marked; tanwīn alif unmarked; final yāʾ undotted. Transcript: added missing tašdīd, tanwīn alif and dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 11364,
+          "marked_words": 1815
+        }
+      }
+    },
+    {
+      "author_id": "hunayn-ibn-ishaq",
+      "author_name": "Ḥunayn ibn Isḥāq",
+      "work_id": "kutub-lam-yadhkurha-galinus",
+      "work_title": "Books Galen did not mention",
+      "source_id": "dcgas-2025-hunayn-kutublamyadhkur-orig-ar1",
+      "title": "Maqālah fī ḏikr al-kutub allatī lam yaḏkurhā Ǧālīnūs",
+      "scope": "Bergsträsser 1932, pp. 84–91; companion bibliographical text.",
+      "metadata": {
+        "name": "hunayn_kutublamyadhkur-orig-ar1.xml",
+        "bytes": 15261,
+        "sha256": "f9101e8171d80e9330ec2441a5a6e23517ef4dbdf843af46cd6b4c1491cf2328",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Maqālah fī ḏikr al-kutub allatī lam yaḏkurhā Ǧālīnūs fī fihrist kutubihī"
+          }
+        ],
+        "author": "Ḥunayn ibn Isḥāq",
+        "editor": "Gotthelf Bergsträßer",
+        "bibliography": "Neue Materialien zu Ḥunain ibn Isḥāq's Galen-Bibliographie Ḥunayn ibn Isḥāq Gotthelf Bergsträßer Deutsche morgenländische Gesellschaft Leipzig 84-91 1932 Abhandlungen für die Kunde des Morgenlandes 19 2 B Istanbul Süleymaniye Ayasofya 3590 fol. 34r–37r",
+        "contributors": [
+          {
+            "role": "transcription, correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd unmarked; hamzah unmarked; tanwīn alif unmarked; final yāʾ undotted. Transcript: added missing tašdīd, hamzah, tanwīn alif and dotting of final yāʾ. Punctuation added (full stop; colon; semicolon).",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 995,
+          "marked_words": 124
+        }
+      }
+    },
+    {
+      "author_id": "hunayn-ibn-ishaq",
+      "author_name": "Ḥunayn ibn Isḥāq",
+      "work_id": "jawami-al-tadbir-al-mulattif",
+      "work_title": "Summary of Galen on the Thinning Diet",
+      "source_id": "dcgas-2025-hunayn-gal-devictuatt-summ-jawami-ar1",
+      "title": "Ǧawāmiʿ maqālat Ǧālīnūs fī l-tadbīr al-mulaṭṭif",
+      "scope": "Previously unedited manuscript witness, transcribed and collated by Uwe Vagelpohl; distinct from a critical printed edition.",
+      "metadata": {
+        "name": "hunayn_gal_devictuatt-summ_jawami-ar1.xml",
+        "bytes": 80783,
+        "sha256": "de1b553bd63c059cb00924065754dd2cddb616b23d6e760d7f44755d89943b56",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Ǧawāmiʿ maqālat Ǧālīnūs fī l-tadbīr al-mulaṭṭif"
+          }
+        ],
+        "author": "Ḥunayn ibn Isḥāq",
+        "editor": "",
+        "bibliography": "Istanbul Süleymaniye Ayasofya 3631 fol. 110v-115r annotator of A, same hand Oxford Bodleian Marsh 663 p. 265-271",
+        "contributors": [
+          {
+            "role": "transcription, normalisation, correction, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Orthography normalised. Punctuation added.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 2196,
+          "marked_words": 485
+        }
+      }
+    },
+    {
+      "author_id": "ibn-suwar",
+      "author_name": "Ibn Suwār",
+      "work_id": "taliqat-isagoge",
+      "work_title": "Commentary notes on Isagoge",
+      "source_id": "dcgas-2025-ibnsuwar-porph-isagoge-comm-taliqat-ar1",
+      "title": "Taʿlīqāt on Porphyry’s Isagoge",
+      "scope": "Al-Ahwānī 1952, pp. 95–112; Arabic commentary.",
+      "metadata": {
+        "name": "ibnsuwar_porph_isagoge-comm_taliqat-ar1.xml",
+        "bytes": 46107,
+        "sha256": "32b9b0eabb945d8c6da450dd2e2089dd1b39a70ef81274d99db91bb332ae20a0",
+        "titles": [
+          {
+            "lang": "ar",
+            "title": "Taʿlīqāt al-Ḥasan ibn Suwār (on Porphyry, Isagoge)"
+          }
+        ],
+        "author": "Ibn Suwār",
+        "editor": "Aḥmad Fuʾād al-Ahwānī",
+        "bibliography": "Isāġūġī li-Furfuriyūs al-Ṣūrī naql Abī ʿUṯmān al-Dimašqī Porphyry Aḥmad Fuʾād al-Ahwānī Dār iḥyāʾ al-kutub al-ʿarabīyah Cairo 95-112 1952 P Paris Bibliothèque Nationale arabe 2346 fol. 147v-162r",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: no vocalisation; tašdīd mostly unmarked; hamzah marked; tanwīn alif marked; final yāʾ undotted. Transcript: added missing tašdīd; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 3853,
+          "marked_words": 707
+        }
+      }
+    },
+    {
+      "author_id": "porphyry",
+      "author_name": "Porphyry",
+      "work_id": "isa",
+      "work_title": "Isagoge",
+      "source_id": "dcgas-2025-porph-isagoge-transl-ar1",
+      "title": "Arabic Isagoge, witness 1",
+      "scope": "Al-Ahwānī 1952, pp. 67–94, and Badawī 1952; first Arabic translation witness according to DCGAS.",
+      "metadata": {
+        "name": "porph_isagoge-transl-ar1.xml",
+        "bytes": 65465,
+        "sha256": "7073ef95240253c2a523dc139e82438065aefb94fb5faece0284a40a918426c3",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Isagoge"
+          },
+          {
+            "lang": "gr",
+            "title": "Εἰσαγωγή"
+          },
+          {
+            "lang": "ar",
+            "title": "Mudḫal Furfuriyūs al-Ṣūrī ay Isāġūġī"
+          }
+        ],
+        "author": "Porphyry",
+        "editor": "Aḥmad Fuʾād al-Ahwānī",
+        "bibliography": "Isāġūġī li-Furfuriyūs al-Ṣūrī naql Abī ʿUṯmān al-Dimašqī Porphyry Aḥmad Fuʾād al-Ahwānī Dār iḥyāʾ al-kutub al-ʿarabīyah Cairo 67-94 1952 Manṭiq Arisṭū: al-ǧuzʾ al-ṯāliṯ Porphyry ʿAbd al-Raḥmān Badawī Maṭbaʿat Dār al-kutub al-miṣrīyah Cairo 1021-1068 1952 Dirāsāt islāmīyah 7 3 P Paris Bibliothèque Nationale arabe 2346 fol. 147r-v fol. 149r-154v fol. 148r-v fol. 161r–v fol. 155r-156v",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: little vocalisation; tašdīd partially marked; hamzah marked; tanwīn alif marked; final yāʾ undotted. Transcript: removed vocalisation; added missing tašdīd; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 5252,
+          "marked_words": 961
+        }
+      }
+    },
+    {
+      "author_id": "porphyry",
+      "author_name": "Porphyry",
+      "work_id": "isa",
+      "work_title": "Isagoge",
+      "source_id": "dcgas-2025-porph-isagoge-transl-ar2",
+      "title": "Arabic Isagoge, witness 2",
+      "scope": "Badawī 1952; second distinct Arabic translation witness according to DCGAS.",
+      "metadata": {
+        "name": "porph_isagoge-transl-ar2.xml",
+        "bytes": 67910,
+        "sha256": "711607a8e0a557a6b71e8ccb139eaf54daafe44db414534cab280a417ceab6a4",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Isagoge"
+          },
+          {
+            "lang": "gr",
+            "title": "Εἰσαγωγή"
+          },
+          {
+            "lang": "ar",
+            "title": "Mudḫal Furfuriyūs al-Ṣūrī ay Isāġūġī"
+          }
+        ],
+        "author": "Porphyry",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "Manṭiq Arisṭū: al-ǧuzʾ al-ṯāliṯ Porphyry ʿAbd al-Raḥmān Badawī Maṭbaʿat Dār al-kutub al-miṣrīyah Cairo 1021-1068 1952 Dirāsāt islāmīyah 7 3 P Paris Bibliothèque Nationale arabe 2346 fol. 147r-v fol. 149r-154v fol. 148r-v fol. 161r–v fol. 155r-156v",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: little vocalisation; tašdīd mostly marked; hamzah mostly marked; tanwīn alif partially marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 5409,
+          "marked_words": 1002
+        }
+      }
+    },
+    {
+      "author_id": "proclus",
+      "author_name": "Proclus",
+      "work_id": "de-aeternitate-mundi",
+      "work_title": "On the Eternity of the World",
+      "source_id": "dcgas-2025-procl-deaeternitatemundi-transl-ar1",
+      "title": "Ḥuǧaǧ Bruqlus fī qidam al-ʿālam",
+      "scope": "Badawī 1955, pp. 34–42; surviving Arabic text, not a reconstruction of the complete Greek original.",
+      "metadata": {
+        "name": "procl_deaeternitatemundi-transl-ar1.xml",
+        "bytes": 28120,
+        "sha256": "15cd9ccbc651a4dd2262a06ef48dfaab1f67a947050ebf6571e50aafedc1ebbf",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "De aeternitate mundi"
+          },
+          {
+            "lang": "gr",
+            "title": "Ὀκτωκαίδεκα ἐπιχειρήματα περὶ ἀϊδιότητος τοῦ κόσμου κατὰ τῶν Χριστιανῶν"
+          },
+          {
+            "lang": "ar",
+            "title": "Ḥuǧaǧ Bruqlus fī qidam al-ʿālam"
+          }
+        ],
+        "author": "Proclus Diadochus",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "al-Aflāṭūnīyah al-muḥdaṯah ʿind al-ʿarab ʿAbd al-Raḥmān Badawī Maktabat al-nahḍah al-miṣrīyah Cairo 34-42 1955 Dirāsāt islāmīyah 19",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: little vocalisation; tašdīd mostly marked; hamzah mostly marked; tanwīn alif partially marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 2561,
+          "marked_words": 580
+        }
+      }
+    },
+    {
+      "author_id": "proclus",
+      "author_name": "Proclus",
+      "work_id": "elementatio-theologica-proclus",
+      "work_title": "Elementatio theologica",
+      "source_id": "dcgas-2025-procl-institutiotheologica-transl-ar1",
+      "title": "Proclus Arabus (twenty sections)",
+      "scope": "Endress 1973, pp. 3–38; twenty Arabic sections, not the complete Elements of Theology.",
+      "metadata": {
+        "name": "procl_institutiotheologica-transl-ar1.xml",
+        "bytes": 54391,
+        "sha256": "238c130fad577054967cf527c490e536b8ce06c720ec62de889cd3583b169b59",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Institutio theologica"
+          },
+          {
+            "lang": "gr",
+            "title": "Στοιχείωσις θεολογική"
+          }
+        ],
+        "author": "Proclus Diadochus",
+        "editor": "Gerhard Endress",
+        "bibliography": "Proclus Arabus: Zwanzig Abschnitte aus der Institutio Theologica in arabischer Übersetzung Proclus Diadochus Gerhard Endress Orient-Institut der Deutschen Morgenländischen Gesellschaft Beirut 3-38 1973 Beiruter Texte und Studien 10",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: tašdīd marked; tanwīn alif marked; final yāʾ dotted. Transcript: added missing tašdīd. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 4650,
+          "marked_words": 1092
+        }
+      }
+    },
+    {
+      "author_id": "proclus",
+      "author_name": "Proclus",
+      "work_id": "quaestiones-naturales",
+      "work_title": "Quaestiones naturales",
+      "source_id": "dcgas-2025-procl-quaestionesnaturales-transl-ar1",
+      "title": "Masāʾil Fruqlīs fī l-ašyāʾ al-ṭabīʿīyah",
+      "scope": "Badawī 1955, pp. 43–49; Arabic witness.",
+      "metadata": {
+        "name": "procl_quaestionesnaturales-transl-ar1.xml",
+        "bytes": 21290,
+        "sha256": "092fa784208f0a2787418cb976cc069b18c944db561eaab873cca368635568fb",
+        "titles": [
+          {
+            "lang": "la",
+            "title": "Quaestiones naturales"
+          },
+          {
+            "lang": "ar",
+            "title": "Masāʾil Fruqlīs fī l-ašyāʾ al-ṭabīʿīyah"
+          }
+        ],
+        "author": "Proclus Diadochus",
+        "editor": "ʿAbd al-Raḥmān Badawī",
+        "bibliography": "al-Aflāṭūnīyah al-muḥdaṯah ʿind al-ʿarab ʿAbd al-Raḥmān Badawī Maktabat al-nahḍah al-miṣrīyah Cairo 43-49 1955 Dirāsāt islāmīyah 19",
+        "contributors": [
+          {
+            "role": "transcription",
+            "names": [
+              "Digital Divide Data"
+            ]
+          },
+          {
+            "role": "correction, normalisation, XML tagging",
+            "names": [
+              "Uwe Vagelpohl"
+            ]
+          }
+        ],
+        "editorial": "Transcript proofread and corrected. Printed edition: little vocalisation; tašdīd mostly marked; hamzah mostly marked; tanwīn alif partially marked; final yāʾ undotted. Transcript: added missing tašdīd and hamzah; added dotting of final yāʾ. Punctuation of the printed edition preserved.",
+        "licence": "CC-BY-SA-4.0",
+        "rights": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "tier": "B",
+        "coverage": {
+          "arabic_words": 1584,
+          "marked_words": 239
+        }
+      }
+    }
+  ],
+  "excluded": [
+    {
+      "name": "ibnrushd_arist_poetica-comm_talkhis-ara1.xml",
+      "reason": "No individual TEI publicationStmt/availability/licence; defer despite general site terms."
+    }
+  ]
+}

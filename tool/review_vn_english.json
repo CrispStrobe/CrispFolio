@@ -1,0 +1,291 @@
+{
+  "reader_revision": "f6bef505cf1e977965a31dbbe545a1c726bb13e1",
+  "aristotle": {
+    "aristotelis-analytica-priora": {
+      "reader_file": "authors/aristotle/works/apr/aristotle-reader/eng.json",
+      "reader_sha256": "3bbc1e857a9a59b87a9322c509181330b20b90935ca031d876aecc2ab6006489",
+      "vn_sha256": "bb5281a365aec1031456bda0b1653220b6b53f308200f2e82bda2d3e7863231a",
+      "reader_translator": "A. J. Jenkinson",
+      "reader_unique": 40994,
+      "vn_unique": 40630,
+      "shared": 2132
+    },
+    "aristotelis-de-caelo": {
+      "reader_file": "authors/aristotle/works/cael/aristotle-reader/eng.json",
+      "reader_sha256": "d7eadf5f4feadb97b8bbb8725a42280fb84074cc046bb7b28d4184b6ca3d1a90",
+      "vn_sha256": "2d390bf4a9bc341201fbb9eb1748355f88fe406e00c9ab955006b4cabf72fbfd",
+      "reader_translator": "J. L. Stocks",
+      "reader_unique": 39842,
+      "vn_unique": 39844,
+      "shared": 39832
+    },
+    "aristotelis-de-divinatione-per-somnum": {
+      "reader_file": "authors/aristotle/works/div-somn/aristotle-reader/eng.json",
+      "reader_sha256": "5dbb986eedd66f80edfdc28d36a1d793c8546f79ff512e63b4b496a50663491b",
+      "vn_sha256": "9530bce44ddd88a01c59a95fd49596fad2fefaeec62e4bb50c4041dbae2a9666",
+      "reader_translator": "J. I. Beare",
+      "reader_unique": 2056,
+      "vn_unique": 2056,
+      "shared": 2056
+    },
+    "aristotelis-de-generatione-animalium": {
+      "reader_file": "authors/aristotle/works/ga/aristotle-reader/eng.json",
+      "reader_sha256": "a30a87d2762aca25b33492147d274a6dfd5dd9b144db8d7bd6bc62c0b2021bb2",
+      "vn_sha256": "3b2f243e83953083b20a12eb33446995cc5739da9d2f7ab9c6eda0db96268e18",
+      "reader_translator": "Arthur Platt",
+      "reader_unique": 67298,
+      "vn_unique": 67308,
+      "shared": 67244
+    },
+    "aristotelis-de-generatione-et-corruptione": {
+      "reader_file": "authors/aristotle/works/gc/aristotle-reader/eng.json",
+      "reader_sha256": "69aafd52a6586b3eec5ad0a357c452289ddf8c6e33971f220eca8649e1a17d89",
+      "vn_sha256": "4c0633eebb846e82a38a5efdd9bef22ccc5affb5df8e3e0632cb8dca7e0d259e",
+      "reader_translator": "H. H. Joachim",
+      "reader_unique": 26500,
+      "vn_unique": 26500,
+      "shared": 26286
+    },
+    "aristotelis-de-insomniis": {
+      "reader_file": "authors/aristotle/works/insomn/aristotle-reader/eng.json",
+      "reader_sha256": "a5b117e10048688928427070bddde6d8b20bb0fb4ee4348fd53eb3d3b273cdb6",
+      "vn_sha256": "3cb113d68a52306ef2cf45ceeb195359b2388abaecb6c555f27819d640c8e26b",
+      "reader_translator": "J. I. Beare",
+      "reader_unique": 3959,
+      "vn_unique": 3959,
+      "shared": 3959
+    },
+    "aristotelis-de-lineis-insecabilibus": {
+      "reader_file": "authors/aristotle/works/lin/aristotle-reader/eng.json",
+      "reader_sha256": "1b87cc7deab413433af7898765ced377d585b86416e838976cbb474810294674",
+      "vn_sha256": "a41079d3d210efbae0287a02135f3ee715dc7057b8b0fed70cd3f3fd9027bd18",
+      "reader_translator": "H. H. Joachim",
+      "reader_unique": 5201,
+      "vn_unique": 5201,
+      "shared": 5201
+    },
+    "aristotelis-de-memoria": {
+      "reader_file": "authors/aristotle/works/mem/aristotle-reader/eng.json",
+      "reader_sha256": "3e5f9b3c38bbf541820c67a79b41d4b7d85d7a821dd1589a7d01e6b95a3526de",
+      "vn_sha256": "3cc132bfe9328903793a153a86a2d246e9066970e85f012aee27dd9a89c2c365",
+      "reader_translator": "J. I. Beare",
+      "reader_unique": 4788,
+      "vn_unique": 4781,
+      "shared": 4637
+    },
+    "aristotelis-de-mundo": {
+      "reader_file": "authors/aristotle/works/dm/aristotle-reader/eng.json",
+      "reader_sha256": "a20ee26b928dbed57613029e921433267d96e861138dd26de9ebb24d11b0110d",
+      "vn_sha256": "0bd0eb0617e9039837696065411797e8b42289b9ca745ec06edee7e01e99a853",
+      "reader_translator": "E. S. Forster",
+      "reader_unique": 8795,
+      "vn_unique": 8795,
+      "shared": 8795
+    },
+    "aristotelis-de-partibus-animalium": {
+      "reader_file": "authors/aristotle/works/pa/aristotle-reader/eng.json",
+      "reader_sha256": "d8c0a8cb8067cd146ccb74f56491d3a9c542a46228f9f072be4d0fe858bf6543",
+      "vn_sha256": "1b47978ba3fcc05ca765c3b1fbb772cebb680f3982138db4f7167a846566ce90",
+      "reader_translator": "William Ogle",
+      "reader_unique": 59608,
+      "vn_unique": 59607,
+      "shared": 59583
+    },
+    "aristotelis-de-plantis": {
+      "reader_file": "authors/aristotle/works/plant/aristotle-reader/eng.json",
+      "reader_sha256": "21a6dfcd660c931e7f7d74edec8274654b66e498280d91955b6ec2b533255770",
+      "vn_sha256": "9ab6adcaec066914412311f946f163072647f6bca9348f4c1d69c6b35e5e2267",
+      "reader_translator": "E. S. Forster",
+      "reader_unique": 12730,
+      "vn_unique": 12730,
+      "shared": 12718
+    },
+    "aristotelis-de-sensu": {
+      "reader_file": "authors/aristotle/works/sens/aristotle-reader/eng.json",
+      "reader_sha256": "1e3e9c41cd1c80cafc39c6e1ded8ae952025b07bd13dbfa610a789025222d824",
+      "vn_sha256": "592f64349454fbf7dd2903372c5bfe6bc67ecf0fe86b94bf7248b44a76d6dfc3",
+      "reader_translator": "J. I. Beare",
+      "reader_unique": 13260,
+      "vn_unique": 13208,
+      "shared": 13110
+    },
+    "aristotelis-de-somno": {
+      "reader_file": "authors/aristotle/works/somn/aristotle-reader/eng.json",
+      "reader_sha256": "0693b758fb7e7c303e0e7d3a072bf3e8cbf32c0acb333e1227471942d3da9724",
+      "vn_sha256": "4f806125a019354f2fcc98c962568f0d1588e06664d6cd8a101586488495958a",
+      "reader_translator": "J. I. Beare",
+      "reader_unique": 4690,
+      "vn_unique": 4688,
+      "shared": 4684
+    },
+    "aristotelis-de-sophisticis-elenchis": {
+      "reader_file": "authors/aristotle/works/se/aristotle-reader/eng.json",
+      "reader_sha256": "aa07e822cfd4ba9ef4efa5b2294aecdc50fca5e1a03729a303df3b91aca331c6",
+      "vn_sha256": "80d0091cf40e25445d7eb90fe5090f5705239760d0140ec653093d98f57e2a6d",
+      "reader_translator": "W. A. Pickard-Cambridge",
+      "reader_unique": 22946,
+      "vn_unique": 19389,
+      "shared": 478
+    },
+    "aristotelis-historia-animalium": {
+      "reader_file": "authors/aristotle/works/ha/aristotle-reader/eng.json",
+      "reader_sha256": "3a37c3b08cd7f841a2c9c5a1fc5e7ae866538c8a59cbeb9790883665f1f1d98d",
+      "vn_sha256": "2abd55e395930a6c5b674fe0104a40f25711913dacc47ce517e2b83c196c473b",
+      "reader_translator": "D’Arcy Wentworth Thompson",
+      "reader_unique": 127923,
+      "vn_unique": 133025,
+      "shared": 127828
+    },
+    "aristotelis-mechanica": {
+      "reader_file": "authors/aristotle/works/mech/aristotle-reader/eng.json",
+      "reader_sha256": "3ebab5070425855fde9260e3353fef2c4fcc950fdd3c902197381ab035942d56",
+      "vn_sha256": "60f1c3acac1d371d1cab2874340bc3c789007402570ca5db6afd314f8a4e3b45",
+      "reader_translator": "E. S. Forster",
+      "reader_unique": 11668,
+      "vn_unique": 11668,
+      "shared": 11668
+    },
+    "aristotelis-meteorologica": {
+      "reader_file": "authors/aristotle/works/mete/aristotle-reader/eng.json",
+      "reader_sha256": "3eb9e87f28244ec55a3d7206735a35ebcd5158ad0b9dad0454165e503d9cebb9",
+      "vn_sha256": "6f760a28f746e3228ad14395ea41342042946996ad51e0b64264782fad2b65ad",
+      "reader_translator": "E. W. Webster",
+      "reader_unique": 42824,
+      "vn_unique": 42783,
+      "shared": 42379
+    },
+    "aristotelis-politica": {
+      "reader_file": "authors/aristotle/works/pol/aristotle-reader/eng.json",
+      "reader_sha256": "3d2dd9eab9fdd445020f29a16dc9af1a27d77800b9a1aab8982f3310f7903918",
+      "vn_sha256": "308385e3faa43838d677399be1269fb4dc4a8836fe77f0845be3477fd800aa1e",
+      "reader_translator": "Harris Rackham",
+      "reader_unique": 94355,
+      "vn_unique": 86105,
+      "shared": 2169
+    },
+    "aristotelis-rhetorica": {
+      "reader_file": "authors/aristotle/works/rhet/aristotle-reader/eng.json",
+      "reader_sha256": "c25c2c3e4896ca7e6bc3bf5b9ade6156fac922c04e6e4c7a180c3ed5e3458f7a",
+      "vn_sha256": "6b648b0cbd5c6bf1468942feb7e03054b68a9b7a11535b501d22189af9bd683d",
+      "reader_translator": "John Henry Freese",
+      "reader_unique": 63231,
+      "vn_unique": 67451,
+      "shared": 1870
+    },
+    "aristotelis-topica": {
+      "reader_file": "authors/aristotle/works/top/aristotle-reader/eng.json",
+      "reader_sha256": "304981e3f8dcc63d651e4460b06e5096bf50aca3c76e58c482d02203fa123a71",
+      "vn_sha256": "a8afa7e885e598bf6cf8995ad509551a3a7ddcba0230175558a65246b1c2029a",
+      "reader_translator": "W. A. Pickard-Cambridge",
+      "reader_unique": 65042,
+      "vn_unique": 65033,
+      "shared": 64997
+    },
+    "aristotelis-ventorum-situs": {
+      "reader_file": "authors/aristotle/works/vent/aristotle-reader/eng.json",
+      "reader_sha256": "fcdab6a6d1ee0c8fe28b18b18ed9f2cf0e74d3f9df006472de33394c79eee5c8",
+      "vn_sha256": "f8e0ef603b8b67f77175635f453e349641a8e1f2afa585b5457dcf780dc02d06",
+      "reader_translator": "E. S. Forster",
+      "reader_unique": 575,
+      "vn_unique": 575,
+      "shared": 575
+    },
+    "aristotle-constitution-of-the-athenians": {
+      "reader_file": "authors/aristotle/works/ath-pol/aristotle-reader/eng.json",
+      "reader_sha256": "ce0a35d1c7baa5c8f74f59a8f6610659bd314ddf5b8615984930acbccc361142",
+      "vn_sha256": "aff8be42048bcf6a4832aec6c3dbcecb6d35042fa1ea179569a4bd5cd4d04d30",
+      "reader_translator": "Frederic G. Kenyon",
+      "reader_unique": 24448,
+      "vn_unique": 25070,
+      "shared": 24443
+    },
+    "aristotle-eudemian-ethics": {
+      "reader_file": "authors/aristotle/works/ee/aristotle-reader/eng.json",
+      "reader_sha256": "e9dd16c5b676b1a8934976cd945900efddfdefd4461ecd7d4130dadd60d378bb",
+      "vn_sha256": "606b423cf225623e72d46a304e3297d08a4fa21d0c9acd45ecc14fe4384d7757",
+      "reader_translator": "J. Solomon",
+      "reader_unique": 35807,
+      "vn_unique": 38829,
+      "shared": 2490
+    },
+    "aristotle-poetics": {
+      "reader_file": "authors/aristotle/works/poet/aristotle-reader/eng.json",
+      "reader_sha256": "eb9d0b0055ff547629b6571e6611db1864bee1f8081f0d3c8b0cefdbaceca7e1",
+      "vn_sha256": "6f61dde6d011ea24fb654708ca83ce1526c33d561b32da43084ab45e8eaf3c87",
+      "reader_translator": "W. H. Fyfe",
+      "reader_unique": 13517,
+      "vn_unique": 14032,
+      "shared": 455
+    }
+  },
+  "plato": {
+    "plato-alcibiades-1": {
+      "vn_sha256": "e24c86bd92792ccd9c48e1f63a686fc384c1d45b460ad635a29b9891e22b7f3c",
+      "vn_unique": 14589,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 14091
+        }
+      }
+    },
+    "plato-alcibiades-2": {
+      "vn_sha256": "c225d08f1c12ac3d94a5904fa5b77c0e192f97ec968a0af30d255a9716c3637d",
+      "vn_unique": 5385,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 5272
+        }
+      }
+    },
+    "plato-gorgias": {
+      "vn_sha256": "f110924ff42ef35ec2a39b6885ef3b7da90eea75dca9ba926115e625da44d596",
+      "vn_unique": 35394,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 30659
+        }
+      }
+    },
+    "plato-ion": {
+      "vn_sha256": "d56e3bba25d10b6d85ba75fa52c2e18398f1d57b337e734df233fef92440df26",
+      "vn_unique": 5085,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 93
+        },
+        "1635": {
+          "sha256": "a432c98e3a8b3e2e461522dd01b41b904de1e03d55caad50f2f80b8880a13895",
+          "shared": 5085
+        }
+      }
+    },
+    "plato-laches": {
+      "vn_sha256": "431c1722f698f43b4e6ca6b1a53a463a5b431ee577fce47f361aece8145bcf17",
+      "vn_unique": 10181,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 203
+        },
+        "1584": {
+          "sha256": "d3205813ac313991c998bbe84a39f4d115641c5ac880a8562b933f1a87c19417",
+          "shared": 10181
+        }
+      }
+    },
+    "plato-meno": {
+      "vn_sha256": "078e76441cce77abef3140bbfbab78b2a60ca470e2f2bbf1919db1c1c0aff1cb",
+      "vn_unique": 12632,
+      "comparisons": {
+        "76464": {
+          "sha256": "504709b2c61926590988589a33099841fc9b1f77ae18c3cb38bf4f3d49ca1882",
+          "shared": 10330
+        }
+      }
+    }
+  }
+}

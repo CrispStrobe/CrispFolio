@@ -58,8 +58,9 @@ String _two(int n) => '$n'.padLeft(2, '0');
 const _step =
     'Data created by www.STEPBible.org based on work at Tyndale House Cambridge, CC BY 4.0';
 
+const _wordsRevision = 'e958a5bbc17327884dacfcfe8ec5df789a30eaa4';
 final CatalogueEntry _whitakerLa = CatalogueEntry(
-  15,
+  6.1,
   () => PackInfo(
     id: 'whitaker-la',
     title: 'Latin dictionary',
@@ -67,12 +68,21 @@ final CatalogueEntry _whitakerLa = CatalogueEntry(
     language: 'la',
     licence: Licence.parse('LicenseRef-WORDS'),
     attribution: "Whitaker's WORDS by William A. Whitaker, under its permissive notice",
-    source: 'https://github.com/mk270/whitakers-words',
+    source: 'https://github.com/mk270/whitakers-words/tree/$_wordsRevision',
+    // The pinned source is unchanged. The importer now creates additional
+    // articles for related forms and fixes two transposed definitions.
+    revision: '$_wordsRevision+articles2',
     references: 'lexicon',
     notes: const ['Headwords are made from the stems and inflection numbers of the source.'],
   ),
-  (info, fetch) async =>
-      importWordsLexicon(await fetch(raw('mk270/whitakers-words/master/DICTLINE.GEN')), info),
+  (info, fetch) async {
+    final bytes = await fetch.bytes(raw('mk270/whitakers-words/$_wordsRevision/DICTLINE.GEN'));
+    if (sha256.convert(bytes).toString() !=
+        '8f6c0fc84d12859abc863eac84ddd49b7e039503855ca34c1d44a6e78abf7569') {
+      throw FormatException('The text differs from the verified copy of ${info.title}');
+    }
+    return importWordsLexicon(ascii.decode(bytes), info);
+  },
 );
 
 const _neuu = 'neuu-org/bible-dictionary-dataset';
@@ -133,6 +143,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _bibleDictionary('hastings', 'Hastings’ Dictionary of the Bible', 'HAS', 5033, 6.3),
   _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
   _naveTopics,
+  _abbottSmith,
+  _hebrewStrong,
+  _jastrow,
   _stepLexicon(
     5,
     'tbesg',
@@ -169,8 +182,6 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       );
     },
   ),
-  _hebrewStrong,
-  _jastrow,
   _stepLexicon(
     24,
     'lsj',
@@ -179,7 +190,6 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'grc',
     'TFLSJ  0-5624 - Translators Formatted full LSJ Bible lexicon - STEPBible.org CC BY.txt',
   ),
-  _abbottSmith,
   _thayerGrc,
   _autenrieth,
   _sophocles,
@@ -222,7 +232,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
         'Digitised from the printed book, with some errors in numbers and capitals.',
       ],
     ),
-    madeAt: _perseusPacks,
+    madeAt: _elementaryLewisPacks,
   ),
   _elyot,
   _ramminger,
@@ -663,6 +673,8 @@ CatalogueEntry _perseusLexicon(
 );
 
 const _perseusPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
+const _elementaryLewisPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
 
 CatalogueEntry _wiktionary(

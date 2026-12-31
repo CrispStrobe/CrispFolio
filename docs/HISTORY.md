@@ -4,464 +4,1311 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
-- **Classical-history sixth batch: 41 more public-domain e-texts (HF-mirrored Tier A).** Added **41 Project Gutenberg e-texts** (23.1 MB), expanding `classical-history` from 109 to **150 works** (103.7 MB). New translations include Terence (Riley), Plautus (Riley), Cato and Varro (Fairfax Harrison), Tibullus (T. C. Williams), Catullus (Ellis; Burton/Smithers), Lucretius (Trevelyan), Horace (Conington, 2 vols.), Ovid's *Metamorphoses*, *Amores*, *Ars Amatoria* and *Remedia Amoris* (Riley, 5 works), Virgil's *Aeneid* (Dryden; Mackail; Morris) and *Georgics* (Rhoades, 4 works), Phaedrus (Riley/Smart), Homer's *Iliad* and *Odyssey* (Pope, 2 works), Aristotle's *History of Animals* (Cresswell), Cicero's *De Amicitia*, *Letters to Atticus* vols. 1–3 (Peabody; Winstedt), Plutarch's *Romane Questions*, *Delay of the Divine Justice* and *Selected Essays* vols. 1–2 (Holland/Jevons; Peabody; Tucker; Prickard), Apollonius Rhodius's *Tale of the Argonauts* (Way/Gollancz), Proclus's *Commentary on Euclid* and *Theology of Plato* (Taylor, 3 works), Emperor Julian's *Works* vols. 1–2 (Wright), Cassiodorus's *Letters* (Hodgkin), Gildas's *On the Ruin of Britain* and Nennius's *History of the Britons* (Giles), Livy's *Roman History* Books I–III (Brodribb/Church/Freese) and Josephus's *Selections* (Thackeray). No PDFs or scans were ingested. Published at HF commit `ee81fc8d341100892fb33cf21ecff0471f494bbb`; all **150 files** verified remote by size/SHA-256 and the audit snapshot matches. All 70 collection tests pass.
-- **Automated OCL EEBO-TCP intake, repeat-author seventh batch.** Added `ocl-repeat-authors-b07.json` with **200 further CC0 EEBO-TCP works** (131.2 MB) by already-cleared named authors, reusing author IDs: Puritan 152, Anglican 27, Quaker 7, Reformed 6, Presbyterian 3, Catholic 2, Baptist 2 and Congregational 1. Subjects: Christian life and society 43, controversy/apologetics 43, devotion/prayer 35, sermons 33, Bible commentary 16, church history/lives 12, theology 11, creeds/catechisms 4, church records/order 2 and Bibles/study helps 1. `early-modern-thought` now has **3,640 works** (35 Project Gutenberg + 3,605 EEBO-TCP, 1,450.7 MB). Published at `7440b7e` (200 new files, 131.2 MB); citation pins updated to `7440b7e`.
+- Enabled both Ancient Greek CrispNLP models in the browser model catalogue, passage picker and analysis worker. Added [Luke 24:32 worker checks](../tool/check_greek_worker.mjs) for both downloads.
+- Measured the Georges predictor on [42 Clementine passages](../tool/GEORGES.md#real-passage-checks). Three of 24 singly labelled targets received correct suggestions, all for *creo*. The other 21 received none. Kept the existing scope and threshold.
+- Added [Abbott-Smith and HebrewStrong downloads](LEXICON_SOURCES.md#installing-the-two-biblical-dictionaries). Verified all 5,896 Greek and 8,674 Hebrew and Aramaic articles through import and reopening, plus word and Strong number lookups and first-tap reader tests.
+- Verified the [Jastrow 1903 local import](../tool/jastrow/README.md) against the publisher’s database metadata and all 32,512 linked records. Kept printed homograph labels separate from lookup keys. Recorded two equivalences and four gaps.
+- Added [offline sentence dictionary choices](LATIN_WORDS.md#choosing-a-definition-in-a-sentence) for Georges and private Latin lexicons. Imported TEI definitions and translations can be selected per occurrence. Readers can inspect examples and notes alongside them. The optional model skips manually glossed targets and edition glosses remain protected.
+- Added WORDS-assisted citation recovery across both Georges volumes. Recovery on the original 212 selected snippets increased from 54 to 71. A second opt-in selection covers four more articles with 25 Latin snippets. [Reproduction and limitations](../tool/GEORGES.md).
+- Compared the shared Georges ranker with and without paradigm and infinitive checks on 35 development sentences and 21 new sentences. On the second set each version suggested four correct senses and abstained on 17. These authored cases do not establish accuracy on real editions.
 
-- **Sophocles Greek Lexicon OCR intake (DICT-11 delivered part, HF-mirrored).**
-  - **Source and rights.** Added E. A. Sophocles, *A Greek Lexicon of the Roman and Byzantine Periods (from B.C. 146 to A.D. 1100)* (New York: Charles Scribner’s Sons, 1887; memorial edition 1914), public domain. Used the PatristicTextArchive compilation `PatristicTextArchive/pta_lexika@7697f2df412ddd5386fc4902b13f50e702b34cba` `Sophocles.json` (9,631,282 bytes, SHA-256 `b920350c59ed427e393c8bd40b5902e95e6f3fe72c52e5bc417bc4071363a9f8`, 46,916 entries), compiled from the Ionian University Sophocles Lexicon OCR/TEI via `open-greek/dilemma@6e56044`; PTA has no standalone LICENSE file, and the PTA README/sources README record the public-domain status and OCR provenance. Machine OCR errors remain (e.g. `ΤΙ` for `II` in references).
-  - **HF mirror.** Published `lexicons/a/sophocles/Sophocles.json`, `README.md`, `SOURCES_README.md` and `metadata.json` at HF commit `f9a556d7cf5f14362ed8abddcf1bb18b718fc3ef` (parent `454ddede3ed41108e05168ff7a8b7583824e3345`), with byte/SHA-256 read-back verification; extended `tool/mirror_lexicon_sources.py` source registry.
-  - **Reader integration.** Added `importSophoclesJson` (`packages/folio_import/lib/src/sophocles.dart`) handling `<b>`/`<br>` HTML and `&gt;` entities, preserving Greek headwords, first-line glosses and a `needs_review` layer on every entry. Added catalogue entry `sophocles` (ancient Greek, Tier A, `needs_review` note, byte/SHA-256/article verification) plus German/French title and edition localisations.
-  - **Verification.** Synthetic and full local source tests (`sophocles_test.dart`, 46,916-article build, λόγος/θεός lookups and `needs_review`) plus `scripture_dictionaries_test.dart`, `jastrow_test.dart`, `dictionaries_test.dart`, `addresses_test.dart` and `aids_test.dart` pass **47 tests**; `dart analyze packages/folio_import packages/folio_tools` clean. Updated `docs/SOURCES.md`, `tool/lexicon_sources_audit.json` and `PLAN.md`.
+- Kept private dictionary readers independent of the manuscript and edition registries after an offline browser test exposed a failed asset fetch.
+- Added [Georges 1843 article and sense extraction](../tool/GEORGES.md), a local citation index, candidate links to Lewis & Short and opt-in German suggestions. The [line index](../tool/georges1843/README.md#search-both-ocr-volumes-locally) is a separate tool for checking OCR and locating source lines.
 
-- **Classical-history fifth batch: 36 more public-domain e-texts (HF-mirrored Tier A).** Added **36 Project Gutenberg e-texts** (22.9 MB), expanding `classical-history` from 73 to **109 works** (80.6 MB). New authors/translations include Pausanias (Shilleto), Juvenal/Persius/Sulpicia/Lucilius (Evans/Gifford), Euripides (Buckley; Wodhull/Morley), Sophocles (Campbell; Sheridan), Aeschylus (Morshead; Plumptre; Blackie), Homer (Butler's *Iliad* and *Odyssey*), Hesiod (Evelyn-White), Pindar (Myers), Theocritus (Calverley), Apollonius Rhodius (Seaton), Quintus Smyrnaeus (Way), Plutarch's *Lives* vols. 1–4 and *Morals* (Long/Stewart; Shilleto), Demosthenes (Kennedy; Pickard-Cambridge), Epictetus (Crossley; Rolleston; Higginson), Marcus Aurelius (Long; Chrystal), Cicero (*Letters* vol. 1, *Republic*, *De Officiis*) and Seneca (*Apocolocyntosis*; Harris; Miller). All translators' death dates were individually verified before inclusion, and no PDFs/scans were ingested. Published the raw e-texts and updated catalog, manifest, translations index, clearance registry and audit snapshot at HF commit `454ddede3ed41108e05168ff7a8b7583824e3345`; all **109 classical-history files** verified remote by size/SHA-256 and the snapshot matches. All 70 collection tests pass.
-- **DICT-06: Jastrow 1903 collated, mirrored and packed (Tier A).**
-  - **Source and converter.** Used the audited Sefaria small-dump snapshot (generation `1798681000843629`; sorted UTF-8 JSONL SHA-256 `c5279f64eda1f7fd6bf68c6d4f75a3a193b06dea34f403d4e3872913e4cc2622`, 32,512 ordered entries) and restored `tool/jastrow/convert.py`, `snapshot.py`, `test_convert.py` and `README.md` from `origin/main`. The unchanged TEI conversion has SHA-256 `055800054db19571724b0ab17f2069bb1be919237374f95ddf82d1b5fb98bf2b` (22,927,222 bytes). The old copyrighted merged XML files and unlicensed Jastrow-Book consolidation were not used.
-  - **Print collation.** Added `tool/jastrow/collate.py`, `tool/jastrow/collation.json` and `test_collate.py`; checked six entries against Internet Archive scans `dictionaryoftarg01jastuoft` and `dictionaryoftarg02jastuoft`. `A01175` (p. 45) and `A01345` (p. 51) equivalences verified; `H00049` (p. 418) definition recovered (`Hăbay. Yeb. 115ᵇ bot. ...`); `Q00078` (pp. 774–775) definition and citations recovered (`(μέλαν, τό) black pigment, ink...`); `P01112` (p. 1102) and `U00622` (p. 1545) are bare printed headword pairs, so the source-gap marker is retained with a collation note and no manufactured gloss. Print-collated TEI: 32,512 entries, 22,927,862 bytes, SHA-256 `9c12ece49ea8f8d7754721e13d7ba24df76615d19f71c5af393fc4a04a6b2afe`.
-  - **HF mirror and pack.** Published `Jastrow-1903.xml`, `Jastrow-1903-collated.xml`, `collation.json`, `README.md` and `metadata.json` under `lexicons/a/jastrow/` at HF commit `d5084d8bd7ddd7f82379a8c7ffdc660d5ed21438` (parent `47e070be35fcfdcfca9d9e620a63d005b53a6ce5`), with read-back verification; extended `tool/mirror_lexicon_sources.py` for local source staging. Built `packs/jastrow.folio.gz` with `packages/folio_tools/tool/jastrow_pack.dart`: 8,232,187 bytes, SHA-256 `06a32c034a8b6a086a66f12f719941a467308ed9068cb2b7018f4923f2dc53a9`, 32,512 articles, 135,115 tokens, 0 warnings; published it and updated `packs/index.jsonl` at HF commit `c34d9f86ab40ed8ec1d6628bf33da81d39034cd4`, then read back the pack and index by byte/SHA-256. Added catalogue entry `jastrow` (language `he`, public-domain Tier A) plus German/French title localisations.
-  - **Verification.** `tool/jastrow` unit tests 9/9 pass; `FOLIO_LEXICON_SOURCES="$PWD/build/hf-crispfolio-sources" dart test packages/folio_import/test/jastrow_test.dart packages/folio_import/test/scripture_dictionaries_test.dart packages/folio_import/test/dictionaries_test.dart packages/folio_import/test/addresses_test.dart packages/folio_tools/test/aids_test.dart` passes 44 tests (including full 32,512-article build, headword lookup counts 9/3/4/1 for א/ברא/אבא/תתנא, and collated definitions/citations); `dart analyze packages/folio_import packages/folio_tools` clean; updated `docs/SOURCES.md`, `tool/lexicon_sources_audit.json`, `PLAN.md` (DICT-06 closed).
+- Indexed [both ETH Georges volumes](../tool/georges1843/README.md#search-both-ocr-volumes-locally) for local review. Verified 1,944 page IDs, 275,018 OCR lines and 22 separate source anchors. The uncorrected search matched 19 sample keys at their exact lines.
 
-- **Automated OCL EEBO-TCP intake, repeat-author sixth batch.** Added `ocl-repeat-authors-b06.json` with **200 further CC0 EEBO-TCP works** (99.0 MB) by already-cleared named authors, reusing author IDs: Puritan 99, Anglican 75, Quaker 9, Reformed 7, Catholic 3, Presbyterian 3, Baptist 2, Lutheran 1 and Congregational 1. Subjects: controversy/apologetics 48, Christian life and society 47, sermons 39, devotion/prayer 24, Bible commentary 13, church history/lives 11, theology 9, creeds/catechisms 7 and Bibles/study helps 2. `early-modern-thought` now has **3,440 works** (35 Project Gutenberg + 3,405 EEBO-TCP, 1,319.5 MB). Published at `668d081ff0f8e1e58977d818acbd03ace3f89332` (200 new files, 99.0 MB); citation pins updated to `668d081ff0f8e1e58977d818acbd03ace3f89332`.
+- Added 22 [Georges 1843 entries](../tool/georges1843/README.md) from both ETH volumes to the Latin dictionary menu. Verified the German reading of *creavit* in the word pane. Kept the later edition external after checking the [available grants](LEXICON_SOURCES.md).
+- Added direct, private import of Dictan FDB v3 and DictUnifier Body.data files and zipped Mac dictionary bundles. Checked the full UZH file through the Dart pack builder and all three Mac dictionaries through the record parser.
 
-- **DICT-07: Georges 1843 full scan-provenance extraction mirrored (Tier A candidate corpus).**
-  - **Source and tooling.** Restored the newer-main Georges 1843 extraction, TEI export, audit and tests from `origin/main` (`tool/georges1843.py`, `tool/georges_tei.py`, `tool/audit_georges1843.py`, `tool/test_georges1843.py`, `tool/GEORGES.md`, `tool/georges1843/`, `tool/data/georges1843_reviews.json`, `tool/data/georges1843_second_sample.json`, `app/assets/georges-1843-sample.xml`). ETH-Bibliothek Zürich scans remain PDM 1.0 (`Rar 45845`, DOI `10.3931/e-rara-102286`); no UZH/Zeno/BSB material was used.
-  - **Full extraction and separation.** Reproduced both ETH volumes across 33,688 candidate articles (18,339 + 15,349), 63,646 sense rows and 54,454 snippets; 67 senses in 12 articles carry independent scan-excerpt corrections, while all remaining OCR senses stay unreviewed. TEI exports 33,595 articles with nonempty lemma and sense, sample TEI has 12 articles. Candidate JSONL/SHA-256 `2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33`, full TEI `b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4`, reviewed sample TEI `149b89b5e336924579be2403ebc5379d41ee06f59445ee4cad5f2b67f2776d24`.
-  - **HF mirror.** Published `lexicons/a/georges-1843/entries.jsonl` (42,432,174 bytes), `Georges-1843-OCR.xml` (25,760,612 bytes), `Georges-1843.xml` (27,496 bytes) and `metadata.json` (1,596 bytes) at HF commit `579ba337866a387d1685fefef0b2ab0a2c3464ab` (parent `2ba999cb6610516cbc99192b3662ecd527bc0864`), with read-back verification and receipt `tool/georges1843_published.json`; added repeatable publisher `tool/mirror_georges1843.py`. No app catalogue entry was added, preserving the reviewed/unreviewed separation and warning that OCR candidates are not gold labels.
-  - **Verification.** `python3 -m unittest discover -s tool -p test_georges1843.py` passes 9/9; `audit_georges1843.py` records the diagnostic baseline (sample recovery before correction: 36/67 German excerpts, 54/212 snippets); regenerated TEI files match the audited hashes above; `py_compile` passes. Updated `docs/SOURCES.md`, `tool/lexicon_sources_audit.json`, `tool/GEORGES.md` and `PLAN.md`; also recorded PTA/Chaerephon Pape as CC BY-NC-ND 4.0 and held.
-- **Automated OCL EEBO-TCP intake, repeat-author fifth batch.** Added `ocl-repeat-authors-b05.json` with **200 further CC0 EEBO-TCP works** (89.8 MB) by already-cleared named authors, reusing author IDs: Anglican 166, Quaker 10, Reformed 9, Catholic 5, Congregational 3, Baptist 3, Presbyterian 2, Lutheran 1 and Puritan 1. Subjects: Christian life and society 64, controversy/apologetics 57, sermons 23, church history/lives 22, devotion/prayer 15, theology 6, creeds/catechisms 5, Bible commentary 4, church records/order 2 and Bibles/study helps 2. `early-modern-thought` now has **3,240 works** (35 Project Gutenberg + 3,205 EEBO-TCP, 1,220.5 MB). Published at `2ba999c` (200 new files, 89.8 MB); citation pins updated to `2ba999c`.
+- Restored the external Georges article link and verified the deployed Genesis lookup for *creavit*. Added [local dictionary converters](LEXICON_SOURCES.md#bring-your-own-file) for Dictan and DictUnifier. Converted 54,743 and 54,815 records respectively in private tests and verified that the two Zürich *creo* entries survive packing.
+- Recorded [dictionary rights and edition evidence](LEXICON_SOURCES.md), including two Georges 1843 homographs and three Hebrew–Greek concordance links checked against the scans.
 
-- **Automated OCL EEBO-TCP intake, repeat-author fourth batch.** Added `ocl-repeat-authors-b04.json` with **200 further CC0 EEBO-TCP works** (68.9 MB) by already-cleared named authors, reusing author IDs: Anglican 155, Quaker 13, Reformed 10, Catholic 6, Presbyterian 6, Puritan 4, Baptist 3, Congregational 2 and Lutheran 1. Subjects: controversy/apologetics 60, Christian life and society 53, sermons 27, devotion/prayer 19, church history/lives 18, theology 13, Bible commentary 6, creeds/catechisms 3 and Bibles/study helps 1. `early-modern-thought` now has **3,040 works** (35 Project Gutenberg + 3,005 EEBO-TCP, 1,130.6 MB). Published at `dd04987` (200 new files, 68.9 MB); citation pins updated to `dd04987`.
+- Restored external Georges article links and withdrew the four-file download pending documentation of the digital edition’s provenance. Existing local dictionaries remain on the device.
+- Distinguished the 1843 ETH Georges and the 1913–18 print edition in the bibliographic register. Recorded the separate Lewis elementary edition and corrected the digital Lane attribution.
+- Moved raw syntax JSON into the syntax information dialog, combined the Latin sentence controls and removed duplicate grammar labels.
 
-- **Autenrieth Homeric Dictionary intake (DICT-11 delivered part, HF-mirrored).** Added the Perseus/Alpheios TEI of Georg Autenrieth's *A Homeric Dictionary for Schools and Colleges* (1891) as Tier B catalogue entry `autenrieth`.
-  - Pinned `alpheios-project/aut` at `7c6322e1f7a9cca9c40f9ac9c12c844893744d79`, file `db/lexica/grc/aut/uautenrieth.xml` (4,286,227 bytes, SHA-256 `c08cd0fc2880328ae82bf04c9f62d7bec4cc39b63f7c2ec26a4bb0ef3c27e960`), mirrored with metadata at HF commit `be07fef1976cf25d31b996ddce7e3a37e78b8322` under `lexicons/b/autenrieth/`. The repository has no standalone LICENSE file; Perseus's CC BY-SA 4.0 terms are recorded with attribution.
-  - Added `importAutenrieth` (9,824 entries; preserves Greek headwords, glosses and Homer citations), catalogue entry with byte/SHA-256/article-count verification, German/French title/error localisations.
-  - Verified with synthetic coverage plus full local source build; `scripture_dictionaries_test.dart` and `aids_test.dart` pass (33 tests) and `dart analyze` is clean. Updated `docs/SOURCES.md`, `tool/lexicon_sources_audit.json` and the receipt.
-- **Ramminger Neulateinische Wortliste intake (DICT-11 delivered part) and local Dictan converter.** Added the LiLa RDF Neulateinische Wortliste as Tier B `ramminger-nlw` with full HF mirroring.
-  - **Source and rights.** Pinned `CIRCSE/NeulateinischeWortliste` at `b71eea21453af951dc0d91db6d4adbd08c8bff21`; RDF `dct:license` is Wikidata Q42553662 = **CC BY-NC-SA 4.0** while the README contains conflicting BY-NC-SA 3.0 badge and BY-SA 4.0 links, so the stricter CC BY-NC-SA 4.0 was recorded. Mirrored raw `ttl/NLW.ttl` (45,793,720 bytes, SHA-256 `e9a6eff5…`), README (996 bytes) and metadata under `lexicons/b/ramminger-nlw/`, plus generated `nlw.jsonl` (4,639,845 bytes, SHA-256 `ea572975…`) at HF commit `ee82bef287753a81997c68a6169063fea4e14077` (parent verified; readback receipt `tool/lexicon_sources_published.json`, 18 files total).
-  - **Conversion and reader.** Added `tool/import_ramminger.py`, which parses the pinned Turtle into compact JSON Lines: **21,396 entries / 24,335 senses** preserving ordered German definitions, citation abbreviations and attestation quotations. Added `importRammingerJsonl`, catalogue entry `ramminger-nlw` (byte/SHA-256/article checks), German/French title and error localisations. Tier B remains download-only and omitted from store builds.
-  - **Local UZH Dictan files.** Brought back the local `tool/import_dictan.py` + `tool/dictionary_tei.py` converter (from newer main) with its synthetic tests so a user-supplied UZH `.fdb` can be converted to TEI for personal reading like the Georges workflow; public redistribution stays pending written UZH clarification and Gaffiot 2016 remains excluded (CC BY-NC-ND 4.0).
-  - **Verification.** `scripture_dictionaries_test.dart` (full local source build for 21,396 entries plus synthetic Ramminger/Elyot checks) and `aids_test` pass; `dart analyze` clean; Dictan converter unit tests 3/3 pass; remote HF tree confirmed `NLW.ttl`, `nlw.jsonl`, README and metadata at `ee82bef`.
-- **Automated OCL EEBO-TCP intake, repeat-author third batch.** Added `ocl-repeat-authors-b03.json` with **200 further CC0 EEBO-TCP works** (75.9 MB) by already-cleared named authors, reusing author IDs: Anglican 96, Quaker 24, Catholic 23, Reformed 20, Presbyterian 13, Baptist 13, Congregational 8, Lutheran 2 and Puritan 1. Subjects: controversy/apologetics 61, Christian life and society 53, devotion/prayer 23, sermons 21, church history/lives 19, theology 10, Bible commentary 7, creeds/catechisms 4, church records/order 1 and Bibles/study helps 1; includes Erasmus, John Gother, Robert Parsons and Antonio de Guevara. `early-modern-thought` now has **2,840 works** (35 Project Gutenberg + 2,805 EEBO-TCP, 1,061.8 MB). Published at `1dfd018` (200 new files, 75.9 MB); citation pins updated to `1dfd018`.
+- Added the [asset manager](LEARNING-SPEECH.md#asset-manager) for CrispASR and GGUF downloads, with verified file sizes and digests, shared playback files and searchable language filters in both catalogues.
+- Added German voice choices and French and Spanish voices to web playback.
 
-- **Automated OCL EEBO-TCP intake, repeat-author Catholic/Reformed-priority batch.** Added `ocl-repeat-authors-b02.json` with **200 further CC0 EEBO-TCP works** (89.2 MB) by already-cleared named authors, reusing their existing author IDs and prioritizing Catholic then Reformed and other traditions: Catholic 51, Quaker 51, Presbyterian 32, Reformed 31, Baptist 17, Congregational 11, Lutheran 3, Puritan 3, Anglican 1. Covers controversy/apologetics 68, Christian life and society 55, church history/lives 21, devotion/prayer 18, theology 12, sermons 10, Bible commentary 5, church records/order 5, Bibles/study helps 3 and creeds/catechisms 3; includes Erasmus, John Gother, Robert Parsons, Antonio de Guevara, Thomas White, Pierre Matthieu, Alfonso Rodríguez and Bartolomé de las Casas. `early-modern-thought` now has **2,640 works** (35 Project Gutenberg + 2,605 EEBO-TCP, 985.9 MB). Published at `93f1f45` (200 new files, 89.2 MB); citation pins updated to `93f1f45`.
+### Archived language analysis milestones
 
-- **Dictionary intake DICT-05: Elementary Lewis and Elyot 1538 (HF-mirrored).** Added both Latin–English dictionaries with raw source mirroring and tests.
-  - **Elementary Lewis (Tier B, CC BY-SA 4.0).** Mirrored the pinned Perseus XML `PerseusDL/lexica@1c34cdf/.../viaf2845558.viaf001.xml` (14,537,285 bytes, SHA-256 `f6087b2f…`) together with README and metadata under `lexicons/b/elementary-lewis/` at HF commit `c78bed43603876d1235f41653f00049239d7472f`. Extended `PerseusLexicon` to read `<entry>` files as well as `<entryFree>` (17,582 articles, no warnings) and generated `packs/elementary-lewis.folio.gz` (4,169,473 bytes, SHA-256 `5f054854…`) via `packages/folio_tools/tool/dictionaries.dart`, published at HF commit `8861e76040cf889538339bcda318fb93ed56313c`. Updated `_perseusPacks` to that revision and added the distinct `elementary-lewis` catalogue entry (size 4 MB) and German/French title localisations.
-  - **Elyot 1538 (Tier A, CC0 1.0).** Mirrored EEBO-TCP `A21313.xml` (`textcreationpartnership/A21313@689a8012`, 4,289,921 bytes, SHA-256 `b2b6b3ee…`) with metadata under `lexicons/a/elyot-1538/` at HF commit `c78bed43`. Added `importElyot` reading the `dictionary` and `addition` divisions (26,338 articles; preserves early modern spelling/long s and keeps a section layer), catalogue entry `elyot-1538` with byte/hash/article checks, and German/French title/error localisations.
-  - **Verification.** Extended `scripture_dictionaries_test.dart` with synthetic Elyot coverage and full local source builds (counts 8,674 / 5,896 / 6,134 / 26,338 plus 17,582 for Elementary Lewis) and all 8 tests pass; `aids_test` updated for the new Latin dictionary order and passes; `dart analyze` clean on changed files; remote HEAD checks confirmed both raw files and the packed text at the pinned HF revisions. Remaining dictionary lanes DICT-06–10 are in `PLAN.md`; DICT-06 was updated with the recovered Jastrow snapshot details from the newer main commits.
-- **Automated OCL EEBO-TCP intake, repeat-author core batch.** Added `ocl-repeat-authors-b01.json` with **200 further CC0 EEBO-TCP works** (112.5 MB) by 200 named authors already cleared in earlier batches, reusing their existing author IDs: Christian life and society 51, controversy/apologetics 47, devotion/prayer 36, sermons 24, church history/lives 17, Bible commentary 10, theology 6, Bibles/study helps 4, church records/order 3 and creeds/catechisms 2. Extended `tool/ocl_eebo_intake.py` with `--include-existing-authors`; `early-modern-thought` now has **2,440 works** (35 Project Gutenberg + 2,405 EEBO-TCP, 896.7 MB). Published at `34d4e7c` (200 new files, 112.5 MB); citation pins updated to `34d4e7c`.
+- [x] **NLP-10** Audit competing Latin candidates by feature and lemma. Expose compatible additional readings in word study while preserving the original first choice and supplied grammar. Measure added coverage, ambiguity and first-choice changes on the six development corpora. Test on the VM and in Chromium.
 
-- **Perseus/Loeb coverage audit and classical-history third batch.** Audited Perseus and Loeb coverage. All **1,612 Greek** and **520 Latin** work XML files in `PerseusDL/canonical-greekLit` and `canonical-latinLit` are already represented in the reader collections (counts match the upstream trees exactly); Greek and First1K pins were current, and Latin was updated from `64c1f4f` to latest `b90cd90b` (10 commits/27 modified files, no new works). First1K has 1,204 work XML files and 1,203 are included (the excluded Coptic Mark has its own terms). Loeb is **not** complete: `ryanfb/loeb-copyright` lists 503 volume records, 276 marked U.S. public domain (124 pre-1923, 152 1923–1963 with non-renewed copyright), while Loebolus has 277 public-domain PDFs (3.7 GB); official HUP Loeb is not openly downloadable. Perseus includes many early Loeb editions/translations and Plato uses the public-domain Loeb translations, but not all public-domain Loeb volumes are encoded as open TEI, and U.S.-public-domain status alone does not establish worldwide clearance for every volume (translator dates must be checked per volume). Continued `classical-history` with **18 more Tier A PG e-texts** (no PDFs): Pliny the Elder's *Natural History* vols. 1–6 (tr. John Bostock, 1773–1846, and H. T. Riley, 1816–1878), Cassius Dio's *Roman History* vols. 1–6 (tr. Herbert Baldwin Foster, 1874–1906), Pliny the Younger's *Letters* (tr. William Melmoth, 1710?–1799; ed. F. C. T. Bosanquet, 1847–1928), Apuleius's *Golden Asse* (tr. William Adlington, 1566), and Lucian's *Works* vols. 1–4 (tr. H. W. Fowler, 1858–1933, and F. G. Fowler, 1870–1918). Added **22 further Tier A PG e-texts** (no PDFs), bringing the collection to **73 works** (57.7 MB): Diogenes Laertius's *Lives and Opinions* (tr. C. D. Yonge, 1812–1891); Athenaeus's *Deipnosophists* vols. 1–3 (tr. Yonge); Plotinus's *Complete Works* vols. 1–4 (tr. Kenneth Sylvan Guthrie, 1871–1940); Porphyry's *Select Works* (tr. Thomas Taylor, 1758–1835); Iamblichus's *Life of Pythagoras* and *On the Mysteries* (tr. Taylor); Prudentius's *Hymns* (tr. R. Martin Pope, 1865–1944); Petronius's *Satyricon* (tr. W. C. Firebaugh, 1882–1945); Seneca's *Morals* (tr. Roger L'Estrange, 1616–1704); Cicero's *Treatises on Friendship and Old Age* and *Letters* (tr. E. S. Shuckburgh, 1843–1906), *Orations* vol. 4, *Tusculan Disputations and Other Treatises*, and *Academic Questions, De Finibus, and Tusculan Disputations* (tr. Yonge); and Xenophon's *Agesilaus*, *Cavalry General* and *Hiero* (tr. H. G. Dakyns, 1838–1911). The batches were published at `ff50f8140fc670c8adaf67964b474c7e3dcceb9f`, `e4cee5fe575de4443d43612e11f358fc70d654f8` and `47e070be35fcfdcfca9d9e620a63d005b53a6ce5`; all 73 files were verified remote by size/SHA-256 and the audit snapshot matches at `47e070be`. All 70 collection tests pass.
-- **Greek and Roman history in English: second batch (HF-mirrored Tier A).** Expanded `classical-history` from 14 to **33 works** by adding Livy Books 37–end (tr. W. A. McDevitte, 1834–1909), Herodotus (2 vols, tr. G. C. Macaulay, 1852–1915), Thucydides (tr. Richard Crawley, 1840–1893), eleven Xenophon works (tr. H. G. Dakyns, 1838–1911: Anabasis, Hellenica, Cyropaedia, Memorabilia, Economist, Symposium, Apology, On Horsemanship, On Revenues, The Sportsman, Polity of the Athenians and Lacedaemonians), Caesar's Gallic War and other commentaries (tr. W. A. McDevitte), Sallust (tr. J. S. Watson, 1804–1884), Tacitus's Reign of Tiberius (tr. Thomas Gordon, 1691–1750; ed. Arthur Galton, 1852–1921) and Procopius's Buildings of Justinian (tr. Aubrey Stewart, 1844–1918). Mirrored the 19 new PG texts (10.6 MB) and updated catalog, manifest, translations index and audit snapshot at HF commit `606abb41bbeb909fb3459de0618fb861b4445861`; all 33 texts verified byte/SHA-256 against the remote mirror. All 70 collection tests pass.
-- **Greek and Roman history in English (HF-mirrored Tier A).** Added 14 public-domain Project Gutenberg translations of Greek and Roman historians as the `classical-history` collection: Flavius Josephus (Antiquities, Wars, Against Apion, Life; tr. William Whiston, 1667–1752), Ammianus Marcellinus (Roman History; tr. C. D. Yonge, 1812–1891), Polybius (Histories vols. 1–2; tr. Evelyn S. Shuckburgh, 1843–1906), Strabo (Geography vols. 1–3; tr. H. C. Hamilton, 1811–1895 and W. Falconer, 1801–1885), Livy (Books 1–8 tr. Daniel Spillan, d. 1854; Books 9–26 tr. Spillan and Cyrus R. Edmonds, 1809–1868; Books 27–36 tr. Edmonds) and Tacitus (Germania; tr. Thomas Gordon, 1691–1750). Added `tool/mirror_classical_history.py`, `tool/classical_history_works.json`, and `classical_history.g.dart`; published the 14 raw texts (17.0 MB) to `cstr/crispfolio-sources` at `adf207306fb9ee68675a6293446555674b17dab4`, which also updated catalog, manifest and translations index. All 14 files are verified in the HF mirror at pinned commit `54ab836a72c674cdf45d480e2e819dac7d64ab30`; corrected C. D. Yonge's dates to 1812–1891 in the catalog, manifest and audit snapshot at `a5cb2ff2bba783715652f342e56a696824fe63fe`. Also mirrored all 21 Universal Dependencies CoNLL-U files under `ud/<repository>/` plus licenses/READMEs in `cstr/crispfolio-sources`, and updated the `ud` collection to read them from HF rather than GitHub. All 70 collection tests pass.
-- **Dictionary intake DICT-01–04 and Dodson (HF-mirrored).** Added structured dictionaries with every source mirrored in `cstr/crispfolio-sources`.
-  - **DICT-01 Wiktionary Turkish and Arabic German packs.** Added `wikt-tr` (Turkish→English), `wikt-tr-de` (Turkish→German) and `wikt-ar-de` (Arabic→German) sources/entries and German/French titles. Built packs with `packages/folio_tools/tool/dictionaries.dart` (peak ~840 MB for `wikt-tr`; smaller packs tiny): `packs/wikt-tr.folio.gz` 28,259 articles/4,551,809 bytes/SHA-256 `7d813e75…`, `packs/wikt-tr-de.folio.gz` 682 articles/84,860 bytes, `packs/wikt-ar-de.folio.gz` 335 articles/52,173 bytes. Published via `tool/publish_assets.py` at HF commit `31f83ebec7f959656216eeb7b14fe757b373f994` and pinned `CatalogueEntry.ourFiles` to that revision; `packs/index.jsonl` remote verified to contain all three.
-  - **DICT-02/03/04 and source mirroring.** Added `tool/mirror_lexicon_sources.py`, staged and published verified raw dictionary bytes, READMEs and metadata under `lexicons/a/` at HF commit `cf170f2493686efdfe02f245b162a1cc0039f515` (parent `adf20730`, receipt `tool/lexicon_sources_published.json`): Abbott-Smith TEI (`abbott-smith.tei.xml`, 5,698,817 bytes, SHA-256 `99821bee…`, 5,896 body articles / 6,153 entry tags; public domain, Tier A); Open Scriptures HebrewStrong (`HebrewStrong.xml`, 2,749,042 bytes, SHA-256 `a628f4f8…`, 8,674 entries H0001–H8674; CC BY 4.0, Tier A); Thayer JSONL (`thayer_lexicon.jsonl`, 15,789,792 bytes, SHA-256 `837eceef…`, 6,134 entries; CC0, Tier A). Added `importAbbottSmith`, `importHebrewStrong`, `importThayerJsonl`, catalogue entries `abbott-smith`, `hebrew-strong`, `thayer-grc` fetching from the pinned HF revision with byte/SHA-256/article-count verification, and German/French title and error localisations. Thayer remains explicitly flagged `needs_review` with source pages and Strong links; independent scan sampling is the remaining DICT-10 lane. Also ported CC0 Dodson (`74f70358`, 5,410 entries) from the newer main catalogue, reading the already-mirrored HF source at `b7d73c0e/learning/tier-a/dodson-greek-lexicon/dodson.xml`. Added importer tests (`scripture_dictionaries_test.dart`) and updated `aids_test` order; full local source builds passed for all 4 counts (8,674 / 5,896 / 6,134 / 5,410), with `dictionaries_test`, `addresses_test`, `aids_test` and `scripture_dictionaries_test` passing. At that stage the remaining dictionary lanes were DICT-05 (Elementary Lewis/Elyot, completed later the same day — see above), DICT-06 Jastrow, DICT-07–09 scan and Persian sources and DICT-10 Thayer review; heavy OCR stays on Kaggle/Colab.
-- **Mirror all CAMENA and ITTB sources into the HF dataset.** Completed the mirror of the two reader collections that previously fetched directly from GitHub: all **1,751 CAMENA TEI P4 XML files** (including the 1,508 substantive works used by the reader and the excluded fragments; 463 MB of works) and all **3 ITTB CoNLL-U files (47.5 MB)** are now present in `cstr/crispfolio-sources` under `camena/<source-path>` and `ittb/la_ittb-ud-*.conllu`; `camena/LICENSE.md`, `camena/README.md`, `ittb/LICENSE.txt` and `ittb/README.md` are mirrored too. Updated `tool/mirror_camena.py` and added `tool/mirror_ittb.py` to stage and verify these paths; `collections.dart` and `generate_works.py` now read CAMENA and ITTB from the HF mirror (`_catalog`), and snapshots record the remote `mirror_path`. Corrected the remote audit snapshots (`audit/camena_works.json` and `audit/ittb_works.json`) at `54ab836`. Citation pins updated to `54ab836`; Dart collection tests pass.
-- **Project Gutenberg philosophy and theology expansion, third hymns batch.** Added a new **`philosophy-gutenberg` collection with 30 public-domain Project Gutenberg works** and expanded `christian-theology` by **18 works** using verified editor/translator/contributor death dates (all before 1956), plus **104 further CC0 EEBO-TCP hymns and poems** (`ocl-hymns-b03.json`, 17.4 MB). New `philosophy-gutenberg` collection has **30 works** (18.8 MB) by Francis Bacon, George Berkeley, René Descartes, Richard Hurd, David Hume, John Locke, John Stuart Mill, Adam Smith, Thomas Hobbes, Voltaire and others. `christian-theology` now has **184 works** (87.1 MB); `early-modern-thought` now has **2,240 works** (35 PG + 2,205 EEBO-TCP, 784.2 MB). Published at `d5209070230fee2ce1f765eaf3563707a6ee43e4` (152 files, 52.9 MB); citation pins updated to `d520907`.
-- **Live HF corpus audit and dictionary feasibility review.** Re-read the intake flow: per-source `tool/mirror_*.py` builders stage validated files in `build/hf-crispfolio-sources`; `tool/build_hf_catalog.py` builds and audits catalogs, manifest and README; `tool/publish_hf_update.py` publishes cleared items against the current HF parent with size/SHA-256 checks; specialized publishers cover ALCorpus, OCP, tafsir, Tusi, transmission, medieval and asset batches. Audited live HF `main` at immutable commit `74238be2ad44f1392518d1dc013d9bb019e3e367` (2026-12-31T11:09Z): **13,605 variants, 13,016 sources, 4,546 authors, 11,876 works and 5,155 translations**. ALCorpus v0.4.0 remains complete: all **209 editions** (53 Arabic under `alcorpus-v040-ar`, 156 Latin under `alcorpus-v040-la`, 165 works) match `tool/alcorpus_works.json` with zero missing/extra paths and zero SHA-256, byte-count or licence mismatches. Checked local snapshot path coverage against that snapshot with no missing remote paths for arabic_vocalized (68), aristotle (97), byztxt (27), commentary (116), early_modern (2136 at the time of the path check), german_thought, greek_editions (135), hadith (9), hq_etext (124), idealism (305), philosophy (27), plato (84), political_philosophy (13), sefaria_hebrew (77), sefaria_vocalized (37), sermon (150), theology (166) and wroot (114). At the time of that audit the newly added **CAMENA (1,508 works)** and **ITTb (3 files)** reader collections load directly from their pinned GitHub sources and were **not yet mirrored into the HF dataset**; both are now mirrored in full (see the latest entry). The Aphrodisias ZIP is present at HF `aphrodisias/IAph2007inscriptionsXML.zip` from `2bad884`. Dictionary audit recorded in `docs/SOURCES.md` and `tool/lexicon_sources_audit.json`: verified structured, Tier A/B candidates Abbott-Smith TEI (PD, 5,698,817 bytes, SHA-256 `99821bee…`, 6,153 entry tags), Open Scriptures HebrewStrong XML (CC BY 4.0, 2,749,042 bytes, SHA-256 `a628f4f8…`, 8,674 entries), Thayer JSONL (CC0, 6,134 entries, SHA-256 `837eceef…`, machine extraction flagged `needs_review`), Dodson XML (CC0, 5,410 entries, already integrated on newer main), three missing Wiktionary expansions via kaikki (`wikt-tr` 46,254 headwords/60,762 senses, `wikt-tr-de` 819/1,096, `wikt-ar-de` 371/722; CC BY-SA 4.0 Tier B), Elyot 1538 CC0 TEI, and Elementary Lewis CC BY-SA 4.0 Tier B. Held or excluded DSAL Steingass (CC BY-NC-ND 2.0), theobeers-DDSA derivative, UZH Dictan Georges (conflicting grant/wording), Georges 1910/Zeno-derived JSON (provenance unresolved), Klein (modern copyright) and unclear OMW Persian/Hebrew terms. Added pending dictionary lanes DICT-01–09 to `PLAN.md`; no heavy OCR/extraction was run on the Mac (Kaggle/Colab guidance applies to future batches).
-- **Universal Dependencies Latin and Greek treebanks intake (Tier B).** Added seven official UD r2.19 treebanks as the `ud` collection: Latin-Perseus (2,273 sentences/29,223 tokens, CC BY-NC-SA 2.5), Latin-PROIEL (18,689/205,566, CC BY-NC-SA 3.0), Latin-LLCT (9,023/242,411, CC BY-SA 4.0), Latin-UDante (1,723/55,555, CC BY-NC-SA 3.0), Ancient Greek-Perseus (13,919/202,989, CC BY-NC-SA 2.5), Ancient Greek-PROIEL (17,082/214,005, CC BY-NC-SA 3.0), and Ancient Greek-PTNK (1,576/39,509, CC BY-SA 4.0): total 64,285 sentences / 989,258 tokens. Pinned each repository at its r2.19 commit with SHA-256 and file metadata in `tool/ud_treebanks.json`, added `ud.g.dart` and tests, and kept all seven Tier B (download-only, omitted from store builds). All 21 CoNLL-U files, licenses and READMEs are mirrored in `cstr/crispfolio-sources` under `ud/<repository>/`. All 70 collection tests pass.
-- **Index Thomisticus Treebank intake (Tier B).** Added the official Universal Dependencies Latin-ITTB r2.19 release (`99da4cee`, source `UniversalDependencies/UD_Latin-ITTB`, upstream `CIRCSE/IT-TB`), licensed **CC BY-NC-SA 3.0** per `LICENSE.txt` and README. Audited three CoNLL-U files: 26,977 sentences / 450,517 tokens — development 2,101 sentences/29,888 tokens, test 2,101/29,842, training 22,775/390,787 (Summa contra Gentiles plus 3,290 concordance sentences of *forma*). Added the `ittb` collection and `ittb.g.dart` with lemmas, morphology, syntax and dependency heads via `importConllu`, plus `tool/ittb_works.json`. Tier B: download-only and omitted from store builds. All 67 collection tests pass.
-- **CAMENA and Inscriptions of Aphrodisias intake.** Audited and added two Tier-qualified corpora from the featured-site review. CAMENA Neo-Latin: verified the pinned GitHub archive `771bb7f96826dfacdd920e48b8dfb2c33c52efe7` (SHA-256 `615af855…`), parsed all 1,751 TEI P4 XML files, confirmed the repository CC BY-SA 4.0 licence and no conflicting per-file terms, excluded 215 `_front`/`_back`/`_index` fragments and 28 files under 300 words, and added **1,508 works / 50,074,154 words** (808 Poemata, 325 Historica & Politica, 255 Thesaurus Eruditionis, 120 CERA) as the **Tier B** `camena` collection. Added `tool/mirror_camena.py`, `tool/camena_works.json`, `camena.g.dart`, XML-declaration-aware decoding in `Loader.xml` (CAMENA has 506 ISO-8859-1 files), and tests. Inscriptions of Aphrodisias: verified the KCL/Cambridge EpiDoc ZIP (1,505 XML inscriptions, 53,897 edition words, 1,495 Greek / 10 Latin), every file carries a CC BY 2.5 notice and the deposit is CC BY 4.0; published the pinned ZIP and full per-file audit to `cstr/crispfolio-sources` at commit `2bad8847665253b6f98a8196359650604e5768e8` (`aphrodisias/IAph2007inscriptionsXML.zip`, `audit/aphrodisias_works.json`) and verified remote sizes/SHA-256 by read-back. Added the **Tier A** `aphrodisias` epigraphy collection (one work of 1,505 inscriptions, EpiDoc importer), `tool/mirror_aphrodisias.py`, `tool/aphrodisias_works.json`, `tool/aphrodisias_published.json`, and `ZipEntries` loading. All 66 collection tests pass; both collections exclude ND material and `camena` is omitted from store builds.
-- **Featured-site licence assessment.** Reviewed the linked classical resources: CAMENA Neo-Latin (`nevenjovanovic/camena-neolatinlit`) is CC BY-SA 4.0 with 1,751 TEI XML files/50.46 million words and is a strong Tier B candidate; Inscriptions of Aphrodisias (KCL Figshare, CC BY 4.0; original CC BY 2.0 UK) is a strong Tier A EpiDoc candidate (~1,500 inscriptions, 3.73 MB); Index Thomisticus Treebank is CC BY-NC-SA 3.0 (Tier B treebank subset, while Corpus Thomisticum itself is all rights reserved); Center for Hellenic Studies online publications default to CC BY-NC-ND 3.0 (ND excluded, though some individual sourcebooks are CC BY 3.0); Arachne/iDAI.objects is CC BY-NC-ND 3.0 DE and iDAI.publications restricts automated downloads (excluded); Classical Continuum/New Alexandria is an open-access research journal rather than a primary-text corpus; Perseus/PhiloLogic and Tufts overlap existing Perseus collections; TEI provides standards, not texts; ISAW and DAI mainly provide object/archaeological databases requiring individual review. Added CAMENA and Inscriptions of Aphrodisias rows under `docs/SOURCES.md` “Worth adding”; neither is mirrored yet.
-- **BKV 1912 Griechische Liturgien: Schermann introductions cleared.** Split the BKV Band 5 attributions carefully: Remigius Storf translated the nine liturgies, Theodor Schermann (1878–1922; GND `117221295`, Wikidata `Q54911694`) wrote the eleven standalone introductions, Stephan Krottenthaler (born 1874; death date still unknown) translated the two Palladius/Gerontius works and wrote their two translator introductions, and the joint `Vorwort`/`Einleitung zu den Liturgen` remains held because Storf's death date is unverified. Added Schermann to `tool/import_bkv.py` as verified, added per-work `CONTRIBUTOR_OVERRIDES` for Band 5 and the Lucot translation, recorded Storf/Krottenthaler/Lucot blockers, and refreshed the registry. Published the 11 cleared Schermann introductions at HF commit `2369e42c98577ec21137ba211421b6804857095b` (parent `31fcd777`, remote manifest 13,293 rows); independent read-back verified all 11 hashes/sizes, clearance registry 702 items / 546 cleared / 152 pending / 4 excluded, README 543 cleared public-domain files and 507 BKV translations. `public-domain.g.dart` now has 520 works; all 63 collection tests pass. The remaining 150 pending BKV EPUBs are not Tier A or B under current evidence: 41 published 1931 or later (US copyright still in force), 13 missing publication years (12 Theresia Alkofer volumes and the Thomas *Arbeitsübersetzung*), 1 Genoude `de-loraison-dominicale-2` modern-notes hold, 3 Hörmann identity-conflict holds, and 92 pre-1931 items either with unverified contributor death dates (Storf, Krottenthaler, Lucot, Anselm Eberhard, Baer, Hartl, Mertel, Steeger, Geh, Kozelka, Stoderl and others) or known blockers (Stegmann, Mitterer, Haeuser, Landersdorfer, Fendt, Baur, Bigelmair). None has a Tier A open licence or a verified publisher/CC licence that would qualify for Tier B.
-- **Licence-tier audit, Genoude Tertullian batch, and held BKV candidates.** Reviewed the remaining candidates item by item against the Tier A/B policy. Verified Antoine-Eugène/E.-A. de Genoude (1792–1849; GND `117536032`, Wikidata `Q2853923`) and audited all 28 dated French Tertullian EPUBs (2002–2005) plus `bkv-a-scapula`: 27 contain only the 1852 Genoude translation and Genoude's original notes; `bkv-de-loraison-dominicale-2` contains two modern `[Note d’Internet]` annotations and remains pending. Corrected `tool/import_bkv.py` to preserve `E.-A. de Genoude` as a contributor, use the underlying 1852 print year instead of the 2002–2005 transcription year, insert appended bibliographic metadata before the `(Translation, …)` marker, add an edition override for `bkv-a-scapula`, and record the modern-notes hold. Added a documented blocker for Josef Hörmann after the exact-title Epiphanius catalogue record linked GND `1181396190` (1888–1969) conflicted with GND `1055493719` (1881–1951), keeping the three Epiphanius items pending. Recorded that four Palladius/Melania items attributed to Remigius Storf were actually translated by Stephan Krottenthaler (born 1874; death date still unverified), that Schermann's introductions are distinct, and that the Alix and Fr. Wilfrid Bonaventure candidates still lack verified death dates (title-page checks confirmed the 1854 and 1928/1923 print facts). Marked `scta-corpus-2026.10` cleared as an optional Tier B separate collection (`mirror=false`). Refreshed and published 28 newly cleared BKV texts at `0469c7f7c6ae4e20d20b96196caca62acc10b4bc`; independent read-back verified all 28 file bytes/hashes and manifest rows, 13,133 manifest rows total, registry 702 items / 535 cleared / 163 pending / 4 excluded, README 532 cleared public-domain texts and 496 BKV translations, with `bkv-de-loraison-dominicale-2` still pending and `bkv-aquinas-*` still cleared but unmirrored.
-- **SCTA research-reading audit and local reader integration.** Audited the seven remote `scta-research-reading` works (nine language variants) from live SCTA XML individually: `glossaordinaria` (15 CC BY-NC-SA 4.0 components), `da-3` (1 CC BY-SA 4.0), `UD1xh4` (50 CC BY-NC-SA 4.0: 4 German, 2 English, 44 Latin), `zef3dd` (64 CC BY-NC-SA 4.0), `da-28` (8 CC BY-SA 4.0), `candiasentcommentary` (2 CC BY-NC-SA 4.0) and `P8h6b5` (1 CC BY-NC-SA 4.0). All 141 components are draft transcriptions with allowed Tier B grants and zero held components. Re-split `UD1xh4` by `<text xml:lang>` and reproduced all three rendered files exactly (SHA-256 and bytes) and matched the other six raw corpora to their remote pins; verified all nine files at pinned revision `63167d63524d9b3913e9d940604723d6752b368c` against the Hallberg/SCTA publication receipt (`audit/hallberg-scta-publication-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869.json`). Added the audit metadata under `scta_research` in `tool/medieval_followup_acquisition.json`, appended the nine remote pins to `tool/medieval_witness_published.json`, regenerated `scta.g.dart` (222 works) and `public_domain.g.dart` (509 works), and updated `packages/folio_import/test/collections_test.dart`; all 63 collection tests pass.
-- **HF e-text intake pipeline and scoped-corpus audit.** Mapped the publication flow: per-source `tool/mirror_*.py` scripts fetch and validate sources into `build/hf-crispfolio-sources`; `tool/build_hf_catalog.py` builds and audits the catalogs, manifest and README and verifies mirrored paths and hashes; `tool/publish_hf_update.py` merges cleared items and snapshots into `cstr/crispfolio-sources` against the current parent with size/SHA-256 checks and dry-run support; specialized publishers handle ALCorpus (`tool/mirror_alcorpus.py --publish`), assets, OCP, tafsir, Tusi, transmission and medieval batches. Audited remote HF `main` at commit `fc7558229c18685ffe95a3c8efe37437cb2b2197` (2026-12-30): 12,466 variants, 11,878 sources, 3,761 authors, 10,797 works and 4,978 translations. No HF write token was available at this audit stage; after the user supplied one later on 2026-12-31 the BKV and SCTA batches below were published at `055366174dbc22ba61a1a995ec8bf017877b524d` and `e2b1e0497e6daa1f7fa1d74789a034e33b383e53`.
-- **ALCorpus completeness verified.** All 209 v0.4.0 editions (156 Latin under `alcorpus-v040-la`, 53 Arabic under `alcorpus-v040-ar`) are present remotely across 165 works. The remote path set matches `tool/alcorpus_works.json` exactly, with zero missing or extra paths and zero SHA-256, byte-count or licence mismatches. Zenodo `21065898` is still the latest v0.4.0 release; older Zenodo `18630254` is a v0.2.4 subset.
-- **Scoped corpora and clearance audit.** Registered collections fully match remote paths: commentaries 116/116, sermons 150/150, early-modern thought 1354/1354, German thought 794/794 plus 3 German Wikisource (797 total), philosophy 27/27, political philosophy 13/13, Vetera Novis 321/321, medieval e-texts 279/279 variants, Aristotle 47 works/97 variants, Plato 36 works/84 variants, and Wroot 114/114 published files plus the source archive. Remote counts include EEBO-TCP 1319, Project Gutenberg 566, Deutsches Textarchiv 486, Vetera Novis 323, idealism 305, openMGH 153, Salamanca 126 and ALCorpus 209. `croala` (148) and `digiliblt-open-*` (349) were already mirrored, so their `docs/SOURCES.md` rows were corrected. At the audit stage, `tool/hf_clearance.json` recorded 368 cleared items (366 mirrored; the two cleared but unmirrored items are `bkv-aquinas-de-1886-1892` and `bkv-aquinas-la-1888`, BKV division HTML only), 330 pending items (mostly BKV EPUBs needing translator/publication-year checks or blocked by US copyright) and 4 excluded (later same day: 506 cleared, 192 pending, 4 excluded; see below).
-- **SCTA gap review (MED-28).** `tool/scta_works.json` lists 214 `download:true` works. Remote SCTA coverage has 220 manifest rows (187 `scta-reading`, 9 `scta-reading-by`, 7 `scta-reading-pd`, 4 `scta-reading-by-sa`, 9 `scta-research-reading` files for 7 works, and 4 `scta-source` audit paths) covering 209 works. At audit stage, 3 local works absent remotely were eligible CC BY-NC-SA and awaited an HF write token (the later SCTA batch lists all four published works): `guqs8x` (Bartolomé de las Casas, *De unico vocationis modo*), `turrettinusinstitutio` (Franciscus Turrettinus, *Institutio theologiae elencticae*, 13 components) and `x53goz` (Stefan Yavorskyi). Eight ND works are held (`wodehamlectura`, `qda`, `anconacommentary`, `gilesromaquodlibeta`, `mirecourtcommentary`, `dinkelsbuhllectura`, `picoapologia`, `melanderdeanima`) and `ddbrugescommentary` returns an empty `teiCorpus` (87 bytes). At this audit stage `summahalensis` was excluded in the registry until its older CC BY-NC-ND 3.0 notice was settled; the live API already reported 2,389 components all CC BY-NC-SA 4.0 with no ND hits, and that hold was removed later the same day (see the SCTA gap-closure entry below). Remote also carries 7 works / 9 variants under the newer `scta-research-reading` source not in the local registry (Glossa Ordinaria, Guillelmus Hedo, Bullinger in German/English/Latin, Johann Gerhard, John of Jandun, Peter of Candia and Porphyry).
-- **Plan and source-document cleanup.** Removed completed ECC-03, ECC-05, ECC-06 and ECC-07 from the open lanes in `PLAN.md` (already recorded in HISTORY on 2026-12-27) and GRC-OCR-6 from `docs/PLAN.md`; narrowed BIB-06/07/09, ARI-02/03/04/07 and MED-24/28 to their genuinely remaining work. Updated stale `docs/SOURCES.md` entries for `croala` and `digiliblt`, added the verified ALCorpus collection row, and recorded the SCTA audit.
-- **BKV clearance refresh and local mirroring.** Fixed `tool/import_bkv.py` to parse Roman-numeral publication years, preserve full contributor names, apply volume-level contributors and safely re-evaluate existing pending entries with `--refresh-pending`. Verified translator/editor dates against GND, Wikidata and biographical references. The refresh cleared 137 BKV EPUBs (29 1838 French Jerome/Matougues volumes, 15 Schade, 23 Kellner, 14 Euringer, 11 Weiß/Stolz, 6 Koetschau, 5 Braun, 5 Cohn, and smaller verified groups) and recovered `bkv-johannes-damaskus-de-1923` from its typo `Dionys Steinhofer` as a 138th newly mirrored item. `tool/hf_clearance.json` now has 506 cleared (504 mirrored; still the two Aquinas division-HTML items unmirrored), 192 pending and 4 excluded. The 189 pending BKV EPUBs remain held for reasons including unknown contributor death dates (53), missing publication years (14), publication after 1930/US copyright, or known translators dying after 1955 (Stegmann, Mitterer, Landersdorfer, Haeuser, Baur, Bigelmair, Fendt). Published the 138 new files with updated catalog, manifest, translations index, clearance registry and README at commit `055366174dbc22ba61a1a995ec8bf017877b524d`; the remote manifest contains all 468 mirrored BKV variants.
-- **SCTA gap closure and local staging.** Rechecked the four missing eligible SCTA works against the live XML: `guqs8x` (2,115 bytes; 1 CC-BY-NC-SA component), `turrettinusinstitutio` (172,505 bytes; 13), `x53goz` (25,245 bytes; 1) and `summahalensis` (31,148,517 bytes; 2,389, zero held). Added all four with exact hashes/coverage to `tool/medieval_followup_acquisition.json`, removed the obsolete `summahalensis` exclusion from `tool/scta_works.json`, removed `scta.x53goz` from `tool/works_without_text.txt` (it now has 2,187 words; `guqs8x` remains a 5-word placeholder), and extended `tool/mirror_medieval_followup.py` with `--stage` for offline materialization. Published the four works at commit `e2b1e0497e6daa1f7fa1d74789a034e33b383e53` (receipt `audit/medieval_f31be625b35e6476d0688dc5fb3c0df2c7a4e7042d823b4b7aace38de58f0c4a.json`; all 15 payload rows passed independent read-back verification), integrated the receipt into `tool/medieval_witness_published.json`, regenerated `scta.g.dart` (213 works) and `public_domain.g.dart` (481 works), and updated the collection tests. Remote now has 225 SCTA manifest rows across 213 works.
+- [x] **NLP-11** Validate the remaining 261 lemma, 75 word class and 119 inflection cases on independent sentences before changing the preferred reading.
+
+  - Freeze the reader at af6e6709. Use the screened Querolus, Sabellicus and two Ennius samples. Measure recurrence of the development discrepancies and compare shared-first ranking with a restricted alternative that requires a model word class unsupported by the reader and one matching shared lemma. Report strict gains, losses and unresolved cases separately. Keep the existing first choice unless a policy improves every sample without losing any correct first readings.
+
+- [x] **NLP-13** Compare WORDS noun entries against the edition or unambiguous reading gender. Keep compatible alternatives, offer a resettable meaning choice per occurrence in sentence study and protect edition glosses. Evaluate with the pinned dictionary and Vulgate, unit tests and Chromium. Keep the WORDS pack adapter and selection state in Folio.
+
+- [x] **NLP-14** Evaluate contextual sense ranking on the pinned Lewis and Short binary citation set. Compare Latin BERT with frequency and surface baselines using disjoint normalized contexts. Add a reusable local CrispNLP inference tool with exact occurrence selection. Connect Folio to optional installed Lewis and Short sections, keep source identifiers distinct from WORDS and Georges, preserve editorial and manual choices, and abstain on ambiguous mappings. Test actual weights, dictionary, native and browser behavior.
+  - [Local helper setup and evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/135e1325691138ce07f0128dc84cfef556d6718e/tools/nlp/LATIN_WSD.md). With Lewis & Short installed, open **Study this sentence → Glosses** and explicitly send the sentence to the loopback helper. The numbers in parentheses are word positions. Suggestions are temporary.
+  - Five grouped folds scored 6,407 of 8,347 correctly. At the 0.02 cosine margin, 5,106 of 6,093 returned suggestions were correct. The installed dictionary resolved 154 of 201 keys under strict article checks. No Vulgate accuracy claim or automatic gloss replacement.
+
+
+- [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
+- [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
+- [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
+- [x] **NLP-04** Bridge native and browser predictions to the same analysis. Require exact surface and range alignment. Run live parity checks with and without model predictions.
+- [x] **NLP-05** Resolve dictionary headwords and alternatives through the shared API. Keep article rights, downloads, edition selection and sense display in consumers.
+- [x] **NLP-06** Expose conservative and optional predicted vowel lengths, syllables, stress and meter evidence separately. Apply reversible Unicode edits through crisp-diacritics with no automatic document mutation.
+- [x] **NLP-07** Wire CrispOffice inspection, inflection, proofreading suggestions, preview and explicit application with undo. Test the actual CLI and editor.
+- [x] **NLP-08** Wire CrispFolio word and sentence views and CLI. Compare shared and previous behavior before retiring duplicate paths. Keep Bible references, commentary, alignment, edition overrides and reading history local.
+- [x] **NLP-09** Exercise the shared contract with Greek, Hebrew, Arabic and Persian, preserving script-specific analyses and model capabilities. Document pinned sources and test outcomes, including unavailable capabilities.
+
+- [x] **LAT-07d Morphology transfer.** [Two further works](LATIN_AUTHORS.md) with 13,910 tagged words, screened against prior samples and the 87 listed expansion sources. Keep these and LAT-07b outside rule selection. Earlier syntax and teacher training exposure remains unverified.
+- [x] **LAT-08 Candidate coverage.** [Gap audit and pronoun paradigms](LATIN_CANDIDATES.md) raised strict candidate coverage from 47,318 to 49,556 of 71,261. Ennius regression results were unchanged. The Sabellicus replay gained 276 complete candidates.
+- [x] **LAT-09 Gender and agreement.** [Gender audit and sentence hints](LATIN_GENDER.md) distinguish missing gender, compatible common forms and explicit conflicts. Offline hints matched 800 of 882 scored genders and 43 of 46 in the reserved Ennius sample. Hints stay outside strict scores.
 
 ## 2026-12-30
 
-- **Automated OCL EEBO-TCP intake, second hymns and devotional poetry batch.** Added `ocl-hymns-b02.json` with **57 further CC0 EEBO-TCP hymns and devotional poems** by 57 named authors (8.9 MB), bringing `early-modern-thought` to **2136 works** (35 Project Gutenberg + 2101 EEBO-TCP, 766.8 MB). Published at `74238be` (57 new files, 8.9 MB); citation pins updated to `74238be`.
+- Connected passage playback to system voices on Apple platforms, Android and Linux. Each completed utterance advances the queue. Stop cancels pending segments.
+- Verified 266 Gutenberg commentary and sermon paths, sizes, licences and SHA-256 values against the published catalogue at dcc42264.
 
-- **Christian theology collection expansion.** Extended `christian-theology` from 100 to **166 public-domain Project Gutenberg works** (70.4 MB additional total) by adding 48 further works from cleared authors under a relaxed per-author limit (up to 30), after PG header checks for absent translator/editor credits. Published 66 new files beyond the previous 100 (27.8 MB) at `826109b`; citation pins updated to `826109b`.
+- Added passage and range playback for aligned editions on the web. The reader offers local system voices and optional English and German CrispASR voices.
+- Integrated catalogue TSV export, author lookup, Arabic construct chains and a build-pinned dataset index.
+- **LAT-01 Morphology.** Generate paradigms from stems and principal parts. Extend the frequency range and support irregulars, compounds, enclitics, historical variants and medieval spellings. Keep hypothetical analyses of unseen words identifiable and separate from attested dictionary records. Check candidate recall, false positives and index size.
+- **LAT-02 Evaluation.** Report strict and convention-aware results by corpus and word class. Separate missing candidates, ranking errors and annotation differences on 71,261 tagged words. Record input hashes, lexical and feature matches, dependency, quantity and runtime measurements.
+- **LAT-03 Lexicography.** Generate a multilingual name and dictionary index with spelling variants, paradigm, gender where known, entity class, article identifiers, sources and licensing. Keep homonyms distinct. Share lemma and article resolution across dictionaries. Keep historical entity identification separate from inflection. Test forms and names absent from the source fixtures.
+- **LAT-04 Context.** Train a compact ranker over compatible analyses using reviewed training splits. Combine local government, agreement, address, clause and verb evidence with optional aligned CrispNLP morphology and dependencies. Compare lexical, contextual and model-assisted order on identical candidates. Retain alternatives and measure regressions by genre before changing defaults.
+- **LAT-05 Quantity.** Integrate lexical stems, inflectional quantities, contextual predictions and metrical evidence with the crisp-diacritics workflow. Offer original, shared and predicted vowels with explicit uncertainty. Measure vowel precision and coverage on held-out material. Keep the font responsible only for rendering.
+- **LAT-06 Reader.** Connect the shared analysis to web and native word and sentence views. Verify that tapping *creavit* leads to the same analysis, dictionary choices and quantity evidence in both. Respect editorial precedence, manual selection, offline fallback, model availability and UTF-8 alignment. Check ambiguous, unseen and repeated forms, source preservation and reader performance.
+- **LAT-07a Spelling and case audit.** [Documentary Latin](LATIN_HYPOTHESES.md) and [all 15 strict regressions](LATIN_CASE_AUDIT.md) reviewed. Retain the ambiguous *cum* cue pending independent evidence.
+- **LAT-07b Additional works.** [Overlap-screened evaluation](LATIN_HOLDOUT.md) covers offline morphology on two additional Seneca plays and CrispNLP syntax on four sixth-century authors. The learned case component cost one strict match on the plays.
+- **LAT-07c Predicted macrons.** [Paired evaluation](LATIN_MACRONS.md) on Kirtland’s reader and three new verse books. Count shared and additional marks separately, including gains and losses from CrispNLP.
+- Add [name hints](LATIN_WORDS.md#biblical-names) for *Emath*, *Esther*, *Helcias*, *Merari* and *Nun*. Distinguish Hebrew acrostic headings in Psalms and Lamentations.
+- Expand [biblical name hints](LATIN_WORDS.md#biblical-names) to 160 entries. Distinguish *Satana* in direct address and after a preposition, and connect PROIEL *Antiochea* to *Antiochia*.
+- Recheck *maria* after adding nautical and direct address cues. Allow a [sentence reading](LATIN_WORDS.md#sentence-study) to be selected and reset for one occurrence.
+- Recheck [*maria* in poetry](LATIN_WORDS.md#seas-in-poetry) with edition vocabulary. Verified the nine CIRCSE lemmas, separate Virgil and Lucan samples, coordinated names and the 54 Vulgate readings.
+- Compare [neuter plural case ranking](LATIN_WORDS.md#neuter-plural-case) across all 15 UD Latin r2.14 files. Check nominative and accusative matches separately.
+- Restore the three lost nominatives in ITTB and PROIEL and recheck all 5,359 neuter plurals.
+- Compare [Latin phrase readings](LATIN_WORDS.md#homographs-in-word-study) with isolated lookup. Across five UD treebanks, all 378 matches for *creatura*, *creaturae* and *creaturam* are nouns. Keep the participle available in the reader.
+- First UI slice: catalogue facet dialog, counts conditioned on other filters, hierarchical subject and literary form selection, unknown versus verified absence, author/source views and filtered TSV export. Pilot bare factual tags on canonical works only; edition/work detail views show classification scope, evidence, revision and separate licence. Tradition and region remain unclassified pending reviewed evidence. Broader coverage, provisional controls and shareable filters remain open.
+- Chronology foundation: typed source-backed event claims, original eras and year limits, conservative approximate Hijri search bounds, inclusive overlap, independent metadata licence gate, unknown-date separation and deterministic chronology ordering. Populate reviewed dates and wire UI ranges and sorting in subsequent slices; legacy floruit strings are not parsed as life events.
+- **IND-PG-01/02 — historical English reading editions:** published and independently verified 24 source files (28,640,316 UTF-8 bytes) in `cstr/crispfolio-sources`. [Batch 1 registry](../tool/indic_pg_b01.json): eight editions including Dhammapada, Bhagavad Gītā, Jātaka and Rāmāyaṇa. [Batch 2 registry](../tool/indic_pg_b02.json): sixteen editions including remaining Ganguli Mahābhārata books 2–18, remaining Dutt Rāmāyaṇa volumes 2–4, Harivaṃśa, Viṣṇu Purāṇa, Śaṅkara/Thibaut Part I, Kālidāsa and Śūdraka. All sixteen files match size and original cleaned Git blob at [HF revision f4bcf4c](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/f4bcf4cee9501836b6bd468117ec9c31445e4079). Batch 1 public-domain licence metadata correction succeeded. The existing [importer](../tool/mirror_indic_pg.py) retains provenance, edition scope, credits and immutable readback; app-specific reader navigation and local import smoke tests remain separate and unverified.
+- **IND-BATCH-03 — published and verified:** [six PG editions](../tool/indic_pg_b03.json) (2,782,701 bytes) and [four original-language SARIT TEI witnesses](../tool/indic_sarit_b03.json) (1,078,372 bytes) passed upstream Git-blob deduplication and checksum verification: Rāmānuja/Thibaut Śrībhāṣya (PG 7297, recovered Latin-1), Woodward Dhammapada, historical Buddhist catechism/compilations and Bühler's Jain study; Pātañjalayogaśāstra, Pravarasena's Māhārāṣṭrī Prakrit Setubandha, Jain Yogapradīpa manuscript witness, Sarvadarśanasaṃgraha. Preserve SARIT CC BY-SA 3.0/4.0 as Tier B, never claim critical collation; Yogapradīpa catalogue says 142 verses, TEI 139 groups/141 labels; source Setubandha declares sa-Latn despite Prakrit. PG 3283 still fails original blob check. Neumann three volumes and Johnston Yoga Sūtras already in HF; skipped duplicates. Workflow [52831113783](https://github.com/CrispStrobe/CrispFolio/actions/runs/52831113783) completed successfully; all ten HF paths independently match exact byte size and Git blob (PG revision d371d33, SARIT revision dda3c46); reader smoke tests remain unverified.
+- **IND-BATCH-04 — published and verified:** [PG registry](../tool/indic_pg_b04.json), [SARIT registry](../tool/indic_sarit_b04.json), [workflow 52833751992](https://github.com/CrispStrobe/CrispFolio/actions/runs/52833751992). eight independent historical English PG editions (5,878,153 UTF-8 bytes) and two SARIT original-language scholarly witnesses (2,072,481 bytes). PG: Dasgupta History of Indian Philosophy vol. I, Eliot Hinduism and Buddhism vols. I–III, Shinran Buddhist Psalms (Yamabe/Beck), Arnold Indian Poetry, Tagore/Underhill Songs of Kabir, and Monier-Williams Buddhism. Record comparative historical scholarship as such, not scripture; poetry anthologies/selection scope explicit. SARIT: Āryadeva Caryāmelāpakapradīpa (editor/copyright holder Wedemeyer explicitly distributes CC BY-SA 3.0; retain critical apparatus and multilingual glossaries) and Vṛnda Siddhayoga (1894 base, CC BY-SA 4.0, commentary omitted, duplicate/missing chapter labels preserved, historical medical scholarship only). Skip existing SARIT Buddhacarita and Padārthadharmasaṅgraha; hold rough OCR, PG 57380 (Moore introduction author died 1961), PG 3283 (both plain text variants fail exact upstream blob check). Local Python TEI validation passed on both exact full files; all eight PG source and cleaned Git blob pins verified. HF path check confirmed all ten destinations were absent before publication. Workflow 52833751992 succeeded; independent HF stat checks verified all ten paths, exact sizes and blobs (PG revision 6843454; SARIT revision 5b4e55d). App reader smoke tests remain separate.
+- **IND-BATCH-05 — published and independently verified:** [registry](../tool/indic_pg_b05.json), [workflow 52835471160](https://github.com/CrispStrobe/CrispFolio/actions/runs/52835471160). 18 PG English files (13,970,065 UTF-8 bytes), including all seven parts of the four-volume Vihari-Lala Mitra Yoga Vāsiṣṭha (1891–1899 historical translation, photographic reprint source and transcriber corrections preserved; translator death date not asserted), all eighteen books/124 chapters of Tawney Kathāsaritsāgara (1880–1884), Dasgupta Yoga as Philosophy and Religion, Vivekananda Jñāna Yoga part II, Olcott Life of Buddha, Tagore Gitanjali (existing German work ID reused) and Sadhana, Müller India lectures, Hearn Gleanings, Mackenzie Indian Myth and Legend, Macdonell History of Sanskrit Literature, and Oman Great Indian Epics. Mark studies, adaptations and selections distinctly from full original translations. PG 41563 recovered via ASCII witness rather than mismatched Latin-1; PG 8390, 5173, 4278 and 22782 held for source blob/marker issues. No SuttaCentral. Exact source and cleaned Git blob checks completed for all 18; all 18 destination files absent at preflight; local Python validated BOM-bearing modern PG files (74250, 72368, 73417) and all catalogue records. Workflow 52835471160 succeeded; all 18 paths independently match exact byte size and cleaned Git blob at [HF revision e48f1ba](https://huggingface.co/datasets/cstr/crispfolio-sources/commit/e48f1ba4fcff1f5f52e49a4edfb870ad5c5bb121). Reader QA remains pending.
 
-- **New Christian theology collection (100 Project Gutenberg works).** Created `christian-theology` with **100 public-domain Project Gutenberg theology, devotion and church-history works** (42.7 MB) selected through OCL discovery from authors already rights-cleared in existing CrispFolio PG snapshots, with pre-1931 editions and PG metadata checked for absent translator/editor credits. Includes B. H. Roberts, Charles Henry Mackintosh, Daniel Defoe, Edward Hoare, Henry Drummond, John Wesley, Mary Baker Eddy, S. Baring-Gould, Walter Richard Cassels, Booker T. Washington, Charles Kingsley, Francis Aidan Gasquet, Jesse Lyman Hurlbut, John Stoughton, John Henry Newman and others. New `tool/ocl_pg_theology_intake.py`, `tool/mirror_theology.py`, snapshot `tool/theology_works.json`, generator entry and collection test. Published at `7a24439` (100 new files, 42.7 MB); citation pins updated to `7a24439`.
+- Moved sentence methods and the raw dependency trace behind the information controls. Latin syntax distinguishes model labels from rule-based readings. In the short genealogy pattern *Isaac autem genuit Jacob*, a second subject label on the final name is displayed as an object with a rule marker. The original dependency and head index remain available for comparison.
 
-- **Automated OCL EEBO-TCP intake, hymns and final core batch.** Added `ocl-hymns-b01.json` with **56 CC0 EEBO-TCP hymns and devotional poems** (13.9 MB; Anglican 37, Puritan 7, Catholic 5, Presbyterian 2, Quaker 2, Congregational 2, Reformed 1) and `ocl-remaining-core-b01.json` with **23 remaining CC0 works** in Christian life, church history and sermons (4.4 MB; Anglican 10, Puritan 9, Quaker 3, Congregational 1). `early-modern-thought` now has **2079 works** (35 Project Gutenberg + 2044 EEBO-TCP, 757.9 MB). Published at `9ecf5e5` (79 new files, 18.3 MB); citation pins updated to `9ecf5e5`.
+- Web Settings now shows the running build and a Hard reset button. A [direct recovery link](https://crispstrobe.github.io/CrispFolio/readings/update/index.html?reset=1) also works for readers installed before the button existed. Reset activates a new copy of the app shell while leaving user data in place.
 
-- **Automated OCL EEBO-TCP intake, remaining moral/social and religious-life batch.** Added `ocl-remaining-thought-b01.json` with **149 further CC0 EEBO-TCP works** by 149 named authors (33.9 MB; Anglican 80, Puritan 46, Quaker 13, Presbyterian 8, Congregational 1, Lutheran 1), bringing `early-modern-thought` to exactly **2000 works** (35 Project Gutenberg + 1965 EEBO-TCP, 739.6 MB). Published at `31fcd77` (149 new files, 33.9 MB); citation pins updated to `31fcd77`.
+- Activated 17 Middle Dutch readings from 16 sources after [checking their grants and published files](https://github.com/CrispStrobe/CrispFolio/actions/runs/52809045852). Their 116,945 passages include two transitional prints and two historical critical transcriptions.
 
-- **Automated OCL EEBO-TCP intake, moral and social philosophy batch.** Added `ocl-moral-philosophy-b01.json` with **100 further CC0 EEBO-TCP moral and social philosophy works** by 100 named authors (21.1 MB; Anglican 43, Puritan 33, Quaker 9, Presbyterian 8, Congregational 3, Lutheran 3, Baptist 1), including James Howell, Robert Filmer, Elinor James, Henry Peacham, George Herbert, John Cook, Charles Davenant and others. `early-modern-thought` now has **1851 works** (35 Project Gutenberg + 1816 EEBO-TCP, 705.7 MB). Published at `1806051` (100 new files, 21.1 MB); citation pins updated to `1806051`.
+- Bundled the glyphs used by the simplified Chinese, traditional Chinese, Japanese and Korean edition titles in two small font subsets. The reader smoke test reopens both edition menus offline and checks for missing fallback requests.
+- Added contextual readings for Arabic adverbials and genitive complements, with [examples and counterexamples](crispnlp.md).
 
-- **Automated OCL EEBO-TCP intake, devotional and religious-lives batch.** Added `ocl-devotional-lives-b01.json` with **100 CC0 EEBO-TCP works** selected from Christian life/society, sermons and church-history/lives under a religious-title filter (22.0 MB; Anglican 39, Puritan 32, Quaker 12, Presbyterian 8, Congregational 5, Baptist 3, Lutheran 1). Authors include John Kelsall, Matthew Henry, Dorothy Leigh, Bartholomew Ashwood, Edward Pecke, Hugh Cloake, John Hartcliffe, Edward Whiston and others. `early-modern-thought` now has **1751 works** (35 Project Gutenberg + 1716 EEBO-TCP, 684.7 MB). Published at `91867a5` (100 new files, 22.0 MB); citation pins updated to `91867a5`.
+- Activated [76 manuscript readings](https://github.com/CrispStrobe/CrispFolio/actions/runs/52785601148) and [20 further Middle English editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52798405208) after independent checks of the published files. The manuscript batch contains 337,699 passages and 4,842,567 tokens.
 
-- **Automated OCL EEBO-TCP intake, second sermons batch.** Added `ocl-sermons-b02.json` with **100 further CC0 EEBO-TCP sermons** by 100 named authors (20.0 MB; Anglican 61, Puritan 35, Catholic 2, Quaker 1, Presbyterian 1). `early-modern-thought` now has **1651 works** (35 Project Gutenberg + 1616 EEBO-TCP, 662.6 MB). Published at `6501833` (100 new files, 20.0 MB); citation pins updated to `6501833`.
+- Audited 66 additional Middle English catalogue leads and tested 45 readings from 44 sources in the reader, covering 86,962 passages and 2,050,471 tokens. Verified the [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52779955583) against source files, catalogue, manifest and receipt. Added all 45 to the reader. The [audit](../tool/scholarly_etext_cme-history_audit.json) lists 22 holds.
 
-- **Automated OCL EEBO-TCP intake, core theology and church-order batch.** Added `ocl-core-theology-b01.json` with **97 remaining CC0 EEBO-TCP works** across controversy/apologetics, church records and order, creeds/catechisms, Bible study helps, theology, devotion and Bible commentary (49.2 MB; Anglican 61, Puritan 23, Baptist 4, Presbyterian 3, Lutheran 2, Congregational 2, Quaker 2). `early-modern-thought` now has **1551 works** (35 Project Gutenberg + 1516 EEBO-TCP, 642.6 MB). Published at `12c65c8` (97 new files, 49.2 MB); citation pins updated to `12c65c8`.
+- Added 40 Middle English editions from the [CME publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52765230032), after excluding eight overlaps with earlier witnesses.
+- Added eight Latin editions and [17 further CroALa witnesses](https://github.com/CrispStrobe/CrispFolio/actions/runs/52778731573), including four attributed historical translations from Greek. Reopened all 25 from verified snapshots with `tool/verify_additional_etext_packs.dart --scholarly PIN_FILE SNAPSHOT_DIR` and checked 20,601 passage references and 244,118 tokens.
+- Added [57 commentary variants](OTZAR_COMMENTARY_FOLLOWUP.md) after [publication and read-back](https://github.com/CrispStrobe/CrispFolio/actions/runs/52778544391). These include 22 complete plain and pointed pairs, two partial pairs and nine edition-specific transcriptions.
 
-- **Automated OCL EEBO-TCP intake, fifth controversy/apologetics batch.** Added `ocl-controversy-b04.json` with **100 further CC0 EEBO-TCP controversy and apologetics works** by 100 named authors (21.5 MB; Anglican 51, Puritan 23, Quaker 10, Presbyterian 9, Congregational 5, Baptist 2). `early-modern-thought` now has **1454 works** (35 Project Gutenberg + 1419 EEBO-TCP, 593.4 MB). Published at `208b4ec` (100 new files, 21.5 MB); citation pins updated to `208b4ec`.
+- [Latin word study](LATIN_WORDS.md#homographs-in-word-study) separates
+  unambiguous forms from spellings that match several lemmas. The concordance
+  follows the chosen group. Arabic reading selection now ranks construct
+  chains, prepositions and the opening invocation using local context.
+- Word study shows two example passages before expansion. The reader labels
+  machine translations once and opens attribution and usage information on
+  demand, including for additional visible columns.
 
-- **Automated OCL EEBO-TCP intake, Catholic/Reformed follow-up.** Added `ocl-catholic-reformed-b02.json` with the remaining **43 Catholic and 31 Reformed CC0 EEBO-TCP works** across core theology, church order, controversy, Christian life and church history/lives (74 works, 37.0 MB). `early-modern-thought` now has **1354 works** (35 Project Gutenberg + 1319 EEBO-TCP, 571.9 MB). Published at `fc75582` (74 new files, 37.0 MB); citation pins updated to `fc75582`.
+- Word, passage and concordance views now use the same grammatical labels.
+  Word study counts each attested reading of a spelling across all matching
+  occurrences. Texts without a lemma layer can be studied by spelling.
+  Greek dialect tags, Hebrew and Aramaic compounds, Coptic pronouns and
+  additional Universal Dependencies features have regression fixtures.
+- The model selector lists installed, downloadable and helper-dependent
+  variants for the language. Word and passage study also offer eligible
+  whole-text analysis without applying it automatically.
+- Integrated [2,503 edition-specific Arabic–Latin ranges](ARI06_CITED_READER_RANGES.md)
+  and contextual Arabic subject and case ranking. Added the reviewed
+  CroALa and Middle English publication recipes. Only verified publications
+  enter the reader catalogue.
 
-- **Automated OCL EEBO-TCP intake, Catholic-first and Reformed-second theology batch.** Added `ocl-catholic-reformed-b01.json` with **100 CC0 EEBO-TCP works** prioritized Catholic (87) then Reformed (13), spanning theology, controversy/apologetics, devotion, creeds/catechisms, church order, biblical helps and Christian life/moral philosophy (44.3 MB). The intake gained multi-subject support plus `--traditions` and `--tradition-priority`; corporate author filters now cover countries, councils, assemblies, universities and similar bodies. `early-modern-thought` now has **1280 works** (35 Project Gutenberg + 1245 EEBO-TCP, 534.9 MB). Published at `4b18043` (100 new files, 44.5 MB); citation pins updated to `4b18043`.
+- **MED-SCHOLARLY-04 (wave 3)** — 27 individually cleared original-language selections (15 Middle English CME, 11 Middle Dutch DBNL, one Latin RBT; 26 public domain, one CC BY 4.0). Independently re-read all 2,646,524 compressed bytes from immutable HF revision `8e45b8afaef6474a904a29775c839bf718222163`, checked the exact publication receipt, staged selections, catalogue and nested manifest, and generated pins; preserve 97 prior rows. Continue other independent-edition searches and mixed-track work. [Edition review](../tool/scholarly_etext_wave3_audit.json).
+- **HALL-MIXED** Four additional explicitly licensed modern translations (one Tier A CC BY 4.0, three Tier B including NC/SA). Independently checked both original and translation grants, exact archive/receipt hashes, immutable HF read-back at `c6459f543b665bd194b032e5097f57e5444a57a6`, catalogue/manifest, and prepared reader and source-mark pins. Six unclear or ND/reserved original-rights cases remain held. All 148 missing translation-grant cases remain held after exact colophon review (147 design-only CC BY, one design reserved). See [review](hallberg-mixed-translation-review.md).
 
-- **Automated OCL EEBO-TCP intake, fourth batch: controversy and apologetics.** Added `ocl-controversy-b03.json` with **100 further CC0 EEBO-TCP controversy and apologetics works** by 100 named authors (27.1 MB; Anglican 40, Puritan 28, Quaker 8, Reformed 7, Catholic 7, Presbyterian 4, Congregational 3, Baptist 3). `early-modern-thought` now has **1180 works** (35 Project Gutenberg + 1145 EEBO-TCP, 490.4 MB). Published at `cce6a7e` (100 new files, 27.1 MB); citation pins updated to `cce6a7e`.
+- Pages published [`d752009b`](https://github.com/CrispStrobe/CrispFolio/commit/d752009b8b74596c602e4bcfdd31218a8d8f1675)
+  with the build time 2026-12-30 13:38:33 UTC. Chromium opened both edition
+  menus in Genesis 1:1, displayed the parse of *creavit* in both views and
+  showed the root و س ع and verb features of يتسع in al-Munqidh 1.8.
+  The live manifest check verified 262 files and a catalogue of 86 models.
+  The archived `9c1721fe` worker waited for the open editor and returned to
+  the paired Genesis link. Hard reload preserved IndexedDB. Live tests also
+  covered the passive jussive in both study views at al-Munqidh 27.23,
+  word lookup on desktop and mobile viewports, and saving a reading.
 
-- **Automated OCL EEBO-TCP intake, third batch: more controversy and apologetics.** Added `ocl-controversy-b02.json` with **100 further CC0 EEBO-TCP controversy and apologetics works** by 100 named authors (21.4 MB; Anglican 46, Puritan 20, Catholic 12, Quaker 6, Presbyterian 6, Congregational 3, Reformed 3, Baptist 3, Lutheran 1). Corporate authors are now rejected anywhere in the author string, and titles that are plays, letters, papers, dictionaries or other non-theological matter are excluded by the intake filter. `early-modern-thought` now has **1080 works** (35 Project Gutenberg + 1045 EEBO-TCP, 463.3 MB). Published at `7d37b49` (100 new files, 21.4 MB); citation pins updated to `7d37b49`.
+- Both edition titles in a paired reader are tested by clicking their text.
+  The word pane puts learning and customization beside the word and groups
+  usage, search, study and editing on one line. Passage and translation
+  controls share their headings.
+- Latin word study now shows the selected parse and grammatical readings
+  beside attested forms. Editions without a lemma layer use a separate
+  on-demand index of possible forms. Selecting a word does not annotate
+  the edition. The full concordance exports the method used.
+- Compatible CAMeL readings take priority over Arabic prefix guesses.
+  New exports retain person and aspect. Information buttons explain the
+  vowel review threshold, alignment overrides and counterpart counts.
+- Added a network recovery page for readers still controlled by the
+  static-heading build, plus a hard reload and UTC build time in About.
+  The browser replay keeps an editing tab open and checks saved data.
+- Integrated the [cited range audit](ARI06_CITED_RANGE_CORROBORATION.md)
+  across 34 witnesses and the [reciprocal alignment audit](alcorpus-extended-audit.md).
+  The reader keeps its existing semantic defaults.
+- The [DCGAS readback](dcgas-full-expansion.md#independent-readback-and-reader-activation-2026-12-30)
+  verified 308 additional objects, preserving the existing 22 pins. The reader
+  now lists 330 editions and reads text inside TEI page and column breaks.
+  The Arabic catalogue adds 92 coverage rows at revision
+  `c6459f543b665bd194b032e5097f57e5444a57a6`.
 
-- **Automated OCL EEBO-TCP intake, second batch: controversy and apologetics.** Extended the pinned intake registry with `ocl-controversy-b01.json`: **100 CC0 EEBO-TCP controversy and apologetics works** by 100 named authors (27.1 MB; Anglican 42, Puritan 13, Quaker 12, Catholic 11, Presbyterian 11, Baptist 4, Reformed 4, Congregational 3). The automated selector now also rejects corporate author strings such as England, Wales, Scotland and Parliament; those entries were excluded before publication. `early-modern-thought` now has **980 works** (35 Project Gutenberg + 945 EEBO-TCP, 441.8 MB). Published at `a24c46c` (100 new files, 27.2 MB); citation pins updated to `a24c46c`.
+- **Early Modern Philosophy & Theology TCP Wave 3, Reformation/Anglican Creeds (+92 Tier A works) and Latin/Arabic/Hebrew Wikisource expansions (+16 Tier B works).** Published 92 Tier A `CC0-1.0` TEI witnesses (8,635,342 words, 56.0 MB TEI) atomically to `cstr/crispfolio-sources` at `2b064abb0c55dd8a24050381d8820dae0f63b276` (run `#52703871691`, independently read back and pinned in `tool/early_modern_tcp_revision.json`, Dart pack smoke 92/92 works, 16,439 passages, 8,575,490 tokens): expanded `early-modern-tcp` from 187 to 271 pure `CC0-1.0` classics (+84: 77 `en` + 7 `la` incl. Bradwardine *De Causa Dei*, Ockham *Disputatio* Latin & English, Julian of Norwich 1670, Walter Hilton *Scala Perfectionis* 1494, Richard Rolle, Nicholas Love *Speculum Vite Cristi* 1494, Thomas More *Dialogue of Comfort*, Galileo *Systema Cosmicum* & *Sidereus Nuncius* with Kepler *Dioptrice*, Hobbes *Problemata Physica*, Selden *Fleta*, Hooker complete 8 books, Tyndale/Frith/Barnes *Whole Workes*, Ridley & Latimer, Lancelot Andrewes *XCVI Sermons*, John Donne *LXXX* & *Fifty Sermons*, *Devotions*, *Biathanatos*, *Pseudo-Martyr*, *Poems*, George Herbert *The Temple* & *Country Parson*, Thomas Traherne *Christian Ethicks*, Joseph Hall *Contemplations* 1–4, Johann Gerhard *Meditations*, Spenser *Faerie Queene*, Hooke *Of Spring*, Boyle, Cudworth, More, Milton, Gibbon *Decline and Fall* Vols. 1–6 & *Vindication*, Hume *History of England* Vols. 1–4, Berkeley *The Analyst*, Boswell *Life of Johnson* 1–2, Samuel Johnson *The Rambler* 1–6 & *Rasselas*, Addison, Robertson, Wesley and William Law), and expanded `creeds-and-councils` from 4 to 12 (+8: *Harmony of the Confessions* 1586, Melanchthon *Augsburg Confession & Apology* 1536, Zwingli *Fidei Ratio* 1548, 1549 *Book of Common Prayer*, 1571 *Thirty-Nine Articles*, First & Second *Books of Homilies* 1547/1571, and 1640 *Constitutions and Canons*). Expanded Wikisource Parquet collections (`CC-BY-SA-4.0`, Tier B; Dart smoke 16/16 works, 94,549 passages, 7,284,486 tokens): `latin-wikisource` 106 → 115 (+9 worldwide-PD editions: Abelard *Theologia scholarium*, Aquinas *Compendium theologiae*, Descartes *Meditationes* Adam & Tannery, Kepler *Somnium*, Pomponazzi *De immortalitate animae*, Oresme *De monetis*, Justinian *Codex* & *Institutiones*, Pope Gregory IX *Decretales*; excluded copyrighted Geyer/CCCM Abelard & St. Bonaventure Scotus editions), `arabic-wikisource` 253 → 259 (+6: al-Šāfiʿī *Kitāb al-Umm*, al-Ḏahabī *Siyar aʿlām al-nubalāʾ*, Ibn Taymiyya *al-Fatāwā l-kubrā*, Ibn Ḥaǧar *Hady al-sārī* & *Taqrīb al-Tahḏīb*, Ṣiddīq Ḥasan Ḫān *al-Rawḍa al-nadiyya*), and `hebrew-wikisource` 58 → 59 (+1: Nathan of Breslov *Likkutei Halakhot*, 36.4 MB, 2.80M tokens).
 
-- **Automated OCL EEBO-TCP intake and 100-work sermon batch.** Added `tool/ocl_eebo_intake.py` (catalogue-as-discovery-only selector, original EEBO-TCP TEI fetch, CC0 header validation, SHA-256/byte pinning, fail-closed registry) and `tool/test_ocl_eebo_intake.py`; the loader in `tool/mirror_early_modern.py` now consumes pinned batch registries under `tool/early_modern_eebo_batches/`. First automated batch `ocl-sermons-b01.json` added **100 EEBO-TCP sermons** by 100 named authors (Anglican 59, Puritan 24, Reformed 5, Presbyterian 4, Quaker 3, Catholic 2, Lutheran 2, Congregational 1), including John Howes, Matthew Mead, Richard Gardiner, Richard James, Thomas Jekyll, Aaron Guerdon, Charles Fitz-Geffry, Cornelius Burges, Daniel Price, Robert Harris and others. `early-modern-thought` now has **880 works** (35 Project Gutenberg + 845 EEBO-TCP, 414.7 MB). Published at `3bfbfd8` (100 new files, 13.3 MB); citation pins updated to `3bfbfd8`.
+- The [Pages run for `dd37ee2c`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52717592965)
+  passed 726 package and 377 Flutter tests with ten skips. The public
+  deployment passed all 259 asset checks and the model catalogue check.
+  Chromium confirmed both edition selectors after reload, independent
+  passage positions, first-click Lane and offline profile migration.
 
-- **Christian sermons, fifth Project Gutenberg batch.** Added 30 further public-domain sermons and addresses to `christian-sermons` (now **150 works**, 52.6 MB): Arthur F. Winnington Ingram (2), Charles Beard (2), Frederic Rowland Marvin, Charles Edward Jefferson, Charles Reynolds Brown, Daniel Alexander Payne, Edward Meyrick Goulburn, Francis Aidan Gasquet, H. C. Beeching, John Codman, John Bovee Dods, Joseph Holden Pott, Norman Maclean, Philip H. Wicksteed, Ezra S. Gannett, C. A. Bartol, William Henry Furness, George Tybout Purves, the Paulist Fathers, John Welch/John Knox/Hugh Latimer’s *Pulpit of the Reformation*, Joseph F. Smith, Mary Baker Eddy, B. H. Roberts, Booker T. Washington, Albert Parker Fitch, Emilius Bayley, John Philip Newman and Richard De Courcy. Authors, editors and translators died before 1956; editions appeared before 1931 (Clovis Chappell, who died 1972, was rejected). Published at `e140852` (30 new files, 5.2 MB); citation pins updated to `e140852`.
+- **EVD-03** Added separate measures for case endings and visible final marks,
+  mark provenance and combined filters for century, genre, author and transcription.
+- **MED-digilibLT** Reviewed 375 editions, [published 349 proofread originals](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/f14d37c63e2f708c6c9b3349f694fa6ad03d94a1)
+  and retained the exact Italian licence per file. Nineteen were already
+  represented and seven were held. The [Textor review](../tool/medieval_textor_queue243_screen.json)
+  screened another 243 records and compared 89 directly with digilibLT.
+- **MED-SCHOLARLY-01/02** Verified [54 Latin, Middle Dutch and Middle English selections](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/4fa3ce10726e381c222b4ddebb894890ea8136b7)
+  and [43 further Latin selections](../tool/scholarly_etext_wave2_audit.json).
+  The two imports produced 136,401 and 44,049 passages respectively.
+- **OTZ-05/06** Activated 77 [Otzar editions](OTZAR_LICENSED.md), including
+  12 Malbim lexical editions with 1,590 direct verse links.
+- **OTZ-02/04/08** All eight [Tosefta editions](OTZAR_TOSEFTA.md) passed
+  reader conversion across 35 chapters and 1,065 passages. Verified the
+  [published revision](../tool/otzar_tosefta_revision.json) independently
+  against all eight pins and 582,918 bytes. Be'eri layout groups and
+  Zuckermandel print sections retain their own numbering. Vilna derivatives
+  with uncertain provenance remain excluded.
+- **HALL-01–03 and SCTA-DATA** Compared 1,745 metadata records, measured
+  source marks and verified [1,449 Arabic and nine SCTA editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/63167d63524d9b3913e9d940604723d6752b368c).
+  Five research assets include 76,960 citations, 3,026,573 ancestor observations
+  and 132 question titles linked to verified texts.
+- **DCGAS-ALL** The [source review](dcgas-full-expansion.md) cleared 216 Greek
+  and 92 Arabic editions, identified two split duplicates and held one
+  edition with a missing grant.
 
-- **Open Christian Library pilot, tenth EEBO-TCP batch.** Added the remaining 44 substantive CC0 EEBO-TCP theology, devotion and Bible-commentary works by 44 additional named authors, completing this scoped slice: Thomas Rogers, Thomas Tillam, Thomas Warmstry, Thomas Whitfield, Thomas Wilcox, Thomas Willis, Timothy Jackson, Walter Jenkins, Walter Marshall, Walter Montagu, William Alleine, William Austin, William Bagshawe, William Bell, William Dell, William Dewsbury, William Evans (2), William Hooke, William Rawlinson, William Salmon, William Samuel, William Sheppard, William Stewart, William Touris, William Turner, William Wheeler, William Wilkinson, Zacharias Ursinus and Zacharie Boyd. `early-modern-thought` now has **780 works** (35 Project Gutenberg + 745 EEBO-TCP, 401.3 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `9c9c944` (44 new files, 11.9 MB); citation pins updated to `9c9c944`.
+- **BIB-10 & MED-33 · Septuagint MT ↔ LXX correspondences, combined lemma/quotation/paraphrase search, and Hallberg licence-check validators.**
+  Added [`septuagint_correspondence.dart`](../packages/folio_core/lib/src/septuagint_correspondence.dart)
+  (`septuagintDivergences`, `septuagintDivergencesForRef`, and `extractSeptuagintCorrespondences`
+  supporting Strong's/lemma/surface bidirectional MT ↔ LXX lookup across LXX numbering shifts with
+  strict `editorialAligned` / `automaticAligned` / `verseCooccurrence` provenance), tested in
+  [`septuagint_correspondence_test.dart`](../packages/folio_core/test/septuagint_correspondence_test.dart).
+  Added [`edition_search.dart`](../packages/folio_core/lib/src/edition_search.dart)
+  (`searchLemmaConcordance`, `extractParaphraseCandidates` with IDF-weighted content-lemma overlap
+  and language stop-lemma filtering, and `searchLemmaQuotationsAndParaphrases`), tested in
+  [`edition_search_test.dart`](../packages/folio_core/test/edition_search_test.dart).
+  Extended [`tool/licence_check.dart`](../tool/licence_check.dart) with strict metadata validators
+  for `tool/hallberg_reader_coverage.jsonl` and `tool/hallberg_scta_reader.json`, and formatted
+  `hq_etext.dart` / `hq_etext_test.dart`.
 
-- **Open Christian Library pilot, ninth EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, focused on theology, devotion and Bible commentary: Phineas Fletcher, Pierre Nicole, Pierre Viret, Pierre le Loyer, Pietro Martire Vermigli, Richard Alleine, Robert Gordon, René Rapin, Richard Brathwaite, Richard Gilpin, Richard Sheldon, Richard Whitford, Robert Barclay, Robert Fludd, Samuel Bolton, Sebastian Benefield, Susanna Bell, Thomas Ailesbury, Thomas Barlow, Thomas Blake, Thomas Calvert, Thomas Horton, Thomas Jenner, Thomas Ken, Thomas More and others. `early-modern-thought` now has **736 works** (35 Project Gutenberg + 701 EEBO-TCP, 389.5 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `92d5329` (80 new files, 39.7 MB); citation pins updated to `92d5329`.
+- The [Pages build at `04adf578`](https://github.com/CrispStrobe/CrispFolio/actions/runs/52707595669)
+  passed 716 Dart and 376 Flutter tests with ten skips. Checked 259 assets
+  and 86 models on the live site. Chromium verified first-click Lane, study
+  section order, both Genesis menus, independent session positions and an
+  offline profile upgrade from `f7fc18c1`.
+- Restored the historical review tool alongside the separate dual-evidence
+  experiment. Installed both missing dependencies in the existing Python
+  test environment. The isolated suite passed 1,136 checks with 16 skips.
 
-- **Christian sermons, fourth Project Gutenberg batch.** Added 30 further public-domain sermons and addresses to `christian-sermons` (now **120 works**, 47.3 MB): Andrew Snape, Daniel Defoe, E. H. Chapin, Edward Hoare (3), Francis Greenwood Peabody, Francis J. Grimké, Henry Benjamin Whipple, Isaac Watts, James Baldwin Brown, James Slade, James Walker, John Brown, John Stoughton, John Tulloch, Lyman Hotchkiss Atwater, Mark Hopkins, Minot J. Savage, Nathan Perkins, Newell Dwight Hillis, Robert Cushman, Robert Louis Stevenson, William Bengo' Collyer, William Dealtry, William Jennings Bryan, William Morley Punshon, William Osler, William Penn and H. J. Wilmot-Buxton. Authors died before 1956; editions appeared before 1931. Published at `75d2571` (30 new files, 6.6 MB); citation pins updated to `75d2571`.
+- Checked all 1,071 expanded Arabic pins and nine new SCTA witnesses across
+  the generated catalogues. Opened three Arabic samples and all nine
+  commentaries with the app importer, totalling 5,417 passages.
+- Expanded the Arabic mood check to 21 further verb contexts. The reader
+  requires both a preceding preposition and subjunctive evidence before
+  replacing a guessed name in this construction.
+- The [lexical review tool](ARI06_LEXICAL_HISTORICAL.md) gained six correct
+  matches on 54 independent scenarios without losing correct matches or
+  adding wrong ones. All four [pooled retrieval](ARI06_POOLED_NULL_RETRIEVAL.md)
+  profiles failed qualification. The citation map covers 25 Latin paragraphs
+  in 17 intervals. Automatic reader defaults remain unchanged.
 
-- **Biblical commentaries, fourth Project Gutenberg batch.** Added 23 further public-domain commentaries and expositions to `christian-commentaries` (now **116 works**, 78.0 MB): Andrew Harper’s Expositor’s Bible Deuteronomy (ed. W. Robertson Nicoll), George Adam Smith’s *Four Psalms*, George Foot Moore’s *The Literature of the Old Testament*, Louis Ginzberg’s *Legends of the Jews* vols. 1–2 (tr. Henrietta Szold), Martin Luther’s *Manual of the Book of Psalms* (tr. Henry Cole), Robert Cleaver Chapman, S. Baring-Gould, Sylvester Bliss, Walter Richard Cassels, John Edgar McFadyen, Isaac Landman, William E. Barton (2), Carl Safford Patton, Ellen G. White, Emile Joseph Dillon, James Hudson Taylor, James White, Josiah Blake Tidwell (2), James Oscar Boyd and Arno Clemens Gaebelein. Authors, translators and editors died before 1956; editions appeared before 1931. Published at `40293bc` (23 new files, 11.5 MB); citation pins updated to `40293bc`.
+- Added Arabic particle and verb mood explanations to the reader and CLI.
+  Existing marks and manual choices take priority over automatic readings.
+- [Hierarchical witness retrieval](ARI06_HIERARCHICAL_RETRIEVAL.md) preserved
+  56 structural decisions and 12,784 anchor observations in streaming replay.
+  In qualification, wrong choices fell from eight to two but correct full-work
+  matches fell from four to zero. Reader defaults remain unchanged.
 
-- **Open Christian Library pilot, eighth EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, focused on theology, devotion and Bible commentary: John Greene, John Griffith, John Guthrie, John Heigham, John Heydon, John Inett, John Jones, John Layer, John Lesly, John Livingston, John Mabb, John Maynard, John Merbecke, John Morton, John Norton, John Onley, John Reading, John Rogers of Dedham, John Salkeld, John Shower, John Swan, John Trapp, John Wallis, John Wingfield, John Woodhouse, Joseph Mede, Joseph Symonds, Juan de Valdés, Lambert Daneau, Lewis Bayly, Ludwig Lavater, Mary Cary, Meric Casaubon, Michael Jermin, Nathanael Homes, Nehemiah Rogers, Nicholas Lockyer, Patrick Gillespie, Phillip Stubbes and others. `early-modern-thought` now has **656 works** (35 Project Gutenberg + 621 EEBO-TCP, 349.8 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `61c6dd3` (80 new files, 43.4 MB); citation pins updated to `61c6dd3`.
+- **EVD-03 & BIB-09 · Separate case-ending vs. visible final-mark metrics, catalogue filters, and reader cross-edition concordance shortcut.**
+  Added [`measureDiacriticEvidence`](../packages/folio_core/lib/src/mark_evidence.dart) (separating
+  grammatical Arabic case endings from visible lexical final marks such as final sukūn or invariant
+  particle vowels), [`markOriginOf`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (`editorial`/`generated`/`reviewed`), and [`CatalogueEvidenceFilter`](../packages/folio_core/lib/src/mark_evidence.dart)
+  (century, genre, author, transcription provenance, language), tested in
+  [`mark_evidence_test.dart`](../packages/folio_core/test/mark_evidence_test.dart).
+  Added a one-tap **Cross-edition concordance** shortcut from word concordances
+  ([`concordance.dart`](../app/lib/parts/details/concordance.dart)) to
+  [`LibraryConcordancePage`](../app/lib/pages/bilingual_concordance_page.dart) with prefilled
+  lexical query, automatic target-language selection, German/French translations, and widget tests
+  in [`bilingual_concordance_shortcut_test.dart`](../app/test/bilingual_concordance_shortcut_test.dart).
 
-- **Open Christian Library pilot, seventh EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, focused on theology, devotion and Bible commentary: Francis Cornwell, Francis Howgill, Francis Jenings, Francis Taylor, Francis de Sales, Francisco Arias, Franciscus Junius, Gabriel Powel, George Estey, George Langford, George Phillips, George Rust, Godfrey Goodman, Henry Barrow, Henry Church, Henry Danvers, Henry Jacob, Henry King, Henry Scudder, Herbert Palmer, Hugh Binning, Ignatius of Loyola, Isaac Barrow, James Buck, Jean Taffin, John Arrowsmith, John Gosnold and others. `early-modern-thought` now has **576 works** (35 Project Gutenberg + 541 EEBO-TCP, 306.4 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `2a9445b` (80 new files, 33.5 MB); citation pins updated to `2a9445b`.
+- Checked the [119 early modern and conciliar editions](../tool/early_modern_tcp_wave2_release.json)
+  against the release registry and read them back from revision
+  `a06b41115199ae97a6176890d811d475a18bc0e2`. All 63,535,186 bytes
+  matched the recorded file lengths and SHA-256 digests.
 
-- **Open Christian Library pilot, sixth EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, focused on theology, devotion and Bible commentary: Nathanael Ranew, Nathanael Vincent, Robert Crofts, Richard Davis, Robert Crowley, Robert Leighton, Robert Rollock, Robert Southwell, Samuel Gott, Samuel How, Stephen Crisp, Theophilus Polwheile, Thomas Broad, Thomas Lupset, Timothy Rogers, Walter Cross, William Spurstowe, William Whately, William Willymat, Amandus Polanus, Andreas Hyperius, Anthony Horneck, Antoine de Chandieu, Balthasar Bekker, Daniel Tossanus, David Blondel, Edward Pococke, Elisha Coles, Ezekiel Hopkins, Francis de Sales, Franciscus Junius, Henry Barrow, Henry Jacob and others. `early-modern-thought` now has **496 works** (35 Project Gutenberg + 461 EEBO-TCP, 272.9 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `ebbac43` (80 new files, 45.1 MB); citation pins updated to `ebbac43`.
+- The [Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52699478655)
+  at `f7fc18c1` passed 693 package tests and 364 Flutter tests with six
+  skips. Checked 249 web assets and the 86-model catalogue. Chromium
+  reopened both Genesis selectors after reload, restored separate passage
+  positions, displayed Lane on first click and kept review settings and
+  three synthetic editions through a cold offline restart.
+- **ARI-06** Full-window support raised correct matches from 136 to 156
+  of 183 in the Greek evaluation. Some missing and cross-work cases
+  regressed. The split experiment introduced two incorrect links across
+  omissions. Both experiments remain outside reader defaults.
 
-- **Christian sermons, third Project Gutenberg batch.** Added 30 further public-domain sermons and addresses to `christian-sermons` (now **90 works**, 40.7 MB): further volumes by D. L. Moody (3), George Whitefield (3), Edward Hoare (7), the Paulist Fathers (3, including Volume II edited by Isaac Thomas Hecker) and Theodore Parker (4), plus Aelfric’s *Homilies of the Anglo-Saxon Church* (translated by Benjamin Thorpe), Francis Asbury Baker, Frederick Temple, George Jackson, Henry Wace, J. Wilbur Chapman, James Stalker, John Percival, John William Burgon and Robert Hugh Benson. Authors, translators and editors died before 1956; editions appeared before 1931. Published at `862dc81` (30 new files, 13.6 MB); citation pins updated to `862dc81`.
+- **ARI-06** Added [overlapping-window and group-balanced pair-centred
+  comparability diagnostics](ALIGNMENT_BENCHMARKS.md). Development
+  genuine work accepts improved 5→7/8 with two wrong accepts unchanged;
+  the frozen fresh panel remained 3/4 genuine and increased false
+  accepts 3→4/12. All 70 structural replay decisions unchanged. Failed
+  qualification; no reader promotion. Source/receipt pins and exact
+  Dart/Python parity on 120 matrices. Also corrected the stale DCGAS
+  catalogue test to include the seven verified supplement readers.
 
-- **Christian sermons, second Project Gutenberg batch.** Added 30 further public-domain sermons and addresses to `christian-sermons` (now **60 works**, 27.1 MB): further volumes by Alexander Whyte (2), Charles Kingsley (6), D. L. Moody (3), George Whitefield (2), Richard Hurd (2), Henry Van Dyke (2), Henry Ward Beecher (2), Henry Alford (2), Edward Hoare (2) and C. J. Vaughan (2), plus George MacDonald, Henry Drummond, S. Baring-Gould, T. De Witt Talmage and Thomas Guthrie. All authors died before 1956 and editions appeared before 1931. Published at `e56ce39` (30 new files, 10.5 MB); citation pins updated to `e56ce39`.
+- **REL-04** The [on-disk upgrade test](../app/tool/reader_profile_test.dart)
+  created a named learner on `1f317a12` and reopened the same files on
+  `0d74f6e5` with HTTP disabled by the test binding. All 3,945 passages
+  matched across three Hebrew grammars, Kaufmann Berakhot and ReF F004.
+  Syntax practice and the eight-word review limit survived the upgrade.
 
-- **Christian sermons collection.** Added `christian-sermons` with **30 public-domain Project Gutenberg sermon collections and addresses** (16.7 MB): Charles Kingsley (4), C. H. Spurgeon (2), D. L. Moody (2), Alexander Whyte, George MacDonald, J. H. Newman (2), J. B. Lightfoot, Isaac Barrow, Hugh Latimer, Martin Luther (2, tr. J. N. Lenker), John Wesley (2), Richard Hurd (2), W. G. T. Shedd, Phillips Brooks, Thomas Arnold, Joseph Butler (ed. Henry Morley), John Keble, J. H. Jowett, Hugh Binning, John Bunyan and George Whitefield. Authors, translators and editors died before 1956; editions appeared before 1931; PG e-texts kept verbatim with the PG License. New `tool/mirror_sermons.py`, snapshot `tool/sermon_works.json`, generator entry, collection metadata and tests. Published at `5c930f1` (30 new files, 16.7 MB); citation pins updated to `5c930f1`.
+- **Early Modern Philosophy TCP Wave 2, Creeds & Denzinger 1911 (119 Tier A works) and Hebrew/Greek/Arabic Wikisource expansions (+36 Tier B works).** Published 119 Tier A TEI witnesses (9,403,483 words, 63.5 MB TEI) atomically to `cstr/crispfolio-sources` at `a06b41115199ae97a6176890d811d475a18bc0e2` (run `#52698019049`, independently read back and pinned in `tool/early_modern_tcp_revision.json`, Dart pack smoke 119/119 works, 18,158 passages, 9,404,116 tokens): expanded `early-modern-tcp` from 72 to 187 pure `CC0-1.0` classics (+115 incl. first-edition TEI upgrades for Hobbes *Leviathan* 1651, Adam Smith *Theory of Moral Sentiments* 1759 & *Wealth of Nations* 1776, Wollstonecraft 1792, plus Hooke, Harvey, Boyle, Ray, Wilkins, Sprat, Grew, Digby, Charleton, Browne, Bacon *De Augmentis*, Locke–Stillingfleet–Burnet debate, Bentley, Glanvill, More, Norris, Cavendish, Herbert *De Causis Errorum* Latin, Chillingworth, Hales, Jeremy Taylor, Barrow, Tillotson, Sanderson, Selden, Erasmus, Grotius, Pufendorf, Milton, Burke, Kames, Samuel Johnson CT, Price, Priestley, Paine, *The Federalist* 1788, Bentham and Pope), and added Tier A `creeds-and-councils` (4 works: worldwide-PD 1911 Denzinger–Bannwart *Enchiridion Symbolorum* from Internet Archive `enchiridionsymbo00denz` excluding post-1963 DS copyright, Council of Trent *Roman Catechism* 1687, Paolo Sarpi *Historie of the Councel of Trent* 1629, and Synod of Dort *Collegiat Suffrage* 1629). Expanded Wikisource Parquet collections (`CC-BY-SA-4.0`, Tier B; Dart smoke 36/36 works, 219,310 passages, 8,400,875 tokens): `hebrew-wikisource` 52 → 58 (+6: *Torah Or*, *Noam Elimelech*, *Likkutei Etzot*, *Responsa Radvaz*, *Yefeh Toar*, vocalized *Zohar Chadash*), `greek-wikisource` 47 → 62 (+15: 8 Modern Greek `el` incl. Venizelos *Thucydides*, Pallis *Iliad*, *Erotokritos*, *Chronicle of the Morea*, Machairas, 3 Penelope Delta novels; plus 7 Patristic/Byzantine `grc` in clean polytonic Unicode: Skylitzes, Psellos, Symeon the New Theologian, St. Isaac the Syrian *Ascetica*, Maximus *Quaestiones ad Thalassium*, Cosmas Indicopleustes, Theodoret *Psalms*), and `arabic-wikisource` 238 → 253 (+15: al-Ġazālī *al-Wasīṭ*, Ibn ʿAbd al-Barr *al-Tamhīd*, al-Ḥumaydī, ʿAbd al-Razzāq al-Ṣanʿānī *al-Muṣannaf*, Ibn Taymiyya, al-Ḫaṭṭābī *Maʿālim al-Sunan*, Ibn al-Qayyim *Badāʾiʿ* & *al-Ṣawāʿiq*, al-Hayṯamī *Maǧmaʿ al-zawāʾid*, Isḥāq ibn Rāhawayh *al-Musnad*, Ibn Kaṯīr *Qiṣaṣ al-anbiyāʾ*, al-Zabīdī).
+- Added 41 more verified Textor witnesses. The Bible edition browser now
+  identifies canon, book order and Psalm numbering traditions (BIB-07).
+  Word links distinguish reviewed, editorial and automatic evidence. Readers
+  can follow a rendering to its occurrences and edit multiword links in
+  either direction (PAR-02).
+- Added local ALCorpus monitoring for changes to editions, file digests and
+  rights (ALC-15). The Quran witness browser includes calendar conversion,
+  uncertain-date and preservation filters, a timeline and regional counts.
 
-- **Open Christian Library pilot, fifth EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, focusing on theology, devotion, Bible commentary and church history: Izaak Walton, Justus Lipsius, Jane Grey, John Eliot, John Leland, Paolo Sarpi, Thomas More, Anne Askew, Daniel Dyke, John Lightfoot, Robert Leighton, John Mayer, John Pordage, John Ray, Nathanael Ranew, Timothy Rogers and others. `early-modern-thought` now has **416 works** (35 Project Gutenberg + 381 EEBO-TCP, 227.7 MB); TEI headers verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `c6765f5` (80 new files, 48.7 MB); citation pins updated to `c6765f5`.
+- **BIB-07, ALC-15, and main CI fixes.**
+  Added [`BibleCanon`](../packages/folio_core/lib/src/bible_canon.dart), `BibleSection`,
+  `PsalmNumberingTradition`, `canonBookOrder`, `classifyBibleBooks`, and `classifyBiblePack`
+  covering Tanakh, Protestant, Catholic, Eastern Orthodox/Septuagint, and Syriac Peshitta canons
+  with Psalm 9+10 merge and Psalm 151 detection, wired into [`bible_editions.dart`](../app/lib/data/bible_editions.dart)
+  and tested in [`bible_canon_test.dart`](../packages/folio_core/test/bible_canon_test.dart).
+  Shipped deterministic local catalogue/archive release and rights-drift monitoring in
+  [`alcorpus_release_monitor.py`](../tool/alcorpus_release_monitor.py) and
+  [`test_alcorpus_release_monitor.py`](../tool/test_alcorpus_release_monitor.py) (additions,
+  deletions, SHA-256/URL/metadata rename tracking, field diffs, and Tier A/B/excluded licence drift
+  without auto-publishing). Also repaired `dart analyze --fatal-infos` lints and formatting diffs on `main`.
+- Added bidirectional Bible navigation for [30 Radak and Rashi editions](OTZAR_BIBLE_LINKS.md)
+  and activated [34 historical Otzar witnesses](OTZAR_HISTORICAL.md). Checked
+  all 34 catalogue identifiers, paths and digests against the registry and
+  independently verified 49,517,887 bytes at the published revision.
+- Arabic sentence study now displays ranked vocalizations alongside the original
+  words and explains supported preposition and pronoun combinations.
+- The [partial boundary evaluation](ALIGNMENT_BENCHMARKS.md) improved matches
+  for *Plants* II.6–7 on the development set. The held-out panel gained no new
+  boundary links, so the reader retains its existing alignment defaults.
 
-- **Open Christian Library pilot, fourth EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, including John Taylor, John Lilburne, John Foxe, Edward Hyde Clarendon, George Wither, James Welwood, John Vicars, Matthew Poole, William Laud, Samuel Parker, Edward Pelling, Henry Parker, Meric Casaubon, John Dee, Desiderius Erasmus, John Eliot and others; all fetched from the original Text Creation Partnership repositories with CC0 verification. `early-modern-thought` now has **336 works** (35 Project Gutenberg + 301 EEBO-TCP, 179.0 MB). Published at `7ded2c4` (80 new files, 17.9 MB); citation pins updated to `7ded2c4`.
+- Added a direct path from edition menus to independent panes, links with
+  two references, and session controls to save, reopen and update each pair.
+  The study pane can restore one hidden tool, retain its place and announce
+  the new position of a reordered section.
+- Registered the 21 [Radak witnesses](OTZAR_RADAK.md), 60 additional Textor
+  readings and seven DCGAS editions. Fixed the importer for the shorter
+  Aristotle and Galen source paths. Checked the seven files against their
+  SHA-256 digests and opened all 1,615 Greek and Arabic passages through
+  the catalogue importer and pack reader.
+- Added per-file licence checks for original digilibLT TEI. The reader
+  keeps Italian noncommercial, share-alike editions out of store builds.
+- **Scholarly tools and navigation.** Added identity strips and cross-script
+  lookup for 18 reviewed authors and 29 works, a four-tradition quotation
+  benchmark and review badges, and provenance for 15 historical dictionaries.
+  Added portable attributed links, narrow-screen navigation checks and
+  regression tests for network requests in offline-only mode.
+- **[Alignment evaluations](ALIGNMENT_BENCHMARKS.md).** Added the word-span
+  evaluation tools, historical stress panels, a bounded-memory Dart CSLS
+  implementation and XLM-R metadata fixes. Length-aware voting improved
+  agreement from 36 to 44 of 46 references on the held-out Avicenna panel.
+  The new boundary rule recovered both parts of the known *Liber de causis*
+  split but abstained on fresh qualification data. Reader defaults stayed
+  unchanged.
 
-- **Biblical commentaries collection.** Added `christian-commentaries` with **30 Project Gutenberg works** (20.3 MB): Expositor’s Bible volumes by Marcus Dods, W. G. Blaikie, G. A. Chadwick, G. G. Findlay, F. W. Farrar, W. H. Bennett, C. J. Ball, Samuel Cox, James Denney, T. C. Edwards, John Monro Gibson, Henry Burton, Charles Gore, William Alexander and Alexander Maclaren, plus Lyman Abbott, Thomas Pelham Dale and John Boys. All authors died before 1956 and selected editions appeared before 1931; per-work birth/death rights notes and PG License retained. New `tool/mirror_commentaries.py`, snapshot `tool/commentary_works.json`, generator entry, collection metadata and tests. Published at `077779a` (30 new files, 20.3 MB); citation pins updated to `077779a`.
+- **[ARI-06 distributed fine-window rescue](ALIGNMENT_BENCHMARKS.md#distributed-fine-window-rescue-and-catalogue-relative-retrieval-dec-30).** 432 new local E5 windows, fresh Arabic–Latin identity 3/5 versus 2/5 genuine accepted, unchanged 1/20 false; old replay 4/4 versus 2/4 with zero false. Catalogue ranking still fails missing-candidate controls. No production changes. Resolve #277 CI failures: preserve the concurrent exact-digest receipt licence fix, install the pinned benchmark NumPy dependency only inside the existing tool test step, format two inherited collection files.
 
-- **Biblical commentaries, second Project Gutenberg batch.** Added 30 further public-domain commentaries and expositions to `christian-commentaries` (now **60 works**, 47.0 MB): R. F. Horton, S. H. Kellogg, G. F. Maclear (2), F. D. Maurice, F. B. Meyer, William Milligan, H. C. G. Moule, Alfred Plummer, Robert Rainy, John Skinner, George Adam Smith (4), G. T. Stokes (2), Robert A. Watson (3), J. B. Lightfoot, Isaac Newton, William Tyndale, Julius Wellhausen, C. H. Spurgeon, Alexander Maclaren (4) and Joseph MacRory. Published at `af482c6` (30 new files, 26.7 MB); citation pins updated to `af482c6`.
+- Greek and English alignment diagnostics improved some full-window matches but increased false matches on disjoint texts. The excerpt veto rejected two of four genuine same-work Arabic and Latin pairs. Both evaluations remain experimental. See [benchmark results](ALIGNMENT_BENCHMARKS.md).
 
-- **Biblical commentaries, third Project Gutenberg batch.** Added 33 further public-domain commentaries to `christian-commentaries` (now **93 works**, 66.5 MB), including C. H. Mackintosh’s Notes on Genesis–Deuteronomy (6 vols), Luther’s Commentary on Genesis Vols. I–II (tr. J. N. Lenker), J. G. Machen, George A. Barton, T. K. Cheyne, Moncure Conway, Henry Cowles, W. O. E. Oesterley, J. L. Hurlbut (3), George Hodges, S. D. Gordon, Leighton Pullan, A. T. Robertson, E. W. Maunder, T. G. Pinches, George Adam Smith, George Smith, Elizabeth Cady Stanton, J. Hudson Taylor, B. W. Bacon, A. L. O. E., A. C. Gaebelein, C. H. W. Johns, W. K. Tweedie and J. R. Macduff. Published at `550f94f` (33 new files, 19.6 MB); citation pins updated to `550f94f`.
+- **[ARI-06 excerpt comparability veto](ALIGNMENT_BENCHMARKS.md#whole-excerpt-comparability-veto-dec-30).** Development keeps 342 correct links and removes 24 false links; independent Suetonius structural qualification retains 119 baseline correct and gains eight via split extension (127/129, one wrong). Fresh Arabic–Latin identity controls accept 2/4 genuine and 0/12 different-work pairs: overall qualification fails. Bounded-memory Dart veto and real matrix parity; no defaults changed.
 
 ## 2026-12-29
 
-- **German thought: BBAW Schleiermacher, complete located Dialektik/Glaubenslehre editions, OCR cleanup and Open Christian Library scoping.** Added 42 TEI files from BBAW’s *schleiermacher digital* under CC BY-SA 4.0 (Tier B, download-only): 22 lecture/transcript documents (Aesthetics 1819–1832, Ethics 1805/06, Practical Theology 1821/22, Christian Ethics 1822–1826, Jonas’s *Die christliche Sitte*, Church Statistics 1827) and all 20 surviving Tageskalender years (1808–1811, 1817 travel report, 1820–1834). Linked facsimile images were not mirrored; Tageskalender facsimiles are separately CC BY-NC-SA 3.0. Added 16 further Internet Archive OCR editions covering every located *Dialektik* and *Glaubenslehre* edition: *Der christliche Glaube* 1828 Reutlingen reprint (2 vols), 1830/31 second edition Bd. 1 (Bd. 2 not found as a public scan), 1835/36 third edition (2 vols), 1842/43 fourth edition (2 vols), 1861 fifth edition, 1884 sixth edition (2 vols), 1889 four-part edition, 1897 Hendel reprint with Theodor Förster’s Geleitwort, and the 1903 *Dialektik* edited by Isidor Halpern (Izydor Myślicki-Halpern, 1874–1935). Also added two DTA originals spotted via Christian Open Library’s discovery catalogue, Bogatzky’s *Güldenes Schatz-Kästlein* and Jung-Stilling’s *Lebensgeschichte*. To make OCR more usable without guessing words, `tool/ocr_clean.py` builds a deterministic reading layer for the 16 additions (modern umlauts and long s, U+2E17 hyphen normalisation, page-number/running-header/boilerplate removal); raw OCR remains at the IA source, and none of the texts is proofread. Documented Christian Open Library’s terms and a source-routed scoping method in `docs/SOURCES.md`: use its catalogue only as discovery, resolve every candidate to original EEBO-TCP/Gutenberg/IA/DTA/OGL sources, and seek written permission before using OCL copies or more than 10 books. `german-thought` now has 797 works (218 PG, 487 DTA, 33 Schleiermacher OCR, 56 BBAW TEI, 3 German Wikisource). Published at `a1d5459`.
+- **[Pages update 1f317a12](https://github.com/CrispStrobe/CrispFolio/actions/runs/52606290520).**
+  Published the expanded source indexes, Latin biblical names, alignment exchange,
+  dictionary provenance and exact author aliases. Verified 249 asset digests and
+  86 catalogue models. The runner passed 657 Dart and 349 Flutter tests with six
+  optional fixture or model tests skipped. Browser checks opened both edition
+  menus at Genesis 1.1 and Lane on the first click, restored study preferences
+  after restart and recovered from interrupted downloads and updates.
+  The [earlier update](https://github.com/CrispStrobe/CrispFolio/actions/runs/52601975684)
+  and this one both passed offline upgrades from their immediate predecessors.
+- Pages refresh now compares the live artifact marker with the exact branch
+  revision. A queued job no longer counts as a successful deployment. The
+  publication test covers an older build arriving after a reading-only update.
 
-- **Open Christian Library pilot: 61 EEBO-TCP works.** Following the source-routed scoping method, selected 61 EEBO-TCP TEI P5 editions by 60 named early modern authors across Anglican (12), Puritan (17), Presbyterian (5), Reformed (7), Baptist (3), Quaker (4), Catholic (4), Lutheran (5) and philosophy (4) traditions, published 1547–1699 and covering theology (26), controversy/apologetics (16), devotion/prayer (9), Bible commentary (3) and literature/philosophy (7). Candidates were discovered in the Christian Open Library catalogue and fetched from the original `textcreationpartnership/<ID>` GitHub repositories; every TEI header was checked for its CC0 1.0 declaration and original page images were not mirrored. Added these as 61 works to `early-modern-thought`, bringing it from 14 to **75 works** (14 PG + 61 CC0). `tool/mirror_early_modern.py` now builds both sources with per-item rights metadata; `_earlyModern` imports EEBO TEI via `importTei`. A smoke test imported Joseph Hall’s TEI successfully. Published to Hugging Face at `f2cb063` (61 new files, 49.7 MB); updated citation pins; `early-modern-thought` collection test and the full `collections_test.dart` suite pass.
+- **EVD-02 · Alignment-exchange UI, Shelf conflict/reinstall persistence, and main CI fixes.**
+  Added [`AlignmentExchangeDocument.toLinkChanges`](../packages/folio_core/lib/src/alignment_exchange.dart)
+  for stale-safe `withLinks` updates, wired [`Shelf.exportAlignmentExchange`](../app/lib/data/shelf.dart)
+  and `Shelf.importAlignmentExchange` (preserving reader edits on conflict and restoring them cleanly
+  across edition reinstalls), and exposed JSON alignment export/import controls with a conflict-policy
+  toggle in [`ExportPage`](../app/lib/pages/export_page.dart) (with German/French translations).
+  Verified end-to-end export, reinstall recovery, and conflict-policy switching in
+  [`alignment_exchange_ui_test.dart`](../app/test/alignment_exchange_ui_test.dart) and
+  [`alignment_exchange_test.dart`](../packages/folio_core/test/alignment_exchange_test.dart).
+  Also fixed the `curly_braces_in_flow_control_structures` lint in [`sessions_page.dart`](../app/lib/pages/sessions_page.dart)
+  and Dart formatting in `view_bar.dart` and `german_messages.dart`.
 
-- **Open Christian Library pilot, second EEBO-TCP batch.** Added 80 more EEBO-TCP works by 80 further named authors (Anglican, Puritan, Presbyterian, Reformed, Baptist, Quaker, Catholic and Lutheran), again selected from the OCL discovery catalogue by target subject/tradition/date and fetched from the original Text Creation Partnership GitHub repositories with TEI CC0 verification. `early-modern-thought` now has **155 works** (14 Project Gutenberg + 141 EEBO-TCP, 113.8 MB). The builder, snapshot, collection notes and tests were updated. Published at `9883e15` (80 new files, 51.9 MB); citation pins updated to `9883e15`.
+- **Early Modern Philosophy & Natural Philosophy (`early-modern-tcp`, 72 Tier A works) and Persian, Latin & Arabic Wikisource expansions (+47 Tier B works).**
+  Published 72 individually `CC0-1.0`-verified EEBO/ECCO-TCP classics (70 English + 2 Latin: Newton’s 1687 *Principia* and Herbert of Cherbury’s 1633 *De Veritate*; 5,581,298 words, 36,854,979 TEI bytes; Dart smoke 72/72 works, 9,671 passages, 5,580,932 tokens) to `cstr/crispfolio-sources` at immutable commit `5b47dcd1b1deb92f644a53892b78012b34d8dacd` via [early-modern-tcp-publish.yml #52600380533](https://github.com/CrispStrobe/CrispFolio/actions/runs/52600380533), independently pinned in [`tool/early_modern_tcp_revision.json`](../tool/early_modern_tcp_revision.json), and registered as store-eligible Tier A collection `early-modern-tcp` (Bacon, Locke, Berkeley, Hume, Hobbes, Cudworth, More, Whichcote, John Smith, Culverwel, Anne Conway, Mary Astell, Margaret Cavendish, Descartes, Malebranche, Boyle, Newton, Herbert of Cherbury, Pufendorf, Cumberland, Harrington, Filmer, Sidney, Browne, Burton, Shaftesbury, Toland, Kames, Ferguson, Burke, Paley). Expanded Wikimedia Wikisource Parquet indexes (CC BY-SA 4.0, Tier B) without altering any existing digests: `persian-wikisource` 3 → 13 works (+3.6 MB: ʿAṭṭār’s *Tadhkirat al-Awliyāʾ*, Naṣrullāh Munshī’s *Kalīla wa Dimna*, *Tafsīr-i Qurʾān-i Pāk*, Narshakhī’s *Tārīkh-i Bukhārā*, Kātib Çelebi, Astarābādī, al-Aḥsāʾī’s *Ḥayāt al-Nafs*, Bībī Khānum, al-Bayḍāwī, Nasafī’s *Insān-i Kāmil*), `latin-wikisource` 95 → 106 works (+6.9 MB: Descartes’ *Principia philosophiae*, Abelard’s *Ethica*, Grosseteste & Valla’s *De libero arbitrio*, Dante’s *De monarchia*, Erasmus’ *Moriae encomium*, Melanchthon’s *Confessio Augustana*, Luther’s *Catechismus minor*, Castellio’s 1551 27-book Latin NT, Bridget’s *Revelationes*, Polydore Vergil’s *Anglica Historia*), and `arabic-wikisource` 212 → 238 works (+43 MB: Ibn Sīnā’s *al-Naǧāt*, al-Ġazālī’s *al-Iqtiṣād*, Ibn Ḥazm’s *al-Faṣl*, al-Bāqillānī’s *al-Intiṣār*, Ibn Taymiyya’s *Darʾ taʿāruḍ*, *al-Ǧawāb al-ṣaḥīḥ*, *Bayān talbīs*, *al-Ṣafadiyya*, Ibn Abī l-ʿIzz’s *Šarḥ al-Ṭaḥāwiyya*, Ibn al-Qayyim’s *Madāriǧ al-sālikīn*, *Šifāʾ al-ʿalīl*, *Ṭarīq al-hiǧratayn*, *Iʿlām al-muwaqqiʿīn*, al-Šawkānī’s *Iršād al-fuḥūl*, Ibn al-Ǧazarī’s *al-Našr*, al-Yaʿqūbī’s *Tārīḫ*, and 10 more classical *kalām*/*tawḥīd* treatises). Verified with `test_early_modern_tcp.py`, `verify_catalog.py`, `dart analyze`, `collections_test.dart`, `hebrew_wikisource_test.dart`, `words_test.dart`, `licence_check.dart`, and 47/47 Wikisource Dart smoke (104,379 passages, 5,919,343 tokens).
 
-- **Open Christian Library pilot, Project Gutenberg batch.** Added 21 public-domain Project Gutenberg editions to `early-modern-thought`: Bunyan (*Pilgrim's Progress*, *The Holy War*, *Grace Abounding*), Donne (*Devotions*), Butler (*Analogy of Religion*, ed. Howard Malcolm), Barclay (*Apology*), Derham (*Physico-Theology*), James I (*Daemonologie*), Frith, Campion (*Ten Reasons*), Carey (*Enquiry*), Doddridge, Duché, Berkeley, Hume (*Treatise*, *Enquiry*, ed. Selby-Bigge), Spinoza (*Ethics*, *Improvement of the Understanding*, tr. Elwes), Hobbes (*Leviathan*, *De Cive*, ed. Molesworth) and Adam Smith (*Theory of Moral Sentiments*). `early-modern-thought` now has **176 works** (35 Project Gutenberg + 141 EEBO-TCP, 125.2 MB); translator/editor death dates are recorded per work. Published at `3a837dc` (20 new files, 10.7 MB; Adam Smith’s *Theory of Moral Sentiments* already existed as a shared Project Gutenberg variant in `political-philosophy`, and Hume/Spinoza texts also exist in `philosophy-translations` under their existing author paths); citation pins updated to `3a837dc`.
+- Added searchable reading workspaces to Sessions. Reopening a saved layout keeps
+  it separate from the last active session. Edition selectors support keyboard
+  traversal, touch scrolling and enlarged text.
+- Browse keeps available sources and authors visible when a deferred index fails.
+  Retry loads only the missing lists. The offline reader now includes Arabic
+  typing suggestions, the metre font and query-aware scan and OCR loaders.
+- Integrated the Arabic sentence view and reuse of the last requested passage
+  analysis, along with historical alignment stress tests and snapshot checks.
 
-- **Open Christian Library pilot, third EEBO-TCP batch.** Added 80 further EEBO-TCP works by 80 additional named authors, including Tyndale, Latimer, Cranmer, Ridley, Henry Smith, Thomas Wilson, Robert Boyle, William Bridge, John Norris, Thomas Fuller, Richard Bernard, John Downame, John Ball, Richard Rogers, Robert Leighton, Simon Patrick, John Prideaux and others across Anglican, Puritan, Presbyterian, Reformed, Baptist, Quaker, Catholic, Congregational and Lutheran traditions. `early-modern-thought` now has **256 works** (35 Project Gutenberg + 221 EEBO-TCP, 161.1 MB); TEI headers were verified for CC0 and fetched from the original Text Creation Partnership repositories. Published at `fb856dc` (80 new files, 35.9 MB); citation pins updated to `fb856dc`.
+- **ARI-07, COR-01 & main CI health · TEI P5 validation, verified-only TMX, correction review, and HF readback.**
+  Fixed TEI P5 schema edge cases in [`tei.dart`](../packages/folio_tools/lib/src/export/tei.dart)
+  (declaring all edition languages in `<langUsage>`, omitting empty `<standOff>`, and emitting
+  `<gap reason="omitted"/>` rather than empty `<body>`), added [`validateTeiExport`](../packages/folio_tools/lib/src/export/tei_validate.dart),
+  strengthened TMX verified-only guards in [`export.dart`](../packages/folio_tools/lib/src/export.dart)
+  (`estimatedAlignments`, `excludeEstimated`, and row-level estimated-alignment filtering), and added
+  [`reviewCorrections`](../packages/folio_tools/lib/src/corrections.dart) / `summarizeCorrections`
+  for automated `misreadLayer` and editorial `proofread-revision` audits. Wired live Hugging Face
+  HTTP/SHA-256 readback (`--verify-hf`, `--hf-sample`, `--hf-timeout`) into
+  [`check_inventory_drift.py`](../tool/check_inventory_drift.py) with offline mock-fetcher tests in
+  [`test_inventory_drift.py`](../tool/test_inventory_drift.py). Also repaired `dart analyze --fatal-infos`
+  issues and formatting diffs on `main`.
+
+- **Reformed & Puritan Library Wave 4 (Tier A, +46 works -> 350 Tier A / 357 total).**
+  Published 46 final individually `CC0-1.0`-verified EEBO/Evans-TCP classics (45 English + Robert Baron's Latin *Metaphysica Generalis*) to `cstr/crispfolio-sources` at immutable commit `2d5a8c19930caaaa9268c130a98b60339abf7fb9` via [reformed-library-wave4-publish.yml #52547865526](https://github.com/CrispStrobe/CrispFolio/actions/runs/52547865526) (7,607,431 words, 47,412,278 TEI bytes; Dart pack smoke 46/46 works, 12,818 passages, 7,624,159 tokens), bringing the combined Reformed & Puritan Library to 357 works (350 Tier A + 7 Tier B) and 62,107,001 words. Independently pinned SHA-256 digests in [`tool/reformed_library_revision.json`](../tool/reformed_library_revision.json), regenerated `reformed_library_a.g.dart`, and verified with `test_reformed_library.py`, `verify_catalog.py`, `collections_test.dart`, `words_test.dart`, and `licence_check.dart`.
+
+- **REL-03 · [CrispFolio v0.3.0](https://github.com/CrispStrobe/CrispFolio/releases/tag/v0.3.0).**
+  Published 12 downloads from tag `59e0f4cf` and [SHA256SUMS.txt](https://github.com/CrispStrobe/CrispFolio/releases/download/v0.3.0/SHA256SUMS.txt).
+  Downloaded each archive independently, verified its contents and compared all digests with GitHub.
+  The [tag workflow](https://github.com/CrispStrobe/CrispFolio/actions/runs/52555801347) completed web, Android, Linux and Windows before the Apple job exhausted its runner retries.
+  An [Intel Mac](https://github.com/CrispStrobe/CrispFolio/actions/runs/52575857303) built both universal macOS editions, the unsigned iOS package and the Intel CLI.
+  An [Apple Silicon Mac](https://github.com/CrispStrobe/CrispFolio/actions/runs/52582794193) built the native ARM64 CLI. Both reported the tagged version.
+  Future releases can build the universal apps independently of the ARM64 CLI. Android uses a development key and the macOS downloads lack notarization.
+- **[Pages update 866fc46e](https://github.com/CrispStrobe/CrispFolio/actions/runs/52577632757).** Published the Castellano edition and checked the Vulgate and Luther selectors, dictionary lookup, persistence and offline upgrade. Passed 639 Dart tests and 339 Flutter tests with six skipped Dart tests. Verified all 247 web assets and the 86-model catalogue.
+
+- **[Pages update ab2e9cfc](https://github.com/CrispStrobe/CrispFolio/actions/runs/52568329947).** Added screen reader labels to Arabic word and passage predictions and published the Latin analysis changes. The expanded checks passed 639 Dart tests and 339 Flutter tests, with six skipped Dart tests. Both Genesis menus, Lane, interrupted downloads and an offline upgrade from v0.3.0 passed in Chromium. Verified the deployed catalogue and 247 assets.
+- **Linux release verification.** Checked the two published archive digests on a clean CPU VM. The desktop process launched under Xvfb. The CLI ran the Hebrew model with the bundled helper and returned both Latin and German readings for Genesis 1:1.
+
+- **[v0.3.0 Pages deployment](https://github.com/CrispStrobe/CrispFolio/actions/runs/52555801347/job/162609781935).** The release checks passed 602 Dart tests and 319 Flutter tests, with six skipped Dart tests. Chromium installed both editions from the [Genesis link](https://crispstrobe.github.io/CrispFolio/#/read/vulgata,luther/GEN.1.1), opened each heading menu and restored the comparison after reload. The upgrade from d6f82819 retained the saved study layout and reopened the Arabic reading offline. Verified all 247 web assets and the 86-model catalogue for 59e0f4cf.
+- **Latin after v0.3.0.** Checked [ambiguous verbs](LATIN_WORDS.md#clause-markers-and-ambiguous-verbs) across PROIEL, Index Thomisticus and Perseus, including *procurare vis* and *Legesne?*. Expanded impersonal verb and name lookup, corrected *stercora* and linked *mistum* to *misceo*. Recognized joined ordinals in both orders and kept competing readings for *hæres*, *reperit* and *zelatus*. [Vulgate coverage](LATIN_WORDS.md#measuring-coverage) reached 604,100 of 612,221 tokens.
+
+- **Arabic in the browser.** Enabled three Arabic CrispNLP models for in-browser syntax and word analysis. Marked possible dictionary lemmas from CAMeL Morph and deferred fallback fonts while keeping offline access.
+- **Parallel editions.** Both edition menus stay visible in columns, lines and word-by-word reading. Shared comparisons offer a combined download for compatible editions. Swapping the base preserves the passage and reading layout.
+- **Release packaging.** Added per-platform publication, archive validation and a final checksum check before promotion. Matched the Linux CrispNLP helper and browser runtime to the pointed Hebrew release.
+- Separated *velle* from *volāre* and checked [four verb homographs on 91 Perseus tokens](LATIN_WORDS.md#checking-homographs-in-perseus), including the alternatives retained after syntax ranking.
+
+- **PARITY-08 & PARITY-06 · Offline-only network audit, portable attributed links, and PR #261 integration.**
+  Audited all outbound network paths in `app/lib/` and closed remaining `offlineOnly` bypasses across
+  [`CompactDictionaries`](../app/lib/data/compact_dictionaries.dart), remote `TranslationService`
+  in [`shelf.dart`](../app/lib/data/shelf.dart) (`machinesFor`/`translateInto`),
+  [`FolioScanView`](../app/lib/parts/folio_scan.dart), [`MedievalSourcesPage`](../app/lib/pages/medieval_sources_page.dart),
+  [`DafPage`](../app/lib/pages/daf_page.dart)/`dafWord`, [`ProofreadPage`](../app/lib/pages/proofread_page.dart)/`ScanProofView`,
+  [`ContributePage`](../app/lib/pages/contribute_page.dart), and [`BatchOcrPage`](../app/lib/pages/batch_ocr_page.dart);
+  added [`EditionCitation.portableLink`](../packages/folio_core/lib/src/edition_citation.dart),
+  `attributedLink`, and `parsePortableLink`; and verified zero-HTTP-request offline compliance and
+  zoomed narrow-phone link navigation in [`offline_privacy_and_navigation_test.dart`](../app/test/offline_privacy_and_navigation_test.dart)
+  and [`reading_parity_test.dart`](../packages/folio_core/test/reading_parity_test.dart). Also
+  compacted `docs/benchmarks/xenophon-gap-path.json` (564 KB → 372 KB) to pass `licence_check.dart`'s
+  512 KB guard.
+
+- **[ARI-06 contrastive member-window support](ALIGNMENT_BENCHMARKS.md#absolute-and-contrastive-member-window-support-dec-29).** Preserved the rich exact gap solver and added block-size-aware raw cosine and outside-competitor evidence. 351 Caesar development and 307 Tacitus qualification windows verified; six expanded development policies qualify, frozen qualification 103/103 correct, no absent-unit links or disjoint false edges, versus prior 94/94. One empty overlap still disqualifies; no new default or publisher.
+
+- **[Pages release d6f82819](https://github.com/CrispStrobe/CrispFolio/actions/runs/52538416006).**
+  Passed 601 Dart tests and 309 Flutter tests with six skips. Chromium opened
+  Lane at the headword on the first click and restored the saved section
+  order after reloading. The upgrade from a5581b06 recovered an interrupted
+  download, rejected stale HTML and reopened the Arabic text offline after
+  restarting Chromium. Word details opened in 75 ms on desktop and 88 ms
+  in mobile emulation in one run per viewport.
+- **[Latin dictionaries and Vulgate analysis](LATIN_WORDS.md#checking-dictionary-articles).**
+  Checked four dictionaries and the nine German lookup misses against
+  Georges. Added article links and multilingual hints, tested homographs
+  and adjective agreement, and checked all 30 Clementine uses of *Setim*.
+  Expanded names, measures, intensive pronouns, degrees and spelling variants.
+  Reviewed 30 frequent outstanding forms, including *superhumeralis*,
+  *rugiet* and *pertransit*. Added optional [sentence glosses](LATIN_WORDS.md#sentence-glosses)
+  from the installed WORDS pack and measured first-reading coverage.
+- **Study sources and offline controls.** Added reviewed and candidate
+  quotation labels, historical dictionary metadata, topic links and a saved
+  offline-only preference. The latter blocks remote downloads and lookups.
+
+- **[ARI-06 forced-unit omission margins](ALIGNMENT_BENCHMARKS.md#forced-unit-omission-margins-on-independent-works-dec-29).** Exact prefix/suffix omission counterfactuals share block scoring with the consolidated path solver. New Plutarch development and Lysias qualification panels (775 untruncated real E5 windows) include 33 scenarios each. Frozen margin .01 avoids all false links on qualification (64/64), but recall 15.8% and 15/27 empty overlapping scenarios fail coverage. No reader defaults changed.
+
+- **[ARI-06 gap-aware ordered blocks](ALIGNMENT_BENCHMARKS.md#xenophon-gap-aware-ordered-blocks-dec-29).** Exact bounded DP supports skips and 1:1, 1:2, 2:1, 2:2 links; tested against exhaustive paths and three disjoint Xenophon panels. Frozen development policy yields 62/65 correct qualification edges versus 51/54 reciprocal, but two absent-unit errors fail omission safety. No reader defaults changed.
+
+- **[ARI-06 gap-aware Xenophon paths](ALIGNMENT_BENCHMARKS.md#monotone-gap-aware-section-paths-on-held-out-xenophon-dec-29).**
+  Reused 47 examined development sections, encoded 575 real E5 inputs
+  on 39 new sections (chapters 4 and 7). Explicit gaps, 1:1/1:2/2:1
+  moves, exact optimal-path intersection and forbidden-move score loss
+  via diagonal cuts. Local zero-floor intact merged recovery 31/39
+  correct, zero false edges, versus reciprocal 18/39. Omission false
+  links remain; none of 1,344 development policies met all safety and
+  coverage limits. Exact previous and new aggregate receipts reproduce;
+  no reader default or publication change.
+
+- **PARITY-02 · Reading-plan continuity, large-type layout, and cancellation safety.**
+  Hardened [`ReadingPlanDialog`](../app/lib/pages/reading_plan_dialog.dart) with `AlertDialog(scrollable: true)`,
+  expanded duration picker, and `PopScope(canPop: !_loading)` mid-save cancellation protection,
+  and verified narrow-phone large-type (1.8×, EN/DE) ↔ desktop export/import round trips,
+  interrupted saves, corrupt JSON recovery, replacement-edition SHA-256 rejection, and cancellation
+  safety in [`reading_plan_test.dart`](../app/test/reading_plan_test.dart).
+
+- **[Reformed & Puritan Library Wave 3](REFORMED_SOURCES.md#wave-3-tier-a-expansion-reformed-library-a-120-works---304-tier-a-total).** Added 120 individually CC0-verified EEBO-TCP and Evans-TCP commentaries and classics (Matthew Poole *Annotations* Vols. 1–2, John Trapp 5 vols., Thomas Manton *190 Sermons on Psalm 119* and Vols. 2 & 4, Robert Leighton *1 Peter* Vols. 1–2, John Owen 8 more, Richard Baxter 8 more, John Calvin 1561 Norton *Institution*, John Foxe *Actes and Monuments* 1583, William Perkins 6 more, Anthony Burgess 5, Jonathan Edwards 4 more, Philip Doddridge *Rise and Progress*, Thomas Halyburton *Memoirs*, Henry Scougal, John Brown of Wamphray, Patrick Gillespie, and more). Published and independently SHA-256 readback-verified all 120 Tier A TEI witnesses (134,946,277 bytes, 21,030,579 words) at HF revision `08f88beae6f8849b2289a966dd4a6acaf74f10c4` ([run #52516121084](https://github.com/CrispStrobe/CrispFolio/actions/runs/52516121084)); Dart smoke passed 120/120 packs (43,689 passages, 21,081,613 tokens), bringing the combined Reformed library to 311 works (304 Tier A + 7 Tier B, 54.5M words).
+- **[Latin vowel preview](LATIN_WORDS.md#checking-the-preview).** Added 628 D’Ooge vocabulary prefixes, separated genitive endings from stems and measured precision and recall on independent verse and prose samples.
+
+- **Manuscript citations and reception.** Linked apparatus citations to regions of IIIF scans, added 14 reviewed work relationships to the reception panel, and exposed quotations, shelfmarks and reception through the command line and MCP.
+
+- **[ARI-06 completed Cicero local windows](ALIGNMENT_BENCHMARKS.md#completed-cicero-late-interaction-retrieval-dec-29).** Completed all 18 real E5 batches, with exact prior baseline and mean-pooling metric reproduction; local-window retrieval 67/104 forward and 88/104 reverse, no truncation, with slight reciprocal coverage loss. No default changes.
+
+- **[ARI-06 single-pass evidence](ALIGNMENT_BENCHMARKS.md#exact-single-pass-global-evidence-dec-29).** Exact one-pass whole-bead and reciprocal-anchor scoring reproduced all four previous region metrics. 16,168 comparisons versus 24,409 for the previous whole-bead check alone; added linear auxiliary storage and explicit fail-closed comparison budget.
+
+- **PARITY-01 & PARITY-04 · Provider permission grants, compliance reporting, and cached/offline passage requests.**
+  Implemented edition-specific reviewed [`ProviderGrant`](../packages/folio_core/lib/src/passage_provider.dart),
+  `ProviderPermissionRegistry` (expiry, immediate revocation, and soon-expiring compliance reports),
+  fail-closed `AuthorizedPassageProvider`, strict response validation (`validatePassageResponse`),
+  and TTL/grant-expiry-bounded `CachedPassageProvider` enforcing offline-only mode and immediate
+  invalidation on revocation; extended `folio usage` with optional `--provider` fail-closed grant
+  screening and surfaced provider-access requirements in [`offers.dart`](../app/lib/parts/offers.dart)
+  (EN/DE/FR); verified missing/unreviewed/expired/revoked permissions, incomplete responses,
+  cross-chapter gaps, offline policy, expired caches, and server-side-credential HTTP fixture tests
+  in [`reading_parity_test.dart`](../packages/folio_core/test/reading_parity_test.dart) and
+  [`passage_provider_http_test.dart`](../packages/folio_tools/test/passage_provider_http_test.dart).
+
+- **[Latin long vowels](LATIN_WORDS.md#vowel-length).** Added a shared-macron sentence preview and per-analysis spellings, keeping the original text and prediction offsets intact. Measured agreement and recall in verse and prose.
+
+- **[ARI-06 global reciprocal anchors](ALIGNMENT_BENCHMARKS.md#global-alternatives-and-reciprocal-anchors-dec-29).** Replayed four prior Balex vector caches; recovered supported fragments in otherwise rejected beads, reducing 12 wrongly linked omitted tokens to zero with comparable or higher recall. Added a unit-tested local-window scorer with restartable cache prototype; real Cicero re-encoding remains blocked by memory. No production default changes.
+
+- **[ARI-06 Greek prose and unequal boundaries](ALIGNMENT_BENCHMARKS.md#independent-greek-prose-and-unequal-section-boundaries-dec-29).**
+  Verified 1,469 paired Xenophon Anabasis editorial addresses and 205
+  book-one reading pairs (Marchant/Brownson; CC BY-SA 4.0). Scored a
+  predeclared resource-bounded panel of 47 sections, 682 actual E5
+  vectors. Local windows eliminate seven whole-input truncations and
+  improve equal intact reciprocal CSLS from 28/31 to 30/32 correct/accepted;
+  merged intact remains 16/17 with either. Reciprocal top-two recovers
+  28 or 26 of 47 merged reference edges but adds false proposals.
+  Guarded vector-cache resume, gap/partial-unit diagnostics and source
+  audit; no default, upload, or reader asset change.
+
+- **SCH-04 · Four-level scholarly identity, script/title variants, and short-name guards.**
+  Implemented deterministic four-level IDs (`author:` → `work:` → `translation:` → `edition:`) in
+  [`scholarly_identity.dart`](../packages/folio_core/lib/src/scholarly_identity.dart) with 18
+  reviewed cross-tradition authors and 29 works across Arabic, Judaeo-Arabic, Hebrew, Greek, Latin,
+  Sanskrit, Persian, German, and French; added `ambiguousShortAuthorNames` guards and automated
+  `authors.dart` alias auditing against bare shared short names; added `folio identity` CLI/MCP
+  command; and integrated canonical IDs, script/title variant strips, and cross-script title search
+  into [`AuthorPage`](../app/lib/pages/authors_page.dart) and `WorkPage` (with DE/FR localization).
+
+- **[Latin sentence roles](LATIN_WORDS.md#reading-uncertain-dependencies).** Measured tentative roles against three treebanks, kept numbered references together in sentence study and expanded proper names, ordinal variants, pronouns and irregular plurals.
+
+- **Study navigation.** Added a menu for the visible word, passage or
+  reading aids sections in the reader’s saved order. Choosing a section
+  opens and focuses it without changing its saved collapse setting. Added
+  keyboard, narrow pane and reload checks.
+- **Arabic dictionary evidence.** Split possible dictionary matches into a
+  separate section, collapsed by default. A guessed root can suggest a
+  Lisān article. Direct matches, including Lane, remain in Dictionary
+  articles. Suggested roots and their concordance links stay together.
+
+- **[Latin vocabulary and dictionary updates](LATIN_WORDS.md#medieval-latin).** Expanded lower-frequency nouns, ordinal numbers, pronominal adjectives and irregular verbs. Verified 16 Whitaker headwords against the pinned source and compared PROIEL and Index Thomisticus results.
+
+- **Manuscript research.** Added a multi-witness selector and IIIF canvas badges in the apparatus, a quotation candidate detector with span evaluation and a shelfmark reconciliation library that retains conflicts.
+
+- **[Latin sentence ranking](LATIN_WORDS.md#contextual-ranking-in-sentence-study).** Added syntax and agreement ranking with alternative readings, edition tags and tokenization safeguards.
+- **[Alignment baselines](ALIGNMENT_BENCHMARKS.md).** Across 320 Latin prose pairs, first choices matched 127/146 forward and 129/146 reverse. The earlier threshold accepted 80/82 correct on new forward test queries. In omission tests the closed-set choice accepted all 24 missing targets on both panels, prompting a separate validation of abstention.
+
+- **[ARI-06 untouched omission validation](ALIGNMENT_BENCHMARKS.md#frozen-omission-risk-objective-untouched-pud-documents).**
+  Frozen development-only selection with explicit missing-target risk cap;
+  100 new PUD documents disjoint from both earlier samples. 480 verified
+  E5 vectors, no truncation. Recovered 476/480 available directional
+  references with zero of 120 absent accepted; fixed reciprocal CSLS
+  achieved 478/480 and zero absent, while the old coverage gate falsely
+  accepted 54. Modern translation IDs, not independent word gold; no
+  reader default or publication change.
+
+- **[ARI-06 cached E5 spans](ALIGNMENT_BENCHMARKS.md#reader-span-evaluation-with-cached-e5-vectors-dec-29).** Completed all four intact/omission region trials, without retaining the model while matching. Held-out omission region F1 rose from 63.8% to 72.4%; supported-only links are highly precise but low recall, and development omissions still expose false links.
+
+- **[ARI-06 Cicero window pooling](ALIGNMENT_BENCHMARKS.md#nontruncating-cicero-window-pooling-dec-29).** Tested 104 editorial reference pairs in disjoint panels, eliminating 26 truncated inputs without a retrieval improvement. Kept the original production policy.
+
+- **[Pages release 2342dc36](https://github.com/CrispStrobe/CrispFolio/actions/runs/52508869521).**
+  Passed 591 Dart and 299 Flutter tests with six skips. The release checks
+  now include Bible editions, Quran study, Latin word lookup and navigation.
+  Verified 241 files and 86 catalogue entries on Pages. Lane opened with
+  the headword on the first click and reopened with the saved text.
+  Chromium rejected stale HTML and reopened the Arabic text offline after
+  a browser restart. In one run per viewport, opening word details took
+  62 ms on desktop and 138 ms in mobile emulation.
+- **[Latin dictionary and analysis](LATIN_WORDS.md).** Connected dictionary
+  downloads, inflected lookup, offline analyses and optional CrispNLP syntax
+  in the browser and native helper. The December 29 catalogue audit found
+  no matching paths or hashes for the 21 Radak witnesses and 144 historical
+  author files. Their publication checks remain open.
+
+- **[ARI-06 reciprocal semantic retrieval and omissions](ALIGNMENT_BENCHMARKS.md#reciprocal-semantic-retrieval-with-missing-candidates-dec-29).**
+  Audited 1,000 shared PUD Arabic/German/English segment IDs and
+  397 source document groups (CC BY-SA 3.0). Document-disjoint 60/120
+  samples, CSLS and unique reciprocal top-one, explicit absent-target
+  stress tests and digest-bound split-process vector cache. Fixed
+  reciprocal CSLS on controlled omissions recovered 95–96/96 available
+  PUD matches with no false absent-target acceptance; Latin prose
+  recovered 92/96 and 89/96 with one and two false missing-target
+  proposals. Closed-set gates accepted all missing targets in both
+  datasets. No production default, reader asset or publisher change;
+  new validation on untouched documents and works still needed.
+
+- **[Pages release a364da26](https://github.com/CrispStrobe/CrispFolio/actions/runs/52503299156).**
+  Passed 591 Dart and 270 Flutter tests with six skips. The interlinear
+  tests exercise both canvas and accessible word taps, including a change
+  in accessibility mode during reading. Chromium opened Lane on the first
+  tap and reopened a saved Arabic text offline after restarting. Checked
+  the Hebrew clitic model digest and 52 Latin and scholastic catalogue
+  records against their published snapshots.
+- **[Parallel reader integration](https://github.com/CrispStrobe/CrispFolio/commit/326994ab29dfeecfbc0ae57f2c0010fae701d104).**
+  The local Chromium check opened Genesis 1:1 with Vulgata and Luther.
+  The toolbar, column headings and passage study offered 46 downloadable
+  editions, including searchable Elberfelder. Column swaps retain mapped
+  passages. Study filters share the bookmark row. Passage and note translation
+  allow a compatible local model or a selected service. Tests used a recording
+  service. The [offline Latin analyzer](LATIN_WORDS.md) traced *creāvit* to
+  *creo*. CLI checks used fixtures. Integrated the development work from
+  #203, #230, #233 and #247 and recorded the [Otzar receipt](OTZAR_NEXT.md).
+  The Thaqalayn staging archive and published output remain separate.
+
+- **[Pages release b347ec2c](https://github.com/CrispStrobe/CrispFolio/actions/runs/52486871187).**
+  Passed 581 Dart and 210 Flutter tests with six skips. Verified all 239
+  tracked assets and 85 model entries. The reader opened Lane on the first
+  tap, searched Hebrew models and reopened a saved Arabic text offline
+  after a full Chromium restart.
+- **Reading links and source checks.** Direct links to eligible standalone
+  editions can open without loading all the collection indexes. The index
+  test checks for unfiltered Hiltalingen and Dinkelsbühl downloads as well
+  as the pinned Plaoul selections and Bonaventure transcription.
+
+- **[ARI-06 cross-work and omission stress](ALIGNMENT_BENCHMARKS.md#repacked-editorial-region-alignment-and-missing-content-stress).**
+  Statistical TextMatcher on differently repacked LDLT sections with
+  controlled omissions linked 33/60 and 86/211 unmatched held-out tokens
+  while reporting reliable; model run exceeded local available memory.
+  Verified both Falconer 1923 Cicero editions CC BY-SA 4.0; 48-section
+  external retrieval test with frozen Balex margins yielded 23/25 and
+  33/33 correct accepted, with nine of 96 inputs truncated. Aggregate
+  receipts and regression tests, no production defaults or uploads.
+
+- **[ARI-06 full-census prose retrieval](ALIGNMENT_BENCHMARKS.md#full-census-latin-prose-retrieval-stress-test).**
+  Expanded the verified LDLT experiment to 174 development and 146 test
+  pairs. E5 selected 127/146 and 129/146 versus 7/146 and 6/146 length-only.
+  Development-only margins yielded 105/106 and 116/120 correct accepted;
+  the old forward margin retained 80/82 correct on 98 unsampled queries
+  against all 146 candidates. Same-work editorial proxies, no production
+  default changes or uploads. Added shard-aware rights regression and
+  refreshed the bundled notice from the checked LICENSE and NOTICE.
+
+- **[ARI-06 encoder agreement and semantic retrieval](ALIGNMENT_BENCHMARKS.md).**
+  Verified existing MIT E5-small model; evaluated the same 139 word-reference
+  segments and two prespecified cross-encoder intersections. Greek–Latin
+  fixed mutual-best achieved 80.9% precision and 26.9% recall on held-out
+  references; Propertius's development-selected intersection achieved 87.6%
+  and 24.8%. Added bidirectional semantic retrieval and the CC BY-SA 4.0
+  LDLT Latin prose reference audit (320 paired editorial addresses).
+  Bellum Alexandrinum retrieval selected 41/48 and 44/48 held-out targets,
+  vs 10/48 length-only in each direction. No production default changes,
+  text/link uploads, or new reader pins; references are not sentence gold.
+
+- **[ARI-06 classical model extraction](ALIGNMENT_BENCHMARKS.md#classical-extraction-method-comparison-local-model-dec-29).**
+  Shared encoder passes for seven extraction methods; local AOT completed
+  108 sampled Greek gold rows plus 31 external Alpheios Propertius segments
+  (two ambiguous segments held, 636 reciprocal and nine one-way reference
+  links; CC BY-NC-SA 3.0 US, Tier B). Greek sample AER improved relative to
+  the same statistical baselines, and held-out Latin–English AER was 52.2%
+  for dev-selected softmax vs 77.1% statistical. No development precision80
+  choice, no reader default changes, no text or link uploads.
+
+- **[Pages release 9d2c2489](https://github.com/CrispStrobe/CrispFolio/actions/runs/52483718177).**
+  Passed 553 Dart and 207 Flutter tests with six skips. Verified 239 files
+  and 85 model entries on Pages, first-click Lane, the expanded Hebrew
+  listing and offline recovery after restarting Chromium. Confirmed the
+  digests and terms of 59 records across two published snapshots.
+- **Witnesses and terminology.** The collation view compares two readings,
+  flags overlaps and shows expanded abbreviations alongside diplomatic text.
+  Scholastic references can resolve by book, distinction, question, article
+  and argument. The concordance now covers 12 philosophical concepts in
+  Arabic, Judaeo-Arabic, Hebrew, Greek and Latin.
+
+- **[ARI-06 operating points](ALIGNMENT_BENCHMARKS.md).** Grouped the 557
+  Ugarit rows by exact source/target duplicates before holding out gold
+  labels; raw HMM thresholds selected on development reduce test AER
+  modestly but never reach the 80%-precision development target. Verified
+  the existing quantized awesome-align model on 36 development and 72 test
+  XL-WA rows (English to Spanish, Italian and Portuguese); raw scores recover
+  77–83% of reference links at 92–96% precision. Reader model details show
+  the measured softmax direction/digest only; existing experimental status
+  and linking defaults unchanged. Aggregate receipts, no data publication.
+
+- **SCH-03 & SCH-09 · Terminology concordance and manuscript apparatus.** Unified
+  [`TerminologyPage`](../app/lib/pages/terminology_page.dart) (reachable from both
+  Reader and `SearchAllPage`) and `folio terms` CLI with transient pack reads, full
+  RTL handling including Judaeo-Arabic (`jrb`), review-status filter chips, in-session
+  `Mark reviewed` toggling, and narrow-phone German/French layout safety. Extended
+  [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart)
+  with `VariantKind.transposition`, explicit TEI `cert`/`certainty` handling,
+  overlapping-span helpers (`overlappingApparatus`, `apparatusEntriesOverlap`,
+  `overlappingApparatusIndices`, `filterApparatus`), fixed same-span multi-witness
+  classification in [`passage_details.dart`](../app/lib/parts/details/passage_details.dart),
+  and added `Overlapping only` and non-destructive `Show expanded abbreviations`
+  reader controls. Verified in
+  [`manuscript_apparatus_test.dart`](../packages/folio_core/test/manuscript_apparatus_test.dart)
+  and [`scholarly_views_test.dart`](../app/test/scholarly_views_test.dart).
+
+- **[Offline upgrade and restart](https://github.com/CrispStrobe/CrispFolio/actions/runs/52480532644).**
+  The [b929fc11 release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52478182940)
+  passed 546 Dart and 203 Flutter tests with six skips. Verified 237 files,
+  84 models and the first Lane lookup on Pages. The last browser check
+  opened a tab before the waiting worker had taken control. Its asynchronous
+  predicate returned a promise that the runner accepted immediately.
+  The replay waited for the resolved activation and cache list, rejected
+  stale HTML and recovered from an interrupted download. It verified the
+  served revision and reopened the saved Arabic text offline both before
+  and after restarting Chromium with the same profile.
+- **Reading and analysis.** Word and search highlights can repaint without
+  reshaping plain text. The reader shares tap handling across rows and
+  delays settling between mouse-wheel events. The terminology concordance
+  and `folio terms` link reviewed and suggested equivalents to passages.
+  Manuscript filters cover transpositions and overlapping readings.
+- **[Expanded Hebrew tagging](crispnlp.md#expanded-biblical-hebrew-pos).**
+  Added a separate optional checkpoint to the model picker and CLI. Verified
+  all 11,009,984 downloaded bytes against the pinned SHA-256 digest.
+
+- **[Reformed & Puritan Library Wave 2](REFORMED_SOURCES.md#wave-2-tier-a-expansion-reformed-library-a-119-works---184-tier-a-total).** Audited the remaining 416 RBO media-library PDFs (clearing two additional public-domain works by Thomas Boston and Robert L. Dabney while excluding unlicensed Discord/AI translations) and acquired 117 additional CC0 1.0 classics directly from Text Creation Partnership (Evans-TCP, ECCO-TCP, and EEBO-TCP: 9 Jonathan Edwards works, Samuel Willard, Thomas Boston, Stephen Charnock, John Owen, Samuel Rutherford, James Durham, David Dickson, George Hutcheson, Thomas Brooks, Jeremiah Burroughs, Thomas Goodwin, Richard Sibbes, Thomas Watson, John Flavel, Zacharias Ursinus, Peter Martyr Vermigli, John Calvin, Savoy Declaration 1659, Second London Confession 1677, and more). Published and independently SHA-256 readback-verified all 119 Tier A TEI witnesses (133,184,101 bytes, 21,631,694 words) at HF revision `01a9f4e44941073eed2380199bf452d826b9dac3` ([run #52479108583](https://github.com/CrispStrobe/CrispFolio/actions/runs/52479108583)); Dart smoke import passed 119/119 packs (41,428 passages, 21,663,398 tokens), bringing `reformed-library-a` to 184 Tier A works (31.1M words) alongside 7 Tier B *Biblia Americana* volumes (191 works, 33.5M words total).
+- **Documentation reorganization & archived plan status.** Rewrote `README.md` into a concise overview, quick start, package map, and documentation index; moved historical dev notes, snapshot pins, reproduction scripts, and deep reference walkthroughs into the archive section below. Consolidated active roadmap items into root `PLAN.md` and focused `docs/PLAN.md` on manual device and field verification checklists. Archived completed/historical status notes from the prior plan files:
+  - **MED-32 core apparatus:** Parallel manuscript/print/critical apparatus extraction, IIIF folio/column anchor resolution, non-destructive abbreviation expansion, and side-by-side witness divergence comparison implemented in `packages/folio_core/lib/src/manuscript_apparatus.dart` (preserving diplomatic base text without injecting variants; interactive multi-witness UI pane integration remains in `PLAN.md`).
+  - **QA-01–QA-08 offline fixtures:** Automated in `app/test/qa_journeys_test.dart` covering German labels, large text, phone/tablet widths, offline restart, and TEI apparatus round-trip (live release and physical tablet checks remain in `docs/PLAN.md`).
+  - **GRC-OCR-6 Latin column check (2026-12-28):** Confirmed Latin Patrologia Graeca packs need no new edition for the newer column detection (volumes 65 and 149 gained 0.07% known words).
+  - **HAFEZ-PD-01 Harvard/IDI metadata check (2026-12-28):** Queried [Harvard/IDI public metadata](https://huggingface.co/datasets/institutional/institutional-books-hl-metadata) by exact uppercase barcodes `HXKEQK` and `HXJHS9`, corroborating Harvard Hammer-Purgstall 1812–13 v1 (`hvd.hxkeqk`, 522 pages, OCR score 89) and v2 (`hvd.hxjhs9`, 786 pages, OCR score 21) with HathiTrust rights code `pd` (`bib`, checked 2025-05-13). Live item records and guest download terms could not be inspected (HTTP 403 / security verification), so contribution dates (against HathiTrust’s 2025-03-24 policy) remain unverified; the separately restricted `institutional-books-hl` OCR dataset stays excluded.
+  - **AR-LEX-20 corpus statistics snapshot:** Of 11,320 generated Arabic verbs, 9,010 had three generated inflections, 5,668 a possible maṣdar, and 5,050 both; linguistic review of the 47 lexical preferences and weak-verb/plural candidates remains in `PLAN.md`.
+- **[Parallel reading](ARISTOTLE_EDITIONS.md).** Moved the choice of
+  continuous or end-of-scroll updates and the opt-in paragraph estimates
+  into Scroll options. A drag test checks both directions before pointer
+  release with Arabic and English wrapped at different widths. The hosted
+  reader run passed 32 tests. The package run passed 716 with three skips.
+- **[Alignment details](ALIGNMENT_BENCHMARKS.md).** The built-in statistical
+  method has an information button with counts for the selected direction,
+  a linked source, evaluation method and attribution. Unsupported pairs
+  have no borrowed scores. The matching method and active links stay intact.
+- **[Verse analysis](HEXAMETER.md#homeric-lines-embedded-in-plato).** Added
+  checks for 36 Homeric quotations and 61 shifted spans in Plato. Added a
+  compact Latin quantity export and a frequency-loss audit. Kept the standard
+  ordering after the comparison. The miniature Python fixtures passed.
+- **Catalogue validation.** Added record-level limits for the Otzar audit
+  and commentary supplement. The held Hebrew edition remains excluded from
+  parallel reading, including when estimated alignment is allowed.
+- **[Pages release 9c1721fe](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472847903).**
+  Passed 544 Dart and 200 Flutter tests with six skips. Verified all 237
+  tracked files and 84 model entries on Pages. Live Chromium opened Lane
+  on the first click and after restart, checked downloads with a stale
+  worker and searched all three new Biblical Hebrew models. They require
+  the native helper for inference. The first offline upgrade test saw the
+  old page after activation. A [read-only replay](https://github.com/CrispStrobe/CrispFolio/actions/runs/52474825048)
+  of 7a3d6ea0 to 9c1721fe checked the cached version and HTML separately,
+  recovered an interrupted download, rejected an incomplete update and
+  reopened the saved Arabic text offline. The original failure remains
+  unexplained. One desktop and one mobile Chromium run opened word details
+  in 60 ms and 101 ms respectively.
+- **Edition and learning checks.** Pinned the provisional Proclus *Elements
+  of Physics* translation. The [independent quotation check](../tool/check_chabad_quotes.py)
+  found all 13,876 Hebrew commentary quotations in their linked paragraphs,
+  including the 579 added in #227. Later work on main added bidirectional
+  [Bible navigation](TORAHCLOUD_WITNESSES.md#bible-links) with separate
+  labels for addresses, explicit quotations and inferred links. Four further
+  Greek readers brought the set to nine alongside Moss. Morice references
+  preserve section-local numbering. German and French catalogue checks
+  and bilingual concordance passed all 14 targeted tests. Anki day boundaries
+  were checked in Berlin and New York with versions 25.9.2 and 26.11.
+- **[ARI-04 · Independent pane synchronization](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).**
+  Linked panes follow the visible word using stored links and saved
+  or editorial references. Estimated paragraph matching is optional.
+  Omitted chapters stay unlinked. Position checks cover Arabic text,
+  UTF-16 offsets and changes of scroll direction.
+- **[ARI-06 external gold](ALIGNMENT_BENCHMARKS.md).** Verified 557 Ugarit
+  paired rows with 10,444 sure and 2,465 possible links. Tested six directions,
+  a proportional baseline and bidirectional agreement. Published aggregate
+  scores only. The confidence flags still need calibration.
+
+- **[REL-03 · Pages release 7a3d6ea0](https://github.com/CrispStrobe/CrispFolio/actions/runs/52467709392).**
+  Passed 539 Dart and 197 Flutter tests with six skips. Verified 237
+  deployed files and 83 model entries. Chromium opened Lane with the
+  headword on the first click, reopened it after restart, checked Arabic
+  and Biblical Hebrew model requirements and read an imported text offline.
+- **Interlinear and dictionary views.** Cached columns now check the linked
+  token lists and translation identity. A changed link updates the text in
+  place and after reopening. Kept text selectable and restored citation
+  navigation on phone and desktop layouts. The Arabic pane clears previous
+  candidate readings and roots when the selected word changes. The pack
+  builder preserves standalone lemma indexes and attribution columns.
+
+- **[Otzar](OTZAR_READER_COVERAGE.md).** The recovered fifth registry and
+  the rabbinic supplement were reconciled into 66 distinct editions.
+  The [recovery register](../tool/otzar_thought_recovery.json) followed an
+  audit of 104 titles and 140 version records. Recovery reproduced 13 exact
+  payloads and 88 revision-pinned pages before adding five alternatives.
+  The expanded thought batch covered 19,775 passages and 201 source pages.
+  Seventeen acquisition tests passed. The unproofread appendix stayed out.
+  The bundled receipt at `84a2cb41` covers 74 files. Separate receipts
+  cover the [four recursive editions](OTZAR_RECURSIVE.md) at `dc068279`
+  and Neubauer Tobit and Gorfinkle Eight Chapters at `814be38b`. The two
+  batches covered 8,956 and 698 reader passages respectively.
+  [Biur Halacha](../tool/otzar_biur_revision.json) has 524 text sections,
+  two excluded placeholders and 5,338 passages. The [commentary batch](OTZAR_COMMENTARY_GAPS.md)
+  at `482909f2` includes 165 editions and 33,495 passages. Its 66 Lieberman
+  titles matched 20,904 addresses across 33 base witnesses. Separate
+  [upstream review](OTZAR_UPSTREAM_RIGHTS.md) suppressed 17 disputed variants
+  and their navigation links. The earlier 19 holds remain in force.
+- **[Hebrew commentary](TORAHCLOUD_WITNESSES.md#reader-update-of-29-december-2026).**
+  Verified 11 Chabad, 12 Dicta and 31 supplement files against two pinned
+  revisions. Exact edition-pair navigation handles gaps, repeated references
+  and paragraph groups. With 346 additional repeated quotations, 13,297
+  provisional links round-trip across 4,748 paragraphs. The private import
+  check covered 79 articles across three packs. Redistribution stays withheld.
+- **[Classical and Sanskrit editions](MTP-SOURCE-REVIEW.md).** SHA-256
+  checks passed for all 93 editions from #195, including Macaulay’s
+  Herodotus, 89 Ambuda texts and three optional SARIT editions. Switching
+  editions uses unique addresses and labels chapter-level comparisons.
+- **[Historical translations](VETERA-LICENSING.md).** B03 through B06 passed
+  readback. Six batches supplied 113 TEI files and 96 original-language
+  views. [B07](https://github.com/CrispStrobe/CrispFolio/actions/runs/52462319412)
+  verified 25 Aristotle and 14 Plato translations. [B08](https://github.com/CrispStrobe/CrispFolio/actions/runs/52463008594)
+  brought the total to 298 offers. The Creuzer review aligned 547 Greek
+  proof words with 64 print lines. Ten print samples located 14 First1K
+  edits in 13 regions. The two quarantined Proclus objects passed removal
+  and parent comparison checks.
+- **Learning and review.** Added guided practice, progress by skill,
+  synthetic voice labels, foreground checks and offline voice rechecks.
+  Review edits copy the profile once and retain delayed recall counts.
+  Two routes filter eight skills by evidence, saved words and due dates.
+  Tests covered restart and isolation of a 10,000-card profile. Added
+  accessibility labels for quiz prompts and answers, 31 cited word links
+  across four languages and edition checks for Plato, Epictetus and Rouse.
+  Five further noncommercial readers were pinned after readback.
+
+- **Early Islamic Works publication and navigation.** The reviewed 4,053-record
+  snapshot (receipt prefix `6af21622af23d773`) and four historical variants
+  were verified at `124ccde4`. The second review added eleven Arabic texts
+  (185,564 OpenITI tokens) and withheld six leads. The third added 32 works
+  by al-Hādī, 22 by al-Qāsim al-Rassī and one by al-Ǧāḥiẓ (287,523 tokens)
+  and withheld two ambiguous identifications. The publication job checked
+  303 payloads at `b7d72852`. Independent readback matched 84 hashes,
+  including the catalogue, all 70 Arabic editions and the Bānat Suʿād
+  alignment. Tests follow 57 explicit pairs in both directions and preserve
+  two gaps. The Leiden scan remained separate after a Wikimedia HTTP 403.
+
+- **[ARI-05 · Bilingual concordance](ARISTOTLE_EDITIONS.md).** Added
+  installed-edition language/author search, sequential candidate reads,
+  indexed folded form/lemma lookup, explicit link precedence, guarded
+  occurrence anchors, separate doubt counts and cancellation. Generic links
+  are limited to compatible works; no new alignments inferred.
+
+- **Early Islamic Works publication.** Compared eight metadata files with
+  their published receipt and checked the four Arabic downloads against
+  the original source hashes. Pinned 25,669,053 bytes at revision
+  `4948707a`. Changed publication to use the reviewed metadata directory
+  after the [live listings diverged](EARLY_ISLAMIC_WORKS.md#reproduction-and-publication).
+- **Greek dictionary order.** Grouped Dodson with the New Testament
+  dictionaries. General Greek texts keep full LSJ ahead of specialist
+  biblical aids. Language preferences retain priority.
+
+- **[Early Islamic Works](EARLY_ISLAMIC_WORKS.md).** Preserved 4,053 records
+  from five listings, the checksum receipt and the searchable index. Matched
+  three work aliases and recorded 270 Fihrist references and seven collection
+  or fragment references. Verified the pinned editions of al-Aṣl, al-Umm,
+  Ġarīb al-ḥadīṯ and al-Rassī (2,769,836 source-reported tokens), translations
+  by Muir, Lane-Poole and Redhouse, 57 verse pairs for Bānat Suʿād and the
+  252-page Leiden Or. 298 scan.
+- **Quran manuscript coverage.** The offline index has 1,732 records with
+  1,679 eligible for counts. Added German and French filters and grouped
+  overlapping references to each physical object. The index accepts Arabic
+  and Persian digits. Coverage uses sorted ranges and counts each manuscript
+  once per verse. Checked all 6,236 verses, all receipt hashes and reproduction
+  of 154 links to 97 objects from 200 evidence records.
+- **German patristic texts.** Restored 16 works from the scan collection,
+  including alternate translations of Ephrem. Verified all 336 catalogue
+  paths and checked the 16 added XML files against the pinned source tree.
+  All 74 scan tests passed.
+- **Web startup.** Complete Wasm builds preload the Dart support module
+  while Flutter starts. Twelve web packaging tests and three offline cache
+  tests passed.
+
+- **[AR-LEX-20 · Arabic lookup](ARABIC-LEXICAL-SOURCES.md#reader-release).**
+  After a spelling and edition lemma miss, offer nominal matches for words
+  with the definite article. Show one selected reading per dictionary and
+  keep the first citation beside the morphology. Root families still show
+  four entries per page. The changes passed 35 headless Flutter tests on
+  top of `09ab87c9`. The package checks passed 53 direct Dart tests.
+  The Flutter tests installed and reopened the pinned ChainBank and WordNet
+  files offline, checked filtered pages, and exercised 320 and 390 logical
+  pixel widths. Physical device and linguistic review remain open.
+
+- **[Arabic dictionary controls](ARABIC-LEXICAL-SOURCES.md#reader-release).** Split Arabic dictionaries and examples from word analysis. Readers can move, hide or expand the section. The default defers concordance until expansion. Source searches open the download group. The package run on `0d8672e1` passed 821 tests with six skips, clean analysis and clean formatting across 767 Dart files.
+- **Offline install.** Excluded four optional renderer files from the initial cache while retaining the default and fallback engines. Three service worker tests and eleven web checks passed.
+
+- **AR-LEX-20 · Arabic dictionaries and examples.** Linked the reader to
+  [CrispNLP's portable exporter](https://github.com/CrispStrobe/CrispNLP/commit/706e7fe0342e3de8f2f759cd5d86c8438796a43b).
+  [Nine files verified](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406547740)
+  at HF `f6386aedea224dd6841c7654f9348eeb32c6523b`. The table covers 28,230
+  of 38,883 ChainBank IDs. All 57,851 generated field variants passed inverse
+  analysis. 22,730 credited Tatoeba pairs cover 21,796 distinct Arabic
+  sentences. Both compact sources passed Chromium IndexedDB cancellation,
+  retry, fresh offline reopening and removal with a local mirror. Direct Dart
+  checks passed for seven principal form tests, twelve example tests and
+  seventeen download tests. See [licences and limits](ARABIC-LEXICAL-SOURCES.md#reader-release).
+
+- **VN-05–08/10/12.** [The shared publication run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52407236291) removed the two held Proclus files and their active catalogue entries. Both paths were independently confirmed absent. Pinned nine [English working translations](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/a8bc601cc0a0d6154d0a2e401e31c196aeeb5bd4) by contributors to Vetera Novis, with nine original Latin section views and 387 matching IDs. The translations remain provisional. Nine [Spanish Wikisource dialogues](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/e26ce106939007233e729e1b2820de901bcc96fc) by Azcárate are available only in the open build. The separate VN Spanish releases remain held. Independent readback verified all 18 TEIs, audit files, catalogue and manifest tables, and the nine prior Latin originals.
+
+- **Integrated package checks.** The offline CPU run at `b813867e` passed 775 tests and skipped six. Package analysis passed and all 758 Dart files passed formatting. The 32 focused source checks covered edition receipts, historical correspondences, omitted readings and the commentary references. Both language files passed checks for the ten new labels and their placeholders.
+- **[Michael of Ephesus on Ethics V](VETERA_NOVIS_COMMENTARIES.md#michael-of-ephesus-on-ethics-v).** The open build links 76 First1K Greek lemma paragraphs to both Aristotle columns. The 13 Vetera Novis starts retain their own references, including two differences of line. The [Cratylus audit](NEOPLATONIC-WITNESSES.md) covers 199 of 228 Greek and 270 of 273 English body paragraphs in 187 provisional groups. Inspection of 20 scans identified a third Creuzer continuation at proposition 171. The 153 provisional words across all three notes stay separate from the source.
+- **Multilingual terminology.** Added lookup for editions tagged `jrb`, whole-word phrase matching and excerpts centred on the original spelling. A remote run on `5538eb1f` passed 758 tests with four skips. Analysis and formatting passed.
+- **[Learning profiles and review](LEARNING.md).** Added single- and multi-edition scopes, saved words, overlapping references, distinct-day scheduling, lapse and clock guards, and the [Anki bridge](LEARNING-ANKI.md). Coverage and overlays follow the selected profile. Exercises use 22 cited relationships, attested inflection, selected principal parts and dependency evidence. Added [speech adapters](LEARNING-SPEECH.md), edition registers and integrity checks for Moss, GLTP and Dodson.
+- **Biblical Hebrew and historical links.** Integrated [#201](https://github.com/CrispStrobe/CrispFolio/pull/201) and [#202](https://github.com/CrispStrobe/CrispFolio/pull/202). Verified both model files and seven sample editions byte for byte, including the three Hebrew grammar works, Kaufmann Berakhot, ReF F004, Zwingli and Creuzer. The combined package run passed 755 tests with four skips and clean analysis. All 22 focused source and catalogue checks passed.
+- **[Seven historical witnesses](NEOPLATONIC-WITNESSES.md).** The [release](https://github.com/CrispStrobe/CrispFolio/actions/runs/52386386285) at `6a0e6c7bdb36030f42cd098a82f91a151082cdf1` covered 3,431,274 verified bytes, 4,740 passages and 564,120 tokens. The reader links 13 Greek/English and eight Arabic/Latin propositions, eight primary and seven comparative references, 13 provisional Cratylus correspondences and 41 Timaeus anchors. Both Taylor 75 labels survive. Two [provisional Creuzer readings](CREUZER-VARIANTS.md) remain separate notes.
+- **[Hebrew grammar](OTZAR_ALTERNATIVES.md).** Verified 106 Wikisource revisions and 3,721 new passages from *Riqmah*, *Mikhlol* and partial *Shorashim*. All ten files in the [batch](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406354439) were checked at `385334de6b332615478680f612e646b3e42aa78a`. The previous 133 variants retained their pins.
+- **[SCTA and Graz](AUTHOR_EXPANSION.md).** The [publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52405241179) verified 13 existing SCTA texts, four additional licensed items and 55 Graz letters at `7c6b2b889cd2d4875f7d4b0e86344f02fd663d76`.
+- **Medieval sources.** Pinned 237 Reichenau OCR/ALTO pairs. Twelve unmatched records comprised six parents and six unpaired prints. The six [text-only ground-truth files](https://zenodo.org/records/11046062) cover 2,207 page excerpts and 125,328 lines across three Tier B partitions. All 49 cleared [LTA editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/dd6397e09e3e786c2adbfc58b77abeaab9578ba2) passed import and checksum checks.
+- **[Vetera Novis review](VETERA-LICENSING.md).** The initial inventory counted 360 works and 694 language entries. The first 29 published files were verified at `52eae6068369245d9cabd7db4c1f30bf5e4bfa2b`. The structural pilot checked 2,998 section IDs across 25 pairs, two partial. The first 64 witnesses imported with 7,612 passages and 10,188,544 tokens. Nine additional English translations and nine independent Spanish dialogue editions were staged for review.
+- **[Arabic dictionaries](ARABIC-LEXICAL-SOURCES.md).** The two desktop installs matched all 13 files. Offline queries returned one ChainBank lemma for استغفر and seven Arabic WordNet senses for عقل. The WN-LMF importer retains sense IDs, multilingual labels, source rights and unreviewed definition flags. The example importer preserves both sentence IDs, credits and individual licences.
+- **Reader foundations.** Added a multilingual terminology registry, manuscript variant classification, independent parallel panes with end locking, bilingual concordance and author filters, cached alignment suggestions and edition-local TEI references.
+- **Classical and Sanskrit source audit.** The SARIT pilot staged three Sanskrit TEI files with 175 unreviewed structural candidates. The historical Macaulay translation includes nine books, the preface, 1,454 linked notes and 1,533 explicit anchors. Five focused tests passed.
+- **[Pages release b4c41834](https://github.com/CrispStrobe/CrispFolio/actions/runs/52404635818).** The release passed 510 Dart tests and 174 Flutter tests, with five Dart skips. Independently verified 223 published assets and 81 model entries. Lane opened on first selection and the interrupted upgrade recovered offline. The original timing script expected word buttons in parallel text. The [corrected check](https://github.com/CrispStrobe/CrispFolio/actions/runs/52406147832) opened Word by word on the same live revision. First lookup took 75 ms on desktop and 102 ms in the mobile viewport in this Chromium run. A separate CPU run passed 732 tests with four skips and clean analysis and formatting.
+- **[Kaufmann and other Hebrew witnesses](TORAHCLOUD_WITNESSES.md).** Checked 81 new editions, 38 original-source attachments and 14,939 passages. The earlier 324 reader pins were preserved. Catalogue checks compare the separate receipts and verify mirrored text against the original reader pin.
+- **[Early German and Swiss editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401187399).** Verified 17 Tier B German excerpts with 7,587 source blocks and 41 repeated labels, plus five Tier A English selections from the 1901 edition with all 67 articles. The [third multilingual group](https://github.com/CrispStrobe/CrispFolio/actions/runs/52402260579) verified 18 witnesses at `22b86619`.
+- **Learning profiles.** Added stable note identities and source rights in Anki TSV files, attested inflections, reviewed sense IDs and persistent review preferences shared with the command line.
+
+- **[Arabic lexical sources](https://github.com/CrispStrobe/CrispFolio/actions/runs/52401911961).** The publisher verified all 13 files and 666 native queries. The desktop command `folio get arabic-chainbank-v1.3 arabic-wordnet-v4.1` verifies the files, notices and source identity before making them available. The paged lookup returned 19 ChainBank entries for غفر and seven WordNet senses for عقل.
+- **[Greek teaching editions](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/66a42196eb9a4911fad56a3f22ddbbc9df1e4715/learning/tier-b/gltp).** Registered 19 optional Tier B editions with 3,534 rows across 20 files. Added German and French titles, edition labels and import errors. Spelling exercises retain exact source forms and separate skill progress.
 
 ## 2026-12-28
 
-- **German thought, poetry and Middle High German.** Added the `german-thought`
-  collection with 5 public-domain works: Kant’s *Kritik der reinen Vernunft* in the
-  1781 and 1787 editions, Novalis’s *Hymnen an die Nacht / Die Christenheit oder
-  Europa*, Angelus Silesius’s *Cherubinischer Wandersmann* selection from Project
-  Gutenberg (snapshot `tool/german_thought_works.json`), and the complete Middle High
-  German *Die alte Heidelberger Liederhandschrift* (Pfeiffer 1844, Cod. Pal. germ.
-  357) from German Wikisource: 305 page sections, 56,096 words. The manuscript pipeline
-  now handles German Wikisource templates and `Seite:` page titles. Also added a
-  Codex Manesse selection of 201 expanded-abbreviation poem pages (47,535 words)
-  from German Wikisource. No German prose fiction is included. BKV: the completed
-  download added 133 newly cleared works, bringing `public-domain` to 343 works
-  (330 BKV works). Added ten more German Kant works from Project Gutenberg
-  (Kritik der Urteilskraft, Kritik der praktischen Vernunft, Religion innerhalb
-  der Grenzen der bloßen Vernunft, Zum ewigen Frieden, Was ist Aufklärung? and
-  shorter writings) and Martin Luther’s *Geistliche Lieder* (PG 47861, ed.
-  Conrad Höfer), bringing `german-thought` to 17 works. Published at `9ab6bce`.
-  Then audited Kant corpus alternatives: Bonner Kant-Korpus forbids redistribution;
-  BBAW Kant digital has only Band 1 online under CC BY-NC-SA 4.0; German Wikisource
-  adds no net-new Kant titles; SLUB has PDM scans without OCR/TEI. Added two
-  Deutsches Textarchiv Kant first editions to `german-thought` — *Allgemeine
-  Naturgeschichte und Theorie des Himmels* (1755, CC BY-SA 4.0) and *Über Pädagogik*
-  (1803, CC0 1.0) — bringing it to 19 works (14 Kant works). Published at
-  `3193e5a`. Then added **14 BBAW/TELOTA Kant-Edition TEI files** from Abteilung I,
-  Band 1 (11 works and 3 German translations of Latin dissertations) at commit
-  `1ff6cc0`, licensed CC BY-NC-SA 4.0 and therefore **Tier B** (download-only,
-  omitted from store builds). Also added **29 DTA philosophy/theology TEI editions**:
-  Arndt (*Vom wahren Christenthum*, 4 vols), Thomasius (4 works), Spener, Spalding,
-  Hamann, Lessing, Mendelssohn, Schleiermacher (*Hermeneutik und Kritik*), Feuerbach,
-  Strauß (*Das Leben Jesu*, 2 vols), Dilthey, Tetens (2 vols), Lambert (3 vols),
-  Wolff (3 works), Frege, Stirner and Büchner. `german-thought` now has 62 works
-  (15 PG, 31 DTA, 14 BBAW, 2 German Wikisource). All 45 XML works were imported in a
-  smoke test with no warnings. Published at `241b85a`. Then added 34 more DTA TEI
-  editions: Moritz, Rosenkranz, Du Bois-Reymond, Simmel, Zeller, Druskowitz,
-  Haeckel, Herzl, Schubert, Erhard and Valentin Weigel, Lavater (4 vols),
-  Zinzendorf (2 works), Francke, Arnold, Felgenhauer, Abraham a Sancta Clara,
-  Sailer (2 works), Spener, Swedenborg (4 vols), Silesius and Luther’s
-  *Enchiridion*. `german-thought` now has 96 works (15 PG, 65 DTA, 14 BBAW,
-  2 German Wikisource); all 79 XML works imported with no warnings. DTA licences
-  are CC BY-SA 4.0, CC BY 4.0 (Simmel), CC0 1.0 (Luther) and public domain/PG
-  (Herzl). Published at `9b61c6f`. Then added 21 more DTA editions: Fessler
-  (*Eleusinien*, 2 vols), Nietzsche (*Die Geburt der Tragödie*, *Also sprach
-  Zarathustra* in 4 vols), Vischer (*Ästhetik oder Wissenschaft des Schönen*,
-  9 vols) and Alexander von Humboldt (*Kosmos*, 5 vols). `german-thought` now has
-  117 works (15 PG, 86 DTA, 14 BBAW, 2 German Wikisource); the 21 new XML works
-  imported with no warnings. Published at `bcfd014`. Then added 41 more DTA
-  first-edition TEI works: Fichte (2), Schelling (1), Hegel (4), Herder (24),
-  Schiller (3), Novalis (1), the DTA first editions of Kant’s three Critiques and
-  *Was ist Aufklärung?* (4) and Nietzsche’s *Homer und die klassische Philologie*
-  and *Idyllen aus Messina* (2). `german-thought` now has 158 works (15 PG,
-  127 DTA, 14 BBAW, 2 German Wikisource); all 41 new XML works imported with no
-  warnings. Published at `407b71b`. Then added 29 more DTA theology/devotional
-  and poetry editions: Abraham a Sancta Clara (*Judas der Ertz-Schelm* 2 vols,
-  *Mercks Wienn*), Scriver, Spener (*Natur und Gnade* and the 4-volume
-  *Theologische Bedencken*), Luther (95 Thesen, *Passional*, *Betbüchlein*),
-  Zollikofer, Tiede, Sturm, Sander, Schmolck, Rosenmüller, Marezoll, Lavater,
-  Valentin Weigel (2 more *Gnothi seauton* parts), Löhe (4 sermons), Lerchenfeld,
-  Niemeyer and Hecht. Nicolai’s *Frewden Spiegel* was excluded because its DTA
-  header is RightsStatements NoC-NC, not an open licence. `german-thought` now
-  has 187 works (15 PG, 156 DTA, 14 BBAW, 2 German Wikisource); all 29 new XML
-  works imported with no warnings. Published at `ab8662b`. Then expanded the Codex
-  Manesse corpus with a second German Wikisource TEI edition of 1,210 additional
-  poem pages marked “Mit aufgelösten Lettern” (318,973 words; 1,209 korrigiert and
-  1 fertig pages), excluding the 201 pages already in the first selection (1,411
-  expanded-letter poem pages in total) and using `selector: expanded_letters`
-  support added to `tool/wikisource_manuscripts.py`. `german-thought` now has
-  188 works (15 PG, 156 DTA, 14 BBAW, 3 German Wikisource). Published at
-  `22edb13`. Then added 50 DTA German poetry editions: Goethe (*West-östlicher
-  Divan*), Heine (*Buch der Lieder*, *Deutschland*), Droste-Hülshoff, Eichendorff,
-  Hölderlin, Mörike, Klopstock (*Messias* and *Oden*), Bürger, Hölty, Karsch,
-  Fleming, Logau, Opitz, Platen, Rückert (*Weisheit des Brahmanen*), Storm, Uhland,
-  George, Trakl, Rilke, Meyer, Lenau, Fontane, Freiligrath, Herwegh, Hoffmann von
-  Fallersleben, Körner, Arnim (*Des Knaben Wunderhorn*) and more Angelus Silesius
-  poetry. `german-thought` now has 238 works (15 PG, 206 DTA, 14 BBAW, 3 German
-  Wikisource). Silesius’s DTA *Cherubinischer Wandersmann* (CC BY-NC 3.0 DE) was
-  skipped because the PG selection already covers the work and the DTA header is
-  non-commercial. Published at `aba24e9`. Then added a philosophy/theology batch:
-  Pufendorf’s *Einleitung zur Sitten- und Stats-Lehre*; seven volumes of
-  Dannhauer’s *Catechismus-Milch* plus *Index Catecheticus*; Bullinger’s
-  *Haußbuoch* (CC BY-NC 3.0 DE, Tier B); two Brenz church orders; Bengel,
-  Beneke, Dilger, Pertsch, Wülfer, Wesenigk, Benner (4 vols), Daumer; Luther’s
-  *Septembertestament* and *Elltern*; and Schopenhauer’s *Aphorismen zur
-  Lebensweisheit* from PG. `german-thought` now has 263 works (16 PG, 230 DTA,
-  14 BBAW, 3 German Wikisource); all 24 new DTA XML works imported with no
-  warnings. Published at `b605ea9`. Then added 36 more DTA philosophy/theology
-  works (Pufendorf, Leibniz, Treviranus, Zeiller, Bucer, Corvinus, Corpus Doctrinae,
-  Kirchenordnung, Vom Beruff der Prediger, Hanssen, Leyser, Lütkemann, Sattler,
-  Thomasius, Szentiványi, Benner, Rempen, Hesshus, Selnecker, Kirchner) and 11
-  German Project Gutenberg works (Nietzsche’s Ecce homo, Götzen-Dämmerung, Jenseits
-  von Gut und Böse, Menschliches Allzumenschliches, Der Wille zur Macht; Eduard von
-  Hartmann, Rudolf Eucken, Gustav Theodor Fechner, Wilhelm Wundt, Leibniz’s
-  Monadologie and Martensen’s Meister Eckart). `german-thought` now has 310 works
-  (27 PG, 266 DTA, 14 BBAW, 3 German Wikisource); all 36 new DTA XML works imported
-  with no warnings. Published at `8e5d627`. Then added 38 more DTA works
-  (Lambert’s second Organon volume; Hesshus, Kirchner, Magirus and Sattler
-  Reformation theology; Lütkemann; Haeckel, Schubert, Dilthey, Schelling’s
-  *Philosophie der Kunst* and Schiller’s *Über naive und sentimentalische
-  Dichtung*) and 6 Project Gutenberg works (Fichte’s *Versuch einer Kritik aller
-  Offenbarung* and *Sämmtliche Werke* Bd. 8, Hegel’s *Rede zum Schuljahresabschluß
-  1809*, and three further Rudolf Eucken titles). `german-thought` now has 354
-  works (33 PG, 304 DTA, 14 BBAW, 3 German Wikisource); all 38 new DTA XML works
-  imported with no warnings. Published at `4e7844f`. Then added 29 German Project
-  Gutenberg philosophy/theology works: Uphues, Cassirer, Simmel, Eisler, Elsenhans,
-  Cohen, Frege, Andreas-Salomé, Hepner, Weininger (2 works), Meier, Weinstein,
-  Steiner (2), Zimmermann, de Boer, Cohn, Reichenbach, Schlaf, Vorländer,
-  Druskowitz, Bernoulli, Buchwald, Lavater, Freund, Wolff, Kiesewetter and Hensel.
-  `german-thought` now has 383 works (62 PG, 304 DTA, 14 BBAW, 3 German Wikisource).
-  Published at `03595df`. Then added 27 more works: 10 PG (Steiner, Huch,
-  Musil, Romanes/Dennert, Wirth, Cohausz, Grau, Golther, Ohorn, Aristotle/
-  Gudemann) and 17 DTA (Vischer’s *Poetik*, Jacobi’s *Betrachtungen* 3 vols,
-  Lavater’s prayers, Münter, Schmolck 2, Cramer 2, Bauller, Sattler 2,
-  Thomasius’s *Discours*, Goethe’s *Metamorphose*, Hesshus 2). `german-thought`
-  now has 410 works (72 PG, 321 DTA, 14 BBAW, 3 German Wikisource); all 17 new
-  DTA XML works imported with no warnings. Published at `c765a1b`. Then added
-  12 DTA works (Simmel *Philosophie des Geldes* and *Über sociale Differenzierung*,
-  Schaumann *Psyche* 2 vols and *Kriminalpsychologie*, Arnold’s
-  *Kirchen- und Ketzer-Historie* Bd. 2, Harenberg’s *Vampirs*, Goethe’s
-  *Farbenlehre* 2 vols, Schiller’s *Universalgeschichte*, Hilscher and Rotth) and
-  5 German Project Gutenberg religious texts (Book of Enoch, Bhagavadgita,
-  *Reden Gotamo Buddhos* 3 vols). `german-thought` now has 427 works (77 PG,
-  333 DTA, 14 BBAW, 3 German Wikisource); all 12 new DTA XML works imported with no
-  warnings. Published at `fd90b7a`. Then added 19 Project Gutenberg
-  philosophy/theology works: Lessing’s *Laokoon*, *Gespräche für Freimaurer* and
-  *Abhandlungen über die Fabel*; Marcus Aurelius’s *Selbstbetrachtungen* (tr.
-  F. C. Schneider, ed. Gleichen-Rußwurm); Schleich’s *Von der Seele*;
-  Descartes’s *Betrachtungen* (tr. Ludwig Fischer); Büchner’s *Darwinismus und
-  Sozialismus*; Köppen’s *Der Teufel und die Hölle*; Corvin’s *Pfaffenspiegel*;
-  Tagore’s *Persönlichkeit* and *Gitanjali*; Kandinsky’s *Über das Geistige in
-  der Kunst*; Herrmann’s *Chad Gadja*; Hippel’s *Über die bürgerliche
-  Verbesserung der Weiber*; Conrad Hermann’s *Aesthetische Farbenlehre*;
-  Blumenbach’s *Über den Bildungstrieb*; Bugenhagen’s Low German New Testament
-  (ed. Paulsen); and Spengler’s *Untergang des Abendlandes* (2 vols).
-  `german-thought` now has 446 works (96 PG, 333 DTA, 14 BBAW, 3 German
-  Wikisource); all 19 new PG works imported with no warnings. Published at `d51b0a3`.
-  Then added 18 DTA works (Wundt *Grundriss der Psychologie*, Herbart
-  *Psychologie als Wissenschaft* 2 vols and *Lehrbuch zur Psychologie*, Natorp
-  *Sozialpädagogik*, Niethammer *Philanthropinismus und Humanismus*, Salzmann
-  *Ueber die heimlichen Sünden der Jugend*, Schreber *Kallipädie*, Basedow
-  *Philanthropinum*, Rochow *Versuch eines Schulbuches*, Breuer and Freud
-  *Studien über Hysterie*, Kraepelin *Compendium der Psychiatrie*, Wernicke
-  *Der aphasische Symptomencomplex*, Becher *Psychosophia*, Jacobi *Sammlungen
-  für die Heilkunde der Gemüthskrankheiten* Bd. 3, Kerner *Geschichten Besessener
-  neuerer Zeit*, Bleuler *Lehrbuch der Psychiatrie*, Ideler *Der religiöse
-  Wahnsinn*) and 16 Project Gutenberg works (Lipps 2, Tagore *Nationalismus*,
-  Haeckel *Die Welträtsel*, Hanslick, Hecker, Liebermann, Scheffler, Deri,
-  Bölsche, Garve, Humboldt, Henne am Rhyn, Grothe, Andreas-Salomé and Funke).
-  `german-thought` now has 480 works (112 PG, 351 DTA, 14 BBAW, 3 German
-  Wikisource); all 34 new works imported with no warnings. Published at `97e2a58`.
-  Then added 14 DTA works (Max Weber *Wissenschaft als Beruf*, *Politik als
-  Beruf* and *Der Nationalstaat und die Volkswirtschaftspolitik*; Tönnies
-  *Gemeinschaft und Gesellschaft*; Steinthal *Grammatik, Logik und Psychologie*;
-  Mendelssohn *Ueber die Frage: was heißt aufklären?*; Mach *Die Mechanik in
-  ihrer Entwicklung*; Helmholtz *Über die Erhaltung der Kraft*; Wilhelm von
-  Humboldt *Ideen zu einem Versuch, die Gränzen der Wirksamkeit des Staats zu
-  bestimmen* and *Ueber die Buchstabenschrift*; Herbart *Erinnerung an die
-  Göttingische Katastrophe*; Diesterweg *Ueber das Verderben auf den deutschen
-  Universitäten*; two sermons by Alexius Crosner) and 10 Project Gutenberg works
-  (Omar al Raschid Bey *Aranada Upanishad*, Simmel *Grundfragen der Soziologie*,
-  Steiner *Friedrich Nietzsche*, Bode *Goethes Lebenskunst*, Huxley/Carus
-  *Zeugnisse für die Stellung des Menschen in der Natur*, and Freud’s *Die
-  Traumdeutung*, *Massenpsychologie und Ich-Analyse*, *Totem und Tabu*, *Das
-  Unheimliche* and *Jenseits des Lustprinzips*). `german-thought` now has 504
-  works (122 PG, 365 DTA, 14 BBAW, 3 German Wikisource); all 24 new works
-  imported with no warnings. Published at `1abde1b`. Then added 20 DTA works
-  (Marx and Engels *Manifest der Kommunistischen Partei*, Marx *Das Kapital*
-  4 vols and *Der achtzehnte Brumaire des Louis Bonaparte*, Egger *Der
-  christliche Vater in der modernen Welt* and *Die christliche Mutter*, Cramer
-  *Der christliche Vater*, Koch *Die psychopathischen Minderwertigkeiten*,
-  Heinroth *System der psychisch-gerichtlichen Medizin*, Campe *Theophron*
-  2 vols, Guts Muths *Spiele*, Jahn/Eiselen *Die deutsche Turnkunst*, Becher
-  *Politischer Discurs* and *Närrische Weißheit*, Olearius 2 works, Algermann
-  *Geistliche Kirchengesänge*) and 7 Project Gutenberg works (Freud’s *Über
-  Psychoanalyse*, *Zur Psychopathologie des Alltagslebens*, *Drei Abhandlungen
-  zur Sexualtheorie*, *Der Wahn und die Träume in W. Jensens Gradiva* and
-  *Zeitgemäßes über Krieg und Tod*, Haeckel’s *Das Protistenreich*, Lessing’s
-  *Hamburgische Dramaturgie*). `german-thought` now has 531 works (129 PG,
-  385 DTA, 14 BBAW, 3 German Wikisource); all 27 new works imported with no
-  warnings. Published at `2b18715`. Then added 10 DTA works (Hug *Die
-  christliche Familie im Kampfe gegen feindliche Mächte*, Oest 2 works, four
-  anonymous sixteenth-century Lutheran confessional/church-order texts, Ideler
-  *Neue Auswahl medicinisch-gerichtlicher Gutachten*, Cundisius *Der
-  Geistreiche Prophet Haggaj*, Tuckermann *Lutherische JubelJahrs Predigt*)
-  and 3 Project Gutenberg works (Machiavelli *Macchiavellis Buch vom Fürsten*
-  after Rehberg’s translation, ed. Oberbreyer; Aristotle *Poetik*, tr. Gomperz;
-  Haeckel *Natur und Mensch*, ed. Neumann). `german-thought` now has 544 works
-  (132 PG, 395 DTA, 14 BBAW, 3 German Wikisource); all 13 new works imported with
-  no warnings. Published at `7cb1a31`. Then added 8 DTA works (Alexander von
-  Humboldt *Reise in die Aequinoktial-Gegenden des neuen Kontinents* 4 vols,
-  tr. Hermann Hauff; Feuerbach *Lehrbuch des gemeinen in Deutschland geltenden
-  Peinlichen Rechts*; Mathilde Weber *Ein Besuch in Zürich bei den weiblichen
-  Studierenden der Medizin* and *Über den heutigen Stand der Ärztinnenfrage*;
-  *Refutatio Irenaei* by Marbach, Kirchner and Selnecker) and 2 Project
-  Gutenberg works (Rathenau *An Deutschlands Jugend*; first volume of the
-  Engels–Marx correspondence, ed. Bebel). `german-thought` now has 554 works
-  (134 PG, 403 DTA, 14 BBAW, 3 German Wikisource); all 10 new works imported with
-  no warnings. Published at `eef9171`. Then added 6 DTA works (Anton Ulrich’s
-  *Erneuerte Kirchen-Ordnung* 2 parts, anonymous *Führer zum Himmel* 1921,
-  anonymous *Schul-Gebete* 1792, Braunschweig city ordinance 1579, Württemberg
-  *Landtsordnung* 1552) and 7 Project Gutenberg works (Wilhelm von Humboldt
-  *Briefe an eine Freundin*, ed. Huhnhäuser; Rochholz *Drei Gaugöttinnen*; Busch
-  *Die Mormonen*; Soldan *Geschichte der Hexenprozesse* Bd. 2, ed. Heppe;
-  Salzmann *Ameisenbüchlein*; Wurzer *Versuch über die physische Erziehung der
-  Kinder*; Gurlitt *Erziehung zur Mannhaftigkeit*). `german-thought` now has 567
-  works (141 PG, 409 DTA, 14 BBAW, 3 German Wikisource); all 13 new works
-  imported with no warnings. Published at `7d61921`. Then added 4 DTA works
-  (Fabricius *Wahrhaftiger Bericht*, Sonnemann *Kurtze und beständige
-  Ablehnung*, Günther *Send-Schreiben an einen S. Theologum*, Niviandts
-  *Güldenes Schwerd*) and 7 Project Gutenberg works (Bunyan *Pilgerreise*
-  1922, Freud *Der Witz und seine Beziehung zum Unbewußten*, *Der Moses des
-  Michelangelo* and *Das Motiv der Kästchenwahl*, Bölsche *Von Wundern und
-  Tieren*, Blumauer *Beobachtungen über Oesterreichs Aufklärung und Litteratur*
-  and Krier *Springprozession in Echternach*). `german-thought` now has 578 works
-  (148 PG, 413 DTA, 14 BBAW, 3 German Wikisource); all 11 new works imported with
-  no warnings. Published at `d3729d6`. Then added 3 DTA works (Bremscheid *Der
-  christliche Mann in seinem Glauben und Leben*, Zeller *Grundlinien der
-  Turnkunst*, Braunschweig-Wolfenbüttel *Kirchenordnung* 1569) and 3 Project
-  Gutenberg works (Kemmerich *Aus der Geschichte der menschlichen Dummheit*,
-  Zell *Straußenpolitik*, Lindworsky *Experimentelle Psychologie*).
-  `german-thought` now has 584 works (151 PG, 416 DTA, 14 BBAW, 3 German
-  Wikisource); all 6 new works imported with no warnings. Published at `2909d3f`.
-  Then added 15 DTA works (Schröder *Vorlesungen über die Algebra der Logik*
-  4 parts, Gall *Philosophisch-Medicinische Untersuchungen*, Johannes Müller
-  *Über die phantastischen Gesichtserscheinungen*, Busoni *Entwurf einer neuen
-  Ästhetik der Tonkunst*, Hedwig Dohm *Erziehung zum Stimmrecht der Frau*,
-  Helene Lange *Die höhere Mädchenschule und ihre Bestimmung*, Henriette
-  Goldschmidt *Das Erziehungswerk Friedrich Fröbels*, Kepler *Antwort auf Röslini
-  Diskurs* and *Tertius interveniens*, Seiler *Ueber das wahre thätige
-  Christenthum*, Fabricius *Philosophische Oratorie*, Schönaich *Die ganze
-  Aesthetik in einer Nuß*). `german-thought` now has 599 works (151 PG, 431 DTA,
-  14 BBAW, 3 German Wikisource); all 15 new works imported with no warnings.
-  Published at `ceae453`. Then added 5 DTA works (Schmidt *Die gestriegelte
-  Rocken-Philosophia* 2 vols, the pseudonymous *Freymüthige doch bescheidene
-  Unterredungen* of Theophilus Modestinus and two responses by Peter
-  Tuckermann) and 3 Project Gutenberg works (Schubert *Reise in das Morgenland*
-  3 vols, 1838/1839). `german-thought` now has 607 works (154 PG, 436 DTA,
-  14 BBAW, 3 German Wikisource); all 8 new works imported with no warnings.
-  Published at `72a773f`. Then added 1 DTA work (the pseudonymous
-  *Curieuse und sehr wunderbare Relation … von Vampyrs* of W. S. G. E., 1732)
-  and 9 Project Gutenberg works (Wengeroff *Memoiren einer Grossmutter* 2 vols,
-  Buschan *Die Sitten der Völker* 3 vols, Dannemann *Die Naturwissenschaften in
-  ihrer Entwicklung und in ihrem Zusammenhange* 4 vols). `german-thought` now has
-  617 works (163 PG, 437 DTA, 14 BBAW, 3 German Wikisource); all 10 new works
-  imported with no warnings. Published at `a9330a8`. Then added 30 DTA issues of
-  Karl Philipp Moritz’s *Gnothi sauton oder Magazin zur Erfahrungsseelenkunde*
-  (Bd. 1–10, 1783–1793; Bd. 1 Stück 1 CC BY-NC 3.0 DE Tier B, the rest CC BY-SA
-  4.0) and 5 Project Gutenberg works (Knigge *Ueber den Umgang mit Menschen*,
-  Einstein *Über die spezielle und die allgemeine Relativitätstheorie*, Schubart
-  *Ideen zu einer Ästhetik der Tonkunst*, and Aristotle *Lehre vom Schluss* and
-  *Topik* in Rolfes’s translation). `german-thought` now has 652 works (168 PG,
-  467 DTA, 14 BBAW, 3 German Wikisource); all 35 new works imported with no
-  warnings. Published at `c22d3f0`. Then added 2 DTA works (Hasak *Die Predigtkirche im
-Mittelalter*, CC0 1.0; Daniel Hofmann *Zehen Starcke Anzeigungen*, CC BY-SA
-3.0) and 16 Project Gutenberg works (Lippmann *Entstehung und Ausbreitung
-der Alchemie*, Gräbner *Bilder der Wunderkunst*, Bücher *Die Frauenfrage im
-Mittelalter*, Göhre *Drei Monate Fabrikarbeiter*, Wettstein-Adelt *3½ Monate
-Fabrik-Arbeiterin*, Houben *Hier Zensur – wer dort?*, Holitscher *Ravachol
-und die Pariser Anarchisten*, Diesel *Solidarismus*, Grimm *Deutsche Sagen*,
-Mogk *Germanische Mythologie*, Kemmerich *Kultur-Kuriosa* 2 vols and
-*Prophezeiungen*, Volz *Der Graf von Saint-Germain*, Wustmann *Allerhand
-Sprachdummheiten* and Saltarino *Abnormitäten*). `german-thought` now has
-670 works (184 PG, 469 DTA, 14 BBAW, 3 German Wikisource); all 18 new works
-imported with no warnings. Published at `5fbeef3`. Then added 2 DTA works (two further sermons by Peter
-Tuckermann) and 12 Project Gutenberg works (Bölsche *Die Abstammung der
-Kunst* and *Im Bernsteinwald*, Carus *Briefe über Göthe’s Faust*, Max Simon
-*Geschichte der Mathematik im Altertum*, Faraday *Naturgeschichte einer
-Kerze*, Steinhausen *Kulturgeschichte der Deutschen im Mittelalter*,
-Burckhardt *Geschichte der Zoologie*, Haupt *Die älteste Kunst*, Andree *Die
-Metalle bei den Naturvölkern* and *Die Anthropophagie*, Sybel *Entstehung
-des Deutschen Königthums*, Spiess *Aberglauben, Sitten und Gebräuche des
-sächsischen Obererzgebirges*). `german-thought` now has 684 works (196 PG,
-471 DTA, 14 BBAW, 3 German Wikisource); all 14 new works imported with no
-warnings. Published at `e4b5c3a`. Then added 1 DTA work (Schletter’s edition of
-Heinroth’s *Gerichtsärztliche und Privat-Gutachten*, 1847) and 9 Project
-Gutenberg works (Hertwig *Die Zelle und die Gewebe* 2 vols; Hirschfeld
-*Berlins Drittes Geschlecht*; Bloch *Der Marquis de Sade und seine Zeit*;
-Lyon *Kurzgefaßte Deutsche Stilistik*; Oldenbourg *Buch und Bildung*; Kotz
-*Im Banne der Furcht*; Schultze *Irland*; Nansen *Eskimoleben*, tr.
-Langfeldt). `german-thought` now has 694 works (205 PG, 472 DTA, 14 BBAW,
-3 German Wikisource); all 10 new works imported with no warnings. Published
-at `4d0e994`. Then added 3 DTA works (Pahl *Die Philosophen aus dem Uranus*,
-and two further sermons by Peter Tuckermann) and 7 Project Gutenberg works
-(Darwin *Über die Entstehung der Arten*, tr. Bronn; Nansen *Auf Schneeschuhen
-durch Grönland* 2 vols, tr. Mathilde Mann; Hedin *Im Herzen von Asien* 2 vols;
-Maeterlinck *Das Leben der Bienen*, tr. Oppeln-Bronikowski; Bölsche *Aus der
-Schneegrube*). `german-thought` now has 704 works (212 PG, 475 DTA, 14 BBAW,
-3 German Wikisource); all 10 new works imported with no warnings. Published
-at `8df2db7`. Then added 10 DTA works (the remaining sermons of Peter
-Tuckermann and seven further sermons by Joachim Lütkemann) and 6 Project
-Gutenberg works (Emil Fischer *Aus meinem Leben*, ed. Bergmann; Hedin
-*Bagdad, Babylon, Ninive*; Bölsche *Von Sonnen und Sonnenstäubchen*;
-Cohn-Wiener *Die Entwicklungsgeschichte der Stile in der bildenden Kunst*
-2 vols; Lotze *Jahreszahlen der Erdgeschichte*). `german-thought` now has
-720 works (218 PG, 485 DTA, 14 BBAW, 3 German Wikisource); all 16 new works
-imported with no warnings. Published at `6267595`. Then added 17 Internet Archive OCR editions of Friedrich
-Schleiermacher from public-domain 19th-century prints: *Reden über die Religion*
-(1799), *Der christliche Glaube* (1821/22, 2 vols), *Dialektik* (ed. Ludwig Jonas,
-1839), *Monologen* (1835), *Kurze Darstellung des theologischen Studiums* (1811),
-*Die Weihnachtsfeier* (1806), *Die christliche Sitte* (1843), *Die praktische
-Theologie* (1850), *Das Leben Jesu* (1864), *Psychologie* (1862), *Vorlesungen
-über die Aesthetik* (1842), *Die Lehre vom Staat* (1845), *Erziehungslehre* (1849),
-*Grundlinien einer Kritik der bisherigen Sittenlehre* (1803), *Entwurf eines Systems
-der Sittenlehre* (1835), *Geschichte der Philosophie* (1839); Lücke’s *Hermeneutik
-und Kritik* (1838) was already present as DTA TEI. BBAW reuse terms were checked:
-texts/TEI on schleiermacher-digital.de are CC BY-SA 4.0 unless noted (Tageskalender
-facsimiles CC BY-NC-SA 3.0); Zeno.org forbids automated copying/bulk database reuse
-and allows only private/noncommercial reuse of individual works with attribution,
-so it was not used. `german-thought` now has 737 works (218 PG, 485 DTA, 17 IA OCR,
-14 BBAW, 3 German Wikisource); all 17 new OCR works imported successfully.
-Published at `a83ae28`.
+- **SCH-02: Reversible Judaeo-Arabic script view and cross-script search aids.** Added `judaeoArabicToArabic`, `arabicToJudaeoArabic`, and `judaeoArabicSearchForms` in `packages/folio_core/lib/src/judaeo_arabic.dart`, preserving source code points, final forms (`ך ם ן ף ץ`), combining marks, and mixed text with exact round-trip reconstruction (`restore() == source`) and explicit ambiguity reporting (`ג ד ט כ/ך צ/ץ ת`, word-final `ה`/`י`, plain `ש`). Wired non-exact cross-script Arabic↔Judaeo-Arabic search into `Query`, added the persisted **Arabic script view** reader option and `WordDetails` Arabic-script/ambiguity disclosure with EN/DE/FR localization, verified by `packages/folio_core/test/judaeo_arabic_test.dart` and `app/test/judaeo_arabic_test.dart`.
+- **Learn workspace & reader overlay widget tests.** Added `app/test/learn_page_test.dart` covering `/learn` route deep links, typed/assisted/multiple-choice review sessions, collection study, reading-readiness ranking, reader mastery overlay (`PassageText` & `InterlinearText` accessible labels), `WordDetails` jump to `LearnPage`, and EN/DE/FR narrow-phone rendering.
+- **[Reformed & Puritan Library and Cotton Mather’s *Biblia Americana*](REFORMED_SOURCES.md).** Audited all 58 Reformed Books Online exclusive PDFs individually (16 unconditional public domain and 1 CC BY 4.0 admitted; 37 CC BY-ND 4.0, 3 copyrighted/unstated, and 1 conditional PD held out), acquired 48 landmark Reformed & Puritan EEBO-TCP works directly under CC0 1.0, and added all 7 Mohr Siebeck Open Access volumes of Cotton Mather’s *Biblia Americana* (Vols. 1–5, 9–10; CC BY-SA 4.0 since 05/2026 with § 44b UrhG TDM reservation, strictly Tier B / `commercial_training_candidate: false`). Published and independently SHA-256 readback-verified all 72 TEI witnesses (65 Tier A in `reformed-library-a`, 7 Tier B in `reformed-library-b`; 76,372,110 bytes, 11,837,297 words) at HF revision `b9db52725ebdcfbdcf326e04d8820ea8a55b251b` ([run #52403061706](https://github.com/CrispStrobe/CrispFolio/actions/runs/52403061706)); Dart smoke import passed 72/72 packs (41,007 passages, 11,907,527 tokens).
+- **Offline package checks.** At `d67da227` the CPU run passed 720 tests with three skips. Package analysis and formatting passed. Coverage included both directions of vocabulary review, late gloss attribution, contextual grading and stale IDs.
+- **[Judaica follow-up](https://github.com/CrispStrobe/CrispFolio/actions/runs/52400621446).** The publisher verified 97 files at `5b80c02d`. The 91 new reader variants retain a separate receipt from the original 42.
+- **Historical translations.** The second reviewed group reached 36 witnesses at `a0661b23`. The [independent Davidson publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52399237345) verified the 1887 English text of Bonaventure at `d7ac5dda`, with 69 paragraphs across eight sections. The translation excludes the printed introduction and footnotes.
+
+- **Falaquera.** The pinned Warsaw 1924 edition of *Sefer ha-Mevaqqesh* yielded 31,611 Hebrew words in 1,373 passages. The Hebrew classics collection now contains 401 entries.
+- **Independent Judaica import checks.** The local data checks for #191 covered 91 variants and 85,958 passages, including 20 page-matched pairs. The separate #193 import checked 69 editions and 10,199 readable passages. The 63 Kaufmann tractates retained 21 repeated occurrences among 4,069 labelled units.
+
+- **Vocabulary study in collections.** Added explicit edition selection, edition-specific identities for ambiguous analyses, skill-specific review intervals, interlinear status labels and filtering for installed Android voices. The quiz, evidence list, command line and TSV export now retain the supporting gloss occurrence even beyond the sample limit. The reader checks the original passage, token and analysis before opening a study example.
+- **[Greek reader](https://github.com/CrispStrobe/CrispFolio/actions/runs/52389799897).** Verified 2,060 lines in 145 sections of Moss at revision `f307b714`. The transcription is CC BY-NC 4.0, available only in Tier B.
+- **Compact lexical reader.** The Dart reader uses a bounded 512 KiB cache and preserves the native Arabic folding rules. The initial comparison matched full native JSON on 96 queries each for ChainBank and WordNet. The compiled JavaScript fixture passed in Node.
+- **Independent editions.** The [first Judaica publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52385030599) verified 324 reader pins at `ddcf663e`. The [next 42 editions](https://github.com/CrispStrobe/CrispFolio/actions/runs/52391382462) at `0e4e12ef` passed digest checks and yielded 37,674 passages. The [correspondence and Latin publication](https://github.com/CrispStrobe/CrispFolio/actions/runs/52387680650) verified 42 files at `482889ba` with four Python and 74 Dart collection checks.
+- **[Pages release f5ae665f](https://github.com/CrispStrobe/CrispFolio/actions/runs/52388067950).** Verified 199 deployed assets and 81 model entries. The run passed 401 Dart tests and 166 Flutter tests, with three Dart skips.
+- **Far more Greek words linked with their Latin.** The list of the words that render each other is learned anew, from 144 volumes of the Patrologia Graeca instead of 45, and with the
+  rarer renderings. Against links made by hand in the New Testament the app now finds 85.5 % (78.5 % with the old list, 64 % before the small words were linked), and 96 % of its links are right, as before.
+  In works that the list was not learned from: Theodoret on Romans 70 % of the words instead of 59, Cosmas 51 instead of 42, Agathias 34 instead of 26.
+  How it was measured: [DESIGN.md](DESIGN.md).
+- **Better Greek of volumes 41 and 42 of the Patrologia Graeca.** The *Panarion* of Epiphanius has been read from the pictures: 87 and 85 % of the longer Greek words are in two other texts at least,
+  before 80 and 79 %. So the Greek of no volume but the Hexapla comes from the text recognition of the Internet Archive any more.
+- **[Pages release 65ba366e](https://github.com/CrispStrobe/CrispFolio/actions/runs/52382842145).** Verified 197 deployed assets and 81 model entries. The browser opened Lane on the first click, found the contextual Arabic model with its desktop requirement, recovered from an interrupted upgrade and reopened the Arabic text offline. The release ran 400 passing Dart tests and 166 passing Flutter tests. A separate offline CPU run passed 622 tests, verified all 40 commentary source files and rebuilt the 39 eligible editions into 7,861 sections with 4,604,225 tokens.
+- **French collection checks.** Checked the 254 distinct catalogue entries and read back the pinned Tocqueville, Marx and Wollstonecraft samples. Made page-marker parsing compatible with Python 3.11 and included the French volume test in the web release checks.
+
+- **French philosophy and theology before 1901.** 254 volumes, 18.7 million words, [from French Wikisource](SOURCES.md#french-philosophy-and-theology-wikisource), with the pages of the prints and all notes:
+  Port-Royal, Pascal, Malebranche, Montesquieu, Rousseau, Diderot, Helvétius, Tocqueville, Comte, Proudhon, Renan, Guyau, Durkheim, Bergson; Mandeville, Hume, Kant, Hegel, Schopenhauer, Marx and Nietzsche in French; John of the Cross,
+  Francis de Sales, Scupoli, Darby, Solovyov and Church Fathers. Kant, Spinoza, Marx, Nietzsche, Pascal, Montaigne, More, Hume and others stand beside the original or the English translation.
+- **Commentary review.** Held back the English Proclus composite because of modern additions. The reader offers 20 Greek and 19 English witnesses. The configurable passage pane has 518 local Greek and 350 local English links with reverse navigation. The other 13 references retain external links. The independent extract publication job was retired after an upstream HTTP 503.
+- **Catalogue.** Removed the spurious Reichenau author from all three training partitions and kept the library and editors in the credits.
+
+- **[Commentary navigation](VETERA_NOVIS_COMMENTARIES.md).** Indexed 531 source references across 11 Greek primary works. For 518 references we found matching section IDs in both language files. The passage pane offers installed editions with their translation status and checks each section before opening it.
+
+- **Interlinear selection.** Column hit testing now shares one gesture detector per verse. Each word retains its own accessibility action.
+- **Edition metadata.** The reader checks Greek and English commentary labels before download. Added German and French text for Reichenau excerpts and import errors, plus revision and digest checks for all three partitions.
+
+- **Contextual Quranic Arabic.** Added the optional CrispNLP contextual model alongside the existing models. Checked the 13,985,472-byte file against the release SHA-256. Analysis needs the desktop helper. Reduced repeated shelf updates and interlinear layout work.
+- **Reading plans and topics.** Added explicit progress import and confirmation with schedule, revision and completion checks. Missing editions can be downloaded from a topic. The reader checks the requested passage before opening it.
+- **[Greek and English commentary pairs](VETERA-COMMENTARIES.md).** Added 20 pairs with shared source section IDs. Verified the registry, catalogue, manifest and checksums for 32 files at `d251dcac5ef948d13eeb98cd08a8b87f946ce2c0` and eight Greek files at earlier pins. Edition labels distinguish two historical English translations from 18 provisional AI translations.
+
+- **Comparative study.** Added [reading plans and thematic passages](SCRIPTURE_PARITY.md), edition-specific usage reports, a local passage provider, recording cue validation and section progress. The CLI exposes plans, topics and usage metadata.
+- **Reader and proofreading.** Reduced repeated interlinear processing. Damaged OCR stays available for inspection and line-order problems are flagged. Added a 50-page Drey validation report and a scoring tool.
+- **Web verification.** Checked 185 published assets and 80 model records for release `8545a1d3`.
+- Three Hallberg/Hindawi classical e-texts: published through one job, byte-verified at HF `660d2884fd8702ae64c0862a62ff211a5e475a20`; reader and pointing coverage pins updated.
+- [DCGAS Arabic scholarly witnesses](DCGAS-ARABIC.md): 15 individually licensed CC BY-SA TEI editions, published and independently byte-verified at HF revision `7780b56659e0eac7a17d02d2bcab84089e188b96`. Dedicated optional reader collection, exact digest/revision pins, coverage counts and catalog rebuild verification. Not training or app-store material.
+- Nine dense-supplement Hallberg/Hindawi books, exact source colophons and contributor attribution; HF revision `8346d7ae9212e6d7517a0836b02aa7cea7e69278` independently reopened, catalog/manifest/audit verified. 140 HQ reader titles, including newly indexed coverage and six explicitly labelled modern translations.
+- [HumaReC and CERES scholarly e-texts](SCHOLARLY-TEI.md): 14 non-OCR witnesses (300,483 bytes), HF `28c0237b6077a7f6321ed44fddd5b1fbfd0e802a`; all payloads, catalogue/manifest/audit verified. Reader pins and five Arabic pointing counts; Tier A/B separation, source verse/segment references, partial-witness labelling and catalogue rebuild preservation.
+
+- **German philosophy and theology before 1901.** 217 volumes and Luther's New Testament of 1522, 19.6 million words, [from the Deutsches Textarchiv](SOURCES.md#german-philosophy-and-theology-deutsches-textarchiv):
+  Luther, Arndt, Spener, Thomasius, Wolff, Kant's three *Critiques*, Lambert, Tetens, Mendelssohn, Feuerbach, *Das Kapital*, Nietzsche, Dilthey, Simmel and others. The New Testament has its verses and
+  stands beside the Greek; Kant, the *Manifest* and the 95 Theses stand beside their translations. A comparison of every line with the sources found no lost text.
+- **Independent Clarke print OCR.** Both 1891 Toronto volumes are registered at HF revision
+  `ae8627801277c4f4b55cc5edad6aaea3f4c880cc` (1,866,853 verified source bytes). The actual
+  readback builds into 14,808 and 7,955 reader passages with 178,578 and 97,705 tokens,
+  respectively, with disjoint OCR-specific reference IDs. These are unproofread raw OCR
+  Tier A witnesses, not aligned editions; the two Perseus editions remain Tier B. The
+  German independent witness remains unresolved. Targeted catalogue, provenance and
+  importer tests passed, including real byte-to-pack smoke, plus 13 Persian TEI and two
+  publisher Python tests.
+
+- **Persian edition credits.** The collection now distinguishes historical
+  translations from digital editions in English, German and French. The two
+  Perseus editions retain their attribution, source links and CC BY-SA 3.0 US
+  licence. Independently acquired OCR has its own references.
+- **Upgrade check.** The reader moved from `069be8e4` to `1c19f435` in Chromium.
+  A truncated reading download succeeded on retry and matched its published
+  digest. Two open tabs kept the working reader through an interrupted update.
+  The new build reopened the imported Arabic text offline.
+- **Lines of a scan can be corrected.** In the proofreading view, "Edit lines" moves baselines and outlines, divides, joins, adds, deletes and sorts lines and names
+  their kind of region. Texts, notes and earlier readings move with their lines (`editPageLines` in `folio_core`), and the page index of a scanned book follows.
+- **Eynollah reads old print in Folio.** Its text line model can be the segmenter and its OCR model the recognizer, in the app and in `folio transcribe`. Lines come with outline, baseline, region
+  and reading order. A line whose outline was corrected is read by that outline, with Kraken models straightened along the baseline. Both need a CrispEmbed newer than the pinned one.
+- **PAGE XML with regions.** The export writes one region for lines that belong together, with its own outline and kind, and the reading order. Before, all lines of a page
+  stood in one region as large as the page.
+- **More Greek words linked with their Latin.** Small words such as καί, and a word that stands alone between two linked ones, now have their translation, too. Against links made by hand
+  in the New Testament, the app finds 78.5 % instead of 64 %, and 96 % of its links are right as before. Theodoret on Romans has 59 % of its words linked, before 52 %. Links that rest on
+  the place alone are marked as doubtful.
+- **Better Greek of volume 16 part 3 of the Patrologia Graeca.** The Philosophumena under the name of Origen and the end of the Hexapla have been read from the pictures: 90 % of the
+  longer Greek words are in two other texts at least, before 81 %.
+- **No Latin letters in Greek words.** The model that reads the pictures sometimes takes a Greek capital for the Latin one that looks the same, as in Bαβυλών. Then the
+  search did not find the word. `tool/read_greek.py` corrects it, so far in volumes 16 part 3 and 43; in the others it is one word in 300 to 2,000.
+- **Better Greek of volume 43 of the Patrologia Graeca.** Epiphanius and Nonnus have been read again from the pictures: 69 % of the longer Greek words are in two other texts at least, before
+  64 %. It is lower than in other volumes since Nonnus writes in the words of Homer. `tool/corrected.dart` with the name of one work makes that one only, not those whose names begin with it.
+- **47 modern Greek works from Wikisource**, 2 million words, in a new collection, `greek-wikisource`: the *Iliad* of Polylas and the *Odyssey* of Eftaliotis, whose lines have Homer's own
+  numbers, Aeschylus, Lucian's *Alexander*, the *Georgics*, the Gospels of Pallis, *Hamlet*, *Macbeth*, *Romeo and Juliet* and Molière, and works of Makrygiannis, Papadiamantis, Vizyinos, Roidis, Psycharis,
+  Delta, Palamas and others. See [Sources](SOURCES.md#modern-greek-works-from-wikisource).
+- **Three Persian books from Wikisource**, 1.09 million words, in a new collection, `persian-wikisource`: *Zinat al-Majales*, a treasury of tales and history of 1595, and Shah Waliallah's
+  and Shah ʿAbd al-ʿAziz's works on the caliphs and the Shia. See [Sources](SOURCES.md#persian-books-from-wikisource).
+- **95 Latin works from Wikisource**, 2.6 million words, in a new collection, `latin-wikisource`. Among them are Servius on the *Aeneid* and Hyginus' *Fabulae*, which were not in the library, Ockham's *Summa
+  logicae*, Geoffrey of Monmouth, Dudo, Henry of Huntingdon, Peter Comestor's *Historia scholastica*, thirteen works of Petrarch and three of Boccaccio, six of Nicholas of Cusa, Alberti's *Momus*, Pontano's
+  poems, Spinoza's political treatise, Herberstein on Muscovy and Cantemir on Moldavia. See [Sources](SOURCES.md#latin-works-from-wikisource).
+- **Greek for every volume of the Patrologia Graeca but the Hexapla.** The last of the volumes whose Greek nobody offered as text has been read from the pictures: volume 66, Synesius and
+  Theodore of Mopsuestia, 286,000 words, 92 % of the longer ones known. The volumes read from the pictures hold 8.9 million words of Greek together, and 80 to 92 % of the longer ones are known.
+- **The Latin of the Patrologia Graeca is complete.** Volumes 41 to 44, 86 part 2, 87 part 1 and 88 were the last without it: 2.5 million words of Epiphanius, Gregory of Nyssa, Evagrius,
+  Procopius of Gaza and John Climacus, six of them from scans of university copies that the Internet Archive read as Greek and Latin. Of the longer words, 77 to 90 % are in other
+  Latin texts, fewest in volume 43, which has French notes to Nonnus. In volumes 44, 86.2, 87.1 and 88, 28 to 38 % of the Greek words are linked with their translation.
+- **313 Greek works have the columns of the print.** The files of clement315 count some of them wrongly: by one page, which has two, in the homilies on Acts, by 13 in most of
+  Theodoret on the prophets, by up to 33 in his commentary on Paul, by 32 in all of volume 20, by 7 to 119 in volume 88; in Sozomen's sixth book the error grows from page to page.
+  Each Greek column now has the number of the one across from the Latin that renders it. The heads of the scanned pages confirm that: where the numbers differ, 8,300 pages show the
+  new one and 130 the old one. Theodoret on Paul is at PG 82, 36–877 again, Chrysostom's story of the book of magic at PG 60, 274, where others cite them. So the Latin stands beside
+  the Greek here, too: of the words of Theodoret on Romans, 52 % are linked with their translation instead of 7 %, on Isaiah 42 % instead of 6 %. Works that are off by one column, many
+  of them in volume 50, stay as they are.
+- **The Latin of Migne follows the words, not only the columns.** Pages that face each other do not always end with the same word, and in some works the columns
+  have wrong numbers: in the homilies on Acts, those of the Greek text are two too high. The app now looks for the way through the Latin on which most words stand
+  beside one that translates them. In parts of 15 volumes, that links 35 to 41 % of the words of Chrysostom instead of 8 to 16 %, 37 % instead of 15 % in Cyril on Luke
+  (volume 72) and 40 % instead of 25 % in volume 69. Where the columns were right already, it stays at 33 to 45 %. With the columns of the Latin in reverse, so that nothing is right, 0 to 9 % are.
+- **Notes do not hide a column.** Where a page of Greek ends with notes in Latin, these stood beside the text instead of the column of Latin that faces it.
+- **Chrysostom's Latin stands beside his Greek.** In the volumes 47 to 64 of the Patrologia Graeca Migne printed the two languages on
+  pages of their own that face each other and have the same numbers, not beside each other on one page. The program that finds the numbers of the columns expected
+  two new ones on every page, so most were wrong. In 43 works from all 18 volumes, 94 % of the Greek now has Latin beside it, before 70 %.
+- **Misread hundreds.** Where the 3 of an old print is read as a 5 on every page, fifty pages seemed to have the columns 501 to 599 instead of 301 to 399. They go on
+  from those before now. In volume 17 the last columns are 1297 to 1329, not 1497 to 1529.
+- **Volumes of Migne stand beside each other by their columns only.** Where the Greek of a volume has no columns but numbers its paragraphs, the app
+  could set paragraph 1130 beside paragraph 1130 of the Latin, which has nothing to do with it.
+- **Independent scholarly reading.** Separate scroll panes with optional
+  scroll-end lock, bounded sentence proposals with digest-guarded local
+  reuse, bilingual concordance from stored word links, and comparative TEI
+  with edition-local references and estimated links. See the
+  [scope and checks](ARISTOTLE_EDITIONS.md#independent-panes-sentence-proposals-and-lexical-evidence).
+
+- **Ghazali's *Alchemy of Happiness* in English.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Attar's *Conference of the Birds* in English.** FitzGerald's *Bird-Parliament* (1889), 1,438 verses compared in two printings, stands beside the Persian tales that it
+  retells: 111 of its 114 passages have their place. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **One passage for several numbers.** A translation may render ten couplets as one and be numbered `19.2.38-47`. It now stands beside each of them, and a reader who asks for
+  19.2.40 finds it.
+- **Source checks.** An offline CPU run imported 30 files with 1,526,624
+  tokens. All 15,309 matched translation passages led back to the same
+  passage through the Persian original. Clarke’s Hafez had 4,158 matches,
+  Hammer-Purgstall’s 3,884, Clarke’s Saadi 3,979 and Whinfield’s Rumi 3,288.
+  The run passed 559 tests with two skips. The pinned *Ethics* pair reproduced
+  1,205 English and 176 Greek chapter-bounded previews.
+- **Parallel reading in the *Nicomachean Ethics*.** The Greek and Peters
+  editions use 116 shared book and chapter markers. Facing rows and previews
+  preserve each edition’s references. Positions within a chapter are marked
+  as estimates. See the [edition checks](ARISTOTLE_EDITIONS.md#chapter-anchored-parallel-reading-nicomachean-ethics).
+- **Study pane on narrow screens.** The visibility selector has its own row
+  at large text sizes and on small phones. Reorder and visibility controls
+  carry the section name for screen readers.
+- **Offline updates.** A failed installation releases its partial cache after
+  outstanding writes finish. A reinstall keeps the existing cache. The upgrade
+  check now accepts the previous published reader, interrupts a reading download,
+  verifies its digest on retry and checks the imported text after an offline restart.
+- **Saadi's *Bustan* in German.** Friedrich Rückert's verse (1882), read from a scan in Fraktur, stands beside the Persian and Clarke's English: 3,895 couplets, 3,664 with the
+  number of a Persian one. The syllables and the rhymes of each line were counted to find lost words. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Saadi's *Bustan* in English.** Wilberforce Clarke's prose of 1879, 4,092 couplets read from two scans, stands beside the Persian couplet by couplet;
+  3,979 have the number of a Persian one. See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+- **Rumi's *Masnavi* in English beyond the first book.** Whinfield's selections from all six books stand beside the Persian: 3,289
+  numbered entries, his prose between them and 481 notes. The numbers were found with a language model and checked; see [Sources](SOURCES.md#persian-poets-in-english-and-german). The typed
+  text was corrected after the book of 1898.
+- **The whole Divan of Hafez in English and German.** Clarke (1891) and Hammer-Purgstall (1812), from Perseus, now have the numbers of the
+  Persian couplets, 4,158 and 3,884 of them. 219 of the German poems had been given the number of another poem.
+- **Speakers by a part of their name.** `speaker:Phrynichus` found nothing, because he is `Phrynichus Comicus` in the text. If
+  nobody has the name alone, all whose names have this word are found now, whatever the case and accents: `speaker:Philemon` finds the older and the younger.
+  `speaker=` still asks for the exact name.
+- **The other quotations in Athenaeus.** The 472 set-off quotations that had no name were read again: 241 have one now, so that
+  2,876 of 3,107 are known in Kaibel's edition and 2,721 of 3,053 in Gulick's. Often he only says it afterwards
+  (`φησὶν Ἄλεξις`), or does not name Homer, Euripides or Aristophanes at all; those were found in their works. A check of
+  all names that stand after a quotation showed four old mistakes, now corrected. 28 authors are new, among them Hybrias, Ariphron, Hedyle and
+  Theopompus of Colophon. Lines that only say where a quotation is from are Athenaeus' own. The other 231 stay without a name:
+  proverbs, oracles, epitaphs, drinking songs, and where he doubts himself.
+- **Speakers in GLAUx.** 125 plays and dialogues of GLAUx, 1.47 million words with lemma, form and syntax, now also say
+  who speaks: all of Aeschylus, Sophocles, Euripides and Aristophanes, Plato except the narrated dialogues, Lucian, dialogues of
+  Plutarch, Theocritus, the Melian dialogue, and Athenaeus with those whom he quotes. `speaker:Μήδεια lemma:τέκνον` finds
+  every form in which Medea says *child*. The names come from the edition of the same work in Perseus: 99.2 % of the words
+  are found there in the same order, and the others get the speaker around them. The two sides at Melos are now
+  `Ἀθηναῖοι` and `Μήλιοι`, no longer `Αθ` and `Μηλ`, in Perseus too.
+- **Who speaks in the *Saturnalia*.** Macrobius narrates his dialogue (*Et Avienus:*, *Tunc ille:*), so no edition marks its
+  speakers. All seven books were read for it, and 264 lines in `macrobius_turns.dart` now say where each of fourteen persons begins to speak:
+  `speaker:Servius nux` finds the grammarian on nuts, `speaker:Horus anulus` the Egyptian on the ring finger. Vettius and
+  Praetextatus are one person, and the two Albini are kept apart. As a check, nobody addresses themself. `nameTurns` can do
+  the same for other narrated dialogues; if a text is no longer the one that was read, it gets a warning and no speakers.
+- **Whom Gellius quotes.** In the *Noctes Atticae* (Rolfe's Latin text), 1,353 quotations and speeches of six words and more now know whose they
+  are: 137 persons (`gellius_quotes.dart`). `speaker:Cato terra*` finds only Cato's own words, and `speaker:Favorinus` what the philosopher
+  says at table. 53 early writers who are only known in part, such as Claudius Quadrigarius, Laberius and Nigidius Figulus, stand
+  among the authors (*Apud Gellium*). A rule proposed the last name before each quotation, and each was read with its context,
+  since that was wrong or missing in more than half. Of 60 looked at again afterwards one was wrong, and was put right.
+- **The word links between Greek and Latin are learned from 45 volumes of Migne** instead of 24. One Greek word in a hundred more is linked, just
+  as reliably, measured in three volumes that were in neither ([how](DESIGN.md#places-of-prints-and-manuscripts)).
+- **Parallel reading.** Reopening a workspace shows which editions changed
+  their word links, with the saved and current methods side by side. Keep the
+  current links or choose an aligner for one edition, including an extra column.
+  Malformed and out-of-range word numbers are ignored.
+- **Sessions and downloads.** Copy a session's reading link with its editions
+  and passage range. Download missing favorites together. Batch actions keep
+  paused downloads paused and count each newly queued text once. Hadith
+  editions can resume after restarting the app.
+- **OCR review.** Compare full-page recognition with physical lines. Suggested
+  punctuation preserves historical spelling, numeric groups and combining marks.
+  Review reasons are available in German and French.
+- **Qurʾanic Arabic.** Added the optional CrispNLP model to the desktop helper
+  and CLI. Verified the pinned 13,985,472-byte file. General Arabic remains
+  the default.
+- **Release verification.** Checked all 169 files and 79 model records published
+  for `dcc3b199`. A controlled browser test used two tabs, an interrupted update
+  and an offline restart. The offline CPU checks for `15499ed4` imported 292
+  source files with 16,967,026 tokens, including 55 Persian works, six English
+  translations and a volume of German sermons. 227 tests passed and two skipped.
+- **Who says what in Schleiermacher's Plato.** 25 dialogues in German can be searched by speaker, as the Greek
+  can: what Sokrates says of virtue, or Kallikles. The scan often has the names misread (`Sox.`, `Kırr.`, `Tir.`) or
+  not at all, so they are found by the order of the speakers in the Greek, and put right in the text. Each work
+  has a speaker for 84 to 100 % of its words, and the rest none ([how](DESIGN.md#who-speaks-in-a-scanned-translation)).
+- **Works in the collective volumes of the MGH are found by their names.** 276 more works in 45 volumes of
+  openMGH stand under their authors and titles, with the page where each begins: Agnellus' *Liber
+  pontificalis* of Ravenna, Peter Damian's *Liber gratissimus*, Humbert against the simoniacs, Manegold and
+  the other *Libelli de lite*, 100 lives of saints, the *Annolied*. The volumes were only known by their own titles
+  ([how](MEDIEVAL_ETEXTS.md#works-in-the-volumes-of-the-mgh)). `folio corpus` did not find works within volumes at all,
+  not even those of the *Patrologia Graeca*, though the app did.
+- **FitzGerald's *Rubaiyat*** in its last form, in his own order. 41 of the 101 stanzas stand beside the
+  Persian quatrain that they render, after the analysis of Edward Heron-Allen
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
+- **55 Persian classics from Ganjoor**, 6.3 million words: the whole *Golestan* with its prose, Saadi's
+  divan, Khayyam, Attar's *Conference of the Birds* and *Lives of the Saints*, Ghazali's *Alchemy of
+  Happiness*, Beyhaqi's history, the *Qabusnameh*, Rumi's *Fihi Ma Fihi*, Meybodi's commentary on the
+  Qur'an, Naser Khosrow, Nasir al-Din Tusi, Jami and others ([how](SOURCES.md#persian-classics-from-ganjoor)).
+- **Biblical Hebrew.** Added the optional CrispNLP checkpoint to the
+  desktop reader and CLI. Verified the pinned 9,336,480-byte file against
+  the catalogue digest. General Hebrew remains the default.
+
+- **Imported collections.** All 230 files in the four-collection validation
+  bundle passed their digest checks and opened as nonempty reading packs.
+  The 13 political works, 14 early modern works, eight French texts and
+  195 public-domain volumes yielded 10,348,429 tokens. The offline CPU run
+  also passed 83 package tests.
+- **Reader and sessions.** Interlinear layout reuses word styles. A search
+  narrows saved sessions by name, reference and title. Readers can queue
+  missing session downloads together and open the session after completion.
+  A lookup for a missing verse can skip constructing a whole prefix index.
+- **Word links.** The aligner dialog identifies the links in the selected
+  translation, including the matching method when recorded. It distinguishes
+  links supplied with the edition, shared Strong’s numbers, statistical
+  links and models. Manual corrections take precedence. Saved workspaces
+  also track changes between methods without model notes.
+
+- **Persian poets in English.** The first book of Rumi's *Masnavi* in the verses of James Redhouse
+  (1881), Iqbal's *Secrets of the Self* by Reynold Nicholson (1920), 43 poems of Hafez by Gertrude
+  Bell (1897), Saadi's *Golestan* by James Ross (1823) and 109 of Khayyam's quatrains by Edward
+  Whinfield (1883), with 391 more, stand beside the Persian. The translators count otherwise than
+  our Persian texts, so each couplet got the number of the one it renders: 4,111 of Redhouse for
+  4,013 of Rumi. The notes of the translators are there too
+  ([how](SOURCES.md#persian-poets-in-english-and-german)).
+- **Couplets keep their numbers.** Where only one book of a long poem is translated, the lengths of its
+  couplets, which are nearly all the same, made the program doubt right numbers. 469 couplets of the
+  *Masnavi* had no translation beside them for that reason, now one.
+- **Who speaks in Plato.** The 29 dialogues of the Plato Reader that name their speakers now have the
+  layer `speaker`, in Greek and in English: `speaker:Socrates virtue` finds only his own words. A short
+  table of the persons of each dialogue tells what `ΚΡ.` or `Pol.` stands for. In 26 of them at least
+  99 % of the words agree with the names in the editions of Perseus, except for the English *Laws* with
+  97.5 %, whose source lacks some names, and the *Epinomis*, where Perseus spells Clinias otherwise.
+  Where one person tells the rest, as in the *Protagoras*, the *Euthydemus* and the *Symposium*, all of
+  it is said by whoever tells it. So are exchanges that have only dashes. Texts that are installed
+  already get the layer when they are downloaded again.
+- **Paragraphs and shifted numbers.** Where a section has more paragraphs in one text than in the
+  other, or where the lengths show that the numbers are off for a while, the sentences are compared
+  instead of trusting the number. 98.3 % of the words stand beside their own paragraph in works that
+  were not used for tuning, 51.3 % before. In stretches with shifted numbers it is 94.4 %, 5.4 % before.
+  In TEI files whose speakers are named above the paragraph, as in the English Plato of Perseus, the
+  name now begins the paragraph.
+- **Session texts and favourites.** Readers can make a parallel text
+  primary and mark catalogue entries as favourites before downloading.
+  Dictionaries stay separate from the texts. Each book now has a bounded
+  cache of plain passages that can be reclaimed with the book.
+- **Pages checks at `c5ff2292`.** Verified the release files, both worker
+  revisions, model search and the first Lane lookup for الرحمن. After
+  restarting, the local text and article reopened. A fresh download
+  succeeded after the app rejected a simulated obsolete worker without
+  sending it a job. The checks ran in the existing Pages job.
+
+- **Reader and sessions.** Plain passages defer word offsets until needed.
+  Rows share their text styles. Readers can update a saved session in
+  place and see download progress. After reopening, unfinished downloads
+  wait for the user to resume them.
+
+- **Magen Avraham, Taz, Shakh, *Mishnah Berurah* and others beside the Shulchan Arukh; *Beit Yosef*, *Bach*, *Drisha* and *Prisha* beside
+  the Tur.** 48 commentaries show what they say on each section. Marks in the old editions tell where each of the 184,840 comments
+  belongs ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
+- **227 later commentaries on the Babylonian Talmud**, 9.7 million words: *Shita Mekubetzet*, Maharsha on the laws, Maharam, *Penei
+  Yehoshua*, Akiva Eiger, Chatam Sofer, Rashash and others. They often explain Rashi or the Tosafists, so the import now looks for their words there,
+  too. 93 % stand at most one line from the place that Sefaria gives, before it was 82 % ([table](DESIGN.md#commentaries-on-the-lines-of-the-talmud)).
+- **74 Arabic treatises from Wikisource**, 545,000 words, now 212 works with 24 million: al-Kindī's *On First Philosophy*, al-Ghazālī's *Munqidh*, Averroes' *Decisive Treatise*,
+  Abū Bakr al-Rāzī, logic, religious controversy, creeds, 27 booklets on hadith, Ibn al-Kalbī's *Idols*, Ibn Faḍlān's travels. *Kitāb al-zahra* is out again: its poems are missing in the
+  source ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **62 more Arabic books from Wikisource**, 12.8 million words, then 139 works with 23.5 million: law and its principles (al-Sarakhsī's *Mabsūṭ*, Ibn Ḥazm, al-Āmidī, al-Shāṭibī),
+  hadith and its scholars (al-Bukhārī's *Tārīkh*, al-Dāraquṭnī, Ibn al-Ṣalāḥ, Ibn Ḥajar), theology and philosophy (al-Ghazālī's *Iḥyāʾ*, al-Fārābī, Averroes, Ibn Taymiyya,
+  Ibn al-Qayyim), language, history, al-Battānī's astronomy and Avicenna's *Canon* ([gaps, and what is not chosen](SOURCES.md#arabic-books-from-wikisource)).
+- **How good the added marks are on verse, law and dictionaries.** Measured on six pointed texts from Wikisource, Hebrew and Arabic: 73 to 88 % of the words right
+  ([table](DESIGN.md#points-and-accents)). The measuring program no longer gets out of step at a mark without a letter, which had cost al-Ġazālī 6 points.
+- **17 more Hebrew books from Wikisource**, 2.5 million words: Abarbanel on the Torah, *Tochachat Chayim* and *Moed LeKhol Chai* by Chaim Palagi, *Chafetz Chaim on
+  Sifra*, *Tosafot Yeshanim*, *Derashot HaRan*, *Chana Ariel*, *Asarah Maamarot*, *Berit Menuchah*, *Yosher Divrei Emet*, *Ner Mitzvah*, *Mechir Yayin*, Ibn Ezra's *Yesod Mora*,
+  Ibn Gabirol on the moral qualities, *Tzori HaYagon*, *Tzurat HaOlam* and *Megillat Eivah* ([gaps, and what is not chosen](SOURCES.md#hebrew-books-from-wikisource)).
+  What was left of templates and names of categories in *Yalkut Shimoni*, *Shitah Mekubetzet*, *Chavot Yair* and *Kedushat Levi* is gone.
+- ***Shitah Mekubetzet* on Ketubot and Rabbeinu Chananel on Shabbat**, 1.2 million words, among the Hebrew books from Wikisource
+  ([how to cite them](SOURCES.md#hebrew-books-from-wikisource)).
+- **Hebrew poems of the Middle Ages.** 56 pointed poems by Solomon ibn Gabirol, Judah Halevi, Abraham and Moses ibn Ezra, Duran, Najara, Shabazi and others,
+  among the Hebrew books from Wikisource ([which](SOURCES.md#hebrew-books-from-wikisource)).
+- **Arabic books from Wikisource.** 77 classical works or volumes with 10.8 million words: history from al-Ṭabarī to Ibn Kathīr and al-Suyūṭī, Ibn Khaldūn's *Muqaddima*, geography
+  and travel, *adab*, grammar and dictionaries, theology, law and philosophy, and science. They can be read in the browser, too, and all but five
+  were not in the library in any form ([which, and which not](SOURCES.md#arabic-books-from-wikisource)).
+- **Hebrew books from Wikisource.** 25 books with 5.1 million words that the library did not have, among them *Yalkut Shimoni*, *Menorat HaMaor* with
+  vowel points, four works of the Maharal, *Nefesh HaChayim*, *Meshekh Chokhmah* and *Kedushat Levi*
+  ([which, and which not](SOURCES.md#hebrew-books-from-wikisource)). They can be had in the browser, too.
+- **Maggid Mishneh beside the Mishneh Torah.** The chapters that Hebrew Wikisource has of Vidal of Tolosa's commentary: 90,000 words, mostly on
+  *Shabbat*, *Leavened Bread*, *Creditor and Debtor*, *Plaintiff and Defendant* and *Inheritances*.
+- **Kessef Mishneh beside the Mishneh Torah.** Joseph Karo's commentary, 1.1 million words from Hebrew Wikisource. The import finds the
+  halakhah of each comment by the words that it quotes; 93 % are right ([how](DESIGN.md#kessef-mishneh-and-maggid-mishneh)).
+- **Gaps in the Mishneh Torah filled.** Sefaria's copy lacks 86 sections, such as *Damages to Property* 8 and *Virgin Maiden* 3, and has wrong
+  numbers in two chapters where sections are lost. They now come from Hebrew Wikisource itself. Whoever has *Nashim*, *Kedushah*, *Haflaah*,
+  *Taharah*, *Nezikim* or *Mishpatim* gets them by downloading the book again.
+- **Forty commentaries beside the Mishneh Torah.** `mishneh-torah-commentaries` has 291 texts with 10.8 million words, from *Migdal Oz* and
+  *Kiryat Sefer* to *Mishneh LaMelech*, *Sha'ar HaMelekh* and *Ohr Sameach* ([files and rules](SOURCES.md#commentaries-on-the-talmud-and-the-mishneh-torah-from-sefaria)).
+  The library lists the later commentaries on the Talmud with the others, too.
+- **Akiva Eiger, Chatam Sofer, *Chokhmat Shlomo*, *Levushei Serad*, *Yad Ephraim* and others beside the Shulchan Arukh.** 18 works with
+  16,751 glosses, which say at their beginning what they explain; 93 % have their section ([how](DESIGN.md#glosses-on-the-shulchan-arukh)).
+- **The Tur is complete with its commentaries.** *Beit Yosef*, *Bach*, *Drisha* and *Prisha* now stand beside *Choshen Mishpat*, too, and
+  *Darkhei Moshe* beside the other three parts, 16,223 comments ([how](SOURCES.md#jewish-law-thought-and-mysticism-and-the-mishnah-from-sefaria)).
+- **A download that the app was closed in comes back paused.** Its state was not saved when it began.
+- **Vowel comparison.** With two compatible models installed, passage study
+  offers a read-only comparison. Each preview takes the same unvocalized
+  input and requires an explicit request. The reader preserves punctuation,
+  refuses mismatched word sequences and leaves the source and user choices
+  untouched. Both preview tests passed at `205a4065`.
+- **Reading sessions.** Added favourites, a persistent download queue and
+  sessions for a group of texts. The session editor owns the name field
+  through its closing animation. A replacement download waits for the
+  cancelled attempt to release its slot.
+- **Release verification.** Checked all 169 deployed files at `4881b371`
+  against the release manifest. Both the reading packs and the source
+  directory retained their earlier Git tree hashes. The optional reader
+  check runs in the Pages job and uses its preinstalled Chrome.
+
+- **Study pane.** Added presets for biblical and Quranic studies, classical philology,
+  historical texts and manuscripts. The automatic setting follows the selection.
+  Each preset stores order, visibility and expansion separately for words,
+  passages and study tools. The editor keeps drafts when previewing another
+  preset. Tests cover cancellation, reset, a missing section, restoration and
+  a narrow right-to-left screen. Automatic mode keeps citations and readings
+  directly accessible. Guessed roots start collapsed.
+- **Reading workspaces.** The reader menu saves a named passage or range with
+  editions, commentary, layout, study preset and alignment information.
+  Reopening resolves references and flags missing editions or changed links.
+  Removing a workspace leaves the underlying texts intact. Added tests for
+  restart, stale references, missing editions and the save and remove dialogs.
+- **Models.** The settings catalogue combines language tools, built-in methods,
+  browser OCR and native weights. It searches by task, model and language,
+  shows the required runtime and separates stored files from usable models.
+  Source links, licences, evaluation notes and revision information appear in
+  the details. `dart tool/model_inventory.dart` exports 78 entries, including
+  23 translation entries and four word alignment methods. Corrected the Qari URL.
+- **Manuscript comparison.** Variants open paired witness regions with linked
+  zoom and pan, independent folio selection and rotation. The scan keeps the
+  selected line when the displayed text changes. Tests cover different image
+  dimensions, phone layouts and returning to the variant.
+- **Sources and review.** Verified SHA-256 digests for 230 new catalogue files
+  in the four collections described below. Added the Peters 1893 English
+  *Nicomachean Ethics* with its own references, page markers and verified file
+  digest. Integrated six optional Arabic editions and an unlabelled set of
+  32 passages for independent review. Added duplicate filtering for OCR layout
+  regions and a benchmark against physical lines.
+- **Web reader.** Added checksums for the app, deferred modules, browser workers,
+  service worker and model inventory. An obsolete worker is discarded before
+  it receives text. Offline caches are scoped to one deployment. Added tests
+  for incomplete installation and cache isolation, plus a browser check for
+  first-click dictionary lookup, model search and an obsolete worker.
+- **Verification.** At `346ad2a6` the combined run passed 1,373 package tests,
+  448 browser tests and 349 app tests. Both web build configurations passed.
+  The subsequent integrations have separate checks.
+- **Arrian and Dionysius Thrax in English.** Arrian's *Indica*, chapters 1 to 17, his *Voyage round the Black Sea* and the oldest Greek grammar, from Wikisource, 13,000 words, stand beside the Greek.
+  The *Voyage* has no numbers in the print of 1805; each of its 25 chapters begins where the Greek does.
+- **Megasthenes in English.** The fragments of his book on India, translated by McCrindle, stand beside the Greek and Latin of Müller, who counts them otherwise: they were matched by the ancient authors
+  who quote them. Another 23 that only Schwanbeck has follow.
+- **Misprints in the works from Wikisource.** Some 500 mistakes in 64 works are mended, among them words that the scans divided, `there- fore`, and words that our converter had lost: “everything” and “prodigy”
+  in Cicero, the “Sing” with which *Hero and Leander* begins. See [Sources](SOURCES.md#ancient-and-medieval-works-in-english-wikisource).
+- **Marks of notes in the *Monumenta*.** The TEI of ten volumes, eight of them charters, had lost the letters of the note marks but kept what stood beside them: `nostriʹ)`, `gratia)`, `Rihdrudʹ`.
+  These 23,600 brackets and strokes are gone, so that a search finds these words, and words divided at the end of a line are whole where such a mark had prevented it.
+  Real brackets and the numbers of articles, `13)`, stay. All 153 volumes were imported before and after; only these and three with broken codes of letters differ.
+- **Ghazali's *Alchemy of Happiness* beside the Persian.** Claud Field's abridgement (1910), read from three scans, stands beside the Persian paragraphs that it renders: 261 passages for 439 of the
+  3,355 paragraphs. It takes the place of the copy from Wikisource, which had no introduction and stood alone. Homes's translation from the Turkish is now found with the Persian work, too.
+  See [Sources](SOURCES.md#persian-poets-in-english-and-german).
+
+### 61 English translations printed before 1701
+
+- **A new collection** from the Text Creation Partnership's typed books, CC0, 4.7 million words: Booth's Diodorus with its fragments, Holcroft's Procopius and the
+  *Secret History*, Zosimus, Herodian, Eunapius, Aelian, Heliodorus, Achilles Tatius, Phalaris, Simplicius on Epictetus, Nemesius, the *Pymander*, Silius,
+  five books of the *Thebaid*, Manilius, Ovid's *Fasti*, *Tristia*, *Ex Ponto*, *Ibis* and *Heroides*, Martial, Seneca's *Letters* and *Natural Questions*, Valerius Maximus,
+  Velleius, Florus, Justin, Curtius, Vegetius, Frontinus, Solinus, Mela, Salvian, Gregory's *Dialogues*, Bartholomaeus Anglicus, Marsilius, Platina, Ibn Ṭufayl, Ross's Koran, Josippon
+  and others. Most stand beside their originals.
+- **Numbers were checked** by the names in each chapter. That showed what the headings do not: Martial's poems off by one in eight books, four lives too many in *De viris illustribus*,
+  one letter of *Ex Ponto* printed as two, and a thirteenth book of "Martial" that is by the translator and his friends.
+
+### 223 more English translations printed before 1701
+
+- **The collection now has 284 works and 13.3 million words.** New are Holland's Pliny, Livy, Suetonius, *Moralia*, Ammianus and *Cyropaedia*; North's Plutarch, each life by itself; Homer by Chapman
+  and by Hobbes; the *Metamorphoses* by Golding and by Sandys, Marlowe's *Amores*, Heywood's *Ars*; Douglas's and Surrey's *Aeneid*, Creech's Lucretius and Horace, May's Lucan, Dryden's Juvenal and Persius,
+  the *Ten Tragedies* of Seneca; Hobbes's Thucydides, Grimeston's Polybius, Golding's Caesar, Grenewey's and Savile's Tacitus, Wilson's Demosthenes, Lodge's Josephus; Hanmer's Eusebius,
+  Socrates and Evagrius, Watts's *Confessions*, Stapleton's Bede, Boethius by Chaucer and by Preston, Casaubon's Marcus Aurelius, Thomas à Kempis and others.
+- **Chapters by comparison.** Holland numbers only some chapters of Suetonius, and Hanmer's Eusebius counts them otherwise than editions of today. A program that compares names, long words and lengths with
+  the original found where each one begins. The first Lives had been in lumps of 26 chapters. The *Placita*, Tertullian and, but for one chapter, Bede proved right as they were.
+- **Fewer stray marks.** Stars and letters that point to notes that are not there, and strokes that the typists put over the wrong letter, are gone from the first 61 works, too.
+
+### 35 medieval and early modern books in old English translations
+
+- **The collection now has 319 works and 19.3 million words.** New are More's *Utopia* by Robinson, Erasmus' *Folly* by Chaloner, Calvin's *Institutes* by Norton, Luther by Coverdale and Newton;
+  Machiavelli's *Prince*, *Discourses*, *Castruccio* and *Florentine Histories*; the *Decameron* of 1620, Tasso by Fairfax and Ariosto by Harington with their stanzas, Castiglione by Hoby,
+  Montaigne by Florio, *Don Quixote* by Shelton; Agrippa, Bodin, Lipsius, Grotius, Campanella, Vives; Descartes with Hobbes's objections, Spinoza's *Theological-Political Treatise*, Pascal, Böhme, Harvey;
+  Caxton's *Golden Legend*, Trevisa's Higden, Marco Polo, Leo Africanus, Innocent III, Polydore Vergil.
+- **Spinoza is one author.** He stood in the library twice, as Baruch and as Benedictus.
 
 ## 2026-12-27
 
@@ -497,15 +1344,25 @@ Published at `a83ae28`.
 
 - **Bibliothek der Kirchenväter batch.** `tool/import_bkv.py` converts the
   downloaded BKV EPUBs with the same text extraction as the HF aggregation,
-  audits translators per item and adds cleared works to `public-domain`: the
-  completed download batch has 332 cleared BKV items, 330 converted in the
-  mirror (343 works in `public-domain`); 327 remain pending (Stegmann, Mitterer,
-  Eberhard, post-1930 US copyrights and missing years). The 133 newly cleared
-  files from the completed download were published at `387d52e`. `importBkv` now reads mixed-case `Kapitel`
+  audits translators per item and adds 195 cleared works to `public-domain`
+  (197 BKV works in the collection); 59 are held pending (Stegmann, Mitterer,
+  Eberhard and missing years). `importBkv` now reads mixed-case `Kapitel`
   headings and spaced page markers (`S. 8 Text`) while leaving `S. 24 f.`
   citations alone. `tool/download_bkv.py` fetches EPUBs with 11-second waits. Published in
   `cstr/crispfolio-sources` at `e0a79e9` (137 new files, 139 BKV works total); a further commit `ae8b9c7` adds the 8 political-philosophy works; `a9fb42f` adds the next BKV batch (172 new files); `805ebda` adds 12 more BKV texts and 5 more political-philosophy works (13 total); `ca67c33` adds the next BKV batch (8 files); `fbc8325` adds the `early-modern-thought` collection (14 works) and 3 more BKV files.
 
+- **Lucian, Dante and the Eddas in German.** 111 works from the German Wikisource, 786,000 words, compared with the prints by its volunteers: all of Lucian, the *Divine Comedy* and Dante's
+  Latin works, both Eddas, Einhard, Aphrahat, Isaac of Nineveh, Rabbula, Schiller's Virgil and Euripides. 95 stand beside another version of the work
+  ([where they come from](SOURCES.md#ancient-and-medieval-works-in-german-wikisource)).
+- **The Apostolic Fathers, Minucius Felix, Irenaeus, Clement, Tertullian, Origen, Cyprian, Lactantius, Hilary, Eusebius, Epiphanius, Athanasius, Cyril of Jerusalem, Macarius of Egypt, Basil, Gregory of Nazianzus, Gregory of Nyssa, Chrysostom, Ambrose, Jerome, Rufinus, Sulpicius Severus, Augustine, Cassian, Cyril of Alexandria, Vincent of Lérins, Theodoret, Salvian, Zeno of Verona, Peter Chrysologus, Leo and other popes, Gregory the Great, John of Damascus, Dionysius the Areopagite, Ephrem and other Syrian poets, the Persian martyrs, and seven old liturgies in German.** 336 works, 8,157,000 words, from [scans of the *Bibliothek der Kirchenväter*](SOURCES.md#church-fathers-in-german-from-scans),
+  read by machine and marked so. Chapters and sections stand beside the Latin, Greek and English.
+- **Greek words read with Latin letters are put right:** `xal`, `xaX` and `xoi` are `καὶ`, unless Latin words stand beside them. And where a
+  program takes one letter for another in a hundred words, such as `κ` for `χ`, it is put right in rarer words, too.
+  The Greek of volume 16 part 3 is offered as corrected so: 13,921 words instead of 10,248.
+- **Two gaps in the Patrologia Graeca are closed.** Volume 16 has its third part, with the *Philosophumena*, in Greek and Latin, and volume
+  17 its Latin: 799,000 words of other scans that the Internet Archive read as Greek, Latin and Hebrew.
+- **Greek of more volumes of Migne.** 18, 23, 24, 34, 39, 65, 66, 105, 106, 108, 110, 127, 128, 129, 130, 132, 133, 135, 136, 137, 138, 140, 141, 144, 145, 147, 149, 150, 152, 154, 156, 159, 160, 161 of the Patrologia Graeca are read from the pictures, checked and offered:
+  7,874,555 words ([how](GREEK_OCR.md)).
 - **GRC-OCR-6**. Updated the catalogue for the rebuilt Greek volumes
   10, 19, 131 and 143 with corrected opening lines.
 
@@ -568,6 +1425,8 @@ Published at `a83ae28`.
   recovered 133 ordinary and 126 mixed exact scans on 10,459 Latin lines.
   Mixed screening removed 98 matches and added none on 155,761 prose windows.
 
+- **The Apostolic Fathers and Justin in German.** Nine works, 105,000 words, proofread, beside their Greek originals: First and Second Clement, Ignatius, Hermas, Justin's Apologies, Tatian, Aristides and Diognetus. See [Sources](SOURCES.md#church-fathers-in-german).
+
 - **Plato, Homer, Plutarch and the Qur'an in French.** 226 works from the French Wikisource, 6 million words, all compared with the prints by its volunteers: Plato, Aristotle, Xenophon, Herodotus, Plutarch's *Lives*,
   Homer, the dramatists, Plotinus, Galen, Virgil, Ovid, Horace, Lucretius, Tacitus, Ibn Battuta, the *Rigveda*, the *Edda*. 210 stand beside the original
   ([where they come from](SOURCES.md#ancient-and-medieval-works-in-french-wikisource)).
@@ -593,7 +1452,7 @@ Published at `a83ae28`.
   same. Greek and Latin words are known without their endings now, which links more of them, and the pairs come from 24 volumes.
 - **Words of the Greek and the Latin Migne belong together.** With both languages of a volume side by side, a tap on a word shows its
   counterpart, word by word has the Latin under the Greek, and the lines stand beside their translation to about two words instead of
-  six or seven ([how, and how well](DESIGN.md#collections)). Nothing has to be prepared for it.
+  six or seven ([how, and how well](DESIGN.md#places-of-prints-and-manuscripts)). Nothing has to be prepared for it.
 - **The Latin of 98 more volumes of the Patrologia Graeca,** 32 million words, stands beside the Greek of clement315 and under the authors of
   the works. Of a few volumes there is no legible scan ([which](SOURCES.md)).
 - **Who translated what, as a file.** The dataset has `catalog/translations.jsonl`: 4,612 translations, 3,033 of them with a name.
@@ -782,6 +1641,21 @@ Published at `a83ae28`.
   stays as it is, and a new download of the text keeps what the reader added ([how](DESIGN.md#states-of-a-text)).
 - **The TEI export has the whole apparatus**: witnesses with their hands, stages, readings, gaps, remarks, and which reading arose from which. Read in again, every witness
   has the same text in every passage. Before, the export had left out all variant readings.
+- **How the witnesses are related.** *Manuscripts, hands and stages…* → *How they are related…* shows a family tree of the witnesses of an edition, the nearest kin of each, and
+  the changes that were made more than once. `folio family` does the same. It follows the method of the great edition of the New Testament, which allows for scribes
+  who mixed their copies. In 3 John, 1739 stands with 1881, 2298 and 323, and the Byzantine manuscripts stand together ([how](DESIGN.md#states-of-a-text)).
+- **Say which reading is the older one.** Most editions do not. *Order of the readings…*, below a passage and in the family, asks for each reading from which other one it
+  arose; `folio arose` does the same. The family follows this judgement, and the TEI export has it.
+- **Import a collation.** A table with a column for each manuscript, from Excel, LibreOffice or as CSV, or the result of CollateX, becomes a text with all readings of all
+  witnesses. If a cell holds a whole verse, its words are put side by side first ([how](DESIGN.md#collations)). Spreadsheets with a text and its translations can be
+  opened too.
+- **Manuscripts that have only a part of a text.** Where an edition says that a manuscript begins, breaks off or has a gap, it no longer has the words of the edition there. In
+  the *Bucolica* of Calpurnius Siculus this concerns six witnesses, among them two collections of excerpts. Verses that an editor strikes out, as at the end of *Iphigenia in Aulis*, stay in the
+  text in a lighter colour. Words that were moved have both orders. In the texts of the Online Critical Pseudepigrapha it is recorded which manuscripts agree
+  with the text ([how](DESIGN.md#states-of-a-text)).
+- **Lines beside groups of lines.** Prose translations of poems number only every fifth line or so. Line 37 now stands beside the part that begins with 35, in Homer, Pindar, the Greek
+  and Roman plays, Vergil, Horace and Ovid, also where the numbers stand within a long paragraph. Before, most lines had nothing beside them, or the
+  sentences had to be matched by a program first ([how](DESIGN.md#translations)).
 
 ## 2026-12-26
 
@@ -847,7 +1721,7 @@ Published at `a83ae28`.
 - **Export from Words.** The Markdown study can include one row per token
   with lemma, root, parsing, source tags, segment addresses and uncertainty
   markers where available. Personal annotations stay out of both exports.
-- **Quran morphology.** The [local importer](../README.md#local-quran-morphology)
+- **Quran morphology.** The [local importer](#local-quran-morphology)
   checks both source notices, verse and segment sequences and totals. The
   separate edition retains raw analysis, silent suffixes and original
   addresses for 128,219 segments in 77,429 words across 6,236 ayahs. A
@@ -874,7 +1748,7 @@ Published at `a83ae28`.
   A chapter browser combines installed sources and edition notes, retains
   source numbering, filters by text or reference and opens the cited text.
   Bible commentary lookups reuse reference bounds for the lifetime of a pack.
-- **Local tafsir.** The [file importer](../README.md#local-quran-commentary)
+- **Local tafsir.** The [file importer](#local-quran-commentary)
   validates single ayahs and inclusive ranges within a sura. Overlapping
   entries appear once per passage. Shared links can name a commentary.
   Markdown study exports cover both scriptures and credit embedded notes
@@ -1692,7 +2566,7 @@ Published at `a83ae28`.
   installed texts report coverage. Dictionary articles share two columns when space permits.
 - **Parallel search evaluation (DID-01)**. A local benchmark runs the four modes on
   Greek and Latin references, scores distinct passages and reports control hits. See
-  [README](../README.md#checking-parallel-search) for scope and interpretation.
+  [the archived parallel search guide](#checking-parallel-search) for scope and interpretation.
 - **Places in dictionaries open the text**: a tap on `Il. 1.1` in the complete Liddell-Scott-Jones or in Lewis
   and Short shows the line and a translation from the library, or offers the text for download. Of 700,000
   citations with an address in the files of Perseus, 9 of 10 belong to works that the collections have. The
@@ -2430,3 +3304,236 @@ Published at `a83ae28`.
   proofreading with protected bulk changes, contribution archives, the companion
   service and [OCR model integration](LECTOR_CRISPEMBED.md) are detailed in
   the dated entries above.
+
+---
+
+## Archived development notes and reference walkthroughs (moved from README.md and PLAN.md)
+
+The detailed snapshots, command recipes, and feature walkthroughs below were moved out of `README.md` on 2026-12-29 to keep the top-level README focused and scannable while preserving every historical detail and reproducible check.
+
+### Dataset snapshots and historical collection notes
+
+- The library includes [140 Arabic reading texts](hq-arabic-etexts.md) and [14 Hebrew and Aramaic editions](hq-hebrew-etexts.md) (e.g. search for إخوان الصفا for all four volumes or Narboni for his commentary on Maimonides).
+- Edition-specific pins on `cstr/crispfolio-sources`:
+  - [Source snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/76acb123673ed714576ae4ca84b9eb70591af9f9) (also preserves Galen’s original scholarly TEI and twelve vocalized Arabic CSV editions, including the three [Thaqalayn texts](ARABIC_THAQALAYN.md)).
+  - [Classical supplement](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/660d2884fd8702ae64c0862a62ff211a5e475a20).
+  - [Dense supplement](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/8346d7ae9212e6d7517a0836b02aa7cea7e69278): nine independently byte-verified CC BY 4.0 e-texts (131,964 Arabic words), including six modern Arabic translations with named translators/reviewers and 91–98% marked words (not classical prose gold).
+  - [Graeco-Arabic Studies collection](DCGAS-ARABIC.md): 15 original scholarly TEI editions (255,645 reader-counted Arabic words) at a separately verified HF revision, optional Tier B downloads only.
+  - [Scholarly TEI collection](SCHOLARLY-TEI.md): twelve HumaReC trilingual manuscript witnesses (CC BY 4.0) and two paired CERES dialectical-logic editions (CC BY-SA 4.0), independently byte-verified at HF revision `28c0237b6077a7f6321ed44fddd5b1fbfd0e802a`; reader rows retain supplied passage references and source rights.
+  - [Verified historical snapshot](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/d11db1a9ffda71abe68f26daa5afb88e03022364): 37 pointed Hebrew editions from Sefaria, 35 historical Arabic and Judaica OCR witnesses, seven PDF facsimiles under “Medieval manuscripts and early prints”, and 68 Arabic source variants (including scripture and speech transcriptions); rights and provenance in [historical sources guide](historical-arabic-hebrew-sources.md).
+- `folio works` searches Perseus, First1KGreek, GLAUx, Diorisis, the Latin and Greek church fathers (Ambrose, Jerome, Augustine, Leo, Boethius, Gregory the Great, Isidore, Bede, Eriugena, Alcuin, Hincmar and others by book, chapter and paragraph, councils, the Mozarabic liturgy, 1,985 Greek works by the columns of Migne), fragments of the Greek historians, papyri, inscriptions, LacusCurtius, The Latin Library, Syriac, Coptic, the Mishnah, and both Talmuds.
+- Transferring GLAUx morphology/syntax onto Perseus texts:
+  ```sh
+  ./folio get glaux.0059-027
+  ./folio analyse tlg0059.tlg027.perseus-grc2 --from=glaux.0059-027
+  ./folio syntax tlg0059.tlg027.perseus-grc2 530
+  ```
+- Bible aids include the SBLGNT apparatus, the Hebrew Old Testament Text Project (`hottp`), parallel passages, study notes in four languages, and dictionaries of meanings, people, places, animals, plants, and things (`folio aids sblgnt`).
+
+### Reading plans, comparative topics, and passage evidence walkthrough
+
+- Reading plans & comparative topics ([guide](SCRIPTURE_PARITY.md)):
+  ```sh
+  ./folio usage sblgnt
+  ./folio plan sblgnt --days=30
+  ./folio themes creation
+  ```
+- **From a passage to its evidence:** Open **Texts → Browse → Religious scriptures and sources** (filter by source type, language, title, or **Downloaded only**; under **Hadith** choose **Vocalized** or **Unvocalized**, e.g. `vocalized Bukhari`). The home shelf keeps the last five texts at hand.
+- In a Bible or Quran, **Study current passage** follows reading position on wide screens (**Pin passage** holds it) and stays anchored on phones, remembering the last study task per edition:
+  - **Words:** Analysis in the current edition, lexical lookup with **Back to passage**, single-verse stepping within ranges, **Inspect words in another edition**, and **Bible dictionaries** (single dictionary or **All dictionaries**).
+  - **Compare:** Matching passages, **Inspect words** using the parallel edition’s verse numbers, **Side by side**, and **Find editions**.
+  - **Notes:** Separates personal notes, installed commentaries, and embedded edition material; starring sets group priority; **Browse chapter notes** filters by reference (source or reader numbering) or text and follows one source across chapters.
+  - **Readings:** Textual evidence (some Greek manuscript readings require an explicit online request).
+  - **Related passages:** **Find similar passages** (shared words) or **Search by meaning** (excludes selected verses from the same edition).
+- **Build word search** & **Word study → Full concordance:** Match lemma, Strong’s number, root, or parsing with **Match on one token** on/off; Arabic possible root matches stay separate from lexical entries; exact morphology ranks first, then exact spelling (or text order). JSON export preserves query, filters, source, zero-based token indices, one-based positions, and up to five context tokens per side:
+  ```sh
+  ./folio study sblgnt G3056 --section=JHN --samples=25 --offset=0
+  ```
+  Use a bracketed token index as `--anchor`, plus `--form` and `--morph` (same parameters in MCP `word_study`). **Export passage study (Markdown)** collects matching editions, commentary, readings, credits, single-verse cross-references, and (from **Words**) token analysis tables, keeping private bookmarks and personal notes out.
+
+### Local Quran morphology
+
+Choose **Import Quran morphology** from the Quran section of Texts or from a word in a translation or plain Arabic edition. Select the original [Quranic Arabic Corpus morphology 0.4 file](https://corpus.quran.com/download/) with both source notices. The reader indexes the file on-device for private study and excludes both file and index from the catalogue.
+
+From a word, **Study this ayah** opens the indexed edition alongside the one being read (only the ayah reference carries over). Selecting a word displays prefixes, stems, suffixes, and original analysis. Addresses such as `112:1:1:1` identify 1-based sura, ayah, written word, and segment; concordance preserves addresses (e.g. `root:قول&morph:Mood=Imp`). Where an edition lacks supplied roots, see the [root benchmark](READING_BENCHMARKS.md#quran-root-estimates).
+
+### Local Quran commentary
+
+Choose **Notes → Find commentaries → Import tafsir** or open a UTF-8 file named `*.tafsir.json` in Texts, supplying title, language, and credit. Each entry covers one ayah or an inclusive range in one sura:
+
+```json
+[
+  {"ref":"2:1-3","text":"Compare the opening of this sura with 3:1–3."},
+  {"ref":"2:2","text":"Check the translation of the demonstrative."}
+]
+```
+
+Entries can overlap; duplicate identical ranges, blank entries, or invalid ayah numbers abort import and name the row. The reader displays each matching entry once with its full reference; the file stays local on-device, and excerpts can appear in passage exports.
+
+### Biblical dictionaries, church history, and cross-edition concordance
+
+- Six optional historical English biblical reference works (CC BY 4.0; see [coverage audit](BIBLICAL_COVERAGE.md)):
+  ```sh
+  ./folio get bible-easton bible-smith bible-hitchcock bible-hastings bible-schaff bible-nave
+  ./folio define Aaron --dictionary=bible-smith
+  ./folio define Aaron --dictionary=bible-nave
+  ```
+  Smith’s 73 empty records are counted and skipped; shared verse lists for Easton and Smith cannot reliably attribute citations, so the reader keeps citations found inside individual definitions.
+- Church history, councils, and canon law ([Church sources](CHURCH_SOURCES.md)): e.g. `./folio get church.friedberg-ii && ./folio read church.friedberg-ii X.3.5.12`.
+- Cross-edition concordance (`folio kwic` / MCP `corpus_concordance`): compares installed texts offline without downloading; supports `all` or comma-separated IDs, default folded spelling or `--mode=exact|lemma|strong`, `--morph`, `--language`, `--section`, `--offset`, and `--limit` (`--limit=0` for counts alone). Rates per 10,000 use tokens having the requested layers before tag filtering; missing layers are reported as skipped and apparatus alternatives are excluded.
+
+### Historical editions, TAGNT apparatus, and biblical evidence reproduction
+
+- Example John 1,18 / Matthew 13,4 comparison, witness states, Münster manuscripts, custom TEI apparatus, witness genealogy, and Talmud commentaries:
+  ```sh
+  ./folio get tagnt tagnt-notes tr byz tischendorf tcgnt geneva1599 geneva-notes gill-mat
+  ./folio compare JHN.1.18
+  ./folio notes JHN.1.18 --sources=gill-mat,geneva-notes
+  ./folio variants tagnt-notes --within=JHN.1.18 --witness=TR --strong=G5207
+  ./folio variants tagnt-notes --within=MAT.13.4 --witness=Treg --morph=V-2AAI-3P
+  ./folio variants tagnt-notes --within=JHN.1.18 --kind=spelling --limit=25 --offset=0
+  ./folio states sblgnt --state=RP --ref=ROM.5.6
+  ./folio manuscripts MRK.2.5 --whole=yes
+  ./folio reading sblgnt MRK.2.5 --words=πίστιν --reading=ἀπιστίαν --witnesses="M P" --note="f. 12r"
+  ./folio witness sblgnt --sign=Byz --transcript=byzantine-nt.matthew
+  ./folio export sblgnt --format=tei --out=sblgnt.xml
+  ./folio family sblgnt --original=yes --ref=ROM.5.6
+  ./folio arose sblgnt ROM.5.1 --reading=ἔχωμεν --from=ἔχομεν
+  ./folio get sefaria.bavli.berakhot talmud-commentaries.rashi.berakhot talmud-commentaries.tosafot.berakhot
+  ./folio notes 2a.1 --text sefaria.bavli.berakhot
+  ```
+- [STEPBible TAGNT](https://github.com/STEPBible/STEPBible-Data/tree/5de0a47f35f0fc13dfe1430d104e5db8a4285f9c) notes: only `N`/`n` rows count towards word frequencies; original STEP word IDs retain alternate numbering; apparatus includes readings at 40 references absent from the base text, recording 3,932 meaning variants, 2,535 spelling variants, and 4,450 additional word rows (individual readings). `TR` and `Treg` are distinct; MCP `find_variant_readings` accepts `kind`, `within`, `strong`, `morph`, `offset`, and `limit` (use `tagnt-notes` for full coverage); a `base` object records the reading on the exact same STEP word row; only explicit support is searchable.
+- Historical commentary pack counts (`*` = `gen`, `jos`, `job`, `isa`, `lam`, `mat`, `rom`):
+  | Historical commentary | Pack IDs | Imported entries |
+  | --- | --- | ---: |
+  | Matthew Henry, complete | `mhc-*` | 5,360 |
+  | Matthew Henry, concise | `mhcc` | 4,059 |
+  | John Gill | `gill-*` | 31,102 |
+  | John Calvin | `calvin-*` | 11,063 |
+  | Geneva Bible notes | `geneva-notes` | 14,847 |
+  | Jamieson–Fausset–Brown | `jfb` | 16,945 |
+  | Scofield | `scofield` | 3,214 |
+  | Lightfoot | `lightfoot` | 847 |
+- Catalogue tier notes (`packages/folio_import/lib/src/catalogue/critical.dart`): Tier A covers PD CrossWire/SermonIndex modules, 36 PD eBible editions, and CC BY 4.0 TCENT & STEPBible; Tier B adds `fbv` and `ulb` (CC BY-SA 4.0) outside store builds; Turkish YTC (ND) and the Burmese archive with conflicting territorial terms are excluded; browser users blocked from direct requests can use **Publisher ZIP** + **Verify and install ZIP**.
+- Reproducing TAGNT and publisher-ZIP coverage checks locally:
+  ```sh
+  cd packages/folio_tools
+  dart run tool/check_tagnt.dart Mat-Jhn.txt Act-Rev.txt
+  dart run tool/biblical_coverage.dart gill-mat sigill.zip
+  ```
+
+### Search, import, translate, align, export, and analysis recipes
+
+- Search & comparison examples:
+  ```sh
+  ./folio search sblgnt '"εν αρχη"'
+  ./folio search wlc 'strong:H7225'
+  ./folio search all 'iustitia~'
+  ./folio search all 'Vernunft~1'
+  ./folio quote 'Ἐν ἀρχῇ ἦν ὁ λόγος'
+  ./folio woerterbuch Vernunft
+  ./folio get lxx-brenton && ./folio parallels sblgnt --with=lxx-brenton --mode=spelling
+  ./folio words sblgnt --within=Heb
+  ./folio get meaning && ./folio prepare sblgnt
+  ./folio meaning sblgnt 'Vertrauen auf das, was man nicht sieht'
+  ```
+  Semantic search (`--model=meaning-hebrew` uses MiqraBERT for Hebrew) gives hints, never mixed with exact search results.
+- Corpus import options:
+  ```sh
+  ./folio import republic.xml
+  ./folio import corpus/ --language=la --licence=CC-BY-4.0 --prefix=thomas-
+  ./folio import corpus.zip --manifest=titles.csv
+  ./folio import pairs.csv
+  ./folio import collation.xlsx --base=M
+  ```
+  Manifest column `file` plus optional `id`, `title`, `author`, `edition`, `language`, `licence`, `attribution`, `source`; TEI supports `--entities=table.ent`; TUSTEP supports exchange format (`#UMWANDLE, …, MODUS=TX`), UTF-8 exports, `--codes=table.txt`, `@F+ … @F-`, and `--footnotes=notes.tf`; SWORD supports `.zip` or `~/.sword` (excluding locked modules); PDF files should be converted to Word or text first.
+- Translation, alignment, and layout-preserving Word export:
+  ```sh
+  ./folio get munqidh quran arabic-german
+  ./folio translate quran 1 --to=de
+  ./folio translate-text munqidh --to=de --model=claude,arabic-german \
+    --glossary=@words.txt --wishes='Technical terms in brackets'
+  ./folio translate-text munqidh --to=de --model=claude --redo=doubtful
+  ./folio check munqidh munqidh-de-machine
+  ./folio get links links-ugarit
+  ./folio align tlg0059.tlg003.perseus-grc2 tlg0059.tlg003.perseus-eng2 --model=links
+  ./folio align tlg0059.tlg012.plato-grc philosophy-translations.schleiermacher-1-1
+  ./folio export munqidh --with=munqidh-de-machine --into=essay.docx --out=essay-de.docx
+  ./folio export munqidh --with=munqidh-de-machine --by=sentences --out=munqidh.tmx
+  ```
+  Providers with own keys: OpenAI, Anthropic, Google, Mistral, Groq, Cerebras, OpenRouter, Together, Nebius, Scaleway, Poe, DeepL, LibreTranslate, and OpenAI-compatible servers; keyless options: MyMemory and Lingva. Doubts flag missing numbers, untranslated source words, repetition, length outliers, wrong script, glossary misses, and semantic drift.
+- Analysis, NER, local inspection, Crisp Arud, and CrispNLP setup:
+  ```sh
+  ./folio get vulgata words-la && ./folio analyse vulgata
+  ./folio get ubs-greek && ./folio meanings sblgnt && ./folio search sblgnt 'domain:trust'
+  ./folio get names-grc && ./folio analyse republic --model=names-grc && ./folio names republic --kind=place
+  ./folio inspect ar 'وَالْكِتَابُ' --json
+  ./folio inspect grc 'μῆνιν ἄειδε θεὰ Πηληϊάδεω Ἀχιλῆος'
+  ./folio inspect la 'Arma virumque cano Troiae qui primus ab oris' --mixed=yes
+  ./folio metre BOOK REF --mixed=yes
+  ./folio word BOOK REF --readings=classical
+  ```
+  - **Crisp Arud:** Build `arud/scan.cpp` in [`crisp-diacritics`](https://github.com/CrispStrobe/crisp-diacritics) with `bash arud/build.sh`, export `CRISP_ARUD_EXECUTABLE="$PWD/build/arud/crisp-arud"`, and pipe `#`- or triple-space-separated vowelled verses (up to 64 KiB) to `./folio arud` (returns JSONL with `exact`, `matches`, `review`, `needs_vowels`, `separator`).
+  - **CrispNLP:** Bundle with `JOBS=1 nice -n 19 sh native/build.sh nlp macos` (append `'-DCMAKE_OSX_ARCHITECTURES=arm64;x86_64' -DCMAKE_OSX_DEPLOYMENT_TARGET=12.0` for universal macOS; reuse checkout via `CRISPNLP_SOURCE`), or build standalone `crisp-ar` from [CrispEmbed `tools/arabic_nlp`](https://github.com/CrispStrobe/CrispEmbed/tree/feature/crisp-arabic/tools/nlp) and set `CRISPNLP_EXECUTABLE`. CLI usage: `folio get nlp-ar-v3-continued nlp-grc-v3-expanded nlp-he-v3-distilled nlp-fa-v3-distilled nlp-la-v3-distilled`, pipe ≤ 64 KiB UTF-8 text to `folio nlp <ar|grc|he|fa|la>` (add `--without-vowels` for vocalized Arabic, `CRISPNLP_REFINED=0` for original models, or `nlp-ar-v3-tafsir-encoder` / `folio nlp ar-tafsir-encoder` for Qurʾanic Arabic).
+
+### Points, accents, and Arabic CAMeL Morph / Pages staging
+
+- Vocalization & mark-transfer recipes:
+  ```sh
+  ./folio get wlc && ./folio marks 'בראשית ברא אלהים'
+  ./folio get marks-older-hebrew-rules && ./folio marks --model=mishnah 'רבי אינו הלל'
+  ./folio marks --accents=yes 'בראשית ברא אלהים את השמים'
+  ./folio marks --case-endings=no 'ذهب الرجل إلى السوق'
+  ./folio add-marks <text> && ./folio export <text> --marks=yes --out=marked.docx
+  ./folio correct <scan> --from=<text>,<text>
+  ./folio expand <old Latin print> --from=all
+  ./folio get marks-arabic marks-hebrew marks-older-hebrew-rules marks-rabbinic-hebrew marks-greek marks-tashkeel
+  ./folio marks --model=marks-tashkeel --json 'ذهب الرجل إلى السوق'
+  ```
+  - **CrispTashkeel:** Experimental Q8_0 model (3,081,536 bytes, CC BY 4.0, trained on al-Mawardi ClArTTS and al-Kulayni Thaqalayn); opt-in per run; outputs `uncalibrated: true` without `share`.
+  - Recommended Hebrew reference packs for rabbinic pointing: `mishnah`, `sefaria-vocalized.sefer-hachinukh`, `bible-commentaries.or-hachaim`, *Sefer HaAggadah* (`ben-yehuda-pointed.pby-19690`, `pby-20104`, `pby-21166`, `pby-20266`, `pby-23825`, `pby-22661`), and Bible commentaries (`rashi`, `ramban`, `sforno`, `kli-yakar`, `or-hachaim`, `bahya-genesis`).
+  - Zero-download Arabic shaping fonts by ieasybooks: [Tashkeel Kitab](https://github.com/ieasybooks/tashkeel-kitab) and [Poetry Kitab](https://github.com/ieasybooks/poetry-kitab).
+- Offline CAMeL Morph pre-ranking and noncommercial Pages staging:
+  ```sh
+  dart run packages/folio_tools/tool/arabic_camel.dart \
+    /path/to/crispembed-ar-morph /path/to/database/manifest.json \
+    /path/to/model/manifest.json munqidh.folio munqidh-with-candidates.folio --classical
+  dart run packages/folio_tools/tool/munqidh_readings.dart \
+    munqidh-with-candidates.folio build/arabic/munqidh.folio
+  python3 tool/stage_arabic.py
+  ```
+  Requires CrispEmbed commit `488a42a4` or later for `--classical`; `stage_arabic.py` checks the six IDs, credits, and licences and writes SHA-256 digests to `readings/v1/manifest.json` before `tool/deploy_web.sh`.
+
+### Checking parallel search
+
+Reproducible comparison across `sblgnt`, `lxx-brenton`, and `vulgata` (see [reading benchmarks](READING_BENCHMARKS.md)):
+
+```sh
+cd packages/folio_tools
+dart run tool/benchmark_parallels.dart tool/parallel_cases.tsv > results.jsonl
+python3 ../../tool/review_parallels.py < results.jsonl > review.json
+```
+
+- Modes (`folio parallels --mode=…` / MCP `find_parallel_passages`): `auto` (lemmas when available, fallback to ≥5-token continuous phrases with an uncommon word, 6–16-token reordered quotations at ≥80% agreement and ≥5 distinct keys, and possible single-ending Latin inflection near an uncommon word), `exact`, `spelling`, `lemma`.
+- Starter cases (`parallel_cases.tsv`, 10 pairs), transfer cases (`parallel_transfer.tsv`, 16 pairs), Latin cases (`parallel_latin.tsv` and `parallel_letters.tsv`, 12 Vulgate checks each), and optional Augustine check (`parallel_augustine.tsv`, *Confessions* 8.12.29–30). Precision divides known hits by 10 (max 0.1 for one known target); use recall and reciprocal rank alongside control-hit flags.
+- Word-usage profiling: from `packages/folio_tools`, run `dart run tool/profile_usage.dart wlc 0` or `dart run tool/profile_usage.dart sblgnt 0 lxx-brenton` (JSON reports first-call + seven warm timings in μs, neighbour counts, per-book lookup time, OS/Dart version, edition metadata, and peak RSS).
+
+### Hexameter benchmark archive and references
+
+Reproducible fixtures (no downloaded packs required; 21 Latin hexameters + 6 prose controls; 17 manually divided Greek lines from *Iliad*, *Odyssey*, and *Hymn to Hermes*):
+
+```sh
+cd packages/folio_tools
+dart test test/benchmark_metre_test.dart
+dart run tool/benchmark_metre.dart
+```
+
+Archived evaluation milestones summarized in [HEXAMETER.md](HEXAMETER.md):
+- Additional 2,895 Latin verses: 2,731 exact foot patterns (2,669 mixed); 4,020 Greek verses: 3,933 exact (3,886 mixed); revised filter raised Greek exact recall from 94.23% to 96.67% and cut suggestions in 84,015 narrative windows from 3.39% to 1.46%.
+- Earlier audit on 3,454 Latin and 713 Greek lines: 3,285 and 699 exact foot patterns; full pause found on 578/593 marked Latin lines and 10/11 printed examples.
+- 32,827 annotated Latin lines: 31,254 exact scans (up from 31,247); 18,037 prose windows from 1–2 Kings: 384 accepted (2.13%, down from 406 / 2.25%).
+- Six-author passage experiment: offline model recovered 24 correct scans and added 7 wrong suggestions when supplementing mixed mode (defaults unchanged).
+- 4,361-verse frequency tie-break trial: lost 7 exact Latin readings and gained 1 Greek reading (original ranking retained).
+- Updated Latin quantity hints across 38,305 verses: +27 ordinary and +29 mixed exact scans with zero regressions.
+- Optional learned dictionary on 10,459 verses: raised mixed exact scans from 9,903 to 10,029; experimental mixed screen removed 98/3,320 prose matches across 155,761 windows with zero new false positives; guarded dictionary on 4,560 verses gained 55 exact mixed readings with zero losses.
+- External references: [Michigan Homer exhibit](https://apps.lib.umich.edu/online-exhibits/exhibits/show/translating-homer--from-papyri/translating/listening-to-homer), [Dickinson metre handout](https://dcc.dickinson.edu/sites/default/files/The%20Dactylic%20Hexameter-%20Greek_0.pdf), [Homer reading notes](https://jeffapierson.com/journal_tools/languages/78-classical-greek/21-readings.html).

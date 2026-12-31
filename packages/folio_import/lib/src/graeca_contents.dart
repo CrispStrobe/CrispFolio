@@ -28,7 +28,7 @@ Map<String, List<WorkWithin>> worksInGraeca(Iterable<({String id, String? editio
       final work = WorkWithin(
         author: author,
         title: title,
-        place: 'PG $volume, $column',
+        place: 'PG ${'$volume'.split('.').first}, $column',
         translator: rest.firstOrNull,
         language: 'grc',
       );
@@ -48,8 +48,9 @@ final _column = RegExp(r'^PG \d+(?:\.\d)?, (\d+)');
 
 /// The main works of the volumes: the column, the author, the title, and who translated it where the volume says so.
 /// The titles are those of Migne, the authors are spelled as in the other collections, and the translators, whom Migne
-/// calls `Franciscus Turrianus` or `Petrus Possinus`, as in their own languages.
-const _contents = {
+/// calls `Franciscus Turrianus` or `Petrus Possinus`, as in their own languages. A volume is a number, or with its part
+/// a text.
+const _contents = <Object, String>{
   10: '''
 51 | Julius Africanus | Epistolae et Chronographia
 583 | Hippolytus | Fragmenta in Vetus et Novum Testamentum
@@ -65,6 +66,11 @@ const _contents = {
 143 | Origen | Hexapla''',
   16: '''
 11 | Origen | Hexapla''',
+  '16.2': '''
+1279 | Origen | Hexapla''',
+  '16.3': '''
+2400 | Origen | Hexapla
+3009 | Hippolytus | Refutatio Omnium Haeresium (= Philosophumena)''',
   18: '''
 27 | Methodius | Symposium Sive Convivium Decem Virginum
 239 | Methodius | De Libero Arbitrio

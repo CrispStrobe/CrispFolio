@@ -108,7 +108,9 @@ final _shownCodes = {
     for (final e in names.entries) _withoutMarks(_nameKey(e.value)): e.key,
 };
 
-String _nameKey(String name) => compose(name.replaceAll(RegExp(r'[\s.]'), '').toLowerCase());
+final _nameKeyStrip = RegExp(r'[\s.]');
+
+String _nameKey(String name) => compose(name.replaceAll(_nameKeyStrip, '').toLowerCase());
 
 String _withoutMarks(String s) => String.fromCharCodes(decompose(s).where((r) => !isMark(r)));
 
@@ -124,6 +126,8 @@ final _biblical = RegExp(
 );
 
 final _secondEsdras = RegExp(r'^2\s*\.?\s*Esd(ras|r)?$', caseSensitive: false);
+
+final _refSep = RegExp(r'[\s,:.]+');
 
 /// Turns what a reader writes into the form packs use: `Mk 1,1`, `Mark 1:1`
 /// and `MRK.1.1` all give `MRK.1.1`. In other systems spaces, commas and
@@ -143,7 +147,7 @@ String normaliseRef(String ref, String system) {
     final book = m == null ? null : bookCode(m[1]!);
     if (book != null) return [book, ?m![2], ?m[3]].join('.');
   }
-  return ref.replaceAll('§', '').trim().replaceAll(RegExp(r'[\s,:.]+'), '.');
+  return ref.replaceAll('§', '').trim().replaceAll(_refSep, '.');
 }
 
 const _beyondHebrewBible = {
@@ -157,12 +161,20 @@ final _numbered = [
     if (!_beyondHebrewBible.contains(code)) code,
 ];
 
+final Map<String, int> _bookNumber = {
+  for (var i = 0; i < _numbered.length; i++) _numbered[i]: i + 1,
+};
+
 /// `43001018` for `JHN.1.18`. Null outside the 66 numbered books.
 int? verseCode(String ref) {
-  final parts = ref.split('.');
-  final book = _numbered.indexOf(parts.first) + 1;
-  if (book == 0 || parts.length != 3) return null;
-  final chapter = int.tryParse(parts[1]), verse = int.tryParse(parts[2]);
+  final dot1 = ref.indexOf('.');
+  if (dot1 <= 0) return null;
+  final book = _bookNumber[ref.substring(0, dot1)];
+  if (book == null) return null;
+  final dot2 = ref.indexOf('.', dot1 + 1);
+  if (dot2 < 0 || ref.indexOf('.', dot2 + 1) >= 0) return null;
+  final chapter = int.tryParse(ref.substring(dot1 + 1, dot2));
+  final verse = int.tryParse(ref.substring(dot2 + 1));
   return chapter == null || verse == null ? null : book * 1000000 + chapter * 1000 + verse;
 }
 
@@ -463,36 +475,43 @@ final _shownHeading = RegExp(
 /// not a heading.
 String? headingOf(String ref) => _shownHeading.firstMatch(ref.trim())?[1];
 
+final _headTail = RegExp(r'\.?\bhead\d*$');
+
 /// A reference for readers: `John 1:1` for `JHN.1.1`, `John 1:1–18` for a
 /// range, in German `Johannes 1,1–18`, in French `Jean 1,1–18`. Other systems
 /// keep their numbers; headings are named as such.
 String displayRef(String ref, String system, {String language = 'en'}) {
   if (!const {'bible', 'commentary', 'crossrefs'}.contains(system)) {
+    if (!ref.contains('head')) return ref;
     final heading = switch (language) {
       'de' => 'Überschrift',
       'fr' => 'titre',
       _ => 'heading',
     };
-    return ref.replaceAllMapped(
-      RegExp(r'\.?\bhead\d*$'),
-      (m) => '${m.start == 0 ? '' : ', '}$heading',
-    );
+    return ref.replaceAllMapped(_headTail, (m) => '${m.start == 0 ? '' : ', '}$heading');
   }
   final colon = language == 'de' || language == 'fr' ? ',' : ':';
-  String one(String r) {
-    final parts = r.split('.');
-    return [
-      bookName(parts.first, language: language),
-      if (parts.length > 1) parts.skip(1).join(colon),
-    ].join(' ');
+  if (!ref.contains('-')) {
+    final dot1 = ref.indexOf('.');
+    if (dot1 < 0) return bookName(ref, language: language);
+    final book = bookName(ref.substring(0, dot1), language: language);
+    final dot2 = ref.indexOf('.', dot1 + 1);
+    if (dot2 < 0) return '$book ${ref.substring(dot1 + 1)}';
+    final dot3 = ref.indexOf('.', dot2 + 1);
+    if (dot3 < 0) {
+      return '$book ${ref.substring(dot1 + 1, dot2)}$colon${ref.substring(dot2 + 1)}';
+    }
   }
+  String formatParts(List<String> parts) => parts.length == 1
+      ? bookName(parts.first, language: language)
+      : '${bookName(parts.first, language: language)} ${parts.skip(1).join(colon)}';
 
   final ends = ref.split('-');
-  if (ends.length != 2) return one(ref);
+  if (ends.length != 2) return formatParts(ref.split('.'));
   final from = ends[0].split('.'), to = ends[1].split('.');
   var shared = 0;
   while (shared < to.length - 1 && shared < from.length && from[shared] == to[shared]) {
     shared++;
   }
-  return '${one(ends[0])}–${shared == 0 ? one(ends[1]) : to.skip(shared).join(colon)}';
+  return '${formatParts(from)}–${shared == 0 ? formatParts(to) : to.skip(shared).join(colon)}';
 }

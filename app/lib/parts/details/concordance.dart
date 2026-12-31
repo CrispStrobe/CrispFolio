@@ -3,7 +3,18 @@ part of '../details.dart';
 /// The summary needs only a handful of examples. Materialise all hits only
 /// when this route opens, then filter without scanning the edition again.
 class _Concordance extends StatefulWidget {
-  const _Concordance(this.pack, this.target, this.byForm, this.token, this.parallel, {this.arabic});
+  const _Concordance(
+    this.pack,
+    this.target,
+    this.byForm,
+    this.token,
+    this.parallel, {
+    this.arabic,
+    this.candidates,
+    this.multipleLemmas = false,
+  });
+  final WordStudy? candidates;
+  final bool multipleLemmas;
   final ({ArabicKey key, String label, bool estimated, List<StudySample> hits})? arabic;
   final Pack pack;
   final String target;
@@ -16,12 +27,9 @@ class _Concordance extends StatefulWidget {
 
 class _ConcordanceState extends State<_Concordance> {
   late final pack = widget.pack;
-  late final study = studyWord(
-    pack,
-    widget.target,
-    byForm: widget.byForm,
-    maxSamples: pack.tokenCount,
-  );
+  late final study =
+      widget.candidates ??
+      studyWord(pack, widget.target, byForm: widget.byForm, maxSamples: pack.tokenCount);
   late final samples = widget.arabic?.hits ?? study.samples;
   late final anchor = samples.where((h) => h.token == widget.token).firstOrNull;
   bool ranked = true, form = false, morph = false;
@@ -82,10 +90,12 @@ class _ConcordanceState extends State<_Concordance> {
                   : study.byStrong
                   ? 'strong'
                   : 'lemma',
+            if (widget.candidates != null) ...{'method': 'latinReadings', 'estimated': true},
             'anchor': widget.token,
             'ranked': ranked,
             'total': samples.length,
             'filters': {
+              if (widget.candidates != null) 'multipleLemmas': widget.multipleLemmas,
               if (section != null) 'section': section,
               if (form) 'form': anchor!.form,
               if (morph) 'morph': anchor!.morph,
@@ -101,113 +111,161 @@ class _ConcordanceState extends State<_Concordance> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(widget.arabic?.label ?? study.target),
-      actions: [
-        IconButton(
-          tooltip: tr('Export concordance (JSON)'),
-          icon: const Icon(Icons.save_alt),
-          onPressed: _export,
-        ),
-      ],
-    ),
-    body: SafeArea(
-      child: ListView.builder(
-        key: ValueKey((ranked, section, form, morph)),
-        padding: const EdgeInsets.all(16),
-        itemCount: hits.length + 1,
-        itemBuilder: (context, i) {
-          if (i == 0) {
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(pack.info.shownTitle, style: Theme.of(context).textTheme.titleMedium),
-                if (widget.arabic?.estimated ?? false) Text(tr('Found by a program, not checked')),
-                if (widget.arabic?.key == ArabicKey.possibleRoot)
-                  Message(
-                    tr(
-                      'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',
-                    ),
-                  ),
-                Text(tr('{0} of {1} occurrences', [grouped(hits.length), grouped(samples.length)])),
-                if (anchor case final a?)
-                  Wrap(
-                    spacing: 8,
-                    children: [
-                      _filter(tr('Rank by parsing and form'), ranked, (v) => ranked = v),
-                      _filter(
-                        isQuran(pack)
-                            ? suraOf(pack, pack.passageOf(a.token)).name
-                            : studySection(a.ref),
-                        section == studySection(a.ref),
-                        (v) => section = v ? studySection(a.ref) : null,
-                      ),
-                      _filter(a.form, form, (v) => form = v),
-                      if (a.morph.isNotEmpty) _filter(a.morph, morph, (v) => morph = v),
-                    ],
-                  ),
-                if (sections.length > 1 && (isQuran(pack) || pack.info.references == 'bible'))
-                  ChoiceMenu<String>(
-                    label: tr('Occurrences by section'),
-                    value: section ?? '',
-                    options: [
-                      ('', isQuran(pack) ? tr('All suras') : tr('All books')),
-                      for (final e in sections.entries)
-                        (e.key, '${_sectionTitle(e.key)} · ${grouped(e.value)}'),
-                    ],
-                    onChanged: (v) => setState(() {
-                      section = v.isEmpty ? null : v;
-                      hits = _filtered();
-                    }),
-                  ),
-                const Divider(),
-              ],
-            );
-          }
-          final hit = hits[i - 1], t = hit.token, p = pack.passageOf(t);
-          final start = math.max(pack.start(p), t - 5), end = math.min(pack.end(p), t + 6);
-          final analysis = explainMorphology(hit.morph, pack.info.language);
-          final address = pack.layer('location')?.value(t);
-          final gaps = pack.layer('after')!;
-          String space(int at) => gaps.value(at).isEmpty ? '' : ' ';
-          return ListTile(
-            contentPadding: EdgeInsets.zero,
-            onTap: () => Navigator.pop(context, t),
-            title: Text(
-              [
-                shownRef(hit.ref, pack.info.references),
-                address ?? '#${t - pack.start(p) + 1}',
-                if (hit.morph.isNotEmpty) analysis == null ? hit.morph : trGrammar(analysis),
-              ].join(' · '),
+  Widget build(BuildContext context) {
+    final shelf = ShelfScope.of(context);
+    final besideId = shelf.beside[pack.info.id];
+    final besideLang = besideId == null ? null : shelf.packById(besideId)?.language;
+    final query = widget.arabic?.label ?? study.target;
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(query),
+        actions: [
+          IconButton(
+            tooltip: tr('Cross-edition concordance'),
+            icon: const Icon(Icons.compare_arrows),
+            onPressed: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => LibraryConcordancePage(
+                  sourceLanguage: pack.info.language,
+                  targetLanguage: besideLang == pack.info.language ? null : besideLang,
+                  initialQuery: query,
+                  autoSearch: true,
+                ),
+              ),
             ),
-            subtitle: Column(
-              crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [
-                Text.rich(
-                  TextSpan(
+          ),
+          IconButton(
+            tooltip: tr('Export concordance (JSON)'),
+            icon: const Icon(Icons.save_alt),
+            onPressed: _export,
+          ),
+        ],
+      ),
+      body: SafeArea(
+        child: ListView.builder(
+          key: ValueKey((ranked, section, form, morph)),
+          padding: const EdgeInsets.all(16),
+          itemCount: hits.length + 1,
+          itemBuilder: (context, i) {
+            if (i == 0) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (widget.candidates != null)
+                    Text(tr(widget.multipleLemmas ? 'Several possible lemmas' : 'Possible forms')),
+                  Row(
                     children: [
-                      if (start < t) TextSpan(text: '${pack.text(start, t)}${space(t - 1)}'),
-                      TextSpan(
-                        text: hit.form,
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Theme.of(context).colorScheme.primary,
+                      Expanded(
+                        child: Text(
+                          pack.info.shownTitle,
+                          style: Theme.of(context).textTheme.titleMedium,
                         ),
                       ),
-                      if (t + 1 < end) TextSpan(text: '${space(t)}${pack.text(t + 1, end)}'),
+                      if (widget.arabic?.estimated == true ||
+                          widget.arabic?.key == ArabicKey.possibleRoot)
+                        analysisInfo(
+                          context,
+                          [
+                            tr('Found by a program, not checked'),
+                            if (widget.arabic?.key == ArabicKey.possibleRoot)
+                              tr(
+                                'Root estimates often miss weak letters and attached particles. Check each occurrence against an annotated edition.',
+                              ),
+                          ].join('\n'),
+                        ),
                     ],
                   ),
-                  textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
-                  style: readingStyle(context, pack.info.language, 19),
-                ),
-                if (widget.parallel(t) case final line?)
-                  Text(line, textDirection: directionOf(line)),
-              ],
-            ),
-          );
-        },
+                  Text(
+                    tr('{0} of {1} occurrences', [grouped(hits.length), grouped(samples.length)]),
+                  ),
+                  if (anchor case final a?)
+                    Wrap(
+                      spacing: 8,
+                      children: [
+                        _filter(tr('Rank by parsing and form'), ranked, (v) => ranked = v),
+                        _filter(
+                          isQuran(pack)
+                              ? suraOf(pack, pack.passageOf(a.token)).name
+                              : studySection(a.ref),
+                          section == studySection(a.ref),
+                          (v) => section = v ? studySection(a.ref) : null,
+                        ),
+                        _filter(a.form, form, (v) => form = v),
+                        if (a.morph.isNotEmpty) _filter(a.morph, morph, (v) => morph = v),
+                      ],
+                    ),
+                  if (sections.length > 1 && (isQuran(pack) || pack.info.references == 'bible'))
+                    ChoiceMenu<String>(
+                      label: tr('Occurrences by section'),
+                      value: section ?? '',
+                      options: [
+                        ('', isQuran(pack) ? tr('All suras') : tr('All books')),
+                        for (final e in sections.entries)
+                          (e.key, '${_sectionTitle(e.key)} · ${grouped(e.value)}'),
+                      ],
+                      onChanged: (v) => setState(() {
+                        section = v.isEmpty ? null : v;
+                        hits = _filtered();
+                      }),
+                    ),
+                  const Divider(),
+                ],
+              );
+            }
+            final hit = hits[i - 1], t = hit.token, p = pack.passageOf(t);
+            final start = math.max(pack.start(p), t - 5), end = math.min(pack.end(p), t + 6);
+            final lang = pack.layer('lang')?.value(t) ?? '';
+            final analysis = readingGrammar(
+              lang.isEmpty ? pack.info.language : lang,
+              hit.pos,
+              hit.morph,
+            );
+            final latin = hit.morph.isEmpty ? _latinPreview(pack, t) : null;
+            final address = pack.layer('location')?.value(t);
+            final gaps = pack.layer('after')!;
+            String space(int at) => gaps.value(at).isEmpty ? '' : ' ';
+            return ListTile(
+              contentPadding: EdgeInsets.zero,
+              onTap: () => Navigator.pop(context, t),
+              trailing: latin == null
+                  ? null
+                  : analysisInfo(context, tr('Suggested analyses for this form')),
+              title: Text(
+                [
+                  shownRef(hit.ref, pack.info.references),
+                  address ?? '#${t - pack.start(p) + 1}',
+                  if (analysis.isNotEmpty && latin == null) analysis,
+                  ?latin,
+                ].join(' · '),
+              ),
+              subtitle: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text.rich(
+                    TextSpan(
+                      children: [
+                        if (start < t) TextSpan(text: '${pack.text(start, t)}${space(t - 1)}'),
+                        TextSpan(
+                          text: hit.form,
+                          style: TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Theme.of(context).colorScheme.primary,
+                          ),
+                        ),
+                        if (t + 1 < end) TextSpan(text: '${space(t)}${pack.text(t + 1, end)}'),
+                      ],
+                    ),
+                    textDirection: pack.info.rightToLeft ? TextDirection.rtl : TextDirection.ltr,
+                    style: readingStyle(context, pack.info.language, 19),
+                  ),
+                  if (widget.parallel(t) case final line?)
+                    Text(line, textDirection: directionOf(line)),
+                ],
+              ),
+            );
+          },
+        ),
       ),
-    ),
-  );
+    );
+  }
 }

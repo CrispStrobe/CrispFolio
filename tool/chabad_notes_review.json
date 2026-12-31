@@ -1,0 +1,33 @@
+{
+  "revision": "bdd41bee91d99e293513756e0c30d2c066986d3b",
+  "pairs": [
+    {
+      "title": "Likkutei Torah",
+      "skipped": [],
+      "counts": {
+        "short": 3597,
+        "ambiguous": 2533,
+        "unmatched": 3387,
+        "missing_or_abridged": 1890,
+        "order_or_isolation": 918,
+        "linked": 10144
+      },
+      "paragraphs": 3141,
+      "sha256": "601a17fb0b9258474521668090a800a3283b683690ca13192329eed285540d56"
+    },
+    {
+      "title": "Torah Ohr",
+      "skipped": [],
+      "counts": {
+        "short": 1112,
+        "missing_or_abridged": 1097,
+        "unmatched": 716,
+        "ambiguous": 675,
+        "order_or_isolation": 307,
+        "linked": 3732
+      },
+      "paragraphs": 1607,
+      "sha256": "1d9889ac45bc5518710ff52319e28d2bd8bdb670626da2aaa6e16ae099f00f3e"
+    }
+  ]
+}

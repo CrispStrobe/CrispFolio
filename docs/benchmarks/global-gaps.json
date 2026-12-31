@@ -1,0 +1,53 @@
+{
+  "selected": [
+    1.5,
+    0.0
+  ],
+  "grid": {
+    "(0.5, 0.0)": {
+      "correct": 859,
+      "wrong": 62
+    },
+    "(0.5, 0.25)": {
+      "correct": 896,
+      "wrong": 80
+    },
+    "(0.5, 0.5)": {
+      "correct": 910,
+      "wrong": 101
+    },
+    "(1.5, 0.0)": {
+      "correct": 912,
+      "wrong": 60
+    },
+    "(1.5, 0.25)": {
+      "correct": 945,
+      "wrong": 95
+    },
+    "(1.5, 0.5)": {
+      "correct": 948,
+      "wrong": 119
+    },
+    "(3.0, 0.0)": {
+      "correct": 920,
+      "wrong": 105
+    },
+    "(3.0, 0.25)": {
+      "correct": 941,
+      "wrong": 161
+    },
+    "(3.0, 0.5)": {
+      "correct": 942,
+      "wrong": 199
+    }
+  },
+  "astronomy": {
+    "gold": 1630,
+    "correct": 1141,
+    "wrong": 100,
+    "addedCorrect": 0,
+    "lostCorrect": 10,
+    "newWrong": 1,
+    "negativeWrong": 11
+  }
+}

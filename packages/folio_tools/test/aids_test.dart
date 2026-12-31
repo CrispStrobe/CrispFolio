@@ -71,9 +71,22 @@ void main() {
       'talmud-commentaries.rashi.berakhot',
       'talmud-commentaries.tosafot.berakhot',
       for (final who in ['ramban', 'ritva', 'agadot']) 'talmud-novellae.$who.berakhot',
+      for (final who in [
+        'shita',
+        'chokhmat-shlomo',
+        'halachot',
+        'penei-yehoshua',
+        'gilyon-hashas',
+        'eiger',
+        'rashash',
+      ])
+        'talmud-acharonim.$who.berakhot',
     ]);
     final hebrew = _info('hbo', 'bible');
-    expect(ids(hebrew, AidKind.dictionary), containsAll(['wikt-he', 'wikt-arc']));
+    expect(
+      ids(hebrew, AidKind.dictionary),
+      containsAll(['hebrew-strong', 'bdb', 'wikt-he', 'wikt-arc']),
+    );
     expect(ids(hebrew, AidKind.dictionary), isNot(contains('ubs-hebrew')));
     expect(ids(hebrew, AidKind.meanings), ['ubs-hebrew']);
     expect(ids(hebrew, AidKind.meanings, ['fr', 'en']), ['ubs-hebrew-fr']);
@@ -86,9 +99,18 @@ void main() {
     // The Bible needs fewer words than Homer.
     expect(
       ids(_info('grc'), AidKind.dictionary).take(3),
-      ['wikt-grc-de', 'abbott-smith', 'thayer-grc'],
+      ['wikt-grc-de', 'thayer-grc', 'autenrieth'],
     );
-    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(2), ['tbesg', 'lsj']);
+    expect(
+      ids(_info('grc'), AidKind.dictionary, ['en']),
+      containsAllInOrder(['lsj-full', 'wikt-grc', 'dodson-greek-lexicon']),
+    );
+    expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).take(4), [
+      'abbott-smith',
+      'tbesg',
+      'lsj',
+      'thayer-grc',
+    ]);
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(ids(_info('de'), AidKind.dictionary), containsAll(['wikt-de', 'odenet']));
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
@@ -259,6 +281,21 @@ void main() {
     ).pack.build();
     final parts = TextAnalysis(text, '').parts(3);
     expect(parts, [(0, 28), (28, 56), (56, 80)]);
+  });
+
+  test('edition model aliases preserve language boundaries', () {
+    for (final (tag, code) in [
+      ('deu-DE', 'de'),
+      ('FRa', 'fr'),
+      ('eng_GB', 'en'),
+      ('lat', 'la'),
+      ('heb', 'he'),
+    ]) {
+      expect(analysisFor(_info(tag)).map((m) => m.id), analysisFor(_info(code)).map((m) => m.id));
+      expect(analysisFor(_info(tag)), isNotEmpty);
+    }
+    expect(analysisFor(_info('el')), isEmpty);
+    expect(analysisFor(_info('arc')), isEmpty);
   });
 
   test('Hebrew is analysed by a model of another kind', () async {
@@ -562,5 +599,23 @@ void main() {
         emitsError(isA<UserError>().having((e) => e.message, 'message', contains('la is not'))),
       );
     });
+  });
+
+  test('aidsFor with kinds filter matches full aidsFor output', () {
+    final sblgnt = catalogue.firstWhere((e) => e.info().id == 'sblgnt').info();
+    final all = aidsFor(sblgnt, readers: const ['de', 'en']);
+    for (final subset in [
+      const {AidKind.dictionary},
+      const {AidKind.commentary, AidKind.crossReferences},
+      const {AidKind.translation, AidKind.machine},
+      const {AidKind.points, AidKind.analysis, AidKind.words},
+    ]) {
+      final filtered = aidsFor(sblgnt, readers: const ['de', 'en'], kinds: subset);
+      final expected = all.where((a) => subset.contains(a.kind)).toList();
+      expect(
+        [for (final a in filtered) (a.kind, a.id)],
+        [for (final a in expected) (a.kind, a.id)],
+      );
+    }
   });
 }

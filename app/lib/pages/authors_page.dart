@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/corpus.dart';
 import '../data/shelf.dart';
+import '../parts/catalogue_facets.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -109,21 +110,55 @@ class AuthorPage extends StatefulWidget {
   State<AuthorPage> createState() => _AuthorPageState();
 }
 
+typedef _IndexedWork = ({CorpusWork work, List<String> names});
+
 class _AuthorPageState extends State<AuthorPage> {
   String _query = '';
+  (AuthorGroup<CorpusText>, String, List<_IndexedWork>)? _indexCache;
+
+  List<_IndexedWork> _indexedWorks() {
+    final author = widget.author, language = appLanguage;
+    if (_indexCache case (final cachedAuthor, final cachedLanguage, final indexed)
+        when identical(cachedAuthor, author) && cachedLanguage == language) {
+      return indexed;
+    }
+    final indexed = [
+      for (final w in author.works)
+        (
+          work: w,
+          names: [
+            plainName(w.shownTitle),
+            ...allWorkSearchVariants(author.author, w.title),
+            ...allWorkSearchVariants(author.author, w.shownTitle),
+            for (final t in w.translators) plainName(t),
+            for (final t in w.variants) plainName(t.facts.title),
+          ],
+        ),
+    ];
+    _indexCache = (author, language, indexed);
+    return indexed;
+  }
 
   @override
   Widget build(BuildContext context) {
     final words = FolioWords.of(context), works = widget.author.works;
-    final query = plainName(_query);
-    final found = [
-      for (final w in works)
-        if (query.isEmpty ||
-            plainName(w.shownTitle).contains(query) ||
-            w.translators.any((t) => plainName(t).contains(query)) ||
-            w.variants.any((t) => plainName(t.facts.title).contains(query)))
-          w,
-    ];
+    final trimmedQuery = _query.trim();
+    final queryKeys = trimmedQuery.isEmpty
+        ? const <String>[]
+        : {
+            plainName(trimmedQuery),
+            fold(trimmedQuery, 'grc'),
+            fold(trimmedQuery, 'ar'),
+            fold(trimmedQuery, 'he'),
+            ...judaeoArabicSearchKeys(trimmedQuery),
+          }.where((k) => k.isNotEmpty).toList(growable: false);
+    final found = queryKeys.isEmpty
+        ? works
+        : [
+            for (final entry in _indexedWorks())
+              if (entry.names.any((n) => queryKeys.any(n.contains))) entry.work,
+          ];
+    final authorRecord = lookupScholarlyAuthor(widget.author.author);
     return Scaffold(
       appBar: AppBar(title: Text(shownAuthor(widget.author.author))),
       bottomNavigationBar: const StatusBar(),
@@ -139,6 +174,16 @@ class _AuthorPageState extends State<AuthorPage> {
                 : Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
+                      if (authorRecord != null)
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 12),
+                          child: _ScholarlyAuthorityStrip(
+                            canonicalId: authorRecord.id,
+                            floruit: authorRecord.floruit,
+                            variantsLabel: tr('Script variants'),
+                            variants: authorRecord.scriptVariants,
+                          ),
+                        ),
                       if (works.length > 12)
                         TextField(
                           onChanged: (text) => setState(() => _query = text),
@@ -168,24 +213,75 @@ class _AuthorPageState extends State<AuthorPage> {
 }
 
 /// A work in all its languages, editions and translations.
-class WorkPage extends StatelessWidget {
+class WorkPage extends StatefulWidget {
   const WorkPage(this.work, {super.key});
 
   final CorpusWork work;
 
   @override
+  State<WorkPage> createState() => _WorkPageState();
+}
+
+class _WorkPageState extends State<WorkPage> {
+  Shelf? _shelf;
+  CorpusWork? _work;
+  Future<List<(CorpusWork, CorpusText?)?>>? _related;
+  Future<Corpus<CorpusText>>? _corpus;
+
+  void _syncFutures(Shelf shelf) {
+    final work = widget.work;
+    if (identical(_shelf, shelf) && identical(_work, work)) return;
+    _shelf = shelf;
+    _work = work;
+    _related = work.relatedIds.isNotEmpty
+        ? Future.wait<(CorpusWork, CorpusText?)?>([
+            for (final id in work.relatedIds) knownText(shelf, id),
+          ])
+        : null;
+    _corpus = work.book != null ? corpusFor(shelf) : null;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
+    final work = widget.work;
+    _syncFutures(shelf);
+    final workRecord = lookupScholarlyWork(work.title, author: work.author);
+    final authorRecord = work.author.isEmpty ? null : lookupScholarlyAuthor(work.author);
     return PageFrame(
       title: work.shownTitle,
       children: [
         // The title of a Bible is its author already.
         if (work.author != work.title && work.author.isNotEmpty)
           Text(shownAuthor(work.author), style: Theme.of(context).textTheme.titleMedium),
+        if (workRecord != null) ...[
+          Padding(
+            padding: const EdgeInsets.only(top: 8, bottom: 4),
+            child: _ScholarlyAuthorityStrip(
+              canonicalId: workRecord.id,
+              floruit: authorRecord?.floruit ?? '',
+              variantsLabel: tr('Title variants'),
+              variants: workRecord.titleVariants,
+            ),
+          ),
+          if (ReceptionGraph().forWork(workRecord.id) case final links when links.isNotEmpty)
+            Padding(
+              padding: const EdgeInsets.only(top: 8, bottom: 8),
+              child: _ReceptionLinksSection(workId: workRecord.id, links: links),
+            ),
+        ],
+        CatalogueFacetEvidence(
+          catalogueEvidenceFor(
+            work.variants
+                .where((t) => t.licence.availableInCorpus(forStore: storeBuild || shelf.forStore))
+                .map((t) => t.info),
+            forStore: storeBuild || shelf.forStore,
+          ),
+        ),
         WorkTexts(work),
-        if (work.relatedIds.isNotEmpty)
-          FutureBuilder(
-            future: Future.wait([for (final id in work.relatedIds) knownText(shelf, id)]),
+        if (_related case final related?)
+          FutureBuilder<List<(CorpusWork, CorpusText?)?>>(
+            future: related,
             builder: (context, snapshot) {
               final texts = snapshot.data?.map((row) => row?.$2).whereType<CorpusText>().toList();
               if (texts == null || texts.isEmpty) return const SizedBox.shrink();
@@ -199,9 +295,9 @@ class WorkPage extends StatelessWidget {
             },
           ),
         // Whoever looks for a translation of Genesis finds it in a Bible.
-        if (work.book != null)
-          FutureBuilder(
-            future: corpusFor(shelf),
+        if (_corpus case final corpusFuture?)
+          FutureBuilder<Corpus<CorpusText>>(
+            future: corpusFuture,
             builder: (context, corpus) =>
                 switch (corpus.data?.authors.firstOrNull?.works.firstOrNull) {
                   final bible? when bible.title == bibleAuthor => Column(
@@ -215,6 +311,188 @@ class WorkPage extends StatelessWidget {
                 },
           ),
       ],
+    );
+  }
+}
+
+/// Compact canonical authority metadata and multilingual script/title variants (`SCH-04`).
+class _ScholarlyAuthorityStrip extends StatelessWidget {
+  const _ScholarlyAuthorityStrip({
+    required this.canonicalId,
+    required this.variantsLabel,
+    required this.variants,
+    this.floruit = '',
+  });
+
+  final String canonicalId;
+  final String floruit;
+  final String variantsLabel;
+  final Map<String, List<String>> variants;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 4,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                '${tr('Canonical ID')}: $canonicalId',
+                style: textTheme.labelMedium?.copyWith(
+                  color: scheme.onSurfaceVariant,
+                  fontFamily: 'monospace',
+                ),
+              ),
+              if (floruit.isNotEmpty)
+                Text(floruit, style: textTheme.bodySmall?.copyWith(color: scheme.onSurfaceVariant)),
+            ],
+          ),
+          if (variants.isNotEmpty) ...[
+            const SizedBox(height: 6),
+            Text(
+              variantsLabel,
+              style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+            ),
+            const SizedBox(height: 4),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final entry in variants.entries)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    decoration: BoxDecoration(
+                      color: scheme.surfaceContainerHighest.withValues(alpha: 0.7),
+                      borderRadius: BorderRadius.circular(6),
+                    ),
+                    child: Text(
+                      '${entry.key}: ${entry.value.join(', ')}',
+                      style: textTheme.bodySmall,
+                    ),
+                  ),
+              ],
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
+
+/// Reviewed, citable translation and reception links for a canonical work (`SCH-10`).
+class _ReceptionLinksSection extends StatelessWidget {
+  const _ReceptionLinksSection({required this.workId, required this.links});
+
+  final String workId;
+  final List<ReceptionLink> links;
+
+  String _relationLabel(ReceptionRelationKind relation) => switch (relation) {
+    ReceptionRelationKind.translation => tr('Translation'),
+    ReceptionRelationKind.commentary => tr('Commentary'),
+    ReceptionRelationKind.abridgement => tr('Abridgement'),
+    ReceptionRelationKind.quotation => tr('Quotation'),
+    ReceptionRelationKind.refutation => tr('Refutation'),
+    ReceptionRelationKind.reception => tr('Reception'),
+  };
+
+  String _statusLabel(ReceptionReviewStatus status) => switch (status) {
+    ReceptionReviewStatus.reviewed => tr('Reviewed'),
+    ReceptionReviewStatus.editorial => tr('Editorial'),
+    ReceptionReviewStatus.candidate => tr('Candidate'),
+  };
+
+  String _workLabel(String id) => lookupScholarlyWork(id)?.preferredTitle ?? id;
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final textTheme = Theme.of(context).textTheme;
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 10),
+      decoration: BoxDecoration(
+        color: scheme.surfaceContainerLow,
+        borderRadius: BorderRadius.circular(10),
+        border: Border.all(color: scheme.outlineVariant.withValues(alpha: 0.6)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            tr('Translation and reception'),
+            style: textTheme.labelLarge?.copyWith(color: scheme.primary),
+          ),
+          const SizedBox(height: 6),
+          for (final (idx, link) in links.indexed) ...[
+            if (idx > 0) const Divider(height: 14),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: scheme.secondaryContainer,
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  child: Text(
+                    _relationLabel(link.relation),
+                    style: textTheme.labelSmall?.copyWith(color: scheme.onSecondaryContainer),
+                  ),
+                ),
+                Text(
+                  _statusLabel(link.status),
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+                Text(
+                  '${link.sourceLanguage} → ${link.targetLanguage}',
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+                if (link.agent.isNotEmpty)
+                  Text(
+                    link.date.isEmpty ? link.agent : '${link.agent} (${link.date})',
+                    style: textTheme.bodySmall,
+                  ),
+              ],
+            ),
+            if (link.sourceWorkId != link.targetWorkId)
+              Padding(
+                padding: const EdgeInsets.only(top: 3),
+                child: Text(
+                  link.sourceWorkId == workId
+                      ? '→ ${_workLabel(link.targetWorkId)}'
+                      : '← ${_workLabel(link.sourceWorkId)}',
+                  style: textTheme.bodyMedium,
+                ),
+              ),
+            if (link.evidence.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(link.evidence, style: textTheme.bodySmall),
+              ),
+            if (link.citation.isNotEmpty)
+              Padding(
+                padding: const EdgeInsets.only(top: 2),
+                child: Text(
+                  link.citation,
+                  style: textTheme.labelSmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ),
+          ],
+        ],
+      ),
     );
   }
 }

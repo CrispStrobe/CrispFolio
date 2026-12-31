@@ -1,0 +1,284 @@
+{
+ "closedRanges": 2503,
+ "editionControls": {
+  "positive": 9,
+  "rejectedWrong": 674
+ },
+ "exactDiscoveries": [
+  {
+   "edRef": "#Burnett",
+   "markers": 467,
+   "source": "alcorpus-albu-intro-her.la",
+   "targets": [
+    "alcorpus-albu-intro.ar"
+   ]
+  },
+  {
+   "edRef": "#Burnett",
+   "markers": 1541,
+   "source": "alcorpus-albu-intro-js.la",
+   "targets": [
+    "alcorpus-albu-intro.ar"
+   ]
+  },
+  {
+   "edRef": "#Théry",
+   "markers": 59,
+   "source": "alcorpus-alex-sens.ar",
+   "targets": [
+    "alcorpus-alex-sens.la"
+   ]
+  },
+  {
+   "edRef": "#ar",
+   "markers": 69,
+   "source": "alcorpus-aver-mcint.la",
+   "targets": [
+    "alcorpus-aver-mcint.ar"
+   ]
+  },
+  {
+   "edRef": "#ar",
+   "markers": 269,
+   "source": "alcorpus-avic-an.la",
+   "targets": [
+    "alcorpus-avic-an.ar"
+   ]
+  },
+  {
+   "edRef": "#ara",
+   "markers": 39,
+   "source": "alcorpus-fara-int.la",
+   "targets": [
+    "alcorpus-fara-int.ar"
+   ]
+  },
+  {
+   "edRef": "#ar",
+   "markers": 129,
+   "source": "alcorpus-fara-scien-gc.la",
+   "targets": [
+    "alcorpus-fara-scien.ar"
+   ]
+  }
+ ],
+ "inputManifestSha256": "eda3ff2d4ed5984a066fbcd99cbfda4bac2b2a45d5585a3e83f671fe2c8db08c",
+ "languageCounts": {
+  "ar": 53,
+  "la": 156
+ },
+ "licence": "CC-BY-SA-4.0",
+ "revision": "367369bf22532f512d5437ff9c759f08babc27b6",
+ "schema": "alcorpus-citation-corpus-audit-v1",
+ "schemes": [
+  {
+   "bibliography": {
+    "citingBibliography": "Alexander of Aphrodisias, De sensu et sensato, in: Gabriel Théry, Autour du décret de 1210: II. Alexandre d’Aphrodise (Kain, 1926), pp. 86–91.",
+    "edRef": "#Théry",
+    "targetBibliography": "Alexander of Aphrodisias, De sensu et sensato, in: Gabriel Théry, Autour du décret de 1210: II. Alexandre d’Aphrodise (Kain, 1926), pp. 86–91."
+   },
+   "closedRanges": 58,
+   "edRef": "#Théry",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 155
+   },
+   "source": "alcorpus-alex-sens.ar",
+   "sourceBoundaryCount": 59,
+   "sourceUnit": "section",
+   "target": "alcorpus-alex-sens.la",
+   "targetBoundaryCount": 226,
+   "targetKind": "page-line",
+   "withheldIntervals": 0,
+   "withheldReasons": {}
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "al-Fārābī (Alfarabi), Risāla fī l-ʿAql, ed. Maurice Bouyges (Beirut, 1938).",
+    "edRef": "#ara",
+    "targetBibliography": "al-Fārābī (Alfarabi), Risāla fī l-ʿAql, ed. Maurice Bouyges (Beirut, 1938)."
+   },
+   "closedRanges": 30,
+   "edRef": "#ara",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-fara-int.la",
+   "sourceBoundaryCount": 39,
+   "sourceUnit": "paragraph",
+   "target": "alcorpus-fara-int.ar",
+   "targetBoundaryCount": 62,
+   "targetKind": "paragraph",
+   "withheldIntervals": 8,
+   "withheldReasons": {
+    "ambiguous-or-nonconsecutive-target-range": 1,
+    "unresolved-or-duplicate-boundary": 7
+   }
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Ibn Sīnā (Avicenna), al-Šifāʾ: al-Manṭiq: 1 – al-Madḫal, ed. Ibrahim Madkour (Cairo, 1952), pp. 1–4.",
+    "edRef": "#Madkour",
+    "targetBibliography": "al-Ǧūzǧānī, Fī Ṣadrihī kalām li-Abī ʿUbayd, in: Ibn Sīnā (Avicenna), al-Šifāʾ: al-Manṭiq: 1 – al-Madḫal, ed. Ibrahim Madkour et al. (Cairo, 1952), pp. 1–4."
+   },
+   "closedRanges": 5,
+   "edRef": "#Madkour",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-juzjani-prol.la",
+   "sourceBoundaryCount": 6,
+   "sourceUnit": "section",
+   "target": "alcorpus-juzjani-prol.ar",
+   "targetBoundaryCount": 71,
+   "targetKind": "page-line",
+   "withheldIntervals": 0,
+   "withheldReasons": {}
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Ibn Rušd (Averroes), In librum Aristotelis De interpretatione, ed. Mahmoud M. Qassem, Charles E. Butterworth and Ahmad ʿA. al-Maǧīd Harīdī (Cairo, 1981).",
+    "edRef": "#ar",
+    "targetBibliography": "Ibn Rušd (Averroes), In librum Aristotelis De interpretatione, ed. Mahmoud M. Qassem, Charles E. Butterworth and Ahmad ʿA. al-Maǧīd Harīdī (Cairo, 1981)."
+   },
+   "closedRanges": 68,
+   "edRef": "#ar",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-aver-mcint.la",
+   "sourceBoundaryCount": 69,
+   "sourceUnit": "page",
+   "target": "alcorpus-aver-mcint.ar",
+   "targetBoundaryCount": 69,
+   "targetKind": "page",
+   "withheldIntervals": 0,
+   "withheldReasons": {}
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Gerrit Bos, ‘Ibn al-Ǧazzār’s Risāla fī n-nisyān and Constantine’s Liber de oblivione’, in: Charles Burnett, Danielle Jacquart, eds, Constantine the African and ʿAlī ibn al-ʿAbbās al-Maǧūsī: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203–232, here pp. 226–232.",
+    "edRef": "#la",
+    "targetBibliography": "Gerrit Bos, ‘Ibn al-Ǧazzār’s Risāla fī n-nisyān and Constantine’s Liber de oblivione’, in: Charles Burnett and Danielle Jacquart, eds, Constantine the African and ʿAlī ibn al-ʿAbbās al-Maǧūsī: The Pantegni and Related Texts (Leiden/New York/Cologne, 1994), pp. 203–232, here pp. 226–232."
+   },
+   "closedRanges": 17,
+   "edRef": "#la",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 155
+   },
+   "source": "alcorpus-jazzar-obl.ar",
+   "sourceBoundaryCount": 18,
+   "sourceUnit": "paragraph",
+   "target": "alcorpus-jazzar-obl.la",
+   "targetBoundaryCount": 31,
+   "targetKind": "milestone-paragraph",
+   "withheldIntervals": 0,
+   "withheldReasons": {}
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Abū Maʿšar (Albumasar), The Great Introduction to Astrology, ed. and transl. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston, 2019).",
+    "edRef": "#Burnett",
+    "targetBibliography": "Abū Maʿšar (Albumasar), The Great Introduction to Astrology, ed. and transl. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston, 2019)."
+   },
+   "closedRanges": 421,
+   "edRef": "#Burnett",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-albu-intro-her.la",
+   "sourceBoundaryCount": 467,
+   "sourceUnit": "section",
+   "target": "alcorpus-albu-intro.ar",
+   "targetBoundaryCount": 1568,
+   "targetKind": "milestone-section",
+   "withheldIntervals": 45,
+   "withheldReasons": {
+    "ambiguous-or-nonmonotone-target-range": 3,
+    "unresolved-or-duplicate-boundary": 42
+   }
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Abū Maʿšar (Albumasar), The Great Introduction to Astrology, ed. and transl. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston, 2019).",
+    "edRef": "#Burnett",
+    "targetBibliography": "Abū Maʿšar (Albumasar), The Great Introduction to Astrology, ed. and transl. Keiji Yamamoto and Charles Burnett, vol. 1 (Leiden/Boston, 2019)."
+   },
+   "closedRanges": 1515,
+   "edRef": "#Burnett",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-albu-intro-js.la",
+   "sourceBoundaryCount": 1541,
+   "sourceUnit": "section",
+   "target": "alcorpus-albu-intro.ar",
+   "targetBoundaryCount": 1568,
+   "targetKind": "milestone-section",
+   "withheldIntervals": 25,
+   "withheldReasons": {
+    "unresolved-or-duplicate-boundary": 25
+   }
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "Ibn Sīnā (Avicenna), Avicenna’s De Anima (Arabic Text) Being the Psychological Part of Kitāb al-Shifāʾ, ed. Fazlur Rahman (London, 1959).",
+    "edRef": "#ar",
+    "targetBibliography": "Ibn Sīnā (Avicenna), Avicenna’s De Anima (Arabic Text) Being the Psychological Part of Kitāb al-Shifāʾ, ed. Fazlur Rahman (London, 1959)."
+   },
+   "closedRanges": 261,
+   "edRef": "#ar",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-avic-an.la",
+   "sourceBoundaryCount": 269,
+   "sourceUnit": "page",
+   "target": "alcorpus-avic-an.ar",
+   "targetBoundaryCount": 269,
+   "targetKind": "page",
+   "withheldIntervals": 7,
+   "withheldReasons": {
+    "unresolved-or-duplicate-boundary": 7
+   }
+  },
+  {
+   "bibliography": {
+    "citingBibliography": "al-Fārābī (Alfarabi), Iḥṣāʾ al-ʿulūm. La statistique des sciences, ed. Osman Amine (Cairo, 31968).",
+    "edRef": "#ar",
+    "targetBibliography": "al-Fārābī (Alfarabi), Iḥṣāʾ al-ʿulūm. La statistique des sciences, ed. Osman Amine (Cairo, 31968)."
+   },
+   "closedRanges": 128,
+   "edRef": "#ar",
+   "editionGate": {
+    "positive": 1,
+    "rejectedWrong": 52
+   },
+   "source": "alcorpus-fara-scien-gc.la",
+   "sourceBoundaryCount": 129,
+   "sourceUnit": "unnumbered",
+   "target": "alcorpus-fara-scien.ar",
+   "targetBoundaryCount": 1241,
+   "targetKind": "page-line",
+   "withheldIntervals": 0,
+   "withheldReasons": {}
+  }
+ ],
+ "scope": "Explicit cited ranges and exact edition-gate controls, not word alignment or natural omission gold.",
+ "sourceRegistrySha256": "fc3f982bcae847f603904dadca3c508cdce316e658135319b9cfd6333b4ea750",
+ "tier": "B",
+ "unresolvedReferenceCounts": {
+  "markers": 22073,
+  "references": 82
+ },
+ "verifiedBytes": 80540322,
+ "verifiedWitnesses": 209,
+ "withheldIntervals": 85
+}

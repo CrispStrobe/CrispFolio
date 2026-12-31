@@ -1,0 +1,301 @@
+{
+  "schema": "window-exact-edge-replay-v1",
+  "directionalReceiptSha256": "887d8486b08fdf4c4ea1fdcee1b7bc9480df4a9d15683d28f26ea55b349a6479",
+  "splitReceiptSha256": "fc38d22bb0168de4abfd77235bc99126577fca3f2c3ea997a23f35e22b6c590a",
+  "readerPromotion": false,
+  "bundles": [
+    {
+      "audit": {
+        "manifestSha256": "b36cc85ecc4ed14865daa0e9e20c3f60cc1088d7a128faf3311f15c07546bfe5",
+        "encodingSha256": "a5e11041b4fef318c2612eeb5708743a6b0d703020543b2169eaecf83ac59b05",
+        "vectorSha256": "5efdd7ef2b7fcf6e173226b43d24cd4e61fd00bdc17219575b02e9c24293723d",
+        "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+        "vectors": 1265,
+        "dimension": 384,
+        "truncated": 0,
+        "modelRepository": "cstr/multilingual-e5-small-GGUF",
+        "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+        "modelLicence": "MIT"
+      },
+      "panels": [
+        "Poet",
+        "Mem",
+        "aver-mcint",
+        "ugarit-grc-lat",
+        "Poet-eng",
+        "ugarit-grc-eng",
+        "Mem-vs-Poet-eng",
+        "Poet-eng-vs-Mem"
+      ],
+      "results": {
+        "directional_vs_baseline": {
+          "cases": 62,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 44,
+          "removedWrong": 27,
+          "violations": []
+        },
+        "raw_split_vs_baseline": {
+          "cases": 58,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 7,
+          "removedWrong": 0,
+          "violations": []
+        },
+        "hybrid_vs_baseline": {
+          "cases": 58,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 41,
+          "removedWrong": 0,
+          "violations": []
+        },
+        "hybrid_vs_raw": {
+          "cases": 58,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 34,
+          "removedWrong": 0,
+          "violations": []
+        }
+      }
+    },
+    {
+      "audit": {
+        "manifestSha256": "8554b713bce0d52599012fdb45d25258b84bf62d1f839bb70fc4828363605d62",
+        "encodingSha256": "78f6e54c608554670e7c2fccca09d9a2003544d7fb14b9ca4a4f8ed75d315dfc",
+        "vectorSha256": "93ee2cee859232b6668f39b80e4eeae65d93d9e0982c71fbb9c63820d29d3cd6",
+        "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+        "vectors": 111,
+        "dimension": 384,
+        "truncated": 0,
+        "modelRepository": "cstr/multilingual-e5-small-GGUF",
+        "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+        "modelLicence": "MIT"
+      },
+      "panels": [
+        "ugarit-new-grc-eng",
+        "ugarit-new-grc-lat"
+      ],
+      "results": {
+        "directional_vs_baseline": {
+          "cases": 20,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 1,
+          "removedWrong": 3,
+          "violations": []
+        }
+      }
+    },
+    {
+      "audit": {
+        "manifestSha256": "248badca6b7db521d4d547c55f00fb338dbfd20a972346cb470a4ece69aacf39",
+        "encodingSha256": "719eebe8cca0bcf191cdcf3c55efee6aefa19cc94b963db0f71cb57d072d3639",
+        "vectorSha256": "b0211beb0104ab5f14d44f3049b229fb0490c8bb36e6d965191e182691a50201",
+        "modelSha256": "0a34067a40f25d3149b36885faa62bee0e5284d0f9edc102acfc00e115d953e8",
+        "vectors": 963,
+        "dimension": 384,
+        "truncated": 0,
+        "modelRepository": "cstr/multilingual-e5-small-GGUF",
+        "modelRevision": "178420da727e544c2689e89b6648b205ad176eda",
+        "modelLicence": "MIT"
+      },
+      "panels": [
+        "DA",
+        "APr",
+        "APr-deu",
+        "DA-vs-APr",
+        "APr-vs-DA"
+      ],
+      "results": {
+        "directional_vs_baseline": {
+          "cases": 32,
+          "passed": false,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "addedCorrect": 20,
+          "removedWrong": 11,
+          "violations": [
+            {
+              "panel": "APr",
+              "scenario": "mixed",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    4,
+                    2
+                  ]
+                ],
+                "addedCorrect": [
+                  [
+                    0,
+                    1
+                  ]
+                ],
+                "removedWrong": [
+                  [
+                    0,
+                    2
+                  ]
+                ]
+              }
+            },
+            {
+              "panel": "APr-vs-DA",
+              "scenario": "cross-work",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    6,
+                    5
+                  ]
+                ],
+                "addedCorrect": [],
+                "removedWrong": []
+              }
+            }
+          ]
+        },
+        "raw_split_vs_baseline": {
+          "cases": 44,
+          "passed": true,
+          "lostCorrect": 0,
+          "newWrong": 0,
+          "addedCorrect": 13,
+          "removedWrong": 0,
+          "violations": []
+        },
+        "hybrid_vs_baseline": {
+          "cases": 44,
+          "passed": false,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "addedCorrect": 36,
+          "removedWrong": 0,
+          "violations": [
+            {
+              "panel": "DA",
+              "scenario": "targetOmissions",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    5,
+                    4
+                  ]
+                ],
+                "addedCorrect": [
+                  [
+                    1,
+                    0
+                  ],
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    7,
+                    5
+                  ]
+                ],
+                "removedWrong": []
+              }
+            },
+            {
+              "panel": "DA",
+              "scenario": "sourceOmissions",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "addedCorrect": [
+                  [
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    4
+                  ],
+                  [
+                    5,
+                    7
+                  ]
+                ],
+                "removedWrong": []
+              }
+            }
+          ]
+        },
+        "hybrid_vs_raw": {
+          "cases": 44,
+          "passed": false,
+          "lostCorrect": 0,
+          "newWrong": 2,
+          "addedCorrect": 23,
+          "removedWrong": 0,
+          "violations": [
+            {
+              "panel": "DA",
+              "scenario": "targetOmissions",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    5,
+                    4
+                  ]
+                ],
+                "addedCorrect": [
+                  [
+                    4,
+                    3
+                  ],
+                  [
+                    7,
+                    5
+                  ]
+                ],
+                "removedWrong": []
+              }
+            },
+            {
+              "panel": "DA",
+              "scenario": "sourceOmissions",
+              "edgeChanges": {
+                "lostCorrect": [],
+                "newWrong": [
+                  [
+                    0,
+                    0
+                  ]
+                ],
+                "addedCorrect": [
+                  [
+                    3,
+                    4
+                  ]
+                ],
+                "removedWrong": []
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

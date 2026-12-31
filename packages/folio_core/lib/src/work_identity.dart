@@ -10,6 +10,8 @@ import 'cited_places.dart';
 import 'facing_columns.dart';
 import 'pack.dart';
 import 'refs.dart';
+import 'vetera_sections.dart';
+import 'source_recensions.dart';
 import 'work_parts.dart';
 import 'work_titles.dart';
 
@@ -424,6 +426,7 @@ class Corpus<T> {
         final title = switch (id.split('.').first) {
           'tlg7000' => 'Epigrammata',
           'tlg0008' => 'Apud Athenaeum',
+          'phi1254' => 'Apud Gellium',
           _ => 'Fragmenta in catenis',
         };
         final key =
@@ -467,7 +470,9 @@ class Corpus<T> {
           author = known(part.author ?? '');
           key = _keyOf(
             (
-              id: '',
+              // The title alone tells a work of nobody known. Whoever lists what is in the
+              // volumes sees to it that the same title is the same work.
+              id: 'within:${plainName(title)}',
               author: author,
               title: title,
               language: part.language ?? 'grc',
@@ -695,6 +700,8 @@ const _numberOf = {
   'pg36.oratio-29': ('tlg2022', 'tlg009'), // the first speech on the Son
   'pg36.oratio-30': ('tlg2022', 'tlg010'), // the second
   'stoa0249a.stoa001.opp-lat1': ('stoa0249a', 'stoa004'), // Salvian, Ad ecclesiam
+  // Two other works have its title, too, in some of our sources.
+  'eebo.plutarch-apophthegmata-laconica': ('tlg0007', 'tlg082'),
 };
 
 final _greekNumber = RegExp(r'^(?:glaux|diorisis)\.(\d{4})-(\d{3})([a-z])?\b');
@@ -969,6 +976,8 @@ String workKeyOf(PackInfo info) => _keyOf(factsOf(info), authorGroupOf(info), _W
 /// return `false` so the reader never offers to align them against each other.
 bool isSameWork(PackInfo a, PackInfo b) {
   if (a.id == b.id) return true;
+  if (isSourceRecensionPair(a, b)) return sharesSourceRecension(a, b);
+  if (isVeteraSectionPair(a, b)) return sameVeteraWork(a, b);
   // A Bible holds each of its books.
   if (a.references == 'bible' && b.references == 'bible') return true;
   if (a.references != b.references) return false;
@@ -986,23 +995,64 @@ bool isSameWork(PackInfo a, PackInfo b) {
 
 /// Whether [commentary] explains [text] and counts as it does. What a commentary on a tractate
 /// of the Babylonian Talmud says on a line has the number of the line, and what one on the Mishnah
-/// or the Jerusalem Talmud says on a paragraph has the number of that. (A commentary on the Bible has [PackInfo.references]
+/// or the Jerusalem Talmud says on a paragraph has the number of that. A comment on the Shulchan
+/// Arukh or the Tur has the number of the section before its own. (A commentary on the Bible has [PackInfo.references]
 /// of its own, and explains every Bible.)
 bool explains(PackInfo commentary, PackInfo text) {
   if (basePackId(text.id) == 'mishnah') return _onMishnah.hasMatch(basePackId(commentary.id));
+  if (_onShulchanArukh.firstMatch(basePackId(commentary.id)) case final m?) {
+    final part = [
+      for (final (i, part) in _shulchanArukh.indexed)
+        if (m[i + 1] != null) part,
+    ].single;
+    return basePackId(text.id) == 'sefaria-classics.$part';
+  }
+  if (_onTur.firstMatch(basePackId(commentary.id)) case final m?) {
+    return basePackId(text.id) == 'hebrew-law.tur-${m[1]}';
+  }
+  if (_onMaimonides.firstMatch(basePackId(commentary.id)) case final m?) {
+    return basePackId(text.id) == 'mishneh-torah.${m[1]}';
+  }
   final other = _onJerusalem.firstMatch(basePackId(commentary.id))?[1];
   if (other != null) return basePackId(text.id) == 'sefaria.yerushalmi.$other';
   final tractate = _onTalmud.firstMatch(basePackId(commentary.id))?[1];
   return tractate != null && basePackId(text.id) == 'sefaria.bavli.$tractate';
 }
 
+final _onMaimonides = RegExp(r'^mishneh-torah-commentaries\.[a-z-]+\.([a-z]+)$');
+
 // Yachin and Boaz have numbers of their own.
 final _onMishnah = RegExp(r'^mishnah-commentaries\.(?!yachin$|boaz$)');
+
+const _shulchanArukh = ['orach-chayim', 'yoreh-deah', 'even-haezer', 'choshen-mishpat'];
+
+// Those whose places are known. Others only count their comments on a chapter.
+final _onShulchanArukh = RegExp(
+  '^hebrew-law\\.(?:'
+  '(biur-halacha|magen-avraham|mishnah-berurah|(?:ateret-zekenim|beer-hagolah|beur-hagra|'
+  'chatam-sofer|chok-yaakov|chokhmat-shlomo|eshel-avraham|levushei-serad|netiv-chayim|'
+  'rabbi-akiva-eiger|shaarei-teshuvah|turei-zahav|yad-ephraim)-on-shulchan-arukh-orach-chayim)|'
+  '((?:beer-hagolah|beur-hagra|chiddushei-hilkhot-niddah|kereti|mateh-yehonatan|'
+  'nekudot-hakesef|peleti|pitchei-teshuva|rabbi-akiva-eiger|siftei-kohen|torat-hashlamim|'
+  'turei-zahav|yad-avraham|yad-ephraim)-on-shulchan-arukh-yoreh-deah)|'
+  '(beit-shmuel|chelkat-mechokek|(?:beer-hagolah|beur-hagra|chokhmat-shlomo|pitchei-teshuva|'
+  'rabbi-akiva-eiger|turei-zahav)-on-shulchan-arukh-even-haezer)|'
+  '(urim-vetumim-.+|(?:beer-hagolah|beur-hagra|chatam-sofer|chokhmat-shlomo|'
+  'haggahot-imrei-barukh|kessef-hakodashim|ketzot-hachoshen|meirat-einayim|'
+  'netivot-hamishpat-beurim|netivot-hamishpat-hidushim|pitchei-teshuva|rabbi-akiva-eiger|'
+  'siftei-kohen)'
+  '-on-shulchan-arukh-choshen-mishpat))\$',
+);
+
+final _onTur = RegExp(
+  r'^hebrew-law\.(?:(?:bach|beit-yosef|drisha|prisha)-|darkhei-moshe-(?!choshen))'
+  r'(orach-chayim|yoreh-deah|even-haezer|choshen-mishpat)$',
+);
 
 final _onJerusalem = RegExp(r'^yerushalmi-commentaries\.[a-z-]+\.(.+)$');
 
 final _onTalmud = RegExp(
-  r'^talmud-(?:commentaries|novellae)\.[a-z]+\.(.+?)(?:-(?:first|second|third)-recension)?$',
+  r'^talmud-(?:commentaries|novellae|acharonim)\.[a-z-]+\.(.+?)(?:-(?:first|second|third)-recension)?$',
 );
 
 /// Whether [candidate] may be offered as a parallel text for [base] in the

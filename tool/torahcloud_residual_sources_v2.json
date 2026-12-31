@@ -1,0 +1,1533 @@
+{
+  "scope": "Exact Sefaria edition/author rights rediscovery; no unknown-licence source text fetched; Sefaria CC0 translations are sparse and unreviewed.",
+  "version_inventory": [
+    {
+      "title": "Menorat HaMaor",
+      "index": {
+        "title": "Menorat HaMaor",
+        "authors": [
+          "yisrael-ben-yosef-alnaqua"
+        ],
+        "categories": [
+          "Musar",
+          "Rishonim"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001242736/NLI",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Menorat HaMaor (Aboab)",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Menorat HaMaor (Aboab)'."
+      },
+      "versions": {
+        "error": "Partial reference match for 'Menorat HaMaor (Aboab)' - failed to find continuation for 'Menorat HaMaor'.\nValid continuations are:\nPiyyut,\nPiyut,\nIntroduction,\ni; On Charity,\nii; On Prayer,\niii; On Repentance,\niv; On Humility,\nv; On Fixed Hours of Study,\nvi; On the Commandments,\nvii; On Acts of Mercy,\nviii; On the Observance of Sabbath and Holy Days,\nAddendum,\nix; On the Honoring of Parents,\nx; On Marriage,\nxi; On the Education of Children,\nxii; On Upright Conduct in Business,\nxiii; On the Proper Administration of Justice,\nxiv; On Contentment,\nxv; On Equanimity,\nxvi; On Avoidance of Flattery and Deception,\nxvii; On Love of Comrades and their Considerate Treatment,\nxviii; On Cleanness of Speech,\nxix; On Keeping a Friend's Secret,\nxx; On Good Manners,\nChupat Eliyahu Rabbah,\nOhr Olam,\nOhr Gadol,\nGreat is the peace,\nAddenda"
+      }
+    },
+    {
+      "title": "Menorat HaMaor (Alnakawa)",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Menorat HaMaor (Alnakawa)'."
+      },
+      "versions": {
+        "error": "Partial reference match for 'Menorat HaMaor (Alnakawa)' - failed to find continuation for 'Menorat HaMaor'.\nValid continuations are:\nPiyyut,\nPiyut,\nIntroduction,\ni; On Charity,\nii; On Prayer,\niii; On Repentance,\niv; On Humility,\nv; On Fixed Hours of Study,\nvi; On the Commandments,\nvii; On Acts of Mercy,\nviii; On the Observance of Sabbath and Holy Days,\nAddendum,\nix; On the Honoring of Parents,\nx; On Marriage,\nxi; On the Education of Children,\nxii; On Upright Conduct in Business,\nxiii; On the Proper Administration of Justice,\nxiv; On Contentment,\nxv; On Equanimity,\nxvi; On Avoidance of Flattery and Deception,\nxvii; On Love of Comrades and their Considerate Treatment,\nxviii; On Cleanness of Speech,\nxix; On Keeping a Friend's Secret,\nxx; On Good Manners,\nChupat Eliyahu Rabbah,\nOhr Olam,\nOhr Gadol,\nGreat is the peace,\nAddenda"
+      }
+    },
+    {
+      "title": "Paaneach Raza",
+      "index": {
+        "title": "Paaneach Raza",
+        "authors": [
+          "yitzchak-bar-yehudah-halevi"
+        ],
+        "categories": [
+          "Tanakh",
+          "Rishonim on Tanakh"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Paaneach Raza, Warsaw 1932",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://beta.nli.org.il/he/books/NNL_ALEPH001937744/NLI",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Panim Yafot",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Panim Yafot'."
+      },
+      "versions": {
+        "error": "Could not find title in reference: Panim Yafot"
+      }
+    },
+    {
+      "title": "Parashat Derakhim",
+      "index": {
+        "title": "Parashat Derakhim",
+        "authors": [
+          "judah-rosanes"
+        ],
+        "categories": [
+          "Jewish Thought",
+          "Acharonim"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Jerusalem, 2005",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "CC-BY-NC",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH002656089/NLI",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Yalkut Reuveni",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Yalkut Reuveni'."
+      },
+      "versions": {
+        "error": "Could not find title in reference: Yalkut Reuveni"
+      }
+    },
+    {
+      "title": "Torat Chaim",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Torat Chaim'."
+      },
+      "versions": {
+        "error": "Could not find title in reference: Torat Chaim"
+      }
+    },
+    {
+      "title": "Torat Chaim (Dovber Schneuri)",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Torat Chaim (Dovber Schneuri)'."
+      },
+      "versions": {
+        "error": "Could not find title in reference: Torat Chaim (Dovber Schneuri)"
+      }
+    },
+    {
+      "title": "Torat Chaim on Torah",
+      "index": {
+        "title": null,
+        "authors": null,
+        "categories": null,
+        "error": "No book named 'Torat Chaim on Torah'."
+      },
+      "versions": {
+        "error": "Could not find title in reference: Torat Chaim on Torah"
+      }
+    },
+    {
+      "title": "Siftei Kohen on Torah",
+      "index": {
+        "title": "Siftei Kohen on Torah",
+        "authors": [
+          "mordechai-cohen2"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Warsaw, 1883",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "Public Domain",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH990020133570205171/NLI",
+          "versionNotes": "This text was digitized and released into the public domain by <a href='https://dicta.org.il/'>Dicta: The Israel Center for Text Analysis</a>, using a state-of-the-art OCR pipeline leveraging a custom-built transformer-based language model for Rabbinic Hebrew."
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Torah",
+      "index": {
+        "title": "Chomat Anakh on Torah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Publicado em 5784, Saymon Pires da Silva [pt]",
+          "language": "en",
+          "actualLanguage": "pt",
+          "license": "unknown",
+          "versionSource": "Chavruta Chats Traduções",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Joshua",
+      "index": {
+        "title": "Chomat Anakh on Joshua",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Judges",
+      "index": {
+        "title": "Chomat Anakh on Judges",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on I Samuel",
+      "index": {
+        "title": "Chomat Anakh on I Samuel",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on II Samuel",
+      "index": {
+        "title": "Chomat Anakh on II Samuel",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on I Kings",
+      "index": {
+        "title": "Chomat Anakh on I Kings",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on II Kings",
+      "index": {
+        "title": "Chomat Anakh on II Kings",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Isaiah",
+      "index": {
+        "title": "Chomat Anakh on Isaiah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Jeremiah",
+      "index": {
+        "title": "Chomat Anakh on Jeremiah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Ezekiel",
+      "index": {
+        "title": "Chomat Anakh on Ezekiel",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Hosea",
+      "index": {
+        "title": "Chomat Anakh on Hosea",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Joel",
+      "index": {
+        "title": "Chomat Anakh on Joel",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Amos",
+      "index": {
+        "title": "Chomat Anakh on Amos",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Obadiah",
+      "index": {
+        "title": "Chomat Anakh on Obadiah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Jonah",
+      "index": {
+        "title": "Chomat Anakh on Jonah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Micah",
+      "index": {
+        "title": "Chomat Anakh on Micah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Nahum",
+      "index": {
+        "title": "Chomat Anakh on Nahum",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Habakkuk",
+      "index": {
+        "title": "Chomat Anakh on Habakkuk",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Zephaniah",
+      "index": {
+        "title": "Chomat Anakh on Zephaniah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Haggai",
+      "index": {
+        "title": "Chomat Anakh on Haggai",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Zechariah",
+      "index": {
+        "title": "Chomat Anakh on Zechariah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Malachi",
+      "index": {
+        "title": "Chomat Anakh on Malachi",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Prophets"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Psalms",
+      "index": {
+        "title": "Chomat Anakh on Psalms",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Proverbs",
+      "index": {
+        "title": "Chomat Anakh on Proverbs",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Job",
+      "index": {
+        "title": "Chomat Anakh on Job",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Song of Songs",
+      "index": {
+        "title": "Chomat Anakh on Song of Songs",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Ruth",
+      "index": {
+        "title": "Chomat Anakh on Ruth",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Lamentations",
+      "index": {
+        "title": "Chomat Anakh on Lamentations",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Ecclesiastes",
+      "index": {
+        "title": "Chomat Anakh on Ecclesiastes",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Esther",
+      "index": {
+        "title": "Chomat Anakh on Esther",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Daniel",
+      "index": {
+        "title": "Chomat Anakh on Daniel",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        },
+        {
+          "versionTitle": "Sefaria Community Translation",
+          "language": "en",
+          "actualLanguage": "en",
+          "license": "CC0",
+          "versionSource": "https://www.sefaria.org",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Ezra",
+      "index": {
+        "title": "Chomat Anakh on Ezra",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Nehemiah",
+      "index": {
+        "title": "Chomat Anakh on Nehemiah",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on I Chronicles",
+      "index": {
+        "title": "Chomat Anakh on I Chronicles",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    },
+    {
+      "title": "Chomat Anakh on II Chronicles",
+      "index": {
+        "title": "Chomat Anakh on II Chronicles",
+        "authors": [
+          "hayyim-joseph-david-azulai"
+        ],
+        "categories": [
+          "Tanakh",
+          "Acharonim on Tanakh",
+          "Chida",
+          "Chomat Anakh",
+          "Writings"
+        ],
+        "error": null
+      },
+      "versions": [
+        {
+          "versionTitle": "Chomat Anakh, Jerusalem 1965",
+          "language": "he",
+          "actualLanguage": "he",
+          "license": "unknown",
+          "versionSource": "https://www.nli.org.il/he/books/NNL_ALEPH001139222",
+          "versionNotes": ""
+        }
+      ]
+    }
+  ],
+  "acquired": [
+    {
+      "title": "Menorat HaMaor",
+      "version": "Menorat HaMaor, Alnakawa, H.G. Enelow ed. N.Y. 1929-1934",
+      "lang": "he",
+      "licence": "Public Domain",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Menorat%20HaMaor/Hebrew/Menorat%20HaMaor%2C%20Alnakawa%2C%20H.G.%20Enelow%20ed.%20N.Y.%201929-1934.json",
+      "author": [
+        "yisrael-ben-yosef-alnaqua"
+      ],
+      "bytes": 3651268,
+      "sha256": "51000ed394c4241e928825ad777467c4aa9491c8b47ab6c65c43636ca4cee2b8",
+      "nonempty": 3663,
+      "empty": 0,
+      "words": 381915,
+      "keys": [
+        "Piyyut",
+        "Introduction",
+        "i; On Charity",
+        "ii; On Prayer",
+        "iii; On Repentance",
+        "iv; On Humility",
+        "v; On Fixed Hours of Study",
+        "vi; On the Commandments",
+        "vii; On Acts of Mercy",
+        "viii; On the Observance of Sabbath and Holy Days",
+        "Addendum",
+        "ix; On the Honoring of Parents",
+        "x; On Marriage",
+        "xi; On the Education of Children",
+        "xii; On Upright Conduct in Business",
+        "xiii; On the Proper Administration of Justice",
+        "xiv; On Contentment",
+        "xv; On Equanimity",
+        "xvi; On Avoidance of Flattery and Deception",
+        "xvii; On Love of Comrades and their Considerate Treatment",
+        "xviii; On Cleanness of Speech",
+        "xix; On Keeping a Friend's Secret",
+        "xx; On Good Manners",
+        "Chupat Eliyahu Rabbah",
+        "Ohr Olam",
+        "Ohr Gadol",
+        "Great is the peace",
+        "Addenda"
+      ]
+    },
+    {
+      "title": "Menorat HaMaor",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Musar/Rishonim/Menorat%20HaMaor/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "yisrael-ben-yosef-alnaqua"
+      ],
+      "bytes": 79578,
+      "sha256": "f519b152514222965d4ecb1795cee269b4c04cde94720aee99f65fc5880de115",
+      "nonempty": 14,
+      "empty": 142,
+      "words": 3732,
+      "keys": [
+        "Piyyut",
+        "Introduction",
+        "i; On Charity",
+        "ii; On Prayer",
+        "iii; On Repentance",
+        "iv; On Humility",
+        "v; On Fixed Hours of Study",
+        "vi; On the Commandments",
+        "vii; On Acts of Mercy",
+        "viii; On the Observance of Sabbath and Holy Days",
+        "Addendum",
+        "ix; On the Honoring of Parents",
+        "x; On Marriage",
+        "xi; On the Education of Children",
+        "xii; On Upright Conduct in Business",
+        "xiii; On the Proper Administration of Justice",
+        "xiv; On Contentment",
+        "xv; On Equanimity",
+        "xvi; On Avoidance of Flattery and Deception",
+        "xvii; On Love of Comrades and their Considerate Treatment",
+        "xviii; On Cleanness of Speech",
+        "xix; On Keeping a Friend's Secret",
+        "xx; On Good Manners",
+        "Chupat Eliyahu Rabbah",
+        "Ohr Olam",
+        "Ohr Gadol",
+        "Great is the peace",
+        "Addenda"
+      ]
+    },
+    {
+      "title": "Paaneach Raza",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Rishonim%20on%20Tanakh/Paaneach%20Raza/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "yitzchak-bar-yehudah-halevi"
+      ],
+      "bytes": 8611,
+      "sha256": "92566846768175843b341e271e0753622f03a512ad7f0ff1d07c548ad6cc29e3",
+      "nonempty": 1,
+      "empty": 14,
+      "words": 113,
+      "keys": [
+        "Introduction",
+        "Bereshit",
+        "Noach",
+        "Lech Lecha",
+        "Vayera",
+        "Chayei Sara",
+        "Toldot",
+        "Vayetzei",
+        "Vayishlach",
+        "Vayeshev",
+        "Miketz",
+        "Vayigash",
+        "Vayechi",
+        "Shemot",
+        "Vaera",
+        "Bo",
+        "Beshalach",
+        "Yitro",
+        "Mishpatim",
+        "Terumah",
+        "Tetzaveh",
+        "Ki Tisa",
+        "Vayakhel",
+        "Pekudei",
+        "Vayikra",
+        "Tzav",
+        "Shmini",
+        "Tazria",
+        "Metzora",
+        "Achrei Mot",
+        "Kedoshim",
+        "Emor",
+        "Behar",
+        "Bechukotai",
+        "Bamidbar",
+        "Nasso",
+        "Beha'alotcha",
+        "Sh'lach",
+        "Korach",
+        "Chukat",
+        "Balak",
+        "Pinchas",
+        "Matot",
+        "Masei",
+        "Devarim",
+        "Vaetchanan",
+        "Eikev",
+        "Re'eh",
+        "Shoftim",
+        "Ki Teitzei",
+        "Ki Tavo",
+        "Nitzavim",
+        "Vayeilech",
+        "Ha'Azinu",
+        "V'Zot HaBerachah"
+      ]
+    },
+    {
+      "title": "Parashat Derakhim",
+      "version": "Jerusalem, 2005",
+      "lang": "he",
+      "licence": "CC-BY-NC",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Parashat%20Derakhim/Hebrew/Jerusalem%2C%202005.json",
+      "author": [
+        "judah-rosanes"
+      ],
+      "bytes": 2243882,
+      "sha256": "7d22c20485263d0cfc9017107d6ae6153faaa05b53b71dfa267e35360a1c9288",
+      "nonempty": 1018,
+      "empty": 0,
+      "words": 145362,
+      "keys": [
+        "Author's Introduction",
+        "Editor's Introduction",
+        ""
+      ]
+    },
+    {
+      "title": "Parashat Derakhim",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Jewish%20Thought/Acharonim/Parashat%20Derakhim/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "judah-rosanes"
+      ],
+      "bytes": 6993,
+      "sha256": "3b12afea8645b3b1a701ce97bcec3e64e4741d89d5c8c2a3bf1fe5dd3d63bf69",
+      "nonempty": 3,
+      "empty": 14,
+      "words": 964,
+      "keys": [
+        "Author's Introduction",
+        "Editor's Introduction",
+        ""
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Torah",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Chomat%20Anakh%20on%20Torah/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 12155,
+      "sha256": "25e9fd3d8b3790c6dc19874a0f8242e523be99309de8ae3daa7b33fd362a0f66",
+      "nonempty": 10,
+      "empty": 0,
+      "words": 1459,
+      "keys": [
+        "Genesis",
+        "Exodus",
+        "Leviticus",
+        "Numbers",
+        "Deuteronomy"
+      ]
+    },
+    {
+      "title": "Chomat Anakh on Joshua",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Prophets/Chomat%20Anakh%20on%20Joshua/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 1508,
+      "sha256": "5ecd7b44f1a2ec2b458483b62d39eed6bf821e9e8c7a46268ce52486fc6fa3fd",
+      "nonempty": 1,
+      "empty": 3,
+      "words": 128,
+      "keys": null
+    },
+    {
+      "title": "Chomat Anakh on II Samuel",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Prophets/Chomat%20Anakh%20on%20II%20Samuel/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 3632,
+      "sha256": "31b1a6e322b2d48fb25fabaf9e04073c508ec0c2578e3ffc71b4c0f3e6be3f61",
+      "nonempty": 1,
+      "empty": 0,
+      "words": 300,
+      "keys": null
+    },
+    {
+      "title": "Chomat Anakh on Isaiah",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Prophets/Chomat%20Anakh%20on%20Isaiah/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 990,
+      "sha256": "5b3ef423c66d2100ebba22a4705e82244f6e609688d08e7fbf096e3cddc24b97",
+      "nonempty": 1,
+      "empty": 0,
+      "words": 27,
+      "keys": null
+    },
+    {
+      "title": "Chomat Anakh on Esther",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Writings/Chomat%20Anakh%20on%20Esther/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 1764,
+      "sha256": "1484cd4b6df307cc5a4e3a593bbeec5cefbd58c089fb4fd4140cedb26a818da7",
+      "nonempty": 1,
+      "empty": 0,
+      "words": 174,
+      "keys": null
+    },
+    {
+      "title": "Chomat Anakh on Daniel",
+      "version": "Sefaria Community Translation",
+      "lang": "en",
+      "licence": "CC0",
+      "url": "https://storage.googleapis.com/sefaria-export/json/Tanakh/Acharonim%20on%20Tanakh/Chida/Chomat%20Anakh/Writings/Chomat%20Anakh%20on%20Daniel/English/Sefaria%20Community%20Translation.json",
+      "author": [
+        "hayyim-joseph-david-azulai"
+      ],
+      "bytes": 8089,
+      "sha256": "6e431f7e0c6ff63f63ab414f7767c93a38d62384a4b095240fc71e91cdafaac2",
+      "nonempty": 11,
+      "empty": 0,
+      "words": 969,
+      "keys": null
+    }
+  ],
+  "chabadtext": {
+    "rights_page": "https://text.chabadpedia.com/index.php?title=חב%22דטקסט:זכויות_יוצרים",
+    "licence": "CC-BY-NC-SA-4.0",
+    "tier": "B",
+    "status": "withheld-access-challenge",
+    "candidate_titles": [
+      "תורת חיים",
+      "דרך מצותיך",
+      "שערי אורה"
+    ],
+    "note": "Book-specific historical-copy notices and site SA/NC licence located; direct public page and MediaWiki API returned HTTP 403 challenge; obtain an authorized export before ingestion. Do not equate public-domain underlying author with new editorial material."
+  },
+  "or_breslev": {
+    "title": "Paaneach Raza",
+    "url": "https://or-breslev.co.il/library/פענח-רזא/",
+    "status": "withheld-no-reuse-grant",
+    "note": "Online reading and Word/PDF download offered; no explicit exact-edition redistribution grant established."
+  }
+}

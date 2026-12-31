@@ -5,9 +5,9 @@ The input is a folder with main.json and pages.json, {title: wikitext} of the ma
 from the dump of en.wikisource.org; the works are listed in wikisource_works.json. The notes, introductions and
 running heads of the editors are left out.
 
-    python3 tool/wikisource_tei.py <folder of the texts> <folder for the TEI files> [--french] [id…]
+    python3 tool/wikisource_tei.py <folder of the texts> <folder for the TEI files> [--french | --german] [id…]
 
-With --french the dump is that of fr.wikisource.org and the works are those of wikisource_french_works.json.
+With --french the dump is that of fr.wikisource.org and the works are those of wikisource_french_works.json; so with --german.
 """
 import html
 import json
@@ -15,9 +15,11 @@ import os
 import re
 import sys
 
+import wikisource_german
 from wikisource_french import french
 from early_tei import HERE, Chapter, divided, escape, roman, sections, squeeze
 
+CORRECTIONS = json.load(open(f'{HERE}/wikisource_corrections.json', encoding='utf8'))
 LINE, MARK, HEAD = '\x06', '\x0e%s\x0f', '\x04%s\x05'
 # The templates of another Wikisource: a function (name, what it is given) -> text, or None for those that are as in the English one.
 LOCAL = None
@@ -31,7 +33,7 @@ running header|rvh|sidenotes begin|sidenotes end|small scan link|smaller block/s
 ts|x-larger block/s|x-larger block/e|cb/s|cb/e|note|ref|listen|peh|plainlist|section|dtpl|dotted toc page listing|dotted toc line|similar
 other versions|pagename|namespace|nopt|***|*|separator|float right|toc row 1-dot-1|toc row 2-1|toc row 1-1-1|templatestyles|versions|portal
 wikipediaref|sisterlinks|disambiguation|see also|image missing|missing image|illustration|raw image|img float|freedimg|float left|missing table
-overfloat image|left|pn|page number|loop|small ref|errata list|sidenote|float'''.replace('\n', '|').split('|')) | {'anchor'}
+overfloat image|left|pn|page number|loop|small ref|errata list|sidenote|float|refn'''.replace('\n', '|').split('|')) | {'anchor'}
 PARAGRAPH = {'nop', 'parabr', 'pbr', 'paragraph break', 'dhr', 'pb', 'ppb', 'rule', 'page break', 'padded page break', 'custom rule', '***'}
 SPACE = {'gap', 'em', 'wsp', 'fqm', 'nbsp', 'spaces', '3sp', 'phantom'}
 SAID = {"'": '’', '!': '|', "' \"": '’”', '" \'': '“‘', "\" '": '“‘', '...': '…', 'longdash': '—', 'long dash': '—', 'bar': '—', '--': '—', '---': '—', 'long s': 's',
@@ -75,7 +77,16 @@ def template(m):
         n = re.sub(r'\D+$', '', squeeze(n))
         return MARK % n if n.isdigit() else ''
     if name in ('hws', 'hyphenated word start'):
-        return given.get('2', one)
+        # A word that goes on overleaf: its first part and the whole word, or its two parts, with or without names.
+        if 's' in given and 'e' in given:
+            return given['s'] + given['e']
+        two = given.get('2', one)
+        return two if 'title' not in given or two.lower().startswith(one.lower()) else given['title']
+    if name in ('sp', 'initial'):
+        # Letters set apart, and the last one or the rest of the word.
+        return one + given.get('2', '')
+    if name == 'lang block':
+        return given.get('2', '')
     if name in ('hwe', 'hyphenated word end'):
         return ''
     if name in PARAGRAPH:
@@ -140,6 +151,9 @@ class Wiki:
 
     def text(self, title):
         """The wikitext of a page with the scanned pages in it, page by page."""
+        if LOCAL == wikisource_german.german:
+            return wikisource_german.text(self, title)
+
         def pages(m):
             a = m[1]
             index, f, t = (arg(a, 'index') or '').replace('_', ' '), arg(a, 'from'), arg(a, 'to')
@@ -230,6 +244,8 @@ def blocks(s):
     return out
 
 
+# Numbers in words.
+FIRST = {'premier': 1, 'première': 1} | wikisource_german.ORDINALS
 TITLE = re.compile(r'(?:book|chapter|chap\.?|caput|section|tale|satire|livre|chapitre)\s+(?:[ivxlc]+|the \w+|\d+)\W*', re.I)
 LAST = re.compile(r'\W*(?:FINIS|THE END|Errata|\d+em)\W*|.{0,40}\b1[89]\d\d\W*|(?:here )?(?:the )?end of .{0,40}|\x02?fin\b(?: (?:de|du|des|d’).{0,60})?\W*|.*\bthe end of the \w+ book\W*', re.I)
 
@@ -304,12 +320,12 @@ def spoken(texts):
     return out
 
 
-def marked(s, step):
+def marked(s, step, first=0):
     """The text divided where the edition prints the numbers of the lines of the original."""
     out, last, at = [], 0, 0
     for m in re.finditer('\x0e(\\d+)\x0f', s):
         n = int(m[1])
-        if n % step or not last < n <= last + 150:
+        if n % step != first or not last < n <= last + 150:
             continue
         # The number stands beside the line; the passage begins with it.
         begin = max(s.rfind(LINE, at, m.start()), s.rfind('\n', at, m.start())) + 1 if LINE in s[at:m.start()] else m.start()
@@ -359,7 +375,7 @@ def passages(work, title, found):
         if kind == 'h4':
             skipping = 'skip' in pattern and bool(pattern['skip'].search(s))
             if not skipping and 'level' in pattern and (m := pattern['level'].search(s)):
-                n, last = 1 if m[1].lower() in ('premier', 'première') else int(m[1]) if m[1].isdigit() else roman(m[1]), int(units[-1][0] or 0)
+                n, last = FIRST.get(m[1].lower()) or (int(m[1]) if m[1].isdigit() else roman(m[1])), int(units[-1][0] or 0)
                 # A misprinted number is the one after the last.
                 units.append((str(n if last < n <= last + 5 or not last else last + 1), []))
                 held += HEAD % s[m.end():].strip(' .—') if re.search(r'\w', s[m.end():]) else ''
@@ -378,15 +394,19 @@ def passages(work, title, found):
     for unit, texts in units:
         if not texts:
             continue
-        s = shorter('\n'.join(spoken(texts) if work.get('speakers') else texts))
+        s = '\n'.join(spoken(texts) if work.get('speakers') else texts)
+        if not work.get('unbroken'):
+            s = shorter(s)
         if way == 'marks':
-            got = marked(s, work.get('step', 1))
+            got = marked(s, work.get('step', 1), work.get('first', 0))
         elif way == 'places':
             got = places(s)
         else:
             s = re.sub('\x0e[^\x0f]*\x0f', '', s)
             if way == 'whole':
                 got = [('', s)]
+            elif way == 'paragraphs':
+                got = [(str(n), t) for n, t in enumerate(re.findall('(?:\x04[^\x05]*\x05\\s*)*[^\n]+', s), 1)]
             else:
                 if 'gather' in work:
                     s = '\n'.join(gathered(s.replace('\x05\n', '\x05'), work['gather']))
@@ -430,17 +450,42 @@ def prose(s):
     return out
 
 
+def corrected(work, s):
+    """The passages without mistakes of the transcription. The words are listed in wikisource_corrections.json."""
+    if LOCAL:
+        return s
+    # Words that the scan divides at the end of a line, and a blank before a full stop that is not one of three.
+    s = re.sub(r'¬(?!\s*combat)\s*', '', s)
+    s = re.sub(r'(?<=[^\s.]) \.(?=\s*(?:$|[<\])”"’\']))|(?<=[^\s.]) \.(?= [^\s.])', '.', s)
+    for old, new in CORRECTIONS.get(work['id'], []):
+        s, n = re.subn(rf'(?<!\w){re.escape(old)}(?!\w)', lambda m: new, s)
+        assert n, (work['id'], old)
+    return s
+
+
 def convert(work, wiki):
     """The TEI of a work, and how many passages it has."""
     tree, seen = {}, []
-    for ref, title in work['pages']:
-        s = wiki.text(title)
+    for ref, *titles in work['pages']:
+        # A fragment may only refer to the page where its text stands.
+        title, s = titles[0], '\n\n'.join(map(wiki.text, titles))
+        own = work.get('per', {}).get(ref, {})
         if 'remove' in work:
             s = re.sub(work['remove'], '', s, flags=re.S)
+        for old, new in work.get('replace', []):
+            s = re.sub(old, new, s)
+        for old, new in own.get('replace', []):
+            s, n = re.subn(old, new, s, flags=re.S)
+            assert n, (work['id'], ref, old)
         if 'places' in work:
             s = re.sub(work['places'], lambda m: MARK % '.'.join(m.groups()), s)
-        for n, s in passages(work, title, blocks(s)):
-            whole = f'{ref}.{n}' if ref and n and (n[0].isdigit() or re.match(r'[pc]\d', n)) else ref + n
+        at = 0
+        for n, words in enumerate(work.get('begins', {}).get(ref, []), 1):
+            at = s.index(words, at)
+            s, at = s[:at] + MARK % n + s[at:], at + len(MARK % n + words)
+        for n, s in passages({**work, **own}, title, blocks(s)):
+            n = work['unit'] + n if n and 'unit' in work else n
+            whole = f'{ref}.{n}' if ref and n and (n[0].isdigit() or re.match(r'[pcs]\d', n)) else ref + n
             assert whole not in seen, (work['id'], whole)
             seen.append(whole)
             at = tree
@@ -457,21 +502,21 @@ def convert(work, wiki):
                 out += f'<div type="textpart" subtype="section" n="{n}">\n{prose(x)}</div>\n'
         return out
 
-    return header(work) + write(tree, 0) + '</div>\n</body></text>\n</TEI>\n', len(seen)
+    return header(work) + corrected(work, write(tree, 0)) + '</div>\n</body></text>\n</TEI>\n', len(seen)
 
 
 def header(work):
-    french = work.get('language') == 'fr'
-    lang = 'fra' if french else 'eng'
+    code = work.get('language', 'en')
+    lang, name = {'en': ('eng', ''), 'fr': ('fra', 'French '), 'de': ('deu', 'German ')}[code]
     people = ''.join(f'<editor role="translator">{escape(p)}</editor>' for p in work.get('translators', []))
     return f'''<?xml version="1.0" encoding="UTF-8"?>
 <TEI xmlns="http://www.tei-c.org/ns/1.0">
 <teiHeader><fileDesc>
 <titleStmt><title>{escape(work['title'])}</title><author>{escape(work['author'])}</author>{people}</titleStmt>
 <publicationStmt><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public domain</licence></availability></publicationStmt>
-<sourceDesc><bibl>{escape(work['source'])}</bibl><bibl>Transcribed and proofread by the volunteers of {'French ' if french else ''}Wikisource: {escape(work['wikisource'])}</bibl></sourceDesc>
+<sourceDesc><bibl>{escape(work['source'])}</bibl><bibl>Transcribed and proofread by the volunteers of {name}Wikisource: {escape(work['wikisource'])}</bibl></sourceDesc>
 </fileDesc>
-<encodingDesc><p>Made by tool/wikisource_tei.py of CrispFolio from the dump of {'fr' if french else 'en'}.wikisource.org of 1 December 2026.
+<encodingDesc><p>Made by tool/wikisource_tei.py of CrispFolio from the dump of {code}.wikisource.org of 1 December 2026.
 Introductions and notes are left out. Divisions p1, p2 are paragraphs, counted by the program;
 c1, c2 are the chapters of the translation, where the original is cited by other numbers;
 38b, 38c are the parts of a long passage 38.</p></encodingDesc>
@@ -484,10 +529,12 @@ c1, c2 are the chapters of the translation, where the original is cited by other
 def main():
     global LOCAL
     source, out, only = sys.argv[1], sys.argv[2], sys.argv[3:]
-    works = json.load(open(f'{HERE}/wikisource_{"french_" * ("--french" in only)}works.json', encoding='utf8'))['works']
-    if '--french' in only:
-        only.remove('--french')
-        LOCAL = french
+    kind = ''
+    for name, local in (('french', french), ('german', wikisource_german.german)):
+        if f'--{name}' in only:
+            only.remove(f'--{name}')
+            LOCAL, kind = local, f'{name}_'
+    works = json.load(open(f'{HERE}/wikisource_{kind}works.json', encoding='utf8'))['works']
     wiki = Wiki(source)
     for work in works:
         if only and not any(o in work['id'] for o in only):

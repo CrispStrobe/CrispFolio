@@ -9,6 +9,8 @@ import 'package:folio_tools/folio_tools.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 import 'build.dart';
+import 'crisp_nlp_web.dart';
+import 'model_catalogue.dart' show browserModelRequirement;
 import 'office_web.dart';
 import 'storage.dart';
 
@@ -139,7 +141,7 @@ Future<Uint8List> addTo(TextJob job, {CancellationToken? cancel}) => _beside(
 
 ModelStore openModels(Storage storage) => _BrowserModels(storage);
 
-class _BrowserModels implements ModelStore {
+class _BrowserModels implements ModelStore, ArabicEditionPredictor {
   _BrowserModels(this._storage);
 
   final Storage _storage;
@@ -151,14 +153,7 @@ class _BrowserModels implements ModelStore {
   /// Converting a model for translation takes more memory than browsers give a
   /// page, and so do large models.
   @override
-  bool canHold(LocalModel model) =>
-      model is! CrispNlpModel &&
-      (!model.convert || model.convertsInPassing) &&
-      model.native == null &&
-      (model.kept < 200 ||
-          // The large word encoder runs in just one worker. Keep the smaller
-          // limit on phones and desktops with little parallel capacity.
-          model is WordLinkModel && model.kept < 300 && spareWorkers > 1);
+  bool canHold(LocalModel model) => browserModelRequirement(model, spareWorkers) == null;
 
   @override
   Future<Set<String>> installed() async {
@@ -310,8 +305,16 @@ class _BrowserModels implements ModelStore {
   );
 
   @override
+  Future<Json> predictArabic(
+    CrispNlpModel model,
+    String text,
+    CancellationToken cancel,
+    String candidates,
+  ) => predictBrowserNlp(_storage, model, text, cancel, candidates: candidates);
+
+  @override
   Future<Json> predictPassage(CrispNlpModel model, String text, CancellationToken cancel) =>
-      throw UserError('CrispNLP requires the desktop app.');
+      predictBrowserNlp(_storage, model, text, cancel);
 
   @override
   bool get linksFast => false;

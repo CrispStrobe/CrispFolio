@@ -117,6 +117,8 @@ class MeaningIndex {
   /// have a scale of its own.
   final _rows = <Int8List>[];
   Float32List? _mean;
+  Float32List? _rowScale;
+  Float32List? _rowBias;
 
   int get done => _rows.length;
   bool get complete => done == pieces.length;
@@ -133,6 +135,8 @@ class MeaningIndex {
     }
     _rows.add(row);
     _mean = null;
+    _rowScale = null;
+    _rowBias = null;
   }
 
   Uint8List get bytes => _bytes(const {});
@@ -243,29 +247,63 @@ class MeaningIndex {
     return out;
   }
 
-  /// The passages closest to [direction], each at most once.
-  List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
-    final best = <int, MeaningHit>{}, mean = this.mean;
-    var ownMean = 0.0, ownDirection = 0.0;
+  void _prepareRowNorms() {
+    if (_rowScale != null) return;
+    final mean = this.mean;
+    var ownMean = 0.0;
     for (var j = 0; j < _size; j++) {
       ownMean += mean[j] * mean[j];
+    }
+    final scale = Float32List(done);
+    final bias = Float32List(done);
+    for (var i = 0; i < done; i++) {
+      final row = _rows[i];
+      var square = 0, byMean = 0.0;
+      for (var j = 0; j < _size; j++) {
+        final x = row[j];
+        square += x * x;
+        byMean += x * mean[j];
+      }
+      final length = square == 0 ? 1.0 : sqrt(square);
+      final apart = (square == 0 ? 0 : 1) - 2 * byMean / length + ownMean;
+      if (apart >= 1e-9) {
+        final invApart = 1.0 / sqrt(apart);
+        scale[i] = square == 0 ? 0.0 : invApart / length;
+        bias[i] = -invApart;
+      }
+    }
+    _rowScale = scale;
+    _rowBias = bias;
+  }
+
+  /// The passages closest to [direction], each at most once.
+  List<MeaningHit> nearest(Float32List direction, {int limit = 20, bool Function(int)? where}) {
+    _prepareRowNorms();
+    final best = <int, MeaningHit>{}, mean = this.mean;
+    final rowScale = _rowScale!, rowBias = _rowBias!;
+    var ownDirection = 0.0;
+    for (var j = 0; j < _size; j++) {
       ownDirection += mean[j] * direction[j];
     }
     for (var i = 0; i < done; i++) {
       final (:passage, :start, :end) = pieces[i];
       if (where != null && !where(passage)) continue;
       // The product of [_centred] and the direction, without making the former.
-      final row = _rows[i];
-      var square = 0, byMean = 0.0, byDirection = 0.0;
-      for (var j = 0; j < _size; j++) {
-        final x = row[j];
-        square += x * x;
-        byMean += x * mean[j];
-        byDirection += x * direction[j];
+      final bias = rowBias[i];
+      final double score;
+      if (bias == 0.0) {
+        score = 0.0;
+      } else {
+        final scale = rowScale[i];
+        var byDirection = 0.0;
+        if (scale != 0.0) {
+          final row = _rows[i];
+          for (var j = 0; j < _size; j++) {
+            byDirection += row[j] * direction[j];
+          }
+        }
+        score = byDirection * scale + ownDirection * bias;
       }
-      final length = square == 0 ? 1.0 : sqrt(square);
-      final apart = (square == 0 ? 0 : 1) - 2 * byMean / length + ownMean;
-      final score = apart < 1e-9 ? 0.0 : (byDirection / length - ownDirection) / sqrt(apart);
       if (score > (best[passage]?.score ?? double.negativeInfinity)) {
         best[passage] = (passage: passage, start: start, end: end, score: score);
       }

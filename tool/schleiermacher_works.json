@@ -8,8 +8,11 @@
    "part": "Erster Theil, Erster Band",
    "year": 1804,
    "scan": "platonswerke11plat",
-   "bytes": 238782,
-   "speakers": ["Sok", "Ph"]
+   "bytes": 244981,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Φαῖδρος": {"sign": "Ph", "name": "Phaidros"}
+   }
   },
   {
    "tlg": "020",
@@ -27,7 +30,11 @@
    "part": "Erster Theil, Erster Band",
    "year": 1804,
    "scan": "platonswerke11plat",
-   "bytes": 224784
+   "bytes": 229789,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἑταῖρος": {"sign": "Fr", "name": "Freund"}
+   }
   },
   {
    "tlg": "019",
@@ -36,8 +43,15 @@
    "part": "Erster Theil, Erster Band",
    "year": 1804,
    "scan": "platonswerke11plat",
-   "bytes": 110029,
-   "speakers": ["Sok", "Nik", "Lach", "Lysim", "Meles"]
+   "bytes": 112224,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Νικίας": {"sign": "Nik", "name": "Nikias"},
+    "Λάχης": {"sign": "Lach", "name": "Laches"},
+    "Λυσίμαχος": {"sign": "Lysim", "name": "Lysimachos"},
+    "Μελησίας": {"sign": "Meles", "name": "Melesias"},
+    "Παῖδες": {"sign": "Söhne", "name": "Söhne"}
+   }
   },
   {
    "tlg": "018",
@@ -55,8 +69,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 74956,
-   "speakers": ["Sok", "Euth"]
+   "bytes": 77833,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Εὐθύφρων": {"sign": "Euth", "name": "Euthyphron"}
+   }
   },
   {
    "tlg": "010",
@@ -83,8 +100,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 65268,
-   "speakers": ["Sok", "Krit"]
+   "bytes": 67436,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Κρίτων": {"sign": "Krit", "name": "Kriton"}
+   }
   },
   {
    "tlg": "027",
@@ -93,8 +113,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 59453,
-   "speakers": ["Sok", "Ion"]
+   "bytes": 61006,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἴων": {"sign": "Ion", "name": "Ion"}
+   }
   },
   {
    "tlg": "026",
@@ -103,8 +126,12 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 63951,
-   "speakers": ["Sok", "Hip", "Eud"]
+   "bytes": 65972,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἱππίας": {"sign": "Hip", "name": "Hippias"},
+    "Εὔδικος": {"sign": "Eud", "name": "Eudikos"}
+   }
   },
   {
    "tlg": "015",
@@ -113,8 +140,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 37934,
-   "speakers": ["Sok", "Hip"]
+   "bytes": 38288,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἑταῖρος": {"sign": "Hip", "name": "Hipparchos"}
+   }
   },
   {
    "tlg": "033",
@@ -123,8 +153,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 45639,
-   "speakers": ["Sok", "Min"]
+   "bytes": 46889,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἑταῖρος": {"sign": "Min", "name": "Minos"}
+   }
   },
   {
    "tlg": "014",
@@ -133,8 +166,11 @@
    "part": "Erster Theil, Zweiter Band",
    "year": 1805,
    "scan": "platonswerke12plat",
-   "bytes": 65238,
-   "speakers": ["Sok", "Alk"]
+   "bytes": 67514,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἀλκιβιάδης": {"sign": "Alk", "name": "Alkibiades"}
+   }
   },
   {
    "tlg": "023",
@@ -143,8 +179,14 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 329849,
-   "speakers": ["Sok", "Pol", "Kall", "Gorg", "Chaer"]
+   "bytes": 340941,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Πῶλος": {"sign": "Pol", "name": "Polos"},
+    "Καλλικλῆς": {"sign": "Kall", "name": "Kallikles"},
+    "Γοργίας": {"sign": "Gorg", "name": "Gorgias"},
+    "Χαιρεφῶν": {"sign": "Chaer", "name": "Chairephon"}
+   }
   },
   {
    "tlg": "006",
@@ -153,8 +195,14 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 307191,
-   "speakers": ["Sok", "Th", "Theod", "Terps", "Eukl"]
+   "bytes": 319936,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Θεαίτητος": {"sign": "Th", "name": "Theaitetos"},
+    "Θεόδωρος": {"sign": "Theod", "name": "Theodoros"},
+    "Τερψίων": {"sign": "Terps", "name": "Terpsion"},
+    "Εὐκλείδης": {"sign": "Eukl", "name": "Eukleides"}
+   }
   },
   {
    "tlg": "024",
@@ -163,8 +211,13 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 133539,
-   "speakers": ["Sok", "Men", "Kn", "An"]
+   "bytes": 134909,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Μένων": {"sign": "Men", "name": "Menon"},
+    "Παῖς": {"sign": "Kn", "name": "Knabe"},
+    "Ἄνυτος": {"sign": "An", "name": "Anytos"}
+   }
   },
   {
    "tlg": "021",
@@ -173,8 +226,11 @@
    "part": "Zweiter Theil, Erster Band",
    "year": 1805,
    "scan": "platonswerke21plat",
-   "bytes": 158668,
-   "speakers": ["Sok", "Krit"]
+   "bytes": 162470,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Κρίτων": {"sign": "Krit", "name": "Kriton"}
+   }
   },
   {
    "tlg": "005",
@@ -183,8 +239,12 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 234615,
-   "speakers": ["Sok", "Herm", "Krat"]
+   "bytes": 244448,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἑρμογένης": {"sign": "Herm", "name": "Hermogenes"},
+    "Κρατύλος": {"sign": "Krat", "name": "Kratylos"}
+   }
   },
   {
    "tlg": "007",
@@ -193,8 +253,13 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 215206,
-   "speakers": ["Fr", "Th", "Theod", "Sok"]
+   "bytes": 223965,
+   "persons": {
+    "Ξένος": {"sign": "Fr", "name": "Fremder"},
+    "Θεαίτητος": {"sign": "Th", "name": "Theaitetos"},
+    "Θεόδωρος": {"sign": "Theod", "name": "Theodoros"},
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"}
+   }
   },
   {
    "tlg": "008",
@@ -203,8 +268,13 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 238607,
-   "speakers": ["Fr", "Sok", "Theod"]
+   "bytes": 244976,
+   "persons": {
+    "Ξένος": {"sign": "Fr", "name": "Fremder"},
+    "Νεώτερος Σωκράτης": {"sign": "D", "name": "Der jüngere Sokrates"},
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Θεόδωρος": {"sign": "Theod", "name": "Theodoros"}
+   }
   },
   {
    "tlg": "009",
@@ -213,7 +283,11 @@
    "part": "Zweiter Theil, Zweiter Band",
    "year": 1807,
    "scan": "platonswerke22plat",
-   "bytes": 224237
+   "bytes": 230056,
+   "persons": {
+    "Ἀπολλόδωρος": {"sign": "Apoll", "name": "Apollodoros"},
+    "Ἑταῖρος": {"sign": "Fr", "name": "Freund"}
+   }
   },
   {
    "tlg": "004",
@@ -222,7 +296,11 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 262242
+   "bytes": 267232,
+   "persons": {
+    "Φαίδων": {"sign": "Ph", "name": "Phaidon"},
+    "Ἐχεκράτης": {"sign": "Echek", "name": "Echekrates"}
+   }
   },
   {
    "tlg": "011",
@@ -231,8 +309,12 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 232841,
-   "speakers": ["Sok", "Prot", "Phil"]
+   "bytes": 241548,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Πρώταρχος": {"sign": "Prot", "name": "Protarchos"},
+    "Φίληβος": {"sign": "Phil", "name": "Philebos"}
+   }
   },
   {
    "tlg": "017",
@@ -241,8 +323,12 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 56418,
-   "speakers": ["Sok", "Theag", "Demod"]
+   "bytes": 57247,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Θεάγης": {"sign": "Theag", "name": "Theages"},
+    "Δημόδοκος": {"sign": "Demod", "name": "Demodokos"}
+   }
   },
   {
    "tlg": "016",
@@ -260,8 +346,11 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 145369,
-   "speakers": ["Sok", "Alk"]
+   "bytes": 150619,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἀλκιβιάδης": {"sign": "Alk", "name": "Alkibiades"}
+   }
   },
   {
    "tlg": "028",
@@ -270,7 +359,11 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 74878
+   "bytes": 76440,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Μενέξενος": {"sign": "Men", "name": "Menexenos"}
+   }
   },
   {
    "tlg": "025",
@@ -279,8 +372,11 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 112674,
-   "speakers": ["Sok", "Hip"]
+   "bytes": 115196,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Ἱππίας": {"sign": "Hip", "name": "Hippias"}
+   }
   },
   {
    "tlg": "029",
@@ -289,7 +385,11 @@
    "part": "Zweiter Theil, Dritter Band",
    "year": 1809,
    "scan": "platonswerke23plat",
-   "bytes": 25518
+   "bytes": 29066,
+   "persons": {
+    "Σωκράτης": {"sign": "Sok", "name": "Sokrates"},
+    "Κλειτοφῶν": {"sign": "Kleit", "name": "Kleitophon"}
+   }
   },
   {
    "tlg": "030",

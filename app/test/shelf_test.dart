@@ -586,6 +586,18 @@ void main() {
       expect(storage.files, isNot(contains('la.meaning.meaning')));
       expect(utf8.decode(storage.files['meaning.json']!), '{}');
     });
+
+    test('ensureModelsLoaded and unchanged loadModels do not trigger extra rebuilds', () async {
+      final shelf = await shelfWith([], storage: storage);
+      var notifications = 0;
+      shelf.addListener(() => notifications++);
+      await shelf.ensureModelsLoaded();
+      expect(notifications, 1);
+      await shelf.ensureModelsLoaded();
+      expect(notifications, 1);
+      await shelf.loadModels();
+      expect(notifications, 1);
+    });
   });
 
   test('a build for a store installs nothing that stores do not allow', () async {

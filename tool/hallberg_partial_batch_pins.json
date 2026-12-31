@@ -1,0 +1,33 @@
+{
+  "schema": 1,
+  "kind": "verified-batch-bundle",
+  "revision": "2bec740a226b069f248244fae79222227b3c90ba",
+  "batch_receipts": [
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-1-ceda570b74e5cbe073fd035553920b8ec04ac591e219b8a081544072874ab030.json",
+      "sha256": "ceda570b74e5cbe073fd035553920b8ec04ac591e219b8a081544072874ab030"
+    },
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-2-a0ab8eac4332f4c8a53f724b864d366708dc7237268816cc06e2f5fdf5bb131e.json",
+      "sha256": "a0ab8eac4332f4c8a53f724b864d366708dc7237268816cc06e2f5fdf5bb131e"
+    },
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-3-6e57cad81284bb14bc68d84408d485704d9733c5d6d139f0afcacddcb0a82c3d.json",
+      "sha256": "6e57cad81284bb14bc68d84408d485704d9733c5d6d139f0afcacddcb0a82c3d"
+    },
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-4-8d74678aa7c6f726c70a6fbeab8ba4c1b3f5ce3ac01c466f7a5b7fc3d083a7e3.json",
+      "sha256": "8d74678aa7c6f726c70a6fbeab8ba4c1b3f5ce3ac01c466f7a5b7fc3d083a7e3"
+    },
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-5-a8c23f246e569057365fa93400a90f722733ea4b6bee40fb1ce9cec47aede6ac.json",
+      "sha256": "a8c23f246e569057365fa93400a90f722733ea4b6bee40fb1ce9cec47aede6ac"
+    },
+    {
+      "path": "audit/hallberg-scta-batch-d52fb0ebcfd9033a9f5b5201026880cce16a481e3ad6a474a6e1104afa24a869-6-292c359b79a597f1303fcb0d5e463c73c0bf98009bc6a2257b2ca6626705aad2.json",
+      "sha256": "292c359b79a597f1303fcb0d5e463c73c0bf98009bc6a2257b2ca6626705aad2"
+    }
+  ],
+  "bundle_sha256": "73ecf62d4a9b01fb3ec94441ff72ca3c5f2782677ae5865c6120d1b4d1c5caa3",
+  "count": 1080
+}

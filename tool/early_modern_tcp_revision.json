@@ -1,0 +1,17 @@
+{
+  "schema": 1,
+  "releases": [
+    {
+      "registry_sha256": "b0f6974898c254be65620f45a9599a1855637006a74d616cc49e2d219ae298d7",
+      "hf_revision": "5b47dcd1b1deb92f644a53892b78012b34d8dacd"
+    },
+    {
+      "registry_sha256": "c063f4aa64234440ae5f9136206fbe92aee2f2bc1ea775a9dc5cf236f92a3aea",
+      "hf_revision": "a06b41115199ae97a6176890d811d475a18bc0e2"
+    },
+    {
+      "registry_sha256": "42224f3e13c2a6a3a347c081c0f7161ce72046d2ea89e998b04c227a34c3c1cc",
+      "hf_revision": "2b064abb0c55dd8a24050381d8820dae0f63b276"
+    }
+  ]
+}

@@ -38,6 +38,50 @@ HtrPageResult page(List<String> labels, {String model = 'one'}) => HtrPageResult
 );
 
 void main() {
+  test('flag replacement characters independently of OCR confidence', () {
+    final primary = page(['good', 'd�mage']);
+    final rows = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: page(['g�od', 'damage']),
+    ));
+    expect(rows.map((r) => r['reason']), ['encoding', 'encoding']);
+  });
+  test('flag reversed lines without moving them or losing another review reason', () {
+    final source = page(['first', 'second']);
+    final lines = source.lines.reversed.toList();
+    final rows = reviewEvidence(lines, (primary: source, second: null));
+    expect(rows.map((r) => r['original']), ['second', 'first']);
+    expect(rows.last['reason'], 'order');
+    final paired = reviewEvidence(lines, (primary: source, second: page(['second', 'other'])));
+    expect(paired.last['orderWarning'], 'true');
+    expect(paired.last['reason'], 'disagreement');
+  });
+
+  test('page comparisons preserve physical lines and isolate punctuation', () {
+    final primary = page(['Das iſt', 'ſein Werk.', 'Ende']);
+    final secondary = page(['Das ist sein Werk! Endo'], model: 'two');
+    final json = secondary.toJson();
+    final line = (json['lines'] as List<Object?>).single as Map<String, Object?>;
+    line['type'] = 'page';
+    final rows = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: HtrPageResult.fromJson(json),
+    ));
+    expect(rows.map((r) => r['original']), ['Das iſt', 'ſein Werk.', 'Ende']);
+    expect(rows.map((r) => r['alternative']), ['Das ist', 'sein Werk!', 'Endo']);
+    expect(rows.map((r) => r['reason']), [null, 'punctuation', 'disagreement']);
+    expect(rows[1]['bbox'], '1.0,60.0,99.0,40.0');
+    line['text'] = 'unrelated contents';
+    final rejected = reviewEvidence(primary.lines, (
+      primary: primary,
+      second: HtrPageResult.fromJson(json),
+    ));
+    expect(
+      rejected.every((e) => e['projection'] == 'unavailable' && !e.containsKey('alternative')),
+      isTrue,
+    );
+  });
+
   test('checkpoints bind both input and settings and survive restart', () async {
     final storage = MemoryStorage();
     int calls = 0;

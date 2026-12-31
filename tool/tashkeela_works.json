@@ -79,5 +79,59 @@
     "title": "Nayl al-awṭār",
     "scope": "19th c. Excerpt, not complete.",
     "sha256": "b72d3a285dbcef672df6d288ecd3c5be856636e1934fc5f03fd2c3d1c4797a88"
+  },
+  {
+    "filename": "المحلى.txt",
+    "author_id": "ibn-hazm",
+    "author": "Ibn Ḥazm",
+    "work_id": "al-muhalla",
+    "title": "Al-Muḥallā",
+    "scope": "11th c. Ẓāhirī jurisprudence. Header names Dār al-Fikr and Raqamiya; source declares vocalized print pagination, reaching vol. 11 p. 418. Exact edition and completeness unverified.",
+    "sha256": "c240723030665c6abda7a2deff0189a1a83dd355e5642509e6e3d4464d1ceb4d"
+  },
+  {
+    "filename": "كشف الأسرار.txt",
+    "author_id": "abd-al-aziz-al-bukhari",
+    "author": "ʿAbd al-ʿAzīz al-Buḫārī",
+    "work_id": "kashf-al-asrar",
+    "title": "Kašf al-asrār ʿan uṣūl Faḫr al-Islām al-Bazdawī",
+    "scope": "14th c. Ḥanafī legal theory. Opening matches https://app.turath.io/book/9062?page=1; excerpt, edition unspecified.",
+    "sha256": "33f1e960582d454eb553416894e4c417343e5082c536a28e1ad2372a23439636"
+  },
+  {
+    "filename": "سيرة ابن هشام.txt",
+    "author_id": "ibn-hisham",
+    "author": "ʿAbd al-Malik Ibn Hišām",
+    "work_id": "al-sira-al-nabawiyya",
+    "title": "Al-Sīra al-nabawiyya",
+    "scope": "9th c. Biography and historical prose. Header names al-islam.com and vocalized print pagination; source ends with completion of part four. Edition and completeness unverified.",
+    "sha256": "a688742551f285379da6c29e32075f3e29ec746d4062f2303a844ae4de3f7a9c"
+  },
+  {
+    "filename": "مغازي الواقدي.txt",
+    "author_id": "al-waqidi",
+    "author": "Muḥammad ibn ʿUmar al-Wāqidī",
+    "work_id": "al-maghazi",
+    "title": "Al-Maġāzī",
+    "scope": "9th c. Historical prose. Header names al-islam.com and vocalized print pagination; source ends with a completion statement. Edition and completeness unverified.",
+    "sha256": "1771338b3d71f61323bcbc87b98157c1aefc2f3258bd75a2cb6c81fce4136f34"
+  },
+  {
+    "filename": "كتاب الأم للشافعي.txt",
+    "author_id": "al-shafii",
+    "author": "Muḥammad ibn Idrīs al-Šāfiʿī",
+    "work_id": "al-umm",
+    "title": "Al-Umm",
+    "scope": "9th c. Šāfiʿī jurisprudence. Extract from purity and fasting material, not complete. Edition unspecified.",
+    "sha256": "b521f8c8cd275a2f7201dc828c3bec5e06a88f81587a560fff36375ec11522a6"
+  },
+  {
+    "filename": "صحيفة السجادية.txt",
+    "author_id": "ali-zayn-al-abidin",
+    "author": "ʿAlī Zayn al-ʿĀbidīn (attributed)",
+    "work_id": "al-sahifa-al-sajjadiyya",
+    "title": "Al-Ṣaḥīfa al-saǧǧādiyya",
+    "scope": "Early devotional prose, attributed to ʿAlī ibn al-Ḥusayn. Includes transmission preface; edition and completeness unverified.",
+    "sha256": "c13c8144ee5193dd0720c65cdb05578a8887368aef292f8ef110c0c05c74cc9f"
   }
 ]

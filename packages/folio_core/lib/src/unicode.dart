@@ -55,13 +55,69 @@ void _decompose(int rune, List<int> out) {
   single == null ? out.add(rune) : _decompose(single, out);
 }
 
+void _decomposeWithoutMarks(int rune, List<int> out) {
+  if (rune < 0xC0) {
+    out.add(rune);
+    return;
+  }
+  final pair = _pairs[rune];
+  if (pair != null) {
+    _decomposeWithoutMarks(pair.$1, out);
+    _decomposeWithoutMarks(pair.$2, out);
+    return;
+  }
+  final single = _singles[rune];
+  if (single != null) {
+    _decomposeWithoutMarks(single, out);
+    return;
+  }
+  if (!isMark(rune)) out.add(rune);
+}
+
+/// Canonical decomposition of [text] appended to [out], skipping nonspacing
+/// and enclosing marks without sorting mark runs.
+void decomposeWithoutMarks(String text, List<int> out) {
+  final len = text.length;
+  for (var i = 0; i < len; i++) {
+    var rune = text.codeUnitAt(i);
+    if (rune >= 0xD800 && rune <= 0xDBFF && i + 1 < len) {
+      final low = text.codeUnitAt(i + 1);
+      if (low >= 0xDC00 && low <= 0xDFFF) {
+        rune = 0x10000 + ((rune - 0xD800) << 10) + (low - 0xDC00);
+        i++;
+      }
+    }
+    if (rune < 0xC0) {
+      out.add(rune);
+    } else {
+      _decomposeWithoutMarks(rune, out);
+    }
+  }
+}
+
 /// Canonical decomposition with marks in canonical order. Hangul syllables and
 /// CJK compatibility ideographs are left as they are.
 List<int> decompose(String text) {
   final out = <int>[];
-  for (final rune in text.runes) {
-    _decompose(rune, out);
+  var mayHaveMarks = false;
+  final len = text.length;
+  for (var i = 0; i < len; i++) {
+    var rune = text.codeUnitAt(i);
+    if (rune >= 0xD800 && rune <= 0xDBFF && i + 1 < len) {
+      final low = text.codeUnitAt(i + 1);
+      if (low >= 0xDC00 && low <= 0xDFFF) {
+        rune = 0x10000 + ((rune - 0xD800) << 10) + (low - 0xDC00);
+        i++;
+      }
+    }
+    if (rune < 0xC0) {
+      out.add(rune);
+    } else {
+      mayHaveMarks = true;
+      _decompose(rune, out);
+    }
   }
+  if (!mayHaveMarks || out.length <= 1) return out;
   // Insertion sort inside each run of marks: runs are a handful long.
   for (var i = 1; i < out.length; i++) {
     final c = combiningClass(out[i]);
@@ -79,6 +135,14 @@ List<int> decompose(String text) {
 
 /// Canonical composition (NFC), with the same exceptions as [decompose].
 String compose(String text) {
+  var ascii = true;
+  for (var i = 0; i < text.length; i++) {
+    if (text.codeUnitAt(i) >= 0x80) {
+      ascii = false;
+      break;
+    }
+  }
+  if (ascii) return text;
   final runes = decompose(text);
   final out = <int>[];
   var starter = -1;

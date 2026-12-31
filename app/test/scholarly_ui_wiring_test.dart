@@ -1,0 +1,521 @@
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/data/storage.dart';
+import 'package:crispfolio/pages/terminology_page.dart';
+import 'package:crispfolio/parts/details.dart';
+import 'package:crispfolio/parts/entries.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'support.dart';
+
+void main() {
+  testWidgets(
+    'SCH-08: Entries surfaces historical dictionary author, edition, licence, and primary citation count',
+    (tester) async {
+      final lex = PackBuilder(
+        PackInfo(
+          id: 'lewis-short',
+          title: 'A Latin Dictionary (Lewis and Short)',
+          language: 'la',
+          licence: Licence.parse('CC-BY-SA-3.0'),
+          attribution: 'Lewis & Short (1879), via Perseus Digital Library',
+          source: 'https://github.com/PerseusDL/lexica',
+          references: 'lexicon',
+        ),
+      );
+      lex
+        ..passage('ratio')
+        ..token('ratio', after: ': ')
+        ..token('reckoning, ', after: '')
+        ..token('Cic. Tusc. 1.10');
+
+      final shelf = await shelfWith([ImportResult(lex)]);
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Entries([
+                  {
+                    'dictionary': 'lewis-short',
+                    'ref': 'ratio',
+                    'headword': 'ratio',
+                    'text': 'ratio: reckoning, Cic. Tusc. 1.10',
+                    'places': [
+                      {'work': 'Cic. Tusc.', 'ref': '1.10', 'start': 18, 'end': 33},
+                    ],
+                  },
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final provenance = find.byKey(const ValueKey('historical-dict-provenance-lewis-short'));
+      expect(provenance, findsOneWidget);
+      final text = tester.widget<Text>(provenance).data!;
+      expect(text, contains('Charlton T. Lewis & Charles Short'));
+      expect(text, contains('Oxford: Clarendon Press, 1879'));
+      expect(text, contains('1 primary citation'));
+    },
+  );
+
+  testWidgets(
+    'SCH-05: PassageDetails distinguishes Reviewed explicit quote annotations from unreviewed Candidate quotation matches',
+    (tester) async {
+      final src = PackBuilder(
+        PackInfo(
+          id: 'vulgate-ex',
+          title: 'Vulgate Genesis',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Vulgate Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      src
+        ..passage('1.1')
+        ..token('In', after: ' ')
+        ..token('principio', after: ' ')
+        ..token('creavit', after: ' ')
+        ..token('Deus', after: ' ')
+        ..token('caelum', after: ' ')
+        ..token('et', after: ' ')
+        ..token('terram')
+        ..passage('1.3')
+        ..token('Fiat', after: ' ')
+        ..token('lux', after: ' ')
+        ..token('et', after: ' ')
+        ..token('facta', after: ' ')
+        ..token('est', after: ' ')
+        ..token('lux');
+
+      final comm = PackBuilder(
+        PackInfo(
+          id: 'schol-comm',
+          title: 'Scholastic Commentary',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Commentary Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      comm
+        ..passage('q1')
+        ..token('Scriptura', after: ' ')
+        ..token('dicit', after: ' ')
+        ..token('In', after: ' ')
+        ..token('principio', after: ' ')
+        ..token('creavit', after: ' ')
+        ..token('Deus', after: ' ')
+        ..token('caelum', after: ' ')
+        ..token('et', after: ' ')
+        ..token('terram', after: ' ')
+        ..token('item', after: ' ')
+        ..token('Fiat', after: ' ')
+        ..token('lux', after: ' ')
+        ..token('et', after: ' ')
+        ..token('facta', after: ' ')
+        ..token('est', after: ' ')
+        ..token('lux');
+      // Only Genesis 1.1 is explicitly reviewed; Genesis 1.3 remains an unreviewed candidate.
+      comm.annotations.add(
+        Annotation('quote', 2, 9, const {
+          'source': 'vulgate-ex',
+          'ref': '1.1',
+          'status': 'verified',
+        }),
+      );
+
+      final shelf = await shelfWith([ImportResult(src), ImportResult(comm)]);
+      addTearDown(shelf.dispose);
+      final commPack = await shelf.open('schol-comm');
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(commPack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Open Related passages section if collapsed, or scroll directly to Quotation candidates.
+      final related = find.text('Related passages');
+      if (related.evaluate().isNotEmpty) {
+        await tester.scrollUntilVisible(related, 200, scrollable: find.byType(Scrollable).first);
+        if (find.text('Quotation candidates').evaluate().isEmpty) {
+          await tester.tap(related);
+          await tester.pumpAndSettle();
+        }
+      }
+
+      expect(find.text('Quotation candidates'), findsOneWidget);
+      expect(find.text('Reviewed'), findsOneWidget);
+      expect(find.text('Candidate'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: PassageDetails and WordDetails surface philosophical concepts in German, Greek, and Sanskrit and jump to TerminologyPage',
+    (tester) async {
+      final deBuilder = PackBuilder(
+        PackInfo(
+          id: 'ethics-de',
+          title: 'Ethik-Vorlesung',
+          language: 'de',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      deBuilder
+        ..passage('1')
+        ..token('Tugend', after: ' ')
+        ..token('und', after: ' ')
+        ..token('Glückseligkeit', after: '.');
+
+      final grcBuilder = PackBuilder(
+        PackInfo(
+          id: 'aristotle-grc',
+          title: 'Metaphysica',
+          language: 'grc',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Fixture',
+          source: 'fixture',
+          references: 'numbers',
+        ),
+      );
+      grcBuilder
+        ..passage('1')
+        ..token('ἀληθείας', after: ' ')
+        ..token('καὶ', after: ' ')
+        ..token('οὐσίας')
+        ..layer('lemma', ['ἀλήθεια', 'καί', 'οὐσία']);
+
+      final shelf = await shelfWith([ImportResult(deBuilder), ImportResult(grcBuilder)]);
+      addTearDown(shelf.dispose);
+      final dePack = await shelf.open('ethics-de');
+      final grcPack = await shelf.open('aristotle-grc');
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      // 1) PassageDetails detects Tugend (virtue-arete) and Glückseligkeit (happiness-eudaimonia).
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(dePack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      final related = find.text('Related passages');
+      if (related.evaluate().isNotEmpty && find.text('Philosophical terms').evaluate().isEmpty) {
+        await tester.ensureVisible(related.first);
+        await tester.tap(related.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.text('Philosophical terms'), findsOneWidget);
+      expect(find.byKey(const ValueKey('passage-term-virtue-arete')), findsOneWidget);
+      expect(find.byKey(const ValueKey('passage-term-happiness-eudaimonia')), findsOneWidget);
+
+      // Tapping a detected concept opens TerminologyPage focused on that concept.
+      await tester.ensureVisible(find.byKey(const ValueKey('passage-term-virtue-arete')));
+      await tester.tap(find.byKey(const ValueKey('passage-term-virtue-arete')));
+      await tester.pumpAndSettle();
+      expect(find.text('Terminology concordance'), findsOneWidget);
+      expect(find.textContaining('ἀρετή'), findsWidgets);
+      expect(find.textContaining('الفضيلة'), findsOneWidget);
+
+      // 2) WordDetails matches inflected Greek ἀληθείας via its lemma ἀλήθεια -> truth-aletheia.
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('word-detail-term'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.word(grcPack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final termChip = find.byKey(const ValueKey('word-term-truth-aletheia'));
+      await tester.scrollUntilVisible(termChip, 200, scrollable: find.byType(Scrollable).first);
+      expect(termChip, findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage filters concepts by domain and attestations by language chip',
+    (tester) async {
+      final fa =
+          PackBuilder(
+              PackInfo(
+                id: 'akhlagh-fa',
+                title: 'Akhlaq-i Nasiri',
+                language: 'fa',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Tusi Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('فضیلت', after: ' ')
+            ..token('و', after: ' ')
+            ..token('سعادت');
+
+      final de =
+          PackBuilder(
+              PackInfo(
+                id: 'tugend-de',
+                title: 'Tugendlehre',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Kant Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Die', after: ' ')
+            ..token('Tugend', after: ' ')
+            ..token('ist', after: ' ')
+            ..token('stark');
+
+      final shelf = await shelfWith([ImportResult(fa), ImportResult(de)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Filter to Ethics domain -> shows Virtue / Excellence, hides Metaphysics Active Intellect.
+      await tapVisible(tester, find.byKey(const ValueKey('domain-filter-Ethics')));
+      await tester.pumpAndSettle();
+      expect(find.widgetWithText(ChoiceChip, 'Virtue / Excellence'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'Active Intellect'), findsNothing);
+
+      await tapVisible(tester, find.widgetWithText(ChoiceChip, 'Virtue / Excellence'));
+      await tester.pumpAndSettle();
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+
+      // Tap German expression chip -> keeps German attestation, hides Persian.
+      await tapVisible(tester, find.byKey(const ValueKey('expr-de-')));
+      await tester.pumpAndSettle();
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsNothing);
+
+      // Tap All -> restores both attestations.
+      await tapVisible(tester, find.widgetWithText(FilterChip, 'All'));
+      await tester.pumpAndSettle();
+      expect(find.text('Akhlaq-i Nasiri · 1'), findsOneWidget);
+      expect(find.text('Tugendlehre · 1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage persists custom concepts and review status across Shelf reload and surfaces custom terms in PassageDetails',
+    (tester) async {
+      final storage = MemoryStorage();
+      final latin =
+          PackBuilder(
+              PackInfo(
+                id: 'scotus-la',
+                title: 'Ordinatio',
+                language: 'la',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Haecceitas', after: ' ')
+            ..token('est', after: ' ')
+            ..token('natura');
+
+      final shelf = await shelfWith([ImportResult(latin)], storage: storage);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Add a custom multilingual philosophical concept ("Haecceity").
+      await tester.tap(find.byKey(const ValueKey('add-custom-term')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('custom-term-label')), 'Haecceity');
+      await tester.enterText(find.byKey(const ValueKey('custom-term-domain')), 'Metaphysics');
+      await tester.enterText(
+        find.byKey(const ValueKey('custom-term-sense')),
+        'Scotist principle of individuation',
+      );
+      await tester.enterText(
+        find.byKey(const ValueKey('custom-term-expressions')),
+        'la: haecceitas; de: Diesheit; en: haecceity',
+      );
+      await tester.tap(find.byKey(const ValueKey('custom-term-save')));
+      await tester.pumpAndSettle();
+
+      expect(find.text('Haecceity'), findsWidgets);
+      expect(find.text('Ordinatio · 1'), findsOneWidget);
+
+      // Mark the attestation reviewed and reload a fresh Shelf from the same storage.
+      await tapVisible(tester, find.text('Mark reviewed').first);
+      await tester.pumpAndSettle();
+      expect(shelf.terminologyReviews.values, contains(TermReviewStatus.reviewed));
+
+      final reloaded = Shelf(storage, openModels: (_) => FakeModels());
+      await reloaded.load();
+      addTearDown(reloaded.dispose);
+      expect(reloaded.customTerms.map((c) => c.id), contains('custom-haecceity'));
+      expect(reloaded.terminologyReviews.values, contains(TermReviewStatus.reviewed));
+
+      // Custom concept is automatically detected inside PassageDetails in the Reader GUI.
+      final pack = await reloaded.open('scotus-la');
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: reloaded,
+          child: MaterialApp(
+            key: const ValueKey('custom-passage-details'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final related = find.text('Related passages');
+      if (related.evaluate().isNotEmpty && find.text('Philosophical terms').evaluate().isEmpty) {
+        await tester.ensureVisible(related.first);
+        await tester.tap(related.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const ValueKey('passage-term-custom-haecceity')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'SCH-03: TerminologyPage Compare editions audits terminology consistency and Imports TSV glossaries',
+    (tester) async {
+      final grc =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-grc',
+                title: 'Physica (Greek)',
+                language: 'grc',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('κινήσεσι', after: ' ')
+            ..token('καὶ', after: ' ')
+            ..token('ἀληθείας')
+            ..layer('lemma', ['κίνησις', 'καί', 'ἀλήθεια']);
+
+      final de =
+          PackBuilder(
+              PackInfo(
+                id: 'phys-de',
+                title: 'Physik (Deutsch)',
+                language: 'de',
+                licence: Licence.parse('CC0-1.0'),
+                attribution: 'Fixture',
+                source: 'fixture',
+                references: 'numbers',
+              ),
+            )
+            ..passage('1')
+            ..token('Von', after: ' ')
+            ..token('der', after: ' ')
+            ..token('Bewegung');
+
+      final shelf = await shelfWith([ImportResult(grc), ImportResult(de)]);
+      addTearDown(shelf.dispose);
+
+      tester.view
+        ..physicalSize = const Size(1100, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: TerminologyPage()),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch to Compare editions mode -> finds matched Bewegung and unmatched Truth.
+      await tester.tap(find.byKey(const ValueKey('toggle-compare-mode')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('κινήσεσι → Bewegung'), findsOneWidget);
+      expect(find.textContaining('Truth: ἀληθείας'), findsOneWidget);
+
+      // Filter to Unmatched only -> hides matched Bewegung row.
+      await tapVisible(tester, find.byKey(const ValueKey('compare-filter-unmatched')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Truth: ἀληθείας'), findsOneWidget);
+      expect(find.textContaining('κινήσεσι → Bewegung'), findsNothing);
+
+      // Open Import/Export glossary dialog and import a TSV entry.
+      await tester.tap(find.byKey(const ValueKey('glossary-exchange')));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.byKey(const ValueKey('glossary-import-input')),
+        'custom-dasein\tDasein\tOntology\tla: existentia; de: Dasein; en: being-there',
+      );
+      await tester.tap(find.byKey(const ValueKey('glossary-import-submit')));
+      await tester.pumpAndSettle();
+      expect(shelf.customTerms.map((c) => c.id), contains('custom-dasein'));
+      expect(tester.takeException(), isNull);
+    },
+  );
+}

@@ -249,7 +249,7 @@ final List<Command> _studyCommands = [
   Command(
     'define',
     'look_up_lexicon',
-    'Looks a word up in the installed dictionaries, by headword or Strong number (G3056, H430).',
+    'Looks up a headword, Latin inflection or Strong number (G3056, H430) in installed dictionaries.',
     const [
       Param('word', 'Headword or Strong number', required: true),
       Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
@@ -260,12 +260,28 @@ final List<Command> _studyCommands = [
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
-        '${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
+        '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
             '${e['text']}\n'
             '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
             '[${e['licence']}] ${e['attribution']}\n',
       if (_list(r, 'entries').isEmpty) 'Not found',
     ].join('\n').trimRight(),
+  ),
+  Command(
+    'compact-define',
+    'look_up_compact_lexicon',
+    'Queries an installed, independently verified compact lexical source without network. '
+        'Root results are derivational families, not equivalent senses. Definitions may be unreviewed.',
+    const [
+      Param('word', 'Written form, lemma, or root', required: true),
+      Param('dictionary', 'Reviewed compact dictionary ID', required: true),
+      Param('field', 'form, lemma or root', fallback: 'lemma'),
+      Param('exact', 'Exact spelling only: yes or no', fallback: 'no'),
+      Param('offset', 'Skip this many matches', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum matches (1..1000)', type: 'integer', fallback: 50),
+    ],
+    _compactDefine,
+    (r) => const JsonEncoder.withIndent('  ').convert(r),
   ),
   Command(
     'variants',
@@ -323,6 +339,95 @@ final List<Command> _studyCommands = [
               '${(d['edition'] as String).isEmpty ? '–' : d['edition']}  (${d['basis']})',
       ],
       if (r['more_passages'] != null) '… ${r['more_passages']} more passages',
+      _credit(r),
+    ].join('\n'),
+  ),
+  Command(
+    'arose',
+    'set_reading_descent',
+    'Writes down which reading of a place arose from which, in your judgement. It counts instead of what the '
+        'edition says about this place, which stays in the text, and family follows it. With open=yes, '
+        'nobody knows from which this one arose; with remove=yes, what the edition says about the place counts again.',
+    const [
+      _text,
+      Param('ref', 'Passage of the place', required: true),
+      Param('reading', 'The younger reading; empty if the words are left out', required: true),
+      Param('from', 'The older reading from which it arose; empty if it is an omission'),
+      Param(
+        'words',
+        'What the edition has there, if several places of the passage have these readings',
+      ),
+      Param('open', 'yes: it is unknown from which reading it arose', fallback: 'no'),
+      Param('remove', 'yes: take back what you said about this place', fallback: 'no'),
+    ],
+    _arose,
+    (r) => [
+      '${r['ref']}  ${r['edition']}',
+      for (final o in _list(r, 'order'))
+        '  ${(o['from'] as String).isEmpty ? '–' : o['from']} → ${(o['reading'] as String).isEmpty ? '–' : o['reading']}',
+      if (_list(r, 'order').isEmpty) '  The order of these readings is open.',
+    ].join('\n'),
+    stores: true,
+  ),
+  Command(
+    'family',
+    'witness_family',
+    'How the witnesses of a text are related, after the Coherence-Based Genealogical Method: which older '
+        'texts explain each of them, though scribes mixed their copies. "Older" is said of the texts, not of '
+        'the manuscripts. With witness, how that one is related to all others; with ref, the readings of a '
+        'passage and which witnesses do not have them from their nearest ancestors: if there are many, '
+        'the same change was made several times. Needs an edition that says which reading arose from which, '
+        'or original=yes.',
+    const [
+      _text,
+      Param('witness', 'One of the names or signs that states lists; "text" is the edition itself'),
+      Param('ref', 'Passage whose readings are followed through the family'),
+      Param('within', 'Count only this part of the text, such as one book'),
+      Param(
+        'original',
+        'yes: where the edition says nothing, all readings arose from the one in its text',
+        fallback: 'no',
+      ),
+      Param('hands', 'yes: compare correctors too', fallback: 'no'),
+      Param(
+        'least',
+        'Leave out witnesses that have words at fewer than so many percent of the places',
+        type: 'integer',
+        fallback: 33,
+      ),
+      Param('limit', 'Maximum number of relatives of a witness', type: 'integer', fallback: 20),
+    ],
+    _family,
+    (r) => [
+      '${r['places']} places. ${switch (r['order']) {
+        'stated' => 'It is said for ${r['stated_places']} which readings arose from which.',
+        'supposed' => 'All readings are supposed to have arisen from the text of the edition.',
+        _ => 'The order of the readings is unknown.',
+      }}',
+      for (final b in _list(r, 'tree'))
+        '${'  ' * (b['depth'] as int)}${b['witness']}'
+            '${(b['from'] as List).isEmpty ? '' : '  ${b['changes']} changes'}'
+            '${(b['from'] as List).length < 2 ? '' : ', also from ${(b['from'] as List).skip(1).join(', ')}'}',
+      for (final k in _list(r, 'nearest')) '${k['witness']}  ${k['agreement']} %  ${k['to']}',
+      if (r['witness'] != null) ...[
+        if (r['from'] case final List<Object?> from)
+          from.isEmpty
+              ? '${r['witness']}: no other text is older'
+              : '${r['witness']} from ${from.join(', ')} with ${r['changes']} changes',
+        for (final k in _list(r, 'kin'))
+          '  ${k['witness']}  ${k['agreement']} %  ${k['agreeing']} of ${k['shared']}'
+              '${r['order'] == 'unknown' ? '' : '  older at ${k['older']}, younger at ${k['younger']}'}',
+        if (r['more'] != null) '  … ${r['more']} more',
+      ],
+      for (final o in _list(r, 'readings')) ...[
+        '${o['ref']}  ${(o['text'] as String).isEmpty ? '–' : o['text']}',
+        '      ${(o['witnesses'] as List).join(' ')}',
+        if ((o['first'] as List).isNotEmpty)
+          '      not from an ancestor: ${(o['first'] as List).join(' ')}',
+      ],
+      if (_list(r, 'tree').isNotEmpty || _list(r, 'nearest').isNotEmpty)
+        if ((r['left_out'] as List).isNotEmpty) 'Too short: ${(r['left_out'] as List).join(' ')}',
+      if (r['note'] != null) 'Note: ${r['note']}',
       _credit(r),
     ].join('\n'),
   ),
@@ -826,4 +931,676 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'terms',
+    'terminology_concordance',
+    'Looks up cross-language philosophical concepts across Arabic, Judaeo-Arabic, Hebrew, '
+        'Ancient Greek, Latin, Persian, Classical Syriac, Sanskrit, English, German, and French; '
+        'can filter by domain or language, detect concepts occurring in a passage (including via '
+        'lemmas), audit translation consistency against an aligned edition (`with`), and extract '
+        'attributed attestations from installed editions.',
+    const [
+      Param('query', 'Term, transliteration, concept label, or ID in any script'),
+      Param('domain', 'Optional domain filter (e.g. Metaphysics, Logic, Ethics, Psychology)'),
+      Param('language', 'Optional language filter (e.g. grc, la, ar, he, fa, syc, sa, en, de, fr)'),
+      Param('text', 'Optional installed text ID to detect philosophical concepts in'),
+      Param('ref', 'Optional passage reference within text (when text is given)'),
+      Param(
+        'with',
+        'Optional aligned target text ID to compare philosophical terminology rendering against text',
+      ),
+      Param(
+        'glossary',
+        'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
+      ),
+      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+    ],
+    _terms,
+    (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['json'] case final String rawJson) return rawJson.trimRight();
+      if (r['comparison'] case final List<Object?> rawComp) {
+        final hits = rawComp.cast<Map<String, Object?>>();
+        if (hits.isEmpty) {
+          return 'No comparable philosophical concepts found between ${r['source']} and ${r['target']}.';
+        }
+        return [
+          'Terminology comparison: ${r['source']} → ${r['target']} '
+              '(${r['matchedCount']} matched, ${r['unmatchedCount']} unmatched)',
+          for (final h in hits)
+            h['matched'] == true
+                ? '  [✓] ${h['ref']}  ${h['conceptLabel']}: ${h['sourceForm']} → ${h['targetForm']}'
+                : '  [?] ${h['ref']}  ${h['conceptLabel']}: ${h['sourceForm']} → (no registered ${h['targetLanguage']} equivalent)',
+        ].join('\n');
+      }
+      final concepts = _list(r, 'concepts');
+      if (concepts.isEmpty) return 'No matching terminology concept.';
+      return [
+        for (final c in concepts) ...[
+          '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
+          if ((c['sense'] as String? ?? '').isNotEmpty) '  ${c['sense']}',
+          if ((c['loci'] as List? ?? const []).isNotEmpty)
+            '  Loci: ${(c['loci']! as List).join(' · ')}',
+          '  ${[for (final e in _list(c, 'expressions')) '${e['language']}: ${e['form']}'].join(' · ')}',
+          for (final a in _list(c, 'attestations'))
+            '  [${a['status']}] ${a['editionId']} ${a['ref']}  ${a['passageExcerpt']}  (${a['attribution']}, ${a['licence']})',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'identity',
+    'scholarly_identity',
+    'Resolves stable four-level scholarly IDs (author, work, translation, edition) with '
+        'multilingual script and title variants, and guards against merging bare shared short '
+        'author names.',
+    const [
+      Param('text', 'Installed text ID to resolve four-level scholarly identity for'),
+      Param('query', 'Author or work name in any script, or canonical author:/work: ID'),
+    ],
+    _identity,
+    (r) {
+      final lines = <String>[];
+      if (r['ambiguous'] == true) {
+        lines.add(
+          'Ambiguous bare short author name "${r['query']}": provide a qualifying epithet, '
+          'toponym, or patronymic before linking.',
+        );
+      }
+      if (r['edition'] case final Map<String, Object?> ed) {
+        lines.add('Author: ${ed['authorId']} (${ed['canonicalAuthor']})');
+        lines.add('Work: ${ed['workId']} (${ed['canonicalWork']})');
+        lines.add('Translation: ${ed['translationId']}');
+        lines.add('Edition: ${ed['editionId']}');
+        if (ed['ambiguousAuthor'] == true) {
+          lines.add('Warning: bare short author name kept unmerged.');
+        }
+      }
+      if (r['author'] case final Map<String, Object?> a) {
+        lines.add(
+          '${a['preferredName']} (${a['id']}'
+          '${(a['floruit'] as String? ?? '').isEmpty ? '' : ', ${a['floruit']}'})',
+        );
+        if (a['scriptVariants'] case final Map<String, Object?> variants) {
+          lines.add(
+            '  ${[for (final e in variants.entries) '${e.key}: ${(e.value as List).join(', ')}'].join(' · ')}',
+          );
+        }
+      }
+      if (r['work'] case final Map<String, Object?> w) {
+        lines.add('${w['preferredTitle']} (${w['id']})');
+        if (w['titleVariants'] case final Map<String, Object?> variants) {
+          lines.add(
+            '  ${[for (final e in variants.entries) '${e.key}: ${(e.value as List).join(', ')}'].join(' · ')}',
+          );
+        }
+      }
+      for (final w in _list(r, 'works')) {
+        lines.add('  ${w['preferredTitle']} (${w['id']})');
+      }
+      for (final ed in _list(r, 'editions')) {
+        lines.add('${ed['editionId']}  ${ed['authorId']}  ${ed['workId']}  ${ed['translationId']}');
+      }
+      if (lines.isEmpty) return 'No matching scholarly identity.';
+      return lines.join('\n');
+    },
+  ),
+  Command(
+    'quotations',
+    'find_quotation_candidates',
+    'Detects candidate quotations from a source edition inside a citing edition with exact token '
+        'spans, review status, attribution, and licence (SCH-05). Automatic matches stay tagged '
+        'as candidates until reviewed.',
+    const [
+      _text,
+      Param('source', 'Id of the source edition to search for quotations', required: true),
+      Param('min_tokens', 'Minimum contiguous shared tokens', type: 'integer', fallback: 4),
+      Param('limit', 'Maximum candidates to return', type: 'integer', fallback: 50),
+    ],
+    _quotations,
+    (r) {
+      final items = _list(r, 'candidates');
+      if (items.isEmpty) return 'No quotation candidates found.';
+      return [
+        for (final c in items) ...[
+          '${c['citingEditionId']} ${c['citingRef']} [${c['citingStart']}..${c['citingEnd']}] '
+              '→ ${c['sourceEditionId']} ${c['sourceRef']} [${c['sourceStart']}..${c['sourceEnd']}] '
+              '(${c['status']}, ${c['sharedTokens']} tokens)',
+          '  "${c['citingExcerpt']}"',
+          '  [${c['sourceLicence']}] ${c['sourceAttribution']}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'shelfmarks',
+    'reconcile_shelfmarks',
+    'Normalizes manuscript shelfmarks and early-print references (GW, ISTC, VD16, USTC, PL/PG) '
+        'and reconciles claims across catalogues while preserving conflicting identifications '
+        '(SCH-06). Pass one reference per line, or pipe-separated '
+        'authority|reference|workId|author|folioRange|date claims.',
+    const [
+      Param(
+        'references',
+        'One shelfmark/print reference per line, or authority|reference|workId|author|folioRange|date',
+        required: true,
+      ),
+    ],
+    _shelfmarks,
+    (r) {
+      final witnesses = _list(r, 'witnesses');
+      if (witnesses.isEmpty) return 'No shelfmarks to reconcile.';
+      return [
+        for (final w in witnesses) ...[
+          '${(w['canonical'] as Json)['key']}  (${(w['canonical'] as Json)['kind']})${w['hasConflicts'] == true ? '  [CONFLICTS]' : ''}',
+          '  variants: ${(w['referenceVariants'] as List).join(' · ')}',
+          for (final c in _list(w, 'conflicts'))
+            '  conflict ${c['field']}: ${(c['valuesByAuthority'] as Json).entries.map((e) => '${e.key}=${e.value}').join(' vs ')}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'reception',
+    'trace_reception',
+    'Lists reviewed, citable translation and reception links aligned with canonical SCH-04 work '
+        'identifiers, optionally tracing downstream transmission chains (SCH-10).',
+    const [
+      Param('query', 'Work title or canonical work: ID; without it, lists all reviewed links'),
+      Param(
+        'trace',
+        'yes: trace downstream transmission chain from the matched work',
+        fallback: 'no',
+      ),
+      Param('reviewed', 'yes: include only reviewed links', fallback: 'no'),
+    ],
+    _reception,
+    (r) {
+      final items = _list(r, 'links');
+      if (items.isEmpty) return 'No matching reception links.';
+      return [
+        if (r['work'] case final Json w) '${w['preferredTitle']} (${w['id']})',
+        for (final l in items) ...[
+          '${l['sourceWorkId']} (${l['sourceLanguage']}) —[${l['relation']}, ${l['status']}]→ '
+              '${l['targetWorkId']} (${l['targetLanguage']})'
+              '${l['agent'] != null ? ' · ${l['agent']}' : ''}'
+              '${l['date'] != null ? ' (${l['date']})' : ''}',
+          '  ${l['evidence']}',
+          if (l['citation'] != null) '  Citation: ${l['citation']}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'diplomatic',
+    'diplomatic_sync',
+    'Returns page-synchronized diplomatic and normalized text with reversible character offsets '
+        'to ALTO/PAGE or IIIF scan regions and explicit expansion provenance (SCH-07).',
+    const [
+      _text,
+      Param('ref', 'Optional passage reference or folio name to synchronize'),
+      Param('limit', 'Maximum synchronized pages to return', type: 'integer', fallback: 5),
+    ],
+    _diplomaticSync,
+    (r) {
+      final pages = _list(r, 'pages');
+      if (pages.isEmpty) return 'No passages to synchronize.';
+      return [
+        for (final p in pages) ...[
+          '${p['editionId']}${p['folio'] != null ? ' · fol. ${p['folio']}' : ''} '
+              '(${p['expandedCount']} expanded, ${p['reviewedExpansionCount']} reviewed)',
+          '  diplomatic: ${p['diplomaticText']}',
+          '  normalized: ${p['normalizedText']}',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'historical-dict',
+    'historical_dictionary',
+    'Queries historical dictionary metadata and installed lexicon entries carrying edition, lemma, '
+        'sense, primary citation, attribution, and licence metadata (SCH-08).',
+    const [
+      Param('query', 'Lemma or dictionary name/ID; without it, lists the dictionary register'),
+      Param('text', 'Optional installed lexicon pack ID to search'),
+      Param('limit', 'Maximum entries to return', type: 'integer', fallback: 20),
+    ],
+    _historicalDict,
+    (r) {
+      final entries = _list(r, 'entries');
+      final dicts = _list(r, 'dictionaries');
+      final lines = <String>[
+        for (final e in entries) ...[
+          '${e['lemma']} (${e['dictionaryId']} · ${e['edition']}) [${e['licence']}]',
+          for (final s in _list(e, 'senses'))
+            '  ${s['id']}. ${s['definition']}${s['status'] != null ? ' (${s['status']})' : ''}',
+        ],
+        if (entries.isEmpty)
+          for (final d in dicts) '${d['id']} — ${d['title']} (${d['edition']}) [${d['licence']}]',
+      ];
+      return lines.isEmpty ? 'No matching historical dictionary entries.' : lines.join('\n');
+    },
+  ),
+  Command(
+    'topics',
+    'list_topics',
+    'Lists comparative reading topics and resolves shared-topic links for a passage while '
+        'distinguishing shared topic from quotation and historical reception (PARITY-03).',
+    const [
+      Param('text', 'Optional installed edition ID to resolve topics for a passage'),
+      Param('ref', 'Optional passage reference within text'),
+      Param('query', 'Optional topic name/ID filter'),
+    ],
+    _topics,
+    (r) {
+      final matches = _list(r, 'matches');
+      if (matches.isNotEmpty) {
+        return [
+          for (final m in matches) ...[
+            '${m['topicTitle']} [${m['relation']}, ${m['review']}]',
+            for (final a in _list(m, 'relatedAnchors'))
+              '  ${a['context']} · ${a['edition']} ${a['ref']}: ${a['rationale']}',
+          ],
+        ].join('\n');
+      }
+      final topics = _list(r, 'topics');
+      if (topics.isEmpty) return 'No matching topics.';
+      return [
+        for (final t in topics) ...[
+          '${t['title']} (${t['id']})',
+          for (final a in _list(t, 'anchors'))
+            '  ${a['context']} · ${a['edition']} ${a['ref']} [${a['relation']}]',
+        ],
+      ].join('\n');
+    },
+  ),
+  Command(
+    'alignment-export',
+    'export_alignment_exchange',
+    'Exports portable many-to-many and unaligned-span word alignments between a source and target '
+        'edition, preserving provenance and reader edits (EVD-02).',
+    const [
+      _text,
+      Param('target', 'Id of the aligned target edition', required: true),
+      Param('limit', 'Maximum target passages to export', type: 'integer', fallback: 50),
+    ],
+    _alignmentExport,
+    (r) {
+      final units = _list(r, 'units');
+      final prov = (r['provenance'] as Json?) ?? const <String, Object?>{};
+      return '${prov['sourceEditionId']} → ${prov['targetEditionId']}: '
+          '${units.length} alignment units (${r['manyToManyCount']} many-to-many, '
+          '${r['unalignedCount']} unaligned, ${r['readerEditedCount']} reader-edited)';
+    },
+  ),
 ];
+
+Future<Json> _terms(Library library, Json a) async {
+  final glossaryRaw = (a['glossary'] as String? ?? '').trim();
+  final extraTerms = glossaryRaw.isEmpty ? const <TermConcept>[] : parseTermsAuto(glossaryRaw);
+  final concordance = extraTerms.isEmpty
+      ? TerminologyConcordance()
+      : TerminologyConcordance(
+          concepts: [
+            for (final c in pilotPhilosophicalTerms)
+              if (!extraTerms.any((e) => e.id == c.id)) c,
+            ...extraTerms,
+          ],
+        );
+  final query = (a['query'] as String? ?? '').trim();
+  final domain = (a['domain'] as String? ?? '').trim().toLowerCase();
+  final language = (a['language'] as String? ?? '').trim();
+  final textId = (a['text'] as String? ?? '').trim();
+  final ref = (a['ref'] as String? ?? '').trim();
+  final withId = (a['with'] as String? ?? '').trim();
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
+
+  if (withId.isNotEmpty) {
+    if (textId.isEmpty) {
+      throw UserError(
+        'Comparing terminology needs a source text: folio terms --text=<id> --with=<id>',
+      );
+    }
+    final sourcePack = await library.open(textId);
+    final targetPack = await library.open(withId);
+    var hits = concordance.compareTerminology(
+      sourcePack,
+      targetPack,
+      ref: ref.isEmpty ? null : ref,
+    );
+    if (query.isNotEmpty) {
+      final qIds = {for (final c in concordance.lookup(query)) c.id};
+      hits = [
+        for (final h in hits)
+          if (qIds.contains(h.conceptId)) h,
+      ];
+    }
+    if (domain.isNotEmpty) {
+      hits = [
+        for (final h in hits)
+          if (h.domain.toLowerCase().contains(domain)) h,
+      ];
+    }
+    final matchedCount = hits.where((h) => h.matched).length;
+    return {
+      'source': textId,
+      'target': withId,
+      'matchedCount': matchedCount,
+      'unmatchedCount': hits.length - matchedCount,
+      'comparison': [for (final h in hits) h.toJson()],
+      if (format == 'tsv') 'tsv': exportComparisonTsv(hits),
+      if (format == 'json')
+        'json': const JsonEncoder.withIndent('  ').convert([for (final h in hits) h.toJson()]),
+    };
+  }
+
+  List<TermConcept> matched;
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    final passages = ref.isEmpty
+        ? [for (var i = 0; i < pack.passageCount; i++) i]
+        : pack.resolve(ref);
+    final found = <String, TermConcept>{};
+    for (final p in passages) {
+      for (final hit in concordance.conceptsInPassage(pack, p)) {
+        found.putIfAbsent(hit.concept.id, () => hit.concept);
+      }
+    }
+    matched = found.values.toList();
+    if (query.isNotEmpty) {
+      final qIds = {for (final c in concordance.lookup(query)) c.id};
+      matched = [
+        for (final c in matched)
+          if (qIds.contains(c.id)) c,
+      ];
+    }
+  } else {
+    matched = query.isEmpty ? concordance.concepts : concordance.lookup(query);
+  }
+  if (domain.isNotEmpty) {
+    matched = [
+      for (final c in matched)
+        if (c.domain.toLowerCase().contains(domain)) c,
+    ];
+  }
+  if (language.isNotEmpty) {
+    matched = [
+      for (final c in matched)
+        if (c.forLanguage(language).isNotEmpty) c,
+    ];
+  }
+
+  final concepts = <Json>[];
+  final filteredForExport = <TermConcept>[];
+  for (final c in matched) {
+    final langs = language.isNotEmpty ? {language} : {for (final e in c.expressions) e.language};
+    final packs = <Pack>[];
+    for (final info in library.packs) {
+      if (info.references == 'lexicon') continue;
+      final matches =
+          langs.any((l) => servesLanguage(info.language, l)) ||
+          (info.language.startsWith('jrb') && (langs.contains('ar') || langs.contains('he')));
+      if (!matches) continue;
+      packs.add(await library.open(info.id));
+    }
+    final attestations = concordance.extractAttestations(packs, c);
+    final exprs = language.isEmpty ? c.expressions : c.forLanguage(language);
+    filteredForExport.add(
+      language.isEmpty
+          ? c
+          : TermConcept(
+              id: c.id,
+              label: c.label,
+              domain: c.domain,
+              sense: c.sense,
+              ili: c.ili,
+              notes: c.notes,
+              loci: c.loci,
+              expressions: exprs,
+            ),
+    );
+    concepts.add({
+      ...c.toJson(),
+      if (language.isNotEmpty) 'expressions': [for (final e in exprs) e.toJson()],
+      'attestations': [for (final att in attestations) att.toJson()],
+    });
+  }
+  return {
+    'concepts': concepts,
+    'domains': concordance.domains,
+    'languages': concordance.languages,
+    if (format == 'tsv') 'tsv': exportTermsTsv(filteredForExport),
+    if (format == 'json') 'json': exportTermsJson(filteredForExport),
+  };
+}
+
+Future<Json> _identity(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final query = (a['query'] as String? ?? '').trim();
+  if (textId.isNotEmpty) {
+    final info = library.packs.where((p) => p.id == textId).firstOrNull;
+    final resolved = info ?? (await library.open(textId)).info;
+    final identity = ScholarlyIdentity.fromPackInfo(resolved);
+    return {
+      'edition': identity.toJson(),
+      if (identity.authorRecord != null) 'author': identity.authorRecord!.toJson(),
+      if (identity.workRecord != null) 'work': identity.workRecord!.toJson(),
+    };
+  }
+  if (query.isNotEmpty) {
+    final ambiguous = isAmbiguousShortAuthorName(query);
+    if (ambiguous) {
+      return {'query': query, 'ambiguous': true};
+    }
+    final author = lookupScholarlyAuthor(query);
+    final work = lookupScholarlyWork(query, author: author?.preferredName);
+    final authorWorks = author == null
+        ? const <ScholarlyWorkRecord>[]
+        : [
+            for (final w in canonicalScholarlyWorks)
+              if (w.authorId == author.id) w,
+          ];
+    final editions = <Json>[];
+    for (final info in library.packs) {
+      if (info.references == 'lexicon') continue;
+      final id = ScholarlyIdentity.fromPackInfo(info);
+      final matches =
+          (author != null && id.authorId == author.id) || (work != null && id.workId == work.id);
+      if (matches) editions.add(id.toJson());
+    }
+    return {
+      'query': query,
+      'ambiguous': false,
+      if (author != null) 'author': author.toJson(),
+      if (work != null) 'work': work.toJson(),
+      if (authorWorks.isNotEmpty) 'works': [for (final w in authorWorks) w.toJson()],
+      if (editions.isNotEmpty) 'editions': editions,
+    };
+  }
+  return {
+    'authors': [for (final author in canonicalScholarlyAuthors) author.toJson()],
+    'works': [for (final work in canonicalScholarlyWorks) work.toJson()],
+    'editions': [
+      for (final info in library.packs)
+        if (info.references != 'lexicon') ScholarlyIdentity.fromPackInfo(info).toJson(),
+    ],
+  };
+}
+
+Future<Json> _quotations(Library library, Json a) async {
+  final citing = await library.open(a['text']! as String);
+  final source = await library.open(a['source']! as String);
+  final minTokens = a['min_tokens'] as int? ?? 4;
+  final limit = a['limit'] as int? ?? 50;
+  final found = extractQuotationCandidates(
+    citing,
+    source,
+    minSharedTokens: minTokens,
+    maxCandidates: limit,
+  );
+  return {
+    'citing': citing.info.id,
+    'source': source.info.id,
+    'candidates': [for (final c in found) c.toJson()],
+  };
+}
+
+Future<Json> _shelfmarks(Library library, Json a) async {
+  final raw = (a['references'] as String? ?? '').trim();
+  final List<WitnessClaim> claims;
+  if (raw.startsWith('[') || raw.startsWith('{')) {
+    claims = parseCatalogueWitnessJson(raw);
+  } else if (raw.contains('\t') && raw.contains('\n')) {
+    claims = parseCatalogueWitnessTsv(raw);
+  } else {
+    claims = <WitnessClaim>[];
+    var idx = 0;
+    for (final line in raw.split(RegExp(r'[\r\n;]+'))) {
+      final trimmed = line.trim();
+      if (trimmed.isEmpty) continue;
+      idx++;
+      if (trimmed.contains('|')) {
+        final parts = trimmed.split('|').map((s) => s.trim()).toList();
+        claims.add(
+          WitnessClaim(
+            authority: parts[0].isEmpty ? 'input-$idx' : parts[0],
+            reference: parts.length > 1 ? parts[1] : '',
+            workId: parts.length > 2 ? parts[2] : '',
+            author: parts.length > 3 ? parts[3] : '',
+            folioRange: parts.length > 4 ? parts[4] : '',
+            date: parts.length > 5 ? parts[5] : '',
+          ),
+        );
+      } else {
+        claims.add(WitnessClaim(authority: 'input-$idx', reference: trimmed));
+      }
+    }
+  }
+  final report = reconcileCatalogueExports(claims);
+  return report.toJson();
+}
+
+Future<Json> _reception(Library library, Json a) async {
+  final graph = ReceptionGraph();
+  final query = (a['query'] as String? ?? '').trim();
+  final trace = a['trace'] == 'yes';
+  final onlyReviewed = a['reviewed'] == 'yes';
+  if (query.isEmpty) {
+    final links = onlyReviewed
+        ? [
+            for (final l in graph.links)
+              if (l.status == ReceptionReviewStatus.reviewed) l,
+          ]
+        : graph.links;
+    return {
+      'links': [for (final l in links) l.toJson()],
+    };
+  }
+  final found = graph.lookup(query, onlyReviewed: onlyReviewed);
+  final links = found.work != null && trace
+      ? graph.traceFrom(found.work!.id, onlyReviewed: onlyReviewed)
+      : found.links;
+  return {
+    'query': query,
+    if (found.work != null) 'work': found.work!.toJson(),
+    'links': [for (final l in links) l.toJson()],
+  };
+}
+
+Future<Json> _diplomaticSync(Library library, Json a) async {
+  final pack = await library.open(a['text'] as String);
+  final ref = (a['ref'] as String? ?? '').trim();
+  final limit = (a['limit'] as int? ?? 5).clamp(1, 50);
+  if (ref.isNotEmpty) {
+    final resolved = pack.resolve(ref);
+    if (resolved.isNotEmpty) {
+      final page = synchronizeDiplomaticPassages(pack, resolved.first, resolved.last);
+      return {
+        'editionId': pack.info.id,
+        'pages': [page.toJson()],
+      };
+    }
+    final byFolio = synchronizeDiplomaticPages(
+      pack,
+    ).where((p) => p.folio.toLowerCase() == ref.toLowerCase()).take(limit).toList();
+    return {
+      'editionId': pack.info.id,
+      'pages': [for (final p in byFolio) p.toJson()],
+    };
+  }
+  final pages = synchronizeDiplomaticPages(pack).take(limit).toList();
+  return {
+    'editionId': pack.info.id,
+    'pages': [for (final p in pages) p.toJson()],
+  };
+}
+
+Future<Json> _historicalDict(Library library, Json a) async {
+  final query = (a['query'] as String? ?? '').trim();
+  final textId = (a['text'] as String? ?? '').trim();
+  final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
+  final entries = <Json>[];
+  if (textId.isNotEmpty) {
+    final pack = await library.open(textId);
+    for (final e in extractHistoricalDictionaryEntries(pack, query, limit: limit)) {
+      entries.add(e.toJson());
+    }
+  } else if (query.isNotEmpty) {
+    for (final info in library.packs) {
+      if (info.references != 'lexicon' || entries.length >= limit) continue;
+      final pack = await library.open(info.id);
+      for (final e in extractHistoricalDictionaryEntries(
+        pack,
+        query,
+        limit: limit - entries.length,
+      )) {
+        entries.add(e.toJson());
+      }
+    }
+  }
+  final matchedDict = query.isEmpty ? null : lookupHistoricalDictionary(query);
+  final dicts = matchedDict != null
+      ? [matchedDict.toJson()]
+      : [for (final d in historicalDictionaryRegister) d.toJson()];
+  return {if (query.isNotEmpty) 'query': query, 'entries': entries, 'dictionaries': dicts};
+}
+
+Future<Json> _topics(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final ref = (a['ref'] as String? ?? '').trim();
+  final query = (a['query'] as String? ?? '').trim().toLowerCase();
+  if (textId.isNotEmpty && ref.isNotEmpty) {
+    final pack = await library.open(textId);
+    final resolved = pack.resolve(ref);
+    final matches = resolved.isEmpty
+        ? const <PassageTopicMatch>[]
+        : topicsForPassage(pack, resolved.first);
+    return {
+      'editionId': pack.info.id,
+      'ref': ref,
+      'matches': [for (final m in matches) m.toJson()],
+    };
+  }
+  final filtered = query.isEmpty
+      ? thematicDossiers
+      : [
+          for (final d in thematicDossiers)
+            if (d.id.toLowerCase().contains(query) || d.title.toLowerCase().contains(query)) d,
+        ];
+  return {
+    'topics': [for (final d in filtered) d.toJson()],
+  };
+}
+
+Future<Json> _alignmentExport(Library library, Json a) async {
+  final source = await library.open(a['text'] as String);
+  final target = await library.open(a['target'] as String);
+  final limit = (a['limit'] as int? ?? 50).clamp(1, 5000);
+  final doc = AlignmentExchangeDocument.extractWordLinks(source, target, maxPassages: limit);
+  return {
+    ...doc.toJson(),
+    'manyToManyCount': doc.manyToManyCount,
+    'unalignedCount': doc.unalignedCount,
+    'readerEditedCount': doc.readerEditedCount,
+  };
+}

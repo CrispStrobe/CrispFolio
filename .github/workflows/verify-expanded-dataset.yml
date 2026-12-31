@@ -1,0 +1,51 @@
+name: Verify expanded dataset parser coverage
+on:
+  push:
+    branches: [codex/dataset-catalogue-author-search]
+    paths:
+      - '.github/workflows/verify-expanded-dataset.yml'
+      - 'packages/folio_import/lib/src/collections.dart'
+      - 'packages/folio_import/test/work_corpus_test.dart'
+      - 'packages/folio_import/test/collections_test.dart'
+      - 'tool/benchmark_dataset_search.dart'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: |
+          dart format packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
+          git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
+          dart test packages/folio_import/test/collections_test.dart --name 'dataset tickets|web dataset tickets'
+          dart test packages/folio_import/test/work_corpus_test.dart --name 'Islamicate authorities'
+      - run: python3 -m unittest discover -s tool -p test_build_dataset_index.py
+      - run: |
+          python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
+          cat index-check/dataset-index/summary.json
+          ls -lh index-check/assets/reader-index.tsv.gz
+          python3 - <<'PY'
+          import gzip,collections
+          with gzip.open('index-check/assets/reader-index.tsv.gz','rt') as f:
+              next(f)
+              print('GENERIC PARSERS',collections.Counter(line.rstrip('\n').split('\t')[-1] for line in f if line.startswith('dataset-etext\t')))
+          PY
+      - name: Measure warm search and replay real pinned examples
+        run: |
+          dart format tool/benchmark_dataset_search.dart
+          dart run tool/benchmark_dataset_search.dart index-check/assets/reader-index.tsv.gz
+      - uses: actions/upload-artifact@v4
+        with:
+          name: expanded-dataset-index
+          path: index-check

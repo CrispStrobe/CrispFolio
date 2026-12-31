@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_translate/folio_translate.dart';
 
 typedef LocalReading = ({HtrPageResult primary, HtrPageResult? second});
@@ -114,4 +115,52 @@ Map<String, String> lineEvidence(HtrLine line, LocalReading reading, List<HtrLin
     else if (line.confidence >= 0 && line.confidence < 0.8)
       'reason': 'confidence',
   };
+}
+
+/// Keep a page recognizer's reflowed text out of the physical line editor.
+/// The unmodified secondary page stays in the page annotation.
+List<Map<String, String>> reviewEvidence(List<HtrLine> lines, LocalReading pair) {
+  final result = _readings(lines, pair);
+  for (final entry in result) {
+    if (entry['original']!.contains('�') || (entry['alternative']?.contains('�') ?? false)) {
+      entry['reason'] = 'encoding';
+    }
+  }
+  for (var i = 1; i < lines.length; i++) {
+    final before = lines[i - 1], current = lines[i];
+    if (before.column == current.column && ocrOrderWarning(before.bbox, current.bbox)) {
+      result[i]['orderWarning'] = 'true';
+      result[i]['reason'] ??= 'order';
+    }
+  }
+  return result;
+}
+
+List<Map<String, String>> _readings(List<HtrLine> lines, LocalReading pair) {
+  final second = pair.second;
+  if (second != null && second.lines.length == 1 && second.lines.single.type == 'page') {
+    final slices = projectOcrPage(
+      lines.map((line) => line.text).toList(),
+      second.lines.single.text,
+    );
+    return [
+      for (final (i, line) in lines.indexed)
+        {
+          ...lineEvidence(line, pair, null),
+          'comparison': second.recognizer,
+          'projection': slices == null ? 'unavailable' : 'page',
+          if (slices == null)
+            'reason': 'unaligned'
+          else ...{
+            'alternative': slices[i],
+            if (ocrPunctuationDraft(line.text, slices[i]) != null)
+              'reason': 'punctuation'
+            else if (line.text.replaceAll('ſ', 's') != slices[i].replaceAll('ſ', 's'))
+              'reason': 'disagreement',
+          },
+        },
+    ];
+  }
+  final alternatives = second == null ? null : alignReadings(lines, printedLines(second));
+  return [for (final (i, line) in lines.indexed) lineEvidence(line, pair, alternatives?[i])];
 }

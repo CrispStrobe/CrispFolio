@@ -11,10 +11,12 @@ class _Vowel {
 
   bool get position => following.length >= 2;
 
-  bool get flexible =>
-      position && (initialCluster || RegExp(r'^[πβφτδθκγχ][λρμν]$').hasMatch(following));
+  bool get flexible => position && (initialCluster || _mutaCumLiquida.hasMatch(following));
 }
 
+final _mutaCumLiquida = RegExp(r'^[πβφτδθκγχ][λρμν]$');
+final _greekLetter = RegExp(r'^[α-ωϝ]$');
+final _lineBreak = RegExp(r'[\r\n]');
 final _pair = RegExp(r'^(αι|ει|οι|υι|αυ|ευ|ου|ηυ|ωυ)$');
 final _accent = RegExp(r'[\u0300\u0301\u0313\u0314\u0342\u0345]');
 final _longMark = RegExp(r'[ηω\u0304\u0342\u0345]');
@@ -27,7 +29,7 @@ List<_Vowel> _nuclei(List<String> words, bool contract) {
       final c = String.fromCharCode(rune);
       if (rune >= 0x300 && rune <= 0x36f && letters.isNotEmpty) {
         letters[letters.length - 1] += c;
-      } else if (RegExp(r'^[α-ωϝ]$').hasMatch(c)) {
+      } else if (_greekLetter.hasMatch(c)) {
         letters.add(c);
       } else {
         throw const FormatException('Expected ancient Greek letters');
@@ -110,6 +112,36 @@ bool _mixedGreek(List<_Vowel> vowels, String layout, int cost, bool cut) {
   return false;
 }
 
+typedef _GreekHexameterTemplate = ({
+  String pattern,
+  String layout,
+  String scheme,
+  int thirdStart,
+  int thirdEnd,
+  int fifthPenalty,
+});
+
+// Precompute all 32 static six-foot hexameter layouts grouped by syllable count (12..17).
+final List<List<_GreekHexameterTemplate>> _greekHexameterTemplates = () {
+  final buckets = List<List<_GreekHexameterTemplate>>.generate(6, (_) => []);
+  for (var mask = 0; mask < 32; mask++) {
+    final feet = <String>[for (var f = 0; f < 5; f++) (mask & (1 << f)) == 0 ? '-uu' : '--', '-x'];
+    final pattern = feet.join();
+    final thirdStart = feet[0].length + feet[1].length;
+    buckets[pattern.length - 12].add((
+      pattern: pattern,
+      layout: feet.join('|'),
+      scheme: [for (var f = 0; f < 5; f++) (mask & (1 << f)) == 0 ? 'D' : 'S'].join(),
+      thirdStart: thirdStart,
+      thirdEnd: thirdStart + feet[2].length,
+      fifthPenalty: feet[4] == '--' ? 3 : 0,
+    ));
+  }
+  return List<List<_GreekHexameterTemplate>>.unmodifiable([
+    for (final bucket in buckets) List<_GreekHexameterTemplate>.unmodifiable(bucket),
+  ]);
+}();
+
 /// Experimental epic hexameter. Written elisions are already truncated.
 /// Output links each NFC nucleus to its word, preserving the original line.
 /// Set [mixedText] to screen the winning layout for prose-like readings.
@@ -125,36 +157,30 @@ HexameterLineScan scanGreekHexameter(
   var centralBreak = false;
   var layout = '';
   var chosen = <_Vowel>[];
-  if (line.length <= 300 && !line.contains(RegExp(r'[\r\n]'))) {
+  if (line.length <= 300 && !line.contains(_lineBreak)) {
     final input = line.replaceAll('ʼ', '’');
     final words = [for (final m in _wordSplitRe.allMatches(input)) m[0]!];
-    for (final contract in [false, true]) {
+    for (final contract in const [false, true]) {
       final vowels = _nuclei(words, contract);
       if (vowels.length < 12 || vowels.length > 17) continue;
-      for (var mask = 0; mask < 32; mask++) {
-        final feet = <String>[];
-        for (var f = 0; f < 5; f++) {
-          feet.add((mask & (1 << f)) == 0 ? '-uu' : '--');
-        }
-        feet.add('-x');
-        final pattern = feet.join();
-        if (pattern.length != vowels.length) continue;
-        final start = feet[0].length + feet[1].length;
+      for (final template in _greekHexameterTemplates[vowels.length - 12]) {
         var cut = false;
-        for (var j = start + 1; j < start + feet[2].length; j++) {
-          if (vowels[j - 1].word != vowels[j].word) cut = true;
+        for (var j = template.thirdStart + 1; j < template.thirdEnd; j++) {
+          if (vowels[j - 1].word != vowels[j].word) {
+            cut = true;
+            break;
+          }
         }
-        var cost = _cost(vowels, pattern);
+        var cost = _cost(vowels, template.pattern) + template.fifthPenalty;
         if (!cut) cost += 2;
         if (contract) cost++;
-        if (feet[4] == '--') cost += 3;
         if (cost > best || cost >= 15) continue;
-        final prior = schemePrior?[feet.take(5).map((f) => f == '--' ? 'S' : 'D').join()] ?? 0;
+        final prior = schemePrior?[template.scheme] ?? 0;
         if (cost < best || prior > bestPrior) {
           bestPrior = prior;
           best = cost;
           centralBreak = cut;
-          layout = feet.join('|');
+          layout = template.layout;
           chosen = vowels;
         }
       }

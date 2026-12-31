@@ -1,0 +1,140 @@
+@TestOn('vm')
+library;
+
+import 'dart:io';
+
+import 'package:crispfolio/data/asset_store.dart';
+import 'package:crypto/crypto.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:folio_tools/folio_tools.dart' show CancelledException;
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
+
+const revision = 'ab19534a3b5cc12bc2741478e9790eadb328654a';
+const repo = 'https://huggingface.co/cstr/example/resolve/$revision';
+const url = '$repo/voice.gguf';
+const payload = [1, 2, 3, 4, 5];
+final digest = sha256.convert(payload).toString();
+
+void main() {
+  TestWidgetsFlutterBinding.ensureInitialized();
+  const channel = MethodChannel('plugins.flutter.io/path_provider');
+  final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+  late Directory root;
+  late int requests;
+
+  setUp(() async {
+    root = await Directory.systemTemp.createTemp('folio-voice-test-');
+    requests = 0;
+    messenger.setMockMethodCallHandler(channel, (_) async => root.path);
+    await installedAssets();
+  });
+
+  tearDown(() async {
+    messenger.setMockMethodCallHandler(channel, null);
+    await root.delete(recursive: true);
+  });
+
+  Future<void> install({
+    int bytes = 5,
+    String? hash,
+    bool Function(double)? progress,
+    int status = 200,
+  }) => http.runWithClient(
+    () => installAsset(url, bytes, hash ?? digest, progress ?? (_) => true),
+    () => MockClient.streaming((request, _) async {
+      requests++;
+      expect(request.url.toString(), url);
+      return http.StreamedResponse(
+        Stream.fromIterable([payload.sublist(0, 2), payload.sublist(2)]),
+        status,
+      );
+    }),
+  );
+
+  test('only immutable HF files, including dataset and Unicode paths', () async {
+    expect(validAssetUrl(url), isTrue);
+    expect(validAssetUrl(url.replaceFirst('/cstr/', '/datasets/cstr/')), isTrue);
+    expect(assetUrlKey('$repo/voix/été.gguf'), '$repo/voix/%C3%A9t%C3%A9.gguf');
+    for (final bad in [
+      url.replaceFirst('https:', 'http:'),
+      url.replaceFirst('.co/', '.co.example/'),
+      url.replaceFirst(revision, 'main'),
+      '$url?x=1',
+      '$url#part',
+      '$repo/../test',
+      '$repo/%2e%2e/test',
+      '$repo/a%2Fb',
+      '$repo/',
+    ]) {
+      expect(validAssetUrl(bad), isFalse, reason: bad);
+      await expectLater(installAsset(bad, 5, digest, (_) => true), throwsArgumentError);
+    }
+    await expectLater(install(bytes: 0), throwsArgumentError);
+    await expectLater(install(hash: 'bad'), throwsArgumentError);
+    expect(requests, 0);
+  });
+
+  test('commits verified chunks once and reuses the same asset', () async {
+    final fractions = <double>[];
+    await Future.wait([
+      install(
+        progress: (p) {
+          expect(assetLocation(url), isNull);
+          fractions.add(p);
+          return true;
+        },
+      ),
+      install(),
+    ]);
+    expect(fractions, containsAllInOrder([0.0, 0.4, 1.0]));
+    expect(requests, 1);
+    expect(await installedAssets(), {url});
+    final path = assetLocation(url)!;
+    expect(path, endsWith('.gguf'));
+    expect(await File(path).readAsBytes(), payload);
+    await removeAsset(url);
+    expect(await installedAssets(), isEmpty);
+    expect(assetLocation(url), isNull);
+    expect(await File(path).exists(), isFalse);
+  });
+
+  test('rejects altered, short, oversized and failed responses without leftovers', () async {
+    for (final fail in [
+      () => install(bytes: 4),
+      () => install(bytes: 6),
+      () => install(hash: '0' * 64),
+      () => install(status: 404),
+    ]) {
+      await expectLater(fail(), throwsA(isA<AssetException>()));
+      expect(await installedAssets(), isEmpty);
+      expect(await Directory('${root.path}/folio-voices-v1').list().toList(), isEmpty);
+    }
+  });
+
+  test('cancellation before, during and at EOF discards the temporary file', () async {
+    for (final threshold in [0.0, 0.3, 1.0]) {
+      await expectLater(
+        install(progress: (p) => p < threshold),
+        throwsA(isA<CancelledException>()),
+      );
+      expect(await installedAssets(), isEmpty);
+      expect(await Directory('${root.path}/folio-voices-v1').list().toList(), isEmpty);
+    }
+    expect(requests, 2);
+  });
+
+  test('retains the installed copy if a replacement fails and repairs damage', () async {
+    await install();
+    final file = File(assetLocation(url)!);
+    await expectLater(install(hash: '1' * 64), throwsA(isA<AssetException>()));
+    expect(await file.readAsBytes(), payload);
+    await file.writeAsBytes(payload.reversed.toList());
+    await install();
+    expect(await file.readAsBytes(), payload);
+    expect(requests, 3);
+    await file.writeAsBytes([1]);
+    expect(await installedAssets(), isEmpty);
+  });
+}

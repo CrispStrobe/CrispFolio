@@ -1,0 +1,116 @@
+{
+  "method": "Whitespace word census, nonnested parentheses; descriptive only, no text edits",
+  "editions": [
+    {
+      "work": "Mem",
+      "language": "grc",
+      "sha256": "3c5614d91f44f3bd0224456e35b6876bb04ffcb8df6d8d969a7f4ddef9a49ab1",
+      "bytes": 35447,
+      "columns": 9,
+      "words": 2493,
+      "parentheticalGroups": 4,
+      "parentheticalWords": 31
+    },
+    {
+      "work": "Mem",
+      "language": "eng",
+      "sha256": "3e5f9b3c38bbf541820c67a79b41d4b7d85d7a821dd1589a7d01e6b95a3526de",
+      "bytes": 29798,
+      "columns": 9,
+      "words": 4759,
+      "parentheticalGroups": 100,
+      "parentheticalWords": 544
+    },
+    {
+      "work": "Poet",
+      "language": "grc",
+      "sha256": "ba5566550ed4c9a1ce6a2d56f06c42f32648c6f8f45ece009bbc3b5c80298d6c",
+      "bytes": 151770,
+      "columns": 32,
+      "words": 10266,
+      "parentheticalGroups": 20,
+      "parentheticalWords": 249
+    },
+    {
+      "work": "Poet",
+      "language": "eng",
+      "sha256": "eb9d0b0055ff547629b6571e6611db1864bee1f8081f0d3c8b0cefdbaceca7e1",
+      "bytes": 85198,
+      "columns": 32,
+      "words": 13619,
+      "parentheticalGroups": 7,
+      "parentheticalWords": 30
+    },
+    {
+      "work": "Poet",
+      "language": "deu",
+      "sha256": "2c76ff6a59866ac6c448767b31a930541c28f61cd3150f2ea1826fb1e42ff820",
+      "bytes": 103650,
+      "columns": 32,
+      "words": 14945,
+      "parentheticalGroups": 335,
+      "parentheticalWords": 765
+    },
+    {
+      "work": "Int",
+      "language": "grc",
+      "sha256": "6fb4a0e0ec6f9cc9acfa40f9b386091c00b11648aa11bc52cd05b2ee0edc5e24",
+      "bytes": 85533,
+      "columns": 18,
+      "words": 6045,
+      "parentheticalGroups": 8,
+      "parentheticalWords": 199
+    },
+    {
+      "work": "Int",
+      "language": "eng",
+      "sha256": "6d3d0c6471b720aa2efbeaa1e88b917bd770b58a7b441ba8f216af32f7425d29",
+      "bytes": 47897,
+      "columns": 18,
+      "words": 8523,
+      "parentheticalGroups": 61,
+      "parentheticalWords": 483
+    },
+    {
+      "work": "MA",
+      "language": "grc",
+      "sha256": "04e4e68d65ab3b3113a672f0d8d6ca8fdb0870a52ffc29d17e07b657b78644eb",
+      "bytes": 58134,
+      "columns": 14,
+      "words": 4118,
+      "parentheticalGroups": 11,
+      "parentheticalWords": 163
+    },
+    {
+      "work": "MA",
+      "language": "eng",
+      "sha256": "6bba8e3dc39e5174dc57b5375381a668d283e62e0d73bfdeb04de50dbdc65975",
+      "bytes": 34691,
+      "columns": 14,
+      "words": 5717,
+      "parentheticalGroups": 15,
+      "parentheticalWords": 191
+    }
+  ],
+  "manualBoundaryObservations": [
+    {
+      "concept": "triangle example",
+      "greekColumn": "450a",
+      "englishColumn": "449b",
+      "interpretation": "English example begins before corresponding Greek column"
+    },
+    {
+      "concept": "habit of tunes/singing",
+      "greekColumn": "453a",
+      "englishColumn": "453b",
+      "interpretation": "English example begins in next column"
+    },
+    {
+      "concept": "dwarf comparison",
+      "greekColumn": "453a–453b",
+      "englishColumn": "453b",
+      "interpretation": "Greek comparison straddles the boundary; English starts in next column"
+    }
+  ],
+  "qualification": "Column proxies remain unchanged; observations are not exhaustive independent sentence labels."
+}

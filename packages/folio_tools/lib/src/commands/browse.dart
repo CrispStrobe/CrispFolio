@@ -23,10 +23,7 @@ Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
     ],
     (_CorpusItem t) => t.facts,
     translatorOf: (t) => t.offered?.translator ?? (t.own == null ? null : translatorOfPack(t.own!)),
-    within: worksInGraeca([
-      for (final t in offered)
-        if (t.collection?.id == 'patrologia-graeca-works') (id: t.id, edition: t.work?.edition),
-    ]),
+    within: volumeContents(offered),
   );
   _corpusMade = (key, corpus);
   return corpus;
@@ -88,10 +85,11 @@ _lookUp(Corpus<_CorpusItem> corpus, List<String> words) {
         if (author.matchesName(name)) author,
     ];
     if (named.isEmpty) continue;
-    // `plato` is Plato, though there is a Plato Comicus.
+    // `plato` / `platon` is Plato, though there is a Plato Comicus or
+    // John Smith (Cambridge Platonist).
     final exact = [
       for (final author in named)
-        if (plainName(author.author) == name) author,
+        if (plainName(author.author) == name || author.spellings.contains(name)) author,
     ];
     if (title.isEmpty) {
       final these = exact.isEmpty ? named : exact;

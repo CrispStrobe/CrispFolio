@@ -10,10 +10,142 @@ import 'package:test/test.dart';
 
 void main() {
   test('variants follow language aliases independently of the default', () {
-    expect(crispNlpOptions('hbo').map((m) => m.variant), [null, 'components', 'distilled']);
-    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [null, 'distilled', 'continued']);
+    expect(crispNlpOptions('hbo').map((m) => m.variant), [
+      null,
+      'components',
+      'distilled',
+      'biblical',
+      'biblical-broader',
+      'biblical-library',
+      'biblical-library-names',
+      'biblical-expanded',
+      'biblical-clitics',
+    ]);
+    expect(crispNlpOptions('ara-SA').map((m) => m.variant), [
+      null,
+      'distilled',
+      'continued',
+      'tafsir',
+      'tafsir-encoder',
+    ]);
     expect(crispNlpOptions('grc').map((m) => m.variant), [null, 'expanded']);
     expect(crispNlpOptions('el'), isEmpty);
+  });
+
+  test('Biblical Hebrew is a distinct optional model with Hebrew runtime input', () {
+    final model = crispNlpFor('he-biblical')!;
+    expect(model.id, 'nlp-he-v3-biblical');
+    expect(model.language, 'he');
+    expect(model.sha256, '5d4a479118fd9a5abfb781f27f88d4767a14e97d498eb6fa57e8778563c2f6f7');
+    expect(model.address, endsWith('/hebrew-biblical/he_v3_biblical-q8_0.gguf'));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpOptions('he'), contains(model));
+  });
+
+  test('broader Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-BROADER')!;
+    expect(model.id, 'nlp-he-v3-biblical-broader');
+    expect(model.language, 'he');
+    expect(model.sha256, '00d958169c004096387721fc891222f0fb75de8507d8d6c2d05d5b2eba6d6257');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      'a650cade6273683fc816c88e1c17a358e48e4afc/hebrew-biblical-broader/he_v3_biblical-broader-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('31-book Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-LIBRARY')!;
+    expect(model.id, 'nlp-he-v3-biblical-library');
+    expect(model.language, 'he');
+    expect(model.sha256, '6f9487fd1016bd6200d93e7e9914bcbf1180fa481c4cc3f532155cd34e3ac261');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      'e5bacdab0d2fed429e0c82daaf8306572384284b/hebrew-biblical-library/he_v3_biblical-library-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('dictionary-assisted Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-LIBRARY-NAMES')!;
+    expect(model.id, 'nlp-he-v3-biblical-library-names');
+    expect(model.language, 'he');
+    expect(model.sha256, '234ccea5b9310ad0e1586ceaf9eb9a051f216ef88385178b80c37ffab8e56baa');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '411f3f9bb15480503872024e84037224106a1ba0/hebrew-biblical-library-names/he_v3_biblical-library-names-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('expanded Biblical Hebrew has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-EXPANDED')!;
+    expect(model.id, 'nlp-he-v3-biblical-expanded');
+    expect(model.language, 'he');
+    expect(model.sha256, 'cb07da2893a377c8cb7c91dc1f3b4995e2bd1d71c5b706ced9eebc32e2ef4b67');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '81ff1d3c7c0d7964764e12e9c94fc7b253d7240e/hebrew-biblical-expanded/he_v3_biblical-expanded-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+  test('Biblical Hebrew clitics has a separate cache entry and pinned model', () {
+    final model = crispNlpFor('HE-BIBLICAL-CLITICS')!;
+    expect(model.id, 'nlp-he-v3-biblical-clitics');
+    expect(model.language, 'he');
+    expect(model.sha256, '8b07df28a77f446125eacdaa0c1b7a650b8ed8331c5a956e0365e2066e9ea30b');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '8e6f759c7c38dbd937db371765fded995a007165/hebrew-biblical-clitics/he_v3_biblical-clitics-q8_0.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('he'), isNot(same(model)));
+    expect(crispNlpFor('he-biblical'), isNot(same(model)));
+    expect(crispNlpOptions('hbo'), contains(model));
+  });
+
+  test('Qurʾanic Arabic is a distinct optional Arabic model', () {
+    final model = crispNlpFor('ar-tafsir')!;
+    expect(model.id, 'nlp-ar-v3-tafsir');
+    expect(model.language, 'ar');
+    expect(model.sha256, '99cf2d341f73c90a65ce2ce866e5effa9bd747185c6ea8a0b1cab64e241edd05');
+    expect(model.address, endsWith('/arabic-tafsir/ar_v3_tafsir-mixed.gguf'));
+    expect(crispNlpFor('ar'), isNot(same(model)));
+    expect(crispNlpOptions('ar'), contains(model));
+  });
+
+  test('the contextual Qurʾanic Arabic model has its own pinned download and alias', () {
+    final model = crispNlpFor('AR-TAFSIR-ENCODER')!;
+    expect(model.id, 'nlp-ar-v3-tafsir-encoder');
+    expect(model.language, 'ar');
+    expect(model.megabytes, 14);
+    expect(model.sha256, 'bff618aa977b1143dfcd96ae8aca63ac77de66601c3671ed43193ba1febc7cb9');
+    expect(
+      model.address,
+      'https://huggingface.co/cstr/CrispNLP-GGUF/resolve/'
+      '37aa8c6bb3e5b745f17bc8a626c0e55a4aced3a6/arabic-tafsir-encoder/ar_v3_tafsir-encoder-mixed.gguf',
+    );
+    expect(allModels.singleWhere((other) => model.id == other.id), same(model));
+    expect(crispNlpFor('ar'), isNot(same(model)));
+    expect(crispNlpFor('ar-tafsir'), isNot(same(model)));
+    expect(crispNlpOptions('ar'), contains(model));
   });
 
   test('Arabic model input keeps hamza, punctuation, and exact original byte ranges', () {
@@ -148,6 +280,17 @@ void main() {
       'tokens': [first, second],
     });
     expect(parseCrispNlp(source, output())['tokens'], [first, second]);
+    String enriched(List<Json> readings) =>
+        jsonEncode({'native': jsonDecode(output()), 'readings': readings});
+    final verb = {'lemma': 'كتب', 'feats': 'Tense=Past', 'start': 99};
+    final name = {'lemma': 'علي', 'feats': '', 'upos': 'NOUN'};
+    final doc = parseCrispNlp(source, enriched([verb, name]));
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    expect(tokens.first['start'], 0);
+    expect(tokens.first['lemma'], 'كتب');
+    expect(tokens.first['feats'], 'Tense=Past');
+    expect(tokens.last['pos'], 'NOUN');
+    expect(() => parseCrispNlp(source, enriched([verb])), throwsA(isA<UserError>()));
     expect(() => parseCrispNlp('كتب', output()), throwsA(isA<UserError>()));
     second['head'] = 2;
     expect(() => parseCrispNlp(source, output()), throwsA(isA<UserError>()));

@@ -40,9 +40,6 @@ class ManuscriptPipeline(unittest.TestCase):
             "wikisource-fr.villard-de-honnecourt-planches": "list",
             "wikisource-fr.vitae-sanctorum-ms149": "pages",
             "wikisource-fr.langaige-du-bresil": "pages",
-            "wikisource-de.alter-heidelberger-liederhandschrift": "pages",
-            "wikisource-de.codex-manesse-auswahl": "wikipages",
-            "wikisource-de.codex-manesse-aufgeloeste-lettern": "wikipages",
         }
         self.assertEqual(ids, set(expected))
         by_id = {w["id"]: w for w in manifest["works"]}

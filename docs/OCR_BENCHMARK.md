@@ -74,3 +74,78 @@ python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/native \
 ```
 
 On an exploratory subset (96, 206, 216 and 226), browser upscaling before recognition increased CER from 2.85% to 3.05% at 1.5× and 3.09% at 2×. The default keeps original resolution for these scans.
+
+## Reproducing a native full-page run
+
+Use the original PNGs named to match the reference stems and set `CRISPEMBED_LIBRARY` to the compiled library. The runner enumerates reference filenames without reading their text. It uses one worker and one CPU thread across the panel. Install the weights as described in [Local OCR](LOCAL_OCR.md). The last layout argument is optional.
+
+```sh
+export CRISPEMBED_PADDLEOCR_VL_MMAP=1
+nice -n 19 dart packages/folio_tools/tool/benchmark_page_ocr.dart \
+  "$DREY/benchmark/refs" "$DREY/scans" /models/paddleocr-vl-1.8-f16.gguf \
+  build/panel/paddle /models/layout-heron-f32.gguf
+python3 tool/ocr_benchmark.py "$DREY/benchmark/refs" build/panel/paddle \
+  --reflowed paddle --footnotes tool/drey_notes.json --layout-lines browser.ocr.json \
+  --output build/panel/paddle-results.json
+```
+
+Use a separate directory for each configuration. Repeat the first command to resume. Each completed page has a text file and a JSON receipt with scan, weights, library and text digests, the engine output and elapsed milliseconds. Timing excludes hashing and includes model startup on the first page. Preserve empty outputs in the comparison. Omit `--layout-lines` for text-only scoring.
+
+The optional layout comparison takes the OCR JSON exported from the browser line edition of the same scans. It checks matching image digests and dimensions. Each observed line is counted once if its centre lies inside a detection. The highest scoring enclosing detection supplies its candidate label. Footnotes use reference lines aligned with the browser text. Coverage measures how often a region encloses observed text. One large region can score high even if it merges paragraphs or confuses the body with notes.
+
+On the eight Bern pages, Heron F32 at threshold 0.5 produced 116 boxes. Suppressing lower-scored boxes sharing a label with at least 0.85 intersection over union left 59. Regions covered 257 of 259 browser line centres. Of 82 matched note lines, 58 were labelled list items, 16 text and eight footnotes. Keep region labels as suggestions. The diplomatic line order remains the recognizer’s.
+
+## Full-page recognition on the Bern panel
+
+The two models below each processed the same eight scans through the native RGB API in CrispEmbed `2fb321e1`. The private Kaggle CPU run used one recognition thread, one persistent context per model, default prompts and no layout model. Times measure the recognition call after initialization. The scan, library, weight and prediction digests were checked for all 16 outputs. These timings apply only to that Linux CPU worker.
+
+| Model | CER | WER | CER folding ſ to s | Punctuation error | Median seconds/page |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| PaddleOCR-VL 1.8 F16 | 6.40% | 27.53% | 2.68% | 14.89% | 177 |
+| MiniCPM-OCR 1.0 Q8_0 | 7.20% | 31.75% | 4.39% | 20.57% | 240 |
+
+Both outputs contained zero of the 497 reference ſ characters. PaddleOCR also transcribed the Google digitization credit on six pages. The credit is visible on the scan of page 96 and excluded from the reference. The scores include those extra words. For diplomatic work on this edition, start with the Fraktur line recognizer. PaddleOCR may help check punctuation during review.
+
+Both models joined physical lines into paragraphs. Use `--reflowed NAME` for each such run, where NAME is the last component of the prediction directory. This keeps whole-page metrics and sets alignment and footnote CER to null. The independent layout comparison can still use browser line boxes. Without this option, the line matcher marked all 82 note lines unmatched even though the models transcribed note text.
+
+## Reviewing a full-page reading against physical lines
+
+On desktop, configure the Fraktur line model with its segmenter as the first recognizer and PaddleOCR-VL as the comparison model. Select **Compare two recognizers** during local scan import. The proofreader keeps the original boxes and text. It shows an estimated excerpt from the second reading, with changes highlighted. The page annotation retains the full secondary transcript.
+
+**Use punctuation as draft** is available only on an unchanged line when the two readings agree outside a small set of punctuation marks, allowing ſ and s to match. The draft keeps the first model’s letters, spaces and hyphens. Check the image before saving, particularly near line endings. Large or unrelated comparisons can remain unaligned.
+
+For saved browser OCR exports or the native replay tool’s `run.json`, use the page runner’s prediction directory. The report checks scan and prediction digests and writes suggestions without changing the source files.
+
+```sh
+dart packages/folio_tools/tool/compare_page_ocr.dart browser.ocr.json build/panel/paddle > review.json
+```
+
+On the eight Bern pages, applying every proposed punctuation change in memory reduced browser CER from 3.19% to 3.06% and native replay CER from 3.59% to 3.52%. Of 18 browser suggestions, 16 reduced edit distance and two left it unchanged. Of 12 native suggestions, ten reduced edit distance and two left it unchanged. Both trials preserved every original ſ. These are exploratory results on the same panel used to develop the comparison.
+
+## Drey 1819 validation on 50 other pages
+
+The sample was fixed before recognition. It excludes the original eight Bern pages. Each consecutive group of 51 numbered pages contributes ten, including the three with the most note lines and both Greek-bearing pages where applicable. Remaining slots use ascending SHA-256 of UTF-8 `drey28-<page>`. The references are from the existing edited diplomatic transcription, which used other OCR models and editorial review. The scores measure agreement with that edition. Independent human transcripts are still needed to estimate absolute accuracy.
+
+The 50 pages have 83,117 normalized characters, 1,619 nonblank lines, 394 note lines on 35 pages and 3,079 long ſ characters. Page numbers count as line one. The two line recognizers share the 1,670 boxes from Tesseract.js 7 under Node on Kaggle CPU. The native run used the same CrispEmbed revision and German Fraktur weights as the eight-page trial. The native crops use four pixels of padding. These runs do not measure browser or Mac performance.
+
+| Reading | CER | WER | Note CER | Count of ſ |
+| --- | ---: | ---: | ---: | ---: |
+| Tesseract.js, fast deu_latf | 8.96% | 35.50% | 13.74% | 2,924 |
+| With all proposed punctuation | 8.91% | 35.22% | 13.69% | 2,924 |
+| CrispEmbed, best deu_latf | 10.67% | 40.27% | 17.04% | 2,898 |
+| With all proposed punctuation | 10.64% | 40.08% | 17.02% | 2,898 |
+| PaddleOCR-VL 1.8 F16 | 5.20% | 26.12% | unavailable | 333 |
+
+The two simulated revisions retained all original letters. Of 41 Wasm proposals, 39 reduced page edit distance, one was neutral and one increased it. Of 28 native proposals, 27 reduced distance and one increased it. Native pages 54 and 148 could not be aligned and remain unchanged in the totals. Four full-page outputs had a single invalid UTF-8 byte each (23, 178, 233 and 251). Each counts as one replacement character. Preserve the raw file when checking a receipt.
+
+**Review decisions**
+
+* On 125 both models proposed a period in “Wiſſenſchaft, Künſte”. Keep the comma. On 28 deleting the mark after “wandeln” was neutral by edit distance. The scan calls for a period. Check each suggestion against the image.
+* On 148 automatic segmentation reversed lines in a note. The order warning identifies the jump at OCR line 14. Tesseract single-block mode helped on that page but raised overall Wasm CER to 10.84% and native CER to 12.84%. Keep automatic segmentation as the starting point.
+* The edited Greek readings are ευσεβεια (7) and βιβλια νοθα (94). Both German-only models missed them. Adding grc to every page produced 700 Greek letters on 48 pages against 18 on two pages in the edition and raised Wasm CER to 9.54%. Greek-only crops and PaddleOCR also missed at least part of each reading. Review both passages on the scan.
+
+To evaluate a review JSON, supply the matching original line export. Keep the references and note ranges separate from the recognizers. The tool measures each proposal against the unchanged page, then scores all proposals together, including pages that could not be aligned.
+
+```sh
+python3 tool/score_ocr_review.py refs/ lines.json review.json --footnotes notes.json > scores.json
+```

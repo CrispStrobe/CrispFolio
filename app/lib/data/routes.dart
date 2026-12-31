@@ -20,12 +20,23 @@ final class HomeTabRoute extends FolioRoute {
 /// side by side with [compared] editions (e.g.
 /// `/read/luther,vulgata,sblgnt/GEN.1.1-GEN.1.3`).
 final class ReadRoute extends FolioRoute {
-  const ReadRoute(this.id, {this.compared = const [], this.ref, this.endRef, this.query});
+  const ReadRoute(
+    this.id, {
+    this.compared = const [],
+    this.ref,
+    this.endRef,
+    this.parallelRef,
+    this.query,
+  });
 
   final String id;
   final List<String> compared;
   final String? ref;
   final String? endRef;
+
+  /// A separately positioned second pane. Without this, editions use the
+  /// ordinary shared reference or range.
+  final String? parallelRef;
   final Query? query;
 
   /// Canonical range string (`ref-endRef`) when [endRef] is set, otherwise [ref].
@@ -39,7 +50,12 @@ final class MarksRoute extends FolioRoute {
   const MarksRoute();
 }
 
-const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings'];
+/// The saved study sessions, favorites, and download queue page.
+final class SessionsRoute extends FolioRoute {
+  const SessionsRoute();
+}
+
+const _tabPaths = ['/', '/search', '/dictionaries', '/quotations', '/settings', '/learn'];
 
 /// Formats a canonical route URL for top-level tab [index].
 String tabRouteName(int index, {String? query}) {
@@ -57,6 +73,7 @@ String readerRouteName(
   List<String> compared = const [],
   String? ref,
   String? endRef,
+  String? parallelRef,
   String? query,
 }) {
   final seen = <String>{id};
@@ -72,6 +89,13 @@ String readerRouteName(
   final hasEnd = hasStart && end != null && end.isNotEmpty && end != start;
   final params = <String, String>{};
   String path;
+  if (ids.length == 2 &&
+      hasStart &&
+      !hasEnd &&
+      parallelRef != null &&
+      parallelRef.trim().isNotEmpty) {
+    params['parallel'] = parallelRef.trim();
+  }
   if (!hasStart) {
     path = '/read/$packPart';
   } else if (hasEnd &&
@@ -102,11 +126,12 @@ FolioRoute parseFolioRoute(String? raw) {
   if (uri == null) return const HomeTabRoute(0);
   final List<String> segments;
   final String? queryText;
-  final String? toParam;
+  final String? toParam, parallelParam;
   try {
     segments = uri.pathSegments.where((s) => s.isNotEmpty).toList();
     queryText = uri.queryParameters['q']?.trim();
     toParam = uri.queryParameters['to']?.trim();
+    parallelParam = uri.queryParameters['parallel']?.trim();
   } on FormatException {
     // Characters that were cut off or damaged on the way.
     return const HomeTabRoute(0);
@@ -132,8 +157,12 @@ FolioRoute parseFolioRoute(String? raw) {
       return const HomeTabRoute(3);
     case 'settings':
       return const HomeTabRoute(4);
+    case 'learn':
+      return const HomeTabRoute(5);
     case 'marks':
       return const MarksRoute();
+    case 'sessions':
+      return const SessionsRoute();
     case 'read' when segments.length >= 2:
       final ids = [
         for (final part in segments[1].split(','))
@@ -147,6 +176,15 @@ FolioRoute parseFolioRoute(String? raw) {
           if (seen.add(other)) other,
       ];
       final rawRef = segments.length >= 3 ? segments.sublist(2).join('/') : null;
+      // Independent references can contain hyphens, including in the primary.
+      if (compared.length == 1 &&
+          rawRef != null &&
+          rawRef.isNotEmpty &&
+          parallelParam != null &&
+          parallelParam.isNotEmpty &&
+          (toParam == null || toParam.isEmpty)) {
+        return ReadRoute(id, compared: compared, ref: rawRef, parallelRef: parallelParam);
+      }
       String? ref;
       String? endRef;
       if (rawRef != null && rawRef.isNotEmpty) {

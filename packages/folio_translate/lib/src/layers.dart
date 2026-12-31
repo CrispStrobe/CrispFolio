@@ -85,7 +85,27 @@ class LayerNorm {
   final double least;
 
   /// Brings each of [n] vectors to a common scale.
-  Float32List call(Float32List x, int n) => add(x, Float32List(x.length), n);
+  Float32List call(Float32List x, int n) {
+    final size = weight.length, out = Float32List(x.length);
+    for (var i = 0; i < n; i++) {
+      final at = i * size;
+      var sum = 0.0;
+      for (var j = 0; j < size; j++) {
+        sum += x[at + j];
+      }
+      final mean = sum / size;
+      var spread = 0.0;
+      for (var j = 0; j < size; j++) {
+        final d = x[at + j] - mean;
+        spread += d * d;
+      }
+      final by = 1 / sqrt(spread / size + least);
+      for (var j = 0; j < size; j++) {
+        out[at + j] = (x[at + j] - mean) * by * weight[j] + bias[j];
+      }
+    }
+    return out;
+  }
 
   /// Adds [x] and [y] and brings each of the [n] vectors to a common scale.
   Float32List add(Float32List x, Float32List y, int n) {
@@ -156,8 +176,9 @@ Float32List attend(Kernel kernel, Float32List q, Float32List k, Float32List v, i
       for (var j = 0; j < n; j++) {
         sum += weights[j] = exp(weights[j] - top);
       }
+      final invSum = 1.0 / sum;
       for (var j = 0; j < n; j++) {
-        addScaled(o4, at, v4, (j * row + h * width) ~/ 4, weights[j] / sum, quads);
+        addScaled(o4, at, v4, (j * row + h * width) ~/ 4, weights[j] * invSum, quads);
       }
     }
   }

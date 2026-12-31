@@ -342,6 +342,57 @@ void main() {
     expect(explains(moshe, _info('sefaria.yerushalmi.demai', 'Jerusalem Talmud, Demai')), isFalse);
   });
 
+  test('a commentary on the Mishneh Torah goes with its book', () {
+    final migdal = _info('mishneh-torah-commentaries.migdal-oz.nashim', 'Migdal Oz', author: 'S');
+    expect(
+      [
+        for (final book in ['nashim', 'nezikim'])
+          explains(migdal, _info('mishneh-torah.$book', 'Mishneh Torah')),
+        explains(migdal, _info('mishnah', 'Mishnah')),
+      ],
+      [true, false, false],
+    );
+  });
+
+  test('a commentary on the Tur goes with its part', () {
+    final tur = _info('hebrew-law.tur-yoreh-deah', 'Tur');
+    expect(
+      [
+        for (final id in ['bach-yoreh-deah', 'bach-orach-chayim', 'darkhei-moshe-yoreh-deah'])
+          explains(_info('hebrew-law.$id', 'On it'), tur),
+      ],
+      [true, false, true],
+    );
+    // The numbers of its comments are not those of the marks there.
+    final last = _info('hebrew-law.tur-choshen-mishpat', 'Tur');
+    expect(
+      [
+        for (final id in ['beit-yosef-choshen-mishpat', 'darkhei-moshe-choshen-mishpat'])
+          explains(_info('hebrew-law.$id', 'On it'), last),
+      ],
+      [true, false],
+    );
+  });
+
+  test('a commentary on the Shulchan Arukh goes with its part, if its places are known', () {
+    PackInfo part(String name) => _info('sefaria-classics.$name', 'Shulchan Arukh');
+    bool on(String id, String name) => explains(_info('hebrew-law.$id', 'On it'), part(name));
+    expect([
+      on('magen-avraham', 'orach-chayim'),
+      on('biur-halacha', 'orach-chayim'),
+      on('turei-zahav-on-shulchan-arukh-yoreh-deah', 'yoreh-deah'),
+      on('beit-shmuel', 'even-haezer'),
+      on('urim-vetumim-tumim-volume-2', 'choshen-mishpat'),
+    ], everyElement(isTrue));
+    expect([
+      on('magen-avraham', 'yoreh-deah'),
+      on('turei-zahav-on-shulchan-arukh-yoreh-deah', 'orach-chayim'),
+      // Its comments have no marks.
+      on('turei-zahav-on-shulchan-arukh-choshen-mishpat', 'choshen-mishpat'),
+      on('tur-orach-chayim', 'orach-chayim'),
+    ], everyElement(isFalse));
+  });
+
   test('anonymous works and ambiguous unnumbered titles stay distinct', () {
     final a = _info('a', 'Sermones', author: 'Anonymous');
     final b = _info('b', 'Sermones', author: 'Anonymous');
@@ -442,6 +493,34 @@ void main() {
     // There is no Greek text of this one, but its Latin is a translation all the same.
     final sisyphus = work.singleWhere((w) => w.title == 'Sisyphus').languages.single;
     expect((sisyphus.original, sisyphus.translators.single.translator), (false, null));
+  });
+
+  test('works in volumes by nobody known are told apart by their titles', () {
+    final works = Corpus.of(
+      [
+        for (final id in ['a', 'b'])
+          _info(id, 'Passiones', author: 'Various authors', language: 'la'),
+      ],
+      factsOf,
+      within: {
+        'a': const [
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Lupi', place: '7', language: 'la'),
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Afrae', place: '9', language: 'la'),
+        ],
+        'b': const [
+          WorkWithin(author: 'Anonymous', title: 'Vita S. Lupi', place: '3', language: 'la'),
+        ],
+      },
+    ).authors.singleWhere((a) => a.author == 'Anonymous').works;
+    expect(
+      {
+        for (final w in works) w.title: [for (final t in w.variants) '${t.id} ${w.placeIn(t.id)}'],
+      },
+      {
+        'Vita S. Lupi': ['a 7', 'b 3'],
+        'Vita S. Afrae': ['a 9'],
+      },
+    );
   });
 
   test('one work has different numbers, spellings and titles in the collections', () {

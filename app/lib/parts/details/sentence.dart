@@ -13,13 +13,38 @@ class _Sentence extends StatefulWidget {
 }
 
 class _SentenceState extends State<_Sentence> {
-  late final SyntaxWord? _tree = sentenceTree(widget.pack, widget.token);
+  bool? _hasSyntax;
+  SyntaxWord? _tree;
+  bool _treeComputed = false;
+
+  @override
+  void didUpdateWidget(_Sentence oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!identical(oldWidget.pack, widget.pack) || oldWidget.token != widget.token) {
+      _hasSyntax = null;
+      _tree = null;
+      _treeComputed = false;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
-    final tree = _tree;
-    if (tree == null) return const SizedBox.shrink();
+    final has = _hasSyntax ??= hasSyntaxAt(widget.pack, widget.token);
+    if (!has) return const SizedBox.shrink();
     final shelf = ShelfScope.of(context);
+    SyntaxWord? tree;
+    if (shelf.showSentence) {
+      if (!_treeComputed) {
+        _treeComputed = true;
+        _tree = sentenceTree(widget.pack, widget.token);
+      }
+      tree = _tree;
+      if (tree == null) return const SizedBox.shrink();
+    }
+    final theme = Theme.of(context);
+    final wordStyle = shelf.showSentence
+        ? readingStyle(context, widget.pack.info.language, 19).copyWith(height: 1.3)
+        : null;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -38,13 +63,12 @@ class _SentenceState extends State<_Sentence> {
           ),
         ),
         if (shelf.showSentence)
-          for (final (depth, word) in tree.lines) _line(context, depth, word),
+          for (final (depth, word) in tree!.lines) _line(theme, wordStyle!, depth, word),
       ],
     );
   }
 
-  Widget _line(BuildContext context, int depth, SyntaxWord word) {
-    final theme = Theme.of(context), info = widget.pack.info;
+  Widget _line(ThemeData theme, TextStyle wordStyle, int depth, SyntaxWord word) {
     final here = widget.token >= word.from && widget.token < word.to;
     final name = relationName(word);
     final relation = name == null ? null : trGrammar(name);
@@ -67,10 +91,7 @@ class _SentenceState extends State<_Sentence> {
             child: Text.rich(
               TextSpan(
                 children: [
-                  TextSpan(
-                    text: word.text(widget.pack),
-                    style: readingStyle(context, info.language, 19).copyWith(height: 1.3),
-                  ),
+                  TextSpan(text: word.text(widget.pack), style: wordStyle),
                   if (relation != null)
                     TextSpan(text: '  $relation', style: theme.textTheme.bodySmall),
                 ],

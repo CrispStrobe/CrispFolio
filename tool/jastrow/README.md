@@ -31,19 +31,4 @@ python3 tool/jastrow/snapshot.py dump_small.tar.gz entries.jsonl
 
 The sorted UTF-8 JSONL without Mongo object IDs has SHA-256 `c5279f64eda1f7fd6bf68c6d4f75a3a193b06dea34f403d4e3872913e4cc2622`. Convert it using the commands above. All 32,511 adjacent pairs agree in both directions. Two records contain equivalences without definitions (A01175, A01345). Four have no definition (H00049, P01112, Q00078, U00622). The TEI marks these gaps. Roman numerals and superscripts stay in the printed label so a query for ברא can retrieve the separate articles.
 
-The resulting XML has SHA-256 `055800054db19571724b0ab17f2069bb1be919237374f95ddf82d1b5fb98bf2b`. The reader’s TEI importer reopened all 32,512 articles. Lookup found nine entries for א, three for ברא including the creation sense, four for אבא and the closing article תתנא.
-
-## Print collation and mirrored files (31 December 2026)
-
-The six audited records were checked against the London 1903 print scans (`dictionaryoftarg01jastuoft` and `dictionaryoftarg02jastuoft` at the Internet Archive); the page-level findings are in `tool/jastrow/collation.json`.
-
-- `A01175` (p. 45) and `A01345` (p. 51): printed equivalences match the Sefaria `<xr>` fields.
-- `H00049` (p. 418): recovered definition `Hăbay. Yeb. 115ᵇ bot. (a name of frequent occurrence in Mahuza). — B. Kam. 72ᵃ Ms. M. (ed. חביבי); Erub. 57ᵃ Ms. M. (ed. חֲנִינָא).`
-- `Q00078` (pp. 774–775): recovered definition `(μέλαν, τό) black pigment, ink. — Pl. פִּגְמִינִין. Gen. R. s. 1; Yalk. Num. 766; Y'lamd. to Num. XXIII, 9.`
-- `P01112` (p. 1102) and `U00622` (p. 1545): the printed entries are bare headword pairs without a gloss; no definition was manufactured, and the source-gap marker is retained with a collation note.
-
-`python3 tool/jastrow/collate.py Jastrow-1903.xml Jastrow-1903-collated.xml` verifies the source digest and writes the print-collated TEI (SHA-256 `9c12ece49ea8f8d7754721e13d7ba24df76615d19f71c5af393fc4a04a6b2afe`, 32,512 entries). Both the unchanged Sefaria XML and the collated XML, the collation record and this README are mirrored under `lexicons/a/jastrow/` in `cstr/crispfolio-sources`; the installable `packs/jastrow.folio.gz` is built with `packages/folio_tools/tool/jastrow_pack.dart` and pinned in the app catalogue. See `docs/HISTORY.md` for the exact HF revisions and hashes.
-
-## Variant and citation checks
-
-The TEI keeps variant and plural forms in `<orth>` elements and citation targets in `<note type="references">`. In the mirrored collated XML, the article for H00049 carries the recovered print definition; Q00078 carries the black-pigment definition and citations; A01175 and A01345 retain their cross-references; P01112 and U00622 explain the print's bare headings. The importer preserves all 32,512 headwords, including homograph labels (`I`, `II`, `*`) in the article text, and nine entries remain reachable under `א`.
+The resulting XML has SHA-256 `055800054db19571724b0ab17f2069bb1be919237374f95ddf82d1b5fb98bf2b`. The reader’s TEI importer reopened all 32,512 articles. Lookup found nine entries for א, three for ברא including the creation sense, four for אבא and the closing article תתנא. Compare the transcription with the printed edition before distributing a public pack.

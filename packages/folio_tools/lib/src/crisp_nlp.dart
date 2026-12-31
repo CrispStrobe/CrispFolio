@@ -7,7 +7,31 @@ import 'library.dart';
 
 /// Validate native byte ranges against the exact passage, without normalization.
 Json parseCrispNlp(String source, String output) {
-  return _validate(source, jsonDecode(output));
+  final Object? result = jsonDecode(output);
+  // The standalone crisp-ar helper emits native JSON directly. The full
+  // crispnlp CLI supplies a parallel reading for each native token.
+  if (result case {'native': final Json native, 'readings': final List<Object?> readings}) {
+    final doc = _validate(source, native);
+    final tokens = (doc['tokens']! as List<Object?>).cast<Json>();
+    if (tokens.length != readings.length) {
+      throw UserError('Invalid token in the CrispNLP analysis.');
+    }
+    final enriched = <Json>[];
+    for (final (i, token) in tokens.indexed) {
+      final reading = readings[i];
+      if (reading is! Json || reading['lemma'] is! String || reading['feats'] is! String) {
+        throw UserError('Invalid token in the CrispNLP analysis.');
+      }
+      enriched.add({
+        ...token,
+        'lemma': reading['lemma'],
+        'feats': reading['feats'],
+        if (reading['upos'] case final String pos when pos.isNotEmpty) 'pos': pos,
+      });
+    }
+    return {...doc, 'tokens': enriched, 'readings': readings};
+  }
+  return _validate(source, result);
 }
 
 Json _validate(String source, Object? doc) {
@@ -18,6 +42,7 @@ Json _validate(String source, Object? doc) {
   final tokens = doc['tokens']! as List<Object?>;
   var previous = 0;
   for (final item in tokens) {
+    final segmentPos = item is Json ? item['segment_pos'] : null;
     if (item case {
       'start': final int start,
       'end': final int end,
@@ -35,6 +60,12 @@ Json _validate(String source, Object? doc) {
           relation.isNotEmpty &&
           pos.isNotEmpty &&
           parts.every((p) => p is String) &&
+          (segmentPos == null ||
+              segmentPos is List<Object?> &&
+                  parts.length > 1 &&
+                  segmentPos.length == parts.length &&
+                  segmentPos.every((p) => p is String && p.isNotEmpty) &&
+                  parts.join() == word) &&
           utf8.decode(utf.sublist(start, end)) == word &&
           utf8.decode(utf.sublist(previous, start)).trim().isEmpty) {
         previous = end;
@@ -86,6 +117,9 @@ class ArabicNlpInput {
   late final String input;
   final _original = <int, int>{0: 0};
 
+  /// Translate edition word boundaries for a prediction without vowel marks.
+  Map<int, int> get modelOffsets => {for (final e in _original.entries) e.value: e.key};
+
   /// Keep model spelling explicit and revalidate the complete source ranges.
   Json restore(Json document) {
     _validate(input, document);
@@ -128,6 +162,31 @@ Iterable<({int start, int end, int from, int to})> editionWordSpans(Pack pack, i
     if (byte > start) yield (start: start, end: byte, from: from, to: to);
     byte += utf8.encode(gap.value(to - 1)).length;
   }
+}
+
+/// The worker decodes candidate JSON off the UI thread. Only submit entire,
+/// unpointed, unedited words. Missing spans break the worker's context.
+String? arabicRankInput(Pack pack, int passage, {ArabicNlpInput? input}) {
+  final layer = pack.layer('camelCandidates');
+  if (layer == null || pack.info.language != 'ar') return null;
+  final offsets = input?.modelOffsets;
+  final text = pack.layer('text')!;
+  final rows = <List<Object>>[];
+  final letters = RegExp(r'^[ء-غف-ي]+$');
+  var size = 0;
+  for (final span in editionWordSpans(pack, passage)) {
+    if (span.to != span.from + 1) continue;
+    final word = text.value(span.from);
+    if (!letters.hasMatch(word) || AddedMarks.of(pack, span.from)?.chosen == true) continue;
+    final raw = layer.value(span.from);
+    if (raw.isEmpty || raw.length > 128 * 1024) continue;
+    size += raw.length;
+    if (size > 4 * 1024 * 1024) return null;
+    final start = offsets == null ? span.start : offsets[span.start];
+    final end = offsets == null ? span.end : offsets[span.end];
+    if (start != null && end != null) rows.add([start, end, word, raw]);
+  }
+  return rows.isEmpty ? null : jsonEncode(rows);
 }
 
 /// Never transfer a token's analysis to a different edition, a partial

@@ -6,6 +6,14 @@ from browser_tests import suite
 
 
 class BrowserTests(unittest.TestCase):
+    def test_fixture_override_stays_in_browser_group(self):
+        with tempfile.TemporaryDirectory() as folder:
+            file = Path(folder) / "provider_test.dart"
+            file.write_text("void main() {}\nclass Provider {\n  @override\n  String toString() => 'test';\n}")
+            source, separate = suite([file])
+            self.assertEqual(separate, [])
+            self.assertIn("provider_test.dart", source)
+
     def test_isolate_metadata_and_async_registration(self):
         with tempfile.TemporaryDirectory() as folder:
             files = [Path(folder) / f"case{i}_test.dart" for i in range(4)]

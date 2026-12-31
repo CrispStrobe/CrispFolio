@@ -30,7 +30,6 @@ import os
 import re
 import sys
 import time
-import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -54,45 +53,34 @@ LINE = wt.LINE
 def api(wiki: str, params: dict) -> dict:
     params = {**params, "format": "json", "formatversion": "2"}
     url = api_url(wiki) + "?" + urllib.parse.urlencode(params)
-    for attempt in range(1, 7):
+    for attempt in range(1, 6):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": USER_AGENT})
             with urllib.request.urlopen(req, timeout=180) as response:
                 return json.load(response)
-        except urllib.error.HTTPError as e:
-            if attempt == 6:
-                raise
-            time.sleep((15 if e.code == 429 else 2) * attempt)
         except Exception:
-            if attempt == 6:
+            if attempt == 5:
                 raise
             time.sleep(2 * attempt)
     raise RuntimeError("unreachable")
 
 
-def fetch_pages(index: str, first: int, last: int, cache: Path, refresh: bool = False, wiki: str = "fr",
-                page_title: str | None = None, allow_missing: bool = False) -> dict[int, str]:
+def fetch_pages(index: str, first: int, last: int, cache: Path, refresh: bool = False, wiki: str = "fr") -> dict[int, str]:
     if cache.exists() and not refresh:
         return {int(k): v for k, v in json.loads(cache.read_text(encoding="utf-8")).items()}
     pages: dict[int, str] = {}
     numbers = list(range(first, last + 1))
     for start in range(0, len(numbers), 40):
         chunk = numbers[start:start + 40]
-        title_map = {((page_title.format(n=n) if page_title else f"Page:{index}/{n}")): n for n in chunk}
-        titles = "|".join(title_map)
+        titles = "|".join(f"Page:{index}/{n}" for n in chunk)
         data = api(wiki, {
             "action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
             "titles": titles,
         })
         for page in data["query"]["pages"]:
             if "revisions" not in page:
-                if allow_missing:
-                    print("missing Wikisource page: " + page["title"], file=sys.stderr)
-                    continue
                 raise RuntimeError("missing Wikisource page: " + page["title"])
-            n = title_map.get(page["title"])
-            if n is None:
-                n = int(re.search(r"(\d+)(?=\.[a-z]+$)", page["title"]).group(1))
+            n = int(page["title"].rsplit("/", 1)[1])
             pages[n] = page["revisions"][0]["slots"]["main"]["content"]
         print(f"fetched pages {chunk[0]}-{chunk[-1]}", file=sys.stderr)
     cache.parent.mkdir(parents=True, exist_ok=True)
@@ -120,82 +108,6 @@ def fetch_wikitext(title: str, wiki: str = "fr") -> str:
     if "revisions" not in page:
         raise RuntimeError("missing page: " + title)
     return page["revisions"][0]["slots"]["main"]["content"]
-
-
-def fetch_wikipages(category: str, suffix: str | None, wiki: str = "fr",
-                    selector: str | None = None,
-                    exclude_suffix: str | None = None) -> tuple[list[tuple[str, str]], dict]:
-    titles, cont = [], {}
-    while True:
-        data = api(wiki, {"action": "query", "list": "categorymembers", "cmtitle": category,
-                          "cmnamespace": "0", "cmlimit": "500", **cont})
-        titles += [m["title"] for m in data.get("query", {}).get("categorymembers", [])]
-        if "continue" in data:
-            cont = data["continue"]
-            time.sleep(0.5)
-        else:
-            break
-    if suffix:
-        titles = [t for t in titles if suffix in t]
-    if exclude_suffix:
-        titles = [t for t in titles if not t.endswith(exclude_suffix)]
-    entries = []
-    for start in range(0, len(titles), 40):
-        chunk = titles[start:start + 40]
-        data = api(wiki, {"action": "query", "prop": "revisions", "rvprop": "content", "rvslots": "main",
-                          "titles": "|".join(chunk)})
-        by_title = {}
-        for page in data["query"]["pages"]:
-            if "revisions" in page:
-                by_title[page["title"]] = page["revisions"][0]["slots"]["main"]["content"]
-        for title in chunk:
-            if title in by_title:
-                entries.append((title, by_title[title]))
-        time.sleep(1.5)
-    if selector == "expanded_letters":
-        entries = [(title, raw) for title, raw in entries
-                   if re.search(r"\|SONSTIGES=[^\n]*Mit aufgelösten Lettern", raw)]
-    elif selector == "original_letters":
-        entries = [(title, raw) for title, raw in entries
-                   if re.search(r"\|SONSTIGES=[^\n]*(?:In Originallettern|Originallettern)", raw)]
-    elif selector is not None:
-        raise ValueError(f"unknown wikipages selector: {selector}")
-    statuses: dict[str, int] = {}
-    bad = []
-    for title, raw in entries:
-        m = re.search(r"\|BEARBEITUNGSSTAND=([^\n|}]+)", raw)
-        status = (m.group(1).strip() if m else "unknown")
-        statuses[status] = statuses.get(status, 0) + 1
-        if status in ("unvollständig", "unfertig", "0", "1"):
-            bad.append(title)
-    if bad:
-        raise RuntimeError(f"unproofread wikipages: {bad[:10]}")
-    return entries, {"statuses": statuses}
-
-
-def build_wikipages(entries: list[tuple[str, str]], spec: dict, title: str) -> str:
-    out = [f'<div type="textpart" subtype="book" n="1">\n<head>{html.escape(spec.get("head", title), quote=False)}</head>\n']
-    suffix = spec.get("suffix") or ""
-    for i, (page_title, raw) in enumerate(entries, start=1):
-        raw = re.sub(r"\{\{SORTIERUNG:[^}]*\}\}", "", raw)
-        blocks = wt.blocks(wikitext(raw))
-        pieces = []
-        for kind, text in blocks:
-            if kind == "h4":
-                continue
-            body = paragraph(text)
-            if body:
-                pieces.append(body)
-        if not pieces:
-            continue
-        display = page_title
-        if suffix and display.endswith(suffix):
-            display = display[: -len(suffix)].rstrip()
-        out.append(f'<div type="textpart" subtype="poem" n="lied{i:03d}"><head>{html.escape(display, quote=False)}</head>')
-        out.append("".join(pieces))
-        out.append("</div>\n")
-    out.append("</div>\n")
-    return "".join(out)
 
 
 def strip_noinclude(s: str) -> str:
@@ -328,31 +240,9 @@ def manuscript_template(name: str, given: dict[str, str]) -> str | None:
     return french(name, given)
 
 
-def german_template(name: str, given: dict[str, str]) -> str | None:
-    one, two = given.get("1", ""), given.get("2", "")
-    if name in ("seitenstatus2", "seitenstatus", "zitierempfehlung", "anker", "notizrechts",
-                "referenzen", "references", "linie", "navigation", "fertig", "block-satz-start",
-                "textdaten", "seite", "sortierung"):
-        return ""
-    if name == "zeile":
-        return f"@@STANZA|{one}@@"
-    if name == "idt":
-        return " "
-    if name == "linecentersize":
-        values = [v.strip() for k, v in given.items() if k.isdigit() and v.strip()]
-        texts = [v for v in values if not re.fullmatch(r"\d+", v)]
-        return HEADING % (" ".join(texts) if texts else "")
-    if name in ("sperrschrift", "unicode", "sc", "gross", "klein", "fett", "kursiv", "tt",
-                "sup", "sub", "nowrap", "ls", "lang", "fremdsprache"):
-        return one
-    return one
-
-
 def wikitext(s: str) -> str:
     s = strip_noinclude(s)
     s = re.sub(r"<section [^>]*/>", "", s)
-    s = re.sub(r"\[\[(?:Datei|File|Image|Fichier|File):[^\]]*\]\]", "", s)
-    s = re.sub(r"\[\[(?:Kategorie|Category):[^\]]*\]\]", "", s)
     return s
 
 
@@ -422,7 +312,6 @@ def paragraph(s: str) -> str:
     text = "<lb/>".join(parts)
     text = re.sub(r"@@LAISSE\|([^@]+)@@", lambda m: f'<milestone n="{m.group(1)}" unit="laisse"/>', text)
     text = re.sub(r"@@LINE\|([^@]+)@@", lambda m: f'<milestone n="{m.group(1)}" unit="line"/>', text)
-    text = re.sub(r"@@STANZA\|([^@]+)@@", lambda m: f'<milestone n="{m.group(1).strip()}" unit="stanza"/>', text)
     if text.count("<hi") != text.count("</hi>"):
         text = re.sub(r"</?hi[^>]*>", "", text)
     return f"<p>{text}</p>"
@@ -600,7 +489,7 @@ def header(work: dict) -> str:
 
 def build_work(work: dict, pages: dict[int, str]) -> str:
     old = wt.LOCAL
-    wt.LOCAL = german_template if work.get("template_style") == "german" else manuscript_template
+    wt.LOCAL = manuscript_template
     try:
         structure = work["structure"]
         if structure["kind"] == "chapters":
@@ -615,8 +504,6 @@ def build_work(work: dict, pages: dict[int, str]) -> str:
                                   work.get("index_namespace", "Livre"))
         elif structure["kind"] == "list":
             content = build_list(work)
-        elif structure["kind"] == "wikipages":
-            content = build_wikipages(pages, structure, work["title"])
         else:
             raise ValueError("unknown structure kind: " + structure["kind"])
     finally:
@@ -670,17 +557,11 @@ def main(argv: list[str] | None = None) -> int:
         if work["structure"]["kind"] == "list":
             pages = {}
             quality = {"qualities": {}, "blank": []}
-        elif work["structure"]["kind"] == "wikipages":
-            spec = work["structure"]
-            pages, quality = fetch_wikipages(
-                spec["category"], spec.get("suffix"), work.get("wiki", "fr"),
-                spec.get("selector"), spec.get("exclude_suffix"),
-            )
         else:
             first, last = work["pages"]
             cache = ROOT / "build/wikisource-manuscripts" / (work["id"].split(".")[-1] + ".json")
             pages = fetch_pages(work["wikisource_index"], first, last, cache, args.refresh,
-                                work.get("wiki", "fr"), work.get("page_title"), work.get("allow_missing", False))
+                                work.get("wiki", "fr"))
             pages = {n: raw for n, raw in pages.items() if first <= n <= last}
             quality = check_pages(pages, work.get("min_page_quality", 3))
         tei = build_work(work, pages)

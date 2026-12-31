@@ -42,6 +42,26 @@ String _comesBack(Pack pack) {
 }
 
 void main() {
+  test('gaps of witnesses, struck out verses and moved words come back', () {
+    final pack = _read('''
+<TEI><text><body><ab n="1">a <delSpan spanTo="#z"/>b</ab><ab n="2">c <anchor xml:id="z"/>d</ab>
+<ab n="3">e <app><lem>f</lem><rdg wit="#G"><lacunaStart/></rdg></app> g</ab>
+<ab n="4">h <app><lem>i</lem><rdg wit="#G"><lacunaEnd/></rdg><rdg wit="#A">I</rdg></app> k</ab>
+<ab n="5">l <seg xml:id="p">m</seg> <seg xml:id="q">n</seg> o</ab></body>
+<back><listTranspose><transpose hand="#H"><ptr target="#q"/><ptr target="#p"/></transpose></listTranspose></back>
+</text></TEI>''');
+    final states = TextStates.of(pack);
+    expect(
+      stateText(states.textOf(pack, 4, 'H')).replaceAll(RegExp(r'\s+'), ' ').trim(),
+      'l n m o',
+    );
+    final again = _read(_comesBack(pack));
+    expect(
+      [for (final a in again.annotations.where(isStruckOut)) again.text(a.start, a.end).trim()],
+      ['b', 'c'],
+    );
+  });
+
   test('an apparatus stands in the text, with its witnesses in the header', () {
     final pack = _read('''
 <TEI><teiHeader><fileDesc><sourceDesc>

@@ -1,0 +1,81 @@
+{
+  "checked": "2026-12-29",
+  "candidates": [
+    {
+      "author": "Shem Tov ibn Falaquera",
+      "work": "Sefer ha-Mevaqqesh",
+      "edition": "Warsaw: Traklin, 1924",
+      "source": "https://benyehuda.org/read/33347",
+      "source_licence": "LicenseRef-Public-Domain",
+      "rights_evidence": "https://github.com/projectbenyehuda/public_domain_dump/blob/5e4277fead7b565f32cc4b352abd3565023a77d8/LICENSE",
+      "rights_index": "https://github.com/HeOCR/htext/blob/dfd22d675b41a2f69730606c99980ed32d5d830b/data/pby/v3/pby_rights_index.v1.jsonl.gz",
+      "source_url": "https://raw.githubusercontent.com/projectbenyehuda/public_domain_dump/5e4277fead7b565f32cc4b352abd3565023a77d8/txt/p1460/m33347.txt",
+      "sha256": "7e8747f50e8597e660264cf9083dca6576a51a4566a355d131336b0bccaeb608",
+      "bytes": 323200,
+      "hebrew_words": 31611,
+      "reader_passages": 1373,
+      "reader_id": "ben-yehuda-classics.pby-33347",
+      "status": "published and independently readback-verified; existing direct reader; HF mirror",
+      "notes": "PBY work page explicitly identifies 1924 print and public domain; rights index agrees on PD Israel and dump membership, but leaves source print year and US status unknown; independently named 1924 printed edition and explicit public-domain dump grant clarify the source. Existing Tzori HaYagon registration is a different work. Do not copy later Bialik excerpts merely because author is medieval.",
+      "hf_revision": "385334de6b332615478680f612e646b3e42aa78a"
+    },
+    {
+      "author": "Jonah ibn Janah (Hebrew translation Judah ibn Tibbon)",
+      "work": "Sefer ha-Riqmah",
+      "edition": "Frankfurt 1856, Wikisource revised transcription",
+      "source": "https://he.wikisource.org/w/index.php?title=ספר_הרקמה&oldid=3088294",
+      "source_licence": "CC-BY-SA-4.0",
+      "status": "published and independently readback-verified; Tier B witness",
+      "notes": "The title page identifies the underlying 1856 print, manuscript corrections, re-edited quotations, punctuation and paragraphs; title page marks the transcription complete. Header revision is not a pin for included chapter texts. Acquire each chapter's exact revision and contributors; retain editorial changes and attribution; do not treat as Tier A or declare text independently proofread.",
+      "hf_revision": "385334de6b332615478680f612e646b3e42aa78a"
+    },
+    {
+      "author": "David Kimhi (Radak)",
+      "work": "Sefer ha-Shorashim",
+      "source": "https://he.wikisource.org/w/index.php?title=ספר_השרשים_(רד%22ק)&oldid=2891115",
+      "aggregate": "https://he.wikisource.org/w/index.php?title=ספר_השרשים_(רד%22ק)/הכל&oldid=2891113",
+      "source_licence": "CC-BY-SA-4.0",
+      "status": "published and independently readback-verified; partial Tier B witness",
+      "notes": "Title page reproduces Venice 1546–48 title-page wording and links an 1847 Berlin print. Do not infer the base edition or completeness from those links. Combined page is marked unreviewed and incomplete, with template inclusion limits; pin and audit letters separately; never count placeholders or template errors as full text.",
+      "hf_revision": "385334de6b332615478680f612e646b3e42aa78a"
+    },
+    {
+      "author": "Abraham bar Hiyya",
+      "work": "Hegyon ha-Nefesh",
+      "source": "https://www.daat.ac.il/daat/vl/tohen.asp?id=249",
+      "status": "held: historical edition PDFs found; exact e-text availability and reuse grant unverified",
+      "notes": "Do not ingest PDF scans or extract text without item-level rights and edition review."
+    },
+    {
+      "author": "Abba Mari ben Moses of Lunel",
+      "work": "Minhat Qenaot",
+      "source": "https://www.nli.org.il/he/discover/manuscripts/hebrew-manuscripts/itempage?docId=PNX_MANUSCRIPTS990001307650205171&scope=PNX_MANUSCRIPTS&vid=MANUSCRIPTS",
+      "status": "held: manuscript catalogue reference, not a cleared e-text",
+      "notes": "BnF manuscript Hebr. 970 is only a partial witness; prefer separately licensed historical edition transcription.",
+      "facsimile_candidate": {
+        "source": "https://www.nli.org.il/en/manuscripts/NNL_ALEPH990000860890205171/NLI",
+        "shelfmark": "Russian State Library, Ms. Guenzburg 63",
+        "rights": "NLI item-level Public Domain Free Use; credit Russian State Library, Ktiv and NLI",
+        "status": "facsimile candidate, no e-text, no images downloaded"
+      }
+    },
+    {
+      "author": "Gersonides",
+      "work": "Milhamot ha-Shem",
+      "source": "https://www.bialik-publishing.co.il/index.php?cs=5336&dir=site&op=item&page=catalog",
+      "status": "already present: Sefaria Leipzig 1866 PD edition verified in HF; modern edition withheld",
+      "notes": "Find an independent historical transcription rather than reuse this modern critical edition. Wikisource index has 6 articles but fifth is incomplete and sixth absent; no duplicate acquisition now.",
+      "existing_hf_path": "authors/levi-ben-gerson/works/wars-of-the-lord/sefaria-print/he-json.json"
+    },
+    {
+      "author": "David Kimhi",
+      "work": "Sefer Mikhlol",
+      "edition": "Venice 1545 with other-edition corrections, Hebrew Wikisource",
+      "source": "https://he.wikisource.org/w/index.php?title=ספר_מכלול_(רד%22ק)&oldid=2975807",
+      "source_licence": "CC-BY-SA-4.0",
+      "status": "published and independently readback-verified; Tier B witness",
+      "notes": "Full topical table of contents (not duplicated page-number view); Wikisource marks text complete. Transcription not independently proofread; revised punctuation and vocalization.",
+      "hf_revision": "385334de6b332615478680f612e646b3e42aa78a"
+    }
+  ]
+}

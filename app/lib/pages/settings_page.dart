@@ -15,8 +15,9 @@ import '../parts/service_settings.dart';
 import '../theme.dart';
 import '../words/words.dart';
 import 'about_page.dart';
+import 'asset_manager_page.dart';
 import 'marks_page.dart';
-import 'ocr_manager.dart';
+import 'model_catalogue_page.dart';
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -37,6 +38,24 @@ class SettingsPage extends StatelessWidget {
     return PageFrame(
       title: tr('Settings'),
       children: [
+        if (kIsWeb) ...[
+          Wrap(
+            spacing: 12,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              OutlinedButton.icon(
+                onPressed: () => reloadReader(context, reset: true),
+                icon: const Icon(Icons.restart_alt),
+                label: Text(tr('Hard reset')),
+              ),
+              Text(readerBuild, style: Theme.of(context).textTheme.bodySmall),
+            ],
+          ),
+          Text(
+            tr('Reinstall the web app and keep your texts, notes and settings.'),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ],
         SectionTitle(tr('Text size')),
         Slider(
           value: shelf.textSize.clamp(14, 34),
@@ -75,12 +94,114 @@ class SettingsPage extends StatelessWidget {
         ),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
+          value: shelf.arabicLetters == ArabicLetters.prose,
+          title: Text(tr('Classical prose vowels by the font')),
+          subtitle: const Text('Crisp Tashkeel Prose · Classical Arabic (11 MB, SIL OFL 1.1)'),
+          onChanged: (on) =>
+              unawaited(shelf.showArabicIn(on ? ArabicLetters.prose : ArabicLetters.plain)),
+        ),
+        if (shelf.arabicLetters.addsVowels) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'عن أبان بن عثمان',
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.left,
+                  style: readingStyle(context, 'ar', shelf.textSize),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    FilterChip(
+                      label: Text(tr('Case endings')),
+                      selected: shelf.showCaseEndings,
+                      onSelected: (on) {
+                        shelf.showCaseEndings = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
+        SwitchListTile(
+          contentPadding: EdgeInsets.zero,
           value: shelf.hebrewLetters == HebrewLetters.niqqud,
           title: Text(tr('Niqqud by the font')),
           subtitle: const Text('Niqqud Noto · Hebrew & Aramaic (15 MB, SIL OFL 1.1)'),
           onChanged: (on) =>
               unawaited(shelf.showHebrewIn(on ? HebrewLetters.niqqud : HebrewLetters.plain)),
         ),
+        if (shelf.hebrewLetters == HebrewLetters.niqqud) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text(
+                  'בראשית ברא אלהים את השמים ואת הארץ',
+                  textDirection: TextDirection.rtl,
+                  textAlign: TextAlign.left,
+                  style: readingStyle(context, 'hbo', shelf.textSize),
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    FilterChip(
+                      label: Text(tr('Vowels only (hide dagesh)')),
+                      selected: shelf.hebrewNoDagesh,
+                      onSelected: (on) {
+                        shelf.hebrewNoDagesh = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Known lexicon words only')),
+                      selected: shelf.hebrewKnownOnly,
+                      onSelected: (on) {
+                        shelf.hebrewKnownOnly = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Leave YHWH bare')),
+                      selected: shelf.hebrewBareYhwh,
+                      onSelected: (on) {
+                        shelf.hebrewBareYhwh = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Dagesh and shin dots only')),
+                      selected: shelf.hebrewDotsOnly,
+                      onSelected: (on) {
+                        shelf.hebrewDotsOnly = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Mishnah as in the Kaufmann manuscript')),
+                      selected: shelf.hebrewMishnah,
+                      onSelected: (on) {
+                        shelf.hebrewMishnah = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
           value: shelf.greekLetters == GreekLetters.polytonic,
@@ -89,6 +210,48 @@ class SettingsPage extends StatelessWidget {
           onChanged: (on) =>
               unawaited(shelf.showGreekIn(on ? GreekLetters.polytonic : GreekLetters.plain)),
         ),
+        if (shelf.greekLetters == GreekLetters.polytonic) ...[
+          Padding(
+            padding: const EdgeInsets.only(bottom: 8),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Text('εν αρχη ην ο λογος', style: readingStyle(context, 'grc', shelf.textSize)),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  children: [
+                    FilterChip(
+                      label: Text(tr('Breathings and iota only')),
+                      selected: shelf.greekBreathingsOnly,
+                      onSelected: (on) {
+                        shelf.greekBreathingsOnly = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Acute instead of grave')),
+                      selected: shelf.greekAcuteOnly,
+                      onSelected: (on) {
+                        shelf.greekAcuteOnly = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                    FilterChip(
+                      label: Text(tr('Leave accented words as they are')),
+                      selected: shelf.greekBareOnly,
+                      onSelected: (on) {
+                        shelf.greekBareOnly = on;
+                        unawaited(shelf.saveSettings());
+                      },
+                    ),
+                  ],
+                ),
+              ],
+            ),
+          ),
+        ],
         SectionTitle(tr('Languages you read, for translations and dictionaries')),
         Wrap(
           spacing: 8,
@@ -120,6 +283,28 @@ class SettingsPage extends StatelessWidget {
                 ),
               ),
           ],
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.storage_outlined),
+          title: Text(tr('Asset manager')),
+          subtitle: const Text('CrispASR · GGUF'),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () =>
+              Navigator.of(context)
+                  .push(MaterialPageRoute<void>(builder: (_) => const AssetManagerPage())),
+        ),
+        ListTile(
+          contentPadding: EdgeInsets.zero,
+          leading: const Icon(Icons.download_outlined),
+          title: Text(tr('Model catalogue')),
+          trailing: const Icon(Icons.chevron_right),
+          onTap: () => Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              settings: const RouteSettings(name: '/models'),
+              builder: (_) => const ModelCataloguePage(),
+            ),
+          ),
         ),
         SectionTitle(tr('Translation service')),
         const ServiceSettings(),
@@ -161,6 +346,17 @@ class SettingsPage extends StatelessWidget {
               (ThemeMode.dark, tr('Dark')),
             ],
           ),
+        ),
+        SectionTitle(tr('Privacy')),
+        SwitchListTile(
+          key: const ValueKey('offline-only-switch'),
+          contentPadding: EdgeInsets.zero,
+          value: shelf.offlineOnly,
+          title: Text(tr('Offline-only mode')),
+          subtitle: Text(
+            tr('Block all outbound downloads and network requests; keep reading local'),
+          ),
+          onChanged: (on) => unawaited(shelf.setOfflineOnly(on)),
         ),
         SectionTitle(tr('Backup and restore')),
         ListTile(
@@ -214,9 +410,12 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
   late final _layout = TextEditingController(text: widget.shelf.htrLayoutPath);
   late final _compare = TextEditingController(text: widget.shelf.htrComparePath);
   late HtrRecognizerKind _htrKind = widget.shelf.htrKind;
+  Timer? _saveTimer;
+  bool _dirty = false;
 
   @override
   void dispose() {
+    if (_dirty || _saveTimer != null) _flushSave();
     _hub.dispose();
     _ocr.dispose();
     _iiif.dispose();
@@ -227,7 +426,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     super.dispose();
   }
 
-  void _save() {
+  void _applyToShelf() {
     widget.shelf
       ..hubEndpoint = _hub.text.trim()
       ..ocrEndpoint = _ocr.text.trim()
@@ -237,6 +436,20 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
       ..htrComparePath = _compare.text.trim()
       ..htrLayoutPath = _layout.text.trim()
       ..htrKind = _htrKind;
+  }
+
+  void _scheduleSave() {
+    _applyToShelf();
+    _dirty = true;
+    _saveTimer?.cancel();
+    _saveTimer = Timer(const Duration(milliseconds: 300), _flushSave);
+  }
+
+  void _flushSave() {
+    _saveTimer?.cancel();
+    _saveTimer = null;
+    _dirty = false;
+    _applyToShelf();
     unawaited(widget.shelf.saveSettings(quiet: true));
   }
 
@@ -248,7 +461,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
     );
     if (file == null || file.path.isEmpty || !mounted) return;
     setState(() => target.text = file.path);
-    _save();
+    _flushSave();
   }
 
   @override
@@ -261,7 +474,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('Contribution upload URL'),
           hintText: 'https://crispstro.be/api/contributions',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       const SizedBox(height: 10),
       TextField(
@@ -270,7 +484,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('OCR server URL'),
           hintText: 'https://folio.crispstro.be/api/ocr',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       const SizedBox(height: 10),
       TextField(
@@ -279,7 +494,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           labelText: tr('IIIF proxy URL'),
           hintText: 'https://folio.crispstro.be/api/iiif-proxy',
         ),
-        onChanged: (_) => _save(),
+        onChanged: (_) => _scheduleSave(),
+        onSubmitted: (_) => _flushSave(),
       ),
       if (widget.shelf.supportsLocalOcr && !kIsWeb) ...[
         if (widget.shelf.ocrFolder case final folder?)
@@ -289,9 +505,15 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
             onPressed: () async {
               final choice = await Navigator.push<(OcrWeight, bool)>(
                 context,
-                MaterialPageRoute(
-                  builder: (_) =>
-                      OcrManager(folder, {_rec.text, _compare.text, _layout.text, _seg.text}),
+                MaterialPageRoute<(OcrWeight, bool)>(
+                  settings: const RouteSettings(name: '/models/ocr'),
+                  builder: (_) => ModelCataloguePage(
+                    pickOcr: true,
+                    protectedOcrPaths: {
+                      for (final controller in [_rec, _compare, _layout, _seg])
+                        controller.text.trim(),
+                    },
+                  ),
                 ),
               );
               if (!mounted || choice == null) return;
@@ -306,7 +528,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
                   _htrKind = weight.kind!;
                 }
               });
-              _save();
+              _flushSave();
             },
           ),
         for (final (target, label) in [
@@ -323,7 +545,8 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
                 onPressed: () => _pickGguf(target),
               ),
             ),
-            onChanged: (_) => _save(),
+            onChanged: (_) => _scheduleSave(),
+            onSubmitted: (_) => _flushSave(),
           ),
         const SizedBox(height: 14),
         Text(tr('On-device OCR (CrispEmbed GGUF)'), style: Theme.of(context).textTheme.titleSmall),
@@ -338,20 +561,22 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
               onPressed: () => unawaited(_pickGguf(_rec)),
             ),
           ),
-          onChanged: (_) => _save(),
+          onChanged: (_) => _scheduleSave(),
+          onSubmitted: (_) => _flushSave(),
         ),
         const SizedBox(height: 10),
         TextField(
           controller: _seg,
           decoration: InputDecoration(
-            labelText: tr('Segmenter GGUF (Kraken BLLA, optional for line boxes)'),
+            labelText: tr('Segmenter GGUF (Kraken BLLA or Eynollah, optional for line boxes)'),
             suffixIcon: IconButton(
               tooltip: tr('Choose file'),
               icon: const Icon(Icons.folder_open_outlined),
               onPressed: () => unawaited(_pickGguf(_seg)),
             ),
           ),
-          onChanged: (_) => _save(),
+          onChanged: (_) => _scheduleSave(),
+          onSubmitted: (_) => _flushSave(),
         ),
         const SizedBox(height: 10),
         DropdownButtonFormField<HtrRecognizerKind>(
@@ -382,6 +607,10 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
               child: Text('Tesseract LSTM (Fraktur frk/GT4HistOCR, ara, grc)'),
             ),
             const DropdownMenuItem(
+              value: HtrRecognizerKind.eynollah,
+              child: Text('Eynollah (historical print, Fraktur)'),
+            ),
+            const DropdownMenuItem(
               value: HtrRecognizerKind.ppocrv6,
               child: Text('PP-OCRv6 / Kraken CTC'),
             ),
@@ -394,7 +623,7 @@ class _ServerEndpointSettingsState extends State<_ServerEndpointSettings> {
           onChanged: (v) {
             if (v == null) return;
             setState(() => _htrKind = v);
-            _save();
+            _flushSave();
           },
         ),
       ],

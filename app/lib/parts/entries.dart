@@ -1,4 +1,5 @@
 import 'package:flutter/gestures.dart';
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -107,20 +108,21 @@ class _EntryState extends State<_Entry> {
     _article.currentContext?.visitChildElements(look);
   }
 
-  /// One for each place that the article cites.
-  late final _taps = [
-    for (final p in _places)
-      TapGestureRecognizer()
-        ..onTap = () => showCitedPlace(
-          context,
-          work: p['work'] as String,
-          ref: p['ref'] as String,
-          printed: _text.substring(p['start'] as int, p['end'] as int),
-          language: ShelfScope.of(context).packs
-              .firstWhere((d) => d.id == widget.entry['dictionary'])
-              .language,
-        ),
-  ];
+  /// One for each rendered citation in the article, allocated lazily so
+  /// collapsed previews do not instantiate hundreds of recognizers.
+  final _taps = <int, TapGestureRecognizer>{};
+
+  TapGestureRecognizer _tapFor(int index, Json p) => _taps.putIfAbsent(
+    index,
+    () => TapGestureRecognizer()
+      ..onTap = () => showCitedPlace(
+        context,
+        work: p['work'] as String,
+        ref: p['ref'] as String,
+        printed: _text.substring(p['start'] as int, p['end'] as int),
+        language: ShelfScope.read(context).packById(widget.entry['dictionary'] as String)!.language,
+      ),
+  );
 
   // The importer stores the opening form separately. Keep citation offsets
   // relative to the body and isolate the Arabic form in Lane's English prose.
@@ -136,7 +138,7 @@ class _EntryState extends State<_Entry> {
 
   @override
   void dispose() {
-    for (final t in _taps) {
+    for (final t in _taps.values) {
       t.dispose();
     }
     super.dispose();
@@ -167,7 +169,7 @@ class _EntryState extends State<_Entry> {
                   ? Theme.of(context).colorScheme.secondaryContainer
                   : null,
             ),
-            recognizer: _taps[i],
+            recognizer: _tapFor(i, p),
           ),
         );
       at = to;
@@ -181,7 +183,7 @@ class _EntryState extends State<_Entry> {
     final shelf = ShelfScope.of(context);
     final e = widget.entry;
     final id = e['dictionary'] as String;
-    final info = shelf.packs.firstWhere((p) => p.id == id);
+    final info = shelf.packById(id)!;
     final text = _text;
     final long = text.length > 420;
     final arabicBody = id == 'lisan-ar';
@@ -200,25 +202,70 @@ class _EntryState extends State<_Entry> {
             info,
             name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
           ),
+          if (_historicalDictionaryProvenance(context, info, _places.length)
+              case final histProvenance?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                histProvenance,
+                key: ValueKey('historical-dict-provenance-${info.id}'),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
+          if (_wordnetProvenance(e) case final provenance?)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                provenance,
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
+          if (e['unreviewed'] == true)
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                tr('Unreviewed AI-assisted definition'),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.tertiary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
           // A long article begins with forms and places. This says first what the word means.
           if (long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
-              child: SelectableText(
-                e['gloss'] as String,
-                style: style.copyWith(fontWeight: FontWeight.w600),
+              child: SelectionArea(
+                child: Text(
+                  e['gloss'] as String,
+                  style: style.copyWith(fontWeight: FontWeight.w600),
+                ),
               ),
             ),
           const SizedBox(height: 6),
-          SelectableText.rich(
-            key: _article,
-            _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-            textDirection: arabicBody
-                ? TextDirection.rtl
-                : id == 'lane-ar'
-                ? TextDirection.ltr
-                : null,
-          ),
+          if (widget.at != null || _places.isNotEmpty)
+            SelectableText.rich(
+              key: _article,
+              _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+              textDirection: arabicBody
+                  ? TextDirection.rtl
+                  : id == 'lane-ar'
+                  ? TextDirection.ltr
+                  : null,
+            )
+          else
+            SelectionArea(
+              child: Text.rich(
+                _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                textDirection: arabicBody
+                    ? TextDirection.rtl
+                    : id == 'lane-ar'
+                    ? TextDirection.ltr
+                    : null,
+              ),
+            ),
           if (arabicBody)
             FutureBuilder(
               future: shelf.open(id),
@@ -241,8 +288,59 @@ class _EntryState extends State<_Entry> {
   }
 }
 
+final _spacePattern = RegExp(r'\s');
+
 /// The end of the last whole word before [near].
 int cutAt(String text, int near) {
-  final space = text.lastIndexOf(RegExp(r'\s'), near);
+  final space = text.lastIndexOf(_spacePattern, near);
   return space < near ~/ 2 ? near : space;
+}
+
+/// Concise source provenance line for WN-LMF dictionary entries carrying
+/// `wordnet` annotations (`sense`, `synset`, `ili`, lexicon licence/cross-link).
+String? _wordnetProvenance(Json entry) {
+  final raw = entry['senses'];
+  if (raw is! List || raw.isEmpty) return null;
+  final senses = <String>[], synsets = <String>[], ilis = <String>[];
+  String? lexicon, licence, otherLang;
+  for (final item in raw) {
+    if (item is! Map) continue;
+    final sense = item['sense'] as String? ?? '';
+    final synset = item['synset'] as String? ?? '';
+    final ili = item['ili'] as String? ?? '';
+    if (sense.isNotEmpty && !senses.contains(sense)) senses.add(sense);
+    if (synset.isNotEmpty && !synsets.contains(synset)) synsets.add(synset);
+    if (ili.isNotEmpty && !ilis.contains(ili)) ilis.add(ili);
+    lexicon ??= (item['lexicon'] as String?)?.isNotEmpty == true ? item['lexicon'] as String : null;
+    licence ??= (item['licence'] as String?)?.isNotEmpty == true ? item['licence'] as String : null;
+    otherLang ??= (item['other_language'] as String?)?.isNotEmpty == true
+        ? item['other_language'] as String
+        : null;
+  }
+  final parts = <String>[
+    ?lexicon,
+    if (ilis.isNotEmpty) 'ILI ${ilis.take(3).join(', ')}',
+    if (synsets.isNotEmpty) synsets.take(3).join(', '),
+    if (senses.isNotEmpty) senses.take(3).join(', '),
+    if (otherLang != null) trLanguage(otherLang),
+    ?licence,
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
+}
+
+/// Concise bibliographic edition, licence, and primary-citation line for
+/// historical dictionaries registered in [historicalDictionaryRegister] (`SCH-08`).
+String? _historicalDictionaryProvenance(BuildContext context, PackInfo info, int citationCount) {
+  final registered = lookupHistoricalDictionary(info.id) ?? lookupHistoricalDictionary(info.title);
+  if (registered == null) return null;
+  final words = FolioWords.of(context);
+  final licence = info.licence.id.isNotEmpty ? info.licence.name : registered.licence;
+  final parts = <String>[
+    if (registered.author.isNotEmpty) registered.author,
+    registered.edition,
+    if (licence.isNotEmpty) licence,
+    if (citationCount > 0)
+      words.plural(citationCount, '1 primary citation', '{0} primary citations'),
+  ];
+  return parts.isEmpty ? null : parts.join(' · ');
 }

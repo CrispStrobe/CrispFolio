@@ -25,6 +25,53 @@ Pack _book(String id, Map<String, String> rows, {String references = 'plain'}) {
 }
 
 void main() {
+  test('a distant relocation only blocks interpolation across the affected interval', () {
+    final x = _book('x', {for (var i = 0; i < 16; i++) 'x$i': 'a$i'});
+    final y = _book('y', {for (var i = 0; i < 20; i++) 'y$i': 'b$i'});
+    final h = ParallelHistory();
+    for (final (u, v) in [(12, 16), (0, 3), (3, 0), (6, 10), (15, 13), (9, 7)]) {
+      h.setSaved(x, u, y, v, true);
+    }
+    ParallelSuggestions at(int i) => h.refine(x, i, y, suggestParallel(x, i, y));
+    expect(at(7).method, 'position');
+    expect(at(4).method, 'position');
+    h.setSaved(x, 6, y, 10, false);
+    h.setSaved(x, 9, y, 7, false);
+    h.setSaved(x, 6, y, 7, true);
+    h.setSaved(x, 9, y, 10, true);
+    expect(at(7).method, 'anchors');
+    expect(at(7).choices.first.passage, 8);
+    expect(h.refine(y, 8, x, suggestParallel(y, 8, x)).choices.first.passage, 7);
+    expect(at(1).method, 'position');
+    expect(at(13).method, 'position');
+    h.setSaved(x, 2, y, 8, true);
+    expect(at(7).method, 'position');
+  });
+
+  test('saved bounds refine a cached fallback in either direction and expire safely', () {
+    final x = _book('x', {for (var i = 0; i < 5; i++) 'x$i': 'a$i'});
+    final rows = {for (var i = 0; i < 12; i++) 'y$i': 'b$i'};
+    final y = _book('y', rows);
+    final h = ParallelHistory()
+      ..setSaved(x, 0, y, 7, true)
+      ..setSaved(x, 4, y, 11, true);
+    final base = compareWithMap(x, 2, y, null).result;
+    expect(base.method, 'position');
+    final hit = h.refine(x, 2, y, base);
+    expect(hit.method, 'anchors');
+    expect(hit.choices.map((p) => p.passage), [9, 8, 10]);
+    expect(h.refine(y, 9, x, suggestParallel(y, 9, x)).choices.first.passage, 2);
+    expect(h.refine(x, 2, _book('y', {...rows, 'y7': 'edit'}), base), base);
+    h.setSaved(x, 1, y, 6, true);
+    expect(h.refine(x, 2, y, base), base);
+    h.setSaved(x, 1, y, 6, false);
+    h.setSaved(x, 4, y, 10, true);
+    expect(h.refine(x, 2, y, base), base);
+    h.setSaved(x, 4, y, 10, false);
+    h.setSaved(x, 4, y, 11, false);
+    expect(h.refine(x, 2, y, base), base);
+  });
+
   final a = _book('a', {'1': 'one', '2': 'two'}), b = _book('b', {'x': 'uno', 'y': 'dos'});
   test('recent editions and saved links persist independently in both directions', () {
     final h = ParallelHistory()

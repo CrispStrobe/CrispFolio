@@ -206,4 +206,110 @@ void main() {
     expect(refs(second.after), ['MRK.9.46']);
     expect(onlyBeside(a, 2, b).after, isEmpty, reason: 'chapter 11 is not in the text at all');
   });
+
+  test('fast paths match full semantics for text, leadBefore, refs, and interlinear', () {
+    final p = text('s', 'en', {'1.1': '“First word.” Second word! “Third word.”'});
+    expect(p.text(0, 0), '');
+    expect(p.text(2, 1), '');
+    expect(p.text(0, 1), 'First');
+    expect(p.text(1, 2), 'word.”');
+    expect(p.annotationsOf(0), isEmpty);
+    for (var t = p.start(0); t < p.end(0); t++) {
+      expect(leadBefore(p, t, passage: 0), leadBefore(p, t));
+    }
+    expect(leadBefore(p, 0, passage: 0), '“');
+    expect(leadBefore(p, 1, passage: 0), '');
+    expect(leadBefore(p, 4, passage: 0), '“');
+
+    expect(displayRef('5.47.2', 'section'), '5.47.2');
+    expect(displayRef('5.47.head1', 'section'), '5.47, heading');
+    expect(displayRef('head', 'section', language: 'de'), 'Überschrift');
+
+    // Exercise >8 sentences (binary search in stretch lookup) with word links.
+    final longSrc = PackBuilder(
+      PackInfo(
+        id: 'long-src',
+        title: 'Long Src',
+        edition: 'e',
+        language: 'en',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    );
+    final longDst = PackBuilder(
+      PackInfo(
+        id: 'long-dst',
+        title: 'Long Dst',
+        edition: 'e',
+        language: 'de',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    );
+    longSrc.passage('1.1');
+    longDst.passage('1.1');
+    var srcWord = 0;
+    for (var s = 0; s < 10; s++) {
+      for (var w = 0; w < 3; w++) {
+        srcWord++;
+        final end = w == 2;
+        longSrc.token('s${s}_$w', after: end ? '. ' : ' ');
+        longDst.token(
+          'd${s}_$w',
+          after: end ? '. ' : ' ',
+          layers: {'link:long-src': w == 1 ? '$srcWord?' : '$srcWord'},
+        );
+      }
+    }
+    final srcPack = Pack.open(longSrc.build());
+    final dstPack = Pack.open(longDst.build());
+    final lines = alignedLines(srcPack, 0, dstPack);
+    expect(lines, hasLength(10));
+    final units = interlinear(srcPack, 0, dstPack);
+    expect(units, hasLength(30));
+    expect(units[0].words, [0]);
+    expect(units[0].sure, isTrue);
+    expect(units[1].words, [1]);
+    expect(units[1].sure, isFalse);
+
+    // sentenceTree returns null for an all-empty head layer and builds the
+    // dependency tree without redundant binary searches when populated.
+    final emptyHeads = PackBuilder(
+      PackInfo(
+        id: 'empty-heads',
+        title: 'Empty',
+        edition: 'e',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    )..passage('1.1');
+    emptyHeads
+      ..token('a', after: ' ', layers: {'head': ''})
+      ..token('b', after: '.', layers: {'head': ''});
+    expect(sentenceTree(Pack.open(emptyHeads.build()), 0), isNull);
+
+    final withHeads = PackBuilder(
+      PackInfo(
+        id: 'with-heads',
+        title: 'Heads',
+        edition: 'e',
+        language: 'grc',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'a',
+        source: 's',
+      ),
+    )..passage('1.1');
+    withHeads
+      ..token('The', after: ' ', layers: {'head': '1', 'relation': 'det'})
+      ..token('word', after: ' ', layers: {'head': '2', 'relation': 'nsubj'})
+      ..token('was', after: '.', layers: {'head': '', 'relation': ''});
+    final tree = sentenceTree(Pack.open(withHeads.build()), 0)!;
+    expect(tree.from, 2);
+    expect(tree.children.map((c) => c.from), [1]);
+    expect(tree.children.single.children.map((c) => c.from), [0]);
+  });
 }
