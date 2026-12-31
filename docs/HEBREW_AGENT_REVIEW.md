@@ -31,6 +31,18 @@ Sol and DeepSeek proposed readings for all 982 flagged lines. DeepSeek returned 
 
 The independently prompted Sol reading of f. 49r supplies a provisional comparison for the fine-tuning experiment. It contains 57 main-text lines from a full scan, excluding folio labels and marginalia. Native geometry was matched to the physical lines, with the three fragments at the start of the left column combined into one crop. This tests recognition on the same crops. An expert still needs to adjudicate the text, and a full-page evaluation needs independent layout and reading order references.
 
+## Colab fine-tune
+
+We trained PP-OCRv6 small for three epochs on the 401 selected crops with AdamW and a constant learning rate of 0.0001. The checkpoint was selected using the 85 validation crops. The Colab T4 run used Kraken 7.3. We pinned Safetensors 0.8.0 after the first run's dependency resolver installed 0.7.0, which Colab's Transformers 5.24.1 refused to load. The [run receipt](benchmarks/munich-agent-colab-pilot.json) records split counts, settings, weights, package versions, and both sets of scores.
+
+| f. 49r lines | Base small | Tuned small |
+| --- | ---: | ---: |
+| All 57 | 13.45% (208 of 1,547) | 12.80% (198 of 1,547) |
+| 40 without an uncertainty marker | 7.69% (80 of 1,040) | 6.54% (68 of 1,040) |
+| 17 with an uncertainty marker | 25.25% (128 of 507) | 25.64% (130 of 507) |
+
+Both checkpoints returned all 57 predictions. The tuned model matched 14 lines exactly, up from nine. The 17 marked lines account for 130 of the tuned model's 198 edits, including edits against uncertainty markers. Review these line images and their geometry first. Then add verified difficult examples from development folios to training. Keep f. 49r and the other test folios reserved for evaluation. This experiment supplies a modest improvement against a provisional single-folio reference. The full-folio score remains above 10%.
+
 ## CrispEmbed and established pipelines
 
 CrispEmbed's native recognition is close to Kraken on the development crops after external logical-order conversion. The native RTL BLLA entry point is in local CrispEmbed commit `c93179bbd`. Its regression checks preserve geometry and reverse column groups while retaining the top-to-bottom order within each group. On a bounded-resolution f. 39r scan the change reordered four detected groups without changing the 58 detected line geometries. Those groups still need comparison to the actual page regions.
