@@ -128,3 +128,7 @@ export 'src/conllu.dart';
 export 'src/multi_collate.dart';
 export 'src/phylogeny.dart';
 export 'src/critical_edition.dart';
+export 'src/corpus_graph.dart';
+export 'src/corpus_profile.dart';
+export 'src/graph_query.dart';
+export 'src/lazy_pack.dart';

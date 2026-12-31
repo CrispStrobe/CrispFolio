@@ -426,6 +426,11 @@ class CorpusImport {
           for (final p in ZipDecoder().decodeBytes(file.bytes)) p.name: p.readBytes()!,
         };
         (make, about) = kind == 'sword' ? readSword(parts) : readStarDict(parts);
+      case 'tf':
+        if (!_isZip(file.bytes)) {
+          throw UserError('Bundle .tf feature files (including otype.tf and oslots.tf) in a .zip');
+        }
+        make = (info) => importTextFabricZip(file.bytes, info);
       default:
         final source = readText(file.name, file.bytes);
         if (kind == 'qac') about = const {'language': 'ar'};
