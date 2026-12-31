@@ -307,12 +307,19 @@ class _ImportPageState extends State<ImportPage> {
           ),
           const SelectableText('https://corpus.quran.com/download/'),
         ] else
-          Text(
-            tr(
-              'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
-              'tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its '
-              'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
-            ),
+          ExpansionTile(
+            tilePadding: EdgeInsets.zero,
+            title: Text(tr('File formats')),
+            subtitle: const Text('Dictan (.fdb) · DictUnifier (Body.data, ZIP) · StarDict · TEI'),
+            children: [
+              Text(
+                tr(
+                  'Word, EPUB, web pages, Markdown and plain text; TUSTEP, TEI XML and OpenITI mARkdown; '
+                  'tables (Excel, LibreOffice, CSV, JSON lines) and translation memories (TMX) with a text and its '
+                  'translations; collations of manuscripts as tables or from CollateX. One file, several, or a ZIP. They stay on this device.',
+                ),
+              ),
+            ],
           ),
         gap,
         Align(
