@@ -44,15 +44,15 @@ folio aggregate plato --tag=persName --group-by=@ref --format=csv
 ```
 
 ### Textometry, Virtual Subcorpora, Word Sketches & Correspondence Analysis (`DH-03`)
-- **Lexical richness & dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, and Gries's $DP$ across works, parts, or TEI structural subcorpora (`--structure=quote` / `--structure=-quote`).
+- **Lexical richness & dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, and Gries's $DP$ across works, parts, reusable `CAT-07` named subcorpora (`scope:<name>`), or TEI structural subcorpora (`--structure=quote` / `--structure=-quote`).
 - **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
 - **Word Sketches, Sketch Diff & Collocation Networks (`folio sketch`, `folio sketch-diff`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words or subcorpora via `sketchDiff` (`deltaLogDice`), and builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`).
 - **Correspondence Analysis (`--ca=yes`):** Pure-Dart Jacobi SVD factorial coordinates across texts or parts.
 
 ```sh
-folio sketch sblgnt λόγος --limit=15 --network=graphml
+folio sketch scope:patristics deus --limit=15 --network=graphml
 folio sketch-diff sblgnt λόγος σοφία
-folio textometry aug --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
+folio textometry scope:patristics --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
 In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view on search hits, and toolbar shortcuts to **Word Sketch** (`WordSketchPage` — including side-by-side **Sketch Diff** and a radial **Collocation Network** canvas with GraphML/DOT copy) and **Text reuse** (`ReusePage`).

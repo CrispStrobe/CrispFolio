@@ -257,34 +257,46 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('DH-18: ReusePage records apparatus fontium onto target pack and exposes Copy CSV', (
-    tester,
-  ) async {
-    final shelf = await shelfWith([
-      _richLatinPack('r-a', 'Alpha', const [
-        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
-      ]),
-      _richLatinPack('r-b', 'Beta', const [
-        ('2.1', ['et', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
-      ]),
-    ]);
-    final pack = await shelf.open('r-a');
-    await _pumpPage(tester, shelf, ReusePage(pack: pack));
+  testWidgets(
+    'DH-18/20: ReusePage applies saved SearchScope chips, records fontium, and exposes Copy CSV',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('r-a', 'Alpha', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+        _richLatinPack('r-b', 'Beta', const [
+          ('2.1', ['et', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+      ]);
+      await shelf.upsertSearchScope(
+        SearchScope(
+          id: 'lat-pair',
+          name: 'Latin Pair',
+          facets: SearchScopeFacets(languages: ['la']),
+        ),
+      );
+      final pack = await shelf.open('r-a');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
 
-    expect(find.byTooltip('Copy CSV'), findsOneWidget);
-    expect(find.text('Record fontium'), findsWidgets);
-    await tester.tap(find.text('Record fontium').first);
-    await tester.pumpAndSettle();
-    expect(find.text('Recorded'), findsWidgets);
+      expect(find.text('Scope: Latin Pair'), findsOneWidget);
+      await tester.tap(find.text('Scope: Latin Pair'));
+      await tester.pumpAndSettle();
 
-    final updatedA = await shelf.open('r-a');
-    final updatedB = await shelf.open('r-b');
-    final hasFontes =
-        updatedA.annotations.any((a) => a.type == 'fontes') ||
-        updatedB.annotations.any((a) => a.type == 'fontes');
-    expect(hasFontes, isTrue);
-    expect(tester.takeException(), isNull);
-  });
+      expect(find.byTooltip('Copy CSV'), findsOneWidget);
+      expect(find.text('Record fontium'), findsWidgets);
+      await tester.tap(find.text('Record fontium').first);
+      await tester.pumpAndSettle();
+      expect(find.text('Recorded'), findsWidgets);
+
+      final updatedA = await shelf.open('r-a');
+      final updatedB = await shelf.open('r-b');
+      final hasFontes =
+          updatedA.annotations.any((a) => a.type == 'fontes') ||
+          updatedB.annotations.any((a) => a.type == 'fontes');
+      expect(hasFontes, isTrue);
+      expect(tester.takeException(), isNull);
+    },
+  );
 
   testWidgets('DH-15: ExportPage exposes CoNLL-U, TEI-ling, Typst, reledmac, and web-edition', (
     tester,
