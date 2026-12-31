@@ -1,11 +1,11 @@
 {
   "dataset": "cstr/crispfolio-sources",
-  "revision": "1806051e1bc6c89e653f69ffb5a2830d93921079",
-  "readerCommit": "a0345893af934e0b4a190a6b346d0d94f8958e8a",
+  "revision": "0469c7f7c6ae4e20d20b96196caca62acc10b4bc",
+  "readerCommit": "416ebcec59028f138b0d748265231081d01d32ed",
   "authors": 4261,
-  "works": 11411,
-  "variants": 13105,
-  "sources": 12517,
+  "works": 11412,
+  "variants": 13133,
+  "sources": 12545,
   "exactReaderPathMatches": 12407,
   "readerRows": 32578,
   "genericEtextReaders": 3118
