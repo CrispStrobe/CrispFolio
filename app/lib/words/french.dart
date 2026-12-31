@@ -2311,4 +2311,13 @@ const french = {
   'Facsimile scan / image': 'Numérisation / image fac-similé',
   'Canonical passage': 'Passage canonique',
   'Synthetic segmentation': 'Segmentation synthétique',
+  'More export formats': 'Autres formats d’export',
+  'More formats': 'Autres formats',
+  'Workbook (XLSX)': 'Classeur (XLSX)',
+  'Editions (JSONL)': 'Éditions (JSONL)',
+  'Authors (TSV)': 'Auteurs (TSV)',
+  'Authors (JSONL)': 'Auteurs (JSONL)',
+  'Partial index': 'Index partiel',
+  'Some collection indexes are still loading; export may be incomplete.': 'Certains index de collections sont encore en cours de chargement ; l’export peut être incomplet.',
+  '{0} is ready (partial index)': '{0} est prêt (index partiel)',
 };

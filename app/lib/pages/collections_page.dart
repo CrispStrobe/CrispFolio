@@ -21,6 +21,8 @@ import '../parts/status_bar.dart';
 import '../words/words.dart';
 import 'authors_page.dart';
 
+enum _MetadataExportFormat { editionsTsv, editionsJsonl, workbookXlsx, authorsTsv, authorsJsonl }
+
 /// Shows full scholarly & technical provenance for a [Collection] behind `(i)`.
 Future<void> showCollectionAbout(BuildContext context, Collection c, {int? workCount}) =>
     showDialog<void>(
@@ -687,18 +689,88 @@ class _CollectionsPageState extends State<CollectionsPage> {
   }
 
   Widget _metadataExportButton(List<_MetadataOffer> found, {required bool partial}) => Builder(
-    builder: (context) => TextButton.icon(
-      onPressed: found.isEmpty || _exportingMetadata
-          ? null
-          : () => _saveMetadata(context, found, partial: partial),
-      icon: const Icon(Icons.download),
-      label: Text('${tr('Export')} (TSV)'),
-    ),
+    builder: (context) {
+      final disabled = found.isEmpty || _exportingMetadata;
+      return Wrap(
+        spacing: 4,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          TextButton.icon(
+            onPressed: disabled
+                ? null
+                : () => _saveMetadata(
+                    context,
+                    found,
+                    format: _MetadataExportFormat.editionsTsv,
+                    partial: partial,
+                  ),
+            icon: const Icon(Icons.download),
+            label: Text('${tr('Export')} (TSV)'),
+          ),
+          PopupMenuButton<_MetadataExportFormat>(
+            enabled: !disabled,
+            tooltip: tr('More export formats'),
+            onSelected: (format) => _saveMetadata(context, found, format: format, partial: partial),
+            itemBuilder: (_) => [
+              PopupMenuItem(
+                value: _MetadataExportFormat.workbookXlsx,
+                child: Text(tr('Workbook (XLSX)')),
+              ),
+              PopupMenuItem(
+                value: _MetadataExportFormat.editionsJsonl,
+                child: Text(tr('Editions (JSONL)')),
+              ),
+              PopupMenuItem(
+                value: _MetadataExportFormat.authorsTsv,
+                child: Text(tr('Authors (TSV)')),
+              ),
+              PopupMenuItem(
+                value: _MetadataExportFormat.authorsJsonl,
+                child: Text(tr('Authors (JSONL)')),
+              ),
+            ],
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 6),
+              child: Row(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    tr('More formats'),
+                    style: Theme.of(context).textTheme.labelLarge?.copyWith(
+                      color: disabled
+                          ? Theme.of(context).disabledColor
+                          : Theme.of(context).colorScheme.primary,
+                    ),
+                  ),
+                  Icon(
+                    Icons.arrow_drop_down,
+                    size: 18,
+                    color: disabled
+                        ? Theme.of(context).disabledColor
+                        : Theme.of(context).colorScheme.primary,
+                  ),
+                ],
+              ),
+            ),
+          ),
+          if (partial)
+            Tooltip(
+              message: tr('Some collection indexes are still loading; export may be incomplete.'),
+              child: Text(
+                tr('Partial index'),
+                style: Theme.of(context).textTheme.bodySmall
+                    ?.copyWith(color: Theme.of(context).colorScheme.error),
+              ),
+            ),
+        ],
+      );
+    },
   );
 
   Future<void> _saveMetadata(
     BuildContext buttonContext,
     List<_MetadataOffer> found, {
+    required _MetadataExportFormat format,
     required bool partial,
   }) async {
     final shelf = ShelfScope.of(context);
@@ -706,13 +778,40 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     setState(() => _exportingMetadata = true);
     try {
-      final tsv = exportCatalogueMetadataTsv([
+      final rows = [
         for (final (entry, _, _, _, collection) in found)
           CatalogueMetadataRow(entry.info(), collectionId: collection),
-      ], forStore: _restricted != false);
-      final name = partial ? 'corpus-metadata-partial.tsv' : 'corpus-metadata.tsv';
-      if (await saveFile(name, utf8.encode(tsv), from: from)) {
-        shelf.notices.say(tr('{0} is ready', [name]));
+      ];
+      final forStore = _restricted != false;
+      final suffix = partial ? '-partial' : '';
+      final (name, bytes) = switch (format) {
+        _MetadataExportFormat.editionsTsv => (
+          'corpus-metadata$suffix.tsv',
+          utf8.encode(exportCatalogueMetadataTsv(rows, forStore: forStore)),
+        ),
+        _MetadataExportFormat.editionsJsonl => (
+          'corpus-metadata$suffix.jsonl',
+          utf8.encode(exportCatalogueMetadataJsonl(rows, forStore: forStore, partial: partial)),
+        ),
+        _MetadataExportFormat.workbookXlsx => (
+          'corpus-metadata$suffix.xlsx',
+          exportCatalogueMetadataXlsx(rows, forStore: forStore, partial: partial),
+        ),
+        _MetadataExportFormat.authorsTsv => (
+          'corpus-authors$suffix.tsv',
+          utf8.encode(exportCatalogueAuthorMetadataTsv(rows, forStore: forStore)),
+        ),
+        _MetadataExportFormat.authorsJsonl => (
+          'corpus-authors$suffix.jsonl',
+          utf8.encode(
+            exportCatalogueAuthorMetadataJsonl(rows, forStore: forStore, partial: partial),
+          ),
+        ),
+      };
+      if (await saveFile(name, bytes, from: from)) {
+        shelf.notices.say(
+          partial ? tr('{0} is ready (partial index)', [name]) : tr('{0} is ready', [name]),
+        );
       }
     } catch (e) {
       shelf.notices.say(explain(e), kind: NoticeKind.error);
