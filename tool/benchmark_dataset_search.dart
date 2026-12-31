@@ -23,9 +23,25 @@ Future<void> main(List<String> args) async {
   final index = WorkSearchIndex(works);
   final indexed = clock.elapsedMicroseconds;
   const queries = [
-    'Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'Ibn Rusd', 'Ibn Rushd',
-    'Averroes', 'ابن رشد', 'אבן רשד', 'De intellectu', 'Virtuous City', 'a',
-    'th', 'Aristotle', 'Maimonides', 'Plato', 'Augustine', 'Bonaventure', 'zzzzzzz',
+    'Alfarabi',
+    'al-Fārābī',
+    'Alpharabius',
+    'الفارابي',
+    'Ibn Rusd',
+    'Ibn Rushd',
+    'Averroes',
+    'ابن رشد',
+    'אבן רשד',
+    'De intellectu',
+    'Virtuous City',
+    'a',
+    'th',
+    'Aristotle',
+    'Maimonides',
+    'Plato',
+    'Augustine',
+    'Bonaventure',
+    'zzzzzzz',
   ];
   // Compare exact rows, including language/edition variants, not just totals.
   for (final aliases in [
@@ -56,19 +72,21 @@ Future<void> main(List<String> args) async {
   }
   times.sort();
   int percentile(double n) => times[((times.length - 1) * n).round()];
-  stdout.writeln(jsonEncode({
-    'platform': 'Dart VM',
-    'header': lines.first,
-    'compressedBytes': data.length,
-    'readerRows': works.length,
-    'decompressMs': decompressed / 1000,
-    'parseMs': (parsed - decompressed) / 1000,
-    'indexConstructionMs': (indexed - parsed) / 1000,
-    'warmQueryP50Ms': percentile(.50) / 1000,
-    'warmQueryP95Ms': percentile(.95) / 1000,
-    'warmQueryMaxMs': times.last / 1000,
-    'queries': counts,
-  }));
+  stdout.writeln(
+    jsonEncode({
+      'platform': 'Dart VM',
+      'header': lines.first,
+      'compressedBytes': data.length,
+      'readerRows': works.length,
+      'decompressMs': decompressed / 1000,
+      'parseMs': (parsed - decompressed) / 1000,
+      'indexConstructionMs': (indexed - parsed) / 1000,
+      'warmQueryP50Ms': percentile(.50) / 1000,
+      'warmQueryP95Ms': percentile(.95) / 1000,
+      'warmQueryMaxMs': times.last / 1000,
+      'queries': counts,
+    }),
+  );
   // Read actual pinned bytes for one ticket per generic parser, not only fixture
   // strings. Every import must be nonempty and pass the exact supplied digest.
   final byParser = <String, String>{};
@@ -100,7 +118,8 @@ Future<void> main(List<String> args) async {
         if (response.statusCode != 200) {
           throw HttpException('HTTP ${response.statusCode}', uri: uri);
         }
-        return await response.fold(<int>[], (bytes, chunk) => bytes..addAll(chunk))
+        return await response
+            .fold(<int>[], (bytes, chunk) => bytes..addAll(chunk))
             .then((bytes) => Uint8List.fromList(bytes));
       });
       if (result.pack.tokenCount == 0) throw StateError('Empty sample for $key');
@@ -109,7 +128,9 @@ Future<void> main(List<String> args) async {
         if (info.licence.id != 'CC-BY-NC-SA-4.0' || info.licence.storeSafe) {
           throw StateError('OpenITI edition escaped Tier B: ${info.id}');
         }
-        stdout.writeln('REAL OPENITI ${info.author} | ${info.title} | ${result.pack.tokenCount} tokens');
+        stdout.writeln(
+          'REAL OPENITI ${info.author} | ${info.title} | ${result.pack.tokenCount} tokens',
+        );
       } else {
         stdout.writeln('REAL SAMPLE $key: ${result.pack.tokenCount} tokens');
       }

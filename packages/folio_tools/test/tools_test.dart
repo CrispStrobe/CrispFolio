@@ -2973,6 +2973,25 @@ void main() {
       expect(customAudit['matchedCount'], 1);
       expect(cmd.show(customAudit), contains('custom-akhlaq'));
       expect(cmd.show(customAudit), contains('\tmatched\t'));
+
+      // Whole-work concept profile when --text is passed without --ref.
+      final profiled = await cmd.run(lib, {'text': 'ethics-de'});
+      final profile = profiled['profile']! as Map<String, Object?>;
+      expect(profile['editionId'], 'ethics-de');
+      expect(profile['passagesWithTerms'], 1);
+      expect(cmd.show(profiled), contains('Concept profile:'));
+
+      // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
+      final ankiDeck = await cmd.run(lib, {
+        'domain': 'Ethics',
+        'language': 'grc,ar',
+        'format': 'anki',
+      });
+      expect(ankiDeck['sourceLanguage'], 'grc');
+      expect(ankiDeck['targetLanguage'], 'ar');
+      expect((ankiDeck['count']! as int), greaterThanOrEqualTo(5));
+      expect(cmd.show(ankiDeck), startsWith('#separator:tab'));
+      expect(cmd.show(ankiDeck), contains('grc-ar'));
     },
   );
 }

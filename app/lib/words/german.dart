@@ -2229,6 +2229,10 @@ const german = {
       'Mindestens zwei Ausgaben installieren, um Terminologie zu vergleichen.',
   'No comparable philosophical concepts found.':
       'Keine vergleichbaren philosophischen Begriffe gefunden.',
+  'Study terms': 'Begriffe lernen',
+  'Hide answer': 'Antwort verbergen',
+  'Copy Anki TSV': 'Anki-TSV kopieren',
+  'View passages': 'Stellen anzeigen',
   'No matching terminology concept.': 'Kein passender Fachbegriff gefunden.',
   'Cross-language expressions': 'Sprachübergreifende Entsprechungen',
   'Attested passages': 'Belegte Stellen',

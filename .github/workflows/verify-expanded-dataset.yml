@@ -1,17 +1,5 @@
 name: Verify expanded dataset parser coverage
 on:
-  push:
-    branches: [codex/dataset-catalogue-author-search, codex/etext-openiti-ledger]
-    paths:
-      - '.github/workflows/verify-expanded-dataset.yml'
-      - 'packages/folio_import/lib/src/collections.dart'
-      - 'packages/folio_import/test/work_corpus_test.dart'
-      - 'packages/folio_import/test/collections_test.dart'
-      - 'tool/benchmark_dataset_search.dart'
-      - 'tool/build_dataset_index.py'
-      - 'tool/test_build_dataset_index.py'
-      - 'tool/close_etext_gaps.py'
-      - 'app/web/dataset-index/index.html'
   workflow_dispatch:
 permissions:
   contents: read

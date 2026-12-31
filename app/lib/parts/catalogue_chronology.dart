@@ -96,20 +96,22 @@ class _CatalogueChronologyDialogState extends State<CatalogueChronologyDialog> {
   }
 
   void _apply() {
-    HistoricalYear? year(TextEditingController field, HistoricalDateEra era) {
+    (HistoricalYear?, bool) parseYear(TextEditingController field, HistoricalDateEra era) {
       final value = field.text.trim();
-      if (value.isEmpty) return null;
-      if (!RegExp(r'^\d+$').hasMatch(value)) throw const FormatException('year');
+      if (value.isEmpty) return (null, true);
+      if (!RegExp(r'^\d+$').hasMatch(value)) return (null, false);
       final parsed = int.tryParse(value);
-      if (parsed == null || parsed < 1 || parsed > 100000) throw const FormatException('year');
-      return HistoricalYear(parsed, era);
+      if (parsed == null || parsed < 1 || parsed > 100000) return (null, false);
+      return (HistoricalYear(parsed, era), true);
     }
 
-    final HistoricalYear? from, through;
-    try {
-      from = _coverage == HistoricalDateCoverage.unknown ? null : year(_from, _fromEra);
-      through = _coverage == HistoricalDateCoverage.unknown ? null : year(_through, _throughEra);
-    } on FormatException {
+    final (from, fromOk) = _coverage == HistoricalDateCoverage.unknown
+        ? (null, true)
+        : parseYear(_from, _fromEra);
+    final (through, throughOk) = _coverage == HistoricalDateCoverage.unknown
+        ? (null, true)
+        : parseYear(_through, _throughEra);
+    if (!fromOk || !throughOk) {
       setState(() => _error = tr('Enter a positive year (1–100000).'));
       return;
     }
@@ -264,15 +266,24 @@ class CatalogueAuthorDateEvidence extends StatelessWidget {
   Widget build(BuildContext context) {
     if (claims.isEmpty) return const SizedBox.shrink();
     final theme = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(tr('Date evidence'), style: theme.titleSmall),
-          for (final claim in claims)
-            Padding(
-              padding: const EdgeInsets.only(top: 8),
+    final summary = claims
+        .map((claim) => '${historicalDateKindLabel(claim.kind)}: ${claim.originalLabel}')
+        .join(' · ');
+    return ExpansionTile(
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: const EdgeInsets.only(bottom: 8),
+      shape: const Border(),
+      collapsedShape: const Border(),
+      dense: true,
+      visualDensity: VisualDensity.compact,
+      title: Text(tr('Date evidence'), style: theme.titleSmall),
+      subtitle: Text(summary, maxLines: 2, overflow: TextOverflow.ellipsis, style: theme.bodySmall),
+      children: [
+        for (final claim in claims)
+          Padding(
+            padding: const EdgeInsets.only(top: 6),
+            child: Align(
+              alignment: Alignment.centerLeft,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -293,8 +304,8 @@ class CatalogueAuthorDateEvidence extends StatelessWidget {
                 ],
               ),
             ),
-        ],
-      ),
+          ),
+      ],
     );
   }
 }

@@ -550,6 +550,119 @@ class TerminologyConcordance {
     return out;
   }
 
+  /// Picks the canonical [TermExpression] for [langSpec] (supporting script-qualified
+  /// tags like `ar-Hebr` or `jrb` as well as plain ISO codes like `ar`, `grc`, `sa`).
+  static TermExpression? _expressionForSpec(TermConcept concept, String langSpec) {
+    final trimmed = langSpec.trim();
+    if (trimmed.isEmpty) return null;
+    if (trimmed.toLowerCase() == 'jrb' || trimmed.toLowerCase() == 'ar-hebr') {
+      return concept.expressions.where((e) => e.language == 'ar' && e.script == 'Hebr').firstOrNull;
+    }
+    final dash = trimmed.indexOf('-');
+    final normLang = _normLang(dash > 0 ? trimmed.substring(0, dash) : trimmed);
+    final script = dash > 0 ? trimmed.substring(dash + 1) : '';
+    for (final e in concept.expressions) {
+      if (_normLang(e.language) == normLang &&
+          (script.isEmpty ? e.script.isEmpty : e.script.toLowerCase() == script.toLowerCase())) {
+        return e;
+      }
+    }
+    return concept.forLanguage(normLang).firstOrNull;
+  }
+
+  /// Builds cross-language study flashcards (`SCH-03` × `LEARN`) for every
+  /// concept that carries both [sourceLanguage] and [targetLanguage]
+  /// (accepting `ar`, `ar-Hebr`/`jrb`, `he`, `grc`, `la`, `fa`, `syc`, `sa`,
+  /// `en`, `de`, `fr`), optionally filtered by [domain].
+  List<TermFlashcard> buildFlashcards({
+    required String sourceLanguage,
+    required String targetLanguage,
+    String? domain,
+  }) {
+    final dom = (domain ?? '').trim().toLowerCase();
+    final out = <TermFlashcard>[];
+    for (final c in concepts) {
+      if (dom.isNotEmpty && !c.domain.toLowerCase().contains(dom)) continue;
+      final src = _expressionForSpec(c, sourceLanguage);
+      final tgt = _expressionForSpec(c, targetLanguage);
+      if (src == null || tgt == null) continue;
+      out.add(
+        TermFlashcard(
+          conceptId: c.id,
+          label: c.label,
+          domain: c.primaryDomain,
+          sense: c.sense,
+          loci: c.loci,
+          sourceLanguage: src.language,
+          sourceScript: src.script,
+          sourceForm: src.form,
+          sourceTransliteration: src.transliteration,
+          targetLanguage: tgt.language,
+          targetScript: tgt.script,
+          targetForm: tgt.form,
+          targetTransliteration: tgt.transliteration,
+        ),
+      );
+    }
+    return out;
+  }
+
+  /// Scans an entire [pack] and builds a ranked philosophical concept profile:
+  /// total occurrences per concept, primary domain totals, and sample passage
+  /// references (up to [maxRefsPerConcept] per concept).
+  WorkTermProfile profileWork(Pack pack, {int maxRefsPerConcept = 5}) {
+    final counts = <String, int>{};
+    final conceptsById = <String, TermConcept>{};
+    final refsById = <String, List<String>>{};
+    final matchedForms = <String, Set<String>>{};
+    var passagesWithTerms = 0;
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final hits = conceptsInPassage(pack, p);
+      if (hits.isEmpty) continue;
+      passagesWithTerms++;
+      final ref = pack.refs[p];
+      for (final h in hits) {
+        final id = h.concept.id;
+        conceptsById[id] = h.concept;
+        counts[id] = (counts[id] ?? 0) + 1;
+        final refs = refsById.putIfAbsent(id, () => <String>[]);
+        if (refs.length < maxRefsPerConcept) refs.add(ref);
+        (matchedForms[id] ??= <String>{}).add(h.matchedForm);
+      }
+    }
+
+    final domainCounts = <String, int>{};
+    final entries = <WorkTermProfileEntry>[];
+    for (final MapEntry(key: id, value: count) in counts.entries) {
+      final c = conceptsById[id]!;
+      domainCounts[c.primaryDomain] = (domainCounts[c.primaryDomain] ?? 0) + count;
+      entries.add(
+        WorkTermProfileEntry(
+          conceptId: id,
+          label: c.label,
+          domain: c.primaryDomain,
+          passageCount: count,
+          sampleRefs: refsById[id] ?? const [],
+          matchedForms: (matchedForms[id] ?? const <String>{}).toList(),
+        ),
+      );
+    }
+    entries.sort((a, b) {
+      final cmp = b.passageCount.compareTo(a.passageCount);
+      return cmp != 0 ? cmp : a.label.compareTo(b.label);
+    });
+    return WorkTermProfile(
+      editionId: pack.info.id,
+      editionTitle: pack.info.title,
+      language: pack.info.language,
+      totalPassages: pack.passageCount,
+      passagesWithTerms: passagesWithTerms,
+      domainCounts: domainCounts,
+      entries: entries,
+    );
+  }
+
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
   List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
@@ -1018,6 +1131,139 @@ String exportComparisonTsv(List<TerminologyComparisonHit> hits) {
         _tsvCell(h.targetForm),
         _tsvCell(h.sourceExcerpt),
         _tsvCell(h.targetExcerpt),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// One cross-language study flashcard generated from a [TermConcept] (`SCH-03` × `LEARN`).
+class TermFlashcard {
+  const TermFlashcard({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.sense,
+    required this.loci,
+    required this.sourceLanguage,
+    required this.sourceScript,
+    required this.sourceForm,
+    required this.sourceTransliteration,
+    required this.targetLanguage,
+    required this.targetScript,
+    required this.targetForm,
+    required this.targetTransliteration,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final String sense;
+  final List<String> loci;
+  final String sourceLanguage;
+  final String sourceScript;
+  final String sourceForm;
+  final String sourceTransliteration;
+  final String targetLanguage;
+  final String targetScript;
+  final String targetForm;
+  final String targetTransliteration;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    if (sense.isNotEmpty) 'sense': sense,
+    if (loci.isNotEmpty) 'loci': loci,
+    'sourceLanguage': sourceLanguage,
+    if (sourceScript.isNotEmpty) 'sourceScript': sourceScript,
+    'sourceForm': sourceForm,
+    if (sourceTransliteration.isNotEmpty) 'sourceTransliteration': sourceTransliteration,
+    'targetLanguage': targetLanguage,
+    if (targetScript.isNotEmpty) 'targetScript': targetScript,
+    'targetForm': targetForm,
+    if (targetTransliteration.isNotEmpty) 'targetTransliteration': targetTransliteration,
+  };
+}
+
+/// Frequency and sample passages for one philosophical concept inside a work.
+class WorkTermProfileEntry {
+  const WorkTermProfileEntry({
+    required this.conceptId,
+    required this.label,
+    required this.domain,
+    required this.passageCount,
+    required this.sampleRefs,
+    required this.matchedForms,
+  });
+
+  final String conceptId;
+  final String label;
+  final String domain;
+  final int passageCount;
+  final List<String> sampleRefs;
+  final List<String> matchedForms;
+
+  Map<String, Object?> toJson() => {
+    'conceptId': conceptId,
+    'label': label,
+    'domain': domain,
+    'passageCount': passageCount,
+    'sampleRefs': sampleRefs,
+    'matchedForms': matchedForms,
+  };
+}
+
+/// Ranked philosophical concept index for an entire installed edition (`SCH-03`).
+class WorkTermProfile {
+  const WorkTermProfile({
+    required this.editionId,
+    required this.editionTitle,
+    required this.language,
+    required this.totalPassages,
+    required this.passagesWithTerms,
+    required this.domainCounts,
+    required this.entries,
+  });
+
+  final String editionId;
+  final String editionTitle;
+  final String language;
+  final int totalPassages;
+  final int passagesWithTerms;
+  final Map<String, int> domainCounts;
+  final List<WorkTermProfileEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'editionId': editionId,
+    'editionTitle': editionTitle,
+    'language': language,
+    'totalPassages': totalPassages,
+    'passagesWithTerms': passagesWithTerms,
+    'domainCounts': domainCounts,
+    'entries': [for (final e in entries) e.toJson()],
+  };
+}
+
+/// Serializes cross-language terminology flashcards to Anki-ready UTF-8 TSV
+/// (`Front\tBack\tTransliteration\tSense\tLoci\tTags`).
+String exportTerminologyAnkiTsv(List<TermFlashcard> cards) {
+  final out = StringBuffer('#separator:tab\n#html:false\n#tags column:6\n');
+  for (final c in cards) {
+    final translits = [
+      if (c.sourceTransliteration.isNotEmpty) c.sourceTransliteration,
+      if (c.targetTransliteration.isNotEmpty) c.targetTransliteration,
+    ].join(' → ');
+    final domTag = c.domain.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-');
+    final tags = 'crispfolio terminology $domTag ${c.sourceLanguage}-${c.targetLanguage}';
+    out.writeln(
+      [
+        _tsvCell(c.sourceForm),
+        _tsvCell(c.targetForm),
+        _tsvCell(translits),
+        _tsvCell(c.sense.isNotEmpty ? '${c.label}: ${c.sense}' : c.label),
+        _tsvCell(c.loci.join('; ')),
+        _tsvCell(tags),
       ].join('\t'),
     );
   }

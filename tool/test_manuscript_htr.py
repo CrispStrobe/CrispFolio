@@ -6,7 +6,7 @@ from types import SimpleNamespace
 import unittest
 from unittest.mock import Mock
 
-from manuscript_htr import line_report, page_map, run_page
+from manuscript_htr import bounded_polygon_box, line_report, page_map, run_page
 
 
 class ManuscriptHtrTests(unittest.TestCase):
@@ -47,6 +47,18 @@ class ManuscriptHtrTests(unittest.TestCase):
         self.assertEqual("", result["text"])
         self.assertEqual("שלום", result["alternative"])
         self.assertEqual(["empty", "disagreement"], result["review"])
+
+    def test_bounded_polygon_box_clamps_overhang_and_rejects_invalid_polygons(self):
+        self.assertEqual(
+            (0, 0, 100, 50),
+            bounded_polygon_box([(-5, -2), (120, 10), (40, 80)], 100, 50),
+        )
+        with self.assertRaisesRegex(ValueError, "Empty or invalid"):
+            bounded_polygon_box([], 100, 50)
+        with self.assertRaisesRegex(ValueError, "Empty or invalid"):
+            bounded_polygon_box([(1, 1), (2, 2)], 100, 50)
+        with self.assertRaisesRegex(ValueError, "Out-of-bounds"):
+            bounded_polygon_box([(120, 10), (140, 10), (130, 20)], 100, 50)
 
 
 if __name__ == "__main__":

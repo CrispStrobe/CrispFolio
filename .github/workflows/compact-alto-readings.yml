@@ -1,10 +1,5 @@
 name: Compact oversized ALTO and remaining source markup
 on:
-  push:
-    branches: [codex/etext-openiti-ledger]
-    paths:
-      - '.github/workflows/compact-alto-readings.yml'
-      - 'tool/compact_alto_readings.py'
   workflow_dispatch:
     inputs:
       limit:
@@ -24,7 +19,10 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: python3 -m pip install huggingface_hub==0.36.0 lxml==5.4.0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install huggingface_hub==0.36.0 lxml==5.4.0
       - run: |
           python3 -m unittest discover -s tool -p test_compact_alto_readings.py
           python3 -m unittest discover -s tool -p test_build_dataset_index.py

@@ -1,10 +1,5 @@
 name: Arabico-Latin round 4 OpenITI
 on:
-  push:
-    branches: [codex/etext-openiti-ledger]
-    paths:
-      - '.github/workflows/arabico-latin-round4-openiti.yml'
-      - 'tool/arabico_latin_round4_openiti.json'
   workflow_dispatch:
 permissions:
   contents: read

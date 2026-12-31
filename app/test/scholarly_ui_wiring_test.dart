@@ -515,6 +515,20 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('glossary-import-submit')));
       await tester.pumpAndSettle();
       expect(shelf.customTerms.map((c) => c.id), contains('custom-dasein'));
+
+      // Switch to Study terms flashcard mode -> flip card, advance, and jump to View passages.
+      await tester.tap(find.byKey(const ValueKey('toggle-study-mode')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('study-card-answer')), findsNothing);
+      await tapVisible(tester, find.byKey(const ValueKey('study-flip')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('study-card-answer')), findsOneWidget);
+      await tapVisible(tester, find.byKey(const ValueKey('study-next')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('study-card-answer')), findsNothing);
+      await tapVisible(tester, find.byKey(const ValueKey('study-view-passages')));
+      await tester.pumpAndSettle();
+      expect(find.text('Cross-language expressions'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

@@ -184,6 +184,21 @@ def run_page(row, output, config, recognize):
         return f"{len(lines)} lines, {sum(bool(line['review']) for line in lines)} flagged"
 
 
+def bounded_polygon_box(points, width, height):
+    """Return a clamped (left, top, right, bottom) Pillow crop box for a line polygon."""
+    pts = list(points)
+    if len(pts) < 3 or width <= 0 or height <= 0:
+        raise ValueError("Empty or invalid line polygon")
+    xs, ys = zip(*pts)
+    left = max(0, int(min(xs)))
+    top = max(0, int(min(ys)))
+    right = min(width, int(max(xs)) + 1)
+    bottom = min(height, int(max(ys)) + 1)
+    if right <= left or bottom <= top:
+        raise ValueError("Out-of-bounds line polygon")
+    return left, top, right, bottom
+
+
 def vision_proposals(rows, out, budget, model, env_files):
     """Spend a bounded number of image requests on flagged lines."""
     from historical_ocr import chat_completion, extract_json_object, resolve_api_key
@@ -211,10 +226,11 @@ def vision_proposals(rows, out, budget, model, env_files):
                         continue
                     if budget == 0:
                         return
+                    left, top, right, bottom = bounded_polygon_box(
+                        line.get("polygon") or (), image.width, image.height
+                    )
                     points = line["polygon"]
-                    left, top = (min(values) for values in zip(*points))
-                    right, bottom = (max(values) for values in zip(*points))
-                    crop = image.crop((left, top, right + 1, bottom + 1)).convert("RGB")
+                    crop = image.crop((left, top, right, bottom)).convert("RGB")
                     mask = Image.new("L", crop.size)
                     ImageDraw.Draw(mask).polygon([(x - left, y - top) for x, y in points], fill=255)
                     crop = Image.composite(crop, Image.new("RGB", crop.size, "white"), mask)

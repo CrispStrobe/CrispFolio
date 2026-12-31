@@ -953,7 +953,11 @@ final List<Command> _studyCommands = [
         'glossary',
         'Optional inline JSON or TSV custom philosophical glossary to merge with the built-in registry',
       ),
-      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+      Param(
+        'format',
+        'Output format: text (default), tsv, json, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
+        fallback: 'text',
+      ),
     ],
     _terms,
     (r) {
@@ -976,6 +980,11 @@ final List<Command> _studyCommands = [
       final concepts = _list(r, 'concepts');
       if (concepts.isEmpty) return 'No matching terminology concept.';
       return [
+        if (r['profile'] case final Map<Object?, Object?> profile) ...[
+          'Concept profile: ${profile['editionTitle']} (${profile['passagesWithTerms']}/${profile['totalPassages']} passages)',
+          for (final e in (profile['entries'] as List? ?? const []).take(10))
+            '  ${(e as Map)['passageCount']}× ${e['label']} (${e['domain']}) · ${(e['sampleRefs'] as List).join(', ')}',
+        ],
         for (final c in concepts) ...[
           '${c['label']} (${c['id']}) · ${c['domain'] ?? ''}',
           if ((c['sense'] as String? ?? '').isNotEmpty) '  ${c['sense']}',
@@ -1294,9 +1303,34 @@ Future<Json> _terms(Library library, Json a) async {
     };
   }
 
+  if (format == 'anki') {
+    final pair = [
+      for (final p in language.split(RegExp(r'[,:/\s]+')))
+        if (p.trim().isNotEmpty) p.trim(),
+    ];
+    final srcLang = pair.isNotEmpty ? pair[0] : 'grc';
+    final tgtLang = pair.length >= 2 ? pair[1] : (srcLang == 'en' ? 'de' : 'en');
+    final cards = concordance.buildFlashcards(
+      sourceLanguage: srcLang,
+      targetLanguage: tgtLang,
+      domain: domain.isEmpty ? null : domain,
+    );
+    return {
+      'sourceLanguage': srcLang,
+      'targetLanguage': tgtLang,
+      'count': cards.length,
+      'cards': [for (final c in cards) c.toJson()],
+      'tsv': exportTerminologyAnkiTsv(cards),
+    };
+  }
+
   List<TermConcept> matched;
+  WorkTermProfile? profile;
   if (textId.isNotEmpty) {
     final pack = await library.open(textId);
+    if (ref.isEmpty) {
+      profile = concordance.profileWork(pack);
+    }
     final passages = ref.isEmpty
         ? [for (var i = 0; i < pack.passageCount; i++) i]
         : pack.resolve(ref);
@@ -1369,6 +1403,7 @@ Future<Json> _terms(Library library, Json a) async {
     'concepts': concepts,
     'domains': concordance.domains,
     'languages': concordance.languages,
+    if (profile != null) 'profile': profile.toJson(),
     if (format == 'tsv') 'tsv': exportTermsTsv(filteredForExport),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
