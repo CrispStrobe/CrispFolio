@@ -181,7 +181,7 @@ def effective_format(v):
     """
     form = str(v.get("format") or "").lower()
     if (form == "txt" and v.get("source") == "eebo-tcp"
-            and re.search(r"/[a-z]{2,3}-a\d+\.xml$", v.get("path") or "", re.I)
+            and re.search(r"/[a-z]{2,3}-[ab]\d+\.xml$", v.get("path") or "", re.I)
             and "tei p5 xml" in str(v.get("quality") or "").lower()):
         return "xml"
     return form

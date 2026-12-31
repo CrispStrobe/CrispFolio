@@ -97,6 +97,7 @@ class DatasetIndexTest(unittest.TestCase):
                          ("reader-mapped", "xml", "txt"))
         catalog = compact_catalog(authors, works, [v], rows, "a"*40, sources, ledger)
         self.assertEqual(catalog["works"][0][4][0][4], "xml")
+        self.assertEqual(dataset_parser(dict(v, path=v["path"].replace("a28927", "b29316"))), "tei-cited")
         self.assertIsNone(dataset_parser(dict(v, source="unreviewed")))
         self.assertIsNone(dataset_parser(dict(v, quality="plain text")))
         self.assertIsNone(dataset_parser(dict(v, path=v["path"].replace("a28927", "unknown"))))

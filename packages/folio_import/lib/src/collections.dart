@@ -703,20 +703,21 @@ ScholarlyAuthorRecord? _sourceAuthority(String name) =>
 
 String _authorSearchText(String name) => _searchAuthors.putIfAbsent(name, () {
   final authority = _sourceAuthority(name);
-  return plainName([
-    name,
-    knownAuthor(name),
-    ...authorAliases(name),
-    if (authority != null) ...authority.allNames,
-  ].join(' '));
+  return plainName(
+    [
+      name,
+      knownAuthor(name),
+      ...authorAliases(name),
+      if (authority != null) ...authority.allNames,
+    ].join(' '),
+  );
 });
 
 String _titleSearchText(String name, String title) => _searchTitles.putIfAbsent(
   (name, title),
-  () => plainName([
-    title,
-    if (_sourceAuthority(name) != null) ...allWorkSearchVariants(name, title),
-  ].join(' ')),
+  () => plainName(
+    [title, if (_sourceAuthority(name) != null) ...allWorkSearchVariants(name, title)].join(' '),
+  ),
 );
 
 String _workSearchText(Work w) {
