@@ -85,4 +85,28 @@ void main() {
       ReceptionReviewStatus.candidate,
     );
   });
+
+  test(
+    'SCH-10 × SCH-03: 42+ reviewed links and traceTerminology maps concepts across reception hops',
+    () {
+      final graph = ReceptionGraph();
+      expect(graph.links.length, greaterThanOrEqualTo(42));
+
+      // Aristotle De anima → al-Fārābī On the Intellect → Maimonides Guide → Ibn Tibbon Hebrew → Latin → French
+      final bridge = graph.traceTerminology(
+        'work:aristotle/de-anima',
+        TerminologyConcordance(),
+        conceptQuery: 'active intellect',
+      );
+      expect(bridge.languages, containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
+      expect(bridge.concepts, hasLength(1));
+      final forms = bridge.concepts.single.formsByLanguage;
+      expect(forms['grc'], contains('νοῦς ποιητικός'));
+      expect(forms['ar'], contains('العقل الفعّال'));
+      expect(forms['jrb'], contains('אלעקל אלפעאל'));
+      expect(forms['he'], contains('השכל הפועל'));
+      expect(forms['la'], contains('intellectus agens'));
+      expect(forms['fr'], contains('intellect agent'));
+    },
+  );
 }

@@ -133,4 +133,166 @@ void main() {
       expect(loose.aggregate.precision, lessThan(1.0));
     },
   );
+
+  test(
+    'SCH-05: 6-panel multi-tradition commentary benchmark verifies Greek, Latin, Arabic, Judaeo-Arabic, Hebrew, negative controls, and Semitic proclitics',
+    () {
+      // 1. Greek commentary quoting Aristotle Metaphysics (with polytonic/monotonic variance + negative control)
+      final grcSrc = _pack('arist-met', 'grc', const {
+        '1028a': 'τὸ ὂν λέγεται πολλαχῶς πρὸς ἓν καὶ μίαν τινὰ φύσιν.',
+      });
+      final grcComm = _pack('alex-comm', 'grc', const {
+        'p1': 'φησὶν ὁ φιλόσοφος το ον λεγεται πολλαχως προς εν και μιαν τινα φυσιν ἐνταῦθα.',
+        'neg1': 'το ον και η ουσια διαφερουσιν ἐν τῇ φύσει.',
+      });
+
+      // 2. Latin scholastic commentary quoting Augustine + scholastic formulaic negative control
+      final laSrc = _pack('aug-trin', 'la', const {
+        '10.11': 'Memoria intelligentia et voluntas non sunt tres vitae sed una vita.',
+      });
+      final laComm = _pack('aq-st', 'la', const {
+        'q93':
+            'Augustinus dicit memoria intelligentia et voluntas non sunt tres vitae sed una vita.',
+        'neg1': 'Respondeo dicendum quod memoria et voluntas pertinent ad animam rationalem.',
+      });
+
+      // 3. Arabic philosophical refutation quoting vocalized Ghazali with proclitic attachment
+      final arSrc = _pack('ghaz-tahafut', 'ar', const {
+        '17.1': 'الاقتران بين ما يعتقد في العادة سببا وما يعتقد مسببا ليس ضروريا',
+      });
+      final arComm = _pack('rushd-tahafut', 'ar', const {
+        '17.1': 'قال والاقتران بين ما يعتقد في العادة سببا وما يعتقد مسببا ليس ضروريا عندنا',
+        'neg1': 'والعادة في الطبيعة لا تنفي السبب الفاعل في الفلسفة.',
+      });
+
+      // 4. Judaeo-Arabic commentary quoting Maimonides Guide in Hebrew script
+      final jrbSrc = _pack('maim-jrb', 'jrb', const {
+        'I.73': 'אעלם אן אלעאלם כלה מרכב מן גואהר פרדה לא תתגזא',
+      });
+      final jrbComm = _pack('comm-jrb', 'jrb', const {
+        'c1': 'קאל אלרב אעלם אן אלעאלם כלה מרכב מן גואהר פרדה לא תתגזא פי אלמקדמה',
+        'neg1': 'קאל אלרב אן אלעאלם מחדת מן אלעדם.',
+      });
+
+      // 5. Hebrew commentary quoting Ibn Tibbon Moreh Nevukhim
+      final heSrc = _pack('maim-he', 'he', const {
+        'I.50': 'דע כי האמונה אינה הענין הנאמר בפה אבל הענין המצוייר בנפש',
+      });
+      final heComm = _pack('narboni-he', 'he', const {
+        'c1': 'ופירש כי האמונה אינה הענין הנאמר בפה אבל הענין המצוייר בנפש וזה אמת',
+        'neg1': 'והאמונה האמיתית היא השגת האמת בנפש האדם.',
+      });
+
+      // 6. Pure negative-control panel: zero gold quotations, shared philosophical vocabulary only
+      final negSrc = _pack('neg-src', 'la', const {
+        '1': 'Substantia prima est individua et separata ab accidentibus in natura.',
+      });
+      final negComm = _pack('neg-comm', 'la', const {
+        '1': 'De substantia et accidentibus disputant philosophi in metaphysica nova.',
+      });
+
+      final panels = [
+        QuotationBenchmarkPanel(
+          name: 'greek-commentary',
+          language: 'grc',
+          citing: grcComm,
+          source: grcSrc,
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'alex-comm',
+              citingRef: 'p1',
+              sourceEditionId: 'arist-met',
+              sourceRef: '1028a',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'latin-scholastic',
+          language: 'la',
+          citing: laComm,
+          source: laSrc,
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'aq-st',
+              citingRef: 'q93',
+              sourceEditionId: 'aug-trin',
+              sourceRef: '10.11',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'arabic-refutation',
+          language: 'ar',
+          citing: arComm,
+          source: arSrc,
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'rushd-tahafut',
+              citingRef: '17.1',
+              sourceEditionId: 'ghaz-tahafut',
+              sourceRef: '17.1',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'judaeo-arabic-commentary',
+          language: 'jrb',
+          citing: jrbComm,
+          source: jrbSrc,
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'comm-jrb',
+              citingRef: 'c1',
+              sourceEditionId: 'maim-jrb',
+              sourceRef: 'I.73',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'hebrew-commentary',
+          language: 'he',
+          citing: heComm,
+          source: heSrc,
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'narboni-he',
+              citingRef: 'c1',
+              sourceEditionId: 'maim-he',
+              sourceRef: 'I.50',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'negative-control',
+          language: 'la',
+          citing: negComm,
+          source: negSrc,
+          gold: const [],
+        ),
+      ];
+
+      final report = runQuotationBenchmark(
+        panels,
+        minSharedTokens: 4,
+        stripSemiticProclitics: true,
+      );
+      expect(report.panels, hasLength(6));
+      expect(report.aggregate.truePositives, 5);
+      expect(report.aggregate.falsePositives, 0);
+      expect(report.aggregate.falseNegatives, 0);
+      expect(report.aggregate.precision, 1.0);
+      expect(report.aggregate.recall, 1.0);
+      expect(report.aggregate.f1, 1.0);
+
+      // Verify proclitic-tolerant matching captures the opening prefixed token "والاقتران" cleanly.
+      final arHit = report.panels[2].candidates.single;
+      expect(arHit.citingStart, 1);
+      expect(arHit.sourceStart, 0);
+      expect(arHit.sharedTokens, 12);
+
+      // Verify pure negative control emits 0 false positives.
+      expect(report.panels[5].candidates, isEmpty);
+      expect(report.panels[5].evaluation.falsePositives, 0);
+    },
+  );
 }

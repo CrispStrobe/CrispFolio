@@ -9,6 +9,7 @@
 library;
 
 import 'scholarly_identity.dart';
+import 'term_concordance.dart';
 
 /// Scholarly relationship between a source work/passage and a receiving work,
 /// translation, commentary, or refutation (`SCH-10`).
@@ -485,7 +486,301 @@ const List<ReceptionLink> pilotReceptionLinks = [
         'Interior ascent through memory and illumination in Itinerarium draws directly on Augustine’s Confessiones Book X.',
     citation: 'Bonaventure, Itinerarium mentis in Deum, c. 1 & c. 3',
   ),
+  ReceptionLink(
+    id: 'rec-plato-republic-farabi-virtuous-city',
+    sourceWorkId: 'work:plato/republic',
+    targetWorkId: 'work:al-farabi/virtuous-city',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Abū Naṣr al-Fārābī',
+    date: 'c. 942–948',
+    evidence:
+        'Al-Fārābī recasts the Platonic philosopher-ruler and ideal politeia within an emanationist cosmology in Ārāʾ ahl al-madīna al-fāḍila.',
+    citation: 'al-Fārābī, Ārāʾ ahl al-madīna al-fāḍila, ch. 15–19',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-de-anima-farabi-intellect',
+    sourceWorkId: 'work:aristotle/de-anima',
+    targetWorkId: 'work:al-farabi/on-the-intellect',
+    relation: ReceptionRelationKind.commentary,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Abū Naṣr al-Fārābī',
+    date: 'c. 930–945',
+    sourceRef: 'III.4–5',
+    evidence:
+        'Systematizes six senses of ʿaql (intellect), distinguishing potential, actual, acquired, and Active Intellect from De anima III.',
+    citation: 'al-Fārābī, Risāla fī l-ʿaql (ed. Bouyges, pp. 12–36)',
+  ),
+  ReceptionLink(
+    id: 'rec-farabi-intellect-latin',
+    sourceWorkId: 'work:al-farabi/on-the-intellect',
+    targetWorkId: 'work:al-farabi/on-the-intellect',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Dominicus Gundissalinus (attrib.)',
+    date: '12th c.',
+    evidence:
+        'Toledo Latin translation (De intellectu et intellecto) transmitting Farabian intellect taxonomy to Latin scholastic psychology.',
+    citation: 'De intellectu et intellecto (ed. Gilson, AHDLMA 4, 1929)',
+  ),
+  ReceptionLink(
+    id: 'rec-farabi-intellect-guide',
+    sourceWorkId: 'work:al-farabi/on-the-intellect',
+    targetWorkId: 'work:maimonides/guide-for-the-perplexed',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'jrb',
+    agent: 'Moses Maimonides',
+    date: 'c. 1190',
+    targetRef: 'I.68; II.4',
+    evidence:
+        'Maimonides adopts Farabian intellect doctrine (intellect, intelligizing subject, and intelligible object) and commends al-Fārābī in his letter to Ibn Tibbon.',
+    citation: 'Maimonides, Dalālat al-ḥāʾirīn I.68, II.4',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-categories-farabi-sciences',
+    sourceWorkId: 'work:aristotle/categories',
+    targetWorkId: 'work:al-farabi/enumeration-of-sciences',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'ar',
+    agent: 'Abū Naṣr al-Fārābī',
+    date: 'c. 940',
+    evidence:
+        'Places Aristotelian logic and the Categories at the foundation of the curriculum in Iḥṣāʾ al-ʿulūm ch. 2.',
+    citation: 'al-Fārābī, Iḥṣāʾ al-ʿulūm, ch. 2',
+  ),
+  ReceptionLink(
+    id: 'rec-farabi-sciences-gerard-latin',
+    sourceWorkId: 'work:al-farabi/enumeration-of-sciences',
+    targetWorkId: 'work:al-farabi/enumeration-of-sciences',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Gerard of Cremona',
+    date: 'c. 1170–1187',
+    evidence:
+        'Complete Toledo Latin translation (De scientiis) alongside Gundissalinus’s adaptation shaping Latin university classifications of knowledge.',
+    citation: 'Gerard of Cremona, De scientiis (ed. González Palencia, 1953)',
+  ),
+  ReceptionLink(
+    id: 'rec-shifa-latin-philosophia-prima',
+    sourceWorkId: 'work:ibn-sina/kitab-al-shifa',
+    targetWorkId: 'work:ibn-sina/kitab-al-shifa',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Dominicus Gundissalinus & Avendauth',
+    date: 'c. 1150–1180',
+    evidence:
+        'Toledo Latin translation of al-Šifāʾ Metaphysics (Liber de philosophia prima) and Psychology (Liber de anima).',
+    citation: 'Avicenna Latinus, Liber de philosophia prima sive scientia divina (ed. Van Riet)',
+  ),
+  ReceptionLink(
+    id: 'rec-shifa-kuzari-critique',
+    sourceWorkId: 'work:ibn-sina/kitab-al-shifa',
+    targetWorkId: 'work:judah-halevi/kuzari',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'jrb',
+    agent: 'Judah Halevi',
+    date: 'c. 1140',
+    targetRef: 'V.12–14',
+    evidence:
+        'Kuzari V.12 summarizes and critiques Avicennian psychology and intellect theory against prophetic experience.',
+    citation: 'Judah Halevi, Kitāb al-radd wa-l-dalīl (Kuzari) V.12–14',
+  ),
+  ReceptionLink(
+    id: 'rec-ghazali-tahafut-fasl-al-maqal',
+    sourceWorkId: 'work:al-ghazali/tahafut-al-falasifa',
+    targetWorkId: 'work:ibn-rushd/fasl-al-maqal',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'ar',
+    agent: 'Ibn Rušd (Averroes)',
+    date: 'c. 1179',
+    evidence:
+        'Juridical-philosophical rebuttal answering al-Ġazālī’s takfīr of the philosophers on eternity, divine knowledge of particulars, and bodily resurrection.',
+    citation: 'Ibn Rušd, Faṣl al-maqāl (ed. Hourani / Butterworth)',
+  ),
+  ReceptionLink(
+    id: 'rec-tahafut-rushd-latin-calonymos',
+    sourceWorkId: 'work:ibn-rushd/tahafut-al-tahafut',
+    targetWorkId: 'work:ibn-rushd/tahafut-al-tahafut',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'ar',
+    targetLanguage: 'la',
+    agent: 'Calo Calonymos (via Hebrew of Kalonymos ben David)',
+    date: '1527',
+    evidence:
+        'Complete Renaissance Latin translation (Destructio destructionum) printed in Venice, superseding Calonymos ben Calonymos’s partial 1328 version.',
+    citation: 'Averroes, Destructio destructionum philosophiae Algazelis (Venice, 1527)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-metaphysics-guide',
+    sourceWorkId: 'work:aristotle/metaphysics',
+    targetWorkId: 'work:maimonides/guide-for-the-perplexed',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'jrb',
+    agent: 'Moses Maimonides',
+    date: 'c. 1190',
+    sourceRef: 'XII.6–10',
+    targetRef: 'II.Intro–2',
+    evidence:
+        'Maimonides’ twenty-five Aristotelian premises and proofs of the First Mover draw on Metaphysics XII and Physics VIII.',
+    citation: 'Maimonides, Dalālat al-ḥāʾirīn II, Introduction & II.1–2',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-ne-mishneh-torah',
+    sourceWorkId: 'work:aristotle/nicomachean-ethics',
+    targetWorkId: 'work:maimonides/mishneh-torah',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'he',
+    agent: 'Moses Maimonides',
+    date: 'c. 1170–1180',
+    sourceRef: 'II.6–9',
+    targetRef: 'Hilkhot Deʿot 1.4',
+    evidence:
+        'Codifies the Aristotelian doctrine of the virtuous mean (derekh ha-emṣaʿit) as halakhic character ethics in Hilkhot Deʿot.',
+    citation: 'Maimonides, Mishneh Torah, Sefer ha-Madda, Hilkhot Deʿot 1.4–5',
+  ),
+  ReceptionLink(
+    id: 'rec-mishneh-torah-guide',
+    sourceWorkId: 'work:maimonides/mishneh-torah',
+    targetWorkId: 'work:maimonides/guide-for-the-perplexed',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'he',
+    targetLanguage: 'jrb',
+    agent: 'Moses Maimonides',
+    date: 'c. 1190',
+    sourceRef: 'Hilkhot Yesodei ha-Torah 1–4',
+    targetRef: 'I.35; II.30',
+    evidence:
+        'The Guide explicitly cross-references Sefer ha-Madda on divine incorporeality, Maʿaseh Bereshit, and Maʿaseh Merkavah.',
+    citation: 'Maimonides, Dalālat al-ḥāʾirīn I.35, I.71, III.Intro',
+  ),
+  ReceptionLink(
+    id: 'rec-guide-buxtorf-latin',
+    sourceWorkId: 'work:maimonides/guide-for-the-perplexed',
+    targetWorkId: 'work:maimonides/guide-for-the-perplexed',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'he',
+    targetLanguage: 'la',
+    agent: 'Johannes Buxtorf the Younger',
+    date: '1629',
+    evidence:
+        'Early-modern Latin translation (Doctor perplexorum) from Samuel ibn Tibbon’s Hebrew, read by Leibniz and Spinoza.',
+    citation: 'J. Buxtorf, Rabbi Mosis Majemonidis liber Doctor perplexorum (Basel, 1629)',
+  ),
+  ReceptionLink(
+    id: 'rec-guide-munk-french',
+    sourceWorkId: 'work:maimonides/guide-for-the-perplexed',
+    targetWorkId: 'work:maimonides/guide-for-the-perplexed',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'jrb',
+    targetLanguage: 'fr',
+    agent: 'Salomon Munk',
+    date: '1856–1866',
+    evidence:
+        'Critical Judaeo-Arabic edition and annotated French translation (Le Guide des Égarés) in three volumes.',
+    citation: 'S. Munk, Le Guide des Égarés, vols. I–III (Paris, 1856–1866)',
+  ),
+  ReceptionLink(
+    id: 'rec-plato-phaedo-aristippus-latin',
+    sourceWorkId: 'work:plato/phaedo',
+    targetWorkId: 'work:plato/phaedo',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Henricus Aristippus',
+    date: '1156',
+    evidence:
+        'Sicilian Greek-to-Latin translation giving medieval Western scholastics direct access to Plato’s Phaedo.',
+    citation: 'Plato Latinus II: Phaedo interprete Henrico Aristippo (ed. Minio-Paluello, 1950)',
+  ),
+  ReceptionLink(
+    id: 'rec-aristotle-ne-grosseteste-latin',
+    sourceWorkId: 'work:aristotle/nicomachean-ethics',
+    targetWorkId: 'work:aristotle/nicomachean-ethics',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Robert Grosseteste',
+    date: 'c. 1246–1247',
+    evidence:
+        'First complete Greek-to-Latin translation of all ten books of the Nicomachean Ethics together with Greek commentaries.',
+    citation: 'Aristoteles Latinus XXVI 1–3: Ethica Nicomachea, Translatio Roberti Grosseteste',
+  ),
+  ReceptionLink(
+    id: 'rec-augustine-trinity-summa',
+    sourceWorkId: 'work:augustine/de-trinitate',
+    targetWorkId: 'work:thomas-aquinas/summa-theologiae',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Thomas Aquinas',
+    date: 'c. 1266–1268',
+    targetRef: 'I, qq. 27–43',
+    evidence:
+        'Aquinas’s treatise on the Trinity (processions, relations, persons, and psychological analogy) systematically synthesizes Augustine’s De Trinitate.',
+    citation: 'Thomas Aquinas, Summa theologiae I, qq. 27–43',
+  ),
 ];
+
+/// Terminological bridge across the languages of a work’s reception chain
+/// (`SCH-10 × SCH-03`), showing how each philosophical concept is expressed
+/// across every language hop traversed from [workId].
+class ReceptionTerminologyBridge {
+  const ReceptionTerminologyBridge({
+    required this.workId,
+    required this.languages,
+    required this.links,
+    required this.concepts,
+  });
+
+  final String workId;
+  final List<String> languages;
+  final List<ReceptionLink> links;
+  final List<({TermConcept concept, Map<String, String> formsByLanguage})> concepts;
+
+  Map<String, Object?> toJson() => {
+    'workId': workId,
+    'languages': languages,
+    'linkCount': links.length,
+    'concepts': [
+      for (final c in concepts)
+        {
+          'id': c.concept.id,
+          'label': c.concept.label,
+          'domain': c.concept.primaryDomain,
+          'formsByLanguage': c.formsByLanguage,
+        },
+    ],
+  };
+}
 
 /// Directed graph of citable translation and reception links (`SCH-10`).
 class ReceptionGraph {
@@ -566,6 +861,67 @@ class ReceptionGraph {
     final work = lookupScholarlyWork(trimmed);
     if (work == null) return (work: null, links: const []);
     return (work: work, links: forWork(work.id, onlyReviewed: onlyReviewed));
+  }
+
+  /// Bridges a work’s reception chain with [concordance] (`SCH-10 × SCH-03`),
+  /// aligning philosophical concept equivalents across every language hop in
+  /// the transmission trail (e.g. `grc → ar → jrb → he → la → fr`).
+  ReceptionTerminologyBridge traceTerminology(
+    String workId,
+    TerminologyConcordance concordance, {
+    String? conceptQuery,
+    String? domain,
+    int maxDepth = 4,
+    bool onlyReviewed = true,
+    int limit = 20,
+  }) {
+    final chain = traceFrom(workId, maxDepth: maxDepth, onlyReviewed: onlyReviewed);
+    final work = lookupScholarlyWork(workId);
+    final langs = <String>[];
+    void addLang(String raw) {
+      final code = raw.trim().toLowerCase();
+      if (code.isNotEmpty && !langs.contains(code)) langs.add(code);
+    }
+
+    if (work != null) addLang(work.originalLanguage);
+    for (final l in chain) {
+      addLang(l.sourceLanguage);
+      addLang(l.targetLanguage);
+    }
+
+    final q = (conceptQuery ?? '').trim();
+    final dom = (domain ?? '').trim().toLowerCase();
+    Iterable<TermConcept> pool = q.isEmpty ? concordance.concepts : concordance.lookup(q);
+    if (dom.isNotEmpty) {
+      pool = pool.where((c) => c.domain.toLowerCase().contains(dom));
+    }
+
+    final matched = <({TermConcept concept, Map<String, String> formsByLanguage})>[];
+    for (final c in pool) {
+      final forms = <String, String>{};
+      for (final lang in langs) {
+        final expr = lang == 'jrb'
+            ? c.expressions.where((e) => e.language == 'ar' && e.script == 'Hebr').firstOrNull
+            : c.expressions.where((e) => e.language == lang && e.script.isEmpty).firstOrNull ??
+                  c.forLanguage(lang).firstOrNull;
+        if (expr != null) {
+          forms[lang] = expr.transliteration.isNotEmpty
+              ? '${expr.form} (${expr.transliteration})'
+              : expr.form;
+        }
+      }
+      if (forms.length >= (langs.length >= 2 ? 2 : 1)) {
+        matched.add((concept: c, formsByLanguage: forms));
+        if (matched.length >= limit) break;
+      }
+    }
+
+    return ReceptionTerminologyBridge(
+      workId: workId,
+      languages: langs,
+      links: chain,
+      concepts: matched,
+    );
   }
 
   Map<String, Object?> toJson() => {
