@@ -114,9 +114,20 @@ can run under Screen without an agent session.
 
 The VPS pilot completed both Munich folios under Screen and replayed the
 cached outputs. The local PP-OCRv6 run of f. 32v produced 48 line records,
-flagged 26 and saved two DeepSeek proposals. The generic BLLA layout
-sometimes splits or omits lines. Verify coverage and order while reviewing
-the first pages of each hand.
+flagged 26 and saved two DeepSeek proposals. CrispFolio imported 46 passages
+and reported two empty lines. All 48 geometries remain in the batch report.
+The generic BLLA layout sometimes splits or omits lines. Verify coverage and
+order while reviewing the first pages of each hand.
+
+For an OpenCode spot check, attach the image with `opencode run --standalone
+--format json --agent plan --model <provider>/<model> --file page.jpg -- <prompt>`.
+Use an explicitly image-capable DeepSeek Flash 1214 provider profile and
+disable tools. The verified OpenRouter profile used the
+`@ai-sdk/openai-compatible` adapter, `attachment: true`, image input,
+`reasoningEffort: "none"`, and an environment reference for the API key.
+This submitted the image and returned all three left-crop lines. Use the
+batch client for resumable proposals and OpenCode for interactive comparison.
+[OpenCode CLI](https://opencode.ai/docs/cli/commands)
 
 ## Training and native use
 
