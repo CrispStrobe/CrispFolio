@@ -90,8 +90,9 @@ bool get mmapSupported => _PosixMmap.instance != null;
 /// returns a zero-copy `Uint8List` view backed directly by OS page cache.
 ///
 /// The underlying mapping is automatically unmapped via a [Finalizer] attached
-/// to the returned view's [ByteBuffer], so `munmap` only runs once neither the
-/// `Pack` nor any typed-list view into it remains reachable.
+/// directly to the returned external `Uint8List` (not the transient `.buffer`
+/// wrapper, which Dart VM allocates per access), so `munmap` only runs once
+/// neither `Pack` nor any typed-list view into `view` remains reachable.
 ///
 /// Returns null if the platform does not support POSIX `mmap`, the file is
 /// empty, or the OS call fails — callers fall back to `File.readAsBytes()`.
@@ -127,6 +128,6 @@ Uint8List? mmapReadOnlyFile(String path) {
   if (mapped == nullptr || mapped.address == -1) return null;
 
   final view = mapped.asTypedList(length);
-  _munmapFinalizer.attach(view.buffer, (mapped.address, length));
+  _munmapFinalizer.attach(view, (mapped.address, length));
   return view;
 }
