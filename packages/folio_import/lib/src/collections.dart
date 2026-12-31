@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 
 import 'package:crypto/crypto.dart';
@@ -277,25 +278,29 @@ Future<List<Work>?> Function(String)? _readerIndex;
 void setReaderIndexLoader(Future<List<Work>?> Function(String)? reader) {
   _readerIndex = reader;
   _loadedWorks.clear();
+  _loadingWorks.clear();
   _worksByIdCache.clear();
 }
 
 Future<List<Work>> worksOf(Collection collection) async {
   final id = collection.id;
   if (_loadedWorks[id] case final cached?) return cached;
+  final pending = _loadingWorks[id] ??= () async {
+    if (await _readerIndex?.call(id) case final works?) {
+      return _loadedWorks[id] = List<Work>.unmodifiable(works);
+    }
+    final rows = await index.rowsOf(id);
+    return _loadedWorks[id] = List<Work>.unmodifiable([
+      for (final row in const LineSplitter().convert(rows))
+        if (row.isNotEmpty) Work(row),
+    ]);
+  }();
   try {
-    return await (_loadingWorks[id] ??= () async {
-      if (await _readerIndex?.call(id) case final works?) {
-        return _loadedWorks[id] = List<Work>.unmodifiable(works);
-      }
-      final rows = await index.rowsOf(id);
-      return _loadedWorks[id] = List<Work>.unmodifiable([
-        for (final row in const LineSplitter().convert(rows))
-          if (row.isNotEmpty) Work(row),
-      ]);
-    }());
+    return await pending;
   } finally {
-    _loadingWorks.remove(id);
+    if (identical(_loadingWorks[id], pending)) {
+      unawaited(_loadingWorks.remove(id));
+    }
   }
 }
 
