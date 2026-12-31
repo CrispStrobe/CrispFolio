@@ -26,6 +26,10 @@ The relay takes two file paths, the input plan and the output result. It can dis
 
 Start the editorial workflow with the diplomatic witness TEI. Keep corrected readings and abbreviation expansions in `<choice>` with their attribution. Use the DH workbench's structure queries and Text Reuse to inspect markup and find candidate correspondences. Export a reviewed apparatus and critical edition only after adjudicating variants against their scans. Use the graph tools for structural queries, Text-Fabric exchange and navigable corpus documentation. [DH Workbench](DH_WORKBENCH.md) · [GRAPH lanes](../PLAN.md)
 
+After checking a variant against the image, select its word in the edition and use **Add a reading of a witness…** to enter the witness siglum, reading and folio note. The editor supports insertions, omissions and lost or illegible text. The passage panel can revise the entry, and **Manuscripts, hands and stages…** shows that witness beside the edition. For a reviewed transcript, **Collate with witness → Take over as a witness…** can also build a witness state in the edition. Keep the separately imported physical copy for its facsimile and independent citations. [Reader editing and apparatus implementation](https://github.com/CrispStrobe/CrispFolio/commit/423bbca1a)
+
+In local OCR proofreading, **Edit lines** adjusts outlines, baselines, region types and reading order. Export the reviewed layout as PAGE XML. A Kraken witness job can use reviewed PAGE XML in its worker cache for another recognition pass. Eynollah is also available through CrispEmbed for comparing layout on early print with the documented runtime and weights. [Line editing and local OCR](LOCAL_OCR.md#resuming-and-checking)
+
 ```sh
 folio collate-multi maimonides-dux-1520-bamberg,maimonides-dux-1520-munich,maimonides-dux-1520-regensburg \
   --refs=15,17,19 --format=tei
