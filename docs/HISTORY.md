@@ -4,6 +4,24 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **Twelve more ancient/medieval Wiktionary dictionaries (Tier B, HF-mirrored).**
+  - Added English Wiktionary kaikki/Wiktextract exports with raw gzip mirrors under `lexicons/b/` at HF commit `f8ec9de6a16c57e5f49cb5fc820fc38b08a71cac` and packs/index at HF commit `483c084bc5817e09b434f6fc62d54d456f287e0d`:
+    - `wikt-ang` Old English (68,904 records; 16,303 articles; pack 2,367,140 bytes)
+    - `wikt-egy` Ancient Egyptian (5,459 records; 4,814 articles; pack 602,964 bytes)
+    - `wikt-peo` Old Persian (587 records; 524 articles; pack 83,215 bytes)
+    - `wikt-hit` Hittite (515 records; 468 articles; pack 78,636 bytes)
+    - `wikt-sga` Old Irish (6,716 records; 3,324 articles; pack 498,701 bytes)
+    - `wikt-osx` Old Saxon (2,337 records; 1,808 articles; pack 216,667 bytes)
+    - `wikt-cu` Old Church Slavonic (4,635 records; 3,471 articles; pack 473,683 bytes)
+    - `wikt-orv` Old East Slavic (901 records; 698 articles; pack 95,980 bytes)
+    - `wikt-pro` Old Occitan (695 records; 596 articles; pack 67,539 bytes)
+    - `wikt-mga` Middle Irish (794 records; 609 articles; pack 80,739 bytes)
+    - `wikt-wlm` Middle Welsh (1,164 records; 492 articles; pack 59,134 bytes)
+    - `wikt-nci` Classical Nahuatl (4,697 records; 2,683 articles; pack 354,408 bytes)
+  - All are CC BY-SA 4.0, Tier B (download-only, omitted from store builds), with raw SHA-256 digests in `tool/lexicon_sources_audit.json` and sources/metadata mirrored. Added catalogue entries, source URLs, German/French localisations, language names and aid tests for all twelve; the existing seven ancient packs remain available at the new pack revision.
+
+- **Automated OCL EEBO-TCP intake, broader early-modern thought batch 3.** Added `ocl-extra-thought-b03.json` with **200 further CC0 EEBO-TCP works** (71.3 MB) from Literature and philosophy 82 and Other 118: Anglican 40, Catholic 39, Reformed 38, Presbyterian 36, Quaker 18, Lutheran 15, Baptist 10 and Congregational 4. Includes multiple works by Desiderius Erasmus (Moriæ Encomium, Seven New Colloquies, Catonis Disticha and others). `early-modern-thought` now has **5,591 works** (35 Project Gutenberg + 5,556 EEBO-TCP, 2,403.8 MB). Published at `1a86976` (200 new files, 71.3 MB); citation pins updated to `1a86976`.
+
 - **al-Qāmūs al-muḥīṭ ILC4CLARIN sections integrated (qamus-ilc-pilot, Tier B, HF-mirrored).**
   - Synthesized the four individually CC BY-SA 4.0 checked ILC4CLARIN Arabic XML sections (ILC-98 hamza, ILC-110 sīn, ILC-115 wāw, ILC-128 yāʾ) with `tool/qamus.py`: **1,222 + 2,031 + 1,865 + 1,653 = 6,771 articles**; generated TEI `qamus.xml` (4,021,913 bytes, SHA-256 `f0417bf19b20fd15db492b462c5d22f02712d9954fc25e880a9fafbf6a190588`) and pack `packs/qamus-ilc-pilot.folio.gz` (783,929 bytes, SHA-256 `c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3`) via `tool/qamus_pack.dart`.
   - Raw ZIPs (98, 110, 115, 128), generated TEI and metadata mirrored under `lexicons/b/qamus-ilc-pilot/` at HF commit `20475aec5b1f81647191dc17a0e63e2af8879691`; pack and `packs/index.jsonl` pinned at HF commit `27e90e5c2628a778fc85f3719012f1c5c176fbd5` with read-back verification. Added catalogue entry `qamus-ilc-pilot` (Arabic, Tier B, CC BY-SA 4.0) and aid test. Automatic translation links remain omitted; homographs preserved.

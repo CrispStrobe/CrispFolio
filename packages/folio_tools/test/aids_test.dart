@@ -128,6 +128,18 @@ void main() {
     expect(ids(_info('akk'), AidKind.dictionary), ['wikt-akk']);
     expect(ids(_info('sux'), AidKind.dictionary), ['wikt-sux']);
     expect(ids(_info('uga'), AidKind.dictionary), ['wikt-uga']);
+    expect(ids(_info('ang'), AidKind.dictionary), ['wikt-ang']);
+    expect(ids(_info('egy'), AidKind.dictionary), ['wikt-egy']);
+    expect(ids(_info('peo'), AidKind.dictionary), ['wikt-peo']);
+    expect(ids(_info('hit'), AidKind.dictionary), ['wikt-hit']);
+    expect(ids(_info('sga'), AidKind.dictionary), ['wikt-sga']);
+    expect(ids(_info('osx'), AidKind.dictionary), ['wikt-osx']);
+    expect(ids(_info('cu'), AidKind.dictionary), ['wikt-cu']);
+    expect(ids(_info('orv'), AidKind.dictionary), ['wikt-orv']);
+    expect(ids(_info('pro'), AidKind.dictionary), ['wikt-pro']);
+    expect(ids(_info('mga'), AidKind.dictionary), ['wikt-mga']);
+    expect(ids(_info('wlm'), AidKind.dictionary), ['wikt-wlm']);
+    expect(ids(_info('nci'), AidKind.dictionary), ['wikt-nci']);
     if (!storeBuild) {
       expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
         'lane-ar',

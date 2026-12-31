@@ -41,6 +41,26 @@ const sources = {
   'wikt-akk': '$_made/dictionary/Akkadian/kaikki.org-dictionary-Akkadian.jsonl.gz',
   'wikt-sux': '$_made/dictionary/Sumerian/kaikki.org-dictionary-Sumerian.jsonl.gz',
   'wikt-uga': '$_made/dictionary/Ugaritic/kaikki.org-dictionary-Ugaritic.jsonl.gz',
+  'wikt-ang':
+      'https://kaikki.org/dictionary/Old%20English/kaikki.org-dictionary-OldEnglish.jsonl.gz',
+  'wikt-egy': 'https://kaikki.org/dictionary/Egyptian/kaikki.org-dictionary-Egyptian.jsonl.gz',
+  'wikt-peo':
+      'https://kaikki.org/dictionary/Old%20Persian/kaikki.org-dictionary-OldPersian.jsonl.gz',
+  'wikt-hit': 'https://kaikki.org/dictionary/Hittite/kaikki.org-dictionary-Hittite.jsonl.gz',
+  'wikt-sga': 'https://kaikki.org/dictionary/Old%20Irish/kaikki.org-dictionary-OldIrish.jsonl.gz',
+  'wikt-osx': 'https://kaikki.org/dictionary/Old%20Saxon/kaikki.org-dictionary-OldSaxon.jsonl.gz',
+  'wikt-cu':
+      'https://kaikki.org/dictionary/Old%20Church%20Slavonic/kaikki.org-dictionary-OldChurchSlavonic.jsonl.gz',
+  'wikt-orv':
+      'https://kaikki.org/dictionary/Old%20East%20Slavic/kaikki.org-dictionary-OldEastSlavic.jsonl.gz',
+  'wikt-pro':
+      'https://kaikki.org/dictionary/Old%20Occitan/kaikki.org-dictionary-OldOccitan.jsonl.gz',
+  'wikt-mga':
+      'https://kaikki.org/dictionary/Middle%20Irish/kaikki.org-dictionary-MiddleIrish.jsonl.gz',
+  'wikt-wlm':
+      'https://kaikki.org/dictionary/Middle%20Welsh/kaikki.org-dictionary-MiddleWelsh.jsonl.gz',
+  'wikt-nci':
+      'https://kaikki.org/dictionary/Classical%20Nahuatl/kaikki.org-dictionary-ClassicalNahuatl.jsonl.gz',
   'wikt-tr': '$_made/dictionary/Turkish/kaikki.org-dictionary-Turkish.jsonl.gz',
   'wikt-syc': '$_made/dictionary/Classical%20Syriac/kaikki.org-dictionary-ClassicalSyriac.jsonl.gz',
   'wikt-arc': '$_made/dictionary/Aramaic/kaikki.org-dictionary-Aramaic.jsonl.gz',
