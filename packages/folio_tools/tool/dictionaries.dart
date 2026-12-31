@@ -29,6 +29,7 @@ const sources = {
   'wikt-ar': '$_made/dictionary/Arabic/kaikki.org-dictionary-Arabic.jsonl.gz',
   'wikt-he': '$_made/dictionary/Hebrew/kaikki.org-dictionary-Hebrew.jsonl.gz',
   'wikt-fa': '$_made/dictionary/Persian/kaikki.org-dictionary-Persian.jsonl.gz',
+  'wikt-sa': '$_made/dictionary/Sanskrit/kaikki.org-dictionary-Sanskrit.jsonl.gz',
   'wikt-tr': '$_made/dictionary/Turkish/kaikki.org-dictionary-Turkish.jsonl.gz',
   'wikt-syc': '$_made/dictionary/Classical%20Syriac/kaikki.org-dictionary-ClassicalSyriac.jsonl.gz',
   'wikt-arc': '$_made/dictionary/Aramaic/kaikki.org-dictionary-Aramaic.jsonl.gz',

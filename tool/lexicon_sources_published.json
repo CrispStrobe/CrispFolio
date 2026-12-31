@@ -1,6 +1,6 @@
 {
-  "revision": "cf9d32464c977006ba808a75b92080b92fc83ca0",
-  "parent": "be1cb9d329b20a7787964170ab6299ef19a519d2",
+  "revision": "71cebcef742b11df9207b0f65bca0c2ce8f9021a",
+  "parent": "5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -83,6 +83,10 @@
       "bytes": 15789792,
       "sha256": "837eceefc48f1a05b0f6aa031214c4c675536f3e4bfa0ea2b00dae1c22675526"
     },
+    "lexicons/a/thayer-grc/thayer_review.json": {
+      "bytes": 5373,
+      "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
+    },
     "lexicons/b/autenrieth/metadata.json": {
       "bytes": 936,
       "sha256": "b801bf9f6bf50f299d35b3487486bca530c7f5bb7a48294810b9fecfe54bc44a"
@@ -119,9 +123,13 @@
       "bytes": 4639845,
       "sha256": "ea57297575add3921c85a19b711ad7adafdf9dba2abd1f98fbbbf67339c228f9"
     },
-    "lexicons/a/thayer-grc/thayer_review.json": {
-      "bytes": 5373,
-      "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
+    "lexicons/b/wikt-sa/metadata.json": {
+      "bytes": 872,
+      "sha256": "e2fed8c966a5608493f02466540b39cc156184bffb67075d44eed4f155ef4eb5"
+    },
+    "lexicons/b/wikt-sa/wikt-sa.jsonl.gz": {
+      "bytes": 16250755,
+      "sha256": "4b3c033ca581e199c47018d0db9e1c4490a368e2763ded22065c25d0879bdd86"
     }
   }
 }

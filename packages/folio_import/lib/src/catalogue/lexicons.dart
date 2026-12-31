@@ -416,6 +416,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(8, 'wikt-tr', 'tr', 'Turkish', madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-tr-de', 'tr', 'Turkish', german: true, madeAt: _turkishPacks),
   _wiktionary(1, 'wikt-ar-de', 'ar', 'Arabic', german: true, madeAt: _turkishPacks),
+  _wiktionary(6, 'wikt-sa', 'sa', 'Sanskrit', madeAt: _sanskritPacks),
   _wiktionary(1, 'wikt-cop', 'cop', 'Coptic'),
   _wiktionary(1, 'wikt-gmh', 'gmh', 'Middle High German'),
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
@@ -678,6 +679,8 @@ const _elementaryLewisPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
 const _turkishPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
+const _sanskritPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc/packs';
 
 CatalogueEntry _wiktionary(
   int megabytes,

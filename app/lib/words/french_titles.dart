@@ -429,6 +429,7 @@ const frenchTitles = {
   'Wiktionary: Turkish, with English definitions': 'Wiktionnaire : turc, définitions anglaises',
   'Wiktionary: Turkish, with German definitions': 'Wiktionnaire : turc, définitions allemandes',
   'Wiktionary: Arabic, with German definitions': 'Wiktionnaire : arabe, définitions allemandes',
+  'Wiktionary: Sanskrit, with English definitions': 'Wiktionnaire : sanskrit, définitions anglaises',
   'The Dictionary of Sir Thomas Elyot': 'Le dictionnaire de Sir Thomas Elyot',
   '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
   'An Elementary Latin Dictionary': 'Dictionnaire latin élémentaire',

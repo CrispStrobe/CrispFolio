@@ -290,6 +290,27 @@
       "catalogue_id": "sophocles",
       "articles": 46916,
       "warnings": 0
+    },
+    {
+      "id": "wikt-sa",
+      "direction": "sa->en",
+      "format": "JSONL gzip (kaikki/Wiktextract from English Wiktionary)",
+      "source": "https://kaikki.org/dictionary/Sanskrit/kaikki.org-dictionary-Sanskrit.jsonl.gz",
+      "bytes_gzip": 16250755,
+      "sha256": "4b3c033ca581e199c47018d0db9e1c4490a368e2763ded22065c25d0879bdd86",
+      "records": 15065,
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "notes": "Sanskrit Wiktionary entries read out by Wiktextract; raw kaikki JSONL gzip mirrored verbatim; Tier B share-alike, download-only, omitted from store builds. Pack 12,138 articles.",
+      "status": "integrated",
+      "hf_revision": "71cebcef742b11df9207b0f65bca0c2ce8f9021a",
+      "hf_path": "lexicons/b/wikt-sa/wikt-sa.jsonl.gz",
+      "pack_revision": "5e409fb493a72bdc6d8edce1dea3ca29c50fd7cc",
+      "pack_path": "packs/wikt-sa.folio.gz",
+      "pack_bytes": 2290488,
+      "pack_sha256": "4de1eaa6ad2abc6ef785e99abf717a3b2d924a37b9d2c1d9a55efe0f5c1c280d",
+      "catalogue_id": "wikt-sa",
+      "articles": 12138
     }
   ],
   "held_or_unclear": [
