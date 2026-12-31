@@ -256,6 +256,150 @@ final cataloguePilotDateClaims = List<AuthorDateClaim>.unmodifiable([
         (_death, _exact, _ce, 1804, 1804, '1804 CE'),
       ],
     ),
+    (
+      'cicero',
+      'https://plato.stanford.edu/entries/cicero/',
+      '2022-01-14',
+      [
+        (_birth, _exact, _bce, 106, 106, '106 BCE'),
+        (_activity, _exact, _bce, 63, 63, '63 BCE (consulship)'),
+        (_activity, _range, _bce, 45, 44, '45–44 BCE (late philosophical works)'),
+        (_death, _exact, _bce, 43, 43, '43 BCE'),
+      ],
+    ),
+    (
+      'seneca',
+      'https://plato.stanford.edu/entries/seneca/',
+      '2024-02-13',
+      [
+        (_birth, _approx, _bce, 1, 1, 'c. 1 BCE'),
+        (_activity, _range, _ce, 62, 65, '62–65 CE (Moral Letters and Natural Questions)'),
+        (_death, _exact, _ce, 65, 65, '65 CE'),
+      ],
+    ),
+    (
+      'epictetus',
+      'https://plato.stanford.edu/entries/epictetus/',
+      '2025-07-16',
+      [
+        (_birth, _approx, _ce, 50, 59, 'c. 50s CE'),
+        (_activity, _approx, _ce, 108, 108, 'c. 108 CE (Discourses at Nicopolis, Millar dating)'),
+        (_death, _approx, _ce, 135, 135, 'c. 135 CE'),
+      ],
+    ),
+    (
+      'marcus-aurelius',
+      'https://plato.stanford.edu/entries/marcus-aurelius/',
+      '2025-03-31',
+      [
+        (_birth, _exact, _ce, 121, 121, '121 CE'),
+        (_activity, _range, _ce, 161, 180, '161–180 CE (Roman emperor)'),
+        (_death, _exact, _ce, 180, 180, '180 CE'),
+      ],
+    ),
+    (
+      'plotinus',
+      'https://plato.stanford.edu/entries/plotinus/',
+      '2024-09-25',
+      [
+        (_birth, _approx, _ce, 204, 204, 'c. 204 CE (inferred from Porphyry)'),
+        (_activity, _range, _ce, 244, 270, '244–270 CE (teaching in Rome)'),
+        (_death, _exact, _ce, 270, 270, '270 CE'),
+      ],
+    ),
+    (
+      'proclus',
+      'https://plato.stanford.edu/entries/proclus/',
+      '2026-10-02',
+      [
+        (_birth, _exact, _ce, 412, 412, '412 CE'),
+        (_activity, _range, _ce, 437, 485, '437–485 CE (head of the Athenian Platonic school)'),
+        (_death, _exact, _ce, 485, 485, '485 CE'),
+      ],
+    ),
+    (
+      'solomon-ibn-gabirol',
+      'https://plato.stanford.edu/entries/ibn-gabirol/',
+      '2010-09-23',
+      [
+        (_birth, _range, _ce, 1021, 1022, '1021–1022 CE (standard dating)'),
+        (_birth, _approx, _ce, 1026, 1026, '1026 CE (Guttmann proposal)'),
+        (_death, _range, _ce, 1057, 1058, '1057–1058 CE (most likely)'),
+        (_death, _approx, _ce, 1050, 1050, '1050 CE (Guttmann proposal)'),
+        (_death, _range, _ce, 1054, 1058, '1054–1058 CE (Sirat proposal)'),
+        (_death, _approx, _ce, 1070, 1070, '1070 CE (Joseph Ibn Zaddik report)'),
+      ],
+    ),
+    (
+      'francis-bacon',
+      'https://plato.stanford.edu/entries/francis-bacon/',
+      '2025-12-02',
+      [
+        (_birth, _exact, _ce, 1561, 1561, '1561 CE'),
+        (_activity, _exact, _ce, 1620, 1620, '1620 CE (Instauratio magna / Novum organum)'),
+        (_death, _exact, _ce, 1626, 1626, '1626 CE'),
+      ],
+    ),
+    (
+      'thomas-hobbes',
+      'https://plato.stanford.edu/entries/hobbes/',
+      '2025-03-01',
+      [
+        (_birth, _exact, _ce, 1588, 1588, '1588 CE'),
+        (_activity, _exact, _ce, 1651, 1651, '1651 CE (Leviathan)'),
+        (_death, _exact, _ce, 1679, 1679, '1679 CE'),
+      ],
+    ),
+    (
+      'john-locke',
+      'https://plato.stanford.edu/entries/locke/',
+      '2022-07-07',
+      [
+        (_birth, _exact, _ce, 1632, 1632, '1632 CE'),
+        (_activity, _exact, _ce, 1689, 1689, '1689 CE (Essay Concerning Human Understanding)'),
+        (_death, _exact, _ce, 1704, 1704, '1704 CE'),
+      ],
+    ),
+    (
+      'leibniz',
+      'https://plato.stanford.edu/entries/leibniz/',
+      '2013-07-24',
+      [
+        (_birth, _exact, _ce, 1646, 1646, '1646 CE'),
+        (_activity, _exact, _ce, 1710, 1710, '1710 CE (Theodicy)'),
+        (_death, _exact, _ce, 1716, 1716, '1716 CE'),
+      ],
+    ),
+    (
+      'george-berkeley',
+      'https://plato.stanford.edu/entries/berkeley/',
+      '2026-08-12',
+      [
+        (_birth, _exact, _ce, 1685, 1685, '1685 CE'),
+        (_activity, _exact, _ce, 1710, 1710, '1710 CE (Principles of Human Knowledge)'),
+        (_death, _exact, _ce, 1753, 1753, '1753 CE'),
+      ],
+    ),
+    (
+      'david-hume',
+      'https://plato.stanford.edu/entries/hume/',
+      '2026-06-16',
+      [
+        (_birth, _exact, _ce, 1711, 1711, '1711 CE'),
+        (_activity, _range, _ce, 1739, 1740, '1739–1740 CE (Treatise of Human Nature)'),
+        (_death, _exact, _ce, 1776, 1776, '1776 CE'),
+      ],
+    ),
+    (
+      'hegel',
+      'https://plato.stanford.edu/entries/hegel/',
+      '2025-09-19',
+      [
+        (_birth, _exact, _ce, 1770, 1770, '1770 CE'),
+        (_activity, _exact, _ce, 1807, 1807, '1807 CE (Phenomenology of Spirit)'),
+        (_death, _exact, _ce, 1831, 1831, '1831 CE'),
+      ],
+    ),
   ])
     for (final (kind, precision, era, from, through, label) in dates)
       AuthorDateClaim(

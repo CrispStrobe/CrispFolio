@@ -1,23 +1,52 @@
+import 'dart:convert';
+import 'dart:typed_data';
+
 import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 PackInfo _info(
   String id, {
+  String? author = 'Aristotle',
   String title = 'Metaphysics',
+  String language = 'ar',
+  String? edition = 'Test edition',
+  String? translator = 'Translator',
   String licence = 'CC0-1.0',
   String attribution = 'Credit',
+  String? revision = 'immutable',
 }) => PackInfo(
   id: id,
-  author: 'Aristotle',
+  author: author,
   title: title,
-  language: 'ar',
-  edition: 'Test edition',
-  translator: 'Translator',
+  language: language,
+  edition: edition,
+  translator: translator,
   licence: Licence.parse(licence),
   attribution: attribution,
   source: 'https://example.org/source',
-  revision: 'immutable',
+  revision: revision,
 );
+
+/// Minimal STORE-ZIP reader for verifying pure-Dart XLSX structure and CRC-32.
+Map<String, String> _readStoreZipUtf8(Uint8List bytes) {
+  final view = ByteData.sublistView(bytes);
+  final out = <String, String>{};
+  var off = 0;
+  while (off + 4 <= bytes.length && view.getUint32(off, Endian.little) == 0x04034b50) {
+    final method = view.getUint16(off + 8, Endian.little);
+    expect(method, 0);
+    final size = view.getUint32(off + 18, Endian.little);
+    final nameLen = view.getUint16(off + 26, Endian.little);
+    final extraLen = view.getUint16(off + 28, Endian.little);
+    final nameStart = off + 30;
+    final name = utf8.decode(bytes.sublist(nameStart, nameStart + nameLen));
+    final dataStart = nameStart + nameLen + extraLen;
+    out[name] = utf8.decode(bytes.sublist(dataStart, dataStart + size));
+    off = dataStart + size;
+  }
+  expect(view.getUint32(off, Endian.little), 0x02014b50);
+  return out;
+}
 
 void main() {
   test('exports exact editions, canonical IDs and source provenance', () {
@@ -84,5 +113,136 @@ void main() {
       exportCatalogueMetadataTsv(const [], forStore: true),
       '${catalogueMetadataColumns.join('\t')}\n',
     );
+  });
+
+  test('JSONL export distinguishes unknown fields, scope, partial index, and store rights', () {
+    final rows = [
+      CatalogueMetadataRow(
+        _info(
+          'ed-1',
+          author: null,
+          title: 'دلالة الحائرين',
+          edition: null,
+          translator: null,
+          revision: null,
+        ),
+      ),
+      CatalogueMetadataRow(
+        _info(
+          'ed-1',
+          author: null,
+          title: 'دلالة الحائرين',
+          edition: null,
+          translator: null,
+          revision: null,
+        ),
+      ),
+      CatalogueMetadataRow(_info('ed-tier-b', licence: 'CC-BY-SA-4.0')),
+    ];
+    final jsonl = exportCatalogueMetadataJsonl(rows, forStore: true, partial: true);
+    final lines = jsonl.trimRight().split('\n');
+    expect(lines, hasLength(1));
+    final obj = jsonDecode(lines.single) as Map<String, dynamic>;
+    expect(obj['scope'], 'edition');
+    expect(obj['index_partial'], isTrue);
+    expect(obj['edition_id'], 'ed-1');
+    expect(obj['author'], isNull);
+    expect(obj['edition'], isNull);
+    expect(obj['translator'], isNull);
+    expect(obj['collection_id'], isNull);
+    expect(obj['source_revision'], isNull);
+    expect(obj['title'], 'دلالة الحائرين');
+    expect(exportCatalogueMetadataJsonl(const [], forStore: true), isEmpty);
+  });
+
+  test('author aggregate export counts distinct works/editions and isolates ambiguous names', () {
+    final rows = [
+      CatalogueMetadataRow(
+        _info('a1', author: 'Aristotle', title: 'Metaphysics', language: 'grc'),
+        collectionId: 'greek',
+      ),
+      CatalogueMetadataRow(
+        _info('a2', author: 'Aristotle', title: 'Metaphysics', language: 'ar'),
+        collectionId: 'arabic',
+      ),
+      CatalogueMetadataRow(
+        _info('a3', author: 'Aristotle', title: 'Physics', language: 'grc'),
+        collectionId: 'greek',
+      ),
+      CatalogueMetadataRow(
+        _info('ambig', author: 'Thomas', title: 'Sermon', language: 'la', licence: 'CC-BY-4.0'),
+        collectionId: 'latin',
+      ),
+      CatalogueMetadataRow(
+        _info('tier-b', author: 'Aristotle', title: 'Ethics', licence: 'CC-BY-SA-4.0'),
+        collectionId: 'open',
+      ),
+    ];
+    final storeAuthors = catalogueAuthorAggregates(rows, forStore: true);
+    expect(storeAuthors, hasLength(2));
+    expect(storeAuthors[0].authorId, 'author:aristotle');
+    expect(storeAuthors[0].workCount, 2);
+    expect(storeAuthors[0].editionCount, 3);
+    expect(storeAuthors[0].languages, ['ar', 'grc']);
+    expect(storeAuthors[0].collections, ['arabic', 'greek']);
+    expect(storeAuthors[1].author, 'Thomas');
+    expect(storeAuthors[1].authorAmbiguous, isTrue);
+    expect(storeAuthors[1].workCount, 1);
+
+    final tsv = exportCatalogueAuthorMetadataTsv(rows, forStore: true);
+    expect(tsv.split('\n').first.split('\t'), catalogueAuthorMetadataColumns);
+    expect(
+      tsv,
+      contains('author:aristotle\tAristotle\tfalse\t2\t3\tar; grc\tCC0-1.0\tarabic; greek'),
+    );
+
+    final jsonl = exportCatalogueAuthorMetadataJsonl(rows, forStore: false, partial: true);
+    final parsed = [
+      for (final line in jsonl.trimRight().split('\n')) jsonDecode(line) as Map<String, dynamic>,
+    ];
+    expect(parsed.first['scope'], 'author');
+    expect(parsed.first['index_partial'], isTrue);
+    expect(parsed.first['edition_count'], 4);
+  });
+
+  test('pure-Dart XLSX workbook contains Editions, Authors, Info sheets with formula safety', () {
+    final rows = [
+      CatalogueMetadataRow(
+        _info('x1', title: 'מורה נבוכים & <test>', attribution: '=SUM(A1:A2)'),
+        collectionId: 'hebrew',
+      ),
+      CatalogueMetadataRow(
+        _info('x2', licence: 'CC-BY-SA-4.0', attribution: '+1+2'),
+        collectionId: 'open',
+      ),
+    ];
+    final bytes = exportCatalogueMetadataXlsx(rows, forStore: true, partial: true);
+    final entries = _readStoreZipUtf8(bytes);
+    expect(
+      entries.keys,
+      unorderedEquals([
+        '[Content_Types].xml',
+        '_rels/.rels',
+        'xl/workbook.xml',
+        'xl/_rels/workbook.xml.rels',
+        'xl/worksheets/sheet1.xml',
+        'xl/worksheets/sheet2.xml',
+        'xl/worksheets/sheet3.xml',
+      ]),
+    );
+    final editionsXml = entries['xl/worksheets/sheet1.xml']!;
+    expect(editionsXml, contains('מורה נבוכים &amp; &lt;test&gt;'));
+    expect(editionsXml, contains('&apos;=SUM(A1:A2)'));
+    expect(editionsXml, isNot(contains('x2')));
+
+    final authorsXml = entries['xl/worksheets/sheet2.xml']!;
+    expect(authorsXml, contains('author:aristotle'));
+    expect(authorsXml, contains('t="n"><v>1</v>'));
+
+    final infoXml = entries['xl/worksheets/sheet3.xml']!;
+    expect(infoXml, contains('filtered_visible_offers'));
+    expect(infoXml, contains('store'));
+    expect(infoXml, contains('warning'));
+    expect(infoXml, contains('still loading'));
   });
 }
