@@ -36,6 +36,21 @@ class TransferTest(unittest.TestCase):
                 self.assertEqual(b["rule"], "prepositional-construct")
                 self.assertNotEqual(key(a["revised"]), key(a["edition"]))
 
+    def test_new_passages(self):
+        with Path(__file__).with_name("check_audit.tsv").open(encoding="utf-8") as source:
+            rows = list(csv.DictReader(source, delimiter="\t"))
+        expected = [(ref, str(i), word) for ref, text in prose(check=True)
+                    for i, word in enumerate(WORD.findall(text))]
+        self.assertEqual(len(expected), 81)
+        self.assertEqual([(r["ref"], r["token"], r["edition"]) for r in rows], expected)
+        for column, count in [("previous", 37), ("revised", 44)]:
+            self.assertEqual(sum(key(r[column]) == key(r["edition"]) for r in rows), count)
+        for r in rows:
+            if key(r["previous"]) == key(r["edition"]):
+                self.assertEqual(key(r["revised"]), key(r["edition"]))
+            if r["previous"] != r["revised"]:
+                self.assertEqual(r["rule"], "prepositional-construct")
+
     def test_inventory_is_explanatory_only(self):
         for a, b in [("هَذَا", "هَٰذَا"), ("هُمْ", "هُم"), ("صَلُّوا", "صَلُّواْ"),
                      ("ابْتَدَرَ", "اِبْتَدَرَ")]:

@@ -1,0 +1,82 @@
+ref	token	edition	previous	revised	rule	result
+hindawi-18403864/1	0	فَهَذِهِ	فَهَٰذِهِ	فَهَٰذِهِ		coverage
+hindawi-18403864/1	1	مَرْتَبَةُ	مَرْتَبَةٌ	مَرْتَبَةٌ		ranking
+hindawi-18403864/1	2	أَصْحَابِ	أَصْحَابٌ	أَصْحَابٌ		ranking
+hindawi-18403864/1	3	الشِّمَالِ	الشَّمَالُ	الشَّمَالُ		ranking
+hindawi-18403864/1	4	وَهُمُ	وَهْمٌ	وَهْمٌ		coverage
+hindawi-18403864/1	5	النَّازِلُونَ	النَّازِلُونَ	النَّازِلُونَ		match
+hindawi-18403864/1	6	فِي	فِي	فِي		match
+hindawi-18403864/1	7	الْمَرْتَبَةِ	المَرْتَبَةِ	المَرْتَبَةِ	prepositional-case	match
+hindawi-18403864/1	8	السُّفْلَى	السُّفْلَى	السُّفْلَى		match
+hindawi-18403864/1	9	الْمُنْغَمِسُونَ				coverage
+hindawi-18403864/1	10	فِي	فِي	فِي		match
+hindawi-18403864/1	11	بُحُورِ	بُحُورٌ	بُحُورِ	prepositional-construct	gain
+hindawi-18403864/1	12	الظُّلُمَاتِ	الظُّلْمَاتُ	الظُّلْمَاتِ	prepositional-construct	coverage
+hindawi-18403864/1	13	الطَّبِيعِيَّةِ	الطَّبِيعِيَّةُ	الطَّبِيعِيَّةُ		ranking
+hindawi-18403864/1	14	الْمُنْتَكِسُونَ	المُنْتَكِسُونَ	المُنْتَكِسُونَ		match
+hindawi-18403864/1	15	فِي	فِي	فِي		match
+hindawi-18403864/1	16	قَعْرِ	قَعْرٌ	قَعْرِ	prepositional-construct	gain
+hindawi-18403864/1	17	الْأَجْرَامِ	الأَجْرَامُ	الأَجْرَامِ	prepositional-construct	gain
+hindawi-18403864/1	18	الْعُنْصُرِيَّةِ	العُنْصُرِيَّةُ	العُنْصُرِيَّةُ		ranking
+hindawi-18403864/1	19	الْمُنْتَحِسُونَ				coverage
+hindawi-18403864/1	20	فِي	فِي	فِي		match
+hindawi-18403864/1	21	دَارِ	دَارٌ	دَارِ	prepositional-construct	gain
+hindawi-18403864/1	22	الْبَوَارِ	البَوَارُ	البَوَارِ	prepositional-construct	gain
+hindawi-51616319/1	0	ثُمَّ	ثُمَّ	ثُمَّ		match
+hindawi-51616319/1	1	لَا	لَا	لَا		match
+hindawi-51616319/1	2	يَصِحُّ	يَصِحُّ	يَصِحُّ		match
+hindawi-51616319/1	3	الْبُرْهَانُ	البُرْهَانُ	البُرْهَانُ		match
+hindawi-51616319/1	4	بَعْدَ	بُعْدٌ	بُعْدٌ		ranking
+hindawi-51616319/1	5	ذَلِكَ	ذُلُّكَ	ذُلُّكَ		coverage
+hindawi-51616319/1	6	عَلَى	عَلَى	عَلَى		match
+hindawi-51616319/1	7	أَنَّهَا	أَنَّهَا	أَنَّهَا		match
+hindawi-51616319/1	8	لَا	لَا	لَا		match
+hindawi-51616319/1	9	تَفْسُدُ	تَفْسُدُ	تَفْسُدُ		match
+hindawi-51616319/1	10	بِالْمَوْتِ	بِالمَوْتِ	بِالمَوْتِ		match
+hindawi-51616319/1	11	وَإِنْ	وَإِنْ	وَإِنْ	conditional	match
+hindawi-51616319/1	12	لَمْ	لَمْ	لَمْ		match
+hindawi-51616319/1	13	تَكُنْ	تِكَّنْ	تِكَّنْ		ranking
+hindawi-51616319/1	14	قُوَّةً	قُوَّةٌ	قُوَّةٌ		ranking
+hindawi-51616319/1	15	طَارِئَةً	طَارِئَةٌ	طَارِئَةٌ		ranking
+hindawi-51616319/1	16	عَلَيْهَا	عَلَيْهَا	عَلَيْهَا	attached-preposition	match
+hindawi-51616319/1	17	بَلِ	بَلْ	بَلْ		coverage
+hindawi-51616319/1	18	اسْتِكْمَالًا	اِسْتِكْمَالاً	اِسْتِكْمَالاً		coverage
+hindawi-51616319/1	19	فَتَكُونُ	فَتَكَوَّنَ	فَتَكَوَّنَ		ranking
+hindawi-51616319/1	20	مِنْ	مِنْ	مِنْ		match
+hindawi-51616319/1	21	حَيْثُ	حيثٌ	حيثٌ		ranking
+hindawi-51616319/1	22	تُؤَثِّرُ	تُؤُثِّرَ	تُؤُثِّرَ		ranking
+hindawi-51616319/1	23	تَتَأَثَّرُ	تَتَأَثَّرُ	تَتَأَثَّرُ		match
+hindawi-51616319/1	24	وَمِنْ	وَمِنْ	وَمِنْ		match
+hindawi-51616319/1	25	حَيْثُ	حيثٌ	حيثٌ		ranking
+hindawi-51616319/1	26	تَفْعَلُ	تَفْعَلُ	تَفْعَلُ		match
+hindawi-51616319/1	27	تَنْفَعِلُ	تَنْفَعِلُ	تَنْفَعِلُ		match
+hindawi-20851796/1	0	وَذَلِكَ	وَذُلُّكَ	وَذُلُّكَ		coverage
+hindawi-20851796/1	1	أَنَّ	أَنَّ	أَنَّ		match
+hindawi-20851796/1	2	عِمَادَ	عِمَادٌ	عِمَادٌ		ranking
+hindawi-20851796/1	3	الدِّينِ	الدَّيْنُ	الدَّيْنُ		ranking
+hindawi-20851796/1	4	زَنْكِي	زِنْكِي	زِنْكِي		coverage
+hindawi-20851796/1	5	عَمَّ	عَمٌّ	عَمٌّ		ranking
+hindawi-20851796/1	6	الْمَذْكُورِ	المَذْكُورُ	المَذْكُورُ		ranking
+hindawi-20851796/1	7	أَلَحَّ	أَلَحَّ	أَلَحَّ		match
+hindawi-20851796/1	8	فِي	فِي	فِي		match
+hindawi-20851796/1	9	طَلَبِ	طَلَبٌ	طَلَبِ	prepositional-construct	gain
+hindawi-20851796/1	10	الدُّسْتُورِ	الدُّسْتُورُ	الدُّسْتُورِ	prepositional-construct	gain
+hindawi-20851796/1	11	وَشَكَا	وَشَّكَا	وَشَّكَا		ranking
+hindawi-20851796/1	12	هُجُومَ	هُجُومٌ	هُجُومٌ		ranking
+hindawi-20851796/1	13	الشِّتَاءِ	الشِّتَاءُ	الشِّتَاءُ		ranking
+hindawi-20851796/1	14	عَلَيْهِ	عَلَيْهِ	عَلَيْهِ	attached-preposition	match
+hindawi-20851796/1	15	مَعَ	مَعٌ	مَعٌ		ranking
+hindawi-20851796/1	16	عَدَمِ	عَدَمٌ	عَدَمٌ		ranking
+hindawi-20851796/1	17	الِاسْتِعْدَادِ	الاِسْتِعْدَادُ	الاِسْتِعْدَادُ		coverage
+hindawi-20851796/1	18	لَهُ	لَهُ	لَهُ	attached-preposition	match
+hindawi-20851796/1	19	وَالسُّلْطَانُ	وَالسُّلْطَانُ	وَالسُّلْطَانُ		match
+hindawi-20851796/1	20	يَعْتَذِرُ	يَعْتَذِرُ	يَعْتَذِرُ		match
+hindawi-20851796/1	21	إِلَيْهِ	إِلَيْهِ	إِلَيْهِ	attached-preposition	match
+hindawi-20851796/1	22	بِأَنَّ	بَأْنَ	بَأْنَ		ranking
+hindawi-20851796/1	23	الرُّسُلَ	الرِّسْلُ	الرِّسْلُ		ranking
+hindawi-20851796/1	24	مُتَوَاتِرَةٌ	مُتَوَاتِرَةٌ	مُتَوَاتِرَةٌ		match
+hindawi-20851796/1	25	بَيْنَنَا	بَيْنُنَا	بَيْنُنَا		ranking
+hindawi-20851796/1	26	وَبَيْنَ	وَبَيْنَ	وَبَيْنَ	adverbial	match
+hindawi-20851796/1	27	الْعَدُوِّ	العَدْوِ	العَدْوِ	adverbial-complement	ranking
+hindawi-20851796/1	28	فِي	فِي	فِي		match
+hindawi-20851796/1	29	الصُّلْحِ	الصُّلْحِ	الصُّلْحِ	prepositional-case	match

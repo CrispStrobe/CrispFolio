@@ -409,3 +409,18 @@ All seven additional gains occur in one excerpt used for development.
 In two further places the case improved but the reader still selected
 النَّفَسِ (breath) where the context calls for النَّفْسِ (soul).
 A new independent sample is needed to assess generalization.
+
+### Second, unseen passages
+
+After freezing the C++ changes, we selected [three further excerpts](prose_check.tsv)
+from the same credited editions and supplied AI readings before prediction.
+These passages deliberately include prepositional constructions, so they
+test the rule on new examples within the same works. They cannot estimate
+accuracy across genres. Run the same command with `--prose-check-only`
+instead of `--include-prose` to reproduce the [audit](check_audit.tsv).
+
+Strict agreement rose from 37 to 44 of 81 words. Ibn Sīnā gained five
+(8 to 13 of 23), Ibn Shaddād two (12 to 14 of 30) and al-Ghazālī stayed
+at 17 of 28. No strict matches were lost. All gains came from the
+genitive rule. One additional case change left the internal vowel
+difference in الظُّلُمَاتِ unresolved. Seventy exact readings were available.

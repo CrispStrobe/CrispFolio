@@ -86,13 +86,18 @@ def inventory(gold, token, following):
     return "unresolved"
 
 
-def prose():
-    data = Path(__file__).with_name("prose.tsv").read_bytes()
-    if hashlib.sha256(data).hexdigest() != "e0698c6ed388c198e6a91db0228511edd3e94b30b36d98d7f9bd8399cd942076":
+def prose(check=False):
+    name, digest = (
+        ("prose_check.tsv", "ed8e79a1b6edacff614e6a40af397c338b4d186cf7ebeb54addb14d8019238f9")
+        if check else
+        ("prose.tsv", "e0698c6ed388c198e6a91db0228511edd3e94b30b36d98d7f9bd8399cd942076")
+    )
+    data = Path(__file__).with_name(name).read_bytes()
+    if hashlib.sha256(data).hexdigest() != digest:
         raise ValueError("Prose references changed")
     for line in data.decode().splitlines():
         work, text = line.split("\t")
-        yield "hindawi-" + work + "/0", text
+        yield "hindawi-" + work + ("/1" if check else "/0"), text
 
 
 def predict(command, text):
@@ -145,7 +150,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("archive", "helper", "model", "manifest"):
         parser.add_argument(name, type=Path)
-    parser.add_argument("--include-prose", action="store_true")
+    samples = parser.add_mutually_exclusive_group()
+    samples.add_argument("--include-prose", action="store_true")
+    samples.add_argument("--prose-check-only", action="store_true")
     parser.add_argument("--collection", choices=COLLECTIONS)
     parser.add_argument("--details", type=Path)
     parser.add_argument("--audit", type=Path, help="Write token-level TSV for review")
@@ -162,9 +169,11 @@ def main():
     encoded = "\n".join(ref + " " + text for ref, text in sample).encode()
     if hashlib.sha256(encoded).hexdigest() != SAMPLE:
         parser.error("Reference texts or sample order changed")
-    if args.include_prose:
-        if args.collection:
-            parser.error("--include-prose cannot filter by collection")
+    if args.collection and (args.include_prose or args.prose_check_only):
+        parser.error("Prose options cannot filter by collection")
+    if args.prose_check_only:
+        sample = list(prose(check=True))
+    elif args.include_prose:
         sample.extend(prose())
     baseline = command if not args.previous else [args.previous.resolve(), *command[1:], "--classical"]
     for ref, text in sample:
