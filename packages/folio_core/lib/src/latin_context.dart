@@ -155,6 +155,45 @@ Map<LatinReading, List<String>> latinStudyGenders(String word, List<LatinReading
   return result;
 }
 
+/// Additional dictionary analyses for explicit inspection only. Keep the
+/// reader's ordered list, contextual ranking and macron choices unchanged.
+/// Compare each full bundle separately, including the displayed gender options.
+List<LatinReading> latinStudyAlternatives(
+  String word,
+  List<LatinReading> readings,
+  Map<LatinReading, List<String>> genders,
+) {
+  if (readings.isEmpty) return const [];
+  final existing = <(String, String), List<Set<String>>>{};
+  void remember(LatinReading r, String features) {
+    final key = (fold(r.lemma, 'la'), r.pos);
+    (existing[key] ??= []).add(features.split('|').toSet());
+  }
+
+  for (final r in readings) {
+    remember(r, r.features);
+    for (final g in genders[r] ?? const <String>[]) {
+      remember(r, latinWithGender(r, g));
+    }
+  }
+  final extra = <LatinReading>[];
+  for (final r in _sharedForms(word)) {
+    if (r.features.isEmpty) continue;
+    final key = (fold(r.lemma, 'la'), r.pos);
+    // Do not duplicate readings solely to show optional subclass tags.
+    final required = r.features
+        .split('|')
+        .where(
+          (tag) => tag != 'VerbForm=Fin' && tag != 'Degree=Pos' && !tag.startsWith('PronType='),
+        )
+        .toSet();
+    if (existing[key]?.any((tags) => tags.containsAll(required)) ?? false) continue;
+    extra.add(r);
+    remember(r, r.features);
+  }
+  return extra;
+}
+
 String latinWithGender(LatinReading r, String gender) => [
   for (final tag in r.features.split('|'))
     if (!tag.startsWith('Gender=')) tag,

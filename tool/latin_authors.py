@@ -53,9 +53,7 @@ def blocks(path):
     return result
 
 
-def compare(folder, ud, gold, circse, newer, vulgate, model):
-    for name, digest in FILES.items():
-        checked(Path('build/crispnlp') / name, digest)
+def screened(folder, ud, gold, circse, newer, vulgate):
     groups = {name: blocks(checked(folder / (name + '.conllu'), digest))
               for name, (_, digest) in WORKS.items()}
     sample = [s for rows in groups.values() for _, s in rows]
@@ -70,6 +68,13 @@ def compare(folder, ud, gold, circse, newer, vulgate, model):
     biblical = overlaps(sample, verses(vulgate))
     expansion = source_matches(sample, sources(folder))
     excluded = prior | biblical | expansion
+    return groups, prior, biblical, expansion, excluded
+
+
+def compare(folder, ud, gold, circse, newer, vulgate, model):
+    for name, digest in FILES.items():
+        checked(Path('build/crispnlp') / name, digest)
+    groups, prior, biblical, expansion, excluded = screened(folder, ud, gold, circse, newer, vulgate)
     results = {}
     with TemporaryDirectory() as tmp:
         paths = []

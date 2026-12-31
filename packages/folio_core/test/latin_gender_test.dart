@@ -21,6 +21,21 @@ Pack _phrase(String phrase, {bool split = false, String gap = ' '}) {
 }
 
 void main() {
+  test('extra dictionary entries are independent of ranked and grouped readings', () {
+    List<LatinReading> extra(String word) {
+      final current = latinStudyReadings(word);
+      final snapshot = current.toList();
+      final result = latinStudyAlternatives(word, current, latinStudyGenders(word, current));
+      expect(current, snapshot);
+      return result;
+    }
+
+    expect(extra('aliquod').map((r) => r.lemma), contains('aliqui'));
+    expect(extra('creavit'), isEmpty);
+    expect(extra('eius').where((r) => r.lemma == 'is'), isEmpty);
+    expect(latinStudyAlternatives('creavit', const [], const {}), isEmpty);
+  });
+
   test('study alternatives preserve the current reading and its case', () {
     final prior = latinStudyReadings('omnis');
     final snapshot = prior.toList();

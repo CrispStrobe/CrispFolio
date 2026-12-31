@@ -35,6 +35,33 @@ class _LatinModels extends FakeModels {
 }
 
 void main() {
+  testWidgets('a supplied lemma excludes other dictionary headwords', (tester) async {
+    final text = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('aliquod', layers: {'lemma': 'aliquis'});
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'aliquod');
+    expect(find.textContaining(RegExp(r'from aliquis$')), findsWidgets);
+    final more = find.text('More readings');
+    if (more.evaluate().isNotEmpty) await tapVisible(tester, more.first);
+    expect(find.textContaining(RegExp(r'from aliqui$')), findsNothing);
+  });
+
+  testWidgets('word study exposes a different headword only on request', (tester) async {
+    final text = PackBuilder(info('vulgata', 'la', 'bible'))
+      ..passage('GEN.1.1')
+      ..token('aliquod');
+    final shelf = await shelfWith([ImportResult(text)]);
+    await show(tester, shelf, desktop, route: '/read/vulgata/GEN.1.1');
+    await tapWord(tester, 'aliquod');
+    final other = find.textContaining(RegExp(r'from aliqui$'));
+    expect(other, findsNothing);
+    await tapVisible(tester, find.text('More readings').first);
+    expect(other, findsWidgets);
+    expect((await shelf.open('vulgata')).passageText(0), 'aliquod');
+  });
+
   testWidgets('word study groups possible pronoun genders under more readings', (tester) async {
     final text = PackBuilder(info('vulgata', 'la', 'bible'))
       ..passage('GEN.1.1')

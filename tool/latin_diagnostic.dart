@@ -103,6 +103,16 @@ List<Map<String, dynamic>>? alignedLatinTokens(List<String> words, String predic
   if (tokens.length != words.length || words.indexed.any((e) => tokens[e.$1]['text'] != e.$2)) {
     return null;
   }
+  // Some older fixtures have no offsets. If reported, require complete
+  // UTF-8 ranges for every token, even when two words have identical text.
+  if (tokens.any((t) => t.containsKey('start') || t.containsKey('end'))) {
+    int start = 0;
+    for (final (i, word) in words.indexed) {
+      final end = start + utf8.encode(word).length;
+      if (tokens[i]['start'] != start || tokens[i]['end'] != end) return null;
+      start = end + 1;
+    }
+  }
   return tokens;
 }
 
@@ -111,53 +121,7 @@ void main(List<String> args) {
   final files = syntax ? args.skip(1).toList() : args;
   if (files.isEmpty) throw ArgumentError('Supply .conllu files, one per evaluation split');
   for (final path in files) {
-    final bytes = File(path).readAsBytesSync();
-    final b = PackBuilder(
-      PackInfo(
-        id: 'sample',
-        title: 'Sample',
-        language: 'la',
-        licence: Licence.parse('LicenseRef-Unknown'),
-        attribution: 'local evaluation',
-        source: 'local',
-      ),
-    );
-    final rows = <List<String>>[];
-    var boundary = true;
-    for (final line in const LineSplitter().convert(utf8.decode(bytes))) {
-      if (line.isEmpty) {
-        boundary = true;
-        continue;
-      }
-      if (line.startsWith('#')) continue;
-      final row = line.split('\t');
-      if (row.length != 10) throw FormatException('Expected ten columns');
-      if (int.tryParse(row[0]) == null) continue;
-      if (boundary) {
-        b.passage('${rows.length + 1}');
-        boundary = false;
-      }
-      b.token(row[1], after: ' ');
-      rows.add(row);
-    }
-    final book = Pack.open(b.build());
-    final aligned = <int, (List<Map<String, dynamic>>, int)>{};
-    var skipped = 0;
-    if (syntax) {
-      final predictions = File('$path.jsonl').readAsLinesSync();
-      if (predictions.length != book.passageCount) throw FormatException('Wrong prediction count');
-      for (final (p, line) in predictions.indexed) {
-        final start = book.start(p), end = book.end(p);
-        final tokens = alignedLatinTokens([for (var i = start; i < end; i++) rows[i][1]], line);
-        if (tokens == null) {
-          skipped++;
-          continue;
-        }
-        for (var i = start; i < end; i++) {
-          aligned[i] = (tokens, i - start);
-        }
-      }
-    }
+    final (:bytes, :rows, :book, :aligned, :skipped) = loadLatinSample(path, syntax: syntax);
     final reports = <String, _Report>{};
     final watch = Stopwatch()..start();
     for (final (token, row) in rows.indexed) {
@@ -218,4 +182,63 @@ void main(List<String> args) {
       }),
     );
   }
+}
+
+/// One sentence per passage, with a fallback for split model tokens.
+({
+  List<int> bytes,
+  List<List<String>> rows,
+  Pack book,
+  Map<int, (List<Map<String, dynamic>>, int)> aligned,
+  int skipped,
+})
+loadLatinSample(String path, {required bool syntax}) {
+  final bytes = File(path).readAsBytesSync();
+  final b = PackBuilder(
+    PackInfo(
+      id: 'sample',
+      title: 'Sample',
+      language: 'la',
+      licence: Licence.parse('LicenseRef-Unknown'),
+      attribution: 'local evaluation',
+      source: 'local',
+    ),
+  );
+  final rows = <List<String>>[];
+  var boundary = true;
+  for (final line in const LineSplitter().convert(utf8.decode(bytes))) {
+    if (line.isEmpty) {
+      boundary = true;
+      continue;
+    }
+    if (line.startsWith('#')) continue;
+    final row = line.split('\t');
+    if (row.length != 10) throw FormatException('Expected ten columns');
+    if (int.tryParse(row[0]) == null) continue;
+    if (boundary) {
+      b.passage('${rows.length + 1}');
+      boundary = false;
+    }
+    b.token(row[1], after: ' ');
+    rows.add(row);
+  }
+  final book = Pack.open(b.build());
+  final aligned = <int, (List<Map<String, dynamic>>, int)>{};
+  var skipped = 0;
+  if (syntax) {
+    final predictions = File('$path.jsonl').readAsLinesSync();
+    if (predictions.length != book.passageCount) throw FormatException('Wrong prediction count');
+    for (final (p, line) in predictions.indexed) {
+      final start = book.start(p), end = book.end(p);
+      final tokens = alignedLatinTokens([for (var i = start; i < end; i++) rows[i][1]], line);
+      if (tokens == null) {
+        skipped++;
+        continue;
+      }
+      for (var i = start; i < end; i++) {
+        aligned[i] = (tokens, i - start);
+      }
+    }
+  }
+  return (bytes: bytes, rows: rows, book: book, aligned: aligned, skipped: skipped);
 }

@@ -28,6 +28,14 @@ the source data. Review the three table digests and notice in
   metadata. The tests for these four languages use fixtures. No new
   language-specific models or trained font are included.
 
+## Competing readings
+
+[The transfer test](LATIN_TRANSFER.md) found losses from both automatic
+ranking policies. Word study now offers additional analyses in **More
+readings** for unannotated or estimated words. This accounts for a further
+455 development matches beyond the gender comparison below. Preferred
+readings and dictionary queries stay unchanged.
+
 ## Reproducing the evaluation
 
 With the browser runtime built in `build/crispnlp`, playwright-core available,

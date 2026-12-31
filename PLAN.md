@@ -20,8 +20,8 @@ Active, scoped work ahead for CrispFolio.
 ## Shared CrispNLP analysis for reading and writing
 
 [Integration, reproduction steps and six-corpus results](docs/SHARED_LANGUAGE.md).
-Both clients consume the same pinned package. Keep the older reader ranking
-while evaluating 455 remaining competing cases and 161 reader-only matches.
+Both clients consume the same pinned package. The [four-sample transfer test](docs/LATIN_TRANSFER.md)
+supports keeping the existing ranking and offering additional readings on request.
 The multilingual checks use fixtures outside Latin.
 
 Deliver each step with regression tests. Keep offline analysis available without
@@ -31,9 +31,11 @@ edition rules in the reader until a shared replacement demonstrates parity.
 
 - [x] **NLP-10** Audit competing Latin candidates by feature and lemma. Expose compatible additional readings in word study while preserving the original first choice and supplied grammar. Measure added coverage, ambiguity and first-choice changes on the six development corpora. Test on the VM and in Chromium.
 
-- [ ] **NLP-11** Validate the remaining 261 lemma, 75 word class and 119 inflection cases on independent sentences before changing the preferred reading.
+- [x] **NLP-11** Validate the remaining 261 lemma, 75 word class and 119 inflection cases on independent sentences before changing the preferred reading.
 
   - Freeze the reader at af6e6709. Use the screened Querolus, Sabellicus and two Ennius samples. Measure recurrence of the development discrepancies and compare shared-first ranking with a restricted alternative that requires a model word class unsupported by the reader and one matching shared lemma. Report strict gains, losses and unresolved cases separately. Keep the existing first choice unless a policy improves every sample without losing any correct first readings.
+
+- [ ] **NLP-12** Measure how often readers need extra alternatives and how easily they can distinguish them. Reserve new works for the 133 target combinations without a repeat. Require evidence for lexical sense choice before automatic promotion.
 
 - [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
 - [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.

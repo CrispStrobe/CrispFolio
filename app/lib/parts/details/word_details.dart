@@ -399,8 +399,14 @@ class _WordDetailsState extends State<_WordDetails> {
 
   List<Widget> _latinSuggestions(BuildContext context) {
     final groups = <(String, String, String), Set<String>>{};
-    final genders = latinStudyGenders(_parts.single['text']!, _latin);
-    for (final r in _latin) {
+    final part = _parts.single;
+    final word = part['text']!;
+    final genders = latinStudyGenders(word, _latin);
+    final unrestricted = _guessed(part) || (part['lemma'] == null && part['pos'] == null);
+    final extra = unrestricted
+        ? latinStudyAlternatives(word, _latin, genders)
+        : const <LatinReading>[];
+    for (final r in _latin.followedBy(extra)) {
       // A shared spelling can hide a change of stem quantity between tenses.
       final display = latinQuantityForm(_parts.single['text']!, r);
       final lines = groups[(display, r.lemma, r.pos)] ??= {};
