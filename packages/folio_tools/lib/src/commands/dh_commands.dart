@@ -2,6 +2,7 @@ part of '../commands.dart';
 
 final List<Command> _dhCommands = [
   _sketchCommand,
+  _sketchDiffCommand,
   _textometryCommand,
   _reuseCommand,
   _collateMultiCommand,
@@ -15,7 +16,7 @@ const _sketchCommand = Command(
   'Sketch Engine-style Word Sketch for a word or lemma across one or more installed texts. '
       'Groups collocates by Universal Dependencies grammatical relation (nsubj, obj, amod, obl, '
       'etc.) ranked by LogDice, or falls back to immediate positional context when syntax layers '
-      'are absent.',
+      'are absent. Set network=yes|dot|graphml to also build a 2-hop #LancsBox collocation network.',
   [
     Param('text', 'Comma-separated installed text IDs or all', required: true),
     Param('word', 'Target word or lemma', required: true),
@@ -25,6 +26,11 @@ const _sketchCommand = Command(
       type: 'integer',
       fallback: 15,
     ),
+    Param(
+      'network',
+      'Optional 2-hop collocation network output: no, yes, dot, or graphml',
+      fallback: 'no',
+    ),
   ],
   _sketch,
   _showSketch,
@@ -33,10 +39,35 @@ const _sketchCommand = Command(
 Future<Json> _sketch(Library library, Json a) async {
   final word = (a['word'] as String).trim();
   final limit = a['limit'] as int;
+  final netMode = (a['network'] as String).trim().toLowerCase();
   if (word.isEmpty) throw UserError('Expected a target word or lemma');
   if (limit > 50) throw UserError('At most 50 partners per relation');
+  if (!const {'no', 'yes', 'dot', 'graphml'}.contains(netMode)) {
+    throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
+  }
   final packs = await _resolveTextPacks(library, a['text'] as String);
   final res = wordSketch(packs, word, limitPerRelation: limit);
+  Json? netJson;
+  String? netExport;
+  if (netMode != 'no') {
+    final net = collocationNetwork(packs, word, depth: 2, maxNeighbors: 6);
+    netJson = {
+      'seed': net.seed,
+      'nodes': net.nodes,
+      'edges': [
+        for (final e in net.edges)
+          {
+            'source': e.source,
+            'target': e.target,
+            'cooccurrence': e.cooccurrence,
+            'score': double.parse(e.score.toStringAsFixed(2)),
+            'hop': e.hop,
+          },
+      ],
+    };
+    if (netMode == 'dot') netExport = net.toDot();
+    if (netMode == 'graphml') netExport = net.toGraphMl();
+  }
   return {
     'target': res.target,
     'occurrences': res.totalOccurrences,
@@ -53,11 +84,14 @@ Future<Json> _sketch(Library library, Json a) async {
             },
         ],
     },
+    'network': ?netJson,
+    'network_export': ?netExport,
     'sources': [for (final p in packs) _source(p.info)],
   };
 }
 
 String _showSketch(Json r) {
+  if (r['network_export'] case final exported?) return exported as String;
   final rels = (r['relations'] as Map).cast<String, Object?>();
   final lines = <String>[
     'Word Sketch for "${r['target']}" (${r['occurrences']} occurrences · '
@@ -70,6 +104,96 @@ String _showSketch(Json r) {
       lines.add(
         '    ${'${p['count']}'.padLeft(5)}  ${p['word']}  (LogDice ${p['log_dice']})'
         '${p['sample_ref'] == null ? '' : '  e.g. ${p['sample_ref']}'}',
+      );
+    }
+  }
+  if (r['network'] case final Json net) {
+    final edges = (net['edges'] as List).cast<Json>();
+    lines.add(
+      '  Collocation network (${(net['nodes'] as List).length} nodes, ${edges.length} edges):',
+    );
+    for (final e in edges.take(20)) {
+      lines.add(
+        '    ${e['source']} -- ${e['target']} (score ${e['score']}, f=${e['cooccurrence']})',
+      );
+    }
+  }
+  return lines.join('\n');
+}
+
+const _sketchDiffCommand = Command(
+  'sketch-diff',
+  'word_sketch_diff',
+  'Sketch Engine-style Sketch Diff comparing two words/lemmas (or the same word across two '
+      'subcorpora via --against) by Universal Dependencies grammatical relation and delta LogDice.',
+  [
+    Param('text', 'Comma-separated installed text IDs or all for the first word', required: true),
+    Param('word', 'First word or lemma', required: true),
+    Param('other', 'Second word or lemma to compare against', required: true),
+    Param('against', 'Optional text ID(s) for the second word (defaults to text)'),
+    Param(
+      'limit',
+      'Most partners per grammatical relation, up to 50',
+      type: 'integer',
+      fallback: 15,
+    ),
+  ],
+  _sketchDiff,
+  _showSketchDiff,
+);
+
+Future<Json> _sketchDiff(Library library, Json a) async {
+  final wordA = (a['word'] as String).trim();
+  final wordB = (a['other'] as String).trim();
+  final limit = a['limit'] as int;
+  if (wordA.isEmpty || wordB.isEmpty) throw UserError('Expected two target words or lemmas');
+  if (limit > 50) throw UserError('At most 50 partners per relation');
+  final packsA = await _resolveTextPacks(library, a['text'] as String);
+  final against = (a['against'] as String?)?.trim();
+  final packsB = against != null && against.isNotEmpty
+      ? await _resolveTextPacks(library, against)
+      : null;
+  final res = sketchDiff(packsA, wordA, wordB, packsB: packsB, limitPerRelation: limit);
+  return {
+    'word_a': res.wordA,
+    'word_b': res.wordB,
+    'occurrences_a': res.occurrencesA,
+    'occurrences_b': res.occurrencesB,
+    'has_syntax': res.hasSyntax,
+    'relations': {
+      for (final e in res.relations.entries)
+        e.key: [
+          for (final p in e.value)
+            {
+              'word': p.word,
+              'count_a': p.countA,
+              'count_b': p.countB,
+              'log_dice_a': double.parse(p.logDiceA.toStringAsFixed(2)),
+              'log_dice_b': double.parse(p.logDiceB.toStringAsFixed(2)),
+              'delta_log_dice': double.parse(p.deltaLogDice.toStringAsFixed(2)),
+            },
+        ],
+    },
+    'sources': [
+      for (final p in {...packsA, ...?packsB}) _source(p.info),
+    ],
+  };
+}
+
+String _showSketchDiff(Json r) {
+  final rels = (r['relations'] as Map).cast<String, Object?>();
+  final lines = <String>[
+    'Sketch Diff: "${r['word_a']}" (${r['occurrences_a']}) vs "${r['word_b']}" (${r['occurrences_b']})',
+  ];
+  for (final e in rels.entries) {
+    final partners = (e.value as List).cast<Json>();
+    lines.add('  ${e.key}:');
+    for (final p in partners) {
+      final delta = (p['delta_log_dice'] as num).toDouble();
+      final sign = delta >= 0 ? '+' : '';
+      lines.add(
+        '    ${p['word']}  A:${p['count_a']} (${p['log_dice_a']}) · '
+        'B:${p['count_b']} (${p['log_dice_b']}) · Δ $sign${delta.toStringAsFixed(2)}',
       );
     }
   }

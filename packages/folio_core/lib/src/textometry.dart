@@ -756,3 +756,248 @@ CorrespondenceAnalysisResult correspondenceAnalysis(
 
   return (values: [for (var i = 0; i < n; i++) a[i][i]], vectors: v);
 }
+
+/// One partner comparison inside a [SketchDiffResult] grammatical relation.
+typedef SketchDiffEntry = ({
+  String word,
+  int countA,
+  int countB,
+  double logDiceA,
+  double logDiceB,
+  double deltaLogDice,
+});
+
+/// Side-by-side Sketch Engine-style Sketch Diff comparing two target words
+/// (or the same word across two subcorpora) by grammatical relation (DH-17).
+class SketchDiffResult {
+  const SketchDiffResult({
+    required this.wordA,
+    required this.wordB,
+    required this.occurrencesA,
+    required this.occurrencesB,
+    required this.hasSyntax,
+    required this.relations,
+  });
+
+  final String wordA;
+  final String wordB;
+  final int occurrencesA;
+  final int occurrencesB;
+  final bool hasSyntax;
+  final Map<String, List<SketchDiffEntry>> relations;
+}
+
+/// Compares grammatical partners of [wordA] in [packs] against [wordB] in
+/// [packsB] (defaulting to [packs]), ranked by `|deltaLogDice|` within each
+/// grammatical relation.
+SketchDiffResult sketchDiff(
+  List<Pack> packs,
+  String wordA,
+  String wordB, {
+  List<Pack>? packsB,
+  int limitPerRelation = 15,
+}) {
+  final a = wordSketch(packs, wordA, limitPerRelation: limitPerRelation * 2);
+  final b = wordSketch(packsB ?? packs, wordB, limitPerRelation: limitPerRelation * 2);
+  final relNames = <String>{...a.relations.keys, ...b.relations.keys}.toList()..sort();
+  final relations = <String, List<SketchDiffEntry>>{};
+
+  for (final rel in relNames) {
+    final mapA = {for (final p in a.relations[rel] ?? const <WordSketchPartner>[]) p.word: p};
+    final mapB = {for (final p in b.relations[rel] ?? const <WordSketchPartner>[]) p.word: p};
+    final words = <String>{...mapA.keys, ...mapB.keys};
+    final entries = <SketchDiffEntry>[
+      for (final w in words)
+        (
+          word: w,
+          countA: mapA[w]?.count ?? 0,
+          countB: mapB[w]?.count ?? 0,
+          logDiceA: mapA[w]?.logDice ?? 0.0,
+          logDiceB: mapB[w]?.logDice ?? 0.0,
+          deltaLogDice: (mapA[w]?.logDice ?? 0.0) - (mapB[w]?.logDice ?? 0.0),
+        ),
+    ];
+    entries.sort((x, y) {
+      final d = y.deltaLogDice.abs().compareTo(x.deltaLogDice.abs());
+      if (d != 0) return d;
+      return (y.countA + y.countB).compareTo(x.countA + x.countB);
+    });
+    if (entries.isNotEmpty) {
+      relations[rel] = entries.take(limitPerRelation).toList();
+    }
+  }
+
+  return SketchDiffResult(
+    wordA: wordA,
+    wordB: wordB,
+    occurrencesA: a.totalOccurrences,
+    occurrencesB: b.totalOccurrences,
+    hasSyntax: a.hasSyntax || b.hasSyntax,
+    relations: relations,
+  );
+}
+
+/// One weighted collocation edge in a [CollocationNetwork] (#LancsBox GraphColl style).
+typedef CollocationEdge = ({String source, String target, int cooccurrence, double score, int hop});
+
+/// 1-hop or 2-hop weighted collocation network around a seed term (DH-17).
+class CollocationNetwork {
+  const CollocationNetwork({
+    required this.seed,
+    required this.metric,
+    required this.nodes,
+    required this.nodeDepth,
+    required this.edges,
+  });
+
+  final String seed;
+  final AssociationMetric metric;
+  final List<String> nodes;
+  final Map<String, int> nodeDepth;
+  final List<CollocationEdge> edges;
+
+  String toDot() {
+    String q(String s) => '"${s.replaceAll(r'\', r'\\').replaceAll('"', r'\"')}"';
+    final buf = StringBuffer()..writeln('graph CollocationNetwork {');
+    for (final n in nodes) {
+      final d = nodeDepth[n] ?? 1;
+      buf.writeln('  ${q(n)} [depth=$d];');
+    }
+    for (final e in edges) {
+      buf.writeln(
+        '  ${q(e.source)} -- ${q(e.target)} '
+        '[weight=${e.score.toStringAsFixed(3)}, label="${e.score.toStringAsFixed(1)} (${e.cooccurrence})"];',
+      );
+    }
+    buf.writeln('}');
+    return buf.toString();
+  }
+
+  String toGraphMl() {
+    String esc(String s) => s
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    final buf = StringBuffer()
+      ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+      ..writeln('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">')
+      ..writeln('  <key id="d0" for="node" attr.name="label" attr.type="string"/>')
+      ..writeln('  <key id="d1" for="node" attr.name="depth" attr.type="int"/>')
+      ..writeln('  <key id="d2" for="edge" attr.name="score" attr.type="double"/>')
+      ..writeln('  <key id="d3" for="edge" attr.name="cooccurrence" attr.type="int"/>')
+      ..writeln('  <graph id="CollocationNetwork" edgedefault="undirected">');
+    final idOf = {for (var i = 0; i < nodes.length; i++) nodes[i]: 'n$i'};
+    for (final n in nodes) {
+      buf
+        ..writeln('    <node id="${idOf[n]}">')
+        ..writeln('      <data key="d0">${esc(n)}</data>')
+        ..writeln('      <data key="d1">${nodeDepth[n] ?? 1}</data>')
+        ..writeln('    </node>');
+    }
+    for (var i = 0; i < edges.length; i++) {
+      final e = edges[i];
+      buf
+        ..writeln('    <edge id="e$i" source="${idOf[e.source]}" target="${idOf[e.target]}">')
+        ..writeln('      <data key="d2">${e.score.toStringAsFixed(4)}</data>')
+        ..writeln('      <data key="d3">${e.cooccurrence}</data>')
+        ..writeln('    </edge>');
+    }
+    buf
+      ..writeln('  </graph>')
+      ..writeln('</graphml>');
+    return buf.toString();
+  }
+}
+
+/// Builds a `#LancsBox` GraphColl-style 1-hop or 2-hop weighted collocation
+/// network around [seed] across [packs].
+CollocationNetwork collocationNetwork(
+  List<Pack> packs,
+  String seed, {
+  int depth = 2,
+  int window = 5,
+  int maxNeighbors = 6,
+  AssociationMetric metric = AssociationMetric.logDice,
+  int minFreq = 1,
+}) {
+  final root = seed.trim();
+  if (root.isEmpty || packs.isEmpty) {
+    return CollocationNetwork(
+      seed: seed,
+      metric: metric,
+      nodes: const [],
+      nodeDepth: const {},
+      edges: const [],
+    );
+  }
+  final useLemmas = packs.any((p) => p.layerNames.contains('lemma~'));
+  Query queryFor(String term) {
+    final cleaned = term.replaceAll('"', '').trim();
+    final expr = useLemmas && !cleaned.contains(':') ? 'lemma:$cleaned' : '"$cleaned"';
+    try {
+      return Query.parse(expr);
+    } catch (_) {
+      return Query.parse(cleaned);
+    }
+  }
+
+  double metricVal(CollocationScore c) => switch (metric) {
+    AssociationMetric.logDice => c.logDice,
+    AssociationMetric.mi => c.mi,
+    AssociationMetric.mi3 => c.mi3,
+    AssociationMetric.tScore => c.tScore,
+    AssociationMetric.logLikelihood => c.logLikelihood,
+  };
+
+  final nodes = <String>[root];
+  final nodeDepth = <String, int>{root: 0};
+  final edges = <CollocationEdge>[];
+  final seenEdges = <String>{};
+  final maxDepth = depth.clamp(1, 2);
+
+  var frontier = <String>[root];
+  for (var hop = 1; hop <= maxDepth; hop++) {
+    final nextFrontier = <String>[];
+    final cap = hop == 1 ? maxNeighbors : math.max(3, maxNeighbors ~/ 2);
+    for (final src in frontier) {
+      final collocates = collocationsFor(
+        packs,
+        queryFor(src),
+        window: window,
+        sortBy: metric,
+        minFreq: minFreq,
+        limit: cap + 2,
+      );
+      var added = 0;
+      for (final c in collocates) {
+        if (c.word.toLowerCase() == src.toLowerCase()) continue;
+        final pairKey = src.compareTo(c.word) <= 0 ? '$src\u0000${c.word}' : '${c.word}\u0000$src';
+        if (!seenEdges.add(pairKey)) continue;
+        if (!nodeDepth.containsKey(c.word)) {
+          nodeDepth[c.word] = hop;
+          nodes.add(c.word);
+          nextFrontier.add(c.word);
+        }
+        edges.add((
+          source: src,
+          target: c.word,
+          cooccurrence: c.cooccurrence,
+          score: metricVal(c),
+          hop: hop,
+        ));
+        added++;
+        if (added >= cap) break;
+      }
+    }
+    frontier = nextFrontier;
+  }
+
+  return CollocationNetwork(
+    seed: root,
+    metric: metric,
+    nodes: nodes,
+    nodeDepth: nodeDepth,
+    edges: edges,
+  );
+}

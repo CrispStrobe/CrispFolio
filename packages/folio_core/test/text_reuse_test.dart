@@ -81,4 +81,33 @@ void main() {
     expect(decoded.shingleSize, 4);
     expect(decoded.minAlignedTokens, 5);
   });
+
+  test(
+    'semanticParaphraseMatches detects cosine parallels and exportReuseCsv formats CSV (DH-18)',
+    () {
+      final src = _pack('p.src', const [('1', 'initium sapientiae timor domini')]);
+      final tgt = _pack('p.tgt', const [
+        ('1', 'principium scientiae reverentia dei'),
+        ('2', 'alia sententia prorsus'),
+      ]);
+      final matches = semanticParaphraseMatches(
+        src,
+        tgt,
+        const [
+          [1.0, 0.0, 0.0],
+        ],
+        const [
+          [0.95, 0.31, 0.0],
+          [0.0, 0.0, 1.0],
+        ],
+        minCosine: 0.80,
+      );
+      expect(matches, hasLength(1));
+      expect(matches.single.tier, 'paraphrase');
+      expect(matches.single.targetRef, '1');
+      final csv = exportReuseCsv(matches);
+      expect(csv, contains('source_id,source_ref,target_id,target_ref,tier'));
+      expect(csv, contains('p.src,1,p.tgt,1,paraphrase'));
+    },
+  );
 }

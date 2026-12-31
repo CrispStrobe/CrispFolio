@@ -583,3 +583,106 @@ List<ReuseCluster> clusterReuses(List<ReuseMatch> matches) {
       ),
   ];
 }
+
+/// Exports [matches] as RFC-4180 CSV suitable for spreadsheet or Gephi/R import (DH-18).
+String exportReuseCsv(List<ReuseMatch> matches) {
+  String cell(String s) {
+    if (s.contains(',') || s.contains('"') || s.contains('\n') || s.contains('\r')) {
+      return '"${s.replaceAll('"', '""')}"';
+    }
+    return s;
+  }
+
+  final out = StringBuffer()
+    ..writeln(
+      'source_id,source_ref,target_id,target_ref,tier,score,identity,aligned_tokens,source_text,target_text',
+    );
+  for (final m in matches) {
+    out.writeln(
+      [
+        cell(m.sourceId),
+        cell(m.sourceRef),
+        cell(m.targetId),
+        cell(m.targetRef),
+        cell(m.tier),
+        m.score.toStringAsFixed(3),
+        m.identity.toStringAsFixed(3),
+        '${m.alignedTokens}',
+        cell(m.sourceText),
+        cell(m.targetText),
+      ].join(','),
+    );
+  }
+  return out.toString();
+}
+
+/// Finds unnamed conceptual parallels / paraphrases between passages of [source]
+/// and [target] given per-passage embedding vectors ([sourceVectors], [targetVectors])
+/// using cosine similarity, returning `tier: 'paraphrase'` [ReuseMatch] items
+/// compatible with [clusterReuses] and `addFontiumAnnotation` (DH-18).
+List<ReuseMatch> semanticParaphraseMatches(
+  Pack source,
+  Pack target,
+  List<List<double>> sourceVectors,
+  List<List<double>> targetVectors, {
+  double minCosine = 0.72,
+  int limit = 50,
+}) {
+  final nSrc = math.min(source.passageCount, sourceVectors.length);
+  final nTgt = math.min(target.passageCount, targetVectors.length);
+  if (nSrc == 0 || nTgt == 0) return const [];
+
+  double norm(List<double> v) {
+    var s = 0.0;
+    for (final x in v) {
+      s += x * x;
+    }
+    return math.sqrt(s);
+  }
+
+  final srcNorms = [for (var i = 0; i < nSrc; i++) norm(sourceVectors[i])];
+  final tgtNorms = [for (var j = 0; j < nTgt; j++) norm(targetVectors[j])];
+  final out = <ReuseMatch>[];
+
+  for (var i = 0; i < nSrc; i++) {
+    final na = srcNorms[i];
+    if (na == 0) continue;
+    final va = sourceVectors[i];
+    for (var j = 0; j < nTgt; j++) {
+      final nb = tgtNorms[j];
+      if (nb == 0) continue;
+      final vb = targetVectors[j];
+      final dims = math.min(va.length, vb.length);
+      if (dims == 0) continue;
+      var dot = 0.0;
+      for (var d = 0; d < dims; d++) {
+        dot += va[d] * vb[d];
+      }
+      final cos = dot / (na * nb);
+      if (cos < minCosine) continue;
+      final sStart = source.start(i), sEnd = source.end(i);
+      final tStart = target.start(j), tEnd = target.end(j);
+      out.add(
+        ReuseMatch(
+          sourceId: source.info.id,
+          targetId: target.info.id,
+          sourceStart: sStart,
+          sourceEnd: sEnd,
+          targetStart: tStart,
+          targetEnd: tEnd,
+          sourceRef: source.refs[i],
+          targetRef: target.refs[j],
+          sourceText: source.passageText(i),
+          targetText: target.passageText(j),
+          score: cos * 10.0,
+          identity: cos.clamp(0.0, 1.0),
+          tier: 'paraphrase',
+          alignedTokens: math.min(sEnd - sStart, tEnd - tStart),
+        ),
+      );
+    }
+  }
+
+  out.sort((a, b) => b.score.compareTo(a.score));
+  return out.take(limit).toList();
+}
