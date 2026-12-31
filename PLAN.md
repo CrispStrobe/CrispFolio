@@ -32,10 +32,23 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 - [ ] Check public releases for a Georges TextGrid object with reuse terms or an unambiguous UZH licence and documented transcription source.
 - [ ] Extend the 22-entry Georges 1843 sample across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
-- [ ] Import Open Scriptures HebrewStrong and Abbott-Smith TEI as distinct dictionaries. Verify language, Strong numbers and lookup after a restart.
+### Machine-readable dictionaries
+
+- [ ] Verify and import Sefaria’s public-domain London 1903 Jastrow. Preserve Hebrew and Aramaic headwords, variants, homographs, rabbinic citations and edition attribution. Check full export coverage against the edition.
+- [ ] Build separate packs for Abbott-Smith TEI and Open Scriptures HebrewStrong. Test Greek accents, Hebrew pointing, Aramaic, Strong numbers, cross-references and reader lookup after restart. Check source hashes, import counts and licences before publishing.
+- [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings. Import the keyed CC0 Elyot 1538 TEI with historical spellings intact.
+- [ ] Evaluate Arabic WordNet 4.0 as an optional Modern Standard Arabic semantic index. Check AI-translated senses against independent examples and preserve upstream notices and edition boundaries.
 - [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.
+- [ ] Keep Klein, the digital Steingass Persian edition and share-alike dictionaries out of the permissive catalogue pending edition-specific review. Use separate opt-in assets where redistribution is established.
+
+### Scan extraction and cross-language study
+
+- [ ] Prioritize the two Marburg Pape volumes and both 1887 Arabic–German Wahrmund parts. Locate column boundaries, segment Greek, Arabic and Fraktur, and measure headword and sense accuracy against independent samples.
 - [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.
-- [ ] Compare mixed-script transcription on Pape, Sen, Steingass and Wahrmund and check remaining volumes. Seek a documented Persian–German source.
+- [ ] Apply the scan workflow to Sen 1841 Persian–English, Steingass 1884 Arabic–English and Ingerslev Latin–German. Verify complete volume sets and seek a documented Persian–German source.
+- [ ] Find edition-level reuse evidence for Gesenius, Fürst, Schleusner, Sophocles, Suicer, Du Cange, Forcellini, Freytag, Kazimirski, Vullers, comprehensive Steingass, Payne Smith, Brockelmann and Castell. Record each witness, language direction and licence in the source audit.
+- [ ] Add stable edition, entry and sense IDs, morphology, source-page links and citation anchors. Evaluate CrispNLP and CrispEmbed sense ranking separately from reviewed equivalences.
+- [ ] Test a Genesis 1:1 study path from creavit to creo, ברא and ἐποίησεν. Preserve surface forms, lemmas, chosen editions, alignment methods and passage evidence. Check each link against its verse and avoid automatic transitive glosses.
 
 ## Shared CrispNLP analysis for reading and writing
 
