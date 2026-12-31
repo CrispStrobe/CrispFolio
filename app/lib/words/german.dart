@@ -2303,4 +2303,5 @@ const german = {
   '{0} primary citations': '{0} Primärbelege',
   'Automatic': 'Automatisch',
   'Cross-edition concordance': 'Editionsübergreifende Konkordanz',
+  'Septuagint / Masoretic structure': 'Septuaginta-/Masora-Aufbau',
 };

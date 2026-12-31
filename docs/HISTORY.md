@@ -4,6 +4,18 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **BIB-10 / MED-33 / EVD-03 CLI/MCP + reader UI wiring and `crisp_language` format CI fix.**
+  - Formatted all 11 unformatted Dart files in `packages/crisp_language/` to restore green
+    `dart format --output=none --set-exit-if-changed -l 100 .` on `main`.
+  - Wired `lxx` / `septuagint_correspondences` (`BIB-10`), `dependence` / `search_dependence`
+    (`MED-33`), and `marks-evidence` / `diacritic_evidence` (`EVD-03`) into
+    [`study_commands.dart`](../packages/folio_tools/lib/src/commands/study_commands.dart)
+    (tested in [`tools_test.dart`](../packages/folio_tools/test/tools_test.dart)).
+  - Surfaced the `BIB-10` MT ↔ LXX structural divergence card in
+    [`passage_details.dart`](../app/lib/parts/details/passage_details.dart) with German/French
+    translations and widget tests in
+    [`scholarly_ui_wiring_test.dart`](../app/test/scholarly_ui_wiring_test.dart).
+
 - Enabled both Ancient Greek CrispNLP models in the browser model catalogue, passage picker and analysis worker. Added [Luke 24:32 worker checks](../tool/check_greek_worker.mjs) for both downloads.
 - Measured the Georges predictor on [42 Clementine passages](../tool/GEORGES.md#real-passage-checks). Three of 24 singly labelled targets received correct suggestions, all for *creo*. The other 21 received none. Kept the existing scope and threshold.
 - Added [Abbott-Smith and HebrewStrong downloads](LEXICON_SOURCES.md#installing-the-two-biblical-dictionaries). Verified all 5,896 Greek and 8,674 Hebrew and Aramaic articles through import and reopening, plus word and Strong number lookups and first-tap reader tests.

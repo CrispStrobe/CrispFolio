@@ -532,4 +532,72 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'BIB-10: PassageDetails surfaces MT ↔ LXX structural divergence notice on divergent biblical refs only',
+    (tester) async {
+      final mt = PackBuilder(
+        PackInfo(
+          id: 'mt-ui',
+          title: 'Hebrew Bible Fixture',
+          language: 'he',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'MT Fixture',
+          source: 'fixture',
+          references: 'bible',
+          numbering: 'original',
+        ),
+      );
+      mt
+        ..passage('GEN.1.1')
+        ..token('בְּרֵאשִׁית', after: ' ')
+        ..token('בָּרָא')
+        ..passage('JER.46.1')
+        ..token('אֲשֶׁר', after: ' ')
+        ..token('הָיָה');
+
+      final shelf = await shelfWith([ImportResult(mt)]);
+      addTearDown(shelf.dispose);
+      final pack = await shelf.open('mt-ui');
+
+      // Non-divergent GEN.1.1 shows no LXX structural divergence banner
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('bib10-gen'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 0), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('lxx-divergence-banner')), findsNothing);
+
+      // Divergent JER.46.1 surfaces the MT ↔ LXX structural divergence banner
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            key: const ValueKey('bib10-jer'),
+            home: Scaffold(
+              body: DetailView(detail: Detail.passage(pack, 1), onSearch: (_) {}),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+      final compareTab = find.text('Compare');
+      if (compareTab.evaluate().isNotEmpty &&
+          find.byKey(const ValueKey('lxx-divergence-banner')).evaluate().isEmpty) {
+        await tester.ensureVisible(compareTab.first);
+        await tester.tap(compareTab.first);
+        await tester.pumpAndSettle();
+      }
+      expect(find.byKey(const ValueKey('lxx-divergence-banner')), findsOneWidget);
+      expect(find.textContaining('MT JER 46–51 ↔ LXX JER 25:14–31:44'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
