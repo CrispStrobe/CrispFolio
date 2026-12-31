@@ -4,7 +4,7 @@ import 'dart:typed_data';
 
 import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_import/folio_import.dart' show FilledDocx, fillDocx;
+import 'package:folio_import/folio_import.dart' show FilledDocx, exportTextFabric, fillDocx;
 import 'package:xml/xml.dart';
 
 import 'columns.dart';
@@ -29,6 +29,7 @@ const exportFormats = {
   'tmx': ('Translation memory (TMX)', 'tmx'),
   'tei': ('TEI XML (dictionaries: TEI Lex-0)', 'xml'),
   'tei-ms': ('TEI XML (diplomatic manuscript)', 'xml'),
+  'tf': ('Text-Fabric corpus (.tf ZIP archive)', 'zip'),
 };
 
 /// A stretch of text, and the note that stands after it.
@@ -304,8 +305,20 @@ Uint8List exportText(
       ),
     ),
     'tei-ms' => utf8.encode(exportManuscriptTei(pack, passages: passages)),
+    'tf' => _exportTfZip(pack),
     _ => throw UserError('Unknown format "$format". There are ${exportFormats.keys.join(', ')}'),
   };
+}
+
+Uint8List _exportTfZip(Pack pack) {
+  final files = exportTextFabric(pack);
+  final archive = Archive();
+  final names = files.keys.toList()..sort();
+  for (final name in names) {
+    final bytes = utf8.encode(files[name]!);
+    archive.addFile(ArchiveFile(name, bytes.length, bytes));
+  }
+  return Uint8List.fromList(ZipEncoder().encode(archive));
 }
 
 /// Writes [translation] into the Word document that [pack] was imported from,

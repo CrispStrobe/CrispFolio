@@ -1,0 +1,230 @@
+import 'dart:convert';
+
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:test/test.dart';
+
+Pack _buildBhsaPack({String id = 'bhsa-demo', String source = 'https://example.org/bhsa'}) {
+  final pb = PackBuilder(
+    PackInfo(
+      id: id,
+      title: 'Genesis BHSA Sample',
+      language: 'hbo',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test Corpus',
+      source: source,
+    ),
+  );
+  pb.passage('GEN.1.1');
+  final w = ['בְּ', 'רֵאשִׁית', 'בָּרָא', 'אֱלֹהִים', 'אֵת', 'הַ', 'שָּׁמַיִם'];
+  final lem = ['ב', 'ראשית', 'ברא', 'אלהים', 'את', 'ה', 'שמים'];
+  final sp = ['prep', 'subs', 'verb', 'subs', 'prep', 'art', 'subs'];
+  for (var i = 0; i < w.length; i++) {
+    pb.token(w[i], after: i == 0 || i == 5 ? '' : ' ', layers: {'lemma': lem[i], 'sp': sp[i]});
+  }
+  pb.passage('GEN.1.2');
+  pb.token('וְ', after: '', layers: {'lemma': 'ו', 'sp': 'conj'});
+  pb.token('הָ', after: '', layers: {'lemma': 'ה', 'sp': 'art'});
+  pb.token('אָרֶץ', after: ' ', layers: {'lemma': 'ארץ', 'sp': 'subs'});
+
+  final gb = CorpusGraphBuilder(slotCount: pb.tokenCount, slotType: 'word');
+  final v1 = gb.addContiguousNode('verse', 0, 7);
+  final v2 = gb.addContiguousNode('verse', 7, 10);
+  gb.setIntNodeFeature('verse_no', v1, 1);
+  gb.setIntNodeFeature('verse_no', v2, 2);
+
+  final c1 = gb.addContiguousNode('clause', 2, 9);
+  gb.setNodeFeature('typ', c1, 'WayX', description: 'ETCBC clause type');
+  final c2 = gb.addNode('clause', [0, 1, 4, 5, 6]);
+  gb.setNodeFeature('typ', c2, 'NmCl');
+  gb.addEdge('mother', c1, c2, description: 'Clause mother');
+  gb.addEdge('dep', 3, 2, value: 'subj');
+  gb.writeTo(pb);
+  return Pack.open(pb.build());
+}
+
+Future<Json> _rpc(McpServer server, String method, [Json params = const {}]) async {
+  final line = await server.handle(
+    jsonEncode({'jsonrpc': '2.0', 'id': 1, 'method': method, 'params': params}),
+  );
+  return jsonDecode(line!) as Json;
+}
+
+void main() {
+  group('MCP Graph Server, Offline Profiler & Doc4CF (GRAPH-05, 06, 07)', () {
+    late Pack pack;
+    late McpServer server;
+
+    setUpAll(() {
+      pack = _buildBhsaPack();
+      server = McpServer(MemoryLibrary([pack]));
+    });
+
+    test('MCP initialize announces tools, resources, and prompts', () async {
+      final res = await _rpc(server, 'initialize', {'protocolVersion': '2025-11-25'});
+      final caps = (res['result']! as Json)['capabilities']! as Json;
+      expect(caps.keys, containsAll(['tools', 'resources', 'prompts']));
+
+      final rList = await _rpc(server, 'resources/list');
+      final uris = [
+        for (final r in ((rList['result']! as Json)['resources']! as List).cast<Json>()) r['uri'],
+      ];
+      expect(
+        uris,
+        containsAll(['folio://corpus/bhsa-demo/schema', 'folio://corpus/bhsa-demo/docs']),
+      );
+
+      final rSchema = await _rpc(server, 'resources/read', {
+        'uri': 'folio://corpus/bhsa-demo/schema',
+      });
+      final schemaText =
+          (((rSchema['result']! as Json)['contents']! as List).first as Json)['text']! as String;
+      final schemaJson = jsonDecode(schemaText) as Json;
+      expect((schemaJson['summary']! as Json)['slotCount'], 10);
+
+      final rDocs = await _rpc(server, 'resources/read', {'uri': 'folio://corpus/bhsa-demo/docs'});
+      final docsText =
+          (((rDocs['result']! as Json)['contents']! as List).first as Json)['text']! as String;
+      expect(docsText, contains('overlaps_crossing'));
+      expect(docsText, contains('wayyiqtol clause with explicit subject'));
+
+      final rFeat = await _rpc(server, 'resources/read', {
+        'uri': 'folio://corpus/bhsa-demo/features/typ',
+      });
+      final featText =
+          (((rFeat['result']! as Json)['contents']! as List).first as Json)['text']! as String;
+      expect(featText, contains('WayX'));
+
+      final pList = await _rpc(server, 'prompts/list');
+      expect(((pList['result']! as Json)['prompts']! as List), hasLength(2));
+      final pGet = await _rpc(server, 'prompts/get', {
+        'name': 'explore_corpus',
+        'arguments': {'text': 'bhsa-demo', 'question': 'Find clauses crossing verse boundaries'},
+      });
+      final msg =
+          ((((pGet['result']! as Json)['messages']! as List).first as Json)['content']!
+                  as Json)['text']!
+              as String;
+      expect(msg, contains('describe_corpus'));
+    });
+
+    test(
+      'MCP graph tools execute describe, list, values, search, inspect, traverse, aggregate',
+      () async {
+        Future<Json> call(String tool, Json args) async {
+          final r = await _rpc(server, 'tools/call', {'name': tool, 'arguments': args});
+          return (r['result']! as Json)['structuredContent']! as Json;
+        }
+
+        final described = await call('describe_corpus', {'text': 'bhsa-demo'});
+        expect((described['summary']! as Json)['nodeTypeCount'], 3); // word, verse, clause
+
+        final feats = await call('list_features', {'text': 'bhsa-demo', 'kind': 'edge'});
+        final edgeNames = [for (final e in (feats['features']! as List).cast<Json>()) e['name']];
+        expect(edgeNames, containsAll(['mother', 'dep']));
+
+        final vals = await call('feature_values', {'text': 'bhsa-demo', 'feature': 'typ'});
+        expect(vals['distinctCount'], 2);
+
+        // Structural crossing-boundary search (count_only + full results)
+        const q = 'v:verse verse_no=1\nc:clause\nc <> v';
+        final counted = await call('search_graph', {
+          'text': 'bhsa-demo',
+          'query': q,
+          'count_only': 'yes',
+        });
+        expect(counted['totalMatches'], 1);
+
+        final found = await call('search_graph', {'text': 'bhsa-demo', 'query': q});
+        final match = ((found['matches']! as List).first as Json);
+        final clauseId = (match['aliases']! as Json)['c']! as int;
+
+        final inspected = await call('inspect_node', {'text': 'bhsa-demo', 'node': clauseId});
+        expect(((inspected['node']! as Json)['features']! as Json)['typ'], 'WayX');
+
+        final trav = await call('traverse_graph', {
+          'text': 'bhsa-demo',
+          'node': clauseId,
+          'relation': 'mother',
+          'direction': 'out',
+        });
+        expect(trav['count'], 1);
+
+        final agg = await call('aggregate_graph', {
+          'text': 'bhsa-demo',
+          'query': 'c:clause\n  w:word',
+          'group_by': 'typ',
+          'cross_by': 'sp',
+          'node_index': 0,
+          'cross_node_index': 1,
+        });
+        expect(agg['totalMatches'], 12); // 7 slots in c1 + 5 slots in c2
+        expect(((agg['matrix']! as Json)['WayX']! as Json)['verb'], 1);
+      },
+    );
+
+    test(
+      'Doc4CF verifies LLM query recipes, rejects hallucinated ones, and blocks no-AI sources',
+      () async {
+        final doc = await generateCorpusDoc(
+          pack,
+          modelLabel: 'mock-llm',
+          llmCall: (sys, user) async => jsonEncode({
+            'overview': 'A 10-word Biblical Hebrew sample with overlapping verses and clauses.',
+            'featureExplanations': {'typ': 'Clause syntactic classification (WayX, NmCl).'},
+            'disambiguationNotes': ['WayX clauses can cross verse boundaries in this sample.'],
+            'queryRecipes': [
+              {'title': 'Clauses with a verb', 'query': 'clause\n  word sp=verb'},
+              {'title': 'Hallucinated bogus feature query', 'query': 'clause bogus_tag=xyz'},
+            ],
+          }),
+        );
+
+        expect(doc.aiGenerated, isTrue);
+        expect(doc.aiRecipes.where((r) => r.verified), hasLength(1));
+        expect(doc.aiRecipes.where((r) => r.verified).single.hitCount, 1);
+        expect(doc.rejectedRecipes, hasLength(1));
+        expect(doc.rejectedRecipes.single.error, contains('Unknown feature "bogus_tag"'));
+        final md = doc.toMarkdown();
+        expect(md, contains(aiUnreviewedProvenance));
+        expect(md, contains('Rejected Candidate Queries'));
+
+        // Enforce BUD-01 / SuttaCentral no-AI-use restriction.
+        final scPack = _buildBhsaPack(
+          id: 'suttacentral-mn1',
+          source: 'https://github.com/suttacentral/bilara-data',
+        );
+        expect(
+          () => generateCorpusDoc(scPack, llmCall: (_, _) async => '{}'),
+          throwsA(
+            isA<UserError>().having(
+              (e) => e.message,
+              'message',
+              contains('prohibit generative-AI'),
+            ),
+          ),
+        );
+      },
+    );
+
+    test('ZIP .tf export and import round-trips through folio_tools', () {
+      final zipBytes = exportText(pack, 'tf');
+      final reimported = importTextFabricZip(
+        zipBytes,
+        PackInfo(
+          id: 'bhsa-zip-rt',
+          title: 'Reimported',
+          language: 'hbo',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      final p2 = Pack.open(reimported.pack.build());
+      final g2 = CorpusGraph.of(p2);
+      expect(g2.slotCount, 10);
+      expect(g2.nodesWithFeature('typ', 'WayX', type: 'clause'), hasLength(1));
+      expect(g2.edgesIn('dep', 2).single.value, 'subj');
+    });
+  });
+}
