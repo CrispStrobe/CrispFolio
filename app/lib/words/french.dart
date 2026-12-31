@@ -1540,6 +1540,10 @@ const french = {
   'Cosine margin · {0}': 'Écart des cosinus · {0}',
   'Check the local Georges citation index and Latin BERT helper.':
       'Vérifiez l’index local des citations de Georges et le service Latin BERT.',
+  'Sentence dictionary': 'Dictionnaire de la phrase',
+  'Default glosses': 'Gloses par défaut',
+  'Could not open the selected dictionary.': 'Impossible d’ouvrir le dictionnaire choisi.',
+  'Look up {0} in {1}': 'Chercher {0} dans {1}',
   'Show long vowels': 'Afficher les voyelles longues',
   'Study this sentence': 'Étudier cette phrase',
   'Previous sentence': 'Phrase précédente',

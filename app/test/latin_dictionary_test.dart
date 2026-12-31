@@ -8,6 +8,8 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
+import 'package:folio_tools/folio_tools.dart' show latinDictionaryArticles;
+
 import 'support.dart';
 
 // Browser widget tests do not serve the application bundle. Only substitute
@@ -45,6 +47,14 @@ void main() {
     final pack = await shelf.open('georges-1843-sample');
     expect(pack.info.references, 'lexicon');
     expect(pack.info.source, 'https://doi.org/10.3931/e-rara-102286');
+    if (!kIsWeb || const String.fromEnvironment('GEORGES_SAMPLE_BASE64').isNotEmpty) {
+      final entries = latinDictionaryArticles(pack, ['creo', 'Creo']);
+      expect(entries.map((e) => e.head), containsAll(['crĕo', 'Crĕo od. Crĕon']));
+      final verb = entries.singleWhere((e) => e.head == 'crĕo');
+      expect(verb.lines.where((l) => l.definition), hasLength(4));
+      expect(verb.lines.last.definition, isFalse);
+      expect(verb.lines.last.text, contains('Sp. 989'));
+    }
     expect(find.text('Georges (de)'), findsOneWidget);
     expect(find.textContaining('hervorbringen, erschaffen', findRichText: true), findsWidgets);
   });

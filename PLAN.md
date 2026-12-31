@@ -19,8 +19,6 @@ Active, scoped work ahead for CrispFolio.
 
 ## Georges contextual German readings
 
-- [ ] Bring installed Georges and private Latin dictionary senses into sentence study without requiring a helper. Preserve explicit TEI definitions and provenance. Let readers pick a source, then a meaning per occurrence, with no automatic choice for unresolved entries. Test native, browser, real TEI and the optional model path.
-
 - [ ] Review the [171 newly supported lemma and word-class pairs](tool/GEORGES.md#additional-latin-spans-and-a-second-sample) against ETH page images. Keep both the unverified OCR and the second scan sample outside the default model until validated.
 - [ ] Independently collate the [German excerpts and citation records](tool/GEORGES.md) against the scans. Check proposed links to Lewis & Short by sense and citation.
 - [ ] Measure contextual German suggestions and abstentions on unseen passages before expanding the default selection.

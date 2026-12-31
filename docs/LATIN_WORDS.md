@@ -8,6 +8,23 @@ the same offline stem index. A suggestion can also supply a fallback key
 for the installed dictionaries. The reader keeps the edition, search text,
 learning data and supplied grammatical analyses intact.
 
+## Choosing a definition in a sentence
+
+Open **Study this sentence** and turn on **Glosses**. With an installed Latin
+lexicon, open **Default glosses**, choose the dictionary and tap the book
+beside a word. For *creavit*, the Georges 1843 excerpts show the four senses
+of *crĕo* separately from the article for *Crĕo od. Crĕon*. Tap a definition
+to use it for that occurrence. Undo returns it to automatic suggestions.
+Switching dictionaries keeps your choices while the passage stays open.
+Changing the grammatical reading clears that word’s choice.
+
+Lookup works offline. The optional model skips manually glossed targets.
+It can still receive the surrounding sentence when you request analysis.
+Edition glosses stay read-only. Reimport a private TEI dictionary to enable
+selection of marked definitions and translations. Older imports and plain
+text dictionaries still show articles. The bundled Georges excerpts cover
+selected entries only.
+
 ## Coverage and sources
 
 The offline index combines stem records with reusable inflection tables from
