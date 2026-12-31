@@ -842,6 +842,7 @@ const german = {
   'Stop': 'Anhalten',
 
   // Texts
+  'File formats': 'Dateiformate',
   'Open files': 'Dateien öffnen',
   'No texts installed yet.': 'Noch keine Texte installiert.',
   'Library': 'Bibliothek',
@@ -997,6 +998,7 @@ const german = {
   'and others': 'und andere',
   'Download all {0} books ({1})': 'Alle {0} Bücher herunterladen ({1})',
   'Update {0}': '{0} aktualisieren',
+  'Georges 1843 · Latin–German (selected entries)': 'Georges 1843 · Latein–Deutsch (Auswahl)',
   'Download {0}': '{0} herunterladen',
   '{0} more': 'Noch {0}',
   'Analysed by a program: {0}': 'Von einem Programm bestimmt: {0}',

@@ -837,6 +837,7 @@ const french = {
   'Stop': 'Arrêter',
 
   // Texts
+  'File formats': 'Formats de fichiers',
   'Open files': 'Ouvrir des fichiers',
   'No texts installed yet.': 'Aucun texte installé.',
   'Library': 'Bibliothèque',
@@ -992,6 +993,7 @@ const french = {
   'and others': 'et autres',
   'Download all {0} books ({1})': 'Télécharger les {0} livres ({1})',
   'Update {0}': 'Mettre à jour {0}',
+  'Georges 1843 · Latin–German (selected entries)': 'Georges 1843 · latin–allemand (extraits)',
   'Download {0}': 'Télécharger {0}',
   '{0} more': 'Encore {0}',
   'Analysed by a program: {0}': 'Analysé par un programme : {0}',

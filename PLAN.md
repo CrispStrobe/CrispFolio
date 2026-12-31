@@ -23,14 +23,13 @@ Active, scoped work ahead for CrispFolio.
 - [ ] Build a Georges-specific citation index in CrispNLP, evaluate on disjoint quotations and abstain when evidence is weak. Keep German definitions and sense IDs independent of Lewis & Short.
 - [ ] Align the two dictionaries using lemmas, morphology, shared quotations and multilingual definition embeddings. Record candidate links separately from reviewed links.
 - [ ] Offer opt-in local German suggestions, alternatives and confidence evidence in Folio and Office. Preserve manual choices and existing dictionary behavior. Exercise both clients and live models.
-- [ ] Recheck later electronic editions and document source decisions. Keep files with unresolved provenance out of distributed assets.
 
 ## Dictionary source work
 
 Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
-- [ ] Request the Georges object IDs and redistribution terms from TextGrid. Clarify the FDB transcription source and conflicting commercial-use terms with UZH before including either file.
-- [ ] Transcribe a stratified sample of Georges 1843 from both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
+- [ ] Check public releases for a Georges TextGrid object with reuse terms or an unambiguous UZH licence and documented transcription source.
+- [ ] Extend the 22-entry Georges 1843 sample across both ETH volumes. Measure headword recall, sense boundaries and citation accuracy against a second reading. Keep homographs, scan coordinates and corrections separate.
 - [ ] Import Open Scriptures HebrewStrong and Abbott-Smith TEI as distinct dictionaries. Verify language, Strong numbers and lookup after a restart.
 - [ ] Build an opt-in Tier B Elementary Lewis pack from the pinned Perseus XML. Retain the source credits, share-alike terms and correction workflow.
 - [ ] Extend the Hatch–Redpath sample across books and verb stems. Verify index keys against Greek columns and verse numbering before showing concordance links.

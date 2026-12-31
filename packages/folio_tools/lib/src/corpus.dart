@@ -149,10 +149,23 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     }
     archive = TarDecoder().decodeBytes(tar);
   }
+  // Keep the bundle name, omit indexes and other binary resources.
+  final bundle = RegExp(
+    r'^(.*\.dictionary)/Contents/(?:Resources/)?Body\.data$',
+    caseSensitive: false,
+  );
+  final bundles = <String>{};
+  for (final part in archive) {
+    final match = bundle.firstMatch(part.name);
+    if (match == null || !part.isFile || part.name.startsWith('__MACOSX/')) continue;
+    bundles.add(match[1]!);
+  }
   var total = 0;
   for (final part in archive) {
     final name = part.name.split('/').last;
     if (!part.isFile || name.startsWith('.') || part.name.startsWith('__MACOSX/')) continue;
+    final bundleName = bundle.firstMatch(part.name)?[1];
+    if (bundleName == null && bundles.any((b) => part.name.startsWith('$b/'))) continue;
     if (part.size > maxBytes - total) {
       throw UserError('${f.name} is too large to unpack');
     }
@@ -161,7 +174,7 @@ Iterable<UserFile> _parts(UserFile f, {int maxBytes = _maxArchiveBytes}) sync* {
     if (total > maxBytes) {
       throw UserError('${f.name} is too large to unpack');
     }
-    yield (name: part.name, bytes: Uint8List.fromList(content));
+    yield (name: bundleName ?? part.name, bytes: Uint8List.fromList(content));
   }
 }
 
@@ -199,6 +212,11 @@ bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
 /// The format of a file, by its content and its name.
 String formatOf(UserFile f) {
   if (_isFolioFile(f)) return 'folio';
+  final fileName = f.name.toLowerCase();
+  if (fileName.endsWith('.fdb')) return 'dictan';
+  if (fileName.endsWith('.dictionary') || fileName.split('/').last == 'body.data') {
+    return 'dictunifier';
+  }
   if (isSpreadsheetFile(f.bytes)) return _tableFormat(readText(f.name, f.bytes));
   if (_isZip(f.bytes)) {
     return _zipFormat(ZipDecoder().decodeBytes(f.bytes)) ??
@@ -362,6 +380,20 @@ class CorpusImport {
         );
       case 'tmx':
         parallel = readTmx(readText(file.name, file.bytes));
+      case 'dictan':
+        dictionary = true;
+        (make, about) = readDictan(file.bytes);
+      case 'dictunifier':
+        dictionary = true;
+        final pair = RegExp(
+          r'_(lat|la|de|grc|gr)-[a-z]+\.dictionary$',
+          caseSensitive: false,
+        ).firstMatch(short);
+        if (pair != null) {
+          final code = pair[1]!.toLowerCase();
+          about = {'language': code == 'gr' ? 'grc' : code};
+        }
+        make = (info) => importDictUnifier(file.bytes, info);
       case 'stardict' || 'sword':
         if (!_isZip(file.bytes)) throw UserError('Choose all files of ${file.name} together');
         final parts = {

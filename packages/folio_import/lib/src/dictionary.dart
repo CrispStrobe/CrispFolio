@@ -8,6 +8,8 @@ import 'package:html/parser.dart' as html;
 import 'package:xml/xml.dart';
 
 import 'csv_row.dart';
+import 'dictan.dart';
+import 'dictunifier.dart';
 import 'documents.dart' show About;
 import 'report.dart';
 
@@ -230,6 +232,31 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
   if (entries.isEmpty) throw const FormatException('No Arabic verb patterns');
   for (final MapEntry(key: root, value: patterns) in entries.entries) {
     out.add(root, patterns);
+  }
+  return out.result;
+}
+
+/// Local imports keep separate articles with matching headwords.
+(ImportResult Function(PackInfo), About) readDictan(Uint8List bytes) {
+  final db = Dictan(bytes);
+  ImportResult make(PackInfo info) {
+    final out = _Articles(info);
+    for (final (word, body) in db.articles()) {
+      out.add(word, _marked(body));
+    }
+    return out.result;
+  }
+
+  return (
+    make,
+    {if (db.title case final t?) 'title': t, if (db.language case final l?) 'language': l},
+  );
+}
+
+ImportResult importDictUnifier(Uint8List bytes, PackInfo info) {
+  final out = _Articles(info);
+  for (final (word, body) in dictUnifierArticles(bytes)) {
+    out.add(word, body.split('\n'));
   }
   return out.result;
 }

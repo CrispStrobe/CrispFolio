@@ -1,0 +1,348 @@
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+<teiHeader><fileDesc>
+<titleStmt><title>Georges 1843 · Lateinisch-deutsches Handwörterbuch (Auszüge)</title><author>Karl Ernst Georges</author></titleStmt>
+<editionStmt><edition>Leipzig 1843 · ETH-Bibliothek Zürich, Rar 45845 · Auszüge aus beiden Bänden</edition></editionStmt>
+<publicationStmt><publisher>CrispFolio</publisher><availability><licence target="https://creativecommons.org/publicdomain/mark/1.0/">Public Domain Mark 1.0</licence></availability></publicationStmt>
+<sourceDesc><bibl>Karl Ernst Georges, Lateinisch-deutsches Handwörterbuch, Leipzig 1843. ETH-Bibliothek Zürich, Rar 45845, e-rara. <ref target="https://doi.org/10.3931/e-rara-102286">https://doi.org/10.3931/e-rara-102286</ref></bibl></sourceDesc>
+</fileDesc><encodingDesc><editorialDecl><normalization><p>Ausgewählte Stellen. Die Stichwörter sind für die Suche normalisiert. Der Wortlaut der Auszüge folgt dem Druck mit aufgelösten Zeilentrennungen und vereinheitlichten Abständen. Die Nummerierung der Auszüge gilt für diese Auswahl.</p></normalization></editorialDecl></encodingDesc></teiHeader>
+<text xml:lang="la"><body>
+<entry xml:id="georges-1843.1.383.aqua" n="ăqua" facs="https://www.e-rara.ch/download/webcache/1000/28180101#xywh=117,275,398,813" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180101">
+  <form>
+    <orth xml:lang="la">aqua</orth>
+  </form>
+  <gramGrp>ae, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">Wasser in der allgemeinsten Bed. des Wortes</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">aqua pluvia, Cic., od. pluvialis, Ovid., od. coelestis, Hor., Regenwasser</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">viva, Fließwasser, Varr. L. L.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">aquae magnae, großes Wasser, Ueberschwemmung, Liv.</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 383</note>
+</entry>
+<entry xml:id="georges-1843.1.384.aquarius" n="ăquārĭus" facs="https://www.e-rara.ch/download/webcache/1000/28180101#xywh=509,905,395,179" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180101">
+  <form>
+    <orth xml:lang="la">aquarius</orth>
+  </form>
+  <gramGrp>a, um</gramGrp>
+  <sense>
+    <def xml:lang="de">zum Wasser gehörig</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">rota, Wasserrad, Cato</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">ein Wasserträger</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 384</note>
+</entry>
+<entry xml:id="georges-1843.1.775.coelestis" n="coelestis" facs="https://www.e-rara.ch/download/webcache/1000/28180297#xywh=110,752,400,282" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180297">
+  <form>
+    <orth xml:lang="la">coelestis</orth>
+  </form>
+  <gramGrp>e</gramGrp>
+  <sense>
+    <def xml:lang="de">zum Himmel gehörig, am Himmel befindlich, vom Himmel kommend</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">göttlich</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die Himmlischen, die Götter</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 775</note>
+</entry>
+<entry xml:id="georges-1843.1.776.caelum" n="coelum (caelum)" facs="https://www.e-rara.ch/download/webcache/1000/28180297#xywh=508,1245,398,157" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180297">
+  <form>
+    <orth xml:lang="la">caelum</orth>
+    <orth xml:lang="la" type="variant">coelum</orth>
+  </form>
+  <gramGrp>i, n.</gramGrp>
+  <sense>
+    <def xml:lang="de">der Himmel, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">de coelo tangi, vom Blitz getroffen werden, Cato, Liv. u. A.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">de coelo servare, Himmelszeichen beobachten, Cic.</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 776</note>
+</entry>
+<entry xml:id="georges-1843.1.989.crena" n="crena" facs="https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg#xywh=181,402,691,73" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404">
+  <form>
+    <orth xml:lang="la">crena</orth>
+  </form>
+  <gramGrp>ae, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">der Einschnitt, die Kerbe</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 989</note>
+</entry>
+<entry xml:id="georges-1843.1.989.3" n="crĕo" facs="https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg#xywh=180,475,700,745" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404">
+  <form>
+    <orth xml:lang="la">creo</orth>
+  </form>
+  <gramGrp>avi, atum, are</gramGrp>
+  <sense>
+    <def xml:lang="de">hervorbringen, erschaffen, genus humanum, fruges, Lucr.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">zeugen, gebären, is Aenean Silviam creat, Liv.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">erzeugen, bereiten, verursachen</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">erwählen</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 989</note>
+</entry>
+<entry xml:id="georges-1843.1.989.4" n="Crĕo od. Crĕon" facs="https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg#xywh=180,1220,695,245" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404">
+  <form>
+    <orth xml:lang="la">Creo</orth>
+    <orth xml:lang="la" type="variant">Creon</orth>
+  </form>
+  <gramGrp>tis, m.</gramGrp>
+  <sense>
+    <def xml:lang="de">König von Korinth, der seine Tochter Creusa dem Jason verlobte, Hor. Epod. 5, 64. Hyg. Fab. 25.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">Bruder der Jokaste, zu Theben</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 989</note>
+</entry>
+<entry xml:id="georges-1843.1.989.crepax" n="crĕpax" facs="https://www.e-rara.ch/i3f/v20/28180404/0,0,1000,1900/full/0/default.jpg#xywh=185,1465,680,75" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404">
+  <form>
+    <orth xml:lang="la">crepax</orth>
+  </form>
+  <gramGrp>ācis</gramGrp>
+  <sense>
+    <def xml:lang="de">rauschend, knarrend, Maecen. b. Sen. Ep. 114, 6.</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 989</note>
+</entry>
+<entry xml:id="georges-1843.1.1140.deus" n="dĕus" facs="https://www.e-rara.ch/download/webcache/1000/28180479#xywh=536,1010,392,402" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180479">
+  <form>
+    <orth xml:lang="la">deus</orth>
+  </form>
+  <gramGrp>i, m.</gramGrp>
+  <sense>
+    <def xml:lang="de">Gott, die Gottheit</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">dii bene vortant, Gott schenke sein Gedeihen! Plaut. u. Ter.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">dii te ament (als Begrüßungsformel), Gott grüße dich! Plaut.</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 1140</note>
+</entry>
+<entry xml:id="georges-1843.1.1157.Dido" n="1. Dīdo" facs="https://www.e-rara.ch/download/webcache/1000/28180488#xywh=94,980,391,74" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180488">
+  <form>
+    <orth xml:lang="la">Dido</orth>
+  </form>
+  <gramGrp>us od. ōnis, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">sonst Elisa od. Elissa gen., Tochter des tyrischen Königs Belus, Gemahlinn des Sichäus</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 1157</note>
+</entry>
+<entry xml:id="georges-1843.1.1157.dido" n="2. dīdo" facs="https://www.e-rara.ch/download/webcache/1000/28180488#xywh=94,1170,390,128" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180488">
+  <form>
+    <orth xml:lang="la">dido</orth>
+  </form>
+  <gramGrp>ĭdi, ĭtum, ĕre</gramGrp>
+  <sense>
+    <def xml:lang="de">auseinanderthun</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">vertheilen, Lucr. u. Hor.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">sich verbreiten, -ausbreiten</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 1157</note>
+</entry>
+<entry xml:id="georges-1843.1.1158.dies" n="dĭes" facs="https://www.e-rara.ch/download/webcache/1000/28180488#xywh=478,1174,393,151" corresp="https://www.e-rara.ch/i3f/v20/28179890/canvas/28180488">
+  <form>
+    <orth xml:lang="la">dies</orth>
+  </form>
+  <gramGrp>ēi, c.</gramGrp>
+  <sense>
+    <def xml:lang="de">der Tag</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">diem de die, Liv., od. diem ex die, Cic., einen Tag nach dem andern, Tag für Tag</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">in dies, von Tage zu Tage, täglich, Cic. u. Liv.</def>
+  </sense>
+  <note type="source">Georges 1843 · I, Sp. 1158</note>
+</entry>
+<entry xml:id="georges-1843.2.115.lutum.1" n="1. lūtum" facs="https://www.e-rara.ch/download/webcache/1000/28180979#xywh=126,1125,411,85" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28180979">
+  <form>
+    <orth xml:lang="la">lutum</orth>
+  </form>
+  <gramGrp>i, n.</gramGrp>
+  <sense>
+    <def xml:lang="de">ein Färbekraut, zum Gelbfärben, unser Wau, Gilbkraut (Reseda luteola, L.), Vitr. u. Plin.</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 115</note>
+</entry>
+<entry xml:id="georges-1843.2.115.lutum.2" n="2. lŭtum" facs="https://www.e-rara.ch/download/webcache/1000/28180979#xywh=129,1206,413,183" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28180979">
+  <form>
+    <orth xml:lang="la">lutum</orth>
+  </form>
+  <gramGrp>i, n.</gramGrp>
+  <sense>
+    <def xml:lang="de">die feuchte od. weiche Erde, der Koth, Cic. u. Hor.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">der Thon, Lehm, Tibull.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">der Staub, womit sich die Ringer bestreuten, Sen. Ep. 88, 5.</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 115</note>
+</entry>
+<entry xml:id="georges-1843.2.115.lux" n="lux" facs="https://www.e-rara.ch/download/webcache/1000/28180979#xywh=130,1428,410,112" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28180979">
+  <form>
+    <orth xml:lang="la">lux</orth>
+  </form>
+  <gramGrp>lūcis, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">das andämmernde Licht</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">das in der Natur verbreitete Licht, die ausgeströmte Lichtmasse, das Sonnenlicht, solis, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">lux aestiva, das Sommerlicht, Virg.</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 115</note>
+</entry>
+<entry xml:id="georges-1843.2.363.nox" n="nox" facs="https://www.e-rara.ch/download/webcache/1000/28181103#xywh=105,402,410,414" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181103">
+  <form>
+    <orth xml:lang="la">nox</orth>
+  </form>
+  <gramGrp>noctis, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">die Nacht, oft auch der Abend, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">ad multam noctem, bis tief in die Nacht, Caes.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die nächtliche Ruhe, der Schlaf</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die Dunkelheit, Finsterniß</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 363</note>
+</entry>
+<entry xml:id="georges-1843.2.364.nubes" n="nūbes" facs="https://www.e-rara.ch/download/webcache/1000/28181103#xywh=522,501,410,152" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181103">
+  <form>
+    <orth xml:lang="la">nubes</orth>
+  </form>
+  <gramGrp>is, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">die Wolke, Cic. u. Virg.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die Rauchwolke, Stat.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die Staubwolke, Virg.</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 364</note>
+</entry>
+<entry xml:id="georges-1843.2.792.principium" n="princĭpĭum" facs="https://www.e-rara.ch/download/webcache/1000/28181317#xywh=520,294,410,464" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181317">
+  <form>
+    <orth xml:lang="la">principium</orth>
+  </form>
+  <gramGrp>ii, n.</gramGrp>
+  <sense>
+    <def xml:lang="de">der Anfang, Ursprung</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">(in) principio, anfangs, zuerst, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">der Grund, die Grundlage, urbis, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">principia, der Hauptplatz im Lager</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 792</note>
+</entry>
+<entry xml:id="georges-1843.2.1514.terra" n="terra" facs="https://www.e-rara.ch/download/webcache/1000/28181678#xywh=461,953,424,393" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181678">
+  <form>
+    <orth xml:lang="la">terra</orth>
+  </form>
+  <gramGrp>ae, f.</gramGrp>
+  <sense>
+    <def xml:lang="de">die Erde, im Gegensatz des Himmels, des Meeres, der Luft</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">der Erdkörper, die Erde, das Land, der Erdboden</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">terrae motus, Erdbeben</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">die Erde = das Erdreich</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 1514</note>
+</entry>
+<entry xml:id="georges-1843.2.1730.verbero.1" n="1. verbĕro" facs="https://www.e-rara.ch/download/webcache/1000/28181786#xywh=465,278,416,276" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181786">
+  <form>
+    <orth xml:lang="la">verbero</orth>
+  </form>
+  <gramGrp>avi, atum, are</gramGrp>
+  <sense>
+    <def xml:lang="de">geißeln, schlagen, prügeln, peitschen, hauen</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">alqm virgis, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">züchtigen, plagen</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 1730</note>
+</entry>
+<entry xml:id="georges-1843.2.1730.verbero.2" n="2. verbĕro" facs="https://www.e-rara.ch/download/webcache/1000/28181786#xywh=464,561,420,72" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181786">
+  <form>
+    <orth xml:lang="la">verbero</orth>
+  </form>
+  <gramGrp>ōnis, m.</gramGrp>
+  <sense>
+    <def xml:lang="de">einer, der Schläge verdient, ein Schimpfwort, Galgenstrick, Schlingel, Plaut., Ter. u. Cic.</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 1730</note>
+</entry>
+<entry xml:id="georges-1843.2.1730.verbum" n="verbum" facs="https://www.e-rara.ch/download/webcache/1000/28181786#xywh=465,1003,418,312" corresp="https://www.e-rara.ch/i3f/v20/28180910/canvas/28181786">
+  <form>
+    <orth xml:lang="la">verbum</orth>
+  </form>
+  <gramGrp>i, n.</gramGrp>
+  <sense>
+    <def xml:lang="de">das Wort, im Plur. verba, die Worte, Ausdrücke, die Rede</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">commutare verba cum alqo, Wortwechsel haben, Ter.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">uno verbo, mit Einem Worte, kurz, Cic.</def>
+  </sense>
+  <sense>
+    <def xml:lang="de">ad verbum, wörtlich, aufs Wort, genau</def>
+  </sense>
+  <note type="source">Georges 1843 · II, Sp. 1730</note>
+</entry>
+</body></text></TEI>

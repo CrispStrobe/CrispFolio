@@ -21,6 +21,8 @@ const importFormats = {
   'page': 'PAGE XML (HTR)',
   'lector': 'Lector Markdown (OCR/HTR)',
   'stardict': 'Dictionary (StarDict)',
+  'dictan': 'Dictionary (Dictan .fdb)',
+  'dictunifier': 'Dictionary (DictUnifier Body.data)',
   'sword': 'SWORD module',
   'tustep': 'TUSTEP',
   'qac': 'Quranic Arabic Corpus (morphology 0.4)',
