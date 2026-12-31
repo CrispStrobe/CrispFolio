@@ -14,6 +14,7 @@ import '../data/shelf.dart';
 import '../parts/arabic_filter.dart';
 import '../parts/common.dart';
 import '../parts/catalogue_facets.dart';
+import '../parts/catalogue_chronology.dart';
 import '../parts/offers.dart';
 import '../parts/save_file.dart';
 import '../parts/status_bar.dart';
@@ -99,6 +100,15 @@ class _CollectionsPageState extends State<CollectionsPage> {
   bool _openingFacets = false;
   CatalogueSelections _facets = {};
   late CataloguePilotIndex _facetIndex;
+  late CatalogueAuthorChronology _chronology;
+  CatalogueDateSelection _dates = CatalogueDateSelection();
+
+  bool _matchesDates(PackInfo info) =>
+      !_dates.filters || _dates.matches(_chronology, _chronology.authorIdFor(info));
+
+  int _compareDates(PackInfo a, PackInfo b) =>
+      _dates.compare(_chronology, _chronology.authorIdFor(a), _chronology.authorIdFor(b));
+
   final _claimCache = <String, List<CatalogueFacetClaim>>{};
 
   List<CatalogueFacetClaim> _claims(PackInfo info) =>
@@ -114,6 +124,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     if (_restricted != restricted) {
       _restricted = restricted;
       _facetIndex = CataloguePilotIndex(forStore: restricted);
+      _chronology = CatalogueAuthorChronology(forStore: restricted);
       _claimCache.clear();
       _all = SourceIndexes.load(
         widget.collection == null ? collectionsHere : [widget.collection!],
@@ -156,7 +167,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _coverage != null ||
       _letter != null ||
       _licence != _LicenceFilter.all ||
-      _facets.isNotEmpty;
+      _facets.isNotEmpty ||
+      _dates.active;
 
   static bool _matchesLicence(Licence lic, _LicenceFilter filter) => switch (filter) {
     _LicenceFilter.all => lic.openCorpus,
@@ -485,6 +497,15 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   : '${tr('Catalogue facets')} (${_facets.length})',
             ),
           ),
+          TextButton.icon(
+            onPressed: _openDates,
+            icon: const Icon(Icons.date_range, size: 18),
+            label: Text(
+              _dates.active
+                  ? '${tr('Historical dates')} · ${historicalDateKindLabel(_dates.kind)}'
+                  : tr('Historical dates'),
+            ),
+          ),
           if (_hasFilters)
             TextButton(
               onPressed: () {
@@ -498,6 +519,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
                   _letter = null;
                   _licence = _LicenceFilter.all;
                   _facets.clear();
+                  _dates = CatalogueDateSelection();
                 });
               },
               child: Text(tr('Reset')),
@@ -524,7 +546,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
           !t.isScan && _collectionId == (t.collection?.id ?? _catalogueFilterId)) &&
       (_language == null || t.language.split('-').first == _language) &&
       (_coverage?.matches(t.language, t.id) ?? true) &&
-      _matchesLicence(t.licence, _licence);
+      _matchesLicence(t.licence, _licence) &&
+      (!_dates.filters || _matchesDates(t.info));
 
   /// Authors, and works if somebody looks for one: each leads one level down.
   Widget _authors(
@@ -556,7 +579,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         _collectionId != null ||
         _language != null ||
         _licence != _LicenceFilter.all ||
-        _facets.isNotEmpty;
+        _facets.isNotEmpty ||
+        _dates.filters;
     final authors = <AuthorGroup<CorpusText>>[], works = <CorpusWork>[];
     // Books and volumes that somebody looks for by their number: `Patrologia Latina, vol. 199`.
     final parts = <CorpusText>[];
@@ -604,6 +628,25 @@ class _CollectionsPageState extends State<CollectionsPage> {
           }
         }
       }
+    }
+    if (_dates.sorts) {
+      int compareNames(String a, String b) => _dates.compare(
+        _chronology,
+        _chronology.authorIdForName(a),
+        _chronology.authorIdForName(b),
+      );
+      authors.sort((a, b) {
+        final date = compareNames(a.author, b.author);
+        return date != 0 ? date : a.author.compareTo(b.author);
+      });
+      works.sort((a, b) {
+        final date = compareNames(a.author, b.author);
+        return date != 0 ? date : a.key.compareTo(b.key);
+      });
+      parts.sort((a, b) {
+        final date = _compareDates(a.info, b.info);
+        return date != 0 ? date : a.id.compareTo(b.id);
+      });
     }
     if (authors.isEmpty && works.isEmpty) {
       return Padding(
@@ -687,6 +730,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
         if (!_matchesQueryInfo(info, _query)) continue;
+        if (!_matchesDates(info)) continue;
         found.add((
           e,
           tr('Catalogue'),
@@ -704,8 +748,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
           if (!(_coverage?.matches(w.language, w.id) ?? true)) continue;
           final lic = Licence.parse(w.licence ?? c.licence);
           if (!_matchesLicence(lic, _licence)) continue;
+          final entry = c.entry(w);
+          if (_dates.filters && !_matchesDates(cachedEntryInfo(entry))) continue;
           found.add((
-            c.entry(w),
+            entry,
             widget.collection == null ? trMessage(c.title) : null,
             [?arabicMarkLabel(w.language, w.id, _coverage), ?w.description].join(' · '),
             w.group,
@@ -762,6 +808,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
       }
     }
+  }
+
+  Future<void> _openDates() async {
+    final selection = await showDialog<CatalogueDateSelection>(
+      context: context,
+      builder: (_) => CatalogueChronologyDialog(_dates),
+    );
+    if (mounted && selection != null) setState(() => _dates = selection);
   }
 
   Future<void> _openFacets(SourceIndexes indexes, List<CatalogueEntry> catEntries) async {
@@ -841,6 +895,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
             for (final row in base)
               if (_matchesFacets(row.$1.info())) row,
           ];
+
+    if (_dates.sorts) {
+      found.sort((a, b) {
+        final x = cachedEntryInfo(a.$1), y = cachedEntryInfo(b.$1);
+        final date = _compareDates(x, y);
+        return date != 0 ? date : x.id.compareTo(y.id);
+      });
+    }
 
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};

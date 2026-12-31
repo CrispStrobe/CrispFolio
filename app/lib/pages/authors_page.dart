@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../data/corpus.dart';
 import '../data/shelf.dart';
 import '../parts/catalogue_facets.dart';
+import '../parts/catalogue_chronology.dart';
 import '../parts/common.dart';
 import '../parts/offers.dart';
 import '../parts/status_bar.dart';
@@ -159,6 +160,10 @@ class _AuthorPageState extends State<AuthorPage> {
               if (entry.names.any((n) => queryKeys.any(n.contains))) entry.work,
           ];
     final authorRecord = lookupScholarlyAuthor(widget.author.author);
+    final chronology = CatalogueAuthorChronology(
+      forStore: storeBuild || (ShelfScope.maybeOf(context)?.forStore ?? false),
+    );
+    final dateClaims = chronology.claimsFor(chronology.authorIdForName(widget.author.author));
     return Scaffold(
       appBar: AppBar(title: Text(shownAuthor(widget.author.author))),
       bottomNavigationBar: const StatusBar(),
@@ -179,11 +184,12 @@ class _AuthorPageState extends State<AuthorPage> {
                           padding: const EdgeInsets.only(bottom: 12),
                           child: _ScholarlyAuthorityStrip(
                             canonicalId: authorRecord.id,
-                            floruit: authorRecord.floruit,
+                            floruit: dateClaims.isEmpty ? authorRecord.floruit : '',
                             variantsLabel: tr('Script variants'),
                             variants: authorRecord.scriptVariants,
                           ),
                         ),
+                      CatalogueAuthorDateEvidence(dateClaims),
                       if (works.length > 12)
                         TextField(
                           onChanged: (text) => setState(() => _query = text),
@@ -248,6 +254,8 @@ class _WorkPageState extends State<WorkPage> {
     _syncFutures(shelf);
     final workRecord = lookupScholarlyWork(work.title, author: work.author);
     final authorRecord = work.author.isEmpty ? null : lookupScholarlyAuthor(work.author);
+    final chronology = CatalogueAuthorChronology(forStore: storeBuild || shelf.forStore);
+    final dateClaims = chronology.claimsFor(chronology.authorIdForName(work.author));
     return PageFrame(
       title: work.shownTitle,
       children: [
@@ -259,7 +267,7 @@ class _WorkPageState extends State<WorkPage> {
             padding: const EdgeInsets.only(top: 8, bottom: 4),
             child: _ScholarlyAuthorityStrip(
               canonicalId: workRecord.id,
-              floruit: authorRecord?.floruit ?? '',
+              floruit: dateClaims.isEmpty ? authorRecord?.floruit ?? '' : '',
               variantsLabel: tr('Title variants'),
               variants: workRecord.titleVariants,
             ),
@@ -270,6 +278,7 @@ class _WorkPageState extends State<WorkPage> {
               child: _ReceptionLinksSection(workId: workRecord.id, links: links),
             ),
         ],
+        CatalogueAuthorDateEvidence(dateClaims),
         CatalogueFacetEvidence(
           catalogueEvidenceFor(
             work.variants
