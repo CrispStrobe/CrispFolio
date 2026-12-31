@@ -1,6 +1,6 @@
 {
-  "revision": "a7c78ea662db43b14bd00db9f385dd3a0be89656",
-  "parent": "a7c78ea662db43b14bd00db9f385dd3a0be89656",
+  "revision": "9ad4c34b7268bfb53f52dc4379e454a1f267017c",
+  "parent": "fa656ad8cb69a178239320b319401f6dee1cda99",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -14,6 +14,18 @@
     "lexicons/a/abbott-smith/metadata.json": {
       "bytes": 732,
       "sha256": "f70494dcc237a45a513c45b5b66de9eae183cd4431f81eadb3002708170879a4"
+    },
+    "lexicons/a/doederlein-synonymes/33197-0.txt": {
+      "bytes": 579151,
+      "sha256": "213e18ea524e5f79eedb39da338c4d2bcef43d9de57b566786709bb18f9b0054"
+    },
+    "lexicons/a/doederlein-synonymes/doederlein-1875.xml": {
+      "bytes": 2340495,
+      "sha256": "1d88a3e00318c3ebb55f5f5104900ed76bef42caf65799836cd232d9351b85d8"
+    },
+    "lexicons/a/doederlein-synonymes/metadata.json": {
+      "bytes": 1445,
+      "sha256": "1bc52f6d56266bb0bbcbf2d0fd7e632ed4e040e44f93e14d752639a95c7af826"
     },
     "lexicons/a/elyot-1538/A21313.xml": {
       "bytes": 4289921,

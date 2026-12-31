@@ -1075,6 +1075,31 @@
       "pack_sha256": "4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c",
       "catalogue_id": "ingerslev-de",
       "articles": 21169
+    },
+    {
+      "id": "doederlein-synonymes",
+      "direction": "la->en",
+      "format": "Project Gutenberg plain text (converted to TEI + folio pack)",
+      "source": "https://www.gutenberg.org/ebooks/33197",
+      "bytes_gzip": 579151,
+      "sha256": "213e18ea524e5f79eedb39da338c4d2bcef43d9de57b566786709bb18f9b0054",
+      "records": 1948,
+      "entries": 3535,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Ludwig von Doederlein, Döderlein’s Hand-book of Latin Synonymes, translated by H. H. Arnold (Andover 1875); Project Gutenberg eBook #33197, public domain in the USA. 1,948 source blocks (594 main articles + 1,354 redirects) expand to 3,535 synonym-headed entries, each pointing at its article; emphasis and Greek made plain text. Raw PG text and generated TEI mirrored at lexicons/a/doederlein-synonymes/; pack packs/doederlein-synonymes.folio.gz built by tool/doederlein_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "9ad4c34b7268bfb53f52dc4379e454a1f267017c",
+      "hf_path": "lexicons/a/doederlein-synonymes/33197-0.txt",
+      "hf_derived": [
+        "lexicons/a/doederlein-synonymes/doederlein-1875.xml"
+      ],
+      "pack_revision": "fa656ad8cb69a178239320b319401f6dee1cda99",
+      "pack_path": "packs/doederlein-synonymes.folio.gz",
+      "pack_bytes": 371101,
+      "pack_sha256": "fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470",
+      "catalogue_id": "doederlein-synonymes",
+      "articles": 3535
     }
   ],
   "held_or_unclear": [

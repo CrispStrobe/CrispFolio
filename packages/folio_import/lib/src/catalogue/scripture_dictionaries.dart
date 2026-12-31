@@ -15,6 +15,8 @@ const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
+const _doederleinPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -218,6 +220,37 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _doederleinSynonymes = CatalogueEntry.made(
+  0.4,
+  () => PackInfo(
+    id: 'doederlein-synonymes',
+    title: 'Döderlein’s Hand-book of Latin Synonymes',
+    author: 'Ludwig von Doederlein; translated by H. H. Arnold',
+    edition: 'Andover 1875 · Project Gutenberg #33197',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ludwig von Doederlein, Döderlein’s Hand-book of Latin Synonymes, '
+        'translated by Henry Hamilton Arnold, with an introduction by Samuel H. '
+        'Taylor (Andover: Warren F. Draper, 1875). Project Gutenberg eBook #33197; '
+        'public domain in the USA. Converted by CrispFolio; each synonym headword '
+        'points to its article.',
+    source: 'https://www.gutenberg.org/ebooks/33197',
+    revision:
+        'Project Gutenberg #33197; text SHA-256 '
+        '213e18ea524e5f79eedb39da338c4d2bcef43d9de57b566786709bb18f9b0054',
+    references: 'lexicon',
+    notes: const [
+      'Latin synonym distinctions in English; a usage and synonymy handbook, '
+          'not a translation dictionary for every Latin word.',
+      'Entries preserve the full article and include redirects; emphasis markup '
+          'and Greek remain plain Unicode text. Raw Project Gutenberg text is mirrored.',
+    ],
+  ),
+  madeAt: _doederleinPacks,
+  madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
 );
 
 final _ingerslevDe = CatalogueEntry.made(
