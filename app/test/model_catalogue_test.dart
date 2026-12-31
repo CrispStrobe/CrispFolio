@@ -116,6 +116,8 @@ void main() {
       BrowserModelRequirement.nativeHelper,
     );
     for (final id in [
+      'nlp-grc-v3',
+      'nlp-grc-v3-expanded',
       'nlp-la-v3',
       'nlp-la-v3-distilled',
       'nlp-ar-v3',

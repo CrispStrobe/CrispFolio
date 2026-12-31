@@ -423,6 +423,31 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('both Ancient Greek models can be selected in a browser', (tester) async {
+    final shelf = await shelfWith([], models: _ArabicBrowserModels());
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(body: PassageNlp.text('grc', () => 'καὶ εἶπαν πρὸς ἀλλήλους')),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Download CrispNLP'), findsOneWidget);
+    final first = shelf.passageModel('grc')!;
+    await tapVisible(tester, find.byTooltip('Choose analysis model'));
+    final items = find.byType(CheckedPopupMenuItem<CrispNlpModel>);
+    final options = tester.widgetList<CheckedPopupMenuItem<CrispNlpModel>>(items).toList();
+    expect(options.map((e) => e.value?.id), unorderedEquals(['nlp-grc-v3', 'nlp-grc-v3-expanded']));
+    expect(options.every((e) => e.enabled), isTrue);
+    expect(find.textContaining('Requires the CrispNLP helper'), findsNothing);
+    final other = options.indexWhere((e) => e.value != first);
+    await tapVisible(tester, items.at(other));
+    expect(shelf.passageModel('grc'), options[other].value);
+    expect(shelf.installedModels, isEmpty);
+  });
+
   testWidgets('Hebrew models remain discoverable only for compatible languages', (tester) async {
     final shelf = await shelfWith([], models: _ArabicBrowserModels());
     Future<void> open(String language) async {

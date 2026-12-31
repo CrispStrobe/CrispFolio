@@ -377,6 +377,12 @@ manifest, `CRISPNLP_AR_SHA256` to its lowercase digest and
 The full `crispnlp analyze` command retains its own options.
 
 
+## Ancient Greek in the browser
+
+Open [Luke 24:32](https://crispstrobe.github.io/CrispFolio/#/read/tcgnt,kjv/LUK.24.32) and select the verse number. Under **Choose analysis model**, select the original (6 MB) or expanded (7 MB) model. Press **Download CrispNLP v3** to install and run it. **Show word classes** runs an installed model. Open the information button next to the results for dependency labels, head indices and UTF-8 byte ranges.
+
+To check both models with Node 22 or later, stage the browser runtime with `python3 tool/web_crispnlp.py app/web/crispnlp`. Place the two pinned weights in a folder as `nlp-grc-v3.gguf` and `nlp-grc-v3-expanded.gguf`. Run `node tool/check_greek_worker.mjs FOLDER` to verify the checksums, Greek token offsets and dependency indices.
+
 ## Checking the Arabic browser worker
 
 From the repository root, stage the pinned runtime and use Node 22 or later with the [continued Arabic model](https://huggingface.co/cstr/CrispNLP-GGUF/blob/534282385c96b41eda3925255e86c92f7f6634fc/followup/ar_v3_continued-q8_0.gguf).

@@ -10,6 +10,8 @@ enum BrowserModelRequirement { nativeHelper, translationConversion, extraWorkers
 BrowserModelRequirement? browserModelRequirement(LocalModel model, int workers) {
   if (model is CrispNlpModel &&
       const {
+        'nlp-grc-v3',
+        'nlp-grc-v3-expanded',
         'nlp-la-v3',
         'nlp-la-v3-distilled',
         'nlp-ar-v3',
