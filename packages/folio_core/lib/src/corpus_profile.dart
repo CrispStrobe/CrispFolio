@@ -213,14 +213,14 @@ class CorpusProfile {
         );
         continue;
       }
-      var minS = 1 << 30;
+      int? minS;
       var maxS = 0;
       var discont = 0;
       final lens = <int>[];
       final samples = <Map<String, Object?>>[];
       for (final n in g.nodesOfType(t)) {
         final len = g.slotCountOf(n);
-        if (len < minS) minS = len;
+        if (minS == null || len < minS) minS = len;
         if (len > maxS) maxS = len;
         if (g.isDiscontinuous(n)) discont++;
         if (lens.length < 4096) lens.add(len);
@@ -242,7 +242,7 @@ class CorpusProfile {
         NodeTypeProfile(
           type: t,
           count: count,
-          minSlots: minS == (1 << 30) ? 0 : minS,
+          minSlots: minS ?? 0,
           medianSlots: median,
           maxSlots: maxS,
           discontinuousCount: discont,

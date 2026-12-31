@@ -606,7 +606,7 @@ class GraphQuery {
 
     while (order.length < n) {
       int? best;
-      var bestScore = 1 << 60;
+      var bestScore = 0;
       for (var i = 0; i < n; i++) {
         if (placed.contains(i)) continue;
         final hasNarrowRel = _relations.any(
@@ -615,7 +615,7 @@ class GraphQuery {
               (r.toAtom == i && placed.contains(r.fromAtom)),
         );
         final score = hasNarrowRel ? estCost[i] ~/ 4 : estCost[i] + 100000;
-        if (score < bestScore) {
+        if (best == null || score < bestScore) {
           bestScore = score;
           best = i;
         }

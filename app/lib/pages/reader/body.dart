@@ -1933,7 +1933,15 @@ class _ReaderState extends State<_Reader> {
                     tooltip: tr('Technical metadata'),
                     icon: const Icon(Icons.info_outline, size: 20),
                     visualDensity: VisualDensity.compact,
-                    onPressed: () => showAbout(context, _info, pack: _pack),
+                    onPressed: () => showAbout(
+                      context,
+                      _info,
+                      pack: _pack,
+                      onOpenRef: (ref) {
+                        final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+                        if (target != null) _jump(target);
+                      },
+                    ),
                   ),
                   if (_viewsInTitle) ...[
                     const SizedBox(width: 12),
