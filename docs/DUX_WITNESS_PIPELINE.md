@@ -22,7 +22,7 @@ folio import witness-ocr holding-result.witness-ocr.json
 folio export holding-id --format=tei-ms --out=witness.tei.xml
 ```
 
-The relay takes two file paths, the input plan and the output result. It can dispatch to a VPS or Colab and return the completed JSON. On a worker with Python and Kraken installed, the executable [`tool/witness_ocr.py`](../tool/witness_ocr.py) already implements that contract. Use `seal-alto` or `seal-page` to package an archived run after checking the matching manifest and receipt. For the GUI use **Batch OCR → Open witness OCR job**, then import and edit the resulting witness in the reader. Both interfaces open the same result offline.
+The relay takes two file paths, the input plan and the output result. It can dispatch to a VPS or Colab and return the completed JSON. On a worker with Python and Kraken installed, the executable [`tool/witness_ocr.py`](../tool/witness_ocr.py) already implements that contract. Use `seal-alto` or `seal-page` to package an archived run after checking the matching manifest and receipt. The Kraken worker retains complete PAGE XML in its cache and sends a compact reading bundle with region order, baselines, polygons and line text. `seal-page --compact` does the same for an archived run. For the GUI use **Batch OCR → Open witness OCR job**, then import and edit the resulting witness in the reader. Both interfaces open the same result offline.
 
 Start the editorial workflow with the diplomatic witness TEI. Keep corrected readings and abbreviation expansions in `<choice>` with their attribution. Use the DH workbench's structure queries and Text Reuse to inspect markup and find candidate correspondences. Export a reviewed apparatus and critical edition only after adjudicating variants against their scans. Use the graph tools for structural queries, Text-Fabric exchange and navigable corpus documentation. [DH Workbench](DH_WORKBENCH.md) · [GRAPH lanes](../PLAN.md)
 
@@ -41,9 +41,18 @@ folio collate-multi maimonides-dux-1520-bamberg,maimonides-dux-1520-munich,maimo
 
 The three MDZ runs cover 742 scan positions, including blanks. The local packs retain separate copy IDs and a common *Guide* authority. The full crosswalk retained five reviewed correspondences for each comparison. It proposed a further 238 Munich and 237 Regensburg matches. Three pairings remain unresolved. The long-body-line review queue contains 4,493 disagreements and 222 unmatched lines. Copy agreement can mask shared OCR errors. The generated VIIIr TEI is a review document with physical-copy sigla and unreviewed OCR readings.
 
+The full Sorbonne draft covers 166 canvases. The automatic polygon stage failed on scan 184. A reviewed two-column layout recovered 77 body lines and four marginal or folio-mark lines on that page. The full reading bundle takes about 10 MB. The source PAGE files, including word and glyph geometry, are kept in the worker archive.
+
 An image-checked print regression covers 46 selected body lines across all seven requested passages. Strict NFC with collapsed whitespace measured 1.54% CER on the raw output and 1.02% with existing image corrections. On 31 identical crops, stock scored 1.54% and the earlier fine-tune 2.67%. Three illustrated initials dropped by the line crops were audited separately. Use these lines as fixed regression examples. The quality gate still needs complete held-out pages and independent layout annotations.
 
 The Paris A-588 provider-OCR sample covers scans 8, 18, 22 and 32. The Sorbonne I.30 sample covers images 51–52, folios 25v–26r. On the Sorbonne scans the opening is on the right of 25v at `l0084` and the ending is on the left of 26r at `l0025`. The first draft had 55 edits on 114 base letters across three image-checked lines after folding abbreviation marks, punctuation, and spaces. PP-OCRv6 medium reduced that to 25 edits at both tested resolutions. This is a narrow diagnostic on exact lines. The layout also interleaved several margin detections with the right column, so chapter alignment needs body-zone boundaries. [Sorbonne facsimile](https://nubis.bis-sorbonne.fr/ark:/15733/150n) · [Critical apparatus](https://doi.org/10.4000/yod.4061)
+
+For inspection, the local draft comparison joins Bamberg `21.27–22.23` to Sorbonne `25v.84–26r.25`. Set both ranges under **Collate → Multi-witness → Witness ranges** or use the following command. The chapter anchors identify corresponding text. Individual OCR substitutions remain candidates for image review.
+
+```sh
+folio collate maimonides-dux-1520-bamberg --witness=maimonides-dux-sorbonne-601-i30-sample \
+  --ref=21.27-22.23 --witness-ref=25v.84-26r.25
+```
 
 ## Automatic layout and evaluation
 

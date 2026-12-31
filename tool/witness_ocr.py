@@ -161,7 +161,23 @@ def seal_alto(raw, plan, alto, receipt, output):
     seal(raw, plan, [artifact(alto, 'alto', [p['id'] for p in plan['pages']])], output)
 
 
-def seal_kraken(raw, plan, reports, output):
+def compact_page_xml(artifact):
+    tree = ET.fromstring(artifact['xml'])
+
+    def named(node, name):
+        return node.tag.rsplit('}', 1)[-1] == name
+
+    for line in (e for e in tree.iter() if named(e, 'TextLine')):
+        if any((value.text or '').strip() for text in line if named(text, 'TextEquiv')
+               for value in text if named(value, 'Unicode')):
+            for child in list(line):
+                if named(child, 'Word') or named(child, 'Glyph'):
+                    line.remove(child)
+    xml = ET.tostring(tree, encoding='unicode')
+    return {**artifact, 'source_sha256': artifact['sha256'], 'sha256': sha(xml.encode()), 'xml': xml}
+
+
+def seal_kraken(raw, plan, reports, output, compact=False):
     artifacts = []
     recipe = plan['recipe']
     models = [recipe['recognizer']['sha256']]
@@ -178,7 +194,7 @@ def seal_kraken(raw, plan, reports, output):
         entry = artifact(directory / 'page.xml', 'page', [page['id']])
         if entry['sha256'] != result['page_sha256']:
             raise ValueError(f'{page["id"]} PAGE XML failed its checksum')
-        artifacts.append(entry)
+        artifacts.append(compact_page_xml(entry) if compact else entry)
     seal(raw, plan, artifacts, output)
 
 
@@ -253,7 +269,7 @@ def run_kraken(raw, plan, root, model, weights, output):
             '--threads', os.environ.get('FOLIO_OCR_THREADS', '2'), *comparison)
     if missing:
         raise ValueError(f'{len(missing)} source scans could not be downloaded; recognized pages are cached')
-    seal_kraken(raw, plan, reports, output)
+    seal_kraken(raw, plan, reports, output, compact=True)
 
 
 def run_mdz(raw, plan, root, model, output):
@@ -366,6 +382,7 @@ def main(argv):
     page = modes.add_parser('seal-page')
     for name in ('plan', 'reports', 'output'):
         page.add_argument(name, type=Path)
+    page.add_argument('--compact', action='store_true', help='Keep line geometry and text in the reading bundle')
     args = parser.parse_args(argv)
     if args.mode == 'plan':
         make_plan(args)
@@ -376,7 +393,7 @@ def main(argv):
         if args.mode == 'seal-alto':
             seal_alto(raw, plan, args.alto, args.receipt, args.output)
         else:
-            seal_kraken(raw, plan, args.reports, args.output)
+            seal_kraken(raw, plan, args.reports, args.output, compact=args.compact)
 
 
 if __name__ == '__main__':
