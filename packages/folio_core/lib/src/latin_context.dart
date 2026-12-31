@@ -1,3 +1,5 @@
+import 'package:crisp_language/classical.dart' as shared;
+
 import 'fold.dart';
 import 'latin_acrostic.dart';
 import 'latin_case_model.g.dart';
@@ -48,21 +50,16 @@ bool _hasSeaVocabulary(Layer words) => _seaVocabulary[words] ??= () {
     final candidates = latinReadings(words.value(n));
     // Offline, require a noun even before considering the adjective.
     if (head == null && candidates.firstOrNull?.pos != 'noun') continue;
-    final genders = <String?>{};
-    for (final noun in candidates) {
-      if (noun.pos != 'noun') continue;
+    final matching = candidates.where((noun) {
       final features = noun.features.split('|');
-      if (!features.contains(grammaticalCase) || !features.contains(number)) continue;
-      genders.add(features.where((t) => t.startsWith('Gender=')).firstOrNull);
-    }
-    if (genders.isEmpty) continue;
-    if (genders.length != 1 || hint != null) return null;
-    final value = genders.single;
-    if (value == null || !const {'Gender=Masc', 'Gender=Fem', 'Gender=Neut'}.contains(value)) {
-      return null;
-    }
-    if (gender == 'Gender=Com' && value == 'Gender=Neut') return null;
-    hint = (gender: value, noun: n);
+      return noun.pos == 'noun' && features.contains(grammaticalCase) && features.contains(number);
+    });
+    if (matching.isEmpty) continue;
+    shared.Reading adapt(LatinReading r) =>
+        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos);
+    final value = shared.agreementGender(adapt(reading), matching.map(adapt));
+    if (value == null || hint != null) return null;
+    hint = (gender: 'Gender=$value', noun: n);
   }
   return hint;
 }
@@ -126,11 +123,23 @@ List<LatinReading> latinReadingsAt(
   return [...prior.where(matches), ...prior.where((r) => !matches(r))];
 }
 
-String? latinGovernedCase(String word) => switch (word) {
-  'ad' || 'per' || 'post' || 'ante' || 'apud' || 'contra' || 'propter' || 'inter' => 'Acc',
-  'a' || 'ab' || 'de' || 'e' || 'ex' || 'cum' || 'sine' || 'pro' => 'Abl',
-  _ => null,
-};
+String? latinGovernedCase(String word) => shared.governedLatinCase(word);
+
+/// Preserve established edition ranking until there is corpus parity.
+List<LatinReading> latinStudyReadingsAt(Pack pack, int token) {
+  final prior = latinReadingsAt(pack, token);
+  return prior.isEmpty ? _sharedForms(pack.layer('text')!.value(token)) : prior;
+}
+
+List<LatinReading> latinStudyReadings(String word) {
+  final prior = latinReadings(word);
+  return prior.isEmpty ? _sharedForms(word) : prior;
+}
+
+List<LatinReading> _sharedForms(String word) => [
+  for (final r in shared.lookupLatin(word))
+    (lemma: r.lemma, form: r.form, features: r.features, pos: r.pos),
+];
 
 List<LatinReading> _localReadings(Pack pack, int token) {
   final readings = _phraseReadings(pack, token);

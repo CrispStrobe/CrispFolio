@@ -8,6 +8,7 @@ environment:
 executables:
   folio:
 dependencies:
+  crisp_language: ^0.2.0
   archive: ^4.0.0
   crypto: ^3.0.0
   args: ^2.7.0

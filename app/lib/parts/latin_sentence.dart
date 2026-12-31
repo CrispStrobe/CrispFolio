@@ -205,7 +205,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
   }
 
   List<LatinReading> _candidates(int token) =>
-      _readings.putIfAbsent(token, () => latinReadingsAt(_pack, token));
+      _readings.putIfAbsent(token, () => latinStudyReadingsAt(_pack, token));
 
   // Keep the original sentence for prediction and byte offsets. Only the
   // preview uses quantity marks, including when a model reorders readings.

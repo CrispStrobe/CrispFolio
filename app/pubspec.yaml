@@ -30,6 +30,8 @@ dependencies:
 
 # The packages name each other by version, as they will once published.
 dependency_overrides:
+  crisp_language:
+    path: ../packages/crisp_language
   folio_analysis:
     path: ../packages/folio_analysis
   folio_core:

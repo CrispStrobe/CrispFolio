@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:io';
+import 'package:crisp_language/classical.dart' as shared;
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
 import 'latin_diagnostic.dart' show latinComparisonFeatures;
@@ -28,7 +29,10 @@ String coverageReason(List<LatinReading> candidates, String lemma, String raw) {
 
 void main(List<String> args) {
   if (args.isEmpty) throw ArgumentError('Expected CoNLL-U paths');
-  for (final path in args) {
+  final compare = args.first == '--shared';
+  for (final path in args.skip(compare ? 1 : 0)) {
+    final cache = <String, List<LatinReading>>{};
+    final coverage = <String, int>{}, cases = <String, int>{};
     final counts = <String, Map<String, int>>{};
     final bytes = File(path).readAsBytesSync();
     for (final line in const LineSplitter().convert(utf8.decode(bytes))) {
@@ -41,7 +45,37 @@ void main(List<String> args) {
           latinComparisonFeatures(row[5], harmonize: false).isEmpty) {
         continue;
       }
-      final reason = coverageReason(latinReadings(row[1]), row[2], row[5]);
+      final prior = latinReadings(row[1]);
+      final reason = coverageReason(prior, row[2], row[5]);
+      if (compare) {
+        final portable = cache.putIfAbsent(
+          row[1],
+          () => [
+            for (final r in shared.lookupLatin(row[1]))
+              (lemma: r.lemma, features: r.features, pos: r.pos, form: r.form),
+          ],
+        );
+        final other = coverageReason(portable, row[2], row[5]);
+        final bucket = switch ((reason == 'strict', other == 'strict')) {
+          (true, true) => 'both',
+          (true, false) => 'folio',
+          (false, true) => prior.isEmpty ? 'fallback' : 'sharedOnly',
+          (false, false) => 'neither',
+        };
+        coverage.update(bucket, (n) => n + 1, ifAbsent: () => 1);
+        if (reason == 'conflict:Case') {
+          final gold = latinComparisonFeatures(row[5], harmonize: true);
+          final target = gold.firstWhere((tag) => tag.startsWith('Case='));
+          final rest = gold.difference({target});
+          final observed = {
+            for (final r in prior)
+              if (fold(r.lemma, 'la') == fold(row[2], 'la') &&
+                  r.features.split('|').toSet().containsAll(rest))
+                ...r.features.split('|').where((tag) => tag.startsWith('Case=')),
+          }.toList()..sort();
+          cases.update('${observed.join("/")} -> $target', (n) => n + 1, ifAbsent: () => 1);
+        }
+      }
       for (final key in ['all', row[3]]) {
         (counts[key] ??= {}).update(reason, (n) => n + 1, ifAbsent: () => 1);
       }
@@ -51,6 +85,7 @@ void main(List<String> args) {
         'file': File(path).uri.pathSegments.last,
         'sha256': sha256.convert(bytes).toString(),
         'counts': counts,
+        if (compare) ...{'strictComparison': coverage, 'caseConflicts': cases},
       }),
     );
   }

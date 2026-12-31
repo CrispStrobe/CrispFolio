@@ -7,6 +7,17 @@ import 'package:test/test.dart';
 void main() {
   final inspect = commands.singleWhere((c) => c.name == 'inspect');
   final metre = commands.singleWhere((c) => c.name == 'metre');
+  test('Latin inspection exposes ambiguous forms and UTF-16 spans', () {
+    final result = inspectWords('la', '📜 creavit legit');
+    final tokens = (result['analysis'] as Json)['tokens'] as List<Object?>;
+    final verb = tokens.first as Json;
+    expect(verb['start'], 3);
+    expect(verb['byteStart'], 5);
+    expect(verb['headwords'], contains('creo'));
+    expect((tokens.last as Json)['ambiguous'], isTrue);
+    expect(inspect.show(result), contains('Tense=Perf'));
+  });
+
   const line = 'Arma virumque cano Troiae qui primus ab oris';
 
   test('classical preferences follow local evidence in Munqidh 1.8', () {

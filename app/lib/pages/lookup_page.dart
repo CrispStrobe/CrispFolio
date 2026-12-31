@@ -1,5 +1,5 @@
 import 'package:folio_core/folio_core.dart'
-    show isArabicWord, LatinHint, latinWordHints, latinReadings;
+    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -104,7 +104,7 @@ class _LookupPageState extends State<LookupPage> {
     final arabic = !_isOnline && _local.isEmpty && _asked != null && isArabicWord(_asked!);
     final showLatin = !_isOnline && _local.isEmpty && !arabic;
     final hints = showLatin && _asked != null
-        ? latinWordHints(_asked!, appLanguage, latinReadings(_asked!))
+        ? latinWordHints(_asked!, appLanguage, latinStudyReadings(_asked!))
         : const <LatinHint>[];
     final languages = <String>{for (final p in installed) p.language, if (_local.isEmpty) 'ar'};
     return PageFrame(

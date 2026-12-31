@@ -3,6 +3,7 @@ publish_to: none
 environment:
   sdk: ^3.12.0
 workspace:
+  - packages/crisp_language
   - packages/folio_analysis
   - packages/folio_core
   - packages/folio_import
@@ -11,6 +12,7 @@ workspace:
 dependencies:
   folio_core: ^0.1.0
 dev_dependencies:
+  crisp_language: ^0.2.0
   # For tool/grecy_pack.dart, tool/benchmark_aligners.dart, and tool/verify_albert.dart.
   archive: ^4.0.0
   folio_import: ^0.1.0

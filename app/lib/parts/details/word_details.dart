@@ -110,7 +110,7 @@ class _WordDetailsState extends State<_WordDetails> {
       final pos = part['pos'];
       if (part['morph'] == null) {
         _latin = [
-          for (final reading in latinReadingsAt(_pack, from))
+          for (final reading in latinStudyReadingsAt(_pack, from))
             if (_guessed(part) ||
                 ((pos == null || reading.pos == wordClassOf(pos)) &&
                     (lemma == null || fold(reading.lemma, 'la') == fold(lemma, 'la'))))

@@ -68,7 +68,7 @@ Future<Json> _define(Library library, Json a) async {
   final entries = {for (final word in words) word: <Json>[]};
   // A text with its own lemmatization supplies an explicit fallback order.
   // For a standalone Latin lookup, preserve homographs and mark inferred keys.
-  late final readings = latinReadings(words.first);
+  late final readings = latinStudyReadings(words.first);
   late final latin = {
     for (final reading in readings)
       if (fold(reading.lemma, 'la') != fold(words.first, 'la'))

@@ -660,6 +660,18 @@ bool validOtzarAudit(Object? audit) {
   return true;
 }
 
+// Generated from the pinned WORDS data in crisp_language/tool/words.py.
+const _sharedWords = {
+  'packages/crisp_language/lib/src/words_endings.dart':
+      '68422f3daea5103a828d9e7a92ea94b3bb3aa6a5421fc2f83ced3601e8b2c122',
+  'packages/crisp_language/lib/src/words_stems1.dart':
+      '849116505c4b3cd924d22427e2d2e8564b09e5f93cf68e7c0711432e4d0b4b5d',
+  'packages/crisp_language/lib/src/words_stems2.dart':
+      'afd95c6714dd68b0ff1fc05a0051894fa1c2409ba960393c5c1728d8dc904c49',
+  'packages/crisp_language/tool/words_NOTICE.md':
+      '4da0b2dda6634b0a16297bdca6d4fb9c0e342f36df03a54b35977b6eb12e3887',
+};
+
 // Single-thread CrispASR build cd2f7810, artifact 18283155361, with the
 // licence and notices from that revision. See app/web/crispasr/README.md.
 const _readerRuntime = {
@@ -716,6 +728,14 @@ void main(List<String> arguments) {
   final tracked = Process.runSync('git', ['ls-files', '-co', '--exclude-standard']);
   if (tracked.exitCode != 0) problems.add('git ls-files failed: ${tracked.stderr}');
   final paths = const LineSplitter().convert(tracked.stdout as String).toSet();
+  for (final entry in _sharedWords.entries) {
+    final file = File(entry.key);
+    if (!paths.contains(entry.key) ||
+        !file.existsSync() ||
+        sha256.convert(file.readAsBytesSync()).toString() != entry.value) {
+      problems.add('${entry.key}: review shared WORDS tables and notice');
+    }
+  }
   if (paths.any(_readerRuntime.containsKey)) {
     for (final entry in _readerRuntime.entries) {
       final file = File(entry.key);
@@ -727,7 +747,7 @@ void main(List<String> arguments) {
     }
   }
   for (final path in paths) {
-    if (_readerRuntime.containsKey(path)) continue;
+    if (_readerRuntime.containsKey(path) || _sharedWords.containsKey(path)) continue;
     final file = File(path);
     final fixture = path.startsWith('packages/folio_core/test/fixtures/');
     if (path.endsWith('.folio') && !fixture) {

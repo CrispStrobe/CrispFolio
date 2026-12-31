@@ -10,7 +10,7 @@ String? _latinPreview(Pack pack, int token) {
   if (part['morph'] != null) return null;
   final pos = part['pos'], lemma = part['lemma'];
   final estimated = part['guess'] != null || isGuessed(pack.info);
-  for (final reading in latinReadingsAt(pack, token)) {
+  for (final reading in latinStudyReadingsAt(pack, token)) {
     if (!estimated) {
       if (pos != null && reading.pos != wordClassOf(pos)) continue;
       if (lemma != null && fold(reading.lemma, 'la') != fold(lemma, 'la')) continue;

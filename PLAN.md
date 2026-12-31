@@ -19,20 +19,25 @@ Active, scoped work ahead for CrispFolio.
 
 ## Shared CrispNLP analysis for reading and writing
 
+[Integration, reproduction steps and six-corpus results](docs/SHARED_LANGUAGE.md).
+Both clients consume the same pinned package. Keep the older reader ranking
+while evaluating 4,905 competing candidates and 161 reader-only matches.
+The multilingual checks use fixtures outside Latin.
+
 Deliver each step with regression tests. Keep offline analysis available without
 weights or network access. Preserve supplied readings, user choices and original
 spelling. Use independently licensed code for the shared package. Keep Folio-only
 edition rules in the reader until a shared replacement demonstrates parity.
 
-- [ ] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
-- [ ] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
-- [ ] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
-- [ ] **NLP-04** Bridge native and browser predictions to the same analysis. Require exact surface and range alignment. Run live parity checks with and without model predictions.
-- [ ] **NLP-05** Resolve dictionary headwords and alternatives through the shared API. Keep article rights, downloads, edition selection and sense display in consumers.
-- [ ] **NLP-06** Expose conservative and optional predicted vowel lengths, syllables, stress and meter evidence separately. Apply reversible Unicode edits through crisp-diacritics with no automatic document mutation.
-- [ ] **NLP-07** Wire CrispOffice inspection, inflection, proofreading suggestions, preview and explicit application with undo. Test the actual CLI and editor.
-- [ ] **NLP-08** Wire CrispFolio word and sentence views and CLI. Compare shared and previous behavior before retiring duplicate paths. Keep Bible references, commentary, alignment, edition overrides and reading history local.
-- [ ] **NLP-09** Exercise the shared contract with Greek, Hebrew, Arabic and Persian, preserving script-specific analyses and model capabilities. Document pinned sources and test outcomes, including unavailable capabilities.
+- [x] **NLP-01** Version the shared Dart analysis contract and publish a reproducible dependency for both clients. Represent source spans in UTF-8 bytes and UTF-16 units, candidate identity, evidence, uncertainty, selected readings and resource versions.
+- [x] **NLP-02** Move general Latin analysis into the shared engine. Generate licensed WORDS paradigms from pinned sources. Exercise ambiguous readings, compounds, pronouns, contractions, spelling and unknown words.
+- [x] **NLP-03** Share case, gender and number agreement and sentence ranking. Keep conflicting evidence and alternatives. Continue the LAT-10 case audit on development corpora.
+- [x] **NLP-04** Bridge native and browser predictions to the same analysis. Require exact surface and range alignment. Run live parity checks with and without model predictions.
+- [x] **NLP-05** Resolve dictionary headwords and alternatives through the shared API. Keep article rights, downloads, edition selection and sense display in consumers.
+- [x] **NLP-06** Expose conservative and optional predicted vowel lengths, syllables, stress and meter evidence separately. Apply reversible Unicode edits through crisp-diacritics with no automatic document mutation.
+- [x] **NLP-07** Wire CrispOffice inspection, inflection, proofreading suggestions, preview and explicit application with undo. Test the actual CLI and editor.
+- [x] **NLP-08** Wire CrispFolio word and sentence views and CLI. Compare shared and previous behavior before retiring duplicate paths. Keep Bible references, commentary, alignment, edition overrides and reading history local.
+- [x] **NLP-09** Exercise the shared contract with Greek, Hebrew, Arabic and Persian, preserving script-specific analyses and model capabilities. Document pinned sources and test outcomes, including unavailable capabilities.
 
 ## 1. Releases, Web & Platform Packaging
 
@@ -66,7 +71,7 @@ Results and reproduction commands are in [Latin analysis across editions](docs/L
 - [x] **LAT-07d Morphology transfer.** [Two further works](docs/LATIN_AUTHORS.md) with 13,910 tagged words, screened against prior samples and the 87 listed expansion sources. Keep these and LAT-07b outside rule selection. Earlier syntax and teacher training exposure remains unverified.
 - [x] **LAT-08 Candidate coverage.** [Gap audit and pronoun paradigms](docs/LATIN_CANDIDATES.md) raised strict candidate coverage from 47,318 to 49,556 of 71,261. Ennius regression results were unchanged. The Sabellicus replay gained 276 complete candidates.
 - [x] **LAT-09 Gender and agreement.** [Gender audit and sentence hints](docs/LATIN_GENDER.md) distinguish missing gender, compatible common forms and explicit conflicts. Offline hints matched 800 of 882 scored genders and 43 of 46 in the reserved Ennius sample. Hints stay outside strict scores.
-- [ ] **LAT-10 Case discrepancies.** Classify the 1,450 single-field case discrepancies on the development corpora. Separate syncretic forms, annotation conventions and missing inflections before changing paradigms.
+- [ ] **LAT-10 Case discrepancies.** The shared audit grouped 1,450 discrepancies by observed and expected case. Review the underlying sentences. Separate syncretic forms, annotation conventions and missing inflections before changing paradigms.
 
 Run CPU-heavy builds and training serially on a busy host. Record results and remaining gaps in [Latin word study](docs/LATIN_WORDS.md). Use a separate license review for every new distributed dataset or model.
 
