@@ -72,5 +72,31 @@ void main() {
       expect(lazy.cachedSectionCount, 1);
       expect(bytesRead, lessThan(bytes.length));
     });
+
+    test('mmap-backed Pack survives aggressive GC pressure without premature munmap', () async {
+      final dir = Directory.systemTemp.createTempSync('folio_mmap_gc_test_');
+      addTearDown(() => dir.deleteSync(recursive: true));
+
+      final pb = PackBuilder(_info('mmap-gc'));
+      pb.passage('1.1');
+      for (var i = 0; i < 64; i++) {
+        pb.token('word$i', after: ' ', layers: {'lemma': 'w$i'});
+      }
+      final lib = FolderLibrary(dir, useMmap: true);
+      lib.save('mmap-gc', pb.build());
+      final pack = await lib.open('mmap-gc');
+
+      // Force repeated young + old generation GCs while exercising typed views.
+      var sink = 0;
+      for (var round = 0; round < 40; round++) {
+        final garbage = Uint8List(2 * 1024 * 1024);
+        sink ^= garbage.length;
+        await Future<void>.delayed(Duration.zero);
+        expect(pack.start(0), 0);
+        expect(pack.end(0), 64);
+        expect(pack.layer('text')!.value(round % 64), 'word${round % 64}');
+      }
+      expect(sink, isA<int>());
+    });
   });
 }
