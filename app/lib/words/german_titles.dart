@@ -407,21 +407,13 @@ const germanTitles = {
   "Apology of the Augsburg Confession": "Apologie des Augsburger Bekenntnisses",
   "Heidelberg Catechism": "Heidelberger Katechismus",
   "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
-  'Strong’s Hebrew and Aramaic Dictionary': 'Strongs hebräisches und aramäisches Wörterbuch',
-  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
   'A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature':
       'Jastrows Wörterbuch des Targum, Talmud und Midrasch',
   'London: Luzac, 1903 · Sefaria TEI, print-collated':
       'London: Luzac 1903 · Sefaria-TEI, mit Druck abgeglichen',
-  'A Manual Greek Lexicon of the New Testament': 'Griechisches Handwörterbuch zum Neuen Testament',
-  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
   'Thayer’s Greek-English Lexicon of the New Testament':
       'Thayers griechisch-englisches Wörterbuch zum Neuen Testament',
   '1889 · digitized CC0 text': '1889 · digitalisierter CC0-Text',
-  'Greek–English Lexicon of the New Testament':
-      'Griechisch-englisches Wörterbuch zum Neuen Testament',
-  'Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML':
-      'Dodson 2010, Sandborg-Petersen 2012, XML von Biblical Humanities',
   'Wiktionary: Turkish, with English definitions': 'Wiktionary: Türkisch, englisch erklärt',
   'Wiktionary: Turkish, with German definitions': 'Wiktionary: Türkisch, deutsch erklärt',
   'Wiktionary: Arabic, with German definitions': 'Wiktionary: Arabisch, deutsch erklärt',
