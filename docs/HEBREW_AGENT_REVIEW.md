@@ -43,6 +43,20 @@ We trained PP-OCRv6 small for three epochs on the 401 selected crops with AdamW 
 
 Both checkpoints returned all 57 predictions. The tuned model matched 14 lines exactly, up from nine. The 17 marked lines account for 130 of the tuned model's 198 edits, including edits against uncertainty markers. Review these line images and their geometry first. Then add verified difficult examples from development folios to training. Keep f. 49r and the other test folios reserved for evaluation. This experiment supplies a modest improvement against a provisional single-folio reference. The full-folio score remains above 10%.
 
+### Additional training
+
+On a second Colab T4 run, we continued the selected small weights for eight epochs at a learning rate of 0.00003 with a fresh AdamW optimizer. We also fine-tuned the published medium weights for six epochs at 0.00008. Both runs used the same 401 training and 85 validation crops. The best validation epoch in each run was scored on the frozen f. 49r lines. [Follow-up receipt](benchmarks/manuscript-colab-followup-munich.json)
+
+| Model | All 57 lines, strict NFC CER | 40 lines without an uncertainty marker |
+| --- | ---: | ---: |
+| Base small | 13.45% | 7.69% |
+| Small after the first fine-tune | 12.80% | 6.54% |
+| Small after continued training | 12.61% | 6.44% |
+| Base medium | 12.93% | 6.44% |
+| Medium after fine-tuning | 14.41% | 8.94% |
+
+Continuing the small model removed three more edits on f. 49r. The adapted medium added 23 edits compared with base medium, despite achieving the highest accuracy on the agreement-filtered validation crops. The small continuation is the leading candidate on this provisional folio. The result supports improving the labels and crop geometry before spending more compute on this split.
+
 ## CrispEmbed and established pipelines
 
 CrispEmbed's native recognition is close to Kraken on the development crops after external logical-order conversion. The native RTL BLLA entry point is in local CrispEmbed commit `c93179bbd`. Its regression checks preserve geometry and reverse column groups while retaining the top-to-bottom order within each group. On a bounded-resolution f. 39r scan the change reordered four detected groups without changing the 58 detected line geometries. Those groups still need comparison to the actual page regions.
