@@ -774,3 +774,175 @@ bool _isSubsequence(List<String> needle, List<String> haystack) {
   }
   return i == needle.length;
 }
+
+/// Formats one [ApparatusEntry] in concise critical-edition notation:
+/// `lemma ] reading  sigla  (kind; fol. X)` (`SCH-09`).
+String formatCriticalApparatusEntry(ApparatusEntry e) {
+  final lemma = e.lemma.isEmpty ? '∅' : e.lemma;
+  final reading = switch (e.kind) {
+    VariantKind.omission => 'om.',
+    VariantKind.addition => 'add. ${e.reading}'.trim(),
+    VariantKind.transposition => 'tr. ${e.reading}'.trim(),
+    VariantKind.lacuna => e.reading.isEmpty ? '[lacuna]' : '[${e.reading}]',
+    _ => e.reading.isEmpty ? '—' : e.reading,
+  };
+  final sigla = e.witnesses.join(' ');
+  final meta = <String>[
+    e.kind.name,
+    if (e.certainty != 'attested') e.certainty,
+    if (e.anchor.citation.isNotEmpty) e.anchor.citation,
+    if (e.note.isNotEmpty) e.note,
+  ].join('; ');
+  return '$lemma ] $reading${sigla.isNotEmpty ? '  $sigla' : ''} ($meta)';
+}
+
+/// Exports filtered critical apparatus entries from [pack] (all passages or a
+/// single [passage]) as a UTF-8 TSV table (`SCH-09`).
+String exportApparatusTsv(
+  Pack pack, {
+  int? passage,
+  Set<VariantKind>? kinds,
+  Set<String>? witnesses,
+  bool onlyOverlapping = false,
+}) {
+  String cell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  final out = StringBuffer(
+    'ref\tkind\tstart\tend\tlemma\treading\twitnesses\tcertainty\tfolio\tcanvas\tnote\n',
+  );
+  final passages = passage != null
+      ? [if (passage >= 0 && passage < pack.passageCount) passage]
+      : [for (var p = 0; p < pack.passageCount; p++) p];
+  for (final p in passages) {
+    final entries = filterApparatus(
+      extractApparatus(pack, p),
+      kinds: kinds,
+      witnesses: witnesses,
+      onlyOverlapping: onlyOverlapping,
+    );
+    for (final e in entries) {
+      out.writeln(
+        [
+          cell(pack.refs[p]),
+          cell(e.kind.name),
+          '${e.start}',
+          '${e.end}',
+          cell(e.lemma),
+          cell(e.reading),
+          cell(e.witnesses.join(' ')),
+          cell(e.certainty),
+          cell(e.anchor.citation),
+          cell(e.anchor.canvas),
+          cell(e.note),
+        ].join('\t'),
+      );
+    }
+  }
+  return out.toString();
+}
+
+/// Exports filtered critical apparatus entries from [pack] as readable
+/// Markdown grouped by passage reference (`SCH-09`).
+String exportApparatusMarkdown(
+  Pack pack, {
+  int? passage,
+  Set<VariantKind>? kinds,
+  Set<String>? witnesses,
+  bool onlyOverlapping = false,
+}) {
+  final out = StringBuffer();
+  final passages = passage != null
+      ? [if (passage >= 0 && passage < pack.passageCount) passage]
+      : [for (var p = 0; p < pack.passageCount; p++) p];
+  for (final p in passages) {
+    final entries = filterApparatus(
+      extractApparatus(pack, p),
+      kinds: kinds,
+      witnesses: witnesses,
+      onlyOverlapping: onlyOverlapping,
+    );
+    if (entries.isEmpty) continue;
+    out.writeln('### ${pack.refs[p]}');
+    for (final e in entries) {
+      out.writeln('- ${formatCriticalApparatusEntry(e)}');
+    }
+    out.writeln();
+  }
+  return out.toString();
+}
+
+/// Pairwise textual agreement statistics between two witnesses across shared
+/// passages (`SCH-09`).
+class WitnessAgreementPair {
+  const WitnessAgreementPair({
+    required this.witnessA,
+    required this.witnessB,
+    required this.sharedPassages,
+    required this.exactMatches,
+    required this.orthographicOnlyMatches,
+    required this.substantiveDivergences,
+  });
+
+  final String witnessA;
+  final String witnessB;
+  final int sharedPassages;
+  final int exactMatches;
+  final int orthographicOnlyMatches;
+  final int substantiveDivergences;
+
+  /// Share of shared passages agreeing substantively (exact + orthographic-only).
+  double get substantiveAgreement =>
+      sharedPassages == 0 ? 0.0 : (exactMatches + orthographicOnlyMatches) / sharedPassages;
+
+  Map<String, Object?> toJson() => {
+    'witnessA': witnessA,
+    'witnessB': witnessB,
+    'sharedPassages': sharedPassages,
+    'exactMatches': exactMatches,
+    'orthographicOnlyMatches': orthographicOnlyMatches,
+    'substantiveDivergences': substantiveDivergences,
+    'substantiveAgreement': double.parse(substantiveAgreement.toStringAsFixed(4)),
+  };
+}
+
+/// Computes pairwise agreement rates across all witness pairs in [witnesses]
+/// over shared passage references (`SCH-09`).
+List<WitnessAgreementPair> witnessAgreementMatrix(List<Pack> witnesses) {
+  final out = <WitnessAgreementPair>[];
+  for (var i = 0; i < witnesses.length; i++) {
+    final a = witnesses[i];
+    final aRefs = <String, int>{for (var p = 0; p < a.passageCount; p++) a.refs[p]: p};
+    for (var j = i + 1; j < witnesses.length; j++) {
+      final b = witnesses[j];
+      var shared = 0;
+      var exact = 0;
+      var ortho = 0;
+      var substantive = 0;
+      for (var p = 0; p < b.passageCount; p++) {
+        final ref = b.refs[p];
+        final aIdx = aRefs[ref];
+        if (aIdx == null) continue;
+        shared++;
+        final tA = a.passageText(aIdx);
+        final tB = b.passageText(p);
+        if (tA == tB) {
+          exact++;
+        } else if (_orthKey(tA, a.info.language) == _orthKey(tB, a.info.language)) {
+          ortho++;
+        } else {
+          substantive++;
+        }
+      }
+      out.add(
+        WitnessAgreementPair(
+          witnessA: a.info.id,
+          witnessB: b.info.id,
+          sharedPassages: shared,
+          exactMatches: exact,
+          orthographicOnlyMatches: ortho,
+          substantiveDivergences: substantive,
+        ),
+      );
+    }
+  }
+  return out;
+}

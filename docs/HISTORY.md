@@ -4,6 +4,19 @@ Completed plan items and lanes, newest first.
 
 ## 2026-12-31
 
+- **SCH-03–SCH-10 Scholarly Infrastructure & 11-Language Philosophical Terminology Registry.**
+  - Expanded [`term_concordance_terms.dart`](../packages/folio_core/lib/src/term_concordance_terms.dart) and [`term_concordance.dart`](../packages/folio_core/lib/src/term_concordance.dart) (`SCH-03`) to 100 cross-tradition philosophical concepts across 11 languages/scripts (`ar`, `ar/Hebr`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) with primary-source `loci`, Semitic proclitic-aware matching, lemma fallback, TSV/JSON glossary I/O, cross-edition audit (`compareTerminology`), whole-work profiling (`profileWork`), 11-language flashcards + Anki TSV export, opt-in inline dotted underlines in `ReaderPage` / `PassageText` (`Shelf.showTerms`), and Work Concept Index (`Concepts in this text`) in [`terminology_page.dart`](../app/lib/pages/terminology_page.dart).
+  - Extended [`quotation_candidates.dart`](../packages/folio_core/lib/src/quotation_candidates.dart) (`SCH-05`) with optional Semitic proclitic normalization and a 6-panel multi-tradition held-out commentary benchmark with pure negative controls.
+  - Expanded [`shelfmark_reconcile.dart`](../packages/folio_core/lib/src/shelfmark_reconcile.dart) (`SCH-06`) across Islamic, Geniza (`CUL T-S`), Oriental, and European repositories, `ESTC`/`STC`/`CSEL`/`CCSL`/`CCCM`/`MGH` bibliographies, and `exportReconciliationTsv` (`folio shelfmarks --format=tsv`).
+  - Added reviewed early-print & medieval Latin abbreviation registers, `verifyDiplomaticOffsets`, and `summarizeDiplomaticSync` in [`diplomatic_sync.dart`](../packages/folio_core/lib/src/diplomatic_sync.dart) (`SCH-07`, `folio diplomatic --rules --summary`).
+  - Expanded [`historical_dictionary.dart`](../packages/folio_core/lib/src/historical_dictionary.dart) (`SCH-08`) to 25 canonical historical dictionaries and inline prose citation extraction (`extractInlineDictionaryCitations`).
+  - Added critical-edition formatter, TSV/Markdown apparatus exporters, and pairwise `witnessAgreementMatrix` to [`manuscript_apparatus.dart`](../packages/folio_core/lib/src/manuscript_apparatus.dart) (`SCH-09`).
+  - Expanded [`reception_links.dart`](../packages/folio_core/lib/src/reception_links.dart) (`SCH-10`) to 42 reviewed citable links, added `ReceptionGraph.traceTerminology` (`folio reception --terms` + clickable bridge chips in [`authors_page.dart`](../app/lib/pages/authors_page.dart)), and published [`docs/SCHOLARLY_TOOLS.md`](SCHOLARLY_TOOLS.md).
+
+- **Crisp Diacritics `Polytonic Gentium 6.108` & `FOLIO-LATIN-031`.**
+  - Pinned `Polytonic Gentium 6.108` (`31dcf62c...` from `CrispStrobe/crisp-diacritics` `e8c1b9d7`) alongside `Niqqud Noto 2.008`, `Crisp Tashkeel Prose 0.200`, and `Crisp Arud 1.001` in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart) with SHA-256 verification and corrupted-cache recovery (tested in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart)).
+  - Completed **`FOLIO-LATIN-031`**: guarded [`latinQuantityForm`](../packages/folio_core/lib/src/latin_quantity.dart) against vowels followed by Unicode combining marks (e.g. NFD `vita\u0304`, `vita\u0301`, `vita\u0306`, `a\u0304`, `a\u0301`) and added reversible-edit contract tests in [`latin_pipeline_test.dart`](../packages/folio_core/test/latin_pipeline_test.dart) matching `crisp_diacritics.latinMarkChanges` / `reverseLatinMarkChanges` (706/706 `folio_core` tests passing).
+
 - **CAT-05 Citation styles and explicit page evidence.**
   - Extended [`edition_citation.dart`](../packages/folio_core/lib/src/edition_citation.dart) with
     `CitationStyle` (`chicagoNote`, `chicagoBibliography`, `mlaInText`, `mlaWorksCited`),
