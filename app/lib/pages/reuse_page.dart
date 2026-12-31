@@ -193,6 +193,34 @@ class _ReusePageState extends State<ReusePage> {
                   'Install at least two texts in the same language to scan for text reuse.',
                 )
               else ...[
+                if (shelf.searchScopes.scopes.isNotEmpty) ...[
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 6,
+                    children: [
+                      for (final sc in shelf.searchScopes.scopes)
+                        ActionChip(
+                          avatar: const Icon(Icons.filter_alt_outlined, size: 16),
+                          label: Text('Scope: ${sc.name}'),
+                          onPressed: () {
+                            final candIds = {for (final p in cands) p.id};
+                            final matched = sc
+                                .resolve(shelf.packs)
+                                .matchedIds
+                                .where(candIds.contains)
+                                .toSet();
+                            setState(() {
+                              _selectedIds
+                                ..clear()
+                                ..addAll(matched);
+                            });
+                            if (_selectedIds.length >= 2) unawaited(_scan(shelf));
+                          },
+                        ),
+                    ],
+                  ),
+                  const SizedBox(height: 8),
+                ],
                 Wrap(
                   spacing: 8,
                   runSpacing: 6,

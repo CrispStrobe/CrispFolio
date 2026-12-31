@@ -168,4 +168,49 @@ void main() {
     );
     await folder.close();
   });
+
+  test('DH-20: DH commands accept CAT-07 scope:<name> reusable subcorpora', () async {
+    final dir = await Directory.systemTemp.createTemp('folio_dh_scope_');
+    addTearDown(() => dir.delete(recursive: true));
+    final folder = FolderLibrary(dir);
+    await folder.store(p1.bytes);
+    await folder.store(p2.bytes);
+    await folder.store(p3.bytes);
+    folder.searchScopes.upsertScope(
+      SearchScope(
+        id: 'latin-wits',
+        name: 'Latin Witnesses',
+        facets: SearchScopeFacets(languages: ['la']),
+      ),
+    );
+    await folder.saveSearchScopes();
+
+    final sk = await cmd('sketch')(folder, {
+      'text': 'scope:latin-wits',
+      'word': 'creo',
+      'network': 'graphml',
+    });
+    expect(sk['network_export'], contains('<graphml'));
+
+    final diff = await cmd('sketch-diff')(folder, {
+      'text': 'scope:latin-wits',
+      'word': 'creo',
+      'other': 'deus',
+    });
+    expect(diff['word_a'], 'creo');
+    expect(diff['word_b'], 'deus');
+
+    final reuse = await cmd('reuse')(folder, {
+      'text': 'scope:latin-wits',
+      'mode': 'verbatim',
+      'feature': 'spelling',
+      'min_tokens': 3,
+      'cluster': 'yes',
+    });
+    expect(reuse['matches'], isNotEmpty);
+
+    final agg = await cmd('aggregate')(folder, {'text': 'scope:latin-wits'});
+    expect((agg['scope'] as Map)['scopeId'], 'latin-wits');
+    await folder.close();
+  });
 }

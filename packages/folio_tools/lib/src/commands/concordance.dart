@@ -292,12 +292,20 @@ Future<Json> _aggregate(Library library, Json a) async {
     throw UserError(e.message);
   }
 
-  final requested = (a['text'] as String).split(',').map((s) => s.trim()).toSet();
-  if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
-    throw UserError('Choose text ids or all');
-  }
+  final rawText = (a['text'] as String).trim();
+  ResolvedSearchScope? resolvedScope;
   final readable = _readable(library).toSet();
-  final ids = requested.contains('all') ? readable : requested;
+  final Set<String> ids;
+  if (rawText.startsWith('scope:')) {
+    resolvedScope = _resolveScopeSpec(library, rawText);
+    ids = resolvedScope.matchedIds.toSet();
+  } else {
+    final requested = rawText.split(',').map((s) => s.trim()).toSet();
+    if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
+      throw UserError('Choose text ids, all, or scope:<name>');
+    }
+    ids = requested.contains('all') ? readable : requested;
+  }
 
   final counts = <String, int>{};
   final tokenTotals = <String, int>{};
@@ -367,6 +375,7 @@ Future<Json> _aggregate(Library library, Json a) async {
     ],
     'sources': sources,
     'skipped': skipped,
+    'scope': ?resolvedScope?.toJson(),
   };
 }
 

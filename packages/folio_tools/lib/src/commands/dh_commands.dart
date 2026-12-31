@@ -376,11 +376,17 @@ String _showTextometry(Json r) {
 
 /// Resolves a comma-separated list of pack IDs (or `all`) to open [Pack]s.
 Future<List<Pack>> _resolveTextPacks(Library library, String spec) async {
-  final requested = spec.split(',').map((s) => s.trim()).toSet();
-  if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
-    throw UserError('Choose text ids or all');
+  final trimmed = spec.trim();
+  final Iterable<String> ids;
+  if (trimmed.startsWith('scope:')) {
+    ids = _resolveScopeSpec(library, trimmed).matchedIds;
+  } else {
+    final requested = trimmed.split(',').map((s) => s.trim()).toSet();
+    if (requested.contains('') || (requested.contains('all') && requested.length > 1)) {
+      throw UserError('Choose text ids, all, or scope:<name>');
+    }
+    ids = requested.contains('all') ? _readable(library) : requested;
   }
-  final ids = requested.contains('all') ? _readable(library) : requested;
   final packs = <Pack>[];
   for (final id in ids) {
     packs.add(await openOnce(library, id));
