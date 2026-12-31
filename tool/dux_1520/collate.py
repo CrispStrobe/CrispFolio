@@ -16,7 +16,10 @@ def line_key(text):
 
 
 def body_rows(path):
-    data = json.loads(path.read_text(encoding='utf-8'))
+    return body_rows_of(json.loads(path.read_text(encoding='utf-8')))
+
+
+def body_rows_of(data):
     rows = []
     for row in data['lines']:
         if row['region'] != 'body':

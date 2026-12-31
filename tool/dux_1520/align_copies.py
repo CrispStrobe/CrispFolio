@@ -5,27 +5,53 @@ import argparse
 from collections import Counter
 import json
 from pathlib import Path
+from xml.etree import ElementTree as ET
 
-from collate import body_rows, line_key, paired
+from collate import body_rows_of, line_key, paired
 
 
-def load(directory):
+def provider_pages(path):
+    bundle = json.loads(path.read_bytes())
+    pages = {p['id']: p for p in bundle['pages']}
+    for artifact in bundle['result']['artifacts']:
+        if artifact['format'] != 'alto' or len(artifact['pages']) != 1:
+            raise ValueError('Provider comparison requires one ALTO document per scan')
+        page = pages[artifact['pages'][0]]
+        xml = ET.fromstring(artifact['xml'])
+        lines = []
+        for line in xml.iter():
+            if line.tag.rsplit('}', 1)[-1] != 'TextLine':
+                continue
+            terms = [word.get('CONTENT', '') for word in line
+                     if word.tag.rsplit('}', 1)[-1] == 'String']
+            x, y, w, h = (int(float(line.get(key, '0'))) for key in ('HPOS', 'VPOS', 'WIDTH', 'HEIGHT'))
+            lines.append({'id': line.get('ID', f'{page["id"]}-l{len(lines)+1}'),
+                          'bbox': [x, y, x + w, y + h], 'prediction': ' '.join(terms),
+                          # The provider has not classified these lines into editorial zones.
+                          'region': 'body'})
+        yield {'scan': page['scan'], 'source_url': page['canvas'],
+               'witness': bundle['witness']['id'], 'lines': lines}
+
+
+def load(source):
+    rows = provider_pages(source) if source.is_file() else (
+        json.loads(path.read_bytes()) for path in sorted(source.glob('*.json'))
+    )
     pages = {}
-    for path in sorted(directory.glob('*.json')):
-        page = json.loads(path.read_bytes())
+    for page in rows:
         words = ''.join(line_key(line['prediction']) for line in page['lines']
                         if line['region'] == 'body' or line['region'].startswith('index-'))
         # Very short pages are ambiguous even when all detected text agrees.
         keys = {words[i:i + 5] for i in range(len(words) - 4)} if len(words) >= 300 else set()
-        pages[page['scan']] = (path, keys, page)
+        pages[page['scan']] = (keys, page)
     return pages
 
 
-def candidates(base, witness, offset, radius, anchors):
+def candidates(base, witness, offset, radius, anchors, min_score, min_gap):
     floor = 0
     current_offset = offset
     results = {}
-    for scan, (_, key, _) in base.items():
+    for scan, (key, _) in base.items():
         if scan in anchors:
             target, label = anchors[scan]
             if target not in witness or target <= floor:
@@ -40,13 +66,13 @@ def candidates(base, witness, offset, radius, anchors):
         ranked = []
         if key:
             for other in range(low, high):
-                _, keys, _ = witness.get(other, (None, set(), None))
+                keys, _ = witness.get(other, (set(), None))
                 if keys:
                     ranked.append((len(key & keys) / len(key | keys), other))
         ranked.sort(reverse=True)
         best, target = ranked[0] if ranked else (0, None)
         next_best = ranked[1][0] if len(ranked) > 1 else 0
-        if best >= 0.48 and best - next_best >= 0.08:
+        if best >= min_score and best - next_best >= min_gap:
             results[scan] = {'scan': target, 'status': 'candidate', 'score': round(best, 4)}
             floor = target
             current_offset = target - scan
@@ -60,14 +86,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('base', type=Path)
     parser.add_argument('output', type=Path)
-    parser.add_argument('--copy', action='append', required=True, help='Witness ID:scan offset:output folder')
+    parser.add_argument('--copy', action='append', required=True,
+                        help='Witness ID:scan offset:output folder or sealed provider result')
     parser.add_argument('--anchors', type=Path, help='Reviewed pairs keyed by witness and base scan')
     parser.add_argument('--radius', type=int, default=8)
+    parser.add_argument('--min-page-score', type=float, default=0.48)
+    parser.add_argument('--min-score-gap', type=float, default=0.08)
     args = parser.parse_args()
+    if not 0 < args.min_page_score <= 1 or not 0 <= args.min_score_gap <= 1 or args.radius < 1:
+        parser.error('Use page-score thresholds in [0, 1] and a positive search radius')
     base = load(args.base)
     if not base:
         parser.error('No base OCR found')
-    base_name = next(iter(base.values()))[2]['witness']
+    base_name = next(iter(base.values()))[1]['witness']
     known = json.loads(args.anchors.read_bytes()) if args.anchors else {}
     comparison = {}
     others = {}
@@ -78,19 +109,21 @@ def main():
             parser.error(f'Missing or duplicate witness {name}')
         anchors = {int(scan): (pair['scan'], pair['printed_folio'])
                    for scan, pair in known.get(name, {}).items()}
-        comparison[name] = candidates(base, pages, int(offset), args.radius, anchors)
+        comparison[name] = candidates(
+            base, pages, int(offset), args.radius, anchors, args.min_page_score, args.min_score_gap,
+        )
         others[name] = pages
     args.output.mkdir(parents=True, exist_ok=True)
     counts = {name: Counter(row['status'] for row in rows.values()) for name, rows in comparison.items()}
     outcomes = Counter()
     with (args.output / 'line-review.jsonl').open('w', encoding='utf-8') as queue:
-        for scan, (path, _, _) in base.items():
-            lines = body_rows(path)
+        for scan, (_, page) in base.items():
+            lines = body_rows_of(page)
             aligned = {}
             for name, source in others.items():
                 target = comparison[name][scan]['scan']
                 if target is not None:
-                    aligned[name] = paired(lines, body_rows(source[target][0]))
+                    aligned[name] = paired(lines, body_rows_of(source[target][1]))
             if not aligned:
                 continue
             for index, (key, _, row) in enumerate(lines):
@@ -105,7 +138,9 @@ def main():
                         'lines': {base_name: row, **{n: m[2] for n, m in matches.items()}},
                         'pages': {n: comparison[n][scan] for n in aligned},
                     }, ensure_ascii=False) + '\n')
-    report = {'base': base_name, 'counts': counts, 'comparison': comparison, 'line_outcomes': outcomes}
+    report = {'base': base_name, 'counts': counts, 'comparison': comparison, 'line_outcomes': outcomes,
+              'matching': {'radius': args.radius, 'min_page_score': args.min_page_score,
+                           'min_score_gap': args.min_score_gap}}
     (args.output / 'scan-crosswalk.json').write_text(json.dumps(report, indent=2) + '\n')
     print(json.dumps({'counts': counts, 'line_outcomes': outcomes}, indent=2))
 
