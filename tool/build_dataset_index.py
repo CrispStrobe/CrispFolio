@@ -9,6 +9,7 @@ import argparse
 import gzip
 import hashlib
 import json
+from collections import Counter, defaultdict
 from pathlib import Path
 import re
 import time
@@ -18,6 +19,35 @@ ROOT = Path(__file__).resolve().parents[1]
 HF = "https://huggingface.co"
 DATASET = "cstr/crispfolio-sources"
 REVISION = re.compile(r"[a-f0-9]{40}")
+OPENITI_LICENCE = "CC-BY-NC-SA-4.0"
+SCAN_FORMATS = {"pdf", "djvu", "djv", "tif", "tiff", "jpg", "jpeg", "png", "webp"}
+
+
+def reviewed_openiti():
+    """The ALP round-3 publisher reviewed these exact source URLs and bytes."""
+    registry = json.loads((ROOT / "tool/arabico_latin_round3.json").read_text(encoding="utf-8"))
+    return {f"authors/{r['author']}/works/{r['work']}/openiti-{r['item'].lower().replace('_', '-')}/ar-openiti-markdown.txt": r
+            for r in registry if r.get("provider") == "openiti"}
+
+
+def openiti_licence(v, source, reviewed):
+    r = reviewed.get(v.get("path"))
+    rev = v.get("source_revision") or ""
+    if not (r and source and REVISION.fullmatch(rev)
+            and f"/RELEASE/{rev}/data/" in r["url"]
+            and v.get("language") == "ar"
+            and v.get("sha256") == v.get("source_sha256") == r["sha256"]
+            and v.get("bytes") == r["bytes"]
+            and v.get("source_url") == source.get("download_url") == r["url"]
+            and source.get("url") == v.get("attribution_url") == r["meta_url"]
+            and v.get("licence") == source.get("licence") == OPENITI_LICENCE
+            and v.get("licence_tier") == "B" and v.get("store_eligible") is False
+            and v.get("commercial_training_candidate") is False
+            and v.get("credit") == source.get("credit") == r["credit"]
+            and "https://kitab-project.org/docs/openITI" in str(v.get("rights_basis", ""))
+            and "https://kitab-project.org/docs/openITI" in str(source.get("rights", ""))):
+        return None
+    return OPENITI_LICENCE
 
 
 def fetch(url):
@@ -74,7 +104,7 @@ def dataset_rows(revision, table):
     return rows
 
 
-def compact_catalog(authors, works, variants, reader, revision, sources=()):
+def compact_catalog(authors, works, variants, reader, revision, sources=(), ledger=None):
     """Build an author/work/variant metadata snapshot without inventing readers."""
     names = {a["id"]: a.get("name") or a["id"] for a in authors}
     work_map = {w["id"]: w for w in works}
@@ -88,6 +118,7 @@ def compact_catalog(authors, works, variants, reader, revision, sources=()):
     source_rows = {r["id"]: [r.get("title"), r.get("edition"), r.get("translator"),
                               r.get("year"), r.get("publisher"), r.get("url")]
                    for r in sources}
+    statuses = {r['path']: r['status'] for r in ledger or []}
     by_work = {}
     mapped = 0
     for v in variants:
@@ -99,6 +130,7 @@ def compact_catalog(authors, works, variants, reader, revision, sources=()):
         by_work.setdefault(key, []).append([
             v["id"], path, v.get("language"), v.get("licence"), v.get("format"),
             v.get("bytes"), reading_ids, f'{key}/{v.get("source", "")}',
+            statuses.get(path, "reader-mapped" if reading_ids else "unclassified"), v.get("quality"),
         ])
     # Retain catalogue-only works and variants whose parents have not yet been
     # enriched. A metadata row is not evidence that a reader parser exists.
@@ -110,12 +142,14 @@ def compact_catalog(authors, works, variants, reader, revision, sources=()):
                      by_work.get(key, [])])
     return {"schema": 1, "dataset": DATASET, "revision": revision,
             "columns": ["workId", "authorId", "author", "title", "variants"],
-            "variantColumns": ["id", "path", "language", "licence", "format", "bytes", "readerIds", "sourceId"],
+            "variantColumns": ["id", "path", "language", "licence", "format", "bytes", "readerIds", "sourceId", "readerStatus", "quality"],
             "sourceColumns": ["title", "edition", "translator", "year", "publisher", "url"],
             "sources": source_rows,
             "counts": {"authors": len(names), "works": len(rows),
                        "variants": len(variants), "sources": len(source_rows), "exactReaderPathMatches": mapped,
-                       "readerRows": len(reader)},
+                       "readerRows": len(reader),
+                       "worksWithReader": sum(any(v[6] and v[8] == "reader-mapped" for v in row[4]) for row in rows),
+                       "readerStatusCounts": dict(Counter(r['status'] for r in ledger or []))},
             "works": rows}
 
 
@@ -125,6 +159,10 @@ FALLBACK_LICENCES = {
     "public_domain": "LicenseRef-Public-Domain",
     "LicenseRef-Public-Domain": "LicenseRef-Public-Domain",
     "CC0-1.0": "CC0-1.0",
+    "CC-BY-2.0": "CC-BY-2.0",
+    "CC-BY-SA-2.0": "CC-BY-SA-2.0",
+    "CC-BY-SA-2.5": "CC-BY-SA-2.5",
+    "CC-BY-2.5": "CC-BY-2.5",
     "CC-BY-3.0": "CC-BY-3.0",
     "CC-BY-4.0": "CC-BY-4.0",
     "CC-BY-SA-3.0": "CC-BY-SA-3.0",
@@ -144,6 +182,9 @@ def dataset_parser(v):
     source = v.get("source") or ""
     quality = str(v.get("quality") or "").lower()
     if form == "txt" and path.endswith(".txt"):
+        if path.endswith("-openiti-markdown.txt") or source.startswith("openiti-"):
+            return "openiti" if (path.endswith("-openiti-markdown.txt")
+                                 and source.startswith("openiti-") and "openiti" in quality) else None
         if path.endswith("-wikitext.txt"):
             return None  # raw wiki navigation/markup is source evidence, not a reading
         # The commentary and sermon batches use the bare source ID and
@@ -166,24 +207,98 @@ def dataset_parser(v):
     return None
 
 
-def additional_reader_rows(authors, works, sources, variants, reader, revision):
-    """Provide a conservative generic route for original, unmapped text bytes.
+def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path, reviewed):
+    """Return the exact primary hold and parser/licence, shared by build and ledger."""
+    path = v.get("path") or ""
+    aid = v["author"]
+    wid = f'{aid}/{v["work"]}'
+    sid = f'{wid}/{v["source"]}'
+    w, source = work_map.get(wid), source_map.get(sid)
+    parser = dataset_parser(v)
+    licence = (openiti_licence(v, source, reviewed) if parser == "openiti"
+               else FALLBACK_LICENCES.get(v.get("licence")))
+    if not (w and source and author_names.get(aid) and w.get("title")):
+        return "identity-or-source-missing", parser, licence
+    if not licence:
+        return "openiti-review-required" if parser == "openiti" else "rights-not-admitted", parser, licence
+    if parser != "openiti" and FALLBACK_LICENCES.get(source.get("licence")) != licence:
+        return "source-licence-mismatch", parser, licence
+    if not (v.get("credit") and (v.get("rights_basis") or source.get("rights"))
+            and not (isinstance(source.get("rights"), dict) and source["rights"].get("pass") is False)):
+        return "rights-evidence-missing-or-held", parser, licence
+    if not v.get("quality"):
+        return "quality-metadata-missing", parser, licence
+    if not (re.fullmatch(r"[a-f0-9]{64}", v.get("sha256") or "")
+            and isinstance(v.get("bytes"), int) and v["bytes"] > 0):
+        return "missing-integrity-metadata", parser, licence
+    if v["bytes"] > 50_000_000:
+        return "oversized-text", parser, licence
+    if not (re.fullmatch(r"[a-z]{2,3}(?:-[a-zA-Z0-9]+)*", v.get("language") or "")
+            and path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/")
+            and not re.search(r"[|\x00-\x20]", path) and ".." not in path.split("/")):
+        return "unsupported-language-or-path", parser, licence
+    if parser is None:
+        return "unsupported-format", parser, licence
+    original = variants_by_path.get(v.get("derived_from"), {})
+    conversion = (v.get("conversion_type") == "wikitext-reading-v1"
+                  and v.get("conversion_verified") is True
+                  and (v.get("derived_from") or "").endswith("-wikitext.txt")
+                  and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
+                  and original.get("sha256") == v.get("derived_from_sha256")
+                  and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence")))
+    if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (
+            conversion or (v.get("page_coverage") or {}).get("pass_gate")):
+        return "derivation-quality-held", parser, licence
+    return None, parser, licence
 
-    Metadata is the rights gate, never a guess from an ancient author's death.
-    The actual downloaded payload is SHA-256 verified before parsing in Dart.
-    Non-text formats and ambiguous XML/JSON must use a reviewed importer.
-    """
+
+def reader_path_set(reader):
+    return {row.split("\t")[6].split("|", 1)[0] for _, row in reader if len(row.split("\t")) >= 7}
+
+
+def reader_gap_ledger(authors, works, sources, variants, reader, reviewed=None):
+    """One reason per catalogue variant, distinguishing source evidence from real gaps."""
     names = {a["id"]: a.get("name") for a in authors}
     work_map = {w["id"]: w for w in works}
     source_map = {s["id"]: s for s in sources}
-    mapped = set()
-    for _, row in reader:
-        cells = row.split("\t")
-        if len(cells) >= 7:
-            mapped.add(cells[6].split("|", 1)[0])
+    by_path = {v.get("path"): v for v in variants}
+    mapped = reader_path_set(reader)
+    by_edition = defaultdict(list)
+    for v in variants:
+        if v.get("path") in mapped and str(v.get("format", "")).lower() not in SCAN_FORMATS:
+            by_edition[(v["author"], v["work"], v["source"], v.get("language"))].append(v["path"])
+    reviewed = reviewed_openiti() if reviewed is None else reviewed
+    ledger = []
+    for v in variants:
+        path = v.get("path") or ""
+        form = str(v.get("format", "")).lower()
+        siblings = by_edition[(v["author"], v["work"], v["source"], v.get("language"))]
+        if form in SCAN_FORMATS:
+            status = "facsimile-with-reader" if siblings else "facsimile-needs-text"
+        elif path.endswith("-wikitext.txt"):
+            derived = any(by_path.get(p, {}).get("derived_from") == path for p in siblings)
+            status = "source-markup-with-reader" if derived else "source-markup-needs-conversion"
+        elif path in mapped:
+            status = "reader-mapped"
+        else:
+            status, _, _ = generic_reader_hold(v, names, work_map, source_map, by_path, reviewed)
+            status = status or "eligible-but-unmapped"
+        ledger.append({"id": v["id"], "path": path, "author": v["author"], "work": v["work"],
+                       "source": v["source"], "language": v.get("language"), "format": form,
+                       "licence": v.get("licence"), "bytes": v.get("bytes"),
+                       "quality": v.get("quality"), "status": status, "relatedReaderPaths": siblings})
+    return ledger
+
+
+def additional_reader_rows(authors, works, sources, variants, reader, revision, reviewed=None):
+    """Provide a conservative generic route for original, unmapped text bytes."""
+    names = {a["id"]: a.get("name") for a in authors}
+    work_map = {w["id"]: w for w in works}
+    source_map = {s["id"]: s for s in sources}
     rows = []
-    seen = set(mapped)
+    seen = reader_path_set(reader)
     variants_by_path = {v.get("path"): v for v in variants}
+    reviewed = reviewed_openiti() if reviewed is None else reviewed
     for v in variants:
         path = v.get("path") or ""
         if path in seen:
@@ -192,32 +307,8 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision):
         wid = f'{aid}/{v["work"]}'
         sid = f'{wid}/{v["source"]}'
         w, source = work_map.get(wid), source_map.get(sid)
-        licence = FALLBACK_LICENCES.get(v.get("licence"))
-        if not (w and source and names.get(aid) and w.get("title") and licence
-                and FALLBACK_LICENCES.get(source.get("licence")) == licence
-                and v.get("credit") and (v.get("rights_basis") or source.get("rights"))
-                and v.get("quality") and not (isinstance(source.get("rights"), dict)
-                    and source["rights"].get("pass") is False)
-                and re.fullmatch(r"[a-f0-9]{64}", v.get("sha256") or "")
-                and isinstance(v.get("bytes"), int) and 0 < v["bytes"] <= 50_000_000
-                and re.fullmatch(r"[a-z]{2,3}(?:-[a-zA-Z0-9]+)*", v.get("language") or "")
-                and path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/") and not re.search(r"[|\x00-\x20]", path)
-                and ".." not in path.split("/")):
-            continue
-        parser = dataset_parser(v)
-        if parser is None:
-            continue
-        # A newly derived OCR without a successful screen must not appear
-        # as a reading edition simply because its filename ends in .txt.
-        original = variants_by_path.get(v.get("derived_from"), {})
-        conversion = (v.get("conversion_type") == "wikitext-reading-v1"
-                      and v.get("conversion_verified") is True
-                      and (v.get("derived_from") or "").endswith("-wikitext.txt")
-                      and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
-                      and original.get("sha256") == v.get("derived_from_sha256")
-                      and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence")))
-        if (v.get("derived_from") or "pass_gate" in (v.get("page_coverage") or {})) and not (
-                conversion or (v.get("page_coverage") or {}).get("pass_gate")):
+        hold, parser, licence = generic_reader_hold(v, names, work_map, source_map, variants_by_path, reviewed)
+        if hold:
             continue
         # Different editions are distinct even when their titles coincide.
         # Full digest of the path keeps the local ID stable across revisions.
@@ -242,7 +333,8 @@ def build(site, commit, revision):
                                          ("authors", "works", "variants", "sources"))
     extra = additional_reader_rows(authors, works, sources, variants, reader, revision)
     reader.extend(extra)
-    catalog = compact_catalog(authors, works, variants, reader, revision, sources=sources)
+    ledger = reader_gap_ledger(authors, works, sources, variants, reader)
+    catalog = compact_catalog(authors, works, variants, reader, revision, sources=sources, ledger=ledger)
     catalog["counts"]["genericEtextReaders"] = len(extra)
     assets = site / "assets"
     assets.mkdir(parents=True, exist_ok=True)
@@ -253,6 +345,7 @@ def build(site, commit, revision):
     target.mkdir(parents=True, exist_ok=True)
     index_data = json.dumps(catalog, ensure_ascii=False, separators=(",", ":")).encode()
     (target / "catalog.json").write_bytes(index_data)
+    (target / "reader-gaps.jsonl").write_text("".join(json.dumps(r, ensure_ascii=False, separators=(",", ":")) + "\n" for r in ledger if r["status"] != "reader-mapped"), encoding="utf-8")
     (target / "summary.json").write_text(json.dumps({
         "dataset": DATASET, "revision": revision, "readerCommit": commit,
         **catalog["counts"]}, indent=2) + "\n", encoding="utf-8")

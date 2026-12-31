@@ -2,7 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from build_dataset_index import additional_reader_rows, compact_catalog, dataset_parser, reader_rows
+from build_dataset_index import (additional_reader_rows, compact_catalog, dataset_parser,
+                                 reader_gap_ledger, reader_rows, reviewed_openiti)
 
 
 class DatasetIndexTest(unittest.TestCase):
@@ -78,6 +79,69 @@ class DatasetIndexTest(unittest.TestCase):
         self.assertIsNone(parser('he-json.json', 'json', 'unknown', 'transcription'))
         self.assertIsNone(parser('ar-wikitext.txt', 'txt', 'wikisource-ws-ar-1', 'transcription'))
         self.assertIsNone(parser('scan.pdf', 'pdf', 'eebo-tcp', 'TEI P5 XML'))
+
+    def test_reviewed_openiti_reading_only_with_exact_tier_b_source(self):
+        reviewed = reviewed_openiti()
+        path, item = next((p, r) for p, r in reviewed.items() if r["author"] == "al-farabi")
+        aid, work, source = path.split("/")[1], path.split("/")[3], path.split("/")[4]
+        authors = [{"id": aid, "name": "al-Fārābī"}]
+        works = [{"id": f"{aid}/{work}", "title": item["title"]}]
+        revision = item["url"].split("/RELEASE/")[1].split("/")[0]
+        licence = "CC-BY-NC-SA-4.0"
+        basis = "OpenITI corpus grant https://kitab-project.org/docs/openITI"
+        sr = dict(id=f"{aid}/{work}/{source}", licence=licence,
+                  credit=item["credit"], url=item["meta_url"], download_url=item["url"],
+                  rights={"basis": basis})
+        v = dict(id="openiti", author=aid, work=work, source=source, path=path,
+                 language="ar", format="txt", licence=licence, credit=item["credit"],
+                 bytes=item["bytes"], sha256=item["sha256"], source_sha256=item["sha256"],
+                 source_revision=revision, source_url=item["url"], attribution_url=item["meta_url"],
+                 quality="pinned OpenITI mARkdown community transcription", rights_basis=basis,
+                 licence_tier="B", store_eligible=False, commercial_training_candidate=False)
+        def rows(variant, s=sr):
+            return additional_reader_rows(authors, works, [s], [variant], [], "a"*40, reviewed)
+        row = rows(v)
+        self.assertEqual(len(row), 1)
+        self.assertEqual(row[0][1].split("\t")[-1], "openiti")
+        self.assertEqual(row[0][1].split("\t")[7], licence)
+        self.assertFalse(rows(dict(v, sha256="f"*64)))
+        self.assertFalse(rows(dict(v, store_eligible=True)))
+        self.assertFalse(rows(dict(v, commercial_training_candidate=True)))
+        self.assertFalse(rows(dict(v, source_revision="f"*40)))
+        self.assertFalse(rows(dict(v, path=path.replace("-markdown", "-unreviewed"))))
+        self.assertFalse(rows(v, dict(sr, licence="CC-BY-4.0")))
+        self.assertFalse(rows(v, dict(sr, rights={"basis": basis, "pass": False})))
+
+    def test_gap_ledger_distinguishes_reader_source_and_held_text(self):
+        authors = [{"id": "a", "name": "Author"}]
+        works = [{"id": "a/w", "title": "Work"}]
+        sources = [{"id": "a/w/s", "title": "Source", "licence": "public_domain",
+                    "rights": {"basis": "historical print"}}]
+        base = dict(author="a", work="w", source="s", language="ar",
+                    licence="public_domain", bytes=100, sha256="f"*64,
+                    credit="Owner", quality="transcription")
+        def var(i, name, fmt, **extra):
+            return dict(base, id=i, path="authors/a/works/w/s/" + name, format=fmt, **extra)
+        original = var("raw", "ar-wikitext.txt", "txt")
+        text = var("reading", "ar-reading.txt", "txt", derived_from=original["path"],
+                   derived_from_sha256="f"*64, conversion_type="wikitext-reading-v1",
+                   conversion_verified=True)
+        scan = var("scan", "ar-facsimile.pdf", "pdf")
+        missing = dict(scan, id="scan2", language="he", path=scan["path"].replace("/ar-", "/he-"))
+        blocked = dict(var("held", "held.txt", "txt"), licence="unknown")
+        oversized = dict(var("huge", "huge.txt", "txt"), bytes=51_000_000)
+        unsupported = var("xml", "raw.xml", "xml")
+        variants = [original, text, scan, missing, blocked, oversized, unsupported]
+        rows = additional_reader_rows(authors, works, sources, variants, [], "a"*40, {})
+        ledger = reader_gap_ledger(authors, works, sources, variants, rows, {})
+        self.assertEqual({r["id"]:r["status"] for r in ledger}, {
+            "raw": "source-markup-with-reader", "reading": "reader-mapped",
+            "scan": "facsimile-with-reader", "scan2": "facsimile-needs-text",
+            "held": "rights-not-admitted", "huge": "oversized-text", "xml": "unsupported-format"})
+        catalog = compact_catalog(authors, works, variants, rows, "a"*40, sources, ledger)
+        self.assertEqual(catalog["counts"]["worksWithReader"], 1)
+        self.assertEqual(sum(catalog["counts"]["readerStatusCounts"].values()), len(variants))
+        self.assertEqual(catalog["works"][0][4][0][8], "source-markup-with-reader")
 
     def test_malformed_index_fails_closed(self):
         with tempfile.TemporaryDirectory() as folder:

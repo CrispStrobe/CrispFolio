@@ -1,13 +1,17 @@
 name: Verify expanded dataset parser coverage
 on:
   push:
-    branches: [codex/dataset-catalogue-author-search]
+    branches: [codex/dataset-catalogue-author-search, codex/etext-openiti-ledger]
     paths:
       - '.github/workflows/verify-expanded-dataset.yml'
       - 'packages/folio_import/lib/src/collections.dart'
       - 'packages/folio_import/test/work_corpus_test.dart'
       - 'packages/folio_import/test/collections_test.dart'
       - 'tool/benchmark_dataset_search.dart'
+      - 'tool/build_dataset_index.py'
+      - 'tool/test_build_dataset_index.py'
+      - 'tool/close_etext_gaps.py'
+      - 'app/web/dataset-index/index.html'
   workflow_dispatch:
 permissions:
   contents: read
@@ -30,10 +34,28 @@ jobs:
           git diff -- packages/folio_import/lib/src/collections.dart packages/folio_import/test/collections_test.dart packages/folio_import/test/work_corpus_test.dart
           dart test packages/folio_import/test/collections_test.dart --name 'dataset tickets|web dataset tickets'
           dart test packages/folio_import/test/work_corpus_test.dart --name 'Islamicate authorities'
-      - run: python3 -m unittest discover -s tool -p test_build_dataset_index.py
+      - run: |
+          python3 -m unittest discover -s tool -p test_build_dataset_index.py
+          python3 -m unittest discover -s tool -p test_close_etext_gaps.py
       - run: |
           python3 tool/build_dataset_index.py --site index-check --commit "$(git rev-parse HEAD)"
           cat index-check/dataset-index/summary.json
+          python3 - <<'PY'
+          import json, collections
+          rows=[json.loads(line) for line in open('index-check/dataset-index/reader-gaps.jsonl')]
+          print('GAPS BY FORMAT / REASON',dict(collections.Counter((r['format'],r['status']) for r in rows)))
+          for r in rows:
+              if r['author'] in {'al-farabi','averroes','ikhwan-al-safa'}:
+                  print('PRIORITY GAP',r['status'],r['path'])
+          print('HELD GROUPS',collections.Counter((r['status'],r['licence']) for r in rows).most_common(40))
+          print('ACTIVE TEXT GAP EXAMPLES')
+          seen=set()
+          for r in rows:
+              k=(r['status'],r['format'],r['licence'])
+              if k not in seen:
+                  print(k,r['path'],r['bytes'])
+                  seen.add(k)
+          PY
           ls -lh index-check/assets/reader-index.tsv.gz
           python3 - <<'PY'
           import gzip,collections
