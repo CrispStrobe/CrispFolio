@@ -278,6 +278,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(5, 'wikt-grc', 'grc', 'Ancient Greek'),
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
+  _georges,
   _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),

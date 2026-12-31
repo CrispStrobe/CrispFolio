@@ -38,11 +38,18 @@ void main() {
         if (a.kind == kind) a.id,
     ];
     final latin = _info('la-x-medieval');
-    expect(ids(latin, AidKind.dictionary), ['wikt-la-de', 'whitaker-la', 'lewis-short', 'wikt-la']);
+    expect(ids(latin, AidKind.dictionary), [
+      'georges',
+      'wikt-la-de',
+      'whitaker-la',
+      'lewis-short',
+      'wikt-la',
+    ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
       'lewis-short',
       'wikt-la',
+      'georges',
       'wikt-la-de',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
