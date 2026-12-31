@@ -1,0 +1,114 @@
+{
+  "purpose": "Format and execution smoke test. These samples do not establish held-out accuracy.",
+  "crop_mode": "polygon-mask",
+  "recognizer": {
+    "model": "kraken-ppocrv6-small",
+    "weights_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+    "kraken": "7.3",
+    "torch": "2.7.1"
+  },
+  "reference_lines": 157,
+  "missing_predictions": 0,
+  "missing_predictions_with_one_removed_per_script": 4,
+  "samples": [
+    {
+      "script": "latin",
+      "collection": "CREMMA Medii Aevi",
+      "witness": "Arras, Bibliothèque municipale, MS 861",
+      "page": "56r",
+      "scope": "ALTO v4",
+      "directory": "data/Arras-861",
+      "source_url": "https://github.com/HTR-United/CREMMA-Medieval-LAT/tree/292525969ad98380b398e6606a9c2a36d51913ae/data/Arras-861",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training and is represented in CATMuS.",
+      "rights": "Dataset catalogue lists CC BY 4.0. Scan reuse terms need a holding-institution check.",
+      "image": {
+        "file": "056r.jpg",
+        "width": 6208,
+        "height": 8280,
+        "sha256": "33b15dcef3f90b1b8beb34e964e43aa0fa040d60c0ae4c040ac8921497e6064c"
+      },
+      "annotation": {
+        "file": "056r.xml",
+        "sha256": "58aac4ffad3206b2e7267fecac3283cc8a24127c3f3ec69dad890c1d77202b1b",
+        "baselines": 71
+      },
+      "reference_lines": 71,
+      "smoke_cer_nfc_pct": 5.59
+    },
+    {
+      "script": "greek",
+      "collection": "EPARCHOS",
+      "witness": "British Library Add MS 6791",
+      "page": "6791 (1)",
+      "scope": "PAGE XML",
+      "archive": "eparchos.zip",
+      "archive_md5": "e172aa8b4017436e37cf25991b5bf8b8",
+      "source_url": "https://zenodo.org/records/4095301",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training.",
+      "rights": "Paired archive declares CC BY 4.0.",
+      "image": {
+        "file": "6791 (1).png",
+        "width": 788,
+        "height": 805,
+        "sha256": "456d4f9489a272e27ef62dc4f2539b31290a79e8065e0fff0a66ec2cdffe3006"
+      },
+      "annotation": {
+        "file": "6791 (1).xml",
+        "sha256": "e9df399ece0750cf1664cf871df14b30c4f31452836bed2d692f1d61cb77fd8d",
+        "baselines": 0
+      },
+      "reference_lines": 16,
+      "smoke_cer_nfc_pct": 35.04
+    },
+    {
+      "script": "arabic",
+      "collection": "RASAM-1",
+      "witness": "BULAC MS.ARA.1977",
+      "page": "BULAC_MS_ARA_1977_0012",
+      "scope": "PAGE XML",
+      "source_url": "https://github.com/calfa-co/rasam-dataset/blob/c670eb6e6b3292899873d8b98c6575b8defce96f/page/rasam1/BULAC_MS_ARA_1977_0012.xml",
+      "image_url": "https://bina.bulac.fr/iiif/2/295638/full/920,1417/0/default.jpg",
+      "canvas": "https://bina.bulac.fr/iiif/150327/canvas/p12",
+      "exposure": "Collection is listed in PP-OCRv6 small and medium training.",
+      "rights": "Project annotations are Apache-2.0. This separate IIIF scan is marked Copyright Not Evaluated.",
+      "image": {
+        "file": "BULAC_MS_ARA_1977_0012.jpg",
+        "width": 920,
+        "height": 1417,
+        "sha256": "13cc063d152bfc48cdea0d124b825578fc305565c785ecc79364e2fcb88755b6"
+      },
+      "annotation": {
+        "file": "BULAC_MS_ARA_1977_0012.xml",
+        "sha256": "1ec56fd912e403680340a4cdaf8908853f93b16137e10f024b30adebf4f8f3f3",
+        "baselines": 32
+      },
+      "reference_lines": 32,
+      "smoke_cer_nfc_pct": 17.0
+    },
+    {
+      "script": "hebrew",
+      "collection": "Pinkas",
+      "witness": "Pinkas dataset community register",
+      "page": "Page 132_1",
+      "scope": "PAGE XML",
+      "archive": "pinkas_dataset.zip",
+      "archive_md5": "802f14fbdb400efab9cb0808c3620be8",
+      "source_url": "https://zenodo.org/records/3569694",
+      "exposure": "PP-OCRv6 pretraining overlap is unverified. This page is used by HebOCRBench as a public Pinkas test sample.",
+      "rights": "Paired archive declares CC BY 4.0.",
+      "image": {
+        "file": "Page 132_1.jpg",
+        "width": 2732,
+        "height": 3976,
+        "sha256": "87129d6203378a4bf20ecf82f197c8eca6b3f7dde087ca0963e94849b9e697f7"
+      },
+      "annotation": {
+        "file": "Page 132_1.xml",
+        "sha256": "97012de884d16b1946f3dc009c7e8c4395561b8179375207a544494efeb82ffb",
+        "baselines": 0
+      },
+      "reference_lines": 38,
+      "smoke_cer_nfc_pct": 31.75
+    }
+  ]
+}
