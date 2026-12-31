@@ -292,7 +292,8 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     targetLanguage: 'en',
     licence: 'CC-BY-4.0',
     attribution: 'Open Scriptures Hebrew Bible Project',
-    sourceUrl: 'https://github.com/openscriptures/HebrewLexicon/blob/'
+    sourceUrl:
+        'https://github.com/openscriptures/HebrewLexicon/blob/'
         '21c9add13bc727d3a951361778e97e3ff7afd1ce/HebrewStrong.xml',
     aliases: ['HebrewStrong'],
   ),
