@@ -186,7 +186,7 @@ def compare(folio, official, morph, tolerance):
 
     def check(name, expected, observed, tol=0):
         passed = expected == observed
-        if isinstance(expected, (int, float)) and isinstance(observed, (int, float)):
+        if type(expected) in (int, float) and type(observed) in (int, float):
             passed = math.isfinite(observed) and abs(observed - expected) <= tol
         checks.append({
             "metric": name, "expected": expected, "observed": observed,

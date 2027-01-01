@@ -22,8 +22,9 @@ representative, or statistically powered sample.
   Massimiliano Cecchini, Timo Korkiakangas, Marco Passarotti and contributors;
   see the pinned upstream README for the annotation and conversion credits.
 * **Sanskrit:** [UD Sanskrit UFAL](https://github.com/UniversalDependencies/UD_Sanskrit-UFAL/tree/dfb6802fca96a447032a8b5743ab42d7507c4fec),
-  test split, CC BY-SA 4.0. Panchatantra data and UD annotations, with
-  attribution and source details in the pinned upstream README.
+  test split, CC BY-SA 4.0. Panchatantra data and UD annotations by
+  Puneet Dwivedi, Daniel Zeman, Erica Biagetti and contributors; see
+  the pinned upstream README for text sources and annotation credits.
 * The source and derived gold/prediction files are distributed under their
   respective [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
   terms. The repository does not need to vendor the full treebanks.
@@ -65,7 +66,8 @@ rounding. Any discrepancy fails the comparison and records both values.
 ## Replay
 
 Use the [GitHub Actions workflow](../../.github/workflows/study12-ud-baseline.yml)
-or run from the repository root with Python 3.11.11, Flutter 3.50.4/Dart,
+(pinned Ubuntu 24.04 runner) or run from the repository root with Python
+3.11.11, Flutter 3.50.4/Dart,
 CPU PyTorch 2.5.1 and Stanza 1.10.1 installed:
 
 ```sh
