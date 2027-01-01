@@ -156,6 +156,6 @@ export 'src/notebook.dart';
 export 'src/intertext_network.dart';
 export 'src/hypotheses.dart';
 export 'src/study_benchmark.dart';
-export 'src/guide_commentaries.dart';
+export 'src/commentary_map.dart';
 export 'src/topic_model.dart';
 export 'src/authorship.dart';

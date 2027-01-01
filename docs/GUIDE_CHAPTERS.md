@@ -19,24 +19,28 @@ To regenerate, verify each source hash before parsing. For each of the three key
 
 Before using these candidates for quotation detection, inspect incipits, chapter boundaries and individual lemmata. A positional match alone provides no evidence of direct quotation.
 
-## Using the bidirectional index in CrispFolio
+## Using this dataset in CrispFolio
 
-CrispFolio bundles all 178 chapter positions, 726 candidate links, 164 explicit export gaps, and pinned SHA-256 digests in one shared offline index across the CLI, MCP server, and Flutter Reader:
+CrispFolio does **not** hardcode Maimonides’ *Guide* in Dart. Instead, [`docs/guide-chapters.json`](guide-chapters.json) is loaded as a declarative dataset file by the universal [Commentary Maps](COMMENTARY_MAPS.md) engine (`folio commentary-map` / MCP `commentary_map` / `CommentaryMapPage`):
 
 ```bash
+# Import the checked-in chapter index into local storage (<FOLIO_HOME>/commentary-maps/)
+folio commentary-map --action=import --id=maimonides-guide-he --map=@docs/guide-chapters.json
+
 # Forward: Guide -> 5 commentaries (explicitly discloses Abarbanel gap at Part II ch. 1)
-folio guide-links --ref="Part 2.1.1"
+folio commentary-map --map=maimonides-guide-he --ref="Part 2.1.1"
 
 # Reverse: Commentary -> Guide + 4 sibling commentaries (e.g. Abarbanel's first Part II chapter)
-folio guide-links --from=abarbanel --ref="II.19"
+folio commentary-map --map=maimonides-guide-he --from=abarbanel --ref="II.19"
 
 # Part coverage and export-gap summary (TSV or Markdown)
-folio guide-links --part=2 --gaps_only=yes --format=tsv
+folio commentary-map --map=maimonides-guide-he --group=2 --gaps_only=yes --format=tsv
 
-# Layer human review records over positional candidates without mutating the pinned index
-folio guide-links --ref="Part 1.1.1" --reviews=@guide_reviews.tsv --format=markdown
+# Layer human review records over positional candidates without mutating the pinned dataset
+folio commentary-map --map=maimonides-guide-he --ref="Part 1.1.1" --reviews=@guide_reviews.tsv --format=markdown
 ```
 
-- **MCP tool:** `guide_commentary_links` accepts the same parameters (`ref`, `from`, `part`, `gaps_only`, `reviews`, `attest`, `format`).
-- **Live pack attestation (`--attest=yes`):** When the *Guide* or commentary packs are installed locally, CrispFolio extracts Hebrew incipits and heuristic lexical overlap tokens as an inspectable corroboration aid, while strictly keeping unreviewed candidates labelled `Unreviewed positional candidate`.
-- **Flutter Reader:** Open Maimonides’ *Guide for the Perplexed* or any of the five commentaries in **Work details** and select **Guide & 5 Commentaries (178 chapters)** to switch directions, inspect gaps, record in-session human reviews, and export TSV, Markdown, or JSON.
+- **Direct file queries:** You can also pass `--map=@docs/guide-chapters.json` directly on any `--ref` or coverage query without importing first.
+- **MCP tool:** `commentary_map` accepts the same parameters (`action`, `map`, `id`, `ref`, `from`, `group`, `gaps_only`, `reviews`, `attest`, `format`).
+- **Live pack attestation (`--attest=yes`):** When matching packs are installed locally, CrispFolio extracts incipits and script-agnostic lexical overlap tokens as an inspectable corroboration aid, while strictly keeping unreviewed candidates labelled `Unreviewed candidate`.
+- **Flutter Reader:** Once imported into `Shelf`, the map automatically appears on **Work details** for the *Guide* and any of the five commentaries, opening the universal `CommentaryMapPage` in that edition’s direction.
