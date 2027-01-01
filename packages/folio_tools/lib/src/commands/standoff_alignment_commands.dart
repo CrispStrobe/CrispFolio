@@ -147,6 +147,123 @@ Future<Json> _standoffAlign(Library library, Json a) async {
         'document': doc.toJson(),
       };
 
+    case 'catalog':
+      final revision = (a['revision'] as String? ?? '').trim();
+      final effectiveRevision = revision.isEmpty ? defaultStandoffCatalogRevision : revision;
+      final filterEdition = (a['source'] as String? ?? '').trim();
+      final RemoteStandoffAlignmentIndex index;
+      try {
+        index = await fetchRemoteStandoffIndex(
+          client: standoffRemoteClientOverride,
+          baseUri: standoffRemoteBaseUriOverride,
+          revision: effectiveRevision,
+        );
+      } on FormatException catch (e) {
+        throw UserError(e.message);
+      }
+      final localDocs = await store.listAlignments();
+      final localKeys = {
+        for (final d in localDocs)
+          standoffPairKey(d.provenance.sourceEditionId, d.provenance.targetEditionId),
+      };
+      final entries = filterEdition.isEmpty ? index.entries : index.forEdition(filterEdition);
+      return {
+        'action': 'catalog',
+        'revision': effectiveRevision,
+        'updated': index.updated,
+        if (filterEdition.isNotEmpty) 'filter_edition': filterEdition,
+        'count': entries.length,
+        'alignments': [
+          for (final entry in entries)
+            {
+              ...entry.toJson(),
+              'installed_locally': localKeys.contains(entry.pairKey),
+              'source_installed': installedIds.contains(entry.sourceEditionId),
+              'target_installed': installedIds.contains(entry.targetEditionId),
+            },
+        ],
+      };
+
+    case 'fetch':
+      final revision = (a['revision'] as String? ?? '').trim();
+      final effectiveRevision = revision.isEmpty ? defaultStandoffCatalogRevision : revision;
+      final pairId = (a['pair'] as String? ?? '').trim();
+      final srcId = (a['source'] as String? ?? '').trim();
+      final tgtId = (a['target'] as String? ?? '').trim();
+      final fetchAll = a['all'] == true || '${a['all'] ?? ''}'.trim().toLowerCase() == 'true';
+      final RemoteStandoffAlignmentIndex index;
+      try {
+        index = await fetchRemoteStandoffIndex(
+          client: standoffRemoteClientOverride,
+          baseUri: standoffRemoteBaseUriOverride,
+          revision: effectiveRevision,
+        );
+      } on FormatException catch (e) {
+        throw UserError(e.message);
+      }
+      final targets = <RemoteStandoffAlignmentEntry>[];
+      if (pairId.isNotEmpty) {
+        final match = index.findById(pairId);
+        if (match == null) {
+          throw UserError('No published stand-off alignment with pair id "$pairId".');
+        }
+        targets.add(match);
+      } else if (srcId.isNotEmpty || tgtId.isNotEmpty) {
+        if (srcId.isEmpty || tgtId.isEmpty) {
+          throw UserError(
+            'action="fetch" requires both --source and --target, or --pair, or --all.',
+          );
+        }
+        final match = index.findForPair(srcId, tgtId);
+        if (match == null) {
+          throw UserError('No published stand-off alignment found for "$srcId" and "$tgtId".');
+        }
+        targets.add(match);
+      } else if (fetchAll) {
+        for (final entry in index.entries) {
+          if (installedIds.contains(entry.sourceEditionId) &&
+              installedIds.contains(entry.targetEditionId)) {
+            targets.add(entry);
+          }
+        }
+      } else {
+        throw UserError(
+          'action="fetch" requires --pair=<id>, --source=<id> --target=<id>, or --all=true.',
+        );
+      }
+
+      final fetched = <Json>[];
+      for (final entry in targets) {
+        try {
+          final result = await syncRemoteStandoffAlignment(
+            library,
+            entry,
+            client: standoffRemoteClientOverride,
+            baseUri: standoffRemoteBaseUriOverride,
+            revision: effectiveRevision,
+            sureThreshold: sureThreshold,
+          );
+          fetched.add({
+            'id': entry.id,
+            'sha256': entry.sha256,
+            'bytes': entry.bytes,
+            'hydrated': result.hydrated,
+            'source_installed': result.sourceInstalled,
+            'target_installed': result.targetInstalled,
+            'note': ?result.note,
+            'summary': result.summary.toJson(),
+          });
+        } on FormatException catch (e) {
+          throw UserError(e.message);
+        }
+      }
+      return {
+        'action': 'fetch',
+        'revision': effectiveRevision,
+        'count': fetched.length,
+        'fetched': fetched,
+      };
+
     case 'remove':
       final srcId = _requireEditionParam(a, 'source', 'remove');
       final tgtId = _requireEditionParam(a, 'target', 'remove');
@@ -166,10 +283,17 @@ Future<Json> _standoffAlign(Library library, Json a) async {
 
     default:
       throw UserError(
-        'Unknown action "$action" for standoff-align: use list, import, inspect, export, or remove.',
+        'Unknown action "$action" for standoff-align: use list, catalog, fetch, import, inspect, export, or remove.',
       );
   }
 }
+
+/// Optional test hook allowing offline unit tests to supply a mock [http.Client]
+/// for `standoff-align --action=catalog|fetch`.
+http.Client? standoffRemoteClientOverride;
+
+/// Optional test hook overriding the remote catalog base URI for tests.
+Uri? standoffRemoteBaseUriOverride;
 
 String _showStandoffAlign(Json r) {
   final action = r['action'] as String? ?? 'list';
@@ -187,6 +311,38 @@ String _showStandoffAlign(Json r) {
               'p=${item['paragraph_units']} s=${item['sentence_units']} '
               'w=${item['word_units']} unaligned=${item['unaligned_units']}'
               '${item['model_id'] != null ? ' model=${item['model_id']}' : ''}',
+      ].join('\n');
+
+    case 'catalog':
+      final items = _list(r, 'alignments');
+      if (items.isEmpty) {
+        return 'No published stand-off alignments found.';
+      }
+      return [
+        'Published stand-off alignments (${items.length}, revision ${r['revision']}):',
+        for (final item in items)
+          '  ${item['id']} (${item['source_language']}->${item['target_language']}) '
+              '${item['source_edition_id']} <-> ${item['target_edition_id']} '
+              'p=${item['paragraph_units_aligned']} s=${item['sentence_units_aligned']} '
+              'w=${item['word_links_total']}(${item['word_links_sure']} sure) '
+              '${item['installed_locally'] == true ? '[local]' : '[remote]'}',
+      ].join('\n');
+
+    case 'fetch':
+      final items = _list(r, 'fetched');
+      if (items.isEmpty) {
+        return 'No matching published stand-off alignments to fetch for installed editions.';
+      }
+      return [
+        'Fetched and verified ${items.length} stand-off alignment(s):',
+        for (final item in items)
+          () {
+            final summary = item['summary'] as Json;
+            return '  ${item['id']}: ${summary['source_edition_id']} <-> '
+                '${summary['target_edition_id']} '
+                '(p=${summary['paragraph_units']}, s=${summary['sentence_units']}, '
+                'w=${summary['word_units']}, hydrated=${item['hydrated'] == true ? 'yes' : 'no'})';
+          }(),
       ].join('\n');
 
     case 'import':
@@ -241,21 +397,34 @@ String _showStandoffAlign(Json r) {
 final standoffAlignmentCommand = Command(
   'standoff-align',
   'manage_standoff_alignments',
-  'Import, list, inspect, export, or remove persistent stand-off alignment packs '
-      '(.align.json or .align.json.gz) that link two editions across paragraph, sentence, '
-      'and word granularities without modifying the original .folio files.',
+  'List, browse remote catalog, fetch (SHA-256 verified), import, inspect, export, or remove '
+      'persistent stand-off alignment packs (.align.json or .align.json.gz) that link two editions '
+      'across paragraph, sentence, and word granularities without modifying the original .folio files.',
   [
-    const Param('action', 'Operation: list, import, inspect, export, or remove', fallback: 'list'),
+    const Param(
+      'action',
+      'Operation: list, catalog, fetch, import, inspect, export, or remove',
+      fallback: 'list',
+    ),
     const Param(
       'alignment',
       'Stand-off alignment JSON or base64 gzipped payload (for action=import)',
       table: true,
     ),
+    const Param('pair', 'Published catalog pair ID (e.g. ghazali-munqidh-ar-en) for action=fetch'),
     const Param(
       'source',
-      'First edition ID (filter for list; required for inspect, export, remove)',
+      'First edition ID (filter for list/catalog; required with target for fetch/inspect/export/remove)',
     ),
-    const Param('target', 'Second edition ID (required for inspect, export, remove)'),
+    const Param('target', 'Second edition ID (required for fetch/inspect/export/remove)'),
+    const Param(
+      'all',
+      'When true with action=fetch, fetch all published alignments whose both editions are installed',
+    ),
+    const Param(
+      'revision',
+      'Optional 40-hex commit SHA in cstr/crispfolio-sources for action=catalog|fetch',
+    ),
     const Param(
       'sure_threshold',
       'Confidence cutoff in [0, 1] separating sure word links from doubtful (?) links',

@@ -232,6 +232,57 @@ class Shelf extends ChangeNotifier
   Future<List<AlignmentExchangeDocument>> listStandoffAlignments({String? editionId}) =>
       standoffAlignmentStore.listAlignments(editionId: editionId);
 
+  RemoteStandoffAlignmentIndex? _remoteStandoffIndex;
+
+  /// Loads and caches the pinned remote stand-off alignment catalog index from
+  /// `cstr/crispfolio-sources` (`PAIR-05B`). Returns `null` in [offlineOnly] mode.
+  Future<RemoteStandoffAlignmentIndex?> loadRemoteStandoffCatalog({
+    bool forceRefresh = false,
+  }) async {
+    if (offlineOnly) return null;
+    if (!forceRefresh && _remoteStandoffIndex != null) {
+      return _remoteStandoffIndex;
+    }
+    final index = await fetchRemoteStandoffIndex(
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    _remoteStandoffIndex = index;
+    return index;
+  }
+
+  /// Looks up a published, digest-pinned stand-off alignment for ([editionA],
+  /// [editionB]) in either order. Returns `null` when [offlineOnly] or absent.
+  Future<RemoteStandoffAlignmentEntry?> findPublishedStandoffAlignment(
+    String editionA,
+    String editionB,
+  ) async {
+    final index = await loadRemoteStandoffCatalog();
+    return index?.findForPair(editionA, editionB);
+  }
+
+  /// Explicitly downloads, SHA-256-verifies, persists, and hydrates a published
+  /// stand-off alignment for ([editionA], [editionB]) from
+  /// `cstr/crispfolio-sources`.
+  Future<({RemoteStandoffAlignmentEntry entry, bool hydrated})?> downloadPublishedStandoffAlignment(
+    String editionA,
+    String editionB, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) async {
+    if (offlineOnly) {
+      throw StateError('Cannot download published stand-off alignments in offline mode.');
+    }
+    final entry = await findPublishedStandoffAlignment(editionA, editionB);
+    if (entry == null) return null;
+    final doc = await fetchRemoteStandoffAlignment(
+      entry,
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    final hydrated = await importStandoffAlignment(doc, sureThreshold: sureThreshold);
+    return (entry: entry, hydrated: hydrated);
+  }
+
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;
 

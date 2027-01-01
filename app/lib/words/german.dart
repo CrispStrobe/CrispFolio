@@ -2562,4 +2562,10 @@ const german = {
       'Externe Ausrichtung gespeichert, aber die Ausgabenrevisionen stimmen nicht überein.',
   'Stand-off alignment saved for another edition pair.':
       'Externe Ausrichtung für ein anderes Ausgabenpaar gespeichert.',
+  'Download published stand-off alignment': 'Veröffentlichte externe Ausrichtung herunterladen',
+  'Refresh published stand-off alignment': 'Veröffentlichte externe Ausrichtung aktualisieren',
+  'No published stand-off alignment found for this pair.':
+      'Keine veröffentlichte externe Ausrichtung für dieses Paar gefunden.',
+  'Published stand-off alignment downloaded and active.':
+      'Veröffentlichte externe Ausrichtung heruntergeladen und aktiv.',
 };

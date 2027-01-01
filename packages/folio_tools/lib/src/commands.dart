@@ -33,6 +33,7 @@ import 'cancel.dart';
 import 'commentary_map_store.dart';
 import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
+import 'standoff_alignment_remote.dart';
 import 'standoff_alignment_store.dart';
 import 'study_job_store.dart';
 import 'version.dart';
