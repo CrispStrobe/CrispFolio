@@ -69,6 +69,7 @@ const germanMessages = {
   'Edit the reference in the recipe to change an existing comparison':
       'Um den Vergleich zu ändern, den Referenztext im Rezept bearbeiten.',
   'Choose a reference text first': 'Zuerst einen Referenztext wählen.',
+  'Enter a graph query': 'Eine Graph-Abfrage eingeben.',
   'Search by meaning is not available here': 'Die semantische Suche ist hier nicht verfügbar.',
   'Choose a starting passage in the target (zero-based) and count 1–1000':
       'Startstelle im Zieltext (ab 0) und Anzahl der Stellen (1–1000) wählen.',

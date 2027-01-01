@@ -144,4 +144,67 @@ void main() {
     expect(find.text('Background study jobs'), findsNothing);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('ResearchPage builds, runs, and replays graph_search and graph_aggregate steps', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(1200, 1700)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final shelf = await shelfWith([_text('later')]);
+    final pack = await shelf.open('later');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: StatisticsPage(pack: pack)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    Future<void> tap(Finder finder) async {
+      await tester.ensureVisible(finder);
+      await tester.pumpAndSettle();
+      await tester.tap(finder);
+      await tester.pumpAndSettle();
+    }
+
+    await tap(find.byTooltip('Research recipes'));
+    final editor = find.byKey(const ValueKey('research-editor'));
+    String recipe() => tester.widget<TextField>(editor).controller!.text;
+
+    // Select Graph search and add a step with feature projection.
+    await tap(find.text('Feature counts'));
+    await tap(find.text('Graph search').last);
+    await tester.enterText(find.byKey(const ValueKey('research-graph-query')), 'word pos=VERB');
+    await tester.enterText(find.byKey(const ValueKey('research-graph-features')), 'pos');
+    await tester.pumpAndSettle();
+    await tap(find.text('Add step'));
+    expect(recipe(), contains('"op": "graph_search"'));
+    expect(recipe(), contains('"query": "word pos=VERB"'));
+    expect(recipe(), contains('"pos"'));
+
+    // Select Graph counts and add a step grouped by pos.
+    await tap(find.text('Graph search'));
+    await tap(find.text('Graph counts').last);
+    await tester.enterText(find.byKey(const ValueKey('research-graph-query')), 'word');
+    await tester.pumpAndSettle();
+    await tap(find.text('Add step'));
+    expect(recipe(), contains('"op": "graph_aggregate"'));
+    expect(recipe(), contains('"group_by": "pos"'));
+
+    // Run recipe in UI and verify graph_aggregate counts render and CLI replay matches.
+    await tap(find.text('Run recipe'));
+    expect(find.text('NOUN'), findsOneWidget);
+    expect(find.text('VERB'), findsOneWidget);
+
+    final saved = recipe();
+    final replay = await tester.runAsync(() => researchCommand(shelf, {'recipe': saved}));
+    final tables = replay!['tables'] as Map<String, List<Json>>;
+    expect(tables['graph_search'], hasLength(1));
+    expect(tables['graph_search']!.single['text'], 'creavit');
+    expect(tables['graph_search']!.single['pos'], 'VERB');
+    expect(tables['graph_aggregate'], hasLength(2));
+    expect(tester.takeException(), isNull);
+  });
 }
