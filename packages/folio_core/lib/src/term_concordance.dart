@@ -1780,6 +1780,61 @@ String exportWorkProfileTsv(WorkTermProfile profile) {
   return out.toString();
 }
 
+String _termMdEsc(String raw) =>
+    raw.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Formats a [WorkTermProfile] as a readable Markdown scholarly report with
+/// domain breakdown, attested forms, and sample passage references (`SCH-03`).
+String exportWorkProfileMarkdown(WorkTermProfile profile, {int? limit}) {
+  final out = StringBuffer()
+    ..writeln('# Philosophical Concept Profile: ${_termMdEsc(profile.editionTitle)}')
+    ..writeln()
+    ..writeln(
+      '- Edition: `${profile.editionId}` (${profile.language}) · '
+      'Passages with terms: **${profile.passagesWithTerms}/${profile.totalPassages}** · '
+      'Concepts attested: **${profile.entries.length}**',
+    );
+  if (profile.domainCounts.isNotEmpty) {
+    final sortedDomains = profile.domainCounts.entries.toList()
+      ..sort((a, b) => b.value.compareTo(a.value));
+    out.writeln('- Domains: ${sortedDomains.map((e) => '${e.key} (${e.value})').join(' · ')}');
+  }
+  out.writeln();
+  final rows = limit != null && limit > 0
+      ? profile.entries.take(limit).toList(growable: false)
+      : profile.entries;
+  if (rows.isEmpty) {
+    out.writeln('_No attested philosophical concepts found._');
+    return out.toString();
+  }
+  out
+    ..writeln('| Concept | Domain | Passages | Matched Forms | Sample Refs |')
+    ..writeln('|---|---|---:|---|---|');
+  for (final e in rows) {
+    out.writeln(
+      '| ${_termMdEsc(e.label)} (`${_termMdEsc(e.conceptId)}`) | '
+      '${_termMdEsc(e.domain)} | ${e.passageCount} | '
+      '${_termMdEsc(e.matchedForms.join(', '))} | '
+      '${_termMdEsc(e.sampleRefs.join(', '))} |',
+    );
+  }
+  if (profile.coOccurrences.isNotEmpty) {
+    out
+      ..writeln()
+      ..writeln('## Top Concept Co-Occurrences')
+      ..writeln()
+      ..writeln('| Concept A | Concept B | Shared Passages | Sample Refs |')
+      ..writeln('|---|---|---:|---|');
+    for (final c in profile.coOccurrences.take(15)) {
+      out.writeln(
+        '| ${_termMdEsc(c.firstLabel)} | ${_termMdEsc(c.secondLabel)} | '
+        '${c.sharedPassageCount} | ${_termMdEsc(c.sampleRefs.join(', '))} |',
+      );
+    }
+  }
+  return out.toString();
+}
+
 /// Serializes a [WorkTermProfileComparison] to UTF-8 TSV (`SCH-03`).
 String exportWorkComparisonTsv(WorkTermProfileComparison cmp) {
   final out = StringBuffer(

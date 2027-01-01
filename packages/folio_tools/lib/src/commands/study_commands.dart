@@ -1044,7 +1044,7 @@ final List<Command> _studyCommands = [
       ),
       Param(
         'format',
-        'Output format: text (default), tsv, csv, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
+        'Output format: text (default), tsv, csv, markdown, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
         fallback: 'text',
       ),
     ],
@@ -1052,6 +1052,7 @@ final List<Command> _studyCommands = [
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
       if (r['csv'] case final String csv) return csv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['json'] case final String rawJson) return rawJson.trimRight();
       if (r['graphml'] case final String gml) return gml.trimRight();
       if (r['dot'] case final String dot) return dot.trimRight();
@@ -2354,6 +2355,7 @@ Future<Json> _terms(Library library, Json a) async {
           : exportProfileTsv
           ? exportWorkProfileTsv(profile)
           : exportTermsTsv(filteredForExport),
+    if (format == 'markdown' && profile != null) 'markdown': exportWorkProfileMarkdown(profile),
     if (format == 'json') 'json': exportTermsJson(filteredForExport),
   };
 }
