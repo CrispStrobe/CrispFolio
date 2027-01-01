@@ -2311,7 +2311,15 @@ BenchmarkAssertion _evaluateStatCheck(ManifestStatCheck s, Map<String, Pack> pac
   int maxMismatches = 30,
   bool validateV2 = false,
 }) {
-  if (validateV2 && manifest.schemaVersion == 2) {
+  final real = manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation;
+  if (real && manifest.schemaVersion != 2) {
+    throw const FormatException(
+      'Independent evaluation is not yet supported: provenance and split verification are required.',
+    );
+  }
+  // An empirical result may not bypass provenance checks through the standalone
+  // UD evaluator, even if a caller opts out of validation for synthetic fixtures.
+  if (manifest.schemaVersion == 2 && (validateV2 || real)) {
     _validateManifestV2(manifest, packsById);
   }
   final cache = <(String, String, String), UdTreebankSummary?>{};
