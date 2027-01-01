@@ -2,10 +2,16 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01 · Read aloud and speech downloads
+
 - The web reader and Asset manager share the same multilingual Pokka and Pokka Mini
   selections. The reader distinguishes device voices from downloads, shows remaining
   bytes before playback and selects the embedded preset by target language.
   Model details include the voice credits from the GGUF metadata.
+- Show installed models first and order the remaining downloads by missing bytes.
+  Verify the size and digest before caching, report progress and check the cache
+  again after playback. All six Pokka and Pokka Mini variants produced Arabic
+  audio at 24 kHz with the web worker in Colab.
 
 ## 2027-01-01 · Arabic particles in word study
 

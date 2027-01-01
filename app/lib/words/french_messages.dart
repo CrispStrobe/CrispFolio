@@ -5,6 +5,10 @@ const frenchMessages = {
   "{0}: Unknown text format \"{1}\". Available: {2}":
       "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
   "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
+  "exclude_terms conflicts with lexical_profile":
+      "exclude_terms est incompatible avec lexical_profile",
+  "Clipboard has no lexical profile JSON":
+      "Le presse-papiers ne contient aucun profil lexical au format JSON",
   "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
   "exclude_terms must be an array of up to 1000 individual words":
       "exclude_terms doit être une liste de 1000 mots individuels au maximum",

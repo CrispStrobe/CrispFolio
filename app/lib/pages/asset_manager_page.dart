@@ -177,10 +177,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                   [item.backend, _task(item.kind), ...item.languages.map(_name)].join(' · '),
                 ),
                 if (credits != null)
-                  ExpansionTile(
-                    title: Text(tr('Credit')),
-                    children: [SelectableText(credits)],
-                  ),
+                  ExpansionTile(title: Text(tr('Credit')), children: [SelectableText(credits)]),
                 for (final file in files) ...[
                   const Divider(),
                   SelectableText(
@@ -233,11 +230,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
     return ListTile(
       key: ValueKey(item.url),
       contentPadding: EdgeInsets.zero,
-      title: Text(
-        voice?.title ?? item.title,
-        maxLines: 2,
-        overflow: TextOverflow.ellipsis,
-      ),
+      title: Text(voice?.title ?? item.title, maxLines: 2, overflow: TextOverflow.ellipsis),
       subtitle: Text(labels.join(' · ')),
       onTap: () => details(item, voice),
       trailing: Row(
@@ -276,6 +269,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
           query: search,
           gguf: gguf,
           playable: readerOnly,
+          downloaded: installed,
           installed: installedOnly ? installed : null,
         ) ??
         const <SpeechAsset>[];

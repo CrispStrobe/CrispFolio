@@ -271,6 +271,8 @@ const german = {
       "Plan ersetzen und {0} von {1} Lesetagen als abgeschlossen übernehmen?",
   "Seven ecumenical councils": "Sieben ökumenische Konzilien",
   "No matching passages in this edition.": "Keine passenden Stellen in dieser Ausgabe.",
+  "Nicaea": "Nicäa",
+  "Constantinople": "Konstantinopel",
   "Nicaea I": "Nicäa I",
   "Constantinople I": "Konstantinopel I",
   "Ephesus": "Ephesus",

@@ -14,16 +14,25 @@ const _councils = [
   ('787', 'Nicaea II', 'Decree of the synod', 'xvi.xii-p3'),
 ];
 
+String _site(String name) => name.replaceFirst(RegExp(r' I+$'), '');
+
+/// Each name, document title and place filter is translated at display time.
+Iterable<String> get councilTranslationKeys sync* {
+  for (final (_, name, document, _) in _councils) {
+    yield name;
+    yield document;
+    yield _site(name);
+  }
+}
+
 /// Resolve once before opening so older packs can omit missing documents.
 Future<int?> showCouncilGuide(BuildContext context, int? Function(String) resolve) {
   final entries = [
     for (final (date, name, document, ref) in _councils)
       if (resolve(ref) case final int passage) (date, name, document, passage),
   ];
-  // Group numbered councils by their shared meeting place.
-  String site(String name) => name.replaceFirst(RegExp(r' I+$'), '');
   String period(String date) => '${date[0]}00–${date[0]}99';
-  final sites = {for (final entry in entries) site(entry.$2)};
+  final sites = {for (final entry in entries) _site(entry.$2)};
   final periods = {for (final entry in entries) period(entry.$1)};
   String? selected;
   return showDialog<int>(
@@ -50,7 +59,7 @@ Future<int?> showCouncilGuide(BuildContext context, int? Function(String) resolv
                         ],
                       ),
                     for (final (date, name, document, passage) in entries)
-                      if (selected == null || site(name) == selected || period(date) == selected)
+                      if (selected == null || _site(name) == selected || period(date) == selected)
                         ListTile(
                           title: Text('$date · ${tr(name)}'),
                           subtitle: Text(tr(document)),
