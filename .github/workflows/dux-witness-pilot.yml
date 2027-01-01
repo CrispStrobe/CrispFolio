@@ -1,0 +1,17 @@
+name: Dux witness pilot
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/dux-witness-reflow]
+permissions:
+  contents: read
+jobs:
+  paris:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+          sparse-checkout: tool/dux_1520
+      - run: pip install Pillow
+      - run: python tool/dux_1520/paris_images.py pilot 37 222
