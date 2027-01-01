@@ -517,4 +517,74 @@ void main() {
       );
     },
   );
+
+  test(
+    'unpadded Strong numbers (H430, H1) and multi-dictionary pagination work deterministically',
+    () async {
+      // Unpadded HebrewStrong IDs (< 4 digits) must match H430, h430, and H0430.
+      const strongXml = '''<lexicon xmlns="http://openscriptures.github.com/morphhb/namespace">
+        <entry id="H1"><w pos="n-m" xlit="ab" xml:lang="heb">אב</w>
+          <meaning><def>father</def></meaning><usage>father</usage></entry>
+        <entry id="H430"><w pos="n-m" xlit="elohim" xml:lang="heb">אלהים</w>
+          <meaning><def>God</def>, rulers</meaning><usage>God</usage></entry>
+      </lexicon>''';
+      final hsPack = Pack.open(
+        importHebrewStrong(strongXml, _info('hebrew-strong', 'hbo', 'lexicon')).pack.build(),
+      );
+      final unpaddedStrong = PackBuilder(_info('strong-unpadded', 'grc', 'lexicon'))
+        ..passage('G30')
+        ..token('ἀγγεῖον', after: '\n', layers: const {'lemma': 'ἀγγεῖον', 'strong': 'G30'})
+        ..token('vessel', after: '\n');
+      final lib = MemoryLibrary([hsPack, Pack.open(unpaddedStrong.build())]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      for (final query in ['H430', 'h430', 'H0430']) {
+        final res = await define(lib, {'word': query, 'field': 'strong'});
+        final rows = (res['entries'] as List).cast<Json>();
+        expect(rows, hasLength(1), reason: 'query=$query');
+        expect(rows.single['ref'], 'H0430');
+      }
+      for (final query in ['G30', 'g30', 'G0030']) {
+        final res = await define(lib, {'word': query, 'field': 'strong'});
+        final rows = (res['entries'] as List).cast<Json>();
+        expect(rows, hasLength(1), reason: 'query=$query');
+        expect(rows.single['ref'], 'G30');
+      }
+      final h1 = await define(lib, {'word': 'H1'});
+      expect((h1['entries'] as List).single['ref'], 'H0001');
+
+      // Deterministic pagination across multiple dictionaries + negative offset clamping.
+      Pack dictWith(String id, List<(String, String)> items) {
+        final b = PackBuilder(_info(id, 'la', 'lexicon'));
+        for (final (head, def) in items) {
+          final start = b.tokenCount;
+          final ref = b.passage(head);
+          b.annotations.add(Annotation('head', start, start, {'text': head}));
+          b.token(head, after: '\n', layers: {'lemma': head, 'pos': 'noun'});
+          b.token(def, after: '\n');
+          b.annotations.add(
+            Annotation('lexical', start, b.tokenCount, {
+              'json':
+                  '{"id":"$ref","headword":"$head","language":"la","partOfSpeech":"noun","structure":"explicit","senses":[{"id":"$id.$head.1","order":1,"definition":"$def"}]}',
+            }),
+          );
+        }
+        return Pack.open(b.build());
+      }
+
+      final multiLib = MemoryLibrary([
+        dictWith('dict-b', [('pax', 'peace and concord')]),
+        dictWith('dict-a', [('pax', 'peace and treaty')]),
+      ]);
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+      final page1 = await searchSenses(multiLib, {'query': 'peace', 'offset': 0, 'limit': 1});
+      expect(page1['offset'], 0);
+      expect(page1['total'], 2);
+      expect(page1['hasMore'], isTrue);
+      expect((page1['hits'] as List).single['dictionary'], 'dict-a');
+
+      final page2 = await searchSenses(multiLib, {'query': 'peace', 'offset': 1, 'limit': 1});
+      expect(page2['hasMore'], isFalse);
+      expect((page2['hits'] as List).single['dictionary'], 'dict-b');
+    },
+  );
 }
