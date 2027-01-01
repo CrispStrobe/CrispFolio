@@ -315,9 +315,7 @@ class _LookupPageState extends State<LookupPage> {
               },
             ),
           ),
-        if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
         for (final hint in hints) LatinHintLine(hint, standalone: true),
-        if (!_isOnline && inEntryMode && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (arabic) ArabicDictionary(arabicStudyTerm(_asked!)),
         if (!_isOnline && installed.isEmpty && !arabic && _asked != null && hints.isEmpty)
           Message(
@@ -389,6 +387,9 @@ class _LookupPageState extends State<LookupPage> {
                 ? Column(children: [for (final e in entries) _OnlineEntry(e)])
                 : Entries(entries, place: widget.place, highlightSenseId: _highlightSenseId),
           ),
+        // Keep installed entries and their citation links above optional downloads.
+        if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
+        if (!_isOnline && inEntryMode && _local.isEmpty) const ArabicDictionaryDownloads(),
         if (_isOnline)
           Credit(
             tr(

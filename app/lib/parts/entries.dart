@@ -204,12 +204,18 @@ class _EntryState extends State<_Entry> {
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
     final raw = e['lexical'];
     final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
+    // Citation offsets refer to the original text. A plain sense preview
+    // also loses Lane's isolated Arabic headword before the English prose.
+    final preferSource = widget.at != null || _places.isNotEmpty || id == 'lane-ar';
+    final highlight = widget.highlightSenseId?.trim().isNotEmpty ?? false;
     final structured =
         widget.at == null &&
+        (!preferSource || highlight) &&
         record != null &&
         record.senses.isNotEmpty &&
         record.structure != 'fallback';
     final structuredSenses = _structuredSenses(e);
+    final previewSenses = !preferSource && !structured && structuredSenses.length >= 2;
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(
@@ -278,7 +284,7 @@ class _EntryState extends State<_Entry> {
                 ),
               ),
             ),
-          if (!structured && structuredSenses.length >= 2)
+          if (previewSenses)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Column(
@@ -323,7 +329,7 @@ class _EntryState extends State<_Entry> {
               ),
             )
           // A long article begins with forms and places. This says first what the word means.
-          else if (!structured && long && e['gloss'] != null)
+          else if (!preferSource && !structured && long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: SelectionArea(
@@ -340,6 +346,7 @@ class _EntryState extends State<_Entry> {
               expanded: _open,
               highlightSenseId: widget.highlightSenseId,
               hideWordnetIds: _wordnetProvenance(e) != null,
+              firstSensePrefix: _prefix,
               textDirection: arabicBody
                   ? TextDirection.rtl
                   : id == 'lane-ar'
@@ -393,7 +400,7 @@ class _EntryState extends State<_Entry> {
               },
             ),
           if (long ||
-              (!structured && structuredSenses.length > 4) ||
+              (previewSenses && structuredSenses.length > 4) ||
               (structured &&
                   (record.senses.length > 4 ||
                       record.forms.length > 5 ||
