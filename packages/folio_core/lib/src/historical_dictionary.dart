@@ -582,6 +582,21 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Vullers', 'Vullers 1855', 'Lexicon Persico-Latinum'],
   ),
   HistoricalDictionaryEdition(
+    id: 'vullers-1864-vol2-ocr',
+    title: 'Lexicon Persico-Latinum Etymologicum (Vol. II ر–ي)',
+    author: 'Johann August Vullers',
+    edition: 'Bonn: Adolph Marcus, 1864 (BSB MDZ NoC-NC 1.0 column OCR, Tier B)',
+    publicationYear: '1864',
+    sourceLanguage: 'fa',
+    targetLanguage: 'la',
+    licence: 'LicenseRef-NoC-NC-1.0',
+    attribution:
+        'Johann August Vullers (1864), München, Bayerische Staatsbibliothek '
+        '(Hbor/Or.isl.p. 270-2,1 & 270-2,2), digitized by Google, NoC-NC 1.0',
+    sourceUrl: 'https://www.digitale-sammlungen.de/en/view/bsb10522330',
+    aliases: ['Vullers Vol. II', 'Vullers 1864'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'payne-smith-syc',
     title: 'A Compendious Syriac Dictionary',
     author: 'Robert Payne Smith & Jessie Payne Margoliouth',

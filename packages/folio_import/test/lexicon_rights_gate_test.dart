@@ -139,6 +139,7 @@ void main() {
       'camena-bartholin-1660',
       'camena-pexenfelder-apparatus-1670',
       'camena-zwinger-1724',
+      'vullers-1864-vol2-ocr',
     ]) {
       final info = byId[tierBId];
       expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');

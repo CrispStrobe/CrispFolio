@@ -813,4 +813,7 @@ const frenchTitles = {
   'Leipzig 1866–1876 (Vols. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra column OCR, 29,563 candidate entries': 'Leipzig 1866–1876 (t. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 OCR fas+deu+fra en colonnes, 29 563 entrées candidates',
   'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)': 'Vullers Lexicon Persico-Latinum · t. I (آ–د) et Supplément 1867 (OCR en colonnes, à réviser)',
   'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries': 'Bonn 1855 et 1867 (t. I آ–د + Verborum radices, fa→la) · IA domaine public OCR fas+lat en colonnes, 27 961 entrées candidates',
+  'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)':
+      'Vullers Lexicon Persico-Latinum · t. II (ر–ي, 1864, OCR MDZ en colonnes, à réviser)',
+  'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries': 'Bonn 1864 (t. II ر–ي, 1 566 p., fa→la) · BSB MDZ NoC-NC 1.0 OCR fas+lat en colonnes, 43 310 entrées candidates',
 };

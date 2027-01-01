@@ -65,6 +65,8 @@ const _multiscriptOcrBatch2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
 const _multiscriptOcrBatch3Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b/packs';
+const _multiscriptOcrBatch4Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d9eb9332433ce72fc165207429c2eb0d217fb776/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -2509,4 +2511,36 @@ final _vullers1855Ocr = CatalogueEntry.made(
   ),
   madeAt: _multiscriptOcrBatch3Packs,
   madeSha256: '3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50',
+);
+
+final _vullers1864Vol2Ocr = CatalogueEntry.made(
+  22.8,
+  () => PackInfo(
+    id: 'vullers-1864-vol2-ocr',
+    title: 'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)',
+    author: 'Johann August Vullers',
+    edition:
+        'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-NoC-NC-1.0'),
+    attribution:
+        'Johann August Vullers, Lexicon Persico-Latinum Etymologicum, Vol. II (Bonn: Adolph '
+        'Marcus, 1864). München, Bayerische Staatsbibliothek, call numbers Hbor/Or.isl.p. '
+        '270-2,1 (urn:nbn:de:bvb:12-bsb10522330-4) and Hbor/Or.isl.p. 270-2,2 '
+        '(urn:nbn:de:bvb:12-bsb11451720-9), digitized by Google, RightsStatements.org NoC-NC 1.0 '
+        '(https://rightsstatements.org/vocab/NoC-NC/1.0/, non-commercial use only). 2-column '
+        'Tesseract fas+lat OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://www.digitale-sammlungen.de/en/view/bsb10522330',
+    revision:
+        'Bonn 1864 Vol. II 1604-canvas BSB MDZ NoC-NC 1.0 column OCR TEI SHA-256 31965e10d89163cc5b1b08e80616025cd3338b798091197ad8e95eb6df96966e',
+    references: 'lexicon',
+    notes: const [
+      'Tier B (NoC-NC 1.0): non-commercial download-only, strictly excluded from store builds.',
+      'Completes Vullers Lexicon Persico-Latinum across Vol. II Parts 1–2 (ر–ي, 1,566 pp., 1,604 canvases) via sharded 2-column Tesseract fas+lat OCR over BSB MDZ IIIF scans (bsb10522330 + bsb11451720, digitized by Google): 1,178,565 Persian + 1,792,569 Latin chars.',
+      '43,310 candidate entries with 61,538 segmented Latin senses (14,145 multi-sense articles); every entry is marked needs_review and retains exact BSB volume, canvas/page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/b/vullers-1864-vol2-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch4Packs,
+  madeSha256: '9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742',
 );
