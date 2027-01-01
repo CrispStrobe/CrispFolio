@@ -28,6 +28,9 @@ const frenchTitles = {
         'عهد أبقراط · Serment d’Hippocrate (arabe, 1882)',
   },
   'Führer der Unschlüssigen': 'Le Guide des égarés',
+  'Guide for the Perplexed': 'Le Guide des égarés',
+  'دلالة الحائرين · Arabic-script machine draft from Munk':
+      'دلالة الحائرين · Version en caractères arabes d’après Munk (brouillon automatique)',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, trois livres',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
       'Lexique turc-anglais de Redhouse (OCR, à vérifier)',

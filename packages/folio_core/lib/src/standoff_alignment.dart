@@ -175,8 +175,9 @@ class StandoffAlignment {
     if (revision.isEmpty || (pack.info.revision ?? '').isEmpty || pack.info.revision == revision) {
       return true;
     }
-    if (compatibleRevisions is List && compatibleRevisions.contains(pack.info.revision))
+    if (compatibleRevisions is List && compatibleRevisions.contains(pack.info.revision)) {
       return true;
+    }
     if (!revalidate || spans.isEmpty) return false;
     final refs = _refIndex(pack);
     return spans.every((span) {
