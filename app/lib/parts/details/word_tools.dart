@@ -102,8 +102,87 @@ Future<void> _copyPhrase(BuildContext context, Pack pack, int from, int to) asyn
   );
 }
 
-/// Only forms found in the candidate layer for the exact vocalized lemma,
-/// root and part of speech. Keep attached pronouns and conjunctions visible.
+const _inflectionNumbers = {'s': 'singular', 'd': 'dual', 'p': 'plural'};
+
+/// A generated table is independent of the edition scan, which can run
+/// noticeably longer than a tap on a book with many candidate analyses.
+Widget _referenceTable(ArabicReference reference, Json example) {
+  final verb = example['pos'] == 'verb';
+  final tabs = reference.tables;
+  final initial = !verb
+      ? (example['gen'] == 'f' ? 'feminine' : 'masculine')
+      : switch (example['asp']) {
+    'i' => 'imperfective, indicative',
+    'c' => 'imperative',
+    _ => 'perfective',
+  };
+  var selected = tabs.firstWhere((t) => t.title == initial, orElse: () => tabs.first);
+  return StatefulBuilder(
+    builder: (context, update) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Row(
+          children: [
+            Flexible(
+              child: Text(verb ? tr('Active · generated') : tr('Indefinite · generated')),
+            ),
+            analysisInfo(context, reference.evidence, title: tr('Source evidence')),
+          ],
+        ),
+        if (tabs.length > 1)
+          Wrap(
+            spacing: 6,
+            children: [
+              for (final section in tabs)
+                ChoiceChip(
+                  label: Text(trGrammar(section.title)),
+                  selected: selected == section,
+                  onSelected: (_) => update(() => selected = section),
+                ),
+            ],
+          )
+        else if (verb)
+          Text(trGrammar(selected.title)),
+        SingleChildScrollView(
+          scrollDirection: Axis.horizontal,
+          child: DataTable(
+            columnSpacing: 16,
+            horizontalMargin: 4,
+            dataRowMaxHeight: double.infinity,
+            columns: [
+              const DataColumn(label: SizedBox.shrink()),
+              for (final n in _inflectionNumbers.values) DataColumn(label: Text(trGrammar(n))),
+            ],
+            rows: [
+              for (final row in selected.rows.entries)
+                DataRow(
+                  cells: [
+                    DataCell(Text(trGrammar(row.key))),
+                    for (final form in row.value)
+                      DataCell(
+                        form.isEmpty
+                            ? const Text('—')
+                            : ConstrainedBox(
+                                constraints: const BoxConstraints(maxWidth: 140),
+                                child: SelectableText(
+                                  form,
+                                  style: readingStyle(context, 'ar', 17, typed: true),
+                                  textDirection: TextDirection.rtl,
+                                ),
+                              ),
+                      ),
+                  ],
+                ),
+            ],
+          ),
+        ),
+      ],
+    ),
+  );
+}
+
+/// Keep generated reference forms separate from the edition's analyses,
+/// which can include attached pronouns and conjunctions.
 Future<void> _inflectionDialog(
   BuildContext context,
   Pack pack,
@@ -130,7 +209,8 @@ Future<void> _inflectionDialog(
     ];
   }
 
-  final parts = principal();
+  final reference = arabicReference(root, lemma, pos);
+  final parts = reference == null ? principal() : null;
   final matches = arabicFormMatches(pack, root: root, lemma: lemma, pos: pos);
   return showDialog<void>(
     context: context,
@@ -139,169 +219,134 @@ Future<void> _inflectionDialog(
       scrollable: true,
       content: SizedBox(
         width: 620,
-        child: FutureBuilder(
-          future: matches,
-          builder: (context, result) {
-            if (result.hasError) return Message(explain(result.error!));
-            if (!result.hasData) return const LinearProgressIndicator();
-            final forms = distinctArabicForms(result.requireData.expand((m) => m.readings));
-            final rows = <String, Map<String, Set<String>>>{};
-            const numbers = {'s': 'singular', 'd': 'dual', 'p': 'plural'};
-            for (final c in forms) {
-              final row = camelFeatures({...c, 'num': null});
-              final col = numbers[c['num']] ?? '—';
-              ((rows[row] ??= {})[col] ??= {}).add(c['diac'] as String);
-            }
-            final columns = [
-              ...numbers.values,
-              '—',
-            ].where((n) => rows.values.any((r) => r.containsKey(n)));
-            final reference = arabicReferenceNoun(root, lemma, pos);
-            const cases = ['nominative', 'accusative', 'genitive'];
-            return Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                FutureBuilder(
-                  future: parts,
-                  builder: (context, snapshot) {
-                    if (snapshot.hasError) return Message(explain(snapshot.error!));
-                    if (!snapshot.hasData) return const LinearProgressIndicator();
-                    return Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        for (final reading in snapshot.requireData) ...[
-                          Row(
-                            children: [
-                              const Flexible(child: Text('ChainBank · CAMeL Morph')),
-                              analysisInfo(
-                                context,
-                                [
-                                  'Arabic ChainBank 1.3 · CAMeL Morph 1.0 · CrispEmbed · CC BY 4.0',
-                                  reading.entry['reference'],
-                                  reading.entry['id'],
-                                  for (final d
-                                      in (reading.entry['definitions'] as List)
-                                          .whereType<CompactLexicalJson>())
-                                    d['text'],
-                                ].whereType<String>().join('\n'),
-                                title: tr('Source evidence'),
-                              ),
-                            ],
-                          ),
-                          for (final (key, label) in [
-                            ('past', tr('Past')),
-                            ('present', tr('Present')),
-                            ('imperative', tr('Imperative')),
-                            ('plural', tr('Plural')),
-                          ])
-                            if (reading.forms[key] case final forms? when forms.isNotEmpty)
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            if (reference != null) _referenceTable(reference, example),
+            FutureBuilder(
+              future: matches,
+              builder: (context, result) {
+                if (result.hasError) return Message(explain(result.error!));
+                if (!result.hasData) return const LinearProgressIndicator();
+                final forms = distinctArabicForms(result.requireData.expand((m) => m.readings));
+                final rows = <String, Map<String, Set<String>>>{};
+                const numbers = _inflectionNumbers;
+                for (final c in forms) {
+                  final row = camelFeatures({...c, 'num': null});
+                  final col = numbers[c['num']] ?? '—';
+                  ((rows[row] ??= {})[col] ??= {}).add(c['diac'] as String);
+                }
+                final columns = [
+                  ...numbers.values,
+                  '—',
+                ].where((n) => rows.values.any((r) => r.containsKey(n)));
+                return Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    if (parts != null) FutureBuilder(
+                      future: parts,
+                      builder: (context, snapshot) {
+                        if (snapshot.hasError) return Message(explain(snapshot.error!));
+                        if (!snapshot.hasData) return const LinearProgressIndicator();
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            for (final reading in snapshot.requireData) ...[
                               Row(
                                 children: [
-                                  Expanded(child: Text(label)),
-                                  Expanded(
-                                    child: SelectableText(
-                                      forms.join('، '),
-                                      textDirection: TextDirection.rtl,
-                                      style: readingStyle(context, 'ar', 17, typed: true),
-                                    ),
+                                  const Flexible(child: Text('ChainBank · CAMeL Morph')),
+                                  analysisInfo(
+                                    context,
+                                    [
+                                      'Arabic ChainBank 1.3 · CAMeL Morph 1.0 · CrispEmbed · CC BY 4.0',
+                                      reading.entry['reference'],
+                                      reading.entry['id'],
+                                      for (final d
+                                          in (reading.entry['definitions'] as List)
+                                              .whereType<CompactLexicalJson>())
+                                        d['text'],
+                                    ].whereType<String>().join('\n'),
+                                    title: tr('Source evidence'),
                                   ),
                                 ],
                               ),
-                        ],
-                      ],
-                    );
-                  },
-                ),
-                if (reference.isNotEmpty) ...[
-                  Row(
-                    children: [
-                      Flexible(child: Text(tr('Indefinite · generated'))),
-                      analysisInfo(
-                        context,
-                        'Lane · حول · حِيلَة · حِيَل\nhttps://www.laneslexicon.com/word/حيلة/n9590\nحِيلَة + ٌ / ً / ٍ\nحِيلَت + َانِ / َيْنِ\nحِيَل + ٌ / ًا / ٍ',
-                        title: tr('Declension'),
-                      ),
-                    ],
-                  ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columnSpacing: 16,
-                      horizontalMargin: 4,
-                      columns: [
-                        const DataColumn(label: SizedBox.shrink()),
-                        for (final n in numbers.values) DataColumn(label: Text(trGrammar(n))),
-                      ],
-                      rows: [
-                        for (final (i, row) in reference.indexed)
-                          DataRow(
-                            cells: [
-                              DataCell(Text(trGrammar(cases[i]))),
-                              for (final form in row)
-                                DataCell(
-                                  SelectableText(
-                                    form,
-                                    style: readingStyle(context, 'ar', 17, typed: true),
-                                    textDirection: TextDirection.rtl,
-                                  ),
-                                ),
-                            ],
-                          ),
-                      ],
-                    ),
-                  ),
-                ],
-                Row(
-                  children: [
-                    Flexible(child: Text(tr('CAMeL Morph · forms in this edition'))),
-                    analysisInfo(
-                      context,
-                      tr(
-                        'Forms include attached particles and pronouns. Each compatible analysis has its own cell.',
-                      ),
-                      title: tr('Morphology'),
-                    ),
-                  ],
-                ),
-                if (rows.isEmpty) Text(tr('No matches')),
-                if (rows.isNotEmpty)
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: DataTable(
-                      columnSpacing: 16,
-                      horizontalMargin: 4,
-                      dataRowMaxHeight: double.infinity,
-                      columns: [
-                        DataColumn(label: Text(tr('Morphology'))),
-                        for (final n in columns)
-                          DataColumn(label: Text(n == '—' ? n : trGrammar(n))),
-                      ],
-                      rows: [
-                        for (final entry in rows.entries)
-                          DataRow(
-                            cells: [
-                              DataCell(SizedBox(width: 155, child: Text(entry.key))),
-                              for (final n in columns)
-                                DataCell(
-                                  entry.value[n] == null
-                                      ? const Text('—')
-                                      : SizedBox(
-                                          width: 120,
-                                          child: SelectableText(
-                                            entry.value[n]!.join('، '),
-                                            style: readingStyle(context, 'ar', 17, typed: true),
-                                            textDirection: TextDirection.rtl,
-                                          ),
+                              for (final (key, label) in [
+                                ('past', tr('Past')),
+                                ('present', tr('Present')),
+                                ('imperative', tr('Imperative')),
+                                ('plural', tr('Plural')),
+                              ])
+                                if (reading.forms[key] case final forms? when forms.isNotEmpty)
+                                  Row(
+                                    children: [
+                                      Expanded(child: Text(label)),
+                                      Expanded(
+                                        child: SelectableText(
+                                          forms.join('، '),
+                                          textDirection: TextDirection.rtl,
+                                          style: readingStyle(context, 'ar', 17, typed: true),
                                         ),
-                                ),
+                                      ),
+                                    ],
+                                  ),
                             ],
+                          ],
+                        );
+                      },
+                    ),
+                    Row(
+                      children: [
+                        Flexible(child: Text(tr('CAMeL Morph · forms in this edition'))),
+                        analysisInfo(
+                          context,
+                          tr(
+                            'Forms include attached particles and pronouns. Each compatible analysis has its own cell.',
                           ),
+                          title: tr('Morphology'),
+                        ),
                       ],
                     ),
-                  ),
-              ],
-            );
-          },
+                    if (rows.isEmpty) Text(tr('No matches')),
+                    if (rows.isNotEmpty)
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: DataTable(
+                          columnSpacing: 16,
+                          horizontalMargin: 4,
+                          dataRowMaxHeight: double.infinity,
+                          columns: [
+                            DataColumn(label: Text(tr('Morphology'))),
+                            for (final n in columns)
+                              DataColumn(label: Text(n == '—' ? n : trGrammar(n))),
+                          ],
+                          rows: [
+                            for (final entry in rows.entries)
+                              DataRow(
+                                cells: [
+                                  DataCell(SizedBox(width: 155, child: Text(entry.key))),
+                                  for (final n in columns)
+                                    DataCell(
+                                      entry.value[n] == null
+                                          ? const Text('—')
+                                          : SizedBox(
+                                              width: 120,
+                                              child: SelectableText(
+                                                entry.value[n]!.join('، '),
+                                                style: readingStyle(context, 'ar', 17, typed: true),
+                                                textDirection: TextDirection.rtl,
+                                              ),
+                                            ),
+                                    ),
+                                ],
+                              ),
+                          ],
+                        ),
+                      ),
+                  ],
+                );
+              },
+            ),
+          ],
         ),
       ),
       actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],

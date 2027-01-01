@@ -168,7 +168,7 @@ jobs:
           key = version["version"] + "-" + version["gitHash"]
           if version.get("datasetRevision"):
               key += "-" + version["datasetRevision"]
-          write_service_worker(site, key)
+          write_service_worker(site, version.get('cacheVersion', key))
           PYTHON
           if ! cmp -s "$current/sw.js" "$RUNNER_TEMP/published-sw.js"; then
             echo "Testing pending service worker against published files"

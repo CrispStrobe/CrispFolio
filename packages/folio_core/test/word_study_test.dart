@@ -50,6 +50,25 @@ Pack _analysedGreek() {
 }
 
 void main() {
+  test('same morphology keeps language and word class separate across lemmas', () async {
+    final builder = PackBuilder(_analysedGreek().info)..passage('1');
+    for (final (word, pos, lang) in [
+      ('λόγος', 'NOUN', 'grc'),
+      ('θεός', 'NOUN', 'grc'),
+      ('θεός', 'PROPN', 'grc'),
+      ('Deus', 'NOUN', 'la'),
+    ]) {
+      builder.token(
+        word,
+        after: ' ',
+        layers: {'pos': pos, 'lang': lang, 'morph': 'Case=Nom|Number=Sing'},
+      );
+    }
+    final hits = await sameParseOccurrences(Pack.open(builder.build()), 0);
+    expect(hits.map((h) => h.form), ['λόγος', 'θεός']);
+    expect((await sameParseOccurrences(_analysedGreek(), 0)).map((h) => h.token), [0, 2]);
+  });
+
   test('Latin form candidates preserve spelling and count each token once', () async {
     final b =
         PackBuilder(

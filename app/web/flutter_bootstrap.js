@@ -4,6 +4,33 @@
 // Everything the app needs comes with it. Without this line Flutter would load
 // missing characters from Google and so tell Google what is being read.
 const config = { fontFallbackBaseUrl: "fallback-fonts/" };
+// Compare the compiled JS/Wasm with the HTML actually in this window. A
+// network version.json can be newer than both while offline tabs are open.
+window.addEventListener('flutter-first-frame', () => {
+  const dataset = document.documentElement.dataset;
+  let offered = false;
+  function checkBuild() {
+    if (!offered && mixedReaderBuild(dataset)) {
+      offered = true;
+      readerNotice(document.baseURI, true);
+    }
+  }
+  checkBuild();
+  const workers = navigator.serviceWorker;
+  if (!workers) return;
+  function inspectController() {
+    workers.controller?.postMessage('crispfolio-build');
+  }
+  workers.addEventListener('message', event => {
+    if (!event.source || event.source !== workers.controller || event.data?.type !== 'crispfolio-build') return;
+    dataset.readerController = event.data.build;
+    checkBuild();
+  });
+  // An explicit reset in another tab can replace the controller while this
+  // window is editing. Offer a reset here too, without navigating it.
+  workers.addEventListener('controllerchange', inspectController);
+  inspectController();
+}, {once: true});
 _flutter.loader.load({
   config,
   onEntrypointLoaded: async function (engineInitializer) {
@@ -40,31 +67,8 @@ function watchReaderUpdates(registration) {
     const waiting = registration.waiting;
     if (!waiting || !registration.active || announced === waiting) return;
     announced = waiting;
-    const language = navigator.language.split('-')[0];
-    const [label, dismiss] = {
-      de: ['Neue Version öffnen', 'Schließen'],
-      fr: ['Ouvrir la nouvelle version', 'Fermer'],
-    }[language] || ['Open updated reader', 'Dismiss'];
-    const notice = document.createElement('aside');
-    notice.setAttribute('role', 'status');
-    notice.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:2147483647;' +
-      'display:flex;align-items:center;gap:1em;padding:.6em 1em;border-radius:.5em;' +
-      'background:#26506e;color:white;font:16px system-ui;box-shadow:0 2px 6px #0004';
-    const link = document.createElement('a');
-    link.target = '_blank';
-    link.rel = 'noopener';
-    link.style.color = 'inherit';
-    link.textContent = label;
-    const updateLink = () => {
-      link.href = new URL('readings/update/index.html', registration.scope).href + location.hash;
-    };
-    updateLink();
-    link.onclick = updateLink;
-    const close = document.createElement('button');
-    close.textContent = dismiss;
-    close.onclick = () => notice.remove();
-    notice.append(link, close);
-    document.body.append(notice);
+    if (mixedReaderBuild(document.documentElement?.dataset)) return;
+    const notice = readerNotice(registration.scope, false);
     waiting.addEventListener('statechange', () => notice.remove(), {once: true});
   }
   function observe() {
@@ -83,4 +87,42 @@ function watchReaderUpdates(registration) {
   document.addEventListener('visibilitychange', () => {
     if (!document.hidden && Date.now() - checked > 3600000) check();
   });
+}
+
+function mixedReaderBuild(dataset) {
+  const shell = dataset?.readerShell;
+  if (!shell || shell.startsWith('__')) return false;
+  return shell !== dataset.readerApp || (!!dataset.readerController && shell !== dataset.readerController);
+}
+
+function readerNotice(scope, mixed) {
+  const language = navigator.language.split('-')[0];
+  const [label, dismiss, reset] = {
+    de: ['Neue Version öffnen', 'Schließen', 'Zurücksetzen'],
+    fr: ['Ouvrir la nouvelle version', 'Fermer', 'Réinitialiser'],
+  }[language] || ['Open updated reader', 'Dismiss', 'Hard reset'];
+  const notice = document.createElement('aside');
+  notice.setAttribute('role', 'status');
+  notice.style.cssText = 'position:fixed;bottom:1rem;right:1rem;z-index:2147483647;' +
+    'display:flex;align-items:center;gap:1em;padding:.6em 1em;border-radius:.5em;' +
+    'background:#26506e;color:white;font:16px system-ui;box-shadow:0 2px 6px #0004';
+  const link = document.createElement('a');
+  link.target = mixed ? '_self' : '_blank';
+  link.rel = 'noopener';
+  link.style.color = 'inherit';
+  link.textContent = mixed ? reset : label;
+  const updateLink = () => {
+    const url = new URL('readings/update/index.html', scope);
+    url.searchParams.set(mixed ? 'reset' : 't', Date.now());
+    url.hash = location.hash;
+    link.href = url.href;
+  };
+  updateLink();
+  link.onclick = updateLink;
+  const close = document.createElement('button');
+  close.textContent = dismiss;
+  close.onclick = () => notice.remove();
+  notice.append(link, close);
+  document.body.append(notice);
+  return notice;
 }

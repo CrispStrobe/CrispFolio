@@ -79,17 +79,84 @@ List<Json> distinctArabicForms(Iterable<Json> readings) {
   ];
 }
 
-/// Unattached indefinite triptotes. Enter BOTH stems explicitly. A root
-/// cannot predict a broken plural, a diptote or a defective ending.
-/// Lane, s.v. حول, حيلة (https://www.laneslexicon.com/word/حيلة/n9590).
-List<List<String>> arabicReferenceNoun(String root, String lemma, String? pos) {
+/// Rows contain singular, dual and plural in order. An empty string represents
+/// a cell for which the source provides no matching form (e.g. first dual).
+typedef ArabicReferenceTable = ({String title, Map<String, List<String>> rows});
+
+typedef ArabicReference = ({String evidence, List<ArabicReferenceTable> tables});
+
+const _cases = {'n': 'nominative', 'a': 'accusative', 'g': 'genitive'};
+const _persons = {
+  '1': '1st person',
+  '2m': '2nd person, masculine',
+  '2f': '2nd person, feminine',
+  '3m': '3rd person, masculine',
+  '3f': '3rd person, feminine',
+};
+
+/// Exact keys only. Neither an unvocalized spelling nor a shared root is
+/// sufficient to choose a weak verb, a broken plural or a case ending.
+ArabicReference? arabicReference(String root, String lemma, String? pos) {
+  if (pos != 'noun' && pos != 'verb') return null;
+  if (pos == 'noun' && root == 'حول' && lemma == 'حِيلَة') {
+    // Preserve the independently documented historical plural for this noun.
+    return (
+      evidence: 'Lane · حول · حِيلَة · حِيَل\nhttps://www.laneslexicon.com/word/حيلة/n9590\n'
+          'حِيلَة + ٌ / ً / ٍ\nحِيلَت + َانِ / َيْنِ\nحِيَل + ٌ / ًا / ٍ',
+      tables: const [
+        (
+          title: 'feminine',
+          rows: {
+            'nominative': ['حِيلَةٌ', 'حِيلَتَانِ', 'حِيَلٌ'],
+            'accusative': ['حِيلَةً', 'حِيلَتَيْنِ', 'حِيَلًا'],
+            'genitive': ['حِيلَةٍ', 'حِيلَتَيْنِ', 'حِيَلٍ'],
+          },
+        ),
+      ],
+    );
+  }
+  final index = _arabicParadigms['$root|$lemma|$pos'];
+  if (index == null) return null;
+  final tables = <ArabicReferenceTable>[];
+  void section(String prefix, String label, Map<String, String> labels) {
+    final rows = <String, List<String>>{
+      for (final entry in labels.entries)
+        if (index['$prefix${entry.key}'] case final values?) entry.value: values.split('|'),
+    };
+    if (rows.isNotEmpty) tables.add((title: label, rows: rows));
+  }
+
+  if (pos == 'noun') {
+    section('m', 'masculine', _cases);
+    section('f', 'feminine', _cases);
+    section('', 'noun', _cases);
+  } else {
+    section('p', 'perfective', _persons);
+    section('i', 'imperfective, indicative', _persons);
+    section('c', 'imperative', _persons);
+  }
+  if (tables.isEmpty) return null;
+  return (
+    evidence: 'CAMeL Morph MSA 1.0 © 2024 New York University Abu Dhabi · CC BY 4.0\n'
+        'https://creativecommons.org/licenses/by/4.0/\n'
+        'https://github.com/CAMeL-Lab/camel_morph\n'
+        'CrispEmbed · generate → analyze · backoff=0\n'
+        'https://github.com/crispstrobe/CrispEmbed/tree/f0173394c52fe3aaac7a300f7ad9f0e0c7c03214\n'
+        'lex=$lemma · root=$root · pos=$pos · prc*=0 · enc*=0\n'
+        '${pos == 'noun' ? 'stt=i · cas=n,a,g' : 'vox=a · asp=p,i,c · i,c: mod=i'} · num=s,d,p\n'
+        'https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/$_arabicMorphRevision/proofing-bin\n'
+        'SHA-256 $_arabicMorphDigest',
+    tables: tables,
+  );
+}
+
+/// Return only a single unambiguous table. Use [arabicReference] to choose
+/// among separately inflected genders of a shared headword.
+List<List<String>> arabicReferenceNoun(String root, String lemma, String? pos, {String? gender}) {
   if (pos != 'noun') return const [];
-  final stems = const {('حول', 'حِيلَة'): ('حِيلَة', 'حِيلَت', 'حِيَل')}[(root, lemma)];
-  if (stems == null) return const [];
-  final (s, d, p) = stems;
-  return [
-    ['$sٌ', '$dَانِ', '$pٌ'],
-    ['$sً', '$dَيْنِ', '$pًا'],
-    ['$sٍ', '$dَيْنِ', '$pٍ'],
-  ];
+  final tables = arabicReference(root, lemma, pos)?.tables;
+  if (tables == null) return const [];
+  final matching = tables.where((t) => gender == null || gender == t.title);
+  if (matching.length != 1) return const [];
+  return matching.single.rows.values.toList();
 }

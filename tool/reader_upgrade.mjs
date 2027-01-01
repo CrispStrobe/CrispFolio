@@ -50,6 +50,7 @@ console.log('Reader upgrade', oldBuild.commit, 'to', newBuild.commit);
 let revision = 'first';
 let interrupted = false;
 let mixed = false;
+let staleExecutable = false;
 let offlineOnly = false;
 const server = createServer(async (req, res) => {
   if (offlineOnly) return req.socket.destroy();
@@ -85,6 +86,10 @@ const server = createServer(async (req, res) => {
     if (name === 'index.html' && revision === 'mixed') {
       mixed = true;
       return res.end('<html><title>Stale reader</title></html>');
+    }
+    if (name === 'main.dart.js' && revision === 'stale-executable') {
+      staleExecutable = true;
+      return res.end('window.oldReader = true;');
     }
     if (name === 'version.json' && revision === 'interrupted') {
       interrupted = true;
@@ -275,6 +280,15 @@ try {
     assert.equal(await first.evaluate(async site =>
       caches.has('crispfolio-' + site + '|mixed'), site), false);
     console.log('Stale HTML with HTTP 200 rejected, working shell retained');
+  }
+  if (newBuild.worker.includes('"./main.dart.js": "sha256-')) {
+    revision = 'stale-executable';
+    assert.equal(await update(), 'redundant');
+    assert.ok(staleExecutable);
+    assert.equal(await cachedVersion(first, firstKey), oldBuild.commit);
+    assert.equal(await first.evaluate(async site =>
+      caches.has('crispfolio-' + site + '|stale-executable'), site), false);
+    console.log('Stale compiled JS rejected despite current HTML and version.json');
   }
   revision = 'second';
   assert.equal(await update(), 'installed');

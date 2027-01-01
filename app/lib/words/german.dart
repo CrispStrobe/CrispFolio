@@ -1,5 +1,9 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "Same morphology": "Gleiche Morphologie",
+  "Dictionary order": "Reihenfolge der Wörterbücher",
+  "Translation languages": "Übersetzungssprachen",
+  "Active · generated": "Aktiv · generiert",
   "Preparing continuous OCR…": "OCR-Fließtext wird vorbereitet…",
   "Open continuous OCR (local copy)": "OCR-Fließtext öffnen (lokale Kopie)",
   "Open original lines": "Originalzeilen öffnen",

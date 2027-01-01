@@ -10,9 +10,11 @@ class _Concordance extends StatefulWidget {
     this.token,
     this.parallel, {
     this.arabic,
+    this.sameParse,
     this.candidates,
     this.multipleLemmas = false,
   });
+  final List<StudySample>? sameParse;
   final WordStudy? candidates;
   final bool multipleLemmas;
   final ({ArabicKey key, bool camel, String label, bool estimated, List<StudySample> hits})? arabic;
@@ -30,7 +32,7 @@ class _ConcordanceState extends State<_Concordance> {
   late final study =
       widget.candidates ??
       studyWord(pack, widget.target, byForm: widget.byForm, maxSamples: pack.tokenCount);
-  late final samples = widget.arabic?.hits ?? study.samples;
+  late final samples = widget.sameParse ?? widget.arabic?.hits ?? study.samples;
   late final anchor = samples.where((h) => h.token == widget.token).firstOrNull;
   bool ranked = true, form = false, morph = false;
   String? section;
@@ -80,7 +82,12 @@ class _ConcordanceState extends State<_Concordance> {
           jsonEncode({
             'edition': pack.info.toJson(),
             'query': widget.target,
-            if (widget.arabic case final match?) ...{
+            if (widget.sameParse != null) ...{
+              'layer': 'morph',
+              'method': 'sameParse',
+              'pos': anchor?.pos,
+              'morph': anchor?.morph,
+            } else if (widget.arabic case final match?) ...{
               'layer': match.camel ? 'camelCandidates' : match.key.layer,
               'method': match.key.name,
               'estimated': match.estimated,
@@ -115,25 +122,26 @@ class _ConcordanceState extends State<_Concordance> {
     final shelf = ShelfScope.of(context);
     final besideId = shelf.beside[pack.info.id];
     final besideLang = besideId == null ? null : shelf.packById(besideId)?.language;
-    final query = widget.arabic?.label ?? study.target;
+    final query = widget.sameParse != null ? widget.target : widget.arabic?.label ?? study.target;
     return Scaffold(
       appBar: AppBar(
         title: Text(query),
         actions: [
-          IconButton(
-            tooltip: tr('Cross-edition concordance'),
-            icon: const Icon(Icons.compare_arrows),
-            onPressed: () => Navigator.of(context).push(
-              MaterialPageRoute<void>(
-                builder: (_) => LibraryConcordancePage(
-                  sourceLanguage: pack.info.language,
-                  targetLanguage: besideLang == pack.info.language ? null : besideLang,
-                  initialQuery: widget.arabic == null ? query : widget.target,
-                  autoSearch: true,
+          if (widget.sameParse == null)
+            IconButton(
+              tooltip: tr('Cross-edition concordance'),
+              icon: const Icon(Icons.compare_arrows),
+              onPressed: () => Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => LibraryConcordancePage(
+                    sourceLanguage: pack.info.language,
+                    targetLanguage: besideLang == pack.info.language ? null : besideLang,
+                    initialQuery: widget.arabic == null ? query : widget.target,
+                    autoSearch: true,
+                  ),
                 ),
               ),
             ),
-          ),
           IconButton(
             tooltip: tr('Export concordance (JSON)'),
             icon: const Icon(Icons.save_alt),
@@ -187,7 +195,8 @@ class _ConcordanceState extends State<_Concordance> {
                     Wrap(
                       spacing: 8,
                       children: [
-                        _filter(tr('Rank by parsing and form'), ranked, (v) => ranked = v),
+                        if (widget.sameParse == null)
+                          _filter(tr('Rank by parsing and form'), ranked, (v) => ranked = v),
                         _filter(
                           isQuran(pack)
                               ? suraOf(pack, pack.passageOf(a.token)).name
@@ -196,7 +205,8 @@ class _ConcordanceState extends State<_Concordance> {
                           (v) => section = v ? studySection(a.ref) : null,
                         ),
                         _filter(a.form, form, (v) => form = v),
-                        if (a.morph.isNotEmpty) _filter(a.morph, morph, (v) => morph = v),
+                        if (a.morph.isNotEmpty && widget.sameParse == null)
+                          _filter(a.morph, morph, (v) => morph = v),
                       ],
                     ),
                   if (sections.length > 1 && (isQuran(pack) || pack.info.references == 'bible'))

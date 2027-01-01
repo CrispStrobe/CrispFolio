@@ -1,3 +1,4 @@
+import 'package:folio_core/folio_core.dart' show PackInfo;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -160,12 +161,16 @@ class StudySections extends StatefulWidget {
     this.focused = false,
     this.first,
     this.header,
+    this.sourceLanguage,
+    this.dictionaries = const [],
     this.introduction = const [],
   });
   final String scope;
   final List<StudySection> sections;
   final bool focused;
   final String? first;
+  final String? sourceLanguage;
+  final List<PackInfo> dictionaries;
 
   /// Keep the selection and its tools together, even with no visible sections.
   final Widget? header;
@@ -222,6 +227,10 @@ class _StudySectionsState extends State<StudySections> {
       var order = [...ids];
       var modes = {...active};
       String? moved;
+      final dictionaries = [...widget.dictionaries];
+      final readers = [...shelf.readers];
+      var changed = false;
+      final source = widget.sourceLanguage;
       // Switching presets previews the saved order without changing settings.
       final drafts = <StudyPreset, Map<String, String>>{};
       void remember() {
@@ -243,6 +252,38 @@ class _StudySectionsState extends State<StudySections> {
               });
             }
 
+            Widget priorities<T>(
+              String title,
+              List<T> values,
+              String Function(T) label, {
+              bool dictionary = false,
+            }) => ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(title),
+              children: [
+                for (final (i, value) in values.indexed)
+                  Row(
+                    children: [
+                      Expanded(child: Text(label(value))),
+                      for (final delta in [-1, 1])
+                        IconButton(
+                          key: ValueKey((title, i, delta)),
+                          tooltip: tr(delta < 0 ? 'Move up' : 'Move down'),
+                          icon: Icon(
+                            delta < 0 ? Icons.arrow_upward : Icons.arrow_downward,
+                            size: 18,
+                          ),
+                          onPressed: i + delta < 0 || i + delta >= values.length
+                              ? null
+                              : () => refresh(() {
+                                  values.insert(i + delta, values.removeAt(i));
+                                  if (dictionary) changed = true;
+                                }),
+                        ),
+                    ],
+                  ),
+              ],
+            );
             final stacked =
                 MediaQuery.sizeOf(context).width < 400 ||
                 MediaQuery.textScalerOf(context).scale(14) > 18;
@@ -329,6 +370,21 @@ class _StudySectionsState extends State<StudySections> {
                         });
                       },
                     ),
+                    if (source != null) ...[
+                      if (dictionaries.length > 1)
+                        priorities(
+                          tr('Dictionary order'),
+                          dictionaries,
+                          (p) => p.dictionaryCredit,
+                          dictionary: true,
+                        ),
+                      if (readers.length > 1)
+                        priorities(
+                          tr('Translation languages'),
+                          readers,
+                          (code) => readerLanguages[code] ?? trLanguage(code),
+                        ),
+                    ],
                     const SizedBox(height: 12),
                     for (final (i, id) in order.indexed)
                       Builder(
@@ -371,7 +427,12 @@ class _StudySectionsState extends State<StudySections> {
       shelf.studyPreset = preset;
       if (result == 'reset') {
         shelf.studyLayouts.remove(preset.key(scope));
+        if (source != null) shelf.dictionaryOrders.remove(source);
       } else {
+        if (source != null) {
+          if (changed) shelf.dictionaryOrders[source] = [for (final d in dictionaries) d.id];
+          if (readers.isNotEmpty) shelf.readers = readers;
+        }
         for (final entry in drafts.entries) {
           final key = entry.key.key(scope);
           final saved = shelf.studyLayouts[key] ?? const <String, String>{};

@@ -386,6 +386,7 @@ class _WordDetailsState extends State<_WordDetails> {
         'word',
         sections,
         first: first,
+        sourceLanguage: _pack.info.language.split('-').first,
         header: header,
         introduction: introduction,
       );
@@ -394,20 +395,24 @@ class _WordDetailsState extends State<_WordDetails> {
       key: ObjectKey(_entries),
       future: _entries,
       builder: (context, result) {
-        final direct = <Json>[], other = <Json>[], tentative = <Json>[];
+        final direct = <Json>[], tentative = <Json>[];
+        final sources = _shelf.orderedDictionaries(_pack.info, _dictionaries!);
+        final groups = <String, List<Json>>{};
         for (final entry in result.data ?? const <Json>[]) {
           if (_arabic && entry['possibleMatch'] == true) {
             tentative.add(entry);
-          } else if (_arabic && entry['dictionary'] != 'lane-ar') {
-            other.add(entry);
           } else {
-            direct.add(entry);
+            (groups[entry['dictionary'] as String] ??= []).add(entry);
           }
         }
+        for (final p in sources) {
+          direct.addAll(groups.remove(p.id) ?? const []);
+        }
+        direct.addAll(groups.values.expand((e) => e));
         return StudySections(
           'word',
           [
-            if (direct.isNotEmpty || other.isNotEmpty || tentative.isEmpty)
+            if (direct.isNotEmpty || tentative.isEmpty)
               StudySection('articles', tr('Dictionary articles'), [
                 if (result.hasError)
                   Message(explain(result.error!), icon: Icons.error_outline)
@@ -419,7 +424,7 @@ class _WordDetailsState extends State<_WordDetails> {
                 else if (result.data!.isEmpty)
                   Message(tr('No dictionary article found for this form.'))
                 else
-                  Entries([...direct, ...other]),
+                  Entries(direct),
               ]),
             ...sections,
             if (tentative.isNotEmpty)
@@ -428,6 +433,8 @@ class _WordDetailsState extends State<_WordDetails> {
               ], collapsed: true),
           ],
           first: first,
+          sourceLanguage: _pack.info.language.split('-').first,
+          dictionaries: sources,
           header: header,
           introduction: introduction,
         );
@@ -1833,6 +1840,48 @@ class _WordDetailsState extends State<_WordDetails> {
                       ),
                     ),
                   ),
+                if (part['morph'] case final String code when code.isNotEmpty && code != '_')
+                  IconButton(
+                    tooltip: tr('Same morphology'),
+                    icon: const Icon(Icons.filter_list),
+                    onPressed: () async {
+                      final book = _pack;
+                      final other = widget.beside?.call(book);
+                      final hits = sameParseOccurrences(book, token);
+                      final label = readingGrammar(
+                        part['lang'] ?? book.info.language,
+                        part['pos'],
+                        code,
+                      );
+                      final selected = await Navigator.of(context).push<int>(
+                        MaterialPageRoute(
+                          builder: (_) => FutureBuilder(
+                            future: hits,
+                            builder: (context, result) {
+                              if (!result.hasData)
+                                return Scaffold(
+                                  appBar: AppBar(title: Text(label)),
+                                  body: Center(
+                                    child: result.hasError
+                                        ? Message(explain(result.error!))
+                                        : const CircularProgressIndicator(),
+                                  ),
+                                );
+                              return _Concordance(
+                                book,
+                                label,
+                                false,
+                                token,
+                                (t) => other == null ? null : _studyParallel(t, other),
+                                sameParse: result.requireData,
+                              );
+                            },
+                          ),
+                        ),
+                      );
+                      if (mounted && selected != null && book == _pack) widget.onVisit(selected);
+                    },
+                  ),
                 if (query != null) ...[
                   IconButton(
                     icon: const Icon(Icons.search),
@@ -1862,7 +1911,27 @@ class _WordDetailsState extends State<_WordDetails> {
                         _copyPhrase(context, _pack, widget.detail.word!.$2, widget.detail.word!.$3),
                   ),
                 if (_arabic && !isQuran(_pack))
-                  _arabicLink(token, ArabicKey.spelling, part['text']!, false, compact: true),
+                  _arabicLink(token, ArabicKey.spelling, part['text']!, false, compact: true)
+                else if (studyTarget != null && studyTarget.isNotEmpty)
+                  IconButton(
+                    tooltip: tr('Full concordance'),
+                    icon: const Icon(Icons.format_list_numbered),
+                    onPressed: () async {
+                      final other = widget.beside?.call(_pack);
+                      final selected = await Navigator.of(context).push<int>(
+                        MaterialPageRoute(
+                          builder: (_) => _Concordance(
+                            _pack,
+                            studyTarget,
+                            byForm,
+                            token,
+                            (t) => other == null ? null : _studyParallel(t, other),
+                          ),
+                        ),
+                      );
+                      if (mounted && selected != null) widget.onVisit(selected);
+                    },
+                  ),
                 if (index == _parts.indexWhere((p) => p['text']!.isNotEmpty))
                   PopupMenuButton<String>(
                     tooltip: tr('Editing tools'),

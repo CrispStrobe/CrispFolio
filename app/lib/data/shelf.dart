@@ -564,6 +564,52 @@ class Shelf extends ChangeNotifier
   Map<String, String> places = {};
   List<String> recentTexts = [];
 
+  // The key is the source language. A Greek order must not affect
+  // translations or preferences for the other study languages.
+  final dictionaryOrders = <String, List<String>>{};
+  List<PackInfo> orderedDictionaries(PackInfo book, Iterable<PackInfo> dictionaries) {
+    final language = book.language.split('-').first;
+    final manual = dictionaryOrders[language] ?? const <String>[];
+    final historical =
+        studyPreset == StudyPreset.historical ||
+        const {'la', 'grc', 'hbo', 'arc', 'syc', 'jrb', 'gmh', 'goh', 'ota'}.contains(language) ||
+        book.references == 'bible' ||
+        book.references == 'quran' ||
+        book.id == 'munqidh';
+    final list = dictionaries.toList();
+    int priority(PackInfo p) {
+      final at = manual.indexOf(p.id);
+      if (at >= 0) return at;
+      final base = manual.length;
+      if (preferredSources.contains(p.id)) return base;
+      final edition = lookupHistoricalDictionary(p.id);
+      final target = edition?.targetLanguage;
+      final reader = target == null ? -1 : readers.indexOf(target);
+      final historicalMatch =
+          edition != null ||
+          const {'lane-ar', 'lisan-ar', 'qamus-ar', 'qamus-ilc-pilot'}.contains(p.id);
+      return base +
+          1 +
+          (historical && !historicalMatch ? readers.length + 2 : 0) +
+          (reader < 0 ? readers.length : reader);
+    }
+
+    final rank = {for (final p in list) p.id: priority(p)};
+    list.sort((a, b) {
+      final byRank = rank[a.id]!.compareTo(rank[b.id]!);
+      if (byRank != 0) return byRank;
+      if (a.id == 'lane-ar' || b.id == 'lane-ar')
+        return a.id == b.id
+            ? 0
+            : a.id == 'lane-ar'
+            ? -1
+            : 1;
+      final name = a.title.compareTo(b.title);
+      return name == 0 ? a.id.compareTo(b.id) : name;
+    });
+    return list;
+  }
+
   Set<String> preferredSources = {};
   Map<String, String> studyTasks = {};
 
@@ -1364,6 +1410,14 @@ class Shelf extends ChangeNotifier
           if (const {'plain', 'bible'}.contains(p.references)) p.id,
       };
       recentTexts = installed('recentTexts').where(readable.contains).take(5).toList();
+      dictionaryOrders.clear();
+      if (settings['dictionaryOrders'] case final Json orders) {
+        for (final e in orders.entries) {
+          if (e.value case final List<Object?> items) {
+            dictionaryOrders[e.key] = items.whereType<String>().toSet().toList();
+          }
+        }
+      }
       preferredSources = installed('preferredSources');
       studyPreset =
           StudyPreset.values.asNameMap()[settings['studyPreset']] ?? StudyPreset.automatic;
@@ -2003,6 +2057,7 @@ class Shelf extends ChangeNotifier
       'panelWidth': panelWidth,
       'places': places,
       'recentTexts': recentTexts,
+      'dictionaryOrders': dictionaryOrders,
       'preferredSources': preferredSources.toList(),
       'studyTasks': studyTasks,
       'studyPreset': studyPreset.name,

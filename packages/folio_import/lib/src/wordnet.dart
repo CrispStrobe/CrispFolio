@@ -317,7 +317,15 @@ ImportResult importWordnet(
     for (final (lines, meta) in body) {
       final start = pack.tokenCount;
       for (final line in lines.expand((l) => l.split('\n'))) {
-        pack.token(line, after: '\n');
+        // One posting per sense lets a reverse ILI lookup read just its
+        // annotation, even in a multilingual dictionary with 200k senses.
+        pack.token(
+          line,
+          after: '\n',
+          layers: {
+            if (pack.tokenCount == start && meta.containsKey('ili')) 'ili': meta['ili']!,
+          },
+        );
       }
       pack.annotations.add(Annotation('wordnet', start, pack.tokenCount, meta));
     }

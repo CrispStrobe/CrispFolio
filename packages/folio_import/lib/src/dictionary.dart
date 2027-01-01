@@ -372,6 +372,7 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
         lines,
         layers: {
           if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          'synset': sense,
           if (normPos.isNotEmpty) 'pos': normPos,
         },
         partOfSpeech: normPos.isNotEmpty ? normPos : null,

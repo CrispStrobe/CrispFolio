@@ -9,6 +9,7 @@ import '../words/words.dart';
 import 'cited_place.dart';
 import 'offers.dart';
 import 'lexical_article.dart';
+import 'model_offer.dart' show ModelSource;
 import 'quick_translation.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
@@ -201,6 +202,7 @@ class _EntryState extends State<_Entry> {
     final headDisplay = articleLabel.isNotEmpty && articleLabel != headword
         ? '$headword · $articleLabel'
         : headword;
+    final wordnetLinks = (e['wordnetLinks'] as List? ?? const []).cast<Json>();
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
     final raw = e['lexical'];
     final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
@@ -241,6 +243,7 @@ class _EntryState extends State<_Entry> {
                 ? tr('Possible match · {0}', [info.dictionaryCredit])
                 : info.dictionaryCredit,
           ),
+          if (wordnetLinks.isNotEmpty) _WordnetLinks(e, wordnetLinks),
           if (_historicalDictionaryProvenance(context, info, _places.length)
               case final histProvenance?)
             Padding(
@@ -340,12 +343,16 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          if (structured) ...[
+          if (wordnetLinks.isNotEmpty &&
+              widget.at == null &&
+              text.trim() == 'Princeton WordNet 3.0 synset: ${e['pwn30']}')
+            const SizedBox.shrink()
+          else if (structured) ...[
             LexicalArticleView(
               record,
               expanded: _open,
               highlightSenseId: widget.highlightSenseId,
-              hideWordnetIds: _wordnetProvenance(e) != null,
+              hideWordnetIds: wordnetLinks.isNotEmpty || _wordnetProvenance(e) != null,
               firstSensePrefix: _prefix,
               textDirection: arabicBody
                   ? TextDirection.rtl
@@ -417,6 +424,67 @@ class _EntryState extends State<_Entry> {
       ),
     );
   }
+}
+
+class _WordnetLinks extends StatelessWidget {
+  const _WordnetLinks(this.entry, this.links);
+
+  final Json entry;
+  final List<Json> links;
+
+  Future<void> _source(BuildContext context) => showDialog<void>(
+    context: context,
+    builder: (context) => AlertDialog(
+      title: Text(tr('WordNet sense')),
+      content: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SelectableText('Princeton WordNet 3.0 · ${entry['pwn30']} → ILI ${entry['ili']}'),
+            SelectableText(entry['ciliCredit'] as String),
+            ModelSource(entry['ciliSource'] as String),
+            for (final link in links) ...[
+              const SizedBox(height: 8),
+              SelectableText('${link['dictionary']} · ${link['synset']} · ${link['licence']}'),
+              SelectableText((link['lemmas'] as List).join(', ')),
+              SelectableText(link['attribution'] as String),
+              ModelSource(link['source'] as String),
+            ],
+          ],
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) => Row(
+    children: [
+      Expanded(
+        child: SelectionArea(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final link in links)
+                Text(
+                  '${(link['language'] as String).toUpperCase()} · ${(link['lemmas'] as List).join(', ')}',
+                  textDirection: TextDirection.ltr,
+                  style: Theme.of(context).textTheme.bodyMedium,
+                ),
+            ],
+          ),
+        ),
+      ),
+      IconButton(
+        tooltip: tr('WordNet sense'),
+        icon: const Icon(Icons.info_outline, size: 18),
+        onPressed: () => _source(context),
+      ),
+    ],
+  );
 }
 
 final _spacePattern = RegExp(r'\s');

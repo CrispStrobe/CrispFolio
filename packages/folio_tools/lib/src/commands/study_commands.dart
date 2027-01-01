@@ -314,7 +314,7 @@ final List<Command> _studyCommands = [
               : 'Forms: ${[for (final f in forms.take(8))
                   if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
           final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
-          return '$headline\n$match$body\n$formsLine'
+          return '$headline\n$match$body\n${_showWordnetLinks(e)}$formsLine'
               '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
               '[${e['licence']}] ${e['attribution']}\n';
         }(),

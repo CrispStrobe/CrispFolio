@@ -1,5 +1,9 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "Same morphology": "Même morphologie",
+  "Dictionary order": "Ordre des dictionnaires",
+  "Translation languages": "Langues de traduction",
+  "Active · generated": "Actif · généré",
   "Preparing continuous OCR…": "Préparation du texte OCR continu…",
   "Open continuous OCR (local copy)": "Ouvrir le texte OCR continu (copie locale)",
   "Open original lines": "Ouvrir les lignes d’origine",

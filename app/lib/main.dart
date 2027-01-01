@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'data/corpus.dart';
+import 'data/reader_revision.dart' if (dart.library.js_interop) 'data/reader_revision_web.dart';
 import 'data/routes.dart';
 import 'data/secrets.dart';
 import 'data/shelf.dart';
@@ -20,6 +21,7 @@ import 'words/words.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  reportReaderRevision();
   initializeWebReaderIndex();
   LicenseRegistry.addLicense(() async* {
     yield LicenseEntryWithLineBreaks(const [

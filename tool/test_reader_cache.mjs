@@ -7,12 +7,13 @@ import {runInNewContext} from 'node:vm';
 const sw = readFileSync(new URL('../app/web/sw.js', import.meta.url), 'utf8');
 const scope = 'https://reader.example/library/';
 
-function setup(missing, existing = false, integrity = {}, search = '') {
+function setup(missing, existing = false, integrity = {}, search = '', executables = []) {
   const handlers = {}, added = [], removed = [], fetched = [], promoted = [];
   const cache = {
     add: async request => {
       if (request.url === missing) throw Error('Cannot install');
-      assert.equal(request.cache, integrity[request.url] || search ? 'reload' : 'no-cache');
+      const fresh = search || (integrity[request.url] && !executables.includes(request.url));
+      assert.equal(request.cache, fresh ? 'reload' : 'no-cache');
       assert.equal(request.integrity, integrity[request.url]);
       added.push(request.url);
     },
@@ -21,6 +22,9 @@ function setup(missing, existing = false, integrity = {}, search = '') {
       if (url.search && !ignoreSearch) return undefined;
       const path = url.href.slice(scope.length).split('?')[0];
       if (path === 'index.html') return 'offline';
+      if (path === 'version.json') {
+        return {json: async () => ({commit: 'installed', datasetRevision: 'data', buildUtc: 'then'})};
+      }
       if (['worker.js', 'scan_document.mjs', 'ocr_browser.mjs', 'scan-codecs/scan_document.mjs',
            'ocr-codecs/ocr_browser.mjs', 'other.mjs'].includes(path)) return path;
     },
@@ -41,7 +45,8 @@ function setup(missing, existing = false, integrity = {}, search = '') {
   class LocalRequest {
     constructor(url, options) { this.url = url; Object.assign(this, options); }
   }
-  const source = sw.replace('/*__CRISPFOLIO_INTEGRITY__*/ {}', JSON.stringify(integrity));
+  const source = sw.replace('/*__CRISPFOLIO_INTEGRITY__*/ {}', JSON.stringify(integrity))
+    .replace("'./favicon.png',", ["'./favicon.png'", ...executables.map(path => JSON.stringify(path))].join(',') + ',');
   runInNewContext(source, {self, caches, URL, Request: LocalRequest, fetch: async request => {
     fetched.push(request.url);
     return {status: 200};
@@ -107,6 +112,20 @@ test('entry points are integrity checked, other files use conditional requests',
   assert.ok(state.added.includes('./favicon.png'));
 });
 
+test('compiled JS and Wasm keep integrity on ordinary revalidation and forced downloads', async () => {
+  const paths = ['./main.dart.js', './main.dart.wasm', './worker.wasm', './worker.js'];
+  const integrity = Object.fromEntries(paths.map((path, i) => [path, 'sha256-' + i]));
+  for (const search of ['', '?reset=123-45']) {
+    const state = setup(undefined, false, integrity, search, paths);
+    await state.dispatch('install');
+    assert.deepEqual(state.added.filter(path => paths.includes(path)), paths);
+    const stale = setup(paths[0], false, integrity, search, paths);
+    await assert.rejects(stale.dispatch('install'), /Cannot install/);
+    assert.equal(stale.removed.length, 1);
+    assert.ok(!stale.added.includes(paths[1]));
+  }
+});
+
 test('offline navigation waits for activation and removal of the prior cache', async () => {
   const {waitForReaderActivation} = await import('./reader_activation.mjs');
   const states = [
@@ -168,14 +187,15 @@ function recoveryWindow(commit = 'current', datasetRevision, installedRevision =
     location: {href: helper + 'index.html' + route, hash: route, replace: url => navigations.push(url)},
     navigator: {serviceWorker: workers},
     fetch: async (url, options) => {
-      assert.equal(url, scope + 'version.json');
+      assert.match(new URL(url).search, /^\?t=\d+$/);
+      assert.equal(url.split('?')[0], scope + 'version.json');
       assert.equal(options.cache, 'no-store');
       return {ok: true, json: async () => ({commit: 'current', gitHash: 'bb143895', version: '0.3.0+3', datasetRevision})};
     },
     caches: {
       match: async (url, {cacheName}) => {
         assert.equal(url, scope + 'version.json');
-        const search = new URL(registration.active.scriptURL).search;
+        const search = new URL(registration.waiting?.scriptURL || registration.active.scriptURL).search;
         const suffix = search.startsWith('?reset=') ? '|' + search : search === '?reload=1' ? '|fresh' : '';
         assert.equal(cacheName, 'crispfolio-' + scope + '|0.3.0+3-bb143895' + (datasetRevision ? '-' + datasetRevision : '') + suffix);
         return {json: async () => ({commit, datasetRevision: installedRevision})};
@@ -239,7 +259,9 @@ test('a waiting update is offered without reloading an active reader', () => {
   });
   assert.equal(notices.length, 1);
   const [link, dismiss] = notices[0].children;
-  assert.equal(link.href, scope + 'readings/update/index.html' + location.hash);
+  assert.equal(link.href.split('?')[0], scope + 'readings/update/index.html');
+  assert.match(new URL(link.href).search, /^\?t=\d+$/);
+  assert.equal(new URL(link.href).hash, location.hash);
   assert.equal(link.textContent, 'Neue Version öffnen');
   assert.equal(link.target, '_blank');
   assert.equal(link.rel, 'noopener');
@@ -340,4 +362,112 @@ test('recovery distinguishes dataset revisions of the same reader build', async 
     stale.registration.waiting = null;
   }), /does not match/);
   assert.deepEqual(stale.navigations, []);
+});
+
+test('stale reset candidates receive no activation message', async () => {
+  const {browser, workers, registration, navigations} = recoveryWindow('old');
+  browser.location.href = scope + 'readings/update/index.html?reset=1';
+  workers.register = async scriptURL => {
+    registration.waiting = {scriptURL, postMessage() { assert.fail('Activated stale worker'); }};
+    return registration;
+  };
+  await assert.rejects(recover(browser, () => {}, () => assert.fail('Stalled')), /does not match/);
+  assert.deepEqual(navigations, []);
+  assert.equal(registration.active.scriptURL, scope + 'sw.js');
+});
+
+test('same-commit rebuilds check the exact published cache key and timestamp', async () => {
+  const {browser, registration, navigations} = recoveryWindow();
+  const version = {version: '1', commit: 'abc', gitHash: 'ab', buildUtc: 'now', cacheVersion: '1-ab-now'};
+  browser.fetch = async () => ({ok: true, json: async () => version});
+  browser.caches.match = async (url, {cacheName}) => {
+    assert.equal(cacheName, 'crispfolio-' + scope + '|1-ab-now');
+    return {json: async () => ({...version, buildUtc: 'then'})};
+  };
+  registration.update = async () => {};
+  await assert.rejects(recover(browser, () => {}), /does not match/);
+  assert.deepEqual(navigations, []);
+});
+
+test('an older compiled reader offers reset on the exact current route without auto-navigation', () => {
+  const source = readFileSync(new URL('../app/web/flutter_bootstrap.js', import.meta.url), 'utf8');
+  const location = {hash: '#/read/vulgata,luther/GEN.1.1'};
+  for (const [readerApp, mixed] of [
+    [undefined, true], ['old|data|now', true], ['current|old|now', true],
+    ['current|data|then', true], ['current|data|now', false],
+  ]) {
+    const notices = [];
+    const document = {
+      baseURI: scope,
+      documentElement: {dataset: {readerShell: 'current|data|now', readerApp}},
+      createElement: () => ({style: {}, setAttribute() {}, append(...children) { this.children = children; }}),
+      body: {append: notice => notices.push(notice)},
+    };
+    let frame;
+    const handlers = {};
+    const serviceWorker = {
+      controller: {postMessage: value => assert.equal(value, 'crispfolio-build')},
+      addEventListener(key, callback) { handlers[key] = callback; },
+    };
+    runInNewContext(source.slice(source.indexOf('const config =')), {
+      window: {addEventListener(key, callback) { if (key === 'flutter-first-frame') frame = callback; }},
+      document, URL, location, navigator: {language: 'en', serviceWorker}, _flutter: {loader: {load() {}}},
+    });
+    frame();
+    assert.equal(notices.length, Number(mixed));
+    if (!mixed) {
+      const data = {type: 'crispfolio-build', build: 'current|data|then'};
+      handlers.message({source: {}, data});
+      assert.equal(notices.length, 0);
+      handlers.controllerchange();
+      handlers.message({source: serviceWorker.controller, data});
+      handlers.message({source: serviceWorker.controller, data});
+      assert.equal(notices.length, 1);
+    }
+    const [link] = notices[0].children;
+    assert.equal(link.textContent, 'Hard reset');
+    assert.match(new URL(link.href).search, /^\?reset=\d+$/);
+    assert.equal(new URL(link.href).hash, location.hash);
+  }
+});
+
+test('controller reports its installed build without consulting the network or other apps', async () => {
+  const {dispatch, fetched} = setup();
+  const replies = [];
+  const source = {url: scope, postMessage: reply => replies.push(reply)};
+  await dispatch('message', '', {source, data: 'other'});
+  await dispatch('message', '', {source: {...source, url: new URL('../other/', scope).href}, data: 'crispfolio-build'});
+  assert.equal(replies.length, 0);
+  await dispatch('message', '', {source, data: 'crispfolio-build'});
+  assert.equal(replies.length, 1);
+  assert.equal(replies[0].build, 'installed|data|then');
+  assert.deepEqual(fetched, []);
+});
+
+test('waiting and failed updates expose a route-preserving escape even when the module fails to load', async () => {
+  const html = readFileSync(new URL('../app/web/readings/update/index.html', import.meta.url), 'utf8');
+  const source = html.split('<script type="module">')[1].split('</script>')[0]
+    .replace(/import\('[^']+'\)/, 'load()');
+  for (const phase of ['waiting', 'error', 'stalled']) {
+    const hash = '#/read/vulgata,luther/GEN.1.3?parallel=GEN.3.8';
+    const location = new URL(scope + 'readings/update/index.html?reload=1' + hash);
+    const nodes = {'#reset': {hidden: true}, '#return': {hidden: true}, '#retry': {}, p: {dataset: {}}};
+    const document = {documentElement: {}, querySelector: key => nodes[key]};
+    let timeout;
+    await runInNewContext(source, {
+      document, location, window: {}, URL, navigator: {language: 'en-US'}, console: {error() {}},
+      setTimeout: fn => { timeout = fn; },
+      load: async () => {
+        if (phase === 'error') throw Error('Cannot fetch module');
+        return {recover: (_, report) => { if (phase === 'waiting') report('waiting'); }};
+      },
+    });
+    if (phase === 'stalled') timeout();
+    assert.equal(nodes['#reset'].hidden, false);
+    assert.equal(nodes['#return'].hidden, false);
+    assert.equal(nodes['#return'].hash, hash);
+    const forced = new URL(nodes['#reset'].href);
+    assert.equal(forced.hash, hash);
+    assert.match(forced.search, /^\?reset=\d+$/);
+  }
 });

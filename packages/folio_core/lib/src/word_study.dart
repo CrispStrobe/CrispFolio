@@ -397,3 +397,40 @@ Map<String, Object?> studyContext(Pack pack, StudySample hit) {
       if (pack.layer(key)?.value(t) case final value? when value.isNotEmpty) key: value,
   };
 }
+
+/// Exact analysis across lemmas, scoped to the anchor's language and POS.
+/// Match column IDs, so long UD bundles are not decoded per occurrence.
+Future<List<StudySample>> sameParseOccurrences(Pack pack, int anchor) async {
+  final morph = pack.layer('morph');
+  if (morph == null || anchor < 0 || anchor >= pack.tokenCount) return const [];
+  final code = morph.value(anchor);
+  if (code.trim().isEmpty || code == '_') return const [];
+  final pos = pack.layer('pos'), lang = pack.layer('lang'), text = pack.layer('text')!;
+  final type = pos?.id(anchor), parse = morph.id(anchor);
+  String language(int t) {
+    final l = lang?.value(t) ?? '';
+    return l.isEmpty ? pack.info.language : l;
+  }
+
+  final target = language(anchor);
+  final hits = <StudySample>[];
+  final list = morph.indexed ? Uint32List(morph.count(parse)) : null;
+  if (list != null) morph.positions(parse, list, 0);
+  for (var i = 0; i < (list?.length ?? pack.tokenCount); i++) {
+    if (i > 0 && i % 4096 == 0) await Future<void>.delayed(Duration.zero);
+    final t = list?[i] ?? i;
+    if (morph.id(t) != parse ||
+        pos?.id(t) != type ||
+        language(t) != target ||
+        text.value(t).isEmpty)
+      continue;
+    hits.add((
+      token: t,
+      ref: pack.refs[pack.passageOf(t)],
+      form: text.value(t),
+      pos: pos?.value(t) ?? '',
+      morph: code,
+    ));
+  }
+  return hits;
+}

@@ -83,6 +83,7 @@ Future<Json> _define(Library library, Json a) async {
     }
   }
   final entries = {for (final word in words) word: <Json>[]};
+  final wordnetRows = <String, List<Json>>{};
   // A text with its own lemmatization supplies an explicit fallback order.
   // For a standalone Latin lookup, preserve homographs and mark inferred keys.
   late final readings = latinStudyReadings(words.first);
@@ -240,6 +241,21 @@ Future<Json> _define(Library library, Json a) async {
           'licence': info.licence.id,
           'attribution': info.attribution,
         });
+        if (info.id == 'arabic-wordnet' || info.id == 'hebrew-wordnet') {
+          final synset = _omwSynset(pack, start, text);
+          if (synset != null) {
+            final ili = _pwn30Ili(synset);
+            if (ili != null) {
+              rows.last.addAll({
+                'pwn30': synset,
+                'ili': ili,
+                'ciliCredit': _ciliCredit,
+                'ciliSource': _ciliSource,
+              });
+              (wordnetRows[ili] ??= []).add(rows.last);
+            }
+          }
+        }
       }
       if (info.id == 'whitaker-la') {
         // Keep homographs, preferring the conjugation supported by the form.
@@ -263,6 +279,7 @@ Future<Json> _define(Library library, Json a) async {
       if (!infer && field != 'form') break;
     }
   }
+  await _linkWordnetEntries(library, wordnetRows);
   final found = entries.values.expand((e) => e).toList();
   // Keep direct headword lookup first. Only when nothing was found, try
   // installed form/inflection tables with the same query.
