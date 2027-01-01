@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Forcellini 1828 Latin–Latin Lexicon (`forcellini-1828`, Tier A public domain OCR candidate).**
+  - Integrated the Internet Archive OCR of Aegidius Forcellini and Jacobus Facciolati, *Totius Latinitatis Lexicon: The Universal Latin Lexicon of Facciolatus and Forcellinus*, new edition by James Bailey (London, 1828; 2 vols; vol 1 SHA-256 `864e189f…` and vol 2 `66fb6a78…`).
+  - Added `tool/forcellini.py` (**35,832 heuristic Latin–Latin candidate entries** preserving volume/line markers, all marked `needs_review`; OCR substitutions, running heads, column scraps and continuation fragments remain) and `tool/forcellini_pack.dart` (14,011,264-byte gzip pack, SHA-256 `dd09ce69…`).
+  - Raw OCR vols and gzip candidate JSONL/TEI mirrored at `lexicons/a/forcellini-1828/` (HF `56a4acf4`); pack `packs/forcellini-1828.folio.gz` at HF `db753dd2`. Added catalogue entry `forcellini-1828` (language `la`), aid test, DE/FR titles, matrix/source/plan/audit updates. Not independently collated against the printed volumes.
+
+- **Automated OCL EEBO-TCP intake, Other Christian tradition batch 1.** Expanded allowed OCL traditions and added `ocl-other-christian-b01.json` with **200 further CC0 EEBO-TCP works** (29.5 MB), all `Other Christian`, from Christian life and society 65, controversy/apologetics 59, church history/lives 28, theology 23, devotion/prayer 11, Bible commentary 5, creeds/catechisms 3, Bibles/study helps 3, sermons 2 and church records/order 1; includes multiple works by Lady Eleanor Davies. `early-modern-thought` now has **9,593 works** (35 Project Gutenberg + 9,558 EEBO-TCP, 3,529.9 MB). Published at `PENDING_SHA` (200 new files, 29.5 MB); citation pins updated to `PENDING_SHA`.
+
 - **Sen 1841 Persian–English Dictionary (`sen-fa-en`, Tier A public domain OCR candidate).**
   - Integrated the Internet Archive OCR of Ramdhun Sen, *A Dictionary in Persian and English, with the Pronunciation of Persian Words in the Roman Character* (Calcutta: Baptist Mission Press, 1841; second edition completed by Madhub Chunder Sen; 711,724 bytes, SHA-256 `0df559ca…`).
   - Added `tool/sen.py` (**6,581 heuristic candidate entries** preserving OCR lines, all marked `needs_review`; Persian-script glyphs are often garbled, so entries use the Roman-character headword candidate and retain OCR errors/continuation fragments) and `tool/sen_pack.dart` (813,702-byte gzip pack, SHA-256 `6c63e033…`).

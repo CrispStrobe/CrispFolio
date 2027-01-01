@@ -1548,6 +1548,34 @@
       "pack_sha256": "6c63e0337e5f41b81222fc41c4e8d6a57b9938f286e4aa985a16889b0bbce245",
       "catalogue_id": "sen-fa-en",
       "articles": 6581
+    },
+    {
+      "id": "forcellini-1828",
+      "direction": "la->la",
+      "format": "Internet Archive OCR plain text (two vols) + gzip candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/totiuslatinitati01forc",
+      "ocr_urls": [
+        "https://archive.org/details/totiuslatinitati01forc",
+        "https://archive.org/details/totiuslatinitati02forc"
+      ],
+      "bytes_vol1": 24407124,
+      "sha256_vol1": "864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0",
+      "bytes_vol2": 23897148,
+      "sha256_vol2": "66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491",
+      "records": 35832,
+      "entries": 35832,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Aegidius Forcellini and Jacobus Facciolati, Totius Latinitatis Lexicon: The Universal Latin Lexicon of Facciolatus and Forcellinus, new edition by James Bailey (London, 1828), 2 vols, public domain; both Internet Archive OCR volumes preserved verbatim and mirrored with gzip candidate JSONL/TEI under lexicons/a/forcellini-1828/. tool/forcellini.py extracts 35,832 heuristic Latin-Latin candidate entries marked needs_review; OCR substitutions, running heads, column scraps and continuation fragments remain. Not independently collated. Pack packs/forcellini-1828.folio.gz built by tool/forcellini_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "56a4acf446599f81453622da519cc2a0d46c5824",
+      "hf_path": "lexicons/a/forcellini-1828/",
+      "pack_revision": "db753dd211791d4b714b9a3522a3a5955360b4e0",
+      "pack_path": "packs/forcellini-1828.folio.gz",
+      "pack_bytes": 14011264,
+      "pack_sha256": "dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e",
+      "catalogue_id": "forcellini-1828",
+      "articles": 35832
     }
   ],
   "held_or_unclear": [

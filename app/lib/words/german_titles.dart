@@ -480,4 +480,7 @@ const germanTitles = {
   'Sen Persian–English Dictionary (OCR, needs review)': 'Sens persisch-englisches Wörterbuch (OCR, Prüfung nötig)',
   'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Kalkutta 1841 · Internet Archive OCR, 6.581 Kandidateneinträge',
 
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)': 'Forcellinis Totius Latinitatis Lexicon (OCR, Prüfung nötig)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries': 'London 1828 · Internet Archive OCR, 35.832 Kandidateneinträge',
+
 };

@@ -52,6 +52,7 @@ void main() {
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
       'latin-wordnet',
+      'forcellini-1828',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -67,6 +68,7 @@ void main() {
       'doederlein-synonymes',
       'doederlein-synonymes-fr',
       'latin-wordnet',
+      'forcellini-1828',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);

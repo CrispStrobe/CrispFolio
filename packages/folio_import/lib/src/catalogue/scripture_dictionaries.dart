@@ -33,6 +33,8 @@ const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
 const _smithHallPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
+const _forcellini1828Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/db753dd211791d4b714b9a3522a3a5955360b4e0/packs';
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
 const _doederleinFrPacks =
@@ -307,6 +309,36 @@ final _smithHallEnLa = CatalogueEntry.made(
   ),
   madeAt: _smithHallPacks,
   madeSha256: 'e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7',
+);
+
+final _forcellini1828 = CatalogueEntry.made(
+  14.0,
+  () => PackInfo(
+    id: 'forcellini-1828',
+    title: 'Forcellini Totius Latinitatis Lexicon (OCR, needs review)',
+    author: 'Aegidius Forcellini and Jacobus Facciolati; James Bailey edition',
+    edition: 'London 1828 · Internet Archive OCR, 35,832 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Aegidius Forcellini and Jacobus Facciolati, Totius Latinitatis Lexicon: '
+        'The Universal Latin Lexicon of Facciolatus and Forcellinus, new edition '
+        'by James Bailey (London, 1828), 2 vols. Public domain. OCR from Internet '
+        'Archive items totiuslatinitati01forc and totiuslatinitati02forc; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/totiuslatinitati01forc',
+    revision:
+        'OCR vols SHA-256 864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0 and '
+        '66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1828 edition; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'Latin–Latin dictionary with Latin definitions, citations and Greek cognates; OCR substitutions, running heads, column scraps and continuation fragments remain. Use for candidate lookups and check the print scans before quoting.',
+      'Raw OCR volumes 1 and 2, gzip candidate JSONL and generated TEI are mirrored under lexicons/a/forcellini-1828/.',
+    ],
+  ),
+  madeAt: _forcellini1828Packs,
+  madeSha256: 'dd09ce6946772a271efc3e8bf3d91725244dc895853de3e017a60eae8ce7284e',
 );
 
 final _horaeLatinae = CatalogueEntry.made(

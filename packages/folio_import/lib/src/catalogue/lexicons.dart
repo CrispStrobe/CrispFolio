@@ -264,6 +264,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _latinWordNet,
   _horaeLatinae,
   _smithHallEnLa,
+  _forcellini1828,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),

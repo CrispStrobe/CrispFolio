@@ -1,6 +1,6 @@
 {
-  "revision": "70e85ad0344240a4708801c92380d5225a46689f",
-  "parent": "669a72be701f5075d639e066f088f615af782c8e",
+  "revision": "56a4acf446599f81453622da519cc2a0d46c5824",
+  "parent": "30ae2b3beb2eb3860aa028b79563978b75840578",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -62,6 +62,26 @@
     "lexicons/a/elyot-1538/metadata.json": {
       "bytes": 664,
       "sha256": "a6abadf45ccf7d08c73d470e7e26ecb6a09a84f34380e25adefc2023184125c7"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-candidates.jsonl.gz": {
+      "bytes": 10618461,
+      "sha256": "00443bbdb473dadd328b95100ddd42faf26e5a2a585871bf3259b60bd6428acb"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-vol1-ocr.txt": {
+      "bytes": 24407124,
+      "sha256": "864e189ff0557826c17a1d38a9b2ff036700476e9ca70d0ab5d977e368fa88c0"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828-vol2-ocr.txt": {
+      "bytes": 23897148,
+      "sha256": "66fb6a78d7a2d21ef2f33409d9121d28d6584200c5862f7fee8e9e958aff1491"
+    },
+    "lexicons/a/forcellini-1828/forcellini-1828.xml.gz": {
+      "bytes": 10862727,
+      "sha256": "0558da94ad76b2189ccecda72943a8274710bc7c2688cdcd88f6c4257d1bc8b5"
+    },
+    "lexicons/a/forcellini-1828/metadata.json": {
+      "bytes": 2179,
+      "sha256": "0c246780de202938e95e9271aea5aec8a1c1bf4b1841e768cd0a25745f6c3290"
     },
     "lexicons/a/fuerst-1867/CITATION.cff": {
       "bytes": 556,

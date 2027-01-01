@@ -485,4 +485,7 @@ const frenchTitles = {
   'Sen Persian–English Dictionary (OCR, needs review)': 'Dictionnaire persan-anglais de Sen (OCR, à vérifier)',
   'Calcutta 1841 · Internet Archive OCR, 6,581 candidate entries': 'Calcutta 1841 · OCR Internet Archive, 6 581 entrées candidates',
 
+  'Forcellini Totius Latinitatis Lexicon (OCR, needs review)': 'Lexique latin de Forcellini, Totius Latinitatis Lexicon (OCR, à vérifier)',
+  'London 1828 · Internet Archive OCR, 35,832 candidate entries': 'Londres 1828 · OCR Internet Archive, 35 832 entrées candidates',
+
 };
