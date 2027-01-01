@@ -833,6 +833,14 @@ void main(List<String> arguments) {
           '0fc0ffdaf0f5a2f3a7cf0ad473d49575be0e0413a0ab7d0529858edab3c8295b') {
         problems.add('$path: review regenerated Latin data and its licence');
       }
+    } else if (path == 'packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart') {
+      // Reviewed generated inflection table, not a corpus, dictionary or full
+      // database. CAMeL Morph MSA v1.0 is CC BY 4.0; see NOTICE. Any regeneration
+      // needs a new data/provenance review, as with the Latin tables above.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd') {
+        problems.add('$path: review regenerated Arabic data and its licence');
+      }
     } else if (file.existsSync() && file.lengthSync() > 512 * 1024 && !path.startsWith(_fonts)) {
       problems.add('$path: over 512 KB, so probably data');
     }

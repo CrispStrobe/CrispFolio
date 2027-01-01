@@ -121,6 +121,16 @@ void main() {
     await tapWord(tester, 'الرَّحْمَٰنِ');
     await tester.pumpAndSettle();
     expect(find.textContaining('The Compassionate', findRichText: true), findsOneWidget);
+
+    // Dictionary groups open independently. Lane is the preferred source;
+    // a secondary root article is discoverable without filling the panel.
+    final lisan = find.byWidgetPredicate(
+      (widget) => widget is ExpansionTile && widget.key == const ValueKey('lisan-ar'),
+    );
+    expect(lisan, findsOneWidget);
+    await tester.ensureVisible(lisan);
+    await tester.tap(lisan);
+    await tester.pumpAndSettle();
     expect(find.textContaining('الرحمة الرقة', findRichText: true), findsOneWidget);
     expect(tester.takeException(), isNull);
   });

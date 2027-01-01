@@ -145,3 +145,16 @@ would appreciate comments and suggestions.
 
 All parts of the WORDS system, source code and data files, are made freely
 available to anyone who wishes to use them, for whatever purpose.
+
+Arabic inflection data in packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart
+is a generated selection of surface inflections from Camel Morph MSA v1.0,
+copyright 2024 New York University Abu Dhabi, CC BY 4.0
+(https://creativecommons.org/licenses/by/4.0/).
+Upstream: https://github.com/CAMeL-Lab/camel_morph#official-camel-morph-db-releases
+The generator selects exact lexemes and keeps forms with matching analyses;
+it does not redistribute the full database. Generation uses the pinned
+CrispEmbed proofing representation (revision d5364e04af7a40b0c9044ed127606e585be15272,
+SHA-256 fc9d9109ddb5430da94def715df05b563cb37ffaec508f3514668ded19438909):
+https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272
+The reviewed table contains 4,172 paradigms and 31,319 inflection rows;
+SHA-256 40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd.
