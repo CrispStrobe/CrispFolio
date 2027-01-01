@@ -1,10 +1,5 @@
 name: Compact oversized ALTO and remaining source markup
 on:
-  push:
-    branches: [codex/etext-current-index, codex/etext-alto-batch]
-    paths:
-      - 'tool/compact_alto_readings.py'
-      - '.github/workflows/compact-alto-readings.yml'
   workflow_dispatch:
     inputs:
       limit:
@@ -36,10 +31,10 @@ jobs:
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
         run: python3 tool/convert_dataset_wikitext.py --publish
-      - name: Convert OCR books and verify dataset readback
+      - name: Convert pilot OCR books and verify dataset readback
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-          BATCH_LIMIT: ${{ inputs.limit || '10' }}
+          BATCH_LIMIT: ${{ inputs.limit || '3' }}
         run: python3 tool/compact_alto_readings.py --publish --limit "$BATCH_LIMIT"
       - uses: actions/upload-artifact@v4
         if: always()
