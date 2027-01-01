@@ -88,6 +88,11 @@ def prepare(out):
         for record in records:
             f.write(json.dumps(record, ensure_ascii=False) + "\n")
     dump(out / "gold.json", {q: sorted(qrels[q]) for q in picked})
+    # Separate positive execution control; never included in the benchmark corpus.
+    control_text = "Astronomers record the changing seasons while careful observers compare measurements."
+    with (out / "control.jsonl").open("w", encoding="utf-8") as f:
+        for role in ("query", "source"):
+            f.write(json.dumps({"id": "control-" + role, "role": role, "text": control_text}) + "\n")
 
 
 def ranked(scores):
@@ -158,6 +163,12 @@ def compare(out):
     if set(queries) != set(gold):
         raise ValueError("Input and gold query universe differs")
     folio = json.loads((out / "folio.json").read_text())
+    control = list(jsonl(out / "control.jsonl"))
+    control_queries = unique([x for x in control if x["role"] == "query"], "id")
+    control_sources = unique([x for x in control if x["role"] == "source"], "id")
+    control_run = passim_rankings(out / "control-passim" / "align.json", control_queries, control_sources)
+    if control_run != {"control-query": ["control-source"]}:
+        raise ValueError("Passim failed the independent duplicate-text execution control")
     passim = passim_rankings(out / "passim" / "align.json", queries, sources)
     results = {
         "crispfolio_lexical": evaluate(folio, gold, set(sources)),
@@ -169,6 +180,7 @@ def compare(out):
         "pins": PINS, "query_selection": "first 64 by SHA-256 of query ID",
         "source_count": len(sources), "review_budget_per_query": BUDGET,
         "passim_revision": PASSIM_REVISION, "passim_args": PASSIM_ARGS,
+        "passim_positive_execution_control": "passed",
         "limitation": "Positive-only scholarly qrels; unjudged pairs are not false positives. No attribution or exact span accuracy claim.",
         "results": results,
     }

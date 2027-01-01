@@ -1,7 +1,18 @@
 # STUDY-13: Independent Latin epic text-reuse retrieval
 
-**Status: preregistered pilot protocol and executable workflow.** Do not
-interpret it as an external result until the reference run completes.
+**Status: first reference run completed on 2027-01-01.** The [CI run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966)
+on `6df56cc9aeb564dfbb6f85019572cb359993716a` produced the [archived receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966/artifacts/18417131814).
+
+| Engine | Retrieved known / 133 | Micro Recall@10 | Known nDCG@10 | Queries returning candidates |
+|---|---:|---:|---:|---:|
+| CrispFolio lexical | 4 / 133 | 0.0301 | 0.0369 | 7 / 64 |
+| Passim | 0 / 133 | 0.0000 | 0.0000 | 0 / 64 |
+
+These very low recalls show that the fixed lexical recipes are inadequate for
+this literary allusion retrieval task; they do not establish superiority.
+The first run produced no Passim candidates at all. The runner now includes an
+independent duplicate-text positive execution control under the identical
+parameters, in a separate input corpus, without tuning on these gold labels.
 
 ## Independent judgments
 
@@ -34,7 +45,7 @@ gold-dependent distractor selection.
   evaluation. Rank by maximum number of matching aligned characters.
 - Rank up to ten unique candidate IDs per query for each engine; resolve
   score ties by candidate ID. Verify result IDs, completion marker and
-  Passim bounds. Report per-query retrieved known positives, micro and
+  Passim bounds, and require a positive duplicate-text execution control. Report per-query retrieved known positives, micro and
   macro Recall@10, hit rate and known-positive nDCG@10.
 
 This is a positive-only, line-level retrieval pilot, not complete
