@@ -385,7 +385,7 @@ class _PredictionState extends State<_Prediction> {
                       : tr('Input without vowel marks'),
                   isSelected: _withoutVowels,
                   icon: const Icon(Icons.format_clear, size: 20),
-                  selectedIcon: const Icon(Icons.format_clear, size: 20),
+                  selectedIcon: const Icon(Icons.text_fields, size: 20),
                   onPressed: () => setState(() {
                     _withoutVowels = !_withoutVowels;
                     _clearPrediction(shelf);

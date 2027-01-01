@@ -1140,8 +1140,6 @@ const french = {
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} signets, {1} repères de lecture et {2} lectures choisies restaurés',
   'by the model': 'selon le modèle',
-  'This word was never seen with points or accents':
-      'Ce mot n’a jamais été rencontré avec voyelles ou accents',
   'Points and accents added by a program, doubtful ({0})':
       'Voyelles et accents ajoutés par un programme, incertains ({0})',
   'Points and accents added by a program ({0})':

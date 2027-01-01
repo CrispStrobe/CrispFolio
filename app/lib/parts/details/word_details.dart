@@ -1037,18 +1037,17 @@ class _WordDetailsState extends State<_WordDetails> {
   /// Where the points or accents come from that this text does not have itself.
   Widget? _points(BuildContext context, int token) {
     final added = AddedMarks.of(_pack, token, caseEndings: _shelf.showCaseEndings);
-    if (added == null) return null;
+    if (added == null || added.unknown) return null;
     final theme = Theme.of(context).textTheme, info = _pack.info;
     String percent(double share) => '${(share * 100).round()} %';
     final provenance = VowelProvenance(info, _shelf);
-    final automatic = added.edition == null && !added.chosen && !added.unknown;
+    final automatic = added.edition == null && !added.chosen;
     final told = switch (added) {
       AddedMarks(edition: final id?, :final ref?) => tr('Points and accents as in {0}, {1}', [
         _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id,
         [for (final r in ref.split('-')) shownRef(r, info.references)].join('–'),
       ]),
       AddedMarks(chosen: true) => tr('You chose this reading'),
-      AddedMarks(unknown: true) => tr('This word was never seen with points or accents'),
       AddedMarks() when isUncalibratedMark(info, added) => tr(
         'Experimental vowel signs. No confidence estimate is available.',
       ),

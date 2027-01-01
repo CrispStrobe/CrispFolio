@@ -1143,8 +1143,6 @@ const german = {
   'Restored {0} bookmarks, {1} reading places and {2} chosen readings':
       '{0} Lesezeichen, {1} Lesestellen und {2} gewählte Lesungen übernommen',
   'by the model': 'laut Modell',
-  'This word was never seen with points or accents':
-      'Dieses Wort kam nirgends mit Vokalzeichen oder Akzenten vor',
   'Points and accents added by a program, doubtful ({0})':
       'Vokalzeichen und Akzente von einem Programm ergänzt, zweifelhaft ({0})',
   'Points and accents added by a program ({0})':
