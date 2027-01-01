@@ -444,8 +444,8 @@
     "id": "banez-concordia-liberi-arbitrii-la-en",
     "work": "Tractatus de vera et legitima concordia liberi arbitrii",
     "author": "Domingo Báñez",
-    "sourceId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-liberi-arbitrii-la-section-view",
-    "targetId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-liberi-arbitrii-en"
+    "sourceId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-la-section-view",
+    "targetId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-en"
   },
   {
     "id": "boethius-de-trinitate-la-en",
