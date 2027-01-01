@@ -42,6 +42,7 @@ Every `folio` command below shares its implementation with the Reader app and th
 | `folio notes` | `read_commentary` | Read study notes on a Bible verse or commentaries on a Talmudic line | `ref*`, `--text`, `--numbering=original`, `--sources` |
 | `folio crossrefs` | `find_cross_references` | List cross-referenced Bible passages ranked by votes (requires `cross-references` pack) | `text*`, `ref*`, `--votes=1`, `--limit=20` |
 | `folio define` | `look_up_lexicon` | Look up a headword, inflected Latin form, or Strong’s number (`G3056`, `H430`) in installed dictionaries | `word*`, `--fallbacks`, `--dictionary`, `--language`, `--places=no` |
+| `folio lexicon-search` | `search_lexicon_lemmas` | Search headwords and lemmas across installed dictionaries (exact, script-folded, prefix, substring, or `*` wildcard) with POS filter and distinct senses | `query*`, `--dictionary`, `--language`, `--pos`, `--offset=0`, `--limit=50` |
 | `folio compact-define` | `look_up_compact_lexicon` | Query an installed offline compact lexical source by form, lemma, or root | `word*`, `dictionary*`, `--field=lemma\|form\|root`, `--exact=no`, `--offset=0`, `--limit=50` |
 | `folio attested` | `find_articles_citing` | Find dictionary articles (e.g., LSJ, Lewis & Short) that cite a specific passage | `text*`, `ref*`, `--dictionary`, `--limit=50` |
 | `folio woerterbuch` | `german_dictionary` | Look up a headword in the 48 online dictionaries of Wörterbuchnetz (Trier; requires internet) | `word*`, `--dictionary=DWB` |
@@ -119,6 +120,7 @@ See [Digital Humanities Workbench](DH_WORKBENCH.md) for detailed workflows and G
 | `folio stylometry` | `corpus_stylometry` | Burrows’s Delta (Cosine, Classic, Quadratic) over z-scored MFW with Neighbor-Joining Newick tree | `text*`, `--target`, `--mfw=100`, `--metric=cosine\|classic\|quadratic`, `--by_part=no`, `--format=text\|json\|csv\|newick` |
 | `folio reuse` | `corpus_text_reuse` | Corpus-wide verbatim, OCR-resilient character $k$-gram, allusion, and cross-lingual paraphrase reuse detection with overlap-density communities, Passim consensus alignment, and licence-screened AI triage | `text*`, `--against`, `--mode=hybrid\|verbatim\|allusion\|paraphrase\|all`, `--feature=auto\|char\|surface\|spelling\|lemma\|domain`, `--min_tokens=4`, `--unattributed=no`, `--common_source`, `--min_cosine=0.72`, `--cluster=yes`, `--min_overlap=0.35`, `--cluster_align=no`, `--verify_ai=no`, `--align=no`, `--promote=no`, `--limit=30` |
 | `folio citation-graph` | `corpus_citation_graph` | Directed intertextual citation & reuse network for Gephi (`graphml`), Graphviz (`dot`), or CSV | `text*`, `--include_reuse=no`, `--format=text\|json\|graphml\|dot\|csv` |
+| `folio research` | `corpus_research` | Run a read-only version 1 JSON research recipe (coverage, grammatical features, keyness, KWIC, sketch, reuse, semantic parallels) with pinned SHA-256 digests, CSV table selection, and methods reports | `recipe*` (`@file`), `--table`, `--format=run\|recipe\|methods` |
 | `folio index` | `manage_corpus_indexes` | Build, inspect, query, or clear persistent multi-pack sidecar indexes (`.folio-cidx` with decomposed UD `feat.*` columns, `.folio-ridx` winnowing shingles, `.folio-ann` HNSW vectors) with SHA-256 incremental updates | `--action=status\|build\|rebuild\|query\|clear`, `--kind=all\|cidx\|ridx\|ann`, `--text=all`, `--query`, `--feature=auto\|char\|spelling\|lemma\|surface`, `--limit=50` |
 | `folio appendix` | `methods_appendix` | Generate a Zenodo-ready Methods Appendix (SHA-256 pack receipts, licences, `.folio` script) or ready-to-run R/Python bridge clients | `text*`, `--title`, `--script`, `--format=markdown\|zenodo\|json\|r-client\|python-client`, `--base_url=http://127.0.0.1:7420` |
 
@@ -221,7 +223,7 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 
 ---
 
-## 12. Import, Export, Scripting & MCP Server
+## 12. Import, Export, Scripting, Data Bridge & MCP Server
 
 | Command | Purpose | Key Parameters (`*` = required) |
 |---|---|---|
@@ -229,5 +231,5 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 | `folio export` | Export a text (alone, side-by-side, interlinear, or into an original `.docx`) | `<text>*`, `--format`, `--with`, `--view=columns\|lines\|words`, `--by`, `--below`, `--marks=yes`, `--case-endings=no`, `--ref`, `--into`, `--out` |
 | `folio run` | Execute a `.folio` workbench script file, stdin (`-`), or inline `--expr` pipeline | `<script.folio \| ->` or `--expr "<script>"`, `--json` |
 | `folio shell` | Start an interactive offline workbench REPL (same language as the GUI Console) | *(none — supports `help`, `texts`, `vars`, `clear`, `exit`)* |
-| `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
-| `folio mcp` | Serve all 114 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
+| `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
+| `folio mcp` | Serve all 116 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |

@@ -231,14 +231,15 @@ The server exposes reusable workflow templates via `prompts/list` and `prompts/g
 
 ## 7. Other Tool Families
 
-Beyond Corpus Graph tools, `folio mcp` exposes the full CrispFolio command registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
+Beyond Corpus Graph tools, `folio mcp` exposes the full **116-tool** CrispFolio registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
 
-- **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `interlinear`, `notes`, `find_works`, `list_corpus_editions`
-- **Search & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `kwic_concordance`, `corpus_kwic_concordance`, `word_sketch`, `corpus_keyness`, `corpus_matrix`, `corpus_text_reuse`, `semantic_search`
-- **Lexicons & Terminology:** `define_word`, `historical_dictionaries`, `philosophical_terms`, `reception_chain`, `scholarly_identity`
-- **Textual Criticism:** `critical_apparatus`, `collate_witnesses`, `build_stemma`, `manuscript_shelfmarks`
+- **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `read_interlinear`, `read_commentary`, `find_works`, `browse_corpus`, `author_edition_dossier`, `format_citation`
+- **Search, Concordances & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `corpus_concordance`, `corpus_kwic_concordance`, `word_sketch`, `word_sketch_diff`, `word_thesaurus`, `corpus_keyness`, `corpus_dfm`, `corpus_textometry`, `corpus_ngrams`, `corpus_stylometry`, `corpus_text_reuse`, `corpus_citation_graph`, `search_by_meaning`
+- **Reproducible Studies, Sidecar Indexes & Prosody:** `corpus_research` (versioned JSON study recipes), `manage_corpus_indexes` (persistent `.folio-cidx` / `.folio-ridx` / `.folio-ann` sidecars), `methods_appendix` (Zenodo-ready methods bundles), `prosody_overlay` (hexameter & Arabic *arūḍ* overlays)
+- **Lexicons & Philosophical Terminology:** `look_up_lexicon`, `search_lexicon_lemmas`, `look_up_compact_lexicon`, `historical_dictionary`, `terminology_concordance`, `trace_reception`, `scholarly_identity`, `search_arabic_names`
+- **Textual Criticism & Publishing:** `critical_apparatus`, `edit_critical_apparatus`, `collate_witnesses`, `collate_multiple_witnesses`, `witness_stemma`, `witness_family`, `reconcile_shelfmarks`, `diplomatic_sync`, `publish_critical_edition`
 
-Call `tools/list` from your MCP client (or run `folio help`) for the complete live list and schemas.
+See the [CLI & MCP Command Reference](CLI_REFERENCE.md) for every tool’s exact parameters and defaults, or call `tools/list` from your MCP client for live JSON schemas.
 
 ---
 

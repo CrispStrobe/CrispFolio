@@ -309,6 +309,21 @@ folio serve-data --port=7420 --token=local-secret
 | `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix` | Read-only JSON/CSV endpoints mirroring the corresponding `folio` commands |
 | `/client.R`, `/client.py` | Ready-to-source helper clients (`folio_quanteda_dfm()`, `folio_keyness()`, `folio_reuse()` in R; `FolioClient.dfm_dataframe()`, `FolioClient.keyness()` in Python) |
 
+> **Security guarantees:** `folio serve-data` binds strictly to `127.0.0.1`, validates loopback-only `Host` headers (defending against DNS rebinding), rejects cross-site browser requests (`Origin` / `Sec-Fetch-Site: cross-site`), uses constant-time token verification, and enforces strict read-only `GET` access (mutating options such as `promote=yes` on `/reuse` are rejected with HTTP `403`).
+
+```r
+# In R (uses the live loopback server without exporting CSV files)
+source("http://127.0.0.1:7420/client.R?token=local-secret")
+dfm <- folio_quanteda_dfm(texts = "vul,aug,thom", token = "local-secret")
+```
+
+```python
+# In Python (requests / pandas)
+from crispfolio import FolioClient  # fetched from http://127.0.0.1:7420/client.py
+client = FolioClient("http://127.0.0.1:7420", token="local-secret")
+df = client.dfm_dataframe(texts="vul,aug,thom", unit="lemma", weighting="tfidf")
+```
+
 ### Zenodo-ready Methods Appendix (`folio appendix`)
 Generate a self-contained publication bundle recording every pack’s exact SHA-256 digest, licence/tier, attribution, provisional OCR notices, and `.folio` pipeline script:
 

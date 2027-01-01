@@ -94,18 +94,14 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 |---|---|
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
-<<<<<<< HEAD
-| **Search, Textometry, Reuse & Terminology** | `search`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
+| **Search, Textometry, Reuse & Terminology** | `search`, `index`, `research`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
 | **Corpus Graph & Text-Fabric** | `profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`, `overlays`, `import-overlay` |
-=======
-| **Search, Textometry, Reuse & Terminology** | `search`, `index`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
->>>>>>> f2deab2 (DH Workbench Wave 11 (DH-40): persistent multi-pack sidecar indexes (.cidx/.ridx/.ann), LibraryIndexManager, folio index, background isolate workers & user-facing docs)
 | **Workbench Scripting, Bridge & Assistant** | `run`, `shell`, `appendix`, `serve-data`, `mcp` |
 | **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `prosody-overlay`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
 | **Textual Criticism, Reception & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `annotate-apparatus`, `collate`, `collate-multi`, `family`, `stemma`, `arose`, `shelfmarks`, `reception`, `publish` |
 | **Import, Translate & Export** | `import`, `import-overlay`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
 
-For detailed command recipes and workflows, run `./folio help <command>` or read [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md), [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md), [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md), and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md).
+For detailed command recipes and workflows, run `./folio help <command>` or read [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md), [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md), [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md), [`docs/RESEARCH.md`](docs/RESEARCH.md), [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md), [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md), and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md).
 
 ### MCP Server (AI Assistants)
 
