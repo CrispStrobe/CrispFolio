@@ -800,4 +800,10 @@ const germanTitles = {
   'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)':
       'Wahrmund Neuarabisch-Deutsches Handwörterbuch · 1887, Teil 1: أ–ش (Spalten-OCR, ungeprüft)',
   'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Gießen 1887 (Teil 1: أ–ش, ar→de) · IA Gemeinfrei ara+frk+deu Spalten-OCR, 19.151 Kandidateneinträge',
+  'Zenker Türkisch–Arabisch–Persisches Handwörterbuch · 1866–1876 (column OCR, needs review)':
+      'Zenker Türkisch-Arabisch-Persisches Handwörterbuch · 1866–1876 (Spalten-OCR, ungeprüft)',
+  'Leipzig 1866–1876 (Vols. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra column OCR, 29,563 candidate entries': 'Leipzig 1866–1876 (Bd. I–II, ota/fa/ar→de/fr) · IA PDM 1.0 fas+deu+fra Spalten-OCR, 29.563 Kandidateneinträge',
+  'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)':
+      'Vullers Lexicon Persico-Latinum · Bd. I (آ–د) & Supplement 1867 (Spalten-OCR, ungeprüft)',
+  'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries': 'Bonn 1855 & 1867 (Bd. I آ–د + Verborum radices, fa→la) · IA Gemeinfrei fas+lat Spalten-OCR, 27.961 Kandidateneinträge',
 };

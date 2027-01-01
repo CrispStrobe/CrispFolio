@@ -330,6 +330,22 @@
           "sha256": "8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a"
         }
       ]
+    },
+    {
+      "revision": "cfea75fcfc2d4f12d41d0730dfd15d81e442fd7b",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53147783413",
+      "files": [
+        {
+          "path": "packs/zenker-1866-ocr.folio.gz",
+          "bytes": 26214092,
+          "sha256": "fe887fbf0e88c517ba981ade5212d791196bea9e6abfa3e5a5d3d44768df668c"
+        },
+        {
+          "path": "packs/vullers-1855-ocr.folio.gz",
+          "bytes": 14292927,
+          "sha256": "3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50"
+        }
+      ]
     }
   ]
 }
