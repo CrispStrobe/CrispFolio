@@ -31,9 +31,10 @@ Future<void> openWork(BuildContext context, PackInfo info) async {
 
 /// An author in a list, with what there is of them.
 class AuthorTile extends StatelessWidget {
-  const AuthorTile(this.author, {super.key});
+  const AuthorTile(this.author, {super.key, this.matchingEditions});
 
   final AuthorGroup<CorpusText> author;
+  final int? matchingEditions;
 
   @override
   Widget build(BuildContext context) {
@@ -50,7 +51,10 @@ class AuthorTile extends StatelessWidget {
           works.length == 1
               ? works.single.shownTitle
               : words.plural(works.length, '1 work', '{0} works'),
-          words.plural(author.variantCount, '1 text', '{0} texts'),
+          if (matchingEditions case final count?)
+            words.plural(count, '1 matching edition', '{0} matching editions')
+          else
+            words.plural(author.variantCount, '1 text', '{0} texts'),
           _named(languages),
         ].join(' · '),
       ),
@@ -73,9 +77,10 @@ String _named(List<String> languages) => [
 /// A work in a list, with the languages it can be read in. If it has one text only, that
 /// stands there itself: a page for it would be a step for nothing.
 class WorkTile extends StatelessWidget {
-  const WorkTile(this.work, {super.key, this.author = false});
+  const WorkTile(this.work, {super.key, this.author = false, this.matchingEditions});
 
   final CorpusWork work;
+  final int? matchingEditions;
 
   /// Whether to name the author, among works of many.
   final bool author;
@@ -96,7 +101,10 @@ class WorkTile extends StatelessWidget {
         [
           if (author && work.author.isNotEmpty) shownAuthor(work.author),
           _named([for (final l in work.languages) l.language]),
-          words.plural(work.variants.length, '1 text', '{0} texts'),
+          if (matchingEditions case final count?)
+            words.plural(count, '1 matching edition', '{0} matching editions')
+          else
+            words.plural(work.variants.length, '1 text', '{0} texts'),
         ].join(' · '),
       ),
       trailing: const Icon(Icons.chevron_right),
@@ -474,12 +482,7 @@ class _ReceptionLinksSection extends StatelessWidget {
       if (target == null) return;
       // Match the exact reviewed author AND work; never navigate to a
       // similarly named work or silently substitute an installed translation.
-      final matches = [
-        for (final author in corpus.authors)
-          if (lookupScholarlyAuthor(author.author)?.id == target.authorId)
-            for (final work in author.works)
-              if (lookupScholarlyWork(work.title, author: author.author)?.id == target.id) work,
-      ];
+      final matches = catalogueWorksForAuthority(corpus, target);
       if (matches.isEmpty) {
         shelf.notices.say(tr('No catalogue edition of this related work was found.'));
         return;

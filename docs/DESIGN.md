@@ -1514,3 +1514,20 @@ Record p50/p95 input-to-render, platform process memory and any OS eviction/
 reload; verify counts and IDs after reopening the files/scope. Repeat offline
 with a missing source index (scope save disabled, partial export labelled).
 Do not claim device performance until these checks run.
+
+For a more native-like **host-only** measurement, compile the same offline
+benchmark using `dart compile exe tool/benchmark_catalogue_selection.dart -o
+/tmp/catalogue_selection_benchmark` and run the executable with no argument
+and with `--eager`. The AOT process had no explicit heap/OS memory cap:
+
+| AOT host measurement | Lazy metadata | Eager metadata |
+|---|---:|---:|
+| Setup | 198 ms | 521 ms |
+| Cold full snapshot | 13.4 ms | 19.6 ms |
+| Warm p95 (all six selections) | 19.1 ms | 22.8 ms |
+| Save full scope | 336 ms | 50 ms |
+| Setup RSS | 115 MiB | 130 MiB |
+| Peak RSS | 136 MiB | 147 MiB |
+
+This isolates the metadata-selection path; the AOT host is neither the Flutter
+app nor a low-memory mobile device. The device checklist above remains open.

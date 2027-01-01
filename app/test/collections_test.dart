@@ -199,7 +199,10 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.textContaining('Matching editions:'), findsOneWidget);
       expect(find.byKey(const ValueKey('save-catalogue-scope')), findsOneWidget);
-      expect(find.text('1 author'), findsOneWidget, reason: alias);
+      expect(find.textContaining('1 author · Matching editions:'), findsOneWidget, reason: alias);
+      final tile = tester.widget<AuthorTile>(find.byType(AuthorTile));
+      final count = tile.matchingEditions!;
+      expect(find.text('1 author · Matching editions: $count'), findsOneWidget, reason: alias);
       expect(find.byType(AuthorTile), findsOneWidget, reason: alias);
       expect(find.byType(WorkTile), findsNothing, reason: alias);
     }

@@ -1,5 +1,7 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "1 matching edition": "1 passende Ausgabe",
+  "{0} matching editions": "{0} passende Ausgaben",
   "1 edition needs downloading before searching.":
       "1 Ausgabe muss vor der Suche heruntergeladen werden.",
   "Science": "Wissenschaft",

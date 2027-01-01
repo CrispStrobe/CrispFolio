@@ -796,12 +796,30 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
       }
     }
+    bool includesEdition(CorpusText t) =>
+        !t.isScan &&
+        (!filtered || _passes(t)) &&
+        t.licence.availableInCorpus(forStore: _restricted != false);
+    final workCounts = <CorpusWork, int>{};
+    int workCount(CorpusWork w) => workCounts.putIfAbsent(
+      w,
+      () => {
+        for (final t in w.variants)
+          if (includesEdition(t)) t.id,
+      }.length,
+    );
+    final authorCounts = <String, int>{};
+    int authorCount(AuthorGroup<CorpusText> a) => authorCounts.putIfAbsent(
+      a.author,
+      () => {
+        for (final w in a.works)
+          for (final t in w.variants)
+            if (includesEdition(t)) t.id,
+      }.length,
+    );
     if (_dates.sorts || _sort != _CatalogueSort.defaultOrder) {
-      // A collected volume may belong to several works. Use the same distinct
-      // count as AuthorTile, once per author rather than once per comparison.
-      final authorEditions = _sort == _CatalogueSort.editionCountDesc
-          ? {for (final author in authors) author.author: author.variantCount}
-          : const <String, int>{};
+      // Cache matching counts, not contextual editions or repeated volumes,
+      // so sorting and tile labels agree with the snapshot.
       int compareNames(String a, String b) => _dates.sorts
           ? _dates.compare(
               _chronology,
@@ -814,8 +832,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (date != 0) return date;
         return switch (_sort) {
           _CatalogueSort.editionCountDesc =>
-            authorEditions[b.author]!.compareTo(authorEditions[a.author]!) != 0
-                ? authorEditions[b.author]!.compareTo(authorEditions[a.author]!)
+            authorCount(b).compareTo(authorCount(a)) != 0
+                ? authorCount(b).compareTo(authorCount(a))
                 : plainName(a.author).compareTo(plainName(b.author)),
           _CatalogueSort.titleAsc =>
             plainName(a.works.first.shownTitle).compareTo(plainName(b.works.first.shownTitle)) != 0
@@ -830,8 +848,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (date != 0) return date;
         return switch (_sort) {
           _CatalogueSort.editionCountDesc =>
-            b.variants.length.compareTo(a.variants.length) != 0
-                ? b.variants.length.compareTo(a.variants.length)
+            workCount(b).compareTo(workCount(a)) != 0
+                ? workCount(b).compareTo(workCount(a))
                 : plainName(a.shownTitle).compareTo(plainName(b.shownTitle)),
           _CatalogueSort.titleAsc => plainName(a.shownTitle).compareTo(plainName(b.shownTitle)),
           _CatalogueSort.authorAsc =>
@@ -866,7 +884,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       [
         for (final work in [...authors.expand((a) => a.works), ...works])
           for (final t in work.variants)
-            if (!t.isScan && (!filtered || _passes(t)))
+            if (includesEdition(t))
               CatalogueSelectionOffer(
                 t.id,
                 t.licence,
@@ -901,13 +919,15 @@ class _CollectionsPageState extends State<CollectionsPage> {
           );
         }
         var at = i - 1;
-        if (at < authors.length) return AuthorTile(authors[at]);
+        if (at < authors.length)
+          return AuthorTile(authors[at], matchingEditions: authorCount(authors[at]));
         at -= authors.length;
         if (at < parts.length) {
           final part = parts[at];
           return OfferTile(part.entry, language: true, from: part.shownSource);
         }
-        return WorkTile(works[at - parts.length], author: true);
+        final work = works[at - parts.length];
+        return WorkTile(work, author: true, matchingEditions: workCount(work));
       },
     );
   }

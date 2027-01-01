@@ -1,5 +1,7 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "1 matching edition": "1 édition correspondante",
+  "{0} matching editions": "{0} éditions correspondantes",
   "1 edition needs downloading before searching.":
       "1 édition doit être téléchargée avant la recherche.",
   "Science": "Science",

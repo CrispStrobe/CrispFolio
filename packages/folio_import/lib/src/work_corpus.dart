@@ -89,6 +89,23 @@ Corpus<CorpusText> corpusOf(Iterable<CorpusText> texts) => Corpus.of(
   within: volumeContents(texts),
 );
 
+/// Locate an exact reviewed work in the offered corpus. Match the authority
+/// via the shared fast author index before checking titles, not by scanning
+/// every author's script variants. A missing work is not a similar title.
+List<WorkGroup<CorpusText>> catalogueWorksForAuthority(
+  Corpus<CorpusText> corpus,
+  ScholarlyWorkRecord target,
+) {
+  final authority = lookupScholarlyAuthor(target.authorId);
+  if (authority == null) return const [];
+  return [
+    for (final author in corpus.authors)
+      if (matchesCatalogueAuthority(author.author, authority))
+        for (final work in author.works)
+          if (lookupScholarlyWork(work.title, author: author.author)?.id == target.id) work,
+  ];
+}
+
 /// Which works the volumes hold that are named after none of them. Those of the Patrologia Graeca
 /// are told by the places of [texts].
 Map<String, List<WorkWithin>> volumeContents(Iterable<CorpusText> texts) => {
