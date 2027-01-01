@@ -123,6 +123,18 @@ void main() {
     expect(find.text('Copy TSV'), findsOneWidget);
     expect(find.textContaining('matches'), findsOneWidget);
 
+    await tester.ensureVisible(find.byTooltip('Result columns'));
+    await tester.tap(find.byTooltip('Result columns'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('sp').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'sp'), findsOneWidget);
+    await tester.tap(find.byTooltip('Result columns'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('sp').last);
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(InputChip, 'sp'), findsNothing);
+
     // Inline Group-by aggregation
     await tester.ensureVisible(find.text('No grouping'));
     await tester.pumpAndSettle();

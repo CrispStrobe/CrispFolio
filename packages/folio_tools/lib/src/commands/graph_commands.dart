@@ -46,7 +46,7 @@ Map<String, String> _projectGraphFeatures(CorpusGraph g, int node, List<String> 
   for (final f in features) f: ?g.featureValue(f, node),
 };
 
-String _formatGraphMatchesTsv(Json result) {
+String formatGraphMatchesTsv(Json result) {
   final buf = StringBuffer();
   void writeItem(Json item) {
     final src = item['source'] as Json? ?? const <String, Object?>{};
@@ -54,6 +54,11 @@ String _formatGraphMatchesTsv(Json result) {
     final licence = _graphSanitizeCell('${src['licence'] ?? ''}');
     final attribution = _graphSanitizeCell('${src['attribution'] ?? ''}');
     buf.writeln('# edition=$edition\tlicence=$licence\tattribution=$attribution');
+    if (item['overlays'] is List) {
+      for (final overlay in _list(item, 'overlays')) {
+        buf.writeln('# layer=${_graphSanitizeCell("${overlay['id']}")}\tlicence=${_graphSanitizeCell("${overlay['licence']}")}\tattribution=${_graphSanitizeCell("${overlay['attribution']}")}');
+      }
+    }
     if (item['totalMatches'] != null) {
       buf.writeln('edition\ttotal_matches');
       buf.writeln('$edition\t${item['totalMatches']}');
@@ -81,7 +86,7 @@ String _formatGraphMatchesTsv(Json result) {
           _graphSanitizeCell(
             [
               for (final n in nodes)
-                if ((n['features'] as Map?)?[f] case final v?) '$v',
+                ((n['features'] as Map?)?[f] ?? '').toString(),
             ].join(' | '),
           ),
       ];
@@ -96,7 +101,7 @@ String _formatGraphMatchesTsv(Json result) {
   } else {
     writeItem(result);
   }
-  return buf.toString().trimRight();
+  return buf.toString().replaceFirst(RegExp(r'\n$'), '');
 }
 
 String _formatGraphAggregationDelimited(Json result, {required bool csv}) {
@@ -399,7 +404,7 @@ final List<Command> _graphCommands = [
               if (skipped.isNotEmpty) 'skipped': skipped,
               if (resolvedScope != null) 'scope': resolvedScope.toJson(),
             };
-      if (fmt == 'tsv') return {...payload, 'tsv': _formatGraphMatchesTsv(payload)};
+      if (fmt == 'tsv') return {...payload, 'tsv': formatGraphMatchesTsv(payload)};
       if (fmt == 'json') return {...payload, 'format': 'json'};
       return payload;
     },
