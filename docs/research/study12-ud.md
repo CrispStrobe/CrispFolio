@@ -1,0 +1,95 @@
+# STUDY-12: independent grammar pilot
+
+This is the first reproducible **external grammar comparison**, not a
+completed benchmark or a claim that CrispFolio has trained a better model.
+The [pinned manifest](study12-ud.json) freezes a small held-out,
+cross-treebank sample and the external tool/model inputs before inference.
+
+| Gold (release 2.17 test set) | Frozen sample | External Stanza package |
+|---|---:|---|
+| Latin LLCT | 32 sentences, 1,027 basic words | Latin ITTB (v1.10.0) |
+| Sanskrit UFAL | 24 sentences, 143 basic words | Sanskrit Vedic (v1.10.0) |
+
+These are different named training and gold treebanks; training-data overlap
+has not been exhaustively audited. The Sanskrit pilot addresses a DH-07
+language. The deterministic order is a cheap cross-check, not a random,
+representative, or statistically powered sample.
+
+## Frozen evidence and licences
+
+* **Latin:** [UD Latin LLCT](https://github.com/UniversalDependencies/UD_Latin-LLCT/tree/df63d06c5a7788b457f50bf37526146e9225c27d),
+  test split, CC BY-SA 4.0. Late Latin Charter Treebank, by Flavio
+  Massimiliano Cecchini, Timo Korkiakangas, Marco Passarotti and contributors;
+  see the pinned upstream README for the annotation and conversion credits.
+* **Sanskrit:** [UD Sanskrit UFAL](https://github.com/UniversalDependencies/UD_Sanskrit-UFAL/tree/dfb6802fca96a447032a8b5743ab42d7507c4fec),
+  test split, CC BY-SA 4.0. Panchatantra data and UD annotations by
+  Puneet Dwivedi, Daniel Zeman, Erica Biagetti and contributors; see
+  the pinned upstream README for text sources and annotation credits.
+* The source and derived gold/prediction files are distributed under their
+  respective [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+  terms. The repository does not need to vendor the full treebanks.
+* **Reference scorer:** [UFAL CoNLL-2018 evaluator](https://github.com/ufal/conll2018/blob/f2bc4dd16326d149d68bb53b427d3266fbe6a00a/evaluation_script/conll18_ud_eval.py),
+  MPL-2.0; use the upstream file without local modifications.
+* **External models:** [Stanza Latin](https://huggingface.co/stanfordnlp/stanza-la/tree/3047a913665d621be10f53ea66e89c4287b5f68b)
+  and [Stanza Sanskrit](https://huggingface.co/stanfordnlp/stanza-sa/tree/5bec5f27b4c99cebfc8b9efad273786fd5e3fde3),
+  upstream model-card licence Apache-2.0; the model files are not redistributed
+  in the receipts.
+
+The manifest records source and selected-sample SHA-256 digests, exact
+sentence IDs, counts, eligibility exclusions, immutable repository revisions,
+Stanza's model-file MD5 pins and file lengths. The runner calculates and
+records a full SHA-256 for each downloaded model and reference output.
+
+## Method
+
+Select the first eligible items in the released test order, before seeing
+predictions. Reject sentences with multiword-token ranges, empty nodes,
+non-consecutive IDs, missing gold lemma/UPOS/HEAD/DEPREL, whitespace within
+forms, or more than 80 basic words. Source-level counts and the selected
+sample hash must match exactly.
+
+Only sentence IDs and basic token IDs/forms are supplied to Stanza. All
+annotation fields, enhanced edges, comments other than the ID, and MISC
+are removed before inference. The model cannot change the token or sentence
+boundaries. Consequently, 100% token and sentence alignment is a
+**pretokenized protocol check**, not evidence of raw-text tokenizer quality.
+
+The same predictions are evaluated by the official scorer and
+`folio eval-ud --alignment=pretokenized`. Compare exact denominators and
+aligned accuracies for UPOS, lemma, UAS and LAS. Compare feature-pair
+micro-F1 and its three integer counts to independent Python set counts.
+Official UFeats bundle accuracy is also retained, but is a different
+metric and is **not** equated with feature-pair micro-F1. Numeric agreement
+uses a tolerance of 0.0051 percentage points to allow the CLI's two-decimal
+rounding. Any discrepancy fails the comparison and records both values.
+
+## Replay
+
+Use the [GitHub Actions workflow](../../.github/workflows/study12-ud-baseline.yml)
+(pinned Ubuntu 24.04 runner) or run from the repository root with Python
+3.11.11, Flutter 3.50.4/Dart,
+CPU PyTorch 2.5.1 and Stanza 1.10.1 installed:
+
+```sh
+dart pub get
+python -m pip install --index-url https://download.pytorch.org/whl/cpu torch==2.5.1
+python -m pip install stanza==1.10.1 numpy==1.26.4
+python -m unittest discover -s tool -p test_study12_ud_baseline.py
+python tool/study12_ud_baseline.py --language la --output /tmp/study12/la
+python tool/study12_ud_baseline.py --language sa --output /tmp/study12/sa
+```
+
+The runner emits the gold and masked CoNLL-U, predicted CoNLL-U, official
+scorer output, the complete CLI JSON and a machine-readable receipt. On
+GitHub, each language uploads these files and the Python environment for
+review, including when a numeric comparison fails. The full model
+downloads are excluded from artifacts.
+
+## What remains
+
+The source/sample pins and harness tests can be checked without a model.
+Do not treat a self-comparison or a queued run as external validation;
+publish the actual prediction and comparison receipts only after executing
+the models. Raw text, multiword-token alignment and corpus-level
+independence still need dedicated validation. The separate CQP and
+R/quanteda query/statistics comparisons are also outstanding.
