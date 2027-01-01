@@ -234,6 +234,8 @@ Completed plan items and lanes, newest first.
   - Rebuilt and published **Strong’s Greek** (`strongs-greek`) pack with explicit lexical records: `packs/strongs-greek.folio.gz` is now 1,539,635 bytes, SHA-256 `662e4fab…`, pinned at HF `5a5a4075bf0ec298d38c802696fdcb8658fac823`; catalogue/audit pins updated.
   - Rebuilt and published three more high-value packs with explicit lexical records at HF `524460d235e108a4330992c22da51c482665c855`: `bdb-unabridged` (10,032,264 bytes), `gesenius-buhl-de` (7,660,461 bytes) and `gesenius-buhl-en` (7,773,318 bytes); catalogue/audit pins updated.
   - Rebuilt and published four Hebrew-reference packs with explicit lexical records at HF `febd46ba0bdbdab990ef0fe69e95f3d073e09e19`: `gesenius-buhl-index-de` (1,425,977 bytes), `fuerst-1867-en` (8,955,438 bytes), `gesenius-tregelles-en` (2,173,311 bytes) and `gesenius-hebrew-en` (6,354,797 bytes); catalogue/audit pins updated.
+  - Rebuilt and published five more packs with explicit lexical records at HF `61b2d3a251d611dfe28d1ca0636d034eb6648bc5`: `doederlein-synonymes` (1,003,976 bytes), `doederlein-synonymes-fr` (1,001,378 bytes), `horae-latinae` (1,097,449 bytes), `ingerslev-de` (8,460,487 bytes) and `dehkhoda-fa-en` (8,996,866 bytes); catalogue/audit pins updated.
+
 
 
 

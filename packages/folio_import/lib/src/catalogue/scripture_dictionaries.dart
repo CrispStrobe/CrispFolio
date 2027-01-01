@@ -12,17 +12,17 @@ const _geseniusBuhlPacks =
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/e0b529deaf517059e5255ffe3d4fe0316f17e937/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _senPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/74276c493e7ed7b627622f65de3c489646977eab/packs';
 const _ingerslevPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
 const _wahrmundPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/974cba0a3b8d1774f137d644032c31cfdac6d35c/packs';
 const _doederleinPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _rbtHebrewPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _geseniusFullPacks =
@@ -30,7 +30,7 @@ const _geseniusFullPacks =
 const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _horaePacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _smithHallPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
 const _forcellini1828Packs =
@@ -38,7 +38,7 @@ const _forcellini1828Packs =
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/febd46ba0bdbdab990ef0fe69e95f3d073e09e19/packs';
 const _doederleinFrPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/61b2d3a251d611dfe28d1ca0636d034eb6648bc5/packs';
 const _latinWordnetPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
 const _strongsGreekPacks =
@@ -326,7 +326,7 @@ final _forcellini1828 = CatalogueEntry.made(
 );
 
 final _horaeLatinae = CatalogueEntry.made(
-  0.4,
+  1.1,
   () => PackInfo(
     id: 'horae-latinae',
     title: 'Horae Latinae: Studies in Synonyms and Syntax (OCR, needs review)',
@@ -352,7 +352,7 @@ final _horaeLatinae = CatalogueEntry.made(
     ],
   ),
   madeAt: _horaePacks,
-  madeSha256: '10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592',
+  madeSha256: '53b6af3c601975b78e098a90452592971624d19c66ff7acfbdabc938aef43e5c',
 );
 
 final _latinWordNet = CatalogueEntry.made(
@@ -384,7 +384,7 @@ final _latinWordNet = CatalogueEntry.made(
 );
 
 final _doederleinSynonymesFr = CatalogueEntry.made(
-  0.4,
+  1.0,
   () => PackInfo(
     id: 'doederlein-synonymes-fr',
     title: 'Döderlein, Manuel de synonymie latine (1865)',
@@ -409,11 +409,11 @@ final _doederleinSynonymesFr = CatalogueEntry.made(
     ],
   ),
   madeAt: _doederleinFrPacks,
-  madeSha256: '18cb03c673e2282e3836c07cb3b0b1d0f98aa01c3ea8fff76d2341cf5caa21d9',
+  madeSha256: 'd27c833804c48aa52f048acef45f2124a86d8b6cb72305be5b6fd807b7deaa76',
 );
 
 final _doederleinSynonymes = CatalogueEntry.made(
-  0.4,
+  1.0,
   () => PackInfo(
     id: 'doederlein-synonymes',
     title: 'Döderlein’s Hand-book of Latin Synonymes',
@@ -440,7 +440,7 @@ final _doederleinSynonymes = CatalogueEntry.made(
     ],
   ),
   madeAt: _doederleinPacks,
-  madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
+  madeSha256: '4db86646faed24116d16c5305aac756b3ad364ee92e809115e9c31122c0401b7',
 );
 
 final _geseniusBuhlIndexDe = CatalogueEntry.made(
@@ -627,7 +627,7 @@ final _geseniusTregellesEn = CatalogueEntry.made(
 );
 
 final _ingerslevDe = CatalogueEntry.made(
-  3.4,
+  8.5,
   () => PackInfo(
     id: 'ingerslev-de',
     title: 'Ingerslev Latin–German School Dictionary (OCR, needs review)',
@@ -654,7 +654,7 @@ final _ingerslevDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _ingerslevPacks,
-  madeSha256: '4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c',
+  madeSha256: '44c6f98afbd0c2dd46aee70e961645d43798ce97383384b3781c55c72653833e',
 );
 
 final _redhouseOtaEn = CatalogueEntry.made(
@@ -746,7 +746,7 @@ final _senFaEn = CatalogueEntry.made(
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(
-  3.6,
+  9.0,
   () => PackInfo(
     id: 'dehkhoda-fa-en',
     title: 'Dehkhoda Persian–English Lexicon (AI-assisted)',
@@ -773,7 +773,7 @@ final _dehkhodaFaEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _dehkhodaPacks,
-  madeSha256: 'aad92799b722517ea5f942f65d929f4631b19002b68c2d148cb52762b17582cd',
+  madeSha256: '7f17b42ba2a90bbfda5dc184438466e379985f4dcf126f17916be9f4e7a9c3be',
 );
 
 final _freeDictAraEng = CatalogueEntry.made(

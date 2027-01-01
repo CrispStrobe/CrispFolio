@@ -1043,10 +1043,10 @@
         "lexicons/b/dehkhoda-fa-en/README.md",
         "lexicons/b/dehkhoda-fa-en/dehkhoda-fa-en.xml"
       ],
-      "pack_revision": "e0b529deaf517059e5255ffe3d4fe0316f17e937",
+      "pack_revision": "61b2d3a251d611dfe28d1ca0636d034eb6648bc5",
       "pack_path": "packs/dehkhoda-fa-en.folio.gz",
-      "pack_bytes": 3570129,
-      "pack_sha256": "aad92799b722517ea5f942f65d929f4631b19002b68c2d148cb52762b17582cd",
+      "pack_bytes": 8996866,
+      "pack_sha256": "7f17b42ba2a90bbfda5dc184438466e379985f4dcf126f17916be9f4e7a9c3be",
       "catalogue_id": "dehkhoda-fa-en",
       "articles": 19895
     },
@@ -1069,10 +1069,10 @@
         "lexicons/a/ingerslev-1853/ingerslev-1853.xml",
         "lexicons/a/ingerslev-1853/metadata.json"
       ],
-      "pack_revision": "cad36a152ffff521d3f88107b316a3bf07a7ef0b",
+      "pack_revision": "61b2d3a251d611dfe28d1ca0636d034eb6648bc5",
       "pack_path": "packs/ingerslev-de.folio.gz",
-      "pack_bytes": 3365949,
-      "pack_sha256": "4f1938f83099e3fde8d495ab84d5a63399bae79c76ae42e331e9dfa26334b19c",
+      "pack_bytes": 8460487,
+      "pack_sha256": "44c6f98afbd0c2dd46aee70e961645d43798ce97383384b3781c55c72653833e",
       "catalogue_id": "ingerslev-de",
       "articles": 21169
     },
@@ -1094,10 +1094,10 @@
       "hf_derived": [
         "lexicons/a/doederlein-synonymes/doederlein-1875.xml"
       ],
-      "pack_revision": "fa656ad8cb69a178239320b319401f6dee1cda99",
+      "pack_revision": "61b2d3a251d611dfe28d1ca0636d034eb6648bc5",
       "pack_path": "packs/doederlein-synonymes.folio.gz",
-      "pack_bytes": 371101,
-      "pack_sha256": "fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470",
+      "pack_bytes": 1003976,
+      "pack_sha256": "4db86646faed24116d16c5305aac756b3ad364ee92e809115e9c31122c0401b7",
       "catalogue_id": "doederlein-synonymes",
       "articles": 3535
     },
@@ -1224,10 +1224,10 @@
       "hf_derived": [
         "lexicons/a/horae-latinae/horae-latinae.xml"
       ],
-      "pack_revision": "94fd2274da6299e91d391a004747b56d4742179c",
+      "pack_revision": "61b2d3a251d611dfe28d1ca0636d034eb6648bc5",
       "pack_path": "packs/horae-latinae.folio.gz",
-      "pack_bytes": 376834,
-      "pack_sha256": "10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592",
+      "pack_bytes": 1097449,
+      "pack_sha256": "53b6af3c601975b78e098a90452592971624d19c66ff7acfbdabc938aef43e5c",
       "catalogue_id": "horae-latinae",
       "articles": 462
     },
@@ -1370,10 +1370,10 @@
       "hf_derived": [
         "lexicons/a/doederlein-synonymes-fr/doederlein-fr-1865.xml"
       ],
-      "pack_revision": "c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b",
+      "pack_revision": "61b2d3a251d611dfe28d1ca0636d034eb6648bc5",
       "pack_path": "packs/doederlein-synonymes-fr.folio.gz",
-      "pack_bytes": 368018,
-      "pack_sha256": "18cb03c673e2282e3836c07cb3b0b1d0f98aa01c3ea8fff76d2341cf5caa21d9",
+      "pack_bytes": 1001378,
+      "pack_sha256": "d27c833804c48aa52f048acef45f2124a86d8b6cb72305be5b6fd807b7deaa76",
       "catalogue_id": "doederlein-synonymes-fr",
       "articles": 3311
     },
