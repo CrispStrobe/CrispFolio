@@ -1316,6 +1316,7 @@ void main() {
         'token': 0,
       },
       'eval-ud': {'predicted': 'gnt', 'gold': 'gnt'},
+      'matrix': {'text': 'gnt'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
