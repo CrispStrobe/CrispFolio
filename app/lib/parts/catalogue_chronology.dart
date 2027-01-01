@@ -55,6 +55,24 @@ class CatalogueDateSelection {
   bool get sorts => order != CatalogueDateOrder.source;
   bool get active => filters || sorts;
 
+  /// Keep the user's actual calendar and open endpoints visible after apply.
+  String get summary {
+    String year(HistoricalYear y) => '${y.year} ${y.era.name.toUpperCase()}';
+    final lower = from, upper = through;
+    return [
+      historicalDateKindLabel(kind),
+      if (lower != null && upper != null)
+        '${year(lower)} – ${year(upper)}'
+      else if (lower != null)
+        tr('From {0}', [year(lower)])
+      else if (upper != null)
+        tr('Through {0}', [year(upper)])
+      else
+        _coverageLabel(coverage),
+      if (sorts) _orderLabel(order),
+    ].join(' · ');
+  }
+
   bool matches(CatalogueAuthorChronology chronology, String? authorId) =>
       !filters || chronology.index.matches(authorId ?? '', kind, range: range, coverage: coverage);
 

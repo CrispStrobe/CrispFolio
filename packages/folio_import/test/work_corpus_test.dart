@@ -19,6 +19,41 @@ void main() {
     root = here!.resolve('../../../');
   });
 
+  test('related-work navigation resolves reviewed corpus works exactly', () async {
+    final corpus = corpusOf(
+      await corpusTexts(
+        collections.where(
+          (c) => const {
+            'perseus-greek',
+            'perseus-latin',
+            'first1k',
+            'latin-library',
+            'vetera-novis',
+          }.contains(c.id),
+        ),
+      ),
+    );
+    final targets = [
+      lookupScholarlyWork('work:aristotle/metaphysics')!,
+      lookupScholarlyWork('work:thomas-aquinas/summa-contra-gentiles')!,
+    ];
+    for (final target in targets) {
+      final matches = catalogueWorksForAuthority(corpus, target);
+      expect(matches, isNotEmpty, reason: target.id);
+      for (final work in matches) {
+        expect(lookupScholarlyAuthor(work.author)?.id, target.authorId);
+        expect(lookupScholarlyWork(work.title, author: work.author)?.id, target.id);
+      }
+    }
+    const absent = ScholarlyWorkRecord(
+      id: 'work:aristotle/absent',
+      authorId: 'author:aristotle',
+      preferredTitle: 'Metaphysics',
+      originalLanguage: 'grc',
+    );
+    expect(catalogueWorksForAuthority(corpus, absent), isEmpty);
+  });
+
   test('Islamicate authorities unite scripts without merging attributed authors', () async {
     const ids = {'alcorpus', 'dcgas', 'hq-arabic', 'scta', 'arabic-wikisource', 'latin-wikisource'};
     final sources = collections.where((c) => ids.contains(c.id));

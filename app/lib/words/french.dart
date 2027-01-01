@@ -1,5 +1,23 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  "1 matching edition": "1 édition correspondante",
+  "{0} matching editions": "{0} éditions correspondantes",
+  "1 edition needs downloading before searching.":
+      "1 édition doit être téléchargée avant la recherche.",
+  "Science": "Science",
+  "Medicine": "Médecine",
+  "History": "Histoire",
+  "Matching editions: {0}": "Éditions correspondantes : {0}",
+  "{0} editions need downloading before searching.":
+      "{0} éditions doivent être téléchargées avant la recherche.",
+  "Saved scope: {0}": "Périmètre enregistré : {0}",
+  "1 edition": "1 édition",
+  "{0} editions": "{0} éditions",
+  "From {0}": "À partir de {0}",
+  "Through {0}": "Jusqu’à {0}",
+  "Open related work": "Ouvrir l’œuvre liée",
+  "No catalogue edition of this related work was found.":
+      "Aucune édition de cette œuvre liée dans le catalogue.",
   "Pages": "Pages",
   'Attach annotation layer (.folio-layer)': 'Joindre une couche d’annotations (.folio-layer)',
   'Detach {0}?': 'Détacher {0} ?',

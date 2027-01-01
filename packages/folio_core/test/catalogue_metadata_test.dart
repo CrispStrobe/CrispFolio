@@ -49,6 +49,77 @@ Map<String, String> _readStoreZipUtf8(Uint8List bytes) {
 }
 
 void main() {
+  test('counting does not build metadata; mismatched delayed metadata fails closed', () {
+    var calls = 0;
+    final info = _info('a');
+    final selection = CatalogueSelectionSnapshot.fromOffers(
+      [
+        CatalogueSelectionOffer('a', info.licence, () {
+          calls++;
+          return CatalogueMetadataRow(info);
+        }),
+        CatalogueSelectionOffer('a', info.licence, () => throw StateError('duplicate')),
+      ],
+      forStore: true,
+      partial: false,
+    );
+    expect(selection.editionCount, 1);
+    expect(selection.editionIds, ['a']);
+    expect(calls, 0);
+    expect(selection.rows.single.info.id, 'a');
+    expect(selection.rows.single.info.id, 'a');
+    expect(calls, 1);
+    final mismatch = CatalogueSelectionSnapshot.fromOffers(
+      [CatalogueSelectionOffer('other', info.licence, () => CatalogueMetadataRow(info))],
+      forStore: true,
+      partial: false,
+    );
+    expect(() => mismatch.rows, throwsStateError);
+  });
+
+  test('selection snapshot keeps counts, export formats and saved scope aligned', () {
+    final first = CatalogueMetadataRow(_info('a'), collectionId: 'first');
+    final selection = CatalogueSelectionSnapshot(
+      [
+        first,
+        CatalogueMetadataRow(first.info, collectionId: 'second'),
+        CatalogueMetadataRow(_info('b')),
+        CatalogueMetadataRow(_info('restricted', licence: 'CC-BY-SA-4.0')),
+      ],
+      forStore: true,
+      partial: false,
+    );
+    expect(selection.editionCount, 2);
+    expect(selection.editionIds, ['a', 'b']);
+    final normalized = catalogueMetadataRecords(selection.rows, forStore: selection.forStore);
+    expect(normalized.map((r) => r.editionId), selection.editionIds);
+    expect(normalized.first.collectionId, 'first');
+    final tsv = exportCatalogueMetadataTsv(selection.rows, forStore: true);
+    expect(tsv.trimRight().split('\n'), hasLength(3));
+    final jsonl = exportCatalogueMetadataJsonl(selection.rows, forStore: true);
+    expect(
+      jsonl.trimRight().split('\n').map((l) => jsonDecode(l)['edition_id']),
+      selection.editionIds,
+    );
+    final workbook = _readStoreZipUtf8(exportCatalogueMetadataXlsx(selection.rows, forStore: true));
+    expect(workbook['xl/worksheets/sheet1.xml'], contains('<row r="3">'));
+    expect(workbook['xl/worksheets/sheet1.xml'], isNot(contains('<row r="4">')));
+    final scope = selection.toSearchScope('Selected editions');
+    expect(scope.editionIds, selection.editionIds);
+    expect(scope.pinnedRevisions, {'a': 'immutable', 'b': 'immutable'});
+    final resolved = scope.resolve([first.info], offeredIds: selection.editionIds);
+    expect(resolved.matched.map((p) => p.id), ['a']);
+    expect(resolved.missingIds, ['b']);
+    expect(
+      () => CatalogueSelectionSnapshot(
+        [first],
+        forStore: true,
+        partial: true,
+      ).toSearchScope('Partial'),
+      throwsStateError,
+    );
+  });
+
   test('exports exact editions, canonical IDs and source provenance', () {
     final info = _info('test-a');
     final first = CatalogueMetadataRow(info, collectionId: 'arabic');
