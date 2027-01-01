@@ -173,3 +173,16 @@ python tool/benchmark_window_expansion_refinement.py qualification "$BIBLE" "$AL
 python tool/benchmark_displaced_verse_windows.py "$BIBLE" "$ALIBI" "$E5" "$MINILM" "$CACHE" "$G" "$R" "$D" "$F" > /local/displaced.json
 PYTHONPATH=tool python -B -m unittest discover -s tool -p test_semantic_window_expansion.py
 ```
+
+## Receipt storage and exact freeze identity
+
+The full development grid originally occupied 632,841 bytes, above the
+repository's 512 KB data-file policy. `main` compacted it to 299,488 bytes
+without changing any JSON value or key order. Preserve the original frozen
+identity by hashing `json.dumps(parsed, indent=2, allow_nan=False) + "\n"`
+(UTF-8; original serializer, order preserved). This reconstructs the exact
+original SHA-256 `9c09d419d11adbd1aa518bafe6e46ca7421f949ce359d911d5085bc596702758`;
+raw compact-file SHA-256 `bd36f00a192e46f99df0e95c22ebcb3aa498fd385448b03d301c70f3ce186316`.
+Only this development receipt uses whitespace-independent identity; all
+other source/model/receipt digests remain raw-byte SHA-256. No qualification
+counts or decisions changed, and no license-check exception is necessary.

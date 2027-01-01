@@ -14,7 +14,7 @@ from pathlib import Path
 from benchmark_ces_lexical_residual import require
 from benchmark_alibi_semantic_residual import MODEL_PINS, digest
 from benchmark_alibi_leaf_corroboration import MINILM_PINS
-from benchmark_semantic_window_expansion import ces_records, fixed_plans, prepare, frozen_policies, totals, additions
+from benchmark_semantic_window_expansion import development_receipt_digest, ces_records, fixed_plans, prepare, frozen_policies, totals, additions
 from benchmark_verse_window_expansion import read_edition, excerpt, WORKS, GREEK, REVISION
 
 GRID=tuple(product((.15,.20,.25,.30,.35,.40),(.10,.15,.20,.25,.30,.40)))
@@ -56,7 +56,7 @@ def main():
     for k in ('source','alibi','e5','minilm','cache','guard','rescue','parent','ces'):p.add_argument(k,type=Path)
     p.add_argument('--threads',type=int,default=4);p.add_argument('--frozen',type=Path);a=p.parse_args();gp,rp,gs,rs=frozen_policies(a)
     parent=a.parent.read_bytes();ces=a.ces.read_bytes();f=json.loads(parent);q=json.loads(ces)
-    require(f['stage']=='development' and q['stage']=='qualification' and q['frozenSha256']==digest(parent) and f['guardSha256']==gs and f['rescueSha256']==rs and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS and f['developmentGrid']=='flanking','Wrong original freezes')
+    require(f['stage']=='development' and q['stage']=='qualification' and q['frozenSha256']==development_receipt_digest(parent) and f['guardSha256']==gs and f['rescueSha256']==rs and f['e5Pins']==MODEL_PINS and f['minilmPins']==MINILM_PINS and f['developmentGrid']=='flanking','Wrong original freezes')
     ap=f['selected']['addition'];require(ap is not None,'No original expansion');audit={};grid=None;freeze=None
     if a.stage=='development':
         cs=[];pins={};coverage={}
@@ -64,8 +64,8 @@ def main():
             r=ces_records(a.source,stage);pp,ee=fixed_plans(r);cases,_,aud=prepare(r,pp,ee,a,gp,rp);require(json.loads(json.dumps(totals(cases,f['selected']['veto'],ap,True)))==receipt['report'],'Original result did not reproduce');cs.extend(cases);audit[stage]=aud;pins.update({w:x['pins'] for w,x in r.items()});coverage.update({w:x['counts'] for w,x in r.items()})
         vp,grid=select(cs,ap)
     else:
-        require(a.frozen is not None,'Freeze refined development before qualification');raw=a.frozen.read_bytes();t=json.loads(raw);require(t['stage']=='development' and t['parentSha256']==digest(parent) and t['cesSha256']==digest(ces) and t['additionPolicy']==ap,'Refinement receipt mismatch');vp=t['vetoPolicy'];freeze=digest(raw);r,pp,ee,pins=verse_records(a.source);cs,_,audit=prepare(r,pp,ee,a,gp,rp);coverage={w:x['counts'] for w,x in r.items()}
-    print(json.dumps(dict(stage=a.stage,parentSha256=digest(parent),cesSha256=digest(ces),frozenSha256=freeze,guardSha256=gs,rescueSha256=rs,sourcePins=pins,coverage=coverage,reference='CES complete human groups' if a.stage=='development' else 'numbered verse reference, missing variant unknown',sourceRevision=REVISION if a.stage=='qualification' else f['sourceRevision'],additionPolicy=ap,additionRestriction='post-collision outside original pool only',vetoPolicy=vp,vetoRestriction='neither ordered parent, low MiniLM AND high deficit',grid=grid,encodings=audit,report=report(cs,vp,ap,True),additionOnly=report(cs,None,ap,True),readerPromotion=False),indent=2))
+        require(a.frozen is not None,'Freeze refined development before qualification');raw=a.frozen.read_bytes();t=json.loads(raw);require(t['stage']=='development' and t['parentSha256']==development_receipt_digest(parent) and t['cesSha256']==digest(ces) and t['additionPolicy']==ap,'Refinement receipt mismatch');vp=t['vetoPolicy'];freeze=digest(raw);r,pp,ee,pins=verse_records(a.source);cs,_,audit=prepare(r,pp,ee,a,gp,rp);coverage={w:x['counts'] for w,x in r.items()}
+    print(json.dumps(dict(stage=a.stage,parentSha256=development_receipt_digest(parent),cesSha256=digest(ces),frozenSha256=freeze,guardSha256=gs,rescueSha256=rs,sourcePins=pins,coverage=coverage,reference='CES complete human groups' if a.stage=='development' else 'numbered verse reference, missing variant unknown',sourceRevision=REVISION if a.stage=='qualification' else f['sourceRevision'],additionPolicy=ap,additionRestriction='post-collision outside original pool only',vetoPolicy=vp,vetoRestriction='neither ordered parent, low MiniLM AND high deficit',grid=grid,encodings=audit,report=report(cs,vp,ap,True),additionOnly=report(cs,None,ap,True),readerPromotion=False),indent=2))
 
 
 if __name__=='__main__':main()
