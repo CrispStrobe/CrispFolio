@@ -410,4 +410,14 @@ const germanTitles = {
   "al-Qāmūs al-muḥīṭ · القاموس المحيط": "al-Qāmūs al-muḥīṭ · القاموس المحيط",
   "ILC4CLARIN · selected Arabic articles from 26 sections":
       "ILC4CLARIN · ausgewählte arabische Artikel aus 26 Abschnitten",
+  if (!storeBuild)
+    'An Elementary Latin Dictionary (Lewis 1890)':
+        'Elementarwörterbuch der lateinischen Sprache (Lewis 1890)',
+  if (!storeBuild)
+    'American Book Company, 1890 · Perseus TEI (17,582 entries)':
+        'American Book Company, 1890 · Perseus TEI (17.582 Einträge)',
+  'The Dictionary of Syr Thomas Eliot Knyght (1538)':
+      'The Dictionary of Syr Thomas Eliot Knyght (1538)',
+  'London 1538 · EEBO-TCP Phase 1 TEI (26,338 entries)':
+      'London 1538 · EEBO-TCP Phase 1 TEI (26.338 Einträge)',
 };
