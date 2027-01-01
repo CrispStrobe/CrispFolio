@@ -61,7 +61,7 @@ The three MDZ runs cover 742 scan positions, including blanks. The local packs r
 
 The full Sorbonne draft covers 166 canvases. The automatic polygon stage failed on scan 184. A reviewed two-column layout recovered 77 body lines and four marginal or folio-mark lines on that page. The full reading bundle takes about 10 MB. The source PAGE files, including word and glyph geometry, are kept in the worker archive.
 
-Saint-Omer MS 608 has a complete 122-spread draft. Graz II 482 has a complete 164-scan draft. The Graz retry transferred finalized PAGE batches to durable storage, then sealed the full span. Its four repaired scans retain layout-review flags in the installed draft. The saved `Dux complete manuscript drafts` scope groups these two copies with Sorbonne MS 601.
+Saint-Omer MS 608 has a complete 122-spread draft. Graz II 482 has a complete 164-scan draft. The Graz retry transferred finalized PAGE batches to durable storage, then sealed the full span. Five scans retain layout-review flags in the installed draft, including the four that failed in the first run. The saved `Dux complete manuscript drafts` scope groups these two copies with Sorbonne MS 601.
 
 An image-checked print regression covers 46 selected body lines across all seven requested passages. Strict NFC with collapsed whitespace measured 1.54% CER on the raw output and 1.02% with existing image corrections. On 31 identical crops, stock scored 1.54% and the earlier fine-tune 2.67%. Three illustrated initials dropped by the line crops were audited separately. Use these lines as fixed regression examples. The quality gate still needs complete held-out pages and independent layout annotations.
 
