@@ -209,7 +209,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| _(none)_ | — | Claim a lane here and push to `origin/main` before starting work | — |
+| **PAIR-07 (Wave 2)** | In progress | Add CSLS mean-centering to `tool/align_pair.py` to eliminate E5 cosine anisotropy drift (verified on live `ghazali-munqidh-ar-en`), expand `tool/standoff_alignment_pairs.json` with Wave 2 speculative philosophy pairs (Maimonides, Pseudo-Dionysius, Cusa, Anselm, Ibn Ṭufayl, Philo, Aquinas, Plotinus), and publish verified 4-level stand-off alignments via GitHub Actions (`secrets.HF_TOKEN`) to `cstr/crispfolio-sources` | `tool/align_pair.py`, `tool/test_align_pair.py`, `tool/standoff_alignment_pairs.json`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
