@@ -37,6 +37,8 @@ const _strongsGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3b56e8c79e91deccfacc1f45e48b1f78594e13d6/packs';
 const _camenaDuCangePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/885068444b8330722ba93ce80a83bdb19bd1e509/packs';
+const _classicalLexicaPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/912ba8edce5e7e063578bf264ce7e00d2ce3541c/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1255,4 +1257,90 @@ final _duCange1736Ocr = CatalogueEntry.made(
   ),
   madeAt: _camenaDuCangePacks,
   madeSha256: 'ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7',
+);
+
+final _forcelliniDeVitOcr = CatalogueEntry.made(
+  44.7,
+  () => PackInfo(
+    id: 'forcellini-devit-ocr',
+    title: 'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)',
+    author: 'Egidio Forcellini; Vincenzo De-Vit',
+    edition: 'Prato 1864–1875 (5 vols., A–Z) · IA PDM 1.0 OCR, 32,495 candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Egidio Forcellini, Totius Latinitatis Lexicon, ed. Vincenzo De-Vit (Prato 1864–1875, '
+        'Vols. I, II, III, IVa, IVb). Internet Archive items forcellini2, forcellini3, '
+        'forcellini4, 5forcellini, forcellini6 (Public Domain Mark 1.0). Heuristic OCR '
+        'candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/forcellini2',
+    revision:
+        'De-Vit 1864–1875 5-vol IA PDM 1.0 TEI SHA-256 0c566f5e3af83ff5f084ec9fd22e547cd2666b1bcc352e4c13be5a68d349672d',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 5-volume De-Vit edition (A–Z), sourced exclusively from PDM 1.0 Internet Archive scans.',
+      '32,495 candidate entries with 44,748 segmented senses (9,349 multi-sense articles); every entry is marked needs_review and retains its volume tag and OCR line number.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/forcellini-devit-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaPacks,
+  madeSha256: '3f35cf0b1ea48edf788009c1ad748b3ea72bb78cc83f98f0cc01999d5a4d65f6',
+);
+
+final _steingass1892Ocr = CatalogueEntry.made(
+  17.5,
+  () => PackInfo(
+    id: 'steingass-1892-ocr',
+    title: 'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)',
+    author: 'Francis Joseph Steingass',
+    edition: 'London 1892 · IA CC0 1.0 romanized OCR, 27,217 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('CC0-1.0'),
+    attribution:
+        'Francis Joseph Steingass, A Comprehensive Persian-English Dictionary (London 1892; '
+        'unmodified photomechanical facsimile). Internet Archive item '
+        'EkdF_persian-english-dictionary-f.-steingass (CC0 1.0 Universal), independent of '
+        'DSAL (CC BY-NC-ND). Romanized headword candidate TEI extraction by CrispFolio, '
+        'marked needs_review.',
+    source: 'https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass',
+    revision:
+        'London 1892 IA CC0 1.0 TEI SHA-256 8e364c0f2a7e284bb2d12dee79bd7e2a8dcc0c4d8ad34f919022d13cfcb9d896',
+    references: 'lexicon',
+    notes: const [
+      'Tier A CC0 1.0 scan witness, independent of the excluded DSAL CC BY-NC-ND 2.0 digital edition.',
+      '27,217 romanized candidate entries with 97,543 segmented senses (18,282 multi-sense articles) and language origin tags; Persian-script headwords require column OCR. Every entry is marked needs_review.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/steingass-1892-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaPacks,
+  madeSha256: 'd9ca45f362a8976749e9252890ed12b1b20ca7b2177e40375fcbede1ccdb337e',
+);
+
+final _payneSmith1903Ocr = CatalogueEntry.made(
+  7.4,
+  () => PackInfo(
+    id: 'payne-smith-1903-ocr',
+    title: 'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)',
+    author: 'Jessie Payne Smith (Mrs. Margoliouth); Robert Payne Smith',
+    edition: 'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries',
+    language: 'syc',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'J. Payne Smith (Mrs. Margoliouth), A Compendious Syriac Dictionary founded upon the '
+        'Thesaurus Syriacus of R. Payne Smith (Oxford: Clarendon Press, 1903). Internet '
+        'Archive item ACompendiousSyriacDictionary (Public Domain), independent of ND uploads. '
+        'Heuristic Unicode Syriac+English OCR candidate extraction by CrispFolio, marked '
+        'needs_review.',
+    source: 'https://archive.org/details/ACompendiousSyriacDictionary',
+    revision:
+        'Oxford 1903 IA Public Domain TEI SHA-256 ece45ef52233102538f397c1d90d55ebbf51f6227f99b0e05d6161d02e4ee9ff',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain scan witness (ACompendiousSyriacDictionary), independent of excluded CC BY-NC-ND uploads.',
+      '12,704 Unicode Syriac+English candidate entries with 28,091 segmented senses (5,837 multi-sense articles, preserving Peal/Pael/Aphel stem divisions). Every entry is marked needs_review.',
+      'Generated TEI, candidate JSONL, and provenance metadata are mirrored under lexicons/a/payne-smith-1903-ocr/.',
+    ],
+  ),
+  madeAt: _classicalLexicaPacks,
+  madeSha256: '2ac52ffde8aa83de490a555df66d8549a03b8dce19889e4cc007530edc0e407c',
 );

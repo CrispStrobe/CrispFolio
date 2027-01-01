@@ -604,4 +604,16 @@ const germanTitles = {
       'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, ungeprüft)',
   'Venice 1736–1740 (6 vols., A–Z) · IA PDM 1.0 OCR, 19,429 candidate entries':
       'Venedig 1736–1740 (6 Bde., A–Z) · IA PDM 1.0 OCR, 19.429 Kandidateneinträge',
+  'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)':
+      'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, ungeprüft)',
+  'Prato 1864–1875 (5 vols., A–Z) · IA PDM 1.0 OCR, 32,495 candidate entries':
+      'Prato 1864–1875 (5 Bde., A–Z) · IA PDM 1.0 OCR, 32.495 Kandidateneinträge',
+  'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)':
+      'Steingass Persisch-Englisches Wörterbuch · 1892 (romanisierte OCR, ungeprüft)',
+  'London 1892 · IA CC0 1.0 romanized OCR, 27,217 candidate entries':
+      'London 1892 · IA CC0 1.0 romanisierte OCR, 27.217 Kandidateneinträge',
+  'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)':
+      'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, ungeprüft)',
+  'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
+      'Oxford 1903 · IA Public Domain OCR, 12.704 Kandidateneinträge',
 };

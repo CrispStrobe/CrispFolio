@@ -312,11 +312,13 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _camenaHofmannNomenclator1698,
   _camenaDuCange1710,
   _duCange1736Ocr,
+  _forcelliniDeVitOcr,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
+  _payneSmith1903Ocr,
   CatalogueEntry(
-    4,
+    12.2,
     () => PackInfo(
       id: 'sedra-syriac',
       title: 'Sedra Syriac Lexicon',
@@ -334,8 +336,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       references: 'lexicon',
       notes: const [
         'Tier B CC BY-NC 4.0: opt-in download only, excluded from store builds.',
-        '33,445 verified non-merged Syriac lexemes with vocalized headwords, consonantal lemmas, '
-            '3,465 roots, 67,692 multilingual glosses, and 3,078 etymologies.',
+        '33,445 verified non-merged Syriac lexemes with 57,724 distinct senses, vocalized headwords, '
+            'consonantal lemmas, 3,465 roots, 67,692 multilingual glosses, and 3,078 etymologies.',
       ],
     ),
     (info, fetch) async {
@@ -373,6 +375,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       }
       return result;
     },
+    madeAt: _classicalLexicaPacks,
+    madeSha256: 'a4c6cf540e98dad0014eaf0c1377fec1f7e4fe99a6440dc12fb697e34dd1c135',
+    alsoMade: true,
   ),
   CatalogueEntry(
     58,
@@ -522,6 +527,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _dehkhodaFaEn,
+  _steingass1892Ocr,
   _freeDictTurEng,
   _freeDictTurDeu,
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),
