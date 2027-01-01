@@ -285,4 +285,27 @@ void main() {
       );
     },
   );
+
+  test(
+    'SCH-03 × SCH-04 resolveLocusWorkId maps canonical abbreviations across the 200-concept registry',
+    () {
+      expect(resolveLocusWorkId('Plato, Rep. IV'), 'work:plato/republic');
+      expect(
+        resolveLocusWorkId('Proclus, Elem. Theol. 25–39'),
+        'work:proclus/elements-of-theology',
+      );
+      expect(resolveLocusWorkId('Aristotle, De an. II.3 414a29'), 'work:aristotle/de-anima');
+      expect(resolveLocusWorkId('Ibn ʿArabī, Fuṣūṣ'), 'work:ibn-arabi/fusus-al-hikam');
+      expect(resolveLocusWorkId('Ibn Sīnā, Shifāʾ Nafs I.5'), 'work:ibn-sina/kitab-al-shifa');
+      expect(
+        resolveLocusWorkId('Suhrawardī, Ḥikmat al-ishrāq II'),
+        'work:suhrawardi/hikmat-al-ishraq',
+      );
+      expect(resolveLocusWorkId('Hobbes, Leviathan XIII'), 'work:thomas-hobbes/leviathan');
+      final resolvedConcepts = pilotPhilosophicalTerms
+          .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
+          .length;
+      expect(resolvedConcepts, greaterThanOrEqualTo(150));
+    },
+  );
 }

@@ -1535,10 +1535,10 @@ class WorkRelationView {
 }
 
 final List<(RegExp, String)> _locusWorkPatterns = [
-  (RegExp(r'\bDe\s+anima\b|\bDA\b', caseSensitive: false), 'work:aristotle/de-anima'),
+  (RegExp(r'\bDe\s+an(?:ima|\.)|\bDA\b', caseSensitive: false), 'work:aristotle/de-anima'),
   (RegExp(r'\bMetaph(?:\.|ysics|ysica)\b', caseSensitive: false), 'work:aristotle/metaphysics'),
   (
-    RegExp(r'\b(?:EN|Nicomachean\s+Ethics|Eth\.\s*Nic\.)\b', caseSensitive: false),
+    RegExp(r'\b(?:EN|NE|Nicomachean\s+Ethics|Eth\.\s*Nic\.)\b', caseSensitive: false),
     'work:aristotle/nicomachean-ethics',
   ),
   (RegExp(r'\bCat(?:\.|egories|egoriae)\b', caseSensitive: false), 'work:aristotle/categories'),
@@ -1556,7 +1556,10 @@ final List<(RegExp, String)> _locusWorkPatterns = [
     RegExp(r'\bDe\s+int(?:\.|erpretatione)\b', caseSensitive: false),
     'work:aristotle/de-interpretatione',
   ),
-  (RegExp(r'\bResp(?:\.|ublic|ublica)\b', caseSensitive: false), 'work:plato/republic'),
+  (
+    RegExp(r'\bResp(?:\.|ublic|ublica)\b|\bPlato,\s*Rep\.', caseSensitive: false),
+    'work:plato/republic',
+  ),
   (RegExp(r'\bTim(?:\.|aeus)\b', caseSensitive: false), 'work:plato/timaeus'),
   (RegExp(r'\bPhaedo\b|\bPhd\.', caseSensitive: false), 'work:plato/phaedo'),
   (RegExp(r'\bSymp(?:\.|osium)\b', caseSensitive: false), 'work:plato/symposium'),
@@ -1566,7 +1569,10 @@ final List<(RegExp, String)> _locusWorkPatterns = [
   (RegExp(r'\bIsagoge\b|\bIsag\.', caseSensitive: false), 'work:porphyry/isagoge'),
   (RegExp(r'\bEnn(?:\.|eads)\b', caseSensitive: false), 'work:plotinus/enneads'),
   (
-    RegExp(r'\bElements\s+of\s+Theology\b|\bProclus,\s*ET\b', caseSensitive: false),
+    RegExp(
+      r'\bElements\s+of\s+Theology\b|\bElem\.\s*Theol\.|\bProclus,\s*ET\b',
+      caseSensitive: false,
+    ),
     'work:proclus/elements-of-theology',
   ),
   (
@@ -1585,16 +1591,25 @@ final List<(RegExp, String)> _locusWorkPatterns = [
   (RegExp(r'\bVirtuous\s+City\b', caseSensitive: false), 'work:al-farabi/virtuous-city'),
   (RegExp(r'\bOn\s+the\s+Intellect\b', caseSensitive: false), 'work:al-farabi/on-the-intellect'),
   (
-    RegExp(r'\bShif[āa]ʾ?\b|\bIl[āa]hiyy[āa]t\b', caseSensitive: false),
+    RegExp(
+      r'\bShif[āa]ʾ?(?=$|[\s,.)])|\bIl[āa]hiyy[āa]t\b|\bIbn\s+S[īi]n[āa],\s*(?:al-Sam[āa]ʿ|al-Maq[ūu]l[āa]t|Kit[āa]b\s+al-Nafs|al-Burh[āa]n)',
+      caseSensitive: false,
+    ),
     'work:ibn-sina/kitab-al-shifa',
   ),
   (RegExp(r'\bIsh[āa]r[āa]t\b', caseSensitive: false), 'work:ibn-sina/al-isharat-wa-l-tanbihat'),
   (
-    RegExp(r'\bTah[āa]fut\s+al-fal[āa]sifa\b', caseSensitive: false),
+    RegExp(
+      r'\bTah[āa]fut\s+al-fal[āa]sifa\b|\bAl-(?:Gh|Ġ)az[āa]l[īi],\s*Tah[āa]fut\b',
+      caseSensitive: false,
+    ),
     'work:al-ghazali/tahafut-al-falasifa',
   ),
   (RegExp(r'\bMunqidh\b', caseSensitive: false), 'work:al-ghazali/al-munqidh-min-al-dalal'),
-  (RegExp(r'\bIḥy[āa]ʾ\b|\bIhya\b', caseSensitive: false), 'work:al-ghazali/ihya-ulum-al-din'),
+  (
+    RegExp(r'\bI[ḥh]y[āa]ʾ?(?=$|[\s,.)])', caseSensitive: false),
+    'work:al-ghazali/ihya-ulum-al-din',
+  ),
   (
     RegExp(r'\bTah[āa]fut\s+al-tah[āa]fut\b', caseSensitive: false),
     'work:ibn-rushd/tahafut-al-tahafut',
@@ -1602,9 +1617,11 @@ final List<(RegExp, String)> _locusWorkPatterns = [
   (RegExp(r'\bFa[ṣs]l\s+al-maq[āa]l\b', caseSensitive: false), 'work:ibn-rushd/fasl-al-maqal'),
   (RegExp(r'\bFons\s+vitae\b', caseSensitive: false), 'work:solomon-ibn-gabirol/fons-vitae'),
   (
-    RegExp(r'\bḤikmat\s+al-ishr[āa]q\b|\bHikmat\s+al-ishraq\b', caseSensitive: false),
+    RegExp(r'(?:^|[\s,(])[ḤH]ikmat\s+al-ishr[āa]q\b', caseSensitive: false),
     'work:suhrawardi/hikmat-al-ishraq',
   ),
+  (RegExp(r'\bFu[ṣs][ūu][ṣs](?=$|[\s,.)])', caseSensitive: false), 'work:ibn-arabi/fusus-al-hikam'),
+  (RegExp(r'\bAsf[āa]r\b', caseSensitive: false), 'work:mulla-sadra/al-asfar-al-arbaa'),
   (RegExp(r'\bMuqaddima\b', caseSensitive: false), 'work:ibn-khaldun/muqaddima'),
   (RegExp(r'\bGuide\b|\bMoreh\b', caseSensitive: false), 'work:maimonides/guide-for-the-perplexed'),
   (RegExp(r'\bMishneh\s+Torah\b', caseSensitive: false), 'work:maimonides/mishneh-torah'),
@@ -1652,12 +1669,25 @@ final List<(RegExp, String)> _locusWorkPatterns = [
     'work:shankara/brahmasutrabhashya',
   ),
   (RegExp(r'\bMeditationes\b', caseSensitive: false), 'work:descartes/meditationes'),
-  (RegExp(r'\bSpinoza,\s*(?:Ethica|Ep\.)\b', caseSensitive: false), 'work:spinoza/ethica'),
+  (RegExp(r'\bSpinoza,\s*(?:Ethica|Eth\.|Ep\.)\b', caseSensitive: false), 'work:spinoza/ethica'),
   (
     RegExp(r'\bSpinoza,\s*TTP\b', caseSensitive: false),
     'work:spinoza/tractatus-theologico-politicus',
   ),
   (RegExp(r'\bMonadologie\b', caseSensitive: false), 'work:leibniz/monadologie'),
+  (RegExp(r'\bHobbes,\s*Leviathan\b', caseSensitive: false), 'work:thomas-hobbes/leviathan'),
+  (
+    RegExp(r'\bLocke,\s*Essay\b', caseSensitive: false),
+    'work:john-locke/essay-concerning-human-understanding',
+  ),
+  (
+    RegExp(r'\bHume,\s*Treatise\b', caseSensitive: false),
+    'work:david-hume/treatise-of-human-nature',
+  ),
+  (
+    RegExp(r'\bRousseau,\s*(?:Du\s+contrat\s+social|Social\s+Contract)\b', caseSensitive: false),
+    'work:rousseau/social-contract',
+  ),
   (
     RegExp(r'\bKrV\b|\bKritik\s+der\s+reinen\s+Vernunft\b', caseSensitive: false),
     'work:kant/kritik-der-reinen-vernunft',
