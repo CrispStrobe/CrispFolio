@@ -25,6 +25,8 @@ const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
+const _geseniusIndexPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -289,6 +291,38 @@ final _doederleinSynonymes = CatalogueEntry.made(
   ),
   madeAt: _doederleinPacks,
   madeSha256: 'fb9a4493d603e722245432fecffe607e925aff663df81a69cf469ec323454470',
+);
+
+final _geseniusBuhlIndexDe = CatalogueEntry.made(
+  0.6,
+  () => PackInfo(
+    id: 'gesenius-buhl-index-de',
+    title: 'Gesenius–Buhl 1915 German–Hebrew and Aramaic Index',
+    author: 'Friedrich Oswald Kramer; reviewed by A. Walther',
+    edition: 'Gesenius–Buhl 17th ed. 1915 · RBT reverse index, 7,071 entries',
+    language: 'de',
+    licence: Licence.parse('CC-BY-4.0'),
+    attribution:
+        'Gesenius–Buhl, Hebräisches und aramäisches Handwörterbuch über das Alte Testament '
+        '(17th ed., Leipzig 1915); German–Hebrew/Aramaic index by Friedrich Oswald Kramer, '
+        'reviewed by A. Walther. Digitized by the Real Bible Translation Project, '
+        'https://www.realbible.tech, CC BY 4.0 '
+        'https://creativecommons.org/licenses/by/4.0/. CrispFolio derived this reverse index.',
+    source: 'https://github.com/matt1260/rbt-hebrew-lexicons',
+    revision: 'v2.0.0 · index rows from gesenius_buhl.jsonl.gz',
+    references: 'lexicon',
+    notes: const [
+      'Reverse index of German headwords to Hebrew/Aramaic forms in Gesenius–Buhl '
+          '1915; not a German-to-Hebrew translation dictionary. Citation content is '
+          'abbreviated as printed in the index.',
+      'Derived from the mirrored RBT gesenius_buhl.jsonl.gz; page/scan references '
+          'retained. Check the printed page scans before quoting. Raw parent table '
+          'and this TEI are mirrored under lexicons/a/gesenius-buhl-index-de/ and '
+          'lexicons/a/gesenius-buhl/.',
+    ],
+  ),
+  madeAt: _geseniusIndexPacks,
+  madeSha256: 'f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c',
 );
 
 final _bdbUnabridged = CatalogueEntry.made(

@@ -148,6 +148,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _jastrow,
   _fuerstEn,
   _bdbUnabridged,
+  _geseniusBuhlIndexDe,
   _geseniusHebrewEn,
   _geseniusTregellesEn,
   _geseniusBuhlDe,

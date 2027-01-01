@@ -1,6 +1,6 @@
 {
-  "revision": "73d4881cb145c7f849d42e86bdb9d1295604f9f6",
-  "parent": "94fd2274da6299e91d391a004747b56d4742179c",
+  "revision": "6312a1d06dca9fdb9109c90e31ee96a2068b910e",
+  "parent": "ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -74,6 +74,26 @@
     "lexicons/a/fuerst-1867/metadata.json": {
       "bytes": 1803,
       "sha256": "fd1f6514bbdac46676a7a9ec26b2cebd6651a181e1490830b01313dab0fc43b3"
+    },
+    "lexicons/a/gesenius-buhl-index-de/LICENSE": {
+      "bytes": 18657,
+      "sha256": "9ba9550ad48438d0836ddab3da480b3b69ffa0aac7b7878b5a0039e7ab429411"
+    },
+    "lexicons/a/gesenius-buhl-index-de/README.md": {
+      "bytes": 7654,
+      "sha256": "35c90aef6dd4bf9098de26ccaf5ada3e0939335ae0b60f3fd1eaa979a7cadea1"
+    },
+    "lexicons/a/gesenius-buhl-index-de/gesenius-index-de.xml": {
+      "bytes": 2230045,
+      "sha256": "d75fb65c458c95f3042b3e2ded38996eaeefbf49d91e99003c31168a3b2fd951"
+    },
+    "lexicons/a/gesenius-buhl-index-de/gesenius_buhl.jsonl.gz": {
+      "bytes": 5821890,
+      "sha256": "ba98505d38cb87295e8b94d602ff5c6d2a7aa6dfc78d07139661fde10d727723"
+    },
+    "lexicons/a/gesenius-buhl-index-de/metadata.json": {
+      "bytes": 1877,
+      "sha256": "4f34dc91126b8c547af6d36bd7a4367ee202d68a1ce893a6fef34aa3132d811c"
     },
     "lexicons/a/gesenius-buhl/CITATION.cff": {
       "bytes": 556,

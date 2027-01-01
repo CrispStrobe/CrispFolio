@@ -1230,6 +1230,31 @@
       "pack_sha256": "10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592",
       "catalogue_id": "horae-latinae",
       "articles": 462
+    },
+    {
+      "id": "gesenius-buhl-index-de",
+      "direction": "de->he/arc (reverse index)",
+      "format": "JSONL gzip (RBT index section; derived TEI + folio pack)",
+      "source": "https://github.com/matt1260/rbt-hebrew-lexicons/releases/tag/v2.0.0",
+      "bytes_gzip": 5821890,
+      "sha256": "ba98505d38cb87295e8b94d602ff5c6d2a7aa6dfc78d07139661fde10d727723",
+      "records": 7074,
+      "entries": 7071,
+      "licence": "CC-BY-4.0",
+      "tier": "A",
+      "notes": "German–Hebrew/Aramaic reverse index by Friedrich Oswald Kramer (reviewed by A. Walther) from RBT Gesenius–Buhl 1915; 7,071 nonempty German headword entries with page/scan notes; section title and empty rows omitted; derived by tool/gesenius_index.py. Not a German→Hebrew translation dictionary. Raw parent table also mirrored at lexicons/a/gesenius-buhl/; pack packs/gesenius-buhl-index-de.folio.gz built by tool/gesenius_index_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "6312a1d06dca9fdb9109c90e31ee96a2068b910e",
+      "hf_path": "lexicons/a/gesenius-buhl-index-de/gesenius_buhl.jsonl.gz",
+      "hf_derived": [
+        "lexicons/a/gesenius-buhl-index-de/gesenius-index-de.xml"
+      ],
+      "pack_revision": "ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd",
+      "pack_path": "packs/gesenius-buhl-index-de.folio.gz",
+      "pack_bytes": 641083,
+      "pack_sha256": "f02a65382b58b63c94c9ae34e4e83773d66cd273d4a89dd9572cd4bbcebf864c",
+      "catalogue_id": "gesenius-buhl-index-de",
+      "articles": 7071
     }
   ],
   "held_or_unclear": [
