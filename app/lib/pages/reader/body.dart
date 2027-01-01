@@ -1448,6 +1448,37 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  bool _buildingReading = false;
+
+  Future<void> _openContinuous() async {
+    if (_buildingReading) return;
+    final source = _pack;
+    final shelf = _shelf!;
+    final p = _controller!.current.value;
+    final messenger = ScaffoldMessenger.of(context);
+    _buildingReading = true;
+    try {
+      final id = latinReadingId(source);
+      if (!shelf.has(id)) {
+        messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
+        final bytes = await compute(latinReadingFromBytes, source.bytes);
+        if (!mounted || !identical(source, _pack)) return;
+        if (!shelf.has(id)) await shelf.add(bytes);
+      }
+      final reading = await shelf.open(id);
+      if (!mounted || !identical(source, _pack)) return;
+      final link = reading.annotations
+          .where((a) => a.type == 'source-line' && a.data['ref'] == source.refs[p])
+          .firstOrNull;
+      final ref = link == null ? null : reading.refs[reading.passageOf(link.start)];
+      await openReader(context, id, ref: ref);
+    } catch (e) {
+      if (mounted) messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+    } finally {
+      _buildingReading = false;
+    }
+  }
+
   Future<void> _goTo() async {
     final target = await showGoToTarget(context, _pack, _controller!.current.value);
     if (target == null || !mounted) return;
@@ -1793,6 +1824,19 @@ class _ReaderState extends State<_Reader> {
         [
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
+          if (_pack.passageCount > 0 && hasLatinLines(_pack))
+            (
+              Icons.menu_book,
+              tr('Open continuous OCR (local copy)'),
+              () => unawaited(_openContinuous()),
+            ),
+          if (_info.id.contains('-reading-v1-') && _pack.annotations.isNotEmpty)
+            if (_pack.annotations.first.data['source'] case final id? when shelf.has(id))
+              (
+                Icons.view_list,
+                tr('Open original lines'),
+                () => unawaited(openReader(context, id, ref: _pack.refs[controller.current.value])),
+              ),
           (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
           if (_pack.hasLayer('lemma')) ...[
             (
