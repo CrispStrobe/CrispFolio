@@ -15,7 +15,7 @@ Corpus Workbench (CWB) CQP engine, accessed through the independently maintained
 source revision `482694a85bd7fc882880bf36c6218b6f0257e651` (GPL-3), installed
 only in the research workflow, outside the application.
 
-## Extended protocol (pending new reference run)
+## Extended protocol — 22/22 exact-span cases passed
 
 The full mode verifies the original source and small-sample pins, then freezes
 all eligible released sentences: Latin LLCT (803 passages, 17,112 words) and
@@ -28,7 +28,10 @@ attribute, independently derived from raw UD FEATS. The prior 14-case result abo
 both POS-predicate disjunction cases failed with no CrispFolio hits (2,458 Latin
 and 1,605 Greek expected). The query parser now compiles explicit token-level
 disjunction into existing NFA alternation; the same cases are retained for
-retesting without changing the external expectations.
+retesting without changing the external expectations. The [corrected run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179913741)
+at `bf0a83f80f4926853c5a6e0d8464b362beee6488` passed **22/22 exact-span cases**
+on 27,299 basic historical tokens (1,208 passages). The [extended receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179913741/artifacts/18418350380)
+ZIP digest is `sha256:6c700fa7466f11529b59dbd7f2e86ef4b4a8b55fb84333466cba166e4fb4fbd8`.
 
 ## Inputs and comparison
 
