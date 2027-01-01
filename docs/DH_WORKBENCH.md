@@ -126,6 +126,16 @@ folio ngrams scope:patristics --n=3 --skip=1 --min_freq=3 --format=csv > bundles
 folio stylometry scope:patristics --target=aug --metric=cosine --mfw=100 --format=newick
 ```
 
+Keyness uses the signed, **uncorrected full 2×2 likelihood-ratio statistic**
+(term and all other features across both corpora). To compare to quanteda,
+select `measure = "lr", correction = "none"`, not its default Williams
+correction. This supersedes the earlier occurrence-only calculation:
+historical G², BIC and rankings can differ, even with unchanged counts.
+The log-ratio smoothing rule is unchanged. The STUDY-01 synthetic fixture
+now checks exact signed G² and log ratio, both corpus sizes and term counts;
+`tool/study12_quanteda_keyness.R` independently evaluates the same fixture
+in both corpus orientations using pinned quanteda source revisions.
+
 ### PCA, Document Clustering & Rolling Stylometry (`folio cluster`, `folio rolling-style`)
 Run multivariate modeling directly on any corpus Document-Feature Matrix without leaving CrispFolio:
 
