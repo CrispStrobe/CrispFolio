@@ -2277,6 +2277,7 @@ const german = {
   'Paste TSV or JSON glossary': 'TSV- oder JSON-Glossar einfügen',
   'Copy TSV': 'TSV kopieren',
   'Copy JSON': 'JSON kopieren',
+  'Copy Markdown': 'Markdown kopieren',
   'Target': 'Ziel',
   'Matched': 'Übereinstimmend',
   'Unmatched': 'Abweichend',

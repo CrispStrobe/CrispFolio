@@ -2267,6 +2267,7 @@ const french = {
   'Paste TSV or JSON glossary': 'Coller un glossaire TSV ou JSON',
   'Copy TSV': 'Copier en TSV',
   'Copy JSON': 'Copier en JSON',
+  'Copy Markdown': 'Copier en Markdown',
   'Target': 'Cible',
   'Matched': 'Correspondant',
   'Unmatched': 'Sans équivalent',
