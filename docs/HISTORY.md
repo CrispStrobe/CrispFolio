@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Crisp Diacritics `Polytonic Gentium 6.110` pin.**
+  - Pinned `Polytonic Gentium 6.110` (`390e8b31...` from `CrispStrobe/crisp-diacritics` `ecbff1c7` / `v0.3.4`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-3` train-verified orthotone `ἔστι(ν)` triggers, exact-boundary relative `ὃ`/`οἳ`/`αἳ` rules, and targeted `Pass 5B-0` space restoration before circumflexes, orthotone `ἔστι(ν)`, and non-chain `σέ`/`σοί` (`97.23%` pitch-only precision across 37 editions, `+163` net bare words on the 10 paired works, `0` regressions on SBLGNT / UD / 40 `ss08` intact editions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
+
 - **Strong’s Greek Dictionary (`strongs-greek`, Tier A public domain).**
   - Integrated Open Scriptures Strong Greek XML 1.4 (James Strong, 1890; XML by Ulrik Petersen; commit `0acd2f251c2d35ff8db2dece4e0593979d3ac223`): **5,624 Greek entries G1–G5624** with Greek headword, transliteration, pronunciation, derivation, definition, KJV translation and G/H cross-references rendered as plain text.
   - Added `tool/strongs_greek.py` and `tool/strongs_greek_pack.dart`; raw XML (2,636,209 bytes, SHA-256 `df928f01…`), README and generated TEI mirrored under `lexicons/a/strongs-greek/` at HF `44b0870f50d29c686dc75c73a34021f056344350`; pack `packs/strongs-greek.folio.gz` (743,539 bytes, SHA-256 `8589a709…`) at HF `3b56e8c79e91deccfacc1f45e48b1f78594e13d6`. Added catalogue entry, aid test, audit and matrix updates.

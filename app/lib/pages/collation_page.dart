@@ -94,6 +94,7 @@ class _CollationPageState extends State<CollationPage> {
   VariantCategory? _multiCategory;
   bool _multiVariantsOnly = false;
   bool _showMultiStemma = false;
+  MultiCollation? _importedGraphMl;
   final Map<int, VariantCategory> _multiCategoryOverrides = {};
   final Map<String, Pack> _extraWitnesses = {};
   int _extraVersion = 0;
@@ -734,6 +735,17 @@ class _CollationPageState extends State<CollationPage> {
   }
 
   MultiCollation? _computeMultiCollation(bool isSelf) {
+    var result = _importedGraphMl ?? _collateSelectedWitnesses(isSelf);
+    if (result == null) return null;
+    for (final MapEntry(key: segIdx, value: cat) in _multiCategoryOverrides.entries) {
+      if (segIdx >= 0 && segIdx < result.segments.length) {
+        result = result.withSegmentCategory(segIdx, cat);
+      }
+    }
+    return result;
+  }
+
+  MultiCollation? _collateSelectedWitnesses(bool isSelf) {
     final data = _result;
     if (data == null || widget.pack.passageCount == 0) return null;
     final ref = _multiRef ?? widget.pack.refs[0];
@@ -777,13 +789,27 @@ class _CollationPageState extends State<CollationPage> {
       inputs.add(WitnessInput.fromPack(p.info.id, p, passage: idx));
     }
     if (inputs.length < 2) return null;
-    var result = collateMultipleWitnesses(inputs, language: widget.pack.info.language);
-    for (final MapEntry(key: segIdx, value: cat) in _multiCategoryOverrides.entries) {
-      if (segIdx >= 0 && segIdx < result.segments.length) {
-        result = result.withSegmentCategory(segIdx, cat);
-      }
+    return collateMultipleWitnesses(inputs, language: widget.pack.info.language);
+  }
+
+  Future<void> _openGraphMlImport(BuildContext context, Shelf shelf) async {
+    final xml = await showDialog<String>(
+      context: context,
+      builder: (_) => const _GraphMlImportDialog(),
+    );
+    if (xml == null || xml.trim().isEmpty || !mounted) return;
+    try {
+      final parsed = parseCollateGraphMl(xml, language: widget.pack.info.language);
+      setState(() {
+        _importedGraphMl = parsed;
+        _multiCategoryOverrides.clear();
+      });
+      shelf.notices.say(
+        'Imported GraphML (${parsed.witnesses.length} witnesses · ${parsed.segments.length} segments)',
+      );
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
-    return result;
   }
 
   Widget _buildMultiStemmaCard(BuildContext context, Shelf shelf, MultiCollation multi) {
@@ -1288,6 +1314,22 @@ class _CollationPageState extends State<CollationPage> {
                                               },
                                             ),
                                             OutlinedButton.icon(
+                                              key: const ValueKey('import-graphml-button'),
+                                              icon: const Icon(Icons.upload_file, size: 16),
+                                              label: const Text('Import GraphML'),
+                                              onPressed: () =>
+                                                  unawaited(_openGraphMlImport(context, shelf)),
+                                            ),
+                                            if (_importedGraphMl != null)
+                                              ActionChip(
+                                                avatar: const Icon(Icons.close, size: 16),
+                                                label: const Text('Clear imported GraphML'),
+                                                onPressed: () => setState(() {
+                                                  _importedGraphMl = null;
+                                                  _multiCategoryOverrides.clear();
+                                                }),
+                                              ),
+                                            OutlinedButton.icon(
                                               icon: const Icon(
                                                 Icons.table_chart_outlined,
                                                 size: 16,
@@ -1555,4 +1597,43 @@ class _CollationPageState extends State<CollationPage> {
       ),
     );
   }
+}
+
+class _GraphMlImportDialog extends StatefulWidget {
+  const _GraphMlImportDialog();
+
+  @override
+  State<_GraphMlImportDialog> createState() => _GraphMlImportDialogState();
+}
+
+class _GraphMlImportDialogState extends State<_GraphMlImportDialog> {
+  final _ctrl = TextEditingController();
+
+  @override
+  void dispose() {
+    _ctrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: const Text('Import CollateX / Stemmaweb GraphML'),
+    content: SizedBox(
+      width: 440,
+      child: TextField(
+        key: const ValueKey('graphml-import-field'),
+        controller: _ctrl,
+        maxLines: 8,
+        decoration: const InputDecoration(labelText: 'Paste GraphML XML', alignLabelWithHint: true),
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+      FilledButton(
+        key: const ValueKey('graphml-import-confirm'),
+        onPressed: () => Navigator.of(context).pop(_ctrl.text),
+        child: const Text('Import'),
+      ),
+    ],
+  );
 }

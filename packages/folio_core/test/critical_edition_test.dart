@@ -87,4 +87,66 @@ void main() {
       expect(html, contains('Stemma (Neighbor-Joining)'));
     },
   );
+
+  test('buildCitationGraph unifies TEI citations, fontes, testimonia, and reuse (DH-27)', () {
+    final info = PackInfo(
+      id: 'aug.conf',
+      title: 'Confessiones',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'test',
+    );
+    final b = PackBuilder(info)
+      ..passage('1.1')
+      ..token('In')
+      ..token('principio')
+      ..token('Gen.')
+      ..token('1:1');
+    b.annotations.add(
+      Annotation(teiStructureType, 2, 4, {'tag': 'bibl', 'corresp': 'vul.gen.1.1'}),
+    );
+    b.annotations.add(
+      Annotation('fontes', 0, 2, {'source': 'vul.jhn', 'source_ref': '1.1', 'text': 'John 1:1'}),
+    );
+    addTestimoniumAnnotation(
+      b,
+      start: 0,
+      end: 2,
+      witness: 'aquinas.st',
+      text: 'Summa I.1',
+      sourceRef: 'I.1',
+    );
+    final pack = Pack.open(b.build());
+
+    final graph = buildCitationGraph(
+      [pack],
+      reuseMatches: const [
+        ReuseMatch(
+          sourceId: 'cicero.off',
+          targetId: 'aug.conf',
+          sourceStart: 0,
+          sourceEnd: 3,
+          targetStart: 0,
+          targetEnd: 3,
+          sourceRef: '1.1',
+          targetRef: '1.1',
+          sourceText: 'In principio',
+          targetText: 'In principio',
+          score: 5.0,
+          identity: 1.0,
+          tier: 'verbatim',
+          alignedTokens: 2,
+        ),
+      ],
+    );
+    expect(
+      graph.edges.map((e) => e.kind),
+      containsAll(['tei-cit', 'fontes', 'testimonium', 'reuse']),
+    );
+    expect(graph.topCited(), isNotEmpty);
+    expect(graph.toGraphMl(), contains('<graphml'));
+    expect(graph.toDot(), contains('digraph CitationNetwork'));
+    expect(graph.toCsv(), contains('source,target,kind,weight,sample_refs'));
+  });
 }

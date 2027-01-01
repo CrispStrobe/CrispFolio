@@ -471,4 +471,84 @@ void main() {
     expect(reloaded.layer('relation')?.value(1), 'nsubj');
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('DH-25/26: StatisticsPage renders N-grams & bundles and Stylometry (Delta)', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('sty-a', 'Sermon A', const [
+        ('1.1', ['in', 'principio', 'et', 'in', 'principio', 'deus', 'et', 'non']),
+        ('2.1', ['in', 'principio', 'et', 'in', 'principio', 'lux', 'et', 'non']),
+      ]),
+      _richLatinPack('sty-b', 'Chronicle B', const [
+        ('1.1', ['sed', 'autem', 'rex', 'sed', 'autem', 'bellum', 'vero', 'nam']),
+        ('2.1', ['sed', 'autem', 'miles', 'sed', 'autem', 'gladius', 'vero', 'nam']),
+      ]),
+    ]);
+    final pack = await shelf.open('sty-a');
+    await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+    await tester.tap(find.widgetWithText(FilterChip, 'N-grams & bundles'));
+    await tester.pumpAndSettle();
+    expect(find.text('N-grams & Lexical Bundles'), findsOneWidget);
+    expect(find.textContaining('2-gram'), findsOneWidget);
+    await tester.tap(find.widgetWithText(ChoiceChip, '2-gram'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('in principio'), findsWidgets);
+
+    await tester.tap(find.widgetWithText(FilterChip, 'Stylometry (Delta)'));
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Stylometry (Burrows'), findsOneWidget);
+    expect(find.text('Copy Newick'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-27/28: ReusePage exposes Copy Citation GraphML and CollationPage imports GraphML',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('cg-a', 'Alpha', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+        _richLatinPack('cg-b', 'Beta', const [
+          ('1.1', ['in', 'principio', 'creavit', 'deus', 'mundum', 'et', 'terram']),
+        ]),
+      ]);
+      final packA = await shelf.open('cg-a');
+      await _pumpPage(tester, shelf, ReusePage(pack: packA));
+      expect(find.byTooltip('Copy Citation GraphML'), findsOneWidget);
+
+      await _pumpPage(tester, shelf, CollationPage(pack: packA));
+      await tester.tap(find.text('Multi-witness'));
+      await tester.pumpAndSettle();
+
+      const externalGraphMl = '''
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns">
+  <key id="k0" for="node" attr.name="t" attr.type="string"/>
+  <key id="k1" for="edge" attr.name="witness" attr.type="string"/>
+  <graph edgedefault="directed">
+    <node id="start"><data key="k0">#start</data></node>
+    <node id="n1"><data key="k0">Deus</data></node>
+    <node id="n2"><data key="k0">bonus</data></node>
+    <node id="n3"><data key="k0">magnus</data></node>
+    <node id="end"><data key="k0">#end</data></node>
+    <edge source="start" target="n1"><data key="k1">W1 W2 W3</data></edge>
+    <edge source="n1" target="n2"><data key="k1">W1 W2</data></edge>
+    <edge source="n1" target="n3"><data key="k1">W3</data></edge>
+    <edge source="n2" target="end"><data key="k1">W1 W2</data></edge>
+    <edge source="n3" target="end"><data key="k1">W3</data></edge>
+  </graph>
+</graphml>''';
+
+      await tester.tap(find.byKey(const ValueKey('import-graphml-button')));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byKey(const ValueKey('graphml-import-field')), externalGraphMl);
+      await tester.tap(find.byKey(const ValueKey('graphml-import-confirm')));
+      await tester.pumpAndSettle();
+
+      expect(find.textContaining('3 witnesses · 2 segments · 1 variants'), findsOneWidget);
+      expect(find.text('Clear imported GraphML'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }
