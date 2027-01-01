@@ -469,7 +469,9 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   stdout.writeln(
     parsed.flag('json') ? const JsonEncoder.withIndent('  ').convert(result) : command.show(result),
   );
-  if (command.name == 'study-benchmark' && result['format'] == 'verify') {
+  if ((command.name == 'study-benchmark' || command.name == 'eval-ud') &&
+      result['format'] == 'verify' &&
+      result['summary'] is Map) {
     return (result['summary'] as Map)['all_passed'] == true ? 0 : 2;
   }
   return 0;

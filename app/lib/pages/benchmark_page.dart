@@ -302,6 +302,34 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                 ),
               ),
 
+              if (report.udTreebanks.isNotEmpty) ...[
+                const SizedBox(height: 12),
+                Card(
+                  key: const ValueKey('bench-ud-treebanks-card'),
+                  child: Padding(
+                    padding: const EdgeInsets.all(14),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text('Grammar Evaluation by Treebank', style: theme.textTheme.titleSmall),
+                        const SizedBox(height: 6),
+                        for (final u in report.udTreebanks)
+                          Text(
+                            '• ${u.treebank} (${u.language}, ${u.alignment}): '
+                            '${u.report.evaluatedTokens}/${u.report.goldTokens} tok · '
+                            'UPOS ${(u.report.uposAccuracy * 100).toStringAsFixed(1)}% · '
+                            'Lemma ${(u.report.lemmaAccuracy * 100).toStringAsFixed(1)}% · '
+                            'Morph F1 ${u.report.morphF1 == null ? 'unavailable' : '${(u.report.morphF1! * 100).toStringAsFixed(1)}%'} · '
+                            'UAS ${(u.report.uas * 100).toStringAsFixed(1)}% · '
+                            'LAS ${(u.report.las * 100).toStringAsFixed(1)}%',
+                            style: small,
+                          ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+
               if (rr != null) ...[
                 const SizedBox(height: 12),
                 Card(
