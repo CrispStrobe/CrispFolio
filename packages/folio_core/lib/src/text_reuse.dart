@@ -154,6 +154,9 @@ class ReuseRecipe {
     this.minCosine = 0.72,
     this.commonSourceIds = const [],
     this.directed = false,
+    this.tesseraeStopwordCount = 10,
+    this.tesseraeExcludeTerms = const [],
+    this.tesseraeMaxSourceDfRatio,
   });
 
   final ReuseMode mode;
@@ -172,6 +175,9 @@ class ReuseRecipe {
   final double minCosine;
   final List<String> commonSourceIds;
   final bool directed;
+  final int tesseraeStopwordCount;
+  final List<String> tesseraeExcludeTerms;
+  final double? tesseraeMaxSourceDfRatio;
 
   Map<String, Object?> toJson() => {
     'mode': mode.name,
@@ -190,6 +196,9 @@ class ReuseRecipe {
     'min_cosine': minCosine,
     if (commonSourceIds.isNotEmpty) 'common_source_ids': commonSourceIds,
     if (directed) 'directed': true,
+    if (tesseraeStopwordCount != 10) 'tesserae_stopword_count': tesseraeStopwordCount,
+    if (tesseraeExcludeTerms.isNotEmpty) 'tesserae_exclude_terms': tesseraeExcludeTerms,
+    if (tesseraeMaxSourceDfRatio != null) 'tesserae_max_source_df_ratio': tesseraeMaxSourceDfRatio,
   };
 
   factory ReuseRecipe.fromJson(Map<String, Object?> j) => ReuseRecipe(
@@ -211,6 +220,9 @@ class ReuseRecipe {
     unattributedOnly: (j['unattributed_only'] as bool?) ?? false,
     minCosine: (j['min_cosine'] as num?)?.toDouble() ?? 0.72,
     directed: j['directed'] == true,
+    tesseraeStopwordCount: (j['tesserae_stopword_count'] as int?) ?? 10,
+    tesseraeExcludeTerms: ((j['tesserae_exclude_terms'] as List?) ?? const []).cast<String>(),
+    tesseraeMaxSourceDfRatio: (j['tesserae_max_source_df_ratio'] as num?)?.toDouble(),
     commonSourceIds: [
       for (final id in (j['common_source_ids'] as List?) ?? const [])
         if (id is String && id.trim().isNotEmpty) id.trim(),
@@ -616,8 +628,13 @@ class ReuseIndex {
 
   /// Builds a winnowing shingle index (token or character $k$-gram) over [packs] using [recipe].
   factory ReuseIndex.build(List<Pack> packs, {ReuseRecipe recipe = const ReuseRecipe()}) {
+    if (recipe.mode != ReuseMode.tesserae &&
+        (recipe.tesseraeStopwordCount != 10 || recipe.tesseraeExcludeTerms.isNotEmpty ||
+            recipe.tesseraeMaxSourceDfRatio != null)) {
+      throw const FormatException('Tesserae anchor settings require mode=tesserae');
+    }
     final tokens = [for (final p in packs) _extractTokens(p, recipe.feature)];
-    final idf = _computeIdf(tokens);
+    final idf = _computeTokenRarity(tokens);
     final rawPostings = <int, List<({int packIdx, int pos})>>{};
     for (var pIdx = 0; pIdx < packs.length; pIdx++) {
       final fp = recipe.feature == ReuseFeature.char
@@ -659,7 +676,12 @@ class ReuseIndex {
         final hits = scanTesseraeAllusions(
           src,
           target,
-          config: TesseraeConfig(maxResults: recipe.maxResults),
+          config: TesseraeConfig(
+            maxResults: accept == null ? recipe.maxResults : src.passageCount * target.passageCount,
+            stopwordCount: recipe.tesseraeStopwordCount,
+            excludeTerms: recipe.tesseraeExcludeTerms,
+            maxSourceDfRatio: recipe.tesseraeMaxSourceDfRatio,
+          ),
         );
         results.addAll(hits.map((h) => h.match));
       }
@@ -861,7 +883,7 @@ class ReuseIndex {
     return out;
   }
 
-  static Map<String, double> _computeIdf(List<List<String>> corpusTokens) {
+  static Map<String, double> _computeTokenRarity(List<List<String>> corpusTokens) {
     final tf = <String, int>{};
     var total = 0;
     for (final doc in corpusTokens) {
@@ -872,7 +894,8 @@ class ReuseIndex {
       }
     }
     if (total == 0) return const {};
-    // Normalized log-IDF centered around ~1.0 so rare tokens upweight and boilerplate downweights.
+    // Normalized inverse token-frequency rarity, not document-frequency IDF.
+    // Preserve the scoring formula for reproducible legacy rankings.
     final denom = math.log(total + 1.0);
     return {
       for (final e in tf.entries)

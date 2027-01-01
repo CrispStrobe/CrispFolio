@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:math' as math;
 
 import 'fold.dart';
+import 'lexical_exclusions.dart';
 import 'pack.dart';
 import 'term_concordance.dart';
 import 'text_reuse.dart';
@@ -52,6 +53,8 @@ class TesseraeConfig {
   const TesseraeConfig({
     this.minSharedTerms = 2,
     this.stopwordCount = 10,
+    this.excludeTerms = const [],
+    this.maxSourceDfRatio,
     this.soundWeight = 0.15,
     this.useConceptBridge = true,
     this.maxResults = 100,
@@ -63,12 +66,29 @@ class TesseraeConfig {
   /// Top-N most frequent corpus terms excluded as stopwords (clamped for small corpora).
   final int stopwordCount;
 
+  /// Explicit lexical anchors to exclude, folded with the shared language convention.
+  final List<String> excludeTerms;
+
+  /// Maximum fraction of source passages containing an eligible lexical anchor.
+  /// Null disables this source-only document-frequency filter.
+  final double? maxSourceDfRatio;
+
   /// Weight of phonetic character-trigram echo bonus (`0` disables).
   final double soundWeight;
 
   /// Whether to bridge synonymous / cross-lingual terms via [pilotPhilosophicalTerms].
   final bool useConceptBridge;
   final int maxResults;
+
+  Map<String, Object?> toJson() => {
+    'min_shared_terms': minSharedTerms,
+    'stopword_count': stopwordCount,
+    'exclude_terms': excludeTerms,
+    'max_source_df_ratio': maxSourceDfRatio,
+    'sound_weight': soundWeight,
+    'use_concept_bridge': useConceptBridge,
+    'max_results': maxResults,
+  };
 }
 
 /// One scored Tesserae v5 literary allusion with rare-word and concept provenance.
@@ -159,7 +179,19 @@ List<TesseraeMatch> scanTesseraeAllusions(
   Pack source,
   Pack target, {
   TesseraeConfig config = const TesseraeConfig(),
+  void Function(Map<String, Object?>)? onAnchorSelection,
 }) {
+  if (config.minSharedTerms < 2 || config.stopwordCount < 0 || config.maxResults < 0) {
+    throw const FormatException('Tesserae requires at least two shared terms and non-negative limits');
+  }
+  final maxDf = config.maxSourceDfRatio;
+  if (maxDf != null && (!maxDf.isFinite || maxDf <= 0 || maxDf > 1)) {
+    throw const FormatException('Tesserae source document-frequency ratio must be in (0, 1]');
+  }
+  final explicit = LexicalExclusions.forLanguages(
+    parseLexicalExclusionTerms(config.excludeTerms.join(',')),
+    [source.info.language, target.info.language],
+  );
   if (source.tokenCount == 0 || target.tokenCount == 0) return const [];
   final srcKeys = _packTermKeys(source);
   final tgtKeys = _packTermKeys(target);
@@ -187,11 +219,44 @@ List<TesseraeMatch> scanTesseraeAllusions(
   // Build automatic stoplist capped at <= 20% of unique vocabulary so small
   // test passages retain their rare terms.
   final stopCap = math.min(config.stopwordCount, combinedFreq.length ~/ 5);
-  final sortedCombined = combinedFreq.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
-  final stopwords = {
+  final sortedCombined = combinedFreq.entries.toList()..sort((a, b) {
+    final c = b.value.compareTo(a.value);
+    return c != 0 ? c : a.key.compareTo(b.key);
+  });
+  final legacyStopwords = {
     for (final e in sortedCombined.take(stopCap))
       if (e.value >= 3) e.key,
   };
+  final explicitStopwords = {
+    for (final k in combinedFreq.keys)
+      if (explicit.matches(k)) k,
+  };
+  final sourceDfStopwords = <String>{};
+  if (maxDf != null && source.passageCount > 0) {
+    final df = <String, int>{};
+    for (var p = 0; p < source.passageCount; p++) {
+      final keys = srcKeys.sublist(source.start(p), source.end(p)).toSet();
+      for (final k in keys) {
+        if (k.length >= 2) df.update(k, (n) => n + 1, ifAbsent: () => 1);
+      }
+    }
+    for (final e in df.entries) {
+      if (e.value / source.passageCount > maxDf) sourceDfStopwords.add(e.key);
+    }
+  }
+  final stopwords = {...legacyStopwords, ...explicitStopwords, ...sourceDfStopwords};
+  if (onAnchorSelection != null) {
+    onAnchorSelection({
+      'policy': config.toJson(),
+      'source_passages': source.passageCount,
+      'source_tokens_for_rarity': srcTot,
+      'target_tokens_for_rarity': tgtTot,
+      'legacy_excluded': legacyStopwords.toList()..sort(),
+      'explicit_excluded': explicitStopwords.toList()..sort(),
+      'source_df_excluded': sourceDfStopwords.toList()..sort(),
+      'effective_excluded': stopwords.toList()..sort(),
+    });
+  }
 
   final conceptMap = config.useConceptBridge ? _conceptIndex() : const <String, List<String>>{};
 

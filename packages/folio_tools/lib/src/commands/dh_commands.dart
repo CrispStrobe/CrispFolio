@@ -588,7 +588,10 @@ const _reuseCommand = Command(
     Param('against', 'Optional target text IDs to scan against (default: all-pairs across text)'),
     Param('directed', 'yes: retain both pair directions for ranking evaluation', fallback: 'no'),
     Param('ranking', 'yes: include a digest-pinned saved ranking in JSON', fallback: 'no'),
-    Param('mode', 'verbatim, allusion, paraphrase, hybrid, or all', fallback: 'hybrid'),
+    Param('mode', 'verbatim, allusion, tesserae, paraphrase, hybrid, or all', fallback: 'hybrid'),
+    Param('tesserae_stopword_count', 'Tesserae legacy top-frequency exclusions; zero disables', type: 'integer', fallback: 10),
+    Param('tesserae_exclude_terms', 'Optional comma-separated Tesserae lexical anchors to exclude'),
+    Param('tesserae_max_source_df_ratio', 'Optional maximum source-passage incidence fraction in (0,1]'),
     Param('feature', 'auto, char, surface, spelling, lemma, or domain', fallback: 'auto'),
     Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
     Param(
@@ -667,6 +670,18 @@ Future<Json> _reuse(Library library, Json a) async {
       'Unknown feature "${a['feature']}": use auto, char, surface, spelling, lemma, or domain',
     );
   }
+  final tesseraeStops = a['tesserae_stopword_count'] as int;
+  final tesseraeExclusions = _lexicalExcludeTerms({'exclude_terms': a['tesserae_exclude_terms']});
+  final rawTesseraeDf = a['tesserae_max_source_df_ratio'] as String?;
+  final tesseraeDf = rawTesseraeDf == null ? null : double.tryParse(rawTesseraeDf);
+  if (rawTesseraeDf != null &&
+      (tesseraeDf == null || !tesseraeDf.isFinite || tesseraeDf <= 0 || tesseraeDf > 1)) {
+    throw UserError('tesserae_max_source_df_ratio must be in (0, 1]');
+  }
+  if (mode != ReuseMode.tesserae &&
+      (tesseraeStops != 10 || tesseraeExclusions.isNotEmpty || tesseraeDf != null)) {
+    throw UserError('Tesserae anchor settings require mode=tesserae');
+  }
   final minTokens = a['min_tokens'] as int;
   final limit = a['limit'] as int;
   if (limit > 200) throw UserError('At most 200 matches');
@@ -713,6 +728,9 @@ Future<Json> _reuse(Library library, Json a) async {
     minCosine: minCosine,
     commonSourceIds: commonSourceIds,
     directed: a['directed'] == 'yes',
+    tesseraeStopwordCount: tesseraeStops,
+    tesseraeExcludeTerms: tesseraeExclusions,
+    tesseraeMaxSourceDfRatio: tesseraeDf,
   );
 
   final combined = <ReuseMatch>[];

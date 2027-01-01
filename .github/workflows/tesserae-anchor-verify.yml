@@ -1,0 +1,32 @@
+name: Tesserae anchor targeted verification (temporary)
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/tesserae-anchor-verify.yml'
+      - 'packages/folio_core/lib/src/reuse_eval.dart'
+      - 'packages/folio_core/lib/src/text_reuse.dart'
+      - 'packages/folio_core/test/tesserae_anchor_selection_test.dart'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: dart format packages/folio_core/lib/src/reuse_eval.dart packages/folio_core/lib/src/text_reuse.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_core/test/tesserae_anchor_selection_test.dart tool/study18_anchor_ablation.dart
+      - run: |
+          mkdir -p tesserae-anchor-format
+          cp --parents packages/folio_core/lib/src/reuse_eval.dart packages/folio_core/lib/src/text_reuse.dart packages/folio_tools/lib/src/commands/dh_commands.dart packages/folio_core/test/tesserae_anchor_selection_test.dart tool/study18_anchor_ablation.dart tesserae-anchor-format/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: tesserae-anchor-format
+          path: tesserae-anchor-format/
+      - run: dart test packages/folio_core/test/tesserae_anchor_selection_test.dart
+      - run: PYTHONPATH=tool python -m unittest tool/test_study18_anchor_ablation.py
