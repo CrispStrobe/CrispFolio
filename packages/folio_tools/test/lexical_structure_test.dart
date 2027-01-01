@@ -460,4 +460,61 @@ void main() {
       );
     },
   );
+
+  test(
+    'TEI dictionary importer preserves FreeDict <cit type="trans">, TEI Lex-0 POS, <etym>/<note>, and OCR needs_review provisional status',
+    () async {
+      const teiXml = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="fd1">
+          <form><orth xml:lang="de">Haus</orth></form>
+          <gramGrp><gram type="pos">Substantiv</gram></gramGrp>
+          <etym>OHG hūs</etym>
+          <note type="review">needs_review</note>
+          <note type="source">Column OCR p. 42</note>
+          <sense n="1">
+            <cit type="trans"><quote>house</quote><quote>home</quote></cit>
+            <cit type="example"><quote>ein großes Haus</quote></cit>
+          </sense>
+          <sense n="2">
+            <cit type="translation"><quote>dynasty</quote></cit>
+          </sense>
+        </entry>
+      </body></text></TEI>''';
+      final pack = Pack.open(
+        importTeiDictionary(teiXml, _info('freedict-ocr-test', 'de', 'lexicon')).pack.build(),
+      );
+      final rec = lexicalEntryRecord(pack, 0);
+      expect(rec.structure, 'explicit');
+      expect(rec.partOfSpeech, 'Substantiv');
+      expect(rec.provisional, isTrue);
+      expect(rec.senses, hasLength(2));
+      expect(rec.senses.first.definition, 'house, home');
+      expect(rec.senses.first.examples, ['ein großes Haus']);
+      expect(rec.senses.first.provisional, isTrue);
+      expect(rec.senses.last.definition, 'dynasty');
+      expect(rec.senses.last.examples, isEmpty);
+      expect(rec.notes, containsAll(['OHG hūs', 'Column OCR p. 42']));
+
+      final lib = MemoryLibrary([pack]);
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+      // German 'Substantiv' matches normalized --pos noun.
+      expect(
+        (await searchLemmas(lib, {
+          'query': 'Haus',
+          'dictionary': 'freedict-ocr-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+      expect(
+        (await searchSenses(lib, {
+          'query': 'dynasty',
+          'dictionary': 'freedict-ocr-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+    },
+  );
 }
