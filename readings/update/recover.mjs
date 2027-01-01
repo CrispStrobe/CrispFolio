@@ -15,9 +15,29 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
   }
 
   const versionUrl = new URL('version.json', root);
-  const response = await browser.fetch(versionUrl.href, {cache: 'no-store'});
+  const published = new URL(versionUrl);
+  // A Pages edge can keep the bare version.json after a deployment, even
+  // when the browser bypasses its own cache.
+  published.searchParams.set('t', Date.now());
+  const response = await browser.fetch(published.href, {cache: 'no-store'});
   if (!response.ok) throw Error('Cannot check the published version');
   const version = await response.json();
+  if (!version.commit || !version.gitHash || !version.version) throw Error('Incomplete reader version');
+
+  async function checkCache(script) {
+    const query = script && new URL(script).search;
+    const suffix = query?.startsWith('?reset=') ? '|' + query : query === '?reload=1' ? '|fresh' : '';
+    const dataset = version.datasetRevision ? '-' + version.datasetRevision : '';
+    const key = version.cacheVersion || version.version + '-' + version.gitHash + dataset;
+    const cacheName = 'crispfolio-' + root.href + '|' + key + suffix;
+    const installed = await caches.match(versionUrl.href, {cacheName});
+    const cached = await installed?.json();
+    if (cached?.commit !== version.commit || cached.buildUtc !== version.buildUtc ||
+        cached.datasetRevision !== version.datasetRevision) {
+      throw Error('The active reader does not match the published version');
+    }
+  }
+
   const helper = new URL('standby.js', location.href);
   if (!reset && workers.controller && workers.controller.scriptURL !== helper.href) {
     await workers.register(helper.href, {scope: new URL('./', helper).href, updateViaCache: 'none'});
@@ -34,7 +54,12 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
     while (reader.installing || reader.waiting || reader.active?.state === 'activating') {
       if (script) {
         if (Date.now() > deadline) throw Error('Reset timed out');
-        if (reader.waiting?.scriptURL === script.href) reader.waiting.postMessage(script.search);
+        const candidate = reader.waiting;
+        if (candidate?.scriptURL === script.href) {
+          // A stale CDN worker must not be forced over the working reader.
+          await checkCache(candidate.scriptURL);
+          if (candidate === reader.waiting) candidate.postMessage(script.search);
+        }
         report('installing');
       } else {
         report(reader.waiting ? 'waiting' : 'installing');
@@ -63,16 +88,7 @@ export async function recover(browser, report, pause = ms => new Promise(done =>
     if (!reader.installing) await reader.update();
     await waitForActivation();
   }
-  const query = reader.active?.scriptURL && new URL(reader.active.scriptURL).search;
-  const suffix = query?.startsWith('?reset=') ? '|' + query : query === '?reload=1' ? '|fresh' : '';
-  // Match the cache key stamped by build_web.sh, including catalogue-only updates.
-  const dataset = version.datasetRevision ? '-' + version.datasetRevision : '';
-  const cacheName = 'crispfolio-' + root.href + '|' + version.version + '-' + version.gitHash + dataset + suffix;
-  const installed = await caches.match(versionUrl.href, {cacheName});
-  const cached = await installed?.json();
-  if (reader.active?.state !== 'activated' || !version.commit || cached?.commit !== version.commit ||
-      cached.buildUtc !== version.buildUtc || cached.datasetRevision !== version.datasetRevision) {
-    throw Error('The active reader does not match the published version');
-  }
+  if (reader.active?.state !== 'activated') throw Error('Reader did not activate');
+  await checkCache(reader.active.scriptURL);
   location.replace(target.href);
 }

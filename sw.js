@@ -1,5 +1,5 @@
 // tool/web_startup.py fills in the revision and the shell assets at build time.
-const CACHE_VERSION = '0.3.0+3-8c874e0d2-58147759e0502472386027d9bbbe11a43dbcd4b0';
+const CACHE_VERSION = '0.3.0+3-f83162b21-4e0b85b10c8f7a31e34f066be07c2f23c4f15034-2027-01-01T19:15:50Z';
 const SCOPE = self.registration.scope;
 const SCOPE_PATH_LEN = new URL(SCOPE).pathname.length;
 const PREFIX = 'crispfolio-' + SCOPE + '|';
@@ -9,7 +9,7 @@ const RELOAD = self.location?.search;
 const RESET = /^\?reset=\d+-\d+$/.test(RELOAD);
 const HARD_RELOAD = RESET || RELOAD === '?reload=1' || RELOAD === '?reload=0';
 const CACHE_NAME = PREFIX + CACHE_VERSION + (RESET ? '|' + RELOAD : RELOAD === '?reload=1' ? '|fresh' : '');
-const INTEGRITY = {"./index.html": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM=", "./version.json": "sha256-veCzf/aw/1mEG/YNcOKO0zwEn5rwhOiJVkJ5thJhrf4=", "./flutter_bootstrap.js": "sha256-dlEtQZArN/CtGNsm9aghpqHovc6aCWKRD0egqJvBPzU=", "./main.dart.mjs": "sha256-g0wDF1eN4tNkyHCwY/NZGPqfmmaHzSRBQpe5aC6vjyE=", "./assets/ui-de.json": "sha256-tb7TrgIIfUHD+Q1qPdPTWorOVu/2vauTFCEn7VP5c88=", "./assets/ui-fr.json": "sha256-+L26QIJKayw62KWOJULsOvedmuBlHFNDEWxrlVkr/KA=", "./": "sha256-MRTinv4yjpEHy2mY+Ib95XbxJB1vjCddK2h2Msg/QoM="};
+const INTEGRITY = {"./index.html": "sha256-qIV9CRFmMGlJ7yzf9ekV2ANn1G33QJcYPuMTkKPYF7E=", "./version.json": "sha256-NF/Tm8ZrXyAF6gveaYRr0WguBKfk1KAHuNF7DDSkgUY=", "./flutter_bootstrap.js": "sha256-u3itWD2gkBhP0r8VR4Jvc7Vx/4pqRH83kMCt/ajkrr4=", "./main.dart.mjs": "sha256-vFcpT/4mtIbRlq8EruRF8z3++M2z3bJ6zEIH7uk8NCQ=", "./main.dart.js": "sha256-EaPPG5S4v9e6zJw+jB2iU3pLoenvAZaXJq7NwXqrY7U=", "./main.dart.wasm": "sha256-56zp5CfwTHf+rhswuJAQybJ/cnue64TTI6y6LVayx9Y=", "./worker_bootstrap.js": "sha256-6BTtXJgDjwUD6glhX4SIHcgakpinpA+y06s8CThVqBY=", "./worker.js": "sha256-8vugE9QdMemJqrQVhT5yr9K0EzNNF1n129KJKiNAWgc=", "./worker.wasm": "sha256-5gyshFRFQf3PCvHwZn3z4UasrcScCKqW7eikFzanP3E=", "./worker.mjs": "sha256-ZDBP7+iG0CJs2JfpKbFfsn/7z3zn54nNDljq6TPmKVg=", "./worker.support.js": "sha256-KC2YqPn8QYmQG2DlyrFjoBE22HdlbdmqSllNPQ310q4=", "./assets/ui-de.json": "sha256-psxIe00Epq1K5bFNLjVSRTmtyJf6iIAapRBSsadPTdg=", "./assets/ui-fr.json": "sha256-lrQgNY8COfSMTI5M0blZp2ku9bpdHbmQzCD4H9CDQaY=", "./": "sha256-qIV9CRFmMGlJ7yzf9ekV2ANn1G33QJcYPuMTkKPYF7E="};
 const PRECACHE_URLS = [
   "./",
   "./assets/AssetManifest.bin",
@@ -111,17 +111,22 @@ self.addEventListener('install', event => {
     const cache = await openCache();
     // Keep the last working shell if this deployment is incomplete. Limit
     // concurrent requests on a slow link. Optional resources load on demand.
-    const queue = PRECACHE_URLS.slice();
+    // Fetch the large, integrity-checked executables one at a time so the
+    // browser need only buffer one for verification. Revalidate on normal
+    // upgrades, bypass HTTP cache entirely on a manual refresh.
+    const large = /^\.\/(main\.dart|worker)\.(js|wasm)$/;
+    const queue = PRECACHE_URLS.filter(path => !large.test(path));
+    const executables = PRECACHE_URLS.filter(path => large.test(path));
     let failure;
-    async function fill() {
-      while (queue.length && !failure) {
-        const path = queue.shift();
+    async function fill(paths) {
+      while (paths.length && !failure) {
+        const path = paths.shift();
         try {
           // Fetch the small entry points afresh. A mixed deployment must
           // fail installation even when the stale response has status 200.
           // Larger assets can still reuse their HTTP cache body after a 304.
           const integrity = INTEGRITY[path];
-          const cacheMode = integrity || HARD_RELOAD ? 'reload' : 'no-cache';
+          const cacheMode = HARD_RELOAD || (integrity && !large.test(path)) ? 'reload' : 'no-cache';
           await cache.add(new Request(path, {cache: cacheMode, integrity}));
         } catch (error) {
           failure = error;
@@ -129,7 +134,7 @@ self.addEventListener('install', event => {
       }
     }
     // Finish any outstanding writes before reclaiming a failed installation.
-    await Promise.all([fill(), fill(), fill()]);
+    await Promise.all([fill(queue), fill(queue), fill(executables)]);
     if (failure) {
       if (!existing) {
         cachePromise = undefined;
@@ -142,15 +147,22 @@ self.addEventListener('install', event => {
   // modules. Switch versions together once those tabs have closed.
 });
 
-// Only the explicit recovery window can promote its verified waiting worker.
-// Subsequent automatic checks of the same script still wait for open readers.
-if (RESET) {
-  self.addEventListener('message', event => {
-    if (event.data === RELOAD && event.source?.url.startsWith(SCOPE + 'readings/update/')) {
-      event.waitUntil(self.skipWaiting());
-    }
-  });
-}
+self.addEventListener('message', event => {
+  const client = event.source;
+  if (!client?.url?.startsWith(SCOPE)) return;
+  if (event.data === 'crispfolio-build') {
+    // Read the installed version, never the network-first public manifest.
+    event.waitUntil((async () => {
+      const response = await (await openCache()).match('./version.json');
+      if (!response) return;
+      const {commit, datasetRevision, buildUtc} = await response.json();
+      client.postMessage({type: 'crispfolio-build', build: [commit, datasetRevision, buildUtc].join('|')});
+    })());
+  } else if (RESET && event.data === RELOAD && client.url.startsWith(SCOPE + 'readings/update/')) {
+    // Only the explicit recovery window can promote its verified waiting worker.
+    event.waitUntil(self.skipWaiting());
+  }
+});
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
