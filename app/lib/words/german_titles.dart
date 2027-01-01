@@ -27,6 +27,9 @@ const germanTitles = {
         'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
   },
   'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Guide for the Perplexed': 'Führer der Unschlüssigen',
+  'دلالة الحائرين · Arabic-script machine draft from Munk':
+      'دلالة الحائرين · Arabische Schriftfassung nach Munk (maschineller Entwurf)',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
       'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',

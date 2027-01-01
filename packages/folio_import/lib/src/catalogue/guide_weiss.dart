@@ -10,7 +10,7 @@ final _guideArabicDraft = CatalogueEntry(
   1.39,
   () => PackInfo(
     id: 'guide-arabic-munk-draft',
-    title: 'Guide for the Perplexed (Arabic-script draft)',
+    title: 'Guide for the Perplexed',
     language: 'ar',
     author: 'Moses Maimonides',
     edition: 'دلالة الحائرين · Arabic-script machine draft from Munk',
@@ -28,7 +28,7 @@ final _guideArabicDraft = CatalogueEntry(
   (info, load) async {
     final bytes = await load.bytes(Uri.parse(_guideDraftSource));
     if (sha256.convert(bytes).toString() != _guideDraftDigest) {
-      throw const FormatException('The Arabic-script Guide does not match the published draft');
+      throw FormatException('Edition differs from the verified copy of ${info.title}');
     }
     return importTei(utf8.decode(bytes), info, paragraphs: true);
   },

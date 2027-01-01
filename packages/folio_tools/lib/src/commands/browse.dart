@@ -103,9 +103,7 @@ Future<Json> _findEditions(Library library, Json a) async {
   );
   if (editionId == null) return listed;
   final docs = library is StandoffAlignmentLibrary
-      ? await (library as StandoffAlignmentLibrary).standoffAlignmentStore.listAlignments(
-          editionId: editionId,
-        )
+      ? await library.standoffAlignmentStore.listAlignments(editionId: editionId)
       : const <AlignmentExchangeDocument>[];
   final visible = {
     editionId,
