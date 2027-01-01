@@ -1461,7 +1461,7 @@ class _ReaderState extends State<_Reader> {
       final id = latinReadingId(source);
       if (!shelf.has(id)) {
         messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
-        final bytes = await compute(buildLatinReading, source);
+        final bytes = await compute(latinReadingFromBytes, source.bytes);
         if (!mounted || !identical(source, _pack)) return;
         if (!shelf.has(id)) await shelf.add(bytes);
       }
