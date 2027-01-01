@@ -2104,13 +2104,30 @@ void main() {
       call('align', {'text': 'la', 'translation': 'de', 'morphology': 'unknown'}),
       throwsA(isA<UserError>()),
     );
+    for (final option in ['model', 'semantic']) {
+      await expectLater(
+        call('align', {
+          'text': 'la',
+          'translation': 'de',
+          'morphology': 'latin-german',
+          option: 'explicit',
+        }),
+        throwsA(
+          isA<UserError>().having((e) => e.message, 'message', contains('Offline morphology')),
+        ),
+      );
+    }
     final normalized = await call('align', {
+      'model': 'none',
+      'semantic': 'none',
       'text': 'la',
       'translation': 'de',
       'morphology': 'latin-german',
     });
     expect(normalized['morphology'], 'latin-german');
     expect(normalized['linked'], 8);
+    expect(normalized.containsKey('model'), isFalse);
+    expect(normalized.containsKey('semantic'), isFalse);
     expect(showInterlinear(await call('interlinear', place)), contains('= Mensch sprach'));
   });
 

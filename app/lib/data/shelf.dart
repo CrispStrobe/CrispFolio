@@ -26,7 +26,6 @@ import 'sessions.dart';
 import 'shelf_notifiers.dart';
 import 'local_scans.dart';
 import 'storage.dart';
-import 'word_alignment.dart';
 import 'study_preset.dart';
 
 ({ParallelSuggestions result, Uint8List? replacement}) _comparePacks(

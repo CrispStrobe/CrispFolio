@@ -10,6 +10,9 @@ import 'library.dart';
 import 'link_models.dart';
 import 'models.dart';
 
+bool supportsMorphology(String a, String b) =>
+    {familyOf(a), familyOf(b)}.containsAll({'latin', 'german'});
+
 /// Fingerprint both complete inputs (including segmentation and any helper
 /// editions). Never reuse an inference whose model revision is unknown.
 String? alignmentFingerprint(
