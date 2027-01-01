@@ -1120,10 +1120,63 @@ CollocationNetwork collocationNetwork(
 
 double _round4(double v) => v.isFinite ? double.parse(v.toStringAsFixed(4)) : 0.0;
 
-/// Ranking criterion for [corpusKeyness].
-enum KeynessSort { logLikelihood, logRatio, percentDiff }
+/// Linguistic feature unit for keyness and Document-Feature Matrix extraction (DH-35/36).
+enum FeatureUnit { auto, lemma, word, pos, morph, deprel, bigram, trigram }
 
-/// One keyword / specificity entry comparing a target subcorpus to a reference.
+/// Extracts an ordered stream of feature strings from [tokens] in [pack]
+/// according to [unit].
+List<String> extractFeatureStream(Pack pack, List<int> tokens, FeatureUnit unit, {bool? lemmas}) {
+  if (tokens.isEmpty) return const [];
+  final effective = unit == FeatureUnit.auto
+      ? ((lemmas ?? pack.layerNames.contains('lemma~')) ? FeatureUnit.lemma : FeatureUnit.word)
+      : unit;
+
+  Layer? primaryLayer() => switch (effective) {
+    FeatureUnit.lemma => pack.layer('lemma~') ?? pack.layer('form'),
+    FeatureUnit.word || FeatureUnit.auto => pack.layer('word') ?? pack.layer('form'),
+    FeatureUnit.pos => pack.layer('pos') ?? pack.layer('upos'),
+    FeatureUnit.morph => pack.layer('morph') ?? pack.layer('feats'),
+    FeatureUnit.deprel => pack.layer('relation') ?? pack.layer('deprel'),
+    FeatureUnit.bigram || FeatureUnit.trigram =>
+      (lemmas ?? pack.layerNames.contains('lemma~'))
+          ? (pack.layer('lemma~') ?? pack.layer('form'))
+          : (pack.layer('word') ?? pack.layer('form')),
+  };
+
+  final layer = primaryLayer();
+  if (layer == null) return const [];
+
+  if (effective == FeatureUnit.morph) {
+    final out = <String>[];
+    for (final t in tokens) {
+      final raw = layer.value(t).trim();
+      if (raw.isEmpty || raw == '_') continue;
+      for (final part in raw.split('|')) {
+        final p = part.trim();
+        if (p.isNotEmpty) out.add(p);
+      }
+    }
+    return out;
+  }
+
+  final base = <String>[
+    for (final t in tokens)
+      if (layer.value(t).trim().isNotEmpty) layer.value(t).trim(),
+  ];
+  if (effective == FeatureUnit.bigram || effective == FeatureUnit.trigram) {
+    final n = effective == FeatureUnit.bigram ? 2 : 3;
+    if (base.length < n) return const [];
+    return [for (var i = 0; i <= base.length - n; i++) base.sublist(i, i + n).join(' ')];
+  }
+  return base;
+}
+
+/// Ranking criterion for [corpusKeyness].
+enum KeynessSort { logLikelihood, logRatio, percentDiff, welchT }
+
+/// One keyword / specificity entry comparing a target subcorpus to a reference,
+/// pairing corpus-level significance ($G^2$, BIC) and effect size (Log Ratio, %DIFF)
+/// with document-level dispersion (Range %, Gries's $DP$, and Welch's $t$-test) (DH-36).
 typedef KeynessItem = ({
   String term,
   int targetCount,
@@ -1134,6 +1187,11 @@ typedef KeynessItem = ({
   double logRatio,
   double percentDiff,
   double bic,
+  double targetRangePct,
+  double referenceRangePct,
+  double griesDp,
+  double welchT,
+  double welchP,
 });
 
 /// Full keyness / specificity comparison result between two subcorpora.
@@ -1145,6 +1203,9 @@ class KeynessResult {
     required this.referenceTokens,
     required this.sortBy,
     required this.items,
+    this.unit = FeatureUnit.auto,
+    this.targetSegments = 0,
+    this.referenceSegments = 0,
   });
 
   final String targetName;
@@ -1153,6 +1214,9 @@ class KeynessResult {
   final int referenceTokens;
   final KeynessSort sortBy;
   final List<KeynessItem> items;
+  final FeatureUnit unit;
+  final int targetSegments;
+  final int referenceSegments;
 
   /// Positive keywords (over-represented in target relative to reference).
   List<KeynessItem> get positive => [
@@ -1171,6 +1235,9 @@ class KeynessResult {
     'reference': referenceName,
     'target_tokens': targetTokens,
     'reference_tokens': referenceTokens,
+    'target_segments': targetSegments,
+    'reference_segments': referenceSegments,
+    'unit': unit.name,
     'sort': sortBy.name,
     'items': [
       for (final i in items)
@@ -1184,48 +1251,78 @@ class KeynessResult {
           'log_ratio': _round4(i.logRatio),
           'percent_diff': _round4(i.percentDiff),
           'bic': _round4(i.bic),
+          'target_range_pct': _round4(i.targetRangePct),
+          'reference_range_pct': _round4(i.referenceRangePct),
+          'gries_dp': _round4(i.griesDp),
+          'welch_t': _round4(i.welchT),
+          'welch_p': _round4(i.welchP),
         },
     ],
   };
 }
 
-/// Computes AntConc-style **Keyness** and TXM-style **Specificities** between
-/// [target] and [reference] subcorpora using signed Dunning Log-Likelihood ($G^2$),
-/// Hardie's Log Ratio ($\log_2(f_1 / f_2)$), %DIFF, and BIC ($G^2 - \ln N$).
-///
-/// Positive `logLikelihood` means over-represented in [target]; negative means
-/// under-represented relative to [reference].
+/// Computes AntConc / `#LancsBox` / R `quanteda`-style **dispersion-aware Keyness**
+/// between [target] and [reference] subcorpora using signed Dunning Log-Likelihood ($G^2$),
+/// Hardie's Log Ratio ($\log_2(f_1 / f_2)$), %DIFF, BIC, document/segment range %,
+/// Gries's $DP$, and document-level Welch's $t$-test across any [FeatureUnit] (DH-36).
 KeynessResult corpusKeyness(
   Subcorpus target,
   Subcorpus reference, {
   bool? lemmas,
+  FeatureUnit unit = FeatureUnit.auto,
   int minTargetCount = 1,
   int minTotalCount = 2,
   bool includeNegative = true,
   KeynessSort sortBy = KeynessSort.logLikelihood,
   int limit = 50,
 }) {
-  (Map<String, int>, int) countSubcorpus(Subcorpus sc) {
-    final counts = <String, int>{};
-    var total = 0;
-    for (final slice in sc.slices) {
-      final pack = slice.pack;
-      final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
-      final layer = useLemmas
-          ? (pack.layer('lemma~') ?? pack.layer('form')!)
-          : (pack.layer('word') ?? pack.layer('form')!);
-      for (final t in slice.tokens()) {
-        final w = layer.value(t).trim();
-        if (w.isEmpty) continue;
-        counts[w] = (counts[w] ?? 0) + 1;
-        total++;
+  // Split a subcorpus into document/part segments so dispersion & Welch's t work
+  // both for multi-text subcorpora and single-text comparisons.
+  List<List<String>> segmentFeatures(Subcorpus sc) {
+    final segs = <List<String>>[];
+    if (sc.slices.length >= 2) {
+      for (final slice in sc.slices) {
+        final feats = extractFeatureStream(slice.pack, slice.tokens(), unit, lemmas: lemmas);
+        if (feats.isNotEmpty) segs.add(feats);
       }
+      return segs;
     }
-    return (counts, total);
+    if (sc.slices.isEmpty) return const [];
+    final slice = sc.slices.single;
+    final feats = extractFeatureStream(slice.pack, slice.tokens(), unit, lemmas: lemmas);
+    if (feats.isEmpty) return const [];
+    final k = math.min(10, math.max(1, feats.length ~/ 25));
+    if (k <= 1) return [feats];
+    final step = (feats.length / k).ceil();
+    for (var i = 0; i < feats.length; i += step) {
+      segs.add(feats.sublist(i, math.min(feats.length, i + step)));
+    }
+    return segs;
   }
 
-  final (targetCounts, n1) = countSubcorpus(target);
-  final (refCounts, n2) = countSubcorpus(reference);
+  ({Map<String, int> totals, int totalTokens, List<Map<String, int>> segMaps, List<int> segLens})
+  tally(List<List<String>> segs) {
+    final totals = <String, int>{};
+    final segMaps = <Map<String, int>>[];
+    final segLens = <int>[];
+    var total = 0;
+    for (final s in segs) {
+      final m = <String, int>{};
+      for (final w in s) {
+        m[w] = (m[w] ?? 0) + 1;
+        totals[w] = (totals[w] ?? 0) + 1;
+        total++;
+      }
+      segMaps.add(m);
+      segLens.add(s.length);
+    }
+    return (totals: totals, totalTokens: total, segMaps: segMaps, segLens: segLens);
+  }
+
+  final tStats = tally(segmentFeatures(target));
+  final rStats = tally(segmentFeatures(reference));
+  final n1 = tStats.totalTokens;
+  final n2 = rStats.totalTokens;
   if (n1 == 0 || n2 == 0) {
     return KeynessResult(
       targetName: target.name,
@@ -1234,16 +1331,21 @@ KeynessResult corpusKeyness(
       referenceTokens: n2,
       sortBy: sortBy,
       items: const [],
+      unit: unit,
+      targetSegments: tStats.segMaps.length,
+      referenceSegments: rStats.segMaps.length,
     );
   }
 
   final totalN = n1 + n2;
-  final vocab = <String>{...targetCounts.keys, if (includeNegative) ...refCounts.keys};
+  final vocab = <String>{...tStats.totals.keys, if (includeNegative) ...rStats.totals.keys};
   final items = <KeynessItem>[];
+  final tSegCount = tStats.segMaps.length;
+  final rSegCount = rStats.segMaps.length;
 
   for (final term in vocab) {
-    final a = targetCounts[term] ?? 0;
-    final b = refCounts[term] ?? 0;
+    final a = tStats.totals[term] ?? 0;
+    final b = rStats.totals[term] ?? 0;
     if (a + b < minTotalCount) continue;
     if (!includeNegative && a < minTargetCount) continue;
     if (includeNegative && a < minTargetCount && b < minTargetCount) continue;
@@ -1270,6 +1372,35 @@ KeynessResult corpusKeyness(
     final pctDiff = ((norm1 - norm2) / denom) * 100.0;
     final bic = g2Raw - math.log(totalN);
 
+    // Document/segment range % and Gries's DP across target segments.
+    var tPresent = 0;
+    var dpSum = 0.0;
+    final tPer10kSeries = <double>[];
+    for (var i = 0; i < tSegCount; i++) {
+      final c = tStats.segMaps[i][term] ?? 0;
+      if (c > 0) tPresent++;
+      final segN = tStats.segLens[i];
+      tPer10kSeries.add(segN > 0 ? (c / segN) * 10000.0 : 0.0);
+      if (a > 0 && segN > 0) {
+        final obsShare = c / a;
+        final expShare = segN / n1;
+        dpSum += (obsShare - expShare).abs();
+      }
+    }
+    var rPresent = 0;
+    final rPer10kSeries = <double>[];
+    for (var i = 0; i < rSegCount; i++) {
+      final c = rStats.segMaps[i][term] ?? 0;
+      if (c > 0) rPresent++;
+      final segN = rStats.segLens[i];
+      rPer10kSeries.add(segN > 0 ? (c / segN) * 10000.0 : 0.0);
+    }
+
+    final tRange = tSegCount > 0 ? (tPresent / tSegCount) * 100.0 : 0.0;
+    final rRange = rSegCount > 0 ? (rPresent / rSegCount) * 100.0 : 0.0;
+    final griesDp = a > 0 ? (0.5 * dpSum).clamp(0.0, 1.0) : 1.0;
+    final welch = welchTTest(tPer10kSeries, rPer10kSeries);
+
     items.add((
       term: term,
       targetCount: a,
@@ -1280,6 +1411,11 @@ KeynessResult corpusKeyness(
       logRatio: logRatio,
       percentDiff: pctDiff,
       bic: bic,
+      targetRangePct: tRange,
+      referenceRangePct: rRange,
+      griesDp: griesDp,
+      welchT: welch.tStat,
+      welchP: welch.pValue,
     ));
   }
 
@@ -1288,6 +1424,7 @@ KeynessResult corpusKeyness(
       KeynessSort.logLikelihood => y.logLikelihood.abs().compareTo(x.logLikelihood.abs()),
       KeynessSort.logRatio => y.logRatio.abs().compareTo(x.logRatio.abs()),
       KeynessSort.percentDiff => y.percentDiff.abs().compareTo(x.percentDiff.abs()),
+      KeynessSort.welchT => y.welchT.abs().compareTo(x.welchT.abs()),
     };
     return c != 0 ? c : x.term.compareTo(y.term);
   });
@@ -1299,6 +1436,9 @@ KeynessResult corpusKeyness(
     referenceTokens: n2,
     sortBy: sortBy,
     items: limit > 0 && items.length > limit ? items.sublist(0, limit) : items,
+    unit: unit,
+    targetSegments: tSegCount,
+    referenceSegments: rSegCount,
   );
 }
 
@@ -2740,4 +2880,622 @@ VocabGrowthResult vocabularyGrowth(Subcorpus subcorpus, {int steps = 20, bool? l
   if (den <= 1e-12) return (slope: 0.0, intercept: meanY);
   final slope = num / den;
   return (slope: slope, intercept: meanY - slope * meanX);
+}
+
+// ---------------------------------------------------------------------------
+// Statistical Hypothesis Tests (DH-36)
+// ---------------------------------------------------------------------------
+
+/// Result of a two-sample Welch's unequal-variance $t$-test.
+typedef WelchTResult = ({double tStat, double df, double pValue, double meanA, double meanB});
+
+/// Two-sided normal CDF complement $\mathrm{erfc}(|z|/\sqrt{2})$ via Abramowitz & Stegun 7.1.26.
+double _twoSidedNormalP(double z) {
+  final x = z.abs() / math.sqrt2;
+  if (!x.isFinite) return 0.0;
+  if (x == 0.0) return 1.0;
+  final t = 1.0 / (1.0 + 0.3275911 * x);
+  final poly =
+      t *
+      (0.254829592 + t * (-0.284496736 + t * (1.421413741 + t * (-1.453152027 + t * 1.061405429))));
+  final erfc = poly * math.exp(-x * x);
+  return erfc.clamp(0.0, 1.0);
+}
+
+/// Computes Welch's two-sample unequal-variance $t$-test across segment/document
+/// frequency vectors [a] and [b] (DH-36).
+WelchTResult welchTTest(List<double> a, List<double> b) {
+  if (a.isEmpty || b.isEmpty) {
+    return (tStat: 0.0, df: 0.0, pValue: 1.0, meanA: 0.0, meanB: 0.0);
+  }
+  double mean(List<double> xs) => xs.fold(0.0, (s, v) => s + v) / xs.length;
+  double variance(List<double> xs, double m) {
+    if (xs.length < 2) return 0.0;
+    var sum = 0.0;
+    for (final v in xs) {
+      final d = v - m;
+      sum += d * d;
+    }
+    return sum / (xs.length - 1);
+  }
+
+  final ma = mean(a), mb = mean(b);
+  if (a.length < 2 || b.length < 2) {
+    return (tStat: 0.0, df: 0.0, pValue: 1.0, meanA: ma, meanB: mb);
+  }
+  final va = variance(a, ma), vb = variance(b, mb);
+  final sa = va / a.length, sb = vb / b.length;
+  final se2 = sa + sb;
+  if (se2 <= 1e-18) {
+    if ((ma - mb).abs() <= 1e-12) {
+      return (
+        tStat: 0.0,
+        df: (a.length + b.length - 2).toDouble(),
+        pValue: 1.0,
+        meanA: ma,
+        meanB: mb,
+      );
+    }
+    return (
+      tStat: ma > mb ? 100.0 : -100.0,
+      df: (a.length + b.length - 2).toDouble(),
+      pValue: 0.0,
+      meanA: ma,
+      meanB: mb,
+    );
+  }
+  final tStat = (ma - mb) / math.sqrt(se2);
+  final dfNum = se2 * se2;
+  final dfDen = (sa * sa) / (a.length - 1) + (sb * sb) / (b.length - 1);
+  final df = dfDen > 0 ? dfNum / dfDen : (a.length + b.length - 2).toDouble();
+  // Hill / Wallace z-transform of Student's t to standard normal for two-sided p-value.
+  final t2 = tStat * tStat;
+  final zApprox = df > 1.0
+      ? math.sqrt(df * math.log(1.0 + t2 / df)) * (1.0 - 1.0 / (4.0 * df))
+      : tStat.abs();
+  final pVal = _twoSidedNormalP(zApprox);
+  return (tStat: tStat, df: df, pValue: pVal, meanA: ma, meanB: mb);
+}
+
+/// 2×2 contingency test summary ($\chi^2$, asymptotic $p$, Cramér's $V$, odds ratio,
+/// and exact two-sided Fisher's exact $p$-value) (DH-36).
+typedef ContingencyStats = ({
+  double chiSquare,
+  double pValue,
+  double cramersV,
+  double oddsRatio,
+  double fisherPValue,
+});
+
+double _logFactorial(int n) {
+  if (n <= 1) return 0.0;
+  var sum = 0.0;
+  for (var i = 2; i <= n; i++) {
+    sum += math.log(i);
+  }
+  return sum;
+}
+
+/// Evaluates a 2×2 contingency table `[[a, b], [c, d]]` with Pearson's $\chi^2$,
+/// Cramér's $V$, Haldane–Anscombe smoothed odds ratio, and two-sided Fisher's
+/// exact test (DH-36).
+ContingencyStats contingency2x2(int a, int b, int c, int d) {
+  final n = a + b + c + d;
+  if (n <= 0) {
+    return (chiSquare: 0.0, pValue: 1.0, cramersV: 0.0, oddsRatio: 1.0, fisherPValue: 1.0);
+  }
+  final r1 = a + b, r2 = c + d, c1 = a + c, c2 = b + d;
+  final denom = r1 * r2 * c1 * c2;
+  final det = (a * d - b * c).toDouble();
+  final chi2 = denom > 0 ? (n * det * det) / denom : 0.0;
+  final chiP = _twoSidedNormalP(math.sqrt(math.max(0.0, chi2)));
+  final cramersV = math.sqrt(math.max(0.0, chi2 / n));
+  final oddsRatio = ((a + 0.5) * (d + 0.5)) / ((b + 0.5) * (c + 0.5));
+
+  // Two-sided Fisher's exact test via hypergeometric probabilities.
+  double fisherP = chiP;
+  if (n <= 50000) {
+    final logDenom =
+        _logFactorial(r1) +
+        _logFactorial(r2) +
+        _logFactorial(c1) +
+        _logFactorial(c2) -
+        _logFactorial(n);
+    double hypProb(int x) {
+      final y = r1 - x;
+      final z = c1 - x;
+      final w = r2 - z;
+      return math.exp(
+        logDenom - _logFactorial(x) - _logFactorial(y) - _logFactorial(z) - _logFactorial(w),
+      );
+    }
+
+    final lo = math.max(0, r1 - c2);
+    final hi = math.min(r1, c1);
+    final pObs = hypProb(a);
+    var sum = 0.0;
+    for (var x = lo; x <= hi; x++) {
+      final px = hypProb(x);
+      if (px <= pObs + 1e-12) sum += px;
+    }
+    fisherP = sum.clamp(0.0, 1.0);
+  }
+
+  return (
+    chiSquare: chi2,
+    pValue: chiP,
+    cramersV: cramersV,
+    oddsRatio: oddsRatio,
+    fisherPValue: fisherP,
+  );
+}
+
+/// Result of a non-parametric Mann–Kendall & Spearman diachronic trend test (DH-36).
+typedef TrendTestResult = ({
+  double tau,
+  int sStat,
+  double zScore,
+  double pValue,
+  double spearmanRho,
+});
+
+/// Runs the non-parametric **Mann–Kendall trend test** (with tie-adjusted variance)
+/// and **Spearman's rank correlation $\rho$** on an ordered frequency trajectory
+/// [series] (e.g. from [wordTrends]) (DH-36).
+TrendTestResult mannKendallTrend(List<double> series) {
+  final n = series.length;
+  if (n < 3) {
+    return (tau: 0.0, sStat: 0, zScore: 0.0, pValue: 1.0, spearmanRho: 0.0);
+  }
+  var s = 0;
+  for (var i = 0; i < n - 1; i++) {
+    for (var j = i + 1; j < n; j++) {
+      final d = series[j] - series[i];
+      if (d > 1e-12) {
+        s++;
+      } else if (d < -1e-12) {
+        s--;
+      }
+    }
+  }
+  final pairs = n * (n - 1) / 2.0;
+  final tau = pairs > 0 ? s / pairs : 0.0;
+
+  // Tie groups for variance correction.
+  final sorted = [...series]..sort();
+  var tieTerm = 0.0;
+  var i = 0;
+  while (i < n) {
+    var j = i + 1;
+    while (j < n && (sorted[j] - sorted[i]).abs() <= 1e-12) {
+      j++;
+    }
+    final t = j - i;
+    if (t > 1) tieTerm += t * (t - 1) * (2 * t + 5);
+    i = j;
+  }
+  final varS = (n * (n - 1) * (2 * n + 5) - tieTerm) / 18.0;
+  double z = 0.0;
+  if (varS > 0) {
+    if (s > 0) {
+      z = (s - 1.0) / math.sqrt(varS);
+    } else if (s < 0) {
+      z = (s + 1.0) / math.sqrt(varS);
+    }
+  }
+  final pVal = _twoSidedNormalP(z);
+
+  // Spearman's rank correlation with ordinal time index 1..n.
+  final indexed = [for (var k = 0; k < n; k++) (idx: k, val: series[k])]
+    ..sort((a, b) => a.val.compareTo(b.val));
+  final ranks = List<double>.filled(n, 0.0);
+  var r = 0;
+  while (r < n) {
+    var end = r + 1;
+    while (end < n && (indexed[end].val - indexed[r].val).abs() <= 1e-12) {
+      end++;
+    }
+    final avgRank = (r + end - 1) / 2.0 + 1.0;
+    for (var k = r; k < end; k++) {
+      ranks[indexed[k].idx] = avgRank;
+    }
+    r = end;
+  }
+  final meanT = (n + 1) / 2.0;
+  var meanR = 0.0;
+  for (final rk in ranks) {
+    meanR += rk;
+  }
+  meanR /= n;
+  var cov = 0.0, varT = 0.0, varR = 0.0;
+  for (var k = 0; k < n; k++) {
+    final dt = (k + 1) - meanT;
+    final dr = ranks[k] - meanR;
+    cov += dt * dr;
+    varT += dt * dt;
+    varR += dr * dr;
+  }
+  final rho = (varT > 0 && varR > 0) ? cov / math.sqrt(varT * varR) : 0.0;
+
+  return (tau: tau, sStat: s, zScore: z, pValue: pVal, spearmanRho: rho);
+}
+
+// ---------------------------------------------------------------------------
+// Document-Feature Matrix (DFM) & R / Python Handoff (DH-35)
+// ---------------------------------------------------------------------------
+
+/// Cell weighting scheme for [DocumentFeatureMatrix] exports.
+enum DfmWeighting { raw, per10k, tfidf }
+
+/// Document-level metadata (`docvars`) row for a [DocumentFeatureMatrix].
+class DocumentMeta {
+  const DocumentMeta({
+    required this.id,
+    required this.packId,
+    required this.title,
+    required this.language,
+    required this.licence,
+    required this.tokens,
+    required this.passages,
+    this.part = '',
+  });
+
+  final String id;
+  final String packId;
+  final String title;
+  final String language;
+  final String licence;
+  final int tokens;
+  final int passages;
+  final String part;
+
+  Map<String, Object?> toJson() => {
+    'doc_id': id,
+    'pack_id': packId,
+    'title': title,
+    'language': language,
+    'licence': licence,
+    'tokens': tokens,
+    'passages': passages,
+    if (part.isNotEmpty) 'part': part,
+  };
+}
+
+/// Sparse Document-Feature Matrix (`docs × features`) with `docvars` metadata
+/// and direct exporters for CSV, Matrix Market (`.mtx`), tidy TSV, R (`quanteda`
+/// / `stylo`), and Python (`pandas` / `scikit-learn`) (DH-35).
+class DocumentFeatureMatrix {
+  const DocumentFeatureMatrix({
+    required this.documents,
+    required this.features,
+    required this.rows,
+    required this.docFreq,
+    required this.unit,
+    required this.weighting,
+  });
+
+  final List<DocumentMeta> documents;
+  final List<String> features;
+
+  /// Sparse rows: for each document index, maps feature index -> raw count.
+  final List<Map<int, int>> rows;
+
+  /// Number of documents containing each feature index.
+  final List<int> docFreq;
+  final FeatureUnit unit;
+  final DfmWeighting weighting;
+
+  int get nonZeroCount => rows.fold(0, (s, r) => s + r.length);
+
+  double valueAt(int docIdx, int featIdx) {
+    final c = rows[docIdx][featIdx] ?? 0;
+    if (c == 0) return 0.0;
+    final n = documents[docIdx].tokens;
+    return switch (weighting) {
+      DfmWeighting.raw => c.toDouble(),
+      DfmWeighting.per10k => n > 0 ? (c / n) * 10000.0 : 0.0,
+      DfmWeighting.tfidf =>
+        n > 0
+            ? (c / n) * (1.0 + math.log((documents.length + 1.0) / (docFreq[featIdx] + 1.0)))
+            : 0.0,
+    };
+  }
+
+  static String _csvCell(String s) {
+    if (s.contains(',') || s.contains('"') || s.contains('\n') || s.contains('\r')) {
+      return '"${s.replaceAll('"', '""')}"';
+    }
+    return s;
+  }
+
+  /// Dense RFC-4180 CSV (`doc_id,tokens,<feature_1>,<feature_2>,...`).
+  String toCsv() {
+    final out = StringBuffer()
+      ..writeln(['doc_id', 'tokens', for (final f in features) _csvCell(f)].join(','));
+    for (var i = 0; i < documents.length; i++) {
+      final doc = documents[i];
+      final cells = <String>[
+        _csvCell(doc.id),
+        '${doc.tokens}',
+        for (var j = 0; j < features.length; j++)
+          weighting == DfmWeighting.raw ? '${rows[i][j] ?? 0}' : valueAt(i, j).toStringAsFixed(4),
+      ];
+      out.writeln(cells.join(','));
+    }
+    return out.toString();
+  }
+
+  /// Document metadata (`docvars`) CSV for joining in R `quanteda` or Python `pandas`.
+  String toDocvarsCsv() {
+    final out = StringBuffer()
+      ..writeln('doc_id,pack_id,title,language,licence,tokens,passages,part');
+    for (final d in documents) {
+      out.writeln(
+        [
+          _csvCell(d.id),
+          _csvCell(d.packId),
+          _csvCell(d.title),
+          _csvCell(d.language),
+          _csvCell(d.licence),
+          '${d.tokens}',
+          '${d.passages}',
+          _csvCell(d.part),
+        ].join(','),
+      );
+    }
+    return out.toString();
+  }
+
+  /// Standard sparse Matrix Market (`.mtx`) coordinate format (1-based indices)
+  /// readable by R `Matrix::readMM` and Python `scipy.io.mmread`.
+  String toMatrixMarket() {
+    final isInt = weighting == DfmWeighting.raw;
+    final out = StringBuffer()
+      ..writeln('%%MatrixMarket matrix coordinate ${isInt ? 'integer' : 'real'} general')
+      ..writeln(
+        '% CrispFolio Document-Feature Matrix (unit=${unit.name}, weighting=${weighting.name})',
+      )
+      ..writeln('${documents.length} ${features.length} $nonZeroCount');
+    for (var i = 0; i < rows.length; i++) {
+      final sortedCols = rows[i].keys.toList()..sort();
+      for (final j in sortedCols) {
+        final v = isInt ? '${rows[i][j]}' : valueAt(i, j).toStringAsFixed(6);
+        out.writeln('${i + 1} ${j + 1} $v');
+      }
+    }
+    return out.toString();
+  }
+
+  /// Tidy long-format TSV (`doc_id\tfeature\tcount\tper_10k\ttfidf`) for R `tidytext` / `dplyr`.
+  String toTidyTsv() {
+    final out = StringBuffer()..writeln('doc_id\tfeature\tcount\tper_10k\ttfidf');
+    for (var i = 0; i < documents.length; i++) {
+      final doc = documents[i];
+      final n = doc.tokens;
+      final sortedCols = rows[i].keys.toList()..sort();
+      for (final j in sortedCols) {
+        final c = rows[i][j]!;
+        final per10k = n > 0 ? (c / n) * 10000.0 : 0.0;
+        final tfidf = n > 0
+            ? (c / n) * (1.0 + math.log((documents.length + 1.0) / (docFreq[j] + 1.0)))
+            : 0.0;
+        final feat = features[j].replaceAll('\t', ' ').replaceAll('\n', ' ');
+        out.writeln(
+          '${doc.id}\t$feat\t$c\t${per10k.toStringAsFixed(4)}\t${tfidf.toStringAsFixed(6)}',
+        );
+      }
+    }
+    return out.toString();
+  }
+
+  /// Ready-to-run R (`quanteda` + `stylo` + `ca`) starter script for this DFM.
+  String toRScript({String csvFile = 'dfm.csv', String docvarsFile = 'docvars.csv'}) =>
+      '''
+# Generated by CrispFolio (unit=${unit.name}, weighting=${weighting.name}, ${documents.length} docs x ${features.length} features)
+library(quanteda)
+library(quanteda.textstats)
+
+raw <- read.csv("$csvFile", check.names = FALSE, stringsAsFactors = FALSE)
+docvars_df <- read.csv("$docvarsFile", stringsAsFactors = FALSE)
+mat <- as.matrix(raw[, -(1:2), drop = FALSE])
+rownames(mat) <- raw\$doc_id
+
+dfmat <- as.dfm(mat)
+docvars(dfmat) <- docvars_df
+
+# Summary & lexical diversity
+print(summary(dfmat))
+print(textstat_lexdiv(dfmat, measure = c("TTR", "MATTR")))
+
+# Hierarchical clustering (Cosine distance)
+dist_mat <- as.dist(1 - as.matrix(textstat_simil(dfmat, method = "cosine")))
+plot(hclust(dist_mat, method = "ward.D2"), main = "CrispFolio Corpus Clustering")
+''';
+
+  /// Ready-to-run Python (`pandas` + `scikit-learn`) starter script for this DFM.
+  String toPythonScript({String csvFile = 'dfm.csv', String docvarsFile = 'docvars.csv'}) =>
+      '''
+# Generated by CrispFolio (unit=${unit.name}, weighting=${weighting.name}, ${documents.length} docs x ${features.length} features)
+import pandas as pd
+from sklearn.decomposition import TruncatedSVD
+from sklearn.metrics.pairwise import cosine_distances
+
+dfm = pd.read_csv("$csvFile").set_index("doc_id")
+docvars = pd.read_csv("$docvarsFile").set_index("doc_id")
+X = dfm.drop(columns=["tokens"])
+
+print(f"Loaded DFM: {X.shape[0]} documents x {X.shape[1]} features")
+print(docvars[["title", "language", "tokens"]])
+
+if X.shape[0] >= 2 and X.shape[1] >= 2:
+    svd = TruncatedSVD(n_components=min(2, X.shape[0] - 1, X.shape[1] - 1))
+    coords = pd.DataFrame(svd.fit_transform(X), index=X.index, columns=[f"PC{i+1}" for i in range(svd.n_components)])
+    print("\\nSVD coordinates:")
+    print(coords)
+    print("\\nCosine distance matrix:")
+    print(pd.DataFrame(cosine_distances(X), index=X.index, columns=X.index).round(4))
+''';
+
+  Map<String, Object?> toJson() => {
+    'unit': unit.name,
+    'weighting': weighting.name,
+    'document_count': documents.length,
+    'feature_count': features.length,
+    'non_zero': nonZeroCount,
+    'documents': [for (final d in documents) d.toJson()],
+    'features': features,
+  };
+}
+
+/// Builds a [DocumentFeatureMatrix] across [packs] (optionally split [byPart],
+/// sliced by TEI [structure] or `CorpusGraph` [graphNode], and/or augmented with
+/// [customQueries] CQL hit-count columns) (DH-35).
+DocumentFeatureMatrix buildDocumentFeatureMatrix(
+  List<Pack> packs, {
+  FeatureUnit unit = FeatureUnit.auto,
+  DfmWeighting weighting = DfmWeighting.raw,
+  bool byPart = false,
+  int minFreq = 1,
+  int minDocs = 1,
+  int maxFeatures = 500,
+  String? structure,
+  String? graphNode,
+  List<String> customQueries = const [],
+}) {
+  final trimmedStruct = structure?.trim() ?? '';
+  final negStruct = trimmedStruct.startsWith('-');
+  final structSel = trimmedStruct.isEmpty
+      ? null
+      : (negStruct ? trimmedStruct.substring(1) : trimmedStruct);
+  final trimmedGraph = graphNode?.trim() ?? '';
+  final negGraph = trimmedGraph.startsWith('-');
+  final graphSel = trimmedGraph.isEmpty
+      ? null
+      : (negGraph ? trimmedGraph.substring(1) : trimmedGraph);
+
+  final docs = <DocumentMeta>[];
+  final rawDocCounts = <Map<String, int>>[];
+  final totalFreq = <String, int>{};
+  final docFreqMap = <String, int>{};
+
+  final parsedQueries = <({String label, Query query})>[
+    for (final q in customQueries)
+      if (q.trim().isNotEmpty) (label: 'Q:${q.trim()}', query: Query.parse(q.trim())),
+  ];
+
+  void addSlice(Pack pack, String docId, String partName, SubcorpusSlice slice, int passageCount) {
+    final toks = slice.tokens();
+    final counts = <String, int>{};
+    if (parsedQueries.isEmpty) {
+      for (final f in extractFeatureStream(pack, toks, unit)) {
+        counts[f] = (counts[f] ?? 0) + 1;
+      }
+    } else {
+      final tokSet = toks.toSet();
+      for (final pq in parsedQueries) {
+        try {
+          pq.query.checkLayers(pack);
+          var hitCount = 0;
+          for (final h in pq.query.run(pack)) {
+            for (final s in h.spans) {
+              if (tokSet.contains(s.start)) hitCount++;
+            }
+          }
+          if (hitCount > 0) counts[pq.label] = hitCount;
+        } on FormatException {
+          // Pack lacks a layer named by this custom query; count remains 0.
+        }
+      }
+    }
+    docs.add(
+      DocumentMeta(
+        id: docId,
+        packId: pack.info.id,
+        title: pack.info.title,
+        language: pack.info.language,
+        licence: pack.info.licence.id,
+        tokens: toks.length,
+        passages: passageCount,
+        part: partName,
+      ),
+    );
+    rawDocCounts.add(counts);
+    counts.forEach((feat, c) {
+      totalFreq[feat] = (totalFreq[feat] ?? 0) + c;
+      docFreqMap[feat] = (docFreqMap[feat] ?? 0) + 1;
+    });
+  }
+
+  for (final pack in packs) {
+    if (!byPart) {
+      addSlice(
+        pack,
+        pack.info.id,
+        '',
+        SubcorpusSlice(
+          pack,
+          structureSelector: structSel,
+          excludeStructure: negStruct,
+          graphSelector: graphSel,
+          excludeGraph: negGraph,
+        ),
+        pack.passageCount,
+      );
+      continue;
+    }
+    final partPassages = <String, int>{};
+    final partOrder = <String>[];
+    for (var p = 0; p < pack.passageCount; p++) {
+      final part = pack.partOf(p).isNotEmpty ? pack.partOf(p) : pack.refs[p];
+      if (!partPassages.containsKey(part)) partOrder.add(part);
+      partPassages[part] = (partPassages[part] ?? 0) + 1;
+    }
+    for (final part in partOrder) {
+      final id = packs.length == 1 ? part : '${pack.info.id}:$part';
+      addSlice(
+        pack,
+        id,
+        part,
+        SubcorpusSlice(
+          pack,
+          part: part,
+          structureSelector: structSel,
+          excludeStructure: negStruct,
+          graphSelector: graphSel,
+          excludeGraph: negGraph,
+        ),
+        partPassages[part] ?? 0,
+      );
+    }
+  }
+
+  final kept =
+      <String>[
+        for (final e in totalFreq.entries)
+          if (e.value >= minFreq && (docFreqMap[e.key] ?? 0) >= minDocs) e.key,
+      ]..sort((a, b) {
+        final c = (totalFreq[b] ?? 0).compareTo(totalFreq[a] ?? 0);
+        return c != 0 ? c : a.compareTo(b);
+      });
+  final features = maxFeatures > 0 && kept.length > maxFeatures
+      ? kept.sublist(0, maxFeatures)
+      : kept;
+  final featIndex = {for (var j = 0; j < features.length; j++) features[j]: j};
+  final docFreq = [for (final f in features) docFreqMap[f] ?? 0];
+  final rows = <Map<int, int>>[
+    for (final m in rawDocCounts)
+      {
+        for (final e in m.entries)
+          if (featIndex.containsKey(e.key)) featIndex[e.key]!: e.value,
+      },
+  ];
+
+  return DocumentFeatureMatrix(
+    documents: docs,
+    features: features,
+    rows: rows,
+    docFreq: docFreq,
+    unit: unit,
+    weighting: weighting,
+  );
 }

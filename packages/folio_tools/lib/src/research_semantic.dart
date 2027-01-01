@@ -35,7 +35,10 @@ Future<List<Map<String, Object?>>> researchSemantic(
   if (!minCosine.isFinite || minCosine < 0 || minCosine > 1) {
     throw UserError('Choose a minimum cosine from 0 to 1');
   }
-  final distinct = {for (final p in sources) if (p.info.id != target.info.id) p.info.id: p};
+  final distinct = {
+    for (final p in sources)
+      if (p.info.id != target.info.id) p.info.id: p,
+  };
   if (distinct.isEmpty) throw UserError('Choose at least one source distinct from the target');
 
   final clock = Stopwatch()..start();

@@ -36,7 +36,7 @@ void main() {
     expect(ReuseIndex.build([source], recipe: recipe).indexedShingles, 5);
   });
 
-  test('a long contiguous quotation yields adjacent bounded local alignments', () {
+  test('one banded alignment preserves a quotation longer than 300 tokens', () {
     final text = List.generate(360, (i) => 'word$i').join(' ');
     const recipe = ReuseRecipe(
       mode: ReuseMode.verbatim,
@@ -50,9 +50,11 @@ void main() {
       recipe: recipe,
       marking: 'all',
     );
-    expect(rows.map((r) => r['target_start']), [0, 180]);
-    expect(rows.map((r) => r['target_end']), [180, 360]);
-    expect(rows.map((r) => r['aligned_tokens']), [180, 180]);
+    expect(rows.single['target_start'], 0);
+    expect(rows.single['target_end'], 360);
+    expect(rows.single['aligned_tokens'], 360);
+    expect(rows.single['idf_distinctiveness'], greaterThan(0));
+    expect(rows.single['is_attributed'], isNull);
   });
 
   test('direction, overlapping target marks, and filtering before the result limit', () {
@@ -75,6 +77,7 @@ void main() {
     expect(first['target_text'], _first);
     expect(first['status'], 'candidate');
     expect(first['marking'], 'marked');
+    expect(first['is_attributed'], isFalse); // Only two of seven tokens covered.
     expect(first['evidence'], contains('TEI <cit> corresp=#other'));
     expect(first['evidence'], isNot(contains('quote')));
     expect(researchReuse([target], sources, recipe: _top, marking: 'marked').single, first);
@@ -89,6 +92,23 @@ void main() {
     expect(researchReuse([target], sources, recipe: _top, marking: 'unknown'), isEmpty);
   });
 
+  test('a common-source hint and an explicit quote leave the verdict to the reviewer', () {
+    final target = _pack('t', _first, notes: [Annotation('tei', 0, 7, {'tag': 'quote'})]);
+    final source = _pack('s', _first);
+    final match = ReuseIndex.build([source], recipe: _top).scan(target).single;
+    final rows = researchReuseRows(
+      [target],
+      [source],
+      [match.copyWith(commonSource: 'vul GEN.1.1')],
+      marking: 'marked',
+      limit: 1,
+    );
+    expect(rows.single['is_attributed'], isTrue);
+    expect(rows.single['common_source'], 'vul GEN.1.1');
+    expect(rows.single['cluster_common_source'], 'vul GEN.1.1');
+    expect(rows.single['status'], 'candidate');
+  });
+
   test('unrelated TEI, rejected hits and a marked source give unknown target coverage', () {
     final target = _pack(
       'a',
@@ -100,7 +120,13 @@ void main() {
         Annotation('quote', 0, 7, {'status': 'candidate'}),
       ],
     );
-    final source = _pack('b', _first, notes: [Annotation('fontes', 1, 2, {'source': 'c'})]);
+    final source = _pack(
+      'b',
+      _first,
+      notes: [
+        Annotation('fontes', 1, 2, {'source': 'c'}),
+      ],
+    );
     List<Map<String, Object?>> scan(String filter) =>
         researchReuse([target], [source], recipe: _top, marking: filter);
     expect(scan('unknown').single['marking'], 'unknown');
@@ -121,6 +147,20 @@ void main() {
           [_pack('t', _first)],
           [_pack('s', _first)],
           recipe: ReuseRecipe(feature: feature),
+          marking: 'all',
+        ),
+        throwsFormatException,
+      );
+    }
+  });
+
+  test('lexical retrieval rejects modes that would silently omit embeddings', () {
+    for (final mode in [ReuseMode.all, ReuseMode.paraphrase]) {
+      expect(
+        () => researchReuse(
+          [_pack('t', _first)],
+          [_pack('s', _first)],
+          recipe: ReuseRecipe(mode: mode),
           marking: 'all',
         ),
         throwsFormatException,
@@ -154,7 +194,7 @@ void main() {
   });
 
   test('semantic candidates share the evidence filter without pretending to align tokens', () {
-    final target = _pack('t', _first, notes: [Annotation('quote', 0, 3, {'source': 's'})]);
+    final target = _pack('t', _first, notes: [Annotation('tei', 0, 3, {'tag': 'quote'})]);
     final source = _pack('s', _second);
     ReuseMatch hit(int start, int end, double score) => ReuseMatch(
       sourceId: 's',
@@ -180,8 +220,17 @@ void main() {
       limit: 2,
     );
     expect(rows.single['score'], 0.88);
+    expect(rows.single['idf_distinctiveness'], isNull);
     expect(rows.single['identity'], isNull);
     expect(rows.single['aligned_tokens'], isNull);
     expect(rows.single['status'], 'candidate');
+    final quoted = researchReuseRows(
+      [target],
+      [source],
+      [hit(0, 3, 0.96)],
+      marking: 'marked',
+      limit: 1,
+    );
+    expect(quoted.single['is_attributed'], isTrue);
   });
 }

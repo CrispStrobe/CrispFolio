@@ -28,7 +28,9 @@ ImportResult _text(String id) {
 }
 
 void main() {
-  testWidgets('statistics recipes are editable, reviewable and replayable by the CLI', (tester) async {
+  testWidgets('statistics recipes are editable, reviewable and replayable by the CLI', (
+    tester,
+  ) async {
     tester.view
       ..physicalSize = const Size(1200, 1700)
       ..devicePixelRatio = 1;
@@ -49,7 +51,7 @@ void main() {
       await tester.pumpAndSettle();
     }
 
-    await tap(find.byTooltip('Research recipes'));
+    await tap(find.text('Research recipes'));
     final editor = find.byKey(const ValueKey('research-editor'));
     String recipe() => tester.widget<TextField>(editor).controller!.text;
     await tap(find.text('Add step'));

@@ -263,6 +263,54 @@ void main() {
           ],
         ),
         QuotationBenchmarkPanel(
+          name: 'syriac-proclitic-commentary',
+          language: 'syc',
+          citing: _pack('barheb-syc', 'syc', {
+            '1.1': 'ܐܡܪ ܕܗܘܢܐ ܥܒܘܕܐ ܡܦܩ ܠܡܬܝܕܥܢܐ ܡܢ ܚܝܠܐ ܠܡܥܒܕܢܘܬܐ',
+          }),
+          source: _pack('arist-syc', 'syc', {'3.5': 'ܗܘܢܐ ܥܒܘܕܐ ܡܦܩ ܡܬܝܕܥܢܐ ܡܢ ܚܝܠܐ ܡܥܒܕܢܘܬܐ'}),
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'barheb-syc',
+              citingRef: '1.1',
+              sourceEditionId: 'arist-syc',
+              sourceRef: '3.5',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'persian-commentary',
+          language: 'fa',
+          citing: _pack('suhr-fa', 'fa', {
+            '2.1': 'حکیم گوید واجب الوجود به ذات خود موجود است و علت اولی باشد',
+          }),
+          source: _pack('sina-fa', 'fa', {'1.2': 'واجب الوجود به ذات خود موجود است'}),
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'suhr-fa',
+              citingRef: '2.1',
+              sourceEditionId: 'sina-fa',
+              sourceRef: '1.2',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
+          name: 'sanskrit-bhashya',
+          language: 'sa',
+          citing: _pack('shankara-sa', 'sa', {
+            '1.1.2': 'श्रुतिर्हि अथातो ब्रह्मजिज्ञासा जन्माद्यस्य यतः इति दर्शयति',
+          }),
+          source: _pack('bs-sa', 'sa', {'1.1.1': 'अथातो ब्रह्मजिज्ञासा जन्माद्यस्य यतः'}),
+          gold: const [
+            QuotationGold(
+              citingEditionId: 'shankara-sa',
+              citingRef: '1.1.2',
+              sourceEditionId: 'bs-sa',
+              sourceRef: '1.1.1',
+            ),
+          ],
+        ),
+        QuotationBenchmarkPanel(
           name: 'negative-control',
           language: 'la',
           citing: negComm,
@@ -276,8 +324,8 @@ void main() {
         minSharedTokens: 4,
         stripSemiticProclitics: true,
       );
-      expect(report.panels, hasLength(6));
-      expect(report.aggregate.truePositives, 5);
+      expect(report.panels, hasLength(9));
+      expect(report.aggregate.truePositives, 8);
       expect(report.aggregate.falsePositives, 0);
       expect(report.aggregate.falseNegatives, 0);
       expect(report.aggregate.precision, 1.0);
@@ -290,9 +338,31 @@ void main() {
       expect(arHit.sourceStart, 0);
       expect(arHit.sharedTokens, 12);
 
+      // Verify Syriac proclitic stripping matches ܕܗܘܢܐ → ܗܘܢܐ and ܠܡܬܝܕܥܢܐ → ܡܬܝܕܥܢܐ.
+      final sycHit = report.panels[5].candidates.single;
+      expect(sycHit.sharedTokens, 7);
+      final sycSingle = extractPassageQuotationCandidates(
+        panels[5].citing,
+        0,
+        panels[5].source,
+        minSharedTokens: 4,
+        stripSemiticProclitics: true,
+      );
+      expect(sycSingle, hasLength(1));
+      expect(sycSingle.single.sharedTokens, 7);
+
       // Verify pure negative control emits 0 false positives.
-      expect(report.panels[5].candidates, isEmpty);
-      expect(report.panels[5].evaluation.falsePositives, 0);
+      expect(report.panels[8].candidates, isEmpty);
+      expect(report.panels[8].evaluation.falsePositives, 0);
+
+      // Verify TSV candidate export & Markdown benchmark table formatting.
+      final tsv = exportQuotationCandidatesTsv(report.panels[2].candidates);
+      expect(tsv, startsWith('citing_edition\tciting_ref\tciting_start\tciting_end\t'));
+      expect(tsv, contains('rushd-tahafut\t17.1\t1\t13\tghaz-tahafut\t17.1'));
+      final md = exportQuotationBenchmarkMarkdown(report);
+      expect(md, contains('| Panel | Lang | TP | FP | FN | Precision | Recall | F1 |'));
+      expect(md, contains('| syriac-proclitic-commentary | `syc` | 1 | 0 | 0 | 100.0% |'));
+      expect(md, contains('| **Aggregate** (`min=4`) | — | **8** | **0** | **0** | **100.0%** |'));
     },
   );
 }

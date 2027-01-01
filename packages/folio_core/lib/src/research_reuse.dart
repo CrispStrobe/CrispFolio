@@ -19,6 +19,9 @@ List<Map<String, Object?>> researchReuse(
   required String marking,
 }) {
   final review = _Review(targets, sources, marking, recipe.maxResults);
+  if (recipe.mode == ReuseMode.all || recipe.mode == ReuseMode.paraphrase) {
+    throw const FormatException('Use a separate semantic step for embedding retrieval');
+  }
   // Avoid silently substituting forms for an explicitly requested layer.
   final layer = switch (recipe.feature) {
     ReuseFeature.lemma => 'lemma~',
@@ -71,6 +74,7 @@ class _Review {
   final String marking;
   final int limit;
   final _hasMarks = <String, bool>{};
+  final _citationRanges = <String, List<({int start, int end})>>{};
 
   String _coverage(Pack target, List<Annotation> marks) {
     if (marks.isNotEmpty) return 'marked';
@@ -120,6 +124,15 @@ class _Review {
     final marks = _marks(target, m);
     final coverage = _coverage(target, marks);
     final semantic = m.tier == 'paraphrase';
+    // Keep the index's half-span rule separate from the broader overlap
+    // filter. External semantic retrieval need not populate isAttributed.
+    final attributed = semantic
+        ? isSpanAttributed(
+            m.targetStart,
+            m.targetEnd,
+            _citationRanges.putIfAbsent(m.targetId, () => explicitCitationRanges(target)),
+          )
+        : m.isAttributed;
     // Both channels must retain identical punctuation for the same span.
     final targetText = target.text(m.targetStart, m.targetEnd);
     final sourceText = source.text(m.sourceStart, m.sourceEnd);
@@ -134,9 +147,15 @@ class _Review {
       'cluster_size': cluster.members.length,
       'tier': tier,
       'score': m.score,
+      // Only alignment matches carry inverse-frequency distinctiveness.
+      // The other channels store their own ranking scores in significance.
+      'idf_distinctiveness': m.alignment.isEmpty ? null : m.significance,
       'identity': semantic ? null : m.identity,
       'aligned_tokens': semantic ? null : m.alignedTokens,
       'marking': coverage,
+      'is_attributed': coverage == 'unknown' ? null : attributed,
+      'common_source': m.commonSource,
+      'cluster_common_source': cluster.commonSource,
       'evidence': switch (coverage) {
         'unknown' => 'No citation or quotation markup found in the target edition',
         'unmarked' => 'No overlapping citation or quotation markup in the target span',

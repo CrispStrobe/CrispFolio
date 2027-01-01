@@ -1303,6 +1303,7 @@ void main() {
       'stylometry': {'text': 'gnt', 'by_part': 'yes', 'mfw': 10},
       'concordance': {'text': 'gnt', 'query': 'λόγος', 'sort': 'right1'},
       'vocab-growth': {'text': 'gnt', 'steps': 4},
+      'matrix': {'text': 'gnt'},
       'research': {'recipe': '{"version":1,"text":"gnt","steps":[{"op":"coverage"}]}'},
       'reuse': {'text': 'gnt'},
       'citation-graph': {'text': 'gnt'},
@@ -3129,6 +3130,32 @@ void main() {
     expect(appCmd.show(appAgree), startsWith('witness_a\twitness_b\tshared_passages\texact\t'));
     expect(appCmd.show(appAgree), contains('wit-base\twit-b\t1\t0\t0\t1'));
 
+    // SCH-05: folio quotations --proclitics=yes --format=tsv matches Syriac proclitic quotations.
+    final quoteCmd = commands.firstWhere((c) => c.name == 'quotations');
+    final sycSrc = PackBuilder(info('arist-syc', 'syc', 'numbers'))
+      ..passage('3.5')
+      ..token('ܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܡܬܝܕܥܢܐ');
+    final sycCit = PackBuilder(info('barheb-syc', 'syc', 'numbers'))
+      ..passage('1.1')
+      ..token('ܐܡܪ', after: ' ')
+      ..token('ܕܗܘܢܐ', after: ' ')
+      ..token('ܥܒܘܕܐ', after: ' ')
+      ..token('ܡܦܩ', after: ' ')
+      ..token('ܠܡܬܝܕܥܢܐ');
+    final quoteLib = MemoryLibrary([Pack.open(sycSrc.build()), Pack.open(sycCit.build())]);
+    final quoteTsv = await quoteCmd.run(quoteLib, {
+      'text': 'barheb-syc',
+      'source': 'arist-syc',
+      'proclitics': 'yes',
+      'format': 'tsv',
+    });
+    expect(quoteTsv['stripSemiticProclitics'], isTrue);
+    expect(quoteCmd.show(quoteTsv), startsWith('citing_edition\tciting_ref\tciting_start\t'));
+    expect(quoteCmd.show(quoteTsv), contains('barheb-syc\t1.1\t1\t5\tarist-syc\t3.5'));
+
     // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
     final ankiDeck = await cmd.run(lib, {
       'domain': 'Ethics',
@@ -4030,6 +4057,158 @@ void main() {
 
       // Malformed JSON throws UserError.
       await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
+    },
+  );
+
+  test(
+    'DH-38 CQP regex, grouped alternation, agreement constraints, within s, dep(), and GraphOverlay bridge work via CLI search, concordance, and MCP search_text',
+    () async {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'dh38-lat',
+          title: 'DH-38 Latin UD Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      b.passage('1.1');
+      b.token(
+        'Ille',
+        layers: {'lemma': 'ille', 'pos': 'DET', 'morph': 'Case=Nom|Number=Sing', 'relation': 'det'},
+      );
+      b.token(
+        'bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'rex',
+        layers: {
+          'lemma': 'rex',
+          'pos': 'NOUN',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'nsubj',
+        },
+      );
+      b.token(
+        'legit',
+        layers: {
+          'lemma': 'lego',
+          'pos': 'VERB',
+          'morph': 'Tense=Pres|Number=Sing',
+          'relation': 'root',
+        },
+      );
+      b.token(
+        'librum',
+        after: '. ',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.token(
+        'Bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'librum',
+        after: '.',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.layer('head', ['2', '2', '3', '', '3', '2', '3']);
+      final pack = Pack.open(b.build());
+
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'dh38-overlay',
+          title: 'DH-38 Discourse Overlay',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Overlay Test',
+          source: 'local',
+        ),
+        baseId: pack.info.id,
+        tokenCount: pack.tokenCount,
+      );
+      ob.graph.addContiguousNode('discourse', 0, 5);
+      final shelf = MemoryLibrary([pack]);
+      await shelf.saveOverlay(pack.info.id, ob.build());
+      final searchCmd = commands.singleWhere((c) => c.name == 'search');
+      final concCmd = commands.singleWhere((c) => c.name == 'concordance');
+
+      // 1. Grouped alternation + regex + agreement within s.
+      final agr = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'a:[pos="ADJ" & lemma=/^bon.*/] b:[pos="NOUN"] :: a.Case == b.Case within s',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(agr['matches'], 1);
+      final hitMatches = ((agr['hits']! as List).single as Json)['matches']! as List;
+      expect(hitMatches, ['bonus rex']);
+
+      // 2. dep(v, n, "obj") bridging UD layers into CorpusGraph + overlay boundary `within discourse`.
+      final depRes = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj") within discourse',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(depRes['matches'], 1);
+      expect(depRes['overlays'], isNotEmpty);
+
+      // 3. KWIC concordance supports CQP grouped alternation seamlessly.
+      final kwic = await concCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': '([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]',
+        'sort': 'document',
+        'window': 3,
+        'limit': 10,
+        'format': 'json',
+      });
+      expect(kwic['total_hits'], 2);
+
+      // 4. MCP `search_text` exposes DH-38 CQP query execution.
+      final mcp = McpServer(shelf);
+      final resp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 92,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_text',
+                      'arguments': {
+                        'text': 'dh38-lat',
+                        'query': 's:[pos="NOUN"] v:[pos="VERB"] :: dep(v, s, "nsubj") within s',
+                      },
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final sc = (resp['result']! as Json)['structuredContent']! as Json;
+      expect(sc['matches'], 1);
     },
   );
 }

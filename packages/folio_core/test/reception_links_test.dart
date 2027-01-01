@@ -312,12 +312,20 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(72));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(80));
+      expect(
+        pilotReceptionLinks.map((l) => l.id),
+        containsAll([
+          'rec-patanjali-yogasutra-al-biruni',
+          'rec-galen-natural-faculties-hunayn-arabic',
+          'rec-hume-treatise-kant-krv',
+        ]),
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(205));
+      expect(resolvedConcepts, greaterThanOrEqualTo(245));
     },
   );
 }

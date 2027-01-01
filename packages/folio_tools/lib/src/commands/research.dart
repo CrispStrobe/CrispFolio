@@ -6,10 +6,16 @@ const researchCommand = Command(
   'corpus_research',
   'Run a version 1 research recipe on installed texts. Example: folio research '
       '--recipe=@study.json --table=pos. Use the Statistics recipe editor or see '
-      'docs/RESEARCH.md for examples. Returns JSON unless a CSV table is requested.',
+      'docs/RESEARCH.md for examples. Returns a JSON run, a CSV table or a methods report.',
   [
-    Param('recipe', 'JSON with version, text, optional reference and steps', required: true, table: true),
+    Param(
+      'recipe',
+      'JSON with version, text, optional reference and steps',
+      required: true,
+      table: true,
+    ),
     Param('table', 'Print one named result table as UTF-8 CSV'),
+    Param('format', 'run (JSON), recipe (pinned JSON), or methods (text)', fallback: 'run'),
   ],
   _research,
   _showResearch,
@@ -22,14 +28,33 @@ class _ResearchOptions {
   _ResearchOptions(Json fields) : _fields = {...fields};
 
   final Json _fields;
+  final Json resolved = {};
+
+  Object? _take(String key, Object? fallback) {
+    final value = _fields.containsKey(key) ? _fields.remove(key) : fallback;
+    resolved[key] = value;
+    return value;
+  }
 
   String string(String key, [String? fallback]) {
-    final value = _fields.containsKey(key) ? _fields.remove(key) : fallback;
-    if (value is String && value.trim().isNotEmpty) return value.trim();
+    final value = _take(key, fallback);
+    if (value is String && value.trim().isNotEmpty) {
+      resolved[key] = value.trim();
+      return value.trim();
+    }
     throw FormatException('Expected non-empty "$key"');
   }
 
   String? optional(String key) => _fields.containsKey(key) ? string(key) : null;
+
+  List<String> anchors(List<Pack> sources) {
+    final ids = _take('common_source_ids', const <String>[]);
+    final valid = sources.map((p) => p.info.id).toSet();
+    if (ids is! List<Object?> || !ids.every(valid.contains)) {
+      throw const FormatException('Use an array of reference IDs for common_source_ids');
+    }
+    return ids.cast<String>();
+  }
 
   String choice(String key, List<String> options, String fallback) {
     final value = string(key, fallback);
@@ -41,13 +66,13 @@ class _ResearchOptions {
       options.byName(choice(key, [for (final item in options) item.name], fallback.name));
 
   int number(String key, int fallback, int low, int high) {
-    final value = _fields.containsKey(key) ? _fields.remove(key) : fallback;
+    final value = _take(key, fallback);
     if (value is int && value >= low && value <= high) return value;
     throw FormatException('Expected integer "$key" in $low..$high');
   }
 
   double fraction(String key, double fallback) {
-    final value = _fields.containsKey(key) ? _fields.remove(key) : fallback;
+    final value = _take(key, fallback);
     if (value is num && value >= 0 && value <= 1) return value.toDouble();
     throw FormatException('Expected "$key" between 0 and 1');
   }
@@ -66,6 +91,13 @@ class _ResearchOptions {
 
 Future<Json> _research(Library library, Json arguments) async {
   try {
+    final format = arguments['format'] as String;
+    if (!const {'run', 'recipe', 'methods'}.contains(format)) {
+      throw const FormatException('Choose run, recipe or methods');
+    }
+    if (format != 'run' && arguments.containsKey('table')) {
+      throw const FormatException('Choose either a table or a report format');
+    }
     final Object? raw = jsonDecode(arguments['recipe'] as String);
     if (raw is! Json || raw['version'] != 1) {
       throw const FormatException('Expected a version 1 research recipe');
@@ -74,7 +106,11 @@ Future<Json> _research(Library library, Json arguments) async {
     if (steps is! List<Object?> || steps.isEmpty || steps.length > 32) {
       throw const FormatException('Expected 1 to 32 analysis steps');
     }
-    final options = _ResearchOptions({...raw}..remove('steps')..remove('version'));
+    final options = _ResearchOptions(
+      {...raw}
+        ..remove('steps')
+        ..remove('version'),
+    );
     final text = options.string('text');
     final reference = options.optional('reference');
     final pinned = options.map('pins');
@@ -82,7 +118,8 @@ Future<Json> _research(Library library, Json arguments) async {
     options.check();
     for (final review in reviews.entries) {
       final value = review.value;
-      if (value is! Json || !researchStatuses.contains(value['status']) ||
+      if (value is! Json ||
+          !researchStatuses.contains(value['status']) ||
           (value.containsKey('note') && value['note'] is! String) ||
           value.keys.any((k) => k != 'status' && k != 'note')) {
         throw FormatException('Invalid review for ${review.key}');
@@ -108,6 +145,11 @@ Future<Json> _research(Library library, Json arguments) async {
         ..._source(info),
         'role': ids.contains(info.id) ? 'target' : 'reference',
         'revision': info.revision,
+        'author': info.author,
+        'annotation_backends': [
+          for (final a in pack.annotations)
+            if (a.type == 'nlp-provenance') ?a.data['backend'],
+        ],
         'language': info.language,
         'tokens': pack.tokenCount,
         'passages': pack.passageCount,
@@ -121,6 +163,7 @@ Future<Json> _research(Library library, Json arguments) async {
 
     final tables = <String, List<Json>>{};
     final pending = reviews.keys.toSet();
+    final resolved = <Json>[];
     for (final (i, step) in steps.indexed) {
       if (step is! Json) throw FormatException('Expected an object at step ${i + 1}');
       try {
@@ -144,6 +187,7 @@ Future<Json> _research(Library library, Json arguments) async {
           }
         }
         tables[name] = rows;
+        resolved.add(args.resolved);
       } on FormatException catch (e) {
         throw FormatException('Step ${i + 1}: ${e.message}');
       }
@@ -154,11 +198,13 @@ Future<Json> _research(Library library, Json arguments) async {
     }
     return {
       'engine': folioVersionLabel,
+      'format': format,
       'recipe': {
         ...raw,
         'text': targets.map((p) => p.info.id).join(','),
         if (sources.isNotEmpty) 'reference': sources.map((p) => p.info.id).join(','),
         'pins': pins,
+        'steps': resolved,
       },
       'inputs': inputs,
       'unmatched_reviews': pending.toList(),
@@ -190,7 +236,10 @@ String researchCsv(List<Json> rows) {
 String _showResearch(Json result) {
   final tables = result['tables'] as Map<String, List<Json>>;
   if (result['selected'] case final String name) return researchCsv(tables[name]!);
-  return const JsonEncoder.withIndent('  ').convert(result);
+  const pretty = JsonEncoder.withIndent('  ');
+  if (result['format'] == 'methods') return researchMethods(result);
+  if (result['format'] == 'recipe') return pretty.convert(result['recipe']);
+  return pretty.convert(result);
 }
 
 Future<List<Json>> _runAnalysis(
@@ -231,17 +280,23 @@ Future<List<Json>> _runAnalysis(
 
   int window() => args.number('window', 5, 1, 20);
   int limit() => args.number('limit', 100, 1, 10000);
-  String marking() => args.choice(
-    'marking',
-    ['all', 'marked', 'unmarked', 'unknown', 'unmarked_or_unknown'],
+  String marking() => args.choice('marking', [
     'all',
-  );
+    'marked',
+    'unmarked',
+    'unknown',
+    'unmarked_or_unknown',
+  ], 'all');
 
   switch (op) {
     case 'coverage':
       return researchCoverage(slice());
     case 'features':
-      return researchFeatures(slice(), layer: args.string('layer'), unit: args.string('unit', 'pack'));
+      return researchFeatures(
+        slice(),
+        layer: args.string('layer'),
+        unit: args.string('unit', 'pack'),
+      );
     case 'keyness':
       requireSources();
       return researchFeatures(
@@ -356,8 +411,12 @@ Future<List<Json>> _runAnalysis(
         mode: args.named('mode', ReuseMode.values, ReuseMode.hybrid),
         feature: args.named('feature', ReuseFeature.values, ReuseFeature.auto),
         shingleSize: args.number('shingle_size', 3, 1, 12),
+        charShingleSize: args.number('char_shingle_size', 5, 2, 32),
         winnowWindow: args.number('winnow_window', 2, 1, 20),
-        minAlignedTokens: args.number('min_tokens', 4, 2, 300),
+        minAlignedTokens: args.number('min_tokens', 4, 2, 4000),
+        bandWidth: args.number('band_width', 48, 1, 512),
+        gapExtend: args.number('gap_extend', -1, -10, 0),
+        commonSourceIds: args.anchors(sources),
         minIdentity: args.fraction('min_identity', 0.55),
         ocrTolerance: args.number('ocr_tolerance', 1, 0, 3),
         maxShingleFreq: args.number('max_shingle_freq', 120, 1, 100000),

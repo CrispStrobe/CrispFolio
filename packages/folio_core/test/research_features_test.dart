@@ -139,8 +139,12 @@ void main() {
   });
 
   test('distinguishes zero counts from unavailable evidence on either side', () {
-    final a = Subcorpus.ofPacks('a', [_tags('a', ['X', 'X'])]);
-    final b = Subcorpus.ofPacks('b', [_tags('b', ['Y', 'Y'])]);
+    final a = Subcorpus.ofPacks('a', [
+      _tags('a', ['X', 'X']),
+    ]);
+    final b = Subcorpus.ofPacks('b', [
+      _tags('b', ['Y', 'Y']),
+    ]);
     final rows = researchFeatures(a, layer: 'pos', unit: 'pack', reference: b);
     expect(rows.map((r) => r['value']), ['X', 'Y']);
     expect(rows.first['reference_count'], 0);

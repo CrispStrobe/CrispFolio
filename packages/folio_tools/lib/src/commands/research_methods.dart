@@ -1,0 +1,96 @@
+part of '../commands.dart';
+
+/// Quote one JSON argument for the Workbench Console. Its parser unescapes
+/// quotes and backslashes, then interpolates variables inside arguments.
+String researchScript(Json result, String table) {
+  if (!RegExp(r'^[A-Za-z][A-Za-z0-9_-]*$').hasMatch(table)) {
+    throw ArgumentError.value(table, 'table');
+  }
+  final json = jsonEncode(result['recipe'])
+      .replaceAll("'", r'\u0027')
+      .replaceAll(r'$', r'\u0024')
+      .replaceAll(r'\', r'\\')
+      .replaceAll(r'\\"', r'\\\"');
+  return "research --recipe='$json' --table=$table";
+}
+
+/// A plain-text methods appendix without quotation snippets or private notes.
+/// Reproduce the selections with the pinned recipe in the full JSON run.
+String researchMethods(Json result) {
+  final recipe = result['recipe'] as Json;
+  final tables = result['tables'] as Json;
+  final lines = <String>[
+    'CrispFolio ${result['engine']}',
+    'Research recipe v${recipe['version']}',
+    '',
+    'INPUT EDITIONS',
+  ];
+  for (final p in _list(result, 'inputs')) {
+    final backends = (p['annotation_backends'] as List<Object?>).toSet();
+    lines.addAll([
+      '${p['role']} · ${p['id']} · ${p['title']} (${p['language']})',
+      if (p['author'] != null) 'Author · ${p['author']}',
+      if (p['edition'] != null) 'Edition · ${p['edition']}',
+      if (p['translator'] != null) 'Translation · ${p['translator']}',
+      '${p['tokens']} tokens in ${p['passages']} passages',
+      '${p['licence']} · ${p['attribution']}',
+      'Revision · ${p['revision'] ?? 'unspecified'}',
+      'Pack SHA-256 · ${p['sha256']}',
+      if (backends.isNotEmpty) 'Recorded NLP backends · ${backends.join(', ')}',
+      '',
+    ]);
+  }
+  lines.add('ANALYSES');
+  for (final step in _list(recipe, 'steps')) {
+    final name = step['id'] as String;
+    final rows = _list(tables, name);
+    lines.addAll(['', '$name · ${rows.length} rows returned', jsonEncode(step)]);
+    switch (step['op']) {
+      case 'coverage':
+        lines.add('Field presence measures coverage. It does not measure annotation accuracy.');
+        for (final row in rows) {
+          lines.add('${row['pack']} · ${row['layer']} · ${row['observed']}/${row['tokens']}');
+        }
+      case 'features':
+        lines.add('Counts and rates per 10,000 observed tokens. Missing values are excluded.');
+      case 'keyness':
+        lines.add('Signed G² compares pooled value versus other counts among observed tokens.');
+        lines.add('Positive means higher in the target. For log2 ratios only, a zero hit count');
+        lines.add('adds 0.5 to all four cells. No document-level inference or multiple testing.');
+      case 'richness':
+        lines.add('TTR divides distinct types by tokens. MATTR averages over moving windows.');
+      case 'kwic':
+        final n = rows.isEmpty ? 0 : rows.first['total_hits'];
+        lines.add('$n concordance spans before limiting. Offsets are zero-based, end-exclusive.');
+      case 'collocations':
+        lines.add('Each collocate counts once per node window, bounded by the passage.');
+      case 'sketch':
+        lines.add('Relations use available syntax or immediate position, recorded per edition.');
+      case 'ngrams':
+        lines.add('Bundles use the selected form or lemma sequence within passages.');
+      case 'reuse':
+      case 'semantic':
+        if (step['op'] == 'semantic') {
+          lines.add('Centred cosine on prepared indexes. Passages under three tokens are skipped.');
+          lines.add('Retain the model and prepared vectors separately for exact reproduction.');
+        } else {
+          lines.add('Lexical retrieval uses local alignment, rare-word allusions or both.');
+        }
+        lines.add('Scores rank candidates. Markup labels concern the target span only.');
+        lines.add('Neither similarity nor missing citation evidence establishes attribution.');
+        for (final field in ['tier', 'marking', 'status']) {
+          final counts = <String, int>{};
+          for (final row in rows) {
+            final key = row[field] as String;
+            counts[key] = (counts[key] ?? 0) + 1;
+          }
+          lines.add('$field · ${jsonEncode(counts)}');
+        }
+    }
+  }
+  final unmatched = result['unmatched_reviews'] as List<Object?>;
+  if (unmatched.isNotEmpty) {
+    lines.add('Saved decisions outside these results · ${unmatched.length}');
+  }
+  return lines.join('\n');
+}

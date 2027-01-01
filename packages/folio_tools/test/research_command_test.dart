@@ -70,10 +70,20 @@ void main() {
       {..._study, 'unexpected': true},
       {..._study, 'reference': 'a'},
       {..._study, 'steps': <Json>[]},
-      {'version': 1, 'text': 'a', 'steps': [_reuse]},
+      {
+        'version': 1,
+        'text': 'a',
+        'steps': [_reuse],
+      },
       {..._study, 'steps': List.filled(33, _tags)},
-      {..._study, 'steps': ['coverage']},
-      {..._study, 'steps': [_tags, _tags]},
+      {
+        ..._study,
+        'steps': ['coverage'],
+      },
+      {
+        ..._study,
+        'steps': [_tags, _tags],
+      },
       for (final step in <Json>[
         {'op': 'unknown'},
         {..._tags, 'id': 'bad name'},
@@ -83,14 +93,23 @@ void main() {
         {..._kwic, 'window': 0},
         {..._reuse, 'limit': '10'},
         {..._reuse, 'marking': 'certain'},
+        {..._reuse, 'mode': 'paraphrase'},
+        {..._reuse, 'band_width': 0},
+        {..._reuse, 'common_source_ids': ['missing']},
       ])
-        {..._study, 'steps': [step]},
+        {
+          ..._study,
+          'steps': [step],
+        },
       for (final review in <Json>[
         {'status': 'proven'},
         {'status': 'supported', 'note': 3},
         {'status': 'candidate', 'other': true},
       ])
-        {..._study, 'reviews': {'k': review}},
+        {
+          ..._study,
+          'reviews': {'k': review},
+        },
     ]) {
       await expectLater(run(recipe), rejected, reason: jsonEncode(recipe));
     }
@@ -167,8 +186,35 @@ void main() {
     expect(researchCsv([]), isEmpty);
   });
 
+  test('pinned tables can be piped and reviewed from the Workbench Console', () async {
+    final study = {
+      ..._study,
+      'steps': [_kwic, _reuse],
+    };
+    final first = await run(study);
+    final key = _rows(first, 'reuse').single['review_key'] as String;
+    const note = r'''O'Brien | filter "x" == 'y'; $x \n # test''';
+    final reviewed = await run({
+      ...study,
+      'reviews': {
+        key: {'status': 'possible', 'note': note},
+      },
+    });
+    final script = researchScript(reviewed, 'reuse');
+    final session = FolioScriptSession(library);
+    session.variables['x'] = 'substitution';
+    final results = await session.run('\$hits = $script\n\$hits | count');
+    expect(results.first.error, isNull);
+    expect(results.first.rows.single['note'], note);
+    expect(results.first.passageLinks.map((p) => p.textId), unorderedEquals(['a', 'b']));
+    expect(results.last.text, '1 rows');
+  });
+
   test('reviews follow the passage and become unmatched when its edition changes', () async {
-    final study = {..._study, 'steps': [_reuse]};
+    final study = {
+      ..._study,
+      'steps': [_reuse],
+    };
     final initial = await run(study);
     final candidate = _rows(initial, 'reuse').single;
     expect(candidate['target_id'], 'a');

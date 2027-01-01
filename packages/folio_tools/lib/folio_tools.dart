@@ -54,3 +54,4 @@ export 'src/parallel_refinement.dart';
 export 'src/library_concordance.dart';
 
 export 'src/parallel_scroll.dart';
+export 'src/script_runner.dart';

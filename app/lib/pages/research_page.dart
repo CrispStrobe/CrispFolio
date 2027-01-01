@@ -5,7 +5,7 @@ import 'package:file_selector/file_selector.dart' show openFile;
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart'
-    show Json, researchCommand, researchCsv, researchStatuses;
+    show Json, researchCommand, researchCsv, researchMethods, researchScript, researchStatuses;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -13,6 +13,7 @@ import '../parts/common.dart';
 import '../parts/hits.dart';
 import '../parts/save_file.dart';
 import '../words/words.dart';
+import 'console_page.dart';
 import 'reader_page.dart';
 
 /// The editable JSON is the same document accepted by folio research.
@@ -106,6 +107,7 @@ class _ResearchPageState extends State<ResearchPage> {
     }
     setState(() {
       _invalidate();
+      _source = null;
       _editor.text = _pretty.convert(recipe);
     });
   }
@@ -115,6 +117,8 @@ class _ResearchPageState extends State<ResearchPage> {
     final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     await saveFile(name, utf8.encode(data), from: from);
   }
+
+  Future<void> _savePinned() => _save('pinned.json', _pretty.convert(_result!['recipe']));
 
   Future<void> _run() async {
     final shelf = ShelfScope.of(context);
@@ -137,7 +141,9 @@ class _ResearchPageState extends State<ResearchPage> {
       if (steps is! List<Object?>) throw const FormatException('Expected a list of steps');
       if (_needsReference && _source != null && doc['reference'] != _source) {
         if (doc.containsKey('pins') || doc.containsKey('reference')) {
-          throw const FormatException('Edit the reference in the recipe to change an existing comparison');
+          throw const FormatException(
+            'Edit the reference in the recipe to change an existing comparison',
+          );
         }
         doc['reference'] = _source;
       }
@@ -154,11 +160,18 @@ class _ResearchPageState extends State<ResearchPage> {
         if (id != _op) 'id': id,
         if (_op == 'features' || _op == 'keyness') 'layer': _layer,
         if (_op == 'features') 'unit': _unit,
+        if (const {'coverage', 'features', 'keyness', 'richness', 'kwic'}.contains(_op))
+          'structure': ?widget.structure,
         if (_op == 'kwic' || _op == 'collocations') 'query': _query.text,
         if (_op == 'sketch') 'word': _query.text,
         if (_op == 'reuse' || _op == 'semantic') 'marking': _marking,
         if (_op == 'reuse') ...{'mode': 'hybrid', 'min_tokens': 4},
-        if (_op == 'semantic') ...{'model': 'meaning', 'offset': 0, 'count': 20, 'min_cosine': 0.72},
+        if (_op == 'semantic') ...{
+          'model': 'meaning',
+          'offset': 0,
+          'count': 20,
+          'min_cosine': 0.72,
+        },
         if (_op == 'ngrams') ...{'n': 3, 'min_freq': 2},
         if (_op == 'collocations') ...{'window': 5, 'metric': 'logDice'},
       });
@@ -239,10 +252,12 @@ class _ResearchPageState extends State<ResearchPage> {
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
     return PageFrame(
-      title: const Text('Research recipes'),
+      title: 'Research recipes',
       children: [
         Text(widget.pack.info.shownTitle, style: Theme.of(context).textTheme.titleLarge),
-        const Text('Add steps or edit the JSON. Recipes read installed texts and leave them unchanged.'),
+        const Text(
+          'Add steps or edit the JSON. Recipes read installed texts and leave them unchanged.',
+        ),
         const SizedBox(height: 12),
         _choices('Analysis', _op, _operations, (v) => _op = v),
         if (_op == 'features' || _op == 'keyness')
@@ -250,24 +265,28 @@ class _ResearchPageState extends State<ResearchPage> {
             'Layer',
             _layer,
             _labels([
-              'surface', 'lemma', 'pos', 'xpos', 'relation', 'morph',
-              'morph:Voice', 'morph:Case', 'morph:Gender', 'morph:Number', 'morph:Tense',
+              'surface',
+              'lemma',
+              'pos',
+              'xpos',
+              'relation',
+              'morph',
+              'morph:Voice',
+              'morph:Case',
+              'morph:Gender',
+              'morph:Number',
+              'morph:Tense',
             ]),
             (v) => _layer = v,
           ),
         if (_op == 'features')
           _choices('Unit', _unit, _labels(['pack', 'part', 'passage']), (v) => _unit = v),
         if (_needsReference)
-          _choices(
-            'Reference for this recipe',
-            _source,
-            {
-              for (final p in shelf.packs)
-                if (p.id != widget.pack.info.id && isText(p)) p.id: '${p.shownTitle} · ${p.id}',
-              for (final sc in shelf.searchScopes.scopes) 'scope:${sc.id}': 'Scope · ${sc.name}',
-            },
-            (v) => _source = v,
-          ),
+          _choices('Reference for this recipe', _source, {
+            for (final p in shelf.packs)
+              if (p.id != widget.pack.info.id && isText(p)) p.id: '${p.shownTitle} · ${p.id}',
+            for (final sc in shelf.searchScopes.scopes) 'scope:${sc.id}': 'Scope · ${sc.name}',
+          }, (v) => _source = v),
         if (_op == 'reuse' || _op == 'semantic')
           _choices('Target markup', _marking, const {
             'all': 'All candidates',
@@ -282,7 +301,9 @@ class _ResearchPageState extends State<ResearchPage> {
           TextField(
             enabled: !_busy,
             controller: _query,
-            decoration: InputDecoration(labelText: _op == 'sketch' ? 'Word or lemma' : 'Corpus query'),
+            decoration: InputDecoration(
+              labelText: _op == 'sketch' ? 'Word or lemma' : 'Corpus query',
+            ),
           ),
         Align(
           alignment: Alignment.centerLeft,
@@ -321,14 +342,20 @@ class _ResearchPageState extends State<ResearchPage> {
               child: const Text('Open JSON'),
             ),
             TextButton(
-              onPressed: _busy ? null : () => unawaited(_try(() => _save('study.json', _editor.text))),
+              onPressed: _busy
+                  ? null
+                  : () => unawaited(_try(() => _save('study.json', _editor.text))),
               child: const Text('Save recipe'),
             ),
             TextButton(
-              onPressed: _busy ? null : () => unawaited(_try(() async {
-                await Clipboard.setData(ClipboardData(text: _editor.text));
-                shelf.notices.say('Recipe copied');
-              })),
+              onPressed: _busy
+                  ? null
+                  : () => unawaited(
+                      _try(() async {
+                        await Clipboard.setData(ClipboardData(text: _editor.text));
+                        shelf.notices.say('Recipe copied');
+                      }),
+                    ),
               child: const Text('Copy recipe'),
             ),
           ],
@@ -350,12 +377,18 @@ class _ResearchPageState extends State<ResearchPage> {
     final pending = _result!['unmatched_reviews'] as List<String>;
     return [
       const SectionTitle('Results'),
-      _choices('Table', name, {
-        for (final entry in _tables.entries) entry.key: '${entry.key} · ${entry.value.length} rows',
-      }, (v) {
-        _table = v;
-        _start = 0;
-      }),
+      _choices(
+        'Table',
+        name,
+        {
+          for (final entry in _tables.entries)
+            entry.key: '${entry.key} · ${entry.value.length} rows',
+        },
+        (v) {
+          _table = v;
+          _start = 0;
+        },
+      ),
       Wrap(
         spacing: 8,
         children: [
@@ -370,6 +403,29 @@ class _ResearchPageState extends State<ResearchPage> {
                 ? null
                 : () => unawaited(_try(() => _save('run.json', _pretty.convert(_result)))),
             child: const Text('Save run with input checksums'),
+          ),
+          TextButton(
+            onPressed: _busy
+                ? null
+                : () => unawaited(_try(() => _save('methods.txt', researchMethods(_result!)))),
+            child: const Text('Save methods'),
+          ),
+          TextButton(
+            onPressed: _busy ? null : () => unawaited(_try(_savePinned)),
+            child: const Text('Save pinned recipe'),
+          ),
+          TextButton(
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ConsolePage(
+                    pack: widget.pack,
+                    initialScript: researchScript(_result!, name),
+                  ),
+                ),
+              ),
+            ),
+            child: const Text('Open in Console'),
           ),
         ],
       ),
@@ -396,7 +452,13 @@ class _ResearchPageState extends State<ResearchPage> {
                       DataCell(
                         SelectableText(_value(row[k])),
                         onTap: k == 'ref' && row['pack_id'] != null
-                            ? () => unawaited(openReader(context, row['pack_id'] as String, ref: row[k] as String))
+                            ? () => unawaited(
+                                openReader(
+                                  context,
+                                  row['pack_id'] as String,
+                                  ref: row[k] as String,
+                                ),
+                              )
                             : null,
                       ),
                   ],
@@ -416,7 +478,9 @@ class _ResearchPageState extends State<ResearchPage> {
             Text('${_start + 1}–${_start + page.length} of ${rows.length}'),
             IconButton(
               tooltip: 'Next rows',
-              onPressed: _start + _pageSize >= rows.length ? null : () => setState(() => _start += _pageSize),
+              onPressed: _start + _pageSize >= rows.length
+                  ? null
+                  : () => setState(() => _start += _pageSize),
               icon: const Icon(Icons.chevron_right),
             ),
           ],
@@ -456,12 +520,17 @@ class _ResearchPageState extends State<ResearchPage> {
               style: Theme.of(context).textTheme.titleSmall,
             ),
             Text(row['evidence'] as String),
+            if (row['common_source'] case final String hint) Text('Check shared source · $hint'),
             LayoutBuilder(
               builder: (_, box) => box.maxWidth < 480
                   ? Column(crossAxisAlignment: CrossAxisAlignment.start, children: [left, right])
                   : Row(
                       crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [Expanded(child: left), const SizedBox(width: 14), Expanded(child: right)],
+                      children: [
+                        Expanded(child: left),
+                        const SizedBox(width: 14),
+                        Expanded(child: right),
+                      ],
                     ),
             ),
             const SizedBox(height: 8),

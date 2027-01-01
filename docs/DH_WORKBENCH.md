@@ -1,5 +1,7 @@
 # Digital Humanities & Corpus Linguistics Workbench
 
+See [Reproducible corpus studies](RESEARCH.md) for shared GUI and CLI recipes, layer coverage, statistical export and directed reuse review.
+
 CrispFolio unifies the four core digital-humanities workflows — **TEI corpus analysis & citation counting**, **text reuse & unnamed-citation detection**, **Universal Dependencies morphology/syntax**, and **multi-witness collation, stemmatology & critical publishing** — on top of a single offline-first `FOLIO1` pack engine (`packages/folio_core`) shared identically by the CLI (`folio`), MCP server (`folio mcp`), and Flutter GUI (`app/`).
 
 ---
@@ -43,51 +45,75 @@ folio aggregate all --tag=cit --group-by=bibl/@corresp --format=markdown
 folio aggregate plato --tag=persName --group-by=@ref --format=csv
 ```
 
-### Textometry, Sortable KWIC, Keyness, Word Sketches, Thesaurus, Trends, N-Grams, Vocab Growth & Stylometry (`DH-03`, `DH-17`, `DH-21`, `DH-24`–`26`, `DH-29`, `DH-31`–`32`)
+### Textometry, Sortable KWIC, Dispersion Keyness, DFM, Word Sketches, Thesaurus, Trends, N-Grams, Vocab Growth & Stylometry (`DH-03`, `DH-17`, `DH-21`, `DH-24`–`26`, `DH-29`, `DH-31`–`32`, `DH-35`–`36`)
 - **Lexical richness, Vocabulary Growth & Dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, Gries's $DP$, and cumulative **Vocabulary Growth Curves** (`folio vocab-growth` / `vocabularyGrowth`: $V(N)$, $V_1(N)$, fitted Heaps's Law $K$/$\beta$, Zipf rank-frequency $\alpha$, CSV export) across works, parts, reusable `CAT-07` named subcorpora (`scope:<name>`), TEI structural subcorpora (`--structure=quote` / `--structure=-quote`), or **`CorpusGraph` node slices (`DH-32`)** (`--graph-node=clause[typ=WayX]` / `--graph-node=-phrase[function=Objc]`).
 - **Sortable KWIC Concordance & Dispersion Barcode Plot (`DH-29`):** `folio concordance` (`corpus_kwic_concordance` / `kwicConcordance`) supports full CrispFolio queries (including CQL sequences and `in:<tag>`), `scope:<name>`, TEI/Graph subcorpus slicing, sorting by `L1`–`L3`, `R1`–`R3`, `node`, or `document`, AntConc-style dispersion barcodes (ASCII in CLI, visual tick strip in GUI), and CSV/TSV export.
 - **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
-- **Keywords & Specificities (`folio keyness` / `corpus_keyness`):** AntConc/TXM-style subcorpus comparison using signed Dunning Log-Likelihood ($G^2$), Hardie's Log Ratio, %DIFF, and BIC (`scope:<name>`, `--structure`, and `--graph-node` supported).
+- **Dispersion-Aware Keywords & Statistical Hypothesis Tests (`DH-36`, `folio keyness` / `corpus_keyness`):** Compares subcorpora across `--unit=auto|lemma|word|pos|morph|deprel|bigram|trigram`, pairing corpus-level significance ($G^2$, BIC) and effect size (Hardie's Log Ratio, %DIFF) with document/segment **Range %**, **Gries's $DP$**, and **Welch's $t$-test** (`--sort=ll|logratio|pctdiff|welcht`). `folio_core` also provides pure-Dart `welchTTest`, `contingency2x2` ($\chi^2$, Cramér's $V$, odds ratio, and two-sided Fisher's exact test), and `mannKendallTrend` ($\tau$, $p$-value, Spearman $\rho$, reported directly on `folio trends`).
+- **Document-Feature Matrix & R / Python Handoff (`DH-35`, `folio matrix` / `corpus_dfm`):** Builds sparse `docs × features` matrices (`auto`, `lemma`, `word`, `pos`, `morph`, `deprel`, `bigram`, `trigram`, or custom semicolon-separated CQL `--queries=...`) with `raw`, `per10k`, or `tfidf` weighting, paired with `docvars` metadata, exporting dense RFC-4180 **CSV**, sparse **Matrix Market (`.mtx`)**, **tidy TSV**, **docvars CSV**, or ready-to-run **R (`quanteda`)** and **Python (`pandas` / `scikit-learn`)** starter scripts.
 - **Word Sketches, Sketch Diff, Collocation Networks & Distributional Thesaurus (`folio sketch`, `folio sketch-diff`, `folio thesaurus`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words via `sketchDiff` (`deltaLogDice`), builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`), and computes Sketch Engine–style **Distributional Thesaurus** similarity (`distributionalThesaurus`) over shared dependency or collocate profiles.
-- **Word Trends, N-Grams/Skip-Grams, Burrows's Delta Stylometry & Correspondence Analysis (`folio trends`, `folio ngrams`, `folio stylometry`, `--ca=yes`):** Voyant-style multi-series relative-frequency trajectories (`wordTrends`), AntConc/#LancsBox contiguous $n$-grams and $k$-skip lexical bundles with range & PMI (`corpusNgrams`), Würzburg Cosine / Classic / Quadratic **Burrows's Delta** authorship attribution with Neighbor-Joining Newick dendrogram (`burrowsDelta`), and pure-Dart Jacobi SVD Correspondence Analysis.
+- **Word Trends, N-Grams/Skip-Grams, Burrows's Delta Stylometry & Correspondence Analysis (`folio trends`, `folio ngrams`, `folio stylometry`, `--ca=yes`):** Voyant-style multi-series relative-frequency trajectories (`wordTrends`) with Mann–Kendall $\tau$ / Spearman $\rho$, AntConc/#LancsBox contiguous $n$-grams and $k$-skip lexical bundles with range & PMI (`corpusNgrams`), Würzburg Cosine / Classic / Quadratic **Burrows's Delta** authorship attribution with Neighbor-Joining Newick dendrogram (`burrowsDelta`), and pure-Dart Jacobi SVD Correspondence Analysis.
 
 ```sh
 folio concordance scope:patristics 'in:quote lemma:deus' --sort=left1 --format=csv
 folio vocab-growth scope:patristics --graph-node='clause[typ=narrative]' --steps=20
+folio matrix scope:patristics --unit=morph --weighting=tfidf --format=mtx > dfm.mtx
+folio matrix scope:patristics --queries='[pos="VERB" & morph="*Pass*"];in:quote lemma:deus' --format=csv
+folio matrix scope:patristics --format=r > analysis.R
 folio sketch scope:patristics deus --limit=15 --network=graphml
 folio sketch-diff sblgnt λόγος σοφία
 folio thesaurus scope:patristics mundus --limit=15
-folio keyness aug --reference=scope:chronicles --sort=ll
+folio keyness aug --reference=scope:chronicles --unit=morph --sort=welcht
 folio trends aug deus,gratia,fides --segments=10
 folio ngrams scope:patristics --n=3 --skip=1 --min-freq=3 --format=csv
 folio stylometry scope:patristics --target=aug --metric=cosine --mfw=100
 folio textometry scope:patristics --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
-In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, a Voyant-style multi-series **Word trends** line chart, a **Keywords ($G^2$)** subcorpus comparison panel (supporting reference editions and saved `CAT-07` `Scope:` subcorpora), an **N-grams & bundles** explorer (2–5-grams, 1-skip, CSV copy), a **Stylometry (Delta)** comparison panel (Cosine/Classic/Quadratic Delta + Copy Newick), a Voyant Cirrus–style clickable **Word cloud**, a **Vocabulary growth** ($V(N)$ / $V_1(N)$ Heaps/Zipf) chart with CSV export, and—on search hits—an AntConc-style visual **Dispersion plot** + sortable **KWIC concordance** (`L2`/`L1`/`Node`/`R1`/`R2`/`Ref` + Copy CSV) alongside Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view, and toolbar shortcuts to **Word Sketch** (`WordSketchPage` — including side-by-side **Sketch Diff**, tap-to-pivot **Distributional Thesaurus**, and a radial **Collocation Network** canvas with GraphML/DOT copy) and **Text reuse** (`ReusePage`).
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering & grouped citation/tag aggregation (`aggregateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, a Voyant-style multi-series **Word trends** line chart, a dispersion-aware **Keywords ($G^2$ / Log Ratio / Welch $t$)** panel with unit/sort chips and an interactive **Volcano plot**, a **Document-Feature Matrix & R / Python Export** card (CSV / `.mtx` / Tidy TSV / Docvars / R `quanteda` / Python `pandas`), an **N-grams & bundles** explorer (2–5-grams, 1-skip, CSV copy), a **Stylometry (Delta)** comparison panel (Cosine/Classic/Quadratic Delta + Copy Newick), a Voyant Cirrus–style clickable **Word cloud**, a **Vocabulary growth** ($V(N)$ / $V_1(N)$ Heaps/Zipf) chart with CSV export, and—on search hits—an AntConc-style visual **Dispersion plot** + sortable **KWIC concordance** (`L2`/`L1`/`Node`/`R1`/`R2`/`Ref` + Copy CSV) alongside Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view, and toolbar shortcuts to **Workbench Console** (`ConsolePage`), **Word Sketch** (`WordSketchPage`), and **Text reuse** (`ReusePage`).
 
 ---
 
-## 2. Text Reuse, Parallels, Unnamed Citations & Intertextual Citation Graph
+## 2. Text Reuse, Unattributed Citations, Cross-Lingual Paraphrases & Citation Graph
 
-*Unifies Passim, TRACER, text-matcher, Tesserae, Gephi citation graphs, and embedding paraphrase workflows offline.*
+*Unifies Passim, Text-PAIR, TRACER, Tesserae, Gephi citation graphs, and cross-lingual embedding paraphrase workflows offline (`DH-04`–`05`, `DH-18`, `DH-27`, `DH-33`–`34`).*
 
-- **Winnowing Shingle Index + Local Alignment (`DH-04`):** `ReuseIndex` indexes token or spelling-normalized (`spellingKey`) $n$-gram fingerprints across installed packs and aligns candidate windows with OCR-tolerant **Smith-Waterman** local sequence alignment (`smithWatermanTokens`).
-- **Configurable Hybrid Pipeline & Embedding Paraphrase Fusion (`DH-05`, `DH-18`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`), cosine-similarity paraphrase matching (`semanticParaphraseMatches`, `tier: 'paraphrase'`), RFC-4180 CSV export (`exportReuseCsv`), and connected transmission clustering (`clusterReuses`).
+- **Character $k$-Gram & Token Winnowing + Diagonal-Banded Gotoh Affine-Gap Alignment (`DH-04`, `DH-33`):** `ReuseIndex` indexes either token/lemma/spelling shingles or OCR- & clitic-resilient **character $k$-grams** (`--feature=char`, default $k=5$) and aligns candidate windows up to 4,000 tokens via diagonal-banded Gotoh affine-gap Smith–Waterman (`smithWatermanTokens`) with corpus-IDF token weighting, passage distinctiveness (`significance`), and explicit token-level diff operations (`match`, `fuzzy`, `substitute`, `deleteSource`, `insertTarget`).
+- **Explicit-Citation Masking, Common-Source Tagging & Reuse Triage (`DH-33`):** `--unattributed=yes` filters out matches already marked inside TEI `<quote>`/`<cit>`/`<q>` spans or persisted `fontes` apparatus entries; `--common-source=vulgata,sblgnt` tags secondary A↔B reuse explained by a shared canonical anchor; `ReuseTriageRecord` / `addReuseTriageAnnotation` persist scholarly verdicts (`confirmed`, `paraphrase`, `sharedSource`, `allusion`, `falsePositive`) separately from `apparatus fontium`.
+- **Cross-Lingual & Paraphrase Semantic Reuse (`DH-18`, `DH-34`):** `--mode=paraphrase` or `--mode=all` loads mean-centered `MeaningIndex` piece vectors (`semanticParaphrasePieceMatches`) across installed texts in any language, fusing lexical/OCR matches, Tesserae-style rare-word allusions (`ParallelFinder`), and cross-lingual semantic parallels into one ranked & clustered output (`clusterReuses`, `exportReuseCsv`).
 - **Intertextual Citation & Reuse Network (`DH-27`):** `folio citation-graph` (`corpus_citation_graph` / `buildCitationGraph`) unites explicit TEI `<cit>`/`<bibl>`/`<ref>` tags, persisted `fontes`/`testimonium` apparatus entries, and optional text-reuse edges into a directed weighted network with top-cited hub rankings and Gephi **GraphML**, **DOT**, and **CSV** exports.
 
 ```sh
-# All-pairs reuse clustering across installed texts (OCR-tolerant spelling normalization)
-folio reuse vul,aug,thom --mode=hybrid --feature=spelling --cluster=yes
+# Unattributed OCR-tolerant character k-gram reuse + common-source anchor tagging
+folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common-source=vul --cluster=yes
 
-# Scan one work against all installed editions
-folio reuse thom --against=all --mode=verbatim --min-tokens=4
+# Cross-lingual semantic paraphrase + lexical fusion across prepared MeaningIndex packs
+folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min-cosine=0.72 --cluster=yes
 
 # Export combined TEI citations + reuse network for Gephi
 folio citation-graph scope:patristics --include-reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) lets you select multiple installed texts (or tap a saved `CAT-07` `Scope:` chip), choose `hybrid`/`verbatim`/`allusion` and `auto`/`spelling`/`lemma`/`surface`, copy the reproducible JSON recipe, **Copy CSV**, or **Copy Citation GraphML**, switch between tier-badged **Matches** and Passim-style **Clusters**, jump straight into `ReaderPage`, and click **Record fontium** on any match to persist a standoff `fontes` annotation (`addFontiumAnnotation`) directly onto the target pack's *apparatus fontium*.
+In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) supports **All languages** (cross-lingual selection), **Unattributed only** masking, **Common-source anchor** chips, `hybrid`/`verbatim`/`allusion`/`paraphrase`/`all` modes, `auto`/`char`/`spelling`/`lemma`/`surface` features, inline color-coded **token alignment diff strips**, **Record fontium** & **False positive** triage actions, **Open in Workbench Console**, **Copy CLI command**, **Copy CSV**, and **Copy Citation GraphML**.
+
+---
+
+## 2b. Unified Workbench Scripting DSL, CLI REPL & GUI Console (`DH-37`)
+
+*Brings SPSS Syntax Window / RStudio Console / CQP shell reproducibility offline across CLI, Desktop, Mobile, and Web/Wasm.*
+
+- **Pure-Dart Pipeline Language (`parseFolioScript` / `FolioScriptSession`):** Supports `#` comments, `;` / newline statements, `\` continuations, `$var = ...` bindings with `$var` interpolation, every registered CrispFolio command (`search`, `concordance`, `keyness`, `matrix`, `sketch`, `reuse`, `stemma`, `graph-search`, etc.), built-ins (`texts`, `vars`, `clear`, `help [cmd]`), and composable pipes (`| filter <field><op><val>`, `| sort <field> [asc|desc]`, `| take <n>`, `| count [by=<field>]`, `| select <cols>`, `| csv`, `| tsv`, `| json`).
+- **CLI & GUI Parity:** Run headless `.folio` scripts (`folio run study.folio` / `folio run --expr '...' --json`) or an interactive terminal REPL (`folio shell`), or open **Workbench console** (`ConsolePage`) directly from the terminal icon (`</>`) in `StatisticsPage`, `ReusePage`, or `WordSketchPage`—pre-filled with the active command, clickable `$var` chips, copyable reproducible `.folio` script export, and one-tap **Open in Reader** jump chips on matching passages.
+
+```sh
+folio run --expr '
+  $pool = "vul,aug,thom"
+  $r = reuse $pool mode=hybrid feature=char unattributed=yes common_source=vul
+  $r | filter aligned_tokens>=5 | count by=tier
+  $r | select tier,score,significance,common_source | csv
+'
+folio shell
+```
 
 ---
 
@@ -168,6 +194,7 @@ Every CLI command is exposed identically over `folio mcp`:
 | `folio aggregate` | `aggregate_tei_structure` |
 | `folio concordance` | `corpus_kwic_concordance` |
 | `folio vocab-growth` | `corpus_vocab_growth` |
+| `folio matrix` | `corpus_dfm` |
 | `folio sketch` | `word_sketch` |
 | `folio sketch-diff` | `word_sketch_diff` |
 | `folio thesaurus` | `word_thesaurus` |
