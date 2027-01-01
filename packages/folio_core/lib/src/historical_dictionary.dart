@@ -6,6 +6,7 @@ library;
 
 import 'fold.dart';
 import 'pack.dart';
+import 'reception_links.dart';
 import 'scholarly_identity.dart';
 import 'unicode.dart';
 
@@ -822,12 +823,23 @@ const Map<String, String> _citationWorkAbbreviations = {
   'arist. an. pr.': 'work:aristotle/prior-analytics',
   'arist. an. post.': 'work:aristotle/posterior-analytics',
   'arist. de int.': 'work:aristotle/de-interpretatione',
+  'arist. poet.': 'work:aristotle/poetics',
+  'arist. rhet.': 'work:aristotle/rhetoric',
+  'arist. top.': 'work:aristotle/topics',
+  'arist. cael.': 'work:aristotle/de-caelo',
+  'arist. gc': 'work:aristotle/de-generatione-et-corruptione',
   'plat. resp.': 'work:plato/republic',
   'pl. resp.': 'work:plato/republic',
   'plat. tim.': 'work:plato/timaeus',
   'pl. tim.': 'work:plato/timaeus',
   'plat. phd.': 'work:plato/phaedo',
   'pl. phd.': 'work:plato/phaedo',
+  'plat. phdr.': 'work:plato/phaedrus',
+  'pl. phdr.': 'work:plato/phaedrus',
+  'plat. soph.': 'work:plato/sophist',
+  'pl. soph.': 'work:plato/sophist',
+  'plat. men.': 'work:plato/meno',
+  'pl. men.': 'work:plato/meno',
   'plat. symp.': 'work:plato/symposium',
   'pl. symp.': 'work:plato/symposium',
   'plat. parm.': 'work:plato/parmenides',
@@ -848,15 +860,20 @@ const Map<String, String> _citationWorkAbbreviations = {
   'thom. scg': 'work:thomas-aquinas/summa-contra-gentiles',
   'scg': 'work:thomas-aquinas/summa-contra-gentiles',
   'avic. shifa': 'work:ibn-sina/kitab-al-shifa',
+  'avic. najat': 'work:ibn-sina/kitab-al-najat',
   'avic. isharat': 'work:ibn-sina/al-isharat-wa-l-tanbihat',
   'ghaz. tahafut': 'work:al-ghazali/tahafut-al-falasifa',
   'averr. tt': 'work:ibn-rushd/tahafut-al-tahafut',
   'maim. guide': 'work:maimonides/guide-for-the-perplexed',
   'maim. mt': 'work:maimonides/mishneh-torah',
+  'maim. millot': 'work:maimonides/millot-ha-higgayon',
   'ys': 'work:patanjali/yogasutra',
   'bsb': 'work:shankara/brahmasutrabhashya',
   'mmk': 'work:nagarjuna/mulamadhyamakakarika',
   'krv': 'work:kant/kritik-der-reinen-vernunft',
+  'kpv': 'work:kant/kritik-der-praktischen-vernunft',
+  'ku': 'work:kant/kritik-der-urteilskraft',
+  'wdl': 'work:hegel/wissenschaft-der-logik',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
@@ -871,7 +888,7 @@ String? resolveCitationWorkId(HistoricalDictionaryCitation citation) {
   if (direct != null) {
     return lookupScholarlyWork(direct)?.id;
   }
-  return lookupScholarlyWork(raw)?.id;
+  return lookupScholarlyWork(raw)?.id ?? resolveLocusWorkId(raw);
 }
 
 /// Extracts candidate primary-source citations embedded inside raw historical

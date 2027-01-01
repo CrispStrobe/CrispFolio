@@ -3055,6 +3055,23 @@ void main() {
       final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
       expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
 
+      // Concept co-occurrence network export (--format=graphml & --format=dot) and --progression=yes.
+      final gmlRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'graphml'});
+      expect(cmd.show(gmlRes), contains('<graphml '));
+      expect(cmd.show(gmlRes), contains('virtue-arete'));
+      final dotRes = await cmd.run(lib, {'text': 'ethics-de', 'format': 'dot'});
+      expect(cmd.show(dotRes), startsWith('graph '));
+      expect(cmd.show(dotRes), contains('--'));
+      final progRes = await cmd.run(lib, {'text': 'ethics-de', 'progression': 'yes', 'bins': 2});
+      expect(progRes['progression'], isA<Map<Object?, Object?>>());
+      expect(cmd.show(progRes), contains('Concept progression:'));
+      final progTsv = await cmd.run(lib, {
+        'text': 'ethics-de',
+        'progression': 'yes',
+        'format': 'tsv',
+      });
+      expect(cmd.show(progTsv), startsWith('concept_id\tlabel\tdomain\ttotal_passages\t'));
+
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
         'domain': 'Ethics',
