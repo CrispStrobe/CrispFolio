@@ -61,6 +61,8 @@ const _camenaWave6Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d350bb484934eb20c9278900fa68684ec364dc89/packs';
 const _multiscriptOcrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
+const _multiscriptOcrBatch2Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6ca1e086f3030cc1d7d4fe0df33c5256a8572108/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -2385,4 +2387,62 @@ final _camenaZwinger1724 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave6Packs,
   madeSha256: '189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d',
+);
+
+final _freytag1837Ocr = CatalogueEntry.made(
+  6.0,
+  () => PackInfo(
+    id: 'freytag-1837-ocr',
+    title: 'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)',
+    author: 'Georg Wilhelm Freytag',
+    edition: 'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Georg Wilhelm Freytag, Lexicon Arabico-Latinum ex opere suo maiore in usum tironum '
+        'excerptum (Halle: C. A. Schwetschke, 1837). Internet Archive item bub_gb_4QRaHXuTzAUC '
+        '(Public Domain Mark 1.0). 2-column Tesseract ara+lat OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_4QRaHXuTzAUC',
+    revision:
+        'Halle 1837 707-pp IA PDM 1.0 column OCR TEI SHA-256 8c321836af923130c7b6f3c0341429b26be0e449a5be84c47538d9a3dbbcfa7a',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 complete 1-volume abridged Arabic -> Latin lexicon recovered via sharded 2-column Tesseract ara+lat OCR (97,142 Arabic + 1,450,404 Latin chars across 707 pages).',
+      '7,836 Arabic-script candidate entries with 19,947 segmented senses (5,161 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/freytag-1837-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch2Packs,
+  madeSha256: '5ad6da0a156e9e2a71cf4c7c814c61e659bf3cba4720b6217b9ca1729505921a',
+);
+
+final _wahrmund1887ArDeOcr = CatalogueEntry.made(
+  9.0,
+  () => PackInfo(
+    id: 'wahrmund-1887-ar-de-ocr',
+    title:
+        'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition:
+        'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache, Erste '
+        'Abtheilung: أ–ش (2nd ed., Giessen: J. Ricker, 1887). Internet Archive item '
+        'handwrterbuchde00wahrgoog (NOT_IN_COPYRIGHT, public domain). 2-column Tesseract '
+        'ara+frk+deu OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/handwrterbuchde00wahrgoog',
+    revision:
+        'Giessen 1887 Part 1 1053-pp IA PD column OCR TEI SHA-256 b295505de118c92897c213fa456e33e2563ad95b08919a9436e215cfc1735079',
+    references: 'lexicon',
+    notes: const [
+      'Tier A Public Domain (NOT_IN_COPYRIGHT) Arabic -> German dictionary covering Part 1 (Erste Abtheilung: أ–ش) recovered via sharded 2-column Tesseract ara+frk+deu OCR (227,943 Arabic + 1,205,464 German/Latin chars across 1,053 pages).',
+      '19,151 Arabic-script candidate entries with 48,822 segmented senses (10,837 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance. Part 2 (ص–ي) awaits a rights-cleared scan.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/wahrmund-1887-ar-de-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrBatch2Packs,
+  madeSha256: '8bc7eecbe8809155940213252faadec74ef1aac38199ebdcd99464e0064fee4a',
 );

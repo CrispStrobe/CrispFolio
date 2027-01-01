@@ -65,6 +65,9 @@ void main() {
     expect(lookupHistoricalDictionary('Lewis 1890')?.licence, 'CC-BY-SA-4.0');
     expect(lookupHistoricalDictionary('lane-ar')?.licence, 'CC-BY-SA-3.0-US');
     expect(lookupHistoricalDictionary('Du Cange')?.licence, 'CC-BY-NC-SA-3.0');
+    expect(lookupHistoricalDictionary('freytag-1837-ocr')?.sourceLanguage, 'ar');
+    expect(lookupHistoricalDictionary('freytag-1837-ocr')?.targetLanguage, 'la');
+    expect(lookupHistoricalDictionary('wahrmund-1887-ar-de-ocr')?.id, 'wahrmund-ar');
   });
 
   test(

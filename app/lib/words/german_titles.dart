@@ -730,7 +730,6 @@ const germanTitles = {
       'Wahrmund Deutsch-Neuarabisches Handwörterbuch · 1870 (Spalten-OCR, ungeprüft)',
   'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
       'Gießen 1870 (Bd. II, de→ar) · IA PDM 1.0 frk+deu+ara Spalten-OCR, 2.921 Kandidateneinträge',
-
   'Wahrmund Arabic–German Dictionary (OCR, needs review)':
       'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
   'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries':
@@ -779,4 +778,11 @@ const germanTitles = {
       'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
   'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
       'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 Einträge',
+  'Freytag Lexicon Arabico-Latinum · 1837 (column OCR, needs review)':
+      'Freytag Lexicon Arabico-Latinum · 1837 (Spalten-OCR, ungeprüft)',
+  'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat column OCR, 7,836 candidate entries':
+      'Halle 1837 (ar→la) · IA PDM 1.0 ara+lat Spalten-OCR, 7.836 Kandidateneinträge',
+  'Wahrmund Neuarabisch–Deutsches Handwörterbuch · 1887, Part 1: أ–ش (column OCR, needs review)':
+      'Wahrmund Neuarabisch-Deutsches Handwörterbuch · 1887, Teil 1: أ–ش (Spalten-OCR, ungeprüft)',
+  'Giessen 1887 (Part 1: أ–ش, ar→de) · IA Public Domain ara+frk+deu column OCR, 19,151 candidate entries': 'Gießen 1887 (Teil 1: أ–ش, ar→de) · IA Gemeinfrei ara+frk+deu Spalten-OCR, 19.151 Kandidateneinträge',
 };

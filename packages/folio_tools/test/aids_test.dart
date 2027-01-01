@@ -268,6 +268,15 @@ void main() {
       expect(ids(_info('ar'), AidKind.dictionary), contains('wahrmund-ar-de'));
       expect(ids(_info('ar'), AidKind.dictionary), contains('freedict-ara-eng'));
     }
+    expect(
+      ids(_info('ar'), AidKind.dictionary),
+      containsAll([
+        'steingass-1884-ocr',
+        'kazimirski-1860-ocr',
+        'freytag-1837-ocr',
+        'wahrmund-1887-ar-de-ocr',
+      ]),
+    );
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);
     // The model for modern Hebrew makes the Bible worse.
     expect(ids(_info('hbo'), AidKind.points), [

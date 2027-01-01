@@ -558,6 +558,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _steingass1884Ocr,
   _kazimirski1860Ocr,
   _wahrmundArDe,
+  _freytag1837Ocr,
+  _wahrmund1887ArDeOcr,
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _dehkhodaFaEn,
   _steingass1892Ocr,
