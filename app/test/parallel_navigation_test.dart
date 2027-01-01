@@ -80,8 +80,10 @@ void main() {
     requests.last.complete(linked.pack.build());
     await tester.pumpAndSettle();
     expect(find.byType(ParallelPanesPage), findsNothing);
-    expect(find.byKey(ValueKey('column-${matchedId('dux-la', 'weiss-de')}')), findsOneWidget);
-    expect(find.textContaining('schreibt Gleichnisse'), findsWidgets);
+    final id = matchedId('dux-la', 'weiss-de');
+    expect(find.byKey(ValueKey('column-$id')), findsOneWidget);
+    final shown = tester.widgetList<PassageText>(find.byType(PassageText));
+    expect(shown.any((w) => w.pack.info.id == id && w.from < w.to), isTrue);
     expect(tester.takeException(), isNull);
   });
 
