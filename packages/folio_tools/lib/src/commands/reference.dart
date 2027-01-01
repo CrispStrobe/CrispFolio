@@ -157,6 +157,20 @@ Future<Json> _define(Library library, Json a) async {
               (rows.last['ref'] as String).split('~').first == pack.refs[p].split('~').first) {
             final joined = '${rows.last['text']} $text';
             rows.last['gloss'] = rows.last['text'] = joined;
+            final lastSenses = rows.last['senses'];
+            if (lastSenses is List && lastSenses.isNotEmpty && lastSenses.last is Map) {
+              final s = (lastSenses.last as Map).cast<String, Object?>();
+              s['definition'] = '${s['definition'] ?? ''} $text'.trim();
+              s['gloss'] = '${s['gloss'] ?? ''} $text'.trim();
+            }
+            final lastLexical = rows.last['lexical'];
+            if (lastLexical is Map) {
+              final lexSenses = lastLexical['senses'];
+              if (lexSenses is List && lexSenses.isNotEmpty && lexSenses.last is Map) {
+                final s = (lexSenses.last as Map).cast<String, Object?>();
+                s['definition'] = '${s['definition'] ?? ''} $text'.trim();
+              }
+            }
             continue;
           }
         }

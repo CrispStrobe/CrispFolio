@@ -34,6 +34,7 @@ class _Articles {
     String? reviewStatus,
     List<LexicalSenseRecord> senses = const [],
     List<LexicalFormRecord> forms = const [],
+    List<String> notes = const [],
     String structure = 'explicit',
     String? partOfSpeech,
   }) {
@@ -82,6 +83,7 @@ class _Articles {
         partOfSpeech: partOfSpeech,
         senses: senses,
         forms: forms,
+        notes: notes,
         structure: structure,
         provisional: senses.any((s) => s.provisional) || forms.any((f) => f.provisional),
       );
@@ -249,27 +251,36 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
         if (line.startsWith('Derived from: ') || line.startsWith('Derivative: '))
           line.substring(line.indexOf(': ') + 2),
     ];
-    final gloss = article.firstWhere(
-      (line) =>
-          !line.startsWith('Root: ') &&
-          !line.startsWith('Derived from: ') &&
-          !line.startsWith('Derivative: '),
-      orElse: () => '',
-    );
+    final senseLines = <String>[];
+    final metaNotes = <String>[];
+    for (final line in article) {
+      if (line.startsWith('Root: ') ||
+          line.startsWith('Derived from: ') ||
+          line.startsWith('Derivative: ')) {
+        metaNotes.add(line);
+      } else {
+        senseLines.add(line);
+      }
+    }
+    final gloss = senseLines.firstOrNull ?? '';
     final clean = article.toList();
+    final normPos = normalizeLexiconPos(pos);
+    final wordKey = word.replaceAll(' ', '_');
     out.add(
       word,
       clean,
       layers: {
         if (roots[root] case final letters?) 'root': letters.replaceAll(' ', ''),
-        if (pos.isNotEmpty) 'pos': pos,
+        if (normPos.isNotEmpty) 'pos': normPos else if (pos.isNotEmpty) 'pos': pos,
         if (gloss.isNotEmpty) 'gloss': gloss,
         if (related.isNotEmpty) 'related': related.join('|'),
       },
+      partOfSpeech: pos.isNotEmpty ? pos : null,
+      notes: metaNotes,
       senses: [
-        for (final (i, line) in clean.indexed)
+        for (final (i, line) in senseLines.indexed)
           LexicalSenseRecord(
-            id: '${word.replaceAll(' ', '_')}.s${i + 1}',
+            id: '$wordKey.${pos.isEmpty ? 'x' : pos}.s${i + 1}',
             order: i + 1,
             definition: line,
           ),
@@ -292,6 +303,8 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
   }
   if (senses.isEmpty) throw const FormatException('No Arabic WordNet lemmas');
   for (final MapEntry(key: sense, value: words) in senses.entries) {
+    final posCode = sense.split('-').lastOrNull ?? '';
+    final normPos = normalizeLexiconPos(posCode);
     for (final word in words) {
       final synonyms = words.where((w) => w != word).toList();
       final lines = [
@@ -301,14 +314,20 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
       out.add(
         word,
         lines,
-        layers: {if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|')},
+        layers: {
+          if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          if (normPos.isNotEmpty) 'pos': normPos,
+        },
+        partOfSpeech: normPos.isNotEmpty ? normPos : null,
         senses: [
-          for (final (i, line) in lines.indexed)
-            LexicalSenseRecord(
-              id: '${word.replaceAll(' ', '_')}.s${i + 1}',
-              order: i + 1,
-              definition: line,
-            ),
+          LexicalSenseRecord(
+            id: sense,
+            order: 1,
+            definition: synonyms.isNotEmpty
+                ? 'Synonyms: ${synonyms.join('، ')}'
+                : 'Princeton WordNet 3.0 synset: $sense',
+            labels: ['synset $sense'],
+          ),
         ],
       );
     }
@@ -339,12 +358,15 @@ ImportResult importArabicVerbTables(Iterable<String> tables, PackInfo info) {
     out.add(
       root,
       lines,
+      layers: const {'pos': 'verb'},
+      partOfSpeech: 'verb',
       senses: [
         for (final (i, line) in lines.indexed)
           LexicalSenseRecord(
             id: '${root.replaceAll(' ', '_')}.s${i + 1}',
             order: i + 1,
             definition: line,
+            labels: [if (line.contains(' · ')) line.split(' · ').first.trim()],
           ),
       ],
     );
@@ -830,20 +852,30 @@ class _BibleArticles {
     for (final m in _words.allMatches(cleanBody)) {
       pack.token(m[1]!, after: m[2]!);
     }
-    final definitions = [
+    final lines = [
       for (final line in cleanBody.split('\n'))
         if (line.trim().isNotEmpty) line.trim(),
     ];
-    addLexicalAnnotation(
-      pack,
-      start: start,
-      ref: ref,
-      headword: head,
-      senses: [
-        for (final (i, definition) in definitions.indexed)
-          LexicalSenseRecord(id: '$ref.s${i + 1}', order: i + 1, definition: definition),
-      ],
-    );
+    final numberedIdx = [
+      for (final (i, line) in lines.indexed)
+        if (hasLeadingSenseMarker(line)) i,
+    ];
+    final bibleSenses = numberedIdx.length >= 2
+        ? [
+            for (final (i, from) in numberedIdx.indexed)
+              LexicalSenseRecord(
+                id: '$ref.s${i + 1}',
+                order: i + 1,
+                definition: lines
+                    .sublist(from, i + 1 < numberedIdx.length ? numberedIdx[i + 1] : lines.length)
+                    .join('\n'),
+              ),
+          ]
+        : [
+            if (cleanBody.isNotEmpty)
+              LexicalSenseRecord(id: '$ref.s1', order: 1, definition: cleanBody),
+          ];
+    addLexicalAnnotation(pack, start: start, ref: ref, headword: head, senses: bibleSenses);
   }
 
   ImportResult finish(int expected, int empty) {

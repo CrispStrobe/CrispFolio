@@ -12,6 +12,7 @@ void addLexicalAnnotation(
   String? partOfSpeech,
   List<LexicalSenseRecord> senses = const [],
   List<LexicalFormRecord> forms = const [],
+  List<String> notes = const [],
   String structure = 'explicit',
   bool provisional = false,
 }) {
@@ -23,6 +24,7 @@ void addLexicalAnnotation(
     partOfSpeech: partOfSpeech,
     senses: senses,
     forms: forms,
+    notes: notes,
     structure: structure,
     provisional: provisional,
   );

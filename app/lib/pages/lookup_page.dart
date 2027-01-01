@@ -59,6 +59,8 @@ class _LookupPageState extends State<LookupPage> {
   bool _prefilled = false;
   bool _byForm = false;
   String? _asked;
+  String? _highlightSenseId;
+  int _searchLimit = 60;
   Future<List<Json>>? _result;
   Future<Json>? _searchResult;
 
@@ -77,22 +79,25 @@ class _LookupPageState extends State<LookupPage> {
     super.dispose();
   }
 
-  void _openHit(String headword, String dictionaryId) {
+  void _openHit(String headword, String dictionaryId, {String? senseId}) {
     _field.text = headword;
     setState(() {
       _mode = _LocalLookupMode.entry;
       _local = dictionaryId;
+      _highlightSenseId = senseId?.trim().isNotEmpty == true ? senseId!.trim() : null;
       _searchResult = null;
     });
-    _run();
+    _run(keepHighlight: true);
   }
 
-  void _run() {
+  void _run({bool keepHighlight = false, bool keepLimit = false}) {
     ArabicTyping.finish(_field);
     final word = _field.text.trim();
     if (word.isEmpty) return;
     final shelf = ShelfScope.of(context);
     _asked = word;
+    if (!keepHighlight) _highlightSenseId = null;
+    if (!keepLimit) _searchLimit = 60;
     if (!_isOnline && !shelf.packs.any((p) => p.references == 'lexicon')) {
       setState(() {
         _result = null;
@@ -106,7 +111,7 @@ class _LookupPageState extends State<LookupPage> {
         'query': word,
         if (_local.isNotEmpty) 'dictionary': _local,
         if (_posFilter.isNotEmpty) 'pos': _posFilter,
-        'limit': 60,
+        'limit': _searchLimit,
       });
       setState(() {
         _result = null;
@@ -324,6 +329,7 @@ class _LookupPageState extends State<LookupPage> {
         if (_searchResult case final searchResult?)
           Later<Json>(key: ObjectKey(searchResult), searchResult, explain: explain, (data) {
             final hits = (data['hits'] as List? ?? const []).cast<Json>();
+            final hasMore = data['hasMore'] == true;
             if (hits.isEmpty) {
               return Message(
                 _mode == _LocalLookupMode.lemmata
@@ -345,9 +351,28 @@ class _LookupPageState extends State<LookupPage> {
                       : _SenseHitTile(
                           hit: hit,
                           info: shelf.packById(hit['dictionary'] as String),
-                          onOpen: () =>
-                              _openHit(hit['headword'] as String, hit['dictionary'] as String),
+                          onOpen: () {
+                            final sense = hit['sense'];
+                            final senseId = sense is Map ? (sense['id'] as String?) : null;
+                            _openHit(
+                              hit['headword'] as String,
+                              hit['dictionary'] as String,
+                              senseId: senseId,
+                            );
+                          },
                         ),
+                if (hasMore)
+                  Align(
+                    alignment: AlignmentDirectional.centerStart,
+                    child: TextButton(
+                      key: const ValueKey('lookup-show-more'),
+                      onPressed: () {
+                        _searchLimit += 60;
+                        _run(keepLimit: true);
+                      },
+                      child: Text(tr('Show more')),
+                    ),
+                  ),
               ],
             );
           }),
@@ -362,7 +387,7 @@ class _LookupPageState extends State<LookupPage> {
                       : Message(tr('Nothing found. Try the basic form of the word.'))
                 : _isOnline
                 ? Column(children: [for (final e in entries) _OnlineEntry(e)])
-                : Entries(entries, place: widget.place),
+                : Entries(entries, place: widget.place, highlightSenseId: _highlightSenseId),
           ),
         if (_isOnline)
           Credit(

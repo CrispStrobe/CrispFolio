@@ -17,8 +17,10 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
   final text = dictionary.layer('text');
   final info = dictionary.info;
   final ref = dictionary.refs[passage];
+  final detectedPos = entryPosOf(dictionary, passage);
+  final anns = dictionary.annotationsOf(passage).toList(growable: false);
 
-  for (final annotation in dictionary.annotationsOf(passage)) {
+  for (final annotation in anns) {
     if (annotation.type != 'lexical') continue;
     final raw = annotation.data['json'];
     if (raw == null || raw.isEmpty) continue;
@@ -26,7 +28,22 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
       final decoded = jsonDecode(raw);
       if (decoded is Map) {
         final record = LexicalEntryRecord.fromJson(decoded.cast<String, Object?>());
-        if (record.senses.isNotEmpty || record.forms.isNotEmpty) return record;
+        if (record.senses.isNotEmpty || record.forms.isNotEmpty) {
+          if ((record.partOfSpeech ?? '').isEmpty && detectedPos.isNotEmpty) {
+            return LexicalEntryRecord(
+              id: record.id,
+              headword: record.headword,
+              language: record.language,
+              partOfSpeech: detectedPos,
+              senses: record.senses,
+              forms: record.forms,
+              structure: record.structure,
+              provisional: record.provisional,
+              notes: record.notes,
+            );
+          }
+          return record;
+        }
       }
     } on FormatException {
       // A malformed annotation must not hide the readable article.
@@ -42,6 +59,7 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
       id: ref,
       headword: headword,
       language: info.language,
+      partOfSpeech: detectedPos.isNotEmpty ? detectedPos : null,
       structure: 'fallback',
       provisional: true,
     );
@@ -52,38 +70,104 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
   if (bodyStart > end) bodyStart = end;
 
   final senses = <LexicalSenseRecord>[];
-  final teiSense = dictionary.layer('teiSense');
-  final hasTeiSenses =
-      teiSense != null &&
-      [for (var t = bodyStart; t < end; t++) teiSense.value(t)].any((v) => v == '1');
-  if (hasTeiSenses) {
-    StringBuffer? current;
+  var hasExplicitSense = false;
+
+  // Explicit `sense` annotations (e.g. UBS Greek/Hebrew dictionaries, Ramminger).
+  final senseAnns = [
+    for (final a in anns)
+      if (a.type == 'sense') a,
+  ];
+  if (senseAnns.isNotEmpty) {
     var order = 0;
-    for (var t = bodyStart; t < end; t++) {
-      final line = text.value(t).trim();
-      if (line.isEmpty) continue;
-      if (teiSense.value(t) == '1') {
-        if (current != null) {
-          order++;
-          _addSense(senses, ref, order, current.toString(), provisional);
-        }
-        current = StringBuffer(line);
-      } else if (current != null) {
-        current
-          ..writeln()
-          ..write(line);
-      }
-    }
-    if (current != null) {
+    for (final a in senseAnns) {
+      final gloss = (a.data['gloss'] ?? '').trim();
+      final explicitDef = (a.data['definition'] ?? a.data['text'] ?? '').trim();
+      final spanText = a.end > a.start ? dictionary.text(a.start, a.end).trim() : '';
+      final definition = explicitDef.isNotEmpty
+          ? explicitDef
+          : (spanText.isNotEmpty ? spanText : gloss);
+      if (definition.isEmpty) continue;
       order++;
-      _addSense(senses, ref, order, current.toString(), provisional);
+      final domain = (a.data['domain'] ?? a.data['label'] ?? '').trim();
+      final statusRaw = (a.data['status'] ?? '').trim().toLowerCase();
+      final labels = <String>[
+        if (domain.isNotEmpty) domain,
+        if (gloss.isNotEmpty && gloss != definition) gloss,
+      ];
+      final id = (a.data['id'] ?? '').trim();
+      senses.add(
+        LexicalSenseRecord(
+          id: id.isNotEmpty ? id : '$ref.s$order',
+          order: order,
+          definition: definition,
+          labels: labels,
+          provisional: provisional || statusRaw == 'candidate' || statusRaw == 'needs_review',
+        ),
+      );
+    }
+    hasExplicitSense = senses.isNotEmpty;
+  }
+
+  // Older Abbott-Smith packs store hierarchical sense paths in `sensePath`.
+  if (senses.isEmpty) {
+    final sensePath = dictionary.layer('sensePath');
+    if (sensePath != null) {
+      var order = 0;
+      for (var t = bodyStart; t < end; t++) {
+        final path = sensePath.value(t).trim();
+        if (path.isEmpty) continue;
+        final line = text.value(t).trim();
+        if (line.isEmpty) continue;
+        order++;
+        senses.add(
+          LexicalSenseRecord(
+            id: '$ref.$path',
+            order: order,
+            definition: line,
+            labels: [path],
+            provisional: provisional,
+          ),
+        );
+      }
+      hasExplicitSense = senses.isNotEmpty;
+    }
+  }
+
+  var hasTeiSenses = false;
+  if (senses.isEmpty) {
+    final teiSense = dictionary.layer('teiSense');
+    hasTeiSenses =
+        teiSense != null &&
+        [for (var t = bodyStart; t < end; t++) teiSense.value(t)].any((v) => v == '1');
+    if (hasTeiSenses) {
+      StringBuffer? current;
+      var order = 0;
+      for (var t = bodyStart; t < end; t++) {
+        final line = text.value(t).trim();
+        if (line.isEmpty) continue;
+        if (teiSense.value(t) == '1') {
+          if (current != null) {
+            order++;
+            _addSense(senses, ref, order, current.toString(), provisional);
+          }
+          current = StringBuffer(line);
+        } else if (current != null) {
+          current
+            ..writeln()
+            ..write(line);
+        }
+      }
+      if (current != null) {
+        order++;
+        _addSense(senses, ref, order, current.toString(), provisional);
+      }
     }
   }
 
   var hasWordnet = false;
   if (senses.isEmpty) {
     final wordnet = [
-      for (final a in dictionary.annotationsOf(passage))
+      for (final a in anns)
         if (a.type == 'wordnet') a,
     ]..sort((a, b) => a.start.compareTo(b.start));
     if (wordnet.isNotEmpty) {
@@ -93,10 +177,7 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
         final from = a.start.clamp(bodyStart, end);
         final to = a.end.clamp(from, end);
         if (from >= to) continue;
-        final definition = [
-          for (var t = from; t < to; t++)
-            if (text.value(t).trim().isNotEmpty) text.value(t).trim(),
-        ].join('\n');
+        final definition = dictionary.text(from, to).trim();
         if (definition.isEmpty) continue;
         order++;
         final labels = <String>[
@@ -120,14 +201,14 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
 
   var numbered = false;
   if (senses.isEmpty) {
+    final bodyText = bodyStart < end ? dictionary.text(bodyStart, end) : '';
     final lines = [
-      for (var t = bodyStart; t < end; t++)
-        if (text.value(t).trim().isNotEmpty) text.value(t).trim(),
+      for (final line in bodyText.split('\n'))
+        if (line.trim().isNotEmpty) line.trim(),
     ];
-    final heading = RegExp(r'^(?:\d+|[IVXLC]+|[A-Za-z])[.)]\s+');
     final starts = [
       for (final (i, line) in lines.indexed)
-        if (heading.hasMatch(line)) i,
+        if (hasLeadingSenseMarker(line)) i,
     ];
     if (starts.length >= 2) {
       numbered = true;
@@ -143,8 +224,11 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
     id: ref,
     headword: headword,
     language: info.language,
+    partOfSpeech: detectedPos.isNotEmpty ? detectedPos : null,
     senses: senses,
-    structure: hasTeiSenses
+    structure: hasExplicitSense
+        ? 'explicit'
+        : hasTeiSenses
         ? 'teiSense'
         : hasWordnet
         ? 'wordnet'

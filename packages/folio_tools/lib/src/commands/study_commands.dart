@@ -273,16 +273,46 @@ final List<Command> _studyCommands = [
               const {'explicit', 'teiSense', 'wordnet', 'numbered'}.contains(lexical['structure']);
           final headline =
               '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']}${e['articleLabel'] != null && e['articleLabel'] != e['headword'] ? ' [${e['articleLabel']}]' : ''} (${e['dictionary']}, ${e['ref']})${e['reviewStatus'] == null ? '' : ' [${e['reviewStatus']}]'}${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
+          final notes = lexical is Map
+              ? ((lexical['notes'] as List<Object?>?) ?? const <Object?>[])
+              : const <Object?>[];
+          final forms = lexical is Map
+              ? ((lexical['forms'] as List<Object?>?) ?? const <Object?>[])
+              : const <Object?>[];
           final body = structured
               ? [
                   for (final raw in senses)
                     if (raw is Map)
-                      '${lexical['structure'] == 'numbered' ? '' : "${raw['order']}. "}${raw['definition']}'
-                          '${raw['examples'] is List && (raw['examples'] as List).isNotEmpty ? '\n   Examples: ${(raw['examples'] as List).join('; ')}' : ''}',
+                      () {
+                        final def = '${raw['definition'] ?? ''}';
+                        final order = raw['order'];
+                        final needsNum =
+                            lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
+                        final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
+                            .map((l) => '$l'.trim())
+                            .where(
+                              (l) =>
+                                  l.isNotEmpty &&
+                                  l.toLowerCase() != 'sense $order' &&
+                                  l != '$order',
+                            )
+                            .toList();
+                        final labelSuffix = labels.isEmpty ? '' : ' [${labels.join(', ')}]';
+                        final examples =
+                            raw['examples'] is List && (raw['examples'] as List).isNotEmpty
+                            ? '\n   Examples: ${(raw['examples'] as List).join('; ')}'
+                            : '';
+                        return '${needsNum ? "$order. " : ''}$def$labelSuffix$examples';
+                      }(),
+                  for (final note in notes) 'Note: $note',
                 ].join('\n')
               : '${e['text']}';
+          final formsLine = forms.isEmpty
+              ? ''
+              : 'Forms: ${[for (final f in forms.take(8))
+                  if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
           final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
-          return '$headline\n$match$body\n'
+          return '$headline\n$match$body\n$formsLine'
               '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
               '[${e['licence']}] ${e['attribution']}\n';
         }(),

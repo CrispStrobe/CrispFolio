@@ -4,7 +4,10 @@
 /// Pure Dart, no `dart:io`.
 library;
 
+import 'dart:convert';
+
 import 'fold.dart';
+import 'lexical_structure.dart';
 import 'pack.dart';
 import 'reception_links.dart';
 import 'scholarly_identity.dart';
@@ -810,7 +813,6 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
   final foldedQuery = fold(rawQuery, lang);
   final composedLower = compose(rawQuery.toLowerCase());
   final lemmas = dictionary.layer('lemma');
-  final posLayer = dictionary.layer('pos');
   final glossLayer = dictionary.layer('gloss');
   final textLayer = dictionary.layer('text')!;
 
@@ -902,7 +904,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
         headword: headword,
         language: lang,
         targetLanguage: registered?.targetLanguage ?? '',
-        partOfSpeech: (posLayer?.value(start) ?? '').trim(),
+        partOfSpeech: entryPosOf(dictionary, p),
         ref: ref,
         senses: List<HistoricalDictionarySense>.unmodifiable(effectiveSenses),
         attribution: attribution,
@@ -1222,25 +1224,217 @@ String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citati
   return out.toString();
 }
 
+/// Normalizes heterogeneous dictionary POS/morph tags (WORDS `V`/`N`/`ADJ`,
+/// WordNet `v`/`n`/`a`/`s`/`r`, STEPBible `V-PAI-3S`/`N-NSM`, HebrewStrong
+/// `n-m`/`v`, Wiktionary `Substantiv`/`Adjektiv`/`verbe`, etc.) to canonical
+/// lowercase POS tokens (`noun`, `verb`, `adjective`, `adverb`, `preposition`,
+/// `conjunction`, `pronoun`, `interjection`, `numeral`, `particle`, `article`).
+String normalizeLexiconPos(String raw) {
+  final cleaned = raw.trim().toLowerCase();
+  if (cleaned.isEmpty) return '';
+  final first = cleaned
+      .split(RegExp(r'[\s,;/|()]+'))
+      .map((s) => s.trim())
+      .firstWhere((s) => s.isNotEmpty, orElse: () => '');
+  if (first.isEmpty) return '';
+  final head = first.split('-').first;
+  switch (head) {
+    case 'n':
+    case 'noun':
+    case 'nn':
+    case 'nns':
+    case 'nnp':
+    case 'subst':
+    case 'substantiv':
+    case 'nom':
+    case 'name':
+    case 'proper':
+    case 'np':
+    case 'n_prop':
+      return 'noun';
+    case 'v':
+    case 'vb':
+    case 'vbd':
+    case 'vbg':
+    case 'vbn':
+    case 'vbp':
+    case 'vbz':
+    case 'verb':
+    case 'verbe':
+    case 'vpack':
+      return 'verb';
+    case 'a':
+    case 's':
+    case 'adj':
+    case 'adjective':
+    case 'adjektiv':
+    case 'adjectif':
+    case 'jj':
+      return 'adjective';
+    case 'r':
+    case 'adv':
+    case 'adverb':
+    case 'adverbe':
+    case 'rb':
+      return 'adverb';
+    case 'prep':
+    case 'preposition':
+    case 'präposition':
+    case 'préposition':
+    case 'adp':
+      return 'preposition';
+    case 'conj':
+    case 'conjunction':
+    case 'konjunktion':
+    case 'conjonction':
+    case 'cconj':
+    case 'sconj':
+      return 'conjunction';
+    case 'pron':
+    case 'pronoun':
+    case 'pronomen':
+    case 'pronom':
+    case 'pack':
+      return 'pronoun';
+    case 'interj':
+    case 'intj':
+    case 'interjection':
+    case 'interjektion':
+      return 'interjection';
+    case 'num':
+    case 'numeral':
+    case 'numerale':
+    case 'number':
+      return 'numeral';
+    case 'part':
+    case 'prt':
+    case 'particle':
+    case 'partikel':
+    case 'particule':
+    case 'ptcl':
+      return 'particle';
+    case 'art':
+    case 'article':
+    case 'artikel':
+    case 'det':
+      return 'article';
+  }
+  if (cleaned.startsWith('n.') || cleaned.contains('noun') || cleaned.contains('substantiv')) {
+    return 'noun';
+  }
+  if (cleaned.startsWith('v.') || cleaned.contains('verb')) return 'verb';
+  if (cleaned.startsWith('adj') || cleaned.contains('adjektiv') || cleaned.contains('adjectif')) {
+    return 'adjective';
+  }
+  if (cleaned.startsWith('adv')) return 'adverb';
+  if (cleaned.startsWith('prep') || cleaned.contains('präposition')) return 'preposition';
+  if (cleaned.startsWith('conj') || cleaned.contains('konjunktion')) return 'conjunction';
+  if (cleaned.startsWith('pron')) return 'pronoun';
+  return cleaned;
+}
+
+/// Whether a dictionary entry's raw or normalized POS [entryPos] matches a
+/// user/CLI/GUI POS [filter] (e.g. `verb`, `v`, `noun`, `adj`).
+bool matchesLexiconPos(String entryPos, String filter) {
+  final want = filter.trim().toLowerCase();
+  if (want.isEmpty) return true;
+  final actual = entryPos.trim().toLowerCase();
+  if (actual.isEmpty) return false;
+  if (actual == want) return true;
+  final normWant = normalizeLexiconPos(want);
+  final normActual = normalizeLexiconPos(actual);
+  if (normWant.isNotEmpty && normActual == normWant) return true;
+  for (final part in actual.split(RegExp(r'[\s,;/|]+'))) {
+    final p = part.trim();
+    if (p.isEmpty) continue;
+    if (p == want || (normWant.isNotEmpty && normalizeLexiconPos(p) == normWant)) return true;
+  }
+  return normWant.isEmpty && actual.contains(want);
+}
+
+final _leadingSenseMarkerRe = RegExp(r'^(?:\d+|[IVXLC]+|[A-Za-z])[.)]\s+');
+
+/// Whether [text] already starts with a visible sense number or letter marker
+/// (`1. `, `2) `, `I. `, `a) `), so CLI and GUI renderers avoid prepending a
+/// duplicate ordinal like `1. 1. ...`.
+bool hasLeadingSenseMarker(String text) => _leadingSenseMarkerRe.hasMatch(text.trimLeft());
+
+/// Returns the best available part-of-speech / morph string for [passage] in
+/// [dictionary], checking the `pos` layer, explicit `lexical` annotation,
+/// `wordnet`/`sense` annotations, `head.morph`, and `morph` layer.
+String entryPosOf(Pack dictionary, int passage) {
+  final start = dictionary.start(passage);
+  if (start >= dictionary.end(passage)) return '';
+  final posVal = (dictionary.layer('pos')?.value(start) ?? '').trim();
+  if (posVal.isNotEmpty) return posVal;
+  String? fromLexical;
+  String? fromSenseOrWn;
+  String? fromHead;
+  for (final a in dictionary.annotationsOf(passage)) {
+    if (a.type == 'lexical' && fromLexical == null) {
+      final raw = a.data['json'];
+      if (raw != null && raw.isNotEmpty) {
+        try {
+          final decoded = jsonDecode(raw);
+          if (decoded is Map) {
+            final p = (decoded['partOfSpeech'] as String? ?? '').trim();
+            if (p.isNotEmpty) fromLexical = p;
+          }
+        } on FormatException {
+          // Ignore malformed lexical JSON.
+        }
+      }
+    } else if ((a.type == 'wordnet' || a.type == 'sense') && fromSenseOrWn == null) {
+      final p = (a.data['pos'] ?? '').trim();
+      if (p.isNotEmpty) fromSenseOrWn = p;
+    } else if (a.type == 'head' && fromHead == null) {
+      final m = (a.data['morph'] ?? '').trim();
+      if (m.isNotEmpty) fromHead = m;
+    }
+  }
+  if (fromLexical != null) return fromLexical;
+  if (fromSenseOrWn != null) return fromSenseOrWn;
+  if (fromHead != null) return fromHead;
+  return (dictionary.layer('morph')?.value(start) ?? '').trim();
+}
+
+String _conciseGloss(String text) {
+  final line = text.split('\n').first.trim();
+  final cleaned = line
+      .replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+[.)]|[A-Za-z][.)]|[IVXLC]+[.)])\s+'), '')
+      .trim();
+  final source = cleaned.isNotEmpty ? cleaned : line;
+  if (source.length <= 160) return source;
+  return '${String.fromCharCodes(source.runes.take(156))}…';
+}
+
 /// Extracts distinct structured senses for article [passage] in a lexicon
-/// [dictionary], reading explicit `sense` annotations first and falling back
-/// to `teiSense` definition lines for legacy TEI packs.
+/// [dictionary], reading explicit `sense`, `lexical`, and `wordnet` annotations
+/// first and falling back to `sensePath` / `teiSense` layers for older packs.
 List<HistoricalDictionarySense> extractArticleSenses(
   Pack dictionary,
   int passage, {
   String edition = '',
   bool defaultCandidate = false,
+  bool extractCitations = true,
 }) {
+  final anns = dictionary.annotationsOf(passage).toList(growable: false);
   final senses = <HistoricalDictionarySense>[];
   var senseIdx = 0;
-  for (final a in dictionary.annotationsOf(passage)) {
+
+  // 1. Explicit `sense` annotations (UBS Greek/Hebrew, Ramminger, etc.).
+  for (final a in anns) {
     if (a.type != 'sense') continue;
     senseIdx++;
     final gloss = (a.data['gloss'] ?? '').trim();
-    final def = (a.data['definition'] ?? a.data['text'] ?? gloss).trim();
+    final explicitDef = (a.data['definition'] ?? a.data['text'] ?? '').trim();
+    final spanText = a.end > a.start ? dictionary.text(a.start, a.end).trim() : '';
+    final def = explicitDef.isNotEmpty ? explicitDef : (spanText.isNotEmpty ? spanText : gloss);
     final domain = (a.data['domain'] ?? a.data['label'] ?? '').trim();
     final citeRaw = (a.data['citation'] ?? a.data['citations'] ?? '').trim();
-    final citations = parseHistoricalDictionaryCitations(citeRaw, edition: edition);
+    final citations = extractCitations
+        ? parseHistoricalDictionaryCitations(citeRaw, edition: edition)
+        : const <HistoricalDictionaryCitation>[];
     final statusRaw = (a.data['status'] ?? '').trim().toLowerCase();
     final status = switch (statusRaw) {
       'reviewed' || 'verified' => DictionarySenseStatus.reviewed,
@@ -1250,8 +1444,8 @@ List<HistoricalDictionarySense> extractArticleSenses(
     senses.add(
       HistoricalDictionarySense(
         id: (a.data['id'] ?? '$senseIdx').trim(),
-        definition: def.isNotEmpty ? def : dictionary.text(a.start, a.end).trim(),
-        gloss: gloss,
+        definition: def,
+        gloss: gloss.isNotEmpty ? gloss : _conciseGloss(def),
         domain: domain,
         citations: citations,
         status: status,
@@ -1260,9 +1454,104 @@ List<HistoricalDictionarySense> extractArticleSenses(
   }
   if (senses.isNotEmpty) return senses;
 
-  // Fallback for legacy TEI packs that marked definition lines via `teiSense`.
-  final teiSense = dictionary.layer('teiSense');
+  // 2. Explicit `lexical` annotation (LexicalEntryRecord JSON).
+  for (final a in anns) {
+    if (a.type != 'lexical') continue;
+    final raw = a.data['json'];
+    if (raw == null || raw.isEmpty) continue;
+    try {
+      final decoded = jsonDecode(raw);
+      if (decoded is! Map) continue;
+      final record = LexicalEntryRecord.fromJson(decoded.cast<String, Object?>());
+      if (record.senses.isEmpty) continue;
+      for (final (i, s) in record.senses.indexed) {
+        final def = s.definition.trim();
+        if (def.isEmpty) continue;
+        final isCandidate = defaultCandidate || record.provisional || s.provisional;
+        senses.add(
+          HistoricalDictionarySense(
+            id: s.id.trim().isNotEmpty ? s.id.trim() : '${i + 1}',
+            definition: def,
+            gloss: _conciseGloss(def),
+            domain: s.labels.join(', '),
+            citations: extractCitations
+                ? extractInlineDictionaryCitations(def, edition: edition)
+                : const <HistoricalDictionaryCitation>[],
+            status: isCandidate ? DictionarySenseStatus.candidate : DictionarySenseStatus.editorial,
+          ),
+        );
+      }
+      if (senses.isNotEmpty) return senses;
+    } on FormatException {
+      // Malformed JSON must not hide fallbacks.
+    }
+  }
+
+  // 3. Native `wordnet` annotations (WN-LMF WordNet packs).
+  final wnAnns = [
+    for (final a in anns)
+      if (a.type == 'wordnet') a,
+  ]..sort((a, b) => a.start.compareTo(b.start));
+  if (wnAnns.isNotEmpty) {
+    for (final a in wnAnns) {
+      senseIdx++;
+      final spanText = a.end > a.start ? dictionary.text(a.start, a.end).trim() : '';
+      final def = spanText.isNotEmpty
+          ? spanText
+          : (a.data['definition'] ?? a.data['gloss'] ?? '').trim();
+      if (def.isEmpty) continue;
+      final statusRaw = (a.data['definition_status'] ?? '').trim().toLowerCase();
+      final status = (defaultCandidate || statusRaw == 'unreviewed')
+          ? DictionarySenseStatus.candidate
+          : DictionarySenseStatus.editorial;
+      final id = (a.data['sense'] ?? a.data['synset'] ?? '$senseIdx').trim();
+      final labels = [
+        if ((a.data['pos'] ?? '').trim().isNotEmpty) a.data['pos']!.trim(),
+        if ((a.data['synset'] ?? '').trim().isNotEmpty) a.data['synset']!.trim(),
+      ];
+      senses.add(
+        HistoricalDictionarySense(
+          id: id.isNotEmpty ? id : '$senseIdx',
+          definition: def,
+          gloss: _conciseGloss(def),
+          domain: labels.join(', '),
+          status: status,
+        ),
+      );
+    }
+    if (senses.isNotEmpty) return senses;
+  }
+
+  // 4. Fallback for older Abbott-Smith packs using the `sensePath` layer.
   final textLayer = dictionary.layer('text');
+  final sensePath = dictionary.layer('sensePath');
+  if (sensePath != null && textLayer != null) {
+    final start = dictionary.start(passage), end = dictionary.end(passage);
+    for (var t = start + 1; t < end; t++) {
+      final path = sensePath.value(t).trim();
+      if (path.isEmpty) continue;
+      final line = textLayer.value(t).trim();
+      if (line.isEmpty) continue;
+      senseIdx++;
+      senses.add(
+        HistoricalDictionarySense(
+          id: path,
+          definition: line,
+          gloss: _conciseGloss(line),
+          citations: extractCitations
+              ? extractInlineDictionaryCitations(line, edition: edition)
+              : const <HistoricalDictionaryCitation>[],
+          status: defaultCandidate
+              ? DictionarySenseStatus.candidate
+              : DictionarySenseStatus.editorial,
+        ),
+      );
+    }
+    if (senses.isNotEmpty) return senses;
+  }
+
+  // 5. Fallback for legacy TEI packs that marked definition lines via `teiSense`.
+  final teiSense = dictionary.layer('teiSense');
   if (teiSense != null && textLayer != null) {
     final start = dictionary.start(passage), end = dictionary.end(passage);
     for (var t = start + 1; t < end; t++) {
@@ -1270,16 +1559,14 @@ List<HistoricalDictionarySense> extractArticleSenses(
       final line = textLayer.value(t).trim();
       if (line.isEmpty) continue;
       senseIdx++;
-      final cleaned = line.replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
-      final gloss = cleaned.length <= 160
-          ? cleaned
-          : '${String.fromCharCodes(cleaned.runes.take(156))}…';
       senses.add(
         HistoricalDictionarySense(
           id: '$senseIdx',
           definition: line,
-          gloss: gloss,
-          citations: extractInlineDictionaryCitations(line, edition: edition),
+          gloss: _conciseGloss(line),
+          citations: extractCitations
+              ? extractInlineDictionaryCitations(line, edition: edition)
+              : const <HistoricalDictionaryCitation>[],
           status: defaultCandidate
               ? DictionarySenseStatus.candidate
               : DictionarySenseStatus.editorial,
@@ -1392,10 +1679,9 @@ LexiconLemmaSearchPage searchLexiconLemmas(
   final folded = hasWildcard ? '' : fold(raw, lang);
   final composedLower = compose(raw.toLowerCase());
   final wildcardRe = hasWildcard ? _foldedWildcardPattern(raw, lang) : null;
-  final wantPos = pos?.trim().toLowerCase() ?? '';
+  final wantPos = pos?.trim() ?? '';
 
   final lemmas = dictionary.layer('lemma');
-  final posLayer = dictionary.layer('pos');
   final rootLayer = dictionary.layer('root');
   final glossLayer = dictionary.layer('gloss');
   final textLayer = dictionary.layer('text')!;
@@ -1405,8 +1691,8 @@ LexiconLemmaSearchPage searchLexiconLemmas(
   for (var p = 0; p < dictionary.passageCount; p++) {
     final start = dictionary.start(p), end = dictionary.end(p);
     if (start >= end) continue;
-    final entryPos = (posLayer?.value(start) ?? '').trim();
-    if (wantPos.isNotEmpty && !entryPos.toLowerCase().contains(wantPos)) continue;
+    final entryPos = entryPosOf(dictionary, p);
+    if (wantPos.isNotEmpty && !matchesLexiconPos(entryPos, wantPos)) continue;
 
     final headAnn = dictionary.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
     final lemmaVal = (lemmas?.value(start) ?? '').trim();
@@ -1459,6 +1745,7 @@ LexiconLemmaSearchPage searchLexiconLemmas(
       p,
       edition: edition,
       defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+      extractCitations: false,
     );
     final gloss = (glossLayer?.value(start) ?? '').trim().isNotEmpty
         ? glossLayer!.value(start).trim()
@@ -1512,6 +1799,16 @@ RegExp? _foldedWildcardPattern(String query, String language) {
   if (parts.every((p) => p.isEmpty)) return RegExp(r'^.*$');
   final body = parts.map(RegExp.escape).join('.*');
   return RegExp('^$body\$');
+}
+
+/// Folds a sense query or definition text across Latin accents, Greek
+/// diacritics, and Arabic/Hebrew/Syriac vowel marks so reverse meaning search
+/// matches `grace` ↔ `grâce`, `λογος` ↔ `λόγος`, and `ملك` ↔ `مَلِك`.
+String _foldForSenseSearch(String text, String language) {
+  if (text.isEmpty) return '';
+  final folded = fold(text, language);
+  if (folded.isNotEmpty) return folded;
+  return text.toLowerCase();
 }
 
 /// One matched individual sense inside an installed lexicon [Pack], returned by
@@ -1611,44 +1908,84 @@ LexiconSenseSearchPage searchLexiconSenses(
   }
   final lang = dictionary.info.language;
   final needleLower = raw.toLowerCase();
+  final needleFolded = _foldForSenseSearch(raw, lang);
   final wordBoundaryRe = RegExp(
     '(?<![\\p{L}\\p{N}])${RegExp.escape(needleLower)}(?![\\p{L}\\p{N}])',
     unicode: true,
     caseSensitive: false,
   );
-  final wantPos = pos?.trim().toLowerCase() ?? '';
+  final foldedBoundaryRe = needleFolded.isNotEmpty && needleFolded != needleLower
+      ? RegExp(
+          '(?<![\\p{L}\\p{N}])${RegExp.escape(needleFolded)}(?![\\p{L}\\p{N}])',
+          unicode: true,
+          caseSensitive: false,
+        )
+      : null;
+  final wantPos = pos?.trim() ?? '';
 
   final lemmas = dictionary.layer('lemma');
-  final posLayer = dictionary.layer('pos');
   final glossLayer = dictionary.layer('gloss');
   final rootLayer = dictionary.layer('root');
   final textLayer = dictionary.layer('text')!;
   final edition = dictionary.info.edition ?? dictionary.info.title;
 
+  bool quickTextMatch(String candidate) {
+    if (candidate.isEmpty) return false;
+    if (candidate.toLowerCase().contains(needleLower)) return true;
+    if (needleFolded.isNotEmpty && _foldForSenseSearch(candidate, lang).contains(needleFolded)) {
+      return true;
+    }
+    return false;
+  }
+
   final scored = <({int rank, int passage, String senseId, LexiconSenseHit hit})>[];
   for (var p = 0; p < dictionary.passageCount; p++) {
     final start = dictionary.start(p), end = dictionary.end(p);
     if (start >= end) continue;
-    final entryPos = (posLayer?.value(start) ?? '').trim();
-    if (wantPos.isNotEmpty && !entryPos.toLowerCase().contains(wantPos)) continue;
+    final entryPos = entryPosOf(dictionary, p);
+    if (wantPos.isNotEmpty && !matchesLexiconPos(entryPos, wantPos)) continue;
 
-    final headAnn = dictionary.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+    // Fast passage-level pre-filter: skip JSON decoding & sense extraction when
+    // neither the body text, gloss layer, nor sense/lexical annotation strings
+    // contain the needle (raw or folded).
+    final bodyRaw = start + 1 < end ? dictionary.text(start + 1, end) : '';
+    final glossVal = (glossLayer?.value(start) ?? '').trim();
+    var maybeMatch = quickTextMatch(bodyRaw) || quickTextMatch(glossVal);
+    List<Annotation>? anns;
+    if (!maybeMatch) {
+      anns = dictionary.annotationsOf(p).toList(growable: false);
+      for (final a in anns) {
+        if (a.type == 'sense' || a.type == 'lexical' || a.type == 'wordnet') {
+          for (final v in a.data.values) {
+            if (quickTextMatch(v)) {
+              maybeMatch = true;
+              break;
+            }
+          }
+          if (maybeMatch) break;
+        }
+      }
+    }
+    if (!maybeMatch) continue;
+
+    anns ??= dictionary.annotationsOf(p).toList(growable: false);
+    final headAnn = anns.where((a) => a.type == 'head').firstOrNull;
     final reviewStatus = (headAnn?.data['review'] ?? '').trim();
     var senses = extractArticleSenses(
       dictionary,
       p,
       edition: edition,
       defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+      extractCitations: false,
     );
     if (senses.isEmpty) {
-      final body = dictionary.text(start + 1, end).trim();
-      final fallbackGloss = (glossLayer?.value(start) ?? '').trim();
-      if (body.isEmpty && fallbackGloss.isEmpty) continue;
+      final body = bodyRaw.trim();
+      if (body.isEmpty && glossVal.isEmpty) continue;
       senses = [
         HistoricalDictionarySense(
           id: '1',
-          gloss: fallbackGloss,
-          definition: body.isNotEmpty ? body : fallbackGloss,
+          gloss: glossVal,
+          definition: body.isNotEmpty ? body : glossVal,
           status: reviewStatus.toLowerCase() == 'needs_review'
               ? DictionarySenseStatus.candidate
               : DictionarySenseStatus.editorial,
@@ -1669,17 +2006,29 @@ LexiconSenseSearchPage searchLexiconSenses(
       final glossLower = s.gloss.toLowerCase();
       final defLower = s.definition.toLowerCase();
       final domainLower = s.domain.toLowerCase();
+      final glossFolded = _foldForSenseSearch(s.gloss, lang);
+      final defFolded = _foldForSenseSearch(s.definition, lang);
+      final domainFolded = _foldForSenseSearch(s.domain, lang);
       int? rank;
-      if (glossLower == needleLower) {
+      if (glossLower == needleLower || (needleFolded.isNotEmpty && glossFolded == needleFolded)) {
         rank = 0;
-      } else if (wordBoundaryRe.hasMatch(s.gloss) || wordBoundaryRe.hasMatch(s.domain)) {
+      } else if (wordBoundaryRe.hasMatch(s.gloss) ||
+          wordBoundaryRe.hasMatch(s.domain) ||
+          (foldedBoundaryRe != null &&
+              (foldedBoundaryRe.hasMatch(glossFolded) ||
+                  foldedBoundaryRe.hasMatch(domainFolded)))) {
         rank = 1;
-      } else if (wordBoundaryRe.hasMatch(s.definition)) {
+      } else if (wordBoundaryRe.hasMatch(s.definition) ||
+          (foldedBoundaryRe != null && foldedBoundaryRe.hasMatch(defFolded))) {
         rank = 2;
       } else if (needleLower.length >= 3 &&
           (glossLower.contains(needleLower) ||
               defLower.contains(needleLower) ||
-              domainLower.contains(needleLower))) {
+              domainLower.contains(needleLower) ||
+              (needleFolded.length >= 3 &&
+                  (glossFolded.contains(needleFolded) ||
+                      defFolded.contains(needleFolded) ||
+                      domainFolded.contains(needleFolded))))) {
         rank = 3;
       }
       if (rank == null) continue;

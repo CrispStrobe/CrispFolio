@@ -311,7 +311,8 @@ ImportResult importWordnet(
     if (body.isEmpty) continue;
     pack.passage(word.replaceAll(' ', '_'));
     pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': word}));
-    pack.token(word, after: '\n', layers: {'lemma': word});
+    final normPos = normalizeLexiconPos(kind);
+    pack.token(word, after: '\n', layers: {'lemma': word, if (normPos.isNotEmpty) 'pos': normPos});
     pack.token(names[kind] ?? kind, after: '\n');
     for (final (lines, meta) in body) {
       final start = pack.tokenCount;
