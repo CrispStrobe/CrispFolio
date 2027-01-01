@@ -1258,15 +1258,34 @@ void main() {
     };
     const weiss = 'maimonides-guide-weiss';
     const latin = 'maimonides-dux-munich-clm-7936b';
+    const buxtorf = 'dataset-etext.buxtorf-1629';
+    final snapshot = decodeReaderIndex(
+      Uint8List.fromList(
+        gzip.encode(
+          utf8.encode(
+            [
+              'crispfolio-reader-index-v2\t${'a' * 40}\t${'b' * 40}',
+              'dataset-etext\t$buxtorf\tla\t1\tMoses Maimonides\tGuide for the Perplexed\t'
+                  'Johann Buxtorf, Doctor perplexorum (1629)',
+            ].join('\n'),
+          ),
+        ),
+      ),
+    );
+    setReaderIndexLoader((id) async => snapshot[id]);
+    addTearDown(() => setReaderIndexLoader(null));
     final germanResult = await run('editions', {'text': weiss, 'published': 'no'});
     final latinResult = await run('editions', {'text': latin, 'published': 'no'});
     expect(ids(germanResult), ids(latinResult));
+    expect(ids(germanResult), ids(await run('editions', {'text': buxtorf, 'published': 'no'})));
     expect(ids(germanResult), ids(await run('corpus', {'query': weiss})));
+    expect((await findEntry(buxtorf))?.info().id, buxtorf);
     expect(
       ids(germanResult),
       containsAll([
         weiss,
         latin,
+        buxtorf,
         'otzar-etext-a.guide-munk-1856-jrb',
         'guide-arabic-munk-draft',
         'sefaria-classics.guide-for-the-perplexed',
