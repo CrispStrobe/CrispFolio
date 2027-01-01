@@ -1737,8 +1737,7 @@ final List<Collection> collections = [
       'Translators were checked individually for death dates; see '
           'cstr/crispfolio-sources/audit/classical_history_works.json.',
     ],
-    build: (info, work, fetch) async =>
-        importGutenberg(await fetch(_catalog(work.place)), info),
+    build: (info, work, fetch) async => importGutenberg(await fetch(_catalog(work.place)), info),
   ),
   Collection(
     id: 'world-literature',
@@ -1755,8 +1754,7 @@ final List<Collection> collections = [
       'Translators were checked individually for death dates; see '
           'cstr/crispfolio-sources/audit/world_literature_works.json.',
     ],
-    build: (info, work, fetch) async =>
-        importGutenberg(await fetch(_catalog(work.place)), info),
+    build: (info, work, fetch) async => importGutenberg(await fetch(_catalog(work.place)), info),
   ),
   Collection(
     id: 'perseus-greek',

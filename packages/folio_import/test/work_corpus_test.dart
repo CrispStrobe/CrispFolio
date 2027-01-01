@@ -373,6 +373,8 @@ void main() {
           'quran',
           'rodwell',
           'wikisource-fr.quran-savary',
+          'world-literature.pg2800', // Rodwell, Gutenberg edition
+          'world-literature.pg7440', // Sale
         ]),
       );
       expect(

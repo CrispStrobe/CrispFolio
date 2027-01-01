@@ -37,7 +37,9 @@ Pack _samplePack() {
 }
 
 void main() {
-  testWidgets('a saved annotation layer can be reopened and detached from the schema', (tester) async {
+  testWidgets('a saved annotation layer can be reopened and detached from the schema', (
+    tester,
+  ) async {
     final pack = _samplePack();
     final storage = MemoryStorage();
     final original = Shelf(storage, forStore: false);
@@ -59,7 +61,11 @@ void main() {
     original.dispose();
     final shelf = Shelf(storage, forStore: false);
     addTearDown(shelf.dispose);
-    await tester.pumpWidget(MaterialApp(home: CorpusGraphPage(pack: pack, library: shelf)));
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CorpusGraphPage(pack: pack, library: shelf),
+      ),
+    );
     await tester.pumpAndSettle();
     expect(find.byTooltip('Attach annotation layer (.folio-layer)'), findsOneWidget);
     expect(find.text('Discourse Notes'), findsOneWidget);

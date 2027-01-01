@@ -60,7 +60,8 @@ Future<GraphOverlay> attachGraphOverlay(
 }
 
 void checkOverlayAnchor(Pack pack, GraphOverlay layer) {
-  if (layer.baseId != pack.info.id || layer.tokenCount != pack.tokenCount ||
+  if (layer.baseId != pack.info.id ||
+      layer.tokenCount != pack.tokenCount ||
       (layer.baseSha256 != null && sha256.convert(pack.bytes).toString() != layer.baseSha256)) {
     throw UserError('This layer belongs to a different edition.');
   }
