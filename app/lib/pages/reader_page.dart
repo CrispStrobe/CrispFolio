@@ -73,6 +73,7 @@ import 'collation_page.dart';
 import 'collections_page.dart';
 import 'contribute_page.dart';
 import 'corpus_graph_page.dart';
+import 'council_dialog.dart';
 import 'daf_page.dart';
 import 'export_page.dart';
 import 'eiw_witness_page.dart';
