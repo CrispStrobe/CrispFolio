@@ -45,7 +45,7 @@
       const chunk = parts[index++].trim();
       progress(index+' / '+parts.length);
       try {
-        if (worker) return worker.postMessage({language,text:chunk,selected:voice.split(':')[2]});
+        if (worker) return worker.postMessage({language,text:chunk,backend:voice.split(':')[1],selected:voice.split(':')[2]});
         const selected = speechSynthesis.getVoices().find(v=>v.localService && v.voiceURI===voice);
         if (!selected) return finish(false);
         utterance = new SpeechSynthesisUtterance(chunk);
@@ -57,7 +57,7 @@
       } catch(e) { fail(e); }
     }
     try {
-      if (voice==='folio:kokoro' || voice.startsWith('folio:kokoro:')) {
+      if (voice==='folio:kokoro' || voice.startsWith('folio:kokoro:') || voice.startsWith('folio:pokka-tts:')) {
         context = new AudioContext();
         context.resume().catch(fail);
         worker = new Worker(new URL('crispasr/reader.js',document.baseURI));
