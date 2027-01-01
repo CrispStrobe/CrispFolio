@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'diachronic.dart';
 import 'fold.dart';
+import 'lexical_exclusions.dart';
 import 'pack.dart';
 import 'textometry.dart';
 
@@ -234,6 +235,7 @@ class TopicModelResult {
     required this.documents,
     required this.diachronicBins,
     required this.warnings,
+    this.preprocessing = const {},
   });
 
   final TopicAlgorithm algorithm;
@@ -258,6 +260,9 @@ class TopicModelResult {
   final List<TopicDocumentDistribution> documents;
   final List<TopicDiachronicBin> diachronicBins;
   final List<String> warnings;
+
+  /// Effective vocabulary selection policy and pre-/post-filter token counts.
+  final Map<String, Object?> preprocessing;
 
   String topicsToCsv() {
     final buf = StringBuffer()
@@ -326,6 +331,13 @@ class TopicModelResult {
         'mean UMass = ${meanUmassCoherence.toStringAsFixed(4)}  |  '
         '**$fitMetricName:** ${fitMetricValue.toStringAsFixed(4)}  |  **Seed:** $seed',
       );
+    if (preprocessing.isNotEmpty) {
+      buf.writeln(
+        '- **Preprocessing:** `${preprocessing['stopword_policy']}`; '
+        'defaults=${preprocessing['defaults_enabled']}; input tokens=${preprocessing['input_pack_tokens']}; '
+        'eligible=${preprocessing['tokens_after_lexical_and_pos_filter']}',
+      );
+    }
     if (warnings.isNotEmpty) {
       buf.writeln();
       for (final w in warnings) {
@@ -447,14 +459,15 @@ print(docs.groupby("pack_id")[topic_cols].mean().round(4))
     'mean_npmi_coherence': _tmRound4(meanNpmiCoherence),
     fitMetricName: _tmRound4(fitMetricValue),
     'warnings': warnings,
+    if (preprocessing.isNotEmpty) 'preprocessing': preprocessing,
     'topics': [for (final t in topics) t.toJson()],
     'documents': [for (final d in documents) d.toJson()],
     'diachronic_bins': [for (final b in diachronicBins) b.toJson()],
   };
 }
 
-/// Compact multilingual function-word list (Latin, Greek, Arabic, Hebrew,
-/// English, German, French) used when `removeStopwords: true`.
+/// Legacy multilingual union, retained for source compatibility only.
+/// New models use language-specific [commonFunctionWordsV1] defaults.
 const Set<String> defaultTopicStopwords = {
   // Latin
   'et', 'in', 'est', 'non', 'ad', 'ut', 'cum', 'sed', 'per', 'qui', 'quae', 'quod', 'autem',
@@ -598,11 +611,44 @@ TopicModelResult fitTopicModel(
   final effectiveAlpha = (alpha ?? (50.0 / topicCount).clamp(0.05, 1.0)).clamp(0.001, 10.0);
   final effectiveBeta = beta.clamp(0.0001, 2.0);
 
-  final stopSet = <String>{
-    if (removeStopwords) ...defaultTopicStopwords,
-    for (final s in stopwords) fold(s, 'la').trim(),
+  final customStops = parseLexicalExclusionTerms(stopwords.join(','));
+  final lexical =
+      feature != FeatureUnit.pos && feature != FeatureUnit.morph && feature != FeatureUnit.deprel;
+  final languages = packs.values.map((p) => p.info.language).toSet().toList()..sort();
+  final defaultsByLanguage = {
+    for (final lang in languages)
+      lang: removeStopwords && lexical ? commonFunctionWordsV1(lang) : const <String>[],
+  };
+  final stopsByLanguage = {
+    for (final lang in languages)
+      lang: <String>{
+        if (lexical)
+          for (final s in [...defaultsByLanguage[lang]!, ...customStops])
+            if (fold(s, lang).trim().isNotEmpty) fold(s, lang).trim(),
+      },
+  };
+  final unsupported = [
+    if (removeStopwords && lexical)
+      for (final lang in languages)
+        if (defaultsByLanguage[lang]!.isEmpty) lang,
+  ];
+  final preprocessing = <String, Object?>{
+    'stopword_policy': 'language_common_function_words_v1',
+    'defaults_enabled': removeStopwords,
+    'applied_to_lexical_features': lexical,
+    'custom_stopwords': customStops,
+    'effective_stopwords': {
+      for (final lang in languages) lang: stopsByLanguage[lang]!.toList()..sort(),
+    },
+    'unsupported_default_languages': unsupported,
+    'input_pack_tokens': packs.values.fold<int>(0, (n, p) => n + p.tokenCount),
+    'min_term_length': minTermLength,
+    'min_doc_freq_requested': minDocFreq,
+    'max_doc_freq_ratio_requested': maxDocFreqRatio,
+    'chunk_tokens': effectiveChunk,
   };
   final posAllow = {for (final p in allowedPos) p.trim().toUpperCase()}..remove('');
+  preprocessing['allowed_pos'] = posAllow.toList()..sort();
 
   // Choose effective segmentation unit.
   TopicUnit resolvedUnit = unit;
@@ -624,6 +670,7 @@ TopicModelResult fitTopicModel(
     final dateInfo = resolveDiachronicDate(pack, packYears: packYears);
     final year = dateInfo.year;
     final title = pack.info.title;
+    final stopSet = stopsByLanguage[pack.info.language]!;
 
     if (resolvedUnit == TopicUnit.pack) {
       final allIdx = List<int>.generate(pack.tokenCount, (i) => i);
@@ -733,7 +780,15 @@ TopicModelResult fitTopicModel(
     }
   }
 
-  final warnings = <String>[];
+  preprocessing['tokens_after_lexical_and_pos_filter'] = rawDocs.fold<int>(
+    0,
+    (n, d) => n + d.terms.length,
+  );
+  preprocessing['documents_before_df_filter'] = rawDocs.length;
+  final warnings = <String>[
+    if (unsupported.isNotEmpty)
+      'No default stopword preset for: ${unsupported.join(', ')}; custom terms still apply.',
+  ];
   if (rawDocs.isEmpty) {
     return TopicModelResult(
       algorithm: algorithm,
@@ -754,7 +809,8 @@ TopicModelResult fitTopicModel(
       topics: const [],
       documents: const [],
       diachronicBins: const [],
-      warnings: const ['No eligible tokens remained after stopword/length/POS filtering.'],
+      warnings: [...warnings, 'No eligible tokens remained after stopword/length/POS filtering.'],
+      preprocessing: Map.unmodifiable(preprocessing),
     );
   }
 
@@ -765,7 +821,7 @@ TopicModelResult fitTopicModel(
       df[w] = (df[w] ?? 0) + 1;
     }
   }
-  final maxDf = math.max(1, (rawDocs.length * maxDocFreqRatio).floor());
+  var maxDf = math.max(1, (rawDocs.length * maxDocFreqRatio).floor());
   var effMinDf = minDocFreq.clamp(1, rawDocs.length);
 
   List<String> buildVocab(int minDfBound, int maxDfBound) {
@@ -780,14 +836,17 @@ TopicModelResult fitTopicModel(
   var vocab = buildVocab(effMinDf, maxDf);
   if (vocab.length < topicCount * 2) {
     // Relax thresholds gracefully on tiny corpora, disclosing honestly.
-    effMinDf = 1;
-    vocab = buildVocab(1, rawDocs.length);
-    if (vocab.length >= topicCount * 2) {
+    if (effMinDf != 1 || maxDf != rawDocs.length) {
+      effMinDf = 1;
+      maxDf = rawDocs.length;
+      vocab = buildVocab(effMinDf, maxDf);
       warnings.add(
-        'Relaxed minDocFreq/maxDocFreqRatio to retain enough vocabulary (${vocab.length} terms) for K=$topicCount.',
+        'Relaxed minDocFreq/maxDocFreqRatio to retain vocabulary (${vocab.length} terms) for K=$topicCount.',
       );
     }
   }
+  preprocessing['min_doc_freq_effective'] = effMinDf;
+  preprocessing['max_doc_freq_effective'] = maxDf;
   if (vocab.isEmpty) {
     warnings.add('Vocabulary is empty after filtering.');
     return TopicModelResult(
@@ -810,6 +869,7 @@ TopicModelResult fitTopicModel(
       documents: const [],
       diachronicBins: const [],
       warnings: warnings,
+      preprocessing: Map.unmodifiable(preprocessing),
     );
   }
 
@@ -1081,6 +1141,7 @@ TopicModelResult fitTopicModel(
     documents: docDists,
     diachronicBins: diachronicBins,
     warnings: warnings,
+    preprocessing: Map.unmodifiable(preprocessing),
   );
 }
 

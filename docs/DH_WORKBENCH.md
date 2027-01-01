@@ -601,6 +601,8 @@ Discover latent thematic structure across chapters, passages, token chunks, or e
 - **Multiplicative-Update NMF (`--algorithm=nmf`):** Non-Negative Matrix Factorization over L2-normalized TF-IDF document vectors with Frobenius reconstruction error — fast and sharp even on smaller philological subcorpora.
 - **Interpretability & Evaluation:** Every topic reports both top probability terms $P(w \mid z)$ and **FREX** (FRequency-EXclusivity) distinctive terms, **NPMI** and **UMass** topic coherence, **representative passages** (clickable directly into the Reader), and automatic **Diachronic Topic Proportions** whenever editions carry date metadata.
 
+**Stopword policy:** Language-specific conservative defaults are folded with each pack's language, not a pooled multilingual list. Custom terms remain active with `--stopwords=no`. The Reader Topics card exposes both settings independently. Copy the JSON receipt to record effective stopwords per language, token counts, and requested versus effective document-frequency bounds; compare models only with the same preprocessing policy.
+
 ### Parameters (`folio topic-model` / MCP `corpus_topic_model`)
 
 | Parameter | Default | Description |
@@ -614,7 +616,7 @@ Discover latent thematic structure across chapters, passages, token chunks, or e
 | `--min_df` | `2` | Minimum document frequency for vocabulary inclusion |
 | `--max_df_ratio` | `0.85` | Maximum fraction of documents in which a term may appear (`0.1`–`1.0`) |
 | `--min_length` | `3` | Minimum character length for lexical terms |
-| `--stopwords` | `yes` | Filter built-in multilingual function words (`la`, `grc`, `ar`, `he`, `en`, `de`, `fr`): `yes` or `no` |
+| `--stopwords` | `yes` | Filter language-specific default function words (`la`, `grc`, `ar`, `he`, `en`, `de`, `fr`): `yes` or `no` |
 | `--extra_stopwords` | *(none)* | Optional comma-separated corpus-specific stopwords to exclude |
 | `--pos` | *(none)* | Optional comma-separated UPOS allowlist (e.g. `NOUN,VERB,ADJ`) |
 | `--iterations` | `80` | Gibbs sweeps or NMF updates (`10`–`1000`) |
