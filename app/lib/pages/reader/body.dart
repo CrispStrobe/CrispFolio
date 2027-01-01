@@ -2094,6 +2094,12 @@ class _ReaderState extends State<_Reader> {
           (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
+          if (canCite && _pack.passageCount > 0 && canBeCited(_info))
+            (
+              Icons.history_edu,
+              tr('Cited by'),
+              () => unawaited(_showSharedCitations(context, shelf, _pack, controller.current.value)),
+            ),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
         ],
         [
