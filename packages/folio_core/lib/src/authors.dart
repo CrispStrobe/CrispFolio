@@ -95,6 +95,7 @@ const _names = <String, List<String>>{
   'Anastasius the Librarian': ['Anastasius Bibliothecarius'],
   'Angelomus of Luxeuil': ['Angelomus Luxovensis'],
   'Anonymous': ['Anonymus', 'Anonymi', 'Auctor Incertus', 'Incertus'],
+  'Anselm of Canterbury': ['Anselmus Cantuarensis ecclesiae archiepiscopus'],
   'Antipope Anacletus II': ['Anacletus II antipapa'],
   'Antony, disciple of Simeon': ['Antonius Simeonis Discipulus'],
   'Anvari': ['انوری'],
@@ -484,7 +485,7 @@ const _names = <String, List<String>>{
     'Prosper Tiro Aquitanus',
   ],
   'Pseudo-Alcuin': ['Pseudo-Alcuinus'],
-  'Pseudo-Aristotle': ['anonymous (Ps.-Aristotle)'],
+  'Pseudo-Aristotle': ['anonymous (Ps.-Aristotle)', 'Pseudo-Aristotle (anonymous compiler)'],
   'Pseudo-Augustine': ['Augustinus (pseudo)', 'Pseudo-Augustinus'],
   'Pseudo-Bonaventure': ['Pseudo-Bonaventura'],
   'Pseudo-Dionysius': [

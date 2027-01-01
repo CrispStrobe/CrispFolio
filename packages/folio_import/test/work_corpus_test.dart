@@ -620,6 +620,71 @@ void main() {
     }
     expect(problems, isEmpty, reason: problems.join('\n'));
   });
+
+  test('speculative philosophy works pair across scripts, collections and editions (PAIR-01)', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // al-Ghazali: al-Munqidh min al-dalal (Arabic Wikisource + pack + Field 1909 English)
+    expect(
+      work('arabic-wikisource.ghazali-munqidh'),
+      same(work('wikisource.al-ghazali-confessions')),
+    );
+    expect(work('arabic-wikisource.ghazali-munqidh'), same(work('munqidh')));
+    expect(work('arabic-wikisource.ghazali-tahafut'), same(work('openiti-tahafut')));
+    expect(work('arabic-wikisource.ghazali-mustasfa'), same(work('openiti-mustasfa')));
+    expect(work('arabic-wikisource.ghazali-miyar'), same(work('openiti-miyar-ilm')));
+
+    // Alcinous Didaskalikos (First1K Greek under TLG Albinus + Vetera Novis Greek/English)
+    expect(work('tlg0693.tlg001.1st1k-grc1'), same(work('vetera-library-a.alcinous-didaskalikos-en')));
+    expect(work('tlg0693.tlg001.1st1k-grc1').author, 'Alcinous');
+    expect(work('tlg0693.tlg002.1st1k-grc1').author, 'Albinus');
+
+    // Anselm of Canterbury (SCTA + Vetera Novis + LTA)
+    expect(work('scta.anselmmonologion'), same(work('vetera-library-a.anselm-monologion-en')));
+    expect(work('scta.aqaa4a').author, 'Anselm of Canterbury');
+    expect(work('author-expansion.lta-69460-158-3228').author, 'Anselm of Canterbury');
+
+    // Maimonides Guide for the Perplexed (JRB + HE + FR + Latin Dux neutrorum)
+    expect(
+      work('sefaria-classics.guide-for-the-perplexed'),
+      same(work('maimonides-dux-1520-bamberg')),
+    );
+    expect(
+      work('otzar-etext-a.guide-munk-1856-jrb'),
+      same(work('judaica-etext-a.sefaria-tc-b3d4934366b6-fr')),
+    );
+
+    // Pseudo-Aristotle Liber de causis (Neoplatonic + ALCorpus + DCGAS + Vetera Novis)
+    expect(work('neoplatonic.causis-ar'), same(work('alcorpus-ps-aris-caus.ar')));
+    expect(work('neoplatonic.causis-la'), same(work('vetera-library-a.liber-de-causis-en')));
+
+    // Plotinus Enneades (Greek + English MacKenna + French Bouillet + Guthrie 4-vol English)
+    expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('wikisource.plotinus-enneads')));
+    expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('wikisource-fr.plotinus-enneades')));
+    expect(work('tlg2000.tlg001.1st1k-grc1'), same(work('classical-history.pg42930')));
+
+    // Proclus: Elements of Theology (GRC + EN + Arabic), Platonic Theology, In Cratylum
+    expect(
+      work('neoplatonic.elements-creuzer'),
+      same(work('dcgas.dcgas-2025-procl-institutiotheologica-transl-ar1')),
+    );
+    expect(work('wikisource.proclus-platonic-theology'), same(work('classical-history.pg77393')));
+    expect(work('vetera-novis.proclus-in-platonis-cratylum'), same(work('neoplatonic.cratylus-taylor')));
+
+    // Ibn Rushd: Bidaya, Prior Analytics, Parva naturalia
+    expect(work('arabic-wikisource.ibn-rushd-bidaya'), same(work('openiti-bidaya')));
+    expect(work('alcorpus-aver-mcanprio.la'), same(work('arabic-wikisource.ibn-rushd-qiyas')));
+    expect(
+      work('alcorpus-aver-epparv.la'),
+      same(work('dcgas.dcgas-2025-ibnrushd-arist-desensuetsensib-comm-talkhis-ar1')),
+    );
+
+    // John of Damascus: On Holy Images (EN) + Orationes de imaginibus (GRC/LA)
+    expect(work('pg94.orationes-de-imaginibus'), same(work('classical-history.pg49917')));
+  });
 }
 
 /// What a text is, if its title in our sources is wrong.
