@@ -442,4 +442,4 @@ const athanasiusLinks = <String, List<(String, String, String)>>{
   'TIT.1.12': [
     ("On the Councils", "xxii.ii.iii-p27", "…as being holy,—is ‘doctor of the nations, in faith and verity,’ as having ‘the mind of Christ’ (Tit. i. 12; Acts xvii. 28; 1 Cor. xv. 33; 1 Tim. ii. 7; 1 Cor. ii.…"),
   ],
-}
+};
