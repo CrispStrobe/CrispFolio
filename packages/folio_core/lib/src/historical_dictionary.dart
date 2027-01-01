@@ -582,6 +582,21 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Vullers', 'Vullers 1855', 'Lexicon Persico-Latinum'],
   ),
   HistoricalDictionaryEdition(
+    id: 'vullers-1864-vol2-ocr',
+    title: 'Lexicon Persico-Latinum Etymologicum (Vol. II ر–ي)',
+    author: 'Johann August Vullers',
+    edition: 'Bonn: Adolph Marcus, 1864 (BSB MDZ NoC-NC 1.0 column OCR, Tier B)',
+    publicationYear: '1864',
+    sourceLanguage: 'fa',
+    targetLanguage: 'la',
+    licence: 'LicenseRef-NoC-NC-1.0',
+    attribution:
+        'Johann August Vullers (1864), München, Bayerische Staatsbibliothek '
+        '(Hbor/Or.isl.p. 270-2,1 & 270-2,2), digitized by Google, NoC-NC 1.0',
+    sourceUrl: 'https://www.digitale-sammlungen.de/en/view/bsb10522330',
+    aliases: ['Vullers Vol. II', 'Vullers 1864'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'payne-smith-syc',
     title: 'A Compendious Syriac Dictionary',
     author: 'Robert Payne Smith & Jessie Payne Margoliouth',
@@ -875,7 +890,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
         : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
     final lemma = lemmaVal.isNotEmpty ? lemmaVal : ref;
     final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim().toLowerCase();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn).toLowerCase();
 
     if (rawQuery.isNotEmpty) {
       final matchesExact =
@@ -983,9 +998,9 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Eriug|Grosset|Abel|Eckh|Erasm|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Wittg|Heid|Gad)\.(?:\s+[A-Z][a-zA-Z]+\.?)?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
-  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ)'
+  r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ|TKH)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
 );
 
@@ -1063,6 +1078,7 @@ const Map<String, String> _citationWorkAbbreviations = {
   'sen. ep.': 'work:seneca/epistulae-morales',
   'sen. vb': 'work:seneca/de-vita-beata',
   'alcin. did.': 'work:alcinous/didaskalikos',
+  'max. amb.': 'work:maximus-confessor/ambigua',
   'boeth. cons.': 'work:boethius/consolatio-philosophiae',
   'aug. civ.': 'work:augustine/de-civitate-dei',
   'aug. conf.': 'work:augustine/confessiones',
@@ -1113,6 +1129,8 @@ const Map<String, String> _citationWorkAbbreviations = {
   'ficino tp': 'work:marsilio-ficino/theologia-platonica',
   'pico oratio': 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
   'erasm. la': 'work:erasmus/de-libero-arbitrio',
+  'luth. sa': 'work:martin-luther/de-servo-arbitrio',
+  'bacon no': 'work:francis-bacon/novum-organum',
   'biruni ind.': 'work:al-biruni/india',
   'ashari luma': 'work:al-ashari/kitab-al-luma',
   'misk. tahdhib': 'work:miskawayh/tahdhib-al-akhlaq',
@@ -1135,8 +1153,11 @@ const Map<String, String> _citationWorkAbbreviations = {
   'leibniz theod.': 'work:leibniz/theodicee',
   'hobbes lev.': 'work:thomas-hobbes/leviathan',
   'locke ess.': 'work:john-locke/essay-concerning-human-understanding',
+  'berk. princ.': 'work:george-berkeley/principles-of-human-knowledge',
   'hume tr.': 'work:david-hume/treatise-of-human-nature',
+  'montesq. el': 'work:montesquieu/esprit-des-lois',
   'rousseau cs': 'work:rousseau/social-contract',
+  'nietz. z': 'work:nietzsche/zarathustra',
   'husserl ideen': 'work:edmund-husserl/ideen',
   'frege sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
   'sub': 'work:gottlob-frege/uber-sinn-und-bedeutung',
@@ -1144,8 +1165,13 @@ const Map<String, String> _citationWorkAbbreviations = {
   'pu': 'work:ludwig-wittgenstein/philosophical-investigations',
   'heid. sz': 'work:martin-heidegger/sein-und-zeit',
   'sz': 'work:martin-heidegger/sein-und-zeit',
+  'sartre en': 'work:sartre/etre-et-neant',
+  'arendt hc': 'work:arendt/human-condition',
   'gad. wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
   'wm': 'work:hans-georg-gadamer/wahrheit-und-methode',
+  'haberm. tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
+  'tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
+  'derr. gram.': 'work:derrida/de-la-grammatologie',
   'popper lf': 'work:karl-popper/logik-der-forschung',
   'rawls tj': 'work:john-rawls/a-theory-of-justice',
   'tj': 'work:john-rawls/a-theory-of-justice',
@@ -1273,6 +1299,80 @@ String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citati
       '| ${_dictMdCell(c.work)} | ${_dictMdCell(c.ref)} | '
       '${wid == null ? '—' : '`${_dictMdCell(wid)}`'} |',
     );
+  }
+  return out.toString();
+}
+
+/// Exports matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as formula-safe UTF-8 TSV (`SCH-08`).
+String exportHistoricalDictionaryEntriesTsv(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer(
+    'dictionary_id\tedition\tlemma\theadword\tlanguage\tpos\tref\tsense_id\tstatus\tdefinition\tlicence\n',
+  );
+  for (final e in entries) {
+    if (e.senses.isEmpty) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          '',
+          '',
+          _dictTsvCell(e.excerpt),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+      continue;
+    }
+    for (final s in e.senses) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          _dictTsvCell(s.id),
+          _dictTsvCell(s.status.name),
+          _dictTsvCell(s.definition),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+    }
+  }
+  return out.toString();
+}
+
+/// Formats matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as Markdown (`SCH-08`).
+String exportHistoricalDictionaryEntriesMarkdown(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer()
+    ..writeln('# Historical Dictionary Entries (${entries.length})')
+    ..writeln();
+  if (entries.isEmpty) {
+    out.writeln('_No matching historical dictionary entries._');
+    return out.toString();
+  }
+  for (final e in entries) {
+    final posPart = e.partOfSpeech.isEmpty ? '' : ' · *${_dictMdCell(e.partOfSpeech)}*';
+    out.writeln(
+      '## ${_dictMdCell(e.headword)} (`${_dictMdCell(e.dictionaryId)}` · ${_dictMdCell(e.edition)})$posPart',
+    );
+    out.writeln();
+    for (final s in e.senses) {
+      final def = _dictMdCell(s.definition);
+      final prefix = hasLeadingSenseMarker(def) ? '' : '**${_dictMdCell(s.id)}.** ';
+      out.writeln('- $prefix$def _(${s.status.name})_');
+    }
+    out.writeln();
+    out.writeln('_Licence: `${_dictMdCell(e.licence)}` · ${_dictMdCell(e.attribution)}_');
+    out.writeln();
   }
   return out.toString();
 }
@@ -1449,6 +1549,29 @@ String entryPosOf(Pack dictionary, int passage) {
   if (fromSenseOrWn != null) return fromSenseOrWn;
   if (fromHead != null) return fromHead;
   return (dictionary.layer('morph')?.value(start) ?? '').trim();
+}
+
+/// Returns the editorial/OCR review status for [passage] in [dictionary],
+/// checking `head.review`, the `review` token layer (e.g. Sophocles/Thayer),
+/// and pack-level `needs_review` metadata in [PackInfo] (for already-built OCR
+/// packs whose TEI `<note>` omitted `type="review"`).
+String entryReviewStatusOf(Pack dictionary, int passage, {Annotation? headAnn}) {
+  final head =
+      headAnn ?? dictionary.annotationsOf(passage).where((a) => a.type == 'head').firstOrNull;
+  final fromHead = (head?.data['review'] ?? '').trim();
+  if (fromHead.isNotEmpty) return fromHead;
+  final start = dictionary.start(passage);
+  if (start < dictionary.end(passage)) {
+    final fromLayer = (dictionary.layer('review')?.value(start) ?? '').trim();
+    if (fromLayer.isNotEmpty) return fromLayer;
+  }
+  final info = dictionary.info;
+  final meta = '${info.title} ${info.edition ?? ''} ${info.attribution} ${info.notes.join(' ')}'
+      .toLowerCase();
+  if (meta.contains('needs_review') || meta.contains('needs review')) {
+    return 'needs_review';
+  }
+  return '';
 }
 
 String _conciseGloss(String text) {
@@ -1792,7 +1915,7 @@ LexiconLemmaSearchPage searchLexiconLemmas(
     }
     if (rank == null) continue;
 
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     final senses = extractArticleSenses(
       dictionary,
       p,
@@ -2023,7 +2146,7 @@ LexiconSenseSearchPage searchLexiconSenses(
 
     anns ??= dictionary.annotationsOf(p).toList(growable: false);
     final headAnn = anns.where((a) => a.type == 'head').firstOrNull;
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     var senses = extractArticleSenses(
       dictionary,
       p,

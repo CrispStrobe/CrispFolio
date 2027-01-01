@@ -1052,17 +1052,18 @@ const german = {
   'Georges 1843 · Latin–German (selected entries)': 'Georges 1843 · Latein–Deutsch (Auswahl)',
   'Download {0}': '{0} herunterladen',
   '{0} more': 'Noch {0}',
-  'Analysed by a program: {0}': 'Von einem Programm bestimmt: {0}',
-  'Find class, form and dictionary form of every word, and what it depends on. {0}':
-      'Wortart, Form und Grundform jedes Wortes bestimmen, und wovon es abhängt. {0}',
-  'Find class, form and dictionary form of every word, what it depends on, and names. {0}':
-      'Wortart, Form und Grundform jedes Wortes bestimmen, wovon es abhängt, und Namen. {0}',
   'No cited passage in this edition.': 'Keine belegte Parallelstelle in dieser Ausgabe.',
   'Select an editorial citation to open the corresponding passages.':
       'Eine Stellenangabe öffnet die zugehörigen Textstellen.',
   'Citation · {0} → {1} (end excluded)': 'Beleg · {0} → {1} (Ende ausgenommen)',
   'Cited passages · {0}': 'Belegte Parallelstellen · {0}',
-  'Analyse the whole text': 'Gesamten Text analysieren',
+  'Word analysis': 'Wortanalyse',
+  'Analysis model': 'Analysemodell',
+  'Editing tools': 'Bearbeitungswerkzeuge',
+  'Edit UD treebank': 'UD-Baumbank bearbeiten',
+  'Add apparatus entry': 'Apparateintrag hinzufügen',
+  'Saved analyses stay in the text.': 'Gespeicherte Analysen bleiben im Text.',
+  'Word senses · {0}': 'Wortbedeutungen · {0}',
   'Analyse': 'Bestimmen',
   'Analysing the words of {0}': 'Wörter werden bestimmt: {0}',
   '{0}: each word is analysed now': '{0}: jedes Wort ist jetzt bestimmt',
@@ -1124,12 +1125,8 @@ const german = {
       'Vokalzeichen und Akzente von einem Programm ergänzt, zweifelhaft ({0})',
   'Points and accents added by a program ({0})':
       'Vokalzeichen und Akzente von einem Programm ergänzt ({0})',
-  'Every word has its meaning at its place': 'Jedes Wort hat seine Bedeutung an der Stelle',
-  'What each word means at its place, with its semantic domain. {0}':
-      'Was jedes Wort an seiner Stelle bedeutet, mit seinem Wortfeld. {0}',
   'Add': 'Hinzufügen',
   'Adding meanings to {0}': 'Bedeutungen werden hinzugefügt: {0}',
-  '{0}: each word shows its meaning now': '{0}: jedes Wort zeigt jetzt seine Bedeutung',
   'Translate': 'Übersetzen',
   'Downloading: {0}': 'Wird heruntergeladen: {0}',
   'Ready: {0}': 'Bereit: {0}',
@@ -2150,8 +2147,7 @@ const german = {
   "Learn this word": "Dieses Wort lernen",
   "Show vocabulary mastery": "Wortschatzstand anzeigen",
   "Hide vocabulary mastery": "Wortschatzstand ausblenden",
-  "Vocabulary status": "Wortschatzstand",
-  "Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.": "Wortschatz: Grün beherrscht, Blau als bekannt markiert, Gelb in Arbeit, Rot unbekannt, Grau nicht analysiert. Antippen für den Status.",
+  "Vocabulary: green mastered, blue declared, amber learning, grey unknown, unmarked unanalysed. Tap for status.": "Wortschatz: Grün beherrscht, Blau als bekannt markiert, Gelb in Arbeit, Grau unbekannt, ohne Markierung nicht analysiert. Antippen für den Status.",
   "Choose an installed text": "Installierten Text auswählen",
   "Install or import a text to start learning.":
       "Installieren oder importieren Sie einen Text zum Lernen.",

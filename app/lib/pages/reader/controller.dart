@@ -462,7 +462,7 @@ class ReaderController extends ChangeNotifier {
     }
     // Whoever chooses a text wants to see it.
     if (save && viewFor(roomy: roomy) == ReadingView.text) shelf.views.remove(info.id);
-    await shelf.hydrateStandoff(_pack, other);
+    await shelf.prepareStandoff(_pack, other);
     if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       shelf.beside.remove(info.id);
@@ -568,7 +568,7 @@ class ReaderController extends ChangeNotifier {
           (isTafsir(other) && isQuran(_pack))) {
         commentaries.add(other.info);
       } else {
-        await shelf.hydrateStandoff(_pack, other);
+        await shelf.prepareStandoff(_pack, other);
         if (_fitsBeside(other)) {
           others.add(other);
         } else {
@@ -646,7 +646,7 @@ class ReaderController extends ChangeNotifier {
     if (_beside == null) return setBeside(id, roomy: roomy);
     if (!shelf.has(id)) return const BesideCleared();
     final other = await shelf.open(id);
-    await shelf.hydrateStandoff(_pack, other);
+    await shelf.prepareStandoff(_pack, other);
     if (_closed) return const BesideCleared();
     if (!_fitsBeside(other)) {
       return info.references != 'bible'

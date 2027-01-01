@@ -257,6 +257,10 @@ missing predictions for scored gold count as errors, and root HEAD is distinguis
 from missing HEAD in new CoNLL-U imports. UAS/LAS denominators and morphology
 feature-level micro-F1 counts are exported, with unavailable metrics marked null.
 
+For the external Latin and Sanskrit pretokenized comparison, see the
+[STUDY-12 independent grammar pilot](research/study12-ud.md), pinned sample
+manifest, replay workflow and scorer-comparison receipts.
+
 ## Take a table into the Workbench Console
 
 Select **Open in Console** under Results. Review the generated command, then run it.

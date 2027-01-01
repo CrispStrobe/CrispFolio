@@ -20,6 +20,7 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
   final detectedPos = entryPosOf(dictionary, passage);
   final anns = dictionary.annotationsOf(passage).toList(growable: false);
 
+  final provisional = _provisional(info);
   for (final annotation in anns) {
     if (annotation.type != 'lexical') continue;
     final raw = annotation.data['json'];
@@ -29,16 +30,18 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
       if (decoded is Map) {
         final record = LexicalEntryRecord.fromJson(decoded.cast<String, Object?>());
         if (record.senses.isNotEmpty || record.forms.isNotEmpty) {
-          if ((record.partOfSpeech ?? '').isEmpty && detectedPos.isNotEmpty) {
+          final needsPos = (record.partOfSpeech ?? '').isEmpty && detectedPos.isNotEmpty;
+          final needsProvisional = provisional && !record.provisional;
+          if (needsPos || needsProvisional) {
             return LexicalEntryRecord(
               id: record.id,
               headword: record.headword,
               language: record.language,
-              partOfSpeech: detectedPos,
+              partOfSpeech: needsPos ? detectedPos : record.partOfSpeech,
               senses: record.senses,
               forms: record.forms,
               structure: record.structure,
-              provisional: record.provisional,
+              provisional: record.provisional || provisional,
               notes: record.notes,
             );
           }
@@ -53,7 +56,6 @@ LexicalEntryRecord lexicalEntryRecord(Pack dictionary, int passage) {
   final headword =
       dictionary.layer('lemma')?.value(start) ??
       (text == null || start >= end ? ref : text.value(start));
-  final provisional = _provisional(info);
   if (text == null || start >= end) {
     return LexicalEntryRecord(
       id: ref,

@@ -198,12 +198,14 @@ void main() {
     });
 
     var networkCalls = 0;
+    Future<void> Function()? beforeResponse;
     standoffRemoteClientOverride = MockClient((request) async {
       networkCalls++;
       if (request.url.path.endsWith('/alignments/index.json')) {
         return http.Response.bytes(utf8.encode(indexJson), 200);
       }
       if (request.url.path.endsWith('/alignments/monad-de-en.align.json.gz')) {
+        await beforeResponse?.call();
         return http.Response.bytes(gzBytes, 200);
       }
       return http.Response('Not Found', 404);
@@ -231,13 +233,47 @@ void main() {
     );
     expect(networkCalls, 0);
 
-    // Online explicit download verifies SHA-256, persists, and hydrates live packs.
+    // Choosing an independently numbered edition fetches its published alignment.
     await shelf.setOfflineOnly(false);
-    final result = await shelf.downloadPublishedStandoffAlignment('monad-de', 'monad-en');
-    expect(result, isNotNull);
-    expect(result!.hydrated, isTrue);
+    final controller = ReaderController(shelf: shelf, pack: de);
+    addTearDown(controller.dispose);
+    expect(await controller.setBeside('monad-en', roomy: true), isA<BesideShown>());
+    expect(networkCalls, 2);
     expect(standTogether(de, en), isTrue);
     expect(ActiveAlignment.of(de, en).source, AlignmentSource.standoffAutomatic);
     expect(await shelf.listStandoffAlignments(), hasLength(1));
+
+    // Reopening a shareable comparison link uses the stored pair.
+    final reopened = ReaderController(shelf: shelf, pack: de, ref: 'Abs.1');
+    addTearDown(reopened.dispose);
+    final comparison = await reopened.compareWith(['monad-en'], roomy: true);
+    expect(comparison.opened.single.info.id, 'monad-en');
+    expect(networkCalls, 2);
+
+    // Opening a different revision must leave the stored pair intact.
+    final newer = Pack.open(
+      _edition('monad-de', 'de', {
+        'Abs.1': ['Neue', 'Fassung.'],
+      }, revision: 'rev-de-2').pack.build(),
+    );
+    await shelf.prepareStandoff(newer, en);
+    expect(networkCalls, 2);
+    expect(StandoffAlignment.of(newer, en), isNull);
+
+    // A published file for the old revision cannot be saved for the new one.
+    await shelf.removeStandoffAlignment('monad-de', 'monad-en');
+    await shelf.prepareStandoff(newer, en);
+    expect(networkCalls, 3);
+    expect(await shelf.listStandoffAlignments(), isEmpty);
+
+    // A local edit made while the automatic download is pending wins.
+    final edited = _doc(origin: AlignmentLinkOrigin.editorial);
+    beforeResponse = () async {
+      await shelf.importStandoffAlignment(edited);
+    };
+    await shelf.prepareStandoff(de, en);
+    expect(networkCalls, 4);
+    final stored = await shelf.standoffAlignmentStore.readAlignment('monad-de', 'monad-en');
+    expect(stored!.units.first.origin, AlignmentLinkOrigin.editorial);
   });
 }

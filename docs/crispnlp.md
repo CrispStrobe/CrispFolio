@@ -26,6 +26,8 @@ printf '%s\n' 'سافر محمد من دمشق إلى بغداد.' | folio nlp a
 printf '%s\n' 'إِذَا جَآءَ نَصْرُ ٱللَّهِ' | folio nlp ar --without-vowels
 ```
 
+With a helper that supports literal Arabic component POS, the Reader shows each clitic with its predicted tag. The CLI pairs `segment_pos` with `segments` in order. The token's `start` and `end` still cover the written word in UTF-8 bytes. The paired tags apply when the pieces reproduce that word exactly. [Shared Arabic fixture and benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-joint-review/README.md)
+
 ### Available CrispNLP Models
 
 | Language / Domain | Download ID (`folio get <id>`) | CLI Target (`folio nlp <target>`) | Best For |

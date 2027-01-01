@@ -191,6 +191,42 @@ void main() {
     expect(gratia.logRatio, greaterThan(0));
   });
 
+  test('STUDY-12: signed full 2×2 G² uses all four cells and reverses with corpora', () {
+    Pack fixture(String id, int occurrences) {
+      final builder = PackBuilder(
+        PackInfo(
+          id: id,
+          title: id,
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'none',
+        ),
+      )..passage('1');
+      for (var i = 0; i < 10; i++) {
+        builder.token(i < occurrences ? 'in' : 'et');
+      }
+      return Pack.open(builder.build());
+    }
+
+    final a = Subcorpus.ofPacks('target', [fixture('g2.target', 3)]);
+    final b = Subcorpus.ofPacks('reference', [fixture('g2.reference', 1)]);
+    final forward = corpusKeyness(a, b, unit: FeatureUnit.word);
+    final reverse = corpusKeyness(b, a, unit: FeatureUnit.word);
+    final f = forward.items.singleWhere((r) => r.term == 'in');
+    final r = reverse.items.singleWhere((r) => r.term == 'in');
+    expect(forward.targetTokens, 10);
+    expect(forward.referenceTokens, 10);
+    expect(f.targetCount, 3);
+    expect(f.referenceCount, 1);
+    // Exact 2×2 table [3,7; 1,9], no Williams/Yates correction.
+    expect(f.logLikelihood, closeTo(1.297151432600681, 1e-10));
+    expect(r.logLikelihood, closeTo(-1.297151432600681, 1e-10));
+    expect(f.logRatio, closeTo(1.584962500721156, 1e-10));
+    expect(r.logRatio, closeTo(-1.584962500721156, 1e-10));
+    expect(forward.items.length, reverse.items.length);
+  });
+
   test('distributionalThesaurus ranks words sharing dependency partners (DH-21)', () {
     final infoT = PackInfo(
       id: 'thes.test',

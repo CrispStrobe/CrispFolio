@@ -341,7 +341,7 @@ String _showStudyBenchmark(Json r) {
         '${((ci['ci95_high'] as num) * 100).toStringAsFixed(1)}%]',
   ];
   for (final a in assertions) {
-    final tag = a['passed'] == true ? 'PASS' : (a['status'] ?? 'FAIL');
+    final tag = a['status'] == 'passed' ? 'PASS' : (a['status'] ?? 'FAIL');
     lines.add(
       '  [$tag] ${a['case_id']} (${a['reference_tool']}): ${a['metric']} '
       'expected=${a['expected']} observed=${a['observed']} (delta=${a['delta']})'

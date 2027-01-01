@@ -13,10 +13,12 @@ Future<void> showModelAbout(
   LocalModel model, {
   String? details,
   String? evaluationLink,
+  VoidCallback? onRemove,
 }) => showModelMetadata(
   context,
   title: trMessage(model.title),
   details: details,
+  onRemove: onRemove,
   fields: [
     (tr('Identifier'), model.id),
     (tr('Size'), '${model.megabytes} MB'),
@@ -36,6 +38,7 @@ Future<void> showModelMetadata(
   required List<(String, String)> fields,
   required List<(String, String)> links,
   String? details,
+  VoidCallback? onRemove,
 }) => showDialog<void>(
   context: context,
   builder: (context) {
@@ -69,7 +72,17 @@ Future<void> showModelMetadata(
           ),
         ),
       ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      actions: [
+        if (onRemove != null)
+          TextButton(
+            onPressed: () {
+              Navigator.pop(context);
+              onRemove();
+            },
+            child: Text(tr('Remove')),
+          ),
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
+      ],
     );
   },
 );

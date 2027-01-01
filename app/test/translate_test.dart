@@ -376,11 +376,12 @@ void main() {
     await tester.pumpAndSettle();
     await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la'});
-    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     await tapWord(tester, 'cano');
     await tester.pumpAndSettle();
     expect(find.text('noun, nominative, plural'), findsOneWidget);
-    expect(find.text('Depends on: Arma (subject)'), findsOneWidget);
+    expect(find.text('subject → Arma'), findsOneWidget);
+    expect(find.textContaining('Depends on: Arma'), findsNothing);
     expect(find.text('Found by a program, not checked'), findsNothing);
   });
 
@@ -393,7 +394,7 @@ void main() {
     await choose(tester, 'Model', 'LatinCy la_core_web_md (Latin, vectors) · 70 MB');
     await tapVisible(tester, find.text('Analyse'));
     expect(shelf.installedModels, {'words-la-md'});
-    expect(find.textContaining('Analysed by a program: LatinCy la_core_web_md'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_md'), findsOneWidget);
     // Another one can still do it again.
     await choose(tester, 'Model', 'LatinCy la_core_web_sm (Latin) · 19 MB');
     expect(find.text('Analyse'), findsOneWidget);
@@ -404,7 +405,7 @@ void main() {
     await show(tester, shelf, desktop);
     await tester.tap(find.text('Title of aen'));
     await tester.pumpAndSettle();
-    expect(find.textContaining('what it depends on, and names'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     const names = 'Find the names of persons, places and peoples';
     expect(find.text(names), findsNothing);
     await tapVisible(tester, find.text('Analyse'));
@@ -415,7 +416,7 @@ void main() {
     await tester.tap(find.text('Find').last);
     await tester.pumpAndSettle();
     expect(find.text('The names in this text are marked'), findsOneWidget);
-    expect(find.textContaining('Analysed by a program: LatinCy'), findsOneWidget);
+    expect(find.textContaining('LatinCy la_core_web_sm'), findsOneWidget);
     expect(shelf.installedModels, {'words-la'});
   });
 

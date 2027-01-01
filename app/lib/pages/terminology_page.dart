@@ -1704,6 +1704,19 @@ class _TerminologyPageState extends State<TerminologyPage> {
                               Clipboard.setData(ClipboardData(text: exportTermsTsv([selected]))),
                             ),
                           ),
+                          IconButton(
+                            key: const ValueKey('concept-copy-markdown'),
+                            tooltip: 'Markdown',
+                            visualDensity: VisualDensity.compact,
+                            padding: EdgeInsets.zero,
+                            constraints: const BoxConstraints(minWidth: 32, minHeight: 32),
+                            icon: const Icon(Icons.article_outlined, size: 18),
+                            onPressed: () => unawaited(
+                              Clipboard.setData(
+                                ClipboardData(text: exportTermsMarkdown([selected])),
+                              ),
+                            ),
+                          ),
                           if (isCustom && shelf != null)
                             IconButton(
                               key: const ValueKey('remove-custom-term'),

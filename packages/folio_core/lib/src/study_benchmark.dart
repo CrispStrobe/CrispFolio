@@ -741,7 +741,13 @@ StratifiedReuseReport evaluateStratifiedReuse(
 // Expected-vs-Observed Benchmark Assertions, Timings & Report
 // ---------------------------------------------------------------------------
 
-enum BenchmarkCaseStatus { passed, failedComparison, invalidInput, unsupported }
+enum BenchmarkCaseStatus {
+  passed,
+  legitimateZero,
+  failedComparison,
+  invalidInput,
+  unsupportedOperation,
+}
 
 /// One independently specified expected-vs-observed benchmark assertion.
 class BenchmarkAssertion {
@@ -762,7 +768,20 @@ class BenchmarkAssertion {
 
   final BenchmarkCaseStatus? inputStatus;
   BenchmarkCaseStatus get status =>
-      inputStatus ?? (passed ? BenchmarkCaseStatus.passed : BenchmarkCaseStatus.failedComparison);
+      inputStatus ??
+      (!passed
+          ? BenchmarkCaseStatus.failedComparison
+          : expected == 0 && observed == 0
+          ? BenchmarkCaseStatus.legitimateZero
+          : BenchmarkCaseStatus.passed);
+
+  String get statusCode => switch (status) {
+    BenchmarkCaseStatus.passed => 'passed',
+    BenchmarkCaseStatus.legitimateZero => 'legitimate_zero',
+    BenchmarkCaseStatus.failedComparison => 'failed_comparison',
+    BenchmarkCaseStatus.invalidInput => 'invalid_input',
+    BenchmarkCaseStatus.unsupportedOperation => 'unsupported_operation',
+  };
 
   final String caseId;
   final String category;
@@ -876,7 +895,7 @@ class BenchmarkAssertion {
     'delta': _round4(delta),
     'abs_tolerance': absTolerance,
     'passed': passed,
-    'status': status.name,
+    'status': statusCode,
     if (unit.isNotEmpty) 'unit': unit,
     if (stratum.isNotEmpty) 'stratum': stratum,
     if (note.isNotEmpty) 'note': note,
@@ -1000,7 +1019,7 @@ class StudyBenchmarkReport {
           a.passed.toString(),
           a.stratum,
           a.note,
-          a.status.name,
+          a.statusCode,
         ].map(_csvCell).join(','),
       );
     }
@@ -1036,7 +1055,7 @@ class StudyBenchmarkReport {
       b.writeln(
         '| `${a.caseId}` | ${a.referenceTool} | `${a.metric}` | '
         '${_round4(a.expected)} | ${_round4(a.observed)} | ${_round4(a.delta)} | '
-        '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.status.name} |',
+        '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.statusCode} |',
       );
     }
     if (reuseReport != null) {
@@ -1565,6 +1584,22 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       final query = Query.parse(q.query);
       query.checkLayers(pack);
       hits = query.run(pack);
+    } on UnsupportedError catch (e) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: q.caseId,
+          category: 'corpus_query',
+          referenceTool: q.referenceTool,
+          metric: 'hit_count',
+          expected: q.expectedHits.toDouble(),
+          observed: -1,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+          stratum: q.stratum,
+          note: 'Unsupported query operation: ${e.message}',
+        ),
+      );
+      continue;
     } on FormatException catch (e) {
       assertions.add(
         BenchmarkAssertion(
@@ -2212,18 +2247,47 @@ StudyBenchmarkReport runBuiltinStudyBenchmark({
     minTotalCount: 1,
   );
   final inRow = keyness.items.where((k) => k.term == 'in').firstOrNull;
-  assertions.add(
-    BenchmarkAssertion.atLeast(
+  // Independent 2×2 contingency table: target in=2, other=15;
+  // reference in=1, other=7. Both cells of each row contribute to G².
+  assertions.addAll([
+    BenchmarkAssertion.equal(
       'keyness_dunning_g2',
       'keyness',
-      'AntConc / quanteda',
-      'keyness_rows_computed',
-      1,
-      keyness.items.length,
+      'Uncorrected 2×2 likelihood-ratio formula',
+      'in_signed_g2',
+      -0.0027680409272292372,
+      inRow?.logLikelihood ?? 0,
+      absTolerance: 1e-8,
       stratum: 'la',
-      note: inRow == null ? '' : 'in G2=${inRow.logLikelihood.toStringAsFixed(3)}',
+      note: inRow == null ? 'Missing term in' : 'target=2/17, reference=1/8',
     ),
-  );
+    BenchmarkAssertion.equal(
+      'keyness_log_ratio',
+      'keyness',
+      'Hardie log ratio formula',
+      'in_log_ratio',
+      -0.08746284125033943,
+      inRow?.logRatio ?? 0,
+      absTolerance: 1e-8,
+      stratum: 'la',
+    ),
+    for (final (name, expected, observed) in [
+      ('target_tokens', 17, keyness.targetTokens),
+      ('reference_tokens', 8, keyness.referenceTokens),
+      ('target_in_count', 2, inRow?.targetCount ?? -1),
+      ('reference_in_count', 1, inRow?.referenceCount ?? -1),
+    ])
+      BenchmarkAssertion.equal(
+        'keyness_$name',
+        'keyness',
+        'Hand-counted synthetic fixture',
+        name,
+        expected,
+        observed,
+        absTolerance: 0,
+        stratum: 'la',
+      ),
+  ]);
 
   final dfm = buildDocumentFeatureMatrix(
     [latAnnotated, latPlain],

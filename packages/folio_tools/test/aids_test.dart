@@ -220,6 +220,7 @@ void main() {
       'sen-fa-en',
       'zenker-1866-ocr',
       'vullers-1855-ocr',
+      'vullers-1864-vol2-ocr',
     ]);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);

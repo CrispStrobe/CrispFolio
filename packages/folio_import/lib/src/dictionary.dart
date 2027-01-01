@@ -686,10 +686,17 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
         )
         .map((p) => _line(p.innerText))
         .firstWhere((p) => p.isNotEmpty, orElse: () => '');
-    final reviewStatus = _named(e, {'note'})
+    var reviewStatus = _named(e, {'note'})
         .where((n) => n.getAttribute('type') == 'review')
         .map((n) => _line(n.innerText))
         .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    if (reviewStatus.isEmpty &&
+        _named(e, {'note'}).any((n) {
+          final lower = n.innerText.toLowerCase();
+          return lower.contains('needs_review') || lower.contains('needs review');
+        })) {
+      reviewStatus = 'needs_review';
+    }
     final entryNotes = <String>[
       for (final etym in _named(e, {'etym'}))
         if (_line(etym.innerText) case final t when t.isNotEmpty) t,

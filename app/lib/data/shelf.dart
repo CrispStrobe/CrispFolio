@@ -198,6 +198,42 @@ class Shelf extends ChangeNotifier
     double sureThreshold = defaultStandoffSureThreshold,
   }) => hydrateStandoffAlignment(this, source, target, sureThreshold: sureThreshold);
 
+  /// Opens any available alignment for an explicitly selected pair.
+  Future<void> prepareStandoff(Pack source, Pack target) async {
+    if (StandoffAlignment.of(source, target) != null) return;
+    final a = source.info.id, b = target.info.id;
+    final saved = await standoffAlignmentStore.readAlignment(a, b);
+    if (saved != null) {
+      // A revision mismatch must never turn a local edit into a cache miss.
+      StandoffAlignment.register(source, target, saved);
+      return;
+    }
+    if (offlineOnly ||
+        standTogether(source, target) ||
+        explains(source.info, target.info) ||
+        explains(target.info, source.info)) {
+      return;
+    }
+    try {
+      // Only time out the read. A timed-out Future keeps running, so do not
+      // let it write to the shelf after the reader has offered local matching.
+      final fetched = await _fetchPublishedPair(a, b).timeout(const Duration(seconds: 8));
+      if (fetched == null || offlineOnly) return;
+      final local = await standoffAlignmentStore.readAlignment(a, b);
+      if (local != null) {
+        StandoffAlignment.register(source, target, local);
+        return;
+      }
+      if (offlineOnly || !StandoffAlignment.register(source, target, fetched.doc)) return;
+      await standoffAlignmentStore.writeAlignment(fetched.doc);
+      notifyListeners();
+    } on Exception {
+      // The reader can still offer local matching when a published pair is unavailable.
+    } on StateError {
+      // Offline mode may have changed while opening the edition.
+    }
+  }
+
   /// Persists a stand-off [AlignmentExchangeDocument] and immediately hydrates
   /// it onto live cached [Pack] instances if both editions are open.
   Future<bool> importStandoffAlignment(
@@ -272,15 +308,22 @@ class Shelf extends ChangeNotifier
     if (offlineOnly) {
       throw StateError('Cannot download published stand-off alignments in offline mode.');
     }
+    final fetched = await _fetchPublishedPair(editionA, editionB);
+    if (fetched == null || offlineOnly) return null;
+    final hydrated = await importStandoffAlignment(fetched.doc, sureThreshold: sureThreshold);
+    return (entry: fetched.entry, hydrated: hydrated);
+  }
+
+  Future<({RemoteStandoffAlignmentEntry entry, AlignmentExchangeDocument doc})?>
+  _fetchPublishedPair(String editionA, String editionB) async {
     final entry = await findPublishedStandoffAlignment(editionA, editionB);
-    if (entry == null) return null;
+    if (entry == null || offlineOnly) return null;
     final doc = await fetchRemoteStandoffAlignment(
       entry,
       client: standoffRemoteClientOverride,
       baseUri: standoffRemoteBaseUriOverride,
     );
-    final hydrated = await importStandoffAlignment(doc, sureThreshold: sureThreshold);
-    return (entry: entry, hydrated: hydrated);
+    return (entry: entry, doc: doc);
   }
 
   /// Whether nothing may be installed that app stores do not allow.

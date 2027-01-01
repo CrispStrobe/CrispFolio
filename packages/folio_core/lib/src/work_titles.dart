@@ -1235,7 +1235,7 @@ const workTitles = <String, Map<String, List<String>>>{
     'Octavius': ['The Octavius'],
   },
   'Moses Maimonides': {
-    'Guide for the Perplexed': ['Dux neutrorum'],
+    'Guide for the Perplexed': ['Dux neutrorum', 'Führer der Unschlüssigen'],
   },
   'Muhammad Iqbal': {
     'Asrar-e Khodi': ['The Secrets of the Self'],

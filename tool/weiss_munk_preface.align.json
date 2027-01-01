@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 2,
+  "provenance": {
+    "direction": "source-to-target",
+    "sourceEditionId": "maimonides-guide-weiss",
+    "targetEditionId": "otzar-etext-a.guide-munk-1856-jrb",
+    "sourceLanguage": "de",
+    "targetLanguage": "jrb",
+    "sourceRevision": "sha256:436d7210eb03c1c82d3d8abf49233e1a5b063696f9cf2ceec8729d433e1f7c0e",
+    "targetRevision": "84a2cb41a89dd5444d6227a3e72b358062667895",
+    "sourceSha256": "436d7210eb03c1c82d3d8abf49233e1a5b063696f9cf2ceec8729d433e1f7c0e",
+    "targetSha256": "4cfa457a46e7a4759f5e6036d7ebfe50be4b8c82702a27f0db0fe51a0ca724f7",
+    "segmentation": "paragraph",
+    "settings": {
+      "method": "cross-edition-passage-comparison",
+      "coverage": "Selected paragraphs in the opening of the preface"
+    }
+  },
+  "units": [
+    {
+      "id": "hidden-parables",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.17"}],
+      "target": [{"ref": "Prefatory Remarks.6"}],
+      "origin": "automatic"
+    },
+    {
+      "id": "scope-of-the-treatise",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.18"}, {"ref": "1.intro.19"}],
+      "target": [{"ref": "Prefatory Remarks.7"}],
+      "origin": "automatic"
+    },
+    {
+      "id": "creation-and-chariot",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.20"}],
+      "target": [{"ref": "Prefatory Remarks.8"}],
+      "origin": "automatic"
+    },
+    {
+      "id": "teaching-natural-science",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.21"}, {"ref": "1.intro.22"}],
+      "target": [{"ref": "Prefatory Remarks.9", "startToken": 0, "endToken": 53}],
+      "origin": "automatic"
+    },
+    {
+      "id": "parables-and-the-flashes",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.23"}],
+      "target": [
+        {"ref": "Prefatory Remarks.9", "startToken": 53, "endToken": 73},
+        {"ref": "Prefatory Remarks.10"},
+        {"ref": "Prefatory Remarks.11"},
+        {"ref": "Prefatory Remarks.12", "startToken": 0, "endToken": 35}
+      ],
+      "origin": "automatic",
+      "note": "The German OCR paragraph starts at the parables and ends before the comparison to the flame of the turning sword."
+    },
+    {
+      "id": "turning-sword-and-the-degrees",
+      "granularity": "paragraph",
+      "source": [{"ref": "1.intro.24"}],
+      "target": [
+        {"ref": "Prefatory Remarks.12", "startToken": 35, "endToken": 39},
+        {"ref": "Prefatory Remarks.13"}
+      ],
+      "origin": "automatic"
+    }
+  ]
+}

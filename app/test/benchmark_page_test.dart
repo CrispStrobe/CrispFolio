@@ -103,6 +103,7 @@ void main() {
     await tester.pumpAndSettle();
     await tap('bench-open-manifest');
     expect(find.textContaining('6/6 passed'), findsOneWidget);
+    expect(find.textContaining('legitimate_zero'), findsWidgets);
     expect(find.textContaining('latin_starter_reuse_A1_R1'), findsOneWidget);
     expect(find.textContaining('latin_starter_no_reuse_B1_R1'), findsOneWidget);
     await compareJson();
@@ -110,6 +111,7 @@ void main() {
     raw = raw.replaceFirst('"expected_hits": 3', '"expected_hits": 4');
     await tap('bench-open-manifest');
     expect(find.textContaining('5/6 passed'), findsOneWidget);
+    expect(find.textContaining('failed_comparison'), findsOneWidget);
     expect(find.textContaining('expected 4.000 · observed 3.000'), findsOneWidget);
     await compareJson();
     expect(tester.takeException(), isNull);

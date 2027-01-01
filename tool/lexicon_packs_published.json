@@ -346,6 +346,17 @@
           "sha256": "3cacb651c87fd5ebaa9363fc52d7630a416ec713ed97a1fd579f70d178b10c50"
         }
       ]
+    },
+    {
+      "revision": "d9eb9332433ce72fc165207429c2eb0d217fb776",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53157431693",
+      "files": [
+        {
+          "path": "packs/vullers-1864-vol2-ocr.folio.gz",
+          "bytes": 22798262,
+          "sha256": "9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742"
+        }
+      ]
     }
   ]
 }

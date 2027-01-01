@@ -11,6 +11,14 @@ import align_pair as ap
 
 
 class AlignPairTest(unittest.TestCase):
+    def test_asymmetric_alignment_accounts_for_every_passage(self):
+        item = dict(chars=20, concepts=set(), norms=set(), numbers=set())
+        for n, m in [(1, 160), (160, 1)]:
+            beads = ap.monotone_bead_dp([item] * n, [item] * m, 1.0)
+            self.assertEqual([i for a, _, _ in beads for i in a], list(range(n)))
+            self.assertEqual([j for _, b, _ in beads for j in b], list(range(m)))
+            self.assertTrue(any(a and b for a, b, _ in beads))
+
     def test_semitic_and_greek_normalization(self):
         # Arabic diacritics, alif normalization, and proclitic stripping
         self.assertEqual(ap.stem_token(ap.normalize_token("وَالْعَقْلُ", "ar"), "ar"), "عقل")
@@ -141,6 +149,31 @@ class AlignPairTest(unittest.TestCase):
         self.assertIn(([1], [2]), pairs)
         self.assertIn(([2], [3]), pairs)
         self.assertIn(([3], [4]), pairs)
+
+    def test_structural_ref_anchors_lock_and_preserve_omissions(self):
+        # Structural section-XXXX refs must lock directly and preserve a 0:1 gap
+        src_feats = [
+            {"ref": "section-1", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+            {"ref": "section-2", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+            {"ref": "section-3", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+        ]
+        tgt_feats = [
+            {"ref": "section-1", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+            {"ref": "section-extra", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+            {"ref": "section-2", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+            {"ref": "section-3", "chars": 80, "concepts": set(), "numbers": set(), "norms": set()},
+        ]
+        beads = ap._align_by_structural_refs(src_feats, tgt_feats)
+        self.assertIsNotNone(beads)
+        self.assertEqual(
+            [(sa, sb) for sa, sb, _ in beads],
+            [([0], [0]), ([], [1]), ([1], [2]), ([2], [3])],
+        )
+
+        # Plain sequential 1..N refs must NOT trigger structural lock (fall back to CSLS DP)
+        plain_src = [{"ref": str(i + 1), "chars": 50} for i in range(5)]
+        plain_tgt = [{"ref": str(i + 1), "chars": 50} for i in range(5)]
+        self.assertIsNone(ap._align_by_structural_refs(plain_src, plain_tgt))
 
 
 if __name__ == "__main__":

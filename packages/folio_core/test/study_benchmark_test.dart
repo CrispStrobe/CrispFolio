@@ -16,6 +16,19 @@ void main() {
     expect(report.allPassed, isTrue, reason: report.failuresJson());
     expect(report.failedAssertions, 0);
     expect(report.totalAssertions, greaterThanOrEqualTo(15));
+    final keyness = report.assertions.singleWhere((a) => a.caseId == 'keyness_dunning_g2');
+    expect(keyness.observed, closeTo(-0.0027680409272292372, 1e-8));
+    final reversedSign = BenchmarkAssertion.equal(
+      keyness.caseId,
+      keyness.category,
+      keyness.referenceTool,
+      keyness.metric,
+      keyness.expected,
+      -keyness.observed,
+      absTolerance: keyness.absTolerance,
+    );
+    expect(reversedSign.passed, isFalse);
+    expect(reversedSign.statusCode, 'failed_comparison');
     expect(report.udReport, isNotNull);
     expect(report.udReport!.uposAccuracy, closeTo(0.80, 1e-4));
     expect(report.udReport!.uas, closeTo(1.00, 1e-4));
@@ -229,6 +242,36 @@ void main() {
     expect(invalid.allPassed, isFalse);
     expect(invalid.failures.single.note, contains('no "pos"'));
     expect(invalid.failures.single.observed, -1);
+    expect(invalid.failures.single.statusCode, 'invalid_input');
+    expect(invalid.failuresJson(), contains('invalid_input'));
+
+    final zero = run({
+      'query_checks': [
+        {...check, 'query': 'nonexistent'},
+      ],
+    });
+    expect(zero.allPassed, isTrue);
+    expect(zero.assertions.single.statusCode, 'legitimate_zero');
+    expect(zero.toCsv(), contains('legitimate_zero'));
+    expect(zero.toMarkdown(), contains('legitimate_zero'));
+    expect(zero.toJson()['assertions'], [zero.assertions.single.toJson()]);
+    final mismatch = run({
+      'query_checks': [
+        {...check, 'query': 'nonexistent', 'expected_hits': 1},
+      ],
+    });
+    expect(mismatch.failures.single.statusCode, 'failed_comparison');
+    final unsupported = BenchmarkAssertion.equal(
+      'unsupported',
+      'corpus_query',
+      'reference',
+      'hit_count',
+      0,
+      0,
+      inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+    );
+    expect(unsupported.passed, isFalse);
+    expect(unsupported.toJson()['status'], 'unsupported_operation');
   });
   test('STUDY-09 v2 pins complete evidence before real evaluation', () {
     Pack fixture(String id, String author, String word) => Pack.open(

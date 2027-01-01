@@ -176,7 +176,7 @@ Future<Json> _define(Library library, Json a) async {
         }
         final headAnn = pack.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
         final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
-        final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+        final reviewStatus = entryReviewStatusOf(pack, p, headAnn: headAnn);
         final wnSenses = [
           for (final ann in pack.annotationsOf(p))
             if (ann.type == 'wordnet') ann.data,
@@ -526,13 +526,17 @@ Map<String, List<int>> _strongPassagesOf(Pack pack) => _strongDefIndex[pack] ??=
 
   for (var p = 0; p < pack.passageCount; p++) {
     final listed = layer?.value(pack.start(p)) ?? '';
-    for (final n in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
-      if (n.length == 5) {
-        add(n.toUpperCase(), p);
-      } else if (n.length == 6) {
-        add(n.toLowerCase(), p);
+    for (final raw in listed.isEmpty ? [pack.refs[p]] : listed.split(' ')) {
+      final m = _strongDefRe.firstMatch(raw.trim());
+      if (m == null) continue;
+      final base = '${m[1]!.toUpperCase()}${m[2]!.padLeft(4, '0')}';
+      final suffix = m[3]!.toLowerCase();
+      if (suffix.isEmpty) {
+        add(base, p);
+      } else {
+        add('$base$suffix'.toLowerCase(), p);
         // G2424 also finds its divisions G2424G, G2424H and so on.
-        add(n.substring(0, 5), p);
+        add(base, p);
       }
     }
   }
@@ -558,10 +562,22 @@ Iterable<int> _definitionPassages(Pack pack, String word) sync* {
     return;
   }
 
-  final lemma = pack.layer('lemma~')!;
+  final lemma = pack.layer('lemma~');
   final folded = fold(word, pack.info.language);
+  if (folded.isEmpty) return;
+  if (lemma == null) {
+    final rawLemma = pack.layer('lemma') ?? pack.layer('text');
+    if (rawLemma == null) return;
+    for (var p = 0; p < pack.passageCount; p++) {
+      final start = pack.start(p);
+      if (start < pack.end(p) && fold(rawLemma.value(start), pack.info.language) == folded) {
+        yield p;
+      }
+    }
+    return;
+  }
   final at = lemma.terms.lowerBound(folded);
-  if (folded.isEmpty || at == lemma.terms.length || lemma.terms[at] != folded) return;
+  if (at == lemma.terms.length || lemma.terms[at] != folded) return;
   if (lemma.indexed) {
     final positions = Uint32List(lemma.count(at));
     lemma.positions(at, positions, 0);
@@ -581,7 +597,8 @@ Future<Json> _lexiconSearch(Library library, Json a) async {
   final wanted = a['dictionary'] as String?;
   final language = a['language'] as String?;
   final pos = a['pos'] as String?;
-  final offset = (a['offset'] as int?) ?? 0;
+  final rawOffset = (a['offset'] as int?) ?? 0;
+  final offset = rawOffset < 0 ? 0 : rawOffset;
   final rawLimit = (a['limit'] as int?) ?? 50;
   final limit = rawLimit.clamp(1, 500);
   final dictionaries = [
@@ -614,17 +631,21 @@ Future<Json> _lexiconSearch(Library library, Json a) async {
     if (rx != ry) return rx.compareTo(ry);
     final lx = (x['lemma'] as String).length, ly = (y['lemma'] as String).length;
     if (lx != ly) return lx.compareTo(ly);
-    return (x['lemma'] as String).compareTo(y['lemma'] as String);
+    final byLemma = (x['lemma'] as String).compareTo(y['lemma'] as String);
+    if (byLemma != 0) return byLemma;
+    final byDict = (x['dictionary'] as String).compareTo(y['dictionary'] as String);
+    if (byDict != 0) return byDict;
+    return (x['ref'] as String).compareTo(y['ref'] as String);
   });
   final sliced = [
-    for (final row in allHits.skip(offset < 0 ? 0 : offset).take(limit))
+    for (final row in allHits.skip(offset).take(limit))
       Map<String, Object?>.from(row)..remove('_rank'),
   ];
   return {
     'query': query,
     'total': total,
-    'offset': offset < 0 ? 0 : offset,
-    'hasMore': (offset < 0 ? 0 : offset) + sliced.length < total,
+    'offset': offset,
+    'hasMore': offset + sliced.length < total,
     'hits': sliced,
   };
 }
@@ -634,7 +655,8 @@ Future<Json> _lexiconSenses(Library library, Json a) async {
   final wanted = a['dictionary'] as String?;
   final language = a['language'] as String?;
   final pos = a['pos'] as String?;
-  final offset = (a['offset'] as int?) ?? 0;
+  final rawOffset = (a['offset'] as int?) ?? 0;
+  final offset = rawOffset < 0 ? 0 : rawOffset;
   final rawLimit = (a['limit'] as int?) ?? 50;
   final limit = rawLimit.clamp(1, 500);
   final dictionaries = [
@@ -665,17 +687,25 @@ Future<Json> _lexiconSenses(Library library, Json a) async {
   allHits.sort((x, y) {
     final rx = x['_rank'] as int, ry = y['_rank'] as int;
     if (rx != ry) return rx.compareTo(ry);
-    return (x['lemma'] as String).compareTo(y['lemma'] as String);
+    final byLemma = (x['lemma'] as String).compareTo(y['lemma'] as String);
+    if (byLemma != 0) return byLemma;
+    final byDict = (x['dictionary'] as String).compareTo(y['dictionary'] as String);
+    if (byDict != 0) return byDict;
+    final byRef = (x['ref'] as String).compareTo(y['ref'] as String);
+    if (byRef != 0) return byRef;
+    final sx = ((x['sense'] as Map)['id'] as String? ?? '');
+    final sy = ((y['sense'] as Map)['id'] as String? ?? '');
+    return sx.compareTo(sy);
   });
   final sliced = [
-    for (final row in allHits.skip(offset < 0 ? 0 : offset).take(limit))
+    for (final row in allHits.skip(offset).take(limit))
       Map<String, Object?>.from(row)..remove('_rank'),
   ];
   return {
     'query': query,
     'total': total,
-    'offset': offset < 0 ? 0 : offset,
-    'hasMore': (offset < 0 ? 0 : offset) + sliced.length < total,
+    'offset': offset,
+    'hasMore': offset + sliced.length < total,
     'hits': sliced,
   };
 }

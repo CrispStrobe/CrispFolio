@@ -719,7 +719,7 @@ Future<Json> _reuse(Library library, Json a) async {
         final pieces = idx.pieceVectors();
         if (pieces.isEmpty) continue;
         vectors[entry.key] = pieces;
-        missingVectors.remove(entry.key);
+        if (idx.complete) missingVectors.remove(entry.key);
         semanticPacksIndexed++;
       }
     }

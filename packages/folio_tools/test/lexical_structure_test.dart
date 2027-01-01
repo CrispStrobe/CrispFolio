@@ -517,4 +517,190 @@ void main() {
       );
     },
   );
+
+  test(
+    'unpadded Strong numbers (H430, H1) and multi-dictionary pagination work deterministically',
+    () async {
+      // Unpadded HebrewStrong IDs (< 4 digits) must match H430, h430, and H0430.
+      const strongXml = '''<lexicon xmlns="http://openscriptures.github.com/morphhb/namespace">
+        <entry id="H1"><w pos="n-m" xlit="ab" xml:lang="heb">אב</w>
+          <meaning><def>father</def></meaning><usage>father</usage></entry>
+        <entry id="H430"><w pos="n-m" xlit="elohim" xml:lang="heb">אלהים</w>
+          <meaning><def>God</def>, rulers</meaning><usage>God</usage></entry>
+      </lexicon>''';
+      final hsPack = Pack.open(
+        importHebrewStrong(strongXml, _info('hebrew-strong', 'hbo', 'lexicon')).pack.build(),
+      );
+      final unpaddedStrong = PackBuilder(_info('strong-unpadded', 'grc', 'lexicon'))
+        ..passage('G30')
+        ..token('ἀγγεῖον', after: '\n', layers: const {'lemma': 'ἀγγεῖον', 'strong': 'G30'})
+        ..token('vessel', after: '\n');
+      final lib = MemoryLibrary([hsPack, Pack.open(unpaddedStrong.build())]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      for (final query in ['H430', 'h430', 'H0430']) {
+        final res = await define(lib, {'word': query, 'field': 'strong'});
+        final rows = (res['entries'] as List).cast<Json>();
+        expect(rows, hasLength(1), reason: 'query=$query');
+        expect(rows.single['ref'], 'H0430');
+      }
+      for (final query in ['G30', 'g30', 'G0030']) {
+        final res = await define(lib, {'word': query, 'field': 'strong'});
+        final rows = (res['entries'] as List).cast<Json>();
+        expect(rows, hasLength(1), reason: 'query=$query');
+        expect(rows.single['ref'], 'G30');
+      }
+      final h1 = await define(lib, {'word': 'H1'});
+      expect((h1['entries'] as List).single['ref'], 'H0001');
+
+      // Deterministic pagination across multiple dictionaries + negative offset clamping.
+      Pack dictWith(String id, List<(String, String)> items) {
+        final b = PackBuilder(_info(id, 'la', 'lexicon'));
+        for (final (head, def) in items) {
+          final start = b.tokenCount;
+          final ref = b.passage(head);
+          b.annotations.add(Annotation('head', start, start, {'text': head}));
+          b.token(head, after: '\n', layers: {'lemma': head, 'pos': 'noun'});
+          b.token(def, after: '\n');
+          b.annotations.add(
+            Annotation('lexical', start, b.tokenCount, {
+              'json':
+                  '{"id":"$ref","headword":"$head","language":"la","partOfSpeech":"noun","structure":"explicit","senses":[{"id":"$id.$head.1","order":1,"definition":"$def"}]}',
+            }),
+          );
+        }
+        return Pack.open(b.build());
+      }
+
+      final multiLib = MemoryLibrary([
+        dictWith('dict-b', [('pax', 'peace and concord')]),
+        dictWith('dict-a', [('pax', 'peace and treaty')]),
+      ]);
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+      final page1 = await searchSenses(multiLib, {'query': 'peace', 'offset': 0, 'limit': 1});
+      expect(page1['offset'], 0);
+      expect(page1['total'], 2);
+      expect(page1['hasMore'], isTrue);
+      expect((page1['hits'] as List).single['dictionary'], 'dict-a');
+
+      final page2 = await searchSenses(multiLib, {'query': 'peace', 'offset': 1, 'limit': 1});
+      expect(page2['hasMore'], isFalse);
+      expect((page2['hits'] as List).single['dictionary'], 'dict-b');
+    },
+  );
+
+  test(
+    'untyped OCR <note>...needs_review</note> and PackInfo OCR metadata propagate reviewStatus and provisional across define/search/senses',
+    () async {
+      // 1. Untyped <note> (like Forcellini, Wahrmund, Sen, Smith & Hall, Ingerslev, Horae, Du Cange).
+      const ocrTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="f1" n="f1">
+          <form><orth xml:lang="la">virtus</orth></form>
+          <sense><def>courage, excellence</def></sense>
+          <note>Forcellini 1828, vol. 2, OCR line 120; needs_review</note>
+        </entry>
+      </body></text></TEI>''';
+      final teiPack = Pack.open(
+        importTeiDictionary(ocrTei, _info('forcellini-test', 'la', 'lexicon')).pack.build(),
+      );
+      expect(lexicalEntryRecord(teiPack, 0).provisional, isTrue);
+
+      // 2. Already-built OCR pack without head.review, carrying needs_review in PackInfo.notes.
+      final ocrInfo = PackInfo(
+        id: 'legacy-ocr',
+        title: 'Legacy OCR Lexicon',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'OCR scan, needs_review',
+        source: 'test',
+        references: 'lexicon',
+        notes: const ['Automated OCR candidate extraction, needs_review.'],
+      );
+      final legacyBuilder = PackBuilder(ocrInfo);
+      final start = legacyBuilder.tokenCount;
+      legacyBuilder
+        ..passage('fides')
+        ..token('fides', after: '\n', layers: const {'lemma': 'fides'})
+        ..token('trust, faith', after: '\n');
+      legacyBuilder.annotations
+        ..add(Annotation('head', start, start, const {'text': 'fides'}))
+        ..add(
+          Annotation('lexical', start, legacyBuilder.tokenCount, const {
+            'json':
+                '{"id":"fides","headword":"fides","language":"la","structure":"explicit","senses":[{"id":"fides.s1","order":1,"definition":"trust, faith"}]}',
+          }),
+        );
+      final legacyPack = Pack.open(legacyBuilder.build());
+      expect(lexicalEntryRecord(legacyPack, 0).provisional, isTrue);
+
+      final lib = MemoryLibrary([teiPack, legacyPack]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+
+      for (final (word, dict, meaning) in [
+        ('virtus', 'forcellini-test', 'courage'),
+        ('fides', 'legacy-ocr', 'trust'),
+      ]) {
+        final defRes = await define(lib, {'word': word, 'dictionary': dict});
+        final entry = (defRes['entries'] as List).single as Json;
+        expect(entry['reviewStatus'], 'needs_review', reason: dict);
+        expect((entry['lexical'] as Map)['provisional'], isTrue, reason: dict);
+        expect(
+          ((await searchLemmas(lib, {'query': word, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+        expect(
+          ((await searchSenses(lib, {'query': meaning, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+      }
+    },
+  );
+
+  test(
+    'historical-dict respects --language across installed packs and exports matched entries in TSV and Markdown',
+    () async {
+      const latinTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="la1"><form><orth xml:lang="la">ratio</orth></form>
+          <gramGrp><pos>noun</pos></gramGrp>
+          <sense n="1"><def>reckoning, account</def></sense>
+          <sense n="2"><def>reason, faculty of thought</def></sense>
+        </entry></body></text></TEI>''';
+      const greekTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="gr1"><form><orth xml:lang="grc">ratio</orth></form>
+          <sense n="1"><def>transliterated entry</def></sense>
+        </entry></body></text></TEI>''';
+      final laPack = Pack.open(
+        importTeiDictionary(latinTei, _info('lewis-short', 'la', 'lexicon')).pack.build(),
+      );
+      final grPack = Pack.open(
+        importTeiDictionary(greekTei, _info('lsj', 'grc', 'lexicon')).pack.build(),
+      );
+      final lib = MemoryLibrary([laPack, grPack]);
+      final hd = commands.singleWhere((c) => c.name == 'historical-dict');
+
+      final filtered = await hd(lib, {'query': 'ratio', 'language': 'la'});
+      final entries = (filtered['entries'] as List).cast<Json>();
+      expect(entries, hasLength(1));
+      expect(entries.single['dictionaryId'], 'lewis-short');
+      expect(entries.single['partOfSpeech'], 'noun');
+
+      final tsvRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'tsv'});
+      final tsv = hd.show(tsvRes);
+      expect(tsv, startsWith('dictionary_id\tedition\tlemma\theadword\t'));
+      expect(tsv, contains('lewis-short\t'));
+      expect(tsv, contains('reckoning, account'));
+      expect(tsv, contains('reason, faculty of thought'));
+
+      final mdRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'markdown'});
+      final md = hd.show(mdRes);
+      expect(md, contains('# Historical Dictionary Entries (1)'));
+      expect(md, contains('## ratio (`lewis-short`'));
+      expect(md, contains('reason, faculty of thought'));
+    },
+  );
 }

@@ -300,6 +300,74 @@ Open any installed edition in the Reader, tap the **edition title / info** butto
 
 ---
 
+### 2.9 Query from Python & R notebooks (`folio serve-data`)
+
+If you analyze corpora in **Jupyter / pandas** or **R / tidyverse**, you can query any installed `.folio` corpus graph (including attached `.folio-layer` overlays) directly over CrispFolio's loopback-only (`127.0.0.1`) HTTP data bridge—with zero Python Text-Fabric install and `mmap`-backed memory efficiency:
+
+```sh
+# 1. Start the read-only local data bridge (optional bearer token)
+export FOLIO_DATA_TOKEN="my-local-secret"
+folio serve-data --port=7420
+```
+
+Download the generated zero-dependency client script from `http://127.0.0.1:7420/client.py` (Python) or `http://127.0.0.1:7420/client.R` (R), or via `folio appendix --format=python-client` / `--format=r-client`:
+
+**Python (`pandas` / Jupyter):**
+
+```python
+from crispfolio import FolioClient
+
+client = FolioClient("http://127.0.0.1:7420")  # reads FOLIO_DATA_TOKEN automatically
+
+# Discover node types, otext formats, and features
+profile = client.graph_profile("n1904")
+print(profile["textFormats"])
+
+# Stream structural matches straight into a pandas DataFrame with projected features
+df = client.graph_search_dataframe(
+    "n1904",
+    query="c:clause discontinuous=true\n  w:word sp=verb tense=aorist",
+    features="typ,lemma,tense,voice,mood",
+    limit=500,
+)
+
+# Pull an exact 2D contingency matrix directly into pandas
+ct = client.graph_aggregate_dataframe(
+    "n1904",
+    query="c:clause\n  w:word sp=verb",
+    group_by="typ",
+    cross_by="tense",
+    node_index=0,
+    cross_node_index=1,
+)
+```
+
+**R (`base R` / `tidyverse`):**
+
+```r
+source("http://127.0.0.1:7420/client.R")
+
+matches <- folio_graph_search(
+  "n1904",
+  query = "c:clause discontinuous=true\n  w:word sp=verb tense=aorist",
+  features = "typ,lemma,tense,voice,mood",
+  limit = 500
+)
+
+ct <- folio_graph_aggregate(
+  "n1904",
+  query = "c:clause\n  w:word sp=verb",
+  group_by = "typ",
+  cross_by = "tense",
+  node_index = 0,
+  cross_node_index = 1
+)
+```
+
+Available read-only `/graph/*` bridge endpoints: `/graph/profile`, `/graph/features`, `/graph/values`, `/graph/search` (`format=json|tsv`), `/graph/node`, `/graph/traverse`, and `/graph/aggregate` (`format=json|tsv|csv`).
+
+---
+
 ## 3. `GraphQuery` Language Reference
 
 `GraphQuery` templates follow Text-Fabric's readable indented style: each non-empty line declares either a **node atom** (with optional predicates) or an **explicit relation** between labeled atoms.

@@ -15,9 +15,15 @@ String _name(StudyPreset preset) => switch (preset) {
 };
 
 class StudySection {
-  const StudySection(this.id, this.title, this.children, {this.collapsed = false})
-    : _builder = null,
-      _available = null;
+  const StudySection(
+    this.id,
+    this.title,
+    this.children, {
+    this.collapsed = false,
+    this.disclosure = false,
+    this.actions = const [],
+  }) : _builder = null,
+       _available = null;
 
   /// Defers constructing [children] until this section is visible or expanded,
   /// while keeping it registered in the customize dialog when [available].
@@ -27,6 +33,8 @@ class StudySection {
     required bool this._available,
     required List<Widget> Function() this._builder,
     this.collapsed = false,
+    this.disclosure = false,
+    this.actions = const [],
   }) : children = const [];
 
   final String id, title;
@@ -34,6 +42,10 @@ class StudySection {
   final List<Widget> Function()? _builder;
   final bool? _available;
   final bool collapsed;
+
+  /// Keep an interactive heading even when expanded by default.
+  final bool disclosure;
+  final List<Widget> actions;
 
   bool get isAvailable => _available ?? children.isNotEmpty;
 
@@ -52,7 +64,18 @@ class _SectionBody extends StatefulWidget {
 
 class _SectionBodyState extends State<_SectionBody> {
   Key _tileKey = UniqueKey();
-  bool _expanded = false;
+  late bool _expanded = !widget.collapsed;
+
+  @override
+  void didUpdateWidget(_SectionBody oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.collapsed != oldWidget.collapsed ||
+        widget.section.disclosure != oldWidget.section.disclosure) {
+      _expanded = !widget.collapsed;
+      _tileKey = UniqueKey();
+    }
+  }
+
   final _focus = FocusNode(skipTraversal: true);
 
   @override
@@ -62,7 +85,7 @@ class _SectionBodyState extends State<_SectionBody> {
   }
 
   void reveal() {
-    if (widget.collapsed && !_expanded) {
+    if (!_expanded) {
       // Lay out the open tile before scrolling. An expansion animation would
       // clamp the scroll extent to the closed header at the end of the pane.
       setState(() {
@@ -90,7 +113,9 @@ class _SectionBodyState extends State<_SectionBody> {
     // A tile already has a heading, and many aids start with their own.
     // Keep all buttons and source labels individually accessible.
     final first = children.firstOrNull;
-    if (widget.collapsed || first is SectionTitle && first.text == widget.section.title) {
+    if (widget.collapsed ||
+        widget.section.disclosure ||
+        first is SectionTitle && first.text == widget.section.title) {
       return body;
     }
     return Semantics(
@@ -105,13 +130,19 @@ class _SectionBodyState extends State<_SectionBody> {
   @override
   Widget build(BuildContext context) => Focus(
     focusNode: _focus,
-    child: widget.collapsed
+    child: widget.collapsed || widget.section.disclosure
         ? ExpansionTile(
             key: _tileKey,
             initiallyExpanded: _expanded,
-            onExpansionChanged: (open) => _expanded = open,
+            onExpansionChanged: (open) => setState(() => _expanded = open),
             tilePadding: EdgeInsets.zero,
-            title: Semantics(header: true, child: Text(widget.section.title)),
+            dense: widget.section.disclosure,
+            title: Row(
+              children: [
+                Expanded(child: Semantics(header: true, child: Text(widget.section.title))),
+                if (_expanded) ...widget.section.actions,
+              ],
+            ),
             // ExpansionTile mounts this builder only when the body opens.
             children: [Builder(builder: _body)],
           )
