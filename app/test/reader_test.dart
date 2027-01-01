@@ -29,9 +29,9 @@ void main() {
         layers: {
           'lemma': 'Gegenstand',
           'pos': 'NOUN',
-          'morph': 'Case=Acc|Number=Sing|Gender=Masc',
+          'morph': 'Case=Acc|Gender=Masc|Number=Sing',
           'head': '0',
-          'relation': 'nmod',
+          'relation': 'nk',
         },
       );
     final shelf = await shelfWith([ImportResult(text)]);
@@ -40,7 +40,7 @@ void main() {
     await show(tester, shelf, desktop, route: '/read/weiss/1.intro.27');
     await tapWord(tester, 'Gegenstand');
     final heading = find.text('Word analysis · spaCy');
-    final link = find.textContaining('→ auf');
+    final link = find.text('part of the noun phrase → auf');
     expect(link, findsNothing);
     await tapVisible(tester, heading);
     expect(link, findsOneWidget);
