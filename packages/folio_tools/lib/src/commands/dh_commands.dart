@@ -26,9 +26,10 @@ const _sketchCommand = Command(
   'sketch',
   'word_sketch',
   'Sketch Engine-style Word Sketch for a word or lemma across one or more installed texts. '
-      'Groups collocates by Universal Dependencies grammatical relation (nsubj, obj, amod, obl, '
-      'etc.) ranked by LogDice, or falls back to immediate positional context when syntax layers '
-      'are absent. Set network=yes|dot|graphml to also build a 2-hop #LancsBox collocation network.',
+      'Uses a declarative UD Sketch Grammar (active/passive split, 2-hop obl/nmod+case '
+      'prepositional constructions, symmetric conj), ranks collocates by LogDice, picks '
+      'GDEX-scored illustrative examples, and supports POS/TEI/CorpusGraph scoping, '
+      'diachronic sketches (over_time=yes), and 2-hop collocation networks (network=yes|dot|graphml).',
   [
     Param('text', 'Comma-separated installed text IDs or all', required: true),
     Param('word', 'Target word or lemma', required: true),
@@ -37,6 +38,34 @@ const _sketchCommand = Command(
       'Most partners per grammatical relation, up to 50',
       type: 'integer',
       fallback: 15,
+    ),
+    Param('pos', 'Optional UPOS filter on the target word (e.g. VERB, NOUN, ADJ)', fallback: ''),
+    Param(
+      'structure',
+      'Optional TEI structural scope selector (e.g. quote, cit[type=biblical])',
+      fallback: '',
+    ),
+    Param(
+      'graph_node',
+      'Optional CorpusGraph node selector (e.g. clause, clause[typ=WayX])',
+      fallback: '',
+    ),
+    Param(
+      'grammar',
+      'Optional declarative sketch grammar rules (semicolon- or newline-separated)',
+      fallback: '',
+    ),
+    Param('gdex', 'Pick illustrative examples by GDEX quality score: yes or no', fallback: 'yes'),
+    Param(
+      'over_time',
+      'Compute a Diachronic Word Sketch tracking collocate shifts across texts/slices: yes or no',
+      fallback: 'no',
+    ),
+    Param(
+      'bins',
+      'Sequential slices when over_time=yes on a single text (2..12)',
+      type: 'integer',
+      fallback: 3,
     ),
     Param(
       'network',
@@ -51,14 +80,82 @@ const _sketchCommand = Command(
 Future<Json> _sketch(Library library, Json a) async {
   final word = (a['word'] as String).trim();
   final limit = a['limit'] as int;
+  final pos = (a['pos'] as String).trim();
+  final structure = (a['structure'] as String).trim();
+  final graphNode = (a['graph_node'] as String).trim();
+  final grammarSrc = (a['grammar'] as String).trim();
+  final gdexRaw = (a['gdex'] as String).trim().toLowerCase();
+  final overTimeRaw = (a['over_time'] as String).trim().toLowerCase();
+  final bins = a['bins'] as int;
   final netMode = (a['network'] as String).trim().toLowerCase();
+
   if (word.isEmpty) throw UserError('Expected a target word or lemma');
   if (limit > 50) throw UserError('At most 50 partners per relation');
+  if (bins < 2 || bins > 12) throw UserError('bins must be between 2 and 12');
   if (!const {'no', 'yes', 'dot', 'graphml'}.contains(netMode)) {
     throw UserError('Unknown network "$netMode": use no, yes, dot, or graphml');
   }
+  final useGdex = gdexRaw != 'no' && gdexRaw != 'false';
+  final overTime = overTimeRaw == 'yes' || overTimeRaw == 'true';
+
+  SketchGrammar? customGrammar;
+  if (grammarSrc.isNotEmpty) {
+    try {
+      customGrammar = parseSketchGrammar(grammarSrc);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+
   final packs = await _resolveTextPacks(library, a['text'] as String);
-  final res = wordSketch(packs, word, limitPerRelation: limit);
+  final res = wordSketch(
+    packs,
+    word,
+    limitPerRelation: limit,
+    pos: pos.isEmpty ? null : pos,
+    structure: structure.isEmpty ? null : structure,
+    graphNode: graphNode.isEmpty ? null : graphNode,
+    grammar: customGrammar,
+    useGdex: useGdex,
+  );
+
+  Json? diachronicJson;
+  if (overTime) {
+    final dia = diachronicWordSketch(
+      packs,
+      word,
+      bins: bins,
+      limitPerRelation: limit,
+      pos: pos.isEmpty ? null : pos,
+      structure: structure.isEmpty ? null : structure,
+      graphNode: graphNode.isEmpty ? null : graphNode,
+      grammar: customGrammar,
+      useGdex: useGdex,
+    );
+    diachronicJson = {
+      'eras': dia.eras,
+      'shifts': [
+        for (final s in dia.shifts)
+          {
+            'relation': s.relation,
+            'word': s.word,
+            'total_count': s.totalCount,
+            'early_log_dice': double.parse(s.earlyLogDice.toStringAsFixed(2)),
+            'late_log_dice': double.parse(s.lateLogDice.toStringAsFixed(2)),
+            'delta_log_dice': double.parse(s.deltaLogDice.toStringAsFixed(2)),
+            'timeline': [
+              for (final pt in s.timeline)
+                {
+                  'era': pt.era,
+                  'count': pt.count,
+                  'log_dice': double.parse(pt.logDice.toStringAsFixed(2)),
+                },
+            ],
+          },
+      ],
+    };
+  }
+
   Json? netJson;
   String? netExport;
   if (netMode != 'no') {
@@ -84,6 +181,11 @@ Future<Json> _sketch(Library library, Json a) async {
     'target': res.target,
     'occurrences': res.totalOccurrences,
     'has_syntax': res.hasSyntax,
+    'grammar': res.grammarName,
+    'gdex': res.usedGdex,
+    if (pos.isNotEmpty) 'pos': pos.toUpperCase(),
+    if (structure.isNotEmpty) 'structure': structure,
+    if (graphNode.isNotEmpty) 'graph_node': graphNode,
     'relations': {
       for (final e in res.relations.entries)
         e.key: [
@@ -93,9 +195,11 @@ Future<Json> _sketch(Library library, Json a) async {
               'count': p.count,
               'log_dice': double.parse(p.logDice.toStringAsFixed(2)),
               'sample_ref': ?p.sampleRef,
+              if (p.sampleText != null) 'sample_text': p.sampleText,
             },
         ],
     },
+    'diachronic': ?diachronicJson,
     'network': ?netJson,
     'network_export': ?netExport,
     'sources': [for (final p in packs) _source(p.info)],
@@ -105,10 +209,13 @@ Future<Json> _sketch(Library library, Json a) async {
 String _showSketch(Json r) {
   if (r['network_export'] case final exported?) return exported as String;
   final rels = (r['relations'] as Map).cast<String, Object?>();
-  final lines = <String>[
-    'Word Sketch for "${r['target']}" (${r['occurrences']} occurrences · '
-        '${r['has_syntax'] == true ? 'dependency relations' : 'positional fallback'})',
+  final meta = <String>[
+    '${r['occurrences']} occurrences',
+    r['has_syntax'] == true ? 'grammar ${r['grammar'] ?? 'ud-default'}' : 'positional fallback',
+    if (r['pos'] != null) 'POS ${r['pos']}',
+    if (r['gdex'] == true) 'GDEX',
   ];
+  final lines = <String>['Word Sketch for "${r['target']}" (${meta.join(' · ')})'];
   for (final e in rels.entries) {
     final partners = (e.value as List).cast<Json>();
     lines.add('  ${e.key}:');
@@ -116,6 +223,19 @@ String _showSketch(Json r) {
       lines.add(
         '    ${'${p['count']}'.padLeft(5)}  ${p['word']}  (LogDice ${p['log_dice']})'
         '${p['sample_ref'] == null ? '' : '  e.g. ${p['sample_ref']}'}',
+      );
+    }
+  }
+  if (r['diachronic'] case final Json dia) {
+    final eras = (dia['eras'] as List).cast<String>();
+    final shifts = (dia['shifts'] as List).cast<Json>();
+    lines.add('  Diachronic shifts across ${eras.join(' -> ')}:');
+    for (final s in shifts.take(15)) {
+      final delta = (s['delta_log_dice'] as num).toDouble();
+      final sign = delta >= 0 ? '+' : '';
+      lines.add(
+        '    ${s['relation']} · ${s['word']}  '
+        '(early ${s['early_log_dice']} -> late ${s['late_log_dice']}, Δ$sign${delta.toStringAsFixed(2)})',
       );
     }
   }
@@ -1675,24 +1795,36 @@ const _concordanceCommand = Command(
   'concordance',
   'corpus_kwic_concordance',
   'Sortable Key-Word-in-Context (KWIC) concordance and AntConc-style dispersion barcode plot '
-      'supporting full CrispFolio queries (CQL sequences, TEI in:<tag>, lemma/morph), '
-      'CAT-07 scope:<name>, CorpusGraph graph_node filters, L1-L3/R1-R3/node sorting, '
-      'and CSV/TSV export.',
+      'supporting full CrispFolio CQP queries (regex, alternation, :: agreement, dep(), within s), '
+      'CAT-07 scope:<name>, CorpusGraph graph_node filters, L1-L3/R1-R3/node/gdex sorting, '
+      'deterministic random thinning (sample/seed), contextual L3..R3 breakdown, and CSV/TSV export.',
   [
     Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
     Param(
       'query',
-      'Search query (supports CQL, in:<tag>, lemma:, morph:, phrases)',
+      'Search query (supports CQL/CQP, in:<tag>, lemma:, morph:, phrases)',
       required: true,
     ),
     Param(
       'sort',
-      'Sort axis: document, node, left1, left2, left3, right1, right2, or right3',
+      'Sort axis: document, node, left1..left3, right1..right3, or gdex',
       fallback: 'right1',
     ),
     Param('window', 'Context tokens on each side (1..20)', type: 'integer', fallback: 5),
     Param('structure', 'Optional TEI structural filter (e.g. quote or -quote)'),
     Param('graph_node', 'Optional CorpusGraph node/feature filter (e.g. clause[typ=WayX])'),
+    Param(
+      'sample',
+      'Deterministic random thinning size (0 = keep all hits)',
+      type: 'integer',
+      fallback: 0,
+    ),
+    Param('seed', 'Deterministic PRNG seed for random thinning', type: 'integer', fallback: 42),
+    Param(
+      'breakdown',
+      'Optional contextual breakdown spec: <L3|L2|L1|node|R1|R2|R3>.<word|lemma|pos|morph|relation> (e.g. R1.pos)',
+      fallback: '',
+    ),
     Param('limit', 'Maximum KWIC lines to return (up to 500)', type: 'integer', fallback: 50),
     Param('format', 'Output format: text, json, csv, or tsv', fallback: 'text'),
   ],
@@ -1713,14 +1845,19 @@ Future<Json> _concordance(Library library, Json a) async {
     'right1' || 'r1' => KwicSortKey.right1,
     'right2' || 'r2' => KwicSortKey.right2,
     'right3' || 'r3' => KwicSortKey.right3,
+    'gdex' => KwicSortKey.gdex,
     _ => throw UserError(
-      'Unknown sort "$sortStr": use document, node, left1..left3, or right1..right3',
+      'Unknown sort "$sortStr": use document, node, left1..left3, right1..right3, or gdex',
     ),
   };
   final window = a['window'] as int;
+  final sample = a['sample'] as int;
+  final seed = a['seed'] as int;
+  final breakdownSpec = (a['breakdown'] as String).trim();
   final limit = a['limit'] as int;
   final format = (a['format'] as String).trim().toLowerCase();
   if (window < 1 || window > 20) throw UserError('window must be between 1 and 20');
+  if (sample < 0 || sample > 5000) throw UserError('sample must be between 0 and 5000');
   if (limit < 1 || limit > 500) throw UserError('limit must be between 1 and 500');
   if (!const {'text', 'json', 'csv', 'tsv'}.contains(format)) {
     throw UserError('Unknown format "$format": use text, json, csv, or tsv');
@@ -1740,7 +1877,20 @@ Future<Json> _concordance(Library library, Json a) async {
     limit: limit,
     structure: a['structure'] as String?,
     graphNode: a['graph_node'] as String?,
+    sampleSize: sample > 0 ? sample : null,
+    seed: seed,
   );
+  KwicBreakdownResult? breakdown;
+  if (breakdownSpec.isNotEmpty) {
+    final dot = breakdownSpec.indexOf('.');
+    final pos = dot < 0 ? breakdownSpec : breakdownSpec.substring(0, dot);
+    final attr = dot < 0 ? 'pos' : breakdownSpec.substring(dot + 1);
+    try {
+      breakdown = kwicBreakdown(packs, res, position: pos, attribute: attr);
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
   final output = switch (format) {
     'csv' => res.toCsv(),
     'tsv' => res.toTsv(),
@@ -1748,6 +1898,7 @@ Future<Json> _concordance(Library library, Json a) async {
   };
   return {
     ...res.toJson(),
+    if (breakdown != null) 'breakdown': breakdown.toJson(),
     'query': rawQuery,
     'format': format,
     'output': ?output,
@@ -1759,8 +1910,11 @@ String _showConcordance(Json r) {
   if (r['output'] case final String out) return out;
   final linesList = _list(r, 'lines');
   final disp = _list(r, 'dispersion');
+  final sampleNote = r['sampled_from'] != null
+      ? ' · thinned ${linesList.length}/${r['sampled_from']} (seed ${r['sample_seed']})'
+      : '';
   final out = <String>[
-    'KWIC Concordance for "${r['query']}" (${r['total_hits']} hits · sorted by ${r['sort']})',
+    'KWIC Concordance for "${r['query']}" (${r['total_hits']} hits · sorted by ${r['sort']}$sampleNote)',
   ];
   if (disp.isNotEmpty) {
     out.add('Dispersion plot:');
@@ -1769,6 +1923,16 @@ String _showConcordance(Json r) {
         '  ${d['pack_id']} (${d['hits']} hits · D=${d['juilland_d']} · DP=${d['gries_dp']}) '
         '${d['barcode']}',
       );
+    }
+  }
+  if (r['breakdown'] case final Json bd) {
+    final rows = (bd['rows'] as List).cast<Json>();
+    out.add(
+      'Contextual breakdown ${bd['position']}.${bd['attribute']} '
+      '(${bd['matched_lines']}/${bd['total_lines']} lines):',
+    );
+    for (final row in rows.take(15)) {
+      out.add('  ${'${row['count']}'.padLeft(5)}  ${row['value']}  (${row['percent']}%)');
     }
   }
   for (final l in linesList) {

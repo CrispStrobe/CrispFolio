@@ -244,11 +244,12 @@ final _own = {
         'Set CRISPNLP_EXECUTABLE to the full path of crisp-ar.',
   ),
   'tag-external': (
-    'Tags and parses a pack using an external CoNLL-U NLP pipeline (UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
-    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--json]\n\n'
+    'Tags and parses a pack using an external CoNLL-U NLP pipeline (COMBO, UDPipe, Stanza, spaCy, CLTK, TreeTagger)',
+    'folio tag-external <text> --backend=${externalNlpPresets.keys.join('|')} [--model=<path>] [--cmd="<exe> [args…]"] [--as-overlay] [--overlay-id=<id>] [--licence=<spdx>] [--json]\n\n'
         'Exports <text> as Universal Dependencies CoNLL-U to stdin of the selected external NLP\n'
         'process and merges the returned lemma, POS, morphology, head, and relation layers back\n'
-        'into the pack with provenance.',
+        'into the pack with provenance — or, with --as-overlay, saves a non-destructive stand-off\n'
+        '.folio-layer overlay without modifying the base pack bytes and reports tagger agreement.',
   ),
   'run': (
     'Executes a reproducible CrispFolio workbench script or pipeline expression',
@@ -1396,6 +1397,9 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
     ..addOption('backend')
     ..addOption('cmd')
     ..addOption('model')
+    ..addFlag('as-overlay', negatable: false)
+    ..addOption('overlay-id')
+    ..addOption('licence')
     ..addFlag('json', negatable: false);
   final parsed = parser.parse(arguments);
   if (parsed.rest.length != 1) throw UserError(_help('tag-external'));
@@ -1403,6 +1407,9 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
   final backend = parsed.option('backend')?.trim().toLowerCase();
   final cmd = parsed.option('cmd')?.trim();
   final model = parsed.option('model')?.trim();
+  final overlayIdOpt = parsed.option('overlay-id')?.trim();
+  final asOverlay = parsed.flag('as-overlay') || (overlayIdOpt != null && overlayIdOpt.isNotEmpty);
+  final licenceOpt = parsed.option('licence')?.trim();
 
   late final String executable;
   late final List<String> args;
@@ -1426,6 +1433,57 @@ Future<int> _tagExternal(FolderLibrary library, List<String> arguments) async {
   }
 
   final pack = await library.open(id);
+  if (asOverlay) {
+    final safeBackend = label.replaceAll(RegExp(r'[^A-Za-z0-9_-]+'), '-');
+    final overlayId = (overlayIdOpt != null && overlayIdOpt.isNotEmpty)
+        ? overlayIdOpt
+        : '$id-$safeBackend';
+    final Licence? parsedLicence;
+    if (licenceOpt != null && licenceOpt.isNotEmpty) {
+      try {
+        parsedLicence = Licence.parse(licenceOpt);
+      } on FormatException catch (e) {
+        throw UserError('Invalid --licence "$licenceOpt": ${e.message}');
+      }
+    } else {
+      parsedLicence = null;
+    }
+    final result = await runExternalConlluOverlay(
+      pack,
+      executable: executable,
+      arguments: args,
+      overlayId: overlayId,
+      backendLabel: label,
+      licence: parsedLicence,
+    );
+    await library.saveOverlay(id, result.overlayBytes);
+    final agr = result.agreement;
+    if (parsed.flag('json')) {
+      stdout.writeln(
+        const JsonEncoder.withIndent('  ').convert({
+          'text': id,
+          'overlay_id': result.overlayId,
+          'backend': result.backend,
+          'tokens': result.tokenCount,
+          'bytes': result.overlayBytes.length,
+          if (agr != null) 'agreement': agr.toJson(),
+        }),
+      );
+    } else {
+      final agrSummary = agr == null
+          ? ''
+          : ' (UPOS ${agr.uposAgreement.toStringAsFixed(1)}%, '
+                'lemma ${agr.lemmaAgreement.toStringAsFixed(1)}%, '
+                'UAS ${agr.uas.toStringAsFixed(1)}%, LAS ${agr.las.toStringAsFixed(1)}%)';
+      stdout.writeln(
+        'Saved stand-off NLP overlay "${result.overlayId}" for $id '
+        '(${result.tokenCount} tokens, ${result.overlayBytes.length} bytes) via '
+        '${result.backend} without modifying base pack$agrSummary.',
+      );
+    }
+    return 0;
+  }
+
   final result = await runExternalConlluNlp(
     pack,
     executable: executable,

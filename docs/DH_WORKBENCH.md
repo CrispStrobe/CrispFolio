@@ -11,8 +11,8 @@ CrispFolio unifies the four core digital-humanities workflows — **TEI corpus a
 ### Preserved TEI Structural Spans (`DH-01`)
 Importing TEI XML (`folio import ... --format=tei`) automatically preserves semantic inline and cross-passage elements — `<cit>`, `<quote>`, `<q>`, `<bibl>`, `<ref>`, `<persName>`, `<placeName>`, `<foreign>`, `<term>`, `<title>`, `<rs>`, `<date>`, and `<said>` — together with key attributes (`type`, `subtype`, `corresp`, `target`, `ref`, `key`, `source`, `who`, `xml:lang`, `xml:id`, `ana`, `when`, `n`, `role`) as backward-compatible `tei` standoff annotations inside the `FOLIO1` pack. Passage footnote/apparatus views (`Pack.annotationsOf`) exclude `tei` spans automatically.
 
-### Structural Query Scoping & CQL Sequences (`DH-02`)
-`folio search` (and the app Search page) supports both structural scoping and CQL-style token sequences:
+### Structural Query Scoping & Full CQP Query Extensions (`DH-02`, `DH-38`)
+`folio search` and `folio concordance` (and the app Search page) support structural scoping and full CWB/CQP-style token queries backed by a memoized NFA engine (lifted repeat caps up to `{0,128}`):
 
 ```sh
 # Search only inside <quote> or exclude <quote>
@@ -23,10 +23,14 @@ folio search aug '-in:quote lemma:deus'
 folio search aug 'in:cit[type=biblical] "in principio"'
 folio search aug 'in:cit/bibl JHN'
 
-# CQL token sequences with quantifiers ({m,n}, ?, +, *), wildcards ([]), and negation (!=)
-folio search aug '[pos="ADP"] [pos="NOUN"]{1,2}'
-folio search aug '[lemma="deus"] []{0,2} [pos="VERB"]'
+# CQL/CQP sequences: regex literals (/pat/), grouped alternation, quantifiers, wildcards, negation
+folio search aug '[lemma="/^(rex|populus)$/"]'
+folio search aug '([pos="ADJ"] | [pos="DET"])+ [pos="NOUN"]'
 folio search aug 'in:quote [pos="NOUN" & lemma!="deus"]'
+
+# Token labels, morphological agreement (::), CorpusGraph dep(head,dep,rel), and within boundaries
+folio search aug 'a:[pos="ADJ"] b:[pos="NOUN"] within s :: a.Case == b.Case & a.Number == b.Number'
+folio search aug 'v:[pos="VERB"] []* n:[pos="NOUN"] within clause :: dep(v, n, "obj")'
 ```
 
 ### Structured Tag, Citation Counting & 2D Cross-Tabulation (`folio aggregate`, `DH-02`, `DH-46`)
@@ -46,22 +50,22 @@ folio aggregate all --tag=cit --group-by=bibl/@corresp --col-by=part --format=cs
 folio aggregate plato --tag=persName --group-by=@ref --format=csv
 ```
 
-### Textometry, Sortable KWIC, Dispersion Keyness, DFM, Word Sketches, Thesaurus, Trends, N-Grams, Vocab Growth & Stylometry (`DH-03`, `DH-17`, `DH-21`, `DH-24`–`26`, `DH-29`, `DH-31`–`32`, `DH-35`–`36`)
+### Textometry, Sortable KWIC, Dispersion Keyness, DFM, Word Sketches, Thesaurus, Trends, N-Grams, Vocab Growth & Stylometry (`DH-03`, `DH-17`, `DH-21`, `DH-24`–`26`, `DH-29`, `DH-31`–`32`, `DH-35`–`36`, `DH-39`, `DH-41`)
 - **Lexical richness, Vocabulary Growth & Dispersion:** TTR, length-independent MATTR, hapax legomena, Juilland's $D$, Gries's $DP$, and cumulative **Vocabulary Growth Curves** (`folio vocab-growth` / `vocabularyGrowth`: $V(N)$, $V_1(N)$, fitted Heaps's Law $K$/$\beta$, Zipf rank-frequency $\alpha$, CSV export) across works, parts, reusable `CAT-07` named subcorpora (`scope:<name>`), TEI structural subcorpora (`--structure=quote` / `--structure=-quote`), or **`CorpusGraph` node slices (`DH-32`)** (`--graph-node=clause[typ=WayX]` / `--graph-node=-phrase[function=Objc]`).
-- **Sortable KWIC Concordance & Dispersion Barcode Plot (`DH-29`):** `folio concordance` (`corpus_kwic_concordance` / `kwicConcordance`) supports full CrispFolio queries (including CQL sequences and `in:<tag>`), `scope:<name>`, TEI/Graph subcorpus slicing, sorting by `L1`–`L3`, `R1`–`R3`, `node`, or `document`, AntConc-style dispersion barcodes (ASCII in CLI, visual tick strip in GUI), and CSV/TSV export.
+- **Sortable KWIC Concordance, GDEX, Thinning, Breakdown & Coding (`DH-29`, `DH-41`):** `folio concordance` (`corpus_kwic_concordance` / `kwicConcordance`) supports full CrispFolio CQP queries, `scope:<name>`, TEI/Graph subcorpus slicing, sorting by `L1`–`L3`, `R1`–`R3`, `node`, `document`, or **GDEX** (`--sort=gdex`), **deterministic random thinning** (`--sample=N --seed=42`), **contextual `L3..R3` attribute breakdowns** (`--breakdown=R1.pos|L1.lemma|node.morph`), AntConc-style dispersion barcodes, scholarly concordance coding (`ConcordanceCode` JSONL & stand-off `kwic_code` annotations), and CSV/TSV export.
 - **Collocations:** Ranked by **LogDice**, **MI**, **MI3**, **t-score**, or Dunning **log-likelihood ($G^2$)**.
 - **Dispersion-Aware Keywords & Statistical Hypothesis Tests (`DH-36`, `folio keyness` / `corpus_keyness`):** Compares subcorpora across `--unit=auto|lemma|word|pos|morph|deprel|bigram|trigram`, pairing corpus-level significance ($G^2$, BIC) and effect size (Hardie's Log Ratio, %DIFF) with document/segment **Range %**, **Gries's $DP$**, and **Welch's $t$-test** (`--sort=ll|logratio|pctdiff|welcht`). `folio_core` also provides pure-Dart `welchTTest`, `contingency2x2` ($\chi^2$, Cramér's $V$, odds ratio, and two-sided Fisher's exact test), and `mannKendallTrend` ($\tau$, $p$-value, Spearman $\rho$, reported directly on `folio trends`).
 - **Document-Feature Matrix & R / Python Handoff (`DH-35`, `folio matrix` / `corpus_dfm`):** Builds sparse `docs × features` matrices (`auto`, `lemma`, `word`, `pos`, `morph`, `deprel`, `bigram`, `trigram`, or custom semicolon-separated CQL `--queries=...`) with `raw`, `per10k`, or `tfidf` weighting, paired with `docvars` metadata, exporting dense RFC-4180 **CSV**, sparse **Matrix Market (`.mtx`)**, **tidy TSV**, **docvars CSV**, or ready-to-run **R (`quanteda`)** and **Python (`pandas` / `scikit-learn`)** starter scripts.
-- **Word Sketches, Sketch Diff, Collocation Networks & Distributional Thesaurus (`folio sketch`, `folio sketch-diff`, `folio thesaurus`):** Groups collocates by Universal Dependencies grammatical relation (`nsubj`, `obj`, `amod`, `obl`, `nsubj_of`, etc.) ranked by LogDice (falling back to immediate positional context when syntax layers are absent), compares two words via `sketchDiff` (`deltaLogDice`), builds 2-hop `#LancsBox` GraphColl-style collocation networks (`--network=yes|dot|graphml`), and computes Sketch Engine–style **Distributional Thesaurus** similarity (`distributionalThesaurus`) over shared dependency or collocate profiles.
+- **Declarative Word Sketches, GDEX, Diachronic Sketches, Sketch Diff, Collocation Networks & Distributional Thesaurus (`DH-39`, `folio sketch`, `folio sketch-diff`, `folio thesaurus`):** Powered by a declarative `SketchGrammar` DSL (`defaultUdSketchGrammar` / `parseSketchGrammar`) featuring active/passive voice splitting (`nsubj` vs. `nsubj_pass`), 2-hop prepositional/case constructions (`obl_with:<prep>`, `nmod_with:<prep>`), symmetric coordination (`conj_and`), `--pos` / `--structure` / `--graph_node` scoping, **GDEX (Good Dictionary Examples)** sentence scoring (`--gdex=yes`, `scoreGdexSentence`, `rankGdexExamples`), and **Diachronic Word Sketches** (`--over_time=yes`, `diachronicWordSketch`) tracking rising/falling grammatical collocates across eras or sequential slices; plus `sketchDiff` (`deltaLogDice`), 2-hop `#LancsBox` GraphColl collocation networks (`--network=yes|dot|graphml`), and Sketch Engine–style **Distributional Thesaurus** (`distributionalThesaurus`).
 - **Word Trends, N-Grams/Skip-Grams, Burrows's Delta Stylometry & Correspondence Analysis (`folio trends`, `folio ngrams`, `folio stylometry`, `--ca=yes`):** Voyant-style multi-series relative-frequency trajectories (`wordTrends`) with Mann–Kendall $\tau$ / Spearman $\rho$, AntConc/#LancsBox contiguous $n$-grams and $k$-skip lexical bundles with range & PMI (`corpusNgrams`), Würzburg Cosine / Classic / Quadratic **Burrows's Delta** authorship attribution with Neighbor-Joining Newick dendrogram (`burrowsDelta`), and pure-Dart Jacobi SVD Correspondence Analysis.
 
 ```sh
-folio concordance scope:patristics 'in:quote lemma:deus' --sort=left1 --format=csv
+folio concordance scope:patristics 'a:[pos="ADJ"] b:[pos="NOUN"] within s :: a.Case == b.Case' --sort=gdex --sample=50 --seed=42 --breakdown=R1.pos
 folio vocab-growth scope:patristics --graph-node='clause[typ=narrative]' --steps=20
 folio matrix scope:patristics --unit=morph --weighting=tfidf --format=mtx > dfm.mtx
 folio matrix scope:patristics --queries='[pos="VERB" & morph="*Pass*"];in:quote lemma:deus' --format=csv
 folio matrix scope:patristics --format=r > analysis.R
-folio sketch scope:patristics deus --limit=15 --network=graphml
+folio sketch scope:patristics rego --pos=VERB --gdex=yes --over_time=yes --network=graphml
 folio sketch-diff sblgnt λόγος σοφία
 folio thesaurus scope:patristics mundus --limit=15
 folio keyness aug --reference=scope:chronicles --unit=morph --sort=welcht
@@ -71,7 +75,7 @@ folio stylometry scope:patristics --target=aug --metric=cosine --mfw=100
 folio textometry scope:patristics --structure=quote --query='lemma:deus' --metric=logdice --ca=yes
 ```
 
-In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering, grouped citation/tag aggregation (`aggregateStructure`), and 2D **Cross-tabulation ($\chi^2$ / Cramér's $V$)** with residual highlights & CSV export (`crossTabulateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, a Voyant-style multi-series **Word trends** line chart, a dispersion-aware **Keywords ($G^2$ / Log Ratio / Welch $t$)** panel with unit/sort chips and an interactive **Volcano plot**, a **Document-Feature Matrix & R / Python Export** card (CSV / `.mtx` / Tidy TSV / Docvars / R `quanteda` / Python `pandas`), an **N-grams & bundles** explorer (2–5-grams, 1-skip, CSV copy), a **Stylometry (Delta)** comparison panel (Cosine/Classic/Quadratic Delta + Copy Newick), a Voyant Cirrus–style clickable **Word cloud**, a **Vocabulary growth** ($V(N)$ / $V_1(N)$ Heaps/Zipf) chart with CSV export, and—on search hits—an AntConc-style visual **Dispersion plot** + sortable **KWIC concordance** (`L2`/`L1`/`Node`/`R1`/`R2`/`Ref` + Copy CSV) alongside Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view, and toolbar shortcuts to **Workbench Console** (`ConsolePage`), **Word Sketch** (`WordSketchPage`), and **Text reuse** (`ReusePage`).
+In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax summaries, TEI structural tag filtering, grouped citation/tag aggregation (`aggregateStructure`), and 2D **Cross-tabulation ($\chi^2$ / Cramér's $V$)** with residual highlights & CSV export (`crossTabulateStructure`), a 2D **Correspondence Analysis** scatter plot across text parts, a Voyant-style multi-series **Word trends** line chart, a dispersion-aware **Keywords ($G^2$ / Log Ratio / Welch $t$)** panel with unit/sort chips and an interactive **Volcano plot**, a **Document-Feature Matrix & R / Python Export** card (CSV / `.mtx` / Tidy TSV / Docvars / R `quanteda` / Python `pandas`), an **N-grams & bundles** explorer (2–5-grams, 1-skip, CSV copy), a **Stylometry (Delta)** comparison panel (Cosine/Classic/Quadratic Delta + Copy Newick), a Voyant Cirrus–style clickable **Word cloud**, a **Vocabulary growth** ($V(N)$ / $V_1(N)$ Heaps/Zipf) chart with CSV export, and—on search hits—an AntConc-style visual **Dispersion plot** + sortable **KWIC concordance** (`L2`/`L1`/`Node`/`R1`/`R2`/`GDEX`/`Ref`, deterministic **Sample** thinning, **L1/R1 POS & Lemma breakdowns**, inline scholarly **+ code** tagging with **Copy Codes JSONL**, and **Copy KWIC CSV**) alongside Juilland's $D$ / Gries's $DP$ dispersion bars, a toggleable 5-metric collocation view, and toolbar shortcuts to **Workbench Console** (`ConsolePage`), **Word Sketch** (`WordSketchPage` with POS filter chips, **GDEX** toggle, and **Over time** diachronic shifts), and **Text reuse** (`ReusePage`).
 
 ---
 
@@ -126,17 +130,18 @@ folio methods-appendix all --title="Patristic Reception Study" --include_dfm=yes
 
 ## 3. Universal Dependencies, CoNLL-U, Treebank Editing, Evaluation & External NLP Bridges
 
-*Interoperates cleanly with UDPipe, Stanza, spaCy, CLTK, and TreeTagger alongside CrispFolio's built-in `CrispNLP` and pure-Dart spaCy pipelines.*
+*Interoperates cleanly with COMBO, UDPipe, Stanza, spaCy, CLTK, and TreeTagger alongside CrispFolio's built-in `CrispNLP` and pure-Dart spaCy pipelines.*
 
 - **Lossless CoNLL-U Round-Trip (`DH-06`):** Maps `FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD` (canonical 0-based absolute token index, empty for root), `DEPREL` (`relation`), `SpaceAfter=No`, and `NER`/`Entity` cleanly to and from `Pack` layers.
 - **Linguistically Annotated TEI (`tei-ling`):** Exports `<w xml:id="..." lemma="..." pos="..." msd="..." ana="#deprel" corresp="#head">`.
-- **External Stdio NLP Bridge (`DH-07`, `DH-16`):** `folio tag-external` (backed by `runExternalConlluNlp`, with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`, or a custom `--cmd="..."`) pipes a pack's tokens as CoNLL-U to an external CLI tool, merges returned UD layers back onto the pack with `nlp-provenance` metadata, and saves the updated pack. *(Planned offline `CrispNLP` GGUF expansion covers Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German, and Middle French; Old Church Slavonic is deferred for now.)*
+- **Non-Destructive Stand-Off NLP Overlays & Tagger Agreement (`DH-07`, `DH-16`, `DH-41`):** `folio tag-external` (presets: `combo`, `udpipe`, `stanza`, `spacy`, `cltk`, `treetagger`, or custom `--cmd="..."`) pipes a pack as CoNLL-U to an external CLI pipeline and either merges UD layers back onto the pack or, with **`--as-overlay`** (`--overlay-id=<id> --licence=<spdx>`), emits a stand-off `.folio-layer` `GraphOverlay` (`buildNlpGraphOverlay`) without modifying base pack bytes, preserving independent overlay licensing and reporting inter-tagger **UPOS / lemma / morph / UAS / LAS** agreement (`compareNlpAnnotations` / `compareNlpGraphOverlay`). *(Planned offline `CrispNLP` GGUF expansion covers Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German, and Middle French; Old Church Slavonic is deferred for now.)*
 - **Offline UD Treebank Evaluation Harness (`DH-45` / `DH-07`):** `folio eval-ud` (`evaluate_ud_annotations` / `evaluateUdPacks` / `evaluateConllu`) scores predicted UD packs or raw CoNLL-U output against held-out gold treebanks on CoNLL-2018 metrics (**UPOS**, **XPOS**, **UFeats**, **Lemma**, **AllTags**, **UAS**, **LAS**, per-DEPREL precision/recall/F1, UPOS confusion pairs, and token mismatches) in text, JSON, or Markdown.
 - **Interactive UD Treebank Correction (`DH-23` / `DH-07`):** `folio correct-token` (`correct_ud_token` MCP tool) and the **Edit UD treebank** dialog inside the reader study pane (`WordDetails`) let scholars correct `lemma`, `UPOS`, `FEATS`, `HEAD`, `DEPREL`, and `NER` per token and persist provenance-tagged updates straight back into the `FOLIO1` pack for immediate CoNLL-U / `tei-ling` export.
 
 ```sh
 folio import treebank.conllu --id=my.tb --title="My Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
-folio tag-external my.tb --backend=udpipe --model=latin-perseus.udpipe
+folio tag-external my.tb --backend=combo --as-overlay --overlay-id=combo-ud --licence=CC-BY-4.0
+folio overlays my.tb
 folio eval-ud --predicted=my.tb --gold=gold.tb --format=markdown
 folio correct-token my.tb --token=1 --lemma=optimus --pos=ADJ --relation=amod
 folio export my.tb --format=conllu --out=out.conllu
