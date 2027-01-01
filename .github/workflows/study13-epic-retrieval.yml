@@ -1,0 +1,53 @@
+name: STUDY-13 independent historical reuse
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'tool/study13_epic_retrieval*'
+      - 'tool/test_study13_epic_retrieval.py'
+      - '.github/workflows/study13-epic-retrieval.yml'
+permissions:
+  contents: read
+jobs:
+  epic-retrieval:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11.11'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Install pinned external engine and Parquet reader
+        run: python -m pip install 'pyarrow==20.0.0' 'passim @ git+https://github.com/dasmiq/passim.git@878ccb3c396e814cf5110d1575ab823c21fa74c9'
+      - name: Resolve Dart packages
+        run: dart pub get
+      - name: Freeze independent benchmark and query selection
+        run: python tool/study13_epic_retrieval.py prepare study13-epic-output
+      - name: Rank candidate verses with CrispFolio
+        run: dart run tool/study13_epic_retrieval.dart study13-epic-output
+      - name: Run actual Passim character alignments
+        env:
+          SPARK_SUBMIT_ARGS: '--master local[2] --driver-memory 3g --conf spark.ui.enabled=false'
+          SPARK_LOCAL_IP: '127.0.0.1'
+        run: |
+          seriatim --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 12 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/input.jsonl study13-epic-output/passim
+      - name: Evaluate known-positive retrieval at equal review budget
+        run: python tool/study13_epic_retrieval.py compare study13-epic-output
+      - name: Archive benchmark receipts
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: study13-epic-retrieval
+          path: |
+            study13-epic-output/receipt.json
+            study13-epic-output/folio.json
+          if-no-files-found: warn
