@@ -7,6 +7,7 @@ import '../data/shelf.dart';
 import '../data/model_catalogue.dart';
 import '../parts/common.dart';
 import '../parts/model_offer.dart';
+import '../parts/service_settings.dart';
 import '../words/words.dart';
 
 Map<String, String> get _languages => {
@@ -65,7 +66,8 @@ class _TranslatePageState extends State<TranslatePage> {
   late final Map<String, String> _offered = {
     for (final MapEntry(:key, :value) in _languages.entries)
       if (key != _pack.info.language &&
-          (_modelsFor(key, experiments: true).isNotEmpty ||
+          (!_shelf.offlineOnly ||
+              _modelsFor(key, experiments: true).isNotEmpty ||
               _shelf.machinesFor(_pack.info, key).isNotEmpty))
         key: value,
   };
@@ -83,7 +85,7 @@ class _TranslatePageState extends State<TranslatePage> {
     if (_asked) return;
     _asked = true;
     WidgetsBinding.instance.addPostFrameCallback((_) => _try(_shelf.loadModels));
-    _look();
+    if (_offered.isNotEmpty) _look();
   }
 
   @override
@@ -232,6 +234,13 @@ class _TranslatePageState extends State<TranslatePage> {
       for (final m in fitting)
         if (!installed.contains(m.id))
           ('model:${m.id}', '${trMessage(m.title)} (${m.megabytes} MB)', m, null),
+      for (final alternative in _shelf.oneOffServices)
+        (
+          'once:${alternative.kind.name}',
+          '${alternative.host} (${tr('Service')})',
+          null,
+          alternative,
+        ),
     ];
     final selected = options.where((o) => o.$1 == _backend).firstOrNull ?? options.firstOrNull;
     final running = _shelf.translating[_pack.info.id];
@@ -323,6 +332,12 @@ class _TranslatePageState extends State<TranslatePage> {
                         },
                 ),
               ),
+              if (!_shelf.offlineOnly)
+                IconButton(
+                  tooltip: tr('Set up a service'),
+                  icon: const Icon(Icons.settings_outlined),
+                  onPressed: running != null ? null : () => showTranslationServices(context),
+                ),
               if (selected.$3 case final model?) ...[
                 const SizedBox(width: 4),
                 IconButton(

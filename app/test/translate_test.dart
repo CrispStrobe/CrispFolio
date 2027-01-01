@@ -219,6 +219,9 @@ void main() {
     await tapVisible(tester, find.byTooltip('Show another text beside this one'));
     await tapVisible(tester, find.text('Translate by machine…'));
     expect(find.text('Download the model'), findsNothing);
+    expect(find.textContaining('Modern Greek (el)'), findsOneWidget);
+    expect(find.byTooltip('Set up a service'), findsOneWidget);
+    expect(shelf.oneOffServices.map((s) => s.kind), [ServiceKind.lingva, ServiceKind.myMemory]);
     await tapVisible(tester, find.text('Try the Bible model'));
     expect(find.textContaining('OPUS-MT tc-bible-big'), findsWidgets);
     expect(find.text('Download the model'), findsOneWidget);

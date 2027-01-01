@@ -102,15 +102,6 @@ class _TranslateHereState extends State<_TranslateHere> {
     }
   }
 
-  Future<void> _settings() => showDialog<void>(
-    context: context,
-    builder: (context) => AlertDialog(
-      title: Text(tr('Translation service')),
-      content: const SizedBox(width: 440, child: SingleChildScrollView(child: ServiceSettings())),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context), info = widget.info;
@@ -228,11 +219,7 @@ class _TranslateHereState extends State<_TranslateHere> {
     final ready = shelf.machinesFor(info, target);
     // One-off choices never change the saved service, inherit its key or
     // automatically retry a failed request on a different server.
-    final services = [
-      ...ready.whereType<TranslationService>(),
-      for (final kind in [ServiceKind.lingva, ServiceKind.myMemory])
-        if (shelf.service?.kind != kind) TranslationService(kind),
-    ];
+    final services = [...ready.whereType<TranslationService>(), ...shelf.oneOffServices];
     final available = [
       for (final m in models)
         if (m.fits(info, target) && shelf.canHold(m) && !shelf.installedModels.contains(m.id)) m,
@@ -269,7 +256,7 @@ class _TranslateHereState extends State<_TranslateHere> {
             ),
           TextButton.icon(
             icon: const Icon(Icons.settings_outlined, size: 18),
-            onPressed: _settings,
+            onPressed: () => showTranslationServices(context),
             label: Text(tr('Set up a service')),
           ),
         ],

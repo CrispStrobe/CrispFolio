@@ -473,6 +473,8 @@ bool _hasStop(String s) {
     switch (s.codeUnitAt(i)) {
       case 0x2E || // .
           0x3B || // ;
+          0x037E || // Greek question mark
+          0x0387 || // Greek ano teleia
           0x3A || // :
           0x21 || // !
           0x3F || // ?

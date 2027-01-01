@@ -1955,6 +1955,15 @@ class Shelf extends ChangeNotifier
       if (service case final s? when s.missing == null) s,
   ];
 
+  /// Interactive alternatives only. Never reuse a configured key or silently
+  /// send a failed request to another host.
+  Iterable<TranslationService> get oneOffServices sync* {
+    if (offlineOnly) return;
+    for (final kind in [ServiceKind.lingva, ServiceKind.myMemory]) {
+      if (service?.kind != kind) yield TranslationService(kind);
+    }
+  }
+
   static bool isMachine(String id) => id.endsWith('-machine');
 
   /// What is translated of [source], and which places look wrong.

@@ -8,6 +8,15 @@ import '../data/shelf.dart';
 import '../words/words.dart';
 import 'common.dart';
 
+Future<void> showTranslationServices(BuildContext context) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(tr('Translation service')),
+    content: const SizedBox(width: 440, child: SingleChildScrollView(child: ServiceSettings())),
+    actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+  ),
+);
+
 const _none = '', _other = 'other';
 const _saveDelay = Duration(milliseconds: 400);
 
