@@ -25,7 +25,8 @@ def stage_variant(d, report, old, source, out):
         raise ValueError("Not a reviewed historical edition")
     sid = "internet-archive-" + item
     key = f'{d["author"]}/{d["work"]}/{sid}'
-    origin = f'authors/{key}/{lang}-' + ("raw-ocr.txt" if d["format"] == "txt" else "facsimile.pdf")
+    directory = f'authors/{d["author"]}/works/{d["work"]}/{sid}'
+    origin = f'{directory}/{lang}-' + ("raw-ocr.txt" if d["format"] == "txt" else "facsimile.pdf")
     if not (old["path"] == origin and old["sha256"] == d["sha256"]
             and old["bytes"] == d["bytes"] and old["licence"] == source["licence"] == PD
             and source["id"] == key and source["url"] == d["meta_url"]
@@ -44,7 +45,7 @@ def stage_variant(d, report, old, source, out):
     page_audit = out / (item + "-pages.json")
     new = dict(old, id=key + "/" + lang + "-provider-page-ocr",
                variant=lang + "-provider-page-ocr",
-               path=f'authors/{key}/{lang}-provider-page-ocr.txt',
+               path=f'{directory}/{lang}-provider-page-ocr.txt',
                format="txt", bytes=local.stat().st_size, sha256=file_sha(local),
                quality="Unproofread historical provider OCR; page/scan-leaf indexed; automated script and coverage screening only",
                credit=old["credit"] + "; CrispFolio page indexing of the exact Internet Archive DjVu OCR layer",
@@ -82,7 +83,7 @@ def run(out, publish):
     for d in registry:
         item, lang = d["item"], d["language"]
         key = f'{d["author"]}/{d["work"]}/internet-archive-{item}'
-        path = f'authors/{key}/{lang}-' + ("raw-ocr.txt" if d["format"]=="txt" else "facsimile.pdf")
+        path = f'authors/{d["author"]}/works/{d["work"]}/internet-archive-{item}/{lang}-' + ("raw-ocr.txt" if d["format"]=="txt" else "facsimile.pdf")
         old, source = variants[path], sources[key]
         # Independent dataset readback of the exact underlying evidence.
         origin = remote(path, rev)
