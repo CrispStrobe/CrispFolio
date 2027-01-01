@@ -910,3 +910,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 1. Upstream the reader's WordNet grammar normalization into CrispEmbed and synchronize both Dart consumers. Handle English inflection in gloss matching while requiring a unique sense with independent content words. Test competing senses and abstentions separately from lemma accuracy.
 2. Use adjacent noun agreement to break ties between inflections of a single modifier. Preserve edition and user decisions, model evidence, lexical alternatives and conservative macron placement.
 3. Measure first-choice case against the same pinned Biblical, Classical, charter and scholastic samples. Check local consumers and the live Georges boundary. Record results as regression data.
+
+### Dependency evidence for Georges
+
+- Freeze a fresh passage sample and provisional sense labels before inspecting model outputs. Exclude prior evaluation passages and training quotations. Keep corpus annotations and model predictions separate.
+- Compare the current local Latin BERT helper with a dependency-informed variant, reporting wrong suggestions and abstentions. Use annotated edges as a diagnostic only. Require evidence before changing the reader or Office defaults.
+- Exercise the evaluation with unit checks and the installed Georges index. Publish reproducible results and limitations in CrispEmbed.
