@@ -197,8 +197,11 @@ class _EntryState extends State<_Entry> {
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
     final raw = e['lexical'];
     final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
-    final structured = widget.at == null && record != null &&
-        record.senses.isNotEmpty && record.structure != 'fallback';
+    final structured =
+        widget.at == null &&
+        record != null &&
+        record.senses.isNotEmpty &&
+        record.structure != 'fallback';
     final structuredSenses = _structuredSenses(e);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
@@ -301,7 +304,10 @@ class _EntryState extends State<_Entry> {
             LexicalArticleView(record, expanded: _open),
             if (_open) ...[
               const SizedBox(height: 4),
-              SelectableText.rich(_linked(text.length, style), textDirection: arabicBody ? TextDirection.rtl : null),
+              SelectableText.rich(
+                _linked(text.length, style),
+                textDirection: arabicBody ? TextDirection.rtl : null,
+              ),
             ],
           ] else ...[
             if (widget.at == null && record != null && record.forms.isNotEmpty)

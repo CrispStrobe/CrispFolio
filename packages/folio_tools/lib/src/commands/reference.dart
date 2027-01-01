@@ -93,7 +93,8 @@ Future<Json> _define(Library library, Json a) async {
   }.values;
   for (final info in dictionaries) {
     final pack = await library.open(info.id);
-    final formCandidates = candidatesByLanguage[info.language.split('-').first] ??
+    final formCandidates =
+        candidatesByLanguage[info.language.split('-').first] ??
         const <String, List<LexicalFormRecord>>{};
     final infer = field == 'auto' && fallbacks == null && familyOf(info.language) == 'latin';
     final keys = {...words, if (infer) ...latin, if (field == 'form') ...formCandidates.keys};

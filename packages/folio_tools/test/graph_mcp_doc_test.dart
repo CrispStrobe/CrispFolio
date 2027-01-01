@@ -53,6 +53,40 @@ Future<Json> _rpc(McpServer server, String method, [Json params = const {}]) asy
 }
 
 void main() {
+  test('TSV retains layer provenance, node positions and empty trailing columns', () {
+    final tsv = formatGraphMatchesTsv({
+      'source': {'id': 'test', 'licence': 'CC0-1.0', 'attribution': 'Editor'},
+      'overlays': [
+        {'id': 'notes', 'licence': 'CC-BY-4.0', 'attribution': 'Annotator'},
+      ],
+      'features': ['sp', 'missing'],
+      'matches': [
+        {
+          'ref': 'A',
+          'nodes': [
+            {'id': 0, 'type': 'word', 'text': 'word'},
+            {
+              'id': 1,
+              'type': 'word',
+              'text': 'verb',
+              'features': {'sp': 'verb'},
+            },
+          ],
+        },
+      ],
+    });
+    expect(tsv, contains('# layer=notes\tlicence=CC-BY-4.0\tattribution=Annotator'));
+    expect(tsv.split('\n').last.split('\t'), [
+      'test',
+      'A',
+      '0,1',
+      'word,word',
+      'word | verb',
+      ' | verb',
+      ' | ',
+    ]);
+  });
+
   test('CLI names for graph and TEI aggregation are unique', () {
     expect(
       commands.singleWhere((command) => command.name == 'aggregate').tool,

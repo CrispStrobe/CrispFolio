@@ -33,6 +33,7 @@ void main() {
       }
       return Pack.open(builder.build());
     }
+
     final lib = MemoryLibrary([Pack.open(forms.build()), dictionary('en'), dictionary('de')]);
     final define = commands.singleWhere((c) => c.name == 'define');
     final response = await define(lib, {'word': 'saw', 'field': 'form'});

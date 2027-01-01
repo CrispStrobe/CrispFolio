@@ -56,7 +56,9 @@ String formatGraphMatchesTsv(Json result) {
     buf.writeln('# edition=$edition\tlicence=$licence\tattribution=$attribution');
     if (item['overlays'] is List) {
       for (final overlay in _list(item, 'overlays')) {
-        buf.writeln('# layer=${_graphSanitizeCell("${overlay['id']}")}\tlicence=${_graphSanitizeCell("${overlay['licence']}")}\tattribution=${_graphSanitizeCell("${overlay['attribution']}")}');
+        buf.writeln(
+          '# layer=${_graphSanitizeCell("${overlay['id']}")}\tlicence=${_graphSanitizeCell("${overlay['licence']}")}\tattribution=${_graphSanitizeCell("${overlay['attribution']}")}',
+        );
       }
     }
     if (item['totalMatches'] != null) {
@@ -84,10 +86,7 @@ String formatGraphMatchesTsv(Json result) {
       final extra = [
         for (final f in featCols)
           _graphSanitizeCell(
-            [
-              for (final n in nodes)
-                ((n['features'] as Map?)?[f] ?? '').toString(),
-            ].join(' | '),
+            [for (final n in nodes) ((n['features'] as Map?)?[f] ?? '').toString()].join(' | '),
           ),
       ];
       buf.writeln([edition, ref, ids, types, text, ...extra].join('\t'));

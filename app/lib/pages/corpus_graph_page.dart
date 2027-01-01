@@ -266,8 +266,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       'overlays': [for (final overlay in _activeOverlays) source(overlay.info)],
       'features': features,
       'matches': [
-        for (final match in _matches)
-          match.toJson(_graph, fmt: _textFormat, features: features),
+        for (final match in _matches) match.toJson(_graph, fmt: _textFormat, features: features),
       ],
     });
   }
@@ -532,10 +531,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                 ],
               ),
             for (final name in _columns)
-              InputChip(
-                label: Text(name),
-                onDeleted: () => setState(() => _columns.remove(name)),
-              ),
+              InputChip(label: Text(name), onDeleted: () => setState(() => _columns.remove(name))),
             if (_parsedQuery != null)
               DropdownButton<String?>(
                 value: _groupBy,

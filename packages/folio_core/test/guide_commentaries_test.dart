@@ -27,7 +27,9 @@ Pack _makeHebrewPack(String id, String title, Map<String, String> passages) {
 
 void main() {
   test('SCH-01: embedded Guide chapter index matches docs/guide-chapters.json exactly', () {
-    final jsonFile = File('../../docs/guide-chapters.json');
+    final jsonFile = File('docs/guide-chapters.json').existsSync()
+        ? File('docs/guide-chapters.json')
+        : File('../../docs/guide-chapters.json');
     expect(jsonFile.existsSync(), isTrue);
     final raw = jsonDecode(jsonFile.readAsStringSync()) as Map<String, Object?>;
     final jsonChapters = raw['chapters'] as List<Object?>;
