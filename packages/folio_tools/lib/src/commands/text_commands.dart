@@ -161,6 +161,10 @@ final List<Command> _textCommands = [
         '(lemma:λεγω&morph:V-A*, strong:G3056, gloss:"to kill"), text=λόγος is exact spelling, '
         'iustitia~ also finds medieval and early modern spellings (iusticia), '
         'iustitia~1 or ~2 also words with that many wrong letters, as in scanned texts. '
+        'CQP sequences support /regex/ literals ([lemma=/^λογ.*/]), parenthesized alternation '
+        'and unbounded NFA quantifiers (([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]), labeled '
+        'agreement and CorpusGraph dependency constraints (a:[pos="ADJ"] b:[pos="NOUN"] :: '
+        'a.Case == b.Case, dep(v, n, "obj")), and within s|clause|<tag> boundaries. '
         'Long passages are shortened to the words around the first match.',
     const [
       Param(

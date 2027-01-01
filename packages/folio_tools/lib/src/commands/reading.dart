@@ -213,7 +213,12 @@ Future<Json> _search(Library library, Json a) async {
     singleExplicit = !all && wanted.length == 1 && ids.length == 1;
   }
   if (singleExplicit) {
-    final singleResult = _searchOne(await library.open(ids.single), query, a, 20);
+    final pack = await library.open(ids.single);
+    final overlays = query.usesGraph
+        ? await _overlaysOf(library, pack.info.id)
+        : const <GraphOverlay>[];
+    final graph = query.usesGraph ? CorpusGraph.of(pack, overlays: overlays) : null;
+    final singleResult = _searchOne(pack, query, a, 20, graph: graph, overlays: overlays);
     if (library is SearchScopeLibrary) {
       library.searchScopes.recordQuery(
         query: a['query'] as String,
@@ -228,8 +233,12 @@ Future<Json> _search(Library library, Json a) async {
   var totalMatches = 0;
   for (final id in ids) {
     final pack = await openOnce(library, id);
+    final overlays = query.usesGraph
+        ? await _overlaysOf(library, pack.info.id)
+        : const <GraphOverlay>[];
+    final graph = query.usesGraph ? CorpusGraph.of(pack, overlays: overlays) : null;
     try {
-      final result = _searchOne(pack, query, a, 3);
+      final result = _searchOne(pack, query, a, 3, graph: graph, overlays: overlays);
       if (result['passages'] == 0) {
         nothing.add(id);
       } else {
@@ -264,13 +273,20 @@ List<String> _readable(Library library) => [
     if (const {'bible', 'plain'}.contains(p.references)) p.id,
 ];
 
-Json _searchOne(Pack pack, Query query, Json a, int limit) {
+Json _searchOne(
+  Pack pack,
+  Query query,
+  Json a,
+  int limit, {
+  CorpusGraph? graph,
+  List<GraphOverlay> overlays = const [],
+}) {
   try {
-    query.checkLayers(pack);
+    query.checkLayers(pack, graph: graph);
   } on FormatException catch (e) {
     throw UserError(e.message);
   }
-  var hits = query.run(pack);
+  var hits = query.run(pack, graph: graph);
   if (a['within'] case final String within) {
     final inside = _find(pack, within).toSet();
     hits = [
@@ -331,6 +347,7 @@ Json _searchOne(Pack pack, Query query, Json a, int limit) {
   }
   return {
     'source': _source(pack.info),
+    if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
     'passages': hits.length,
     'matches': hits.fold<int>(0, (n, h) => n + h.spans.length),
     'distribution': distribution,
