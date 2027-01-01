@@ -37,6 +37,36 @@ class LayoutBandTest(unittest.TestCase):
             self.assertEqual([line.get('id') for line in kept], ['marginal', 'body'])
             self.assertEqual(kept[1].find('./{*}Baseline').get('points'), '12,27 80,27')
 
+    def test_profile_keeps_a_line_when_the_separator_is_interrupted(self):
+        from PIL import Image, ImageDraw
+
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            image = root / 'scan.png'
+            scan = Image.new('L', (240, 300), 220)
+            draw = ImageDraw.Draw(scan)
+            draw.rectangle((22, 0, 29, 299), fill=25)
+            draw.rectangle((22, 274, 29, 296), fill=215)
+            scan.save(image)
+            source, filtered = root / 'input.xml', root / 'filtered.xml'
+            source.write_text(
+                '<PcGts><Page imageWidth="240" imageHeight="300"><TextRegion id="region">'
+                '<TextLine id="scale"><Coords points="5,65 18,65 18,72 5,72"/></TextLine>'
+                '<TextLine id="keep"><Coords points="5,276 18,276 18,284 5,284"/></TextLine>'
+                '</TextRegion></Page></PcGts>'
+            )
+            receipt = prune_layout(source, image, filtered, 'left', 0.1, verify_separator=True)
+            self.assertTrue(receipt['scan_profile']['matches_profile'])
+            self.assertEqual([line['line_id'] for line in receipt['excluded_lines']], ['scale'])
+            self.assertEqual([line['line_id'] for line in receipt['retained_unverified_in_band']], ['keep'])
+            self.assertEqual(ET.parse(filtered).find('.//TextLine').get('id'), 'keep')
+
+            Image.new('L', (240, 300), 220).save(image)
+            receipt = prune_layout(source, image, filtered, 'left', 0.1, verify_separator=True)
+            self.assertFalse(receipt['scan_profile']['matches_profile'])
+            self.assertEqual(receipt['excluded_lines'], [])
+            self.assertEqual(receipt['retained_lines'], 2)
+
 
 if __name__ == '__main__':
     unittest.main()
