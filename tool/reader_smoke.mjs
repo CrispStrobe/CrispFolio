@@ -107,7 +107,7 @@ try {
   assert.ok(!article.includes('In a test,'));
   await tap(/^Customize study pane/);
   await expectText('Collapsed');
-  // On a fresh shelf the Lane article precedes Word study. Move it down
+  // On a fresh shelf the Lane article precedes Word analysis. Move it down
   // once and check that the new order survives a real page reload.
   await tap(/Move down/);
   await tap(/^Save$/);
@@ -166,9 +166,9 @@ try {
   await page.mouse.click(689, 85);
   await expectText('Go to study section');
   await tap(/^Go to study section/);
-  const studyItems = page.getByRole('menuitem', {name: /Word study|Dictionary articles/});
+  const studyItems = page.getByRole('menuitem', {name: /Word analysis|Dictionary articles/});
   await studyItems.nth(1).waitFor({state: 'attached'});
-  assert.match(await studyItems.first().ariaSnapshot(), /Word study/);
+  assert.match(await studyItems.first().ariaSnapshot(), /Word analysis/);
   await tap(/Dictionary articles/, 'menuitem');
   await expectText('Show the whole article');
   assert.ok((await tree()).includes('الرَّحْمٰنُ'));
