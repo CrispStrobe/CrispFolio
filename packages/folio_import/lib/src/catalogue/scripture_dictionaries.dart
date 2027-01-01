@@ -8,7 +8,7 @@ const _jastrowPacks =
 const _qamusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27e90e5c2628a778fc85f3719012f1c5c176fbd5/packs';
 const _geseniusBuhlPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/436e49e58574ab8a89a611fb3887e177a4f60d12/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _freeDictPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
 const _dehkhodaPacks =
@@ -28,7 +28,7 @@ const _rbtHebrewPacks =
 const _geseniusFullPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
 const _bdbUnabridgedPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/524460d235e108a4330992c22da51c482665c855/packs';
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
 const _smithHallPacks =
@@ -474,7 +474,7 @@ final _geseniusBuhlIndexDe = CatalogueEntry.made(
 );
 
 final _bdbUnabridged = CatalogueEntry.made(
-  3.6,
+  10.0,
   () => PackInfo(
     id: 'bdb-unabridged',
     title: 'Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)',
@@ -502,7 +502,7 @@ final _bdbUnabridged = CatalogueEntry.made(
     ],
   ),
   madeAt: _bdbUnabridgedPacks,
-  madeSha256: '8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d',
+  madeSha256: 'be63fdbc4394f80e874abf5edda16b031b2e3f8bac584e4cb6e49da2a480afcd',
 );
 
 final _geseniusHebrewEn = CatalogueEntry.made(
@@ -1038,7 +1038,7 @@ final _freeDictLatEng = CatalogueEntry.made(
 );
 
 final _geseniusBuhlDe = CatalogueEntry.made(
-  2.8,
+  7.7,
   () => PackInfo(
     id: 'gesenius-buhl-de',
     title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · German',
@@ -1067,11 +1067,11 @@ final _geseniusBuhlDe = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusBuhlPacks,
-  madeSha256: 'b4cb3c166341876bd6b42a4210df29c3116faa4560ab10c18c8c3f6d5110213d',
+  madeSha256: 'd6ac5d5342e967db32d0e4832687351c046be238124f6d665729cb5ae908a7fc',
 );
 
 final _geseniusBuhlEn = CatalogueEntry.made(
-  2.8,
+  7.8,
   () => PackInfo(
     id: 'gesenius-buhl-en',
     title: 'Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)',
@@ -1101,7 +1101,7 @@ final _geseniusBuhlEn = CatalogueEntry.made(
     ],
   ),
   madeAt: _geseniusBuhlPacks,
-  madeSha256: '212d43a4d368d8dd7884221b42b57437cc4ae5c8e9c0dfa5742e47d56fdc3d18',
+  madeSha256: '20b87ef4d36fd7773f3039ab602c95834812d9a93e2c8ef01239735893f01485',
 );
 
 final _qamus = CatalogueEntry.made(

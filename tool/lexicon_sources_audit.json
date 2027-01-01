@@ -840,14 +840,14 @@
         "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
         "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml"
       ],
-      "pack_revision": "436e49e58574ab8a89a611fb3887e177a4f60d12",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "articles": 10237,
       "id": "gesenius-buhl-de",
       "derived_xml": "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
       "derived_xml_sha256": "83e44c6552c1dab473c9fa5157bab49dc9a47fca2e8571c1720c24cb7747fcb6",
       "pack_path": "packs/gesenius-buhl-de.folio.gz",
-      "pack_bytes": 2779389,
-      "pack_sha256": "b4cb3c166341876bd6b42a4210df29c3116faa4560ab10c18c8c3f6d5110213d",
+      "pack_bytes": 7660461,
+      "pack_sha256": "d6ac5d5342e967db32d0e4832687351c046be238124f6d665729cb5ae908a7fc",
       "catalogue_id": "gesenius-buhl-de"
     },
     {
@@ -871,14 +871,14 @@
         "lexicons/a/gesenius-buhl/gesenius-buhl-de.xml",
         "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml"
       ],
-      "pack_revision": "436e49e58574ab8a89a611fb3887e177a4f60d12",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "articles": 10237,
       "id": "gesenius-buhl-en",
       "derived_xml": "lexicons/a/gesenius-buhl/gesenius-buhl-en.xml",
       "derived_xml_sha256": "b0a547ccc9be6c06fc7ad0202d605601f1133ce5bab84ebe2c0eb59a5e025529",
       "pack_path": "packs/gesenius-buhl-en.folio.gz",
-      "pack_bytes": 2821836,
-      "pack_sha256": "212d43a4d368d8dd7884221b42b57437cc4ae5c8e9c0dfa5742e47d56fdc3d18",
+      "pack_bytes": 7773318,
+      "pack_sha256": "20b87ef4d36fd7773f3039ab602c95834812d9a93e2c8ef01239735893f01485",
       "catalogue_id": "gesenius-buhl-en"
     },
     {
@@ -1198,10 +1198,10 @@
         "lexicons/a/bdb-unabridged/README.md",
         "lexicons/a/bdb-unabridged/bdb-unabridged.xml"
       ],
-      "pack_revision": "9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca",
+      "pack_revision": "524460d235e108a4330992c22da51c482665c855",
       "pack_path": "packs/bdb-unabridged.folio.gz",
-      "pack_bytes": 3598195,
-      "pack_sha256": "8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d",
+      "pack_bytes": 10032264,
+      "pack_sha256": "be63fdbc4394f80e874abf5edda16b031b2e3f8bac584e4cb6e49da2a480afcd",
       "catalogue_id": "bdb-unabridged",
       "articles": 10022
     },
