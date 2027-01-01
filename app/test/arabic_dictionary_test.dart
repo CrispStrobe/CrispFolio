@@ -89,6 +89,28 @@ class _Study extends ArabicStudy {
 }
 
 void main() {
+  testWidgets('bundled principal forms work without installed dictionaries', (tester) async {
+    final shelf = _Shelf(ArabicStudy(CompactDictionaries(MemoryStorage()))..loaded = true);
+    addTearDown(shelf.dispose);
+    Widget show(String word) => ShelfScope(
+      shelf: shelf,
+      child: MaterialApp(
+        home: Scaffold(body: SingleChildScrollView(child: ArabicDictionary(word))),
+      ),
+    );
+    await tester.pumpWidget(show('يأكل'));
+    await tester.pumpAndSettle();
+    expect(find.text('Root · أكل'), findsOneWidget);
+    expect(find.text('أَكَلَ'), findsOneWidget);
+    expect(find.text('يَأْكُلُ'), findsOneWidget);
+    expect(find.text('كُلْ'), findsOneWidget);
+    await tapVisible(tester, find.text('Source evidence'));
+    expect(find.textContaining('backoff=0'), findsOneWidget);
+    await tester.pumpWidget(show('يأكِل'));
+    await tester.pumpAndSettle();
+    expect(find.text('أَكَلَ'), findsNothing);
+  });
+
   test('a reader selection keeps vowels and drops surrounding punctuation only', () {
     expect(arabicStudyTerm('«كِتاب؟»'), 'كِتاب');
     expect(arabicStudyTerm('كتاب،'), 'كتاب');

@@ -85,7 +85,9 @@ class Entries extends StatelessWidget {
     return ExpansionTile(
       key: ValueKey(id),
       dense: true,
-      initiallyExpanded: first,
+      // Show a corroborated root article alongside the headword on first click.
+      initiallyExpanded:
+          first || group.any((e) => e['rootArticle'] == true && e['possibleMatch'] != true),
       tilePadding: EdgeInsets.zero,
       childrenPadding: EdgeInsets.zero,
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,

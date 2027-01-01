@@ -30,6 +30,26 @@ Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? fina
 }
 
 void main() {
+  test('bundled principal verbs retain separate readings and respect supplied vowels', () async {
+    final eat = (await arabicVerbCandidates('يَأْكُلُ', exact: true)).single;
+    expect(eat.root, 'أكل');
+    expect(eat.lemma, 'أَكَل');
+    expect(eat.past, ['أَكَلَ']);
+    expect(eat.present, ['يَأْكُلُ']);
+    expect(eat.imperative, ['كُلْ']);
+    expect(eat.evidence, contains('CAMeL Morph'));
+    expect((await arabicVerbCandidates('كُلْ')).map((h) => h.root), contains('أكل'));
+    expect((await arabicVerbCandidates('أكل')).map((h) => h.root), containsAll(['أكل', 'كلل']));
+    expect((await arabicVerbCandidates('أَكَلَ')).first.root, 'أكل');
+    expect((await arabicVerbCandidates('أَكَلَ', exact: true)).single.root, 'أكل');
+    expect((await arabicVerbCandidates('أَكَلَ\u0651', exact: true)).single.root, 'كلل');
+    expect((await arabicVerbCandidates('يا\u0654كُل')).single.root, 'أكل');
+    expect(await arabicVerbCandidates('يأكِل'), isEmpty);
+    expect(await arabicVerbCandidates('ياكل'), isEmpty);
+    expect(await arabicVerbCandidates('يأكل', exact: true), isEmpty);
+    expect(await arabicVerbCandidates('أكل زيد'), isEmpty);
+  });
+
   test('syncretic cases share a hit, different headwords share only the root', () async {
     final rows = [
       for (final c in ['n', 'a', 'g'])

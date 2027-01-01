@@ -827,6 +827,12 @@ void main(List<String> arguments) {
           '4112ed2221ec6a7902a2ac72a2ce91f0b733bcfcf167efa696abcd2b8e448ad9') {
         problems.add('$path: review changed source register');
       }
+    } else if (path == 'packages/folio_tools/lib/src/commands/arabic_paradigms.g.dart') {
+      // Only the generated Camel Morph MSA v1.0 selection credited in NOTICE.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '40cba7ec3938b102076c550be77cb3e114b4b38bb83340a89c2a3b3baf9dbfdd') {
+        problems.add('$path: review changed Arabic paradigms and attribution');
+      }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=
