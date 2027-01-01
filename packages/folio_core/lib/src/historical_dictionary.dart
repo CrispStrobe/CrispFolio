@@ -444,7 +444,7 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     licence: 'LicenseRef-Public-Domain',
     attribution: 'Francis Joseph Steingass (1892). Print edition only.',
     sourceUrl: 'https://dsal.uchicago.edu/dictionaries/steingass/',
-    aliases: ['Steingass Persian', 'Steingass 1892'],
+    aliases: ['Steingass Persian', 'Steingass 1892', 'steingass-1892-ocr'],
   ),
   HistoricalDictionaryEdition(
     id: 'steingass-ar',
@@ -482,8 +482,22 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     targetLanguage: 'en',
     licence: 'LicenseRef-Public-Domain',
     attribution: 'J. Payne Smith (Mrs. Margoliouth), Oxford 1903. Print edition only.',
-    sourceUrl: 'https://archive.org/details/compendioussyria00smituoft',
-    aliases: ['Payne Smith', 'Margoliouth', 'CSD'],
+    sourceUrl: 'https://archive.org/details/ACompendiousSyriacDictionary',
+    aliases: ['Payne Smith', 'Margoliouth', 'CSD', 'payne-smith-1903-ocr'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'forcellini-devit-ocr',
+    title: 'Totius Latinitatis Lexicon',
+    author: 'Egidio Forcellini & Vincenzo De-Vit',
+    edition: 'Prato: Typis Aldinianis, 1864–1875 (5 vols., A–Z, PDM 1.0 OCR)',
+    publicationYear: '1864',
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'Egidio Forcellini & Vincenzo De-Vit (1864–1875), Internet Archive PDM 1.0 scan/OCR',
+    sourceUrl: 'https://archive.org/details/forcellini2',
+    aliases: ['Forcellini', 'Forcellini De-Vit', 'Totius Latinitatis Lexicon'],
   ),
   HistoricalDictionaryEdition(
     id: 'monier-williams-sa',

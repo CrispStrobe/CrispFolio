@@ -77,6 +77,62 @@ void main() {
   );
 
   testWidgets(
+    'Entries renders homograph articleLabel, OCR needs_review badge, and distinct numbered senses',
+    (tester) async {
+      final lex = PackBuilder(
+        PackInfo(
+          id: 'forcellini-devit-ocr',
+          title: 'Forcellini Lexicon Totius Latinitatis',
+          language: 'la',
+          licence: Licence.parse('LicenseRef-Public-Domain'),
+          attribution: 'Forcellini De-Vit PDM 1.0 OCR',
+          source: 'https://archive.org/details/forcellini2',
+          references: 'lexicon',
+        ),
+      );
+      lex
+        ..passage('ratio')
+        ..token('ratio', after: '\n')
+        ..token('reckoning', after: '');
+
+      final shelf = await shelfWith([ImportResult(lex)]);
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: Scaffold(
+              body: SingleChildScrollView(
+                child: Entries([
+                  {
+                    'dictionary': 'forcellini-devit-ocr',
+                    'ref': 'ratio',
+                    'headword': 'ratio',
+                    'articleLabel': '1. RATIO',
+                    'reviewStatus': 'needs_review',
+                    'text': '1. reckoning, account\n2. reason, judgment',
+                    'senses': [
+                      {'id': 'I', 'gloss': 'reckoning, account', 'domain': 'commerce'},
+                      {'id': 'II', 'gloss': 'reason, judgment', 'domain': 'philosophy'},
+                    ],
+                  },
+                ]),
+              ),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.text('ratio · 1. RATIO'), findsOneWidget);
+      expect(find.byKey(const ValueKey('ocr-review-badge-forcellini-devit-ocr')), findsOneWidget);
+      expect(find.text('I. (commerce) reckoning, account'), findsOneWidget);
+      expect(find.text('II. (philosophy) reason, judgment'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
     'SCH-05: PassageDetails distinguishes Reviewed explicit quote annotations from unreviewed Candidate quotation matches',
     (tester) async {
       final src = PackBuilder(

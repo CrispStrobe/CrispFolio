@@ -1,0 +1,444 @@
+part of '../commands.dart';
+
+/// Both the editor and CLI run this closed list of read-only operations.
+const researchCommand = Command(
+  'research',
+  'corpus_research',
+  'Run a version 1 research recipe on installed texts. Example: folio research '
+      '--recipe=@study.json --table=pos. Use the Statistics recipe editor or see '
+      'docs/RESEARCH.md for examples. Returns a JSON run, a CSV table or a methods report.',
+  [
+    Param(
+      'recipe',
+      'JSON with version, text, optional reference and steps',
+      required: true,
+      table: true,
+    ),
+    Param('table', 'Print one named result table as UTF-8 CSV'),
+    Param('format', 'run (JSON), recipe (pinned JSON), or methods (text)', fallback: 'run'),
+  ],
+  _research,
+  _showResearch,
+);
+
+/// Review labels never change a pack or its critical apparatus.
+const researchStatuses = ['candidate', 'possible', 'supported', 'shared_source', 'rejected'];
+
+class _ResearchOptions {
+  _ResearchOptions(Json fields) : _fields = {...fields};
+
+  final Json _fields;
+  final Json resolved = {};
+
+  Object? _take(String key, Object? fallback) {
+    final value = _fields.containsKey(key) ? _fields.remove(key) : fallback;
+    resolved[key] = value;
+    return value;
+  }
+
+  String string(String key, [String? fallback]) {
+    final value = _take(key, fallback);
+    if (value is String && value.trim().isNotEmpty) {
+      resolved[key] = value.trim();
+      return value.trim();
+    }
+    throw FormatException('Expected non-empty "$key"');
+  }
+
+  String? optional(String key) => _fields.containsKey(key) ? string(key) : null;
+
+  List<String> anchors(List<Pack> sources) {
+    final ids = _take('common_source_ids', const <String>[]);
+    final valid = sources.map((p) => p.info.id).toSet();
+    if (ids is! List<Object?> || !ids.every(valid.contains)) {
+      throw const FormatException('Use an array of reference IDs for common_source_ids');
+    }
+    return ids.cast<String>();
+  }
+
+  String choice(String key, List<String> options, String fallback) {
+    final value = string(key, fallback);
+    if (!options.contains(value)) throw FormatException('Choose $key from ${options.join(', ')}');
+    return value;
+  }
+
+  T named<T extends Enum>(String key, List<T> options, T fallback) =>
+      options.byName(choice(key, [for (final item in options) item.name], fallback.name));
+
+  int number(String key, int fallback, int low, int high) {
+    final value = _take(key, fallback);
+    if (value is int && value >= low && value <= high) return value;
+    throw FormatException('Expected integer "$key" in $low..$high');
+  }
+
+  double fraction(String key, double fallback) {
+    final value = _take(key, fallback);
+    if (value is num && value >= 0 && value <= 1) return value.toDouble();
+    throw FormatException('Expected "$key" between 0 and 1');
+  }
+
+  Json map(String key) {
+    if (!_fields.containsKey(key)) return {};
+    final value = _fields.remove(key);
+    if (value is Json) return value;
+    throw FormatException('Expected an object for "$key"');
+  }
+
+  void check() {
+    if (_fields.isNotEmpty) throw FormatException('Unknown option "${_fields.keys.first}"');
+  }
+}
+
+Future<Json> _research(Library library, Json arguments) async {
+  try {
+    final format = arguments['format'] as String;
+    if (!const {'run', 'recipe', 'methods'}.contains(format)) {
+      throw const FormatException('Choose run, recipe or methods');
+    }
+    if (format != 'run' && arguments.containsKey('table')) {
+      throw const FormatException('Choose either a table or a report format');
+    }
+    final Object? raw = jsonDecode(arguments['recipe'] as String);
+    if (raw is! Json || raw['version'] != 1) {
+      throw const FormatException('Expected a version 1 research recipe');
+    }
+    final steps = raw['steps'];
+    if (steps is! List<Object?> || steps.isEmpty || steps.length > 32) {
+      throw const FormatException('Expected 1 to 32 analysis steps');
+    }
+    final options = _ResearchOptions(
+      {...raw}
+        ..remove('steps')
+        ..remove('version'),
+    );
+    final text = options.string('text');
+    final reference = options.optional('reference');
+    final pinned = options.map('pins');
+    final reviews = options.map('reviews');
+    options.check();
+    for (final review in reviews.entries) {
+      final value = review.value;
+      if (value is! Json ||
+          !researchStatuses.contains(value['status']) ||
+          (value.containsKey('note') && value['note'] is! String) ||
+          value.keys.any((k) => k != 'status' && k != 'note')) {
+        throw FormatException('Invalid review for ${review.key}');
+      }
+    }
+
+    final targets = await _resolveTextPacks(library, text);
+    final sources = reference == null ? <Pack>[] : await _resolveTextPacks(library, reference);
+    final ids = targets.map((p) => p.info.id).toSet();
+    if (sources.any((p) => ids.contains(p.info.id))) {
+      throw const FormatException('Choose disjoint target and reference texts');
+    }
+    final inputs = <Json>[];
+    final pins = <String, String>{};
+    for (final pack in [...targets, ...sources]) {
+      final info = pack.info;
+      if (isMcpStoreMode() && !info.licence.availableInCorpus(forStore: true)) {
+        throw UserError('Edition "${info.id}" is unavailable in this build');
+      }
+      final digest = sha256.convert(pack.bytes).toString();
+      pins[info.id] = digest;
+      inputs.add({
+        ..._source(info),
+        'role': ids.contains(info.id) ? 'target' : 'reference',
+        'revision': info.revision,
+        'author': info.author,
+        'annotation_backends': [
+          for (final a in pack.annotations)
+            if (a.type == 'nlp-provenance') ?a.data['backend'],
+        ],
+        'language': info.language,
+        'tokens': pack.tokenCount,
+        'passages': pack.passageCount,
+        'sha256': digest,
+      });
+    }
+    if (raw.containsKey('pins') &&
+        (pins.length != pinned.length || pins.keys.any((id) => pinned[id] != pins[id]))) {
+      throw const FormatException('The installed texts differ from the pinned recipe');
+    }
+
+    final tables = <String, List<Json>>{};
+    final pending = reviews.keys.toSet();
+    final resolved = <Json>[];
+    for (final (i, step) in steps.indexed) {
+      if (step is! Json) throw FormatException('Expected an object at step ${i + 1}');
+      try {
+        final args = _ResearchOptions(step);
+        final op = args.string('op');
+        final name = args.string('id', op);
+        if (!RegExp(r'^[A-Za-z][A-Za-z0-9_-]*$').hasMatch(name) || tables.containsKey(name)) {
+          throw FormatException('Give each table a unique simple id. Check "$name"');
+        }
+        await Future<void>.delayed(Duration.zero);
+        if (isRequestCancelled()) throw UserError('Research cancelled');
+        final rows = await _runAnalysis(library, targets, sources, op, args);
+        args.check();
+        if (op == 'reuse' || op == 'semantic') {
+          for (final row in rows) {
+            final key = row['review_key'] as String;
+            final review = reviews[key] as Json?;
+            row['status'] = review?['status'] ?? 'candidate';
+            row['note'] = review?['note'] ?? '';
+            pending.remove(key);
+          }
+        }
+        tables[name] = rows;
+        resolved.add(args.resolved);
+      } on FormatException catch (e) {
+        throw FormatException('Step ${i + 1}: ${e.message}');
+      }
+    }
+    final selected = arguments['table'] as String?;
+    if (selected != null && !tables.containsKey(selected)) {
+      throw UserError('Choose a table from ${tables.keys.join(', ')}');
+    }
+    return {
+      'engine': folioVersionLabel,
+      'format': format,
+      'recipe': {
+        ...raw,
+        'text': targets.map((p) => p.info.id).join(','),
+        if (sources.isNotEmpty) 'reference': sources.map((p) => p.info.id).join(','),
+        'pins': pins,
+        'steps': resolved,
+      },
+      'inputs': inputs,
+      'unmatched_reviews': pending.toList(),
+      'tables': tables,
+      'selected': ?selected,
+    };
+  } on FormatException catch (e) {
+    throw UserError(e.message);
+  }
+}
+
+/// Row values are scalar. Retain the order of the fields and lossless text.
+String researchCsv(List<Json> rows) {
+  if (rows.isEmpty) return '';
+  final columns = rows.first.keys;
+  String quote(Object? v) {
+    final s = v?.toString() ?? '';
+    return s.contains(RegExp('[",\r\n]')) ? '"${s.replaceAll('"', '""')}"' : s;
+  }
+
+  final out = StringBuffer(columns.map(quote).join(','));
+  for (final row in rows) {
+    out.write('\r\n');
+    out.write(columns.map((c) => quote(row[c])).join(','));
+  }
+  return out.toString();
+}
+
+String _showResearch(Json result) {
+  final tables = result['tables'] as Map<String, List<Json>>;
+  if (result['selected'] case final String name) return researchCsv(tables[name]!);
+  const pretty = JsonEncoder.withIndent('  ');
+  if (result['format'] == 'methods') return researchMethods(result);
+  if (result['format'] == 'recipe') return pretty.convert(result['recipe']);
+  return pretty.convert(result);
+}
+
+Future<List<Json>> _runAnalysis(
+  Library library,
+  List<Pack> targets,
+  List<Pack> sources,
+  String op,
+  _ResearchOptions args,
+) async {
+  Subcorpus slice() => Subcorpus.ofPacks(
+    'target',
+    targets,
+    structure: args.optional('structure'),
+    graphNode: args.optional('graph_node'),
+  );
+
+  void requireSources() {
+    if (sources.isEmpty) throw FormatException('Set "reference" for $op');
+  }
+
+  bool useLemmas() {
+    final lemma = args.choice('layer', ['form', 'lemma'], 'form') == 'lemma';
+    if (lemma) {
+      for (final pack in targets) {
+        if (!pack.hasLayer('lemma~')) throw FormatException('${pack.info.id} lacks indexed lemmas');
+      }
+    }
+    return lemma;
+  }
+
+  Query query() {
+    final q = Query.parse(args.string('query'));
+    for (final pack in targets) {
+      q.checkLayers(pack);
+    }
+    return q;
+  }
+
+  int window() => args.number('window', 5, 1, 20);
+  int limit() => args.number('limit', 100, 1, 10000);
+  String marking() => args.choice('marking', [
+    'all',
+    'marked',
+    'unmarked',
+    'unknown',
+    'unmarked_or_unknown',
+  ], 'all');
+
+  switch (op) {
+    case 'coverage':
+      return researchCoverage(slice());
+    case 'features':
+      return researchFeatures(
+        slice(),
+        layer: args.string('layer'),
+        unit: args.string('unit', 'pack'),
+      );
+    case 'keyness':
+      requireSources();
+      return researchFeatures(
+        slice(),
+        layer: args.string('layer'),
+        unit: 'pack',
+        reference: Subcorpus.ofPacks(
+          'reference',
+          sources,
+          structure: args.optional('reference_structure'),
+          graphNode: args.optional('reference_graph_node'),
+        ),
+      );
+    case 'richness':
+      final lemmas = useLemmas();
+      final size = args.number('window', 50, 1, 100000);
+      final rows = <Json>[];
+      for (final item in slice().slices) {
+        final rich = lexicalRichness(Subcorpus('pack', [item]), lemmas: lemmas, mattrWindow: size);
+        rows.add({
+          'pack': item.pack.info.id,
+          'layer': lemmas ? 'lemma' : 'form',
+          'tokens': rich.tokens,
+          'types': rich.types,
+          'hapax': rich.hapax,
+          'ttr': rich.ttr,
+          'mattr': rich.mattr,
+          'window': rich.mattrWindow,
+        });
+      }
+      return rows;
+    case 'kwic':
+      final result = kwicConcordance(
+        targets,
+        query(),
+        window: window(),
+        sortBy: args.named('sort', KwicSortKey.values, KwicSortKey.document),
+        limit: args.number('limit', 0, 0, 1000000),
+        structure: args.optional('structure'),
+        graphNode: args.optional('graph_node'),
+      );
+      return [
+        for (final line in result.lines) {...line.toJson(), 'total_hits': result.totalHits},
+      ];
+    case 'collocations':
+      final result = collocationsFor(
+        targets,
+        query(),
+        lemmas: useLemmas(),
+        window: window(),
+        minFreq: args.number('min_freq', 2, 1, 1000000),
+        sortBy: args.named('metric', AssociationMetric.values, AssociationMetric.logDice),
+        limit: limit(),
+      );
+      return [
+        for (final c in result)
+          {
+            'word': c.word,
+            'cooccurrence': c.cooccurrence,
+            'frequency': c.corpusFreq,
+            'log_dice': c.logDice,
+            'mi': c.mi,
+            'mi3': c.mi3,
+            't_score': c.tScore,
+            'g2': c.logLikelihood,
+          },
+      ];
+    case 'ngrams':
+      final result = corpusNgrams(
+        targets,
+        n: args.number('n', 3, 2, 6),
+        maxSkip: args.number('skip', 0, 0, 3),
+        minFreq: args.number('min_freq', 2, 1, 1000000),
+        lemmas: useLemmas(),
+        limit: limit(),
+      );
+      return [
+        for (final entry in result.entries)
+          {
+            'ngram': entry.ngram,
+            'count': entry.count,
+            'range': entry.range,
+            'per_10k': entry.per10k,
+            'pmi': entry.pmi,
+          },
+      ];
+    case 'sketch':
+      final word = args.string('word');
+      final size = args.number('limit', 15, 1, 100);
+      final rows = <Json>[];
+      for (final pack in targets) {
+        final sketch = wordSketch([pack], word, limitPerRelation: size);
+        for (final entry in sketch.relations.entries) {
+          for (final p in entry.value) {
+            rows.add({
+              'pack': pack.info.id,
+              'basis': sketch.hasSyntax ? 'dependency' : 'position',
+              'relation': entry.key,
+              'word': p.word,
+              'count': p.count,
+              'log_dice': p.logDice,
+              'ref': p.sampleRef,
+              'example': p.sampleText,
+            });
+          }
+        }
+      }
+      return rows;
+    case 'reuse':
+      requireSources();
+      final recipe = ReuseRecipe(
+        mode: args.named('mode', ReuseMode.values, ReuseMode.hybrid),
+        feature: args.named('feature', ReuseFeature.values, ReuseFeature.auto),
+        shingleSize: args.number('shingle_size', 3, 1, 12),
+        charShingleSize: args.number('char_shingle_size', 5, 2, 32),
+        winnowWindow: args.number('winnow_window', 2, 1, 20),
+        minAlignedTokens: args.number('min_tokens', 4, 2, 4000),
+        bandWidth: args.number('band_width', 48, 1, 512),
+        gapExtend: args.number('gap_extend', -1, -10, 0),
+        commonSourceIds: args.anchors(sources),
+        minIdentity: args.fraction('min_identity', 0.55),
+        ocrTolerance: args.number('ocr_tolerance', 1, 0, 3),
+        maxShingleFreq: args.number('max_shingle_freq', 120, 1, 100000),
+        maxResults: limit(),
+      );
+      return researchReuse(targets, sources, recipe: recipe, marking: marking());
+    case 'semantic':
+      requireSources();
+      if (targets.length != 1) throw const FormatException('Use one target for semantic retrieval');
+      return researchSemantic(
+        library,
+        targets.single,
+        sources,
+        model: args.string('model', 'meaning'),
+        offset: args.number('offset', 0, 0, targets.single.passageCount - 1),
+        count: args.number('count', 20, 1, 1000),
+        neighbors: args.number('neighbors', 3, 1, 50),
+        minCosine: args.fraction('min_cosine', 0.72),
+        limit: limit(),
+        marking: marking(),
+      );
+    default:
+      throw FormatException('Unknown analysis "$op"');
+  }
+}

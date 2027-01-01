@@ -42,6 +42,7 @@ Every `folio` command below shares its implementation with the Reader app and th
 | `folio notes` | `read_commentary` | Read study notes on a Bible verse or commentaries on a Talmudic line | `ref*`, `--text`, `--numbering=original`, `--sources` |
 | `folio crossrefs` | `find_cross_references` | List cross-referenced Bible passages ranked by votes (requires `cross-references` pack) | `text*`, `ref*`, `--votes=1`, `--limit=20` |
 | `folio define` | `look_up_lexicon` | Look up a headword, inflected Latin form, or Strong’s number (`G3056`, `H430`) in installed dictionaries | `word*`, `--fallbacks`, `--dictionary`, `--language`, `--places=no` |
+| `folio lexicon-search` | `search_lexicon_lemmas` | Search headwords and lemmas across installed dictionaries (exact, script-folded, prefix, substring, or `*` wildcard) with POS filter and distinct senses | `query*`, `--dictionary`, `--language`, `--pos`, `--offset=0`, `--limit=50` |
 | `folio compact-define` | `look_up_compact_lexicon` | Query an installed offline compact lexical source by form, lemma, or root | `word*`, `dictionary*`, `--field=lemma\|form\|root`, `--exact=no`, `--offset=0`, `--limit=50` |
 | `folio attested` | `find_articles_citing` | Find dictionary articles (e.g., LSJ, Lewis & Short) that cite a specific passage | `text*`, `ref*`, `--dictionary`, `--limit=50` |
 | `folio woerterbuch` | `german_dictionary` | Look up a headword in the 48 online dictionaries of Wörterbuchnetz (Trier; requires internet) | `word*`, `--dictionary=DWB` |
@@ -116,11 +117,17 @@ See [Digital Humanities Workbench](DH_WORKBENCH.md) for detailed workflows and G
 | `folio sketch` | `word_sketch` | Declarative UD Word Sketch (LogDice, GDEX examples, diachronic sketches, and 2-hop collocation networks) | `text*`, `word*`, `--limit=15`, `--pos`, `--structure`, `--graph_node`, `--grammar`, `--gdex=yes`, `--over_time=no`, `--bins=3`, `--network=no\|yes\|dot\|graphml` |
 | `folio sketch-diff` | `word_sketch_diff` | Compare two words (or one word across two subcorpora) by grammatical relation and $\Delta$LogDice | `text*`, `word*`, `other*`, `--against`, `--limit=15` |
 | `folio thesaurus` | `word_thesaurus` | Distributional thesaurus ranking vocabulary items by cosine similarity over shared dependency/collocate profiles | `text*`, `word*`, `--window=3`, `--limit=20` |
-| `folio trends` | `word_trends` | Relative-frequency trajectories across segments or structural parts with Mann–Kendall $\tau$ and Spearman $\rho$ | `text*`, `words*`, `--segments=10`, `--by_part=no` |
+| `folio trends` | `word_trends` | Relative-frequency trajectories across segments or parts with Mann–Kendall $\tau$, Spearman $\rho$, OLS slope/$R^2$, and Pettitt change-point shift | `text*`, `words*`, `--segments=10`, `--by_part=no` |
 | `folio ngrams` | `corpus_ngrams` | Contiguous $n$-grams and $k$-skip lexical bundles with range, rate per 10k, and joint PMI | `text*`, `--n=3` (`2..6`), `--skip=0` (`0..3`), `--contains`, `--starts_with`, `--structure`, `--graph_node`, `--min_freq=2`, `--min_range=1`, `--limit=40`, `--format=text\|json\|csv` |
 | `folio stylometry` | `corpus_stylometry` | Burrows’s Delta (Cosine, Classic, Quadratic) over z-scored MFW with Neighbor-Joining Newick tree | `text*`, `--target`, `--mfw=100`, `--metric=cosine\|classic\|quadratic`, `--by_part=no`, `--format=text\|json\|csv\|newick` |
-| `folio reuse` | `corpus_text_reuse` | Corpus-wide verbatim, OCR-resilient character $k$-gram, allusion, and cross-lingual paraphrase reuse detection | `text*`, `--against`, `--mode=hybrid\|verbatim\|allusion\|paraphrase\|all`, `--feature=auto\|char\|surface\|spelling\|lemma\|domain`, `--min_tokens=4`, `--unattributed=no`, `--common_source`, `--min_cosine=0.72`, `--cluster=yes`, `--align=no`, `--promote=no`, `--limit=30` |
+| `folio cluster` | `corpus_cluster` | Principal Component Analysis (coordinates, explained variance, feature loadings) and K-Means++ / hierarchical clustering (`ward`, `average`, `complete`) with Silhouette score and Newick dendrogram | `text*`, `--method=ward\|average\|complete\|kmeans\|pca`, `--k=3`, `--unit=auto`, `--weighting=tfidf`, `--by_part=no`, `--max_features=250`, `--seed=42`, `--format=text\|json\|csv\|newick` |
+| `folio rolling-style` | `corpus_rolling_stylometry` | Sliding-window authorship attribution across a target text against reference editions with detected style-shift breakpoints | `target*`, `references*`, `--window=500`, `--step=250`, `--mfw=100`, `--metric=cosine\|classic\|quadratic`, `--format=text\|json\|csv` |
+| `folio reuse` | `corpus_text_reuse` | Corpus-wide verbatim, OCR-resilient character $k$-gram, Tesserae literary/conceptual allusion, and cross-lingual paraphrase reuse detection with overlap-density communities, Passim consensus alignment, borrowing heatmaps, and licence-screened AI triage | `text*`, `--against`, `--mode=hybrid\|verbatim\|allusion\|tesserae\|paraphrase\|all`, `--feature=auto\|char\|surface\|spelling\|lemma\|domain`, `--min_tokens=4`, `--unattributed=no`, `--common_source`, `--min_cosine=0.72`, `--cluster=yes`, `--min_overlap=0.35`, `--cluster_align=no`, `--verify_ai=no`, `--align=no`, `--promote=no`, `--heatmap=no\|csv\|svg`, `--use_index=no`, `--limit=30` |
+| `folio eval-reuse` | `evaluate_text_reuse` | Evaluate text-reuse Precision, Recall, F1, and MRR against gold-standard passage pairs (CSV/TSV/JSON) | `text*`, `gold*` (`@file`), `--mode=hybrid\|verbatim\|allusion\|tesserae\|all`, `--feature=auto`, `--min_tokens=4`, `--directed=no`, `--limit=100`, `--format=text\|json\|markdown` |
 | `folio citation-graph` | `corpus_citation_graph` | Directed intertextual citation & reuse network for Gephi (`graphml`), Graphviz (`dot`), or CSV | `text*`, `--include_reuse=no`, `--format=text\|json\|graphml\|dot\|csv` |
+| `folio research` | `corpus_research` | Run a read-only version 1 JSON research recipe (coverage, grammatical features, keyness, KWIC, sketch, reuse, semantic parallels) with pinned SHA-256 digests, CSV table selection, and methods reports (see [RESEARCH.md](RESEARCH.md)) | `recipe*` (`@file`), `--table`, `--format=run\|recipe\|methods` |
+| `folio index` | `manage_corpus_indexes` | Build, inspect, query, or clear persistent multi-pack sidecar indexes (`.folio-cidx` with decomposed UD `feat.*` columns, `.folio-ridx` winnowing shingles, `.folio-ann` HNSW vectors) with SHA-256 incremental updates | `--action=status\|build\|rebuild\|query\|clear`, `--kind=all\|cidx\|ridx\|ann`, `--text=all`, `--query`, `--feature=auto\|char\|spelling\|lemma\|surface`, `--limit=50` |
+| `folio appendix` | `methods_appendix` | Generate a Zenodo-ready Methods Appendix (SHA-256 pack receipts, licences, `.folio` script) or ready-to-run R/Python bridge clients | `text*`, `--title`, `--script`, `--format=markdown\|zenodo\|json\|r-client\|python-client`, `--base_url=http://127.0.0.1:7420` |
 
 ---
 
@@ -182,6 +189,7 @@ See [Corpus Graphs & Overlays](CORPUS_GRAPH.md) for the query syntax and overlay
 | `folio inspect` | `inspect_words` | Offline word inspection (folding, transliteration, possible Arabic roots, Greek/Latin hexameter) without any installed pack | `language*` (`ar\|grc\|he\|fa\|la`), `words*` |
 | `folio metre` | `scan_metre` | Display verified or suggested Greek/Latin hexameter scansion for a passage | `text*`, `ref*`, `--limit=20` |
 | `folio arud` | — | Scan vowelled Arabic verses from stdin into JSON metre reports (requires `crisp-arud`) | *(reads stdin)* |
+| `folio prosody-overlay` | `prosody_overlay` | Compile Greek/Latin hexameter or Arabic *arūḍ* metre reports into a stand-off `.folio-layer` overlay (and optional CQP token layers) | `text*`, `--overlay_id`, `--mixed=no`, `--arud_json`, `--attach=yes`, `--materialize=no` |
 | `folio marks` | `add_marks` | Add Hebrew niqqud, Arabic vowel signs, or Greek accents to supplied words or a passage | `--words`, `--text`, `--ref`, `--language`, `--from`, `--accents=no`, `--case_endings=yes`, `--model=yes`, `--limit=20` |
 | `folio add-marks` | `store_marks` | Store vocalization/accent marks beside a whole text without modifying base characters | `text*`, `--from`, `--model=yes` |
 | `folio choose-reading` | `choose_reading` | Inspect or override doubtful vocalization readings stored by `add-marks` | `text*`, `ref*`, `--reading`, `--which`, `--everywhere=no` |
@@ -221,7 +229,7 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 
 ---
 
-## 12. Import, Export, Scripting & MCP Server
+## 12. Import, Export, Scripting, Data Bridge & MCP Server
 
 | Command | Purpose | Key Parameters (`*` = required) |
 |---|---|---|
@@ -229,4 +237,5 @@ See [Corpus-Based Learning](LEARNING.md) and [Anki Integration](LEARNING-ANKI.md
 | `folio export` | Export a text (alone, side-by-side, interlinear, or into an original `.docx`) | `<text>*`, `--format`, `--with`, `--view=columns\|lines\|words`, `--by`, `--below`, `--marks=yes`, `--case-endings=no`, `--ref`, `--into`, `--out` |
 | `folio run` | Execute a `.folio` workbench script file, stdin (`-`), or inline `--expr` pipeline | `<script.folio \| ->` or `--expr "<script>"`, `--json` |
 | `folio shell` | Start an interactive offline workbench REPL (same language as the GUI Console) | *(none — supports `help`, `texts`, `vars`, `clear`, `exit`)* |
-| `folio mcp` | Serve all 111 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |
+| `folio serve-data` | Start a strictly local-only (`127.0.0.1`) read-only HTTP data bridge for R and Python notebooks (`/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, `/client.R`, `/client.py`) | `--port=7420`, `--token=<secret>` (or `FOLIO_DATA_TOKEN`) |
+| `folio mcp` | Serve all 122 tools, corpus resources, and prompts over JSON-RPC stdio for AI assistants | *(none)* |

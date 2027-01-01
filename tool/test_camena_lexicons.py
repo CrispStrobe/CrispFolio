@@ -54,6 +54,28 @@ class CamenaLexiconsTest(unittest.TestCase):
     def test_clean_headword_skips_gap_placeholder(self) -> None:
         self.assertEqual(cl.clean_headword("[Greek word(s)]"), ("", ""))
 
+    def test_parse_div2_head_with_greek_beta_code(self) -> None:
+        xml = """<TEI.2><text><body><div1><pb n="5"/>
+        <div2 type="section"><head>Quid Paroemiae proprium.</head>
+        <p>Pertinent duo, <foreign lang="GR">to\\ qrullou/menon, kai\\ kaino/ths2,</foreign> hoc est.</p>
+        </div2></div1></body></text></TEI.2>"""
+        entries = cl.parse_div2_head(ET.fromstring(xml), "Manutius_adagia_01.xml")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["headword"], "Quid Paroemiae proprium")
+        self.assertIn("τὸ θρυλλούμενον, καὶ καινότης", entries[0]["parts"][0])
+        self.assertIn("Erasmus / Manuzio 1603", entries[0]["note"])
+
+    def test_parse_weinrich_div3_extracts_german_variants(self) -> None:
+        xml = """<TEI.2><text><body><div1><div2 type="chapter"><head>DE SCHOLARUM.</head><pb n="1"/>
+        <div3 type="section"><head>Gymnasium <foreign lang="GE">Land-Schul, Fürsten-Schul.</foreign></head>
+        <p>Illustris ludus. Patriis fundata Lycea sub oris.</p>
+        </div3></div2></div1></body></text></TEI.2>"""
+        entries = cl.parse_weinrich_div3(ET.fromstring(xml), "Weinrich_aerarium_1.xml")
+        self.assertEqual(len(entries), 1)
+        self.assertEqual(entries[0]["headword"], "Gymnasium")
+        self.assertEqual(entries[0]["variants"], ["Land-Schul", "Fürsten-Schul"])
+        self.assertIn("Weinrich 1677 · DE SCHOLARUM.", entries[0]["note"])
+
 
 if __name__ == "__main__":
     unittest.main()

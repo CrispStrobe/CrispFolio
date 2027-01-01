@@ -4,6 +4,8 @@ Checked in December 2026 against the publishers' own statements.
 
 ## In the catalogue
 
+The [Latin Dux neutrorum witness release](DUX_WITNESS_PIPELINE.md#read-and-edit-the-published-witnesses) records the source, coverage, edition-specific terms and pinned downloads for the complete print and manuscript e-texts.
+
 | Id | Source | Licence | Remarks |
 |---|---|---|---|
 | `sblgnt` | SBLGNT with MACULA Greek | CC BY 4.0 | Its copy of the UBS semantic domains is left out ("used with permission"); `ubs-greek` gives them under an open licence. Roles, subjects and references of pronouns are kept. The apparatus comes from Faithlife/SBLGNT, CC BY 4.0: 6,934 places where Westcott-Hort, Tregelles, Nestle-Aland 28 or Robinson-Pierpont differ |

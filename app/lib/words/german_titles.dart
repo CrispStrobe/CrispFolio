@@ -229,6 +229,24 @@ const germanTitles = {
       'Kurze Einleitung in das Studium der Theologie · 1819 · Diplomatisch',
   'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern':
       'Tübingen, Heinrich Laupp, 1819 · Harvard und Bern',
+  'Dux neutrorum': 'Dux neutrorum',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.':
+        'Paris, Josse Bade, 1520. Staatsbibliothek Bamberg, .5 C 11#2.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.':
+        'Paris, Josse Bade, 1520. Bayerische Staatsbibliothek, 2 A.hebr. 180.',
+  if (!storeBuild)
+    'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.':
+        'Paris, Josse Bade, 1520. Staatliche Bibliothek Regensburg, 999/2Theol.syst.277.',
+  if (!storeBuild) 'Paris, Josse Bade, 1520. BnF, A-588.': 'Paris, Josse Bade, 1520. BnF, A-588.',
+  'Munich, Clm 7936 b': 'München, Clm 7936 b',
+  'Sorbonne MS 601': 'Sorbonne MS 601',
+  if (!storeBuild) 'Saint-Omer, Ms. 0608': 'Saint-Omer, Ms. 0608',
+  'Graz, MS II 482': 'Graz, MS II 482',
+  if (!storeBuild) 'Oxford, MS. Bodl. 437': 'Oxford, MS. Bodl. 437',
+  'I.30 §2, image-checked apparatus sample': 'I.30 §2, bildgeprüftes Apparatmuster',
+  if (!storeBuild) 'Cambridge, Trinity College, O.8.37': 'Cambridge, Trinity College, O.8.37',
   'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
   'Alpheios TEI edition, articles by headword':
       'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
@@ -586,4 +604,16 @@ const germanTitles = {
       'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, ungeprüft)',
   'Venice 1736–1740 (6 vols., A–Z) · IA PDM 1.0 OCR, 19,429 candidate entries':
       'Venedig 1736–1740 (6 Bde., A–Z) · IA PDM 1.0 OCR, 19.429 Kandidateneinträge',
+  'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, needs review)':
+      'Forcellini Lexicon Totius Latinitatis · De-Vit 1864–1875 (OCR, ungeprüft)',
+  'Prato 1864–1875 (5 vols., A–Z) · IA PDM 1.0 OCR, 32,495 candidate entries':
+      'Prato 1864–1875 (5 Bde., A–Z) · IA PDM 1.0 OCR, 32.495 Kandidateneinträge',
+  'Steingass Persian–English Dictionary · 1892 (romanized OCR, needs review)':
+      'Steingass Persisch-Englisches Wörterbuch · 1892 (romanisierte OCR, ungeprüft)',
+  'London 1892 · IA CC0 1.0 romanized OCR, 27,217 candidate entries':
+      'London 1892 · IA CC0 1.0 romanisierte OCR, 27.217 Kandidateneinträge',
+  'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, needs review)':
+      'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, ungeprüft)',
+  'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
+      'Oxford 1903 · IA Public Domain OCR, 12.704 Kandidateneinträge',
 };

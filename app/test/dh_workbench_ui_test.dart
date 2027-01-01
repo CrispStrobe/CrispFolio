@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'package:crispfolio/data/dh_worker.dart';
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/collation_page.dart';
 import 'package:crispfolio/pages/console_page.dart';
@@ -13,6 +14,7 @@ import 'package:crispfolio/parts/details.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show CancelledException;
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -921,6 +923,154 @@ void main() {
       expect(find.text('Brushed: deus'), findsOneWidget);
       expect(find.text('Word Sketch'), findsOneWidget);
       expect(find.textContaining('GDEX KWIC'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-40: Background isolate DH workers stream progress and honor cancellation', (
+    tester,
+  ) async {
+    final p1 = Pack.open(
+      _richLatinPack('iso-a', 'Iso A', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], withSyntax: true).pack.build(),
+    );
+    final p2 = Pack.open(
+      _richLatinPack('iso-b', 'Iso B', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], withSyntax: true).pack.build(),
+    );
+
+    await tester.runAsync(() async {
+      // 1. Real native Isolate.spawn reuse job streams progress and completes cleanly.
+      final progressEvents = <DhTaskProgress>[];
+      final job = startReuseJob([p1.bytes, p2.bytes], const ReuseRecipe(minAlignedTokens: 4));
+      final sub = job.progress.listen(progressEvents.add);
+      final res = await job.result;
+      await sub.cancel();
+      expect(res.matches, isNotEmpty);
+      expect(progressEvents, isNotEmpty);
+      expect(progressEvents.last.fraction, closeTo(1.0, 1e-6));
+
+      // 2. Real native Isolate.spawn sidecar build job produces valid .cidx & .ridx bytes.
+      final sidecarJob = startSidecarBuildJob([p1.bytes, p2.bytes]);
+      final sidecar = await sidecarJob.result;
+      expect(sidecar.cidxBytes, isNotNull);
+      expect(sidecar.ridxBytes, isNotNull);
+      expect(CorpusSidecarIndex.open(sidecar.cidxBytes!).packs, hasLength(2));
+
+      // 3. Cancellation immediately completes with CancelledException.
+      final cancelledJob = startMatrixJob([p1.bytes, p2.bytes]);
+      cancelledJob.cancel();
+      expect(cancelledJob.isCancelled, isTrue);
+      await expectLater(cancelledJob.result, throwsA(isA<CancelledException>()));
+    });
+  });
+
+  testWidgets(
+    'DH-52: StatisticsPage renders PCA & Cluster card, Rolling Stylometry, and Word Trends OLS/shift',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('w52a', 'Theology A', [
+          ('1.1', List.filled(5, 'deus gratia fides spiritus caritas').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'gratia fides deus pax spiritus').join(' ').split(' ')),
+        ]),
+        _richLatinPack('w52b', 'History B', [
+          ('1.1', List.filled(5, 'bellum gladius miles castra legio').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'miles castra bellum legio gladius').join(' ').split(' ')),
+        ]),
+        _richLatinPack('w52c', 'History C', [
+          ('1.1', List.filled(5, 'legio castra bellum miles hostis').join(' ').split(' ')),
+          ('1.2', List.filled(5, 'hostis gladius bellum legio miles').join(' ').split(' ')),
+        ]),
+      ]);
+      final pack = await shelf.open('w52a');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      // Open PCA & Cluster card.
+      await tester.tap(find.byKey(const ValueKey('stats-cluster-chip')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('stats-cluster-card')), findsOneWidget);
+      expect(find.textContaining('cluster(s)'), findsOneWidget);
+      expect(find.textContaining('PC1'), findsWidgets);
+
+      // Open Stylometry card -> Rolling Stylometry renders alongside Burrows's Delta.
+      await tester.tap(find.widgetWithText(FilterChip, 'Stylometry (Delta)'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.textContaining('Rolling Stylometry'),
+        120,
+        scrollable: find.byType(Scrollable).first,
+      );
+      expect(find.textContaining('Rolling Stylometry'), findsOneWidget);
+      expect(find.text('Copy Rolling CSV'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-53/54: ReusePage renders Heatmap tab and Corpus Sidecar Indexes dialog with feat.* query',
+    (tester) async {
+      final tb = PackBuilder(
+        PackInfo(
+          id: 'w53a',
+          title: 'Treebank A',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb.passage('1.1');
+      tb.token(
+        'mundus',
+        after: ' ',
+        layers: {'lemma': 'mundus', 'pos': 'NOUN', 'morph': 'Case=Nom|Number=Sing'},
+      );
+      tb.token(
+        'creatur',
+        after: ' ',
+        layers: {'lemma': 'creo', 'pos': 'VERB', 'morph': 'Tense=Pres|Voice=Pass'},
+      );
+      for (final w in ['in', 'principio', 'deus', 'caelum', 'terram']) {
+        tb.token(w, after: ' ', layers: {'lemma': w, 'pos': 'NOUN'});
+      }
+
+      final tb2 = PackBuilder(
+        PackInfo(
+          id: 'w53b',
+          title: 'Treebank B',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb2.passage('2.1');
+      for (final w in ['mundus', 'creatur', 'in', 'principio', 'deus', 'caelum', 'terram']) {
+        tb2.token(w, after: ' ', layers: {'lemma': w, 'pos': 'NOUN'});
+      }
+
+      final shelf = await shelfWith([ImportResult(tb), ImportResult(tb2)]);
+      final pack = await shelf.open('w53a');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      // Switch to Heatmap tab and confirm SVG/CSV export actions.
+      await tester.tap(find.byKey(const ValueKey('reuse-heatmap-tab')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reuse-heatmap-card')), findsOneWidget);
+      expect(find.text('Copy Heatmap SVG'), findsOneWidget);
+
+      // Open Corpus Sidecar Indexes dialog, build sidecars, and run decomposed UD feat.* query.
+      await tester.tap(find.byKey(const ValueKey('reuse-indexes-btn')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('sidecar-index-dialog')), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sidecar-build-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('corpus.folio-cidx'), findsOneWidget);
+      await tester.tap(find.byKey(const ValueKey('sidecar-query-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('creatur'), findsOneWidget);
       expect(tester.takeException(), isNull);
     },
   );

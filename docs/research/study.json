@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "text": "lab-target",
+  "reference": "lab-reference",
+  "steps": [
+    {"op": "coverage"},
+    {"op": "richness", "layer": "lemma", "window": 5},
+    {"op": "features", "id": "pos", "layer": "pos", "unit": "passage"},
+    {"op": "features", "id": "voice", "layer": "morph:Voice", "unit": "part"},
+    {"op": "keyness", "layer": "morph:Voice"},
+    {"op": "kwic", "query": "[pos=\"VERB\" & morph=\"Voice=Pass\"] [pos=\"ADP\" & lemma=\"a\"]"},
+    {"op": "collocations", "query": "lemma:puer", "window": 3, "min_freq": 1},
+    {"op": "sketch", "word": "puer"},
+    {"op": "ngrams", "layer": "lemma", "n": 2, "min_freq": 1},
+    {"op": "reuse", "mode": "verbatim", "feature": "surface", "ocr_tolerance": 0, "winnow_window": 1, "marking": "unmarked_or_unknown"}
+  ]
+}

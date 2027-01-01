@@ -2,6 +2,79 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  // Research recipes and analysis results
+  'Expected non-empty "{0}"': '„{0}“ darf nicht leer sein.',
+  'Use an array of reference IDs for common_source_ids':
+      'Für common_source_ids eine Liste mit IDs der Referenztexte angeben.',
+  'Expected integer "{0}" in {1}..{2}': 'Für „{0}“ eine ganze Zahl von {1} bis {2} eingeben.',
+  'Expected "{0}" between 0 and 1': 'Für „{0}“ einen Wert zwischen 0 und 1 eingeben.',
+  'Expected an object for "{0}"': 'Für „{0}“ wird ein Objekt erwartet.',
+  'Unknown option "{0}"': 'Unbekannte Option „{0}“',
+  'Choose run, recipe or methods': 'run, recipe oder methods wählen.',
+  'Choose either a table or a report format':
+      'Entweder eine Tabelle oder ein Berichtsformat wählen.',
+  'Expected a version 1 research recipe': 'Ein Analyserezept der Version 1 wird erwartet.',
+  'Expected 1 to 32 analysis steps': '1 bis 32 Analyseschritte angeben.',
+  'Invalid review for {0}': 'Ungültige Bewertung für {0}',
+  'Choose disjoint target and reference texts':
+      'Kein Text darf zugleich Ziel- und Referenztext sein.',
+  'Edition "{0}" is unavailable in this build':
+      'Die Ausgabe „{0}“ ist in dieser App-Version nicht verfügbar.',
+  'The installed texts differ from the pinned recipe':
+      'Die installierten Texte weichen von den im Rezept festgelegten Fassungen ab.',
+  'Expected an object at step {0}': 'Bei Schritt {0} wird ein Objekt erwartet.',
+  'Give each table a unique simple id. Check "{0}"':
+      'Jede Tabelle braucht eine eigene einfache ID. „{0}“ prüfen.',
+  'Research cancelled': 'Analyse abgebrochen',
+  'Step {0}: {1}': 'Schritt {0} – {1}',
+  'Choose a table from {0}': 'Eine Tabelle aus {0} wählen.',
+  'Set "reference" for {0}': 'Für {0} das Feld „reference“ angeben.',
+  '{0} lacks indexed lemmas': '{0} enthält keine indexierten Lemmata.',
+  'Use one target for semantic retrieval': 'Für die semantische Suche nur einen Zieltext wählen.',
+  'Unknown analysis "{0}"': 'Unbekannte Analyse „{0}“',
+  'Choose a JSON recipe or a saved run':
+      'Ein JSON-Rezept oder einen gespeicherten Durchlauf wählen.',
+  'Choose a version 1 recipe': 'Ein Rezept der Version 1 wählen.',
+  'Expected a JSON recipe': 'Ein JSON-Rezept wird erwartet.',
+  'Expected a list of steps': 'Eine Liste von Schritten wird erwartet.',
+  'Edit the reference in the recipe to change an existing comparison':
+      'Um den Vergleich zu ändern, den Referenztext im Rezept bearbeiten.',
+  'Choose a reference text first': 'Zuerst einen Referenztext wählen.',
+  'Search by meaning is not available here': 'Die semantische Suche ist hier nicht verfügbar.',
+  'Choose a starting passage in the target (zero-based) and count 1–1000':
+      'Startstelle im Zieltext (ab 0) und Anzahl der Stellen (1–1000) wählen.',
+  'Choose 1–50 neighbors and a positive result limit':
+      '1 bis 50 Nachbarn und eine positive Höchstzahl von Treffern wählen.',
+  'Choose a minimum cosine from 0 to 1':
+      'Als Mindestwert für den Kosinus einen Wert von 0 bis 1 wählen.',
+  'Choose at least one source distinct from the target':
+      'Mindestens eine vom Zieltext verschiedene Quelle wählen.',
+  'No usable directions here. Choose passages of at least three tokens.':
+      'Keine verwendbaren Vektoren. Stellen mit mindestens drei Tokens wählen.',
+  'Different vector dimensions for {0} and {1}':
+      'Die Vektoren für {0} und {1} haben unterschiedliche Dimensionen.',
+  'First finish folio prepare {0} --model={1}': 'Zuerst folio prepare {0} --model={1} abschließen.',
+  '{0} needs at least two pieces for centred cosine similarity':
+      'Für die zentrierte Kosinusähnlichkeit braucht {0} mindestens zwei Segmente.',
+  'Stored directions do not match the text of {0}':
+      'Die gespeicherten Vektoren passen nicht zum Text von {0}.',
+  'Different packs share id {0}': 'Mehrere Textpakete haben die ID {0}.',
+  'Choose {0}, or morph:Feature (e.g. morph:Voice)':
+      '{0} oder morph:Feature wählen (z. B. morph:Voice).',
+  'Choose pack, part or passage as the feature unit':
+      'Als Einheit für die Merkmale pack, part oder passage wählen.',
+  'A pooled reference comparison requires unit pack':
+      'Für den Gesamtvergleich mit der Referenz die Einheit pack wählen.',
+  'Use a separate semantic step for embedding retrieval':
+      'Für die Vektorsuche einen eigenen Schritt vom Typ semantic verwenden.',
+  '{0} lacks layer "{1}"': 'In {0} fehlt die Ebene „{1}“.',
+  'Unknown marking filter "{0}"': 'Unbekannter Filter für Zitatmarkierungen „{0}“',
+  'Reuse limit must be positive': 'Die Höchstzahl der Parallelstellen muss positiv sein.',
+  'Reuse match outside the requested target and source sets':
+      'Die Parallelstelle liegt außerhalb der gewählten Ziel- oder Quelltexte.',
+  'Invalid reuse score or token span':
+      'Ungültiger Ähnlichkeitswert oder Tokenbereich der Parallelstelle',
+  'Choose {0} from {1}': 'Für {0} einen Wert aus {1} wählen.',
   "Invalid Sophocles file": "Ungültige Sophocles-Datei",
   "Invalid Sophocles entry": "Ungültiger Sophocles-Eintrag",
   "Invalid Thayer entry": "Ungültiger Thayer-Eintrag",
@@ -1278,6 +1351,7 @@ const germanMessages = {
       'Die Antwort des Sprachmodells enthielt kein JSON-Objekt',
   'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
   'Expected JSON array': 'JSON-Liste erwartet',
+  'Unsafe sidecar filename "{0}"': 'Unsicherer Sidecar-Dateiname „{0}“',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

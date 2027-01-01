@@ -13,6 +13,7 @@ import '../words/words.dart';
 import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reader_page.dart';
+import 'research_page.dart';
 import 'reuse_page.dart';
 import 'search_page.dart';
 import 'word_sketch_page.dart';
@@ -82,6 +83,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _styloByPart = false;
   bool _styloLoading = false;
   StylometryResult? _stylometry;
+  RollingStylometryResult? _rollingStylo;
+  bool _showCluster = false;
+  DfmClusterMethod _clusterMethod = DfmClusterMethod.ward;
+  int _clusterK = 2;
+  bool _clusterLoading = false;
+  DfmClusterResult? _clusterResult;
   bool _showKwic = false;
   KwicSortKey _kwicSort = KwicSortKey.right1;
   late final KwicConcordanceResult? _kwicBase = widget.hits == null
@@ -338,8 +345,23 @@ class _StatisticsPageState extends State<StatisticsPage> {
       }
       if (!mounted) return;
       final res = burrowsDeltaPacks(packs, mfw: 100, metric: _styloMetric, byPart: useParts);
+      final refs = [for (final p in packs.skip(1)) p];
+      RollingStylometryResult? roll;
+      if (refs.isNotEmpty && _pack.tokenCount >= 20) {
+        final win = math.min(250, math.max(15, _pack.tokenCount ~/ 4));
+        final step = math.min(125, math.max(10, win ~/ 2));
+        roll = rollingStylometry(
+          _pack,
+          refs,
+          windowTokens: win,
+          stepTokens: step,
+          mfw: 100,
+          metric: _styloMetric,
+        );
+      }
       setState(() {
         _stylometry = res;
+        _rollingStylo = roll;
         _styloLoading = false;
       });
     } catch (e) {
@@ -347,6 +369,42 @@ class _StatisticsPageState extends State<StatisticsPage> {
         setState(() {
           _error = e;
           _styloLoading = false;
+        });
+      }
+    }
+  }
+
+  Future<void> _computeCluster(Shelf shelf, List<PackInfo> others) async {
+    setState(() {
+      _clusterLoading = true;
+      _error = null;
+    });
+    try {
+      final useParts = others.isEmpty;
+      final packs = <Pack>[_pack];
+      if (!useParts) {
+        for (final info in others.take(12)) {
+          packs.add(await shelf.openTransient(info.id));
+        }
+      }
+      if (!mounted) return;
+      final dfm = buildDocumentFeatureMatrix(
+        packs,
+        unit: FeatureUnit.auto,
+        weighting: DfmWeighting.tfidf,
+        byPart: useParts,
+        maxFeatures: 200,
+      );
+      final res = clusterDfm(dfm, method: _clusterMethod, k: _clusterK);
+      setState(() {
+        _clusterResult = res;
+        _clusterLoading = false;
+      });
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _error = e;
+          _clusterLoading = false;
         });
       }
     }
@@ -406,6 +464,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final info = _pack.info, hits = widget.hits;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    void openResearch() {
+      final page = ResearchPage(pack: _pack, query: widget.query, structure: _structureTag);
+      unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)));
+    }
+
     final others = _othersFor(ShelfScope.of(context).items);
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     final maxRate = hits != null && _spread.isNotEmpty
@@ -415,6 +479,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
+          if (!compact)
+            IconButton(
+              tooltip: 'Research recipes',
+              icon: const Icon(Icons.science_outlined),
+              onPressed: openResearch,
+            ),
           IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -470,6 +540,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
+              if (compact)
+                TextButton(onPressed: openResearch, child: const Text('Research recipes')),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),
@@ -783,10 +855,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 ],
                 const SizedBox(height: 16),
                 Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
+                  spacing: 6,
+                  runSpacing: 4,
                   children: [
                     FilterChip(
+                      visualDensity: VisualDensity.compact,
                       label: const Text('Word trends'),
                       selected: _showTrends,
                       onSelected: (v) => setState(() {
@@ -796,6 +869,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     ),
                     if (others.isNotEmpty || ShelfScope.of(context).searchScopes.scopes.isNotEmpty)
                       FilterChip(
+                        visualDensity: VisualDensity.compact,
                         label: const Text('Keywords (G²)'),
                         selected: _showKeyness,
                         onSelected: (v) {
@@ -806,6 +880,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         },
                       ),
                     FilterChip(
+                      visualDensity: VisualDensity.compact,
                       label: const Text('N-grams & bundles'),
                       selected: _showNgrams,
                       onSelected: (v) => setState(() {
@@ -815,6 +890,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     ),
                     if (others.isNotEmpty || _parts.length >= 2)
                       FilterChip(
+                        visualDensity: VisualDensity.compact,
                         label: const Text('Stylometry (Delta)'),
                         selected: _showStylometry,
                         onSelected: (v) {
@@ -825,11 +901,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         },
                       ),
                     FilterChip(
+                      visualDensity: VisualDensity.compact,
                       label: const Text('Word cloud'),
                       selected: _showWordCloud,
                       onSelected: (v) => setState(() => _showWordCloud = v),
                     ),
                     FilterChip(
+                      visualDensity: VisualDensity.compact,
                       label: const Text('Vocabulary growth'),
                       selected: _showVocabGrowth,
                       onSelected: (v) => setState(() {
@@ -838,6 +916,7 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       }),
                     ),
                     FilterChip(
+                      visualDensity: VisualDensity.compact,
                       label: const Text('Matrix / R & Python'),
                       selected: _showMatrix,
                       onSelected: (v) => setState(() {
@@ -845,6 +924,19 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         if (v) _computeMatrix();
                       }),
                     ),
+                    if (others.isNotEmpty || _parts.length >= 2)
+                      FilterChip(
+                        key: const ValueKey('stats-cluster-chip'),
+                        visualDensity: VisualDensity.compact,
+                        label: const Text('PCA & Cluster'),
+                        selected: _showCluster,
+                        onSelected: (v) {
+                          setState(() => _showCluster = v);
+                          if (v && _clusterResult == null) {
+                            unawaited(_computeCluster(ShelfScope.of(context), others));
+                          }
+                        },
+                      ),
                   ],
                 ),
                 if (_showTrends) ...[
@@ -890,6 +982,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                 if (_showMatrix) ...[
                   const SizedBox(height: 12),
                   _buildMatrixCard(context, ShelfScope.of(context)),
+                ],
+                if (_showCluster) ...[
+                  const SizedBox(height: 12),
+                  _buildClusterCard(context, ShelfScope.of(context), others),
                 ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
@@ -1434,6 +1530,173 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     ],
                   ),
                 ),
+              if (_rollingStylo case final roll? when roll.windows.isNotEmpty) ...[
+                const Divider(height: 20),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 6,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    Text(
+                      'Rolling Stylometry (${roll.windows.length} windows · ${roll.shifts.length} style shift(s))',
+                      style: theme.textTheme.titleSmall,
+                    ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.table_chart_outlined, size: 15),
+                      label: const Text('Copy Rolling CSV'),
+                      onPressed: () {
+                        unawaited(Clipboard.setData(ClipboardData(text: roll.toCsv())));
+                        shelf.notices.say('Copied rolling stylometry CSV');
+                      },
+                    ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    for (final w in roll.windows.take(24))
+                      Chip(
+                        visualDensity: VisualDensity.compact,
+                        label: Text(
+                          'W${w.windowIndex} [${w.startRef}]: ${titleById[w.winnerId] ?? w.winnerId}',
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ),
+                  ],
+                ),
+                if (roll.shifts.isNotEmpty) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    'Shifts: ${roll.shifts.take(6).map((s) => '${s.ref} (${s.fromId}→${s.toId})').join(' · ')}',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+              ],
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildClusterCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
+    final theme = Theme.of(context);
+    final res = _clusterResult;
+    final pca = res?.pca;
+    return Card(
+      key: const ValueKey('stats-cluster-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'PCA & Document Clustering',
+              'Principal Component Analysis with feature loadings, Silhouette score, and hierarchical / K-Means++ clustering.',
+            ),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                for (final m in DfmClusterMethod.values)
+                  ChoiceChip(
+                    label: Text(m.name),
+                    selected: _clusterMethod == m,
+                    onSelected: (_) {
+                      setState(() => _clusterMethod = m);
+                      unawaited(_computeCluster(shelf, others));
+                    },
+                  ),
+                for (final k in const [2, 3, 4])
+                  ChoiceChip(
+                    label: Text('k=$k'),
+                    selected: _clusterK == k,
+                    onSelected: (_) {
+                      setState(() => _clusterK = k);
+                      unawaited(_computeCluster(shelf, others));
+                    },
+                  ),
+                if (res != null)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.table_chart_outlined, size: 16),
+                    label: const Text('Copy CSV'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: res.toCsv())));
+                      shelf.notices.say('Copied clustering & PCA CSV');
+                    },
+                  ),
+                if (res?.newick case final nwk? when nwk.isNotEmpty)
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.account_tree_outlined, size: 16),
+                    label: const Text('Copy Newick'),
+                    onPressed: () {
+                      unawaited(Clipboard.setData(ClipboardData(text: nwk)));
+                      shelf.notices.say('Copied clustering Newick dendrogram');
+                    },
+                  ),
+              ],
+            ),
+            if (_clusterLoading) ...[
+              const SizedBox(height: 10),
+              const LinearProgressIndicator(),
+            ] else if (res != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                'Silhouette ${res.silhouetteScore.toStringAsFixed(3)} · '
+                '${res.clusters.length} cluster(s)'
+                '${pca != null && pca.explainedVarianceRatio.isNotEmpty ? ' · PC1 ${(pca.explainedVarianceRatio[0] * 100).toStringAsFixed(1)}%' : ''}'
+                '${pca != null && pca.explainedVarianceRatio.length > 1 ? ' / PC2 ${(pca.explainedVarianceRatio[1] * 100).toStringAsFixed(1)}%' : ''}',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              for (final c in res.clusters)
+                Padding(
+                  padding: const EdgeInsets.symmetric(vertical: 4),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        'Cluster ${c.clusterId} (${c.memberIds.length}): ${c.memberIds.join(', ')}',
+                        style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      if (c.topFeatures.isNotEmpty)
+                        Text(
+                          'Distinctive features: ${c.topFeatures.join(', ')}',
+                          style: theme.textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+              if (pca != null && pca.topPositiveLoadings.isNotEmpty) ...[
+                const SizedBox(height: 8),
+                Text(
+                  'PC1 top feature loadings (tap to brush KWIC):',
+                  style: theme.textTheme.labelSmall,
+                ),
+                const SizedBox(height: 4),
+                Wrap(
+                  spacing: 6,
+                  runSpacing: 4,
+                  children: [
+                    for (final l in pca.topPositiveLoadings.first.take(5))
+                      ActionChip(
+                        visualDensity: VisualDensity.compact,
+                        label: Text('+${l.feature} (${l.loading.toStringAsFixed(2)})'),
+                        onPressed: () => _brushTerm(l.feature),
+                      ),
+                    if (pca.topNegativeLoadings.isNotEmpty)
+                      for (final l in pca.topNegativeLoadings.first.take(5))
+                        ActionChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text('${l.feature} (${l.loading.toStringAsFixed(2)})'),
+                          onPressed: () => _brushTerm(l.feature),
+                        ),
+                  ],
+                ),
+              ],
             ],
           ],
         ),
@@ -1778,24 +2041,32 @@ class _WordTrendsCard extends StatelessWidget {
                 runSpacing: 4,
                 children: [
                   for (var i = 0; i < res.series.length; i++)
-                    Row(
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        Container(
-                          width: 10,
-                          height: 10,
-                          decoration: BoxDecoration(
-                            color: _palette[i % _palette.length],
-                            shape: BoxShape.circle,
+                    () {
+                      final s = res.series[i];
+                      final cp = analyzeTrajectoryChangePoint(
+                        s.relativePer10k,
+                        labels: res.segmentLabels,
+                      );
+                      return Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          Container(
+                            width: 10,
+                            height: 10,
+                            decoration: BoxDecoration(
+                              color: _palette[i % _palette.length],
+                              shape: BoxShape.circle,
+                            ),
                           ),
-                        ),
-                        const SizedBox(width: 4),
-                        Text(
-                          '${res.series[i].query} (${res.series[i].totalCount})',
-                          style: theme.textTheme.bodySmall,
-                        ),
-                      ],
-                    ),
+                          const SizedBox(width: 4),
+                          Text(
+                            '${s.query} (${s.totalCount} · slope ${cp.slope.toStringAsFixed(2)}, '
+                            'R²=${cp.rSquared.toStringAsFixed(2)}, shift@${cp.changePointLabel})',
+                            style: theme.textTheme.bodySmall,
+                          ),
+                        ],
+                      );
+                    }(),
                 ],
               ),
               const SizedBox(height: 8),

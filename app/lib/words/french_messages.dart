@@ -2,6 +2,78 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  // Research recipes and analysis results
+  'Expected non-empty "{0}"': '« {0} » ne peut pas être vide.',
+  'Use an array of reference IDs for common_source_ids':
+      'Pour common_source_ids, fournir un tableau d’identifiants de textes de référence.',
+  'Expected integer "{0}" in {1}..{2}': 'Pour « {0} », saisir un entier entre {1} et {2}.',
+  'Expected "{0}" between 0 and 1': 'Pour « {0} », saisir une valeur entre 0 et 1.',
+  'Expected an object for "{0}"': 'Un objet est attendu pour « {0} ».',
+  'Unknown option "{0}"': 'Option « {0} » inconnue',
+  'Choose run, recipe or methods': 'Choisir run, recipe ou methods.',
+  'Choose either a table or a report format': 'Choisir soit un tableau, soit un format de rapport.',
+  'Expected a version 1 research recipe': 'Une recette d’analyse de version 1 est attendue.',
+  'Expected 1 to 32 analysis steps': 'Indiquer de 1 à 32 étapes d’analyse.',
+  'Invalid review for {0}': 'Évaluation non valide pour {0}',
+  'Choose disjoint target and reference texts':
+      'Un texte ne peut pas être à la fois cible et référence.',
+  'Edition "{0}" is unavailable in this build':
+      'L’édition « {0} » est indisponible dans cette version de l’application.',
+  'The installed texts differ from the pinned recipe':
+      'Les textes installés diffèrent des versions fixées dans la recette.',
+  'Expected an object at step {0}': 'Un objet est attendu à l’étape {0}.',
+  'Give each table a unique simple id. Check "{0}"':
+      'Chaque tableau doit avoir un identifiant simple et unique. Vérifier « {0} ».',
+  'Research cancelled': 'Analyse annulée',
+  'Step {0}: {1}': 'Étape {0} – {1}',
+  'Choose a table from {0}': 'Choisir un tableau parmi {0}.',
+  'Set "reference" for {0}': 'Renseigner le champ « reference » pour {0}.',
+  '{0} lacks indexed lemmas': '{0} ne contient pas de lemmes indexés.',
+  'Use one target for semantic retrieval':
+      'Choisir un seul texte cible pour la recherche sémantique.',
+  'Unknown analysis "{0}"': 'Analyse « {0} » inconnue',
+  'Choose a JSON recipe or a saved run': 'Choisir une recette JSON ou une exécution enregistrée.',
+  'Choose a version 1 recipe': 'Choisir une recette de version 1.',
+  'Expected a JSON recipe': 'Une recette JSON est attendue.',
+  'Expected a list of steps': 'Une liste d’étapes est attendue.',
+  'Edit the reference in the recipe to change an existing comparison':
+      'Pour modifier la comparaison existante, changer le texte de référence dans la recette.',
+  'Choose a reference text first': 'Choisir d’abord un texte de référence.',
+  'Search by meaning is not available here': 'La recherche sémantique est indisponible ici.',
+  'Choose a starting passage in the target (zero-based) and count 1–1000':
+      'Choisir le premier passage cible (à partir de 0) et le nombre de passages (1 à 1000).',
+  'Choose 1–50 neighbors and a positive result limit':
+      'Choisir de 1 à 50 voisins et une limite de résultats supérieure à zéro.',
+  'Choose a minimum cosine from 0 to 1': 'Choisir un cosinus minimal entre 0 et 1.',
+  'Choose at least one source distinct from the target':
+      'Choisir au moins une source différente du texte cible.',
+  'No usable directions here. Choose passages of at least three tokens.':
+      'Aucun vecteur utilisable. Choisir des passages d’au moins trois tokens.',
+  'Different vector dimensions for {0} and {1}':
+      'Les vecteurs de {0} et de {1} ont des dimensions différentes.',
+  'First finish folio prepare {0} --model={1}':
+      'Terminer d’abord la commande folio prepare {0} --model={1}.',
+  '{0} needs at least two pieces for centred cosine similarity':
+      'La similarité cosinus centrée nécessite au moins deux segments pour {0}.',
+  'Stored directions do not match the text of {0}':
+      'Les vecteurs enregistrés ne correspondent pas au texte de {0}.',
+  'Different packs share id {0}': 'Plusieurs paquets portent l’identifiant {0}.',
+  'Choose {0}, or morph:Feature (e.g. morph:Voice)':
+      'Choisir {0} ou morph:Feature (par exemple morph:Voice).',
+  'Choose pack, part or passage as the feature unit':
+      'Choisir pack, part ou passage comme unité pour les traits.',
+  'A pooled reference comparison requires unit pack':
+      'Pour comparer les corpus regroupés, choisir l’unité pack.',
+  'Use a separate semantic step for embedding retrieval':
+      'Prévoir une étape semantic distincte pour la recherche par vecteurs.',
+  '{0} lacks layer "{1}"': 'La couche « {1} » est absente de {0}.',
+  'Unknown marking filter "{0}"': 'Filtre de marquage des citations inconnu « {0} »',
+  'Reuse limit must be positive':
+      'La limite de résultats pour les reprises doit être supérieure à zéro.',
+  'Reuse match outside the requested target and source sets':
+      'La reprise se situe hors des textes cibles ou sources choisis.',
+  'Invalid reuse score or token span': 'Score de reprise ou plage de tokens non valide',
+  'Choose {0} from {1}': 'Pour {0}, choisir une valeur parmi {1}.',
   "Invalid Sophocles file": "Fichier Sophocles invalide",
   "Invalid Sophocles entry": "Entrée Sophocles invalide",
   "Invalid Thayer entry": "Entrée Thayer invalide",
@@ -1277,6 +1349,7 @@ const frenchMessages = {
       'La réponse du modèle de langue ne contenait pas d’objet JSON',
   'Expected JSON object from LLM': 'Objet JSON attendu du modèle de langue',
   'Expected JSON array': 'Tableau JSON attendu',
+  'Unsafe sidecar filename "{0}"': 'Nom de fichier d’index auxiliaire non sûr « {0} »',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.
