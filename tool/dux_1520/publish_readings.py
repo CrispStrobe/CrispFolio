@@ -47,7 +47,7 @@ def main():
     parent = api.dataset_info(REPO).sha
     ops = [CommitOperationAdd(path_in_repo=prefix + '/' + p.name, path_or_fileobj=str(p))
            for p in files]
-    if api.file_exists(REPO, prefix + '/inventory.json', repo_type='dataset', revision=parent):
+    if any(api.file_exists(REPO, op.path_in_repo, repo_type='dataset', revision=parent) for op in ops):
         raise ValueError('Release path exists')
     commit = api.create_commit(repo_id=REPO, repo_type='dataset', parent_commit=parent,
                                operations=ops, commit_message='Add experimental Latin OCR maps and four Dux readings')

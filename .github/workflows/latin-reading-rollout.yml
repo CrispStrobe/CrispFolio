@@ -28,7 +28,10 @@ jobs:
       - run: pip install huggingface_hub==0.36.0
       - run: dart pub get
       - run: dart analyze tool/build_latin_readings.dart
+      - run: dart test packages/folio_import/test/latin_reading_test.dart
       - run: python tool/dux_1520/latin_inventory.py
+      - run: dart run tool/benchmark_dux_reading.dart candidates | grep -v '^MAP '
+        shell: bash
       - run: dart run tool/build_latin_readings.dart readings candidates
       - run: python tool/dux_1520/publish_readings.py --check
       - uses: actions/upload-artifact@v4
