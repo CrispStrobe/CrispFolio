@@ -95,10 +95,13 @@ void main() {
           {'op': 'features', 'id': 'pos', 'layer': 'pos', 'unit': 'pack'},
           {'op': 'richness', 'id': 'rich'},
           {'op': 'reuse', 'id': 'reuse', 'mode': 'verbatim', 'min_tokens': 4},
+          {'op': 'examples', 'layer': 'morph:Case', 'value': 'Acc', 'limit': 1},
         ],
         'checks': [
           {'id': 'cov_rows', 'table': 'cov', 'rows': 21},
           {'id': 'rich_rows', 'table': 'rich', 'rows': 3},
+          // Two accusatives in t1 and t3, one in t2. Limit the preview across all packs.
+          {'id': 'acc', 'table': 'examples', 'column': 'total_hits', 'equals': 5},
         ],
       };
       final baselineRaw = await researchCommand(lib1, {'recipe': jsonEncode(initialRecipe)});
@@ -125,7 +128,7 @@ void main() {
       });
       expect(step1Res['status'], 'paused');
       expect(step1Res['completed_steps'], 1);
-      expect(step1Res['total_steps'], 4);
+      expect(step1Res['total_steps'], 5);
       final jobId = step1Res['job_id'] as String;
       expect(jobId, startsWith('study-'));
 
@@ -153,8 +156,8 @@ void main() {
       final finalRes = await studyJobCommand(lib3, {'action': 'resume', 'job_id': jobId});
       expect(finalRes['status'], 'completed');
       expect(finalRes['resumed'], isTrue);
-      expect(finalRes['completed_steps'], 4);
-      expect(finalRes['total_steps'], 4);
+      expect(finalRes['completed_steps'], 5);
+      expect(finalRes['total_steps'], 5);
 
       // Verify DH-40 sidecar reuse index was built during the indexing phase!
       final sidecars = await lib3.sidecarStore.listSidecars();
@@ -165,6 +168,10 @@ void main() {
       expect(result['tables'], equals(baseline['tables']));
       expect(result['unmatched_reviews'], equals(baseline['unmatched_reviews']));
       expect(result['check_summary'], equals(baseline['check_summary']));
+      expect(result['check_summary'], {'total': 3, 'passed': 3});
+      final preview = (result['tables'] as Map<String, List<Json>>)['examples']!.single;
+      expect(preview['node'], 'Arma');
+      expect(preview['total_hits'], 5);
       expect(result['recipe'], equals(baseline['recipe']));
 
       // Verify CSV & methods formats also match researchCommand.
