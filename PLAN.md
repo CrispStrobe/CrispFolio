@@ -958,3 +958,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Run Folio's existing bidirectional WordAligner on reciprocal Vulgate, Luther and Elberfelder passages. Export exact occurrence offsets, contiguous target spans and alignment scores. Reject missing, repeated and disjoint targets. Verify Genesis 1.1 and freeze a separate word-link check before viewing predictions.
 - Compare aligned German words and short phrases against full-verse evidence on the same eligible Georges examples. Retain the same-lemma substitution control, report abstentions and avoid treating the aligner's scores as sense probabilities.
 - Test the Dart and Python paths, run both editions locally and publish the measurements. Keep automatic choices behind evidence of reliable accuracy.
+
+### Latin lemma alignment and inspectable Georges evidence
+
+- Compare the existing folded word links with a variant that groups unambiguous WORDS lemmas and German inflection families supported by the edition. Preserve the same training passage sample, thresholds, anchor checks and same-lemma controls. Keep the variant experimental unless accuracy and coverage support adoption.
+- Let the local Georges helper return the winning reviewed sense's supporting examples and their similarity to the occurrence. Identify normalized or expanded model inputs clearly. Keep unreviewed OCR examples out, preserve the current abstention rules and make evidence optional for older clients.
+- Show the evidence on demand with the matching suggestion in CrispFolio. Validate malformed responses, repeated occurrences, the live local helper and the Flutter UI.
