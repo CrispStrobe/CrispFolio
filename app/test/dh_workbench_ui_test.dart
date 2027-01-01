@@ -1188,4 +1188,100 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'STUDY-03: ConsolePage Research Notebook mode adds cells, replays commands, and exports sanitized public Markdown',
+    (tester) async {
+      final tb = PackBuilder(
+        PackInfo(
+          id: 'nb1',
+          title: 'Patristic Treatise',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      tb.passage('1.1');
+      tb.token('Deus', after: ' ');
+      tb.token('gratia', after: '');
+
+      final shelf = await shelfWith([ImportResult(tb)]);
+      final pack = await shelf.open('nb1');
+      await _pumpPage(tester, shelf, ConsolePage(pack: pack));
+
+      await tester.tap(find.byKey(const ValueKey('console-notebook-toggle')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('console-notebook-view')), findsOneWidget);
+
+      await tester.enterText(find.byKey(const ValueKey('notebook-cell-body')), 'PRIVATE_UI_MEMO');
+      await tester.tap(find.byKey(const ValueKey('notebook-add-private-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('[note · private]'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('notebook-replay-btn')));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('nb1'), findsWidgets);
+
+      await tester.tap(find.byKey(const ValueKey('notebook-export-md-btn')));
+      await tester.pumpAndSettle();
+      expect(find.text('Copy Public Bundle'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'STUDY-05: ReusePage Network tab separates evidence channels, shows unmatched bridges & exports CSV/GraphML',
+    (tester) async {
+      final b1 = PackBuilder(
+        PackInfo(
+          id: 'net1',
+          title: 'Source 405',
+          language: 'la',
+          edition: '405',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      b1.passage('1.1');
+      final w1 = ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram'];
+      for (var i = 0; i < w1.length; i++) {
+        b1.token(w1[i], after: i == w1.length - 1 ? '' : ' ');
+      }
+      b1.annotations.add(
+        Annotation(teiStructureType, 0, w1.length, {'tag': 'bibl', 'corresp': 'lost_work:4.2'}),
+      );
+
+      final b2 = PackBuilder(
+        PackInfo(
+          id: 'net2',
+          title: 'Target 1270',
+          language: 'la',
+          edition: '1270',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'test',
+        ),
+      );
+      b2.passage('1.1');
+      final w2 = ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram'];
+      for (var i = 0; i < w2.length; i++) {
+        b2.token(w2[i], after: i == w2.length - 1 ? '' : ' ');
+      }
+
+      final shelf = await shelfWith([ImportResult(b1), ImportResult(b2)]);
+      final pack = await shelf.open('net1');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      await tester.tap(find.byKey(const ValueKey('reuse-network-tab')));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('reuse-network-card')), findsOneWidget);
+      expect(find.textContaining('Unmatched external bridges (1)'), findsOneWidget);
+      expect(find.textContaining('lost_work:4.2'), findsWidgets);
+      expect(find.byKey(const ValueKey('network-copy-csv-btn')), findsOneWidget);
+      expect(find.byKey(const ValueKey('network-copy-graphml-btn')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

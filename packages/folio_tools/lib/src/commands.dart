@@ -30,6 +30,7 @@ import 'alignment_semantics.dart';
 import 'aids.dart';
 import 'analysis.dart';
 import 'cancel.dart';
+import 'script_runner.dart' show FolioScriptSession;
 import 'sidecar_manager.dart';
 import 'study_job_store.dart';
 import 'version.dart';

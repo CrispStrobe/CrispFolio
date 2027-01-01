@@ -75,6 +75,8 @@ class _ReusePageState extends State<ReusePage> {
   final Map<String, ReuseVerdict> _triage = {};
   final Set<String> _expandedDiffs = {};
   final Set<int> _expandedClusterMsa = {};
+  final Set<IntertextEvidenceKind> _netEvidenceKinds = IntertextEvidenceKind.values.toSet();
+  bool _netUncertainOnly = false;
 
   String _matchKey(ReuseMatch m) =>
       '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
@@ -694,10 +696,62 @@ class _ReusePageState extends State<ReusePage> {
                         selected: _viewTab == 2,
                         onSelected: (_) => setState(() => _viewTab = 2),
                       ),
+                      ChoiceChip(
+                        key: const ValueKey('reuse-network-tab'),
+                        label: const Text('Network'),
+                        selected: _viewTab == 3,
+                        onSelected: (_) => setState(() => _viewTab = 3),
+                      ),
                     ],
                   ),
                   const SizedBox(height: 12),
-                  if (_matches.isEmpty)
+                  if (_viewTab == 3)
+                    _IntertextNetworkCard(
+                      network: buildIntertextualityNetwork(
+                        _scannedPacks.values.toList(),
+                        reuseMatches: _matches,
+                        clusters: _clusters,
+                        commonSourceIds: _commonSourceIds,
+                        filter: IntertextFilter(
+                          evidenceKinds: _netEvidenceKinds,
+                          uncertainDirectionOnly: _netUncertainOnly,
+                        ),
+                      ),
+                      activeKinds: _netEvidenceKinds,
+                      uncertainOnly: _netUncertainOnly,
+                      installedIds: _scannedPacks.keys.toSet(),
+                      onToggleKind: (k) => setState(() {
+                        if (_netEvidenceKinds.contains(k)) {
+                          if (_netEvidenceKinds.length > 1) _netEvidenceKinds.remove(k);
+                        } else {
+                          _netEvidenceKinds.add(k);
+                        }
+                      }),
+                      onToggleUncertain: (v) => setState(() => _netUncertainOnly = v),
+                      onCopyCsv: (csv) {
+                        unawaited(Clipboard.setData(ClipboardData(text: csv)));
+                        shelf.notices.say('Copied filtered intertextuality network CSV');
+                      },
+                      onCopyGraphMl: (xml) {
+                        unawaited(Clipboard.setData(ClipboardData(text: xml)));
+                        shelf.notices.say('Copied filtered intertextuality network GraphML');
+                      },
+                      onOpenAligned: (edge) => unawaited(
+                        Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => ReaderPage(
+                              id: edge.sourceId,
+                              ref: edge.sourceRef.isEmpty ? null : edge.sourceRef,
+                              compared: _scannedPacks.containsKey(edge.targetId)
+                                  ? [edge.targetId]
+                                  : const [],
+                              parallelRef: edge.targetRef.isEmpty ? null : edge.targetRef,
+                            ),
+                          ),
+                        ),
+                      ),
+                    )
+                  else if (_matches.isEmpty)
                     Message(
                       (_mode == ReuseMode.paraphrase && _semanticPacksIndexed < 2)
                           ? 'Prepare semantic meaning indexes for at least two selected texts (Search by meaning) to detect paraphrases.'
@@ -1827,6 +1881,168 @@ class _AdjudicateDialogState extends State<_AdjudicateDialog> {
       actions: [
         TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
       ],
+    );
+  }
+}
+
+class _IntertextNetworkCard extends StatelessWidget {
+  const _IntertextNetworkCard({
+    required this.network,
+    required this.activeKinds,
+    required this.uncertainOnly,
+    required this.installedIds,
+    required this.onToggleKind,
+    required this.onToggleUncertain,
+    required this.onCopyCsv,
+    required this.onCopyGraphMl,
+    required this.onOpenAligned,
+  });
+
+  final IntertextualityNetwork network;
+  final Set<IntertextEvidenceKind> activeKinds;
+  final bool uncertainOnly;
+  final Set<String> installedIds;
+  final ValueChanged<IntertextEvidenceKind> onToggleKind;
+  final ValueChanged<bool> onToggleUncertain;
+  final ValueChanged<String> onCopyCsv;
+  final ValueChanged<String> onCopyGraphMl;
+  final ValueChanged<IntertextNetworkEdge> onOpenAligned;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Card(
+      key: const ValueKey('reuse-network-card'),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text(
+                  'Intertextuality Network (${network.nodes.length} nodes · '
+                  '${network.edges.length} edges · ${network.unmatchedBridges.length} unmatched)',
+                  style: theme.textTheme.titleSmall,
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('network-copy-csv-btn'),
+                  icon: const Icon(Icons.table_chart_outlined, size: 16),
+                  label: const Text('Copy Network CSV'),
+                  onPressed: () => onCopyCsv(network.toCsv()),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('network-copy-graphml-btn'),
+                  icon: const Icon(Icons.hub_outlined, size: 16),
+                  label: const Text('Copy Network GraphML'),
+                  onPressed: () => onCopyGraphMl(network.toGraphMl()),
+                ),
+              ],
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              children: [
+                for (final k in IntertextEvidenceKind.values)
+                  FilterChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text('${k.name} (${network.evidenceCounts[k] ?? 0})'),
+                    selected: activeKinds.contains(k),
+                    onSelected: (_) => onToggleKind(k),
+                  ),
+                FilterChip(
+                  visualDensity: VisualDensity.compact,
+                  label: const Text('Uncertain direction'),
+                  selected: uncertainOnly,
+                  onSelected: onToggleUncertain,
+                ),
+              ],
+            ),
+            const SizedBox(height: 10),
+            if (network.edges.isEmpty)
+              Text(
+                'No intertextual edges match the active evidence filter.',
+                style: theme.textTheme.bodySmall,
+              )
+            else
+              for (final e in network.edges.take(30))
+                Container(
+                  margin: const EdgeInsets.only(bottom: 8),
+                  padding: const EdgeInsets.all(10),
+                  decoration: BoxDecoration(
+                    color: colors.surfaceContainerLow,
+                    borderRadius: const BorderRadius.all(Radius.circular(8)),
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      Wrap(
+                        spacing: 6,
+                        runSpacing: 4,
+                        crossAxisAlignment: WrapCrossAlignment.center,
+                        children: [
+                          _Badge(
+                            label: '${e.evidenceKind.name}:${e.subtype}',
+                            color: colors.primary,
+                          ),
+                          _Badge(
+                            label: e.directionStatus.name,
+                            color: e.isUncertainDirection ? colors.tertiary : colors.secondary,
+                          ),
+                          if (e.competingCommonSources.isNotEmpty)
+                            _Badge(
+                              label: 'common: ${e.competingCommonSources.join(', ')}',
+                              color: colors.error,
+                            ),
+                          if (installedIds.contains(e.sourceId))
+                            TextButton.icon(
+                              onPressed: () => onOpenAligned(e),
+                              icon: const Icon(Icons.compare_arrows, size: 15),
+                              label: const Text('Open aligned'),
+                            ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        '${e.sourceId}${e.sourceRef.isNotEmpty ? ' ${e.sourceRef}' : ''}'
+                        '${e.sourceYear != null ? ' [${e.sourceYear}]' : ''} → '
+                        '${e.targetId}${e.targetRef.isNotEmpty ? ' ${e.targetRef}' : ''}'
+                        '${e.targetYear != null ? ' [${e.targetYear}]' : ''}',
+                        style: theme.textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.w600),
+                      ),
+                      if (e.sourceSnippet.isNotEmpty)
+                        Text(
+                          e.sourceSnippet,
+                          maxLines: 2,
+                          overflow: TextOverflow.ellipsis,
+                          style: theme.textTheme.bodySmall,
+                        ),
+                    ],
+                  ),
+                ),
+            if (network.unmatchedBridges.isNotEmpty) ...[
+              const Divider(height: 18),
+              Text(
+                'Unmatched external bridges (${network.unmatchedBridges.length})',
+                style: theme.textTheme.labelMedium?.copyWith(color: colors.tertiary),
+              ),
+              for (final u in network.unmatchedBridges.take(8))
+                Padding(
+                  padding: const EdgeInsets.only(top: 3),
+                  child: Text(
+                    '• ${u.sourceId} ${u.sourceRef} → ${u.citedTarget} (${u.reason})',
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ),
+            ],
+          ],
+        ),
+      ),
     );
   }
 }
