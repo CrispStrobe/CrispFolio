@@ -491,5 +491,39 @@ void main() {
         expect(text2d, contains('WayX'));
       },
     );
+
+    test('inspect_node supports --ref lookup and traverse_graph supports next/prev', () async {
+      final byRef = await _rpc(server, 'tools/call', {
+        'name': 'inspect_node',
+        'arguments': {'text': 'bhsa-demo', 'ref': 'GEN.1.1', 'type': 'clause'},
+      });
+      final refBody = (byRef['result']! as Json)['structuredContent']! as Json;
+      expect(refBody['passages'], ['GEN.1.1']);
+      final refNodes = (refBody['nodes']! as List).cast<Json>();
+      expect(refNodes, isNotEmpty);
+      expect(refNodes.first['type'], 'clause');
+
+      final slot0 = await _rpc(server, 'tools/call', {
+        'name': 'inspect_node',
+        'arguments': {'text': 'bhsa-demo', 'node': 0},
+      });
+      final slot0Node = ((slot0['result']! as Json)['structuredContent']! as Json)['node']! as Json;
+      expect(slot0Node['prev'], isNull);
+      expect(slot0Node['next'], 1);
+
+      final nextRes = await _rpc(server, 'tools/call', {
+        'name': 'traverse_graph',
+        'arguments': {'text': 'bhsa-demo', 'node': 0, 'relation': 'next', 'limit': 2},
+      });
+      final nextBody = (nextRes['result']! as Json)['structuredContent']! as Json;
+      expect(((nextBody['nodes']! as List).cast<Json>()).map((n) => n['id']), [1, 2]);
+
+      final prevRes = await _rpc(server, 'tools/call', {
+        'name': 'traverse_graph',
+        'arguments': {'text': 'bhsa-demo', 'node': 3, 'relation': 'prev', 'limit': 2},
+      });
+      final prevBody = (prevRes['result']! as Json)['structuredContent']! as Json;
+      expect(((prevBody['nodes']! as List).cast<Json>()).map((n) => n['id']), [2, 1]);
+    });
   });
 }

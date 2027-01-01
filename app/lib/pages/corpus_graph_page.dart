@@ -564,6 +564,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   }
 
   Widget _buildNodeInspector(BuildContext context, int node) {
+    final type = _graph.nodeType(node);
+    final prevNode = _graph.prevNodes(node, limit: 1).firstOrNull;
+    final nextNode = _graph.nextNodes(node, limit: 1).firstOrNull;
     final features = _graph.nodeFeaturesOf(node);
     final up = _graph.levUp(node).take(12).toList();
     final down = _graph.levDown(node).take(12).toList();
@@ -576,11 +579,33 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(
-              'Node #$node · ${_graph.nodeType(node)} '
-              '(slots ${_graph.firstSlot(node)}..${_graph.lastSlot(node)}'
-              '${_graph.isDiscontinuous(node) ? ', discontinuous' : ''})',
-              style: Theme.of(context).textTheme.titleSmall,
+            Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    'Node #$node · $type '
+                    '(slots ${_graph.firstSlot(node)}..${_graph.lastSlot(node)}'
+                    '${_graph.isDiscontinuous(node) ? ', discontinuous' : ''})',
+                    style: Theme.of(context).textTheme.titleSmall,
+                  ),
+                ),
+                IconButton(
+                  tooltip: 'Previous $type',
+                  icon: const Icon(Icons.chevron_left),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: prevNode == null
+                      ? null
+                      : () => setState(() => _inspectedNode = prevNode),
+                ),
+                IconButton(
+                  tooltip: 'Next $type',
+                  icon: const Icon(Icons.chevron_right),
+                  visualDensity: VisualDensity.compact,
+                  onPressed: nextNode == null
+                      ? null
+                      : () => setState(() => _inspectedNode = nextNode),
+                ),
+              ],
             ),
             const SizedBox(height: 4),
             SelectableText(_graph.textOf(node)),

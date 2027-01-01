@@ -140,14 +140,19 @@ folio graph-search all 'clause
 folio graph-search scope:greek-nt 'clause <> verse' --count_only=yes
 ```
 
-**Inspect a single node and walk its graph neighborhood:**
+**Inspect a passage or single node and walk its graph neighborhood:**
 
 ```sh
-# Show span, text, all features, edges in/out, and enclosing/embedded nodes
+# List all clause nodes covering a passage reference (no node ID needed)
+folio node n1904 --ref="JHN 1:1" --type=clause
+
+# Show span, text, all features, edges in/out, prev/next siblings, and enclosing/embedded nodes
 folio node n1904 142
 
-# Walk upward (levUp), downward (levDown), overlapping, crossing, or along any named edge
+# Walk upward (levUp), downward (levDown), sequential siblings (next/prev), crossing, or edges
 folio traverse n1904 142 levUp --type=clause
+folio traverse n1904 142 next --limit=3
+folio traverse n1904 142 prev --type=verse --limit=2
 folio traverse n1904 142 parent --direction=out
 folio traverse n1904 142 crossing --type=verse
 ```
@@ -519,20 +524,24 @@ folio graph-search <text|ids|all|scope:...> <query> [options]
 | `--format` | `text` \| `tsv` \| `json` | `text` | Output format (`tsv` includes `# edition=… licence=…` header) |
 
 #### `folio node` *(MCP: `inspect_node`)*
-Inspects one node by zero-based ID: type, slot range, discontinuity flag, surface text, all features, incoming/outgoing edges, and enclosing/embedded contexts.
+Inspects one node by zero-based ID (type, slot range, discontinuity flag, surface text, all features, incoming/outgoing edges, `prev`/`next` sibling IDs, and enclosing/embedded contexts)—or lists all graph nodes covering a passage reference via `--ref`.
 
 ```sh
 folio node <text> <node-id> [--context=yes|no]
+folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50]
 ```
 
 | Parameter | Type | Default | Description |
 | --- | --- | --- | --- |
 | `text` *(required)* | string | — | Installed edition ID |
-| `node` *(required)* | integer | — | Zero-based node ID |
-| `--context` | `yes` \| `no` | `yes` | Include `levUp` and `levDown` node summaries |
+| `node` | integer | — | Zero-based node ID *(required unless `--ref` is given)* |
+| `--ref` | string | — | Passage or section reference (e.g. `GEN.1.1`, `JHN 1:1`) to list covering nodes |
+| `--type` | string | *(all types)* | Filter returned nodes by node type when using `--ref` |
+| `--limit` | integer (1–500) | `50` | Maximum nodes returned when using `--ref` |
+| `--context` | `yes` \| `no` | `yes` | Include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
 
 #### `folio traverse` *(MCP: `traverse_graph`)*
-Walks structural or edge relationships from a starting node.
+Walks structural, sequential sibling (`next`/`prev`), or edge relationships from a starting node.
 
 ```sh
 folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50]
@@ -542,9 +551,9 @@ folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-ty
 | --- | --- | --- | --- |
 | `text` *(required)* | string | — | Installed edition ID |
 | `node` *(required)* | integer | — | Zero-based starting node ID |
-| `relation` *(required)* | string | — | `levUp`, `levDown`, `overlapping`, `crossing`, or any edge feature name |
+| `relation` *(required)* | string | — | `levUp`, `levDown`, `overlapping`, `crossing`, `next`, `prev`, or any edge feature name |
 | `--direction` | `out` \| `in` | `out` | Direction when `relation` is an edge feature |
-| `--type` | string | *(all types)* | Filter returned nodes by node type |
+| `--type` | string | *(all types)* | Filter returned nodes by node type (defaults to same type for `next`/`prev`) |
 | `--limit` | integer (1–500) | `50` | Maximum related nodes to return |
 
 #### `folio graph-aggregate` *(MCP: `aggregate_graph`)*
@@ -584,6 +593,10 @@ final graph = CorpusGraph.of(pack, overlays: [overlay]);
 final profile = CorpusProfile.of(pack, overlays: [overlay]);
 print(profile.toMarkdown());
 
+// Look up graph nodes covering a passage reference and walk siblings
+final clauses = graph.nodesAtRef('GEN.1.1', type: 'clause');
+final nextClauses = clauses.isEmpty ? const <int>[] : graph.nextNodes(clauses.first, limit: 3);
+
 // Parse, validate, execute, and aggregate a structural query
 final query = GraphQuery.parse('''
 v:verse
@@ -611,7 +624,7 @@ final table = query.aggregate(
 
 | Class | Role |
 | --- | --- |
-| `CorpusGraph` | Read-only graph interface (`nodeType`, `slotsOf`, `firstSlot`, `lastSlot`, `isDiscontinuous`, `featureValue`, `featureValueCounts`, `levUp`, `levDown`, `overlapping`, `crossesBoundary`, `edgesOut`, `edgesIn`, `passageRefOf`, `textOf`) |
+| `CorpusGraph` | Read-only graph interface (`nodeType`, `slotsOf`, `firstSlot`, `lastSlot`, `isDiscontinuous`, `featureValue`, `featureValueCounts`, `levUp`, `levDown`, `overlapping`, `crossesBoundary`, `nextNodes`, `prevNodes`, `nodesAtSlotRange`, `nodesAtRef`, `edgesOut`, `edgesIn`, `passageRefOf`, `textOf`) |
 | `CorpusGraphBuilder` | Builds native `FOLIO1` `graph.*` sections (`addContiguousNode`, `addDiscontinuousNode`, `setNodeFeature`, `setIntNodeFeature`, `addEdge`, `writeTo`) |
 | `GraphOverlay` / `GraphOverlayBuilder` | Opens and builds standalone `FOLIOL1` `.folio-layer` overlay files anchored to a base edition |
 | `GraphQuery` / `GraphMatch` / `GraphAggregation` | Parses, validates, plans, counts, streams, and aggregates structural queries |

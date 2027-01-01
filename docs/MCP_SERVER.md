@@ -143,24 +143,27 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
 ```
 
 ### `inspect_node`
-Returns full details for a single zero-based node ID: type, passage reference, slot span, discontinuity flag, surface text, all features, incoming and outgoing edges, and enclosing (`levUp`) / embedded (`levDown`) contexts.
+Returns full details for a single zero-based node ID (including `prev`/`next` sibling IDs, edges, and `levUp`/`levDown` contexts)—or, when `ref` is supplied instead of `node`, lists all graph nodes covering that passage or section reference.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `text` | string | yes | — | Installed edition ID |
-| `node` | integer | yes | — | Zero-based node ID |
-| `context` | string | no | `"yes"` | `"yes"` to include `levUp` and `levDown` node summaries |
+| `node` | integer | no* | — | Zero-based node ID *(required unless `ref` is given)* |
+| `ref` | string | no* | — | Passage or section reference (e.g. `"GEN.1.1"`, `"JHN 1:1"`) to list covering graph nodes |
+| `type` | string | no | *(all)* | Optional node-type filter when inspecting by `ref` |
+| `limit` | integer | no | `50` | Maximum nodes to return when inspecting by `ref` (1–500) |
+| `context` | string | no | `"yes"` | `"yes"` to include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
 
 ### `traverse_graph`
-Walks topological neighborhoods or named edges from a starting node.
+Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named edges from a starting node.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `text` | string | yes | — | Installed edition ID |
 | `node` | integer | yes | — | Zero-based starting node ID |
-| `relation` | string | yes | `"levUp"`, `"levDown"`, `"overlapping"`, `"crossing"`, or any edge feature name |
+| `relation` | string | yes | `"levUp"`, `"levDown"`, `"overlapping"`, `"crossing"`, `"next"`, `"prev"`, or any edge feature name |
 | `direction` | string | no | `"out"` | `"out"` or `"in"` (applies to edge features) |
-| `type` | string | no | *(all)* | Optional target node-type filter |
+| `type` | string | no | *(all)* | Optional target node-type filter (defaults to same type for `next`/`prev`) |
 | `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
 
 ### `aggregate_graph`
