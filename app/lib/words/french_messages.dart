@@ -13,23 +13,31 @@ const frenchMessages = {
   "Invalid Autenrieth entry: {0}": "Entrée Autenrieth invalide: {0}",
   "Invalid Autenrieth dictionary": "Dictionnaire Autenrieth invalide",
   "Unknown witness OCR job schema": "Schéma inconnu pour la tâche OCR du témoin",
-  "Expected unique pages in increasing scan order": "Pages uniques attendues dans l’ordre des scans",
+  "Expected unique pages in increasing scan order":
+      "Pages uniques attendues dans l’ordre des scans",
   "The witness OCR job has no pages": "La tâche OCR du témoin ne contient aucune page",
-  "Run this witness OCR job before importing it": "Exécuter la tâche OCR du témoin avant l’importation",
+  "Run this witness OCR job before importing it":
+      "Exécuter la tâche OCR du témoin avant l’importation",
   "Witness OCR XML checksum failed": "Somme de contrôle du XML OCR incorrecte",
-  "Expected ALTO or PAGE XML in witness OCR result": "Résultat OCR au format XML ALTO ou PAGE attendu",
-  "Witness OCR artifact page count differs from the job": "Le nombre de pages du résultat OCR diffère de la tâche",
-  "Unexpected, duplicate or out-of-order OCR page": "Page OCR inattendue, en double ou dans le désordre",
+  "Expected ALTO or PAGE XML in witness OCR result":
+      "Résultat OCR au format XML ALTO ou PAGE attendu",
+  "Witness OCR artifact page count differs from the job":
+      "Le nombre de pages du résultat OCR diffère de la tâche",
+  "Unexpected, duplicate or out-of-order OCR page":
+      "Page OCR inattendue, en double ou dans le désordre",
   "Witness OCR completed {0} of {1} pages": "OCR terminée pour {0} pages sur {1}",
   "Expected an object for {0}": "Objet attendu pour {0}",
   "Expected a list for {0}": "Liste attendue pour {0}",
   "Missing {0} in witness OCR job": "{0} manque dans la tâche OCR du témoin",
   "Expected a public HTTP URL for {0}": "URL HTTP publique attendue pour {0}",
   "Invalid {0} in witness OCR job": "Valeur incorrecte pour {0} dans la tâche OCR",
-  "The OCR worker returned a result for a different job": "Le résultat OCR concerne une autre tâche",
-  "This layer is unavailable in this edition of the app.": "Cette couche est indisponible dans cette version de l’application.",
+  "The OCR worker returned a result for a different job":
+      "Le résultat OCR concerne une autre tâche",
+  "This layer is unavailable in this edition of the app.":
+      "Cette couche est indisponible dans cette version de l’application.",
   "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther from Project Gutenberg, plus 4518 early modern English theology and philosophy works from EEBO-TCP": "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman et Luther du Projet Gutenberg et 4 518 ouvrages anglais de théologie et de philosophie de la première modernité issus d’EEBO-TCP",
-  "Greek and Roman history and literature in English": "Histoire et littérature grecques et romaines en anglais",
+  "Greek and Roman history and literature in English":
+      "Histoire et littérature grecques et romaines en anglais",
   "Public-domain English translations of Greek, Roman, late-antique and early medieval history, literature, philosophy, medicine and theology from Project Gutenberg": "Traductions anglaises du domaine public issues du Projet Gutenberg, en histoire, littérature, philosophie, médecine et théologie de la Grèce, de Rome, de l’Antiquité tardive et du haut Moyen Âge",
   "World literature in English": "Littérature mondiale en anglais",
   "Public-domain English translations of medieval and world classics, epics, romances and travel literature from Project Gutenberg": "Traductions anglaises du domaine public issues du Projet Gutenberg, classiques médiévaux et mondiaux, épopées, romans et récits de voyage",

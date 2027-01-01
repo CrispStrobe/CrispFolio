@@ -241,13 +241,19 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       ],
     ),
     (info, fetch) async {
-      final bytes = await fetch.bytes(raw('PerseusDL/lexica/${info.revision}/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml'));
-      if (bytes.length != 14537285 || sha256.convert(bytes).toString() !=
-          'f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e') {
+      final bytes = await fetch.bytes(
+        raw(
+          'PerseusDL/lexica/${info.revision}/CTS_XML_TEI/perseus/pdllex/lat/viaf2845558/viaf001/viaf2845558.viaf001.xml',
+        ),
+      );
+      if (bytes.length != 14537285 ||
+          sha256.convert(bytes).toString() !=
+              'f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e') {
         throw FormatException('Dictionary verification failed: ${info.id}');
       }
       final result = importElementaryLewis(utf8.decode(bytes), info);
-      if (result.pack.passageCount != 17582) throw FormatException('Incomplete dictionary: ${info.id}');
+      if (result.pack.passageCount != 17582)
+        throw FormatException('Incomplete dictionary: ${info.id}');
       return result;
     },
     alsoMade: true,

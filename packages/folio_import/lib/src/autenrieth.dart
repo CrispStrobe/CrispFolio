@@ -40,16 +40,9 @@ ImportResult importAutenrieth(String source, PackInfo info) {
     final short = first.length > 240 ? '${first.substring(0, 240)}…' : first;
     pack.passage(head.replaceAll(' ', '_'));
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
-        'text': head,
-        'gloss': short,
-      }),
+      Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head, 'gloss': short}),
     );
-    pack.token(
-      head,
-      after: '\n',
-      layers: {'lemma': head, 'gloss': short},
-    );
+    pack.token(head, after: '\n', layers: {'lemma': head, 'gloss': short});
     for (final m in _words.allMatches(body)) {
       pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
     }

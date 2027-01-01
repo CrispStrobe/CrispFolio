@@ -105,9 +105,8 @@ class _ImportPageState extends State<ImportPage> {
       );
       return;
     }
-    final files = unzipped([
-      for (final f in picked) (name: f.name, bytes: await f.readAsBytes()),
-    ]).toList();
+    final files = unzipped([for (final f in picked) (name: f.name, bytes: await f.readAsBytes())])
+        .toList();
     if (!mounted) return;
     setState(() {
       _files = files;
@@ -346,9 +345,9 @@ class _ImportPageState extends State<ImportPage> {
           Align(
             alignment: AlignmentDirectional.centerStart,
             child: TextButton.icon(
-              onPressed: () => Navigator.of(
-                context,
-              ).push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
+              onPressed: () =>
+                  Navigator.of(context)
+                      .push(MaterialPageRoute<void>(builder: (_) => const BatchOcrPage())),
               icon: const Icon(Icons.document_scanner_outlined),
               label: Text(tr('Batch OCR · PDF, DjVu, TIFF, PNG, JPEG, WebP')),
             ),

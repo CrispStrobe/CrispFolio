@@ -23,36 +23,59 @@ const frenchTitles = {
   "FreeDict+WikDict 2026.12.07 · 11,906 headwords": "FreeDict+WikDict 2026.12.07 · 11 906 entrées",
   "English–Latin FreeDict Dictionary": "Dictionnaire FreeDict anglais–latin",
   "FreeDict 0.1.2 · 3,026 headwords": "FreeDict 0.1.2 · 3 026 entrées",
-  "Fürst Hebrew and Chaldee Lexicon (1867) · English": "Fürst, Lexique hébreu et chaldéen (1867) · anglais",
-  "London 1867 · RBT full-text transcription, 12,293 entries": "Londres 1867 · transcription intégrale RBT, 12 293 entrées",
-  "Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)": "Lexique hébreu–anglais de Brown-Driver-Briggs (intégral)",
-  "Oxford 1906 · unabridged transcription, 10,022 entries": "Oxford 1906 · transcription intégrale, 10 022 entrées",
-  "Gesenius–Buhl 1915 German–Hebrew and Aramaic Index": "Gesenius–Buhl 1915, index allemand–hébreu et araméen",
-  "Gesenius–Buhl 17th ed. 1915 · RBT reverse index, 7,071 entries": "Gesenius–Buhl, 17ᵉ éd. 1915 · index inversé RBT, 7 071 entrées",
-  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)": "Gesenius–Tregelles, lexique hébreu et chaldéen (1857, intégral)",
-  "1857 · yesudas/bible-dictionary-app transcription, 8,641 entries": "1857 · transcription yesudas/bible-dictionary-app, 8 641 entrées",
-  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)": "Gesenius–Tregelles, lexique hébreu et chaldéen (1857, extraits)",
-  "1857 · RBT short extracts, needs_review, 7,506 entries": "1857 · courts extraits RBT, à vérifier, 7 506 entrées",
-  "Gesenius–Buhl Hebrew and Aramaic Dictionary · German": "Gesenius–Buhl, dictionnaire hébreu et araméen · allemand",
-  "17th ed., Leipzig 1915 · RBT transcription, 10,237 entries": "17ᵉ éd., Leipzig 1915 · transcription RBT, 10 237 entrées",
-  "Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)": "Gesenius–Buhl, dictionnaire hébreu et araméen · anglais (traduction IA)",
-  "17th ed., Leipzig 1915 · RBT English AI translation, 10,237 entries": "17ᵉ éd., Leipzig 1915 · traduction anglaise par IA de RBT, 10 237 entrées",
+  "Fürst Hebrew and Chaldee Lexicon (1867) · English":
+      "Fürst, Lexique hébreu et chaldéen (1867) · anglais",
+  "London 1867 · RBT full-text transcription, 12,293 entries":
+      "Londres 1867 · transcription intégrale RBT, 12 293 entrées",
+  "Brown-Driver-Briggs Hebrew and English Lexicon (unabridged)":
+      "Lexique hébreu–anglais de Brown-Driver-Briggs (intégral)",
+  "Oxford 1906 · unabridged transcription, 10,022 entries":
+      "Oxford 1906 · transcription intégrale, 10 022 entrées",
+  "Gesenius–Buhl 1915 German–Hebrew and Aramaic Index":
+      "Gesenius–Buhl 1915, index allemand–hébreu et araméen",
+  "Gesenius–Buhl 17th ed. 1915 · RBT reverse index, 7,071 entries":
+      "Gesenius–Buhl, 17ᵉ éd. 1915 · index inversé RBT, 7 071 entrées",
+  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, full)":
+      "Gesenius–Tregelles, lexique hébreu et chaldéen (1857, intégral)",
+  "1857 · yesudas/bible-dictionary-app transcription, 8,641 entries":
+      "1857 · transcription yesudas/bible-dictionary-app, 8 641 entrées",
+  "Gesenius–Tregelles Hebrew and Chaldee Lexicon (1857, extracts)":
+      "Gesenius–Tregelles, lexique hébreu et chaldéen (1857, extraits)",
+  "1857 · RBT short extracts, needs_review, 7,506 entries":
+      "1857 · courts extraits RBT, à vérifier, 7 506 entrées",
+  "Gesenius–Buhl Hebrew and Aramaic Dictionary · German":
+      "Gesenius–Buhl, dictionnaire hébreu et araméen · allemand",
+  "17th ed., Leipzig 1915 · RBT transcription, 10,237 entries":
+      "17ᵉ éd., Leipzig 1915 · transcription RBT, 10 237 entrées",
+  "Gesenius–Buhl Hebrew and Aramaic Dictionary · English (AI translation)":
+      "Gesenius–Buhl, dictionnaire hébreu et araméen · anglais (traduction IA)",
+  "17th ed., Leipzig 1915 · RBT English AI translation, 10,237 entries":
+      "17ᵉ éd., Leipzig 1915 · traduction anglaise par IA de RBT, 10 237 entrées",
   "Strong’s Greek Dictionary": "Dictionnaire grec de Strong",
-  "Strong’s Exhaustive Concordance, 1890 · Open Scriptures XML 1.4": "Concordance exhaustive de Strong, 1890 · Open Scriptures XML 1.4",
-  "Ingerslev Latin–German School Dictionary (OCR, needs review)": "Ingerslev, dictionnaire scolaire latin–allemand (OCR, à vérifier)",
-  "Braunschweig 1853 · ETH OCR, 21,169 candidate entries": "Brunswick 1853 · OCR ETH, 21 169 entrées possibles",
+  "Strong’s Exhaustive Concordance, 1890 · Open Scriptures XML 1.4":
+      "Concordance exhaustive de Strong, 1890 · Open Scriptures XML 1.4",
+  "Ingerslev Latin–German School Dictionary (OCR, needs review)":
+      "Ingerslev, dictionnaire scolaire latin–allemand (OCR, à vérifier)",
+  "Braunschweig 1853 · ETH OCR, 21,169 candidate entries":
+      "Brunswick 1853 · OCR ETH, 21 169 entrées possibles",
   "Döderlein’s Hand-book of Latin Synonymes": "Manuel de synonymie latine de Döderlein",
   "Andover 1875 · Project Gutenberg #33197": "Andover 1875 · Projet Gutenberg nº 33197",
   "Döderlein, Manuel de synonymie latine (1865)": "Döderlein, Manuel de synonymie latine (1865)",
-  "Paris 1865 · Project Gutenberg #73700 · 3,311 entries": "Paris 1865 · Projet Gutenberg nº 73700, 3 311 entrées",
+  "Paris 1865 · Project Gutenberg #73700 · 3,311 entries":
+      "Paris 1865 · Projet Gutenberg nº 73700, 3 311 entrées",
   "Latin WordNet 2.0 (Latin–English glosses)": "Latin WordNet 2.0 (gloses latin–anglais)",
   "Latin WordNet 2.0 CSV export · 36,294 lemmas": "Export CSV Latin WordNet 2.0 · 36 294 lemmes",
-  "Horae Latinae: Studies in Synonyms and Syntax (OCR, needs review)": "Horae Latinae, études des synonymes et de la syntaxe (OCR, à vérifier)",
-  "London/New York 1901 · OCR, 462 English-headword articles": "Londres/New York 1901 · OCR, 462 articles à vedette anglaise",
-  "ILC4CLARIN pilot · final hamza, sīn, wāw and yāʾ": "Pilote ILC4CLARIN · hamza, sīn, wāw et yāʾ en finale",
-  "Dehkhoda Persian–English Lexicon (AI-assisted)": "Dehkhoda, lexique persan–anglais (assisté par IA)",
+  "Horae Latinae: Studies in Synonyms and Syntax (OCR, needs review)":
+      "Horae Latinae, études des synonymes et de la syntaxe (OCR, à vérifier)",
+  "London/New York 1901 · OCR, 462 English-headword articles":
+      "Londres/New York 1901 · OCR, 462 articles à vedette anglaise",
+  "ILC4CLARIN pilot · final hamza, sīn, wāw and yāʾ":
+      "Pilote ILC4CLARIN · hamza, sīn, wāw et yāʾ en finale",
+  "Dehkhoda Persian–English Lexicon (AI-assisted)":
+      "Dehkhoda, lexique persan–anglais (assisté par IA)",
   "Maani/Dehkhoda-Lexicon 2025 · 19,895 entries": "Maani/Dehkhoda-Lexicon 2025 · 19 895 entrées",
-  "Wiktionary: Egyptian, with English definitions": "Wiktionnaire, égyptien avec définitions anglaises",
+  "Wiktionary: Egyptian, with English definitions":
+      "Wiktionnaire, égyptien avec définitions anglaises",
   if (!storeBuild)
     "Salamis in Easy Attic Greek (readings only)":
         "Salamine en attique facile (textes de lecture uniquement)",
@@ -477,32 +500,50 @@ const frenchTitles = {
   'Wiktionary: Turkish, with English definitions': 'Wiktionnaire : turc, définitions anglaises',
   'Wiktionary: Turkish, with German definitions': 'Wiktionnaire : turc, définitions allemandes',
   'Wiktionary: Arabic, with German definitions': 'Wiktionnaire : arabe, définitions allemandes',
-  'Wiktionary: Sanskrit, with English definitions': 'Wiktionnaire : sanskrit, définitions anglaises',
+  'Wiktionary: Sanskrit, with English definitions':
+      'Wiktionnaire : sanskrit, définitions anglaises',
   'Wiktionary: Middle English, with English definitions':
       'Wiktionnaire : moyen anglais, définitions anglaises',
   'Wiktionary: Middle Dutch, with English definitions':
       'Wiktionnaire : moyen néerlandais, définitions anglaises',
-  'Wiktionary: Greek, with German definitions': 'Wiktionnaire : grec moderne, définitions allemandes',
+  'Wiktionary: Greek, with German definitions':
+      'Wiktionnaire : grec moderne, définitions allemandes',
   'Wiktionary: Greek, with English definitions': 'Wiktionnaire : grec, définitions anglaises',
   'Wiktionary: Pali, with English definitions': 'Wiktionnaire : pāli, définitions anglaises',
   'Wiktionary: Gothic, with English definitions': 'Wiktionnaire : gotique, définitions anglaises',
-  'Wiktionary: Old Norse, with English definitions': 'Wiktionnaire : vieux norrois, définitions anglaises',
-  'Wiktionary: Old French, with English definitions': 'Wiktionnaire : ancien français, définitions anglaises',
-  'Wiktionary: Middle French, with English definitions': 'Wiktionnaire : moyen français, définitions anglaises',
-  'Wiktionary: Akkadian, with English definitions': 'Wiktionnaire : akkadien, définitions anglaises',
-  'Wiktionary: Sumerian, with English definitions': 'Wiktionnaire : sumérien, définitions anglaises',
-  'Wiktionary: Ugaritic, with English definitions': 'Wiktionnaire : ougaritique, définitions anglaises',
-  'Wiktionary: Old English, with English definitions': 'Wiktionnaire : vieil anglais, définitions anglaises',
-  'Wiktionary: Old Persian, with English definitions': 'Wiktionnaire : vieux perse, définitions anglaises',
+  'Wiktionary: Old Norse, with English definitions':
+      'Wiktionnaire : vieux norrois, définitions anglaises',
+  'Wiktionary: Old French, with English definitions':
+      'Wiktionnaire : ancien français, définitions anglaises',
+  'Wiktionary: Middle French, with English definitions':
+      'Wiktionnaire : moyen français, définitions anglaises',
+  'Wiktionary: Akkadian, with English definitions':
+      'Wiktionnaire : akkadien, définitions anglaises',
+  'Wiktionary: Sumerian, with English definitions':
+      'Wiktionnaire : sumérien, définitions anglaises',
+  'Wiktionary: Ugaritic, with English definitions':
+      'Wiktionnaire : ougaritique, définitions anglaises',
+  'Wiktionary: Old English, with English definitions':
+      'Wiktionnaire : vieil anglais, définitions anglaises',
+  'Wiktionary: Old Persian, with English definitions':
+      'Wiktionnaire : vieux perse, définitions anglaises',
   'Wiktionary: Hittite, with English definitions': 'Wiktionnaire : hittite, définitions anglaises',
-  'Wiktionary: Old Irish, with English definitions': 'Wiktionnaire : vieil irlandais, définitions anglaises',
-  'Wiktionary: Old Saxon, with English definitions': 'Wiktionnaire : vieux saxon, définitions anglaises',
-  'Wiktionary: Old Church Slavonic, with English definitions': 'Wiktionnaire : vieux slave, définitions anglaises',
-  'Wiktionary: Old East Slavic, with English definitions': 'Wiktionnaire : vieux slave oriental, définitions anglaises',
-  'Wiktionary: Old Occitan, with English definitions': 'Wiktionnaire : ancien occitan, définitions anglaises',
-  'Wiktionary: Middle Irish, with English definitions': 'Wiktionnaire : moyen irlandais, définitions anglaises',
-  'Wiktionary: Middle Welsh, with English definitions': 'Wiktionnaire : moyen gallois, définitions anglaises',
-  'Wiktionary: Classical Nahuatl, with English definitions': 'Wiktionnaire : nahuatl classique, définitions anglaises',
+  'Wiktionary: Old Irish, with English definitions':
+      'Wiktionnaire : vieil irlandais, définitions anglaises',
+  'Wiktionary: Old Saxon, with English definitions':
+      'Wiktionnaire : vieux saxon, définitions anglaises',
+  'Wiktionary: Old Church Slavonic, with English definitions':
+      'Wiktionnaire : vieux slave, définitions anglaises',
+  'Wiktionary: Old East Slavic, with English definitions':
+      'Wiktionnaire : vieux slave oriental, définitions anglaises',
+  'Wiktionary: Old Occitan, with English definitions':
+      'Wiktionnaire : ancien occitan, définitions anglaises',
+  'Wiktionary: Middle Irish, with English definitions':
+      'Wiktionnaire : moyen irlandais, définitions anglaises',
+  'Wiktionary: Middle Welsh, with English definitions':
+      'Wiktionnaire : moyen gallois, définitions anglaises',
+  'Wiktionary: Classical Nahuatl, with English definitions':
+      'Wiktionnaire : nahuatl classique, définitions anglaises',
   'The Dictionary of Sir Thomas Elyot': 'Le dictionnaire de Sir Thomas Elyot',
   '1538 · EEBO-TCP A21313': '1538 · EEBO-TCP A21313',
   'An Elementary Latin Dictionary': 'Dictionnaire latin élémentaire',
@@ -513,6 +554,5 @@ const frenchTitles = {
   '1891 · Perseus/Alpheios TEI': '1891 · Perseus/Alpheios TEI',
   'Greek Lexicon of the Roman and Byzantine Periods':
       'Lexique grec des périodes romaine et byzantine',
-  '1887 · Ionian University OCR/TEI, PTA':
-      '1887 · OCR/TEI de l’université ionienne, PTA',
+  '1887 · Ionian University OCR/TEI, PTA': '1887 · OCR/TEI de l’université ionienne, PTA',
 };

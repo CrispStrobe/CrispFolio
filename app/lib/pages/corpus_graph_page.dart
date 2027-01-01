@@ -61,7 +61,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         .where((layer) => !widget.forStore || layer.info.licence.availableInCorpus(forStore: true))
         .toList();
     _graph = CorpusGraph.of(widget.pack, overlays: initial);
-    _profile = (widget.forStore ? null : widget.doc?.profile) ?? CorpusProfile.of(widget.pack, overlays: initial);
+    _profile =
+        (widget.forStore ? null : widget.doc?.profile) ??
+        CorpusProfile.of(widget.pack, overlays: initial);
     final initialQuery = _profile.recipes.isNotEmpty
         ? _profile.recipes.first.query
         : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
@@ -112,7 +114,8 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       _inspectedNode = null;
       _runQuery();
     } on Object catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
+      if (mounted)
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
     } finally {
       if (mounted) setState(() => _busy = false);
     }

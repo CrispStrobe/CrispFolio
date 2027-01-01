@@ -13,23 +13,29 @@ const germanMessages = {
   "Invalid Autenrieth entry: {0}": "Ungültiger Autenrieth-Eintrag: {0}",
   "Invalid Autenrieth dictionary": "Ungültiges Autenrieth-Wörterbuch",
   "Unknown witness OCR job schema": "Unbekanntes Schema für den OCR-Auftrag des Textzeugen",
-  "Expected unique pages in increasing scan order": "Eindeutige Seiten in aufsteigender Scanreihenfolge erwartet",
+  "Expected unique pages in increasing scan order":
+      "Eindeutige Seiten in aufsteigender Scanreihenfolge erwartet",
   "The witness OCR job has no pages": "Der OCR-Auftrag enthält keine Seiten",
   "Run this witness OCR job before importing it": "OCR-Auftrag vor dem Import ausführen",
   "Witness OCR XML checksum failed": "XML-Prüfsumme der OCR stimmt nicht",
   "Expected ALTO or PAGE XML in witness OCR result": "ALTO- oder PAGE-XML im OCR-Ergebnis erwartet",
-  "Witness OCR artifact page count differs from the job": "Seitenzahl im OCR-Ergebnis weicht vom Auftrag ab",
-  "Unexpected, duplicate or out-of-order OCR page": "Unerwartete, doppelte oder falsch sortierte OCR-Seite",
+  "Witness OCR artifact page count differs from the job":
+      "Seitenzahl im OCR-Ergebnis weicht vom Auftrag ab",
+  "Unexpected, duplicate or out-of-order OCR page":
+      "Unerwartete, doppelte oder falsch sortierte OCR-Seite",
   "Witness OCR completed {0} of {1} pages": "OCR für {0} von {1} Seiten abgeschlossen",
   "Expected an object for {0}": "Objekt für {0} erwartet",
   "Expected a list for {0}": "Liste für {0} erwartet",
   "Missing {0} in witness OCR job": "{0} fehlt im OCR-Auftrag des Textzeugen",
   "Expected a public HTTP URL for {0}": "Öffentliche HTTP-URL für {0} erwartet",
   "Invalid {0} in witness OCR job": "Ungültiger Wert für {0} im OCR-Auftrag",
-  "The OCR worker returned a result for a different job": "OCR-Ergebnis gehört zu einem anderen Auftrag",
-  "This layer is unavailable in this edition of the app.": "Diese Ebene ist in dieser App-Version nicht verfügbar.",
+  "The OCR worker returned a result for a different job":
+      "OCR-Ergebnis gehört zu einem anderen Auftrag",
+  "This layer is unavailable in this edition of the app.":
+      "Diese Ebene ist in dieser App-Version nicht verfügbar.",
   "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman and Luther from Project Gutenberg, plus 4518 early modern English theology and philosophy works from EEBO-TCP": "Montaigne, Descartes, Voltaire, La Rochefoucauld, Pascal, Calvin, Newman und Luther aus dem Projekt Gutenberg sowie 4518 englische Werke zu Theologie und Philosophie der Frühen Neuzeit aus EEBO-TCP",
-  "Greek and Roman history and literature in English": "Griechische und römische Geschichte und Literatur auf Englisch",
+  "Greek and Roman history and literature in English":
+      "Griechische und römische Geschichte und Literatur auf Englisch",
   "Public-domain English translations of Greek, Roman, late-antique and early medieval history, literature, philosophy, medicine and theology from Project Gutenberg": "Gemeinfreie englische Übersetzungen griechischer, römischer, spätantiker und frühmittelalterlicher Werke zu Geschichte, Literatur, Philosophie, Medizin und Theologie aus dem Projekt Gutenberg",
   "World literature in English": "Weltliteratur auf Englisch",
   "Public-domain English translations of medieval and world classics, epics, romances and travel literature from Project Gutenberg": "Gemeinfreie englische Übersetzungen mittelalterlicher Werke, Klassiker der Weltliteratur, Epen, Romane und Reiseberichte aus dem Projekt Gutenberg",

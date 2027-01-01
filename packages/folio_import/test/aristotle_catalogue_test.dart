@@ -50,7 +50,7 @@ void main() {
       }),
       throwsStateError,
     );
-    expect(visited.last.toString(), contains('/resolve/f6bef505cf1e977965a31dbbe545a1c726bb13e1/'));
+    expect(visited.last.toString(), contains('/resolve/aabb2d4e5ef00da2888be1506d99a02be19cdc37/'));
   });
 
   final fixture = Platform.environment['PETERS_ETHICS_TEI'];

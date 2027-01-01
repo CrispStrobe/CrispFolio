@@ -56,19 +56,12 @@ ImportResult importRammingerJsonl(String source, PackInfo info) {
     if (body.isEmpty) throw FormatException('Invalid Ramminger entry: $id');
     pack.passage(id);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
-        'text': head,
-        'gloss': ?gloss,
-      }),
+      Annotation('head', pack.tokenCount, pack.tokenCount, {'text': head, 'gloss': ?gloss}),
     );
     pack.token(
       head,
       after: '\n',
-      layers: {
-        'lemma': head,
-        'gloss': ?gloss,
-        'senses': '${senses.length}',
-      },
+      layers: {'lemma': head, 'gloss': ?gloss, 'senses': '${senses.length}'},
     );
     for (final text in body) {
       for (final m in _words.allMatches(text)) {

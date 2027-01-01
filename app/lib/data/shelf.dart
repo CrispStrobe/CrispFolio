@@ -2745,7 +2745,8 @@ class Shelf extends ChangeNotifier
     checkOverlayAnchor(await open(textId), layer);
     final layers = await overlaysOf(textId);
     await _writeLayers(textId, [
-      for (final o in layers) if (o.info.id != layer.info.id) o,
+      for (final o in layers)
+        if (o.info.id != layer.info.id) o,
       layer,
     ]);
   }
