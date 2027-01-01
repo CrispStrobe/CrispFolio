@@ -536,6 +536,166 @@ DICTIONARIES: dict[str, dict] = {
             "Renaissance mythographical reference encyclopedia on classical deities, rites, and iconography.",
         ],
     },
+    "camena-dupuy-1634": {
+        "title": "Nominum Propriorum Index (Dupuy / de Thou, 1634)",
+        "author": "Jacques Dupuy (Iacobus Puteanus)",
+        "edition": "Geneva 1634 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Jacques Dupuy (Iacobus Puteanus), Nominum Propriorum Virorum, Mulierum, Populorum "
+            "quae in Jacobi Augusti Thuani Historiis leguntur Index (Geneva: Petrus Aubert, 1634). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by "
+            "Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/dupuy.html",
+        "parser": "term_grouped",
+        "files": [
+            "camena/thesaurus/Dupuy_nomina.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Comprehensive A–Z Neo-Latin to vernacular historical onomasticon of personal, ethnic, and geographic names from Jacques-Auguste de Thou’s Historiae.",
+        ],
+    },
+    "camena-pexenfelder-juridica-1704": {
+        "title": "Apparatus Eruditionis · Juridica Vocabula (Pexenfelder, 1704)",
+        "author": "Michael Pexenfelder, SJ",
+        "edition": "Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum — Juridica "
+            "Vocabula (Sulzbach: Martin Endter, 1704). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/pexen/",
+        "parser": "pexenfelder_juridica",
+        "files": [
+            "camena/thesaurus/pexenfelderindices.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z Latin–German legal glossary from the appendix to Michael Pexenfelder’s Apparatus Eruditionis.",
+        ],
+    },
+    "camena-pexenfelder-de-la-1704": {
+        "title": "Apparatus Eruditionis · Index Germanico-Latinus (Pexenfelder, 1704)",
+        "author": "Michael Pexenfelder, SJ",
+        "edition": "Sulzbach 1704 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "de",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum — Index V. "
+            "Germanico-Latinus (Sulzbach: Martin Endter, 1704). Digitized by CAMENA (Heidelberg "
+            "University / University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/pexen/",
+        "parser": "pexenfelder_german",
+        "files": [
+            "camena/thesaurus/pexenfelderindices.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z Early New High German to Latin vocabulary from Index V of Michael Pexenfelder’s Apparatus Eruditionis.",
+        ],
+    },
+    "camena-lauterbach-compendium": {
+        "title": "Compendium Juris (Wolfgang Adam Lauterbach, c. 1697)",
+        "author": "Wolfgang Adam Lauterbach (ed. Johann Jacob Schütz)",
+        "edition": "Tübingen & Frankfurt c. 1697 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Wolfgang Adam Lauterbach, Compendium Juris (ed. Johann Jacob Schütz; Tübingen, "
+            "Frankfurt am Main & Leipzig: Johann Georg Cotta / E. & J. R. Thurn, not before 1697). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by "
+            "Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/lauterbach.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Lauterbach_compendium_1.xml",
+            "camena/thesaurus/Lauterbach_compendium_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Systematic Roman-law reference compendium covering Digest/Pandect Books I–L with legal definitions and citations (Greek citations decoded to polytonic Unicode).",
+        ],
+    },
+    "camena-lotichius-1625": {
+        "title": "Bibliotheca Poetica (Johann Peter Lotichius, 1625–1628)",
+        "author": "Johann Peter Lotichius",
+        "edition": "Frankfurt 1625–1628 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Johann Peter Lotichius, Bibliotheca Poetica, Partes I–IV (Frankfurt am Main: Lucas "
+            "Jennisius, 1625–1628). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/lotichius.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Lotichius_bibliotheca_1.xml",
+            "camena/thesaurus/Lotichius_bibliotheca_3.xml",
+            "camena/thesaurus/Lotichius_bibliotheca_4.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Four-part biographical lexicon of classical Greek, Roman, and Renaissance Neo-Latin poets (Part 1 XML contains Parts I, II, and the Poetriae appendix; epistolary appendix omitted).",
+        ],
+    },
+    "camena-beze-1580": {
+        "title": "Icones Virorum Doctrina Simul et Pietate Illustrium (Théodore de Bèze, 1580)",
+        "author": "Théodore de Bèze",
+        "edition": "Geneva 1580 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Théodore de Bèze, Icones, id est Verae Imagines Virorum Doctrina Simul et Pietate "
+            "Illustrium, quibus adiectae sunt nonnullae picturae quas Emblemata vocant (Geneva: "
+            "Joannes Laonius, 1580). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/beze.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Beze_icones.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Renaissance biographical gallery of European humanists and Reformers together with 44 Latin moral emblems.",
+        ],
+    },
+    "camena-reusner-1719": {
+        "title": "Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)",
+        "author": "Nicolaus Reusner",
+        "edition": "Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Nicolaus Reusner, Icones sive Imagines Virorum Literis Illustrium (Frankfurt am Main: "
+            "Balthasar Diehl, 1719). Digitized by CAMENA (Heidelberg University / University of "
+            "Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/reusner.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Reusner_icones.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z biographical gallery of 90 German Renaissance scholars, jurists, physicians, and theologians.",
+        ],
+    },
 }
 
 # --- CAMENA TLG Greek Beta Code decoder ---
@@ -818,6 +978,8 @@ def parse_term_grouped(root: ET.Element, filename: str) -> list[dict]:
         work_tag = "Teissier 1686"
     elif "Alegambe" in filename:
         work_tag = "Alegambe 1643"
+    elif "Dupuy" in filename:
+        work_tag = "Dupuy 1634"
     else:
         work_tag = "Hackspan 1664"
     for sec, page, p in iter_body_paragraphs(root):
@@ -967,14 +1129,36 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
         work_tag = "Lonitzer 1551"
     elif "Cartari" in filename:
         work_tag = "Cartari 1581"
+    elif "Lauterbach" in filename:
+        work_tag = "Lauterbach c. 1697"
+    elif "Lotichius" in filename:
+        work_tag = "Lotichius 1625–1628"
+    elif "Beze" in filename:
+        work_tag = "Bèze 1580"
+    elif "Reusner" in filename:
+        work_tag = "Reusner 1719"
     else:
         work_tag = "Erasmus / Manuzio 1603"
+    max_head_len = (
+        220 if any(k in filename for k in ("Lauterbach", "Lotichius", "Beze", "Reusner")) else 160
+    )
+    skip_divs: set[ET.Element] = set()
+    if "Lauterbach" in filename or "Lotichius" in filename:
+        for d1 in body.findall("div1"):
+            h1_el = d1.find("head")
+            h1 = elem_text(h1_el).strip().upper() if h1_el is not None else ""
+            if "Lauterbach" in filename and h1 == "INDEX.":
+                skip_divs.update(d1.findall(".//div2"))
+            elif "Lotichius" in filename and h1.startswith("EPISTOLAE"):
+                skip_divs.update(d1.findall(".//div2"))
     page = ""
     for el in body.iter():
         tag = el.tag.split("}")[-1]
         if tag == "pb" and el.get("n"):
             page = el.get("n", "")
         elif tag == "div2":
+            if el in skip_divs:
+                continue
             head_el = el.find("head")
             if head_el is None:
                 continue
@@ -984,8 +1168,10 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
                 cleaned_raw = re.sub(r"^[IVXLCDM]+\.\s+", "", cleaned_raw)
             elif "Lonitzer" in filename:
                 cleaned_raw = re.sub(r"\.\s*Caput\s+[IVXLCDM0-9]+\.?$", "", cleaned_raw, flags=re.I)
+            elif "Lauterbach" in filename:
+                cleaned_raw = re.sub(r"^[IVXLCDM]+\.\s*\d+\.\s+", "", cleaned_raw)
             head, label = clean_headword(cleaned_raw)
-            if not head or len(head) > 160:
+            if not head or len(head) > max_head_len:
                 continue
             parts = _div_body_parts(el)
             if not parts:
@@ -1100,6 +1286,69 @@ def parse_weinrich_div3(root: ET.Element, filename: str) -> list[dict]:
     return entries
 
 
+def _parse_pexenfelder_section(
+    root: ET.Element,
+    filename: str,
+    head_substr: str,
+    sep_pattern: str,
+    label_tag: str,
+    max_head_len: int,
+) -> list[dict]:
+    """Parse one glossary <div1> from Pexenfelder's Apparatus Eruditionis indices."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    sep_re = re.compile(sep_pattern)
+    page = ""
+    for d1 in body.findall("div1"):
+        h1_el = d1.find("head")
+        h1 = elem_text(h1_el) if h1_el is not None else ""
+        if head_substr.lower() not in h1.lower():
+            continue
+        for d2 in d1.findall("div2"):
+            sec_el = d2.find("head")
+            sec = elem_text(sec_el) if sec_el is not None else ""
+            for el in d2.iter():
+                tag = el.tag.split("}")[-1]
+                if tag == "pb" and el.get("n"):
+                    page = el.get("n", "")
+                elif tag == "p":
+                    full = elem_text(el)
+                    if not full:
+                        continue
+                    m = sep_re.search(full)
+                    raw_hw = full[:m.start()] if m else full.split()[0]
+                    head, label = clean_headword(raw_hw)
+                    if not head or len(head) > max_head_len:
+                        continue
+                    note = f"Pexenfelder 1704 · {label_tag}"
+                    if sec:
+                        note += f" · {sec}"
+                    if page:
+                        note += f" · p. {page}"
+                    entries.append({
+                        "headword": head,
+                        "label": label,
+                        "variants": [],
+                        "parts": [full],
+                        "note": note,
+                    })
+    return entries
+
+
+def parse_pexenfelder_juridica(root: ET.Element, filename: str) -> list[dict]:
+    return _parse_pexenfelder_section(
+        root, filename, "JURIDICA", r"[,;/]", "Juridica Vocabula", max_head_len=140
+    )
+
+
+def parse_pexenfelder_german(root: ET.Element, filename: str) -> list[dict]:
+    return _parse_pexenfelder_section(
+        root, filename, "Germanico-Latinus", r"[/,;]", "Index Germanico-Latinus", max_head_len=100
+    )
+
+
 PARSERS = {
     "gesner": parse_gesner,
     "nolte": parse_nolte,
@@ -1111,6 +1360,8 @@ PARSERS = {
     "div2_head": parse_div2_head,
     "div3_head": parse_div3_head,
     "weinrich_div3": parse_weinrich_div3,
+    "pexenfelder_juridica": parse_pexenfelder_juridica,
+    "pexenfelder_german": parse_pexenfelder_german,
 }
 
 
