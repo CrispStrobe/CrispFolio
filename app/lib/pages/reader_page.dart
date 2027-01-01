@@ -79,6 +79,7 @@ import 'export_page.dart';
 import 'eiw_witness_page.dart';
 import 'family_page.dart';
 import 'medieval_sources_page.dart' show MedievalReading, medievalReadings;
+import 'patristic_links.dart';
 import 'proofread_page.dart';
 import 'reader/controller.dart';
 import 'reading_plan_dialog.dart';
