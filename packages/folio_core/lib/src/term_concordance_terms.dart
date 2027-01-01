@@ -6,6 +6,7 @@ part of 'term_concordance.dart';
 const List<TermConcept> pilotPhilosophicalTerms = [
   ..._pilotPhilosophicalTermsCore,
   ..._pilotPhilosophicalTermsExtended,
+  ..._pilotPhilosophicalTermsPart3,
 ];
 
 const List<TermConcept> _pilotPhilosophicalTermsCore = [

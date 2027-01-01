@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(110));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(120));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -336,6 +336,11 @@ void main() {
           'plotinus-enneads->ficino-theologia-platonica-reception',
           'cusanus-docta-ignorantia->pico-oratio-reception',
           'aristotle-de-int->frege-sinn-und-bedeutung-reception',
+          'al-farabi-virtuous-city->ibn-bajja-tadbir-reception',
+          'pseudo-dionysius-dn->grosseteste-de-luce-reception',
+          'husserl-ideen->heidegger-sein-und-zeit-reception',
+          'heidegger-sein-und-zeit->gadamer-wahrheit-und-methode-reception',
+          'kant-grundlegung->rawls-theory-of-justice-reception',
         ]),
       );
       expect(
@@ -362,11 +367,31 @@ void main() {
         resolveLocusWorkId('Hegel, Grundlinien der Philosophie des Rechts §27'),
         'work:hegel/philosophy-of-right',
       );
+      expect(
+        resolveLocusWorkId('Meister Eckhart, Deutsche Predigten 2'),
+        'work:meister-eckhart/deutsche-predigten',
+      );
+      expect(
+        resolveLocusWorkId('Heidegger, Sein und Zeit §32'),
+        'work:martin-heidegger/sein-und-zeit',
+      );
+      expect(
+        resolveLocusWorkId('Wittgenstein, Philosophische Untersuchungen §66'),
+        'work:ludwig-wittgenstein/philosophical-investigations',
+      );
+      expect(
+        resolveLocusWorkId('John Rawls, A Theory of Justice III'),
+        'work:john-rawls/a-theory-of-justice',
+      );
+      expect(
+        resolveLocusWorkId('Karl Popper, Logik der Forschung I'),
+        'work:karl-popper/logik-der-forschung',
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(365));
+      expect(resolvedConcepts, greaterThanOrEqualTo(385));
     },
   );
 
