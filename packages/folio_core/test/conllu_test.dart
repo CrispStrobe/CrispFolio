@@ -170,6 +170,24 @@ void main() {
     expect(raw.uposAccuracy, closeTo(report.uposAccuracy, 1e-6));
   });
 
+  test('STUDY-10: UD evaluation rejects truncated, resegmented and substituted predictions', () {
+    final gold = Pack.open(parseConllu(sampleConllu, info).build());
+    final first = exportConllu(gold, passages: [0]);
+    final reordered = exportConllu(gold, passages: [1, 0]);
+    final substituted = sampleConllu.replaceFirst('1\tDeus\t', '1\tRex\t');
+    final resegmented = sampleConllu.replaceFirst('\n2\tbonus', '\n\n2\tbonus');
+    for (final predicted in [first, reordered, substituted, resegmented]) {
+      expect(
+        () => evaluateConllu(predicted, sampleConllu, language: 'la'),
+        throwsA(isA<FormatException>().having(
+          (e) => e.message,
+          'message',
+          contains('UD alignment mismatch at sentence'),
+        )),
+      );
+    }
+  });
+
   test(
     'DH-41: buildNlpGraphOverlay preserves base bytes and compareNlpGraphOverlay computes UAS/LAS',
     () {

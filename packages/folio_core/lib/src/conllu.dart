@@ -508,9 +508,45 @@ String _baseDeprel(String raw) {
 }
 
 /// Evaluates Universal Dependencies predictions in [predicted] against a held-out
-/// gold-annotated [gold] pack (token-aligned up to `min(predicted, gold)`).
+/// gold-annotated [gold] pack. Pretokenized evaluation requires the same
+/// sentence boundaries and token forms; never score only a matching prefix.
 UdEvalReport evaluateUdPacks(Pack predicted, Pack gold, {int maxMismatches = 50}) {
-  final n = predicted.tokenCount < gold.tokenCount ? predicted.tokenCount : gold.tokenCount;
+  final goldText = gold.layer('text')!;
+  final predictedText = predicted.layer('text')!;
+  final sentences = gold.passageCount < predicted.passageCount
+      ? gold.passageCount
+      : predicted.passageCount;
+  for (var p = 0; p < sentences; p++) {
+    final gs = gold.start(p), ps = predicted.start(p);
+    final gn = gold.end(p) - gs, pn = predicted.end(p) - ps;
+    final common = gn < pn ? gn : pn;
+    for (var t = 0; t < common; t++) {
+      final g = goldText.value(gs + t);
+      final v = predictedText.value(ps + t);
+      if (g != v) {
+        throw FormatException(
+          'UD alignment mismatch at sentence ${p + 1} (${gold.refs[p]}), '
+          'token ${t + 1}: expected "$g", observed "$v"',
+        );
+      }
+    }
+    if (gn != pn) {
+      throw FormatException(
+        'UD alignment mismatch at sentence ${p + 1} (${gold.refs[p]}), '
+        'token ${common + 1}: gold has $gn tokens, prediction has $pn',
+      );
+    }
+  }
+  if (gold.passageCount != predicted.passageCount) {
+    throw FormatException(
+      'UD alignment mismatch at sentence ${sentences + 1}: '
+      'gold has ${gold.passageCount} sentences, prediction has ${predicted.passageCount}',
+    );
+  }
+  if (gold.tokenCount == 0 || predicted.tokenCount != gold.tokenCount) {
+    throw const FormatException('UD evaluation requires nonempty aligned sentence tokens');
+  }
+  final n = gold.tokenCount;
   var uposScored = 0, uposOk = 0;
   var xposScored = 0, xposOk = 0;
   var featsScored = 0, featsOk = 0;

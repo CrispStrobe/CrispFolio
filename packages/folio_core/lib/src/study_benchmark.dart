@@ -414,8 +414,10 @@ class StratifiedReuseGoldPair {
     this.targetStart,
     this.targetEnd,
     this.label = '',
+    this.caseId = '',
   });
 
+  final String caseId;
   final String sourceId;
   final String sourceRef;
   final String targetId;
@@ -443,6 +445,7 @@ class StratifiedReuseGoldPair {
   );
 
   Map<String, Object?> toJson() => {
+    if (caseId.isNotEmpty) 'case_id': caseId,
     'source_id': sourceId,
     'source_ref': sourceRef,
     'target_id': targetId,
@@ -1133,6 +1136,11 @@ class StudyBenchmarkManifest {
   final List<ManifestQueryCheck> queryChecks;
   final List<StratifiedReuseGoldPair> reuseCases;
   final List<BenchmarkSplitRecord> splitRecords;
+
+  Set<String> get requiredPackIds => {
+    for (final q in queryChecks) q.packId,
+    for (final r in reuseCases) ...[r.sourceId, r.targetId],
+  };
 }
 
 /// Parses a versioned `STUDY-01` JSON benchmark manifest.
@@ -1176,6 +1184,7 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
     final rm = item.cast<String, Object?>();
     reuseCases.add(
       StratifiedReuseGoldPair(
+        caseId: (rm['case_id'] as String?)?.trim() ?? '',
         sourceId: (rm['source_id'] as String?)?.trim() ?? '',
         sourceRef: (rm['source_ref'] as String?)?.trim() ?? '',
         targetId: (rm['target_id'] as String?)?.trim() ?? '',
@@ -1226,20 +1235,42 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
   );
 }
 
+// Quote the supplied path for a POSIX shell.
+String _quoteManifestPath(String path) => RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path)
+    ? path
+    : "'${path.replaceAll("'", "'\"'\"'")}'";
+
 /// Executes a custom [manifest] against [packsById] using the same shared
 /// evaluator as the built-in suite (`STUDY-01`).
 StudyBenchmarkReport runManifestStudyBenchmark(
   StudyBenchmarkManifest manifest,
   Map<String, Pack> packsById, {
   BenchmarkEnvironment environment = const BenchmarkEnvironment(),
+  String? manifestPath,
 }) {
+  if (manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation) {
+    throw const FormatException(
+      'Independent evaluation is not yet supported: provenance and split verification are required.',
+    );
+  }
+  if (manifest.queryChecks.isEmpty && manifest.reuseCases.isEmpty) {
+    throw const FormatException('Benchmark manifest must contain at least one scored case');
+  }
+  final caseIds = <String>[
+    for (final q in manifest.queryChecks) q.caseId,
+    for (final (i, c) in manifest.reuseCases.indexed)
+      c.caseId.isEmpty ? 'manifest_reuse_${i + 1}' : c.caseId,
+    if (manifest.splitRecords.isNotEmpty) 'manifest_split_hygiene',
+  ];
+  if (caseIds.any((id) => id.isEmpty) || caseIds.toSet().length != caseIds.length) {
+    throw const FormatException('Benchmark case IDs must be nonempty and unique');
+  }
   final assertions = <BenchmarkAssertion>[];
-  final missingPacks = <String>[];
+  final missingPacks = manifest.requiredPackIds.where((id) => !packsById.containsKey(id)).toList();
 
   for (final q in manifest.queryChecks) {
     final pack = packsById[q.packId];
     if (pack == null) {
-      missingPacks.add(q.packId);
       assertions.add(
         BenchmarkAssertion(
           caseId: q.caseId,
@@ -1255,8 +1286,33 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       );
       continue;
     }
-    final hits = Query.parse(q.query).run(pack);
+    final List<Hit> hits;
+    try {
+      final query = Query.parse(q.query);
+      query.checkLayers(pack);
+      hits = query.run(pack);
+    } on FormatException catch (e) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: q.caseId,
+          category: 'corpus_query',
+          referenceTool: q.referenceTool,
+          metric: 'hit_count',
+          expected: q.expectedHits.toDouble(),
+          observed: -1,
+          passed: false,
+          stratum: q.stratum,
+          note: 'Invalid query input: ${e.message}',
+        ),
+      );
+      continue;
+    }
     final totalSpans = hits.fold<int>(0, (s, h) => s + h.spans.length);
+    final locations = [
+      for (final h in hits)
+        for (final span in h.spans)
+          '${q.packId}:${pack.refs[h.passage]} [${span.start},${span.end})',
+    ];
     assertions.add(
       BenchmarkAssertion.equal(
         q.caseId,
@@ -1267,7 +1323,10 @@ StudyBenchmarkReport runManifestStudyBenchmark(
         totalSpans,
         absTolerance: 0,
         stratum: q.stratum,
-        note: q.note,
+        note: [
+          q.note,
+          'Passages: ${locations.isEmpty ? 'none' : locations.join('; ')}',
+        ].where((text) => text.isNotEmpty).join(' — '),
       ),
     );
   }
@@ -1276,24 +1335,51 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   if (manifest.reuseCases.isNotEmpty) {
     final involvedIds = {
       for (final c in manifest.reuseCases) ...[c.sourceId, c.targetId],
-    }.where(packsById.containsKey).toList()..sort();
-    final reusePacks = [for (final id in involvedIds) packsById[id]!];
-    final idx = ReuseIndex.build(
-      reusePacks,
-      recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3),
-    );
-    final matches = idx.scanAll();
-    reuseReport = evaluateStratifiedReuse(matches, manifest.reuseCases);
-    assertions.add(
-      BenchmarkAssertion.atLeast(
-        'manifest_reuse_recall',
-        'text_reuse',
-        'Passim / Tesserae',
-        'recall',
-        0.5,
-        reuseReport.baseReport.recall,
-      ),
-    );
+    }.toList()..sort();
+    final inputsComplete = involvedIds.every(packsById.containsKey);
+    final matches = inputsComplete
+        ? ReuseIndex.build(
+            [for (final id in involvedIds) packsById[id]!],
+            recipe: const ReuseRecipe(mode: ReuseMode.hybrid, minAlignedTokens: 3),
+          ).scanAll()
+        : <ReuseMatch>[];
+    bool hasPassage(Pack pack, String ref) {
+      for (var i = 0; i < pack.passageCount; i++) {
+        if (pack.refs[i] == ref) return true;
+      }
+      return false;
+    }
+
+    var allCasesValid = inputsComplete;
+    for (final (i, c) in manifest.reuseCases.indexed) {
+      final source = packsById[c.sourceId];
+      final target = packsById[c.targetId];
+      final valid =
+          inputsComplete &&
+          source != null &&
+          target != null &&
+          hasPassage(source, c.sourceRef) &&
+          hasPassage(target, c.targetRef);
+      allCasesValid = allCasesValid && valid;
+      final matched = matches.any((m) => _matchStratified(m, c, directed: false).matched);
+      assertions.add(
+        BenchmarkAssertion.equal(
+          c.caseId.isEmpty ? 'manifest_reuse_${i + 1}' : c.caseId,
+          'text_reuse',
+          'Manifest passage judgment',
+          'pair_present',
+          c.isHardNegative ? 0 : 1,
+          valid ? (matched ? 1 : 0) : -1,
+          absTolerance: 0,
+          stratum: c.stratum,
+          note: '${c.sourceId}:${c.sourceRef} ↔ ${c.targetId}:${c.targetRef}'
+              '${valid ? '' : ' — missing reuse pack or passage'}',
+        ),
+      );
+    }
+    if (allCasesValid) {
+      reuseReport = evaluateStratifiedReuse(matches, manifest.reuseCases);
+    }
   }
 
   final splitAudit = manifest.splitRecords.isEmpty
@@ -1314,7 +1400,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   }
 
   final corpusRevs = {
-    for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes).substring(0, 12),
+    for (final e in packsById.entries) e.key: sha256Hex(e.value.bytes),
   };
 
   return StudyBenchmarkReport(
@@ -1345,7 +1431,8 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     reuseReport: reuseReport,
     splitAudit: splitAudit,
     timings: const [],
-    reproducibleCommand: 'folio study-benchmark --manifest=@${manifest.suiteId}.json --format=json',
+    reproducibleCommand: 'folio study-benchmark --manifest=@'
+        '${_quoteManifestPath(manifestPath ?? 'manifest.json')} --format=verify',
   );
 }
 
