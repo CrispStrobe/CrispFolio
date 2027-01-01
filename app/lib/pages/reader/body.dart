@@ -1910,6 +1910,27 @@ class _ReaderState extends State<_Reader> {
               },
             ),
           ],
+          if (_info.references == 'bible' && _pack.passageCount > 0)
+            for (final ref in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
+              (
+                Icons.history_edu,
+                'Athanasius · ${ref.startsWith('xi.') ? 'On Luke 10:22' : 'Defence of Dionysius'}'
+                '\nNPNF II.4 · $ref',
+                () => unawaited(openReader(context, 'church.npnf2-04', ref: ref)),
+              ),
+          if (_info.id == 'church.npnf2-14')
+            (
+              Icons.menu_book,
+              tr('Seven ecumenical councils'),
+              () async {
+                final pack = _pack;
+                final target = await showCouncilGuide(context, (ref) {
+                  return pack.find(ref).where((p) => pack.refs[p] == ref).firstOrNull;
+                });
+                if (!mounted || target == null || !identical(pack, _pack)) return;
+                _jump(target);
+              },
+            ),
           if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
             (
               Icons.calendar_today,
