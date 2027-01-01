@@ -1,7 +1,7 @@
 [
   {
     "id": "dionysius-ecclesiastical-hierarchy-parker-en",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "de-ecclesiastica-hierarchia",
     "title": "De ecclesiastica hierarchia",
     "source_slug": "en-wikisource-parker-1899",
@@ -49,7 +49,7 @@
   },
   {
     "id": "dionysius-epistles-parker-en",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "epistulae",
     "title": "Epistulae",
     "source_slug": "en-wikisource-parker-1897",
@@ -113,7 +113,7 @@
   },
   {
     "id": "dionysius-celestial-hierarchy-darboy-fr",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "de-caelesti-hierarchia",
     "title": "De caelesti hierarchia",
     "source_slug": "fr-wikisource-darboy-1845",
@@ -137,7 +137,7 @@
   },
   {
     "id": "dionysius-ecclesiastical-hierarchy-darboy-fr",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "de-ecclesiastica-hierarchia",
     "title": "De ecclesiastica hierarchia",
     "source_slug": "fr-wikisource-darboy-1845",
@@ -161,7 +161,7 @@
   },
   {
     "id": "dionysius-divine-names-darboy-fr",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "de-divinis-nominibus",
     "title": "De divinis nominibus",
     "source_slug": "fr-wikisource-darboy-1845",
@@ -185,7 +185,7 @@
   },
   {
     "id": "dionysius-mystical-theology-darboy-fr",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "de-mystica-theologia",
     "title": "De mystica theologia",
     "source_slug": "fr-wikisource-darboy-1845",
@@ -209,7 +209,7 @@
   },
   {
     "id": "dionysius-epistles-darboy-fr",
-    "author": "pseudo-dionysius",
+    "author": "pseudo-dionysius-the-areopagite",
     "work": "epistulae",
     "title": "Epistulae",
     "source_slug": "fr-wikisource-darboy-1845",
@@ -322,29 +322,5 @@
     ],
     "clean_bytes": 99174,
     "clean_sha256": "de0fb068ef7c6045c3eadfeab160efae0aea58b4a3c4d70fa1e0bfcf40a344e2"
-  },
-  {
-    "id": "marinus-vita-procli-grc",
-    "author": "marinus-of-neapolis",
-    "work": "vita-procli",
-    "title": "Vita Procli (Πρόκλος ἢ περὶ εὐδαιμονίας)",
-    "source_slug": "el-wikisource-vita-procli",
-    "variant_slug": "grc-wikisource",
-    "language": "grc",
-    "role": "original",
-    "edition": "Μαρῖνος Νεαπολίτης, Πρόκλος ἢ περὶ εὐδαιμονίας (Vita Procli), Greek Wikisource",
-    "translator": null,
-    "credit": "Marinus of Neapolis, Vita Procli (Greek original), Greek Wikisource (CC BY-SA 4.0)",
-    "meta_url": "https://el.wikisource.org/wiki/%CE%A0%CF%81%CF%8C%CE%BA%CE%BB%CE%BF%CF%82_%CE%B7_%CF%80%CE%B5%CF%81%CE%AF_%CE%B5%CF%85%CE%B4%CE%B1%CE%B9%CE%BC%CE%BF%CE%BD%CE%AF%CE%B1%CF%82",
-    "rights_basis": "Marinus of Neapolis (fl. 485 CE), ancient Greek text in worldwide PD; Greek Wikisource transcription CC-BY-SA-4.0 (Tier B).",
-    "site": "el.wikisource.org",
-    "pages": [
-      {
-        "title": "Πρόκλος η περί ευδαιμονίας",
-        "revid": 154881
-      }
-    ],
-    "clean_bytes": 99148,
-    "clean_sha256": "008a2d3e20dda516395e3700a91d15e42f62f62282ab6e0d699101c0b9b701c5"
   }
 ]
