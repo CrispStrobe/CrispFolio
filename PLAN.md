@@ -171,6 +171,11 @@ All `DH-33`–`DH-44`, Wave 12 (`DH-49`–`DH-51`: BaseX/eXist-db TEI extraction
 
 Validate the inputs and scoring rules before publishing comparisons. Use one implementation for the CLI, Reader and MCP. Keep the built-in synthetic checks as fast regression tests. All P0 validation foundations (`STUDY-08`–`STUDY-11`) are shipped and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).
 
+#### Active Claims
+| Lane | Status | Scope / Owner | Target Files |
+|---|---|---|---|
+| **STUDY-12** | In progress | Publish a rights-cleared, independently verified Latin & Ancient Greek corpus and grammar baseline: add exact query span/offset (`expected_spans`), statistics parity (`stat_checks`: frequencies, denominators, collocation windows/LogDice, signed Dunning $G^2$/Log Ratio, sparse DFM cells), and external UD manifest checks (`ud_checks`) to `StudyBenchmarkManifest` & `folio eval-ud --manifest=@file`; add independent Python reference verifier (`tool/verify_study12_baseline.py`) and frozen CC0 Latin + Ancient Greek held-out baseline manifest (`docs/benchmarks/study12_latin_greek_baseline_v2.json`); prove shifted-hit (unchanged totals) and reversed-keyness-sign (unchanged row count) failure tests across CLI, MCP, and Reader | `packages/folio_core/lib/src/study_benchmark.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `packages/folio_tools/lib/src/commands/benchmark_commands.dart`, `tool/verify_study12_baseline.py`, `docs/benchmarks/study12_latin_greek_baseline_v2.json`, tests, user-facing `docs/` |
+
 #### P1 — Publish independent comparisons
 
 - [ ] **STUDY-12 · Publish a Latin corpus and grammar baseline.** Freeze a rights-cleared held-out sample. Pin tool versions, scripts, reference outputs and numeric tolerances. Reconcile each mismatch or document the unsupported case.
