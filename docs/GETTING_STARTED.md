@@ -179,7 +179,7 @@ Add `folio mcp` to your MCP client configuration:
 }
 ```
 
-MCP exposes all 121 library, search, terminology, corpus-linguistics, graph, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
+MCP exposes all 126 library, search, terminology, corpus-linguistics, graph, background-study, and learning tools over stdin/stdout, along with corpus-graph resources (`folio://corpus/{id}/schema`, `folio://corpus/{id}/docs`, `folio://corpus/{id}/features/{feature}`) and guided prompts (`explore_corpus`, `graph_query_guide`). Assistants can only call translation services you explicitly registered via `folio services` and cannot read your API keys.
 
 ---
 

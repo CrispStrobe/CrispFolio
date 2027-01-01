@@ -128,6 +128,7 @@ class Shelf extends ChangeNotifier
         SearchScopeLibrary,
         GraphOverlayLibrary,
         SidecarIndexLibrary,
+        StudyJobLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -153,6 +154,9 @@ class Shelf extends ChangeNotifier
 
   @override
   final SidecarStore sidecarStore = MemorySidecarStore();
+
+  @override
+  late final StudyJobStore studyJobStore = _StorageStudyJobStore(_storage);
 
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;
@@ -2842,3 +2846,89 @@ String explain(Object error) => switch (error) {
   FormatException(:final message) => trMessage(message),
   _ => trMessage('$error'),
 };
+
+/// Cross-platform [StudyJobStore] backed by [Storage] (local files on desktop/
+/// mobile, IndexedDB on web) so background study checkpoints survive restarts
+/// everywhere (STUDY-02).
+class _StorageStudyJobStore implements StudyJobStore {
+  _StorageStudyJobStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'study_jobs.index.json';
+  static String _jobSlot(String jobId) => 'study_job.$jobId.json';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidStudyJobId(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> ids) async {
+    final sorted = ids.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<StudyJobRecord?> readJob(String jobId) async {
+    if (!isValidStudyJobId(jobId)) {
+      throw FormatException('Invalid study job id "$jobId"');
+    }
+    final raw = await _storage.read(_jobSlot(jobId));
+    if (raw == null) return null;
+    final decoded = jsonDecode(utf8.decode(raw));
+    if (decoded is! Map<Object?, Object?>) return null;
+    return StudyJobRecord.fromJson(decoded.cast<String, Object?>());
+  }
+
+  @override
+  Future<void> writeJob(StudyJobRecord record) async {
+    if (!isValidStudyJobId(record.jobId)) {
+      throw FormatException('Invalid study job id "${record.jobId}"');
+    }
+    final bytes = Uint8List.fromList(utf8.encode(jsonEncode(record.toJson())));
+    await _storage.write(_jobSlot(record.jobId), bytes);
+    final ids = await _readIndex();
+    if (ids.add(record.jobId)) {
+      await _writeIndex(ids);
+    }
+  }
+
+  @override
+  Future<bool> deleteJob(String jobId) async {
+    if (!isValidStudyJobId(jobId)) {
+      throw FormatException('Invalid study job id "$jobId"');
+    }
+    final ids = await _readIndex();
+    final existed = ids.remove(jobId) || await _storage.read(_jobSlot(jobId)) != null;
+    await _storage.delete(_jobSlot(jobId));
+    await _writeIndex(ids);
+    return existed;
+  }
+
+  @override
+  Future<List<StudyJobRecord>> listJobs() async {
+    final ids = await _readIndex();
+    final out = <StudyJobRecord>[];
+    for (final id in ids) {
+      try {
+        final rec = await readJob(id);
+        if (rec != null) out.add(rec);
+      } on FormatException {
+        // Skip corrupt checkpoint entries cleanly.
+      }
+    }
+    out.sort((a, b) => b.updatedAtIso.compareTo(a.updatedAtIso));
+    return out;
+  }
+}
