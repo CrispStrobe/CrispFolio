@@ -1127,6 +1127,8 @@ void main() {
         find.text('Search scope only — does not assert alignment, authorship, or dependence.'),
         findsOneWidget,
       );
+      expect(find.byKey(const ValueKey('reception-copy-tsv')), findsOneWidget);
+      expect(find.byKey(const ValueKey('reception-copy-graphml')), findsOneWidget);
 
       // Tapping "Search related texts" saves a CAT-07 scope and opens SearchAllPage pre-scoped.
       await tester.tap(find.byKey(const ValueKey('search-related-scope')));

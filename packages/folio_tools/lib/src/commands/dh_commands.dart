@@ -28,6 +28,8 @@ final List<Command> _dhCommands = [
   _evalReuseCommand,
   _diachronicCommand,
   _adjudicateCommand,
+  _notebookCommand,
+  _intertextNetworkCommand,
 ];
 
 const _sketchCommand = Command(
@@ -3276,4 +3278,392 @@ String _showAdjudicate(Json r) {
       '${r['krippendorff_alpha'] != null ? ' · Krippendorff α=${r['krippendorff_alpha']}' : ''}'
       '${r['mean_span_iou'] != null ? ' · Span IoU=${((r['mean_span_iou'] as num) * 100).toStringAsFixed(1)}%' : ''}'
       ' · ${r['disagreement_count']} disagreement(s), ${r['drift_warning_count']} drift warning(s)';
+}
+
+// ---------------------------------------------------------------------------
+// Interactive Research Notebooks (STUDY-03) & Intertextuality Network (STUDY-05)
+// ---------------------------------------------------------------------------
+
+const _notebookCommand = Command(
+  'notebook',
+  'research_notebook',
+  'Create, headlessly replay, round-trip (.folio <-> JSON), save named subcorpora with '
+      'inclusion/exclusion counts, and export public Markdown/Methods/R/Python research notebook '
+      'bundles while keeping private notes and restricted texts out of public exports by default.',
+  [
+    Param(
+      'action',
+      'Operation: init, replay, to-script, from-script, subcorpus, or export',
+      fallback: 'export',
+    ),
+    Param(
+      'notebook',
+      'Notebook JSON or .folio script input (@file supported; optional for init)',
+      table: true,
+    ),
+    Param('text', 'Optional text IDs, all, or scope:<name> for SHA-256 receipts and appendix'),
+    Param(
+      'title',
+      'Notebook title when creating or importing from script',
+      fallback: 'Research Notebook',
+    ),
+    Param('name', 'Subcorpus name when action=subcorpus', fallback: 'selected_subcorpus'),
+    Param('query', 'Query string when action=subcorpus'),
+    Param(
+      'include_private',
+      'yes: retain private notes and restricted passage text (default no strips/redacts them)',
+      fallback: 'no',
+    ),
+    Param('format', 'Output format: text, json, markdown, folio, or bundle', fallback: 'text'),
+  ],
+  _notebook,
+  _showNotebook,
+);
+
+ResearchNotebook _parseNotebookInput(String raw, String fallbackTitle) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) {
+    return ResearchNotebook(id: 'nb-${fallbackTitle.hashCode.abs()}', title: fallbackTitle);
+  }
+  if (trimmed.startsWith('{')) {
+    try {
+      final decoded = jsonDecode(trimmed);
+      if (decoded is! Map) throw UserError('Expected JSON object for --notebook');
+      return ResearchNotebook.fromJson(decoded.cast<String, Object?>());
+    } on FormatException catch (e) {
+      throw UserError('Invalid notebook JSON: ${e.message}');
+    }
+  }
+  return ResearchNotebook.fromFolioScript(trimmed, fallbackTitle: fallbackTitle);
+}
+
+Future<Json> _notebook(Library library, Json a) async {
+  final action = (a['action'] as String).trim().toLowerCase();
+  if (!const {
+    'init',
+    'replay',
+    'to-script',
+    'from-script',
+    'subcorpus',
+    'export',
+  }.contains(action)) {
+    throw UserError(
+      'Unknown action "$action": use init, replay, to-script, from-script, subcorpus, or export',
+    );
+  }
+  final includePrivate = (a['include_private'] as String).trim().toLowerCase() == 'yes';
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'markdown', 'folio', 'bundle'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, markdown, folio, or bundle');
+  }
+
+  final title = (a['title'] as String).trim();
+  final rawNb = (a['notebook'] as String?)?.trim() ?? '';
+  final textSpec = (a['text'] as String?)?.trim() ?? '';
+  final packs = textSpec.isEmpty ? const <Pack>[] : await _resolveTextPacks(library, textSpec);
+
+  var nb = action == 'init'
+      ? ResearchNotebook(
+          id: 'nb-${title.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '-')}',
+          title: title.isEmpty ? 'Research Notebook' : title,
+          cells: [
+            NotebookCell(
+              id: 'c-1',
+              kind: NotebookCellKind.narrative,
+              title: 'Research Question',
+              content: 'State the corpus scope, research question, and inclusion rules here.',
+            ),
+            NotebookCell(
+              id: 'c-2',
+              kind: NotebookCellKind.command,
+              title: 'Inspect installed corpus',
+              command: textSpec.isEmpty ? 'texts' : 'textometry $textSpec',
+            ),
+          ],
+        )
+      : _parseNotebookInput(rawNb, title.isEmpty ? 'Research Notebook' : title);
+
+  if (packs.isNotEmpty) {
+    nb = nb.withPackReceipts(packs);
+  }
+
+  if (action == 'subcorpus') {
+    final qStr = (a['query'] as String?)?.trim() ?? '';
+    if (qStr.isEmpty) throw UserError('Provide --query for action=subcorpus');
+    if (packs.isEmpty) throw UserError('Provide --text for action=subcorpus');
+    final q = Query.parse(qStr);
+    final includedIds = <String>[];
+    final excludedIds = <String>[];
+    final reasons = <String, String>{};
+    var incHits = 0;
+    var excHits = 0;
+    for (final p in packs) {
+      final hits = q.run(p);
+      final count = hits.fold<int>(0, (n, h) => n + math.max(1, h.spans.length));
+      if (count > 0) {
+        includedIds.add(p.info.id);
+        incHits += count;
+      } else {
+        excludedIds.add(p.info.id);
+        reasons[p.info.id] = '0 matches for query';
+        excHits += 0;
+      }
+    }
+    nb = nb
+        .recordCommand('search $textSpec "$qStr"', origin: 'cli', ok: true)
+        .saveSubcorpus(
+          NotebookSubcorpusSelection(
+            name: (a['name'] as String).trim(),
+            query: qStr,
+            includedIds: includedIds,
+            excludedIds: excludedIds,
+            includedHits: incHits,
+            excludedHits: excHits,
+            exclusionReasons: reasons,
+          ),
+        );
+  }
+
+  var executedCommands = 0;
+  var failedCommands = 0;
+  if (action == 'replay') {
+    final session = FolioScriptSession(library);
+    final replayedCells = <NotebookCell>[];
+    final history = [...nb.commandHistory];
+    for (final cell in nb.cells) {
+      if (cell.kind == NotebookCellKind.command && cell.command.trim().isNotEmpty) {
+        final steps = await session.run(cell.command);
+        executedCommands++;
+        final allOk = steps.every((s) => s.ok);
+        if (!allOk) failedCommands++;
+        final outText = [for (final s in steps) s.text].where((t) => t.isNotEmpty).join('\n');
+        final totalMs = steps.fold<int>(0, (n, s) => n + s.elapsedMs);
+        replayedCells.add(cell.copyWith(outputText: outText));
+        history.add(
+          NotebookCommandEntry(
+            command: cell.command,
+            origin: 'replay',
+            ok: allOk,
+            elapsedMs: totalMs,
+          ),
+        );
+      } else {
+        replayedCells.add(cell);
+      }
+    }
+    nb = nb.copyWith(cells: replayedCells, commandHistory: history);
+  }
+
+  final String? output;
+  if (action == 'to-script' || format == 'folio') {
+    output = nb.toFolioScript(includePrivate: includePrivate);
+  } else if (format == 'markdown') {
+    output = nb.toMarkdown(
+      includePrivate: includePrivate,
+      packs: packs,
+      toolVersion: 'CrispFolio $folioVersionLabel',
+    );
+  } else if (format == 'bundle') {
+    output = const JsonEncoder.withIndent('  ').convert(
+      nb.toPublicBundle(
+        includePrivate: includePrivate,
+        packs: packs,
+        toolVersion: 'CrispFolio $folioVersionLabel',
+      ),
+    );
+  } else if (format == 'json') {
+    output = const JsonEncoder.withIndent('  ').convert(nb.toJson(includePrivate: includePrivate));
+  } else {
+    output = null;
+  }
+
+  final privacy = nb.privacyRedactionSummary(includePrivate: includePrivate);
+  return {
+    'action': action,
+    'format': format,
+    'include_private': includePrivate,
+    'executed_commands': executedCommands,
+    'failed_commands': failedCommands,
+    'privacy_summary': privacy,
+    'notebook': nb.toJson(includePrivate: includePrivate),
+    'output': ?output,
+    if (packs.isNotEmpty) 'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showNotebook(Json r) {
+  if (r['output'] case final String out) return out;
+  final nb = (r['notebook'] as Map<Object?, Object?>?) ?? const {};
+  final cells = (nb['cells'] as List?) ?? const [];
+  final subs = (nb['subcorpora'] as List?) ?? const [];
+  final priv = (r['privacy_summary'] as Map<Object?, Object?>?) ?? const {};
+  return 'Research Notebook "${nb['title']}" (${r['action']}): ${cells.length} cell(s), '
+      '${subs.length} subcorpora'
+      '${(r['executed_commands'] as int? ?? 0) > 0 ? ' · replayed ${r['executed_commands']} command(s) (${r['failed_commands']} failed)' : ''}'
+      ' · public redaction: stripped ${priv['stripped_private_cells'] ?? 0} private cell(s), '
+      '${priv['stripped_private_notes'] ?? 0} note(s), ${priv['redacted_restricted_passages'] ?? 0} restricted passage(s)';
+}
+
+const _intertextNetworkCommand = Command(
+  'intertext-network',
+  'corpus_intertext_network',
+  'Build a multi-evidence intertextuality network linking works, witnesses, and passages while '
+      'keeping explicit citations, lexical reuse, allusive reuse, semantic paraphrases, and '
+      'human-reviewed links distinct, surfacing chronology, uncertain direction, competing common '
+      'sources, unmatched bridges, and filter-preserving CSV/GraphML/DOT exports.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'evidence',
+      'Comma-separated evidence kinds: all, explicitCitation, lexical, allusive, semantic, reviewed',
+      fallback: 'all',
+    ),
+    Param(
+      'mode',
+      'Reuse detection mode: hybrid, verbatim, allusion, tesserae, or all',
+      fallback: 'hybrid',
+    ),
+    Param('common_source', 'Optional comma-separated canonical anchor IDs (e.g. vulgata,sblgnt)'),
+    Param('reviews', 'Optional reviewer/adjudication decisions (@file supported)', table: true),
+    Param('min_weight', 'Minimum edge score/weight filter', fallback: '0.0'),
+    Param(
+      'uncertain_only',
+      'yes: keep only edges with uncertain, contemporary, or reversed chronological direction',
+      fallback: 'no',
+    ),
+    Param('include_unmatched', 'yes: include unmatched external citation bridges', fallback: 'yes'),
+    Param('format', 'Output format: text, json, csv, graphml, or dot', fallback: 'text'),
+  ],
+  _intertextNetwork,
+  _showIntertextNetwork,
+);
+
+Future<Json> _intertextNetwork(Library library, Json a) async {
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'text', 'json', 'csv', 'graphml', 'dot'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, csv, graphml, or dot');
+  }
+  final mode = ReuseMode.values
+      .where((m) => m.name == (a['mode'] as String).trim().toLowerCase())
+      .firstOrNull;
+  if (mode == null) {
+    throw UserError(
+      'Unknown mode "${a['mode']}": use hybrid, verbatim, allusion, tesserae, or all',
+    );
+  }
+
+  final minWeight = double.tryParse((a['min_weight'] as String).trim());
+  if (minWeight == null || minWeight < 0) {
+    throw UserError('min_weight must be a non-negative number');
+  }
+
+  final rawEv = (a['evidence'] as String).trim();
+  final Set<IntertextEvidenceKind> evKinds;
+  if (rawEv.isEmpty || rawEv.toLowerCase() == 'all') {
+    evKinds = IntertextEvidenceKind.values.toSet();
+  } else {
+    evKinds = <IntertextEvidenceKind>{};
+    for (final part in rawEv.split(',')) {
+      final key = part.trim().toLowerCase();
+      if (key.isEmpty) continue;
+      final matched = switch (key) {
+        'explicit' || 'explicitcitation' => IntertextEvidenceKind.explicitCitation,
+        'lexical' => IntertextEvidenceKind.lexical,
+        'allusive' || 'allusion' => IntertextEvidenceKind.allusive,
+        'semantic' || 'paraphrase' => IntertextEvidenceKind.semantic,
+        'reviewed' => IntertextEvidenceKind.reviewed,
+        _ => null,
+      };
+      if (matched == null) {
+        throw UserError(
+          'Unknown evidence kind "$part": use explicitCitation, lexical, allusive, semantic, or reviewed',
+        );
+      }
+      evKinds.add(matched);
+    }
+  }
+
+  final commonSources = {
+    for (final s in ((a['common_source'] as String?) ?? '').split(','))
+      if (s.trim().isNotEmpty) s.trim(),
+  };
+
+  List<ReuseMatch> matches = const [];
+  List<ReuseCluster> clusters = const [];
+  if (packs.length >= 2) {
+    final recipe = ReuseRecipe(mode: mode, commonSourceIds: commonSources.toList());
+    final idx = ReuseIndex.build(packs, recipe: recipe);
+    matches = idx.scanAll();
+    if (commonSources.isNotEmpty) {
+      matches = annotateCommonSources(matches, commonSources);
+    }
+    final packYears = <String, int>{for (final p in packs) p.info.id: ?inferPackYear(p.info)};
+    clusters = clusterReuses(matches, packYears: packYears);
+  }
+
+  AdjudicationMergeResult? adj;
+  final rawRev = (a['reviews'] as String?)?.trim() ?? '';
+  if (rawRev.isNotEmpty) {
+    try {
+      final decs = parseReviewerDecisions(rawRev);
+      adj = mergeReviewerDecisions(decs, currentPacks: {for (final p in packs) p.info.id: p});
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+  }
+
+  final filter = IntertextFilter(
+    evidenceKinds: evKinds,
+    minWeight: minWeight,
+    uncertainDirectionOnly: (a['uncertain_only'] as String).trim().toLowerCase() == 'yes',
+    includeUnmatched: (a['include_unmatched'] as String).trim().toLowerCase() != 'no',
+  );
+
+  final net = buildIntertextualityNetwork(
+    packs,
+    reuseMatches: matches,
+    clusters: clusters,
+    adjudicated: adj,
+    commonSourceIds: commonSources,
+    filter: filter,
+  );
+
+  final output = switch (format) {
+    'csv' => net.toCsv(),
+    'graphml' => net.toGraphMl(),
+    'dot' => net.toDot(),
+    _ => null,
+  };
+  return {
+    'format': format,
+    ...net.toJson(),
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showIntertextNetwork(Json r) {
+  if (r['output'] case final String out) return out;
+  final ev = (r['evidence_counts'] as Map<Object?, Object?>?) ?? const {};
+  final evSummary = ev.entries.map((e) => '${e.key}=${e.value}').join(', ');
+  final lines = <String>[
+    'Intertextuality Network: ${r['node_count']} nodes · ${r['edge_count']} edges · '
+        '${r['unmatched_bridge_count']} unmatched bridge(s)'
+        '${evSummary.isNotEmpty ? ' ($evSummary)' : ''}',
+  ];
+  for (final e in _list(r, 'edges').take(12)) {
+    final cs = (e['competing_common_sources'] as List?) ?? const [];
+    lines.add(
+      '  [${e['evidence_kind']}/${e['subtype']}] ${e['source_id']} ${e['source_ref']} -> '
+      '${e['target_id']} ${e['target_ref']} (${e['direction_status']}'
+      '${cs.isNotEmpty ? ', common: ${cs.join(', ')}' : ''})',
+    );
+  }
+  for (final u in _list(r, 'unmatched_bridges').take(5)) {
+    lines.add(
+      '  [unmatched] ${u['source_id']} ${u['source_ref']} -> ${u['cited_target']} (${u['reason']})',
+    );
+  }
+  return lines.join('\n');
 }

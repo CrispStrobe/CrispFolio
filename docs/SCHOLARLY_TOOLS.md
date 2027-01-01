@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **320-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **340-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -78,19 +78,22 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **80 canonical authors and 115 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **88 canonical authors and 125 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
-| Parameter | Description |
-|---|---|
-| `query` | Author or work name in any script, or a canonical `author:` / `work:` ID |
-| `--text` | Resolve the four-level scholarly identity of an installed edition |
+| Parameter | Default | Description |
+|---|---|---|
+| `query` | *(list register)* | Author or work name in any script, or a canonical `author:` / `work:` ID |
+| `--text` | *(none)* | Resolve the four-level scholarly identity of an installed edition |
+| `--kind` | `works` | When exporting TSV without a query: `works` or `authors` |
+| `--format` | `text` | Output format: `text`, `tsv`, or `json` |
 
 ```sh
 folio identity "Moreh Nevukhim"
 folio identity "ܐܝܣܐܓܘܓܐ"
-folio identity "מלות ההגיון"
+folio identity "Periphyseon" --format=tsv
+folio identity --kind=authors --format=tsv > canonical_authors.tsv
 folio identity --text=maimonides-guide
 ```
 
@@ -156,10 +159,10 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **90 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, and save related installed editions as a reusable search scope.
+Explore **100 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, export Gephi/Graphviz networks, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
-Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links and clickable **Terminology across this chain** concept chips.
+Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links, copy **TSV** or **GraphML** reception networks in one tap, and click **Philosophical terms** concept chips across the chain.
 
 ### Parameters (`folio reception` / MCP `trace_reception`)
 
@@ -185,7 +188,7 @@ folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-traditi
 
 ## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-CrispFolio maintains a structured register of **33 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
+CrispFolio maintains a structured register of **37 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
 
 ### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
 

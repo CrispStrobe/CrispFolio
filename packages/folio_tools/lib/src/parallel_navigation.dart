@@ -372,6 +372,22 @@ class ParallelIndex {
     }
     final token = (source.start(passage) + source.end(passage)) / 2;
     if (_editorialPair) return _atEditorial(token.floor());
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final stretches = standoff.partBesideFor(source, passage, target);
+      if (stretches != null) {
+        final seen = <int>{};
+        final choices = <ParallelPreview>[];
+        for (final s in stretches) {
+          if (s.to <= s.from) continue;
+          final p = target.passageOf(s.from);
+          if (!seen.add(p)) continue;
+          final at = s.from;
+          final text = _preview(target, p, at);
+          if (text.isNotEmpty) choices.add((passage: p, token: at, text: text));
+        }
+        return (method: standoff.methodLabel, choices: choices);
+      }
+    }
     if (_reference) {
       final choices = <ParallelPreview>[];
       for (final i in alongside(source, passage, target)) {
@@ -417,13 +433,26 @@ class ParallelIndex {
   /// True for the explicitly supported reference/edition routes. Scrolling
   /// need not run an expensive generic alignment merely to abstain.
   bool get hasReferenceEvidence =>
-      _teaching || _judaica || _reference || usesEditorialAddresses || _editorialPair;
+      _teaching ||
+      _judaica ||
+      _reference ||
+      usesEditorialAddresses ||
+      _editorialPair ||
+      StandoffAlignment.of(source, target) != null;
 
   /// Optional structural estimate for a visible token, not a stored word link.
   /// Preserve the same moved/omitted chapter boundaries as passage previews.
   /// Never use the unbounded whole-text proportional fallback.
   ({int token, String method})? estimatedScrollPosition(int token) {
-    if (hasReferenceEvidence || token < 0 || token >= source.tokenCount || target.tokenCount == 0) {
+    if (token < 0 || token >= source.tokenCount || target.tokenCount == 0) return null;
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final at = standoff.targetTokenFor(source, token, target);
+      if (at != null && at >= 0 && at < target.tokenCount) {
+        return (token: at, method: standoff.methodLabel);
+      }
+      return null;
+    }
+    if (hasReferenceEvidence) {
       return null;
     }
     final prediction = _predict(source.passageOf(token), visible: token);
@@ -440,13 +469,28 @@ class ParallelIndex {
   }
 
   /// Use an explicit word position (rather than a passage midpoint) when an
-  /// editorial chapter map is available. Other pairs keep their existing
-  /// passage-level behavior; this is not a continuous word-alignment claim.
-  ParallelSuggestions atToken(int token) => token < 0 || token >= source.tokenCount
-      ? (method: 'none', choices: <ParallelPreview>[])
-      : _editorialPair
-      ? _atEditorial(token)
-      : at(source.passageOf(token));
+  /// editorial chapter map or stand-off alignment is available. Other pairs keep
+  /// their existing passage-level behavior.
+  ParallelSuggestions atToken(int token) {
+    if (token < 0 || token >= source.tokenCount) {
+      return (method: 'none', choices: <ParallelPreview>[]);
+    }
+    if (_editorialPair) return _atEditorial(token);
+    if (StandoffAlignment.of(source, target) case final standoff?) {
+      final targetTok = standoff.targetTokenFor(source, token, target);
+      if (targetTok != null && targetTok >= 0 && targetTok < target.tokenCount) {
+        final p = target.passageOf(targetTok);
+        final text = _preview(target, p, targetTok);
+        if (text.isNotEmpty) {
+          return (
+            method: standoff.methodLabel,
+            choices: [(passage: p, token: targetTok, text: text)],
+          );
+        }
+      }
+    }
+    return at(source.passageOf(token));
+  }
 
   ParallelSuggestions _atEditorial(int token) {
     final projection = editorialPosition(token);

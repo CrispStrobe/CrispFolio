@@ -1,0 +1,203 @@
+"""Build, Dart-verify, and publish stand-off AlignmentExchangeDocument packs to cstr/crispfolio-sources."""
+import argparse
+import hashlib
+import json
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+REPO = "cstr/crispfolio-sources"
+DATE = "2027-01-01"
+PLAN = "https://github.com/CrispStrobe/CrispFolio/blob/main/PLAN.md"
+PAIRS_FILE = Path(__file__).with_name("standoff_alignment_pairs.json")
+
+
+def sha(raw: bytes) -> str:
+    return hashlib.sha256(raw).hexdigest()
+
+
+def run(cmd: list[str]) -> str:
+    print("+", " ".join(cmd), flush=True)
+    proc = subprocess.run(cmd, check=True, text=True, capture_output=True)
+    if proc.stdout.strip():
+        print(proc.stdout.strip(), flush=True)
+    if proc.stderr.strip():
+        print(proc.stderr.strip(), file=sys.stderr, flush=True)
+    return proc.stdout.strip()
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--pairs", type=Path, default=PAIRS_FILE)
+    ap.add_argument("--work-dir", type=Path, default=Path("/tmp/crispfolio-standoff"))
+    ap.add_argument("--encoder", default="e5", choices=("auto", "none", "labse", "e5", "bge-m3"))
+    ap.add_argument("--only", help="Comma-separated subset of pair IDs to run")
+    ap.add_argument("--publish", action="store_true")
+    args = ap.parse_args()
+
+    pairs = json.loads(args.pairs.read_text(encoding="utf-8"))
+    if args.only:
+        wanted = {x.strip() for x in args.only.split(",") if x.strip()}
+        pairs = [p for p in pairs if p["id"] in wanted]
+
+    work_dir: Path = args.work_dir
+    cache_dir = work_dir / "http_cache"
+    exports_dir = work_dir / "exports"
+    out_dir = work_dir / "alignments"
+    for d in (cache_dir, exports_dir, out_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    # 1. Export philosophical terminology registry once
+    terms_path = work_dir / "terms.json"
+    run(["dart", "run", "tool/export_pack_tokens.dart", "export-terms", str(terms_path)])
+
+    # 2. Export all distinct CrispFolio packs once
+    exported: dict[str, Path] = {}
+    for p in pairs:
+        for wid in (p["sourceId"], p["targetId"]):
+            if wid in exported:
+                continue
+            out_json = exports_dir / f"{wid.replace('/', '_')}.json"
+            run([
+                "dart", "run", "tool/export_pack_tokens.dart",
+                "export", wid, str(out_json),
+                "--cache-dir", str(cache_dir),
+            ])
+            exported[wid] = out_json
+
+    # 3. Align each pair and verify all 4 reader views in Dart
+    results = []
+    files_to_upload: dict[str, bytes] = {}
+    for p in pairs:
+        pid = p["id"]
+        align_path = out_dir / f"{pid}.align.json.gz"
+        receipt_path = out_dir / f"{pid}.receipt.json"
+        run([
+            sys.executable, "tool/align_pair.py",
+            "--source", str(exported[p["sourceId"]]),
+            "--target", str(exported[p["targetId"]]),
+            "--terms", str(terms_path),
+            "--encoder", args.encoder,
+            "--out", str(align_path),
+            "--receipt", str(receipt_path),
+        ])
+        verify_out = run([
+            "dart", "run", "tool/export_pack_tokens.dart",
+            "verify", p["sourceId"], p["targetId"], str(align_path),
+            "--cache-dir", str(cache_dir),
+        ])
+        verify_json = json.loads(verify_out.splitlines()[-1])
+        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
+        raw_bytes = align_path.read_bytes()
+        repo_path = f"alignments/{pid}.align.json.gz"
+        files_to_upload[repo_path] = raw_bytes
+        results.append({
+            "id": pid,
+            "author": p["author"],
+            "work": p["work"],
+            "sourceId": p["sourceId"],
+            "targetId": p["targetId"],
+            "path": repo_path,
+            "bytes": len(raw_bytes),
+            "sha256": sha(raw_bytes),
+            "alignReceipt": receipt,
+            "dartVerify": verify_json,
+        })
+
+    if not args.publish:
+        print(json.dumps({"published": False, "count": len(results), "results": results}, ensure_ascii=False, indent=2))
+        return
+
+    from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
+
+    api = HfApi(token=os.environ["HF_TOKEN"])
+    parent = api.repo_info(REPO, repo_type="dataset").sha
+    existing_files = set(api.list_repo_files(REPO, repo_type="dataset", revision=parent))
+
+    def remote(path: str, revision: str = parent) -> bytes:
+        return Path(
+            hf_hub_download(REPO, path, repo_type="dataset", revision=revision, token=api.token)
+        ).read_bytes()
+
+    # Merge into alignments/index.json (append/update by pair id)
+    index_path = "alignments/index.json"
+    existing_index: dict[str, dict] = {}
+    if index_path in existing_files:
+        prev = json.loads(remote(index_path).decode("utf-8"))
+        for entry in prev.get("alignments", []):
+            existing_index[entry["id"]] = entry
+
+    for r in results:
+        existing_index[r["id"]] = {
+            "id": r["id"],
+            "author": r["author"],
+            "work": r["work"],
+            "sourceId": r["sourceId"],
+            "targetId": r["targetId"],
+            "sourceLanguage": r["alignReceipt"]["sourceLanguage"],
+            "targetLanguage": r["alignReceipt"]["targetLanguage"],
+            "path": r["path"],
+            "bytes": r["bytes"],
+            "sha256": r["sha256"],
+            "encoder": r["alignReceipt"]["encoder"],
+            "paragraphUnitsAligned": r["alignReceipt"]["paragraphUnitsAligned"],
+            "sentenceUnitsAligned": r["alignReceipt"]["sentenceUnitsAligned"],
+            "wordLinksTotal": r["alignReceipt"]["wordLinksTotal"],
+            "wordLinksSure": r["alignReceipt"]["wordLinksSure"],
+            "terminologyAnchorHits": r["alignReceipt"]["terminologyAnchorHits"],
+            "updated": DATE,
+        }
+
+    index_doc = {
+        "schemaVersion": 1,
+        "updated": DATE,
+        "alignments": [existing_index[k] for k in sorted(existing_index)],
+    }
+    index_raw = (json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    files_to_upload[index_path] = index_raw
+
+    audit = {
+        "plan": PLAN,
+        "lane": "PAIR-07-Wave-1",
+        "date": DATE,
+        "parent": parent,
+        "encoder": args.encoder,
+        "count": len(results),
+        "pairs": results,
+    }
+    audit_raw = (json.dumps(audit, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    audit_path = f"audit/standoff-alignments-{sha(audit_raw)[:16]}.json"
+    files_to_upload[audit_path] = audit_raw
+
+    ops = [
+        CommitOperationAdd(path_in_repo=path, path_or_fileobj=raw)
+        for path, raw in files_to_upload.items()
+    ]
+    commit = api.create_commit(
+        repo_id=REPO,
+        repo_type="dataset",
+        revision="main",
+        parent_commit=parent,
+        operations=ops,
+        commit_message=f"PAIR-07 Wave 1: publish {len(results)} verified 4-level stand-off alignments ({args.encoder})",
+    )
+    print("Committed HF revision:", commit.oid, "audit:", audit_path, flush=True)
+
+    # Read-back SHA-256 verification for every uploaded file
+    for path, expected_raw in files_to_upload.items():
+        actual = remote(path, commit.oid)
+        if sha(actual) != sha(expected_raw):
+            raise RuntimeError(f"read-back SHA-256 mismatch for {path}")
+    print("Verified HF revision:", commit.oid, "audit:", audit_path, flush=True)
+    for r in results:
+        print(
+            f"ALIGNED\t{r['id']}\t{r['path']}\t{r['bytes']}\t{r['sha256']}\t"
+            f"p={r['alignReceipt']['paragraphUnitsAligned']}\ts={r['alignReceipt']['sentenceUnitsAligned']}\t"
+            f"w={r['alignReceipt']['wordLinksTotal']}(sure={r['alignReceipt']['wordLinksSure']})",
+            flush=True,
+        )
+
+
+if __name__ == "__main__":
+    main()

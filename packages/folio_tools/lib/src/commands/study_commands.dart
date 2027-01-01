@@ -1158,9 +1158,17 @@ final List<Command> _studyCommands = [
     const [
       Param('text', 'Installed text ID to resolve four-level scholarly identity for'),
       Param('query', 'Author or work name in any script, or canonical author:/work: ID'),
+      Param(
+        'kind',
+        'When exporting TSV without a query: works (default) or authors',
+        fallback: 'works',
+      ),
+      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
     ],
     _identity,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['jsonText'] case final String jt) return jt;
       final lines = <String>[];
       if (r['ambiguous'] == true) {
         lines.add(
@@ -2328,22 +2336,42 @@ Future<Json> _terms(Library library, Json a) async {
 }
 
 Future<Json> _identity(Library library, Json a) async {
+  final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
+  if (!const {'text', 'tsv', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, or json');
+  }
+  final kind = (a['kind'] as String? ?? 'works').trim().toLowerCase();
+  if (!const {'works', 'authors'}.contains(kind)) {
+    throw UserError('Unknown kind "$kind": use works or authors');
+  }
   final textId = (a['text'] as String? ?? '').trim();
   final query = (a['query'] as String? ?? '').trim();
   if (textId.isNotEmpty) {
     final info = library.packs.where((p) => p.id == textId).firstOrNull;
     final resolved = info ?? (await library.open(textId)).info;
     final identity = ScholarlyIdentity.fromPackInfo(resolved);
-    return {
+    final out = <String, Object?>{
       'edition': identity.toJson(),
       if (identity.authorRecord != null) 'author': identity.authorRecord!.toJson(),
       if (identity.workRecord != null) 'work': identity.workRecord!.toJson(),
     };
+    if (fmt == 'tsv') {
+      out['tsv'] = kind == 'authors'
+          ? exportScholarlyAuthorsTsv([if (identity.authorRecord != null) identity.authorRecord!])
+          : exportScholarlyWorksTsv([if (identity.workRecord != null) identity.workRecord!]);
+    } else if (fmt == 'json') {
+      out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+    }
+    return out;
   }
   if (query.isNotEmpty) {
     final ambiguous = isAmbiguousShortAuthorName(query);
     if (ambiguous) {
-      return {'query': query, 'ambiguous': true};
+      final out = <String, Object?>{'query': query, 'ambiguous': true};
+      if (fmt == 'json') {
+        out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+      }
+      return out;
     }
     final author = lookupScholarlyAuthor(query);
     final work = lookupScholarlyWork(query, author: author?.preferredName);
@@ -2361,7 +2389,7 @@ Future<Json> _identity(Library library, Json a) async {
           (author != null && id.authorId == author.id) || (work != null && id.workId == work.id);
       if (matches) editions.add(id.toJson());
     }
-    return {
+    final out = <String, Object?>{
       'query': query,
       'ambiguous': false,
       if (author != null) 'author': author.toJson(),
@@ -2369,8 +2397,22 @@ Future<Json> _identity(Library library, Json a) async {
       if (authorWorks.isNotEmpty) 'works': [for (final w in authorWorks) w.toJson()],
       if (editions.isNotEmpty) 'editions': editions,
     };
+    if (fmt == 'tsv') {
+      if (kind == 'authors' || (work == null && authorWorks.isEmpty && author != null)) {
+        out['tsv'] = exportScholarlyAuthorsTsv([?author]);
+      } else {
+        out['tsv'] = exportScholarlyWorksTsv([
+          ?work,
+          for (final w in authorWorks)
+            if (w.id != work?.id) w,
+        ]);
+      }
+    } else if (fmt == 'json') {
+      out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+    }
+    return out;
   }
-  return {
+  final out = <String, Object?>{
     'authors': [for (final author in canonicalScholarlyAuthors) author.toJson()],
     'works': [for (final work in canonicalScholarlyWorks) work.toJson()],
     'editions': [
@@ -2378,6 +2420,14 @@ Future<Json> _identity(Library library, Json a) async {
         if (info.references != 'lexicon') ScholarlyIdentity.fromPackInfo(info).toJson(),
     ],
   };
+  if (fmt == 'tsv') {
+    out['tsv'] = kind == 'authors'
+        ? exportScholarlyAuthorsTsv(canonicalScholarlyAuthors)
+        : exportScholarlyWorksTsv(canonicalScholarlyWorks);
+  } else if (fmt == 'json') {
+    out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+  }
+  return out;
 }
 
 Future<Json> _quotations(Library library, Json a) async {

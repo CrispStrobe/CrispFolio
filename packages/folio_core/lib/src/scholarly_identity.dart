@@ -1175,6 +1175,109 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     },
     externalIds: {AuthorityScheme.wikidata: 'Q468674'},
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:parmenides',
+    preferredName: 'Parmenides of Elea',
+    floruit: 'fl. early 5th c. BCE',
+    aliases: ['Parmenides', 'Parmenides Eleates'],
+    scriptVariants: {
+      'grc': ['Παρμενίδης', 'Παρμενίδης ὁ Ἐλεάτης'],
+      'la': ['Parmenides'],
+      'ar': ['بارمنيدس', 'برمنيدس'],
+      'he': ['פרמנידס'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q125551'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:heraclitus',
+    preferredName: 'Heraclitus of Ephesus',
+    floruit: 'c. 535–475 BCE',
+    aliases: ['Heraclitus', 'Heraklit', 'Héraclite'],
+    scriptVariants: {
+      'grc': ['Ἡράκλειτος', 'Ἡράκλειτος ὁ Ἐφέσιος'],
+      'la': ['Heraclitus'],
+      'ar': ['هرقليطس', 'هيراقليطس'],
+      'he': ['הרקליטוס'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q41155'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:epicurus',
+    preferredName: 'Epicurus',
+    floruit: '341–270 BCE',
+    aliases: ['Epikur', 'Épicure', 'Epicurus of Samos'],
+    scriptVariants: {
+      'grc': ['Ἐπίκουρος'],
+      'la': ['Epicurus'],
+      'ar': ['أبيقور', 'أبيقورس'],
+      'he': ['אפיקורוס'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q43216'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:lucretius',
+    preferredName: 'Lucretius',
+    floruit: 'c. 99–55 BCE',
+    aliases: ['Titus Lucretius Carus', 'Lukrez', 'Lucrèce'],
+    scriptVariants: {
+      'la': ['Titus Lucretius Carus', 'Lucretius'],
+      'ar': ['لوكريتيوس'],
+      'he': ['לוקרטיוס'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q47154'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:john-scottus-eriugena',
+    preferredName: 'John Scottus Eriugena',
+    floruit: 'c. 815–877',
+    aliases: [
+      'Johannes Scottus Eriugena',
+      'Iohannes Scottus Eriugena',
+      'Eriugena',
+      'Erigena',
+      'Johannes Scotus Eriugena',
+    ],
+    scriptVariants: {
+      'la': ['Iohannes Scottus Eriugena', 'Johannes Scotus Erigena'],
+      'de': ['Johannes Scottus Eriugena'],
+      'fr': ['Jean Scot Érigène'],
+      'he': ['יוחנן סקוטוס אריוגנה'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q211820'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:bhartrhari',
+    preferredName: 'Bhartṛhari',
+    floruit: '5th c. CE',
+    aliases: ['Bhartrhari', 'Bhartrihari'],
+    scriptVariants: {
+      'sa': ['भर्तृहरि', 'Bhartṛhari'],
+      'ar': ['بهارتريهاري'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q703684'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:ramanuja',
+    preferredName: 'Rāmānuja',
+    floruit: '1017–1137',
+    aliases: ['Ramanuja', 'Ramanujacharya', 'Śrī Rāmānuja'],
+    scriptVariants: {
+      'sa': ['रामानुज', 'रामानुजाचार्य', 'Rāmānuja'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q1741798'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:edmund-husserl',
+    preferredName: 'Edmund Husserl',
+    floruit: '1859–1938',
+    aliases: ['Husserl', 'Edmund Gustav Albrecht Husserl'],
+    scriptVariants: {
+      'de': ['Edmund Husserl'],
+      'ar': ['إدموند هوسرل', 'هوسرل'],
+      'he': ['אדמונד הוסרל', 'הוסרל'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q58586'},
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).
@@ -2557,6 +2660,118 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
       'de': ['Enthüllung der Beweismethoden'],
     },
   ),
+  ScholarlyWorkRecord(
+    id: 'work:parmenides/on-nature',
+    authorId: 'author:parmenides',
+    preferredTitle: 'On Nature (Peri Physeōs)',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Περὶ φύσεως', 'Peri physeos'],
+      'la': ['De natura (Parmenides)'],
+      'de': ['Über das Sein', 'Lehrgedicht des Parmenides'],
+      'fr': ['Sur la nature (Parménide)'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:heraclitus/fragments',
+    authorId: 'author:heraclitus',
+    preferredTitle: 'Fragments (Heraclitus)',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Ἡρακλείτου ἀποσπάσματα'],
+      'de': ['Fragmente (Heraklit)'],
+      'fr': ['Fragments (Héraclite)'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:epicurus/letter-to-menoeceus',
+    authorId: 'author:epicurus',
+    preferredTitle: 'Letter to Menoeceus',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Ἐπιστολὴ πρὸς Μενοικέα'],
+      'la': ['Epistula ad Menoeceum'],
+      'de': ['Brief an Menoikeus'],
+      'fr': ['Lettre à Ménécée'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:lucretius/de-rerum-natura',
+    authorId: 'author:lucretius',
+    preferredTitle: 'De rerum natura',
+    originalLanguage: 'la',
+    titleVariants: {
+      'la': ['De rerum natura'],
+      'en': ['On the Nature of Things'],
+      'de': ['Über die Natur der Dinge'],
+      'fr': ['De la nature des choses'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:john-scottus-eriugena/periphyseon',
+    authorId: 'author:john-scottus-eriugena',
+    preferredTitle: 'Periphyseon (De divisione naturae)',
+    originalLanguage: 'la',
+    titleVariants: {
+      'la': ['Periphyseon', 'De divisione naturae'],
+      'de': ['Über die Einteilung der Natur'],
+      'fr': ['De la division de la nature'],
+      'en': ['On the Division of Nature'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:bhartrhari/vakyapadiya',
+    authorId: 'author:bhartrhari',
+    preferredTitle: 'Vākyapadīya',
+    originalLanguage: 'sa',
+    titleVariants: {
+      'sa': ['वाक्यपदीय', 'Vākyapadīya', 'Vakyapadiya', 'Trikāṇḍī'],
+      'en': ['Treatise on Sentence and Word'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:ramanuja/sribhashya',
+    authorId: 'author:ramanuja',
+    preferredTitle: 'Śrībhāṣya',
+    originalLanguage: 'sa',
+    titleVariants: {
+      'sa': ['श्रीभाष्य', 'Śrībhāṣya', 'Sribhashya'],
+      'en': ['Commentary on the Brahma Sutras (Ramanuja)'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:edmund-husserl/ideen',
+    authorId: 'author:edmund-husserl',
+    preferredTitle: 'Ideen zu einer reinen Phänomenologie',
+    originalLanguage: 'de',
+    titleVariants: {
+      'de': ['Ideen zu einer reinen Phänomenologie und phänomenologischen Philosophie', 'Ideen I'],
+      'en': ['Ideas Pertaining to a Pure Phenomenology', 'Ideas I'],
+      'fr': ['Idées directrices pour une phénoménologie'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:al-ghazali/al-mustasfa',
+    authorId: 'author:al-ghazali',
+    preferredTitle: 'al-Mustaṣfā min ʿilm al-uṣūl',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['المستصفى من علم الأصول', 'المستصفى', 'al-Mustasfa'],
+      'en': ['The Essential of Legal Theory'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:spinoza/tractatus-de-intellectus-emendatione',
+    authorId: 'author:spinoza',
+    preferredTitle: 'Tractatus de intellectus emendatione',
+    originalLanguage: 'la',
+    titleVariants: {
+      'la': ['Tractatus de intellectus emendatione'],
+      'en': ['Treatise on the Emendation of the Intellect'],
+      'de': ['Abhandlung über die Verbesserung des Verstandes'],
+      'fr': ['Traité de la réforme de l’entendement'],
+    },
+  ),
 ];
 
 /// Looks up a reviewed [ScholarlyAuthorRecord] by canonical ID, name, alias, or
@@ -2706,4 +2921,55 @@ String _slug(String raw) {
       if (!RegExp(r'\s').hasMatch(String.fromCharCode(r))) r.toRadixString(16),
   ];
   return units.isEmpty ? 'unknown' : 'u-${units.take(12).join()}';
+}
+
+String _idTsvCell(String raw) =>
+    raw.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Serializes canonical [authors] (`SCH-04`) to UTF-8 TSV with aliases,
+/// multilingual script variants, floruit dates, and external authority IDs.
+String exportScholarlyAuthorsTsv(List<ScholarlyAuthorRecord> authors) {
+  final out = StringBuffer(
+    'author_id\tpreferred_name\tfloruit\taliases\tscript_variants\texternal_ids\n',
+  );
+  for (final a in authors) {
+    final variants = [
+      for (final e in a.scriptVariants.entries) '${e.key}:${e.value.join(",")}',
+    ].join('; ');
+    final extIds = [for (final e in a.externalIds.entries) '${e.key.name}:${e.value}'].join('; ');
+    out.writeln(
+      [
+        _idTsvCell(a.id),
+        _idTsvCell(a.preferredName),
+        _idTsvCell(a.floruit),
+        _idTsvCell(a.aliases.join('; ')),
+        _idTsvCell(variants),
+        _idTsvCell(extIds),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Serializes canonical [works] (`SCH-04`) to UTF-8 TSV with author ID,
+/// original language, and multilingual title variants.
+String exportScholarlyWorksTsv(List<ScholarlyWorkRecord> works) {
+  final out = StringBuffer(
+    'work_id\tauthor_id\tpreferred_title\toriginal_language\ttitle_variants\n',
+  );
+  for (final w in works) {
+    final variants = [
+      for (final e in w.titleVariants.entries) '${e.key}:${e.value.join(",")}',
+    ].join('; ');
+    out.writeln(
+      [
+        _idTsvCell(w.id),
+        _idTsvCell(w.authorId),
+        _idTsvCell(w.preferredTitle),
+        _idTsvCell(w.originalLanguage),
+        _idTsvCell(variants),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
 }

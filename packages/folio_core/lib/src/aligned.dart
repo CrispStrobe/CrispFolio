@@ -10,6 +10,7 @@ import 'match_texts.dart';
 import 'numbering.dart';
 import 'marks_layer.dart';
 import 'pack.dart';
+import 'standoff_alignment.dart';
 
 /// A stretch of tokens; [to] is exclusive.
 typedef Stretch = ({int from, int to});
@@ -44,6 +45,10 @@ List<AlignedLine> alignedLines(Pack pack, int passage, [Pack? other]) {
         for (final span in map.spans(pack.start(passage), pack.end(passage)))
           AlignedLine((from: span.from, to: span.to), map.beside(other, span.from, span.to)),
       ];
+    }
+    if (StandoffAlignment.of(pack, other)?.alignedLinesFor(pack, passage, other)
+        case final lines?) {
+      return lines;
     }
     if (FacingColumns.of(pack, other) case final facing?) {
       final from = pack.start(passage), to = pack.end(passage), there = facing.beside(from, to);
@@ -168,6 +173,7 @@ List<Stretch> partBeside(Pack pack, int passage, Pack other) =>
       pack,
       other,
     )?.beside(other, pack.start(passage), pack.end(passage)) ??
+    StandoffAlignment.of(pack, other)?.partBesideFor(pack, passage, other) ??
     FacingColumns.of(pack, other)?.beside(pack.start(passage), pack.end(passage)) ??
     (LineGroups.of(pack, other) == null && partsBeside(pack, passage, other) == null
         ? _whole(other, alongside(pack, passage, other))
@@ -185,6 +191,10 @@ List<int> beginningBeside(Pack pack, int passage, Pack other) {
       for (final s in map.beside(other, pack.start(passage), pack.end(passage)))
         if (other.start(other.passageOf(s.from)) == s.from) other.passageOf(s.from),
     ];
+  }
+  if (StandoffAlignment.of(pack, other)?.beginningBesideFor(pack, passage, other)
+      case final passages?) {
+    return passages;
   }
   if (FacingColumns.of(pack, other) case final facing?) {
     return [
