@@ -2157,7 +2157,7 @@ class _WordDetailsState extends State<_WordDetails> {
   }
 
   String _dictionaryTitle(String id) =>
-      _shelf.packs.where((p) => p.id == id).firstOrNull?.shownTitle ?? id;
+      _shelf.packs.where((p) => p.id == id).firstOrNull?.dictionaryCredit ?? id;
 
   String? _studyParallel(int token, Pack other) {
     for (final line in alignedLines(_pack, _pack.passageOf(token), other)) {

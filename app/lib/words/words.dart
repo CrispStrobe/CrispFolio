@@ -310,6 +310,13 @@ String trTitle(String title) => FolioWords._for(appLanguage).title(title);
 
 extension ShownInfo on core.PackInfo {
   String get shownTitle => trTitle(title);
+
+  /// Both ILC selections have the same title but different article coverage.
+  String get dictionaryCredit {
+    if (id != 'qamus-ar' && id != 'qamus-ilc-pilot') return shownTitle;
+    return [shownTitle, ?shownEdition].join(' · ');
+  }
+
   String? get shownEdition {
     final label = edition;
     if (label == null) return null;

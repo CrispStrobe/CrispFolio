@@ -204,6 +204,20 @@ void main() {
     }
   });
 
+  test('Qāmūs article credits distinguish the two editions in each language', () {
+    final original = appLanguage;
+    addTearDown(() => appLanguage = original);
+    final full = qamusInfo();
+    final pilot = catalogue.firstWhere((e) => e.info().id == 'qamus-ilc-pilot').info();
+    for (final language in ['en', 'de', 'fr']) {
+      appLanguage = language;
+      expect(pilot.shownTitle, full.shownTitle);
+      expect(full.dictionaryCredit, contains(full.shownEdition!));
+      expect(pilot.dictionaryCredit, contains(pilot.shownEdition!));
+      expect(pilot.dictionaryCredit, isNot(full.dictionaryCredit));
+    }
+  });
+
   test('the works in the catalogue have their titles in German and French, and no others', () {
     // Names of works and editions, and what is written in other languages.
     final same = {
