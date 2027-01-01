@@ -82,6 +82,16 @@ void main() {
       expect(km.members[0].clusterId, isNot(km.members[2].clusterId));
     });
 
+    test('rollingStylometry fits one window to a short excerpt', () {
+      final excerpt = _pack('short', 'la', [('1.1', 'deus gratia fides')]);
+      final roll = rollingStylometry(excerpt, [docA1, docB1]);
+      expect(roll.windowTokens, 3);
+      expect(roll.stepTokens, 3);
+      expect(roll.windows.single.startToken, 0);
+      expect(roll.windows.single.endToken, 3);
+      expect(roll.shifts, isEmpty);
+    });
+
     test('rollingStylometry detects authorship shift across composite target text', () {
       final composite = _pack('composite', 'la', [
         ('1.1', List.filled(6, 'deus gratia fides spiritus caritas pax').join(' ')),
