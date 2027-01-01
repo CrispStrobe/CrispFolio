@@ -8,17 +8,20 @@ List<CorpusText>? _offered;
 (String, Corpus<_CorpusItem>)? _corpusMade;
 
 Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
+  final forStore = isMcpStoreMode();
   final own = [
     for (final p in library.packs)
-      if (const {'bible', 'plain'}.contains(p.references)) p,
+      if (const {'bible', 'plain'}.contains(p.references) && (!forStore || p.licence.storeSafe)) p,
   ];
-  final key = [for (final p in own) '${p.id}\t${p.author}\t${p.title}'].join('\n');
+  final key = [forStore, for (final p in own) jsonEncode(p.toJson())].join('\n');
   if (_corpusMade case (final made, final corpus) when made == key) return corpus;
   final offered = _offered ??= await corpusTexts(collections);
   final installed = {for (final p in own) p.id: p};
   final corpus = Corpus.of(
     [
-      for (final t in offered) (facts: t.facts, offered: t, own: installed.remove(t.id)),
+      for (final t in offered)
+        if (t.licence.availableInCorpus(forStore: forStore))
+          (facts: t.facts, offered: t, own: installed.remove(t.id)),
       for (final p in installed.values) (facts: factsOf(p), offered: null, own: p),
     ],
     (_CorpusItem t) => t.facts,
@@ -28,6 +31,9 @@ Future<Corpus<_CorpusItem>> _corpusWith(Library library) async {
   _corpusMade = (key, corpus);
   return corpus;
 }
+
+_CorpusWork? _workForEdition(Corpus<_CorpusItem> corpus, String id) =>
+    corpus.workOf((id: id, author: null, title: '', language: '', references: 'plain', book: null));
 
 Future<Json> _corpus(Library library, Json a) async {
   final corpus = await _corpusWith(library);
@@ -59,12 +65,82 @@ Future<Json> _corpus(Library library, Json a) async {
   }
 
   if (words.isEmpty) return authors(corpus.authors);
+  if (_workForEdition(corpus, (a['query'] as String).trim()) case final work?) {
+    return _listed(library, [work], texts, limit, open: true);
+  }
   final found = _lookUp(corpus, words);
   if (found.titled) return _listed(library, found.works, texts, limit, open: true);
   if (found.authors.length > 1) return authors(found.authors);
   return {
     ..._listed(library, found.works, texts, limit),
     if (found.others.isNotEmpty) 'other_authors': found.others.take(limit).toList(),
+  };
+}
+
+Future<Json> _findEditions(Library library, Json a) async {
+  final query = (a['text'] as String).trim(), corpus = await _corpusWith(library);
+  if (query.isEmpty) throw UserError('Enter an edition ID or a work title.');
+  final language = (a['language'] as String?)?.trim().toLowerCase();
+  final installedOnly = a['installed'] == 'yes';
+  final work = _workForEdition(corpus, query);
+  final editionId = work?.variants.any((t) => t.facts.id == query) == true ? query : null;
+  final authority = query.startsWith('work:') ? lookupScholarlyWork(query) : null;
+  final words = plainName(authority?.preferredTitle ?? query).split(' ')
+    ..removeWhere((w) => w.isEmpty);
+  final works = work != null ? [work] : _lookUp(corpus, words).works;
+  final listed = _listed(
+    library,
+    works,
+    (work) => [
+      for (final t in work.variants)
+        if ((!installedOnly || t.own != null) &&
+            (language == null || t.facts.language.split('-').first == language) &&
+            (editionId == null || !work.areApart(editionId, t.facts.id)))
+          t,
+    ],
+    works.length,
+    open: true,
+  );
+  if (editionId == null) return listed;
+  final docs = library is StandoffAlignmentLibrary
+      ? await (library as StandoffAlignmentLibrary).standoffAlignmentStore.listAlignments(
+          editionId: editionId,
+        )
+      : const <AlignmentExchangeDocument>[];
+  final visible = {
+    editionId,
+    for (final group in _list(listed, 'languages'))
+      for (final item in _list(group, 'texts')) item['id'],
+  };
+  RemoteStandoffAlignmentIndex? published;
+  final requestPublished = a['published'] == 'yes';
+  if (requestPublished) {
+    try {
+      published = await fetchRemoteStandoffIndex(
+        client: standoffRemoteClientOverride,
+        baseUri: standoffRemoteBaseUriOverride,
+      ).timeout(const Duration(seconds: 8));
+    } on Exception {
+      // Catalogue edition discovery is still available offline.
+    }
+  }
+  return {
+    ...listed,
+    'edition_id': editionId,
+    'stored_alignments': [
+      for (final doc in docs)
+        if (visible.contains(doc.provenance.sourceEditionId) &&
+            visible.contains(doc.provenance.targetEditionId))
+          summarizeStandoffAlignment(doc).toJson(),
+    ],
+    if (requestPublished)
+      'published_alignments': [
+        for (final entry
+            in published?.forEdition(editionId) ?? const <RemoteStandoffAlignmentEntry>[])
+          if (visible.contains(entry.sourceEditionId) && visible.contains(entry.targetEditionId))
+            entry.toJson(),
+      ],
+    if (requestPublished && published == null) 'published_alignments_unavailable': true,
   };
 }
 
@@ -248,6 +324,7 @@ Json _offer(
     'licence': info.licence.id,
     'collection': ?t.offered?.collection?.id,
     'installed': t.own != null,
+    'downloadable': t.offered != null,
   };
 }
 

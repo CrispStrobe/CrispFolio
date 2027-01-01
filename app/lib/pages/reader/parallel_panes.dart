@@ -117,6 +117,53 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
 
   bool get _syncActive => _locked && !_tempIndependent;
 
+  Future<void> _replaceEdition(String column, String choice) async {
+    final shelf = ShelfScope.read(context);
+    final index = _packs.indexWhere((p) => p.info.id == column);
+    if (index < 0) return;
+    final id = choice.startsWith(_downloadPrefix)
+        ? choice.substring(_downloadPrefix.length)
+        : choice;
+    if (id == column) return;
+    if (!shelf.has(id)) {
+      final offer = (await knownText(shelf, id))?.$2;
+      if (offer == null || !mounted) return;
+      await getEntry(shelf, offer.entry);
+    }
+    if (!mounted || !shelf.has(id)) return;
+    final kept = _packs[1 - index];
+    final next = await shelf.open(id);
+    if (!mounted || next.passageCount == 0) return;
+    var unchanged = _positions[1 - index];
+    int replacement;
+    if (id == kept.info.id) {
+      replacement = unchanged;
+      unchanged = _positions[index];
+    } else {
+      await shelf.prepareStandoff(kept, next);
+      if (!mounted) return;
+      final aligned = partBeside(kept, unchanged, next).firstOrNull;
+      final saved = shelf.places[id];
+      replacement = aligned != null
+          ? next.passageOf(aligned.from)
+          : saved == null
+          ? 0
+          : next.find(saved).firstOrNull ?? 0;
+    }
+    final remaining = id == kept.info.id ? _packs[index] : kept;
+    final left = index == 0 ? next : remaining;
+    final right = index == 0 ? remaining : next;
+    final leftRef = left.refs[index == 0 ? replacement : unchanged];
+    final rightRef = right.refs[index == 0 ? unchanged : replacement];
+    await openReader(
+      context,
+      left.info.id,
+      compared: [right.info.id],
+      ref: leftRef,
+      parallelRef: rightRef,
+    );
+  }
+
   void _setLocked(bool value) {
     setState(() {
       _locked = value;
@@ -315,6 +362,17 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
           body: SafeArea(
             child: Column(
               children: [
+                _EditionSelectors(
+                  view: ReadingView.columns,
+                  base: widget.source.info,
+                  compared: [widget.target],
+                  others: [
+                    for (final p in ShelfScope.of(context).packs)
+                      if (isParallelCandidate(widget.source.info, p)) p,
+                  ],
+                  downloads: () => const [],
+                  onChoose: (column, selection) => unawaited(_replaceEdition(column, selection)),
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -726,7 +784,18 @@ class _ParallelPaneState extends State<_ParallelPane> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(widget.pack.refs[p], style: Theme.of(context).textTheme.labelSmall),
+        Text(
+          [
+            widget.pack.refs[p],
+            ...{
+              for (final mark in widget.pack.pagesIn(widget.pack.start(p), widget.pack.end(p)))
+                if (mark.data['printed_folio'] ?? mark.data['n'] case final label?
+                    when label.isNotEmpty)
+                  label,
+            },
+          ].join(' · '),
+          style: Theme.of(context).textTheme.labelSmall,
+        ),
         const SizedBox(height: 4),
         Text(
           _passageText(p),

@@ -851,9 +851,6 @@ class _OtherLanguages extends PopupMenuEntry<String> {
   /// What the menu has above this, which the texts alone tell to be of the work.
   final Set<String> listed;
 
-  /// More than these are on a page of their own.
-  static const _most = 8;
-
   @override
   double get height => 48;
 
@@ -894,7 +891,6 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
           !widget.listed.contains(t.id) &&
           // Another book of the same work is no translation of this one.
           !work.areApart(t.id, widget.info.id);
-      var room = _OtherLanguages._most;
       return Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
@@ -906,51 +902,48 @@ class _OtherLanguagesState extends State<_OtherLanguages> {
                   for (final t in group.variants)
                     if (wanted(t) && t.collection?.id != source) t,
                 ]
-                case final texts when texts.isNotEmpty && room > 0) ...[
+                case final texts when texts.isNotEmpty) ...[
               const PopupMenuDivider(),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
                 child: Text(trLanguage(group.language), style: theme.textTheme.labelMedium),
               ),
-              for (final t in texts.take(room))
-                () {
-                  room--;
-                  return PopupMenuItem<String>(
-                    value: shelf.has(t.id) ? t.id : '$_downloadPrefix${t.id}',
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                    child: Row(
-                      children: [
-                        SizedBox(
-                          width: 28,
-                          child: shelf.has(t.id)
-                              ? null
-                              : Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+              for (final t in texts)
+                PopupMenuItem<String>(
+                  value: shelf.has(t.id) ? t.id : '$_downloadPrefix${t.id}',
+                  padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                  child: Row(
+                    children: [
+                      SizedBox(
+                        width: 28,
+                        child: shelf.has(t.id)
+                            ? null
+                            : Icon(Icons.download, size: 18, semanticLabel: tr('Download')),
+                      ),
+                      Expanded(
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              work.partOf(t.id) == null ? t.shownVariant : t.info.shownTitle,
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                            Text(
+                              [
+                                if (group.translatorOf(t) case final name?) shownTranslator(name),
+                                t.shownSource,
+                                t.licence.name,
+                                decimal(t.entry.size),
+                              ].join(' · '),
+                              style: theme.textTheme.bodySmall,
+                            ),
+                          ],
                         ),
-                        Expanded(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                work.partOf(t.id) == null ? t.shownVariant : t.info.shownTitle,
-                                maxLines: 3,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              Text(
-                                [
-                                  if (group.translatorOf(t) case final name?) shownTranslator(name),
-                                  t.shownSource,
-                                  t.licence.name,
-                                  decimal(t.entry.size),
-                                ].join(' · '),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }(),
+                      ),
+                    ],
+                  ),
+                ),
             ],
         ],
       );
@@ -965,8 +958,8 @@ class _EditionSelectors extends StatelessWidget {
     required this.view,
     required this.base,
     required this.compared,
-    required this.onRemove,
-    required this.onIndependent,
+    this.onRemove,
+    this.onIndependent,
     required this.others,
     required this.downloads,
     required this.onChoose,
@@ -975,8 +968,8 @@ class _EditionSelectors extends StatelessWidget {
   final ReadingView view;
   final PackInfo base;
   final List<Pack> compared;
-  final ValueChanged<String> onRemove;
-  final ValueChanged<Pack> onIndependent;
+  final ValueChanged<String>? onRemove;
+  final ValueChanged<Pack>? onIndependent;
   final List<PackInfo> others;
   final List<CatalogueEntry> Function() downloads;
   final void Function(String column, String selection) onChoose;
@@ -999,7 +992,9 @@ class _EditionSelectors extends StatelessWidget {
     return Container(
       decoration: BoxDecoration(
         color: theme.colorScheme.surfaceContainerLow,
-        border: Border(bottom: BorderSide(color: theme.dividerTheme.color!)),
+        border: Border(
+          bottom: BorderSide(color: theme.dividerTheme.color ?? theme.colorScheme.outlineVariant),
+        ),
       ),
       child: Center(
         child: ConstrainedBox(
@@ -1080,9 +1075,9 @@ class _EditionSelectors extends StatelessWidget {
               position: PopupMenuPosition.under,
               onSelected: (id) async {
                 if (id == _close) {
-                  onRemove(selected.id);
+                  onRemove?.call(selected.id);
                 } else if (id == _independent && partner != null) {
-                  onIndependent(partner);
+                  onIndependent?.call(partner);
                 } else if (id == _findBible) {
                   final entry = await findBibleEdition(context, downloads());
                   if (context.mounted && entry != null) {
@@ -1094,7 +1089,7 @@ class _EditionSelectors extends StatelessWidget {
               },
               itemBuilder: (_) => [
                 // Keep closing a column reachable even on a large shelf.
-                if (i > 0 && compact) ...[
+                if (i > 0 && compact && onRemove != null) ...[
                   PopupMenuItem<String>(
                     value: _close,
                     child: Row(
@@ -1107,7 +1102,7 @@ class _EditionSelectors extends StatelessWidget {
                   ),
                   const PopupMenuDivider(),
                 ],
-                if (partner != null)
+                if (partner != null && onIndependent != null)
                   PopupMenuItem<String>(
                     value: _independent,
                     child: Row(
@@ -1165,11 +1160,11 @@ class _EditionSelectors extends StatelessWidget {
             ),
           ),
         ),
-        if (i > 0 && !compact)
+        if (i > 0 && !compact && onRemove != null)
           IconButton(
             tooltip: close,
             icon: const Icon(Icons.close, size: 18),
-            onPressed: () => onRemove(selected.id),
+            onPressed: () => onRemove!(selected.id),
           ),
       ],
     );

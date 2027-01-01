@@ -20,6 +20,7 @@ Every `folio` command below shares its implementation with the Reader app and th
 | `folio get` | — | List or download texts, collections, dictionaries, and local models | `[<id>…]`, `--books` (download all missing books of an edition) |
 | `folio works` | `find_works` | Search downloadable works across remote collections | `[query]`, `--collection`, `--language`, `--limit=30` |
 | `folio corpus` | `browse_corpus` | Browse authors → works → editions across all collections | `[query]`, `--language`, `--limit=60` |
+| `folio editions` | `find_editions` | Find editions and translations by work title, canonical work ID or edition ID, with stored and published alignments for an exact edition | `text*`, `--language`, `--installed=no`, `--published=yes` |
 | `folio aids` | `list_reading_aids` | List dictionaries, models, and translations suited to an installed text | `text*`, `--for=de` (preferred languages) |
 | `folio dossier` | `author_edition_dossier` | Inspect verified metadata, external IDs, life dates, and measured stats for an edition or author | `--text`, `--author` |
 | `folio usage` | `edition_usage` | Screen local or provider usage rights from edition metadata | `text*`, `--provider` |
