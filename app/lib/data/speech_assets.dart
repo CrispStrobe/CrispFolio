@@ -112,7 +112,12 @@ class SpeechAssets {
       final match = RegExp(r'^pokka(-mini)?-(q4_k|q8_0|f16)\.gguf$').firstMatch(model.file);
       if (match == null) continue;
       final family = match[1] == null ? 'Pokka' : 'Pokka Mini';
-      result[model.url] = ReaderVoice(model.languages, '$family · ${match[2]!.toUpperCase()}', model, [model]);
+      result[model.url] = ReaderVoice(
+        model.languages,
+        '$family · ${match[2]!.toUpperCase()}',
+        model,
+        [model],
+      );
     }
     return result;
   }
@@ -123,6 +128,7 @@ class SpeechAssets {
     String query = '',
     bool gguf = false,
     bool playable = false,
+    Set<String> downloaded = const {},
     Set<String>? installed,
   }) {
     final terms = query
@@ -135,10 +141,18 @@ class SpeechAssets {
       if (language != null && !item.languages.contains(assetLanguage(language))) return false;
       if (task != null && task != item.kind) return false;
       if (gguf && !item.gguf || playable && !voices.containsKey(item.url)) return false;
-      if (installed != null && (!installed.contains(item.url) ||
-          (playable && voices[item.url]!.missing(installed) != 0))) return false;
+      if (installed != null &&
+          (!installed.contains(item.url) ||
+              (playable && voices[item.url]!.missing(installed) != 0))) {
+        return false;
+      }
       return terms.isEmpty || item.matches(terms);
     }).toList()..sort((a, b) {
+      if (playable) {
+        final sizeA = voices[a.url]!.missing(downloaded);
+        final sizeB = voices[b.url]!.missing(downloaded);
+        if (sizeA != sizeB) return sizeA.compareTo(sizeB);
+      }
       final rankA = voices.containsKey(a.url)
           ? 0
           : a.verified

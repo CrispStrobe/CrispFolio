@@ -20,6 +20,9 @@ void main() {
     expect(german, hasLength(4));
     final arabic = catalog.select(language: 'ar-EG', playable: true, gguf: true);
     expect(arabic, hasLength(6));
+    expect(arabic.first.file, 'pokka-mini-q4_k.gguf');
+    final ready = catalog.select(language: 'ar', playable: true, downloaded: {arabic.last.url});
+    expect(ready.first, arabic.last);
     for (final item in arabic) {
       final voice = catalog.voices[item.url]!;
       expect(voice.supports('ar_EG'), isTrue);
@@ -28,10 +31,9 @@ void main() {
       expect(voice.missing({}), item.bytes);
     }
     expect(catalog.select(language: 'ar', task: 'tts').length, greaterThan(arabic.length));
-    expect(
-      catalog.select(language: 'ar', playable: true, installed: {arabic.first.url}),
-      [arabic.first],
-    );
+    expect(catalog.select(language: 'ar', playable: true, installed: {arabic.first.url}), [
+      arabic.first,
+    ]);
     expect(catalog.select(language: 'en', task: 'asr', gguf: true), isNotEmpty);
     expect(catalog.select(language: 'fr', task: 'tts', gguf: true, query: 'kokoro'), isNotEmpty);
     expect(catalog.select(language: 'de', installed: {german.first.url}), [german.first]);
