@@ -60,6 +60,18 @@ void main() {
     expect(find.text('VERB'), findsOneWidget);
     expect(find.text('Save full CSV'), findsOneWidget);
 
+    await tap(find.text('Add row check'));
+    await tester.enterText(find.byKey(const ValueKey('expected-rows')), '99');
+    await tester.pumpAndSettle();
+    await tap(find.text('Add check'));
+    expect(recipe(), contains('"rows": 99'));
+    await tap(find.text('Run recipe'));
+    expect(find.text('Research checks passed · 0/1'), findsOneWidget);
+    await tap(find.text('Failed · features_rows'));
+    expect(find.text('VERB'), findsOneWidget);
+    await tap(find.text('View checks'));
+    expect(find.textContaining('Observed 2'), findsOneWidget);
+
     await tester.enterText(
       editor,
       jsonEncode({
