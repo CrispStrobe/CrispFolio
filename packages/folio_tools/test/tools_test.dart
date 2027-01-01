@@ -1356,6 +1356,7 @@ void main() {
       'arabic-names': {'nasab': 'ibn Rushd'},
       'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
       'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
+      'dossier': {'text': 'gnt'},
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3627,6 +3628,68 @@ void main() {
       expect(hits.single['ref'], '4.2');
       expect(hits.single['status'], 'candidate');
       expect(cmd.show(res), contains('not a proven textual variant'));
+    },
+  );
+
+  test(
+    'CAT-04 dossier CLI/MCP separates source IDs, preserves calendar, and aggregates works without double-counting',
+    () async {
+      final origBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-grc-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'grc',
+                edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+                licence: Licence.parse('CC-BY-4.0'),
+                attribution: 'Perseus',
+                source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+                revision: 'v2026',
+              ),
+            )
+            ..passage('1.1')
+            ..token('πάντες', after: ' ')
+            ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trBuilder =
+          PackBuilder(
+              PackInfo(
+                id: 'aristotle-metaph-en-cli',
+                author: 'Aristotle',
+                title: 'Metaphysics',
+                language: 'en',
+                translator: 'W. D. Ross',
+                licence: Licence.parse('LicenseRef-Public-Domain'),
+                attribution: 'Ross 1924',
+                source: 'https://archive.org/details/aristotlesmetaph00aris',
+              ),
+            )
+            ..passage('1.1')
+            ..token('All', after: ' ')
+            ..token('men', after: '.');
+
+      final lib = MemoryLibrary([Pack.open(origBuilder.build()), Pack.open(trBuilder.build())]);
+      final cmd = commands.firstWhere((c) => c.name == 'dossier');
+      final res = await cmd(lib, {'text': 'aristotle-metaph-grc-cli'});
+      final ed = res['editionDossier']! as Json;
+      final auth = res['authorDossier']! as Json;
+      final agg = auth['aggregation']! as Json;
+
+      expect(ed['packId'], 'aristotle-metaph-grc-cli');
+      expect((ed['verifiedSourceIds'] as List).first, containsPair('scheme', 'cts'));
+      expect((ed['imprint']! as Json)['publicationDate'], '1924 CE');
+      expect((ed['metrics']! as Json)['tokenCount'], 2);
+      expect((ed['metrics']! as Json)['printedPageCount'], 1);
+      expect(ed['deepLink'], '/read/aristotle-metaph-grc-cli');
+
+      expect(auth['authorId'], 'author:aristotle');
+      expect(agg['distinctWorkCount'], 1);
+      expect(agg['originalEditionCount'], 1);
+      expect(agg['translationEditionCount'], 1);
+      expect(agg['measuredTokenCount'], 4);
+      expect(cmd.show(res), contains('1 distinct work(s)'));
     },
   );
 }

@@ -1224,4 +1224,108 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'CAT-04: AuthorPage and WorkPage display measured author and edition dossiers with source IDs and deep links',
+    (tester) async {
+      final origInfo = PackInfo(
+        id: 'aristotle-metaph-grc-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'grc',
+        edition: 'Oxford: Clarendon, 1924 CE, ed. W. D. Ross',
+        licence: Licence.parse('CC-BY-4.0'),
+        attribution: 'Perseus',
+        source: 'urn:cts:greekLit:tlg0086.tlg025.perseus-grc2',
+        revision: 'v2026',
+        notes: const ['Reviewed Greek witness'],
+      );
+      final origBuilder = PackBuilder(origInfo)
+        ..passage('1.1')
+        ..token('πάντες', after: ' ')
+        ..token('ἄνθρωποι', after: '.');
+      origBuilder.annotations.add(Annotation('page', 0, 2, {'n': '980a'}));
+
+      final trInfo = PackInfo(
+        id: 'aristotle-metaph-en-ui',
+        author: 'Aristotle',
+        title: 'Metaphysics',
+        language: 'en',
+        translator: 'W. D. Ross',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Ross 1924',
+        source: 'https://archive.org/details/aristotlesmetaph00aris',
+      );
+
+      final shelf = await shelfWith([ImportResult(origBuilder)]);
+      addTearDown(shelf.dispose);
+
+      final corpus = corpusOf([
+        CorpusText.single(
+          CatalogueEntry(0.1, () => origInfo, (_, _) async => throw UnimplementedError()),
+        ),
+        CorpusText.single(
+          CatalogueEntry(0.1, () => trInfo, (_, _) async => throw UnimplementedError()),
+        ),
+      ]);
+      final authorGroup = corpus.authors.single;
+      final work = authorGroup.works.single;
+
+      tester.view
+        ..physicalSize = const Size(1000, 900)
+        ..devicePixelRatio = 1;
+      addTearDown(tester.view.reset);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: AuthorPage(authorGroup)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('author-dossier-card')), findsOneWidget);
+      await tester.tap(find.text('Author dossier'));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Distinct works: 1'), findsOneWidget);
+      expect(find.textContaining('Originals: 1'), findsOneWidget);
+      expect(find.textContaining('Translations: 1'), findsOneWidget);
+      expect(find.textContaining('Measured tokens: 2'), findsOneWidget);
+      expect(find.textContaining('Partial'), findsOneWidget);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: WorkPage(work)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('edition-dossier-card')),
+        300,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('edition-dossier-card')), findsOneWidget);
+      await tester.ensureVisible(find.text('Edition dossier'));
+      await tester.tap(find.text('Edition dossier'));
+      await tester.pumpAndSettle();
+      await tester.scrollUntilVisible(
+        find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')),
+        200,
+        scrollable: find.byType(Scrollable).first,
+      );
+      await tester.pumpAndSettle();
+      expect(
+        find.textContaining('cts:urn:cts:greekLit:tlg0086.tlg025.perseus-grc2'),
+        findsOneWidget,
+      );
+      expect(find.textContaining('Source release: v2026'), findsOneWidget);
+      expect(find.textContaining('Printed pages: 1'), findsOneWidget);
+      expect(find.textContaining('Not installed'), findsWidgets);
+      expect(find.byKey(const ValueKey('copy-deep-link-aristotle-metaph-grc-ui')), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

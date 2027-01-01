@@ -1677,6 +1677,63 @@ final List<Command> _studyCommands = [
       ].join('\n');
     },
   ),
+  Command(
+    'dossier',
+    'author_edition_dossier',
+    'Returns an enriched author and/or edition scholarly dossier (CAT-04): verified external '
+        'source IDs distinct from pack ID, source release, life dates, original title/script '
+        'aliases, conservative imprint/calendar metadata, measured installed token/page counts '
+        '(leaving uninstalled counts null), quality flags, stable deep links, and non-double-'
+        'counting work aggregation.',
+    const [
+      Param('text', 'Optional installed edition pack ID to inspect'),
+      Param('author', 'Optional author name (in any script) to build an aggregated author dossier'),
+    ],
+    _dossier,
+    (r) {
+      final lines = <String>[];
+      if (r['authorDossier'] case final Json author) {
+        final agg = author['aggregation']! as Json;
+        lines.add(
+          'Author: ${author['displayName']} (${author['authorId']}) · '
+          '${agg['distinctWorkCount']} distinct work(s), '
+          '${agg['totalEditionCount']} edition(s) '
+          '(${agg['originalEditionCount']} orig, '
+          '${agg['translationEditionCount']} tr, '
+          '${agg['excerptEditionCount']} excerpt)',
+        );
+        if (agg['measuredTokenCount'] case final int tokens) {
+          lines.add(
+            '  Measured tokens: $tokens'
+            '${agg['tokenCountPartial'] == true ? ' (partial)' : ''}',
+          );
+        }
+        lines.add('  Deep link: ${author['deepLink']}');
+      }
+      if (r['editionDossier'] case final Json ed) {
+        final m = ed['metrics']! as Json;
+        lines.add(
+          'Edition: ${ed['title']} (${ed['packId']} · ${ed['language']} · ${ed['licence']})',
+        );
+        if (ed['sourceRelease'] case final String rel) lines.add('  Release: $rel');
+        final sids = (ed['verifiedSourceIds'] as List? ?? const []).cast<Json>();
+        if (sids.isNotEmpty) {
+          lines.add('  Source IDs: ${sids.map((s) => '${s['scheme']}:${s['value']}').join(', ')}');
+        }
+        if (m['installed'] == true) {
+          lines.add(
+            '  Measured: ${m['tokenCount']} tokens, ${m['passageCount']} passages, '
+            'printed pages: ${m['printedPageCount'] ?? 'unverified'}, '
+            'indexed pages: ${m['indexedPageCount']}',
+          );
+        } else {
+          lines.add('  Not installed (counts unknown)');
+        }
+        lines.add('  Deep link: ${ed['deepLink']}');
+      }
+      return lines.isEmpty ? 'No matching dossier.' : lines.join('\n');
+    },
+  ),
 ];
 
 Future<Json> _terms(Library library, Json a) async {
@@ -2841,4 +2898,54 @@ Future<Json> _variantPassages(Library library, Json a) async {
     ),
   );
   return report.toJson();
+}
+
+Future<Json> _dossier(Library library, Json a) async {
+  final textId = (a['text'] as String? ?? '').trim();
+  final authorQuery = (a['author'] as String? ?? '').trim();
+  if (textId.isEmpty && authorQuery.isEmpty) {
+    throw UserError('Specify "text" and/or "author": folio dossier --text=<id> --author=<name>');
+  }
+
+  EditionDossier? editionDossier;
+  String? resolvedAuthor = authorQuery.isEmpty ? null : authorQuery;
+
+  if (textId.isNotEmpty) {
+    final pack = await openOnce(library, textId);
+    editionDossier = buildEditionDossier(pack.info, pack: pack);
+    if (resolvedAuthor == null && (pack.info.author?.trim().isNotEmpty ?? false)) {
+      resolvedAuthor = pack.info.author!.trim();
+    }
+  }
+
+  AuthorDossier? authorDossier;
+  if (resolvedAuthor != null && resolvedAuthor.isNotEmpty) {
+    final targetRecord = isAmbiguousShortAuthorName(resolvedAuthor)
+        ? null
+        : lookupScholarlyAuthor(resolvedAuthor);
+    final targetKey = plainName(resolvedAuthor);
+    final matchingInfos = <PackInfo>[];
+    final opened = <String, Pack>{};
+    for (final info in library.packs) {
+      final rawAuthor = (info.author ?? '').trim();
+      if (rawAuthor.isEmpty) continue;
+      final rec = isAmbiguousShortAuthorName(rawAuthor) ? null : lookupScholarlyAuthor(rawAuthor);
+      final matches =
+          (targetRecord != null && rec != null && rec.id == targetRecord.id) ||
+          plainName(rawAuthor) == targetKey;
+      if (!matches) continue;
+      matchingInfos.add(info);
+      opened[info.id] = await openOnce(library, info.id);
+    }
+    authorDossier = buildAuthorDossier(
+      authorName: resolvedAuthor,
+      editions: matchingInfos,
+      installedPacks: opened,
+    );
+  }
+
+  return {
+    if (editionDossier != null) 'editionDossier': editionDossier.toJson(),
+    if (authorDossier != null) 'authorDossier': authorDossier.toJson(),
+  };
 }
