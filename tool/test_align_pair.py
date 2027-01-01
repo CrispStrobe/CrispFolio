@@ -113,6 +113,35 @@ class AlignPairTest(unittest.TestCase):
         self.assertIn(("1.1", 0, "ch1.p1", 1), linked_pairs)  # العقل -> intellect
         self.assertIn(("1.1", 4, "ch1.p1", 6), linked_pairs)  # والنفس -> soul
 
+    def test_csls_removes_anisotropy_and_locks_omission(self):
+        # Simulate E5 anisotropy: every vector shares a huge constant component [0.9, ...],
+        # plus small orthogonal semantic signal; target inserts an extra unmatched paragraph at index 1.
+        import math
+
+        def vec(slot: int) -> list[float]:
+            v = [0.9] + [0.0] * 6
+            v[slot] = 0.43589
+            norm = math.sqrt(sum(x * x for x in v))
+            return [x / norm for x in v]
+
+        vecs_a = [vec(1), vec(2), vec(3), vec(4)]
+        vecs_b = [vec(1), vec(5), vec(2), vec(3), vec(4)]  # slot 5 at index 1 is unmatched insertion
+        raw, csls = ap.compute_csls_matrix(vecs_a, vecs_b, k=3)
+        # Raw cosines are all high (~0.81), while CSLS separates true matches sharply positive
+        self.assertGreater(raw[0][1], 0.78)
+        self.assertGreater(csls[0][0], csls[0][1] + 1.0)
+        self.assertGreater(csls[1][2], csls[1][1] + 1.0)
+
+        items_a = [{"chars": 100, "concepts": set(), "numbers": set(), "norms": set()} for _ in range(4)]
+        items_b = [{"chars": 100, "concepts": set(), "numbers": set(), "norms": set()} for _ in range(5)]
+        beads = ap.monotone_bead_dp(items_a, items_b, ratio=1.0, vecs_a=vecs_a, vecs_b=vecs_b)
+        pairs = [(sa, sb) for sa, sb, _ in beads]
+        # Must isolate unmatched insertion at b=1 (0:1) rather than shifting a=1..3!
+        self.assertIn(([0], [0]), pairs)
+        self.assertIn(([1], [2]), pairs)
+        self.assertIn(([2], [3]), pairs)
+        self.assertIn(([3], [4]), pairs)
+
 
 if __name__ == "__main__":
     unittest.main()
