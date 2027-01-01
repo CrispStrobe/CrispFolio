@@ -93,8 +93,8 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
 | **Search, Textometry, Reuse & Terminology** | `search`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
-| **Workbench Scripting & Assistant** | `run`, `shell`, `mcp` |
-| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
+| **Workbench Scripting, Bridge & Assistant** | `run`, `shell`, `appendix`, `serve-data`, `mcp` |
+| **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `prosody-overlay`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
 | **Textual Criticism, Reception & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `annotate-apparatus`, `collate`, `collate-multi`, `family`, `stemma`, `arose`, `shelfmarks`, `reception`, `publish` |
 | **Import, Translate & Export** | `import`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
 

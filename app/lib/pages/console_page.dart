@@ -8,6 +8,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
 import '../parts/common.dart';
+import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import 'reader_page.dart';
 
@@ -87,6 +88,8 @@ class _ConsolePageState extends State<ConsolePage> {
         '\$r = reuse all mode=hybrid feature=char unattributed=yes limit=20\n\$r | count by=tier',
       ),
       ('Word Sketch', 'sketch $id $sampleWord limit=10'),
+      ('Methods Appendix', 'appendix $id format=markdown'),
+      ('R bridge client', 'appendix $id format=r-client'),
       ('Help', 'help'),
     ];
   }
@@ -103,6 +106,32 @@ class _ConsolePageState extends State<ConsolePage> {
     shelf.notices.say('Copied reproducible .folio script');
   }
 
+  Future<void> _copyMethodsAppendix(Shelf shelf) async {
+    final session = _session;
+    final script = session == null || session.history.isEmpty
+        ? (_input.text.trim().isEmpty ? null : _input.text.trim())
+        : [
+            '# CrispFolio Workbench Script',
+            for (final h in session.history)
+              if (h.ok) h.source,
+          ].join('\n');
+    final packs = <Pack>[];
+    if (widget.pack != null) {
+      packs.add(widget.pack!);
+    } else {
+      for (final item in shelf.items) {
+        if (isText(item.info) && packs.length < 12) {
+          packs.add(await shelf.openTransient(item.info.id));
+        }
+      }
+    }
+    final appendix = buildMethodsAppendix(packs, script: script);
+    unawaited(Clipboard.setData(ClipboardData(text: appendix.toMarkdown())));
+    shelf.notices.say(
+      'Copied Zenodo-ready Methods Appendix (${packs.length} pack${packs.length == 1 ? '' : 's'}, SHA-256 receipts)',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -116,6 +145,12 @@ class _ConsolePageState extends State<ConsolePage> {
       appBar: AppBar(
         title: const Text('Workbench console', overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            key: const ValueKey('export-methods-appendix'),
+            tooltip: 'Copy Zenodo-ready Methods Appendix',
+            icon: const Icon(Icons.description_outlined),
+            onPressed: () => unawaited(_copyMethodsAppendix(shelf)),
+          ),
           if (history.isNotEmpty)
             IconButton(
               tooltip: 'Copy reproducible .folio script',

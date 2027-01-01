@@ -44,12 +44,19 @@ class MultiscriptLexiconOcrTest(unittest.TestCase):
         self.assertTrue(286 <= boxes3[0][2] <= 314)
         self.assertTrue(586 <= boxes3[1][2] <= 614)
 
-    def test_default_pilot_targets_exclude_nd_and_noc_nc(self) -> None:
-        self.assertEqual(len(DEFAULT_PILOT_TARGETS), 6)
+    def test_default_pilot_targets_enforce_tier_a_and_tier_b_rules(self) -> None:
+        self.assertEqual(len(DEFAULT_PILOT_TARGETS), 17)
         for target in DEFAULT_PILOT_TARGETS:
             self.assertNotIn("ND", target.licence.upper())
-            self.assertNotIn("NOC-NC", target.licence.upper())
-            self.assertTrue(iiif_page_url(target.item_id, target.leaf).startswith("https://iiif.archive.org/iiif/"))
+            if target.tier == "A":
+                self.assertNotIn("NOC-NC", target.licence.upper())
+            else:
+                self.assertEqual(target.tier, "B")
+                self.assertIn("NOC-NC", target.licence.upper())
+                self.assertIn("digitized by Google", target.attribution_note)
+            self.assertTrue(
+                iiif_page_url(target.item_id, target.leaf).startswith("https://iiif.archive.org/iiif/")
+            )
 
 
 if __name__ == "__main__":

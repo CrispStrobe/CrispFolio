@@ -4444,3 +4444,130 @@ DocumentFeatureMatrix buildDocumentFeatureMatrix(
     weighting: weighting,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Corpus OCR Uncertainty / Share Assessment (DH-44)
+// ---------------------------------------------------------------------------
+
+/// Sensitivity summary warning scholars when a corpus or subcorpus contains
+/// provisional OCR or flagged OCR spans that may bias keyness, lexical
+/// richness, DFM, or text-reuse metrics (DH-44).
+class CorpusOcrWarning {
+  const CorpusOcrWarning({
+    required this.ocrPackIds,
+    required this.flaggedSpanCount,
+    required this.ocrTokens,
+    required this.totalTokens,
+    required this.ocrTokenShare,
+    required this.severity,
+    required this.message,
+  });
+
+  final List<String> ocrPackIds;
+  final int flaggedSpanCount;
+  final int ocrTokens;
+  final int totalTokens;
+
+  /// Fraction of corpus tokens belonging to provisional OCR packs or flagged OCR spans (`0..1`).
+  final double ocrTokenShare;
+
+  /// `none`, `advisory`, or `high` (>= 25% provisional OCR tokens).
+  final String severity;
+  final String message;
+
+  bool get hasWarning => ocrPackIds.isNotEmpty || flaggedSpanCount > 0;
+
+  Map<String, Object?> toJson() => {
+    'has_warning': hasWarning,
+    'severity': severity,
+    'ocr_pack_ids': ocrPackIds,
+    'flagged_span_count': flaggedSpanCount,
+    'ocr_tokens': ocrTokens,
+    'total_tokens': totalTokens,
+    'ocr_token_share': double.parse(ocrTokenShare.toStringAsFixed(4)),
+    'message': message,
+  };
+}
+
+/// Inspects [packs] for provisional/unverified OCR metadata (`notes`, `source`,
+/// `edition`) and OCR-flag annotations (`ocr-flagged`, `ocr-quality`,
+/// `ocr_warning`, `doubt`), returning a [CorpusOcrWarning] (DH-44).
+CorpusOcrWarning assessCorpusOcrShare(List<Pack> packs) {
+  if (packs.isEmpty) {
+    return const CorpusOcrWarning(
+      ocrPackIds: [],
+      flaggedSpanCount: 0,
+      ocrTokens: 0,
+      totalTokens: 0,
+      ocrTokenShare: 0.0,
+      severity: 'none',
+      message: '',
+    );
+  }
+
+  final ocrPackIds = <String>[];
+  var flaggedSpans = 0;
+  var ocrTokens = 0;
+  var totalTokens = 0;
+
+  for (final pack in packs) {
+    totalTokens += pack.tokenCount;
+    var packFlaggedTokens = 0;
+    var packFlaggedSpans = 0;
+    for (final a in pack.annotations) {
+      if (a.type == 'ocr-flagged' ||
+          a.type == 'ocr-quality' ||
+          a.type == 'ocr_warning' ||
+          a.type == 'doubt') {
+        packFlaggedSpans++;
+        if (a.end > a.start) packFlaggedTokens += a.end - a.start;
+      }
+    }
+    flaggedSpans += packFlaggedSpans;
+    final hay = '${pack.info.source} ${pack.info.edition ?? ''} ${pack.info.notes.join(' ')}'
+        .toLowerCase();
+    final isProvisionalPack =
+        hay.contains('provisional ocr') ||
+        hay.contains('unverified ocr') ||
+        hay.contains('provider ocr') ||
+        hay.contains('ocr-flagged') ||
+        hay.contains('automatic_draft');
+
+    if (isProvisionalPack) {
+      ocrPackIds.add(pack.info.id);
+      ocrTokens += pack.tokenCount;
+    } else if (packFlaggedSpans > 0) {
+      ocrPackIds.add(pack.info.id);
+      ocrTokens += math.min(pack.tokenCount, packFlaggedTokens);
+    }
+  }
+
+  final share = totalTokens == 0 ? 0.0 : (ocrTokens / totalTokens).clamp(0.0, 1.0);
+  if (ocrPackIds.isEmpty && flaggedSpans == 0) {
+    return CorpusOcrWarning(
+      ocrPackIds: const [],
+      flaggedSpanCount: 0,
+      ocrTokens: 0,
+      totalTokens: totalTokens,
+      ocrTokenShare: 0.0,
+      severity: 'none',
+      message: '',
+    );
+  }
+  final pct = (share * 100).toStringAsFixed(1);
+  final severity = share >= 0.25 ? 'high' : 'advisory';
+  final message =
+      'OCR uncertainty ($severity): ${ocrPackIds.length} pack(s) (${ocrPackIds.join(', ')}) '
+      'contain provisional or flagged OCR ($pct% of tokens'
+      '${flaggedSpans > 0 ? ', $flaggedSpans flagged span(s)' : ''}). '
+      'Verify frequency/keyness and reuse results against page facsimiles.';
+  return CorpusOcrWarning(
+    ocrPackIds: ocrPackIds,
+    flaggedSpanCount: flaggedSpans,
+    ocrTokens: ocrTokens,
+    totalTokens: totalTokens,
+    ocrTokenShare: share,
+    severity: severity,
+    message: message,
+  );
+}

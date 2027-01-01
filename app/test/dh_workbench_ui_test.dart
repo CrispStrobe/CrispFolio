@@ -795,4 +795,129 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'DH-42: ReusePage renders Passim Consensus MSA in Clusters tab and blocks AI triage on no-AI packs',
+    (tester) async {
+      ImportResult makeWitness(
+        String id,
+        String title,
+        List<String> words, {
+        String source = 'test',
+      }) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: title,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: source,
+          ),
+        );
+        b.passage('1.1');
+        for (var i = 0; i < words.length; i++) {
+          b.token(words[i], after: i + 1 < words.length ? ' ' : '\n');
+        }
+        return ImportResult(b);
+      }
+
+      final shelf = await shelfWith([
+        makeWitness('w1', 'Witness One', [
+          'in',
+          'principio',
+          'creavit',
+          'deus',
+          'caelum',
+          'et',
+          'terram',
+        ]),
+        makeWitness('w2', 'Witness Two (No-AI)', [
+          'in',
+          'principio',
+          'fecit',
+          'deus',
+          'caelum',
+          'et',
+          'terram',
+        ], source: 'https://suttacentral.net/bilara-data'),
+      ]);
+      final p1 = await shelf.open('w1');
+      await _pumpPage(tester, shelf, ReusePage(pack: p1));
+
+      // Match card shows AI blocked because w2 carries SuttaCentral/Bilara no-AI restriction.
+      expect(find.text('AI blocked'), findsWidgets);
+
+      // Switch to Clusters tab and expand Consensus MSA.
+      await tester.tap(find.textContaining('Clusters ('));
+      await tester.pumpAndSettle();
+      final msaBtn = find.byKey(const ValueKey('cluster-msa-1'));
+      expect(msaBtn, findsOneWidget);
+      await tester.tap(msaBtn);
+      await tester.pumpAndSettle();
+      expect(find.textContaining('mean agreement'), findsOneWidget);
+      expect(find.text('Copy MSA'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-43: ConsolePage exposes Zenodo-ready Methods Appendix export button and recipe', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('app43', 'Appendix Latin', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum']),
+      ]),
+    ]);
+    final pack = await shelf.open('app43');
+    await _pumpPage(
+      tester,
+      shelf,
+      ConsolePage(pack: pack, initialScript: 'appendix app43 format=markdown', autoRun: true),
+    );
+
+    expect(find.byKey(const ValueKey('export-methods-appendix')), findsOneWidget);
+    expect(find.text('Methods Appendix'), findsOneWidget);
+    expect(find.textContaining('Corpus Sources, Licences'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-44: StatisticsPage displays OCR uncertainty banner and cross-linked visual brushing panel',
+    (tester) async {
+      final ocrBuilder = PackBuilder(
+        PackInfo(
+          id: 'ocr44',
+          title: 'Provisional OCR Latin',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'ia-ocr',
+          notes: const ['Provisional OCR from 1892 print scan'],
+        ),
+      );
+      ocrBuilder.passage('1.1');
+      for (final w in ['deus', 'creavit', 'caelum', 'et', 'terram', 'deus', 'dixit']) {
+        ocrBuilder.token(w, after: ' ');
+      }
+      final shelf = await shelfWith([ImportResult(ocrBuilder)]);
+      final pack = await shelf.open('ocr44');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      // OCR uncertainty banner appears automatically for provisional OCR pack.
+      expect(find.byKey(const ValueKey('stats-ocr-warning')), findsOneWidget);
+      expect(find.textContaining('OCR uncertainty'), findsOneWidget);
+
+      // Open Word cloud and tap a term -> opens cross-linked visual brushing panel with GDEX KWIC + Word Sketch.
+      await tester.tap(find.widgetWithText(FilterChip, 'Word cloud'));
+      await tester.pumpAndSettle();
+      await tester.tap(find.text('deus').first);
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('visual-brush-panel')), findsOneWidget);
+      expect(find.text('Brushed: deus'), findsOneWidget);
+      expect(find.text('Word Sketch'), findsOneWidget);
+      expect(find.textContaining('GDEX KWIC'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

@@ -488,4 +488,185 @@ $r | select tier,score,aligned_tokens | csv
 
     await folder.close();
   });
+
+  test(
+    'DH-42, DH-43, DH-44: cluster MSA, AI triage guard, appendix, loopback bridge, OCR warning & prosody-overlay',
+    () async {
+      Pack makePlain(
+        String id,
+        String lang,
+        List<(String ref, List<String> words)> passages, {
+        String? edition,
+        String licence = 'CC-BY-4.0',
+        String source = 'test',
+        List<String> notes = const [],
+      }) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            edition: edition,
+            language: lang,
+            licence: Licence.parse(licence),
+            attribution: 'Test ($id)',
+            source: source,
+            notes: notes,
+          ),
+        );
+        for (final (ref, words) in passages) {
+          b.passage(ref);
+          for (var i = 0; i < words.length; i++) {
+            b.token(words[i], after: i + 1 < words.length ? ' ' : '\n');
+          }
+        }
+        return Pack.open(b.build());
+      }
+
+      final aug = makePlain('aug', 'la', [
+        ('1.1', ['In', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], edition: '426 CE');
+      final aquinas = makePlain('aquinas', 'la', [
+        ('1.1', ['In', 'principio', 'fecit', 'deus', 'caelum', 'et', 'terram']),
+      ], edition: '1270 CE');
+      final ocrPack = makePlain(
+        'ocr-wit',
+        'la',
+        [
+          ('1.1', ['In', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ],
+        edition: '1892 CE',
+        notes: ['Provisional OCR from 1892 scan'],
+      );
+      final noAiPack = makePlain('bilara-noai', 'la', [
+        ('1.1', ['In', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ], source: 'https://suttacentral.net/bilara-data');
+      final aeneid = makePlain('aeneid', 'la', [
+        ('1.1', ['Arma', 'virumque', 'cano', 'Troiae', 'qui', 'primus', 'ab', 'oris']),
+      ]);
+
+      final lib = MemoryLibrary([aug, aquinas, ocrPack, noAiPack, aeneid]);
+      Future<Json> run(String name, Json args) async {
+        final c = commands.firstWhere((x) => x.name == name);
+        final filled = <String, Object?>{};
+        for (final p in c.params) {
+          if (args.containsKey(p.name)) {
+            filled[p.name] = args[p.name];
+          } else if (p.fallback != null) {
+            filled[p.name] = p.fallback;
+          }
+        }
+        return c.call(lib, filled);
+      }
+
+      // DH-42: cluster_align=yes + verify_ai=yes + DH-44 ocr_warning on reuse
+      final reuseRes = await run('reuse', {
+        'text': 'aug,aquinas,ocr-wit,bilara-noai',
+        'mode': 'verbatim',
+        'feature': 'spelling',
+        'min_tokens': 4,
+        'cluster_align': 'yes',
+        'verify_ai': 'yes',
+      });
+      expect(reuseRes['ocr_warning'], isA<Map<String, Object?>>());
+      final clusters = (reuseRes['clusters'] as List).cast<Map<String, Object?>>();
+      expect(clusters, isNotEmpty);
+      expect(clusters.first['consensus_ascii'], contains('CONSENSUS'));
+      expect(clusters.first['consensus_markdown'], contains('426 CE'));
+
+      final matches = (reuseRes['matches'] as List).cast<Map<String, Object?>>();
+      final blockedTriage = matches.where((m) => (m['ai_triage'] as Map?)?['allowed'] == false);
+      final allowedTriage = matches.where((m) => (m['ai_triage'] as Map?)?['allowed'] == true);
+      expect(blockedTriage, isNotEmpty);
+      expect(allowedTriage, isNotEmpty);
+
+      // DH-43: folio appendix (markdown, zenodo, r-client, python-client)
+      final mdApp = await run('appendix', {
+        'text': 'aug,ocr-wit',
+        'title': 'Wave 10 Study',
+        'script': 'texts',
+        'format': 'markdown',
+      });
+      expect(mdApp['output'], contains('# Wave 10 Study'));
+      expect(mdApp['output'], contains('OCR Provenance Notice'));
+      expect(mdApp['output'], contains('`aug`'));
+
+      final zenApp = await run('appendix', {'text': 'aug,ocr-wit', 'format': 'zenodo'});
+      final zenJson = jsonDecode(zenApp['output'] as String) as Map<String, Object?>;
+      expect(zenJson['upload_type'], 'dataset');
+
+      final rClient = await run('appendix', {'text': 'aug', 'format': 'r-client'});
+      expect(rClient['output'], contains('folio_quanteda_dfm'));
+      final pyClient = await run('appendix', {'text': 'aug', 'format': 'python-client'});
+      expect(pyClient['output'], contains('class FolioClient'));
+
+      // DH-43: Live loopback-only FolioDataServer (127.0.0.1:0) with token auth
+      final bridge = await FolioDataServer.start(lib, port: 0, token: 'secret-wave10');
+      final client = HttpClient();
+      try {
+        // /health works without token
+        final hReq = await client.getUrl(Uri.parse('${bridge.baseUrl}/health'));
+        final hRes = await hReq.close();
+        expect(hRes.statusCode, 200);
+        final hBody = jsonDecode(await hRes.transform(utf8.decoder).join()) as Map<String, Object?>;
+        expect(hBody['loopback_only'], isTrue);
+        expect(hBody['auth_required'], isTrue);
+
+        // /texts without token -> 401
+        final unauthReq = await client.getUrl(Uri.parse('${bridge.baseUrl}/texts'));
+        final unauthRes = await unauthReq.close();
+        expect(unauthRes.statusCode, 401);
+        await unauthRes.drain<void>();
+
+        // POST -> 405 Method Not Allowed (read-only)
+        final postReq = await client.postUrl(Uri.parse('${bridge.baseUrl}/texts'));
+        postReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final postRes = await postReq.close();
+        expect(postRes.statusCode, 405);
+        await postRes.drain<void>();
+
+        // /dfm CSV with Bearer token -> 200 text/csv
+        final dfmReq = await client.getUrl(
+          Uri.parse('${bridge.baseUrl}/dfm?text=aug,aquinas&format=csv'),
+        );
+        dfmReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final dfmRes = await dfmReq.close();
+        expect(dfmRes.statusCode, 200);
+        final dfmCsv = await dfmRes.transform(utf8.decoder).join();
+        expect(dfmCsv, contains('doc_id'));
+        expect(dfmCsv, contains('aug'));
+
+        // /client.R and /client.py serve pre-configured client helpers
+        final rReq = await client.getUrl(
+          Uri.parse('${bridge.baseUrl}/client.R?token=secret-wave10'),
+        );
+        final rRes = await rReq.close();
+        expect(rRes.statusCode, 200);
+        expect(await rRes.transform(utf8.decoder).join(), contains(bridge.baseUrl));
+      } finally {
+        client.close(force: true);
+        await bridge.close(force: true);
+      }
+
+      // DH-44: OCR warning surfaced by textometry & matrix
+      final textom = await run('textometry', {'text': 'aug,ocr-wit'});
+      expect((textom['ocr_warning'] as Map?)?['has_warning'], isTrue);
+      final mat = await run('matrix', {'text': 'aug,ocr-wit', 'format': 'summary'});
+      expect((mat['ocr_warning'] as Map?)?['has_warning'], isTrue);
+
+      // DH-44: folio prosody-overlay attaches .folio-layer & materializes CQP layers
+      final prosRes = await run('prosody-overlay', {
+        'text': 'aeneid',
+        'attach': 'yes',
+        'materialize': 'yes',
+      });
+      expect(prosRes['metre_system'], 'hexameter');
+      expect(prosRes['passages_resolved'], 1);
+      expect(prosRes['attached'], isTrue);
+      expect(prosRes['materialized_cqp_layers'], isTrue);
+      expect(await lib.overlaysOf('aeneid'), hasLength(1));
+
+      final enrichedAeneid = await lib.open('aeneid');
+      expect(Query.parse('[metre_kind="dactyl"]').run(enrichedAeneid), isNotEmpty);
+    },
+  );
 }

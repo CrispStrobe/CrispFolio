@@ -1534,40 +1534,40 @@
   ],
   "scan_extraction_candidates": [
     {
-      "source": "Pape, Griechisch-deutsches Handwörterbuch (1864, Marburg)",
+      "source": "Pape, Griechisch-deutsches Handwörterbuch (1864, Marburg, Vols. I & II)",
       "direction": "grc->de",
-      "evidence": "PDM in Marburg vol I/II METS",
-      "action": "Independent OCR/column segmentation of Marburg PDM scans; do not use Chaerephon/PTA Pape (CC BY-NC-ND 4.0) data."
+      "evidence": "PDM 1.0 in Marburg vol. I (mets-11302.xml, 1,449 pp., archiv.ub.uni-marburg.de/eb/2023/0075/jpg/def/) and vol. II (mets-11278.xml, eb/2023/0070/jpg/def/); 0 ALTO files",
+      "action": "2-column grc+frk+deu OCR pilot verified in tool/multiscript_lexicon_ocr.py; do not use Chaerephon/PTA Pape (CC BY-NC-ND 4.0)."
     },
     {
-      "source": "Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache",
-      "direction": "ar->de",
-      "evidence": "Public-domain scans",
-      "action": "Verify remaining volumes/script direction, OCR/extract"
+      "source": "Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache (1898 ar->de; 1870 de->ar)",
+      "direction": "ar->de / de->ar",
+      "evidence": "IA handwrterbuchde00wahrgoog (1898 ar->de, NOT_IN_COPYRIGHT), bub_gb_-xJRAAAAcAAJ (1870 de->ar vol. 2, PDM 1.0), handwrterbuchd00wahruoft (NOT_IN_COPYRIGHT); 1887 handwrterbuch01wahr omits IA rights tag",
+      "action": "2-column ara+frk+deu and frk+deu+ara OCR pilots verified in tool/multiscript_lexicon_ocr.py; verify full volume coverage before batch extraction."
     },
     {
       "source": "Ingerslev, Latin-German (ETH Rar 43608 vol. I) and Göttingen Georges 1870 (German->Latin, K-Z only)",
       "direction": "la->de / de->la",
       "evidence": "PDM scans; Göttingen PPN855118180 K-Z only",
-      "action": "Verify complete A-J/volumes and extract with ALTO provenance"
+      "action": "Ingerslev integrated as ingerslev-de (needs_review); verify complete A-J for Göttingen Georges 1870 before extraction."
     },
     {
-      "source": "Sen (1841) and Steingass (1892) Persian-English scans",
-      "direction": "fa->en",
-      "evidence": "Public-domain 19th-century prints",
-      "action": "Independent OCR/extraction from scans; do not use DSAL CC BY-NC-ND data"
+      "source": "Sen (1841) and Steingass (1892) Persian-English; Steingass (1884) Student's Arabic-English",
+      "direction": "fa->en / ar->en",
+      "evidence": "Sen 1841 complete 1-vol. IA bub_gb_3T1bAAAAQAAJ (PDM 1.0) & dictionaryinper00ramduoft (NOT_IN_COPYRIGHT); Steingass 1892 IA EkdF_persian-english-dictionary-f.-steingass (CC0 1.0); Steingass 1884 complete 1-vol. IA steingass-the-students-arabic-english-dictionary (PDM 1.0; cu31924026873194 omits IA rights tag)",
+      "action": "2-column fas+eng and ara+eng OCR pilots verified in tool/multiscript_lexicon_ocr.py; do not use DSAL CC BY-NC-ND data."
     },
     {
-      "source": "Vullers, Lexicon Persico-Latinum (1855-64)",
+      "source": "Vullers, Lexicon Persico-Latinum (1855-64 + 1867 suppl.)",
       "direction": "fa->la",
-      "evidence": "Public-domain scans",
-      "action": "Check complete volumes; OCR/extract"
+      "evidence": "Tier A Vol. I bub_gb_jJQA79bq2EEC (PDM 1.0) + 1867 Suppl. verborumlinguaep00vull (LC no known restrictions); Tier B Vol. II MDZ bsb10522330 (NoC-NC 1.0, non-commercial only, attribution + digitized by Google)",
+      "action": "2-column fas+lat OCR pilots verified on Tier A Vol. I and Tier B MDZ Vol. II."
     },
     {
-      "source": "Freytag, Lexicon Arabico-Latinum (1830-37) and Golius",
+      "source": "Freytag, Lexicon Arabico-Latinum (1830-37) and Golius (1653)",
       "direction": "ar->la",
-      "evidence": "Public-domain scans",
-      "action": "Check volumes; OCR/extract; no structured cleared file found"
+      "evidence": "Tier A 1837 abridgment bub_gb_4QRaHXuTzAUC (PDM 1.0) & Golius 1653 bub_gb_4NEipe8ei4oC (PDM 1.0); Tier B unabridged 4-vol. 1830-37 MDZ bsb10521901-04 (NoC-NC 1.0, non-commercial only)",
+      "action": "2-column ara+lat OCR pilots verified on Tier A 1837 abridgment and Tier B MDZ Vol. I."
     },
     {
       "source": "Gesenius, German/Latin Hebrew lexica and Thesaurus; Buxtorf",
@@ -1576,20 +1576,30 @@
       "action": "German 1915 Gesenius–Buhl is integrated from the RBT CC BY 4.0 transcription as gesenius-buhl-de (and labelled AI English translation gesenius-buhl-en). Latin lexica (Gesenius 1833, Buxtorf) still require independent OCR/extraction and edition checks."
     },
     {
-      "source": "Zenker (1866-76) Turkish-Arabic-Persian-German; Redhouse (1890) Turkish-English candidate integrated as redhouse-ota-en",
-      "direction": "tr->de / tr->en",
-      "evidence": "Public-domain scans; Redhouse OCR parts mirrored as redhouse-ota-en (needs_review); Zenker extraction pending",
-      "action": "Segment scripts/columns for Zenker; review Redhouse OCR candidates against print"
+      "source": "Zenker (1866-76) Turkish-Arabic-Persian -> German/French & Wahrmund (1886) Persisch-deutsches Glossar; Redhouse (1890) Turkish-English",
+      "direction": "fa/ar/tr->de / tr->en",
+      "evidence": "Zenker complete 2-vol. IA bub_gb_lw1FAAAAYAAJ (Vol. I, PDM 1.0) & bub_gb_6wxFAAAAYAAJ (Vol. II, PDM 1.0); Wahrmund 1886 IA bub_gb_2PlBAAAAYAAJ (PDM 1.0) — both close the Persian->German Tier A gap. Redhouse integrated as redhouse-ota-en (needs_review).",
+      "action": "3-column fas+frk+deu+fra (Zenker) and 1-column fas+frk+deu (Wahrmund 1886) OCR pilots verified in tool/multiscript_lexicon_ocr.py."
+    },
+    {
+      "source": "Smith & Hall, A Copious and Critical English-Latin Dictionary (1871 / 1894)",
+      "direction": "en->la",
+      "evidence": "IA copiouscriticale00smit (1871, NOT_IN_COPYRIGHT) and ACopiousAndCriticalEnglishLatinDictionary (1894, PDM 1.0)",
+      "action": "2-column eng+lat OCR pilot verified in tool/multiscript_lexicon_ocr.py."
     }
   ],
   "edition_level_witness_audit": {
     "checked": "2027-01-01",
     "sources_queried": [
       "api.digitale-sammlungen.de/iiif/presentation/v2/*/manifest",
+      "www.digitale-sammlungen.de/en/faq",
       "archive.org/metadata/*",
+      "archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml",
+      "archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml",
       "commons.wikimedia.org/w/api.php",
-      "sedra.bethmardutho.org"
+      "sedra.bethmardutho.org/releases/v5.0/"
     ],
+    "noc_nc_policy": "BSB MDZ official FAQ confirms NoC-NC 1.0 (Google PPP scans) allows non-commercial copying, modification, and redistribution with attribution (holding library, call number, page/folio, URN, and 'digitized by Google') and has no ND clause. Eligible strictly as Tier B (LicenseRef-NoC-NC-1.0, nonCommercial=true, excluded from store builds). Prefer Tier A PDM/CC0/NOT_IN_COPYRIGHT scans wherever available; use MDZ NoC-NC 1.0 as Tier B only to fill missing volumes (Vullers Vol. II, unabridged Freytag 1830-37).",
     "witnesses": [
       {
         "id": "schleusner",
@@ -1624,7 +1634,7 @@
         "cleared_scan_leads": [
           "https://archive.org/details/bub_gb_3fctAAAAIAAJ (1883 Niort, PDM 1.0)",
           "https://archive.org/details/bub_gb_GjpmqIRiyCMC (1883 Niort, PDM 1.0)",
-          "https://archive.org/details/bub_gb_b1AJAAAAQAAJ (1886 Niort, Oxford, PDM 1.0)",
+          "https://archive.org/details/bub_gb_b1AJAAAAQAAJ (1886 Niort, Oxford, PDM 1.0 — TEI extractor verified: 1,644 entries)",
           "https://archive.org/details/glossariummedia00welsgoog (1885, Oxford, NOT_IN_COPYRIGHT)",
           "https://archive.org/details/glossariummedia01canggoog (1883, NOT_IN_COPYRIGHT)",
           "https://archive.org/details/AFD0262 (1678 1st ed., Univ. Sevilla, PDM 1.0)",
@@ -1635,22 +1645,22 @@
           "https://archive.org/details/bub_gb_aOhYAAAAcAAJ (1793 Greek glossary, BSB, PDM 1.0)"
         ],
         "tier_b_digital_leads": [
-          "https://fr.wikisource.org/wiki/Glossarium_mediae_et_infimae_latinitatis (CC BY-SA 4.0 partial proofread transcription)"
+          "https://fr.wikisource.org/wiki/Glossarium_mediae_et_infimae_latinitatis (CC BY-SA 4.0; checked live: currently only 10 frontmatter/Tome 9 index pages, not Latin volumes)"
         ],
         "held_witnesses": [
           "http://ducange.enc.sorbonne.fr (XML CC BY-NC-ND 2.0 FR — ND excluded)",
           "https://archive.org/details/Glossarium-mediae-et-infimae-latinitatis-vol-4-PHAIDRA_o_109008 (PHAIDRA Padova CC BY-NC-ND 4.0 — ND excluded)",
           "https://gallica.bnf.fr/accueil/fr/html/conditions-dutilisation-de-gallica (BnF Gallica paid commercial reuse licence)"
         ],
-        "tier": "A (PDM/NIC IA scan sets) / B (French Wikisource CC BY-SA 4.0); XML & PHAIDRA excluded",
-        "decision": "Exclude all ND digital editions; pursue independent OCR from PDM/NOT_IN_COPYRIGHT IA sets or Tier B Wikisource."
+        "tier": "A (PDM/NIC IA scan sets; Niort O-Q TEI verified); XML & PHAIDRA ND-excluded",
+        "decision": "Exclude all ND digital editions; pursue independent OCR/TEI from PDM/NOT_IN_COPYRIGHT IA sets."
       },
       {
         "id": "forcellini",
         "work": "Forcellini, Totius Latinitatis Lexicon (Padua 1771; 1816; 1831; 1858; De-Vit 1864-75)",
         "direction": "la->la",
         "cleared_scan_leads": [
-          "https://archive.org/details/forcellini2 (1864 vol. I, PDM 1.0)",
+          "https://archive.org/details/forcellini2 (1864 vol. I, PDM 1.0 — TEI extractor verified: 7,409 entries)",
           "https://archive.org/details/forcellini3 (1864 vol. II, PDM 1.0)",
           "https://archive.org/details/5forcellini (1871 vol. IVa, PDM 1.0)",
           "https://archive.org/details/forcellini6 (1875 vol. IVb, PDM 1.0)",
@@ -1662,75 +1672,82 @@
           "https://archive.org/details/bub_gb_yDw_AAAAcAAJ (1831, Lausanne, PDM 1.0)",
           "https://archive.org/details/bub_gb_VeY-AAAAYAAJ (1858, NYPL, PDM 1.0)"
         ],
-        "held_witnesses": [
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10496052/manifest (MDZ NoC-NC 1.0)",
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11936188/manifest (MDZ NoC-NC 1.0)"
+        "tier_b_scan_leads": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10496052/manifest (MDZ NoC-NC 1.0, Tier B fallback only — Tier A PDM/CC0 sets preferred)",
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11936188/manifest (MDZ NoC-NC 1.0, Tier B fallback only)"
         ],
-        "tier": "A (PDM 1.0 / CC0 IA scan leads; MDZ NoC-NC links only)",
-        "decision": "Use PDM 1.0 / CC0 IA scans; keep MDZ NoC-NC links external and hold 1940-41 reprint."
+        "held_witnesses": [],
+        "tier": "A (PDM 1.0 / CC0 IA scan leads; MDZ NoC-NC unneeded while Tier A covers all volumes)",
+        "decision": "Use PDM 1.0 / CC0 IA scans (De-Vit Vol. I TEI extractor verified); hold 1940-41 reprint."
       },
       {
         "id": "freytag",
         "work": "Freytag, Lexicon Arabico-Latinum (Halle 1830-37, vols. I-IV & 1837 abridgment)",
         "direction": "ar->la",
         "cleared_scan_leads": [
-          "https://archive.org/details/bub_gb_4QRaHXuTzAUC (1837 abridgment, Naples, PDM 1.0)",
+          "https://archive.org/details/bub_gb_4QRaHXuTzAUC (1837 abridgment, Naples, PDM 1.0 — column OCR pilot verified)",
           "https://archive.org/details/bub_gb_KTKi9E16Y6EC (1837, PDM 1.0)",
           "https://archive.org/details/lexiconarabicol00freygoog (1837, Michigan, NOT_IN_COPYRIGHT)",
           "https://archive.org/details/bub_gb_4NEipe8ei4oC (Golius 1653 precursor, PDM 1.0)"
         ],
+        "tier_b_scan_leads": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10521901/manifest (MDZ NoC-NC 1.0, unabridged 1830 Vol. I — Tier B non-commercial only, attribution + digitized by Google; column OCR pilot verified; same on bsb10521902/1903/1904)"
+        ],
         "held_witnesses": [
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10521901/manifest (MDZ NoC-NC 1.0; same on bsb10521902/1903/1904)",
           "https://archive.org/details/lexiconarabicola01freyuoft (UofT, IA rights=None)"
         ],
-        "tier": "A (1837 PDM/NIC IA scan leads; MDZ NoC-NC links only)",
-        "decision": "Use PDM/NIC IA scans for OCR; keep MDZ NoC-NC links external."
+        "tier": "A (1837 PDM/NIC abridgment) / B (MDZ NoC-NC 1.0 unabridged 4-vol. 1830-37)",
+        "decision": "Use Tier A PDM/NIC IA scans for 1837 abridgment; MDZ NoC-NC 1.0 bsb10521901-04 cleared as Tier B non-commercial fallback for the unabridged 4-volume edition."
       },
       {
         "id": "kazimirski",
         "work": "Kazimirski, Dictionnaire arabe-français (Paris: Maisonneuve, 1860, vols. I-II)",
         "direction": "ar->fr",
         "cleared_scan_leads": [
-          "https://archive.org/details/dictionnairearab01bibeuoft (1860 vol. I, UofT, NOT_IN_COPYRIGHT)",
+          "https://archive.org/details/dictionnairearab01bibeuoft (1860 vol. I, UofT, NOT_IN_COPYRIGHT — column OCR pilot verified)",
           "https://archive.org/details/dictionnairearab02bibeuoft (1860 vol. II, UofT, NOT_IN_COPYRIGHT)",
           "https://archive.org/details/dictionnaireara01goog (1860 vol. I, Michigan, NOT_IN_COPYRIGHT)"
         ],
+        "tier_b_scan_leads": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10571580/manifest (MDZ NoC-NC 1.0, unneeded because Tier A UofT covers both vols.)"
+        ],
         "held_witnesses": [
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10571580/manifest (MDZ NoC-NC 1.0)",
           "https://archive.org/details/dictionnairearab02bibe (1860 vol. II, Princeton, IA rights=None)",
           "https://archive.org/details/le-kazimirski-dictionnaire-arabe-francais-tome-1 (unattributed EPUB upload, rights=None)"
         ],
         "tier": "A (complete 2-vol. NOT_IN_COPYRIGHT IA scan set)",
-        "decision": "Use UofT NOT_IN_COPYRIGHT vols. I-II for script-aware OCR; keep MDZ NoC-NC and unattributed EPUBs external."
+        "decision": "Use UofT NOT_IN_COPYRIGHT vols. I-II for script-aware OCR; keep unattributed EPUBs external."
       },
       {
         "id": "vullers",
         "work": "Vullers, Lexicon Persico-Latinum Etymologicum (Bonn 1855-64 + 1867 suppl.)",
         "direction": "fa->la",
         "cleared_scan_leads": [
-          "https://archive.org/details/bub_gb_jJQA79bq2EEC (1855 vol. I, National Library of Naples, PDM 1.0)",
+          "https://archive.org/details/bub_gb_jJQA79bq2EEC (1855 vol. I, National Library of Naples, PDM 1.0 — column OCR pilot verified)",
           "https://archive.org/details/ioannisaugustiv00vullgoog (1854/55 vol. I, Michigan, NOT_IN_COPYRIGHT)",
           "https://archive.org/details/verborumlinguaep00vull (1867 Supplement, Library of Congress, no known copyright restrictions)"
         ],
-        "held_witnesses": [
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522329/manifest (MDZ NoC-NC 1.0; same on bsb10522330)"
+        "tier_b_scan_leads": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522330/manifest (MDZ NoC-NC 1.0, 1864 Vol. II, 768 canvases — Tier B non-commercial only, attribution + digitized by Google; column OCR pilot verified)",
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb10522329/manifest (MDZ NoC-NC 1.0, Vol. I — Tier A bub_gb_jJQA79bq2EEC preferred)"
         ],
-        "tier": "A (Vol. I & 1867 Supplement PDM/NIC leads; MDZ NoC-NC links only)",
-        "decision": "Verify explicit PDM/NIC Vol. II (1864) witness before full-set OCR."
+        "held_witnesses": [],
+        "tier": "A (Vol. I & 1867 Supplement PDM/NIC) / B (MDZ NoC-NC 1.0 Vol. II 1864)",
+        "decision": "Use Tier A PDM/NIC scans for Vol. I and 1867 Supplement; use MDZ NoC-NC 1.0 bsb10522330 strictly as Tier B (non-store) to close Vol. II until a Tier A PDM Vol. II scan is found."
       },
       {
         "id": "steingass-comprehensive",
         "work": "Steingass, A Comprehensive Persian-English Dictionary (London 1892)",
         "direction": "fa->en",
         "cleared_scan_leads": [
-          "https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass (IA CC0 1.0, 1.1 GB PDF + djvu.txt/xml)",
+          "https://archive.org/details/EkdF_persian-english-dictionary-f.-steingass (IA CC0 1.0, 1.1 GB PDF + djvu.txt/xml — TEI extractor verified: 27,216 romanized entries; column OCR pilot verified)",
           "https://archive.org/details/AComprehensivePersian-EnglishDictionary-FrancisJosephSteingass (IA PDM 1.0; 1963 reprint PDF — confirm pure 1892 text before OCR)"
         ],
         "held_witnesses": [
           "https://dsal.uchicago.edu/dictionaries/steingass/ (CC BY-NC-ND 2.0 — ND excluded)"
         ],
         "tier": "A (CC0 / PDM 1.0 IA scan leads; DSAL excluded)",
-        "decision": "Do not copy DSAL CC BY-NC-ND data; use independent OCR of CC0/PDM scan after verifying pure 1892 print pages."
+        "decision": "Do not copy DSAL CC BY-NC-ND data; use independent OCR of CC0/PDM scan."
       },
       {
         "id": "payne-smith",
@@ -1738,19 +1755,19 @@
         "direction": "syc->la/en",
         "cleared_scan_leads": [
           "https://commons.wikimedia.org/wiki/File:A_compendious_Syriac_Dictionary.pdf (1903, 40,818,926 B, Public domain)",
-          "https://archive.org/details/ACompendiousSyriacDictionary (1903, 110 MB PDF + djvu.txt/xml, publicdomain)",
+          "https://archive.org/details/ACompendiousSyriacDictionary (1903, 110 MB PDF + djvu.txt/xml, publicdomain — TEI extractor verified: 12,704 Syriac+English entries; column OCR pilot verified)",
           "https://archive.org/details/SupplementToTheThesaurusSyriacus (1927, Margoliouth d. 1933, publicdomain)"
         ],
         "tier_b_digital_leads": [
-          "https://sedra.bethmardutho.org/ (Beth Mardutho SEDRA, 35,892 lexemes citing Payne Smith 1879 & 1927, CC BY-NC 4.0 — Tier B opt-in only)"
+          "https://sedra.bethmardutho.org/releases/v5.0/ (Beth Mardutho SEDRA V, CC BY-NC 4.0 — INTEGRATED as Tier B sedra-syriac, 33,445 Syriac articles)"
         ],
         "held_witnesses": [
           "https://archive.org/details/ACompendiousSyriacDictionarybasedOnR.PayneSmith-Vol011903Oxford (CC BY-NC-ND 3.0 — ND excluded; same on Vol021903Oxford)",
           "https://archive.org/details/b31366211 (Wellcome 1927 Supplement, InC 1.0)",
           "https://archive.org/details/syriacusthesaur01paynuoft (UofT, IA rights=None; same on 02paynuoft)"
         ],
-        "tier": "A (Commons/IA PD scan leads) / B (SEDRA CC BY-NC 4.0)",
-        "decision": "Exclude ND IA uploads and Wellcome InC; treat SEDRA strictly as Tier B opt-in; use Commons/IA PD 1903 scans for independent Tier A OCR."
+        "tier": "A (Commons/IA PD scan leads; TEI verified) / B (SEDRA V CC BY-NC 4.0 integrated)",
+        "decision": "Exclude ND IA uploads and Wellcome InC; SEDRA V is integrated as Tier B opt-in; use IA PD 1903 scans for independent Tier A OCR."
       },
       {
         "id": "brockelmann",
@@ -1770,15 +1787,42 @@
         "work": "Castell, Lexicon Heptaglotton (London 1669, 2 vols.)",
         "direction": "he/arc/syc/sam/gez/ar/fa->la",
         "cleared_scan_leads": [
-          "https://archive.org/details/HEBHEPT_DBS_HS (Digital Bible Society, 1669 vols. 1-2, 553 MB + 541 MB PDFs + djvu.xml, no known copyright restrictions)"
+          "https://archive.org/details/HEBHEPT_DBS_HS (Digital Bible Society, 1669 vols. 1-2, 553 MB + 541 MB PDFs + djvu.xml, no known copyright restrictions — 3-column OCR pilot verified)"
+        ],
+        "tier_b_scan_leads": [
+          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11203033/manifest (MDZ NoC-NC 1.0, unneeded while Tier A HEBHEPT_DBS_HS covers both vols.; same on bsb11203034)"
         ],
         "held_witnesses": [
           "https://archive.org/details/LexiconHeptaglotton (CC BY-ND 3.0 — ND excluded)",
-          "https://api.digitale-sammlungen.de/iiif/presentation/v2/bsb11203033/manifest (MDZ NoC-NC 1.0; same on bsb11203034)",
           "https://archive.org/details/bim_early-english-books-1475-1640_lexicon-heptaglotton-_castell-edmund_1669 (IA rights=None; microfilm show-through)"
         ],
-        "tier": "A (Digital Bible Society 2-vol. scan lead; ND & NoC-NC excluded)",
-        "decision": "Exclude CC BY-ND IA upload and MDZ NoC-NC scans; use HEBHEPT_DBS_HS 2-vol. high-res scans for independent OCR."
+        "tier": "A (Digital Bible Society 2-vol. scan lead; IA CC BY-ND excluded)",
+        "decision": "Exclude CC BY-ND IA upload; use HEBHEPT_DBS_HS 2-vol. high-res scans for independent OCR."
+      },
+      {
+        "id": "zenker-wahrmund-persian-german",
+        "work": "Zenker, Türkisch-arabisch-persisches Handwörterbuch (1866-76, 2 vols.) & Wahrmund, Persisch-deutsches Glossar (1886)",
+        "direction": "fa/ar/tr->de",
+        "cleared_scan_leads": [
+          "https://archive.org/details/bub_gb_lw1FAAAAYAAJ (Zenker 1866 Vol. I, PDM 1.0 — column OCR pilot verified)",
+          "https://archive.org/details/bub_gb_6wxFAAAAYAAJ (Zenker 1876 Vol. II, PDM 1.0)",
+          "https://archive.org/details/bub_gb_2PlBAAAAYAAJ (Wahrmund 1886 Persisch-deutsches Glossar, PDM 1.0 — OCR pilot verified)"
+        ],
+        "held_witnesses": [],
+        "tier": "A (PDM 1.0 scan leads — closes Persian->German gap)",
+        "decision": "Use PDM 1.0 Zenker Vols. I-II and Wahrmund 1886 for script-aware Persian->German column OCR."
+      },
+      {
+        "id": "smith-hall-1871",
+        "work": "Smith & Hall, A Copious and Critical English-Latin Dictionary (1871 / 1894)",
+        "direction": "en->la",
+        "cleared_scan_leads": [
+          "https://archive.org/details/copiouscriticale00smit (1871, NOT_IN_COPYRIGHT — column OCR pilot verified)",
+          "https://archive.org/details/ACopiousAndCriticalEnglishLatinDictionary (1894, PDM 1.0)"
+        ],
+        "held_witnesses": [],
+        "tier": "A (NOT_IN_COPYRIGHT / PDM 1.0 scan leads)",
+        "decision": "Use NOT_IN_COPYRIGHT/PDM scans for independent 2-column eng+lat OCR."
       }
     ]
   },

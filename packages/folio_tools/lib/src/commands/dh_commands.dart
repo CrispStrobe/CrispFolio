@@ -20,6 +20,8 @@ final List<Command> _dhCommands = [
   _correctTokenCommand,
   _annotateApparatusCommand,
   _evalUdCommand,
+  _appendixCommand,
+  _prosodyOverlayCommand,
 ];
 
 const _sketchCommand = Command(
@@ -390,6 +392,7 @@ Future<Json> _textometry(Library library, Json a) async {
   );
   final rich = lexicalRichness(sub);
 
+  final ocrWarn = assessCorpusOcrShare(packs);
   final out = <String, Object?>{
     'subcorpus': sub.name,
     'richness': {
@@ -400,6 +403,7 @@ Future<Json> _textometry(Library library, Json a) async {
       'mattr': double.parse(rich.mattr.toStringAsFixed(4)),
       'mattr_window': rich.mattrWindow,
     },
+    if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
     'sources': [for (final p in packs) _source(p.info)],
   };
 
@@ -488,6 +492,7 @@ String _showTextometry(Json r) {
   final lines = <String>[
     'Subcorpus "${r['subcorpus']}": ${rich['tokens']} tokens · ${rich['types']} types · '
         '${rich['hapax']} hapax · TTR ${rich['ttr']} · MATTR(${rich['mattr_window']}) ${rich['mattr']}',
+    if (r['ocr_warning'] case final Json ow) 'Warning: ${ow['message']}',
   ];
   if (r['dispersion'] case final Json disp) {
     lines.add(
@@ -567,8 +572,23 @@ const _reuseCommand = Command(
     ),
     Param(
       'cluster',
-      'yes: group overlapping reused passages into transmission clusters',
+      'yes: group overlapping reused passages into overlap-density transmission clusters',
       fallback: 'yes',
+    ),
+    Param(
+      'min_overlap',
+      'Minimum overlap-density community threshold (0..1) for clustering (default 0.35)',
+      fallback: '0.35',
+    ),
+    Param(
+      'cluster_align',
+      'yes: compute Passim-style multi-sequence consensus alignment for each cluster',
+      fallback: 'no',
+    ),
+    Param(
+      'verify_ai',
+      'yes: build licence-screened AI triage prompts for candidate matches (opt-in; respects no-AI/ND guards)',
+      fallback: 'no',
     ),
     Param(
       'align',
@@ -606,6 +626,12 @@ Future<Json> _reuse(Library library, Json a) async {
   final limit = a['limit'] as int;
   if (limit > 200) throw UserError('At most 200 matches');
   final doCluster = (a['cluster'] as String).trim().toLowerCase() == 'yes';
+  final minOverlap = double.tryParse((a['min_overlap'] as String).trim()) ?? 0.35;
+  if (minOverlap < 0 || minOverlap > 1.0) {
+    throw UserError('min_overlap must be between 0 and 1');
+  }
+  final doClusterAlign = (a['cluster_align'] as String).trim().toLowerCase() == 'yes';
+  final doVerifyAi = (a['verify_ai'] as String).trim().toLowerCase() == 'yes';
   final unattributedOnly = (a['unattributed'] as String).trim().toLowerCase() == 'yes';
   final minCosine = double.tryParse((a['min_cosine'] as String).trim()) ?? 0.72;
   if (minCosine <= 0 || minCosine > 1.0) {
@@ -729,9 +755,16 @@ Future<Json> _reuse(Library library, Json a) async {
     }
   }
 
-  final clusters = doCluster ? clusterReuses(matches) : const <ReuseCluster>[];
+  final packYears = <String, int>{
+    for (final e in packById.entries) e.key: ?inferPackYear(e.value.info),
+  };
+  final clusters = doCluster
+      ? clusterReuses(matches, minCommunityDensity: minOverlap, packYears: packYears)
+      : const <ReuseCluster>[];
+  final ocrWarn = assessCorpusOcrShare(packById.values.toList());
   return {
     'recipe': recipe.toJson(),
+    if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
     if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
     if (doPromote) 'promoted_fontium': promotedCount,
     'matches': [
@@ -756,20 +789,42 @@ Future<Json> _reuse(Library library, Json a) async {
               for (final tok in alignReuseMatch(m, packById[m.sourceId]!, packById[m.targetId]!))
                 {'source': tok.sourceToken, 'target': tok.targetToken, 'kind': tok.kind.name},
             ],
+          if (doVerifyAi && packById[m.sourceId] != null && packById[m.targetId] != null)
+            'ai_triage': buildReuseVerificationPrompt(
+              m,
+              sourceInfo: packById[m.sourceId]!.info,
+              targetInfo: packById[m.targetId]!.info,
+            ).toJson(),
         },
     ],
     if (doCluster)
       'clusters': [
         for (final c in clusters)
-          {
-            'id': c.id,
-            'size': c.members.length,
-            'common_source': ?c.commonSource,
-            'members': [
-              for (final mem in c.members)
-                {'text': mem.packId, 'ref': mem.ref, 'snippet': mem.text},
-            ],
-          },
+          () {
+            final msa = doClusterAlign
+                ? alignReuseCluster(c, packById, packYears: packYears)
+                : null;
+            return {
+              'id': c.id,
+              'size': c.members.length,
+              'density': double.parse(c.density.toStringAsFixed(3)),
+              'common_source': ?c.commonSource,
+              'members': [
+                for (final mem in c.members)
+                  {
+                    'text': mem.packId,
+                    'ref': mem.ref,
+                    'year': ?packYears[mem.packId],
+                    'snippet': mem.text,
+                  },
+              ],
+              if (msa != null) ...{
+                'consensus_alignment': msa.toJson(),
+                'consensus_ascii': msa.toAscii(),
+                'consensus_markdown': msa.toMarkdown(),
+              },
+            };
+          }(),
       ],
   };
 }
@@ -792,6 +847,22 @@ String _showReuse(Json r) {
     );
     lines.add('    A: ${s['snippet']}');
     lines.add('    B: ${t['snippet']}');
+    if (m['ai_triage'] case final Json triage) {
+      if (triage['allowed'] == true) {
+        lines.add(
+          '    AI triage prompt ready (opt-in; outputs must be marked ai-generated / unreviewed)',
+        );
+      } else {
+        lines.add('    AI triage blocked: ${triage['blocked_reason']}');
+      }
+    }
+  }
+  for (final c in clusters) {
+    if (c['consensus_ascii'] case final String ascii when ascii.isNotEmpty) {
+      lines.add('');
+      lines.add('Cluster #${c['id']} consensus alignment (density ${c['density']}):');
+      lines.add(ascii);
+    }
   }
   return lines.join('\n');
 }
@@ -1144,6 +1215,8 @@ Future<Json> _keyness(Library library, Json a) async {
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
     'graph_node': ?(graphNode != null && graphNode.isNotEmpty ? graphNode : null),
     'sources': [for (final p in targetPacks) _source(p.info)],
+    if (assessCorpusOcrShare([...targetPacks, ...refPacks]) case final ow when ow.hasWarning)
+      'ocr_warning': ow.toJson(),
   };
 }
 
@@ -1152,6 +1225,7 @@ String _showKeyness(Json r) {
   final lines = <String>[
     'Keyness (${r['unit']}): "${r['target']}" (${r['target_tokens']} tokens, ${r['target_segments']} segs) '
         'vs "${r['reference']}" (${r['reference_tokens']} tokens) · sorted by ${r['sort']}',
+    if (r['ocr_warning'] case final Json ow) 'Warning: ${ow['message']}',
   ];
   if (items.isEmpty) {
     lines.add('  (no keywords above threshold)');
@@ -1269,9 +1343,11 @@ Future<Json> _matrix(Library library, Json a) async {
     _ => null,
   };
 
+  final ocrWarn = assessCorpusOcrShare(packs);
   return {
     'format': format,
     ...dfm.toJson(),
+    if (ocrWarn.hasWarning) 'ocr_warning': ocrWarn.toJson(),
     'output': ?output,
     'sources': [for (final p in packs) _source(p.info)],
   };
@@ -2142,5 +2218,208 @@ String _showEvalUd(Json r) {
       lines.add('  ${c['gold']} -> ${c['predicted']} (×${c['count']})');
     }
   }
+  return lines.join('\n');
+}
+
+const _appendixCommand = Command(
+  'appendix',
+  'methods_appendix',
+  'Builds a Zenodo-ready reproducible Methods Appendix bundling SHA-256 pack receipts, '
+      'licences/tiers, attributions, .folio pipeline scripts, and optional R/Python local '
+      'data-bridge client helpers (DH-43).',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'title',
+      'Optional title for the Methods Appendix',
+      fallback: 'CrispFolio Reproducible Methods Appendix',
+    ),
+    Param('script', 'Optional .folio pipeline script to embed verbatim'),
+    Param(
+      'format',
+      'Output format: markdown, zenodo, json, r-client, or python-client',
+      fallback: 'markdown',
+    ),
+    Param(
+      'base_url',
+      'Base loopback URL for r-client / python-client generation (default http://127.0.0.1:7420)',
+      fallback: 'http://127.0.0.1:7420',
+    ),
+  ],
+  _appendix,
+  _showAppendix,
+);
+
+Future<Json> _appendix(Library library, Json a) async {
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'markdown', 'zenodo', 'json', 'r-client', 'python-client'}.contains(format)) {
+    throw UserError(
+      'Unknown format "$format": use markdown, zenodo, json, r-client, or python-client',
+    );
+  }
+  final baseUrl = (a['base_url'] as String).trim();
+  if (format == 'r-client') {
+    return {'format': format, 'output': generateRBridgeClient(baseUrl: baseUrl)};
+  }
+  if (format == 'python-client') {
+    return {'format': format, 'output': generatePythonBridgeClient(baseUrl: baseUrl)};
+  }
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final title = (a['title'] as String).trim();
+  final script = (a['script'] as String?)?.trim();
+  final appendix = buildMethodsAppendix(
+    packs,
+    title: title.isEmpty ? 'CrispFolio Reproducible Methods Appendix' : title,
+    script: script != null && script.isNotEmpty ? script : null,
+    toolVersion: 'CrispFolio $folioVersionLabel',
+  );
+  final output = switch (format) {
+    'markdown' => appendix.toMarkdown(),
+    'zenodo' => const JsonEncoder.withIndent('  ').convert(appendix.toZenodoJson()),
+    _ => null,
+  };
+  return {
+    'format': format,
+    'appendix': appendix.toJson(),
+    if (format == 'zenodo') 'zenodo': appendix.toZenodoJson(),
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showAppendix(Json r) {
+  if (r['output'] case final String out) return out;
+  return const JsonEncoder.withIndent('  ').convert(r['appendix'] ?? r);
+}
+
+const _prosodyOverlayCommand = Command(
+  'prosody-overlay',
+  'prosody_overlay',
+  'Compiles Greek/Latin hexameter scansion or Arabic arud metre reports into a non-destructive '
+      'stand-off .folio-layer CorpusGraph overlay (verse_line nodes + per-token metre_foot, '
+      'metre_kind, metre_caesura, arud_meter, arud_hemistich features) and optionally '
+      'materializes queryable CQP prosody token layers on the pack (DH-44).',
+  [
+    Param('text', 'Installed text ID to scan for prosody', required: true),
+    Param('overlay_id', 'Optional custom overlay ID (default <text>.prosody or <text>.arud)'),
+    Param('mixed', 'yes: use stricter prose filter for hexameter scanning', fallback: 'no'),
+    Param(
+      'arud_json',
+      'Optional JSON array (or JSONL lines) of crisp-arud verse reports for Arabic texts',
+    ),
+    Param(
+      'attach',
+      'yes: attach the built .folio-layer overlay to the library without altering base pack bytes',
+      fallback: 'yes',
+    ),
+    Param(
+      'materialize',
+      'yes: also write queryable CQP token layers (metre_foot/metre_kind/arud_meter) onto the pack',
+      fallback: 'no',
+    ),
+  ],
+  _prosodyOverlay,
+  _showProsodyOverlay,
+  stores: true,
+);
+
+Future<Json> _prosodyOverlay(Library library, Json a) async {
+  final pack = await openOnce(library, (a['text'] as String).trim());
+  final overlayId = (a['overlay_id'] as String?)?.trim();
+  final mixed = (a['mixed'] as String).trim().toLowerCase() == 'yes';
+  final doAttach = (a['attach'] as String).trim().toLowerCase() != 'no';
+  final doMaterialize = (a['materialize'] as String).trim().toLowerCase() == 'yes';
+  final rawArud = (a['arud_json'] as String?)?.trim() ?? '';
+
+  List<Map<String, Object?>>? arudReports;
+  if (rawArud.isNotEmpty) {
+    try {
+      if (rawArud.startsWith('[')) {
+        final decoded = jsonDecode(rawArud);
+        if (decoded is! List) throw const FormatException('Expected JSON array');
+        arudReports = [
+          for (final item in decoded)
+            if (item is Map) item.cast<String, Object?>(),
+        ];
+      } else {
+        arudReports = [
+          for (final line in const LineSplitter().convert(rawArud))
+            if (line.trim().isNotEmpty) (jsonDecode(line) as Map).cast<String, Object?>(),
+        ];
+      }
+    } on FormatException catch (e) {
+      throw UserError('Invalid arud_json: ${e.message}');
+    }
+  } else {
+    final lang = pack.info.language.toLowerCase().split('-').first;
+    if (lang != 'grc' && lang != 'la' && lang != 'lat') {
+      throw UserError(
+        'Hexameter overlay requires an Ancient Greek (grc) or Latin (la) text, '
+        'or supply arud_json reports for Arabic texts.',
+      );
+    }
+  }
+
+  final baseSha = sha256Hex(pack.bytes);
+  final summary = arudReports != null
+      ? buildArudProsodyOverlay(pack, arudReports, overlayId: overlayId, baseSha256: baseSha)
+      : buildHexameterProsodyOverlay(
+          pack,
+          overlayId: overlayId,
+          mixedText: mixed,
+          baseSha256: baseSha,
+        );
+
+  var attached = false;
+  if (doAttach && library is GraphOverlayLibrary) {
+    await attachGraphOverlay(library, summary.overlayBytes, replace: true);
+    attached = true;
+  }
+
+  var materialized = false;
+  if (doMaterialize && library is WritableLibrary) {
+    final enriched = addProsodyLayersToPack(pack, mixedText: mixed, arudReports: arudReports);
+    await library.store(enriched.build());
+    materialized = true;
+  }
+
+  final overlay = GraphOverlay.open(summary.overlayBytes);
+  return {
+    'text': pack.info.id,
+    'overlay_id': overlay.info.id,
+    'attached': attached,
+    'materialized_cqp_layers': materialized,
+    ...summary.toJson(),
+    'example_graph_queries': summary.metreSystem == 'arud'
+        ? ['verse_line metre=arud', 'word arud_hemistich=first']
+        : ['verse_line metre=hexameter', 'word metre_kind=dactyl', 'word metre_caesura=yes'],
+    'example_cqp_queries': summary.metreSystem == 'arud'
+        ? ['[arud_hemistich="first"]', '[arud_meter!=""]']
+        : [
+            '[metre_kind="dactyl"]',
+            '[metre_foot="5" & metre_kind="dactyl"]',
+            '[metre_caesura="yes"]',
+          ],
+    'sources': [_source(pack.info)],
+  };
+}
+
+String _showProsodyOverlay(Json r) {
+  final lines = <String>[
+    'Prosody overlay "${r['overlay_id']}" (${r['metre_system']}) on ${r['text']}: '
+        '${r['passages_resolved']}/${r['passages_scanned']} lines resolved · '
+        '${r['annotated_tokens']} annotated tokens · ${r['overlay_bytes']} bytes'
+        '${r['attached'] == true ? ' · attached' : ''}'
+        '${r['materialized_cqp_layers'] == true ? ' · CQP layers materialized' : ''}',
+  ];
+  if (r['foot_kinds'] case final Map<Object?, Object?> fk when fk.isNotEmpty) {
+    lines.add('  Foot kinds: ${fk.entries.map((e) => '${e.key}=${e.value}').join(', ')}');
+  }
+  if (r['meters'] case final Map<Object?, Object?> m when m.isNotEmpty) {
+    lines.add('  Meters: ${m.entries.map((e) => '${e.key}=${e.value}').join(', ')}');
+  }
+  final gq = (r['example_graph_queries'] as List?)?.cast<String>() ?? const [];
+  if (gq.isNotEmpty) lines.add('  Graph queries: ${gq.join(' · ')}');
   return lines.join('\n');
 }

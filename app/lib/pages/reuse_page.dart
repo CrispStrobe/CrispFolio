@@ -49,6 +49,7 @@ class _ReusePageState extends State<ReusePage> {
   final Set<String> _recorded = {};
   final Map<String, ReuseVerdict> _triage = {};
   final Set<String> _expandedDiffs = {};
+  final Set<int> _expandedClusterMsa = {};
 
   String _matchKey(ReuseMatch m) =>
       '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
@@ -263,7 +264,8 @@ class _ReusePageState extends State<ReusePage> {
       matches.sort((a, b) => b.score.compareTo(a.score));
       matches = matches.take(recipe.maxResults).toList();
 
-      final clusters = clusterReuses(matches);
+      final packYears = <String, int>{for (final p in packs) p.info.id: ?inferPackYear(p.info)};
+      final clusters = clusterReuses(matches, packYears: packYears);
       final graph = buildCitationGraph(packs, reuseMatches: matches);
       if (!mounted) return;
       setState(() {
@@ -529,6 +531,38 @@ class _ReusePageState extends State<ReusePage> {
                     child: Message(explain(e), icon: Icons.error_outline),
                   ),
                 if (!_working && _error == null) ...[
+                  if (_scannedPacks.isNotEmpty)
+                    () {
+                      final ocrWarn = assessCorpusOcrShare(_scannedPacks.values.toList());
+                      if (!ocrWarn.hasWarning) return const SizedBox.shrink();
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 10),
+                        child: Container(
+                          key: const ValueKey('ocr-uncertainty-banner'),
+                          padding: const EdgeInsets.all(10),
+                          decoration: BoxDecoration(
+                            color: colors.errorContainer.withValues(alpha: 0.45),
+                            borderRadius: const BorderRadius.all(Radius.circular(8)),
+                            border: Border.all(color: colors.error.withValues(alpha: 0.4)),
+                          ),
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Icon(Icons.warning_amber_rounded, size: 18, color: colors.error),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Text(
+                                  ocrWarn.message,
+                                  style: theme.textTheme.bodySmall?.copyWith(
+                                    color: colors.onErrorContainer,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      );
+                    }(),
                   Wrap(
                     spacing: 10,
                     runSpacing: 8,
@@ -629,6 +663,44 @@ class _ReusePageState extends State<ReusePage> {
                                         if (!_expandedDiffs.remove(k)) _expandedDiffs.add(k);
                                       }),
                                     ),
+                                  if (_scannedPacks.containsKey(m.sourceId) &&
+                                      _scannedPacks.containsKey(m.targetId))
+                                    () {
+                                      final prompt = buildReuseVerificationPrompt(
+                                        m,
+                                        sourceInfo: _scannedPacks[m.sourceId]!.info,
+                                        targetInfo: _scannedPacks[m.targetId]!.info,
+                                      );
+                                      return Tooltip(
+                                        message: prompt.allowed
+                                            ? 'Copy opt-in AI triage prompt (mark outputs ai-generated / unreviewed)'
+                                            : prompt.blockedReason ?? 'Blocked by source licence',
+                                        child: TextButton.icon(
+                                          icon: Icon(
+                                            prompt.allowed
+                                                ? Icons.psychology_alt_outlined
+                                                : Icons.lock_outline,
+                                            size: 16,
+                                          ),
+                                          label: Text(
+                                            prompt.allowed ? 'AI triage prompt' : 'AI blocked',
+                                          ),
+                                          onPressed: prompt.allowed
+                                              ? () {
+                                                  final payload =
+                                                      'SYSTEM:\n${prompt.systemPrompt}\n\n'
+                                                      'USER:\n${prompt.userPrompt}';
+                                                  unawaited(
+                                                    Clipboard.setData(ClipboardData(text: payload)),
+                                                  );
+                                                  shelf.notices.say(
+                                                    'Copied licence-screened AI triage prompt (mark results ai-generated / unreviewed)',
+                                                  );
+                                                }
+                                              : null,
+                                        ),
+                                      );
+                                    }(),
                                 ],
                               ),
                               if (_expandedDiffs.contains(_matchKey(m)) &&
@@ -682,13 +754,46 @@ class _ReusePageState extends State<ReusePage> {
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
                                   Text(
-                                    'Cluster #${c.id} · ${c.members.length} passages (${c.edges.length} links)',
+                                    'Cluster #${c.id} · ${c.members.length} passages '
+                                    '(${c.edges.length} links · density ${(c.density * 100).round()}%)',
                                     style: theme.textTheme.titleSmall,
                                   ),
                                   if (c.commonSource case final cs?)
                                     _Badge(label: 'shared: $cs', color: colors.tertiary),
+                                  TextButton.icon(
+                                    key: ValueKey('cluster-msa-${c.id}'),
+                                    icon: Icon(
+                                      _expandedClusterMsa.contains(c.id)
+                                          ? Icons.view_headline
+                                          : Icons.align_horizontal_left,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      _expandedClusterMsa.contains(c.id)
+                                          ? 'Hide consensus'
+                                          : 'Consensus MSA',
+                                    ),
+                                    onPressed: () => setState(() {
+                                      if (!_expandedClusterMsa.remove(c.id)) {
+                                        _expandedClusterMsa.add(c.id);
+                                      }
+                                    }),
+                                  ),
                                 ],
                               ),
+                              if (_expandedClusterMsa.contains(c.id)) ...[
+                                const SizedBox(height: 8),
+                                _ClusterConsensusView(
+                                  alignment: alignReuseCluster(c, _scannedPacks),
+                                  titleFor: _titleFor,
+                                  onCopyMarkdown: (md) {
+                                    unawaited(Clipboard.setData(ClipboardData(text: md)));
+                                    shelf.notices.say(
+                                      'Copied Cluster #${c.id} consensus alignment Markdown',
+                                    );
+                                  },
+                                ),
+                              ],
                               const SizedBox(height: 8),
                               for (final (idx, mem) in c.members.indexed) ...[
                                 if (idx > 0) const Divider(height: 12),
@@ -889,6 +994,111 @@ class _ReuseDiffStrip extends StatelessWidget {
                 );
               },
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClusterConsensusView extends StatelessWidget {
+  const _ClusterConsensusView({
+    required this.alignment,
+    required this.titleFor,
+    required this.onCopyMarkdown,
+  });
+
+  final ClusterAlignment alignment;
+  final String Function(String packId) titleFor;
+  final ValueChanged<String> onCopyMarkdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    if (alignment.witnesses.isEmpty || alignment.consensusTokens.isEmpty) {
+      return Text('No tokens to align.', style: theme.textTheme.bodySmall);
+    }
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerLow,
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+        border: Border.all(color: colors.outlineVariant.withValues(alpha: 0.4)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Row(
+            children: [
+              Expanded(
+                child: Text(
+                  'Consensus (${alignment.consensusTokens.length} cols · '
+                  '${(alignment.meanAgreement * 100).round()}% mean agreement)',
+                  style: theme.textTheme.labelMedium?.copyWith(color: colors.primary),
+                ),
+              ),
+              TextButton.icon(
+                icon: const Icon(Icons.copy_all_outlined, size: 15),
+                label: const Text('Copy MSA'),
+                onPressed: () => onCopyMarkdown(alignment.toMarkdown()),
+              ),
+            ],
+          ),
+          const SizedBox(height: 4),
+          Wrap(
+            spacing: 4,
+            runSpacing: 4,
+            children: [
+              for (var c = 0; c < alignment.consensusTokens.length && c < 40; c++)
+                Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                  decoration: BoxDecoration(
+                    color: alignment.columnAgreement[c] >= 0.999
+                        ? colors.primary.withValues(alpha: 0.14)
+                        : colors.tertiary.withValues(alpha: 0.16),
+                    borderRadius: const BorderRadius.all(Radius.circular(4)),
+                  ),
+                  child: Text(
+                    alignment.consensusTokens[c].isEmpty ? '—' : alignment.consensusTokens[c],
+                    style: theme.textTheme.labelSmall?.copyWith(fontWeight: FontWeight.w600),
+                  ),
+                ),
+            ],
+          ),
+          const Divider(height: 12),
+          for (final row in alignment.witnesses) ...[
+            Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Text(
+                '${row.year != null ? '[${row.year}] ' : ''}${titleFor(row.packId)} · '
+                '${row.ref} (${(row.agreementRate * 100).round()}%)',
+                style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+              ),
+            ),
+            Wrap(
+              spacing: 4,
+              runSpacing: 4,
+              children: [
+                for (var c = 0; c < row.tokens.length && c < 40; c++)
+                  Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: row.matchesConsensus[c]
+                          ? colors.surfaceContainerHighest.withValues(alpha: 0.5)
+                          : colors.errorContainer.withValues(alpha: 0.65),
+                      borderRadius: const BorderRadius.all(Radius.circular(4)),
+                    ),
+                    child: Text(
+                      row.tokens[c].isEmpty ? '—' : row.tokens[c],
+                      style: theme.textTheme.labelSmall?.copyWith(
+                        color: row.matchesConsensus[c] ? colors.onSurface : colors.onErrorContainer,
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+            const SizedBox(height: 6),
+          ],
         ],
       ),
     );

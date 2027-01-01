@@ -140,7 +140,7 @@ Open **Statistics** from the main navigation to access all charts interactively:
 
 ## 3. Text Reuse, Unattributed Citations & Citation Networks (`folio reuse`, `folio citation-graph`)
 
-Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions, and cross-lingual semantic paraphrases (across texts prepared with `folio prepare`).
+Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions, and cross-lingual semantic paraphrases (across texts prepared with `folio prepare`). Overlap-density community clustering prevents single-linkage transitive drift across unrelated spans, orders cluster witnesses chronologically, and optionally produces Passim-style multi-sequence consensus alignments and licence-screened AI triage prompts.
 
 ### Parameters (`folio reuse` / MCP `corpus_text_reuse`)
 
@@ -154,14 +154,17 @@ Find verbatim borrowings, OCR-noisy character-level matches, rare-word allusions
 | `--unattributed` | `no` | `yes`: hide matches already marked inside TEI `<quote>`/`<cit>` or *apparatus fontium* |
 | `--common_source` | *(none)* | Comma-separated canonical anchor IDs (e.g. `vulgata,sblgnt`) to flag secondary shared-source matches |
 | `--min_cosine` | `0.72` | Cosine similarity cutoff (`0..1`) for `paraphrase` / `all` |
-| `--cluster` | `yes` | `yes`: group overlapping reused passages into transmission clusters |
+| `--cluster` | `yes` | `yes`: group overlapping reused passages into overlap-density transmission communities |
+| `--min_overlap` | `0.35` | Minimum community density (`0..1`) for clustering |
+| `--cluster_align` | `no` | `yes`: compute Passim-style multi-sequence consensus alignment (ASCII, Markdown, JSON) for each cluster |
+| `--verify_ai` | `no` | `yes`: emit licence-screened AI triage prompts (blocks ND / no-AI sources; outputs marked `ai-generated / unreviewed`) |
 | `--align` | `no` | `yes`: include word-by-word alignment diff (`exact`, `fuzzy`, `substitute`, `insert`, `delete`) |
 | `--promote` | `no` | `yes`: batch-promote matches into target packs’ *apparatus fontium* |
 | `--limit` | `30` | Maximum matches (`1`–`200`) |
 
 ```sh
-# Find unattributed, OCR-tolerant reuse while flagging shared Vulgate passages
-folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common_source=vul --align=yes
+# Find unattributed, OCR-tolerant reuse with Passim cluster consensus alignment & guarded AI triage
+folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common_source=vul --min_overlap=0.35 --cluster_align=yes --verify_ai=yes
 
 # Cross-lingual semantic paraphrase + lexical fusion
 folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min_cosine=0.72
@@ -170,17 +173,18 @@ folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min_cosine=0.72
 folio citation-graph scope:patristics --include_reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, inline color-coded **word alignment diffs**, **Record fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
+In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
 
 ---
 
-## 4. Universal Dependencies Treebanking & External NLP (`folio tag-external`, `folio correct-token`, `folio eval-ud`)
+## 4. Universal Dependencies Treebanking & External NLP (`folio tag-external`, `folio correct-token`, `folio eval-ud`, `folio prosody-overlay`)
 
 CrispFolio round-trips Universal Dependencies CoNLL-U (`FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD`, `DEPREL`, `SpaceAfter=No`, `NER`) and linguistic TEI `<w>` without data loss.
 
 - **Tag with external pipelines:** Pipe any pack through **UDPipe**, **Stanza**, **spaCy**, **CLTK**, **TreeTagger**, **COMBO**, or any custom CoNLL-U command (`--cmd`). Add `--as-overlay` to store predictions as a non-destructive `.folio-layer` overlay (reporting UPOS/lemma/UAS/LAS agreement against existing tags) instead of modifying the base pack.
 - **Correct tokens interactively:** Use `folio correct-token` or **Edit UD treebank** inside the reader’s **Word details** pane.
 - **Evaluate tagger accuracy offline:** Use `folio eval-ud` to score UPOS, XPOS, UFeats, Lemma, AllTags, UAS, LAS, per-deprel F1, and UPOS confusion pairs against a gold treebank pack or CoNLL-U file.
+- **Prosody overlays & CQP queries (`folio prosody-overlay`):** Compile Greek/Latin hexameter scansion or Arabic *arūḍ* JSON reports (`--arud_json=...`) into non-destructive `.folio-layer` `CorpusGraph` overlays (`verse_line metre=hexameter`, `verse_line arud_meter=al-tawil`), and optionally pass `--materialize=yes` to add queryable CQP token layers (`[metre_kind="dactyl"]`, `[metre_foot="5" & metre_caesura="yes"]`, `[arud_hemistich="first"]`).
 
 ```sh
 folio import treebank.conllu --id=my-tb --title="Latin Treebank" --language=la --licence=CC0-1.0 --attribution="Editor"
@@ -263,4 +267,38 @@ folio run --expr '
 # Run a saved .folio script file or start the interactive REPL
 folio run study.folio
 folio shell
+folio appendix vul,aug,thom --title="Patristic Reuse Study" --format=markdown > METHODS.md
+folio serve-data --port=7420 --token=local-secret
+folio prosody-overlay aeneid --attach=yes --materialize=yes
+folio search aeneid '[metre_kind="dactyl"]'
 ```
+
+---
+
+## 7. Local R / Python Data Bridge, Zenodo Methods Appendix & Visual Brushing (`folio serve-data`, `folio appendix`)
+
+### Live loopback data bridge (`folio serve-data`)
+Start a strictly local-only (`127.0.0.1`), read-only HTTP server so R or Python notebooks can query your installed library without exporting intermediate CSV files:
+
+```sh
+folio serve-data --port=7420 --token=local-secret
+```
+
+Available endpoints: `/health`, `/texts`, `/dfm`, `/keyness`, `/concordance`, `/reuse`, `/sketch`, `/appendix`, plus ready-to-source helper clients at `/client.R` (`folio_quanteda_dfm()`, `folio_keyness()`, `folio_reuse()`) and `/client.py` (`FolioClient.dfm_dataframe()`, `FolioClient.keyness()`).
+
+### Zenodo-ready Methods Appendix (`folio appendix`)
+Generate a self-contained publication bundle recording every pack’s exact SHA-256 digest, licence/tier, attribution, provisional OCR notices, and `.folio` pipeline script:
+
+```sh
+folio appendix vul,aug,thom --title="Patristic Reuse Study" --format=markdown > METHODS.md
+folio appendix vul,aug,thom --format=zenodo > zenodo.json
+folio appendix vul,aug,thom --format=r-client > crispfolio.R
+folio appendix vul,aug,thom --format=python-client > crispfolio.py
+```
+
+In the Reader App, tap the **Methods Appendix** button in **Workbench Console** (`ConsolePage`) to copy the full Markdown appendix in one tap.
+
+### Cross-linked visual brushing & OCR uncertainty warnings
+- **Cross-linked brushing:** In **Statistics**, tapping any term in **Correspondence Analysis (2D)**, **Keywords (G²)**, or **Word cloud** opens the **Brushed** term bar linking directly to inline **GDEX KWIC** (tap any line to jump straight into the **Reader**), **Word Sketch**, **Trends**, and **Full search**.
+- **OCR uncertainty warnings:** Whenever an analyzed subcorpus includes provisional or flagged OCR packs, `folio textometry`, `folio keyness`, `folio matrix`, and `folio reuse` emit an `ocr_warning` summary, and **Statistics** and **Text reuse** display an inline caution banner.
+
