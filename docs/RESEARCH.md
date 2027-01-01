@@ -45,10 +45,12 @@ A rerun joins each decision back to the same pair of spans. A decision is a huma
 In this example we constructed the overlap ourselves.
 
 Try a second route through the same evidence. In `keyness`, select the count of **1**
-next to **Pass**. The Console runs a pinned concordance for `[morph="Voice=Pass"]`
-in the target. Select the passage link for A.1 to read the sentence. The same shortcut
+next to **Pass**. The Console runs a pinned `examples` step for the exact value `Pass`
+of `morph:Voice`. Select the passage link for A.1 to read the sentence. The same shortcut
 on a reference count uses the reference editions and their filters. These links cover
 nonzero whole-text counts for simple POS, XPOS, dependency and UD attribute values.
+The concordance keeps `Case=Acc,Nom` distinct from `Case=Acc`. Editions without the
+selected annotation contribute no hits, just as in the frequency table.
 Edit the generated command to change the 100-hit preview limit. In tables grouped by
 passage, select the reference to read the passage directly.
 
@@ -223,6 +225,7 @@ a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named o
 | --- | --- |
 | `coverage` | Per-pack presence of surface, lemma, POS, XPOS, relation, morphology and heads. A root relation counts as an annotated head. |
 | `features` | Required `layer`. Use `unit` of `pack` (default), `part` (first reference component) or `passage`. Returns a complete long frequency table. |
+| `examples` | Required `layer` and `value`. Show exact feature matches in text order. `window` defaults to 5 and `limit` to 100. Use 0 for all hits. `total_hits` counts matches before the limit. |
 | `keyness` | Required `layer` and top-level `reference`. Pools counts on each side. Includes values found only in the reference. |
 | `richness` | Per-pack tokens, types, hapaxes, TTR and moving-average TTR. `window` defaults to 50 and shrinks for shorter texts. |
 | `kwic` | Required `query`. `window` 1–20, default 5. Sort by `document`, `node`, `left1` through `left3` or `right1` through `right3`. `limit` defaults to 0 for all hits. |
@@ -232,7 +235,7 @@ a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named o
 | `reuse` | Directed lexical candidates from a reference. Options below. |
 | `semantic` | One target and one or more sources, using existing compatible meaning indexes. Options below. |
 
-`coverage`, `features`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
+`coverage`, `features`, `examples`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
 `quote` or `-quote` and a `graph_node` selector for embedded graphs. KWIC retains spans
 overlapping the selection and shows surrounding context. `keyness` can separately set
 `reference_structure` and `reference_graph_node`. Unspecified sides use whole packs.
