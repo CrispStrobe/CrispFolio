@@ -57,5 +57,6 @@
         "idem"
       ]
     }
-  ]
+  ],
+  "normalization": "lowercase Latin v-to-u on these ASCII fixture forms"
 }
