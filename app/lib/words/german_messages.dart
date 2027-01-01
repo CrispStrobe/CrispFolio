@@ -163,6 +163,8 @@ const germanMessages = {
   'This annotation layer is already attached.': 'Diese Annotationsebene ist bereits verknüpft.',
   "Incomplete reader index": "Unvollständiger Textindex",
   "Different reader index revision": "Abweichende Version des Textindex",
+  "The published reader catalogue is unavailable.":
+      "Der veröffentlichte Lesekatalog ist nicht verfügbar.",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",

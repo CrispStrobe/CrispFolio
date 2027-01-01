@@ -31,6 +31,12 @@ Every `folio` command below shares its implementation with the Reader app and th
 | `folio reconcile-corpus` | `reconcile_arabic_corpus` | Reconcile an external JSON manifest against installed packs with independent licence/tier checks | `manifest_json*`, `--for_store=no`, `--format=json\|tsv` |
 | `folio version` | — | Print CrispFolio version and build commit | *(none)* |
 
+`folio editions maimonides-guide-weiss` lists the Guide editions together with
+published and installed alignment coverage for Weiss. Filter by language with
+`folio editions maimonides-dux-1520-bamberg --language fr`. The MCP tool takes
+the same edition ID in `text`. Both commands include dataset editions from
+the published reader catalogue, and `folio get` accepts their IDs.
+
 ---
 
 ## 2. Reading, Parallel Views & Dictionaries

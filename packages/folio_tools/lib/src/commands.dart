@@ -9,9 +9,12 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CorpusText,
+        Work,
         noteSourceOf,
         collections,
         corpusTexts,
+        datasetEtextCollection,
+        datasetReaderWorks,
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
