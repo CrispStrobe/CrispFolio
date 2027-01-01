@@ -1357,6 +1357,10 @@ void main() {
       'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
       'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
       'dossier': {'text': 'gnt'},
+      'reconcile-corpus': {
+        'manifest_json':
+            '[{"id":"c1","sourceName":"OpenITI","title":"Logos","language":"grc","textLicence":"CC-BY-4.0","attribution":"Test","sourceVersion":"v1"}]',
+      },
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -3828,6 +3832,123 @@ void main() {
         ((histResult['content']! as List).first as Json)['text'],
         contains('Private local search history is not exposed over MCP'),
       );
+    },
+  );
+
+  test(
+    'CAT-11 reconcile-corpus audits overlap, 3-layer rights, discovery blocks, and TSV via CLI and MCP',
+    () async {
+      final heldPack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'ar-ihya',
+                  title: 'Ihya ulum al-din',
+                  author: 'al-Ghazali',
+                  language: 'ar',
+                  licence: Licence.parse('CC-BY-4.0'),
+                  attribution: 'OpenITI verified witness',
+                  source: 'https://raw.githubusercontent.com/OpenITI/0505Ghazali.IhyaCulumDin',
+                  notes: const ['source-id: 0505Ghazali.IhyaCulumDin.Shamela0009472-ara1'],
+                ),
+              )
+              ..passage('1.1')
+              ..token('العلم'))
+            .build(),
+      );
+      final shelf = MemoryLibrary([heldPack]);
+      final cmd = commands.singleWhere((c) => c.name == 'reconcile-corpus');
+
+      final manifest = jsonEncode([
+        // 1. Exact OpenITI source-ID overlap, clean Tier A
+        {
+          'id': 'cand-exact',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.Shamela0009472-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI',
+          'sourceVersion': '2023.1.8',
+        },
+        // 2. Normalized work overlap (different witness of same OpenITI work), CC-BY-SA annotations -> Tier B
+        {
+          'id': 'cand-ann-tierb',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.JK000001-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'annotationLicence': 'CC-BY-SA-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI + CC-BY-SA morph',
+          'sourceVersion': '2023.1.8',
+        },
+        // 3. Discovery-only reference (kashshaf.com) — never an ingestion grant
+        {
+          'id': 'cand-kashshaf',
+          'sourceName': 'Kashshaf',
+          'author': 'Ibn Sina',
+          'title': 'al-Shifa',
+          'language': 'ar',
+          'discoveryReferenceOnly': true,
+          'authorDeathYear': 1037,
+        },
+        // 4. Unverified edition licence despite medieval death year -> rights-blocked
+        {
+          'id': 'cand-death-only',
+          'sourceName': 'ModernPrintScan',
+          'author': 'Ibn Rushd',
+          'title': 'Tahafut al-Tahafut',
+          'language': 'ar',
+          'authorDeathYear': 1198,
+        },
+      ]);
+
+      final full = await cmd(shelf, {'manifest_json': manifest, 'format': 'tsv'});
+      final summary = full['summary']! as Json;
+      expect(summary['totalCandidates'], 4);
+      expect(summary['exactOverlaps'], 1);
+      expect(summary['normalizedOverlaps'], 1);
+      expect(summary['discoveryReferences'], 1);
+      expect(summary['rightsBlocked'], 1);
+      expect(summary['tierAEligible'], 1);
+      expect(summary['tierBOnly'], 1);
+      expect(full['tsv'] as String, contains('cand-ann-tierb\tOpenITI'));
+      expect(cmd.show(full), contains('candidate_id\tsource_name'));
+
+      // Store mode excludes Tier B (CC-BY-SA annotation) candidate as rightsBlocked.
+      final store = await cmd(shelf, {'manifest_json': manifest, 'for_store': 'yes'});
+      final storeSummary = store['summary']! as Json;
+      expect(storeSummary['tierAEligible'], 1);
+      expect(storeSummary['tierBOnly'], 0);
+      expect(storeSummary['rightsBlocked'], 2);
+
+      // MCP store-mode automatically enforces forStore: true.
+      final mcp = McpServer(shelf, forStore: true);
+      final mcpResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 91,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'reconcile_arabic_corpus',
+                      'arguments': {'manifest_json': manifest},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final mcpStructured = (mcpResp['result']! as Json)['structuredContent']! as Json;
+      expect(mcpStructured['forStore'], isTrue);
+      expect((mcpStructured['summary']! as Json)['tierBOnly'], 0);
+
+      // Malformed JSON throws UserError.
+      await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
     },
   );
 }
