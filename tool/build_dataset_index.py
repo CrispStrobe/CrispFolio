@@ -111,11 +111,12 @@ def compact_catalog(authors, works, variants, reader, revision, sources=(), ledg
     names = {a["id"]: a.get("name") or a["id"] for a in authors}
     work_map = {w["id"]: w for w in works}
     reader_by_path = {}
+    variant_paths = {v.get("path") for v in variants}
     for _, row in reader:
         cells = row.split("\t")
         # A reviewed reader place may be an immutable dataset path plus pins.
         path = cells[6].split("|", 1)[0] if len(cells) > 6 else ""
-        if path.startswith("authors/"):
+        if path in variant_paths:
             reader_by_path.setdefault(path, []).append(cells[0])
     source_rows = {r["id"]: [r.get("title"), r.get("edition"), r.get("translator"),
                               r.get("year"), r.get("publisher"), r.get("url")]
@@ -181,10 +182,113 @@ def effective_format(v):
     """
     form = str(v.get("format") or "").lower()
     if (form == "txt" and v.get("source") == "eebo-tcp"
-            and re.search(r"/[a-z]{2,3}-[ab]\d+\.xml$", v.get("path") or "", re.I)
+            and re.search(r"/[a-z]{2,3}-[abn]\d+\.xml$", v.get("path") or "", re.I)
             and "tei p5 xml" in str(v.get("quality") or "").lower()):
         return "xml"
     return form
+
+
+# Source-native mirrors that predate the authors/ directory convention.
+# These exact upstream revisions and record shapes were reviewed on 2027-01-01.
+LEGACY_TEI_SPECS = {
+    "french_trans-dev": ("ogl-translations/french_trans-dev/", "fr",
+                         "OpenGreekAndLatin/french_trans-dev", "943ef0c35d30d01c152439c90acaee1f85bd13f6"),
+    "italian_trans-dev": ("ogl-translations/italian_trans-dev/", "it",
+                          "OpenGreekAndLatin/italian_trans-dev", "876835a54fa498cf29b89fe0f1dfa95b9c9719c0"),
+    "german_trans_dev": ("ogl-german-translations/german_trans-dev/", "de",
+                          "OpenGreekAndLatin/german_trans-dev", "b05197ce93d5db522d6d85709362374c0d1d191d"),
+    "english_trans_dev": ("ogl-english-translations/english_trans-dev/", "en",
+                           "OpenGreekAndLatin/english_trans-dev", "c43ec2f6c11b5173be8205c86bd892a5765ba090"),
+    "canonical-englit": ("perseus-renaissance/canonical-engLit/", "en",
+                          "PerseusDL/canonical-engLit", "f73fc156828cbf97b7a06f1eefa320b0af7b5a2b"),
+}
+ANCIENT_LIBRARY_PREFIX = "ancient-library-prints/pseudo-quintilian-declamationes-minores/"
+DRAFT_MARKER = re.compile(r"unedited|draft|incomplete|as-yet|unknown|untitled", re.I)
+
+
+def legacy_tei_spec(v):
+    """Recognize only reviewed source-native TEI families; do not infer arbitrary paths."""
+    path = v.get("path") or ""
+    if v.get("format") != "tei":
+        return None
+    if v.get("source") == "ancient-library":
+        match = re.fullmatch(re.escape(ANCIENT_LIBRARY_PREFIX) + r"([1-9]\d*)\.xml", path)
+        if (match and 1 <= int(match[1]) <= 145 and v.get("author") == "pseudo-quintilian"
+                and v.get("work") == f"declamationes-minores-{243 + int(match[1])}"
+                and v.get("language") == "la" and v.get("licence") == "LicenseRef-Public-Domain"
+                and "public-domain print transcription from ancient library" in str(v.get("quality","")).lower()):
+            return ("ancient-library",)
+        return None
+    spec = LEGACY_TEI_SPECS.get(v.get("source"))
+    if not spec:
+        return None
+    prefix, language, repo, revision = spec
+    if (path.startswith(prefix) and path.endswith(".xml")
+            and v.get("language") == language and v.get("licence") == "CC-BY-SA-4.0"
+            and re.fullmatch(r"[A-Za-z0-9._()+/-]+", path)
+            and all(part not in {"", ".", ".."} for part in path.split("/"))
+            and not DRAFT_MARKER.search(" ".join((path, v.get("work",""), v.get("author",""))))
+            and (("tei" in str(v.get("quality","")).lower()
+                  and ("ogl" in str(v.get("quality","")).lower() or "open greek and latin" in str(v.get("quality","")).lower()))
+                 if v.get("source") != "canonical-englit"
+                 else "tei edition from perseus canonical-englit" in str(v.get("quality","")).lower())):
+        return spec
+    return None
+
+
+def legacy_tei_source_matches(v, source):
+    spec = legacy_tei_spec(v)
+    if not (spec and source and source.get("source_kind") == "tei"
+            and source.get("quality") == v.get("quality")):
+        return False
+    rights = source.get("rights") or {}
+    basis = str(rights.get("basis","")) if isinstance(rights,dict) else ""
+    if spec == ("ancient-library",):
+        return (source.get("url") == "https://ancientlibrary.net/pseudo-quintilian-declamationes-minores/"
+                and source.get("download_url") == "https://ancientlibrary.net/wp-content/uploads/ancientlibrary/texts/_bk/pseudo-quintilian-declamationes-minores.idx.json"
+                and source.get("year") == "1884" and "Ritter" in str(source.get("edition",""))
+                and "Public Domain Mark 1.0" in basis and "public domain" in basis.lower())
+    prefix, _, repo, revision = spec
+    relative = v["path"].removeprefix(prefix)
+    return (source.get("url") == f"https://github.com/{repo}/blob/{revision}/{relative}"
+            and source.get("download_url") == f"https://raw.githubusercontent.com/{repo}/{revision}/{relative}"
+            and "Tier B" in basis
+            and ("Creative Commons Attribution-ShareAlike 4.0 International" in basis
+                 or "https://creativecommons.org/licenses/by-sa/4.0/" in basis))
+
+
+def provider_ocr_derivative(v, original):
+    """A page-indexed IA derivative must bind exact original/provenance and stay Tier B."""
+    q = v.get("page_coverage") or {}
+    pins = v.get("provider_sha256") or {}
+    return (v.get("conversion_type") == "ia-djvu-page-v1"
+            and v.get("conversion_verified") is True
+            and original and original.get("path") == v.get("derived_from")
+            and original.get("sha256") == v.get("derived_from_sha256")
+            and all(original.get(k) == v.get(k) for k in ("author","work","source","language","licence"))
+            and v.get("source","").startswith("internet-archive-")
+            and v.get("path","").endswith("-provider-page-ocr.txt")
+            and v.get("licence") == "LicenseRef-Public-Domain"
+            and v.get("licence_tier") == "B" and v.get("store_eligible") is False
+            and v.get("commercial_training_candidate") is False
+            and set(pins) == {"_djvu.xml","_scandata.xml","_djvu.txt"}
+            and all(re.fullmatch(r"[a-f0-9]{64}", d or "") for d in pins.values())
+            and (original.get("format") == "pdf"
+                 or (original.get("format") == "txt" and pins["_djvu.txt"] == original.get("sha256")))
+            and re.fullmatch(r"[a-f0-9]{64}", v.get("page_audit_sha256") or "")
+            and q.get("pass_gate") is True and q.get("xml_to_text_letter_ratio") == 1.0
+            and isinstance(q.get("pages"),int) and q["pages"] > 0
+            and isinstance(q.get("candidate_pages"),int) and q["candidate_pages"] >= .90*q["pages"])
+
+
+def known_source_archive(v):
+    path = v.get("path") or ""
+    return (v.get("format") == "zip" and (
+        (v.get("source") == "zenodo-11046062" and v.get("author") == "blb-reichenau"
+         and path.endswith("-page-xml.zip") and v.get("quality") == "ground-truth-excerpts")
+        or (v.get("source") == "standard-ebooks-macaulay-ace49670eda4"
+            and path == "authors/herodotus/works/histories/standard-ebooks-macaulay-ace49670eda4/source-xhtml.zip"
+            and v.get("quality") == "edited-transcription")))
 
 
 def dataset_parser(v):
@@ -209,6 +313,8 @@ def dataset_parser(v):
         if source == "project-gutenberg" or source.startswith("project-gutenberg-"):
             return "gutenberg"
         return "plain"
+    if legacy_tei_spec(v):
+        return "tei-cited"
     if form in {"tei", "xml", "gz", "gzip", "xml.gz", "tei.gz"}:
         if re.search(r"[.-]tei\.xml(?:\.gz)?$", path):
             return "tei"
@@ -250,10 +356,15 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
         return "missing-integrity-metadata", parser, licence
     if v["bytes"] > 50_000_000:
         return "oversized-text", parser, licence
+    if v.get("source") in LEGACY_TEI_SPECS and DRAFT_MARKER.search(
+            " ".join((path, v.get("work",""), v.get("author","")))):
+        return "unedited-metadata-review", parser, licence
     if not (re.fullmatch(r"[a-z]{2,3}(?:-[a-zA-Z0-9]+)*", v.get("language") or "")
-            and path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/")
             and not re.search(r"[|\x00-\x20]", path) and ".." not in path.split("/")):
         return "unsupported-language-or-path", parser, licence
+    if not path.startswith(f"authors/{aid}/works/{v['work']}/{v['source']}/"):
+        if not legacy_tei_source_matches(v, source):
+            return "unsupported-language-or-path", parser, licence
     if parser is None:
         return "unsupported-format", parser, licence
     original = variants_by_path.get(v.get("derived_from"), {})
@@ -263,6 +374,8 @@ def generic_reader_hold(v, author_names, work_map, source_map, variants_by_path,
                   and re.fullmatch(r"[a-f0-9]{64}", v.get("derived_from_sha256") or "")
                   and original.get("sha256") == v.get("derived_from_sha256")
                   and all(original.get(k) == v.get(k) for k in ("author", "work", "source", "language", "licence")))
+    if v.get("conversion_type") == "ia-djvu-page-v1" and not provider_ocr_derivative(v, original):
+        return "derivation-quality-held", parser, licence
     coverage = v.get("conversion_coverage") or {}
     alto_conversion = (v.get("conversion_type") == "alto-line-reading-v1"
                        and v.get("conversion_verified") is True
@@ -309,6 +422,10 @@ def reader_gap_ledger(authors, works, sources, variants, reader, reviewed=None):
             status = "source-markup-with-reader" if derived else "source-markup-needs-conversion"
         elif path in mapped:
             status = "reader-mapped"
+        elif siblings and known_source_archive(v):
+            status = "source-markup-with-reader"
+        elif any(provider_ocr_derivative(by_path.get(p, {}), v) for p in siblings):
+            status = "source-markup-with-reader"
         elif any(by_path.get(p, {}).get("conversion_type") == "alto-line-reading-v1"
                  and by_path[p].get("derived_from") == path
                  and by_path[p].get("derived_from_sha256") == v.get("sha256")
@@ -334,9 +451,13 @@ def additional_reader_rows(authors, works, sources, variants, reader, revision, 
     seen = reader_path_set(reader)
     variants_by_path = {v.get("path"): v for v in variants}
     reviewed = reviewed_openiti() if reviewed is None else reviewed
+    superseded = {v["derived_from"] for v in variants
+                  if v.get("conversion_type") == "ia-djvu-page-v1"
+                  and provider_ocr_derivative(v, variants_by_path.get(v.get("derived_from"), {}))
+                  and not generic_reader_hold(v, names, work_map, source_map, variants_by_path, reviewed)[0]}
     for v in variants:
         path = v.get("path") or ""
-        if path in seen:
+        if path in seen or path in superseded:
             continue
         aid = v["author"]
         wid = f'{aid}/{v["work"]}'
@@ -405,3 +526,4 @@ if __name__ == "__main__":
         if not args.site or not args.commit:
             parser.error("--site and --commit required")
         build(args.site, args.commit, revision)
+

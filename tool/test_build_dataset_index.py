@@ -98,11 +98,89 @@ class DatasetIndexTest(unittest.TestCase):
         catalog = compact_catalog(authors, works, [v], rows, "a"*40, sources, ledger)
         self.assertEqual(catalog["works"][0][4][0][4], "xml")
         self.assertEqual(dataset_parser(dict(v, path=v["path"].replace("a28927", "b29316"))), "tei-cited")
+        self.assertEqual(dataset_parser(dict(v, path=v["path"].replace("a28927", "n29553"))), "tei-cited")
         self.assertIsNone(dataset_parser(dict(v, source="unreviewed")))
         self.assertIsNone(dataset_parser(dict(v, quality="plain text")))
         self.assertIsNone(dataset_parser(dict(v, path=v["path"].replace("a28927", "unknown"))))
         self.assertFalse(additional_reader_rows(authors, works, sources,
                                                 [dict(v, licence="unknown")], [], "a"*40, {}))
+
+    def test_reviewed_source_native_tei_and_exact_catalogue_mapping(self):
+        authors = [{"id":"aeschylus","name":"Aeschylus"}]
+        works = [{"id":"aeschylus/w","title":"Dramas"}]
+        base = "https://github.com/OpenGreekAndLatin/german_trans-dev/blob/b05197ce93d5db522d6d85709362374c0d1d191d/"
+        raw = "https://raw.githubusercontent.com/OpenGreekAndLatin/german_trans-dev/b05197ce93d5db522d6d85709362374c0d1d191d/"
+        q = "TEI German translation from Open Greek and Latin; source edition notes are in the TEI header."
+        v = dict(id="translation",author="aeschylus",work="w",source="german_trans_dev",
+                 path="ogl-german-translations/german_trans-dev/aeschylus_1868.xml",
+                 format="tei",language="de",licence="CC-BY-SA-4.0",quality=q,
+                 bytes=10,sha256="f"*64,credit="Open Greek and Latin")
+        source = dict(id="aeschylus/w/german_trans_dev",licence=v["licence"],quality=q,
+                      source_kind="tei",url=base+"aeschylus_1868.xml",download_url=raw+"aeschylus_1868.xml",
+                      rights={"basis":"Creative Commons Attribution-ShareAlike 4.0 International. Tier B"})
+        def rows(variant, sr=source):
+            return additional_reader_rows(authors,works,[sr],[variant],[],"a"*40,{})
+        r = rows(v)
+        self.assertEqual(len(r),1)
+        self.assertEqual(r[0][1].split("\t")[-1],"tei-cited")
+        ledger = reader_gap_ledger(authors,works,[source],[v],r,{})
+        self.assertEqual(ledger[0]["status"],"reader-mapped")
+        cat = compact_catalog(authors,works,[v],r,"a"*40,[source],ledger)
+        self.assertEqual(cat["counts"]["worksWithReader"],1)
+        self.assertEqual(cat["counts"]["exactReaderPathMatches"],1)
+        self.assertFalse(rows(dict(v,path=v["path"].replace("aeschylus", "unreviewed"))))
+        self.assertFalse(rows(dict(v,path=v["path"].replace("aeschylus", "../aeschylus"))))
+        self.assertFalse(rows(dict(v,path=v["path"].replace("aeschylus", "unedited/aeschylus"))))
+        self.assertFalse(rows(dict(v,language="en")))
+        self.assertFalse(rows(v,dict(source,url=source["url"].replace("b05197", "a05197"))))
+        self.assertFalse(rows(v,dict(source,rights={"basis":"unknown"})))
+
+    def test_ancient_library_numbered_witness_and_archive_evidence(self):
+        authors = [{"id":"pseudo-quintilian","name":"Pseudo-Quintilian"}]
+        works = [{"id":"pseudo-quintilian/declamationes-minores-244","title":"Declamatio 244"}]
+        q = "Public-domain print transcription from Ancient Library; reconstructed tokens/lines; not independently collated against the print edition."
+        v = dict(id="declamation",author="pseudo-quintilian",work="declamationes-minores-244",
+                 source="ancient-library",path="ancient-library-prints/pseudo-quintilian-declamationes-minores/1.xml",
+                 format="tei",language="la",licence="LicenseRef-Public-Domain",quality=q,
+                 bytes=10,sha256="f"*64,credit="Ancient Library")
+        source = dict(id="pseudo-quintilian/declamationes-minores-244/ancient-library",licence=v["licence"],
+                      quality=q,source_kind="tei",url="https://ancientlibrary.net/pseudo-quintilian-declamationes-minores/",
+                      download_url="https://ancientlibrary.net/wp-content/uploads/ancientlibrary/texts/_bk/pseudo-quintilian-declamationes-minores.idx.json",
+                      year="1884",edition="Ritter 1884",rights={"basis":"Public Domain Mark 1.0; public domain"})
+        self.assertEqual(len(additional_reader_rows(authors,works,[source],[v],[],"a"*40,{})),1)
+        self.assertFalse(additional_reader_rows(authors,works,[source],[dict(v,path=v["path"].replace("1.xml","2.xml"))],[],"a"*40,{}))
+        a = dict(v,id="zip",author="herodotus",work="histories",source="standard-ebooks-macaulay-ace49670eda4",
+                 quality="edited-transcription",format="zip",language="en",licence="CC0-1.0",
+                 path="authors/herodotus/works/histories/standard-ebooks-macaulay-ace49670eda4/source-xhtml.zip")
+        t = dict(a,id="tei",format="tei",path=a["path"].replace("source-xhtml.zip","en-tei.xml"))
+        row = ("sample","id\ten\t1\tHerodotus\tHistories\tEdition\t"+t["path"])
+        ledger=reader_gap_ledger([],[],[],[a,t],[row],{})
+        self.assertEqual(ledger[0]["status"],"source-markup-with-reader")
+        self.assertEqual(ledger[0]["relatedReaderPaths"],[t["path"]])
+
+    def test_page_indexed_ocr_supersedes_raw_only_with_exact_pins(self):
+        authors = [{"id":"a","name":"Al-Farabi"}]
+        works = [{"id":"a/w","title":"Book"}]
+        source = dict(id="a/w/internet-archive-test",licence="LicenseRef-Public-Domain",rights={"basis":"historical"})
+        raw = dict(id="raw",author="a",work="w",source="internet-archive-test",
+                   path="authors/a/works/w/internet-archive-test/de-raw-ocr.txt",format="txt",language="de",
+                   licence="LicenseRef-Public-Domain",credit="source",quality="raw OCR",bytes=100,sha256="f"*64)
+        new = dict(raw,id="derived",path=raw["path"].replace("raw-ocr","provider-page-ocr"),sha256="a"*64,
+                   conversion_type="ia-djvu-page-v1",conversion_verified=True,derived_from=raw["path"],derived_from_sha256=raw["sha256"],
+                   licence_tier="B",store_eligible=False,commercial_training_candidate=False,
+                   provider_sha256={"_djvu.txt":raw["sha256"],"_djvu.xml":"b"*64,"_scandata.xml":"c"*64},
+                   page_audit_sha256="d"*64,page_coverage={"pass_gate":True,"xml_to_text_letter_ratio":1.0,"pages":20,"candidate_pages":19})
+        def build(v):
+            return additional_reader_rows(authors,works,[source],[raw,v],[],"e"*40,{})
+        r=build(new)
+        self.assertEqual(len(r),1)
+        self.assertIn(new["path"],r[0][1])
+        ledger=reader_gap_ledger(authors,works,[source],[raw,new],r,{})
+        self.assertEqual(ledger[0]["status"],"source-markup-with-reader")
+        bad=dict(new,provider_sha256={})
+        held=build(bad)
+        self.assertEqual(len(held),1)
+        self.assertIn(raw["path"],held[0][1])
 
     def test_reviewed_openiti_reading_only_with_exact_tier_b_source(self):
         reviewed = reviewed_openiti()
@@ -200,3 +278,4 @@ class DatasetIndexTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
