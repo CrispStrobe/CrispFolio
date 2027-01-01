@@ -1,0 +1,41 @@
+name: Study formatting and focused verification receipt
+on:
+  push:
+    branches:
+      - study/format-receipt-09-11
+permissions:
+  contents: read
+jobs:
+  receipt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - run: dart pub get
+      - run: flutter pub get
+        working-directory: app
+      - name: Format and emit patch
+        run: |
+          dart format packages tool/licence_check.dart app/lib app/test
+          echo BEGIN_FORMAT_PATCH
+          git diff --no-color -- packages tool/licence_check.dart app/lib app/test
+          echo END_FORMAT_PATCH
+      - name: Analyse packages
+        if: ${{ !cancelled() }}
+        run: dart analyze packages tool/licence_check.dart
+      - name: Focused package tests
+        if: ${{ !cancelled() }}
+        run: dart test packages/folio_core/test/study_benchmark_test.dart packages/folio_core/test/conllu_test.dart packages/folio_core/test/reuse_ranking_test.dart packages/folio_tools/test/study_benchmark_command_test.dart packages/folio_tools/test/dh_workbench_test.dart
+      - name: Analyse Reader
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: flutter analyze --no-pub
+      - name: Focused Reader tests
+        if: ${{ !cancelled() }}
+        working-directory: app
+        run: flutter test --no-pub test/benchmark_page_test.dart test/dh_workbench_ui_test.dart
