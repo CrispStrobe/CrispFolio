@@ -1,4 +1,7 @@
 import 'package:crispfolio/data/corpus.dart';
+import 'package:crispfolio/data/shelf.dart';
+import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/collections_page.dart';
 import 'package:crispfolio/parts/offers.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
@@ -319,6 +322,42 @@ void main() {
     await tester.tap(find.text('Reset'));
     await tester.pumpAndSettle();
     expect(find.text('Sort'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('CAT-01/CAT-03 By work grouping and Copy filter link work with initialFilter', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([]);
+    addTearDown(shelf.dispose);
+    final initial = CatalogueFilterState(
+      query: 'Republic',
+      groupBy: 'work',
+      sort: 'titleAsc',
+      facets: {
+        CatalogueFacetDimension.tradition: CatalogueFacetSelection(
+          dimension: CatalogueFacetDimension.tradition,
+          paths: const ['platonic'],
+        ),
+      },
+    );
+    tester.view
+      ..physicalSize = desktop
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(home: CollectionsPage(initialFilter: initial)),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(find.text('By work'), findsOneWidget);
+    expect(find.text('Catalogue facets (1)'), findsOneWidget);
+    expect(find.byKey(const ValueKey('copy-catalogue-filter-link')), findsOneWidget);
+    expect(find.byType(WorkTile), findsWidgets);
     expect(tester.takeException(), isNull);
   });
 }
