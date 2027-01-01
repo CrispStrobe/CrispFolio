@@ -1,0 +1,127 @@
+{
+  "schema_version": 1,
+  "release": "UD 2.17",
+  "purpose": "noncommercial reproducibility benchmark; no redistribution of raw data or indexes",
+  "sources": [
+    {
+      "repository": "UniversalDependencies/UD_Latin-ITTB",
+      "prefix": "la_ittb",
+      "language": "la",
+      "revision": "r2.17",
+      "licence": "CC-BY-NC-SA-3.0",
+      "files": [
+        {
+          "path": "la_ittb-ud-train.conllu",
+          "split": "train",
+          "blob_sha1": "a514b50a980447d23d529e309204ed8ef69b8501"
+        },
+        {
+          "path": "la_ittb-ud-dev.conllu",
+          "split": "dev",
+          "blob_sha1": "72d7eda515ac0d73baa0cf15e2b91874168a6172"
+        },
+        {
+          "path": "la_ittb-ud-test.conllu",
+          "split": "test",
+          "blob_sha1": "7ba93a3ad5bcdce33846e8f075fbbbaf247e23c5"
+        }
+      ]
+    },
+    {
+      "repository": "UniversalDependencies/UD_Latin-LLCT",
+      "prefix": "la_llct",
+      "language": "la",
+      "revision": "r2.17",
+      "licence": "CC-BY-SA-4.0",
+      "files": [
+        {
+          "path": "la_llct-ud-train.conllu",
+          "split": "train",
+          "blob_sha1": "1d14465f6d9241036de70b6ef21a614d7e36876a"
+        },
+        {
+          "path": "la_llct-ud-dev.conllu",
+          "split": "dev",
+          "blob_sha1": "190c534ec6d9fc0d3d0d09457c228be5c06c8942"
+        },
+        {
+          "path": "la_llct-ud-test.conllu",
+          "split": "test",
+          "blob_sha1": "a709e215181608d0a6e41d25190e0640c8ec5298"
+        }
+      ]
+    },
+    {
+      "repository": "UniversalDependencies/UD_Latin-PROIEL",
+      "prefix": "la_proiel",
+      "language": "la",
+      "revision": "r2.17",
+      "licence": "CC-BY-NC-SA-3.0",
+      "files": [
+        {
+          "path": "la_proiel-ud-train.conllu",
+          "split": "train",
+          "blob_sha1": "1a02fc3f95f9a2d64249dbadb6877706759a96d5"
+        },
+        {
+          "path": "la_proiel-ud-dev.conllu",
+          "split": "dev",
+          "blob_sha1": "e9857ad6d660c34329ddfbd59d4a1037665603e9"
+        },
+        {
+          "path": "la_proiel-ud-test.conllu",
+          "split": "test",
+          "blob_sha1": "d32ce9d3d3c3bcb149166e53e0a38476ec3afaa8"
+        }
+      ]
+    },
+    {
+      "repository": "UniversalDependencies/UD_Ancient_Greek-PROIEL",
+      "prefix": "grc_proiel",
+      "language": "grc",
+      "revision": "r2.17",
+      "licence": "CC-BY-NC-SA-3.0",
+      "files": [
+        {
+          "path": "grc_proiel-ud-train.conllu",
+          "split": "train",
+          "blob_sha1": "e94bec186b96b6e01999ee90564da8ef0835d5c7"
+        },
+        {
+          "path": "grc_proiel-ud-dev.conllu",
+          "split": "dev",
+          "blob_sha1": "9d577ada8d7b2e00b1932433ef31dec19778bb8e"
+        },
+        {
+          "path": "grc_proiel-ud-test.conllu",
+          "split": "test",
+          "blob_sha1": "f3a67c563b81ddd5dd350e1d11b2d5e44500dc37"
+        }
+      ]
+    },
+    {
+      "repository": "UniversalDependencies/UD_Ancient_Greek-Perseus",
+      "prefix": "grc_perseus",
+      "language": "grc",
+      "revision": "r2.17",
+      "licence": "CC-BY-NC-SA-2.5",
+      "files": [
+        {
+          "path": "grc_perseus-ud-train.conllu",
+          "split": "train",
+          "blob_sha1": "2a27937241dd3f5f29f13fd418f406bcc7d5ae29"
+        },
+        {
+          "path": "grc_perseus-ud-dev.conllu",
+          "split": "dev",
+          "blob_sha1": "e27d43f4b73dc34a08eddfa64e4e8aa830563aa4"
+        },
+        {
+          "path": "grc_perseus-ud-test.conllu",
+          "split": "test",
+          "blob_sha1": "95d33279aeeb22ce21faf33e7aaa9e42b573083d"
+        }
+      ]
+    }
+  ]
+}
