@@ -82,7 +82,7 @@ final _openItiReadings = [
       title: 'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)',
       repo: 'RELEASE',
       revision: _reviewedOpenItiRelease,
-      file: '0428IbnSina.ShifaShicr.GRAR000034-ara1',
+      file: '0428IbnSina.ShifaShicr.GRAR000034-ara1.mARkdown',
       digest: 'a3176e244636bee5c2b98835d00b701c2d87b225cbe8236bc097919b4683b782',
       size: 90801,
       sourceCredit: _graecoArabicCredit,

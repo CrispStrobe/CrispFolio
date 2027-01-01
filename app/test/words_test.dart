@@ -230,7 +230,7 @@ void main() {
         ],
       if (!storeBuild) ...{
         'OpenITI · 0328AbuBishrIbnYunus.KitabAristutalisFiShicr.GRAR000015-ara1',
-        'OpenITI · 0428IbnSina.ShifaShicr.GRAR000034-ara1',
+        'OpenITI · 0428IbnSina.ShifaShicr.GRAR000034-ara1.mARkdown',
         'OpenITI · 0259HunaynIbnIshaq.TaqdimatMacrifaLiAbuqrat.GRAR000053-ara1',
         'OpenITI · 0300HubayshIbnHasan.CahdAbuqrat.GRAR000051-ara1',
       },
