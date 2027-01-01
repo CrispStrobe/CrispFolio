@@ -99,7 +99,7 @@ def prepared_release(folder):
     return files, index, path, receipt
 
 
-def publish(files, index):
+def publish(files, index, commit_message='Add Dux neutrorum Latin witness e-texts'):
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
     from huggingface_hub.utils import HfHubHTTPError
 
@@ -127,7 +127,7 @@ def publish(files, index):
         try:
             revision = api.create_commit(
                 REPO, repo_type='dataset', operations=operations, parent_commit=parent,
-                commit_message='Add Dux neutrorum Latin witness e-texts',
+                commit_message=commit_message,
             ).oid if operations else parent
             break
         except HfHubHTTPError as error:
