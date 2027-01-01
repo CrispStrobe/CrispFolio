@@ -1,6 +1,6 @@
 {
-  "revision": "350d74ffd6d84e2a59fc229e09c1f6c4a0cf4d05",
-  "parent": "cd8dbb7c9de346290005ab494146d365d247cd12",
+  "revision": "73d4881cb145c7f849d42e86bdb9d1295604f9f6",
+  "parent": "94fd2274da6299e91d391a004747b56d4742179c",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -166,6 +166,18 @@
     "lexicons/a/hebrew-strong/metadata.json": {
       "bytes": 649,
       "sha256": "f32827d79bca5d83396add381200ebfd1dab11bebdcc0eee1568f512a54e6801"
+    },
+    "lexicons/a/horae-latinae/horae-latinae.xml": {
+      "bytes": 901972,
+      "sha256": "7eca80112011f2349d838adf0808c2bc958d1c3574ca490f7777bbb2422bd65b"
+    },
+    "lexicons/a/horae-latinae/horae-ocr.txt": {
+      "bytes": 1044521,
+      "sha256": "771e5575f0902d1a9634ed4a79daa44c952ad5a0ddb51e081424e0569d82e51a"
+    },
+    "lexicons/a/horae-latinae/metadata.json": {
+      "bytes": 1444,
+      "sha256": "44dae9fe6876fd73faf9f156ea5980ae3205f893504d00566f40e50aa8c63590"
     },
     "lexicons/a/ingerslev-1853/ingerslev-1853.xml": {
       "bytes": 8843073,

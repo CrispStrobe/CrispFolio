@@ -280,6 +280,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictLatEng,
   _ingerslevDe,
   _doederleinSynonymes,
+  _horaeLatinae,
   _wiktionary(3, 'wikt-he', 'he', 'Hebrew'),
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),

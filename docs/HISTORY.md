@@ -4,6 +4,12 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Horae Latinae (1901) OCR candidate dictionary (`horae-latinae`, Tier A).**
+  - Added `tool/horae.py` and `tool/horae_pack.dart` for Robert Ogilvie’s *Horae Latinae: Studies in Synonyms and Syntax* (ed. Alexander Souter, 1901; Internet Archive OCR SHA-256 `771e5575…`): **462 English-headword articles** with Latin synonym/syntax explanations and citations, all marked `needs_review`. This is a Latin usage reference, not a Latin→English headword dictionary.
+  - Raw OCR and generated TEI mirrored under `lexicons/a/horae-latinae/` at HF commit `73d4881cb145c7f849d42e86bdb9d1295604f9f6`; pack `packs/horae-latinae.folio.gz` (376,834 bytes, SHA-256 `10bf403d…`) at HF commit `94fd2274da6299e91d391a004747b56d4742179c`. Added catalogue entry, aid test and audit/matrix updates.
+
+- **Automated OCL EEBO-TCP intake, title-excluded core theological batch 5.** Added `ocl-title-excluded-core-b05.json` with **200 further CC0 EEBO-TCP works** (50.7 MB) from the title-excluded core subjects: Anglican 190 and Quaker 10. Subjects: Christian life and society 78, controversy/apologetics 46, church history/lives 45, sermons 8, Bibles/study helps 6, devotion/prayer 6, church records/order 5, Bible commentary 3, theology 2 and creeds/catechisms 1. Includes multiple works by George Fox. `early-modern-thought` now has **7,324 works** (35 Project Gutenberg + 7,289 EEBO-TCP, 2,981.3 MB). Published at `37b645d` (200 new files, 50.7 MB); citation pins updated to `37b645d`.
+
 - **Automated OCL EEBO-TCP intake, title-excluded core theological batch 4.** Added `ocl-title-excluded-core-b04.json` with **200 further CC0 EEBO-TCP works** (63.1 MB) from the title-excluded core subjects: Anglican 184, Quaker 10, Presbyterian 4 and Puritan 2. Subjects: Christian life and society 75, controversy/apologetics 54, church history/lives 47, sermons 7, church records/order 6, Bibles/study helps 6, Bible commentary 2, devotion/prayer 2 and theology 1. `early-modern-thought` now has **7,124 works** (35 Project Gutenberg + 7,089 EEBO-TCP, 2,930.6 MB). Published at `ca1d271a46eebc4f6cdd525753da99d5ff0f6bc5` (200 new files, 63.1 MB); citation pins updated to `ca1d271a46eebc4f6cdd525753da99d5ff0f6bc5`.
 
 ## 2026-12-31

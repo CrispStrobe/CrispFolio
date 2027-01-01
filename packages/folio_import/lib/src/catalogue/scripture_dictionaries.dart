@@ -23,6 +23,8 @@ const _geseniusFullPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f0eed2ac6a33b25652c2c6de8b9f8f419c1ec9a/packs';
 const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
+const _horaePacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -226,6 +228,36 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _horaeLatinae = CatalogueEntry.made(
+  0.4,
+  () => PackInfo(
+    id: 'horae-latinae',
+    title: 'Horae Latinae: Studies in Synonyms and Syntax (OCR, needs review)',
+    author: 'Robert Ogilvie; edited by Alexander Souter',
+    edition: 'London/New York 1901 · OCR, 462 English-headword articles',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Robert Ogilvie, Horae Latinae: Studies in Synonyms and Syntax, edited by '
+        'Alexander Souter (London/New York: Longmans, Green, 1901), public domain. '
+        'OCR from Internet Archive item horaelatinaestud00ogilrich; heuristic article '
+        'segmentation by CrispFolio, needs_review.',
+    source: 'https://archive.org/details/horaelatinaestud00ogilrich',
+    revision: 'OCR SHA-256 771e5575f0902d1a9634ed4a79daa44c952ad5a0ddb51e081424e0569d82e51a',
+    references: 'lexicon',
+    notes: const [
+      'English headword phrases with Latin synonym/syntax explanations and citations; '
+          'a Latin usage reference, not a Latin-to-English dictionary.',
+      'Tier A public-domain 1901 print; OCR text preserved and candidate segmentation '
+          'marked needs_review. Each article keeps its OCR line number; page headers '
+          'and OCR errors may remain. Raw OCR and generated TEI are mirrored under '
+          'lexicons/a/horae-latinae/.',
+    ],
+  ),
+  madeAt: _horaePacks,
+  madeSha256: '10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592',
 );
 
 final _doederleinSynonymes = CatalogueEntry.made(

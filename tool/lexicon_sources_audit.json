@@ -1204,6 +1204,32 @@
       "pack_sha256": "8a02f4db7dc8ac85763f22a502695a58bfa19a9ac38e9840d0d2b31b0397107d",
       "catalogue_id": "bdb-unabridged",
       "articles": 10022
+    },
+    {
+      "id": "horae-latinae",
+      "direction": "en->la (Latin synonym/syntax usage)",
+      "format": "Internet Archive OCR plain text + candidate TEI/folio pack",
+      "source": "https://archive.org/details/horaelatinaestud00ogilrich",
+      "ocr_url": "https://archive.org/download/horaelatinaestud00ogilrich/horaelatinaestud00ogilrich_djvu.txt",
+      "bytes_gzip": 1044521,
+      "sha256": "771e5575f0902d1a9634ed4a79daa44c952ad5a0ddb51e081424e0569d82e51a",
+      "records": 462,
+      "entries": 462,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Robert Ogilvie, Horae Latinae: Studies in Synonyms and Syntax, edited by Alexander Souter (London/New York: Longmans, Green, 1901), public domain. Internet Archive OCR; tool/horae.py extracts 462 English-headword articles with Latin equivalents and citations, all marked needs_review. English-headword usage reference, not Latin→English dictionary. Raw OCR and TEI mirrored at lexicons/a/horae-latinae/; pack packs/horae-latinae.folio.gz built by tool/horae_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "73d4881cb145c7f849d42e86bdb9d1295604f9f6",
+      "hf_path": "lexicons/a/horae-latinae/horae-ocr.txt",
+      "hf_derived": [
+        "lexicons/a/horae-latinae/horae-latinae.xml"
+      ],
+      "pack_revision": "94fd2274da6299e91d391a004747b56d4742179c",
+      "pack_path": "packs/horae-latinae.folio.gz",
+      "pack_bytes": 376834,
+      "pack_sha256": "10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592",
+      "catalogue_id": "horae-latinae",
+      "articles": 462
     }
   ],
   "held_or_unclear": [
