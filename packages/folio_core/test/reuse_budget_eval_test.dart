@@ -137,10 +137,8 @@ void main() {
       expect(channel.recallAt10.successes, 0, reason: id);
     }
     final small = evaluateReuseAtBudget(dataset, reviewBudget: 5);
-    expect(
-      small.channels.firstWhere((c) => c.channelId == 'semantic_exact').reviewedCount,
-      5,
-    );
+    final exact = small.channels.firstWhere((c) => c.channelId == 'semantic_exact');
+    expect(exact.reviewedCount, 5);
   });
 
   test('STUDY-13 dataset JSON round-trips cleanly and rejects invalid judgments', () {
