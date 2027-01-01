@@ -7,8 +7,9 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/latin_reading.dart';
 
 Future<void> main(List<String> args) async {
-  final manifest = jsonDecode(File('tool/dux_witnesses_published.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final manifest =
+      jsonDecode(File('tool/dux_witnesses_published.json').readAsStringSync())
+          as Map<String, dynamic>;
   final client = HttpClient()..autoUncompress = false;
   try {
     var count = 0;
@@ -17,8 +18,10 @@ Future<void> main(List<String> args) async {
       final path = w['pack_path'] as String;
       final file = File('${args.firstOrNull ?? Directory.systemTemp.path}/$path');
       if (!file.existsSync() && args.isEmpty) {
-        final uri = Uri.https('huggingface.co',
-            '/datasets/${manifest['dataset']}/resolve/${manifest['revision']}/$path');
+        final uri = Uri.https(
+          'huggingface.co',
+          '/datasets/${manifest['dataset']}/resolve/${manifest['revision']}/$path',
+        );
         final response = await (await client.getUrl(uri)).close();
         if (response.statusCode != 200) throw HttpException('${response.statusCode} $path');
         file.parent.createSync(recursive: true);
@@ -73,27 +76,78 @@ void compare(Pack pack) {
   }
   final signs = lines.where((s) => RegExp(r'[¬⸗‐\u00ad-]$').hasMatch(s.trim())).length;
   final id = pack.info.id;
-  print('RESULT $id ${lines.length} -> ${reading.passageCount} tokens=${pack.tokenCount} -> ${reading.tokenCount} signs=$signs $counts');
+  print(
+    'RESULT $id ${lines.length} -> ${reading.passageCount} tokens=${pack.tokenCount} -> ${reading.tokenCount} signs=$signs $counts',
+  );
   final evidence = LatinEvidence(lines);
   var negatives = 0, merged = 0;
+  if (id.endsWith('bamberg')) {
+    for (final (i, a) in links.indexed) {
+      if (a.data['boundary'] == 'inferred' && i < 220) {
+        print('SAMPLE ${lines[i-1].split(' ').last} + ${lines[i].split(' ').first}');
+      }
+    }
+  }
   for (final line in lines) {
     final parts = line.split(' ');
     for (var j = 1; j < parts.length - 2; j++) {
       negatives++;
-      if (evidence.decide(parts[j], parts[j+1]) == LatinBoundary.inferred) merged++;
+      if (evidence.decide(parts[j], parts[j + 1]) == LatinBoundary.inferred) merged++;
     }
   }
   print('CONTROL interior spaces merged=$merged/$negatives');
-  final scan = {'bamberg':214, 'munich':216, 'regensburg':218, 'paris':222}[id.split('-').last]!;
-  final page = [for (var i = 0; i < lines.length; i++) if (RegExp('^$scan[a-z]*[.]').hasMatch(pack.refs[i])) i];
+  final scan = {
+    'bamberg': 214,
+    'munich': 216,
+    'regensburg': 218,
+    'paris': 222,
+  }[id.split('-').last]!;
+  final page = [
+    for (var i = 0; i < lines.length; i++)
+      if (RegExp('^$scan[a-z]*[.]').hasMatch(pack.refs[i])) i,
+  ];
   // Regensburg starts at body line 2. Paris has 26 extra detections before the body.
   final skip = scan == 222 ? 26 : 0;
   final missing = scan == 218 ? 1 : 0;
   if (page.length != 48 + skip - missing) throw StateError('Check alignment $scan');
   {
     // One-based body lines whose final word continues on the next line.
-    const expected = {3,7,8,10,11,12,13,14,15,16,17,21,22,23,25,26,28,30,31,32,34,35,41,43,44,45,46,47};
-    final predicted = {for (var j = 1; j < page.length; j++) if (j > skip && joined.contains(pack.refs[page[j]])) j - skip + missing};
-    print('CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}');
+    const expected = {
+      3,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      21,
+      22,
+      23,
+      25,
+      26,
+      28,
+      30,
+      31,
+      32,
+      34,
+      35,
+      41,
+      43,
+      44,
+      45,
+      46,
+      47,
+    };
+    final predicted = {
+      for (var j = 1; j < page.length; j++)
+        if (j > skip && joined.contains(pack.refs[page[j]])) j - skip + missing,
+    };
+    print(
+      'CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}',
+    );
   }
 }
