@@ -5,6 +5,9 @@ on:
     paths:
       - 'tool/study12_quanteda_keyness.R'
       - 'tool/study12_keyness_fixture.*'
+      - 'tool/study17_lexical_selection.*'
+      - 'tool/study12_cqp.py'
+      - 'docs/research/study12-ud.json'
       - 'packages/folio_core/lib/src/textometry.dart'
       - 'packages/folio_core/test/textometry_test.dart'
       - '.github/workflows/study12-quanteda-keyness.yml'
@@ -37,6 +40,12 @@ jobs:
           Rscript -e 'pak::pkg_install(c("github::quanteda/quanteda@dbcdd921e38b2157644f7423ad12e307ef54a5f0", "github::quanteda/quanteda.textstats@9fc27080decb093d45aeb018255c1528da9780a4"), ask = FALSE)'
       - name: Compare every feature and both orientations to the exact and quanteda references
         run: Rscript tool/study12_quanteda_keyness.R tool/study12_keyness_fixture.json study12-quanteda-output/crispfolio.json study12-quanteda-output
+      - name: Prepare frozen historical input
+        run: python3 tool/study12_cqp.py prepare study17-historical-input
+      - name: Independent historical feature-selection comparison
+        run: |
+          dart run tool/study17_lexical_selection.dart study17-historical-input/inputs.json study17-historical-observations.json
+          Rscript tool/study17_lexical_selection.R study17-historical-input/inputs.json study17-historical-observations.json study12-quanteda-output/study17-historical-receipt.json
       - name: Archive independent reference outputs
         if: ${{ !cancelled() }}
         uses: actions/upload-artifact@v4
