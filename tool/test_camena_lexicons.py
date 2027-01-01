@@ -138,6 +138,56 @@ class CamenaLexiconsTest(unittest.TestCase):
         self.assertEqual(dup_e[0]["headword"], "Abbatis-villa")
         self.assertIn("Dupuy 1634", dup_e[0]["note"])
 
+    def test_wave6_parsers_junius_kahl_jonston_sj_bartholin(self) -> None:
+        jun = """<TEI.2><text><front><div1><div2><head>DE CAELO.</head><pb n="1"/>
+        <p><term>CAElum</term>, <foreign lang="GR">*ou)rano/s2</foreign>.</p>
+        </div2></div1></front></text></TEI.2>"""
+        jun_e = cl.parse_junius_appendix(ET.fromstring(jun), "Junius_nomenclator_appendix.xml")
+        self.assertEqual(len(jun_e), 1)
+        self.assertEqual(jun_e[0]["headword"], "CAElum")
+        self.assertEqual(jun_e[0]["variants"], ["Οὐρανός"])
+        self.assertIn("Οὐρανός", jun_e[0]["parts"][0])
+
+        kahl = """<TEI.2><text><body><div1>
+        <div2><head>FORMULAE ANTIQUAE POPULI ROM.</head>
+          <div3><head>Actionis in personam.</head><p>Aio te mihi dare oportere.</p></div3>
+        </div2>
+        <div2><head>DE VERBIS FEUDALIBUS</head>
+          <div3><head>A</head><p>ABBAS, qui feudum conferre posse dicitur.</p></div3>
+        </div2></div1></body></text></TEI.2>"""
+        kahl_e = cl.parse_kahl_appendix(ET.fromstring(kahl), "kahl1_24.xml")
+        self.assertEqual([e["headword"] for e in kahl_e], ["Actionis in personam", "ABBAS"])
+
+        jon = """<TEI.2><text><body><div1><div2><head>Titulus I.</head>
+        <div3><head>CAPUT I. DE PELAGIIS.</head>
+          <div4><head>ARTICULUS I. DE ASELLIS.</head>
+          <p>PISCES, Graeci <foreign lang="GR">o)/nous2</foreign>.</p></div4>
+        </div3></div2></div1></body></text></TEI.2>"""
+        jon_e = cl.parse_jonston_leaves(ET.fromstring(jon), "Jonston_historia_naturalis_1.xml")
+        self.assertEqual(len(jon_e), 1)
+        self.assertEqual(jon_e[0]["headword"], "DE ASELLIS")
+        self.assertIn("ὄνους", jon_e[0]["parts"][0])
+
+        sj = """<TEI.2><text><body><div1><pb n="1"/>
+        <p><emph>Absolutio. §. 1.</emph></p>
+        <p>Omnes Confessarii habent facultatem.</p>
+        <p><emph>§. 2.</emph></p>
+        <p>Possunt absoluere.</p>
+        <p><emph>Altare.</emph></p>
+        <p>De altari portatili.</p>
+        </div1></body></text></TEI.2>"""
+        sj_e = cl.parse_sj_privilegia(ET.fromstring(sj), "SJ_compendium_privilegiorum.xml")
+        self.assertEqual([e["headword"] for e in sj_e], ["Absolutio", "Altare"])
+        self.assertEqual(len(sj_e[0]["parts"]), 4)
+
+        bart = """<TEI.2><text><body><div1>
+        <div2><head>FIGURAE EXPLICATIO. Tabula.</head><p>Caption.</p></div2>
+        <div2><head>CAP. I. DE CUTICULA.</head><p>Cuticula est membrana.</p></div2>
+        <div2><head>CAP. VI.</head><p>Bare number.</p></div2>
+        </div1></body></text></TEI.2>"""
+        bart_e = cl.parse_div2_head(ET.fromstring(bart), "Bartholin_anatomia.xml")
+        self.assertEqual([e["headword"] for e in bart_e], ["DE CUTICULA"])
+
 
 if __name__ == "__main__":
     unittest.main()
