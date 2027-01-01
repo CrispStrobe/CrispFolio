@@ -200,6 +200,7 @@ class TranslationLinks {
 
   /// A requested model can align even editions sharing Strong's numbers.
   bool useNumbers = true;
+  bool morphology = false;
 
   /// Does the work in small steps. Each gives the share that is done.
   Iterable<double> run() sync* {
@@ -263,7 +264,13 @@ class TranslationLinks {
       }
       _translation = Pack.open(matcher.build(id: matchedId(_source.info.id, _translation.info.id)));
     }
-    _aligner = TextAligner(_source, _translation, helpers: _helpers, useNumbers: useNumbers);
+    _aligner = TextAligner(
+      _source,
+      _translation,
+      helpers: _helpers,
+      useNumbers: useNumbers,
+      morphology: morphology,
+    );
   }
 
   /// The translation with the links, once all is done.

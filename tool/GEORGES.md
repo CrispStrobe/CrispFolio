@@ -226,3 +226,21 @@ dart tool/georges_word_links.dart "$archives" "$nlp" > "$archives/word-links.jso
 This offline experiment uses the core WordAligner and WordNumbers with folded forms. Each edition trains separately on reciprocal passage pairs. For runtime, take every fourth Vulgate passage by zero-based pack index when its length is at most 45 tokens and the translation has at most 55. Include all reciprocal benchmark pairs regardless of length or position. The model sees their words during unsupervised training. No sense labels or German answers are fed to it. It runs five lexical rounds and two order-sensitive rounds.
 
 Each record identifies the translated reference. A non-null span gives the unique source token position, a zero-based half-open range of target tokens and their bidirectional link scores. The matching rule requires one occurrence of the specified Latin form ignoring case. With the default link threshold of 0.3, the exporter accepts one to three consecutive German words exclusively linked to that occurrence. A null span indicates an abstention. Scores concern word alignment only. The output contains local text and can be evaluated with [CrispEmbed's word-link comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#word-and-phrase-evidence).
+
+## Optional Latin and German morphology
+
+To store experimental statistical word links in a translation using the ordinary Folio alignment command, use a Latin and German pack already in your library. The command writes links to the translation. Omit the morphology option to keep the default behaviour.
+
+```sh
+folio align vulgata luther --model=none --morphology=latin-german
+```
+
+The mode works in either direction. It groups a Latin form only when the direct WORDS readings agree on one folded lemma. German keys use inflection families with a visible base and at least three observed forms. Ambiguous forms retain the usual prefix key. German families are spelling heuristics and can group unrelated words. Supplied token lemmas still take precedence. These keys affect alignment only.
+
+For the reproducible sampled comparison, use the same local archives and manifests as above. The sample uses fewer training rounds than the full library command.
+
+```sh
+dart tool/georges_word_links.dart "$archives" "$nlp" --morphology > "$archives/morph-links.json"
+```
+
+Pass the resulting file instead of word-links.json to the [Georges comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#alignment-with-morphology). This does not change installed packs.

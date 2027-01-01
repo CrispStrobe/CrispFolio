@@ -31,11 +31,21 @@ Map<String, Object>? span(
   };
 }
 
-Map<String, Object?> align(Pack source, Pack target, Map<String, String> words) {
+Map<String, Object?> align(
+  Pack source,
+  Pack target,
+  Map<String, String> words,
+  Map<String, String>? latin,
+) {
   final pairs = <Bitext>[];
   final lookup = <String, (int, int, int)>{};
-  final src = WordNumbers(source, {}, lemmas: false);
-  final tgt = WordNumbers(target, {}, lemmas: false);
+  final src = WordNumbers(source, {}, lemmas: latin != null, known: latin ?? const {});
+  final tgt = WordNumbers(
+    target,
+    {},
+    lemmas: latin != null,
+    known: latin == null ? const {} : alignmentForms(target),
+  );
   List<int> numbers(Pack pack, int p, WordNumbers ids) => [
     for (var t = pack.start(p); t < pack.end(p); t++) ids[t],
   ];
@@ -70,7 +80,10 @@ Map<String, Object?> align(Pack source, Pack target, Map<String, String> words) 
 }
 
 Future<void> main(List<String> args) async {
-  if (args.length != 2) throw ArgumentError('ARCHIVE_DIRECTORY CRISPEMBED_NLP_DIRECTORY');
+  final morphology = args.length == 3 && args.last == '--morphology';
+  if (!morphology && args.length != 2) {
+    throw ArgumentError('ARCHIVE_DIRECTORY CRISPEMBED_NLP_DIRECTORY [--morphology]');
+  }
   final words = <String, String>{};
   for (final suite in ['passages', 'challenge', 'affection', 'parallel_trial', 'word_links']) {
     for (final line in await File('${args[1]}/georges_$suite.tsv').readAsLines()) {
@@ -82,9 +95,10 @@ Future<void> main(List<String> args) async {
     }
   }
   final source = await loadEdition(args.first, 'vulgata');
+  final latin = morphology ? alignmentForms(source) : null;
   final output = <String, Object>{};
   for (final id in ['luther', 'elberfelder']) {
-    output[id] = align(source, await loadEdition(args.first, id), words);
+    output[id] = align(source, await loadEdition(args.first, id), words, latin);
     stderr.writeln('Finished $id');
   }
   stdout.writeln(jsonEncode(output));
