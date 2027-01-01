@@ -440,6 +440,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-enm', 'enm', 'Middle English', madeAt: _middleEnglishPacks),
   _wiktionary(1, 'wikt-dum', 'dum', 'Middle Dutch', madeAt: _middleEnglishPacks),
   _wiktionary(9, 'wikt-el', 'el', 'Greek', madeAt: _modernGreekPacks),
+  _wiktionary(1, 'wikt-el-de', 'el', 'Greek', german: true, madeAt: _modernGreekPacks),
   _freeDictEllLat,
   _freeDictEllDeu,
   _freeDictEllEng,
@@ -732,7 +733,7 @@ const _sanskritPacks =
 const _middleEnglishPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c5e7491905d3d4a9678f50dbef803775514912aa/packs';
 const _modernGreekPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27c62e943b6bffad605adef6b19dd52ed32c5d65/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f5e1c9974067329c0d8cc9fdcb8244fcb24332fe/packs';
 const _paliPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8b9bc02a6ac5f99d6dd4a46478b3a68c3d11394a/packs';
 const _ancientPacks =

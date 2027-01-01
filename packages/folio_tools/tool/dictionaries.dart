@@ -33,6 +33,7 @@ const sources = {
   'wikt-enm': '$_made/dictionary/Middle%20English/kaikki.org-dictionary-MiddleEnglish.jsonl.gz',
   'wikt-dum': '$_made/dictionary/Middle%20Dutch/kaikki.org-dictionary-MiddleDutch.jsonl.gz',
   'wikt-el': '$_made/dictionary/Greek/kaikki.org-dictionary-Greek.jsonl.gz',
+  'wikt-el-de': '$_made/dewiktionary/Neugriechisch/kaikki.org-dictionary-Neugriechisch.jsonl.gz',
   'wikt-pi': '$_made/dictionary/Pali/kaikki.org-dictionary-Pali.jsonl.gz',
   'wikt-got': '$_made/dictionary/Gothic/kaikki.org-dictionary-Gothic.jsonl.gz',
   'wikt-non': '$_made/dictionary/Old%20Norse/kaikki.org-dictionary-OldNorse.jsonl.gz',

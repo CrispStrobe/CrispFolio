@@ -123,8 +123,8 @@ void main() {
     // The Bible needs fewer words than Homer.
     expect(ids(_info('grc'), AidKind.dictionary).take(3), [
       'wikt-grc-de',
+      'wikt-el-de',
       'thayer-grc',
-      'autenrieth',
     ]);
     expect(
       ids(_info('grc'), AidKind.dictionary, ['en']),
@@ -152,7 +152,13 @@ void main() {
     expect(ids(_info('dum'), AidKind.dictionary), ['wikt-dum']);
     expect(
       ids(_info('el'), AidKind.dictionary),
-      containsAll(['wikt-el', 'freedict-ell-lat', 'freedict-ell-deu', 'freedict-ell-eng']),
+      containsAll([
+        'wikt-el',
+        'wikt-el-de',
+        'freedict-ell-lat',
+        'freedict-ell-deu',
+        'freedict-ell-eng',
+      ]),
     );
     expect(
       ids(_info('tr'), AidKind.dictionary),

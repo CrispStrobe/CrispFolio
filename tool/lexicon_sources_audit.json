@@ -1427,6 +1427,28 @@
       "pack_sha256": "8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86",
       "catalogue_id": "strongs-greek",
       "articles": 5624
+    },
+    {
+      "id": "wikt-el-de",
+      "direction": "el->de",
+      "format": "JSONL gzip (kaikki/Wiktextract de-wiktionary export)",
+      "source": "https://kaikki.org/dewiktionary/Neugriechisch/kaikki.org-dictionary-Neugriechisch.jsonl.gz",
+      "bytes_gzip": 100050,
+      "sha256": "bcb39a7c4c72b69793ff408519835335cc115f3f007e8228466bd9c1e8e66024",
+      "records": 410,
+      "entries": 245,
+      "licence": "CC-BY-SA-4.0",
+      "tier": "B",
+      "notes": "German Wiktionary Modern Greek entries read out by Wiktextract/kaikki; 410 source records yield 245 articles. Tier B share-alike, download-only, omitted from store builds. Raw gzip mirrored at lexicons/b/wikt-el-de/; pack packs/wikt-el-de.folio.gz built by tool/dictionaries.dart. Small supplement; Modern Greek (el), not Ancient Greek (grc).",
+      "status": "integrated",
+      "hf_revision": "65d3de722b41d53200ce1cef80ee556297eac646",
+      "hf_path": "lexicons/b/wikt-el-de/wikt-el-de.jsonl.gz",
+      "pack_revision": "f5e1c9974067329c0d8cc9fdcb8244fcb24332fe",
+      "pack_path": "packs/wikt-el-de.folio.gz",
+      "pack_bytes": 39948,
+      "pack_sha256": "878bc1a86a2ae5648e30dc7c9b9439f6ad1ff39f4bfa7e172b33d78836c94a58",
+      "catalogue_id": "wikt-el-de",
+      "articles": 245
     }
   ],
   "held_or_unclear": [

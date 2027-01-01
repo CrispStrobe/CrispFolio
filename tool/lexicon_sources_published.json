@@ -1,6 +1,6 @@
 {
-  "revision": "44b0870f50d29c686dc75c73a34021f056344350",
-  "parent": "3b56e8c79e91deccfacc1f45e48b1f78594e13d6",
+  "revision": "65d3de722b41d53200ce1cef80ee556297eac646",
+  "parent": "f5e1c9974067329c0d8cc9fdcb8244fcb24332fe",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -690,6 +690,14 @@
     "lexicons/b/wikt-egy/wikt-egy.jsonl.gz": {
       "bytes": 2085386,
       "sha256": "3aff6c122638760246970cf9ca20c2fbe8b5a1f53aa8e56e1a413fb9273e79ef"
+    },
+    "lexicons/b/wikt-el-de/metadata.json": {
+      "bytes": 956,
+      "sha256": "d6ed4e7ccaedcc492c577cb0a142068aa11ada23f72b72e2aed1d26e8dde7f41"
+    },
+    "lexicons/b/wikt-el-de/wikt-el-de.jsonl.gz": {
+      "bytes": 100050,
+      "sha256": "bcb39a7c4c72b69793ff408519835335cc115f3f007e8228466bd9c1e8e66024"
     },
     "lexicons/b/wikt-el/metadata.json": {
       "bytes": 867,
