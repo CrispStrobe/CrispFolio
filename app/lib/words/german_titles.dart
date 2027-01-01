@@ -656,4 +656,28 @@ const germanTitles = {
       'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
   'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries':
       'Genf 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 Einträge',
+  'Stirpium Adversaria Nova · Botanical Lexicon (Pena & L’Obel, 1571)':
+      'Stirpium Adversaria Nova · Botanisches Lexikon (Pena & L’Obel, 1571)',
+  'London 1571 · CAMENA TEI (CC BY-SA 4.0) · 1,248 entries':
+      'London 1571 · CAMENA TEI (CC BY-SA 4.0) · 1.248 Einträge',
+  'Elogia Virorum Illustrium (Paolo Giovio, 1596)':
+      'Elogia Virorum Illustrium (Paolo Giovio, 1596)',
+  'Basel 1596 · CAMENA TEI (CC BY-SA 4.0) · 813 entries':
+      'Basel 1596 · CAMENA TEI (CC BY-SA 4.0) · 813 Einträge',
+  'Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)':
+      'Parabolae sive Similitudines (Erasmus / Lycosthenes, 1602)',
+  'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 402 entries':
+      'Genf 1602 · CAMENA TEI (CC BY-SA 4.0) · 402 Einträge',
+  'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)':
+      'Pinacotheca Imaginum Illustrium (Gian Vittorio Rossi, 1645)',
+  'Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0) · 306 entries':
+      'Amsterdam 1645 · CAMENA TEI (CC BY-SA 4.0) · 306 Einträge',
+  'Naturalis Historiae Opus Novum · Herbal & Naturalia (Lonitzer, 1551)':
+      'Naturalis Historiae Opus Novum · Kräuterbuch & Naturalia (Lonitzer, 1551)',
+  'Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0) · 168 entries':
+      'Frankfurt 1551 · CAMENA TEI (CC BY-SA 4.0) · 168 Einträge',
+  'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)':
+      'Imagines Deorum qui ab Antiquis Colebantur (Cartari, 1581)',
+  'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 entries':
+      'Lyon 1581 · CAMENA TEI (CC BY-SA 4.0) · 58 Einträge',
 };

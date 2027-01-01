@@ -202,5 +202,12 @@ Per the official [BSB MDZ FAQ](https://www.digitale-sammlungen.de/en/faq) and [R
   - `camena-teissier-1686` (Teissier, *Catalogus Auctorum* 1686–1705, **5,315** A–Z bibliographical articles, SHA-256 `d376553091e0…`)
   - `camena-alegambe-1643` (Alegambe, *Bibliotheca Scriptorum Societatis Iesu* 1643, **1,686** A–Z Jesuit bio-bibliographical articles, SHA-256 `f0a479eac61b…`)
   - `camena-lycosthenes-1602` (Lycosthenes, *Apophthegmata* 1602, **668** A–Z topical classical apophthegm loci communes, SHA-256 `15687b796b04…`)
+- **Tier B — CAMENA *Thesaurus Eruditionis* Wave 4 encyclopedic reference packs (published & read-back verified at [HF revision `ee767512`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/ee76751293c94a1b70d047a88e039b386bbcb6fc), [run 53139522434](https://github.com/CrispStrobe/CrispFolio/actions/runs/53139522434))**: Six specialized `CC-BY-SA-4.0` Neo-Latin botanical, mythographical, biographical, and Erasmian simile reference packs (**2,995 articles**, 7.94 MB `.folio.gz` total, strictly Tier B download-only, bringing the CAMENA dictionary & reference suite to **21 packs / 192,359 articles**):
+  - `camena-pena-lobel-1571` (Pena & L’Obel, *Stirpium Adversaria Nova* 1571, **1,248** botanical/pharmacological articles, 345 with polytonic Greek, SHA-256 `15ebd4fb35a1…`)
+  - `camena-giovio-1596` (Paolo Giovio, *Elogia Virorum Illustrium* 1596, **813** biographical & verse-elogia articles, SHA-256 `8ec5ab00457f…`)
+  - `camena-lycosthenes-parabolae-1602` (Erasmus / Lycosthenes, *Parabolae sive Similitudines* 1602, **402** A–Z topical classical simile articles, SHA-256 `f3aac0a67e1a…`)
+  - `camena-rossi-1645` (Gian Vittorio Rossi, *Pinacotheca Imaginum Illustrium* 1645, **306** scholar biographies, SHA-256 `89e2d682e247…`)
+  - `camena-lonitzer-1551` (Adam Lonitzer, *Naturalis Historiae Opus Novum* 1551, **168** herbal/naturalia articles, 37 with polytonic Greek, SHA-256 `9ef58b916094…`)
+  - `camena-cartari-1581` (Vincenzo Cartari, *Imagines Deorum* 1581, **58** classical mythography articles, 25 with polytonic Greek, SHA-256 `78c957209268…`)
 
 
