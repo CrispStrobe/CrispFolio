@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'corpus_graph.dart';
 import 'fold.dart';
 import 'pack.dart';
 import 'query.dart';
@@ -8,71 +9,182 @@ import 'structure.dart';
 /// Association metric for ranking collocates and Word Sketch partners.
 enum AssociationMetric { logDice, mi, mi3, tScore, logLikelihood }
 
+/// Parses a `CorpusGraph` node selector such as `clause`, `clause[typ=WayX]`,
+/// or `phrase[function=Subj & det=det]`, returning matching slot indices.
+Set<int> _graphSelectorSlots(Pack pack, String selector) {
+  final raw = selector.trim();
+  if (raw.isEmpty) return const {};
+  final bracket = raw.indexOf('[');
+  final nodeType = (bracket < 0 ? raw : raw.substring(0, bracket)).trim();
+  if (nodeType.isEmpty) return const {};
+  final preds = <({String key, String value, bool negated})>[];
+  if (bracket >= 0) {
+    final close = raw.lastIndexOf(']');
+    final inside =
+        (close > bracket ? raw.substring(bracket + 1, close) : raw.substring(bracket + 1)).trim();
+    if (inside.isNotEmpty) {
+      for (final clause in inside.split(RegExp(r'\s*[&,]\s*'))) {
+        final c = clause.trim();
+        if (c.isEmpty) continue;
+        final neq = c.indexOf('!=');
+        final eq = c.indexOf('=');
+        if (neq > 0) {
+          preds.add((
+            key: c.substring(0, neq).trim(),
+            value: _stripQuotes(c.substring(neq + 2).trim()),
+            negated: true,
+          ));
+        } else if (eq > 0) {
+          preds.add((
+            key: c.substring(0, eq).trim(),
+            value: _stripQuotes(c.substring(eq + 1).trim()),
+            negated: false,
+          ));
+        } else {
+          preds.add((key: c, value: '*', negated: false));
+        }
+      }
+    }
+  }
+  final graph = CorpusGraph.of(pack);
+  if (!graph.nodeTypes.contains(nodeType)) return const {};
+  Iterable<int> candidates;
+  if (preds.length == 1 && !preds.first.negated && !preds.first.value.contains('*')) {
+    candidates = graph.nodesWithFeature(preds.first.key, preds.first.value, type: nodeType);
+  } else {
+    candidates = graph.nodesOfType(nodeType);
+  }
+  final out = <int>{};
+  for (final node in candidates) {
+    var ok = true;
+    for (final p in preds) {
+      final actual = graph.featureValue(p.key, node);
+      final matches = actual != null && _wildcardMatch(actual, p.value);
+      if (p.negated ? matches : !matches) {
+        ok = false;
+        break;
+      }
+    }
+    if (!ok) continue;
+    for (final s in graph.slotsOf(node)) {
+      if (s >= 0 && s < pack.tokenCount) out.add(s);
+    }
+  }
+  return out;
+}
+
+String _stripQuotes(String s) {
+  if (s.length >= 2 &&
+      ((s.startsWith('"') && s.endsWith('"')) || (s.startsWith("'") && s.endsWith("'")))) {
+    return s.substring(1, s.length - 1);
+  }
+  return s;
+}
+
+bool _wildcardMatch(String value, String pattern) {
+  if (pattern == '*') return value.isNotEmpty;
+  if (!pattern.contains('*')) return value == pattern;
+  final escaped = RegExp.escape(pattern).replaceAll(r'\*', '.*');
+  return RegExp('^$escaped\$').hasMatch(value);
+}
+
 /// One slice of a [Subcorpus]: a [pack] optionally restricted to a part,
-/// a TEI structural selector (e.g. `quote` or `cit[type=biblical]`), or its
-/// negation (`excludeStructure: true`).
+/// a TEI structural selector (e.g. `quote` or `cit[type=biblical]`),
+/// a `CorpusGraph` node selector (e.g. `clause` or `clause[typ=WayX]`),
+/// or their negations.
 class SubcorpusSlice {
   const SubcorpusSlice(
     this.pack, {
     this.part,
     this.structureSelector,
     this.excludeStructure = false,
+    this.graphSelector,
+    this.excludeGraph = false,
   });
 
   final Pack pack;
   final String? part;
   final String? structureSelector;
   final bool excludeStructure;
+  final String? graphSelector;
+  final bool excludeGraph;
 
   /// Resolves the ordered token indices belonging to this slice.
   List<int> tokens() {
-    final baseTokens = <int>[];
+    var result = <int>[];
     if (part == null || part!.isEmpty) {
       for (var t = 0; t < pack.tokenCount; t++) {
-        baseTokens.add(t);
+        result.add(t);
       }
     } else {
       for (var p = 0; p < pack.passageCount; p++) {
         if (pack.partOf(p) == part || pack.refs[p] == part) {
           for (var t = pack.start(p); t < pack.end(p); t++) {
-            baseTokens.add(t);
+            result.add(t);
           }
         }
       }
     }
-    if (structureSelector == null || structureSelector!.trim().isEmpty) {
-      return baseTokens;
-    }
-    final sel = StructureSelector.parse(structureSelector!);
-    final spans = StructureIndex.of(pack).match(sel);
-    if (spans.isEmpty) return excludeStructure ? baseTokens : const [];
-    final mask = List<bool>.filled(pack.tokenCount, false);
-    for (final s in spans) {
-      final stop = s.end <= pack.tokenCount ? s.end : pack.tokenCount;
-      for (var t = s.start; t < stop; t++) {
-        mask[t] = true;
+    if (structureSelector != null && structureSelector!.trim().isNotEmpty) {
+      final sel = StructureSelector.parse(structureSelector!);
+      final spans = StructureIndex.of(pack).match(sel);
+      if (spans.isEmpty) {
+        if (!excludeStructure) return const [];
+      } else {
+        final mask = List<bool>.filled(pack.tokenCount, false);
+        for (final s in spans) {
+          final stop = s.end <= pack.tokenCount ? s.end : pack.tokenCount;
+          for (var t = s.start; t < stop; t++) {
+            mask[t] = true;
+          }
+        }
+        result = [
+          for (final t in result)
+            if (mask[t] != excludeStructure) t,
+        ];
       }
     }
-    return [
-      for (final t in baseTokens)
-        if (mask[t] != excludeStructure) t,
-    ];
+    if (graphSelector != null && graphSelector!.trim().isNotEmpty) {
+      final slots = _graphSelectorSlots(pack, graphSelector!);
+      if (slots.isEmpty) {
+        if (!excludeGraph) return const [];
+      } else {
+        result = [
+          for (final t in result)
+            if (slots.contains(t) != excludeGraph) t,
+        ];
+      }
+    }
+    return result;
   }
 }
 
-/// A named virtual subcorpus spanning one or more packs, parts, or TEI tags.
+/// A named virtual subcorpus spanning one or more packs, parts, TEI tags,
+/// or `CorpusGraph` nodes.
 class Subcorpus {
   const Subcorpus(this.name, this.slices);
 
   final String name;
   final List<SubcorpusSlice> slices;
 
-  factory Subcorpus.ofPacks(String name, List<Pack> packs, {String? structure}) {
+  factory Subcorpus.ofPacks(String name, List<Pack> packs, {String? structure, String? graphNode}) {
     final trimmed = structure?.trim() ?? '';
     final neg = trimmed.startsWith('-');
     final sel = trimmed.isEmpty ? null : (neg ? trimmed.substring(1) : trimmed);
+    final trimmedGraph = graphNode?.trim() ?? '';
+    final negGraph = trimmedGraph.startsWith('-');
+    final graphSel = trimmedGraph.isEmpty
+        ? null
+        : (negGraph ? trimmedGraph.substring(1) : trimmedGraph);
     return Subcorpus(name, [
-      for (final p in packs) SubcorpusSlice(p, structureSelector: sel, excludeStructure: neg),
+      for (final p in packs)
+        SubcorpusSlice(
+          p,
+          structureSelector: sel,
+          excludeStructure: neg,
+          graphSelector: graphSel,
+          excludeGraph: negGraph,
+        ),
     ]);
   }
 }
@@ -1615,6 +1727,8 @@ NgramResult corpusNgrams(
   int maxSkip = 0,
   String? contains,
   String? startsWith,
+  String? structure,
+  String? graphNode,
   int minFreq = 2,
   int minRange = 1,
   bool? lemmas,
@@ -1629,6 +1743,10 @@ NgramResult corpusNgrams(
   final lang = packs.first.info.language;
   final filterContains = (contains?.trim().isEmpty ?? true) ? null : fold(contains!.trim(), lang);
   final filterStarts = (startsWith?.trim().isEmpty ?? true) ? null : fold(startsWith!.trim(), lang);
+  final subcorpus =
+      ((structure?.trim().isNotEmpty ?? false) || (graphNode?.trim().isNotEmpty ?? false))
+      ? Subcorpus.ofPacks('ngrams', packs, structure: structure, graphNode: graphNode)
+      : null;
 
   final unigrams = <String, int>{};
   final counts = <String, int>{};
@@ -1665,7 +1783,9 @@ NgramResult corpusNgrams(
   }
 
   final singlePack = packs.length == 1;
-  for (final pack in packs) {
+  for (var pi = 0; pi < packs.length; pi++) {
+    final pack = packs[pi];
+    final allowed = subcorpus?.slices[pi].tokens().toSet();
     final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
     final keyLayer = useLemmas
         ? (pack.layer('lemma~') ?? pack.layer('form')!)
@@ -1682,6 +1802,7 @@ NgramResult corpusNgrams(
       final pKeys = <String>[];
       final pDisps = <String>[];
       for (var t = pack.start(p); t < pack.end(p); t++) {
+        if (allowed != null && !allowed.contains(t)) continue;
         final raw = keyLayer.value(t).trim();
         if (raw.isEmpty) continue;
         final k = fold(raw, pack.info.language);
@@ -2055,4 +2176,568 @@ String _styloNeighborJoiningNewick(List<String> taxa, List<List<double>> dist) {
   final a = active[0], b = active[1];
   final half = math.max(0.0, d[a]![b]! / 2.0).toStringAsFixed(4);
   return '(${labels[a]}:$half,${labels[b]}:$half);';
+}
+
+// ---------------------------------------------------------------------------
+// Sortable KWIC Concordance & AntConc/Voyant Dispersion Barcode Plot (DH-29)
+// ---------------------------------------------------------------------------
+
+/// Sorting axis for Key-Word-in-Context concordance lines (`AntConc` / `TXM` /
+/// `#LancsBox` parity).
+enum KwicSortKey { document, node, left1, left2, left3, right1, right2, right3 }
+
+/// One Key-Word-in-Context concordance line.
+class KwicLine {
+  const KwicLine({
+    required this.packId,
+    required this.ref,
+    required this.passage,
+    required this.start,
+    required this.end,
+    required this.relativePosition,
+    required this.leftTokens,
+    required this.nodeTokens,
+    required this.rightTokens,
+    required this.leftSortKeys,
+    required this.nodeSortKey,
+    required this.rightSortKeys,
+  });
+
+  final String packId;
+  final String ref;
+  final int passage;
+  final int start;
+  final int end;
+
+  /// Normalized `0.0..1.0` position inside the pack for barcode dispersion plots.
+  final double relativePosition;
+
+  /// Context tokens to the left of the node (in reading order).
+  final List<String> leftTokens;
+
+  /// Matched node tokens.
+  final List<String> nodeTokens;
+
+  /// Context tokens to the right of the node (in reading order).
+  final List<String> rightTokens;
+
+  /// Folded sort keys for left context (`[0]` = L1, `[1]` = L2, `[2]` = L3).
+  final List<String> leftSortKeys;
+
+  /// Folded sort key for the node span.
+  final String nodeSortKey;
+
+  /// Folded sort keys for right context (`[0]` = R1, `[1]` = R2, `[2]` = R3).
+  final List<String> rightSortKeys;
+
+  String get leftText => leftTokens.join(' ');
+  String get nodeText => nodeTokens.join(' ');
+  String get rightText => rightTokens.join(' ');
+
+  Map<String, Object?> toJson() => {
+    'pack_id': packId,
+    'ref': ref,
+    'passage': passage,
+    'start': start,
+    'end': end,
+    'position': _round4(relativePosition),
+    'left': leftText,
+    'node': nodeText,
+    'right': rightText,
+  };
+}
+
+/// One pack's dispersion barcode strip for a KWIC concordance query.
+class DispersionPlotRow {
+  const DispersionPlotRow({
+    required this.packId,
+    required this.title,
+    required this.tokenCount,
+    required this.hitCount,
+    required this.positions,
+    required this.juillandD,
+    required this.griesDp,
+  });
+
+  final String packId;
+  final String title;
+  final int tokenCount;
+  final int hitCount;
+
+  /// Sorted normalized `0.0..1.0` positions of every matched span in the pack.
+  final List<double> positions;
+  final double juillandD;
+  final double griesDp;
+
+  /// Renders an AntConc-style compact ASCII barcode of width [width].
+  String asciiBarcode({int width = 32}) {
+    final w = width.clamp(8, 120);
+    if (positions.isEmpty) return '[${'.' * w}]';
+    final bins = List<int>.filled(w, 0);
+    for (final p in positions) {
+      final idx = (p.clamp(0.0, 0.999999) * w).floor();
+      bins[idx]++;
+    }
+    final buf = StringBuffer('[');
+    for (final c in bins) {
+      if (c == 0) {
+        buf.write('.');
+      } else if (c == 1) {
+        buf.write('|');
+      } else if (c <= 3) {
+        buf.write(':');
+      } else {
+        buf.write('#');
+      }
+    }
+    buf.write(']');
+    return buf.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'pack_id': packId,
+    'title': title,
+    'tokens': tokenCount,
+    'hits': hitCount,
+    'juilland_d': _round4(juillandD),
+    'gries_dp': _round4(griesDp),
+    'barcode': asciiBarcode(),
+    'positions': [for (final p in positions) _round4(p)],
+  };
+}
+
+/// Complete sortable KWIC concordance + dispersion barcode plot result (`DH-29`).
+class KwicConcordanceResult {
+  const KwicConcordanceResult({
+    required this.sortBy,
+    required this.window,
+    required this.totalHits,
+    required this.lines,
+    required this.dispersion,
+  });
+
+  final KwicSortKey sortBy;
+  final int window;
+  final int totalHits;
+  final List<KwicLine> lines;
+  final List<DispersionPlotRow> dispersion;
+
+  /// Returns a re-sorted copy of this concordance without re-running the query.
+  KwicConcordanceResult sortedBy(KwicSortKey key) {
+    final sorted = List<KwicLine>.from(lines);
+    _sortKwicLines(sorted, key);
+    return KwicConcordanceResult(
+      sortBy: key,
+      window: window,
+      totalHits: totalHits,
+      lines: sorted,
+      dispersion: dispersion,
+    );
+  }
+
+  String toCsv() => _delimited(',');
+  String toTsv() => _delimited('\t');
+
+  String _delimited(String sep) {
+    String cell(String s) => sep == ','
+        ? '"${s.replaceAll('"', '""')}"'
+        : s.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
+    final out = StringBuffer(['pack_id', 'ref', 'position', 'left', 'node', 'right'].join(sep))
+      ..writeln();
+    for (final l in lines) {
+      out.writeln(
+        [
+          cell(l.packId),
+          cell(l.ref),
+          _round4(l.relativePosition).toString(),
+          cell(l.leftText),
+          cell(l.nodeText),
+          cell(l.rightText),
+        ].join(sep),
+      );
+    }
+    return out.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'sort': sortBy.name,
+    'window': window,
+    'total_hits': totalHits,
+    'lines': [for (final l in lines) l.toJson()],
+    'dispersion': [for (final d in dispersion) d.toJson()],
+  };
+}
+
+void _sortKwicLines(List<KwicLine> lines, KwicSortKey key) {
+  String at(List<String> keys, int index) => index < keys.length ? keys[index] : '';
+  int docCmp(KwicLine a, KwicLine b) {
+    final p = a.packId.compareTo(b.packId);
+    if (p != 0) return p;
+    final s = a.start.compareTo(b.start);
+    return s != 0 ? s : a.end.compareTo(b.end);
+  }
+
+  lines.sort((a, b) {
+    int c;
+    switch (key) {
+      case KwicSortKey.document:
+        return docCmp(a, b);
+      case KwicSortKey.node:
+        c = a.nodeSortKey.compareTo(b.nodeSortKey);
+        if (c == 0) c = at(a.rightSortKeys, 0).compareTo(at(b.rightSortKeys, 0));
+      case KwicSortKey.left1:
+        c = at(a.leftSortKeys, 0).compareTo(at(b.leftSortKeys, 0));
+        if (c == 0) c = at(a.leftSortKeys, 1).compareTo(at(b.leftSortKeys, 1));
+      case KwicSortKey.left2:
+        c = at(a.leftSortKeys, 1).compareTo(at(b.leftSortKeys, 1));
+        if (c == 0) c = at(a.leftSortKeys, 0).compareTo(at(b.leftSortKeys, 0));
+      case KwicSortKey.left3:
+        c = at(a.leftSortKeys, 2).compareTo(at(b.leftSortKeys, 2));
+        if (c == 0) c = at(a.leftSortKeys, 1).compareTo(at(b.leftSortKeys, 1));
+      case KwicSortKey.right1:
+        c = at(a.rightSortKeys, 0).compareTo(at(b.rightSortKeys, 0));
+        if (c == 0) c = at(a.rightSortKeys, 1).compareTo(at(b.rightSortKeys, 1));
+      case KwicSortKey.right2:
+        c = at(a.rightSortKeys, 1).compareTo(at(b.rightSortKeys, 1));
+        if (c == 0) c = at(a.rightSortKeys, 0).compareTo(at(b.rightSortKeys, 0));
+      case KwicSortKey.right3:
+        c = at(a.rightSortKeys, 2).compareTo(at(b.rightSortKeys, 2));
+        if (c == 0) c = at(a.rightSortKeys, 1).compareTo(at(b.rightSortKeys, 1));
+    }
+    return c != 0 ? c : docCmp(a, b);
+  });
+}
+
+/// Builds a sortable KWIC concordance and dispersion barcode directly from
+/// precomputed [hits] on a single [pack] (used by GUI search views).
+KwicConcordanceResult kwicFromHits(
+  Pack pack,
+  List<Hit> hits, {
+  int window = 5,
+  KwicSortKey sortBy = KwicSortKey.right1,
+  int limit = 200,
+  Set<int>? allowedTokens,
+}) {
+  final w = window.clamp(1, 20);
+  final textLayer = pack.layer('text')!;
+  final keyLayer = pack.layer('word') ?? pack.layer('form') ?? textLayer;
+  final totalTokens = pack.tokenCount;
+  final positions = <double>[];
+  final lines = <KwicLine>[];
+  final filteredHits = <Hit>[];
+
+  for (final hit in hits) {
+    final pStart = pack.start(hit.passage);
+    final pEnd = pack.end(hit.passage);
+    final keptSpans = <Span>[];
+    for (final span in hit.spans) {
+      if (allowedTokens != null) {
+        var inside = false;
+        for (var t = span.start; t < span.end; t++) {
+          if (allowedTokens.contains(t)) {
+            inside = true;
+            break;
+          }
+        }
+        if (!inside) continue;
+      }
+      keptSpans.add(span);
+      final rel = totalTokens <= 1 ? 0.0 : (span.start / (totalTokens - 1)).clamp(0.0, 1.0);
+      positions.add(rel);
+
+      final lStart = math.max(pStart, span.start - w);
+      final rEnd = math.min(pEnd, span.end + w);
+      final leftTokens = <String>[
+        for (var t = lStart; t < span.start; t++)
+          if (textLayer.value(t).trim().isNotEmpty) textLayer.value(t).trim(),
+      ];
+      final nodeTokens = <String>[
+        for (var t = span.start; t < span.end; t++)
+          if (textLayer.value(t).trim().isNotEmpty) textLayer.value(t).trim(),
+      ];
+      final rightTokens = <String>[
+        for (var t = span.end; t < rEnd; t++)
+          if (textLayer.value(t).trim().isNotEmpty) textLayer.value(t).trim(),
+      ];
+
+      final leftKeys = <String>[];
+      for (var t = span.start - 1; t >= lStart && leftKeys.length < 3; t--) {
+        final k = fold(keyLayer.value(t).trim(), pack.info.language);
+        if (k.isNotEmpty) leftKeys.add(k);
+      }
+      final rightKeys = <String>[];
+      for (var t = span.end; t < rEnd && rightKeys.length < 3; t++) {
+        final k = fold(keyLayer.value(t).trim(), pack.info.language);
+        if (k.isNotEmpty) rightKeys.add(k);
+      }
+      final nodeKey = [
+        for (var t = span.start; t < span.end; t++)
+          fold(keyLayer.value(t).trim(), pack.info.language),
+      ].where((s) => s.isNotEmpty).join(' ');
+
+      lines.add(
+        KwicLine(
+          packId: pack.info.id,
+          ref: pack.refs[hit.passage],
+          passage: hit.passage,
+          start: span.start,
+          end: span.end,
+          relativePosition: rel,
+          leftTokens: leftTokens,
+          nodeTokens: nodeTokens,
+          rightTokens: rightTokens,
+          leftSortKeys: leftKeys,
+          nodeSortKey: nodeKey,
+          rightSortKeys: rightKeys,
+        ),
+      );
+    }
+    if (keptSpans.isNotEmpty) {
+      filteredHits.add((passage: hit.passage, spans: keptSpans));
+    }
+  }
+
+  positions.sort();
+  final disp = computeDispersion(pack, filteredHits);
+  _sortKwicLines(lines, sortBy);
+  final capped = limit > 0 && lines.length > limit ? lines.sublist(0, limit) : lines;
+  return KwicConcordanceResult(
+    sortBy: sortBy,
+    window: w,
+    totalHits: positions.length,
+    lines: capped,
+    dispersion: [
+      DispersionPlotRow(
+        packId: pack.info.id,
+        title: pack.info.title,
+        tokenCount: totalTokens,
+        hitCount: positions.length,
+        positions: positions,
+        juillandD: disp.juillandD,
+        griesDp: disp.griesDP,
+      ),
+    ],
+  );
+}
+
+/// Runs [query] (including CQL sequences and TEI structural selectors) across
+/// [packs] and returns a sortable KWIC concordance plus per-pack dispersion
+/// barcode rows (`DH-29`), optionally restricted by TEI [structure] or
+/// `CorpusGraph` [graphNode] (`DH-32`).
+KwicConcordanceResult kwicConcordance(
+  List<Pack> packs,
+  Query query, {
+  int window = 5,
+  KwicSortKey sortBy = KwicSortKey.right1,
+  int limit = 200,
+  String? structure,
+  String? graphNode,
+}) {
+  final w = window.clamp(1, 20);
+  if (packs.isEmpty) {
+    return KwicConcordanceResult(
+      sortBy: sortBy,
+      window: w,
+      totalHits: 0,
+      lines: const [],
+      dispersion: const [],
+    );
+  }
+  final subcorpus =
+      ((structure?.trim().isNotEmpty ?? false) || (graphNode?.trim().isNotEmpty ?? false))
+      ? Subcorpus.ofPacks('kwic', packs, structure: structure, graphNode: graphNode)
+      : null;
+
+  final allLines = <KwicLine>[];
+  final allDisp = <DispersionPlotRow>[];
+  var total = 0;
+
+  for (var i = 0; i < packs.length; i++) {
+    final pack = packs[i];
+    final allowed = subcorpus?.slices[i].tokens().toSet();
+    final hits = query.run(pack);
+    final res = kwicFromHits(
+      pack,
+      hits,
+      window: w,
+      sortBy: KwicSortKey.document,
+      limit: 0,
+      allowedTokens: allowed,
+    );
+    total += res.totalHits;
+    allLines.addAll(res.lines);
+    allDisp.addAll(res.dispersion);
+  }
+
+  _sortKwicLines(allLines, sortBy);
+  final capped = limit > 0 && allLines.length > limit ? allLines.sublist(0, limit) : allLines;
+  return KwicConcordanceResult(
+    sortBy: sortBy,
+    window: w,
+    totalHits: total,
+    lines: capped,
+    dispersion: allDisp,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Vocabulary Growth Curves (Heaps's Law & Zipf) (DH-31)
+// ---------------------------------------------------------------------------
+
+/// One sample point along a cumulative Vocabulary Growth Curve (VGC).
+typedef VocabGrowthPoint = ({int tokens, int types, int hapax});
+
+/// Vocabulary growth curve (`V(N)` types & `V1(N)` hapax legomena) with fitted
+/// Heaps's Law (`V(N) = K * N^β`) and Zipf rank-frequency exponent (`α`) (`DH-31`).
+class VocabGrowthResult {
+  const VocabGrowthResult({
+    required this.totalTokens,
+    required this.totalTypes,
+    required this.totalHapax,
+    required this.heapsK,
+    required this.heapsBeta,
+    required this.zipfAlpha,
+    required this.points,
+  });
+
+  final int totalTokens;
+  final int totalTypes;
+  final int totalHapax;
+  final double heapsK;
+  final double heapsBeta;
+  final double zipfAlpha;
+  final List<VocabGrowthPoint> points;
+
+  String toCsv() {
+    final out = StringBuffer('tokens,types,hapax\n');
+    for (final p in points) {
+      out.writeln('${p.tokens},${p.types},${p.hapax}');
+    }
+    return out.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'total_tokens': totalTokens,
+    'total_types': totalTypes,
+    'total_hapax': totalHapax,
+    'heaps_k': _round4(heapsK),
+    'heaps_beta': _round4(heapsBeta),
+    'zipf_alpha': _round4(zipfAlpha),
+    'points': [
+      for (final p in points) {'tokens': p.tokens, 'types': p.types, 'hapax': p.hapax},
+    ],
+  };
+}
+
+/// Computes a cumulative Vocabulary Growth Curve across [subcorpus], sampling
+/// up to [steps] evenly spaced token milestones and fitting Heaps's Law
+/// (`V(N) = K * N^β`) and Zipf's rank-frequency slope (`α`) via log-log OLS.
+VocabGrowthResult vocabularyGrowth(Subcorpus subcorpus, {int steps = 20, bool? lemmas}) {
+  final tokens = <String>[];
+  for (final slice in subcorpus.slices) {
+    final pack = slice.pack;
+    final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+    final layer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    for (final t in slice.tokens()) {
+      final key = layer.value(t).trim();
+      if (key.isEmpty) continue;
+      tokens.add(key);
+    }
+  }
+  final n = tokens.length;
+  if (n == 0) {
+    return const VocabGrowthResult(
+      totalTokens: 0,
+      totalTypes: 0,
+      totalHapax: 0,
+      heapsK: 0,
+      heapsBeta: 0,
+      zipfAlpha: 0,
+      points: [],
+    );
+  }
+
+  final bucketCount = steps.clamp(2, 100);
+  final checkpoints = <int>{};
+  for (var i = 1; i <= bucketCount; i++) {
+    final cp = ((i * n) / bucketCount).round().clamp(1, n);
+    checkpoints.add(cp);
+  }
+  checkpoints.add(n);
+  final sortedCps = checkpoints.toList()..sort();
+
+  final freq = <String, int>{};
+  var hapax = 0;
+  var nextCpIdx = 0;
+  final points = <VocabGrowthPoint>[];
+
+  for (var i = 0; i < n; i++) {
+    final w = tokens[i];
+    final prev = freq[w] ?? 0;
+    freq[w] = prev + 1;
+    if (prev == 0) {
+      hapax++;
+    } else if (prev == 1) {
+      hapax--;
+    }
+    if (nextCpIdx < sortedCps.length && i + 1 == sortedCps[nextCpIdx]) {
+      points.add((tokens: i + 1, types: freq.length, hapax: hapax));
+      nextCpIdx++;
+    }
+  }
+
+  // Fit Heaps's law: log(V) = log(K) + beta * log(N).
+  var heapsK = 0.0, heapsBeta = 0.0;
+  if (points.length >= 2) {
+    final xs = [for (final p in points) math.log(p.tokens)];
+    final ys = [for (final p in points) math.log(math.max(1, p.types))];
+    final fit = _olsLogFit(xs, ys);
+    heapsBeta = fit.slope.clamp(0.0, 1.5);
+    heapsK = math.exp(fit.intercept);
+  } else if (points.length == 1) {
+    heapsK = points.first.types.toDouble();
+    heapsBeta = 0.0;
+  }
+
+  // Fit Zipf's law: log(freq) = c - alpha * log(rank).
+  final sortedFreqs = freq.values.toList()..sort((a, b) => b.compareTo(a));
+  var zipfAlpha = 0.0;
+  if (sortedFreqs.length >= 2) {
+    final xs = [for (var r = 1; r <= sortedFreqs.length; r++) math.log(r)];
+    final ys = [for (final c in sortedFreqs) math.log(c)];
+    final fit = _olsLogFit(xs, ys);
+    zipfAlpha = math.max(0.0, -fit.slope);
+  }
+
+  return VocabGrowthResult(
+    totalTokens: n,
+    totalTypes: freq.length,
+    totalHapax: hapax,
+    heapsK: heapsK,
+    heapsBeta: heapsBeta,
+    zipfAlpha: zipfAlpha,
+    points: points,
+  );
+}
+
+({double slope, double intercept}) _olsLogFit(List<double> xs, List<double> ys) {
+  final m = xs.length;
+  var meanX = 0.0, meanY = 0.0;
+  for (var i = 0; i < m; i++) {
+    meanX += xs[i];
+    meanY += ys[i];
+  }
+  meanX /= m;
+  meanY /= m;
+  var num = 0.0, den = 0.0;
+  for (var i = 0; i < m; i++) {
+    final dx = xs[i] - meanX;
+    num += dx * (ys[i] - meanY);
+    den += dx * dx;
+  }
+  if (den <= 1e-12) return (slope: 0.0, intercept: meanY);
+  final slope = num / den;
+  return (slope: slope, intercept: meanY - slope * meanX);
 }
