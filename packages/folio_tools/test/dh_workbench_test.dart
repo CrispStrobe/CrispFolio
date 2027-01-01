@@ -1098,4 +1098,163 @@ $r | select tier,score,aligned_tokens | csv
       expect((goldCsv['output'] as String), contains('source_id,source_ref,target_id,target_ref'));
     },
   );
+
+  test(
+    'STUDY-03 & STUDY-05: research notebook headless replay/redaction and multi-evidence intertextuality network CLI/MCP',
+    () async {
+      Pack mk(
+        String id,
+        String text, {
+        String? edition,
+        String licence = 'CC0-1.0',
+        String? biblTarget,
+      }) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id.toUpperCase(),
+            language: 'la',
+            edition: edition,
+            licence: Licence.parse(licence),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        b.passage('1.1');
+        final ws = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+        for (var i = 0; i < ws.length; i++) {
+          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+        }
+        if (biblTarget != null && ws.isNotEmpty) {
+          b.annotations.add(
+            Annotation(teiStructureType, 0, ws.length, {'tag': 'bibl', 'corresp': biblTarget}),
+          );
+        }
+        return Pack.open(b.build());
+      }
+
+      final lib = MemoryLibrary([
+        mk('vul', 'in principio creavit deus caelum et terram', edition: '405'),
+        mk(
+          'aug',
+          'in principio creavit deus caelum et terram',
+          edition: '415',
+          biblTarget: 'external_lost:3.2',
+        ),
+        mk(
+          'nc_thom',
+          'in principio creavit deus caelum et terram',
+          edition: '1270',
+          licence: 'CC-BY-NC-4.0',
+        ),
+      ]);
+
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{};
+        for (final p in c.params) {
+          if (args.containsKey(p.name)) {
+            filled[p.name] = args[p.name];
+          } else if (p.fallback != null) {
+            filled[p.name] = p.fallback;
+          }
+        }
+        return c.call(lib, filled);
+      }
+
+      // STUDY-03: init -> subcorpus -> headless replay -> to-script -> public markdown/bundle redaction
+      final initNb = await run('notebook', {
+        'action': 'init',
+        'text': 'vul,aug,nc_thom',
+        'title': 'Creation Reception',
+      });
+      final nbJson = (initNb['notebook'] as Map<Object?, Object?>).cast<String, Object?>();
+      // Inject a private note cell & restricted passage cell to verify public redaction
+      final cells = [
+        ...((nbJson['cells'] as List).cast<Map<Object?, Object?>>()),
+        {
+          'id': 'p-nc',
+          'kind': 'passage',
+          'title': 'NC Passage',
+          'content': 'RESTRICTED_NC_TEXT_BODY',
+          'pack_id': 'nc_thom',
+          'ref': '1.1',
+          'citation': 'NC_THOM 1.1',
+        },
+        {
+          'id': 'n-priv',
+          'kind': 'note',
+          'title': 'Private Draft',
+          'content': 'SECRET_PRIVATE_NOTE',
+          'is_private': true,
+        },
+      ];
+      nbJson['cells'] = cells;
+
+      final replayed = await run('notebook', {
+        'action': 'replay',
+        'text': 'vul,aug,nc_thom',
+        'notebook': jsonEncode(nbJson),
+        'format': 'markdown',
+      });
+      expect(replayed['executed_commands'], 1);
+      expect(replayed['failed_commands'], 0);
+      final md = replayed['output'] as String;
+      expect(md, isNot(contains('SECRET_PRIVATE_NOTE')));
+      expect(md, isNot(contains('RESTRICTED_NC_TEXT_BODY')));
+      expect(md, contains('Restricted text omitted from public export'));
+      expect(md, contains('Methods Appendix'));
+
+      final subRes = await run('notebook', {
+        'action': 'subcorpus',
+        'text': 'vul,aug,nc_thom',
+        'notebook': jsonEncode(nbJson),
+        'name': 'deus_corpus',
+        'query': 'deus',
+      });
+      final subs = ((subRes['notebook'] as Map<Object?, Object?>)['subcorpora'] as List)
+          .cast<Map<Object?, Object?>>();
+      expect(subs.single['name'], 'deus_corpus');
+      expect(subs.single['included_hits'], 3);
+
+      final scriptRes = await run('notebook', {
+        'action': 'to-script',
+        'notebook': jsonEncode(nbJson),
+        'format': 'folio',
+      });
+      expect(scriptRes['output'] as String, contains('# @notebook'));
+      expect(scriptRes['output'] as String, isNot(contains('SECRET_PRIVATE_NOTE')));
+
+      // STUDY-05: intertext-network separating explicit/lexical/reviewed + unmatched bridges + CSV/GraphML
+      const revCsv =
+          'span_id,reviewer,verdict,source_id,source_ref,target_id,target_ref\n'
+          's1,alice,confirmed,aug,1.1,nc_thom,1.1\n'
+          's1,bob,confirmed,aug,1.1,nc_thom,1.1\n';
+      final net = await run('intertext-network', {
+        'text': 'vul,aug,nc_thom',
+        'mode': 'verbatim',
+        'common_source': 'vul',
+        'reviews': revCsv,
+        'format': 'graphml',
+      });
+      final evCounts = (net['evidence_counts'] as Map<Object?, Object?>);
+      expect(evCounts['explicitCitation'], 1);
+      expect((evCounts['lexical'] as int? ?? 0), greaterThanOrEqualTo(1));
+      expect(evCounts['reviewed'], 1);
+      expect(net['unmatched_bridge_count'], 1);
+      expect(net['output'] as String, contains('<graphml'));
+      expect(net['output'] as String, contains('g_filter'));
+
+      final netCsv = await run('intertext-network', {
+        'text': 'vul,aug,nc_thom',
+        'evidence': 'reviewed,explicitCitation',
+        'reviews': revCsv,
+        'format': 'csv',
+      });
+      final csvText = netCsv['output'] as String;
+      expect(csvText, contains('# filter='));
+      expect(csvText, contains('reviewed'));
+      expect(csvText, isNot(contains(',lexical,')));
+    },
+  );
 }

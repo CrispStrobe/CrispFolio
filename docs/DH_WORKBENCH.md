@@ -272,7 +272,30 @@ folio adjudicate --action=export-gold --text=aug,thom --reviews=@adjudicated.jso
 folio eval-reuse aug,thom --gold=@gold_eval.csv --mode=tesserae --format=markdown
 ```
 
-In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the toolbar **Blinded Review & Adjudication** dialog (one-tap blinded JSONL export, paste-to-merge IAA calculator with Cohen’s $\kappa$ / Fleiss’s $\kappa$ / Krippendorff’s $\alpha$ / edition-drift alerts, conflict-preserving adjudication chips, and held-out gold CSV export), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
+### Multi-Evidence Intertextuality Network (`folio intertext-network`)
+Combine explicit TEI citations / *apparatus fontium*, candidate lexical reuse, literary/conceptual allusions, cross-lingual semantic paraphrases, and human-reviewed adjudications into one filterable directed network while keeping every evidence channel strictly distinct:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Text ID(s), `all`, or `scope:<name>` |
+| `--evidence` | `all` | Comma-separated evidence channels to retain: `all`, `explicitCitation`, `lexical`, `allusive`, `semantic`, `reviewed` |
+| `--mode` | `hybrid` | Reuse detection mode (`hybrid`, `verbatim`, `allusion`, `tesserae`, or `all`) |
+| `--common_source` | *(none)* | Optional comma-separated canonical anchor IDs (e.g., `vulgata,sblgnt`) to flag competing common sources |
+| `--reviews` | *(none)* | Optional reviewer/adjudication decisions file (`@file` supported) to incorporate `reviewed` links |
+| `--min_weight` | `0.0` | Minimum edge weight/score filter |
+| `--uncertain_only` | `no` | `yes`: keep only edges with uncertain, contemporary, or reversed chronological direction |
+| `--include_unmatched` | `yes` | `yes`: surface external cited works/passages not installed in your library as unmatched bridges |
+| `--format` | `text` | `text`, `json`, `csv` (with `# filter=...` metadata), `graphml` (for Gephi/Cytoscape), or color-coded `dot` |
+
+```sh
+# Build a full multi-evidence network (explicit + lexical + allusive + reviewed) and export GraphML
+folio intertext-network vul,aug,thom --mode=hybrid --common_source=vul --reviews=@adjudicated.csv --format=graphml > intertext.graphml
+
+# Export only human-reviewed and explicit citations to CSV (preserving filter metadata)
+folio intertext-network vul,aug,thom --evidence=reviewed,explicitCitation --reviews=@adjudicated.csv --format=csv > reviewed_edges.csv
+```
+
+In the Reader App, open **Text reuse** from Statistics or Phrases to toggle **All languages**, **Unattributed only**, **Common-source anchor** chips, `tesserae` allusion mode, inline color-coded **word alignment diffs**, Passim **Consensus MSA** multi-witness views with **Copy MSA** in the Clusters tab, the interactive section-by-section **Heatmap** tab (with **Copy Heatmap SVG** and **Copy Heatmap CSV**), the multi-evidence **Network** tab (filtering Explicit, Lexical, Allusive, Semantic, and Reviewed links separately, flagging competing common sources, uncertain/reversed chronology, and unmatched external bridges, jumping straight to side-by-side aligned readings, and copying filter-preserving CSV/GraphML), the toolbar **Blinded Review & Adjudication** dialog (one-tap blinded JSONL export, paste-to-merge IAA calculator with Cohen’s $\kappa$ / Fleiss’s $\kappa$ / Krippendorff’s $\alpha$ / edition-drift alerts, conflict-preserving adjudication chips, and held-out gold CSV export), the toolbar **Corpus Sidecar Indexes** dialog, licence-guarded **AI triage prompt** / **AI blocked** controls, automatic **OCR uncertainty** banners when provisional OCR packs are included, **Record fontium** / batch **Record all fontium** / **False positive** triage actions, and one-click CSV or GraphML export.
 
 ---
 
@@ -390,6 +413,30 @@ folio run --expr '
 folio run study.folio
 folio shell
 ```
+
+### Interactive Research Notebooks (`folio notebook`)
+Combine ordered narrative prose, executable Console commands, passage citations, tables, named subcorpora (with explicit inclusion and exclusion counts), and private researcher notes into a single replayable notebook that round-trips cleanly between JSON and `.folio` scripts:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `--action` | `export` | `init` (scaffold a new notebook), `replay` (execute every command cell headlessly on a clean installation), `to-script` / `from-script` (`.folio` round-trip), `subcorpus` (save query hits as a named subcorpus with inclusion/exclusion counts), or `export` |
+| `--notebook` | *(none)* | Notebook JSON or `.folio` script (`@file` supported) |
+| `--text` | *(optional)* | Text ID(s), `all`, or `scope:<name>` for SHA-256 pack receipts, Methods Appendix, and subcorpus counts |
+| `--title` | `Research Notebook` | Notebook heading when initializing or importing from a script |
+| `--name` / `--query` | `selected_subcorpus` / *(none)* | Subcorpus name and query when `--action=subcorpus` |
+| `--include_private` | `no` | `no` strips private note cells/notes and redacts passage bodies from restricted/NC/ND/private editions while preserving citations; set `yes` only for internal backups |
+| `--format` | `text` | `text`, `json`, `markdown` (embeds cryptographic Methods Appendix), `folio`, or `bundle` (sanitized notebook + Methods Appendix + R/Python bridge clients) |
+
+```sh
+# Create a notebook, round-trip to a .folio script, and replay headlessly
+folio notebook --action=init --text=vul,aug,thom --title="Creation Study" --format=folio > study.folio
+folio notebook --action=replay --text=vul,aug,thom --notebook=@study.folio --format=markdown > STUDY_REPORT.md
+
+# Save query hits as a named subcorpus with auditable inclusion/exclusion counts
+folio notebook --action=subcorpus --text=vul,aug,thom --notebook=@study.folio --name=creavit_set --query=creavit --format=bundle > bundle.json
+```
+
+In the Reader App, open **Workbench Console** (`</>`) and tap the **Research Notebook** icon in the toolbar to compose ordered narrative, command, and private-note cells, tap **Replay All** to re-execute every command cell with recorded history, and copy sanitized **Public Markdown**, **`.folio` Script**, or **Public Bundle JSON** in one tap (with private notes and restricted texts automatically withheld).
 
 ---
 
