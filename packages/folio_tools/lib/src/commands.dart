@@ -34,6 +34,7 @@ import 'corpus_doc.dart';
 import 'corrections.dart';
 import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
+import 'lexical_structure.dart';
 import 'meanings.dart';
 import 'library.dart';
 import 'link_models.dart';

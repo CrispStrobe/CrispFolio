@@ -53,6 +53,7 @@ class _LookupPageState extends State<LookupPage> {
   String _dictionary = 'DWB';
   late String _local = widget.dictionary ?? '';
   bool _prefilled = false;
+  bool _byForm = false;
   String? _asked;
   Future<List<Json>>? _result;
 
@@ -87,6 +88,7 @@ class _LookupPageState extends State<LookupPage> {
             'word': word,
             'places': 'yes',
             if (_local.isNotEmpty) 'dictionary': _local,
+            if (_byForm) 'field': 'form',
           });
     setState(() {
       _result = answer.then((r) => (r['entries'] as List).cast<Json>());
@@ -200,6 +202,18 @@ class _LookupPageState extends State<LookupPage> {
             ),
           ),
         ),
+        if (!_isOnline && !arabic)
+          Align(
+            alignment: AlignmentDirectional.centerStart,
+            child: FilterChip(
+              label: Text(tr('Find dictionary forms')),
+              selected: _byForm,
+              onSelected: (value) {
+                setState(() => _byForm = value);
+                if (_asked != null) _run();
+              },
+            ),
+          ),
         if (showLatin) LatinDictionaryDownloads(onInstalled: _run),
         for (final hint in hints) LatinHintLine(hint, standalone: true),
         if (!_isOnline && _local.isEmpty) const ArabicDictionaryDownloads(),

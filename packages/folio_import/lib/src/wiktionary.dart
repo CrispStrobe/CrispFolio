@@ -79,11 +79,46 @@ class WiktionaryImport {
       body.add('${definitions == 'de' ? 'Herkunft' : 'Etymology'}: ${_line(etymology)}');
     }
 
-    final pack = result.pack..passage(word.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': word}));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(word.replaceAll(' ', '_'));
+    pack.annotations.add(Annotation('head', start, start, {'text': word}));
     pack.token(word, after: '\n', layers: {'lemma': word});
     for (final text in body) {
       pack.token(text, after: '\n');
+    }
+    final records = <LexicalSenseRecord>[];
+    var order = 0;
+    for (final s in senses) {
+      final glosses = _strings(s['raw_glosses'] ?? s['glosses']);
+      if (glosses.isEmpty) continue;
+      final definition = _line(glosses.last);
+      if (definition.isEmpty) continue;
+      order++;
+      final labels = _strings(s['tags']).where((t) => t.isNotEmpty).toList();
+      records.add(
+        LexicalSenseRecord(
+          id: '$ref.s$order',
+          order: order,
+          definition: definition,
+          labels: labels,
+        ),
+      );
+    }
+    if (records.isNotEmpty) {
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {
+          'json': jsonEncode(
+            LexicalEntryRecord(
+              id: ref,
+              headword: word,
+              language: pack.info.language,
+              senses: records,
+              structure: 'explicit',
+            ).toJson(),
+          ),
+        }),
+      );
     }
   }
 }

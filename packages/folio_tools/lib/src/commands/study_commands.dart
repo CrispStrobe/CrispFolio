@@ -250,21 +250,43 @@ final List<Command> _studyCommands = [
   Command(
     'define',
     'look_up_lexicon',
-    'Looks up a headword, Latin inflection or Strong number (G3056, H430) in installed dictionaries.',
+    'Looks up a headword, Latin inflection, word form or Strong number (G3056, H430) in '
+        'installed dictionaries. Structured lexical records are returned under lexical.',
     const [
-      Param('word', 'Headword or Strong number', required: true),
+      Param('word', 'Headword, word form or Strong number', required: true),
       Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
       Param('dictionary', 'Only this dictionary'),
       Param('language', 'Only dictionaries of this language, such as la or grc'),
+      Param('field', 'Lookup field: auto, headword, form or strong', fallback: 'auto'),
       Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),
     ],
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
-        '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
-            '${e['text']}\n'
-            '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
-            '[${e['licence']}] ${e['attribution']}\n',
+        () {
+          final lexical = e['lexical'];
+          final senses = lexical is Map
+              ? (lexical['senses'] as List<Object?>? ?? const <Object?>[])
+              : const <Object?>[];
+          final structured =
+              lexical is Map &&
+              senses.length > 1 &&
+              const {'explicit', 'teiSense', 'wordnet'}.contains(lexical['structure']);
+          final headline =
+              '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}';
+          final body = structured
+              ? [
+                  for (final raw in senses)
+                    if (raw is Map)
+                      '${raw['order']}. ${raw['definition']}'
+                          '${raw['examples'] is List && (raw['examples'] as List).isNotEmpty ? '\n   Examples: ${(raw['examples'] as List).join('; ')}' : ''}',
+                ].join('\n')
+              : '${e['text']}';
+          final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
+          return '$headline\n$match$body\n'
+              '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
+              '[${e['licence']}] ${e['attribution']}\n';
+        }(),
       if (_list(r, 'entries').isEmpty) 'Not found',
     ].join('\n').trimRight(),
   ),

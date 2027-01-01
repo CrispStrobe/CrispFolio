@@ -32,6 +32,9 @@ Use the [edition and rights audit](docs/LEXICON_SOURCES.md) for all imports.
 
 ### Machine-readable dictionaries
 
+- [x] Preserve structured lexical records and expose them uniformly: `LexicalEntryRecord` / `LexicalSenseRecord` / `LexicalFormRecord` carry stable entry/sense IDs, definitions, examples, labels, forms and structure/provisional flags. TEI and Wiktionary imports now emit explicit records; older packs are read conservatively from `teiSense`, WordNet annotations or one fallback article body.
+- [x] Add a form → lemma lookup path over installed word-form lists and Wiktionary inflection tables (`folio define --field=form`, GUI dictionary-form toggle), with candidate provenance and ambiguity retained.
+- [x] Render structured senses and forms in the GUI lexicon article view, preserving raw article text as an expandable fallback; keep structured JSON in `define` and numbered sense output in the CLI.
 - [ ] Evaluate Arabic WordNet 4.0 as an optional Modern Standard Arabic semantic index. Check AI-translated senses against independent examples and preserve upstream notices and edition boundaries.
 - [ ] Collate the [Jastrow snapshot](tool/jastrow/README.md) with the London 1903 print edition, including the four missing definitions and two equivalences. Verify variant lookups and citations before publishing an installable pack.
 - [ ] Compare the CC0 Thayer OCR against the 1889 scans, including provisional IDs and Strong mappings.

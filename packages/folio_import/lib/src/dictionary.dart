@@ -29,12 +29,18 @@ class _Articles {
     Map<String, String> layers = const {},
     Set<int> definitions = const {},
     String? label,
+    List<LexicalSenseRecord> senses = const [],
+    List<LexicalFormRecord> forms = const [],
+    String structure = 'explicit',
+    String? partOfSpeech,
   }) {
     final head = _line(word), body = lines.map(_line).where((l) => l.isNotEmpty).toList();
     if (head.isEmpty || body.isEmpty) return result.warn('entry without a word or text left out');
-    final pack = result.pack..passage(head.replaceAll(' ', '_'));
+    final pack = result.pack;
+    final start = pack.tokenCount;
+    final ref = pack.passage(head.replaceAll(' ', '_'));
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
+      Annotation('head', start, start, {
         'text': head,
         if (label != null && label.isNotEmpty) 'articleLabel': label,
       }),
@@ -42,6 +48,21 @@ class _Articles {
     pack.token(head, after: '\n', layers: {...layers, 'lemma': head});
     for (final (i, text) in body.indexed) {
       pack.token(text, after: '\n', layers: {if (definitions.contains(i)) 'teiSense': '1'});
+    }
+    if (senses.isNotEmpty || forms.isNotEmpty) {
+      final record = LexicalEntryRecord(
+        id: ref,
+        headword: head,
+        language: pack.info.language,
+        partOfSpeech: partOfSpeech,
+        senses: senses,
+        forms: forms,
+        structure: structure,
+        provisional: senses.any((s) => s.provisional) || forms.any((f) => f.provisional),
+      );
+      pack.annotations.add(
+        Annotation('lexical', start, pack.tokenCount, {'json': jsonEncode(record.toJson())}),
+      );
     }
   }
 }
@@ -442,6 +463,40 @@ List<String> _marked(String source) {
   return out;
 }
 
+List<LexicalSenseRecord> _teiSenses(XmlElement entry, String articleId) {
+  final out = <LexicalSenseRecord>[];
+  var order = 0;
+  for (final sense in entry.descendantElements.where((e) => e.localName == 'sense')) {
+    final defs = sense.childElements.where((e) => e.localName == 'def');
+    final definition = defs.map((d) => _line(d.innerText)).where((s) => s.isNotEmpty).join(' ');
+    if (definition.isEmpty) continue;
+    order++;
+    final examples = <String>[];
+    for (final quote in sense.descendantElements.where((e) => e.localName == 'quote')) {
+      final text = _line(quote.innerText);
+      if (text.isNotEmpty && !examples.contains(text)) examples.add(text);
+    }
+    final labels = <String>[];
+    final n = sense.getAttribute('n')?.trim() ?? '';
+    if (n.isNotEmpty) labels.add('sense $n');
+    for (final usg in sense.childElements.where((e) => e.localName == 'usg')) {
+      final text = _line(usg.innerText);
+      if (text.isNotEmpty && !labels.contains(text)) labels.add(text);
+    }
+    final id = sense.getAttribute('xml:id')?.trim();
+    out.add(
+      LexicalSenseRecord(
+        id: id != null && id.isNotEmpty ? id : '$articleId.s$order',
+        order: order,
+        definition: definition,
+        examples: examples,
+        labels: labels,
+      ),
+    );
+  }
+  return out;
+}
+
 /// Whether a file in TEI holds the articles of a dictionary.
 bool isTeiDictionary(String source) => RegExp(r'<(entry|entryFree)[\s>]').hasMatch(source);
 
@@ -473,6 +528,11 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
         .where((g) => g.getAttribute('type') == 'root')
         .map((g) => g.innerText.replaceAll(_spaces, ''))
         .toSet();
+    final entryId =
+        e.getAttribute('xml:id') ??
+        e.getAttribute('n') ??
+        'entry-${out.result.pack.passageCount + 1}';
+    final senses = _teiSenses(e, entryId);
     out.add(
       form.innerText,
       body,
@@ -482,6 +542,7 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
       },
       definitions: definitions,
       label: e.getAttribute('n'),
+      senses: senses,
     );
   }
   return out.result;

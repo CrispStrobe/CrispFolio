@@ -8,6 +8,7 @@ import '../theme.dart';
 import '../words/words.dart';
 import 'cited_place.dart';
 import 'offers.dart';
+import 'lexical_article.dart';
 import 'quick_translation.dart';
 
 /// Runs one of the commands that the command line and assistants use too.
@@ -198,6 +199,15 @@ class _EntryState extends State<_Entry> {
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
             textDirection: info.rightToLeft ? TextDirection.rtl : null,
           ),
+          if (e['matchedForm'] case final String form)
+            Padding(
+              padding: const EdgeInsets.only(bottom: 2),
+              child: Text(
+                '${tr('Form')}: $form',
+                style: Theme.of(context).textTheme.labelMedium
+                    ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
+              ),
+            ),
           SourceCredit(
             info,
             name: e['possibleMatch'] == true ? tr('Possible match · {0}', [info.shownTitle]) : null,
@@ -245,27 +255,53 @@ class _EntryState extends State<_Entry> {
               ),
             ),
           const SizedBox(height: 6),
-          if (widget.at != null || _places.isNotEmpty)
-            SelectableText.rich(
-              key: _article,
-              _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-              textDirection: arabicBody
-                  ? TextDirection.rtl
-                  : id == 'lane-ar'
-                  ? TextDirection.ltr
-                  : null,
-            )
-          else
-            SelectionArea(
-              child: Text.rich(
-                _linked(long && !_open ? cutAt(text, 380) : text.length, style),
-                textDirection: arabicBody
-                    ? TextDirection.rtl
-                    : id == 'lane-ar'
-                    ? TextDirection.ltr
-                    : null,
-              ),
-            ),
+          () {
+            final raw = e['lexical'];
+            final lexical = raw is Map ? raw.cast<String, Object?>() : null;
+            final record = lexical == null ? null : LexicalEntryRecord.fromJson(lexical);
+            final structured =
+                widget.at == null &&
+                record != null &&
+                record.senses.isNotEmpty &&
+                record.structure != 'fallback';
+            if (structured) {
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  LexicalArticleView(lexical!),
+                  if (_open) ...[
+                    const SizedBox(height: 4),
+                    SelectableText.rich(_linked(text.length, style)),
+                  ],
+                  TextButton(
+                    onPressed: () => setState(() => _open = !_open),
+                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
+                    child: Text(_open ? tr('Show less') : tr('Show the whole article')),
+                  ),
+                ],
+              );
+            }
+            return widget.at != null || _places.isNotEmpty
+                ? SelectableText.rich(
+                    key: _article,
+                    _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                    textDirection: arabicBody
+                        ? TextDirection.rtl
+                        : id == 'lane-ar'
+                        ? TextDirection.ltr
+                        : null,
+                  )
+                : SelectionArea(
+                    child: Text.rich(
+                      _linked(long && !_open ? cutAt(text, 380) : text.length, style),
+                      textDirection: arabicBody
+                          ? TextDirection.rtl
+                          : id == 'lane-ar'
+                          ? TextDirection.ltr
+                          : null,
+                    ),
+                  );
+          }(),
           if (arabicBody)
             FutureBuilder(
               future: shelf.open(id),
@@ -276,7 +312,10 @@ class _EntryState extends State<_Entry> {
                 return QuickTranslation(pack, at);
               },
             ),
-          if (long)
+          if (long &&
+              !(widget.at == null &&
+                  e['lexical'] is Map &&
+                  (e['lexical'] as Map)['structure'] != 'fallback'))
             TextButton(
               onPressed: () => setState(() => _open = !_open),
               style: TextButton.styleFrom(padding: EdgeInsets.zero),
