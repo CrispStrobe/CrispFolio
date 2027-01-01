@@ -205,9 +205,6 @@ const frenchTitles = {
       'Tübingen, Heinrich Laupp, 1819 · Harvard et Berne',
   'Lane’s Arabic–English Lexicon': 'Dictionnaire arabe-anglais de Lane',
   'Alpheios TEI edition, articles by headword': 'Édition TEI d’Alpheios, articles par entrée',
-  'al-Qāmūs al-muḥīṭ · القاموس المحيط': 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
-  'ILC4CLARIN · selected Arabic articles from 26 sections':
-      'ILC4CLARIN · Articles arabes choisis dans 26 sections',
   'Lisān al-ʿArab': 'Lisān al-ʿArab',
   'Dār Ṣādir via OpenITI, marked root articles':
       'Dār Ṣādir via OpenITI, articles de racines balisés',
