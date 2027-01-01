@@ -175,8 +175,12 @@ class BenchmarkSplitRecord {
     required this.ocrQuality,
     required this.sampleText,
     this.excludedReason,
+    this.packId = '',
+    this.passageRef = '',
   });
 
+  final String packId;
+  final String passageRef;
   final String id;
 
   /// Split name: `'dev'`, `'held_out'`, `'test'`, etc.
@@ -193,6 +197,8 @@ class BenchmarkSplitRecord {
 
   Map<String, Object?> toJson() => {
     'id': id,
+    if (packId.isNotEmpty) 'pack_id': packId,
+    if (passageRef.isNotEmpty) 'passage_ref': passageRef,
     'split': split,
     'work_id': workId,
     'author': author,
@@ -325,8 +331,10 @@ SplitHygieneAudit auditBenchmarkSplits(
     byOcr[r.ocrQuality] = (byOcr[r.ocrQuality] ?? 0) + 1;
   }
 
-  final dev = included.where((r) => r.split.toLowerCase() == 'dev').toList();
-  final eval = included.where((r) => r.split.toLowerCase() != 'dev').toList();
+  bool development(BenchmarkSplitRecord r) =>
+      const {'dev', 'train'}.contains(r.split.toLowerCase());
+  final dev = included.where(development).toList();
+  final eval = included.where((r) => !development(r)).toList();
   final devGrams = {for (final d in dev) d.id: _char5Grams(d.sampleText)};
   final evalGrams = {for (final e in eval) e.id: _char5Grams(e.sampleText)};
 
@@ -471,6 +479,7 @@ class ReuseStratumMetrics {
     required this.recallCi,
     required this.recallAtK,
     required this.meanSpanIou,
+    required this.spanOverlapScored,
     required this.mrr,
   });
 
@@ -480,7 +489,8 @@ class ReuseStratumMetrics {
   final double recall;
   final WilsonInterval recallCi;
   final Map<int, double> recallAtK;
-  final double meanSpanIou;
+  final double? meanSpanIou;
+  final int spanOverlapScored;
   final double mrr;
 
   Map<String, Object?> toJson() => {
@@ -490,7 +500,8 @@ class ReuseStratumMetrics {
     'recall': _round4(recall),
     'recall_ci95': recallCi.toJson(),
     'recall_at_k': {for (final e in recallAtK.entries) 'at_${e.key}': _round4(e.value)},
-    'mean_span_iou': _round4(meanSpanIou),
+    'mean_span_iou': meanSpanIou == null ? null : _round4(meanSpanIou!),
+    'span_overlap_scored': spanOverlapScored,
     'mrr': _round4(mrr),
   };
 }
@@ -534,6 +545,7 @@ class StratifiedReuseReport {
     required this.precisionCi,
     required this.recallCi,
     required this.meanSpanIou,
+    required this.spanOverlapScored,
     required this.recallAtK,
     required this.strata,
     required this.hardNegatives,
@@ -542,7 +554,8 @@ class StratifiedReuseReport {
   final ReuseEvalReport baseReport;
   final WilsonInterval precisionCi;
   final WilsonInterval recallCi;
-  final double meanSpanIou;
+  final double? meanSpanIou;
+  final int spanOverlapScored;
   final Map<int, double> recallAtK;
   final List<ReuseStratumMetrics> strata;
   final HardNegativeMetrics hardNegatives;
@@ -551,7 +564,8 @@ class StratifiedReuseReport {
     ...baseReport.toJson(),
     'precision_ci95': precisionCi.toJson(),
     'recall_ci95': recallCi.toJson(),
-    'mean_span_iou': _round4(meanSpanIou),
+    'mean_span_iou': meanSpanIou == null ? null : _round4(meanSpanIou!),
+    'span_overlap_scored': spanOverlapScored,
     'recall_at_k': {for (final e in recallAtK.entries) 'at_${e.key}': _round4(e.value)},
     'strata': [for (final s in strata) s.toJson()],
     'hard_negatives': hardNegatives.toJson(),
@@ -574,7 +588,7 @@ bool _refMatchesBench(String predRef, String goldRef) {
   return false;
 }
 
-({bool matched, double iou}) _matchStratified(
+({bool matched, double? iou}) _matchStratified(
   ReuseMatch pred,
   StratifiedReuseGoldPair gold, {
   required bool directed,
@@ -604,7 +618,7 @@ bool _refMatchesBench(String predRef, String goldRef) {
         : _spanIou(pred.sourceStart, pred.sourceEnd, gold.targetStart!, gold.targetEnd!);
     return (matched: true, iou: (sIou + tIou) / 2.0);
   }
-  return (matched: true, iou: 1.0);
+  return (matched: true, iou: null);
 }
 
 /// Evaluates ranked [predicted] reuse matches against stratified positives and
@@ -629,13 +643,14 @@ StratifiedReuseReport evaluateStratifiedReuse(
       final res = _matchStratified(pred, positives[i], directed: directed);
       if (!res.matched) continue;
       bestRank.putIfAbsent(i, () => rank + 1);
-      final prev = bestIou[i] ?? 0.0;
-      if (res.iou > prev) bestIou[i] = res.iou;
+      if (res.iou case final double iou) {
+        bestIou.update(i, (previous) => math.max(previous, iou), ifAbsent: () => iou);
+      }
     }
   }
 
   final meanIou = bestIou.isEmpty
-      ? 0.0
+      ? null
       : bestIou.values.fold(0.0, (a, b) => a + b) / bestIou.length;
 
   final overallRecallAtK = <int, double>{};
@@ -657,9 +672,10 @@ StratifiedReuseReport evaluateStratifiedReuse(
       for (final k in reviewDepths)
         k: idxs.isEmpty ? 0.0 : matched.where((i) => bestRank[i]! <= k).length / idxs.length,
     };
-    final sIou = matched.isEmpty
-        ? 0.0
-        : matched.fold(0.0, (s, i) => s + (bestIou[i] ?? 0.0)) / matched.length;
+    final scoredIou = [for (final i in matched) if (bestIou[i] case final double iou) iou];
+    final sIou = scoredIou.isEmpty
+        ? null
+        : scoredIou.fold(0.0, (s, iou) => s + iou) / scoredIou.length;
     final sMrr = idxs.isEmpty
         ? 0.0
         : matched.fold(0.0, (s, i) => s + (1.0 / bestRank[i]!)) / idxs.length;
@@ -672,6 +688,7 @@ StratifiedReuseReport evaluateStratifiedReuse(
         recallCi: WilsonInterval.compute(matched.length, idxs.length),
         recallAtK: rAtK,
         meanSpanIou: sIou,
+        spanOverlapScored: scoredIou.length,
         mrr: sMrr,
       ),
     );
@@ -705,6 +722,7 @@ StratifiedReuseReport evaluateStratifiedReuse(
     precisionCi: WilsonInterval.compute(tpPreds, predicted.length),
     recallCi: WilsonInterval.compute(base.truePositives, base.goldCount),
     meanSpanIou: meanIou,
+    spanOverlapScored: bestIou.length,
     recallAtK: overallRecallAtK,
     strata: strata,
     hardNegatives: HardNegativeMetrics(
@@ -720,6 +738,8 @@ StratifiedReuseReport evaluateStratifiedReuse(
 // Expected-vs-Observed Benchmark Assertions, Timings & Report
 // ---------------------------------------------------------------------------
 
+enum BenchmarkCaseStatus { passed, failedComparison, invalidInput, unsupported }
+
 /// One independently specified expected-vs-observed benchmark assertion.
 class BenchmarkAssertion {
   const BenchmarkAssertion({
@@ -734,7 +754,12 @@ class BenchmarkAssertion {
     this.unit = '',
     this.stratum = '',
     this.note = '',
+    this.inputStatus,
   });
+
+  final BenchmarkCaseStatus? inputStatus;
+  BenchmarkCaseStatus get status => inputStatus ??
+      (passed ? BenchmarkCaseStatus.passed : BenchmarkCaseStatus.failedComparison);
 
   final String caseId;
   final String category;
@@ -761,10 +786,11 @@ class BenchmarkAssertion {
     String unit = '',
     String stratum = '',
     String note = '',
+    BenchmarkCaseStatus? inputStatus,
   }) {
     final exp = expected.toDouble();
     final obs = observed.toDouble();
-    final ok = (obs - exp).abs() <= absTolerance;
+    final ok = inputStatus == null && (obs - exp).abs() <= absTolerance;
     return BenchmarkAssertion(
       caseId: caseId,
       category: category,
@@ -774,6 +800,7 @@ class BenchmarkAssertion {
       observed: obs,
       absTolerance: absTolerance,
       passed: ok,
+      inputStatus: inputStatus,
       unit: unit,
       stratum: stratum,
       note: note,
@@ -846,6 +873,7 @@ class BenchmarkAssertion {
     'delta': _round4(delta),
     'abs_tolerance': absTolerance,
     'passed': passed,
+    'status': status.name,
     if (unit.isNotEmpty) 'unit': unit,
     if (stratum.isNotEmpty) 'stratum': stratum,
     if (note.isNotEmpty) 'note': note,
@@ -907,6 +935,9 @@ class StudyBenchmarkReport {
     required this.splitAudit,
     required this.timings,
     required this.reproducibleCommand,
+    this.manifestSchemaVersion,
+    this.caseSplits = const {},
+    this.referenceOutputs = const {},
   });
 
   final BenchmarkProvenance provenance;
@@ -917,6 +948,9 @@ class StudyBenchmarkReport {
   final SplitHygieneAudit? splitAudit;
   final List<BenchmarkTimingEntry> timings;
   final String reproducibleCommand;
+  final int? manifestSchemaVersion;
+  final Map<String, List<String>> caseSplits;
+  final Map<String, Map<String, Object?>> referenceOutputs;
 
   int get totalAssertions => assertions.length;
   int get passedAssertions => assertions.where((a) => a.passed).length;
@@ -938,13 +972,16 @@ class StudyBenchmarkReport {
     'failed': failedAssertions,
     'total': totalAssertions,
     'reproducible_command': reproducibleCommand,
+    if (manifestSchemaVersion != null) 'manifest_schema_version': manifestSchemaVersion,
+    if (caseSplits.isNotEmpty) 'case_splits': caseSplits,
+    if (referenceOutputs.isNotEmpty) 'reference_outputs': referenceOutputs,
     'failures': [for (final f in failures) f.toJson()],
   });
 
   /// Formula-safe RFC-4180 CSV of all expected-vs-observed assertions.
   String toCsv() {
     final out = StringBuffer(
-      'case_id,category,reference_tool,metric,expected,observed,delta,tolerance,passed,stratum,note\n',
+      'case_id,category,reference_tool,metric,expected,observed,delta,tolerance,passed,stratum,note,status\n',
     );
     for (final a in assertions) {
       out.writeln(
@@ -960,6 +997,7 @@ class StudyBenchmarkReport {
           a.passed.toString(),
           a.stratum,
           a.note,
+          a.status.name,
         ].map(_csvCell).join(','),
       );
     }
@@ -995,7 +1033,7 @@ class StudyBenchmarkReport {
       b.writeln(
         '| `${a.caseId}` | ${a.referenceTool} | `${a.metric}` | '
         '${_round4(a.expected)} | ${_round4(a.observed)} | ${_round4(a.delta)} | '
-        '${a.passed ? 'PASS' : 'FAIL'} |',
+        '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.status.name} |',
       );
     }
     if (reuseReport != null) {
@@ -1011,7 +1049,8 @@ class StudyBenchmarkReport {
           '(${(rr.recallCi.low * 100).toStringAsFixed(1)}–${(rr.recallCi.high * 100).toStringAsFixed(1)}%), '
           'F1=${(rr.baseReport.f1 * 100).toStringAsFixed(1)}%, '
           'MRR=${rr.baseReport.mrr.toStringAsFixed(3)}, '
-          'Mean Span IoU=${rr.meanSpanIou.toStringAsFixed(3)}',
+          'Mean Span IoU=${rr.meanSpanIou?.toStringAsFixed(3) ?? 'unavailable'} '
+          '(${rr.spanOverlapScored} scored spans)',
         )
         ..writeln(
           '- **Hard-negative FP rate:** ${rr.hardNegatives.triggeredCount}/'
@@ -1027,7 +1066,7 @@ class StudyBenchmarkReport {
           '${(s.recall * 100).toStringAsFixed(1)}% | '
           '${((s.recallAtK[5] ?? s.recall) * 100).toStringAsFixed(1)}% | '
           '${((s.recallAtK[10] ?? s.recall) * 100).toStringAsFixed(1)}% | '
-          '${s.meanSpanIou.toStringAsFixed(3)} | ${s.mrr.toStringAsFixed(3)} |',
+          '${s.meanSpanIou?.toStringAsFixed(3) ?? 'unavailable'} (${s.spanOverlapScored}) | ${s.mrr.toStringAsFixed(3)} |',
         );
       }
     }
@@ -1070,6 +1109,9 @@ class StudyBenchmarkReport {
 
   Map<String, Object?> toJson() => {
     'provenance': provenance.toJson(),
+    if (manifestSchemaVersion != null) 'manifest_schema_version': manifestSchemaVersion,
+    if (caseSplits.isNotEmpty) 'case_splits': caseSplits,
+    if (referenceOutputs.isNotEmpty) 'reference_outputs': referenceOutputs,
     'environment': environment.toJson(),
     'summary': {
       'all_passed': allPassed,
@@ -1125,8 +1167,22 @@ class StudyBenchmarkManifest {
     required this.queryChecks,
     required this.reuseCases,
     required this.splitRecords,
+    this.schemaVersion = 1,
+    this.packDigests = const {},
+    this.modelDigests = const {},
+    this.preprocessing = const [],
+    this.caseSplits = const {},
+    this.referenceOutputs = const {},
+    this.thresholds = const {},
   });
 
+  final int schemaVersion;
+  final Map<String, String> packDigests;
+  final Map<String, String> modelDigests;
+  final List<String> preprocessing;
+  final Map<String, List<String>> caseSplits;
+  final Map<String, Map<String, Object?>> referenceOutputs;
+  final Map<String, Object?> thresholds;
   final String suiteId;
   final String version;
   final BenchmarkEvidenceKind evidenceKind;
@@ -1140,17 +1196,33 @@ class StudyBenchmarkManifest {
   Set<String> get requiredPackIds => {
     for (final q in queryChecks) q.packId,
     for (final r in reuseCases) ...[r.sourceId, r.targetId],
+    if (schemaVersion == 2) for (final r in splitRecords) r.packId,
   };
 }
 
 /// Parses a versioned `STUDY-01` JSON benchmark manifest.
 StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
+  try {
+    return _parseStudyBenchmarkManifest(rawJson);
+  } on TypeError {
+    throw const FormatException('Invalid benchmark manifest field type');
+  }
+}
+
+StudyBenchmarkManifest _parseStudyBenchmarkManifest(String rawJson) {
   final decoded = jsonDecode(rawJson);
   if (decoded is! Map) throw const FormatException('Expected JSON object for benchmark manifest');
   final m = decoded.cast<String, Object?>();
+  final schemaVersion = m['schema_version'] ?? 1;
+  if (schemaVersion != 1 && schemaVersion != 2) {
+    throw const FormatException('Unsupported benchmark manifest schema_version');
+  }
   final suiteId = (m['suite_id'] as String?)?.trim() ?? 'custom-benchmark';
   final version = (m['version'] as String?)?.trim() ?? '1.0.0';
   final kindRaw = (m['evidence_kind'] as String?)?.trim() ?? 'syntheticRegression';
+  if (!const {'syntheticRegression', 'realEvaluation', 'real_evaluation'}.contains(kindRaw)) {
+    throw FormatException('Unsupported benchmark evidence_kind "$kindRaw"');
+  }
   final kind = kindRaw == 'realEvaluation' || kindRaw == 'real_evaluation'
       ? BenchmarkEvidenceKind.realEvaluation
       : BenchmarkEvidenceKind.syntheticRegression;
@@ -1163,8 +1235,11 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
 
   final queryChecks = <ManifestQueryCheck>[];
   for (final item in ((m['query_checks'] as List?) ?? const [])) {
-    if (item is! Map) continue;
+    if (item is! Map) throw const FormatException('Query checks must be objects');
     final qm = item.cast<String, Object?>();
+    if (schemaVersion == 2 && (qm['expected_hits'] is! int || (qm['expected_hits'] as int) < 0)) {
+      throw const FormatException('V2 query expected_hits must be a nonnegative integer');
+    }
     queryChecks.add(
       ManifestQueryCheck(
         caseId: (qm['case_id'] as String?)?.trim() ?? 'q_${queryChecks.length + 1}',
@@ -1180,8 +1255,11 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
 
   final reuseCases = <StratifiedReuseGoldPair>[];
   for (final item in ((m['reuse_cases'] as List?) ?? const [])) {
-    if (item is! Map) continue;
+    if (item is! Map) throw const FormatException('Reuse cases must be objects');
     final rm = item.cast<String, Object?>();
+    if (schemaVersion == 2 && rm['is_hard_negative'] is! bool) {
+      throw const FormatException('V2 reuse cases must explicitly declare is_hard_negative');
+    }
     reuseCases.add(
       StratifiedReuseGoldPair(
         caseId: (rm['case_id'] as String?)?.trim() ?? '',
@@ -1203,11 +1281,13 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
 
   final splitRecords = <BenchmarkSplitRecord>[];
   for (final item in ((m['split_records'] as List?) ?? const [])) {
-    if (item is! Map) continue;
+    if (item is! Map) throw const FormatException('Split records must be objects');
     final sm = item.cast<String, Object?>();
     splitRecords.add(
       BenchmarkSplitRecord(
         id: (sm['id'] as String?)?.trim() ?? 'r_${splitRecords.length + 1}',
+        packId: (sm['pack_id'] as String?)?.trim() ?? '',
+        passageRef: (sm['passage_ref'] as String?)?.trim() ?? '',
         split: (sm['split'] as String?)?.trim() ?? 'held_out',
         workId: (sm['work_id'] as String?)?.trim() ?? '',
         author: (sm['author'] as String?)?.trim() ?? '',
@@ -1223,6 +1303,19 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
   }
 
   return StudyBenchmarkManifest(
+    schemaVersion: schemaVersion as int,
+    packDigests: _manifestStringMap(m['pack_sha256'], 'pack_sha256'),
+    modelDigests: _manifestStringMap(m['model_sha256'], 'model_sha256'),
+    preprocessing: _manifestStrings(m['preprocessing'], 'preprocessing'),
+    caseSplits: {
+      for (final e in _manifestMap(m['case_splits'], 'case_splits').entries)
+        e.key: _manifestStrings(e.value, 'case_splits.${e.key}'),
+    },
+    referenceOutputs: {
+      for (final e in _manifestMap(m['reference_outputs'], 'reference_outputs').entries)
+        e.key: _manifestMap(e.value, 'reference_outputs.${e.key}'),
+    },
+    thresholds: _manifestMap(m['thresholds'], 'thresholds'),
     suiteId: suiteId,
     version: version,
     evidenceKind: kind,
@@ -1233,6 +1326,166 @@ StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
     reuseCases: reuseCases,
     splitRecords: splitRecords,
   );
+}
+
+Map<String, Object?> _manifestMap(Object? value, String field) {
+  if (value == null) return const {};
+  if (value is! Map<String, Object?>) throw FormatException('$field must be an object');
+  return value;
+}
+
+Map<String, String> _manifestStringMap(Object? value, String field) => {
+  for (final e in _manifestMap(value, field).entries)
+    e.key: e.value is String ? e.value as String : throw FormatException('$field values must be strings'),
+};
+
+List<String> _manifestStrings(Object? value, String field) {
+  if (value == null) return const [];
+  if (value is! List<Object?> || value.any((e) => e is! String)) {
+    throw FormatException('$field must be an array of strings');
+  }
+  return value.cast<String>();
+}
+
+/// Validate the entire evidence boundary before executing any scored v2 case.
+/// Installed pack checksums bind the corpus and metadata; actual passage text
+/// (not an unrelated manifest sample) feeds leakage detection.
+SplitHygieneAudit _validateManifestV2(
+  StudyBenchmarkManifest manifest,
+  Map<String, Pack> packs,
+) {
+  Never invalid(String why) => throw FormatException('Invalid benchmark evidence: $why');
+  bool heldOut(BenchmarkSplitRecord r) => const {'test', 'held_out'}.contains(r.split);
+  final sha = RegExp(r'^[a-f0-9]{64}$');
+  final real = manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation;
+  final required = manifest.requiredPackIds;
+  if (manifest.packDigests.keys.toSet().difference(required).isNotEmpty ||
+      required.difference(manifest.packDigests.keys.toSet()).isNotEmpty) {
+    invalid('pack_sha256 must pin every and only required pack ID');
+  }
+  for (final id in required) {
+    final pack = packs[id];
+    if (pack == null) invalid('missing pack "$id"');
+    final digest = manifest.packDigests[id]!;
+    if (!sha.hasMatch(digest) || digest != sha256Hex(pack.bytes)) {
+      invalid('pack digest mismatch for "$id"');
+    }
+    if (manifest.licences[id] != pack.info.licence.id) {
+      invalid('licence mismatch for "$id"');
+    }
+  }
+  if (manifest.modelDigests.values.any((d) => !sha.hasMatch(d))) {
+    invalid('model_sha256 must contain full lowercase SHA-256 digests');
+  }
+  if (manifest.preprocessing.isEmpty || manifest.preprocessing.any((p) => p.trim().isEmpty)) {
+    invalid('record preprocessing (including any reference-tool preprocessing)');
+  }
+  if (manifest.thresholds['reuse_min_tokens'] != 3 ||
+      manifest.thresholds['near_duplicate_jaccard'] != 0.70 ||
+      manifest.thresholds.length != 2) {
+    invalid('v2 requires the supported thresholds reuse_min_tokens=3 and near_duplicate_jaccard=0.70');
+  }
+
+  final byId = <String, BenchmarkSplitRecord>{};
+  final byPack = <String, List<BenchmarkSplitRecord>>{};
+  final refs = <(String, String)>{};
+  final titleToWork = <String, String>{};
+  for (final record in manifest.splitRecords) {
+    if (record.id.isEmpty || byId.containsKey(record.id) ||
+        !const {'train', 'dev', 'test', 'held_out'}.contains(record.split)) {
+      invalid('duplicate, empty, or invalid split record "${record.id}"');
+    }
+    if (!refs.add((record.packId, record.passageRef))) {
+      invalid('duplicate passage record ${record.packId}:${record.passageRef}');
+    }
+    final pack = packs[record.packId];
+    if (pack == null) invalid('missing split pack "${record.packId}"');
+    int? passage;
+    for (var i = 0; i < pack.passageCount; i++) {
+      if (pack.refs[i] == record.passageRef) {
+        passage = i;
+        break;
+      }
+    }
+    if (passage == null) invalid('missing passage ${record.packId}:${record.passageRef}');
+    final text = pack.passageText(passage);
+    if (record.sampleText != text || record.language != pack.info.language) {
+      invalid('split text or language mismatch for "${record.id}"');
+    }
+    if (record.workId.trim().isEmpty || record.author.trim().isEmpty ||
+        record.editionId.trim().isEmpty) {
+      invalid('missing work/author/edition identity for "${record.id}"');
+    }
+    if (real && (pack.info.author == null || pack.info.edition == null)) {
+      invalid('real evaluation requires author and edition metadata in "${record.packId}"');
+    }
+    if ((pack.info.author != null && record.author != pack.info.author) ||
+        (pack.info.edition != null && record.editionId != pack.info.edition)) {
+      invalid('author or edition metadata mismatch for "${record.id}"');
+    }
+    final title = pack.info.title.trim().toLowerCase();
+    final work = titleToWork.putIfAbsent(title, () => record.workId);
+    if (work != record.workId) invalid('inconsistent work identity for "$title"');
+    byId[record.id] = record;
+    byPack.putIfAbsent(record.packId, () => []).add(record);
+  }
+  for (final id in required) {
+    if ((byPack[id]?.length ?? 0) != packs[id]!.passageCount) {
+      invalid('split records must cover every passage in "$id"');
+    }
+    final records = byPack[id]!;
+    if (records.map((r) => r.workId).toSet().length != 1 ||
+        records.map((r) => r.split).toSet().length != 1) {
+      invalid('whole works must stay in one split: "$id"');
+    }
+  }
+
+  void checkCase(String id, Iterable<BenchmarkSplitRecord> expected, int expectedValue) {
+    final ids = manifest.caseSplits[id];
+    final wanted = expected.map((r) => r.id).toSet();
+    if (ids == null || ids.toSet().length != ids.length ||
+        ids.length != wanted.length || !ids.toSet().containsAll(wanted) || wanted.isEmpty) {
+      invalid('wrong or missing case_splits for "$id"');
+    }
+    for (final record in expected) {
+      if ((real && !heldOut(record)) || (record.excludedReason?.trim().isNotEmpty ?? false)) {
+        invalid('case "$id" uses a non-held-out or excluded record');
+      }
+    }
+    final output = manifest.referenceOutputs[id];
+    if (output == null || output['expected'] != expectedValue ||
+        output['tool'] is! String || (output['tool'] as String).trim().isEmpty ||
+        output['version'] is! String || (output['version'] as String).trim().isEmpty ||
+        output['receipt'] is! String || (output['receipt'] as String).trim().isEmpty) {
+      invalid('missing or inconsistent pinned reference output for "$id"');
+    }
+  }
+
+  for (final q in manifest.queryChecks) {
+    if (q.query.isEmpty || q.expectedHits < 0) invalid('invalid query "${q.caseId}"');
+    Query.parse(q.query).checkLayers(packs[q.packId]!);
+    checkCase(q.caseId, byPack[q.packId] ?? const [], q.expectedHits);
+  }
+  for (final c in manifest.reuseCases) {
+    if (c.caseId.isEmpty || c.sourceRef.isEmpty || c.targetRef.isEmpty) {
+      invalid('v2 reuse cases require an explicit case_id and both passage references');
+    }
+    final source = byPack[c.sourceId]!.where((r) => r.passageRef == c.sourceRef).toList();
+    final target = byPack[c.targetId]!.where((r) => r.passageRef == c.targetRef).toList();
+    if (source.length != 1 || target.length != 1) invalid('missing reuse passage for "${c.caseId}"');
+    checkCase(c.caseId, [...source, ...target], c.isHardNegative ? 0 : 1);
+  }
+  final count = manifest.queryChecks.length + manifest.reuseCases.length;
+  if (manifest.caseSplits.length != count || manifest.referenceOutputs.length != count) {
+    invalid('case_splits and reference_outputs must cover exactly the scored cases');
+  }
+  final audit = auditBenchmarkSplits(manifest.splitRecords);
+  if (real && (!audit.clean ||
+      !manifest.splitRecords.any(heldOut) ||
+      !manifest.splitRecords.any((r) => !heldOut(r) && r.excludedReason == null))) {
+    invalid('held-out split audit failed or development/held-out records are missing');
+  }
+  return audit;
 }
 
 // Quote the supplied path for a POSIX shell.
@@ -1247,7 +1500,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   BenchmarkEnvironment environment = const BenchmarkEnvironment(),
   String? manifestPath,
 }) {
-  if (manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation) {
+  if (manifest.schemaVersion == 1 && manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation) {
     throw const FormatException(
       'Independent evaluation is not yet supported: provenance and split verification are required.',
     );
@@ -1264,6 +1517,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
   if (caseIds.any((id) => id.isEmpty) || caseIds.toSet().length != caseIds.length) {
     throw const FormatException('Benchmark case IDs must be nonempty and unique');
   }
+  final verifiedAudit = manifest.schemaVersion == 2 ? _validateManifestV2(manifest, packsById) : null;
   final assertions = <BenchmarkAssertion>[];
   final missingPacks = manifest.requiredPackIds.where((id) => !packsById.containsKey(id)).toList();
 
@@ -1279,6 +1533,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
           expected: q.expectedHits.toDouble(),
           observed: -1.0,
           passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
           stratum: q.stratum,
           note: 'Missing required pack "${q.packId}"',
         ),
@@ -1300,6 +1555,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
           expected: q.expectedHits.toDouble(),
           observed: -1,
           passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
           stratum: q.stratum,
           note: 'Invalid query input: ${e.message}',
         ),
@@ -1368,6 +1624,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
           'pair_present',
           c.isHardNegative ? 0 : 1,
           valid ? (matched ? 1 : 0) : -1,
+          inputStatus: valid ? null : BenchmarkCaseStatus.invalidInput,
           absTolerance: 0,
           stratum: c.stratum,
           note:
@@ -1381,9 +1638,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     }
   }
 
-  final splitAudit = manifest.splitRecords.isEmpty
+  final splitAudit = verifiedAudit ?? (manifest.splitRecords.isEmpty
       ? null
-      : auditBenchmarkSplits(manifest.splitRecords);
+      : auditBenchmarkSplits(manifest.splitRecords));
   if (splitAudit != null) {
     assertions.add(
       BenchmarkAssertion.equal(
@@ -1406,9 +1663,11 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       version: manifest.version,
       evidenceKind: manifest.evidenceKind,
       corpusRevisions: corpusRevs,
-      modelRevisions: const {'engine': 'crispfolio-pure-dart'},
+      modelRevisions: {'engine': 'crispfolio-pure-dart', ...manifest.modelDigests},
       licences: manifest.licences,
-      preprocessing: const ['fold(pack.language)', 'UD token alignment'],
+      preprocessing: manifest.schemaVersion == 2
+          ? manifest.preprocessing
+          : const ['fold(pack.language)', 'UD token alignment'],
       seed: manifest.seed,
       thresholds: const {'reuse_min_tokens': 3, 'near_duplicate_jaccard': 0.70},
       exclusions: [
@@ -1428,6 +1687,9 @@ StudyBenchmarkReport runManifestStudyBenchmark(
     reuseReport: reuseReport,
     splitAudit: splitAudit,
     timings: const [],
+    manifestSchemaVersion: manifest.schemaVersion,
+    caseSplits: manifest.caseSplits,
+    referenceOutputs: manifest.referenceOutputs,
     reproducibleCommand:
         'folio study-benchmark --manifest=@'
         '${_quoteManifestPath(manifestPath ?? 'manifest.json')} --format=verify',
@@ -2105,7 +2367,7 @@ StudyBenchmarkReport runBuiltinStudyBenchmark({
         'Passim',
         'mean_span_iou',
         0.75,
-        reuseReport.meanSpanIou,
+        reuseReport.meanSpanIou ?? -1,
         stratum: 'verbatim+ocr',
       ),
     )

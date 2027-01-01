@@ -285,7 +285,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                                       ),
                                     ),
                                     Text(
-                                      '${a.metric}: expected ${a.expected.toStringAsFixed(3)} · '
+                                      '${a.status.name} · ${a.metric}: expected ${a.expected.toStringAsFixed(3)} · '
                                       'observed ${a.observed.toStringAsFixed(3)} '
                                       '(Δ ${a.delta.toStringAsFixed(3)})'
                                       '${a.note.isEmpty ? '' : ' — ${a.note}'}',
@@ -317,7 +317,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                         const SizedBox(height: 6),
                         Text(
                           'Recall@5: ${((rr.recallAtK[5] ?? 0.0) * 100).toStringAsFixed(1)}% · '
-                          'Mean Span IoU: ${rr.meanSpanIou.toStringAsFixed(3)} · '
+                          'Mean Span IoU: ${rr.meanSpanIou?.toStringAsFixed(3) ?? 'unavailable'} (${rr.spanOverlapScored}) · '
                           'MRR: ${rr.baseReport.mrr.toStringAsFixed(3)} · '
                           'Hard-negative FP: ${rr.hardNegatives.triggeredCount}/${rr.hardNegatives.totalNegatives}',
                           style: small,
@@ -327,7 +327,7 @@ class _BenchmarkPageState extends State<BenchmarkPage> {
                           Text(
                             '• ${s.stratum}: ${s.matchedCount}/${s.goldCount} '
                             '(Recall ${(s.recall * 100).toStringAsFixed(0)}%, '
-                            'Span IoU ${s.meanSpanIou.toStringAsFixed(2)}, '
+                            'Span IoU ${s.meanSpanIou?.toStringAsFixed(2) ?? 'unavailable'} (${s.spanOverlapScored}), '
                             'MRR ${s.mrr.toStringAsFixed(2)})',
                             style: small,
                           ),

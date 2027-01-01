@@ -230,4 +230,77 @@ void main() {
     expect(invalid.failures.single.note, contains('no "pos"'));
     expect(invalid.failures.single.observed, -1);
   });
+  test('STUDY-09 v2 pins complete evidence before real evaluation', () {
+    Pack fixture(String id, String author, String word) => Pack.open((
+      PackBuilder(PackInfo(
+        id: id, title: id, language: 'la', licence: Licence.parse('CC0-1.0'),
+        attribution: 'Fixture', source: 'fixture', author: author, edition: '$id edition',
+      ))..passage('1')..token(word, layers: {'pos': 'VERB'})
+    ).build());
+    final dev = fixture('dev', 'Author D', 'amat');
+    final test = fixture('test', 'Author T', 'legit');
+    final packs = {'dev': dev, 'test': test};
+    final doc = <String, Object?>{
+      'schema_version': 2,
+      'suite_id': 'pinned-fixture',
+      'version': '2.0.0',
+      'evidence_kind': 'realEvaluation',
+      'pack_sha256': {for (final p in packs.values) p.info.id: sha256Hex(p.bytes)},
+      'licences': {for (final p in packs.values) p.info.id: p.info.licence.id},
+      'preprocessing': ['Fixture uses basic token rows only'],
+      'thresholds': {'reuse_min_tokens': 3, 'near_duplicate_jaccard': 0.70},
+      'query_checks': [
+        {'case_id': 'verbs', 'pack_id': 'test', 'query': '[pos="VERB"]', 'expected_hits': 1},
+      ],
+      'case_splits': {'verbs': ['test:1']},
+      'reference_outputs': {
+        'verbs': {'tool': 'Hand annotation', 'version': 'fixture-1', 'receipt': 'fixture',
+          'expected': 1},
+      },
+      'split_records': [
+        for (final p in packs.values)
+          {'id': '${p.info.id}:1', 'split': p.info.id, 'pack_id': p.info.id, 'passage_ref': '1',
+            'work_id': p.info.id, 'author': p.info.author, 'edition_id': p.info.edition,
+            'language': 'la', 'sample_text': p.passageText(0)},
+      ],
+    };
+    StudyBenchmarkReport run(Map<String, Object?> m, {Map<String, Pack>? installed}) =>
+        runManifestStudyBenchmark(parseStudyBenchmarkManifest(jsonEncode(m)), installed ?? packs);
+    final valid = run(doc);
+    expect(valid.allPassed, isTrue);
+    expect(valid.provenance.evidenceKind, BenchmarkEvidenceKind.realEvaluation);
+    expect(valid.toJson()['manifest_schema_version'], 2);
+    expect(valid.toJson()['case_splits'], doc['case_splits']);
+    expect(valid.provenance.corpusRevisions['test'], sha256Hex(test.bytes));
+    expect(() => run(doc, installed: {'dev': dev, 'test': fixture('test', 'Author T', 'scribit')}),
+        throwsFormatException);
+    expect(() => run({...doc, 'case_splits': {'verbs': ['dev:1']}}), throwsFormatException);
+    expect(() => run({...doc, 'licences': {'dev': 'CC0-1.0', 'test': 'CC-BY-4.0'}}),
+        throwsFormatException);
+    final records = (doc['split_records'] as List<Object?>).cast<Map<String, Object?>>();
+    expect(() => run({...doc, 'split_records': [records.first, {...records.last, 'sample_text': 'invented'}]}),
+        throwsFormatException);
+    expect(() => run({...doc, 'reference_outputs': {}}), throwsFormatException);
+  });
+
+  test('STUDY-11 stratified overlap includes disjoint spans and excludes missing offsets', () {
+    ReuseMatch match(String ref, int start) => ReuseMatch(
+      sourceId: 's', targetId: 't', sourceStart: start, sourceEnd: start + 2,
+      targetStart: start, targetEnd: start + 2, sourceRef: ref, targetRef: ref,
+      sourceText: '', targetText: '', score: 1, identity: 1, tier: 'verbatim', alignedTokens: 2,
+    );
+    final report = evaluateStratifiedReuse(
+      [match('1', 0), match('2', 4), match('3', 0)],
+      [
+        for (final ref in ['1', '2'])
+          StratifiedReuseGoldPair(sourceId: 's', sourceRef: ref, targetId: 't', targetRef: ref,
+            stratum: 'verbatim', sourceStart: 0, sourceEnd: 2, targetStart: 0, targetEnd: 2),
+        const StratifiedReuseGoldPair(sourceId: 's', sourceRef: '3', targetId: 't', targetRef: '3',
+          stratum: 'verbatim'),
+      ],
+      directed: true,
+    );
+    expect(report.meanSpanIou, 0.5);
+    expect(report.spanOverlapScored, 2);
+  });
 }

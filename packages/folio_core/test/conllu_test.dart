@@ -249,4 +249,36 @@ void main() {
       expect(packDiff.las, report.las);
     },
   );
+  test('STUDY-10 raw alignment reports tokenization apart from tag accuracy', () {
+    const gold = '1\tNew\tnew\tADJ\t_\t_\t2\tamod\t_\t_\n'
+        '2\tYork\tyork\tPROPN\t_\t_\t3\tnsubj\t_\t_\n'
+        '3\tshines\tshine\tVERB\t_\t_\t0\troot\t_\t_\n';
+    const predicted = '1\tNewYork\tyork\tPROPN\t_\t_\t2\tnsubj\t_\t_\n'
+        '2\tshines\tshine\tVERB\t_\t_\t0\troot\t_\t_\n';
+    final report = evaluateConllu(predicted, gold, rawText: true);
+    expect(report.textMatches, isTrue);
+    expect(report.evaluatedTokens, 1);
+    expect(report.uposScored, 1);
+    expect(report.uposAccuracy, 1);
+    expect((report.toJson()['alignment'] as Map)['tokenization_f1_pct'], 40.0);
+    final different = evaluateConllu(predicted.replaceFirst('NewYork', 'OldYork'), gold, rawText: true);
+    expect(different.textMatches, isFalse);
+    expect((different.toJson()['metrics_pct'] as Map)['upos'], isNull);
+  });
+
+  test('STUDY-10 missing HEAD is not root and morphology scores feature pairs', () {
+    const gold = '1\tverbum\tverbum\tNOUN\t_\tNumber=Sing\t0\troot\t_\t_\n';
+    const prediction = '1\tverbum\t_\tNOUN\t_\tCase=Nom|Number=Sing\t_\troot\t_\t_\n';
+    final report = evaluateConllu(prediction, gold);
+    expect(report.syntaxScored, 1);
+    expect(report.lasScored, 1);
+    expect(report.uas, 0);
+    expect(report.las, 0);
+    expect(report.lemmaAccuracy, 0);
+    expect(report.morphGoldFeatures, 1);
+    expect(report.morphPredictedFeatures, 2);
+    expect(report.morphF1, closeTo(2 / 3, 1e-9));
+    expect((report.toJson()['metrics_pct'] as Map)['xpos'], isNull);
+  });
+
 }
