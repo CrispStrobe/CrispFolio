@@ -1401,6 +1401,7 @@ void main() {
       'doc': {'text': 'gnt'},
       'overlays': {'text': 'gnt'},
       'apparatus': {'text': 'apparatus'},
+      'matrix': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -3089,6 +3090,35 @@ void main() {
     expect(cmd.show(matRes), contains('ethics-de'));
     final matText = await cmd.run(lib, {'text': 'scope:lang:de', 'matrix': 'yes'});
     expect(cmd.show(matText), contains('Concept matrix: 1 edition(s)'));
+
+    // Cross-language conceptual similarity ranking (--similar=yes --format=tsv).
+    final simRes = await cmd.run(lib, {
+      'text': 'ethics-fa,ethics-de',
+      'similar': 'yes',
+      'format': 'tsv',
+    });
+    expect(simRes['similarity'], isA<List<Object?>>());
+    expect(
+      cmd.show(simRes),
+      startsWith('first_edition\tfirst_language\tsecond_edition\tsecond_language\t'),
+    );
+    expect(cmd.show(simRes), contains('ethics-fa\tfa\tethics-de\tde\t'));
+
+    // SCH-08: folio historical-dict --format=tsv exports filtered dictionaries and resolved citations.
+    final hdTsvCmd = commands.firstWhere((c) => c.name == 'historical-dict');
+    final hdDicts = await hdTsvCmd.run(lib, {
+      'language': 'la',
+      'target_language': 'de',
+      'format': 'tsv',
+    });
+    expect(hdTsvCmd.show(hdDicts), startsWith('id\ttitle\tauthor\tyear\t'));
+    expect(hdTsvCmd.show(hdDicts), contains('ingerslev-la-de\t'));
+    final hdTsvCites = await hdTsvCmd.run(lib, {
+      'citations': 'Arist. Metaph. 1028a; BSB II.1.14',
+      'format': 'tsv',
+    });
+    expect(hdTsvCmd.show(hdTsvCites), startsWith('work\tref\tresolved_work_id\t'));
+    expect(hdTsvCmd.show(hdTsvCites), contains('work:aristotle/metaphysics'));
 
     // SCH-09: folio apparatus / critical_apparatus extracts, filters, exports, and computes witness agreement.
     final appCmd = commands.firstWhere((c) => c.name == 'apparatus');

@@ -975,6 +975,11 @@ final List<Command> _studyCommands = [
         fallback: 'no',
       ),
       Param(
+        'similar',
+        'yes: rank edition pairs by cross-language conceptual cosine similarity across text (all, comma-separated IDs, or scope:...)',
+        fallback: 'no',
+      ),
+      Param(
         'format',
         'Output format: text (default), tsv, csv, json, graphml, dot, or anki (flashcards; pass language=src,tgt e.g. grc,ar)',
         fallback: 'text',
@@ -987,6 +992,19 @@ final List<Command> _studyCommands = [
       if (r['json'] case final String rawJson) return rawJson.trimRight();
       if (r['graphml'] case final String gml) return gml.trimRight();
       if (r['dot'] case final String dot) return dot.trimRight();
+      if (r['similarity'] case final List<Object?> rawPairs) {
+        final pairs = rawPairs.cast<Map<Object?, Object?>>();
+        if (pairs.isEmpty) {
+          return 'Need at least two editions with detected concepts to compute similarity.';
+        }
+        return [
+          'Cross-language conceptual similarity (${pairs.length} edition pair(s)):',
+          for (final p in pairs.take(15))
+            '  ${p['firstEditionId']} (${p['firstLanguage']}) ↔ ${p['secondEditionId']} (${p['secondLanguage']}): '
+                '${(((p['cosineSimilarity'] as num) * 100)).toStringAsFixed(1)}% cosine '
+                '(${p['sharedConceptCount']} shared: ${(p['topSharedLabels'] as List).join(', ')})',
+        ].join('\n');
+      }
       if (r['matrix'] case final Map<Object?, Object?> mat) {
         final cids = (mat['conceptIds'] as List? ?? const []).cast<String>();
         final rows = (mat['rows'] as List? ?? const []).cast<Map<Object?, Object?>>();
@@ -1407,9 +1425,12 @@ final List<Command> _studyCommands = [
         'Optional dictionary article prose to extract inline primary-source citations and resolve SCH-04 work IDs',
       ),
       Param('limit', 'Maximum entries to return', type: 'integer', fallback: 20),
+      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
     ],
     _historicalDict,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['json'] case final String rawJson) return rawJson.trimRight();
       final entries = _list(r, 'entries');
       final dicts = _list(r, 'dictionaries');
       final extracted = _list(r, 'extractedCitations');
@@ -1930,12 +1951,14 @@ Future<Json> _terms(Library library, Json a) async {
   final progressionFlag = (a['progression'] as String? ?? '').trim().toLowerCase();
   final bins = ((a['bins'] as num?)?.toInt() ?? 8).clamp(2, 20);
   final matrixFlag = (a['matrix'] as String? ?? '').trim().toLowerCase();
+  final similarFlag = (a['similar'] as String? ?? '').trim().toLowerCase();
+  final wantsSimilar = similarFlag == 'yes' || similarFlag == 'true' || similarFlag == '1';
   final perThousandFlag = (a['per_thousand'] as String? ?? '').trim().toLowerCase();
   final perThousand =
       perThousandFlag == 'yes' || perThousandFlag == 'true' || perThousandFlag == '1';
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
 
-  if (matrixFlag == 'yes' || matrixFlag == 'true' || matrixFlag == '1') {
+  if (wantsSimilar || matrixFlag == 'yes' || matrixFlag == 'true' || matrixFlag == '1') {
     final spec = textId.isEmpty ? 'all' : textId;
     ResolvedSearchScope? matScope;
     final List<String> matIds;
@@ -1959,6 +1982,20 @@ Future<Json> _terms(Library library, Json a) async {
     }
     final opened = <Pack>[for (final id in matIds) await library.open(id)];
     final matrix = concordance.conceptMatrix(opened, domain: domain.isEmpty ? null : domain);
+    if (wantsSimilar) {
+      final pairs = compareConceptMatrixRows(matrix);
+      final payload = <String, Object?>{
+        if (matScope != null) 'scope': matScope.toJson(),
+        'editionCount': matrix.rows.length,
+        'conceptCount': matrix.conceptIds.length,
+        'similarity': [for (final p in pairs) p.toJson()],
+      };
+      return {
+        ...payload,
+        if (format == 'tsv') 'tsv': exportConceptSimilarityTsv(pairs),
+        if (format == 'json') 'json': const JsonEncoder.withIndent('  ').convert(payload),
+      };
+    }
     return {
       if (matScope != null) 'scope': matScope.toJson(),
       'perThousand': perThousand,
@@ -2689,6 +2726,7 @@ Future<Json> _historicalDict(Library library, Json a) async {
   final targetLang = (a['target_language'] as String? ?? '').trim();
   final citationsProse = (a['citations'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
   final entries = <Json>[];
   if (textId.isNotEmpty) {
     final pack = await library.open(textId);
@@ -2708,8 +2746,9 @@ Future<Json> _historicalDict(Library library, Json a) async {
       }
     }
   }
+  final parsedCitations = extractInlineDictionaryCitations(citationsProse);
   final extractedCitations = <Json>[
-    for (final c in extractInlineDictionaryCitations(citationsProse))
+    for (final c in parsedCitations)
       {...c.toJson(), if (resolveCitationWorkId(c) case final String wid) 'canonicalWorkId': wid},
   ];
   final filteredDicts = lookupHistoricalDictionaries(
@@ -2717,19 +2756,24 @@ Future<Json> _historicalDict(Library library, Json a) async {
     sourceLanguage: sourceLang,
     targetLanguage: targetLang,
   );
-  final dicts = [
-    for (final d
-        in filteredDicts.isNotEmpty || sourceLang.isNotEmpty || targetLang.isNotEmpty
-            ? filteredDicts
-            : historicalDictionaryRegister)
-      d.toJson(),
-  ];
-  return {
+  final activeDicts = filteredDicts.isNotEmpty || sourceLang.isNotEmpty || targetLang.isNotEmpty
+      ? filteredDicts
+      : historicalDictionaryRegister;
+  final dicts = [for (final d in activeDicts) d.toJson()];
+  final payload = <String, Object?>{
     if (query.isNotEmpty) 'query': query,
     if (extractedCitations.isNotEmpty) 'extractedCitations': extractedCitations,
     'entries': entries,
     'dictionaries': dicts,
   };
+  if (format == 'tsv') {
+    payload['tsv'] = citationsProse.isNotEmpty
+        ? exportResolvedCitationsTsv(parsedCitations)
+        : exportHistoricalDictionariesTsv(activeDicts);
+  } else if (format == 'json') {
+    payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
+  }
+  return payload;
 }
 
 Future<Json> _topics(Library library, Json a) async {
