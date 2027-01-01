@@ -79,6 +79,69 @@ List<Json> distinctArabicForms(Iterable<Json> readings) {
   ];
 }
 
+/// Independent of ChainBank. A single spelling can have several roots or
+/// point to several paradigms. These are candidates, never a contextual parse.
+typedef ArabicVerbCandidate = ({
+  String root,
+  String lemma,
+  List<String> past,
+  List<String> present,
+  List<String> imperative,
+  String evidence,
+});
+
+List<String> _singularForms(Map<String, String> cells, String slot) {
+  final values = cells[slot]?.split('|').first;
+  return values == null || values.isEmpty ? const [] : values.split('، ');
+}
+
+// Lazily index just three principal cells per verb, retaining the original
+// keys. Yield while building on web and share one build across lookups.
+final _verbParents = _indexPrincipalVerbs();
+
+Future<Map<String, Set<String>>> _indexPrincipalVerbs() async {
+  final result = <String, Set<String>>{};
+  var count = 0;
+  for (final entry in _arabicParadigms.entries) {
+    if (!entry.key.endsWith('|verb')) continue;
+    for (final slot in const ['p3m', 'i3m', 'c2m']) {
+      for (final form in _singularForms(entry.value, slot)) {
+        (result[compactLexicalFold('ar', form)] ??= {}).add(entry.key);
+      }
+    }
+    if (++count % 250 == 0) await Future<void>.delayed(Duration.zero);
+  }
+  return result;
+}
+
+Future<List<ArabicVerbCandidate>> arabicVerbCandidates(String word, {bool exact = false}) async {
+  if (!isArabicWord(word) || RegExp(r'\s').hasMatch(word)) return const [];
+  final query = compose(word);
+  final keys = (await _verbParents)[compactLexicalFold('ar', query)];
+  if (keys == null) return const [];
+  final matches = <ArabicVerbCandidate>[], partial = <ArabicVerbCandidate>[];
+  for (final key in keys) {
+    final parts = key.split('|');
+    final cells = _arabicParadigms[key]!;
+    final past = _singularForms(cells, 'p3m');
+    final present = _singularForms(cells, 'i3m');
+    final imperative = _singularForms(cells, 'c2m');
+    final forms = [...past, ...present, ...imperative].map(compose).toList();
+    final full = forms.contains(query);
+    if (!full && (exact || !forms.any((f) => compatibleArabicReading(query, f)))) continue;
+    final reference = arabicReference(parts[0], parts[1], 'verb')!;
+    (full ? matches : partial).add((
+      root: parts[0],
+      lemma: parts[1],
+      past: past,
+      present: present,
+      imperative: imperative,
+      evidence: reference.evidence,
+    ));
+  }
+  return [...matches, ...partial];
+}
+
 /// Rows contain singular, dual and plural in order. An empty string represents
 /// a cell for which the source provides no matching form (e.g. first dual).
 typedef ArabicReferenceTable = ({String title, Map<String, List<String>> rows});

@@ -6,6 +6,7 @@ import '../data/arabic_study.dart';
 import '../data/catalogue_cache.dart';
 import '../data/shelf.dart';
 import '../pages/reader_page.dart' show openReader;
+import '../theme.dart' show readingStyle;
 import '../words/words.dart';
 import 'common.dart';
 import 'offers.dart' show OfferTile;
@@ -185,7 +186,15 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
                   ),
                 ],
               ),
-            ] else if (study.loaded)
+            ],
+            if (root == null)
+              _BundledVerbs(
+                widget.word,
+                _exact,
+                !roots,
+                key: ValueKey((widget.word, _exact, roots)),
+              ),
+            if (study.loaded && !study.available)
               Text(tr('Download ChainBank for roots and verb forms.')),
             // Keep the first occurrence next to the morphology. WordNet
             // has independent senses, sometimes dozens for one spelling.
@@ -205,6 +214,66 @@ class _ArabicDictionaryState extends State<ArabicDictionary> {
       },
     );
   }
+}
+
+class _BundledVerbs extends StatefulWidget {
+  const _BundledVerbs(this.word, this.exact, this.expand, {super.key});
+  final String word;
+  final bool exact, expand;
+
+  @override
+  State<_BundledVerbs> createState() => _BundledVerbsState();
+}
+
+class _BundledVerbsState extends State<_BundledVerbs> {
+  late final _results = arabicVerbCandidates(widget.word, exact: widget.exact);
+
+  @override
+  Widget build(BuildContext context) => FutureBuilder(
+    future: _results,
+    builder: (context, snapshot) {
+      if (snapshot.hasError) return Message(explain(snapshot.error!));
+      final hits = snapshot.data;
+      if (hits == null || hits.isEmpty) return const SizedBox.shrink();
+      return ExpansionTile(
+        initiallyExpanded: widget.expand,
+        tilePadding: EdgeInsets.zero,
+        title: Text(tr('Possible lemma (CAMeL Morph)')),
+        subtitle: Text(
+          hits.map((h) => h.lemma).join('، '),
+          textDirection: TextDirection.rtl,
+          style: readingStyle(context, 'ar', 17, typed: true),
+        ),
+        expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          for (final hit in hits) ...[
+            Wrap(
+              spacing: 12,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                SelectableText(hit.lemma, style: readingStyle(context, 'ar', 18, typed: true)),
+                Text(tr('Root · {0}', [hit.root])),
+              ],
+            ),
+            Wrap(
+              spacing: 16,
+              children: [
+                if (hit.past.isNotEmpty) _Form(tr('Past'), hit.past),
+                if (hit.present.isNotEmpty) _Form(tr('Present'), hit.present),
+                if (hit.imperative.isNotEmpty) _Form(tr('Imperative'), hit.imperative),
+              ],
+            ),
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              title: Text(tr('Source evidence'), style: Theme.of(context).textTheme.labelMedium),
+              children: [SelectableText(hit.evidence)],
+            ),
+          ],
+          const Credit('CAMeL Morph MSA 1.0 © 2024 New York University Abu Dhabi · CC BY 4.0'),
+        ],
+      );
+    },
+  );
 }
 
 class _SourceResults extends StatefulWidget {
@@ -443,7 +512,7 @@ class _Form extends StatelessWidget {
       SelectableText(
         forms.isEmpty ? '—' : forms.join('، '),
         textDirection: TextDirection.rtl,
-        style: Theme.of(context).textTheme.titleLarge,
+        style: readingStyle(context, 'ar', 17, typed: true),
       ),
     ],
   );
