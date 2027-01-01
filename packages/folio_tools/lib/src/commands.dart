@@ -30,6 +30,7 @@ import 'aids.dart';
 import 'analysis.dart';
 import 'columns.dart';
 import 'compact_lexical_assets.dart';
+import 'corpus_doc.dart';
 import 'corrections.dart';
 import 'crisp_nlp.dart' show editionWordSpans;
 import 'lemmas.dart';
@@ -38,11 +39,19 @@ import 'library.dart';
 import 'link_models.dart';
 import 'machine.dart';
 import 'marks.dart';
-import 'mcp.dart' show currentCancellationToken, isRequestCancelled, reportProgress;
+import 'mcp.dart'
+    show
+        currentCancellationToken,
+        isMcpPrivateHistoryAllowed,
+        isMcpRequest,
+        isMcpStoreMode,
+        isRequestCancelled,
+        reportProgress;
 import 'meaning.dart';
 import 'models.dart';
 import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
+import 'services.dart';
 import 'translation.dart';
 import 'whole_texts.dart';
 
@@ -64,6 +73,7 @@ part 'commands/text_commands.dart';
 part 'commands/study_commands.dart';
 part 'commands/learning_commands.dart';
 part 'commands/dh_commands.dart';
+part 'commands/graph_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -194,6 +204,7 @@ final List<Command> commands = [
   ..._inspectionCommands,
   ..._learningCommands,
   ..._dhCommands,
+  ..._graphCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

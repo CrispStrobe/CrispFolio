@@ -1197,6 +1197,19 @@ const frenchMessages = {
       'Textes électroniques hébreux sous licence non commerciale ou partage à l’identique',
   'Judaica witness language mismatch': 'Incohérence de langue du témoin judaïque',
   'Unverified mixed Hebrew/Aramaic edition': 'Édition mixte hébreu-araméen non vérifiée',
+  'Text-Fabric corpus (.tf directory or ZIP)': 'Corpus Text-Fabric (dossier .tf ou ZIP)',
+  'Text-Fabric corpus (.tf ZIP archive)': 'Corpus Text-Fabric (archive ZIP .tf)',
+  'Empty .tf file "{0}"': 'Fichier .tf vide « {0} »',
+  'Expected @node, @edge or @config in "{0}", found "{1}"':
+      '@node, @edge ou @config attendu dans « {0} », trouvé « {1} »',
+  'Text-Fabric corpus requires otype.tf (@node)': 'Un corpus Text-Fabric requiert otype.tf (@node)',
+  'Text-Fabric corpus requires oslots.tf (@edge)':
+      'Un corpus Text-Fabric requiert oslots.tf (@edge)',
+  'otype.tf does not define node 1 (slotType)': 'otype.tf ne définit pas le nœud 1 (slotType)',
+  'Text-Fabric corpus has zero slots': 'Le corpus Text-Fabric ne contient aucun emplacement',
+  'LLM response did not contain a JSON object':
+      'La réponse du modèle de langue ne contenait pas d’objet JSON',
+  'Expected JSON object from LLM': 'Objet JSON attendu du modèle de langue',
 };
 
 /// The terms of grammar that `folio_core` puts together, in French.

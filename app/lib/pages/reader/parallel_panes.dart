@@ -98,9 +98,44 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
   ];
   final _jumps = [0, 0];
   final _paneKeys = [GlobalKey<_ParallelPaneState>(), GlobalKey<_ParallelPaneState>()];
-  bool _locked = false, _continuous = false, _estimated = false;
+  bool _locked = false, _tempIndependent = false, _continuous = false, _estimated = false;
   int _driver = 0;
   String? _notice;
+
+  bool get _syncActive => _locked && !_tempIndependent;
+
+  void _setLocked(bool value) {
+    setState(() {
+      _locked = value;
+      if (!value) _tempIndependent = false;
+      _notice = null;
+      if (_syncActive) {
+        _follow(_driver);
+        _paneKeys[_driver].currentState?.reportNow();
+      } else {
+        _paneKeys[1 - _driver].currentState?.cancelFollow();
+      }
+    });
+  }
+
+  void _setTempIndependent(bool value) {
+    if (!_locked) return;
+    setState(() {
+      _tempIndependent = value;
+      if (value) {
+        _notice = null;
+        _paneKeys[1 - _driver].currentState?.cancelFollow();
+      } else {
+        _follow(_driver);
+        _paneKeys[_driver].currentState?.reportNow();
+      }
+    });
+  }
+
+  static const _parallelShortcuts = <ShortcutActivator, Intent>{
+    SingleActivator(LogicalKeyboardKey.keyL, alt: true): _ToggleParallelSyncIntent(),
+    SingleActivator(LogicalKeyboardKey.keyP, alt: true): _ToggleTempIndependentIntent(),
+  };
 
   void _jump(int side, int passage, int? token) {
     _positions[side] = passage;
@@ -150,12 +185,12 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
   }
 
   void _observed(int side, int passage, int? token) {
-    if (!mounted || (_locked && _driver != side)) return;
+    if (!mounted || (_syncActive && _driver != side)) return;
     if (_positions[side] == passage && _tokens[side] == token) return;
     setState(() {
       _positions[side] = passage;
       _tokens[side] = token;
-      if (_locked) _follow(side);
+      if (_syncActive) _follow(side);
     });
   }
 
@@ -212,140 +247,185 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
   }
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    appBar: AppBar(
-      title: Text(tr('Independent parallel panes')),
-      actions: [
-        PopupMenuButton<String>(
-          tooltip: tr('Save or share both panes'),
-          icon: const Icon(Icons.bookmark_add_outlined),
-          onSelected: (action) => unawaited(_saveOrShare(action)),
-          itemBuilder: (_) => [
-            PopupMenuItem(value: 'save', child: Text(tr('Save session'))),
-            if (_savedPair() != null)
-              PopupMenuItem(value: 'update', child: Text(tr('Update active session'))),
-            PopupMenuItem(value: 'copy', child: Text(tr('Copy link'))),
-          ],
+  Widget build(BuildContext context) => Shortcuts(
+    shortcuts: _parallelShortcuts,
+    child: Actions(
+      actions: {
+        _ToggleParallelSyncIntent: CallbackAction<_ToggleParallelSyncIntent>(
+          onInvoke: (_) {
+            _setLocked(!_locked);
+            return null;
+          },
         ),
-        IconButton(
-          tooltip: tr('Bilingual concordance'),
-          icon: const Icon(Icons.search),
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute<void>(
-              builder: (_) =>
-                  _BilingualConcordancePage(source: widget.source, target: widget.target),
-            ),
-          ),
+        _ToggleTempIndependentIntent: CallbackAction<_ToggleTempIndependentIntent>(
+          onInvoke: (_) {
+            _setTempIndependent(!_tempIndependent);
+            return null;
+          },
         ),
-      ],
-    ),
-    body: SafeArea(
-      child: Column(
-        children: [
-          Row(
-            children: [
-              Expanded(
-                child: SwitchListTile(
-                  dense: true,
-                  title: Text(
-                    _continuous
-                        ? tr('Follow visible words while scrolling')
-                        : tr('Synchronize after scrolling'),
+      },
+      child: Focus(
+        autofocus: true,
+        skipTraversal: true,
+        child: Scaffold(
+          appBar: AppBar(
+            title: Text(tr('Independent parallel panes')),
+            actions: [
+              PopupMenuButton<String>(
+                tooltip: tr('Save or share both panes'),
+                icon: const Icon(Icons.bookmark_add_outlined),
+                onSelected: (action) => unawaited(_saveOrShare(action)),
+                itemBuilder: (_) => [
+                  PopupMenuItem(value: 'save', child: Text(tr('Save session'))),
+                  if (_savedPair() != null)
+                    PopupMenuItem(value: 'update', child: Text(tr('Update active session'))),
+                  PopupMenuItem(value: 'copy', child: Text(tr('Copy link'))),
+                ],
+              ),
+              IconButton(
+                tooltip: tr('Bilingual concordance'),
+                icon: const Icon(Icons.search),
+                onPressed: () => Navigator.push(
+                  context,
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        _BilingualConcordancePage(source: widget.source, target: widget.target),
                   ),
-                  subtitle: Text(_notice ?? tr('Each pane can scroll independently.')),
-                  value: _locked,
-                  onChanged: (value) => setState(() {
-                    _locked = value;
-                    _notice = null;
-                    if (value) {
-                      _follow(_driver);
-                      _paneKeys[_driver].currentState?.reportNow();
-                    } else {
-                      _paneKeys[1 - _driver].currentState?.cancelFollow();
-                    }
-                  }),
                 ),
               ),
-              if (_locked)
-                PopupMenuButton<String>(
-                  tooltip: tr('Scroll options'),
-                  icon: const Icon(Icons.tune),
-                  onSelected: (choice) => setState(() {
-                    if (choice == 'estimated') {
-                      _estimated = !_estimated;
-                    } else {
-                      _continuous = choice == 'continuous';
-                    }
-                    _follow(_driver);
-                    _paneKeys[_driver].currentState?.reportNow();
-                  }),
-                  itemBuilder: (_) => [
-                    CheckedPopupMenuItem(
-                      value: 'settled',
-                      checked: !_continuous,
-                      child: Text(tr('Synchronize after scrolling')),
-                    ),
-                    CheckedPopupMenuItem(
-                      value: 'continuous',
-                      checked: _continuous,
-                      child: Text(tr('Follow visible words while scrolling')),
-                    ),
-                    const PopupMenuDivider(),
-                    CheckedPopupMenuItem(
-                      value: 'estimated',
-                      checked: _estimated,
-                      child: Text(tr('Allow estimated paragraph alignment')),
-                    ),
-                  ],
-                ),
             ],
           ),
-          Expanded(
-            child: LayoutBuilder(
-              builder: (context, constraints) {
-                final panes = [
-                  for (var i = 0; i < 2; i++)
+          body: SafeArea(
+            child: Column(
+              children: [
+                Row(
+                  children: [
                     Expanded(
-                      child: _ParallelPane(
-                        key: _paneKeys[i],
-                        pack: _packs[i],
-                        anchor: _anchors[i],
-                        passage: _positions[i],
-                        token: _tokens[i],
-                        jump: _jumps[i],
-                        continuous: _locked && _continuous,
-                        onDrive: () {
-                          if (_driver != i && _locked) {
-                            _paneKeys[_driver].currentState?.cancelFollow();
-                          }
-                          _driver = i;
-                        },
-                        onObserved: (passage, token) => _observed(i, passage, token),
-                        onJump: (passage) => setState(() {
-                          _driver = i;
-                          final pack = _packs[i];
-                          _jump(
-                            i,
-                            passage,
-                            pack.start(passage) < pack.end(passage) ? pack.start(passage) : null,
-                          );
-                          if (_locked) _follow(i);
-                        }),
-                        witness: _packs[1 - i],
+                      child: SwitchListTile(
+                        key: const ValueKey('parallel-sync-switch'),
+                        dense: true,
+                        title: Text(
+                          _continuous
+                              ? tr('Follow visible words while scrolling')
+                              : tr('Synchronize after scrolling'),
+                        ),
+                        subtitle: Text(
+                          _tempIndependent
+                              ? tr(
+                                  'Linked scrolling paused temporarily — each pane scrolls independently.',
+                                )
+                              : _notice ?? tr('Each pane can scroll independently.'),
+                        ),
+                        value: _locked,
+                        onChanged: _setLocked,
                       ),
                     ),
-                ];
-                return constraints.maxWidth >= 700
-                    ? Row(children: [panes.first, const VerticalDivider(width: 1), panes.last])
-                    : Column(children: [panes.first, const Divider(height: 1), panes.last]);
-              },
+                    if (_locked) ...[
+                      Padding(
+                        padding: const EdgeInsets.only(right: 4),
+                        child: FilterChip(
+                          key: const ValueKey('parallel-temp-independent'),
+                          label: Text(tr('Independent scroll')),
+                          selected: _tempIndependent,
+                          onSelected: _setTempIndependent,
+                        ),
+                      ),
+                      PopupMenuButton<String>(
+                        tooltip: tr('Scroll options'),
+                        icon: const Icon(Icons.tune),
+                        onSelected: (choice) => setState(() {
+                          if (choice == 'estimated') {
+                            _estimated = !_estimated;
+                          } else {
+                            _continuous = choice == 'continuous';
+                          }
+                          if (_syncActive) {
+                            _follow(_driver);
+                            _paneKeys[_driver].currentState?.reportNow();
+                          }
+                        }),
+                        itemBuilder: (_) => [
+                          CheckedPopupMenuItem(
+                            value: 'settled',
+                            checked: !_continuous,
+                            child: Text(tr('Synchronize after scrolling')),
+                          ),
+                          CheckedPopupMenuItem(
+                            value: 'continuous',
+                            checked: _continuous,
+                            child: Text(tr('Follow visible words while scrolling')),
+                          ),
+                          const PopupMenuDivider(),
+                          CheckedPopupMenuItem(
+                            value: 'estimated',
+                            checked: _estimated,
+                            child: Text(tr('Allow estimated paragraph alignment')),
+                          ),
+                        ],
+                      ),
+                    ],
+                  ],
+                ),
+                Expanded(
+                  child: LayoutBuilder(
+                    builder: (context, constraints) {
+                      final panes = [
+                        for (var i = 0; i < 2; i++)
+                          Expanded(
+                            child: _ParallelPane(
+                              key: _paneKeys[i],
+                              pack: _packs[i],
+                              anchor: _anchors[i],
+                              passage: _positions[i],
+                              token: _tokens[i],
+                              jump: _jumps[i],
+                              continuous: _syncActive && _continuous,
+                              onDrive: () {
+                                if (_driver != i && _syncActive) {
+                                  _paneKeys[_driver].currentState?.cancelFollow();
+                                }
+                                _driver = i;
+                              },
+                              onObserved: (passage, token) => _observed(i, passage, token),
+                              onJump: (passage) => setState(() {
+                                _driver = i;
+                                final pack = _packs[i];
+                                _jump(
+                                  i,
+                                  passage,
+                                  pack.start(passage) < pack.end(passage)
+                                      ? pack.start(passage)
+                                      : null,
+                                );
+                                if (_syncActive) _follow(i);
+                              }),
+                              witness: _packs[1 - i],
+                            ),
+                          ),
+                      ];
+                      return constraints.maxWidth >= 700
+                          ? Row(
+                              children: [panes.first, const VerticalDivider(width: 1), panes.last],
+                            )
+                          : Column(children: [panes.first, const Divider(height: 1), panes.last]);
+                    },
+                  ),
+                ),
+              ],
             ),
           ),
-        ],
+        ),
       ),
     ),
   );
+}
+
+class _ToggleParallelSyncIntent extends Intent {
+  const _ToggleParallelSyncIntent();
+}
+
+class _ToggleTempIndependentIntent extends Intent {
+  const _ToggleTempIndependentIntent();
 }
 
 class _ParallelPane extends StatefulWidget {

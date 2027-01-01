@@ -1,5 +1,6 @@
 import 'catalogue_chronology.dart';
 import 'catalogue_chronology_pilot.dart';
+import 'catalogue_facet_pilot.dart';
 import 'edition_citation.dart';
 import 'pack.dart';
 import 'scholarly_identity.dart';
@@ -808,6 +809,17 @@ AuthorDossier buildAuthorDossier({
           ? editionDossiers.first.canonicalIds.authorId
           : 'author:unverified:${trimmed.toLowerCase().replaceAll(RegExp(r'\s+'), '-')}');
 
+  final resolvedRegions = regions.isNotEmpty
+      ? regions.toList()
+      : [
+          if (authorRecord != null)
+            for (final claim in catalogueAuthorRegionClaims)
+              if (claim.targetId == authorRecord.id &&
+                  claim.path != null &&
+                  claim.licence.availableInCorpus(forStore: forStore))
+                AuthorRegionClaim(region: claim.path!, provenance: claim.source),
+        ];
+
   return AuthorDossier(
     authorId: authorId,
     displayName: trimmed,
@@ -820,7 +832,7 @@ AuthorDossier buildAuthorDossier({
               e.key: List<String>.unmodifiable(e.value),
           },
     lifeDates: List.unmodifiable(lifeDates),
-    regions: List.unmodifiable(regions),
+    regions: List.unmodifiable(resolvedRegions),
     verifiedSourceIds: List.unmodifiable(sourceIds),
     aggregation: AuthorWorkAggregation(
       distinctWorkCount: distinctWorks.length,
