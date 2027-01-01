@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt 10 FreeDict packs with unified structured lexical import (HF `c51ade6f9c661167f0f2b4def5e4c0e071cacdda`).**
+  - Regenerated `freedict-ara-eng`, `freedict-tur-eng`, `freedict-tur-deu`, `freedict-ell-deu`, `freedict-ell-eng`, `freedict-deu-lat`, `freedict-eng-lat`, `freedict-ell-lat`, `freedict-lat-deu` and `freedict-lat-eng` through the fixed TEI/entry-notes importer, publishing 10 verified packs and updating catalogue pins, sizes, hashes, audit receipts and the publication register.
+
 - The reader now groups grammar, model details and sentence trees under Word analysis. The section follows the saved study layout. Removing a downloaded analysis model preserves the edition’s stored annotations. Vocabulary colours replace the status row, duplicate head links and identical lemmas are suppressed, and a single editing menu contains treebank, apparatus and witness actions.
 
 - **Scholarly Infrastructure Wave 23 (`SCH-03` 460-concept registry + universal `exportTermsMarkdown` & single-concept GUI Markdown copy, `SCH-08` 43-dictionary register sync + 14 Wave 22 citation abbreviations, `SCH-10` GUI `AuthorsPage` Markdown reception copy).**

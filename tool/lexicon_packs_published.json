@@ -357,6 +357,62 @@
           "sha256": "9ca02614286d7df3d1b0d9269aedbfe633b18b9f0da646b48ff12fa499cba742"
         }
       ]
+    },
+    {
+      "revision": "c51ade6f9c661167f0f2b4def5e4c0e071cacdda",
+      "note": "Rebuilt FreeDict packs with unified structured lexical import (entry notes/POS, structured senses); verified index and pack hashes.",
+      "files": [
+        {
+          "path": "packs/freedict-ara-eng.folio.gz",
+          "bytes": 11462112,
+          "sha256": "3249adc71b09fbf82206b99b511a17d25019df852b5ce099f84a1c6bea5b8493"
+        },
+        {
+          "path": "packs/freedict-deu-lat.folio.gz",
+          "bytes": 4953694,
+          "sha256": "a3d97fd60ac36c02d94ad6adfc70449196ff6deb0c262002ee6b23af15d8ef1b"
+        },
+        {
+          "path": "packs/freedict-ell-deu.folio.gz",
+          "bytes": 4517462,
+          "sha256": "4d1a0a9feb44271c69f5b2a7a4028b8531aff5ccf38d6d7f3fddf07f1e1559e4"
+        },
+        {
+          "path": "packs/freedict-ell-eng.folio.gz",
+          "bytes": 9461202,
+          "sha256": "8aff319d35c392bae35551f895d0169bec91466fe065f59e7c8de2f4dbe30d3f"
+        },
+        {
+          "path": "packs/freedict-ell-lat.folio.gz",
+          "bytes": 2432744,
+          "sha256": "e35b6fcf29cf25da65e84fcd6c822db023bf3dff9de94bb6c3a7177290cd530b"
+        },
+        {
+          "path": "packs/freedict-eng-lat.folio.gz",
+          "bytes": 608333,
+          "sha256": "36e0b9eda1df931ffa5bac60b3c0d28c7e6924e0b8fb1159e6cddf6aafc10942"
+        },
+        {
+          "path": "packs/freedict-lat-deu.folio.gz",
+          "bytes": 1288619,
+          "sha256": "104cdb08910ae437007525078e23d02af8d941c124b6bbec2431cedc4598d17f"
+        },
+        {
+          "path": "packs/freedict-lat-eng.folio.gz",
+          "bytes": 453450,
+          "sha256": "cd1de52972b13b9e792e1dbddb7a6a0a3d2f351ae13d450f1f7fd37a38ba8857"
+        },
+        {
+          "path": "packs/freedict-tur-deu.folio.gz",
+          "bytes": 184787,
+          "sha256": "c1558a5c84cb0f8be470156d1f38417acc410519b02e99280ad73224ff33d05b"
+        },
+        {
+          "path": "packs/freedict-tur-eng.folio.gz",
+          "bytes": 194500,
+          "sha256": "0761a2d5a0ae442c6ff0af03ac96d24600ad1c7e1366a6df66e35e2b6781186b"
+        }
+      ]
     }
   ]
 }

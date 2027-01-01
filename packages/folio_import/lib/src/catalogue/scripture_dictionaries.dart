@@ -10,7 +10,7 @@ const _qamusPacks =
 const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _freeDictPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/26f52e2af4cea1cfdb4feeb8c309e8bdf04f5fc9/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c51ade6f9c661167f0f2b4def5e4c0e071cacdda/packs';
 const _dehkhodaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _senPacks =
@@ -781,7 +781,7 @@ final _dehkhodaFaEn = CatalogueEntry.made(
 );
 
 final _freeDictAraEng = CatalogueEntry.made(
-  4.6,
+  11.5,
   () => PackInfo(
     id: 'freedict-ara-eng',
     title: 'Arabic–English FreeDict Dictionary',
@@ -803,11 +803,11 @@ final _freeDictAraEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '942047c106b47137e73eb3e454c1117a060fcdc71e0dfb0a50e09e26bc91a12e',
+  madeSha256: '3249adc71b09fbf82206b99b511a17d25019df852b5ce099f84a1c6bea5b8493',
 );
 
 final _freeDictTurEng = CatalogueEntry.made(
-  0.1,
+  0.2,
   () => PackInfo(
     id: 'freedict-tur-eng',
     title: 'Turkish–English FreeDict Dictionary',
@@ -828,11 +828,11 @@ final _freeDictTurEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '8d1e23e09a5ceb7b1278b15a413cc4bb288177f67548968f0fc5ea4c21b5d7d7',
+  madeSha256: '0761a2d5a0ae442c6ff0af03ac96d24600ad1c7e1366a6df66e35e2b6781186b',
 );
 
 final _freeDictTurDeu = CatalogueEntry.made(
-  0.1,
+  0.2,
   () => PackInfo(
     id: 'freedict-tur-deu',
     title: 'Turkish–German FreeDict Dictionary',
@@ -854,11 +854,11 @@ final _freeDictTurDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '2fa17b877a9f88f924a0e7b71b8ab2cacc09d28ae6d59562f9ca601a83fd5ca8',
+  madeSha256: 'c1558a5c84cb0f8be470156d1f38417acc410519b02e99280ad73224ff33d05b',
 );
 
 final _freeDictEllDeu = CatalogueEntry.made(
-  1.8,
+  4.5,
   () => PackInfo(
     id: 'freedict-ell-deu',
     title: 'Greek–German FreeDict+WikDict Dictionary',
@@ -881,11 +881,11 @@ final _freeDictEllDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '6f3b0c5e40d7b84b729d383e60c67bb802ca6b219683fe45059ffd07e452460e',
+  madeSha256: '4d1a0a9feb44271c69f5b2a7a4028b8531aff5ccf38d6d7f3fddf07f1e1559e4',
 );
 
 final _freeDictEllEng = CatalogueEntry.made(
-  3.9,
+  9.5,
   () => PackInfo(
     id: 'freedict-ell-eng',
     title: 'Greek–English FreeDict+WikDict Dictionary',
@@ -908,11 +908,11 @@ final _freeDictEllEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '63ecfe28e882e77e25fa2ab676135dac89f0bccda58b6f6cd1c24df1c6cc919d',
+  madeSha256: '8aff319d35c392bae35551f895d0169bec91466fe065f59e7c8de2f4dbe30d3f',
 );
 
 final _freeDictDeuLat = CatalogueEntry.made(
-  1.7,
+  5.0,
   () => PackInfo(
     id: 'freedict-deu-lat',
     title: 'German–Latin FreeDict+WikDict Dictionary',
@@ -935,11 +935,11 @@ final _freeDictDeuLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '4289db1911b29db4af0b57a8f748b0c5fd4b72ea6f2a5c536308f08fa3a2ca74',
+  madeSha256: 'a3d97fd60ac36c02d94ad6adfc70449196ff6deb0c262002ee6b23af15d8ef1b',
 );
 
 final _freeDictEngLat = CatalogueEntry.made(
-  0.3,
+  0.6,
   () => PackInfo(
     id: 'freedict-eng-lat',
     title: 'English–Latin FreeDict Dictionary',
@@ -961,11 +961,11 @@ final _freeDictEngLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: 'c7811c204da3fe9a31c4186d2f0ae0ec97f7e8cfa6381dbc10b51fd2fd302812',
+  madeSha256: '36e0b9eda1df931ffa5bac60b3c0d28c7e6924e0b8fb1159e6cddf6aafc10942',
 );
 
 final _freeDictEllLat = CatalogueEntry.made(
-  1.0,
+  2.4,
   () => PackInfo(
     id: 'freedict-ell-lat',
     title: 'Greek–Latin FreeDict+WikDict Dictionary',
@@ -988,11 +988,11 @@ final _freeDictEllLat = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '02175c509582ba2ba00437cc365a47a7ac6a9630b2b94c865c26bff6cdcb1228',
+  madeSha256: 'e35b6fcf29cf25da65e84fcd6c822db023bf3dff9de94bb6c3a7177290cd530b',
 );
 
 final _freeDictLatDeu = CatalogueEntry.made(
-  0.5,
+  1.3,
   () => PackInfo(
     id: 'freedict-lat-deu',
     title: 'Latin–German FreeDict Dictionary',
@@ -1014,11 +1014,11 @@ final _freeDictLatDeu = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: 'b4b4015d58d55d4f4737907201a098be7124c956534caa47ef6cbbdae56d08c9',
+  madeSha256: '104cdb08910ae437007525078e23d02af8d941c124b6bbec2431cedc4598d17f',
 );
 
 final _freeDictLatEng = CatalogueEntry.made(
-  0.2,
+  0.5,
   () => PackInfo(
     id: 'freedict-lat-eng',
     title: 'Latin–English FreeDict Dictionary',
@@ -1040,7 +1040,7 @@ final _freeDictLatEng = CatalogueEntry.made(
     ],
   ),
   madeAt: _freeDictPacks,
-  madeSha256: '0e46480538267cb9560208169a3142428a8adfc278f8e2ec0a896a83621044cc',
+  madeSha256: 'cd1de52972b13b9e792e1dbddb7a6a0a3d2f351ae13d450f1f7fd37a38ba8857',
 );
 
 final _geseniusBuhlDe = CatalogueEntry.made(
