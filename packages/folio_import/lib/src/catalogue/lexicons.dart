@@ -307,6 +307,65 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-arc', 'arc', 'Aramaic'),
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
   CatalogueEntry(
+    4,
+    () => PackInfo(
+      id: 'sedra-syriac',
+      title: 'Sedra Syriac Lexicon',
+      author: 'George A. Kiraz & James Bennett (eds.)',
+      edition: 'Sedra V · release 5.0 (2026)',
+      language: 'syc',
+      licence: Licence.parse('CC-BY-NC-4.0'),
+      attribution:
+          'Sedra, edited by George A. Kiraz and James Bennett. Beth Mardutho: The Syriac '
+          'Institute. Data release 5.0 (2026). https://sedra.bethmardutho.org/releases/v5.0/ · '
+          'CC BY-NC 4.0 (incorporating lexical citations to Payne Smith, Margoliouth, Brock & '
+          'Kiraz, Brockelmann, Bar Bahlul, Costaz, Audo, and Manna).',
+      source: 'https://sedra.bethmardutho.org/releases/v5.0/',
+      revision: 'v5.0',
+      references: 'lexicon',
+      notes: const [
+        'Tier B CC BY-NC 4.0: opt-in download only, excluded from store builds.',
+        '33,445 verified non-merged Syriac lexemes with vocalized headwords, consonantal lemmas, '
+            '3,465 roots, 67,692 multilingual glosses, and 3,078 etymologies.',
+      ],
+    ),
+    (info, fetch) async {
+      const base = 'https://sedra.bethmardutho.org/releases/v5.0';
+      const tables = <String, (int bytes, String sha256)>{
+        'sources': (1550, '08b5cef1e004a8f527878a4d816fcd062dd001b00bcde1388c2d45b9b5cd9eaf'),
+        'category_types': (303, '74620eb39e08ef65cc06efcf1e0996c66e9e8b2fe6292666f8d21f37a41859e5'),
+        'languages': (332, '28661c78e5982ded713069490875c2cb4581483a4ddebd8418b9d04286669c22'),
+        'roots': (138518, 'c17f39771522b5ded20b086f65424d1fc7a7bc390548f132fd21f174ae8bd905'),
+        'lexemes': (2274532, '43b40090c642cc4b8baf147c095f0f37452663c0b86e283ecbaba0652b34802d'),
+        'glosses': (1500772, 'e533ea9b5d089ee20b8ebaeca4941a8cc49bea77dedd1d07fa8317b36f5575cb'),
+        'etymologies': (49146, '53f5c308e110dc6a96c087503a723fa15dd3b26e4f3f9727fc0caddb71cf698a'),
+      };
+      final decoded = <String, String>{};
+      for (final entry in tables.entries) {
+        final bytes = await fetch.bytes(Uri.parse('$base/${entry.key}.jsonl.gz'));
+        final (expectedBytes, expectedSha) = entry.value;
+        if (bytes.length != expectedBytes || sha256.convert(bytes).toString() != expectedSha) {
+          throw FormatException('Dictionary verification failed: ${info.id}');
+        }
+        decoded[entry.key] = utf8.decode(const GZipDecoder().decodeBytes(bytes));
+      }
+      final result = importSedraV(
+        lexemesJsonl: decoded['lexemes']!,
+        glossesJsonl: decoded['glosses']!,
+        rootsJsonl: decoded['roots']!,
+        sourcesJsonl: decoded['sources']!,
+        categoryTypesJsonl: decoded['category_types']!,
+        languagesJsonl: decoded['languages']!,
+        etymologiesJsonl: decoded['etymologies']!,
+        info: info,
+      );
+      if (result.pack.passageCount != 33445) {
+        throw FormatException('Incomplete dictionary: ${info.id}');
+      }
+      return result;
+    },
+  ),
+  CatalogueEntry(
     58,
     () => PackInfo(
       id: 'lane-ar',

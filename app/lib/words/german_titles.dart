@@ -548,4 +548,6 @@ const germanTitles = {
   'Greek Lexicon of the Roman and Byzantine Periods':
       'Griechisches Wörterbuch der römischen und byzantinischen Zeit',
   '1887 · Ionian University OCR/TEI, PTA': '1887 · OCR/TEI der Ionischen Universität, PTA',
+  'Sedra Syriac Lexicon': 'Syrisches Wörterbuch Sedra',
+  'Sedra V · release 5.0 (2026)': 'Sedra V · Ausgabe 5.0 (2026)',
 };

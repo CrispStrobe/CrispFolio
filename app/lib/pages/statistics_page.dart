@@ -380,6 +380,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
   @override
   Widget build(BuildContext context) {
     final info = _pack.info, hits = widget.hits;
+    final compact = MediaQuery.sizeOf(context).width < 600;
+    void openResearch() {
+      final page = ResearchPage(pack: _pack, query: widget.query, structure: _structureTag);
+      unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)));
+    }
+
     final others = _othersFor(ShelfScope.of(context).items);
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     final maxRate = hits != null && _spread.isNotEmpty
@@ -389,18 +395,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
-          IconButton(
-            tooltip: 'Research recipes',
-            icon: const Icon(Icons.science_outlined),
-            onPressed: () => unawaited(
-              Navigator.of(context).push(
-                MaterialPageRoute<void>(
-                  builder: (_) =>
-                      ResearchPage(pack: _pack, query: widget.query, structure: _structureTag),
-                ),
-              ),
+          if (!compact)
+            IconButton(
+              tooltip: 'Research recipes',
+              icon: const Icon(Icons.science_outlined),
+              onPressed: openResearch,
             ),
-          ),
           IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -456,6 +456,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
+              if (compact)
+                TextButton(onPressed: openResearch, child: const Text('Research recipes')),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),
@@ -488,12 +490,17 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   if (_showKwic && _kwicBase != null) ...[
                     const SizedBox(height: 12),
                     _KwicDispersionCard(
+                      pack: _pack,
                       baseResult: _kwicBase,
                       sortKey: _kwicSort,
                       onSortChanged: (k) => setState(() => _kwicSort = k),
                       onCopyCsv: (csv) {
                         unawaited(Clipboard.setData(ClipboardData(text: csv)));
                         ShelfScope.of(context).notices.say('Copied KWIC concordance CSV');
+                      },
+                      onCopyCodesJsonl: (jsonl) {
+                        unawaited(Clipboard.setData(ClipboardData(text: jsonl)));
+                        ShelfScope.of(context).notices.say('Copied concordance codes JSONL');
                       },
                     ),
                   ],
@@ -1739,18 +1746,31 @@ class _WordTrendsPainter extends CustomPainter {
   bool shouldRepaint(covariant _WordTrendsPainter old) => old.result != result;
 }
 
-class _KwicDispersionCard extends StatelessWidget {
+class _KwicDispersionCard extends StatefulWidget {
   const _KwicDispersionCard({
+    required this.pack,
     required this.baseResult,
     required this.sortKey,
     required this.onSortChanged,
     required this.onCopyCsv,
+    required this.onCopyCodesJsonl,
   });
 
+  final Pack pack;
   final KwicConcordanceResult baseResult;
   final KwicSortKey sortKey;
   final ValueChanged<KwicSortKey> onSortChanged;
   final ValueChanged<String> onCopyCsv;
+  final ValueChanged<String> onCopyCodesJsonl;
+
+  @override
+  State<_KwicDispersionCard> createState() => _KwicDispersionCardState();
+}
+
+class _KwicDispersionCardState extends State<_KwicDispersionCard> {
+  bool _thinned = false;
+  String? _breakdownSpec; // e.g. 'L1.pos', 'R1.pos', 'R1.lemma'
+  final Map<String, ConcordanceCode> _codes = {};
 
   static const _sortChoices = [
     (KwicSortKey.left2, 'L2'),
@@ -1758,15 +1778,66 @@ class _KwicDispersionCard extends StatelessWidget {
     (KwicSortKey.node, 'Node'),
     (KwicSortKey.right1, 'R1'),
     (KwicSortKey.right2, 'R2'),
+    (KwicSortKey.gdex, 'GDEX'),
     (KwicSortKey.document, 'Ref'),
   ];
+
+  static const _codeCategories = ['metaphor', 'quotation', 'idiom', 'technical'];
+
+  String _lineKey(KwicLine line) => '${line.packId}:${line.start}-${line.end}';
+
+  void _cycleCode(KwicLine line) {
+    final key = _lineKey(line);
+    final current = _codes[key];
+    setState(() {
+      if (current == null) {
+        _codes[key] = ConcordanceCode(
+          packId: line.packId,
+          ref: line.ref,
+          start: line.start,
+          end: line.end,
+          category: _codeCategories.first,
+        );
+      } else {
+        final idx = _codeCategories.indexOf(current.category);
+        if (idx < 0 || idx + 1 >= _codeCategories.length) {
+          _codes.remove(key);
+        } else {
+          _codes[key] = ConcordanceCode(
+            packId: line.packId,
+            ref: line.ref,
+            start: line.start,
+            end: line.end,
+            category: _codeCategories[idx + 1],
+          );
+        }
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final sorted = baseResult.sortedBy(sortKey);
+    final sampleTarget = widget.baseResult.lines.length > 25
+        ? 25
+        : (widget.baseResult.lines.length > 5 ? 5 : widget.baseResult.lines.length);
+    final sortedBase = widget.baseResult.sortedBy(widget.sortKey);
+    final sorted = _thinned && widget.baseResult.lines.length > sampleTarget
+        ? sortedBase.thinned(sampleTarget, seed: 42)
+        : sortedBase;
     final disp = sorted.dispersion.firstOrNull;
+    KwicBreakdownResult? breakdown;
+    if (_breakdownSpec case final spec?) {
+      final dot = spec.indexOf('.');
+      breakdown = kwicBreakdown(
+        [widget.pack],
+        sorted,
+        position: spec.substring(0, dot),
+        attribute: spec.substring(dot + 1),
+        limit: 8,
+      );
+    }
     return Card(
       child: Padding(
         padding: const EdgeInsets.all(14),
@@ -1780,13 +1851,28 @@ class _KwicDispersionCard extends StatelessWidget {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text(
-                  'KWIC concordance & dispersion (${sorted.totalHits} hits)',
+                  sorted.sampledFrom != null
+                      ? 'KWIC concordance & dispersion (${sorted.lines.length}/${sorted.totalHits} thinned · seed ${sorted.sampleSeed})'
+                      : 'KWIC concordance & dispersion (${sorted.totalHits} hits)',
                   style: theme.textTheme.titleSmall,
                 ),
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.copy, size: 16),
-                  label: const Text('Copy KWIC CSV'),
-                  onPressed: () => onCopyCsv(sorted.toCsv()),
+                Wrap(
+                  spacing: 6,
+                  children: [
+                    if (_codes.isNotEmpty)
+                      OutlinedButton.icon(
+                        icon: const Icon(Icons.label_outline, size: 16),
+                        label: Text('Copy Codes (${_codes.length})'),
+                        onPressed: () => widget.onCopyCodesJsonl(
+                          encodeConcordanceCodesJsonl(_codes.values.toList()),
+                        ),
+                      ),
+                    OutlinedButton.icon(
+                      icon: const Icon(Icons.copy, size: 16),
+                      label: const Text('Copy KWIC CSV'),
+                      onPressed: () => widget.onCopyCsv(sorted.toCsv()),
+                    ),
+                  ],
                 ),
               ],
             ),
@@ -1818,18 +1904,61 @@ class _KwicDispersionCard extends StatelessWidget {
                 for (final (key, label) in _sortChoices)
                   ChoiceChip(
                     label: Text('Sort $label'),
-                    selected: sortKey == key,
-                    onSelected: (_) => onSortChanged(key),
+                    selected: widget.sortKey == key,
+                    onSelected: (_) => widget.onSortChanged(key),
+                  ),
+                if (widget.baseResult.lines.length > sampleTarget)
+                  FilterChip(
+                    label: Text('Sample $sampleTarget'),
+                    selected: _thinned,
+                    onSelected: (v) => setState(() => _thinned = v),
                   ),
               ],
             ),
+            const SizedBox(height: 6),
+            Wrap(
+              spacing: 6,
+              runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              children: [
+                Text('Breakdown:', style: theme.textTheme.labelSmall),
+                for (final (spec, label) in [
+                  (null, 'Off'),
+                  if (widget.pack.hasLayer('pos')) ('L1.pos', 'L1 POS'),
+                  if (widget.pack.hasLayer('pos')) ('R1.pos', 'R1 POS'),
+                  ('R1.lemma', 'R1 Lemma'),
+                ])
+                  ChoiceChip(
+                    visualDensity: VisualDensity.compact,
+                    label: Text(label),
+                    selected: _breakdownSpec == spec,
+                    onSelected: (_) => setState(() => _breakdownSpec = spec),
+                  ),
+              ],
+            ),
+            if (breakdown != null && breakdown.rows.isNotEmpty) ...[
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 6,
+                runSpacing: 4,
+                children: [
+                  for (final r in breakdown.rows)
+                    Chip(
+                      visualDensity: VisualDensity.compact,
+                      label: Text(
+                        '${r.value}: ${r.count} (${r.percent.toStringAsFixed(0)}%)',
+                        style: theme.textTheme.labelSmall,
+                      ),
+                    ),
+                ],
+              ),
+            ],
             const SizedBox(height: 10),
             for (final line in sorted.lines.take(30))
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 3),
                 child: Row(
-                  crossAxisAlignment: CrossAxisAlignment.baseline,
-                  textBaseline: TextBaseline.alphabetic,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
                       width: 68,
@@ -1862,6 +1991,22 @@ class _KwicDispersionCard extends StatelessWidget {
                         line.rightText,
                         overflow: TextOverflow.ellipsis,
                         style: theme.textTheme.bodySmall,
+                      ),
+                    ),
+                    const SizedBox(width: 4),
+                    InkWell(
+                      onTap: () => _cycleCode(line),
+                      borderRadius: BorderRadius.circular(12),
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                        child: Text(
+                          _codes[_lineKey(line)]?.category ?? '+ code',
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: _codes.containsKey(_lineKey(line))
+                                ? colors.primary
+                                : colors.onSurfaceVariant,
+                          ),
+                        ),
                       ),
                     ),
                   ],

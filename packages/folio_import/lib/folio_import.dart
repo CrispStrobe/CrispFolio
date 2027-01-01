@@ -52,6 +52,7 @@ export 'src/autenrieth.dart';
 export 'src/hebrew_strong.dart';
 export 'src/lexicon.dart';
 export 'src/ramminger.dart';
+export 'src/sedra.dart';
 export 'src/sophocles.dart';
 export 'src/thayer.dart';
 export 'src/loader.dart' show Fetch, fromMirror, mirrorName, toMirror, unpacked;
