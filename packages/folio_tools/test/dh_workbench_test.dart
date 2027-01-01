@@ -1332,165 +1332,161 @@ $r | select tier,score,aligned_tokens | csv
     },
   );
 
-  test('DH-55: folio topic-model runs deterministic LDA and NMF with Markdown, CSV, R & Python exports', () async {
-    Pack mk(String id, String title, List<(String, String)> passages) {
-      final b = PackBuilder(
-        PackInfo(
-          id: id,
-          title: title,
-          language: 'la',
-          licence: Licence.parse('CC0-1.0'),
-          attribution: 'Test',
-          source: 'test',
-        ),
-      );
-      for (final (ref, text) in passages) {
-        b.passage(ref);
-        final ws = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
-        for (var i = 0; i < ws.length; i++) {
-          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+  test(
+    'DH-55: folio topic-model runs deterministic LDA and NMF with Markdown, CSV, R & Python exports',
+    () async {
+      Pack mk(String id, String title, List<(String, String)> passages) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: title,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        for (final (ref, text) in passages) {
+          b.passage(ref);
+          final ws = text.split(RegExp(r'\s+')).where((w) => w.isNotEmpty).toList();
+          for (var i = 0; i < ws.length; i++) {
+            b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+          }
         }
+        return Pack.open(b.build());
       }
-      return Pack.open(b.build());
-    }
 
-    final lib = MemoryLibrary([
-      mk('meta', 'Metaphysics (1250)', [
-        ('1.1', 'essentia substantia forma materia actus potentia causa prima'),
-        ('1.2', 'forma substantia materia actus potentia essentia causa'),
-        ('1.3', 'actus potentia essentia substantia forma materia'),
-      ]),
-      mk('ethics', 'Ethics (1450)', [
-        ('1.1', 'virtus iustitia prudentia temperantia fortitudo civitas lex'),
-        ('1.2', 'iustitia lex civitas virtus prudentia temperantia'),
-        ('1.3', 'prudentia fortitudo virtus iustitia civitas lex'),
-      ]),
-    ]);
+      final lib = MemoryLibrary([
+        mk('meta', 'Metaphysics (1250)', [
+          ('1.1', 'essentia substantia forma materia actus potentia causa prima'),
+          ('1.2', 'forma substantia materia actus potentia essentia causa'),
+          ('1.3', 'actus potentia essentia substantia forma materia'),
+        ]),
+        mk('ethics', 'Ethics (1450)', [
+          ('1.1', 'virtus iustitia prudentia temperantia fortitudo civitas lex'),
+          ('1.2', 'iustitia lex civitas virtus prudentia temperantia'),
+          ('1.3', 'prudentia fortitudo virtus iustitia civitas lex'),
+        ]),
+      ]);
 
-    Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
-      final c = commands.firstWhere((cmd) => cmd.name == name);
-      final filled = <String, Object?>{
-        for (final p in c.params)
-          if (args.containsKey(p.name))
-            p.name: args[p.name]
-          else if (p.fallback != null)
-            p.name: p.fallback,
-      };
-      return c.call(lib, filled);
-    }
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{
+          for (final p in c.params)
+            if (args.containsKey(p.name))
+              p.name: args[p.name]
+            else if (p.fallback != null)
+              p.name: p.fallback,
+        };
+        return c.call(lib, filled);
+      }
 
-    final lda = await run('topic-model', {
-      'text': 'meta,ethics',
-      'algorithm': 'lda',
-      'topics': 2,
-      'unit': 'passage',
-      'iterations': 50,
-      'seed': 7,
-      'format': 'markdown',
-    });
-    expect(lda['topic_count'], 2);
-    expect((lda['topics'] as List).length, 2);
-    expect((lda['diachronic_bins'] as List).length, 2);
-    expect(lda['output'] as String, contains('Topic Model (LDA, K=2'));
+      final lda = await run('topic-model', {
+        'text': 'meta,ethics',
+        'algorithm': 'lda',
+        'topics': 2,
+        'unit': 'passage',
+        'iterations': 50,
+        'seed': 7,
+        'format': 'markdown',
+      });
+      expect(lda['topic_count'], 2);
+      expect((lda['topics'] as List).length, 2);
+      expect((lda['diachronic_bins'] as List).length, 2);
+      expect(lda['output'] as String, contains('Topic Model (LDA, K=2'));
 
-    final nmfR = await run('topic-model', {
-      'text': 'meta,ethics',
-      'algorithm': 'nmf',
-      'topics': 2,
-      'unit': 'passage',
-      'iterations': 40,
-      'format': 'r',
-    });
-    expect(nmfR['algorithm'], 'nmf');
-    expect(nmfR['output'] as String, contains('pivot_longer'));
-  });
+      final nmfR = await run('topic-model', {
+        'text': 'meta,ethics',
+        'algorithm': 'nmf',
+        'topics': 2,
+        'unit': 'passage',
+        'iterations': 40,
+        'format': 'r',
+      });
+      expect(nmfR['algorithm'], 'nmf');
+      expect(nmfR['output'] as String, contains('pivot_longer'));
+    },
+  );
 
-  test('DH-56: folio authorship runs Craig’s Zeta, General Impostors & Bootstrap Consensus', () async {
-    Pack styled(String id, List<String> markers) {
-      final b = PackBuilder(
-        PackInfo(
-          id: id,
-          title: id,
-          language: 'la',
-          licence: Licence.parse('CC0-1.0'),
-          attribution: 'Test',
-          source: 'test',
-        ),
-      );
-      for (var p = 1; p <= 3; p++) {
-        b.passage('1.$p');
-        final ws = [
-          ...markers,
-          'rex',
-          'urbs',
-          'homo',
-          'dies',
-          'nox',
-          'via',
-          ...markers,
-        ];
-        for (var i = 0; i < ws.length; i++) {
-          b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+  test(
+    'DH-56: folio authorship runs Craig’s Zeta, General Impostors & Bootstrap Consensus',
+    () async {
+      Pack styled(String id, List<String> markers) {
+        final b = PackBuilder(
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'test',
+          ),
+        );
+        for (var p = 1; p <= 3; p++) {
+          b.passage('1.$p');
+          final ws = [...markers, 'rex', 'urbs', 'homo', 'dies', 'nox', 'via', ...markers];
+          for (var i = 0; i < ws.length; i++) {
+            b.token(ws[i], after: i == ws.length - 1 ? '' : ' ');
+          }
         }
+        return Pack.open(b.build());
       }
-      return Pack.open(b.build());
-    }
 
-    const aM = ['igitur', 'quoniam', 'scilicet', 'videlicet', 'item', 'praeterea'];
-    const bM = ['namque', 'quippe', 'veluti', 'atque', 'etenim', 'proinde'];
-    const cM = ['sane', 'porro', 'verum', 'nimirum', 'profecto', 'nempe'];
+      const aM = ['igitur', 'quoniam', 'scilicet', 'videlicet', 'item', 'praeterea'];
+      const bM = ['namque', 'quippe', 'veluti', 'atque', 'etenim', 'proinde'];
+      const cM = ['sane', 'porro', 'verum', 'nimirum', 'profecto', 'nempe'];
 
-    final lib = MemoryLibrary([
-      styled('disp', aM),
-      styled('a1', aM),
-      styled('b1', bM),
-      styled('c1', cM),
-    ]);
+      final lib = MemoryLibrary([
+        styled('disp', aM),
+        styled('a1', aM),
+        styled('b1', bM),
+        styled('c1', cM),
+      ]);
 
-    Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
-      final c = commands.firstWhere((cmd) => cmd.name == name);
-      final filled = <String, Object?>{
-        for (final p in c.params)
-          if (args.containsKey(p.name))
-            p.name: args[p.name]
-          else if (p.fallback != null)
-            p.name: p.fallback,
-      };
-      return c.call(lib, filled);
-    }
+      Future<Map<String, Object?>> run(String name, Map<String, Object?> args) async {
+        final c = commands.firstWhere((cmd) => cmd.name == name);
+        final filled = <String, Object?>{
+          for (final p in c.params)
+            if (args.containsKey(p.name))
+              p.name: args[p.name]
+            else if (p.fallback != null)
+              p.name: p.fallback,
+        };
+        return c.call(lib, filled);
+      }
 
-    final zeta = await run('authorship', {
-      'mode': 'zeta',
-      'target': 'a1',
-      'candidates': 'b1',
-      'slice_tokens': 12,
-      'format': 'markdown',
-    });
-    expect((zeta['preferred'] as List), isNotEmpty);
-    expect(zeta['output'] as String, contains('Craig’s Zeta'));
+      final zeta = await run('authorship', {
+        'mode': 'zeta',
+        'target': 'a1',
+        'candidates': 'b1',
+        'slice_tokens': 12,
+        'format': 'markdown',
+      });
+      expect((zeta['preferred'] as List), isNotEmpty);
+      expect(zeta['output'] as String, contains('Craig’s Zeta'));
 
-    final imp = await run('authorship', {
-      'mode': 'impostors',
-      'target': 'disp',
-      'candidates': 'a1',
-      'impostors': 'b1,c1',
-      'mfw': 30,
-      'iterations': 60,
-      'seed': 42,
-    });
-    expect(imp['score'] as num, greaterThanOrEqualTo(0.8));
-    expect(imp['verdict'], 'likelySameAuthor');
+      final imp = await run('authorship', {
+        'mode': 'impostors',
+        'target': 'disp',
+        'candidates': 'a1',
+        'impostors': 'b1,c1',
+        'mfw': 30,
+        'iterations': 60,
+        'seed': 42,
+      });
+      expect(imp['score'] as num, greaterThanOrEqualTo(0.8));
+      expect(imp['verdict'], 'likelySameAuthor');
 
-    final cons = await run('authorship', {
-      'mode': 'consensus',
-      'target': 'disp',
-      'candidates': 'AuthorA=a1,AuthorB=b1,AuthorC=c1',
-      'mfw_bands': '10,20,30',
-      'iterations': 25,
-      'format': 'csv',
-    });
-    expect(((cons['candidates'] as List).first as Map)['author'], 'AuthorA');
-    expect(cons['output'] as String, contains('AuthorA'));
-  });
+      final cons = await run('authorship', {
+        'mode': 'consensus',
+        'target': 'disp',
+        'candidates': 'AuthorA=a1,AuthorB=b1,AuthorC=c1',
+        'mfw_bands': '10,20,30',
+        'iterations': 25,
+        'format': 'csv',
+      });
+      expect(((cons['candidates'] as List).first as Map)['author'], 'AuthorA');
+      expect(cons['output'] as String, contains('AuthorA'));
+    },
+  );
 }
-

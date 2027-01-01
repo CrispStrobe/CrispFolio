@@ -521,8 +521,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
       _error = null;
     });
     try {
-      final candidateId = _authorshipCandidateId != null &&
-              others.any((o) => o.id == _authorshipCandidateId)
+      final candidateId =
+          _authorshipCandidateId != null && others.any((o) => o.id == _authorshipCandidateId)
           ? _authorshipCandidateId!
           : others.first.id;
       _authorshipCandidateId = candidateId;
@@ -2294,7 +2294,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         children: [
                           Text(
                             'T${t.topicId} · ${(t.corpusShare * 100).toStringAsFixed(1)}%',
-                            style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
+                            style: theme.textTheme.labelMedium?.copyWith(
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                           const SizedBox(width: 8),
                           Expanded(
@@ -2306,7 +2308,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           ),
                           Text(
                             'NPMI ${t.npmiCoherence.toStringAsFixed(2)}',
-                            style: theme.textTheme.labelSmall?.copyWith(color: colors.onSurfaceVariant),
+                            style: theme.textTheme.labelSmall?.copyWith(
+                              color: colors.onSurfaceVariant,
+                            ),
                           ),
                         ],
                       ),
@@ -2367,8 +2371,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
   Widget _buildAuthorshipCard(BuildContext context, Shelf shelf, List<PackInfo> others) {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
-    final candidateId = _authorshipCandidateId != null &&
-            others.any((o) => o.id == _authorshipCandidateId)
+    final candidateId =
+        _authorshipCandidateId != null && others.any((o) => o.id == _authorshipCandidateId)
         ? _authorshipCandidateId!
         : (others.isNotEmpty ? others.first.id : null);
 
@@ -2395,8 +2399,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     final md = _authorshipMode == 'zeta'
                         ? _zetaResult?.toMarkdown()
                         : _authorshipMode == 'impostors'
-                            ? _impostorsResult?.toMarkdown()
-                            : _consensusResult?.toMarkdown();
+                        ? _impostorsResult?.toMarkdown()
+                        : _consensusResult?.toMarkdown();
                     if (md != null) {
                       unawaited(Clipboard.setData(ClipboardData(text: md)));
                       shelf.notices.say('Copied authorship Markdown report');

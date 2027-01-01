@@ -34,22 +34,13 @@ enum AuthorshipMetric {
 }
 
 /// Calibrated verification verdict with an explicit abstention zone.
-enum AuthorshipVerdict {
-  likelySameAuthor,
-  inconclusive,
-  likelyDifferentAuthor,
-}
+enum AuthorshipVerdict { likelySameAuthor, inconclusive, likelyDifferentAuthor }
 
 List<String> _auExtractFeatures(Pack pack, FeatureUnit feature) {
   if (pack.tokenCount == 0) return const [];
-  final stream = extractFeatureStream(
-    pack,
-    List<int>.generate(pack.tokenCount, (i) => i),
-    feature,
-  );
-  final lexical = feature != FeatureUnit.pos &&
-      feature != FeatureUnit.morph &&
-      feature != FeatureUnit.deprel;
+  final stream = extractFeatureStream(pack, List<int>.generate(pack.tokenCount, (i) => i), feature);
+  final lexical =
+      feature != FeatureUnit.pos && feature != FeatureUnit.morph && feature != FeatureUnit.deprel;
   final lang = pack.info.language;
   final out = <String>[];
   for (final item in stream) {
@@ -188,9 +179,7 @@ class CraigsZetaResult {
     final buf = StringBuffer()
       ..writeln('# Craig’s Zeta Distinctive Vocabulary ($primaryLabel vs. $secondaryLabel)')
       ..writeln()
-      ..writeln(
-        '- **Slice size:** $sliceTokens tokens  |  **Feature:** ${featureUnit.name}',
-      )
+      ..writeln('- **Slice size:** $sliceTokens tokens  |  **Feature:** ${featureUnit.name}')
       ..writeln(
         '- **Primary ($primaryLabel):** $primarySliceCount slices ($primaryTokenCount tokens)  |  '
         '**Secondary ($secondaryLabel):** $secondarySliceCount slices ($secondaryTokenCount tokens)',
@@ -487,9 +476,7 @@ class ImpostorsResult {
         '${verdict.name},$candidateWins/$iterations',
       );
     for (final imp in topMatchingImpostors) {
-      buf.writeln(
-        'impostor,${_auCsvCell(imp.id)},${imp.wins},${imp.winRate.toStringAsFixed(4)},',
-      );
+      buf.writeln('impostor,${_auCsvCell(imp.id)},${imp.wins},${imp.winRate.toStringAsFixed(4)},');
     }
     for (final f in discriminatingFeatures) {
       buf.writeln(
@@ -506,7 +493,9 @@ class ImpostorsResult {
       ..writeln()
       ..writeln('- **Disputed text:** `$disputedId`')
       ..writeln('- **Candidate author texts:** ${candidateIds.map((e) => '`$e`').join(', ')}')
-      ..writeln('- **Impostor pool (${impostorIds.length}):** ${impostorIds.map((e) => '`$e`').join(', ')}')
+      ..writeln(
+        '- **Impostor pool (${impostorIds.length}):** ${impostorIds.map((e) => '`$e`').join(', ')}',
+      )
       ..writeln(
         '- **Score:** **${score.toStringAsFixed(3)}** ($candidateWins / $iterations iterations)  |  '
         '**Verdict:** **$verdictLabel** (abstention zone ${lowThreshold.toStringAsFixed(2)}–${highThreshold.toStringAsFixed(2)})',
@@ -525,16 +514,16 @@ class ImpostorsResult {
         ..writeln('| Impostor | Wins against candidate | Win rate |')
         ..writeln('|---|---:|---:|');
       for (final imp in topMatchingImpostors) {
-        buf.writeln(
-          '| `${imp.id}` | ${imp.wins} | ${(imp.winRate * 100).toStringAsFixed(1)}% |',
-        );
+        buf.writeln('| `${imp.id}` | ${imp.wins} | ${(imp.winRate * 100).toStringAsFixed(1)}% |');
       }
     }
     if (discriminatingFeatures.isNotEmpty) {
       buf
         ..writeln()
         ..writeln('## Top Discriminating Style Features')
-        ..writeln('| Feature | Disputed (/10k) | Candidate (/10k) | Impostors (/10k) | Candidate affinity |')
+        ..writeln(
+          '| Feature | Disputed (/10k) | Candidate (/10k) | Impostors (/10k) | Candidate affinity |',
+        )
         ..writeln('|---|---:|---:|---:|---:|');
       for (final f in discriminatingFeatures) {
         final sign = f.candidateAffinity >= 0 ? '+' : '';
@@ -621,9 +610,7 @@ class _FeatureProfile {
   for (final id in ids) {
     final tot = docTotals[id]!;
     final c = docCounts[id]!;
-    relMatrix[id] = [
-      for (final w in vocab) tot > 0 ? (c[w] ?? 0) / tot : 0.0,
-    ];
+    relMatrix[id] = [for (final w in vocab) tot > 0 ? (c[w] ?? 0) / tot : 0.0];
   }
 
   // Column means and standard deviations across all samples for z-scoring.
@@ -723,11 +710,7 @@ ImpostorsResult verifyAuthorshipImpostors({
 
   final candIds = candidatePacks.keys.toList()..sort();
   final impIds = impostorPacks.keys.toList()..sort();
-  final all = <String, Pack>{
-    disputedId: disputedPack,
-    ...candidatePacks,
-    ...impostorPacks,
-  };
+  final all = <String, Pack>{disputedId: disputedPack, ...candidatePacks, ...impostorPacks};
 
   final warnings = <String>[];
   if (impIds.length < 3) {
@@ -805,16 +788,17 @@ ImpostorsResult verifyAuthorshipImpostors({
   final verdict = score >= highThreshold
       ? AuthorshipVerdict.likelySameAuthor
       : score <= lowThreshold
-          ? AuthorshipVerdict.likelyDifferentAuthor
-          : AuthorshipVerdict.inconclusive;
+      ? AuthorshipVerdict.likelyDifferentAuthor
+      : AuthorshipVerdict.inconclusive;
 
-  final topImps = [
-    for (final e in impWinCounts.entries)
-      if (e.value > 0) (id: e.key, wins: e.value, winRate: e.value / effIters),
-  ]..sort((a, b) {
-      final c = b.wins.compareTo(a.wins);
-      return c != 0 ? c : a.id.compareTo(b.id);
-    });
+  final topImps =
+      [
+        for (final e in impWinCounts.entries)
+          if (e.value > 0) (id: e.key, wins: e.value, winRate: e.value / effIters),
+      ]..sort((a, b) {
+        final c = b.wins.compareTo(a.wins);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
 
   // Compute per-feature affinity (how much closer disputed is to candidate z-centroid than impostor z-centroid).
   final signals = <ImpostorFeatureSignal>[];
@@ -1117,21 +1101,22 @@ BootstrapConsensusResult bootstrapConsensusStylometry({
     );
   }
 
-  final candidates = [
-    for (final a in authorNames)
-      ConsensusCandidateScore(
-        author: a,
-        packIds: authorToPackIds[a]!,
-        supportPercent: totalTrials > 0 ? (totalWins[a]! / totalTrials) * 100.0 : 0.0,
-        wins: totalWins[a]!,
-        totalTrials: totalTrials,
-        meanDistance: totalTrials > 0 ? distSums[a]! / totalTrials : 0.0,
-      ),
-  ]..sort((a, b) {
-      final c = b.wins.compareTo(a.wins);
-      if (c != 0) return c;
-      return a.meanDistance.compareTo(b.meanDistance);
-    });
+  final candidates =
+      [
+        for (final a in authorNames)
+          ConsensusCandidateScore(
+            author: a,
+            packIds: authorToPackIds[a]!,
+            supportPercent: totalTrials > 0 ? (totalWins[a]! / totalTrials) * 100.0 : 0.0,
+            wins: totalWins[a]!,
+            totalTrials: totalTrials,
+            meanDistance: totalTrials > 0 ? distSums[a]! / totalTrials : 0.0,
+          ),
+      ]..sort((a, b) {
+        final c = b.wins.compareTo(a.wins);
+        if (c != 0) return c;
+        return a.meanDistance.compareTo(b.meanDistance);
+      });
 
   final distinctWinners = bandRows.map((b) => b.winner).toSet();
   final stable = distinctWinners.length == 1;
