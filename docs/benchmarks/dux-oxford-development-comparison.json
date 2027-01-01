@@ -1,0 +1,588 @@
+{
+  "witness": "Oxford, MS. Bodl. 437",
+  "references": "All scans in the existing training split. The six independently reserved test scans were excluded.",
+  "scope": "Development disagreement and coverage. Nonempty output can include false detections. No CER without reviewed references.",
+  "models": {
+    "CATMuS Latin": "8bbb70c775a2e0ab4a4b8645f84a0043350517ceca197f8130f1a5caff4c8e69",
+    "PP-OCRv6 small": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+    "PP-OCRv6 medium": "15313b51ace64cbfa81f8f6ef25ad64f04e5a6fb7f7823e67b107527bc081ac9"
+  },
+  "pages": [
+    {
+      "scan_id": "canvas-00021",
+      "folio": "11r",
+      "canvas": "https://iiif.bodleian.ox.ac.uk/iiif/canvas/c97b202b-4974-435d-91b5-30cb61fa92e5.json",
+      "image_sha256": "a186db9b2f5e4b68ad4e3e815ec186d6186f1fdee8a70265119b7d5f7ecefabe",
+      "layout_sha256": "9770624a8fc89ab28fcd8169325feeb12b9fe3cf82654c6bc363f605e2266366",
+      "report_sha256": "a1e0e1d93374a10e4451a28870ad83a69c6d077f862e924019e3e6d17acc2c9c",
+      "all_detected_lines": {
+        "lines": 71,
+        "nonempty": {
+          "CATMuS Latin": 65,
+          "PP-OCRv6 small": 48,
+          "PP-OCRv6 medium": 51
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 48,
+            "identical_nonempty": 0
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 50,
+            "identical_nonempty": 1
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 48,
+            "identical_nonempty": 0
+          }
+        }
+      },
+      "horizontal_span_at_least_45_percent_of_page": {
+        "lines": 45,
+        "nonempty": {
+          "CATMuS Latin": 45,
+          "PP-OCRv6 small": 45,
+          "PP-OCRv6 medium": 45
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          }
+        }
+      }
+    },
+    {
+      "scan_id": "canvas-00059",
+      "folio": "30r",
+      "canvas": "https://iiif.bodleian.ox.ac.uk/iiif/canvas/c64bf4d1-21d8-40ef-9401-42a8c67da731.json",
+      "image_sha256": "1d1264814b821429f35032b21014d0e3d0d58f2bebefc9571f32c1d47137d92e",
+      "layout_sha256": "863af662754a22f134394dd7267534d9bde1a3f695012c56ebaad60cd46f646b",
+      "report_sha256": "3d6e73711b74ac0840dc160469bff300b823154fbfbfcbbac7615a9b8ef86b06",
+      "all_detected_lines": {
+        "lines": 71,
+        "nonempty": {
+          "CATMuS Latin": 62,
+          "PP-OCRv6 small": 51,
+          "PP-OCRv6 medium": 52
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 51,
+            "identical_nonempty": 1
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 52,
+            "identical_nonempty": 0
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 51,
+            "identical_nonempty": 0
+          }
+        }
+      },
+      "horizontal_span_at_least_45_percent_of_page": {
+        "lines": 45,
+        "nonempty": {
+          "CATMuS Latin": 45,
+          "PP-OCRv6 small": 45,
+          "PP-OCRv6 medium": 45
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 45,
+            "identical_nonempty": 0
+          }
+        }
+      }
+    },
+    {
+      "scan_id": "canvas-00106",
+      "folio": "53v",
+      "canvas": "https://iiif.bodleian.ox.ac.uk/iiif/canvas/2088db3d-c74e-48ea-aa40-a28dde5d7142.json",
+      "image_sha256": "5af02dbc8ad8a97c1449ebd154c0323975fb01996b4559802e189c19693d6f07",
+      "layout_sha256": "26552bf6f105ea38c50154aa858b4786eb49947faba492eb199a2fc59c35582a",
+      "report_sha256": "8bcaf3af6c0ebf089448bbc0a9363b3a977d4f5c5a7f59adeeaf42b56fdc206f",
+      "all_detected_lines": {
+        "lines": 83,
+        "nonempty": {
+          "CATMuS Latin": 73,
+          "PP-OCRv6 small": 63,
+          "PP-OCRv6 medium": 65
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 61,
+            "identical_nonempty": 0
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 64,
+            "identical_nonempty": 0
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 62,
+            "identical_nonempty": 0
+          }
+        }
+      },
+      "horizontal_span_at_least_45_percent_of_page": {
+        "lines": 49,
+        "nonempty": {
+          "CATMuS Latin": 49,
+          "PP-OCRv6 small": 49,
+          "PP-OCRv6 medium": 49
+        },
+        "pairwise": {
+          "CATMuS Latin / PP-OCRv6 small": {
+            "both_nonempty": 49,
+            "identical_nonempty": 0
+          },
+          "CATMuS Latin / PP-OCRv6 medium": {
+            "both_nonempty": 49,
+            "identical_nonempty": 0
+          },
+          "PP-OCRv6 small / PP-OCRv6 medium": {
+            "both_nonempty": 49,
+            "identical_nonempty": 0
+          }
+        }
+      }
+    }
+  ],
+  "all_detected_lines": {
+    "lines": 225,
+    "nonempty": {
+      "CATMuS Latin": 200,
+      "PP-OCRv6 small": 162,
+      "PP-OCRv6 medium": 168
+    },
+    "pairwise": {
+      "CATMuS Latin / PP-OCRv6 small": {
+        "both_nonempty": 160,
+        "identical_nonempty": 1
+      },
+      "CATMuS Latin / PP-OCRv6 medium": {
+        "both_nonempty": 166,
+        "identical_nonempty": 1
+      },
+      "PP-OCRv6 small / PP-OCRv6 medium": {
+        "both_nonempty": 161,
+        "identical_nonempty": 0
+      }
+    }
+  },
+  "horizontal_span_at_least_45_percent_of_page": {
+    "lines": 139,
+    "nonempty": {
+      "CATMuS Latin": 139,
+      "PP-OCRv6 small": 139,
+      "PP-OCRv6 medium": 139
+    },
+    "pairwise": {
+      "CATMuS Latin / PP-OCRv6 small": {
+        "both_nonempty": 139,
+        "identical_nonempty": 0
+      },
+      "CATMuS Latin / PP-OCRv6 medium": {
+        "both_nonempty": 139,
+        "identical_nonempty": 0
+      },
+      "PP-OCRv6 small / PP-OCRv6 medium": {
+        "both_nonempty": 139,
+        "identical_nonempty": 0
+      }
+    }
+  },
+  "image_review": {
+    "image_sha256": "0841a11af9f6288fe60ba1e9c040411a8a79608532f480d48f7ae19158851fd9",
+    "scope": "Image-checked fragments on one development page. Single review. Sample selected for illustration.",
+    "fragments": [
+      {
+        "scan": "canvas-00021",
+        "line": "l0008",
+        "image_reviewed_fragment": "laboranti in",
+        "readings": {
+          "CATMuS Latin": "ce᷑ in cepe dbila ene docis uisitil mismo coi saaoranti m phesione iusie.",
+          "PP-OCRv6 small": "uͤ in tõpe debilẽ tue cũoctꝭ xisibił mĩf̾mo col ladoranti in ꝯphẽsione rerũ",
+          "PP-OCRv6 medium": "u  in tõꝑe debili tue uoctꝭ uisibil mĩf̾mo cot laboranti in ꝯphẽsione rerũ"
+        }
+      },
+      {
+        "scan": "canvas-00021",
+        "line": "l0010",
+        "image_reviewed_fragment": "comede",
+        "readings": {
+          "CATMuS Latin": "uisti comiado  ispcait ne force ai acat nd anomas ilud. M itis.",
+          "PP-OCRv6 small": "muensti comede ꝙ Quffiat ne force aĩ Saaarꝰ fu̾s enomas illud. miiabi",
+          "PP-OCRv6 medium": "muenisti comede q suffiat ne force aĩ saaatꝰ fuis enomas illud mii abi"
+        }
+      },
+      {
+        "scan": "canvas-00021",
+        "line": "l0011",
+        "image_reviewed_fragment": "in qua comestio",
+        "readings": {
+          "CATMuS Latin": "lis cti iotc m ant comoftio apie obfeae gdd pdieꝰ posuit a dis",
+          "PP-OCRv6 small": "lis est ist asttido in qua comestio assi lat sapiẽae sͤ pdixmꝰ posuit a̾ aul",
+          "PP-OCRv6 medium": "lis est ist asctido in qua comestio assilat sapieae s pdipmiꝰ posuit a aul"
+        }
+      }
+    ]
+  },
+  "resolution_check": {
+    "scan_id": "canvas-00021",
+    "model": "PP-OCRv6 small",
+    "layout": "Exact source baseline and polygon coordinates scaled to the larger IIIF derivative",
+    "source": "https://iiif.bodleian.ox.ac.uk/iiif/image/c97b202b-4974-435d-91b5-30cb61fa92e5/full/,3000/0/default.jpg",
+    "scan_sha256": "0841a11af9f6288fe60ba1e9c040411a8a79608532f480d48f7ae19158851fd9",
+    "report_sha256": "50f484f08c5a3efb4359b23c0d9cc3393b3531cf657f2ce1e6914bd2f2f7b9cf",
+    "lines": 71,
+    "nonempty_1500": 48,
+    "nonempty_3000": 50,
+    "newly_nonempty": 2,
+    "newly_empty": 0,
+    "identical_nonempty": 0,
+    "image_reviewed_fragments": [
+      {
+        "line": "l0008",
+        "fragment": "laboranti in",
+        "reading_1500": "uͤ in tõpe debilẽ tue cũoctꝭ xisibił mĩf̾mo col ladoranti in ꝯphẽsione rerũ",
+        "reading_3000": "uͤ in tẽꝑe debilẽ tue u̾octꝭ xisibił mĩf̾mo col laboranti in ꝯphẽsione rerũ"
+      },
+      {
+        "line": "l0010",
+        "fragment": "comede",
+        "reading_1500": "muensti comede ꝙ Quffiat ne force aĩ Saaarꝰ fu̾s enomas illud. miiabi",
+        "reading_3000": "muensti comede ꝙ Quffiot ne forte aĩ saaarꝰ fu̾is enomas illud. miabi"
+      },
+      {
+        "line": "l0011",
+        "fragment": "in qua comestio",
+        "reading_1500": "lis est ist asttido in qua comestio assi lat sapiẽae sͤ pdixmꝰ posuit a̾ aul",
+        "reading_3000": "lis est istasctido in qna comestio assilatͦ sapiẽae s̃ pdiꝓmꝰ posuit a̾ aul"
+      }
+    ]
+  },
+  "layout_audit": {
+    "rule": "On each of these three image-checked scans the ruler lies outside the leaf. The filter excludes only baselines whose entire line polygon lies within the reviewed outer 10% band.",
+    "total_excluded": 58,
+    "pages": [
+      {
+        "id": "canvas-00021",
+        "side": "right",
+        "width_fraction": 0.1,
+        "scan_sha256": "a186db9b2f5e4b68ad4e3e815ec186d6186f1fdee8a70265119b7d5f7ecefabe",
+        "input_layout_sha256": "9770624a8fc89ab28fcd8169325feeb12b9fe3cf82654c6bc363f605e2266366",
+        "filtered_layout_sha256": "5312f6a5347d44fcd2f2a83014f398fcdf083887b532f6a044ce8951587c7c1c",
+        "detected": 71,
+        "retained": 49,
+        "lines_in_ruler_band": [
+          "l0050",
+          "l0051",
+          "l0052",
+          "l0053",
+          "l0054",
+          "l0055",
+          "l0056",
+          "l0057",
+          "l0058",
+          "l0059",
+          "l0060",
+          "l0061",
+          "l0062",
+          "l0063",
+          "l0064",
+          "l0065",
+          "l0066",
+          "l0067",
+          "l0068",
+          "l0069",
+          "l0070",
+          "l0071"
+        ],
+        "nonempty_text_in_ruler_band": {
+          "CATMuS Latin": 16,
+          "PP-OCRv6 small": 0,
+          "PP-OCRv6 medium": 2
+        }
+      },
+      {
+        "id": "canvas-00059",
+        "side": "right",
+        "width_fraction": 0.1,
+        "scan_sha256": "1d1264814b821429f35032b21014d0e3d0d58f2bebefc9571f32c1d47137d92e",
+        "input_layout_sha256": "863af662754a22f134394dd7267534d9bde1a3f695012c56ebaad60cd46f646b",
+        "filtered_layout_sha256": "6636b0d7ac97abc93e625d266b3fa0e5ebcd912d6b817ce07556b4118ad952f9",
+        "detected": 71,
+        "retained": 52,
+        "lines_in_ruler_band": [
+          "l0052",
+          "l0053",
+          "l0054",
+          "l0055",
+          "l0056",
+          "l0057",
+          "l0058",
+          "l0059",
+          "l0060",
+          "l0061",
+          "l0062",
+          "l0063",
+          "l0064",
+          "l0065",
+          "l0066",
+          "l0067",
+          "l0069",
+          "l0070",
+          "l0071"
+        ],
+        "nonempty_text_in_ruler_band": {
+          "CATMuS Latin": 11,
+          "PP-OCRv6 small": 1,
+          "PP-OCRv6 medium": 1
+        }
+      },
+      {
+        "id": "canvas-00106",
+        "side": "left",
+        "width_fraction": 0.1,
+        "scan_sha256": "5af02dbc8ad8a97c1449ebd154c0323975fb01996b4559802e189c19693d6f07",
+        "input_layout_sha256": "26552bf6f105ea38c50154aa858b4786eb49947faba492eb199a2fc59c35582a",
+        "filtered_layout_sha256": "1291dba36bbc6dec8824f7d03ffac1989f6c45a443199848dd9ec165eb1006ea",
+        "detected": 83,
+        "retained": 66,
+        "lines_in_ruler_band": [
+          "l0001",
+          "l0002",
+          "l0003",
+          "l0004",
+          "l0005",
+          "l0006",
+          "l0007",
+          "l0008",
+          "l0009",
+          "l0010",
+          "l0011",
+          "l0012",
+          "l0013",
+          "l0014",
+          "l0015",
+          "l0016",
+          "l0017"
+        ],
+        "nonempty_text_in_ruler_band": {
+          "CATMuS Latin": 9,
+          "PP-OCRv6 small": 3,
+          "PP-OCRv6 medium": 3
+        }
+      }
+    ],
+    "development_contact_sheet": {
+      "pages": 22,
+      "detected_lines": 1699,
+      "removed_outside_leaf": 467,
+      "sha256": "fce79a6b0130f938f21e5235cce3d1178d4ef18a6875af7d6bfdc413c7de7e39",
+      "method": "Visually checked the boundary on all training and validation images. No reserved test images were used.",
+      "page_counts": [
+        {
+          "scan": 21,
+          "folio": "11r",
+          "side": "right",
+          "detected_lines": 71,
+          "retained_lines": 49,
+          "image_sha256": "a186db9b2f5e4b68ad4e3e815ec186d6186f1fdee8a70265119b7d5f7ecefabe"
+        },
+        {
+          "scan": 22,
+          "folio": "11v",
+          "side": "left",
+          "detected_lines": 70,
+          "retained_lines": 51,
+          "image_sha256": "9fd38e906acd0ebf5c26f36c4b1b18dc0802c1861f4ae008455758f721fb84c2"
+        },
+        {
+          "scan": 43,
+          "folio": "22r",
+          "side": "right",
+          "detected_lines": 71,
+          "retained_lines": 51,
+          "image_sha256": "c2be7bf1e87bf859da15fbc25475818909b098f0ea4e2a0c51f19831f4254532"
+        },
+        {
+          "scan": 44,
+          "folio": "22v",
+          "side": "left",
+          "detected_lines": 71,
+          "retained_lines": 49,
+          "image_sha256": "e76e74a4e5b3c8d20888326782e93f8f8cef158bd325f2f3581453871fcfb213"
+        },
+        {
+          "scan": 59,
+          "folio": "30r",
+          "side": "right",
+          "detected_lines": 71,
+          "retained_lines": 52,
+          "image_sha256": "1d1264814b821429f35032b21014d0e3d0d58f2bebefc9571f32c1d47137d92e"
+        },
+        {
+          "scan": 60,
+          "folio": "30v",
+          "side": "left",
+          "detected_lines": 73,
+          "retained_lines": 55,
+          "image_sha256": "74e861e3bc968c3c88de834b8b268eeb46ee8c243e39cc13fabe13ec76820c4a"
+        },
+        {
+          "scan": 81,
+          "folio": "41r",
+          "side": "right",
+          "detected_lines": 75,
+          "retained_lines": 50,
+          "image_sha256": "1b50e15d6e631aa0fb8022951c9b3ef6ba29d33c454d117171800c3361b8ec61"
+        },
+        {
+          "scan": 82,
+          "folio": "41v",
+          "side": "left",
+          "detected_lines": 89,
+          "retained_lines": 75,
+          "image_sha256": "6111d1d8fa6b28128b0b2cc632914630aaa928a98474ab813f61ea7839004bdb"
+        },
+        {
+          "scan": 106,
+          "folio": "53v",
+          "side": "left",
+          "detected_lines": 83,
+          "retained_lines": 66,
+          "image_sha256": "5af02dbc8ad8a97c1449ebd154c0323975fb01996b4559802e189c19693d6f07"
+        },
+        {
+          "scan": 107,
+          "folio": "54r",
+          "side": "right",
+          "detected_lines": 81,
+          "retained_lines": 59,
+          "image_sha256": "385371ddc30e3bdbe94aeb6f51b1aac573c92f9bfe183b121a56ba9059ac8ff2"
+        },
+        {
+          "scan": 133,
+          "folio": "67r",
+          "side": "right",
+          "detected_lines": 98,
+          "retained_lines": 74,
+          "image_sha256": "514a9cbb2ed9aa26b77c356f90f39400770fb22d04bf6ccca1fe2dd40f89e7ea"
+        },
+        {
+          "scan": 134,
+          "folio": "67v",
+          "side": "left",
+          "detected_lines": 77,
+          "retained_lines": 55,
+          "image_sha256": "3abf2895088ff60e25adc326c1ee4a16992e58ebb550b42ddf56751c7aa92b21"
+        },
+        {
+          "scan": 161,
+          "folio": "81r",
+          "side": "right",
+          "detected_lines": 80,
+          "retained_lines": 53,
+          "image_sha256": "4ac527e64a4ee16e66d15b15cfd3390075d21344949ac73385ca5f7a83dbc2f7"
+        },
+        {
+          "scan": 162,
+          "folio": "81v",
+          "side": "left",
+          "detected_lines": 71,
+          "retained_lines": 50,
+          "image_sha256": "6c5c48d09eec9192f3d7e262153208047d738b5764e9d6c1b2f5cb912e41cb44"
+        },
+        {
+          "scan": 188,
+          "folio": "94v",
+          "side": "left",
+          "detected_lines": 76,
+          "retained_lines": 54,
+          "image_sha256": "6407e82412e43fd6b26bde6f1dfb03af9cf07a7672170f6eb0f4a2dcad7df427"
+        },
+        {
+          "scan": 189,
+          "folio": "95r",
+          "side": "right",
+          "detected_lines": 85,
+          "retained_lines": 56,
+          "image_sha256": "5ffce32eedb2479bde2c87ac7258cad0ed0e09b1796d1639c5e3579af9525d62"
+        },
+        {
+          "scan": 218,
+          "folio": "108bv",
+          "side": "left",
+          "detected_lines": 85,
+          "retained_lines": 64,
+          "image_sha256": "450e1d7d10ea74de77f2c4276967450fc263d22a994cc35385d9ff1f847ade88"
+        },
+        {
+          "scan": 219,
+          "folio": "109r",
+          "side": "right",
+          "detected_lines": 74,
+          "retained_lines": 50,
+          "image_sha256": "35bc28ed4891eeecf5dd5bf4befff0d6b0f0c740e9a3e6629da10f3826e15d5d"
+        },
+        {
+          "scan": 50,
+          "folio": "25v",
+          "side": "left",
+          "detected_lines": 73,
+          "retained_lines": 53,
+          "image_sha256": "69453df103ab90b9880c4addc054dd0dad3ae8151f24c9605443718bd67f5b0d"
+        },
+        {
+          "scan": 51,
+          "folio": "26r",
+          "side": "right",
+          "detected_lines": 70,
+          "retained_lines": 53,
+          "image_sha256": "eb728af0eb66b01442869b7a1255cdb3f15a9765dac8ed5812fa99bfd3543931"
+        },
+        {
+          "scan": 149,
+          "folio": "75r",
+          "side": "right",
+          "detected_lines": 80,
+          "retained_lines": 56,
+          "image_sha256": "20a11f687c069190a4c3c6dc42259b56eca17945fcad2407573fbccf9aec76bd"
+        },
+        {
+          "scan": 150,
+          "folio": "75v",
+          "side": "left",
+          "detected_lines": 75,
+          "retained_lines": 57,
+          "image_sha256": "932d6ffc23f4e04a374080282b59cfd35523bf594df760acf55c7633002fcc5e"
+        }
+      ]
+    },
+    "clean_kraken_replay": {
+      "id": "canvas-00021",
+      "retained_lines": 49,
+      "retained_text_matches": 49,
+      "worker_report_sha256": "f7f93e2e9232f73421e3531b240cb843b85af0659a5bab57aeb728b50d259021"
+    }
+  }
+}
