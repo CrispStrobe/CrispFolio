@@ -234,103 +234,6 @@ class _PassageDetailsState extends State<_PassageDetails> {
     notices.say(tr('Copied with its reference'));
   }
 
-  Future<void> _showCitationDialog(BuildContext context, int first, int last) async {
-    final citation = EditionCitation.passages(_pack, first, last);
-    final evidence = citation.pageEvidence;
-    final notices = ShelfScope.of(context).notices;
-    final kindLabel = switch (evidence.kind) {
-      CitationLocationKind.editionPrintPage => tr('Edition print page'),
-      CitationLocationKind.scanImage => tr('Facsimile scan / image'),
-      CitationLocationKind.canonicalPassage => tr('Canonical passage'),
-      CitationLocationKind.syntheticSegment => tr('Synthetic segmentation'),
-    };
-    final rows = <(String key, String label, String value)>[
-      ('chicago-note', tr('Chicago (note)'), citation.chicagoNote),
-      ('chicago-bib', tr('Chicago (bibliography)'), citation.chicagoBibliography),
-      ('mla-intext', tr('MLA (in-text)'), citation.mlaInText),
-      ('mla-works', tr('MLA (works cited)'), citation.mlaWorksCited),
-      (
-        'citation-json',
-        tr('Citation (JSON)'),
-        const JsonEncoder.withIndent('  ').convert(citation.toJson()),
-      ),
-    ];
-    await showDialog<void>(
-      context: context,
-      builder: (dialogContext) {
-        final theme = Theme.of(dialogContext);
-        return AlertDialog(
-          title: Text(tr('Cite passage')),
-          content: SizedBox(
-            width: 520,
-            child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                crossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [
-                  Container(
-                    key: const ValueKey('citation-page-evidence'),
-                    padding: const EdgeInsets.all(10),
-                    margin: const EdgeInsets.only(bottom: 12),
-                    decoration: BoxDecoration(
-                      color: theme.colorScheme.surfaceContainerHighest.withValues(alpha: 0.45),
-                      borderRadius: BorderRadius.circular(8),
-                    ),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(
-                          '${tr('Page evidence')}: $kindLabel'
-                          '${evidence.labels.isEmpty ? '' : ' · ${evidence.labels.join(', ')}'}',
-                          style: theme.textTheme.labelMedium?.copyWith(fontWeight: FontWeight.w600),
-                        ),
-                        if (evidence.omissionReason case final String reason) ...[
-                          const SizedBox(height: 4),
-                          Text(reason, style: theme.textTheme.bodySmall),
-                        ],
-                      ],
-                    ),
-                  ),
-                  for (final (key, label, value) in rows) ...[
-                    Row(
-                      children: [
-                        Expanded(
-                          child: Text(
-                            label,
-                            style: theme.textTheme.labelMedium?.copyWith(
-                              fontWeight: FontWeight.w600,
-                            ),
-                          ),
-                        ),
-                        TextButton.icon(
-                          key: ValueKey('copy-$key'),
-                          icon: const Icon(Icons.copy_outlined, size: 16),
-                          label: Text(tr('Copy')),
-                          onPressed: () async {
-                            await Clipboard.setData(ClipboardData(text: value));
-                            notices.say(tr('Copied with its reference'));
-                          },
-                        ),
-                      ],
-                    ),
-                    SelectableText(value, style: theme.textTheme.bodySmall),
-                    const SizedBox(height: 10),
-                  ],
-                ],
-              ),
-            ),
-          ),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.of(dialogContext).pop(),
-              child: Text(tr('Close')),
-            ),
-          ],
-        );
-      },
-    );
-  }
-
   Future<void> _showVariantResearchDialog(BuildContext context, int first, int last) async {
     final chosen = await showDialog<VariantPassageCandidate>(
       context: context,
@@ -481,7 +384,7 @@ class _PassageDetailsState extends State<_PassageDetails> {
       (
         tr('Cite passage'),
         Icons.format_quote_outlined,
-        () => _showCitationDialog(context, passage, lastPassage),
+        () => _showCitationDialog(context, _pack, passage, lastPassage),
       ),
       (
         tr('Research variants'),

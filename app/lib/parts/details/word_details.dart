@@ -836,6 +836,30 @@ class _WordDetailsState extends State<_WordDetails> {
               StudySection('renderings', tr('Its counterparts throughout the text'), [
                 _Renderings(_pack, word.$2, parallel),
               ]),
+            StudySection.lazy(
+              'word-citations',
+              tr('Related passages'),
+              available: true,
+              collapsed: true,
+              builder: () => [
+                Align(
+                  alignment: AlignmentDirectional.centerStart,
+                  child: TextButton.icon(
+                    icon: const Icon(Icons.format_quote_outlined),
+                    label: Text(tr('Cite passage')),
+                    onPressed: () => _showCitationDialog(
+                      context,
+                      _pack,
+                      widget.detail.passage,
+                      widget.detail.passage,
+                    ),
+                  ),
+                ),
+                _CrossReferences(_pack, widget.detail.passage),
+                _PassageCitations(_pack, widget.detail.passage),
+                _CitingArticles(_pack, widget.detail.passage),
+              ],
+            ),
             StudySection('sources', tr('More dictionaries'), [
               if (!kIsWeb && daf != null && dafReading == null)
                 TextButton(
@@ -976,8 +1000,11 @@ class _WordDetailsState extends State<_WordDetails> {
   PopupMenuItem<String>? _nextDoubt(int token) {
     final endings = _shelf.showCaseEndings;
     final added = AddedMarks.of(_pack, token, caseEndings: endings);
-    if (added == null || !(added.doubtful || added.chosen) || isUncalibratedMark(_pack.info, added))
+    if (added == null ||
+        !(added.doubtful || added.chosen) ||
+        isUncalibratedMark(_pack.info, added)) {
       return null;
+    }
     final (:next, :near) = _doubts[endings] ??= doubtsAfter(_pack, token, caseEndings: endings);
     if (next == null) return null;
     final title = tr('Review next vocalization');
