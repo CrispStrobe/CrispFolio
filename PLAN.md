@@ -924,3 +924,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Expand research training with the extended OCR index, withholding reviewed target lemmas from fitting and calibration. Keep unchecked text out of user suggestions.
 - Compare frequency, Latin BERT, multilingual E5 and a combined ranking on the frozen passage sample. Separate confidence calibration from fitting by lemma. Report abstention, mistakes and calibration transfer. Keep current reader defaults unless independently validated.
 - Run locally with pinned model files, add reproducible tests and document the outcome in CrispEmbed.
+
+### German parallel evidence for Georges
+
+- Export unambiguous Vulgate-to-German verse links through Folio's existing numbering tables. Check both Luther and Elberfelder, disclose missing links and avoid matching by verse number alone.
+- Use the existing frozen Clementine manifests and reviewed Georges definitions. Compare the German verses with frequency and Latin-only ranking. Measure the effect of shuffled translations and report coverage separately.
+- Keep the experiment local, test its alignment and abstention boundaries and publish the measurements before considering any change to automatic suggestions.
