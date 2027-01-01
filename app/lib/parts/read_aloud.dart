@@ -47,8 +47,11 @@ class _ReadAloudState extends State<ReadAloud> {
         final choices = assets.voices.values.where((v) => v.supports(language)).toList();
         choices.sort((a, b) => a.missing(installed).compareTo(b.missing(installed)));
         for (final v in choices) {
-          if (v.missing(installed) > 0) sizes[v.key] = v.missing(installed);
-          neural.add((v.key, v.label(installed)));
+          final remaining = v.missing(installed);
+          for (final option in v.options(installed)) {
+            if (remaining > 0) sizes[option.$1] = remaining;
+            neural.add(option);
+          }
         }
       } catch (_) {
         // Device voices can still read if the optional catalogue is unavailable.

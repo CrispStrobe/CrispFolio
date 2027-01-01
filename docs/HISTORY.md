@@ -2,6 +2,14 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01 · Arabic voices
+
+- Connected both Tiny-Voca speakers to the web reader. Colab synthesized the
+  same Arabic greeting with each speaker in F16, F32 and Q4_0 at 24 kHz.
+  Each pair uses a single verified download. Local device voices remain first.
+- Added the upstream MOSS-TTS v1.5 language table to the catalog generator and
+  restored Russian for Qwen3 1.7B CustomVoice.
+
 ## 2027-01-01 · Read aloud and speech downloads
 
 - The web reader and Asset manager share the same multilingual Pokka and Pokka Mini

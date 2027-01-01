@@ -19,15 +19,25 @@ void main() {
     final german = catalog.select(language: 'de-DE', task: 'voice', gguf: true, playable: true);
     expect(german, hasLength(4));
     final arabic = catalog.select(language: 'ar-EG', playable: true, gguf: true);
-    expect(arabic, hasLength(6));
-    expect(arabic.first.file, 'pokka-mini-q4_k.gguf');
+    expect(arabic, hasLength(9));
+    expect(arabic.where((item) => item.backend == 'pokka-tts'), hasLength(6));
+    expect(arabic.first.file, 'tiny-voca-f16.gguf');
     final ready = catalog.select(language: 'ar', playable: true, downloaded: {arabic.last.url});
     expect(ready.first, arabic.last);
     for (final item in arabic) {
       final voice = catalog.voices[item.url]!;
       expect(voice.supports('ar_EG'), isTrue);
       expect(voice.files, [item]);
-      expect(voice.key, 'folio:pokka-tts:${item.file}');
+      final keys = voice.options({item.url}).map((v) => v.$1);
+      if (item.backend == 'tiny-voca') {
+        expect(keys, [
+          'folio:tiny-voca:${item.file}:arcs_male',
+          'folio:tiny-voca:${item.file}:arcs_female',
+        ]);
+        expect(voice.missing({item.url}), 0);
+      } else {
+        expect(keys, ['folio:pokka-tts:${item.file}']);
+      }
       expect(voice.missing({}), item.bytes);
     }
     expect(catalog.select(language: 'ar', task: 'tts').length, greaterThan(arabic.length));

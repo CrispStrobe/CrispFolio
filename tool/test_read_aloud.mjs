@@ -87,7 +87,11 @@ test('Arabic uses the embedded Pokka preset and verifies weights before loading'
   assert.equal(stored.size,0);
 });
 
-test('Pokka dispatches the selected file and language, and stops its worker',async()=>{
+for (const [backend,selected,speaker] of [
+  ['pokka-tts','pokka-mini-q4_k.gguf'],
+  ['tiny-voca','tiny-voca-f16.gguf','arcs_male'],
+  ['tiny-voca','tiny-voca-f16.gguf','arcs_female'],
+]) test(backend+' dispatches the selected file and speaker and stops its worker '+(speaker||''),async()=>{
   let worker, terminated=false;
   const window={};
   class Worker {
@@ -101,12 +105,13 @@ test('Pokka dispatches the selected file and language, and stops its worker',asy
   }
   vm.runInNewContext(script,{window,console,URL,Worker,AudioContext,setTimeout,clearTimeout,
     document:{baseURI:'https://example.org/CrispFolio/'}});
-  const result=window.folioRead('ar','folio:pokka-tts:pokka-mini-q4_k.gguf','سلام',()=>{});
+  const key=['folio',backend,selected,speaker].filter(Boolean).join(':');
+  const result=window.folioRead('ar',key,'سلام',()=>{});
   window.folioStop();
   assert.equal(await result,false);
   assert.equal(terminated,true);
   assert.equal(worker.url.href,'https://example.org/CrispFolio/crispasr/reader.js');
   assert.deepEqual({...worker.data},{
-    language:'ar',text:'سلام',backend:'pokka-tts',selected:'pokka-mini-q4_k.gguf'
+    language:'ar',text:'سلام',backend,selected,...(speaker ? {speaker} : {})
   });
 });
