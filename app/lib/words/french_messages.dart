@@ -6,6 +6,8 @@ const frenchMessages = {
       "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
   "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
   "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
+  "exclude_terms must be an array of up to 1000 individual words":
+      "exclude_terms doit être une liste de 1000 mots individuels au maximum",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '« {0} » ne peut pas être vide.',
   'Use an array of reference IDs for common_source_ids':

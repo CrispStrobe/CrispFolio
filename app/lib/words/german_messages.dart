@@ -6,6 +6,8 @@ const germanMessages = {
       "{0} · Unbekanntes Textformat „{1}“. Verfügbar sind {2}",
   "Graph query for {0}: {1}": "Graphabfrage für {0} · {1}",
   "No Hebrew WordNet lemmas": "Keine Lemmata im hebräischen WordNet",
+  "exclude_terms must be an array of up to 1000 individual words":
+      "exclude_terms muss eine Liste mit höchstens 1000 einzelnen Wörtern sein",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '„{0}“ darf nicht leer sein.',
   'Use an array of reference IDs for common_source_ids':

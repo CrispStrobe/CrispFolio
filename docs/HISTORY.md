@@ -2,6 +2,16 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01 · Word study and web updates
+
+- Added dictionary ordering per source language and translation language priorities in the study pane. A morphology filter opens the concordance for the selected grammatical form across lemmas.
+- Built 4,172 Arabic reference paradigms from the selected vocabulary and Munqidh candidates. The pinned CAMeL Morph MSA database reanalysed 86,206 forms. This checks internal consistency. Edition evidence stays separate. Reproduction commands are in `tool/generate_arabic_paradigms.py`.
+- Matched exact Arabic and Hebrew WordNet senses to installed English and German synsets through the Collaborative Interlingual Index in the reader and CLI. Re-download earlier OdeNet and Open English WordNet packs for the index. The versioned [pack notice](https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1/NOTICE.txt) records both sources and licences.
+- Checked five CrispNLP models on seven short passages with `tool/check_reader_models.py`. All 14 selected words matched their expected parts of speech. [Sample and model IDs](benchmarks/reader-models.json) cover Arabic, Latin, Greek, Hebrew and Persian.
+- Added matching build identifiers to the shell, worker and executable, and a reset path for stalled reader updates. Added recovery tests for saved data and edited tabs.
+- Integrated parallel reading recovery, research filters and validation, Latin witness tools, and Arabic resource and morphology checks. Latin publication runs manually.
+
+
 ## 2027-01-01
 
 - **Meister Eckhart & Nicholas of Cusa Wave 2 — Complete Segmented Public Works & Full Private Manuscript Codex Archival (`EC-02`–`EC-04`, public HF `a1f819400ad7bb143f1026991d4bd964481fbd51`, private vault HEAD `989e56d694aad5b6921849a764ef35c69d6e200e`).**
