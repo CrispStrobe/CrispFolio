@@ -2,7 +2,23 @@
 
 Apply [the corpus tiers](CORPUS_LICENCE_TIERS.md) separately to each dataset, model and program. Tier A candidates still require attribution and a packaging check. Tier B is for separate optional resources outside Store distribution. The corpus policy does not clear a GPL library for linking into the app. A model card does not grant redistribution rights over its training set.
 
-## Classical dictionary pilot
+## Optional classical Arabic dictionary
+
+[Al-Qāmūs al-muḥīṭ](https://hdl.handle.net/20.500.11752/ILC-97) by al-Fīrūzābādī, digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. CrispFolio distributes the Arabic excerpts separately as `qamus-ar` under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/) in Tier B. The [archive list](../tool/data/qamus_sections.json) pins each section by identifier, rights URI, bitstream and SHA-256. ILC-102 through ILC-104 returned HTTP 401 during review and are excluded. The 26 accessible records include final ث in ILC-111. Section labels alone cannot establish completeness.
+
+Of 54,713 noun, adjective and verb records, 36,700 passed the selection checks. Each needs a lemma, part of speech, root and Arabic excerpt. The first Arabic word of the excerpt must match the lemma allowing limited prefixes and pronouns. Three or four radicals must occur in order, accounting for shadda and seated hamza. This drops many legitimate weak roots and irregular forms. It also removes misleading pairs such as كتاب under ب و ب in بابات الكتاب. Homographs remain distinct. A match supplies dictionary evidence, not a contextual sense decision. There is no direct entry for نبوّة in this selection. Keep the separately curated Lane reading available.
+
+The expanded TEI records grammar separately and labels attribution and source locations as notes. Each article retains its original file and record number. Automatic English links are excluded. To reproduce the selection from the repository root with new output paths, run
+
+```sh
+python3 tool/qamus.py --expanded --download qamus-sources qamus-selected.xml
+dart run tool/qamus_pack.dart qamus-selected.xml qamus-ar.folio
+gzip -nc qamus-ar.folio > qamus-ar.folio.gz
+```
+
+The catalogue digest applies to the published gzip bytes. Compression libraries may produce different bytes. Verify the TEI digest in the builder and compare the uncompressed pack against the release manifest before publishing a new version.
+
+## Original four-section pilot
 
 [Al-Fīrūzābādī, al-Qāmūs al-muḥīṭ](https://hdl.handle.net/20.500.11752/ILC-97), digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. Four ILC4CLARIN child records were individually checked for [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). The resulting Arabic excerpt dictionary stays under that licence, separately distributed in Tier B. The raw reviewed sections, generated TEI and optional pack are mirrored in `cstr/crispfolio-sources` at `lexicons/b/qamus-ilc-pilot/` and `packs/qamus-ilc-pilot.folio.gz` (Tier B, `27e90e5c`); no archive or dictionary content is bundled in the app.
 
