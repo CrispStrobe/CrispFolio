@@ -1046,3 +1046,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - [CrispOffice 479ad6850](https://github.com/CrispStrobe/CrispOffice/commit/479ad6850) passed eight Georges CLI tests and five review widget tests. The live helper chose *erschaffen* for *Deus creavit caelum et terram* and *erwählen* for *Consulem creavit*. These two cases check the integration. They do not measure general sense accuracy.
 
 - [Independent CQP check](https://github.com/CrispStrobe/CrispFolio/actions/runs/53195427413) passed on 32,724 Latin and 20,136 Ancient Greek concordance windows, with 6,359 and 1,931 context score rows respectively. This verifies window selection and scoring against the frozen inputs.
+
+### Translation discovery in installed and online editions
+
+- Keep the matching texts available when an unrelated collection or facsimile index fails. Retain the reader's edition, part and licence checks, offer a retry and keep incomplete results out of the complete catalogue cache.
+- Show language totals and filters above the available downloads. Check a fresh and a returning reader on the deployed Greek Euthyphro route and verify English and German choices across collections.
+- Check the published dataset inventory separately from the reader index. A metadata record need not have an admitted, readable variant.

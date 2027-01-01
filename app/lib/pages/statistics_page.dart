@@ -791,11 +791,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
               icon: const Icon(Icons.fact_check_outlined),
               onPressed: openBenchmark,
             ),
-          IconButton(
-            tooltip: 'Lexical exclusions',
-            icon: const Icon(Icons.filter_list),
-            onPressed: () => unawaited(_openLexicalFilter()),
-          ),
+          if (!compact)
+            IconButton(
+              tooltip: 'Lexical exclusions',
+              icon: const Icon(Icons.filter_list),
+              onPressed: () => unawaited(_openLexicalFilter()),
+            ),
           IconButton(
             tooltip: 'Workbench Console',
             icon: const Icon(Icons.terminal),
@@ -870,6 +871,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   children: [
                     TextButton(onPressed: openResearch, child: const Text('Research recipes')),
                     TextButton(onPressed: openBenchmark, child: const Text('Benchmark suite')),
+                    TextButton.icon(
+                      icon: const Icon(Icons.filter_list),
+                      label: const Text('Lexical exclusions'),
+                      onPressed: () => unawaited(_openLexicalFilter()),
+                    ),
                   ],
                 ),
               if (_lexicalTerms.isNotEmpty)
