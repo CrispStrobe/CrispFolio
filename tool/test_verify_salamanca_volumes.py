@@ -19,3 +19,9 @@ class VolumeSignatureTest(unittest.TestCase):
         signature(tei("<p>alpha beta</p>"), full)
         signature(tei("<p>alpha</p>"), pieces)
         self.assertNotEqual(receipt(full), receipt(pieces))
+
+    def test_duplicate_ids_reported_without_changing_text(self):
+        full, pieces = new_states(), new_states()
+        self.assertEqual(signature(tei('<p xml:id="same">a</p><p xml:id="same">b</p>'), full), 1)
+        signature(tei('<p>a</p><p>b</p>'), pieces)
+        self.assertEqual(receipt(full), receipt(pieces))

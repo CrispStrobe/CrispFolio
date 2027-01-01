@@ -25,7 +25,11 @@ SPACE = re.compile(r"\s+")
 
 
 def signature(data, states):
-    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False, huge_tree=True)
+    # Some provider originals contain repeated xml:id values. Do not repair or
+    # resolve them here; text-stream comparison does not rely on IDs. Report
+    # the duplicate count separately and preserve exact source bytes.
+    parser = etree.XMLParser(resolve_entities=False, no_network=True, load_dtd=False,
+                             huge_tree=True, collect_ids=False)
     root = etree.fromstring(data, parser)
     if root.getroottree().docinfo.doctype:
         raise ValueError("unexpected doctype")
@@ -40,6 +44,14 @@ def signature(data, states):
                 digest.update(chars.encode("utf-8"))
                 count += len(chars)
         states[kind] = digest, count
+    ids = set()
+    duplicates = 0
+    for node in root.iter():
+        value = node.get("{http://www.w3.org/XML/1998/namespace}id")
+        if value is not None:
+            duplicates += value in ids
+            ids.add(value)
+    return duplicates
 
 
 def new_states():
@@ -67,22 +79,26 @@ def verify(revision):
     results = []
     for (author, work), expected in PARENTS.items():
         prefix = f"authors/{author}/works/{work}/salamanca/"
-        parent = by_path[prefix + "source-tei.xml"]
-        parts = [by_path[prefix + f"la-tei-v{i:02}.xml"] for i in range(1, expected + 1)]
-        actual = {p for p in by_path if p.startswith(prefix) and re.fullmatch(r"la-tei-v\d+\.xml", p[len(prefix):])}
-        if actual != {p["path"] for p in parts} or not actual <= mapped:
-            raise ValueError(f"volume set incomplete or unmapped: {prefix}")
-        if any(p.get("licence") != parent.get("licence") or p.get("language") != parent.get("language") for p in parts):
-            raise ValueError(f"rights/language mismatch: {prefix}")
-        a, b = new_states(), new_states()
-        signature(checked_bytes(parent, revision), a)
-        for part in parts:
-            signature(checked_bytes(part, revision), b)
-        sa, sb = receipt(a), receipt(b)
-        row = dict(parent=parent["path"], parent_sha256=parent["sha256"],
-                   parts=[{"path": p["path"], "sha256": p["sha256"]} for p in parts],
-                   source=sa, volumes=sb, full_text_equal=sa["text"] == sb["text"],
-                   body_equal=sa["body"] == sb["body"])
+        try:
+            parent = by_path[prefix + "source-tei.xml"]
+            parts = [by_path[prefix + f"la-tei-v{i:02}.xml"] for i in range(1, expected + 1)]
+            actual = {p for p in by_path if p.startswith(prefix) and re.fullmatch(r"la-tei-v\d+\.xml", p[len(prefix):])}
+            if actual != {p["path"] for p in parts} or not actual <= mapped:
+                raise ValueError(f"volume set incomplete or unmapped: {prefix}")
+            if any(p.get("licence") != parent.get("licence") or p.get("language") != parent.get("language") for p in parts):
+                raise ValueError(f"rights/language mismatch: {prefix}")
+            a, b = new_states(), new_states()
+            parent_duplicates = signature(checked_bytes(parent, revision), a)
+            part_duplicates = [signature(checked_bytes(part, revision), b) for part in parts]
+            sa, sb = receipt(a), receipt(b)
+            row = dict(parent=parent["path"], parent_sha256=parent["sha256"],
+                       parts=[{"path": p["path"], "sha256": p["sha256"]} for p in parts],
+                       source=sa, volumes=sb, parent_duplicate_xml_ids=parent_duplicates,
+                       parts_duplicate_xml_ids=part_duplicates, full_text_equal=sa["text"] == sb["text"],
+                       body_equal=sa["body"] == sb["body"])
+        except (OSError, ValueError, KeyError, etree.XMLSyntaxError) as err:
+            row = dict(parent=prefix + "source-tei.xml", full_text_equal=False,
+                       body_equal=False, hold=str(err)[:500])
         results.append(row)
         print(json.dumps(row, ensure_ascii=False), flush=True)
     return dict(revision=revision, results=results)
