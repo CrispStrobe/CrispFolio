@@ -11,6 +11,14 @@ import align_pair as ap
 
 
 class AlignPairTest(unittest.TestCase):
+    def test_asymmetric_alignment_accounts_for_every_passage(self):
+        item = dict(chars=20, concepts=set(), norms=set(), numbers=set())
+        for n, m in [(1, 160), (160, 1)]:
+            beads = ap.monotone_bead_dp([item] * n, [item] * m, 1.0)
+            self.assertEqual([i for a, _, _ in beads for i in a], list(range(n)))
+            self.assertEqual([j for _, b, _ in beads for j in b], list(range(m)))
+            self.assertTrue(any(a and b for a, b, _ in beads))
+
     def test_semitic_and_greek_normalization(self):
         # Arabic diacritics, alif normalization, and proclitic stripping
         self.assertEqual(ap.stem_token(ap.normalize_token("وَالْعَقْلُ", "ar"), "ar"), "عقل")
