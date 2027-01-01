@@ -21,6 +21,27 @@ Active, scoped work ahead for CrispFolio.
 
 ---
 
+## Codex Archives comparison
+
+Compared [Codex Archives 1.0.6][ca-overview] with [CrispFolio at review time](https://github.com/CrispStrobe/CrispFolio/tree/357f1123abb1c31d02801ddc6af686e3ed1d1951). These are gaps in the documented workflows and inspected code. Corpus counts alone do not establish coverage. Both readers already support offline study, interlinear reading, lemma search, variants and personal notes. See [CrispFolio capabilities](README.md#highlights) and the [Codex navigation and verse controls][ca-ui].
+
+### First steps in the reader
+
+- [ ] **CA-01 · Find a council by date and name.** Codex has a dedicated Councils collection. Our [church catalogue](packages/folio_import/lib/src/catalogue/church.dart) already includes all seven in one English volume alongside other synods. Add a chronological menu for `church.npnf2-14` with direct jumps to substantive documents. Use the [pinned XML](https://github.com/kyle-mirich/church-fathers-schaff-set/blob/7297825d520102f640c86b5798282e7570456c68/ccel_fathers_complete/downloads/NPNF2_14/NPNF2_14.xml) paragraph IDs preserved by the [Schaff importer](packages/folio_import/lib/src/church.dart). Check against [CCEL's volume description](https://www.ccel.org/ccel/schaff/npnf214.html). Follow up under ECC-02 with multilingual parallels and reviewed canon numbering.
+- [ ] **CA-02 · Read a Father in context (P1).** Codex opens the Fathers from a verse and links extracts to works. Audit the Historical Christian Faith Commentaries-Database → Writings-Database links in [the data register][ca-data] against PARITY-07 and our [commentary maps](packages/folio_core/lib/src/commentary_map.dart). Pilot John 1:1 with one cleared edition. Show author, work, translator and exact source passage, allow a return to the verse, and flag unresolved references. Count matched and rejected links separately.
+- [ ] **CA-03 · Explore places (P1).** The [Codex map][ca-overview] combines authors, council sites and present holdings. Extend EIW-10 and the [witness timeline](packages/folio_core/lib/src/quran_witnesses.dart) with sourced place records. Start with the seven councils, then add repositories. Distinguish meeting place, place of production and current holding. A date filter and keyboard-accessible list should open the same records offline. Leave uncertain locations unplotted.
+
+### Further study workflows
+
+- [ ] **CA-04 · Trace New Testament formation (P2).** Pair the [Codex formation view][ca-ui] idea with our [canon metadata](packages/folio_core/lib/src/bible_canon.dart). For one book, compare two dated lists with citations and tradition labels. Distinguish explicit rejection from silence and missing evidence.
+- [ ] **CA-05 · Arrange evidence on a board (P2).** Extend [reader workspaces](app/lib/pages/reader/workspaces.dart) with an ordered collection of passage, witness and note cards inspired by the [Codex board][ca-ui]. Test offline reopen, reordering and export with one unavailable edition. Preserve its citation.
+- [ ] **CA-06 · Study al-Fātiḥa as a unit (P2).** Codex [Mushaf][ca-overview] covers surah 1 only. Connect our existing witness records and [comparative topics](docs/SCRIPTURE_PARITY.md) to reviewed readings and folio images for one verse. Verify the [QuranGallery and museum credits][ca-data] per item. Label draft readings and machine translations. Never infer a reading from folio coverage.
+- [ ] **CA-07 · Greek to French lookup (P2).** Codex offers Bailly 2020 alongside LSJ. Our [lexicon catalogue](packages/folio_import/lib/src/catalogue/lexicons.dart) lacks that edition. Offer an attributed external reference only under our ND exclusion. Verify the destination and preserve offline LSJ lookup. The [data register][ca-data] lists CC BY-NC-ND 4.0.
+
+[ca-overview]: https://github.com/codex-archives/codex-archives/blob/f8d3993048b050409163773b2e7f6da1792d2bf5/README.md
+[ca-ui]: https://github.com/codex-archives/codex-archives/blob/f8d3993048b050409163773b2e7f6da1792d2bf5/app/index.html
+[ca-data]: https://github.com/codex-archives/codex-archives/blob/f8d3993048b050409163773b2e7f6da1792d2bf5/LICENCES.en.txt
+
 ## Georges contextual German readings
 
 - [ ] Review the [171 newly supported lemma and word-class pairs](tool/GEORGES.md#additional-latin-spans-and-a-second-sample) against ETH page images. Keep both the unverified OCR and the second scan sample outside the default model until validated.
