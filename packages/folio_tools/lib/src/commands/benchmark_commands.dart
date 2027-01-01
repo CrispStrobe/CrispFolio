@@ -21,6 +21,10 @@ const _studyBenchmarkCommand = Command(
       table: true,
     ),
     Param(
+      'manifest_path',
+      'Local filename for the replay command (CLI supplies this automatically for @file)',
+    ),
+    Param(
       'seed',
       'Deterministic RNG seed for ANN/resampling checks',
       type: 'integer',
@@ -33,7 +37,7 @@ const _studyBenchmarkCommand = Command(
     ),
     Param(
       'format',
-      'Output format: text, markdown, csv, json, or failures (machine-readable failing assertions only)',
+      'Output format: text, markdown, csv, json, failures, or verify (JSON with nonzero CLI exit on failure)',
       fallback: 'text',
     ),
   ],
@@ -43,8 +47,10 @@ const _studyBenchmarkCommand = Command(
 
 Future<Json> _runStudyBenchmark(Library library, Json a) async {
   final fmt = (a['format'] as String).trim().toLowerCase();
-  if (!const {'text', 'markdown', 'csv', 'json', 'failures'}.contains(fmt)) {
-    throw UserError('Unknown format "${a['format']}": use text, markdown, csv, json, or failures');
+  if (!const {'text', 'markdown', 'csv', 'json', 'failures', 'verify'}.contains(fmt)) {
+    throw UserError(
+      'Unknown format "${a['format']}": use text, markdown, csv, json, failures, or verify',
+    );
   }
   final seed = a['seed'] as int;
   final includeTimings = (a['timings'] as String).trim().toLowerCase() != 'no';
@@ -57,29 +63,17 @@ Future<Json> _runStudyBenchmark(Library library, Json a) async {
   );
 
   final StudyBenchmarkReport report;
-  if (rawManifest.isNotEmpty) {
-    final StudyBenchmarkManifest manifest;
+  if (a.containsKey('manifest')) {
     try {
-      manifest = parseStudyBenchmarkManifest(rawManifest);
+      report = await runInstalledStudyBenchmark(
+        library,
+        rawManifest,
+        environment: env,
+        manifestPath: a['manifest_path'] as String?,
+      );
     } on FormatException catch (e) {
-      throw UserError('Invalid benchmark manifest JSON: ${e.message}');
+      throw UserError('Invalid benchmark manifest: ${e.message}');
     }
-    final wantedIds = <String>{
-      for (final q in manifest.queryChecks)
-        if (q.packId.isNotEmpty) q.packId,
-      for (final r in manifest.reuseCases) ...[
-        if (r.sourceId.isNotEmpty) r.sourceId,
-        if (r.targetId.isNotEmpty) r.targetId,
-      ],
-    };
-    final installed = {for (final info in library.packs) info.id};
-    final packsById = <String, Pack>{};
-    for (final id in wantedIds) {
-      if (installed.contains(id)) {
-        packsById[id] = await openOnce(library, id);
-      }
-    }
-    report = runManifestStudyBenchmark(manifest, packsById, environment: env);
   } else {
     final suite = (a['suite'] as String).trim().toLowerCase();
     if (suite != 'builtin' && suite.isNotEmpty) {
@@ -94,11 +88,32 @@ Future<Json> _runStudyBenchmark(Library library, Json a) async {
     'markdown' => report.toMarkdown(),
     'csv' => report.toCsv(),
     'failures' => report.failuresJson(),
-    'json' => const JsonEncoder.withIndent('  ').convert(report.toJson()),
+    'json' || 'verify' => const JsonEncoder.withIndent('  ').convert(report.toJson()),
     _ => '',
   };
 
   return {...report.toJson(), 'format': fmt, if (output.isNotEmpty) 'output': output};
+}
+
+/// Shared installed-pack resolver for the CLI, MCP and Reader.
+Future<StudyBenchmarkReport> runInstalledStudyBenchmark(
+  Library library,
+  String rawManifest, {
+  BenchmarkEnvironment environment = const BenchmarkEnvironment(),
+  String? manifestPath,
+}) async {
+  final manifest = parseStudyBenchmarkManifest(rawManifest);
+  final installed = {for (final info in library.packs) info.id};
+  final packsById = <String, Pack>{};
+  for (final id in manifest.requiredPackIds) {
+    if (installed.contains(id)) packsById[id] = await openOnce(library, id);
+  }
+  return runManifestStudyBenchmark(
+    manifest,
+    packsById,
+    environment: environment,
+    manifestPath: manifestPath,
+  );
 }
 
 String _showStudyBenchmark(Json r) {
@@ -120,7 +135,8 @@ String _showStudyBenchmark(Json r) {
     final tag = a['passed'] == true ? 'PASS' : 'FAIL';
     lines.add(
       '  [$tag] ${a['case_id']} (${a['reference_tool']}): ${a['metric']} '
-      'expected=${a['expected']} observed=${a['observed']} (delta=${a['delta']})',
+      'expected=${a['expected']} observed=${a['observed']} (delta=${a['delta']})'
+      '${a['note'] == null ? '' : ' — ${a['note']}'}',
     );
   }
   if (timings.isNotEmpty) {
