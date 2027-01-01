@@ -4,9 +4,9 @@ part of '../catalogue.dart';
 /// See tool/mirror_lexicon_sources.py and tool/lexicon_sources_published.json.
 const _lexiconSourcesRevision = 'be07fef1976cf25d31b996ddce7e3a37e78b8322';
 const _jastrowPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c34d9f86ab40ed8ec1d6628bf33da81d39034cd4/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65069618f934382520f2a0264c48c0e596c78f56/packs';
 const _qamusPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/27e90e5c2628a778fc85f3719012f1c5c176fbd5/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65069618f934382520f2a0264c48c0e596c78f56/packs';
 const _geseniusBuhlPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _freeDictPacks =
@@ -40,7 +40,7 @@ const _geseniusIndexPacks =
 const _doederleinFrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _latinWordnetPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/65069618f934382520f2a0264c48c0e596c78f56/packs';
 const _strongsGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _camenaDuCangePacks =
@@ -136,7 +136,7 @@ final _hebrewStrong = _scriptureDictionary(
 );
 
 final _jastrow = CatalogueEntry.made(
-  8.2,
+  27.1,
   () => PackInfo(
     id: 'jastrow',
     title:
@@ -156,7 +156,7 @@ final _jastrow = CatalogueEntry.made(
     ],
   ),
   madeAt: _jastrowPacks,
-  madeSha256: '06a32c034a8b6a086a66f12f719941a467308ed9068cb2b7018f4923f2dc53a9',
+  madeSha256: 'fdd494f4fc87235aba712a3b8ca8c0cfceb804c226e7e9ede80282315d594b24',
 );
 
 final _abbottSmith = _scriptureDictionary(
@@ -356,7 +356,7 @@ final _horaeLatinae = CatalogueEntry.made(
 );
 
 final _latinWordNet = CatalogueEntry.made(
-  15.4,
+  72.5,
   () => PackInfo(
     id: 'latin-wordnet',
     title: 'Latin WordNet 2.0 (Latin–English glosses)',
@@ -380,7 +380,7 @@ final _latinWordNet = CatalogueEntry.made(
     ],
   ),
   madeAt: _latinWordnetPacks,
-  madeSha256: '983bee49358d46516514f238a5ee2cb9bbec6ce220b1ac293e0684341232795a',
+  madeSha256: 'bc5aad64950c564a45e466b4a20301fade25d25d656ffd5eb6d7dd51d3eece1a',
 );
 
 final _doederleinSynonymesFr = CatalogueEntry.made(
@@ -1107,7 +1107,7 @@ final _geseniusBuhlEn = CatalogueEntry.made(
 );
 
 final _qamus = CatalogueEntry.made(
-  1,
+  2.7,
   () => PackInfo(
     id: 'qamus-ilc-pilot',
     title: 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
@@ -1123,7 +1123,7 @@ final _qamus = CatalogueEntry.made(
     references: 'lexicon',
   ),
   madeAt: _qamusPacks,
-  madeSha256: 'c7fde2a5763260d597b84257ec42ef7aff9b8eb12b13f4655b32ba217059a0f3',
+  madeSha256: '492ff30ebef7f1fc7835fbdcd41ee66dd0a2dc094e076187b2cf0201b0571fde',
 );
 
 final _ramminger = _scriptureDictionary(

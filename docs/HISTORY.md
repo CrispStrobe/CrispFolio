@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Regenerated Jastrow, Qāmūs pilot, and Latin WordNet packs with unified lexical records (HF `65069618f934382520f2a0264c48c0e596c78f56`).**
+  - Republished `jastrow` (27,102,191 bytes, SHA-256 `fdd494f4…`), `qamus-ilc-pilot` (2,721,299 bytes, `492ff30e…`) and `latin-wordnet` (72,531,918 bytes, `bc5aad64…`); updated catalogue pins/sizes/`madeSha256` and source-audit receipts.
+
 - **Regenerated 13 structured-lexical packs with the corrected unified importers (HF `ca5e19cac20ccf3528ccda34fa47c89a042d78a1`).**
   - Republished `strongs-greek`, `bdb-unabridged`, `gesenius-buhl-de`/`-en`, `gesenius-buhl-index-de`, `fuerst-1867-en`, `gesenius-tregelles-en`, `gesenius-hebrew-en`, `doederlein-synonymes`, `doederlein-synonymes-fr`, `horae-latinae`, `ingerslev-de` and `dehkhoda-fa-en` after the unified TEI/lexical fixes; catalogue size/hash/pins and source-audit receipts updated.
 
