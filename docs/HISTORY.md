@@ -4,6 +4,10 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **GRAPH-02/05/08 Modular `.tf` feature overlays (`mod=` parity), `GraphOverlayLibrary`, `docs/CORPUS_GRAPH.md`, & Tier A/B MCP gating (PR #396).**
+  - Integrated PR #396 (`importTextFabricOverlay` / `importTextFabricOverlayZip`, `GraphOverlayLibrary` on `MemoryLibrary` & `mmap`-backed `FolderLibrary`, `folio overlays` / MCP `list_graph_overlays`, per-overlay licence chips in [`corpus_graph_page.dart`](../app/lib/pages/corpus_graph_page.dart), and [`docs/CORPUS_GRAPH.md`](CORPUS_GRAPH.md)).
+  - Hardened Tier A/B store-mode gating across [`overlaysFor`](../packages/folio_tools/lib/src/library.dart), [`graph_commands.dart`](../packages/folio_tools/lib/src/commands/graph_commands.dart), and MCP `resources/list` + `resources/read` in [`mcp.dart`](../packages/folio_tools/lib/src/mcp.dart), marked `list_graph_overlays` `stores: true` (`readOnlyHint: false`), and added store-mode overlay isolation assertions in [`graph_mcp_doc_test.dart`](../packages/folio_tools/test/graph_mcp_doc_test.dart).
+
 - **Crisp Diacritics `Polytonic Gentium 6.110` pin.**
   - Pinned `Polytonic Gentium 6.110` (`390e8b31...` from `CrispStrobe/crisp-diacritics` `ecbff1c7` / `v0.3.4`) in [`diacritics_fonts.dart`](../app/lib/data/diacritics_fonts.dart), bringing `GR-HQ-3` train-verified orthotone `ἔστι(ν)` triggers, exact-boundary relative `ὃ`/`οἳ`/`αἳ` rules, and targeted `Pass 5B-0` space restoration before circumflexes, orthotone `ἔστι(ν)`, and non-chain `σέ`/`σοί` (`97.23%` pitch-only precision across 37 editions, `+163` net bare words on the 10 paired works, `0` regressions on SBLGNT / UD / 40 `ss08` intact editions). Verified in [`diacritics_fonts_test.dart`](../app/test/diacritics_fonts_test.dart).
 

@@ -4,6 +4,9 @@ List<Json> _overlaySources(List<GraphOverlay> overlays) => [
   for (final o in overlays) _source(o.info),
 ];
 
+Future<List<GraphOverlay>> _overlaysOf(Library library, String textId) =>
+    overlaysFor(library, textId, forStore: isMcpStoreMode());
+
 final List<Command> _graphCommands = [
   Command(
     'profile',
@@ -19,7 +22,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final profile = CorpusProfile.of(
         pack,
         overlays: overlays,
@@ -44,7 +47,7 @@ final List<Command> _graphCommands = [
     const [_text, Param('kind', 'Filter: all, node, token, or edge', fallback: 'all')],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final profile = CorpusProfile.of(pack, overlays: overlays, topValues: 5, sampleNodes: 0);
       final kind = (a['kind'] as String).toLowerCase();
       final items = <Map<String, Object?>>[
@@ -87,7 +90,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
       final feat = a['feature'] as String;
       final nodeType = a['type'] as String?;
@@ -176,7 +179,7 @@ final List<Command> _graphCommands = [
       final skipped = <String, String>{};
       for (final id in ids) {
         final pack = singleExplicit ? await library.open(id) : await openOnce(library, id);
-        final overlays = await overlaysFor(library, pack.info.id);
+        final overlays = await _overlaysOf(library, pack.info.id);
         final g = CorpusGraph.of(pack, overlays: overlays);
         try {
           parsed.validate(g);
@@ -258,7 +261,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
       final node = a['node'] as int;
       if (node < 0 || node >= g.nodeCount) {
@@ -335,7 +338,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
       final node = a['node'] as int;
       if (node < 0 || node >= g.nodeCount) {
@@ -437,7 +440,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
       final GraphQuery parsed;
       try {
@@ -482,7 +485,7 @@ final List<Command> _graphCommands = [
     ],
     (library, a) async {
       final pack = await library.open(a['text'] as String);
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       TranslationService? service;
       if (a['service'] case final String svcName when svcName.trim().isNotEmpty) {
         if (library is! ServiceLibrary) {
@@ -525,7 +528,7 @@ final List<Command> _graphCommands = [
         if (!ok) throw UserError('No overlay "${rem.trim()}" attached to ${pack.info.id}');
         removed = rem.trim();
       }
-      final overlays = await overlaysFor(library, pack.info.id);
+      final overlays = await _overlaysOf(library, pack.info.id);
       return {
         'source': _source(pack.info),
         'removed': ?removed,
@@ -552,5 +555,6 @@ final List<Command> _graphCommands = [
         _credit(r),
       ].join('\n');
     },
+    stores: true,
   ),
 ];

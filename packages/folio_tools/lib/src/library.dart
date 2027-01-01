@@ -62,10 +62,21 @@ void checkOverlayAnchor(Pack pack, GraphOverlay layer) {
   }
 }
 
-/// Returns all installed stand-off [GraphOverlay]s for [textId], or empty if
-/// [library] does not manage overlays.
-Future<List<GraphOverlay>> overlaysFor(Library library, String textId) =>
-    library is GraphOverlayLibrary ? library.overlaysOf(textId) : Future.value(const []);
+/// Returns all installed stand-off [GraphOverlay]s for [textId] permitted under
+/// [forStore] licence rules, or empty if [library] does not manage overlays.
+Future<List<GraphOverlay>> overlaysFor(
+  Library library,
+  String textId, {
+  bool forStore = false,
+}) async {
+  if (library is! GraphOverlayLibrary) return const [];
+  final all = await library.overlaysOf(textId);
+  if (!forStore) return all;
+  return [
+    for (final o in all)
+      if (o.info.licence.availableInCorpus(forStore: true)) o,
+  ];
+}
 
 /// A library of packs already in memory.
 class MemoryLibrary implements WritableLibrary, SearchScopeLibrary, GraphOverlayLibrary {

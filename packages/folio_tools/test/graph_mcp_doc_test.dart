@@ -355,6 +355,27 @@ void main() {
         expect(featText, contains('CC-BY-SA-4.0'));
         expect(featText, contains('action'));
 
+        // 3b. Store-mode MCP server strictly excludes Tier B (CC-BY-SA-4.0) overlays while
+        // keeping the Tier A (CC0-1.0) base pack accessible and advertising write capability.
+        final storeServer = McpServer(lib, forStore: true);
+        final toolsList = await _rpc(storeServer, 'tools/list');
+        final ovTool = ((toolsList['result']! as Json)['tools']! as List).cast<Json>().singleWhere(
+          (t) => t['name'] == 'list_graph_overlays',
+        );
+        expect((ovTool['annotations']! as Json)['readOnlyHint'], isFalse);
+
+        final storeListed = await _rpc(storeServer, 'tools/call', {
+          'name': 'list_graph_overlays',
+          'arguments': {'text': 'bhsa-demo'},
+        });
+        final storeListBody = (storeListed['result']! as Json)['structuredContent']! as Json;
+        expect((storeListBody['overlays']! as List), isEmpty);
+
+        final storeFeatRes = await _rpc(storeServer, 'resources/read', {
+          'uri': 'folio://corpus/bhsa-demo/features/discourse_role',
+        });
+        expect(storeFeatRes['error'], isNotNull);
+
         // 4. Detach removes overlay cleanly without mutating the base pack.
         final removed = await _rpc(overlayServer, 'tools/call', {
           'name': 'list_graph_overlays',
