@@ -240,5 +240,12 @@ void main() {
     expect(standTogether(de, en), isTrue);
     expect(ActiveAlignment.of(de, en).source, AlignmentSource.standoffAutomatic);
     expect(await shelf.listStandoffAlignments(), hasLength(1));
+
+    // Reopening a shareable comparison link uses the stored pair.
+    final reopened = ReaderController(shelf: shelf, pack: de, ref: 'Abs.1');
+    addTearDown(reopened.dispose);
+    final comparison = await reopened.compareWith(['monad-en'], roomy: true);
+    expect(comparison.opened.single.info.id, 'monad-en');
+    expect(networkCalls, 2);
   });
 }

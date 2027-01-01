@@ -198,6 +198,27 @@ class Shelf extends ChangeNotifier
     double sureThreshold = defaultStandoffSureThreshold,
   }) => hydrateStandoffAlignment(this, source, target, sureThreshold: sureThreshold);
 
+  /// Opens any available alignment for an explicitly selected pair.
+  Future<void> prepareStandoff(Pack source, Pack target) async {
+    await hydrateStandoff(source, target);
+    if (offlineOnly ||
+        standTogether(source, target) ||
+        explains(source.info, target.info) ||
+        explains(target.info, source.info)) {
+      return;
+    }
+    try {
+      await downloadPublishedStandoffAlignment(
+        source.info.id,
+        target.info.id,
+      ).timeout(const Duration(seconds: 8));
+    } on Exception {
+      // The reader can still offer local matching when a published pair is unavailable.
+    } on StateError {
+      // Offline mode may have changed while opening the edition.
+    }
+  }
+
   /// Persists a stand-off [AlignmentExchangeDocument] and immediately hydrates
   /// it onto live cached [Pack] instances if both editions are open.
   Future<bool> importStandoffAlignment(
