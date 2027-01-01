@@ -201,6 +201,9 @@ const germanTitles = {
   'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
   'Alpheios TEI edition, articles by headword':
       'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
+  'al-Qāmūs al-muḥīṭ · القاموس المحيط': 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  'ILC4CLARIN · selected Arabic articles from 26 sections':
+      'ILC4CLARIN · Ausgewählte arabische Artikel aus 26 Abschnitten',
   'Lisān al-ʿArab': 'Lisān al-ʿArab',
   'Dār Ṣādir via OpenITI, marked root articles': 'Dār Ṣādir über OpenITI, markierte Wurzelartikel',
   'Arabic ChainBank': 'Arabische ChainBank',
@@ -472,6 +475,7 @@ const germanTitles = {
       'Wiktionary: Mittelenglisch, englisch erklärt',
   'Wiktionary: Middle Dutch, with English definitions':
       'Wiktionary: Mittelniederländisch, englisch erklärt',
+  'Wiktionary: Greek, with German definitions': 'Wiktionary: Neugriechisch, deutsch erklärt',
   'Wiktionary: Greek, with English definitions': 'Wiktionary: Griechisch, englisch erklärt',
   'Wiktionary: Pali, with English definitions': 'Wiktionary: Pali, englisch erklärt',
   'Wiktionary: Gothic, with English definitions': 'Wiktionary: Gotisch, englisch erklärt',
