@@ -48,7 +48,9 @@ Future<void> main(List<String> args) async {
           );
         });
         if (result.pack.tokenCount == 0) throw StateError('No readable tokens');
-        final family = path.endsWith('-provider-page-ocr.txt') ? 'provider-ocr' : path.split('/').first;
+        final family = path.endsWith('-provider-page-ocr.txt')
+            ? 'provider-ocr'
+            : path.split('/').first;
         counts.update(family, (n) => n + 1, ifAbsent: () => 1);
         stdout.writeln('VERIFIED NATIVE $path ${result.pack.tokenCount} tokens');
       } catch (error) {
@@ -64,5 +66,7 @@ Future<void> main(List<String> args) async {
     client.close(force: true);
   }
   stdout.writeln(jsonEncode({'attempted': rows.length, 'passed': counts, 'held': failures}));
-  if (failures.isNotEmpty) throw StateError('${failures.length} source-native readers failed actual replay');
+  if (failures.isNotEmpty) {
+    throw StateError('${failures.length} source-native readers failed actual replay');
+  }
 }

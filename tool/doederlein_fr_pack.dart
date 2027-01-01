@@ -28,7 +28,8 @@ void main(List<String> args) {
         'the USA. CrispFolio extracted synonym-headed entries and stripped asterisk '
         'emphasis; French text retains transcription forms.',
     source: 'https://www.gutenberg.org/ebooks/73700',
-    revision: 'Project Gutenberg #73700; text SHA-256 '
+    revision:
+        'Project Gutenberg #73700; text SHA-256 '
         '480b3fbd9e571877803318594afc024b0f7175b305a5e1ae708fec126c671247',
     references: 'lexicon',
     notes: const [

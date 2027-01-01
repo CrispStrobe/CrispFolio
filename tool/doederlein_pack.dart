@@ -29,7 +29,8 @@ void main(List<String> args) {
         'public domain in the USA. Converted by CrispFolio; each synonym headword '
         'points to its article.',
     source: 'https://www.gutenberg.org/ebooks/33197',
-    revision: 'Project Gutenberg #33197; text SHA-256 '
+    revision:
+        'Project Gutenberg #33197; text SHA-256 '
         '213e18ea524e5f79eedb39da338c4d2bcef43d9de57b566786709bb18f9b0054',
     references: 'lexicon',
     notes: const [

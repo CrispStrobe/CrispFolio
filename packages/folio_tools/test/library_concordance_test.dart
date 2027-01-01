@@ -85,4 +85,68 @@ void main() {
     );
     expect(result, isNull);
   });
+
+  test(
+    'ARI-05: skips opening linked targets when a source edition has zero query matches',
+    () async {
+      final hitSource = _pack('hit.grc', 'grc', 'λόγος');
+      final missSource = _pack('miss.grc', 'grc', 'νοῦς');
+      final hitTarget = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'hit.en',
+                  title: 'hit.en',
+                  language: 'en',
+                  licence: Licence.parse('CC0-1.0'),
+                  attribution: 'synthetic',
+                  source: 'fixture',
+                ),
+              )
+              ..passage('1')
+              ..token('word', layers: {linkLayer(hitSource.info.id): '1'}))
+            .build(),
+      );
+      final missTarget = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'miss.en',
+                  title: 'miss.en',
+                  language: 'en',
+                  licence: Licence.parse('CC0-1.0'),
+                  attribution: 'synthetic',
+                  source: 'fixture',
+                ),
+              )
+              ..passage('1')
+              ..token('mind', layers: {linkLayer(missSource.info.id): '1'}))
+            .build(),
+      );
+      final packs = {
+        for (final p in [hitSource, missSource, hitTarget, missTarget]) p.info.id: p,
+      };
+      final opened = <String>[];
+      final inspected = <String>[];
+      final result = (await searchLibraryConcordance(
+        installed: [for (final p in packs.values) p.info],
+        open: (id) async {
+          opened.add(id);
+          return packs[id]!;
+        },
+        inspectLayers: (id) async {
+          inspected.add(id);
+          return packs[id]!.layerNames.toSet();
+        },
+        sourceLanguage: 'grc',
+        targetLanguage: 'en',
+        query: 'λογος',
+      ))!;
+
+      expect(result.pairs, 2);
+      expect(result.rows.single.rendering, 'word');
+      expect(inspected, containsAll(['hit.en', 'miss.en']));
+      // Only hit.en is opened in full; miss.en is never loaded because miss.grc had zero hits.
+      expect(opened, contains('hit.en'));
+      expect(opened, isNot(contains('miss.en')));
+    },
+  );
 }

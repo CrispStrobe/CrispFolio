@@ -228,6 +228,27 @@ class FolderLibrary
   @override
   Future<Pack> openTransient(String id) async => _open.get(id) ?? await _readPack(id);
 
+  /// Reads only the `FOLIO1` prefix and JSON header of [id] to return its
+  /// stored layer names without mapping or allocating token/index arrays.
+  Future<Set<String>> inspectLayerNames(String id) async {
+    final cached = _open.get(id);
+    if (cached != null) return cached.layerNames.toSet();
+    final file = _file(id);
+    if (!file.existsSync()) {
+      throw UserError('No text "$id".');
+    }
+    final raf = await file.open();
+    try {
+      final lazy = await LazyPackReader.open((offset, length) async {
+        await raf.setPosition(offset);
+        return raf.read(length);
+      });
+      return lazy.layerNames.toSet();
+    } finally {
+      await raf.close();
+    }
+  }
+
   @override
   Future<void> store(Uint8List bytes) async => save(PackInfo.peek(bytes)!.id, bytes);
 
