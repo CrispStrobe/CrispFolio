@@ -2,6 +2,8 @@
 
 Active, scoped work ahead for CrispFolio.
 
+- Restore paragraph spacing when switching off the last interlinear line. Check wrapped Greek text through Display twice, including word selection and independent gloss and translation layers.
+
 - Verify installed and fresh web readers on Munqidh 1.5, Genesis 1 and Luke 24. Check shell, worker and executable build identity and recovery without removing books or annotations.
 - Extend Arabic tables beyond the Munqidh candidates with separately reviewed classical forms and passive paradigms. Check new cells against independent examples.
 - Check stored WordNet versions in Downloads and offer an in-place upgrade for older packs without a sense index.

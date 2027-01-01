@@ -527,7 +527,11 @@ class _RowState extends State<_Row> {
 
   Widget _text(BuildContext context, Stretch part, List<Annotation> sourceNotes) {
     final rs = widget.rowStyle, pack = widget.pack;
-    if (widget.view == ReadingView.words) {
+    // Keep word mode selected so Display can restore the aids. With no
+    // second line the word grid would still pad every word and wrapped run.
+    final needsGrid =
+        rs.besideLinked || rs.showTransliteration || (rs.showGlosses && pack.hasLayer('gloss'));
+    if (widget.view == ReadingView.words && needsGrid) {
       final beside = widget.beside;
       return Padding(
         padding: const EdgeInsets.only(bottom: 6),

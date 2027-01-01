@@ -242,7 +242,35 @@ void main() {
     await tapVisible(tester, find.byTooltip('Options'));
     await tapVisible(tester, find.text('Glosses · Title of gr'));
     expect(line().glosses, isTrue);
+    await toggleOption(tester, 'Transliteration');
+    expect(line().glosses, isTrue);
     expect(line().translation?.info.id, 'de');
+  });
+
+  testWidgets('turning off the last word aid restores paragraph spacing', (tester) async {
+    final shelf = await shelfWith([
+      verses('gr', 'grc', {
+        '1:1': ['φῶς', ...List.filled(6, 'λόγος ἦν ἐκεῖ')].join(' '),
+      }),
+    ]);
+    shelf.views['gr'] = ReadingView.text;
+    await show(tester, shelf, phone, route: '/read/gr/JHN.1.1');
+    final paragraph = find.byType(PassageText).first;
+    final original = tester.getSize(paragraph);
+    await choose(tester, 'Word by word');
+    for (var i = 0; i < 2; i++) {
+      if (i > 0) await toggleOption(tester, 'Transliteration');
+      expect(interlinearRects(tester, 'logos'), isNotEmpty);
+      expect(
+        tester.getSize(find.byType(InterlinearText).first).height,
+        greaterThan(original.height),
+      );
+      await toggleOption(tester, 'Transliteration');
+      expect(find.byType(InterlinearText), findsNothing);
+      expect(tester.getSize(paragraph), original);
+    }
+    await tapWord(tester, 'φῶς');
+    expect(find.text('φῶς'), findsWidgets);
   });
 
   testWidgets('a translation read word by word has the original below', (tester) async {
