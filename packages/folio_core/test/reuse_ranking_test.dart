@@ -85,6 +85,19 @@ void main() {
         }),
       );
       expect(evaluateSavedReuseRanking(wrongDirection, gold)['true_positives'], 0);
+      // Rename IDs so their lexical ordering reverses, in both pinned inputs.
+      // A ranking must retain its directed source and target after the rename.
+      String rename(String json) => json
+          .replaceAll('z-source', '0-source')
+          .replaceAll('a-target', 'z-renamed-target');
+      final renamed = evaluateSavedReuseRanking(
+        SavedReuseRanking.parse(rename(jsonEncode(ranking.toJson()))),
+        rename(gold),
+        globalBudget: 1,
+      );
+      expect(renamed['recall_at_k'], result['recall_at_k']);
+      expect(renamed['mrr'], result['mrr']);
+      expect(renamed['mean_span_iou'], result['mean_span_iou']);
     },
   );
 }
