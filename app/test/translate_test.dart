@@ -212,6 +212,18 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
+  testWidgets('Bible model for secular Greek requires explicit selection', (tester) async {
+    final shelf = await shelfWith([importPlain('τίς οὗτος;', info('dialogue', 'grc', 'plain'))])
+      ..readers = ['de'];
+    await show(tester, shelf, desktop, route: '/read/dialogue/1');
+    await tapVisible(tester, find.byTooltip('Show another text beside this one'));
+    await tapVisible(tester, find.text('Translate by machine…'));
+    expect(find.text('Download the model'), findsNothing);
+    await tapVisible(tester, find.text('Try the Bible model'));
+    expect(find.textContaining('OPUS-MT tc-bible-big'), findsWidgets);
+    expect(find.text('Download the model'), findsOneWidget);
+  });
+
   testWidgets('a machine translates a section, and it stands beside the text', (tester) async {
     final shelf = await shelfWith([greek()])
       ..readers = ['de'];

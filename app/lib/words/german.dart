@@ -1,5 +1,16 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  'Try the Bible model': 'Bibelmodell ausprobieren',
+  'Experimental for Ancient Greek outside the Bible. It may invent verses.':
+      'Für Altgriechisch außerhalb der Bibel experimentell. Kann Verse erfinden.',
+  'Morphology shows word class and form. Syntax shows the relation and its head. Tap a word for details.': 'Morphologie zeigt Wortart und Form, Syntax die Beziehung und das Bezugswort. Für Details ein Wort antippen.',
+  '~ estimated · – unavailable': '~ geschätzt · – nicht verfügbar',
+  '{0} receives Ancient Greek as Modern Greek (el). Check the result against a published translation.': '{0} erhält Altgriechisch als Neugriechisch (el). Das Ergebnis mit einer veröffentlichten Übersetzung vergleichen.',
+  'Requires the native translation runtime on desktop':
+      'Benötigt die native Übersetzungssoftware der Desktop-App',
+  'Browser translation models must use less than 200 MB after conversion.':
+      'Übersetzungsmodelle müssen im Browser nach der Konvertierung weniger als 200 MB belegen.',
+  'No compatible local model is available for this text. Check the translation service settings.': 'Kein passendes lokales Modell für diesen Text verfügbar. Bitte die Einstellungen des Übersetzungsdienstes prüfen.',
   "Reference texts": "Referenztexte",
   "and · conjunction": "und · Konjunktion",
   "so · conjunction": "also · Konjunktion",

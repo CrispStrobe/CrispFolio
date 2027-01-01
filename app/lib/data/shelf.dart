@@ -1018,6 +1018,7 @@ class Shelf extends ChangeNotifier
 
   /// What stands below each word there, besides the translation.
   bool showTransliteration = true;
+  bool showMorphology = false, showSyntax = false;
   bool showJudaeoArabicScript = false;
   final glossEditions = <String>{};
 
@@ -1476,6 +1477,8 @@ class Shelf extends ChangeNotifier
       };
       bySentence = settings['bySentence'] as bool? ?? true;
       linkAlone = settings['linkAlone'] as bool? ?? true;
+      showMorphology = settings['inlineMorphology'] == true;
+      showSyntax = settings['inlineSyntax'] == true;
       showTransliteration = settings['transliteration'] as bool? ?? true;
       showJudaeoArabicScript = settings['judaeoArabicScript'] as bool? ?? false;
       glossEditions
@@ -2075,6 +2078,8 @@ class Shelf extends ChangeNotifier
       'bySentence': bySentence,
       'linkAlone': linkAlone,
       'transliteration': showTransliteration,
+      'inlineMorphology': showMorphology,
+      'inlineSyntax': showSyntax,
       'judaeoArabicScript': showJudaeoArabicScript,
       'glossEditions': glossEditions.toList(),
       'points': showPoints,

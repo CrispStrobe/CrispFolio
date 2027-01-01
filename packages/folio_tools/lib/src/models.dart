@@ -106,6 +106,15 @@ class TranslationModel extends LocalModel {
   /// Languages it translates into, with the code the model wants, if any.
   final Map<String, String?> to;
 
+  /// Outside scripture, allow the Bible model only by explicit selection.
+  bool experimentalFor(PackInfo text, String target) =>
+      text.references != 'bible' &&
+      text.language.split('-').first == 'grc' &&
+      from.contains('grc') &&
+      bibleOnly.contains('grc') &&
+      to.containsKey(target) &&
+      target != 'grc';
+
   /// Whether it is of use for this text. Texts give codes such as `la-x-medieval`.
   bool fits(PackInfo text, String target) {
     final language = text.language.split('-').first;

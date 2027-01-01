@@ -1,5 +1,16 @@
 /// The app's own words in French, by the English ones that stand in the code.
 const french = {
+  'Try the Bible model': 'Essayer le modèle biblique',
+  'Experimental for Ancient Greek outside the Bible. It may invent verses.':
+      'Expérimental pour le grec ancien hors de la Bible. Peut inventer des versets.',
+  'Morphology shows word class and form. Syntax shows the relation and its head. Tap a word for details.': 'La morphologie indique la classe et la forme du mot. La syntaxe indique la relation et le gouverneur. Touchez un mot pour les détails.',
+  '~ estimated · – unavailable': '~ estimation · – indisponible',
+  '{0} receives Ancient Greek as Modern Greek (el). Check the result against a published translation.': 'Le service {0} reçoit le grec ancien comme du grec moderne (el). Vérifiez le résultat avec une traduction publiée.',
+  'Requires the native translation runtime on desktop':
+      'Nécessite le moteur de traduction natif sur ordinateur',
+  'Browser translation models must use less than 200 MB after conversion.':
+      'Les modèles de traduction pour navigateur doivent occuper moins de 200 Mo après conversion.',
+  'No compatible local model is available for this text. Check the translation service settings.': 'Aucun modèle local compatible avec ce texte. Vérifiez les paramètres du service de traduction.',
   "Reference texts": "Textes de référence",
   "and · conjunction": "et · conjonction",
   "so · conjunction": "donc · conjonction",

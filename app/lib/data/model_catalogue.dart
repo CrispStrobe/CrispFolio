@@ -7,6 +7,8 @@ import 'word_alignment.dart' show hasNeuralEvidence, neuralEvidenceSource;
 /// The browser store and the inventory use the same local-model limits.
 enum BrowserModelRequirement { nativeHelper, translationConversion, extraWorkers, modelTooLarge }
 
+const browserTranslationLimitMB = 200;
+
 BrowserModelRequirement? browserModelRequirement(LocalModel model, int workers) {
   if (model is CrispNlpModel &&
       const {
@@ -24,7 +26,7 @@ BrowserModelRequirement? browserModelRequirement(LocalModel model, int workers) 
   if (model.convert && !model.convertsInPassing) {
     return BrowserModelRequirement.translationConversion;
   }
-  if (model.kept < 200) return null;
+  if (model.kept < browserTranslationLimitMB) return null;
   if (model is WordLinkModel && model.kept < 300) {
     return workers > 1 ? null : BrowserModelRequirement.extraWorkers;
   }

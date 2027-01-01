@@ -32,6 +32,37 @@ List<(String, String)> read(Pack a, int passage, Pack? b) => [
 ];
 
 void main() {
+  test('short dialogue turns keep Greek and German speaker labels with their speech', () {
+    final a = PackBuilder(info('a', 'grc', references: 'plain'))..passage('4a');
+    for (final (word, gap, speaker) in [
+      ('ΣΩ', '. ', 'A'),
+      ('Τίς', ' ', 'A'),
+      ('οὗτος', ';\n', 'A'),
+      ('ΕΥΘ', '. ', 'B'),
+      ('Διώκω', '.\n', 'B'),
+      ('ΣΩ', '. ', 'A'),
+      ('Τίνα', ';', 'A'),
+    ]) {
+      a.token(word, after: gap, layers: {speakerLayer: speaker});
+    }
+    final greek = Pack.open(a.build());
+    final german = text('b', 'de', {'4a': 'Sok. Wer ist es? Euth. Ich verfolge, Sok. Und wen?'});
+    final pairs = read(greek, 0, german);
+    expect(pairs, [
+      ('ΣΩ. Τίς οὗτος;', 'Sok. Wer ist es?'),
+      ('ΕΥΘ. Διώκω.', 'Euth. Ich verfolge,'),
+      ('ΣΩ. Τίνα;', 'Sok. Und wen?'),
+    ]);
+    expect(read(german, 0, greek), [for (final pair in pairs) (pair.$2, pair.$1)]);
+    final damaged = text('c', 'de', {'4a': 'Sok. Wer ist es? Ich verfolge. Sok. Und wen?'});
+    expect(read(greek, 0, damaged).any((pair) => pair.$1.endsWith('ΕΥΘ.')), isFalse);
+  });
+
+  test('Greek punctuation separates sentences in ordinary prose', () {
+    final greek = text('a', 'grc', {'1': 'ἓν δύο τρία; τέσσαρα πέντε ἕξ· ἑπτά.'});
+    expect(read(greek, 0, null).length, 3);
+  });
+
   final latin = text('la', 'la', {
     '1':
         'Omnis homo naturaliter scire desiderat. Signum est sensuum dilectio! '

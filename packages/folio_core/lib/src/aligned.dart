@@ -11,6 +11,7 @@ import 'numbering.dart';
 import 'marks_layer.dart';
 import 'pack.dart';
 import 'standoff_alignment.dart';
+import 'speakers.dart';
 
 /// A stretch of tokens; [to] is exclusive.
 typedef Stretch = ({int from, int to});
@@ -245,16 +246,27 @@ List<AlignedLine> _align(
   final verse =
       mine.any((s) => _verse(pack, s)) &&
       (other == null || whole.isNotEmpty && whole.every((s) => _verse(other, s)));
-  final a = mine.length == 1
-      ? _sentences(pack, mine.first, verse: verse)
-      : [for (final s in mine) ..._sentences(pack, s, verse: verse)];
+  // Speaker changes survive even when the translation omits line breaks.
+  // Use matching turns as anchors only when both sides agree on their count.
+  final dialogue = pack.hasLayer(speakerLayer) || other?.hasLayer(speakerLayer) == true;
+  List<Stretch> split(Pack book, List<Stretch> ranges, {bool turnsOnly = false}) => [
+    for (final range in ranges)
+      ..._sentences(book, range, verse: verse, dialogue: dialogue, turnsOnly: turnsOnly),
+  ];
+  if (dialogue && other != null && mine.length == 1 && whole.length == 1 && !linked(pack, other)) {
+    final left = split(pack, mine, turnsOnly: true), right = split(other, whole, turnsOnly: true);
+    if (left.length > 1 && left.length == right.length) {
+      return [
+        for (final (i, turn) in left.indexed) AlignedLine(turn, [right[i]]),
+      ];
+    }
+  }
+  final a = split(pack, mine);
   if (other == null || whole.isEmpty) return [for (final s in a) AlignedLine(s, const [])];
   if (a.length == 1) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
-  final b = whole.length == 1
-      ? _sentences(other, whole.first, verse: verse)
-      : [for (final s in whole) ..._sentences(other, s, verse: verse)];
+  final b = split(other, whole);
   if (b.length == 1 || a.length * b.length > 400000) {
     return [AlignedLine((from: mine.first.from, to: mine.last.to), whole)];
   }
@@ -486,18 +498,47 @@ bool _verse(Pack pack, Stretch s) {
   return false;
 }
 
-List<Stretch> _sentences(Pack pack, Stretch s, {required bool verse}) {
+// Short speech labels in editions without speaker metadata. Restrict this
+// heuristic to dialogue pairs, and require a boundary and a following speech.
+final _siglum = RegExp(r'^\p{Lu}\p{L}{1,5}$', unicode: true);
+final _capital = RegExp(r'^\p{Lu}', unicode: true);
+
+List<Stretch> _sentences(
+  Pack pack,
+  Stretch s, {
+  required bool verse,
+  required bool dialogue,
+  required bool turnsOnly,
+}) {
   final text = pack.layer('text')!, after = pack.layer('after')!, out = <Stretch>[];
+  final speakers = pack.layer(speakerLayer);
+  bool sign(int i) {
+    if (i + 1 >= s.to || !_isPointSpace(after.value(i)) || !_siglum.hasMatch(text.value(i))) {
+      return false;
+    }
+    if (i == s.from || _hasBreak(after.value(i - 1))) return true;
+    final before = after.value(i - 1);
+    return (_hasStop(before) || before.contains(',')) && _capital.hasMatch(text.value(i + 1));
+  }
+
   var from = s.from;
   for (var t = s.from; t + 1 < s.to; t++) {
     final gap = after.value(t);
-    // After one or two words, a stop is more often an abbreviation or a number.
-    final ends =
-        t - from >= 2 &&
-        _hasStop(gap) &&
-        _hasSpace(gap) &&
-        !_abbreviated(text.value(t), gap, pack.info.language);
-    if (!ends && !(verse && _hasBreak(gap))) continue;
+    final turn =
+        dialogue &&
+        (speakers != null
+            ? speakers.value(t) != speakers.value(t + 1) && speakers.value(t + 1).isNotEmpty
+            : sign(t + 1));
+    if (!turn) {
+      if (turnsOnly || (dialogue && sign(t))) continue;
+      // A question can be a single word in a rapid exchange.
+      final ends =
+          (t - from >= 2 || dialogue && (gap.contains('?') || gap.contains(';'))) &&
+          _hasStop(gap) &&
+          _hasSpace(gap) &&
+          !_abbreviated(text.value(t), gap, pack.info.language);
+      if (!ends && !(verse && _hasBreak(gap))) continue;
+    }
     out.add((from: from, to: t + 1));
     from = t + 1;
   }

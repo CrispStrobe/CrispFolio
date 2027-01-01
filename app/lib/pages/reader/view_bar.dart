@@ -1,5 +1,35 @@
 part of '../reader_page.dart';
 
+bool _hasForms(Pack pack) =>
+    pack.hasLayer('pos') || pack.hasLayer('morph') || familyOf(pack.info.language) == 'latin';
+
+Future<void> _analysisOptions(BuildContext context, Pack pack) => showDialog<void>(
+  context: context,
+  builder: (context) => AlertDialog(
+    title: Text(tr('Word analysis')),
+    content: SizedBox(
+      width: 480,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              tr(
+                'Morphology shows word class and form. Syntax shows the relation and its head. Tap a word for details.',
+              ),
+            ),
+            Text(tr('~ estimated · – unavailable')),
+            const SizedBox(height: 12),
+            ReadingAids(pack, kinds: const {AidKind.edition, AidKind.analysis}),
+          ],
+        ),
+      ),
+    ),
+    actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+  ),
+);
+
 /// Compact single-row reader toolbar with dropdowns for reading view, parallel
 /// comparison (including direct multi-column Bible editions), and display options.
 class _ViewBar extends StatelessWidget {
@@ -285,7 +315,7 @@ class _ViewBar extends StatelessWidget {
     final hasOptions =
         hasScores ||
         hasLetterScores ||
-        latin ||
+        byWord ||
         glosses ||
         points ||
         edition ||
@@ -466,6 +496,14 @@ class _ViewBar extends StatelessWidget {
                       case 'scoreLabels':
                         shelf.scoreLabels = !shelf.scoreLabels;
                         unawaited(shelf.saveSettings());
+                      case 'analysisOptions':
+                        unawaited(_analysisOptions(context, pack));
+                      case 'inlineMorphology':
+                        shelf.showMorphology = !shelf.showMorphology;
+                        unawaited(shelf.saveSettings());
+                      case 'inlineSyntax':
+                        shelf.showSyntax = !shelf.showSyntax;
+                        unawaited(shelf.saveSettings());
                       case 'latin':
                         shelf.showTransliteration = !shelf.showTransliteration;
                         unawaited(shelf.saveSettings());
@@ -606,6 +644,13 @@ class _ViewBar extends StatelessWidget {
                         _checkItem('scoreLabels', tr('Show word scores inline'), shelf.scoreLabels),
                       if (latin)
                         _checkItem('latin', tr('Transliteration'), shelf.showTransliteration),
+                      if (byWord) ...[
+                        if (_hasForms(pack))
+                          _checkItem('inlineMorphology', tr('Morphology'), shelf.showMorphology),
+                        if (pack.hasLayer('relation'))
+                          _checkItem('inlineSyntax', tr('Syntax'), shelf.showSyntax),
+                        _actionItem('analysisOptions', Icons.manage_search, tr('Word analysis')),
+                      ],
                       if (glosses)
                         _checkItem(
                           'glosses',

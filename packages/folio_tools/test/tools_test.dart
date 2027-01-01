@@ -2363,6 +2363,11 @@ void main() {
     final large = models.singleWhere((m) => m.id == 'many-languages');
     expect(large.fits(john, 'de'), isTrue);
     expect(large.fits(plato, 'de'), isFalse);
+    expect(large.experimentalFor(plato, 'de'), isTrue);
+    expect(large.experimentalFor(plato, 'fr'), isFalse);
+    expect(large.experimentalFor(john, 'de'), isFalse);
+    expect(TranslationService(ServiceKind.lingva).usesModernGreek('grc'), isTrue);
+    expect(TranslationService(ServiceKind.chat).usesModernGreek('grc'), isFalse);
     expect(large.fits(info('l', 'la-x-medieval', 'plain'), 'de'), isTrue);
     expect(models.singleWhere((m) => m.id == 'madlad').fits(plato, 'fr'), isTrue);
 

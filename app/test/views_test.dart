@@ -247,6 +247,37 @@ void main() {
     expect(line().translation?.info.id, 'de');
   });
 
+  for (final accessible in [false, true]) {
+    testWidgets('independent form and syntax rows (semantics $accessible)', (tester) async {
+      final source = PackBuilder(info('forms', 'grc', 'plain'))
+        ..passage('1')
+        ..token(
+          'λόγος',
+          after: ' ',
+          layers: {
+            'pos': 'NOUN',
+            'morph': 'Number=Sing|Case=Nom',
+            'relation': 'nsubj',
+            'head': '1',
+          },
+        )
+        ..token('ἦν', layers: {'pos': 'VERB', 'relation': 'root'});
+      final shelf = await shelfWith([ImportResult(source)]);
+      shelf.views['forms'] = ReadingView.words;
+      await show(tester, shelf, desktop, route: '/read/forms/1');
+      expect(interlinearRects(tester, 'noun nom.sg'), isEmpty);
+      await toggleOption(tester, 'Morphology');
+      expect(interlinearRects(tester, 'noun nom.sg'), hasLength(1));
+      await toggleOption(tester, 'Syntax');
+      expect(interlinearRects(tester, 'nsubj → ἦν'), hasLength(1));
+      await toggleOption(tester, 'Morphology');
+      expect(interlinearRects(tester, 'noun nom.sg'), isEmpty);
+      expect(interlinearRects(tester, 'root'), hasLength(1));
+      await tapInterlinear(tester, 'nsubj → ἦν');
+      expect(find.text('λόγος'), findsWidgets);
+    }, semanticsEnabled: accessible);
+  }
+
   testWidgets('turning off the last word aid restores paragraph spacing', (tester) async {
     final shelf = await shelfWith([
       verses('gr', 'grc', {

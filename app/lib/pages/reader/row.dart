@@ -64,6 +64,9 @@ class _RowStyle {
     showPlaces = shelf.showPlaces;
     showTerms = shelf.showTerms;
     showTransliteration = shelf.showTransliteration;
+    showMorphology = shelf.showMorphology && _hasForms(pack);
+    showSyntax = shelf.showSyntax && pack.hasLayer('relation');
+    estimated = (showMorphology || showSyntax) && isGuessed(pack.info);
     showGlosses = shelf.glossEditions.contains(pack.info.id);
     scoreLimits = shelf.scoreLimits;
     scoreColors = shelf.scoreColors;
@@ -144,6 +147,9 @@ class _RowStyle {
       showPlaces,
       showTerms,
       showTransliteration,
+      showMorphology,
+      showSyntax,
+      estimated,
       showJudaeoArabicScript,
       showGlosses,
       scoreColors,
@@ -530,7 +536,11 @@ class _RowState extends State<_Row> {
     // Keep word mode selected so Display can restore the aids. With no
     // second line the word grid would still pad every word and wrapped run.
     final needsGrid =
-        rs.besideLinked || rs.showTransliteration || (rs.showGlosses && pack.hasLayer('gloss'));
+        rs.besideLinked ||
+        rs.showMorphology ||
+        rs.showSyntax ||
+        rs.showTransliteration ||
+        (rs.showGlosses && pack.hasLayer('gloss'));
     if (widget.view == ReadingView.words && needsGrid) {
       final beside = widget.beside;
       return Padding(
@@ -542,6 +552,9 @@ class _RowState extends State<_Row> {
           translation: rs.besideLinked ? beside : null,
           originals: _arranged.originals,
           transliteration: rs.showTransliteration,
+          morphology: rs.showMorphology,
+          syntax: rs.showSyntax,
+          estimated: rs.estimated,
           scoreLimits: rs.scoreLimits,
           scoreColors: rs.scoreColors,
           scoreLabels: rs.scoreLabels,

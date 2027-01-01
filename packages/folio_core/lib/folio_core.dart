@@ -35,6 +35,7 @@ export 'src/fold.dart';
 export 'src/genealogy.dart';
 export 'src/incunabula.dart';
 export 'src/interlinear.dart';
+export 'src/interlinear_grammar.dart';
 export 'src/judaeo_arabic.dart';
 export 'src/latin_context.dart';
 export 'src/latin_hints.dart';

@@ -22,6 +22,9 @@ class InterlinearText extends StatefulWidget {
     this.translation,
     this.originals,
     this.transliteration = true,
+    this.morphology = false,
+    this.syntax = false,
+    this.estimated = false,
     this.glosses = true,
     this.scoreLimits = const (mt: .5, al: .5),
     this.scoreColors = false,
@@ -56,7 +59,7 @@ class InterlinearText extends StatefulWidget {
   /// interlinear text.
   final OriginalWords? originals;
   final double size;
-  final bool transliteration, glosses;
+  final bool transliteration, glosses, morphology, syntax, estimated;
 
   /// Whether words stand with the points or accents that a program added.
   final ScoreLimits scoreLimits;
@@ -107,6 +110,8 @@ class InterlinearText extends StatefulWidget {
 typedef _CachedUnit = ({
   String sourceWord,
   String? latin,
+  String? form,
+  String? syntax,
   String? gloss,
   String rendered,
   String sounds,
@@ -148,6 +153,7 @@ class _InterlinearTextState extends State<InterlinearText> {
   List<InterlinearUnit>? _cachedUnitsInput;
   Pack? _cachedTranslation;
   OriginalWords? _cachedOriginals;
+  (bool, bool, bool)? _grammar;
   bool _cachedTransliteration = false,
       _cachedGlosses = false,
       _cachedPoints = false,
@@ -176,7 +182,9 @@ class _InterlinearTextState extends State<InterlinearText> {
     final units = widget.units;
     final other = widget.translation;
     final originals = widget.originals;
-    if (identical(_cachedPack, pack) &&
+    final grammar = (widget.morphology, widget.syntax, widget.estimated);
+    if (_grammar == grammar &&
+        identical(_cachedPack, pack) &&
         _sameUnits(_cachedUnitsInput, units) &&
         identical(_cachedTranslation, other) &&
         identical(_cachedOriginals, originals) &&
@@ -196,6 +204,7 @@ class _InterlinearTextState extends State<InterlinearText> {
       other == null ? null : (_translationKeys[other] ??= Object()),
       originals == null ? null : (_translationKeys[originals.original] ??= Object()),
       widget.transliteration,
+      grammar,
       widget.glosses,
       points,
       caseEndings,
@@ -258,9 +267,20 @@ class _InterlinearTextState extends State<InterlinearText> {
         } else {
           sourceWord = u.text(pack).trim();
         }
+        String line(String Function(int) read) {
+          final labels = [for (var i = u.from; i < u.to; i++) read(i)];
+          return labels.map((label) => label.isEmpty ? '–' : label).join(' + ');
+        }
+
         built.add((
           sourceWord: sourceWord,
           latin: latin,
+          form: widget.morphology
+              ? line((i) => inlineForm(pack, i, estimated: widget.estimated))
+              : null,
+          syntax: widget.syntax
+              ? line((i) => inlineSyntax(pack, i, estimated: widget.estimated))
+              : null,
           gloss: gloss,
           rendered: rendered,
           sounds: sounds,
@@ -273,6 +293,7 @@ class _InterlinearTextState extends State<InterlinearText> {
       packCache[cacheKey] = (units: units, strings: built);
       out = built;
     }
+    _grammar = grammar;
     _cachedPack = pack;
     _cachedUnitsInput = units;
     _cachedTranslation = other;
@@ -376,6 +397,9 @@ class _InterlinearTextState extends State<InterlinearText> {
         target.add(
           Text(cached.latin!, style: small, textDirection: TextDirection.ltr, textScaler: scaler),
         );
+      }
+      for (final tag in [?cached.form, ?cached.syntax]) {
+        target.add(Text(tag, style: small, textDirection: TextDirection.ltr, textScaler: scaler));
       }
       if (cached.gloss != null) {
         target.add(
@@ -1044,6 +1068,8 @@ class _RenderInterlinearGrid extends RenderBox {
       if (cached.latin case final latin?) {
         addLine(latin, _smallStyle, TextDirection.ltr, null);
       }
+      if (cached.form case final form?) addLine(form, _smallStyle, TextDirection.ltr, null);
+      if (cached.syntax case final syntax?) addLine(syntax, _smallStyle, TextDirection.ltr, null);
       if (cached.gloss case final gloss?) {
         addLine(gloss, _smallStyle, TextDirection.ltr, null);
       }

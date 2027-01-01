@@ -242,6 +242,14 @@ class _TranslateHereState extends State<_TranslateHere> {
         tr('The result appears here. An online service receives the selected text.'),
         style: Theme.of(context).textTheme.bodySmall,
       ),
+      if (services.where((s) => s.usesModernGreek(info.language)).map((s) => s.host).join(', ')
+          case final hosts when hosts.isNotEmpty)
+        Text(
+          tr(
+            '{0} receives Ancient Greek as Modern Greek (el). Check the result against a published translation.',
+            [hosts],
+          ),
+        ),
       if (widget.note == null && services.any((s) => s.kind.listens))
         Text(
           tr('Language models may also receive preceding passages for context.'),
