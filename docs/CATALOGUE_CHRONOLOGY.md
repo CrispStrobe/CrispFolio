@@ -60,3 +60,30 @@ Reviewed 2026-12-31. The pilot contains bare factual year assertions, expressed 
 ## Search and ordering
 
 The picker offers independent event kind, known/unknown coverage, open-ended inclusive year bounds and date order. It uses CE/BCE astronomical years internally, and AH/BH year-only approximations with a one-year search tolerance. These conversions do not assert equivalent observed calendar dates. Search includes an author if an eligible claim of the chosen kind overlaps the range. Ordering uses the earliest stated lower bound of the chosen event; unknown or lower-unbounded authors sort last in either direction. Display labels retain the original date and evidence. Facet counts and TSV/JSONL/XLSX metadata exports follow the active date filter. No assertion is added for authorities missing reviewed evidence.
+
+### Additional catalogue authorities (2027-01-01)
+
+Fifteen bare year assertions across seven authors; the four new author records
+match existing offers in Arabic Wikisource/Quran Studies, Sefaria, Perseus,
+Diorisis and Latin Library/EEBO. Unknown dates remain unknown.
+
+| Authority | Independent reference | Assertions |
+|---|---|---|
+| Ibn Ṭufayl | [SEP, Islamic mysticism, winter 2023](https://plato.stanford.edu/archives/Win2023/entries/arabic-islamic-mysticism/) | Birth c. 1105, death 1185 |
+| Ibn Khaldūn | [1911 Encyclopaedia Britannica](https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FIbn_Khald%C5%ABn) | 1332–1406 |
+| Bar Hebraeus | [ISMI biographical record](https://ismi.mpiwg-berlin.mpg.de/biography/Barhebraeus_BEA.htm) | Birth 1225–1226, death 1286 |
+| al-Bīrūnī | [MacTutor, St Andrews](https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/) | 973–1048 |
+| Rashi | [Jewish Encyclopedia](https://www.jewishencyclopedia.com/articles/12585-rashi-solomon-bar-isaac) | 1040–1105 |
+| Galen | [SEP, fall 2016](https://plato.stanford.edu/archives/fall2016/entries/galen/) and [Cambridge Companion, 2008](https://www.cambridge.org/core/series/cambridge-companions-to-philosophy/36AD72026D6890A5E991E647F70B2937?pageNum=4) | Birth 129; separate approximate death proposals c. 200 and c. 216 |
+| Bede | [Oxford Bibliographies, Shaw, 2026](https://doi.org/10.1093/9780197858233.003.0226) | Birth 672–673, death 735 |
+
+All years CE. No claimed work completion dates from publication years. New
+primary subject tags for 18 exact work authorities cite the individual text
+and section in the claim; no tradition or regional labels inferred from script.
+For *India*, see also [Encyclopaedia Iranica, Bīrūnī viii](https://www.iranicaonline.org/articles/biruni-abu-rayhan-index/biruni-abu-rayhan-viii/);
+for *Theaetetus*, [SEP](https://plato.stanford.edu/entries/plato-theaetetus/);
+for Gersonides and Crescas, [SEP Medieval Philosophy](https://plato.stanford.edu/archives/win2024/entries/medieval-philosophy/).
+The existing Rashi on Amos, Galen On the Natural Faculties, and Bede's
+Ecclesiastical History catalogue offers use explicit title authority matches;
+other commentaries, continuations and similarly titled works are not
+automatically classified.

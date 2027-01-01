@@ -290,6 +290,39 @@ class ScholarlyIdentity {
 /// Reviewed canonical cross-tradition author authorities (`SCH-04`).
 const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
   ScholarlyAuthorRecord(
+    id: 'author:al-biruni',
+    preferredName: 'al-Bīrūnī',
+    aliases: ['Al-Biruni', 'Abu Rayhan al-Biruni', 'Abū Rayḥān al-Bīrūnī'],
+    scriptVariants: {
+      'ar': ['البيروني', 'أبو الريحان البيروني'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:rashi',
+    preferredName: 'Rashi',
+    aliases: ['Solomon bar Isaac', 'Solomon ben Isaac', 'Shlomo Yitzchaki'],
+    scriptVariants: {
+      'he': ['רש״י', 'שלמה יצחקי'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:galen',
+    preferredName: 'Galen',
+    aliases: ['Galen of Pergamum', 'Galēnos', 'Galenus'],
+    scriptVariants: {
+      'grc': ['Γαληνός'],
+      'ar': ['جالينوس'],
+    },
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:bede',
+    preferredName: 'Bede',
+    aliases: ['Venerable Bede', 'Beda Venerabilis', 'Beda'],
+    scriptVariants: {
+      'la': ['Beda Venerabilis'],
+    },
+  ),
+  ScholarlyAuthorRecord(
     id: 'author:maimonides',
     preferredName: 'Maimonides',
     floruit: '1138–1204',
@@ -1043,6 +1076,48 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).
 const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
+  ScholarlyWorkRecord(
+    id: 'work:al-biruni/india',
+    authorId: 'author:al-biruni',
+    preferredTitle: 'Taḥqīq mā li-l-Hind',
+    originalLanguage: 'ar',
+    titleVariants: {
+      'ar': ['تحقيق ما للهند'],
+      'en': ['Alberuni’s India'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:rashi/commentary-on-amos',
+    authorId: 'author:rashi',
+    preferredTitle: 'Rashi on Amos',
+    originalLanguage: 'he',
+    titleVariants: {
+      'he': ['רש״י על עמוס'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:galen/on-the-natural-faculties',
+    authorId: 'author:galen',
+    preferredTitle: 'De naturalibus facultatibus',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'en': ['On the Natural Faculties'],
+      'grc': ['Περὶ φυσικῶν δυνάμεων'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:bede/ecclesiastical-history',
+    authorId: 'author:bede',
+    preferredTitle: 'Historia ecclesiastica gentis Anglorum',
+    originalLanguage: 'la',
+    titleVariants: {
+      'en': [
+        'Ecclesiastical History of the English Nation',
+        'Bede\'s Ecclesiastical History of England',
+        'Ecclesiastical History of the English People',
+      ],
+    },
+  ),
   ScholarlyWorkRecord(
     id: 'work:maimonides/guide-for-the-perplexed',
     authorId: 'author:maimonides',

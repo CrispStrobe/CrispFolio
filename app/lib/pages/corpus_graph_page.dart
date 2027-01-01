@@ -114,8 +114,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       _inspectedNode = null;
       _runQuery();
     } on Object catch (error) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
+      }
     } finally {
       if (mounted) setState(() => _busy = false);
     }

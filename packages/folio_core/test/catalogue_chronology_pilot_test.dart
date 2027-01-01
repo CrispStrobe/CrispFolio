@@ -14,8 +14,8 @@ PackInfo edition(String id, String? author) => PackInfo(
 void main() {
   test('every pilot factual claim has a reviewed authority, rights and evidence', () {
     final ids = canonicalScholarlyAuthors.map((a) => a.id).toSet();
-    expect(cataloguePilotDateClaims, hasLength(180));
-    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(62));
+    expect(cataloguePilotDateClaims, hasLength(195));
+    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(69));
     for (final claim in cataloguePilotDateClaims) {
       expect(ids, contains(claim.authorId));
       expect(claim.licence.storeSafe, isTrue);
@@ -23,6 +23,27 @@ void main() {
       expect(claim.sourceRevision, isNotEmpty);
       expect(AuthorDateClaim.fromJson(claim.toJson()).toJson(), claim.toJson());
     }
+  });
+
+  test('new authorities retain uncertainty and resolve the catalogue spellings', () {
+    final chronology = CatalogueAuthorChronology(forStore: true);
+    for (final (name, id) in [
+      ('البيروني', 'al-biruni'),
+      ('al-Bīrūnī', 'al-biruni'),
+      ('רש״י', 'rashi'),
+      ('Rashi', 'rashi'),
+      ('Γαληνός', 'galen'),
+      ('Galen', 'galen'),
+      ('Beda Venerabilis', 'bede'),
+      ('Bede', 'bede'),
+    ]) {
+      expect(chronology.authorIdFor(edition(name, name)), 'author:$id');
+    }
+    final galen = chronology.index.claimsFor('author:galen', HistoricalDateKind.death);
+    expect(galen.map((c) => c.from!.year), unorderedEquals([200, 216]));
+    expect(galen.every((c) => c.precision == HistoricalDatePrecision.approximate), isTrue);
+    final bede = chronology.index.claimsFor('author:bede', HistoricalDateKind.birth).single;
+    expect((bede.from!.year, bede.through!.year), (672, 673));
   });
 
   test('the pilot resolves script variants without inventing dates or identities', () {

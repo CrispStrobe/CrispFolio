@@ -11,6 +11,60 @@ import 'work_identity.dart';
 /// or geographic origin is inferred from language, name or collection.
 final cataloguePilotClaims = List<CatalogueFacetClaim>.unmodifiable([
   for (final (work, subject, evidence) in const [
+    ('aristotle/physics', 'philosophy/natural-philosophy', 'Physics I.1–2 (principles of nature)'),
+    (
+      'aristotle/posterior-analytics',
+      'philosophy/logic',
+      'Posterior Analytics I.1–2 (demonstration)',
+    ),
+    ('aristotle/prior-analytics', 'philosophy/logic', 'Prior Analytics I.1–2 (syllogism)'),
+    (
+      'aristotle/politics',
+      'philosophy/political-philosophy',
+      'Politics I.1–2 (the city and association)',
+    ),
+    ('plato/theaetetus', 'philosophy/epistemology', 'Theaetetus 145e–151d (what knowledge is)'),
+    ('plato/parmenides', 'philosophy/metaphysics', 'Parmenides 130a–135d (forms)'),
+    ('porphyry/isagoge', 'philosophy/logic', 'Isagoge, introduction (genus, species, difference)'),
+    (
+      'al-kindi/on-first-philosophy',
+      'philosophy/metaphysics',
+      'On First Philosophy I (first cause)',
+    ),
+    (
+      'ibn-tufayl/hayy-ibn-yaqzan',
+      'philosophy/epistemology',
+      'Ḥayy ibn Yaqẓān, inquiry into knowledge through experience',
+    ),
+    ('ibn-khaldun/muqaddima', 'history', 'Muqaddima, introduction (nature of historical inquiry)'),
+    (
+      'gersonides/milhamot-hashem',
+      'philosophy/metaphysics',
+      'Milḥamot ha-Shem, books I and III (soul and divine knowledge)',
+    ),
+    (
+      'hasdai-crescas/or-hashem',
+      'religion/theology',
+      'Or ha-Shem I (existence and attributes of God)',
+    ),
+    ('anselm-of-canterbury/monologion', 'religion/theology', 'Monologion 1–4 (supreme nature)'),
+    ('william-of-ockham/summa-logicae', 'philosophy/logic', 'Summa logicae I.1 (terms)'),
+    (
+      'al-biruni/india',
+      'religion',
+      'Taḥqīq mā li-l-Hind, ch. 2 (religious beliefs); Encyclopaedia Iranica, Bīrūnī viii',
+    ),
+    ('rashi/commentary-on-amos', 'religion', 'Rashi on Amos 1 (biblical commentary)'),
+    (
+      'galen/on-the-natural-faculties',
+      'science/medicine',
+      'De naturalibus facultatibus I.1 (nature and bodily functions)',
+    ),
+    (
+      'bede/ecclesiastical-history',
+      'history',
+      'Historia ecclesiastica gentis Anglorum, preface and book I',
+    ),
     ('aristotle/nicomachean-ethics', 'philosophy/ethics', 'Nicomachean Ethics I.1–2'),
     ('aristotle/metaphysics', 'philosophy/metaphysics', 'Metaphysics IV.1'),
     ('aristotle/de-anima', 'philosophy/natural-philosophy', 'De anima I.1'),

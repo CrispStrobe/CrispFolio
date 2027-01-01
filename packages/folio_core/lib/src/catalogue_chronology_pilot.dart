@@ -20,6 +20,60 @@ const _bce = HistoricalDateEra.bce;
 final cataloguePilotDateClaims = List<AuthorDateClaim>.unmodifiable([
   for (final (author, source, revision, dates) in const [
     (
+      'ibn-tufayl',
+      'https://plato.stanford.edu/archives/Win2023/entries/arabic-islamic-mysticism/',
+      'winter 2023 archive',
+      [
+        (_birth, _approx, _ce, 1105, 1105, 'c. 1105 CE'),
+        (_death, _exact, _ce, 1185, 1185, '1185 CE'),
+      ],
+    ),
+    (
+      'ibn-khaldun',
+      'https://en.wikisource.org/wiki/1911_Encyclop%C3%A6dia_Britannica%2FIbn_Khald%C5%ABn',
+      '1911 edition',
+      [(_birth, _exact, _ce, 1332, 1332, '1332 CE'), (_death, _exact, _ce, 1406, 1406, '1406 CE')],
+    ),
+    (
+      'bar-hebraeus',
+      'https://ismi.mpiwg-berlin.mpg.de/biography/Barhebraeus_BEA.htm',
+      'consulted 2027-01-01',
+      [
+        (_birth, _range, _ce, 1225, 1226, '1225–1226 CE'),
+        (_death, _exact, _ce, 1286, 1286, '1286 CE'),
+      ],
+    ),
+    (
+      'al-biruni',
+      'https://mathshistory.st-andrews.ac.uk/Biographies/Al-Biruni/',
+      'consulted 2027-01-01',
+      [(_birth, _exact, _ce, 973, 973, '973 CE'), (_death, _exact, _ce, 1048, 1048, '1048 CE')],
+    ),
+    (
+      'rashi',
+      'https://www.jewishencyclopedia.com/articles/12585-rashi-solomon-bar-isaac',
+      '1901–1906 edition',
+      [(_birth, _exact, _ce, 1040, 1040, '1040 CE'), (_death, _exact, _ce, 1105, 1105, '1105 CE')],
+    ),
+    (
+      'galen',
+      'https://plato.stanford.edu/archives/fall2016/entries/galen/',
+      'fall 2016 archive',
+      [(_birth, _exact, _ce, 129, 129, '129 CE'), (_death, _approx, _ce, 200, 200, 'c. 200 CE')],
+    ),
+    (
+      'galen',
+      'https://www.cambridge.org/core/series/cambridge-companions-to-philosophy/36AD72026D6890A5E991E647F70B2937?pageNum=4',
+      'Cambridge Companion to Galen (2008)',
+      [(_death, _approx, _ce, 216, 216, 'c. 216 CE (alternative)')],
+    ),
+    (
+      'bede',
+      'https://doi.org/10.1093/9780197858233.003.0226',
+      '2026-07-07',
+      [(_birth, _range, _ce, 672, 673, '672–673 CE'), (_death, _exact, _ce, 735, 735, '735 CE')],
+    ),
+    (
       'aristotle',
       'https://plato.stanford.edu/entries/aristotle/',
       '2020-08-25',

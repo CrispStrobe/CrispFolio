@@ -252,8 +252,9 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
         throw FormatException('Dictionary verification failed: ${info.id}');
       }
       final result = importElementaryLewis(utf8.decode(bytes), info);
-      if (result.pack.passageCount != 17582)
+      if (result.pack.passageCount != 17582) {
         throw FormatException('Incomplete dictionary: ${info.id}');
+      }
       return result;
     },
     alsoMade: true,
