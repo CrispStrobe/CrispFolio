@@ -17,6 +17,8 @@ const _senPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
+const _georges1843Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1f93780a1c750172e2330b210f12f804bac3f249/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4a7585ad42452204f2f6668f675c083b25b489ab/packs';
 const _wahrmundPacks =
@@ -661,6 +663,35 @@ final _ingerslevDe = CatalogueEntry.made(
   ),
   madeAt: _ingerslevPacks,
   madeSha256: '17c6e6bd55b4984993771b29a3c1b0d297c08f6f62802a0e56e11e110e99be3b',
+);
+
+
+final _georges1843 = CatalogueEntry.made(
+  21.2,
+  () => PackInfo(
+    id: 'georges-1843',
+    title: 'Georges 1843 · Lateinisch-deutsches Handwörterbuch (OCR, needs review)',
+    author: 'Karl Ernst Georges',
+    edition: 'Leipzig 1843 · ETH Zürich Rar 45845 · PDM 1.0 · 33,595 OCR candidate entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Karl Ernst Georges, Lateinisch-deutsches Handwörterbuch (Leipzig 1843). '
+        'ETH-Bibliothek Zürich, Rar 45845, DOI 10.3931/e-rara-102286, Public Domain Mark 1.0. '
+        'OCR transcription from the ETH ALTO/IIIF scans by CrispFolio, marked needs_review; '
+        'not independently collated.',
+    source: 'https://doi.org/10.3931/e-rara-102286',
+    revision:
+        'Leipzig 1843 · ETH Rar 45845 · OCR TEI SHA-256 b5930964fc46ef9eafc16c729fa3b96a516f6c33eb5402d43474864c3fc9f4b4',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 print; full OCR candidate pack from both ETH volumes. Senses are labelled "OCR ungeprüft"; the 67 reviewed senses remain distinguishable.',
+      'All 33,595 entries retain source canvas/page links and original OCR text; OCR errors, continuation fragments and column artifacts remain. Check the cited scans before quoting.',
+      'Raw candidate JSONL, full OCR TEI and the separate reviewed sample are mirrored under lexicons/a/georges-1843/.',
+    ],
+  ),
+  madeAt: _georges1843Packs,
+  madeSha256: '6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1',
 );
 
 final _redhouseOtaEn = CatalogueEntry.made(

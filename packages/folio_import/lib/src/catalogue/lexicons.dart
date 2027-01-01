@@ -305,6 +305,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _freeDictLatDeu,
   _freeDictLatEng,
   _ingerslevDe,
+  _georges1843,
   _doederleinSynonymes,
   _doederleinSynonymesFr,
   _latinWordNet,

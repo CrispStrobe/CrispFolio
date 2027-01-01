@@ -237,7 +237,7 @@
       "source": "ETH-Bibliothek Zürich, Rar 45845, vols. I–II; https://doi.org/10.3931/e-rara-102286",
       "licence": "Public Domain Mark 1.0 (ETH scans); derived transcription by project tooling",
       "tier": "A",
-      "status": "mirrored_candidate_not_catalogue",
+      "status": "integrated",
       "articles": 33688,
       "senses": 63646,
       "citations": 54454,
@@ -252,7 +252,13 @@
         "lexicons/a/georges-1843/metadata.json"
       ],
       "entries_sha256": "2b580738ad4f900dcc148db6ff35e97a05db4355b2b1e683f5f247afe4649f33",
-      "notes": "Candidate OCR corpus and 12 abstracted reviewed sample articles kept separate; no app catalogue entry. Sample audit before correction: 36/67 German excerpts and 54/212 snippets recovered; diagnostic only, not corpus precision. Never expose raw candidates as verified translations or gold labels."
+      "notes": "Full ETH 1843 OCR candidate corpus from both volumes is integrated as catalogue pack georges-1843 (33,595 entries, needs_review); unreviewed OCR senses are explicitly labelled and the 67 reviewed senses plus the separate 22-entry scan sample remain distinguishable. Not independently collated; unreviewed OCR is not gold.",
+      "catalogue_id": "georges-1843",
+      "pack_revision": "1f93780a1c750172e2330b210f12f804bac3f249",
+      "pack_path": "packs/georges-1843.folio.gz",
+      "pack_bytes": 21162344,
+      "pack_sha256": "6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1",
+      "catalogue_articles": 33595
     },
     {
       "id": "jastrow",

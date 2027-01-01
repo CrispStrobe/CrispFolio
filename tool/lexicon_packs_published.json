@@ -915,6 +915,17 @@
           "sha256": "9e09aad4ccf81f4639bab7e57cc219c23781580569f0a057ff5fefe4a010ddd0"
         }
       ]
+    },
+    {
+      "revision": "1f93780a1c750172e2330b210f12f804bac3f249",
+      "note": "Published full-volume Georges 1843 Latin-German OCR candidate pack from mirrored ETH TEI.",
+      "files": [
+        {
+          "path": "packs/georges-1843.folio.gz",
+          "bytes": 21162344,
+          "sha256": "6a97abdd2d22e2dd9a6709aab13d9c2eb2060fdb1fdbedabc20aa3c652e213c1"
+        }
+      ]
     }
   ]
 }

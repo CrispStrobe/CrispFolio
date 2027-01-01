@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Integrated full-volume Georges 1843 Latin–German OCR candidate into the catalogue (HF `1f93780a1c750172e2330b210f12f804bac3f249`).**
+  - Built the `georges-1843` pack from the mirrored 33,595-entry ETH TEI (21.2 MB, SHA-256 `6a97abdd…`) with OCR senses explicitly marked `needs_review`; added the catalogue pin/entry, audit receipt and publication register while keeping the 22-entry scan sample and 12-article reviewed extract separate.
+
 - **Rebuilt 13 large Wiktionary packs with unified structured lexical annotations (HF `6bfb7f25d7852e341220b57376fa36ffdf01be46`).**
   - Republished `wikt-grc`, `wikt-grc-de`, `wikt-he`, `wikt-arc`, `wikt-syc`, `wikt-ar`, `wikt-fa`, `wikt-ota`, `wikt-cop`, `wikt-gmh`, `wikt-goh`, `wikt-la-de` and `wikt-tr`; added `_wiktionaryPacks` pin and updated catalogue sizes, audit receipts and publication register. `wikt-la` rebuild was deferred because its 110 MB source did not finish within the local build window.
 

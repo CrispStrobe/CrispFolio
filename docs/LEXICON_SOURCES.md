@@ -27,7 +27,7 @@ The reader links to [the individual Georges article](https://poliorcetes.github.
 
 ### Bring your own file
 
-For the bundled selection, open a Latin word, choose **Latin dictionary** and add **Georges 1843 · Latin–German (selected entries)**. The [22 entries](../tool/georges1843/README.md) include 61 excerpts. The separate Georges (de) link opens the later edition.
+For the bundled selection, open a Latin word, choose **Latin dictionary** and add **Georges 1843 · Latin–German (selected entries)**. The [22 entries](../tool/georges1843/README.md) include 61 excerpts. The two ETH volumes are also available as the `georges-1843` catalogue OCR candidate pack (33,595 entries, `needs_review`; 21.2 MB, SHA-256 `6a97abdd…`); the separate Georges (de) link opens the later edition.
 
 For another local file, choose **Open files**. Import a Dictan FDB v3 file, a ZIP containing a DictUnifier .dictionary folder, or the Body.data file itself. For a bare Body.data choose the headword language manually. The app reads these dictionaries on the device. It leaves the licence unknown unless you provide one. For StarDict, you can also select a .tar.bz2 archive directly.
 
@@ -75,7 +75,7 @@ The [Zürich resource list](https://www.ub.uzh.ch/apps/fachinformationen/de/api/
 | **Souter**, *A Glossary of Later Latin to 600 A.D.* (Oxford 1957) | la → en | **Not installed.** Modern reference work; no clear reusable digital transcription located; rights status needs edition-specific review. |
 | **Lewis & Short**, *A Latin Dictionary* (1879; Andrews/Freund foundation) | la → en | **Installed** as `lewis-short` — same title as the first row. |
 
-The current Latin→German additions are `wikt-la-de`, `freedict-lat-deu`, `ingerslev-de` (OCR, `needs_review`) and the `georges-1843` candidate corpus (reviewed sample only, not a catalogue dictionary). Latin→English additionally has `freedict-lat-eng` and `wikt-la` alongside `lewis-short`, `elementary-lewis`, `whitaker-la` and `elyot-1538`.
+The current Latin→German additions are `wikt-la-de`, `freedict-lat-deu`, `ingerslev-de` (OCR, `needs_review`) and `georges-1843` (full two-volume ETH OCR candidate, 33,595 entries, `needs_review`; the reviewed sample stays separate). Latin→English additionally has `freedict-lat-eng` and `wikt-la` alongside `lewis-short`, `elementary-lewis`, `whitaker-la` and `elyot-1538`.
 
 ### Gesenius editions and repositories compared (31 December 2026)
 
