@@ -43,6 +43,8 @@ const _camenaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/98f6c9b1e367be88e8a5a930058cccc734e78f3e/packs';
 const _classicalLexicaWave2Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b6f111c0213bd552e7cfddc198779d986b808c28/packs';
+const _camenaWave3Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9eb986adb30da9dda330e79185d0fd28bc996975/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1540,4 +1542,86 @@ final _kazimirski1860Ocr = CatalogueEntry.made(
   ),
   madeAt: _classicalLexicaWave2Packs,
   madeSha256: '0a34a2abef6ef5c6d7c78601daaf23d17a6ba3fb4c5d9d78372c409b9adbbba2',
+);
+
+final _camenaTeissier1686 = CatalogueEntry.made(
+  3.0,
+  () => PackInfo(
+    id: 'camena-teissier-1686',
+    title: 'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
+    author: 'Antoine Teissier',
+    edition: 'Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5,315 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Antoine Teissier, Catalogus Auctorum qui Librorum Catalogos, Indices, Bibliothecas, '
+        'Virorum Litteratorum Elogia, Vitas, aut Orationes Funebres scriptis consignarunt '
+        '(Geneva: Samuel De Tournes, 1686–1705). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/teissier.html',
+    revision: 'CAMENA TEI SHA-256 d7f80fe9e72efcd87faf12454762031ded63b339cb250230bfa9daf4a482fab9',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z early modern bibliographical lexicon of cataloguers, biographers, and library indices.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-teissier-1686/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: 'd376553091e0ffd56a83da39c7ee7883d07f92882378685ed39f9e7cab2a1b31',
+);
+
+final _camenaAlegambe1643 = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'camena-alegambe-1643',
+    title: 'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
+    author: 'Philippe Alegambe SJ',
+    edition: 'Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0) · 1,686 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Philippe Alegambe SJ, Bibliotheca Scriptorum Societatis Iesu (Antwerp: Joannes '
+        'Meursius, 1643). Digitized by CAMENA (Heidelberg University / University of '
+        'Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/alegambe.html',
+    revision: 'CAMENA TEI SHA-256 afe2040be171437f012608af1dc1fd39897ed7ebc1d0a89375a16ab0cb448cd7',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z bio-bibliographical lexicon of Jesuit theologians, philosophers, scientists, and humanist writers.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-alegambe-1643/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: 'f0a479eac61b3bb3e4477be7243323f43763498ec818982a1d8cee4c796ea47c',
+);
+
+final _camenaLycosthenes1602 = CatalogueEntry.made(
+  2.7,
+  () => PackInfo(
+    id: 'camena-lycosthenes-1602',
+    title: 'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
+    author: 'Conrad Lycosthenes (Konrad Wolffhart)',
+    edition: 'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Conrad Lycosthenes, Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus '
+        '(Geneva: Iacobus Stoer, 1602). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/lycosthenes.html',
+    revision: 'CAMENA TEI SHA-256 7bcb88f3c3e6fef7fbe8746840ca11a7811f650a7d5f00d4fbd023dc6645a7bd',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Complete A–Z topical encyclopedia of classical Greek and Latin apophthegms (loci communes); embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-lycosthenes-1602/.',
+    ],
+  ),
+  madeAt: _camenaWave3Packs,
+  madeSha256: '15687b796b04a709ac989317ad07bfe4d8a5a00498775d6400dc92872d681d13',
 );

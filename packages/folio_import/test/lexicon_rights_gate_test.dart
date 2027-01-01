@@ -116,6 +116,9 @@ void main() {
       'camena-weinrich-1677',
       'camena-koenig-1678',
       'camena-manutius-adagia-1603',
+      'camena-teissier-1686',
+      'camena-alegambe-1643',
+      'camena-lycosthenes-1602',
     ]) {
       final info = byId[tierBId];
       expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');

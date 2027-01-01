@@ -655,4 +655,16 @@ const frenchTitles = {
       'Dictionnaire arabe–français de Kazimirski · 1860 (2 vol., OCR, à réviser)',
   'Paris 1860 (2 vols.) · IA Public Domain OCR, 20,012 candidate entries':
       'Paris 1860 (2 vol.) · IA domaine public OCR, 20 012 entrées candidates',
+  'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)':
+      'Catalogus Auctorum qui Librorum Catalogos scriptis consignarunt (Teissier, 1686)',
+  'Geneva 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5,315 entries':
+      'Genève 1686–1705 · CAMENA TEI (CC BY-SA 4.0) · 5 315 entrées',
+  'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)':
+      'Bibliotheca Scriptorum Societatis Iesu (Alegambe, 1643)',
+  'Antwerp 1643 · CAMENA TEI (CC BY-SA 4.0) · 1,686 entries':
+      'Anvers 1643 · CAMENA TEI (CC BY-SA 4.0) · 1 686 entrées',
+  'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)':
+      'Apophthegmata ex Probatis Graecae Latinaeque Linguae Scriptoribus (Lycosthenes, 1602)',
+  'Geneva 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entries':
+      'Genève 1602 · CAMENA TEI (CC BY-SA 4.0) · 668 entrées',
 };

@@ -198,5 +198,9 @@ Per the official [BSB MDZ FAQ](https://www.digitale-sammlungen.de/en/faq) and [R
   - `camena-weinrich-1677` (Weinrich, *Aerarium Poeticum* 1677, **6,769** Latin–German poetic thesaurus articles with 5,014 searchable German gloss variants, SHA-256 `b86571681057…`)
   - `camena-koenig-1678` (König, *Bibliotheca Vetus et Nova* 1678, **21,349** A–Z author bio-bibliographical articles, SHA-256 `36388e16bfe2…`)
   - `camena-manutius-adagia-1603` (Erasmus / Manuzio, *Adagia* 1603, **4,503** classical Latin & Greek proverb/idiom articles with 3,804 decoded polytonic Greek entries, SHA-256 `207c673ddc65…`)
+- **Tier B — CAMENA *Thesaurus Eruditionis* Wave 3 reference packs (published & read-back verified at [HF revision `9eb986ad`](https://huggingface.co/datasets/cstr/crispfolio-sources/tree/9eb986adb30da9dda330e79185d0fd28bc996975), [run 53137577920](https://github.com/CrispStrobe/CrispFolio/actions/runs/53137577920))**: Three further `CC-BY-SA-4.0` Neo-Latin reference lexica (**7,669 articles**, 8.82 MB `.folio.gz` total, strictly Tier B download-only, bringing CAMENA dictionaries to **15 packs / 189,364 articles**):
+  - `camena-teissier-1686` (Teissier, *Catalogus Auctorum* 1686–1705, **5,315** A–Z bibliographical articles, SHA-256 `d376553091e0…`)
+  - `camena-alegambe-1643` (Alegambe, *Bibliotheca Scriptorum Societatis Iesu* 1643, **1,686** A–Z Jesuit bio-bibliographical articles, SHA-256 `f0a479eac61b…`)
+  - `camena-lycosthenes-1602` (Lycosthenes, *Apophthegmata* 1602, **668** A–Z topical classical apophthegm loci communes, SHA-256 `15687b796b04…`)
 
 
