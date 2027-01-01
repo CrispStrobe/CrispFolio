@@ -552,6 +552,23 @@ void main() {
       expect(passReport.toMarkdown(), contains('## Grammar Evaluation by Treebank'));
       expect(passReport.toJson()['ud_treebanks'], isNotEmpty);
 
+      // The standalone UD evaluator must enforce the same evidence boundary.
+      // Legacy synthetic replay remains supported, but cannot be relabelled
+      // empirical without a complete v2 provenance manifest.
+      for (final schema in [1, 2]) {
+        final empirical = parseStudyBenchmarkManifest(
+          jsonEncode({
+            ...baseManifest,
+            'schema_version': schema,
+            'evidence_kind': 'realEvaluation',
+          }),
+        );
+        expect(
+          () => evaluateUdManifest(empirical, packs, validateV2: false),
+          throwsFormatException,
+        );
+      }
+
       // Negative test 1: shifted span [1,2) with unchanged hit total (1 == 1) MUST FAIL.
       final shifted = Map<String, Object?>.from(baseManifest)
         ..['query_checks'] = [

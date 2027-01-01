@@ -354,4 +354,38 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.textContaining('Node #2 · word'), findsOneWidget);
   });
+
+  testWidgets('CorpusGraphPage opens directly on focused passage nodes when initialRef is set', (
+    tester,
+  ) async {
+    tester.view
+      ..physicalSize = const Size(1000, 1200)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    final pack = _samplePack();
+    await tester.pumpWidget(
+      MaterialApp(
+        home: CorpusGraphPage(pack: pack, initialRef: 'GEN.1.2'),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    // Opens directly on the Structural Query tab with the focused passage card visible.
+    expect(find.byKey(const ValueKey('focused-passage-card')), findsOneWidget);
+    expect(find.text('Passage GEN.1.2 (3 nodes)'), findsOneWidget);
+    expect(find.textContaining('אֱלֹהִים'), findsWidgets);
+
+    // Switch directly to word#3 via the focused passage ChoiceChip.
+    final wordChip = find.widgetWithText(ChoiceChip, 'word#3');
+    expect(wordChip, findsOneWidget);
+    await tester.ensureVisible(wordChip);
+    await tester.tap(wordChip);
+    await tester.pumpAndSettle();
+    expect(find.textContaining('Node #3 · word'), findsOneWidget);
+
+    // Clear passage focus hides the banner.
+    await tester.tap(find.byTooltip('Clear passage focus'));
+    await tester.pumpAndSettle();
+    expect(find.byKey(const ValueKey('focused-passage-card')), findsNothing);
+  });
 }

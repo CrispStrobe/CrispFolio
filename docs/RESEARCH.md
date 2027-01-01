@@ -1,5 +1,8 @@
 # Reproducible corpus studies
 
+See the [independent validation report (2027-01-01)](research/validation-report.md)
+for executed independent comparisons, historical scale measurements, and their limitations.
+
 Use **Statistics → Research recipes** to assemble an analysis, or supply its JSON to
 `folio research`. Both interfaces call the same read-only command. The editor accepts data
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
@@ -228,10 +231,19 @@ rejected rather than reported as zero observations, and unsupported `kind` or
 
 #### Replay the frozen Latin and Ancient Greek baseline
 
-The repository ships a rights-cleared CC0 Latin and Ancient Greek v2 baseline
+The repository ships a constructed CC0 Latin and Ancient Greek v2 regression
 manifest (`docs/benchmarks/study12_latin_greek_baseline_v2.json`), seven frozen
 CoNLL-U files under `docs/benchmarks/study12/`, and an independent pure-Python
-reference verifier (`tool/verify_study12_baseline.py`):
+reference verifier (`tool/verify_study12_baseline.py`). The 43 assertions use
+invented passages, synthetic split identities and deliberately altered predictions.
+Version 2.0.1 identifies this as `syntheticRegression`; the original scores and
+pack pins are unchanged. The Python verifier is not an executed CQP, Sketch
+Engine, quanteda or official CoNLL scorer run. Executed independent Stanza/UD
+comparisons on licensed Latin, Sanskrit and Ancient Greek released test samples
+are in [the grammar pilot](research/study12-ud.md); the R/quanteda synthetic
+comparison is in [the keyness reconciliation](research/study12-keyness.md).
+Historical-corpus query parity and independently adjudicated reuse remain open. Replay the constructed suite:
+
 
 ```sh
 # 1. Independently verify all manifest spans, statistics, and UD metrics in Python (zero Dart runtime)
@@ -287,6 +299,12 @@ folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
 folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
   --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=misses
 ```
+
+The bundled STUDY-13 panel uses invented CC0 texts, hand-specified vectors and
+a **Passim-format fixture**, not an executed Passim run or unseen historical
+adjudication. It checks the evaluator and import contract. An empirical reuse
+claim needs a separately sourced and adjudicated dataset and the actual pinned
+external run receipts.
 
 Every report publishes global and per-stratum Recall@1/5/10 with 95% Wilson CIs, judged precision at the fixed budget (keeping unjudged rows and `shared_source` pairs strictly separate from hard-negative false positives), token-span IoU (marked `null` when offsets are absent), HNSW vs. exact cosine agreement on identical vectors, and a **side-by-side misses & competing sources** table. Attribution always remains a human scholarly decision.
 

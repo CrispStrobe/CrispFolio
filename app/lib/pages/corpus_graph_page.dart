@@ -19,6 +19,7 @@ class CorpusGraphPage extends StatefulWidget {
     this.doc,
     this.service,
     this.llmCall,
+    this.initialRef,
     this.onOpenRef,
   });
 
@@ -37,6 +38,10 @@ class CorpusGraphPage extends StatefulWidget {
 
   /// Optional injectable LLM callback (primarily for offline/deterministic tests).
   final CorpusDocLlmCall? llmCall;
+
+  /// Optional passage reference (e.g. `GEN.1.1`) to focus in the node inspector
+  /// immediately on open.
+  final String? initialRef;
 
   /// Optional callback invoked when the user taps a hit's passage reference.
   final void Function(String ref)? onOpenRef;
@@ -60,6 +65,8 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   int? _totalCount;
   String? _queryError;
   int? _inspectedNode;
+  String? _focusedRef;
+  List<int> _focusedRefNodes = const [];
   String? _groupBy;
   String? _crossBy;
   int _groupAtom = 0;
@@ -87,7 +94,6 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   @override
   void initState() {
     super.initState();
-    _tabs = TabController(length: 3, vsync: this);
     final initial = widget.overlays
         .where((layer) => !widget.forStore || layer.info.licence.availableInCorpus(forStore: true))
         .toList();
@@ -96,11 +102,25 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     _profile =
         (widget.forStore ? null : widget.doc?.profile) ??
         CorpusProfile.of(widget.pack, overlays: initial);
+    final ref = widget.initialRef?.trim();
+    if (ref != null && ref.isNotEmpty) {
+      final nodes = _graph.nodesAtRef(ref);
+      if (nodes.isNotEmpty) {
+        _focusedRef = ref;
+        _focusedRefNodes = nodes;
+        _inspectedNode = nodes.first;
+      }
+    }
+    _tabs = TabController(
+      length: 3,
+      initialIndex: _focusedRefNodes.isNotEmpty ? 1 : 0,
+      vsync: this,
+    );
     final initialQuery = _profile.recipes.isNotEmpty
         ? _profile.recipes.first.query
         : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
     _queryController = TextEditingController(text: initialQuery);
-    _runQuery();
+    _runQuery(preserveInspectedNode: _focusedRefNodes.isNotEmpty);
     if (widget.library != null) _changeLayers();
   }
 
@@ -175,8 +195,13 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       if (_textFormat != null && !graph.textFormats.containsKey(_textFormat)) {
         _textFormat = null;
       }
-      _inspectedNode = null;
-      _runQuery();
+      if (_focusedRef case final ref?) {
+        _focusedRefNodes = graph.nodesAtRef(ref);
+        _inspectedNode = _focusedRefNodes.isNotEmpty ? _focusedRefNodes.first : null;
+      } else {
+        _inspectedNode = null;
+      }
+      _runQuery(preserveInspectedNode: _focusedRefNodes.isNotEmpty);
     } on Object catch (error) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(explain(error))));
@@ -207,7 +232,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     );
   }
 
-  void _runQuery() {
+  void _runQuery({bool preserveInspectedNode = false}) {
     final text = _queryController.text.trim();
     if (text.isEmpty) {
       setState(() {
@@ -233,7 +258,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         _matches = hits;
         _totalCount = total;
         _queryError = null;
-        _inspectedNode = hits.isNotEmpty ? hits.first.nodes.first : null;
+        if (!preserveInspectedNode || _inspectedNode == null) {
+          _inspectedNode = hits.isNotEmpty ? hits.first.nodes.first : null;
+        }
         _aggregation = agg;
       });
     } on Object catch (e) {
@@ -684,6 +711,53 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                           Chip(label: Text('${e.key}: ${e.value}')),
                       ],
                     ),
+                ],
+              ),
+            ),
+          ),
+        ],
+        if (_focusedRef case final ref? when _focusedRefNodes.isNotEmpty) ...[
+          const SizedBox(height: 12),
+          Card(
+            key: const ValueKey('focused-passage-card'),
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Expanded(
+                        child: Text(
+                          'Passage $ref (${_focusedRefNodes.length} nodes)',
+                          style: textTheme.titleSmall,
+                        ),
+                      ),
+                      IconButton(
+                        tooltip: 'Clear passage focus',
+                        icon: const Icon(Icons.close, size: 18),
+                        visualDensity: VisualDensity.compact,
+                        onPressed: () => setState(() {
+                          _focusedRef = null;
+                          _focusedRefNodes = const [];
+                        }),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (final n in _focusedRefNodes.take(24))
+                        ChoiceChip(
+                          visualDensity: VisualDensity.compact,
+                          label: Text('${_graph.nodeType(n)}#$n'),
+                          selected: _inspectedNode == n,
+                          onSelected: (_) => setState(() => _inspectedNode = n),
+                        ),
+                    ],
+                  ),
                 ],
               ),
             ),
