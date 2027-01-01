@@ -1,8 +1,13 @@
 # STUDY-12: CWB/CQP historical query parity pilot
 
-**Status: protocol and runner; external parity not yet demonstrated.**
-The workflow publishes an independently generated receipt; do not report
-agreement until an actual green run has been inspected.
+**Status: first independent run passed 14/14 exact-span cases (2027-01-01).**
+The [GitHub Actions run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53176211043)
+installed the pinned RcppCWB source, verified both input streams, executed both
+engines, and reported `14/14 exact-span cases passed`.
+The [reference artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53176211043/artifacts/18416591225)
+contains both engines' spans and the comparison receipt (ZIP SHA-256:
+`c3658aa845ef6a5d19063a5c0f7fd34131f6822e5e8da771f52bea907a2af1f8`).
+The successful run used commit `1b7ad3c2155a30c5d46b5fad7962801d48a9fda9`.
 
 This pilot compares the production CrispFolio corpus query evaluator with the
 Corpus Workbench (CWB) CQP engine, accessed through the independently maintained
