@@ -1895,12 +1895,41 @@ class _ReaderState extends State<_Reader> {
             ),
           ],
           if (_info.references == 'bible' && _pack.passageCount > 0)
-            for (final ref in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
+            if (athanasiusLinks[_pack.refs[controller.current.value]] case final links?)
               (
                 Icons.history_edu,
-                'Athanasius · ${ref.startsWith('xi.') ? 'On Luke 10:22' : 'Defence of Dionysius'}'
-                '\nNPNF II.4 · $ref',
-                () => unawaited(openReader(context, 'church.npnf2-04', ref: ref)),
+                'Athanasius · NPNF II.4 (${links.length})',
+                () async {
+                  final pack = _pack;
+                  final verse = pack.refs[controller.current.value];
+                  final ref = await showDialog<String>(
+                    context: context,
+                    builder: (context) => AlertDialog(
+                      title: Text('Athanasius · $verse'),
+                      content: SingleChildScrollView(
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            for (final (work, target, preview) in links)
+                              ListTile(
+                                title: Text('$work · $target'),
+                                subtitle: Text(preview),
+                                onTap: () => Navigator.pop(context, target),
+                              ),
+                          ],
+                        ),
+                      ),
+                      actions: [
+                        TextButton(
+                          onPressed: () => Navigator.pop(context),
+                          child: Text(tr('Close')),
+                        ),
+                      ],
+                    ),
+                  );
+                  if (!mounted || ref == null || !identical(pack, _pack)) return;
+                  await openReader(context, 'church.npnf2-04', ref: ref);
+                },
               ),
           if (_info.id == 'church.npnf2-14')
             (
