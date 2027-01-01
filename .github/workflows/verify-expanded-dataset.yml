@@ -1,12 +1,5 @@
 name: Verify expanded dataset parser coverage
 on:
-  push:
-    branches: [codex/etext-current-index]
-    paths:
-      - 'tool/build_dataset_index.py'
-      - 'tool/benchmark_dataset_search.dart'
-      - 'packages/folio_import/lib/src/collections.dart'
-      - '.github/workflows/verify-expanded-dataset.yml'
   workflow_dispatch:
 permissions:
   contents: read

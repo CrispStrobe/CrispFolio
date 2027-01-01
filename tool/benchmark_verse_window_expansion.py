@@ -15,7 +15,7 @@ from pathlib import Path
 from benchmark_ces_lexical_residual import require
 from benchmark_alibi_semantic_residual import MODEL_PINS, digest
 from benchmark_alibi_leaf_corroboration import MINILM_PINS
-from benchmark_semantic_window_expansion import record, fixed_plans, prepare, frozen_policies, totals
+from benchmark_semantic_window_expansion import development_receipt_digest, record, fixed_plans, prepare, frozen_policies, totals
 
 REVISION='59b18c5af5845728c275d5b7178ad0d024172b1f'
 GREEK='StatResGNT'
@@ -72,7 +72,7 @@ def main():
         for lo,hi in spans:pair[f'{w}:{book}:{lo}-{hi}']=excerpt(greek,text,book,lo,hi,{GREEK:gpin,w:pin})
         records.update(pair);pp,ee=fixed_plans(pair);plan.extend(pp);extra.extend(ee)
     cs,_,audit=prepare(records,plan,extra,a,gp,rp)
-    print(json.dumps(dict(stage='qualification',sourceRevision=REVISION,sourcePins=pins,sourceLicense='StatResGNT CC BY 4.0; target edition metadata Public Domain',reference='same book/chapter/verse number; variant absence unknown, not sure translation or word gold',coverage={w:r['counts'] for w,r in records.items()},samplePeriod=PERIOD,guardSha256=gs,rescueSha256=rs,frozenSha256=digest(raw),e5Pins=MODEL_PINS,minilmPins=MINILM_PINS,selected=f['selected'],conservative=conservative,encodings=audit,report=totals(cs,v,add,True),conservativeReport=totals(cs,conservative['veto'],conservative['addition'],True),readerPromotion=False),indent=2))
+    print(json.dumps(dict(stage='qualification',sourceRevision=REVISION,sourcePins=pins,sourceLicense='StatResGNT CC BY 4.0; target edition metadata Public Domain',reference='same book/chapter/verse number; variant absence unknown, not sure translation or word gold',coverage={w:r['counts'] for w,r in records.items()},samplePeriod=PERIOD,guardSha256=gs,rescueSha256=rs,frozenSha256=development_receipt_digest(raw),e5Pins=MODEL_PINS,minilmPins=MINILM_PINS,selected=f['selected'],conservative=conservative,encodings=audit,report=totals(cs,v,add,True),conservativeReport=totals(cs,conservative['veto'],conservative['addition'],True),readerPromotion=False),indent=2))
 
 
 if __name__=='__main__':main()
