@@ -1,4 +1,4 @@
-name: Publish Wave 2 CAMENA Tier B & Tier A classical lexicons
+name: Publish Wave 2 CAMENA Tier B reference lexicons
 on:
   workflow_dispatch:
 permissions:
@@ -10,7 +10,7 @@ jobs:
   publish:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
         with:
@@ -18,17 +18,13 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - name: Run Python lexicon unit tests
-        run: >-
-          PYTHONPATH=tool python3 -m unittest
-          tool/test_camena_lexicons.py
-          tool/test_classical_lexica_tei.py
-          tool/test_tier_a_classical_packs.py
+      - name: Run CAMENA lexicon unit tests
+        run: PYTHONPATH=tool python3 -m unittest tool/test_camena_lexicons.py
       - uses: dart-lang/setup-dart@v1
         with:
           sdk: stable
       - run: dart pub get
-      - name: Build and verify all 7 Wave 2 lexicon packs
+      - name: Build and verify 4 Wave 2 CAMENA lexicon packs
         run: >-
           python3 tool/publish_lexicons_wave2.py
           --stage "$RUNNER_TEMP/stage"

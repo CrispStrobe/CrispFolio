@@ -1,17 +1,16 @@
 #!/usr/bin/env python3
-"""Build, validate, and publish Wave 2 lexicons to cstr/crispfolio-sources:
+"""Build, validate, and publish Wave 2 Tier B CAMENA *Thesaurus Eruditionis*
+reference dictionaries (CC BY-SA 4.0) to cstr/crispfolio-sources:
 
-- 4 Tier B CAMENA *Thesaurus Eruditionis* reference dictionaries (CC BY-SA 4.0):
-  `camena-tixier-1607`, `camena-weinrich-1677`, `camena-koenig-1678`,
-  `camena-manutius-adagia-1603`.
-- 3 Tier A classical IA OCR candidate dictionaries (PDM 1.0 / Public Domain / CC0 1.0):
-  `forcellini-devit-ocr` (complete 5-volume A–Z), `payne-smith-1903-ocr`,
-  `steingass-1892-ocr`.
+- `camena-tixier-1607` (Ravisius Textor / Tixier, Epitheta, 1607)
+- `camena-weinrich-1677` (Weinrich, Aerarium Poeticum, 1677)
+- `camena-koenig-1678` (König, Bibliotheca Vetus et Nova, 1678)
+- `camena-manutius-adagia-1603` (Erasmus / Manuzio, Adagia, 1603)
 
-Every upstream input and derived TEI XML is checked against its reviewed SHA-256 before
-uploading. Publishing uses HF_TOKEN, enforces parent-commit concurrency safety, refuses to
-overwrite any existing immutable path with differing bytes, and reads back every uploaded
-file at the returned immutable dataset revision.
+Every upstream CAMENA XML and derived TEI P5 XML is checked against its reviewed
+SHA-256 before uploading. Publishing uses HF_TOKEN, enforces parent-commit concurrency
+safety, refuses to overwrite any existing immutable path with differing bytes, and
+reads back every uploaded file at the returned immutable dataset revision.
 
 Usage:
     python3 tool/publish_lexicons_wave2.py --stage build/hf-wave2 --work build/wave2 --build
@@ -49,21 +48,6 @@ EXPECTED_CAMENA_WAVE2_TEI = {
     ),
 }
 
-EXPECTED_TIER_A_TEI = {
-    "forcellini-devit-ocr": (
-        32495,
-        "27009395056088e58f52616191adacb9d0d37205578d14d7725000c012b511a0",
-    ),
-    "payne-smith-1903-ocr": (
-        12704,
-        "bbf77976a5ea9edb2d99afe4fc568ba70d371601dbf9481bffe352b37163177c",
-    ),
-    "steingass-1892-ocr": (
-        27216,
-        "cfa4d28c3188fe11371ec3992e2eb111514458c4232eba52a8cc38b6f4cc26ae",
-    ),
-}
-
 
 def sha256_file(path: Path) -> str:
     h = hashlib.sha256()
@@ -81,9 +65,6 @@ def build(stage: Path, work: Path) -> dict:
     camena_cache = work / "camena-cache"
     camena_out = work / "camena-lexicons-wave2"
     camena_packs = work / "camena-packs-wave2"
-    tier_a_raw = work / "tier-a-classical-raw"
-    tier_a_out = work / "tier-a-classical"
-    tier_a_packs = work / "tier-a-classical-packs"
 
     run(
         "python3",
@@ -96,15 +77,6 @@ def build(stage: Path, work: Path) -> dict:
         *EXPECTED_CAMENA_WAVE2_TEI.keys(),
     )
     run("dart", "run", "tool/camena_lexicon_pack.dart", camena_out, camena_packs)
-    run(
-        "python3",
-        "tool/tier_a_classical_packs.py",
-        "--input-dir",
-        tier_a_raw,
-        "--output-dir",
-        tier_a_out,
-    )
-    run("dart", "run", "tool/tier_a_classical_pack.dart", tier_a_out, tier_a_packs)
 
     if stage.exists():
         shutil.rmtree(stage)
@@ -120,7 +92,6 @@ def build(stage: Path, work: Path) -> dict:
             "sha256": sha256_file(dst),
         }
 
-    # Verify and stage the 4 Tier B CAMENA Wave 2 lexicons + packs
     camena_summary = json.loads((camena_out / "summary.json").read_text(encoding="utf-8"))
     camena_pack_summary = {
         row["id"]: row
@@ -138,33 +109,10 @@ def build(stage: Path, work: Path) -> dict:
         add_file(camena_out / did / "metadata.json", f"lexicons/b/{did}/metadata.json")
         add_file(camena_packs / f"{did}.folio.gz", f"packs/{did}.folio.gz")
 
-    # Verify and stage the 3 Tier A classical OCR lexicons + candidate JSONL.gz + packs
-    tier_a_summary = json.loads((tier_a_out / "summary.json").read_text(encoding="utf-8"))
-    tier_a_pack_summary = {
-        row["id"]: row
-        for row in json.loads((tier_a_packs / "packs_summary.json").read_text(encoding="utf-8"))
-    }
-    for meta in tier_a_summary:
-        did = meta["id"]
-        exp_entries, exp_sha = EXPECTED_TIER_A_TEI[did]
-        if meta["entries"] != exp_entries or meta["tei_sha256"] != exp_sha:
-            raise ValueError(
-                f"Tier A TEI mismatch for {did}: got {meta['entries']} / {meta['tei_sha256']}, "
-                f"expected {exp_entries} / {exp_sha}"
-            )
-        add_file(tier_a_out / did / f"{did}.xml", f"lexicons/a/{did}/{did}.xml")
-        add_file(
-            tier_a_out / did / f"{did}-candidates.jsonl.gz",
-            f"lexicons/a/{did}/{did}-candidates.jsonl.gz",
-        )
-        add_file(tier_a_out / did / "metadata.json", f"lexicons/a/{did}/metadata.json")
-        add_file(tier_a_packs / f"{did}.folio.gz", f"packs/{did}.folio.gz")
-
     receipt = {
         "checked": "2027-01-01",
         "repo": REPO,
         "camena_wave2_packs": camena_pack_summary,
-        "tier_a_classical_packs": tier_a_pack_summary,
         "files": staged_files,
     }
     (stage / "_receipt.json").write_text(
@@ -217,8 +165,8 @@ def publish(stage: Path) -> str:
                 parent_commit=parent,
                 operations=operations,
                 commit_message=(
-                    "Publish Wave 2: 4 Tier B CAMENA reference lexicons and "
-                    "3 Tier A classical OCR packs (Forcellini A-Z, Payne Smith 1903, Steingass 1892)"
+                    "Publish Wave 2: 4 Tier B CAMENA reference lexicons "
+                    "(Tixier 1607, Weinrich 1677, König 1678, Erasmus/Manuzio Adagia 1603)"
                 ),
             ).oid
             break
