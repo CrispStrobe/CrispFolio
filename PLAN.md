@@ -161,17 +161,16 @@ Run CPU-heavy builds and training serially on a busy host. Record results and re
 - [ ] **DH-07** Qualify distilled CrispNLP models for Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German and Middle French against held-out treebanks. Defer Old Church Slavonic.
 - [ ] **GRAPH-08** Measure lazy graph paging and memory use on physical iOS and Android devices, including a large pack with attached layers.
 
-### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-38`–`DH-44`)
+### Corpus Linguistics, Text Reuse & Scripting Workbench (`DH-39`–`DH-44`)
 
-Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch Engine / AntConc / CWB-CQP / Stanza·UDPipe·COMBO / R `quanteda`·`stylo`), unattributed citation & text-reuse detection (Passim / Text-PAIR / TRACER / Tesserae / cross-lingual paraphrase embeddings), and reproducible scripted workflows. *(Wave 8 `DH-33`–`DH-37` — SOTA text reuse, cross-lingual `MeaningIndex` paraphrase wiring, DFM/R·Python export, dispersion-aware keyness/Volcano plot/statistical tests, and Folio Scripting DSL/CLI REPL/GUI Console — completed and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).)*
+Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch Engine / AntConc / CWB-CQP / Stanza·UDPipe·COMBO / R `quanteda`·`stylo`), unattributed citation & text-reuse detection (Passim / Text-PAIR / TRACER / Tesserae / cross-lingual paraphrase embeddings), and reproducible scripted workflows. *(Wave 8 `DH-33`–`DH-37` and `DH-38` Full CQP NFA Query Extensions & `GraphQuery` Bridge completed and archived in [`docs/HISTORY.md`](docs/HISTORY.md#2027-01-01).)*
 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently active — claim one of `DH-38`–`DH-44` before implementation)* | — | — | — |
+| *(none currently active — claim one of `DH-39`–`DH-44` before implementation)* | — | — | — |
 
 #### Open Lanes
-- [ ] **DH-38 (P1) Full CQP Query Extensions & `GraphQuery` Bridge (CLI + MCP + GUI):** Extend `Query` CQL with regex literals (`/pat/`), parenthesized token alternation `([pos="ADJ"]|[pos="DET"])+`, labeled agreement constraints (`a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case`), `within s|clause|<tag>` boundaries, and `dep(a,b,rel)` bridging directly into `CorpusGraph`; lift the `_maxRepeat=20` / `_unboundedRepeat=8` caps with NFA execution.
 - [ ] **DH-39 (P1) Declarative Word Sketch Grammars, GDEX & Diachronic Sketches (CLI + MCP + GUI):** Replace hardcoded 1-hop UD relations in `wordSketch` with a declarative Sketch Grammar DSL supporting 2-hop prepositional/case constructions (`verb + obl + case`), passive/active separation, coordination symmetry, `--pos`/`--structure`/`--graph-node` scoping, GDEX good-example ranking for concordance snippets, and chronological Word Sketch Over Time using `SCH-04` dates.
 - [ ] **DH-40 (P1) Persistent Multi-Pack Sidecar Indexes & Background Worker Execution:** Add incremental disk/mmap sidecar indexes (`.folio-cidx` inverted postings with decomposed UD `feat.*` columns, `.folio-ridx` character & word winnowing shingles, `.folio-ann` HNSW vectors) managed by `LibraryIndexManager`; move heavy DH computations off the Flutter UI thread into `worker.dart` with streaming progress and cancellation.
 - [ ] **DH-41 (P1) Non-Destructive Batch NLP Tagging & Concordance Coding (CLI + GUI):** Output `folio tag-external` (`udpipe`, `stanza`, `spacy`, `combo`, `cltk`, `treetagger`) and built-in `CrispNLP` batch runs as versioned `.folio-layer` overlays (preserving MWT spans and tagger agreement diffs); add a GUI Batch Tagging manager; add deterministic KWIC thinning (`--sample`, `--seed`), `L3..R3` attribute breakdowns, and scholarly concordance coding columns saved as `.folio-layer`/JSONL.

@@ -1546,4 +1546,90 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets(
+    'DH-38 SearchPage surfaces adaptive CQP examples and runs agreement and dep() queries',
+    (tester) async {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'dh38-ui-lat',
+          title: 'DH-38 UI Latin',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      b.passage('1.1');
+      b.token(
+        'Bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'vir',
+        layers: {
+          'lemma': 'vir',
+          'pos': 'NOUN',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'nsubj',
+        },
+      );
+      b.token(
+        'legit',
+        layers: {
+          'lemma': 'lego',
+          'pos': 'VERB',
+          'morph': 'Tense=Pres|Number=Sing',
+          'relation': 'root',
+        },
+      );
+      b.token(
+        'librum',
+        after: '.',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.layer('head', ['1', '2', '', '2']);
+      final shelf = await shelfWith([ImportResult(b)]);
+      addTearDown(shelf.dispose);
+      final pack = await shelf.open('dh38-ui-lat');
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(home: SearchPage(pack: pack)),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Adaptive CQP examples appear for POS + morph + UD head packs.
+      final depFinder = find.text('v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj")');
+      await tester.scrollUntilVisible(
+        depFinder,
+        200,
+        scrollable: find.descendant(of: find.byType(ListView), matching: find.byType(Scrollable)),
+      );
+      expect(find.text('([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]'), findsOneWidget);
+      expect(
+        find.text('a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case within s'),
+        findsOneWidget,
+      );
+      expect(depFinder, findsOneWidget);
+
+      // Tapping the dep() example runs it and displays the matching passage.
+      await tester.tap(depFinder);
+      await tester.pumpAndSettle();
+      expect(find.text('1.1'), findsOneWidget);
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

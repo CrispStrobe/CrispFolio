@@ -2506,4 +2506,10 @@ const french = {
   'Keep reader beside results': 'Garder le lecteur à côté des résultats',
   'Side-by-side reader': 'Lecteur côte à côte',
   'Open in full reader': 'Ouvrir dans le lecteur complet',
+  'Token sequences with grouping and alternation.':
+      'Séquences de tokens avec regroupement et alternance.',
+  'Labeled morphological agreement within a sentence.':
+      'Accord morphologique étiqueté au sein d’une phrase.',
+  'Syntactic dependency linked through the corpus graph.':
+      'Dépendance syntaxique reliée via le graphe de corpus.',
 };
