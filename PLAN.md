@@ -932,3 +932,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Export unambiguous Vulgate-to-German verse links through Folio's existing numbering tables. Check both Luther and Elberfelder, disclose missing links and avoid matching by verse number alone.
 - Use the existing frozen Clementine manifests and reviewed Georges definitions. Compare the German verses with frequency and Latin-only ranking. Measure the effect of shuffled translations and report coverage separately.
 - Keep the experiment local, test its alignment and abstention boundaries and publish the measurements before considering any change to automatic suggestions.
+
+### Occurrence-level German links for Latin study
+
+- Run Folio's existing bidirectional WordAligner on reciprocal Vulgate, Luther and Elberfelder passages. Export exact occurrence offsets, contiguous target spans and alignment scores. Reject missing, repeated and disjoint targets. Verify Genesis 1.1 and freeze a separate word-link check before viewing predictions.
+- Compare aligned German words and short phrases against full-verse evidence on the same eligible Georges examples. Retain the same-lemma substitution control, report abstentions and avoid treating the aligner's scores as sense probabilities.
+- Test the Dart and Python paths, run both editions locally and publish the measurements. Keep automatic choices behind evidence of reliable accuracy.
