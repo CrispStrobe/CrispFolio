@@ -2,14 +2,16 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 Pack _pack(String id, String words, {String language = 'en'}) {
-  final b = PackBuilder(PackInfo(
-    id: id,
-    title: id,
-    language: language,
-    licence: Licence.parse('CC0-1.0'),
-    attribution: 'Constructed regression fixture',
-    source: 'test',
-  ))..passage('1');
+  final b = PackBuilder(
+    PackInfo(
+      id: id,
+      title: id,
+      language: language,
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Constructed regression fixture',
+      source: 'test',
+    ),
+  )..passage('1');
   for (final word in words.split(' ')) {
     b.token(word);
   }
@@ -39,7 +41,10 @@ void main() {
     final full = stats.frequent();
     expect(full.first.count, 3);
     final filtered = stats.frequent(excludeTerms: excluded, limit: 1);
-    expect(filtered.single, isIn(full.where((w) => !['the', 'and'].contains(w.word.toLowerCase()))));
+    expect(
+      filtered.single,
+      isIn(full.where((w) => !['the', 'and'].contains(w.word.toLowerCase()))),
+    );
     expect(filtered.single.count, 1);
     expect(target.tokenCount, 7);
   });
@@ -47,31 +52,67 @@ void main() {
   test('literal feature tables retain full denominators and case distinctions', () {
     final full = researchFeatures(left, layer: 'surface', unit: 'pack');
     final filtered = researchFeatures(left, layer: 'surface', unit: 'pack', excludeTerms: excluded);
-    expect(filtered, full.where((row) => !['the', 'and'].contains((row['value'] as String).toLowerCase())).toList());
+    expect(
+      filtered,
+      full
+          .where((row) => !['the', 'and'].contains((row['value'] as String).toLowerCase()))
+          .toList(),
+    );
     expect(filtered.every((row) => row['tokens'] == 7 && row['observed'] == 7), isTrue);
     expect(
-      researchFeatures(left, layer: 'surface', unit: 'pack', excludeTerms: ['the', 'and', 'light', 'truth', 'wisdom']),
+      researchFeatures(
+        left,
+        layer: 'surface',
+        unit: 'pack',
+        excludeTerms: ['the', 'and', 'light', 'truth', 'wisdom'],
+      ),
       isEmpty,
     );
-    expect(() => researchFeatures(left, layer: 'pos', unit: 'pack', excludeTerms: excluded), throwsFormatException);
+    expect(
+      () => researchFeatures(left, layer: 'pos', unit: 'pack', excludeTerms: excluded),
+      throwsFormatException,
+    );
   });
 
   test('both keyness implementations preserve scores and reference margins', () {
     final full = researchFeatures(left, layer: 'surface', unit: 'pack', reference: right);
-    final filtered = researchFeatures(left, layer: 'surface', unit: 'pack', reference: right, excludeTerms: excluded);
-    expect(filtered, full.where((row) => !['the', 'and'].contains((row['value'] as String).toLowerCase())).toList());
+    final filtered = researchFeatures(
+      left,
+      layer: 'surface',
+      unit: 'pack',
+      reference: right,
+      excludeTerms: excluded,
+    );
+    expect(
+      filtered,
+      full
+          .where((row) => !['the', 'and'].contains((row['value'] as String).toLowerCase()))
+          .toList(),
+    );
     final a = corpusKeyness(left, right, unit: FeatureUnit.word);
     final b = corpusKeyness(left, right, unit: FeatureUnit.word, excludeTerms: excluded);
     expect(b.targetTokens, a.targetTokens);
     expect(b.referenceTokens, a.referenceTokens);
-    expect(b.items, a.items.where((item) => !['the', 'and'].contains(item.term.toLowerCase())).toList());
+    expect(
+      b.items,
+      a.items.where((item) => !['the', 'and'].contains(item.term.toLowerCase())).toList(),
+    );
   });
 
   test('collocations preserve window geometry and scores', () {
     final query = Query.parse('light');
     final full = collocationsFor([target], query, window: 2, minFreq: 1);
-    final filtered = collocationsFor([target], query, window: 2, minFreq: 1, excludeTerms: excluded);
-    expect(filtered, full.where((item) => !['the', 'and'].contains(item.word.toLowerCase())).toList());
+    final filtered = collocationsFor(
+      [target],
+      query,
+      window: 2,
+      minFreq: 1,
+      excludeTerms: excluded,
+    );
+    expect(
+      filtered,
+      full.where((item) => !['the', 'and'].contains(item.word.toLowerCase())).toList(),
+    );
     expect(filtered.single.word, 'truth');
   });
 
@@ -96,7 +137,10 @@ void main() {
 
   test('pooling mixed folding conventions fails explicitly only with exclusions', () {
     final latin = _pack('latin', 'et lux', language: 'la');
-    expect(() => LexicalExclusions.forLanguages(excluded, ['en', latin.info.language]), throwsFormatException);
+    expect(
+      () => LexicalExclusions.forLanguages(excluded, ['en', latin.info.language]),
+      throwsFormatException,
+    );
     expect(LexicalExclusions.forLanguages([], ['en', 'la']).isEmpty, isTrue);
   });
 }

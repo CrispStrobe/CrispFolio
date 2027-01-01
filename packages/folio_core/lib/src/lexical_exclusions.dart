@@ -32,11 +32,17 @@ class LexicalExclusions {
 List<String> commonFunctionWordsV1(String language) {
   final lang = language.toLowerCase().split('-').first;
   final words = switch (lang) {
-    'en' || 'eng' => 'a an the and or of to in on at for by with from as is are be was were that which',
-    'la' || 'lat' => 'et in ad ab a de ex e per cum ut ac atque aut vel sed qui quae quod est esse sunt',
-    'grc' || 'el' => 'ὁ ἡ τό τοῦ τῆς τῷ τῇ τόν τήν οἱ αἱ τά τῶν τοῖς ταῖς τούς τάς καί δέ τε μέν γάρ ἐν εἰς ἐκ ἐξ ἀπό πρός διά',
-    'de' || 'deu' => 'der die das den dem des ein eine einer eines und oder von zu mit in auf für ist sind',
-    'fr' || 'fra' || 'fre' => 'le la les un une des du de et ou à au aux en dans par pour avec que qui',
+    'en' ||
+    'eng' => 'a an the and or of to in on at for by with from as is are be was were that which',
+    'la' ||
+    'lat' => 'et in ad ab a de ex e per cum ut ac atque aut vel sed qui quae quod est esse sunt',
+    'grc' || 'el' =>
+      'ὁ ἡ τό τοῦ τῆς τῷ τῇ τόν τήν οἱ αἱ τά τῶν τοῖς ταῖς τούς τάς καί δέ τε μέν γάρ ἐν εἰς ἐκ ἐξ ἀπό πρός διά',
+    'de' ||
+    'deu' => 'der die das den dem des ein eine einer eines und oder von zu mit in auf für ist sind',
+    'fr' ||
+    'fra' ||
+    'fre' => 'le la les un une des du de et ou à au aux en dans par pour avec que qui',
     'ar' || 'ara' => 'في من على إلى عن مع بين الذي التي',
     'he' || 'heb' || 'hbo' => 'את של על אל מן עם בין אשר',
     _ => '',

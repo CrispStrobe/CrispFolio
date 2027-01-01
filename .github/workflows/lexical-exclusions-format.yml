@@ -3,8 +3,8 @@ on:
   pull_request:
     paths:
       - '.github/workflows/lexical-exclusions-format.yml'
-      - 'packages/folio_core/lib/src/lexical_exclusions.dart'
-      - 'packages/folio_core/test/lexical_exclusions_test.dart'
+      - 'app/lib/pages/research_page.dart'
+      - 'app/test/lexical_exclusions_recipe_test.dart'
 permissions:
   contents: read
 jobs:
@@ -19,27 +19,23 @@ jobs:
           channel: stable
           cache: true
       - run: dart pub get
-      - name: Format changed Dart sources
+      - name: Resolve app packages
+        working-directory: app
+        run: flutter pub get
+      - name: Format app sources in app workspace
+        working-directory: app
+        run: dart format lib/pages/research_page.dart test/lexical_exclusions_recipe_test.dart
+      - name: Archive formatted app sources
         run: |
-          dart format packages/folio_core/lib/src/lexical_exclusions.dart \
-            packages/folio_core/lib/folio_core.dart \
-            packages/folio_core/lib/src/statistics.dart \
-            packages/folio_core/lib/src/research_features.dart \
-            packages/folio_core/lib/src/textometry.dart \
-            packages/folio_tools/lib/src/commands/research.dart \
-            packages/folio_tools/lib/src/commands/research_methods.dart \
-            app/lib/pages/research_page.dart \
-            packages/folio_core/test/lexical_exclusions_test.dart \
-            packages/folio_tools/test/research_command_test.dart
-          mkdir -p lexical-format
-          git diff --binary -- packages/folio_core/lib/src/lexical_exclusions.dart packages/folio_core/lib/folio_core.dart packages/folio_core/lib/src/statistics.dart packages/folio_core/lib/src/research_features.dart packages/folio_core/lib/src/textometry.dart packages/folio_tools/lib/src/commands/research.dart packages/folio_tools/lib/src/commands/research_methods.dart app/lib/pages/research_page.dart packages/folio_core/test/lexical_exclusions_test.dart packages/folio_tools/test/research_command_test.dart > lexical-format/format.patch
-          for f in packages/folio_core/lib/src/lexical_exclusions.dart packages/folio_core/lib/folio_core.dart packages/folio_core/lib/src/statistics.dart packages/folio_core/lib/src/research_features.dart packages/folio_core/lib/src/textometry.dart packages/folio_tools/lib/src/commands/research.dart packages/folio_tools/lib/src/commands/research_methods.dart app/lib/pages/research_page.dart packages/folio_core/test/lexical_exclusions_test.dart packages/folio_tools/test/research_command_test.dart; do
-            mkdir -p "lexical-format/$(dirname "$f")"
-            cp "$f" "lexical-format/$f"
-          done
+          mkdir -p lexical-format/app/lib/pages lexical-format/app/test
+          cp app/lib/pages/research_page.dart lexical-format/app/lib/pages/
+          cp app/test/lexical_exclusions_recipe_test.dart lexical-format/app/test/
       - uses: actions/upload-artifact@v4
         with:
-          name: lexical-format
+          name: lexical-format-app
           path: lexical-format/
-      - name: Run targeted regressions
+      - name: Run targeted app regression
+        working-directory: app
+        run: flutter test --no-pub test/lexical_exclusions_recipe_test.dart
+      - name: Run targeted core and CLI regressions
         run: dart test packages/folio_core/test/lexical_exclusions_test.dart packages/folio_tools/test/research_command_test.dart

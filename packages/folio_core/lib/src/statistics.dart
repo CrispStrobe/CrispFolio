@@ -124,11 +124,11 @@ class WordStatistics {
     List<String> excludeTerms = const [],
   }) {
     final exclusions = LexicalExclusions(excludeTerms, pack.info.language);
-    final counts = (passages == null ? _wholeCounts : _count(_tokens(passages)))
-        .entries
-        .where((e) => !exclusions.matches(_keys.terms[e.key]))
-        .toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+    final counts =
+        (passages == null ? _wholeCounts : _count(_tokens(passages))).entries
+            .where((e) => !exclusions.matches(_keys.terms[e.key]))
+            .toList()
+          ..sort((a, b) => b.value.compareTo(a.value));
     return [
       for (final MapEntry(:key, value: n) in counts.take(limit))
         (word: _written(key), count: n, expected: n.toDouble(), weight: 0),
@@ -160,7 +160,10 @@ class WordStatistics {
     int limit = 50,
     List<String> excludeTerms = const [],
   }) {
-    LexicalExclusions.forLanguages(excludeTerms, [pack.info.language, for (final p in others) p.info.language]);
+    LexicalExclusions.forLanguages(excludeTerms, [
+      pack.info.language,
+      for (final p in others) p.info.language,
+    ]);
     final lemmas = [pack, ...others].every(hasLemmas);
     final here = WordStatistics(pack, lemmas: lemmas);
     final there = <String, int>{};

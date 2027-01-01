@@ -48,8 +48,9 @@ class _ResearchOptions {
   List<String> exclusions() {
     if (!_fields.containsKey('exclude_terms')) return const [];
     final value = _take('exclude_terms', const <String>[]);
-    if (value is! List<Object?> || value.length > 1000 || value.any((v) =>
-        v is! String || v.trim().isEmpty || RegExp(r'\s').hasMatch(v.trim()))) {
+    if (value is! List<Object?> ||
+        value.length > 1000 ||
+        value.any((v) => v is! String || v.trim().isEmpty || RegExp(r'\s').hasMatch(v.trim()))) {
       throw const FormatException('exclude_terms must be an array of up to 1000 individual words');
     }
     final terms = {for (final v in value.cast<String>()) v.trim()}.toList()..sort();

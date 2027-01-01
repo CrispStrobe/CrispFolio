@@ -394,7 +394,10 @@ List<CollocationScore> collocationsFor(
   bool? lemmas,
   List<String> excludeTerms = const [],
 }) {
-  final exclusions = LexicalExclusions.forLanguages(excludeTerms, packs.map((p) => p.info.language));
+  final exclusions = LexicalExclusions.forLanguages(
+    excludeTerms,
+    packs.map((p) => p.info.language),
+  );
   final wholeCounts = <String, int>{};
   final shownForm = <String, String>{};
   final coocCounts = <String, int>{};
@@ -1904,7 +1907,8 @@ KeynessResult corpusKeyness(
   int limit = 50,
   List<String> excludeTerms = const [],
 }) {
-  if (excludeTerms.isNotEmpty && !const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit)) {
+  if (excludeTerms.isNotEmpty &&
+      !const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit)) {
     throw const FormatException('Lexical exclusions require word or lemma keyness');
   }
   final exclusions = LexicalExclusions.forLanguages(excludeTerms, [
@@ -2515,7 +2519,10 @@ NgramResult corpusNgrams(
   int limit = 50,
   List<String> excludeTerms = const [],
 }) {
-  final exclusions = LexicalExclusions.forLanguages(excludeTerms, packs.map((p) => p.info.language));
+  final exclusions = LexicalExclusions.forLanguages(
+    excludeTerms,
+    packs.map((p) => p.info.language),
+  );
   final size = n.clamp(2, 6);
   final skip = maxSkip.clamp(0, 3);
   if (packs.isEmpty) {
