@@ -38,6 +38,12 @@ dart run tool/qamus_pack.dart qamus.xml qamus.folio
 
 The converter takes the noun, adjective and verb XML files once, retaining the supplied lemma, POS, root, Arabic excerpt, source file and one-based record number. It omits missing fields and automatic English links to Salmoné. For example, an English gloss for respiration is attached to a verb in the sīn section. The noun entry for نَفْس supplies useful evidence for the sense of soul. Neither a shared root nor a matching unpointed lemma identifies the intended sense. Counts measure articles, including homographs, and the XML analysis can be incomplete. This is a headword dictionary with roots displayed in the article. The pilot does not build a dedicated root index.
 
+## Arabic name and morphology evidence
+
+The [Arabic Gazetteer v0.1.0](https://huggingface.co/datasets/Bayanat-Labs/arabic-gazetteer/tree/443f3d61c2c10f35f6522e4eb3222f48bec4c01a) by Bayanat Labs is CC BY 4.0. It contains GeoNames data under CC BY 4.0 and Wikidata data under CC0. The [Arabic Entity Atlas](https://huggingface.co/datasets/Bayanat-Labs/arabic-entity-atlas/tree/74989e75ee7fb053a181aa71c5df66b6f18a623a) by Bayanat Labs is a CC0 export of Arabic Wikidata labels, aliases and entity classes. The pinned names support spelling and place or person review in context. Their labels describe entities. A matching word can still be a common noun or adjective in a reading passage.
+
+The [NoorGhateh public XML sample](https://zenodo.org/records/18138582) by Behrouz Minaei-Bidgoli is CC BY 4.0. It contains 313 written forms from a jurisprudence excerpt with 510 parsed morphemes. CrispEmbed reserves the sample for independent evaluation. It scores 261 byte-aligned words, with 145 annotated split words. The public file is a small reference for reviewing bound clitics and coarse morphology. [CrispEmbed NoorGhateh benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-noorghateh/README.md)
+
 ## Next candidates for evaluation
 
 | Source | Terms and intended use |

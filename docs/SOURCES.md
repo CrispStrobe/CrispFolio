@@ -1004,6 +1004,10 @@ passage: `Genesis.4.2` in *Yalkut Shimoni* is paragraph 2 of section 4.
   so the import takes the pointed lines only. *Keter Malkhut*, the dirges, the penitential prayers and those for the feasts are in the library from Sefaria already.
   Not chosen are songs whose author is not named or not known by date.
 
+### Arabic lexical and morphology benchmarks
+
+The Arabic Gazetteer and Arabic Entity Atlas supply reusable spelling evidence. The public NoorGhateh sample supplies a small manual morphology reference reserved for evaluation. [Pinned versions, license terms and annotation scope](ARABIC-RESOURCE-REVIEW.md#arabic-name-and-morphology-evidence)
+
 ### Arabic books from Wikisource
 
 `python3 tool/arabic_wikisource.py FOLDER` finds the pages of `arabic-wikisource` in the same dump, in its Arabic part, and writes
