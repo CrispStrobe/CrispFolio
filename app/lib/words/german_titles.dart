@@ -151,6 +151,9 @@ const germanTitles = {
   'Lane’s Arabic–English Lexicon': 'Arabisch-englisches Wörterbuch von Lane',
   'Alpheios TEI edition, articles by headword':
       'TEI-Ausgabe von Alpheios, nach Stichwörtern geordnet',
+  'al-Qāmūs al-muḥīṭ · القاموس المحيط': 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  'ILC4CLARIN · selected Arabic articles from 26 sections':
+      'ILC4CLARIN · Ausgewählte arabische Artikel aus 26 Abschnitten',
   'Lisān al-ʿArab': 'Lisān al-ʿArab',
   'Dār Ṣādir via OpenITI, marked root articles': 'Dār Ṣādir über OpenITI, markierte Wurzelartikel',
   'Arabic ChainBank': 'Arabische ChainBank',

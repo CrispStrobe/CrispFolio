@@ -102,8 +102,9 @@ void main() {
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa']);
     if (!storeBuild) {
-      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(3), [
+      expect(ids(_info('ar'), AidKind.dictionary, ['en']).take(4), [
         'lane-ar',
+        'qamus-ar',
         'lisan-ar',
         'arabic-chainbank',
       ]);
