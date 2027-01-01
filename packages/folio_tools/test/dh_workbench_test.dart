@@ -344,7 +344,7 @@ void main() {
     });
     expect(kwGraph['total_hits'], 0);
 
-    // DH-33: Offline UD treebank evaluation CLI/MCP command.
+    // DH-45: Offline UD treebank evaluation CLI/MCP command.
     final ev = await cmd('eval-ud')(folder, {
       'predicted': 'wit.a',
       'gold': 'wit.a',
@@ -353,7 +353,7 @@ void main() {
     expect((ev['metrics_pct'] as Map)['upos'], 100.0);
     expect(ev['output'], contains('| UPOS | 100.00 |'));
 
-    // DH-34: 2D TEI cross-tabulation with χ² & Cramér's V via folio aggregate --col-by.
+    // DH-46: 2D TEI cross-tabulation with χ² & Cramér's V via folio aggregate --col-by.
     final aggCt = await cmd('aggregate')(folder, {
       'text': 'scope:latin-wits',
       'tag': '*',
@@ -364,7 +364,7 @@ void main() {
     expect(aggCt['crosstab'], isA<Map<String, Object?>>());
     expect(aggCt['crosstab_output'], contains('"tag \\ pack"'));
 
-    // DH-35: Felsenstein bootstrap support & witness agreement CSV via folio stemma.
+    // DH-47: Felsenstein bootstrap support & witness agreement CSV via folio stemma.
     final bootRes = await cmd('stemma')(folder, {
       'text': 'wit.a,wit.b,wit.c',
       'method': 'nj',
@@ -374,7 +374,7 @@ void main() {
     expect(bootRes['bootstrap'], isA<Map<String, Object?>>());
     expect(bootRes['output'], contains('witness,"wit.a"'));
 
-    // DH-36: Token-level alignment diff and batch fontium promotion via folio reuse.
+    // DH-48: Token-level alignment diff and batch fontium promotion via folio reuse.
     final reuseAlign = await cmd('reuse')(folder, {
       'text': 'scope:latin-wits',
       'mode': 'verbatim',
@@ -387,6 +387,74 @@ void main() {
     expect(rMatches, isNotEmpty);
     expect(rMatches.first['alignment'], isA<List<Object?>>());
     expect((reuseAlign['promoted_fontium'] as int), greaterThan(0));
+
+    // DH-35: folio matrix (DFM CSV, Matrix Market, R & Python scripts)
+    final matCsv = await cmd('matrix')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'unit': 'pos',
+      'format': 'csv',
+    });
+    expect(matCsv['document_count'], 3);
+    expect(matCsv['output'], contains('doc_id,tokens,'));
+    final matR = await cmd('matrix')(folder, {'text': 'wit.a,wit.b', 'format': 'r'});
+    expect(matR['output'], contains('library(quanteda)'));
+    final matMtx = await cmd('matrix')(folder, {'text': 'wit.a,wit.b', 'format': 'mtx'});
+    expect(matMtx['output'], contains('%%MatrixMarket'));
+
+    // DH-36: dispersion-aware keyness (unit=pos, sort=welcht) & Mann-Kendall trend test
+    final kwPos = await cmd('keyness')(folder, {
+      'text': 'wit.a',
+      'reference': 'wit.b,wit.c',
+      'unit': 'pos',
+      'sort': 'welcht',
+    });
+    expect(kwPos['unit'], 'pos');
+    expect((kwPos['items'] as List), isNotEmpty);
+    expect(((kwPos['items'] as List).first as Map).containsKey('gries_dp'), isTrue);
+
+    final trRes = await cmd('trends')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'words': 'deus',
+      'segments': 3,
+    });
+    final firstSeries = ((trRes['series'] as List).first as Map);
+    expect(firstSeries.containsKey('mann_kendall_tau'), isTrue);
+    expect(firstSeries.containsKey('spearman_rho'), isTrue);
+
+    // DH-33: character k-gram reuse + unattributed + common_source + diff ops
+    final charReuse = await cmd('reuse')(folder, {
+      'text': 'wit.a,wit.b,wit.c',
+      'mode': 'verbatim',
+      'feature': 'char',
+      'min_tokens': 3,
+      'common_source': 'wit.a',
+    });
+    final charMatches = (charReuse['matches'] as List).cast<Map<String, Object?>>();
+    expect(charMatches, isNotEmpty);
+    expect(charMatches.first['diff'], isNotEmpty);
+    expect(charMatches.first['significance'], greaterThan(0));
+
+    // DH-37: FolioScriptSession stateful variables, pipes, and live CLI `folio run --expr`
+    final session = FolioScriptSession(folder);
+    final steps = await session.run(r'''
+$pool = "wit.a,wit.b,wit.c"
+$r = reuse $pool mode=verbatim feature=char min_tokens=3
+$r | filter aligned_tokens>=3 | count by=tier
+$r | select tier,score,aligned_tokens | csv
+''');
+    expect(steps, hasLength(4));
+    expect(steps.every((s) => s.ok), isTrue);
+    expect(steps[2].text, contains('group='));
+    expect(steps[3].text, contains('tier,score,aligned_tokens'));
+    expect(session.variables.containsKey('r'), isTrue);
+
+    final cliExit = await runCli([
+      'run',
+      '--expr',
+      'texts | filter language==la | count',
+      '--json',
+    ], library: folder);
+    expect(cliExit, 0);
 
     await folder.close();
   });

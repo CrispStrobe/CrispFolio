@@ -1,5 +1,7 @@
 import 'dart:typed_data';
 
+import 'corpus_graph.dart';
+import 'cqp_engine.dart';
 import 'fold.dart';
 import 'judaeo_arabic.dart';
 import 'pack.dart';
@@ -33,6 +35,11 @@ typedef Hit = ({int passage, List<Span> spans});
 ///   `iustitia~1`: and with one wrong letter, as after text recognition
 /// * `θεος NEAR/5 λογος`: within five words, in any order
 /// * `-lemma:θεος`: not in the passage
+/// * `[lemma=/^λογ.*/]`: CQP regular-expression predicate
+/// * `([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]`: CQP grouped alternation and unbounded NFA repetition
+/// * `a:[pos="ADJ"] b:[pos="NOUN"] :: a.Case == b.Case`: labeled agreement constraints
+/// * `v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj") within s`: `CorpusGraph` dependency
+///   and structural (`s`, `clause`, `<tag>`) boundary bridge
 class Query {
   Query._(this._units);
 
@@ -43,21 +50,32 @@ class Query {
   /// The layers the query names, such as `lemma`.
   Set<String> get layers => {
     for (final u in _units)
-      for (final p in u.phrases)
+      for (final p in u.phrases) ...[
+        if (p.cqp case final cqp?) ...cqp.layers,
         for (final w in p.words)
           for (final t in w.tests)
             if (t.layer != null && t.layer != _structureLayer) t.layer!,
+      ],
   };
+
+  /// Whether any part of this query bridges into [CorpusGraph] (`within`
+  /// boundaries or `dep(...)` / `edge(...)` constraints).
+  bool get usesGraph => _units.any((u) => u.phrases.any((p) => p.cqp?.usesGraph ?? false));
 
   /// Throws if the query names a layer that [pack] does not have. Without
   /// this, such a query would find nothing and look like a real answer.
-  void checkLayers(Pack pack) {
+  void checkLayers(Pack pack, {CorpusGraph? graph}) {
+    final available = pack.queryLayers;
+    CorpusGraph? resolvedGraph = graph;
     for (final layer in layers) {
-      if (!pack.queryLayers.contains(layer)) {
-        throw FormatException(
-          '${pack.info.id} has no "$layer". It has: ${pack.queryLayers.join(', ')}',
-        );
+      if (available.contains(layer)) continue;
+      if (layer == 'deprel' && available.contains('relation')) continue;
+      if (layer == 'relation' && available.contains('deprel')) continue;
+      if (resolvedGraph != null || pack.hasGraph) {
+        resolvedGraph ??= CorpusGraph.of(pack);
+        if (resolvedGraph.nodeFeatureMeta(layer) != null) continue;
       }
+      throw FormatException('${pack.info.id} has no "$layer". It has: ${available.join(', ')}');
     }
   }
 
@@ -67,11 +85,12 @@ class Query {
       if (i == 0 || spans[i - 1].end < s.start) s,
   ];
 
-  /// All matching passages in text order.
-  List<Hit> run(Pack pack) {
+  /// All matching passages in text order. Pass [graph] when executing against a
+  /// [CorpusGraph] that has stand-off [GraphOverlay] modules attached.
+  List<Hit> run(Pack pack, {CorpusGraph? graph}) {
     // Start with the rarest part. The others then only matter in the passages
     // it was found in.
-    final units = [for (final u in _units) u.bind(pack)]
+    final units = [for (final u in _units) u.bind(pack, graph: graph)]
       ..sort((a, b) => a.negative != b.negative ? (a.negative ? 1 : -1) : a.cost.compareTo(b.cost));
     Map<int, List<Span>>? found;
     // Whose words these are is no word that was looked for, but says which ones count.
@@ -144,6 +163,10 @@ class Query {
         (passage: p, spans: found[p]!..sort((a, b) => a.start.compareTo(b.start))),
     ];
   }
+
+  /// Convenience bridge for running this query directly against [graph]
+  /// (including any attached stand-off [GraphOverlay] modules).
+  List<Hit> runOnGraph(CorpusGraph graph) => run(graph.pack, graph: graph);
 }
 
 const _structureLayer = 'in';
@@ -157,18 +180,25 @@ class _Unit {
   final List<int> distances;
 
   /// Whether it asks for nothing but whose words the passage has.
-  bool get isSpeaker =>
-      phrases.every((p) => p.words.every((w) => w.tests.every((t) => t.layer == speakerLayer)));
+  bool get isSpeaker => phrases.every(
+    (p) => p.cqp == null && p.words.every((w) => w.tests.every((t) => t.layer == speakerLayer)),
+  );
 
   /// Whether it asks only for TEI structural scope (`in:<selector>`).
   bool get isStructure =>
       phrases.length == 1 &&
+      phrases.single.cqp == null &&
       phrases.single.words.length == 1 &&
       phrases.single.words.single.tests.every((t) => t.layer == _structureLayer);
 
-  _BoundUnit bind(Pack pack) => _BoundUnit(pack, negative, isSpeaker, isStructure, [
-    for (final p in phrases) p.bind(pack),
-  ], distances);
+  _BoundUnit bind(Pack pack, {CorpusGraph? graph}) => _BoundUnit(
+    pack,
+    negative,
+    isSpeaker,
+    isStructure,
+    [for (final p in phrases) p.bind(pack, graph: graph)],
+    distances,
+  );
 }
 
 class _BoundUnit {
@@ -322,26 +352,106 @@ class _BoundUnit {
 }
 
 class _Phrase {
-  _Phrase(this.words, this.gaps);
+  _Phrase(this.words, this.gaps) : cqp = null;
+  _Phrase.cqp(this.cqp) : words = const [], gaps = const [];
 
   final List<_Word> words;
 
   /// Most words allowed before `words[i + 1]`.
   final List<int> gaps;
 
-  _BoundPhrase bind(Pack pack) => _BoundPhrase(pack, [for (final w in words) w.bind(pack)], gaps);
+  /// Parsed extended CQP expression, when this phrase uses CQL/CQP syntax.
+  final CqpExpression? cqp;
+
+  _BoundPhrase bind(Pack pack, {CorpusGraph? graph}) {
+    if (cqp case final expr?) {
+      return _BoundPhrase.cqp(
+        pack,
+        BoundCqpExpression(pack, expr, (node) => _bindCqpToken(pack, node), graph: graph),
+      );
+    }
+    return _BoundPhrase(pack, [for (final w in words) w.bind(pack)], gaps);
+  }
+}
+
+_BoundWord _bindCqpToken(Pack pack, CqpTokenNode node) =>
+    _BoundWord(pack, [for (final pred in node.predicates) _bindCqpPredicate(pack, pred)]);
+
+_BoundTest _bindCqpPredicate(Pack pack, CqpPredicate pred) {
+  if (!pred.isRegex) {
+    return _Test(pred.layer, pred.exact, pred.values, negated: pred.negated).bind(pack);
+  }
+  final regex = pred.regex!;
+  final pattern = pred.regexPattern!;
+  final useFolded = !pred.exact && (pred.caseInsensitive || !hasUppercaseHint(pattern));
+  final foldedRegex = useFolded
+      ? RegExp(pattern, unicode: true, caseSensitive: false, dotAll: pred.dotAll)
+      : null;
+
+  if (pred.layer == null) {
+    final layers = <_Matches>[];
+    final text = pack.layer('text');
+    if (text != null && text.indexed) {
+      layers.add(_Matches.regex(text, regex));
+    }
+    if (foldedRegex != null) {
+      final form = pack.layer('form');
+      if (form != null && form.indexed) {
+        layers.add(_Matches.regex(form, foldedRegex));
+      }
+      if (pack.layer('$editionLayer~') case final e? when e.indexed) {
+        layers.add(_Matches.regex(e, foldedRegex));
+      }
+    }
+    final wordLayer = pack.layer('word');
+    final wordMatch = (foldedRegex != null && wordLayer != null && wordLayer.indexed)
+        ? _Matches.regex(wordLayer, foldedRegex)
+        : null;
+    return _BoundTest(pack, layers, word: wordMatch, negated: pred.negated);
+  }
+
+  final rawName = pred.layer!;
+  final raw =
+      pack.layer(rawName) ??
+      (rawName == 'deprel'
+          ? pack.layer('relation')
+          : rawName == 'relation'
+          ? pack.layer('deprel')
+          : null);
+  final companion = pack.layer('$rawName~');
+  final layers = <_Matches>[];
+
+  if (pred.exact) {
+    final target = (raw != null && raw.indexed)
+        ? raw
+        : (companion != null && companion.indexed ? companion : null);
+    if (target != null) {
+      layers.add(_Matches.regex(target, regex));
+    }
+  } else {
+    if (raw != null && raw.indexed) {
+      layers.add(_Matches.regex(raw, regex));
+    }
+    if (companion != null &&
+        companion.indexed &&
+        (foldedRegex != null || raw == null || !raw.indexed)) {
+      layers.add(_Matches.regex(companion, foldedRegex ?? regex));
+    }
+  }
+  return _BoundTest(pack, layers, negated: pred.negated);
 }
 
 class _BoundPhrase {
-  _BoundPhrase(this.pack, this.words, this.gaps);
+  _BoundPhrase(this.pack, this.words, this.gaps) : cqp = null;
+  _BoundPhrase.cqp(this.pack, this.cqp) : words = const [], gaps = const [];
 
   final Pack pack;
   final List<_BoundWord> words;
   final List<int> gaps;
-
-  late final bool _isGeneral = words.any((w) => w.isQuantified || w.isWildcard || !w.canBeAnchor);
+  final BoundCqpExpression? cqp;
 
   int get cost {
+    if (cqp case final c?) return c.cost;
     int? best;
     for (final w in words) {
       if (!w.canBeAnchor) continue;
@@ -351,10 +461,10 @@ class _BoundPhrase {
   }
 
   /// The word, if there is only one simple anchored word.
-  _BoundWord? get single => words.length == 1 && !_isGeneral ? words.single : null;
+  _BoundWord? get single => cqp == null && words.length == 1 ? words.single : null;
 
   List<Span> match() {
-    if (_isGeneral) return _matchGeneral();
+    if (cqp case final c?) return c.match();
     if (words.any((w) => w.cost == 0)) return const [];
     // Walk the rarest word and test its neighbours in the columns: no other
     // position list has to be read.
@@ -399,116 +509,19 @@ class _BoundPhrase {
     }
     return out;
   }
-
-  /// CQL-capable matcher supporting quantifiers (`{m,n}`, `?`, `+`, `*`),
-  /// wildcard tokens (`[]`), and negated predicates (`pos!="PUNCT"`).
-  List<Span> _matchGeneral() {
-    var pivot = -1;
-    for (var i = 0; i < words.length; i++) {
-      final w = words[i];
-      if (!w.canBeAnchor) continue;
-      if (w.cost == 0) return const [];
-      if (pivot < 0 || w.cost < words[pivot].cost) pivot = i;
-    }
-
-    int matchForward(int i, int at, int limit) {
-      if (i == words.length) return at;
-      final w = words[i];
-      // Collect valid cumulative end positions for 0..w.max consecutive matches.
-      final ends = <int>[at];
-      var pos = at;
-      for (var rep = 0; rep < w.max && pos < limit; rep++) {
-        final next = w.end(pos);
-        if (next < 0 || next > limit) break;
-        pos = next;
-        ends.add(pos);
-      }
-      // Greedy: prefer longest repetition count first.
-      for (var rep = ends.length - 1; rep >= w.min; rep--) {
-        final after = ends[rep];
-        if (i + 1 == words.length) return after;
-        for (var gap = 0; gap <= gaps[i] && after + gap <= limit; gap++) {
-          final done = matchForward(i + 1, after + gap, limit);
-          if (done >= 0) return done;
-        }
-      }
-      return -1;
-    }
-
-    final starts = <int>{};
-    if (pivot < 0) {
-      for (var t = 0; t < pack.tokenCount; t++) {
-        starts.add(t);
-      }
-    } else {
-      void matchLeft(int i, int at, int floor) {
-        if (i < 0) {
-          starts.add(at);
-          return;
-        }
-        final w = words[i];
-        void stepRep(int rep, int cur) {
-          if (rep >= w.min) matchLeft(i - 1, cur, floor);
-          if (rep >= w.max) return;
-          for (var length = 1; length <= w.longest && cur - length >= floor; length++) {
-            final prev = cur - length;
-            if (w.end(prev) == cur) stepRep(rep + 1, prev);
-          }
-        }
-
-        for (var gap = 0; gap <= gaps[i] && at - gap >= floor; gap++) {
-          stepRep(0, at - gap);
-        }
-      }
-
-      for (final at in words[pivot].candidates()) {
-        if (words[pivot].end(at) < 0) continue;
-        final passage = pack.passageOf(at);
-        final floor = pack.start(passage);
-        // `at` can be any of the repetitions (1..max) of the pivot element.
-        var cur = at;
-        matchLeft(pivot - 1, cur, floor);
-        for (var prior = 1; prior < words[pivot].max; prior++) {
-          var matchedPrev = -1;
-          for (var length = 1; length <= words[pivot].longest && cur - length >= floor; length++) {
-            final prev = cur - length;
-            if (words[pivot].end(prev) == cur) {
-              matchedPrev = prev;
-              break;
-            }
-          }
-          if (matchedPrev < 0) break;
-          cur = matchedPrev;
-          matchLeft(pivot - 1, cur, floor);
-        }
-      }
-    }
-
-    final out = <Span>[];
-    for (final start in starts.toList()..sort()) {
-      if (start >= pack.tokenCount) continue;
-      if (out.isNotEmpty && start < out.last.end) continue;
-      final limit = pack.end(pack.passageOf(start));
-      final end = matchForward(0, start, limit);
-      if (end > start) out.add((start: start, end: end));
-    }
-    return out;
-  }
 }
 
-/// Conditions on one word (with optional CQL repetition bounds `[min, max]`).
+/// Conditions on one word.
 class _Word {
-  _Word(this.tests, {this.min = 1, this.max = 1});
+  _Word(this.tests);
 
   final List<_Test> tests;
-  final int min, max;
 
-  _BoundWord bind(Pack pack) =>
-      _BoundWord(pack, [for (final t in tests) t.bind(pack)], min: min, max: max);
+  _BoundWord bind(Pack pack) => _BoundWord(pack, [for (final t in tests) t.bind(pack)]);
 }
 
-class _BoundWord {
-  _BoundWord(this._pack, this._tests, {this.min = 1, this.max = 1}) {
+class _BoundWord implements BoundCqpAtom {
+  _BoundWord(this._pack, this._tests) {
     for (final t in _tests) {
       if (t.negated) continue;
       if (_cheapestPositive == null || t.cost < _cheapestPositive!.cost) {
@@ -519,21 +532,22 @@ class _BoundWord {
 
   final Pack _pack;
   final List<_BoundTest> _tests;
-  final int min, max;
   _BoundTest? _cheapestPositive;
 
-  bool get isWildcard => _tests.isEmpty;
-  bool get isQuantified => min != 1 || max != 1;
-  bool get canBeAnchor => min >= 1 && _cheapestPositive != null;
+  @override
+  bool get canBeAnchor => _cheapestPositive != null;
 
+  @override
   int get cost => _cheapestPositive?.cost ?? _pack.tokenCount;
 
   /// Most tokens one written word may consist of.
   late final int longest = _pack.hasLayer('word') ? 8 : 1;
 
+  @override
   Uint32List candidates() => _cheapestPositive?.positions() ?? Uint32List(0);
 
   /// The end of the match that starts at [token], or -1.
+  @override
   int end(int token) {
     if (token < 0 || token >= _pack.tokenCount) return -1;
     if (_tests.isEmpty) return token + 1;
@@ -572,6 +586,13 @@ class _Test {
       return _BoundTest(pack, const [], structures: spans, negated: negated);
     }
     if (layer == null) {
+      if (exact) {
+        final text = pack.layer('text');
+        if (text == null || !text.indexed) return _BoundTest(pack, const [], negated: negated);
+        return _BoundTest(pack, [
+          _Matches(text, values, pack.info.language, exact: true),
+        ], negated: negated);
+      }
       final folded = {
         for (final v in values) ...judaeoArabicSearchForms(v, targetLanguage: pack.info.language),
       }.toList();
@@ -588,9 +609,16 @@ class _Test {
         negated: negated,
       );
     }
+    final resolvedLayer = pack.hasLayer(layer!)
+        ? layer!
+        : (layer == 'deprel' && pack.hasLayer('relation')
+              ? 'relation'
+              : (layer == 'relation' && pack.hasLayer('deprel') ? 'deprel' : layer!));
     // Glosses are only indexed folded, so `gloss=` means the same as `gloss:`.
-    final companion = exact && pack.layer(layer!)?.indexed != false ? null : pack.layer('$layer~');
-    final target = companion ?? pack.layer(layer!);
+    final companion = exact && pack.layer(resolvedLayer)?.indexed != false
+        ? null
+        : pack.layer('$resolvedLayer~');
+    final target = companion ?? pack.layer(resolvedLayer);
     if (target == null || !target.indexed) return _BoundTest(pack, const [], negated: negated);
     // A blank ends a word of the query, so `_` stands for one.
     final spaced = {
@@ -782,6 +810,15 @@ class _Matches {
     }
   }
 
+  /// Matches every non-empty vocabulary term of [_layer] against [regex].
+  _Matches.regex(this._layer, RegExp regex) : _where = null {
+    final terms = _layer.terms;
+    for (var i = 0; i < terms.length; i++) {
+      final term = terms[i];
+      if (term.isNotEmpty && regex.hasMatch(term)) _ids.add(i);
+    }
+  }
+
   /// Nobody has to know that Phrynichus is `Phrynichus Comicus` here, or how Σωκράτης is accented. Only asked
   /// if no name is the same, so that Σωκράτης is not the younger Socrates as well.
   static Iterable<int> _partOfNames(Strings terms, String pattern, String language) sync* {
@@ -863,21 +900,112 @@ class _Parser {
   static final _near = RegExp(r'^NEAR/(\d{1,3})$');
   static final _gap = RegExp(r'^\.\.(\d{1,3})$');
   static final _layer = RegExp(r'^([a-z]+)([:=])(.*)$', dotAll: true);
-  static final _cqlClause = RegExp(r'^(!)?([a-z]+)\s*(!=|==|=|:)\s*(.*)$', dotAll: true);
-  static final _braceQuant = RegExp(r'^\{(\d+)(?:,(\d*))?\}');
-
-  static const _maxRepeat = 20;
-  static const _unboundedRepeat = 8;
 
   Never _fail(String why) => throw FormatException('$why in query', source);
 
   static final _quotedValue = RegExp(r'(?<=(?:^|[\s\-&])[a-z]+[:=])"([^"]*)"');
 
+  /// Rewrites legacy `layer:"multi word"` into `layer:multi_word` while leaving
+  /// CQL `[...]` brackets, `<...>` boundary tags, and `::` constraints intact.
+  static String _replaceLegacyQuotedValues(String input) {
+    if (!input.contains('"')) return input;
+    if (!input.contains('[') && !input.contains('::') && !input.contains('<')) {
+      return input.replaceAllMapped(
+        _quotedValue,
+        (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_'),
+      );
+    }
+    final out = StringBuffer();
+    var segStart = 0;
+    var i = 0;
+    final len = input.length;
+
+    void flushSegment(int end) {
+      if (end <= segStart) return;
+      final seg = input.substring(segStart, end);
+      out.write(
+        seg.replaceAllMapped(_quotedValue, (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_')),
+      );
+    }
+
+    while (i < len) {
+      final cu = input.codeUnitAt(i);
+      if (cu == 0x5B) {
+        // Skip CQL `[...]` verbatim (respecting quotes & `/.../`).
+        flushSegment(i);
+        final start = i++;
+        var quote = 0;
+        var inRegex = false;
+        var inClass = false;
+        while (i < len) {
+          final c = input.codeUnitAt(i);
+          if (inRegex) {
+            if (c == 0x5C && i + 1 < len) {
+              i += 2;
+              continue;
+            }
+            if (c == 0x5B) {
+              inClass = true;
+            } else if (c == 0x5D && inClass) {
+              inClass = false;
+            } else if (c == 0x2F && !inClass) {
+              inRegex = false;
+            }
+          } else if (quote != 0) {
+            if (c == 0x5C && i + 1 < len) {
+              i += 2;
+              continue;
+            }
+            if (c == quote) quote = 0;
+          } else if (c == 0x22 || c == 0x27) {
+            quote = c;
+          } else if (c == 0x2F) {
+            inRegex = true;
+          } else if (c == 0x5D) {
+            i++;
+            break;
+          }
+          i++;
+        }
+        out.write(input.substring(start, i));
+        segStart = i;
+        continue;
+      }
+      if (cu == 0x3A && i + 1 < len && input.codeUnitAt(i + 1) == 0x3A) {
+        // Copy from `::` to end verbatim (constraints & trailing `within`).
+        flushSegment(i);
+        out.write(input.substring(i));
+        return out.toString();
+      }
+      if (cu == 0x3C) {
+        // Skip `<tag ...>` verbatim.
+        flushSegment(i);
+        final start = i++;
+        var quote = 0;
+        while (i < len) {
+          final c = input.codeUnitAt(i);
+          if (quote != 0) {
+            if (c == quote) quote = 0;
+          } else if (c == 0x22 || c == 0x27) {
+            quote = c;
+          } else if (c == 0x3E) {
+            i++;
+            break;
+          }
+          i++;
+        }
+        out.write(input.substring(start, i));
+        segStart = i;
+        continue;
+      }
+      i++;
+    }
+    flushSegment(len);
+    return out.toString();
+  }
+
   List<_Unit> parse() {
-    final s = source.replaceAllMapped(
-      _quotedValue,
-      (m) => m[1]!.trim().replaceAll(RegExp(r'\s+'), '_'),
-    );
+    final s = _replaceLegacyQuotedValues(source);
     final units = <_Unit>[];
     int? near;
     var i = 0;
@@ -908,22 +1036,12 @@ class _Parser {
       if (neg) i++;
       if (i >= len || _isSpace(s.codeUnitAt(i))) _fail('Missing word after -');
 
-      // CQL sequence: one or more `[...]` token patterns with optional quantifiers.
-      if (s.codeUnitAt(i) == 0x5B) {
-        final words = <_Word>[];
-        final gaps = <int>[];
-        while (true) {
-          final (word, nextIdx) = _parseCqlToken(s, i);
-          if (words.isNotEmpty) gaps.add(0);
-          words.add(word);
-          i = nextIdx;
-          final saved = i;
-          skipWs();
-          if (i < len && s.codeUnitAt(i) == 0x5B) continue;
-          i = saved;
-          break;
-        }
-        addPhrase(neg, _Phrase(words, gaps));
+      // Extended CQP expression: `[...]`, `(...)`, `label:[...]`, with regex
+      // literals, alternation, NFA quantifiers, `::` constraints, and `within`.
+      if (startsCqpExpression(s, i)) {
+        final (expr, nextIdx) = parseCqpExpression(s, i);
+        i = nextIdx;
+        addPhrase(neg, _Phrase.cqp(expr));
         continue;
       }
 
@@ -961,120 +1079,6 @@ class _Parser {
   }
 
   static bool _isSpace(int cu) => cu == 0x20 || cu == 0x09 || cu == 0x0A || cu == 0x0D;
-
-  /// Parses one CQL `[...]` token and its optional quantifier starting at [start].
-  (_Word, int) _parseCqlToken(String s, int start) {
-    var i = start + 1; // skip '['
-    final len = s.length;
-    var quote = 0;
-    while (i < len) {
-      final cu = s.codeUnitAt(i);
-      if (quote != 0) {
-        if (cu == quote) quote = 0;
-      } else if (cu == 0x22 || cu == 0x27) {
-        quote = cu;
-      } else if (cu == 0x5D) {
-        break;
-      }
-      i++;
-    }
-    if (i >= len || s.codeUnitAt(i) != 0x5D) _fail('Unclosed [ in CQL token');
-    final body = s.substring(start + 1, i).trim();
-    i++; // skip ']'
-
-    // Optional quantifier: ?, +, *, {m}, {m,n}, {m,}
-    var min = 1, max = 1;
-    if (i < len) {
-      final ch = s.codeUnitAt(i);
-      if (ch == 0x3F) {
-        min = 0;
-        max = 1;
-        i++;
-      } else if (ch == 0x2B) {
-        min = 1;
-        max = _unboundedRepeat;
-        i++;
-      } else if (ch == 0x2A) {
-        min = 0;
-        max = _unboundedRepeat;
-        i++;
-      } else if (ch == 0x7B) {
-        final qm = _braceQuant.firstMatch(s.substring(i));
-        if (qm == null) _fail('Invalid CQL quantifier');
-        min = int.parse(qm[1]!);
-        final hi = qm[2];
-        if (hi == null) {
-          max = min;
-        } else if (hi.isEmpty) {
-          max = min > _unboundedRepeat ? min : _unboundedRepeat;
-        } else {
-          max = int.parse(hi);
-        }
-        if (max < min || max > _maxRepeat || max == 0) {
-          _fail('Invalid CQL repetition bounds {$min,$max}');
-        }
-        i += qm.end;
-      }
-    }
-
-    if (body.isEmpty) return (_Word(const [], min: min, max: max), i);
-
-    final clauses = _splitCqlClauses(body);
-    final tests = [for (final c in clauses) _cqlTest(c)];
-    return (_Word(tests, min: min, max: max), i);
-  }
-
-  /// Splits CQL conjunction clauses on `&` (or `&&`), ignoring `&` inside quotes.
-  List<String> _splitCqlClauses(String body) {
-    final out = <String>[];
-    var start = 0, quote = 0;
-    for (var i = 0; i < body.length; i++) {
-      final cu = body.codeUnitAt(i);
-      if (quote != 0) {
-        if (cu == quote) quote = 0;
-      } else if (cu == 0x22 || cu == 0x27) {
-        quote = cu;
-      } else if (cu == 0x26) {
-        final part = body.substring(start, i).trim();
-        if (part.isEmpty) _fail('Empty CQL clause');
-        out.add(part);
-        if (i + 1 < body.length && body.codeUnitAt(i + 1) == 0x26) i++;
-        start = i + 1;
-      }
-    }
-    if (quote != 0) _fail('Unclosed quote in CQL token');
-    final tail = body.substring(start).trim();
-    if (tail.isEmpty) _fail('Empty CQL clause');
-    out.add(tail);
-    return out;
-  }
-
-  _Test _cqlTest(String clause) {
-    final m = _cqlClause.firstMatch(clause);
-    if (m == null) _fail('Invalid CQL predicate "$clause"');
-    final bang = m[1] != null;
-    final layer = m[2]!;
-    final op = m[3]!;
-    var rawVal = m[4]!.trim();
-    if (rawVal.length >= 2 &&
-        ((rawVal.startsWith('"') && rawVal.endsWith('"')) ||
-            (rawVal.startsWith("'") && rawVal.endsWith("'")))) {
-      rawVal = rawVal.substring(1, rawVal.length - 1);
-    }
-    final negated = bang != (op == '!=');
-    final exact = op == '==';
-    final values = rawVal.split('|');
-    if (values.any((v) => v.isEmpty)) _fail('Missing value in CQL predicate "$clause"');
-    if (layer == _structureLayer) {
-      for (final v in values) {
-        StructureSelector.parse(v);
-      }
-      return _Test(layer, exact, values, negated: negated);
-    }
-    // `word="foo"` in CQL maps to default form matching (`layer: null`).
-    final targetLayer = layer == 'word' ? null : layer;
-    return _Test(targetLayer, exact, values, negated: negated);
-  }
 
   _Phrase _phrase(String text) {
     final words = <_Word>[];

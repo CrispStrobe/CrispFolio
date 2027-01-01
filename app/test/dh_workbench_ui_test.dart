@@ -3,6 +3,7 @@ import 'dart:typed_data';
 
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/pages/collation_page.dart';
+import 'package:crispfolio/pages/console_page.dart';
 import 'package:crispfolio/pages/export_page.dart';
 import 'package:crispfolio/pages/family_page.dart';
 import 'package:crispfolio/pages/reuse_page.dart';
@@ -630,7 +631,7 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('DH-36: ReusePage expands word-by-word Align diff and batch Records all fontium', (
+  testWidgets('DH-48: ReusePage expands word-by-word Align diff and batch Records all fontium', (
     tester,
   ) async {
     final shelf = await shelfWith([
@@ -654,6 +655,86 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('record-all-fontium')));
     await tester.pumpAndSettle();
     expect(find.text('Recorded'), findsWidgets);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets(
+    'DH-33/34: ReusePage exposes All languages, Unattributed only, char feature, and inline diff',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('r33-a', 'Vulgate Gen', const [
+          ('GEN.1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+        _richLatinPack('r33-b', 'Augustine Comm', const [
+          ('1.1', ['quomodo', 'in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+        ]),
+      ]);
+      final pack = await shelf.open('r33-a');
+      await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+      expect(find.widgetWithText(FilterChip, 'All languages'), findsOneWidget);
+      expect(find.widgetWithText(FilterChip, 'Unattributed only'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'char'), findsOneWidget);
+      expect(find.widgetWithText(ChoiceChip, 'paraphrase'), findsOneWidget);
+      expect(find.textContaining('unattributed'), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets(
+    'DH-35/36: StatisticsPage renders DFM R/Python export and Dispersion Keyness Volcano Plot',
+    (tester) async {
+      final shelf = await shelfWith([
+        _richLatinPack('dfm-a', 'Target Latin', const [
+          ('1.1', ['deus', 'creavit', 'caelum', 'deus', 'verbum', 'caelum']),
+        ], withSyntax: true),
+        _richLatinPack('dfm-b', 'Reference Latin', const [
+          ('1.1', ['terra', 'lux', 'terra', 'tenebrae', 'terra', 'aquae']),
+        ], withSyntax: true),
+      ]);
+      final pack = await shelf.open('dfm-a');
+      await _pumpPage(tester, shelf, StatisticsPage(pack: pack));
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Matrix / R & Python'));
+      await tester.pumpAndSettle();
+      expect(find.text('Document-Feature Matrix & R / Python Export'), findsOneWidget);
+      expect(find.text('Copy DFM CSV'), findsOneWidget);
+      expect(find.text('Copy R (quanteda)'), findsOneWidget);
+      expect(find.text('Copy Python (pandas)'), findsOneWidget);
+
+      await tester.tap(find.widgetWithText(FilterChip, 'Keywords (G²)'));
+      await tester.pumpAndSettle();
+      expect(find.text('Sort: Welch t'), findsOneWidget);
+      expect(find.textContaining('Rng '), findsWidgets);
+      expect(tester.takeException(), isNull);
+    },
+  );
+
+  testWidgets('DH-37: ConsolePage runs stateful script pipes and exposes bound \$vars', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('con-a', 'Console Latin A', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+      _richLatinPack('con-b', 'Console Latin B', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum']),
+      ], withSyntax: true),
+    ]);
+    final pack = await shelf.open('con-a');
+    await _pumpPage(
+      tester,
+      shelf,
+      ConsolePage(
+        pack: pack,
+        initialScript: '\$t = texts\n\$t | filter language==la | count',
+        autoRun: true,
+      ),
+    );
+
+    expect(find.text('Workbench console'), findsOneWidget);
+    expect(find.text('\$t'), findsWidgets);
+    expect(find.textContaining('2 rows'), findsOneWidget);
     expect(tester.takeException(), isNull);
   });
 }

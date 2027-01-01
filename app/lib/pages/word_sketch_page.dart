@@ -10,6 +10,7 @@ import '../parts/common.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'console_page.dart';
 import 'reader_page.dart';
 import 'search_page.dart';
 
@@ -151,6 +152,25 @@ class _WordSketchPageState extends State<WordSketchPage> {
     return Scaffold(
       appBar: AppBar(
         title: Text('Word Sketch · ${info.shownTitle}', overflow: TextOverflow.ellipsis),
+        actions: [
+          IconButton(
+            tooltip: 'Open in Workbench Console',
+            icon: const Icon(Icons.terminal),
+            onPressed: () {
+              final w = _controller.text.trim();
+              final cmd = w.isEmpty
+                  ? 'sketch ${info.id} deus'
+                  : 'sketch ${info.id} "$w" network=${_showNetwork ? 'yes' : 'no'}';
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ConsolePage(pack: widget.pack, initialScript: cmd),
+                  ),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       bottomNavigationBar: const StatusBar(),
       body: Align(

@@ -4058,6 +4058,158 @@ void main() {
       await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
     },
   );
+
+  test(
+    'DH-38 CQP regex, grouped alternation, agreement constraints, within s, dep(), and GraphOverlay bridge work via CLI search, concordance, and MCP search_text',
+    () async {
+      final b = PackBuilder(
+        PackInfo(
+          id: 'dh38-lat',
+          title: 'DH-38 Latin UD Sample',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Test',
+          source: 'local',
+        ),
+      );
+      b.passage('1.1');
+      b.token(
+        'Ille',
+        layers: {'lemma': 'ille', 'pos': 'DET', 'morph': 'Case=Nom|Number=Sing', 'relation': 'det'},
+      );
+      b.token(
+        'bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'rex',
+        layers: {
+          'lemma': 'rex',
+          'pos': 'NOUN',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'nsubj',
+        },
+      );
+      b.token(
+        'legit',
+        layers: {
+          'lemma': 'lego',
+          'pos': 'VERB',
+          'morph': 'Tense=Pres|Number=Sing',
+          'relation': 'root',
+        },
+      );
+      b.token(
+        'librum',
+        after: '. ',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.token(
+        'Bonus',
+        layers: {
+          'lemma': 'bonus',
+          'pos': 'ADJ',
+          'morph': 'Case=Nom|Number=Sing',
+          'relation': 'amod',
+        },
+      );
+      b.token(
+        'librum',
+        after: '.',
+        layers: {
+          'lemma': 'liber',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing',
+          'relation': 'obj',
+        },
+      );
+      b.layer('head', ['2', '2', '3', '', '3', '2', '3']);
+      final pack = Pack.open(b.build());
+
+      final ob = GraphOverlayBuilder(
+        info: PackInfo(
+          id: 'dh38-overlay',
+          title: 'DH-38 Discourse Overlay',
+          language: 'la',
+          licence: Licence.parse('CC0-1.0'),
+          attribution: 'Overlay Test',
+          source: 'local',
+        ),
+        baseId: pack.info.id,
+        tokenCount: pack.tokenCount,
+      );
+      ob.graph.addContiguousNode('discourse', 0, 5);
+      final shelf = MemoryLibrary([pack]);
+      await shelf.saveOverlay(pack.info.id, ob.build());
+      final searchCmd = commands.singleWhere((c) => c.name == 'search');
+      final concCmd = commands.singleWhere((c) => c.name == 'concordance');
+
+      // 1. Grouped alternation + regex + agreement within s.
+      final agr = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'a:[pos="ADJ" & lemma=/^bon.*/] b:[pos="NOUN"] :: a.Case == b.Case within s',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(agr['matches'], 1);
+      final hitMatches = ((agr['hits']! as List).single as Json)['matches']! as List;
+      expect(hitMatches, ['bonus rex']);
+
+      // 2. dep(v, n, "obj") bridging UD layers into CorpusGraph + overlay boundary `within discourse`.
+      final depRes = await searchCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': 'v:[pos="VERB"] []* n:[pos="NOUN"] :: dep(v, n, "obj") within discourse',
+        'offset': 0,
+        'order': 'text',
+      });
+      expect(depRes['matches'], 1);
+      expect(depRes['overlays'], isNotEmpty);
+
+      // 3. KWIC concordance supports CQP grouped alternation seamlessly.
+      final kwic = await concCmd(shelf, {
+        'text': 'dh38-lat',
+        'query': '([pos="ADJ"]|[pos="DET"])+ [pos="NOUN"]',
+        'sort': 'document',
+        'window': 3,
+        'limit': 10,
+        'format': 'json',
+      });
+      expect(kwic['total_hits'], 2);
+
+      // 4. MCP `search_text` exposes DH-38 CQP query execution.
+      final mcp = McpServer(shelf);
+      final resp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 92,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'search_text',
+                      'arguments': {
+                        'text': 'dh38-lat',
+                        'query': 's:[pos="NOUN"] v:[pos="VERB"] :: dep(v, s, "nsubj") within s',
+                      },
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final sc = (resp['result']! as Json)['structuredContent']! as Json;
+      expect(sc['matches'], 1);
+    },
+  );
 }
 
 /// Has a model that says the words backwards.

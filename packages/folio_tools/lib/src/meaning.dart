@@ -247,6 +247,12 @@ class MeaningIndex {
     return out;
   }
 
+  /// Mean-centered, unit-length piece vectors for cross-lingual semantic reuse (DH-34).
+  List<EmbeddedPiece> pieceVectors() => [
+    for (var i = 0; i < done; i++)
+      (passage: pieces[i].passage, start: pieces[i].start, end: pieces[i].end, vector: _centred(i)),
+  ];
+
   void _prepareRowNorms() {
     if (_rowScale != null) return;
     final mean = this.mean;

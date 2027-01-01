@@ -3,6 +3,7 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
+import 'package:folio_tools/folio_tools.dart' show openMeaning;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -11,10 +12,11 @@ import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'console_page.dart';
 import 'reader_page.dart';
 
-/// Interactive Passim / TRACER / Tesserae-style text-reuse explorer across
-/// installed corpus packs.
+/// Interactive Passim / Text-PAIR / TRACER / Tesserae + cross-lingual paraphrase
+/// text-reuse explorer across installed corpus packs (DH-18, DH-33, DH-34).
 class ReusePage extends StatefulWidget {
   const ReusePage({super.key, required this.pack});
 
@@ -26,7 +28,10 @@ class ReusePage extends StatefulWidget {
 
 class _ReusePageState extends State<ReusePage> {
   final Set<String> _selectedIds = {};
+  final Set<String> _commonSourceIds = {};
   bool _initialized = false;
+  bool _crossLingual = false;
+  bool _unattributedOnly = false;
   ReuseMode _mode = ReuseMode.hybrid;
   ReuseFeature _feature = ReuseFeature.auto;
   int _minTokens = 4;
@@ -35,6 +40,7 @@ class _ReusePageState extends State<ReusePage> {
   Object? _error;
 
   int _indexedShingles = 0;
+  int _semanticPacksIndexed = 0;
   List<ReuseMatch> _matches = const [];
   List<ReuseCluster> _clusters = const [];
   IntertextualGraph? _citationGraph;
@@ -42,6 +48,7 @@ class _ReusePageState extends State<ReusePage> {
   Map<String, Pack> _scannedPacks = const {};
   final Set<String> _recorded = {};
   final Set<String> _expandedDiffs = {};
+  final Map<String, ReuseVerdict> _triage = {};
 
   String _matchKey(ReuseMatch m) =>
       '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
@@ -55,7 +62,10 @@ class _ReusePageState extends State<ReusePage> {
       addFontiumAnnotation(builder, m);
       await shelf.add(builder.build());
       if (!mounted) return;
-      setState(() => _recorded.add(_matchKey(m)));
+      setState(() {
+        _recorded.add(_matchKey(m));
+        _triage[_matchKey(m)] = ReuseVerdict.confirmed;
+      });
       shelf.notices.say('Recorded apparatus fontium on ${_titleFor(m.targetId)} ${m.targetRef}');
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -79,6 +89,7 @@ class _ReusePageState extends State<ReusePage> {
       setState(() {
         for (final m in _matches) {
           _recorded.add(_matchKey(m));
+          _triage[_matchKey(m)] = ReuseVerdict.confirmed;
         }
       });
       shelf.notices.say(
@@ -86,6 +97,22 @@ class _ReusePageState extends State<ReusePage> {
             ? 'Recorded $totalAdded apparatus fontium entries'
             : 'All matches already recorded in apparatus fontium',
       );
+    } catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
+  }
+
+  Future<void> _recordTriage(Shelf shelf, ReuseMatch m, ReuseVerdict verdict) async {
+    try {
+      final targetPack = m.targetId == widget.pack.info.id
+          ? widget.pack
+          : await shelf.open(m.targetId);
+      final builder = PackBuilder.from(targetPack);
+      addReuseTriageAnnotation(builder, m, verdict);
+      await shelf.add(builder.build());
+      if (!mounted) return;
+      setState(() => _triage[_matchKey(m)] = verdict);
+      shelf.notices.say('Marked ${verdict.name} on ${_titleFor(m.targetId)} ${m.targetRef}');
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -105,11 +132,36 @@ class _ReusePageState extends State<ReusePage> {
     );
   }
 
+  String _consoleCommand() {
+    final ids = _selectedIds.join(',');
+    final parts = <String>[
+      'reuse',
+      ids,
+      'mode=${_mode.name}',
+      'feature=${_feature.name}',
+      'min_tokens=$_minTokens',
+      if (_unattributedOnly) 'unattributed=yes',
+      if (_commonSourceIds.isNotEmpty) 'common_source=${_commonSourceIds.join(',')}',
+    ];
+    return parts.join(' ');
+  }
+
+  void _copyCommand(Shelf shelf) {
+    final cmd = _consoleCommand();
+    unawaited(Clipboard.setData(ClipboardData(text: 'folio $cmd')));
+    shelf.notices.say('Copied CLI/Console command');
+  }
+
   String get _baseLang => widget.pack.info.language.split('-').first;
 
   List<PackInfo> _candidates(Shelf shelf) => [
     for (final item in shelf.items)
-      if (isText(item.info) && item.info.language.split('-').first == _baseLang) item.info,
+      if (isText(item.info) &&
+          (_crossLingual ||
+              _mode == ReuseMode.paraphrase ||
+              _mode == ReuseMode.all ||
+              item.info.language.split('-').first == _baseLang))
+        item.info,
   ];
 
   @override
@@ -131,8 +183,14 @@ class _ReusePageState extends State<ReusePage> {
     }
   }
 
-  ReuseRecipe _buildRecipe() =>
-      ReuseRecipe(mode: _mode, feature: _feature, minAlignedTokens: _minTokens, maxResults: 120);
+  ReuseRecipe _buildRecipe() => ReuseRecipe(
+    mode: _mode,
+    feature: _feature,
+    minAlignedTokens: _minTokens,
+    maxResults: 120,
+    unattributedOnly: _unattributedOnly,
+    commonSourceIds: _commonSourceIds.toList(),
+  );
 
   Future<void> _scan(Shelf shelf) async {
     if (_selectedIds.length < 2) {
@@ -142,6 +200,7 @@ class _ReusePageState extends State<ReusePage> {
         _citationGraph = null;
         _scannedPacks = const {};
         _indexedShingles = 0;
+        _semanticPacksIndexed = 0;
         _error = null;
       });
       return;
@@ -161,13 +220,56 @@ class _ReusePageState extends State<ReusePage> {
       }
       if (!mounted) return;
       final recipe = _buildRecipe();
-      final index = ReuseIndex.build(packs, recipe: recipe);
-      final matches = index.scanAll();
+      final combined = <ReuseMatch>[];
+      var shingles = 0;
+      if (_mode != ReuseMode.paraphrase) {
+        final index = ReuseIndex.build(packs, recipe: recipe);
+        shingles = index.indexedShingles;
+        combined.addAll(index.scanAll());
+      }
+      var semPacks = 0;
+      if (_mode == ReuseMode.paraphrase || _mode == ReuseMode.all) {
+        final vectors = <String, List<EmbeddedPiece>>{};
+        for (final p in packs) {
+          final idx = await openMeaning(shelf, p);
+          if (idx != null && idx.done > 0) {
+            vectors[p.info.id] = idx.pieceVectors();
+            semPacks++;
+          }
+        }
+        for (var i = 0; i < packs.length; i++) {
+          final va = vectors[packs[i].info.id];
+          if (va == null || va.isEmpty) continue;
+          for (var j = i + 1; j < packs.length; j++) {
+            final vb = vectors[packs[j].info.id];
+            if (vb == null || vb.isEmpty) continue;
+            combined.addAll(
+              semanticParaphrasePieceMatches(
+                packs[i],
+                packs[j],
+                va,
+                vb,
+                minCosine: recipe.minCosine,
+                limit: recipe.maxResults,
+                unattributedOnly: _unattributedOnly,
+              ),
+            );
+          }
+        }
+      }
+      var matches = combined;
+      if (_commonSourceIds.isNotEmpty) {
+        matches = annotateCommonSources(matches, _commonSourceIds);
+      }
+      matches.sort((a, b) => b.score.compareTo(a.score));
+      matches = matches.take(recipe.maxResults).toList();
+
       final clusters = clusterReuses(matches);
       final graph = buildCitationGraph(packs, reuseMatches: matches);
       if (!mounted) return;
       setState(() {
-        _indexedShingles = index.indexedShingles;
+        _indexedShingles = shingles;
+        _semanticPacksIndexed = semPacks;
         _matches = matches;
         _clusters = clusters;
         _citationGraph = graph;
@@ -181,10 +283,12 @@ class _ReusePageState extends State<ReusePage> {
   }
 
   String _titleFor(String id) => _infoById[id]?.shownTitle ?? id;
+  String _langFor(String id) => _infoById[id]?.language ?? widget.pack.info.language;
 
   Color _tierColor(ColorScheme colors, String tier) => switch (tier) {
     'verbatim' => colors.primary,
     'fuzzy' => colors.tertiary,
+    'paraphrase' => colors.primaryContainer,
     _ => colors.secondary,
   };
 
@@ -213,6 +317,22 @@ class _ReusePageState extends State<ReusePage> {
               icon: const Icon(Icons.bookmarks_outlined),
               onPressed: () => unawaited(_recordAllFontium(shelf)),
             ),
+          IconButton(
+            tooltip: 'Open in Workbench Console',
+            icon: const Icon(Icons.terminal),
+            onPressed: () => unawaited(
+              Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => ConsolePage(pack: widget.pack, initialScript: _consoleCommand()),
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: 'Copy CLI command',
+            icon: const Icon(Icons.content_copy_outlined),
+            onPressed: () => _copyCommand(shelf),
+          ),
           if (_citationGraph != null && _citationGraph!.edges.isNotEmpty)
             IconButton(
               tooltip: 'Copy Citation GraphML',
@@ -236,20 +356,43 @@ class _ReusePageState extends State<ReusePage> {
       body: Align(
         alignment: Alignment.topCenter,
         child: ConstrainedBox(
-          constraints: const BoxConstraints(maxWidth: 820),
+          constraints: const BoxConstraints(maxWidth: 860),
           child: ListView(
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
               Text(
-                'Detect verbatim, OCR-fuzzy, and lemma-allusion reuse across texts and group shared traditions into clusters.',
+                'Detect verbatim, character-k-gram OCR-fuzzy, lemma-allusion, and cross-lingual semantic paraphrase reuse across texts; mask explicit citations and tag shared common sources.',
                 style: theme.textTheme.bodySmall,
               ),
               const SizedBox(height: 12),
-              Text('Texts (${_selectedIds.length} selected)', style: theme.textTheme.labelMedium),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [
+                  Text(
+                    'Texts (${_selectedIds.length} selected)',
+                    style: theme.textTheme.labelMedium,
+                  ),
+                  FilterChip(
+                    avatar: const Icon(Icons.translate, size: 16),
+                    label: const Text('All languages'),
+                    selected:
+                        _crossLingual || _mode == ReuseMode.paraphrase || _mode == ReuseMode.all,
+                    onSelected: (on) => setState(() => _crossLingual = on),
+                  ),
+                  FilterChip(
+                    avatar: const Icon(Icons.visibility_off_outlined, size: 16),
+                    label: const Text('Unattributed only'),
+                    selected: _unattributedOnly,
+                    onSelected: (on) => setState(() => _unattributedOnly = on),
+                  ),
+                ],
+              ),
               const SizedBox(height: 6),
               if (cands.length < 2)
                 const Message(
-                  'Install at least two texts in the same language to scan for text reuse.',
+                  'Install at least two texts (or toggle All languages for cross-lingual paraphrase reuse).',
                 )
               else ...[
                 if (shelf.searchScopes.scopes.isNotEmpty) ...[
@@ -286,7 +429,11 @@ class _ReusePageState extends State<ReusePage> {
                   children: [
                     for (final p in cands)
                       FilterChip(
-                        label: Text(p.shownTitle),
+                        label: Text(
+                          _crossLingual || _mode == ReuseMode.paraphrase || _mode == ReuseMode.all
+                              ? '${p.shownTitle} (${p.language})'
+                              : p.shownTitle,
+                        ),
                         selected: _selectedIds.contains(p.id),
                         onSelected: (on) {
                           setState(() {
@@ -294,12 +441,36 @@ class _ReusePageState extends State<ReusePage> {
                               _selectedIds.add(p.id);
                             } else {
                               _selectedIds.remove(p.id);
+                              _commonSourceIds.remove(p.id);
                             }
                           });
                         },
                       ),
                   ],
                 ),
+                if (_selectedIds.length >= 3) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 6,
+                    crossAxisAlignment: WrapCrossAlignment.center,
+                    children: [
+                      Text('Common-source anchor:', style: theme.textTheme.labelSmall),
+                      for (final id in _selectedIds)
+                        FilterChip(
+                          label: Text(_titleFor(id)),
+                          selected: _commonSourceIds.contains(id),
+                          onSelected: (on) => setState(() {
+                            if (on) {
+                              _commonSourceIds.add(id);
+                            } else {
+                              _commonSourceIds.remove(id);
+                            }
+                          }),
+                        ),
+                    ],
+                  ),
+                ],
                 const SizedBox(height: 12),
                 Wrap(
                   spacing: 8,
@@ -310,11 +481,17 @@ class _ReusePageState extends State<ReusePage> {
                       ChoiceChip(
                         label: Text(m.name),
                         selected: _mode == m,
-                        onSelected: (_) => setState(() => _mode = m),
+                        onSelected: (_) => setState(() {
+                          _mode = m;
+                          if (m == ReuseMode.paraphrase || m == ReuseMode.all) {
+                            _crossLingual = true;
+                          }
+                        }),
                       ),
                     const SizedBox(width: 8),
                     for (final f in const [
                       ReuseFeature.auto,
+                      ReuseFeature.char,
                       ReuseFeature.spelling,
                       ReuseFeature.lemma,
                       ReuseFeature.surface,
@@ -359,7 +536,9 @@ class _ReusePageState extends State<ReusePage> {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [
                       Text(
-                        '${_matches.length} matches · ${_clusters.length} clusters · $_indexedShingles shingles',
+                        '${_matches.length} matches · ${_clusters.length} clusters'
+                        '${_indexedShingles > 0 ? ' · $_indexedShingles shingles' : ''}'
+                        '${_semanticPacksIndexed > 0 ? ' · $_semanticPacksIndexed semantic indexes' : ''}',
                         style: theme.textTheme.bodySmall,
                       ),
                       ChoiceChip(
@@ -376,7 +555,11 @@ class _ReusePageState extends State<ReusePage> {
                   ),
                   const SizedBox(height: 12),
                   if (_matches.isEmpty)
-                    const Message('No shared passages found under this recipe.')
+                    Message(
+                      (_mode == ReuseMode.paraphrase && _semanticPacksIndexed < 2)
+                          ? 'Prepare semantic meaning indexes for at least two selected texts (Search by meaning) to detect paraphrases.'
+                          : 'No shared passages found under this recipe.',
+                    )
                   else if (!_showClusters)
                     for (final m in _matches)
                       Card(
@@ -391,21 +574,18 @@ class _ReusePageState extends State<ReusePage> {
                                 runSpacing: 4,
                                 crossAxisAlignment: WrapCrossAlignment.center,
                                 children: [
-                                  Container(
-                                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                                    decoration: BoxDecoration(
-                                      color: _tierColor(colors, m.tier).withValues(alpha: 0.15),
-                                      borderRadius: const BorderRadius.all(Radius.circular(10)),
-                                    ),
-                                    child: Text(
-                                      m.tier,
-                                      style: theme.textTheme.labelSmall?.copyWith(
-                                        color: _tierColor(colors, m.tier),
-                                      ),
-                                    ),
+                                  _Badge(label: m.tier, color: _tierColor(colors, m.tier)),
+                                  _Badge(
+                                    label: m.isAttributed ? 'attributed' : 'unattributed',
+                                    color: m.isAttributed ? colors.outline : colors.primary,
                                   ),
+                                  if (m.commonSource case final cs?)
+                                    _Badge(label: 'shared: $cs', color: colors.tertiary),
+                                  if (_triage[_matchKey(m)] case final v?)
+                                    _Badge(label: v.name, color: colors.secondary),
                                   Text(
                                     'score ${m.score.toStringAsFixed(1)} · '
+                                    'sig ${m.significance.toStringAsFixed(1)} · '
                                     '${(m.identity * 100).round()}% · ${m.alignedTokens} words',
                                     style: theme.textTheme.bodySmall,
                                   ),
@@ -444,6 +624,12 @@ class _ReusePageState extends State<ReusePage> {
                                         if (!_expandedDiffs.remove(k)) _expandedDiffs.add(k);
                                       }),
                                     ),
+                                  TextButton(
+                                    onPressed: () => unawaited(
+                                      _recordTriage(shelf, m, ReuseVerdict.falsePositive),
+                                    ),
+                                    child: const Text('False positive'),
+                                  ),
                                 ],
                               ),
                               if (_expandedDiffs.contains(_matchKey(m)) &&
@@ -462,7 +648,7 @@ class _ReusePageState extends State<ReusePage> {
                               _SnippetRow(
                                 label: '${_titleFor(m.sourceId)} · ${m.sourceRef}',
                                 text: m.sourceText,
-                                language: widget.pack.info.language,
+                                language: _langFor(m.sourceId),
                                 onOpen: () =>
                                     unawaited(openReader(context, m.sourceId, ref: m.sourceRef)),
                               ),
@@ -470,10 +656,14 @@ class _ReusePageState extends State<ReusePage> {
                               _SnippetRow(
                                 label: '${_titleFor(m.targetId)} · ${m.targetRef}',
                                 text: m.targetText,
-                                language: widget.pack.info.language,
+                                language: _langFor(m.targetId),
                                 onOpen: () =>
                                     unawaited(openReader(context, m.targetId, ref: m.targetRef)),
                               ),
+                              if (m.alignment.isNotEmpty) ...[
+                                const SizedBox(height: 8),
+                                _AlignmentDiffStrip(ops: m.alignment),
+                              ],
                             ],
                           ),
                         ),
@@ -487,9 +677,18 @@ class _ReusePageState extends State<ReusePage> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
-                              Text(
-                                'Cluster #${c.id} · ${c.members.length} passages (${c.edges.length} links)',
-                                style: theme.textTheme.titleSmall,
+                              Wrap(
+                                spacing: 8,
+                                runSpacing: 4,
+                                crossAxisAlignment: WrapCrossAlignment.center,
+                                children: [
+                                  Text(
+                                    'Cluster #${c.id} · ${c.members.length} passages (${c.edges.length} links)',
+                                    style: theme.textTheme.titleSmall,
+                                  ),
+                                  if (c.commonSource case final cs?)
+                                    _Badge(label: 'shared: $cs', color: colors.tertiary),
+                                ],
                               ),
                               const SizedBox(height: 8),
                               for (final (idx, mem) in c.members.indexed) ...[
@@ -497,7 +696,7 @@ class _ReusePageState extends State<ReusePage> {
                                 _SnippetRow(
                                   label: '${_titleFor(mem.packId)} · ${mem.ref}',
                                   text: mem.text,
-                                  language: widget.pack.info.language,
+                                  language: _langFor(mem.packId),
                                   onOpen: () =>
                                       unawaited(openReader(context, mem.packId, ref: mem.ref)),
                                 ),
@@ -512,6 +711,82 @@ class _ReusePageState extends State<ReusePage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _Badge extends StatelessWidget {
+  const _Badge({required this.label, required this.color});
+
+  final String label;
+  final Color color;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.14),
+        borderRadius: const BorderRadius.all(Radius.circular(10)),
+      ),
+      child: Text(label, style: theme.textTheme.labelSmall?.copyWith(color: color)),
+    );
+  }
+}
+
+class _AlignmentDiffStrip extends StatelessWidget {
+  const _AlignmentDiffStrip({required this.ops});
+
+  final List<AlignmentOp> ops;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    return Wrap(
+      spacing: 4,
+      runSpacing: 4,
+      children: [
+        for (final op in ops.take(36))
+          () {
+            final (text, bg, fg) = switch (op.kind) {
+              AlignmentKind.match => (
+                op.target,
+                colors.primary.withValues(alpha: 0.10),
+                colors.onSurface,
+              ),
+              AlignmentKind.fuzzy => (
+                '${op.source}≈${op.target}',
+                colors.tertiary.withValues(alpha: 0.16),
+                colors.tertiary,
+              ),
+              AlignmentKind.substitute => (
+                '${op.source}→${op.target}',
+                colors.error.withValues(alpha: 0.12),
+                colors.error,
+              ),
+              AlignmentKind.deleteSource => (
+                '−${op.source}',
+                colors.error.withValues(alpha: 0.10),
+                colors.error,
+              ),
+              AlignmentKind.insertTarget => (
+                '+${op.target}',
+                colors.secondary.withValues(alpha: 0.14),
+                colors.secondary,
+              ),
+            };
+            return Container(
+              padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 2),
+              decoration: BoxDecoration(
+                color: bg,
+                borderRadius: const BorderRadius.all(Radius.circular(4)),
+              ),
+              child: Text(text, style: theme.textTheme.labelSmall?.copyWith(color: fg)),
+            );
+          }(),
+      ],
     );
   }
 }

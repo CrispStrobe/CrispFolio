@@ -11,6 +11,7 @@ final List<Command> _dhCommands = [
   _stylometryCommand,
   _concordanceCommand,
   _vocabGrowthCommand,
+  _matrixCommand,
   _reuseCommand,
   _citationGraphCommand,
   _collateMultiCommand,
@@ -419,15 +420,31 @@ Future<List<Pack>> _resolveTextPacks(Library library, String spec) async {
 const _reuseCommand = Command(
   'reuse',
   'corpus_text_reuse',
-  'Corpus-wide text reuse and unnamed-citation detection (Passim / TRACER / Tesserae). '
-      'Combines a winnowing shingle index + OCR-tolerant Smith-Waterman local alignment with '
-      'rare-word allusion scoring and connected-component reuse clustering.',
+  'Corpus-wide text reuse, unnamed-citation, and cross-lingual paraphrase detection '
+      '(Passim / Text-PAIR / TRACER / Tesserae). Combines character or word winnowing shingles '
+      '+ diagonal-banded affine-gap Smith-Waterman alignment with rare-word allusions, optional '
+      'MeaningIndex semantic paraphrase retrieval, explicit-citation masking, common-source tagging, '
+      'and transmission clustering.',
   [
-    Param('text', 'Comma-separated installed text IDs or all', required: true),
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
     Param('against', 'Optional target text IDs to scan against (default: all-pairs across text)'),
-    Param('mode', 'verbatim, allusion, or hybrid', fallback: 'hybrid'),
-    Param('feature', 'auto, surface, spelling, lemma, or domain', fallback: 'auto'),
+    Param('mode', 'verbatim, allusion, paraphrase, hybrid, or all', fallback: 'hybrid'),
+    Param('feature', 'auto, char, surface, spelling, lemma, or domain', fallback: 'auto'),
     Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
+    Param(
+      'unattributed',
+      'yes: exclude matches already marked in TEI <quote>/<cit> or apparatus fontium',
+      fallback: 'no',
+    ),
+    Param(
+      'common_source',
+      'Optional comma-separated canonical anchor text IDs (e.g. vulgata,sblgnt) to flag shared common sources',
+    ),
+    Param(
+      'min_cosine',
+      'Minimum cosine similarity (0..1) for paraphrase/all semantic matching',
+      fallback: '0.72',
+    ),
     Param(
       'cluster',
       'yes: group overlapping reused passages into transmission clusters',
@@ -452,14 +469,16 @@ const _reuseCommand = Command(
 Future<Json> _reuse(Library library, Json a) async {
   final mode = ReuseMode.values.where((m) => m.name == (a['mode'] as String).trim()).firstOrNull;
   if (mode == null) {
-    throw UserError('Unknown mode "${a['mode']}": use verbatim, allusion, or hybrid');
+    throw UserError(
+      'Unknown mode "${a['mode']}": use verbatim, allusion, paraphrase, hybrid, or all',
+    );
   }
   final feature = ReuseFeature.values
       .where((f) => f.name == (a['feature'] as String).trim())
       .firstOrNull;
   if (feature == null) {
     throw UserError(
-      'Unknown feature "${a['feature']}": use auto, surface, spelling, lemma, or domain',
+      'Unknown feature "${a['feature']}": use auto, char, surface, spelling, lemma, or domain',
     );
   }
   final minTokens = a['min_tokens'] as int;
@@ -468,34 +487,112 @@ Future<Json> _reuse(Library library, Json a) async {
   final doCluster = (a['cluster'] as String).trim().toLowerCase() == 'yes';
   final doAlign = (a['align'] as String).trim().toLowerCase() == 'yes';
   final doPromote = (a['promote'] as String).trim().toLowerCase() == 'yes';
+  final unattributedOnly = (a['unattributed'] as String).trim().toLowerCase() == 'yes';
+  final minCosine = double.tryParse((a['min_cosine'] as String).trim()) ?? 0.72;
+  if (minCosine <= 0 || minCosine > 1.0) {
+    throw UserError('min_cosine must be between 0 and 1');
+  }
+  final commonSourceIds = [
+    for (final id in ((a['common_source'] as String?) ?? '').split(','))
+      if (id.trim().isNotEmpty) id.trim(),
+  ];
 
   final primaryPacks = await _resolveTextPacks(library, a['text'] as String);
   final againstSpec = (a['against'] as String?)?.trim();
+  final againstPacks = (againstSpec == null || againstSpec.isEmpty)
+      ? null
+      : await _resolveTextPacks(library, againstSpec);
+  final packById = <String, Pack>{
+    for (final p in primaryPacks) p.info.id: p,
+    if (againstPacks != null)
+      for (final p in againstPacks) p.info.id: p,
+  };
   final recipe = ReuseRecipe(
     mode: mode,
     feature: feature,
     minAlignedTokens: minTokens < 2 ? 2 : minTokens,
     maxResults: limit,
+    unattributedOnly: unattributedOnly,
+    minCosine: minCosine,
+    commonSourceIds: commonSourceIds,
   );
 
-  final packById = <String, Pack>{for (final p in primaryPacks) p.info.id: p};
-  final List<ReuseMatch> matches;
-  if (againstSpec == null || againstSpec.isEmpty) {
-    final index = ReuseIndex.build(primaryPacks, recipe: recipe);
-    matches = index.scanAll();
-  } else {
-    final againstPacks = await _resolveTextPacks(library, againstSpec);
-    for (final p in againstPacks) {
-      packById[p.info.id] = p;
+  final combined = <ReuseMatch>[];
+  final runLexical = mode != ReuseMode.paraphrase;
+  if (runLexical) {
+    if (againstPacks == null) {
+      final index = ReuseIndex.build(primaryPacks, recipe: recipe);
+      combined.addAll(index.scanAll());
+    } else {
+      final index = ReuseIndex.build(againstPacks, recipe: recipe);
+      for (final p in primaryPacks) {
+        combined.addAll(index.scan(p));
+      }
     }
-    final index = ReuseIndex.build(againstPacks, recipe: recipe);
-    final combined = <ReuseMatch>[];
-    for (final p in primaryPacks) {
-      combined.addAll(index.scan(p));
-    }
-    combined.sort((x, y) => y.score.compareTo(x.score));
-    matches = combined.take(limit).toList();
   }
+
+  final runSemantic = mode == ReuseMode.paraphrase || mode == ReuseMode.all;
+  var semanticPacksIndexed = 0;
+  if (runSemantic && library is MeaningLibrary) {
+    final vectors = <String, List<EmbeddedPiece>>{};
+    for (final entry in packById.entries) {
+      final idx = await openMeaning(library, entry.value);
+      if (idx != null && idx.done > 0) {
+        vectors[entry.key] = idx.pieceVectors();
+        semanticPacksIndexed++;
+      }
+    }
+    if (againstPacks == null) {
+      final list = primaryPacks;
+      for (var i = 0; i < list.length; i++) {
+        final va = vectors[list[i].info.id];
+        if (va == null || va.isEmpty) continue;
+        for (var j = i + 1; j < list.length; j++) {
+          final vb = vectors[list[j].info.id];
+          if (vb == null || vb.isEmpty) continue;
+          combined.addAll(
+            semanticParaphrasePieceMatches(
+              list[i],
+              list[j],
+              va,
+              vb,
+              minCosine: minCosine,
+              limit: limit,
+              unattributedOnly: unattributedOnly,
+            ),
+          );
+        }
+      }
+    } else {
+      for (final p in primaryPacks) {
+        final vp = vectors[p.info.id];
+        if (vp == null || vp.isEmpty) continue;
+        for (final aPack in againstPacks) {
+          if (aPack.info.id == p.info.id) continue;
+          final va = vectors[aPack.info.id];
+          if (va == null || va.isEmpty) continue;
+          combined.addAll(
+            semanticParaphrasePieceMatches(
+              aPack,
+              p,
+              va,
+              vp,
+              minCosine: minCosine,
+              limit: limit,
+              unattributedOnly: unattributedOnly,
+            ),
+          );
+        }
+      }
+    }
+  }
+
+  var matches = combined;
+  if (commonSourceIds.isNotEmpty) {
+    matches = annotateCommonSources(matches, commonSourceIds.toSet());
+  }
+  matches.sort((x, y) => y.score.compareTo(x.score));
+  matches = matches.take(limit).toList();
 
   var promotedCount = 0;
   if (doPromote && library is WritableLibrary) {
@@ -515,19 +612,28 @@ Future<Json> _reuse(Library library, Json a) async {
   return {
     'recipe': recipe.toJson(),
     if (doPromote) 'promoted_fontium': promotedCount,
+    if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
     'matches': [
       for (final m in matches)
         {
           'tier': m.tier,
           'score': double.parse(m.score.toStringAsFixed(2)),
           'identity': double.parse(m.identity.toStringAsFixed(3)),
+          'significance': double.parse(m.significance.toStringAsFixed(2)),
           'aligned_tokens': m.alignedTokens,
+          'is_attributed': m.isAttributed,
+          'common_source': ?m.commonSource,
           'source': {'text': m.sourceId, 'ref': m.sourceRef, 'snippet': m.sourceText},
           'target': {'text': m.targetId, 'ref': m.targetRef, 'snippet': m.targetText},
           if (doAlign && packById[m.sourceId] != null && packById[m.targetId] != null)
             'alignment': [
               for (final tok in alignReuseMatch(m, packById[m.sourceId]!, packById[m.targetId]!))
                 {'source': tok.sourceToken, 'target': tok.targetToken, 'kind': tok.kind.name},
+            ],
+          if (m.alignment.isNotEmpty)
+            'diff': [
+              for (final op in m.alignment.take(40))
+                {'op': op.kind.name, 'a': op.source, 'b': op.target},
             ],
         },
     ],
@@ -537,6 +643,7 @@ Future<Json> _reuse(Library library, Json a) async {
           {
             'id': c.id,
             'size': c.members.length,
+            'common_source': ?c.commonSource,
             'members': [
               for (final mem in c.members)
                 {'text': mem.packId, 'ref': mem.ref, 'snippet': mem.text},
@@ -555,8 +662,11 @@ String _showReuse(Json r) {
   ];
   for (final m in matches) {
     final s = m['source'] as Json, t = m['target'] as Json;
+    final attr = m['is_attributed'] == true ? ' · attributed' : ' · unattributed';
+    final shared = m['common_source'] != null ? ' · shared:${m['common_source']}' : '';
     lines.add(
-      '  [${m['tier']} · score ${m['score']} · ${(100 * (m['identity'] as num)).toStringAsFixed(0)}%] '
+      '  [${m['tier']} · score ${m['score']} · sig ${m['significance']} · '
+      '${(100 * (m['identity'] as num)).toStringAsFixed(0)}%$attr$shared] '
       '${s['text']} ${s['ref']} ↔ ${t['text']} ${t['ref']}',
     );
     lines.add('    A: ${s['snippet']}');
@@ -838,12 +948,17 @@ String _showPublish(Json r) => r['output'] as String;
 const _keynessCommand = Command(
   'keyness',
   'corpus_keyness',
-  'Compute AntConc-style keywords and TXM-style specificities (signed Dunning G², Hardie Log '
-      'Ratio, %DIFF, BIC) comparing a target text, TEI structure, or CAT-07 scope:<name> against '
-      'a reference corpus.',
+  'Compute AntConc / #LancsBox dispersion-aware keywords and specificities (signed Dunning G², '
+      'Hardie Log Ratio, %DIFF, BIC, Range %, Gries DP, and Welch\'s t-test) across lemmas, words, '
+      'POS, morph features, dependency relations, or n-grams.',
   [
     Param('text', 'Target text ID(s), all, or scope:<name>', required: true),
     Param('reference', 'Reference corpus ID(s), all, or scope:<name>', fallback: 'all'),
+    Param(
+      'unit',
+      'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+      fallback: 'auto',
+    ),
     Param(
       'structure',
       'Optional TEI structural filter on target (e.g. quote, -quote, cit[type=biblical])',
@@ -852,7 +967,7 @@ const _keynessCommand = Command(
       'graph_node',
       'Optional CorpusGraph node/feature filter on target (e.g. clause[typ=WayX])',
     ),
-    Param('sort', 'Ranking metric: ll, logratio, or pctdiff', fallback: 'll'),
+    Param('sort', 'Ranking metric: ll, logratio, pctdiff, or welcht', fallback: 'll'),
     Param('limit', 'Maximum keyword rows to return (up to 100)', type: 'integer', fallback: 30),
   ],
   _keyness,
@@ -864,6 +979,13 @@ Future<Json> _keyness(Library library, Json a) async {
   final refSpec = (a['reference'] as String).trim();
   final structure = (a['structure'] as String?)?.trim();
   final graphNode = (a['graph_node'] as String?)?.trim();
+  final unitStr = (a['unit'] as String).trim().toLowerCase();
+  final unit = FeatureUnit.values.where((u) => u.name == unitStr).firstOrNull;
+  if (unit == null) {
+    throw UserError(
+      'Unknown unit "$unitStr": use auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+    );
+  }
   final sortStr = (a['sort'] as String).trim().toLowerCase();
   final limit = a['limit'] as int;
   if (limit < 1 || limit > 100) throw UserError('limit must be between 1 and 100');
@@ -871,13 +993,12 @@ Future<Json> _keyness(Library library, Json a) async {
     'll' || 'g2' || 'loglikelihood' => KeynessSort.logLikelihood,
     'logratio' || 'lr' => KeynessSort.logRatio,
     'pctdiff' || 'percentdiff' => KeynessSort.percentDiff,
-    _ => throw UserError('Unknown sort "$sortStr": use ll, logratio, or pctdiff'),
+    'welcht' || 'welch' || 't' => KeynessSort.welchT,
+    _ => throw UserError('Unknown sort "$sortStr": use ll, logratio, pctdiff, or welcht'),
   };
 
   final targetPacks = await _resolveTextPacks(library, targetSpec);
   final refPacksAll = await _resolveTextPacks(library, refSpec);
-  // When comparing a subset against "all" without a structural/graph split,
-  // exclude the target packs from the reference pool when other texts exist.
   final hasSlice =
       (structure != null && structure.isNotEmpty) || (graphNode != null && graphNode.isNotEmpty);
   final targetIds = {for (final p in targetPacks) p.info.id};
@@ -896,7 +1017,7 @@ Future<Json> _keyness(Library library, Json a) async {
     graphNode: graphNode,
   );
   final refSc = Subcorpus.ofPacks(refSpec, effectiveRef);
-  final res = corpusKeyness(targetSc, refSc, sortBy: sortBy, limit: limit);
+  final res = corpusKeyness(targetSc, refSc, unit: unit, sortBy: sortBy, limit: limit);
   return {
     ...res.toJson(),
     'structure': ?(structure != null && structure.isNotEmpty ? structure : null),
@@ -908,8 +1029,8 @@ Future<Json> _keyness(Library library, Json a) async {
 String _showKeyness(Json r) {
   final items = _list(r, 'items');
   final lines = <String>[
-    'Keyness: "${r['target']}" (${r['target_tokens']} tokens) vs "${r['reference']}" '
-        '(${r['reference_tokens']} tokens) · sorted by ${r['sort']}',
+    'Keyness (${r['unit']}): "${r['target']}" (${r['target_tokens']} tokens, ${r['target_segments']} segs) '
+        'vs "${r['reference']}" (${r['reference_tokens']} tokens) · sorted by ${r['sort']}',
   ];
   if (items.isEmpty) {
     lines.add('  (no keywords above threshold)');
@@ -918,12 +1039,134 @@ String _showKeyness(Json r) {
   for (final item in items) {
     final ll = item['log_likelihood'] as num;
     final sign = ll >= 0 ? '+' : '';
+    final wt = item['welch_t'] as num?;
+    final rng = item['target_range_pct'] as num?;
+    final dp = item['gries_dp'] as num?;
     lines.add(
       '  ${item['term']}: target=${item['target_count']} (${item['target_per_10k']}/10k) · '
       'ref=${item['reference_count']} (${item['reference_per_10k']}/10k) · '
-      'G²=$sign$ll · LogRatio=${item['log_ratio']}',
+      'G²=$sign$ll · LogRatio=${item['log_ratio']}'
+      '${rng == null ? '' : ' · Range=${rng.toStringAsFixed(0)}%'}'
+      '${dp == null ? '' : ' · DP=${dp.toStringAsFixed(2)}'}'
+      '${wt == null ? '' : ' · t=${wt.toStringAsFixed(2)}'}',
     );
   }
+  return lines.join('\n');
+}
+
+const _matrixCommand = Command(
+  'matrix',
+  'corpus_dfm',
+  'Build and export a Document-Feature Matrix (docs × features) with docvars metadata for R '
+      '(quanteda / stylo) and Python (pandas / scikit-learn) statistical modeling. Supports '
+      'lemma, word, POS, morph FEATS, deprel, n-grams, or custom CQL query columns, and outputs '
+      'summary, CSV, tidy TSV, sparse Matrix Market (.mtx), docvars CSV, or starter R/Python scripts.',
+  [
+    Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
+    Param(
+      'unit',
+      'Feature unit: auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+      fallback: 'auto',
+    ),
+    Param('weighting', 'Cell weighting: raw, per10k, or tfidf', fallback: 'raw'),
+    Param(
+      'by_part',
+      'Split each text into structural parts as separate rows (no|yes)',
+      fallback: 'no',
+    ),
+    Param('min_freq', 'Minimum total frequency across corpus', type: 'integer', fallback: 1),
+    Param(
+      'max_features',
+      'Maximum number of feature columns (up to 5000)',
+      type: 'integer',
+      fallback: 250,
+    ),
+    Param('structure', 'Optional TEI structural filter (e.g. quote, -quote)'),
+    Param('graph_node', 'Optional CorpusGraph node filter (e.g. clause[typ=WayX])'),
+    Param('queries', 'Optional semicolon-separated CQL queries to count as matrix columns'),
+    Param(
+      'format',
+      'Output format: summary, csv, tsv, mtx, docvars, r, or python',
+      fallback: 'summary',
+    ),
+  ],
+  _matrix,
+  _showMatrix,
+);
+
+Future<Json> _matrix(Library library, Json a) async {
+  final unitStr = (a['unit'] as String).trim().toLowerCase();
+  final unit = FeatureUnit.values.where((u) => u.name == unitStr).firstOrNull;
+  if (unit == null) {
+    throw UserError(
+      'Unknown unit "$unitStr": use auto, lemma, word, pos, morph, deprel, bigram, or trigram',
+    );
+  }
+  final weightStr = (a['weighting'] as String).trim().toLowerCase();
+  final weighting = DfmWeighting.values.where((w) => w.name == weightStr).firstOrNull;
+  if (weighting == null) {
+    throw UserError('Unknown weighting "$weightStr": use raw, per10k, or tfidf');
+  }
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (!const {'summary', 'csv', 'tsv', 'mtx', 'docvars', 'r', 'python'}.contains(format)) {
+    throw UserError('Unknown format "$format": use summary, csv, tsv, mtx, docvars, r, or python');
+  }
+  final byPart = (a['by_part'] as String).trim().toLowerCase() == 'yes';
+  final minFreq = a['min_freq'] as int;
+  final maxFeatures = a['max_features'] as int;
+  if (maxFeatures < 1 || maxFeatures > 5000) {
+    throw UserError('max_features must be between 1 and 5000');
+  }
+  final rawQueries = (a['queries'] as String?)?.trim() ?? '';
+  final customQueries = rawQueries.isEmpty
+      ? const <String>[]
+      : [
+          for (final q in rawQueries.split(';'))
+            if (q.trim().isNotEmpty) q.trim(),
+        ];
+
+  final packs = await _resolveTextPacks(library, a['text'] as String);
+  final dfm = buildDocumentFeatureMatrix(
+    packs,
+    unit: unit,
+    weighting: weighting,
+    byPart: byPart,
+    minFreq: minFreq < 1 ? 1 : minFreq,
+    maxFeatures: maxFeatures,
+    structure: (a['structure'] as String?)?.trim(),
+    graphNode: (a['graph_node'] as String?)?.trim(),
+    customQueries: customQueries,
+  );
+
+  final output = switch (format) {
+    'csv' => dfm.toCsv(),
+    'tsv' => dfm.toTidyTsv(),
+    'mtx' => dfm.toMatrixMarket(),
+    'docvars' => dfm.toDocvarsCsv(),
+    'r' => dfm.toRScript(),
+    'python' => dfm.toPythonScript(),
+    _ => null,
+  };
+
+  return {
+    'format': format,
+    ...dfm.toJson(),
+    'output': ?output,
+    'sources': [for (final p in packs) _source(p.info)],
+  };
+}
+
+String _showMatrix(Json r) {
+  if (r['output'] case final String out) return out;
+  final docs = _list(r, 'documents');
+  final feats = (r['features'] as List).cast<String>();
+  final lines = <String>[
+    'Document-Feature Matrix (${r['document_count']} docs × ${r['feature_count']} features, '
+        '${r['non_zero']} non-zero · unit=${r['unit']} · weighting=${r['weighting']})',
+    '  Top features: ${feats.take(15).join(', ')}',
+    for (final d in docs.take(12))
+      '  ${d['doc_id']} (${d['language']}, ${d['tokens']} tokens, ${d['passages']} passages)',
+  ];
   return lines.join('\n');
 }
 
@@ -988,7 +1231,7 @@ const _trendsCommand = Command(
   'trends',
   'word_trends',
   'Compute Voyant-style relative-frequency trajectories across equal sequential segments or '
-      'structural parts for one or more comma-separated words or queries.',
+      'structural parts with Mann-Kendall tau and Spearman rho monotonic trend tests.',
   [
     Param('text', 'Comma-separated installed text IDs, all, or scope:<name>', required: true),
     Param('words', 'Comma-separated target words, lemmas, or queries', required: true),
@@ -1012,8 +1255,20 @@ Future<Json> _trends(Library library, Json a) async {
 
   final packs = await _resolveTextPacks(library, a['text'] as String);
   final res = wordTrends(packs, rawWords, segments: segments, byPart: byPart);
+  final rawJson = res.toJson();
+  final enrichedSeries = <Json>[];
+  for (final s in res.series) {
+    final mk = mannKendallTrend(s.relativePer10k);
+    enrichedSeries.add({
+      ...s.toJson(),
+      'mann_kendall_tau': double.parse(mk.tau.toStringAsFixed(4)),
+      'spearman_rho': double.parse(mk.spearmanRho.toStringAsFixed(4)),
+      'trend_p_value': double.parse(mk.pValue.toStringAsFixed(4)),
+    });
+  }
   return {
-    ...res.toJson(),
+    ...rawJson,
+    'series': enrichedSeries,
     'by_part': byPart,
     'sources': [for (final p in packs) _source(p.info)],
   };
@@ -1027,7 +1282,12 @@ String _showTrends(Json r) {
   for (final s in series) {
     final counts = (s['counts'] as List).join(', ');
     final rel = (s['relative_per_10k'] as List).join(', ');
-    lines.add('  ${s['query']} (total ${s['total']}): counts=[$counts] · per10k=[$rel]');
+    final tau = s['mann_kendall_tau'];
+    final p = s['trend_p_value'];
+    lines.add(
+      '  ${s['query']} (total ${s['total']}): counts=[$counts] · per10k=[$rel]'
+      '${tau == null ? '' : ' · τ=$tau (p=$p)'}',
+    );
   }
   return lines.join('\n');
 }

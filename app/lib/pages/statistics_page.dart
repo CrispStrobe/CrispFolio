@@ -10,6 +10,7 @@ import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reuse_page.dart';
 import 'search_page.dart';
@@ -64,6 +65,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _showKeyness = false;
   String? _keynessRefId;
   bool _keynessLoading = false;
+  FeatureUnit _keynessUnit = FeatureUnit.auto;
+  KeynessSort _keynessSort = KeynessSort.logLikelihood;
   KeynessResult? _keyness;
   bool _showNgrams = false;
   int _ngramSize = 3;
@@ -83,6 +86,11 @@ class _StatisticsPageState extends State<StatisticsPage> {
   bool _showWordCloud = false;
   bool _showVocabGrowth = false;
   VocabGrowthResult? _vocabGrowth;
+  bool _showMatrix = false;
+  FeatureUnit _matrixUnit = FeatureUnit.auto;
+  DfmWeighting _matrixWeighting = DfmWeighting.raw;
+  bool _matrixByPart = false;
+  DocumentFeatureMatrix? _matrix;
   (List<ShelfItem>, String, List<PackInfo>)? _othersCache;
 
   @override
@@ -245,7 +253,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
         SubcorpusSlice(_pack, part: _part, structureSelector: _structureTag),
       ]);
       final refSc = Subcorpus.ofPacks(refLabel, refPacks);
-      final res = corpusKeyness(targetSc, refSc, limit: 25);
+      final res = corpusKeyness(
+        targetSc,
+        refSc,
+        unit: _keynessUnit,
+        sortBy: _keynessSort,
+        limit: 25,
+      );
       setState(() {
         _keyness = res;
         _keynessLoading = false;
@@ -258,6 +272,17 @@ class _StatisticsPageState extends State<StatisticsPage> {
         });
       }
     }
+  }
+
+  void _computeMatrix() {
+    _matrix = buildDocumentFeatureMatrix(
+      [_pack],
+      unit: _matrixUnit,
+      weighting: _matrixWeighting,
+      byPart: _matrixByPart,
+      structure: _structureTag,
+      maxFeatures: 250,
+    );
   }
 
   void _computeNgrams() {
@@ -363,6 +388,24 @@ class _StatisticsPageState extends State<StatisticsPage> {
       appBar: AppBar(
         title: Text(widget.query ?? info.shownTitle, overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            tooltip: 'Workbench Console',
+            icon: const Icon(Icons.terminal),
+            onPressed: () {
+              final cmd = _showMatrix
+                  ? 'matrix ${_pack.info.id} unit=${_matrixUnit.name} weighting=${_matrixWeighting.name} format=csv'
+                  : (_showKeyness && _keynessRefId != null)
+                  ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
+                  : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
+              unawaited(
+                Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => ConsolePage(pack: _pack, initialScript: cmd),
+                  ),
+                ),
+              );
+            },
+          ),
           IconButton(
             tooltip: 'Word Sketch',
             icon: const Icon(Icons.hub_outlined),
@@ -726,6 +769,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
                         if (v) _computeVocabGrowth();
                       }),
                     ),
+                    FilterChip(
+                      label: const Text('Matrix / R & Python'),
+                      selected: _showMatrix,
+                      onSelected: (v) => setState(() {
+                        _showMatrix = v;
+                        if (v) _computeMatrix();
+                      }),
+                    ),
                   ],
                 ),
                 if (_showTrends) ...[
@@ -768,6 +819,10 @@ class _StatisticsPageState extends State<StatisticsPage> {
                     },
                   ),
                 ],
+                if (_showMatrix) ...[
+                  const SizedBox(height: 12),
+                  _buildMatrixCard(context, ShelfScope.of(context)),
+                ],
                 if (_error != null)
                   Padding(padding: const EdgeInsets.only(top: 16), child: Text(explain(_error!))),
                 const SizedBox(height: 28),
@@ -809,8 +864,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Heading(
-              'Keywords & Specificities (G² / Log Ratio)',
-              'Compare this text against a reference edition or saved CAT-07 subcorpus.',
+              'Keywords & Specificities (G² / Log Ratio / Welch t)',
+              'Compare this text against a reference edition or saved CAT-07 subcorpus with document dispersion and a Volcano plot.',
             ),
             Wrap(
               spacing: 8,
@@ -831,15 +886,69 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
               ],
             ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final u in const [
+                  FeatureUnit.auto,
+                  FeatureUnit.pos,
+                  FeatureUnit.morph,
+                  FeatureUnit.bigram,
+                ])
+                  ChoiceChip(
+                    label: Text('unit: ${u.name}'),
+                    selected: _keynessUnit == u,
+                    onSelected: (_) {
+                      setState(() => _keynessUnit = u);
+                      if (_keynessRefId != null) {
+                        unawaited(_computeKeyness(shelf, _keynessRefId!));
+                      }
+                    },
+                  ),
+                for (final s in const [
+                  (KeynessSort.logLikelihood, 'Sort: G²'),
+                  (KeynessSort.logRatio, 'Sort: LogRatio'),
+                  (KeynessSort.welchT, 'Sort: Welch t'),
+                ])
+                  ChoiceChip(
+                    label: Text(s.$2),
+                    selected: _keynessSort == s.$1,
+                    onSelected: (_) {
+                      setState(() => _keynessSort = s.$1);
+                      if (_keynessRefId != null) {
+                        unawaited(_computeKeyness(shelf, _keynessRefId!));
+                      }
+                    },
+                  ),
+              ],
+            ),
             if (_keynessLoading) ...[
               const SizedBox(height: 10),
               const LinearProgressIndicator(),
             ] else if (res != null) ...[
               const SizedBox(height: 10),
               Text(
-                '${res.targetName} (${res.targetTokens} tok) vs ${res.referenceName} (${res.referenceTokens} tok)',
+                '${res.targetName} (${res.targetTokens} tok, ${res.targetSegments} segs) '
+                'vs ${res.referenceName} (${res.referenceTokens} tok)',
                 style: theme.textTheme.bodySmall,
               ),
+              if (res.items.length >= 2) ...[
+                const SizedBox(height: 8),
+                SizedBox(
+                  height: 150,
+                  child: CustomPaint(
+                    painter: _VolcanoPlotPainter(
+                      items: res.items,
+                      posColor: colors.primary,
+                      negColor: colors.tertiary,
+                      axisColor: colors.outlineVariant,
+                      textColor: colors.onSurfaceVariant,
+                    ),
+                  ),
+                ),
+              ],
               const SizedBox(height: 6),
               if (res.items.isEmpty)
                 const Text('No keywords above frequency threshold.')
@@ -861,7 +970,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
                           Text(
                             '${item.targetCount}:${item.referenceCount} · '
                             'G² ${item.logLikelihood >= 0 ? '+' : ''}${item.logLikelihood.toStringAsFixed(1)} · '
-                            'LR ${item.logRatio >= 0 ? '+' : ''}${item.logRatio.toStringAsFixed(1)}',
+                            'LR ${item.logRatio >= 0 ? '+' : ''}${item.logRatio.toStringAsFixed(1)} · '
+                            'Rng ${item.targetRangePct.round()}% · DP ${item.griesDp.toStringAsFixed(2)}',
                             style: theme.textTheme.bodySmall?.copyWith(
                               color: item.logLikelihood >= 0 ? colors.primary : colors.tertiary,
                             ),
@@ -870,6 +980,116 @@ class _StatisticsPageState extends State<StatisticsPage> {
                       ),
                     ),
                   ),
+            ],
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildMatrixCard(BuildContext context, Shelf shelf) {
+    final theme = Theme.of(context);
+    final dfm = _matrix;
+    void copy(String label, String payload) {
+      unawaited(Clipboard.setData(ClipboardData(text: payload)));
+      shelf.notices.say('Copied $label');
+    }
+
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Heading(
+              'Document-Feature Matrix & R / Python Export',
+              'Export a sparse or dense matrix with docvars metadata and ready-to-run R (quanteda) or Python (pandas) analysis scripts.',
+            ),
+            Wrap(
+              spacing: 6,
+              runSpacing: 6,
+              children: [
+                for (final u in const [
+                  FeatureUnit.auto,
+                  FeatureUnit.lemma,
+                  FeatureUnit.word,
+                  FeatureUnit.pos,
+                  FeatureUnit.morph,
+                  FeatureUnit.deprel,
+                  FeatureUnit.bigram,
+                ])
+                  ChoiceChip(
+                    label: Text(u.name),
+                    selected: _matrixUnit == u,
+                    onSelected: (_) => setState(() {
+                      _matrixUnit = u;
+                      _computeMatrix();
+                    }),
+                  ),
+                for (final w in DfmWeighting.values)
+                  ChoiceChip(
+                    label: Text(w.name),
+                    selected: _matrixWeighting == w,
+                    onSelected: (_) => setState(() {
+                      _matrixWeighting = w;
+                      _computeMatrix();
+                    }),
+                  ),
+                if (_parts.length >= 2)
+                  FilterChip(
+                    label: const Text('Split by parts'),
+                    selected: _matrixByPart,
+                    onSelected: (v) => setState(() {
+                      _matrixByPart = v;
+                      _computeMatrix();
+                    }),
+                  ),
+              ],
+            ),
+            if (dfm != null) ...[
+              const SizedBox(height: 10),
+              Text(
+                '${dfm.documents.length} docs × ${dfm.features.length} features '
+                '(${dfm.nonZeroCount} non-zero · ${dfm.unit.name} · ${dfm.weighting.name})',
+                style: theme.textTheme.bodySmall,
+              ),
+              const SizedBox(height: 8),
+              Wrap(
+                spacing: 8,
+                runSpacing: 6,
+                children: [
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.table_chart_outlined, size: 16),
+                    label: const Text('Copy DFM CSV'),
+                    onPressed: () => copy('DFM CSV', dfm.toCsv()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.grid_on_outlined, size: 16),
+                    label: const Text('Copy Matrix Market (.mtx)'),
+                    onPressed: () => copy('Matrix Market (.mtx)', dfm.toMatrixMarket()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.list_alt_outlined, size: 16),
+                    label: const Text('Copy Tidy TSV'),
+                    onPressed: () => copy('Tidy TSV', dfm.toTidyTsv()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.description_outlined, size: 16),
+                    label: const Text('Copy Docvars CSV'),
+                    onPressed: () => copy('Docvars CSV', dfm.toDocvarsCsv()),
+                  ),
+                  FilledButton.tonalIcon(
+                    icon: const Icon(Icons.code, size: 16),
+                    label: const Text('Copy R (quanteda)'),
+                    onPressed: () => copy('R quanteda script', dfm.toRScript()),
+                  ),
+                  FilledButton.tonalIcon(
+                    icon: const Icon(Icons.code, size: 16),
+                    label: const Text('Copy Python (pandas)'),
+                    onPressed: () => copy('Python pandas script', dfm.toPythonScript()),
+                  ),
+                ],
+              ),
             ],
           ],
         ),
@@ -2003,4 +2223,93 @@ class _TeiCrossTabCard extends StatelessWidget {
       ),
     );
   }
+}
+
+class _VolcanoPlotPainter extends CustomPainter {
+  _VolcanoPlotPainter({
+    required this.items,
+    required this.posColor,
+    required this.negColor,
+    required this.axisColor,
+    required this.textColor,
+  });
+
+  final List<KeynessItem> items;
+  final Color posColor;
+  final Color negColor;
+  final Color axisColor;
+  final Color textColor;
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    if (items.isEmpty) return;
+    const leftPad = 32.0, rightPad = 12.0, topPad = 14.0, bottomPad = 20.0;
+    final w = math.max(1.0, size.width - leftPad - rightPad);
+    final h = math.max(1.0, size.height - topPad - bottomPad);
+
+    var maxAbsLr = 1.0;
+    var maxG2 = 1.0;
+    for (final i in items) {
+      maxAbsLr = math.max(maxAbsLr, i.logRatio.abs());
+      maxG2 = math.max(maxG2, i.logLikelihood.abs());
+    }
+
+    double xAt(double lr) => leftPad + ((lr + maxAbsLr) / (2 * maxAbsLr)) * w;
+    double yAt(double g2) => topPad + h - (g2.abs() / maxG2) * h;
+
+    final axis = Paint()
+      ..color = axisColor
+      ..strokeWidth = 1.0;
+    // Zero LogRatio vertical line + baseline
+    final midX = xAt(0);
+    canvas.drawLine(Offset(midX, topPad), Offset(midX, topPad + h), axis);
+    canvas.drawLine(Offset(leftPad, topPad + h), Offset(leftPad + w, topPad + h), axis);
+
+    // Axis captions
+    TextPainter(
+        text: TextSpan(
+          text: 'LogRatio (effect size)',
+          style: TextStyle(color: textColor, fontSize: 10),
+        ),
+        textDirection: TextDirection.ltr,
+      )
+      ..layout()
+      ..paint(canvas, Offset(midX - 48, topPad + h + 4));
+
+    TextPainter(
+        text: TextSpan(
+          text: '|G²|',
+          style: TextStyle(color: textColor, fontSize: 10),
+        ),
+        textDirection: TextDirection.ltr,
+      )
+      ..layout()
+      ..paint(canvas, const Offset(4, topPad));
+
+    for (final (idx, item) in items.indexed) {
+      final pos = Offset(xAt(item.logRatio), yAt(item.logLikelihood));
+      final color = item.logLikelihood >= 0 ? posColor : negColor;
+      canvas.drawCircle(pos, idx < 6 ? 4.2 : 3.0, Paint()..color = color);
+      if (idx < 5) {
+        final tp = TextPainter(
+          text: TextSpan(
+            text: item.term,
+            style: TextStyle(color: color, fontSize: 10, fontWeight: FontWeight.w500),
+          ),
+          textDirection: TextDirection.ltr,
+        )..layout();
+        final dx = (pos.dx + 5 + tp.width > size.width) ? pos.dx - tp.width - 5 : pos.dx + 5;
+        tp.paint(
+          canvas,
+          Offset(
+            dx.clamp(leftPad, size.width - tp.width),
+            (pos.dy - 6).clamp(0.0, topPad + h - 12),
+          ),
+        );
+      }
+    }
+  }
+
+  @override
+  bool shouldRepaint(covariant _VolcanoPlotPainter old) => old.items != items;
 }
