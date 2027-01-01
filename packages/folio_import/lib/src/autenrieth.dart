@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _spaces = RegExp(r'\s+');
@@ -38,22 +39,21 @@ ImportResult importAutenrieth(String source, PackInfo info) {
     final gloss = _line(glossNode?.innerText ?? '');
     final first = gloss.isNotEmpty ? gloss : body;
     final short = first.length > 240 ? '${first.substring(0, 240)}…' : first;
-    pack.passage(head.replaceAll(' ', '_'));
-    pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
-        'text': head,
-        'gloss': short,
-      }),
-    );
-    pack.token(
-      head,
-      after: '\n',
-      layers: {'lemma': head, 'gloss': short},
-    );
+    final start = pack.tokenCount;
+    final ref = pack.passage(head.replaceAll(' ', '_'));
+    pack.annotations.add(Annotation('head', start, start, {'text': head, 'gloss': short}));
+    pack.token(head, after: '\n', layers: {'lemma': head, 'gloss': short});
     for (final m in _words.allMatches(body)) {
       pack.token(m[1]!, after: m[2]!.contains('\n') ? '\n' : m[2]!);
     }
     pack.append('\n');
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      senses: [LexicalSenseRecord(id: '$ref.s1', order: 1, definition: body)],
+    );
     count++;
   }
   if (count == 0) throw const FormatException('Invalid Autenrieth dictionary');

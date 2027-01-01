@@ -53,6 +53,18 @@ void main() {
     ]);
   });
 
+  test('HebrewStrong emits an explicit lexical sense record', () {
+    const xml = '''<lexicon xmlns="http://openscriptures.github.com/morphhb/namespace">
+      <entry id="H1254"><w pos="v" xlit="bara" xml:lang="heb">ברא</w>
+        <meaning>to <def>create</def>, <def>cut down</def></meaning>
+        <usage>to create</usage></entry></lexicon>''';
+    final result = importHebrewStrong(xml, _info('hbo-test', 'hbo', 'lexicon'));
+    final record = lexicalEntryRecord(Pack.open(result.pack.build()), 0);
+    expect(record.structure, 'explicit');
+    expect(record.senses.single.definition, contains('create'));
+    expect(record.senses.single.labels, contains('usage: to create'));
+  });
+
   test('legacy teiSense lines provide a conservative structured fallback', () {
     final builder = PackBuilder(_info('legacy', 'la', 'lexicon'))
       ..passage('ratio')

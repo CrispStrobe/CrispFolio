@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _spaces = RegExp(r'\s+');
@@ -42,13 +43,10 @@ ImportResult importSophoclesJson(String source, PackInfo info) {
     if (lines.isEmpty) throw const FormatException('Invalid Sophocles entry');
     final body = lines.join(' ');
     final gloss = body.length > 240 ? '${body.substring(0, 240)}…' : body;
-    pack.passage(head.replaceAll(' ', '_'));
+    final start = pack.tokenCount;
+    final ref = pack.passage(head.replaceAll(' ', '_'));
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
-        'text': head,
-        'gloss': gloss,
-        'review': 'needs_review',
-      }),
+      Annotation('head', start, start, {'text': head, 'gloss': gloss, 'review': 'needs_review'}),
     );
     pack.token(
       head,
@@ -61,6 +59,16 @@ ImportResult importSophoclesJson(String source, PackInfo info) {
       }
       pack.append('\n');
     }
+    addLexicalAnnotation(
+      pack,
+      start: start,
+      ref: ref,
+      headword: head,
+      senses: [
+        LexicalSenseRecord(id: '$ref.s1', order: 1, definition: lines.join(' '), provisional: true),
+      ],
+      provisional: true,
+    );
     count++;
   }
   if (count == 0) throw const FormatException('Invalid Sophocles file');

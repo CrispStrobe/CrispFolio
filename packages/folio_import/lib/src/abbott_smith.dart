@@ -1,6 +1,7 @@
 import 'package:folio_core/folio_core.dart';
 import 'package:xml/xml.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 const _invalid = FormatException('Invalid Abbott-Smith dictionary');
@@ -36,8 +37,9 @@ ImportResult importAbbottSmith(String source, PackInfo info) {
     }
     article.flush();
     if (article.lines.isEmpty) throw _invalid;
-    pack.passage(numbers.firstOrNull ?? parts.first.replaceAll(' ', '_'));
-    pack.annotations.add(Annotation('head', pack.tokenCount, pack.tokenCount, {'text': lemma}));
+    final start = pack.tokenCount;
+    final ref = pack.passage(numbers.firstOrNull ?? parts.first.replaceAll(' ', '_'));
+    pack.annotations.add(Annotation('head', start, start, {'text': lemma}));
     pack.token(
       lemma,
       after: '\n',
@@ -52,6 +54,27 @@ ImportResult importAbbottSmith(String source, PackInfo info) {
     for (final (text, layers) in article.lines) {
       pack.token(text, after: '\n', layers: layers);
     }
+    final bySense = <String, List<String>>{};
+    for (final (text, layers) in article.lines) {
+      final path = layers['sensePath'] ?? '';
+      (bySense[path] ??= []).add(text);
+    }
+    final senses = <LexicalSenseRecord>[];
+    var order = 0;
+    for (final MapEntry(key: path, value: lines) in bySense.entries) {
+      final definition = lines.join('\n').trim();
+      if (definition.isEmpty) continue;
+      order++;
+      senses.add(
+        LexicalSenseRecord(
+          id: '$ref.s$order',
+          order: order,
+          definition: definition,
+          labels: [if (path.isNotEmpty) 'sense $path'],
+        ),
+      );
+    }
+    addLexicalAnnotation(pack, start: start, ref: ref, headword: lemma, senses: senses);
   }
   if (pack.passageCount == 0) throw _invalid;
   return ImportResult(pack);
