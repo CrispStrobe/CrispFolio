@@ -55,6 +55,50 @@ void main() {
     expect(dossier.firstPassageDeepLink, '/read/farabi-ara-ar-1890/1.1');
   });
 
+  test('CAT-04 counts facsimile canvases and reviewed print folios independently', () {
+    final info = PackInfo(
+      id: 'dux-test-copy',
+      author: 'Maimonides',
+      title: 'Dux neutrorum',
+      language: 'la',
+      licence: Licence.parse('LicenseRef-Public-Domain'),
+      attribution: 'Test',
+      source: 'local',
+    );
+    final builder = PackBuilder(info)
+      ..passage('14r.1')
+      ..token('Scias')
+      ..passage('14v.1')
+      ..token('quod');
+    builder.annotations.add(
+      Annotation('page', 0, 1, {
+        'n': '14r',
+        'scan': '22',
+        'canvas': 'https://example.org/canvas/22',
+      }),
+    );
+    final manuscript = Pack.open(builder.build());
+    final manuscriptDossier = buildEditionDossier(info, pack: manuscript)!;
+    expect(manuscriptDossier.metrics.indexedPageCount, 1);
+    expect(manuscriptDossier.metrics.printedPageCount, isNull);
+    expect(manuscriptDossier.metrics.pageEvidenceKind, CitationLocationKind.scanImage);
+
+    builder.annotations.add(
+      Annotation('page', 1, 2, {
+        'n': '14v',
+        'scan': '23',
+        'canvas': 'https://example.org/canvas/23',
+        'printed_folio': 'XIVv',
+      }),
+    );
+    final print = Pack.open(builder.build());
+    final printDossier = buildEditionDossier(info, pack: print)!;
+    expect(printDossier.metrics.indexedPageCount, 2);
+    expect(printDossier.metrics.printedPageCount, 1);
+    expect(printDossier.metrics.pageEvidenceKind, CitationLocationKind.editionPrintPage);
+    expect(EditionCitation.passages(print, 1, 1).pageEvidence.labels, ['XIVv']);
+  });
+
   test(
     'CAT-04 leaves uninstalled counts null, flags unverified sources and translator uncertainty',
     () {

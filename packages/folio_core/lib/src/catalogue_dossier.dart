@@ -620,15 +620,11 @@ EditionDossierMetrics _measureEditionMetrics(PackInfo info, Pack? pack) {
   final indexedPages = <String>{};
   for (final a in pack.annotations) {
     if (a.type == 'page') {
-      final n = a.data['n']?.trim() ?? '';
-      final vol = a.data['vol']?.trim() ?? '';
-      final label = vol.isEmpty ? n : '$vol:$n';
-      if (label.isEmpty) continue;
-      indexedPages.add(label);
-      final kind = a.data['kind']?.trim().toLowerCase() ?? '';
-      if (kind != 'scan' && kind != 'image' && kind != 'canvas') {
-        printPages.add(label);
-      }
+      final page = pageAnnotationLocator(a.data);
+      if (page == null) continue;
+      final canvas = a.data['canvas']?.trim() ?? '';
+      indexedPages.add(canvas.isEmpty ? page.label : canvas);
+      if (page.printedLabel case final printed?) printPages.add(printed);
     } else if (a.type == 'scan' || a.type == 'canvas' || a.type == 'facsimile') {
       final n = a.data['n']?.trim() ?? a.data['id']?.trim() ?? '';
       if (n.isNotEmpty) indexedPages.add(n);

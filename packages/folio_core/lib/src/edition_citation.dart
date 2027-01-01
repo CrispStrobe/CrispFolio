@@ -105,23 +105,17 @@ class EditionCitation {
       final continuesPage = a.type == 'page' && a.start == containingPage?.start;
       if (rawN.isEmpty || a.start < from && !continuesPage || a.start >= to) continue;
       if (a.type == 'page') {
-        final vol = (a.data['vol'] ?? a.data['volume'] ?? '').trim();
-        final isScan = _isScanPageAnnotation(a.data, rawN);
-        final scan = isScan ? a.data['scan'] ?? rawN : rawN;
-        final label = vol.isEmpty ? scan : 'vol. $vol, $scan';
+        final page = pageAnnotationLocator(a.data);
+        if (page == null) continue;
         marks.add((
-          reference: label,
-          unit: isScan ? 'scan' : 'page',
-          evidence: isScan ? 'scan-marker' : 'source-marker',
+          reference: page.label,
+          unit: page.isScan ? 'scan' : 'page',
+          evidence: page.isScan ? 'scan-marker' : 'source-marker',
         ));
-        if (isScan) {
-          if (!scanLabels.contains(label)) scanLabels.add(label);
-          if (a.data['printed_folio'] case final printed?) {
-            if (!printLabels.contains(printed)) printLabels.add(printed);
-            marks.add((reference: printed, unit: 'page', evidence: 'reviewed'));
-          }
-        } else {
-          if (!printLabels.contains(label)) printLabels.add(label);
+        if (page.isScan && !scanLabels.contains(page.label)) scanLabels.add(page.label);
+        if (page.printedLabel case final printed?) {
+          if (!printLabels.contains(printed)) printLabels.add(printed);
+          if (page.isScan) marks.add((reference: printed, unit: 'page', evidence: 'reviewed'));
         }
       } else if (a.type == 'milestone' && a.data['unit'] == 'line' && hasBekkerColumns(pack)) {
         final placement = a.data['placement'];
@@ -437,10 +431,27 @@ class EditionCitation {
   };
 }
 
+/// Interprets an indexed page marker for both citations and catalogue counts.
+({String label, bool isScan, String? printedLabel})? pageAnnotationLocator(
+  Map<String, String> data,
+) {
+  final n = data['n']?.trim() ?? '';
+  if (n.isEmpty) return null;
+  final vol = (data['vol'] ?? data['volume'] ?? '').trim();
+  final isScan = _isScanPageAnnotation(data, n);
+  final scan = data['scan']?.trim() ?? '';
+  final locator = isScan && scan.isNotEmpty ? scan : n;
+  final label = vol.isEmpty ? locator : 'vol. $vol, $locator';
+  final printed = data['printed_folio']?.trim() ?? '';
+  return (
+    label: label,
+    isScan: isScan,
+    printedLabel: !isScan ? label : (printed.isEmpty ? null : printed),
+  );
+}
+
 bool _isScanPageAnnotation(Map<String, String> data, String rawN) {
-  if (data.containsKey('image') || data.containsKey('canvas') || data.containsKey('iiif')) {
-    return true;
-  }
+  if (const ['image', 'canvas', 'iiif', 'scan'].any(data.containsKey)) return true;
   final kind = (data['kind'] ?? data['unit'] ?? '').trim().toLowerCase();
   if (kind == 'scan' || kind == 'image' || kind == 'canvas') return true;
   final lower = rawN.toLowerCase();

@@ -96,14 +96,14 @@ EPARCHOS is in the published training inventory of the base model. The improveme
 
 ## Scoring uncropped manuscript pages
 
-`tool/htr_page_score.py` scores the PAGE XML output of `tool/manuscript_htr.py` in reading order. Its reference JSON lists each page's worker `id`, PAGE XML or ALTO `reference` path, `sha256`, training-exposure `split` and `scope` (`whole-page` or `annotated-text`). Run it on the primary PAGE reading or the pinned alternate from the worker report.
+`tool/htr_page_score.py` scores the PAGE XML output of `tool/manuscript_htr.py` in reading order. Its reference JSON lists each page's worker `id`, PAGE XML, ALTO or UTF-8 diplomatic text `reference` path, `sha256`, training-exposure `split` and `scope` (`whole-page` or `annotated-text`). Run it on the primary PAGE reading or the pinned alternate from the worker report.
 
 ```sh
 python3 tool/htr_page_score.py references.json prediction-dir --out primary.json
 python3 tool/htr_page_score.py references.json prediction-dir --reading alternative --out alternate.json
 ```
 
-It scores the full ordered text against the reference with NFC and NFD, including missing pages and extra text. It also reports line counts, approximate line-box correspondence and order inversions among matched boxes. The two OCR passes over three uncropped Dresden scans found 66 lines for 61 reference lines. Sixty boxes matched, with no order inversions among them. Medium scored **37.74% NFC CER** and small **42.60%** against the annotated text. Model exposure to this manuscript is unverified. These results identify recognition as the larger error source on this sample and keep extra regions visible for review. [Uncropped run receipt](benchmarks/dresden-uncropped-page-score.json) · [Scholarly transcription](https://github.com/HTR-School-Vienna/2023--byzantine-greek/blob/c6d72fb1d28aa33bf67572f360c7d4c3dabcf11a/GroundTruth_Dresden_A_151_30.01.24.xml)
+It scores the full ordered text against the reference with NFC and NFD, including missing pages and extra text. It reports line counts for all formats, and approximate line-box correspondence and order inversions for references with geometry. Plain-text references use one line per transcription line. The report flags their geometry coverage as zero. [Dux 1520 full-page example](benchmarks/dux-1520-print-full-page.json) The two OCR passes over three uncropped Dresden scans found 66 lines for 61 reference lines. Sixty boxes matched, with no order inversions among them. Medium scored **37.74% NFC CER** and small **42.60%** against the annotated text. Model exposure to this manuscript is unverified. These results identify recognition as the larger error source on this sample and keep extra regions visible for review. [Uncropped run receipt](benchmarks/dresden-uncropped-page-score.json) · [Scholarly transcription](https://github.com/HTR-School-Vienna/2023--byzantine-greek/blob/c6d72fb1d28aa33bf67572f360c7d4c3dabcf11a/GroundTruth_Dresden_A_151_30.01.24.xml)
 
 The four original format checks also ran from uncropped scans with the same automatic layout and both PP-OCRv6 models. Each row represents one page and its published annotation scope. The first three collections appear in the model training inventory. Pinkas pretraining exposure is unverified. [Four-script result receipt](benchmarks/htr-uncropped-four-script-smoke.json)
 

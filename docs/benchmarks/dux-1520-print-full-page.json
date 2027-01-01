@@ -1,0 +1,88 @@
+{
+  "work": "Dux neutrorum, Paris 1520 print",
+  "reference": {
+    "id": "bamberg-214",
+    "reference": "dux-1520-bamberg-214.diplomatic.txt",
+    "sha256": "ca9ffb17e83e0ec3168aa987207e8e09919599006a8bbb14ccae2f8326d8e713",
+    "scope": "whole-page",
+    "split": "unverified",
+    "lines": 49,
+    "geometry_reference_pages": 0,
+    "review": "One image review with OCR prefill, covering the running title and 48 body lines. Retains long s, visible abbreviation marks and ligatures, and the printed break mark as ¬. Excludes bleed-through.",
+    "qualification": "Stock training exposure is unverified. Keep this page across all copies out of internal training. Requires a second review before use for production qualification."
+  },
+  "scorer": "tool/htr_page_score.py",
+  "normalization": "NFC and NFD, with collapsed whitespace. Whole-page text in reading order.",
+  "results": [
+    {
+      "copy": "bamberg",
+      "scan": 214,
+      "correspondence": "reference image",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11396763_00214/full/,2400/0/default.jpg",
+      "image_sha256": "ba88bf0f21c53c9274314536eec6632c7ea331d39dbf85642b7257dfa722234e",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 20,
+        "nfc_cer": 0.005039052658100277,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 20,
+        "nfd_cer": 0.005037783375314861
+      }
+    },
+    {
+      "copy": "munich",
+      "scan": 216,
+      "correspondence": "same printed page, visually matched",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb10140241_00216/full/,2400/0/default.jpg",
+      "image_sha256": "34d986c7ba175a786bed3ba64be817e2feca09d57e0cc40e6eb1eba2cc08e843",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 33,
+        "nfc_cer": 0.008314436885865457,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 33,
+        "nfd_cer": 0.00831234256926952
+      }
+    },
+    {
+      "copy": "regensburg",
+      "scan": 218,
+      "correspondence": "same printed page, visually matched",
+      "source": "https://api.digitale-sammlungen.de/iiif/image/v3/bsb11059947_00218/full/,2400/0/default.jpg",
+      "image_sha256": "8c7e78325217218b172aafeaec79830ec53d86053723abce6bc598962e6b5f8e",
+      "recognizer": "kraken-ppocrv6-small",
+      "recognizer_sha256": "3108259779f5abfed3908a1c9eafba64d17e4a2a169368c539ecfeff04c018f3",
+      "score": {
+        "prediction_lines": 49,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 31,
+        "nfc_cer": 0.00781053162005543,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 31,
+        "nfd_cer": 0.0078085642317380355
+      }
+    },
+    {
+      "copy": "paris-candidate",
+      "scan": 222,
+      "correspondence": "text-matched candidate, Gallica image verification pending",
+      "source": "https://openapi.bnf.fr/presentation/iiif/gallica/1.0.0/presentation/v3/ark:/12148/bpt6k8703449v/f222/alto.xml",
+      "recognizer": "Gallica provider ALTO",
+      "score": {
+        "prediction_lines": 74,
+        "nfc_reference_characters": 3969,
+        "nfc_edits": 866,
+        "nfc_cer": 0.218190980095742,
+        "nfd_reference_characters": 3970,
+        "nfd_edits": 890,
+        "nfd_cer": 0.22418136020151133
+      }
+    }
+  ]
+}
