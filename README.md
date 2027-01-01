@@ -150,27 +150,29 @@ CrispFolio works in pure Dart out of the box (using a small Wasm math module in 
 
 ## Documentation Map
 
+Start with [`docs/README.md`](docs/README.md) for the full documentation hub.
+
+### User Guides
 | Document | Contents |
 |---|---|
-| [`PLAN.md`](PLAN.md) | Active, actionable roadmap items ahead |
-| [`docs/PLAN.md`](docs/PLAN.md) | Manual device, browser, and field verification checklists |
-| [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | Digital Humanities & Corpus Linguistics Workbench (TEI structure, CQL, textometry, Word Sketches, text reuse, CoNLL-U, multi-witness collation, phylogenetic stemmatology, Typst/`reledmac`/web editions) |
-| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | Annotated Corpus Graph (`GRAPH-01`–`08`): Text-Fabric `.tf` I/O & modular `.folio-layer` overlays, zero-copy `mmap` runtime, `GraphQuery`, `cfabric-mcp` tools/resources/prompts, Doc4CF docs & `CorpusGraphPage` |
-| [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | `SCH-03`–`SCH-10` reference: 11-language Philosophical Terminology Registry, reception chains, quotations, shelfmarks, diplomatic sync, historical dictionaries, and apparatus |
-| [`docs/HISTORY.md`](docs/HISTORY.md) | Changelog, completed milestones, and archived development notes & walkthroughs |
-| [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, design decisions, and accuracy measurements |
-| [`docs/SOURCES.md`](docs/SOURCES.md) | Corpora, editions, provenance, and licences |
-| [`docs/CORPUS_LICENCE_TIERS.md`](docs/CORPUS_LICENCE_TIERS.md) | Tier A (store-safe) vs. Tier B (open opt-in) licensing rules |
-| [`docs/LEARNING.md`](docs/LEARNING.md) | Corpus-based vocabulary learning, [`LEARNING-ANKI.md`](docs/LEARNING-ANKI.md), and [`LEARNING-SPEECH.md`](docs/LEARNING-SPEECH.md) |
-| [`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md) | Native scan OCR and proofreading (see also [`WEB_OCR.md`](docs/WEB_OCR.md), [`OCR_BENCHMARK.md`](docs/OCR_BENCHMARK.md), [`LECTOR.md`](docs/LECTOR.md)) |
-| [`docs/READING_BENCHMARKS.md`](docs/READING_BENCHMARKS.md) | Parallel search, word usage, and Quran root benchmarks |
-| [`docs/ALIGNMENT_BENCHMARKS.md`](docs/ALIGNMENT_BENCHMARKS.md) | Word alignment evaluation benchmarks |
-| [`docs/HEXAMETER.md`](docs/HEXAMETER.md) | Greek and Latin hexameter scansion evaluation |
-| [`docs/crispnlp.md`](docs/crispnlp.md) | CrispNLP model setup, accuracy tables, and Biblical Hebrew / Qurʾanic Arabic options |
-| [`docs/ARABIC-LEXICAL-SOURCES.md`](docs/ARABIC-LEXICAL-SOURCES.md) | Offline Arabic dictionaries (Lane, Lisān, ChainBank, WordNet, Tatoeba) and licences |
-| [`docs/SCRIPTURE_PARITY.md`](docs/SCRIPTURE_PARITY.md) | Reading plans, comparative topics, and usage screening |
-| [`docs/BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md) | Biblical editions, dictionaries, commentaries, and TAGNT apparatus coverage |
-| [`docs/MEDIEVAL_SOURCES.md`](docs/MEDIEVAL_SOURCES.md) | Medieval Latin editions, manuscript witnesses, and [`MEDIEVAL_ACQUISITION.md`](docs/MEDIEVAL_ACQUISITION.md) |
+| [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | New-user walkthrough: installing texts & dictionaries, parallel reading, search syntax, importing/exporting files, and setting up MCP |
+| [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md) | Complete reference for all 125 `folio` CLI commands, parameters, defaults, output formats, and MCP tools |
+| [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | 11-language Philosophical Terminology Registry, canonical identity, Arabic names, quotations, shelfmarks, diplomatic sync, historical dictionaries, apparatus, and reception chains |
+| [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | TEI structural search & CQP queries, sortable KWIC, Word Sketches, keyness & Volcano plots, Document-Feature Matrices (R/Python), n-grams, stylometry, text reuse, citation graphs, UD treebanking, multi-witness collation, stemmatology, critical publishing, and the Workbench Console |
+| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | Text-Fabric (`.tf`) import/export, stand-off `.folio-layer` overlays, `GraphQuery` structural/topological syntax, node traversal, and corpus documentation |
+| [`docs/LEARNING.md`](docs/LEARNING.md) | Corpus-based vocabulary & grammar learning, [Anki sync](docs/LEARNING-ANKI.md), and [pronunciation & read-aloud](docs/LEARNING-SPEECH.md) |
+| [`docs/SCRIPTURE_PARITY.md`](docs/SCRIPTURE_PARITY.md) | Multi-day reading plans, cross-device progress transfer, comparative topics, and usage screening |
+| [`docs/crispnlp.md`](docs/crispnlp.md) | Offline NLP (CrispNLP & external CoNLL-U taggers), Arabic/Hebrew/Greek vocalization, and verse scansion |
+| [`docs/LOCAL_OCR.md`](docs/LOCAL_OCR.md) | Native offline OCR/HTR and scan proofreading (see also [`docs/WEB_OCR.md`](docs/WEB_OCR.md)) |
+| [`docs/CORPUS_LICENCE_TIERS.md`](docs/CORPUS_LICENCE_TIERS.md) | Tier A (store-safe) vs. Tier B (open opt-in) licensing policy and private imports |
+
+### Roadmap, Architecture & Provenance
+| Document | Contents |
+|---|---|
+| [`PLAN.md`](PLAN.md) | Active roadmap ahead ([manual device checklists](docs/PLAN.md)) |
+| [`docs/HISTORY.md`](docs/HISTORY.md) | Completed milestones, past benchmarks, and archived development notes |
+| [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, pack format, and design decisions |
+| [`docs/SOURCES.md`](docs/SOURCES.md) | Corpora, editions, provenance, and licences (see also [`ARABIC-LEXICAL-SOURCES.md`](docs/ARABIC-LEXICAL-SOURCES.md), [`LEXICON_SOURCES.md`](docs/LEXICON_SOURCES.md), [`BIBLICAL_COVERAGE.md`](docs/BIBLICAL_COVERAGE.md), [`MEDIEVAL_SOURCES.md`](docs/MEDIEVAL_SOURCES.md)) |
 
 ---
 
