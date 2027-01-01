@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- STUDY-08 added [Latin benchmark replay](RESEARCH.md#try-a-complete-study) in the CLI, MCP and Reader, including passage discrepancies and checks for misaligned dependency predictions.
+- Added nine Graeco-Arabic readings with German and French catalogue titles and four Hebrew reference packs with structured lexical records. Verified the pinned Ibn Sīnā Poetics filename and checksum.
+
 - Added language-specific form lookup, compact lexical previews and a common graph result export for the reader and CLI. Graph exports preserve missing values, edition credits and overlay attribution.
 - Integrated the seven research workflows (STUDY-01–07), covering benchmarks, background jobs, notebooks, diachronic analysis, intertextual networks, annotation review and hypotheses. See the [CLI reference](CLI_REFERENCE.md).
 - Added reviewed Arabic readings of Aristotle, Ibn Sīnā and Hippocrates as optional non-store downloads. See [source notes](OPENITI_READINGS.md).
