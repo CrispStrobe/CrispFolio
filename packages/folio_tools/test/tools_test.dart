@@ -1374,7 +1374,7 @@ void main() {
       'graph-search': {'text': 'gnt', 'query': 'passage\n  word'},
       'node': {'text': 'gnt', 'node': 0},
       'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
-      'aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
+      'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
       'doc': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
