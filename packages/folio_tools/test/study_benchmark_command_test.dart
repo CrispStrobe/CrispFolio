@@ -95,6 +95,10 @@ void main() {
       'manifest_split_hygiene': 0,
     });
     expect(assertions.every((a) => a['passed'] == true), isTrue);
+    expect(
+      assertions.singleWhere((a) => a['case_id'] == 'latin_starter_zero_count')['status'],
+      'legitimate_zero',
+    );
     expect(assertions.first['note'], contains('lab-target:A.1'));
     expect(assertions.first['note'], contains('lab-target:B.1'));
     expect((res['split_hygiene'] as Map<String, Object?>)['clean'], isTrue);
@@ -108,11 +112,18 @@ void main() {
     expect(failure['case_id'], 'latin_starter_verbs');
     expect(failure['expected'], 4);
     expect(failure['observed'], 3);
+    expect(failure['status'], 'failed_comparison');
     expect((jsonDecode(cmd.show(fail)) as Map<String, Object?>)['failures'], fail['failures']);
 
     final missing = await cmd(MemoryLibrary([target]), args);
     expect(missing['summary'], containsPair('all_passed', false));
     expect((missing['failures'] as List).length, 3);
+    expect(
+      (missing['failures'] as List).cast<Map<String, Object?>>().any(
+        (a) => a['status'] == 'invalid_input',
+      ),
+      isTrue,
+    );
 
     final temporary = Directory.systemTemp.createTempSync('folio-benchmark-');
     final folder = FolderLibrary(temporary, useMmap: false);

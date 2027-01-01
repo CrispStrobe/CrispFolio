@@ -362,7 +362,9 @@ class _ReusePageState extends State<ReusePage> {
               semPacks++;
             }
           }
-          if (!vectors.containsKey(p.info.id)) missing.add(p.info.id);
+          if (idx == null || !idx.complete || !vectors.containsKey(p.info.id)) {
+            missing.add(p.info.id);
+          }
         }
         for (var i = 0; i < packs.length; i++) {
           final va = vectors[packs[i].info.id];
