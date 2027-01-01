@@ -55,3 +55,5 @@ export 'src/library_concordance.dart';
 
 export 'src/parallel_scroll.dart';
 export 'src/script_runner.dart';
+export 'src/reuse_triage_ai.dart';
+export 'src/data_bridge.dart';

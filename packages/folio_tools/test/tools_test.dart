@@ -1317,6 +1317,8 @@ void main() {
       },
       'eval-ud': {'predicted': 'gnt', 'gold': 'gnt'},
       'matrix': {'text': 'gnt'},
+      'methods-appendix': {'text': 'gnt', 'title': 'Test Appendix'},
+      'bridge-client': {'lang': 'python'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1401,7 +1403,6 @@ void main() {
       'doc': {'text': 'gnt'},
       'overlays': {'text': 'gnt'},
       'apparatus': {'text': 'apparatus'},
-      'matrix': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),

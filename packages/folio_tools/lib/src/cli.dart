@@ -22,6 +22,7 @@ import 'commands.dart';
 import 'compact_lexical_assets.dart';
 import 'compact_lexical_io.dart';
 import 'corpus.dart';
+import 'data_bridge_io.dart';
 import 'download.dart';
 import 'expand.dart';
 import 'export.dart';
@@ -187,6 +188,8 @@ Future<int> runCli(
           return await _runScript(shelf, rest);
         case 'shell':
           return await _runShell(shelf, rest);
+        case 'serve-data':
+          return await _serveData(shelf, rest);
         case 'services':
           return await _setUpServices(shelf, rest);
       }
@@ -258,6 +261,13 @@ final _own = {
     'Starts an interactive CrispFolio workbench REPL (same language as the GUI Console)',
     'folio shell\n\n'
         'Type commands, \$var assignments, and pipes interactively. Enter "help", "texts", "vars", or "exit".',
+  ),
+  'serve-data': (
+    'Starts a local-only (127.0.0.1) HTTP data bridge for live Desktop R and Python corpus sessions',
+    'folio serve-data [--port=8787] [--token=<secret>]\n\n'
+        'Binds strictly to 127.0.0.1 with bearer-token auth and rejects cross-origin browser requests.\n'
+        'Endpoints: GET /health, /texts, /dfm, /tokens, /client/r, /client/python, POST /run.\n'
+        'Generate helper modules offline with: folio bridge-client --lang=r|python',
   ),
   'import': (
     'Takes in your own files, one or whole folders',
@@ -1497,6 +1507,39 @@ Future<int> _runShell(Library library, List<String> arguments) async {
       }
     }
     if (interactive) stdout.write('folio> ');
+  }
+  return 0;
+}
+
+Future<int> _serveData(Library library, List<String> arguments) async {
+  final parser = ArgParser()
+    ..addOption('port', defaultsTo: '8787')
+    ..addOption('token');
+  final parsed = parser.parse(arguments);
+  if (parsed.rest.isNotEmpty) throw UserError(_help('serve-data'));
+  final port = int.tryParse(parsed.option('port') ?? '8787');
+  if (port == null || port < 0 || port > 65535) {
+    throw UserError('Invalid --port "${parsed.option('port')}" (expected 0..65535)');
+  }
+  final bridge = await FolioDataBridgeServer.start(
+    library,
+    port: port,
+    token: parsed.option('token'),
+  );
+  stdout.writeln('CrispFolio local data bridge listening on ${bridge.baseUrl}');
+  stdout.writeln('Bearer token: ${bridge.token}');
+  stdout.writeln('R:      source("${bridge.baseUrl}/client/r") # or folio bridge-client --lang=r');
+  stdout.writeln('Python: folio bridge-client --lang=python --url=${bridge.baseUrl}');
+  stdout.writeln('Press Ctrl+C to stop.');
+  final done = Completer<void>();
+  final sub = ProcessSignal.sigint.watch().listen((_) {
+    if (!done.isCompleted) done.complete();
+  });
+  try {
+    await done.future;
+  } finally {
+    await sub.cancel();
+    await bridge.close();
   }
   return 0;
 }

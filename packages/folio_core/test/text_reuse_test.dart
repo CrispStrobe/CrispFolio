@@ -359,4 +359,68 @@ void main() {
     expect(promo2.added, 0);
     expect(CriticalEdition.fromPack(promotedPack).stream(ApparatusStream.fontium), hasLength(1));
   });
+
+  test(
+    'density community clustering splits weakly bridged cliques and alignReuseCluster builds chronological MSA (DH-42)',
+    () {
+      ReuseMatch edge(String a, String b, String ta, String tb, {double score = 10}) => ReuseMatch(
+        sourceId: a,
+        targetId: b,
+        sourceStart: 0,
+        sourceEnd: 5,
+        targetStart: 0,
+        targetEnd: 5,
+        sourceRef: '1.1',
+        targetRef: '1.1',
+        sourceText: ta,
+        targetText: tb,
+        score: score,
+        identity: 0.9,
+        tier: 'verbatim',
+        alignedTokens: 5,
+      );
+
+      // Clique 1: {a1, a2, a3}; Clique 2: {b1, b2, b3}; single weak bridge a3 <-> b1.
+      const tA = 'in principio creavit deus caelum';
+      const tB = 'dixitque deus fiat lux magna';
+      final matches = [
+        edge('a1', 'a2', tA, tA, score: 12),
+        edge('a1', 'a3', tA, 'in principio scilicet creavit deus caelum', score: 11),
+        edge('a2', 'a3', tA, 'in principio scilicet creavit deus caelum', score: 11),
+        edge('b1', 'b2', tB, tB, score: 12),
+        edge('b1', 'b3', tB, tB, score: 11),
+        edge('b2', 'b3', tB, tB, score: 11),
+        edge('a3', 'b1', 'in principio scilicet creavit deus caelum', tB, score: 2),
+      ];
+
+      final singleLink = clusterReuses(matches, mode: ReuseClusterMode.singleLinkage);
+      expect(singleLink, hasLength(1));
+      expect(singleLink.single.members, hasLength(6));
+
+      final dense = clusterReuses(
+        matches,
+        mode: ReuseClusterMode.density,
+        witnessYears: const {'a1': 382, 'a2': 400, 'a3': 1270, 'b1': 500, 'b2': 600, 'b3': 700},
+      );
+      expect(dense, hasLength(2));
+      expect(dense[0].members, hasLength(3));
+      expect(dense[1].members, hasLength(3));
+      expect(dense[0].density, closeTo(1.0, 1e-6));
+
+      final clusterA = dense.firstWhere((c) => c.members.any((m) => m.packId == 'a1'));
+      expect(clusterA.members.map((m) => m.packId).toList(), ['a1', 'a2', 'a3']);
+      expect(clusterA.origin?.packId, 'a1');
+      expect(clusterA.origin?.kind, ClusterOriginKind.chronological);
+
+      final msa = alignReuseCluster(
+        clusterA,
+        witnessYears: const {'a1': 382, 'a2': 400, 'a3': 1270},
+      );
+      expect(msa.rows.map((r) => r.packId).toList(), ['a1', 'a2', 'a3']);
+      expect(msa.consensus, containsAllInOrder(['in', 'principio', 'creavit', 'deus', 'caelum']));
+      // Insertion 'scilicet' in a3 occupies its own aligned column while a1/a2 have gaps.
+      expect(msa.rows[2].cells, contains('scilicet'));
+      expect(msa.toMarkdown(), contains('| **Consensus** |'));
+    },
+  );
 }

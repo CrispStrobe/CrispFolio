@@ -451,6 +451,20 @@ const _reuseCommand = Command(
       fallback: 'yes',
     ),
     Param(
+      'cluster_mode',
+      'density (overlap-density community clustering, default) or single (union-find single linkage)',
+      fallback: 'density',
+    ),
+    Param(
+      'consensus',
+      'yes: include Passim-style chronological multi-sequence consensus alignment per cluster',
+      fallback: 'no',
+    ),
+    Param(
+      'witness_years',
+      'Optional chronological witness dates as id=year,id2=year2 (e.g. vul=382,aug=400,thom=1270)',
+    ),
+    Param(
       'align',
       'yes: include word-by-word alignment diff (exact/normalized/substitution/ins/del)',
       fallback: 'no',
@@ -486,6 +500,24 @@ Future<Json> _reuse(Library library, Json a) async {
   final limit = a['limit'] as int;
   if (limit > 200) throw UserError('At most 200 matches');
   final doCluster = (a['cluster'] as String).trim().toLowerCase() == 'yes';
+  final clusterModeRaw = (a['cluster_mode'] as String).trim().toLowerCase();
+  final clusterMode = switch (clusterModeRaw) {
+    'density' => ReuseClusterMode.density,
+    'single' || 'singlelinkage' || 'single_linkage' => ReuseClusterMode.singleLinkage,
+    _ => throw UserError('Unknown cluster_mode "${a['cluster_mode']}": use density or single'),
+  };
+  final doConsensus = (a['consensus'] as String).trim().toLowerCase() == 'yes';
+  final witnessYears = <String, int>{};
+  final yearsRaw = (a['witness_years'] as String?) ?? '';
+  for (final pair in yearsRaw.split(',')) {
+    final parts = pair.split('=');
+    if (parts.length == 2) {
+      final y = int.tryParse(parts[1].trim());
+      if (parts[0].trim().isNotEmpty && y != null) {
+        witnessYears[parts[0].trim()] = y;
+      }
+    }
+  }
   final unattributedOnly = (a['unattributed'] as String).trim().toLowerCase() == 'yes';
   final minCosine = double.tryParse((a['min_cosine'] as String).trim()) ?? 0.72;
   if (minCosine <= 0 || minCosine > 1.0) {
@@ -609,11 +641,19 @@ Future<Json> _reuse(Library library, Json a) async {
     }
   }
 
-  final clusters = doCluster ? clusterReuses(matches) : const <ReuseCluster>[];
+  final clusters = doCluster
+      ? clusterReuses(
+          matches,
+          mode: clusterMode,
+          witnessYears: witnessYears,
+          anchorIds: commonSourceIds.toSet(),
+        )
+      : const <ReuseCluster>[];
   return {
     'recipe': recipe.toJson(),
     if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
     if (doPromote) 'promoted_fontium': promotedCount,
+    'cluster_mode': clusterMode.name,
     'matches': [
       for (final m in matches)
         {
@@ -641,15 +681,33 @@ Future<Json> _reuse(Library library, Json a) async {
     if (doCluster)
       'clusters': [
         for (final c in clusters)
-          {
-            'id': c.id,
-            'size': c.members.length,
-            'common_source': ?c.commonSource,
-            'members': [
-              for (final mem in c.members)
-                {'text': mem.packId, 'ref': mem.ref, 'snippet': mem.text},
-            ],
-          },
+          () {
+            final msa = doConsensus
+                ? alignReuseCluster(
+                    c,
+                    witnessYears: witnessYears,
+                    anchorIds: commonSourceIds.toSet(),
+                  )
+                : null;
+            return {
+              'id': c.id,
+              'size': c.members.length,
+              'density': double.parse(c.density.toStringAsFixed(3)),
+              'common_source': ?c.commonSource,
+              if (c.origin != null) 'origin': c.origin!.toJson(),
+              'members': [
+                for (final mem in c.members)
+                  {
+                    'text': mem.packId,
+                    'ref': mem.ref,
+                    if (witnessYears.containsKey(mem.packId)) 'year': witnessYears[mem.packId],
+                    'snippet': mem.text,
+                  },
+              ],
+              if (msa != null) 'consensus': msa.toJson(),
+              if (msa != null) 'consensus_markdown': msa.toMarkdown(),
+            };
+          }(),
       ],
   };
 }

@@ -141,3 +141,4 @@ export 'src/corpus_profile.dart';
 export 'src/script.dart';
 export 'src/graph_query.dart';
 export 'src/lazy_pack.dart';
+export 'src/methods_appendix.dart';

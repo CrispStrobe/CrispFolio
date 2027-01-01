@@ -77,16 +77,18 @@ In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax s
 
 ## 2. Text Reuse, Unattributed Citations, Cross-Lingual Paraphrases & Citation Graph
 
-*Unifies Passim, Text-PAIR, TRACER, Tesserae, Gephi citation graphs, and cross-lingual embedding paraphrase workflows offline (`DH-04`–`05`, `DH-18`, `DH-27`, `DH-33`–`34`, `DH-48`).*
+*Unifies Passim, Text-PAIR, TRACER, Tesserae, Gephi citation graphs, and cross-lingual embedding paraphrase workflows offline (`DH-04`–`05`, `DH-18`, `DH-27`, `DH-33`–`34`, `DH-42`, `DH-48`).*
 
 - **Character $k$-Gram & Token Winnowing + Diagonal-Banded Gotoh Affine-Gap Alignment (`DH-04`, `DH-33`, `DH-48`):** `ReuseIndex` indexes either token/lemma/spelling shingles or OCR- & clitic-resilient **character $k$-grams** (`--feature=char`, default $k=5$), aligns candidate windows up to 4,000 tokens via diagonal-banded Gotoh affine-gap Smith–Waterman (`smithWatermanTokens`) with corpus-IDF token weighting, passage distinctiveness (`significance`), and explicit token-level diff operations (`match`, `fuzzy`, `substitute`, `deleteSource`, `insertTarget`), and provides word-by-word Needleman–Wunsch diff inspection (`alignReuseMatch` / `--align=yes`) plus deduplicated batch *apparatus fontium* promotion (`promoteReuseMatchesToFontium` / `--promote=yes`).
-- **Explicit-Citation Masking, Common-Source Tagging & Reuse Triage (`DH-33`):** `--unattributed=yes` filters out matches already marked inside TEI `<quote>`/`<cit>`/`<q>` spans or persisted `fontes` apparatus entries; `--common-source=vulgata,sblgnt` tags secondary A↔B reuse explained by a shared canonical anchor; `ReuseTriageRecord` / `addReuseTriageAnnotation` persist scholarly verdicts (`confirmed`, `paraphrase`, `sharedSource`, `allusion`, `falsePositive`) separately from `apparatus fontium`.
+- **Overlap-Density Community Clustering, Chronological Consensus MSA & Common-Source Disambiguation (`DH-42`):** `clusterReuses` defaults to **overlap-density community clustering** (`--cluster-mode=density`, preventing union-find single-linkage chaining across weak bridge passages; `--cluster-mode=single` preserves single linkage), disambiguates likely cluster origins (`disambiguateClusterOrigin`: canonical `anchor` > `chronological` earliest witness via `--witness-years=id=year,...` > `hub`), and renders Passim-style chronological **multi-sequence consensus alignments** (`alignReuseCluster` / `--consensus=yes`, with majority consensus, per-column conservation %, and Markdown/JSON export).
+- **Explicit-Citation Masking, Common-Source Tagging, Reuse Triage & Opt-In AI Guard (`DH-33`, `DH-42`):** `--unattributed=yes` filters out matches already marked inside TEI `<quote>`/`<cit>`/`<q>` spans or persisted `fontes` apparatus entries; `--common-source=vulgata,sblgnt` tags secondary A↔B reuse explained by a shared canonical anchor; `ReuseTriageRecord` / `addReuseTriageAnnotation` persist scholarly verdicts (`confirmed`, `paraphrase`, `sharedSource`, `allusion`, `falsePositive`); optional AI candidate verification (`verifyReuseCandidatesWithAi`) requires explicit user opt-in (`allowAi: true`), enforces `forbidsAiDocumentation` fail-closed on both source and target packs, and stamps every verdict with `ai-generated / unreviewed` provenance.
 - **Cross-Lingual & Paraphrase Semantic Reuse (`DH-18`, `DH-34`):** `--mode=paraphrase` or `--mode=all` loads mean-centered `MeaningIndex` piece vectors (`semanticParaphrasePieceMatches`) across installed texts in any language, fusing lexical/OCR matches, Tesserae-style rare-word allusions (`ParallelFinder`), and cross-lingual semantic parallels into one ranked & clustered output (`clusterReuses`, `exportReuseCsv`).
 - **Intertextual Citation & Reuse Network (`DH-27`):** `folio citation-graph` (`corpus_citation_graph` / `buildCitationGraph`) unites explicit TEI `<cit>`/`<bibl>`/`<ref>` tags, persisted `fontes`/`testimonium` apparatus entries, and optional text-reuse edges into a directed weighted network with top-cited hub rankings and Gephi **GraphML**, **DOT**, and **CSV** exports.
 
 ```sh
-# Unattributed OCR-tolerant character k-gram reuse + common-source tagging + alignment diff & batch promotion
-folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common-source=vul --cluster=yes --align=yes --promote=yes
+# Unattributed OCR-tolerant reuse + density clustering + chronological Consensus MSA
+folio reuse vul,aug,thom --mode=hybrid --feature=char --unattributed=yes --common-source=vul \
+  --cluster=yes --cluster_mode=density --consensus=yes --witness_years=vul=382,aug=400,thom=1270
 
 # Cross-lingual semantic paraphrase + lexical fusion across prepared MeaningIndex packs
 folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min-cosine=0.72 --cluster=yes
@@ -95,16 +97,17 @@ folio reuse grc.aristotle,ar.averroes,la.averroes --mode=all --min-cosine=0.72 -
 folio citation-graph scope:patristics --include-reuse=yes --format=graphml > citations.graphml
 ```
 
-In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) supports **All languages** (cross-lingual selection), **Unattributed only** masking, **Common-source anchor** chips, `hybrid`/`verbatim`/`allusion`/`paraphrase`/`all` modes, `auto`/`char`/`spelling`/`lemma`/`surface` features, inline & toggleable word-by-word **Align diff** strips, **Record fontium**, batch **Record all fontium**, and **False positive** triage actions, **Open in Workbench Console**, **Copy CLI command**, **Copy CSV**, and **Copy Citation GraphML**.
+In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or `PhrasesPage`) supports **All languages** (cross-lingual selection), **Unattributed only** masking, **Common-source anchor** chips, `hybrid`/`verbatim`/`allusion`/`paraphrase`/`all` modes, `auto`/`char`/`spelling`/`lemma`/`surface` features, inline & toggleable word-by-word **Align diff** strips, **Record fontium**, batch **Record all fontium**, and **False positive** triage actions, **Density clusters** vs. **Single-link clusters** toggling, expandable **Consensus MSA** multi-witness tables with **Copy MSA Markdown**, **Open in Workbench Console**, **Copy CLI command**, **Copy CSV**, and **Copy Citation GraphML**.
 
 ---
 
-## 2b. Unified Workbench Scripting DSL, CLI REPL & GUI Console (`DH-37`)
+## 2b. Unified Workbench Scripting DSL, Live R/Python Bridge & Zenodo Methods Appendix (`DH-37`, `DH-43`)
 
-*Brings SPSS Syntax Window / RStudio Console / CQP shell reproducibility offline across CLI, Desktop, Mobile, and Web/Wasm.*
+*Brings SPSS Syntax Window / RStudio Console / CQP shell reproducibility, live Desktop R/Python data access, and one-click Zenodo deposit bundles offline across CLI, Desktop, Mobile, and Web/Wasm.*
 
-- **Pure-Dart Pipeline Language (`parseFolioScript` / `FolioScriptSession`):** Supports `#` comments, `;` / newline statements, `\` continuations, `$var = ...` bindings with `$var` interpolation, every registered CrispFolio command (`search`, `concordance`, `keyness`, `matrix`, `sketch`, `reuse`, `stemma`, `graph-search`, etc.), built-ins (`texts`, `vars`, `clear`, `help [cmd]`), and composable pipes (`| filter <field><op><val>`, `| sort <field> [asc|desc]`, `| take <n>`, `| count [by=<field>]`, `| select <cols>`, `| csv`, `| tsv`, `| json`).
-- **CLI & GUI Parity:** Run headless `.folio` scripts (`folio run study.folio` / `folio run --expr '...' --json`) or an interactive terminal REPL (`folio shell`), or open **Workbench console** (`ConsolePage`) directly from the terminal icon (`</>`) in `StatisticsPage`, `ReusePage`, or `WordSketchPage`—pre-filled with the active command, clickable `$var` chips, copyable reproducible `.folio` script export, and one-tap **Open in Reader** jump chips on matching passages.
+- **Pure-Dart Pipeline Language (`parseFolioScript` / `FolioScriptSession`):** Supports `#` comments, `;` / newline statements, `\` continuations, `$var = ...` bindings with `$var` interpolation, every registered CrispFolio command (`search`, `concordance`, `keyness`, `matrix`, `sketch`, `reuse`, `stemma`, `graph-search`, `methods-appendix`, etc.), built-ins (`texts`, `vars`, `clear`, `help [cmd]`), and composable pipes (`| filter <field><op><val>`, `| sort <field> [asc|desc]`, `| take <n>`, `| count [by=<field>]`, `| select <cols>`, `| csv`, `| tsv`, `| json`).
+- **Local-Only Desktop R / Python Live Data Bridge (`DH-43`):** `folio serve-data [--port=8787] [--token=<secret>]` starts a loopback-only (`127.0.0.1`) HTTP bridge with constant-time bearer-token authentication and cross-origin `Origin` header rejection, serving `/health`, `/texts`, `/dfm`, `/tokens`, `/client/r`, `/client/python`, and `POST /run`. Generate thin, zero-extra-dependency R (`folio_bridge.R` with `quanteda::as.dfm` helper) and Python (`folio_bridge.py` with `pandas.DataFrame` helper) client modules offline via `folio bridge-client --lang=r|python` (MCP `data_bridge_client`).
+- **Zenodo-Ready Reproducible Methods Appendix (`DH-43`):** `folio methods-appendix` (MCP `export_methods_appendix`, `buildMethodsAppendix` + pure-Dart FIPS 180-4 SHA-256) and the **Zenodo Methods Appendix** button in `ConsolePage` assemble a complete reproducibility bundle (`METHODS_APPENDIX.md`, `CITATION.cff`, `manifest.json`, `analysis.folio`, `recipes.json`, `tables/*.csv`, `figures/*.svg`) with pack SHA-256 checksums, SPDX licences, attributions, and provisional-OCR sensitivity notices.
 
 ```sh
 folio run --expr '
@@ -114,6 +117,9 @@ folio run --expr '
   $r | select tier,score,significance,common_source | csv
 '
 folio shell
+folio serve-data --port=8787
+folio bridge-client --lang=python > folio_bridge.py
+folio methods-appendix all --title="Patristic Reception Study" --include_dfm=yes --format=markdown
 ```
 
 ---

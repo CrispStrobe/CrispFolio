@@ -287,14 +287,57 @@ class ReuseMatch {
   );
 }
 
-/// A Passim-style reuse cluster grouping every passage across the corpus that
-/// shares the same reused stretch.
+/// Clustering strategy for [clusterReuses] (`DH-42`).
+enum ReuseClusterMode {
+  /// Overlap-density / community clustering: prevents union-find single-linkage
+  /// chaining of unrelated passages across weak bridge nodes.
+  density,
+
+  /// Classic single-linkage connected components (union-find).
+  singleLinkage,
+}
+
+/// How the likely earliest / shared origin of a [ReuseCluster] was identified (`DH-42`).
+enum ClusterOriginKind { anchor, chronological, hub }
+
+/// Disambiguated common-source / earliest-witness hypothesis for a [ReuseCluster] (`DH-42`).
+class ClusterOrigin {
+  const ClusterOrigin({
+    required this.packId,
+    required this.ref,
+    required this.kind,
+    required this.confidence,
+    required this.reason,
+    this.year,
+  });
+
+  final String packId;
+  final String ref;
+  final ClusterOriginKind kind;
+  final double confidence;
+  final String reason;
+  final int? year;
+
+  Map<String, Object?> toJson() => {
+    'pack_id': packId,
+    'ref': ref,
+    'kind': kind.name,
+    'confidence': double.parse(confidence.toStringAsFixed(3)),
+    'reason': reason,
+    if (year != null) 'year': year,
+  };
+}
+
+/// A Passim-style reuse cluster grouping passages across the corpus that
+/// share the same reused stretch (`DH-05`, `DH-42`).
 class ReuseCluster {
   const ReuseCluster({
     required this.id,
     required this.members,
     required this.edges,
     this.commonSource,
+    this.density = 1.0,
+    this.origin,
   });
 
   final int id;
@@ -303,6 +346,12 @@ class ReuseCluster {
 
   /// Optional common-source anchor shared by members of this cluster.
   final String? commonSource;
+
+  /// Internal edge density in `[0, 1]` (`edges / (n * (n - 1) / 2)`).
+  final double density;
+
+  /// Disambiguated origin witness / shared canonical anchor (`DH-42`).
+  final ClusterOrigin? origin;
 }
 
 /// Banded Gotoh affine-gap Smith-Waterman local sequence alignment result over token arrays.
@@ -1063,9 +1112,23 @@ List<ReuseMatch> annotateCommonSources(List<ReuseMatch> matches, Set<String> com
   ];
 }
 
-/// Groups pairwise [matches] into connected reuse clusters (Passim-style
-/// transmission chains where overlapping spans across 2+ works share a source).
-List<ReuseCluster> clusterReuses(List<ReuseMatch> matches) {
+/// Groups pairwise [matches] into Passim-style reuse clusters (`DH-05`, `DH-42`).
+///
+/// By default ([ReuseClusterMode.density]), partitions connected components
+/// using greedy overlap-density community clustering (`minDensity`, default
+/// `0.5`) so a single bridge passage cannot chain two unrelated quotation
+/// clusters together. Pass [ReuseClusterMode.singleLinkage] for classic
+/// union-find connected components.
+///
+/// Optional [witnessYears] and [anchorIds] disambiguate the likely earliest
+/// common source ([ClusterOrigin]) and sort cluster members chronologically.
+List<ReuseCluster> clusterReuses(
+  List<ReuseMatch> matches, {
+  ReuseClusterMode mode = ReuseClusterMode.density,
+  double minDensity = 0.5,
+  Map<String, int> witnessYears = const {},
+  Set<String> anchorIds = const {},
+}) {
   if (matches.isEmpty) return const [];
 
   final nodes = <({String packId, int start, int end, String ref, String text})>[];
@@ -1099,45 +1162,569 @@ List<ReuseCluster> clusterReuses(List<ReuseMatch> matches) {
     return idx;
   }
 
-  final edgeNodes = <(int, ReuseMatch)>[];
+  final edgeList = <(int a, int b, ReuseMatch m)>[];
+  final adj = <int, Map<int, double>>{};
   for (final m in matches) {
     final a = intern(m.sourceId, m.sourceStart, m.sourceEnd, m.sourceRef, m.sourceText);
     final b = intern(m.targetId, m.targetStart, m.targetEnd, m.targetRef, m.targetText);
+    if (a == b) continue;
     union(a, b);
-    edgeNodes.add((a, m));
+    edgeList.add((a, b, m));
+    final aMap = adj.putIfAbsent(a, () => {});
+    final bMap = adj.putIfAbsent(b, () => {});
+    final w = math.max(m.score, 0.1);
+    if (w > (aMap[b] ?? 0.0)) aMap[b] = w;
+    if (w > (bMap[a] ?? 0.0)) bMap[a] = w;
   }
 
-  final memberGroups = <int, List<int>>{};
+  final compGroups = <int, List<int>>{};
   for (var i = 0; i < nodes.length; i++) {
-    memberGroups.putIfAbsent(find(i), () => []).add(i);
-  }
-  final edgeGroups = <int, List<ReuseMatch>>{};
-  for (final (nodeIdx, m) in edgeNodes) {
-    edgeGroups.putIfAbsent(find(nodeIdx), () => []).add(m);
+    compGroups.putIfAbsent(find(i), () => []).add(i);
   }
 
-  final roots = memberGroups.keys.toList()
-    ..sort((a, b) => memberGroups[b]!.length.compareTo(memberGroups[a]!.length));
+  final communities = <List<int>>[];
+  final clampedDensity = minDensity.clamp(0.0, 1.0);
 
-  return [
-    for (final (idx, root) in roots.indexed)
-      () {
-        final edges = edgeGroups[root] ?? const <ReuseMatch>[];
-        String? common;
-        for (final e in edges) {
-          if (e.commonSource != null) {
-            common = e.commonSource;
-            break;
+  for (final comp in compGroups.values) {
+    if (comp.length < 2) continue;
+    if (mode == ReuseClusterMode.singleLinkage || comp.length <= 2) {
+      communities.add(comp);
+      continue;
+    }
+
+    // Greedy overlap-density community extraction within each connected component.
+    final remaining = comp.toSet();
+    while (remaining.isNotEmpty) {
+      // Pick highest weighted-degree node in remaining subgraph as seed.
+      var seed = remaining.first;
+      var bestDeg = -1.0;
+      for (final u in remaining) {
+        final nbrs = adj[u];
+        var deg = 0.0;
+        if (nbrs != null) {
+          for (final e in nbrs.entries) {
+            if (remaining.contains(e.key)) deg += e.value;
           }
         }
-        return ReuseCluster(
-          id: idx + 1,
-          members: [for (final ni in memberGroups[root]!) nodes[ni]],
-          edges: edges,
-          commonSource: common,
-        );
-      }(),
+        if (deg > bestDeg || (deg == bestDeg && u < seed)) {
+          bestDeg = deg;
+          seed = u;
+        }
+      }
+      final comm = <int>[seed];
+      final commSet = <int>{seed};
+      remaining.remove(seed);
+
+      while (remaining.isNotEmpty) {
+        int? bestCand;
+        var bestFrac = -1.0;
+        var bestWeight = -1.0;
+        for (final v in remaining) {
+          final nbrs = adj[v];
+          if (nbrs == null) continue;
+          var links = 0;
+          var weight = 0.0;
+          for (final c in comm) {
+            final w = nbrs[c];
+            if (w != null) {
+              links++;
+              weight += w;
+            }
+          }
+          if (links == 0) continue;
+          final frac = links / comm.length;
+          if (frac + 1e-9 < clampedDensity) continue;
+          if (frac > bestFrac + 1e-9 || ((frac - bestFrac).abs() <= 1e-9 && weight > bestWeight)) {
+            bestFrac = frac;
+            bestWeight = weight;
+            bestCand = v;
+          }
+        }
+        if (bestCand == null) break;
+        comm.add(bestCand);
+        commSet.add(bestCand);
+        remaining.remove(bestCand);
+      }
+
+      if (comm.length >= 2) {
+        communities.add(comm);
+      }
+    }
+  }
+
+  final rawClusters = <ReuseCluster>[];
+  for (final comm in communities) {
+    final commSet = comm.toSet();
+    final edges = [
+      for (final (a, b, m) in edgeList)
+        if (commSet.contains(a) && commSet.contains(b)) m,
+    ];
+    if (edges.isEmpty) continue;
+
+    // Sort members chronologically when years are known, else by packId/start.
+    final sortedIds = comm.toList()
+      ..sort((x, y) {
+        final nx = nodes[x], ny = nodes[y];
+        final yx = witnessYears[nx.packId], yy = witnessYears[ny.packId];
+        if (yx != null && yy != null && yx != yy) return yx.compareTo(yy);
+        if (yx != null && yy == null) return -1;
+        if (yx == null && yy != null) return 1;
+        final cmp = nx.packId.compareTo(ny.packId);
+        return cmp != 0 ? cmp : nx.start.compareTo(ny.start);
+      });
+    final members = [for (final ni in sortedIds) nodes[ni]];
+
+    // Compute undirected internal edge density in [0, 1].
+    final distinctPairs = <String>{};
+    for (final (a, b, _) in edgeList) {
+      if (commSet.contains(a) && commSet.contains(b)) {
+        final lo = math.min(a, b), hi = math.max(a, b);
+        distinctPairs.add('$lo:$hi');
+      }
+    }
+    final maxPairs = members.length * (members.length - 1) / 2;
+    final density = maxPairs > 0 ? (distinctPairs.length / maxPairs).clamp(0.0, 1.0) : 1.0;
+
+    String? common;
+    for (final e in edges) {
+      if (e.commonSource != null) {
+        common = e.commonSource;
+        break;
+      }
+    }
+    final draft = ReuseCluster(
+      id: 0,
+      members: members,
+      edges: edges,
+      commonSource: common,
+      density: density,
+    );
+    final origin = disambiguateClusterOrigin(
+      draft,
+      anchorIds: anchorIds,
+      witnessYears: witnessYears,
+    );
+    rawClusters.add(
+      ReuseCluster(
+        id: 0,
+        members: members,
+        edges: edges,
+        commonSource:
+            common ??
+            (origin?.kind == ClusterOriginKind.anchor ? '${origin!.packId} ${origin.ref}' : null),
+        density: density,
+        origin: origin,
+      ),
+    );
+  }
+
+  rawClusters.sort((a, b) {
+    final cmpSize = b.members.length.compareTo(a.members.length);
+    if (cmpSize != 0) return cmpSize;
+    return b.density.compareTo(a.density);
+  });
+
+  return [
+    for (final (idx, c) in rawClusters.indexed)
+      ReuseCluster(
+        id: idx + 1,
+        members: c.members,
+        edges: c.edges,
+        commonSource: c.commonSource,
+        density: c.density,
+        origin: c.origin,
+      ),
   ];
+}
+
+/// Disambiguates the likely common source or earliest witness in [cluster]
+/// using canonical [anchorIds], chronological [witnessYears], or edge-hub
+/// centrality (`DH-42`).
+ClusterOrigin? disambiguateClusterOrigin(
+  ReuseCluster cluster, {
+  Set<String> anchorIds = const {},
+  Map<String, int> witnessYears = const {},
+}) {
+  if (cluster.members.isEmpty) return null;
+
+  // 1. Canonical anchor pack explicitly present in the cluster.
+  for (final m in cluster.members) {
+    if (anchorIds.contains(m.packId)) {
+      return ClusterOrigin(
+        packId: m.packId,
+        ref: m.ref,
+        kind: ClusterOriginKind.anchor,
+        year: witnessYears[m.packId],
+        confidence: 0.95,
+        reason: 'Canonical common-source anchor present in cluster',
+      );
+    }
+  }
+
+  // 2. External common-source anchor tagged on cluster edges.
+  if (cluster.commonSource case final cs? when cs.trim().isNotEmpty) {
+    final parts = cs.trim().split(RegExp(r'\s+'));
+    final pid = parts.first;
+    final ref = parts.length > 1 ? parts.sublist(1).join(' ') : '';
+    return ClusterOrigin(
+      packId: pid,
+      ref: ref,
+      kind: ClusterOriginKind.anchor,
+      year: witnessYears[pid],
+      confidence: 0.9,
+      reason: 'Shared canonical anchor detected via pairwise overlap',
+    );
+  }
+
+  // 3. Chronological ordering across at least two dated witnesses.
+  final dated = [
+    for (final m in cluster.members)
+      if (witnessYears.containsKey(m.packId)) (member: m, year: witnessYears[m.packId]!),
+  ];
+  if (dated.length >= 2) {
+    dated.sort((a, b) => a.year.compareTo(b.year));
+    final earliest = dated.first;
+    final second = dated[1];
+    if (earliest.year < second.year) {
+      return ClusterOrigin(
+        packId: earliest.member.packId,
+        ref: earliest.member.ref,
+        kind: ClusterOriginKind.chronological,
+        year: earliest.year,
+        confidence: 0.8,
+        reason: 'Earliest dated witness (${earliest.year} vs. next ${second.year})',
+      );
+    }
+  }
+
+  // 4. Highest-degree hub in the cluster's reuse graph.
+  final deg = <String, int>{};
+  for (final e in cluster.edges) {
+    deg[e.sourceId] = (deg[e.sourceId] ?? 0) + 1;
+    deg[e.targetId] = (deg[e.targetId] ?? 0) + 1;
+  }
+  var best = cluster.members.first;
+  var bestDeg = deg[best.packId] ?? 0;
+  for (final m in cluster.members.skip(1)) {
+    final d = deg[m.packId] ?? 0;
+    if (d > bestDeg) {
+      bestDeg = d;
+      best = m;
+    }
+  }
+  final maxPossible = math.max(1, cluster.members.length - 1);
+  return ClusterOrigin(
+    packId: best.packId,
+    ref: best.ref,
+    kind: ClusterOriginKind.hub,
+    year: witnessYears[best.packId],
+    confidence: (0.4 + 0.35 * (bestDeg / maxPossible).clamp(0.0, 1.0)).clamp(0.0, 0.75),
+    reason: 'Highest-degree hub ($bestDeg reuse links in cluster)',
+  );
+}
+
+/// One aligned witness row inside a [ClusterConsensusAlignment] (`DH-42`).
+class ClusterAlignmentRow {
+  const ClusterAlignmentRow({
+    required this.packId,
+    required this.ref,
+    required this.cells,
+    this.year,
+  });
+
+  final String packId;
+  final String ref;
+  final int? year;
+
+  /// Aligned tokens, same length as [ClusterConsensusAlignment.consensus] (`''` = gap).
+  final List<String> cells;
+
+  Map<String, Object?> toJson() => {
+    'pack_id': packId,
+    'ref': ref,
+    if (year != null) 'year': year,
+    'cells': cells,
+  };
+}
+
+/// Passim-style multi-sequence consensus alignment across all witnesses in a
+/// [ReuseCluster], ordered chronologically (`DH-42`).
+class ClusterConsensusAlignment {
+  const ClusterConsensusAlignment({
+    required this.clusterId,
+    required this.consensus,
+    required this.conservation,
+    required this.rows,
+    this.origin,
+  });
+
+  final int clusterId;
+
+  /// Majority-vote surface token at each column (`''` if gap-dominated).
+  final List<String> consensus;
+
+  /// Fraction of witness rows matching the column consensus in `[0, 1]`.
+  final List<double> conservation;
+
+  /// Witness rows ordered chronologically (earliest first when years are known).
+  final List<ClusterAlignmentRow> rows;
+
+  /// Optional disambiguated common-source origin.
+  final ClusterOrigin? origin;
+
+  double get meanConservation =>
+      conservation.isEmpty ? 0.0 : conservation.reduce((a, b) => a + b) / conservation.length;
+
+  /// Renders the multi-sequence alignment as a readable Markdown table.
+  String toMarkdown() {
+    final b = StringBuffer()
+      ..writeln(
+        '### Reuse Cluster #$clusterId (${rows.length} witnesses, '
+        'mean conservation ${(meanConservation * 100).toStringAsFixed(1)}%)',
+      );
+    if (origin case final o?) {
+      b.writeln(
+        '- **Origin hypothesis:** `${o.packId}` ${o.ref} (${o.kind.name}, '
+        '${(o.confidence * 100).round()}% — ${o.reason})',
+      );
+    }
+    if (consensus.isEmpty) return b.toString();
+    b
+      ..writeln()
+      ..write('| Witness | Year |')
+      ..write([for (var i = 0; i < consensus.length; i++) ' ${i + 1} |'].join())
+      ..writeln()
+      ..write('|---|---|')
+      ..write([for (var i = 0; i < consensus.length; i++) '---|'].join())
+      ..writeln();
+
+    String esc(String s) => s.isEmpty ? '—' : s.replaceAll('|', r'\|');
+    b
+      ..write('| **Consensus** | — |')
+      ..write([for (final c in consensus) ' **${esc(c)}** |'].join())
+      ..writeln();
+    for (final r in rows) {
+      b
+        ..write('| `${r.packId}` ${r.ref} | ${r.year ?? '—'} |')
+        ..write([for (final cell in r.cells) ' ${esc(cell)} |'].join())
+        ..writeln();
+    }
+    return b.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'cluster_id': clusterId,
+    'witness_count': rows.length,
+    'column_count': consensus.length,
+    'mean_conservation': double.parse(meanConservation.toStringAsFixed(3)),
+    if (origin != null) 'origin': origin!.toJson(),
+    'consensus': consensus,
+    'conservation': [for (final c in conservation) double.parse(c.toStringAsFixed(3))],
+    'rows': [for (final r in rows) r.toJson()],
+  };
+}
+
+/// Computes a Passim-style multi-sequence consensus alignment across all
+/// witnesses in [cluster], ordered chronologically (`DH-42`).
+ClusterConsensusAlignment alignReuseCluster(
+  ReuseCluster cluster, {
+  Map<String, int> witnessYears = const {},
+  Set<String> anchorIds = const {},
+  int maxTokensPerWitness = 120,
+}) {
+  final origin =
+      cluster.origin ??
+      disambiguateClusterOrigin(cluster, anchorIds: anchorIds, witnessYears: witnessYears);
+  if (cluster.members.isEmpty) {
+    return ClusterConsensusAlignment(
+      clusterId: cluster.id,
+      consensus: const [],
+      conservation: const [],
+      rows: const [],
+      origin: origin,
+    );
+  }
+
+  final ordered = cluster.members.toList()
+    ..sort((a, b) {
+      final ya = witnessYears[a.packId], yb = witnessYears[b.packId];
+      if (ya != null && yb != null && ya != yb) return ya.compareTo(yb);
+      if (ya != null && yb == null) return -1;
+      if (ya == null && yb != null) return 1;
+      final cmp = a.packId.compareTo(b.packId);
+      return cmp != 0 ? cmp : a.start.compareTo(b.start);
+    });
+
+  List<String> tokenize(String text) => text
+      .trim()
+      .split(RegExp(r'\s+'))
+      .where((w) => w.isNotEmpty)
+      .take(maxTokensPerWitness)
+      .toList();
+
+  final tokenSeqs = [for (final m in ordered) tokenize(m.text)];
+  final normSeqs = [
+    for (final seq in tokenSeqs) [for (final w in seq) spellingKey(w, '')],
+  ];
+
+  // Choose pivot: anchor/earliest witness if non-empty, else longest sequence.
+  var pivotIdx = 0;
+  if (origin != null) {
+    final idx = ordered.indexWhere((m) => m.packId == origin.packId && m.ref == origin.ref);
+    if (idx >= 0 && tokenSeqs[idx].isNotEmpty) pivotIdx = idx;
+  }
+  if (tokenSeqs[pivotIdx].isEmpty) {
+    for (var i = 0; i < tokenSeqs.length; i++) {
+      if (tokenSeqs[i].length > tokenSeqs[pivotIdx].length) pivotIdx = i;
+    }
+  }
+  final pivot = tokenSeqs[pivotIdx];
+  final pivotNorm = normSeqs[pivotIdx];
+  final pLen = pivot.length;
+
+  // Align each witness to pivot via Needleman-Wunsch, collecting insertions
+  // before each pivot slot 0..pLen (slot pLen = trailing insertions).
+  final witnessIns = <List<List<String>>>[];
+  final witnessMatch = <List<String>>[];
+  final maxInsBefore = List<int>.filled(pLen + 1, 0);
+
+  for (var wIdx = 0; wIdx < tokenSeqs.length; wIdx++) {
+    final seq = tokenSeqs[wIdx];
+    final seqNorm = normSeqs[wIdx];
+    final ins = List.generate(pLen + 1, (_) => <String>[]);
+    final matched = List<String>.filled(pLen, '');
+
+    if (wIdx == pivotIdx) {
+      for (var i = 0; i < pLen; i++) {
+        matched[i] = pivot[i];
+      }
+    } else {
+      final m = pLen, n = seq.length;
+      const gap = -2;
+      final dp = List.generate(m + 1, (_) => List<int>.filled(n + 1, 0));
+      for (var i = 1; i <= m; i++) {
+        dp[i][0] = i * gap;
+      }
+      for (var j = 1; j <= n; j++) {
+        dp[0][j] = j * gap;
+      }
+      for (var i = 1; i <= m; i++) {
+        for (var j = 1; j <= n; j++) {
+          final sub = pivot[i - 1] == seq[j - 1]
+              ? 3
+              : (pivotNorm[i - 1].isNotEmpty && pivotNorm[i - 1] == seqNorm[j - 1])
+              ? 2
+              : -1;
+          dp[i][j] = math.max(
+            dp[i - 1][j - 1] + sub,
+            math.max(dp[i - 1][j] + gap, dp[i][j - 1] + gap),
+          );
+        }
+      }
+      var i = m, j = n;
+      while (i > 0 || j > 0) {
+        if (i > 0 && j > 0) {
+          final sub = pivot[i - 1] == seq[j - 1]
+              ? 3
+              : (pivotNorm[i - 1].isNotEmpty && pivotNorm[i - 1] == seqNorm[j - 1])
+              ? 2
+              : -1;
+          if (dp[i][j] == dp[i - 1][j - 1] + sub) {
+            matched[i - 1] = seq[j - 1];
+            i--;
+            j--;
+            continue;
+          }
+        }
+        if (i > 0 && dp[i][j] == dp[i - 1][j] + gap) {
+          matched[i - 1] = '';
+          i--;
+        } else {
+          ins[i].add(seq[j - 1]);
+          j--;
+        }
+      }
+      for (var k = 0; k <= pLen; k++) {
+        if (ins[k].length > 1) {
+          ins[k] = ins[k].reversed.toList();
+        }
+        if (ins[k].length > maxInsBefore[k]) maxInsBefore[k] = ins[k].length;
+      }
+    }
+    witnessIns.add(ins);
+    witnessMatch.add(matched);
+  }
+
+  // Project all witnesses onto the unified MSA grid.
+  final rows = <ClusterAlignmentRow>[];
+  for (var wIdx = 0; wIdx < ordered.length; wIdx++) {
+    final cells = <String>[];
+    final ins = witnessIns[wIdx];
+    final matched = witnessMatch[wIdx];
+    for (var k = 0; k <= pLen; k++) {
+      final slot = ins[k];
+      for (var g = 0; g < maxInsBefore[k]; g++) {
+        cells.add(g < slot.length ? slot[g] : '');
+      }
+      if (k < pLen) cells.add(matched[k]);
+    }
+    rows.add(
+      ClusterAlignmentRow(
+        packId: ordered[wIdx].packId,
+        ref: ordered[wIdx].ref,
+        year: witnessYears[ordered[wIdx].packId],
+        cells: cells,
+      ),
+    );
+  }
+
+  final colCount = rows.isEmpty ? 0 : rows.first.cells.length;
+  final consensus = <String>[];
+  final conservation = <double>[];
+  for (var c = 0; c < colCount; c++) {
+    final keyCounts = <String, int>{};
+    final surfaceByKey = <String, Map<String, int>>{};
+    for (final r in rows) {
+      final tok = r.cells[c];
+      if (tok.isEmpty) continue;
+      final k = spellingKey(tok, '');
+      final norm = k.isEmpty ? tok.toLowerCase() : k;
+      keyCounts[norm] = (keyCounts[norm] ?? 0) + 1;
+      final sMap = surfaceByKey.putIfAbsent(norm, () => {});
+      sMap[tok] = (sMap[tok] ?? 0) + 1;
+    }
+    if (keyCounts.isEmpty) {
+      consensus.add('');
+      conservation.add(0.0);
+      continue;
+    }
+    var bestKey = '';
+    var bestCount = -1;
+    for (final e in keyCounts.entries) {
+      if (e.value > bestCount) {
+        bestCount = e.value;
+        bestKey = e.key;
+      }
+    }
+    var bestSurface = '';
+    var bestSurfaceCount = -1;
+    for (final e in surfaceByKey[bestKey]!.entries) {
+      if (e.value > bestSurfaceCount) {
+        bestSurfaceCount = e.value;
+        bestSurface = e.key;
+      }
+    }
+    consensus.add(bestSurface);
+    conservation.add(bestCount / rows.length);
+  }
+
+  return ClusterConsensusAlignment(
+    clusterId: cluster.id,
+    consensus: consensus,
+    conservation: conservation,
+    rows: rows,
+    origin: origin,
+  );
 }
 
 /// Exports [matches] as RFC-4180 CSV suitable for spreadsheet or Gephi/R import (DH-18 / DH-33).

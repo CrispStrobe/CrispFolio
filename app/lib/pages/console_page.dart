@@ -3,7 +3,13 @@ import 'dart:convert';
 
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
-import 'package:folio_tools/folio_tools.dart' show FolioScriptSession, ScriptStepResult;
+import 'package:folio_tools/folio_tools.dart'
+    show
+        FolioScriptSession,
+        ScriptStepResult,
+        folioVersion,
+        generatePythonBridgeModule,
+        generateRBridgeModule;
 import 'package:material_ui/material_ui.dart';
 
 import '../data/shelf.dart';
@@ -11,11 +17,12 @@ import '../parts/common.dart';
 import '../parts/status_bar.dart';
 import 'reader_page.dart';
 
-/// Interactive CrispFolio Workbench Scripting Console & Pipeline Notebook (DH-37).
+/// Interactive CrispFolio Workbench Scripting Console & Pipeline Notebook (DH-37, DH-43).
 ///
 /// Runs the exact same pure-Dart [FolioScriptSession] DSL as `folio run` and
 /// `folio shell`, with persistent `$variables`, pipe operators, quick recipe
-/// chips, reproducible script export, and clickable jump-to-reader links.
+/// chips, reproducible script export, Zenodo-ready Methods Appendix export,
+/// and clickable jump-to-reader links.
 class ConsolePage extends StatefulWidget {
   const ConsolePage({super.key, this.pack, this.initialScript, this.autoRun = false});
 
@@ -87,6 +94,7 @@ class _ConsolePageState extends State<ConsolePage> {
         '\$r = reuse all mode=hybrid feature=char unattributed=yes limit=20\n\$r | count by=tier',
       ),
       ('Word Sketch', 'sketch $id $sampleWord limit=10'),
+      ('Methods Appendix', 'methods-appendix $id format=markdown'),
       ('Help', 'help'),
     ];
   }
@@ -103,6 +111,58 @@ class _ConsolePageState extends State<ConsolePage> {
     shelf.notices.say('Copied reproducible .folio script');
   }
 
+  Future<void> _openMethodsAppendix(Shelf shelf) async {
+    final packs = <Pack>[];
+    if (widget.pack != null) {
+      packs.add(widget.pack!);
+    } else {
+      for (final info in shelf.packs.take(25)) {
+        try {
+          packs.add(await shelf.open(info.id));
+        } catch (_) {
+          // Skip unreadable packs gracefully.
+        }
+      }
+    }
+    final session = _session;
+    final scriptLines = [
+      if (session != null)
+        for (final h in session.history)
+          if (h.ok) h.source,
+      if ((session == null || session.history.isEmpty) && _input.text.trim().isNotEmpty)
+        _input.text.trim(),
+    ];
+    final tables = <String, String>{};
+    if (session != null) {
+      for (var i = 0; i < session.history.length; i++) {
+        final h = session.history[i];
+        if (h.ok && (h.text.contains(',') || h.text.contains('\t')) && h.text.contains('\n')) {
+          tables['step_${i + 1}_${h.commandName}.csv'] = h.text;
+        }
+      }
+    }
+    final appendix = buildMethodsAppendix(
+      title: widget.pack != null
+          ? 'Methods Appendix: ${widget.pack!.info.title}'
+          : 'CrispFolio Reproducible Methods Appendix',
+      packs: packs,
+      folioVersion: folioVersion,
+      script: scriptLines.join('\n'),
+      tables: tables,
+    );
+    if (!mounted) return;
+    await showDialog<void>(
+      context: context,
+      builder: (ctx) => _MethodsAppendixDialog(
+        appendix: appendix,
+        onCopy: (label, content) {
+          unawaited(Clipboard.setData(ClipboardData(text: content)));
+          shelf.notices.say('Copied $label');
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final shelf = ShelfScope.of(context);
@@ -116,6 +176,12 @@ class _ConsolePageState extends State<ConsolePage> {
       appBar: AppBar(
         title: const Text('Workbench console', overflow: TextOverflow.ellipsis),
         actions: [
+          IconButton(
+            key: const ValueKey('methods-appendix-button'),
+            tooltip: 'Zenodo Methods Appendix & R/Python bridge',
+            icon: const Icon(Icons.inventory_2_outlined),
+            onPressed: () => unawaited(_openMethodsAppendix(shelf)),
+          ),
           if (history.isNotEmpty)
             IconButton(
               tooltip: 'Copy reproducible .folio script',
@@ -331,6 +397,101 @@ class _ConsolePageState extends State<ConsolePage> {
           ),
         ),
       ),
+    );
+  }
+}
+
+class _MethodsAppendixDialog extends StatelessWidget {
+  const _MethodsAppendixDialog({required this.appendix, required this.onCopy});
+
+  final MethodsAppendix appendix;
+  final void Function(String label, String content) onCopy;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final bundle = appendix.toBundleFiles();
+    return AlertDialog(
+      title: Text(appendix.title, overflow: TextOverflow.ellipsis),
+      content: SizedBox(
+        width: 560,
+        child: SingleChildScrollView(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Text(
+                'Zenodo-ready reproducibility bundle · ${appendix.packs.length} texts · '
+                '${bundle.length} files · licences: ${appendix.licences.isEmpty ? 'none' : appendix.licences.join(', ')}',
+                style: theme.textTheme.bodySmall,
+              ),
+              if (appendix.provisionalOcrShare > 0) ...[
+                const SizedBox(height: 8),
+                Container(
+                  padding: const EdgeInsets.all(8),
+                  decoration: BoxDecoration(
+                    color: colors.errorContainer.withValues(alpha: 0.45),
+                    borderRadius: const BorderRadius.all(Radius.circular(6)),
+                  ),
+                  child: Text(
+                    'OCR sensitivity notice: ${(appendix.provisionalOcrShare * 100).round()}% of included '
+                    'packs carry provisional OCR provenance.',
+                    style: theme.textTheme.bodySmall?.copyWith(color: colors.onErrorContainer),
+                  ),
+                ),
+              ],
+              const SizedBox(height: 10),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  FilledButton.tonalIcon(
+                    icon: const Icon(Icons.description_outlined, size: 16),
+                    label: const Text('Copy Markdown'),
+                    onPressed: () => onCopy('METHODS_APPENDIX.md', appendix.toMarkdown()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.format_quote, size: 16),
+                    label: const Text('Copy CITATION.cff'),
+                    onPressed: () => onCopy('CITATION.cff', appendix.toCitationCff()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.data_object, size: 16),
+                    label: const Text('Copy Manifest JSON'),
+                    onPressed: () => onCopy('manifest.json', appendix.toManifestJson()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.analytics_outlined, size: 16),
+                    label: const Text('Copy R bridge'),
+                    onPressed: () => onCopy('folio_bridge.R', generateRBridgeModule()),
+                  ),
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.code, size: 16),
+                    label: const Text('Copy Python bridge'),
+                    onPressed: () => onCopy('folio_bridge.py', generatePythonBridgeModule()),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 12),
+              Container(
+                padding: const EdgeInsets.all(10),
+                decoration: BoxDecoration(
+                  color: colors.surfaceContainerHighest.withValues(alpha: 0.4),
+                  borderRadius: const BorderRadius.all(Radius.circular(8)),
+                ),
+                child: SelectableText(
+                  appendix.toMarkdown(),
+                  style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.of(context).pop(), child: const Text('Close')),
+      ],
     );
   }
 }

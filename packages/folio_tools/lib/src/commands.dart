@@ -33,6 +33,7 @@ import 'compact_lexical_assets.dart';
 import 'corpus_doc.dart';
 import 'corrections.dart';
 import 'crisp_nlp.dart' show editionWordSpans;
+import 'data_bridge.dart';
 import 'lemmas.dart';
 import 'meanings.dart';
 import 'library.dart';
@@ -53,6 +54,7 @@ import 'parallel_navigation.dart' show hasBibleNotes, judaicaVerse;
 import 'parallels.dart';
 import 'services.dart';
 import 'translation.dart';
+import 'version.dart';
 import 'whole_texts.dart';
 
 part 'commands/inspect.dart';
@@ -74,6 +76,7 @@ part 'commands/study_commands.dart';
 part 'commands/learning_commands.dart';
 part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
+part 'commands/bridge_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -205,6 +208,7 @@ final List<Command> commands = [
   ..._learningCommands,
   ..._dhCommands,
   ..._graphCommands,
+  ..._bridgeCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();

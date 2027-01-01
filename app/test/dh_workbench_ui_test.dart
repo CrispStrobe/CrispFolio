@@ -737,4 +737,51 @@ void main() {
     expect(find.text('Recorded'), findsWidgets);
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets('DH-42: ReusePage Clusters tab renders Density toggle and Consensus MSA table', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('msa-a', 'Vulgate', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+      _richLatinPack('msa-b', 'Augustine', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum', 'et', 'terram']),
+      ]),
+    ]);
+    final pack = await shelf.open('msa-a');
+    await _pumpPage(tester, shelf, ReusePage(pack: pack));
+
+    await tester.tap(find.widgetWithText(ChoiceChip, 'Clusters (1)'));
+    await tester.pumpAndSettle();
+    expect(find.widgetWithText(FilterChip, 'Density clusters'), findsOneWidget);
+    expect(find.textContaining('density 100%'), findsOneWidget);
+
+    await tester.tap(find.text('Consensus MSA'));
+    await tester.pumpAndSettle();
+    expect(find.text('Copy MSA Markdown'), findsOneWidget);
+    expect(find.textContaining('mean conservation'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('DH-43: ConsolePage opens Zenodo Methods Appendix & R/Python bridge dialog', (
+    tester,
+  ) async {
+    final shelf = await shelfWith([
+      _richLatinPack('ma-a', 'Appendix Latin', const [
+        ('1.1', ['in', 'principio', 'creavit', 'deus', 'caelum']),
+      ]),
+    ]);
+    final pack = await shelf.open('ma-a');
+    await _pumpPage(tester, shelf, ConsolePage(pack: pack, initialScript: 'texts', autoRun: true));
+
+    await tester.tap(find.byKey(const ValueKey('methods-appendix-button')));
+    await tester.pumpAndSettle();
+    expect(find.text('Copy Markdown'), findsOneWidget);
+    expect(find.text('Copy CITATION.cff'), findsOneWidget);
+    expect(find.text('Copy Manifest JSON'), findsOneWidget);
+    expect(find.text('Copy R bridge'), findsOneWidget);
+    expect(find.text('Copy Python bridge'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

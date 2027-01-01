@@ -34,6 +34,7 @@ class _ReusePageState extends State<ReusePage> {
   bool _unattributedOnly = false;
   ReuseMode _mode = ReuseMode.hybrid;
   ReuseFeature _feature = ReuseFeature.auto;
+  ReuseClusterMode _clusterMode = ReuseClusterMode.density;
   int _minTokens = 4;
   bool _showClusters = false;
   bool _working = false;
@@ -49,6 +50,7 @@ class _ReusePageState extends State<ReusePage> {
   final Set<String> _recorded = {};
   final Map<String, ReuseVerdict> _triage = {};
   final Set<String> _expandedDiffs = {};
+  final Set<int> _expandedConsensus = {};
 
   String _matchKey(ReuseMatch m) =>
       '${m.sourceId}:${m.sourceStart}-${m.sourceEnd}->${m.targetId}:${m.targetStart}-${m.targetEnd}';
@@ -263,7 +265,7 @@ class _ReusePageState extends State<ReusePage> {
       matches.sort((a, b) => b.score.compareTo(a.score));
       matches = matches.take(recipe.maxResults).toList();
 
-      final clusters = clusterReuses(matches);
+      final clusters = clusterReuses(matches, mode: _clusterMode, anchorIds: _commonSourceIds);
       final graph = buildCitationGraph(packs, reuseMatches: matches);
       if (!mounted) return;
       setState(() {
@@ -550,6 +552,27 @@ class _ReusePageState extends State<ReusePage> {
                         selected: _showClusters,
                         onSelected: (_) => setState(() => _showClusters = true),
                       ),
+                      if (_showClusters)
+                        FilterChip(
+                          label: Text(
+                            _clusterMode == ReuseClusterMode.density
+                                ? 'Density clusters'
+                                : 'Single-link clusters',
+                          ),
+                          selected: _clusterMode == ReuseClusterMode.density,
+                          onSelected: (on) {
+                            setState(() {
+                              _clusterMode = on
+                                  ? ReuseClusterMode.density
+                                  : ReuseClusterMode.singleLinkage;
+                              _clusters = clusterReuses(
+                                _matches,
+                                mode: _clusterMode,
+                                anchorIds: _commonSourceIds,
+                              );
+                            });
+                          },
+                        ),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -685,10 +708,50 @@ class _ReusePageState extends State<ReusePage> {
                                     'Cluster #${c.id} · ${c.members.length} passages (${c.edges.length} links)',
                                     style: theme.textTheme.titleSmall,
                                   ),
+                                  _Badge(
+                                    label: 'density ${(c.density * 100).round()}%',
+                                    color: colors.primary,
+                                  ),
+                                  if (c.origin case final o?)
+                                    _Badge(
+                                      label: 'origin: ${_titleFor(o.packId)} (${o.kind.name})',
+                                      color: colors.secondary,
+                                    ),
                                   if (c.commonSource case final cs?)
                                     _Badge(label: 'shared: $cs', color: colors.tertiary),
+                                  TextButton.icon(
+                                    icon: Icon(
+                                      _expandedConsensus.contains(c.id)
+                                          ? Icons.table_rows
+                                          : Icons.view_column_outlined,
+                                      size: 16,
+                                    ),
+                                    label: Text(
+                                      _expandedConsensus.contains(c.id)
+                                          ? 'Hide consensus'
+                                          : 'Consensus MSA',
+                                    ),
+                                    onPressed: () => setState(() {
+                                      if (!_expandedConsensus.remove(c.id)) {
+                                        _expandedConsensus.add(c.id);
+                                      }
+                                    }),
+                                  ),
                                 ],
                               ),
+                              if (_expandedConsensus.contains(c.id)) ...[
+                                const SizedBox(height: 8),
+                                _ClusterConsensusTable(
+                                  alignment: alignReuseCluster(c, anchorIds: _commonSourceIds),
+                                  titleFor: _titleFor,
+                                  onCopyMarkdown: (md) {
+                                    unawaited(Clipboard.setData(ClipboardData(text: md)));
+                                    shelf.notices.say(
+                                      'Copied cluster #${c.id} consensus alignment',
+                                    );
+                                  },
+                                ),
+                              ],
                               const SizedBox(height: 8),
                               for (final (idx, mem) in c.members.indexed) ...[
                                 if (idx > 0) const Divider(height: 12),
@@ -889,6 +952,111 @@ class _ReuseDiffStrip extends StatelessWidget {
                 );
               },
             ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ClusterConsensusTable extends StatelessWidget {
+  const _ClusterConsensusTable({
+    required this.alignment,
+    required this.titleFor,
+    required this.onCopyMarkdown,
+  });
+
+  final ClusterConsensusAlignment alignment;
+  final String Function(String packId) titleFor;
+  final ValueChanged<String> onCopyMarkdown;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final colors = theme.colorScheme;
+    final colCount = alignment.consensus.length.clamp(0, 24);
+    if (colCount == 0) return const SizedBox.shrink();
+    return Container(
+      padding: const EdgeInsets.all(10),
+      decoration: BoxDecoration(
+        color: colors.surfaceContainerHighest.withValues(alpha: 0.45),
+        borderRadius: const BorderRadius.all(Radius.circular(8)),
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            alignment: WrapAlignment.spaceBetween,
+            crossAxisAlignment: WrapCrossAlignment.center,
+            children: [
+              Text(
+                'Consensus alignment · ${(alignment.meanConservation * 100).round()}% mean conservation'
+                '${alignment.consensus.length > colCount ? ' (first $colCount/${alignment.consensus.length} cols)' : ''}',
+                style: theme.textTheme.labelMedium,
+              ),
+              OutlinedButton.icon(
+                icon: const Icon(Icons.copy, size: 14),
+                label: const Text('Copy MSA Markdown'),
+                onPressed: () => onCopyMarkdown(alignment.toMarkdown()),
+              ),
+            ],
+          ),
+          const SizedBox(height: 6),
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            child: DataTable(
+              columnSpacing: 10,
+              horizontalMargin: 6,
+              headingRowHeight: 32,
+              dataRowMinHeight: 28,
+              dataRowMaxHeight: 34,
+              columns: [
+                const DataColumn(label: Text('Witness')),
+                for (var c = 0; c < colCount; c++)
+                  DataColumn(
+                    label: Text(
+                      alignment.consensus[c].isEmpty ? '—' : alignment.consensus[c],
+                      style: TextStyle(
+                        fontWeight: FontWeight.bold,
+                        color: alignment.conservation[c] >= 0.8 ? colors.primary : colors.tertiary,
+                      ),
+                    ),
+                  ),
+              ],
+              rows: [
+                for (final row in alignment.rows)
+                  DataRow(
+                    cells: [
+                      DataCell(
+                        Text(
+                          '${titleFor(row.packId)} ${row.ref}${row.year != null ? ' (${row.year})' : ''}',
+                          style: theme.textTheme.labelSmall,
+                        ),
+                      ),
+                      for (var c = 0; c < colCount; c++)
+                        DataCell(
+                          Text(
+                            row.cells[c].isEmpty ? '—' : row.cells[c],
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: row.cells[c].isEmpty
+                                  ? colors.error
+                                  : fold(row.cells[c], '') == fold(alignment.consensus[c], '')
+                                  ? null
+                                  : colors.tertiary,
+                              fontWeight:
+                                  row.cells[c].isNotEmpty &&
+                                      fold(row.cells[c], '') != fold(alignment.consensus[c], '')
+                                  ? FontWeight.w600
+                                  : null,
+                            ),
+                          ),
+                        ),
+                    ],
+                  ),
+              ],
+            ),
+          ),
         ],
       ),
     );
