@@ -259,6 +259,20 @@ class ReuseMatch {
   /// Optional shared canonical source explanation (e.g. `"vulgata GEN.1.1"`).
   final String? commonSource;
 
+  /// Scores can tie, especially for exact quotations. Apply the same ordering
+  /// when truncating one target or the full result across several targets.
+  static int byScore(ReuseMatch a, ReuseMatch b) {
+    var order = b.score.compareTo(a.score);
+    if (order == 0) order = a.targetId.compareTo(b.targetId);
+    if (order == 0) order = a.targetStart.compareTo(b.targetStart);
+    if (order == 0) order = a.targetEnd.compareTo(b.targetEnd);
+    if (order == 0) order = a.sourceId.compareTo(b.sourceId);
+    if (order == 0) order = a.sourceStart.compareTo(b.sourceStart);
+    if (order == 0) order = a.sourceEnd.compareTo(b.sourceEnd);
+    if (order == 0) order = a.tier.compareTo(b.tier);
+    return order;
+  }
+
   ReuseMatch copyWith({
     double? score,
     double? significance,
@@ -612,8 +626,9 @@ class ReuseIndex {
 
   int get indexedShingles => _postings.length;
 
-  /// Scans [target] against all indexed [packs] using [recipe].
-  List<ReuseMatch> scan(Pack target, {bool excludeSelf = true}) {
+  /// Scans [target] against all indexed [packs] using [recipe]. Applies [accept]
+  /// before removing overlaps and taking the requested number of matches.
+  List<ReuseMatch> scan(Pack target, {bool excludeSelf = true, bool Function(ReuseMatch)? accept}) {
     final results = <ReuseMatch>[];
     final runVerbatim =
         recipe.mode == ReuseMode.verbatim ||
@@ -627,8 +642,9 @@ class ReuseIndex {
       results.addAll(_scanShingles(target, excludeSelf: excludeSelf));
     }
     if (runAllusion) {
-      results.addAll(_scanAllusions(target, excludeSelf: excludeSelf));
+      results.addAll(_scanAllusions(target, excludeSelf: excludeSelf, deferLimit: accept != null));
     }
+    if (accept != null) results.retainWhere(accept);
     var deduped = _deduplicate(results);
     if (recipe.unattributedOnly) {
       deduped = [
@@ -639,7 +655,7 @@ class ReuseIndex {
     if (recipe.commonSourceIds.isNotEmpty) {
       deduped = annotateCommonSources(deduped, recipe.commonSourceIds.toSet());
     }
-    deduped.sort((a, b) => b.score.compareTo(a.score));
+    deduped.sort(ReuseMatch.byScore);
     return deduped.take(recipe.maxResults).toList();
   }
 
@@ -663,7 +679,7 @@ class ReuseIndex {
     if (recipe.commonSourceIds.isNotEmpty) {
       deduped = annotateCommonSources(deduped, recipe.commonSourceIds.toSet());
     }
-    deduped.sort((a, b) => b.score.compareTo(a.score));
+    deduped.sort(ReuseMatch.byScore);
     return deduped.take(recipe.maxResults).toList();
   }
 
@@ -778,7 +794,11 @@ class ReuseIndex {
     return matches;
   }
 
-  List<ReuseMatch> _scanAllusions(Pack target, {required bool excludeSelf}) {
+  List<ReuseMatch> _scanAllusions(
+    Pack target, {
+    required bool excludeSelf,
+    required bool deferLimit,
+  }) {
     final mode = switch (recipe.feature) {
       ReuseFeature.surface => ParallelMode.exact,
       ReuseFeature.spelling || ReuseFeature.char => ParallelMode.spelling,
@@ -791,7 +811,8 @@ class ReuseIndex {
       if (excludeSelf && source.info.id == target.info.id) continue;
       final finder = ParallelFinder(target, source, mode: mode);
       for (final _ in finder.run()) {}
-      for (final p in finder.found.take(recipe.maxResults)) {
+      final hits = deferLimit ? finder.found : finder.found.take(recipe.maxResults);
+      for (final p in hits) {
         final len = math.max(p.end - p.start, p.otherEnd - p.otherStart);
         final identity = len == 0 ? 0.0 : (p.shared.length / len).clamp(0.0, 1.0);
         final attributed = isSpanAttributed(p.start, p.end, targetAttributed);
@@ -884,6 +905,10 @@ class ReuseIndex {
     ];
   }
 
+  // Split the FNV multiplier 0x01000193 to keep each intermediate exact
+  // when compiled to JavaScript. Native and web must select the same seeds.
+  static int _hashStep(int h) => ((h << 24) + h * 0x193) & 0x7fffffff;
+
   /// Schleimer–Wilkerson–Aiken winnowing over token n-gram FNV-1a hashes.
   static List<({int hash, int pos})> _winnowShingles(List<String> tokens, int k, int w) {
     if (tokens.length < k || k <= 0) return const [];
@@ -898,11 +923,9 @@ class ReuseIndex {
           break;
         }
         for (var c = 0; c < s.length; c++) {
-          h ^= s.codeUnitAt(c);
-          h = (h * 0x01000193) & 0x7fffffff;
+          h = _hashStep(h ^ s.codeUnitAt(c));
         }
-        h ^= 0x1f;
-        h = (h * 0x01000193) & 0x7fffffff;
+        h = _hashStep(h ^ 0x1f);
       }
       hashes.add(empty ? -1 : h);
     }
@@ -936,8 +959,7 @@ class ReuseIndex {
       for (var j = 0; j < k; j++) {
         final cu = chars[i + j];
         if (cu != 0x20) nonSpace++;
-        h ^= cu;
-        h = (h * 0x01000193) & 0x7fffffff;
+        h = _hashStep(h ^ cu);
       }
       hashes[i] = nonSpace >= 3 ? h : -1;
     }
@@ -984,7 +1006,7 @@ class ReuseIndex {
   }
 
   static List<ReuseMatch> _deduplicate(List<ReuseMatch> raw) {
-    final sorted = [...raw]..sort((a, b) => b.score.compareTo(a.score));
+    final sorted = [...raw]..sort(ReuseMatch.byScore);
     final kept = <ReuseMatch>[];
     for (final m in sorted) {
       final overlaps = kept.any(
@@ -1347,7 +1369,7 @@ List<ReuseMatch> semanticParaphrasePieceMatches(
     }
   }
 
-  out.sort((a, b) => b.score.compareTo(a.score));
+  out.sort(ReuseMatch.byScore);
   return ReuseIndex._deduplicate(out).take(limit).toList();
 }
 

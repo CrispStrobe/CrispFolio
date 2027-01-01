@@ -2,6 +2,8 @@
 
 CrispFolio combines four digital-humanities workflows in one offline tool — **corpus search & statistics**, **text reuse & citation networks**, **Universal Dependencies treebanking**, and **multi-witness collation, stemmatology & critical publishing** — with identical results in the **Reader App**, the **CLI (`folio`)**, the **Workbench Console (`folio run` / `folio shell`)**, and **MCP (`folio mcp`)**.
 
+See [Reproducible corpus studies](RESEARCH.md) for shared GUI and CLI recipes, layer coverage, statistical export and directed reuse review.
+
 ---
 
 ## 1. TEI Structural Search, CQP Queries & Tag Aggregation

@@ -1,0 +1,358 @@
+# Reproducible corpus studies
+
+Use **Statistics → Research recipes** to assemble an analysis, or supply its JSON to
+`folio research`. Both interfaces call the same read-only command. The editor accepts data
+and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
+process, install a model, edit an edition or promote a quotation.
+
+## Try a complete study
+
+The [target](research/target.conllu) and [reference](research/reference.conllu) contain four
+short Latin sentences written for this demonstration, with illustrative basic UD annotations.
+The [sample recipe](research/study.json) runs all the operations that need no models.
+
+From the repository root with the CLI installed, run
+
+```sh
+folio import conllu docs/research/target.conllu --id=lab-target --language=la \
+  --title="Demo target" --attribution="CrispFolio example" --licence=CC0-1.0
+folio import conllu docs/research/reference.conllu --id=lab-reference --language=la \
+  --title="Demo reference" --attribution="CrispFolio example" --licence=CC0-1.0
+folio research --recipe=@docs/research/study.json > run.json
+folio research --recipe=@docs/research/study.json --table=pos > pos.csv
+folio research --recipe=@docs/research/study.json --format=methods > methods.txt
+folio research --recipe=@docs/research/study.json --format=recipe > pinned.json
+```
+
+In the GUI import the same two files as CoNLL-U with language Latin. Open Statistics for the
+target, select **Research recipes**, then **Open JSON** and choose the sample recipe.
+If the app assigned different IDs, set `text` and `reference` to the installed IDs before running.
+You can find the target ID in its initial recipe and reference IDs in the **Text reuse**
+reference picker. Press **Run recipe** and use **Table** to switch results.
+
+| Question | Table | What to check |
+| --- | --- | --- |
+| Which recorded verb forms are passive? | `voice` | One passive and one active in A. One active in B. |
+| Where is a passive followed immediately by the preposition *a*? | `kwic` | A.1, *Amatur a*. Inspect the context. |
+| How frequent is passive voice compared with the reference? | `keyness` | 1 of 3 versus 0 of 3 recorded voice values. These tiny totals only demonstrate the calculation. |
+| Which wording recurs across the two texts? | `reuse` | A.1 and R.1 share *puer qui historias narrat*. Both files lack citation markup, so the target evidence reads `unknown`. |
+
+Open the target and possible source in the reader. Choose **shared source** as an exercise,
+add a note, then save the run. Opening that run in the editor loads its recipe and decisions.
+A rerun joins each decision back to the same pair of spans. A decision is a human judgment.
+In this example we constructed the overlap ourselves.
+
+Try a second route through the same evidence. In `keyness`, select the count of **1**
+next to **Pass**. The Console runs a pinned concordance for `[morph="Voice=Pass"]`
+in the target. Select the passage link for A.1 to read the sentence. The same shortcut
+on a reference count uses the reference editions and their filters. These links cover
+nonzero whole-text counts for simple POS, XPOS, dependency and UD attribute values.
+Edit the generated command to change the 100-hit preview limit. In tables grouped by
+passage, select the reference to read the passage directly.
+
+## Take a table into the Workbench Console
+
+Select **Open in Console** under Results. Review the generated command, then run it.
+It contains the resolved recipe, including pack checksums and review notes. It reruns
+the whole study, selecting one table for the pipeline. Append `| sort count desc | take 5`
+to the `pos` command or `| count by=status` to the `reuse` command. Reuse rows link to
+both readings. Check the command for private notes before sharing a script.
+
+The same language works in `folio shell` and `folio run`. For example, after importing
+the two packs above, try this short script in the Console or shell.
+
+```text
+$pos = research --recipe='{"version":1,"text":"lab-target","steps":[{"op":"features","layer":"pos"}]}' --table=features
+$pos | sort count desc | take 5
+```
+
+The GUI's generated command also pins inputs. The example uses installed IDs for brevity.
+Use `@file` from the regular CLI for large recipes. For sparse Matrix Market output,
+document variables, TF-IDF and model templates, see `folio matrix`. The `features` table
+and scripts below add coverage-aware counts and rates at passage granularity.
+
+## A practical workflow
+
+1. **Prepare the texts.** Import raw or annotated files, or choose installed packs. Use
+   [UD CoNLL-U](https://universaldependencies.org/format.html) to bring in lemmas, POS, features
+   and basic dependencies from a treebank. CrispFolio uses basic integer token rows. Keep
+   original files if you need multiword-token ranges, empty nodes or enhanced graphs.
+2. **Check coverage.** Look for absent or sparse layers before querying them. A present tag
+   can still be wrong. Inspect a sample of each edition and language against expert annotation.
+   Select comparable genres, periods and annotation conventions for the reference.
+3. **Explore and script.** Add a step using the form. Edit any parameters directly in the JSON.
+   Repeating an operation requires a distinct table ID. A query launched from Statistics can
+   prefill a concordance. Scope settings belong to individual steps, so check the JSON before
+   comparing tables. A change to the editor clears the previous output.
+4. **Inspect the evidence.** Look at individual concordance lines and the actual texts behind a
+   reuse score. Review candidates before drawing conclusions. A source may be a contemporary,
+   a later translation or one of several witnesses to an older tradition.
+5. **Keep the run and analyze the data.** Save a portable recipe for reuse on other corpora,
+   a full JSON run for reproducibility, a methods summary or a CSV for the selected table.
+   The GUI pages through ten rows at a time. CSV includes every returned row, including those
+   beyond the current page. Retrieval limits still apply. The exported text can contain
+   quotations and private notes. Review permissions before sharing and import CSV fields as
+   data in spreadsheets.
+
+### Optional offline neural annotation
+
+The CLI can pipe the current tokens to a local process. The optional
+[Stanza adapter](../tool/research_stanza.py) uses pretokenized input, treats each passage as a
+sentence and checks that every predicted word still lines up with its input. Use a
+sentence-segmented pack. Establish a separate environment with the chosen language model
+before going offline. A typical one-time setup for Latin is
+
+```sh
+python3 -m pip install stanza
+python3 -c "import stanza; stanza.download('la', processors='tokenize,pos,lemma,depparse')"
+```
+
+Keep the Stanza version, model packages and resource revision with the study. See the upstream
+[model instructions](https://stanfordnlp.github.io/stanza/download_models.html) and
+[pretokenized input documentation](https://stanfordnlp.github.io/stanza/tokenize.html).
+
+```sh
+# Produce a separate file for import into the GUI or CLI.
+python3 tool/research_stanza.py la docs/research/target.conllu > predicted.conllu
+
+# Alternatively update a working copy already in the CLI library.
+folio tag-external working-copy --backend=stanza --cmd="python3 tool/research_stanza.py la"
+```
+
+The second command **writes the working pack**. It runs outside recipes. The existing external
+bridge has a five-minute timeout. For large jobs, run the adapter on files and import the
+output. It rejects changed tokenization, multiword-token ranges, empty nodes and malformed
+basic trees. Enhanced dependencies and MISC remain as supplied and may need separate review.
+The Flutter app can import the result without access to Python. To check a model on
+held-out, independently annotated text, import the predictions and gold data as separate
+editions with matching tokenization and run `folio eval-ud --predicted=pred --gold=gold`.
+Report token mismatches alongside the accuracy and attachment scores. The four demo
+sentences only exercise the workflow.
+
+## Recipe reference
+
+```json
+{
+  "version": 1,
+  "text": "lab-target",
+  "reference": "lab-reference",
+  "steps": [
+    {"op": "coverage"},
+    {"op": "features", "id": "voices", "layer": "morph:Voice", "unit": "passage"},
+    {"op": "kwic", "query": "[pos=\"VERB\" & morph=\"Voice=Pass\"] [pos=\"ADP\" & lemma=\"a\"]"},
+    {"op": "reuse", "feature": "surface", "marking": "unmarked_or_unknown"}
+  ]
+}
+```
+
+`text` selects the target, and `reference` selects comparison texts or potential sources.
+Each accepts installed IDs separated by commas, `scope:NAME` or `all`. Target and reference
+must be disjoint. A single recipe has 1–32 steps in order. Each `op` supplies the default
+table ID. Override it with `id`, beginning with a letter and using letters, digits,
+underscores and hyphens. Unknown settings are errors. The MCP tool `corpus_research` takes
+a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named option.
+
+| Operation | Settings and result |
+| --- | --- |
+| `coverage` | Per-pack presence of surface, lemma, POS, XPOS, relation, morphology and heads. A root relation counts as an annotated head. |
+| `features` | Required `layer`. Use `unit` of `pack` (default), `part` (first reference component) or `passage`. Returns a complete long frequency table. |
+| `keyness` | Required `layer` and top-level `reference`. Pools counts on each side. Includes values found only in the reference. |
+| `richness` | Per-pack tokens, types, hapaxes, TTR and moving-average TTR. `window` defaults to 50 and shrinks for shorter texts. |
+| `kwic` | Required `query`. `window` 1–20, default 5. Sort by `document`, `node`, `left1` through `left3` or `right1` through `right3`. `limit` defaults to 0 for all hits. |
+| `collocations` | Required `query`. `window` 1–20, default 5. `min_freq` defaults to 2. Rank by `metric` of `logDice`, `mi`, `mi3`, `tScore` or `logLikelihood`. One count per distinct neighbor per matched window. |
+| `sketch` | Required `word`. Returns dependency partners or labeled positional neighbors per pack. `limit` defaults to 15 per relation. |
+| `ngrams` | `n` 2–6, default 3. `skip` 0–3, default 0. `min_freq` defaults to 2. Includes range and joint PMI. |
+| `reuse` | Directed lexical candidates from a reference. Options below. |
+| `semantic` | One target and one or more sources, using existing compatible meaning indexes. Options below. |
+
+`coverage`, `features`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
+`quote` or `-quote` and a `graph_node` selector for embedded graphs. KWIC retains spans
+overlapping the selection and shows surrounding context. `keyness` can separately set
+`reference_structure` and `reference_graph_node`. Unspecified sides use whole packs.
+The [query examples](DH_WORKBENCH.md) show conjunctions, alternatives, wildcards, and
+bounded repetition. This syntax supports a subset of CQP. A missing queried layer is an error.
+
+`features` and `keyness` take `surface` (literal text), `lemma`, `pos`, `xpos`, `relation`,
+`morph` (whole bundle) or `morph:Name` (case-sensitive attribute such as `morph:Case`).
+Multiple values in one attribute remain one category. The lexical operations
+`richness`, `collocations` and `ngrams` take `form` (default folded form) or `lemma` (indexed
+lemmas required). `collocations`, `ngrams`, `reuse` and `semantic` default to `limit` 100,
+with an allowed range of 1–10,000.
+
+### Denominators and modeling
+
+Each feature row includes total selected tokens, observed tokens, missing tokens and the
+coverage fraction. `per_10k` uses observed tokens. A voice comparison therefore estimates
+the distribution of **recorded voices**. Tokens without Voice can be grammatically inapplicable,
+unannotated or ambiguous. They do not automatically count as active. A unit containing tokens
+but no observed values has a null category and rate. A slice without selected tokens can
+have no passage rows.
+
+Signed G² uses the four cells of the value/other by target/reference table, without smoothing.
+A positive sign indicates a higher target proportion. The log ratio is base 2. If either hit
+count is zero, add 0.5 to all cells for the ratio alone. Both statistics are null if either
+side has no observations. Pooled scores are exploratory. Correlated observations, multiple
+comparisons and document imbalance require separate treatment.
+
+```sh
+python3 tool/research_matrix.py pos.csv > counts.csv
+Rscript tool/research_matrix.R --per-10k pos.csv > rates.csv
+```
+
+Each converter uses only its standard library. Feed it one complete `features` table.
+It keeps pack, unit, reference, layer and denominators, and names columns such as `pos=VERB`.
+An absent category gets zero within an observed unit. An unobserved unit gets `NA`.
+For very large vocabularies, keep the long CSV and use sparse tools instead of densifying it.
+
+```r
+source("tool/research_matrix.R")
+x <- research_matrix("pos.csv", per_10k = TRUE)
+tapply(x[["pos=VERB"]], x$pack, median, na.rm = TRUE)
+```
+
+```python
+import pandas as pd
+x = pd.read_csv("counts.csv", dtype={"pack": "string", "ref": "string"},
+                keep_default_na=False, na_values={})
+values = x.filter(regex=r"^pos=").replace("NA", float("nan")).astype(float)
+rates = values.div(x["observed"].replace(0, float("nan")), axis=0) * 10_000
+print(rates.groupby(x["pack"]).median())
+```
+
+For regression or diachronic analysis, join reviewed metadata by pack and reference. Model
+counts with an appropriate exposure term and account for repeated samples from the same
+work. The demonstration is too small to fit a meaningful model.
+
+## Directed reuse review
+
+Use `text` for the work in which you are looking for reuse. Use `reference` for one or more
+possible sources. These roles express a hypothesis. Check dates, intermediaries and independent
+witnesses before proposing direction. Include likely common sources as additional references.
+
+**Lexical search** uses `mode` of `verbatim` (winnowed token shingles and local alignment),
+`allusion` (rare shared vocabulary and proximity), or `hybrid` (default). For aligned
+passages, `feature` can be `surface`, `spelling`, `lemma`, `domain`, `char` or `auto` (indexed lemma
+when available, otherwise spelling). Explicit lemma or domain requests require that layer.
+The allusion engine uses automatic lexical features for `domain`. Automatic choices can
+differ between editions. Prefer a shared explicit setting when testing a hypothesis.
+
+| Setting | Default | Meaning |
+| --- | ---: | --- |
+| `shingle_size` | 3 | Tokens per seed |
+| `char_shingle_size` | 5 | Characters per seed for `char`, from 2 to 32 |
+| `band_width` | 48 | Half-band for aligning long windows, from 1 to 512 |
+| `gap_extend` | -1 | Score for extending a gap, from -10 to 0 |
+| `common_source_ids` | [] | Array of IDs also included in `reference`, used to flag competing sources |
+| `winnow_window` | 2 | Fingerprint selection window |
+| `max_shingle_freq` | 120 | Frequent-seed cutoff to reduce boilerplate |
+| `min_tokens` | 4 | Matched tokens in alignments or shared items in allusions |
+| `min_identity` | 0.55 | Minimum fraction matched under the chosen normalization and OCR tolerance for aligned candidates |
+| `ocr_tolerance` | 1 | Character edits tolerated in aligned words of at least four characters |
+
+Local alignment is order-sensitive. Heavy reordering and corruption can defeat seeding.
+The banded affine-gap alignment caps windows at 4,000 tokens per side. Inspect longer
+parallels in the reader. The cluster numbers describe groups of overlapping spans among
+the retained hits. `cluster_density` is the proportion of possible links present in the
+group. A weak link between groups can remain unclustered and is still available for
+review. Use the stable review key for joins across runs. Hybrid rank combines
+different scoring heuristics. Scores and OCR-tolerant identity are unsuitable as probabilities.
+`idf_distinctiveness` summarizes the inverse frequency of aligned wording. It is not a
+significance test. A `common_source` hint can come from overlap on just one side of the
+pair. Inspect all three passages before recording a shared source. `is_attributed` reports
+the engine's half-span rule for explicit citations when markup exists. The `marking`
+filter below uses any overlap and covers additional forms of evidence.
+
+**Semantic search** can compare languages. First prepare both editions with one model,
+using **Search by meaning** in the app or the commands below. Wait for preparation to
+finish and repeat the preparation command as needed. The recipe itself uses only stored
+directions. Use a model covering both languages.
+
+```sh
+folio prepare sblgnt --model=meaning
+folio prepare vulgata --model=meaning
+```
+
+```json
+{
+  "version": 1,
+  "text": "sblgnt",
+  "reference": "vulgata",
+  "steps": [
+    {"op": "semantic", "model": "meaning", "offset": 0, "count": 20,
+     "neighbors": 3, "min_cosine": 0.72, "limit": 50, "marking": "all"}
+  ]
+}
+```
+
+This example looks for parallels between known editions. It cannot determine which text
+borrowed from another. The target range uses zero-based passage positions, including short
+passages. `count` is capped at 1,000 per step. The meaning index skips passages with fewer
+than three tokens. Each edition needs at least two indexed pieces for centering. Each
+usable target direction queries source indexes by centered cosine. Only the best piece
+of each source passage is considered. The best `neighbors` (1–50) survive across all
+references per target passage. The markup filter precedes the final global `limit`.
+This is exact retrieval over prepared vectors and can be slow for large references.
+Tune thresholds on labeled examples in each language pair. Topic matches are common.
+
+**Evidence and decisions** are shared across both channels.
+
+- `marked` indicates recognized citation or quotation markup overlapping the target span.
+  Evidence includes TEI `cit`, `quote`, `q`, `bibl`, selected citation types of `ref` and
+  recorded quotation or fontes annotations. A marker can refer to a different source.
+- `unmarked` requires a target containing at least one recognized marker elsewhere and no
+  marker on this span. `unknown` indicates no recognized markers in the edition.
+  Use `unmarked_or_unknown` to examine both groups. The default `all` keeps every group.
+- Offsets are zero-based tokens in each pack. The end is exclusive. A reference identifies
+  the first passage of the match. Semantic candidates have null alignment length and identity.
+- Status begins as `candidate`. Choose `possible`, `supported`, `shared_source` or `rejected`
+  and record evidence in a note. CLI users can add an entry to the recipe's `reviews` object
+  under the returned `review_key`, for example `{"status":"possible","note":"Compare R.2"}`.
+  The editor updates matching pairs in all tables. Save before closing. A revised span or a
+  tighter filter may leave unmatched reviews, which the run lists separately.
+- To evaluate a retrieval setting, freeze independently annotated positives and hard
+  negatives, including the same topic without reuse and texts sharing a third source.
+  Compare recall at a fixed review budget, precision among reviewed hits, and span overlap.
+  Hold out whole works and report offsets, thresholds, language pair and OCR conditions.
+  Treat unreviewed examples as unknown.
+
+## Reproduction and limits
+
+`--format=recipe` resolves scopes to actual IDs, fills defaults and pins all pack bytes by
+SHA-256. A changed input causes replay to stop. Save the original before removing `pins`
+for a deliberately new study. A full run includes this recipe, input metadata, engine
+version, result tables and unmatched decisions. The methods export omits the quotation
+snippets and individual review notes. Preserve the exact build, model files and prepared
+directions separately. A pack checksum alone cannot identify external models.
+
+The recipe editor is designed for local studies. A run holds selected packs and results
+in memory. Try a small text or named scope first. Full library scans and very large
+tables can block interactive use. The tool does not provide distributed indexing,
+general-purpose shell execution, a full CQP grammar, or calibrated attribution decisions.
+
+### Design references
+
+- [Stata's Do-file Editor](https://www.stata.com/features/overview/do-file-editor/) and
+  [CQP](https://cwb.sourceforge.io/files/CQP_Tutorial/) illustrate repeatable analyses
+  and layered corpus queries.
+- [Sketch Engine](https://www.sketchengine.eu/documentation/cql-word-sketches/) connects
+  grammatical relations to concordances. [quanteda](https://quanteda.io/reference/dfm.html)
+  supports the document-by-feature representation used in statistical analysis.
+- [Passim](https://github.com/dasmiq/passim) and
+  [TextPAIR](https://artfl-project.uchicago.edu/text-pair) separate retrieval and alignment.
+  The candidate review here adds explicit target markup coverage and human decisions.
+
+## How to measure progress toward the reference tools
+
+| Research need | Existing path and what this work connects | Next acceptance test |
+| --- | --- | --- |
+| [Stanza](https://stanfordnlp.github.io/stanza/) and UD | Existing pack import, external tagger bridge, correction and exports. The adapter verifies token alignment, and each run records coverage. | Compare held-out text for each language, period and OCR condition. Publish lemma accuracy, UPOS accuracy, feature F1 and labeled attachment, including exclusions. |
+| [CQP](https://cwb.sourceforge.io/files/CQP_Tutorial/) and Sketch Engine | Indexed layers, token predicates, TEI selections, KWIC, dependency sketches and context links. | Run a shared fixture of regex, sentence boundaries, case agreement and dependency paths against a reference implementation. Report unsupported constructs separately from zero hits. |
+| AntConc and [quanteda](https://quanteda.io/reference/dfm.html) | Concordances, frequency tables, dispersion, n-grams, collocations, sparse matrices and external models. | Reconcile every count and denominator on one frozen corpus. Add date intervals and document-level uncertainty for multi-work comparisons. |
+| Passim and TextPAIR | Token seeding, local alignment, clustering, markup evidence, span IDs and paired reading. | Evaluate unseen works with OCR variants and shared-source controls. Publish candidate recall, inspected precision, median span overlap, peak memory and wall time. |
+| Cross-language search | Prepared multilingual vectors and a bounded target scan with separate cosine results. | Compare approximate retrieval against exact top-k on held-out language pairs before making it the default. Measure lost positives and false friends. |
+| Stata-style repeatability | The form writes the editable recipe. The CLI, GUI and MCP run it. A saved run pins input packs. | Round-trip every interactive filter into the same recipe. Reproduce tables, reviews and reader jumps from a clean installation. |
+
+The next step after opening the concordance or reviewing a pair would be to send selected
+passages back as a named subcorpus. A history of edits and a visible count of excluded
+passages would make each transition auditable. For long tasks, a cancellable background job
+with a reusable disk index should precede any claim about million-document performance.

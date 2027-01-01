@@ -69,6 +69,8 @@ export 'src/quote.dart';
 export 'src/quran.dart';
 export 'src/quran_witnesses.dart';
 export 'src/refs.dart';
+export 'src/research_features.dart';
+export 'src/research_reuse.dart';
 export 'src/rights.dart';
 export 'src/same_words.dart';
 export 'src/scansion.dart';
