@@ -336,7 +336,31 @@ void main() {
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(285));
+      expect(resolvedConcepts, greaterThanOrEqualTo(300));
     },
   );
+
+  test('SCH-10 exports reception links to TSV, GraphML, and Graphviz DOT', () {
+    final graph = ReceptionGraph();
+    final chain = graph.traceFrom('work:aristotle/de-anima', onlyReviewed: true);
+    expect(chain, isNotEmpty);
+
+    final tsv = exportReceptionTsv(chain);
+    expect(
+      tsv,
+      startsWith('id\tsource_work_id\tsource_language\trelation\tstatus\ttarget_work_id\t'),
+    );
+    expect(tsv, contains('work:aristotle/de-anima'));
+
+    final gml = exportReceptionGraphMl(chain);
+    expect(gml, startsWith('<?xml version="1.0" encoding="UTF-8"?>'));
+    expect(gml, contains('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">'));
+    expect(gml, contains('<node id="work:aristotle/de-anima">'));
+    expect(gml, contains('</graphml>'));
+
+    final dot = exportReceptionDot(chain);
+    expect(dot, startsWith('digraph reception_graph {'));
+    expect(dot, contains('"work:aristotle/de-anima" ->'));
+    expect(dot.trimRight(), endsWith('}'));
+  });
 }

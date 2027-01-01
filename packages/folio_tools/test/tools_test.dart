@@ -3221,6 +3221,24 @@ void main() {
     expect(bridge['languages'], containsAll(['grc', 'ar', 'jrb', 'he', 'la', 'fr']));
     expect(recCmd.show(recRes), contains('Terminology bridge'));
     expect(recCmd.show(recRes), contains('العقل الفعّال'));
+    final recTsv = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'reviewed': 'yes',
+      'format': 'tsv',
+    });
+    expect(recCmd.show(recTsv), startsWith('id\tsource_work_id\tsource_language\trelation\t'));
+    final recGml = await recCmd.run(lib, {
+      'query': 'work:aristotle/de-anima',
+      'trace': 'yes',
+      'format': 'graphml',
+    });
+    expect(
+      recCmd.show(recGml),
+      contains('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">'),
+    );
+    final recDot = await recCmd.run(lib, {'format': 'dot', 'reviewed': 'yes'});
+    expect(recCmd.show(recDot), startsWith('digraph reception_graph {'));
 
     // SCH-06: folio shelfmarks --format=tsv reconciles Süleymaniye & CUL Geniza variants.
     final shelfCmd = commands.firstWhere((c) => c.name == 'shelfmarks');
@@ -3261,6 +3279,16 @@ void main() {
     expect(dipSummary['expandedCount'], greaterThanOrEqualTo(3));
     expect(dipCmd.show(dipRes), contains('offsetsVerified=true'));
     expect(dipCmd.show(dipRes), contains('quod est tamen'));
+    final dipTsv = await dipCmd.run(msLib, {'text': 'ms-la', 'rules': 'medieval', 'format': 'tsv'});
+    expect(dipCmd.show(dipTsv), startsWith('edition_id\tfolio\tscan_number\tfirst_passage\t'));
+    expect(dipCmd.show(dipTsv), contains('\tyes\tꝙ ē tñ\tquod est tamen'));
+    final dipMd = await dipCmd.run(msLib, {
+      'text': 'ms-la',
+      'rules': 'medieval',
+      'format': 'markdown',
+    });
+    expect(dipCmd.show(dipMd), contains('# Diplomatic / Normalized Synchronization Report'));
+    expect(dipCmd.show(dipMd), contains('quod est tamen'));
 
     // SCH-08 × SCH-04: folio historical-dict filters by language and resolves inline citations.
     final hdCmd = commands.firstWhere((c) => c.name == 'historical-dict');

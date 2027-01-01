@@ -1312,9 +1312,18 @@ final List<Command> _studyCommands = [
         'terms',
         'Optional philosophical concept query (or "yes") to map SCH-03 terms across the chain’s languages',
       ),
+      Param(
+        'format',
+        'Output format: text (default), tsv, graphml, dot, or json',
+        fallback: 'text',
+      ),
     ],
     _reception,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['graphml'] case final String gml) return gml.trimRight();
+      if (r['dot'] case final String dot) return dot.trimRight();
+      if (r['jsonText'] case final String jt) return jt;
       final items = _list(r, 'links');
       final bridge = r['terminologyBridge'] as Json?;
       final savedScope = r['savedScope'] as Json?;
@@ -1366,9 +1375,13 @@ final List<Command> _studyCommands = [
       Param('limit', 'Maximum synchronized pages to return', type: 'integer', fallback: 5),
       Param('rules', 'Optional built-in reviewed expansion register: early-print or medieval'),
       Param('summary', 'yes: include offset verification and provenance summary', fallback: 'no'),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _diplomaticSync,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
+      if (r['jsonText'] case final String jt) return jt;
       final pages = _list(r, 'pages');
       if (pages.isEmpty) return 'No passages to synchronize.';
       final lines = <String>[
@@ -2464,6 +2477,10 @@ Future<Json> _reception(Library library, Json a) async {
   if (!const {'all', 'base', 'derivatives', 'translations'}.contains(direction)) {
     throw UserError('Unknown direction "$direction": use all, base, derivatives, or translations');
   }
+  final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
+  if (!const {'text', 'tsv', 'graphml', 'dot', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, graphml, dot, or json');
+  }
   final relationRaw = (a['relation'] as String? ?? '').trim();
   Set<ReceptionRelationKind>? relationFilter;
   if (relationRaw.isNotEmpty) {
@@ -2490,9 +2507,19 @@ Future<Json> _reception(Library library, Json a) async {
             (relationFilter == null || relationFilter.contains(l.relation)))
           l,
     ];
-    return {
+    final out = <String, Object?>{
       'links': [for (final l in links) l.toJson()],
     };
+    if (fmt == 'tsv') {
+      out['tsv'] = exportReceptionTsv(links);
+    } else if (fmt == 'graphml') {
+      out['graphml'] = exportReceptionGraphMl(links);
+    } else if (fmt == 'dot') {
+      out['dot'] = exportReceptionDot(links);
+    } else if (fmt == 'json') {
+      out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+    }
+    return out;
   }
   final found = graph.lookup(query, onlyReviewed: onlyReviewed);
   WorkRelationView? view;
@@ -2551,7 +2578,7 @@ Future<Json> _reception(Library library, Json a) async {
       onlyReviewed: onlyReviewed,
     );
   }
-  return {
+  final out = <String, Object?>{
     'query': query,
     if (found.work != null) 'work': found.work!.toJson(),
     'links': [for (final l in links) l.toJson()],
@@ -2559,9 +2586,23 @@ Future<Json> _reception(Library library, Json a) async {
     'savedScope': ?savedScopeJson,
     if (bridge != null) 'terminologyBridge': bridge.toJson(),
   };
+  if (fmt == 'tsv') {
+    out['tsv'] = exportReceptionTsv(links);
+  } else if (fmt == 'graphml') {
+    out['graphml'] = exportReceptionGraphMl(links);
+  } else if (fmt == 'dot') {
+    out['dot'] = exportReceptionDot(links);
+  } else if (fmt == 'json') {
+    out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+  }
+  return out;
 }
 
 Future<Json> _diplomaticSync(Library library, Json a) async {
+  final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
+  if (!const {'text', 'tsv', 'markdown', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, or json');
+  }
   final pack = await library.open(a['text'] as String);
   final ref = (a['ref'] as String? ?? '').trim();
   final folio = (a['folio'] as String? ?? '').trim();
@@ -2614,11 +2655,19 @@ Future<Json> _diplomaticSync(Library library, Json a) async {
       limit: limit,
     );
   }
-  return {
+  final out = <String, Object?>{
     'editionId': pack.info.id,
     if (includeSummary) 'summary': summarizeDiplomaticSync(pages).toJson(),
     'pages': [for (final p in pages) p.toJson()],
   };
+  if (fmt == 'tsv') {
+    out['tsv'] = exportDiplomaticSyncTsv(pages);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = exportDiplomaticSyncMarkdown(pages);
+  } else if (fmt == 'json') {
+    out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
+  }
+  return out;
 }
 
 Future<Json> _apparatus(Library library, Json a) async {
