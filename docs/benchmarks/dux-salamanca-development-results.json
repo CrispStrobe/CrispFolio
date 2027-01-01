@@ -1071,5 +1071,327 @@
         "join": true
       }
     ]
+  },
+  "existing_abbreviation_rules": {
+    "counts": {
+      "exact": 14,
+      "span_reference_characters": 174,
+      "span_edits": 31,
+      "missed": 12,
+      "ordinary_tokens": 258,
+      "line_reference_characters": 1769,
+      "line_edits": 31,
+      "lines": 21,
+      "incorrect": 1
+    },
+    "cer": {
+      "span": 0.1781609195402299,
+      "line": 0.017524024872809497
+    },
+    "details": [
+      {
+        "id": "bamberg21-47",
+        "spans": [
+          {
+            "source": "numerū",
+            "expected": "numerum",
+            "actual": "numerum",
+            "state": "exact"
+          },
+          {
+            "source": "vinoꝝ",
+            "expected": "vinorum",
+            "actual": "vinorum",
+            "state": "exact"
+          },
+          {
+            "source": "metalloꝝ",
+            "expected": "metallorum",
+            "actual": "metallorum",
+            "state": "exact"
+          },
+          {
+            "source": "plantarū",
+            "expected": "plantarum",
+            "actual": "plantarum",
+            "state": "exact"
+          },
+          {
+            "source": "ſimiliū",
+            "expected": "ſimilium",
+            "actual": "ſimilium",
+            "state": "exact"
+          },
+          {
+            "source": "Quędã",
+            "expected": "Quędam",
+            "actual": "Quędã",
+            "state": "missed"
+          },
+          {
+            "source": "quorũ",
+            "expected": "quorum",
+            "actual": "quorum",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-48",
+        "spans": [
+          {
+            "source": "aīam",
+            "expected": "animam",
+            "actual": "aīam",
+            "state": "missed"
+          },
+          {
+            "source": "ſuã",
+            "expected": "ſuam",
+            "actual": "ſuã",
+            "state": "missed"
+          },
+          {
+            "source": "ſcientiã",
+            "expected": "ſcientiam",
+            "actual": "ſcientiã",
+            "state": "missed"
+          },
+          {
+            "source": "ipſorũ",
+            "expected": "ipſorum",
+            "actual": "ipſorum",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-50",
+        "spans": [
+          {
+            "source": "hoīm",
+            "expected": "hominum",
+            "actual": "hoīm",
+            "state": "missed"
+          },
+          {
+            "source": "ſpeculatorū",
+            "expected": "ſpeculatorum",
+            "actual": "ſpeculatorum",
+            "state": "exact"
+          },
+          {
+            "source": "cōtrarietas",
+            "expected": "contrarietas",
+            "actual": "cōtrarietas",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg21-split",
+        "spans": [
+          {
+            "source": "q̄¬dam",
+            "expected": "quæ¬dam",
+            "actual": "quae¬dam",
+            "state": "incorrect"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-4",
+        "spans": [
+          {
+            "source": "ꝗ̧",
+            "expected": "quam",
+            "actual": "ꝗ̧",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-5",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-10",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-15",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-26",
+        "spans": [
+          {
+            "source": "Neqꝫ",
+            "expected": "Neque",
+            "actual": "Neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-27",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-36",
+        "spans": [
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          },
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-44",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-45",
+        "spans": [
+          {
+            "source": "quacunqꝫ",
+            "expected": "quacunque",
+            "actual": "quacunqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-47",
+        "spans": [
+          {
+            "source": "ꝙ",
+            "expected": "quod",
+            "actual": "quod",
+            "state": "exact"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-48",
+        "spans": [
+          {
+            "source": "neqꝫ",
+            "expected": "neque",
+            "actual": "neqꝫ",
+            "state": "missed"
+          }
+        ],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-3",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-6",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-7",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-19",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-39",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      },
+      {
+        "id": "bamberg214-40",
+        "spans": [],
+        "outside_edits": [],
+        "ordinary_token_changes": []
+      }
+    ]
   }
 }

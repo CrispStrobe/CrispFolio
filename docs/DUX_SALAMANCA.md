@@ -8,6 +8,7 @@ The [frozen panel](benchmarks/dux-salamanca-development.json) uses the Bamberg s
 
 | Test | Result |
 |---|---:|
+| CrispFolio reviewed abbreviation rules, preserving typography | 14/27 exact, 12 missed, 1 incorrect |
 | ByT5 exact abbreviation spans | 25/27 (92.6%) |
 | ByT5 CER within annotated spans | 3/174 edits (1.72%) |
 | ByT5 CER across the selected input lines | 4/1,769 edits (0.23%) |
@@ -27,7 +28,8 @@ Run on an existing Colab GPU session or a remote CPU with sufficient memory. Ins
 
 ```sh
 python tool/dux_1520/salamanca_infer.py docs/benchmarks/dux-salamanca-development.json salamanca-results
-python tool/dux_1520/salamanca_score.py docs/benchmarks/dux-salamanca-development.json salamanca-results
+dart run tool/dux_1520/salamanca_rules.dart docs/benchmarks/dux-salamanca-development.json salamanca-results/rules.json
+python tool/dux_1520/salamanca_score.py docs/benchmarks/dux-salamanca-development.json salamanca-results --rules salamanca-results/rules.json
 ```
 
 The outputs contain the original prediction for every line, scores for every boundary, and a model and panel receipt. Exact expansions use NFC and preserve print orthography and boundary notation.

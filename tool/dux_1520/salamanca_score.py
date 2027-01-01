@@ -145,6 +145,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("panel", type=Path)
     parser.add_argument("predictions", type=Path)
+    parser.add_argument(
+        "--rules", type=Path, help="Optional predictions from salamanca_rules.dart"
+    )
     args = parser.parse_args()
     directory = args.predictions
     panel_bytes = args.panel.read_bytes()
@@ -171,6 +174,11 @@ def main():
             ),
         },
     }
+    if args.rules is not None:
+        rules = {
+            row["id"]: row["prediction"] for row in json.loads(args.rules.read_bytes())
+        }
+        output["existing_abbreviation_rules"] = score_expansions(panel, rules)
     (directory / "scores.json").write_text(
         json.dumps(output, indent=2, ensure_ascii=False) + "\n"
     )
