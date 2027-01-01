@@ -16,22 +16,33 @@ void main() {
   });
 
   test('preserve pages, columns, non-body lines, rights and source offsets', () {
-    final builder = PackBuilder(PackInfo(
-      id: 'test',
-      title: 'Source',
-      language: 'la',
-      licence: Licence.parse('LicenseRef-Public-Domain'),
-      attribution: 'Example',
-      source: 'local',
-    ));
+    final builder = PackBuilder(
+      PackInfo(
+        id: 'test',
+        title: 'Source',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'Example',
+        source: 'local',
+      ),
+    );
     const left = 'Et sciendum est quod hic scriptum est ver¬';
     const right = 'bum in hoc loco.';
-    for (final (ref, text) in [('1a.1', left), ('1a.2', right), ('1a.3', left),
-        ('1b.1', left), ('2a.1', left), ('2a.2', right)]) {
+    for (final (ref, text) in [
+      ('1a.1', left),
+      ('1a.2', right),
+      ('1a.3', left),
+      ('1b.1', left),
+      ('2a.1', left),
+      ('2a.2', right),
+    ]) {
       final start = builder.tokenCount;
       addPassage(builder, ref, text);
-      builder.annotations.add(Annotation('line', start, builder.tokenCount,
-          {'region': ref == '2a.2' ? 'margin' : 'MainZone'}));
+      builder.annotations.add(
+        Annotation('line', start, builder.tokenCount, {
+          'region': ref == '2a.2' ? 'margin' : 'MainZone',
+        }),
+      );
     }
     final source = Pack.open(builder.build());
     final copy = Pack.open(latinReadingFromBytes(source.bytes));
