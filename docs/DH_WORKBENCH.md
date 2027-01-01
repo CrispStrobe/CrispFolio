@@ -135,7 +135,8 @@ The log-ratio smoothing rule is unchanged. The STUDY-01 synthetic fixture
 now checks exact signed G² and log ratio, both corpus sizes and term counts;
 `tool/study12_quanteda_keyness.R` independently evaluates the same fixture
 in both corpus orientations using pinned quanteda source revisions. It compares
-all raw (unrounded) CrispFolio observations with the independently calculated
+all raw (unrounded) CrispFolio observations after independently matching
+the fixture's Latin v-to-u normalization with the independently calculated
 four-cell statistic and log ratio, and the quanteda result with its documented
 numerical convention. The pinned quanteda implementation adds 1e-9 inside its
 logarithms even with `correction = "none"`; the exact statistic does not. Its

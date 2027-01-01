@@ -480,7 +480,7 @@ Future<List<Json>> _runAnalysis(
           );
         }
         if (_validateGraphFeatures(g, reqFeatures) case final featErr?) {
-          throw FormatException('${pack.info.id}: $featErr');
+          throw FormatException('Graph query for ${pack.info.id}: $featErr');
         }
         parsed.validate(g);
         final total = parsed.count(g, isCancelled: isRequestCancelled);

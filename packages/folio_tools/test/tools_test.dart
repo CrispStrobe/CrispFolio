@@ -1384,6 +1384,11 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
+      'study-scale': {'scales': '1000', 'samples': 3, 'check_cancel': 'yes'},
+      'study-diff': {
+        'baseline': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+        'candidate': '{"tables":{"checks":[{"id":"c1","passed":true,"actual":1}]}}',
+      },
       'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},

@@ -13,7 +13,13 @@ fixture <- jsonlite::fromJSON(args[1], simplifyVector = FALSE)
 observed <- jsonlite::fromJSON(args[2])
 out <- args[3]
 dir.create(out, recursive = TRUE, showWarnings = FALSE)
-stopifnot(fixture$schema_version == 1, fixture$evidence_kind == "synthetic_regression")
+stopifnot(fixture$schema_version == 1, fixture$evidence_kind == "synthetic_regression",
+          fixture$normalization == "lowercase Latin v-to-u on these ASCII fixture forms")
+# FeatureUnit.word reads CrispFolio's normalized Latin word layer. Preserve
+# the original fixture forms and independently apply just the pinned rule
+# needed for these ASCII tokens, including creavit -> creauit and
+# verbum -> uerbum. Do not infer this mapping from the production output.
+normalized_words <- function(words) chartr("v", "u", tolower(unlist(words, use.names = FALSE)))
 options(digits = 17)
 
 # quanteda.textstats src/keyness.cpp at 9fc2708 adds 1e-9 INSIDE every log,
@@ -30,8 +36,8 @@ matrices <- list()
 
 for (case in fixture$cases) {
   dfm <- quanteda::dfm(quanteda::as.tokens(list(
-    target = unlist(case$target, use.names = FALSE),
-    reference = unlist(case$reference, use.names = FALSE)
+    target = normalized_words(case$target),
+    reference = normalized_words(case$reference)
   )), tolower = FALSE)
   stopifnot(identical(as.integer(quanteda::ntoken(dfm)),
                       c(length(case$target), length(case$reference))))
@@ -68,7 +74,7 @@ for (case in fixture$cases) {
         abs(term$G2 - exact) <= 2*epsilon*sum(o) + exact_tolerance &&
         (sign_exact == 0 || sign(term$G2) == sign_exact)
       index <- match(key(case$id, target_doc, term$feature), observed_keys)
-      stopifnot(!is.na(index))
+      if (is.na(index)) stop("Missing CrispFolio row: ", key(case$id, target_doc, term$feature))
       dart <- observed[index, ]
       counts_ok <- term$n_target == a && term$n_reference == b &&
         dart$target_tokens == n1 && dart$reference_tokens == n2 &&

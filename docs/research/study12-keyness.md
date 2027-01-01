@@ -21,6 +21,16 @@ reports exact zero. A zero column margin produces NaN in the pinned
 quanteda implementation; record this as an unsupported comparison, not
 an accuracy pass.
 
+The first expanded [comparison run 53163575293](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163575293)
+then caught a distinct preprocessing discrepancy: the raw Latin forms
+`creavit` and `verbum` appear as `creauit` and `uerbum` in the production
+word layer. The [raw observations](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163575293/artifacts/18411586188)
+contained all 56 rows, but those four directed row identities differed.
+The fixture now explicitly pins the ASCII lowercase Latin v-to-u rule;
+R independently applies it before constructing the DFM. This is not a
+claim of equivalence for all Latin orthographic normalization. The
+comparison still rejects any unmatched or extra normalized feature.
+
 ## Replay
 
 The shared [fixture](../../tool/study12_keyness_fixture.json) has the original

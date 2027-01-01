@@ -116,4 +116,58 @@ void main() {
     await compareJson();
     expect(tester.takeException(), isNull);
   });
+
+  testWidgets(
+    'STUDY-14: BenchmarkPage compares two runs and exports sanitized diff without private notes',
+    (tester) async {
+      final shelf = await shelfWith(const []);
+      final baselineMap = runBuiltinStudyBenchmark(includeTimings: false, seed: 42).toJson();
+      final assertions = (baselineMap['assertions'] as List).cast<Map<String, Object?>>();
+      // Make baseline fail case 0 so current run shows 1 improvement, and inject private note & text.
+      assertions.first['passed'] = false;
+      assertions.first['status'] = 'fail';
+      assertions.first['observed'] = 0;
+      assertions.first['note'] = 'SENSITIVE_PRIVATE_NOTE_GUI';
+      assertions.first['sample_text'] = 'RESTRICTED_TEXT_GUI';
+
+      String? copied;
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(SystemChannels.platform, (call) async {
+        if (call.method == 'Clipboard.setData') {
+          copied = (call.arguments as Map<String, Object?>)['text'] as String;
+        }
+        return null;
+      });
+      addTearDown(() => messenger.setMockMethodCallHandler(SystemChannels.platform, null));
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: MaterialApp(
+            home: BenchmarkPage(
+              includeTimings: false,
+              selectBaselineRun: () async =>
+                  (path: 'baseline-v1.json', json: jsonEncode(baselineMap)),
+            ),
+          ),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      await tester.tap(find.byKey(const ValueKey('bench-compare-runs')));
+      await tester.pumpAndSettle();
+
+      expect(find.byKey(const ValueKey('bench-diff-card')), findsOneWidget);
+      expect(find.textContaining('1 improved'), findsOneWidget);
+      expect(find.textContaining('0 regressed'), findsOneWidget);
+
+      await tester.tap(find.byKey(const ValueKey('bench-diff-copy-md')));
+      await tester.pumpAndSettle();
+      expect(copied, isNotNull);
+      expect(copied, contains('improved'));
+      expect(copied, isNot(contains('SENSITIVE_PRIVATE_NOTE_GUI')));
+      expect(copied, isNot(contains('RESTRICTED_TEXT_GUI')));
+      expect(tester.takeException(), isNull);
+    },
+  );
 }

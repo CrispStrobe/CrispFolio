@@ -257,17 +257,18 @@ void main() {
   });
 
   test('SCH-08 resolves expanded abbreviations and exports register and citations as Markdown', () {
-    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(43));
+    expect(historicalDictionaryRegister.length, greaterThanOrEqualTo(44));
     expect(lookupHistoricalDictionaries(query: 'freytag'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'sen 1841'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'barb 1886'), isNotEmpty);
     expect(lookupHistoricalDictionaries(query: 'zenker'), isNotEmpty);
-    expect(lookupHistoricalDictionaries(query: 'vullers'), isNotEmpty);
+    expect(lookupHistoricalDictionaries(query: 'vullers'), hasLength(greaterThanOrEqualTo(2)));
     final prose =
         'Cf. Alex. DA 82; Eriug. Periph. I.441; Lucr. DRN II.216; Dign. PS V; Bhartr. VP II; '
         'Ghaz. Mustasfa I; TIE 12; Sen. Ep. 95; Alcin. Did. 10; Grosset. Luce 1; '
-        'Max. Amb. 7; Luth. SA 18; Berk. Princ. 3; Montesq. EL XI.6; Nietz. Z II; '
-        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Haberm. TKH I; Derr. Gram. I; Rawls TJ 40.';
+        'Max. Amb. 7; Pal. Triads III.2; Eckh. BgT 1; Cusa Coni. I.11; Cusa VD 6; Cusa NA 1; '
+        'Bruno Causa V; Luth. SA 18; Berk. Princ. 3; Montesq. EL XI.6; Nietz. Z II; '
+        'Wittg. PU 66; Heid. SZ 32; Gad. WM 2; Haberm. TKH I; Derr. Gram. I; Lev. TI I; Rawls TJ 40.';
     final cites = extractInlineDictionaryCitations(prose);
     final resolvedIds = [for (final c in cites) resolveCitationWorkId(c)];
     expect(
@@ -284,6 +285,12 @@ void main() {
         'work:alcinous/didaskalikos',
         'work:robert-grosseteste/de-luce',
         'work:maximus-confessor/ambigua',
+        'work:gregory-palamas/triads',
+        'work:meister-eckhart/buch-der-goettlichen-troestung',
+        'work:nicholas-of-cusa/de-coniecturis',
+        'work:nicholas-of-cusa/de-visione-dei',
+        'work:nicholas-of-cusa/de-li-non-aliud',
+        'work:giordano-bruno/de-la-causa',
         'work:martin-luther/de-servo-arbitrio',
         'work:george-berkeley/principles-of-human-knowledge',
         'work:montesquieu/esprit-des-lois',
@@ -293,6 +300,7 @@ void main() {
         'work:hans-georg-gadamer/wahrheit-und-methode',
         'work:habermas/theorie-des-kommunikativen-handelns',
         'work:derrida/de-la-grammatologie',
+        'work:emmanuel-levinas/totalite-et-infini',
         'work:john-rawls/a-theory-of-justice',
       ]),
     );
