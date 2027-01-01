@@ -15,6 +15,7 @@ class LexicalArticleView extends StatelessWidget {
     this.highlightSenseId,
     this.textDirection,
     this.hideWordnetIds = false,
+    this.firstSensePrefix = '',
   });
 
   final LexicalEntryRecord entry;
@@ -23,6 +24,9 @@ class LexicalArticleView extends StatelessWidget {
   final String? highlightSenseId;
   final TextDirection? textDirection;
   final bool hideWordnetIds;
+
+  /// A source-supplied opening form, isolated from the surrounding prose.
+  final String firstSensePrefix;
 
   bool _isHighlighted(LexicalSenseRecord sense) {
     final target = highlightSenseId?.trim();
@@ -100,11 +104,26 @@ class LexicalArticleView extends StatelessWidget {
                               ],
                             ),
                           ),
-                        SelectableText(
-                          sense.definition,
-                          style: textStyle,
-                          textDirection: textDirection,
-                        ),
+                        if (identical(sense, entry.senses.first) && firstSensePrefix.isNotEmpty)
+                          SelectableText.rich(
+                            TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: firstSensePrefix,
+                                  style: const TextStyle(fontWeight: FontWeight.bold),
+                                ),
+                                TextSpan(text: sense.definition),
+                              ],
+                            ),
+                            style: textStyle,
+                            textDirection: textDirection,
+                          )
+                        else
+                          SelectableText(
+                            sense.definition,
+                            style: textStyle,
+                            textDirection: textDirection,
+                          ),
                         for (final example in sense.examples)
                           Padding(
                             padding: const EdgeInsets.only(top: 3, left: 8),

@@ -346,6 +346,7 @@ class _EntryState extends State<_Entry> {
               expanded: _open,
               highlightSenseId: widget.highlightSenseId,
               hideWordnetIds: _wordnetProvenance(e) != null,
+              firstSensePrefix: _prefix,
               textDirection: arabicBody
                   ? TextDirection.rtl
                   : id == 'lane-ar'
