@@ -57,12 +57,24 @@ class LatinEvidence {
     if (sign.isNotEmpty) {
       return count > 0 || _wordForm(joined) ? LatinBoundary.hyphen : LatinBoundary.space;
     }
-    if (count < 2 || x.length < 2 || y.length < 2 || joined.length < 5) return LatinBoundary.space;
-    bool independent(String s) => (_counts[s] ?? 0) >= 2 || _wordForm(s);
-    if (independent(x) && independent(y)) return LatinBoundary.space;
-    return _wordForm(joined) ? LatinBoundary.inferred : LatinBoundary.space;
+    if (x.length < 2 || y.length < 2 || joined.length < 5 || joined.length > 32) {
+      return LatinBoundary.space;
+    }
+    final nx = _counts[x] ?? 0;
+    final ny = _counts[y] ?? 0;
+    // A word that is technically a Latin form may be absent from this author.
+    // Require stronger evidence if both halves have morphological readings.
+    if (nx >= 2 && ny >= 2) return LatinBoundary.space;
+    if (count == 0 && (nx > 0 || ny > 0)) return LatinBoundary.space;
+    if (!_wordForm(joined)) return LatinBoundary.space;
+    if ((nx >= 2 || _wordForm(x)) && (ny >= 2 || _wordForm(y))) {
+      if (count < 5 || (nx != 0 && ny != 0)) return LatinBoundary.space;
+    }
+    return LatinBoundary.inferred;
   }
 }
+
+Uint8List latinReadingFromBytes(Uint8List bytes) => buildLatinReading(Pack.open(bytes));
 
 bool hasLatinLines(Pack source) =>
     source.info.language == 'la' && source.annotations.any((a) => a.type == 'line');
