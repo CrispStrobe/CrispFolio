@@ -1,0 +1,158 @@
+part of 'historical_dictionary.dart';
+
+/// Ranking classes are hypotheses, never verified citation edges.
+enum EchoKind { wording, paraphrase, theme }
+
+typedef PassageEcho = ({
+  EchoKind kind,
+  String edition,
+  String ref,
+  String preview,
+  String evidence,
+  int strength,
+});
+
+final _breaks = RegExp(r'[^\p{L}\p{M}\p{N}]+', unicode: true);
+List<String> _words(String text, String lang) =>
+    fold(text, lang).split(_breaks).where((w) => w.isNotEmpty).toList();
+
+/// Query for a single displayed passage. Keep the whole shelf out of memory.
+class PassageEchoQuery {
+  PassageEchoQuery(this.source, this.passage, {TerminologyConcordance? registry})
+    : terms = registry ?? TerminologyConcordance();
+
+  final Pack source;
+  final int passage;
+  final TerminologyConcordance terms;
+  late final _language = source.info.language;
+  late final _sourceWords = _words(source.passageText(passage), _language);
+  late final _sourceKeys = _keys(source, passage, _sourceWords);
+  late final _themes = {for (final hit in terms.conceptsInPassage(source, passage)) hit.concept.id};
+  late final _focus = TerminologyConcordance(
+    concepts: terms.concepts.where((c) => _themes.contains(c.id)).toList(),
+  );
+  late final _phrases = {
+    for (var i = 0; i + 6 <= _sourceWords.length; i++)
+      if (_content(_sourceWords.skip(i).take(6)).length >= 3)
+        _sourceWords.sublist(i, i + 6).join(' '),
+  };
+
+  static Set<String> _content(Iterable<String> words) => {
+    for (final word in words)
+      if (word.length >= 4 &&
+          !const {
+            'that',
+            'this',
+            'with',
+            'from',
+            'have',
+            'were',
+            'they',
+            'their',
+            'which',
+            'what',
+            'there',
+            'will',
+            'shall',
+            'your',
+            'them',
+            'into',
+            'when',
+            'then',
+            'also',
+          }.contains(word))
+        word,
+  };
+
+  static Set<String> _keys(Pack pack, int p, List<String> words) {
+    final lemma = pack.layer('lemma');
+    if (lemma == null) return _content(words);
+    final text = pack.layer('text')!;
+    return _content([
+      for (var i = pack.start(p); i < pack.end(p); i++)
+        ..._words(lemma.value(i).isEmpty ? text.value(i) : lemma.value(i), pack.info.language),
+    ]);
+  }
+
+  // Sets preserve first-occurrence order. Require three terms in the same
+  // relative order even if words between them were moved or replaced.
+  late final _positions = {for (final (i, key) in _sourceKeys.indexed) key: i};
+
+  bool _ordered(Set<String> keys) {
+    var first = _positions.length, second = first;
+    for (final key in keys) {
+      final i = _positions[key];
+      if (i == null) continue;
+      if (i <= first) {
+        first = i;
+      } else if (i <= second) {
+        second = i;
+      } else {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  String? _phrase(List<String> words) {
+    if (_phrases.isEmpty) return null;
+    for (var i = 0; i + 6 <= words.length; i++) {
+      final key = words.sublist(i, i + 6).join(' ');
+      if (_phrases.contains(key)) return key;
+    }
+    return null;
+  }
+
+  PassageEcho? match(Pack target, int p) {
+    if (target.info.id == source.info.id && p == passage) return null;
+    final ref = target.refs[p];
+    PassageEcho result(EchoKind kind, String evidence, int strength, String body) => (
+      kind: kind,
+      edition: target.info.id,
+      ref: ref,
+      evidence: evidence,
+      strength: strength,
+      preview: String.fromCharCodes(body.runes.take(220)),
+    );
+    if (target.info.references == 'lexicon') {
+      for (final ann in target.annotationsOf(p)) {
+        if (ann.type != 'sense') continue;
+        final raw = ann.data['citation'] ?? ann.data['citations'] ?? '';
+        for (final cite in parseHistoricalDictionaryCitations(raw, edition: target.info.id)) {
+          if (cite.quote.isEmpty) continue;
+          final phrase = _phrase(_words(cite.quote, _language));
+          if (phrase != null) {
+            return result(EchoKind.wording, '${cite.work} ${cite.ref} · $phrase', 6, cite.quote);
+          }
+        }
+      }
+      return null;
+    }
+    final body = target.passageText(p);
+    if (_language == target.info.language) {
+      final words = _words(body, _language);
+      final phrase = _phrase(words);
+      if (phrase != null) return result(EchoKind.wording, phrase, 6, body);
+      if (_sourceKeys.length >= 5) {
+        final keys = _keys(target, p, words);
+        final overlap = keys.intersection(_sourceKeys);
+        final dice = 200 * overlap.length ~/ (keys.length + _sourceKeys.length);
+        if (overlap.length >= 5 && dice >= 60 && _ordered(keys)) {
+          return result(EchoKind.paraphrase, overlap.take(8).join(' · '), dice, body);
+        }
+      }
+    }
+    if (_themes.length >= 2) {
+      final shared = {
+        for (final hit in _focus.conceptsInPassage(target, p))
+          if (_themes.contains(hit.concept.id)) hit.concept.label,
+      };
+      if (shared.length >= 2 &&
+          shared.length * 2 >= _themes.length &&
+          (_themes.length <= 3 || shared.length >= 3)) {
+        return result(EchoKind.theme, shared.join(' · '), shared.length, body);
+      }
+    }
+    return null;
+  }
+}
