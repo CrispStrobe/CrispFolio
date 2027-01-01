@@ -2,6 +2,7 @@ import 'dart:math' as math;
 
 import 'corpus_graph.dart';
 import 'fold.dart';
+import 'lexical_exclusions.dart';
 import 'pack.dart';
 import 'query.dart';
 import 'structure.dart';
@@ -391,7 +392,12 @@ List<CollocationScore> collocationsFor(
   int minFreq = 2,
   int limit = 40,
   bool? lemmas,
+  List<String> excludeTerms = const [],
 }) {
+  final exclusions = LexicalExclusions.forLanguages(
+    excludeTerms,
+    packs.map((p) => p.info.language),
+  );
   final wholeCounts = <String, int>{};
   final shownForm = <String, String>{};
   final coocCounts = <String, int>{};
@@ -435,7 +441,7 @@ List<CollocationScore> collocationsFor(
 
   final out = <CollocationScore>[];
   coocCounts.forEach((key, fxy) {
-    if (fxy < minFreq) return;
+    if (fxy < minFreq || exclusions.matches(key)) return;
     final fy = wholeCounts[key] ?? fxy;
     final scores = associationScores(fxy: fxy, fx: nodeFreq, fy: fy, totalTokens: totalTokens);
     out.add((
@@ -1899,7 +1905,15 @@ KeynessResult corpusKeyness(
   bool includeNegative = true,
   KeynessSort sortBy = KeynessSort.logLikelihood,
   int limit = 50,
+  List<String> excludeTerms = const [],
 }) {
+  if (excludeTerms.isNotEmpty &&
+      !const {FeatureUnit.auto, FeatureUnit.word, FeatureUnit.lemma}.contains(unit)) {
+    throw const FormatException('Lexical exclusions require word or lemma keyness');
+  }
+  final exclusions = LexicalExclusions.forLanguages(excludeTerms, [
+    for (final slice in [...target.slices, ...reference.slices]) slice.pack.info.language,
+  ]);
   // Split a subcorpus into document/part segments so dispersion & Welch's t work
   // both for multi-text subcorpora and single-text comparisons.
   List<List<String>> segmentFeatures(Subcorpus sc) {
@@ -1968,6 +1982,7 @@ KeynessResult corpusKeyness(
   final rSegCount = rStats.segMaps.length;
 
   for (final term in vocab) {
+    if (exclusions.matches(term)) continue;
     final a = tStats.totals[term] ?? 0;
     final b = rStats.totals[term] ?? 0;
     if (a + b < minTotalCount) continue;
@@ -2502,7 +2517,12 @@ NgramResult corpusNgrams(
   int minRange = 1,
   bool? lemmas,
   int limit = 50,
+  List<String> excludeTerms = const [],
 }) {
+  final exclusions = LexicalExclusions.forLanguages(
+    excludeTerms,
+    packs.map((p) => p.info.language),
+  );
   final size = n.clamp(2, 6);
   final skip = maxSkip.clamp(0, 3);
   if (packs.isEmpty) {
@@ -2534,6 +2554,7 @@ NgramResult corpusNgrams(
   ) {
     if (chosen.length == size) {
       final chosenKeys = [for (final i in chosen) keys[i]];
+      if (!exclusions.isEmpty && chosenKeys.every(exclusions.matches)) return;
       if (filterStarts != null && chosenKeys.first != filterStarts) return;
       if (filterContains != null && !chosenKeys.contains(filterContains)) return;
       final gramKey = chosenKeys.join('\u0000');

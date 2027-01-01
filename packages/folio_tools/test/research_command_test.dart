@@ -60,6 +60,58 @@ void main() {
   Future<Json> run(Json recipe, {String? table}) =>
       researchCommand(library, {'recipe': jsonEncode(recipe), 'table': ?table});
 
+  test('lexical exclusions are explicit, replayable and do not change retained counts', () async {
+    final study = {
+      ..._study,
+      'steps': [
+        {'op': 'features', 'id': 'all', 'layer': 'lemma'},
+        {
+          'op': 'features',
+          'id': 'filtered',
+          'layer': 'lemma',
+          'exclude_terms': ['qui', 'A', 'qui'],
+        },
+        {
+          'op': 'keyness',
+          'layer': 'surface',
+          'exclude_terms': ['a'],
+        },
+      ],
+    };
+    final result = await run(study);
+    final filtered = _rows(result, 'filtered');
+    expect(
+      filtered,
+      _rows(result, 'all').where((row) => !['a', 'qui'].contains(row['value'])).toList(),
+    );
+    expect(filtered.every((row) => row['observed'] == 8), isTrue);
+    expect(_rows(result, 'keyness').any((row) => row['value'] == 'a'), isFalse);
+    expect((await run(result['recipe'] as Json))['tables'], result['tables']);
+    expect(researchMethods(result), contains('Lexical candidate exclusions: A, qui.'));
+    await expectLater(
+      run({
+        ..._study,
+        'steps': [
+          {
+            'op': 'features',
+            'layer': 'pos',
+            'exclude_terms': ['a'],
+          },
+        ],
+      }),
+      throwsA(isA<UserError>()),
+    );
+    await expectLater(
+      run({
+        ..._study,
+        'steps': [
+          {'op': 'features', 'layer': 'lemma', 'exclude_terms': 'a'},
+        ],
+      }),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('checks distinguish mismatches, missing cells and ambiguous rows', () async {
     const column = {'table': 'tags', 'column': 'count'};
     const nouns = {'value': 'NOUN'};
