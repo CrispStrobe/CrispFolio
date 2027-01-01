@@ -8,13 +8,21 @@ const languages = {
   es: ['ef_dora'], fr: ['ff_siwis']
 };
 
-async function requiredFiles(language, selected) {
-  const voices = languages[language].map(id=>'kokoro-voice-'+id+'.gguf');
-  const voice = selected || voices[0];
-  if (!voices.includes(voice)) throw Error('Unsupported voice');
+async function requiredFiles(language, selected, backend = 'kokoro') {
   const response = await fetch('../assets/assets/crispasr.json');
   if (!response.ok) throw Error('CrispASR catalogue HTTP '+response.status);
   const items = await response.json();
+  if (backend === 'pokka-tts') {
+    const item = items.find(row => row.backend === backend && row.kind === 'tts' &&
+      row.url.endsWith('/'+selected) && row.languages.includes(language));
+    if (!/^pokka(-mini)?-(q4_k|q8_0|f16)\.gguf$/.test(selected) ||
+        !item?.url.startsWith('https://huggingface.co/') || !item.sha256) throw Error('Unsupported Pokka voice');
+    return [['/tts.gguf',item.url,item.sha256]];
+  }
+  if (backend !== 'kokoro' || !Object.hasOwn(languages,language)) throw Error('Unsupported voice');
+  const voices = languages[language].map(id=>'kokoro-voice-'+id+'.gguf');
+  const voice = selected || voices[0];
+  if (!voices.includes(voice)) throw Error('Unsupported voice');
   const names = [
     ['/tts.gguf','kokoro-82m-q8_0.gguf'],
     [dir+'cmudict.dict','cmudict.dict'],
@@ -45,28 +53,33 @@ async function asset(url, digest) {
   if (!stored) await cache?.put(url,new Response(bytes)).catch(() => {});
   return new Uint8Array(bytes);
 }
-async function open(language, selected) {
+async function open(language, selected, backend) {
   const m = await whisper_factory();
   m.FS_createPath('/',dir.slice(1,-1),true,true);
-  const all = await requiredFiles(language, selected);
+  const all = await requiredFiles(language, selected, backend);
   for (const [i,[path,url,digest]] of all.entries()) {
     postMessage({stage: (i+1)+' / '+all.length});
     const bytes = await asset(url,digest);
     const slash = path.lastIndexOf('/');
     m.FS_createDataFile(path.slice(0,slash)||'/',path.slice(slash+1),bytes,true,true,true);
   }
-  if (!m.ttsOpenExplicit('/tts.gguf','kokoro',1)) throw Error('Kokoro');
-  if (m.ttsSetVoice('/voice.gguf','') !== 0) throw Error('Kokoro voice');
-  m.sessionSetSourceLanguage(language);
+  if (!m.ttsOpenExplicit('/tts.gguf',backend,1)) throw Error(backend);
+  if (backend === 'kokoro') {
+    if (m.ttsSetVoice('/voice.gguf','') !== 0) throw Error('Kokoro voice');
+    m.FS_unlink('/voice.gguf');
+    m.sessionSetSourceLanguage(language);
+  } else {
+    // Pokka has an embedded preset per language. An unset target defaults to English.
+    if (m.sessionSetTargetLanguage(language) !== 0) throw Error('Pokka language');
+  }
   m.FS_unlink('/tts.gguf');
-  m.FS_unlink('/voice.gguf');
   return m;
 }
 let engine;
-onmessage = async ({data:{language,text,selected}}) => {
+onmessage = async ({data:{language,text,selected,backend = 'kokoro'}}) => {
   try {
-    if (!Object.hasOwn(languages,language) || !text.trim() || text.length > 500) throw Error('Invalid input');
-    const m = await (engine ??= open(language,selected));
+    if (!text.trim() || text.length > 500) throw Error('Invalid input');
+    const m = await (engine ??= open(language,selected,backend));
     postMessage({stage:'…'});
     const pcm = Float32Array.from(m.ttsSynthesize(text));
     if (!pcm.length || !pcm.every(Number.isFinite) || !pcm.some(x=>Math.abs(x)>0.0001)) throw Error('Empty PCM');

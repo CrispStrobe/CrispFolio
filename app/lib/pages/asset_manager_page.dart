@@ -1,3 +1,4 @@
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:folio_core/folio_core.dart' show storeBuild;
 import 'package:folio_tools/folio_tools.dart' show CancelledException;
@@ -157,6 +158,10 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
 
   Future<void> details(SpeechAsset item, ReaderVoice? voice) async {
     final files = voice?.files ?? [item];
+    final credits = item.backend == 'pokka-tts'
+        ? await rootBundle.loadString('assets/pokka_credits.md')
+        : null;
+    if (!mounted) return;
     await showDialog<void>(
       context: context,
       builder: (context) => AlertDialog(
@@ -171,6 +176,11 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                 SelectableText(
                   [item.backend, _task(item.kind), ...item.languages.map(_name)].join(' · '),
                 ),
+                if (credits != null)
+                  ExpansionTile(
+                    title: Text(tr('Credit')),
+                    children: [SelectableText(credits)],
+                  ),
                 for (final file in files) ...[
                   const Divider(),
                   SelectableText(
@@ -224,7 +234,7 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
       key: ValueKey(item.url),
       contentPadding: EdgeInsets.zero,
       title: Text(
-        voice == null ? item.title : 'Kokoro · ${voice.name}',
+        voice?.title ?? item.title,
         maxLines: 2,
         overflow: TextOverflow.ellipsis,
       ),
@@ -361,13 +371,21 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                                     for (final task in tasks) (task, _task(task)),
                                   ],
                                   value: kind,
-                                  onChanged: (value) => filter(() => kind = value),
+                                  onChanged: (value) => filter(() {
+                                    kind = value;
+                                    if (kind != null && kind != 'voice' && kind != 'tts') {
+                                      readerOnly = false;
+                                    }
+                                  }),
                                 ),
                                 if (kIsWeb)
                                   FilterChip(
                                     label: Text(tr('Read aloud')),
                                     selected: readerOnly,
-                                    onSelected: (v) => filter(() => readerOnly = v),
+                                    onSelected: (v) => filter(() {
+                                      readerOnly = v;
+                                      if (v) kind = null;
+                                    }),
                                   ),
                                 FilterChip(
                                   label: const Text('GGUF'),
@@ -385,6 +403,14 @@ class _AssetManagerPageState extends State<AssetManagerPage> {
                             Text(
                               'CrispASR · ${rows.length} / ${all.length}     ${tr('Installed')} · ${assetSize(used)}',
                             ),
+                            if (readerOnly)
+                              TextButton(
+                                onPressed: () => filter(() {
+                                  readerOnly = false;
+                                  kind = 'tts';
+                                }),
+                                child: Text(tr('All speech synthesis models')),
+                              ),
                             if (loading)
                               const LinearProgressIndicator()
                             else if (rows.isEmpty)

@@ -2,6 +2,11 @@
 
 Completed plan items and lanes, newest first.
 
+- The web reader and Asset manager share the same multilingual Pokka and Pokka Mini
+  selections. The reader distinguishes device voices from downloads, shows remaining
+  bytes before playback and selects the embedded preset by target language.
+  Model details include the voice credits from the GGUF metadata.
+
 ## 2027-01-01 · Arabic particles in word study
 
 - Follow the selected CAMeL reading for particle lookup. In Munqidh 1.5, وَ and لَمْ appear separately with the grammatical effect of negation. The CLI includes segments with ranked readings.

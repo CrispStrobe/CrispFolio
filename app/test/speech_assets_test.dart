@@ -18,7 +18,20 @@ void main() {
   test('language, task, query, format and installed state intersect', () {
     final german = catalog.select(language: 'de-DE', task: 'voice', gguf: true, playable: true);
     expect(german, hasLength(4));
-    expect(catalog.select(language: 'ar', playable: true), isEmpty);
+    final arabic = catalog.select(language: 'ar-EG', playable: true, gguf: true);
+    expect(arabic, hasLength(6));
+    for (final item in arabic) {
+      final voice = catalog.voices[item.url]!;
+      expect(voice.supports('ar_EG'), isTrue);
+      expect(voice.files, [item]);
+      expect(voice.key, 'folio:pokka-tts:${item.file}');
+      expect(voice.missing({}), item.bytes);
+    }
+    expect(catalog.select(language: 'ar', task: 'tts').length, greaterThan(arabic.length));
+    expect(
+      catalog.select(language: 'ar', playable: true, installed: {arabic.first.url}),
+      [arabic.first],
+    );
     expect(catalog.select(language: 'en', task: 'asr', gguf: true), isNotEmpty);
     expect(catalog.select(language: 'fr', task: 'tts', gguf: true, query: 'kokoro'), isNotEmpty);
     expect(catalog.select(language: 'de', installed: {german.first.url}), [german.first]);
@@ -31,7 +44,7 @@ void main() {
     );
   });
   test('a second German voice reuses previously downloaded shared weights and dictionaries', () {
-    final voices = catalog.voices.values;
+    final voices = catalog.voices.values.where((v) => v.voice.backend == 'kokoro');
     expect(voices, hasLength(7));
     final eva = voices.singleWhere((v) => v.name == 'Eva');
     final bernd = voices.singleWhere((v) => v.name == 'Bernd');
@@ -41,6 +54,6 @@ void main() {
     expect(eva.files.first.file, 'kokoro-82m-q8_0.gguf');
     installed.remove(eva.files.first.url);
     expect(eva.missing(installed), eva.files.first.bytes);
-    expect(voices.map((v) => v.language).toSet(), {'en', 'de', 'es', 'fr'});
+    expect(voices.expand((v) => v.languages).toSet(), {'en', 'de', 'es', 'fr'});
   });
 }

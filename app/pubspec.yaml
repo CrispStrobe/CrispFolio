@@ -54,6 +54,7 @@ flutter:
     - assets/georges-1843-sample.xml
     - assets/engines.txt
     - assets/crispasr.json
+    - assets/pokka_credits.md
     - assets/crispfolio.txt
     - assets/medieval_sources.json
     - assets/eiw_quran_coverage.json.gz
