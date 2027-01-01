@@ -465,6 +465,45 @@ The [Weiss intake and automatic chapter alignment](docs/WEISS_PARALLEL.md) adds 
 
 ## 6. Corpus Acquisition, Verification & Rights Audits
 
+### School of Salamanca facsimiles
+
+- [ ] Recheck these 30 [catalogue entries](https://www.salamanca.school/works.html?lang=en) for full transcriptions. On 2027-01-01 each individual TEI was marked `a_raw` and `unpublished`. Every volume contained only “Content is forthcoming!”.
+- [ ] Start with Arriaga, Lugo, Medina and Valencia. Check the linked individual TEI as well as the [bulk archive](https://www.salamanca.school/data/sal-tei-corpus.zip). Confirm edition identity, actual body text, approval status and licence before adding an edition to `tool/medieval_etexts.json`. Preserve the source and verify each reader volume.
+- [ ] Where text remains unavailable, look for a matching edited e-text. Before OCR, verify the holding library’s scan and reuse terms separately. Keep machine transcriptions distinct from approved Salamanca editions.
+
+| Record | Author | Catalogue title | Year | TEI to recheck |
+|---|---|---|---:|---|
+| [W0020](https://id.salamanca.school/texts/W0020?mode=details) | Aragón, Pedro de | In Secundam secundae diui Thomae doctoris Angelici commentaria | 1590 | [XML](https://id.salamanca.school/texts/W0020?format=tei) |
+| [W0021](https://id.salamanca.school/texts/W0021?mode=details) | Arriaga, Rodrigo de | Dispvtationes Theologicae | 1643 | [XML](https://id.salamanca.school/texts/W0021?format=tei) |
+| [W0023](https://id.salamanca.school/texts/W0023?mode=details) | Azevedo, Alfonso de | Commentariorvm Ivris Civilis | 1612 | [XML](https://id.salamanca.school/texts/W0023?format=tei) |
+| [W0024](https://id.salamanca.school/texts/W0024?mode=details) | Azor, Juan | Institutiones morales | 1602 | [XML](https://id.salamanca.school/texts/W0024?format=tei) |
+| [W0026](https://id.salamanca.school/texts/W0026?mode=details) | Barbosa, Augustinus | Pastoralis solicitudinis, sive De officio et potestate Episcopi. | 1628 | [XML](https://id.salamanca.school/texts/W0026?format=tei) |
+| [W0036](https://id.salamanca.school/texts/W0036?mode=details) | Las Casas, Bartolomé de | Erudita et elegans explicatio Quaestionis Utrum Reges vel Principes iure aliquo vel titulo | 1571 | [XML](https://id.salamanca.school/texts/W0036?format=tei) |
+| [W0040](https://id.salamanca.school/texts/W0040?mode=details) | Córdoba, Antonio de | Quaestionarium Theologicum, sive Silva casuum conscientiae. | 1569 | [XML](https://id.salamanca.school/texts/W0040?format=tei) |
+| [W0042](https://id.salamanca.school/texts/W0042?mode=details) | Dicastillo, Juan de | De Ivstitia Et Ivre Ceterisqve Virtvtibvs Cardinalibvs Libri Dvo | 1641 | [XML](https://id.salamanca.school/texts/W0042?format=tei) |
+| [W0044](https://id.salamanca.school/texts/W0044?mode=details) | Fagúndez, Esteban | De iustitia et contractibus et de acquisitione et translatione dominium, libri septem | 1641 | [XML](https://id.salamanca.school/texts/W0044?format=tei) |
+| [W0045](https://id.salamanca.school/texts/W0045?mode=details) | Frasso, Pedro | De regio patronato indiarum | 1677 | [XML](https://id.salamanca.school/texts/W0045?format=tei) |
+| [W0047](https://id.salamanca.school/texts/W0047?mode=details) | García, Francisco | Tratado utilísmo y muy general de todos los contratos | 1583 | [XML](https://id.salamanca.school/texts/W0047?format=tei) |
+| [W0049](https://id.salamanca.school/texts/W0049?mode=details) | Gómez, Antonio | Opera Omnia, Dvabvs Partibvs Distincta | 1661 | [XML](https://id.salamanca.school/texts/W0049?format=tei) |
+| [W0054](https://id.salamanca.school/texts/W0054?mode=details) | Hevia Bolaños, Juan de | Primera Y Segvnda Parte De La Cvria Filipica. | 1652 | [XML](https://id.salamanca.school/texts/W0054?format=tei) |
+| [W0055](https://id.salamanca.school/texts/W0055?mode=details) | Hurtado, Gaspar | De Iustitia et Iure | 1637 | [XML](https://id.salamanca.school/texts/W0055?format=tei) |
+| [W0059](https://id.salamanca.school/texts/W0059?mode=details) | Ledesma, Pedro de | Segvnda Parte De La Summa | 1603 | [XML](https://id.salamanca.school/texts/W0059?format=tei) |
+| [W0060](https://id.salamanca.school/texts/W0060?mode=details) | Ledesma, Pedro de | Tractatus de magno matrimonii sacramento. | 1592 | [XML](https://id.salamanca.school/texts/W0060?format=tei) |
+| [W0066](https://id.salamanca.school/texts/W0066?mode=details) | Lugo y Quiroga, Juan de | De Iustitia et Iure | 1642 | [XML](https://id.salamanca.school/texts/W0066?format=tei) |
+| [W0068](https://id.salamanca.school/texts/W0068?mode=details) | Matienzo, Juan | Commentaria in librum quintum Recollectionis legum Hispaniae. | 1580 | [XML](https://id.salamanca.school/texts/W0068?format=tei) |
+| [W0072](https://id.salamanca.school/texts/W0072?mode=details) | Medina, Bartolomé | Expositio In Primam Secvndae Angelici Doctoris D. Thomae Aqvinatis. | 1578 | [XML](https://id.salamanca.school/texts/W0072?format=tei) |
+| [W0077](https://id.salamanca.school/texts/W0077?mode=details) | Navarra, Pedro de | De ablatorum restitutione in foro conscientiae. | 1585 | [XML](https://id.salamanca.school/texts/W0077?format=tei) |
+| [W0080](https://id.salamanca.school/texts/W0080?mode=details) | Oñate, Pedro de | De Contractibvs Tomi Tres | 1646 | [XML](https://id.salamanca.school/texts/W0080?format=tei) |
+| [W0081](https://id.salamanca.school/texts/W0081?mode=details) | Orozco, Juan de | Ad responsa prudentum Commentarii | 1558 | [XML](https://id.salamanca.school/texts/W0081?format=tei) |
+| [W0084](https://id.salamanca.school/texts/W0084?mode=details) | Peña Montenegro, Alonso de la | Itinerario para parrochos de indios | 1668 | [XML](https://id.salamanca.school/texts/W0084?format=tei) |
+| [W0087](https://id.salamanca.school/texts/W0087?mode=details) | Pérez de Salamanca, Diego | Commentaria In Qvatvor Priores Libros Ordinationvm Regni Castellae | 1575 | [XML](https://id.salamanca.school/texts/W0087?format=tei) |
+| [W0088](https://id.salamanca.school/texts/W0088?mode=details) | Pérez de Salamanca, Diego | Commentaria In Qvatvor Posteriores Libros Ordinationvm Regni Castellæ | 1574 | [XML](https://id.salamanca.school/texts/W0088?format=tei) |
+| [W0090](https://id.salamanca.school/texts/W0090?mode=details) | Rodriguez, Manuel | Svmma De Casos De Consciencia | 1595 | [XML](https://id.salamanca.school/texts/W0090?format=tei) |
+| [W0093](https://id.salamanca.school/texts/W0093?mode=details) | Salgado de Somoza, Francisco | Tractatus de supplicatione | 1639 | [XML](https://id.salamanca.school/texts/W0093?format=tei) |
+| [W0094](https://id.salamanca.school/texts/W0094?mode=details) | Salón, Miguel Bartolomé | Commentariorum in disputationem de iustitia. | 1591 | [XML](https://id.salamanca.school/texts/W0094?format=tei) |
+| [W0099](https://id.salamanca.school/texts/W0099?mode=details) | Toledo, Francisco de | Summa casuum conscientiae | 1600 | [XML](https://id.salamanca.school/texts/W0099?format=tei) |
+| [W0107](https://id.salamanca.school/texts/W0107?mode=details) | Valencia, Gregorio de | Commentariorvm Theologicorum | 1591 | [XML](https://id.salamanca.school/texts/W0107?format=tei) |
+
 ### Core Inventory & Cross-Tradition (`COR`, `SCH-01`, `STEIN-01`)
 
 - [ ] **COR-02** Acquire edited Judaeo-Arabic originals and medieval Hebrew translations (Maimonides, Baḥya ibn Paqūda, Saadia, Judah Halevi, Ibn Tibbon family, Ibn Falaquera, Gersonides, Narboni, cleared Geniza transcriptions).

@@ -1,7 +1,9 @@
+from pathlib import Path
+from tempfile import TemporaryDirectory
 import copy
 import unittest
 from unittest.mock import patch
-from mirror_medieval_etexts import edition, variants, verify, append_catalog, TABLES
+from mirror_medieval_etexts import acquire, edition, variants, verify, append_catalog, TABLES
 
 def sample(license='https://creativecommons.org/licenses/by/4.0', status='h_revised'):
     return f'''<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:id="W0001">
@@ -21,6 +23,20 @@ class MirrorTest(unittest.TestCase):
         self.meta,root,parts=edition('salamanca','W0001',self.raw)
         self.meta['author_id']='auctor'
         self.meta['variants']=[v for v,_ in variants(self.meta,root,parts,self.raw)]
+
+    def test_individual_salamanca_without_bulk_archive(self):
+        for key in ('W0012', 'W0027'):
+            raw = self.raw.replace(b'W0001', key.encode())
+            meta, root, parts = edition('salamanca', key, raw)
+            meta['author_id'] = 'auctor'
+            meta['variants'] = [v for v, _ in variants(meta, root, parts, raw)]
+            with TemporaryDirectory() as tmp, patch('mirror_medieval_etexts.fetch', return_value=raw) as get:
+                acquire({'editions': [meta]}, Path(tmp))
+                get.assert_called_once_with(f'https://www.salamanca.school/data/{key}/{key}.xml', 'salamanca.school')
+                self.assertEqual((Path(tmp) / meta['variants'][0]['path']).read_bytes(), raw)
+                get.return_value = raw.replace(b'Prima pars', b'Changed')
+                with self.assertRaisesRegex(ValueError, 'edition changed'):
+                    acquire({'editions': [meta]}, Path(tmp))
 
     def test_split_and_original(self):
         files=verify(self.meta,self.raw)

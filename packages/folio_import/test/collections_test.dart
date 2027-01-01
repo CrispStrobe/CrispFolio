@@ -2765,6 +2765,28 @@ void main() {
     );
   });
 
+  test('Salamanca individual editions open as three store-safe Latin volumes', () async {
+    final collection = named('salamanca');
+    final works = await worksOf(collection);
+    const files = {
+      'salamanca.w0012': 'francisco-suarez/works/salamanca-w0012/salamanca/la-tei.xml',
+      'salamanca.w0027-v01': 'augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v01.xml',
+      'salamanca.w0027-v02': 'augustinus-barbosa/works/salamanca-w0027/salamanca/la-tei-v02.xml',
+    };
+    for (final item in files.entries) {
+      final work = works.singleWhere((w) => w.id == item.key);
+      expect(work.language, 'la');
+      final entry = collection.entry(work);
+      expect(entry.info().licence.storeSafe, isTrue);
+      final source = Files({
+        'f71cfd75bf5f66f731f166dbcfc8e7bc6e6dd3bc/authors/${item.value}':
+            '<TEI><text><body><p>De legibus.</p></body></text></TEI>',
+      });
+      final built = await entry.build(source.call);
+      expect(Pack.open(built.pack.build()).passageText(0), 'De legibus.');
+    }
+  });
+
   test('openMGH and Salamanca licensed TEI volumes are downloadable', () async {
     for (final id in ['openmgh', 'salamanca']) {
       final collection = named(id);
