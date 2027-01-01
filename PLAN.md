@@ -2,6 +2,9 @@
 
 Active, scoped work ahead for CrispFolio.
 
+- Keep speaker labels attached to their speeches in shared parallel alignment. Test short exchanges, Greek punctuation, differing turn markers, ordinary prose and the Euthyphro 3e–4a pair. Preserve edition text and explicit editorial links.
+- Add independent, persisted morphology and syntax rows in Word by word. Show compact token-level tags, distinguish inferred readings, and offer existing analysis tools for untagged editions. Check both rendering paths, word taps and spacing after hiding rows. Compare [Logos selectable lines](https://support.logos.com/hc/en-us/articles/360016304852-Deepen-your-Understanding-of-Biblical-Languages-with-Interlinears) and [Bible Hub parsing tags](https://biblehub.com/interlinear/john/1-1.htm).
+
 - Restore paragraph spacing when switching off the last interlinear line. Check wrapped Greek text through Display twice, including word selection and independent gloss and translation layers.
 
 - Verify installed and fresh web readers on Munqidh 1.5, Genesis 1 and Luke 24. Check shell, worker and executable build identity and recovery without removing books or annotations.
