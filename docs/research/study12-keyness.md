@@ -59,3 +59,12 @@ references, quanteda output, per-case sparse DFM cells and R session info.
 This is a deterministic synthetic regression, not evidence of corpus-level
 accuracy. The held-out Latin/Greek CQP and statistics comparison remains
 outstanding.
+
+## Executed reconciliation
+
+[Run 53164398563](https://github.com/CrispStrobe/CrispFolio/actions/runs/53164398563)
+completed successfully after normalizing the fixture forms: all 54 finite
+quanteda comparisons and all 56 exact CrispFolio rows passed. The two
+zero-column-margin rows were explicitly classified as unsupported by quanteda,
+not scored. The [full receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53164398563/artifacts/18412180779)
+contains the raw production observations, independent references and R session.

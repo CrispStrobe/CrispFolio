@@ -255,6 +255,9 @@ void main() {
       expect(benchSum['all_passed'], isTrue, reason: benchCmd.show(benchRes));
       expect(benchSum['total'], 43);
       expect(benchSum['failed'], 0);
+      final provenance = benchRes['provenance'] as Map<String, Object?>;
+      expect(provenance['evidence_kind'], 'syntheticRegression');
+      expect(provenance['disclosure'], contains('NOT an empirical accuracy'));
       expect((benchRes['ud_treebanks'] as List<Object?>), hasLength(2));
 
       // 2. eval-ud --manifest evaluates both Latin and Ancient Greek treebanks directly.
@@ -264,6 +267,14 @@ void main() {
       expect(udSum['all_passed'], isTrue, reason: udCmd.show(udRes));
       expect(udSum['total'], 14);
       expect(udSum['treebanks'], 2);
+      expect(udRes['evidence_kind'], 'syntheticRegression');
+      final legacyEmpirical = (jsonDecode(raw) as Map).cast<String, Object?>()
+        ..['schema_version'] = 1
+        ..['evidence_kind'] = 'realEvaluation';
+      await expectLater(
+        udCmd(lib, {'manifest': jsonEncode(legacyEmpirical), 'format': 'verify'}),
+        throwsA(hasToString(contains('provenance and split verification'))),
+      );
       final udMd = await udCmd(lib, {'manifest': raw, 'format': 'markdown'});
       expect(udCmd.show(udMd), contains('UD_Latin-Study12'));
       expect(udCmd.show(udMd), contains('UD_Ancient_Greek-Study12'));
