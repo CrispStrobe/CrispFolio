@@ -45,6 +45,8 @@ const _strongsGreekPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ca5e19cac20ccf3528ccda34fa47c89a042d78a1/packs';
 const _camenaDuCangePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8f67eaa0dceadf180fb13db508a2466a7b077222/packs';
+const _duCange1736Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/a365296286db9e4d5a89b2ec08f410afde0cfaa0/packs';
 const _classicalLexicaPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8c1a55b203db664e3f7bb044af966771b8e2abfe/packs';
 const _camenaWave2Packs =
@@ -1372,7 +1374,7 @@ final _camenaDuCange1710 = CatalogueEntry.made(
 );
 
 final _duCange1736Ocr = CatalogueEntry.made(
-  16.4,
+  53.1,
   () => PackInfo(
     id: 'ducange-1736-ocr',
     title: 'Du Cange Glossarium Mediae et Infimae Latinitatis · 1736–1740 (OCR, needs review)',
@@ -1398,8 +1400,8 @@ final _duCange1736Ocr = CatalogueEntry.made(
       'Generated TEI, candidate JSONL, and per-volume SHA-256 provenance metadata are mirrored under lexicons/a/ducange-1736-ocr/.',
     ],
   ),
-  madeAt: _camenaDuCangePacks,
-  madeSha256: 'ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7',
+  madeAt: _duCange1736Packs,
+  madeSha256: '2ffbf4dd742b2ed9132a3da92b0c5b1578debfe52a911b837666583d2255f31c',
 );
 
 final _forcelliniDeVitOcr = CatalogueEntry.made(

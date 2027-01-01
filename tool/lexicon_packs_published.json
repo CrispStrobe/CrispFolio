@@ -681,6 +681,17 @@
           "sha256": "ccfc954307cab9550952f55d8804c8c6073cd11f6bd6499a535b552cd86bd631"
         }
       ]
+    },
+    {
+      "revision": "a365296286db9e4d5a89b2ec08f410afde0cfaa0",
+      "note": "Rebuilt Du Cange 1736 OCR pack with unified structured lexical importer.",
+      "files": [
+        {
+          "path": "packs/ducange-1736-ocr.folio.gz",
+          "bytes": 53125226,
+          "sha256": "2ffbf4dd742b2ed9132a3da92b0c5b1578debfe52a911b837666583d2255f31c"
+        }
+      ]
     }
   ]
 }
