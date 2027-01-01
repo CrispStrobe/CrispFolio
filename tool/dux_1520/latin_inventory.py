@@ -1,4 +1,5 @@
 """Inventory prebuilt dataset packs, retaining only line-annotated Latin sources."""
+import argparse
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 import gzip
@@ -10,6 +11,12 @@ import time
 
 REPO = 'cstr/crispfolio-sources'
 REVISION = '27e11985c6dd7381510782d708ed2dae0f9ffc4e'
+
+
+def print_packs():
+    register = json.loads((Path(__file__).resolve().parents[1] /
+                           'dux_witnesses_published.json').read_bytes())
+    return {entry['pack_path']: entry for entry in register['witnesses'] if entry['kind'] == 'print'}
 
 
 def classify(stream):
@@ -58,11 +65,15 @@ def inspect(item):
 
 def main():
     from huggingface_hub import HfApi
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--scope', choices=('catalogue', 'dux-1520'), default='catalogue')
+    args = parser.parse_args()
+    expected = print_packs() if args.scope == 'dux-1520' else None
     files = [f for f in HfApi(token=False).list_repo_tree(REPO, path_in_repo='packs',
              recursive=True, revision=REVISION, repo_type='dataset')
-             if f.path.endswith(('.folio', '.folio.gz'))]
-    if not files:
-        raise ValueError('Empty inventory')
+             if f.path.endswith(('.folio', '.folio.gz')) and (expected is None or f.path in expected)]
+    if not files or (expected is not None and {f.path for f in files} != expected.keys()):
+        raise ValueError('Missing source packs in the pinned snapshot')
     print('Snapshot', REVISION, len(files), 'files', flush=True)
     records = []
     with ThreadPoolExecutor(max_workers=3) as pool:
@@ -72,7 +83,8 @@ def main():
                 print(len(records), record['path'], record['status'], flush=True)
     counts = Counter(r['status'] for r in records)
     print('Inventory', counts)
-    Path('inventory.json').write_text(json.dumps(dict(revision=REVISION, counts=counts, files=records)))
+    Path('inventory.json').write_text(json.dumps(dict(
+        revision=REVISION, scope=args.scope, counts=counts, files=records)))
     if counts['failed']:
         raise RuntimeError('Incomplete inventory')
 

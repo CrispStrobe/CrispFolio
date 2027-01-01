@@ -28,8 +28,12 @@ def body_rows_of(data):
         if len(key) < 30:
             continue
         trigrams = {key[i:i + 3] for i in range(len(key) - 2)}
-        rows.append((key, trigrams, {'id': row['id'], 'text': row['prediction'],
-                                     'source': data['source_url'], 'bbox': row['bbox']}))
+        evidence = {'id': row['id'], 'text': row['prediction'],
+                    'source': data['source_url'], 'bbox': row['bbox']}
+        for field in ('image_sha256', 'model_sha256', 'source_sha256'):
+            if field in data:
+                evidence[field] = data[field]
+        rows.append((key, trigrams, evidence))
     return rows
 
 

@@ -6,7 +6,7 @@ import os
 import sys
 import gzip
 
-from latin_inventory import REPO, REVISION
+from latin_inventory import REPO, REVISION, print_packs
 
 
 def digest(path):
@@ -17,11 +17,19 @@ def main():
     report = json.loads(Path('inventory.json').read_bytes())
     if report['revision'] != REVISION or report['counts'].get('failed'):
         raise ValueError('Snapshot audit incomplete')
+    registered = print_packs()
+    if report['scope'] == 'dux-1520':
+        audited = {item['path']: item['sha256'] for item in report['files'] if item['status'] == 'candidate'}
+        if audited != {path: item['pack_sha256'] for path, item in registered.items()}:
+            raise ValueError('Dux snapshot audit incomplete')
+    elif report['scope'] != 'catalogue':
+        raise ValueError('Unknown snapshot audit scope')
     root = Path('readings')
     maps = json.loads((root / 'boundaries.json').read_bytes())
-    prints = {w['id']: w for w in json.loads(Path('tool/dux_witnesses_published.json').read_bytes())
-              ['witnesses'] if w['kind'] == 'print'}
-    files = [Path('inventory.json'), root / 'boundaries.json', Path('docs/DUX_READING_V2.md')]
+    prints = {w['id']: w for w in registered.values()}
+    files = [Path('inventory.json'), root / 'boundaries.json', Path('docs/DUX_READING_V2.md'),
+             Path('docs/benchmarks/dux-1520-i30-print.tei.xml')]
+    companion_count = 0
     for item in maps:
         if item['id'] not in prints:
             continue
@@ -31,10 +39,11 @@ def main():
         if item['licence'] != w['licence'] or len(item['boundaries']) != w['passages']:
             raise ValueError('Dux metadata mismatch')
         files.append(root / (item['reading'] + '.folio.gz'))
+        companion_count += 1
         with gzip.open(files[-1], 'rb') as f:
             if f.read(8) != b'FOLIO1\n\n':
                 raise ValueError('Not a pack')
-    if prints or len(files) != 7:
+    if prints or companion_count != 4:
         raise ValueError('Expected exactly four print companions')
     prefix = 'audit/dux-reading-v2/' + os.environ['GITHUB_SHA']
     if sys.argv[1:] == ['--check']:

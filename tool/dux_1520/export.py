@@ -144,7 +144,9 @@ def export(source, output, witness, first, last, corrections=(), image_sizes=Non
         receipt['layouts'][data['layout']] += 1
         receipt['model_sha256'].add(data['model_sha256'])
         receipt['page_sources'].append({k: data[k] for k in ('scan', 'source_url', 'image_sha256', 'layout')}
-                                       | {'image_size': size, 'recognition_run': data.get('recognition_run')})
+                                       | {'image_size': size, 'recognition_run': data.get('recognition_run')}
+                                       | {k: data[k] for k in ('canvas', 'source_pdf', 'registration_sha256')
+                                          if k in data})
         unknown = {row['region'] for row in data['lines']} - REGIONS.keys()
         if unknown:
             raise ValueError(f'Scan {scan} contains unknown regions: {sorted(unknown)}')

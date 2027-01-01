@@ -1,6 +1,14 @@
 name: Latin OCR inventory and companion release
 on:
   workflow_dispatch:
+    inputs:
+      scope:
+        description: Source inventory to run before releasing the four Dux companions
+        type: choice
+        default: catalogue
+        options:
+          - catalogue
+          - dux-1520
 permissions:
   contents: read
 jobs:
@@ -26,7 +34,10 @@ jobs:
       - run: dart pub get
       - run: dart analyze tool/build_latin_readings.dart
       - run: dart test packages/folio_import/test/latin_reading_test.dart
-      - run: python tool/dux_1520/latin_inventory.py
+      - run: python -m unittest discover -s tool/dux_1520 -p 'test_*.py'
+      - run: python tool/dux_1520/latin_inventory.py --scope "$LATIN_INVENTORY_SCOPE"
+        env:
+          LATIN_INVENTORY_SCOPE: ${{ inputs.scope }}
       - run: dart run tool/benchmark_dux_reading.dart candidates | grep -v '^MAP '
         shell: bash
       - run: dart run tool/build_latin_readings.dart readings candidates
@@ -39,6 +50,7 @@ jobs:
             inventory.json
             readings/boundaries.json
             readings/maimonides-dux-1520-*.folio.gz
+            docs/benchmarks/dux-1520-i30-print.tei.xml
       - if: github.ref == 'refs/heads/main'
         run: python tool/dux_1520/publish_readings.py --publish
         env:
