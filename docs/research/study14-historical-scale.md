@@ -1,6 +1,15 @@
 # STUDY-14: real historical corpus scalability
 
-**Status: executable protocol; measured results pending the reference workflow.**
+**Status: first reference run passed on 2027-01-01.** [Successful run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179594184) at commit `1c34048e9a07dc66142fbebec831665cf69b10a0`; [archived measurements](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179594184/artifacts/18417941208) (ZIP digest `sha256:572c66142c04feeec4a7707b56f86094e07785037544debbeda0d366fcae9fb2`).
+
+| Historical tokens | Source-file packs | Cold / warm index (ms) | First hit p50 / p95 (ms) | Full query p50 / p95 (ms) | Hits (independent count matched) | Index bytes | Peak process RSS (MiB) | Cancel parity |
+|---:|---:|---:|---:|---:|---:|---:|---:|---|
+| 100,019 | 5 | 445.99 / 248.36 | 0.519 / 14.130 | 2.775 / 16.269 | 5,401 | 1,249,883 | 629.3 | pass |
+| 1,000,030 | 9 | 3,752.00 / 2,278.49 | 2.887 / 35.022 | 9.406 / 50.071 | 60,305 | 10,842,158 | 1,132.7 | pass |
+
+Both actual token and passage counts matched their independently prepared
+inputs. These are one-run descriptive performance measurements, not guaranteed
+latencies on other machines.
 
 This protocol replaces repeated synthetic token patterns with real
 historical annotated word streams at approximately 100,000 and
