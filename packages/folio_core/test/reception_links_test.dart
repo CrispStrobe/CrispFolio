@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(90));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(100));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -324,6 +324,14 @@ void main() {
           'rec-miskawayh-tusi-akhlaq',
           'rec-dignaga-dharmakirti-pv',
           'rec-ashari-luma-rushd-kashf',
+          'rec-parmenides-plato-sophist',
+          'rec-epicurus-lucretius-drn',
+          'rec-dionysius-eriugena-periphyseon',
+          'rec-eriugena-cusa-docta-ignorantia',
+          'rec-bhartrhari-dignaga-ps',
+          'rec-shankara-ramanuja-sribhashya',
+          'rec-descartes-husserl-ideen',
+          'rec-maimonides-guide-weiss-german',
         ]),
       );
       expect(
@@ -332,11 +340,19 @@ void main() {
       );
       expect(resolveLocusWorkId('Dignāga, Pramāṇasamuccaya I.3'), 'work:dignaga/pramanasamuccaya');
       expect(resolveLocusWorkId('Maimonides, Eight Chapters 4'), 'work:maimonides/eight-chapters');
+      expect(
+        resolveLocusWorkId('John Scottus Eriugena, Periphyseon I.441A'),
+        'work:john-scottus-eriugena/periphyseon',
+      );
+      expect(resolveLocusWorkId('Bhartṛhari, Vākyapadīya II'), 'work:bhartrhari/vakyapadiya');
+      expect(resolveLocusWorkId('Rāmānuja, Śrībhāṣya I.1.1'), 'work:ramanuja/sribhashya');
+      expect(resolveLocusWorkId('Husserl, Ideas I §31'), 'work:edmund-husserl/ideen');
+      expect(resolveLocusWorkId('Al-Ghazālī, Mustaṣfā I'), 'work:al-ghazali/al-mustasfa');
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(300));
+      expect(resolvedConcepts, greaterThanOrEqualTo(325));
     },
   );
 

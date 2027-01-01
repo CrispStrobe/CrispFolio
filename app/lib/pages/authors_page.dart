@@ -665,6 +665,23 @@ class _ReceptionLinksSection extends StatelessWidget {
                     );
                   },
                 ),
+              ActionChip(
+                key: const ValueKey('reception-copy-tsv'),
+                visualDensity: VisualDensity.compact,
+                avatar: const Icon(Icons.copy, size: 16),
+                label: Text(tr('Copy TSV')),
+                onPressed: () =>
+                    unawaited(Clipboard.setData(ClipboardData(text: exportReceptionTsv(links)))),
+              ),
+              ActionChip(
+                key: const ValueKey('reception-copy-graphml'),
+                visualDensity: VisualDensity.compact,
+                avatar: const Icon(Icons.hub_outlined, size: 16),
+                label: const Text('GraphML'),
+                onPressed: () => unawaited(
+                  Clipboard.setData(ClipboardData(text: exportReceptionGraphMl(links))),
+                ),
+              ),
             ],
           ),
           if (shelf != null && relatedInstalled.isNotEmpty)
