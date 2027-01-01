@@ -6,7 +6,10 @@
         <title>Dux neutrorum I.30 §2 · normalized 1520 print sample</title>
         <author>Moses Maimonides</author>
       </titleStmt>
-      <publicationStmt><p>CrispFolio editorial pilot for the Paris 1520 printing.</p></publicationStmt>
+      <publicationStmt>
+        <p>CrispFolio editorial pilot for the Paris 1520 printing. Scan sources are credited in the witness list.</p>
+        <availability><licence target="LicenseRef-NoC-NC-1.0">As recorded for the source witness packs, <ref target="https://rightsstatements.org/vocab/NoC-NC/1.0/">No Copyright – Non-Commercial Use Only 1.0</ref>.</licence></availability>
+      </publicationStmt>
       <sourceDesc>
         <listWit>
           <witness xml:id="bamberg">Bamberg, .5 C 11#2, f. XIr, CrispFolio 21.45
