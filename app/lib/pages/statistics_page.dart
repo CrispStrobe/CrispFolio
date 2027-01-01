@@ -10,6 +10,7 @@ import '../parts/hits.dart';
 import '../parts/status_bar.dart';
 import '../theme.dart';
 import '../words/words.dart';
+import 'benchmark_page.dart';
 import 'console_page.dart';
 import 'phrases_page.dart';
 import 'reader_page.dart';
@@ -519,6 +520,12 @@ class _StatisticsPageState extends State<StatisticsPage> {
       unawaited(Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => page)));
     }
 
+    void openBenchmark() {
+      unawaited(
+        Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => const BenchmarkPage())),
+      );
+    }
+
     final others = _othersFor(ShelfScope.of(context).items);
     final matches = hits?.fold<int>(0, (n, h) => n + h.spans.length);
     final maxRate = hits != null && _spread.isNotEmpty
@@ -533,6 +540,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
               tooltip: 'Research recipes',
               icon: const Icon(Icons.science_outlined),
               onPressed: openResearch,
+            ),
+          if (!compact)
+            IconButton(
+              key: const ValueKey('open-benchmark-suite'),
+              tooltip: 'Benchmark suite',
+              icon: const Icon(Icons.fact_check_outlined),
+              onPressed: openBenchmark,
             ),
           IconButton(
             tooltip: 'Workbench Console',
@@ -590,7 +604,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
             padding: const EdgeInsets.fromLTRB(20, 16, 20, 40),
             children: [
               if (compact)
-                TextButton(onPressed: openResearch, child: const Text('Research recipes')),
+                Wrap(
+                  spacing: 8,
+                  children: [
+                    TextButton(onPressed: openResearch, child: const Text('Research recipes')),
+                    TextButton(onPressed: openBenchmark, child: const Text('Benchmark suite')),
+                  ],
+                ),
               if (hits != null) ...[
                 _Words(
                   tr('Words that often stand near'),

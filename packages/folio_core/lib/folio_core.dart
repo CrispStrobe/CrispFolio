@@ -153,3 +153,4 @@ export 'src/adjudication.dart';
 export 'src/study_job.dart';
 export 'src/notebook.dart';
 export 'src/intertext_network.dart';
+export 'src/study_benchmark.dart';

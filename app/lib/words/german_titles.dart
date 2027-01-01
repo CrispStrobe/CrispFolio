@@ -710,4 +710,6 @@ const germanTitles = {
       'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
   'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
       'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 Einträge',
+  'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
 };
