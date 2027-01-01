@@ -4,6 +4,7 @@ import hashlib
 import json
 from pathlib import Path
 import time
+from urllib.error import HTTPError
 from urllib.request import Request, urlopen
 
 from PIL import Image
@@ -14,8 +15,17 @@ MANIFEST = HOST + 'presentation/iiif/gallica/1.0.0/presentation/v3/' + ARK + '/m
 
 
 def get(url):
-    with urlopen(Request(url, headers={'User-Agent': 'CrispFolio/1.0 (Dux research)'}), timeout=60) as response:
-        return response.read()
+    request = Request(url, headers={'User-Agent': 'CrispFolio/1.0 (Dux research)'})
+    for attempt in range(3):
+        try:
+            with urlopen(request, timeout=70) as response:
+                return response.read()
+        except (HTTPError, TimeoutError) as exc:
+            if isinstance(exc, HTTPError) and exc.code not in (502, 503, 504):
+                raise
+            if attempt == 2:
+                raise
+            time.sleep(15 * (attempt + 1))
 
 
 def acquire(root, scans):
@@ -31,16 +41,28 @@ def acquire(root, scans):
         if not 1 <= scan <= len(items):
             raise ValueError(scan)
         canvas = items[scan - 1]
-        url = HOST + f'image/iiif/gallica/1.0.0/image/v3/{ARK}/f{scan}/full/,2400/0/default.jpg'
+        body = canvas['items'][0]['items'][0]['body']
+        print('Canvas', scan, canvas['id'], body.get('service'), flush=True)
+        services = body['service']
+        if isinstance(services, dict):
+            services = [services]
+        service = next(s['id'] for s in services if s.get('type') == 'ImageService3')
+        prefix = HOST + f'image/iiif/gallica/1.0.0/image/v3/{ARK}/'
+        if not service.startswith(prefix) or not service[len(prefix):].strip('/').removeprefix('f').isdigit():
+            raise ValueError(f'Confirm provider service for canvas {scan}: {service}')
+        url = service.rstrip('/') + '/full/max/0/default.jpg'
         out = folder / f'{scan:05d}.jpg'
         meta = out.with_suffix('.json')
         if not out.exists():
-            time.sleep(2)
+            time.sleep(3)
             tmp = out.with_suffix('.part')
             tmp.write_bytes(get(url))
             with Image.open(tmp) as im:
                 im.verify()
             tmp.replace(out)
+            time.sleep(out.stat().st_size / 180000)
+        elif not meta.exists():
+            raise ValueError(f'Unverified cached image {out}')
         with Image.open(out) as im:
             im.load()
             if im.format != 'JPEG' or min(im.size) < 600:
