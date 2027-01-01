@@ -587,4 +587,77 @@ void main() {
       expect((page2['hits'] as List).single['dictionary'], 'dict-b');
     },
   );
+
+  test(
+    'untyped OCR <note>...needs_review</note> and PackInfo OCR metadata propagate reviewStatus and provisional across define/search/senses',
+    () async {
+      // 1. Untyped <note> (like Forcellini, Wahrmund, Sen, Smith & Hall, Ingerslev, Horae, Du Cange).
+      const ocrTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="f1" n="f1">
+          <form><orth xml:lang="la">virtus</orth></form>
+          <sense><def>courage, excellence</def></sense>
+          <note>Forcellini 1828, vol. 2, OCR line 120; needs_review</note>
+        </entry>
+      </body></text></TEI>''';
+      final teiPack = Pack.open(
+        importTeiDictionary(ocrTei, _info('forcellini-test', 'la', 'lexicon')).pack.build(),
+      );
+      expect(lexicalEntryRecord(teiPack, 0).provisional, isTrue);
+
+      // 2. Already-built OCR pack without head.review, carrying needs_review in PackInfo.notes.
+      final ocrInfo = PackInfo(
+        id: 'legacy-ocr',
+        title: 'Legacy OCR Lexicon',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'OCR scan, needs_review',
+        source: 'test',
+        references: 'lexicon',
+        notes: const ['Automated OCR candidate extraction, needs_review.'],
+      );
+      final legacyBuilder = PackBuilder(ocrInfo);
+      final start = legacyBuilder.tokenCount;
+      legacyBuilder
+        ..passage('fides')
+        ..token('fides', after: '\n', layers: const {'lemma': 'fides'})
+        ..token('trust, faith', after: '\n');
+      legacyBuilder.annotations
+        ..add(Annotation('head', start, start, const {'text': 'fides'}))
+        ..add(
+          Annotation('lexical', start, legacyBuilder.tokenCount, const {
+            'json':
+                '{"id":"fides","headword":"fides","language":"la","structure":"explicit","senses":[{"id":"fides.s1","order":1,"definition":"trust, faith"}]}',
+          }),
+        );
+      final legacyPack = Pack.open(legacyBuilder.build());
+      expect(lexicalEntryRecord(legacyPack, 0).provisional, isTrue);
+
+      final lib = MemoryLibrary([teiPack, legacyPack]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+
+      for (final (word, dict, meaning) in [
+        ('virtus', 'forcellini-test', 'courage'),
+        ('fides', 'legacy-ocr', 'trust'),
+      ]) {
+        final defRes = await define(lib, {'word': word, 'dictionary': dict});
+        final entry = (defRes['entries'] as List).single as Json;
+        expect(entry['reviewStatus'], 'needs_review', reason: dict);
+        expect((entry['lexical'] as Map)['provisional'], isTrue, reason: dict);
+        expect(
+          ((await searchLemmas(lib, {'query': word, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+        expect(
+          ((await searchSenses(lib, {'query': meaning, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+      }
+    },
+  );
 }
