@@ -1,5 +1,8 @@
 part of '../catalogue.dart';
 
+const _sedraPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/4731337372d91b04b891721489c12ff02657a477/packs';
+
 /// Read from raw GitHub because its archive domain limits cross-origin requests.
 Stream<String> _laneTei(Loader fetch) async* {
   const files = <String>[
@@ -348,7 +351,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-syc', 'syc', 'Classical Syriac'),
   _payneSmith1903Ocr,
   CatalogueEntry(
-    12.2,
+    14.6,
     () => PackInfo(
       id: 'sedra-syriac',
       title: 'Sedra Syriac Lexicon',
@@ -405,8 +408,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       }
       return result;
     },
-    madeAt: _classicalLexicaPacks,
-    madeSha256: 'a4c6cf540e98dad0014eaf0c1377fec1f7e4fe99a6440dc12fb697e34dd1c135',
+    madeAt: _sedraPacks,
+    madeSha256: '639c65ceccfa2de972082236151f9c1f8ffdb632e0e76e65a3ed416a81ad72d8',
     alsoMade: true,
   ),
   CatalogueEntry(

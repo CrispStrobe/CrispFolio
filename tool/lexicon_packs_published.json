@@ -692,6 +692,17 @@
           "sha256": "2ffbf4dd742b2ed9132a3da92b0c5b1578debfe52a911b837666583d2255f31c"
         }
       ]
+    },
+    {
+      "revision": "4731337372d91b04b891721489c12ff02657a477",
+      "note": "Rebuilt Sedra Syriac V pack with unified structured-lexical importer.",
+      "files": [
+        {
+          "path": "packs/sedra-syriac.folio.gz",
+          "bytes": 14639493,
+          "sha256": "639c65ceccfa2de972082236151f9c1f8ffdb632e0e76e65a3ed416a81ad72d8"
+        }
+      ]
     }
   ]
 }

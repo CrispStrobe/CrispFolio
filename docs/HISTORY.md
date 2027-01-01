@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt Sedra Syriac V pack with unified structured-lexical import (HF `4731337372d91b04b891721489c12ff02657a477`).**
+  - Regenerated the Tier B `sedra-syriac` pack (33,445 articles, 14,639,493 bytes, SHA-256 `639c65ce…`) from the verified SEDRA v5 tables; added a dedicated `_sedraPacks` pin and updated size/hash, publication register and audit receipts.
+
 - **Rebuilt Du Cange 1736 OCR pack with unified structured-lexical import (HF `a365296286db9e4d5a89b2ec08f410afde0cfaa0`).**
   - Regenerated `ducange-1736-ocr` (19,429 articles, 53.1 MB compressed), preserved its Tier A PDM provenance and updated its own catalogue pin/size/hash, publication register and source audit.
 
