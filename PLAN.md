@@ -188,7 +188,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently claimed — pick an open lane below, add your claim here, and push to `origin/main` before starting)* | — | — | — |
+| **PAIR-01** | In progress | Catalogue work-title & author pairing reconciliation for already-catalogued speculative philosophy works (al-Ghazālī *al-Munqidh* & *Kīmiyāʾ*, Aquinas *Summa* I-II/II-II/III, Alcinous/Albinus *Didaskalikos*, Plotinus *Enneads*, Proclus *Elements*/*Platonic Theology*/*In Cratylum*, plus related speculative authors) | `packages/folio_core/lib/src/work_titles.dart`, `packages/folio_core/lib/src/authors.dart`, `packages/folio_core/lib/src/work_parts.dart`, `packages/folio_import/test/work_corpus_test.dart`, `packages/folio_core/test/` |
 
 #### Open Lanes
 - [ ] **PAIR-01 (P0) Catalogue Work-Title & Author Pairing Reconciliation:** Fix broken cross-language work groupings for works *already* in `packages/folio_import/lib/src/works/*.g.dart` where diacritic/spelling/author mismatches prevent CrispFolio from pairing them:
