@@ -1,0 +1,87 @@
+{
+  "witness": "Oxford, MS. Bodl. 437",
+  "archive_sha256": "d3cca2dd9a6afa8c57aed91ff4b6373b10af3c43162494fda3b9369eb530932f",
+  "method": "Review the edge contact sheets. Exclude only line polygons entirely outside the selected boundary when the scan-scale profile matches and a dark separator spans the entire line. Keep the archived recognition on the six unopened test images.",
+  "default_guarded_profile": {
+    "witness": "Oxford, MS. Bodl. 437",
+    "archive_sha256": "d3cca2dd9a6afa8c57aed91ff4b6373b10af3c43162494fda3b9369eb530932f",
+    "reserved_unopened_scans": [
+      31,
+      32,
+      118,
+      119,
+      231,
+      232
+    ],
+    "thresholds": {
+      "fraction": 0.1,
+      "minimum_central_dark_fraction": 0.99,
+      "maximum_separator_gray_exclusive": 70,
+      "minimum_ruler_median_gray": 130,
+      "minimum_leaf_median_gray": 145,
+      "line_gate": "Every sampled separator row spanning the candidate bounding box is dark"
+    },
+    "total_audited_scans": 232,
+    "matching_profile": 231,
+    "unmatched_profile": [
+      87
+    ],
+    "scans_with_changed_layout": 231,
+    "detected_lines": 18377,
+    "potential_exclusions": 4785,
+    "potential_exclusions_with_text": 3229,
+    "unverified_in_band_preserved": 14,
+    "pilot_scans_with_matching_profile": 22,
+    "pilot_exclusions": 467
+  },
+  "contact_sheets": {
+    "edges-001-050.jpg": "ab6df0bf7929681093e4aaf7fb77338131c05292e2adb6d8c3f8f1f0b548b88c",
+    "edges-051-098.jpg": "acd965f364034db83abaf97341930e28c888b46c0a7e0c0e379b513b6774508e",
+    "edges-099-148.jpg": "c7de99460fcfa2eaef1c5ce789ee6b3a28bf6e8b22b5a8f3efff3a8fca7b3979",
+    "edges-149-196.jpg": "35d123bceaef39fedf8a4bd72e5c7abc749a90522bdcf4a0be2c021d714a1c68",
+    "edges-197-238.jpg": "22795841c83aaff5e014dc8180d2a42551b5e273e415551ed2c90f58268380d3"
+  },
+  "scan_87_edge_review_sha256": "d205bb2235c6a6eb4badd52d8e2f5211a102b64bfea1da393c08af6618801970",
+  "staged_candidate": {
+    "total_canvases": 238,
+    "filtered_canvases": 232,
+    "reserved_unchanged_scans": [
+      31,
+      32,
+      118,
+      119,
+      231,
+      232
+    ],
+    "removed_detections": 4808,
+    "removed_detections_with_text": 3244,
+    "scan_87": {
+      "folio": "44r",
+      "fraction": 0.13,
+      "excluded": 23,
+      "profile": {
+        "separator_dark_fraction": 1.0,
+        "scale_median_gray": 146.0,
+        "leaf_median_gray": 208.0,
+        "matches_profile": true
+      },
+      "scan_sha256": "d5318d63e0e99fdbb5b6e67d7c1815789896c8dc52c42cfbd45bfcdbd4b51b76",
+      "new_layout_sha256": "0b906164d659bf6e28f226e4d14a3db61108f61d81dd1afa40c21c8f019aab57"
+    },
+    "preservation": "Every retained PAGE TextLine matches its original XML. The six reserved XML payloads are byte-identical.",
+    "pack_sha256": "5a9fb3089ad771500f78701b0cd5af6d521b43740f658746102ea1d17a4bf9a4",
+    "sealed_job_sha256": "96258875ce6641f8fd301f1f799b44d18a464363f7a1421f67f8268af08bd01c",
+    "indexed_canvases": 238,
+    "reader_passages": 13733,
+    "tokens": 158540
+  },
+  "reference_bridge": {
+    "original_text_lines": 16961,
+    "mapped_text_lines": 13727,
+    "archived_text_lines_without_candidate_ref": 3234,
+    "candidate_references_shifted": 6446,
+    "method": "Match the original and the candidate by IIIF canvas and PAGE line ID, then require identical reader text.",
+    "csv_sha256": "0f6e222cfaec8bb15672a33d3ff5d6c2d8aee3f292878fa9768e470b2a67a5cd"
+  },
+  "qualification": "Layout-only review candidate. The original installed pack keeps the active local references. The candidate has no manuscript CER measurement."
+}
