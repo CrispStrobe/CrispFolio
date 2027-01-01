@@ -14,8 +14,8 @@ PackInfo edition(String id, String? author) => PackInfo(
 void main() {
   test('every pilot factual claim has a reviewed authority, rights and evidence', () {
     final ids = canonicalScholarlyAuthors.map((a) => a.id).toSet();
-    expect(cataloguePilotDateClaims, hasLength(154));
-    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(51));
+    expect(cataloguePilotDateClaims, hasLength(180));
+    expect(cataloguePilotDateClaims.map((c) => c.authorId).toSet(), hasLength(62));
     for (final claim in cataloguePilotDateClaims) {
       expect(ids, contains(claim.authorId));
       expect(claim.licence.storeSafe, isTrue);

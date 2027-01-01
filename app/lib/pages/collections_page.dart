@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart' show kIsWeb;
+import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 import 'package:material_ui/material_ui.dart';
@@ -72,13 +73,21 @@ enum _LicenceFilter { all, tierA, tierB, permissive, ccBy, shareAlike, nonCommer
 
 enum _CatalogueSort { defaultOrder, authorAsc, titleAsc, editionCountDesc }
 
+enum _CatalogueGroup { source, author, work }
+
 const _catalogueFilterId = ':catalogue';
 
 /// Scholarly source browser and search across the catalogue and all collections,
 /// supporting both the canonical `Author → Work → Language → Source / Variant`
 /// hierarchy, with a page for each level, and technical corpus/collection browsing, with 1-row dropdown filters.
 class CollectionsPage extends StatefulWidget {
-  const CollectionsPage({super.key, this.collection, this.initialQuery, this.byAuthor = false});
+  const CollectionsPage({
+    super.key,
+    this.collection,
+    this.initialQuery,
+    this.byAuthor = false,
+    this.initialFilter,
+  });
 
   /// Null for all sources (catalogue + collections).
   final Collection? collection;
@@ -89,6 +98,9 @@ class CollectionsPage extends StatefulWidget {
   /// Whether to start in `Author → Work → Variant` grouping instead of the
   /// technical per-collection list.
   final bool byAuthor;
+
+  /// Optional shareable filter state decoded from a URI (`CAT-01` / `CAT-03`).
+  final CatalogueFilterState? initialFilter;
 
   @override
   State<CollectionsPage> createState() => _CollectionsPageState();
@@ -122,6 +134,43 @@ class _CollectionsPageState extends State<CollectionsPage> {
       _facets.isEmpty || matchesCatalogueFacets(_claims(info), _facets.values);
 
   @override
+  void initState() {
+    super.initState();
+    final f = widget.initialFilter;
+    if (f != null) {
+      _query = f.query.isNotEmpty ? f.query : (widget.initialQuery ?? '');
+      _field.text = _query;
+      _collectionId = f.collectionId;
+      _language = f.language;
+      _licence = _LicenceFilter.values.firstWhere(
+        (v) => v.name == f.licence,
+        orElse: () => _LicenceFilter.all,
+      );
+      _sort = _CatalogueSort.values.firstWhere(
+        (v) => v.name == f.sort,
+        orElse: () => _CatalogueSort.defaultOrder,
+      );
+      _group = _CatalogueGroup.values.firstWhere(
+        (v) => v.name == f.groupBy,
+        orElse: () => widget.byAuthor ? _CatalogueGroup.author : _CatalogueGroup.source,
+      );
+      _letter = f.letter;
+      _facets = Map.of(f.facets);
+      final order = CatalogueDateOrder.values.firstWhere(
+        (v) => v.name == f.dateOrder,
+        orElse: () => CatalogueDateOrder.source,
+      );
+      _dates = CatalogueDateSelection(
+        kind: f.dateKind,
+        coverage: f.dateCoverage,
+        from: f.dateFrom,
+        through: f.dateThrough,
+        order: order,
+      );
+    }
+  }
+
+  @override
   void didChangeDependencies() {
     super.didChangeDependencies();
     final restricted = storeBuild || ShelfScope.of(context).forStore;
@@ -140,7 +189,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
   late final _field = TextEditingController(text: widget.initialQuery ?? '');
   Timer? _pause;
   late String _query = widget.initialQuery ?? '';
-  late bool _byAuthor = widget.byAuthor;
+  late _CatalogueGroup _group = widget.byAuthor ? _CatalogueGroup.author : _CatalogueGroup.source;
+  bool get _byAuthor => _group != _CatalogueGroup.source;
   String? _collectionId;
   String? _language;
   ArabicCoverageFilter? _coverage;
@@ -149,6 +199,22 @@ class _CollectionsPageState extends State<CollectionsPage> {
 
   /// The first letter of the authors to show.
   String? _letter;
+
+  CatalogueFilterState _currentFilterState() => CatalogueFilterState(
+    query: _query,
+    collectionId: _collectionId,
+    language: _language,
+    licence: _licence.name,
+    sort: _sort.name,
+    groupBy: _group.name,
+    letter: _letter,
+    facets: _facets,
+    dateKind: _dates.kind,
+    dateFrom: _dates.from,
+    dateThrough: _dates.through,
+    dateCoverage: _dates.coverage,
+    dateOrder: _dates.order.name,
+  );
 
   @override
   void dispose() {
@@ -421,23 +487,28 @@ class _CollectionsPageState extends State<CollectionsPage> {
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
           if (widget.collection == null) ...[
-            PopupMenuButton<bool>(
+            PopupMenuButton<_CatalogueGroup>(
               tooltip: tr('Group by'),
               onSelected: (v) => setState(() {
-                _byAuthor = v;
+                _group = v;
                 _letter = null;
               }),
               itemBuilder: (_) => [
-                PopupMenuItem(value: true, child: Text(tr('By author'))),
-                PopupMenuItem(value: false, child: Text(tr('By source'))),
+                PopupMenuItem(value: _CatalogueGroup.author, child: Text(tr('By author'))),
+                PopupMenuItem(value: _CatalogueGroup.work, child: Text(tr('By work'))),
+                PopupMenuItem(value: _CatalogueGroup.source, child: Text(tr('By source'))),
               ],
               child: _filterChip(
                 context,
-                label: _byAuthor ? tr('By author') : tr('By source'),
-                active: _byAuthor,
+                label: switch (_group) {
+                  _CatalogueGroup.author => tr('By author'),
+                  _CatalogueGroup.work => tr('By work'),
+                  _CatalogueGroup.source => tr('By source'),
+                },
+                active: _group != _CatalogueGroup.source,
               ),
             ),
-            if (_byAuthor)
+            if (_group == _CatalogueGroup.author)
               PopupMenuButton<String>(
                 tooltip: tr('First letter'),
                 onSelected: (v) => setState(() => _letter = v.isEmpty ? null : v),
@@ -532,6 +603,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
               active: _sort != _CatalogueSort.defaultOrder,
             ),
           ),
+          if (_hasFilters || _group != _CatalogueGroup.source)
+            IconButton(
+              key: const ValueKey('copy-catalogue-filter-link'),
+              tooltip: tr('Copy filter link'),
+              visualDensity: VisualDensity.compact,
+              icon: const Icon(Icons.link, size: 18),
+              onPressed: () async {
+                final uri = _currentFilterState().toShareUri().toString();
+                await Clipboard.setData(ClipboardData(text: uri));
+                if (!context.mounted) return;
+                ShelfScope.maybeOf(context)?.notices.say(tr('Filter link copied'));
+              },
+            ),
           if (_hasFilters)
             TextButton(
               onPressed: () {
@@ -628,6 +712,23 @@ class _CollectionsPageState extends State<CollectionsPage> {
       if (fitting.works.isEmpty) continue;
       // Under any of the names that it has in our sources.
       final known = '${a.author} $name ${a.spellings.join(' ')}';
+      if (_group == _CatalogueGroup.work) {
+        for (final w in fitting.works) {
+          if (query.isEmpty ||
+              names('$known ${w.title} ${w.shownTitle}') ||
+              w.translators.any(names) ||
+              w.variants.any(
+                (t) =>
+                    ids.contains(t.id) ||
+                    t.isScan &&
+                        (_matchesQueryInfo(t.info, _query) ||
+                            (t.facsimile?.witness.matches(_query) ?? false)),
+              )) {
+            works.add(w);
+          }
+        }
+        continue;
+      }
       final itself = query.isEmpty || a.author.isNotEmpty && names(known);
       if (itself) authors.add(fitting);
       if (query.isEmpty) continue;

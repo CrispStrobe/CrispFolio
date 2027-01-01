@@ -15,20 +15,47 @@ void main() {
   test('every pilot claim names a real canonical work and original evidence', () {
     final ids = canonicalScholarlyWorks.map((w) => w.id).toSet();
     final primaryByWork = <String, int>{};
+    final traditionsByWork = <String>{};
+    final regionsByWork = <String>{};
     for (final claim in cataloguePilotClaims) {
       expect(ids, contains(claim.targetId));
       expect(claim.scope, CatalogueFacetScope.work);
       expect(claim.source, isNotEmpty);
       expect(claim.licence.storeSafe, isTrue);
-      expect(claim.dimension, anyOf(CatalogueFacetDimension.subject, CatalogueFacetDimension.form));
+      expect(
+        claim.dimension,
+        anyOf(
+          CatalogueFacetDimension.subject,
+          CatalogueFacetDimension.form,
+          CatalogueFacetDimension.tradition,
+          CatalogueFacetDimension.region,
+        ),
+      );
       if (claim.primary) {
         expect(claim.dimension, CatalogueFacetDimension.subject);
         primaryByWork.update(claim.targetId, (n) => n + 1, ifAbsent: () => 1);
       }
+      if (claim.dimension == CatalogueFacetDimension.tradition) {
+        traditionsByWork.add(claim.targetId);
+      }
+      if (claim.dimension == CatalogueFacetDimension.region) {
+        regionsByWork.add(claim.targetId);
+      }
     }
     expect(primaryByWork.length, greaterThanOrEqualTo(54));
+    expect(traditionsByWork.length, greaterThanOrEqualTo(54));
+    expect(regionsByWork.length, greaterThanOrEqualTo(54));
     for (final count in primaryByWork.values) {
       expect(count, 1);
+    }
+
+    final authorIds = canonicalScholarlyAuthors.map((a) => a.id).toSet();
+    for (final claim in catalogueAuthorRegionClaims) {
+      expect(authorIds, contains(claim.targetId));
+      expect(claim.scope, CatalogueFacetScope.author);
+      expect(claim.dimension, CatalogueFacetDimension.region);
+      expect(claim.source, isNotEmpty);
+      expect(claim.licence.storeSafe, isTrue);
     }
   });
 
@@ -39,7 +66,12 @@ void main() {
       final german = index.claimsFor(_info('b', 'Plato', 'Der Staat', language: 'de'));
       expect(
         greek.map((c) => c.path),
-        containsAll(['philosophy/political-philosophy', 'dialogue']),
+        containsAll([
+          'philosophy/political-philosophy',
+          'dialogue',
+          'platonic',
+          'mediterranean/greece',
+        ]),
       );
       expect(greek.where((c) => c.primary).single.path, 'philosophy/political-philosophy');
       expect(german.map((c) => c.path), unorderedEquals(greek.map((c) => c.path)));
@@ -50,13 +82,33 @@ void main() {
       final kantEn = index.claimsFor(
         _info('k2', 'Kant', 'Critique of Pure Reason', language: 'en'),
       );
-      expect(kantDe.map((c) => c.path), containsAll(['philosophy/epistemology', 'treatise']));
+      expect(
+        kantDe.map((c) => c.path),
+        containsAll(['philosophy/epistemology', 'treatise', 'german-idealism', 'europe/germany']),
+      );
       expect(kantEn.map((c) => c.path), unorderedEquals(kantDe.map((c) => c.path)));
 
       final sadraAr = index.claimsFor(
         _info('s1', 'صدر الدين الشيرازي', 'الأسفار الأربعة', language: 'ar'),
       );
-      expect(sadraAr.map((c) => c.path), containsAll(['philosophy/metaphysics', 'treatise']));
+      expect(
+        sadraAr.map((c) => c.path),
+        containsAll([
+          'philosophy/metaphysics',
+          'treatise',
+          'transcendent-theosophy',
+          'west-asia/iran',
+        ]),
+      );
+
+      // Maimonides' Guide written in Judaeo-Arabic has Egypt (Fustat) region, never inferred from script.
+      final guide = index.claimsFor(
+        _info('m1', 'Maimonides', 'Guide for the Perplexed', language: 'jrb'),
+      );
+      expect(
+        guide.map((c) => c.path),
+        containsAll(['philosophy', 'jewish-philosophy', 'mediterranean/egypt']),
+      );
 
       expect(index.claimsFor(_info('c', 'Unidentified writer', 'Republic')), isEmpty);
       expect(index.claimsFor(_info('d', null, 'Republic')), isEmpty);

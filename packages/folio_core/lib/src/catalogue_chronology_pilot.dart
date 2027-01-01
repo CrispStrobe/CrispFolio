@@ -549,6 +549,103 @@ final cataloguePilotDateClaims = List<AuthorDateClaim>.unmodifiable([
         (_death, _exact, _ce, 1900, 1900, '1900 CE'),
       ],
     ),
+    (
+      'gersonides',
+      'https://plato.stanford.edu/entries/gersonides/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _exact, _ce, 1288, 1288, '1288 CE'),
+        (_activity, _exact, _ce, 1329, 1329, '1329 CE (Sefer Milhamot ha-Shem completed)'),
+        (_death, _exact, _ce, 1344, 1344, '1344 CE'),
+      ],
+    ),
+    (
+      'hasdai-crescas',
+      'https://plato.stanford.edu/entries/crescas/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _approx, _ce, 1340, 1340, 'c. 1340 CE'),
+        (_activity, _exact, _ce, 1410, 1410, '1410 CE (Or Adonai)'),
+        (_death, _range, _ce, 1410, 1411, '1410–1411 CE'),
+      ],
+    ),
+    (
+      'meister-eckhart',
+      'https://plato.stanford.edu/entries/meister-eckhart/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _approx, _ce, 1260, 1260, 'c. 1260 CE'),
+        (_activity, _exact, _ce, 1302, 1302, '1302 CE (Master of Theology at Paris)'),
+        (_death, _exact, _ce, 1328, 1328, '1328 CE'),
+      ],
+    ),
+    (
+      'nicholas-of-cusa',
+      'https://plato.stanford.edu/entries/cusanus/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _exact, _ce, 1401, 1401, '1401 CE'),
+        (_activity, _exact, _ce, 1440, 1440, '1440 CE (De docta ignorantia)'),
+        (_death, _exact, _ce, 1464, 1464, '1464 CE'),
+      ],
+    ),
+    (
+      'porphyry',
+      'https://plato.stanford.edu/entries/porphyry/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _approx, _ce, 234, 234, 'c. 234 CE'),
+        (_activity, _exact, _ce, 263, 263, '263 CE (studied with Plotinus in Rome)'),
+        (_death, _approx, _ce, 305, 305, 'c. 305 CE'),
+      ],
+    ),
+    (
+      'pseudo-dionysius',
+      'https://plato.stanford.edu/entries/pseudo-dionysius-areopagite/',
+      'consulted 2026-12-31',
+      [(_activity, _range, _ce, 485, 528, 'late 5th–early 6th c. CE (Corpus Dionysiacum)')],
+    ),
+    (
+      'nagarjuna',
+      'https://plato.stanford.edu/entries/nagarjuna/',
+      'consulted 2026-12-31',
+      [(_activity, _range, _ce, 150, 250, 'c. 150–250 CE (Mulamadhyamakakarika)')],
+    ),
+    (
+      'dharmakirti',
+      'https://plato.stanford.edu/entries/dharmakiirti/',
+      'consulted 2026-12-31',
+      [(_activity, _range, _ce, 600, 660, 'c. 600–660 CE (Pramanavarttika)')],
+    ),
+    (
+      'ibn-bajja',
+      'https://plato.stanford.edu/entries/ibn-bajja/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _approx, _ce, 1085, 1085, 'c. 1085 CE (Saragossa)'),
+        (_death, _exact, _ce, 1139, 1139, '1139 CE (Ramadan 533 AH)'),
+      ],
+    ),
+    (
+      'francisco-suarez',
+      'https://plato.stanford.edu/entries/suarez/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _exact, _ce, 1548, 1548, '1548 CE'),
+        (_activity, _exact, _ce, 1597, 1597, '1597 CE (Disputationes metaphysicae)'),
+        (_death, _exact, _ce, 1617, 1617, '1617 CE'),
+      ],
+    ),
+    (
+      'martin-luther',
+      'https://plato.stanford.edu/entries/luther/',
+      'consulted 2026-12-31',
+      [
+        (_birth, _exact, _ce, 1483, 1483, '1483 CE'),
+        (_activity, _exact, _ce, 1517, 1517, '1517 CE (Wittenberg theses)'),
+        (_death, _exact, _ce, 1546, 1546, '1546 CE'),
+      ],
+    ),
   ])
     for (final (kind, precision, era, from, through, label) in dates)
       AuthorDateClaim(
