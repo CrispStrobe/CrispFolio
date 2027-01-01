@@ -19,8 +19,9 @@ final String? crispNlpExecutable = () {
   final configured = Platform.environment['CRISPNLP_EXECUTABLE'];
   final file = configured == null
       ? File.fromUri(
-          File(Platform.resolvedExecutable).uri
-              .resolve(Platform.isWindows ? 'crisp-ar.exe' : 'crisp-ar'),
+          File(
+            Platform.resolvedExecutable,
+          ).uri.resolve(Platform.isWindows ? 'crisp-ar.exe' : 'crisp-ar'),
         )
       : File(configured);
   return file.isAbsolute && file.existsSync() ? file.path : null;
