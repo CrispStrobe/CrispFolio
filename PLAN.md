@@ -1,6 +1,11 @@
 # Roadmap
 
 Active, scoped work ahead for CrispFolio.
+
+- Verify installed and fresh web readers on Munqidh 1.5, Genesis 1 and Luke 24. Check shell, worker and executable build identity and recovery without removing books or annotations.
+- Compact the word pane across languages, expose concordance by morphology, and persist dictionary priorities and preferred translation languages.
+- Exercise Arabic, Latin, Hebrew and Greek grammar on representative editions. Record actual sample coverage and model identifiers.
+- Reconcile open reader and research changes, run shared command and UI regressions, deploy once and verify the production revision.
 - Expand Arabic reference tables using pinned CAMeL generation data. Require exact lexeme and part-of-speech matches, round-trip each generated feature bundle through the analyser, and test weak roots, broken plurals, clitics and diptotes against reviewed forms.
 - Map OMW 3.0 synset identifiers to the Collaborative Interlingual Index for OdeNet links. Keep partial Hebrew mappings separate and test polysemous headwords across all installed languages.
 - Extend read-aloud to native CrispASR sessions and verify additional voice and dictionary pairs against language-specific samples.
