@@ -69,20 +69,25 @@ def verify():
     return provenance
 
 
-def catalog_entry(provenance, payload):
+def catalog_entry(pair, payload):
+    document = json.loads(gzip.decompress(payload))
+    provenance = document["provenance"]
     return {
-        "id": "guide-munk-script",
+        "id": pair,
         "author": "Moses Maimonides",
         "work": "Guide for the Perplexed",
         "sourceId": provenance["sourceEditionId"],
         "targetId": provenance["targetEditionId"],
         "sourceLanguage": provenance["sourceLanguage"],
         "targetLanguage": provenance["targetLanguage"],
-        "path": f"alignments/{ALIGNMENT}",
+        "path": f"alignments/{pair}.align.json.gz",
         "bytes": len(payload),
         "sha256": sha256(payload).hexdigest(),
-        "encoder": "inherited-source-anchor",
-        "paragraphUnitsAligned": 1454,
+        "encoder": provenance["settings"]["method"],
+        "paragraphUnitsAligned": sum(
+            unit["granularity"] == "paragraph" and bool(unit["source"]) and bool(unit["target"])
+            for unit in document["units"]
+        ),
         "sentenceUnitsAligned": 0,
         "wordLinksTotal": 0,
         "wordLinksSure": 0,
@@ -92,11 +97,14 @@ def catalog_entry(provenance, payload):
 
 def main():
     unpack()
-    provenance = verify()
+    verify()
     token = os.environ["HF_TOKEN"]
     api = HfApi(token=token)
-    alignment = (ROOT / ALIGNMENT).read_bytes()
-    entry = catalog_entry(provenance, alignment)
+    alignments = {}
+    for path in sorted(ROOT.glob("*.align.json.gz")):
+        payload = path.read_bytes()
+        entry = catalog_entry(path.name.removesuffix(".align.json.gz"), payload)
+        alignments[entry["id"]] = (entry, payload)
 
     def remote(path, revision):
         return Path(hf_hub_download(REPO, path, repo_type="dataset", revision=revision, token=token)).read_bytes()
@@ -107,11 +115,11 @@ def main():
         if index["schemaVersion"] != 1:
             raise ValueError("Unsupported stand-off catalog schema")
         entries = {item["id"]: item for item in index["alignments"]}
-        entries[entry["id"]] = entry
-        index["updated"] = max(index["updated"], entry["updated"])
+        entries.update({key: pair[0] for key, pair in alignments.items()})
+        index["updated"] = max(index["updated"], *(entry["updated"] for entry, _ in alignments.values()))
         index["alignments"] = [entries[key] for key in sorted(entries)]
         uploads = {PREFIX + name: (ROOT / name).read_bytes() for name in FILES}
-        uploads[entry["path"]] = alignment
+        uploads.update({entry["path"]: payload for entry, payload in alignments.values()})
         uploads[INDEX] = (json.dumps(index, ensure_ascii=False, indent=2) + "\n").encode()
         try:
             result = api.create_commit(
