@@ -29,6 +29,8 @@ const _bdbUnabridgedPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/9d054e63ecc6f6e6da23cf6b3f674e0a1281c4ca/packs';
 const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
+const _smithHallPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e/packs';
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
 const _doederleinFrPacks =
@@ -276,6 +278,33 @@ final _sophocles = _scriptureDictionary(
   notes: const [
     'Underlying 1887 print and faithful OCR/TEI are public domain; the PTA repository has no standalone LICENSE file. Machine OCR is unproofread and retains errors (e.g. ΤΙ for II in references); entries are marked needs_review.',
   ],
+);
+
+final _smithHallEnLa = CatalogueEntry.made(
+  2.6,
+  () => PackInfo(
+    id: 'smith-hall-en-la',
+    title: 'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)',
+    author: 'William Smith and Theophilus D. Hall',
+    edition: 'New York 1871 · Internet Archive OCR, 11,298 candidate entries',
+    language: 'en',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'William Smith and Theophilus D. Hall, A Copious and Critical English-Latin '
+        'Dictionary (New York, Cincinnati, Chicago: American Book Company, 1871). '
+        'Public domain. OCR from Internet Archive item eng-lat-smith-hall; heuristic '
+        'candidate extraction by CrispFolio, needs_review; not independently collated.',
+    source: 'https://archive.org/details/eng-lat-smith-hall',
+    revision: 'OCR SHA-256 fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1871 print; OCR is preserved and heuristic segmentation is marked needs_review, not gold.',
+      'English headwords with Latin equivalents and citations; OCR column interleaving, continuation fragments and OCR substitutions remain. This is an English→Latin reference, not a Latin→English dictionary.',
+      'Raw OCR, candidate JSONL and generated TEI are mirrored under lexicons/a/smith-hall-en-la/.',
+    ],
+  ),
+  madeAt: _smithHallPacks,
+  madeSha256: 'e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7',
 );
 
 final _horaeLatinae = CatalogueEntry.made(

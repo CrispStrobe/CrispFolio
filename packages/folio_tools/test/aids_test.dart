@@ -143,7 +143,7 @@ void main() {
     );
     expect(
       ids(_info('en'), AidKind.dictionary),
-      containsAll(['horae-latinae', 'freedict-eng-lat']),
+      containsAll(['horae-latinae', 'freedict-eng-lat', 'smith-hall-en-la']),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), ['wikt-fa', 'dehkhoda-fa-en']);

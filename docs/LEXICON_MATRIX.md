@@ -13,6 +13,7 @@ The requested matrix is **Arabic, Persian, Turkish, Ancient Greek, Hebrew/Aramai
 
 ## Notes
 
+- **Smith & Hall 1871 English–Latin OCR candidate** (`smith-hall-en-la`, 11,298 entries) is Tier A public domain from Internet Archive OCR; it is an English→Latin reference outside the requested source→target directions, marked `needs_review` because of OCR column interleaving and continuation fragments.
 - **Wahrmund 1887 Arabic–German OCR candidate** (`wahrmund-ar-de`, 28,412 entries) is Tier A public domain from two Internet Archive OCR parts; segmentation is heuristic (`needs_review`), Arabic-script headwords are often garbled into transliteration candidates, and definitions retain OCR errors and continuation fragments. Check against the print scans before quoting.
 - **Redhouse 1890 Turkish–English OCR candidate** (`redhouse-ota-en`, 53,906 entries) is Tier A public domain from two Internet Archive OCR parts; segmentation is heuristic (`needs_review`), Arabic-script headwords are often garbled, and romanized headword candidates and definitions must be checked against the print scans before quoting.
 - **Dehkhoda Persian–English (AI-assisted)** (`dehkhoda-fa-en`, 19,895 entries) is Tier B CC BY-SA 4.0, raw JSON/README/TEI at `39b02811`, pack at `e0b529de`; English is AI-assisted and the rows are synonym/antonym glosses, not full definitions. Do not present it as a scholarly edition of Dehkhoda.

@@ -1502,6 +1502,29 @@
       "pack_sha256": "88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d",
       "catalogue_id": "wahrmund-ar-de",
       "articles": 28412
+    },
+    {
+      "id": "smith-hall-en-la",
+      "direction": "en->la (English-Latin reference)",
+      "format": "Internet Archive OCR plain text + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/eng-lat-smith-hall",
+      "ocr_url": "https://archive.org/details/eng-lat-smith-hall",
+      "bytes_gzip": 11080167,
+      "sha256": "fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94",
+      "records": 11298,
+      "entries": 11298,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "William Smith and Theophilus D. Hall, A Copious and Critical English-Latin Dictionary (New York, Cincinnati, Chicago: American Book Company, 1871), public domain. Internet Archive OCR mirrored verbatim; tool/smith_hall.py extracts 11,298 heuristic candidate entries marked needs_review (English headwords, Latin equivalents/citations; column interleaving, OCR errors and continuation fragments remain). Not independently collated. Pack packs/smith-hall-en-la.folio.gz built by tool/smith_hall_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "78772c067157932b574fa0efbc23bf600ce7a289",
+      "hf_path": "lexicons/a/smith-hall-en-la/",
+      "pack_revision": "40b0a82fcfcc88e3f362ad77c8fa41dc4efef24e",
+      "pack_path": "packs/smith-hall-en-la.folio.gz",
+      "pack_bytes": 2583302,
+      "pack_sha256": "e7ce8c401f40b4345565b5391f6a7a7ef5aaf3f750047947fab35b83c38679a7",
+      "catalogue_id": "smith-hall-en-la",
+      "articles": 11298
     }
   ],
   "held_or_unclear": [

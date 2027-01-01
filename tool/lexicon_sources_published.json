@@ -1,6 +1,6 @@
 {
-  "revision": "d1b2bcce7b38cc5a66337ae135235e4480886ce9",
-  "parent": "7df029cd6499a9c4d3f1244d077caccc369e2a41",
+  "revision": "78772c067157932b574fa0efbc23bf600ce7a289",
+  "parent": "f91ce3f4ad740b1142921d465c77ea2a58b6abf0",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -266,6 +266,22 @@
     "lexicons/a/redhouse-ota-en/redhouse-ota-en.xml": {
       "bytes": 19595275,
       "sha256": "b254aa52c98d44c18a26c775bda498baf12f72d218ad13ce6196145e276b7dfb"
+    },
+    "lexicons/a/smith-hall-en-la/metadata.json": {
+      "bytes": 1805,
+      "sha256": "de37e1f445327257d2a7698029f97dcd8a3d9da30c4907cb7988e5a16cc7154d"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-1871-ocr.txt": {
+      "bytes": 11080167,
+      "sha256": "fa734c32f65b8195b5c1b7edc71c697f87277a4a126f15057f082fb41a0c7e94"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-en-la.xml": {
+      "bytes": 5032633,
+      "sha256": "f7ed7152943bae8ffaca5ac2258406ac673f0376880186222da0469daab096b3"
+    },
+    "lexicons/a/smith-hall-en-la/smith-hall-ocr-candidates.jsonl": {
+      "bytes": 7096109,
+      "sha256": "f5e29ad8e667dfb82606152396f52c37de671df498fcaac2fbec38f4b5afd49a"
     },
     "lexicons/a/sophocles/README.md": {
       "bytes": 4272,

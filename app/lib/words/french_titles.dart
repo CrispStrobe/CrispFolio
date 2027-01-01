@@ -479,4 +479,7 @@ const frenchTitles = {
   'Wahrmund Arabic–German Dictionary (OCR, needs review)': 'Dictionnaire arabe-allemand de Wahrmund (OCR, à vérifier)',
   'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries': 'Giessen 1887 · OCR Internet Archive, 28 412 entrées candidates',
 
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Dictionnaire anglais-latin copieux et critique de Smith et Hall (OCR, à vérifier)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · OCR Internet Archive, 11 298 entrées candidates',
+
 };

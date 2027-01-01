@@ -4,6 +4,13 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Smith & Hall 1871 English–Latin Dictionary (`smith-hall-en-la`, Tier A public domain OCR candidate).**
+  - Integrated the Internet Archive OCR of William Smith and Theophilus D. Hall, *A Copious and Critical English-Latin Dictionary* (New York, Cincinnati, Chicago: American Book Company, 1871; 11,080,167 bytes, SHA-256 `fa734c32…`).
+  - Added `tool/smith_hall.py` (**11,298 heuristic candidate entries** preserving OCR lines, all marked `needs_review`; English headwords with Latin equivalents/citations; OCR column interleaving, substitutions and continuation fragments remain) and `tool/smith_hall_pack.dart` (2,583,302-byte gzip pack, SHA-256 `e7ce8c40…`).
+  - Raw OCR, candidate JSONL and TEI mirrored at `lexicons/a/smith-hall-en-la/` (HF `78772c06`); pack `packs/smith-hall-en-la.folio.gz` at HF `40b0a82f`. Added catalogue entry `smith-hall-en-la` (language `en`), aid test, DE/FR titles, matrix/source/plan/audit updates. English→Latin reference, not a Latin→English dictionary; not independently collated.
+
+- **Automated OCL EEBO-TCP intake, title-excluded remaining batch 6.** Added `ocl-title-excluded-remaining-b06.json` with **200 further CC0 EEBO-TCP works** (16.8 MB), all Puritan, from Other 154, Hymns/poetry 26 and Literature and philosophy 20, including multiple works by William Prynne. `early-modern-thought` now has **9,261 works** (35 Project Gutenberg + 9,226 EEBO-TCP, 3,485.1 MB). Published at `PENDING_SHA` (200 new files, 16.8 MB); citation pins updated to `PENDING_SHA`.
+
 - **Wahrmund 1887 Arabic–German Handwörterbuch (`wahrmund-ar-de`, Tier A public domain OCR candidate).**
   - Integrated the two Internet Archive OCR parts of Adolf Wahrmund, *Handwörterbuch der neu-arabischen und deutschen Sprache* (Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung), part 1 SHA-256 `d1f5d5bb…` (2,901,116 bytes) and part 2 `f3d59ffa…` (3,466,228 bytes).
   - Added `tool/wahrmund.py` (**28,412 heuristic candidate entries**, preserving part/line markers and all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized transliteration candidates and retain OCR errors/column fragments) and `tool/wahrmund_pack.dart` (4,204,349-byte gzip pack, SHA-256 `88b66b4d…`).

@@ -474,4 +474,7 @@ const germanTitles = {
   'Wahrmund Arabic–German Dictionary (OCR, needs review)': 'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
   'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries': 'Gießen 1887 · Internet Archive OCR, 28.412 Kandidateneinträge',
 
+  'Smith & Hall Copious and Critical English–Latin Dictionary (OCR, needs review)': 'Smith und Hall umfassendes kritisches englisch-lateinisches Wörterbuch (OCR, Prüfung nötig)',
+  'New York 1871 · Internet Archive OCR, 11,298 candidate entries': 'New York 1871 · Internet Archive OCR, 11.298 Kandidateneinträge',
+
 };
