@@ -201,7 +201,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none active)* | — | Claim a lane below and push to `origin/main` before starting work | — |
+| **PAIR-07 (Wave 4)** | In progress | Add 11 structural-ref-locked speculative philosophy & theology pairs (Aquinas *Meteorologica* & *Ephesians*, Cajetan *In De ente et essentia* & *In Peri hermeneias*, and Philo *De Sacrificiis*, *Quod Deterius*, *De Posteritate Caini*, *De Agricultura*, *De Plantatione*, *De Ebrietate*, *De Sobrietate*) to `tool/standoff_alignment_pairs.json`, publish verified 4-level CSLS alignments to `cstr/crispfolio-sources` via GitHub Actions (`secrets.HF_TOKEN`), verify decoded quality, and update `defaultStandoffCatalogRevision` | `tool/standoff_alignment_pairs.json`, `packages/folio_tools/lib/src/standoff_alignment_remote.dart`, `PLAN.md` |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
