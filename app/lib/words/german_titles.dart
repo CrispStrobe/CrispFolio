@@ -4,15 +4,21 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
   if (!storeBuild) ...{
-    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)': 'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
+    'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
+        'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
     'فصول أبقراط · Aphorisms (Arabic, 1832)': 'فصول أبقراط · Aphorismen (Arabisch, 1832)',
-    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)': 'رسالة حنين في كتب جالينوس · Brief über Galen (1925)',
-    'المخروطات · Conics, Book V (Arabic, 1889)': 'المخروطات · Kegelschnitte, Buch V (Arabisch, 1889)',
+    'رسالة حنين في كتب جالينوس · Letter on Galen (1925)':
+        'رسالة حنين في كتب جالينوس · Brief über Galen (1925)',
+    'المخروطات · Conics, Book V (Arabic, 1889)':
+        'المخروطات · Kegelschnitte, Buch V (Arabisch, 1889)',
     'العبارة · On Interpretation (Arabic, 1913)': 'العبارة · Über die Auslegung (Arabisch, 1913)',
     'المقولات · Categories (Arabic, 1846)': 'المقولات · Kategorien (Arabisch, 1846)',
-    'شرح أصول إقليدس · Elements commentary, Book I (1897)': 'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch I (1897)',
-    'شرح أصول إقليدس · Elements commentary, Book II (1900)': 'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch II (1900)',
-    'شرح أصول إقليدس · Elements commentary, Book III (1905)': 'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch III (1905)',
+    'شرح أصول إقليدس · Elements commentary, Book I (1897)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch I (1897)',
+    'شرح أصول إقليدس · Elements commentary, Book II (1900)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch II (1900)',
+    'شرح أصول إقليدس · Elements commentary, Book III (1905)':
+        'شرح أصول إقليدس · Kommentar zu Euklids Elementen, Buch III (1905)',
     'كتاب الشعر · Poetics (Arabic, 1887)': 'كتاب الشعر · Poetik (Arabisch, 1887)',
     'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)': 'الشفاء، فن الشعر · Aš-Šifāʾ, Poetik (1887)',
     'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)':
