@@ -1,153 +1,267 @@
-# Scholarly Infrastructure & Philosophical Terminology Guide (`SCH-03`–`SCH-10`)
+# Scholarly Tools & Philosophical Terminology Guide
 
-CrispFolio’s scholarly toolkit shares a single pure-Dart engine across the **Flutter Reader** (web, desktop, mobile), the **CLI** (`folio`), and the **MCP server** (`folio mcp`). Every scholarly link, attestation, quotation candidate, and dictionary sense records explicit provenance, attribution, licence, and review status — keeping automatically detected candidates strictly separate from human-reviewed or editorial entries.
+This guide explains how to use CrispFolio’s scholarly research tools across the **Reader App**, the **CLI (`folio`)**, and the **MCP server (`folio mcp`)**.
+
+Every tool keeps automatically detected candidates strictly separate from human-reviewed or editorial entries and attaches source, attribution, and licence provenance to every result.
 
 ---
 
-## 1. Philosophical Terminology Registry (`SCH-03`)
+## 1. Philosophical Terminology Registry (`folio terms`)
 
-The built-in philosophical terminology registry covers **280 canonical cross-tradition concepts across 11 languages and scripts** (all 280 carrying primary-source canonical loci):
+CrispFolio includes a built-in **280-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
-| Code | Language / Script | Examples |
+You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
+
+### How detection works
+- **Script & transliteration tolerance:** Matches native scripts, diacritics, transliterations (`wāǧib`/`wajib`, `śūnyatā`/`shunyata`), and Judaeo-Arabic ↔ Arabic script equivalents automatically.
+- **Semitic proclitic awareness:** Recognizes attached Arabic (`و`, `ف`, `ب`, `ك`, `ل`, `للـ`), Hebrew/Judaeo-Arabic (`ו`, `ב`, `כ`, `ל`, `מ`, `ה`, `ש`), and Syriac (`ܘ`, `ܒ`, `ܕ`, `ܠ`) prefixes while preserving exact source spans.
+- **Lemma fallback:** If an edition includes lemma annotations, inflected forms (such as Greek `κινήσεσι` → `κίνησις`) are matched automatically.
+
+### Using Philosophical Terminology in the Reader App
+1. **Inline Reader Highlights (opt-in):** Open the reader view menu and toggle **Philosophical terms**. Detected terms appear with subtle dotted underlines in both primary and parallel columns. Tap any underlined word to view its cross-language equivalents and jump to the full registry entry.
+2. **Study Pane:** Open the passage study pane to see every concept detected in the current passage (**Passage details**) or matching the tapped word (**Word details**).
+3. **Concepts in this text / Terminology page:** From the reader menu choose **Concepts in this text** (or open **Terminology** from the main navigation):
+   - **Browse tab:** Search in any of the 11 languages; filter by philosophical domain, language chip, saved search scope, or review status (`Reviewed equivalent`, `Editorial glossary`, `Automatic suggestion`); tap **Canonical loci** chips to jump directly into installed primary works; inspect **Translation and reception** chips; mark attestations as reviewed; or add custom concepts.
+   - **Concepts in this text / Subcorpus profiler:** Choose a single edition, **All**, or a saved search scope (`Scope: …`). View concepts ranked by frequency, filter by domain, inspect clickable **Co-occurring concept pairs**, view clickable inline **Concept progression** mini-bars, tap **Conceptually similar editions** chips to jump straight into a cross-language comparison, or copy **TSV**, **Matrix CSV**, or **GraphML** network exports in one click.
+   - **Compare editions tab:** Audit terminology consistency across aligned editions, or compare shared philosophical vocabulary across any two unaligned works in different languages (Jaccard overlap, shared/distinct concept chips, and one-tap **Copy TSV**).
+   - **Study terms tab:** Drill 11-language flashcards with flip reveal, RTL rendering, source-passage jumps, and **Copy Anki TSV**.
+   - **Import / Export Glossary:** Import or export custom UTF-8 TSV or JSON glossaries losslessly.
+
+### CLI & MCP Parameters (`folio terms` / MCP `terminology_concordance`)
+
+| Parameter | Default | Description |
 |---|---|---|
-| `ar` | Classical Arabic | `العقل الفعّال`, `واجب الوجود`, `تشكيك الوجود`, `الوجود الذهني`, `العلم الحضوري`, `الحركة الجوهرية`, `أصالة الوجود`, `وحدة الوجود`, `الميل`, `التكليف`, `توبة` |
-| `ar-Hebr` / `jrb` | Judaeo-Arabic (Hebrew script) | `אלעקל אלפעאל`, `תשכיך אלוגוד`, `אלוגוד אלדהני`, `אלעלם אלחצ׳ורי`, `וחדה אלוגוד`, `אלמיל`, `אלתכליף`, `תובה` |
-| `he` | Medieval & Philosophical Hebrew | `השכל הפועל`, `פשיטות האל`, `שלילת התארים`, `אחדות ההפכים`, `סיבה צורנית`, `בריאה מתמדת`, `אהבת האל השכלית`, `תשובה`, `השגה` |
-| `grc` | Ancient Greek (polytonic) | `νοῦς ποιητικός`, `στέρησις`, `εἶδος`, `ὕλη`, `ἰσοσθένεια`, `πρόοδος`, `ἐπιστροφή`, `ὑπόστασις`, `πρῶτον κινοῦν ἀκίνητον`, `ἀνάμνησις`, `θαυμάζειν` |
-| `la` | Classical & Scholastic Latin | `intellectus agens`, `causa formalis`, `causa materialis`, `creatio continua`, `hylomorphismus universalis`, `syncategorema`, `amor Dei intellectualis`, `via eminentiae`, `suppositio`, `distinctio formalis` |
-| `fa` | Classical Persian | `عقل فعال`, `اصالت وجود`, `اصالت ماهیت`, `وحدت وجود`, `علم حضوری`, `حرکت جوهری`, `میل`, `توبه`, `تکلیف`, `فنا` |
-| `syc` | Classical Syriac | `ܗܘܢܐ ܥܒܘܕܐ`, `ܥܠܬܐ ܐܕܫܢܝܬܐ`, `ܥܠܬܐ ܗܘܠܢܝܬܐ`, `ܩܢܘܡܐ`, `ܦܫܝܛܘܬܐ ܐܠܗܝܬܐ`, `ܬܝܒܘܬܐ`, `ܪܚܡܐ`, `ܬܗܪܐ` |
-| `sa` | Sanskrit (Devanagari & IAST) | `सत्`, `व्याप्ति`, `हेतु`, `अनवस्था`, `अहिंसा`, `करुणा`, `उपादानकारण`, `संस्कार`, `अद्वैत`, `स्वतःप्रमाण`, `स्वप्रकाशज्ञान`, `परिणाम`, `निर्वाण`, `प्रत्यभिज्ञा` |
-| `en` | English | `active intellect`, `formal cause`, `material cause`, `impetus`, `continuous creation`, `primacy of existence`, `unity of being`, `universal hylomorphism`, `syncategorematic term`, `synthetic a priori`, `practical reason`, `intellectual love of God`, `epistemic justification` |
-| `de` | German | `tätiger Verstand`, `Formursache`, `Stoffursache`, `Impetus`, `Einheit des Seins`, `Isosthenie`, `synthetisch a priori`, `praktische Vernunft`, `theoretische Vernunft`, `geistige Liebe zu Gott`, `epistemische Rechtfertigung` |
-| `fr` | French | `intellect agent`, `cause formelle`, `cause matérielle`, `création continuée`, `unicité de l’être`, `syncatégorème`, `isosthénie`, `synthétique a priori`, `raison pratique`, `amour intellectuel de Dieu`, `définition ostensive` |
+| `query` | *(all)* | Term, transliteration, concept label, or concept ID in any script |
+| `--domain` | *(all)* | Filter by philosophical domain (e.g. `Metaphysics`, `Logic`, `Ethics`, `Psychology`, `Theology`) |
+| `--language` | *(all)* | Filter by language code(s) (`ar`, `jrb`, `he`, `grc`, `la`, `fa`, `syc`, `sa`, `en`, `de`, `fr`) |
+| `--text` | *(none)* | Installed edition ID, comma-separated IDs, `all`, or `scope:<name>` to profile or scan |
+| `--ref` | *(whole text)* | Scan a single passage reference inside `--text` |
+| `--with` | *(none)* | Aligned target edition ID for a cross-edition translation consistency audit |
+| `--profile_with` | *(none)* | Second edition ID (same or different language) for unaligned whole-work concept comparison |
+| `--glossary` | *(none)* | Merge a custom inline or `@file` TSV/JSON glossary with the built-in registry |
+| `--progression` | `no` | `yes`: compute binned conceptual progression across `--text` |
+| `--bins` | `8` | Number of progression bins (`2`–`20`) when `--progression=yes` |
+| `--matrix` | `no` | `yes`: build an edition × concept frequency matrix across multiple editions |
+| `--per_thousand` | `no` | `yes`: normalize `--matrix=yes` counts per 1,000 passages |
+| `--similar` | `no` | `yes`: rank edition pairs by language-independent conceptual cosine similarity |
+| `--format` | `text` | Output format: `text`, `tsv`, `csv`, `json`, `anki`, `graphml`, or `dot` |
 
-### Traditions & Domains Covered
-Peripatetic / Aristotelian Metaphysics & Natural Philosophy (`γένεσις`/`φθορά` / `al-kawn wa-l-fasād`, `causa formalis`, `causa materialis`, `impetus` / `mayl` / `saṃskāra`, `στέρησις` / `privatio`, `σύνολον` / `hylomorphism`, `universal hylomorphism`, `πρῶτον κινοῦν ἀκίνητον` / `unmoved mover`, `ἀλλοίωσις`, `κρᾶσις` / `mizāǧ`, `sphaira`, `aithēr` / `quinta essentia`, `pneuma`, `anima mundi`, `microcosm`, `continuum`, `magnitude`, `number`, `incommensurability`), Avicennan Internal Senses, Epistemology & Logic (`al-ḥiss al-muštarak` / `sensus communis`, `wahm` / `vis aestimativa`, `fikr` / `cogitatio`, `idrāk` / `apprehensio`, `rasm` / `descriptio`, `taṣawwur` / `conceptio`, `taṣdīq` / `assensus`, `maʿqūl` / `noēton`, `badīhī` / `per se notum`, `tabula rasa`, `fiṭra`/`idea innata`, `al-wuǧūd al-ḏihnī`/`esse in intellectu`, `recollection`/`anamnēsis`, `mind–body dualism`, `skeptical equipollence`/`isostheneia`, `epistemic justification`, `ostensive definition`), Aristotelian Practical Philosophy (`mesotēs` / `golden mean`, `bouleusis`, `hekousion`, `akrasia`, `megalopsychia`, `theōria`, `praxis`, `technē`), Porphyrian Predicables & Syllogistic Logic (`γένος`, `εἶδος`, `διαφορά`, `διαίρεσις`, `λῆμμα` / `muqaddima`, `μέσον` / `hetu`, `vyāpti`/`al-talāzum`, `syncategorematic term`, `non-contradiction`, `excluded middle`, `infinite regress`/`tasalsul`/`anavasthā`, `reductio ad absurdum` / `prasaṅga`, `ἀνάγκη`, `ἐνδεχόμενον`), Scholastic Semantics & Metaphysics (`suppositio`, `distinctio realis`, `distinctio formalis`, `univocitas entis`, `analogia entis`/`taškīk al-wuǧūd`, `adaequatio rei et intellectus`, `coherence`, `double truth`, `ὁμωνυμία`/`aequivocatio`, `univocatio`, `identitas`, `diversitas`, `falsitas`, `axioma`, `hypothesis`, `paradox`, `fallacy`), Hermeneutics & Jurisprudence (`maʿnā` / `intentio`, `dalāla` / `signum`, `maǧāz`, `taʾwīl` / `hermēneia`, `hermeneutic circle`, `iǧmāʿ`, `qiyās`, `iǧtihād`, `tradition`), Aesthetics & Rhetoric (`μίμησις`, `κάθαρσις`, `ῥητορική`, `harmonia`, `sublime`, `rasa` / `ḏawq`, `dhvani`, `reflective judgment`), Stoic & Moral Psychology (`ἕξις` / `habitus`, `ὄρεξις`, `ἡδονή`, `ἀπάθεια`, `syneidēsis`, `dignitas`, `self-knowledge`, `compassion`/`karuṇā`/`raḥma`, `repentance`/`tawba`/`tešuvah`, `moral responsibility`/`taklīf`), Early Modern, Kantian, Idealist, Phenomenological & Existential Philosophy (`a priori`, `synthetic a priori`, `practical reason`, `theoretical reason`, `intellectual love of God`/`amor Dei intellectualis`, `ratio sufficiens`, `possible world`, `monas`, `immanentia`, `Erscheinung`, `Ding an sich`, `Vorstellung`, `Aufhebung`, `Zweckmäßigkeit`, `Anerkennung`, `Entfremdung`, `transzendental`, `Autonomie`, `Sittengesetz`, `kategorischer Imperativ`, `Lebenswelt`, `Existenzangst`, `thaumazein`), Islamic Kalām, Illuminationism, Akbarian, Sadrian, Patristic & Apophatic Theology (`al-ǧawhar al-fard`, `kasb`, `ʿāda`, `causa occasionalis`, `creatio continua`, `aṣālat al-wuǧūd`, `aṣālat al-māhiyya`, `waḥdat al-wuǧūd`, `tawḥīd`, `hypostasis`/`uqnūm`/`qnōmā`, `simplicitas divina`, `via negativa`/`tanzīh`, `via eminentiae`, `docta ignorantia`, `coincidentia oppositorum`, `divine foreknowledge`, `beatific vision`, `natural theology`, `qudra`/`omnipotence`, `ʿilm ilāhī`/`omniscience`, `theodicy`/`malum`, `luṭf`/`gratia`, `īmān`/`fides`, `waḥy`/`revelation`, `taklīf`/`miṣwah`, `išrāq`, `al-ʿilm al-ḥuḍūrī`, `al-ḥaraka al-ǧawhariyya`), Neoplatonism & Mysticism (`τὸ ἕν`, `μονή` / `baqāʾ`, `πρόοδος`, `ἐπιστροφή`, `fanāʾ` / `nirvāṇa`, `ittiṣāl` / `devequt`, `nūr` / `lux`, `bāṭin` / `ẓāhir`), Political & Legal Philosophy (`polis`, `politeia`, `tyrannis`, `nomos`, `lex naturalis`, `imperium`, `epieikeia`, `pactum`, `bonum commune`/`maṣlaḥa`, `civic virtue`, `ʿaṣabiyya`/`homonoia`, `volonté générale`), and Indian Pramāṇavāda, Vedānta, Yoga, Aesthetics & Madhyamaka Buddhism (`anumāna`, `hetu`, `vyāpti`, `anavasthā`, `prasaṅga`, `śabda`, `śruti`, `śraddhā`, `ahiṃsā`, `karuṇā`, `ṛta`, `avidyā`, `māyā`, `ātman`, `brahman`, `advaita`, `ātmajñāna`, `duḥkha`, `saṃsāra`, `mokṣa`, `nirvāṇa`, `karman`, `cit`, `rasa`, `dhvani`, `śūnyatā`, `pratītyasamutpāda`, `pratyabhijñā`).
+### Common Recipes
 
-### Detection Capabilities
-- **Diacritic-, transliteration-, and script-tolerant lookup:** Accepts native scripts, DIN 31635 / IJMES / IAST transliterations (`wāǧib`/`wajib`, `śūnyatā`/`shunyata`, `prakṛti`/`prakriti`), and Judaeo-Arabic ↔ Arabic script bridging.
-- **Semitic proclitic awareness:** Automatically recognizes Arabic (`و`, `ف`, `ب`, `ك`, `ل`, `للـ` → `الـ`, `وبـ`, etc.), Hebrew/Judaeo-Arabic (`ו`, `ב`, `כ`, `ל`, `מ`, `ה`, `ש`), and Syriac (`ܘ`, `ܒ`, `ܕ`, `ܠ`) proclitics attached to philosophical terms (`بالجوهر الفرد`, `والكسب`, `והאור`, `ܘܢܘܗܪܐ`) while returning exact unmodified source spans.
-- **Lemma-layer fallback:** When an edition carries a `lemma` layer, inflected surface forms (e.g. Greek `κινήσεσι` → `κίνησις`, `ἀληθείας` → `ἀλήθεια`) are matched via lemma (`viaLemma: true`).
-
-### Reader GUI Workflows
-- **Inline Reader Highlights (opt-in):** Enable **Philosophical terms** in the reader’s view menu (`Shelf.showTerms`, persisted in `settings.json`) to render subtle dotted underlines on detected philosophical terms in both primary and parallel columns. Tapping any underlined word opens **Word details** with cross-language equivalents and a one-tap jump to the full entry.
-- **Passage & Word Study Pane:** `PassageDetails` lists every philosophical concept detected in the active passage; `WordDetails` shows concepts matching the tapped token or lemma.
-- **Concepts in this text (Work & Subcorpus Concept Index):** From any open edition in the reader menu, select **Concepts in this text** to open `TerminologyPage` ranked by concept frequency (`profileWork`), or switch the `Edition` picker to **All (N)** or any saved `CAT-07` `SearchScope` (`Scope: …`) to run live multilingual subcorpus profiling (`profileCorpus`) with work/passage counts (`<W>w · <P>×`), per-language attested forms, clickable edition drill-down chips, clickable **Conceptually similar editions** cross-language neighbor chips (`compareConceptMatrixRows`, jumping directly into `Compare editions`), domain filter chips, clickable **Co-occurring concept pair** chips (`conceptCoOccurrences`), domain-filtered clickable inline **Concept progression** mini-bar strips (`conceptProgression`), one-tap **Copy TSV** (`exportWorkProfileTsv` / `exportCorpusProfileTsv` / `exportConceptProgressionTsv`), one-tap **Matrix CSV** edition × concept export (`exportConceptMatrixCsv`), one-tap **GraphML** concept network export (`exportConceptNetworkGraphMl`), `Inspect term`, and clickable passage references jumping straight back into the reader.
-- **Terminology Concordance (`TerminologyPage`):**
-  - **Browse:** Search in any of the 11 languages, filter by domain, language chip, saved `CAT-07` `SearchScope` (`Scope: …`), or review status (`Reviewed equivalent` / `Editorial glossary` / `Automatic suggestion`), tap **Canonical loci** chips (`resolveLocusWorkId`) to open matching installed works directly in the reader, inspect live **Translation and reception** chips (`ReceptionGraph.linksForConcept`), mark attestations reviewed (persisted in `terminology.json`), and add custom multilingual concepts.
-  - **Compare editions:** Audit terminology consistency across aligned editions **or** compare shared philosophical vocabulary across any two unaligned works in different languages (`compareWorkProfiles` + Jaccard overlap + clickable shared concept chips + one-tap **Copy TSV**).
-  - **Study terms:** Interactive 11-language flashcard drill with flip reveal, RTL script rendering, `View passages`, and one-click **Copy Anki TSV**.
-  - **Import / Export Glossary:** Lossless UTF-8 TSV and JSON import/export (`exportTermsTsv`, `exportTermsJson`, `parseTermsAuto`).
-
-### CLI & MCP (`folio terms`)
 ```sh
-folio terms "active intellect"                      # look up a concept across all 11 languages + installed attestations
-folio terms --domain=Metaphysics --language=ar      # filter by philosophical domain and language
-folio terms --text=arist-met                        # whole-work concept frequency profile + co-occurring pairs
-folio terms --text=arist-met --format=tsv           # export whole-work concept profile as TSV
-folio terms --text=arist-met --progression=yes --bins=8            # binned conceptual progression sparklines across the treatise
-folio terms --text=arist-met --progression=yes --format=tsv        # export binned conceptual progression matrix as TSV
-folio terms --text=scope:lang:ar,he --format=tsv    # multilingual subcorpus concept profile across a CAT-07 scope (`profileCorpus`)
-folio terms --text=scope:lang:ar,he --matrix=yes --format=csv      # edition × concept document-term matrix (RFC 4180 CSV)
-folio terms --text=all --matrix=yes --per_thousand=yes --format=tsv  # passage-normalized concept matrix (per 1,000 passages)
-folio terms --text=all --similar=yes --format=tsv   # language-independent pairwise conceptual cosine similarity across editions
-folio terms --text=scope:lang:ar,he --format=graphml > concepts.graphml  # Gephi/Cytoscape concept co-occurrence network
-folio terms --text=arist-met --format=dot > concepts.dot                 # Graphviz DOT concept co-occurrence network
-folio terms --text=all --format=tsv                 # corpus-wide concept frequency & language spread matrix
-folio terms --text=arist-met --profile_with=kant-krv --format=tsv  # cross-language work concept comparison (Jaccard + shared/distinct)
-folio terms --text=arist-met --ref=1028a            # detect all philosophical concepts in one passage
-folio terms --text=phys-grc --with=phys-de --format=tsv   # aligned cross-edition terminology consistency audit
-folio terms --domain=Ethics --language=grc,ar --format=anki > ethics_grc_ar.tsv  # Anki flashcard deck
-folio terms --glossary=custom_terms.tsv --format=json     # merge a custom TSV/JSON glossary
+# 1. Look up a concept across all 11 languages and find attestations in installed books
+folio terms "active intellect"
+folio terms "العقل الفعال" --domain=Noetics
+
+# 2. Profile one treatise, its conceptual progression, and its co-occurrence network
+folio terms --text=arist-met --format=tsv > arist_met_concepts.tsv
+folio terms --text=arist-met --progression=yes --bins=8 --format=tsv > progression.tsv
+folio terms --text=arist-met --format=dot > arist_met_network.dot
+
+# 3. Profile a multilingual subcorpus, export an R/Python matrix, and rank conceptual neighbors
+folio terms --text=scope:lang:ar,he,la --matrix=yes --per_thousand=yes --format=csv > concept_matrix.csv
+folio terms --text=all --similar=yes --format=tsv > similar_editions.tsv
+folio terms --text=scope:lang:ar,he --format=graphml > subcorpus_concepts.graphml
+
+# 4. Compare two works across different languages, or audit an aligned translation
+folio terms --text=arist-met --profile_with=kant-krv --format=tsv
+folio terms --text=phys-grc --with=phys-de --format=tsv
+
+# 5. Generate an Anki flashcard deck for Greek and Arabic ethics terms
+folio terms --domain=Ethics --language=grc,ar --format=anki > ethics_grc_ar.tsv
+
+# 6. Merge your own project glossary (TSV or JSON)
+folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 ```
 
 ---
 
-## 2. Canonical Scholarly Identity (`SCH-04`)
+## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-Four-level stable identifiers (`author:<slug> → work:<author>/<work> → translation:<...> → edition`) unify **72 reviewed canonical authors and 105 canonical works** across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Persian, Sanskrit, Latin, Danish, English, German, and French (including Plato’s *Sophist*/*Phaedrus*/*Meno*, Aristotle’s *Poetics*/*Rhetoric*/*Topics*/*De caelo*/*De generatione et corruptione*, Galen, Porphyry, Plotinus, Proclus, Pseudo-Dionysius, Origen, Bede, Bar Hebraeus, al-Kindī, al-Fārābī, al-Bīrūnī, Ibn Sīnā’s *Shifāʾ*/*Najāt*/*Ishārāt*, al-Ġazālī, Ibn Gabirol, Ibn Ṭufayl, Ibn Rušd, Suhrawardī, Ibn ʿArabī, Ibn Khaldūn, Mullā Ṣadrā, Saadia Gaon, Rashi, Judah Halevi, Maimonides’s *Guide*/*Mishneh Torah*/*Millot ha-Higgayon*, Gersonides, Hasdai Crescas, Augustine, Boethius, Anselm, Aquinas, Bonaventure, Scotus, Ockham, Meister Eckhart, Nicholas of Cusa, Nāgārjuna, Dharmakīrti, Śaṅkara, Descartes, Hobbes, Pascal, Spinoza, Locke, Leibniz’s *Monadologie*/*Théodicée*, Hume, Rousseau, Kant’s three *Critiques* & *Grundlegung*, Hegel’s *Phänomenologie* & *Wissenschaft der Logik*, Schopenhauer, Kierkegaard, and Nietzsche) while strictly refusing to auto-merge ambiguous bare short names (`Gregory`, `John`, `Dionysius`, `Nicholas`, `Ibn Ezra`, `Ibn Tibbon`, etc.).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **72 canonical authors and 105 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+
+### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
+
+| Parameter | Description |
+|---|---|
+| `query` | Author or work name in any script, or a canonical `author:` / `work:` ID |
+| `--text` | Resolve the four-level scholarly identity of an installed edition |
 
 ```sh
 folio identity "Moreh Nevukhim"
 folio identity "ܐܝܣܐܓܘܓܐ"
 folio identity "מלות ההגיון"
-folio identity "Maimonides"
+folio identity --text=maimonides-guide
+```
+
+### Structured Arabic personal-name search (`folio arabic-names` / MCP `search_arabic_names`)
+Search Arabic biographical names by explicit component rather than fragile substring matching:
+
+| Parameter | Default | Description |
+|---|---|---|
+| `query` | *(none)* | Free-text Arabic or transliterated personal name to parse |
+| `--kunya` / `--ism` / `--nasab` / `--laqab` / `--nisba` / `--alias` | *(none)* | Filter by teknonymic, given name, patronymic, honorific, geographic/relational nisba, or known-name *shuhra* |
+| `--mode` | `loose` | `loose` (tolerant of hamza/diacritics/OCR) or `strict` |
+| `--death_from` / `--death_through` | *(none)* | Earliest / latest reviewed death year |
+| `--era` | `ce` | Calendar era for death bounds: `ce` or `ah` |
+| `--text` | *(none)* | Also include parsed person names from an installed edition |
+
+```sh
+folio arabic-names --nasab="ibn Rushd" --nisba="al-Qurtubi" --death_through=1200 --era=ce
+```
+
+### Author & edition dossiers (`folio dossier` / MCP `author_edition_dossier`)
+Inspect verified external authority IDs, life dates, script aliases, measured token/page counts, and work totals (without double-counting editions):
+
+```sh
+folio dossier --author="Ibn Sina"
+folio dossier --text=sblgnt --json
 ```
 
 ---
 
-## 3. Quotation Detection & Held-Out Evaluation (`SCH-05`)
+## 3. Quotation Detection & Intertextual Dependence (`folio quotations`, `folio quote`, `folio dependence`)
 
-Detects verbatim quotation candidates with exact token spans, excerpts, and provenance while keeping automatic lexical overlaps strictly tagged `QuotationReviewStatus.candidate` / `ParallelEvidenceKind.candidateParallel` (separate from reviewed/editorial `quote` annotations). Supports optional Arabic, Hebrew/Judaeo-Arabic, and Classical Syriac proclitic-tolerant matching (`stripSemiticProclitics: true`, `folio quotations --proclitics=yes`), UTF-8 TSV candidate export (`exportQuotationCandidatesTsv`, `--format=tsv`), and a 9-panel held-out evaluation harness (`runQuotationBenchmark`, `exportQuotationBenchmarkMarkdown`) covering Greek, Latin, Arabic, Judaeo-Arabic, Hebrew, Syriac, Persian, and Sanskrit commentaries plus pure negative controls.
+### Detect candidate quotations (`folio quotations` / MCP `find_quotation_candidates`)
+Finds verbatim shared spans from a source edition inside a citing edition. Automatic matches remain marked as unreviewed `candidate` parallels until reviewed.
+
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Citing edition ID |
+| `--source` *(required)* | — | Source edition ID to search for |
+| `--min_tokens` | `4` | Minimum contiguous shared tokens |
+| `--proclitics` | `no` | `yes`: ignore attached Arabic, Hebrew/Judaeo-Arabic, and Syriac proclitics during matching |
+| `--limit` | `50` | Maximum candidates to return |
+| `--format` | `text` | `text`, `tsv`, or `json` |
 
 ```sh
-folio quotations citing-id --source=source-id --proclitics=yes --format=tsv
-folio quote citing-id source-id
-folio dependence --query=substantia --text=aquinas-st --source=aristotle-la
+folio quotations commentary-ar --source=aristotle-ar --proclitics=yes --min_tokens=4 --format=tsv
+```
+
+### Verify a specific quotation (`folio quote` / MCP `check_quotation`)
+Locates a quote in your installed library and prints every word where the quote differs from the edition:
+
+```sh
+folio quote "In principio erat Verbum" --text=vulgata
+```
+
+### Combined concordance, quotation & paraphrase check (`folio dependence` / MCP `search_dependence`)
+Combines cross-edition lemma hits, verbatim quotation spans, and IDF-weighted non-contiguous paraphrase candidates in one call:
+
+```sh
+folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle-la --min_lemmas=3
 ```
 
 ---
 
-## 4. Manuscript Shelfmark Reconciliation (`SCH-06`)
+## 4. Translation & Reception Graph (`folio reception`)
 
-Normalizes repository, fonds, and shelfmark identifiers across **SCTA**, **DRCS**, **PiK**, **Steinschneider**, **DARE**, and **Cairo Geniza** exports (`parseCatalogueWitnessJson`, `parseCatalogueWitnessTsv`, `reconcileCatalogueExports`, `exportReconciliationTsv`) — covering major European, Islamic, Oriental, and Judaica repositories (`BSB`, `BnF`, `ÖNB`, `BAV`, `BL`, `Bodl`, `CUL` / `T-S`, `Leiden`, `Süleymaniye` / `Ayasofya` / `Carullah` / `Feyzullah`, `Escorial`, `NLI`, `JTS`, `NLR` / `Firkovich`, `RSL` / `Günzburg`, `Ambrosiana`, `Marciana`, `BNE`, `Heidelberg`, `Prague`, `Ghent`, `SBB`, `HAB`, `WLB`, `BNU`, `Basel`, `StGallen`, `Troyes`, `Assisi`, `Parma`, `BML`, `BNCF`, `BJ`) and print bibliographies (`GW`, `ISTC`, `VD16–18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), surfacing witness matches alongside explicit metadata conflicts.
+Explore **80 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, and save related installed editions as a reusable search scope.
+
+### In the Reader App
+Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links and clickable **Terminology across this chain** concept chips.
+
+### Parameters (`folio reception` / MCP `trace_reception`)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `query` | *(all links)* | Work title or canonical `work:` ID |
+| `--trace` | `no` | `yes`: follow downstream multi-hop transmission chains from the matched work |
+| `--reviewed` | `no` | `yes`: show only human-reviewed links |
+| `--direction` | *(both)* | Filter incoming vs. outgoing links |
+| `--relation` | *(all)* | `translation`, `commentary`, `gloss`, `abridgement`, `verseAdaptation`, `continuation`, `quotation`, `refutation`, or `reception` |
+| `--terms` | *(none)* | Philosophical concept query (or `yes`) to display equivalents across every language in the chain |
+| `--save_scope` | *(none)* | Save matching installed editions as a reusable named search scope |
 
 ```sh
-folio shelfmarks --references="$(cat witnesses.tsv)"
-folio shelfmarks --references="$(cat witnesses.tsv)" --format=tsv > reconciled.tsv
+folio reception "Moreh Nevukhim"
+folio reception "work:aristotle/de-anima" --trace=yes --reviewed=yes --terms="active intellect"
+folio reception "work:porphyry/isagoge" --trace=yes --save_scope=isagoge-tradition
 ```
 
 ---
 
-## 5. Diplomatic / Normalized Synchronization (`SCH-07`)
+## 5. Historical Dictionaries & Primary Citations (`folio historical-dict`, `folio define`, `folio attested`)
 
-Preserves diplomatic transcriptions verbatim alongside expanded/normalized `edition` layers with reversible character offsets to ALTO/PAGE or IIIF scan coordinates and explicit expansion provenance (`DiplomaticPageSync`, `reviewedEarlyPrintExpansionRules`, `reviewedMedievalExpansionRules`, `verifyDiplomaticOffsets`, `summarizeDiplomaticSync`, `folio expand`, `folio diplomatic`).
+CrispFolio maintains a structured register of **33 historical dictionaries** across Classical & Medieval Latin, Ancient & NT Greek, Hebrew & Rabbinic Aramaic, Arabic, Ottoman Turkish, Persian, Syriac, Sanskrit, German, and biblical reference works — and resolves inline dictionary citations (such as `Arist. Metaph. 1028a`, `Porph. Isag. 2.15`, `Sadra Asfar I.1`, `Spinoza Eth. 1p15`, or `BSB II.2.31`) directly to canonical work IDs.
+
+### Parameters (`folio historical-dict` / MCP `historical_dictionary`)
+
+| Parameter | Default | Description |
+|---|---|---|
+| `query` | *(list register)* | Headword, dictionary name, or dictionary ID |
+| `--text` | *(none)* | Search structured senses inside a specific installed lexicon pack |
+| `--language` | *(all)* | Source language filter (`la`, `grc`, `ar`, `ota`, `he`, `fa`, `syc`, `sa`, `de`) |
+| `--target_language` | *(all)* | Definition/gloss language filter (`en`, `de`, `fr`, `la`, `ar`) |
+| `--citations` | *(none)* | Extract inline primary-source citations from article prose and resolve canonical work IDs |
+| `--limit` | `20` | Maximum entries to return |
+| `--format` | `text` | `text`, `tsv`, or `json` |
 
 ```sh
-folio expand ms-pack
+# Filter the dictionary register and export to TSV
+folio historical-dict --language=la --target_language=de --format=tsv
+
+# Query structured senses inside an installed dictionary
+folio historical-dict ratio --text=lewis-short
+
+# Resolve inline citations from dictionary prose to canonical work IDs
+folio historical-dict --citations="Arist. Metaph. 1028a; Gal. Nat. Fac. I.2; Spinoza Eth. 1p15" --format=tsv
+
+# Find which dictionary articles cite a specific passage in an installed work
+folio attested arist-met 1028a --dictionary=lsj
+```
+
+---
+
+## 6. Manuscript Shelfmarks & Diplomatic Sync (`folio shelfmarks`, `folio diplomatic`, `folio expand`, `folio screen`)
+
+### Reconcile manuscript shelfmarks & early-print bibliographies (`folio shelfmarks` / MCP `reconcile_shelfmarks`)
+Normalizes repository, fonds, and shelfmark strings across European, Islamic, Oriental, and Judaica collections (BSB, BnF, ÖNB, BAV, BL, Bodleian, Cambridge/Geniza `CUL T-S`, Leiden, Süleymaniye, Escorial, NLI, JTS, NLR/Firkovich, RSL/Günzburg, etc.) and print bibliographies (`GW`, `ISTC`, `VD16`–`18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), reporting matches and explicit metadata conflicts side by side.
+
+```sh
+# Normalize one reference per line, or pipe-separated catalogue rows:
+# authority|reference|workId|author|folioRange|date
+folio shelfmarks --references=@witnesses.tsv --format=tsv > reconciled.tsv
+```
+
+### Diplomatic transcription QA, expansion & page sync (`folio screen`, `folio expand`, `folio diplomatic`)
+CrispFolio **never overwrites your diplomatic transcription**. Instead, `folio expand` creates a separate, provenance-tagged `edition` layer (or linked expanded pack) while `folio diplomatic` keeps reversible character offsets synced to ALTO/PAGE or IIIF scan regions.
+
+```sh
+# 1. Screen a diplomatic text for long-s, ligatures, abbreviations, stray scripts, and spelling variants
+folio screen ms-pack --variants=2
+
+# 2. Derive a normalized "edition" layer without touching the diplomatic base
+folio expand ms-pack --long_s=yes --ligatures=yes --abbreviations=@abbrev.tsv --spelling=@house_map.tsv
+
+# 3. Inspect synchronized diplomatic vs. normalized pages with offset verification
 folio diplomatic ms-pack --ref=f1r --rules=medieval --summary=yes
 ```
 
 ---
 
-## 6. Historical Dictionaries & Primary Citations (`SCH-08` × `SCH-04`)
+## 7. Multi-Witness Critical Apparatus (`folio apparatus`, `folio states`, `folio variants`, `folio witness`)
 
-Structured bibliographic register covering **33 historical dictionaries** across Classical & Medieval Latin (`Lewis & Short`, `Georges 1913`, `Georges 1843`, `Elementary Lewis`, `Ingerslev 1855`, `Döderlein 1826`, `Elyot 1538`, `Du Cange`, `Whitaker`), Ancient & NT Greek (`LSJ`, `Pape 1880`, `Abbott-Smith`, `Thayer 1889`, `Strong’s Greek`), Hebrew & Rabbinic Aramaic (`BDB`, `Gesenius–Buhl 1915`, `Jastrow 1903`, `HebrewStrong`), Arabic (`Lane`, `al-Qāmūs al-muḥīṭ`, `Lisān al-ʿArab`, `Steingass 1884`, `Wahrmund 1887`), Ottoman Turkish (`Redhouse 1890`), Persian (`Steingass 1892`), Syriac (`Payne Smith / Margoliouth 1903`), Sanskrit (`Monier-Williams 1899`), German (`Grimm DWB`), and Biblical reference works (`Easton`, `Smith`, `Hastings`, `Schaff`, `Nave`). Supports language filtering (`lookupHistoricalDictionaries`), structured `sense` annotations (`work|ref|quote`), candidate inline citation extraction (`extractInlineDictionaryCitations`), canonical `SCH-04` work-ID resolution (`resolveCitationWorkId`, e.g. `Arist. Metaph.` → `work:aristotle/metaphysics`, `Porph. Isag.` → `work:porphyry/isagoge`, `Gal. Nat. Fac.` → `work:galen/de-naturalibus-facultatibus`, `Sadra Asfar` → `work:mulla-sadra/asfar`, `Spinoza Eth.` → `work:spinoza/ethica`, `BSB` → `work:shankara/brahmasutrabhashya`), and UTF-8 TSV/JSON export (`exportHistoricalDictionariesTsv`, `exportResolvedCitationsTsv`, `folio historical-dict --format=tsv|json`).
+Inspect, filter, and export structured critical apparatus entries (substantive, omission, addition, transposition, orthographic, expansion, correction, unclear, lacuna), detect overlapping variant spans, reconstruct individual witness texts, or compute pairwise witness agreement matrices.
 
-```sh
-folio historical-dict --language=la --target_language=de --format=tsv   # filter & export registered historical dictionaries
-folio historical-dict ratio --text=lewis-short                          # inspect structured senses and citations
-folio historical-dict --citations="Arist. Metaph. 1028a; Sadra Asfar I.1; Spinoza Eth. 1p15" --format=tsv
-```
+### Parameters (`folio apparatus` / MCP `critical_apparatus`)
 
----
-
-## 7. Multi-Witness Apparatus (`SCH-09`)
-
-Compares manuscript and print witnesses (`compareWitnessPassages`), tracks omissions, additions, substitutions, transpositions, and overlapping variant ranges (`overlappingApparatus`), filters by witness siglum, variant kind, or certainty (`filterApparatus`), summarizes apparatus profiles (`summarizeApparatus`), formats standard critical-edition notation (`formatCriticalApparatusEntry`), exports filtered TSV/Markdown (`exportApparatusTsv`, `exportApparatusMarkdown`), and computes pairwise witness agreement matrices (`witnessAgreementMatrix`) — all exposed directly through the `folio apparatus` CLI and `critical_apparatus` MCP tool.
-
-```sh
-folio apparatus ms-pack                                        # summarize & format critical apparatus entries
-folio apparatus ms-pack --witness=A,B --kind=substantive --format=tsv
-folio apparatus ms-pack --overlapping=yes --format=markdown    # inspect overlapping multi-witness spans
-folio apparatus --text=wit-a,wit-b,wit-c --agreement=yes --format=tsv  # pairwise witness agreement matrix
-folio states <text>
-folio variants <text>
-folio witness <text>
-```
-
----
-
-## 8. Translation & Reception Graph (`SCH-10` × `SCH-03`)
-
-Maintains **80 reviewed, citable translation, commentary, abridgement, refutation, and reception links** anchored to canonical `SCH-04` `work:` IDs across Greek, Syriac, Arabic, Judaeo-Arabic, Hebrew, Latin, Sanskrit, English, German, and French traditions — including Patañjali’s *Yogasūtra* → al-Bīrūnī’s *Taḥqīq mā li-l-Hind* (`sa → ar`), Galen’s *De naturalibus facultatibus* (`grc → ar`, Ḥunayn ibn Isḥāq), Plato’s *Meno* → Aristotle’s *Posterior Analytics*, Porphyry’s *Isagoge* (`grc → syc → ar → he → la`), Aristotle’s *Topics*/*Poetics*/*Rhetoric*/*De caelo*/*De generatione et corruptione* (`grc → syc → ar → la`), Plato’s *Sophist* → Plotinus’s *Enneads*, Plotinus/Proclus/Pseudo-Dionysius → al-Kindī/Aquinas/Cusanus, Avicenna’s *Shifāʾ*/*Najāt* → al-Ghazālī & Bar Hebraeus, Suhrawardī → Mullā Ṣadrā, Maimonides’s *Guide* & *Millot ha-Higgayon* → Moses ibn Tibbon / Gersonides → Crescas → Spinoza’s *Ethica* & *TTP*, Anselm → Descartes → Locke → Hume → Leibniz’s *Théodicée* → Kant → Hegel’s *Wissenschaft der Logik*, and Nāgārjuna → Śaṅkara.
-
-`ReceptionGraph.traceTerminology` bridges any work’s multi-hop reception chain directly into the `SCH-03` Philosophical Terminology Registry — available via `folio reception --terms` and directly inside `WorkPage` / `AuthorsPage` as clickable concept chips showing how philosophical terms travel across every language hop (`grc → syc → ar → jrb → he → la → fr`).
+| Parameter | Default | Description |
+|---|---|---|
+| `text` *(required)* | — | Edition ID (or comma-separated witness IDs when `--agreement=yes`) |
+| `--ref` | *(whole text)* | Restrict to one passage |
+| `--kind` | *(all)* | Comma-separated filter: `substantive`, `omission`, `addition`, `transposition`, `orthographic`, `expansion`, `correction`, `unclear`, `lacuna` |
+| `--witness` | *(all)* | Comma-separated witness sigla (e.g. `A,B`) |
+| `--overlapping` | `no` | `yes`: show only entries whose token spans overlap another apparatus entry |
+| `--uncertain` | *(all)* | Filter by certainty flag |
+| `--agreement` | `no` | `yes`: compute a pairwise witness agreement matrix across comma-separated `--text` IDs |
+| `--format` | `text` | `text`, `tsv`, `markdown`, or `json` |
 
 ```sh
-folio reception "Moreh Nevukhim"
-folio reception "work:patanjali/yogasutra" --trace=yes --reviewed=yes --terms="liberation"
-folio reception "work:porphyry/isagoge" --trace=yes --reviewed=yes --terms="genus"
-folio reception "work:aristotle/de-anima" --trace=yes --reviewed=yes --terms="active intellect"
+folio apparatus ms-pack --witness=A,B --kind=substantive --format=tsv > app.tsv
+folio apparatus ms-pack --overlapping=yes --format=markdown
+folio apparatus wit-a,wit-b,wit-c --agreement=yes --format=tsv
+folio states ms-pack --state=A --ref=1.1
 ```
+
+For multi-witness collation graphs, phylogenetic stemmatology, and critical edition publishing (Web/Typst/LaTeX `reledmac`), continue to the [Digital Humanities Workbench](DH_WORKBENCH.md#4-multi-witness-collation-stemmatology--critical-publishing).

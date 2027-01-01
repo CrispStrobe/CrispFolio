@@ -79,29 +79,16 @@ See the official [Anki export](https://docs.ankiweb.net/manual/exporting) and
 [package import](https://docs.ankiweb.net/manual/importing/packaged-decks)
 manuals for Anki's own options and update behavior.
 
-## Verification
+## Calendar & Daylight-Saving Behavior
+
+- An unchanged review day preserves the original exact timestamp.
+- Intraday learning steps keep absolute timestamps, and delayed-recall counters survive schedule exchange.
+- Across 23-hour or 25-hour daylight-saving transition days, missing rollover minutes use the first valid minute and repeated hours compare absolute instants so due cards stay due.
+
+## Running the Local Bridge Tests
 
 ```sh
 PYTHONPATH=tool .venv-anki/bin/python -B -m unittest -v test_learning_anki
 ```
 
-The optional integration suite runs against native Anki temporary collections,
-including modern and legacy package import, a real scheduler answer, a changed
-due day and ease, repeated exports, conflict handling and tampered fields.
-Without the optional backend, the standard-library tests still run.
-
-On 29 December 2026 the [interchange suite](https://github.com/CrispStrobe/CrispFolio/actions/runs/52468619115)
-passed all ten tests separately with the official Python backends 25.9.2 and 26.11.
-These checks exercise scheduler and package APIs in scratch collections. Desktop
-GUI behavior and real device synchronization remain unverified. The backend
-stays outside the app and the source dataset.
-
-### Calendar boundaries
-
-The [calendar regression run](https://github.com/CrispStrobe/CrispFolio/actions/runs/52472527254)
-passed 11 tests on each of 25.9.2 and 26.11. The tests cover the Berlin and New York
-23-hour and 25-hour review days. If a local rollover falls in a missing hour, the
-bridge uses the first valid minute. For a repeated hour it uses the first occurrence
-and compares absolute instants, keeping due cards due through the second occurrence.
-An unchanged review day preserves the original exact timestamp. Intraday learning
-steps continue to use absolute times. Delayed recall counters survive schedule exchange.
+With the optional `anki` package installed in `.venv-anki`, the suite runs full scratch-collection round-trip tests; without it, standard-library unit tests still run.
