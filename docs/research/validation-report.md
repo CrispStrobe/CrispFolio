@@ -16,7 +16,7 @@ unseen historical data, authorial attribution, or general model quality.
 | STUDY-12 CQP | Initial 14/14 exact-span cases; expanded 22/22 after fixing token-predicate disjunction | [initial run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53176211043), [expanded run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179913741), [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179913741/artifacts/18418350380), [PR #459](https://github.com/CrispStrobe/CrispFolio/pull/459) | 27,299 pretokenized gold words, 1,208 passages in UD Latin LLCT and Greek PTNK; fixed query semantics |
 | STUDY-12 quanteda | 54 finite external comparisons and two explicitly unsupported zero-margin cases | [run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53164398563), [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53164398563/artifacts/18412180779), [protocol](study12-keyness.md) | Constructed contingency tables; independent formula evaluation, not natural distribution validity |
 | STUDY-12 Stanza | 69/69 checks against the official CoNLL-2018 scorer and independent feature counts | [Latin/Sanskrit run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53158656015), [Greek run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071), [protocol](study12-ud.md) | Small pinned pretokenized cross-treebank pilots; agreement of scoring, not high tagger accuracy |
-| STUDY-13 lexical / Passim | Preliminary 4 / 133 and 0 / 133 known relevant verses at a ten-verse budget; external positive control failed | [run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966), [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966/artifacts/18417131814), [PR #460](https://github.com/CrispStrobe/CrispFolio/pull/460) | Positive-only scholarly intertext retrieval, 64 fixed queries and 39,675 candidate verses; no validated negatives |
+| STUDY-13 lexical / Passim | Calibrated run: 4 / 138 (CrispFolio) and 2 / 138 (Passim); all four synthetic execution controls passed | [calibrated run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181624301), [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181624301/artifacts/18418667820), [PR #460](https://github.com/CrispStrobe/CrispFolio/pull/460) | Positive-only scholarly intertext retrieval, 64 fixed queries and 39,675 candidate verses; no validated negatives |
 | STUDY-14 historical scale | 100,019 and 1,000,030 actual basic tokens, independent hit counts and cancel/restart parity passed | [run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179594184), [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53179594184/artifacts/18417941208), [PR #461](https://github.com/CrispStrobe/CrispFolio/pull/461) | Five licensed historical treebanks; distinct source-file packs, not a proof of bibliographic independence |
 
 Artifacts are subject to GitHub Actions retention. The protocols, pinned
@@ -58,29 +58,41 @@ This covers selected exact-span POS, morphology, bounded adjacency,
 three-token alternation and labelled case agreement queries, not every
 CQP syntax feature or corpus.
 
-## Historical text reuse: preliminary retrieval and failed execution control
+## Historical text reuse: calibration, fresh queries and low recall
 
-The initial Passim pilot used independent scholarly annotations (Burns et al.,
+The Passim pilot used independent scholarly annotations (Burns et al.,
 2021, [NAACL paper](https://aclanthology.org/2021.naacl-main.389/))
 from the CC BY 4.0 PoetryMTEB Latin Epic Intertextuality Retrieval packaging.
-The 64 queries were selected by hash of ID before evaluation, keeping all
-candidate verses. The same per-query review budget of ten was used.
+Query IDs were ordered by SHA-256, with all 39,675 candidate verses retained.
+The same per-query review budget of ten was used.
 
-| Method | Retrieved known | Micro recall | Known nDCG | Queries returning candidates |
-|---|---:|---:|---:|---:|
-| CrispFolio lexical | 4 / 133 | 0.0301 | 0.0369 | 7 / 64 |
-| Passim 2.0.1 | 0 / 133 | 0.0000 | 0.0000 | 0 / 64 |
+The initial 64-query pilot retrieved 4/133 known relevant verses with
+CrispFolio and 0/133 with Passim. The external zero is **not a validated
+measurement**, because a subsequent [duplicate-text execution control
+failed](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181025118).
+Inspection of the pinned upstream alignment implementation showed that the
+12-character shingle setting could produce no alignment on a short exact
+duplicate. A 6-character setting was chosen using synthetic controls,
+without inspecting the next block of historical query IDs.
 
-Commit `6df56cc9aeb564dfbb6f85019572cb359993716a`. The external zero is
-**not a validated measurement**: a separate duplicate-text execution control
-[failed](https://github.com/CrispStrobe/CrispFolio/actions/runs/53180123648).
-Do not use the figures to compare the engines until the control passes.
-No meaningful claim of method superiority follows from these low scores. Gold is positive-only;
+[Calibrated run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181624301),
+commit `296ac2b953572e6b7d832e47324a9015926a1072`: all four English/Latin
+synthetic exact-duplicate controls passed, then the previously unused 64
+query IDs at positions 64–127 were evaluated.
+
+| Method | Retrieved known | Micro recall | Known nDCG | Queries returning candidates | Unjudged returned |
+|---|---:|---:|---:|---:|---:|
+| CrispFolio lexical | 4 / 138 | 0.0290 | 0.0469 | 7 / 64 | 4 |
+| Calibrated Passim 2.0.1 | 2 / 138 | 0.0145 | 0.0252 | 11 / 64 | 17 |
+
+Receipt SHA-256:
+`7e4cea17902486ba4cdd9cc935668eb450eb55612906514bc0674bd99e37646c`.
+Both methods have very low known-positive recall for literary allusion.
+The two samples have disjoint query IDs, not independent works or authors.
+These results do not establish method superiority. Gold is positive-only;
 unjudged suggestions are neither false positives nor independently
-adjudicated hard negatives. The runner now rejects missing Spark part files and archives synthetic-control
-outputs to diagnose the failure without changing detection thresholds or using
-test labels to tune. Non-verbatim literary
-allusion, semantic retrieval, and author/edition grouping need additional
+adjudicated hard negatives. Non-verbatim literary allusion, semantic
+retrieval, author/edition grouping and span evaluation require additional
 protocols; use a development split and a frozen independent test split.
 
 ## Scale: genuine historical source streams
@@ -101,9 +113,8 @@ matching pinned corpora, environment, query, and protocol.
 
 ## Remaining scientific work
 
-1. **Fix and pass the external-engine execution control.** Investigate
-   Passim alignment output before interpreting historical retrieval metrics.
-   Then use independent development and test splits for Latin allusion retrieval.
+1. **Improve Latin allusion retrieval on independently grouped splits.**
+   Keep the four passing Passim controls and the calibrated query block frozen.
    Improve semantic/lemmatized channels and lexical recall on development data;
    rerun once on untouched gold. Add adjudicated negatives and explicit
    ambiguous/shared-source cases for FPR and attribution-sensitive reporting.
@@ -113,10 +124,15 @@ matching pinned corpora, environment, query, and protocol.
    operations separate from genuine mismatches.
 3. **Cross-treebank annotation accuracy.** Larger matched and mismatched
    historical test strata, appropriate language models and official scoring,
-   including raw-text segmentation and explicitly unavailable metrics.
+   including raw-text segmentation and explicitly unavailable metrics. Add
+   an executed UDPipe comparison; the current grammar evidence uses Stanza
+   and the official scorer, not UDPipe.
 4. **Release regressions.** Re-run frozen historical scaling workloads and
    query/citation checks with `study-diff`, separate correctness failures
    from noisy timings, and retain runner provenance.
+
+PR #464 addresses retrieval truncation in the separate fixed-review-budget
+Dart evaluator. Its regression fixture is constructed, not historical evidence.
 
 The existing P0 validation foundations, synthetic fixtures and independent
 pilots together provide a useful beginning, not a blanket claim of

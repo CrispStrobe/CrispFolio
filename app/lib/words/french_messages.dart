@@ -70,6 +70,7 @@ const frenchMessages = {
   'Edit the reference in the recipe to change an existing comparison':
       'Pour modifier la comparaison existante, changer le texte de référence dans la recette.',
   'Choose a reference text first': 'Choisir d’abord un texte de référence.',
+  'Enter a graph query': 'Saisir une requête de graphe.',
   'Search by meaning is not available here': 'La recherche sémantique est indisponible ici.',
   'Choose a starting passage in the target (zero-based) and count 1–1000':
       'Choisir le premier passage cible (à partir de 0) et le nombre de passages (1 à 1000).',

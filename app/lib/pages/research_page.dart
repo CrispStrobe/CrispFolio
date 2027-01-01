@@ -50,6 +50,8 @@ class _ResearchPageState extends State<ResearchPage> {
     'ngrams': 'N-grams',
     'reuse': 'Text reuse',
     'semantic': 'Semantic parallels',
+    'graph_search': 'Graph search',
+    'graph_aggregate': 'Graph counts',
   };
 
   late final _editor = TextEditingController(
@@ -67,6 +69,11 @@ class _ResearchPageState extends State<ResearchPage> {
   late final _query = TextEditingController(
     text: widget.query ?? '[pos="VERB" & morph="Voice=Pass"] [pos="ADP"]',
   );
+  final _graphQuery = TextEditingController();
+  final _graphFeatures = TextEditingController();
+  CorpusGraph? _cachedGraph;
+  bool _graphDefaultsReady = false;
+  String _graphGroupBy = 'otype', _graphCrossBy = '';
   String _op = 'features', _layer = 'pos', _unit = 'passage', _marking = 'all';
   String? _source, _table, _error;
   bool _busy = false;
@@ -79,11 +86,45 @@ class _ResearchPageState extends State<ResearchPage> {
 
   Map<String, List<Json>> get _tables => _result!['tables'] as Map<String, List<Json>>;
 
+  CorpusGraph _graphForTemplates() => _cachedGraph ??= CorpusGraph.of(widget.pack);
+
+  List<String> _graphGroupChoices() {
+    final g = _graphForTemplates();
+    return [
+      'otype',
+      for (final f in g.nodeFeatureNames)
+        if (f != 'otype') f,
+    ];
+  }
+
+  void _ensureGraphDefaults() {
+    if (_graphDefaultsReady) return;
+    _graphDefaultsReady = true;
+    final g = _graphForTemplates();
+    final profile = CorpusProfile.of(widget.pack);
+    final defaultQuery = profile.recipes.isNotEmpty
+        ? profile.recipes.first.query
+        : (g.nodeTypes.length > 1 ? g.nodeTypes[1] : g.slotType);
+    if (_graphQuery.text.isEmpty) _graphQuery.text = defaultQuery;
+    final features = g.nodeFeatureNames;
+    const preferred = ['pos', 'lemma', 'sp', 'typ', 'function'];
+    final chosen = preferred.firstWhere(features.contains, orElse: () => '');
+    if (chosen.isNotEmpty) {
+      _graphGroupBy = chosen;
+    } else if (features.isNotEmpty) {
+      _graphGroupBy = features.first;
+    } else {
+      _graphGroupBy = 'otype';
+    }
+  }
+
   @override
   void dispose() {
     _bgCancel?.cancel();
     _editor.dispose();
     _query.dispose();
+    _graphQuery.dispose();
+    _graphFeatures.dispose();
     super.dispose();
   }
 
@@ -369,6 +410,16 @@ class _ResearchPageState extends State<ResearchPage> {
       if (_needsReference && doc['reference'] == null) {
         throw const FormatException('Choose a reference text first');
       }
+      if (_op == 'graph_search' || _op == 'graph_aggregate') {
+        _ensureGraphDefaults();
+        if (_graphQuery.text.trim().isEmpty) {
+          throw const FormatException('Enter a graph query');
+        }
+      }
+      final graphFeatures = [
+        for (final part in _graphFeatures.text.split(','))
+          if (part.trim().isNotEmpty) part.trim(),
+      ];
       final names = {for (final step in steps.whereType<Json>()) step['id'] ?? step['op']};
       var id = _op;
       for (var i = 2; names.contains(id); i++) {
@@ -393,6 +444,16 @@ class _ResearchPageState extends State<ResearchPage> {
         },
         if (_op == 'ngrams') ...{'n': 3, 'min_freq': 2},
         if (_op == 'collocations') ...{'window': 5, 'metric': 'logDice'},
+        if (_op == 'graph_search') ...{
+          'query': _graphQuery.text.trim(),
+          if (graphFeatures.isNotEmpty) 'features': graphFeatures.join(','),
+          'limit': 50,
+        },
+        if (_op == 'graph_aggregate') ...{
+          'query': _graphQuery.text.trim(),
+          'group_by': _graphGroupBy,
+          if (_graphCrossBy.isNotEmpty) 'cross_by': _graphCrossBy,
+        },
       });
       setState(() {
         _invalidate();
@@ -478,7 +539,10 @@ class _ResearchPageState extends State<ResearchPage> {
           'Add steps or edit the JSON. Recipes read installed texts and leave them unchanged.',
         ),
         const SizedBox(height: 12),
-        _choices('Analysis', _op, _operations, (v) => _op = v),
+        _choices('Analysis', _op, _operations, (v) {
+          _op = v;
+          if (v == 'graph_search' || v == 'graph_aggregate') _ensureGraphDefaults();
+        }),
         if (_op == 'features' || _op == 'keyness')
           _choices(
             'Layer',
@@ -524,6 +588,41 @@ class _ResearchPageState extends State<ResearchPage> {
               labelText: _op == 'sketch' ? 'Word or lemma' : 'Corpus query',
             ),
           ),
+        if (_op == 'graph_search' || _op == 'graph_aggregate')
+          TextField(
+            key: const ValueKey('research-graph-query'),
+            enabled: !_busy,
+            controller: _graphQuery,
+            minLines: 1,
+            maxLines: 4,
+            style: const TextStyle(fontFamily: 'monospace', fontSize: 13),
+            decoration: const InputDecoration(
+              labelText: 'Graph query',
+              hintText: 'clause typ=WayX\n  word pos=verb',
+            ),
+          ),
+        if (_op == 'graph_search')
+          TextField(
+            key: const ValueKey('research-graph-features'),
+            enabled: !_busy,
+            controller: _graphFeatures,
+            decoration: InputDecoration(
+              labelText: 'Node features (optional, comma-separated)',
+              hintText: _graphForTemplates().nodeFeatureNames.take(3).join(', '),
+            ),
+          ),
+        if (_op == 'graph_aggregate') ...[
+          _choices(
+            'Group by feature',
+            _graphGroupBy,
+            _labels(_graphGroupChoices()),
+            (v) => _graphGroupBy = v,
+          ),
+          _choices('Cross-tab by feature', _graphCrossBy, {
+            '': 'None (1D counts)',
+            ..._labels(_graphGroupChoices()),
+          }, (v) => _graphCrossBy = v),
+        ],
         Align(
           alignment: Alignment.centerLeft,
           child: TextButton.icon(
@@ -734,8 +833,10 @@ class _ResearchPageState extends State<ResearchPage> {
         ),
       );
     }
-    if (field == 'ref') {
-      final id = row['pack_id'] ?? (row['unit'] == 'passage' ? row['pack'] : null);
+    if (field == 'ref' && value.isNotEmpty && value != '—') {
+      final id =
+          row['pack_id'] ??
+          (row['unit'] == 'passage' || row.containsKey('node_ids') ? row['pack'] : null);
       if (id is String) {
         return DataCell(
           TextButton(
