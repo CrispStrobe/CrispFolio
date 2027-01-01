@@ -130,6 +130,7 @@ class Shelf extends ChangeNotifier
         SidecarIndexLibrary,
         StudyJobLibrary,
         StandoffAlignmentLibrary,
+        CommentaryMapLibrary,
         TransientLibrary,
         ModelLibrary,
         MeaningLibrary,
@@ -163,6 +164,31 @@ class Shelf extends ChangeNotifier
   late final StandoffAlignmentStore standoffAlignmentStore = _StorageStandoffAlignmentStore(
     _storage,
   );
+
+  @override
+  late final CommentaryMapStore commentaryMapStore = _StorageCommentaryMapStore(_storage);
+
+  /// Persists a declarative [CommentaryMapDocument] so any matching work page
+  /// can browse bidirectional commentary links and export gaps offline.
+  Future<void> importCommentaryMap(CommentaryMapDocument doc) async {
+    await commentaryMapStore.writeMap(doc);
+    notifyListeners();
+  }
+
+  /// Removes a persisted commentary map by [id].
+  Future<bool> removeCommentaryMap(String id) async {
+    final removed = await commentaryMapStore.deleteMap(id);
+    if (removed) notifyListeners();
+    return removed;
+  }
+
+  /// Lists persisted commentary maps, optionally filtered by [packId],
+  /// [workId], or [packIds].
+  Future<List<CommentaryMapDocument>> listCommentaryMaps({
+    String? packId,
+    String? workId,
+    Iterable<String> packIds = const [],
+  }) => commentaryMapStore.listMaps(packId: packId, workId: workId, packIds: packIds);
 
   /// Hydrates any persisted stand-off alignment between [source] and [target]
   /// onto both packs in memory. Safe to call repeatedly.
@@ -205,6 +231,57 @@ class Shelf extends ChangeNotifier
   /// [editionId].
   Future<List<AlignmentExchangeDocument>> listStandoffAlignments({String? editionId}) =>
       standoffAlignmentStore.listAlignments(editionId: editionId);
+
+  RemoteStandoffAlignmentIndex? _remoteStandoffIndex;
+
+  /// Loads and caches the pinned remote stand-off alignment catalog index from
+  /// `cstr/crispfolio-sources` (`PAIR-05B`). Returns `null` in [offlineOnly] mode.
+  Future<RemoteStandoffAlignmentIndex?> loadRemoteStandoffCatalog({
+    bool forceRefresh = false,
+  }) async {
+    if (offlineOnly) return null;
+    if (!forceRefresh && _remoteStandoffIndex != null) {
+      return _remoteStandoffIndex;
+    }
+    final index = await fetchRemoteStandoffIndex(
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    _remoteStandoffIndex = index;
+    return index;
+  }
+
+  /// Looks up a published, digest-pinned stand-off alignment for ([editionA],
+  /// [editionB]) in either order. Returns `null` when [offlineOnly] or absent.
+  Future<RemoteStandoffAlignmentEntry?> findPublishedStandoffAlignment(
+    String editionA,
+    String editionB,
+  ) async {
+    final index = await loadRemoteStandoffCatalog();
+    return index?.findForPair(editionA, editionB);
+  }
+
+  /// Explicitly downloads, SHA-256-verifies, persists, and hydrates a published
+  /// stand-off alignment for ([editionA], [editionB]) from
+  /// `cstr/crispfolio-sources`.
+  Future<({RemoteStandoffAlignmentEntry entry, bool hydrated})?> downloadPublishedStandoffAlignment(
+    String editionA,
+    String editionB, {
+    double sureThreshold = defaultStandoffSureThreshold,
+  }) async {
+    if (offlineOnly) {
+      throw StateError('Cannot download published stand-off alignments in offline mode.');
+    }
+    final entry = await findPublishedStandoffAlignment(editionA, editionB);
+    if (entry == null) return null;
+    final doc = await fetchRemoteStandoffAlignment(
+      entry,
+      client: standoffRemoteClientOverride,
+      baseUri: standoffRemoteBaseUriOverride,
+    );
+    final hydrated = await importStandoffAlignment(doc, sureThreshold: sureThreshold);
+    return (entry: entry, hydrated: hydrated);
+  }
 
   /// Whether nothing may be installed that app stores do not allow.
   final bool forStore;
@@ -3059,6 +3136,96 @@ class _StorageStandoffAlignmentStore implements StandoffAlignmentStore {
         }
       } on FormatException {
         // Skip corrupt alignment entries cleanly.
+      }
+    }
+    return out;
+  }
+}
+
+/// Cross-platform [CommentaryMapStore] backed by [Storage] (local files on
+/// desktop/mobile, IndexedDB on web) storing compact gzipped
+/// `.commentary-map.json.gz` payloads for any base text & commentary tradition.
+class _StorageCommentaryMapStore implements CommentaryMapStore {
+  _StorageCommentaryMapStore(this._storage);
+
+  final Storage _storage;
+  static const _indexSlot = 'commentary_map.index.json';
+  static String _mapSlot(String id) => 'commentary_map.$id.gz';
+
+  Future<Set<String>> _readIndex() async {
+    final raw = await _storage.read(_indexSlot);
+    if (raw == null) return <String>{};
+    try {
+      final decoded = jsonDecode(utf8.decode(raw));
+      if (decoded is List<Object?>) {
+        return {
+          for (final item in decoded)
+            if (item is String && isValidCommentaryMapId(item)) item,
+        };
+      }
+    } on FormatException {
+      // Recover cleanly from a corrupt index slot.
+    }
+    return <String>{};
+  }
+
+  Future<void> _writeIndex(Set<String> ids) async {
+    final sorted = ids.toList()..sort();
+    await _storage.write(_indexSlot, Uint8List.fromList(utf8.encode(jsonEncode(sorted))));
+  }
+
+  @override
+  Future<CommentaryMapDocument?> readMap(String id) async {
+    if (!isValidCommentaryMapId(id)) return null;
+    final raw = await _storage.read(_mapSlot(id));
+    if (raw == null) return null;
+    return decodeCommentaryMapBytes(raw, fallbackId: id);
+  }
+
+  @override
+  Future<void> writeMap(CommentaryMapDocument doc) async {
+    if (!isValidCommentaryMapId(doc.id)) {
+      throw FormatException('Unsafe commentary map id "${doc.id}"');
+    }
+    await _storage.write(_mapSlot(doc.id), encodeCommentaryMapGzip(doc));
+    final ids = await _readIndex();
+    if (ids.add(doc.id)) {
+      await _writeIndex(ids);
+    }
+  }
+
+  @override
+  Future<bool> deleteMap(String id) async {
+    if (!isValidCommentaryMapId(id)) return false;
+    final ids = await _readIndex();
+    final existed = ids.remove(id) || await _storage.read(_mapSlot(id)) != null;
+    await _storage.delete(_mapSlot(id));
+    await _writeIndex(ids);
+    return existed;
+  }
+
+  @override
+  Future<List<CommentaryMapDocument>> listMaps({
+    String? packId,
+    String? workId,
+    Iterable<String> packIds = const [],
+  }) async {
+    final hasFilter =
+        (packId != null && packId.trim().isNotEmpty) ||
+        (workId != null && workId.trim().isNotEmpty) ||
+        packIds.any((p) => p.trim().isNotEmpty);
+    final ids = (await _readIndex()).toList()..sort();
+    final out = <CommentaryMapDocument>[];
+    for (final id in ids) {
+      final raw = await _storage.read(_mapSlot(id));
+      if (raw == null) continue;
+      try {
+        final doc = decodeCommentaryMapBytes(raw, fallbackId: id);
+        if (!hasFilter || doc.matchesWork(packId: packId, workId: workId, packIds: packIds)) {
+          out.add(doc);
+        }
+      } on FormatException {
+        // Skip corrupt map entries cleanly.
       }
     }
     return out;

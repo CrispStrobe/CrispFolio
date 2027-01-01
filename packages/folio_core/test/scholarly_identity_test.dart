@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(100));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(145));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(105));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(155));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -211,6 +211,11 @@ void main() {
       expect(lookupScholarlyAuthor('مارتن هايدغر')?.id, 'author:martin-heidegger');
       expect(lookupScholarlyAuthor('קרל פופר')?.id, 'author:karl-popper');
       expect(lookupScholarlyAuthor('ג׳ון רולס')?.id, 'author:john-rawls');
+      expect(lookupScholarlyAuthor('Μάξιμος ὁ Ὁμολογητής')?.id, 'author:maximus-confessor');
+      expect(lookupScholarlyAuthor('جان بول سارتر')?.id, 'author:sartre');
+      expect(lookupScholarlyAuthor('חנה ארנדט')?.id, 'author:arendt');
+      expect(lookupScholarlyAuthor('يورغن هابرماس')?.id, 'author:habermas');
+      expect(lookupScholarlyAuthor('جاك دريدا')?.id, 'author:derrida');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -268,6 +273,12 @@ void main() {
         'work:hans-georg-gadamer/wahrheit-und-methode',
       );
       expect(lookupScholarlyWork('A Theory of Justice')?.id, 'work:john-rawls/a-theory-of-justice');
+      expect(lookupScholarlyWork('Ambigua ad Iohannem')?.id, 'work:maximus-confessor/ambigua');
+      expect(lookupScholarlyWork('Novum Organum')?.id, 'work:francis-bacon/novum-organum');
+      expect(lookupScholarlyWork('De servo arbitrio')?.id, 'work:martin-luther/de-servo-arbitrio');
+      expect(lookupScholarlyWork('L’Être et le Néant')?.id, 'work:sartre/etre-et-neant');
+      expect(lookupScholarlyWork('The Human Condition')?.id, 'work:arendt/human-condition');
+      expect(lookupScholarlyWork('De la grammatologie')?.id, 'work:derrida/de-la-grammatologie');
 
       final authorsTsv = exportScholarlyAuthorsTsv(canonicalScholarlyAuthors);
       expect(
@@ -277,6 +288,9 @@ void main() {
       expect(authorsTsv, contains('author:john-scottus-eriugena\tJohn Scottus Eriugena\t'));
       expect(authorsTsv, contains('author:gottlob-frege\tGottlob Frege\t'));
       expect(authorsTsv, contains('author:robert-grosseteste\tRobert Grosseteste\t'));
+      final authorsMd = exportScholarlyAuthorsMarkdown(canonicalScholarlyAuthors);
+      expect(authorsMd, contains('# Canonical Scholarly Authors ('));
+      expect(authorsMd, contains('`author:maximus-confessor`'));
 
       final worksTsv = exportScholarlyWorksTsv(canonicalScholarlyWorks);
       expect(
@@ -286,6 +300,9 @@ void main() {
       expect(worksTsv, contains('work:bhartrhari/vakyapadiya\tauthor:bhartrhari\t'));
       expect(worksTsv, contains('work:alcinous/didaskalikos\tauthor:alcinous\t'));
       expect(worksTsv, contains('work:martin-heidegger/sein-und-zeit\tauthor:martin-heidegger\t'));
+      final worksMd = exportScholarlyWorksMarkdown(canonicalScholarlyWorks);
+      expect(worksMd, contains('# Canonical Scholarly Works ('));
+      expect(worksMd, contains('`work:derrida/de-la-grammatologie`'));
     },
   );
 }

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 
+import 'lexical_annotations.dart';
 import 'report.dart';
 
 final _spaces = RegExp(r'\s+');
@@ -177,6 +178,12 @@ ImportResult importSedraV({
       glossOffset = 1;
     }
 
+    final entryNotes = <String>[
+      if (rootInfo != null)
+        rootInfo.verbClass.isEmpty
+            ? 'Root: ${rootInfo.syriac}'
+            : 'Root: ${rootInfo.syriac} (${rootInfo.verbClass})',
+    ];
     final lexEtyms = etymologiesByLexeme[id];
     if (lexEtyms != null && lexEtyms.isNotEmpty) {
       lexEtyms.sort((a, b) {
@@ -196,21 +203,31 @@ ImportResult importSedraV({
         ].join(' ');
         if (piece.isNotEmpty) eParts.add(piece);
       }
-      if (eParts.isNotEmpty) body.add('Etym.: ${eParts.join('; ')}');
+      if (eParts.isNotEmpty) {
+        final etymLine = 'Etym.: ${eParts.join('; ')}';
+        body.add(etymLine);
+        entryNotes.add(etymLine);
+      }
     }
 
     final translit = _clean(row['translit_hugoye']);
-    if (translit.isNotEmpty) body.add('Translit.: $translit');
-    if (sourceLabel != null) body.add('Source: $sourceLabel');
+    if (translit.isNotEmpty) {
+      final translitLine = 'Translit.: $translit';
+      body.add(translitLine);
+      entryNotes.add(translitLine);
+    }
+    if (sourceLabel != null) {
+      final sourceLine = 'Source: $sourceLabel';
+      body.add(sourceLine);
+      entryNotes.add(sourceLine);
+    }
     if (body.isEmpty) body.add(consonantal);
 
     final entryId = 'sedra:$id';
-    pack.passage(entryId);
+    final entryStart = pack.tokenCount;
+    final ref = pack.passage(entryId);
     pack.annotations.add(
-      Annotation('head', pack.tokenCount, pack.tokenCount, {
-        'text': headword,
-        'gloss': ?primaryGloss,
-      }),
+      Annotation('head', entryStart, entryStart, {'text': headword, 'gloss': ?primaryGloss}),
     );
     pack.token(
       headword,
@@ -224,6 +241,7 @@ ImportResult importSedraV({
         'source': ?sourceLabel,
       },
     );
+    final lexicalSenses = <LexicalSenseRecord>[];
     for (final (lineIdx, line) in body.indexed) {
       final lineStart = pack.tokenCount;
       for (final m in _words.allMatches(line)) {
@@ -243,8 +261,28 @@ ImportResult importSedraV({
             'status': 'editorial',
           }),
         );
+        lexicalSenses.add(
+          LexicalSenseRecord(
+            id: '$entryId.s${detail.id}',
+            order: lexicalSenses.length + 1,
+            definition: detail.gloss,
+            labels: [
+              if (detail.lang.isNotEmpty && detail.lang != 'eng') detail.lang,
+              if (detail.source != null && detail.source!.isNotEmpty) detail.source!,
+            ],
+          ),
+        );
       }
     }
+    addLexicalAnnotation(
+      pack,
+      start: entryStart,
+      ref: ref,
+      headword: headword,
+      partOfSpeech: pos,
+      senses: lexicalSenses,
+      notes: entryNotes,
+    );
     count++;
   }
 

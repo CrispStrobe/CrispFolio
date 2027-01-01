@@ -1,11 +1,17 @@
+import 'dart:convert';
+
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/data/word_alignment.dart';
 import 'package:crispfolio/pages/reader/controller.dart';
 import 'package:crispfolio/pages/reader_page.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart';
+import 'package:http/http.dart' as http;
+import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'support.dart';
@@ -161,5 +167,77 @@ void main() {
       findsOneWidget,
     );
     expect(find.text('Synchronized by editorial position.'), findsNothing);
+  });
+
+  test('Shelf respects offlineOnly and verifies SHA-256 on published stand-off download', () async {
+    final doc = _doc(origin: AlignmentLinkOrigin.automatic);
+    final gzBytes = encodeStandoffAlignmentGzip(doc);
+    final digest = sha256.convert(gzBytes).toString();
+    final indexJson = jsonEncode({
+      'schemaVersion': 1,
+      'updated': '2027-01-01',
+      'alignments': [
+        {
+          'id': 'monad-de-en',
+          'author': 'Leibniz',
+          'work': 'Monadology',
+          'sourceId': 'monad-de',
+          'targetId': 'monad-en',
+          'sourceLanguage': 'de',
+          'targetLanguage': 'en',
+          'path': 'alignments/monad-de-en.align.json.gz',
+          'bytes': gzBytes.length,
+          'sha256': digest,
+          'encoder': 'intfloat/multilingual-e5-small',
+          'paragraphUnitsAligned': 1,
+          'sentenceUnitsAligned': 1,
+          'wordLinksTotal': 1,
+          'wordLinksSure': 1,
+        },
+      ],
+    });
+
+    var networkCalls = 0;
+    standoffRemoteClientOverride = MockClient((request) async {
+      networkCalls++;
+      if (request.url.path.endsWith('/alignments/index.json')) {
+        return http.Response.bytes(utf8.encode(indexJson), 200);
+      }
+      if (request.url.path.endsWith('/alignments/monad-de-en.align.json.gz')) {
+        return http.Response.bytes(gzBytes, 200);
+      }
+      return http.Response('Not Found', 404);
+    });
+    addTearDown(() => standoffRemoteClientOverride = null);
+
+    final shelf = await shelfWith([
+      _edition('monad-de', 'de', {
+        'Abs.1': ['Die', 'Monade', 'ist', 'einfach.'],
+      }, revision: 'rev-de-1'),
+      _edition('monad-en', 'en', {
+        'Sec.1': ['The', 'Monad', 'is', 'simple.'],
+      }, revision: 'rev-en-1'),
+    ]);
+    final de = await shelf.open('monad-de');
+    final en = await shelf.open('monad-en');
+    addTearDown(() => StandoffAlignment.unregister(de, en));
+
+    // Offline mode must never hit the network.
+    await shelf.setOfflineOnly(true);
+    expect(await shelf.findPublishedStandoffAlignment('monad-de', 'monad-en'), isNull);
+    await expectLater(
+      () => shelf.downloadPublishedStandoffAlignment('monad-de', 'monad-en'),
+      throwsStateError,
+    );
+    expect(networkCalls, 0);
+
+    // Online explicit download verifies SHA-256, persists, and hydrates live packs.
+    await shelf.setOfflineOnly(false);
+    final result = await shelf.downloadPublishedStandoffAlignment('monad-de', 'monad-en');
+    expect(result, isNotNull);
+    expect(result!.hydrated, isTrue);
+    expect(standTogether(de, en), isTrue);
+    expect(ActiveAlignment.of(de, en).source, AlignmentSource.standoffAutomatic);
+    expect(await shelf.listStandoffAlignments(), hasLength(1));
   });
 }

@@ -38,4 +38,4 @@ jobs:
       - name: Focused Reader tests
         if: ${{ !cancelled() }}
         working-directory: app
-        run: flutter test --no-pub test/benchmark_page_test.dart test/dh_workbench_ui_test.dart
+        run: flutter test --no-pub test/benchmark_page_test.dart test/dh_workbench_ui_test.dart test/cited_place_test.dart test/arabic_test.dart test/lexicon_test.dart

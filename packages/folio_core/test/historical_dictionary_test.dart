@@ -68,6 +68,8 @@ void main() {
     expect(lookupHistoricalDictionary('freytag-1837-ocr')?.sourceLanguage, 'ar');
     expect(lookupHistoricalDictionary('freytag-1837-ocr')?.targetLanguage, 'la');
     expect(lookupHistoricalDictionary('wahrmund-1887-ar-de-ocr')?.id, 'wahrmund-ar');
+    expect(lookupHistoricalDictionary('zenker-1866-ocr')?.targetLanguage, 'de');
+    expect(lookupHistoricalDictionary('vullers-1855-ocr')?.targetLanguage, 'la');
   });
 
   test(

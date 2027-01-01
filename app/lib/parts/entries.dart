@@ -204,11 +204,14 @@ class _EntryState extends State<_Entry> {
     final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
     final raw = e['lexical'];
     final record = raw is Map ? LexicalEntryRecord.fromJson(raw.cast<String, Object?>()) : null;
+    // Citation offsets refer to the unmodified source body. Keep it directly
+    // tappable in a collapsed entry; expansion can also show the sense records.
     final structured =
         widget.at == null &&
         record != null &&
         record.senses.isNotEmpty &&
-        record.structure != 'fallback';
+        record.structure != 'fallback' &&
+        (_places.isEmpty || _open);
     final structuredSenses = _structuredSenses(e);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
@@ -340,6 +343,7 @@ class _EntryState extends State<_Entry> {
               expanded: _open,
               highlightSenseId: widget.highlightSenseId,
               hideWordnetIds: _wordnetProvenance(e) != null,
+              firstSensePrefix: _prefix,
               textDirection: arabicBody
                   ? TextDirection.rtl
                   : id == 'lane-ar'
@@ -394,6 +398,11 @@ class _EntryState extends State<_Entry> {
             ),
           if (long ||
               (!structured && structuredSenses.length > 4) ||
+              (widget.at == null &&
+                  _places.isNotEmpty &&
+                  record != null &&
+                  record.senses.isNotEmpty &&
+                  record.structure != 'fallback') ||
               (structured &&
                   (record.senses.length > 4 ||
                       record.forms.length > 5 ||

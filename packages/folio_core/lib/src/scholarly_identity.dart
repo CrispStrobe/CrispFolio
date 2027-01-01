@@ -1426,6 +1426,70 @@ const List<ScholarlyAuthorRecord> canonicalScholarlyAuthors = [
     },
     externalIds: {AuthorityScheme.wikidata: 'Q160602'},
   ),
+  ScholarlyAuthorRecord(
+    id: 'author:maximus-confessor',
+    preferredName: 'Maximus the Confessor',
+    floruit: '580–662',
+    aliases: ['Maximus Confessor', 'Maximos the Confessor', 'Maxime le Confesseur'],
+    scriptVariants: {
+      'grc': ['Μάξιμος ὁ Ὁμολογητής', 'Μάξιμος'],
+      'la': ['Maximus Confessor'],
+      'ar': ['مكسيموس المعترف'],
+      'en': ['Maximus the Confessor'],
+      'de': ['Maximus Confessor', 'Maximos der Bekenner'],
+      'fr': ['Maxime le Confesseur'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q313556'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:sartre',
+    preferredName: 'Jean-Paul Sartre',
+    floruit: '1905–1980',
+    aliases: ['Sartre', 'Jean-Paul Charles Aymard Sartre'],
+    scriptVariants: {
+      'fr': ['Jean-Paul Sartre'],
+      'ar': ['جان بول سارتر', 'سارتر'],
+      'he': ['ז׳אן-פול סארטר'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q9364'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:arendt',
+    preferredName: 'Hannah Arendt',
+    floruit: '1906–1975',
+    aliases: ['Arendt', 'Johanna Arendt'],
+    scriptVariants: {
+      'de': ['Hannah Arendt'],
+      'en': ['Hannah Arendt'],
+      'ar': ['حنة أرندت', 'هانا أرندت'],
+      'he': ['חנה ארנדט'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q60025'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:habermas',
+    preferredName: 'Jürgen Habermas',
+    floruit: 'b. 1929',
+    aliases: ['Habermas', 'Jurgen Habermas'],
+    scriptVariants: {
+      'de': ['Jürgen Habermas'],
+      'ar': ['يورغن هابرماس', 'هابرماس'],
+      'he': ['יורגן הברמאס'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q76357'},
+  ),
+  ScholarlyAuthorRecord(
+    id: 'author:derrida',
+    preferredName: 'Jacques Derrida',
+    floruit: '1930–2004',
+    aliases: ['Derrida', 'Jackie Élie Derrida'],
+    scriptVariants: {
+      'fr': ['Jacques Derrida'],
+      'ar': ['جاك دريدا', 'دريدا'],
+      'he': ['ז׳אק דרידה'],
+    },
+    externalIds: {AuthorityScheme.wikidata: 'Q130631'},
+  ),
 ];
 
 /// Reviewed canonical cross-script work authorities (`SCH-04`).
@@ -3155,6 +3219,127 @@ const List<ScholarlyWorkRecord> canonicalScholarlyWorks = [
       'fr': ['Théorie de la justice'],
     },
   ),
+  ScholarlyWorkRecord(
+    id: 'work:maximus-confessor/ambigua',
+    authorId: 'author:maximus-confessor',
+    preferredTitle: 'Ambigua ad Iohannem',
+    originalLanguage: 'grc',
+    titleVariants: {
+      'grc': ['Ἀπορίαι', 'Περὶ διαφόρων ἀποριῶν'],
+      'la': ['Ambigua ad Iohannem', 'Ambigua'],
+      'en': ['On Difficulties in the Church Fathers', 'The Ambigua'],
+      'fr': ['Ambigua à Jean'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:george-berkeley/principles-of-human-knowledge',
+    authorId: 'author:george-berkeley',
+    preferredTitle: 'A Treatise Concerning the Principles of Human Knowledge',
+    originalLanguage: 'en',
+    titleVariants: {
+      'en': [
+        'Principles of Human Knowledge',
+        'Treatise Concerning the Principles of Human Knowledge',
+      ],
+      'de': ['Abhandlung über die Prinzipien der menschlichen Erkenntnis'],
+      'fr': ['Traité sur les principes de la connaissance humaine'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:francis-bacon/novum-organum',
+    authorId: 'author:francis-bacon',
+    preferredTitle: 'Novum Organum',
+    originalLanguage: 'la',
+    titleVariants: {
+      'la': ['Novum Organum', 'Novum Organum Scientiarum'],
+      'en': ['The New Organon'],
+      'de': ['Neues Organon'],
+      'fr': ['Novum Organum'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:montesquieu/esprit-des-lois',
+    authorId: 'author:montesquieu',
+    preferredTitle: 'De l’esprit des lois',
+    originalLanguage: 'fr',
+    titleVariants: {
+      'fr': ['De l’esprit des lois', 'Esprit des lois'],
+      'en': ['The Spirit of the Laws'],
+      'de': ['Vom Geist der Gesetze'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:martin-luther/de-servo-arbitrio',
+    authorId: 'author:martin-luther',
+    preferredTitle: 'De servo arbitrio',
+    originalLanguage: 'la',
+    titleVariants: {
+      'la': ['De servo arbitrio'],
+      'de': ['Vom unfreien Willen'],
+      'en': ['On the Bondage of the Will'],
+      'fr': ['Du serf arbitre'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:nietzsche/zarathustra',
+    authorId: 'author:nietzsche',
+    preferredTitle: 'Also sprach Zarathustra',
+    originalLanguage: 'de',
+    titleVariants: {
+      'de': ['Also sprach Zarathustra'],
+      'en': ['Thus Spoke Zarathustra'],
+      'fr': ['Ainsi parlait Zarathoustra'],
+      'ar': ['هكذا تكلم زرادشت'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:sartre/etre-et-neant',
+    authorId: 'author:sartre',
+    preferredTitle: 'L’Être et le Néant',
+    originalLanguage: 'fr',
+    titleVariants: {
+      'fr': ['L’Être et le Néant'],
+      'en': ['Being and Nothingness'],
+      'de': ['Das Sein und das Nichts'],
+      'ar': ['الوجود والعدم'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:arendt/human-condition',
+    authorId: 'author:arendt',
+    preferredTitle: 'The Human Condition',
+    originalLanguage: 'en',
+    titleVariants: {
+      'en': ['The Human Condition'],
+      'de': ['Vita activa oder Vom tätigen Leben', 'Vita activa'],
+      'fr': ['Condition de l’homme moderne'],
+      'ar': ['الوضع البشري'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:habermas/theorie-des-kommunikativen-handelns',
+    authorId: 'author:habermas',
+    preferredTitle: 'Theorie des kommunikativen Handelns',
+    originalLanguage: 'de',
+    titleVariants: {
+      'de': ['Theorie des kommunikativen Handelns'],
+      'en': ['The Theory of Communicative Action'],
+      'fr': ['Théorie de l’agir communicationnel'],
+      'ar': ['نظرية الفعل التواصلي'],
+    },
+  ),
+  ScholarlyWorkRecord(
+    id: 'work:derrida/de-la-grammatologie',
+    authorId: 'author:derrida',
+    preferredTitle: 'De la grammatologie',
+    originalLanguage: 'fr',
+    titleVariants: {
+      'fr': ['De la grammatologie'],
+      'en': ['Of Grammatology'],
+      'de': ['Grammatologie'],
+      'ar': ['في علم الكتابة'],
+    },
+  ),
 ];
 
 /// Looks up a reviewed [ScholarlyAuthorRecord] by canonical ID, name, alias, or
@@ -3352,6 +3537,48 @@ String exportScholarlyWorksTsv(List<ScholarlyWorkRecord> works) {
         _idTsvCell(w.originalLanguage),
         _idTsvCell(variants),
       ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+String _idMdCell(String raw) =>
+    raw.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Formats canonical [authors] (`SCH-04`) as a publication-ready Markdown table.
+String exportScholarlyAuthorsMarkdown(List<ScholarlyAuthorRecord> authors) {
+  final out = StringBuffer()
+    ..writeln('# Canonical Scholarly Authors (${authors.length})')
+    ..writeln()
+    ..writeln('| Author | ID | Floruit | Script Variants | External IDs |')
+    ..writeln('|---|---|---|---|---|');
+  for (final a in authors) {
+    final variants = [
+      for (final e in a.scriptVariants.entries) '${e.key}: ${e.value.join(", ")}',
+    ].join('; ');
+    final extIds = [for (final e in a.externalIds.entries) '${e.key.name}:${e.value}'].join(', ');
+    out.writeln(
+      '| ${_idMdCell(a.preferredName)} | `${_idMdCell(a.id)}` | '
+      '${_idMdCell(a.floruit)} | ${_idMdCell(variants)} | ${_idMdCell(extIds)} |',
+    );
+  }
+  return out.toString();
+}
+
+/// Formats canonical [works] (`SCH-04`) as a publication-ready Markdown table.
+String exportScholarlyWorksMarkdown(List<ScholarlyWorkRecord> works) {
+  final out = StringBuffer()
+    ..writeln('# Canonical Scholarly Works (${works.length})')
+    ..writeln()
+    ..writeln('| Work | ID | Author ID | Language | Title Variants |')
+    ..writeln('|---|---|---|---|---|');
+  for (final w in works) {
+    final variants = [
+      for (final e in w.titleVariants.entries) '${e.key}: ${e.value.join(", ")}',
+    ].join('; ');
+    out.writeln(
+      '| ${_idMdCell(w.preferredTitle)} | `${_idMdCell(w.id)}` | '
+      '`${_idMdCell(w.authorId)}` | ${_idMdCell(w.originalLanguage)} | ${_idMdCell(variants)} |',
     );
   }
   return out.toString();

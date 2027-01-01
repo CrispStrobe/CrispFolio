@@ -305,4 +305,216 @@ void main() {
       expect((foldedHits['hits'] as List).single['headword'], 'χάρις');
     },
   );
+
+  test(
+    'Abbott-Smith, Perseus, Ramminger, UBS, Sedra, and Elyot preserve senses, notes, and POS',
+    () async {
+      // 1. Abbott-Smith: preamble goes to notes (not Sense 1), POS extracted.
+      const asXml = '''<TEI><text><body>
+        <entry n="λόγος|G3056"><form><orth>λόγος</orth>, -ου, <gen>ὁ</gen></form>
+          <sense n="I"><gloss>word</gloss>, speech</sense>
+          <sense n="II"><gloss>reason</gloss>, account</sense>
+        </entry></body></text></TEI>''';
+      final asPack = Pack.open(
+        importAbbottSmith(asXml, _info('abbott-test', 'grc', 'lexicon')).pack.build(),
+      );
+      final asRec = lexicalEntryRecord(asPack, 0);
+      expect(asRec.partOfSpeech, 'noun');
+      expect(asRec.senses.map((s) => s.id), ['G3056.I', 'G3056.II']);
+      expect(asRec.senses.first.order, 1);
+      expect(asRec.notes, isNotEmpty);
+
+      // 2. Perseus: level-0 principal parts/etymology preserved in notes, <pos> extracted.
+      const perseusXml = '''<entryFree id="n2" key="creo">
+        <orth>creo</orth>, avi, atum, 1, <pos>v. a.</pos> <etym>root kar-</etym>
+        <sense n="1">to bring forth, produce</sense>
+        <sense n="2">to elect, appoint</sense></entryFree>''';
+      final perseusPack = Pack.open(
+        importElementaryLewis(perseusXml, _info('perseus-pos', 'la', 'lexicon')).pack.build(),
+      );
+      final perseusRec = lexicalEntryRecord(perseusPack, 0);
+      expect(perseusRec.partOfSpeech, 'verb');
+      expect(perseusRec.senses, hasLength(2));
+      expect(perseusRec.notes.single, contains('avi, atum'));
+
+      // 3. Ramminger: structured senses carry citations in labels and attestations in examples.
+      const rammingerJsonl =
+          '{"id":"ram1","headword":"humanista","pos":"noun","senses":['
+          '{"definition":"Humanist","citations":["Erasm. ep."],"attestations":["humanista doctus"]},'
+          '{"definition":"Philologe"}]}';
+      final ramPack = Pack.open(
+        importRammingerJsonl(rammingerJsonl, _info('ram-test', 'la', 'lexicon')).pack.build(),
+      );
+      final ramRec = lexicalEntryRecord(ramPack, 0);
+      expect(ramRec.partOfSpeech, 'noun');
+      expect(ramRec.senses, hasLength(2));
+      expect(ramRec.senses.first.labels, contains('Erasm. ep.'));
+      expect(ramRec.senses.first.examples, ['humanista doctus']);
+
+      // 4. UBS: normalized POS, structured senses + Notes, AND SensePlaces preserved.
+      const ubsEntries = '''[{
+        "MainId": "3056",
+        "Lemma": "λόγος",
+        "StrongCodes": ["G3056"],
+        "BaseForms": [{
+          "PartsOfSpeech": ["Noun"],
+          "LEXMeanings": [{
+            "LEXEntryCode": "33.98",
+            "LEXDomains": [{"DomainCode": "033"}],
+            "LEXSubDomains": [{"DomainCode": "033006"}],
+            "LEXReferences": ["04300100100008"],
+            "LEXSenses": [{"Glosses": ["word"], "DefinitionShort": "a spoken communication"}]
+          }]
+        }],
+        "Notes": [{"Content": "See John 1:1"}]
+      }]''';
+      const ubsDomains = '''[
+        {"Code": "033", "SemanticDomainLocalizations": [{"Label": "Communication"}]},
+        {"Code": "033006", "SemanticDomainLocalizations": [{"Label": "Speak, Talk"}]}
+      ]''';
+      final ubsPack = Pack.open(
+        importUbs(ubsEntries, ubsDomains, _info('ubs-full', 'grc', 'lexicon')).pack.build(),
+      );
+      final ubsRec = lexicalEntryRecord(ubsPack, 0);
+      expect(ubsRec.partOfSpeech, 'noun');
+      expect(ubsRec.senses.single.id, '33.98');
+      expect(ubsRec.senses.single.definition, 'word: a spoken communication');
+      expect(ubsRec.notes.single, 'Note: See John 1:1');
+      expect(
+        ubsPack
+            .annotationsOf(0)
+            .any((a) => a.type == 'sense' && (a.data['places'] ?? '').isNotEmpty),
+        isTrue,
+      );
+
+      // 5. Sedra V: structured senses + Root/Etym/Translit/Source notes.
+      final sedraPack = Pack.open(
+        importSedraV(
+          lexemesJsonl:
+              '{"id":10,"syriac":"ܡܠܟܐ","syriac_vocalized":"ܡܰܠܟܳܐ","category_type_id":1,"root_id":2,"source_id":3,"translit_hugoye":"malko"}',
+          glossesJsonl:
+              '{"id":1,"lexeme_id":10,"language_id":1,"meaning":"king","sort_order":1,"source_id":3}',
+          rootsJsonl: '{"id":2,"syriac":"ܡܠܟ"}',
+          sourcesJsonl: '{"id":3,"abbreviation":"PS"}',
+          categoryTypesJsonl: '{"id":1,"name":"noun"}',
+          languagesJsonl: '{"id":1,"iso_code":"eng","name":"English"}',
+          etymologiesJsonl:
+              '{"id":1,"lexeme_id":10,"language_id":1,"source_word":"mlk","meaning":"reign","sort_order":1}',
+          info: _info('sedra-test', 'syc', 'lexicon'),
+        ).pack.build(),
+      );
+      final sedraRec = lexicalEntryRecord(sedraPack, 0);
+      expect(sedraRec.partOfSpeech, 'noun');
+      expect(sedraRec.senses.single.definition, 'king');
+      expect(sedraRec.notes.any((n) => n.startsWith('Root: ')), isTrue);
+      expect(sedraRec.notes.any((n) => n.startsWith('Etym.: ')), isTrue);
+
+      // 6. Elyot 1538: explicit lexical record + page and marginal notes.
+      const elyotXml = '''<TEI><text><body><div type="dictionary">
+        <pb n="A1r"/>
+        <item><label>Abbatiſſa,</label> an abbeſſe.<note>Marginal gloss</note></item>
+      </div></body></text></TEI>''';
+      final elyotPack = Pack.open(
+        importElyot1538(elyotXml, _info('elyot-test', 'la', 'lexicon')).pack.build(),
+      );
+      final elyotRec = lexicalEntryRecord(elyotPack, 0);
+      expect(elyotRec.structure, 'explicit');
+      expect(elyotRec.senses.single.definition, 'an abbeſſe.');
+      expect(elyotRec.notes, containsAll(['Page: A1r', 'Marginal gloss']));
+
+      // Cross-dictionary POS + sense search works across all 6.
+      final lib = MemoryLibrary([asPack, perseusPack, ramPack, ubsPack, sedraPack, elyotPack]);
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+      expect(
+        (await searchLemmas(lib, {
+          'query': 'cre*',
+          'dictionary': 'perseus-pos',
+          'pos': 'verb',
+        }))['hits'],
+        hasLength(1),
+      );
+      expect(
+        (await searchLemmas(lib, {
+          'query': 'λογ*',
+          'dictionary': 'ubs-full',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+      expect(
+        (await searchSenses(lib, {
+          'query': 'Humanist',
+          'dictionary': 'ram-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+      expect(
+        (await searchSenses(lib, {
+          'query': 'king',
+          'dictionary': 'sedra-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+    },
+  );
+
+  test(
+    'TEI dictionary importer preserves FreeDict <cit type="trans">, TEI Lex-0 POS, <etym>/<note>, and OCR needs_review provisional status',
+    () async {
+      const teiXml = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="fd1">
+          <form><orth xml:lang="de">Haus</orth></form>
+          <gramGrp><gram type="pos">Substantiv</gram></gramGrp>
+          <etym>OHG hūs</etym>
+          <note type="review">needs_review</note>
+          <note type="source">Column OCR p. 42</note>
+          <sense n="1">
+            <cit type="trans"><quote>house</quote><quote>home</quote></cit>
+            <cit type="example"><quote>ein großes Haus</quote></cit>
+          </sense>
+          <sense n="2">
+            <cit type="translation"><quote>dynasty</quote></cit>
+          </sense>
+        </entry>
+      </body></text></TEI>''';
+      final pack = Pack.open(
+        importTeiDictionary(teiXml, _info('freedict-ocr-test', 'de', 'lexicon')).pack.build(),
+      );
+      final rec = lexicalEntryRecord(pack, 0);
+      expect(rec.structure, 'explicit');
+      expect(rec.partOfSpeech, 'Substantiv');
+      expect(rec.provisional, isTrue);
+      expect(rec.senses, hasLength(2));
+      expect(rec.senses.first.definition, 'house, home');
+      expect(rec.senses.first.examples, ['ein großes Haus']);
+      expect(rec.senses.first.provisional, isTrue);
+      expect(rec.senses.last.definition, 'dynasty');
+      expect(rec.senses.last.examples, isEmpty);
+      expect(rec.notes, containsAll(['OHG hūs', 'Column OCR p. 42']));
+
+      final lib = MemoryLibrary([pack]);
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+      // German 'Substantiv' matches normalized --pos noun.
+      expect(
+        (await searchLemmas(lib, {
+          'query': 'Haus',
+          'dictionary': 'freedict-ocr-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+      expect(
+        (await searchSenses(lib, {
+          'query': 'dynasty',
+          'dictionary': 'freedict-ocr-test',
+          'pos': 'noun',
+        }))['hits'],
+        hasLength(1),
+      );
+    },
+  );
 }

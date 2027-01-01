@@ -122,83 +122,108 @@ def main() -> None:
         print(json.dumps({"published": False, "count": len(results), "results": results}, ensure_ascii=False, indent=2))
         return
 
+    import time
     from huggingface_hub import CommitOperationAdd, HfApi, hf_hub_download
+    from huggingface_hub.errors import HfHubHTTPError
 
     api = HfApi(token=os.environ["HF_TOKEN"])
-    parent = api.repo_info(REPO, repo_type="dataset").sha
-    existing_files = set(api.list_repo_files(REPO, repo_type="dataset", revision=parent))
 
-    def remote(path: str, revision: str = parent) -> bytes:
+    def remote(path: str, revision: str) -> bytes:
         return Path(
             hf_hub_download(REPO, path, repo_type="dataset", revision=revision, token=api.token)
         ).read_bytes()
 
-    # Merge into alignments/index.json (append/update by pair id)
     index_path = "alignments/index.json"
-    existing_index: dict[str, dict] = {}
-    if index_path in existing_files:
-        prev = json.loads(remote(index_path).decode("utf-8"))
-        for entry in prev.get("alignments", []):
-            existing_index[entry["id"]] = entry
+    commit = None
+    audit_path = ""
+    upload_map: dict[str, bytes] = {}
+    backoffs = [8, 15, 25, 40, 60]
+    for attempt in range(len(backoffs) + 1):
+        parent = api.repo_info(REPO, repo_type="dataset").sha
+        existing_files = set(api.list_repo_files(REPO, repo_type="dataset", revision=parent))
 
-    for r in results:
-        existing_index[r["id"]] = {
-            "id": r["id"],
-            "author": r["author"],
-            "work": r["work"],
-            "sourceId": r["sourceId"],
-            "targetId": r["targetId"],
-            "sourceLanguage": r["alignReceipt"]["sourceLanguage"],
-            "targetLanguage": r["alignReceipt"]["targetLanguage"],
-            "path": r["path"],
-            "bytes": r["bytes"],
-            "sha256": r["sha256"],
-            "encoder": r["alignReceipt"]["encoder"],
-            "paragraphUnitsAligned": r["alignReceipt"]["paragraphUnitsAligned"],
-            "sentenceUnitsAligned": r["alignReceipt"]["sentenceUnitsAligned"],
-            "wordLinksTotal": r["alignReceipt"]["wordLinksTotal"],
-            "wordLinksSure": r["alignReceipt"]["wordLinksSure"],
-            "terminologyAnchorHits": r["alignReceipt"]["terminologyAnchorHits"],
+        # Merge into alignments/index.json (append/update by pair id)
+        existing_index: dict[str, dict] = {}
+        if index_path in existing_files:
+            prev = json.loads(remote(index_path, parent).decode("utf-8"))
+            for entry in prev.get("alignments", []):
+                existing_index[entry["id"]] = entry
+
+        for r in results:
+            existing_index[r["id"]] = {
+                "id": r["id"],
+                "author": r["author"],
+                "work": r["work"],
+                "sourceId": r["sourceId"],
+                "targetId": r["targetId"],
+                "sourceLanguage": r["alignReceipt"]["sourceLanguage"],
+                "targetLanguage": r["alignReceipt"]["targetLanguage"],
+                "path": r["path"],
+                "bytes": r["bytes"],
+                "sha256": r["sha256"],
+                "encoder": r["alignReceipt"]["encoder"],
+                "paragraphUnitsAligned": r["alignReceipt"]["paragraphUnitsAligned"],
+                "sentenceUnitsAligned": r["alignReceipt"]["sentenceUnitsAligned"],
+                "wordLinksTotal": r["alignReceipt"]["wordLinksTotal"],
+                "wordLinksSure": r["alignReceipt"]["wordLinksSure"],
+                "terminologyAnchorHits": r["alignReceipt"]["terminologyAnchorHits"],
+                "updated": DATE,
+            }
+
+        index_doc = {
+            "schemaVersion": 1,
             "updated": DATE,
+            "alignments": [existing_index[k] for k in sorted(existing_index)],
         }
+        index_raw = (json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
 
-    index_doc = {
-        "schemaVersion": 1,
-        "updated": DATE,
-        "alignments": [existing_index[k] for k in sorted(existing_index)],
-    }
-    index_raw = (json.dumps(index_doc, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    files_to_upload[index_path] = index_raw
+        audit = {
+            "plan": PLAN,
+            "lane": "PAIR-07",
+            "date": DATE,
+            "parent": parent,
+            "encoder": args.encoder,
+            "count": len(results),
+            "pairs": results,
+        }
+        audit_raw = (json.dumps(audit, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+        audit_path = f"audit/standoff-alignments-{sha(audit_raw)[:16]}.json"
 
-    audit = {
-        "plan": PLAN,
-        "lane": "PAIR-07-Wave-1",
-        "date": DATE,
-        "parent": parent,
-        "encoder": args.encoder,
-        "count": len(results),
-        "pairs": results,
-    }
-    audit_raw = (json.dumps(audit, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
-    audit_path = f"audit/standoff-alignments-{sha(audit_raw)[:16]}.json"
-    files_to_upload[audit_path] = audit_raw
+        upload_map = dict(files_to_upload)
+        upload_map[index_path] = index_raw
+        upload_map[audit_path] = audit_raw
 
-    ops = [
-        CommitOperationAdd(path_in_repo=path, path_or_fileobj=raw)
-        for path, raw in files_to_upload.items()
-    ]
-    commit = api.create_commit(
-        repo_id=REPO,
-        repo_type="dataset",
-        revision="main",
-        parent_commit=parent,
-        operations=ops,
-        commit_message=f"PAIR-07 Wave 1: publish {len(results)} verified 4-level stand-off alignments ({args.encoder})",
-    )
+        ops = [
+            CommitOperationAdd(path_in_repo=path, path_or_fileobj=raw)
+            for path, raw in upload_map.items()
+        ]
+        try:
+            commit = api.create_commit(
+                repo_id=REPO,
+                repo_type="dataset",
+                revision="main",
+                parent_commit=parent,
+                operations=ops,
+                commit_message=f"PAIR-07: publish {len(results)} verified 4-level stand-off alignments ({args.encoder})",
+            )
+            break
+        except HfHubHTTPError as exc:
+            status = getattr(getattr(exc, "response", None), "status_code", None)
+            if status in (409, 412, 502, 503, 504) and attempt < len(backoffs):
+                delay = backoffs[attempt]
+                print(
+                    f"HF commit returned HTTP {status} (attempt {attempt + 1}); retrying in {delay}s...",
+                    flush=True,
+                )
+                time.sleep(delay)
+                continue
+            raise
+
+    assert commit is not None
     print("Committed HF revision:", commit.oid, "audit:", audit_path, flush=True)
 
     # Read-back SHA-256 verification for every uploaded file
-    for path, expected_raw in files_to_upload.items():
+    for path, expected_raw in upload_map.items():
         actual = remote(path, commit.oid)
         if sha(actual) != sha(expected_raw):
             raise RuntimeError(f"read-back SHA-256 mismatch for {path}")

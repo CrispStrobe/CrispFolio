@@ -845,6 +845,57 @@ void main() {
     );
     expect(work('speculative-philosophy-b.ghazali-mishkat-ar').author, 'Al-Ghazali');
   });
+
+  test('PAIR-03 Wave 3B published witnesses pair across languages and volumes', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Leibniz Monadologie (Nolen 1881 FR) pairs 1:1 with Latta 1898 EN
+    expect(
+      work('speculative-philosophy-b.leibniz-monadologie-nolen-fr'),
+      same(work('speculative-philosophy-b.leibniz-monadology-latta-en')),
+    );
+
+    // Spinoza Ethica (LA) and Tractatus de intellectus emendatione (LA) pair with Elwes EN
+    expect(
+      work('speculative-philosophy-b.spinoza-ethica-la'),
+      same(work('philosophy-translations.pg3800')),
+    );
+    expect(
+      work('speculative-philosophy-b.spinoza-tie-la'),
+      same(work('philosophy-translations.pg1016')),
+    );
+
+    // Descartes Meditationes (Adam & Tannery LA) pairs with Molyneux 1680 EN
+    expect(
+      work('speculative-philosophy-b.descartes-meditationes-at-la'),
+      same(work('eebo.descartes-meditations-molyneux')),
+    );
+
+    // Plotinus MacKenna Enneads I-V group together cleanly with Kiefer DE
+    expect(
+      work('speculative-philosophy-b.plotinus-ennead-1-mackenna-en'),
+      same(work('speculative-philosophy-b.plotinus-ennead-5-mackenna-en')),
+    );
+    expect(
+      work('speculative-philosophy-b.plotinus-ennead-1-mackenna-en'),
+      same(work('speculative-philosophy-b.plotinus-enneads-kiefer-1')),
+    );
+
+    // Meister Eckhart Sermons (Field 1909 EN), al-Ghazali Alchemy of Happiness (Field 1909 EN),
+    // and John Duns Scotus Quaestiones subtilissimae in Metaphysicen (LA) present under canonical authors
+    expect(work('speculative-philosophy-b.eckhart-sermons-field-en').author, 'Meister Eckhart');
+    expect(
+      work('speculative-philosophy-b.ghazali-alchemy-of-happiness-field-en').author,
+      'Al-Ghazali',
+    );
+    expect(
+      work('speculative-philosophy-b.duns-scotus-quaestiones-metaphysicen-la').author,
+      'John Duns Scotus',
+    );
+  });
 }
 
 /// What a text is, if its title in our sources is wrong.

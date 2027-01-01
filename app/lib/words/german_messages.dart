@@ -1112,6 +1112,36 @@ const germanMessages = {
   'Stand-off alignment JSON must be an object.':
       'Das JSON einer externen Ausrichtung muss ein Objekt sein.',
   'Stand-off alignment provenance must name two distinct valid edition IDs (got "{0}" and "{1}").': 'Die Herkunftsdaten der externen Ausrichtung müssen zwei verschiedene gültige Ausgaben-IDs nennen (erhalten: „{0}“ und „{1}“).',
+  'Stand-off catalog revision must be an immutable 40-character hex commit SHA (got "{0}").': 'Die Katalogrevision der externen Ausrichtung muss ein unveränderlicher 40-stelliger Hex-Commit-SHA sein (erhalten: „{0}“).',
+  'Remote stand-off alignment entry is missing "id".':
+      'Dem Katalogeintrag der externen Ausrichtung fehlt „id“.',
+  'Remote stand-off alignment "{0}" has invalid edition pair ("{1}", "{2}").':
+      'Die externe Ausrichtung „{0}“ hat ein ungültiges Ausgabenpaar („{1}“, „{2}“).',
+  'Remote stand-off alignment "{0}" has unsafe path "{1}".':
+      'Die externe Ausrichtung „{0}“ hat einen unsicheren Pfad „{1}“.',
+  'Remote stand-off alignment "{0}" has invalid sha256 "{1}".':
+      'Die externe Ausrichtung „{0}“ hat eine ungültige SHA-256-Prüfsumme „{1}“.',
+  'Remote stand-off alignment "{0}" has invalid byte size {1}.':
+      'Die externe Ausrichtung „{0}“ hat eine ungültige Dateigröße ({1} Bytes).',
+  'Unsupported stand-off alignment index schemaVersion: {0}':
+      'Nicht unterstützte schemaVersion im Index externer Ausrichtungen: {0}',
+  'Stand-off alignment index is missing "alignments" list.':
+      'Dem Index externer Ausrichtungen fehlt die Liste „alignments“.',
+  'Each entry in "alignments" must be a JSON object.':
+      'Jeder Eintrag in „alignments“ muss ein JSON-Objekt sein.',
+  'Failed to download stand-off alignment index ({0}): HTTP {1}.':
+      'Der Index externer Ausrichtungen ({0}) konnte nicht geladen werden: HTTP {1}.',
+  'Stand-off alignment index must be a JSON object.':
+      'Der Index externer Ausrichtungen muss ein JSON-Objekt sein.',
+  'Failed to download stand-off alignment "{0}" ({1}): HTTP {2}.':
+      'Die externe Ausrichtung „{0}“ ({1}) konnte nicht geladen werden: HTTP {2}.',
+  'Byte-length mismatch for stand-off alignment "{0}": expected {1} bytes, got {2}.': 'Dateigröße der externen Ausrichtung „{0}“ stimmt nicht überein: erwartet {1} Bytes, erhalten {2}.',
+  'SHA-256 mismatch for stand-off alignment "{0}": expected {1}, got {2}.': 'SHA-256-Prüfsumme der externen Ausrichtung „{0}“ stimmt nicht überein: erwartet {1}, erhalten {2}.',
+  'Stand-off alignment "{0}" provenance pair ({1} <-> {2}) does not match catalog entry ({3} <-> {4}).': 'Das Herkunftspaar der externen Ausrichtung „{0}“ ({1} <-> {2}) stimmt nicht mit dem Katalogeintrag ({3} <-> {4}) überein.',
+  'This library does not support persistent stand-off alignments.':
+      'Diese Bibliothek unterstützt keine dauerhaft gespeicherten externen Ausrichtungen.',
+  'Cannot download published stand-off alignments in offline mode.':
+      'Veröffentlichte externe Ausrichtungen können im Offline-Modus nicht heruntergeladen werden.',
   '{0} is an archive of a kind we do not know': '{0} ist ein Archiv unbekannter Art',
   "Unsupported scan: {0}": "Unbekanntes Scanformat: {0}",
   "Too many pages": "Zu viele Seiten",
@@ -1402,6 +1432,9 @@ const germanMessages = {
   'Provide --recipe or an existing --job_id':
       'Bitte --recipe oder eine vorhandene --job_id angeben',
   'Stale': 'Veraltet',
+  'Commentary map input is empty.': 'Die Kommentarkarte enthält keine Daten.',
+  'Invalid commentary map payload: expected JSON or gzipped .commentary-map.json.gz bytes.': 'Ungültige Kommentarkarte: Erwartet werden JSON- oder gzip-komprimierte .commentary-map.json.gz-Daten.',
+  'Unsafe commentary map id "{0}"': 'Unsichere Kommentarkarten-Kennung „{0}“',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.

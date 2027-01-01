@@ -1322,7 +1322,7 @@ void main() {
       'tei-network': {'text': 'gnt'},
       'stemma-diagnostics': {'text': 'apparatus'},
       'study-benchmark': {'suite': 'builtin', 'timings': 'no'},
-      'guide-links': {'ref': 'Part 2.1.1'},
+      'commentary-map': {'action': 'list'},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -2975,6 +2975,12 @@ void main() {
       final worksTsv = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'tsv'});
       expect(cmd.show(worksTsv), startsWith('work_id\tauthor_id\tpreferred_title\t'));
       expect(cmd.show(worksTsv), contains('work:john-scottus-eriugena/periphyseon'));
+      final authorsMd = await cmd.run(lib, {'kind': 'authors', 'format': 'markdown'});
+      expect(cmd.show(authorsMd), contains('# Canonical Scholarly Authors ('));
+      expect(cmd.show(authorsMd), contains('`author:maximus-confessor`'));
+      final worksMd = await cmd.run(lib, {'query': 'Periphyseon', 'format': 'markdown'});
+      expect(cmd.show(worksMd), contains('# Canonical Scholarly Works ('));
+      expect(cmd.show(worksMd), contains('`work:john-scottus-eriugena/periphyseon`'));
     },
   );
 
@@ -3765,6 +3771,15 @@ void main() {
       // Immediately search the newly saved CAT-06 related scope via CAT-07 scope:<id>.
       final searchRes = await searchCmd(lib, {'text': 'scope:isharat-circle', 'query': 'الوجود'});
       expect((searchRes['texts']! as List), hasLength(2));
+
+      // Export reception chain as Markdown table.
+      final recMd = await recCmd(lib, {
+        'query': 'work:aristotle/de-anima',
+        'trace': 'yes',
+        'format': 'markdown',
+      });
+      expect(recCmd.show(recMd), contains('# Translation & Reception: De anima'));
+      expect(recCmd.show(recMd), contains('| Source | Relation | Target |'));
     },
   );
 

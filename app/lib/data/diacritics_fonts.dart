@@ -15,7 +15,7 @@ import 'storage.dart';
 /// is on the device already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
     'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-    '6119a023eea140ba657fa669ed12b34cb2b752bf/dist';
+    '788b4369904d2812ac738f99f0dd2f4d768b4145/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -58,10 +58,10 @@ enum GreekLetters {
   /// breathings, accents, iota subscript, and enclitic rules live in the font.
   polytonic(
     'Polytonic Gentium',
-    '6.113',
+    '6.114',
     'PolytonicGentium.ttf',
     '$crispDiacriticsBaseUrl/PolytonicGentium.ttf',
-    '691f3e078881ff9fb6d1f6e1ea9cdae803a45b3b89510595b29cb7b048172c06',
+    '1f4c49637bc73c3419a490142fb513df5ddd552556e9b5fe81b79fb60da203a4',
   );
 
   const GreekLetters(this.family, this.version, this.fileName, this.downloadUrl, this.sha256);
