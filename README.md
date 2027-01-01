@@ -93,7 +93,7 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 | Group | Commands |
 |---|---|
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
-| **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
+| **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx`, `guide-links` |
 | **Search, Textometry, Reuse & Terminology** | `search`, `index`, `research`, `study-job`, `study`, `study-benchmark`, `kwic`, `concordance`, `phrases`, `lexicon`, `lexicon-search`, `lexicon-senses`, `terms`, `aggregate`, `tei-extract`, `tei-network`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `diachronic`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `cluster`, `rolling-style`, `textometry`, `reuse`, `eval-reuse`, `adjudicate`, `intertext-network`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
 | **Corpus Graph & Text-Fabric** | `profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`, `overlays`, `import-overlay` |
 | **Workbench Scripting, Bridge & Assistant** | `run`, `shell`, `notebook`, `hypotheses`, `appendix`, `serve-data`, `mcp` |

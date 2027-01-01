@@ -16,6 +16,7 @@ import '../parts/work_texts.dart';
 import '../words/words.dart';
 import 'search_all_page.dart';
 import 'terminology_page.dart';
+import 'guide_commentaries_page.dart';
 
 /// Opens the page of the work that [info] is a text of.
 Future<void> openWork(BuildContext context, PackInfo info) async {
@@ -321,6 +322,28 @@ class _WorkPageState extends State<WorkPage> {
               child: _ReceptionLinksSection(workId: workRecord.id, links: links),
             ),
         ],
+        if (_guideEditionKeyFor(work, workRecord?.id) case final guideKey?)
+          Padding(
+            padding: const EdgeInsets.only(top: 4, bottom: 8),
+            child: Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                ActionChip(
+                  key: const ValueKey('work-guide-commentaries'),
+                  avatar: const Icon(Icons.compare_arrows, size: 16),
+                  label: const Text('Guide & 5 Commentaries (178 chapters)'),
+                  onPressed: () => unawaited(
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => GuideCommentariesPage(initialFromKey: guideKey),
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
         CatalogueAuthorDateEvidence(dateClaims),
         CatalogueFacetEvidence(
           catalogueEvidenceFor(
@@ -1056,4 +1079,19 @@ class _EditionDossierCardState extends State<_EditionDossierCard> {
       ),
     );
   }
+}
+
+String? _guideEditionKeyFor(CorpusWork work, String? canonicalWorkId) {
+  if (canonicalWorkId != null) {
+    if (GuideChapterIndex.normalizeEditionKey(canonicalWorkId) case final k?) return k;
+  }
+  for (final v in work.variants) {
+    if (GuideChapterIndex.normalizeEditionKey(v.id) case final k?) return k;
+  }
+  final lowerTitle = work.title.toLowerCase();
+  if (lowerTitle.contains('guide for the perplexed')) {
+    if (GuideChapterIndex.normalizeEditionKey(work.author) case final k?) return k;
+    return 'guide';
+  }
+  return null;
 }

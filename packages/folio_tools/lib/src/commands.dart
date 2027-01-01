@@ -87,6 +87,7 @@ part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
 part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
+part 'commands/guide_commentaries_commands.dart';
 
 typedef Json = Map<String, Object?>;
 
@@ -222,6 +223,7 @@ final List<Command> commands = [
   ..._graphCommands,
   ..._philologyCommands,
   ..._benchmarkCommands,
+  ..._guideCommentariesCommands,
 ];
 
 List<Json> _list(Json j, String key) => ((j[key] as List<Object?>?) ?? const []).cast<Json>();
