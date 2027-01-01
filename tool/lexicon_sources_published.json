@@ -1,6 +1,6 @@
 {
-  "revision": "5dea02478c0e6de3979363cb6ec3456e1b5a3943",
-  "parent": "3de481dcc67dbd9b4d6534153045498ae99a81b6",
+  "revision": "44b0870f50d29c686dc75c73a34021f056344350",
+  "parent": "3b56e8c79e91deccfacc1f45e48b1f78594e13d6",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -262,6 +262,22 @@
     "lexicons/a/sophocles/metadata.json": {
       "bytes": 1194,
       "sha256": "676fed22a3a59e8a908469e10a462f536861a4e55f256144113680cacb459ed7"
+    },
+    "lexicons/a/strongs-greek/README.txt": {
+      "bytes": 806,
+      "sha256": "d6184a7ee7543fb2d0e4e50aa2e6e5de81edddcf3bd3255304b60e8622a515fc"
+    },
+    "lexicons/a/strongs-greek/metadata.json": {
+      "bytes": 1440,
+      "sha256": "6db6a2d92a4abdfc366761d2206e9e3521c520f002089ebd24313483445f51ed"
+    },
+    "lexicons/a/strongs-greek/strongs-greek.xml": {
+      "bytes": 2115361,
+      "sha256": "6af256ce9ff916bc806a18c627d0256605100c47972121d626c8d5103c536440"
+    },
+    "lexicons/a/strongs-greek/strongsgreek.xml": {
+      "bytes": 2636209,
+      "sha256": "df928f01b37632f8af9f16289ce58d10b958014cb5dbd1e1ea715a8d311a0625"
     },
     "lexicons/a/thayer-grc/README.md": {
       "bytes": 2521,

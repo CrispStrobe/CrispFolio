@@ -13,6 +13,7 @@ export 'src/authors.dart';
 export 'src/authors_within.dart';
 export 'src/bible_canon.dart';
 export 'src/catalogue_dossier.dart';
+export 'src/catalogue_filter_state.dart';
 export 'src/catalogue_metadata.dart';
 export 'src/citations.dart';
 export 'src/cited_places.dart';

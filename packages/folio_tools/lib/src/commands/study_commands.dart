@@ -2480,8 +2480,25 @@ Future<Json> _marksEvidence(Library library, Json a) async {
   };
 }
 
+List<PackInfo> _permittedPacks(Library library) => isMcpStoreMode()
+    ? [
+        for (final p in library.packs)
+          if (p.licence.availableInCorpus(forStore: true)) p,
+      ]
+    : library.packs;
+
+bool _isLocalFilesystemPath(String value) =>
+    value.startsWith('file://') ||
+    value.startsWith('/') ||
+    RegExp(r'^[A-Za-z]:[\\/]').hasMatch(value);
+
 Future<Json> _citation(Library library, Json a) async {
   final pack = await library.open(a['text'] as String);
+  if (isMcpStoreMode() && !pack.info.licence.availableInCorpus(forStore: true)) {
+    throw UserError(
+      'Edition "${pack.info.id}" is not permitted in store/MCP scope (${pack.info.licence.id}).',
+    );
+  }
   final startRef = (a['ref'] as String? ?? '').trim();
   final endRef = (a['end_ref'] as String? ?? '').trim();
   final startMatches = pack.resolve(startRef);
@@ -2515,7 +2532,7 @@ Future<Json> _citation(Library library, Json a) async {
   final nativeTitle = (a['native_title'] as String?)?.trim();
   final transliteratedTitle = (a['transliterated_title'] as String?)?.trim();
   final citation = EditionCitation.passages(pack, first, last);
-  return {
+  final out = <String, Object?>{
     ...citation.toJson(
       nativeTitle: (nativeTitle == null || nativeTitle.isEmpty) ? null : nativeTitle,
       transliteratedTitle: (transliteratedTitle == null || transliteratedTitle.isEmpty)
@@ -2524,6 +2541,12 @@ Future<Json> _citation(Library library, Json a) async {
     ),
     'selectedStyle': ?selectedStyle,
   };
+  if (isMcpRequest() &&
+      out['source'] is String &&
+      _isLocalFilesystemPath(out['source'] as String)) {
+    out.remove('source');
+  }
+  return out;
 }
 
 List<String> _csvList(Object? raw) => [
@@ -2533,6 +2556,7 @@ List<String> _csvList(Object? raw) => [
 ];
 
 SearchScope _buildScopeFromArgs(Library library, Json a, {required String name}) {
+  final permitted = _permittedPacks(library);
   final editions = _csvList(a['editions']);
   final excluded = _csvList(a['excluded']);
   final facets = SearchScopeFacets(
@@ -2552,29 +2576,46 @@ SearchScope _buildScopeFromArgs(Library library, Json a, {required String name})
     editionIds: editions,
     excludedIds: excluded,
     facets: facets,
-    pinnedRevisions: SearchScope.snapshotRevisions(editions, library.packs),
+    pinnedRevisions: SearchScope.snapshotRevisions(editions, permitted),
   );
 }
 
 /// Resolves a `scope:<id|name|facet-expr>` reference against [library].
 ResolvedSearchScope _resolveScopeSpec(Library library, String rawSpec) {
+  final permitted = _permittedPacks(library);
   final body = rawSpec.substring('scope:'.length).trim();
   if (body.isEmpty) {
     throw UserError('Specify a scope name or facet expression after "scope:"');
   }
   if (library is SearchScopeLibrary) {
     final saved = library.searchScopes.scopeById(body) ?? library.searchScopes.scopeByName(body);
-    if (saved != null) return saved.resolve(library.packs);
+    if (saved != null) return saved.resolve(permitted);
   }
   if (body.contains(':')) {
     final inline = SearchScopeStore.parseInlineExpression(body, name: body);
-    return inline.resolve(library.packs);
+    return inline.resolve(permitted);
   }
   throw UserError('No saved search scope "$body"');
 }
 
+const _privateHistoryScopeActions = {
+  'history',
+  'clear_history',
+  'pause_history',
+  'resume_history',
+  'star',
+};
+
 Future<Json> _searchScopes(Library library, Json a) async {
   final action = (a['action'] as String? ?? 'list').trim().toLowerCase();
+  if (isMcpRequest() &&
+      !isMcpPrivateHistoryAllowed() &&
+      _privateHistoryScopeActions.contains(action)) {
+    throw UserError(
+      'Private local search history is not exposed over MCP; only permitted scope metadata is shared.',
+    );
+  }
+  final permitted = _permittedPacks(library);
   final store = library is SearchScopeLibrary ? library.searchScopes : SearchScopeStore();
   Future<void> persist() async {
     if (library is SearchScopeLibrary) await library.saveSearchScopes();
@@ -2583,10 +2624,10 @@ Future<Json> _searchScopes(Library library, Json a) async {
   switch (action) {
     case 'list':
       return {
-        'historyEnabled': store.historyEnabled,
+        if (!isMcpRequest() || isMcpPrivateHistoryAllowed()) 'historyEnabled': store.historyEnabled,
         'scopes': [
           for (final s in store.scopes) ...[
-            {...s.toJson(), ...s.resolve(library.packs).toJson()},
+            {...s.toJson(), ...s.resolve(permitted).toJson()},
           ],
         ],
       };
@@ -2596,7 +2637,7 @@ Future<Json> _searchScopes(Library library, Json a) async {
       if (name.isEmpty) throw UserError('Missing "name" for saving a search scope');
       final scope = store.upsertScope(_buildScopeFromArgs(library, a, name: name));
       await persist();
-      final resolved = scope.resolve(library.packs);
+      final resolved = scope.resolve(permitted);
       return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
 
     case 'delete':
@@ -2631,7 +2672,7 @@ Future<Json> _searchScopes(Library library, Json a) async {
       } else {
         throw UserError('Specify "name" of a saved scope or facet/edition filters to preview');
       }
-      final resolved = scope.resolve(library.packs);
+      final resolved = scope.resolve(permitted);
       return {'scope': scope.toJson(), 'resolved': resolved.toJson()};
 
     case 'history':

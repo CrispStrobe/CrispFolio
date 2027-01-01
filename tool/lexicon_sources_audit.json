@@ -1402,6 +1402,31 @@
       "pack_sha256": "983bee49358d46516514f238a5ee2cb9bbec6ce220b1ac293e0684341232795a",
       "catalogue_id": "latin-wordnet",
       "articles": 36294
+    },
+    {
+      "id": "strongs-greek",
+      "direction": "grc->en",
+      "format": "Open Scriptures Strong Greek XML 1.4 (converted to TEI + folio pack)",
+      "source": "https://github.com/openscriptures/strongs",
+      "bytes_gzip": 2636209,
+      "sha256": "df928f01b37632f8af9f16289ce58d10b958014cb5dbd1e1ea715a8d311a0625",
+      "records": 5624,
+      "entries": 5624,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "James Strong, Strong’s Greek Dictionary (Strong’s Exhaustive Concordance, 1890), public domain; XML e-text version 1.4 by Ulrik Petersen, Open Scriptures commit 0acd2f251c2d35ff8db2dece4e0593979d3ac223. 5,624 Greek entries G1–G5624; XML converted to plain TEI by tool/strongs_greek.py; Strong refs rendered G/H numbers. Raw XML/README and generated TEI mirrored at lexicons/a/strongs-greek/; pack packs/strongs-greek.folio.gz built by tool/strongs_greek_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "44b0870f50d29c686dc75c73a34021f056344350",
+      "hf_path": "lexicons/a/strongs-greek/strongsgreek.xml",
+      "hf_derived": [
+        "lexicons/a/strongs-greek/strongs-greek.xml"
+      ],
+      "pack_revision": "3b56e8c79e91deccfacc1f45e48b1f78594e13d6",
+      "pack_path": "packs/strongs-greek.folio.gz",
+      "pack_bytes": 743539,
+      "pack_sha256": "8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86",
+      "catalogue_id": "strongs-greek",
+      "articles": 5624
     }
   ],
   "held_or_unclear": [

@@ -31,6 +31,8 @@ const _doederleinFrPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
 const _latinWordnetPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3de481dcc67dbd9b4d6534153045498ae99a81b6/packs';
+const _strongsGreekPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/3b56e8c79e91deccfacc1f45e48b1f78594e13d6/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -449,6 +451,35 @@ final _geseniusHebrewEn = CatalogueEntry.made(
   ),
   madeAt: _geseniusFullPacks,
   madeSha256: '199c777029bf7055df7fef3b221bc52878f6489640712a8d911f3fe7f0e76d6f',
+);
+
+final _strongsGreek = CatalogueEntry.made(
+  0.7,
+  () => PackInfo(
+    id: 'strongs-greek',
+    title: 'Strong’s Greek Dictionary',
+    author: 'James Strong',
+    edition: 'Strong’s Exhaustive Concordance, 1890 · Open Scriptures XML 1.4',
+    language: 'grc',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'James Strong, Strong’s Greek Dictionary (Strong’s Exhaustive Concordance, 1890), '
+        'public domain. XML e-text version 1.4 by Ulrik Petersen, Open Scriptures '
+        '(https://github.com/openscriptures/strongs at '
+        '0acd2f251c2d35ff8db2dece4e0593979d3ac223). CrispFolio converted the XML '
+        'to plain-text entries.',
+    source: 'https://github.com/openscriptures/strongs',
+    revision: '0acd2f251c2d35ff8db2dece4e0593979d3ac223 · XML 1.4',
+    references: 'lexicon',
+    notes: const [
+      'Strong’s concise Greek dictionary, keyed G1–G5624; public-domain 1890 text. '
+          'References to Strong numbers are rendered as G/H numbers; not a full '
+          'classical lexicon—use LSJ/Abbott-Smith for extended senses.',
+      'Raw XML, README and generated TEI mirrored at lexicons/a/strongs-greek/.',
+    ],
+  ),
+  madeAt: _strongsGreekPacks,
+  madeSha256: '8589a7099928b6570c14e750d0bdbacb0f60363ce5931f21db4f7f6665ed5d86',
 );
 
 final _fuerstEn = CatalogueEntry.made(
