@@ -152,6 +152,7 @@ CrispFolio works in pure Dart out of the box (using a small Wasm math module in 
 | [`PLAN.md`](PLAN.md) | Active, actionable roadmap items ahead |
 | [`docs/PLAN.md`](docs/PLAN.md) | Manual device, browser, and field verification checklists |
 | [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | Digital Humanities & Corpus Linguistics Workbench (TEI structure, CQL, textometry, Word Sketches, text reuse, CoNLL-U, multi-witness collation, phylogenetic stemmatology, Typst/`reledmac`/web editions) |
+| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | Annotated Corpus Graph (`GRAPH-01`–`08`): Text-Fabric `.tf` I/O & modular `.folio-layer` overlays, zero-copy `mmap` runtime, `GraphQuery`, `cfabric-mcp` tools/resources/prompts, Doc4CF docs & `CorpusGraphPage` |
 | [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | `SCH-03`–`SCH-10` reference: 11-language Philosophical Terminology Registry, reception chains, quotations, shelfmarks, diplomatic sync, historical dictionaries, and apparatus |
 | [`docs/HISTORY.md`](docs/HISTORY.md) | Changelog, completed milestones, and archived development notes & walkthroughs |
 | [`docs/DESIGN.md`](docs/DESIGN.md) | Architecture, design decisions, and accuracy measurements |

@@ -1,5 +1,6 @@
 import 'dart:convert';
 
+import 'package:archive/archive.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:test/test.dart';
@@ -293,5 +294,76 @@ void main() {
       expect(((inlineBody['results']! as List).first as Json)['totalMatches'], 1);
       expect(inlineBody.containsKey('skipped'), isFalse);
     });
+
+    test(
+      'stand-off .tf overlay ZIP attaches via GraphOverlayLibrary, surfaces in MCP tools/resources, and detaches cleanly',
+      () async {
+        final archive = Archive();
+        void addTf(String name, String content) {
+          final b = utf8.encode(content);
+          archive.addFile(ArchiveFile(name, b.length, b));
+        }
+
+        addTf(
+          'discourse_role.tf',
+          '@node\n@valueType=str\n@description=Discourse role overlay\n\n3\taction\n4\tsubject\n',
+        );
+        final zipBytes = ZipEncoder().encode(archive);
+        final overlayInfo = PackInfo(
+          id: 'bhsa-discourse-mod',
+          title: 'Discourse Role Overlay',
+          language: 'hbo',
+          licence: Licence.parse('CC-BY-SA-4.0'),
+          attribution: 'Discourse Project',
+          source: 'https://example.org/discourse',
+        );
+        final built = importTextFabricOverlayZip(
+          zipBytes,
+          basePack: pack,
+          overlayInfo: overlayInfo,
+        );
+        final lib = MemoryLibrary([pack]);
+        await lib.saveOverlay(pack.info.id, built.bytes);
+        final overlayServer = McpServer(lib);
+
+        // 1. list_graph_overlays reports the attached overlay with its separate licence.
+        final listed = await _rpc(overlayServer, 'tools/call', {
+          'name': 'list_graph_overlays',
+          'arguments': {'text': 'bhsa-demo'},
+        });
+        final listBody = (listed['result']! as Json)['structuredContent']! as Json;
+        final ovList = (listBody['overlays']! as List).cast<Json>();
+        expect(ovList, hasLength(1));
+        expect(ovList.single['id'], 'bhsa-discourse-mod');
+        expect(ovList.single['licence'], 'CC-BY-SA-4.0');
+
+        // 2. search_graph queries the overlay feature and cites overlay licence alongside base pack.
+        final hit = await _rpc(overlayServer, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {'text': 'bhsa-demo', 'query': 'word discourse_role=action'},
+        });
+        final hitBody = (hit['result']! as Json)['structuredContent']! as Json;
+        expect(hitBody['returned'], 1);
+        expect(((hitBody['overlays']! as List).first as Json)['licence'], 'CC-BY-SA-4.0');
+
+        // 3. MCP resources/read surfaces the overlay feature & provenance.
+        final featRes = await _rpc(overlayServer, 'resources/read', {
+          'uri': 'folio://corpus/bhsa-demo/features/discourse_role',
+        });
+        final featText =
+            (((featRes['result']! as Json)['contents']! as List).first as Json)['text']! as String;
+        expect(featText, contains('CC-BY-SA-4.0'));
+        expect(featText, contains('action'));
+
+        // 4. Detach removes overlay cleanly without mutating the base pack.
+        final removed = await _rpc(overlayServer, 'tools/call', {
+          'name': 'list_graph_overlays',
+          'arguments': {'text': 'bhsa-demo', 'remove': 'bhsa-discourse-mod'},
+        });
+        final remBody = (removed['result']! as Json)['structuredContent']! as Json;
+        expect(remBody['removed'], 'bhsa-discourse-mod');
+        expect((remBody['overlays']! as List), isEmpty);
+      },
+    );
   });
 }

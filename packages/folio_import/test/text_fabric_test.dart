@@ -266,5 +266,38 @@ void main() {
       expect(g.featureValue('trans', 2), 'was');
       expect(g.featureValue('trans', 3), 'Word');
     });
+
+    test('importTextFabricOverlay layers external .tf modules with separate licences', () {
+      final base = Pack.open(importTextFabric(_bhsaFixture, _info('bhsa-base')).pack.build());
+      final moduleFiles = <String, String>{
+        'otype.tf': '@node\n@valueType=str\n\n1-7\tword\n8\tpericope\n',
+        'oslots.tf': '@edge\n@valueType=str\n\n8\t1-7\n',
+        'semantic_domain.tf':
+            '@node\n@valueType=str\n@description=External semantic domain\n\n3\tcreation\n4\tdeity\n',
+        'pericope_title.tf': '@node\n@valueType=str\n\n8\tCreation Prologue\n',
+        'thematic_link.tf': '@edge\n@valueType=str\n@edgeValues\n\n4\t3=agent\n',
+      };
+      final overlayInfo = PackInfo(
+        id: 'bhsa-sem-mod',
+        title: 'Semantic Domain Module',
+        language: 'hbo',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'External Annotator',
+        source: 'https://example.org/bhsa-sem-mod',
+      );
+      final res = importTextFabricOverlay(moduleFiles, basePack: base, overlayInfo: overlayInfo);
+      expect(res.warnings, isEmpty);
+      expect(res.overlay.baseId, 'bhsa-base');
+      expect(res.overlay.info.licence.id, 'CC-BY-SA-4.0');
+
+      final merged = CorpusGraph.of(base, overlays: [res.overlay]);
+      expect(merged.overlays.single.licence.id, 'CC-BY-SA-4.0');
+      expect(merged.nodeTypes, contains('pericope'));
+      expect(merged.featureValue('semantic_domain', 2), 'creation');
+      expect(merged.featureValue('semantic_domain', 3), 'deity');
+      final peri = merged.nodesOfType('pericope').single;
+      expect(merged.featureValue('pericope_title', peri), 'Creation Prologue');
+      expect(merged.edgesOut('thematic_link', 3).single.value, 'agent');
+    });
   });
 }
