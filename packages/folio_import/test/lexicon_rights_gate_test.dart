@@ -1,0 +1,140 @@
+import 'package:folio_core/folio_core.dart';
+import 'package:folio_import/folio_import.dart';
+import 'package:test/test.dart';
+
+void main() {
+  test('lexicon catalogue excludes all ND/NoC-NC/held titles and gates Tier B strictly', () {
+    final lexicons = [
+      for (final entry in catalogue)
+        if (entry.info().references == 'lexicon') entry.info(),
+    ];
+    expect(lexicons, isNotEmpty);
+
+    const excludedIds = {
+      'klein',
+      'klein-hebrew',
+      'steingass-dsal',
+      'steingass-comprehensive',
+      'du-cange',
+      'du-cange-xml',
+      'pape-chaerephon-pta',
+      'gaffiot-2016',
+      'blaise-christian',
+      'blaise-medieval',
+      'firminus-verris',
+      'souter-later-latin',
+      'montepessulanus',
+    };
+
+    final byId = <String, PackInfo>{};
+    for (final info in lexicons) {
+      byId[info.id] = info;
+      expect(
+        excludedIds.contains(info.id),
+        isFalse,
+        reason: 'Held/excluded lexicon "${info.id}" must never enter the catalogue.',
+      );
+      expect(
+        info.licence.noDerivatives,
+        isFalse,
+        reason: 'Lexicon "${info.id}" carries a no-derivatives licence (${info.licence.id}).',
+      );
+      expect(
+        info.licence.corpusTier,
+        isNot(CorpusTier.excluded),
+        reason: 'Lexicon "${info.id}" has excluded licence tier (${info.licence.id}).',
+      );
+      expect(
+        info.licence.id.toUpperCase(),
+        isNot(contains('-ND')),
+        reason: 'Lexicon "${info.id}" has ND in licence ID (${info.licence.id}).',
+      );
+      expect(
+        info.source.toLowerCase(),
+        isNot(contains('dsal.uchicago.edu/dictionaries/steingass')),
+        reason: 'DSAL Steingass (CC BY-NC-ND 2.0) must never be a catalogue source.',
+      );
+      expect(
+        info.source.toLowerCase(),
+        isNot(contains('ducange.enc.sorbonne.fr')),
+        reason: 'École des chartes Du Cange XML (CC BY-NC-ND 2.0 FR) must stay excluded.',
+      );
+      expect(
+        info.source.toLowerCase(),
+        isNot(contains('api.digitale-sammlungen.de')),
+        reason: 'MDZ IIIF manifests (NoC-NC 1.0) must stay external links only.',
+      );
+
+      if (info.licence.availableInCorpus(forStore: true)) {
+        expect(info.licence.corpusTier, CorpusTier.a);
+        expect(info.licence.shareAlike, isFalse, reason: '${info.id} is share-alike');
+        expect(info.licence.nonCommercial, isFalse, reason: '${info.id} is non-commercial');
+      } else {
+        expect(info.licence.corpusTier, CorpusTier.b);
+        expect(
+          info.licence.shareAlike || info.licence.nonCommercial,
+          isTrue,
+          reason: 'Tier B lexicon "${info.id}" must be share-alike or non-commercial.',
+        );
+      }
+    }
+
+    // Verify key Tier B share-alike/NC/GPL lexicons stay excluded from store builds.
+    for (final tierBId in const [
+      'elementary-lewis',
+      'lewis-short',
+      'lsj-full',
+      'autenrieth',
+      'ramminger-nlw',
+      'qamus-ilc-pilot',
+      'dehkhoda-fa-en',
+      'freedict-lat-eng',
+      'freedict-lat-deu',
+      'freedict-ara-eng',
+      'wikt-la',
+      'wikt-grc',
+      'wikt-he',
+      'ubs-greek',
+      'ubs-hebrew',
+    ]) {
+      final info = byId[tierBId];
+      expect(info, isNotNull, reason: 'Expected Tier B lexicon "$tierBId" in open catalogue.');
+      expect(
+        info!.licence.availableInCorpus(forStore: true),
+        isFalse,
+        reason:
+            'Tier B lexicon "$tierBId" (${info.licence.id}) must be excluded from store builds.',
+      );
+      expect(
+        info.licence.availableInCorpus(forStore: false),
+        isTrue,
+        reason: 'Tier B lexicon "$tierBId" must remain opt-in available in open builds.',
+      );
+    }
+
+    // Verify core Tier A permissive lexicons remain store-safe.
+    for (final tierAId in const [
+      'elyot-1538',
+      'abbott-smith',
+      'hebrew-strong',
+      'bdb-unabridged',
+      'gesenius-buhl-de',
+      'gesenius-buhl-en',
+      'fuerst-1867-en',
+      'gesenius-hebrew-en',
+      'whitaker-la',
+      'strongs-greek',
+      'thayer-grc',
+      'ingerslev-de',
+      'doederlein-synonymes',
+    ]) {
+      final info = byId[tierAId];
+      expect(info, isNotNull, reason: 'Expected Tier A lexicon "$tierAId" in catalogue.');
+      expect(
+        info!.licence.availableInCorpus(forStore: true),
+        isTrue,
+        reason: 'Tier A lexicon "$tierAId" (${info.licence.id}) must be store-safe.',
+      );
+    }
+  });
+}

@@ -372,4 +372,230 @@ void main() {
     expect(path7.witnessFor('wlc')!.lemma, 'עשה');
     expect(path7.links.single.concordanceKey, '33a');
   });
+
+  test(
+    'LexicalSenseId, LexicalMorphology, and LexicalSourceAnchor preserve edition boundaries',
+    () {
+      const georgesSense = LexicalSenseId(
+        editionId: 'georges-1843',
+        entryId: 'georges-1843.1.989.3',
+        senseId: '1',
+      );
+      const lewisSense = LexicalSenseId(
+        editionId: 'elementary-lewis',
+        entryId: 'n3726',
+        senseId: '0',
+      );
+      expect(georgesSense.isValid, isTrue);
+      expect(georgesSense.toUriString(), 'lex:georges-1843/georges-1843.1.989.3#1');
+      expect(LexicalSenseId.parse(georgesSense.toUriString()), georgesSense);
+      expect(georgesSense.entryOnly.toUriString(), 'lex:georges-1843/georges-1843.1.989.3');
+      expect(georgesSense.sameEditionAs(lewisSense), isFalse);
+
+      expect(LexicalSenseId.tryParse('not-a-lex-id'), isNull);
+      expect(LexicalSenseId.tryParse('lex:/entry'), isNull);
+      expect(LexicalSenseId.tryParse('lex:Bad_Caps/entry'), isNull);
+      expect(LexicalSenseId.tryParse('lex:georges-1843/entry#'), isNull);
+      expect(() => LexicalSenseId.parse('lex:georges-1843/'), throwsFormatException);
+
+      const verbMorph = LexicalMorphology(
+        pos: 'VERB',
+        inflectionClass: '1st conj.',
+        principalParts: ['crĕo', 'crĕāvi', 'crĕātum', 'crĕāre'],
+        tense: 'Perf',
+        voice: 'Act',
+        mood: 'Ind',
+        features: {'VerbForm': 'Fin', 'Person': '3', 'Number': 'Sing'},
+      );
+      const propnMorph = LexicalMorphology(pos: 'PROPN', gender: 'm');
+      const qalMorph = LexicalMorphology(pos: 'VERB', stem: 'qal');
+      const pielMorph = LexicalMorphology(pos: 'VERB', stem: 'piel');
+
+      expect(verbMorph.conflictsWith(propnMorph), isTrue);
+      expect(qalMorph.conflictsWith(pielMorph), isTrue);
+      expect(verbMorph.conflictsWith(const LexicalMorphology(pos: 'VERB')), isFalse);
+      expect(
+        LexicalMorphology.fromJson(verbMorph.toJson()).principalParts,
+        verbMorph.principalParts,
+      );
+
+      const anchor = LexicalSourceAnchor(
+        editionId: 'georges-1843',
+        pageUrl: 'https://www.e-rara.ch/i3f/v20/28179890/canvas/28180404',
+        citationAnchor: 'vol. I, col. 989, OCR lines 14007–14009',
+        volume: 'I',
+        column: '989',
+        lineRange: '14007-14009',
+        iiifRegion: '0,0,1000,1900',
+        sourceSha256: 'b849cf9ad2ba24e8369d2562b06ea2adeec868a82379ef8e4d5d8df0300c6819',
+        ocrRaw: 'cr£o, avi, atnm, are, 1)',
+      );
+      final roundTripAnchor = LexicalSourceAnchor.fromJson(anchor.toJson());
+      expect(roundTripAnchor.iiifRegion, '0,0,1000,1900');
+      expect(roundTripAnchor.ocrRaw, 'cr£o, avi, atnm, are, 1)');
+
+      const entry = LexicalEntryRef(
+        dictionaryId: 'georges-1843',
+        entryId: 'georges-1843.1.989.3',
+        senseId: '1',
+        language: 'la',
+        printedHeadword: 'crĕo',
+        normalizedLemma: 'creo',
+        morphology: verbMorph,
+        gloss: 'hervorbringen, erschaffen',
+        sourceAnchor: anchor,
+        reviewed: false,
+      );
+      expect(entry.stableId, georgesSense);
+      expect(entry.effectivePos, 'VERB');
+      expect(entry.effectiveSourcePageLink, anchor.pageUrl);
+      expect(entry.effectiveCitationAnchor, anchor.citationAnchor);
+      expect(entry.effectiveOcrRaw, anchor.ocrRaw);
+      expect(entry.toJson()['stableId'], 'lex:georges-1843/georges-1843.1.989.3#1');
+    },
+  );
+
+  test(
+    'evaluateSenseRankingSeparately scores CrispNLP and CrispEmbed independently from reviewed equivalences',
+    () {
+      const georgesCreate = LexicalSenseId(
+        editionId: 'georges-1843',
+        entryId: 'georges-1843.1.989.3',
+        senseId: '1',
+      );
+      const georgesElect = LexicalSenseId(
+        editionId: 'georges-1843',
+        entryId: 'georges-1843.1.989.3',
+        senseId: '4',
+      );
+      const georgesCreon = LexicalSenseId(
+        editionId: 'georges-1843',
+        entryId: 'georges-1843.1.989.4',
+      );
+      const lewisCreate = LexicalSenseId(editionId: 'lewis-short', entryId: 'n11495', senseId: 'I');
+      const hrBara = LexicalSenseId(editionId: 'hatch-redpath', entryId: '1154a', senseId: '5a');
+      const hrAsah = LexicalSenseId(editionId: 'hatch-redpath', entryId: '1154a', senseId: '33a');
+
+      final report = evaluateSenseRankingSeparately([
+        SenseRankingEvaluationCase(
+          caseId: 'GEN.1.1:vulgata:creavit',
+          verseRef: 'GEN.1.1',
+          editionId: 'vulgata',
+          surfaceForm: 'creavit',
+          lemma: 'creo',
+          expectedMorphology: const LexicalMorphology(pos: 'VERB'),
+          reviewedSenseIds: const [georgesCreate],
+          excludedHomographIds: const [georgesCreon],
+          rankingsByBackend: const {
+            SenseRankerKind.crispNlp: [
+              SenseRankingCandidate(
+                senseId: georgesCreate,
+                score: 0.91,
+                rank: 1,
+                morphology: LexicalMorphology(pos: 'VERB'),
+                rationale: 'UD morph VERB + biblical creation context',
+              ),
+              SenseRankingCandidate(
+                senseId: georgesElect,
+                score: 0.42,
+                rank: 2,
+                morphology: LexicalMorphology(pos: 'VERB'),
+              ),
+            ],
+            SenseRankerKind.crispEmbed: [
+              SenseRankingCandidate(
+                senseId: georgesElect,
+                score: 0.82,
+                rank: 1,
+                morphology: LexicalMorphology(pos: 'VERB'),
+                rationale: 'dense cosine 0.82',
+              ),
+              SenseRankingCandidate(
+                senseId: georgesCreate,
+                score: 0.79,
+                rank: 2,
+                morphology: LexicalMorphology(pos: 'VERB'),
+                rationale: 'dense cosine 0.79',
+              ),
+            ],
+          },
+        ),
+        SenseRankingEvaluationCase(
+          caseId: 'GEN.1.7:lxx-swete:epoiesen',
+          verseRef: 'GEN.1.7',
+          editionId: 'lxx-swete',
+          surfaceForm: 'ἐποίησεν',
+          lemma: 'ποιέω',
+          expectedMorphology: const LexicalMorphology(pos: 'VERB'),
+          reviewedSenseIds: const [hrAsah],
+          rankingsByBackend: const {
+            SenseRankerKind.crispNlp: [
+              SenseRankingCandidate(senseId: hrAsah, score: 0.88, rank: 1),
+              SenseRankingCandidate(senseId: hrBara, score: 0.61, rank: 2),
+            ],
+            SenseRankerKind.crispEmbed: [
+              SenseRankingCandidate(senseId: hrAsah, score: 0.90, rank: 1),
+              SenseRankingCandidate(senseId: hrBara, score: 0.73, rank: 2),
+            ],
+          },
+        ),
+      ]);
+
+      expect(report.caseCount, 2);
+      expect(report.reviewedEquivalencesUntouched, isTrue);
+
+      final nlp = report.backendReports[SenseRankerKind.crispNlp]!;
+      expect(nlp.top1Hits, 2);
+      expect(nlp.top1Accuracy, 1.0);
+      expect(nlp.mrr, 1.0);
+      expect(nlp.homographCollisions, 0);
+      expect(nlp.crossEditionLeaks, 0);
+      expect(nlp.disagreements, isEmpty);
+
+      final embed = report.backendReports[SenseRankerKind.crispEmbed]!;
+      expect(embed.top1Hits, 1);
+      expect(embed.top3Hits, 2);
+      expect(embed.top1Accuracy, 0.5);
+      expect(embed.mrr, closeTo(0.75, 1e-9));
+      expect(embed.disagreements, hasLength(1));
+      expect(embed.disagreements.single.reason, contains('ranked_at_2'));
+
+      expect(report.pairwiseAgreements, hasLength(1));
+      expect(report.pairwiseAgreements.single.agreementRate, 0.5);
+      expect(report.pairwiseAgreements.single.disagreementCaseIds, ['GEN.1.1:vulgata:creavit']);
+
+      // Verify homograph collision, cross-edition leak, and provenance-promotion guards.
+      final violationReport = evaluateSenseRankingSeparately([
+        SenseRankingEvaluationCase(
+          caseId: 'guard-check',
+          verseRef: 'GEN.1.1',
+          editionId: 'vulgata',
+          surfaceForm: 'creavit',
+          lemma: 'creo',
+          expectedMorphology: const LexicalMorphology(pos: 'VERB'),
+          reviewedSenseIds: const [georgesCreate],
+          excludedHomographIds: const [georgesCreon],
+          rankingsByBackend: const {
+            SenseRankerKind.crispEmbed: [
+              SenseRankingCandidate(
+                senseId: georgesCreon,
+                score: 0.95,
+                rank: 1,
+                morphology: LexicalMorphology(pos: 'PROPN'),
+                promotedToReviewed: true,
+              ),
+              SenseRankingCandidate(senseId: lewisCreate, score: 0.80, rank: 2),
+            ],
+          },
+        ),
+      ]);
+      expect(violationReport.reviewedEquivalencesUntouched, isFalse);
+      final bad = violationReport.backendReports[SenseRankerKind.crispEmbed]!;
+      expect(bad.homographCollisions, 1);
+      expect(bad.crossEditionLeaks, 1);
+      expect(bad.provenanceViolations, 1);
+      expect(bad.disagreements.single.reason, contains('promoted_to_reviewed_violation'));
+      expect(bad.disagreements.single.reason, contains('homograph_or_morphology_collision'));
+    },
+  );
 }
