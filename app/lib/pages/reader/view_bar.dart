@@ -1323,7 +1323,7 @@ class _BesideChoiceState extends State<_BesideChoice> {
                   )
                 else if (!available && others.isEmpty)
                   Message(tr('No other texts of this work are known.')),
-                if (editions != null) editions,
+                ?editions,
               ],
             );
           },
