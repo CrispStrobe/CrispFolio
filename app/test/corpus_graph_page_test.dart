@@ -244,4 +244,57 @@ void main() {
     expect(find.text('Enrich with AI docs'), findsNothing);
     expect(find.text('AI documentation disabled by edition licence'), findsOneWidget);
   });
+
+  testWidgets('CorpusGraphPage supports clickable edge drill-down and otext format picker', (
+    tester,
+  ) async {
+    final pb = PackBuilder(
+      PackInfo(
+        id: 'ui-fmt-edge',
+        title: 'Format & Edge Demo',
+        language: 'hbo',
+        licence: Licence.parse('CC0-1.0'),
+        attribution: 'Test',
+        source: 'local',
+      ),
+    );
+    pb.passage('GEN.1.1');
+    pb.token('בָּרָא', after: ' ', layers: {'lemma': 'ברא', 'sp': 'verb'});
+    pb.token('אֱלֹהִים', after: '.', layers: {'lemma': 'אלהים', 'sp': 'subs'});
+    final gb = CorpusGraphBuilder(
+      slotCount: pb.tokenCount,
+      slotType: 'word',
+      config: const {'fmt:text-orig-full': '{text}{after}', 'fmt:lex-orig-plain': '{lemma} '},
+    );
+    gb.addContiguousNode('clause', 0, 2);
+    gb.addEdge('dep', 1, 0, value: 'subj');
+    gb.writeTo(pb);
+    final pack = Pack.open(pb.build());
+
+    await tester.pumpWidget(MaterialApp(home: CorpusGraphPage(pack: pack)));
+    await tester.pumpAndSettle();
+
+    // Schema tab shows Text formats (otext) chips and clickable edge row
+    expect(find.text('Text formats (otext)'), findsOneWidget);
+    expect(find.widgetWithText(ChoiceChip, 'lex-orig-plain'), findsOneWidget);
+
+    final edgeTile = find.text('dep (1 edges)');
+    await tester.scrollUntilVisible(edgeTile, 200, scrollable: find.byType(Scrollable).last);
+    await tester.tap(edgeTile);
+    await tester.pumpAndSettle();
+
+    // Clicking the edge pre-fills the edge query and switches to Structural Query tab
+    expect(find.text('1 matches'), findsOneWidget);
+    expect(find.textContaining('אֱלֹהִים'), findsWidgets);
+
+    // Switch text display format via the Format dropdown
+    final fmtDropdown = find.text('Format: default');
+    await tester.ensureVisible(fmtDropdown);
+    await tester.tap(fmtDropdown);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Format: lex-orig-plain').last);
+    await tester.pumpAndSettle();
+
+    expect(find.textContaining('אלהים'), findsWidgets);
+  });
 }

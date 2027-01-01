@@ -525,5 +525,95 @@ void main() {
       final prevBody = (prevRes['result']! as Json)['structuredContent']! as Json;
       expect(((prevBody['nodes']! as List).cast<Json>()).map((n) => n['id']), [2, 1]);
     });
+
+    test(
+      'feature_values and resources support edge features; search/node/traverse support fmt',
+      () async {
+        // 1. Edge feature value counts via MCP tool and resource URI
+        final depTool = await _rpc(server, 'tools/call', {
+          'name': 'feature_values',
+          'arguments': {'text': 'bhsa-demo', 'feature': 'dep'},
+        });
+        final depBody = (depTool['result']! as Json)['structuredContent']! as Json;
+        expect(depBody['kind'], 'edge');
+        expect(depBody['totalPopulated'], 1);
+        expect(((depBody['values']! as List).first as Json)['value'], 'subj');
+
+        final depRes = await _rpc(server, 'resources/read', {
+          'uri': 'folio://corpus/bhsa-demo/features/dep',
+        });
+        final depResJson =
+            jsonDecode(
+                  (((depRes['result']! as Json)['contents']! as List).first as Json)['text']!
+                      as String,
+                )
+                as Json;
+        expect(depResJson['kind'], 'edge');
+        expect(((depResJson['values']! as List).first as Json)['value'], 'subj');
+
+        // 2. Pack with custom otext @fmt: formats
+        final pb = PackBuilder(
+          PackInfo(
+            id: 'fmt-mcp',
+            title: 'Formatted Demo',
+            language: 'hbo',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'local',
+          ),
+        );
+        pb.passage('GEN.1.1');
+        pb.token('בָּרָא', after: ' ', layers: {'lemma': 'ברא', 'sp': 'verb'});
+        pb.token('אֱלֹהִים', after: '.', layers: {'lemma': 'אלהים', 'sp': 'subs'});
+        final gb = CorpusGraphBuilder(
+          slotCount: pb.tokenCount,
+          slotType: 'word',
+          config: const {'fmt:text-orig-full': '{text}{after}', 'fmt:lex-orig-plain': '{lemma} '},
+        );
+        gb.addContiguousNode('clause', 0, 2);
+        gb.writeTo(pb);
+        final fmtServer = McpServer(MemoryLibrary([Pack.open(pb.build())]));
+
+        final prof = await _rpc(fmtServer, 'tools/call', {
+          'name': 'describe_corpus',
+          'arguments': {'text': 'fmt-mcp'},
+        });
+        final profBody = (prof['result']! as Json)['structuredContent']! as Json;
+        expect((profBody['textFormats']! as Json)['lex-orig-plain'], '{lemma} ');
+
+        final searched = await _rpc(fmtServer, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {'text': 'fmt-mcp', 'query': 'clause', 'fmt': 'lex-orig-plain'},
+        });
+        final searchBody = (searched['result']! as Json)['structuredContent']! as Json;
+        expect(searchBody['fmt'], 'lex-orig-plain');
+        final firstMatchNodes = (((searchBody['matches']! as List).first as Json)['nodes']! as List)
+            .cast<Json>();
+        expect(firstMatchNodes.single['text'], 'ברא אלהים');
+
+        final inspected = await _rpc(fmtServer, 'tools/call', {
+          'name': 'inspect_node',
+          'arguments': {'text': 'fmt-mcp', 'node': 2, 'fmt': 'lex-orig-plain'},
+        });
+        final inspBody = (inspected['result']! as Json)['structuredContent']! as Json;
+        expect(inspBody['fmt'], 'lex-orig-plain');
+        expect((inspBody['node']! as Json)['text'], 'ברא אלהים');
+
+        final traversed = await _rpc(fmtServer, 'tools/call', {
+          'name': 'traverse_graph',
+          'arguments': {'text': 'fmt-mcp', 'node': 0, 'relation': 'next', 'fmt': 'lex-orig-plain'},
+        });
+        final travBody = (traversed['result']! as Json)['structuredContent']! as Json;
+        expect(travBody['fmt'], 'lex-orig-plain');
+        expect(((travBody['nodes']! as List).first as Json)['text'], 'אלהים');
+
+        // Unknown fmt produces a clean error
+        final badFmt = await _rpc(fmtServer, 'tools/call', {
+          'name': 'search_graph',
+          'arguments': {'text': 'fmt-mcp', 'query': 'clause', 'fmt': 'unknown-fmt'},
+        });
+        expect((badFmt['result']! as Json)['isError'], isTrue);
+      },
+    );
   });
 }

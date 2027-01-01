@@ -84,7 +84,7 @@ When you ask an AI assistant a research question about an unfamiliar annotated c
 All nine Corpus Graph tools automatically load any attached `.folio-layer` overlays for the requested edition. See the [Corpus Graph Guide](CORPUS_GRAPH.md#3-graphquery-language-reference) for the complete `GraphQuery` template syntax.
 
 ### `describe_corpus`
-Returns an offline schema profile of an installed edition: node types with slot statistics, empirical hierarchy overlap matrix (`nests`, `nested_in`, `identical`, `mutually_nested`, `overlaps_crossing`, `disjoint`), feature/edge summaries, attested sample nodes, and execution-verified query recipes.
+Returns an offline schema profile of an installed edition: node types with slot statistics, empirical hierarchy overlap matrix (`nests`, `nested_in`, `identical`, `mutually_nested`, `overlaps_crossing`, `disjoint`), declared `otext` display formats (`textFormats`), feature/edge summaries, attested sample nodes, and execution-verified query recipes.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
@@ -102,13 +102,13 @@ Lists every token layer, node feature, and directed edge feature with value type
 | `kind` | string | no | `"all"` | Filter: `"all"`, `"token"`, `"node"`, or `"edge"` |
 
 ### `feature_values`
-Returns the exact value frequency distribution and known scholarly tagset glosses (UD, ETCBC/BHSA, MACULA/Robinson, CAMeL/Quranic, Strong's) for one feature.
+Returns the exact value frequency distribution and known scholarly tagset glosses (UD, ETCBC/BHSA, MACULA/Robinson, CAMeL/Quranic, Strong's) for any token, node, or directed edge feature.
 
 | Argument | Type | Required | Default | Description |
 | --- | --- | --- | --- | --- |
 | `text` | string | yes | — | Installed edition ID |
-| `feature` | string | yes | — | Feature name (from `list_features`) |
-| `type` | string | no | *(all)* | Optional node-type filter (e.g. `"clause"`, `"word"`) |
+| `feature` | string | yes | — | Node, token, or edge feature name (from `list_features`) |
+| `type` | string | no | *(all)* | Optional node-type filter for node/token features (e.g. `"clause"`, `"word"`) |
 | `limit` | integer | no | `30` | Maximum values to return (1–500) |
 
 ### `search_graph`
@@ -122,6 +122,7 @@ Executes a structural `GraphQuery` template across overlapping hierarchies, disc
 | `offset` | integer | no | `0` | Matches to skip for pagination |
 | `limit` | integer | no | `25` | Maximum matches per edition (1–500) |
 | `format` | string | no | `"text"` | `"text"`, `"tsv"`, or `"json"` |
+| `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
 
 **Example JSON-RPC tool call:**
 
@@ -153,6 +154,7 @@ Returns full details for a single zero-based node ID (including `prev`/`next` si
 | `type` | string | no | *(all)* | Optional node-type filter when inspecting by `ref` |
 | `limit` | integer | no | `50` | Maximum nodes to return when inspecting by `ref` (1–500) |
 | `context` | string | no | `"yes"` | `"yes"` to include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
+| `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
 
 ### `traverse_graph`
 Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named edges from a starting node.
@@ -165,6 +167,7 @@ Walks topological neighborhoods, sequential siblings (`next`/`prev`), or named e
 | `direction` | string | no | `"out"` | `"out"` or `"in"` (applies to edge features) |
 | `type` | string | no | *(all)* | Optional target node-type filter (defaults to same type for `next`/`prev`) |
 | `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
+| `fmt` | string | no | *(surface text)* | Optional `otext` display format name (from `describe_corpus` `textFormats`) |
 
 ### `aggregate_graph`
 Computes exact 1D frequency tables or 2D cross-tabulation matrices over `GraphQuery` matches without transferring every match over the wire.
@@ -204,9 +207,9 @@ MCP clients that support **Resources** can read corpus schemas, documentation, a
 
 | URI Template | MIME Type | Contents |
 | --- | --- | --- |
-| `folio://corpus/{id}/schema` | `application/json` | Measured `CorpusProfile` JSON (node types, overlap matrix, feature/edge inventories, verified recipes, and overlay provenance) |
+| `folio://corpus/{id}/schema` | `application/json` | Measured `CorpusProfile` JSON (node types, overlap matrix, `textFormats`, feature/edge inventories, verified recipes, and overlay provenance) |
 | `folio://corpus/{id}/docs` | `text/markdown` | Offline structured Markdown guide and verified `GraphQuery` recipes |
-| `folio://corpus/{id}/features/{feature}` | `application/json` | Exact frequency distribution and tagset glosses for one feature (including overlay features) |
+| `folio://corpus/{id}/features/{feature}` | `application/json` | Exact frequency distribution and tagset glosses for one node, token, or edge feature (including overlay features) |
 
 **Example `resources/read` request:**
 

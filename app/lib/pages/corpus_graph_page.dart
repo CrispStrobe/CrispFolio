@@ -61,6 +61,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   String? _queryError;
   int? _inspectedNode;
   String? _groupBy;
+  String? _textFormat;
   GraphAggregation? _aggregation;
 
   List<GraphOverlay> get _activeOverlays => widget.library != null
@@ -163,6 +164,9 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       _profile = profile;
       _doc = null;
       _groupBy = null;
+      if (_textFormat != null && !graph.textFormats.containsKey(_textFormat)) {
+        _textFormat = null;
+      }
       _inspectedNode = null;
       _runQuery();
     } on Object catch (error) {
@@ -242,6 +246,12 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
     _tabs.animateTo(1);
   }
 
+  void _queryEdge(FeatureProfile e) {
+    _queryController.text = 'a:*\nb:*\na -${e.name}> b';
+    _runQuery();
+    _tabs.animateTo(1);
+  }
+
   String _matchesTsv() {
     String clean(String s) => s.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
     final info = widget.pack.info;
@@ -254,7 +264,8 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
       final ref = _graph.passageRefOf(m.nodes.first) ?? 'slot:${_graph.firstSlot(m.nodes.first)}';
       final ids = m.nodes.join(',');
       final types = [for (final n in m.nodes) _graph.nodeType(n)].join(',');
-      final text = [for (final n in m.nodes) clean(_graph.textOf(n))].join(' | ');
+      final text = [for (final n in m.nodes) clean(_graph.formatText(n, fmt: _textFormat))]
+          .join(' | ');
       buf.writeln('${clean(ref)}\t$ids\t$types\t$text');
     }
     return buf.toString();
@@ -379,6 +390,25 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
               ),
             ),
         ],
+        if (_graph.textFormats.length > 1) ...[
+          const SizedBox(height: 16),
+          Text('Text formats (otext)', style: textTheme.titleMedium),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 6,
+            children: [
+              for (final entry in _graph.textFormats.entries)
+                ChoiceChip(
+                  label: Text(entry.key),
+                  tooltip: entry.value,
+                  selected: _textFormat == entry.key,
+                  onSelected: (selected) =>
+                      setState(() => _textFormat = selected ? entry.key : null),
+                ),
+            ],
+          ),
+        ],
         const SizedBox(height: 16),
         Text('Features (${_profile.features.length})', style: textTheme.titleMedium),
         const SizedBox(height: 8),
@@ -420,6 +450,8 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
               dense: true,
               title: Text('${e.name} (${e.populatedCount} edges)'),
               subtitle: Text(e.topValues.take(6).map((v) => '${v.value} (${v.count})').join(', ')),
+              trailing: const Icon(Icons.search, size: 18),
+              onTap: () => _queryEdge(e),
             ),
         ],
       ],
@@ -493,6 +525,17 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                 ],
                 onChanged: _setGroupBy,
               ),
+            if (_graph.textFormats.length > 1)
+              DropdownButton<String?>(
+                value: _textFormat,
+                hint: const Text('Format…'),
+                items: [
+                  const DropdownMenuItem<String?>(value: null, child: Text('Format: default')),
+                  for (final fmtName in _graph.textFormats.keys)
+                    DropdownMenuItem<String?>(value: fmtName, child: Text('Format: $fmtName')),
+                ],
+                onChanged: (value) => setState(() => _textFormat = value),
+              ),
           ],
         ),
         if (_queryError case final err?) ...[
@@ -543,8 +586,10 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
           Card(
             child: ListTile(
               title: Text(
-                [for (final n in m.nodes) '${_graph.nodeType(n)}#$n "${_graph.textOf(n)}"']
-                    .join('  →  '),
+                [
+                  for (final n in m.nodes)
+                    '${_graph.nodeType(n)}#$n "${_graph.formatText(n, fmt: _textFormat)}"',
+                ].join('  →  '),
               ),
               subtitle: Text(
                 _graph.passageRefOf(m.nodes.first) ?? 'slot ${_graph.firstSlot(m.nodes.first)}',
@@ -608,7 +653,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
               ],
             ),
             const SizedBox(height: 4),
-            SelectableText(_graph.textOf(node)),
+            SelectableText(_graph.formatText(node, fmt: _textFormat)),
             if (features.isNotEmpty) ...[
               const SizedBox(height: 6),
               Wrap(

@@ -900,6 +900,7 @@ void attachGraphFromPackBuilder(PackBuilder pack, {String sourceFormat = 'folio'
     tokenCount: slotCount,
     baseSha256: baseSha256,
     slotType: baseGraph.slotType,
+    config: parsed['otext']?.metadata ?? const {},
   );
   final gb = builder.graph;
   final tfToBuilder = <int, int>{for (var s = 0; s < slotCount; s++) s + 1: s};
