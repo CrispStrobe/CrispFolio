@@ -1,6 +1,7 @@
 import 'package:crispfolio/data/shelf.dart';
 import 'package:crispfolio/data/storage.dart';
 import 'package:crispfolio/pages/authors_page.dart';
+import 'package:crispfolio/pages/lookup_page.dart';
 import 'package:crispfolio/pages/names_page.dart';
 import 'package:crispfolio/pages/reader_page.dart';
 import 'package:crispfolio/pages/search_all_page.dart';
@@ -129,6 +130,85 @@ void main() {
       expect(find.byKey(const ValueKey('ocr-review-badge-forcellini-devit-ocr')), findsOneWidget);
       expect(find.text('I. (commerce) reckoning, account'), findsOneWidget);
       expect(find.text('II. (philosophy) reason, judgment'), findsOneWidget);
+    },
+  );
+
+  testWidgets(
+    'LookupPage searches lemmata and individual senses with POS filter and opens full entry on tap',
+    (tester) async {
+      const tei = '''
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+<entry xml:id="f1" n="1. RATIO">
+  <form><orth xml:lang="la">ratio</orth></form>
+  <gramGrp><pos>noun</pos></gramGrp>
+  <sense n="I"><def>reckoning, calculation, account</def></sense>
+  <sense n="II"><def>reason, judgment, understanding</def></sense>
+  <note type="review">needs_review</note>
+</entry>
+<entry xml:id="f2" n="CREO">
+  <form><orth xml:lang="la">creo</orth></form>
+  <gramGrp><pos>verb</pos></gramGrp>
+  <sense n="1"><def>to bring forth, create</def></sense>
+  <sense n="2"><def>to elect, appoint</def></sense>
+  <note type="review">needs_review</note>
+</entry>
+</body></text></TEI>
+''';
+      final imported = importTeiDictionary(
+        tei,
+        PackInfo(
+          id: 'forcellini-devit-ocr',
+          title: 'Forcellini Lexicon Totius Latinitatis',
+          language: 'la',
+          licence: Licence.parse('LicenseRef-Public-Domain'),
+          attribution: 'Forcellini De-Vit PDM 1.0 OCR',
+          source: 'https://archive.org/details/forcellini2',
+          references: 'lexicon',
+        ),
+      );
+      final shelf = await shelfWith([imported]);
+      addTearDown(shelf.dispose);
+
+      await tester.pumpWidget(
+        ShelfScope(
+          shelf: shelf,
+          child: const MaterialApp(home: LookupPage(dictionary: 'forcellini-devit-ocr')),
+        ),
+      );
+      await tester.pumpAndSettle();
+
+      // Switch to Lemmata mode and search with wildcard + POS filter.
+      await tester.tap(find.text('Lemmata'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'rat*');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('ratio · 1. RATIO'), findsOneWidget);
+      expect(find.textContaining('2 senses'), findsOneWidget);
+
+      // Filter to Verb: ratio (noun) disappears.
+      await tester.tap(find.byKey(const ValueKey('lookup-pos-verb')));
+      await tester.pumpAndSettle();
+      expect(find.text('No matching lemmata.'), findsOneWidget);
+
+      // Switch to Senses mode (still filtered to Verb) and search 'elect'.
+      await tester.tap(find.text('Senses'));
+      await tester.pumpAndSettle();
+      await tester.enterText(find.byType(TextField).first, 'elect');
+      await tester.testTextInput.receiveAction(TextInputAction.search);
+      await tester.pumpAndSettle();
+
+      expect(find.text('creo · CREO'), findsOneWidget);
+      expect(find.textContaining('Sense 2'), findsOneWidget);
+
+      // Tapping the sense hit opens the full entry with distinct numbered senses.
+      await tester.tap(find.text('creo · CREO'));
+      await tester.pumpAndSettle();
+      expect(find.byKey(const ValueKey('ocr-review-badge-forcellini-devit-ocr')), findsOneWidget);
+      expect(find.textContaining('to bring forth, create'), findsWidgets);
+      expect(find.textContaining('to elect, appoint'), findsWidgets);
     },
   );
 

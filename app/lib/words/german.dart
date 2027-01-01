@@ -2527,4 +2527,19 @@ const german = {
       'Markierte morphologische Kongruenz innerhalb eines Satzes.',
   'Syntactic dependency linked through the corpus graph.':
       'Syntaktische Abhängigkeit über den Korpusgraphen verknüpft.',
+  'Entry': 'Eintrag',
+  'Lemmata': 'Lemmata',
+  'Senses': 'Bedeutungen',
+  'Lookup mode': 'Suchmodus',
+  'Verb': 'Verb',
+  'Noun': 'Nomen',
+  'Adjective': 'Adjektiv',
+  'Headword or wildcard: cre*, ܡܠܟ*, ratio': 'Stichwort oder Platzhalter: cre*, ܡܠܟ*, ratio',
+  'Search glosses and definitions: reason, king, justice':
+      'Glossen und Bedeutungen durchsuchen: reason, king, justice',
+  'No matching lemmata.': 'Keine passenden Lemmata.',
+  'No matching senses.': 'Keine passenden Bedeutungen.',
+  '{0} senses': '{0} Bedeutungen',
+  'Sense {0}': 'Bedeutung {0}',
+  'Open entry': 'Eintrag öffnen',
 };

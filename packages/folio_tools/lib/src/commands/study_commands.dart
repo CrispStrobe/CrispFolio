@@ -288,6 +288,29 @@ final List<Command> _studyCommands = [
     ].join('\n'),
   ),
   Command(
+    'lexicon-senses',
+    'search_lexicon_senses',
+    'Searches individual senses and glosses inside installed lexica (reverse meaning lookup) with optional POS filter.',
+    const [
+      Param('query', 'Meaning, gloss, or domain word to search in senses', required: true),
+      Param('dictionary', 'Only this dictionary'),
+      Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
+      Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
+      Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
+    ],
+    _lexiconSenses,
+    (r) => [
+      for (final h in _list(r, 'hits'))
+        () {
+          final s = (h['sense'] as Map).cast<String, Object?>();
+          final text = (s['gloss'] as String? ?? '').isNotEmpty ? s['gloss'] : s['definition'];
+          return '${h['headword']} (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'}): $text';
+        }(),
+      if (_list(r, 'hits').isEmpty) 'No matching senses',
+    ].join('\n'),
+  ),
+  Command(
     'compact-define',
     'look_up_compact_lexicon',
     'Queries an installed, independently verified compact lexical source without network. '
