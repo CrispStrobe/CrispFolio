@@ -748,3 +748,501 @@ StructureCrossTab crossTabulateStructure(
     residuals: residuals,
   );
 }
+
+// ---------------------------------------------------------------------------
+// BaseX / eXist-db Structured TEI Extraction & Entity Co-Occurrence (DH-49)
+// ---------------------------------------------------------------------------
+
+/// One extracted structured TEI element record with its attributes, nested
+/// child elements (e.g. `<quote>` + `<bibl>` inside `<cit>`), and optional
+/// enclosing `<said @who>` speaker (`DH-49`).
+class TeiExtractRow {
+  const TeiExtractRow({
+    required this.packId,
+    required this.ref,
+    required this.tag,
+    required this.start,
+    required this.end,
+    required this.text,
+    required this.attributes,
+    this.children = const {},
+    this.childAttributes = const {},
+    this.speaker,
+  });
+
+  final String packId;
+  final String ref;
+  final String tag;
+  final int start;
+  final int end;
+  final String text;
+  final Map<String, String> attributes;
+  final Map<String, String> children;
+  final Map<String, Map<String, String>> childAttributes;
+  final String? speaker;
+
+  Map<String, Object?> toJson() => {
+    'pack': packId,
+    'ref': ref,
+    'tag': tag,
+    'start': start,
+    'end': end,
+    'text': text,
+    if (attributes.isNotEmpty) 'attributes': attributes,
+    if (children.isNotEmpty) 'children': children,
+    if (childAttributes.isNotEmpty) 'child_attributes': childAttributes,
+    if (speaker != null && speaker!.isNotEmpty) 'speaker': speaker,
+  };
+}
+
+/// Tabular result of [extractTeiElements] with RFC-4180 CSV, TSV, Markdown,
+/// and JSON serialization (`DH-49`).
+class TeiExtractionResult {
+  const TeiExtractionResult({
+    required this.selector,
+    required this.childTags,
+    required this.rows,
+    required this.totalMatched,
+  });
+
+  final String selector;
+  final List<String> childTags;
+  final List<TeiExtractRow> rows;
+  final int totalMatched;
+
+  List<String> get _attrColumns {
+    final keys = <String>{};
+    for (final r in rows) {
+      keys.addAll(r.attributes.keys);
+    }
+    return keys.toList()..sort();
+  }
+
+  String toCsv() => _delimited(',');
+  String toTsv() => _delimited('\t');
+
+  String _delimited(String sep) {
+    String cell(String s) {
+      final guarded =
+          s.isNotEmpty &&
+              (s.startsWith('=') || s.startsWith('+') || s.startsWith('-') || s.startsWith('@'))
+          ? "'$s"
+          : s;
+      if (sep == '\t') {
+        return guarded.replaceAll('\t', ' ').replaceAll('\n', ' ').replaceAll('\r', ' ');
+      }
+      if (guarded.contains(',') ||
+          guarded.contains('"') ||
+          guarded.contains('\n') ||
+          guarded.contains('\r')) {
+        return '"${guarded.replaceAll('"', '""')}"';
+      }
+      return guarded;
+    }
+
+    final attrs = _attrColumns;
+    final header = [
+      'pack',
+      'ref',
+      'tag',
+      'speaker',
+      'text',
+      for (final a in attrs) '@$a',
+      for (final c in childTags) ...[c, '$c/@target'],
+    ];
+    final out = StringBuffer()..writeln(header.map(cell).join(sep));
+    for (final r in rows) {
+      final cells = [
+        r.packId,
+        r.ref,
+        r.tag,
+        r.speaker ?? '',
+        r.text,
+        for (final a in attrs) r.attributes[a] ?? '',
+        for (final c in childTags) ...[
+          r.children[c] ?? '',
+          r.childAttributes[c]?['corresp'] ??
+              r.childAttributes[c]?['target'] ??
+              r.childAttributes[c]?['ref'] ??
+              r.childAttributes[c]?['source'] ??
+              '',
+        ],
+      ];
+      out.writeln(cells.map(cell).join(sep));
+    }
+    return out.toString();
+  }
+
+  String toMarkdown() {
+    String esc(String s) => s.replaceAll('|', r'\|').replaceAll('\n', ' ').trim();
+    final b = StringBuffer()
+      ..writeln(
+        '| Pack | Ref | Tag | Speaker | Text |${childTags.isEmpty ? '' : ' ${childTags.join(' | ')} |'}',
+      )
+      ..writeln(
+        '|---|---|---|---|---|${childTags.isEmpty ? '' : childTags.map((_) => '---|').join()}',
+      );
+    for (final r in rows) {
+      b.write(
+        '| `${esc(r.packId)}` | ${esc(r.ref)} | `<${esc(r.tag)}>` | ${esc(r.speaker ?? '')} | '
+        '${esc(r.text)} |',
+      );
+      if (childTags.isNotEmpty) {
+        for (final c in childTags) {
+          final target =
+              r.childAttributes[c]?['corresp'] ??
+              r.childAttributes[c]?['target'] ??
+              r.childAttributes[c]?['ref'] ??
+              '';
+          final val = r.children[c] ?? '';
+          final combined = target.isEmpty ? val : (val.isEmpty ? target : '$val ($target)');
+          b.write(' ${esc(combined)} |');
+        }
+      }
+      b.writeln();
+    }
+    return b.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'selector': selector,
+    'child_tags': childTags,
+    'total_matched': totalMatched,
+    'returned': rows.length,
+    'rows': [for (final r in rows) r.toJson()],
+  };
+}
+
+/// Extracts structured TEI element records matching [selector] across [packs],
+/// capturing nested [childTags] (e.g. `quote`, `bibl`, `ref` inside `<cit>`),
+/// enclosing `<said @who>` speakers, and optional regex filtering on
+/// [whereAttr] or element text (`DH-49`, BaseX / eXist-db parity).
+TeiExtractionResult extractTeiElements(
+  List<Pack> packs,
+  String selector, {
+  List<String> childTags = const ['quote', 'bibl', 'ref'],
+  String? whereAttr,
+  String? wherePattern,
+  int limit = 200,
+}) {
+  final parsed = StructureSelector.parse(selector);
+  final pattern = (wherePattern != null && wherePattern.trim().isNotEmpty)
+      ? RegExp(wherePattern.trim(), caseSensitive: false)
+      : null;
+  final attrFilter = whereAttr?.trim();
+  final cleanChildren = [
+    for (final c in childTags)
+      if (c.trim().isNotEmpty) c.trim(),
+  ];
+
+  final rows = <TeiExtractRow>[];
+  var total = 0;
+
+  for (final pack in packs) {
+    final struct = StructureIndex.of(pack);
+    final saidSpans = struct.byTag('said');
+    for (final span in struct.match(parsed)) {
+      final text = span.textIn(pack);
+      final children = <String, String>{};
+      final childAttrs = <String, Map<String, String>>{};
+      for (final tag in cleanChildren) {
+        for (final other in struct.byTag(tag)) {
+          if (identical(other, span)) continue;
+          if (other.start >= span.start && other.end <= span.end) {
+            final t = other.textIn(pack);
+            if (t.isNotEmpty) {
+              children[other.tag] = children.containsKey(other.tag)
+                  ? '${children[other.tag]}; $t'
+                  : t;
+            }
+            if (other.attributes.isNotEmpty) {
+              childAttrs.putIfAbsent(other.tag, () => Map<String, String>.from(other.attributes));
+            }
+          }
+        }
+      }
+
+      if (pattern != null) {
+        String candidate;
+        if (attrFilter == null || attrFilter.isEmpty) {
+          candidate = text;
+        } else if (attrFilter.contains('/@')) {
+          final parts = attrFilter.split('/@');
+          candidate = childAttrs[parts[0]]?[parts[1]] ?? '';
+        } else {
+          final key = attrFilter.startsWith('@') ? attrFilter.substring(1) : attrFilter;
+          candidate = span[key] ?? '';
+        }
+        if (!pattern.hasMatch(candidate)) continue;
+      }
+
+      total++;
+      if (rows.length >= limit) continue;
+
+      String? speaker;
+      for (final s in saidSpans) {
+        if (s.start <= span.start && s.end >= span.end && (s['who'] ?? '').isNotEmpty) {
+          speaker = s['who'];
+          break;
+        }
+      }
+      final pIdx = span.passageIn(pack);
+      final ref = pIdx < pack.passageCount ? pack.refs[pIdx] : '';
+
+      rows.add(
+        TeiExtractRow(
+          packId: pack.info.id,
+          ref: ref,
+          tag: span.tag,
+          start: span.start,
+          end: span.end,
+          text: text,
+          attributes: span.attributes,
+          children: children,
+          childAttributes: childAttrs,
+          speaker: speaker,
+        ),
+      );
+    }
+  }
+
+  return TeiExtractionResult(
+    selector: selector,
+    childTags: cleanChildren,
+    rows: rows,
+    totalMatched: total,
+  );
+}
+
+/// One entity node in a [TeiCooccurrenceGraph] (`DH-49`).
+typedef TeiCooccurrenceNode = ({String id, int mentions, int degree, int weightedDegree});
+
+/// One undirected co-occurrence edge between two TEI entities (`DH-49`).
+typedef TeiCooccurrenceEdge = ({String source, String target, int weight, List<String> sampleRefs});
+
+/// Weighted undirected TEI entity/citation co-occurrence network with Gephi
+/// GraphML, Graphviz DOT, and CSV exports (`DH-49`).
+class TeiCooccurrenceGraph {
+  const TeiCooccurrenceGraph({
+    required this.tag,
+    required this.groupBy,
+    required this.unit,
+    required this.nodes,
+    required this.edges,
+  });
+
+  final String tag;
+  final String groupBy;
+  final String unit;
+  final List<TeiCooccurrenceNode> nodes;
+  final List<TeiCooccurrenceEdge> edges;
+
+  String toGraphMl() {
+    String esc(String s) => s
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    final out = StringBuffer()
+      ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+      ..writeln('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">')
+      ..writeln('  <key id="mentions" for="node" attr.name="mentions" attr.type="int"/>')
+      ..writeln('  <key id="degree" for="node" attr.name="degree" attr.type="int"/>')
+      ..writeln('  <key id="weight" for="edge" attr.name="weight" attr.type="int"/>')
+      ..writeln('  <graph id="TeiCooccurrence" edgedefault="undirected">');
+    for (final n in nodes) {
+      out
+        ..writeln('    <node id="${esc(n.id)}">')
+        ..writeln('      <data key="mentions">${n.mentions}</data>')
+        ..writeln('      <data key="degree">${n.degree}</data>')
+        ..writeln('    </node>');
+    }
+    for (var i = 0; i < edges.length; i++) {
+      final e = edges[i];
+      out
+        ..writeln('    <edge id="e$i" source="${esc(e.source)}" target="${esc(e.target)}">')
+        ..writeln('      <data key="weight">${e.weight}</data>')
+        ..writeln('    </edge>');
+    }
+    out
+      ..writeln('  </graph>')
+      ..writeln('</graphml>');
+    return out.toString();
+  }
+
+  String toDot() {
+    String esc(String s) => s.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
+    final out = StringBuffer('graph TeiCooccurrence {\n');
+    for (final n in nodes) {
+      out.writeln('  "${esc(n.id)}" [label="${esc(n.id)} (${n.mentions})"];');
+    }
+    for (final e in edges) {
+      out.writeln(
+        '  "${esc(e.source)}" -- "${esc(e.target)}" [weight=${e.weight}, label="${e.weight}"];',
+      );
+    }
+    out.writeln('}');
+    return out.toString();
+  }
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('source,target,weight,sample_refs\n');
+    for (final e in edges) {
+      out.writeln('${q(e.source)},${q(e.target)},${e.weight},${q(e.sampleRefs.join('; '))}');
+    }
+    return out.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'tag': tag,
+    'group_by': groupBy,
+    'unit': unit,
+    'node_count': nodes.length,
+    'edge_count': edges.length,
+    'nodes': [
+      for (final n in nodes)
+        {
+          'id': n.id,
+          'mentions': n.mentions,
+          'degree': n.degree,
+          'weighted_degree': n.weightedDegree,
+        },
+    ],
+    'edges': [
+      for (final e in edges)
+        {'source': e.source, 'target': e.target, 'weight': e.weight, 'sample_refs': e.sampleRefs},
+    ],
+  };
+}
+
+/// Builds an undirected weighted co-occurrence network of TEI elements matching
+/// [tag] (e.g. `persName`, `placeName`, `bibl`, `term`) across [packs] (`DH-49`).
+///
+/// Entities are keyed by [groupBy] (`text`, `@ref`, `@key`, `@corresp`, or
+/// `auto` which prefers `@ref`/`@corresp`/`@key` then surface text) and linked
+/// whenever they co-occur within the same [unit] (`passage` or a TEI container
+/// tag such as `cit` or `said`).
+TeiCooccurrenceGraph buildTeiCooccurrenceGraph(
+  List<Pack> packs, {
+  String tag = 'persName',
+  String groupBy = 'auto',
+  String unit = 'passage',
+  int minWeight = 1,
+}) {
+  final selector = StructureSelector.parse(tag);
+  final keySpec = groupBy.trim();
+  final unitSpec = unit.trim();
+
+  final mentions = <String, int>{};
+  final edgeWeights = <(String, String), int>{};
+  final edgeRefs = <(String, String), List<String>>{};
+
+  String entityKey(Pack pack, StructureSpan span) {
+    if (keySpec == 'auto') {
+      final attr = span['ref'] ?? span['corresp'] ?? span['key'] ?? span['target'] ?? span['who'];
+      if (attr != null && attr.trim().isNotEmpty) {
+        final v = attr.trim();
+        return v.startsWith('#') ? v.substring(1) : v;
+      }
+      return span.textIn(pack).trim();
+    }
+    if (keySpec == 'text') return span.textIn(pack).trim();
+    final attrName = keySpec.startsWith('@') ? keySpec.substring(1) : keySpec;
+    final v = (span[attrName] ?? '').trim();
+    return v.startsWith('#') ? v.substring(1) : v;
+  }
+
+  void recordBucket(Set<String> entities, String ref) {
+    final sorted = entities.toList()..sort();
+    for (var i = 0; i < sorted.length; i++) {
+      for (var j = i + 1; j < sorted.length; j++) {
+        final key = (sorted[i], sorted[j]);
+        edgeWeights[key] = (edgeWeights[key] ?? 0) + 1;
+        final refs = edgeRefs.putIfAbsent(key, () => <String>[]);
+        if (refs.length < 5 && ref.isNotEmpty && !refs.contains(ref)) refs.add(ref);
+      }
+    }
+  }
+
+  for (final pack in packs) {
+    final struct = StructureIndex.of(pack);
+    final spans = struct.match(selector);
+    if (spans.isEmpty) continue;
+
+    if (unitSpec == 'passage') {
+      final byPassage = <int, Set<String>>{};
+      for (final s in spans) {
+        final k = entityKey(pack, s);
+        if (k.isEmpty) continue;
+        mentions[k] = (mentions[k] ?? 0) + 1;
+        byPassage.putIfAbsent(s.passageIn(pack), () => <String>{}).add(k);
+      }
+      byPassage.forEach((pIdx, ents) {
+        final ref = pIdx < pack.passageCount ? '${pack.info.id} ${pack.refs[pIdx]}' : pack.info.id;
+        recordBucket(ents, ref);
+      });
+    } else {
+      final containers = struct.byTag(unitSpec);
+      for (final s in spans) {
+        final k = entityKey(pack, s);
+        if (k.isNotEmpty) mentions[k] = (mentions[k] ?? 0) + 1;
+      }
+      for (final c in containers) {
+        final ents = <String>{};
+        for (final s in spans) {
+          if (s.start >= c.start && s.end <= c.end) {
+            final k = entityKey(pack, s);
+            if (k.isNotEmpty) ents.add(k);
+          }
+        }
+        final pIdx = c.passageIn(pack);
+        final ref = pIdx < pack.passageCount ? '${pack.info.id} ${pack.refs[pIdx]}' : pack.info.id;
+        recordBucket(ents, ref);
+      }
+    }
+  }
+
+  final degree = <String, int>{};
+  final weightedDegree = <String, int>{};
+  final edges = <TeiCooccurrenceEdge>[];
+  edgeWeights.forEach((pair, w) {
+    if (w < minWeight) return;
+    degree[pair.$1] = (degree[pair.$1] ?? 0) + 1;
+    degree[pair.$2] = (degree[pair.$2] ?? 0) + 1;
+    weightedDegree[pair.$1] = (weightedDegree[pair.$1] ?? 0) + w;
+    weightedDegree[pair.$2] = (weightedDegree[pair.$2] ?? 0) + w;
+    edges.add((
+      source: pair.$1,
+      target: pair.$2,
+      weight: w,
+      sampleRefs: edgeRefs[pair] ?? const [],
+    ));
+  });
+  edges.sort((a, b) {
+    final c = b.weight.compareTo(a.weight);
+    return c != 0 ? c : a.source.compareTo(b.source);
+  });
+
+  final nodes =
+      <TeiCooccurrenceNode>[
+        for (final entry in mentions.entries)
+          (
+            id: entry.key,
+            mentions: entry.value,
+            degree: degree[entry.key] ?? 0,
+            weightedDegree: weightedDegree[entry.key] ?? 0,
+          ),
+      ]..sort((a, b) {
+        final c = b.weightedDegree.compareTo(a.weightedDegree);
+        return c != 0 ? c : b.mentions.compareTo(a.mentions);
+      });
+
+  return TeiCooccurrenceGraph(
+    tag: tag,
+    groupBy: keySpec,
+    unit: unitSpec,
+    nodes: nodes,
+    edges: edges,
+  );
+}

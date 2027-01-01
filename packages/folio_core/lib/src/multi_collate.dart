@@ -381,7 +381,7 @@ class MultiCollation {
       builder.annotations.add(
         Annotation('reading', segStart, segEnd, {
           'text': lemma,
-          'states': lemWits.join(' '),
+          'wit': lemWits.join(' '),
           'shown': '1',
           'type': seg.category.name,
         }),
@@ -391,7 +391,7 @@ class MultiCollation {
         builder.annotations.add(
           Annotation('reading', segStart, segEnd, {
             'text': rdg,
-            'states': wits.join(' '),
+            'wit': wits.join(' '),
             'type': seg.category.name,
           }),
         );

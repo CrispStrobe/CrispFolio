@@ -47,6 +47,17 @@ folio aggregate plato --tag=persName --group_by=@ref --format=csv     # prosopog
 folio aggregate aug --tag=cit --group_by=@type --col_by=part --format=csv
 ```
 
+### Structured TEI Element Extraction & Entity Networks (`folio tei-extract`, `folio tei-network`)
+Extract complete BaseX/eXist-db-style tabular rows for any TEI element — capturing nested child tags (`quote`, `bibl`, `ref`), child attributes (`@corresp`, `@target`, `@ref`), enclosing `<said @who>` speaker attribution, and optional regex filtering — or build undirected weighted co-occurrence networks of `<persName>`, `<placeName>`, or `<bibl>` entities for Gephi (`graphml`), Graphviz (`dot`), or CSV:
+
+```sh
+# Extract all biblical citations with nested <quote> & <bibl> and enclosing <said @who> speakers
+folio tei-extract scope:patristics --selector='cit[type=biblical]' --children=quote,bibl --where_attr='bibl/@corresp' --where_pattern='JHN' --format=csv > john_cits.csv
+
+# Build a passage-level <persName> co-occurrence network for Gephi
+folio tei-network plato --tag=persName --group_by=auto --unit=passage --min_weight=2 --format=graphml > speakers.graphml
+```
+
 ---
 
 ## 2. Concordances, Word Sketches, Keyness, Matrices & Stylometry
@@ -269,21 +280,25 @@ folio collate-multi wit-a,wit-b,wit-c --format=csv > collation.csv
 
 In the Reader App, open **Collate** and switch to **Multi-witness** mode to select witnesses, import external CollateX/Stemmaweb GraphML, interactively reclassify variant categories, toggle live stemmatology, and copy TEI, GraphML, CSV, Newick, or NEXUS.
 
-### Phylogenetic stemmatology & CBGM (`folio stemma`, `folio family`)
-Complement editorial **CBGM** (`folio family`, `folio arose`) with undirected phylogenetic trees, bootstrap clade support, and Bandelt–Dress **Split Decomposition** contamination analysis (compatible with SplitsTree and PAUP*):
+### Phylogenetic stemmatology, PAUP* diagnostics & CBGM (`folio stemma`, `folio stemma-diagnostics`, `folio family`)
+Complement editorial **CBGM** (`folio family`, `folio arose`) with Neighbor-Joining/UPGMA trees, outgroup or midpoint rooting, bootstrap clade support, NJ-vs-UPGMA Robinson–Foulds topology distance, PAUP* per-site & ensemble Consistency Index (`CI`) and Retention Index (`RI`) homoplasy detection, Bandelt–Dress **Split Decomposition**, and standalone publication-grade vector **SVG** stemma rendering:
 
 ```sh
 folio stemma my-apparatus --method=splits --bootstrap=100
 folio stemma wit-a,wit-b,wit-c,wit-d --export=nexus > witnesses.nex
 folio stemma wit-a,wit-b,wit-c,wit-d --export=splits-nexus > splits.nex
 folio stemma --graphml="$(cat external.graphml)" --method=nj --export=newick
+
+# Root at an outgroup (or midpoint), inspect PAUP* CI/RI homoplasy, and render a vector SVG stemma
+folio stemma-diagnostics my-apparatus --root=midpoint --bootstrap=100 --format=svg > stemma.svg
+folio stemma-diagnostics my-apparatus --root=CodexA --format=csv > site_ci_ri.csv
 ```
 
-In the Reader App, open **Family of the witnesses** and toggle **Phylogeny & splits** to view the phylogram canvas, Fitch parsimony score, bootstrap support, contamination metrics, and one-click export buttons.
+In the Reader App, open **Family of the witnesses** and toggle **Phylogeny & splits** to switch rooting (**Midpoint**, **Unrooted**, or any **Outgroup** witness), view the phylogram canvas, Fitch parsimony score, PAUP* `CI`/`RI` & homoplastic site counts, NJ↔UPGMA Robinson–Foulds distance, bootstrap support, contamination metrics, and one-click **Copy Stemma SVG**, Newick, NEXUS, SplitsTree, and Agreement CSV buttons.
 
 ### Authoring & publishing 4-stream critical editions (`folio annotate-apparatus`, `folio publish`, `folio export`)
 Combine four synchronized streams — *apparatus criticus*, *apparatus fontium*, *apparatus testimoniorum*, and *commentary* — via `folio annotate-apparatus` or the **Add apparatus entry** dialog in the reader study pane, then publish to:
-- **Standalone HTML5 Web Edition** (`--format=web-edition`): interactive zero-dependency reader with toggleable apparatus streams, diplomatic/normalized view, optional side-by-side translation, search, and stemmatology panel.
+- **Standalone HTML5 Web Edition** (`--format=web-edition`): interactive zero-dependency reader with toggleable apparatus streams, diplomatic/normalized view, **Witness Reconstruction switcher** (displaying each manuscript’s full reconstructed text per passage), optional side-by-side translation, live search across witness text and apparatus, and an embedded midpoint-rooted vector **SVG stemma** with PAUP* `CI`/`RI` diagnostics.
 - **Typst** (`--format=typst`): print-ready source with line numbers, RTL support, Conspectus Siglorum, and multi-stream footnotes.
 - **LaTeX `reledmac`** (`--format=reledmac`): compilable XeLaTeX/LuaLaTeX source with `\Afootnote`–`\Dfootnote`.
 

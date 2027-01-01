@@ -848,3 +848,538 @@ String witnessAgreementCsv(CharacterMatrix matrix) {
   }
   return out.toString();
 }
+
+// ---------------------------------------------------------------------------
+// Outgroup / Midpoint Rooting, Robinson-Foulds, PAUP* CI/RI & Vector SVG (DH-50)
+// ---------------------------------------------------------------------------
+
+class _UndirectedGraph {
+  final labels = <String?>[];
+  final adj = <List<({int to, double len})>>[];
+
+  int addNode(String? label) {
+    final id = labels.length;
+    labels.add(label);
+    adj.add([]);
+    return id;
+  }
+
+  void addEdge(int u, int v, double len) {
+    final w = len < 0 ? 0.0 : len;
+    adj[u].add((to: v, len: w));
+    adj[v].add((to: u, len: w));
+  }
+
+  static _UndirectedGraph fromTree(PhyloNode root) {
+    final g = _UndirectedGraph();
+    int build(PhyloNode n) {
+      final id = g.addNode(n.isLeaf ? n.label : null);
+      for (final c in n.children) {
+        final cid = build(c);
+        g.addEdge(id, cid, c.branchLength);
+      }
+      return id;
+    }
+
+    build(root);
+    // Suppress any degree-2 root node so unrooted topology is canonical.
+    if (g.adj.isNotEmpty && g.adj[0].length == 2 && g.labels[0] == null) {
+      final a = g.adj[0][0];
+      final b = g.adj[0][1];
+      final combined = a.len + b.len;
+      g.adj[a.to].removeWhere((e) => e.to == 0);
+      g.adj[b.to].removeWhere((e) => e.to == 0);
+      g.adj[0].clear();
+      g.addEdge(a.to, b.to, combined);
+    }
+    return g;
+  }
+
+  PhyloNode buildRootedAtEdge(int u, int v, double lenFromU, double lenFromV) {
+    PhyloNode descend(int cur, int parent, double branchLen) {
+      final kids = <PhyloNode>[];
+      for (final e in adj[cur]) {
+        if (e.to == parent) continue;
+        kids.add(descend(e.to, cur, e.len));
+      }
+      return PhyloNode(label: labels[cur], branchLength: branchLen, children: kids);
+    }
+
+    return PhyloNode(children: [descend(u, v, lenFromU), descend(v, u, lenFromV)]);
+  }
+}
+
+/// Roots an unrooted or differently-rooted [tree] on the branch leading to
+/// leaf [outgroup] (PAUP* / Stemmaweb outgroup rooting, `DH-50`).
+///
+/// Returns [tree] unchanged if [outgroup] is not present or the tree has fewer
+/// than 2 leaves.
+PhyloNode rootTreeAtOutgroup(PhyloNode tree, String outgroup) {
+  final g = _UndirectedGraph.fromTree(tree);
+  var leafIdx = -1;
+  for (var i = 0; i < g.labels.length; i++) {
+    if (g.labels[i] == outgroup && g.adj[i].length == 1) {
+      leafIdx = i;
+      break;
+    }
+  }
+  if (leafIdx < 0) return tree;
+  final edge = g.adj[leafIdx].single;
+  final half = edge.len / 2.0;
+  return g.buildRootedAtEdge(leafIdx, edge.to, half, half);
+}
+
+/// Roots [tree] at the exact midpoint of the longest leaf-to-leaf patristic
+/// path (midpoint rooting, `DH-50`).
+PhyloNode midpointRoot(PhyloNode tree) {
+  final g = _UndirectedGraph.fromTree(tree);
+  final leaves = [
+    for (var i = 0; i < g.labels.length; i++)
+      if (g.labels[i] != null && g.adj[i].length == 1) i,
+  ];
+  if (leaves.length < 2) return tree;
+
+  ({int farthest, List<int> parent, List<double> dist}) farthestFrom(int start) {
+    final dist = List<double>.filled(g.labels.length, -1.0);
+    final parent = List<int>.filled(g.labels.length, -1);
+    final stack = <int>[start];
+    dist[start] = 0.0;
+    var bestNode = start;
+    while (stack.isNotEmpty) {
+      final u = stack.removeLast();
+      if (dist[u] > dist[bestNode] && g.labels[u] != null) bestNode = u;
+      for (final e in g.adj[u]) {
+        if (dist[e.to] < 0) {
+          // Treat zero-length edges as tiny positive epsilon so longest path is well-defined.
+          final step = e.len > 0 ? e.len : 1e-6;
+          dist[e.to] = dist[u] + step;
+          parent[e.to] = u;
+          stack.add(e.to);
+        }
+      }
+    }
+    return (farthest: bestNode, parent: parent, dist: dist);
+  }
+
+  final first = farthestFrom(leaves.first);
+  final second = farthestFrom(first.farthest);
+  final end = second.farthest;
+  final total = second.dist[end];
+  if (total <= 0) return tree;
+  final half = total / 2.0;
+
+  // Walk back from end toward first.farthest to find the edge spanning `half`.
+  var cur = end;
+  while (second.parent[cur] >= 0) {
+    final p = second.parent[cur];
+    if (second.dist[p] <= half && second.dist[cur] >= half) {
+      final actualEdgeLen = g.adj[cur].firstWhere((e) => e.to == p).len;
+      final span = second.dist[cur] - second.dist[p];
+      final fracFromP = span > 0 ? ((half - second.dist[p]) / span).clamp(0.0, 1.0) : 0.5;
+      final lenToP = actualEdgeLen * fracFromP;
+      final lenToCur = actualEdgeLen * (1.0 - fracFromP);
+      return g.buildRootedAtEdge(p, cur, lenToP, lenToCur);
+    }
+    cur = p;
+  }
+  return tree;
+}
+
+/// Symmetric Robinson–Foulds bipartition distance between two trees over their
+/// shared witness set (`DH-50`).
+typedef RobinsonFouldsResult = ({
+  int distance,
+  int maxDistance,
+  double normalized,
+  int sharedSplits,
+  int taxaCount,
+});
+
+/// Computes the unrooted Robinson–Foulds symmetric difference distance between
+/// [treeA] and [treeB] over their shared leaf taxa (`DH-50`).
+RobinsonFouldsResult robinsonFouldsDistance(PhyloNode treeA, PhyloNode treeB) {
+  Set<String> leavesOf(PhyloNode n) {
+    if (n.isLeaf) return {if (n.label != null) n.label!};
+    return {for (final c in n.children) ...leavesOf(c)};
+  }
+
+  final sharedTaxa = leavesOf(treeA).intersection(leavesOf(treeB)).toList()..sort();
+  if (sharedTaxa.length < 4) {
+    return (
+      distance: 0,
+      maxDistance: 0,
+      normalized: 0.0,
+      sharedSplits: 0,
+      taxaCount: sharedTaxa.length,
+    );
+  }
+
+  final splitsA = _treeSplits(treeA, sharedTaxa);
+  final splitsB = _treeSplits(treeB, sharedTaxa);
+  final shared = splitsA.intersection(splitsB).length;
+  final symDiff = splitsA.difference(splitsB).length + splitsB.difference(splitsA).length;
+  final maxDist = splitsA.length + splitsB.length;
+  return (
+    distance: symDiff,
+    maxDistance: maxDist,
+    normalized: maxDist > 0 ? symDiff / maxDist : 0.0,
+    sharedSplits: shared,
+    taxaCount: sharedTaxa.length,
+  );
+}
+
+/// Per-variation-site PAUP* parsimony diagnostics (Kluge & Farris Consistency
+/// Index `CI` and Retention Index `RI`) for identifying contaminated /
+/// homoplastic sites vs. clean stemmatic Leitfehler (`DH-50`).
+class SiteDiagnostic {
+  const SiteDiagnostic({
+    required this.site,
+    required this.distinctStates,
+    required this.minSteps,
+    required this.observedSteps,
+    required this.maxSteps,
+    required this.ci,
+    required this.ri,
+    required this.parsimonyInformative,
+  });
+
+  final String site;
+  final int distinctStates;
+  final int minSteps;
+  final int observedSteps;
+  final int maxSteps;
+  final double ci;
+  final double ri;
+  final bool parsimonyInformative;
+
+  /// True when the site requires extra convergent/contaminated changes beyond
+  /// the theoretical minimum (`observedSteps > minSteps`, i.e. `CI < 1.0`).
+  bool get isHomoplastic => observedSteps > minSteps;
+
+  Map<String, Object?> toJson() => {
+    'site': site,
+    'distinct_states': distinctStates,
+    'min_steps': minSteps,
+    'observed_steps': observedSteps,
+    'max_steps': maxSteps,
+    'ci': double.parse(ci.toStringAsFixed(4)),
+    'ri': double.parse(ri.toStringAsFixed(4)),
+    'parsimony_informative': parsimonyInformative,
+    'homoplastic': isHomoplastic,
+  };
+}
+
+/// Ensemble PAUP* parsimony diagnostics across all sites of a [CharacterMatrix] (`DH-50`).
+class ParsimonyDiagnostics {
+  const ParsimonyDiagnostics({
+    required this.totalSteps,
+    required this.totalMinSteps,
+    required this.totalMaxSteps,
+    required this.ensembleCi,
+    required this.ensembleRi,
+    required this.informativeSites,
+    required this.homoplasticSites,
+    required this.sites,
+  });
+
+  final int totalSteps;
+  final int totalMinSteps;
+  final int totalMaxSteps;
+  final double ensembleCi;
+  final double ensembleRi;
+  final int informativeSites;
+  final int homoplasticSites;
+  final List<SiteDiagnostic> sites;
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer(
+      'site,distinct_states,min_steps,observed_steps,max_steps,ci,ri,informative,homoplastic\n',
+    );
+    for (final s in sites) {
+      out.writeln(
+        '${q(s.site)},${s.distinctStates},${s.minSteps},${s.observedSteps},${s.maxSteps},'
+        '${s.ci.toStringAsFixed(4)},${s.ri.toStringAsFixed(4)},'
+        '${s.parsimonyInformative},${s.isHomoplastic}',
+      );
+    }
+    return out.toString();
+  }
+
+  Map<String, Object?> toJson() => {
+    'total_steps': totalSteps,
+    'total_min_steps': totalMinSteps,
+    'total_max_steps': totalMaxSteps,
+    'ensemble_ci': double.parse(ensembleCi.toStringAsFixed(4)),
+    'ensemble_ri': double.parse(ensembleRi.toStringAsFixed(4)),
+    'informative_sites': informativeSites,
+    'homoplastic_sites': homoplasticSites,
+    'site_count': sites.length,
+    'sites': [for (final s in sites) s.toJson()],
+  };
+}
+
+/// Evaluates PAUP* per-site and ensemble Consistency Index (`CI`) and Retention
+/// Index (`RI`) of [matrix] on [tree] (`DH-50`).
+ParsimonyDiagnostics evaluateSiteDiagnostics(PhyloNode tree, CharacterMatrix matrix) {
+  final taxonIdx = {for (var i = 0; i < matrix.witnesses.length; i++) matrix.witnesses[i]: i};
+
+  int fitchForSite(int site) {
+    var steps = 0;
+    Set<int>? eval(PhyloNode node) {
+      if (node.isLeaf) {
+        final wi = node.label == null ? null : taxonIdx[node.label!];
+        if (wi == null) return null;
+        final st = matrix.states[wi][site];
+        return st < 0 ? null : {st};
+      }
+      final childSets = <Set<int>>[];
+      for (final c in node.children) {
+        final cs = eval(c);
+        if (cs != null) childSets.add(cs);
+      }
+      if (childSets.isEmpty) return null;
+      var cur = childSets.first;
+      for (var k = 1; k < childSets.length; k++) {
+        final inter = cur.intersection(childSets[k]);
+        if (inter.isNotEmpty) {
+          cur = inter;
+        } else {
+          steps++;
+          cur = cur.union(childSets[k]);
+        }
+      }
+      return cur;
+    }
+
+    eval(tree);
+    return steps;
+  }
+
+  final diagnostics = <SiteDiagnostic>[];
+  var sumS = 0, sumM = 0, sumG = 0, informative = 0, homoplastic = 0;
+
+  for (var s = 0; s < matrix.sites.length; s++) {
+    final counts = <int, int>{};
+    var totalObs = 0;
+    for (var w = 0; w < matrix.witnesses.length; w++) {
+      final st = matrix.states[w][s];
+      if (st < 0) continue;
+      counts[st] = (counts[st] ?? 0) + 1;
+      totalObs++;
+    }
+    if (counts.length < 2) continue;
+    final m = counts.length - 1;
+    final maxFreq = counts.values.reduce(math.max);
+    final g = totalObs - maxFreq;
+    final obs = fitchForSite(s);
+    final ci = obs > 0 ? (m / obs).clamp(0.0, 1.0) : 1.0;
+    final ri = (g > m) ? ((g - obs) / (g - m)).clamp(0.0, 1.0) : 1.0;
+    final isInformative = counts.values.where((c) => c >= 2).length >= 2;
+    if (isInformative) informative++;
+    if (obs > m) homoplastic++;
+    sumS += obs;
+    sumM += m;
+    sumG += g;
+    diagnostics.add(
+      SiteDiagnostic(
+        site: matrix.sites[s],
+        distinctStates: counts.length,
+        minSteps: m,
+        observedSteps: obs,
+        maxSteps: g,
+        ci: ci,
+        ri: ri,
+        parsimonyInformative: isInformative,
+      ),
+    );
+  }
+
+  final ensCi = sumS > 0 ? (sumM / sumS).clamp(0.0, 1.0) : 1.0;
+  final ensRi = (sumG > sumM) ? ((sumG - sumS) / (sumG - sumM)).clamp(0.0, 1.0) : 1.0;
+  return ParsimonyDiagnostics(
+    totalSteps: sumS,
+    totalMinSteps: sumM,
+    totalMaxSteps: sumG,
+    ensembleCi: ensCi,
+    ensembleRi: ensRi,
+    informativeSites: informative,
+    homoplasticSites: homoplastic,
+    sites: diagnostics,
+  );
+}
+
+/// Renders [tree] as a clean, publication-grade standalone vector **SVG**
+/// rectangular phylogram/cladogram (`DH-50`), optionally annotated with
+/// [bootstrap] clade support badges and [diagnostics] CI/RI summary.
+String renderTreeSvg(
+  PhyloNode tree, {
+  BootstrapResult? bootstrap,
+  ParsimonyDiagnostics? diagnostics,
+  String? title,
+  double width = 640,
+}) {
+  String esc(String s) => s
+      .replaceAll('&', '&amp;')
+      .replaceAll('<', '&lt;')
+      .replaceAll('>', '&gt;')
+      .replaceAll('"', '&quot;');
+
+  // Collect leaves in traversal order to assign vertical rows.
+  final leaves = <PhyloNode>[];
+  void collectLeaves(PhyloNode n) {
+    if (n.isLeaf) {
+      leaves.add(n);
+    } else {
+      for (final c in n.children) {
+        collectLeaves(c);
+      }
+    }
+  }
+
+  collectLeaves(tree);
+  if (leaves.isEmpty) {
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="320" height="60">'
+        '<text x="12" y="34" font-family="system-ui,sans-serif" font-size="13">Empty stemma</text>'
+        '</svg>';
+  }
+
+  final allLeafNames = [
+    for (final l in leaves)
+      if (l.label != null) l.label!,
+  ];
+  final splitSupport = <String, double>{};
+  if (bootstrap != null) {
+    for (final c in bootstrap.clades) {
+      final k1 = ([...c.sideA]..sort()).join('\u0000');
+      final k2 = ([...c.sideB]..sort()).join('\u0000');
+      splitSupport[k1] = c.support;
+      splitSupport[k2] = c.support;
+    }
+  }
+
+  // Compute patristic X coordinates (use uniform unit step when all branch lengths are 0).
+  var maxDepth = 0.0;
+  final rawX = <PhyloNode, double>{};
+  void measure(PhyloNode n, double acc) {
+    rawX[n] = acc;
+    if (acc > maxDepth) maxDepth = acc;
+    for (final c in n.children) {
+      final step = c.branchLength > 0 ? c.branchLength : 0.05;
+      measure(c, acc + step);
+    }
+  }
+
+  measure(tree, 0.0);
+  if (maxDepth <= 0) maxDepth = 1.0;
+
+  const rowH = 28.0;
+  final headerH = (title != null || diagnostics != null) ? 46.0 : 18.0;
+  const padLeft = 24.0;
+  const labelReserve = 160.0;
+  const padBottom = 22.0;
+  final plotW = math.max(180.0, width - padLeft - labelReserve);
+  final height = headerH + leaves.length * rowH + padBottom;
+
+  final yOf = <PhyloNode, double>{};
+  var leafRow = 0;
+  double layoutY(PhyloNode n) {
+    if (n.isLeaf) {
+      final y = headerH + leafRow * rowH + rowH / 2.0;
+      leafRow++;
+      yOf[n] = y;
+      return y;
+    }
+    final ys = [for (final c in n.children) layoutY(c)];
+    final mid = (ys.first + ys.last) / 2.0;
+    yOf[n] = mid;
+    return mid;
+  }
+
+  layoutY(tree);
+
+  Set<String> subtreeLeaves(PhyloNode n) {
+    if (n.isLeaf) return {if (n.label != null) n.label!};
+    return {for (final c in n.children) ...subtreeLeaves(c)};
+  }
+
+  double xOf(PhyloNode n) => padLeft + (rawX[n]! / maxDepth) * plotW;
+
+  final svg = StringBuffer()
+    ..writeln(
+      '<svg xmlns="http://www.w3.org/2000/svg" width="${width.round()}" height="${height.round()}" '
+      'viewBox="0 0 ${width.round()} ${height.round()}" role="img" aria-label="Stemmatological tree">',
+    )
+    ..writeln('  <rect width="100%" height="100%" fill="#faf8f4" rx="6"/>');
+
+  if (title != null && title.trim().isNotEmpty) {
+    svg.writeln(
+      '  <text x="16" y="22" font-family="Georgia,serif" font-size="14" font-weight="bold" fill="#1d1b18">'
+      '${esc(title.trim())}</text>',
+    );
+  }
+  if (diagnostics != null) {
+    final sub =
+        'Fitch parsimony: ${diagnostics.totalSteps} steps · '
+        'CI=${diagnostics.ensembleCi.toStringAsFixed(2)} · '
+        'RI=${diagnostics.ensembleRi.toStringAsFixed(2)} · '
+        'homoplastic sites: ${diagnostics.homoplasticSites}/${diagnostics.sites.length}';
+    svg.writeln(
+      '  <text x="16" y="38" font-family="system-ui,sans-serif" font-size="11" fill="#686258">'
+      '${esc(sub)}</text>',
+    );
+  }
+
+  void draw(PhyloNode n) {
+    final nx = xOf(n);
+    final ny = yOf[n]!;
+    if (n.children.isNotEmpty) {
+      final ys = [for (final c in n.children) yOf[c]!];
+      svg.writeln(
+        '  <line x1="${nx.toStringAsFixed(1)}" y1="${ys.first.toStringAsFixed(1)}" '
+        'x2="${nx.toStringAsFixed(1)}" y2="${ys.last.toStringAsFixed(1)}" '
+        'stroke="#4a3d2a" stroke-width="1.6"/>',
+      );
+      for (final c in n.children) {
+        final cx = xOf(c);
+        final cy = yOf[c]!;
+        svg.writeln(
+          '  <line x1="${nx.toStringAsFixed(1)}" y1="${cy.toStringAsFixed(1)}" '
+          'x2="${cx.toStringAsFixed(1)}" y2="${cy.toStringAsFixed(1)}" '
+          'stroke="#4a3d2a" stroke-width="1.6"/>',
+        );
+        draw(c);
+      }
+      // Internal clade bootstrap badge if available.
+      if (!identical(n, tree) && splitSupport.isNotEmpty) {
+        final sub = subtreeLeaves(n);
+        if (sub.length >= 2 && sub.length <= allLeafNames.length - 2) {
+          final key = (sub.toList()..sort()).join('\u0000');
+          final sup = splitSupport[key];
+          if (sup != null) {
+            final pct = (sup * 100).round();
+            svg.writeln(
+              '  <text x="${(nx - 4).toStringAsFixed(1)}" y="${(ny - 4).toStringAsFixed(1)}" '
+              'text-anchor="end" font-family="system-ui,sans-serif" font-size="10" '
+              'fill="#7a2e1d" font-weight="600">$pct%</text>',
+            );
+          }
+        }
+      }
+    } else {
+      svg
+        ..writeln(
+          '  <circle cx="${nx.toStringAsFixed(1)}" cy="${ny.toStringAsFixed(1)}" r="3.2" fill="#7a2e1d"/>',
+        )
+        ..writeln(
+          '  <text x="${(nx + 8).toStringAsFixed(1)}" y="${(ny + 4).toStringAsFixed(1)}" '
+          'font-family="system-ui,sans-serif" font-size="12" fill="#1d1b18">'
+          '${esc(n.label ?? '')}</text>',
+        );
+    }
+  }
+
+  draw(tree);
+  svg.writeln('</svg>');
+  return svg.toString();
+}
