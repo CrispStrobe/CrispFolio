@@ -234,6 +234,102 @@ DICTIONARIES: dict[str, dict] = {
             "CAMENA 1710 transcription is partial: short articles marked '#' are complete, whereas longer articles marked '+' include only the opening excerpt. Consult the full 1710 print or Tier A OCR edition before citing.",
         ],
     },
+    "camena-tixier-1607": {
+        "title": "Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)",
+        "author": "Jean Tixier de Ravisi (Ioannes Ravisius Textor)",
+        "edition": "Douai 1607 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Jean Tixier de Ravisi (Ioannes Ravisius Textor), Epithetorum Opus Absolutissimum "
+            "(Douai: Jean Bogard, 1607). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/tixier.html",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Tixier_epitheta_1.xml",
+            "camena/thesaurus/Tixier_epitheta_2.xml",
+            "camena/thesaurus/Tixier_epitheta_3.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Complete A–Z Neo-Latin dictionary of classical poetic epithets, mythological names, and verse citations.",
+        ],
+    },
+    "camena-weinrich-1677": {
+        "title": "Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)",
+        "author": "Melchior Weinrich (ed. Joseph Clauder)",
+        "edition": "Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Melchior Weinrich, Aerarium Poeticum, ed. Joseph Clauder (Frankfurt am Main: "
+            "Thomas Matthias Goetz Erben, 1677). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/weinrich.html",
+        "parser": "weinrich_div3",
+        "files": [
+            "camena/thesaurus/Weinrich_aerarium_1.xml",
+            "camena/thesaurus/Weinrich_aerarium_2.xml",
+            "camena/thesaurus/Weinrich_aerarium_3.xml",
+            "camena/thesaurus/Weinrich_aerarium_4.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Topical Latin–German poetic phrase and synonym thesaurus; German glosses from section headings are indexed as searchable variant forms.",
+        ],
+    },
+    "camena-koenig-1678": {
+        "title": "Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)",
+        "author": "Georg Matthias König",
+        "edition": "Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Georg Matthias König, Bibliotheca Vetus et Nova (Altdorf: Endter / Meyer, 1678). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive "
+            "by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/koenig.html",
+        "parser": "term_grouped",
+        "files": [
+            "camena/thesaurus/Koenig_bibliotheca_1.xml",
+            "camena/thesaurus/Koenig_bibliotheca_2.xml",
+            "camena/thesaurus/Koenig_bibliotheca_3.xml",
+            "camena/thesaurus/Koenig_bibliotheca_4.xml",
+            "camena/thesaurus/Koenig_bibliotheca_5.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Complete A–Z early modern bio-bibliographical lexicon of classical, patristic, medieval, Oriental, and humanist authors.",
+        ],
+    },
+    "camena-manutius-adagia-1603": {
+        "title": "Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)",
+        "author": "Desiderius Erasmus; Paolo Manuzio",
+        "edition": "Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Desiderius Erasmus and Paolo Manuzio, Adagia Optimorum Utriusque Linguae "
+            "Scriptorum Omnia (Oberursel: Cornelius Sutor / Lazarus Zetzner, 1603). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive "
+            "by Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/manutius.html",
+        "parser": "div2_head",
+        "files": [f"camena/thesaurus/Manutius_adagia_{n:02d}.xml" for n in range(1, 15)],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Complete 14-part Renaissance dictionary of classical Latin and Greek proverbs and idioms; embedded CAMENA Greek Beta Code is decoded to NFC polytonic Unicode.",
+        ],
+    },
 }
 
 # --- CAMENA TLG Greek Beta Code decoder ---
@@ -508,7 +604,12 @@ def parse_term_direct(root: ET.Element, filename: str) -> list[dict]:
 def parse_term_grouped(root: ET.Element, filename: str) -> list[dict]:
     entries: list[dict] = []
     current: dict | None = None
-    work_tag = "Dausque 1677" if "Dausque" in filename else "Hackspan 1664"
+    if "Dausque" in filename:
+        work_tag = "Dausque 1677"
+    elif "Koenig" in filename:
+        work_tag = "König 1678"
+    else:
+        work_tag = "Hackspan 1664"
     for sec, page, p in iter_body_paragraphs(root):
         full = elem_text(p)
         if not full:
@@ -624,6 +725,113 @@ def parse_ducange_camena(root: ET.Element, filename: str) -> list[dict]:
     return entries
 
 
+def _div_body_parts(div: ET.Element) -> list[str]:
+    parts: list[str] = []
+    for child in div:
+        tag = child.tag.split("}")[-1]
+        if tag in ("head", "pb", "milestone"):
+            continue
+        txt = elem_text(child)
+        if txt:
+            parts.append(txt)
+    return parts
+
+
+def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
+    """Parse <div2 type='section'> entries with <head> headwords (Tixier, Manuzio/Erasmus Adagia)."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    work_tag = "Tixier 1607" if "Tixier" in filename else "Erasmus / Manuzio 1603"
+    page = ""
+    for el in body.iter():
+        tag = el.tag.split("}")[-1]
+        if tag == "pb" and el.get("n"):
+            page = el.get("n", "")
+        elif tag == "div2":
+            head_el = el.find("head")
+            if head_el is None:
+                continue
+            raw_head = elem_text(head_el)
+            head, label = clean_headword(raw_head)
+            if not head or len(head) > 160:
+                continue
+            parts = _div_body_parts(el)
+            if not parts:
+                continue
+            entries.append({
+                "headword": head,
+                "label": label,
+                "variants": [],
+                "parts": parts,
+                "note": f"{work_tag} · {filename}" + (f" · p. {page}" if page else ""),
+            })
+    return entries
+
+
+def parse_weinrich_div3(root: ET.Element, filename: str) -> list[dict]:
+    """Parse Weinrich Aerarium Poeticum <div3 type='section'> with Latin + German <foreign lang='GE'>."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    page = ""
+    for div2 in body.findall(".//div2"):
+        ch_el = div2.find("head")
+        chapter = elem_text(ch_el) if ch_el is not None else ""
+        for el in div2.iter():
+            tag = el.tag.split("}")[-1]
+            if tag == "pb" and el.get("n"):
+                page = el.get("n", "")
+            elif tag == "div3":
+                head_el = el.find("head")
+                if head_el is None:
+                    continue
+                full_head = elem_text(head_el)
+                # Separate Latin headword from embedded <foreign lang="GE"> German glosses.
+                ge_glosses: list[str] = []
+                latin_buf: list[str] = []
+                if head_el.text:
+                    latin_buf.append(head_el.text)
+                for ch in head_el:
+                    ctag = ch.tag.split("}")[-1]
+                    if ctag == "foreign" and (ch.get("lang") or "").upper() == "GE":
+                        g = elem_text(ch)
+                        if g:
+                            ge_glosses.append(g)
+                    else:
+                        latin_buf.append(elem_text(ch))
+                    if ch.tail:
+                        latin_buf.append(ch.tail)
+                latin_raw = re.sub(r"\s+", " ", "".join(latin_buf)).strip()
+                head, label = clean_headword(latin_raw or full_head)
+                if not head or len(head) > 140:
+                    continue
+                variants: list[str] = []
+                for g in ge_glosses:
+                    for piece in re.split(r"[,;]+", g):
+                        v, _ = clean_headword(piece)
+                        if v and v.lower() != head.lower() and v not in variants and len(v) <= 80:
+                            variants.append(v)
+                parts = _div_body_parts(el)
+                if not parts:
+                    continue
+                if full_head and full_head != head:
+                    parts = [full_head] + parts
+                note = f"Weinrich 1677 · {chapter}" if chapter else f"Weinrich 1677 · {filename}"
+                if page:
+                    note += f" · p. {page}"
+                entries.append({
+                    "headword": head,
+                    "label": label,
+                    "variants": variants[:8],
+                    "parts": parts,
+                    "note": note,
+                })
+    return entries
+
+
 PARSERS = {
     "gesner": parse_gesner,
     "nolte": parse_nolte,
@@ -632,6 +840,8 @@ PARSERS = {
     "kahl": parse_kahl,
     "hofmann_nomenclator": parse_hofmann_nomenclator,
     "ducange_camena": parse_ducange_camena,
+    "div2_head": parse_div2_head,
+    "weinrich_div3": parse_weinrich_div3,
 }
 
 
