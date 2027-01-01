@@ -124,6 +124,11 @@ void main() {
         tokenCount: 2,
       );
       ob.graph.setNodeFeature('topic', 0, 'opening');
+      await expectLater(
+        attachGraphOverlay(lib, ob.build(), forStore: true),
+        throwsA(isA<UserError>()),
+      );
+      expect(await lib.overlaysOf('ov-base'), isEmpty);
       final file = File('${dir.path}/notes.folio-layer')..writeAsBytesSync(ob.build());
       expect(await runCli(['import', file.path], library: lib), 0);
       await expectLater(attachGraphOverlay(lib, ob.build()), throwsA(isA<UserError>()));

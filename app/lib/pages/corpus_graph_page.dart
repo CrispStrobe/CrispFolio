@@ -15,11 +15,13 @@ class CorpusGraphPage extends StatefulWidget {
     required this.pack,
     this.overlays = const [],
     this.library,
+    this.forStore = storeBuild,
     this.doc,
     this.onOpenRef,
   });
 
   final Pack pack;
+  final bool forStore;
   final GraphOverlayLibrary? library;
 
   /// Optional stand-off `.folio-layer` overlays attached to [pack].
@@ -55,8 +57,11 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   void initState() {
     super.initState();
     _tabs = TabController(length: 3, vsync: this);
-    _graph = CorpusGraph.of(widget.pack, overlays: widget.overlays);
-    _profile = widget.doc?.profile ?? CorpusProfile.of(widget.pack, overlays: widget.overlays);
+    final initial = widget.overlays
+        .where((layer) => !widget.forStore || layer.info.licence.availableInCorpus(forStore: true))
+        .toList();
+    _graph = CorpusGraph.of(widget.pack, overlays: initial);
+    _profile = (widget.forStore ? null : widget.doc?.profile) ?? CorpusProfile.of(widget.pack, overlays: initial);
     final initialQuery = _profile.recipes.isNotEmpty
         ? _profile.recipes.first.query
         : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
@@ -76,7 +81,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         if (file == null || !mounted) return;
         final bytes = await file.readAsBytes();
         checkOverlayAnchor(widget.pack, GraphOverlay.open(bytes));
-        await attachGraphOverlay(library, bytes, expectedText: id);
+        await attachGraphOverlay(library, bytes, expectedText: id, forStore: widget.forStore);
       } else if (remove != null) {
         final confirmed = await showDialog<bool>(
           context: context,
@@ -92,7 +97,7 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
         if (confirmed != true || !mounted) return;
         await library.deleteOverlay(id, remove.id);
       }
-      final layers = await library.overlaysOf(id);
+      final layers = await overlaysFor(library, id, forStore: widget.forStore);
       if (!mounted) return;
       _stored = layers;
       if (layers.isEmpty && !attach && remove == null) return;

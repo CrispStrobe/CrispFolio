@@ -809,6 +809,24 @@ void main(List<String> arguments) {
           '81f9307863aa4003357084ccfa46eb29e5834bf7214de9bf3841a10eadaf0b59') {
         problems.add('$path: review changed ReN edition metadata');
       }
+    } else if (path == 'tool/camena_works.json') {
+      // Reviewed acquisition metadata. The text payloads remain on the dataset.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '8d6a688b2d9419b7c8add4eadef1662b8d71295592f6a12cadba8dd35e5d9c07') {
+        problems.add('$path: review changed source register');
+      }
+    } else if (path == 'tool/early_modern_works.json') {
+      // Reviewed acquisition metadata. The text payloads remain on the dataset.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '72e78e64e4822ac55343f3e107a67ca2848d6b390ccd89103ac9012556ed5a88') {
+        problems.add('$path: review changed source register');
+      }
+    } else if (path == 'tool/mirror_german_thought.py') {
+      // Reviewed acquisition metadata. The text payloads remain on the dataset.
+      if (sha256.convert(file.readAsBytesSync()).toString() !=
+          '4112ed2221ec6a7902a2ac72a2ce91f0b733bcfcf167efa696abcd2b8e448ad9') {
+        problems.add('$path: review changed source register');
+      }
     } else if (path == 'packages/folio_core/lib/src/latin_verbs.g.dart') {
       // Only the reviewed WORDS tables described in NOTICE and docs/LATIN_WORDS.md.
       if (sha256.convert(file.readAsBytesSync()).toString() !=

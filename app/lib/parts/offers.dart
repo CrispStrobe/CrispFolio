@@ -493,6 +493,7 @@ Future<void> showAbout(
                 navigator.push(
                   MaterialPageRoute<void>(
                     builder: (_) => CorpusGraphPage(
+                      forStore: forStore,
                       pack: pack,
                       library: shelf?.has(pack.info.id) == true ? shelf : null,
                       onOpenRef: onOpenRef == null

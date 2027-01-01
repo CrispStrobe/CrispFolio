@@ -36,9 +36,13 @@ Future<GraphOverlay> attachGraphOverlay(
   GraphOverlayLibrary library,
   Uint8List bytes, {
   String? expectedText,
+  bool forStore = storeBuild,
   bool replace = false,
 }) async {
   final layer = GraphOverlay.open(bytes);
+  if (!layer.info.licence.availableInCorpus(forStore: forStore)) {
+    throw UserError('This layer is unavailable in this edition of the app.');
+  }
   if (expectedText != null && layer.baseId != expectedText) {
     throw UserError('This layer belongs to a different edition.');
   }
