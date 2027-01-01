@@ -76,6 +76,34 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "freytag-1837": OcrLexiconSpec(
+        kind="freytag-1837",
+        pack_id="freytag-1837-ocr",
+        title="Freytag Lexicon Arabico-Latinum (1837 abridgment, column OCR candidates)",
+        lang="ar",
+        item_id="bub_gb_4QRaHXuTzAUC",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Georg Wilhelm Freytag, Lexicon Arabico-Latinum ex opere suo maiore in usum tironum "
+            "excerptum (Halle: C. A. Schwetschke, 1837). Internet Archive item bub_gb_4QRaHXuTzAUC "
+            "(Public Domain Mark 1.0). 2-column Tesseract ara+lat OCR candidate extraction by "
+            "CrispFolio, marked needs_review."
+        ),
+    ),
+    "wahrmund-1887-ar": OcrLexiconSpec(
+        kind="wahrmund-1887-ar",
+        pack_id="wahrmund-1887-ar-de-ocr",
+        title="Wahrmund Handwörterbuch der neu-arabischen und deutschen Sprache, Abth. I: أ–ش (1887, column OCR candidates)",
+        lang="ar",
+        item_id="handwrterbuchde00wahrgoog",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache, Erste "
+            "Abtheilung: أ–ش (2nd ed., Giessen: J. Ricker, 1887). Internet Archive item "
+            "handwrterbuchde00wahrgoog (NOT_IN_COPYRIGHT). 2-column Tesseract ara+frk+deu OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -343,10 +371,151 @@ def parse_wahrmund_1870_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+_ARABIC_STOP_TOKENS = {
+    "من", "في", "فى", "عن", "على", "الى", "إلى", "ان", "أن", "إن", "او", "أو",
+    "لا", "ما", "هو", "هي", "هى", "مع", "عن", "قد", "كان", "له", "لها", "به", "بها",
+}
+_ARABIC_ONLY_WORD = re.compile(r"[\u0621-\u064A\u0671][\u0621-\u065F\u0670\u0671\u0640]*")
+_FREYTAG_SENSE_SPLIT = re.compile(
+    r"(?=(?:^|\s)(?:(?:I{2,3}|IV|V|VI|VII|VIII|IX|X)\.?|[1-9]\))\s+[A-Z])"
+)
+
+
+def _arabic_norm(tok: str) -> str:
+    return _FA_AR_DIACRITICS.sub("", tok).strip()
+
+
+def _pick_edge_arabic_headword(line: str) -> tuple[str, str] | None:
+    """Pick an Arabic headword only when it opens or closes an entry line."""
+    tokens = [t for t in _ARABIC_ONLY_WORD.findall(line) if len(_arabic_norm(t)) >= 2]
+    if not tokens:
+        return None
+    left = line.lstrip(" \t([«\"'0-9.°٠١٢٣٤٥٦٧٨٩+*-•|")
+    right = line.rstrip(" \t)]»\"'.,;:!?+*-•|")
+    chosen: str | None = None
+    if left and "\u0621" <= left[0] <= "\u0671":
+        chosen = tokens[0]
+    elif right and "\u0621" <= right[-1] <= "\u0671":
+        chosen = tokens[-1]
+    else:
+        return None
+    norm = _arabic_norm(chosen)
+    if len(norm) < 2 or norm in _ARABIC_STOP_TOKENS:
+        return None
+    return norm, chosen
+
+
+def _extract_freytag_senses(body: str) -> list[dict[str, str]]:
+    chunks = [c.strip() for c in _FREYTAG_SENSE_SPLIT.split(body) if c.strip()]
+    if len(chunks) > 1:
+        out: list[dict[str, str]] = []
+        for idx, ch in enumerate(chunks[:12], 1):
+            m = re.match(r"^(I{2,3}|IV|V|VI|VII|VIII|IX|X|[1-9])[.)]?\s+(.*)$", ch)
+            if m and m.group(2).strip():
+                out.append({"n": m.group(1), "text": m.group(2).strip()})
+            elif len(ch) >= 5:
+                out.append({"n": str(idx), "text": ch})
+        if out:
+            return out
+    return _split_semicolon_senses(body)
+
+
+def parse_freytag_1837_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 10:
+            continue
+        picked = _pick_edge_arabic_headword(s)
+        if picked is not None and len(re.findall(r"[A-Za-z]", s)) >= 4:
+            norm, printed = picked
+            current = {
+                "id": f"freytag-1837-p{page}-c{col}-l{lno}",
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 35:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100]
+        if re.search(r"\b(?:n\.\s*a\.|II\.?|III\.?|IV\.?|V\.?|VIII\.?|X\.?)(?=\s|,|;|$)", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:Pl\.|pl\.|Fem\.|f\.|m\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\b(?:Adj\.|adj\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:Adv\.|adv\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:Praep\.|prep\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "prep"
+        e["body"] = body
+        e["senses"] = _extract_freytag_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+def parse_wahrmund_1887_ar_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 14:
+            continue
+        picked = _pick_edge_arabic_headword(s)
+        if picked is not None and len(re.findall(r"[A-Za-zÄÖÜäöüß]", s)) >= 4:
+            norm, printed = picked
+            current = {
+                "id": f"wahrmund-1887-p{page}-c{col}-l{lno}",
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 30:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-zÄÖÜäöüß]", body)) < 5:
+            continue
+        lead = body[:100]
+        if re.search(r"\b(?:If|II|III|IV|V|VI|VII|VIII|X)(?=\s|\.|,|;|$)", lead):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:pl\.|pl\s+v\.|f\.|m\.|s\.\s*[mfn]\.)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r"\b(?:adj\.|Cp\.|Cp)(?=\s|,|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\badv\.(?=\s|,|;|$)", lead):
+            e["pos"] = "adv"
+        e["body"] = body
+        e["senses"] = _split_semicolon_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
     "wahrmund-1870": parse_wahrmund_1870_ocr,
+    "freytag-1837": parse_freytag_1837_ocr,
+    "wahrmund-1887-ar": parse_wahrmund_1887_ar_ocr,
 }
 
 

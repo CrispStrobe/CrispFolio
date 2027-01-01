@@ -696,6 +696,171 @@ DICTIONARIES: dict[str, dict] = {
             "A–Z biographical gallery of 90 German Renaissance scholars, jurists, physicians, and theologians.",
         ],
     },
+    "camena-junius-appendix-1606": {
+        "title": "Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)",
+        "author": "Hadrianus Junius",
+        "edition": "Paris 1606 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Hadrianus Junius, Nomenclator octilinguis — Greek–Latin Appendix (Paris: David "
+            "Douceur, 1606). Digitized by CAMENA (Heidelberg University / University of Mannheim), "
+            "XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/junus.html",
+        "parser": "junius_appendix",
+        "files": [
+            "camena/thesaurus/Junius_nomenclator_appendix.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Topical Latin–Greek bilingual glossary (51 chapters) from the appendix to Hadrianus Junius’s 1606 Nomenclator; polytonic Greek equivalents are decoded from Beta Code and indexed as searchable variants.",
+        ],
+    },
+    "camena-kahl-appendix-1612": {
+        "title": "Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)",
+        "author": "Johann Kahl (Johannes Calvinus); François Hotman; Jacques Cujas",
+        "edition": "Geneva 1612 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Johann Kahl (Johannes Calvinus), Lexicon Iuridicum — Formulae Antiquae Populi Romani "
+            "& De Verbis Feudalibus (Geneva: Matthaeus Berjon, 1612). Digitized by CAMENA "
+            "(Heidelberg University / University of Mannheim), XML archive by Neven Jovanović, "
+            "CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/kahl.html",
+        "parser": "kahl_appendix",
+        "files": [
+            "camena/thesaurus/kahl1_24.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Combines the Formulae Antiquae Populi Romani, ancient Roman statutory/Twelve Tables formulae, and the A–Z De Verbis Feudalibus glossary (Hotman, Cujas, Vulteius) appended to Kahl’s Lexicon Iuridicum.",
+        ],
+    },
+    "camena-jonston-1650": {
+        "title": "Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)",
+        "author": "Johannes Jonston",
+        "edition": "Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Johannes Jonston, Historiae Naturalis Libri (De Piscibus et Cetis, De Exanguibus "
+            "Aquaticis, De Avibus, De Quadrupedibus, De Insectis, De Serpentibus et Draconibus; "
+            "Frankfurt am Main: Matthias Merian Erben, 1650–1653). Digitized by CAMENA (Heidelberg "
+            "University / University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/jonston.html",
+        "parser": "jonston_leaves",
+        "files": [
+            "camena/thesaurus/Jonston_historia_naturalis_1.xml",
+            "camena/thesaurus/Jonston_historia_naturalis_2.xml",
+            "camena/thesaurus/Jonston_historia_naturalis_3.xml",
+            "camena/thesaurus/Jonston_historia_naturalis_4.xml",
+            "camena/thesaurus/Jonston_historia_naturalis_5.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Five-volume early modern zoological encyclopedia covering fishes, aquatic invertebrates, birds, quadrupeds, insects, and reptiles with classical Latin, Greek (decoded to polytonic Unicode), and vernacular names.",
+        ],
+    },
+    "camena-sj-privilegia-1615": {
+        "title": "Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)",
+        "author": "Societas Iesu (Collegium Romanum)",
+        "edition": "Rome 1615 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Compendium Privilegiorum et Gratiarum Societatis Iesu (Rome: Collegium Romanum, 1615). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by "
+            "Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/societasjesu/",
+        "parser": "sj_privilegia",
+        "files": [
+            "camena/thesaurus/SJ_compendium_privilegiorum.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "A–Z canon-law and ecclesiastical-privilege reference dictionary (Absolutio through Vota).",
+        ],
+    },
+    "camena-bartholin-1660": {
+        "title": "Anatomia Reformata · Anatomical Reference (Bartholin, 1660)",
+        "author": "Thomas Bartholin; Caspar Bartholin",
+        "edition": "The Hague 1660 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Thomas Bartholin, Anatomia ex Caspari Bartholini Parentis Institutionibus omniumque "
+            "recentiorum et propriis observationibus tertium ad sanguinis circulationem reformata "
+            "(The Hague: Adriaen Vlacq, 1660). Digitized by CAMENA (Heidelberg University / "
+            "University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 "
+            "https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/bartholin/",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Bartholin_anatomia.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Comprehensive early modern Latin anatomical reference covering organs, muscles, vessels, nerves, and lymphatic circulation (plate captions omitted).",
+        ],
+    },
+    "camena-pexenfelder-apparatus-1670": {
+        "title": "Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)",
+        "author": "Michael Pexenfelder, SJ",
+        "edition": "Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum per Omnes "
+            "Artes et Scientias (Nuremberg: Michael & Johann Friedrich Endter, 1670). Digitized "
+            "by CAMENA (Heidelberg University / University of Mannheim), XML archive by Neven "
+            "Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/pexen/",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Pexenfelder_apparatus_1.xml",
+            "camena/thesaurus/Pexenfelder_apparatus_2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Topical 101-chapter Baroque encyclopedia of arts, sciences, natural history, geography, law, and emblems.",
+        ],
+    },
+    "camena-zwinger-1724": {
+        "title": "Compendium Medicinae Universae (Theodor Zwinger, 1724)",
+        "author": "Theodor Zwinger",
+        "edition": "Basel 1724 · CAMENA TEI (CC BY-SA 4.0)",
+        "language": "la",
+        "licence": "CC-BY-SA-4.0",
+        "attribution": (
+            "Theodor Zwinger, Compendium Medicinae Universae (Basel: E. & J. R. Thurnisius, 1724). "
+            "Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by "
+            "Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. "
+            "TEI dictionary conversion by CrispFolio."
+        ),
+        "source": "https://mateo.uni-mannheim.de/camenaref/zwinger/",
+        "parser": "div2_head",
+        "files": [
+            "camena/thesaurus/Zwinger_compendium_1-1.xml",
+            "camena/thesaurus/Zwinger_compendium_1-2.xml",
+            "camena/thesaurus/Zwinger_compendium_2-1.xml",
+            "camena/thesaurus/Zwinger_compendium_2-2.xml",
+        ],
+        "notes": [
+            "Tier B CC BY-SA 4.0: download-only, omitted from store builds.",
+            "Early modern medical, chemical, pharmacological, and pathological reference encyclopedia with decoded polytonic Greek terminology.",
+        ],
+    },
 }
 
 # --- CAMENA TLG Greek Beta Code decoder ---
@@ -1137,11 +1302,23 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
         work_tag = "Bèze 1580"
     elif "Reusner" in filename:
         work_tag = "Reusner 1719"
+    elif "Bartholin" in filename:
+        work_tag = "Bartholin 1660"
+    elif "Pexenfelder_apparatus" in filename:
+        work_tag = "Pexenfelder 1670"
+    elif "Zwinger" in filename:
+        work_tag = "Zwinger 1724"
     else:
         work_tag = "Erasmus / Manuzio 1603"
-    max_head_len = (
-        220 if any(k in filename for k in ("Lauterbach", "Lotichius", "Beze", "Reusner")) else 160
-    )
+    if "Zwinger" in filename:
+        max_head_len = 240
+    elif any(
+        k in filename
+        for k in ("Lauterbach", "Lotichius", "Beze", "Reusner", "Bartholin", "Pexenfelder_apparatus")
+    ):
+        max_head_len = 220
+    else:
+        max_head_len = 160
     skip_divs: set[ET.Element] = set()
     if "Lauterbach" in filename or "Lotichius" in filename:
         for d1 in body.findall("div1"):
@@ -1170,6 +1347,21 @@ def parse_div2_head(root: ET.Element, filename: str) -> list[dict]:
                 cleaned_raw = re.sub(r"\.\s*Caput\s+[IVXLCDM0-9]+\.?$", "", cleaned_raw, flags=re.I)
             elif "Lauterbach" in filename:
                 cleaned_raw = re.sub(r"^[IVXLCDM]+\.\s*\d+\.\s+", "", cleaned_raw)
+            elif "Bartholin" in filename:
+                up = cleaned_raw.strip().upper()
+                if (
+                    up.startswith("FIGURAE EXPLICATIO")
+                    or up.startswith("FIG.")
+                    or re.match(r"^CAP\.?\s*[IVXLCDM0-9]+\.?$", up)
+                ):
+                    continue
+                cleaned_raw = re.sub(r"^CAP\.?\s*[IVXLCDM0-9]+\.\s+", "", cleaned_raw, flags=re.I)
+            elif "Pexenfelder_apparatus" in filename:
+                cleaned_raw = re.sub(r"^CAPUT\s+[IVXLCDM0-9]+\.\s+", "", cleaned_raw, flags=re.I)
+            elif "Zwinger" in filename:
+                cleaned_raw = re.sub(
+                    r"^(?:CAPUT|SECT\.?)\s+[IVXLCDM0-9]+\.\s+", "", cleaned_raw, flags=re.I
+                )
             head, label = clean_headword(cleaned_raw)
             if not head or len(head) > max_head_len:
                 continue
@@ -1349,6 +1541,192 @@ def parse_pexenfelder_german(root: ET.Element, filename: str) -> list[dict]:
     )
 
 
+def parse_junius_appendix(root: ET.Element, filename: str) -> list[dict]:
+    """Parse Junius Nomenclator Greek-Latin Appendix (<text><front> with <div2> chapters)."""
+    entries: list[dict] = []
+    container = root.find(".//text")
+    if container is None:
+        return entries
+    page = ""
+    for d2 in container.findall(".//div2"):
+        sec_el = d2.find("head")
+        sec = elem_text(sec_el) if sec_el is not None else ""
+        for el in d2.iter():
+            tag = el.tag.split("}")[-1]
+            if tag == "pb" and el.get("n"):
+                page = el.get("n", "")
+            elif tag == "p":
+                term_el = el.find(".//term")
+                full = elem_text(el)
+                if not full or term_el is None:
+                    continue
+                head, label = clean_headword(elem_text(term_el))
+                if not head or len(head) > 120:
+                    continue
+                variants: list[str] = []
+                for gr in el.findall(".//foreign"):
+                    if (gr.get("lang") or "").upper() == "GR":
+                        gtxt = elem_text(gr)
+                        for piece in re.split(r"[,;]+", gtxt):
+                            v, _ = clean_headword(piece)
+                            if v and v.lower() != head.lower() and v not in variants and len(v) <= 80:
+                                variants.append(v)
+                note = f"Junius 1606 Appendix · {sec}" if sec else f"Junius 1606 Appendix · {filename}"
+                if page:
+                    note += f" · p. {page}"
+                entries.append({
+                    "headword": head,
+                    "label": label,
+                    "variants": variants[:8],
+                    "parts": [full],
+                    "note": note,
+                })
+    return entries
+
+
+def parse_kahl_appendix(root: ET.Element, filename: str) -> list[dict]:
+    """Parse Kahl Lexicon Iuridicum Appendix (Formulae Antiquae + De Verbis Feudalibus)."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    page = ""
+    for d2 in body.findall(".//div2"):
+        h2_el = d2.find("head")
+        h2 = elem_text(h2_el).upper() if h2_el is not None else ""
+        if "FORMULAE ANTIQUAE" in h2 or "DE VARIIS VERBORUM" in h2:
+            sec_label = "Formulae Antiquae" if "FORMULAE ANTIQUAE" in h2 else "Formulae & Antiquitates"
+            for el in d2.iter():
+                tag = el.tag.split("}")[-1]
+                if tag == "pb" and el.get("n"):
+                    page = el.get("n", "")
+                elif tag == "div3":
+                    h3_el = el.find("head")
+                    if h3_el is None:
+                        continue
+                    head, label = clean_headword(elem_text(h3_el))
+                    if not head or len(head) > 180:
+                        continue
+                    parts = _div_body_parts(el)
+                    if not parts:
+                        continue
+                    entries.append({
+                        "headword": head,
+                        "label": label,
+                        "variants": [],
+                        "parts": parts,
+                        "note": f"Kahl 1612 · {sec_label}" + (f" · p. {page}" if page else ""),
+                    })
+        elif "VERBIS FEUDALIBUS" in h2:
+            for d3 in d2.findall("div3"):
+                letter_el = d3.find("head")
+                letter = elem_text(letter_el) if letter_el is not None else ""
+                for el in d3.iter():
+                    tag = el.tag.split("}")[-1]
+                    if tag == "pb" and el.get("n"):
+                        page = el.get("n", "")
+                    elif tag == "p":
+                        full = elem_text(el)
+                        if not full or len(full) < 4:
+                            continue
+                        m = re.match(r"^([^,;:.]{2,55}?)(?:,|;|:|\s+(?:etiam|quoque|est|dicitur|dictum|dicta|sive|vel|id|in|pro|qui|quae|quod)\b)", full, re.I)
+                        raw_hw = m.group(1) if m else full.split()[0]
+                        head, label = clean_headword(raw_hw)
+                        if not head or len(head) > 80:
+                            continue
+                        note = "Kahl 1612 · De Verbis Feudalibus"
+                        if letter:
+                            note += f" · {letter}"
+                        if page:
+                            note += f" · p. {page}"
+                        entries.append({
+                            "headword": head,
+                            "label": label,
+                            "variants": [],
+                            "parts": [full],
+                            "note": note,
+                        })
+    return entries
+
+
+def parse_jonston_leaves(root: ET.Element, filename: str) -> list[dict]:
+    """Parse leaf species/taxon divs across Jonston's Historia Naturalis volumes."""
+    entries: list[dict] = []
+    body = root.find(".//body")
+    if body is None:
+        return entries
+    vol_map = {
+        "Jonston_historia_naturalis_1.xml": "De Piscibus et Cetis",
+        "Jonston_historia_naturalis_2.xml": "De Exanguibus Aquaticis",
+        "Jonston_historia_naturalis_3.xml": "De Avibus",
+        "Jonston_historia_naturalis_4.xml": "De Quadrupedibus",
+        "Jonston_historia_naturalis_5.xml": "De Insectis et Serpentibus",
+    }
+    vol_label = vol_map.get(filename, filename)
+    prefix_re = re.compile(
+        r"^(?:CAPUT|CAP\.?|TITULUS|TIT\.?|ARTICULUS|ART\.?|MEMBRUM|PUNCTUM|SECTIO|SECT\.?)"
+        r"\s+(?:[IVXLCDM0-9]+|PRIMUM|SECUNDUM|TERTIUM|QUARTUM|QUINTUM|SEXTUM|SEPTIMUM|OCTAVUM|NONUM|DECIMUM)"
+        r"\.?\s+",
+        re.I,
+    )
+    page = ""
+    for el in body.iter():
+        tag = el.tag.split("}")[-1]
+        if tag == "pb" and el.get("n"):
+            page = el.get("n", "")
+        elif tag in ("div2", "div3", "div4", "div5"):
+            if any(ch.tag.split("}")[-1].startswith("div") for ch in el):
+                continue
+            head_el = el.find("head")
+            if head_el is None:
+                continue
+            raw_head = elem_text(head_el)
+            cleaned_raw = prefix_re.sub("", raw_head)
+            head, label = clean_headword(cleaned_raw)
+            if not head or len(head) > 180:
+                continue
+            parts = _div_body_parts(el)
+            if not parts:
+                continue
+            entries.append({
+                "headword": head,
+                "label": label,
+                "variants": [],
+                "parts": parts,
+                "note": f"Jonston 1650–1653 · {vol_label}" + (f" · p. {page}" if page else ""),
+            })
+    return entries
+
+
+def parse_sj_privilegia(root: ET.Element, filename: str) -> list[dict]:
+    """Parse A-Z canon-law articles from Compendium Privilegiorum Societatis Iesu."""
+    entries: list[dict] = []
+    current: dict | None = None
+    for sec, page, p in iter_body_paragraphs(root):
+        full = elem_text(p)
+        if not full:
+            continue
+        emph_el = leading_child(p, {"emph"})
+        if emph_el is not None:
+            raw_hw = elem_text(emph_el)
+            if raw_hw and not raw_hw.lstrip().startswith("§"):
+                cleaned_raw = re.sub(r"\s*§\.?\s*\d+\.?$", "", raw_hw).strip()
+                head, label = clean_headword(cleaned_raw)
+                if head and len(head) <= 140:
+                    current = {
+                        "headword": head,
+                        "label": label,
+                        "variants": [],
+                        "parts": [full],
+                        "note": f"Compendium Privilegiorum SJ 1615 · {filename}" + (f" · p. {page}" if page else ""),
+                    }
+                    entries.append(current)
+                    continue
+        if current is not None:
+            current["parts"].append(full)
+    return entries
+
+
 PARSERS = {
     "gesner": parse_gesner,
     "nolte": parse_nolte,
@@ -1362,6 +1740,10 @@ PARSERS = {
     "weinrich_div3": parse_weinrich_div3,
     "pexenfelder_juridica": parse_pexenfelder_juridica,
     "pexenfelder_german": parse_pexenfelder_german,
+    "junius_appendix": parse_junius_appendix,
+    "kahl_appendix": parse_kahl_appendix,
+    "jonston_leaves": parse_jonston_leaves,
+    "sj_privilegia": parse_sj_privilegia,
 }
 
 

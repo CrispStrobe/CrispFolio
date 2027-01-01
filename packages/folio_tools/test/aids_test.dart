@@ -51,6 +51,13 @@ void main() {
       'camena-lotichius-1625',
       'camena-beze-1580',
       'camena-reusner-1719',
+      'camena-junius-appendix-1606',
+      'camena-kahl-appendix-1612',
+      'camena-jonston-1650',
+      'camena-sj-privilegia-1615',
+      'camena-bartholin-1660',
+      'camena-pexenfelder-apparatus-1670',
+      'camena-zwinger-1724',
     ];
     expect(ids(latin, AidKind.dictionary), [
       'wikt-la-de',
@@ -189,17 +196,25 @@ void main() {
     expect(ids(_info('grc', 'bible'), AidKind.dictionary, ['en']).last, 'lsj-full');
     expect(
       ids(_info('de'), AidKind.dictionary),
-      containsAll(['wikt-de', 'odenet', 'gesenius-buhl-index-de', 'freedict-deu-lat']),
+      containsAll([
+        'wikt-de',
+        'odenet',
+        'gesenius-buhl-index-de',
+        'freedict-deu-lat',
+        'wahrmund-1870-ocr',
+      ]),
     );
     expect(
       ids(_info('en'), AidKind.dictionary),
-      containsAll(['horae-latinae', 'freedict-eng-lat']),
+      containsAll(['horae-latinae', 'freedict-eng-lat', 'smith-hall-1871-ocr']),
     );
     expect(ids(_info('de'), AidKind.machine), contains('german-english'));
     expect(ids(_info('fa'), AidKind.dictionary), [
       'wikt-fa',
       'dehkhoda-fa-en',
       'steingass-1892-ocr',
+      'sen-1841-ocr',
+      'barb-1886-ocr',
     ]);
     expect(ids(_info('sa'), AidKind.dictionary), ['wikt-sa']);
     expect(ids(_info('enm'), AidKind.dictionary), ['wikt-enm']);

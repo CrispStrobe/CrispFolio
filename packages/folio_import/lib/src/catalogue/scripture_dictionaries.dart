@@ -49,6 +49,10 @@ const _camenaWave4Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ee76751293c94a1b70d047a88e039b386bbcb6fc/packs';
 const _camenaWave5Packs =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f0d7efb5e509e3ba441c07ecc8861f9daf4ebcbf/packs';
+const _camenaWave6Packs =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/d350bb484934eb20c9278900fa68684ec364dc89/packs';
+const _multiscriptOcrPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/64ca0a23f7f07a75927de608ebc64358ee5b0bed/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -1982,4 +1986,280 @@ final _camenaReusner1719 = CatalogueEntry.made(
   ),
   madeAt: _camenaWave5Packs,
   madeSha256: '640fa4ecc6c7ac59ae9bfae06d5de32b2fe8096db7a17b5460a9bc17f673cc97',
+);
+
+final _sen1841Ocr = CatalogueEntry.made(
+  2.2,
+  () => PackInfo(
+    id: 'sen-1841-ocr',
+    title: 'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)',
+    author: 'Ramdhun Sen',
+    edition: 'Calcutta 1841 · IA PDM 1.0 fas+eng column OCR, 6,886 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Ramdhun Sen, A Dictionary in Persian and English (Calcutta: Baptist Mission Press, '
+        '2nd ed. 1841). Internet Archive item bub_gb_3T1bAAAAQAAJ (Public Domain Mark 1.0). '
+        '2-column Tesseract fas+eng OCR candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_3T1bAAAAQAAJ',
+    revision:
+        'Calcutta 1841 238-pp IA PDM 1.0 column OCR TEI SHA-256 0b51e1baaf71bf4eaed659f8c393d9dd0e70fa30449fef641429ea2d3be535d9',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 full-volume Persian-script -> English dictionary recovered via sharded 2-column Tesseract fas+eng OCR (58,204 Persian + 367,299 Latin chars across 238 pages, vs. 0 Persian chars in IA DjVu).',
+      '6,886 Persian-script candidate entries with 8,945 segmented senses (1,481 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/sen-1841-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: 'acecd6e25188c4dcfc76afcc0888ba96703f7abb1a7d8fbc3741ce17e054b2e6',
+);
+
+final _barb1886Ocr = CatalogueEntry.made(
+  0.55,
+  () => PackInfo(
+    id: 'barb-1886-ocr',
+    title: 'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)',
+    author: 'Heinrich Alfred Barb',
+    edition: 'Vienna 1886 · IA PDM 1.0 deu+frk column OCR, 2,139 candidate entries',
+    language: 'fa',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Heinrich Alfred Barb, Persisch-deutsches Glossar zum Transcriptions-Lesebuch der '
+        'persischen Sprache (Vienna 1886). Internet Archive item bub_gb_2PlBAAAAYAAJ '
+        '(Public Domain Mark 1.0). 2-column Tesseract deu+frk OCR candidate TEI extraction by '
+        'CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_2PlBAAAAYAAJ',
+    revision:
+        'Vienna 1886 112-pp IA PDM 1.0 column OCR TEI SHA-256 62640616a29f2962ab1416febba557cd3fe7ee3067f4c9a7b916381503fdf4e0',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 romanized Persian -> German glossary recovered via 2-column Tesseract deu+frk OCR across all 112 pages.',
+      '2,139 candidate entries with 2,675 segmented senses (380 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/barb-1886-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: '2bdca116daeeb6f3501ba7a5e55daa25d364240ea810aea050623c76af8ea930',
+);
+
+final _wahrmund1870Ocr = CatalogueEntry.made(
+  3.1,
+  () => PackInfo(
+    id: 'wahrmund-1870-ocr',
+    title: 'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition:
+        'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries',
+    language: 'de',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der deutschen und neu-arabischen Sprache, Band II: '
+        'Deutsch-neuarabischer Theil (Giessen: J. Ricker, 1870). Internet Archive item '
+        'bub_gb_-xJRAAAAcAAJ (Public Domain Mark 1.0). 2-column Tesseract frk+deu+ara OCR '
+        'candidate TEI extraction by CrispFolio, marked needs_review.',
+    source: 'https://archive.org/details/bub_gb_-xJRAAAAcAAJ',
+    revision:
+        'Giessen 1870 586-pp IA PDM 1.0 column OCR TEI SHA-256 01f351a5e3e92cf5abfb4ed0cade796add7fdb2a63490a753e33eb588cbf41e6',
+    references: 'lexicon',
+    notes: const [
+      'Tier A PDM 1.0 full-volume German -> Arabic dictionary recovered via sharded 2-column Tesseract frk+deu+ara OCR (158,283 Arabic + 711,545 German/Latin chars across 586 pages).',
+      '2,921 POS-tagged German -> Arabic candidate entries with 16,876 segmented senses (2,474 multi-sense articles); every entry is marked needs_review and retains exact PDF page, column, and line provenance.',
+      'Raw page OCR JSONL, TEI XML, candidate JSONL, and provenance metadata are mirrored under lexicons/a/wahrmund-1870-ocr/.',
+    ],
+  ),
+  madeAt: _multiscriptOcrPacks,
+  madeSha256: '725ba428d832a95e646f3000eb0736fee022e40cee2990f161223ce3cdbf883e',
+);
+
+final _camenaJuniusAppendix1606 = CatalogueEntry.made(
+  0.5,
+  () => PackInfo(
+    id: 'camena-junius-appendix-1606',
+    title: 'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)',
+    author: 'Hadrianus Junius',
+    edition: 'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Hadrianus Junius, Nomenclator octilinguis — Greek–Latin Appendix (Paris: David '
+        'Douceur, 1606). Digitized by CAMENA (Heidelberg University / University of Mannheim), '
+        'XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/junus.html',
+    revision: 'CAMENA TEI SHA-256 93797dad08102a37bd1236e3b904bf0621a24446ac960ee92c774e3bab4ad778',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Topical Latin–Greek bilingual glossary (51 chapters) from the appendix to Hadrianus Junius’s 1606 Nomenclator; 2,324 polytonic Greek equivalents are decoded from Beta Code and indexed as searchable variants.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-junius-appendix-1606/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '50f2621d9e0e980b6bd05de18c0384e1bbe62155cf3ae5cb0178c69f92dd6437',
+);
+
+final _camenaKahlAppendix1612 = CatalogueEntry.made(
+  0.7,
+  () => PackInfo(
+    id: 'camena-kahl-appendix-1612',
+    title: 'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)',
+    author: 'Johann Kahl (Johannes Calvinus); François Hotman; Jacques Cujas',
+    edition: 'Geneva 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johann Kahl (Johannes Calvinus), Lexicon Iuridicum — Formulae Antiquae Populi Romani '
+        '& De Verbis Feudalibus (Geneva: Matthaeus Berjon, 1612). Digitized by CAMENA '
+        '(Heidelberg University / University of Mannheim), XML archive by Neven Jovanović, '
+        'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/kahl.html',
+    revision: 'CAMENA TEI SHA-256 dd3d98181515c66e01b19817004a4819a052ec2c62434d71598febf4b3abda83',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Combines the Formulae Antiquae Populi Romani, ancient Roman statutory/Twelve Tables formulae, and the A–Z De Verbis Feudalibus glossary (Hotman, Cujas, Vulteius) appended to Kahl’s Lexicon Iuridicum.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-kahl-appendix-1612/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '69577ee5ed0b3602fa1c6766c47dfb57e84329bac90aa5071e2edebb7162c3f8',
+);
+
+final _camenaJonston1650 = CatalogueEntry.made(
+  4.7,
+  () => PackInfo(
+    id: 'camena-jonston-1650',
+    title: 'Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)',
+    author: 'Johannes Jonston',
+    edition: 'Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Johannes Jonston, Historiae Naturalis Libri (De Piscibus et Cetis, De Exanguibus '
+        'Aquaticis, De Avibus, De Quadrupedibus, De Insectis, De Serpentibus et Draconibus; '
+        'Frankfurt am Main: Matthias Merian Erben, 1650–1653). Digitized by CAMENA (Heidelberg '
+        'University / University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/jonston.html',
+    revision: 'CAMENA TEI SHA-256 0c89495d9e39876af53bca2e32de773fa49ad257bc782d7f171fd0c12c6662c4',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Five-volume early modern zoological encyclopedia covering fishes, aquatic invertebrates, birds, quadrupeds, insects, and reptiles (432 articles with decoded polytonic Greek).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-jonston-1650/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '3be3e98ef09b14b0a167e3ab4ddb66c0598d679b2bc4b1dfb8ac08ca2ddfeb22',
+);
+
+final _camenaSjPrivilegia1615 = CatalogueEntry.made(
+  0.2,
+  () => PackInfo(
+    id: 'camena-sj-privilegia-1615',
+    title: 'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)',
+    author: 'Societas Iesu (Collegium Romanum)',
+    edition: 'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Compendium Privilegiorum et Gratiarum Societatis Iesu (Rome: Collegium Romanum, 1615). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by '
+        'Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/societasjesu/',
+    revision: 'CAMENA TEI SHA-256 98ff95d9904ccff406f1522570fb76907f4ba527988d479686a40749304677e2',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'A–Z canon-law and ecclesiastical-privilege reference dictionary (Absolutio through Vota).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-sj-privilegia-1615/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '2d34e443603643d0420fe0d0be7369451fe14d2321754147c2faadfa046e4add',
+);
+
+final _camenaBartholin1660 = CatalogueEntry.made(
+  0.8,
+  () => PackInfo(
+    id: 'camena-bartholin-1660',
+    title: 'Anatomia Reformata · Anatomical Reference (Bartholin, 1660)',
+    author: 'Thomas Bartholin; Caspar Bartholin',
+    edition: 'The Hague 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Thomas Bartholin, Anatomia ex Caspari Bartholini Parentis Institutionibus omniumque '
+        'recentiorum et propriis observationibus tertium ad sanguinis circulationem reformata '
+        '(The Hague: Adriaen Vlacq, 1660). Digitized by CAMENA (Heidelberg University / '
+        'University of Mannheim), XML archive by Neven Jovanović, CC BY-SA 4.0 '
+        'https://creativecommons.org/licenses/by-sa/4.0/. TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/bartholin/',
+    revision: 'CAMENA TEI SHA-256 3adea02f6aeb09e0e91c5e9c2bb25ac4f8818dc418bd1cdcffd121bd78434884',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Comprehensive early modern Latin anatomical reference covering organs, muscles, vessels, nerves, and lymphatic circulation (plate captions omitted).',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-bartholin-1660/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: 'b95d0cb8d3bbe1157ed6d79ff63decc19525d6ee704648e1e73491a508988d01',
+);
+
+final _camenaPexenfelderApparatus1670 = CatalogueEntry.made(
+  1.7,
+  () => PackInfo(
+    id: 'camena-pexenfelder-apparatus-1670',
+    title: 'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)',
+    author: 'Michael Pexenfelder, SJ',
+    edition: 'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Michael Pexenfelder, SJ, Apparatus Eruditionis tam Rerum quam Verborum per Omnes '
+        'Artes et Scientias (Nuremberg: Michael & Johann Friedrich Endter, 1670). Digitized '
+        'by CAMENA (Heidelberg University / University of Mannheim), XML archive by Neven '
+        'Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/pexen/',
+    revision: 'CAMENA TEI SHA-256 b6266b048aafb4c61939308ee820fdf4cf4875a05b09bc020c85c40fcbe3667c',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Topical 101-chapter Baroque encyclopedia of arts, sciences, natural history, geography, law, and emblems.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-pexenfelder-apparatus-1670/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '249ed88b313dcdffe57dc4746dd75a70a589dc70f14c199d02429e5021cfbdc4',
+);
+
+final _camenaZwinger1724 = CatalogueEntry.made(
+  1.8,
+  () => PackInfo(
+    id: 'camena-zwinger-1724',
+    title: 'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
+    author: 'Theodor Zwinger',
+    edition: 'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries',
+    language: 'la',
+    licence: Licence.parse('CC-BY-SA-4.0'),
+    attribution:
+        'Theodor Zwinger, Compendium Medicinae Universae (Basel: E. & J. R. Thurnisius, 1724). '
+        'Digitized by CAMENA (Heidelberg University / University of Mannheim), XML archive by '
+        'Neven Jovanović, CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/. '
+        'TEI dictionary conversion by CrispFolio.',
+    source: 'https://mateo.uni-mannheim.de/camenaref/zwinger/',
+    revision: 'CAMENA TEI SHA-256 6d125ac13999c1b6480d62ac7ef4f7adad6ca15a644227944be90c1415622c0f',
+    references: 'lexicon',
+    notes: const [
+      'Tier B CC BY-SA 4.0: download-only, omitted from store builds.',
+      'Early modern medical, chemical, pharmacological, and pathological reference encyclopedia with decoded polytonic Greek terminology.',
+      'Source TEI XML and metadata are mirrored under lexicons/b/camena-zwinger-1724/.',
+    ],
+  ),
+  madeAt: _camenaWave6Packs,
+  madeSha256: '189168cb26ddef34efacc17761024948e54bb1b62df8f343c837d1f99c09b46d',
 );

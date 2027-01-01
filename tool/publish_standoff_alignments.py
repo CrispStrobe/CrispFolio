@@ -66,30 +66,39 @@ def main() -> None:
             ])
             exported[wid] = out_json
 
-    # 3. Align each pair and verify all 4 reader views in Dart
+    # 3. Load terminology & dense encoder ONCE, align each pair, and verify all 4 reader views in Dart
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import align_pair
+    import gzip
+
+    terms = align_pair.TerminologyIndex(terms_path)
+    encoder = align_pair.DenseEncoder(args.encoder)
+    print(f"Loaded encoder={encoder.model_id} (enabled={encoder.enabled})", flush=True)
+
     results = []
     files_to_upload: dict[str, bytes] = {}
     for p in pairs:
         pid = p["id"]
         align_path = out_dir / f"{pid}.align.json.gz"
         receipt_path = out_dir / f"{pid}.receipt.json"
-        run([
-            sys.executable, "tool/align_pair.py",
-            "--source", str(exported[p["sourceId"]]),
-            "--target", str(exported[p["targetId"]]),
-            "--terms", str(terms_path),
-            "--encoder", args.encoder,
-            "--out", str(align_path),
-            "--receipt", str(receipt_path),
-        ])
+        print(f"Aligning {pid} ({p['sourceId']} <-> {p['targetId']})...", flush=True)
+        src_data = json.loads(exported[p["sourceId"]].read_text(encoding="utf-8"))
+        tgt_data = json.loads(exported[p["targetId"]].read_text(encoding="utf-8"))
+        doc, receipt = align_pair.align_packs(src_data, tgt_data, terms, encoder)
+        payload = json.dumps(doc, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
+        raw_bytes = gzip.compress(payload, compresslevel=6, mtime=0)
+        align_path.write_bytes(raw_bytes)
+        receipt["bytes"] = len(raw_bytes)
+        receipt["sha256"] = sha(raw_bytes)
+        receipt_path.write_text(json.dumps(receipt, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(receipt, ensure_ascii=False), flush=True)
+
         verify_out = run([
             "dart", "run", "tool/export_pack_tokens.dart",
             "verify", p["sourceId"], p["targetId"], str(align_path),
             "--cache-dir", str(cache_dir),
         ])
         verify_json = json.loads(verify_out.splitlines()[-1])
-        receipt = json.loads(receipt_path.read_text(encoding="utf-8"))
-        raw_bytes = align_path.read_bytes()
         repo_path = f"alignments/{pid}.align.json.gz"
         files_to_upload[repo_path] = raw_bytes
         results.append({

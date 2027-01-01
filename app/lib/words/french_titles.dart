@@ -721,4 +721,44 @@ const frenchTitles = {
       'Icones sive Imagines Virorum Literis Illustrium (Nicolaus Reusner, 1719)',
   'Frankfurt 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entries':
       'Francfort 1719 · CAMENA TEI (CC BY-SA 4.0) · 90 entrées',
+  'Ramdhun Sen Persian–English Dictionary · 1841 (column OCR, needs review)':
+      'Dictionnaire persan-anglais de Ramdhun Sen · 1841 (OCR en colonnes, à réviser)',
+  'Calcutta 1841 · IA PDM 1.0 fas+eng column OCR, 6,886 candidate entries':
+      'Calcutta 1841 · IA PDM 1.0 OCR fas+eng en colonnes, 6 886 entrées candidates',
+  'Barb Persisch–Deutsches Glossar · 1886 (column OCR, needs review)':
+      'Glossaire persan-allemand de Barb · 1886 (OCR en colonnes, à réviser)',
+  'Vienna 1886 · IA PDM 1.0 deu+frk column OCR, 2,139 candidate entries':
+      'Vienne 1886 · IA PDM 1.0 OCR deu+frk en colonnes, 2 139 entrées candidates',
+  'Wahrmund Deutsch–Neuarabisches Handwörterbuch · 1870 (column OCR, needs review)':
+      'Dictionnaire allemand-arabe de Wahrmund · 1870 (OCR en colonnes, à réviser)',
+  'Giessen 1870 (Vol. II, de→ar) · IA PDM 1.0 frk+deu+ara column OCR, 2,921 candidate entries':
+      'Giessen 1870 (t. II, de→ar) · IA PDM 1.0 OCR frk+deu+ara en colonnes, 2 921 entrées candidates',
+  'Nomenclator · Greek–Latin Topical Appendix (Junius, 1606)':
+      'Nomenclator · Appendice thématique grec-latin (Junius, 1606)',
+  'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2,297 entries':
+      'Paris 1606 · CAMENA TEI (CC BY-SA 4.0) · 2 297 entrées',
+  'Lexicon Iuridicum · Formulae Antiquae & De Verbis Feudalibus (Kahl, 1612)':
+      'Lexicon Iuridicum · Formulae Antiquae et De Verbis Feudalibus (Kahl, 1612)',
+  'Geneva 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entries':
+      'Genève 1612 · CAMENA TEI (CC BY-SA 4.0) · 459 entrées',
+  'Historia Naturalis · Zoological Encyclopedia (Jonston, 1650–1653)':
+      'Historia Naturalis · Encyclopédie zoologique (Jonston, 1650–1653)',
+  'Frankfurt 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entries':
+      'Francfort 1650–1653 · CAMENA TEI (CC BY-SA 4.0) · 746 entrées',
+  'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)':
+      'Compendium Privilegiorum et Gratiarum Societatis Iesu (1615)',
+  'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entries':
+      'Rome 1615 · CAMENA TEI (CC BY-SA 4.0) · 119 entrées',
+  'Anatomia Reformata · Anatomical Reference (Bartholin, 1660)':
+      'Anatomia Reformata · Référence anatomique (Bartholin, 1660)',
+  'The Hague 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entries':
+      'La Haye 1660 · CAMENA TEI (CC BY-SA 4.0) · 177 entrées',
+  'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)':
+      'Apparatus Eruditionis tam Rerum quam Verborum (Pexenfelder, 1670)',
+  'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entries':
+      'Nuremberg 1670 · CAMENA TEI (CC BY-SA 4.0) · 101 entrées',
+  'Compendium Medicinae Universae (Theodor Zwinger, 1724)':
+      'Compendium Medicinae Universae (Theodor Zwinger, 1724)',
+  'Basel 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entries':
+      'Bâle 1724 · CAMENA TEI (CC BY-SA 4.0) · 98 entrées',
 };
