@@ -1642,9 +1642,39 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     final compared = controller.comparedIn(view);
+    String? currentRef() {
+      final p = controller.detail?.pack == _pack
+          ? controller.detail!.passage
+          : controller.current.value;
+      return p >= 0 && p < _pack.refs.length ? _pack.refs[p] : null;
+    }
+
     void openStatistics() => unawaited(
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
+    void openCorpusGraph() {
+      final navigator = Navigator.of(context);
+      final forStore = storeBuild || shelf.forStore;
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => CorpusGraphPage(
+              forStore: forStore,
+              pack: _pack,
+              library: shelf.has(_pack.info.id) ? shelf : null,
+              service: !shelf.offlineOnly && shelf.service?.missing == null ? shelf.service : null,
+              initialRef: currentRef(),
+              onOpenRef: (ref) {
+                navigator.pop();
+                final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+                if (target != null) _jump(target);
+              },
+            ),
+          ),
+        ),
+      );
+    }
+
     void openCitations() => unawaited(
       Navigator.push(
         context,
@@ -1999,6 +2029,7 @@ class _ReaderState extends State<_Reader> {
         ],
         [
           (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
+          (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
@@ -2154,6 +2185,7 @@ class _ReaderState extends State<_Reader> {
                       context,
                       _info,
                       pack: _pack,
+                      currentRef: currentRef(),
                       onOpenRef: (ref) {
                         final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
                         if (target != null) _jump(target);
