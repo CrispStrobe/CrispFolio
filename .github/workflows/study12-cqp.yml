@@ -36,7 +36,7 @@ jobs:
       - name: Resolve Dart packages
         run: dart pub get
       - name: Freeze licensed gold corpora
-        run: python3 tool/study12_cqp.py prepare study12-cqp-output
+        run: python3 tool/study12_cqp.py prepare study12-cqp-output --full
       - name: Run CrispFolio corpus queries
         run: dart run tool/study12_cqp_observations.dart study12-cqp-output
       - name: Run CWB CQP corpus queries

@@ -15,6 +15,17 @@ Corpus Workbench (CWB) CQP engine, accessed through the independently maintained
 source revision `482694a85bd7fc882880bf36c6218b6f0257e651` (GPL-3), installed
 only in the research workflow, outside the application.
 
+## Extended protocol (pending new reference run)
+
+The full mode verifies the original source and small-sample pins, then freezes
+all eligible released sentences: Latin LLCT (803 passages, 17,112 words) and
+Ancient Greek PTNK (405 passages, 10,187 words), with separate SHA-256 pins.
+It adds four query cases per language: POS disjunction, three-token sequence
+with alternation, morphology alternation, and a labelled adjective/noun case
+agreement constraint. CWB indexes the Case feature as a separate positional
+attribute, independently derived from raw UD FEATS. The prior 14-case result
+above is unchanged; do not infer 22-case agreement until CI runs.
+
 ## Inputs and comparison
 
 Reuse the frozen gold UD 2.17 test samples and selection protocol from
@@ -51,7 +62,7 @@ with Python, Dart, R, RcppCWB and jsonlite installed as in that workflow:
 
 ```sh
 dart pub get
-python3 tool/study12_cqp.py prepare study12-cqp-output
+python3 tool/study12_cqp.py prepare study12-cqp-output --full
 dart run tool/study12_cqp_observations.dart study12-cqp-output
 Rscript tool/study12_cqp_reference.R study12-cqp-output
 python3 tool/study12_cqp.py compare study12-cqp-output

@@ -18,10 +18,10 @@ for (corpus in inputs$corpora) {
   cwb_encode(
     corpus = name, registry = registry, data_dir = data,
     vrt_dir = file.path(out, paste0(corpus$language, "-vrt")),
-    p_attributes = c("word", "pos", "morph"),
+    p_attributes = c("word", "pos", "morph", "udcase"),
     s_attributes = list(s = character()), encoding = "utf8", xml = TRUE
   )
-  for (attribute in c("word", "pos", "morph")) {
+  for (attribute in c("word", "pos", "morph", "udcase")) {
     cwb_makeall(name, p_attribute = attribute, registry = registry)
   }
 }
@@ -33,8 +33,8 @@ for (corpus in inputs$corpora) {
   positions <- seq.int(0L, n - 1L)
   stopifnot(cl_attribute_size(name, "word", "p", registry) == n,
             cl_attribute_size(name, "s", "s", registry) == length(corpus$refs))
-  for (attribute in c("word", "pos", "morph")) {
-    expected <- switch(attribute, word = corpus$forms, pos = corpus$pos, morph = corpus$morph)
+  for (attribute in c("word", "pos", "morph", "udcase")) {
+    expected <- switch(attribute, word = corpus$forms, pos = corpus$pos, morph = corpus$morph, udcase = corpus$udcase)
     encoded <- cl_cpos2str(name, attribute, registry = registry, cpos = positions)
     stopifnot(identical(enc2utf8(encoded), enc2utf8(unlist(expected))))
   }
