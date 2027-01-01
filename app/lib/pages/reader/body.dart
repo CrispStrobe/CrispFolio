@@ -1911,11 +1911,12 @@ class _ReaderState extends State<_Reader> {
             ),
           ],
           if (_info.references == 'bible' && _pack.passageCount > 0)
-            for (final ref in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
+            for (final ref
+                in athanasiusLinks[_pack.refs[controller.current.value]] ?? const <String>[])
               (
                 Icons.history_edu,
                 'Athanasius · ${ref.startsWith('xi.') ? 'On Luke 10:22' : 'Defence of Dionysius'}'
-                '\nNPNF II.4 · $ref',
+                    '\nNPNF II.4 · $ref',
                 () => unawaited(openReader(context, 'church.npnf2-04', ref: ref)),
               ),
           if (_info.id == 'church.npnf2-14')
