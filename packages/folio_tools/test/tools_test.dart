@@ -3224,6 +3224,18 @@ void main() {
     expect(shelfCmd.show(shelfTsv), startsWith('canonical_key\tkind\trepository\t'));
     expect(shelfCmd.show(shelfTsv), contains('ms:suleymaniye:ayasofya:2457'));
     expect(shelfCmd.show(shelfTsv), contains('ms:cul:ts:ar. 43.1'));
+    expect((shelfTsv['summary']! as Map)['reconciledMultiAuthorityWitnesses'], 1);
+    final shelfMd = await shelfCmd.run(lib, {
+      'references':
+          'DARE|Istanbul, Süleymaniye, Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||13th c.\n'
+          'OpenITI|Ayasofya 2457|work:ibn-rushd/tahafut-al-tahafut||1289\n'
+          'FGP|CUL T-S Ar. 43.1|work:maimonides/guide-of-the-perplexed||12th c.',
+      'conflicts_only': 'yes',
+      'format': 'markdown',
+    });
+    expect(shelfCmd.show(shelfMd), contains('# Shelfmark Reconciliation Report'));
+    expect(shelfCmd.show(shelfMd), contains('ms:suleymaniye:ayasofya:2457'));
+    expect(shelfCmd.show(shelfMd), isNot(contains('ms:cul:ts:ar. 43.1')));
 
     // SCH-07: folio diplomatic --rules=medieval --summary=yes expands scholastic contractions.
     final msPack = open(importPlain('ꝙ ē tñ', info('ms-la', 'la', 'numbers')));

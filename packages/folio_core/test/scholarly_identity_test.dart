@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(68));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(100));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(80));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(115));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -187,6 +187,12 @@ void main() {
       expect(lookupScholarlyAuthor('Nikolaus von Kues')?.id, 'author:nicholas-of-cusa');
       expect(lookupScholarlyAuthor('नागार्जुन')?.id, 'author:nagarjuna');
       expect(lookupScholarlyAuthor('धर्मकीर्ति')?.id, 'author:dharmakirti');
+      expect(lookupScholarlyAuthor('الإسكندر الأفروديسي')?.id, 'author:alexander-of-aphrodisias');
+      expect(lookupScholarlyAuthor('يحيى النحوي')?.id, 'author:john-philoponus');
+      expect(lookupScholarlyAuthor('Σέξτος Ἐμπειρικός')?.id, 'author:sextus-empiricus');
+      expect(lookupScholarlyAuthor('فخر الدين الرازي')?.id, 'author:fakhr-al-din-al-razi');
+      expect(lookupScholarlyAuthor('نصیرالدین طوسی')?.id, 'author:nasir-al-din-al-tusi');
+      expect(lookupScholarlyAuthor('दिङ्नाग')?.id, 'author:dignaga');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -194,11 +200,15 @@ void main() {
       expect(lookupScholarlyWork('אור השם')?.id, 'work:hasdai-crescas/or-hashem');
       expect(lookupScholarlyWork('מקור חיים')?.id, 'work:solomon-ibn-gabirol/fons-vitae');
       expect(lookupScholarlyWork('מלות ההגיון')?.id, 'work:maimonides/millot-ha-higgayon');
+      expect(lookupScholarlyWork('שמונה פרקים')?.id, 'work:maimonides/eight-chapters');
       expect(lookupScholarlyWork('كتاب الشعر')?.id, 'work:aristotle/poetics');
       expect(
         lookupScholarlyWork('الكون والفساد')?.id,
         'work:aristotle/de-generatione-et-corruptione',
       );
+      expect(lookupScholarlyWork('تهذيب الأخلاق')?.id, 'work:miskawayh/tahdhib-al-akhlaq');
+      expect(lookupScholarlyWork('اخلاق ناصری')?.id, 'work:nasir-al-din-al-tusi/akhlaq-i-nasiri');
+      expect(lookupScholarlyWork('प्रमाणसमुच्चय')?.id, 'work:dignaga/pramanasamuccaya');
       expect(lookupScholarlyWork('मूलमध्यमककारिका')?.id, 'work:nagarjuna/mulamadhyamakakarika');
       expect(
         lookupScholarlyWork('Critique of Pure Reason')?.id,

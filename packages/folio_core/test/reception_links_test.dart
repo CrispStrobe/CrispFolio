@@ -312,20 +312,31 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(80));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(90));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
           'rec-patanjali-yogasutra-al-biruni',
           'rec-galen-natural-faculties-hunayn-arabic',
           'rec-hume-treatise-kant-krv',
+          'rec-aristotle-da-alexander-da',
+          'rec-philoponus-sina-shifa-physics',
+          'rec-miskawayh-tusi-akhlaq',
+          'rec-dignaga-dharmakirti-pv',
+          'rec-ashari-luma-rushd-kashf',
         ]),
       );
+      expect(
+        resolveLocusWorkId('Alexander of Aphrodisias, De anima 82'),
+        'work:alexander-of-aphrodisias/de-anima',
+      );
+      expect(resolveLocusWorkId('Dignāga, Pramāṇasamuccaya I.3'), 'work:dignaga/pramanasamuccaya');
+      expect(resolveLocusWorkId('Maimonides, Eight Chapters 4'), 'work:maimonides/eight-chapters');
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(265));
+      expect(resolvedConcepts, greaterThanOrEqualTo(285));
     },
   );
 }

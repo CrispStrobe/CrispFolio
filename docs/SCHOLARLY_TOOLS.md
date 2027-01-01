@@ -8,7 +8,7 @@ Every tool keeps automatically detected candidates strictly separate from human-
 
 ## 1. Philosophical Terminology Registry (`folio terms`)
 
-CrispFolio includes a built-in **280-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
+CrispFolio includes a built-in **300-concept philosophical terminology registry** covering **11 languages and scripts**: Classical Arabic (`ar`), Judaeo-Arabic in Hebrew script (`jrb`/`ar-Hebr`), Hebrew (`he`), Ancient Greek (`grc`), Latin (`la`), Classical Persian (`fa`), Classical Syriac (`syc`), Sanskrit (`sa`), English (`en`), German (`de`), and French (`fr`).
 
 You can search in any native script or scholarly transliteration (DIN 31635, IJMES, IAST, or plain ASCII), merge your own custom TSV/JSON glossaries, profile single works or multilingual subcorpora, track conceptual progression across a treatise, rank cross-language editions by conceptual similarity, export co-occurrence networks, audit translation consistency, and drill vocabulary with flashcards.
 
@@ -78,7 +78,7 @@ folio terms --glossary=@my_glossary.tsv --text=my-edition --format=tsv
 
 ## 2. Canonical Author & Work Identity (`folio identity`, `folio arabic-names`, `folio dossier`)
 
-CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **72 canonical authors and 105 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
+CrispFolio assigns stable four-level identifiers (`author:<slug>` → `work:<author>/<work>` → `translation:…` → `edition`) across **80 canonical authors and 115 canonical works** in 12 languages/scripts while refusing to auto-merge ambiguous bare short names (such as `Gregory`, `John`, `Dionysius`, `Ibn Ezra`, or `Ibn Tibbon`).
 
 ### Resolving authors and works (`folio identity` / MCP `scholarly_identity`)
 
@@ -156,7 +156,7 @@ folio dependence --query="substantia,forma" --text=aquinas-st --source=aristotle
 
 ## 4. Translation & Reception Graph (`folio reception`)
 
-Explore **80 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, and save related installed editions as a reusable search scope.
+Explore **90 reviewed, citable translation, commentary, gloss, abridgement, refutation, and reception links** anchored to canonical work IDs, trace multi-hop transmission chains, map how philosophical concepts shift across every language hop, and save related installed editions as a reusable search scope.
 
 ### In the Reader App
 Open **Authors** or a work’s **Dossier** to view incoming and outgoing reception links and clickable **Terminology across this chain** concept chips.
@@ -216,12 +216,13 @@ folio attested arist-met 1028a --dictionary=lsj
 ## 6. Manuscript Shelfmarks & Diplomatic Sync (`folio shelfmarks`, `folio diplomatic`, `folio expand`, `folio screen`)
 
 ### Reconcile manuscript shelfmarks & early-print bibliographies (`folio shelfmarks` / MCP `reconcile_shelfmarks`)
-Normalizes repository, fonds, and shelfmark strings across European, Islamic, Oriental, and Judaica collections (BSB, BnF, ÖNB, BAV, BL, Bodleian, Cambridge/Geniza `CUL T-S`, Leiden, Süleymaniye, Escorial, NLI, JTS, NLR/Firkovich, RSL/Günzburg, etc.) and print bibliographies (`GW`, `ISTC`, `VD16`–`18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), reporting matches and explicit metadata conflicts side by side.
+Normalizes repository, fonds, and shelfmark strings across European, Islamic, Oriental, and Judaica collections (BSB, BnF, ÖNB, BAV, BL, Bodleian, Cambridge/Geniza `CUL T-S`, Leiden, Süleymaniye, Escorial, NLI, JTS, NLR/Firkovich, RSL/Günzburg, etc.) and print bibliographies (`GW`, `ISTC`, `VD16`–`18`, `USTC`, `ESTC`, `STC`, `Wing`, `CSEL`, `CCSL`, `CCCM`, `MGH`, `PL`, `PG`, `Hain`), reporting aggregate match counts alongside explicit metadata conflicts.
 
 ```sh
 # Normalize one reference per line, or pipe-separated catalogue rows:
 # authority|reference|workId|author|folioRange|date
 folio shelfmarks --references=@witnesses.tsv --format=tsv > reconciled.tsv
+folio shelfmarks --references=@witnesses.tsv --conflicts_only=yes --format=markdown > conflicts.md
 ```
 
 ### Diplomatic transcription QA, expansion & page sync (`folio screen`, `folio expand`, `folio diplomatic`)

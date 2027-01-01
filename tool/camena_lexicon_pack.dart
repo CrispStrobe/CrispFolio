@@ -61,7 +61,9 @@ void main(List<String> args) {
 
     final imported = importTeiDictionary(utf8.decode(xmlBytes), info);
     if (imported.warnings.isNotEmpty) {
-      stderr.writeln('$id warnings (${imported.warnings.length}): ${imported.warnings.entries.take(5).toList()}');
+      stderr.writeln(
+        '$id warnings (${imported.warnings.length}): ${imported.warnings.entries.take(5).toList()}',
+      );
     }
     final rawPack = imported.pack.build();
     final pack = Pack.open(rawPack);
@@ -98,7 +100,7 @@ void main(List<String> args) {
     });
   }
 
-  File('${outputDir.path}/packs_summary.json').writeAsStringSync(
-    '${const JsonEncoder.withIndent('  ').convert(results)}\n',
-  );
+  File(
+    '${outputDir.path}/packs_summary.json',
+  ).writeAsStringSync('${const JsonEncoder.withIndent('  ').convert(results)}\n');
 }

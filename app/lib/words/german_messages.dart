@@ -1277,6 +1277,7 @@ const germanMessages = {
   'LLM response did not contain a JSON object':
       'Die Antwort des Sprachmodells enthielt kein JSON-Objekt',
   'Expected JSON object from LLM': 'JSON-Objekt vom Sprachmodell erwartet',
+  'Expected JSON array': 'JSON-Liste erwartet',
 };
 
 /// The terms of grammar that `folio_core` puts together, in German.
