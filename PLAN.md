@@ -169,6 +169,12 @@ All `DH-33`–`DH-44` and Wave 13 (`DH-52`–`DH-54`: PCA/K-Means/Ward clusterin
 
 Follow a result from a statistical pattern to the underlying passages, a reviewable scholarly judgment and a reproducible publication. Start with [Research recipes](docs/RESEARCH.md) and the [Latin walkthrough](docs/research/study.json). The Reader, `folio research`, Workbench Console (`folio shell` and `folio run`) and MCP already share the recipe engine. Extend this path alongside DH-52–54. Keep the Console focused on explicit corpus commands. Use R or Python for unrestricted modeling outside the app.
 
+#### Active Claims
+| Lane | Status | Scope / Owner | Target Files |
+|---|---|---|---|
+| **STUDY-04** | In progress | Diachronic corpus explorer (`diachronic.dart`, `folio diachronic` / MCP `corpus_diachronic`, `StatisticsPage` Diachronic Explorer card with clickable time bins, 95% document-level uncertainty, gap & undated disclosure, OLS/Pettitt change-points, period contrasts, CSV/SVG export) | `packages/folio_core/lib/src/diachronic.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/statistics_page.dart`, tests, user-facing `docs/` |
+| **STUDY-06** | In progress | Independent annotation, blinded review sets, conflict-preserving multi-reviewer adjudication, raw/Cohen's κ/Fleiss's κ/Krippendorff's α/span-IoU agreement & versioned gold-set export with held-out splits (`adjudication.dart`, `folio adjudicate` / MCP `adjudicate_annotations`, `ReusePage` Review & Adjudicate dialog) | `packages/folio_core/lib/src/adjudication.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/pages/reuse_page.dart`, tests, user-facing `docs/` |
+
 #### P0 — Evidence and reliability
 
 - [ ] **STUDY-01 · Publish a reproducible benchmark suite.** Begin with small, rights-cleared studies with independently specified expected results. Run the same checks from the GUI and CLI, show expected versus observed values and export machine-readable failures. Keep synthetic regression fixtures separate from accuracy claims.
