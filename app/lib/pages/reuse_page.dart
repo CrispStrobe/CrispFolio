@@ -37,6 +37,7 @@ class _ReusePageState extends State<ReusePage> {
   int _indexedShingles = 0;
   List<ReuseMatch> _matches = const [];
   List<ReuseCluster> _clusters = const [];
+  IntertextualGraph? _citationGraph;
   Map<String, PackInfo> _infoById = const {};
   final Set<String> _recorded = {};
 
@@ -62,6 +63,15 @@ class _ReusePageState extends State<ReusePage> {
   void _copyCsv(Shelf shelf) {
     unawaited(Clipboard.setData(ClipboardData(text: exportReuseCsv(_matches))));
     shelf.notices.say('Copied ${_matches.length} reuse matches as CSV');
+  }
+
+  void _copyCitationGraphMl(Shelf shelf) {
+    final graph = _citationGraph;
+    if (graph == null) return;
+    unawaited(Clipboard.setData(ClipboardData(text: graph.toGraphMl())));
+    shelf.notices.say(
+      'Copied citation network GraphML (${graph.nodes.length} nodes, ${graph.edges.length} edges)',
+    );
   }
 
   String get _baseLang => widget.pack.info.language.split('-').first;
@@ -98,6 +108,7 @@ class _ReusePageState extends State<ReusePage> {
       setState(() {
         _matches = const [];
         _clusters = const [];
+        _citationGraph = null;
         _indexedShingles = 0;
         _error = null;
       });
@@ -121,11 +132,13 @@ class _ReusePageState extends State<ReusePage> {
       final index = ReuseIndex.build(packs, recipe: recipe);
       final matches = index.scanAll();
       final clusters = clusterReuses(matches);
+      final graph = buildCitationGraph(packs, reuseMatches: matches);
       if (!mounted) return;
       setState(() {
         _indexedShingles = index.indexedShingles;
         _matches = matches;
         _clusters = clusters;
+        _citationGraph = graph;
       });
     } catch (e) {
       if (mounted) setState(() => _error = e);
@@ -160,6 +173,12 @@ class _ReusePageState extends State<ReusePage> {
       appBar: AppBar(
         title: const Text('Text reuse', overflow: TextOverflow.ellipsis),
         actions: [
+          if (_citationGraph != null && _citationGraph!.edges.isNotEmpty)
+            IconButton(
+              tooltip: 'Copy Citation GraphML',
+              icon: const Icon(Icons.hub_outlined),
+              onPressed: () => _copyCitationGraphMl(shelf),
+            ),
           if (_matches.isNotEmpty)
             IconButton(
               tooltip: 'Copy CSV',

@@ -248,4 +248,32 @@ void main() {
     final byPart = wordTrends([pack], ['deus'], byPart: true);
     expect(byPart.segmentLabels, isNotEmpty);
   });
+
+  test('corpusNgrams extracts contiguous and skip-gram lexical bundles with PMI (DH-25)', () {
+    final ng = corpusNgrams([pack], n: 2, minFreq: 2);
+    expect(ng.entries, isNotEmpty);
+    expect(ng.entries.first.count, greaterThanOrEqualTo(2));
+    expect(ng.toCsv(), contains('ngram,count,range,per_10k,pmi'));
+
+    // 1-skip bigram captures discontinuous pairs within a passage.
+    final skip = corpusNgrams([pack], n: 2, maxSkip: 1, contains: 'deus', minFreq: 1);
+    expect(skip.entries.any((e) => e.tokens.contains('deus')), isTrue);
+  });
+
+  test('burrowsDelta ranks stylistically closest authors and emits Newick (DH-26)', () {
+    final samples = {
+      'authA_1': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'in'],
+      'authA_2': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'de'],
+      'authB_1': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'autem', 'vero'],
+      'authB_2': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'enim', 'vero'],
+    };
+    final res = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.cosine);
+    expect(res.nearestFor('authA_1').first.sample, 'authA_2');
+    expect(res.nearestFor('authB_1').first.sample, 'authB_2');
+    expect(res.newick, endsWith(';'));
+    expect(res.toCsv(), contains('"authA_1"'));
+
+    final classic = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.classic);
+    expect(classic.nearestFor('authA_1').first.sample, 'authA_2');
+  });
 }
