@@ -746,67 +746,59 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
     if (start >= end) continue;
     final ref = dictionary.refs[p];
     final lemmaVal = (lemmas?.value(start) ?? '').trim();
-    final headword = lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim();
+    final headAnn = dictionary.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+    final headText = (headAnn?.data['text'] ?? '').trim();
+    final headword = headText.isNotEmpty
+        ? headText
+        : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
     final lemma = lemmaVal.isNotEmpty ? lemmaVal : ref;
+    final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
+    final reviewStatus = (headAnn?.data['review'] ?? '').trim().toLowerCase();
 
     if (rawQuery.isNotEmpty) {
       final matchesExact =
           compose(lemma.toLowerCase()) == composedLower ||
           compose(headword.toLowerCase()) == composedLower ||
+          (articleLabel.isNotEmpty && compose(articleLabel.toLowerCase()) == composedLower) ||
           compose(ref.toLowerCase()) == composedLower;
       final matchesFolded =
           foldedQuery.isNotEmpty &&
           (fold(lemma, lang) == foldedQuery ||
               fold(headword, lang) == foldedQuery ||
+              (articleLabel.isNotEmpty && fold(articleLabel, lang) == foldedQuery) ||
               fold(ref, lang) == foldedQuery ||
-              fold(lemma, lang).startsWith(foldedQuery));
+              fold(lemma, lang).startsWith(foldedQuery) ||
+              fold(headword, lang).startsWith(foldedQuery));
       if (!matchesExact && !matchesFolded) continue;
     }
 
-    final senses = <HistoricalDictionarySense>[];
-    var senseIdx = 0;
-    for (final a in dictionary.annotationsOf(p)) {
-      if (a.type != 'sense') continue;
-      senseIdx++;
-      final gloss = (a.data['gloss'] ?? '').trim();
-      final def = (a.data['definition'] ?? a.data['text'] ?? gloss).trim();
-      final domain = (a.data['domain'] ?? '').trim();
-      final citeRaw = (a.data['citation'] ?? a.data['citations'] ?? '').trim();
-      final citations = parseHistoricalDictionaryCitations(citeRaw, edition: edition);
-      final statusRaw = (a.data['status'] ?? '').trim().toLowerCase();
-      final status = switch (statusRaw) {
-        'reviewed' || 'verified' => DictionarySenseStatus.reviewed,
-        'candidate' || 'automatic' => DictionarySenseStatus.candidate,
-        _ => DictionarySenseStatus.editorial,
-      };
-      senses.add(
-        HistoricalDictionarySense(
-          id: (a.data['id'] ?? '$senseIdx').trim(),
-          definition: def.isNotEmpty ? def : dictionary.text(a.start, a.end).trim(),
-          gloss: gloss,
-          domain: domain,
-          citations: citations,
-          status: status,
-        ),
-      );
-    }
-
+    final senses = extractArticleSenses(
+      dictionary,
+      p,
+      edition: edition,
+      defaultCandidate: reviewStatus == 'needs_review',
+    );
     final articleText = dictionary.passageText(p).trim();
-    if (senses.isEmpty) {
-      final gloss = (glossLayer?.value(start) ?? '').trim();
-      final extractedCitations = extractInlineDictionaryCitations(articleText, edition: edition);
-      senses.add(
-        HistoricalDictionarySense(
-          id: '1',
-          definition: articleText,
-          gloss: gloss,
-          citations: extractedCitations,
-          status: extractedCitations.isEmpty
-              ? DictionarySenseStatus.editorial
-              : DictionarySenseStatus.candidate,
-        ),
-      );
-    }
+    final effectiveSenses = senses.isNotEmpty
+        ? senses
+        : [
+            () {
+              final gloss = (glossLayer?.value(start) ?? '').trim();
+              final extractedCitations = extractInlineDictionaryCitations(
+                articleText,
+                edition: edition,
+              );
+              return HistoricalDictionarySense(
+                id: '1',
+                definition: articleText,
+                gloss: gloss,
+                citations: extractedCitations,
+                status: (reviewStatus == 'needs_review' || extractedCitations.isNotEmpty)
+                    ? DictionarySenseStatus.candidate
+                    : DictionarySenseStatus.editorial,
+              );
+            }(),
+          ];
 
     results.add(
       HistoricalDictionaryEntry(
@@ -819,7 +811,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
         targetLanguage: registered?.targetLanguage ?? '',
         partOfSpeech: (posLayer?.value(start) ?? '').trim(),
         ref: ref,
-        senses: List<HistoricalDictionarySense>.unmodifiable(senses),
+        senses: List<HistoricalDictionarySense>.unmodifiable(effectiveSenses),
         attribution: attribution,
         licence: licence,
         sourceUrl: sourceUrl,
@@ -1063,4 +1055,296 @@ String exportResolvedCitationsTsv(List<HistoricalDictionaryCitation> citations) 
     );
   }
   return out.toString();
+}
+
+/// Extracts distinct structured senses for article [passage] in a lexicon
+/// [dictionary], reading explicit `sense` annotations first and falling back
+/// to `teiSense` definition lines for legacy TEI packs.
+List<HistoricalDictionarySense> extractArticleSenses(
+  Pack dictionary,
+  int passage, {
+  String edition = '',
+  bool defaultCandidate = false,
+}) {
+  final senses = <HistoricalDictionarySense>[];
+  var senseIdx = 0;
+  for (final a in dictionary.annotationsOf(passage)) {
+    if (a.type != 'sense') continue;
+    senseIdx++;
+    final gloss = (a.data['gloss'] ?? '').trim();
+    final def = (a.data['definition'] ?? a.data['text'] ?? gloss).trim();
+    final domain = (a.data['domain'] ?? a.data['label'] ?? '').trim();
+    final citeRaw = (a.data['citation'] ?? a.data['citations'] ?? '').trim();
+    final citations = parseHistoricalDictionaryCitations(citeRaw, edition: edition);
+    final statusRaw = (a.data['status'] ?? '').trim().toLowerCase();
+    final status = switch (statusRaw) {
+      'reviewed' || 'verified' => DictionarySenseStatus.reviewed,
+      'candidate' || 'automatic' || 'needs_review' => DictionarySenseStatus.candidate,
+      _ => defaultCandidate ? DictionarySenseStatus.candidate : DictionarySenseStatus.editorial,
+    };
+    senses.add(
+      HistoricalDictionarySense(
+        id: (a.data['id'] ?? '$senseIdx').trim(),
+        definition: def.isNotEmpty ? def : dictionary.text(a.start, a.end).trim(),
+        gloss: gloss,
+        domain: domain,
+        citations: citations,
+        status: status,
+      ),
+    );
+  }
+  if (senses.isNotEmpty) return senses;
+
+  // Fallback for legacy TEI packs that marked definition lines via `teiSense`.
+  final teiSense = dictionary.layer('teiSense');
+  final textLayer = dictionary.layer('text');
+  if (teiSense != null && textLayer != null) {
+    final start = dictionary.start(passage), end = dictionary.end(passage);
+    for (var t = start + 1; t < end; t++) {
+      if (teiSense.value(t) != '1') continue;
+      final line = textLayer.value(t).trim();
+      if (line.isEmpty) continue;
+      senseIdx++;
+      final cleaned = line.replaceFirst(RegExp(r'^(?:–\s*)?(?:\d+\.|[a-z]+\))\s+'), '').trim();
+      final gloss = cleaned.length <= 160
+          ? cleaned
+          : '${String.fromCharCodes(cleaned.runes.take(156))}…';
+      senses.add(
+        HistoricalDictionarySense(
+          id: '$senseIdx',
+          definition: line,
+          gloss: gloss,
+          citations: extractInlineDictionaryCitations(line, edition: edition),
+          status: defaultCandidate
+              ? DictionarySenseStatus.candidate
+              : DictionarySenseStatus.editorial,
+        ),
+      );
+    }
+  }
+  return senses;
+}
+
+/// One matched headword/lemma entry from [searchLexiconLemmas], preserving
+/// homograph labels, POS, root, review status, and distinct senses.
+class LexiconLemmaHit {
+  const LexiconLemmaHit({
+    required this.dictionaryId,
+    required this.passage,
+    required this.ref,
+    required this.headword,
+    required this.lemma,
+    required this.language,
+    required this.senses,
+    this.articleLabel = '',
+    this.partOfSpeech = '',
+    this.root = '',
+    this.gloss = '',
+    this.reviewStatus = '',
+    this.matchRank = 0,
+  });
+
+  final String dictionaryId;
+  final int passage;
+  final String ref;
+  final String headword;
+  final String lemma;
+  final String language;
+  final List<HistoricalDictionarySense> senses;
+  final String articleLabel;
+  final String partOfSpeech;
+  final String root;
+  final String gloss;
+  final String reviewStatus;
+  final int matchRank;
+
+  int get senseCount => senses.length;
+
+  Map<String, Object?> toJson() => {
+    'dictionary': dictionaryId,
+    'ref': ref,
+    'headword': headword,
+    'lemma': lemma,
+    'language': language,
+    if (articleLabel.isNotEmpty) 'articleLabel': articleLabel,
+    if (partOfSpeech.isNotEmpty) 'pos': partOfSpeech,
+    if (root.isNotEmpty) 'root': root,
+    if (gloss.isNotEmpty) 'gloss': gloss,
+    if (reviewStatus.isNotEmpty) 'reviewStatus': reviewStatus,
+    'senseCount': senseCount,
+    'senses': [for (final s in senses) s.toJson()],
+  };
+}
+
+/// Paginated result of [searchLexiconLemmas].
+class LexiconLemmaSearchPage {
+  const LexiconLemmaSearchPage({
+    required this.query,
+    required this.total,
+    required this.offset,
+    required this.hasMore,
+    required this.hits,
+  });
+
+  final String query;
+  final int total;
+  final int offset;
+  final bool hasMore;
+  final List<LexiconLemmaHit> hits;
+
+  Map<String, Object?> toJson() => {
+    'query': query,
+    'total': total,
+    'offset': offset,
+    'hasMore': hasMore,
+    'hits': [for (final h in hits) h.toJson()],
+  };
+}
+
+/// Searches headwords and lemmas in an installed lexicon [dictionary] with
+/// script/diacritic folding, optional `*` wildcards (e.g. `cre*`, `*log*`,
+/// `ܡܠܟ*`, `جام*`), optional [pos] filtering, and distinct sense extraction.
+LexiconLemmaSearchPage searchLexiconLemmas(
+  Pack dictionary,
+  String query, {
+  String? pos,
+  bool includeSubstring = true,
+  int offset = 0,
+  int limit = 50,
+}) {
+  final raw = query.trim();
+  if (dictionary.info.references != 'lexicon' || dictionary.passageCount == 0 || limit <= 0) {
+    return LexiconLemmaSearchPage(
+      query: raw,
+      total: 0,
+      offset: offset < 0 ? 0 : offset,
+      hasMore: false,
+      hits: const [],
+    );
+  }
+  final lang = dictionary.info.language;
+  final hasWildcard = raw.contains('*');
+  final folded = hasWildcard ? '' : fold(raw, lang);
+  final composedLower = compose(raw.toLowerCase());
+  final wildcardRe = hasWildcard ? _foldedWildcardPattern(raw, lang) : null;
+  final wantPos = pos?.trim().toLowerCase() ?? '';
+
+  final lemmas = dictionary.layer('lemma');
+  final posLayer = dictionary.layer('pos');
+  final rootLayer = dictionary.layer('root');
+  final glossLayer = dictionary.layer('gloss');
+  final textLayer = dictionary.layer('text')!;
+  final edition = dictionary.info.edition ?? dictionary.info.title;
+
+  final scored = <({int rank, int passage, String foldedHead, LexiconLemmaHit hit})>[];
+  for (var p = 0; p < dictionary.passageCount; p++) {
+    final start = dictionary.start(p), end = dictionary.end(p);
+    if (start >= end) continue;
+    final entryPos = (posLayer?.value(start) ?? '').trim();
+    if (wantPos.isNotEmpty && !entryPos.toLowerCase().contains(wantPos)) continue;
+
+    final headAnn = dictionary.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+    final lemmaVal = (lemmas?.value(start) ?? '').trim();
+    final headText = (headAnn?.data['text'] ?? '').trim();
+    final headword = headText.isNotEmpty
+        ? headText
+        : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
+    final lemma = lemmaVal.isNotEmpty ? lemmaVal : dictionary.refs[p];
+    final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
+
+    final foldedHead = fold(headword, lang);
+    final foldedLemma = fold(lemma, lang);
+    final foldedLabel = articleLabel.isEmpty ? '' : fold(articleLabel, lang);
+
+    int? rank;
+    if (raw.isEmpty) {
+      rank = 2;
+    } else if (wildcardRe != null) {
+      if (wildcardRe.hasMatch(foldedLemma) ||
+          wildcardRe.hasMatch(foldedHead) ||
+          (foldedLabel.isNotEmpty && wildcardRe.hasMatch(foldedLabel))) {
+        rank = 1;
+      }
+    } else {
+      if (compose(lemma.toLowerCase()) == composedLower ||
+          compose(headword.toLowerCase()) == composedLower ||
+          (articleLabel.isNotEmpty && compose(articleLabel.toLowerCase()) == composedLower)) {
+        rank = 0;
+      } else if (folded.isNotEmpty &&
+          (foldedLemma == folded || foldedHead == folded || foldedLabel == folded)) {
+        rank = 1;
+      } else if (folded.isNotEmpty &&
+          (foldedLemma.startsWith(folded) ||
+              foldedHead.startsWith(folded) ||
+              foldedLabel.startsWith(folded))) {
+        rank = 2;
+      } else if (includeSubstring &&
+          folded.length >= 2 &&
+          (foldedLemma.contains(folded) ||
+              foldedHead.contains(folded) ||
+              foldedLabel.contains(folded))) {
+        rank = 3;
+      }
+    }
+    if (rank == null) continue;
+
+    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final senses = extractArticleSenses(
+      dictionary,
+      p,
+      edition: edition,
+      defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+    );
+    final gloss = (glossLayer?.value(start) ?? '').trim().isNotEmpty
+        ? glossLayer!.value(start).trim()
+        : (senses.isNotEmpty
+              ? (senses.first.gloss.isNotEmpty ? senses.first.gloss : senses.first.definition)
+              : '');
+
+    scored.add((
+      rank: rank,
+      passage: p,
+      foldedHead: foldedLemma.isNotEmpty ? foldedLemma : foldedHead,
+      hit: LexiconLemmaHit(
+        dictionaryId: dictionary.info.id,
+        passage: p,
+        ref: dictionary.refs[p],
+        headword: headword,
+        lemma: lemma,
+        language: lang,
+        articleLabel: articleLabel,
+        partOfSpeech: entryPos,
+        root: (rootLayer?.value(start) ?? '').trim(),
+        gloss: gloss,
+        reviewStatus: reviewStatus,
+        senses: List<HistoricalDictionarySense>.unmodifiable(senses),
+        matchRank: rank,
+      ),
+    ));
+  }
+
+  scored.sort((a, b) {
+    if (a.rank != b.rank) return a.rank.compareTo(b.rank);
+    final byLen = a.foldedHead.length.compareTo(b.foldedHead.length);
+    if (byLen != 0) return byLen;
+    final byAlpha = a.foldedHead.compareTo(b.foldedHead);
+    return byAlpha != 0 ? byAlpha : a.passage.compareTo(b.passage);
+  });
+
+  final safeOffset = offset < 0 ? 0 : offset;
+  final pageHits = [for (final s in scored.skip(safeOffset).take(limit)) s.hit];
+  return LexiconLemmaSearchPage(
+    query: raw,
+    total: scored.length,
+    offset: safeOffset,
+    hasMore: safeOffset + pageHits.length < scored.length,
+    hits: List<LexiconLemmaHit>.unmodifiable(pageHits),
+  );
+}
+
+RegExp? _foldedWildcardPattern(String query, String language) {
+  final parts = query.split('*').map((p) => fold(p, language)).toList();
+  if (parts.every((p) => p.isEmpty)) return RegExp(r'^.*$');
+  final body = parts.map(RegExp.escape).join('.*');
+  return RegExp('^$body\$');
 }

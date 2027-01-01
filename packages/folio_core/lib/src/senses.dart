@@ -59,7 +59,8 @@ List<NamedWord> namedBy(Pack pack, int token) {
 
 /// Whether [pack] is a dictionary that lists where a word has which meaning.
 bool listsPlaces(Pack pack) =>
-    pack.info.references == 'lexicon' && pack.annotations.any((a) => a.type == 'sense');
+    pack.info.references == 'lexicon' &&
+    pack.annotations.any((a) => a.type == 'sense' && (a.data['places']?.isNotEmpty ?? false));
 
 /// The meaning of each word of a biblical [text] at its place, and its
 /// semantic domain, from a [dictionary] that [listsPlaces]. Words without one

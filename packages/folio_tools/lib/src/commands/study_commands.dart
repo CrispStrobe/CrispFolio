@@ -250,23 +250,42 @@ final List<Command> _studyCommands = [
   Command(
     'define',
     'look_up_lexicon',
-    'Looks up a headword, Latin inflection or Strong number (G3056, H430) in installed dictionaries.',
+    'Looks up a headword, wildcard pattern (e.g. cre*, ܡܠܟ*), Latin inflection or Strong number (G3056, H430) in installed dictionaries, distinguishing senses and homographs.',
     const [
-      Param('word', 'Headword or Strong number', required: true),
+      Param('word', 'Headword, wildcard pattern (*), or Strong number', required: true),
       Param('fallbacks', 'Other headwords, one per line, tried in order in each dictionary'),
       Param('dictionary', 'Only this dictionary'),
-      Param('language', 'Only dictionaries of this language, such as la or grc'),
+      Param('language', 'Only dictionaries of this language, such as la, grc, syc, fa, ar'),
       Param('places', 'Also list the places that the articles cite: yes or no', fallback: 'no'),
     ],
     _define,
     (r) => [
       for (final e in _list(r, 'entries'))
-        '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']} (${e['dictionary']}, ${e['ref']})${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
+        '${e['possibleMatch'] == true ? 'Possible match: ' : ''}${e['headword']}${e['articleLabel'] != null && e['articleLabel'] != e['headword'] ? ' [${e['articleLabel']}]' : ''} (${e['dictionary']}, ${e['ref']})${e['reviewStatus'] == null ? '' : ' [${e['reviewStatus']}]'}${e['gloss'] == null ? '' : ': ${e['gloss']}'}\n'
             '${e['text']}\n'
             '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
             '[${e['licence']}] ${e['attribution']}\n',
       if (_list(r, 'entries').isEmpty) 'Not found',
     ].join('\n').trimRight(),
+  ),
+  Command(
+    'lexicon-search',
+    'search_lexicon_lemmas',
+    'Searches headwords and lemmata across installed lexica (exact, script-folded, prefix, substring, or * wildcard) with POS filter and distinct senses.',
+    const [
+      Param('query', 'Lemma query or wildcard pattern (e.g. cre*, ܡܠܟ*, جام*)', required: true),
+      Param('dictionary', 'Only this dictionary'),
+      Param('language', 'Only dictionaries of this language (e.g. la, grc, syc, fa, ar)'),
+      Param('pos', 'Optional part-of-speech filter (e.g. verb, noun, adj)'),
+      Param('offset', 'Skip this many hits', type: 'integer', fallback: 0),
+      Param('limit', 'Maximum hits (1..500)', type: 'integer', fallback: 50),
+    ],
+    _lexiconSearch,
+    (r) => [
+      for (final h in _list(r, 'hits'))
+        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
+      if (_list(r, 'hits').isEmpty) 'No matching lemmata',
+    ].join('\n'),
   ),
   Command(
     'compact-define',

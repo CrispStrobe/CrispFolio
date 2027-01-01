@@ -642,6 +642,51 @@ $r | select tier,score,aligned_tokens | csv
         final rRes = await rReq.close();
         expect(rRes.statusCode, 200);
         expect(await rRes.transform(utf8.decoder).join(), contains(bridge.baseUrl));
+
+        // Security: DNS-rebinding non-loopback Host header -> 403
+        final rebindReq = await client.getUrl(Uri.parse('${bridge.baseUrl}/texts'));
+        rebindReq.headers.set(HttpHeaders.hostHeader, 'evil.example:${bridge.port}');
+        rebindReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final rebindRes = await rebindReq.close();
+        expect(rebindRes.statusCode, 403);
+        await rebindRes.drain<void>();
+
+        // Security: cross-origin / cross-site browser requests -> 403
+        final corsReq = await client.getUrl(Uri.parse('${bridge.baseUrl}/texts'));
+        corsReq.headers.set('Origin', 'https://evil.example');
+        corsReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final corsRes = await corsReq.close();
+        expect(corsRes.statusCode, 403);
+        await corsRes.drain<void>();
+
+        final fetchReq = await client.getUrl(Uri.parse('${bridge.baseUrl}/texts'));
+        fetchReq.headers.set('Sec-Fetch-Site', 'cross-site');
+        fetchReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final fetchRes = await fetchReq.close();
+        expect(fetchRes.statusCode, 403);
+        await fetchRes.drain<void>();
+
+        // Security: read-only GET /reuse rejects promote=yes mutation -> 403
+        final promoteReq = await client.getUrl(
+          Uri.parse('${bridge.baseUrl}/reuse?text=aug,aquinas&promote=yes'),
+        );
+        promoteReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final promoteRes = await promoteReq.close();
+        expect(promoteRes.statusCode, 403);
+        await promoteRes.drain<void>();
+
+        // Read-only GET /reuse without promote succeeds -> 200
+        final reuseGetReq = await client.getUrl(
+          Uri.parse(
+            '${bridge.baseUrl}/reuse?text=aug,aquinas&mode=verbatim&feature=spelling&min_tokens=4',
+          ),
+        );
+        reuseGetReq.headers.set('Authorization', 'Bearer secret-wave10');
+        final reuseGetRes = await reuseGetReq.close();
+        expect(reuseGetRes.statusCode, 200);
+        final reuseGetJson =
+            jsonDecode(await reuseGetRes.transform(utf8.decoder).join()) as Map<String, Object?>;
+        expect(reuseGetJson['matches'], isA<List<Object?>>());
       } finally {
         client.close(force: true);
         await bridge.close(force: true);

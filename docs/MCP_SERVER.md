@@ -1,0 +1,253 @@
+# Model Context Protocol (MCP) Server Guide
+
+CrispFolio includes a local **Model Context Protocol (MCP)** server (`folio mcp`) that connects your installed editions, dictionaries, apparatus witnesses, and annotated corpus graphs directly to AI assistants—such as Claude Desktop, Cursor, or VS Code—over standard input/output (stdio).
+
+Instead of guessing from memory or uploading entire books, an assistant inspects exact schemas, runs structural queries and aggregations locally on your machine, and quotes only verified passages with edition and licence citations.
+
+---
+
+## Contents
+
+1. [Quick Setup](#1-quick-setup)
+2. [Privacy, Rights & Safety Guarantees](#2-privacy-rights--safety-guarantees)
+3. [Recommended AI Research Workflow](#3-recommended-ai-research-workflow)
+4. [Corpus Graph Tools Reference](#4-corpus-graph-tools-reference)
+5. [MCP Resources & URI Templates](#5-mcp-resources--uri-templates)
+6. [MCP Prompts](#6-mcp-prompts)
+7. [Other Tool Families](#7-other-tool-families)
+8. [Protocol Details & Troubleshooting](#8-protocol-details--troubleshooting)
+
+---
+
+## 1. Quick Setup
+
+### Step 1: Build the `folio` CLI binary
+
+```sh
+dart pub get
+dart compile exe packages/folio_tools/bin/folio.dart -o /usr/local/bin/folio
+```
+
+Install a few editions or import your own `.tf` / TEI / CoNLL-U corpora first:
+
+```sh
+folio get sblgnt lsj wlc bdb
+# Or import a Text-Fabric corpus:
+folio import path/to/N1904/tf/1.0.0 --id=n1904 --language=grc --licence=CC-BY-4.0
+```
+
+### Step 2: Register CrispFolio in your MCP client
+
+Add CrispFolio to your MCP client configuration (for example Claude Desktop's `claude_desktop_config.json`, Cursor's `.cursor/mcp.json`, or VS Code's MCP settings):
+
+```json
+{
+  "mcpServers": {
+    "crispfolio": {
+      "command": "/usr/local/bin/folio",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+> **Library location:** `folio mcp` reads the same local library directory as the `folio` CLI (including any attached `.folio-layer` overlays and services configured via `folio services`). On desktop platforms, `.folio` and `.folio-layer` files are opened read-only via POSIX `mmap` for low memory overhead.
+
+---
+
+## 2. Privacy, Rights & Safety Guarantees
+
+CrispFolio's MCP server is designed for scholarly accountability:
+
+- **Local execution:** All text indexing, structural `GraphQuery` evaluation, aggregations, and dictionary lookups run locally on your machine.
+- **Edition & licence provenance on every response:** Every tool response includes a `source` object (`id`, `title`, `licence`, `attribution`, `source`) plus an `overlays` array whenever stand-off `.folio-layer` annotations contributed to the result.
+- **No secret leakage:** An assistant may invoke translation or documentation services you explicitly configured with `folio services`, but it can never read your API keys, view raw local filesystem paths in scope metadata, or add external endpoints.
+- **Private history off by default:** Local search history is excluded from MCP responses unless explicitly opted in on `McpServer(allowPrivateHistory: true)`.
+- **Store-mode licence gating:** When built or run in store-safe mode (`FOLIO_STORE_BUILD=true` or `McpServer(forStore: true)`), non-store-safe editions and stand-off overlays are automatically filtered out of tools and `resources/*`.
+- **No-AI-use source guards:** Editions whose rights prohibit generative-AI processing (such as SuttaCentral/Bilara editions) automatically reject `document_corpus` calls with a remote LLM service while continuing to support offline deterministic tools.
+
+---
+
+## 3. Recommended AI Research Workflow
+
+When you ask an AI assistant a research question about an unfamiliar annotated corpus, the server's built-in instructions and prompts guide it through four verifiable steps:
+
+1. **Discover installed texts:** Call `list_texts` (or inspect `resources/list`).
+2. **Inspect the schema first:** Call `describe_corpus` (or read `folio://corpus/{id}/docs`) and `feature_values` to verify exact node types, overlapping hierarchies, edge names, and tag spellings—never guess tag names.
+3. **Count and aggregate accurately:** Call `search_graph` with `count_only: "yes"` or `aggregate_graph` for exact corpus-wide totals and 2D cross-tabulations—never extrapolate counts from a truncated sample page.
+4. **Quote with provenance:** Fetch paginated matches (`search_graph`), inspect specific nodes (`inspect_node`, `traverse_graph`), or read full passages (`read_passage`), citing the exact edition ID, reference, and licence (plus any overlay licences).
+
+---
+
+## 4. Corpus Graph Tools Reference
+
+All nine Corpus Graph tools automatically load any attached `.folio-layer` overlays for the requested edition. See the [Corpus Graph Guide](CORPUS_GRAPH.md#3-graphquery-language-reference) for the complete `GraphQuery` template syntax.
+
+### `describe_corpus`
+Returns an offline schema profile of an installed edition: node types with slot statistics, empirical hierarchy overlap matrix (`nests`, `nested_in`, `identical`, `mutually_nested`, `overlaps_crossing`, `disjoint`), feature/edge summaries, attested sample nodes, and execution-verified query recipes.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `top` | integer | no | `10` | Most frequent values per feature (1–100) |
+| `samples` | integer | no | `3` | Attested sample nodes per node type (0–20) |
+| `format` | string | no | `"json"` | `"json"` or `"markdown"` |
+
+### `list_features`
+Lists every token layer, node feature, and directed edge feature with value type (`str` / `int`), coverage count, cardinality, and description.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `kind` | string | no | `"all"` | Filter: `"all"`, `"token"`, `"node"`, or `"edge"` |
+
+### `feature_values`
+Returns the exact value frequency distribution and known scholarly tagset glosses (UD, ETCBC/BHSA, MACULA/Robinson, CAMeL/Quranic, Strong's) for one feature.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `feature` | string | yes | — | Feature name (from `list_features`) |
+| `type` | string | no | *(all)* | Optional node-type filter (e.g. `"clause"`, `"word"`) |
+| `limit` | integer | no | `30` | Maximum values to return (1–500) |
+
+### `search_graph`
+Executes a structural `GraphQuery` template across overlapping hierarchies, discontinuous spans, directed edges, and quantifiers (`/without/`, `/with/`, `/or/`). Supports single editions, comma-separated IDs, `"all"`, and named search scopes (`"scope:<name|facet-expr>"`).
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Edition ID, comma-separated IDs, `"all"`, or `"scope:<name\|facet-expr>"` |
+| `query` | string | yes | — | `GraphQuery` template string |
+| `count_only` | string | no | `"no"` | `"yes"` to return exact hit counts without listing matches |
+| `offset` | integer | no | `0` | Matches to skip for pagination |
+| `limit` | integer | no | `25` | Maximum matches per edition (1–500) |
+| `format` | string | no | `"text"` | `"text"`, `"tsv"`, or `"json"` |
+
+**Example JSON-RPC tool call:**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 7,
+  "method": "tools/call",
+  "params": {
+    "name": "search_graph",
+    "arguments": {
+      "text": "n1904",
+      "query": "v:verse\nc:clause discontinuous=true\n  w:word sp=verb tense=aorist\nc <> v",
+      "count_only": "no",
+      "limit": 10
+    }
+  }
+}
+```
+
+### `inspect_node`
+Returns full details for a single zero-based node ID: type, passage reference, slot span, discontinuity flag, surface text, all features, incoming and outgoing edges, and enclosing (`levUp`) / embedded (`levDown`) contexts.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `node` | integer | yes | — | Zero-based node ID |
+| `context` | string | no | `"yes"` | `"yes"` to include `levUp` and `levDown` node summaries |
+
+### `traverse_graph`
+Walks topological neighborhoods or named edges from a starting node.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `node` | integer | yes | — | Zero-based starting node ID |
+| `relation` | string | yes | `"levUp"`, `"levDown"`, `"overlapping"`, `"crossing"`, or any edge feature name |
+| `direction` | string | no | `"out"` | `"out"` or `"in"` (applies to edge features) |
+| `type` | string | no | *(all)* | Optional target node-type filter |
+| `limit` | integer | no | `50` | Maximum related nodes to return (1–500) |
+
+### `aggregate_graph`
+Computes exact 1D frequency tables or 2D cross-tabulation matrices over `GraphQuery` matches without transferring every match over the wire.
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `query` | string | yes | — | `GraphQuery` template string |
+| `group_by` | string | yes | — | Feature name, `"@ref"`, `"@section"`, or `"@type"` |
+| `cross_by` | string | no | *(1D)* | Optional second feature for a 2D contingency matrix |
+| `node_index` | integer | no | `0` | Zero-based query atom index for `group_by` |
+| `cross_node_index` | integer | no | `node_index` | Zero-based query atom index for `cross_by` |
+| `format` | string | no | `"text"` | `"text"`, `"tsv"`, `"csv"`, or `"json"` |
+
+### `document_corpus`
+Generates structured offline or opt-in LLM-enriched corpus documentation (with execution-verified recipes and explicit `ai-generated / unreviewed` tagging for AI prose).
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `service` | string | no | *(offline)* | Configured `folio services` name for opt-in LLM explanations |
+| `format` | string | no | `"markdown"` | `"markdown"` or `"json"` |
+
+### `list_graph_overlays`
+Lists stand-off `.folio-layer` overlays attached to an edition with their separate licences and anchor metadata, or detaches one by ID. *(Marked as a state-changing tool: `readOnlyHint: false`.)*
+
+| Argument | Type | Required | Default | Description |
+| --- | --- | --- | --- | --- |
+| `text` | string | yes | — | Installed edition ID |
+| `remove` | string | no | — | Optional overlay ID to detach (leaves base edition unchanged) |
+
+---
+
+## 5. MCP Resources & URI Templates
+
+MCP clients that support **Resources** can read corpus schemas, documentation, and feature distributions directly via `resources/list`, `resources/templates/list`, and `resources/read`:
+
+| URI Template | MIME Type | Contents |
+| --- | --- | --- |
+| `folio://corpus/{id}/schema` | `application/json` | Measured `CorpusProfile` JSON (node types, overlap matrix, feature/edge inventories, verified recipes, and overlay provenance) |
+| `folio://corpus/{id}/docs` | `text/markdown` | Offline structured Markdown guide and verified `GraphQuery` recipes |
+| `folio://corpus/{id}/features/{feature}` | `application/json` | Exact frequency distribution and tagset glosses for one feature (including overlay features) |
+
+**Example `resources/read` request:**
+
+```json
+{
+  "jsonrpc": "2.0",
+  "id": 12,
+  "method": "resources/read",
+  "params": { "uri": "folio://corpus/n1904/features/tense" }
+}
+```
+
+---
+
+## 6. MCP Prompts
+
+The server exposes reusable workflow templates via `prompts/list` and `prompts/get`:
+
+| Prompt Name | Arguments | Purpose |
+| --- | --- | --- |
+| `explore_corpus` | `text` *(required)*, `question` *(optional)* | Guides the assistant through schema discovery, exact counting/aggregation, and verified quoting with provenance for a specific installed edition |
+| `graph_query_guide` | *(none)* | Injects a compact `GraphQuery` template syntax cheat sheet (indentation, predicates, topological operators, edges, quantifiers) |
+
+---
+
+## 7. Other Tool Families
+
+Beyond Corpus Graph tools, `folio mcp` exposes the full CrispFolio command registry via `tools/list` with JSON Schema input definitions and tool annotations (`readOnlyHint`, `openWorldHint`), including:
+
+- **Library & Reading:** `list_texts`, `read_passage`, `compare_editions`, `interlinear`, `notes`, `find_works`, `list_corpus_editions`
+- **Search & Corpus Linguistics:** `search_text` (exact, lemma, morphology, `NEAR/n`, TEI scoping, CQP), `kwic_concordance`, `corpus_kwic_concordance`, `word_sketch`, `corpus_keyness`, `corpus_matrix`, `corpus_text_reuse`, `semantic_search`
+- **Lexicons & Terminology:** `define_word`, `historical_dictionaries`, `philosophical_terms`, `reception_chain`, `scholarly_identity`
+- **Textual Criticism:** `critical_apparatus`, `collate_witnesses`, `build_stemma`, `manuscript_shelfmarks`
+
+Call `tools/list` from your MCP client (or run `folio help`) for the complete live list and schemas.
+
+---
+
+## 8. Protocol Details & Troubleshooting
+
+- **Supported MCP protocol revisions:** `2025-11-25`, `2025-06-18`, `2025-03-26`, `2024-11-05`.
+- **Progress & cancellation:** Long-running tools emit `notifications/progress` when the client supplies a `progressToken`, and honor `notifications/cancelled` to abort scans cleanly.
+- **Serialized writes:** State-changing calls (such as `list_graph_overlays` with `remove`) execute sequentially so concurrent requests cannot clobber stored files.
+- **Common errors:**
+  - *Unknown node type or feature:* Call `describe_corpus` or `list_features` first—`search_graph` and `aggregate_graph` validate every node type, feature name, and edge name before execution and return the exact list of available names on mismatch.
+  - *Edition not found:* Run `folio get <id>` or `folio import …` in the same user account/library path that `folio mcp` uses, then call `list_texts`.
+  - *Overlay missing in store mode:* Tier B overlays (e.g. `CC-BY-SA-4.0`) are intentionally hidden when `FOLIO_STORE_BUILD=true` or `forStore: true` is active. Use a standard open build for Tier B overlays.

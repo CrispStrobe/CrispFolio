@@ -139,20 +139,37 @@ Future<Json> _define(Library library, Json a) async {
             continue;
           }
         }
+        final headAnn = pack.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
+        final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
+        final reviewStatus = (headAnn?.data['review'] ?? '').trim();
         final wnSenses = [
           for (final ann in pack.annotationsOf(p))
             if (ann.type == 'wordnet') ann.data,
         ];
+        final articleSenses = wnSenses.isEmpty
+            ? extractArticleSenses(
+                pack,
+                p,
+                edition: info.edition ?? info.title,
+                defaultCandidate: reviewStatus.toLowerCase() == 'needs_review',
+              )
+            : const <HistoricalDictionarySense>[];
         final unreviewed = wnSenses.any((s) => s['definition_status'] == 'unreviewed');
+        final sensesJson = wnSenses.isNotEmpty
+            ? wnSenses
+            : [for (final s in articleSenses) s.toJson()];
         rows.add({
           'dictionary': info.id,
           'ref': pack.refs[p],
           'headword': pack.layer('lemma')!.value(start),
+          if (articleLabel.isNotEmpty) 'articleLabel': articleLabel,
           'gloss': ?_firstMeanings(pack, p),
           'text': text,
           ..._lexicalEvidence(pack, start, text),
-          if (wnSenses.isNotEmpty) 'senses': wnSenses,
+          if (sensesJson.isNotEmpty) 'senses': sensesJson,
+          if (sensesJson.isNotEmpty) 'senseCount': sensesJson.length,
           if (unreviewed) 'unreviewed': true,
+          if (reviewStatus.isNotEmpty) 'reviewStatus': reviewStatus,
           if (fallbacks != null || !words.contains(word)) 'matched': word,
           if (!words.contains(word)) 'possibleMatch': true,
           if (info.id == 'whitaker-la')
@@ -458,6 +475,14 @@ Map<String, List<int>> _strongPassagesOf(Pack pack) => _strongDefIndex[pack] ??=
 }();
 
 Iterable<int> _definitionPassages(Pack pack, String word) sync* {
+  if (word.contains('*')) {
+    final page = searchLexiconLemmas(pack, word, includeSubstring: false, limit: 50);
+    for (final hit in page.hits) {
+      yield hit.passage;
+    }
+    return;
+  }
+
   final strong = _strongDefRe.firstMatch(word);
   if (strong != null) {
     final number =
@@ -484,6 +509,59 @@ Iterable<int> _definitionPassages(Pack pack, String word) sync* {
       if (lemma.id(pack.start(p)) == at) yield p;
     }
   }
+}
+
+Future<Json> _lexiconSearch(Library library, Json a) async {
+  final query = (a['query'] as String).trim();
+  final wanted = a['dictionary'] as String?;
+  final language = a['language'] as String?;
+  final pos = a['pos'] as String?;
+  final offset = (a['offset'] as int?) ?? 0;
+  final rawLimit = (a['limit'] as int?) ?? 50;
+  final limit = rawLimit.clamp(1, 500);
+  final dictionaries = [
+    for (final p in library.packs)
+      if (p.references == 'lexicon' &&
+          (wanted == null || p.id == wanted) &&
+          (language == null || servesLanguage(p.language, language)))
+        p,
+  ];
+  if (dictionaries.isEmpty) {
+    throw UserError('No such dictionary installed. See: folio aids <text>');
+  }
+  final allHits = <Json>[];
+  var total = 0;
+  for (final info in dictionaries) {
+    final pack = await library.open(info.id);
+    final page = searchLexiconLemmas(pack, query, pos: pos, limit: offset + limit);
+    total += page.total;
+    for (final hit in page.hits) {
+      allHits.add({
+        ...hit.toJson(),
+        'licence': info.licence.id,
+        'attribution': info.attribution,
+        '_rank': hit.matchRank,
+      });
+    }
+  }
+  allHits.sort((x, y) {
+    final rx = x['_rank'] as int, ry = y['_rank'] as int;
+    if (rx != ry) return rx.compareTo(ry);
+    final lx = (x['lemma'] as String).length, ly = (y['lemma'] as String).length;
+    if (lx != ly) return lx.compareTo(ly);
+    return (x['lemma'] as String).compareTo(y['lemma'] as String);
+  });
+  final sliced = [
+    for (final row in allHits.skip(offset < 0 ? 0 : offset).take(limit))
+      Map<String, Object?>.from(row)..remove('_rank'),
+  ];
+  return {
+    'query': query,
+    'total': total,
+    'offset': offset < 0 ? 0 : offset,
+    'hasMore': (offset < 0 ? 0 : offset) + sliced.length < total,
+    'hits': sliced,
+  };
 }
 
 Json _lexicalEvidence(Pack pack, int start, String text) {

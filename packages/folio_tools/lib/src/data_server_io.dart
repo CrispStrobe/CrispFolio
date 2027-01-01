@@ -46,22 +46,70 @@ class FolioDataServer {
     }
   }
 
+  static bool _constantTimeEquals(String a, String b) {
+    final ab = utf8.encode(a);
+    final bb = utf8.encode(b);
+    var diff = ab.length ^ bb.length;
+    final len = ab.length < bb.length ? ab.length : bb.length;
+    for (var i = 0; i < len; i++) {
+      diff |= ab[i] ^ bb[i];
+    }
+    return diff == 0;
+  }
+
+  static bool _isLoopbackHost(String? rawHost) {
+    if (rawHost == null || rawHost.trim().isEmpty) return false;
+    final host = rawHost.trim().toLowerCase();
+    if (host == 'localhost' || host == '127.0.0.1' || host == '[::1]') return true;
+    if (host.startsWith('localhost:')) return int.tryParse(host.substring(10)) != null;
+    if (host.startsWith('127.0.0.1:')) return int.tryParse(host.substring(10)) != null;
+    if (host.startsWith('[::1]:')) return int.tryParse(host.substring(6)) != null;
+    return false;
+  }
+
+  static bool _isLoopbackOrigin(String origin) {
+    final uri = Uri.tryParse(origin.trim());
+    if (uri == null || (uri.scheme != 'http' && uri.scheme != 'https')) return false;
+    final h = uri.host.toLowerCase();
+    return h == '127.0.0.1' || h == 'localhost' || h == '::1';
+  }
+
   bool _authorized(HttpRequest req) {
     final expected = token;
     if (expected == null) return true;
     final auth = req.headers.value(HttpHeaders.authorizationHeader) ?? '';
-    if (auth == 'Bearer $expected') return true;
-    if (req.uri.queryParameters['token'] == expected) return true;
+    if (auth.startsWith('Bearer ') && _constantTimeEquals(auth.substring(7), expected)) {
+      return true;
+    }
+    final qpToken = req.uri.queryParameters['token'];
+    if (qpToken != null && _constantTimeEquals(qpToken, expected)) return true;
     return false;
   }
 
   Future<void> _handle(HttpRequest req) async {
     final res = req.response;
-    // Allow local notebook / browser frontends on loopback only.
     res.headers
       ..set('X-Content-Type-Options', 'nosniff')
       ..set('Cache-Control', 'no-store');
     try {
+      // Defend against DNS rebinding and cross-site browser requests.
+      if (!_isLoopbackHost(req.headers.value(HttpHeaders.hostHeader))) {
+        res.statusCode = HttpStatus.forbidden;
+        res.headers.contentType = ContentType.json;
+        res.write(jsonEncode({'error': 'Forbidden: loopback Host header required'}));
+        await res.close();
+        return;
+      }
+      final fetchSite = req.headers.value('sec-fetch-site')?.trim().toLowerCase();
+      final origin = req.headers.value('origin');
+      if (fetchSite == 'cross-site' || (origin != null && !_isLoopbackOrigin(origin))) {
+        res.statusCode = HttpStatus.forbidden;
+        res.headers.contentType = ContentType.json;
+        res.write(jsonEncode({'error': 'Forbidden: cross-origin requests are not allowed'}));
+        await res.close();
+        return;
+      }
+
       if (req.method != 'GET') {
         res.statusCode = HttpStatus.methodNotAllowed;
         res.headers.contentType = ContentType.json;
@@ -162,6 +210,11 @@ class FolioDataServer {
         res.write(jsonEncode(result));
       }
       await res.close();
+    } on _ForbiddenError catch (e) {
+      res.statusCode = HttpStatus.forbidden;
+      res.headers.contentType = ContentType.json;
+      res.write(jsonEncode({'error': e.message}));
+      await res.close();
     } on UserError catch (e) {
       res.statusCode = HttpStatus.badRequest;
       res.headers.contentType = ContentType.json;
@@ -218,7 +271,13 @@ class FolioDataServer {
         final args = withParams('concordance', {'text': 'all'});
         return ('concordance', args, fmt == 'csv' ? 'csv' : null);
       case '/reuse':
-        return ('reuse', withParams('reuse', {'text': 'all'}), null);
+        final promote = qp['promote']?.trim().toLowerCase();
+        if (promote != null && promote.isNotEmpty && promote != 'no' && promote != 'false') {
+          throw _ForbiddenError('Read-only data bridge: promote is not permitted over GET /reuse');
+        }
+        final args = withParams('reuse', {'text': 'all', 'promote': 'no'});
+        args['promote'] = 'no';
+        return ('reuse', args, null);
       case '/sketch':
         return ('sketch', withParams('sketch', {'text': 'all'}), null);
       case '/appendix':
@@ -229,4 +288,9 @@ class FolioDataServer {
         return null;
     }
   }
+}
+
+class _ForbiddenError {
+  const _ForbiddenError(this.message);
+  final String message;
 }

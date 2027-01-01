@@ -188,13 +188,20 @@ class _EntryState extends State<_Entry> {
     final long = text.length > 420;
     final arabicBody = id == 'lisan-ar' || id == 'qamus-ar' || id == 'qamus-ilc-pilot';
     final style = readingStyle(context, arabicBody ? 'ar' : 'en', shelf.textSize * 0.88);
+    final headword = e['headword'] as String;
+    final articleLabel = (e['articleLabel'] as String? ?? '').trim();
+    final headDisplay = articleLabel.isNotEmpty && articleLabel != headword
+        ? '$headword · $articleLabel'
+        : headword;
+    final reviewStatus = (e['reviewStatus'] as String? ?? '').trim();
+    final structuredSenses = _structuredSenses(e);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            e['headword'] as String,
+            headDisplay,
             style: readingStyle(context, info.language, shelf.textSize * 1.15),
             textDirection: info.rightToLeft ? TextDirection.rtl : null,
           ),
@@ -235,8 +242,37 @@ class _EntryState extends State<_Entry> {
                 ),
               ),
             ),
+          if (reviewStatus == 'needs_review')
+            Padding(
+              padding: const EdgeInsets.only(top: 4),
+              child: Text(
+                tr('OCR candidate · needs review'),
+                key: ValueKey('ocr-review-badge-${info.id}'),
+                style: Theme.of(context).textTheme.bodySmall?.copyWith(
+                  color: Theme.of(context).colorScheme.tertiary,
+                  fontWeight: FontWeight.w600,
+                ),
+              ),
+            ),
+          if (structuredSenses.length >= 2)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  for (final s in _open ? structuredSenses : structuredSenses.take(4))
+                    Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: Text(
+                        '${s.id}. ${s.domain.isEmpty ? '' : '(${s.domain}) '}${s.summary}',
+                        style: style.copyWith(fontWeight: FontWeight.w500),
+                      ),
+                    ),
+                ],
+              ),
+            )
           // A long article begins with forms and places. This says first what the word means.
-          if (long && e['gloss'] != null)
+          else if (long && e['gloss'] != null)
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: SelectionArea(
@@ -345,4 +381,22 @@ String? _historicalDictionaryProvenance(BuildContext context, PackInfo info, int
       words.plural(citationCount, '1 primary citation', '{0} primary citations'),
   ];
   return parts.isEmpty ? null : parts.join(' · ');
+}
+
+List<({String id, String domain, String summary})> _structuredSenses(Json entry) {
+  final raw = entry['senses'];
+  if (raw is! List || raw.isEmpty) return const [];
+  final out = <({String id, String domain, String summary})>[];
+  for (final item in raw) {
+    if (item is! Map) continue;
+    // Skip WordNet synset rows (handled separately by _wordnetProvenance).
+    if (item.containsKey('synset') || item.containsKey('ili')) continue;
+    final id = (item['id'] as String? ?? '').trim();
+    final gloss = (item['gloss'] as String? ?? '').trim();
+    final def = (item['definition'] as String? ?? '').trim();
+    final summary = gloss.isNotEmpty ? gloss : def;
+    if (id.isEmpty || summary.isEmpty) continue;
+    out.add((id: id, domain: (item['domain'] as String? ?? '').trim(), summary: summary));
+  }
+  return out;
 }

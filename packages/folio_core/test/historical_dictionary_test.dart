@@ -208,4 +208,29 @@ void main() {
       expect(citesTsv, contains('Gal. Nat. Fac.\tI.2\twork:galen/on-the-natural-faculties\t'));
     },
   );
+
+  test(
+    'searchLexiconLemmas supports exact, folded, wildcard, POS filter, and distinct senses without tripping listsPlaces',
+    () {
+      final lex = _sampleLexicon();
+      expect(listsPlaces(lex), isFalse);
+
+      final exact = searchLexiconLemmas(lex, 'ratio');
+      expect(exact.total, 1);
+      expect(exact.hits.single.lemma, 'ratio');
+      expect(exact.hits.single.senseCount, 2);
+      expect(exact.hits.single.senses.map((s) => s.id), ['I', 'II']);
+
+      final wildcard = searchLexiconLemmas(lex, 'rat*');
+      expect(wildcard.total, 1);
+      expect(wildcard.hits.single.lemma, 'ratio');
+
+      final posFiltered = searchLexiconLemmas(lex, 'rat*', pos: 'verb');
+      expect(posFiltered.total, 0);
+
+      final posMatched = searchLexiconLemmas(lex, 'int*', pos: 'noun');
+      expect(posMatched.total, 1);
+      expect(posMatched.hits.single.lemma, 'intellectus');
+    },
+  );
 }

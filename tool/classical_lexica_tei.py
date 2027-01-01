@@ -113,7 +113,8 @@ _FORCELLINI_HEAD = re.compile(r"^([A-Z][A-Z\-]{2,29})[,.]\s+(.*)$")
 _DUCANGE_HEAD = re.compile(r"^(?:(\d+)\.\s+)?([A-Z][A-Z\-]{2,29}(?:\s+[A-Z]{2,18})?)[,.]\s+(.*)$")
 _STEINGASS_HEAD = re.compile(
     r"^(?:([APHTG])\.?\s+)?\S{1,24}\s+"
-    r"([a-z][a-z\-’'āīūáíúàìùâîûäïüöéèëēō]{1,28})\s*,\s+([A-Z].*)$"
+    r"([a-z][a-z\-’'āīūáíúàìùâîûäïüöéèëēō]{1,28})\s*,\s+"
+    r"((?:(?:v\.\s*[an]\.|s\.\s*[mf]?\.?|adj\.|adv\.|prep\.|conj\.|interj\.|part\.|pl\.|inf\.|pron\.)\s+)?[A-Z].*)$"
 )
 _SYRIAC_WORD = re.compile(r"[\u0710-\u072F][\u0710-\u074A\u0308\u0304]*")
 _BIDI_CONTROLS = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -139,10 +140,121 @@ def _join_lines(parts: list[str]) -> str:
     return re.sub(r"\s+", " ", " ".join(out)).strip()
 
 
-def parse_forcellini(text: str) -> list[dict]:
+_ORIGIN_NAMES = {
+    "A": "Arabic",
+    "P": "Persian",
+    "H": "Hindi",
+    "T": "Turkish",
+    "G": "Greek",
+}
+
+_LATIN_POS_RE = re.compile(
+    r"\b(?:(v\.\s*(?:a\.|n\.|dep\.|pass\.|imp\.)|a\.\s*[1-4]\.|n\.\s*[1-4]\.|dep\.\s*[1-4]\.)"
+    r"|(adj\.|adv\.|praep\.|prep\.|conj\.|interj\.|pron\.|part\.|subst\.\s*[mfn]\.|[mfn]\.))(?=\s|,|;|$)"
+)
+_STEINGASS_POS_RE = re.compile(
+    r"\b(v\.\s*[an]\.|s\.\s*[mf]?\.?|adj\.|adv\.|prep\.|conj\.|interj\.|part\.|pl\.|inf\.|pron\.)(?=\s|,|;|$)"
+)
+_SYRIAC_POS_RE = re.compile(
+    r"\b(subst\.|adj\.|adv\.|prep\.|conj\.|interj\.|pl\.|f\.|m\.|verb|part\.)(?=\s|,|;|$)"
+)
+_FORCELLINI_SENSE_SPLIT = re.compile(r"(?=(?:§\s*\d+\.|(?<=\s)(?:I{1,3}|IV|V|VI|VII|VIII|IX|X)\.\s+[A-Z]))")
+_SYRIAC_STEM_SPLIT = re.compile(
+    r"(?=\b(?:Peal|Ethpeel|Pael|Ethpaal|Aphel|Ettaphal|Shaphel|Eshtaphal|"
+    r"Pe\.|Ethpe\.|Pa\.|Ethpa\.|Aph\.|Ettaph\.|Shaph\.|Eshtaph\.|DERIVATIVES)(?=\s|$))"
+)
+
+
+def _normalize_pos(raw: str) -> str:
+    s = re.sub(r"\s+", " ", raw.strip().lower())
+    if s.startswith(("v.", "a.", "n. 1", "n. 2", "n. 3", "n. 4", "dep.", "verb", "inf.")):
+        return "verb"
+    if s.startswith(("subst", "s.", "m.", "f.", "n.")):
+        return "noun"
+    if s.startswith("adj"):
+        return "adj"
+    if s.startswith("adv"):
+        return "adv"
+    if s.startswith(("prep", "praep")):
+        return "prep"
+    if s.startswith("conj"):
+        return "conj"
+    if s.startswith("interj"):
+        return "interj"
+    if s.startswith("pron"):
+        return "pron"
+    if s.startswith("part"):
+        return "part"
+    return s.rstrip(".")
+
+
+def _extract_latin_senses(body: str) -> list[dict[str, str]]:
+    chunks = [c.strip() for c in _FORCELLINI_SENSE_SPLIT.split(body) if c.strip()]
+    if len(chunks) <= 1:
+        return [{"n": "1", "text": body}]
+    out: list[dict[str, str]] = []
+    for idx, ch in enumerate(chunks[:12], 1):
+        m = re.match(r"^(?:§\s*(\d+)|(I{1,3}|IV|V|VI|VII|VIII|IX|X))\.\s+(.*)$", ch)
+        if m:
+            num = m.group(1) or m.group(2) or str(idx)
+            txt = m.group(3).strip()
+            if txt:
+                out.append({"n": num, "text": txt})
+                continue
+        out.append({"n": str(idx), "text": ch})
+    return out or [{"n": "1", "text": body}]
+
+
+def _extract_steingass_senses(body: str, headword: str) -> list[dict[str, str]]:
+    stripped = body
+    prefix = f"{headword},"
+    if stripped.lower().startswith(prefix.lower()):
+        stripped = stripped[len(prefix) :].strip()
+    parts = [p.strip() for p in stripped.split(";") if p.strip()]
+    if len(parts) <= 1:
+        return [{"n": "1", "text": stripped or body}]
+    merged: list[str] = []
+    for p in parts:
+        if merged and len(merged[-1]) < 12:
+            merged[-1] = f"{merged[-1]}; {p}"
+        else:
+            merged.append(p)
+    if len(merged) > 10:
+        merged = merged[:9] + ["; ".join(merged[9:])]
+    return [{"n": str(i), "text": p} for i, p in enumerate(merged, 1)]
+
+
+def _extract_payne_smith_senses(body: str) -> list[dict[str, str]]:
+    stem_chunks = [c.strip() for c in _SYRIAC_STEM_SPLIT.split(body) if c.strip()]
+    if len(stem_chunks) > 1:
+        out: list[dict[str, str]] = []
+        for idx, ch in enumerate(stem_chunks[:12], 1):
+            m = re.match(
+                r"^(Peal|Ethpeel|Pael|Ethpaal|Aphel|Ettaphal|Shaphel|Eshtaphal|"
+                r"Pe\.|Ethpe\.|Pa\.|Ethpa\.|Aph\.|Ettaph\.|Shaph\.|Eshtaph\.|DERIVATIVES)\s*(.*)$",
+                ch,
+            )
+            if m and m.group(2).strip():
+                out.append({"n": m.group(1).rstrip("."), "label": m.group(1), "text": m.group(2).strip()})
+            elif idx == 1 and len(re.findall(r"[A-Za-z]{3,}", ch)) <= 2:
+                continue
+            else:
+                out.append({"n": str(idx), "text": ch})
+        if out:
+            return out
+    parts = [p.strip() for p in body.split(";") if len(p.strip()) >= 4]
+    if len(parts) > 1:
+        if len(parts) > 10:
+            parts = parts[:9] + ["; ".join(parts[9:])]
+        return [{"n": str(i), "text": p} for i, p in enumerate(parts, 1)]
+    return [{"n": "1", "text": body}]
+
+
+def parse_forcellini(text: str, *, vol_tag: str = "") -> list[dict]:
     lines = text.splitlines()
     entries: list[dict] = []
     current: dict | None = None
+    id_prefix = f"forcellini-{vol_tag}" if vol_tag else "forcellini"
     for idx, raw in enumerate(lines, 1):
         s = _clean_line(raw)
         if not s:
@@ -158,8 +270,9 @@ def parse_forcellini(text: str) -> list[dict]:
                 and len(rest) >= 4
             ):
                 current = {
-                    "id": f"forcellini-{idx}",
+                    "id": f"{id_prefix}-{idx}",
                     "line": idx,
+                    "volume": vol_tag,
                     "headword": head.lower(),
                     "printed_headword": head,
                     "parts": [s],
@@ -175,16 +288,21 @@ def parse_forcellini(text: str) -> list[dict]:
         body = _join_lines(e.pop("parts"))
         if len(body) < 16:
             continue
+        pos_m = _LATIN_POS_RE.search(body[:120])
+        if pos_m:
+            e["pos"] = _normalize_pos(pos_m.group(0))
         e["body"] = body
+        e["senses"] = _extract_latin_senses(body)
         e["status"] = "needs_review"
         out.append(e)
     return out
 
 
-def parse_ducange(text: str) -> list[dict]:
+def parse_ducange(text: str, *, vol_tag: str = "") -> list[dict]:
     lines = text.splitlines()
     entries: list[dict] = []
     current: dict | None = None
+    id_prefix = f"ducange-{vol_tag}" if vol_tag else "ducange"
     for idx, raw in enumerate(lines, 1):
         s = _clean_line(raw)
         if not s:
@@ -203,8 +321,9 @@ def parse_ducange(text: str) -> list[dict]:
             ):
                 label = f"{num}. {head}" if num else head
                 current = {
-                    "id": f"ducange-{idx}",
+                    "id": f"{id_prefix}-{idx}",
                     "line": idx,
+                    "volume": vol_tag,
                     "headword": head.lower(),
                     "printed_headword": label,
                     "parts": [s],
@@ -220,13 +339,17 @@ def parse_ducange(text: str) -> list[dict]:
         body = _join_lines(e.pop("parts"))
         if len(body) < 16:
             continue
+        pos_m = _LATIN_POS_RE.search(body[:120])
+        if pos_m:
+            e["pos"] = _normalize_pos(pos_m.group(0))
         e["body"] = body
+        e["senses"] = _extract_latin_senses(body)
         e["status"] = "needs_review"
         out.append(e)
     return out
 
 
-def parse_steingass_fa(text: str) -> list[dict]:
+def parse_steingass_fa(text: str, *, vol_tag: str = "") -> list[dict]:
     lines = text.splitlines()
     entries: list[dict] = []
     current: dict | None = None
@@ -259,13 +382,19 @@ def parse_steingass_fa(text: str) -> list[dict]:
         body = _join_lines(e.pop("parts"))
         if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
             continue
+        pos_m = _STEINGASS_POS_RE.search(body[:100])
+        if pos_m:
+            e["pos"] = _normalize_pos(pos_m.group(0))
+        if e.get("origin") in _ORIGIN_NAMES:
+            e["etym"] = _ORIGIN_NAMES[e["origin"]]
         e["body"] = body
+        e["senses"] = _extract_steingass_senses(body, e["headword"])
         e["status"] = "needs_review"
         out.append(e)
     return out
 
 
-def parse_payne_smith(text: str) -> list[dict]:
+def parse_payne_smith(text: str, *, vol_tag: str = "") -> list[dict]:
     lines = text.splitlines()
     entries: list[dict] = []
     current: dict | None = None
@@ -298,7 +427,11 @@ def parse_payne_smith(text: str) -> list[dict]:
         body = _join_lines(e.pop("parts"))
         if len(body) < 12 or len(re.findall(r"[A-Za-z]", body)) < 4:
             continue
+        pos_m = _SYRIAC_POS_RE.search(body[:100])
+        if pos_m:
+            e["pos"] = _normalize_pos(pos_m.group(0))
         e["body"] = body
+        e["senses"] = _extract_payne_smith_senses(body)
         e["status"] = "needs_review"
         out.append(e)
     return out
@@ -338,14 +471,34 @@ def write_tei_and_jsonl(
         tf.write(escape(f"{spec.credit} Source SHA-256: {source_sha256}."))
         tf.write("</p></sourceDesc></fileDesc></teiHeader>\n<text><body>\n")
         for e in entries:
+            vol_note = f" {e['volume']}" if e.get("volume") else ""
             note = (
-                f"{spec.kind} ({item}), OCR line {e['line']}, "
+                f"{spec.kind} ({item}{vol_note}), OCR line {e['line']}, "
                 f"printed headword {e['printed_headword']}, needs_review"
             )
+            printed = e.get("printed_headword", e["headword"])
+            label_attr = printed if printed != e["headword"] else e["id"]
+            variant_orth = (
+                f'<orth type="printed" xml:lang="{escape(spec.lang)}">{escape(printed)}</orth>'
+                if printed != e["headword"] and spec.lang == "syc"
+                else ""
+            )
+            gram_xml = f"<gramGrp><pos>{escape(e['pos'])}</pos></gramGrp>" if e.get("pos") else ""
+            etym_xml = f"<etym>{escape(e['etym'])}</etym>" if e.get("etym") else ""
+            senses = e.get("senses") or [{"n": "1", "text": e["body"]}]
+            senses_xml_parts: list[str] = []
+            for s_idx, s_item in enumerate(senses, 1):
+                sn = s_item.get("n") or str(s_idx)
+                lbl = f"<lbl>{escape(s_item['label'])}</lbl>" if s_item.get("label") else ""
+                senses_xml_parts.append(
+                    f'<sense n="{escape(sn)}">{lbl}<def>{escape(s_item["text"])}</def></sense>'
+                )
             tf.write(
-                f'<entry xml:id="{escape(e["id"])}" n="{escape(e["id"])}">'
-                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth></form>'
-                f'<sense><def>{escape(e["body"])}</def></sense>'
+                f'<entry xml:id="{escape(e["id"])}" n="{escape(label_attr)}">'
+                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}</form>'
+                f"{gram_xml}{etym_xml}"
+                f"{''.join(senses_xml_parts)}"
+                f'<note type="review">needs_review</note>'
                 f"<note>{escape(note)}</note>"
                 "</entry>\n"
             )
@@ -356,30 +509,51 @@ def write_tei_and_jsonl(
 def main() -> None:
     ap = argparse.ArgumentParser(description="Extract Tier A classical lexicon TEI candidates from IA OCR")
     ap.add_argument("kind", choices=sorted(PARSERS.keys()))
-    ap.add_argument("input", type=Path)
+    ap.add_argument("input", type=Path, help="Primary DjVu OCR text file (or first volume)")
     ap.add_argument("outdir", type=Path)
-    ap.add_argument("--verify-sha256", default=None, help="Require exact input SHA-256")
+    ap.add_argument(
+        "--extra-inputs",
+        type=Path,
+        nargs="*",
+        default=[],
+        help="Additional volume DjVu OCR text files to merge in volume order",
+    )
+    ap.add_argument("--verify-sha256", default=None, help="Require exact input SHA-256 (single-input mode)")
     ap.add_argument("--item-id", default=None, help="Override Internet Archive item identifier")
     args = ap.parse_args()
 
     spec = PINNED_WITNESSES[args.kind]
-    raw = args.input.read_bytes()
-    digest = hashlib.sha256(raw).hexdigest()
-    if args.verify_sha256 and digest != args.verify_sha256:
-        raise SystemExit(f"SHA-256 mismatch for {args.kind}: got {digest}, expected {args.verify_sha256}")
+    inputs = [args.input, *args.extra_inputs]
+    entries: list[dict] = []
+    combined_hash = hashlib.sha256()
+    total_bytes = 0
+    for vol_i, path in enumerate(inputs, 1):
+        raw = path.read_bytes()
+        total_bytes += len(raw)
+        digest = hashlib.sha256(raw).hexdigest()
+        combined_hash.update(digest.encode("ascii"))
+        if len(inputs) == 1 and args.verify_sha256 and digest != args.verify_sha256:
+            raise SystemExit(f"SHA-256 mismatch for {args.kind}: got {digest}, expected {args.verify_sha256}")
+        vol_tag = f"v{vol_i}" if len(inputs) > 1 else ""
+        entries.extend(PARSERS[args.kind](raw.decode("utf-8", errors="replace"), vol_tag=vol_tag))
 
-    entries = PARSERS[args.kind](raw.decode("utf-8", errors="replace"))
+    final_digest = digest if len(inputs) == 1 else combined_hash.hexdigest()
     jsonl_path, tei_path = write_tei_and_jsonl(
-        spec, entries, args.outdir, source_sha256=digest, item_id=args.item_id
+        spec, entries, args.outdir, source_sha256=final_digest, item_id=args.item_id
     )
     tei_bytes = tei_path.read_bytes()
+    multi_sense = sum(1 for e in entries if len(e.get("senses") or []) >= 2)
+    with_pos = sum(1 for e in entries if e.get("pos"))
     summary = {
         "kind": args.kind,
         "item_id": args.item_id or spec.default_item,
+        "volumes": len(inputs),
         "licence": spec.default_licence,
-        "input_bytes": len(raw),
-        "input_sha256": digest,
+        "input_bytes": total_bytes,
+        "input_sha256": final_digest,
         "entries": len(entries),
+        "multi_sense_entries": multi_sense,
+        "entries_with_pos": with_pos,
         "tei_bytes": len(tei_bytes),
         "tei_sha256": hashlib.sha256(tei_bytes).hexdigest(),
         "jsonl": str(jsonl_path),
@@ -390,3 +564,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+

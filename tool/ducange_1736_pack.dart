@@ -16,8 +16,8 @@ void main(List<String> args) {
     throw ArgumentError('Expected input-dir output.folio.gz');
   }
   final inputDir = Directory(args[0]);
-  final meta = jsonDecode(File('${inputDir.path}/metadata.json').readAsStringSync())
-      as Map<String, dynamic>;
+  final meta =
+      jsonDecode(File('${inputDir.path}/metadata.json').readAsStringSync()) as Map<String, dynamic>;
   final xmlBytes = File('${inputDir.path}/${meta['tei_file']}').readAsBytesSync();
   final xmlSha = sha256.convert(xmlBytes).toString();
   if (xmlSha != meta['tei_sha256']) {
@@ -54,7 +54,9 @@ void main(List<String> args) {
   final rawPack = imported.pack.build();
   final pack = Pack.open(rawPack);
   if (pack.passageCount != expectedEntries || pack.info.references != 'lexicon') {
-    throw FormatException('Incomplete Du Cange 1736 conversion: ${pack.passageCount} != $expectedEntries');
+    throw FormatException(
+      'Incomplete Du Cange 1736 conversion: ${pack.passageCount} != $expectedEntries',
+    );
   }
   for (var p = 0; p < pack.passageCount; p++) {
     if (pack.passageText(p).trim().isEmpty) {
@@ -73,15 +75,6 @@ void main(List<String> args) {
     '${(gzBytes.length / 1e6).toStringAsFixed(2)} MB gz | sha256=$gzSha',
   );
   File('${outFile.parent.path}/pack_summary.json').writeAsStringSync(
-    '${const JsonEncoder.withIndent('  ').convert({
-      'id': 'ducange-1736-ocr',
-      'articles': pack.passageCount,
-      'tei_bytes': xmlBytes.length,
-      'tei_sha256': xmlSha,
-      'raw_bytes': rawPack.length,
-      'raw_sha256': sha256.convert(rawPack).toString(),
-      'gz_bytes': gzBytes.length,
-      'gz_sha256': gzSha,
-    })}\n',
+    '${const JsonEncoder.withIndent('  ').convert({'id': 'ducange-1736-ocr', 'articles': pack.passageCount, 'tei_bytes': xmlBytes.length, 'tei_sha256': xmlSha, 'raw_bytes': rawPack.length, 'raw_sha256': sha256.convert(rawPack).toString(), 'gz_bytes': gzBytes.length, 'gz_sha256': gzSha})}\n',
   );
 }

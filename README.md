@@ -83,6 +83,8 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 ./folio stemma apparatus --method=splits
 ./folio terms "active intellect"        # 11-language philosophical terminology lookup & attestations
 ./folio reception "work:aristotle/de-anima" --trace=yes --terms="active intellect"
+./folio profile n1904 --format=markdown # offline corpus graph schema & verified query recipes
+./folio graph-search n1904 'clause <> verse' --count_only=yes
 ./folio help                            # list all commands (use `folio help <cmd>` for details)
 ```
 
@@ -93,22 +95,23 @@ dart compile exe packages/folio_tools/bin/folio.dart -o folio
 | **Library & Discovery** | `get`, `works`, `corpus`, `aids`, `usage`, `plan`, `themes`, `topics`, `identity` |
 | **Reading & Parallel Views** | `read`, `compare`, `interlinear`, `notes`, `renderings`, `lxx` |
 | **Search, Textometry, Reuse & Terminology** | `search`, `study`, `kwic`, `concordance`, `phrases`, `lexicon`, `terms`, `aggregate`, `tei-extract`, `tei-network`, `sketch`, `sketch-diff`, `thesaurus`, `keyness`, `trends`, `ngrams`, `vocab-growth`, `matrix`, `stylometry`, `textometry`, `reuse`, `citation-graph`, `quote`, `dependence`, `parallels`, `words`, `meaning`, `prepare`, `define`, `woerterbuch`, `historical-dict` |
+| **Corpus Graph & Text-Fabric** | `profile`, `features`, `values`, `graph-search`, `node`, `traverse`, `graph-aggregate`, `doc`, `overlays`, `import-overlay` |
 | **Workbench Scripting, Bridge & Assistant** | `run`, `shell`, `appendix`, `serve-data`, `mcp` |
 | **Analysis & Diacritics** | `analyse`, `inspect`, `word`, `syntax`, `meanings`, `names`, `metre`, `arud`, `prosody-overlay`, `nlp`, `tag-external`, `eval-ud`, `correct-token`, `marks`, `add-marks`, `marks-evidence`, `choose-reading`, `correct`, `expand`, `diplomatic` |
 | **Textual Criticism, Reception & Publishing** | `states`, `variants`, `manuscripts`, `reading`, `witness`, `annotate-apparatus`, `collate`, `collate-multi`, `family`, `stemma`, `stemma-diagnostics`, `arose`, `shelfmarks`, `reception`, `publish` |
-| **Import, Translate & Export** | `import`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
+| **Import, Translate & Export** | `import`, `import-overlay`, `align`, `alignment-export`, `services`, `translate`, `translate-text`, `check`, `export` |
 
-For detailed command recipes (GLAUx morphology transfer, TUSTEP/SWORD/collocation imports, TAGNT variant filtering, CAMeL Morph pre-ranking, local Quran morphology & `*.tafsir.json` imports, and benchmark scripts), run `./folio help <command>`, read [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md), or see the archived reference walkthroughs in [`docs/HISTORY.md`](docs/HISTORY.md#archived-development-notes-and-reference-walkthroughs-moved-from-readmemd-and-planmd).
+For detailed command recipes and workflows, run `./folio help <command>` or read [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md), [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md), [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md), and [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md).
 
 ### MCP Server (AI Assistants)
 
-Expose CrispFolio’s local library and tools over Model Context Protocol:
+Expose CrispFolio’s local library, corpus graphs, resources, and tools over Model Context Protocol:
 
 ```json
 { "mcpServers": { "crispfolio": { "command": "/path/to/folio", "args": ["mcp"] } } }
 ```
 
-An assistant can use translation services configured via `folio services`, without being able to view your API keys or add external endpoints.
+An assistant can query installed editions, inspect schemas (`folio://corpus/{id}/schema`, `docs`, `features/{feature}`), and use services configured via `folio services`, without being able to view your API keys or add external endpoints. See the full [MCP Server Guide & API Reference](docs/MCP_SERVER.md).
 
 ---
 
@@ -116,8 +119,8 @@ An assistant can use translation services configured via `folio services`, witho
 
 | Path | Role |
 |---|---|
-| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search (CQL + TEI structural scoping), quotation checks, word alignment, parallels & text reuse, multi-witness collation, apparatus/CBGM/phylogenetic stemmatology, philosophical terminology, reception graph, CoNLL-U, critical edition publishing, learning, and textometry. Zero dependencies; no `dart:io`. |
-| [`packages/folio_import`](packages/folio_import) | Format importers (TEI, TUSTEP, OpenITI, DOCX, EPUB, SWORD, ALTO/PAGE, StarDict, Lex-0, etc.), source catalogue (`CatalogueEntry`), and collection index. |
+| [`packages/folio_core`](packages/folio_core) | Core pack format, reference parsing, folding, search (CQL + TEI structural scoping), annotated corpus graph (`CorpusGraph`, `GraphQuery`, `CorpusProfile`, `LazyPackReader`), quotation checks, word alignment, parallels & text reuse, multi-witness collation, apparatus/CBGM/phylogenetic stemmatology, philosophical terminology, reception graph, CoNLL-U, critical edition publishing, learning, and textometry. Zero dependencies; no `dart:io`. |
+| [`packages/folio_import`](packages/folio_import) | Format importers (Text-Fabric `.tf` & overlays, TEI, TUSTEP, OpenITI, DOCX, EPUB, SWORD, ALTO/PAGE, StarDict, Lex-0, etc.), source catalogue (`CatalogueEntry`), and collection index. |
 | [`packages/folio_translate`](packages/folio_translate) | Translation engines, cross-lingual semantic search, Hebrew analysis, and vocalization/diacritics models. |
 | [`packages/folio_analysis`](packages/folio_analysis) | Lemma, POS, morphology, NER, and dependency syntax via pure-Dart spaCy and transformer pipelines. |
 | [`packages/folio_tools`](packages/folio_tools) | Unified command registry backing the CLI, MCP server, and app; API services, corpus helpers, and exporters. |
@@ -156,10 +159,11 @@ Start with [`docs/README.md`](docs/README.md) for the full documentation hub.
 | Document | Contents |
 |---|---|
 | [`docs/GETTING_STARTED.md`](docs/GETTING_STARTED.md) | New-user walkthrough: installing texts & dictionaries, parallel reading, search syntax, importing/exporting files, and setting up MCP |
-| [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md) | Complete reference for all 125 `folio` CLI commands, parameters, defaults, output formats, and MCP tools |
+| [`docs/CLI_REFERENCE.md`](docs/CLI_REFERENCE.md) | Complete reference for all `folio` CLI commands, parameters, defaults, output formats, and MCP tools |
 | [`docs/SCHOLARLY_TOOLS.md`](docs/SCHOLARLY_TOOLS.md) | 11-language Philosophical Terminology Registry, canonical identity, Arabic names, quotations, shelfmarks, diplomatic sync, historical dictionaries, apparatus, and reception chains |
 | [`docs/DH_WORKBENCH.md`](docs/DH_WORKBENCH.md) | TEI structural search & CQP queries, sortable KWIC, Word Sketches, keyness & Volcano plots, Document-Feature Matrices (R/Python), n-grams, stylometry, text reuse, citation graphs, UD treebanking, multi-witness collation, stemmatology, critical publishing, and the Workbench Console |
-| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | Text-Fabric (`.tf`) import/export, stand-off `.folio-layer` overlays, `GraphQuery` structural/topological syntax, node traversal, and corpus documentation |
+| [`docs/CORPUS_GRAPH.md`](docs/CORPUS_GRAPH.md) | How-to guide & API reference for Text-Fabric (`.tf`) import/export, stand-off `.folio-layer` overlays, `GraphQuery` syntax, node traversal, auto-documentation, and Dart APIs |
+| [`docs/MCP_SERVER.md`](docs/MCP_SERVER.md) | Setup guide & API reference for connecting AI assistants via `folio mcp` (tools, `folio://corpus/…` resources, guided prompts, privacy & licence rules) |
 | [`docs/LEARNING.md`](docs/LEARNING.md) | Corpus-based vocabulary & grammar learning, [Anki sync](docs/LEARNING-ANKI.md), and [pronunciation & read-aloud](docs/LEARNING-SPEECH.md) |
 | [`docs/SCRIPTURE_PARITY.md`](docs/SCRIPTURE_PARITY.md) | Multi-day reading plans, cross-device progress transfer, comparative topics, and usage screening |
 | [`docs/crispnlp.md`](docs/crispnlp.md) | Offline NLP (CrispNLP & external CoNLL-U taggers), Arabic/Hebrew/Greek vocalization, and verse scansion |
