@@ -1267,7 +1267,9 @@ class _WordDetailsState extends State<_WordDetails> {
     final example = candidates.where((c) {
       final form = c['diac'];
       return form is String &&
-          (chosen != null ? form == chosen : compatibleArabicReading(source, form));
+          (chosen != null
+              ? sameArabicReading(form, chosen)
+              : compatibleArabicReading(source, form));
     }).firstOrNull;
     return (
       example: example,
@@ -1345,7 +1347,7 @@ class _WordDetailsState extends State<_WordDetails> {
         contentPadding: EdgeInsets.zero,
         dense: true,
         trailing: switch (candidate['diac']) {
-          final String form when form == chosen => Tooltip(
+          final String form when sameArabicReading(form, chosen) => Tooltip(
             message: tr('You chose this reading'),
             child: const Icon(Icons.check),
           ),

@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_tools/folio_tools.dart';
+import 'package:folio_tools/src/arabic_translation.dart';
 import 'package:test/test.dart';
 
 Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? finalGap}) {
@@ -30,6 +31,43 @@ Pack _phrase(List<(String, List<Json>)> words, {String after = ' ', String? fina
 }
 
 void main() {
+  test('saved mark order survives ranking, translation and inflection lookup', () async {
+    const stored = 'يُعَلِّمُ', chosen = 'يُعَل\u0650\u0651مُ';
+    final rows = <Json>[
+      {'diac': 'يَعْلَمُ', 'lex': 'عَلِم', 'root': 'ع.ل.م', 'pos': 'verb'},
+      {'diac': stored, 'lex': 'عَلَّم', 'root': 'ع.ل.م', 'pos': 'verb'},
+    ];
+    final source = _phrase([('يعلم', rows)]);
+    final pack = Pack.open(withReading(source, [0], chosen));
+    expect(shownWholeWord(pack, 0), chosen);
+    expect(pack.layer('text')!.value(0), 'يعلم');
+    for (final modern in [true, false]) {
+      final result = arabicCandidates(pack, 0, rows, modern: modern);
+      expect(result.candidates.first['diac'], stored);
+    }
+    expect(arabicTermKeys(pack, 0), ['يعلم', 'علم']);
+    final hits = await arabicFormMatches(pack, root: 'علم');
+    expect(hits.single.readings.single['lex'], 'عَلَّم');
+    expect(() => withReading(source, [0], 'يُعَلَّمُ'), throwsArgumentError);
+  });
+
+  test('a decomposed hamza can be composed but cannot be erased', () {
+    const source = 'سا\u0654ل';
+    final pack = _phrase([
+      (
+        source,
+        [
+          {'diac': 'سَأَلَ'},
+          {'diac': 'سَالَ'},
+        ],
+      ),
+    ]);
+    final saved = Pack.open(withReading(pack, [0], 'سَأَلَ'));
+    expect(saved.layer('text')!.value(0), source);
+    expect(shownWholeWord(saved, 0), 'سَأَلَ');
+    expect(() => withReading(pack, [0], 'سَالَ'), throwsArgumentError);
+  });
+
   test('bundled principal verbs retain separate readings and respect supplied vowels', () async {
     final eat = (await arabicVerbCandidates('يَأْكُلُ', exact: true)).single;
     expect(eat.root, 'أكل');

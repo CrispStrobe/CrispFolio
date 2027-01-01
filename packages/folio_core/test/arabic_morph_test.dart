@@ -2,6 +2,19 @@ import 'package:folio_core/folio_core.dart';
 import 'package:test/test.dart';
 
 void main() {
+  test('reading identity allows canonical mark order but never drops evidence', () {
+    expect(sameArabicReading('حَقِّ', 'حَقِّ'), isTrue);
+    expect(sameArabicReading('حَقِ', 'حَقِّ'), isFalse);
+    expect(sameArabicReading('حَقُّ', 'حَقِّ'), isFalse);
+    expect(sameArabicReading(null, null), isFalse);
+    expect(sameArabicReading('', ''), isFalse);
+    expect(sameArabicReading(2, '٢'), isFalse);
+    expect(sameArabicLetters('سا\u0654ل', 'سَالَ'), isFalse);
+    expect(sameArabicLetters('سا\u0654ل', 'سَأَلَ'), isTrue);
+    expect(compatibleArabicReading('سا\u0654ِل', 'سَأَلَ'), isFalse);
+    expect(compatibleArabicReading('سا\u0654َل', 'سَأَلَ'), isTrue);
+  });
+
   test('printed vowels constrain evidence independently of mark order', () {
     expect(compatibleArabicReading('عُلِم', 'عَلِمَ'), isFalse);
     expect(compatibleArabicReading('عُلِم', 'عُلِمَ'), isTrue);
