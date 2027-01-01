@@ -817,6 +817,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2w · 2×'), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-copy-matrix-csv')), findsOneWidget);
       expect(find.byKey(const ValueKey('index-copy-graphml')), findsOneWidget);
       expect(find.textContaining('de: Tugend'), findsOneWidget);
       expect(find.textContaining('grc: ἀρετή'), findsOneWidget);

@@ -499,7 +499,7 @@ void main() {
       contains('recognition-anerkennung'),
     );
     expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
-    expect(concordance.concepts.length, greaterThanOrEqualTo(220));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(240));
     expect(concordance.lookup('ratio sufficiens').map((c) => c.id), contains('sufficient-reason'));
     expect(concordance.lookup('γνῶθι σεαυτόν').map((c) => c.id), contains('self-knowledge'));
     expect(concordance.lookup('Lebenswelt').map((c) => c.id), contains('lifeworld-lebenswelt'));
@@ -514,6 +514,20 @@ void main() {
     expect(concordance.lookup('ध्वनि').map((c) => c.id), contains('poetic-suggestion-dhvani'));
     expect(concordance.lookup('निर्वाण').map((c) => c.id), contains('extinction-nirvana-fana'));
     expect(concordance.lookup('θαυμάζειν').map((c) => c.id), contains('philosophical-wonder'));
+    expect(concordance.lookup('suppositio').map((c) => c.id), contains('supposition-suppositio'));
+    expect(
+      concordance.lookup('distinctio formalis').map((c) => c.id),
+      contains('formal-distinction'),
+    );
+    expect(concordance.lookup('تشكيك الوجود').map((c) => c.id), contains('analogia-entis'));
+    expect(
+      concordance.lookup('coincidentia oppositorum').map((c) => c.id),
+      contains('coincidence-of-opposites'),
+    );
+    expect(concordance.lookup('العلم الحضوري').map((c) => c.id), contains('knowledge-by-presence'));
+    expect(concordance.lookup('الحركة الجوهرية').map((c) => c.id), contains('substantial-motion'));
+    expect(concordance.lookup('عصبية').map((c) => c.id), contains('social-cohesion-asabiyya'));
+    expect(concordance.lookup('व्याप्ति').map((c) => c.id), contains('logical-ground-hetu'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -531,7 +545,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'philosophical-wonder');
+    expect(fromJson.last.id, 'logical-ground-hetu');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -661,6 +675,21 @@ void main() {
     final dot = exportConceptNetworkDot(corpus.coOccurrences, title: 'Ethics Corpus');
     expect(dot, startsWith('graph "Ethics Corpus" {'));
     expect(dot, contains('--'));
+
+    // Edition × concept frequency matrix with raw counts and per-1,000 normalization (`SCH-03 × DH`).
+    final matrix = concordance.conceptMatrix([deWork, grcWork]);
+    expect(matrix.conceptIds.first, 'virtue-arete');
+    expect(matrix.rows, hasLength(2));
+    expect(matrix.columnTotals.first, 3);
+    expect(matrix.rows.first.counts.first, 2);
+    expect(matrix.rows.last.counts.first, 1);
+    expect(matrix.rows.last.ratePerThousand(0), closeTo(1000.0, 0.01));
+    final matTsv = exportConceptMatrixTsv(matrix);
+    expect(matTsv, startsWith('edition_id\ttitle\tlanguage\ttotal_passages\tvirtue-arete'));
+    expect(matTsv, contains('eth-work\tEthica\tde\t3\t2'));
+    final matCsv = exportConceptMatrixCsv(matrix, perThousand: true);
+    expect(matCsv, startsWith('edition_id,title,language,total_passages,virtue-arete'));
+    expect(matCsv, contains('eth-grc,Ethica Nicomachea,grc,1,1000.00'));
   });
 
   test(

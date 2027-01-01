@@ -29,7 +29,7 @@ folio search aug '[lemma="deus"] []{0,2} [pos="VERB"]'
 folio search aug 'in:quote [pos="NOUN" & lemma!="deus"]'
 ```
 
-### Structured Tag, Citation Counting & 2D Cross-Tabulation (`folio aggregate`, `DH-02`, `DH-34`)
+### Structured Tag, Citation Counting & 2D Cross-Tabulation (`folio aggregate`, `DH-02`, `DH-46`)
 Count explicit TEI citations or cross-tabulate two structural axes (e.g. `bibl/@corresp` × `part` or `@who` × `@type`) with Pearson $\chi^2$, Cramér's $V$, and standardized residuals across one or more texts (with text, JSON, CSV, or Markdown output):
 
 ```sh
@@ -75,8 +75,8 @@ In the Flutter GUI, **Statistics** (`StatisticsPage`) displays TTR/MATTR/hapax s
 
 *Unifies Passim, TRACER, text-matcher, Tesserae, Gephi citation graphs, and embedding paraphrase workflows offline.*
 
-- **Winnowing Shingle Index + Local Alignment (`DH-04`, `DH-36`):** `ReuseIndex` indexes token or spelling-normalized (`spellingKey`) $n$-gram fingerprints across installed packs, aligns candidate windows with OCR-tolerant **Smith-Waterman** local sequence alignment (`smithWatermanTokens`), and provides word-by-word Needleman–Wunsch diff inspection (`alignReuseMatch` / `--align=yes`) distinguishing exact, spelling-normalized, substitution, insertion, and deletion tokens.
-- **Configurable Hybrid Pipeline, Embedding Paraphrase Fusion & Batch Fontium Promotion (`DH-05`, `DH-18`, `DH-36`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`), cosine-similarity paraphrase matching (`semanticParaphraseMatches`, `tier: 'paraphrase'`), RFC-4180 CSV export (`exportReuseCsv`), connected transmission clustering (`clusterReuses`), and deduplicated batch promotion into target *apparatus fontium* (`promoteReuseMatchesToFontium` / `--promote=yes`).
+- **Winnowing Shingle Index + Local Alignment (`DH-04`, `DH-48`):** `ReuseIndex` indexes token or spelling-normalized (`spellingKey`) $n$-gram fingerprints across installed packs, aligns candidate windows with OCR-tolerant **Smith-Waterman** local sequence alignment (`smithWatermanTokens`), and provides word-by-word Needleman–Wunsch diff inspection (`alignReuseMatch` / `--align=yes`) distinguishing exact, spelling-normalized, substitution, insertion, and deletion tokens.
+- **Configurable Hybrid Pipeline, Embedding Paraphrase Fusion & Batch Fontium Promotion (`DH-05`, `DH-18`, `DH-48`):** `ReuseRecipe` combines verbatim/fuzzy local alignment with Tesserae-style rare-word/lemma proximity (`ParallelFinder`), cosine-similarity paraphrase matching (`semanticParaphraseMatches`, `tier: 'paraphrase'`), RFC-4180 CSV export (`exportReuseCsv`), connected transmission clustering (`clusterReuses`), and deduplicated batch promotion into target *apparatus fontium* (`promoteReuseMatchesToFontium` / `--promote=yes`).
 - **Intertextual Citation & Reuse Network (`DH-27`):** `folio citation-graph` (`corpus_citation_graph` / `buildCitationGraph`) unites explicit TEI `<cit>`/`<bibl>`/`<ref>` tags, persisted `fontes`/`testimonium` apparatus entries, and optional text-reuse edges into a directed weighted network with top-cited hub rankings and Gephi **GraphML**, **DOT**, and **CSV** exports.
 
 ```sh
@@ -101,7 +101,7 @@ In the Flutter GUI, **Text reuse** (`ReusePage`, opened from `StatisticsPage` or
 - **Lossless CoNLL-U Round-Trip (`DH-06`):** Maps `FORM`, `LEMMA`, `UPOS`, `XPOS`, `FEATS`, `HEAD` (canonical 0-based absolute token index, empty for root), `DEPREL` (`relation`), `SpaceAfter=No`, and `NER`/`Entity` cleanly to and from `Pack` layers.
 - **Linguistically Annotated TEI (`tei-ling`):** Exports `<w xml:id="..." lemma="..." pos="..." msd="..." ana="#deprel" corresp="#head">`.
 - **External Stdio NLP Bridge (`DH-07`, `DH-16`):** `folio tag-external` (backed by `runExternalConlluNlp`, with presets for `udpipe`, `stanza`, `spacy`, `cltk`, and `treetagger`, or a custom `--cmd="..."`) pipes a pack's tokens as CoNLL-U to an external CLI tool, merges returned UD layers back onto the pack with `nlp-provenance` metadata, and saves the updated pack. *(Planned offline `CrispNLP` GGUF expansion covers Syriac, Coptic, Sanskrit, Gothic, Old Norse, Early New High German, and Middle French; Old Church Slavonic is deferred for now.)*
-- **Offline UD Treebank Evaluation Harness (`DH-33` / `DH-07`):** `folio eval-ud` (`evaluate_ud_annotations` / `evaluateUdPacks` / `evaluateConllu`) scores predicted UD packs or raw CoNLL-U output against held-out gold treebanks on CoNLL-2018 metrics (**UPOS**, **XPOS**, **UFeats**, **Lemma**, **AllTags**, **UAS**, **LAS**, per-DEPREL precision/recall/F1, UPOS confusion pairs, and token mismatches) in text, JSON, or Markdown.
+- **Offline UD Treebank Evaluation Harness (`DH-45` / `DH-07`):** `folio eval-ud` (`evaluate_ud_annotations` / `evaluateUdPacks` / `evaluateConllu`) scores predicted UD packs or raw CoNLL-U output against held-out gold treebanks on CoNLL-2018 metrics (**UPOS**, **XPOS**, **UFeats**, **Lemma**, **AllTags**, **UAS**, **LAS**, per-DEPREL precision/recall/F1, UPOS confusion pairs, and token mismatches) in text, JSON, or Markdown.
 - **Interactive UD Treebank Correction (`DH-23` / `DH-07`):** `folio correct-token` (`correct_ud_token` MCP tool) and the **Edit UD treebank** dialog inside the reader study pane (`WordDetails`) let scholars correct `lemma`, `UPOS`, `FEATS`, `HEAD`, `DEPREL`, and `NER` per token and persist provenance-tagged updates straight back into the `FOLIO1` pack for immediate CoNLL-U / `tei-ling` export.
 
 ```sh
@@ -131,11 +131,11 @@ folio collate-multi wit.a,wit.b,wit.c --format=csv        # Alignment table CSV
 
 In the Flutter GUI, **Collate** (`CollationPage`) includes a **Multi-witness** mode where you can select additional installed witnesses, **Import GraphML** directly from CollateX/Stemmaweb, step through passages, filter by `VariantCategory` or variants-only, interactively reclassify any variation place's `VariantCategory`, toggle **Run stemma** (live Neighbor-Joining Newick + Fitch parsimony + Split Decomposition contamination check excluding orthographic variants), and copy TEI parallel-segmentation XML, GraphML, CSV, Newick, or NEXUS directly.
 
-### Phylogenetic Stemmatology, Bootstrap Support & Contamination Analysis (`DH-09`, `DH-19`, `DH-28`, `DH-35`)
+### Phylogenetic Stemmatology, Bootstrap Support & Contamination Analysis (`DH-09`, `DH-19`, `DH-28`, `DH-47`)
 Complements CrispFolio's existing **CBGM** genealogy (`folio family`) with undirected phylogenetic methods that work even without manual editorial priority judgements and explicitly expose **manuscript contamination**:
 
 - **Character Matrix, NEXUS & Agreement Matrix CSV:** Excludes orthographic-only sites by default; exports `TAXA`, `CHARACTERS`, and `DISTANCES` NEXUS blocks readable by SplitsTree, PAUP*, and RAxML, plus pairwise witness agreement percentage CSV (`--export=agreement-csv` / `witnessAgreementCsv`).
-- **Trees, Parsimony & Felsenstein Bootstrap (`DH-35`):** Saitou–Nei **Neighbor-Joining**, **UPGMA**, **Newick** round-trip, exact **Fitch (1971) maximum parsimony**, and deterministic **Felsenstein non-parametric bootstrap** (`--bootstrap=100` / `bootstrapSupport`) scoring clade robustness (%) and emitting bootstrap-annotated Newick trees.
+- **Trees, Parsimony & Felsenstein Bootstrap (`DH-47`):** Saitou–Nei **Neighbor-Joining**, **UPGMA**, **Newick** round-trip, exact **Fitch (1971) maximum parsimony**, and deterministic **Felsenstein non-parametric bootstrap** (`--bootstrap=100` / `bootstrapSupport`) scoring clade robustness (%) and emitting bootstrap-annotated Newick trees.
 - **Split Decomposition:** Bandelt–Dress split network computation reporting incompatible split pairs and reticulation ratio (`--export=splits-nexus` for SplitsTree).
 
 ```sh

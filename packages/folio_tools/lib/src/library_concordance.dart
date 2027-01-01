@@ -11,10 +11,14 @@ typedef LibraryConcordanceResult = ({
 
 /// Discover stored links using only layer names during the target inventory.
 /// Open candidates sequentially and retain at most the current source/target.
+/// When [inspectLayers] is supplied (e.g. header-only `FOLIO1` directory read),
+/// target inventory avoids loading full pack payloads; targets are only opened
+/// for source editions that actually match [query].
 /// No downloads, model inference, or synthetic alignment are performed.
 Future<LibraryConcordanceResult?> searchLibraryConcordance({
   required Iterable<PackInfo> installed,
   required Future<Pack> Function(String) open,
+  Future<Set<String>> Function(String)? inspectLayers,
   required String sourceLanguage,
   required String targetLanguage,
   required String query,
@@ -31,6 +35,12 @@ Future<LibraryConcordanceResult?> searchLibraryConcordance({
       .where((i) => i.language == sourceLanguage && (author == null || i.author == author))
       .toList();
   final targets = texts.values.where((i) => i.language == targetLanguage).toList();
+  if (sourceLanguage == targetLanguage ||
+      query.trim().isEmpty ||
+      sources.isEmpty ||
+      targets.isEmpty) {
+    return (rows: <BilingualRendering>[], pairs: 0, unreadable: <String>[]);
+  }
   final search = BilingualConcordance(query, author: author, includeDoubtful: includeDoubtful);
   final unreadable = <String>{};
   final targetLayers = <String, Set<String>>{};
@@ -46,13 +56,23 @@ Future<LibraryConcordanceResult?> searchLibraryConcordance({
     }
   }
 
-  if (sourceLanguage == targetLanguage || query.trim().isEmpty) {
-    return (rows: <BilingualRendering>[], pairs: 0, unreadable: <String>[]);
+  Future<Set<String>?> readLayers(String id) async {
+    if (inspectLayers != null) {
+      try {
+        return await inspectLayers(id);
+      } catch (_) {
+        unreadable.add(id);
+        return null;
+      }
+    }
+    final pack = await read(id);
+    return pack?.layerNames.toSet();
   }
+
   for (final info in targets) {
     if (stopped()) return null;
-    final pack = await read(info.id);
-    if (pack != null) targetLayers[info.id] = pack.layerNames.toSet();
+    final layers = await readLayers(info.id);
+    if (layers != null) targetLayers[info.id] = layers;
     progress?.call(++done, total);
     await Future<void>.delayed(Duration.zero);
   }
@@ -61,10 +81,15 @@ Future<LibraryConcordanceResult?> searchLibraryConcordance({
     final source = await read(info.id);
     if (source != null) {
       final layers = source.layerNames.toSet();
+      final hasHit = search.hasMatchIn(source);
       for (final target in targets) {
         if (stopped()) return null;
         final theirs = targetLayers[target.id];
         if (theirs == null || !storedConcordancePair(info, layers, target, theirs)) continue;
+        if (!hasHit) {
+          search.recordCheckedPair(source.info, target);
+          continue;
+        }
         final pack = await read(target.id);
         if (stopped()) return null;
         if (pack != null &&

@@ -156,5 +156,25 @@ void main() {
       expect(await lib.deleteOverlay('ov-base', 'ov-layer'), isTrue);
       expect(await lib.overlaysOf('ov-base'), isEmpty);
     });
+
+    test(
+      'ARI-05: FolderLibrary.inspectLayerNames reads header layers without opening pack',
+      () async {
+        final dir = Directory.systemTemp.createTempSync('ari05_layers_');
+        addTearDown(() => dir.deleteSync(recursive: true));
+        final lib = FolderLibrary(dir, useMmap: true);
+        final target = Pack.open(
+          (PackBuilder(_info('tgt-en'))
+                ..passage('1.1')
+                ..token('word', layers: {linkLayer('src-grc'): '1'}))
+              .build(),
+        );
+        lib.save('tgt-en', target.bytes);
+
+        final layers = await lib.inspectLayerNames('tgt-en');
+        expect(layers, equals(target.layerNames.toSet()));
+        expect(layers, contains(linkLayer('src-grc')));
+      },
+    );
   });
 }

@@ -897,6 +897,65 @@ class TerminologyConcordance {
     );
   }
 
+  /// Builds an edition × concept frequency matrix across [packs] for
+  /// comparative stylometry, correspondence analysis, and Digital Humanities
+  /// corpus tables (`SCH-03 × DH`).
+  ///
+  /// When [domain] is non-empty, restricts columns to concepts whose primary or
+  /// full domain contains [domain] (case-insensitive). When [maxConcepts] > 0,
+  /// retains only the top [maxConcepts] columns by corpus passage total.
+  ConceptMatrix conceptMatrix(List<Pack> packs, {String? domain, int maxConcepts = 0}) {
+    final domFilter = (domain ?? '').trim().toLowerCase();
+    final profiles = <WorkTermProfile>[for (final p in packs) profileWork(p, maxRefsPerConcept: 1)];
+    final totalByConcept = <String, int>{};
+    final labelByConcept = <String, String>{};
+    final domainByConcept = <String, String>{};
+    final perEditionCounts = <Map<String, int>>[];
+
+    for (final wp in profiles) {
+      final counts = <String, int>{};
+      for (final e in wp.entries) {
+        if (domFilter.isNotEmpty && !e.domain.toLowerCase().contains(domFilter)) continue;
+        counts[e.conceptId] = e.passageCount;
+        totalByConcept[e.conceptId] = (totalByConcept[e.conceptId] ?? 0) + e.passageCount;
+        labelByConcept[e.conceptId] = e.label;
+        domainByConcept[e.conceptId] = e.domain;
+      }
+      perEditionCounts.add(counts);
+    }
+
+    final orderedIds = totalByConcept.keys.toList()
+      ..sort((a, b) {
+        final cmp = totalByConcept[b]!.compareTo(totalByConcept[a]!);
+        return cmp != 0 ? cmp : labelByConcept[a]!.compareTo(labelByConcept[b]!);
+      });
+    final selectedIds = maxConcepts > 0 ? orderedIds.take(maxConcepts).toList() : orderedIds;
+
+    final rows = <ConceptMatrixRow>[
+      for (var i = 0; i < profiles.length; i++)
+        ConceptMatrixRow(
+          editionId: profiles[i].editionId,
+          editionTitle: profiles[i].editionTitle,
+          language: profiles[i].language,
+          totalPassages: profiles[i].totalPassages,
+          counts: List<int>.unmodifiable([
+            for (final cid in selectedIds) perEditionCounts[i][cid] ?? 0,
+          ]),
+        ),
+    ];
+
+    return ConceptMatrix(
+      conceptIds: List<String>.unmodifiable(selectedIds),
+      conceptLabels: List<String>.unmodifiable([
+        for (final cid in selectedIds) labelByConcept[cid]!,
+      ]),
+      conceptDomains: List<String>.unmodifiable([
+        for (final cid in selectedIds) domainByConcept[cid]!,
+      ]),
+      rows: List<ConceptMatrixRow>.unmodifiable(rows),
+    );
+  }
+
   /// Returns all philosophical concepts matching a tapped [word] (and optional
   /// [lemma]) in [language] (`SCH-03`).
   List<TermConcept> conceptsForWord(String word, String language, {String? lemma}) {
@@ -2040,5 +2099,134 @@ String exportConceptNetworkDot(List<ConceptCoOccurrence> coOccurrences, {String 
     );
   }
   out.writeln('}');
+  return out.toString();
+}
+
+/// One edition row in an edition × concept frequency matrix (`SCH-03 × DH`).
+class ConceptMatrixRow {
+  const ConceptMatrixRow({
+    required this.editionId,
+    required this.editionTitle,
+    required this.language,
+    required this.totalPassages,
+    required this.counts,
+  });
+
+  final String editionId;
+  final String editionTitle;
+  final String language;
+  final int totalPassages;
+
+  /// Passage counts aligned with [ConceptMatrix.conceptIds].
+  final List<int> counts;
+
+  /// Sum of concept passage counts in this edition row.
+  int get totalConceptHits => counts.fold<int>(0, (a, b) => a + b);
+
+  /// Normalized passage frequency per 1,000 passages for column [conceptIndex].
+  double ratePerThousand(int conceptIndex) =>
+      totalPassages <= 0 ? 0.0 : (counts[conceptIndex] * 1000.0) / totalPassages;
+
+  Map<String, Object?> toJson() => {
+    'editionId': editionId,
+    'editionTitle': editionTitle,
+    'language': language,
+    'totalPassages': totalPassages,
+    'totalConceptHits': totalConceptHits,
+    'counts': counts,
+  };
+}
+
+/// Edition × philosophical-concept frequency matrix across a multilingual
+/// subcorpus, ready for R/Python stylometry, correspondence analysis, or
+/// comparative corpus heatmaps (`SCH-03 × DH`).
+class ConceptMatrix {
+  const ConceptMatrix({
+    required this.conceptIds,
+    required this.conceptLabels,
+    required this.conceptDomains,
+    required this.rows,
+  });
+
+  final List<String> conceptIds;
+  final List<String> conceptLabels;
+  final List<String> conceptDomains;
+  final List<ConceptMatrixRow> rows;
+
+  /// Column totals across all edition rows.
+  List<int> get columnTotals => [
+    for (var j = 0; j < conceptIds.length; j++) rows.fold<int>(0, (sum, r) => sum + r.counts[j]),
+  ];
+
+  Map<String, Object?> toJson() => {
+    'editionCount': rows.length,
+    'conceptCount': conceptIds.length,
+    'conceptIds': conceptIds,
+    'conceptLabels': conceptLabels,
+    'conceptDomains': conceptDomains,
+    'columnTotals': columnTotals,
+    'rows': [for (final r in rows) r.toJson()],
+  };
+}
+
+String _csvCell(String s) {
+  final cleaned = s.replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  if (cleaned.contains(',') || cleaned.contains('"')) {
+    return '"${cleaned.replaceAll('"', '""')}"';
+  }
+  return cleaned;
+}
+
+/// Serializes a [ConceptMatrix] to UTF-8 TSV (`edition_id`, `title`,
+/// `language`, `total_passages`, followed by one column per concept ID).
+/// When [perThousand] is true, emits passage rates per 1,000 passages rounded
+/// to 2 decimal places instead of raw passage counts (`SCH-03 × DH`).
+String exportConceptMatrixTsv(ConceptMatrix matrix, {bool perThousand = false}) {
+  final header = [
+    'edition_id',
+    'title',
+    'language',
+    'total_passages',
+    for (final cid in matrix.conceptIds) _tsvCell(cid),
+  ].join('\t');
+  final out = StringBuffer('$header\n');
+  for (final r in matrix.rows) {
+    out.writeln(
+      [
+        _tsvCell(r.editionId),
+        _tsvCell(r.editionTitle),
+        _tsvCell(r.language),
+        '${r.totalPassages}',
+        for (var j = 0; j < r.counts.length; j++)
+          perThousand ? r.ratePerThousand(j).toStringAsFixed(2) : '${r.counts[j]}',
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Serializes a [ConceptMatrix] to RFC 4180 UTF-8 CSV for R/Python/pandas
+/// (`SCH-03 × DH`).
+String exportConceptMatrixCsv(ConceptMatrix matrix, {bool perThousand = false}) {
+  final header = [
+    'edition_id',
+    'title',
+    'language',
+    'total_passages',
+    for (final cid in matrix.conceptIds) _csvCell(cid),
+  ].join(',');
+  final out = StringBuffer('$header\n');
+  for (final r in matrix.rows) {
+    out.writeln(
+      [
+        _csvCell(r.editionId),
+        _csvCell(r.editionTitle),
+        _csvCell(r.language),
+        '${r.totalPassages}',
+        for (var j = 0; j < r.counts.length; j++)
+          perThousand ? r.ratePerThousand(j).toStringAsFixed(2) : '${r.counts[j]}',
+      ].join(','),
+    );
+  }
   return out.toString();
 }
