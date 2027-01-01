@@ -499,6 +499,21 @@ void main() {
       contains('recognition-anerkennung'),
     );
     expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(220));
+    expect(concordance.lookup('ratio sufficiens').map((c) => c.id), contains('sufficient-reason'));
+    expect(concordance.lookup('γνῶθι σεαυτόν').map((c) => c.id), contains('self-knowledge'));
+    expect(concordance.lookup('Lebenswelt').map((c) => c.id), contains('lifeworld-lebenswelt'));
+    expect(concordance.lookup('μονάς').map((c) => c.id), contains('monad-monas'));
+    expect(concordance.lookup('التنزيه').map((c) => c.id), contains('transcendence'));
+    expect(
+      concordance.lookup('kategorischer Imperativ').map((c) => c.id),
+      contains('categorical-imperative'),
+    );
+    expect(concordance.lookup('Entfremdung').map((c) => c.id), contains('alienation-entfremdung'));
+    expect(concordance.lookup('रस').map((c) => c.id), contains('aesthetic-taste-rasa'));
+    expect(concordance.lookup('ध्वनि').map((c) => c.id), contains('poetic-suggestion-dhvani'));
+    expect(concordance.lookup('निर्वाण').map((c) => c.id), contains('extinction-nirvana-fana'));
+    expect(concordance.lookup('θαυμάζειν').map((c) => c.id), contains('philosophical-wonder'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -516,7 +531,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'recognition-anerkennung');
+    expect(fromJson.last.id, 'philosophical-wonder');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
@@ -629,6 +644,23 @@ void main() {
       startsWith('concept_id\tlabel\tdomain\twork_count\ttotal_passages\tlanguages\t'),
     );
     expect(corpusTsv, contains('virtue-arete\tVirtue / Excellence\tEthics\t2\t3\t'));
+
+    // Concept progression across passage bins + GraphML/DOT co-occurrence network export (`SCH-03 × DH`).
+    final prog = concordance.conceptProgression(deWork, bins: 3);
+    expect(prog.binLabels, ['1', '2', '3']);
+    final virtueSeries = prog.series.firstWhere((s) => s.conceptId == 'virtue-arete');
+    expect(virtueSeries.binCounts, [1, 1, 0]);
+    final progTsv = exportConceptProgressionTsv(prog);
+    expect(progTsv, startsWith('concept_id\tlabel\tdomain\ttotal_passages\t1\t2\t3'));
+    expect(progTsv, contains('virtue-arete\tVirtue / Excellence\tEthics\t2\t1\t1\t0'));
+
+    final gml = exportConceptNetworkGraphMl(corpus.coOccurrences, title: 'Ethics Corpus');
+    expect(gml, contains('<graphml '));
+    expect(gml, contains('<node id="virtue-arete">'));
+    expect(gml, contains('<edge id="e0"'));
+    final dot = exportConceptNetworkDot(corpus.coOccurrences, title: 'Ethics Corpus');
+    expect(dot, startsWith('graph "Ethics Corpus" {'));
+    expect(dot, contains('--'));
   });
 
   test(

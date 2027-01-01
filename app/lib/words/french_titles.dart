@@ -415,4 +415,7 @@ const frenchTitles = {
   "Apology of the Augsburg Confession": "Apologie de la Confession d’Augsbourg",
   "Heidelberg Catechism": "Catéchisme de Heidelberg",
   "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
+  "al-Qāmūs al-muḥīṭ · القاموس المحيط": "al-Qāmūs al-muḥīṭ · القاموس المحيط",
+  "ILC4CLARIN · selected Arabic articles from 26 sections":
+      "ILC4CLARIN · articles arabes sélectionnés de 26 sections",
 };

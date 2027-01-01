@@ -317,7 +317,7 @@ void main() {
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(185));
+      expect(resolvedConcepts, greaterThanOrEqualTo(205));
     },
   );
 }

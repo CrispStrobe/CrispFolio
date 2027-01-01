@@ -169,6 +169,14 @@ void main() {
         ('BSB', 'work:shankara/brahmasutrabhashya'),
         ('MMK', 'work:nagarjuna/mulamadhyamakakarika'),
         ('KrV', 'work:kant/kritik-der-reinen-vernunft'),
+        ('KpV', 'work:kant/kritik-der-praktischen-vernunft'),
+        ('KU', 'work:kant/kritik-der-urteilskraft'),
+        ('WdL', 'work:hegel/wissenschaft-der-logik'),
+        ('Arist. Poet.', 'work:aristotle/poetics'),
+        ('Arist. Cael.', 'work:aristotle/de-caelo'),
+        ('Pl. Soph.', 'work:plato/sophist'),
+        ('Maim. Millot', 'work:maimonides/millot-ha-higgayon'),
+        ('Leibniz, Théodicée', 'work:leibniz/theodicee'),
       ]) {
         expect(
           resolveCitationWorkId(HistoricalDictionaryCitation(work: work, ref: '1')),
