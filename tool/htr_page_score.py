@@ -77,10 +77,11 @@ def layout_scores(reference, predicted, reference_size, prediction_size):
             used.add(j)
     order = [matches[i] for i in sorted(matches)]
     return {
+        'geometry_reference_pages': int(bool(gold)),
         'geometry_reference_lines': len(gold), 'geometry_prediction_lines': len(found),
         'geometry_matched_lines': len(matches),
         'unmatched_reference_boxes': len(gold) - len(matches),
-        'unmatched_prediction_boxes': len(found) - len(matches),
+        'unmatched_prediction_boxes': len(found) - len(matches) if gold else 0,
         'reading_order_pairs': len(order) * (len(order) - 1) // 2,
         'reading_order_inversions': sum(x > y for x, y in combinations(order, 2)),
     }
@@ -114,10 +115,17 @@ def score_panel(panel_file, predictions, reading='primary', order='page-xml'):
         scope, split = item['scope'], item['split']
         if scope not in ('whole-page', 'annotated-text') or split not in ('held-out', 'in-domain', 'unverified'):
             raise ValueError(f'{key}: expected a reference scope and training-exposure split')
-        reference_bytes = (panel_file.parent / item['reference']).read_bytes()
+        reference_file = panel_file.parent / item['reference']
+        reference_bytes = reference_file.read_bytes()
         if sha256(reference_bytes).hexdigest() != item['sha256']:
-            raise ValueError(f'{key}: reference XML checksum failed')
-        reference, reference_size = page_lines(reference_bytes)
+            raise ValueError(f'{key}: reference checksum failed')
+        if reference_file.suffix == '.txt':
+            reference, reference_size = [], (1, 1)
+            expected_lines = [line for line in reference_bytes.decode('utf-8').splitlines()
+                              if line.strip()]
+        else:
+            reference, reference_size = page_lines(reference_bytes)
+            expected_lines = [line.text for line in reference]
         folder = predictions / key
         prediction = folder / 'page.xml'
         if prediction.is_file():
@@ -129,10 +137,10 @@ def score_panel(panel_file, predictions, reading='primary', order='page-xml'):
         else:
             lines, prediction_size, output = [], reference_size, []
         metrics = {'pages': 1, 'missing_pages': int(not prediction.is_file()),
-                   'reference_lines': len(reference), 'prediction_lines': len(lines),
+                   'reference_lines': len(expected_lines), 'prediction_lines': len(lines),
                    **layout_scores(reference, lines, reference_size, prediction_size)}
         for mode in ('nfc', 'nfd'):
-            expected = normalize_text(' '.join(line.text for line in reference), mode)
+            expected = normalize_text(' '.join(expected_lines), mode)
             actual = normalize_text(' '.join(output), mode)
             if not expected:
                 raise ValueError(f'{key}: no reference text')
@@ -150,7 +158,7 @@ def score_panel(panel_file, predictions, reading='primary', order='page-xml'):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('references', type=Path, help='JSON inventory of pinned PAGE XML or ALTO references')
+    parser.add_argument('references', type=Path, help='JSON inventory of pinned PAGE, ALTO or plain-text references')
     parser.add_argument('predictions', type=Path, help='Worker directory with <page-id>/page.xml')
     parser.add_argument('--reading', choices=('primary', 'alternative'), default='primary')
     parser.add_argument('--order', choices=('page-xml', 'two-column-ltr', 'two-column-rtl'),
