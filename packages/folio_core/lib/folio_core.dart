@@ -164,3 +164,4 @@ export 'src/commentary_map.dart';
 export 'src/topic_model.dart';
 export 'src/authorship.dart';
 export 'src/grammar_profile.dart';
+export 'src/eckhart_concordance.dart';
