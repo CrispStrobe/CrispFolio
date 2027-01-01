@@ -1894,6 +1894,19 @@ class _ReaderState extends State<_Reader> {
               },
             ),
           ],
+          if (_info.id == 'church.npnf2-14')
+            (
+              Icons.menu_book,
+              tr('Seven ecumenical councils'),
+              () async {
+                final pack = _pack;
+                final target = await showCouncilGuide(context, (ref) {
+                  return pack.find(ref).where((p) => pack.refs[p] == ref).firstOrNull;
+                });
+                if (!mounted || target == null || !identical(pack, _pack)) return;
+                _jump(target);
+              },
+            ),
           if (const {'bible', 'plain'}.contains(_info.references) && _pack.passageCount > 0)
             (
               Icons.calendar_today,
