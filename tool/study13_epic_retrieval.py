@@ -1,6 +1,7 @@
 """Reproduce scholar-curated historical verse retrieval with real Passim and CrispFolio."""
 import argparse
 from collections import defaultdict
+import gzip
 import hashlib
 import json
 import math
@@ -18,7 +19,7 @@ PINS = {
 QUERY_COUNT = 64
 BUDGET = 10
 # Character shingles appropriate to short verse lines, fixed before evaluating gold.
-PASSIM_ARGS = ["--all-pairs", "--pairwise", "--fields", "role",
+PASSIM_ARGS = ["--output-format", "json", "--all-pairs", "--pairwise", "--fields", "role",
                "--filterpairs", "role = 'query' AND role2 = 'source'",
                "--n", "12", "--min-match", "2", "--min-align", "18", "--maxDF", "200"]
 
@@ -28,7 +29,8 @@ def dump(path, obj):
 
 
 def jsonl(path):
-    with path.open(encoding="utf-8") as f:
+    with (gzip.open(path, "rt", encoding="utf-8") if path.suffix == ".gz"
+          else path.open(encoding="utf-8")) as f:
         for line in f:
             if line.strip():
                 yield json.loads(line)
@@ -104,7 +106,12 @@ def passim_rankings(directory, queries, sources):
     if not (directory / "_SUCCESS").is_file():
         raise ValueError("Passim alignment output missing completion marker")
     scores = {q: {} for q in queries}
-    for path in sorted(directory.glob("part-*.json")):
+    parts = sorted(p for p in directory.rglob("part-*") if p.is_file())
+    if not parts:
+        raise ValueError(f"No Spark alignment part files: {directory}")
+    for path in parts:
+        if not (path.name.endswith(".json") or path.name.endswith(".json.gz")):
+            raise ValueError(f"Unexpected Spark alignment part format: {path.name}")
         for row in jsonl(path):
             q, s = row["id"], row["id2"]
             if q not in queries or s not in sources:
@@ -168,7 +175,7 @@ def compare(out):
     control_sources = unique([x for x in control if x["role"] == "source"], "id")
     control_run = passim_rankings(out / "control-passim" / "align.json", control_queries, control_sources)
     if control_run != {"control-query": ["control-source"]}:
-        raise ValueError("Passim failed the independent duplicate-text execution control")
+        raise ValueError(f"Passim failed the independent duplicate-text execution control: {control_run!r}")
     passim = passim_rankings(out / "passim" / "align.json", queries, sources)
     results = {
         "crispfolio_lexical": evaluate(folio, gold, set(sources)),

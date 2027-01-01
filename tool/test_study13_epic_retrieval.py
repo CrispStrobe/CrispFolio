@@ -1,3 +1,4 @@
+import gzip
 import json
 from pathlib import Path
 import tempfile
@@ -33,10 +34,16 @@ class EpicRetrievalTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "completion marker"):
                 passim_rankings(directory, queries, sources)
             (directory / "_SUCCESS").touch()
+            with self.assertRaisesRegex(ValueError, "No Spark alignment part files"):
+                passim_rankings(directory, queries, sources)
+            (directory / "part-00000.json").touch()
             self.assertEqual(passim_rankings(directory, queries, sources), {"q": []})
             row = {"id": "q", "id2": "s", "begin": 0, "end": 4,
                    "begin2": 0, "end2": 4, "matches": 4}
             (directory / "part-00000.json").write_text(json.dumps(row) + "\n" + json.dumps(row))
+            self.assertEqual(passim_rankings(directory, queries, sources), {"q": ["s"]})
+            with gzip.open(directory / "part-00001.json.gz", "wt", encoding="utf-8") as f:
+                f.write(json.dumps(row) + "\n")
             self.assertEqual(passim_rankings(directory, queries, sources), {"q": ["s"]})
             row["end2"] = 5
             (directory / "part-00000.json").write_text(json.dumps(row))

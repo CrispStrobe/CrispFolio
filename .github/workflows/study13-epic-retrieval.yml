@@ -39,13 +39,18 @@ jobs:
           SPARK_SUBMIT_ARGS: '--master local[2] --driver-memory 3g --conf spark.ui.enabled=false'
           SPARK_LOCAL_IP: '127.0.0.1'
         run: |
-          seriatim --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 12 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/input.jsonl study13-epic-output/passim
+          seriatim --output-format json --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 12 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/input.jsonl study13-epic-output/passim
       - name: Run a separate positive execution control with identical parameters
         env:
           SPARK_SUBMIT_ARGS: '--master local[2] --driver-memory 3g --conf spark.ui.enabled=false'
           SPARK_LOCAL_IP: '127.0.0.1'
         run: |
-          seriatim --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 12 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/control.jsonl study13-epic-output/control-passim
+          seriatim --output-format json --all-pairs --pairwise --fields role --filterpairs "role = 'query' AND role2 = 'source'" --n 12 --min-match 2 --min-align 18 --maxDF 200 study13-epic-output/control.jsonl study13-epic-output/control-passim
+      - name: Inspect synthetic control outputs (never archive historical source texts)
+        if: ${{ !cancelled() }}
+        run: |
+          find study13-epic-output/control-passim -type f -path '*/align.json/*' -printf '%p %s bytes\n' || true
+          find study13-epic-output/passim -type f -path '*/align.json/*' -printf '%f %s bytes\n' || true
       - name: Evaluate known-positive retrieval at equal review budget
         run: python tool/study13_epic_retrieval.py compare study13-epic-output
       - name: Archive benchmark receipts
@@ -56,4 +61,6 @@ jobs:
           path: |
             study13-epic-output/receipt.json
             study13-epic-output/folio.json
+            study13-epic-output/control.jsonl
+            study13-epic-output/control-passim/align.json/part-*
           if-no-files-found: warn
