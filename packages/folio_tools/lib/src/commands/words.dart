@@ -472,7 +472,9 @@ Json? _firstArabicReading(String source, List<Json> forms, String? chosen) {
   for (final c in forms) {
     final form = c['diac'];
     if (form is String &&
-        (chosen == null ? compatibleArabicReading(source, form) : chosen == form)) {
+        (chosen == null
+            ? compatibleArabicReading(source, form)
+            : sameArabicReading(form, chosen))) {
       return c;
     }
   }
@@ -541,7 +543,7 @@ int _governedReading(Pack pack, int token, List<Json> forms, int left) {
     final form = c['diac'];
     return c['mod'] == rule.$3 &&
         form is String &&
-        (token != left || chosen == null || form == chosen) &&
+        (token != left || chosen == null || sameArabicReading(form, chosen)) &&
         compatibleArabicReading(source, form) &&
         const ['pos', 'root', 'num'].every((key) => c[key] == verb[key]);
   }
@@ -772,12 +774,12 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     if (joined(left) && words.value(left + 1) == 'بعد' && after.value(left + 1).contains(':')) {
       final other = token == left ? left + 1 : left;
       if (AddedMarks.of(pack, other)?.chosen == true &&
-          shownWholeWord(pack, other) != (token == left ? 'بَعْدُ' : 'أَمَّا')) {
+          !sameArabicReading(shownWholeWord(pack, other), token == left ? 'بَعْدُ' : 'أَمَّا')) {
         return -1;
       }
       return forms.indexWhere(
         (c) => token == left
-            ? c['diac'] == 'أَمَّا' && c['pos'] == 'part_focus'
+            ? sameArabicReading(c['diac'], 'أَمَّا') && c['pos'] == 'part_focus'
             : c['diac'] == 'بَعْدُ' && c['pos'] == 'noun',
       );
     }
@@ -811,7 +813,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
         final at = start + i;
         if ((i > 0 && !joined(at - 1)) || words.value(at) != _basmala[i]) return false;
         if (AddedMarks.of(pack, at)?.chosen == true &&
-            shownWholeWord(pack, at) != _basmalaForms[i]) {
+            !sameArabicReading(shownWholeWord(pack, at), _basmalaForms[i])) {
           return false;
         }
       }
@@ -819,7 +821,9 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
     }
 
     if (matchesInvocation()) {
-      return forms.indexWhere((c) => c['cas'] == 'g' && c['diac'] == _basmalaForms[invocation]);
+      return forms.indexWhere(
+        (c) => c['cas'] == 'g' && sameArabicReading(c['diac'], _basmalaForms[invocation]),
+      );
     }
   }
 
@@ -923,11 +927,13 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
         !shownWholeWord(pack, token - 1).endsWith('لَا')) {
       return -1;
     }
-    return forms.indexWhere((c) => c['diac'] == 'بُدَّ' && c['pos'] == 'noun' && c['cas'] == 'a');
+    return forms.indexWhere(
+      (c) => sameArabicReading(c['diac'], 'بُدَّ') && c['pos'] == 'noun' && c['cas'] == 'a',
+    );
   }
   if (negation.contains(source) && joined(token) && words.value(token + 1) == 'بد') {
     if (AddedMarks.of(pack, token + 1)?.chosen == true &&
-        shownWholeWord(pack, token + 1) != 'بُدَّ') {
+        !sameArabicReading(shownWholeWord(pack, token + 1), 'بُدَّ')) {
       return -1;
     }
     return forms.indexWhere(
@@ -1058,7 +1064,7 @@ int _classicalPreference(Pack pack, int token, List<Json> forms) {
   final noun = _firstArabicReading(surface, list, selected);
   if (noun == null || noun['pos'] != 'noun' || !governed(first, terminal ? noun : top)) return -1;
   final match = _constructIndex(surface, list, noun);
-  if (match < 0 || (fixed && list[match]['diac'] != selected)) return -1;
+  if (match < 0 || (fixed && !sameArabicReading(list[match]['diac'], selected))) return -1;
   return index;
 }
 
@@ -1114,7 +1120,7 @@ int _constructIndex(String source, List<Json> forms, Json top) {
       ? _cachedClassical(pack, token, candidates, pack.layer(classicalLayer)?.value(token))
       : -1;
   final selected = chosen != null
-      ? candidates.indexWhere((c) => c['diac'] == chosen)
+      ? candidates.indexWhere((c) => sameArabicReading(c['diac'], chosen))
       : suggestion >= 0
       ? suggestion
       : cached >= 0

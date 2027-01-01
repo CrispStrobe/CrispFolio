@@ -19,7 +19,7 @@ Iterable<String> arabicTermKeys(Pack pack, int token) sync* {
       if (rows is List) {
         final proposal = rows
             .whereType<Map<String, dynamic>>()
-            .where((row) => chosen == null || row['diac'] == chosen)
+            .where((row) => chosen == null || sameArabicReading(row['diac'], chosen))
             .firstOrNull;
         if (proposal?['lex'] case final String lemma) yield normalizeArabic(lemma);
       }

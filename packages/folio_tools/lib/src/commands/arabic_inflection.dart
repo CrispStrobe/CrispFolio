@@ -36,7 +36,9 @@ Future<List<ArabicFormMatch>> arabicFormMatches(
     final readings = [
       for (final c in candidates)
         if (c['diac'] case final String diac
-            when chosen == null ? compatibleArabicReading(form, diac) : diac == chosen)
+            when chosen == null
+                ? compatibleArabicReading(form, diac)
+                : sameArabicReading(diac, chosen))
           c,
     ];
     if (readings.isEmpty) continue;

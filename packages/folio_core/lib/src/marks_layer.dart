@@ -635,8 +635,9 @@ Uint8List _withReadings(Pack pack, List<(int, String)> changes) {
     final before = AddedMarks.of(pack, token) ?? const AddedMarks._(), letters = _letters(reading);
     final (from, to) = _wholeWord(pack, token);
     final own = [for (var t = from; t < to; t++) ..._letters(words.value(t))];
+    final arabic = hasCaseEndings(pack.info.language);
     String bare(List<String> letters) =>
-        [for (final l in letters) String.fromCharCode(l.runes.first)].join();
+        String.fromCharCodes(letters.map((l) => (arabic ? _composeSeats(l) : l).runes.first));
     if (bare(own) != bare(letters)) throw StateError('Marks changed the letters');
     // A model's share does not compare with those of the texts.
     final share = before.byModel ? 0.0 : before.share ?? 0.0;
@@ -645,7 +646,8 @@ Uint8List _withReadings(Pack pack, List<(int, String)> changes) {
         if (!before.unknown) (_shownIn(pack, (from, to)), share),
         ...before.others,
       ])
-        if (text != reading) '$text:${AddedMarks._percent(share)}',
+        if (arabic ? !sameArabicReading(text, reading) : text != reading)
+          '$text:${AddedMarks._percent(share)}',
     ].join(' ');
     var at = 0;
     for (var t = from; t < to; t++) {
@@ -683,18 +685,31 @@ bool _canChooseArabicReading(Pack pack, int token, String reading) {
   }
   try {
     final values = jsonDecode(raw);
-    return values is List && values.any((v) => v is Map && v['diac'] == reading);
+    return values is List && values.any((v) => v is Map && sameArabicReading(v['diac'], reading));
   } on FormatException {
     return false;
   }
 }
+
+/// Exact reading identity across Unicode encodings. Missing annotations
+/// never match. Vowels, shadda, hamza and case endings remain significant.
+bool sameArabicReading(Object? form, String? chosen) =>
+    form is String &&
+    chosen != null &&
+    chosen.isNotEmpty &&
+    (form == chosen || compose(form) == compose(chosen));
+
+// Compose decomposed hamza and madda before stripping optional marks.
+// Ordinary Arabic tokens need no normalization for letter comparison.
+final _seatMarks = RegExp(r'[\u0653-\u0655]');
+String _composeSeats(String word) => _seatMarks.hasMatch(word) ? compose(word) : word;
 
 /// Whether a vocalization keeps every source letter, including hamza.
 bool sameArabicLetters(String source, String reading) {
   String letters(String word) => String.fromCharCodes(word.runes.where((r) => !isMark(r)));
   return reading.isNotEmpty &&
       !reading.contains(RegExp(r'[\s:]')) &&
-      letters(source) == letters(reading);
+      letters(_composeSeats(source)) == letters(_composeSeats(reading));
 }
 
 /// Suggestions may fill gaps but must respect marks already in the edition.
@@ -702,7 +717,7 @@ bool sameArabicLetters(String source, String reading) {
 bool compatibleArabicReading(String source, String reading) {
   if (!sameArabicLetters(source, reading)) return false;
   if (!source.runes.any(isMark)) return true;
-  final original = _letters(source), proposal = _letters(reading);
+  final original = _letters(_composeSeats(source)), proposal = _letters(_composeSeats(reading));
   if (original.length != proposal.length) return false;
   for (var i = 0; i < original.length; i++) {
     for (final mark in original[i].runes.where(isMark)) {
