@@ -1862,6 +1862,9 @@ const german = {
   'Distribution': 'Verteilung',
   'Choose word aligner…': 'Wort-Aligner wählen…',
   'Choose word aligner': 'Wort-Aligner wählen',
+  'Latin–German morphology': 'Lateinisch-deutsche Morphologie',
+  'Experimental · Groups Latin lemmas and German word forms offline.':
+      'Experimentell · Gruppiert lateinische Lemmata und deutsche Wortformen offline.',
   'Statistical (built-in, offline)': 'Statistisch (eingebaut, offline)',
   'Co-occurrence alignment from the texts alone': 'Kookkurrenz-Ausrichtung allein aus den Texten',
   'Co-occurrence alignment with Arabic clitic stemming':

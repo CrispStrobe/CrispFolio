@@ -178,9 +178,11 @@ void main() {
       source: texts[0],
       translation: texts[1],
       helpers: [],
+      morphology: true,
       directions: null,
     ), (_) {});
     expect(Pack.open(bytes).layerNames, contains('link:a'));
+    expect(Pack.open(bytes).info.notes, contains('${linkNote('a')}morphology'));
   });
 
   test('linkWords isolate honours cancellation token', () async {
@@ -191,7 +193,7 @@ void main() {
     final token = CancellationToken()..cancel();
     await expectLater(
       linkWords(
-        (source: texts[0], translation: texts[1], helpers: [], directions: null),
+        (source: texts[0], translation: texts[1], helpers: [], morphology: false, directions: null),
         (_) {},
         cancel: token,
       ),
@@ -325,6 +327,29 @@ void main() {
     await expectLater(future, throwsA(isA<CancelledException>()));
     expect(shelf.linking.containsKey(('gnt', 'vulgate')), isFalse);
     expect(shelf.progress.linking('gnt', 'vulgate').value, isNull);
+  });
+
+  test('reverse morphology caches only the selected alignment method', () async {
+    final calls = <bool>[];
+    final shelf = Shelf(
+      MemoryStorage(),
+      openModels: (_) => FakeModels(),
+      linker: (job, progress, {cancel}) async {
+        calls.add(job.morphology);
+        return (startLinking(job)..run().forEach(progress)).pack;
+      },
+    );
+    addTearDown(shelf.dispose);
+    for (final (id, line) in [('la', 'Deus creavit'), ('de', 'Gott schuf')]) {
+      await shelf.add(importVerseLines(line, 'JHN 1:1', info(id, id, 'bible')).pack.build());
+    }
+    await shelf.linkWords('de', 'la', morphology: true);
+    await shelf.linkWords('de', 'la', morphology: true);
+    await shelf.linkWords('de', 'la');
+    expect(calls, [true, false]);
+    expect((await shelf.open('la')).info.notes, isNot(contains('${linkNote('de')}morphology')));
+    await shelf.add(greek().pack.build());
+    await expectLater(shelf.linkWords('gnt', 'la', morphology: true), throwsArgumentError);
   });
 
   test('reuse unchanged alignment across restart and invalidate changed input', () async {

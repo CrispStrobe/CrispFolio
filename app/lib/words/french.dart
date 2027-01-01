@@ -1857,6 +1857,9 @@ const french = {
   'Distribution': 'Répartition',
   'Choose word aligner…': 'Choisir l’aligneur de mots…',
   'Choose word aligner': 'Choisir l’aligneur de mots',
+  'Latin–German morphology': 'Morphologie latin–allemand',
+  'Experimental · Groups Latin lemmas and German word forms offline.':
+      'Expérimental · Regroupe hors ligne les lemmes latins et les formes allemandes.',
   'Statistical (built-in, offline)': 'Statistique (intégré, hors ligne)',
   'Co-occurrence alignment from the texts alone':
       'Alignement par cooccurrence à partir des textes seuls',

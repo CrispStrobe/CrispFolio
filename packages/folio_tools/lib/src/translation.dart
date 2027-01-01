@@ -17,8 +17,9 @@ String? alignmentFingerprint(
   Uint8List target,
   List<(Uint8List, Uint8List)> helpers,
   WordLinkModel? model,
-  MeaningSearchModel? semantic,
-) {
+  MeaningSearchModel? semantic, {
+  bool morphology = false,
+}) {
   if ((model != null && model.sha256 == null) || (semantic != null && semantic.sha256 == null)) {
     return null;
   }
@@ -28,6 +29,7 @@ String? alignmentFingerprint(
         utf8.encode(
           jsonEncode([
             'alignment-v1',
+            if (morphology) 'latin-german-v1',
             hash(source),
             hash(target),
             model?.id,
@@ -231,6 +233,7 @@ class TranslationLinks {
                 _translation,
                 info: info.withNotes([
                   ...others,
+                  if (morphology && judged.isEmpty) '${note}morphology',
                   if (judged.isNotEmpty) '$note${model!.credit} · ${model.matching.name}',
                 ]),
               )
@@ -268,7 +271,7 @@ class TranslationLinks {
       _source,
       _translation,
       helpers: _helpers,
-      useNumbers: useNumbers,
+      useNumbers: useNumbers && !morphology,
       morphology: morphology,
     );
   }
