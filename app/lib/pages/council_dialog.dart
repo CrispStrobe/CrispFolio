@@ -20,26 +20,47 @@ Future<int?> showCouncilGuide(BuildContext context, int? Function(String) resolv
     for (final (date, name, document, ref) in _councils)
       if (resolve(ref) case final int passage) (date, name, document, passage),
   ];
+  // Group numbered councils by their shared meeting place.
+  String site(String name) => name.replaceFirst(RegExp(r' I+$'), '');
+  String period(String date) => '${date[0]}00–${date[0]}99';
+  final sites = {for (final entry in entries) site(entry.$2)};
+  final periods = {for (final entry in entries) period(entry.$1)};
+  String? selected;
   return showDialog<int>(
     context: context,
-    builder: (context) => AlertDialog(
-      title: Text(tr('Seven ecumenical councils')),
-      content: entries.isEmpty
-          ? Text(tr('No matching passages in this edition.'))
-          : SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  for (final (date, name, document, passage) in entries)
-                    ListTile(
-                      title: Text('$date · ${tr(name)}'),
-                      subtitle: Text(tr(document)),
-                      onTap: () => Navigator.pop(context, passage),
-                    ),
-                ],
+    builder: (context) => StatefulBuilder(
+      builder: (context, refresh) => AlertDialog(
+        title: Text(tr('Seven ecumenical councils')),
+        content: entries.isEmpty
+            ? Text(tr('No matching passages in this edition.'))
+            : SingleChildScrollView(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    if (entries.length > 1)
+                      Wrap(
+                        spacing: 6,
+                        children: [
+                          for (final key in [...sites, ...periods])
+                            ChoiceChip(
+                              label: Text(sites.contains(key) ? tr(key) : key),
+                              selected: selected == key,
+                              onSelected: (active) => refresh(() => selected = active ? key : null),
+                            ),
+                        ],
+                      ),
+                    for (final (date, name, document, passage) in entries)
+                      if (selected == null || site(name) == selected || period(date) == selected)
+                        ListTile(
+                          title: Text('$date · ${tr(name)}'),
+                          subtitle: Text(tr(document)),
+                          onTap: () => Navigator.pop(context, passage),
+                        ),
+                  ],
+                ),
               ),
-            ),
-      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+        actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
+      ),
     ),
   );
 }
