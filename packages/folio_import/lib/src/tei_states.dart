@@ -153,6 +153,7 @@ class TeiStates {
       name: _name(e),
       siglum: siglum == null || siglum == own || siglum.isEmpty ? null : siglum,
       base: base,
+      sourceLinks: _sourceLinks(e),
       // What an own export says of a witness that was compared as a whole.
       collated: e.childElements.any(
         (c) => c.localName == 'note' && c.getAttribute('type') == 'collated',
@@ -173,6 +174,28 @@ class TeiStates {
   }
 
   static final _spaces = RegExp(r'\s+');
+
+  static List<String> _sourceLinks(XmlElement entry) {
+    final links = <String>{};
+    for (final reference in entry.descendantElements) {
+      if (!const {'ref', 'ptr'}.contains(reference.localName) ||
+          reference.ancestorElements
+              .takeWhile((element) => element != entry)
+              .any(
+                (element) =>
+                    const {'listWit', 'listBibl', 'listChange'}.contains(element.localName),
+              )) {
+        continue;
+      }
+      for (final target in (reference.getAttribute('target') ?? '').split(_spaces)) {
+        final url = Uri.tryParse(target);
+        if (url != null && (url.scheme == 'https' || url.scheme == 'http') && url.host.isNotEmpty) {
+          links.add(target);
+        }
+      }
+    }
+    return List.unmodifiable(links);
+  }
 
   /// What an entry says, without the lists in it.
   static String? _name(XmlElement e) {
@@ -781,6 +804,7 @@ List<TextState> handsAmong(Map<String, TextState> states, {Iterable<String>? use
       base: n > 1 && all.contains(before) ? before : base,
       siglum: out[id]?.siglum,
       collated: out[id]?.collated ?? false,
+      sourceLinks: out[id]?.sourceLinks ?? const [],
     );
     out.putIfAbsent(base, () => TextState(base));
   }

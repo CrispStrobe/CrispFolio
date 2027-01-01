@@ -28,6 +28,7 @@ class TextState {
     this.siglum,
     this.base,
     this.collated = false,
+    this.sourceLinks = const [],
   });
 
   /// What the readings call it: `M`, `01C1`, `corrector2`.
@@ -44,6 +45,9 @@ class TextState {
   /// Whether its whole text was compared with the edition. Then it has the words of the edition wherever
   /// nothing is said about it.
   final bool collated;
+
+  /// External source references attached to the witness or editor in the edition header.
+  final List<String> sourceLinks;
 
   String get sign => siglum ?? id;
 
@@ -77,6 +81,7 @@ class TextState {
     'siglum': ?siglum,
     'base': ?base,
     if (collated) 'collated': true,
+    if (sourceLinks.isNotEmpty) 'sourceLinks': sourceLinks,
   };
 
   static TextState fromJson(Map<String, Object?> j) => TextState(
@@ -87,6 +92,7 @@ class TextState {
     siglum: j['siglum'] as String?,
     base: j['base'] as String?,
     collated: j['collated'] == true,
+    sourceLinks: (j['sourceLinks'] as List?)?.cast<String>() ?? const [],
   );
 }
 

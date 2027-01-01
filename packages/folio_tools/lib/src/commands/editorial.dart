@@ -454,6 +454,7 @@ Future<Json> _witness(Library library, Json a) async {
         siglum: known?.siglum,
         base: known?.base,
         collated: true,
+        sourceLinks: known?.sourceLinks ?? const [],
       ),
     ],
   );

@@ -376,6 +376,7 @@ class _WitnessDialogState extends State<_WitnessDialog> {
                     siglum: known?.siglum,
                     base: known?.base,
                     collated: true,
+                    sourceLinks: known?.sourceLinks ?? const [],
                   ),
                 ),
           child: Text(tr('Take over')),

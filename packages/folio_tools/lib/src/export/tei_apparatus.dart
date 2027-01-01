@@ -181,6 +181,7 @@ class _TeiApparatus {
   String _named(TextState s) => [
     if (s.sign != idOf(s)) '<abbr type="siglum">${_x(s.sign)}</abbr>',
     if (s.name case final name?) _x(name),
+    for (final url in s.sourceLinks) '<ptr target="${_attribute(url)}"/>',
   ].join(' ');
 
   /// How the apparatus is encoded.

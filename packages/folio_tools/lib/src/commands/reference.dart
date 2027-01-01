@@ -1160,6 +1160,7 @@ Future<Json> _states(Library library, Json a) async {
               'places': places,
               'base': ?s.base,
               'name': ?s.name,
+              if (s.sourceLinks.isNotEmpty) 'sourceLinks': s.sourceLinks,
             },
       ],
     };

@@ -65,9 +65,9 @@ void main() {
   test('an apparatus stands in the text, with its witnesses in the header', () {
     final pack = _read('''
 <TEI><teiHeader><fileDesc><sourceDesc>
-<listWit><witness xml:id="M">Codex Mediceus<listWit><witness xml:id="Mc">its corrector</witness></listWit></witness>
+<listWit><witness xml:id="M">Codex Mediceus <ref target="https://example.org/canvas/1">facsimile</ref><listWit><witness xml:id="Mc">its corrector<ptr target="https://example.org/canvas/2"/></witness></listWit></witness>
 <witness xml:id="P"/></listWit>
-<listBibl><bibl xml:id="Lachmann">Karl Lachmann</bibl></listBibl></sourceDesc></fileDesc></teiHeader>
+<listBibl><bibl xml:id="Lachmann">Karl Lachmann<ptr target="https://example.org/edition #local"/></bibl></listBibl></sourceDesc></fileDesc></teiHeader>
 <text><body><ab n="1">Arma <app type="substantive"><lem wit="#M">virumque</lem>
 <rdg wit="#Mc #P" type="spelling">uirumque</rdg><rdg source="#Lachmann">virum</rdg></app> cano<app><lem/>
 <rdg wit="#P">rum</rdg></app>, Troiae <app><lem wit="#M">qui</lem><rdg wit="#P"/></app> primus
@@ -82,6 +82,10 @@ ab <app><lem wit="#M">oris</lem><rdg wit="#P"><gap/></rdg></app>.</ab></body></t
     );
     expect(xml, contains('<rdg type="spelling" wit="#Mc #P">uirumque</rdg>'));
     expect(xml, contains('<rdg source="#Lachmann">virum</rdg>'));
+    final links = {for (final witness in pack.states) witness.id: witness.sourceLinks};
+    expect(links['M'], ['https://example.org/canvas/1']);
+    expect(links['Mc'], ['https://example.org/canvas/2']);
+    expect(links['Lachmann'], ['https://example.org/edition']);
     final again = _read(xml);
     expect([for (final s in again.states) s.toJson()], [for (final s in pack.states) s.toJson()]);
   });
