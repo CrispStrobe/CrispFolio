@@ -273,7 +273,11 @@ void main() {
         ..['evidence_kind'] = 'realEvaluation';
       await expectLater(
         udCmd(lib, {'manifest': jsonEncode(legacyEmpirical), 'format': 'verify'}),
-        throwsA(hasToString(contains('provenance and split verification'))),
+        throwsA(
+          predicate<Object>(
+            (error) => error.toString().contains('provenance and split verification'),
+          ),
+        ),
       );
       final udMd = await udCmd(lib, {'manifest': raw, 'format': 'markdown'});
       expect(udCmd.show(udMd), contains('UD_Latin-Study12'));
