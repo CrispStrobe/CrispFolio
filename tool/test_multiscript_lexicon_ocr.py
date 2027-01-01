@@ -7,6 +7,7 @@ from tool.multiscript_lexicon_ocr import (
     count_scripts,
     find_column_boxes,
     iiif_page_url,
+    trim_dark_borders,
 )
 
 
@@ -18,6 +19,18 @@ class MultiscriptLexiconOcrTest(unittest.TestCase):
         self.assertGreaterEqual(counts["syriac"], 5)
         self.assertGreaterEqual(counts["hebrew"], 3)
         self.assertEqual(counts["greek"], 8)
+
+    def test_trim_dark_borders_strips_scanner_margins_only(self) -> None:
+        bordered = Image.new("L", (1000, 1200), color=240)
+        draw = ImageDraw.Draw(bordered)
+        draw.rectangle((0, 0, 89, 1200), fill=30)
+        draw.rectangle((920, 0, 1000, 1200), fill=30)
+        trimmed = trim_dark_borders(bordered)
+        self.assertLess(trimmed.size[0], 850)
+        self.assertGreater(trimmed.size[0], 750)
+
+        clean = Image.new("L", (1000, 1200), color=240)
+        self.assertEqual(trim_dark_borders(clean).size, (1000, 1200))
 
     def test_find_column_boxes_locates_two_and_three_column_gutters(self) -> None:
         # Synthetic 2-column page with clear white gutter around x=305 (off-center from 300).

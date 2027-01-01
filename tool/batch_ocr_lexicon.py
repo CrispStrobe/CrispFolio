@@ -41,6 +41,7 @@ from tool.multiscript_lexicon_ocr import (
     count_scripts,
     find_column_boxes,
     run_tesseract_on_image,
+    trim_dark_borders,
 )
 
 
@@ -97,8 +98,10 @@ def ocr_single_rendered_page(
     langs: str,
     columns: int,
     psm: int,
+    trim_borders: bool = False,
 ) -> dict:
-    with Image.open(img_path) as img:
+    with Image.open(img_path) as raw_img:
+        img = trim_dark_borders(raw_img) if trim_borders else raw_img
         w, h = img.size
         boxes = find_column_boxes(img, columns=columns)
         col_entries = []
@@ -392,6 +395,104 @@ def run_iiif_shard(args: argparse.Namespace) -> None:
     )
 
 
+def run_mets_shard(args: argparse.Namespace) -> None:
+    os.environ.setdefault("OMP_THREAD_LIMIT", "1")
+    req = urllib.request.Request(
+        args.mets_url,
+        headers={"User-Agent": "CrispFolio-BatchOCR/1.0 (+https://github.com/CrispStrobe/CrispFolio)"},
+    )
+    with urllib.request.urlopen(req, timeout=45) as resp:
+        mets_bytes = resp.read()
+    mets_sha = hashlib.sha256(mets_bytes).hexdigest()
+    mets_text = mets_bytes.decode("utf-8", errors="replace")
+    img_urls = re.findall(args.url_pattern, mets_text)
+    if not img_urls:
+        raise ValueError(f"No image URLs matched pattern {args.url_pattern!r} in {args.mets_url}")
+    total_pages = len(img_urls)
+
+    start = max(1, args.start_page)
+    end = min(total_pages, args.end_page) if args.end_page > 0 else total_pages
+    args.out.parent.mkdir(parents=True, exist_ok=True)
+    if start > end:
+        args.out.write_text("", encoding="utf-8")
+        print(f"Empty METS shard {start}..{end} (METS has {total_pages} pages)", flush=True)
+        return
+
+    workers = args.workers or 2
+    t0 = time.monotonic()
+    results: list[dict] = []
+
+    with tempfile.TemporaryDirectory(prefix=f"mets_{args.lexicon_id}_") as tmp:
+        tmp_dir = Path(tmp)
+
+        def _work(page_num: int) -> dict:
+            img_url = img_urls[page_num - 1]
+            img_path = tmp_dir / f"page-{page_num:05d}.jpg"
+            subprocess.run(
+                [
+                    "curl",
+                    "-fsSL",
+                    "--retry",
+                    "4",
+                    "--retry-delay",
+                    "3",
+                    "--connect-timeout",
+                    "30",
+                    "--max-time",
+                    "90",
+                    "-A",
+                    "CrispFolio-BatchOCR/1.0 (+https://github.com/CrispStrobe/CrispFolio)",
+                    "-o",
+                    str(img_path),
+                    img_url,
+                ],
+                check=True,
+            )
+            rec = ocr_single_rendered_page(
+                page_num,
+                img_path,
+                langs=args.langs,
+                columns=args.columns,
+                psm=args.psm,
+                trim_borders=args.trim_borders,
+            )
+            img_path.unlink(missing_ok=True)
+            rec["lexicon_id"] = args.lexicon_id
+            if args.volume:
+                rec["volume"] = args.volume
+                rec["volume_order"] = args.volume_order
+            rec["pdf_sha256"] = mets_sha
+            rec["pdf_bytes"] = len(mets_bytes)
+            rec["pdf_total_pages"] = total_pages
+            rec["manifest_url"] = args.mets_url
+            rec["canvas_url"] = img_url
+            rec["canvas_label"] = Path(img_url).stem
+            rec["tesseract_langs"] = args.langs
+            return rec
+
+        with concurrent.futures.ThreadPoolExecutor(max_workers=workers) as ex:
+            futures = [ex.submit(_work, pnum) for pnum in range(start, end + 1)]
+            for fut in concurrent.futures.as_completed(futures):
+                results.append(fut.result())
+
+    results.sort(key=lambda r: r["page"])
+    with args.out.open("w", encoding="utf-8") as f:
+        for rec in results:
+            f.write(json.dumps(rec, ensure_ascii=False) + "\n")
+
+    elapsed = time.monotonic() - t0
+    agg = {"latin": 0, "arabic": 0, "syriac": 0, "hebrew": 0, "greek": 0}
+    for r in results:
+        for k, v in r["script_counts"].items():
+            agg[k] += v
+    vol_tag = f" vol={args.volume}" if args.volume else ""
+    print(
+        f"{args.lexicon_id}{vol_tag} METS shard {start}..{end}/{total_pages}: "
+        f"{len(results)} pages in {elapsed:.1f}s (workers={workers}) scripts={agg}",
+        flush=True,
+    )
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -425,6 +526,25 @@ def main() -> int:
     p_iiif.add_argument("--workers", type=int, default=2)
     p_iiif.add_argument("--out", type=Path, required=True)
 
+    p_mets = sub.add_parser("mets-shard", help="OCR a page range from a METS XML image list into one shard JSONL")
+    p_mets.add_argument("--lexicon-id", required=True)
+    p_mets.add_argument("--mets-url", required=True)
+    p_mets.add_argument(
+        "--url-pattern",
+        default=r'https://[^\s"\']+?/jpg/def/[^\s"\']+\.jpg',
+        help="Regex selecting ordered page image URLs from METS XML",
+    )
+    p_mets.add_argument("--volume", default="")
+    p_mets.add_argument("--volume-order", type=int, default=1)
+    p_mets.add_argument("--langs", required=True)
+    p_mets.add_argument("--columns", type=int, default=2)
+    p_mets.add_argument("--psm", type=int, default=6)
+    p_mets.add_argument("--trim-borders", action="store_true")
+    p_mets.add_argument("--start-page", type=int, required=True)
+    p_mets.add_argument("--end-page", type=int, required=True)
+    p_mets.add_argument("--workers", type=int, default=2)
+    p_mets.add_argument("--out", type=Path, required=True)
+
     p_merge = sub.add_parser("merge", help="Merge shard JSONLs into ordered gzipped JSONL")
     p_merge.add_argument("--inputs", type=Path, nargs="+", required=True)
     p_merge.add_argument("--out", type=Path, required=True)
@@ -435,6 +555,8 @@ def main() -> int:
         run_shard(args)
     elif args.cmd == "iiif-shard":
         run_iiif_shard(args)
+    elif args.cmd == "mets-shard":
+        run_mets_shard(args)
     else:
         run_merge(args)
     return 0

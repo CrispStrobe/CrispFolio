@@ -12,6 +12,7 @@ from tool.multiscript_ocr_tei import (
     load_pages_jsonl,
     parse_barb_1886_ocr,
     parse_freytag_1837_ocr,
+    parse_pape_1864_ocr,
     parse_sen_1841_ocr,
     parse_vullers_1855_ocr,
     parse_vullers_1864_vol2_ocr,
@@ -288,6 +289,69 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
         self.assertIn("8 (0015)", entries[0]["volume"])
         self.assertEqual(OCR_SPECS["vullers-1864-vol2"].licence, "LicenseRef-NoC-NC-1.0")
         self.assertIn("digitized by Google", OCR_SPECS["vullers-1864-vol2"].credit)
+
+    def test_pape_1864_extracts_polytonic_greek_and_german_senses(self) -> None:
+        pages = [
+            {
+                "volume": "1",
+                "volume_order": 1,
+                "page": 150,
+                "canvas_label": "0150",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "182 ᾿Αμφιπεριίσταμαι",
+                            "γοντο, die Aerzte waren um ſie geſchäftig, pflegten ſie,",
+                            "ἀμφι-περι-ίσταμαι, ſich rings umherſtellen, τινά, um Einen, Qu. Sm. 3, 201.",
+                            "a ἀμφι-περι-κλάω, rings umher zerbrechen.",
+                            "ἀμφι-πλίσσω (umfalten), die Beine ausſpreizen, Poll. 2, 172.",
+                        ],
+                    }
+                ],
+            },
+            {
+                "volume": "2",
+                "volume_order": 2,
+                "page": 150,
+                "canvas_label": "0150",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "142 Μεταβολία",
+                            "| μετα-βολικός, ή, όν, zur Veränderung, bef. zum Waarenumtauſch gehörig — Bei den Gramm. ſind μεταβολικά die vocales ancipites.",
+                            "μετα-βούλευμα, τό, der geänderte Beſchluß, Sp.",
+                        ],
+                    }
+                ],
+            },
+        ]
+        entries = parse_pape_1864_ocr(pages)
+        self.assertEqual(
+            [e["headword"] for e in entries],
+            ["ἀμφιπεριίσταμαι", "ἀμφιπερικλάω", "ἀμφιπλίσσω", "μεταβολικός", "μεταβούλευμα"],
+        )
+        self.assertEqual(entries[0]["printed_headword"], "ἀμφι-περι-ίσταμαι")
+        self.assertEqual(entries[0]["pos"], "verb")
+        self.assertIn("sich rings umherstellen", entries[0]["body"])
+        self.assertEqual(entries[3]["pos"], "adj")
+        self.assertEqual(len(entries[3]["senses"]), 2)
+        self.assertEqual(entries[4]["pos"], "noun")
+        self.assertIn("Beschluß", entries[4]["body"])
+        self.assertIn("scan 0150", entries[0]["volume"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, tei_path = write_ocr_tei(
+                OCR_SPECS["pape-1864"],
+                entries,
+                Path(tmp),
+                source_sha256="b" * 64,
+            )
+            root = ET.fromstring(tei_path.read_text(encoding="utf-8"))
+            ns = {"tei": "http://www.tei-c.org/ns/1.0"}
+            orths = [el.text for el in root.findall(".//tei:entry[1]//tei:orth", ns)]
+            self.assertEqual(orths, ["ἀμφιπεριίσταμαι", "ἀμφι-περι-ίσταμαι"])
 
 
 if __name__ == "__main__":
