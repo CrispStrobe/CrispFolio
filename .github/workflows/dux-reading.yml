@@ -1,0 +1,22 @@
+name: Dux reading benchmark
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/dux-reading-boundaries]
+    paths: ['tool/benchmark_dux_reading.dart']
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+          sparse-checkout: |
+            packages
+            tool
+      - uses: dart-lang/setup-dart@v1
+      - run: dart pub get
+      - run: dart run tool/benchmark_dux_reading.dart
