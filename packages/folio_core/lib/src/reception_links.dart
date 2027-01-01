@@ -1990,6 +1990,169 @@ const List<ReceptionLink> pilotReceptionLinks = [
         'Rawls explicitly constructs the original position and veil of ignorance as a procedural Kantian interpretation of autonomy and the categorical imperative.',
     citation: 'John Rawls, A Theory of Justice §40 (Harvard University Press, 1971)',
   ),
+  ReceptionLink(
+    id: 'dionysius-dn->maximus-ambigua-commentary',
+    sourceWorkId: 'work:pseudo-dionysius/de-divinis-nominibus',
+    targetWorkId: 'work:maximus-confessor/ambigua',
+    relation: ReceptionRelationKind.commentary,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'grc',
+    agent: 'Maximus the Confessor',
+    date: 'c. 628–634',
+    sourceRef: 'De divinis nominibus I.4–V',
+    targetRef: 'Ambigua ad Iohannem 7, 10, 41',
+    evidence:
+        'Maximus systematically integrates Pseudo-Dionysian apophaticism and divine logoi into his Christological doctrine of theōsis.',
+    citation:
+        'Maximus the Confessor, On Difficulties in the Church Fathers: The Ambigua, ed. Constas (DOML, 2014)',
+  ),
+  ReceptionLink(
+    id: 'maximus-ambigua->eriugena-periphyseon-translation',
+    sourceWorkId: 'work:maximus-confessor/ambigua',
+    targetWorkId: 'work:john-scottus-eriugena/periphyseon',
+    relation: ReceptionRelationKind.translation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'John Scottus Eriugena',
+    date: 'c. 862–866',
+    sourceRef: 'Ambigua ad Iohannem 7, 41',
+    targetRef: 'Periphyseon II–V',
+    evidence:
+        'Eriugena translated the Ambigua into Latin for Charles the Bald and structured Periphyseon’s exitus–reditus and fivefold divisions of being directly upon Maximus.',
+    citation:
+        'É. Jeauneau, Maximi Confessoris Ambigua ad Iohannem iuxta Iohannis Scotti Eriugenae Latinam interpretationem (CCSG 18, 1988)',
+  ),
+  ReceptionLink(
+    id: 'erasmus-libero-arbitrio->luther-servo-arbitrio-refutation',
+    sourceWorkId: 'work:erasmus/de-libero-arbitrio',
+    targetWorkId: 'work:martin-luther/de-servo-arbitrio',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'la',
+    targetLanguage: 'la',
+    agent: 'Martin Luther',
+    date: '1525',
+    sourceRef: 'De libero arbitrio diatribe (1524)',
+    targetRef: 'De servo arbitrio (WA 18.600–787)',
+    evidence:
+        'Luther wrote De servo arbitrio as a section-by-section refutation of Erasmus’s humanist defense of free choice in salvation.',
+    citation: 'Martin Luther, De servo arbitrio (Wittenberg, 1525; WA 18)',
+  ),
+  ReceptionLink(
+    id: 'aristotle-post-an->bacon-novum-organum-refutation',
+    sourceWorkId: 'work:aristotle/posterior-analytics',
+    targetWorkId: 'work:francis-bacon/novum-organum',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    agent: 'Francis Bacon',
+    date: '1620',
+    sourceRef: 'Analytica Posteriora I–II',
+    targetRef: 'Novum Organum I, Aph. 11–22',
+    evidence:
+        'Bacon explicitly frames the Novum Organum as an inductive replacement for the Aristotelian syllogistic Organon in natural philosophy.',
+    citation: 'Francis Bacon, Novum Organum (London, 1620; Oxford Francis Bacon XI)',
+  ),
+  ReceptionLink(
+    id: 'locke-essay->berkeley-principles-refutation',
+    sourceWorkId: 'work:john-locke/essay-concerning-human-understanding',
+    targetWorkId: 'work:george-berkeley/principles-of-human-knowledge',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'en',
+    targetLanguage: 'en',
+    agent: 'George Berkeley',
+    date: '1710',
+    sourceRef: 'Essay II.8, II.23, IV.7',
+    targetRef: 'Principles Introduction §§6–20; Part I §§1–24',
+    evidence:
+        'Berkeley directly refutes Locke’s doctrine of abstract general ideas, primary/secondary quality distinction, and unperceived material substratum.',
+    citation:
+        'George Berkeley, A Treatise Concerning the Principles of Human Knowledge (Dublin, 1710)',
+  ),
+  ReceptionLink(
+    id: 'aristotle-politics->montesquieu-esprit-des-lois-reception',
+    sourceWorkId: 'work:aristotle/politics',
+    targetWorkId: 'work:montesquieu/esprit-des-lois',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'fr',
+    agent: 'Montesquieu',
+    date: '1748',
+    sourceRef: 'Politics III–IV, VI',
+    targetRef: 'De l’esprit des lois II–III, XI.6',
+    evidence:
+        'Montesquieu reworks Aristotle’s constitutional typology and mixed-regime theory into the modern doctrine of republican virtue and separation of powers.',
+    citation: 'Montesquieu, De l’esprit des lois (Geneva, 1748)',
+  ),
+  ReceptionLink(
+    id: 'schopenhauer-wwv->nietzsche-zarathustra-refutation',
+    sourceWorkId: 'work:schopenhauer/world-as-will-and-representation',
+    targetWorkId: 'work:nietzsche/zarathustra',
+    relation: ReceptionRelationKind.refutation,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'de',
+    agent: 'Friedrich Nietzsche',
+    date: '1883–1885',
+    sourceRef: 'Die Welt als Wille und Vorstellung IV',
+    targetRef: 'Also sprach Zarathustra II (“Von der Selbst-Überwindung”)',
+    evidence:
+        'Nietzsche explicitly opposes Schopenhauer’s ascetic negation of the “will to live”, transforming it into life-affirming will to power and eternal recurrence.',
+    citation: 'Friedrich Nietzsche, Also sprach Zarathustra (KSA 4, 1883–1885)',
+  ),
+  ReceptionLink(
+    id: 'heidegger-sz->sartre-etre-et-neant-reception',
+    sourceWorkId: 'work:martin-heidegger/sein-und-zeit',
+    targetWorkId: 'work:sartre/etre-et-neant',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'fr',
+    agent: 'Jean-Paul Sartre',
+    date: '1943',
+    sourceRef: 'Sein und Zeit §§9, 40–45',
+    targetRef: 'L’Être et le Néant I–II',
+    evidence:
+        'Sartre adapts Heidegger’s analytic of Dasein, angst, and ecstases of temporality into phenomenological ontology of being-for-itself and bad faith.',
+    citation: 'Jean-Paul Sartre, L’Être et le Néant (Gallimard, 1943)',
+  ),
+  ReceptionLink(
+    id: 'aristotle-en->arendt-human-condition-reception',
+    sourceWorkId: 'work:aristotle/nicomachean-ethics',
+    targetWorkId: 'work:arendt/human-condition',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'grc',
+    targetLanguage: 'en',
+    agent: 'Hannah Arendt',
+    date: '1958',
+    sourceRef: 'Nicomachean Ethics I.5, VI.4–5',
+    targetRef: 'The Human Condition §§1–5, 24–27',
+    evidence:
+        'Arendt retrieves Aristotle’s distinction between poiēsis (fabrication) and praxis (political action) to ground her triad of labor, work, and action.',
+    citation: 'Hannah Arendt, The Human Condition (University of Chicago Press, 1958)',
+  ),
+  ReceptionLink(
+    id: 'heidegger-sz->derrida-grammatologie-reception',
+    sourceWorkId: 'work:martin-heidegger/sein-und-zeit',
+    targetWorkId: 'work:derrida/de-la-grammatologie',
+    relation: ReceptionRelationKind.reception,
+    status: ReceptionReviewStatus.reviewed,
+    sourceLanguage: 'de',
+    targetLanguage: 'fr',
+    agent: 'Jacques Derrida',
+    date: '1967',
+    sourceRef: 'Sein und Zeit §6',
+    targetRef: 'De la grammatologie I.1–2',
+    evidence:
+        'Derrida radicalizes Heidegger’s Destruktion of the metaphysics of presence into deconstruction of logocentrism and trace/différance.',
+    citation: 'Jacques Derrida, De la grammatologie (Éditions de Minuit, 1967)',
+  ),
 ];
 
 /// Terminological bridge across the languages of a work’s reception chain
@@ -2804,6 +2967,64 @@ final List<(RegExp, String)> _locusWorkPatterns = [
     RegExp(r'\bWissenschaft\s+der\s+Logik\b', caseSensitive: false),
     'work:hegel/wissenschaft-der-logik',
   ),
+  (
+    RegExp(r'\bMaximus(?:\s+the\s+Confessor)?,\s*Ambigua\b', caseSensitive: false),
+    'work:maximus-confessor/ambigua',
+  ),
+  (
+    RegExp(
+      r'\bBerkeley,\s*(?:Principles|Treatise\s+Concerning\s+the\s+Principles)\b',
+      caseSensitive: false,
+    ),
+    'work:george-berkeley/principles-of-human-knowledge',
+  ),
+  (
+    RegExp(r'\bBacon,\s*Novum\s+Organum\b|\bNovum\s+Organum\b', caseSensitive: false),
+    'work:francis-bacon/novum-organum',
+  ),
+  (
+    RegExp(
+      r"\bMontesquieu,\s*(?:De\s+l['’]esprit\s+des\s+lois|Esprit\s+des\s+lois|Spirit\s+of\s+the\s+Laws)\b",
+      caseSensitive: false,
+    ),
+    'work:montesquieu/esprit-des-lois',
+  ),
+  (
+    RegExp(r'\bLuther,\s*De\s+servo\s+arbitrio\b|\bDe\s+servo\s+arbitrio\b', caseSensitive: false),
+    'work:martin-luther/de-servo-arbitrio',
+  ),
+  (
+    RegExp(
+      r'\bNietzsche,\s*(?:Also\s+sprach\s+Zarathustra|Zarathustra)\b|\bZarathustra\b',
+      caseSensitive: false,
+    ),
+    'work:nietzsche/zarathustra',
+  ),
+  (
+    RegExp(
+      r"\bSartre,\s*(?:L['’][ÊE]tre\s+et\s+le\s+N[ée]ant|Being\s+and\s+Nothingness)\b",
+      caseSensitive: false,
+    ),
+    'work:sartre/etre-et-neant',
+  ),
+  (
+    RegExp(r'\bArendt,\s*(?:The\s+Human\s+Condition|Vita\s+activa)\b', caseSensitive: false),
+    'work:arendt/human-condition',
+  ),
+  (
+    RegExp(
+      r'\bHabermas,\s*(?:Theorie\s+des\s+kommunikativen\s+Handelns|Theory\s+of\s+Communicative\s+Action)\b',
+      caseSensitive: false,
+    ),
+    'work:habermas/theorie-des-kommunikativen-handelns',
+  ),
+  (
+    RegExp(
+      r'\bDerrida,\s*(?:De\s+la\s+grammatologie|Of\s+Grammatology|Grammatologie)\b',
+      caseSensitive: false,
+    ),
+    'work:derrida/de-la-grammatologie',
+  ),
 ];
 
 /// Resolves a primary-source philosophical locus string (e.g. from
@@ -2960,5 +3181,42 @@ String exportReceptionDot(List<ReceptionLink> links) {
     );
   }
   out.writeln('}');
+  return out.toString();
+}
+
+String _receptionMdCell(String raw) =>
+    raw.replaceAll('|', r'\|').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+
+/// Formats [links] from the `SCH-10` reception graph as a publication-ready
+/// Markdown table preserving work IDs, languages, relation, review status,
+/// agent/date, and scholarly citation.
+String exportReceptionMarkdown(List<ReceptionLink> links, {String title = ''}) {
+  final heading = title.trim().isEmpty
+      ? '# Translation & Reception Register (${links.length})'
+      : '# Translation & Reception: ${title.trim()} (${links.length})';
+  final out = StringBuffer()
+    ..writeln(heading)
+    ..writeln()
+    ..writeln('| Source | Relation | Target | Agent / Date | Status | Citation |')
+    ..writeln('|---|---|---|---|---|---|');
+  for (final l in links) {
+    final srcTitle =
+        lookupScholarlyWork(l.sourceWorkId)?.preferredTitle ??
+        (l.externalSourceTitle.isNotEmpty ? l.externalSourceTitle : l.sourceWorkId);
+    final dstTitle =
+        lookupScholarlyWork(l.targetWorkId)?.preferredTitle ??
+        (l.externalTargetTitle.isNotEmpty ? l.externalTargetTitle : l.targetWorkId);
+    final agentDate = [
+      if (l.agent.isNotEmpty) l.agent,
+      if (l.date.isNotEmpty) '(${l.date})',
+    ].join(' ');
+    out.writeln(
+      '| ${_receptionMdCell(srcTitle)} (`${_receptionMdCell(l.sourceLanguage)}`) | '
+      '${_receptionMdCell(l.relation.name)} | '
+      '${_receptionMdCell(dstTitle)} (`${_receptionMdCell(l.targetLanguage)}`) | '
+      '${_receptionMdCell(agentDate)} | ${_receptionMdCell(l.status.name)} | '
+      '${_receptionMdCell(l.citation)} |',
+    );
+  }
   return out.toString();
 }

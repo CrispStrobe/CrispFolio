@@ -1212,14 +1212,15 @@ final List<Command> _studyCommands = [
       Param('query', 'Author or work name in any script, or canonical author:/work: ID'),
       Param(
         'kind',
-        'When exporting TSV without a query: works (default) or authors',
+        'When exporting TSV/Markdown without a query: works (default) or authors',
         fallback: 'works',
       ),
-      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
+      Param('format', 'Output format: text (default), tsv, markdown, or json', fallback: 'text'),
     ],
     _identity,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['jsonText'] case final String jt) return jt;
       final lines = <String>[];
       if (r['ambiguous'] == true) {
@@ -1375,13 +1376,14 @@ final List<Command> _studyCommands = [
       ),
       Param(
         'format',
-        'Output format: text (default), tsv, graphml, dot, or json',
+        'Output format: text (default), tsv, markdown, graphml, dot, or json',
         fallback: 'text',
       ),
     ],
     _reception,
     (r) {
       if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['markdown'] case final String md) return md.trimRight();
       if (r['graphml'] case final String gml) return gml.trimRight();
       if (r['dot'] case final String dot) return dot.trimRight();
       if (r['jsonText'] case final String jt) return jt;
@@ -2396,8 +2398,8 @@ Future<Json> _terms(Library library, Json a) async {
 
 Future<Json> _identity(Library library, Json a) async {
   final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  if (!const {'text', 'tsv', 'json'}.contains(fmt)) {
-    throw UserError('Unknown format "$fmt": use text, tsv, or json');
+  if (!const {'text', 'tsv', 'markdown', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, or json');
   }
   final kind = (a['kind'] as String? ?? 'works').trim().toLowerCase();
   if (!const {'works', 'authors'}.contains(kind)) {
@@ -2418,6 +2420,12 @@ Future<Json> _identity(Library library, Json a) async {
       out['tsv'] = kind == 'authors'
           ? exportScholarlyAuthorsTsv([if (identity.authorRecord != null) identity.authorRecord!])
           : exportScholarlyWorksTsv([if (identity.workRecord != null) identity.workRecord!]);
+    } else if (fmt == 'markdown') {
+      out['markdown'] = kind == 'authors'
+          ? exportScholarlyAuthorsMarkdown([
+              if (identity.authorRecord != null) identity.authorRecord!,
+            ])
+          : exportScholarlyWorksMarkdown([if (identity.workRecord != null) identity.workRecord!]);
     } else if (fmt == 'json') {
       out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
     }
@@ -2456,15 +2464,23 @@ Future<Json> _identity(Library library, Json a) async {
       if (authorWorks.isNotEmpty) 'works': [for (final w in authorWorks) w.toJson()],
       if (editions.isNotEmpty) 'editions': editions,
     };
-    if (fmt == 'tsv') {
-      if (kind == 'authors' || (work == null && authorWorks.isEmpty && author != null)) {
-        out['tsv'] = exportScholarlyAuthorsTsv([?author]);
+    if (fmt == 'tsv' || fmt == 'markdown') {
+      final useAuthors =
+          kind == 'authors' || (work == null && authorWorks.isEmpty && author != null);
+      if (useAuthors) {
+        final list = [?author];
+        out[fmt] = fmt == 'tsv'
+            ? exportScholarlyAuthorsTsv(list)
+            : exportScholarlyAuthorsMarkdown(list);
       } else {
-        out['tsv'] = exportScholarlyWorksTsv([
+        final list = [
           ?work,
           for (final w in authorWorks)
             if (w.id != work?.id) w,
-        ]);
+        ];
+        out[fmt] = fmt == 'tsv'
+            ? exportScholarlyWorksTsv(list)
+            : exportScholarlyWorksMarkdown(list);
       }
     } else if (fmt == 'json') {
       out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
@@ -2483,6 +2499,10 @@ Future<Json> _identity(Library library, Json a) async {
     out['tsv'] = kind == 'authors'
         ? exportScholarlyAuthorsTsv(canonicalScholarlyAuthors)
         : exportScholarlyWorksTsv(canonicalScholarlyWorks);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = kind == 'authors'
+        ? exportScholarlyAuthorsMarkdown(canonicalScholarlyAuthors)
+        : exportScholarlyWorksMarkdown(canonicalScholarlyWorks);
   } else if (fmt == 'json') {
     out['jsonText'] = const JsonEncoder.withIndent('  ').convert(out);
   }
@@ -2593,8 +2613,8 @@ Future<Json> _reception(Library library, Json a) async {
     throw UserError('Unknown direction "$direction": use all, base, derivatives, or translations');
   }
   final fmt = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  if (!const {'text', 'tsv', 'graphml', 'dot', 'json'}.contains(fmt)) {
-    throw UserError('Unknown format "$fmt": use text, tsv, graphml, dot, or json');
+  if (!const {'text', 'tsv', 'markdown', 'graphml', 'dot', 'json'}.contains(fmt)) {
+    throw UserError('Unknown format "$fmt": use text, tsv, markdown, graphml, dot, or json');
   }
   final relationRaw = (a['relation'] as String? ?? '').trim();
   Set<ReceptionRelationKind>? relationFilter;
@@ -2627,6 +2647,8 @@ Future<Json> _reception(Library library, Json a) async {
     };
     if (fmt == 'tsv') {
       out['tsv'] = exportReceptionTsv(links);
+    } else if (fmt == 'markdown') {
+      out['markdown'] = exportReceptionMarkdown(links);
     } else if (fmt == 'graphml') {
       out['graphml'] = exportReceptionGraphMl(links);
     } else if (fmt == 'dot') {
@@ -2703,6 +2725,8 @@ Future<Json> _reception(Library library, Json a) async {
   };
   if (fmt == 'tsv') {
     out['tsv'] = exportReceptionTsv(links);
+  } else if (fmt == 'markdown') {
+    out['markdown'] = exportReceptionMarkdown(links, title: found.work?.preferredTitle ?? query);
   } else if (fmt == 'graphml') {
     out['graphml'] = exportReceptionGraphMl(links);
   } else if (fmt == 'dot') {

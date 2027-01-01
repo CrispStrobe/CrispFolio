@@ -773,6 +773,34 @@ void main() {
       concordance.lookup('déconstruction').map((c) => c.id),
       contains('deconstruction-differance'),
     );
+    expect(concordance.concepts.length, greaterThanOrEqualTo(440));
+    expect(concordance.lookup('θέωσις').map((c) => c.id), contains('divinization-theosis'));
+    expect(concordance.lookup('κένωσις').map((c) => c.id), contains('self-emptying-kenosis'));
+    expect(concordance.lookup('χώρα').map((c) => c.id), contains('receptacle-chora'));
+    expect(concordance.lookup('καιρός').map((c) => c.id), contains('opportune-time-kairos'));
+    expect(
+      concordance.lookup('interesseloses Wohlgefallen').map((c) => c.id),
+      contains('disinterested-pleasure'),
+    );
+    expect(
+      concordance.lookup('Geschichtlichkeit').map((c) => c.id),
+      contains('historicity-geschichtlichkeit'),
+    );
+    expect(
+      concordance.lookup('Horizontverschmelzung').map((c) => c.id),
+      contains('fusion-of-horizons'),
+    );
+    expect(concordance.lookup('Dasein').map((c) => c.id), contains('dasein-being-there'));
+    expect(concordance.lookup('mauvaise foi').map((c) => c.id), contains('bad-faith-mauvaise-foi'));
+    expect(concordance.lookup('Wille zur Macht').map((c) => c.id), contains('will-to-power'));
+    expect(concordance.lookup('Ressentiment').map((c) => c.id), contains('ressentiment'));
+    expect(
+      concordance.lookup('Verdinglichung').map((c) => c.id),
+      contains('reification-verdinglichung'),
+    );
+    expect(concordance.lookup('Fallibilismus').map((c) => c.id), contains('fallibilism-epistemic'));
+    expect(concordance.lookup('μερεολογία').map((c) => c.id), contains('mereology-part-whole'));
+    expect(concordance.lookup('Funktionalismus').map((c) => c.id), contains('functionalism-mind'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -790,7 +818,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'deconstruction-differance');
+    expect(fromJson.last.id, 'functionalism-mind');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(
