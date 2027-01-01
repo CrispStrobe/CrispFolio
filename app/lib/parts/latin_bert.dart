@@ -86,7 +86,31 @@ Future<Json> _ask(String text, List<Json> tokens, String endpoint) async {
   }
 }
 
+typedef GeorgesExample = ({String text, double cosine});
+
+List<GeorgesExample> _examples(Json result) {
+  final raw = result['model_examples'];
+  if (result['reviewed'] != true || raw is! List || raw.length != 2) return const [];
+  final examples = <GeorgesExample>[];
+  for (final item in raw) {
+    if (item is! Json || item['id'] != result['id']) return const [];
+    final text = item['text'], score = item['cosine'];
+    if (text is! String ||
+        text.trim().isEmpty ||
+        text.length > 320 ||
+        score is! num ||
+        !score.isFinite ||
+        score.abs() > 1 ||
+        examples.any((e) => e.text == text.trim() || e.cosine < score)) {
+      return const [];
+    }
+    examples.add((text: text.trim(), cosine: score.toDouble()));
+  }
+  return examples;
+}
+
 typedef GeorgesHint = ({
+  List<GeorgesExample> examples,
   String word,
   String definition,
   List<String> alternatives,
@@ -138,6 +162,7 @@ List<GeorgesHint> georgesHints(List<Json> tokens, Json response) {
       }
     }
     hints.add((
+      examples: _examples(r),
       word: "${token['text']} (#${token['position']})",
       definition: definition,
       alternatives: alternatives.take(3).toList(),
@@ -310,6 +335,27 @@ class _LatinBertState extends State<LatinBert> {
                 else if (line is GeorgesHint) ...[
                   SelectableText('${line.word} · ${line.definition}'),
                   if (!line.reviewed) Text(tr('Unverified OCR')),
+                  if (line.examples.isNotEmpty)
+                    ExpansionTile(
+                      tilePadding: EdgeInsets.zero,
+                      title: Text(tr('Why this meaning?')),
+                      expandedCrossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          tr(
+                            'Closest Latin examples for this sense. Model inputs may expand dictionary fragments. Similarity is not a probability.',
+                          ),
+                        ),
+                        for (final example in line.examples)
+                          ListTile(
+                            contentPadding: EdgeInsets.zero,
+                            title: SelectableText(example.text),
+                            subtitle: Text(
+                              tr('Cosine similarity · {0}', [example.cosine.toStringAsFixed(3)]),
+                            ),
+                          ),
+                      ],
+                    ),
                   if (line.alternatives.isNotEmpty)
                     Text(tr('Other meanings · {0}', [line.alternatives.join(' · ')])),
                   Wrap(

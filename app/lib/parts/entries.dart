@@ -22,9 +22,16 @@ typedef ArticlePlace = ({String dictionary, String ref, int start});
 
 /// Dictionary articles; long ones open on request.
 class Entries extends StatelessWidget {
-  const Entries(this.entries, {super.key, this.place, this.highlightSenseId});
+  const Entries(
+    this.entries, {
+    super.key,
+    this.foldSources = false,
+    this.place,
+    this.highlightSenseId,
+  });
 
   final List<Json> entries;
+  final bool foldSources;
 
   /// The citation to begin at. Its article is shown as a whole.
   final ArticlePlace? place;
@@ -50,32 +57,54 @@ class Entries extends StatelessWidget {
             for (final group in groups.values)
               SizedBox(
                 width: paired ? (width - 20) / 2 : width,
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    for (final e in group)
-                      _Entry(
-                        e,
-                        key: ObjectKey(e),
-                        at: e['dictionary'] == place?.dictionary && e['ref'] == place?.ref
-                            ? place?.start
-                            : null,
-                        highlightSenseId: highlightSenseId,
-                      ),
-                  ],
-                ),
+                child: _group(context, group, group == groups.values.first, [
+                  for (final e in group)
+                    _Entry(
+                      e,
+                      key: ObjectKey(e),
+                      grouped: foldSources,
+                      at: e['dictionary'] == place?.dictionary && e['ref'] == place?.ref
+                          ? place?.start
+                          : null,
+                      highlightSenseId: highlightSenseId,
+                    ),
+                ]),
               ),
           ],
         );
       },
     );
   }
+
+  Widget _group(BuildContext context, List<Json> group, bool first, List<Widget> articles) {
+    if (!foldSources) {
+      return Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: articles);
+    }
+    final id = group.first['dictionary'] as String;
+    final info = ShelfScope.of(context).packById(id)!;
+    return ExpansionTile(
+      key: ValueKey(id),
+      dense: true,
+      initiallyExpanded: first,
+      tilePadding: EdgeInsets.zero,
+      childrenPadding: EdgeInsets.zero,
+      expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
+      title: SourceCredit(
+        info,
+        name: group.first['possibleMatch'] == true
+            ? tr('Possible match · {0}', [info.dictionaryCredit])
+            : info.dictionaryCredit,
+      ),
+      children: articles,
+    );
+  }
 }
 
 class _Entry extends StatefulWidget {
-  const _Entry(this.entry, {super.key, this.at, this.highlightSenseId});
+  const _Entry(this.entry, {super.key, required this.grouped, this.at, this.highlightSenseId});
 
   final Json entry;
+  final bool grouped;
 
   /// Where the citation begins that this article was opened for.
   final int? at;
@@ -219,7 +248,7 @@ class _EntryState extends State<_Entry> {
     final structuredSenses = _structuredSenses(e);
     final previewSenses = !preferSource && !structured && structuredSenses.length >= 2;
     return Padding(
-      padding: const EdgeInsets.only(top: 18),
+      padding: EdgeInsets.only(top: widget.grouped ? 4 : 18),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -237,12 +266,13 @@ class _EntryState extends State<_Entry> {
                     ?.copyWith(color: Theme.of(context).colorScheme.onSurfaceVariant),
               ),
             ),
-          SourceCredit(
-            info,
-            name: e['possibleMatch'] == true
-                ? tr('Possible match · {0}', [info.dictionaryCredit])
-                : info.dictionaryCredit,
-          ),
+          if (!widget.grouped)
+            SourceCredit(
+              info,
+              name: e['possibleMatch'] == true
+                  ? tr('Possible match · {0}', [info.dictionaryCredit])
+                  : info.dictionaryCredit,
+            ),
           if (wordnetLinks.isNotEmpty) _WordnetLinks(e, wordnetLinks),
           if (_historicalDictionaryProvenance(context, info, _places.length)
               case final histProvenance?)

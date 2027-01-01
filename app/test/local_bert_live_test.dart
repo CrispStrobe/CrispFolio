@@ -23,10 +23,10 @@ void main() {
       ]);
     }
 
-    expect(
-      (await read('In principio creavit Deus caelum et terram.')).single.definition,
-      contains('erschaffen'),
-    );
+    final creation = (await read('In principio creavit Deus caelum et terram.')).single;
+    expect(creation.definition, contains('erschaffen'));
+    expect(creation.examples, hasLength(2));
+    expect(creation.examples.first.cosine, greaterThanOrEqualTo(creation.examples.last.cosine));
     expect((await read('Consulem creavit.')).single.definition, contains('erwählen'));
     expect(await read('Liberos creavit.'), isEmpty);
   }, skip: !const bool.fromEnvironment('GEORGES_LIVE'));

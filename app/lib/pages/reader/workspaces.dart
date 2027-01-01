@@ -122,6 +122,7 @@ String _alignmentLabel(ActiveAlignment active) => switch (active.source) {
   AlignmentSource.none => tr('No word links yet'),
   AlignmentSource.supplied => tr('Links supplied with the edition'),
   AlignmentSource.strong => tr('Uses shared Strong’s numbers'),
+  AlignmentSource.morphology => tr('Latin–German morphology'),
   AlignmentSource.statistical => tr('Statistical alignment'),
   AlignmentSource.standoffEditorial => tr('Stand-off editorial alignment'),
   AlignmentSource.standoffAutomatic =>
