@@ -332,9 +332,11 @@ class TopicModelResult {
         '**$fitMetricName:** ${fitMetricValue.toStringAsFixed(4)}  |  **Seed:** $seed',
       );
     if (preprocessing.isNotEmpty) {
-      buf.writeln('- **Preprocessing:** `${preprocessing['stopword_policy']}`; ' 
-          'defaults=${preprocessing['defaults_enabled']}; input tokens=${preprocessing['input_pack_tokens']}; ' 
-          'eligible=${preprocessing['tokens_after_lexical_and_pos_filter']}');
+      buf.writeln(
+        '- **Preprocessing:** `${preprocessing['stopword_policy']}`; '
+        'defaults=${preprocessing['defaults_enabled']}; input tokens=${preprocessing['input_pack_tokens']}; '
+        'eligible=${preprocessing['tokens_after_lexical_and_pos_filter']}',
+      );
     }
     if (warnings.isNotEmpty) {
       buf.writeln();
@@ -778,8 +780,10 @@ TopicModelResult fitTopicModel(
     }
   }
 
-  preprocessing['tokens_after_lexical_and_pos_filter'] =
-      rawDocs.fold<int>(0, (n, d) => n + d.terms.length);
+  preprocessing['tokens_after_lexical_and_pos_filter'] = rawDocs.fold<int>(
+    0,
+    (n, d) => n + d.terms.length,
+  );
   preprocessing['documents_before_df_filter'] = rawDocs.length;
   final warnings = <String>[
     if (unsupported.isNotEmpty)

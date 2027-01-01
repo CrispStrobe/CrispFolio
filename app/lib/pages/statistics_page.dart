@@ -226,7 +226,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
       return;
     }
     final passages = _part == null ? null : _passagesOf(_part!);
-    _telling = passages == null ? const [] : _statistics.characteristicOf(passages, limit: 40, excludeTerms: _lexicalTerms);
+    _telling = passages == null
+        ? const []
+        : _statistics.characteristicOf(passages, limit: 40, excludeTerms: _lexicalTerms);
     _frequent = _statistics.frequent(passages: passages, limit: 40, excludeTerms: _lexicalTerms);
   }
 
@@ -701,7 +703,14 @@ class _StatisticsPageState extends State<StatisticsPage> {
     try {
       final other = await ShelfScope.of(context).open(id);
       if (!mounted || _other != id) return;
-      setState(() => _telling = WordStatistics.characteristic(_pack, [other], limit: 40, excludeTerms: _lexicalTerms));
+      setState(
+        () => _telling = WordStatistics.characteristic(
+          _pack,
+          [other],
+          limit: 40,
+          excludeTerms: _lexicalTerms,
+        ),
+      );
     } catch (e) {
       if (mounted) setState(() => _error = e);
     }
@@ -791,9 +800,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   : (_showKeyness && _keynessRefId != null)
                   ? 'keyness ${_pack.info.id} reference=$_keynessRefId unit=${_keynessUnit.name} sort=${_keynessSort == KeynessSort.welchT ? 'welcht' : 'll'}'
                   : 'textometry ${_pack.info.id}${widget.query != null ? ' query="${widget.query}"' : ''}';
-              final terms = _showMatrix ? _termsFor(_matrixUnit) :
-                  (_showKeyness && _keynessRefId != null) ? _termsFor(_keynessUnit) :
-                  widget.query != null ? _lexicalTerms : const <String>[];
+              final terms = _showMatrix
+                  ? _termsFor(_matrixUnit)
+                  : (_showKeyness && _keynessRefId != null)
+                  ? _termsFor(_keynessUnit)
+                  : widget.query != null
+                  ? _lexicalTerms
+                  : const <String>[];
               if (terms.isNotEmpty) cmd += ' exclude_terms=${jsonEncode(terms.join(','))}';
               if (_showMatrix) {
                 if (_matrixByPart) cmd += ' by_part=yes';
@@ -1423,7 +1436,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
           if (commonFunctionWordsV1(_pack.info.language).isNotEmpty)
             TextButton(
               onPressed: () {
-                _lexicalFilterController.text = commonFunctionWordsV1(_pack.info.language).join(', ');
+                _lexicalFilterController.text = commonFunctionWordsV1(_pack.info.language)
+                    .join(', ');
                 _applyLexicalFilter();
               },
               child: const Text('Use common function words'),
@@ -1632,9 +1646,16 @@ class _StatisticsPageState extends State<StatisticsPage> {
               ),
               if (_termsFor(_keynessUnit).isNotEmpty)
                 TextButton(
-                  onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode({
-                    ...res.toJson(), 'exclude_terms': _termsFor(_keynessUnit),
-                  })))),
+                  onPressed: () => unawaited(
+                    Clipboard.setData(
+                      ClipboardData(
+                        text: jsonEncode({
+                          ...res.toJson(),
+                          'exclude_terms': _termsFor(_keynessUnit),
+                        }),
+                      ),
+                    ),
+                  ),
                   child: const Text('Copy keyness JSON receipt'),
                 ),
               if (res.items.length >= 2) ...[
@@ -1696,7 +1717,9 @@ class _StatisticsPageState extends State<StatisticsPage> {
     final min = int.tryParse(minRaw);
     final max = int.tryParse(maxRaw);
     if (min == null || min < 1 || (maxRaw.isNotEmpty && (max == null || max < min))) {
-      shelf.notices.say('Use a minimum of at least one document, and an optional maximum not below it.');
+      shelf.notices.say(
+        'Use a minimum of at least one document, and an optional maximum not below it.',
+      );
       return;
     }
     setState(() {
@@ -1903,9 +1926,13 @@ class _StatisticsPageState extends State<StatisticsPage> {
                   ),
                 if (res != null)
                   TextButton(
-                    onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode({
-                      ...res.toJson(), 'exclude_terms': _lexicalTerms,
-                    })))),
+                    onPressed: () => unawaited(
+                      Clipboard.setData(
+                        ClipboardData(
+                          text: jsonEncode({...res.toJson(), 'exclude_terms': _lexicalTerms}),
+                        ),
+                      ),
+                    ),
                     child: const Text('Copy n-gram JSON receipt'),
                   ),
               ],
@@ -2503,7 +2530,8 @@ class _StatisticsPageState extends State<StatisticsPage> {
             ),
             if (res != null)
               TextButton(
-                onPressed: () => unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson())))),
+                onPressed: () =>
+                    unawaited(Clipboard.setData(ClipboardData(text: jsonEncode(res.toJson())))),
                 child: const Text('Copy topic JSON receipt'),
               ),
             const SizedBox(height: 10),

@@ -441,7 +441,12 @@ Future<Json> _textometry(Library library, Json a) async {
       throw UserError(e.message);
     }
     final colls = collocationsFor(
-      packs, q, window: window, sortBy: metric, limit: limit, excludeTerms: excludeTerms,
+      packs,
+      q,
+      window: window,
+      sortBy: metric,
+      limit: limit,
+      excludeTerms: excludeTerms,
     );
     if (excludeTerms.isNotEmpty) out['exclude_terms'] = excludeTerms;
     out['query'] = rawQuery;
@@ -1297,7 +1302,14 @@ Future<Json> _keyness(Library library, Json a) async {
   );
   final refSc = Subcorpus.ofPacks(refSpec, effectiveRef);
   final excludeTerms = _lexicalExcludeTerms(a);
-  final res = corpusKeyness(targetSc, refSc, unit: unit, sortBy: sortBy, limit: limit, excludeTerms: excludeTerms);
+  final res = corpusKeyness(
+    targetSc,
+    refSc,
+    unit: unit,
+    sortBy: sortBy,
+    limit: limit,
+    excludeTerms: excludeTerms,
+  );
   return {
     ...res.toJson(),
     if (excludeTerms.isNotEmpty) 'exclude_terms': excludeTerms,
@@ -1369,7 +1381,12 @@ const _matrixCommand = Command(
     Param('graph_node', 'Optional CorpusGraph node filter (e.g. clause[typ=WayX])'),
     Param('queries', 'Optional semicolon-separated CQL queries to count as matrix columns'),
     Param('exclude_terms', 'Comma-separated words or lemmas to hide from matrix columns'),
-    Param('min_docs', 'Minimum number of documents containing a feature', type: 'integer', fallback: 1),
+    Param(
+      'min_docs',
+      'Minimum number of documents containing a feature',
+      type: 'integer',
+      fallback: 1,
+    ),
     Param('max_docs', 'Optional maximum number of documents containing a feature', type: 'integer'),
     Param(
       'format',
