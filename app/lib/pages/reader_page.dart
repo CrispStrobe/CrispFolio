@@ -2,7 +2,7 @@ import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:file_selector/file_selector.dart';
-import 'package:flutter/foundation.dart' show ValueListenable, listEquals;
+import 'package:flutter/foundation.dart' show ValueListenable, compute, listEquals;
 import 'package:flutter/rendering.dart'
     show
         ClearSelectionEvent,
@@ -28,6 +28,7 @@ import 'package:folio_import/folio_import.dart'
         counterpartPassages,
         stateId,
         stateOfId;
+import 'package:folio_import/latin_reading.dart';
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -61,6 +62,7 @@ import '../parts/passage_text.dart';
 import '../parts/token_reveal.dart';
 import '../parts/read_aloud.dart';
 import '../parts/reader_bar.dart';
+import '../parts/status_bar.dart';
 import '../parts/work_texts.dart';
 import '../theme.dart';
 import '../words/words.dart';
@@ -70,6 +72,7 @@ import 'citations_page.dart';
 import 'collation_page.dart';
 import 'collections_page.dart';
 import 'contribute_page.dart';
+import 'corpus_graph_page.dart';
 import 'daf_page.dart';
 import 'export_page.dart';
 import 'eiw_witness_page.dart';
@@ -111,6 +114,7 @@ Future<void> openReader(
   String? endRef,
   String? parallelRef,
   String? paneSessionId,
+  ({MeaningSearchModel? model})? parallelMatch,
   Query? query,
   PassageTokenAnchor? word,
   ReadingWorkspace? workspace,
@@ -135,6 +139,7 @@ Future<void> openReader(
         endRef: endRef,
         parallelRef: parallelRef,
         paneSessionId: paneSessionId,
+        parallelMatch: parallelMatch,
         query: query,
         word: word,
         workspace: workspace,
@@ -154,6 +159,7 @@ class ReaderPage extends StatefulWidget {
     this.endRef,
     this.parallelRef,
     this.paneSessionId,
+    this.parallelMatch,
     this.query,
     this.word,
     this.workspace,
@@ -164,6 +170,7 @@ class ReaderPage extends StatefulWidget {
   final String? ref;
   final String? endRef;
   final String? parallelRef, paneSessionId;
+  final ({MeaningSearchModel? model})? parallelMatch;
   final Query? query;
   final PassageTokenAnchor? word;
   final ReadingWorkspace? workspace;
@@ -200,6 +207,7 @@ class _ReaderPageState extends State<ReaderPage> {
             sourceRef: widget.ref!,
             targetRef: widget.parallelRef!,
             sessionId: widget.paneSessionId,
+            matching: widget.parallelMatch,
           )
         : s.hasData
         ? _Reader(

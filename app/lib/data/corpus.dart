@@ -1,7 +1,5 @@
 import 'dart:async';
-import 'dart:convert';
 
-import 'package:archive/archive.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:folio_core/folio_core.dart';
@@ -30,18 +28,7 @@ Future<Map<String, List<Work>>>? _loadingWebWorks;
 Future<Map<String, List<Work>>> _loadWebWorks() async {
   final data = await rootBundle.load('reader-index.tsv.gz');
   final bytes = data.buffer.asUint8List(data.offsetInBytes, data.lengthInBytes);
-  final lines = const LineSplitter().convert(utf8.decode(GZipDecoder().decodeBytes(bytes)));
-  if (lines.isEmpty ||
-      lines.first != 'crispfolio-reader-index-v2\t$_readerRevision\t$_datasetRevision') {
-    throw const FormatException('Different reader index revision');
-  }
-  final result = <String, List<Work>>{};
-  for (final line in lines.skip(1)) {
-    final tab = line.indexOf('\t');
-    if (tab < 1) throw const FormatException('Incomplete reader index');
-    (result[line.substring(0, tab)] ??= []).add(Work(line.substring(tab + 1)));
-  }
-  return {for (final entry in result.entries) entry.key: List<Work>.unmodifiable(entry.value)};
+  return decodeReaderIndex(bytes, commit: _readerRevision, dataset: _datasetRevision);
 }
 
 /// Register the same current index for collection browsing and stable ID lookups.

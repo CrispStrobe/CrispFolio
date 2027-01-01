@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(105));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(155));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(115));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(175));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -216,6 +216,16 @@ void main() {
       expect(lookupScholarlyAuthor('חנה ארנדט')?.id, 'author:arendt');
       expect(lookupScholarlyAuthor('يورغن هابرماس')?.id, 'author:habermas');
       expect(lookupScholarlyAuthor('جاك دريدا')?.id, 'author:derrida');
+      expect(lookupScholarlyAuthor('Γρηγόριος Παλαμᾶς')?.id, 'author:gregory-palamas');
+      expect(lookupScholarlyAuthor('Johannes Tauler')?.id, 'author:johannes-tauler');
+      expect(lookupScholarlyAuthor('Heinrich Seuse')?.id, 'author:heinrich-seuse');
+      expect(lookupScholarlyAuthor('Giordano Bruno')?.id, 'author:giordano-bruno');
+      expect(lookupScholarlyAuthor('עמנואל לוינס')?.id, 'author:emmanuel-levinas');
+      expect(lookupScholarlyAuthor('Ioannes Buridanus')?.id, 'author:jean-buridan');
+      expect(lookupScholarlyAuthor('Hugo Grotius')?.id, 'author:hugo-grotius');
+      expect(lookupScholarlyAuthor('جون ستيوارت ميل')?.id, 'author:john-stuart-mill');
+      expect(lookupScholarlyAuthor('Charles Sanders Peirce')?.id, 'author:charles-sanders-peirce');
+      expect(lookupScholarlyAuthor('שאול קריפקה')?.id, 'author:saul-kripke');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -279,6 +289,59 @@ void main() {
       expect(lookupScholarlyWork('L’Être et le Néant')?.id, 'work:sartre/etre-et-neant');
       expect(lookupScholarlyWork('The Human Condition')?.id, 'work:arendt/human-condition');
       expect(lookupScholarlyWork('De la grammatologie')?.id, 'work:derrida/de-la-grammatologie');
+      expect(
+        lookupScholarlyWork('Buch der göttlichen Tröstung')?.id,
+        'work:meister-eckhart/buch-der-goettlichen-troestung',
+      );
+      expect(lookupScholarlyWork('De coniecturis')?.id, 'work:nicholas-of-cusa/de-coniecturis');
+      expect(lookupScholarlyWork('De visione Dei')?.id, 'work:nicholas-of-cusa/de-visione-dei');
+      expect(lookupScholarlyWork('Idiota de mente')?.id, 'work:nicholas-of-cusa/idiota-de-mente');
+      expect(
+        lookupScholarlyWork('Trialogus de possest')?.id,
+        'work:nicholas-of-cusa/trialogus-de-possest',
+      );
+      expect(lookupScholarlyWork('De li non aliud')?.id, 'work:nicholas-of-cusa/de-li-non-aliud');
+      expect(
+        lookupScholarlyWork('Apologia doctae ignorantiae')?.id,
+        'work:nicholas-of-cusa/apologia-doctae-ignorantiae',
+      );
+      expect(lookupScholarlyWork('Τριάδες')?.id, 'work:gregory-palamas/triads');
+      expect(
+        lookupScholarlyWork('De la causa, principio et uno')?.id,
+        'work:giordano-bruno/de-la-causa',
+      );
+      expect(
+        lookupScholarlyWork('Totalité et Infini')?.id,
+        'work:emmanuel-levinas/totalite-et-infini',
+      );
+      expect(lookupScholarlyWork('Sophistici Elenchi')?.id, 'work:aristotle/sophistici-elenchi');
+      expect(lookupScholarlyWork('Εὐθύφρων')?.id, 'work:plato/euthyphro');
+      expect(lookupScholarlyWork('Topica', author: 'Cicero')?.id, 'work:cicero/topica');
+      expect(
+        lookupScholarlyWork('Quaestiones in Physicam')?.id,
+        'work:jean-buridan/quaestiones-in-physicam',
+      );
+      expect(
+        lookupScholarlyWork('De iure belli ac pacis')?.id,
+        'work:hugo-grotius/de-iure-belli-ac-pacis',
+      );
+      expect(
+        lookupScholarlyWork('Discours de la méthode')?.id,
+        'work:descartes/discours-de-la-methode',
+      );
+      expect(
+        lookupScholarlyWork('Two Treatises of Government')?.id,
+        'work:john-locke/two-treatises-of-government',
+      );
+      expect(lookupScholarlyWork('On Liberty')?.id, 'work:john-stuart-mill/on-liberty');
+      expect(
+        lookupScholarlyWork('Collected Papers')?.id,
+        'work:charles-sanders-peirce/collected-papers',
+      );
+      expect(
+        lookupScholarlyWork('Naming and Necessity')?.id,
+        'work:saul-kripke/naming-and-necessity',
+      );
 
       final authorsTsv = exportScholarlyAuthorsTsv(canonicalScholarlyAuthors);
       expect(

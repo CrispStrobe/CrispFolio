@@ -75,7 +75,8 @@ List<LatinReading> latinReadingsAt(
   final prior = _localReadings(pack, token);
   if (!contextModel || prior.length < 2) return prior;
   final first = prior.first;
-  if (!const {'noun', 'name', 'adj', 'pron'}.contains(first.pos) ||
+  if ((!const {'noun', 'name', 'adj', 'pron'}.contains(first.pos) &&
+          !first.features.contains('VerbForm=Part')) ||
       !first.features.contains('Case=')) {
     return prior;
   }
@@ -105,6 +106,20 @@ List<LatinReading> latinReadingsAt(
     }
   }
   target ??= latinGovernedCase(before);
+  if (target == null && (first.pos == 'adj' || first.features.contains('VerbForm=Part'))) {
+    shared.Reading adapt(LatinReading r) =>
+        shared.Reading(lemma: r.lemma, form: r.form, features: r.features, pos: r.pos);
+    final match = shared.latinModifierAgreement(prior.map(adapt).toList(), [
+      for (final n in [token - 1, token + 1])
+        if (n >= pack.start(p) &&
+            n < pack.end(p) &&
+            after.value(n < token ? n : token).trim().isEmpty)
+          latinStudyReadings(words.value(n)).map(adapt),
+    ]);
+    if (match != null && match > 0) {
+      return [prior[match], ...prior.take(match), ...prior.skip(match + 1)];
+    }
+  }
   // Only rank within the first lexical entry. A learned association must
   // never select a different sense, invent a reading or erase an alternative.
   final evidence = latinCaseModel[before];

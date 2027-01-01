@@ -127,6 +127,34 @@ try {
     assert.deepEqual(await savedBytes(recovery), saved);
     console.log('Same-release hard reload fetched a fresh shell and preserved IndexedDB');
   }
+
+  if (after.cacheVersion) {
+    // Reproduce a live background editor that keeps the update waiting.
+    // The escape link must work without closing or refreshing that window.
+    const extra = await context.newPage();
+    await extra.goto(root + 'readings/edit.html');
+    await extra.locator('textarea').fill('keep this edit');
+    pass = 'forced';
+    await recovery.goto(root + 'readings/update/index.html?reload=2' + hash);
+    await recovery.locator('[data-state=waiting]').waitFor();
+    const reset = recovery.locator('#reset');
+    assert.equal(new URL(await reset.getAttribute('href')).hash, hash);
+    const forced = recovery.waitForResponse(r => r.request().isNavigationRequest() && r.url().split('#')[0] === root);
+    await reset.click();
+    const response = await forced;
+    assert.equal(response.fromServiceWorker(), true);
+    assert.equal(await response.headerValue('X-Recovery-Pass'), 'forced');
+    await recovery.waitForURL(root + hash, {waitUntil: 'commit'});
+    const expected = [after.commit, after.datasetRevision, after.buildUtc].join('|');
+    await recovery.waitForFunction(value => document.documentElement.dataset.readerApp === value, expected);
+    assert.equal(await recovery.locator('html').getAttribute('data-reader-shell'), expected);
+    await recovery.waitForFunction(value => document.documentElement.dataset.readerController === value, expected);
+    const controller = await recovery.evaluate(() => navigator.serviceWorker.controller?.scriptURL);
+    assert.match(new URL(controller).search, /^\?reset=\d+-\d+$/);
+    assert.equal(await extra.locator('textarea').inputValue(), 'keep this edit');
+    assert.deepEqual(await savedBytes(recovery), saved);
+    console.log('Forced reset restored the correct runtime, saved reader bytes and open editor');
+  }
 } finally {
   server.close();
   server.closeAllConnections();

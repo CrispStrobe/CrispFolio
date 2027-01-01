@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
+  "{0}: Unknown text format \"{1}\". Available: {2}":
+      "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
+  "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
+  "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
+  "exclude_terms must be an array of up to 1000 individual words":
+      "exclude_terms doit être une liste de 1000 mots individuels au maximum",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '« {0} » ne peut pas être vide.',
   'Use an array of reference IDs for common_source_ids':
@@ -66,6 +72,7 @@ const frenchMessages = {
   'Edit the reference in the recipe to change an existing comparison':
       'Pour modifier la comparaison existante, changer le texte de référence dans la recette.',
   'Choose a reference text first': 'Choisir d’abord un texte de référence.',
+  'Enter a graph query': 'Saisir une requête de graphe.',
   'Search by meaning is not available here': 'La recherche sémantique est indisponible ici.',
   'Choose a starting passage in the target (zero-based) and count 1–1000':
       'Choisir le premier passage cible (à partir de 0) et le nombre de passages (1 à 1000).',
@@ -162,6 +169,8 @@ const frenchMessages = {
   'This annotation layer is already attached.': 'Cette couche d’annotations est déjà jointe.',
   "Incomplete reader index": "Index de lecture incomplet",
   "Different reader index revision": "Version différente de l’index de lecture",
+  "The published reader catalogue is unavailable.":
+      "Le catalogue de lecture publié est indisponible.",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "L’arabe classique nécessite CRISPNLP_AR_MANIFEST et CRISPNLP_AR_SHA256",
   "The source has no readable text": "La source ne contient aucun texte lisible",

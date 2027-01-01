@@ -249,6 +249,7 @@ class TextMatcher {
   final _sourceNumbers = <String, int>{}, _targetNumbers = <String, int>{};
   late final List<int> _sourceWords, _targetWords;
   late final Int32List _count;
+  late final _positions = _targetPositions();
   final _helpers = <Bitext>[];
 
   /// For words of the source, words that render them, and how much meeting them
@@ -670,7 +671,51 @@ class TextMatcher {
   /// the words to be expected there. Rare words say more.
   double _gain(Map<int, double> expected, int t) {
     final w = _targetWords[t], p = expected[w];
-    return p == null ? 0 : math.log(1 + p * _targetWords.length / (_count[w] + 1) / 20);
+    return p == null ? 0 : _wordGain(w, p);
+  }
+
+  double _wordGain(int word, double weight) =>
+      math.log(1 + weight * _targetWords.length / (_count[word] + 1) / 20);
+
+  /// Target pieces for each word, in order, repeating for each occurrence.
+  /// Use one packed array so scoring a band visits only words with evidence.
+  (Int32List, Int32List) _targetPositions() {
+    final starts = Int32List(_count.length + 1);
+    for (var w = 0; w < _count.length; w++) {
+      starts[w + 1] = starts[w] + _count[w];
+    }
+    final positions = Int32List(starts.last);
+    final used = Int32List.fromList(starts);
+    for (var j = 0; j < _to.length; j++) {
+      for (var t = _to[j].from; t < _to[j].to; t++) {
+        positions[used[_targetWords[t]]++] = j + 1;
+      }
+    }
+    return (starts, positions);
+  }
+
+  void _wordEvidence(_Piece source, int first, int width, Float64List scores) {
+    final expected = <int, double>{};
+    _expect(source, expected);
+    final (starts, positions) = _positions;
+    for (final MapEntry(key: word, value: weight) in expected.entries) {
+      final end = starts[word + 1];
+      var low = starts[word], high = end;
+      while (low < high) {
+        final mid = (low + high) ~/ 2;
+        if (positions[mid] < first) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      final gain = _wordGain(word, weight);
+      for (var at = low; at < end; at++) {
+        final index = positions[at] - first;
+        if (index >= width) break;
+        scores[index] += gain;
+      }
+    }
   }
 
   /// Names and numbers look alike in two languages, once written in the same
@@ -803,6 +848,7 @@ class TextMatcher {
     final widest = widths.reduce(math.max);
     final like = List.generate(4, (_) => Float32List(widest));
     final close = List.generate(4, (_) => Float32List(widest));
+    final wordScores = Float64List(widest);
     final best = List.generate(n + 1, (_) => Float64List(0));
     final kind = List.generate(n + 1, (_) => Int8List(0));
     var highest = double.negativeInfinity, lastI = n, lastJ = m;
@@ -815,16 +861,12 @@ class TextMatcher {
       // How well each piece in reach fits the source piece before this place.
       final now = like[i % 4]..fillRange(0, width, 0);
       if (i > 0) {
-        final expected = <int, double>{};
-        _expect(_from[i - 1], expected);
+        wordScores.fillRange(0, width, 0);
+        _wordEvidence(_from[i - 1], low(i), width, wordScores);
         for (var x = 0; x < width; x++) {
           final j = low(i) + x;
           if (j < 1 || j > m) continue;
-          var sum = 0.0;
-          for (var t = _to[j - 1].from; t < _to[j - 1].to; t++) {
-            sum += _gain(expected, t);
-          }
-          now[x] = sum + (_fixed[(i - 1, j - 1)] ?? 0);
+          now[x] = wordScores[x] + (_fixed[(i - 1, j - 1)] ?? 0);
         }
         if (similarity case final similarity?) {
           final means = close[i % 4]..fillRange(0, width, 0);
@@ -854,13 +896,7 @@ class TextMatcher {
           if (before == double.negativeInfinity) continue;
           var value = before - cost;
           if (a > 0 && b > 0) {
-            var ls = 0, lt = 0;
-            for (var q = 1; q <= a; q++) {
-              ls += _from[i - q].letters;
-            }
-            for (var q = 1; q <= b; q++) {
-              lt += _to[j - q].letters;
-            }
+            final ls = here[i] - here[i - a], lt = there[j] - there[j - b];
             final mean = (ls * ratio + lt) / 2;
             final z = (lt - ls * ratio) / math.sqrt(8 * mean + 1);
             value += 1.5 - math.min(z * z / 2, 25) - lt * need - pull * (j - centre[i]).abs();
@@ -920,6 +956,12 @@ class TextMatcher {
       }
     }
 
+    // The inferred band might not connect the two edges. No finite path is
+    // evidence for gaps, and there is no valid traceback cell in that case.
+    if (!highest.isFinite) {
+      _beads = [];
+      return;
+    }
     final beads = <({int a, int b, int c, int d})>[];
     for (var j = m; j > lastJ; j--) {
       beads.add((a: lastI, b: lastI, c: j - 1, d: j));

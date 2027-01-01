@@ -945,6 +945,34 @@ class BenchmarkTimingEntry {
   };
 }
 
+/// Per-treebank Universal Dependencies grammar summary emitted by manifest-driven
+/// `STUDY-12` evaluations (`folio study-benchmark` and `folio eval-ud --manifest`).
+class UdTreebankSummary {
+  const UdTreebankSummary({
+    required this.treebank,
+    required this.language,
+    required this.predictedPackId,
+    required this.goldPackId,
+    required this.alignment,
+    required this.report,
+  });
+
+  final String treebank;
+  final String language;
+  final String predictedPackId;
+  final String goldPackId;
+  final String alignment;
+  final UdEvalReport report;
+
+  Map<String, Object?> toJson() => {
+    'treebank': treebank,
+    'language': language,
+    'predicted_pack_id': predictedPackId,
+    'gold_pack_id': goldPackId,
+    ...report.toJson(),
+  };
+}
+
 /// Complete reproducible benchmark report shared identically across CLI, MCP,
 /// and Reader App (`STUDY-01`).
 class StudyBenchmarkReport {
@@ -960,12 +988,14 @@ class StudyBenchmarkReport {
     this.manifestSchemaVersion,
     this.caseSplits = const {},
     this.referenceOutputs = const {},
+    this.udTreebanks = const [],
   });
 
   final BenchmarkProvenance provenance;
   final BenchmarkEnvironment environment;
   final List<BenchmarkAssertion> assertions;
   final UdEvalReport? udReport;
+  final List<UdTreebankSummary> udTreebanks;
   final StratifiedReuseReport? reuseReport;
   final SplitHygieneAudit? splitAudit;
   final List<BenchmarkTimingEntry> timings;
@@ -1058,6 +1088,33 @@ class StudyBenchmarkReport {
         '${a.status == BenchmarkCaseStatus.passed ? 'PASS' : a.statusCode} |',
       );
     }
+    if (udTreebanks.isNotEmpty) {
+      String pctOrNa(double v, int scored) =>
+          scored == 0 ? 'unavailable' : '${(v * 100.0).toStringAsFixed(2)}%';
+      String optPct(double? v) => v == null ? 'unavailable' : '${(v * 100.0).toStringAsFixed(2)}%';
+      b
+        ..writeln()
+        ..writeln('## Grammar Evaluation by Treebank')
+        ..writeln()
+        ..writeln(
+          '| Treebank | Lang | Alignment | Aligned / Gold Tok | Sent F1 | UPOS | Lemma | Morph F1 | UAS | LAS |',
+        )
+        ..writeln('|---|---|---|---:|---:|---:|---:|---:|---:|---:|');
+      for (final u in udTreebanks) {
+        final r = u.report;
+        final sentDen = r.goldSentences + r.predictedSentences;
+        final sentF1 = sentDen == 0 ? null : (2.0 * r.alignedSentences / sentDen);
+        b.writeln(
+          '| `${u.treebank}` | `${u.language}` | `${u.alignment}` | '
+          '${r.evaluatedTokens}/${r.goldTokens} | ${optPct(sentF1)} | '
+          '${pctOrNa(r.uposAccuracy, r.uposScored)} | '
+          '${pctOrNa(r.lemmaAccuracy, r.lemmaScored)} | '
+          '${optPct(r.morphF1)} | '
+          '${pctOrNa(r.uas, r.syntaxScored)} | '
+          '${pctOrNa(r.las, r.lasScored)} |',
+        );
+      }
+    }
     if (reuseReport != null) {
       final rr = reuseReport!;
       b
@@ -1146,6 +1203,7 @@ class StudyBenchmarkReport {
     'assertions': [for (final a in assertions) a.toJson()],
     'failures': [for (final f in failures) f.toJson()],
     if (udReport != null) 'ud_eval': udReport!.toJson(),
+    if (udTreebanks.isNotEmpty) 'ud_treebanks': [for (final u in udTreebanks) u.toJson()],
     if (reuseReport != null) 'stratified_reuse': reuseReport!.toJson(),
     if (splitAudit != null) 'split_hygiene': splitAudit!.toJson(),
     'timings': [for (final t in timings) t.toJson()],
@@ -1156,13 +1214,39 @@ class StudyBenchmarkReport {
 // Custom Versioned Benchmark Manifest Parser (docs/benchmarks/*.json)
 // ---------------------------------------------------------------------------
 
-/// One declarative query-count check inside a [StudyBenchmarkManifest].
+/// One exact passage reference and pack-global half-open `[start, end)` token
+/// span expected for a [ManifestQueryCheck] (`STUDY-12`).
+class ManifestQuerySpan {
+  const ManifestQuerySpan({required this.ref, required this.start, required this.end});
+
+  final String ref;
+  final int start;
+  final int end;
+
+  String get label => '$ref [$start,$end)';
+
+  Map<String, Object?> toJson() => {'ref': ref, 'start': start, 'end': end};
+
+  @override
+  bool operator ==(Object other) =>
+      other is ManifestQuerySpan && other.ref == ref && other.start == start && other.end == end;
+
+  @override
+  int get hashCode => Object.hash(ref, start, end);
+
+  @override
+  String toString() => label;
+}
+
+/// One declarative query-count and optional exact-span check inside a
+/// [StudyBenchmarkManifest].
 class ManifestQueryCheck {
   const ManifestQueryCheck({
     required this.caseId,
     required this.packId,
     required this.query,
     required this.expectedHits,
+    this.expectedSpans = const [],
     this.referenceTool = 'CQP / AntConc',
     this.stratum = '',
     this.note = '',
@@ -1172,12 +1256,102 @@ class ManifestQueryCheck {
   final String packId;
   final String query;
   final int expectedHits;
+  final List<ManifestQuerySpan> expectedSpans;
   final String referenceTool;
   final String stratum;
   final String note;
 }
 
-/// Versioned declarative JSON benchmark manifest (`STUDY-01`).
+/// One declarative corpus-statistics parity check (`frequency`, `collocation`,
+/// `keyness`, or `dfm_cell`) inside a [StudyBenchmarkManifest] (`STUDY-12`).
+class ManifestStatCheck {
+  const ManifestStatCheck({
+    required this.caseId,
+    required this.kind,
+    required this.metric,
+    required this.expected,
+    this.absTolerance = 1e-6,
+    this.packIds = const [],
+    this.targetPackIds = const [],
+    this.referencePackIds = const [],
+    this.packId = '',
+    this.term = '',
+    this.query = '',
+    this.unit = 'word',
+    this.window = 5,
+    this.weighting = 'raw',
+    this.referenceTool = 'R / quanteda',
+    this.stratum = '',
+    this.note = '',
+  });
+
+  final String caseId;
+  final String kind;
+  final String metric;
+  final double expected;
+  final double absTolerance;
+  final List<String> packIds;
+  final List<String> targetPackIds;
+  final List<String> referencePackIds;
+  final String packId;
+  final String term;
+  final String query;
+  final String unit;
+  final int window;
+  final String weighting;
+  final String referenceTool;
+  final String stratum;
+  final String note;
+
+  Set<String> get involvedPackIds => {
+    for (final id in packIds)
+      if (id.isNotEmpty) id,
+    for (final id in targetPackIds)
+      if (id.isNotEmpty) id,
+    for (final id in referencePackIds)
+      if (id.isNotEmpty) id,
+    if (packId.isNotEmpty) packId,
+  };
+}
+
+/// One declarative Universal Dependencies grammar evaluation check inside a
+/// [StudyBenchmarkManifest] (`STUDY-12`).
+class ManifestUdCheck {
+  const ManifestUdCheck({
+    required this.caseId,
+    required this.treebank,
+    required this.language,
+    required this.predictedPackId,
+    required this.goldPackId,
+    required this.metric,
+    required this.expected,
+    this.alignment = 'pretokenized',
+    this.absTolerance = 1e-4,
+    this.referenceTool = 'CoNLL-2018 ud_eval',
+    this.stratum = '',
+    this.note = '',
+  });
+
+  final String caseId;
+  final String treebank;
+  final String language;
+  final String predictedPackId;
+  final String goldPackId;
+  final String metric;
+  final double expected;
+  final String alignment;
+  final double absTolerance;
+  final String referenceTool;
+  final String stratum;
+  final String note;
+
+  Set<String> get involvedPackIds => {
+    if (predictedPackId.isNotEmpty) predictedPackId,
+    if (goldPackId.isNotEmpty) goldPackId,
+  };
+}
+
+/// Versioned declarative JSON benchmark manifest (`STUDY-01` / `STUDY-12`).
 class StudyBenchmarkManifest {
   const StudyBenchmarkManifest({
     required this.suiteId,
@@ -1189,6 +1363,8 @@ class StudyBenchmarkManifest {
     required this.queryChecks,
     required this.reuseCases,
     required this.splitRecords,
+    this.statChecks = const [],
+    this.udChecks = const [],
     this.schemaVersion = 1,
     this.packDigests = const {},
     this.modelDigests = const {},
@@ -1214,16 +1390,20 @@ class StudyBenchmarkManifest {
   final List<ManifestQueryCheck> queryChecks;
   final List<StratifiedReuseGoldPair> reuseCases;
   final List<BenchmarkSplitRecord> splitRecords;
+  final List<ManifestStatCheck> statChecks;
+  final List<ManifestUdCheck> udChecks;
 
   Set<String> get requiredPackIds => {
     for (final q in queryChecks) q.packId,
     for (final r in reuseCases) ...[r.sourceId, r.targetId],
+    for (final s in statChecks) ...s.involvedPackIds,
+    for (final u in udChecks) ...u.involvedPackIds,
     if (schemaVersion == 2)
       for (final r in splitRecords) r.packId,
   };
 }
 
-/// Parses a versioned `STUDY-01` JSON benchmark manifest.
+/// Parses a versioned `STUDY-01` / `STUDY-12` JSON benchmark manifest.
 StudyBenchmarkManifest parseStudyBenchmarkManifest(String rawJson) {
   try {
     return _parseStudyBenchmarkManifest(rawJson);
@@ -1263,12 +1443,40 @@ StudyBenchmarkManifest _parseStudyBenchmarkManifest(String rawJson) {
     if (schemaVersion == 2 && (qm['expected_hits'] is! int || (qm['expected_hits'] as int) < 0)) {
       throw const FormatException('V2 query expected_hits must be a nonnegative integer');
     }
+    final caseId = (qm['case_id'] as String?)?.trim() ?? 'q_${queryChecks.length + 1}';
+    final expectedHits = (qm['expected_hits'] as num?)?.toInt() ?? 0;
+    final expectedSpans = <ManifestQuerySpan>[];
+    if (qm['expected_spans'] != null) {
+      final rawSpans = qm['expected_spans'];
+      if (rawSpans is! List) {
+        throw FormatException('Query "$caseId" expected_spans must be a JSON array');
+      }
+      for (final rawSpan in rawSpans) {
+        if (rawSpan is! Map) {
+          throw FormatException('Query "$caseId" expected_spans items must be objects');
+        }
+        final sp = rawSpan.cast<String, Object?>();
+        final ref = (sp['ref'] as String?)?.trim() ?? '';
+        final start = sp['start'];
+        final end = sp['end'];
+        if (ref.isEmpty || start is! int || end is! int || start < 0 || end <= start) {
+          throw FormatException(
+            'Query "$caseId" expected_spans items require nonempty ref and 0 <= start < end',
+          );
+        }
+        expectedSpans.add(ManifestQuerySpan(ref: ref, start: start, end: end));
+      }
+      if (expectedSpans.length != expectedHits) {
+        throw FormatException('Query "$caseId" expected_spans length must match expected_hits');
+      }
+    }
     queryChecks.add(
       ManifestQueryCheck(
-        caseId: (qm['case_id'] as String?)?.trim() ?? 'q_${queryChecks.length + 1}',
+        caseId: caseId,
         packId: (qm['pack_id'] as String?)?.trim() ?? '',
         query: (qm['query'] as String?)?.trim() ?? '',
-        expectedHits: (qm['expected_hits'] as num?)?.toInt() ?? 0,
+        expectedHits: expectedHits,
+        expectedSpans: expectedSpans,
         referenceTool: (qm['reference_tool'] as String?)?.trim() ?? 'CQP / AntConc',
         stratum: (qm['stratum'] as String?)?.trim() ?? '',
         note: (qm['note'] as String?)?.trim() ?? '',
@@ -1298,6 +1506,81 @@ StudyBenchmarkManifest _parseStudyBenchmarkManifest(String rawJson) {
         targetStart: (rm['target_start'] as num?)?.toInt(),
         targetEnd: (rm['target_end'] as num?)?.toInt(),
         label: (rm['label'] as String?)?.trim() ?? '',
+      ),
+    );
+  }
+
+  final statChecks = <ManifestStatCheck>[];
+  for (final item in ((m['stat_checks'] as List?) ?? const [])) {
+    if (item is! Map) throw const FormatException('Stat checks must be objects');
+    final sm = item.cast<String, Object?>();
+    final caseId = (sm['case_id'] as String?)?.trim() ?? 'stat_${statChecks.length + 1}';
+    final exp = sm['expected'];
+    if (exp is! num || !exp.isFinite) {
+      throw FormatException('Stat check "$caseId" requires a finite numeric expected value');
+    }
+    final tolRaw = sm['abs_tolerance'];
+    final absTol = tolRaw == null ? 1e-6 : (tolRaw as num).toDouble();
+    if (!absTol.isFinite || absTol < 0) {
+      throw FormatException('Stat check "$caseId" abs_tolerance must be nonnegative');
+    }
+    statChecks.add(
+      ManifestStatCheck(
+        caseId: caseId,
+        kind: (sm['kind'] as String?)?.trim() ?? '',
+        metric: (sm['metric'] as String?)?.trim() ?? '',
+        expected: exp.toDouble(),
+        absTolerance: absTol,
+        packIds: _manifestStrings(sm['pack_ids'], 'stat_checks.$caseId.pack_ids'),
+        targetPackIds: _manifestStrings(
+          sm['target_pack_ids'],
+          'stat_checks.$caseId.target_pack_ids',
+        ),
+        referencePackIds: _manifestStrings(
+          sm['reference_pack_ids'],
+          'stat_checks.$caseId.reference_pack_ids',
+        ),
+        packId: (sm['pack_id'] as String?)?.trim() ?? '',
+        term: (sm['term'] as String?)?.trim() ?? '',
+        query: (sm['query'] as String?)?.trim() ?? '',
+        unit: (sm['unit'] as String?)?.trim() ?? 'word',
+        window: (sm['window'] as num?)?.toInt() ?? 5,
+        weighting: (sm['weighting'] as String?)?.trim() ?? 'raw',
+        referenceTool: (sm['reference_tool'] as String?)?.trim() ?? 'R / quanteda',
+        stratum: (sm['stratum'] as String?)?.trim() ?? '',
+        note: (sm['note'] as String?)?.trim() ?? '',
+      ),
+    );
+  }
+
+  final udChecks = <ManifestUdCheck>[];
+  for (final item in ((m['ud_checks'] as List?) ?? const [])) {
+    if (item is! Map) throw const FormatException('UD checks must be objects');
+    final um = item.cast<String, Object?>();
+    final caseId = (um['case_id'] as String?)?.trim() ?? 'ud_${udChecks.length + 1}';
+    final exp = um['expected'];
+    if (exp is! num || !exp.isFinite) {
+      throw FormatException('UD check "$caseId" requires a finite numeric expected value');
+    }
+    final tolRaw = um['abs_tolerance'];
+    final absTol = tolRaw == null ? 1e-4 : (tolRaw as num).toDouble();
+    if (!absTol.isFinite || absTol < 0) {
+      throw FormatException('UD check "$caseId" abs_tolerance must be nonnegative');
+    }
+    udChecks.add(
+      ManifestUdCheck(
+        caseId: caseId,
+        treebank: (um['treebank'] as String?)?.trim() ?? '',
+        language: (um['language'] as String?)?.trim() ?? 'und',
+        predictedPackId: (um['predicted_pack_id'] as String?)?.trim() ?? '',
+        goldPackId: (um['gold_pack_id'] as String?)?.trim() ?? '',
+        metric: (um['metric'] as String?)?.trim() ?? '',
+        expected: exp.toDouble(),
+        alignment: (um['alignment'] as String?)?.trim() ?? 'pretokenized',
+        absTolerance: absTol,
+        referenceTool: (um['reference_tool'] as String?)?.trim() ?? 'CoNLL-2018 ud_eval',
+        stratum: (um['stratum'] as String?)?.trim() ?? '',
+        note: (um['note'] as String?)?.trim() ?? '',
       ),
     );
   }
@@ -1347,6 +1630,8 @@ StudyBenchmarkManifest _parseStudyBenchmarkManifest(String rawJson) {
     exclusions: exclusions,
     queryChecks: queryChecks,
     reuseCases: reuseCases,
+    statChecks: statChecks,
+    udChecks: udChecks,
     splitRecords: splitRecords,
   );
 }
@@ -1466,7 +1751,12 @@ SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<Strin
     }
   }
 
-  void checkCase(String id, Iterable<BenchmarkSplitRecord> expected, int expectedValue) {
+  void checkCase(
+    String id,
+    Iterable<BenchmarkSplitRecord> expected,
+    num expectedValue, {
+    double absTolerance = 0.0,
+  }) {
     final ids = manifest.caseSplits[id];
     final wanted = expected.map((r) => r.id).toSet();
     if (ids == null ||
@@ -1482,8 +1772,13 @@ SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<Strin
       }
     }
     final output = manifest.referenceOutputs[id];
+    final outExp = output?['expected'];
+    final expectedMatches =
+        outExp is num &&
+        outExp.isFinite &&
+        (outExp.toDouble() - expectedValue.toDouble()).abs() <= math.max(absTolerance, 1e-9);
     if (output == null ||
-        output['expected'] != expectedValue ||
+        !expectedMatches ||
         output['tool'] is! String ||
         (output['tool'] as String).trim().isEmpty ||
         output['version'] is! String ||
@@ -1496,7 +1791,16 @@ SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<Strin
 
   for (final q in manifest.queryChecks) {
     if (q.query.isEmpty || q.expectedHits < 0) invalid('invalid query "${q.caseId}"');
-    Query.parse(q.query).checkLayers(packs[q.packId]!);
+    final pack = packs[q.packId]!;
+    Query.parse(q.query).checkLayers(pack);
+    if (q.expectedSpans.isNotEmpty) {
+      final packRefs = {for (var i = 0; i < pack.passageCount; i++) pack.refs[i]};
+      for (final sp in q.expectedSpans) {
+        if (!packRefs.contains(sp.ref) || sp.end > pack.tokenCount) {
+          invalid('expected_spans out of bounds in "${q.caseId}" (${sp.label})');
+        }
+      }
+    }
     checkCase(q.caseId, byPack[q.packId] ?? const [], q.expectedHits);
   }
   for (final c in manifest.reuseCases) {
@@ -1510,7 +1814,46 @@ SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<Strin
     }
     checkCase(c.caseId, [...source, ...target], c.isHardNegative ? 0 : 1);
   }
-  final count = manifest.queryChecks.length + manifest.reuseCases.length;
+  for (final s in manifest.statChecks) {
+    if (s.caseId.isEmpty || s.kind.isEmpty || s.metric.isEmpty || s.involvedPackIds.isEmpty) {
+      invalid('invalid stat check "${s.caseId}"');
+    }
+    if (s.kind == 'collocation') {
+      if (s.query.isEmpty || s.window < 1) {
+        invalid('collocation check "${s.caseId}" requires query and window >= 1');
+      }
+      final q = Query.parse(s.query);
+      for (final id in s.involvedPackIds) {
+        q.checkLayers(packs[id]!);
+      }
+    }
+    checkCase(
+      s.caseId,
+      [for (final pid in s.involvedPackIds) ...?byPack[pid]],
+      s.expected,
+      absTolerance: s.absTolerance,
+    );
+  }
+  for (final u in manifest.udChecks) {
+    if (u.caseId.isEmpty ||
+        u.treebank.isEmpty ||
+        u.predictedPackId.isEmpty ||
+        u.goldPackId.isEmpty ||
+        !const {'pretokenized', 'raw_text'}.contains(u.alignment)) {
+      invalid('invalid UD check "${u.caseId}"');
+    }
+    checkCase(
+      u.caseId,
+      [...?byPack[u.predictedPackId], ...?byPack[u.goldPackId]],
+      u.expected,
+      absTolerance: u.absTolerance,
+    );
+  }
+  final count =
+      manifest.queryChecks.length +
+      manifest.reuseCases.length +
+      manifest.statChecks.length +
+      manifest.udChecks.length;
   if (manifest.caseSplits.length != count || manifest.referenceOutputs.length != count) {
     invalid('case_splits and reference_outputs must cover exactly the scored cases');
   }
@@ -1524,12 +1867,677 @@ SplitHygieneAudit _validateManifestV2(StudyBenchmarkManifest manifest, Map<Strin
   return audit;
 }
 
+FeatureUnit? _parseStatFeatureUnit(String raw) => switch (raw.trim().toLowerCase()) {
+  'word' => FeatureUnit.word,
+  'lemma' => FeatureUnit.lemma,
+  _ => null,
+};
+
+DfmWeighting? _parseStatDfmWeighting(String raw) => switch (raw.trim().toLowerCase()) {
+  'raw' => DfmWeighting.raw,
+  'per10k' => DfmWeighting.per10k,
+  'tfidf' => DfmWeighting.tfidf,
+  _ => null,
+};
+
+BenchmarkAssertion _evaluateStatCheck(ManifestStatCheck s, Map<String, Pack> packsById) {
+  final missing = s.involvedPackIds.where((id) => !packsById.containsKey(id)).toList()..sort();
+  if (missing.isNotEmpty) {
+    return BenchmarkAssertion(
+      caseId: s.caseId,
+      category: 'corpus_statistics',
+      referenceTool: s.referenceTool,
+      metric: s.metric,
+      expected: s.expected,
+      observed: -1.0,
+      absTolerance: s.absTolerance,
+      passed: false,
+      inputStatus: BenchmarkCaseStatus.invalidInput,
+      stratum: s.stratum,
+      note: 'Missing required pack(s): ${missing.join(', ')}',
+    );
+  }
+
+  final featureUnit = _parseStatFeatureUnit(s.unit);
+  if (featureUnit == null) {
+    return BenchmarkAssertion(
+      caseId: s.caseId,
+      category: 'corpus_statistics',
+      referenceTool: s.referenceTool,
+      metric: s.metric,
+      expected: s.expected,
+      observed: -1.0,
+      absTolerance: s.absTolerance,
+      passed: false,
+      inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+      stratum: s.stratum,
+      note: 'Unsupported feature unit "${s.unit}"',
+    );
+  }
+
+  BenchmarkAssertion unsupported(String why) => BenchmarkAssertion(
+    caseId: s.caseId,
+    category: 'corpus_statistics',
+    referenceTool: s.referenceTool,
+    metric: s.metric,
+    expected: s.expected,
+    observed: -1.0,
+    absTolerance: s.absTolerance,
+    passed: false,
+    inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+    stratum: s.stratum,
+    note: why,
+  );
+
+  String joinNote(String detail) => [s.note, detail].where((part) => part.isNotEmpty).join(' — ');
+
+  switch (s.kind.trim().toLowerCase()) {
+    case 'frequency':
+      final ids = s.packIds.isNotEmpty ? s.packIds : [if (s.packId.isNotEmpty) s.packId];
+      if (ids.isEmpty) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'corpus_statistics',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'Frequency check requires pack_ids or pack_id',
+        );
+      }
+      final counts = <String, int>{};
+      var total = 0;
+      for (final id in ids) {
+        final pack = packsById[id]!;
+        final stream = extractFeatureStream(pack, [
+          for (var i = 0; i < pack.tokenCount; i++) i,
+        ], featureUnit);
+        total += stream.length;
+        for (final token in stream) {
+          counts[token] = (counts[token] ?? 0) + 1;
+        }
+      }
+      final termCount = counts[s.term] ?? 0;
+      final double? observed = switch (s.metric) {
+        'total_tokens' => total.toDouble(),
+        'term_count' => termCount.toDouble(),
+        'relative_per_10k' => total == 0 ? 0.0 : termCount * 10000.0 / total,
+        'type_count' => counts.length.toDouble(),
+        _ => null,
+      };
+      if (observed == null) {
+        return unsupported('Unsupported frequency metric "${s.metric}"');
+      }
+      return BenchmarkAssertion.equal(
+        s.caseId,
+        'corpus_statistics',
+        s.referenceTool,
+        s.metric,
+        s.expected,
+        observed,
+        absTolerance: s.absTolerance,
+        stratum: s.stratum,
+        note: joinNote(
+          'unit=${s.unit}, term="${s.term}", count=$termCount, N=$total, types=${counts.length}',
+        ),
+      );
+
+    case 'collocation':
+      final ids = s.packIds.isNotEmpty ? s.packIds : [if (s.packId.isNotEmpty) s.packId];
+      if (ids.isEmpty || s.query.isEmpty || s.window < 1) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'collocations',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'Collocation check requires packs, query, and window >= 1',
+        );
+      }
+      final Query parsed;
+      final packs = [for (final id in ids) packsById[id]!];
+      try {
+        parsed = Query.parse(s.query);
+        for (final pack in packs) {
+          parsed.checkLayers(pack);
+        }
+      } on UnsupportedError catch (e) {
+        return unsupported('Unsupported collocation query: ${e.message}');
+      } on FormatException catch (e) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'collocations',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'Invalid collocation query: ${e.message}',
+        );
+      }
+      var nodeFreq = 0;
+      for (final pack in packs) {
+        for (final hit in parsed.run(pack)) {
+          nodeFreq += hit.spans.length;
+        }
+      }
+      final useLemmas = featureUnit == FeatureUnit.lemma;
+      final collocs = collocationsFor(
+        packs,
+        parsed,
+        window: s.window,
+        lemmas: useLemmas,
+        minFreq: 1,
+        limit: 1000000,
+      );
+      final targetLower = s.term.toLowerCase();
+      final match = collocs
+          .where((c) => c.word == s.term || c.word.toLowerCase() == targetLower)
+          .firstOrNull;
+      if (s.metric == 'node_freq') {
+        return BenchmarkAssertion.equal(
+          s.caseId,
+          'collocations',
+          s.referenceTool,
+          s.metric,
+          s.expected,
+          nodeFreq,
+          absTolerance: s.absTolerance,
+          stratum: s.stratum,
+          note: joinNote('query="${s.query}", window=±${s.window}, node_freq=$nodeFreq'),
+        );
+      }
+      if (match == null) {
+        if (s.metric == 'cooccurrence' || s.metric == 'collocate_freq') {
+          return BenchmarkAssertion.equal(
+            s.caseId,
+            'collocations',
+            s.referenceTool,
+            s.metric,
+            s.expected,
+            0,
+            absTolerance: s.absTolerance,
+            stratum: s.stratum,
+            note: joinNote('collocate "${s.term}" absent in window ±${s.window} (fx=$nodeFreq)'),
+          );
+        }
+        if (const {'log_dice', 'mi', 'mi3', 't_score', 'log_likelihood'}.contains(s.metric)) {
+          return BenchmarkAssertion(
+            caseId: s.caseId,
+            category: 'collocations',
+            referenceTool: s.referenceTool,
+            metric: s.metric,
+            expected: s.expected,
+            observed: 0.0,
+            absTolerance: s.absTolerance,
+            passed: false,
+            stratum: s.stratum,
+            note: joinNote('collocate "${s.term}" absent in window ±${s.window} (fx=$nodeFreq)'),
+          );
+        }
+        return unsupported('Unsupported collocation metric "${s.metric}"');
+      }
+      final double? observed = switch (s.metric) {
+        'cooccurrence' => match.cooccurrence.toDouble(),
+        'collocate_freq' => match.corpusFreq.toDouble(),
+        'log_dice' => match.logDice,
+        'mi' => match.mi,
+        'mi3' => match.mi3,
+        't_score' => match.tScore,
+        'log_likelihood' => match.logLikelihood,
+        _ => null,
+      };
+      if (observed == null) {
+        return unsupported('Unsupported collocation metric "${s.metric}"');
+      }
+      return BenchmarkAssertion.equal(
+        s.caseId,
+        'collocations',
+        s.referenceTool,
+        s.metric,
+        s.expected,
+        observed,
+        absTolerance: s.absTolerance,
+        stratum: s.stratum,
+        note: joinNote(
+          'collocate="${match.word}", fx=$nodeFreq, fy=${match.corpusFreq}, '
+          'fxy=${match.cooccurrence}, logDice=${match.logDice.toStringAsFixed(6)}',
+        ),
+      );
+
+    case 'keyness':
+      if (s.targetPackIds.isEmpty || s.referencePackIds.isEmpty) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'keyness',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'Keyness check requires target_pack_ids and reference_pack_ids',
+        );
+      }
+      final targetPacks = [for (final id in s.targetPackIds) packsById[id]!];
+      final refPacks = [for (final id in s.referencePackIds) packsById[id]!];
+      final keyness = corpusKeyness(
+        Subcorpus.ofPacks('target', targetPacks),
+        Subcorpus.ofPacks('reference', refPacks),
+        unit: featureUnit,
+        minTargetCount: 1,
+        minTotalCount: 1,
+        includeNegative: true,
+        limit: 1000000,
+      );
+      if (s.metric == 'target_tokens' ||
+          s.metric == 'reference_tokens' ||
+          s.metric == 'row_count') {
+        final observed = switch (s.metric) {
+          'target_tokens' => keyness.targetTokens,
+          'reference_tokens' => keyness.referenceTokens,
+          _ => keyness.items.length,
+        };
+        return BenchmarkAssertion.equal(
+          s.caseId,
+          'keyness',
+          s.referenceTool,
+          s.metric,
+          s.expected,
+          observed,
+          absTolerance: s.absTolerance,
+          stratum: s.stratum,
+          note: joinNote(
+            'target_tokens=${keyness.targetTokens}, reference_tokens=${keyness.referenceTokens}, '
+            'rows=${keyness.items.length}',
+          ),
+        );
+      }
+      final row = keyness.items.where((k) => k.term == s.term).firstOrNull;
+      if (row == null) {
+        if (const {
+          'target_count',
+          'reference_count',
+          'signed_g2',
+          'log_ratio',
+          'pct_diff',
+          'bic',
+        }.contains(s.metric)) {
+          return BenchmarkAssertion(
+            caseId: s.caseId,
+            category: 'keyness',
+            referenceTool: s.referenceTool,
+            metric: s.metric,
+            expected: s.expected,
+            observed: 0.0,
+            absTolerance: s.absTolerance,
+            passed: false,
+            stratum: s.stratum,
+            note: joinNote(
+              'Term "${s.term}" absent from keyness result (${keyness.items.length} rows)',
+            ),
+          );
+        }
+        return unsupported('Unsupported keyness metric "${s.metric}"');
+      }
+      final double? observed = switch (s.metric) {
+        'target_count' => row.targetCount.toDouble(),
+        'reference_count' => row.referenceCount.toDouble(),
+        'signed_g2' => row.logLikelihood,
+        'log_ratio' => row.logRatio,
+        'pct_diff' => row.percentDiff,
+        'bic' => row.bic,
+        _ => null,
+      };
+      if (observed == null) {
+        return unsupported('Unsupported keyness metric "${s.metric}"');
+      }
+      return BenchmarkAssertion.equal(
+        s.caseId,
+        'keyness',
+        s.referenceTool,
+        s.metric,
+        s.expected,
+        observed,
+        absTolerance: s.absTolerance,
+        stratum: s.stratum,
+        note: joinNote(
+          'term="${row.term}", target=${row.targetCount}/${keyness.targetTokens}, '
+          'reference=${row.referenceCount}/${keyness.referenceTokens}, '
+          'signed_g2=${row.logLikelihood.toStringAsFixed(8)}, '
+          'log_ratio=${row.logRatio.toStringAsFixed(8)} (expected=${s.expected.toStringAsFixed(8)})',
+        ),
+      );
+
+    case 'dfm_cell':
+      final ids = s.packIds.isNotEmpty ? s.packIds : [if (s.packId.isNotEmpty) s.packId];
+      if (ids.isEmpty) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'dfm',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'DFM check requires pack_ids or pack_id',
+        );
+      }
+      final dfmWeighting = _parseStatDfmWeighting(s.weighting);
+      if (dfmWeighting == null) {
+        return unsupported('Unsupported DFM weighting "${s.weighting}"');
+      }
+      final packs = [for (final id in ids) packsById[id]!];
+      final dfm = buildDocumentFeatureMatrix(
+        packs,
+        unit: featureUnit,
+        weighting: dfmWeighting,
+        minFreq: 1,
+        minDocs: 1,
+        maxFeatures: 1000000,
+      );
+      final targetDocId = s.packId.isNotEmpty ? s.packId : ids.first;
+      final docIndex = dfm.documents.indexWhere((d) => d.packId == targetDocId);
+      if (docIndex < 0) {
+        return BenchmarkAssertion(
+          caseId: s.caseId,
+          category: 'dfm',
+          referenceTool: s.referenceTool,
+          metric: s.metric,
+          expected: s.expected,
+          observed: -1.0,
+          absTolerance: s.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: s.stratum,
+          note: 'Target document "$targetDocId" not in DFM pack_ids',
+        );
+      }
+      final featIndex = dfm.features.indexOf(s.term);
+      final cellVal = featIndex >= 0 ? dfm.valueAt(docIndex, featIndex) : 0.0;
+      final double? observed = switch (s.metric) {
+        'cell_value' => cellVal,
+        'doc_tokens' => dfm.documents[docIndex].tokens.toDouble(),
+        'feature_count' => dfm.features.length.toDouble(),
+        'non_zero' => dfm.nonZeroCount.toDouble(),
+        _ => null,
+      };
+      if (observed == null) {
+        return unsupported('Unsupported DFM metric "${s.metric}"');
+      }
+      return BenchmarkAssertion.equal(
+        s.caseId,
+        'dfm',
+        s.referenceTool,
+        s.metric,
+        s.expected,
+        observed,
+        absTolerance: s.absTolerance,
+        stratum: s.stratum,
+        note: joinNote(
+          'doc="$targetDocId", term="${s.term}", weighting=${s.weighting}, '
+          'value=${observed.toStringAsFixed(6)}',
+        ),
+      );
+
+    default:
+      return unsupported('Unsupported stat_check kind "${s.kind}"');
+  }
+}
+
+/// Evaluates all [StudyBenchmarkManifest.udChecks] against installed [packsById],
+/// deduplicating per-treebank [evaluateUdPacks] runs and returning both per-treebank
+/// summaries and expected-vs-observed parity assertions (`STUDY-12`).
+({List<UdTreebankSummary> treebanks, List<BenchmarkAssertion> assertions}) evaluateUdManifest(
+  StudyBenchmarkManifest manifest,
+  Map<String, Pack> packsById, {
+  int maxMismatches = 30,
+  bool validateV2 = false,
+}) {
+  final real = manifest.evidenceKind == BenchmarkEvidenceKind.realEvaluation;
+  if (real && manifest.schemaVersion != 2) {
+    throw const FormatException(
+      'Independent evaluation is not yet supported: provenance and split verification are required.',
+    );
+  }
+  // An empirical result may not bypass provenance checks through the standalone
+  // UD evaluator, even if a caller opts out of validation for synthetic fixtures.
+  if (manifest.schemaVersion == 2 && (validateV2 || real)) {
+    _validateManifestV2(manifest, packsById);
+  }
+  final cache = <(String, String, String), UdTreebankSummary?>{};
+  final errors = <(String, String, String), String>{};
+  final treebanks = <UdTreebankSummary>[];
+  final assertions = <BenchmarkAssertion>[];
+
+  for (final u in manifest.udChecks) {
+    final key = (u.predictedPackId, u.goldPackId, u.alignment);
+    if (!const {'pretokenized', 'raw_text'}.contains(u.alignment)) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: u.caseId,
+          category: 'ud_eval',
+          referenceTool: u.referenceTool,
+          metric: u.metric,
+          expected: u.expected,
+          observed: -1.0,
+          absTolerance: u.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+          stratum: u.stratum.isNotEmpty ? u.stratum : u.language,
+          note: 'Unsupported UD alignment mode "${u.alignment}"',
+        ),
+      );
+      continue;
+    }
+    if (!cache.containsKey(key)) {
+      final pred = packsById[u.predictedPackId];
+      final gold = packsById[u.goldPackId];
+      if (pred == null || gold == null) {
+        cache[key] = null;
+        errors[key] =
+            'Missing required pack(s): '
+            '${[if (pred == null) u.predictedPackId, if (gold == null) u.goldPackId].join(', ')}';
+      } else {
+        try {
+          final report = evaluateUdPacks(
+            pred,
+            gold,
+            maxMismatches: maxMismatches,
+            rawText: u.alignment == 'raw_text',
+          );
+          final summary = UdTreebankSummary(
+            treebank: u.treebank,
+            language: u.language,
+            predictedPackId: u.predictedPackId,
+            goldPackId: u.goldPackId,
+            alignment: u.alignment,
+            report: report,
+          );
+          cache[key] = summary;
+          treebanks.add(summary);
+        } on FormatException catch (e) {
+          cache[key] = null;
+          errors[key] = 'Invalid UD evaluation input: ${e.message}';
+        }
+      }
+    }
+
+    final summary = cache[key];
+    final stratum = u.stratum.isNotEmpty ? u.stratum : '${u.language}:${u.treebank}';
+    if (summary == null) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: u.caseId,
+          category: 'ud_eval',
+          referenceTool: u.referenceTool,
+          metric: u.metric,
+          expected: u.expected,
+          observed: -1.0,
+          absTolerance: u.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: stratum,
+          note: errors[key] ?? 'Unable to evaluate UD pair',
+        ),
+      );
+      continue;
+    }
+
+    final r = summary.report;
+    final tokDen = r.goldTokens + r.predictedTokens;
+    final sentDen = r.goldSentences + r.predictedSentences;
+    final ({double? value, bool supported, String detail}) extracted = switch (u.metric) {
+      'token_alignment_f1' => (
+        value: tokDen == 0 ? null : (2.0 * r.evaluatedTokens / tokDen),
+        supported: true,
+        detail: '${r.evaluatedTokens}/${r.goldTokens} gold, ${r.predictedTokens} pred tokens',
+      ),
+      'sentence_alignment_f1' => (
+        value: sentDen == 0 ? null : (2.0 * r.alignedSentences / sentDen),
+        supported: true,
+        detail: '${r.alignedSentences}/${r.goldSentences} gold, ${r.predictedSentences} pred sents',
+      ),
+      'upos' => (
+        value: r.uposScored == 0 ? null : r.uposAccuracy,
+        supported: true,
+        detail: 'scored=${r.uposScored}',
+      ),
+      'lemma' => (
+        value: r.lemmaScored == 0 ? null : r.lemmaAccuracy,
+        supported: true,
+        detail: 'scored=${r.lemmaScored}',
+      ),
+      'feats' => (
+        value: r.featsScored == 0 ? null : r.featsAccuracy,
+        supported: true,
+        detail: 'scored=${r.featsScored}',
+      ),
+      'morph_f1' => (
+        value: r.morphF1,
+        supported: true,
+        detail:
+            '${r.morphCorrectFeatures} correct / ${r.morphGoldFeatures} gold / '
+            '${r.morphPredictedFeatures} pred features',
+      ),
+      'uas' => (
+        value: r.syntaxScored == 0 ? null : r.uas,
+        supported: true,
+        detail: 'scored=${r.syntaxScored}',
+      ),
+      'las' => (
+        value: r.lasScored == 0 ? null : r.las,
+        supported: true,
+        detail: 'scored=${r.lasScored}',
+      ),
+      'evaluated_tokens' => (
+        value: r.evaluatedTokens.toDouble(),
+        supported: true,
+        detail: 'gold=${r.goldTokens}, pred=${r.predictedTokens}',
+      ),
+      'gold_tokens' => (
+        value: r.goldTokens.toDouble(),
+        supported: true,
+        detail: 'aligned=${r.evaluatedTokens}',
+      ),
+      'morph_gold_features' => (
+        value: r.morphGoldFeatures.toDouble(),
+        supported: true,
+        detail: 'correct=${r.morphCorrectFeatures}',
+      ),
+      'morph_predicted_features' => (
+        value: r.morphPredictedFeatures.toDouble(),
+        supported: true,
+        detail: 'correct=${r.morphCorrectFeatures}',
+      ),
+      'morph_correct_features' => (
+        value: r.morphCorrectFeatures.toDouble(),
+        supported: true,
+        detail: 'gold=${r.morphGoldFeatures}, pred=${r.morphPredictedFeatures}',
+      ),
+      _ => (value: null, supported: false, detail: 'Unsupported UD metric "${u.metric}"'),
+    };
+
+    if (!extracted.supported) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: u.caseId,
+          category: 'ud_eval',
+          referenceTool: u.referenceTool,
+          metric: u.metric,
+          expected: u.expected,
+          observed: -1.0,
+          absTolerance: u.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.unsupportedOperation,
+          stratum: stratum,
+          note: extracted.detail,
+        ),
+      );
+      continue;
+    }
+    if (extracted.value == null) {
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: u.caseId,
+          category: 'ud_eval',
+          referenceTool: u.referenceTool,
+          metric: u.metric,
+          expected: u.expected,
+          observed: -1.0,
+          absTolerance: u.absTolerance,
+          passed: false,
+          inputStatus: BenchmarkCaseStatus.invalidInput,
+          stratum: stratum,
+          note: 'Metric "${u.metric}" unavailable on ${u.treebank} (${extracted.detail})',
+        ),
+      );
+      continue;
+    }
+    assertions.add(
+      BenchmarkAssertion.equal(
+        u.caseId,
+        'ud_eval',
+        u.referenceTool,
+        u.metric,
+        u.expected,
+        extracted.value!,
+        absTolerance: u.absTolerance,
+        stratum: stratum,
+        note: [
+          u.note,
+          '${u.treebank} (${u.language}, ${u.alignment}): ${extracted.detail}',
+        ].where((p) => p.isNotEmpty).join(' — '),
+      ),
+    );
+  }
+
+  return (treebanks: treebanks, assertions: assertions);
+}
+
 // Quote the supplied path for a POSIX shell.
 String _quoteManifestPath(String path) =>
     RegExp(r'^[a-zA-Z0-9_./-]+$').hasMatch(path) ? path : "'${path.replaceAll("'", "'\"'\"'")}'";
 
 /// Executes a custom [manifest] against [packsById] using the same shared
-/// evaluator as the built-in suite (`STUDY-01`).
+/// evaluator as the built-in suite (`STUDY-01` / `STUDY-12`).
 StudyBenchmarkReport runManifestStudyBenchmark(
   StudyBenchmarkManifest manifest,
   Map<String, Pack> packsById, {
@@ -1542,13 +2550,18 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       'Independent evaluation is not yet supported: provenance and split verification are required.',
     );
   }
-  if (manifest.queryChecks.isEmpty && manifest.reuseCases.isEmpty) {
+  if (manifest.queryChecks.isEmpty &&
+      manifest.reuseCases.isEmpty &&
+      manifest.statChecks.isEmpty &&
+      manifest.udChecks.isEmpty) {
     throw const FormatException('Benchmark manifest must contain at least one scored case');
   }
   final caseIds = <String>[
     for (final q in manifest.queryChecks) q.caseId,
     for (final (i, c) in manifest.reuseCases.indexed)
       c.caseId.isEmpty ? 'manifest_reuse_${i + 1}' : c.caseId,
+    for (final s in manifest.statChecks) s.caseId,
+    for (final u in manifest.udChecks) u.caseId,
     if (manifest.splitRecords.isNotEmpty) 'manifest_split_hygiene',
   ];
   if (caseIds.any((id) => id.isEmpty) || caseIds.toSet().length != caseIds.length) {
@@ -1617,12 +2630,12 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       );
       continue;
     }
-    final totalSpans = hits.fold<int>(0, (s, h) => s + h.spans.length);
-    final locations = [
+    final observedSpans = [
       for (final h in hits)
         for (final span in h.spans)
-          '${q.packId}:${pack.refs[h.passage]} [${span.start},${span.end})',
+          ManifestQuerySpan(ref: pack.refs[h.passage], start: span.start, end: span.end),
     ];
+    final locations = [for (final s in observedSpans) '${q.packId}:${s.label}'];
     assertions.add(
       BenchmarkAssertion.equal(
         q.caseId,
@@ -1630,7 +2643,7 @@ StudyBenchmarkReport runManifestStudyBenchmark(
         q.referenceTool,
         'hit_count',
         q.expectedHits,
-        totalSpans,
+        observedSpans.length,
         absTolerance: 0,
         stratum: q.stratum,
         note: [
@@ -1639,7 +2652,57 @@ StudyBenchmarkReport runManifestStudyBenchmark(
         ].where((text) => text.isNotEmpty).join(' — '),
       ),
     );
+    if (q.expectedSpans.isNotEmpty) {
+      final remaining = List<ManifestQuerySpan>.from(observedSpans);
+      var matchedSpans = 0;
+      final missingExpected = <ManifestQuerySpan>[];
+      for (final exp in q.expectedSpans) {
+        final idx = remaining.indexOf(exp);
+        if (idx >= 0) {
+          remaining.removeAt(idx);
+          matchedSpans++;
+        } else {
+          missingExpected.add(exp);
+        }
+      }
+      final exact =
+          missingExpected.isEmpty &&
+          remaining.isEmpty &&
+          observedSpans.length == q.expectedSpans.length;
+      final expectedStr = q.expectedSpans.map((s) => s.label).join('; ');
+      final observedStr = observedSpans.isEmpty
+          ? 'none'
+          : observedSpans.map((s) => s.label).join('; ');
+      final mismatchDetail = exact
+          ? 'Exact spans verified: $observedStr'
+          : 'Span mismatch: expected=[$expectedStr] vs observed=[$observedStr]'
+                '${missingExpected.isEmpty ? '' : '; missing=[${missingExpected.map((s) => s.label).join('; ')}]'}'
+                '${remaining.isEmpty ? '' : '; unexpected=[${remaining.map((s) => s.label).join('; ')}]'}';
+      assertions.add(
+        BenchmarkAssertion(
+          caseId: '${q.caseId}:spans',
+          category: 'corpus_query',
+          referenceTool: q.referenceTool,
+          metric: 'span_matches',
+          expected: q.expectedSpans.length.toDouble(),
+          observed: matchedSpans.toDouble(),
+          absTolerance: 0,
+          passed: exact,
+          stratum: q.stratum,
+          note: [q.note, mismatchDetail].where((t) => t.isNotEmpty).join(' — '),
+        ),
+      );
+    }
   }
+
+  for (final s in manifest.statChecks) {
+    assertions.add(_evaluateStatCheck(s, packsById));
+  }
+
+  final udResult = manifest.udChecks.isEmpty
+      ? (treebanks: const <UdTreebankSummary>[], assertions: const <BenchmarkAssertion>[])
+      : evaluateUdManifest(manifest, packsById);
+  assertions.addAll(udResult.assertions);
 
   StratifiedReuseReport? reuseReport;
   if (manifest.reuseCases.isNotEmpty) {
@@ -1732,13 +2795,16 @@ StudyBenchmarkReport runManifestStudyBenchmark(
       denominators: {
         'packs': packsById.length,
         'query_checks': manifest.queryChecks.length,
+        'stat_checks': manifest.statChecks.length,
+        'ud_checks': manifest.udChecks.length,
         'reuse_cases': manifest.reuseCases.length,
         'split_records': manifest.splitRecords.length,
       },
     ),
     environment: environment,
     assertions: assertions,
-    udReport: null,
+    udReport: udResult.treebanks.length == 1 ? udResult.treebanks.single.report : null,
+    udTreebanks: udResult.treebanks,
     reuseReport: reuseReport,
     splitAudit: splitAudit,
     timings: const [],

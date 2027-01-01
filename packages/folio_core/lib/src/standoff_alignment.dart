@@ -102,16 +102,16 @@ class StandoffAlignment {
   ///
   /// Returns `false` and leaves any existing registration untouched if
   /// [doc.provenance] explicitly names different edition IDs or non-matching
-  /// revisions when both sides carry revision metadata.
+  /// revisions when both sides carry revision metadata. A document can opt
+  /// into verifying every captured span on a revised edition.
   static bool register(
     Pack source,
     Pack target,
     AlignmentExchangeDocument doc, {
     double sureThreshold = defaultStandoffSureThreshold,
   }) {
-    final prov = doc.provenance;
-    final forwardMatch = _matchesSides(source, target, prov);
-    final reverseMatch = !forwardMatch && _matchesSides(target, source, prov);
+    final forwardMatch = _matchesSides(source, target, doc);
+    final reverseMatch = !forwardMatch && _matchesSides(target, source, doc);
     if (!forwardMatch && !reverseMatch) return false;
 
     final docSource = forwardMatch ? source : target;
@@ -145,20 +145,49 @@ class StandoffAlignment {
     clearLinksCacheFor(a, b);
   }
 
-  static bool _matchesSides(Pack s, Pack t, AlignmentExchangeProvenance prov) {
+  static bool _matchesSides(Pack s, Pack t, AlignmentExchangeDocument doc) {
+    final prov = doc.provenance;
     if (prov.sourceEditionId.isNotEmpty && prov.sourceEditionId != s.info.id) return false;
     if (prov.targetEditionId.isNotEmpty && prov.targetEditionId != t.info.id) return false;
-    if (prov.sourceRevision.isNotEmpty &&
-        (s.info.revision ?? '').isNotEmpty &&
-        prov.sourceRevision != s.info.revision) {
-      return false;
+    return _matchesRevision(
+          s,
+          prov.sourceRevision,
+          prov.settings['sourceCompatibleRevisions'],
+          prov.settings['revalidateSourceSpans'] == true,
+          doc.units.expand((u) => u.sourceSpans),
+        ) &&
+        _matchesRevision(
+          t,
+          prov.targetRevision,
+          prov.settings['targetCompatibleRevisions'],
+          prov.settings['revalidateTargetSpans'] == true,
+          doc.units.expand((u) => u.targetSpans),
+        );
+  }
+
+  static bool _matchesRevision(
+    Pack pack,
+    String revision,
+    Object? compatibleRevisions,
+    bool revalidate,
+    Iterable<AlignmentSpan> spans,
+  ) {
+    if (revision.isEmpty || (pack.info.revision ?? '').isEmpty || pack.info.revision == revision) {
+      return true;
     }
-    if (prov.targetRevision.isNotEmpty &&
-        (t.info.revision ?? '').isNotEmpty &&
-        prov.targetRevision != t.info.revision) {
-      return false;
+    if (compatibleRevisions is List && compatibleRevisions.contains(pack.info.revision)) {
+      return true;
     }
-    return true;
+    if (!revalidate || spans.isEmpty) return false;
+    final refs = _refIndex(pack);
+    return spans.every((span) {
+      final passage = refs[span.ref];
+      if (passage == null || span.text.isEmpty) return false;
+      final start = pack.start(passage), end = pack.end(passage);
+      final from = start + (span.startToken ?? 0);
+      final to = span.startToken == null ? end : start + (span.endToken ?? span.startToken! + 1);
+      return from >= start && to <= end && to > from && pack.text(from, to).trim() == span.text;
+    });
   }
 
   static Map<String, int> _refIndex(Pack pack) {

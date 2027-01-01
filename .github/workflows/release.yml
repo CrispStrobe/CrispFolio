@@ -146,6 +146,7 @@ jobs:
           # has since advanced with tests or catalogue receipts.
           revision=$(node -p "require(process.argv[1]).commit" "$current/version.json")
           nice -n 10 node tool/reader_smoke.mjs https://crispstrobe.github.io/CrispFolio/ "$revision"
+          nice -n 10 node tool/reader_offline.mjs https://crispstrobe.github.io/CrispFolio/
           if [[ -f "$current/readings/update/recover.mjs" ]]; then
             legacy=c5a2e61184267a20fa842c5c710c891c1abd85cb
             git -C "$current" fetch -q --depth=1 --filter=blob:none origin "$legacy"
@@ -167,7 +168,7 @@ jobs:
           key = version["version"] + "-" + version["gitHash"]
           if version.get("datasetRevision"):
               key += "-" + version["datasetRevision"]
-          write_service_worker(site, key)
+          write_service_worker(site, version.get('cacheVersion', key))
           PYTHON
           if ! cmp -s "$current/sw.js" "$RUNNER_TEMP/published-sw.js"; then
             echo "Testing pending service worker against published files"
@@ -257,6 +258,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/reader" --ignore-scripts --no-audit --no-fund --no-save playwright-core@1.66.1
           export NODE_PATH="$RUNNER_TEMP/reader/node_modules"
           nice -n 10 node tool/reader_smoke.mjs "$READER_URL" "$GITHUB_SHA"
+          nice -n 10 node tool/reader_offline.mjs "$READER_URL"
           previous=()
           if [[ -n "$PREVIOUS" ]] && git cat-file -e "$PREVIOUS:version.json"; then
             mkdir -p "$RUNNER_TEMP/previous-reader"

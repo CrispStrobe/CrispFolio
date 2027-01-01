@@ -359,6 +359,28 @@
       ]
     },
     {
+      "revision": "8b00f860195c0fd86e7e7fcd7e0ee4904da53cfa",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53164805014",
+      "files": [
+        {
+          "path": "packs/pape-1864-ocr.folio.gz",
+          "bytes": 50260745,
+          "sha256": "e68083fc9a3672b747d823b2cba8aaba56678d7ed3d230e2dfa1a5f068c3637a"
+        }
+      ]
+    },
+    {
+      "revision": "50ff616b0c91e101363d9662202386a406247ed6",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53166019620",
+      "files": [
+        {
+          "path": "packs/bretschneider-1840-ocr.folio.gz",
+          "bytes": 7504275,
+          "sha256": "54674a6f13ea6c96732d574779a162a5102fed523fea79ce5c0d70e0e72324bd"
+        }
+      ]
+    },
+    {
       "revision": "c51ade6f9c661167f0f2b4def5e4c0e071cacdda",
       "note": "Rebuilt FreeDict packs with unified structured lexical import (entry notes/POS, structured senses); verified index and pack hashes.",
       "files": [

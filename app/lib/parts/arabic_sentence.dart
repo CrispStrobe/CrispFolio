@@ -30,7 +30,6 @@ class _ArabicWords extends StatefulWidget {
 
 class _ArabicWordsState extends State<_ArabicWords> {
   static const _limit = 12;
-  static final _stop = RegExp(r'[.؟?!…۔]');
   Pack get book => widget.source.pack!;
   late final _spans = editionWordSpans(book, widget.source.passage!).toList();
   late final _pages = _split();
@@ -42,7 +41,7 @@ class _ArabicWordsState extends State<_ArabicWords> {
     final pages = <({int from, int to, int sentence})>[];
     var start = 0, sentence = 1;
     for (var i = 0; i < _spans.length; i++) {
-      final stop = _stop.hasMatch(after.value(_spans[i].to - 1));
+      final stop = ArabicNlpSentence.endsAt(after.value(_spans[i].to - 1));
       if (stop || i + 1 == _spans.length || i + 1 - start == _limit) {
         pages.add((from: start, to: i + 1, sentence: sentence));
         start = i + 1;

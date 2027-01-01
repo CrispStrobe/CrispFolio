@@ -264,5 +264,236 @@
     "author": "Philo of Alexandria",
     "sourceId": "tlg0018.tlg008.1st1k-grc1",
     "targetId": "tlg0018.tlg008.1st1k-eng1"
+  },
+  {
+    "id": "aquinas-meteorologica-la-en",
+    "work": "In libros Meteorologicorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-meteorologicorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-meteorologicorum-expositio-en"
+  },
+  {
+    "id": "aquinas-ephesians-la-en",
+    "work": "Super Epistolam ad Ephesios lectura",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.super-epistolam-ad-ephesios-la-section-view",
+    "targetId": "vetera-library-a.super-epistolam-ad-ephesios-en"
+  },
+  {
+    "id": "cajetan-in-de-ente-et-essentia-la-en",
+    "work": "In De ente et essentia D. Thomae Aquinatis commentaria",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.cajetan-in-de-ente-et-essentia-la-section-view",
+    "targetId": "vetera-library-a.cajetan-in-de-ente-et-essentia-en"
+  },
+  {
+    "id": "cajetan-peri-hermeneias-la-en",
+    "work": "Commentaria in reliquum libri secundi Peri hermeneias",
+    "author": "Tommaso de Vio Cajetan",
+    "sourceId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-la-section-view",
+    "targetId": "vetera-library-a.caietani-commentaria-in-reliquum-peri-hermeneias-en"
+  },
+  {
+    "id": "philo-de-sacrificiis-grc-en",
+    "work": "De Sacrificiis Abelis Et Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg004.1st1k-grc1",
+    "targetId": "tlg0018.tlg004.1st1k-eng1"
+  },
+  {
+    "id": "philo-quod-deterius-grc-en",
+    "work": "Quod Deterius Potiori Insidiari Soleat",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg005.1st1k-grc1",
+    "targetId": "tlg0018.tlg005.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-posteritate-caini-grc-en",
+    "work": "De Posteritate Caini",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg006.1st1k-grc1",
+    "targetId": "tlg0018.tlg006.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-agricultura-grc-en",
+    "work": "De Agricultura",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg009.1st1k-grc1",
+    "targetId": "tlg0018.tlg009.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-plantatione-grc-en",
+    "work": "De Plantatione",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg010.1st1k-grc1",
+    "targetId": "tlg0018.tlg010.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-ebrietate-grc-en",
+    "work": "De Ebrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg011.1st1k-grc1",
+    "targetId": "tlg0018.tlg011.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-sobrietate-grc-en",
+    "work": "De Sobrietate",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg012.1st1k-grc1",
+    "targetId": "tlg0018.tlg012.1st1k-eng1"
+  },
+  {
+    "id": "plotinus-ennead-1-grc-en",
+    "work": "Enneades, Ennead I",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-1-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-1-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-2-grc-en",
+    "work": "Enneades, Ennead II",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-2-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-2-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-3-grc-en",
+    "work": "Enneades, Ennead III",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-3-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-3-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-4-grc-en",
+    "work": "Enneades, Ennead IV",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-4-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-4-mackenna-en"
+  },
+  {
+    "id": "plotinus-ennead-5-grc-en",
+    "work": "Enneades, Ennead V",
+    "author": "Plotinus",
+    "sourceId": "speculative-philosophy-b.plotinus-ennead-5-grc",
+    "targetId": "speculative-philosophy-b.plotinus-ennead-5-mackenna-en"
+  },
+  {
+    "id": "spinoza-ethica-la-en",
+    "work": "Ethica",
+    "author": "Benedictus de Spinoza",
+    "sourceId": "speculative-philosophy-b.spinoza-ethica-la",
+    "targetId": "philosophy-translations.pg3800"
+  },
+  {
+    "id": "aquinas-posterior-analytics-la-en",
+    "work": "In libros Posteriorum analyticorum expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-posteriorum-analyticorum-expositio-en"
+  },
+  {
+    "id": "aquinas-de-caelo-la-en",
+    "work": "In libros De caelo et mundo expositio",
+    "author": "Thomas Aquinas",
+    "sourceId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-la-section-view",
+    "targetId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-en"
+  },
+  {
+    "id": "liber-de-causis-la-en",
+    "work": "Liber de causis",
+    "author": "Pseudo-Aristotle",
+    "sourceId": "vetera-library-a.liber-de-causis-la-section-view",
+    "targetId": "vetera-library-a.liber-de-causis-en"
+  },
+  {
+    "id": "albertus-perihermenias-la-en",
+    "work": "Perihermenias",
+    "author": "Albert the Great",
+    "sourceId": "vetera-library-a.perihermenias-la-section-view",
+    "targetId": "vetera-library-a.perihermenias-en"
+  },
+  {
+    "id": "alan-of-lille-theologicae-regulae-la-en",
+    "work": "Theologicae regulae",
+    "author": "Alan of Lille",
+    "sourceId": "vetera-library-a.theologicae-regulae-la-section-view",
+    "targetId": "vetera-library-a.theologicae-regulae-en"
+  },
+  {
+    "id": "bonaventure-lignum-vitae-la-en",
+    "work": "Lignum vitae",
+    "author": "Bonaventure",
+    "sourceId": "vetera-library-a.lignum-vitae-la-section-view",
+    "targetId": "vetera-library-a.lignum-vitae-en"
+  },
+  {
+    "id": "bernard-de-gratia-la-en",
+    "work": "De Gratia et Libero Arbitrio",
+    "author": "Bernard of Clairvaux",
+    "sourceId": "vetera-library-a.de-gratia-et-libero-arbitrio-la-section-view",
+    "targetId": "vetera-library-a.de-gratia-et-libero-arbitrio-en"
+  },
+  {
+    "id": "augustine-de-spiritu-et-littera-la-en",
+    "work": "De spiritu et littera",
+    "author": "Augustine of Hippo",
+    "sourceId": "vetera-library-a.de-spiritu-et-littera-la-section-view",
+    "targetId": "vetera-library-a.de-spiritu-et-littera-en"
+  },
+  {
+    "id": "banez-concordia-liberi-arbitrii-la-en",
+    "work": "Tractatus de vera et legitima concordia liberi arbitrii",
+    "author": "Domingo Báñez",
+    "sourceId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-la-section-view",
+    "targetId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-en"
+  },
+  {
+    "id": "boethius-de-trinitate-la-en",
+    "work": "De Trinitate",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa025.perseus-lat1",
+    "targetId": "stoa0058.stoa025.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-hebdomadibus-la-en",
+    "work": "Quomodo substantiae bonae sint (De hebdomadibus)",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa003.perseus-lat1",
+    "targetId": "stoa0058.stoa003.perseus-eng1"
+  },
+  {
+    "id": "boethius-contra-eutychen-la-en",
+    "work": "Contra Eutychen et Nestorium",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa023.perseus-lat1",
+    "targetId": "stoa0058.stoa023.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-fide-catholica-la-en",
+    "work": "De fide catholica",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa006.perseus-lat1",
+    "targetId": "stoa0058.stoa006.perseus-eng1"
+  },
+  {
+    "id": "boethius-utrum-pater-la-en",
+    "work": "Utrum Pater et Filius et Spiritus Sanctus de divinitate substantialiter praedicentur",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa028.perseus-lat1",
+    "targetId": "stoa0058.stoa028.perseus-eng1"
+  },
+  {
+    "id": "philo-quis-rerum-divinarum-heres-grc-en",
+    "work": "Quis Rerum Divinarum Heres Sit",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg015.1st1k-grc1",
+    "targetId": "tlg0018.tlg015.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-aeternitate-mundi-grc-en",
+    "work": "De Aeternitate Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg029.1st1k-grc1",
+    "targetId": "tlg0018.tlg029.1st1k-eng1"
   }
 ]

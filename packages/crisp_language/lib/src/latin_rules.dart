@@ -1,14 +1,23 @@
 part of '../classical.dart';
 
-final _word = RegExp(r'[\p{Script=Latin}][\p{Script=Latin}\p{M}]*', unicode: true);
+final _word = RegExp(
+  r'[\p{Script=Latin}][\p{Script=Latin}\p{M}]*',
+  unicode: true,
+);
 const _vowels = 'aeiouyAEIOUY', _long = 'āēīōūȳĀĒĪŌŪȲ';
-String _plain(String s) =>
-    s.split('').map((c) => _long.contains(c) ? _vowels[_long.indexOf(c)] : c).join().toLowerCase();
+String _plain(String s) => s
+    .split('')
+    .map((c) => _long.contains(c) ? _vowels[_long.indexOf(c)] : c)
+    .join()
+    .toLowerCase();
 
 Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
   if (token.readings.isEmpty || token.preferred!.source == 'spelling') return;
   final word = token.text;
-  final forms = predict || token.evidence.contains('choice') || token.evidence.contains('edition')
+  final forms =
+      predict ||
+          token.evidence.contains('choice') ||
+          token.evidence.contains('edition')
       ? token.readings.take(1)
       : token.readings;
   if (forms.any((r) => _plain(r.form) != _plain(word))) return;
@@ -16,11 +25,18 @@ Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
     final index = _vowels.indexOf(word[i]);
     if (index < 0 ||
         (i + 1 < word.length &&
-            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) != null)) {
+            RegExp(r'\p{M}', unicode: true).matchAsPrefix(word, i + 1) !=
+                null)) {
       continue;
     }
-    if (forms.every((r) => r.form[i].toLowerCase() == _long[index].toLowerCase())) {
-      yield (start: token.start + i, end: token.start + i + 1, replacement: _long[index]);
+    if (forms.every(
+      (r) => r.form[i].toLowerCase() == _long[index].toLowerCase(),
+    )) {
+      yield (
+        start: token.start + i,
+        end: token.start + i + 1,
+        replacement: _long[index],
+      );
     }
   }
 }
@@ -28,7 +44,16 @@ Iterable<MarkEdit> _marks(AnalysisToken token, bool predict) sync* {
 /// Case cues for unambiguous uses. Two-way spatial prepositions abstain.
 String? governedLatinCase(String preceding) {
   final key = _plain(preceding);
-  if (const {'apud', 'ante', 'ad', 'contra', 'inter', 'per', 'post', 'propter'}.contains(key)) {
+  if (const {
+    'apud',
+    'ante',
+    'ad',
+    'contra',
+    'inter',
+    'per',
+    'post',
+    'propter',
+  }.contains(key)) {
     return 'Acc';
   }
   if (const {'ab', 'a', 'cum', 'de', 'ex', 'e', 'pro', 'sine'}.contains(key)) {
@@ -60,26 +85,91 @@ String? agreementGender(Reading modifier, Iterable<Reading> nouns) {
   return permitted.single;
 }
 
+/// Index of the only compatible inflection of the leading modifier.
+/// Each neighbour contributes its full set of competing lexical readings.
+int? latinModifierAgreement(
+  List<Reading> ordered,
+  Iterable<Iterable<Reading>> neighbours,
+) {
+  if (ordered.length < 2) return null;
+  final lead = ordered.first;
+  if (lead.pos != 'adj' && lead.feature('VerbForm') != 'Part') return null;
+  final matches = <int>{};
+  for (final nouns in neighbours) {
+    if (nouns.isEmpty ||
+        nouns.any((x) => x.pos != 'noun' || x.source == 'spelling')) {
+      continue;
+    }
+    for (final (k, candidate) in ordered.indexed) {
+      if (candidate.lemma != lead.lemma ||
+          candidate.pos != lead.pos ||
+          candidate.feature('VerbForm') != lead.feature('VerbForm')) {
+        continue;
+      }
+      final g = agreementGender(candidate, nouns);
+      if (g != null && {g, 'Com', null}.contains(candidate.feature('Gender'))) {
+        matches.add(k);
+      }
+    }
+  }
+  return matches.singleOrNull;
+}
+
+final _variantSegments = RegExp(
+  r'[ct]i(?=[aeou])|ae|oe|e|y|i|n(?=[pb])|ch|gi(?=[aeou])|u$',
+);
+
+/// One orthographic change, with no recursive rewrites. A candidate is
+/// evidence only after dictionary lookup and checking for competing lemmas.
+Iterable<String> latinSpellingVariants(String word) sync* {
+  // Avoid turning an unknown name into an unrelated common word.
+  if (word != word.toLowerCase()) return;
+  final key = _plain(word);
+  if (key.length < 5 || key.length > 48 || !RegExp(r'^[a-z]+$').hasMatch(key)) {
+    return;
+  }
+  for (final m in _variantSegments.allMatches(key)) {
+    final variants = switch (m[0]) {
+      'e' => const ['ae', 'oe'],
+      'ti' => const ['ci'],
+      'ci' => const ['ti'],
+      'y' || 'gi' => const ['i'],
+      'i' => const ['y'],
+      'n' => const ['m'],
+      'ch' => const ['c'],
+      'u' => const ['um'],
+      _ => const ['e'],
+    };
+    for (final v in variants) {
+      yield key.replaceRange(m.start, m.end, v);
+    }
+  }
+  // A simplified consonant before a liquid can hide a geminate.
+  for (final m in RegExp(r'[aeiou]([bcdfgpt])(?=[lr])').allMatches(key)) {
+    yield key.replaceRange(m.end, m.end, m[1]!);
+  }
+  if (key.startsWith('h')) {
+    yield key.substring(1);
+  } else if ('aeiouy'.contains(key[0])) {
+    yield 'h$key';
+  }
+  // Compare assimilated and unassimilated prefixes without recursion.
+  if (RegExp(r'^sub[cfgpr]').hasMatch(key)) {
+    yield key.replaceRange(2, 3, key[3]);
+  } else if (RegExp(r'^sus[cpt]').hasMatch(key)) {
+    yield 'sub${key.substring(2)}';
+  } else if (RegExp(r'^com[aeiou]').hasMatch(key)) {
+    yield 'com${key.substring(2)}';
+  }
+}
+
 List<Reading> _lookup(String word) {
   final forms = wordForms(word);
   if (forms.isNotEmpty) return forms.map(Reading.fromWord).toList();
-  final key = _plain(word);
-  if (key.length < 5 || key.length > 40 || !RegExp('^[a-z]+\$').hasMatch(key)) {
-    return [];
-  }
   final restored = <Reading>[];
-  for (final m in RegExp('ae|oe|e|ti(?=[aeou])|ci(?=[aeou])|y').allMatches(key)) {
-    final variants = switch (m[0]) {
-      'e' => ['ae', 'oe'],
-      'ti' => ['ci'],
-      'ci' => ['ti'],
-      'y' => ['i'],
-      _ => ['e'],
-    };
-    for (final v in variants) {
-      for (final f in wordForms(key.replaceRange(m.start, m.end, v))) {
-        restored.add(Reading.fromWord(f, source: 'spelling'));
-      }
+  for (final variant in latinSpellingVariants(word)) {
+    for (final f in wordForms(variant)) {
+      restored.add(Reading.fromWord(f, source: 'spelling'));
     }
   }
   if (restored.map((r) => r.lemma).toSet().length != 1) return [];
@@ -125,7 +215,8 @@ LanguageAnalysis _latin(
     final edition = supplied[match.start];
     final candidates = <String, Reading>{
       ?edition?.id: edition!,
-      for (final r in cache.putIfAbsent(surface, () => _lookup(surface))) r.id: r,
+      for (final r in cache.putIfAbsent(surface, () => _lookup(surface)))
+        r.id: r,
     }.values.toList();
     tokens.add(
       AnalysisToken._(
@@ -150,7 +241,9 @@ LanguageAnalysis _latin(
   for (final (i, t) in tokens.indexed) {
     final p = t.prediction;
     final pos = _pos(p?['pos'] as String? ?? '');
-    final previous = adjacent(i - 1, i) ? governedLatinCase(tokens[i - 1].text) : null;
+    final previous = adjacent(i - 1, i)
+        ? governedLatinCase(tokens[i - 1].text)
+        : null;
     final expected =
         previous ??
         switch (p?['dep']) {
@@ -161,7 +254,8 @@ LanguageAnalysis _latin(
           _ => null,
         };
     int score(Reading r) =>
-        (r.pos == pos ? 4 : 0) + (expected != null && r.feature('Case') == expected ? 2 : 0);
+        (r.pos == pos ? 4 : 0) +
+        (expected != null && r.feature('Case') == expected ? 2 : 0);
     final ordered = t.readings.toList();
     final evidence = <String>[];
     if (ordered.isNotEmpty) {
@@ -176,6 +270,32 @@ LanguageAnalysis _latin(
         top = 0;
         for (var j = 1; j < ordered.length; j++) {
           if (score(ordered[j]) > score(ordered[top])) top = j;
+        }
+        // Break a tie within the leading paradigm only. Inspect original
+        // readings so that left and right neighbours behave symmetrically.
+        final lead = ordered[top];
+        if (predictions == null &&
+            expected == null &&
+            lead.source == 'words' &&
+            ordered.length > 1 &&
+            (lead.pos == 'adj' || lead.feature('VerbForm') == 'Part')) {
+          final neighbours = <Iterable<Reading>>[];
+          for (final j in [i - 1, i + 1]) {
+            if (!(j < i ? adjacent(j, i) : adjacent(i, j))) continue;
+            final noun = tokens[j];
+            final selected = choices[noun.start];
+            final nouns = selected != null
+                ? noun.readings.where((x) => x.id == selected)
+                : supplied.containsKey(noun.start)
+                ? noun.readings.take(1)
+                : noun.readings;
+            neighbours.add(nouns);
+          }
+          final match = latinModifierAgreement(ordered, neighbours);
+          if (match != null && match != top) {
+            top = match;
+            evidence.add('noun.agreement');
+          }
         }
         if (p != null && ordered[top].pos == pos) evidence.add('model.pos');
         if (expected != null && ordered[top].feature('Case') == expected) {
@@ -197,13 +317,17 @@ LanguageAnalysis _latin(
         if (!(j < i ? adjacent(j, i) : adjacent(i, j))) continue;
         final noun = tokens[j];
         if (predictions != null &&
-            (p?['dep'] != 'amod' || head != j || noun.prediction?['pos'] != 'NOUN')) {
+            (p?['dep'] != 'amod' ||
+                head != j ||
+                noun.prediction?['pos'] != 'NOUN')) {
           continue;
         }
         if (predictions == null && noun.preferred?.pos != 'noun') continue;
         if (noun.preferred?.source == 'spelling') continue;
         final selected = choices[noun.start];
-        final candidates = noun.readings.where((x) => selected == null || x.id == selected);
+        final candidates = noun.readings.where(
+          (x) => selected == null || x.id == selected,
+        );
         final g = agreementGender(r, candidates);
         if (g == null) continue;
         if (partner != null) {
@@ -260,11 +384,15 @@ List<String> latinSyllables(String text) {
   for (int i = 0; i < plain.length; i++) {
     if (!'aeiouy'.contains(plain[i])) continue;
     if (i > 0 && plain[i - 1] == 'q' && plain[i] == 'u') continue;
-    if (i == 0 && plain.startsWith('i') && plain.length > 1 && 'aeou'.contains(plain[1])) {
+    if (i == 0 &&
+        plain.startsWith('i') &&
+        plain.length > 1 &&
+        'aeou'.contains(plain[1])) {
       continue;
     }
     final two =
-        i + 1 < plain.length && const {'ae', 'au', 'oe'}.contains(plain.substring(i, i + 2));
+        i + 1 < plain.length &&
+        const {'ae', 'au', 'oe'}.contains(plain.substring(i, i + 2));
     peaks.add((i, i + (two ? 2 : 1)));
     if (two) i++;
   }
@@ -292,7 +420,8 @@ List<String> latinSyllables(String text) {
 String latinWeight(String syllable) {
   if (syllable.isEmpty) return 'unknown';
   final s = syllable.toLowerCase();
-  if (RegExp('[āēīōūȳ]|ae|au|oe').hasMatch(s) || !_vowels.contains(s[s.length - 1])) {
+  if (RegExp('[āēīōūȳ]|ae|au|oe').hasMatch(s) ||
+      !_vowels.contains(s[s.length - 1])) {
     return 'heavy';
   }
   return 'unknown';

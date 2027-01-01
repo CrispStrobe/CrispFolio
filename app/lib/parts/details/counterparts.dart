@@ -218,10 +218,21 @@ class _CounterpartsState extends State<_Counterparts> {
             if (now.isEmpty)
               Text(tr('No word is linked to it there'), style: theme.textTheme.bodyMedium)
             else
-              Text(
-                _text(now),
-                textDirection: direction,
-                style: readingStyle(context, info.language, 20),
+              Row(
+                children: [
+                  Expanded(
+                    child: Text(
+                      _text(now),
+                      textDirection: direction,
+                      style: readingStyle(context, info.language, 20),
+                    ),
+                  ),
+                  IconButton(
+                    tooltip: tr('Copy translation'),
+                    icon: const Icon(Icons.copy, size: 17),
+                    onPressed: () => _copyReading(context, _text(now)),
+                  ),
+                ],
               ),
             Wrap(
               spacing: 8,

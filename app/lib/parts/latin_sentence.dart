@@ -167,6 +167,7 @@ class _LatinSentenceState extends State<_LatinSentence> {
     final source = _source;
     if (source == null) return;
     final articles = latinDictionaryArticles(pack, lemmas);
+    final wordnet = pack.info.id == 'latin-wordnet';
     final selected = await showDialog<({String head, String text})>(
       context: context,
       builder: (dialog) => AlertDialog(
@@ -181,11 +182,12 @@ class _LatinSentenceState extends State<_LatinSentence> {
                 Text(article.head, style: Theme.of(dialog).textTheme.titleMedium),
                 for (final line in article.lines)
                   if (line.definition && canSelect)
-                    TextButton(
-                      style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
-                      onPressed: () => Navigator.pop(dialog, (head: article.head, text: line.text)),
-                      child: Text(line.text),
-                    )
+                    for (final sense in wordnet ? latinSynsets(line.text) : [line.text])
+                      TextButton(
+                        style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
+                        onPressed: () => Navigator.pop(dialog, (head: article.head, text: sense)),
+                        child: Text(sense),
+                      )
                   else
                     SelectableText(line.text),
                 const Divider(),
@@ -364,10 +366,15 @@ class _LatinSentenceState extends State<_LatinSentence> {
       const {
         'verb': 'VERB',
         'noun': 'NOUN',
+        'subst': 'NOUN',
         'adj': 'ADJ',
+        'adjective': 'ADJ',
         'adv': 'ADV',
+        'adverb': 'ADV',
         'name': 'PROPN',
+        'proper noun': 'PROPN',
         'prep': 'ADP',
+        'preposition': 'ADP',
       }[pos.toLowerCase()] ??
       pos.toUpperCase();
 
@@ -453,8 +460,18 @@ class _LatinSentenceState extends State<_LatinSentence> {
           LatinBert(
             span.text,
             targets,
+            selectedPosition: widget.source.selectedToken == null
+                ? null
+                : widget.source.selectedToken! - span.from + 1,
             dictionaryMenu: _sourceMenu(ShelfScope.of(context), fallback: true),
-            key: ValueKey((article, span.from, jsonEncode(targets))),
+            key: ValueKey((
+              article,
+              ShelfScope.of(context).packById('latin-wordnet'),
+              span.from,
+              widget.source.selectedToken,
+              span.text,
+              jsonEncode(targets),
+            )),
           ),
         );
       }

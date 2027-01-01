@@ -195,3 +195,55 @@ The updated helper recovered three additional correct Clementine suggestions and
 Rebuild the local helper index with the [updated WORDS export](https://github.com/CrispStrobe/CrispEmbed/blob/b05d28fe2/tools/nlp/GEORGES.md#personal-objects). Use the passage evaluator with `--affection --reader-fixture /tmp/georges-reader.json` and repeat the live command above. The fixture includes 29 additional Clementine passages. For the new fixture format the test also checks that the helper withholds a suggestion for every recorded abstention. The widget test checks local dictionary selection after an empty response, including that the reader sends only one request.
 
 The helper withheld four previously incorrect meanings on the new development set. It still suggested only one correct meaning among 26 singly labelled examples. The other three passages have ambiguous labels. In the earlier PROIEL set it withheld the wrong suggestion for sentence 76881 and kept five correct ones. Two correct suggestions disappeared in dictionary citation testing. The results need independent review.
+
+## Compare a selected word across dictionaries
+
+Open a Latin word, choose **Study this sentence** and enable **Glosses**. With Lewis & Short installed, the local Latin BERT menu lets you compare Georges and Lewis & Short in one action. Start the joint helper as described above. Comparison sends the sentence to the two loopback endpoints in sequence. Either index can abstain independently. Georges links open the cited scan. A Lewis & Short heading must match an installed article and section at the exact occurrence.
+
+With Latin WordNet installed in a compatible build, expand the WordNet row to review the selected lemma's readings for its part of speech. WordNet stays local. A possible WordNet sense is a lexical lead. It requires two distinct English terms unique to one compatible definition within the candidate set, matched to a predicted Lewis & Short heading. The checker excludes quoted examples and text after a colon. It does not equate the dictionaries' senses. A diagnostic over 201 helper keys found 282 resolvable section headings with WordNet entries. Testing all four supported parts of speech yielded only two leads, for *confero* and *tempero*. This is a coverage check before sentence prediction, with no independent correctness labels.
+
+Use **Choose a dictionary** to select a single definition for one occurrence. Manual choices and supplied glosses take precedence. Closing the passage discards session choices. **Related passages** in word study also opens passage citations, dictionary backlinks and formatted references on demand.
+
+## Reproduce the German parallel comparison
+
+Use a local directory for the three source archives and derived text. Set `nlp` to CrispEmbed's tools/nlp directory containing the frozen Georges manifests. Run from the CrispFolio root after resolving the workspace dependencies.
+
+```sh
+archives="$(mktemp -d)"
+for edition in latVUC deu1912 deuelo; do
+  curl -fL "https://ebible.org/Scriptures/${edition}_usfm.zip" -o "$archives/$edition.zip" || exit 1
+done
+dart tool/georges_parallel.dart "$archives" "$nlp" > "$archives/parallel.json"
+```
+
+The exporter checks each archive digest, builds the catalogue packs locally and accepts only single reciprocal links from the reader's alignment code. Missing links remain null. For example, Vulgate Psalm 138.12 maps to 139.12 in both German packs. Matching verse boundaries do not guarantee that a particular word was translated. The output supplies whole verses for the [CrispEmbed evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#parallel-german-editions). No translation service is called.
+
+## Align individual words and short phrases
+
+After the verse export, run the following command using the same archives and manifests.
+
+```sh
+dart tool/georges_word_links.dart "$archives" "$nlp" > "$archives/word-links.json"
+```
+
+This offline experiment uses the core WordAligner and WordNumbers with folded forms. Each edition trains separately on reciprocal passage pairs. For runtime, take every fourth Vulgate passage by zero-based pack index when its length is at most 45 tokens and the translation has at most 55. Include all reciprocal benchmark pairs regardless of length or position. The model sees their words during unsupervised training. No sense labels or German answers are fed to it. It runs five lexical rounds and two order-sensitive rounds.
+
+Each record identifies the translated reference. A non-null span gives the unique source token position, a zero-based half-open range of target tokens and their bidirectional link scores. The matching rule requires one occurrence of the specified Latin form ignoring case. With the default link threshold of 0.3, the exporter accepts one to three consecutive German words exclusively linked to that occurrence. A null span indicates an abstention. Scores concern word alignment only. The output contains local text and can be evaluated with [CrispEmbed's word-link comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#word-and-phrase-evidence).
+
+## Optional Latin and German morphology
+
+To store experimental statistical word links in a translation using the ordinary Folio alignment command, use a Latin and German pack already in your library. The command writes links to the translation. Omit the morphology option to keep the default behaviour.
+
+```sh
+folio align vulgata luther --model=none --morphology=latin-german
+```
+
+The mode works in either direction. It groups a Latin form only when the direct WORDS readings agree on one folded lemma. German keys use inflection families with a visible base and at least three observed forms. Ambiguous forms retain the usual prefix key. German families are spelling heuristics and can group unrelated words. Supplied token lemmas still take precedence. These keys affect alignment only.
+
+For the reproducible sampled comparison, use the same local archives and manifests as above. The sample uses fewer training rounds than the full library command.
+
+```sh
+dart tool/georges_word_links.dart "$archives" "$nlp" --morphology > "$archives/morph-links.json"
+```
+
+Pass the resulting file instead of word-links.json to the [Georges comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#alignment-with-morphology). This does not change installed packs.

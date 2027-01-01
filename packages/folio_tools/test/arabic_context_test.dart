@@ -143,6 +143,33 @@ void main() {
     expect(arabicRankInput(edited, 0), isNull);
   });
 
+  test('sentence ranking uses model bytes while hints return to the exact passage word', () {
+    final pack = _phrase([town, town, town], after: '؟ ', finalGap: '');
+    final sentence = ArabicNlpSentence.at(pack, 0, 2)!;
+    expect(sentence.text, town.$1);
+    expect(sentence.byteStart, utf8.encode('بلدة؟ بلدة؟ ').length);
+    final rows = jsonDecode(arabicRankInput(pack, 0, sentence: sentence)!) as List;
+    expect(rows.single.take(3), [0, 8, town.$1]);
+    final local = {
+      'text': sentence.text,
+      'sentenceByteStart': sentence.byteStart,
+      'tokens': [
+        {
+          'start': 0,
+          'end': 8,
+          'text': town.$1,
+          'editionRank': [2, 'prepositional-case'],
+        },
+      ],
+    };
+    final doc = sentence.forEdition(pack, 0, local);
+    expect(arabicEditionSuggestions(pack, 0, doc).keys, [2]);
+    expect(
+      () => ArabicNlpSentence.at(pack, 0, 1)!.forEdition(pack, 0, local),
+      throwsA(isA<UserError>()),
+    );
+  });
+
   test('nested genitives require a governor and respect selected tanwin', () {
     const book = (
       'كتاب',

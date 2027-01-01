@@ -66,6 +66,23 @@ Future<int> runCli(
 }) async {
   final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
+  if (ownedLibrary) {
+    setReaderIndexLoader((id) async {
+      if (id != datasetEtextCollection.id) return null;
+      final uri = Uri.https('crispstrobe.github.io', '/CrispFolio/assets/reader-index.tsv.gz');
+      try {
+        final response = await (client?.get(uri) ?? http.get(uri)).timeout(
+          const Duration(seconds: 8),
+        );
+        if (response.statusCode == 200) {
+          return decodeReaderIndex(response.bodyBytes, collection: id)[id] ?? const [];
+        }
+      } on Exception {
+        // The bundled catalogue remains available if Pages cannot be reached.
+      }
+      throw const FormatException('The published reader catalogue is unavailable.');
+    });
+  }
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
@@ -209,7 +226,10 @@ Future<int> runCli(
   } finally {
     await sigint?.cancel();
     guard?.kill(priority: Isolate.immediate);
-    if (ownedLibrary) await shelf.close();
+    if (ownedLibrary) {
+      setReaderIndexLoader(null);
+      await shelf.close();
+    }
   }
 }
 
@@ -455,11 +475,25 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
     values[p.name] = last ? positional.join(' ') : positional.removeAt(0);
     if (last) break;
   }
+  studyRuntimeProbe ??= (
+    environment: () => BenchmarkEnvironment(
+      surface: 'cli',
+      platform: Platform.operatingSystem,
+      cpuCount: Platform.numberOfProcessors,
+      notes: 'Dart ${Platform.version.split(' ').first}',
+    ),
+    peakRssBytes: () => ProcessInfo.maxRss,
+  );
   for (final p in command.params) {
     if (!parsed.wasParsed(p.name)) continue;
     final value = parsed.option(p.name)!;
     if (command.name == 'study-benchmark' && p.name == 'manifest' && value.startsWith('@')) {
       values['manifest_path'] = value.substring(1);
+    }
+    if (command.name == 'study-diff' &&
+        (p.name == 'baseline' || p.name == 'candidate') &&
+        value.startsWith('@')) {
+      values['${p.name}_label'] ??= value.substring(1);
     }
     values[p.name] = p.table && value.startsWith('@')
         ? readText(value, _bytes(value.substring(1)))
@@ -469,8 +503,13 @@ Future<int> _run(Library library, Command command, List<String> arguments) async
   stdout.writeln(
     parsed.flag('json') ? const JsonEncoder.withIndent('  ').convert(result) : command.show(result),
   );
-  if (command.name == 'study-benchmark' && result['format'] == 'verify') {
+  if ((command.name == 'study-benchmark' || command.name == 'eval-ud') &&
+      result['format'] == 'verify' &&
+      result['summary'] is Map) {
     return (result['summary'] as Map)['all_passed'] == true ? 0 : 2;
+  }
+  if (command.name == 'study-diff' && result['format'] == 'verify') {
+    return (result['summary'] as Map)['has_regressions'] == true ? 2 : 0;
   }
   return 0;
 }

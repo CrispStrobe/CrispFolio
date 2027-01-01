@@ -10,6 +10,47 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('word preferences reorder dictionaries and translation languages on save', (
+    tester,
+  ) async {
+    final storage = MemoryStorage();
+    final shelf = await shelfWith([], storage: storage);
+    shelf.readers = ['de', 'en'];
+    final sources = [info('wikt-la', 'la', 'lexicon'), info('lewis-short', 'la', 'lexicon')];
+    final book = info('vulgata', 'la', 'bible');
+    final sorted = shelf.orderedDictionaries(book, sources);
+    expect(sorted.first.id, 'lewis-short');
+    await tester.pumpWidget(
+      ShelfScope(
+        shelf: shelf,
+        child: MaterialApp(
+          home: Scaffold(
+            body: StudySections(
+              'word',
+              [
+                StudySection('articles', 'Articles', [const Text('lemma')]),
+              ],
+              sourceLanguage: 'la',
+              dictionaries: sorted,
+            ),
+          ),
+        ),
+      ),
+    );
+    await tapVisible(tester, find.byTooltip('Customize study pane'));
+    for (final section in ['Dictionary order', 'Translation languages']) {
+      await tapVisible(tester, find.text(section));
+      await tapVisible(tester, find.byKey(ValueKey((section, 1, -1))));
+    }
+    await tapVisible(tester, find.text('Save'));
+    expect(shelf.readers, ['en', 'de']);
+    final loaded = await shelfWith([], storage: storage);
+    expect(loaded.readers, ['en', 'de']);
+    expect(loaded.orderedDictionaries(book, sources).first.id, 'wikt-la');
+    expect(loaded.dictionaryOrders['grc'], isNull);
+    expect(tester.takeException(), isNull);
+  });
+
   test('historical and classical presets group primary links with their apparatus', () {
     for (final preset in [StudyPreset.historical, StudyPreset.classical]) {
       final order = preset.priority('passage');

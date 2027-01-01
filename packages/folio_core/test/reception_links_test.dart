@@ -312,7 +312,7 @@ void main() {
         resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
         'work:hegel/wissenschaft-der-logik',
       );
-      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(130));
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(150));
       expect(
         pilotReceptionLinks.map((l) => l.id),
         containsAll([
@@ -346,6 +346,16 @@ void main() {
           'erasmus-libero-arbitrio->luther-servo-arbitrio-refutation',
           'heidegger-sz->sartre-etre-et-neant-reception',
           'heidegger-sz->derrida-grammatologie-reception',
+          'eckhart-predigten->cusa-apologia-reception',
+          'cusa-docta-ignorantia->bruno-de-la-causa-reception',
+          'maximus-ambigua->palamas-triads-reception',
+          'husserl-ideen->levinas-totalite-et-infini-reception',
+          'philoponus-in-physica->buridan-quaestiones-in-physicam-reception',
+          'aquinas-st->grotius-de-iure-belli-reception',
+          'hobbes-leviathan->locke-two-treatises-refutation',
+          'locke-two-treatises->mill-on-liberty-reception',
+          'aristotle-prior-analytics->peirce-collected-papers-reception',
+          'leibniz-theodicee->kripke-naming-and-necessity-reception',
         ]),
       );
       expect(
@@ -405,11 +415,51 @@ void main() {
         resolveLocusWorkId('Derrida, De la grammatologie'),
         'work:derrida/de-la-grammatologie',
       );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De coniecturis I.11'),
+        'work:nicholas-of-cusa/de-coniecturis',
+      );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De visione Dei 9'),
+        'work:nicholas-of-cusa/de-visione-dei',
+      );
+      expect(
+        resolveLocusWorkId('Nicholas of Cusa, De li non aliud 1'),
+        'work:nicholas-of-cusa/de-li-non-aliud',
+      );
+      expect(resolveLocusWorkId('Gregory Palamas, Triads III.2'), 'work:gregory-palamas/triads');
+      expect(
+        resolveLocusWorkId('Levinas, Totalité et Infini'),
+        'work:emmanuel-levinas/totalite-et-infini',
+      );
+      expect(
+        resolveLocusWorkId('Aristotle, Sophistici Elenchi 166a6'),
+        'work:aristotle/sophistici-elenchi',
+      );
+      expect(resolveLocusWorkId('Plato, Euthyphro 10a'), 'work:plato/euthyphro');
+      expect(resolveLocusWorkId('Cicero, Topica 2.7'), 'work:cicero/topica');
+      expect(
+        resolveLocusWorkId('Descartes, Discours de la méthode IV'),
+        'work:descartes/discours-de-la-methode',
+      );
+      expect(
+        resolveLocusWorkId('Locke, Two Treatises II.8'),
+        'work:john-locke/two-treatises-of-government',
+      );
+      expect(resolveLocusWorkId('Mill, On Liberty I'), 'work:john-stuart-mill/on-liberty');
+      expect(
+        resolveLocusWorkId('Peirce, Collected Papers 5.171'),
+        'work:charles-sanders-peirce/collected-papers',
+      );
+      expect(
+        resolveLocusWorkId('Kripke, Naming and Necessity I'),
+        'work:saul-kripke/naming-and-necessity',
+      );
       expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(445));
+      expect(resolvedConcepts, greaterThanOrEqualTo(485));
     },
   );
 

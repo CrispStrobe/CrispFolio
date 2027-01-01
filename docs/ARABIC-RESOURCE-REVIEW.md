@@ -38,6 +38,12 @@ dart run tool/qamus_pack.dart qamus.xml qamus.folio
 
 The converter takes the noun, adjective and verb XML files once, retaining the supplied lemma, POS, root, Arabic excerpt, source file and one-based record number. It omits missing fields and automatic English links to Salmoné. For example, an English gloss for respiration is attached to a verb in the sīn section. The noun entry for نَفْس supplies useful evidence for the sense of soul. Neither a shared root nor a matching unpointed lemma identifies the intended sense. Counts measure articles, including homographs, and the XML analysis can be incomplete. This is a headword dictionary with roots displayed in the article. The pilot does not build a dedicated root index.
 
+## Arabic name and morphology evidence
+
+The [Arabic Gazetteer v0.1.0](https://huggingface.co/datasets/Bayanat-Labs/arabic-gazetteer/tree/443f3d61c2c10f35f6522e4eb3222f48bec4c01a) by Bayanat Labs is CC BY 4.0. It contains GeoNames data under CC BY 4.0 and Wikidata data under CC0. The [Arabic Entity Atlas](https://huggingface.co/datasets/Bayanat-Labs/arabic-entity-atlas/tree/74989e75ee7fb053a181aa71c5df66b6f18a623a) by Bayanat Labs is a CC0 export of Arabic Wikidata labels, aliases and entity classes. The pinned names support spelling and place or person review in context. Their labels describe entities. A matching word can still be a common noun or adjective in a reading passage.
+
+The [NoorGhateh public XML sample](https://zenodo.org/records/18138582) by Behrouz Minaei-Bidgoli is CC BY 4.0. It contains 313 written forms from a jurisprudence excerpt with 510 parsed morphemes. CrispEmbed reserves the sample for independent evaluation. It scores 261 byte-aligned words, with 145 annotated split words. The public file is a small reference for reviewing bound clitics and coarse morphology. The reader already offers the same title as `openiti-sharai` in the [OpenITI catalogue](OPENITI_READINGS.md). An edition overlap check found 51 normalized five-word windows shared with NoorGhateh, covering 103 of its 313 words. Treat the two sources as overlapping evidence. The reader's OpenITI witness remains CC BY-NC-SA 4.0. [CrispEmbed NoorGhateh benchmark](https://github.com/CrispStrobe/CrispEmbed/blob/main/docs/validation/nlp/arabic-noorghateh/README.md)
+
 ## Next candidates for evaluation
 
 | Source | Terms and intended use |
@@ -60,3 +66,54 @@ The converter takes the noun, adjective and verb XML files once, retaining the s
 - [Sarf](https://github.com/alsaydi/sarf) declares MIT but identifies [an earlier GPLv2 project](https://sourceforge.net/projects/sarf/) as its source. Resolve the chain of permissions before copying code or tables.
 - [MAQAM](https://github.com/CAMeL-Lab/MAQAM-Quranic-Corpus#license) declares CC BY 4.0 for data and annotations, MIT for code. [Tanzil](https://tanzil.net/docs/Text_License) includes a verbatim-copy condition. Review separable annotation fields, underlying text, model assets and databases individually before including them.
 - [CAMEO dictionaries](https://github.com/openeventdata/arabic_dictionaries) and [Comparable Text Miner](https://github.com/motazsaad/comparable-text-miner) have different purposes, event coding and document matching. Neither currently warrants a reader download.
+
+## Reproduce the Arabic comparisons
+
+Keep the three MIT projects as developer references. No new reader dependencies
+or downloads are required.
+
+- Use [CrispEmbed's CAMeL Tools comparison](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/arabic_morph/camel_reference.py)
+  with the same database, token list, normalization and backoff settings on both sides.
+  Agreement checks implementation parity. Both engines can share a lexical error.
+- Run Arabic-Conjugator only from a trusted checkout. Its
+  [MIT notice](https://github.com/awillborn/Arabic-Conjugator/blob/862e696409424d200131ee88723fee8b8e438d0b/LICENSE.txt)
+  has a placeholder author. Keep the source external pending clarification.
+- [LemmaTag](https://github.com/Hyperparticle/LemmaTag) targets TensorFlow 1.12.
+  Compare exported predictions before considering a runtime port. Check corpus
+  and model terms separately.
+
+With Python 3.11+, Ruby and the [pinned forms.tsv](https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/f6386aedea224dd6841c7654f9348eeb32c6523b/lexical/v2/arabic-chainbank-v1.3/forms.tsv)
+downloaded, run from the repository root. The script checks the table and Ruby
+library hashes before running the conjugator.
+
+```sh
+git clone https://github.com/awillborn/Arabic-Conjugator.git /tmp/Arabic-Conjugator
+git -C /tmp/Arabic-Conjugator checkout --detach 862e696409424d200131ee88723fee8b8e438d0b
+python3 tool/arabic_reference_checks.py verbs forms.tsv /tmp/Arabic-Conjugator
+```
+
+The [27 probes](../tool/data/arabic_verb_checks.txt) cover active third-person
+masculine singular past and present indicative across Forms I–X. These are
+handwritten smoke tests. They cannot establish accuracy on classical prose.
+
+| Check | Matches | Exceptions |
+|---|---:|---|
+| Published forms, fully pointed NFC, any variant under the pointed headword | 52/54 | No matching Form I headword for أَكَلَ and يَأْكُلُ |
+| Ruby, vowels and sukūn removed, shadda and hamza retained | 51/54 | Both Form IX slots unsupported and يخوف for يَخَافُ |
+
+Ruby also warns of duplicate رءي keys. The published table preserves source
+mark order. NFC changes 18,924 of 57,851 variants across all four columns.
+These are encoding differences. Preserve the source in display and normalize
+for exact comparison.
+
+For joint tagging, supply already aligned CoNLL-U files with unique sent_id
+comments, matching token IDs and identical surface forms.
+
+```sh
+python3 tool/arabic_reference_checks.py joint gold.conllu predicted.conllu
+```
+
+Divide each of lemma, upos and joint by words. The denominator includes only
+integer words with both gold labels. The scorer compares NFC lemmas and exact
+UPOS, counts missing predictions as errors for the missing fields, and reports
+unlabelled words separately. It performs no training or inference.

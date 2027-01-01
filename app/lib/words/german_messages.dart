@@ -2,6 +2,12 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const germanMessages = {
+  "{0}: Unknown text format \"{1}\". Available: {2}":
+      "{0} · Unbekanntes Textformat „{1}“. Verfügbar sind {2}",
+  "Graph query for {0}: {1}": "Graphabfrage für {0} · {1}",
+  "No Hebrew WordNet lemmas": "Keine Lemmata im hebräischen WordNet",
+  "exclude_terms must be an array of up to 1000 individual words":
+      "exclude_terms muss eine Liste mit höchstens 1000 einzelnen Wörtern sein",
   // Research recipes and analysis results
   'Expected non-empty "{0}"': '„{0}“ darf nicht leer sein.',
   'Use an array of reference IDs for common_source_ids':
@@ -65,6 +71,7 @@ const germanMessages = {
   'Edit the reference in the recipe to change an existing comparison':
       'Um den Vergleich zu ändern, den Referenztext im Rezept bearbeiten.',
   'Choose a reference text first': 'Zuerst einen Referenztext wählen.',
+  'Enter a graph query': 'Eine Graph-Abfrage eingeben.',
   'Search by meaning is not available here': 'Die semantische Suche ist hier nicht verfügbar.',
   'Choose a starting passage in the target (zero-based) and count 1–1000':
       'Startstelle im Zieltext (ab 0) und Anzahl der Stellen (1–1000) wählen.',
@@ -159,6 +166,8 @@ const germanMessages = {
   'This annotation layer is already attached.': 'Diese Annotationsebene ist bereits verknüpft.',
   "Incomplete reader index": "Unvollständiger Textindex",
   "Different reader index revision": "Abweichende Version des Textindex",
+  "The published reader catalogue is unavailable.":
+      "Der veröffentlichte Lesekatalog ist nicht verfügbar.",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "Klassisches Arabisch erfordert CRISPNLP_AR_MANIFEST und CRISPNLP_AR_SHA256",
   "The source has no readable text": "Die Quelle enthält keinen lesbaren Text",

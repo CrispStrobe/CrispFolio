@@ -134,7 +134,17 @@ historical G², BIC and rankings can differ, even with unchanged counts.
 The log-ratio smoothing rule is unchanged. The STUDY-01 synthetic fixture
 now checks exact signed G² and log ratio, both corpus sizes and term counts;
 `tool/study12_quanteda_keyness.R` independently evaluates the same fixture
-in both corpus orientations using pinned quanteda source revisions.
+in both corpus orientations using pinned quanteda source revisions. It compares
+all raw (unrounded) CrispFolio observations after independently matching
+the fixture's Latin v-to-u normalization with the independently calculated
+four-cell statistic and log ratio, and the quanteda result with its documented
+numerical convention. The pinned quanteda implementation adds 1e-9 inside its
+logarithms even with `correction = "none"`; the exact statistic does not. Its
+numerical difference is bounded by 2e-9 times the combined token count (plus
+roundoff). Equal-rate and zero-frequency cases are included; a zero column
+margin yields no finite quanteda G² and is reported as unsupported rather than
+silently mapped to a score. These are synthetic regression checks, not a
+held-out corpus benchmark. See the [reconciliation notes](research/study12-keyness.md).
 
 ### PCA, Document Clustering & Rolling Stylometry (`folio cluster`, `folio rolling-style`)
 Run multivariate modeling directly on any corpus Document-Feature Matrix without leaving CrispFolio:

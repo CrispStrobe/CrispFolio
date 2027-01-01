@@ -37,17 +37,22 @@ self.addEventListener('install', event => {
     const cache = await openCache();
     // Keep the last working shell if this deployment is incomplete. Limit
     // concurrent requests on a slow link. Optional resources load on demand.
-    const queue = PRECACHE_URLS.slice();
+    // Fetch the large, integrity-checked executables one at a time so the
+    // browser need only buffer one for verification. Revalidate on normal
+    // upgrades, bypass HTTP cache entirely on a manual refresh.
+    const large = /^\.\/(main\.dart|worker)\.(js|wasm)$/;
+    const queue = PRECACHE_URLS.filter(path => !large.test(path));
+    const executables = PRECACHE_URLS.filter(path => large.test(path));
     let failure;
-    async function fill() {
-      while (queue.length && !failure) {
-        const path = queue.shift();
+    async function fill(paths) {
+      while (paths.length && !failure) {
+        const path = paths.shift();
         try {
           // Fetch the small entry points afresh. A mixed deployment must
           // fail installation even when the stale response has status 200.
           // Larger assets can still reuse their HTTP cache body after a 304.
           const integrity = INTEGRITY[path];
-          const cacheMode = integrity || HARD_RELOAD ? 'reload' : 'no-cache';
+          const cacheMode = HARD_RELOAD || (integrity && !large.test(path)) ? 'reload' : 'no-cache';
           await cache.add(new Request(path, {cache: cacheMode, integrity}));
         } catch (error) {
           failure = error;
@@ -55,7 +60,7 @@ self.addEventListener('install', event => {
       }
     }
     // Finish any outstanding writes before reclaiming a failed installation.
-    await Promise.all([fill(), fill(), fill()]);
+    await Promise.all([fill(queue), fill(queue), fill(executables)]);
     if (failure) {
       if (!existing) {
         cachePromise = undefined;
@@ -68,15 +73,22 @@ self.addEventListener('install', event => {
   // modules. Switch versions together once those tabs have closed.
 });
 
-// Only the explicit recovery window can promote its verified waiting worker.
-// Subsequent automatic checks of the same script still wait for open readers.
-if (RESET) {
-  self.addEventListener('message', event => {
-    if (event.data === RELOAD && event.source?.url.startsWith(SCOPE + 'readings/update/')) {
-      event.waitUntil(self.skipWaiting());
-    }
-  });
-}
+self.addEventListener('message', event => {
+  const client = event.source;
+  if (!client?.url?.startsWith(SCOPE)) return;
+  if (event.data === 'crispfolio-build') {
+    // Read the installed version, never the network-first public manifest.
+    event.waitUntil((async () => {
+      const response = await (await openCache()).match('./version.json');
+      if (!response) return;
+      const {commit, datasetRevision, buildUtc} = await response.json();
+      client.postMessage({type: 'crispfolio-build', build: [commit, datasetRevision, buildUtc].join('|')});
+    })());
+  } else if (RESET && event.data === RELOAD && client.url.startsWith(SCOPE + 'readings/update/')) {
+    // Only the explicit recovery window can promote its verified waiting worker.
+    event.waitUntil(self.skipWaiting());
+  }
+});
 
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {

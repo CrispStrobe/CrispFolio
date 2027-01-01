@@ -1,9 +1,42 @@
 # Reproducible corpus studies
 
+See the [independent validation report (2027-01-01)](research/validation-report.md)
+for executed independent comparisons, historical scale measurements, and their limitations.
+
 Use **Statistics → Research recipes** to assemble an analysis, or supply its JSON to
 `folio research`. Both interfaces call the same read-only command. The editor accepts data
 and a fixed set of analysis steps. Opening a file never runs it. No recipe can launch a
 process, install a model, edit an edition or promote a quotation.
+
+## Optional lexical candidate exclusions
+
+Use `exclude_terms` on lexical `features` / `keyness` (surface or lemma),
+`collocations` and `ngrams` steps. For example, an English collocation step:
+
+```json
+{"op":"collocations","query":"wisdom","layer":"form","exclude_terms":["the","of","and"],"window":5}
+```
+
+The Research recipe editor offers an editable, language-specific starter list
+for supported languages. The exact list is saved in the resolved recipe and
+methods appendix. Matching uses the pack’s normal search folding (case,
+diacritics and language-specific orthography), but **does not merge counted
+categories or delete tokens**. Filters apply before ranking limits, and rates,
+keyness contingency-table margins, collocation windows and original token
+positions do not change. N-grams are hidden only if *every* selected member
+is excluded; a phrase such as `in the beginning` can still be counted.
+A report with every observed category excluded returns no candidate rows;
+use `coverage` or the unfiltered recipe for complete evidence. Comparisons
+with exclusions need a shared folding convention. Grammatical counts,
+lexical richness, concordances and stylometry do not accept this option.
+
+This follows the distinction between configurable word selection in
+[AntConc](https://antconc-manual.readthedocs.io/en/latest/word_list.html) and
+[Sketch Engine](https://www.sketchengine.eu/quick-start-guide/word-list-lesson/),
+and positional versus feature selection in
+[quanteda](https://quanteda.io/reference/tokens_select.html). The preset is
+an exploratory convenience, not a historically validated stoplist. Review
+it for genre, era and language, especially negation and technical terms.
 
 ## Try a complete study
 
@@ -175,6 +208,46 @@ cases with `case_id` and `is_hard_negative`. For each scored case,
 `receipt` (a reproducible reference-output identifier), and numeric `expected`.
 For a reuse expectation use 0 (negative) or 1 (positive).
 
+For each query check, you can optionally add `expected_spans` (an array of
+`{"ref": "<passage_ref>", "start": <int>, "end": <int>}` objects using
+pack-global half-open `[start, end)` token offsets) with length equal to
+`expected_hits`. When present, the verifier checks both the hit count and exact
+passage/offset parity, emitting a separate `<case_id>:spans` failure if any hit
+shifts even when total hits remain unchanged.
+
+You can also add declarative `stat_checks` and `ud_checks` arrays inside a
+benchmark manifest:
+
+- **`stat_checks`**: verifies corpus statistics against pinned external values
+  within `abs_tolerance` across four kinds:
+  - `frequency` (`pack_ids`, `unit`: `word|lemma`, `term`, metrics
+    `total_tokens`, `term_count`, `relative_per_10k`, `type_count`)
+  - `collocation` (`pack_ids`, `query`, `term`, `window`, `unit`: `word|lemma`,
+    metrics `node_freq`, `cooccurrence`, `collocate_freq`, `log_dice`, `mi`,
+    `mi3`, `t_score`, `log_likelihood`)
+  - `keyness` (`target_pack_ids`, `reference_pack_ids`, `unit`: `word|lemma`,
+    `term`, metrics `target_tokens`, `reference_tokens`, `row_count`,
+    `target_count`, `reference_count`, `signed_g2`, `log_ratio`, `pct_diff`,
+    `bic` — `signed_g2` uses the full 2×2 uncorrected likelihood ratio matching
+    `quanteda::textstat_keyness(measure = "lr", correction = "none")` and
+    preserves direction sign)
+  - `dfm_cell` (`pack_ids`, `pack_id`, `term`, `unit`: `word|lemma`,
+    `weighting`: `raw|per10k|tfidf`, metrics `cell_value`, `doc_tokens`,
+    `feature_count`, `non_zero`)
+- **`ud_checks`**: verifies per-treebank Universal Dependencies grammar metrics
+  (`treebank`, `language`, `predicted_pack_id`, `gold_pack_id`, `alignment`:
+  `pretokenized|raw_text`, `metric`: `token_alignment_f1`,
+  `sentence_alignment_f1`, `upos`, `lemma`, `feats`, `morph_f1`, `uas`, `las`,
+  `evaluated_tokens`, `gold_tokens`, `morph_gold_features`,
+  `morph_predicted_features`, `morph_correct_features`).
+
+> **Token-denominator convention (`word` vs. `lemma`):** When importing CoNLL-U
+> files, `unit: "word"` excludes punctuation tokens (equivalent to `quanteda`
+> with `remove_punct = TRUE`), whereas `unit: "lemma"` retains CoNLL-U `PUNCT`
+> lemmas (equivalent to `quanteda` with `remove_punct = FALSE`). Record the
+> chosen unit and preprocessing rule in `preprocessing` so external scripts use
+> identical denominators.
+
 Before scoring, v2 checks checksums and licences against installed packs,
 checks the record text and language against the actual passage, requires complete
 coverage and verifies case links and reference expectations. `realEvaluation`
@@ -183,7 +256,87 @@ held-out work, author, edition and character-5-gram audit, and exclusively
 held-out scored records. Curators still need to attest canonical work identities,
 reference-output origin and external model independence; matching a receipt does
 not independently authenticate the external reference run. Invalid inputs are
-rejected rather than reported as zero observations.
+rejected rather than reported as zero observations, and unsupported `kind` or
+`metric` names report `unsupported_operation`.
+
+#### Replay the frozen Latin and Ancient Greek baseline
+
+The repository ships a constructed CC0 Latin and Ancient Greek v2 regression
+manifest (`docs/benchmarks/study12_latin_greek_baseline_v2.json`), seven frozen
+CoNLL-U files under `docs/benchmarks/study12/`, and an independent pure-Python
+reference verifier (`tool/verify_study12_baseline.py`). The 43 assertions use
+invented passages, synthetic split identities and deliberately altered predictions.
+Version 2.0.1 identifies this as `syntheticRegression`; the original scores and
+pack pins are unchanged. The Python verifier is not an executed CQP, Sketch
+Engine, quanteda or official CoNLL scorer run. Executed independent Stanza/UD
+comparisons on licensed Latin, Sanskrit and Ancient Greek released test samples
+are in [the grammar pilot](research/study12-ud.md); the R/quanteda synthetic
+comparison is in [the keyness reconciliation](research/study12-keyness.md).
+Historical-corpus query parity and independently adjudicated reuse remain open. Replay the constructed suite:
+
+
+```sh
+# 1. Independently verify all manifest spans, statistics, and UD metrics in Python (zero Dart runtime)
+python3 tool/verify_study12_baseline.py --check docs/benchmarks/study12_latin_greek_baseline_v2.json
+
+# 2. Replay the full corpus + grammar baseline in CrispFolio CLI (exits 0 on pass, 2 on failure)
+folio study-benchmark --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
+
+# 3. Replay only the multi-treebank grammar checks (Latin + Ancient Greek) via eval-ud
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=markdown
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
+```
+
+### Measure scale, cancellation parity, and run-to-run diffs
+
+Run the multi-scale benchmark across distinct works (default `10k` and `100k`, or
+`100k` and `1M` tokens, or `--scales=installed`) to record cold/warm indexing,
+index size, Dart VM peak RSS, separate **first-visible-hit** vs. **full-query**
+median and 95th-percentile latencies, hardware/sample counts, and mid-flight
+cancellation + clean restart parity for tables and review keys:
+
+```sh
+folio study-scale --scales=100000,1000000 --samples=9 --seed=42 --check_cancel=yes --format=markdown
+folio study-scale --scales=installed --text=all --samples=9 --format=json > installed_scale.json
+```
+
+Baseline receipt measured on `linux` (4 CPUs, Dart 3.14.0, 9 samples, `pos=VERB & feat.Tense=Past`,
+seed 42; saved in [`docs/benchmarks/study14_scale_baseline.json`](benchmarks/study14_scale_baseline.json)):
+
+| Scale | Distinct works | Cold idx (ms) | Warm idx (ms) | First hit p50/p95 (ms) | Full query p50/p95 (ms) | Hits | Index (B) | Peak RSS (MiB) | Cancel/restart parity |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| 100k tokens | 6 (verified) | 564.47 | 196.35 | 1.83 / 29.38 | 4.64 / 38.11 | 9,700 | 501,961 | 1,025.5 | PASS (3,233/9,700 cancelled) |
+| 1M tokens | 10 (verified) | 4,212.44 | 1,894.04 | 22.26 / 138.90 | 54.91 / 218.69 | 96,260 | 4,912,819 | 1,201.9 | PASS (32,086/96,260 cancelled) |
+
+Compare any two pinned `study-benchmark`, `study-scale`, or `corpus_research`
+JSON runs in the CLI, MCP (`study_diff`), or **Statistics → Benchmark suite → Compare runs**
+in the Reader App. Diffs inspect regressions, improvements, metric shifts, timing
+deltas, and `review_key` status changes while strictly stripping private notes and
+restricted passage text (recording a `sanitization` proof count in every export):
+
+```sh
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --changed_only=yes --format=markdown
+folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --format=verify   # exit code 2 on regressions
+```
+
+### Fixed-review-budget reuse evaluation across strata
+
+Compare **lexical**, **exact-cosine semantic**, **indexed-HNSW semantic** (on the exact same vectors), **hybrid (RRF)**, and any pinned external baseline (such as a Passim export) on the same adjudicated cases across **Latin direct quotations**, **OCR noise**, **paraphrase**, **translated pairs**, **boilerplate**, **topical overlap**, and **shared sources**. Open **Text reuse → Fixed-Budget Reuse Evaluation** in the Reader App or run:
+
+```sh
+folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
+  --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=markdown
+folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
+  --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=misses
+```
+
+The bundled STUDY-13 panel uses invented CC0 texts, hand-specified vectors and
+a **Passim-format fixture**, not an executed Passim run or unseen historical
+adjudication. It checks the evaluator and import contract. An empirical reuse
+claim needs a separately sourced and adjudicated dataset and the actual pinned
+external run receipts.
+
+Every report publishes global and per-stratum Recall@1/5/10 with 95% Wilson CIs, judged precision at the fixed budget (keeping unjudged rows and `shared_source` pairs strictly separate from hard-negative false positives), token-span IoU (marked `null` when offsets are absent), HNSW vs. exact cosine agreement on identical vectors, and a **side-by-side misses & competing sources** table. Attribution always remains a human scholarly decision.
 
 ### Evaluate the same ranked reuse candidates
 
@@ -214,6 +367,7 @@ evaluation remains a diagnostic, not equivalent to the adjudicated protocol.
 ```sh
 folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=pretokenized --json
 folio eval-ud --predicted_conllu=@prediction.conllu --gold_conllu=@gold.conllu --alignment=raw_text --json
+folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
 ```
 
 Pretokenized mode rejects the first differing sentence boundary or form. Raw-text
@@ -224,10 +378,13 @@ official CoNLL-2018 multiword-token scorer. Missing gold annotations are not sco
 missing predictions for scored gold count as errors, and root HEAD is distinguished
 from missing HEAD in new CoNLL-U imports. UAS/LAS denominators and morphology
 feature-level micro-F1 counts are exported, with unavailable metrics marked null.
+When passed `--manifest=@file.json`, `folio eval-ud` validates v2 provenance and
+evaluates every treebank declared under `ud_checks`, returning exit code `0` when
+all assertions pass or `2` when any assertion fails under `--format=verify`.
 
-For the external Latin and Sanskrit pretokenized comparison, see the
-[STUDY-12 independent grammar pilot](research/study12-ud.md), pinned sample
-manifest, replay workflow and scorer-comparison receipts.
+For the external Latin and Sanskrit pretokenized Stanza comparison against the
+official CoNLL-2018 scorer, see the [independent grammar pilot](research/study12-ud.md),
+pinned sample manifest, replay workflow and scorer-comparison receipts.
 
 ## Take a table into the Workbench Console
 
@@ -344,6 +501,8 @@ a JSON string as `recipe`. The `@file` shorthand is a CLI feature of the named o
 | `ngrams` | `n` 2–6, default 3. `skip` 0–3, default 0. `min_freq` defaults to 2. Includes range and joint PMI. |
 | `reuse` | Directed lexical candidates from a reference. Options below. |
 | `semantic` | One target and one or more sources, using existing compatible meaning indexes. Options below. |
+| `graph_search` | Required `query` (`GraphQuery` template). Optional `features` (comma-separated columns), `fmt` (`otext` display format), `offset` (default 0), and `limit` (1–10,000, default 100). Automatically merges attached `.folio-layer` overlays and includes `total_matches`. |
+| `graph_aggregate` | Required `query` and `group_by` (feature name, `@ref`, `@section`, or `@type`). Optional `cross_by` for tidy 2D cross-tabulations, `node_index` (default 0), and `cross_node_index` (defaults to `node_index`). |
 
 `coverage`, `features`, `examples`, `richness`, `keyness` and `kwic` accept a TEI `structure` such as
 `quote` or `-quote` and a `graph_node` selector for embedded graphs. KWIC retains spans
@@ -530,13 +689,13 @@ folio study-job --action=result --job_id=study-a1b2c3d4e5f6 --format=methods
 | `--table` | — | Print one named result table as UTF-8 CSV when returning results. |
 | `--format` | `run` | Output format for completed results: `run` (full JSON), `recipe` (pinned recipe), `methods` (plain-text report), or `verify` (fail if any recipe check fails). |
 | `--memory_budget_mb` | `128` | Soft working-set memory budget in MB (`16–4096`) used to size pack batches automatically. |
-| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`). `0` selects automatically from `--memory_budget_mb`. |
+| `--batch_size` | `0` | Packs per atomic batch for pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`). `0` selects automatically from `--memory_budget_mb`. |
 | `--max_steps` | `0` | Pause cleanly after completing at most N steps (`0` runs to completion). |
 | `--force_restart` | `no` | Set `yes` to discard prior or stale checkpoints and restart from step 1. |
 
 ### Reliability guarantees
 
-- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
+- **Atomic batch & step checkpointing:** Pack-separable steps (`coverage`, `features`, `richness`, `sketch`, `graph_search`, `graph_aggregate`) checkpoint every pack batch atomically; cross-pack steps (`keyness`, `kwic`, `collocations`, `ngrams`, `reuse`, `semantic`) checkpoint atomically on completion and warm persistent `.folio-ridx` sidecar indexes before lexical reuse scans.
 - **Exact parity across interruptions:** Resuming a paused, cancelled, or restarted job reproduces the exact same tables, `review_key` identifiers, `unmatched_reviews`, and check summaries as an uninterrupted `folio research` run.
 - **Automatic stale-result invalidation:** Whenever an installed edition’s bytes, recorded NLP/model provenance, recipe steps, or execution options change, `status` flags the job `stale` with explicit reasons (such as `input_changed:<id>` or `model_changed:<id>`) and `result` refuses to return outdated tables until you run `--action=retry` or `--force_restart=yes`.
 - **In the Reader:** Open **Statistics → Research recipes**, pick a memory budget (`64–512 MB`), and click **Run in background** to track live phase progress, copy the shared CLI job ID, **Cancel** cleanly without losing finished checkpoints, or open **Background jobs** to resume, retry, inspect, or delete saved runs.

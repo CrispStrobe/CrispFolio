@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'lexical_exclusions.dart';
 import 'pack.dart';
 import 'query.dart';
 
@@ -93,11 +94,13 @@ class WordStatistics {
     int Function(int key) elsewhere,
     int allElsewhere, {
     required int limit,
+    List<String> excludeTerms = const [],
   }) {
+    final exclusions = LexicalExclusions(excludeTerms, pack.info.language);
     final all = _sum(here);
     final out = <(int, int, double, double)>[];
     here.forEach((key, count) {
-      if (count < 2) return;
+      if (count < 2 || exclusions.matches(_keys.terms[key])) return;
       final other = elsewhere(key), share = (count + other) / (all + allElsewhere);
       final expected = share * all, expectedThere = share * allElsewhere;
       if (count <= expected) return;
@@ -115,9 +118,17 @@ class WordStatistics {
   }
 
   /// The most frequent words, in [passages] or in the whole text.
-  List<WordCount> frequent({Iterable<int>? passages, int limit = 100}) {
-    final counts = (passages == null ? _wholeCounts : _count(_tokens(passages))).entries.toList()
-      ..sort((a, b) => b.value.compareTo(a.value));
+  List<WordCount> frequent({
+    Iterable<int>? passages,
+    int limit = 100,
+    List<String> excludeTerms = const [],
+  }) {
+    final exclusions = LexicalExclusions(excludeTerms, pack.info.language);
+    final counts =
+        (passages == null ? _wholeCounts : _count(_tokens(passages))).entries
+            .where((e) => !exclusions.matches(_keys.terms[e.key]))
+            .toList()
+          ..sort((a, b) => b.value.compareTo(a.value));
     return [
       for (final MapEntry(:key, value: n) in counts.take(limit))
         (word: _written(key), count: n, expected: n.toDouble(), weight: 0),
@@ -125,15 +136,34 @@ class WordStatistics {
   }
 
   /// Words that [passages] use more than the rest of the text does.
-  List<WordCount> characteristicOf(Iterable<int> passages, {int limit = 50}) {
+  List<WordCount> characteristicOf(
+    Iterable<int> passages, {
+    int limit = 50,
+    List<String> excludeTerms = const [],
+  }) {
     final here = _count(_tokens(passages)), whole = _wholeCounts;
     final all = _sum(whole) - _sum(here);
-    return _compare(here, (key) => whole[key]! - here[key]!, all, limit: limit);
+    return _compare(
+      here,
+      (key) => whole[key]! - here[key]!,
+      all,
+      limit: limit,
+      excludeTerms: excludeTerms,
+    );
   }
 
   /// Words that the text uses more than [others] do, which are in the same
   /// language. Dictionary forms count if all have them.
-  static List<WordCount> characteristic(Pack pack, List<Pack> others, {int limit = 50}) {
+  static List<WordCount> characteristic(
+    Pack pack,
+    List<Pack> others, {
+    int limit = 50,
+    List<String> excludeTerms = const [],
+  }) {
+    LexicalExclusions.forLanguages(excludeTerms, [
+      pack.info.language,
+      for (final p in others) p.info.language,
+    ]);
     final lemmas = [pack, ...others].every(hasLemmas);
     final here = WordStatistics(pack, lemmas: lemmas);
     final there = <String, int>{};
@@ -150,12 +180,18 @@ class WordStatistics {
       (key) => there[here._keys.terms[key]] ?? 0,
       math.max(1, all),
       limit: limit,
+      excludeTerms: excludeTerms,
     );
   }
 
   /// Words that stand up to [distance] words from [hits] more often than
   /// elsewhere in the text.
-  List<WordCount> near(List<Hit> hits, {int distance = 5, int limit = 40}) {
+  List<WordCount> near(
+    List<Hit> hits, {
+    int distance = 5,
+    int limit = 40,
+    List<String> excludeTerms = const [],
+  }) {
     final own = <int>{}, around = <int>{};
     for (final hit in hits) {
       for (final s in hit.spans) {
@@ -172,7 +208,13 @@ class WordStatistics {
     final here = _count(around.difference(own))..removeWhere((key, _) => words.contains(key));
     final whole = _wholeCounts;
     final all = _sum(whole) - _sum(here);
-    return _compare(here, (key) => whole[key]! - here[key]!, all, limit: limit);
+    return _compare(
+      here,
+      (key) => whole[key]! - here[key]!,
+      all,
+      limit: limit,
+      excludeTerms: excludeTerms,
+    );
   }
 }
 

@@ -44,7 +44,8 @@ def prepare(folder):
                 heading = section.findtext("{*}head", "").strip()
                 text_blocks.append(f'{part.get("n")}.{section.get("n")} {heading}')
             for para in section.findall("{*}p"):
-                text_blocks.append("".join(para.itertext()).strip())
+                if passage := "".join(para.itertext()).strip():
+                    text_blocks.append(passage)
     text.write_bytes(gzip.compress(("\n\n".join(text_blocks) + "\n").encode(), mtime=0))
     files[f"{SOURCE}/reading.txt.gz"] = text
     candidates = folder / "alignments-structural.json"

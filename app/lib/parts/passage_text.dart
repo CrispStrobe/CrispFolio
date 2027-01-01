@@ -471,6 +471,11 @@ class _PassageTextState extends State<PassageText> {
         ? passageEnd
         : pack.end(pack.passageOf(widget.to - 1));
     final annotations = passage == null ? const <Annotation>[] : pack.annotationsOf(passage);
+    final pageLabels = <int, Set<String>>{};
+    for (final a in pack.pagesIn(widget.from, widget.to)) {
+      final label = (a.data['printed_folio'] ?? a.data['n'] ?? '').trim();
+      if (label.isNotEmpty) (pageLabels[a.start] ??= {}).add(label);
+    }
     final isAristotle = widget.places && hasBekkerColumns(pack);
     final hasPlaces = widget.places && passage != null && pack.places.isNotEmpty;
     final hasCitations = widget.citations.isNotEmpty && passage != null;
@@ -484,7 +489,8 @@ class _PassageTextState extends State<PassageText> {
       }
     }
 
-    if (!hasSpecialAnnotation &&
+    if (pageLabels.isEmpty &&
+        !hasSpecialAnnotation &&
         !hasCitations &&
         !hasTermHighlights &&
         !widget.diplomatic &&
@@ -667,7 +673,12 @@ class _PassageTextState extends State<PassageText> {
         }
       }
     }
-    final places = hasPlaces ? _placesIn(pack, widget.from, widget.to) : null;
+    final places = hasPlaces ? _placesIn(pack, widget.from, widget.to) : <int, String>{};
+    for (final MapEntry(key: token, value: labels) in pageLabels.entries) {
+      places.update(token, (mark) {
+        return {...labels, mark}.join(' · ');
+      }, ifAbsent: () => labels.join(' · '));
+    }
     final refPrefix = passage == null ? '' : '${pack.refs[passage]}.';
     _offsets.clear();
     _wordLengths.clear();
@@ -844,7 +855,7 @@ class _PassageTextState extends State<PassageText> {
     final fontSize = widget.style.fontSize ?? 16;
 
     for (var t = widget.from; t < widget.to; t++) {
-      if (places?[t] case final place?) {
+      if (places[t] case final place?) {
         flush(null);
         // With spaces that do not end a line within it.
         final shown = '${place.replaceAll(' ', '\u00a0')}\u2002';

@@ -1,0 +1,93 @@
+{
+  "description": "Provisional Latin boundaries annotated from line ends and starts plus boxes before seeing v2 decisions. Not image-verified. Numbers identify the left line. Blocks mark transitions into or out of a visible chapter heading. Unlabelled boundaries are ordinary spaces.",
+  "pages": {
+    "42": {
+      "lines": 53,
+      "join": [
+        5,
+        6,
+        7,
+        8,
+        10,
+        12,
+        16,
+        18,
+        21,
+        26,
+        28,
+        33,
+        35,
+        41,
+        42,
+        47,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "block": [
+        24,
+        25
+      ],
+      "ignore": [
+        39
+      ]
+    },
+    "106": {
+      "lines": 53,
+      "join": [
+        1,
+        2,
+        3,
+        5,
+        9,
+        16,
+        19,
+        20,
+        25,
+        26,
+        29,
+        37,
+        46,
+        50,
+        51
+      ],
+      "block": [
+        11,
+        12
+      ],
+      "ignore": []
+    },
+    "173": {
+      "lines": 54,
+      "join": [
+        2,
+        4,
+        5,
+        11,
+        14,
+        15,
+        16,
+        18,
+        20,
+        22,
+        25,
+        26,
+        27,
+        30,
+        31,
+        36,
+        42,
+        45,
+        48,
+        49,
+        50,
+        51,
+        52
+      ],
+      "block": [],
+      "ignore": []
+    }
+  }
+}

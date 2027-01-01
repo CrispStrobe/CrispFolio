@@ -1,5 +1,5 @@
 import 'package:folio_core/folio_core.dart'
-    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings, PackInfo;
+    show isArabicWord, LatinHint, latinWordHints, latinStudyReadings, matchesLexiconPos, PackInfo;
 import 'package:folio_tools/folio_tools.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
@@ -84,6 +84,7 @@ class _LookupPageState extends State<LookupPage> {
     setState(() {
       _mode = _LocalLookupMode.entry;
       _local = dictionaryId;
+      _byForm = false;
       _highlightSenseId = senseId?.trim().isNotEmpty == true ? senseId!.trim() : null;
       _searchResult = null;
     });
@@ -420,13 +421,13 @@ class _LemmaHitTile extends StatelessWidget {
     final review = (hit['reviewStatus'] as String? ?? '').trim();
     final meta = [
       if (info != null) info!.shownTitle else hit['dictionary'] as String,
-      if (pos.isNotEmpty) pos,
+      if (pos.isNotEmpty) trGrammar(pos),
       if (senseCount > 0) tr('{0} senses', ['$senseCount']),
       if (review == 'needs_review') tr('OCR candidate · needs review'),
     ].join(' · ');
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(title),
+      title: Text(title, textDirection: info?.rightToLeft == true ? TextDirection.rtl : null),
       subtitle: Text(
         gloss.isEmpty ? meta : '$meta\n$gloss',
         maxLines: 3,
@@ -458,16 +459,20 @@ class _SenseHitTile extends StatelessWidget {
     final gloss = (sense['gloss'] as String? ?? '').trim();
     final def = (sense['definition'] as String? ?? '').trim();
     final body = gloss.isNotEmpty ? gloss : def;
+    final showDomain =
+        domain.isNotEmpty &&
+        (pos.isEmpty ||
+            (domain.toLowerCase() != pos.toLowerCase() && !matchesLexiconPos(domain, pos)));
     final meta = [
       if (info != null) info!.shownTitle else hit['dictionary'] as String,
       if (senseId.isNotEmpty) tr('Sense {0}', [senseId]),
-      if (pos.isNotEmpty) pos,
-      if (domain.isNotEmpty) domain,
+      if (pos.isNotEmpty) trGrammar(pos),
+      if (showDomain) domain,
       if (review == 'needs_review') tr('OCR candidate · needs review'),
     ].join(' · ');
     return ListTile(
       contentPadding: EdgeInsets.zero,
-      title: Text(title),
+      title: Text(title, textDirection: info?.rightToLeft == true ? TextDirection.rtl : null),
       subtitle: Text(
         body.isEmpty ? meta : '$meta\n$body',
         maxLines: 3,

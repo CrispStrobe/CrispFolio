@@ -93,6 +93,13 @@ def write_service_worker(site: Path, version: str) -> list[str]:
     if any(token not in template for token in (SW_VERSION_TOKEN, SW_PRECACHE_MARKER, SW_INTEGRITY)):
         raise ValueError("Service worker template is missing required placeholders")
 
+    html = site / "index.html"
+    source = html.read_text(encoding="utf-8")
+    if "__CRISPFOLIO_SHELL__" in source:
+        metadata = json.loads((site / "version.json").read_bytes())
+        identity = "|".join(metadata[key] for key in ("commit", "datasetRevision", "buildUtc"))
+        html.write_text(source.replace("__CRISPFOLIO_SHELL__", escape(identity)), encoding="utf-8")
+
     urls = ["./"]
     for path in sorted(site.rglob("*")):
         if not path.is_file():
@@ -109,9 +116,12 @@ def write_service_worker(site: Path, version: str) -> list[str]:
             continue
         urls.append("./" + "/".join(quote(part) for part in rel.parts))
 
-    # Limit browser-side integrity buffering to the small entry points.
+    # The worker must reject a stale executable even if the CDN serves a
+    # matching version.json. Deferred parts remain outside the install path.
     integrity = {}
-    for name in ("index.html", "version.json", "flutter_bootstrap.js", "main.dart.mjs", "assets/ui-de.json", "assets/ui-fr.json"):
+    for name in ("index.html", "version.json", "flutter_bootstrap.js", "main.dart.mjs",
+                 "main.dart.js", "main.dart.wasm", "worker_bootstrap.js", "worker.js",
+                 "worker.wasm", "worker.mjs", "worker.support.js", "assets/ui-de.json", "assets/ui-fr.json"):
         if "./" + name in urls:
             digest = hashlib.sha256((site / name).read_bytes()).digest()
             integrity["./" + name] = "sha256-" + base64.b64encode(digest).decode("ascii")

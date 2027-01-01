@@ -157,6 +157,17 @@ class StartupTest(unittest.TestCase):
         for name in optional:
             self.assertNotIn("./" + name, urls)
 
+    def test_stamps_runtime_identity_before_computing_shell_hash(self):
+        template = Path(__file__).resolve().parents[1] / "app" / "web"
+        for name in ("index.html", "sw.js"):
+            (self.site / name).write_bytes((template / name).read_bytes())
+        version = dict(commit="123", datasetRevision="abc", buildUtc="2026-01-01T12:00:00Z")
+        (self.site / "version.json").write_text(json.dumps(version))
+        write_service_worker(self.site, "build")
+        self.assertIn('data-reader-shell="123|abc|2026-01-01T12:00:00Z"', self.html.read_text())
+        expected = "sha256-" + base64.b64encode(hashlib.sha256(self.html.read_bytes()).digest()).decode()
+        self.assertIn(expected, (self.site / "sw.js").read_text())
+
     def test_service_worker_stamps_version_and_skips_optional_corpora(self):
         sw = self.site / "sw.js"
         sw.write_text(
@@ -172,7 +183,10 @@ class StartupTest(unittest.TestCase):
         (self.site / "assets/.previous/font.ttf").touch()
         (self.site / "reader-release.json").touch()
         (self.site / "model-inventory.json").touch()
-        (self.site / "main.dart.wasm").write_bytes(b"wasm")
+        executables = ("main.dart.wasm", "main.dart.js", "worker_bootstrap.js", "worker.js",
+                       "worker.mjs", "worker.support.js", "worker.wasm")
+        for name in executables:
+            (self.site / name).write_bytes(name.encode())
         (self.site / "main.dart.part.1.wasm").write_bytes(b"deferred")
         (self.site / "sources").mkdir()
         (self.site / "sources/big.txt").write_text("x")
@@ -187,7 +201,9 @@ class StartupTest(unittest.TestCase):
         expected = "sha256-" + base64.b64encode(hashlib.sha256(self.html.read_bytes()).digest()).decode()
         self.assertEqual(hashes["./"], expected)
         self.assertEqual(hashes["./index.html"], expected)
-        self.assertNotIn("./main.dart.wasm", hashes)
+        for name in executables:
+            expected = "sha256-" + base64.b64encode(hashlib.sha256(name.encode()).digest()).decode()
+            self.assertEqual(hashes["./" + name], expected)
         self.assertIn("0.2.0-abc123", rendered)
         self.assertNotIn(SW_VERSION_TOKEN, rendered)
         self.assertIn("./manifest.json", urls)

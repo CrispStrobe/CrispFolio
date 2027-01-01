@@ -281,7 +281,7 @@ folio doc n1904 --service=local-llm > n1904-guide.md
 
 ### 2.8 Explore visually in the CrispFolio Reader
 
-Open any installed edition in the Reader, tap the **edition title / info** button, and choose **Schema & graph** to open the three-tab interactive explorer:
+Open any installed edition in the Reader and choose **Schema & graph** from the Reader menu (or from the **edition title / info** dialog) to open the three-tab interactive explorer directly on your current passage:
 
 1. **Schema & Features:**
    - View edition and attached overlay licence badges.
@@ -289,6 +289,7 @@ Open any installed edition in the Reader, tap the **edition title / info** butto
    - Browse node-type slot statistics (`min` / `median` / `max` / discontinuous counts), the empirical hierarchy overlap table, declared `otext` text formats, and expandable feature distributions.
    - **Click any feature value chip**—or **click any edge feature row**—to jump straight to the Structural Query tab with a ready-to-run query for that value or directed edge.
 2. **Structural Query:**
+   - When opened from a reading passage, a **Passage focus** card lists every covering structural node and word at your current reference so you can inspect the passage's hierarchy immediately (or dismiss the focus banner to browse freely).
    - Click verified recipe chips or write multi-line `GraphQuery` templates directly.
    - Use the **Result columns** menu to show selected feature values directly on every match card and include them as extra columns in **Copy TSV** exports.
    - Select **Group by…** (`@section`, `@ref`, `@type`, or any feature) for instant 1D aggregations, and optionally pick **Cross by…** (with per-atom selectors on multi-atom queries) to display an inline 2D contingency table with **Copy counts TSV** and **Copy counts CSV** buttons.
@@ -365,6 +366,47 @@ ct <- folio_graph_aggregate(
 ```
 
 Available read-only `/graph/*` bridge endpoints: `/graph/profile`, `/graph/features`, `/graph/values`, `/graph/search` (`format=json|tsv`), `/graph/node`, `/graph/traverse`, and `/graph/aggregate` (`format=json|tsv|csv`).
+
+---
+
+### 2.10 Reproducible JSON study recipes (`folio research` & `folio study-job`)
+
+For publication-grade, SHA-256-pinned reproducibility across CLI, MCP (`corpus_research`), background study jobs (`folio study-job`), and the Reader **Research recipes** workbench (choose **Graph search** or **Graph counts** under **Analysis**, then click **Add step**), include `graph_search` and `graph_aggregate` steps directly in a version 1 research recipe (see [Reproducible Research Recipes](RESEARCH.md)):
+
+```json
+{
+  "version": 1,
+  "text": "n1904",
+  "steps": [
+    {
+      "id": "crossing_clauses",
+      "op": "graph_search",
+      "query": "v:verse\nc:clause\nc <> v",
+      "features": "typ",
+      "limit": 200
+    },
+    {
+      "id": "clause_x_tense",
+      "op": "graph_aggregate",
+      "query": "c:clause\n  w:word sp=verb",
+      "group_by": "typ",
+      "cross_by": "tense",
+      "node_index": 0,
+      "cross_node_index": 1
+    }
+  ],
+  "checks": [
+    { "id": "crossing-total", "table": "crossing_clauses", "where": { "pack": "n1904" }, "column": "total_matches", "equals": 2628 }
+  ]
+}
+```
+
+```sh
+folio research --recipe=@graph-study.json --table=clause_x_tense > clause_x_tense.csv
+folio research --recipe=@graph-study.json --format=verify
+folio research --recipe=@graph-study.json --format=methods > methods.txt
+folio study-job --action=run --recipe=@graph-study.json --memory_budget_mb=256
+```
 
 ---
 

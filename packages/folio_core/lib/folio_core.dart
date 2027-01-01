@@ -1,9 +1,13 @@
 /// Texts, references, folding, packs and search. Pure Dart, no `dart:io`.
 library;
 
+export 'package:crisp_language/latin_senses.dart'
+    show latinSynsetPos, latinSynsets, latinSynsetsForPos, latinWordNetPos, relatedLatinSynset;
+
 export 'src/abbreviations.dart'
     show abbreviationNote, hasAbbreviations, wordsWrittenOut, writeOutAbbreviations;
 export 'src/align.dart';
+export 'src/alignment_forms.dart' show alignmentForms;
 export 'src/align_texts.dart';
 export 'src/aligned.dart';
 export 'src/arabic_concordance.dart';
@@ -39,6 +43,7 @@ export 'src/latin_names.dart';
 export 'src/latin_quantity.dart';
 export 'src/latin_verbs.dart';
 export 'src/lemmatizer.dart';
+export 'src/lexical_exclusions.dart';
 export 'src/lexical_structure.dart';
 export 'src/lexicon.dart';
 export 'src/learning.dart';
@@ -92,6 +97,7 @@ export 'src/universal.dart';
 export 'src/renderings.dart';
 export 'src/bilingual_concordance.dart';
 export 'src/word_pairs.dart';
+export 'src/word_numbers.dart' show WordNumbers;
 export 'src/word_stem.dart';
 export 'src/word_study.dart';
 export 'src/word_usage.dart';
@@ -150,6 +156,7 @@ export 'src/sidecar_index.dart';
 export 'src/multivariate.dart';
 export 'src/reuse_eval.dart';
 export 'src/reuse_ranking.dart';
+export 'src/reuse_budget_eval.dart';
 export 'src/diachronic.dart';
 export 'src/adjudication.dart';
 export 'src/study_job.dart';
@@ -157,7 +164,9 @@ export 'src/notebook.dart';
 export 'src/intertext_network.dart';
 export 'src/hypotheses.dart';
 export 'src/study_benchmark.dart';
+export 'src/study_scale_diff.dart';
 export 'src/commentary_map.dart';
 export 'src/topic_model.dart';
 export 'src/authorship.dart';
 export 'src/grammar_profile.dart';
+export 'src/eckhart_concordance.dart';

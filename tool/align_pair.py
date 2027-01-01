@@ -356,16 +356,12 @@ def _length_cost(len_a: int, len_b: int, ratio: float) -> float:
 def _cognate_overlap(norms_a: set[str], norms_b: set[str]) -> float:
     if not norms_a or not norms_b:
         return 0.0
-    hits = 0
-    for w in norms_a:
-        if len(w) < 4:
-            continue
-        if w in norms_b:
-            hits += 1
-        elif len(w) >= 6:
-            pre = w[:5]
-            if any(b.startswith(pre) for b in norms_b):
-                hits += 1
+    exact = {w for w in norms_a if len(w) >= 4} & norms_b
+    hits = len(exact)
+    long_a = {w[:5] for w in norms_a if len(w) >= 6 and w not in exact}
+    if long_a:
+        pre_b = {b[:5] for b in norms_b if len(b) >= 6}
+        hits += len(long_a & pre_b)
     return hits / max(1, min(len(norms_a), len(norms_b)))
 
 
@@ -390,6 +386,17 @@ def monotone_bead_dp(
         return [([], [j], 0.0) for j in range(m)]
     if m == 0:
         return [([i], [], 0.0) for i in range(n)]
+
+    # A steep diagonal can jump over the entire search band in one row.
+    # Run along the longer axis in that case, preserving omissions and scores.
+    if m > 48 * n:
+        return [
+            (a, b, conf)
+            for b, a, conf in monotone_bead_dp(
+                items_b, items_a, 1 / ratio if ratio > 0 else 1.0,
+                band_radius, allow_3_1, vecs_b, vecs_a,
+            )
+        ]
 
     moves = [(1, 1), (1, 0), (0, 1), (1, 2), (2, 1), (2, 2)]
     if allow_3_1:
@@ -488,9 +495,9 @@ def monotone_bead_dp(
                     dp[(ni, nj)] = cand
                     back[(ni, nj)] = (da, db, conf)
 
-    # Backtrack from (n, m); if unreachable (extreme aspect mismatch), connect greedily
+    # Never discard passages or invent a link for an unreachable end state.
     if (n, m) not in back:
-        return [([i], [min(m - 1, int(i * m / max(1, n)))], 0.45) for i in range(n)]
+        return [([i], [], 0.0) for i in range(n)] + [([], [j], 0.0) for j in range(m)]
 
     beads: list[tuple[list[int], list[int], float]] = []
     ci, cj = n, m
@@ -767,6 +774,61 @@ def _align_by_structural_refs(
     return beads
 
 
+def _coalesce_to_target_count(
+    fine_feats: list[dict[str, Any]],
+    coarse_feats: list[dict[str, Any]],
+) -> tuple[list[dict[str, Any]], list[list[int]]]:
+    """Coalesce finer-granularity passages into super-blocks guided by the coarse
+    side's cumulative character profile so monotone_bead_dp can align texts with
+    steep paragraph-granularity asymmetry (e.g. Plotinus 1:8 chapters vs short
+    MacKenna paragraphs, or Spinoza Latin headings vs Elwes merged propositions)
+    without exceeding the DP move radius (max 1:3) or dropping any passage."""
+    n_c = len(coarse_feats)
+    if not fine_feats or n_c == 0:
+        return fine_feats, [[i] for i in range(len(fine_feats))]
+    total_f = max(1, sum(f["chars"] for f in fine_feats))
+    total_c = max(1, sum(f["chars"] for f in coarse_feats))
+    cum_c: list[float] = []
+    acc = 0
+    for f in coarse_feats:
+        acc += f["chars"]
+        cum_c.append(acc / total_c)
+
+    buckets: list[list[int]] = [[] for _ in range(n_c)]
+    acc_f = 0
+    ci = 0
+    for j, f in enumerate(fine_feats):
+        mid = (acc_f + 0.5 * f["chars"]) / total_f
+        acc_f += f["chars"]
+        while ci < n_c - 1 and mid > cum_c[ci]:
+            ci += 1
+        buckets[ci].append(j)
+
+    groups = [g for g in buckets if g]
+    merged: list[dict[str, Any]] = []
+    for g in groups:
+        concepts: set[str] = set()
+        numbers: set[str] = set()
+        norms: set[str] = set()
+        texts: list[str] = []
+        chars = 0
+        for j in g:
+            concepts.update(fine_feats[j]["concepts"])
+            numbers.update(fine_feats[j]["numbers"])
+            norms.update(fine_feats[j]["norms"])
+            texts.append(fine_feats[j]["text"])
+            chars += fine_feats[j]["chars"]
+        merged.append({
+            "ref": fine_feats[g[0]]["ref"],
+            "chars": chars,
+            "concepts": concepts,
+            "numbers": numbers,
+            "norms": norms,
+            "text": " ".join(texts),
+        })
+    return merged, groups
+
+
 def align_packs(
     src_data: dict[str, Any],
     tgt_data: dict[str, Any],
@@ -785,6 +847,7 @@ def align_packs(
 
     src_feats = _build_passage_features(src_passages, src_lang, terms)
     tgt_feats = _build_passage_features(tgt_passages, tgt_lang, terms)
+    coalesced_side: str | None = None
 
     # Fast path: when >=75% of passages share unique, monotone *structural* refs
     # (e.g. TEI section-XXXX or book.section IDs, never plain auto-numbered 1..N
@@ -814,13 +877,26 @@ def align_packs(
         tgt_total_chars = max(1, sum(f["chars"] for f in tgt_body_feats))
         char_ratio = tgt_total_chars / src_total_chars
 
-        vecs_a = encoder.encode([f["text"] for f in src_body_feats]) if encoder.enabled else None
-        vecs_b = encoder.encode([f["text"] for f in tgt_body_feats]) if encoder.enabled else None
+        n_src, n_tgt = len(src_body_feats), len(tgt_body_feats)
+        src_groups: list[list[int]] | None = None
+        tgt_groups: list[list[int]] | None = None
+        dp_src_feats = src_body_feats
+        dp_tgt_feats = tgt_body_feats
+        if min(n_src, n_tgt) >= 12 and (max(n_src, n_tgt) / min(n_src, n_tgt)) >= 1.6:
+            if n_tgt > n_src:
+                dp_tgt_feats, tgt_groups = _coalesce_to_target_count(tgt_body_feats, src_body_feats)
+                coalesced_side = "target"
+            else:
+                dp_src_feats, src_groups = _coalesce_to_target_count(src_body_feats, tgt_body_feats)
+                coalesced_side = "source"
+
+        vecs_a = encoder.encode([f["text"] for f in dp_src_feats]) if encoder.enabled else None
+        vecs_b = encoder.encode([f["text"] for f in dp_tgt_feats]) if encoder.enabled else None
 
         # Stage 2: Passage alignment (paragraph granularity)
         raw_p_beads = monotone_bead_dp(
-            src_body_feats,
-            tgt_body_feats,
+            dp_src_feats,
+            dp_tgt_feats,
             ratio=char_ratio,
             band_radius=band_radius,
             allow_3_1=True,
@@ -833,7 +909,17 @@ def align_packs(
         for j in range(tgt_off):
             p_beads.append(([], [j], 0.0))
         for sa, sb, conf in raw_p_beads:
-            p_beads.append(([i + src_off for i in sa], [j + tgt_off for j in sb], conf))
+            exp_a = (
+                [k + src_off for i in sa for k in src_groups[i]]
+                if src_groups is not None
+                else [i + src_off for i in sa]
+            )
+            exp_b = (
+                [k + tgt_off for j in sb for k in tgt_groups[j]]
+                if tgt_groups is not None
+                else [j + tgt_off for j in sb]
+            )
+            p_beads.append((exp_a, exp_b, conf))
 
     units: list[dict[str, Any]] = []
     p_seq = 0
@@ -1078,6 +1164,7 @@ def align_packs(
         "sourceTokens": src_info["tokenCount"],
         "targetTokens": tgt_info["tokenCount"],
         "frontMatterQuarantined": {"source": src_off, "target": tgt_off},
+        "coalescedSide": coalesced_side,
         "paragraphUnitsAligned": aligned_p_count,
         "paragraphUnitsUnaligned": omitted_p_count,
         "sentenceUnitsAligned": aligned_s_count,

@@ -6,6 +6,8 @@ library;
 
 import 'dart:convert';
 
+import 'package:crisp_language/latin_senses.dart' show latinSynsetPos, latinSynsets;
+
 import 'fold.dart';
 import 'lexical_structure.dart';
 import 'pack.dart';
@@ -597,6 +599,34 @@ const List<HistoricalDictionaryEdition> historicalDictionaryRegister = [
     aliases: ['Vullers Vol. II', 'Vullers 1864'],
   ),
   HistoricalDictionaryEdition(
+    id: 'pape-1864-ocr',
+    title: 'Handwörterbuch der griechischen Sprache (Vols. I–II Α–Ω)',
+    author: 'Wilhelm Pape',
+    edition: '2nd ed., Braunschweig: Vieweg, 1864 (UB Marburg PDM 1.0 column OCR)',
+    publicationYear: '1864',
+    sourceLanguage: 'grc',
+    targetLanguage: 'de',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'Wilhelm Pape (1864), Universitätsbibliothek Marburg (eb/2023/0075 & eb/2023/0070), PDM 1.0',
+    sourceUrl: 'https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml',
+    aliases: ['Pape 1864', 'Pape Marburg'],
+  ),
+  HistoricalDictionaryEdition(
+    id: 'bretschneider-1840-ocr',
+    title: 'Lexicon manuale Graeco-Latinum in libros Novi Testamenti',
+    author: 'Karl Gottlieb Bretschneider',
+    edition: '3rd ed., Leipzig: J. A. Barth, 1840 (IA Public Domain column OCR)',
+    publicationYear: '1840',
+    sourceLanguage: 'grc',
+    targetLanguage: 'la',
+    licence: 'LicenseRef-Public-Domain',
+    attribution:
+        'Karl Gottlieb Bretschneider (1840), Internet Archive NOT_IN_COPYRIGHT scan/column OCR',
+    sourceUrl: 'https://archive.org/details/lexiconmanualeg04bretgoog',
+    aliases: ['Bretschneider', 'Bretschneider 1840'],
+  ),
+  HistoricalDictionaryEdition(
     id: 'payne-smith-syc',
     title: 'A Compendious Syriac Dictionary',
     author: 'Robert Payne Smith & Jessie Payne Margoliouth',
@@ -890,7 +920,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
         : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
     final lemma = lemmaVal.isNotEmpty ? lemmaVal : ref;
     final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim().toLowerCase();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn).toLowerCase();
 
     if (rawQuery.isNotEmpty) {
       final matchesExact =
@@ -998,7 +1028,8 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Pal|Eriug|Grosset|Abel|Eckh|Burid|Erasm|Luth|Grot|Desc|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr|Lev)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
+  r'|(?:Cusa|Bruno|Locke|Mill|Peirce|Kripke)\s+[A-Z][a-zA-Z]+\.?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
   r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ|TKH)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
@@ -1079,6 +1110,7 @@ const Map<String, String> _citationWorkAbbreviations = {
   'sen. vb': 'work:seneca/de-vita-beata',
   'alcin. did.': 'work:alcinous/didaskalikos',
   'max. amb.': 'work:maximus-confessor/ambigua',
+  'pal. triads': 'work:gregory-palamas/triads',
   'boeth. cons.': 'work:boethius/consolatio-philosophiae',
   'aug. civ.': 'work:augustine/de-civitate-dei',
   'aug. conf.': 'work:augustine/confessiones',
@@ -1126,6 +1158,8 @@ const Map<String, String> _citationWorkAbbreviations = {
   'grosset. luce': 'work:robert-grosseteste/de-luce',
   'abel. sn': 'work:peter-abelard/sic-et-non',
   'eckh. pr.': 'work:meister-eckhart/deutsche-predigten',
+  'eckh. bgt': 'work:meister-eckhart/buch-der-goettlichen-troestung',
+  'eckh. op.': 'work:meister-eckhart/opus-tripartitum',
   'ficino tp': 'work:marsilio-ficino/theologia-platonica',
   'pico oratio': 'work:pico-della-mirandola/oratio-de-hominis-dignitate',
   'erasm. la': 'work:erasmus/de-libero-arbitrio',
@@ -1144,6 +1178,14 @@ const Map<String, String> _citationWorkAbbreviations = {
   'scotus ord.': 'work:john-duns-scotus/ordinatio',
   'ockham sl': 'work:william-of-ockham/summa-logicae',
   'cusa doct. ign.': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'cusa di': 'work:nicholas-of-cusa/de-docta-ignorantia',
+  'cusa coni.': 'work:nicholas-of-cusa/de-coniecturis',
+  'cusa vd': 'work:nicholas-of-cusa/de-visione-dei',
+  'cusa id.': 'work:nicholas-of-cusa/idiota-de-mente',
+  'cusa poss.': 'work:nicholas-of-cusa/trialogus-de-possest',
+  'cusa na': 'work:nicholas-of-cusa/de-li-non-aliud',
+  'cusa apol.': 'work:nicholas-of-cusa/apologia-doctae-ignorantiae',
+  'bruno causa': 'work:giordano-bruno/de-la-causa',
   'malebr. rv': 'work:malebranche/de-la-recherche-de-la-verite',
   'spinoza eth.': 'work:spinoza/ethica',
   'spinoza ttp': 'work:spinoza/tractatus-theologico-politicus',
@@ -1172,9 +1214,21 @@ const Map<String, String> _citationWorkAbbreviations = {
   'haberm. tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
   'tkh': 'work:habermas/theorie-des-kommunikativen-handelns',
   'derr. gram.': 'work:derrida/de-la-grammatologie',
+  'lev. ti': 'work:emmanuel-levinas/totalite-et-infini',
   'popper lf': 'work:karl-popper/logik-der-forschung',
   'rawls tj': 'work:john-rawls/a-theory-of-justice',
   'tj': 'work:john-rawls/a-theory-of-justice',
+  'arist. se': 'work:aristotle/sophistici-elenchi',
+  'plat. euthyphr.': 'work:plato/euthyphro',
+  'pl. euthyphr.': 'work:plato/euthyphro',
+  'cic. top.': 'work:cicero/topica',
+  'burid. phys.': 'work:jean-buridan/quaestiones-in-physicam',
+  'grot. ibp': 'work:hugo-grotius/de-iure-belli-ac-pacis',
+  'desc. disc.': 'work:descartes/discours-de-la-methode',
+  'locke tt': 'work:john-locke/two-treatises-of-government',
+  'mill lib.': 'work:john-stuart-mill/on-liberty',
+  'peirce cp': 'work:charles-sanders-peirce/collected-papers',
+  'kripke nn': 'work:saul-kripke/naming-and-necessity',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,
@@ -1299,6 +1353,80 @@ String exportResolvedCitationsMarkdown(List<HistoricalDictionaryCitation> citati
       '| ${_dictMdCell(c.work)} | ${_dictMdCell(c.ref)} | '
       '${wid == null ? '—' : '`${_dictMdCell(wid)}`'} |',
     );
+  }
+  return out.toString();
+}
+
+/// Exports matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as formula-safe UTF-8 TSV (`SCH-08`).
+String exportHistoricalDictionaryEntriesTsv(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer(
+    'dictionary_id\tedition\tlemma\theadword\tlanguage\tpos\tref\tsense_id\tstatus\tdefinition\tlicence\n',
+  );
+  for (final e in entries) {
+    if (e.senses.isEmpty) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          '',
+          '',
+          _dictTsvCell(e.excerpt),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+      continue;
+    }
+    for (final s in e.senses) {
+      out.writeln(
+        [
+          _dictTsvCell(e.dictionaryId),
+          _dictTsvCell(e.edition),
+          _dictTsvCell(e.lemma),
+          _dictTsvCell(e.headword),
+          _dictTsvCell(e.language),
+          _dictTsvCell(e.partOfSpeech),
+          _dictTsvCell(e.ref),
+          _dictTsvCell(s.id),
+          _dictTsvCell(s.status.name),
+          _dictTsvCell(s.definition),
+          _dictTsvCell(e.licence),
+        ].join('\t'),
+      );
+    }
+  }
+  return out.toString();
+}
+
+/// Formats matched [HistoricalDictionaryEntry] records and their distinct
+/// senses as Markdown (`SCH-08`).
+String exportHistoricalDictionaryEntriesMarkdown(List<HistoricalDictionaryEntry> entries) {
+  final out = StringBuffer()
+    ..writeln('# Historical Dictionary Entries (${entries.length})')
+    ..writeln();
+  if (entries.isEmpty) {
+    out.writeln('_No matching historical dictionary entries._');
+    return out.toString();
+  }
+  for (final e in entries) {
+    final posPart = e.partOfSpeech.isEmpty ? '' : ' · *${_dictMdCell(e.partOfSpeech)}*';
+    out.writeln(
+      '## ${_dictMdCell(e.headword)} (`${_dictMdCell(e.dictionaryId)}` · ${_dictMdCell(e.edition)})$posPart',
+    );
+    out.writeln();
+    for (final s in e.senses) {
+      final def = _dictMdCell(s.definition);
+      final prefix = hasLeadingSenseMarker(def) ? '' : '**${_dictMdCell(s.id)}.** ';
+      out.writeln('- $prefix$def _(${s.status.name})_');
+    }
+    out.writeln();
+    out.writeln('_Licence: `${_dictMdCell(e.licence)}` · ${_dictMdCell(e.attribution)}_');
+    out.writeln();
   }
   return out.toString();
 }
@@ -1474,7 +1602,89 @@ String entryPosOf(Pack dictionary, int passage) {
   if (fromLexical != null) return fromLexical;
   if (fromSenseOrWn != null) return fromSenseOrWn;
   if (fromHead != null) return fromHead;
-  return (dictionary.layer('morph')?.value(start) ?? '').trim();
+  final morph = (dictionary.layer('morph')?.value(start) ?? '').trim();
+  if (morph.isNotEmpty) return morph;
+  final textLayer = dictionary.layer('text');
+  if (textLayer != null && start + 1 < dictionary.end(passage)) {
+    final synsetPos = <String>{};
+    for (var t = start + 1; t < dictionary.end(passage); t++) {
+      final line = textLayer.value(t).trim();
+      if (latinSynsetPos(line) == null) continue;
+      for (final s in latinSynsets(line)) {
+        final p = latinSynsetPos(s);
+        if (p != null) synsetPos.add(normalizeLexiconPos(p));
+      }
+    }
+    if (synsetPos.isNotEmpty) return synsetPos.join(', ');
+  }
+  return '';
+}
+
+/// Returns the editorial/OCR review status for [passage] in [dictionary],
+/// checking `head.review`, the `review` token layer (e.g. Sophocles/Thayer),
+/// and pack-level `needs_review` metadata in [PackInfo] (for already-built OCR
+/// packs whose TEI `<note>` omitted `type="review"`).
+String entryReviewStatusOf(Pack dictionary, int passage, {Annotation? headAnn}) {
+  final head =
+      headAnn ?? dictionary.annotationsOf(passage).where((a) => a.type == 'head').firstOrNull;
+  final fromHead = (head?.data['review'] ?? '').trim();
+  if (fromHead.isNotEmpty) return fromHead;
+  final start = dictionary.start(passage);
+  if (start < dictionary.end(passage)) {
+    final fromLayer = (dictionary.layer('review')?.value(start) ?? '').trim();
+    if (fromLayer.isNotEmpty) return fromLayer;
+  }
+  final info = dictionary.info;
+  final meta = '${info.title} ${info.edition ?? ''} ${info.attribution} ${info.notes.join(' ')}'
+      .toLowerCase();
+  if (meta.contains('needs_review') || meta.contains('needs review')) {
+    return 'needs_review';
+  }
+  return '';
+}
+
+final _latinSynsetPrefixRe = RegExp(
+  r'^\[(?:noun|verb|adj|adv)(?: \[\d+\])?\]\s+',
+  caseSensitive: false,
+);
+
+List<HistoricalDictionarySense> _expandLatinWordNetSenses(
+  List<HistoricalDictionarySense> raw, {
+  required String edition,
+  required bool extractCitations,
+}) {
+  if (!raw.any((s) => latinSynsetPos(s.definition) != null)) return raw;
+  final expanded = <HistoricalDictionarySense>[];
+  for (final s in raw) {
+    if (latinSynsetPos(s.definition) == null) {
+      expanded.add(s);
+      continue;
+    }
+    final parts = latinSynsets(s.definition).toList(growable: false);
+    for (var j = 0; j < parts.length; j++) {
+      final syn = parts[j];
+      final posTag = latinSynsetPos(syn);
+      final normPos = posTag == null ? '' : normalizeLexiconPos(posTag);
+      final body = syn.replaceFirst(_latinSynsetPrefixRe, '').trim();
+      final domain = [
+        if (s.domain.isNotEmpty) s.domain,
+        if (normPos.isNotEmpty && !matchesLexiconPos(s.domain, normPos)) normPos,
+      ].join(', ');
+      expanded.add(
+        HistoricalDictionarySense(
+          id: parts.length == 1 ? s.id : '${s.id}.${j + 1}',
+          definition: syn,
+          gloss: _conciseGloss(body.isNotEmpty ? body : syn),
+          domain: domain,
+          citations: extractCitations
+              ? extractInlineDictionaryCitations(syn, edition: edition)
+              : const <HistoricalDictionaryCitation>[],
+          status: s.status,
+        ),
+      );
+    }
+  }
+  return expanded;
 }
 
 String _conciseGloss(String text) {
@@ -1531,7 +1741,9 @@ List<HistoricalDictionarySense> extractArticleSenses(
       ),
     );
   }
-  if (senses.isNotEmpty) return senses;
+  if (senses.isNotEmpty) {
+    return _expandLatinWordNetSenses(senses, edition: edition, extractCitations: extractCitations);
+  }
 
   // 2. Explicit `lexical` annotation (LexicalEntryRecord JSON).
   for (final a in anns) {
@@ -1560,7 +1772,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
           ),
         );
       }
-      if (senses.isNotEmpty) return senses;
+      if (senses.isNotEmpty) {
+        return _expandLatinWordNetSenses(
+          senses,
+          edition: edition,
+          extractCitations: extractCitations,
+        );
+      }
     } on FormatException {
       // Malformed JSON must not hide fallbacks.
     }
@@ -1598,7 +1816,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
         ),
       );
     }
-    if (senses.isNotEmpty) return senses;
+    if (senses.isNotEmpty) {
+      return _expandLatinWordNetSenses(
+        senses,
+        edition: edition,
+        extractCitations: extractCitations,
+      );
+    }
   }
 
   // 4. Fallback for older Abbott-Smith packs using the `sensePath` layer.
@@ -1626,7 +1850,13 @@ List<HistoricalDictionarySense> extractArticleSenses(
         ),
       );
     }
-    if (senses.isNotEmpty) return senses;
+    if (senses.isNotEmpty) {
+      return _expandLatinWordNetSenses(
+        senses,
+        edition: edition,
+        extractCitations: extractCitations,
+      );
+    }
   }
 
   // 5. Fallback for legacy TEI packs that marked definition lines via `teiSense`.
@@ -1653,7 +1883,7 @@ List<HistoricalDictionarySense> extractArticleSenses(
       );
     }
   }
-  return senses;
+  return _expandLatinWordNetSenses(senses, edition: edition, extractCitations: extractCitations);
 }
 
 /// One matched headword/lemma entry from [searchLexiconLemmas], preserving
@@ -1818,7 +2048,7 @@ LexiconLemmaSearchPage searchLexiconLemmas(
     }
     if (rank == null) continue;
 
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     final senses = extractArticleSenses(
       dictionary,
       p,
@@ -2049,7 +2279,7 @@ LexiconSenseSearchPage searchLexiconSenses(
 
     anns ??= dictionary.annotationsOf(p).toList(growable: false);
     final headAnn = anns.where((a) => a.type == 'head').firstOrNull;
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     var senses = extractArticleSenses(
       dictionary,
       p,
@@ -2082,6 +2312,10 @@ LexiconSenseSearchPage searchLexiconSenses(
     final root = (rootLayer?.value(start) ?? '').trim();
 
     for (final s in senses) {
+      final sensePos = latinSynsetPos(s.definition);
+      if (wantPos.isNotEmpty && sensePos != null && !matchesLexiconPos(sensePos, wantPos)) {
+        continue;
+      }
       final glossLower = s.gloss.toLowerCase();
       final defLower = s.definition.toLowerCase();
       final domainLower = s.domain.toLowerCase();
@@ -2123,7 +2357,7 @@ LexiconSenseSearchPage searchLexiconSenses(
           lemma: lemma,
           language: lang,
           articleLabel: articleLabel,
-          partOfSpeech: entryPos,
+          partOfSpeech: sensePos != null ? normalizeLexiconPos(sensePos) : entryPos,
           root: root,
           reviewStatus: reviewStatus,
           sense: s,

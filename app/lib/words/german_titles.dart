@@ -3,6 +3,9 @@ import 'package:folio_core/folio_core.dart' show storeBuild;
 /// Titles and editions of the works in the catalogue, in German. They are looked
 /// up as a whole, so that the titles of other texts stay as they are.
 const germanTitles = {
+  "Hebrew WordNet": "Hebräisches WordNet",
+  "Modern Hebrew definitions and synonyms from Open Multilingual WordNet":
+      "Neuhebräische Definitionen und Synonyme aus Open Multilingual WordNet",
   if (!storeBuild) ...{
     'فصول أبقراط · Aphorisms (Arabic excerpts, 1883)':
         'فصول أبقراط · Aphorismen (arabische Auszüge, 1883)',
@@ -27,6 +30,9 @@ const germanTitles = {
         'عهد أبقراط · Hippokratischer Eid (Arabisch, 1882)',
   },
   'Führer der Unschlüssigen': 'Führer der Unschlüssigen',
+  'Guide for the Perplexed': 'Führer der Unschlüssigen',
+  'دلالة الحائرين · Arabic-script machine draft from Munk':
+      'دلالة الحائرين · Arabische Schriftfassung nach Munk (maschineller Entwurf)',
   'Adolf Weiss, Leipzig 1923–24, three books': 'Adolf Weiss, Leipzig 1923–24, drei Bücher',
   'Redhouse Turkish and English Lexicon (OCR, needs review)':
       'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
@@ -809,4 +815,9 @@ const germanTitles = {
   'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)':
       'Vullers Lexicon Persico-Latinum · Bd. II (ر–ي, 1864, MDZ Spalten-OCR, ungeprüft)',
   'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries': 'Bonn 1864 (Bd. II ر–ي, 1.566 S., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat Spalten-OCR, 43.310 Kandidateneinträge',
+  'Pape Handwörterbuch der griechischen Sprache · 2 vols. Α–Ω (1864, column OCR, needs review)':
+      'Pape Handwörterbuch der griechischen Sprache · 2 Bde. Α–Ω (1864, Spalten-OCR, ungeprüft)',
+  'Braunschweig 1864 (Vols. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu column OCR, 57,428 candidate entries': 'Braunschweig 1864 (Bd. I–II Α–Ω, grc→de) · UB Marburg PDM 1.0 grc+frk+deu Spalten-OCR, 57.428 Kandidateneinträge',
+  'Bretschneider Lexicon Manuale Graeco–Latinum in libros Novi Testamenti · 1840 (column OCR, needs review)': 'Bretschneider Lexicon Manuale Graeco-Latinum in libros Novi Testamenti · 1840 (Spalten-OCR, ungeprüft)',
+  'Leipzig 1840 (complete A–Ω, grc→la) · IA Public Domain grc+lat column OCR, 3,364 candidate entries': 'Leipzig 1840 (vollständig A–Ω, grc→la) · IA Gemeinfrei grc+lat Spalten-OCR, 3.364 Kandidateneinträge',
 };

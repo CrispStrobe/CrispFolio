@@ -179,7 +179,10 @@ void main() {
       isNot(contains(startsWith('ubs-hebrew'))),
     );
     expect(ids(_info('grc'), AidKind.dictionary, ['fr', 'en']).first, 'ubs-greek-fr');
-    expect(ids(_info('grc'), AidKind.dictionary), contains('strongs-greek'));
+    expect(
+      ids(_info('grc'), AidKind.dictionary),
+      containsAll(['strongs-greek', 'pape-1864-ocr', 'bretschneider-1840-ocr']),
+    );
     expect(ids(_info('grc'), AidKind.dictionary), isNot(contains('ubs-greek-fr')));
     // The Bible needs fewer words than Homer.
     expect(ids(_info('grc'), AidKind.dictionary).take(3), [

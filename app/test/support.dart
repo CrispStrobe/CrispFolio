@@ -51,6 +51,7 @@ Future<Shelf> shelfWith(
   bool forStore = storeBuild,
   Storage? storage,
   SecretStore? secrets,
+  Linker? linker,
   Future<LatinToArabic> Function()? arabicReader,
 }) async {
   final shelf = Shelf(
@@ -73,12 +74,14 @@ Future<Shelf> shelfWith(
         warnings: const <String, int>{},
       );
     },
-    linker: (job, onProgress, {cancel}) async {
-      cancel?.throwIfCancelled();
-      final links = startLinking(job)..run().forEach(onProgress);
-      cancel?.throwIfCancelled();
-      return links.pack;
-    },
+    linker:
+        linker ??
+        (job, onProgress, {cancel}) async {
+          cancel?.throwIfCancelled();
+          final links = startLinking(job)..run().forEach(onProgress);
+          cancel?.throwIfCancelled();
+          return links.pack;
+        },
   );
   await shelf.load();
   for (final t in texts) {

@@ -1,5 +1,41 @@
 part of '../catalogue.dart';
 
+// The notice must accompany every copy, including converted articles.
+const _hebrewWordNetNotice = '''Copyright: 2007 Noam Ordan and Shuly Wintner.
+
+Hebrew Wordnet
+
+This software and database is being provided to you, the LICENSEE, by
+the University of Haifa under the following license.  By obtaining,
+using and/or copying this software and database, you agree that you
+have read, understood, and will comply with these terms and
+conditions:
+
+ Permission to use, copy, modify and distribute this software and
+ database and its documentation for any purpose and without fee or
+ royalty is hereby granted, provided that you agree to comply with
+ the following copyright notice and statements, including the
+ disclaimer, and that the same appear on ALL copies of the software,
+ database and documentation, including modifications that you make
+ for internal use or for distribution.
+
+Hebrew WordNet Copyright 2007 by Noam Ordan and Shuly Wintner.  All rights
+reserved.
+
+THIS SOFTWARE AND DATABASE IS PROVIDED "AS IS" AND the University of
+Haifa MAKES NO REPRESENTATIONS OR WARRANTIES, EXPRESS OR IMPLIED.  BY
+WAY OF EXAMPLE, BUT NOT LIMITATION, the University of Haifa MAKES NO
+REPRESENTATIONS OR WARRANTIES OF MERCHANTABILITY OR FITNESS FOR ANY
+PARTICULAR PURPOSE OR THAT THE USE OF THE LICENSED SOFTWARE, DATABASE
+OR DOCUMENTATION WILL NOT INFRINGE ANY THIRD PARTY PATENTS,
+COPYRIGHTS, TRADEMARKS OR OTHER RIGHTS.
+
+The name of the University of Haifa may not be used in advertising or
+publicity pertaining to distribution of the software and/or database.
+Title to copyright in this software, database and any associated
+documentation shall at all times remain with University of Haifa and
+LICENSEE agrees to preserve same.''';
+
 const _wiktionaryPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/6bfb7f25d7852e341220b57376fa36ffdf01be46/packs';
 
@@ -150,6 +186,26 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _bibleDictionary('schaff', 'Schaff’s Dictionary of the Bible', 'SCH', 4725, 5.9),
   _naveTopics,
   _abbottSmith,
+  CatalogueEntry(
+    1,
+    () => PackInfo(
+      id: 'hebrew-wordnet',
+      title: 'Hebrew WordNet',
+      edition: 'Modern Hebrew definitions and synonyms from Open Multilingual WordNet',
+      language: 'he',
+      licence: Licence.parse('LicenseRef-Hebrew-WordNet'),
+      attribution: _hebrewWordNetNotice,
+      source:
+          'https://github.com/omwn/omw-data/tree/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb',
+      references: 'lexicon',
+    ),
+    (info, fetch) async => importHebrewWordNet(
+      await fetch(
+        raw('omwn/omw-data/406bf83b3c507a3d1f26e88252d5d66893fd36bf/wns/heb/wn-data-heb.tab'),
+      ),
+      info,
+    ),
+  ),
   _hebrewStrong,
   _jastrow,
   _fuerstEn,
@@ -300,6 +356,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _handbooks('ubs-things-hebrew', 'hbo', 'Hebrew'),
   _wiktionary(10, 'wikt-grc', 'grc', 'Ancient Greek', madeAt: _wiktionaryPacks),
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true, madeAt: _wiktionaryPacks),
+  _pape1864Ocr,
+  _bretschneider1840Ocr,
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
   _wiktionary(5, 'wikt-la-de', 'la', 'Latin', german: true, madeAt: _wiktionaryPacks),
   _freeDictLatDeu,
@@ -618,7 +676,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German', madeAt: _wiktionaryPacks),
   _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
   CatalogueEntry.made(
-    16,
+    25,
     () => PackInfo(
       id: 'odenet',
       title: 'OdeNet, Offenes Deutsches Wordnet',
@@ -632,10 +690,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       references: 'lexicon',
       notes: const ['Many definitions were translated by a machine.'],
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'b64602467cf8a53368461570fcfcf2fa0ab0347d2e17c5435af57c93fe3bf9b9',
   ),
   _wahrmund1870Ocr,
   CatalogueEntry.made(
-    19,
+    33,
     () => PackInfo(
       id: 'oewn',
       title: 'Open English WordNet',
@@ -649,6 +709,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       source: 'https://en-word.net',
       references: 'lexicon',
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'd11996d751792b650cac2434d46f6fb022cb2bda978c05a9805f30a0f95ce802',
   ),
   for (final (language, dictionary, notes) in const [
     ('en', 26, null),

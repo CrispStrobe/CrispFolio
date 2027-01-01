@@ -419,4 +419,243 @@ void main() {
     expect(report.meanSpanIou, 0.5);
     expect(report.spanOverlapScored, 2);
   });
+
+  test(
+    'STUDY-12: shifted hit with unchanged total and reversed keyness sign with unchanged row count both fail with disputed values',
+    () {
+      const goldLa = '''
+# sent_id = s1
+1\tVera\tverus\tADJ\t_\tCase=Nom|Number=Sing\t2\tamod\t_\t_
+2\tsapientia\tsapientia\tNOUN\t_\tCase=Nom|Number=Sing\t4\tnsubj\t_\t_
+3\tlucem\tlux\tNOUN\t_\tCase=Acc|Number=Sing\t4\tobj\t_\t_
+4\tpraebet\tpraebeo\tVERB\t_\tTense=Pres\t0\troot\t_\tSpaceAfter=No
+5\t.\t.\tPUNCT\t_\t_\t4\tpunct\t_\t_
+''';
+      const predLa = '''
+# sent_id = s1
+1\tVera\tverus\tADJ\t_\tCase=Nom|Number=Sing\t2\tamod\t_\t_
+2\tsapientia\tsapientia\tNOUN\t_\tCase=Nom|Number=Sing\t4\tnsubj\t_\t_
+3\tlucem\tlucem\tPROPN\t_\tCase=Acc|Number=Sing\t4\tobl\t_\t_
+4\tpraebet\tpraebeo\tVERB\t_\tTense=Pres\t0\troot\t_\tSpaceAfter=No
+5\t.\t.\tPUNCT\t_\t_\t4\tpunct\t_\t_
+''';
+      const refLa = '''
+# sent_id = r1
+1\tSenatus\tsenatus\tNOUN\t_\tCase=Nom|Number=Sing\t3\tnsubj\t_\t_
+2\tlegem\tlex\tNOUN\t_\tCase=Acc|Number=Sing\t3\tobj\t_\t_
+3\tsanxit\tsancio\tVERB\t_\tTense=Past\t0\troot\t_\tSpaceAfter=No
+4\t.\t.\tPUNCT\t_\t_\t3\tpunct\t_\t_
+''';
+      Pack build(String id, String raw) => Pack.open(
+        parseConllu(
+          raw,
+          PackInfo(
+            id: id,
+            title: id,
+            language: 'la',
+            licence: Licence.parse('CC0-1.0'),
+            attribution: 'Test',
+            source: 'memory',
+          ),
+        ).build(),
+      );
+      final packs = {
+        'la.gold': build('la.gold', goldLa),
+        'la.pred': build('la.pred', predLa),
+        'la.ref': build('la.ref', refLa),
+      };
+
+      // Positive run with exact spans, keyness, collocation, DFM, and UD check.
+      final key = corpusKeyness(
+        Subcorpus.ofPacks('target', [packs['la.gold']!]),
+        Subcorpus.ofPacks('reference', [packs['la.ref']!]),
+        unit: FeatureUnit.lemma,
+        minTargetCount: 1,
+        minTotalCount: 1,
+        includeNegative: true,
+        limit: 1000,
+      );
+      final senatus = key.items.singleWhere((r) => r.term == 'senatus');
+      expect(senatus.logLikelihood, lessThan(0));
+
+      final baseManifest = <String, Object?>{
+        'schema_version': 1,
+        'suite_id': 'study12-unit',
+        'version': '1.0.0',
+        'evidence_kind': 'syntheticRegression',
+        'query_checks': [
+          {
+            'case_id': 'q_lux',
+            'pack_id': 'la.gold',
+            'query': '[lemma="lux"]',
+            'expected_hits': 1,
+            'expected_spans': [
+              {'ref': 's1', 'start': 2, 'end': 3},
+            ],
+          },
+        ],
+        'stat_checks': [
+          {
+            'case_id': 'k_rows',
+            'kind': 'keyness',
+            'metric': 'row_count',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'expected': key.items.length,
+            'abs_tolerance': 0,
+          },
+          {
+            'case_id': 'k_senatus_g2',
+            'kind': 'keyness',
+            'metric': 'signed_g2',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'term': 'senatus',
+            'expected': senatus.logLikelihood,
+            'abs_tolerance': 1e-6,
+          },
+          {
+            'case_id': 'k_senatus_lr',
+            'kind': 'keyness',
+            'metric': 'log_ratio',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'term': 'senatus',
+            'expected': senatus.logRatio,
+            'abs_tolerance': 1e-6,
+          },
+        ],
+        'ud_checks': [
+          {
+            'case_id': 'ud_upos',
+            'treebank': 'UD_Latin-Unit',
+            'language': 'la',
+            'predicted_pack_id': 'la.pred',
+            'gold_pack_id': 'la.gold',
+            'alignment': 'pretokenized',
+            'metric': 'upos',
+            'expected': 0.80,
+            'abs_tolerance': 1e-4,
+          },
+        ],
+      };
+
+      final passReport = runManifestStudyBenchmark(
+        parseStudyBenchmarkManifest(jsonEncode(baseManifest)),
+        packs,
+      );
+      expect(passReport.allPassed, isTrue, reason: passReport.failuresJson());
+      expect(passReport.udTreebanks, hasLength(1));
+      expect(passReport.toMarkdown(), contains('## Grammar Evaluation by Treebank'));
+      expect(passReport.toJson()['ud_treebanks'], isNotEmpty);
+
+      // The standalone UD evaluator must enforce the same evidence boundary.
+      // Legacy synthetic replay remains supported, but cannot be relabelled
+      // empirical without a complete v2 provenance manifest.
+      for (final schema in [1, 2]) {
+        final empirical = parseStudyBenchmarkManifest(
+          jsonEncode({
+            ...baseManifest,
+            'schema_version': schema,
+            'evidence_kind': 'realEvaluation',
+          }),
+        );
+        expect(
+          () => evaluateUdManifest(empirical, packs, validateV2: false),
+          throwsFormatException,
+        );
+      }
+
+      // Negative test 1: shifted span [1,2) with unchanged hit total (1 == 1) MUST FAIL.
+      final shifted = Map<String, Object?>.from(baseManifest)
+        ..['query_checks'] = [
+          {
+            'case_id': 'q_lux',
+            'pack_id': 'la.gold',
+            'query': '[lemma="lux"]',
+            'expected_hits': 1,
+            'expected_spans': [
+              {'ref': 's1', 'start': 1, 'end': 2},
+            ],
+          },
+        ];
+      final shiftReport = runManifestStudyBenchmark(
+        parseStudyBenchmarkManifest(jsonEncode(shifted)),
+        packs,
+      );
+      expect(shiftReport.allPassed, isFalse);
+      final countAssert = shiftReport.assertions.singleWhere((a) => a.caseId == 'q_lux');
+      expect(countAssert.passed, isTrue);
+      final spanFail = shiftReport.failures.single;
+      expect(spanFail.caseId, 'q_lux:spans');
+      expect(spanFail.metric, 'span_matches');
+      expect(spanFail.statusCode, 'failed_comparison');
+      expect(spanFail.note, contains('s1 [1,2)'));
+      expect(spanFail.note, contains('s1 [2,3)'));
+
+      // Negative test 2: reversed keyness sign with unchanged row count MUST FAIL.
+      final reversed = Map<String, Object?>.from(baseManifest)
+        ..['stat_checks'] = [
+          {
+            'case_id': 'k_rows',
+            'kind': 'keyness',
+            'metric': 'row_count',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'expected': key.items.length,
+            'abs_tolerance': 0,
+          },
+          {
+            'case_id': 'k_senatus_g2',
+            'kind': 'keyness',
+            'metric': 'signed_g2',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'term': 'senatus',
+            'expected': -senatus.logLikelihood,
+            'abs_tolerance': 1e-6,
+          },
+          {
+            'case_id': 'k_senatus_lr',
+            'kind': 'keyness',
+            'metric': 'log_ratio',
+            'target_pack_ids': ['la.gold'],
+            'reference_pack_ids': ['la.ref'],
+            'unit': 'lemma',
+            'term': 'senatus',
+            'expected': -senatus.logRatio,
+            'abs_tolerance': 1e-6,
+          },
+          {
+            'case_id': 'unsupported_stat',
+            'kind': 'mystery_stat',
+            'metric': 'x',
+            'pack_ids': ['la.gold'],
+            'expected': 0,
+          },
+        ];
+      final revReport = runManifestStudyBenchmark(
+        parseStudyBenchmarkManifest(jsonEncode(reversed)),
+        packs,
+      );
+      expect(revReport.allPassed, isFalse);
+      expect(revReport.assertions.singleWhere((a) => a.caseId == 'k_rows').passed, isTrue);
+      final g2Fail = revReport.failures.singleWhere((f) => f.caseId == 'k_senatus_g2');
+      expect(g2Fail.statusCode, 'failed_comparison');
+      expect(g2Fail.expected, greaterThan(0));
+      expect(g2Fail.observed, lessThan(0));
+      expect(g2Fail.note, contains('signed_g2='));
+      final lrFail = revReport.failures.singleWhere((f) => f.caseId == 'k_senatus_lr');
+      expect(lrFail.statusCode, 'failed_comparison');
+      expect(lrFail.expected, greaterThan(0));
+      expect(lrFail.observed, lessThan(0));
+      final unsupFail = revReport.failures.singleWhere((f) => f.caseId == 'unsupported_stat');
+      expect(unsupFail.statusCode, 'unsupported_operation');
+    },
+  );
 }

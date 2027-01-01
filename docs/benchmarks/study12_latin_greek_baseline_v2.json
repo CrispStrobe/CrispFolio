@@ -1,0 +1,1813 @@
+{
+  "schema_version": 2,
+  "suite_id": "study12-latin-greek-baseline",
+  "version": "2.0.1",
+  "evidence_kind": "syntheticRegression",
+  "seed": 42,
+  "pack_sha256": {
+    "study12.la.dev": "d1b6b3abd66ef6419cb333a938b07380470318d53ad483dc18c710d0be636dc3",
+    "study12.la.gold": "9661303a49d1fab18b75bd61e97844ff4967cb322998637fdab490abdc20ee2b",
+    "study12.la.pred": "fbea4c187f1d2f4bafca312a6083d6ec2e6b37c2406a72c19a5d89886b16890e",
+    "study12.la.ref": "209da1b4b0f2fc3806c51d44117acd4037a63de69685392d135ce3041cbf44f2",
+    "study12.grc.dev": "0cf39c511a4717124a096c196b8b785896902a6b89f197fc7cd028c01c9da171",
+    "study12.grc.gold": "d201b3782fb78e5d88acdd79b34be99b19eb04d2dc30b1ac436de1bc1b4b76c0",
+    "study12.grc.pred": "d2fcd64717d0d5f0583ba53aec26451ff45571098b34f33a4820d4dc95331190"
+  },
+  "model_sha256": {},
+  "licences": {
+    "study12.la.dev": "CC0-1.0",
+    "study12.la.gold": "CC0-1.0",
+    "study12.la.pred": "CC0-1.0",
+    "study12.la.ref": "CC0-1.0",
+    "study12.grc.dev": "CC0-1.0",
+    "study12.grc.gold": "CC0-1.0",
+    "study12.grc.pred": "CC0-1.0"
+  },
+  "preprocessing": [
+    "Constructed CC0 regression sentences and deliberately modified predictions, not historical held-out treebanks or external model inference; split labels exercise split-hygiene checks",
+    "Frozen CC0 CoNLL-U inputs parsed directly by parseConllu (Dart) and tool/verify_study12_baseline.py (Python 3 stdlib)",
+    "Query spans use pack-global half-open [start, end) token indices including punctuation",
+    "FeatureUnit.word excludes punctuation tokens via pack.layer(word) (quanteda remove_punct=TRUE, N=27); FeatureUnit.lemma retains CoNLL-U PUNCT lemmas via pack.layer(lemma~) (quanteda remove_punct=FALSE, N=33 target / N=29 reference)",
+    "Keyness uses full 2x2 uncorrected Dunning G2 (matching quanteda textstat_keyness measure=lr correction=none) and Hardie Log Ratio with 0.5 zero-cell smoothing",
+    "UD evaluation uses pretokenized alignment over identical basic token forms across constructed Latin and Ancient Greek fixtures"
+  ],
+  "thresholds": {
+    "reuse_min_tokens": 3,
+    "near_duplicate_jaccard": 0.7
+  },
+  "exclusions": [],
+  "split_records": [
+    {
+      "id": "study12.la.dev:la-dev-1",
+      "pack_id": "study12.la.dev",
+      "passage_ref": "la-dev-1",
+      "split": "dev",
+      "work_id": "work:study12-la-dev",
+      "author": "Chronicler of Verona Test",
+      "edition_id": "ed:study12-la-dev-v1",
+      "language": "la",
+      "period": "12c",
+      "genre": "chronicle",
+      "ocr_quality": "proofread",
+      "sample_text": "Consul exercitum duxit trans flumen."
+    },
+    {
+      "id": "study12.la.dev:la-dev-2",
+      "pack_id": "study12.la.dev",
+      "passage_ref": "la-dev-2",
+      "split": "dev",
+      "work_id": "work:study12-la-dev",
+      "author": "Chronicler of Verona Test",
+      "edition_id": "ed:study12-la-dev-v1",
+      "language": "la",
+      "period": "12c",
+      "genre": "chronicle",
+      "ocr_quality": "proofread",
+      "sample_text": "Milites castra celeriter muniverunt."
+    },
+    {
+      "id": "study12.la.dev:la-dev-3",
+      "pack_id": "study12.la.dev",
+      "passage_ref": "la-dev-3",
+      "split": "dev",
+      "work_id": "work:study12-la-dev",
+      "author": "Chronicler of Verona Test",
+      "edition_id": "ed:study12-la-dev-v1",
+      "language": "la",
+      "period": "12c",
+      "genre": "chronicle",
+      "ocr_quality": "proofread",
+      "sample_text": "Nuntius epistulam regi tradidit."
+    },
+    {
+      "id": "study12.la.gold:la-gold-1",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-1",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Vera sapientia lucem praebet."
+    },
+    {
+      "id": "study12.la.gold:la-gold-2",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-2",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "In tenebris lux fulget et sapientia manet."
+    },
+    {
+      "id": "study12.la.gold:la-gold-3",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-3",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Clarus magister sapientiam docuit."
+    },
+    {
+      "id": "study12.la.gold:la-gold-4",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-4",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Bono verbum scripsit discipulus."
+    },
+    {
+      "id": "study12.la.gold:la-gold-5",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-5",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Magna virtus in sapientia crescit."
+    },
+    {
+      "id": "study12.la.gold:la-gold-6",
+      "pack_id": "study12.la.gold",
+      "passage_ref": "la-gold-6",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-gold-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Senatus lucem laudavit."
+    },
+    {
+      "id": "study12.la.pred:la-gold-1",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-1",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Vera sapientia lucem praebet."
+    },
+    {
+      "id": "study12.la.pred:la-gold-2",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-2",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "In tenebris lux fulget et sapientia manet."
+    },
+    {
+      "id": "study12.la.pred:la-gold-3",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-3",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Clarus magister sapientiam docuit."
+    },
+    {
+      "id": "study12.la.pred:la-gold-4",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-4",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Bono verbum scripsit discipulus."
+    },
+    {
+      "id": "study12.la.pred:la-gold-5",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-5",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Magna virtus in sapientia crescit."
+    },
+    {
+      "id": "study12.la.pred:la-gold-6",
+      "pack_id": "study12.la.pred",
+      "passage_ref": "la-gold-6",
+      "split": "held_out",
+      "work_id": "work:study12-la-heldout",
+      "author": "Magister Bonaventura Test",
+      "edition_id": "ed:study12-la-pred-v1",
+      "language": "la",
+      "period": "13c",
+      "genre": "treatise",
+      "ocr_quality": "proofread",
+      "sample_text": "Senatus lucem laudavit."
+    },
+    {
+      "id": "study12.la.ref:la-ref-1",
+      "pack_id": "study12.la.ref",
+      "passage_ref": "la-ref-1",
+      "split": "held_out",
+      "work_id": "work:study12-la-ref",
+      "author": "Historicus Romanus Test",
+      "edition_id": "ed:study12-la-ref-v1",
+      "language": "la",
+      "period": "1c",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Senatus legem sanxit in urbe."
+    },
+    {
+      "id": "study12.la.ref:la-ref-2",
+      "pack_id": "study12.la.ref",
+      "passage_ref": "la-ref-2",
+      "split": "held_out",
+      "work_id": "work:study12-la-ref",
+      "author": "Historicus Romanus Test",
+      "edition_id": "ed:study12-la-ref-v1",
+      "language": "la",
+      "period": "1c",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Populus et senatus pacem servaverunt."
+    },
+    {
+      "id": "study12.la.ref:la-ref-3",
+      "pack_id": "study12.la.ref",
+      "passage_ref": "la-ref-3",
+      "split": "held_out",
+      "work_id": "work:study12-la-ref",
+      "author": "Historicus Romanus Test",
+      "edition_id": "ed:study12-la-ref-v1",
+      "language": "la",
+      "period": "1c",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "In foro senatus decrevit imperium."
+    },
+    {
+      "id": "study12.la.ref:la-ref-4",
+      "pack_id": "study12.la.ref",
+      "passage_ref": "la-ref-4",
+      "split": "held_out",
+      "work_id": "work:study12-la-ref",
+      "author": "Historicus Romanus Test",
+      "edition_id": "ed:study12-la-ref-v1",
+      "language": "la",
+      "period": "1c",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Urbs imperium tenet et legem custodit."
+    },
+    {
+      "id": "study12.la.ref:la-ref-5",
+      "pack_id": "study12.la.ref",
+      "passage_ref": "la-ref-5",
+      "split": "held_out",
+      "work_id": "work:study12-la-ref",
+      "author": "Historicus Romanus Test",
+      "edition_id": "ed:study12-la-ref-v1",
+      "language": "la",
+      "period": "1c",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Senatus sapientia regit."
+    },
+    {
+      "id": "study12.grc.dev:grc-dev-1",
+      "pack_id": "study12.grc.dev",
+      "passage_ref": "grc-dev-1",
+      "split": "dev",
+      "work_id": "work:study12-grc-dev",
+      "author": "Anonymus Atticus Test",
+      "edition_id": "ed:study12-grc-dev-v1",
+      "language": "grc",
+      "period": "5c-bce",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Ὁ στρατηγὸς πόλιν φυλάττει."
+    },
+    {
+      "id": "study12.grc.dev:grc-dev-2",
+      "pack_id": "study12.grc.dev",
+      "passage_ref": "grc-dev-2",
+      "split": "dev",
+      "work_id": "work:study12-grc-dev",
+      "author": "Anonymus Atticus Test",
+      "edition_id": "ed:study12-grc-dev-v1",
+      "language": "grc",
+      "period": "5c-bce",
+      "genre": "history",
+      "ocr_quality": "proofread",
+      "sample_text": "Ναῦς θάλατταν πλεῖ."
+    },
+    {
+      "id": "study12.grc.gold:grc-gold-1",
+      "pack_id": "study12.grc.gold",
+      "passage_ref": "grc-gold-1",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-gold-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ἡ σοφία λόγον τρέφει."
+    },
+    {
+      "id": "study12.grc.gold:grc-gold-2",
+      "pack_id": "study12.grc.gold",
+      "passage_ref": "grc-gold-2",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-gold-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ἀγαθὸς ἀνὴρ ἀλήθειαν ζητεῖ."
+    },
+    {
+      "id": "study12.grc.gold:grc-gold-3",
+      "pack_id": "study12.grc.gold",
+      "passage_ref": "grc-gold-3",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-gold-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ὁ λόγος ἐν ψυχῇ μένει."
+    },
+    {
+      "id": "study12.grc.gold:grc-gold-4",
+      "pack_id": "study12.grc.gold",
+      "passage_ref": "grc-gold-4",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-gold-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ψυχὴ σοφίαν φιλεῖ."
+    },
+    {
+      "id": "study12.grc.gold:grc-gold-5",
+      "pack_id": "study12.grc.gold",
+      "passage_ref": "grc-gold-5",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-gold-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Δίκαιος νόμος βίον κοσμεῖ."
+    },
+    {
+      "id": "study12.grc.pred:grc-gold-1",
+      "pack_id": "study12.grc.pred",
+      "passage_ref": "grc-gold-1",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-pred-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ἡ σοφία λόγον τρέφει."
+    },
+    {
+      "id": "study12.grc.pred:grc-gold-2",
+      "pack_id": "study12.grc.pred",
+      "passage_ref": "grc-gold-2",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-pred-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ἀγαθὸς ἀνὴρ ἀλήθειαν ζητεῖ."
+    },
+    {
+      "id": "study12.grc.pred:grc-gold-3",
+      "pack_id": "study12.grc.pred",
+      "passage_ref": "grc-gold-3",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-pred-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ὁ λόγος ἐν ψυχῇ μένει."
+    },
+    {
+      "id": "study12.grc.pred:grc-gold-4",
+      "pack_id": "study12.grc.pred",
+      "passage_ref": "grc-gold-4",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-pred-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Ψυχὴ σοφίαν φιλεῖ."
+    },
+    {
+      "id": "study12.grc.pred:grc-gold-5",
+      "pack_id": "study12.grc.pred",
+      "passage_ref": "grc-gold-5",
+      "split": "held_out",
+      "work_id": "work:study12-grc-heldout",
+      "author": "Philosophus Graecus Test",
+      "edition_id": "ed:study12-grc-pred-v1",
+      "language": "grc",
+      "period": "4c-bce",
+      "genre": "philosophy",
+      "ocr_quality": "proofread",
+      "sample_text": "Δίκαιος νόμος βίον κοσμεῖ."
+    }
+  ],
+  "query_checks": [
+    {
+      "case_id": "la_q_adj_noun_case_agree",
+      "pack_id": "study12.la.gold",
+      "query": "a:[pos=\"ADJ\"] b:[pos=\"NOUN\"] :: a.Case == b.Case within s",
+      "expected_hits": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "ref": "la-gold-3",
+          "start": 13,
+          "end": 15
+        },
+        {
+          "ref": "la-gold-5",
+          "start": 23,
+          "end": 25
+        }
+      ],
+      "reference_tool": "Python query reference (CQP-compatible expression)",
+      "stratum": "la",
+      "note": "Case-agreeing ADJ+NOUN within sentence; rejects Bono(Abl)+verbum(Acc)"
+    },
+    {
+      "case_id": "la_q_lemma_lux",
+      "pack_id": "study12.la.gold",
+      "query": "[lemma=\"lux\"]",
+      "expected_hits": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-1",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "ref": "la-gold-2",
+          "start": 7,
+          "end": 8
+        },
+        {
+          "ref": "la-gold-6",
+          "start": 30,
+          "end": 31
+        }
+      ],
+      "reference_tool": "Python query reference (CQP-compatible expression)",
+      "stratum": "la",
+      "note": "Inflected forms lucem/lux across held-out Latin sentences"
+    },
+    {
+      "case_id": "la_q_past_verbs",
+      "pack_id": "study12.la.gold",
+      "query": "[pos=\"VERB\" & morph=/Tense=Past/]",
+      "expected_hits": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-3",
+          "start": 16,
+          "end": 17
+        },
+        {
+          "ref": "la-gold-4",
+          "start": 20,
+          "end": 21
+        },
+        {
+          "ref": "la-gold-6",
+          "start": 31,
+          "end": 32
+        }
+      ],
+      "reference_tool": "Python query reference (CQP-compatible expression)",
+      "stratum": "la",
+      "note": "Past-tense finite verbs docuit, scripsit, laudavit"
+    },
+    {
+      "case_id": "la_q_zero_elephantus",
+      "pack_id": "study12.la.gold",
+      "query": "[lemma=\"elephantus\"]",
+      "expected_hits": 0,
+      "reference_tool": "Python query reference (CQP-compatible expression)",
+      "stratum": "la",
+      "note": "Legitimate zero-hit negative query"
+    },
+    {
+      "case_id": "grc_q_adj_noun",
+      "pack_id": "study12.grc.gold",
+      "query": "[pos=\"ADJ\"] [pos=\"NOUN\"]",
+      "expected_hits": 2,
+      "expected_spans": [
+        {
+          "ref": "grc-gold-2",
+          "start": 5,
+          "end": 7
+        },
+        {
+          "ref": "grc-gold-5",
+          "start": 20,
+          "end": 22
+        }
+      ],
+      "reference_tool": "Python query reference (CQP-compatible expression)",
+      "stratum": "grc",
+      "note": "Polytonic Ancient Greek ADJ+NOUN spans"
+    }
+  ],
+  "reuse_cases": [],
+  "stat_checks": [
+    {
+      "case_id": "la_freq_lemma_total_tokens",
+      "kind": "frequency",
+      "metric": "total_tokens",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "unit": "lemma",
+      "expected": 33.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la",
+      "note": "Non-punctuation lexical denominator N"
+    },
+    {
+      "case_id": "la_freq_word_total_tokens",
+      "kind": "frequency",
+      "metric": "total_tokens",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "unit": "word",
+      "expected": 27.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_freq_lemma_sapientia",
+      "kind": "frequency",
+      "metric": "term_count",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "unit": "lemma",
+      "term": "sapientia",
+      "expected": 4.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_freq_lemma_types",
+      "kind": "frequency",
+      "metric": "type_count",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "unit": "lemma",
+      "expected": 22.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_colloc_sapientia_node_freq",
+      "kind": "collocation",
+      "metric": "node_freq",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "query": "lemma:sapientia",
+      "term": "lux",
+      "unit": "lemma",
+      "window": 2,
+      "expected": 4.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python collocation reference (LogDice formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_colloc_sapientia_lux_cooc",
+      "kind": "collocation",
+      "metric": "cooccurrence",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "query": "lemma:sapientia",
+      "term": "lux",
+      "unit": "lemma",
+      "window": 2,
+      "expected": 1.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python collocation reference (LogDice formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_colloc_sapientia_lux_fy",
+      "kind": "collocation",
+      "metric": "collocate_freq",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "query": "lemma:sapientia",
+      "term": "lux",
+      "unit": "lemma",
+      "window": 2,
+      "expected": 3.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python collocation reference (LogDice formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_colloc_sapientia_lux_logdice",
+      "kind": "collocation",
+      "metric": "log_dice",
+      "pack_ids": [
+        "study12.la.gold"
+      ],
+      "query": "lemma:sapientia",
+      "term": "lux",
+      "unit": "lemma",
+      "window": 2,
+      "expected": 12.192645077942396,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python collocation reference (LogDice formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_keyness_target_tokens",
+      "kind": "keyness",
+      "metric": "target_tokens",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "expected": 33.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_keyness_reference_tokens",
+      "kind": "keyness",
+      "metric": "reference_tokens",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "expected": 29.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_keyness_row_count",
+      "kind": "keyness",
+      "metric": "row_count",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "expected": 34.0,
+      "abs_tolerance": 0.0,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_keyness_sapientia_g2",
+      "kind": "keyness",
+      "metric": "signed_g2",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "term": "sapientia",
+      "expected": 1.6867484900944798,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la",
+      "note": "Positive signed 2x2 G2 (4/27 vs 1/24)"
+    },
+    {
+      "case_id": "la_keyness_sapientia_log_ratio",
+      "kind": "keyness",
+      "metric": "log_ratio",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "term": "sapientia",
+      "expected": 1.8135868757691187,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python Hardie Log Ratio reference",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_keyness_senatus_g2",
+      "kind": "keyness",
+      "metric": "signed_g2",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "term": "senatus",
+      "expected": -2.531026803660108,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la",
+      "note": "Negative signed 2x2 G2 (1/27 vs 4/24)"
+    },
+    {
+      "case_id": "la_keyness_senatus_log_ratio",
+      "kind": "keyness",
+      "metric": "log_ratio",
+      "target_pack_ids": [
+        "study12.la.gold"
+      ],
+      "reference_pack_ids": [
+        "study12.la.ref"
+      ],
+      "unit": "lemma",
+      "term": "senatus",
+      "expected": -2.1864131242308815,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python Hardie Log Ratio reference",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_dfm_gold_sapientia_raw",
+      "kind": "dfm_cell",
+      "metric": "cell_value",
+      "pack_ids": [
+        "study12.la.gold",
+        "study12.la.ref"
+      ],
+      "pack_id": "study12.la.gold",
+      "unit": "lemma",
+      "term": "sapientia",
+      "weighting": "raw",
+      "expected": 4.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_dfm_gold_sapientia_per10k",
+      "kind": "dfm_cell",
+      "metric": "cell_value",
+      "pack_ids": [
+        "study12.la.gold",
+        "study12.la.ref"
+      ],
+      "pack_id": "study12.la.gold",
+      "unit": "lemma",
+      "term": "sapientia",
+      "weighting": "per10k",
+      "expected": 1212.1212121212122,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_dfm_gold_lux_tfidf",
+      "kind": "dfm_cell",
+      "metric": "cell_value",
+      "pack_ids": [
+        "study12.la.gold",
+        "study12.la.ref"
+      ],
+      "pack_id": "study12.la.gold",
+      "unit": "lemma",
+      "term": "lux",
+      "weighting": "tfidf",
+      "expected": 0.1277695552825604,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_dfm_ref_senatus_raw",
+      "kind": "dfm_cell",
+      "metric": "cell_value",
+      "pack_ids": [
+        "study12.la.gold",
+        "study12.la.ref"
+      ],
+      "pack_id": "study12.la.ref",
+      "unit": "lemma",
+      "term": "senatus",
+      "weighting": "raw",
+      "expected": 4.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python statistical reference (quanteda-style formula)",
+      "stratum": "la"
+    }
+  ],
+  "ud_checks": [
+    {
+      "case_id": "la_ud_token_alignment_f1",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "token_alignment_f1",
+      "expected": 1.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_sentence_alignment_f1",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "sentence_alignment_f1",
+      "expected": 1.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_upos",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "upos",
+      "expected": 0.9393939393939394,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_lemma",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "lemma",
+      "expected": 0.9393939393939394,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_morph_f1",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "morph_f1",
+      "expected": 0.9736842105263158,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_uas",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "uas",
+      "expected": 0.9696969696969697,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "la_ud_las",
+      "treebank": "UD_Latin-Study12",
+      "language": "la",
+      "predicted_pack_id": "study12.la.pred",
+      "gold_pack_id": "study12.la.gold",
+      "alignment": "pretokenized",
+      "metric": "las",
+      "expected": 0.9090909090909091,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "la"
+    },
+    {
+      "case_id": "grc_ud_token_alignment_f1",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "token_alignment_f1",
+      "expected": 1.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_sentence_alignment_f1",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "sentence_alignment_f1",
+      "expected": 1.0,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_upos",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "upos",
+      "expected": 0.96,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_lemma",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "lemma",
+      "expected": 0.96,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_morph_f1",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "morph_f1",
+      "expected": 0.9811320754716981,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_uas",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "uas",
+      "expected": 0.96,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    },
+    {
+      "case_id": "grc_ud_las",
+      "treebank": "UD_Ancient_Greek-Study12",
+      "language": "grc",
+      "predicted_pack_id": "study12.grc.pred",
+      "gold_pack_id": "study12.grc.gold",
+      "alignment": "pretokenized",
+      "metric": "las",
+      "expected": 0.92,
+      "abs_tolerance": 0.000001,
+      "reference_tool": "Python UD reference (CoNLL-2018-compatible metrics)",
+      "stratum": "grc"
+    }
+  ],
+  "case_splits": {
+    "la_q_adj_noun_case_agree": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_q_lemma_lux": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_q_past_verbs": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_q_zero_elephantus": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "grc_q_adj_noun": [
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "la_freq_lemma_total_tokens": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_freq_word_total_tokens": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_freq_lemma_sapientia": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_freq_lemma_types": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_colloc_sapientia_node_freq": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_colloc_sapientia_lux_cooc": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_colloc_sapientia_lux_fy": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_colloc_sapientia_lux_logdice": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_keyness_target_tokens": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_reference_tokens": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_row_count": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_sapientia_g2": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_sapientia_log_ratio": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_senatus_g2": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_keyness_senatus_log_ratio": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_dfm_gold_sapientia_raw": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_dfm_gold_sapientia_per10k": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_dfm_gold_lux_tfidf": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_dfm_ref_senatus_raw": [
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6",
+      "study12.la.ref:la-ref-1",
+      "study12.la.ref:la-ref-2",
+      "study12.la.ref:la-ref-3",
+      "study12.la.ref:la-ref-4",
+      "study12.la.ref:la-ref-5"
+    ],
+    "la_ud_token_alignment_f1": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_sentence_alignment_f1": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_upos": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_lemma": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_morph_f1": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_uas": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "la_ud_las": [
+      "study12.la.pred:la-gold-1",
+      "study12.la.pred:la-gold-2",
+      "study12.la.pred:la-gold-3",
+      "study12.la.pred:la-gold-4",
+      "study12.la.pred:la-gold-5",
+      "study12.la.pred:la-gold-6",
+      "study12.la.gold:la-gold-1",
+      "study12.la.gold:la-gold-2",
+      "study12.la.gold:la-gold-3",
+      "study12.la.gold:la-gold-4",
+      "study12.la.gold:la-gold-5",
+      "study12.la.gold:la-gold-6"
+    ],
+    "grc_ud_token_alignment_f1": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_sentence_alignment_f1": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_upos": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_lemma": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_morph_f1": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_uas": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ],
+    "grc_ud_las": [
+      "study12.grc.pred:grc-gold-1",
+      "study12.grc.pred:grc-gold-2",
+      "study12.grc.pred:grc-gold-3",
+      "study12.grc.pred:grc-gold-4",
+      "study12.grc.pred:grc-gold-5",
+      "study12.grc.gold:grc-gold-1",
+      "study12.grc.gold:grc-gold-2",
+      "study12.grc.gold:grc-gold-3",
+      "study12.grc.gold:grc-gold-4",
+      "study12.grc.gold:grc-gold-5"
+    ]
+  },
+  "reference_outputs": {
+    "la_q_adj_noun_case_agree": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-1",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "ref": "la-gold-3",
+          "start": 13,
+          "end": 15
+        },
+        {
+          "ref": "la-gold-5",
+          "start": 23,
+          "end": 25
+        }
+      ]
+    },
+    "la_q_lemma_lux": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-1",
+          "start": 2,
+          "end": 3
+        },
+        {
+          "ref": "la-gold-2",
+          "start": 7,
+          "end": 8
+        },
+        {
+          "ref": "la-gold-6",
+          "start": 30,
+          "end": 31
+        }
+      ]
+    },
+    "la_q_past_verbs": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 3,
+      "expected_spans": [
+        {
+          "ref": "la-gold-3",
+          "start": 16,
+          "end": 17
+        },
+        {
+          "ref": "la-gold-4",
+          "start": 20,
+          "end": 21
+        },
+        {
+          "ref": "la-gold-6",
+          "start": 31,
+          "end": 32
+        }
+      ]
+    },
+    "la_q_zero_elephantus": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0
+    },
+    "grc_q_adj_noun": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 2,
+      "expected_spans": [
+        {
+          "ref": "grc-gold-2",
+          "start": 5,
+          "end": 7
+        },
+        {
+          "ref": "grc-gold-5",
+          "start": 20,
+          "end": 22
+        }
+      ]
+    },
+    "la_freq_lemma_total_tokens": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 33.0
+    },
+    "la_freq_word_total_tokens": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 27.0
+    },
+    "la_freq_lemma_sapientia": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 4.0
+    },
+    "la_freq_lemma_types": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 22.0
+    },
+    "la_colloc_sapientia_node_freq": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 4.0
+    },
+    "la_colloc_sapientia_lux_cooc": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 1.0
+    },
+    "la_colloc_sapientia_lux_fy": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 3.0
+    },
+    "la_colloc_sapientia_lux_logdice": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 12.192645077942396
+    },
+    "la_keyness_target_tokens": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 33.0
+    },
+    "la_keyness_reference_tokens": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 29.0
+    },
+    "la_keyness_row_count": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 34.0
+    },
+    "la_keyness_sapientia_g2": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 1.6867484900944798
+    },
+    "la_keyness_sapientia_log_ratio": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 1.8135868757691187
+    },
+    "la_keyness_senatus_g2": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": -2.531026803660108
+    },
+    "la_keyness_senatus_log_ratio": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": -2.1864131242308815
+    },
+    "la_dfm_gold_sapientia_raw": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 4.0
+    },
+    "la_dfm_gold_sapientia_per10k": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 1212.1212121212122
+    },
+    "la_dfm_gold_lux_tfidf": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 0.1277695552825604
+    },
+    "la_dfm_ref_senatus_raw": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675,study12.la.ref=db56d70a5c2b63f08a51e4ff46bab2ce5fb824c6a3ca90c9ec8d3adf7c86d0cb",
+      "expected": 4.0
+    },
+    "la_ud_token_alignment_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 1.0
+    },
+    "la_ud_sentence_alignment_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 1.0
+    },
+    "la_ud_upos": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0.9393939393939394
+    },
+    "la_ud_lemma": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0.9393939393939394
+    },
+    "la_ud_morph_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0.9736842105263158
+    },
+    "la_ud_uas": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0.9696969696969697
+    },
+    "la_ud_las": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.la.pred=733d4ddb2f24334ca24d919216a5c43b3e76d72fbb64b37d5558d338914116de,study12.la.gold=3b913b60360803d6054b5ec90e234d498509b721e35755102ce9ebb47f380675",
+      "expected": 0.9090909090909091
+    },
+    "grc_ud_token_alignment_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 1.0
+    },
+    "grc_ud_sentence_alignment_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 1.0
+    },
+    "grc_ud_upos": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 0.96
+    },
+    "grc_ud_lemma": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 0.96
+    },
+    "grc_ud_morph_f1": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 0.9811320754716981
+    },
+    "grc_ud_uas": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 0.96
+    },
+    "grc_ud_las": {
+      "tool": "tool/verify_study12_baseline.py",
+      "version": "1.0.0",
+      "receipt": "conllu_sha256:study12.grc.pred=b28e035adc0be654a6d09abdd1f9c16ca90ec08373aa2021e5a90d82630ba523,study12.grc.gold=8df55fe275854fa1a48c5b71da47fa0138beb2465695a948f34d76182d17d2b7",
+      "expected": 0.92
+    }
+  }
+}

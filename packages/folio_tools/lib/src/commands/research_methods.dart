@@ -83,6 +83,12 @@ String researchMethods(Json result) {
     final name = step['id'] as String;
     final rows = _list(tables, name);
     lines.addAll(['', '$name · ${rows.length} rows returned', jsonEncode(step)]);
+    if (step['exclude_terms'] case final List<Object?> exclusions when exclusions.isNotEmpty) {
+      lines.add('Lexical candidate exclusions: ${exclusions.join(', ')}.');
+      lines.add('Original counts, denominators and token positions are unchanged.');
+      if (step['op'] == 'ngrams')
+        lines.add('Only bundles made entirely of excluded words are hidden.');
+    }
     switch (step['op']) {
       case 'coverage':
         lines.add('Field presence measures coverage. It does not measure annotation accuracy.');
@@ -125,6 +131,14 @@ String researchMethods(Json result) {
           }
           lines.add('$field · ${jsonEncode(counts)}');
         }
+      case 'graph_search':
+        lines.add(
+          'Structural GraphQuery matches across native or projected corpus graphs (including attached overlays).',
+        );
+      case 'graph_aggregate':
+        lines.add(
+          'Exact in-engine frequency counts or 2D cross-tabulations over structural GraphQuery matches.',
+        );
     }
   }
   final unmatched = result['unmatched_reviews'] as List<Object?>;

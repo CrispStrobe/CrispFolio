@@ -587,10 +587,7 @@ class _ReaderState extends State<_Reader> {
         )
         .firstOrNull;
     if (incompatible != null) {
-      if (_info.references != 'bible' &&
-          existing < 0 &&
-          !standTogether(_pack, next) &&
-          !id.endsWith('-as-${_info.id}')) {
+      if (_info.references != 'bible' && existing < 0) {
         await _offerMatching(next.info, column: column);
       } else {
         shelf.notices.say(
@@ -780,30 +777,52 @@ class _ReaderState extends State<_Reader> {
     );
   }
 
+  (Pack, Pack) _independentPair(Pack other, String? column) {
+    final beside = _controller!.beside;
+    return column == _info.id && beside != null ? (other, beside) : (_pack, other);
+  }
+
+  Future<void> _openIndependent(
+    Pack other, {
+    String? column,
+    ({MeaningSearchModel? model})? matching,
+  }) async {
+    if (!mounted || other.passageCount == 0) return;
+    final here = _controller!.current.value;
+    final (source, target) = _independentPair(other, column);
+    int position(Pack pack) {
+      if (identical(pack, _pack)) return here;
+      final linked = partBeside(_pack, here, pack).firstOrNull;
+      if (linked != null) return pack.passageOf(linked.from);
+      final saved = _shelf!.places[pack.info.id];
+      return saved == null ? 0 : pack.find(saved).firstOrNull ?? 0;
+    }
+
+    await openReader(
+      context,
+      source.info.id,
+      compared: [target.info.id],
+      ref: source.refs[position(source)],
+      parallelRef: target.refs[position(target)],
+      parallelMatch: matching,
+    );
+  }
+
   /// Two editions of one work can be divided in different ways.
   Future<void> _offerMatching(PackInfo other, {String? column}) async {
-    Future<void> show(String id) => column == null ? _showBeside(id) : _chooseColumn(column, id);
-    final shelf = _shelf!, id = matchedId(_info.id, other.id);
-    if (shelf.has(id)) return show(id);
-    final candidate = await shelf.openTransient(other.id);
+    final shelf = _shelf!;
+    final candidate = await shelf.open(other.id);
+    if (!mounted) return;
+    final (source, target) = _independentPair(candidate, column);
     final choices = [
       for (final m in meaningModels)
-        if (shelf.canHold(m) &&
-            m.fits(_info.language) &&
-            m.fits(other.language) &&
-            !dividedAlike(_pack, candidate))
-          m,
+        if (shelf.canHold(m) && m.fits(source.info.language) && m.fits(target.info.language)) m,
     ]..sort((a, b) => a.megabytes.compareTo(b.megabytes));
-    final installed = alignmentModel(
-      shelf.installedModels,
-      _pack,
-      candidate,
-      fast: shelf.linksFast,
-    );
+    final installed = alignmentModel(shelf.installedModels, source, target, fast: shelf.linksFast);
     var selected = installed ?? choices.firstOrNull;
     if (!mounted) return;
     var withModel = installed != null;
-    final match = await showDialog<bool>(
+    final match = await showDialog<String>(
       context: context,
       builder: (context) => AlertDialog(
         title: Text(tr('{0} is divided differently', [other.shownTitle])),
@@ -817,7 +836,7 @@ class _ReaderState extends State<_Reader> {
                   'Its passages do not correspond to those of {0}. If one is a translation of the '
                   'other, the app can match the sentences and link the words. This takes some minutes for a '
                   'long text.',
-                  [_info.shownTitle],
+                  [identical(candidate, target) ? source.info.shownTitle : target.info.shownTitle],
                 ),
               ),
               if (choices.isNotEmpty)
@@ -875,34 +894,25 @@ class _ReaderState extends State<_Reader> {
         ),
         actions: [
           TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+          TextButton(
+            onPressed: () => Navigator.pop(context, 'independent'),
+            child: Text(tr('Independent parallel panes')),
+          ),
           FilledButton(
-            onPressed: () => Navigator.pop(context, true),
+            onPressed: () => Navigator.pop(context, 'match'),
             child: Text(tr('Match the sentences')),
           ),
         ],
       ),
     );
-    if (match != true || !mounted) return;
-    try {
-      final model = withModel ? selected : null;
-      if (model != null && !shelf.installedModels.contains(model.id)) await _download(model);
-      final made = await shelf.notices.during(
-        tr('Matching {0}. You can go on reading.', [other.shownTitle]),
-        shelf.linkWords(_info.id, other.id, semantic: model, autoSemantic: false),
-        progress: () => shelf.linking[(_info.id, other.id)],
-        onCancel: () => shelf.cancelLinking(_info.id, other.id),
+    if (!mounted) return;
+    if (match == 'independent') return _openIndependent(candidate, column: column);
+    if (match == 'match') {
+      await _openIndependent(
+        candidate,
+        column: column,
+        matching: (model: withModel ? selected : null),
       );
-      if (mounted) await show(made);
-      if (shelf.packs.any((p) => p.id == made && p.notes.any((n) => n.startsWith(matchDoubt)))) {
-        shelf.notices.say(
-          tr('Not all sentences of {0} could be matched with certainty.', [other.shownTitle]),
-          kind: NoticeKind.warning,
-        );
-      }
-    } on CancelledException {
-      return;
-    } catch (e) {
-      shelf.notices.say(explain(e), kind: NoticeKind.error);
     }
   }
 
@@ -1419,6 +1429,49 @@ class _ReaderState extends State<_Reader> {
     ),
   );
 
+  bool _buildingReading = false;
+
+  Future<void> _openContinuous() async {
+    if (_buildingReading) return;
+    final source = _pack;
+    final shelf = _shelf!;
+    final p = _controller!.current.value;
+    final messenger = ScaffoldMessenger.of(context);
+    _buildingReading = true;
+    try {
+      final copies = <Pack>[];
+      if (duxPrints.containsKey(source.info.id)) {
+        for (final other in duxPrints.keys) {
+          if (other != source.info.id && shelf.has(other)) {
+            copies.add(await shelf.openTransient(other));
+          }
+        }
+      }
+      if (!mounted || !identical(source, _pack)) return;
+      final id = latinReadingId(source, copies: copies);
+      if (!shelf.has(id)) {
+        messenger.showSnackBar(SnackBar(content: Text(tr('Preparing continuous OCR…'))));
+        final bytes = await compute(latinReadingWithCopies, [
+          source.bytes,
+          for (final p in copies) p.bytes,
+        ]);
+        if (!mounted || !identical(source, _pack)) return;
+        if (!shelf.has(id)) await shelf.add(bytes);
+      }
+      final reading = await shelf.open(id);
+      if (!mounted || !identical(source, _pack)) return;
+      final link = reading.annotations
+          .where((a) => a.type == 'source-line' && a.data['ref'] == source.refs[p])
+          .firstOrNull;
+      final ref = link == null ? null : reading.refs[reading.passageOf(link.start)];
+      await openReader(context, id, ref: ref);
+    } catch (e) {
+      if (mounted) messenger.showSnackBar(SnackBar(content: Text(explain(e))));
+    } finally {
+      _buildingReading = false;
+    }
+  }
+
   Future<void> _goTo() async {
     final target = await showGoToTarget(context, _pack, _controller!.current.value);
     if (target == null || !mounted) return;
@@ -1601,9 +1654,39 @@ class _ReaderState extends State<_Reader> {
       ),
     );
     final compared = controller.comparedIn(view);
+    String? currentRef() {
+      final p = controller.detail?.pack == _pack
+          ? controller.detail!.passage
+          : controller.current.value;
+      return p >= 0 && p < _pack.refs.length ? _pack.refs[p] : null;
+    }
+
     void openStatistics() => unawaited(
       Navigator.push(context, MaterialPageRoute<void>(builder: (_) => StatisticsPage(pack: _pack))),
     );
+    void openCorpusGraph() {
+      final navigator = Navigator.of(context);
+      final forStore = storeBuild || shelf.forStore;
+      unawaited(
+        navigator.push(
+          MaterialPageRoute<void>(
+            builder: (_) => CorpusGraphPage(
+              forStore: forStore,
+              pack: _pack,
+              library: shelf.has(_pack.info.id) ? shelf : null,
+              service: !shelf.offlineOnly && shelf.service?.missing == null ? shelf.service : null,
+              initialRef: currentRef(),
+              onOpenRef: (ref) {
+                navigator.pop();
+                final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
+                if (target != null) _jump(target);
+              },
+            ),
+          ),
+        ),
+      );
+    }
+
     void openCitations() => unawaited(
       Navigator.push(
         context,
@@ -1764,6 +1847,19 @@ class _ReaderState extends State<_Reader> {
         [
           if (supportsReading && !languageInBar)
             (Icons.volume_up_outlined, tr('Read aloud'), listen),
+          if (_pack.passageCount > 0 && hasLatinLines(_pack))
+            (
+              Icons.menu_book,
+              tr('Open continuous OCR (local copy)'),
+              () => unawaited(_openContinuous()),
+            ),
+          if (_info.id.contains(RegExp(r'-reading-v[12]-')) && _pack.annotations.isNotEmpty)
+            if (_pack.annotations.first.data['source'] case final id? when shelf.has(id))
+              (
+                Icons.view_list,
+                tr('Open original lines'),
+                () => unawaited(openReader(context, id, ref: _pack.refs[controller.current.value])),
+              ),
           (Icons.bookmarks_outlined, tr('Reading workspaces'), _workspaces),
           if (_pack.hasLayer('lemma')) ...[
             (
@@ -1945,6 +2041,7 @@ class _ReaderState extends State<_Reader> {
         ],
         [
           (Icons.bar_chart_outlined, tr('Word & phrase statistics'), openStatistics),
+          (Icons.hub_outlined, tr('Schema & graph'), openCorpusGraph),
           (Icons.fact_check_outlined, tr('Check text & expand edition'), openScreen),
           if (canCol) (Icons.compare_outlined, tr('Collate with witness'), openCollate),
           if (canCite) (Icons.format_quote_outlined, tr('Inline citations'), openCitations),
@@ -2007,27 +2104,7 @@ class _ReaderState extends State<_Reader> {
             ],
             downloads: () => controller.suggestedBibles,
             onChoose: _chooseColumn,
-            onIndependent: (other) {
-              final here = controller.current.value;
-              final aligned = partBeside(_pack, here, other).firstOrNull;
-              if (aligned == null) {
-                shelf.notices.say(
-                  tr('No supported counterpart at this position.'),
-                  kind: NoticeKind.warning,
-                );
-                return;
-              }
-              final there = other.passageOf(aligned.from);
-              unawaited(
-                openReader(
-                  context,
-                  _info.id,
-                  compared: [other.info.id],
-                  ref: _pack.refs[here],
-                  parallelRef: other.refs[there],
-                ),
-              );
-            },
+            onIndependent: (other) => unawaited(_openIndependent(other)),
             onRemove: (id) => unawaited(_toggleBibleColumn(id)),
           ),
         if (compared.any((other) => registeredEditorialAlignment(_pack, other) != null))
@@ -2120,6 +2197,7 @@ class _ReaderState extends State<_Reader> {
                       context,
                       _info,
                       pack: _pack,
+                      currentRef: currentRef(),
                       onOpenRef: (ref) {
                         final target = _pack.findExact(ref) ?? _pack.find(ref).firstOrNull;
                         if (target != null) _jump(target);

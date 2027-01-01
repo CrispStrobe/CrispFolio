@@ -44,8 +44,10 @@ rm "$site/index.html.bak"
 grep -q '<base href="./">' "$site/index.html"
 # Debug symbols are not needed by either renderer.
 find "$site/canvaskit" -name '*.symbols' -delete
+# Rebuilding the same commit must never overwrite a live cache before activation.
+cache="$version-$hash-$dataset-$built"
 # Version and GitHub commit of this build, also available to static checks.
-printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s",\n  "buildUtc": "%s",\n  "datasetRevision": "%s"\n}\n' \
-  "$version" "$hash" "$full" "$built" "$dataset" > "$site/version.json"
+printf '{\n  "name": "CrispFolio",\n  "version": "%s",\n  "gitHash": "%s",\n  "commit": "%s",\n  "buildUtc": "%s",\n  "datasetRevision": "%s",\n  "cacheVersion": "%s"\n}\n' \
+  "$version" "$hash" "$full" "$built" "$dataset" "$cache" > "$site/version.json"
 # Stamp the offline PWA service worker with this build's cache key and shell files.
-python3 tool/web_startup.py --sw "$version-$hash-$dataset"
+python3 tool/web_startup.py --sw "$cache"

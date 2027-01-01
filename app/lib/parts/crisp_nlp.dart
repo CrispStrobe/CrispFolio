@@ -229,20 +229,48 @@ class _PredictionState extends State<_Prediction> {
   CancellationToken? _active;
   Object? _error;
   Json? _document;
+  Json? _edition;
+  ArabicNlpSentence? _sentence;
+
+  String get _text => _sentence?.text ?? widget.source.read();
+
+  void _restoreSelection() {
+    final source = widget.source;
+    final book = source.pack;
+    if (widget.model.language != 'ar' || book == null) return;
+    final selected = source.selectedToken;
+    final passage = source.passage!;
+    final sentence = selected == null ? null : ArabicNlpSentence.at(book, passage, selected);
+    if (_sentence?.byteStart != sentence?.byteStart) {
+      _active?.cancel();
+      _active = null;
+      _error = null;
+      _document = null;
+      _edition = null;
+      _tags = const {};
+    }
+    _sentence = sentence;
+    final result = ShelfScope.read(context).arabicPrediction(book, passage, widget.model.id);
+    if (result != null &&
+        result['sentenceByteStart'] == sentence?.byteStart &&
+        result['text'] == _text) {
+      _withoutVowels = result['inputMode'] == 'arabic-without-vowel-marks';
+      _document = result;
+      _edition = sentence?.forEdition(book, passage, result) ?? result;
+      _tags = matchingEditionTags(book, passage, _edition!);
+    }
+  }
+
+  @override
+  void didUpdateWidget(_Prediction oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (widget.source.selectedToken != oldWidget.source.selectedToken) _restoreSelection();
+  }
 
   @override
   void initState() {
     super.initState();
-    final source = widget.source;
-    if (widget.model.language == 'ar' && source.pack != null) {
-      final result = ShelfScope.read(context)
-          .arabicPrediction(source.pack!, source.passage!, widget.model.id);
-      if (result != null && result['text'] == source.read()) {
-        _withoutVowels = result['inputMode'] == 'arabic-without-vowel-marks';
-        _document = result;
-        _tags = matchingEditionTags(source.pack!, source.passage!, result);
-      }
-    }
+    _restoreSelection();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (mounted) ShelfScope.read(context).ensureModelsLoaded().ignore();
     });
@@ -256,6 +284,8 @@ class _PredictionState extends State<_Prediction> {
 
   void _clearPrediction(Shelf shelf) {
     _document = null;
+    _edition = null;
+    _tags = const {};
     final source = widget.source;
     if (widget.model.language == 'ar' && source.pack != null) {
       shelf.rememberArabicPrediction(source.pack!, source.passage!, null);
@@ -267,6 +297,8 @@ class _PredictionState extends State<_Prediction> {
     setState(() {
       _error = null;
       _document = null;
+      _edition = null;
+      _tags = const {};
       _active = cancel;
     });
     try {
@@ -274,7 +306,7 @@ class _PredictionState extends State<_Prediction> {
         await shelf.removeModel(model.id);
         return;
       }
-      final text = widget.source.read();
+      final text = _text;
       final input = _withoutVowels ? ArabicNlpInput(text) : null;
       await shelf.ensureModelsLoaded();
       cancel.throwIfCancelled();
@@ -289,22 +321,30 @@ class _PredictionState extends State<_Prediction> {
         book: widget.source.pack,
         passage: widget.source.passage,
         input: input,
+        sentence: _sentence,
       );
       cancel.throwIfCancelled();
-      final document = {...(input?.restore(result) ?? result), 'model': model.id};
+      final document = {
+        ...(input?.restore(result) ?? result),
+        'model': model.id,
+        if (_sentence != null) 'sentenceByteStart': _sentence!.byteStart,
+        if (_withoutVowels) 'inputMode': 'arabic-without-vowel-marks',
+      };
       if (widget.source.pack case final book?) {
-        _tags = matchingEditionTags(book, widget.source.passage!, document);
+        final passage = widget.source.passage!;
+        _edition = _sentence?.forEdition(book, passage, document) ?? document;
+        _tags = matchingEditionTags(book, passage, _edition!);
         if (model.language == 'ar') {
-          shelf.rememberArabicPrediction(book, widget.source.passage!, document);
+          shelf.rememberArabicPrediction(book, passage, document, sentence: _sentence);
         }
       }
       _document = document;
     } on CancelledException {
       // The reader moved to a different passage or cancelled the action.
     } on Object catch (error) {
-      _error = error;
+      if (_active == cancel) _error = error;
     } finally {
-      if (mounted) setState(() => _active = null);
+      if (mounted && _active == cancel) setState(() => _active = null);
     }
   }
 
@@ -314,7 +354,8 @@ class _PredictionState extends State<_Prediction> {
     final model = widget.model;
     final ready = shelf.installedModels.contains(model.id);
     final tokens = !ready ? null : (_document?['tokens'] as List<Object?>?)?.cast<Json>();
-    final selected = tokens == null ? null : _selected(tokens);
+    final aligned = tokens == null ? null : (_edition?['tokens'] as List?)?.cast<Json>();
+    final selected = aligned == null ? null : _selected(aligned);
     final compact =
         widget.sentenceWords != null ||
         (model.language == 'la' && widget.source.selectedToken != null);
@@ -338,39 +379,62 @@ class _PredictionState extends State<_Prediction> {
               TextButton(onPressed: task.cancel, child: Text(tr('Cancel'))),
             ] else ...[
               if (model.language == 'ar')
-                FilterChip(
-                  label: Text(tr('Predict without vowel marks')),
-                  selected: _withoutVowels,
-                  onSelected: (value) => setState(() {
-                    _withoutVowels = value;
+                IconButton(
+                  tooltip: _withoutVowels
+                      ? tr('Input with vowel marks')
+                      : tr('Input without vowel marks'),
+                  isSelected: _withoutVowels,
+                  icon: const Icon(Icons.format_clear, size: 20),
+                  selectedIcon: const Icon(Icons.text_fields, size: 20),
+                  onPressed: () => setState(() {
+                    _withoutVowels = !_withoutVowels;
                     _clearPrediction(shelf);
                     _error = null;
                   }),
                 ),
-              TextButton.icon(
-                icon: const Icon(Icons.account_tree_outlined, size: 18),
-                label: Text(
-                  tokens != null
-                      ? tr(widget.sentence ? 'Hide syntax' : 'Hide word classes')
-                      : ready
-                      ? tr(widget.sentence ? 'Show syntax' : 'Show word classes')
-                      : tr(
-                          widget.sentence
-                              ? 'Download {0} ({1} MB) · Syntax'
-                              : 'Download {0} ({1} MB) · Word classes',
-                          ['CrispNLP v3', model.megabytes],
-                        ),
+              if (model.language == 'ar' && ready)
+                IconButton(
+                  tooltip: tokens == null ? tr('Show syntax') : tr('Hide syntax'),
+                  isSelected: tokens != null,
+                  icon: const Icon(Icons.account_tree_outlined, size: 20),
+                  selectedIcon: const Icon(Icons.account_tree, size: 20),
+                  onPressed: tokens == null
+                      ? () => _run(shelf, model)
+                      : () => setState(() => _clearPrediction(shelf)),
+                )
+              else
+                TextButton.icon(
+                  icon: Icon(ready ? Icons.account_tree_outlined : Icons.download, size: 18),
+                  label: Text(
+                    tokens != null
+                        ? tr(widget.sentence ? 'Hide syntax' : 'Hide word classes')
+                        : ready
+                        ? tr(widget.sentence ? 'Show syntax' : 'Show word classes')
+                        : tr(
+                            widget.sentence
+                                ? 'Download {0} ({1} MB) · Syntax'
+                                : 'Download {0} ({1} MB) · Word classes',
+                            ['CrispNLP v3', model.megabytes],
+                          ),
+                  ),
+                  onPressed: tokens == null
+                      ? () => _run(shelf, model)
+                      : () => setState(() => _clearPrediction(shelf)),
                 ),
-                onPressed: tokens == null
-                    ? () => _run(shelf, model)
-                    : () => setState(() => _clearPrediction(shelf)),
-              ),
               if (tokens != null)
                 analysisInfo(
                   context,
                   [
                     model.id,
-                    widget.source.read(),
+                    _text,
+                    if (_sentence != null)
+                      tr(
+                        'The model analyses the selected sentence. Offsets count UTF-8 bytes from the start of the sentence.',
+                      ),
+                    if (model.language == 'ar')
+                      _withoutVowels
+                          ? tr('Input without vowel marks')
+                          : tr('Input with vowel marks'),
                     '',
                     tr(
                       'CrispNLP returns a word class (UPOS), dependency label and head index per token. Arrows point to the head. Token numbers start at 1 here and 0 in JSON. Offsets count UTF-8 bytes.',
@@ -398,7 +462,7 @@ class _PredictionState extends State<_Prediction> {
           ],
         ),
         if (model.language == 'ar' && widget.source.pack != null)
-          _ArabicSentence(widget.source, tokens),
+          _ArabicSentence(widget.source, aligned),
         if (_error case final problem?) Message(explain(problem), icon: Icons.error_outline),
         if (tokens != null) ...[
           if (selected != null) ...[
@@ -458,7 +522,7 @@ class _PredictionState extends State<_Prediction> {
   int? _selected(List<Json> tokens) {
     final source = widget.source;
     final token = source.selectedToken;
-    if (token == null || _document?['text'] != source.read()) return null;
+    if (token == null || _edition?['text'] != source.read()) return null;
     for (final span in editionWordSpans(source.pack!, source.passage!)) {
       if (span.from <= token && token < span.to) {
         final index = tokens.indexWhere((t) => t['start'] == span.start && t['end'] == span.end);

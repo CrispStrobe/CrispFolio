@@ -587,4 +587,217 @@ void main() {
       expect((page2['hits'] as List).single['dictionary'], 'dict-b');
     },
   );
+
+  test(
+    'untyped OCR <note>...needs_review</note> and PackInfo OCR metadata propagate reviewStatus and provisional across define/search/senses',
+    () async {
+      // 1. Untyped <note> (like Forcellini, Wahrmund, Sen, Smith & Hall, Ingerslev, Horae, Du Cange).
+      const ocrTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="f1" n="f1">
+          <form><orth xml:lang="la">virtus</orth></form>
+          <sense><def>courage, excellence</def></sense>
+          <note>Forcellini 1828, vol. 2, OCR line 120; needs_review</note>
+        </entry>
+      </body></text></TEI>''';
+      final teiPack = Pack.open(
+        importTeiDictionary(ocrTei, _info('forcellini-test', 'la', 'lexicon')).pack.build(),
+      );
+      expect(lexicalEntryRecord(teiPack, 0).provisional, isTrue);
+
+      // 2. Already-built OCR pack without head.review, carrying needs_review in PackInfo.notes.
+      final ocrInfo = PackInfo(
+        id: 'legacy-ocr',
+        title: 'Legacy OCR Lexicon',
+        language: 'la',
+        licence: Licence.parse('LicenseRef-Public-Domain'),
+        attribution: 'OCR scan, needs_review',
+        source: 'test',
+        references: 'lexicon',
+        notes: const ['Automated OCR candidate extraction, needs_review.'],
+      );
+      final legacyBuilder = PackBuilder(ocrInfo);
+      final start = legacyBuilder.tokenCount;
+      legacyBuilder
+        ..passage('fides')
+        ..token('fides', after: '\n', layers: const {'lemma': 'fides'})
+        ..token('trust, faith', after: '\n');
+      legacyBuilder.annotations
+        ..add(Annotation('head', start, start, const {'text': 'fides'}))
+        ..add(
+          Annotation('lexical', start, legacyBuilder.tokenCount, const {
+            'json':
+                '{"id":"fides","headword":"fides","language":"la","structure":"explicit","senses":[{"id":"fides.s1","order":1,"definition":"trust, faith"}]}',
+          }),
+        );
+      final legacyPack = Pack.open(legacyBuilder.build());
+      expect(lexicalEntryRecord(legacyPack, 0).provisional, isTrue);
+
+      final lib = MemoryLibrary([teiPack, legacyPack]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      final searchLemmas = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+
+      for (final (word, dict, meaning) in [
+        ('virtus', 'forcellini-test', 'courage'),
+        ('fides', 'legacy-ocr', 'trust'),
+      ]) {
+        final defRes = await define(lib, {'word': word, 'dictionary': dict});
+        final entry = (defRes['entries'] as List).single as Json;
+        expect(entry['reviewStatus'], 'needs_review', reason: dict);
+        expect((entry['lexical'] as Map)['provisional'], isTrue, reason: dict);
+        expect(
+          ((await searchLemmas(lib, {'query': word, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+        expect(
+          ((await searchSenses(lib, {'query': meaning, 'dictionary': dict}))['hits'] as List)
+              .single['reviewStatus'],
+          'needs_review',
+          reason: dict,
+        );
+      }
+    },
+  );
+
+  test(
+    'historical-dict respects --language across installed packs and exports matched entries in TSV and Markdown',
+    () async {
+      const latinTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="la1"><form><orth xml:lang="la">ratio</orth></form>
+          <gramGrp><pos>noun</pos></gramGrp>
+          <sense n="1"><def>reckoning, account</def></sense>
+          <sense n="2"><def>reason, faculty of thought</def></sense>
+        </entry></body></text></TEI>''';
+      const greekTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="gr1"><form><orth xml:lang="grc">ratio</orth></form>
+          <sense n="1"><def>transliterated entry</def></sense>
+        </entry></body></text></TEI>''';
+      final laPack = Pack.open(
+        importTeiDictionary(latinTei, _info('lewis-short', 'la', 'lexicon')).pack.build(),
+      );
+      final grPack = Pack.open(
+        importTeiDictionary(greekTei, _info('lsj', 'grc', 'lexicon')).pack.build(),
+      );
+      final lib = MemoryLibrary([laPack, grPack]);
+      final hd = commands.singleWhere((c) => c.name == 'historical-dict');
+
+      final filtered = await hd(lib, {'query': 'ratio', 'language': 'la'});
+      final entries = (filtered['entries'] as List).cast<Json>();
+      expect(entries, hasLength(1));
+      expect(entries.single['dictionaryId'], 'lewis-short');
+      expect(entries.single['partOfSpeech'], 'noun');
+
+      final tsvRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'tsv'});
+      final tsv = hd.show(tsvRes);
+      expect(tsv, startsWith('dictionary_id\tedition\tlemma\theadword\t'));
+      expect(tsv, contains('lewis-short\t'));
+      expect(tsv, contains('reckoning, account'));
+      expect(tsv, contains('reason, faculty of thought'));
+
+      final mdRes = await hd(lib, {'query': 'ratio', 'language': 'la', 'format': 'markdown'});
+      final md = hd.show(mdRes);
+      expect(md, contains('# Historical Dictionary Entries (1)'));
+      expect(md, contains('## ratio (`lewis-short`'));
+      expect(md, contains('reason, faculty of thought'));
+    },
+  );
+
+  test(
+    'Latin WordNet compound synsets expand cleanly across define, lexicon-search, and per-sense POS lexicon-senses',
+    () async {
+      const wnTei = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="lwn2-000001" n="lwn2-000001">
+          <form><orth xml:lang="la">creo</orth></form>
+          <sense><def>[noun] a king
+[verb] create or produce
+[verb] elect</def></sense>
+          <note>POS: noun, verb · Latin WordNet 2.0, CC BY-SA 4.0</note>
+        </entry>
+      </body></text></TEI>''';
+      final wnPack = Pack.open(
+        importTeiDictionary(wnTei, _info('latin-wordnet', 'la', 'lexicon')).pack.build(),
+      );
+      final record = lexicalEntryRecord(wnPack, 0);
+      expect(record.partOfSpeech, 'noun, verb');
+      expect(record.senses, hasLength(3));
+      expect(record.senses.map((s) => s.definition), [
+        '[noun] a king',
+        '[verb] create or produce',
+        '[verb] elect',
+      ]);
+
+      final lib = MemoryLibrary([wnPack]);
+      final define = commands.singleWhere((c) => c.name == 'define');
+      final search = commands.singleWhere((c) => c.name == 'lexicon-search');
+      final searchSenses = commands.singleWhere((c) => c.name == 'lexicon-senses');
+
+      final defRes = await define(lib, {'word': 'creo', 'places': 'no'});
+      final defEntry = (defRes['entries'] as List).cast<Json>().single;
+      expect(defEntry['pos'], 'noun, verb');
+      expect(defEntry['senseCount'], 3);
+      final defText = define.show(defRes);
+      expect(defText, contains('3. [verb] elect'));
+      expect(defText, isNot(contains('[verb] elect [verb]')));
+
+      final searchRes = await search(lib, {'query': 'cre*', 'pos': 'verb'});
+      expect(searchRes['total'], 1);
+
+      final verbHit = await searchSenses(lib, {'query': 'elect', 'pos': 'verb'});
+      expect(verbHit['total'], 1);
+      final hit = (verbHit['hits'] as List).cast<Json>().single;
+      expect(hit['pos'], 'verb');
+      expect((hit['sense'] as Map)['definition'], '[verb] elect');
+
+      // Per-sense POS filter must not leak [noun] synset when filtering by verb.
+      final wrongPos = await searchSenses(lib, {'query': 'king', 'pos': 'verb'});
+      expect(wrongPos['total'], 0);
+
+      final nounHit = await searchSenses(lib, {'query': 'king', 'pos': 'noun'});
+      expect(nounHit['total'], 1);
+      expect(((nounHit['hits'] as List).cast<Json>().single)['pos'], 'noun');
+
+      // CLI show() on OCR homograph entries must surface [articleLabel] and [needs_review].
+      const ocrHomograph = '''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+        <entry xml:id="h1" n="1. RATIO">
+          <form><orth xml:lang="la">ratio</orth></form>
+          <gramGrp><pos>noun</pos></gramGrp>
+          <sense n="I"><def>reckoning, calculation</def></sense>
+          <note type="review">needs_review</note>
+        </entry>
+      </body></text></TEI>''';
+      final ocrLib = MemoryLibrary([
+        Pack.open(
+          importTeiDictionary(ocrHomograph, _info('ocr-test', 'la', 'lexicon')).pack.build(),
+        ),
+      ]);
+      final searchCli = search.show(await search(ocrLib, {'query': 'rat*'}));
+      expect(searchCli, contains('[1. RATIO]'));
+      expect(searchCli, contains('[needs_review]'));
+      final senseCli = searchSenses.show(await searchSenses(ocrLib, {'query': 'reckoning'}));
+      expect(senseCli, contains('[1. RATIO]'));
+      expect(senseCli, contains('[needs_review]'));
+    },
+  );
+
+  test(
+    'latinDictionaryArticles exposes selectable explicit senses for non-TEI structured Latin dictionaries',
+    () {
+      const rammingerJsonl =
+          '{"id":"creo-1","headword":"creo","pos":"verb","senses":['
+          '{"definition":"erschaffen, hervorbringen","attestations":["Deus creavit caelum."]},'
+          '{"definition":"wählen, ernennen"}'
+          ']}';
+      final ramminger = Pack.open(
+        importRammingerJsonl(rammingerJsonl, _info('ramminger', 'la', 'lexicon')).pack.build(),
+      );
+      final articles = latinDictionaryArticles(ramminger, ['creo']);
+      expect(articles, hasLength(1));
+      final defs = articles.single.lines.where((l) => l.definition).map((l) => l.text).toList();
+      final notes = articles.single.lines.where((l) => !l.definition).map((l) => l.text).toList();
+      expect(defs, ['1. erschaffen, hervorbringen', '2. wählen, ernennen']);
+      expect(notes, ['· Deus creavit caelum.']);
+    },
+  );
 }

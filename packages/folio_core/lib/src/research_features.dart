@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 import 'dart:typed_data';
 
+import 'lexical_exclusions.dart';
 import 'pack.dart';
 import 'query.dart';
 import 'textometry.dart';
@@ -163,8 +164,12 @@ List<Map<String, Object?>> researchFeatures(
   required String layer,
   required String unit,
   Subcorpus? reference,
+  List<String> excludeTerms = const [],
 }) {
   _checkLayer(layer);
+  if (excludeTerms.isNotEmpty && !const {'surface', 'lemma'}.contains(layer)) {
+    throw const FormatException('Lexical exclusions require surface or lemma features');
+  }
   if (!const {'pack', 'part', 'passage'}.contains(unit)) {
     throw const FormatException('Choose pack, part or passage as the feature unit');
   }
@@ -172,12 +177,13 @@ List<Map<String, Object?>> researchFeatures(
     if (unit != 'pack') {
       throw const FormatException('A pooled reference comparison requires unit pack');
     }
-    return _compare(target, reference, layer);
+    return _compare(target, reference, layer, excludeTerms);
   }
 
   final rows = <Map<String, Object?>>[];
   for (final (pack, tokens) in _selections(target)) {
     final read = _reader(pack, layer);
+    final exclusions = LexicalExclusions(excludeTerms, pack.info.language);
     final groups = <String, _Counts>{};
     var counts = _Counts();
     if (unit == 'pack') groups[pack.info.id] = counts;
@@ -214,7 +220,7 @@ List<Map<String, Object?>> researchFeatures(
 
       if (sorted.isEmpty) emit(null, 0);
       for (final item in sorted) {
-        emit(item.key, item.value);
+        if (!exclusions.matches(item.key)) emit(item.key, item.value);
       }
     }
   }
@@ -243,7 +249,15 @@ double _logRatio(int a, int n, int b, int m) {
   return math.log(((a + k) / (n + 2 * k)) / ((b + k) / (m + 2 * k))) / math.ln2;
 }
 
-List<Map<String, Object?>> _compare(Subcorpus target, Subcorpus reference, String layer) {
+List<Map<String, Object?>> _compare(
+  Subcorpus target,
+  Subcorpus reference,
+  String layer,
+  List<String> excludeTerms,
+) {
+  final exclusions = LexicalExclusions.forLanguages(excludeTerms, [
+    for (final slice in [...target.slices, ...reference.slices]) slice.pack.info.language,
+  ]);
   (String, _Counts) pool(Subcorpus corpus) {
     final ids = <String>[];
     final counts = _Counts();
@@ -267,6 +281,7 @@ List<Map<String, Object?>> _compare(Subcorpus target, Subcorpus reference, Strin
   if (values.isEmpty) values.add(null);
   final rows = <Map<String, Object?>>[];
   for (final value in values) {
+    if (value != null && exclusions.matches(value)) continue;
     final a = left.values[value] ?? 0;
     final b = right.values[value] ?? 0;
     rows.add({

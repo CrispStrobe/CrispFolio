@@ -1,0 +1,307 @@
+name: Sharded column-OCR Batch 5 (Tier A UB Marburg Pape 1864 Vols. I–II Α–Ω, grc→de)
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: crispfolio-hf-multiscript-ocr-batch5
+  cancel-in-progress: false
+jobs:
+  ocr_shard:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        include:
+          # UB Marburg Pape 1864 Vol. I (Α–Κ, 1,449 scans, PDM 1.0, 2 cols) - 12 shards
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 0
+            start: 19
+            end: 138
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 1
+            start: 139
+            end: 258
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 2
+            start: 259
+            end: 378
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 3
+            start: 379
+            end: 498
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 4
+            start: 499
+            end: 618
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 5
+            start: 619
+            end: 738
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 6
+            start: 739
+            end: 858
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 7
+            start: 859
+            end: 978
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 8
+            start: 979
+            end: 1098
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 9
+            start: 1099
+            end: 1218
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 10
+            start: 1219
+            end: 1338
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0075/mets-11302.xml
+            volume: '1'
+            volume_order: 1
+            langs: grc+frk+deu
+            columns: 2
+            shard: 11
+            start: 1339
+            end: 1449
+          # UB Marburg Pape 1864 Vol. II (Λ–Ω, 1,413 scans, PDM 1.0, 2 cols) - 12 shards
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 12
+            start: 8
+            end: 125
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 13
+            start: 126
+            end: 243
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 14
+            start: 244
+            end: 361
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 15
+            start: 362
+            end: 479
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 16
+            start: 480
+            end: 597
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 17
+            start: 598
+            end: 715
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 18
+            start: 716
+            end: 833
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 19
+            start: 834
+            end: 951
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 20
+            start: 952
+            end: 1069
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 21
+            start: 1070
+            end: 1187
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 22
+            start: 1188
+            end: 1305
+          - lexicon_id: pape-1864-ocr
+            mets_url: https://archiv.ub.uni-marburg.de/eb/2023/0070/mets-11278.xml
+            volume: '2'
+            volume_order: 2
+            langs: grc+frk+deu
+            columns: 2
+            shard: 23
+            start: 1306
+            end: 1413
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Tesseract grc+frk+deu and Pillow
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-grc tesseract-ocr-frk tesseract-ocr-deu
+          python3 -m pip install -q Pillow
+      - name: Run METS column-OCR shard ${{ matrix.lexicon_id }} vol=${{ matrix.volume }} #${{ matrix.shard }}
+        env:
+          OMP_THREAD_LIMIT: '1'
+        run: >-
+          python3 -m tool.batch_ocr_lexicon mets-shard
+          --lexicon-id "${{ matrix.lexicon_id }}"
+          --mets-url "${{ matrix.mets_url }}"
+          --volume "${{ matrix.volume }}"
+          --volume-order "${{ matrix.volume_order }}"
+          --langs "${{ matrix.langs }}"
+          --columns "${{ matrix.columns }}"
+          --trim-borders
+          --workers 4
+          --start-page "${{ matrix.start }}"
+          --end-page "${{ matrix.end }}"
+          --out "$RUNNER_TEMP/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ocr5-${{ matrix.lexicon_id }}-shard-${{ matrix.shard }}
+          path: ${{ runner.temp }}/out/${{ matrix.lexicon_id }}.shard_${{ matrix.shard }}.jsonl
+          retention-days: 1
+
+  assemble_and_publish:
+    needs: ocr_shard
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install Pillow and huggingface_hub
+        run: python3 -m pip install -q Pillow 'huggingface_hub==0.36.0'
+      - name: Run Python OCR TEI unit tests
+        run: python3 -m unittest tool/test_multiscript_ocr_tei.py tool/test_multiscript_lexicon_ocr.py
+      - uses: dart-lang/setup-dart@v1
+        with:
+          sdk: stable
+      - run: dart pub get
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: ocr5-*
+          path: ${{ runner.temp }}/shards
+          merge-multiple: true
+      - name: Assemble TEI, build & smoke-verify pack, and publish to HF
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+          HF_HUB_DOWNLOAD_TIMEOUT: '180'
+        run: >-
+          python3 tool/publish_multiscript_ocr_batch5.py
+          --shards-dir "$RUNNER_TEMP/shards"
+          --stage "$RUNNER_TEMP/stage"
+          --work "$RUNNER_TEMP/work"
+          --build --publish
+      - name: Print verified receipt JSON
+        run: cat "$RUNNER_TEMP/stage/_receipt.json"

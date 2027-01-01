@@ -21,6 +21,17 @@ Pack _pair(String cue, String word, {String after = ' ', bool split = false}) {
 }
 
 void main() {
+  test('modifier agreement stays within the phrase and keeps alternatives', () {
+    final pair = _pair('magna', 'voce');
+    final prior = latinReadingsAt(pair, 0, contextModel: false);
+    final result = latinReadingsAt(pair, 0);
+    expect(result.first.features, contains('Case=Abl'));
+    expect(result, unorderedEquals(prior));
+    expect(latinReadingsAt(_pair('voce', 'magna'), 1), result);
+    expect(latinReadingsAt(_pair('magna', 'voce', after: ', '), 0), prior);
+    expect(latinReadingsAt(_pair('magna', 'voce', split: true), 0), prior);
+  });
+
   test('learned case promotes an existing reading within the first noun lemma', () {
     final pack = _pair('iuxta', 'bellum');
     final prior = latinReadingsAt(pack, 1, contextModel: false);

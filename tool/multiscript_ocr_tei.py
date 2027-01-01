@@ -18,6 +18,7 @@ import gzip
 import hashlib
 import json
 import re
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 from xml.sax.saxutils import escape
@@ -148,6 +149,63 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "(urn:nbn:de:bvb:12-bsb11451720-9), digitized by Google, RightsStatements.org NoC-NC 1.0 "
             "(non-commercial use only). 2-column Tesseract fas+lat OCR candidate extraction by "
             "CrispFolio, marked needs_review."
+        ),
+    ),
+    "pape-1864": OcrLexiconSpec(
+        kind="pape-1864",
+        pack_id="pape-1864-ocr",
+        title="Pape Handwörterbuch der griechischen Sprache · 2 vols. Α–Ω (1864, Marburg column OCR candidates)",
+        lang="grc",
+        item_id="marburg-2023-0075+marburg-2023-0070",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Wilhelm Pape, Handwörterbuch der griechischen Sprache (2nd ed., Braunschweig: "
+            "Friedrich Vieweg und Sohn, 1864, Vols. I–II Α–Ω). Universitätsbibliothek Marburg "
+            "digital scans (eb/2023/0075 & eb/2023/0070, Public Domain Mark 1.0). 2-column "
+            "Tesseract grc+frk+deu OCR candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "bretschneider-1840": OcrLexiconSpec(
+        kind="bretschneider-1840",
+        pack_id="bretschneider-1840-ocr",
+        title="Bretschneider Lexicon Manuale Graeco-Latinum in libros Novi Testamenti · 1840 (column OCR candidates)",
+        lang="grc",
+        item_id="lexiconmanualeg04bretgoog",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Karl Gottlieb Bretschneider, Lexicon manuale Graeco-Latinum in libros Novi Testamenti "
+            "(3rd ed., Leipzig: J. A. Barth, 1840; complete A–Ω, 499 pp.). Internet Archive item "
+            "lexiconmanualeg04bretgoog (NOT_IN_COPYRIGHT). 2-column Tesseract grc+lat OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
+    "steingass-1892-fa": OcrLexiconSpec(
+        kind="steingass-1892-fa",
+        pack_id="steingass-1892-fa-ocr",
+        title="Steingass Comprehensive Persian-English Dictionary · 1892 (Persian-script column OCR candidates)",
+        lang="fa",
+        item_id="EkdF_persian-english-dictionary-f.-steingass",
+        licence="CC0-1.0",
+        credit=(
+            "Francis Joseph Steingass, A Comprehensive Persian-English Dictionary (London: "
+            "Routledge & Kegan Paul / W. H. Allen, 1892; 1,556 pp.). Internet Archive item "
+            "EkdF_persian-english-dictionary-f.-steingass (CC0 1.0). 2-column Tesseract "
+            "fas+eng OCR candidate extraction by CrispFolio recovering Persian-script headwords, "
+            "marked needs_review."
+        ),
+    ),
+    "steingass-1882-en-ar": OcrLexiconSpec(
+        kind="steingass-1882-en-ar",
+        pack_id="steingass-1882-en-ar-ocr",
+        title="Steingass English-Arabic Dictionary · 1882 (column OCR candidates)",
+        lang="en",
+        item_id="englisharabicdi00steigoog",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Francis Joseph Steingass, English-Arabic Dictionary for the Use of Both Travellers "
+            "and Students (London: W. H. Allen, 1882; 484 pp.). Internet Archive item "
+            "englisharabicdi00steigoog (NOT_IN_COPYRIGHT). 2-column Tesseract eng+ara OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
 }
@@ -788,6 +846,396 @@ def parse_vullers_1864_vol2_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+_GREEK_SYMBOL_MAP = str.maketrans({
+    "ϑ": "θ",
+    "ϕ": "φ",
+    "ϰ": "κ",
+    "ϱ": "ρ",
+    "ϵ": "ε",
+    "ϖ": "π",
+    "ϐ": "β",
+    "ς": "ς",
+})
+_PAPE_HEAD_RE = re.compile(
+    r"^(?:[|\]\[()«»\"'.:,;*\-–—\d]{1,4}\s+|[A-Za-z]\s+)*"
+    r"([\u0370-\u03FF\u1F00-\u1FFF][\u0370-\u03FF\u1F00-\u1FFF\-]{1,36})"
+    r"\s*(?:,\s*|\()(.{3,})$"
+)
+_PAPE_GREEK_STOPWORDS = {
+    "ὁ", "ἡ", "τό", "τοῦ", "τῆς", "τῷ", "τῇ", "τόν", "τήν", "οἱ", "αἱ", "τά",
+    "τῶν", "τοῖς", "ταῖς", "τούς", "τάς", "καί", "καὶ", "δέ", "δὲ", "τέ", "τὲ",
+    "γάρ", "γὰρ", "μέν", "μὲν", "ἀλλά", "ἀλλὰ", "ἀλλ", "ἤ", "ἢ", "ὡς", "ὅτι",
+    "εἰς", "ἐκ", "ἐξ", "ἐν", "ἐπί", "ἐπὶ", "πρός", "πρὸς", "παρά", "παρὰ",
+    "περί", "περὶ", "ὑπό", "ὑπὸ", "ἀπό", "ἀπὸ", "διά", "διὰ", "κατά", "κατὰ",
+    "μετά", "μετὰ", "σύν", "σὺν", "μή", "μὴ", "οὐ", "οὐκ", "οὐχ", "τις", "τι",
+    "τινά", "τινός", "αὐτός", "αὐτὸς", "οὗτος", "ὅς", "ἥ", "ὅ", "οὖν", "εἰ",
+    "ἄν", "δ", "τ", "θ", "μ", "σ", "π",
+}
+_PAPE_AUTHOR_START = re.compile(
+    r"^(?:\d+[\.,\s]|Il\.|Od\.|Her\.|Thuc\.|Xen\.|Plat\.|Ar\.|Soph\.|Eur\.|Aesch\.|"
+    r"Dem\.|Plut\.|Luc\.|Pol\.|Pind\.|Hes\.|Hipp\.|Arist\.|Strab\.|Diod\.|Dion\.|"
+    r"Paus\.|Athen\.|Theocr\.|Call\.|Ap\.|Qu\.|Opp\.|Nonn\.|Anth\.|Ep\.|Schol\.|"
+    r"Hom\.|Lycurg\.|Lys\.|Isocr\.|Aeschin\.|Suid\.|Hesych\.|Phot\.|Poll\.|Eust\.|"
+    r"Sp\.|vgl\.|s\.|f\.)"
+)
+_PAPE_GRAM_START = re.compile(
+    r"^(?:ὁ|ἡ|τό|οἱ|αἱ|τά|ἢ|οὗ|ή|όν|ός|ά|α|ον|ος|ου|ης|ές|ἐς|εως|ιος|ιδος|ατος|ακος|ονος|"
+    r"vgl\.|Adv\.|adv\.|Adj\.|adj\.|ion\.|dor\.|äol\.|att\.|ep\.|poet\.|sp\.|Sp\.|6,|=)"
+)
+
+
+def _normalize_pape_greek(tok: str) -> str:
+    s = unicodedata.normalize("NFC", tok.translate(_GREEK_SYMBOL_MAP))
+    s = s.replace("-", "").strip(".,;:()[] ")
+    if s.endswith("σ"):
+        s = s[:-1] + "ς"
+    return s
+
+
+def _has_greek_diacritic(tok: str) -> bool:
+    nfd = unicodedata.normalize("NFD", tok)
+    return any(0x0300 <= ord(ch) <= 0x036F for ch in nfd)
+
+
+def _extract_pape_senses(body: str, *, max_senses: int = 12) -> list[dict[str, str]]:
+    """Split Pape's German definitions on numbered markers (`1)`, `2)`), em-dashes (`—`), or `;`."""
+    numbered = re.split(r"(?<!\d)(?=[2-9]\)\s+)", body)
+    if len(numbered) >= 2:
+        senses: list[dict[str, str]] = []
+        for idx, chunk in enumerate(numbered, 1):
+            c = chunk.strip(" ;,—-")
+            if len(c) < 3:
+                continue
+            m = re.match(r"^([2-9])\)\s+(.*)$", c)
+            if m:
+                senses.append({"n": m.group(1), "text": m.group(2).strip()})
+            else:
+                senses.append({"n": str(idx), "text": c})
+        if len(senses) >= 2:
+            if len(senses) > max_senses:
+                tail = " — ".join(s["text"] for s in senses[max_senses - 1 :])
+                senses = senses[: max_senses - 1] + [{"n": str(max_senses), "text": tail}]
+            return senses
+
+    dashed = [
+        p.strip(" ;,—-")
+        for p in re.split(r"\s*[;.]?\s*[—–]{1,2}\s*", body)
+        if len(p.strip()) >= 5
+    ]
+    if len(dashed) >= 2:
+        if len(dashed) > max_senses:
+            dashed = dashed[: max_senses - 1] + [" — ".join(dashed[max_senses - 1 :])]
+        return [{"n": str(i), "text": p} for i, p in enumerate(dashed, 1)]
+    return _split_semicolon_senses(body, max_senses=max_senses)
+
+
+def parse_pape_1864_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for rec in pages:
+        vol = str(rec.get("volume", "1") or "1")
+        page = int(rec["page"])
+        canvas_label = str(rec.get("canvas_label", "")).strip()
+        if (vol == "1" and page < 19) or (vol == "2" and page < 8):
+            continue
+        for col_obj in rec.get("columns", []):
+            col = int(col_obj.get("column", 1))
+            prev_ended = False
+            for lno, raw in enumerate(col_obj.get("lines", []), 1):
+                s = _clean(raw)
+                if not s or re.fullmatch(r"[\d\s.\-–—|]+", s):
+                    continue
+                # Skip top-of-column running headers (e.g. `182 ᾿Αμφιπεριίσταμαι` or `᾿Αμφίπταμαι`).
+                if lno <= 2 and "," not in s and "(" not in s:
+                    continue
+                m = _PAPE_HEAD_RE.match(s)
+                if m:
+                    raw_head = m.group(1).strip("-")
+                    rest = m.group(2).strip()
+                    norm = _normalize_pape_greek(raw_head)
+                    greek_letters = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF]", norm)
+                    has_de = len(re.findall(r"[A-Za-zÄÖÜäöüßſ]", rest)) >= 3
+                    is_hyphenated = "-" in raw_head
+                    has_gram = bool(_PAPE_GRAM_START.match(rest))
+                    has_accent = _has_greek_diacritic(norm)
+                    starts_citation = bool(_PAPE_AUTHOR_START.match(rest)) and not has_gram
+                    looks_headword = (
+                        len(greek_letters) >= 2
+                        and norm.lower() not in _PAPE_GREEK_STOPWORDS
+                        and (has_de or has_gram)
+                        and not starts_citation
+                        and (has_accent or is_hyphenated or has_gram)
+                        and (prev_ended or is_hyphenated or has_gram)
+                    )
+                    if looks_headword:
+                        sep = " (" if f"{m.group(1)} (" in s or f"{m.group(1)}(" in s else ", "
+                        current = {
+                            "id": f"pape-v{vol}-p{page}-c{col}-l{lno}",
+                            "volume": f"{vol} (scan {canvas_label})" if canvas_label else vol,
+                            "page": page,
+                            "column": col,
+                            "line": lno,
+                            "headword": norm,
+                            "printed_headword": raw_head,
+                            "parts": [f"{raw_head}{sep}{rest}"],
+                        }
+                        entries.append(current)
+                        prev_ended = s.endswith((".", ")", "!", "?", ";"))
+                        continue
+                if current is not None and len(current["parts"]) < 45:
+                    current["parts"].append(s)
+                prev_ended = s.endswith((".", ")", "!", "?", ";"))
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts")).replace("ſ", "s")
+        if len(body) < 10 or len(re.findall(r"[A-Za-zÄÖÜäöüß]", body)) < 4:
+            continue
+        lead = body[:90]
+        hw_plain = re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", e["headword"])).lower()
+        if re.search(r",\s*(?:ὁ|ἡ|τό|οἱ|αἱ|τά|ἢ|οὗ|6)(?=\s|,|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(
+            r",\s*(?:ή,\s*όν|ά,\s*όν|α,\s*ον|ος,\s*ον|εια,\s*υ|ης,\s*ες|ές|ἐς|ον|Adv\.)",
+            lead,
+        ):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:Adv\.|adv\.)\b", lead) or hw_plain.endswith(("ως", "δην", "δον")):
+            e["pos"] = "adv"
+        elif hw_plain.endswith(("ω", "μαι", "μι")):
+            e["pos"] = "verb"
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+_BRET_HEAD_RE = re.compile(
+    r"^(?:[;:,.\"'«»*“”’᾿᾽|\]\[()\-\s]{1,5})?"
+    r"([\u0370-\u03FF\u1F00-\u1FFF][\u0370-\u03FF\u1F00-\u1FFF]{1,32})"
+    r"\s*(?:[,.\u00bb»]\s*|\()(.{3,})$"
+)
+_BRET_GRAM_OR_ETYM = re.compile(
+    r"^(?:οῦ|οὔ|οὐ|ῆς|ἧς|ης|εως|εος|ος|ου|ον|α|η|ι|ιδος|ατος|ή|όν|ός|ό|ὁ|ἡ|τό|τὸ|"
+    r"a\s|ab\s|ex\s|e\s|pro\s|f\.\s|fut\.|perf\.|aor\.|cognatum|nom\.|nomen|in\s|vide|vid\.|"
+    r"ov,|oU,|we,|qc,|«oc,|5,|3,|\$)"
+)
+
+
+def parse_bretschneider_1840_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 15:
+            continue
+        if lno <= 2 and "," not in s and "(" not in s and len(s) <= 28:
+            continue
+        m = _BRET_HEAD_RE.match(s)
+        if m:
+            raw_head = m.group(1).strip()
+            rest = m.group(2).strip()
+            norm_raw = _normalize_pape_greek(raw_head)
+            norm_lower = norm_raw.lower()
+            if norm_lower.endswith("σ"):
+                norm_lower = norm_lower[:-1] + "ς"
+            greek_letters = re.findall(r"[\u0370-\u03FF\u1F00-\u1FFF]", norm_lower)
+            has_lat = len(re.findall(r"[A-Za-z]", rest)) >= 4
+            starts_upper_or_gram = norm_raw[0].isupper() or bool(_BRET_GRAM_OR_ETYM.match(rest))
+            if (
+                len(greek_letters) >= 2
+                and norm_lower not in _PAPE_GREEK_STOPWORDS
+                and has_lat
+                and starts_upper_or_gram
+            ):
+                sep = " (" if f"{m.group(1)} (" in s or f"{m.group(1)}(" in s else ", "
+                current = {
+                    "id": f"bret-1840-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": norm_lower,
+                    "printed_headword": norm_raw,
+                    "parts": [f"{norm_raw}{sep}{rest}"],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 50:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:90]
+        hw_plain = re.sub(r"[\u0300-\u036f]", "", unicodedata.normalize("NFD", e["headword"])).lower()
+        if re.search(r",\s*(?:ὁ|ἡ|τό|τὸ|οῦ|οὔ|ῆς|ἧς|εως|εος|5|3)(?=\s|,|\.|;|$)", lead):
+            e["pos"] = "noun"
+        elif re.search(r",\s*(?:ου,\s*ὁ,\s*ἡ|η,\s*ον|α,\s*ον|ον|ov)(?=\s|,|\.|;|$)", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|Adv\.)\b", lead) or hw_plain.endswith(("ως", "δην", "δον")):
+            e["pos"] = "adv"
+        elif hw_plain.endswith(("ω", "μαι", "μι")):
+            e["pos"] = "verb"
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+_STEINGASS_FA_HEAD_RE = re.compile(
+    r"^(?:(?:[APTHSG]{1,2}|[0-9۰-۹٠-٩a-z_•\-|«»\"'.:,;]{1,3})\s+)*"
+    r"([\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*"
+    r"(?:\s+[\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*){0,2})"
+    r"\s+([A-Za-zÀ-ÿāīūéíóúâîûäëïöü\-’'`]{2,32}(?:\s+[a-zÀ-ÿāīū\-’'`]{2,20})?)"
+    r"(\s*[,(].{2,})$"
+)
+
+
+def parse_steingass_1892_fa_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 11:
+            continue
+        if lno <= 2 and len(s) <= 22:
+            continue
+        norm: str | None = None
+        printed: str | None = None
+        romanized = ""
+        m = _STEINGASS_FA_HEAD_RE.match(s)
+        if m:
+            printed = m.group(1).strip()
+            norm = _normalize_persian(printed)
+            romanized = m.group(2).strip(" ,.;:()")
+        else:
+            picked = _pick_edge_persian_headword(s)
+            if picked is not None and len(re.findall(r"[A-Za-z]", s)) >= 5:
+                norm, printed = picked
+        if (
+            norm is not None
+            and printed is not None
+            and len(norm.replace(" ", "").replace("\u200c", "")) >= 2
+            and norm not in _PERSIAN_ARABIC_STOP
+            and len(re.findall(r"[A-Za-z]", s)) >= 5
+        ):
+            current = {
+                "id": f"steingass-fa-p{page}-c{col}-l{lno}",
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "romanized": romanized if len(re.findall(r"[A-Za-z]", romanized)) >= 2 else "",
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 30:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100].lower()
+        if re.search(r"(?:,\s*to\s+[a-z]|\bv\.?n\.|\binf\.|\bpart\.)", lead) or e["headword"].endswith(("دن", "تن")):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:adj\.|adjective)\b", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|adverb)\b", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:prep\.|preposition)\b", lead):
+            e["pos"] = "prep"
+        elif re.search(r"\b(?:s\.|subst\.|noun|pl\.)\b", lead):
+            e["pos"] = "noun"
+        if not e.get("romanized"):
+            e.pop("romanized", None)
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+_STEINGASS_EN_AR_HEAD_RE = re.compile(
+    r"^([A-Z][A-Za-z\-]{1,28})"
+    r",\s*"
+    r"(v\.?\s*[an]?\.?|va\.|vn\.|s\.|8\.|2\.|a\.|adj\.|ad\.|adv\.|prep\.|pr\.|conj\.|interj\.|pron\.|pl\.)"
+    r"\s*(.{3,})$"
+)
+_STEINGASS_EN_POS_MAP = {
+    "v": "verb",
+    "va": "verb",
+    "vn": "verb",
+    "2": "verb",
+    "s": "noun",
+    "8": "noun",
+    "pl": "noun",
+    "a": "adj",
+    "adj": "adj",
+    "ad": "adv",
+    "adv": "adv",
+    "prep": "prep",
+    "pr": "prep",
+    "conj": "conj",
+    "interj": "interj",
+    "pron": "pron",
+}
+
+
+def parse_steingass_1882_en_ar_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 10:
+            continue
+        if lno <= 2 and len(s) <= 14:
+            continue
+        m = _STEINGASS_EN_AR_HEAD_RE.match(s)
+        if m:
+            raw_head = m.group(1).strip("-")
+            pos_raw = m.group(2).strip()
+            rest = m.group(3).strip()
+            if len(raw_head) >= 2 and raw_head.isascii():
+                pos_key = re.sub(r"[^a-z0-9]", "", pos_raw.lower())
+                if pos_key.startswith("v") and pos_key not in _STEINGASS_EN_POS_MAP:
+                    pos_key = "v"
+                pos = _STEINGASS_EN_POS_MAP.get(pos_key, "")
+                current = {
+                    "id": f"steingass-en-ar-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": raw_head.lower(),
+                    "printed_headword": raw_head,
+                    "pos": pos,
+                    "parts": [f"{pos_raw} {rest}".strip()],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 40:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 6 or len(re.findall(r"[A-Za-z\u0621-\u064A]", body)) < 4:
+            continue
+        if not e.get("pos"):
+            e.pop("pos", None)
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
@@ -797,6 +1245,10 @@ OCR_PARSERS = {
     "zenker-1866": parse_zenker_1866_ocr,
     "vullers-1855": parse_vullers_1855_ocr,
     "vullers-1864-vol2": parse_vullers_1864_vol2_ocr,
+    "pape-1864": parse_pape_1864_ocr,
+    "bretschneider-1840": parse_bretschneider_1840_ocr,
+    "steingass-1892-fa": parse_steingass_1892_fa_ocr,
+    "steingass-1882-en-ar": parse_steingass_1882_en_ar_ocr,
 }
 
 
@@ -845,7 +1297,13 @@ def write_ocr_tei(
             )
             variant_orth = (
                 f'<orth type="printed" xml:lang="{escape(spec.lang)}">{escape(printed)}</orth>'
-                if printed != e["headword"] and spec.lang in ("fa", "ar", "syc")
+                if printed != e["headword"] and spec.lang in ("fa", "ar", "syc", "grc")
+                else ""
+            )
+            romanized = e.get("romanized", "")
+            roman_orth = (
+                f'<orth type="romanized" xml:lang="{escape(spec.lang)}-Latn">{escape(romanized)}</orth>'
+                if romanized and romanized != e["headword"]
                 else ""
             )
             gram_xml = f"<gramGrp><pos>{escape(e['pos'])}</pos></gramGrp>" if e.get("pos") else ""
@@ -856,7 +1314,7 @@ def write_ocr_tei(
             )
             tf.write(
                 f'<entry xml:id="{escape(e["id"])}" n="{escape(label_attr)}">'
-                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}</form>'
+                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}{roman_orth}</form>'
                 f"{gram_xml}{senses_xml}"
                 f'<note type="review">needs_review</note>'
                 f"<note>{escape(note)}</note>"

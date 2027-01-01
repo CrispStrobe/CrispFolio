@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
@@ -275,6 +276,42 @@ class Collection {
 final _loadedWorks = <String, List<Work>>{};
 final _loadingWorks = <String, Future<List<Work>>>{};
 Future<List<Work>?> Function(String)? _readerIndex;
+
+/// Decode the release catalogue used by the Pages reader. A caller that only
+/// needs the dataset supplements can avoid constructing all the other rows.
+Map<String, List<Work>> decodeReaderIndex(
+  Uint8List bytes, {
+  String? commit,
+  String? dataset,
+  String? collection,
+}) {
+  final rows = const LineSplitter().convert(utf8.decode(unpacked(bytes)));
+  final header = rows.firstOrNull?.split('\t');
+  final sha = RegExp(r'^[a-f0-9]{40}$');
+  if (header == null ||
+      header.length != 3 ||
+      header[0] != 'crispfolio-reader-index-v2' ||
+      !sha.hasMatch(header[1]) ||
+      !sha.hasMatch(header[2]) ||
+      (commit != null && header[1] != commit) ||
+      (dataset != null && header[2] != dataset)) {
+    throw const FormatException('Different reader index revision');
+  }
+  final result = <String, List<Work>>{};
+  for (final line in rows.skip(1)) {
+    final tab = line.indexOf('\t');
+    if (tab < 1) throw const FormatException('Incomplete reader index');
+    final id = line.substring(0, tab);
+    if (collection == null || collection == id) {
+      (result[id] ??= []).add(Work(line.substring(tab + 1)));
+    }
+  }
+  return {for (final entry in result.entries) entry.key: List<Work>.unmodifiable(entry.value)};
+}
+
+/// Dataset-only editions are present when a release index has been configured.
+Future<List<Work>> datasetReaderWorks() =>
+    _readerIndex == null ? Future.value(const []) : worksOf(datasetEtextCollection);
 
 /// Supply an already validated release index before any collection lookups.
 /// A null result allows generated collection modules as an offline fallback.

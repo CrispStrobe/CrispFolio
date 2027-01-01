@@ -290,6 +290,62 @@ ImportResult importArabicChainBank(String source, PackInfo info) {
   return out.result;
 }
 
+/// OMW Hebrew. A leading ! qualifies the cross-language mapping, not
+/// the Hebrew definition. GAP and PSEUDOGAP are not lexical entries.
+ImportResult importHebrewWordNet(String source, PackInfo info) {
+  final out = _Articles(info);
+  final senses = <String, Map<String, bool>>{};
+  final definitions = <String, Set<String>>{};
+  final id = RegExp(r'^\d{8}-[nvars]$');
+  for (final line in const LineSplitter().convert(source)) {
+    final row = line.split('\t');
+    if (row.length < 3 || !id.hasMatch(row.first)) continue;
+    if (row[1] == 'heb:def' && row.length >= 4) {
+      final gloss = row.skip(3).join(' ').trim();
+      if (gloss.isNotEmpty) (definitions[row.first] ??= {}).add(gloss);
+    } else if (row[1] == 'heb:lemma') {
+      final raw = row[2].trim();
+      if (const {'GAP!', 'PSEUDOGAP!', 'GAP', 'PSEUDOGAP'}.contains(raw)) continue;
+      final word = raw.replaceFirst(RegExp(r'^!'), '').trim();
+      if (word.isNotEmpty) (senses[row.first] ??= {})[word] = raw.startsWith('!');
+    }
+  }
+  if (senses.isEmpty) throw const FormatException('No Hebrew WordNet lemmas');
+  for (final MapEntry(key: sense, value: words) in senses.entries) {
+    final pos = normalizeLexiconPos(sense.split('-').last);
+    final glosses = definitions[sense]?.toList() ?? const <String>[];
+    for (final MapEntry(key: word, value: approx) in words.entries) {
+      final synonyms = words.keys.where((w) => w != word).toList();
+      final link = 'Princeton WordNet 3.0 synset: ${approx ? "≈ " : ""}$sense';
+      out.add(
+        word,
+        [...glosses, if (synonyms.isNotEmpty) 'Synonyms: ${synonyms.join(', ')}', link],
+        layers: {
+          'synset': sense,
+          if (approx) 'approximateMapping': '1',
+          if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          if (pos.isNotEmpty) 'pos': pos,
+        },
+        definitions: {for (var i = 0; i < glosses.length; i++) i},
+        partOfSpeech: pos.isEmpty ? null : pos,
+        senses: [
+          LexicalSenseRecord(
+            id: sense,
+            order: 1,
+            definition: glosses.isNotEmpty
+                ? glosses.join(' · ')
+                : synonyms.isNotEmpty
+                ? synonyms.join(', ')
+                : link,
+            labels: [link],
+          ),
+        ],
+      );
+    }
+  }
+  return out.result;
+}
+
 /// Keeps Arabic WordNet's senses distinct and links words within each synset.
 ImportResult importArabicWordNet(String source, PackInfo info) {
   final out = _Articles(info);
@@ -316,6 +372,7 @@ ImportResult importArabicWordNet(String source, PackInfo info) {
         lines,
         layers: {
           if (synonyms.isNotEmpty) 'synonyms': synonyms.join('|'),
+          'synset': sense,
           if (normPos.isNotEmpty) 'pos': normPos,
         },
         partOfSpeech: normPos.isNotEmpty ? normPos : null,
@@ -686,10 +743,17 @@ ImportResult importTeiDictionary(String source, PackInfo info) {
         )
         .map((p) => _line(p.innerText))
         .firstWhere((p) => p.isNotEmpty, orElse: () => '');
-    final reviewStatus = _named(e, {'note'})
+    var reviewStatus = _named(e, {'note'})
         .where((n) => n.getAttribute('type') == 'review')
         .map((n) => _line(n.innerText))
         .firstWhere((t) => t.isNotEmpty, orElse: () => '');
+    if (reviewStatus.isEmpty &&
+        _named(e, {'note'}).any((n) {
+          final lower = n.innerText.toLowerCase();
+          return lower.contains('needs_review') || lower.contains('needs review');
+        })) {
+      reviewStatus = 'needs_review';
+    }
     final entryNotes = <String>[
       for (final etym in _named(e, {'etym'}))
         if (_line(etym.innerText) case final t when t.isNotEmpty) t,

@@ -9,9 +9,12 @@ import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart'
     show
         CorpusText,
+        Work,
         noteSourceOf,
         collections,
         corpusTexts,
+        datasetEtextCollection,
+        datasetReaderWorks,
         manuscriptBooks,
         manuscriptCredit,
         manuscriptReadings,
@@ -74,6 +77,8 @@ part 'commands/research_methods.dart';
 part 'commands/standoff_alignment_commands.dart';
 part 'commands/study_job_commands.dart';
 part 'commands/words.dart';
+part 'commands/arabic_inflection.dart';
+part 'commands/arabic_paradigms.g.dart';
 part 'commands/arabic_adverbs.dart';
 part 'commands/arabic_clauses.dart';
 part 'commands/arabic_demonstratives.dart';
@@ -82,6 +87,8 @@ part 'commands/classical_layer.dart';
 part 'commands/arabic_verbs.dart';
 part 'commands/meaning.dart';
 part 'commands/reference.dart';
+part 'commands/wordnet_ili_data.dart';
+part 'commands/wordnet_links.dart';
 part 'commands/concordance.dart';
 part 'commands/browse.dart';
 part 'commands/editorial.dart';
@@ -92,6 +99,7 @@ part 'commands/dh_commands.dart';
 part 'commands/graph_commands.dart';
 part 'commands/philology_commands.dart';
 part 'commands/benchmark_commands.dart';
+part 'commands/reuse_budget_commands.dart';
 part 'commands/commentary_map_commands.dart';
 
 typedef Json = Map<String, Object?>;
@@ -229,6 +237,7 @@ final List<Command> commands = [
   ..._graphCommands,
   ..._philologyCommands,
   ..._benchmarkCommands,
+  ..._reuseBudgetCommands,
   ..._commentaryMapCommands,
 ];
 

@@ -69,6 +69,15 @@ try {
   console.log('Reader started');
   const version = await page.evaluate(async () => (await fetch('version.json', {cache: 'no-store'})).json());
   assert.equal(version.commit, commit);
+  if (version.cacheVersion) {
+    const expected = [commit, version.datasetRevision, version.buildUtc].join('|');
+    const builds = await page.evaluate(() => {
+      const {readerShell, readerApp} = document.documentElement.dataset;
+      return [readerShell, readerApp];
+    });
+    assert.deepEqual(builds, [expected, expected], 'HTML or compiled reader is stale');
+    console.log('HTML and running Dart match', expected);
+  }
   const home = await tree();
   const sections = ['Browse', 'Downloaded and recent', 'Dictionaries and notes'].map(v => home.indexOf(v));
   assert.ok(sections[0] >= 0 && sections[0] < sections[1] && sections[1] < sections[2]);
@@ -196,6 +205,25 @@ try {
   await expectText('10 CAMeL Morph readings');
   assert.match(await tree(), /10 CAMeL Morph readings .*يُرْزَقْ.*jussive/);
   console.log('Munqidh 27.23 showed the passive jussive in word and sentence study');
+  await page.goto(new URL('#/read/munqidh,munqidh-en-machine/1.5', site).href);
+  await page.reload({waitUntil: 'domcontentloaded'});
+  await enable();
+  await expectText('Details of 1.5', 120000);
+  if (!(await tree()).includes('Reading view Word by word')) {
+    await tap(/Reading view/);
+    await tap(/Word by word/, 'menuitem');
+  }
+  await tap(/^وَ?لَ?م/);
+  await expectText('and · conjunction');
+  await expectText('did not · negative particle · governs the jussive');
+  assert.doesNotMatch(await tree(), /Root · (Arabic ChainBank|Lisān)|cinch \(chair\)|Vowel marks via الكتاب المقدس/);
+  await expectText('Input without vowel marks');
+  await tap(/Input without vowel marks/);
+  await expectText('Input with vowel marks');
+  assert.doesNotMatch(await tree(), /Predict with(out)? vowel marks|Review next vocalization|never seen with points/);
+  await tap(/Input with vowel marks/);
+  await expectText('Input without vowel marks');
+
 
   // Start at the public link with neither edition installed. Exercise both
   // selectors against the actual downloaded Bible packs and reload the link.

@@ -11,8 +11,12 @@ from tool.multiscript_ocr_tei import (
     OCR_SPECS,
     load_pages_jsonl,
     parse_barb_1886_ocr,
+    parse_bretschneider_1840_ocr,
     parse_freytag_1837_ocr,
+    parse_pape_1864_ocr,
     parse_sen_1841_ocr,
+    parse_steingass_1882_en_ar_ocr,
+    parse_steingass_1892_fa_ocr,
     parse_vullers_1855_ocr,
     parse_vullers_1864_vol2_ocr,
     parse_wahrmund_1870_ocr,
@@ -288,6 +292,154 @@ class MultiscriptOcrTeiTest(unittest.TestCase):
         self.assertIn("8 (0015)", entries[0]["volume"])
         self.assertEqual(OCR_SPECS["vullers-1864-vol2"].licence, "LicenseRef-NoC-NC-1.0")
         self.assertIn("digitized by Google", OCR_SPECS["vullers-1864-vol2"].credit)
+
+    def test_pape_1864_extracts_polytonic_greek_and_german_senses(self) -> None:
+        pages = [
+            {
+                "volume": "1",
+                "volume_order": 1,
+                "page": 150,
+                "canvas_label": "0150",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "182 ᾿Αμφιπεριίσταμαι",
+                            "γοντο, die Aerzte waren um ſie geſchäftig, pflegten ſie,",
+                            "ἀμφι-περι-ίσταμαι, ſich rings umherſtellen, τινά, um Einen, Qu. Sm. 3, 201.",
+                            "a ἀμφι-περι-κλάω, rings umher zerbrechen.",
+                            "ἀμφι-πλίσσω (umfalten), die Beine ausſpreizen, Poll. 2, 172.",
+                        ],
+                    }
+                ],
+            },
+            {
+                "volume": "2",
+                "volume_order": 2,
+                "page": 150,
+                "canvas_label": "0150",
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "142 Μεταβολία",
+                            "| μετα-βολικός, ή, όν, zur Veränderung, bef. zum Waarenumtauſch gehörig — Bei den Gramm. ſind μεταβολικά die vocales ancipites.",
+                            "μετα-βούλευμα, τό, der geänderte Beſchluß, Sp.",
+                        ],
+                    }
+                ],
+            },
+        ]
+        entries = parse_pape_1864_ocr(pages)
+        self.assertEqual(
+            [e["headword"] for e in entries],
+            ["ἀμφιπεριίσταμαι", "ἀμφιπερικλάω", "ἀμφιπλίσσω", "μεταβολικός", "μεταβούλευμα"],
+        )
+        self.assertEqual(entries[0]["printed_headword"], "ἀμφι-περι-ίσταμαι")
+        self.assertEqual(entries[0]["pos"], "verb")
+        self.assertIn("sich rings umherstellen", entries[0]["body"])
+        self.assertEqual(entries[3]["pos"], "adj")
+        self.assertEqual(len(entries[3]["senses"]), 2)
+        self.assertEqual(entries[4]["pos"], "noun")
+        self.assertIn("Beschluß", entries[4]["body"])
+        self.assertIn("scan 0150", entries[0]["volume"])
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, tei_path = write_ocr_tei(
+                OCR_SPECS["pape-1864"],
+                entries,
+                Path(tmp),
+                source_sha256="b" * 64,
+            )
+            root = ET.fromstring(tei_path.read_text(encoding="utf-8"))
+            ns = {"tei": "http://www.tei-c.org/ns/1.0"}
+            orths = [el.text for el in root.findall(".//tei:entry[1]//tei:orth", ns)]
+            self.assertEqual(orths, ["ἀμφιπεριίσταμαι", "ἀμφι-περι-ίσταμαι"])
+
+    def test_bretschneider_1840_extracts_greek_to_latin_entries(self) -> None:
+        pages = [
+            {
+                "page": 60,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "46 ΑΠΟΚ—",
+                            "; ᾿Ἀπόκρισις» εως, ἡ, (ab ἀποκρίνομαι, quod vid.) responsio, Luc. 2, 47. — 2) sermo alloquentis.",
+                            "Κρημνός. οῦ, ὁ, (a κρεμάννυμι) declivitas loci, locus praeruptus; praecipitium. Matth. 8, 32.",
+                            "Δίψυχος, ov, (ex δίς et ψυχή) proprie: divisus mente, ambiguus; dubius, incertus. Iac. 1, 8.",
+                        ],
+                    }
+                ],
+            }
+        ]
+        entries = parse_bretschneider_1840_ocr(pages)
+        self.assertEqual([e["headword"] for e in entries], ["ἀπόκρισις", "κρημνός", "δίψυχος"])
+        self.assertEqual(entries[0]["printed_headword"], "Ἀπόκρισις")
+        self.assertEqual(entries[0]["pos"], "noun")
+        self.assertEqual(len(entries[0]["senses"]), 2)
+        self.assertEqual(entries[1]["pos"], "noun")
+        self.assertEqual(entries[2]["pos"], "adj")
+        self.assertGreaterEqual(len(entries[2]["senses"]), 2)
+
+    def test_steingass_1892_fa_and_1882_en_ar_parsers(self) -> None:
+        fa_pages = [
+            {
+                "page": 100,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "۱ اک",
+                            "A \u200fاکتساب\u200e iktisab (v.n. 8 of \u200fکسب\u200e), Gaining, acquiring; striving to gain.",
+                            "A \u200fاکتم\u200e aktam, Gor-bellied, satiated.",
+                            "\u200fیکرو\u200e yak-ru, Unanimous; sincere, pure ;—yak-ru kardan, To give up.",
+                        ],
+                    }
+                ],
+            }
+        ]
+        fa = parse_steingass_1892_fa_ocr(fa_pages)
+        self.assertEqual([e["headword"] for e in fa], ["اکتساب", "اکتم", "یکرو"])
+        self.assertEqual(fa[0]["romanized"], "iktisab")
+        self.assertEqual(fa[0]["pos"], "verb")
+        self.assertGreaterEqual(len(fa[0]["senses"]), 2)
+        self.assertEqual(fa[2]["romanized"], "yak-ru")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            _, tei_path = write_ocr_tei(
+                OCR_SPECS["steingass-1892-fa"],
+                fa,
+                Path(tmp),
+                source_sha256="c" * 64,
+            )
+            root = ET.fromstring(tei_path.read_text(encoding="utf-8"))
+            ns = {"tei": "http://www.tei-c.org/ns/1.0"}
+            orths = [el.text for el in root.findall(".//tei:entry[1]//tei:orth", ns)]
+            self.assertEqual(orths, ["اکتساب", "iktisab"])
+
+        en_pages = [
+            {
+                "page": 15,
+                "columns": [
+                    {
+                        "column": 1,
+                        "lines": [
+                            "Abs]",
+                            "ABSOLVE, v. \u200fغفر\u200e gafar, yagfir; \u200fأغتفر\u200e igtafar, yagtafir.",
+                            "ABSORB, 2. (imbibe) \u200fشرب\u200e sarib, yasrab.—(wholly to engage) \u200fشغل\u200e sagal.",
+                            "VELLUM, 8. \u200fرق\u200e raqq (pl. \u200fرقوق\u200e ruquq).",
+                        ],
+                    }
+                ],
+            }
+        ]
+        en = parse_steingass_1882_en_ar_ocr(en_pages)
+        self.assertEqual([e["headword"] for e in en], ["absolve", "absorb", "vellum"])
+        self.assertEqual(en[0]["pos"], "verb")
+        self.assertEqual(en[1]["pos"], "verb")
+        self.assertEqual(len(en[1]["senses"]), 2)
+        self.assertEqual(en[2]["pos"], "noun")
 
 
 if __name__ == "__main__":

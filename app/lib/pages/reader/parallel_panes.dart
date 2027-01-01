@@ -9,11 +9,13 @@ class _ReopenPanes extends StatelessWidget {
     required this.sourceRef,
     required this.targetRef,
     this.sessionId,
+    this.matching,
   });
 
   final Pack source;
   final String targetId, sourceRef, targetRef;
   final String? sessionId;
+  final ({MeaningSearchModel? model})? matching;
 
   @override
   Widget build(BuildContext context) {
@@ -56,6 +58,7 @@ class _ReopenPanes extends StatelessWidget {
           sourcePassage: left.single,
           targetPassage: right.single,
           sessionId: sessionId,
+          matching: matching,
         );
       },
     );
@@ -74,12 +77,14 @@ class ParallelPanesPage extends StatefulWidget {
     required this.targetPassage,
     this.refinement,
     this.sessionId,
+    this.matching,
   });
 
   final Pack source, target;
   final int sourcePassage, targetPassage;
   final ParallelRefinement? refinement;
   final String? sessionId;
+  final ({MeaningSearchModel? model})? matching;
 
   @override
   State<ParallelPanesPage> createState() => _ParallelPanesPageState();
@@ -92,6 +97,7 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
     ParallelScrollIndex(widget.target, widget.source),
   ];
   late final _positions = [widget.sourcePassage, widget.targetPassage];
+  late final _canMatch = !standTogether(widget.source, widget.target);
   late final _anchors = [..._positions];
   late final _tokens = <int?>[
     for (var i = 0; i < 2; i++)
@@ -103,6 +109,7 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
   final _jumps = [0, 0];
   final _paneKeys = [GlobalKey<_ParallelPaneState>(), GlobalKey<_ParallelPaneState>()];
   bool _locked = false, _tempIndependent = false, _continuous = false, _estimated = false;
+  bool _matching = false;
   int _driver = 0;
   String? _notice;
 
@@ -112,10 +119,120 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (!mounted) return;
       unawaited(ShelfScope.read(context).hydrateStandoff(widget.source, widget.target));
+      if (widget.matching case (:final model)) unawaited(_matchSentences(model));
     });
   }
 
+  Future<void> _matchSentences(MeaningSearchModel? model) async {
+    final shelf = ShelfScope.read(context);
+    final source = widget.source, target = widget.target;
+    final pair = (source.info.id, target.info.id);
+    if (_matching || shelf.linking.containsKey(pair)) return;
+    setState(() => _matching = true);
+    try {
+      if (model != null && !shelf.installedModels.contains(model.id)) {
+        await shelf.notices.during(
+          tr('Downloading: {0}', [trMessage(model.title)]),
+          shelf.getModel(model),
+          progress: () => shelf.modelDownloads[model.id],
+          onCancel: () => shelf.cancelModelDownload(model.id),
+        );
+        if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+        if (!shelf.installedModels.contains(model.id)) return;
+      }
+      final id = await shelf.notices.during(
+        tr('Matching {0}. You can go on reading.', [target.info.shownTitle]),
+        shelf.linkWords(pair.$1, pair.$2, semantic: model, autoSemantic: false),
+        progress: () => shelf.linking[pair],
+        onCancel: () => shelf.cancelLinking(pair.$1, pair.$2),
+      );
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true || !shelf.has(id)) return;
+      final matched = await shelf.open(id);
+      if (!mounted || ModalRoute.of(context)?.isCurrent != true) return;
+      final at = _positions.first;
+      if (!standTogether(source, matched) || partBeside(source, at, matched).isEmpty) {
+        shelf.notices.say(
+          tr('No unique corresponding passage in this edition.'),
+          kind: NoticeKind.warning,
+        );
+        return;
+      }
+      if (matched.info.notes.any((n) => n.startsWith(matchDoubt))) {
+        shelf.notices.say(
+          tr('Not all sentences of {0} could be matched with certainty.', [target.info.shownTitle]),
+          kind: NoticeKind.warning,
+        );
+      }
+      final ref = source.refs[at], compared = [id];
+      shelf.views[pair.$1] = ReadingView.columns;
+      shelf.beside[pair.$1] = id;
+      unawaited(
+        Navigator.of(context).pushReplacement<void, void>(
+          MaterialPageRoute(
+            settings: RouteSettings(
+              name: readerRouteName(pair.$1, compared: compared, ref: ref),
+            ),
+            builder: (_) => ReaderPage(id: pair.$1, compared: compared, ref: ref),
+          ),
+        ),
+      );
+    } on CancelledException {
+      // These editions can continue to be read independently.
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    } finally {
+      if (mounted) setState(() => _matching = false);
+    }
+  }
+
   bool get _syncActive => _locked && !_tempIndependent;
+
+  Future<void> _replaceEdition(String column, String choice) async {
+    final shelf = ShelfScope.read(context);
+    final index = _packs.indexWhere((p) => p.info.id == column);
+    if (index < 0) return;
+    final id = choice.startsWith(_downloadPrefix)
+        ? choice.substring(_downloadPrefix.length)
+        : choice;
+    if (id == column) return;
+    if (!shelf.has(id)) {
+      final offer = (await knownText(shelf, id))?.$2;
+      if (offer == null || !mounted) return;
+      await getEntry(shelf, offer.entry);
+    }
+    if (!mounted || !shelf.has(id)) return;
+    final kept = _packs[1 - index];
+    final next = await shelf.open(id);
+    if (!mounted || next.passageCount == 0) return;
+    var unchanged = _positions[1 - index];
+    int replacement;
+    if (id == kept.info.id) {
+      replacement = unchanged;
+      unchanged = _positions[index];
+    } else {
+      await shelf.prepareStandoff(kept, next);
+      if (!mounted) return;
+      final aligned = partBeside(kept, unchanged, next).firstOrNull;
+      final saved = shelf.places[id];
+      replacement = aligned != null
+          ? next.passageOf(aligned.from)
+          : saved == null
+          ? 0
+          : next.find(saved).firstOrNull ?? 0;
+    }
+    final remaining = id == kept.info.id ? _packs[index] : kept;
+    final left = index == 0 ? next : remaining;
+    final right = index == 0 ? remaining : next;
+    final leftRef = left.refs[index == 0 ? replacement : unchanged];
+    final rightRef = right.refs[index == 0 ? unchanged : replacement];
+    await openReader(
+      context,
+      left.info.id,
+      compared: [right.info.id],
+      ref: leftRef,
+      parallelRef: rightRef,
+    );
+  }
 
   void _setLocked(bool value) {
     setState(() {
@@ -285,9 +402,27 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
         autofocus: true,
         skipTraversal: true,
         child: Scaffold(
+          bottomNavigationBar: const StatusBar(),
           appBar: AppBar(
             title: Text(tr('Independent parallel panes')),
             actions: [
+              if (_canMatch)
+                IconButton(
+                  tooltip: tr('Match the sentences'),
+                  icon: const Icon(Icons.compare_arrows),
+                  onPressed: _matching
+                      ? null
+                      : () {
+                          final shelf = ShelfScope.read(context);
+                          final model = alignmentModel(
+                            shelf.installedModels,
+                            widget.source,
+                            widget.target,
+                            fast: shelf.linksFast,
+                          );
+                          unawaited(_matchSentences(model));
+                        },
+                ),
               PopupMenuButton<String>(
                 tooltip: tr('Save or share both panes'),
                 icon: const Icon(Icons.bookmark_add_outlined),
@@ -315,6 +450,17 @@ class _ParallelPanesPageState extends State<ParallelPanesPage> {
           body: SafeArea(
             child: Column(
               children: [
+                _EditionSelectors(
+                  view: ReadingView.columns,
+                  base: widget.source.info,
+                  compared: [widget.target],
+                  others: [
+                    for (final p in ShelfScope.of(context).packs)
+                      if (isParallelCandidate(widget.source.info, p)) p,
+                  ],
+                  downloads: () => const [],
+                  onChoose: (column, selection) => unawaited(_replaceEdition(column, selection)),
+                ),
                 Row(
                   children: [
                     Expanded(
@@ -726,7 +872,18 @@ class _ParallelPaneState extends State<_ParallelPane> {
     child: Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
-        Text(widget.pack.refs[p], style: Theme.of(context).textTheme.labelSmall),
+        Text(
+          [
+            widget.pack.refs[p],
+            ...{
+              for (final mark in widget.pack.pagesIn(widget.pack.start(p), widget.pack.end(p)))
+                if (mark.data['printed_folio'] ?? mark.data['n'] case final label?
+                    when label.isNotEmpty)
+                  label,
+            },
+          ].join(' · '),
+          style: Theme.of(context).textTheme.labelSmall,
+        ),
         const SizedBox(height: 4),
         Text(
           _passageText(p),

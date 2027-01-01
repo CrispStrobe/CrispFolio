@@ -2210,13 +2210,21 @@ const _evalUdCommand = Command(
   'eval-ud',
   'evaluate_ud_annotations',
   'Evaluate Universal Dependencies predictions (UPOS, XPOS, UFeats, Lemma, AllTags, UAS, LAS, '
-      'per-deprel F1, and UPOS confusion pairs) against a held-out gold treebank pack or raw '
-      'CoNLL-U text. Supports DH-07 model qualification offline.',
+      'per-deprel F1, and UPOS confusion pairs) against a held-out gold treebank pack, raw '
+      'CoNLL-U text, or a versioned benchmark manifest (@file) with ud_checks across treebanks.',
   [
-    Param('predicted', 'Predicted installed text ID (or omit when passing predicted_conllu)'),
-    Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
+    Param(
+      'predicted',
+      'Predicted installed text ID (or omit when passing predicted_conllu/manifest)',
+    ),
+    Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu/manifest)'),
     Param('predicted_conllu', 'Optional raw predicted CoNLL-U text', table: true),
     Param('gold_conllu', 'Optional raw gold CoNLL-U text', table: true),
+    Param(
+      'manifest',
+      'Optional JSON benchmark manifest (inline JSON or @path/to/manifest.json) with ud_checks',
+      table: true,
+    ),
     Param(
       'alignment',
       'pretokenized (strict) or raw_text (character-range coverage)',
@@ -2228,7 +2236,11 @@ const _evalUdCommand = Command(
       type: 'integer',
       fallback: 30,
     ),
-    Param('format', 'Output format: text, json, or markdown', fallback: 'text'),
+    Param(
+      'format',
+      'Output format: text, json, markdown, or verify (manifest JSON with nonzero CLI exit on failure)',
+      fallback: 'text',
+    ),
   ],
   _evalUd,
   _showEvalUd,
@@ -2239,6 +2251,7 @@ Future<Json> _evalUd(Library library, Json a) async {
   final goldId = (a['gold'] as String?)?.trim() ?? '';
   final predRaw = (a['predicted_conllu'] as String?)?.trim() ?? '';
   final goldRaw = (a['gold_conllu'] as String?)?.trim() ?? '';
+  final rawManifest = (a['manifest'] as String?)?.trim() ?? '';
   final maxMis = a['max_mismatches'] as int;
   final alignment = a['alignment'] as String;
   if (!const {'pretokenized', 'raw_text'}.contains(alignment)) {
@@ -2246,8 +2259,103 @@ Future<Json> _evalUd(Library library, Json a) async {
   }
   final format = (a['format'] as String).trim().toLowerCase();
   if (maxMis < 0 || maxMis > 200) throw UserError('max_mismatches must be between 0 and 200');
-  if (!const {'text', 'json', 'markdown'}.contains(format)) {
-    throw UserError('Unknown format "$format": use text, json, or markdown');
+  if (!const {'text', 'json', 'markdown', 'verify'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, markdown, or verify');
+  }
+
+  if (a.containsKey('manifest')) {
+    if (rawManifest.isEmpty) {
+      throw UserError('Benchmark manifest JSON cannot be empty');
+    }
+    final StudyBenchmarkManifest manifest;
+    try {
+      manifest = parseStudyBenchmarkManifest(rawManifest);
+    } on FormatException catch (e) {
+      throw UserError('Invalid benchmark manifest: ${e.message}');
+    }
+    if (manifest.udChecks.isEmpty) {
+      throw UserError('Benchmark manifest contains no ud_checks');
+    }
+    final installed = {for (final info in library.packs) info.id};
+    final packsById = <String, Pack>{};
+    final sources = <Json>[];
+    for (final id in manifest.requiredPackIds) {
+      if (installed.contains(id)) {
+        final pack = await openOnce(library, id);
+        packsById[id] = pack;
+        sources.add(_source(pack.info));
+      }
+    }
+    final ({List<UdTreebankSummary> treebanks, List<BenchmarkAssertion> assertions}) res;
+    try {
+      res = evaluateUdManifest(
+        manifest,
+        packsById,
+        maxMismatches: maxMis,
+        validateV2: manifest.schemaVersion == 2,
+      );
+    } on FormatException catch (e) {
+      throw UserError('Invalid benchmark manifest: ${e.message}');
+    }
+    final passed = res.assertions.where((x) => x.passed).length;
+    final failed = res.assertions.length - passed;
+    final payload = <String, Object?>{
+      'suite_id': manifest.suiteId,
+      'version': manifest.version,
+      'evidence_kind': manifest.evidenceKind.name,
+      'manifest_schema_version': manifest.schemaVersion,
+      'summary': {
+        'all_passed': failed == 0,
+        'passed': passed,
+        'failed': failed,
+        'total': res.assertions.length,
+        'treebanks': res.treebanks.length,
+      },
+      'treebanks': [for (final t in res.treebanks) t.toJson()],
+      'assertions': [for (final x in res.assertions) x.toJson()],
+      'failures': [
+        for (final x in res.assertions)
+          if (!x.passed) x.toJson(),
+      ],
+      if (sources.isNotEmpty) 'sources': sources,
+      'format': format,
+    };
+    String? rendered;
+    if (format == 'markdown') {
+      String pctOrNa(double v, int scored) =>
+          scored == 0 ? 'unavailable' : '${(v * 100.0).toStringAsFixed(2)}%';
+      String optPct(double? v) => v == null ? 'unavailable' : '${(v * 100.0).toStringAsFixed(2)}%';
+      final md = StringBuffer()
+        ..writeln('# UD Grammar Evaluation — ${manifest.suiteId} (${manifest.version})')
+        ..writeln()
+        ..writeln(
+          '- **Evidence class:** `${manifest.evidenceKind.name}` · '
+          '**Checks:** $passed/${res.assertions.length} passed ($failed failed)',
+        )
+        ..writeln()
+        ..writeln(
+          '| Treebank | Lang | Alignment | Aligned / Gold Tok | Sent F1 | UPOS | Lemma | Morph F1 | UAS | LAS |',
+        )
+        ..writeln('|---|---|---|---:|---:|---:|---:|---:|---:|---:|');
+      for (final u in res.treebanks) {
+        final r = u.report;
+        final sentDen = r.goldSentences + r.predictedSentences;
+        final sentF1 = sentDen == 0 ? null : (2.0 * r.alignedSentences / sentDen);
+        md.writeln(
+          '| `${u.treebank}` | `${u.language}` | `${u.alignment}` | '
+          '${r.evaluatedTokens}/${r.goldTokens} | ${optPct(sentF1)} | '
+          '${pctOrNa(r.uposAccuracy, r.uposScored)} | '
+          '${pctOrNa(r.lemmaAccuracy, r.lemmaScored)} | '
+          '${optPct(r.morphF1)} | '
+          '${pctOrNa(r.uas, r.syntaxScored)} | '
+          '${pctOrNa(r.las, r.lasScored)} |',
+        );
+      }
+      rendered = md.toString();
+    } else if (format == 'verify' || format == 'json') {
+      rendered = const JsonEncoder.withIndent('  ').convert(payload);
+    }
+    return {...payload, 'output': ?rendered};
   }
 
   final Pack predPack;
@@ -2268,7 +2376,7 @@ Future<Json> _evalUd(Library library, Json a) async {
     predPack = await openOnce(library, predId);
     sources.add(_source(predPack.info));
   } else {
-    throw UserError('Provide either predicted text ID or predicted_conllu');
+    throw UserError('Provide either predicted text ID, predicted_conllu, or manifest');
   }
 
   if (goldRaw.isNotEmpty) {
@@ -2277,7 +2385,7 @@ Future<Json> _evalUd(Library library, Json a) async {
     goldPack = await openOnce(library, goldId);
     sources.add(_source(goldPack.info));
   } else {
-    throw UserError('Provide either gold text ID or gold_conllu');
+    throw UserError('Provide either gold text ID, gold_conllu, or manifest');
   }
 
   final report = evaluateUdPacks(
@@ -2296,6 +2404,33 @@ Future<Json> _evalUd(Library library, Json a) async {
 
 String _showEvalUd(Json r) {
   if (r['output'] case final String out) return out;
+  if (r['treebanks'] case final List<Object?> rawTreebanks) {
+    final sum = (r['summary'] as Map).cast<String, Object?>();
+    final lines = <String>[
+      'UD Manifest Evaluation: ${r['suite_id']} (${r['version']}) [${r['evidence_kind']}] — '
+          '${sum['passed']}/${sum['total']} passed (${sum['failed']} failed)',
+    ];
+    for (final raw in rawTreebanks) {
+      final tb = (raw as Map).cast<String, Object?>();
+      final m = (tb['metrics_pct'] as Map).cast<String, Object?>();
+      final align = (tb['alignment'] as Map).cast<String, Object?>();
+      String metric(String key) => m[key] == null ? 'unavailable' : '${m[key]}%';
+      lines.add(
+        '  ${tb['treebank']} (${tb['language']}, ${align['mode']}): '
+        '${tb['evaluated_tokens']}/${tb['gold_tokens']} tok · '
+        'UPOS ${metric('upos')} · Lemma ${metric('lemma')} · '
+        'Morph F1 ${metric('morph_f1')} · UAS ${metric('uas')} · LAS ${metric('las')}',
+      );
+    }
+    for (final a in _list(r, 'assertions')) {
+      final tag = a['status'] == 'passed' ? 'PASS' : (a['status'] ?? 'FAIL');
+      lines.add(
+        '    [$tag] ${a['case_id']}: ${a['metric']} '
+        'expected=${a['expected']} observed=${a['observed']}',
+      );
+    }
+    return lines.join('\n');
+  }
   final m = (r['metrics_pct'] as Map).cast<String, Object?>();
   String metric(String key) => m[key] == null ? 'unavailable' : '${m[key]}%';
   final lines = <String>[

@@ -144,7 +144,11 @@ const _names = <String, List<String>>{
   'Bernard of Cluny': ['Bernardus Cluniacensis'],
   'Berner of Homblières': ['Bernerus Humolariensis'],
   'Bidel Dehlavi': ['بیدل دهلوی', 'Bedil'],
-  'Boethius': ['Boethius. Severinus', 'Anicius Manlius Severinus Boethius'],
+  'Boethius': [
+    'Boethius. Severinus',
+    'Anicius Manlius Severinus Boethius',
+    'Boethius (Anicius Manlius Severinus Boethius)',
+  ],
   'Bonaventure': ['Bonaventura', 'Bonaventura de Balneoregio'],
   'Boniface of Mainz': ['Bonifacius Moguntinus'],
   'Braulio of Zaragoza': ['Braulio Caesaraugustanus', 'Braulio Caesaraugustiani Episcopus'],

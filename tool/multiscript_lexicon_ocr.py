@@ -261,6 +261,39 @@ def count_scripts(text: str) -> dict[str, int]:
     return counts
 
 
+def trim_dark_borders(img: Image.Image, *, threshold: int = 160) -> Image.Image:
+    """Trim dark scanner borders / book-gutter shadows along left and right edges.
+
+    Uses Pillow's C box-filter resize to compute column mean brightness across
+    the central 60% vertical band in <1 ms. Leaves clean white-margin pages
+    untouched.
+    """
+    w, h = img.size
+    if w < 100 or h < 100:
+        return img
+    gray = img.convert("L")
+    y0, y1 = int(h * 0.2), int(h * 0.8)
+    row = gray.crop((0, y0, w, y1)).resize((w, 1), Image.Resampling.BOX).tobytes()
+    max_trim = int(w * 0.22)
+
+    left = 0
+    while left < max_trim and row[left] < threshold:
+        left += 1
+    right = w - 1
+    while right > w - 1 - max_trim and row[right] < threshold:
+        right -= 1
+
+    if left == 0 and right == w - 1:
+        return img
+    # Small inward inset clears faint scanner shadow right inside the black edge.
+    pad = max(6, int((right - left) * 0.015))
+    new_left = min(w // 3, left + pad) if left > 0 else 0
+    new_right = max((2 * w) // 3, right - pad) if right < w - 1 else w
+    if new_right - new_left < w // 2:
+        return img
+    return img.crop((new_left, 0, new_right, h))
+
+
 def find_column_boxes(img: Image.Image, columns: int = 2) -> list[tuple[int, int, int, int]]:
     """Detect vertical column gutters via ink projection profile.
 

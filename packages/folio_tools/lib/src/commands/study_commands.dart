@@ -27,6 +27,10 @@ final List<Command> _studyCommands = [
             'the same lengths. It finds what is missing in one of them',
       ),
       Param(
+        'morphology',
+        'Experimental Latin–German alignment keys: latin-german. Default: folded forms and supplied source lemmas.',
+      ),
+      Param(
         'anchors',
         'If the texts are divided differently: known places, first that of the source, such as '
             '227a=12,230b=15, or auto to try numbers of passages printed in the translation, or '
@@ -288,11 +292,13 @@ final List<Command> _studyCommands = [
                         final order = raw['order'];
                         final needsNum =
                             lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
+                        final synsetPos = latinSynsetPos(def);
                         final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
                             .map((l) => '$l'.trim())
                             .where(
                               (l) =>
                                   l.isNotEmpty &&
+                                  (synsetPos == null || !matchesLexiconPos(l, synsetPos)) &&
                                   l.toLowerCase() != 'sense $order' &&
                                   l != '$order',
                             )
@@ -312,7 +318,7 @@ final List<Command> _studyCommands = [
               : 'Forms: ${[for (final f in forms.take(8))
                   if (f is Map && f['form'] != null) f['form']].join(', ')}${forms.length > 8 ? ' (+${forms.length - 8})' : ''}\n';
           final match = e['matchedForm'] == null ? '' : 'matched form: ${e['matchedForm']}\n';
-          return '$headline\n$match$body\n$formsLine'
+          return '$headline\n$match$body\n${_showWordnetLinks(e)}$formsLine'
               '${e['places'] is List && (e['places'] as List).isNotEmpty ? 'Places: ${_cited(e)}\n' : ''}'
               '[${e['licence']}] ${e['attribution']}\n';
         }(),
@@ -334,7 +340,7 @@ final List<Command> _studyCommands = [
     _lexiconSearch,
     (r) => [
       for (final h in _list(r, 'hits'))
-        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
+        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]'}${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
       if (_list(r, 'hits').isEmpty) 'No matching lemmata',
     ].join('\n'),
   ),
@@ -356,7 +362,11 @@ final List<Command> _studyCommands = [
         () {
           final s = (h['sense'] as Map).cast<String, Object?>();
           final text = (s['gloss'] as String? ?? '').isNotEmpty ? s['gloss'] : s['definition'];
-          return '${h['headword']} (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'}): $text';
+          final label = h['articleLabel'] != null && h['articleLabel'] != h['headword']
+              ? ' [${h['articleLabel']}]'
+              : '';
+          final review = h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]';
+          return '${h['headword']}$label (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'})$review: $text';
         }(),
       if (_list(r, 'hits').isEmpty) 'No matching senses',
     ].join('\n'),
@@ -1572,7 +1582,15 @@ final List<Command> _studyCommands = [
         for (final e in entries) ...[
           '${e['lemma']} (${e['dictionaryId']} · ${e['edition']}) [${e['licence']}]',
           for (final s in _list(e, 'senses'))
-            '  ${s['id']}. ${s['definition']}${s['status'] != null ? ' (${s['status']})' : ''}',
+            () {
+              final def = '${s['definition'] ?? ''}';
+              final id = '${s['id'] ?? ''}';
+              final prefix =
+                  (id.isEmpty || (RegExp(r'^\d+$').hasMatch(id) && hasLeadingSenseMarker(def)))
+                  ? ''
+                  : '$id. ';
+              return '  $prefix$def${s['status'] != null ? ' (${s['status']})' : ''}';
+            }(),
         ],
         if (entries.isEmpty && extracted.isEmpty)
           for (final d in dicts)
@@ -2984,25 +3002,21 @@ Future<Json> _historicalDict(Library library, Json a) async {
   final citationsProse = (a['citations'] as String? ?? '').trim();
   final limit = (a['limit'] as int? ?? 20).clamp(1, 100);
   final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
-  final entries = <Json>[];
+  final entryRecords = <HistoricalDictionaryEntry>[];
   if (textId.isNotEmpty) {
     final pack = await library.open(textId);
-    for (final e in extractHistoricalDictionaryEntries(pack, query, limit: limit)) {
-      entries.add(e.toJson());
-    }
+    entryRecords.addAll(extractHistoricalDictionaryEntries(pack, query, limit: limit));
   } else if (query.isNotEmpty) {
     for (final info in library.packs) {
-      if (info.references != 'lexicon' || entries.length >= limit) continue;
+      if (info.references != 'lexicon' || entryRecords.length >= limit) continue;
+      if (sourceLang.isNotEmpty && !servesLanguage(info.language, sourceLang)) continue;
       final pack = await library.open(info.id);
-      for (final e in extractHistoricalDictionaryEntries(
-        pack,
-        query,
-        limit: limit - entries.length,
-      )) {
-        entries.add(e.toJson());
-      }
+      entryRecords.addAll(
+        extractHistoricalDictionaryEntries(pack, query, limit: limit - entryRecords.length),
+      );
     }
   }
+  final entries = [for (final e in entryRecords) e.toJson()];
   final parsedCitations = extractInlineDictionaryCitations(citationsProse);
   final extractedCitations = <Json>[
     for (final c in parsedCitations)
@@ -3026,10 +3040,14 @@ Future<Json> _historicalDict(Library library, Json a) async {
   if (format == 'tsv') {
     payload['tsv'] = citationsProse.isNotEmpty
         ? exportResolvedCitationsTsv(parsedCitations)
+        : entryRecords.isNotEmpty
+        ? exportHistoricalDictionaryEntriesTsv(entryRecords)
         : exportHistoricalDictionariesTsv(activeDicts);
   } else if (format == 'markdown') {
     payload['markdown'] = citationsProse.isNotEmpty
         ? exportResolvedCitationsMarkdown(parsedCitations)
+        : entryRecords.isNotEmpty
+        ? exportHistoricalDictionaryEntriesMarkdown(entryRecords)
         : exportHistoricalDictionariesMarkdown(activeDicts);
   } else if (format == 'json') {
     payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
