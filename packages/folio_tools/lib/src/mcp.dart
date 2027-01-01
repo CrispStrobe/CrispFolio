@@ -259,12 +259,17 @@ class McpServer {
                       '- Indentation implies containment (`[[`): a child line is embedded in its parent.\n'
                       '- Predicates: `feat=a|b`, `feat~folded`, `feat~/regex/`, `feat!=val`, '
                       '`feat>3`, `feat=1..5`, `feat*` (present), `!feat` (absent), `discontinuous=true`.\n'
-                      '- Topological relations (between aliases `a:type` and `b:type`): '
+                      '- Topological & node relations (between aliases `a:type` and `b:type`): '
                       '`[[` embeds, `]]` embedded in, `&&` overlaps, `<>` crosses boundary, '
                       '`==` same slots, `||` disjoint, `<:` adjacent before, `<<` precedes, '
-                      '`=:` same start, `:=` same end, `::` same bounds.\n'
-                      '- Edges: `-edge>`, `<edge-`, `-edge[val]>`, `-edge*1..3>`.\n'
-                      '- Quantifiers: `/without/ ... /-/`, `/with/ ... /-/`, `/or/ ... || ... /-/.',
+                      '`=:` same start, `:=` same end, `::` same bounds, `#` / `!=` distinct nodes.\n'
+                      '- Cross-node feature comparisons: `.feat.` / `.f1=f2.` (equal), '
+                      '`.feat#.` / `.f1!=f2.` (different), `.f1<f2.`, `.f1<=f2.`, `.f1>f2.`, `.f1>=f2.`.\n'
+                      '- Edges: `-edge>` (out), `<edge-` (in), `<edge>` (either direction), '
+                      '`-edge[val]>`, `-edge*1..3>`.\n'
+                      '- Quantifiers: `/without/ ... /-/`, `/with/ ... /-/`, `/or/ ... || ... /-/.\n'
+                      '- Output options: pass `features: "feat1,feat2"` to project features on every '
+                      'returned node and `fmt: "<otext-format>"` to choose a display format.',
                 },
               },
             ],

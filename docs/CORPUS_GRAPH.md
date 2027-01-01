@@ -129,10 +129,17 @@ c <> v' --count_only=yes
 folio graph-search n1904 'c:clause discontinuous=true
   w:word sp=verb tense=aorist' --limit=20 --offset=0
 
-# Export matches directly as provenance-stamped TSV
+# Export matches directly as provenance-stamped TSV with projected feature columns
 folio graph-search n1904 'w:word sp=verb mood=indicative
 g:wg
-w -parent> g' --limit=100 --format=tsv > indicative_parents.tsv
+w -parent> g' --features=lemma,tense,voice --limit=100 --format=tsv > indicative_parents.tsv
+
+# Find repeated lemmas inside the same clause using cross-node comparison (.lemma.)
+folio graph-search n1904 'c:clause
+  w1:word
+  w2:word
+w1 << w2
+w1 .lemma. w2' --features=lemma,sp --limit=20
 
 # Search across all installed texts or a saved named search scope
 folio graph-search all 'clause
@@ -347,17 +354,29 @@ Place an explicit relation line (`aliasA <op> aliasB`) after declaring both alia
 | `a =: b` | Same first slot | Clause-initial word (`c =: w`) |
 | `a := b` | Same last slot | Clause-final word (`c := w`) |
 | `a :: b` | Same first **and** last slot (same outer bounds) | Outer boundary alignment |
+| `a # b` or `a != b` | Distinct nodes (`id(a) != id(b)`) | Two different words or clauses of the same type |
 
-### 3.4 Directed, Valued & Transitive Edges
+### 3.4 Cross-Node Feature Comparisons
+
+Compare feature values directly between two aliased atoms (useful for grammatical agreement, repeated lemmas, or numeric ordering):
+
+| Syntax | Meaning | Example |
+| --- | --- | --- |
+| `a .feat. b` or `a .f1=f2. b` | Same non-null feature value on both nodes (inverted-index accelerated) | `w1 .lemma. w2` (repeated lemma), `adj .gn=gn. noun` (gender agreement) |
+| `a .feat#. b` or `a .f1!=f2. b` | Different non-null feature values on the two nodes | `c1 .typ!=typ. c2` |
+| `a .f1<f2. b`, `<=`, `>`, `>=` | Numeric (when both values parse as integers) or lexicographic comparison | `v1 .verse_no<verse_no. v2` |
+
+### 3.5 Directed, Bidirectional, Valued & Transitive Edges
 
 | Syntax | Meaning | Example |
 | --- | --- | --- |
 | `a -edge> b` | Direct outgoing edge from `a` to `b` | `w -parent> g` |
 | `a <edge- b` | Direct incoming edge (`b` to `a`) | `g <parent- w` |
-| `a -edge[val]> b` | Outgoing edge whose label matches `val` (supports `a\|b`) | `w -dep[subj\|obj]> v` |
+| `a <edge> b` | Bidirectional / undirected edge (either `a → b` or `b → a`) | `c1 <mother> c2` |
+| `a -edge[val]> b` | Outgoing edge whose label matches `val` (supports `a\|b` and `<edge[val]>`) | `w -dep[subj\|obj]> v` |
 | `a -edge*m..n> b` | Bounded transitive path of length `m` to `n` hops | `c -mother*1..3> root` |
 
-### 3.5 Quantifiers (`/without/`, `/with/`, `/or/`)
+### 3.6 Quantifiers (`/without/`, `/with/`, `/or/`)
 
 Quantifiers attach conditions to the immediately preceding parent atom and end with `/-/`:
 
@@ -528,13 +547,14 @@ folio graph-search <text|ids|all|scope:...> <query> [options]
 | `--limit` | integer (1–500) | `25` | Maximum matches returned per edition |
 | `--format` | `text` \| `tsv` \| `json` | `text` | Output format (`tsv` includes `# edition=… licence=…` header) |
 | `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
+| `--features` | string | *(none)* | Optional comma-separated feature names to project per matched node (added as TSV columns and `[feat=val]` tags in text output) |
 
 #### `folio node` *(MCP: `inspect_node`)*
 Inspects one node by zero-based ID (type, slot range, discontinuity flag, surface or formatted text, all features, incoming/outgoing edges, `prev`/`next` sibling IDs, and enclosing/embedded contexts)—or lists all graph nodes covering a passage reference via `--ref`.
 
 ```sh
-folio node <text> <node-id> [--context=yes|no] [--fmt=<format>]
-folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50] [--fmt=<format>]
+folio node <text> <node-id> [--context=yes|no] [--fmt=<format>] [--features=f1,f2]
+folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50] [--fmt=<format>] [--features=f1,f2]
 ```
 
 | Parameter | Type | Default | Description |
@@ -546,12 +566,13 @@ folio node <text> --ref=<passage> [--type=<node-type>] [--limit=50] [--fmt=<form
 | `--limit` | integer (1–500) | `50` | Maximum nodes returned when using `--ref` |
 | `--context` | `yes` \| `no` | `yes` | Include `levUp`, `levDown`, and `prev`/`next` sibling IDs |
 | `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
+| `--features` | string | *(all features)* | Optional comma-separated feature names to project instead of returning every feature |
 
 #### `folio traverse` *(MCP: `traverse_graph`)*
 Walks structural, sequential sibling (`next`/`prev`), or edge relationships from a starting node.
 
 ```sh
-folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50] [--fmt=<format>]
+folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-type>] [--limit=50] [--fmt=<format>] [--features=f1,f2]
 ```
 
 | Parameter | Type | Default | Description |
@@ -563,6 +584,7 @@ folio traverse <text> <node-id> <relation> [--direction=out|in] [--type=<node-ty
 | `--type` | string | *(all types)* | Filter returned nodes by node type (defaults to same type for `next`/`prev`) |
 | `--limit` | integer (1–500) | `50` | Maximum related nodes to return |
 | `--fmt` | string | *(surface text)* | Optional `otext` display format name (listed by `folio profile`) |
+| `--features` | string | *(none)* | Optional comma-separated feature names to include on each returned neighbor node |
 
 #### `folio graph-aggregate` *(MCP: `aggregate_graph`)*
 Computes exact 1D frequency tables or 2D cross-tabulations over `GraphQuery` matches.
