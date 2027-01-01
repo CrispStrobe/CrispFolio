@@ -589,9 +589,17 @@ const _reuseCommand = Command(
     Param('directed', 'yes: retain both pair directions for ranking evaluation', fallback: 'no'),
     Param('ranking', 'yes: include a digest-pinned saved ranking in JSON', fallback: 'no'),
     Param('mode', 'verbatim, allusion, tesserae, paraphrase, hybrid, or all', fallback: 'hybrid'),
-    Param('tesserae_stopword_count', 'Tesserae legacy top-frequency exclusions; zero disables', type: 'integer', fallback: 10),
+    Param(
+      'tesserae_stopword_count',
+      'Tesserae legacy top-frequency exclusions; zero disables',
+      type: 'integer',
+      fallback: 10,
+    ),
     Param('tesserae_exclude_terms', 'Optional comma-separated Tesserae lexical anchors to exclude'),
-    Param('tesserae_max_source_df_ratio', 'Optional maximum source-passage incidence fraction in (0,1]'),
+    Param(
+      'tesserae_max_source_df_ratio',
+      'Optional maximum source-passage incidence fraction in (0,1]',
+    ),
     Param('feature', 'auto, char, surface, spelling, lemma, or domain', fallback: 'auto'),
     Param('min_tokens', 'Minimum aligned tokens per match', type: 'integer', fallback: 4),
     Param(

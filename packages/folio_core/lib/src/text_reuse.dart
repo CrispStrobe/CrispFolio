@@ -629,7 +629,8 @@ class ReuseIndex {
   /// Builds a winnowing shingle index (token or character $k$-gram) over [packs] using [recipe].
   factory ReuseIndex.build(List<Pack> packs, {ReuseRecipe recipe = const ReuseRecipe()}) {
     if (recipe.mode != ReuseMode.tesserae &&
-        (recipe.tesseraeStopwordCount != 10 || recipe.tesseraeExcludeTerms.isNotEmpty ||
+        (recipe.tesseraeStopwordCount != 10 ||
+            recipe.tesseraeExcludeTerms.isNotEmpty ||
             recipe.tesseraeMaxSourceDfRatio != null)) {
       throw const FormatException('Tesserae anchor settings require mode=tesserae');
     }

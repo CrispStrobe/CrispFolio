@@ -182,7 +182,9 @@ List<TesseraeMatch> scanTesseraeAllusions(
   void Function(Map<String, Object?>)? onAnchorSelection,
 }) {
   if (config.minSharedTerms < 2 || config.stopwordCount < 0 || config.maxResults < 0) {
-    throw const FormatException('Tesserae requires at least two shared terms and non-negative limits');
+    throw const FormatException(
+      'Tesserae requires at least two shared terms and non-negative limits',
+    );
   }
   final maxDf = config.maxSourceDfRatio;
   if (maxDf != null && (!maxDf.isFinite || maxDf <= 0 || maxDf > 1)) {
@@ -219,10 +221,11 @@ List<TesseraeMatch> scanTesseraeAllusions(
   // Build automatic stoplist capped at <= 20% of unique vocabulary so small
   // test passages retain their rare terms.
   final stopCap = math.min(config.stopwordCount, combinedFreq.length ~/ 5);
-  final sortedCombined = combinedFreq.entries.toList()..sort((a, b) {
-    final c = b.value.compareTo(a.value);
-    return c != 0 ? c : a.key.compareTo(b.key);
-  });
+  final sortedCombined = combinedFreq.entries.toList()
+    ..sort((a, b) {
+      final c = b.value.compareTo(a.value);
+      return c != 0 ? c : a.key.compareTo(b.key);
+    });
   final legacyStopwords = {
     for (final e in sortedCombined.take(stopCap))
       if (e.value >= 3) e.key,
