@@ -19,6 +19,7 @@ final List<Command> _dhCommands = [
   _publishCommand,
   _correctTokenCommand,
   _annotateApparatusCommand,
+  _evalUdCommand,
 ];
 
 const _sketchCommand = Command(
@@ -449,10 +450,21 @@ const _reuseCommand = Command(
       'yes: group overlapping reused passages into transmission clusters',
       fallback: 'yes',
     ),
+    Param(
+      'align',
+      'yes: include word-by-word alignment diff (exact/normalized/substitution/ins/del)',
+      fallback: 'no',
+    ),
+    Param(
+      'promote',
+      'yes: batch-promote matched parallels into target packs\' apparatus fontium',
+      fallback: 'no',
+    ),
     Param('limit', 'Most reuse matches to return, up to 200', type: 'integer', fallback: 30),
   ],
   _reuse,
   _showReuse,
+  stores: true,
 );
 
 Future<Json> _reuse(Library library, Json a) async {
@@ -483,12 +495,19 @@ Future<Json> _reuse(Library library, Json a) async {
     for (final id in ((a['common_source'] as String?) ?? '').split(','))
       if (id.trim().isNotEmpty) id.trim(),
   ];
+  final doAlign = (a['align'] as String).trim().toLowerCase() == 'yes';
+  final doPromote = (a['promote'] as String).trim().toLowerCase() == 'yes';
 
   final primaryPacks = await _resolveTextPacks(library, a['text'] as String);
   final againstSpec = (a['against'] as String?)?.trim();
   final againstPacks = (againstSpec == null || againstSpec.isEmpty)
       ? null
       : await _resolveTextPacks(library, againstSpec);
+  final packById = <String, Pack>{
+    for (final p in primaryPacks) p.info.id: p,
+    if (againstPacks != null)
+      for (final p in againstPacks) p.info.id: p,
+  };
   final recipe = ReuseRecipe(
     mode: mode,
     feature: feature,
@@ -516,13 +535,8 @@ Future<Json> _reuse(Library library, Json a) async {
   final runSemantic = mode == ReuseMode.paraphrase || mode == ReuseMode.all;
   var semanticPacksIndexed = 0;
   if (runSemantic && library is MeaningLibrary) {
-    final allPacks = <String, Pack>{
-      for (final p in primaryPacks) p.info.id: p,
-      if (againstPacks != null)
-        for (final p in againstPacks) p.info.id: p,
-    };
     final vectors = <String, List<EmbeddedPiece>>{};
-    for (final entry in allPacks.entries) {
+    for (final entry in packById.entries) {
       final idx = await openMeaning(library, entry.value);
       if (idx != null && idx.done > 0) {
         vectors[entry.key] = idx.pieceVectors();
@@ -581,10 +595,25 @@ Future<Json> _reuse(Library library, Json a) async {
   matches.sort((x, y) => y.score.compareTo(x.score));
   matches = matches.take(limit).toList();
 
+  var promotedCount = 0;
+  if (doPromote && library is WritableLibrary) {
+    final targetIds = {for (final m in matches) m.targetId};
+    for (final tid in targetIds) {
+      final tPack = packById[tid];
+      if (tPack == null) continue;
+      final res = promoteReuseMatchesToFontium(tPack, matches);
+      if (res.added > 0) {
+        await library.store(res.builder.build());
+        promotedCount += res.added;
+      }
+    }
+  }
+
   final clusters = doCluster ? clusterReuses(matches) : const <ReuseCluster>[];
   return {
     'recipe': recipe.toJson(),
     if (runSemantic) 'semantic_packs_indexed': semanticPacksIndexed,
+    if (doPromote) 'promoted_fontium': promotedCount,
     'matches': [
       for (final m in matches)
         {
@@ -601,6 +630,11 @@ Future<Json> _reuse(Library library, Json a) async {
             'diff': [
               for (final op in m.alignment.take(40))
                 {'op': op.kind.name, 'a': op.source, 'b': op.target},
+            ],
+          if (doAlign && packById[m.sourceId] != null && packById[m.targetId] != null)
+            'alignment': [
+              for (final tok in alignReuseMatch(m, packById[m.sourceId]!, packById[m.targetId]!))
+                {'source': tok.sourceToken, 'target': tok.targetToken, 'kind': tok.kind.name},
             ],
         },
     ],
@@ -743,7 +777,17 @@ const _stemmaCommand = Command(
     Param('graphml', 'Optional CollateX/Stemmaweb GraphML variant graph to analyze directly'),
     Param('method', 'nj, upgma, or splits', fallback: 'splits'),
     Param('ignore_orthographic', 'yes: exclude orthographic-only sites', fallback: 'yes'),
-    Param('export', 'Output view: summary, newick, nexus, or splits-nexus', fallback: 'summary'),
+    Param(
+      'bootstrap',
+      'Optional Felsenstein bootstrap replicates (0..500; e.g. 100 for clade support %)',
+      type: 'integer',
+      fallback: 0,
+    ),
+    Param(
+      'export',
+      'Output view: summary, newick, nexus, splits-nexus, or agreement-csv',
+      fallback: 'summary',
+    ),
   ],
   _stemma,
   _showStemma,
@@ -757,12 +801,18 @@ Future<Json> _stemma(Library library, Json a) async {
   }
   final method = (a['method'] as String).trim().toLowerCase();
   final ignoreOrtho = (a['ignore_orthographic'] as String).trim().toLowerCase() != 'no';
+  final bootReps = a['bootstrap'] as int;
   final export = (a['export'] as String).trim().toLowerCase();
   if (!const {'nj', 'upgma', 'splits'}.contains(method)) {
     throw UserError('Unknown method "$method": use nj, upgma, or splits');
   }
-  if (!const {'summary', 'newick', 'nexus', 'splits-nexus'}.contains(export)) {
-    throw UserError('Unknown export "$export": use summary, newick, nexus, or splits-nexus');
+  if (bootReps < 0 || bootReps > 500) {
+    throw UserError('bootstrap must be between 0 and 500');
+  }
+  if (!const {'summary', 'newick', 'nexus', 'splits-nexus', 'agreement-csv'}.contains(export)) {
+    throw UserError(
+      'Unknown export "$export": use summary, newick, nexus, splits-nexus, or agreement-csv',
+    );
   }
 
   final CharacterMatrix matrix;
@@ -789,11 +839,15 @@ Future<Json> _stemma(Library library, Json a) async {
   final chosenTree = method == 'upgma' ? upgmaTree : njTree;
   final parsimony = matrix.sites.isEmpty ? 0 : fitchParsimonyScore(chosenTree, matrix);
   final net = splitDecomposition(matrix);
+  final boot = bootReps > 0
+      ? bootstrapSupport(matrix, replicates: bootReps, useUpgma: method == 'upgma')
+      : null;
 
   final exported = switch (export) {
-    'newick' => chosenTree.toNewick(),
+    'newick' => boot?.annotatedNewick ?? chosenTree.toNewick(),
     'nexus' => matrix.toNexus(),
     'splits-nexus' => net.toNexusSplits(),
+    'agreement-csv' => witnessAgreementCsv(matrix),
     _ => null,
   };
 
@@ -802,7 +856,7 @@ Future<Json> _stemma(Library library, Json a) async {
     'export': export,
     'witnesses': matrix.witnesses,
     'informative_sites': matrix.sites.length,
-    'newick': chosenTree.toNewick(),
+    'newick': boot?.annotatedNewick ?? chosenTree.toNewick(),
     'fitch_parsimony': parsimony,
     'incompatible_splits': net.incompatiblePairs,
     'reticulation_ratio': double.parse(net.reticulationRatio.toStringAsFixed(3)),
@@ -815,6 +869,7 @@ Future<Json> _stemma(Library library, Json a) async {
           'trivial': s.isTrivial,
         },
     ],
+    'bootstrap': ?boot?.toJson(),
     'output': ?exported,
   };
 }
@@ -1829,3 +1884,99 @@ Future<Json> _annotateApparatus(Library library, Json a) async {
 String _showAnnotateApparatus(Json r) =>
     '${r['text']} ${r['ref']} [${r['stream']}] "${r['lemma']}" -> ${r['body']} '
     '(${r['stream_entries']} entries in stream${r['persisted'] == true ? ', saved' : ''})';
+
+// ---------------------------------------------------------------------------
+// Universal Dependencies Treebank Evaluation Command (DH-33 / DH-07 harness)
+// ---------------------------------------------------------------------------
+
+const _evalUdCommand = Command(
+  'eval-ud',
+  'evaluate_ud_annotations',
+  'Evaluate Universal Dependencies predictions (UPOS, XPOS, UFeats, Lemma, AllTags, UAS, LAS, '
+      'per-deprel F1, and UPOS confusion pairs) against a held-out gold treebank pack or raw '
+      'CoNLL-U text. Supports DH-07 model qualification offline.',
+  [
+    Param('predicted', 'Predicted installed text ID (or omit when passing predicted_conllu)'),
+    Param('gold', 'Gold held-out treebank text ID (or omit when passing gold_conllu)'),
+    Param('predicted_conllu', 'Optional raw predicted CoNLL-U text'),
+    Param('gold_conllu', 'Optional raw gold CoNLL-U text'),
+    Param(
+      'max_mismatches',
+      'Maximum token mismatches to include (0..200)',
+      type: 'integer',
+      fallback: 30,
+    ),
+    Param('format', 'Output format: text, json, or markdown', fallback: 'text'),
+  ],
+  _evalUd,
+  _showEvalUd,
+);
+
+Future<Json> _evalUd(Library library, Json a) async {
+  final predId = (a['predicted'] as String?)?.trim() ?? '';
+  final goldId = (a['gold'] as String?)?.trim() ?? '';
+  final predRaw = (a['predicted_conllu'] as String?)?.trim() ?? '';
+  final goldRaw = (a['gold_conllu'] as String?)?.trim() ?? '';
+  final maxMis = a['max_mismatches'] as int;
+  final format = (a['format'] as String).trim().toLowerCase();
+  if (maxMis < 0 || maxMis > 200) throw UserError('max_mismatches must be between 0 and 200');
+  if (!const {'text', 'json', 'markdown'}.contains(format)) {
+    throw UserError('Unknown format "$format": use text, json, or markdown');
+  }
+
+  final Pack predPack;
+  final Pack goldPack;
+  final sources = <Json>[];
+  final tmpInfo = PackInfo(
+    id: 'eval.conllu',
+    title: 'CoNLL-U Eval',
+    language: 'und',
+    licence: Licence.parse('CC0-1.0'),
+    attribution: 'Evaluation',
+    source: 'memory',
+  );
+
+  if (predRaw.isNotEmpty) {
+    predPack = Pack.open(parseConllu(predRaw, tmpInfo).build());
+  } else if (predId.isNotEmpty) {
+    predPack = await openOnce(library, predId);
+    sources.add(_source(predPack.info));
+  } else {
+    throw UserError('Provide either predicted text ID or predicted_conllu');
+  }
+
+  if (goldRaw.isNotEmpty) {
+    goldPack = Pack.open(parseConllu(goldRaw, tmpInfo).build());
+  } else if (goldId.isNotEmpty) {
+    goldPack = await openOnce(library, goldId);
+    sources.add(_source(goldPack.info));
+  } else {
+    throw UserError('Provide either gold text ID or gold_conllu');
+  }
+
+  final report = evaluateUdPacks(predPack, goldPack, maxMismatches: maxMis);
+  return {
+    ...report.toJson(),
+    'format': format,
+    'output': ?(format == 'markdown' ? report.toMarkdown() : null),
+    if (sources.isNotEmpty) 'sources': sources,
+  };
+}
+
+String _showEvalUd(Json r) {
+  if (r['output'] case final String out) return out;
+  final m = (r['metrics_pct'] as Map).cast<String, Object?>();
+  final lines = <String>[
+    'UD Evaluation (${r['evaluated_tokens']} tokens): '
+        'UPOS ${m['upos']}% · UFeats ${m['feats']}% · Lemma ${m['lemma']}% · '
+        'UAS ${m['uas']}% · LAS ${m['las']}%',
+  ];
+  final confs = _list(r, 'upos_confusions');
+  if (confs.isNotEmpty) {
+    lines.add('Top UPOS confusions:');
+    for (final c in confs.take(5)) {
+      lines.add('  ${c['gold']} -> ${c['predicted']} (×${c['count']})');
+    }
+  }
+  return lines.join('\n');
+}

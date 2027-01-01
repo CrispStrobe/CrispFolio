@@ -265,6 +265,10 @@ const _aggregateCommand = Command(
       'Grouping key: tag, text, part, ref, @attr (e.g. @corresp), or child/@attr (e.g. bibl/@corresp)',
       fallback: 'tag',
     ),
+    Param(
+      'col_by',
+      'Optional second grouping key for 2D cross-tabulation with χ² & Cramér\'s V (e.g. part, pack, @type)',
+    ),
     Param('limit', 'Most groups to show, up to 200', type: 'integer', fallback: 50),
     Param('samples', 'Sample spans per group, up to 10', type: 'integer', fallback: 3),
     Param('format', 'Display format: text, csv, or markdown', fallback: 'text'),
@@ -276,6 +280,7 @@ const _aggregateCommand = Command(
 Future<Json> _aggregate(Library library, Json a) async {
   final tag = (a['tag'] as String).trim();
   final groupBy = (a['group_by'] as String).trim();
+  final colBy = (a['col_by'] as String?)?.trim();
   final limit = a['limit'] as int;
   final sampleLimit = a['samples'] as int;
   final format = (a['format'] as String).trim().toLowerCase();
@@ -311,6 +316,7 @@ Future<Json> _aggregate(Library library, Json a) async {
   final tokenTotals = <String, int>{};
   final samples = <String, List<Json>>{};
   final availableTags = <String>{};
+  final openedPacks = <Pack>[];
   final sources = <Json>[];
   final skipped = <String, String>{};
   var totalMatches = 0;
@@ -323,6 +329,7 @@ Future<Json> _aggregate(Library library, Json a) async {
       continue;
     }
     final pack = await openOnce(library, id);
+    openedPacks.add(pack);
     sources.add(_source(pack.info));
     availableTags.addAll(StructureIndex.of(pack).tags);
     final StructureAggregateResult res;
@@ -350,6 +357,27 @@ Future<Json> _aggregate(Library library, Json a) async {
     }
   }
 
+  StructureCrossTab? crossTab;
+  String? crossOutput;
+  if (colBy != null && colBy.isNotEmpty) {
+    try {
+      crossTab = crossTabulateStructure(
+        openedPacks,
+        tag: tag,
+        rowBy: groupBy,
+        colBy: colBy,
+        maxRows: limit,
+      );
+    } on FormatException catch (e) {
+      throw UserError(e.message);
+    }
+    crossOutput = switch (format) {
+      'csv' => crossTab.toCsv(),
+      'markdown' => crossTab.toMarkdown(),
+      _ => null,
+    };
+  }
+
   final sorted = counts.entries.toList()
     ..sort((x, y) {
       final byCount = y.value.compareTo(x.value);
@@ -359,6 +387,7 @@ Future<Json> _aggregate(Library library, Json a) async {
   return {
     'selector': tag,
     'group_by': groupBy,
+    'col_by': ?(colBy != null && colBy.isNotEmpty ? colBy : null),
     'format': format,
     'total': totalMatches,
     'distinct_groups': counts.length,
@@ -373,6 +402,8 @@ Future<Json> _aggregate(Library library, Json a) async {
           'samples': samples[e.key] ?? const [],
         },
     ],
+    'crosstab': ?crossTab?.toJson(),
+    'crosstab_output': ?crossOutput,
     'sources': sources,
     'skipped': skipped,
     'scope': ?resolvedScope?.toJson(),
@@ -390,6 +421,21 @@ String _csvCell(Object? value) {
 String _mdCell(Object? value) => '${value ?? ''}'.replaceAll('|', r'\|').replaceAll('\n', ' ');
 
 String _showAggregate(Json result) {
+  if (result['crosstab_output'] case final String ctOut) return ctOut;
+  if (result['crosstab'] case final Json ct) {
+    final rows = (ct['rows'] as List).cast<String>();
+    final cols = (ct['cols'] as List).cast<String>();
+    final counts = (ct['counts'] as List).cast<List<Object?>>();
+    final lines = <String>[
+      'Cross-tabulation <${ct['selector']}>: ${ct['row_by']} × ${ct['col_by']} '
+          '(N=${ct['grand_total']} · χ²=${ct['chi_square']}, df=${ct['df']}, V=${ct['cramers_v']})',
+      '  Cols: ${cols.join(' | ')}',
+    ];
+    for (var r = 0; r < rows.length; r++) {
+      lines.add('  ${rows[r]}: ${counts[r].join(' | ')}');
+    }
+    return lines.join('\n');
+  }
   final format = (result['format'] as String?) ?? 'text';
   final groups = _list(result, 'groups');
   if (format == 'csv') {

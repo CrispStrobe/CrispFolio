@@ -634,3 +634,217 @@ SplitNetwork splitDecomposition(CharacterMatrix matrix, {double minWeight = 1e-6
     reticulationRatio: ratio,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Felsenstein Bootstrap Support & Witness Agreement Matrix (DH-35)
+// ---------------------------------------------------------------------------
+
+/// One non-trivial bipartition (clade) with its bootstrap support fraction.
+typedef BootstrapClade = ({
+  List<String> sideA,
+  List<String> sideB,
+  int count,
+  int replicates,
+  double support,
+});
+
+/// Felsenstein non-parametric bootstrap support over [CharacterMatrix] sites
+/// (`PAUP*` / `RAxML` / `SplitsTree` parity, `DH-35`).
+class BootstrapResult {
+  const BootstrapResult({
+    required this.replicates,
+    required this.seed,
+    required this.method,
+    required this.annotatedNewick,
+    required this.meanSupport,
+    required this.clades,
+  });
+
+  final int replicates;
+  final int seed;
+  final String method;
+
+  /// Reference tree Newick with integer bootstrap percentages (`0..100`) on
+  /// internal nodes.
+  final String annotatedNewick;
+
+  /// Mean bootstrap support (`0.0..1.0`) across the reference tree's non-trivial clades.
+  final double meanSupport;
+
+  /// All non-trivial splits observed across replicates, sorted by descending support.
+  final List<BootstrapClade> clades;
+
+  Map<String, Object?> toJson() => {
+    'replicates': replicates,
+    'seed': seed,
+    'method': method,
+    'annotated_newick': annotatedNewick,
+    'mean_support_pct': double.parse((meanSupport * 100.0).toStringAsFixed(1)),
+    'clades': [
+      for (final c in clades)
+        {
+          'side_a': c.sideA,
+          'side_b': c.sideB,
+          'count': c.count,
+          'support_pct': double.parse((c.support * 100.0).toStringAsFixed(1)),
+        },
+    ],
+  };
+}
+
+String _canonicalSplitKey(Set<String> subset, List<String> allTaxa) {
+  final other = [
+    for (final t in allTaxa)
+      if (!subset.contains(t)) t,
+  ]..sort();
+  final s = subset.toList()..sort();
+  if (s.length < other.length) return s.join('\u0000');
+  if (other.length < s.length) return other.join('\u0000');
+  return s.first.compareTo(other.first) <= 0 ? s.join('\u0000') : other.join('\u0000');
+}
+
+Set<String> _treeSplits(PhyloNode tree, List<String> allTaxa) {
+  final out = <String>{};
+  final total = allTaxa.length;
+  Set<String> walk(PhyloNode node) {
+    if (node.isLeaf) return {if (node.label != null) node.label!};
+    final leaves = <String>{};
+    for (final c in node.children) {
+      leaves.addAll(walk(c));
+    }
+    if (leaves.length > 1 && leaves.length < total - 1) {
+      out.add(_canonicalSplitKey(leaves, allTaxa));
+    }
+    return leaves;
+  }
+
+  walk(tree);
+  return out;
+}
+
+String _annotatedNewick(
+  PhyloNode tree,
+  List<String> allTaxa,
+  Map<String, int> splitCounts,
+  int reps,
+) {
+  final total = allTaxa.length;
+  Set<String> collectLeaves(PhyloNode n) {
+    if (n.isLeaf) return {if (n.label != null) n.label!};
+    final s = <String>{};
+    for (final c in n.children) {
+      s.addAll(collectLeaves(c));
+    }
+    return s;
+  }
+
+  String fmt(PhyloNode n, {required bool isRoot}) {
+    final len = isRoot ? '' : ':${n.branchLength.toStringAsFixed(4)}';
+    if (n.isLeaf) return '${n.label ?? ''}$len';
+    final inner = [for (final c in n.children) fmt(c, isRoot: false)].join(',');
+    var supportLabel = '';
+    if (!isRoot) {
+      final leaves = collectLeaves(n);
+      if (leaves.length > 1 && leaves.length < total - 1) {
+        final key = _canonicalSplitKey(leaves, allTaxa);
+        final pct = reps == 0 ? 0 : ((splitCounts[key] ?? 0) * 100 / reps).round();
+        supportLabel = '$pct';
+      }
+    }
+    return '($inner)$supportLabel$len';
+  }
+
+  return '${fmt(tree, isRoot: true)};';
+}
+
+/// Runs deterministic Felsenstein non-parametric bootstrapping by resampling
+/// columns of [matrix] with replacement [replicates] times (`DH-35`).
+BootstrapResult bootstrapSupport(
+  CharacterMatrix matrix, {
+  int replicates = 100,
+  int seed = 42,
+  bool useUpgma = false,
+}) {
+  final reps = replicates.clamp(1, 500);
+  final method = useUpgma ? 'upgma' : 'nj';
+  final refTree = useUpgma ? upgma(matrix) : neighborJoining(matrix);
+  final nTaxa = matrix.witnesses.length;
+  final nSites = matrix.sites.length;
+
+  if (nTaxa < 4 || nSites == 0) {
+    return BootstrapResult(
+      replicates: reps,
+      seed: seed,
+      method: method,
+      annotatedNewick: refTree.toNewick(),
+      meanSupport: nTaxa < 4 ? 1.0 : 0.0,
+      clades: const [],
+    );
+  }
+
+  final rng = math.Random(seed);
+  final splitCounts = <String, int>{};
+  final splitSideA = <String, List<String>>{};
+
+  for (var r = 0; r < reps; r++) {
+    final cols = [for (var s = 0; s < nSites; s++) rng.nextInt(nSites)];
+    final bootStates = [
+      for (var w = 0; w < nTaxa; w++) [for (final c in cols) matrix.states[w][c]],
+    ];
+    final bootMatrix = CharacterMatrix(
+      witnesses: matrix.witnesses,
+      sites: [for (var s = 0; s < nSites; s++) 'b$s'],
+      states: bootStates,
+    );
+    final tree = useUpgma ? upgma(bootMatrix) : neighborJoining(bootMatrix);
+    for (final key in _treeSplits(tree, matrix.witnesses)) {
+      splitCounts[key] = (splitCounts[key] ?? 0) + 1;
+      splitSideA.putIfAbsent(key, () => key.split('\u0000'));
+    }
+  }
+
+  final refSplits = _treeSplits(refTree, matrix.witnesses);
+  var sumRef = 0.0;
+  for (final k in refSplits) {
+    sumRef += (splitCounts[k] ?? 0) / reps;
+  }
+  final meanSupport = refSplits.isEmpty ? 1.0 : sumRef / refSplits.length;
+
+  final clades = <BootstrapClade>[];
+  splitCounts.forEach((key, count) {
+    final a = splitSideA[key]!;
+    final aSet = a.toSet();
+    final b = [
+      for (final w in matrix.witnesses)
+        if (!aSet.contains(w)) w,
+    ];
+    clades.add((sideA: a, sideB: b, count: count, replicates: reps, support: count / reps));
+  });
+  clades.sort((x, y) => y.count.compareTo(x.count));
+
+  return BootstrapResult(
+    replicates: reps,
+    seed: seed,
+    method: method,
+    annotatedNewick: _annotatedNewick(refTree, matrix.witnesses, splitCounts, reps),
+    meanSupport: meanSupport,
+    clades: clades,
+  );
+}
+
+/// Exports the pairwise witness agreement percentage matrix (`0.0..100.0`) from
+/// [matrix] as RFC-4180 CSV (`DH-35` / CBGM & Stemmaweb agreement table).
+String witnessAgreementCsv(CharacterMatrix matrix) {
+  final dist = matrix.distanceMatrix();
+  String q(String s) => '"${s.replaceAll('"', '""')}"';
+  final out = StringBuffer()..writeln(['witness', ...matrix.witnesses.map(q)].join(','));
+  for (var i = 0; i < matrix.witnesses.length; i++) {
+    final cells = [
+      q(matrix.witnesses[i]),
+      for (var j = 0; j < matrix.witnesses.length; j++)
+        ((1.0 - dist[i][j]).clamp(0.0, 1.0) * 100.0).toStringAsFixed(1),
+    ];
+    out.writeln(cells.join(','));
+  }
+  return out.toString();
+}
