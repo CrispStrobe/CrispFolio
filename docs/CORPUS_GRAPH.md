@@ -23,6 +23,17 @@ A `FOLIO1` pack stores immutable printed tokens (`text` + `after`) and optional 
 Legacy packs without `graph.*` sections are projected automatically on open (`CorpusGraph.of(pack)`), exposing passages, dotted sections, annotations, and `wordLayers` (`head`, `refers`, `subject`, `frame`) through the exact same API.
 
 ### Stand-Off Feature Overlays (`FOLIOL1`, `.folio-layer`)
+
+Install the base edition first. In the reader, open the edition information, choose **Schema & graph** and use **Attach annotation layer**. Remove a layer from the schema to detach it without changing the base text.
+
+```sh
+folio import notes.folio-layer
+folio overlays my-edition
+folio import notes.folio-layer --again
+```
+
+The first command reads the edition ID from the file. The last replaces a layer with the same ID. Both check the base token count and the SHA-256 digest when supplied. The reader also checks that the file belongs to the edition on screen. Store builds accept only store-safe layers.
+
 Text-Fabric's external feature modules (`mod=...`) map directly to CrispFolio's stand-off `GraphOverlay` format (`FOLIOL1\n\n`). Overlays are stored separately under `<library>/overlays/<textId>/<overlayId>.folio-layer`, never mutate the base `.folio` pack, and carry their own `PackInfo` (ID, title, licence, attribution, source). For example, a `CC-BY-SA-4.0` syntactic or discourse annotation module can be layered over a `CC0-1.0` or Public Domain base edition at query time while keeping licences strictly separated.
 
 ### Zero-Copy `mmap` & Lazy Section Paging (`GRAPH-03`)
