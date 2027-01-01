@@ -1,16 +1,15 @@
 #!/usr/bin/env python3
-"""Build, validate, and publish Wave 3 lexicons to cstr/crispfolio-sources:
+"""Build, validate, and publish Wave 3 Tier B CAMENA *Thesaurus Eruditionis*
+reference lexica (CC BY-SA 4.0) to cstr/crispfolio-sources:
 
-- Tier A public-domain English–Latin OCR candidate dictionary (`NOT_IN_COPYRIGHT`):
-  `smith-hall-1871-ocr` (William Smith & Theophilus D. Hall, 1871; 13,140 entries /
-  17,067 segmented senses).
-- 3 remaining Tier B CAMENA *Thesaurus Eruditionis* reference lexica (CC BY-SA 4.0):
-  `camena-teissier-1686`, `camena-alegambe-1643`, `camena-lycosthenes-1602`.
+- `camena-teissier-1686` (Teissier, Catalogus Auctorum, 1686–1705; 5,315 entries)
+- `camena-alegambe-1643` (Alegambe, Bibliotheca Scriptorum Societatis Iesu, 1643; 1,686 entries)
+- `camena-lycosthenes-1602` (Lycosthenes, Apophthegmata, 1602; 668 topical loci communes)
 
-Every upstream input and derived TEI XML is checked against its reviewed SHA-256 before
-uploading. Publishing uses HF_TOKEN, enforces parent-commit concurrency safety, refuses to
-overwrite any existing immutable path with differing bytes, and reads back every uploaded
-file at the returned immutable dataset revision.
+Every upstream CAMENA XML and derived TEI P5 XML is checked against its reviewed
+SHA-256 before uploading. Publishing uses HF_TOKEN, enforces parent-commit concurrency
+safety, refuses to overwrite any existing immutable path with differing bytes, and
+reads back every uploaded file at the returned immutable dataset revision.
 
 Usage:
     python3 tool/publish_lexicons_wave3.py --stage build/hf-wave3 --work build --build
@@ -29,10 +28,6 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 REPO = "cstr/crispfolio-sources"
 
-EXPECTED_SMITH_HALL_TEI = (
-    13140,
-    "8c60315872db9a06232d868d6f23d9466e1adcede40cb0d3145c4301f4bb2158",
-)
 EXPECTED_CAMENA_WAVE3_TEI = {
     "camena-teissier-1686": (
         5315,
@@ -62,20 +57,10 @@ def run(*args: str | Path) -> None:
 
 
 def build(stage: Path, work: Path) -> dict:
-    sh_raw = work / "wave3-tier-a-raw"
-    sh_out = work / "smith-hall-1871"
     camena_cache = work / "camena-cache"
     camena_out = work / "camena-lexicons-wave3"
     camena_packs = work / "camena-packs-wave3"
 
-    run("python3", "tool/smith_hall_1871.py", "--input-dir", sh_raw, "--output-dir", sh_out)
-    run(
-        "dart",
-        "run",
-        "tool/smith_hall_1871_pack.dart",
-        sh_out,
-        sh_out / "smith-hall-1871-ocr.folio.gz",
-    )
     run(
         "python3",
         "tool/camena_lexicons.py",
@@ -102,26 +87,6 @@ def build(stage: Path, work: Path) -> dict:
             "sha256": sha256_file(dst),
         }
 
-    # Verify and stage Tier A Smith & Hall 1871
-    sh_meta = json.loads((sh_out / "metadata.json").read_text(encoding="utf-8"))
-    sh_pack_meta = json.loads((sh_out / "pack_summary.json").read_text(encoding="utf-8"))
-    if (
-        sh_meta["entries"] != EXPECTED_SMITH_HALL_TEI[0]
-        or sh_meta["tei_sha256"] != EXPECTED_SMITH_HALL_TEI[1]
-    ):
-        raise ValueError(
-            f"Smith & Hall TEI mismatch: got {sh_meta['entries']} / {sh_meta['tei_sha256']}, "
-            f"expected {EXPECTED_SMITH_HALL_TEI}"
-        )
-    add_file(sh_out / "smith-hall-1871-ocr.xml", "lexicons/a/smith-hall-1871-ocr/smith-hall-1871-ocr.xml")
-    add_file(
-        sh_out / "smith-hall-1871-candidates.jsonl.gz",
-        "lexicons/a/smith-hall-1871-ocr/smith-hall-1871-candidates.jsonl.gz",
-    )
-    add_file(sh_out / "metadata.json", "lexicons/a/smith-hall-1871-ocr/metadata.json")
-    add_file(sh_out / "smith-hall-1871-ocr.folio.gz", "packs/smith-hall-1871-ocr.folio.gz")
-
-    # Verify and stage the 3 Tier B CAMENA Wave 3 lexicons + packs
     camena_summary = json.loads((camena_out / "summary.json").read_text(encoding="utf-8"))
     camena_pack_summary = {
         row["id"]: row
@@ -142,7 +107,6 @@ def build(stage: Path, work: Path) -> dict:
     receipt = {
         "checked": "2027-01-01",
         "repo": REPO,
-        "smith_hall_pack": sh_pack_meta,
         "camena_wave3_packs": camena_pack_summary,
         "files": staged_files,
     }
@@ -196,8 +160,8 @@ def publish(stage: Path) -> str:
                 parent_commit=parent,
                 operations=operations,
                 commit_message=(
-                    "Publish Wave 3: Tier A Smith & Hall 1871 English-Latin OCR pack and "
-                    "3 Tier B CAMENA reference lexicons (Teissier 1686, Alegambe 1643, Lycosthenes 1602)"
+                    "Publish Wave 3: 3 Tier B CAMENA reference lexicons "
+                    "(Teissier 1686, Alegambe 1643, Lycosthenes 1602)"
                 ),
             ).oid
             break
