@@ -200,3 +200,17 @@ Open a Latin word, choose **Study this sentence** and enable **Glosses**. With L
 With Latin WordNet installed in a compatible build, expand the WordNet row to review the selected lemma's readings for its part of speech. WordNet stays local. A possible WordNet sense is a lexical lead. It requires two distinct English terms unique to one compatible definition within the candidate set, matched to a predicted Lewis & Short heading. The checker excludes quoted examples and text after a colon. It does not equate the dictionaries' senses. A diagnostic over 201 helper keys found 282 resolvable section headings with WordNet entries. Testing all four supported parts of speech yielded only two leads, for *confero* and *tempero*. This is a coverage check before sentence prediction, with no independent correctness labels.
 
 Use **Choose a dictionary** to select a single definition for one occurrence. Manual choices and supplied glosses take precedence. Closing the passage discards session choices. **Related passages** in word study also opens passage citations, dictionary backlinks and formatted references on demand.
+
+## Reproduce the German parallel comparison
+
+Use a local directory for the three source archives and derived text. Set `nlp` to CrispEmbed's tools/nlp directory containing the frozen Georges manifests. Run from the CrispFolio root after resolving the workspace dependencies.
+
+```sh
+archives="$(mktemp -d)"
+for edition in latVUC deu1912 deuelo; do
+  curl -fL "https://ebible.org/Scriptures/${edition}_usfm.zip" -o "$archives/$edition.zip" || exit 1
+done
+dart tool/georges_parallel.dart "$archives" "$nlp" > "$archives/parallel.json"
+```
+
+The exporter checks each archive digest, builds the catalogue packs locally and accepts only single reciprocal links from the reader's alignment code. Missing links remain null. For example, Vulgate Psalm 138.12 maps to 139.12 in both German packs. Matching verse boundaries do not guarantee that a particular word was translated. The output supplies whole verses for the [CrispEmbed evaluation](https://github.com/CrispStrobe/CrispEmbed/blob/main/tools/nlp/GEORGES.md#parallel-german-editions). No translation service is called.
