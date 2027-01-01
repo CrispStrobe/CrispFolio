@@ -358,7 +358,8 @@ class _ResearchPageState extends State<ResearchPage> {
       const {'collocations', 'ngrams'}.contains(_op) ||
       (const {'features', 'keyness'}.contains(_op) && const {'surface', 'lemma'}.contains(_layer));
 
-  String get _profileLayer => const {'collocations','ngrams'}.contains(_op) ? _windowLayer : _layer;
+  String get _profileLayer =>
+      const {'collocations', 'ngrams'}.contains(_op) ? _windowLayer : _layer;
   String get _profileUnit => switch (_op) {
     'features' => _unit,
     'keyness' => 'pack',
@@ -373,8 +374,11 @@ class _ResearchPageState extends State<ResearchPage> {
   ];
 
   LexicalCandidateProfile _candidateProfile() => LexicalCandidateProfile(
-    language:widget.pack.info.language, operation:_op, layer:_profileLayer,
-    documentUnit:_profileUnit, excludeTerms:_enteredExclusions,
+    language: widget.pack.info.language,
+    operation: _op,
+    layer: _profileLayer,
+    documentUnit: _profileUnit,
+    excludeTerms: _enteredExclusions,
   );
 
   Future<void> _pasteLexicalProfile() async {
@@ -383,8 +387,12 @@ class _ResearchPageState extends State<ResearchPage> {
     final value = jsonDecode(text);
     if (value is! Json) throw const FormatException('Expected an object for lexical profile');
     final profile = LexicalCandidateProfile.fromJson(value);
-    profile.check(languages:[widget.pack.info.language],operation:_op,layer:_profileLayer,
-      documentUnit:_profileUnit);
+    profile.check(
+      languages: [widget.pack.info.language],
+      operation: _op,
+      layer: _profileLayer,
+      documentUnit: _profileUnit,
+    );
     if (!mounted) return;
     setState(() {
       _activeLexicalProfile = profile;
@@ -476,7 +484,7 @@ class _ResearchPageState extends State<ResearchPage> {
         if (_supportsExclusions && excluded.isNotEmpty) 'exclude_terms': excluded,
         if (_supportsExclusions && _activeLexicalProfile != null)
           'lexical_profile': _candidateProfile().toJson(),
-        if (const {'collocations','ngrams'}.contains(_op) && _windowLayer == 'lemma')
+        if (const {'collocations', 'ngrams'}.contains(_op) && _windowLayer == 'lemma')
           'layer': _windowLayer,
         if (const {'coverage', 'features', 'keyness', 'richness', 'kwic'}.contains(_op))
           'structure': ?widget.structure,
@@ -619,8 +627,8 @@ class _ResearchPageState extends State<ResearchPage> {
             _unit = v;
             _activeLexicalProfile = null;
           }),
-        if (const {'collocations','ngrams'}.contains(_op))
-          _choices('Window/bundle layer', _windowLayer, _labels(['form','lemma']), (v) {
+        if (const {'collocations', 'ngrams'}.contains(_op))
+          _choices('Window/bundle layer', _windowLayer, _labels(['form', 'lemma']), (v) {
             _windowLayer = v;
             _activeLexicalProfile = null;
           }),
@@ -644,9 +652,10 @@ class _ResearchPageState extends State<ResearchPage> {
                 onPressed: _busy
                     ? null
                     : () => setState(() {
-                          _activeLexicalProfile = null;
-                          _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language).join(', ');
-                        }),
+                        _activeLexicalProfile = null;
+                        _excludeTerms.text = commonFunctionWordsV1(widget.pack.info.language)
+                            .join(', ');
+                      }),
                 child: const Text('Use common function words (editable)'),
               ),
             ),
@@ -654,10 +663,16 @@ class _ResearchPageState extends State<ResearchPage> {
             spacing: 8,
             children: [
               TextButton(
-                onPressed: _busy ? null : () => unawaited(_try(() async {
-                  await Clipboard.setData(ClipboardData(text:_pretty.convert(_candidateProfile().toJson())));
-                  if (mounted) shelf.notices.say('Copied lexical candidate profile');
-                })),
+                onPressed: _busy
+                    ? null
+                    : () => unawaited(
+                        _try(() async {
+                          await Clipboard.setData(
+                            ClipboardData(text: _pretty.convert(_candidateProfile().toJson())),
+                          );
+                          if (mounted) shelf.notices.say('Copied lexical candidate profile');
+                        }),
+                      ),
                 child: const Text('Copy lexical profile JSON'),
               ),
               TextButton(
@@ -667,7 +682,9 @@ class _ResearchPageState extends State<ResearchPage> {
             ],
           ),
           if (_activeLexicalProfile != null)
-            const Text('Version 1 lexical candidate profile loaded; it will be saved with the step.'),
+            const Text(
+              'Version 1 lexical candidate profile loaded; it will be saved with the step.',
+            ),
           Text(
             _op == 'ngrams'
                 ? 'Hide bundles consisting entirely of excluded words.'

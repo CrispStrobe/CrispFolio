@@ -56,8 +56,12 @@ class _ResearchOptions {
       final raw = _fields.remove('lexical_profile');
       if (raw is! Json) throw const FormatException('Expected an object for lexical_profile');
       profile = LexicalCandidateProfile.fromJson(raw);
-      profile.check(languages:packs.map((p)=>p.info.language), operation:operation,
-        layer:layer, documentUnit:documentUnit);
+      profile.check(
+        languages: packs.map((p) => p.info.language),
+        operation: operation,
+        layer: layer,
+        documentUnit: documentUnit,
+      );
       resolved['lexical_profile'] = profile.toJson();
     }
     if (!_fields.containsKey('exclude_terms')) {
@@ -344,12 +348,17 @@ Future<List<Json>> _runAnalysis(
       return researchCoverage(slice());
     case 'features':
       final layer = args.string('layer');
-      final unit = args.string('unit','pack');
+      final unit = args.string('unit', 'pack');
       return researchFeatures(
         slice(),
         layer: layer,
         unit: unit,
-        excludeTerms: args.exclusions(operation:op,layer:layer,documentUnit:unit,packs:targets),
+        excludeTerms: args.exclusions(
+          operation: op,
+          layer: layer,
+          documentUnit: unit,
+          packs: targets,
+        ),
       );
     case 'keyness':
       requireSources();
@@ -358,7 +367,12 @@ Future<List<Json>> _runAnalysis(
         slice(),
         layer: layer,
         unit: 'pack',
-        excludeTerms: args.exclusions(operation:op,layer:layer,documentUnit:'pack',packs:[...targets,...sources]),
+        excludeTerms: args.exclusions(
+          operation: op,
+          layer: layer,
+          documentUnit: 'pack',
+          packs: [...targets, ...sources],
+        ),
         reference: Subcorpus.ofPacks(
           'reference',
           sources,
@@ -414,7 +428,12 @@ Future<List<Json>> _runAnalysis(
         window: window(),
         minFreq: args.number('min_freq', 2, 1, 1000000),
         sortBy: args.named('metric', AssociationMetric.values, AssociationMetric.logDice),
-        excludeTerms: args.exclusions(operation:op,layer:lemmas?'lemma':'form',documentUnit:'window',packs:targets),
+        excludeTerms: args.exclusions(
+          operation: op,
+          layer: lemmas ? 'lemma' : 'form',
+          documentUnit: 'window',
+          packs: targets,
+        ),
         limit: limit(),
       );
       return [
@@ -436,7 +455,12 @@ Future<List<Json>> _runAnalysis(
         targets,
         n: args.number('n', 3, 2, 6),
         maxSkip: args.number('skip', 0, 0, 3),
-        excludeTerms: args.exclusions(operation:op,layer:lemmas?'lemma':'form',documentUnit:'bundle',packs:targets),
+        excludeTerms: args.exclusions(
+          operation: op,
+          layer: lemmas ? 'lemma' : 'form',
+          documentUnit: 'bundle',
+          packs: targets,
+        ),
         minFreq: args.number('min_freq', 2, 1, 1000000),
         lemmas: lemmas,
         limit: limit(),
