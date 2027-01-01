@@ -4,6 +4,11 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Wahrmund 1887 Arabic–German Handwörterbuch (`wahrmund-ar-de`, Tier A public domain OCR candidate).**
+  - Integrated the two Internet Archive OCR parts of Adolf Wahrmund, *Handwörterbuch der neu-arabischen und deutschen Sprache* (Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung), part 1 SHA-256 `d1f5d5bb…` (2,901,116 bytes) and part 2 `f3d59ffa…` (3,466,228 bytes).
+  - Added `tool/wahrmund.py` (**28,412 heuristic candidate entries**, preserving part/line markers and all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized transliteration candidates and retain OCR errors/column fragments) and `tool/wahrmund_pack.dart` (4,204,349-byte gzip pack, SHA-256 `88b66b4d…`).
+  - Raw OCR parts, candidate JSONL and TEI mirrored at `lexicons/a/wahrmund-ar-de/` (HF `d1b2bcce`); pack `packs/wahrmund-ar-de.folio.gz` at HF `974cba0a`. Added catalogue entry `wahrmund-ar-de` (language `ar`), aid test, DE/FR titles, matrix/source/plan/audit updates. Not independently collated against the printed scan.
+
 - **Redhouse 1890 Turkish–English Lexicon (`redhouse-ota-en`, Tier A public domain OCR candidate).**
   - Integrated the two Internet Archive OCR parts of Sir James W. Redhouse, *A Turkish and English Lexicon* (Constantinople: A. H. Boyajian for the American Mission; London: Henry Frowde, 1890), part 1 SHA-256 `b08c25af…` (3,822,127 bytes) and part 2 `1da077de…` (4,603,020 bytes).
   - Added `tool/redhouse.py` (conservative heuristic segmentation of OCR lines into **53,906 candidate entries**, preserving part/line/page and language marker, all marked `needs_review`; Arabic-script headwords are often garbled, so entries use romanized headword candidates and retain OCR errors) and `tool/redhouse_pack.dart` (9,424,449-byte gzip pack, SHA-256 `5c6ed4f5…`).

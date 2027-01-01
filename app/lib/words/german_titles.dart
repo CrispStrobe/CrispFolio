@@ -471,4 +471,7 @@ const germanTitles = {
   'Redhouse Turkish and English Lexicon (OCR, needs review)': 'Redhouse türkisch-englisches Wörterbuch (OCR, Prüfung nötig)',
   'Constantinople 1890 · Internet Archive OCR, 53,906 candidate entries': 'Konstantinopel 1890 · Internet Archive OCR, 53.906 Kandidateneinträge',
 
+  'Wahrmund Arabic–German Dictionary (OCR, needs review)': 'Wahrmunds arabisch-deutsches Wörterbuch (OCR, Prüfung nötig)',
+  'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries': 'Gießen 1887 · Internet Archive OCR, 28.412 Kandidateneinträge',
+
 };

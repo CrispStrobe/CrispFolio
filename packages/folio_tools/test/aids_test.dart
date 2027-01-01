@@ -192,6 +192,7 @@ void main() {
         'arabic-chainbank',
       ]);
       expect(ids(_info('ar'), AidKind.dictionary), contains('qamus-ilc-pilot'));
+      expect(ids(_info('ar'), AidKind.dictionary), contains('wahrmund-ar-de'));
       expect(ids(_info('ar'), AidKind.dictionary), contains('freedict-ara-eng'));
     }
     expect(ids(_info('ar'), AidKind.points), ['vandyck', 'marks-arabic', 'marks-tashkeel']);

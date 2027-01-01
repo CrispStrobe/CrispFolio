@@ -412,6 +412,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _qamus,
   _freeDictAraEng,
   _wiktionary(5, 'wikt-ar', 'ar', 'Arabic'),
+  _wahrmundArDe,
   _wiktionary(3, 'wikt-fa', 'fa', 'Persian'),
   _dehkhodaFaEn,
   _freeDictTurEng,

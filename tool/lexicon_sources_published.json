@@ -1,6 +1,6 @@
 {
-  "revision": "d30f43314af77d4527f38c9c94bbdef135816a6e",
-  "parent": "48864fb10e05851059da411ab5425f8bbc377f0f",
+  "revision": "d1b2bcce7b38cc5a66337ae135235e4480886ce9",
+  "parent": "7df029cd6499a9c4d3f1244d077caccc369e2a41",
   "checked": "2026-12-31",
   "files": {
     "lexicons/a/abbott-smith/README.md": {
@@ -314,6 +314,26 @@
     "lexicons/a/thayer-grc/thayer_review.json": {
       "bytes": 5373,
       "sha256": "f97f79e7191ca02aa00bdabfc0eaa90d603254fdc90121ff17f1d1b988415ddf"
+    },
+    "lexicons/a/wahrmund-ar-de/metadata.json": {
+      "bytes": 2123,
+      "sha256": "870861a57fa679fb455420c4d0e257d72543148aff78e564194995df22918c57"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-1887-part1.txt": {
+      "bytes": 2901116,
+      "sha256": "d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-1887-part2.txt": {
+      "bytes": 3466228,
+      "sha256": "f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-ar-de.xml": {
+      "bytes": 8064473,
+      "sha256": "50d3be76781473197e15d2ba6096566e78e6508ade0e3771943ab608fb4169ad"
+    },
+    "lexicons/a/wahrmund-ar-de/wahrmund-ocr-candidates.jsonl": {
+      "bytes": 9010889,
+      "sha256": "b9d1fc56c95f02feb05190ee31d59518f798d6739d937707f25693d073bc2e41"
     },
     "lexicons/b/autenrieth/metadata.json": {
       "bytes": 936,

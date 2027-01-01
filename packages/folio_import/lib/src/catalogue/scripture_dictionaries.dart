@@ -17,6 +17,8 @@ const _ingerslevPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/cad36a152ffff521d3f88107b316a3bf07a7ef0b/packs';
 const _redhousePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/1bff991e7208d339f86435fe2d469d0a7c5330fa/packs';
+const _wahrmundPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/974cba0a3b8d1774f137d644032c31cfdac6d35c/packs';
 const _doederleinPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/fa656ad8cb69a178239320b319401f6dee1cda99/packs';
 const _rbtHebrewPacks =
@@ -636,6 +638,36 @@ final _redhouseOtaEn = CatalogueEntry.made(
   ),
   madeAt: _redhousePacks,
   madeSha256: '5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945',
+);
+
+final _wahrmundArDe = CatalogueEntry.made(
+  4.2,
+  () => PackInfo(
+    id: 'wahrmund-ar-de',
+    title: 'Wahrmund Arabic–German Dictionary (OCR, needs review)',
+    author: 'Adolf Wahrmund',
+    edition: 'Giessen 1887 · Internet Archive OCR, 28,412 candidate entries',
+    language: 'ar',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache '
+        '(Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung). Public domain. '
+        'OCR from Internet Archive items handwrterbuch01wahr and handwrterbuch02wahr; '
+        'heuristic candidate extraction by CrispFolio, needs_review; not independently '
+        'collated.',
+    source: 'https://archive.org/details/handwrterbuch01wahr',
+    revision:
+        'OCR parts SHA-256 d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540 and '
+        'f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524',
+    references: 'lexicon',
+    notes: const [
+      'Tier A public-domain 1887 print; OCR is preserved and the heuristic segmentation is marked needs_review, not gold.',
+      'Arabic-script headwords are often garbled by OCR; entries use romanized transliteration candidates and retain German OCR errors, column fragments and continuation fragments.',
+      'Raw OCR part 1 and part 2, candidate JSONL and generated TEI are mirrored under lexicons/a/wahrmund-ar-de/.',
+    ],
+  ),
+  madeAt: _wahrmundPacks,
+  madeSha256: '88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d',
 );
 
 final _dehkhodaFaEn = CatalogueEntry.made(

@@ -1474,6 +1474,34 @@
       "pack_sha256": "5c6ed4f5a709a87b00dd5b24da561d2975e227d76ae5ce0f5434399f64f16945",
       "catalogue_id": "redhouse-ota-en",
       "articles": 53906
+    },
+    {
+      "id": "wahrmund-ar-de",
+      "direction": "ar->de",
+      "format": "Internet Archive OCR plain text (two parts) + candidate JSONL/TEI + folio pack",
+      "source": "https://archive.org/details/handwrterbuch01wahr",
+      "ocr_urls": [
+        "https://archive.org/details/handwrterbuch01wahr",
+        "https://archive.org/details/handwrterbuch02wahr"
+      ],
+      "bytes_part1": 2901116,
+      "sha256_part1": "d1f5d5bb1a6c8cdd8d3b5237518673283f91b25fe0f56b93879e45ddebf3d540",
+      "bytes_part2": 3466228,
+      "sha256_part2": "f3d59ffacd848aabaffeb98037ea1f61a1753c057dd659ad92bd68f248f88524",
+      "records": 28412,
+      "entries": 28412,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Adolf Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache (Giessen: J. Rickersche Buchhandlung, 1887; II. Abtheilung), public domain; Internet Archive OCR parts preserved verbatim and mirrored with candidate JSONL/TEI under lexicons/a/wahrmund-ar-de/. tool/wahrmund.py extracts 28,412 heuristic candidate entries marked needs_review; Arabic-script headwords are often garbled and entries use romanized transliteration candidates; OCR errors, column fragments and continuation fragments remain. Not independently collated. Pack packs/wahrmund-ar-de.folio.gz built by tool/wahrmund_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "d1b2bcce7b38cc5a66337ae135235e4480886ce9",
+      "hf_path": "lexicons/a/wahrmund-ar-de/",
+      "pack_revision": "974cba0a3b8d1774f137d644032c31cfdac6d35c",
+      "pack_path": "packs/wahrmund-ar-de.folio.gz",
+      "pack_bytes": 4204349,
+      "pack_sha256": "88b66b4d9fe8ea496b1737c45319e4df37609f6f506474a574c48aa50b84891d",
+      "catalogue_id": "wahrmund-ar-de",
+      "articles": 28412
     }
   ],
   "held_or_unclear": [
@@ -1540,10 +1568,10 @@
       "action": "Independent OCR/column segmentation of Marburg PDM scans; do not use Chaerephon/PTA Pape (CC BY-NC-ND 4.0) data."
     },
     {
-      "source": "Wahrmund, Handwörterbuch der neu-arabischen und deutschen Sprache",
+      "source": "Wahrmund (1887) Arabic-German OCR candidate integrated as wahrmund-ar-de",
       "direction": "ar->de",
       "evidence": "Public-domain scans",
-      "action": "Verify remaining volumes/script direction, OCR/extract"
+      "action": "Review OCR candidates against print; optionally extract other volumes"
     },
     {
       "source": "Ingerslev, Latin-German (ETH Rar 43608 vol. I) and Göttingen Georges 1870 (German->Latin, K-Z only)",
