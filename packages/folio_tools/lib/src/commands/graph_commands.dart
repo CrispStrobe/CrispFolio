@@ -7,6 +7,102 @@ List<Json> _overlaySources(List<GraphOverlay> overlays) => [
 Future<List<GraphOverlay>> _overlaysOf(Library library, String textId) =>
     overlaysFor(library, textId, forStore: isMcpStoreMode());
 
+String _graphSanitizeCell(String value) {
+  final flat = value.replaceAll('\t', ' ').replaceAll('\r', ' ').replaceAll('\n', ' ');
+  if (flat.isNotEmpty && const {'=', '+', '-', '@'}.contains(flat[0])) return "'$flat";
+  return flat;
+}
+
+String _graphCsvCell(String value) {
+  final safe = _graphSanitizeCell(value);
+  if (safe.contains(',') || safe.contains('"')) return '"${safe.replaceAll('"', '""')}"';
+  return safe;
+}
+
+String _formatGraphMatchesTsv(Json result) {
+  final buf = StringBuffer();
+  void writeItem(Json item) {
+    final src = item['source'] as Json? ?? const <String, Object?>{};
+    final edition = _graphSanitizeCell('${src['id'] ?? ''}');
+    final licence = _graphSanitizeCell('${src['licence'] ?? ''}');
+    final attribution = _graphSanitizeCell('${src['attribution'] ?? ''}');
+    buf.writeln('# edition=$edition\tlicence=$licence\tattribution=$attribution');
+    if (item['totalMatches'] != null) {
+      buf.writeln('edition\ttotal_matches');
+      buf.writeln('$edition\t${item['totalMatches']}');
+      return;
+    }
+    buf.writeln('edition\tref\tnode_ids\tnode_types\ttext');
+    for (final m in _list(item, 'matches')) {
+      final nodes = _list(m, 'nodes');
+      final ref = _graphSanitizeCell('${m['ref'] ?? ''}');
+      final ids = [for (final n in nodes) '${n['id']}'].join(',');
+      final types = [for (final n in nodes) '${n['type']}'].join(',');
+      final text = _graphSanitizeCell([for (final n in nodes) '${n['text'] ?? ''}'].join(' | '));
+      buf.writeln('$edition\t$ref\t$ids\t$types\t$text');
+    }
+  }
+
+  if (result['results'] != null) {
+    for (final item in _list(result, 'results')) {
+      writeItem(item);
+    }
+  } else {
+    writeItem(result);
+  }
+  return buf.toString().trimRight();
+}
+
+String _formatGraphAggregationDelimited(Json result, {required bool csv}) {
+  final sep = csv ? ',' : '\t';
+  String cell(String s) => csv ? _graphCsvCell(s) : _graphSanitizeCell(s);
+  final src = result['source'] as Json? ?? const <String, Object?>{};
+  final groupBy = '${result['groupBy'] ?? ''}';
+  final crossBy = result['crossBy'] as String?;
+  final buf = StringBuffer();
+  if (!csv) {
+    buf.writeln(
+      '# edition=${_graphSanitizeCell('${src['id'] ?? ''}')}'
+      '\tlicence=${_graphSanitizeCell('${src['licence'] ?? ''}')}'
+      '\tgroup_by=${_graphSanitizeCell(groupBy)}'
+      '${crossBy == null ? '' : '\tcross_by=${_graphSanitizeCell(crossBy)}'}'
+      '\ttotal=${result['totalMatches']}',
+    );
+  }
+  final matrix = result['matrix'] as Map<String, Object?>?;
+  if (crossBy != null && matrix != null) {
+    final colTotals = <String, int>{};
+    for (final row in matrix.values) {
+      if (row is Map<String, Object?>) {
+        for (final e in row.entries) {
+          colTotals[e.key] = (colTotals[e.key] ?? 0) + (e.value as int? ?? 0);
+        }
+      }
+    }
+    final cols = colTotals.keys.toList()
+      ..sort((a, b) {
+        final cmp = (colTotals[b] ?? 0).compareTo(colTotals[a] ?? 0);
+        return cmp != 0 ? cmp : a.compareTo(b);
+      });
+    buf.writeln(
+      [cell('$groupBy\\$crossBy'), for (final c in cols) cell(c), cell('total')].join(sep),
+    );
+    for (final entry in _list(result, 'counts')) {
+      final rowKey = '${entry['value']}';
+      final rowMap = matrix[rowKey] as Map<String, Object?>? ?? const {};
+      buf.writeln(
+        [cell(rowKey), for (final c in cols) '${rowMap[c] ?? 0}', '${entry['count']}'].join(sep),
+      );
+    }
+  } else {
+    buf.writeln([cell('value'), cell('count')].join(sep));
+    for (final entry in _list(result, 'counts')) {
+      buf.writeln([cell('${entry['value']}'), '${entry['count']}'].join(sep));
+    }
+  }
+  return buf.toString().trimRight();
+}
+
 final List<Command> _graphCommands = [
   Command(
     'profile',
@@ -148,8 +244,13 @@ final List<Command> _graphCommands = [
       Param('count_only', 'yes: return exact hit counts without listing matches', fallback: 'no'),
       Param('offset', 'Matches to skip for pagination', type: 'integer', fallback: 0),
       Param('limit', 'Maximum matches to return per text', type: 'integer', fallback: 25),
+      Param('format', 'text, tsv, or json', fallback: 'text'),
     ],
     (library, a) async {
+      final fmt = (a['format'] as String).toLowerCase();
+      if (!const {'text', 'tsv', 'json'}.contains(fmt)) {
+        throw UserError('Unknown format "$fmt". Use text, tsv, or json');
+      }
       final rawQuery = a['query'] as String;
       final GraphQuery parsed;
       try {
@@ -211,15 +312,24 @@ final List<Command> _graphCommands = [
           });
         }
       }
-      if (singleExplicit) return {...results.single, 'query': rawQuery};
-      return {
-        'query': rawQuery,
-        'results': results,
-        if (skipped.isNotEmpty) 'skipped': skipped,
-        if (resolvedScope != null) 'scope': resolvedScope.toJson(),
-      };
+      final payload = singleExplicit
+          ? {...results.single, 'query': rawQuery}
+          : <String, Object?>{
+              'query': rawQuery,
+              'results': results,
+              if (skipped.isNotEmpty) 'skipped': skipped,
+              if (resolvedScope != null) 'scope': resolvedScope.toJson(),
+            };
+      if (fmt == 'tsv') return {...payload, 'tsv': _formatGraphMatchesTsv(payload)};
+      if (fmt == 'json') return {...payload, 'format': 'json'};
+      return payload;
     },
     (r) {
+      if (r['tsv'] is String) return r['tsv']! as String;
+      if (r['format'] == 'json') {
+        final copy = {...r}..remove('format');
+        return const JsonEncoder.withIndent('  ').convert(copy);
+      }
       String formatOne(Json item) {
         if (item['totalMatches'] != null) {
           return '${item['totalMatches']} matches\n${_credit(item)}';
@@ -437,8 +547,13 @@ final List<Command> _graphCommands = [
         'Zero-based query atom index for cross_by (defaults to node_index)',
         type: 'integer',
       ),
+      Param('format', 'text, tsv, csv, or json', fallback: 'text'),
     ],
     (library, a) async {
+      final fmt = (a['format'] as String).toLowerCase();
+      if (!const {'text', 'tsv', 'csv', 'json'}.contains(fmt)) {
+        throw UserError('Unknown format "$fmt". Use text, tsv, csv, or json');
+      }
       final pack = await library.open(a['text'] as String);
       final overlays = await _overlaysOf(library, pack.info.id);
       final g = CorpusGraph.of(pack, overlays: overlays);
@@ -457,17 +572,46 @@ final List<Command> _graphCommands = [
         crossNodeIndex: a['cross_node_index'] as int?,
         isCancelled: isRequestCancelled,
       );
-      return {
+      final payload = <String, Object?>{
         'source': _source(pack.info),
         if (overlays.isNotEmpty) 'overlays': _overlaySources(overlays),
         ...agg.toJson(),
       };
+      if (fmt == 'tsv') {
+        return {...payload, 'tsv': _formatGraphAggregationDelimited(payload, csv: false)};
+      }
+      if (fmt == 'csv') {
+        return {...payload, 'csv': _formatGraphAggregationDelimited(payload, csv: true)};
+      }
+      if (fmt == 'json') return {...payload, 'format': 'json'};
+      return payload;
     },
-    (r) => [
-      '${r['totalMatches']} matches grouped by ${r['groupBy']}',
-      for (final c in _list(r, 'counts')) '  ${'${c['count']}'.padLeft(7)}  ${c['value']}',
-      _credit(r),
-    ].join('\n'),
+    (r) {
+      if (r['tsv'] is String) return r['tsv']! as String;
+      if (r['csv'] is String) return r['csv']! as String;
+      if (r['format'] == 'json') {
+        final copy = {...r}..remove('format');
+        return const JsonEncoder.withIndent('  ').convert(copy);
+      }
+      final crossBy = r['crossBy'] as String?;
+      final matrix = r['matrix'] as Map<String, Object?>?;
+      return [
+        '${r['totalMatches']} matches grouped by ${r['groupBy']}'
+            '${crossBy == null ? '' : ' × $crossBy'}',
+        for (final c in _list(r, 'counts')) ...[
+          () {
+            final key = '${c['value']}';
+            final row = matrix?[key] as Map<String, Object?>?;
+            if (row == null || row.isEmpty) {
+              return '  ${'${c['count']}'.padLeft(7)}  $key';
+            }
+            final detail = row.entries.map((e) => '${e.key}=${e.value}').join(', ');
+            return '  ${'${c['count']}'.padLeft(7)}  $key  ($detail)';
+          }(),
+        ],
+        _credit(r),
+      ].join('\n');
+    },
   ),
   Command(
     'doc',
