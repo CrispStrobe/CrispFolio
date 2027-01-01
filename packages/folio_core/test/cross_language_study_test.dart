@@ -4,14 +4,16 @@ import 'package:test/test.dart';
 Pack _pack(
   String id,
   String language,
-  List<(String ref, List<(String text, Map<String, String> layers)>)> verses,
-) {
+  List<(String ref, List<(String text, Map<String, String> layers)>)> verses, {
+  String? numbering,
+}) {
   final b = PackBuilder(
     PackInfo(
       id: id,
       title: id,
       language: language,
       references: 'bible',
+      numbering: numbering,
       licence: Licence.parse('CC0-1.0'),
       attribution: 'Test fixture',
       source: 'https://example.invalid/$id',
@@ -596,6 +598,293 @@ void main() {
       expect(bad.provenanceViolations, 1);
       expect(bad.disagreements.single.reason, contains('promoted_to_reviewed_violation'));
       expect(bad.disagreements.single.reason, contains('homograph_or_morphology_collision'));
+    },
+  );
+
+  test(
+    'Hatch-Redpath concordance verification checks Greek columns, verb stems, and MT-to-LXX verse numbering across books before surfacing links',
+    () {
+      final mtMulti = _pack('wlc-multi', 'hbo', [
+        (
+          'GEN.1.1',
+          [
+            ('בָּרָא', {'lemma': 'ברא', 'pos': 'VERB', 'morph': 'qal'}),
+          ],
+        ),
+        (
+          'GEN.2.4',
+          [
+            (
+              'בְּהִבָּרְאָם',
+              {'lemma': 'ברא', 'pos': 'VERB', 'morph': 'Binyan=Niphal|VerbForm=Inf'},
+            ),
+          ],
+        ),
+        (
+          'EXO.20.13',
+          [
+            ('תִּרְצָח', {'lemma': 'רצח', 'pos': 'VERB', 'morph': 'qal'}),
+          ],
+        ),
+        (
+          'PSA.51.12',
+          [
+            ('בְּרָא', {'lemma': 'ברא', 'pos': 'VERB', 'morph': 'qal'}),
+          ],
+        ),
+        (
+          'PSA.106.8',
+          [
+            (
+              'וַיּוֹשִׁיעֵם',
+              {'lemma': 'ישע', 'pos': 'VERB', 'morph': 'Binyan=Hiphil|Tense=Wayyiqtol'},
+            ),
+          ],
+        ),
+        (
+          'ISA.40.1',
+          [
+            ('נַחֲמוּ', {'lemma': 'נחם', 'pos': 'VERB', 'morph': 'Binyan=Piel|Mood=Imp'}),
+          ],
+        ),
+      ]);
+
+      final lxxMulti = _pack('lxx-swete-multi', 'grc', [
+        (
+          'GEN.1.1',
+          [
+            ('ἐποίησεν', {'lemma': 'ποιέω', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'GEN.2.4',
+          [
+            ('ἐγένετο', {'lemma': 'γίγνομαι', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'EXO.20.15',
+          [
+            ('φονεύσεις', {'lemma': 'φονεύω', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'PSA.50.12',
+          [
+            ('κτίσον', {'lemma': 'κτίζω', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'PSA.51.12',
+          [
+            ('κτίσον', {'lemma': 'κτίζω', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'PSA.105.8',
+          [
+            ('ἔσωσεν', {'lemma': 'σῴζω', 'pos': 'VERB'}),
+          ],
+        ),
+        (
+          'ISA.40.1',
+          [
+            ('παρακαλεῖτε', {'lemma': 'παρακαλέω', 'pos': 'VERB'}),
+          ],
+        ),
+      ], numbering: 'lxx');
+
+      const keys = <HatchRedpathIndexKey>[
+        HatchRedpathIndexKey(
+          greekPageColumn: '1154a',
+          concordanceKey: '5a',
+          greekPrintedHeadword: 'ποιεῖν',
+          greekNormalizedLemma: 'ποιέω',
+          hebrewLemma: 'ברא',
+          hebrewStem: 'qal',
+          hebrewIndexPage: 'p. 226',
+        ),
+        HatchRedpathIndexKey(
+          greekPageColumn: '259b',
+          concordanceKey: '7b',
+          greekPrintedHeadword: 'γίνεσθαι',
+          greekNormalizedLemma: 'γίγνομαι',
+          hebrewLemma: 'ברא',
+          hebrewStem: 'niphal',
+          hebrewIndexPage: 'p. 226',
+        ),
+        HatchRedpathIndexKey(
+          greekPageColumn: '1433c',
+          concordanceKey: '1a',
+          greekPrintedHeadword: 'φονεύειν',
+          greekNormalizedLemma: 'φονεύω',
+          hebrewLemma: 'רצח',
+          hebrewStem: 'qal',
+        ),
+        HatchRedpathIndexKey(
+          greekPageColumn: '794b',
+          concordanceKey: '1a',
+          greekPrintedHeadword: 'κτίζειν',
+          greekNormalizedLemma: 'κτίζω',
+          hebrewLemma: 'ברא',
+          hebrewStem: 'qal',
+          hebrewIndexPage: 'p. 226',
+        ),
+        HatchRedpathIndexKey(
+          greekPageColumn: '1326b',
+          concordanceKey: '1c',
+          greekPrintedHeadword: 'σώζειν',
+          greekNormalizedLemma: 'σῴζω',
+          hebrewLemma: 'ישע',
+          hebrewStem: 'hiphil',
+        ),
+        HatchRedpathIndexKey(
+          greekPageColumn: '1061c',
+          concordanceKey: '1b',
+          greekPrintedHeadword: 'παρακαλεῖν',
+          greekNormalizedLemma: 'παρακαλέω',
+          hebrewLemma: 'נחם',
+          hebrewStem: 'piel',
+        ),
+      ];
+      final keyMap = {for (final k in keys) k.qualifiedKey: k};
+
+      // All 6 multi-book, multi-stem occurrences (including shifted LXX EXO.20.15,
+      // PSA.50.12, PSA.105.8) verify cleanly.
+      final goodReport = verifyHatchRedpathConcordanceLinks(
+        mtPack: mtMulti,
+        lxxPack: lxxMulti,
+        greekColumnKeys: keyMap,
+        occurrences: const [
+          HatchRedpathOccurrence(
+            mtVerseRef: 'GEN.1.1',
+            lxxVerseRef: 'GEN.1.1',
+            greekPageColumn: '1154a',
+            concordanceKey: '5a',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+          HatchRedpathOccurrence(
+            mtVerseRef: 'GEN.2.4',
+            lxxVerseRef: 'GEN.2.4',
+            greekPageColumn: '259b',
+            concordanceKey: '7b',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'niphal',
+          ),
+          HatchRedpathOccurrence(
+            mtVerseRef: 'EXO.20.13',
+            lxxVerseRef: 'EXO.20.15',
+            greekPageColumn: '1433c',
+            concordanceKey: '1a',
+            hebrewLemma: 'רצח',
+            hebrewStem: 'qal',
+          ),
+          HatchRedpathOccurrence(
+            mtVerseRef: 'PSA.51.12',
+            lxxVerseRef: 'PSA.50.12',
+            greekPageColumn: '794b',
+            concordanceKey: '1a',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+          HatchRedpathOccurrence(
+            mtVerseRef: 'PSA.106.8',
+            lxxVerseRef: 'PSA.105.8',
+            greekPageColumn: '1326b',
+            concordanceKey: '1c',
+            hebrewLemma: 'ישע',
+            hebrewStem: 'hiphil',
+          ),
+          HatchRedpathOccurrence(
+            mtVerseRef: 'ISA.40.1',
+            lxxVerseRef: 'ISA.40.1',
+            greekPageColumn: '1061c',
+            concordanceKey: '1b',
+            hebrewLemma: 'נחם',
+            hebrewStem: 'piel',
+          ),
+        ],
+      );
+
+      expect(
+        goodReport.allVerified,
+        isTrue,
+        reason: '${goodReport.issues.map((i) => i.message).toList()}',
+      );
+      expect(goodReport.verifiedLinks, hasLength(6));
+      expect(goodReport.booksCovered, {'GEN', 'EXO', 'PSA', 'ISA'});
+      expect(goodReport.stemsCovered, {'qal', 'niphal', 'piel', 'hiphil'});
+      expect(
+        goodReport.verifiedLinks[3].link.sourceAuthority,
+        contains('PSA.51.12 MT ↔ PSA.50.12 LXX'),
+      );
+      expect(
+        goodReport.verifiedLinks[2].link.sourceAuthority,
+        contains('EXO.20.13 MT ↔ EXO.20.15 LXX'),
+      );
+      expect(goodReport.toJson()['allVerified'], isTrue);
+
+      // Guard: mismatched verse numbering, wrong stem, unknown key, and unattested Greek
+      // lemma are withheld from verifiedLinks.
+      final guarded = verifyHatchRedpathConcordanceLinks(
+        mtPack: mtMulti,
+        lxxPack: lxxMulti,
+        greekColumnKeys: keyMap,
+        occurrences: const [
+          // Unshifted Psalm 51:12 wrongly cited as LXX PSA.51.12 instead of PSA.50.12
+          HatchRedpathOccurrence(
+            mtVerseRef: 'PSA.51.12',
+            lxxVerseRef: 'PSA.51.12',
+            greekPageColumn: '794b',
+            concordanceKey: '1a',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+          // Wrong verb stem (qal claimed for niphal GEN.2.4)
+          HatchRedpathOccurrence(
+            mtVerseRef: 'GEN.2.4',
+            lxxVerseRef: 'GEN.2.4',
+            greekPageColumn: '259b',
+            concordanceKey: '7b',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+          // Unknown Greek column key
+          HatchRedpathOccurrence(
+            mtVerseRef: 'GEN.1.1',
+            lxxVerseRef: 'GEN.1.1',
+            greekPageColumn: '1154a',
+            concordanceKey: '99z',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+          // Valid key & verse numbering, but wrong Greek lemma for GEN.1.1 (κτίζω not in GEN.1.1)
+          HatchRedpathOccurrence(
+            mtVerseRef: 'GEN.1.1',
+            lxxVerseRef: 'GEN.1.1',
+            greekPageColumn: '794b',
+            concordanceKey: '1a',
+            hebrewLemma: 'ברא',
+            hebrewStem: 'qal',
+          ),
+        ],
+      );
+
+      expect(guarded.allVerified, isFalse);
+      expect(guarded.verifiedLinks, isEmpty);
+      expect(guarded.rejectedOccurrences, hasLength(4));
+      final kinds = guarded.issues.map((i) => i.kind).toSet();
+      expect(
+        kinds,
+        containsAll([
+          HatchRedpathIssueKind.verseNumberingMismatch,
+          HatchRedpathIssueKind.hebrewStemMismatch,
+          HatchRedpathIssueKind.hebrewLemmaOrStemNotAttested,
+          HatchRedpathIssueKind.unknownIndexKey,
+          HatchRedpathIssueKind.greekLemmaNotAttested,
+        ]),
+      );
     },
   );
 }

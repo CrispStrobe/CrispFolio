@@ -124,6 +124,10 @@ class Licence {
       nonCommercial: true,
     ),
     Licence('CC-BY-NC-SA-4.0', Distribution.download, shareAlike: true, nonCommercial: true),
+    // RightsStatements.org No Copyright - Non-Commercial Use Only (e.g. BSB MDZ
+    // Google public-private partnership scans): Tier B opt-in only, requires
+    // library/call-number/URN/"digitized by Google" attribution; never store builds.
+    Licence('LicenseRef-NoC-NC-1.0', Distribution.download, nonCommercial: true),
     // Unchanged, with credit to QuranEnc.com and the version.
     Licence('LicenseRef-QuranEnc', Distribution.download, noDerivatives: true),
     Licence('LicenseRef-Tanzil-Verbatim', Distribution.download, noDerivatives: true),

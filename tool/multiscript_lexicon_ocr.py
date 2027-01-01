@@ -34,11 +34,14 @@ class PilotTarget:
     lexicon_id: str
     item_id: str
     leaf: int
+    tier: str
     licence: str
     tesseract_langs: str
     columns: int
     primary_script: str
     ia_djvu_baseline_note: str
+    direct_url: str | None = None
+    attribution_note: str = ""
 
 
 DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
@@ -46,6 +49,7 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="kazimirski-1860",
         item_id="dictionnairearab01bibeuoft",
         leaf=60,
+        tier="A",
         licence="NOT_IN_COPYRIGHT",
         tesseract_langs="ara+fra",
         columns=2,
@@ -56,6 +60,7 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="freytag-1837",
         item_id="bub_gb_4QRaHXuTzAUC",
         leaf=60,
+        tier="A",
         licence="PDM-1.0",
         tesseract_langs="ara+lat",
         columns=2,
@@ -66,6 +71,7 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="vullers-1855",
         item_id="bub_gb_jJQA79bq2EEC",
         leaf=60,
+        tier="A",
         licence="PDM-1.0",
         tesseract_langs="fas+lat",
         columns=2,
@@ -76,6 +82,7 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="steingass-fa-1892",
         item_id="EkdF_persian-english-dictionary-f.-steingass",
         leaf=60,
+        tier="A",
         licence="CC0-1.0",
         tesseract_langs="fas+eng",
         columns=2,
@@ -86,6 +93,7 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="payne-smith-1903",
         item_id="ACompendiousSyriacDictionary",
         leaf=60,
+        tier="A",
         licence="LicenseRef-Public-Domain",
         tesseract_langs="syr+eng",
         columns=2,
@@ -96,11 +104,141 @@ DEFAULT_PILOT_TARGETS: tuple[PilotTarget, ...] = (
         lexicon_id="castell-1669",
         item_id="HEBHEPT_DBS_HS",
         leaf=80,
+        tier="A",
         licence="LicenseRef-Public-Domain",
         tesseract_langs="heb+syr+ara+lat",
         columns=3,
         primary_script="hebrew",
         ia_djvu_baseline_note="IA djvu.txt ran Hebrew-only OCR across all 3 columns; 3-column polyglot OCR restores Latin+Semitic structure.",
+    ),
+    PilotTarget(
+        lexicon_id="pape-1864-v1",
+        item_id="marburg-2023-0075",
+        leaf=80,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="grc+frk+deu",
+        columns=2,
+        primary_script="greek",
+        ia_djvu_baseline_note="Marburg PDM METS supplies high-res scans with no ALTO; 2-column grc+frk+deu recovers Greek headwords + Fraktur German.",
+        direct_url="https://archiv.ub.uni-marburg.de/eb/2023/0075/jpg/def/0080.jpg",
+        attribution_note="UB Marburg, Wilhelm Pape Handwörterbuch der griechischen Sprache (1864), Vol. I, PDM 1.0.",
+    ),
+    PilotTarget(
+        lexicon_id="pape-1864-v2",
+        item_id="marburg-2023-0070",
+        leaf=80,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="grc+frk+deu",
+        columns=2,
+        primary_script="greek",
+        ia_djvu_baseline_note="Marburg PDM Vol. II scan (no ALTO); 2-column grc+frk+deu recovers polytonic Greek + Fraktur German.",
+        direct_url="https://archiv.ub.uni-marburg.de/eb/2023/0070/jpg/def/0080.jpg",
+        attribution_note="UB Marburg, Wilhelm Pape Handwörterbuch der griechischen Sprache (1864), Vol. II, PDM 1.0.",
+    ),
+    PilotTarget(
+        lexicon_id="wahrmund-1898-ar-de",
+        item_id="handwrterbuchde00wahrgoog",
+        leaf=60,
+        tier="A",
+        licence="NOT_IN_COPYRIGHT",
+        tesseract_langs="ara+frk+deu",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Arabic->German (3rd ed. 1898, NOT_IN_COPYRIGHT); 2-column ara+frk+deu segments Arabic headwords and Fraktur German.",
+    ),
+    PilotTarget(
+        lexicon_id="wahrmund-1870-de-ar",
+        item_id="bub_gb_-xJRAAAAcAAJ",
+        leaf=60,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="frk+deu+ara",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="German->Arabic Vol. II (1870, PDM 1.0); 2-column frk+deu+ara segments Fraktur German headwords and Arabic glosses.",
+    ),
+    PilotTarget(
+        lexicon_id="sen-1841-fa-en",
+        item_id="bub_gb_3T1bAAAAQAAJ",
+        leaf=60,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="fas+eng",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Ramdhun Sen 1841 Persian-English (complete 1 vol., PDM 1.0); 2-column fas+eng recovers Persian script + English.",
+    ),
+    PilotTarget(
+        lexicon_id="steingass-1884-ar-en",
+        item_id="steingass-the-students-arabic-english-dictionary",
+        leaf=60,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="ara+eng",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Steingass 1884 Student's Arabic-English Dictionary (complete 1 vol., PDM 1.0); 2-column ara+eng recovers Arabic + English.",
+    ),
+    PilotTarget(
+        lexicon_id="zenker-1866-fa-de",
+        item_id="bub_gb_lw1FAAAAYAAJ",
+        leaf=60,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="fas+frk+deu+fra",
+        columns=3,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Zenker 1866-76 Turkish-Arabic-Persian -> German/French (Vol. I PDM 1.0; Vol. II bub_gb_6wxFAAAAYAAJ PDM 1.0) closes the Persian->German gap.",
+    ),
+    PilotTarget(
+        lexicon_id="wahrmund-1886-fa-de",
+        item_id="bub_gb_2PlBAAAAYAAJ",
+        leaf=40,
+        tier="A",
+        licence="PDM-1.0",
+        tesseract_langs="fas+frk+deu",
+        columns=1,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Wahrmund 1886 Persisch-deutsches Glossar (PDM 1.0); dedicated Persian->German Tier A witness.",
+    ),
+    PilotTarget(
+        lexicon_id="smith-hall-1871-en-la",
+        item_id="copiouscriticale00smit",
+        leaf=60,
+        tier="A",
+        licence="NOT_IN_COPYRIGHT",
+        tesseract_langs="eng+lat",
+        columns=2,
+        primary_script="latin",
+        ia_djvu_baseline_note="Smith & Hall 1871 Copious and Critical English-Latin Dictionary (NOT_IN_COPYRIGHT); 2-column eng+lat scan.",
+    ),
+    PilotTarget(
+        lexicon_id="vullers-1864-v2-mdz",
+        item_id="bsb10522330",
+        leaf=61,
+        tier="B",
+        licence="LicenseRef-NoC-NC-1.0",
+        tesseract_langs="fas+lat",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Tier B (MDZ NoC-NC 1.0, non-commercial only) closes the missing Vullers Vol. II (1864) volume alongside Tier A Vol. I & 1867 Suppl.",
+        direct_url="https://api.digitale-sammlungen.de/iiif/image/v2/bsb10522330_00061/full/1600,/0/default.jpg",
+        attribution_note="Bayerische Staatsbibliothek München, urn:nbn:de:bvb:12-bsb10522330-4, digitized by Google (NoC-NC 1.0, Tier B non-commercial only).",
+    ),
+    PilotTarget(
+        lexicon_id="freytag-1830-v1-mdz",
+        item_id="bsb10521901",
+        leaf=61,
+        tier="B",
+        licence="LicenseRef-NoC-NC-1.0",
+        tesseract_langs="ara+lat",
+        columns=2,
+        primary_script="arabic",
+        ia_djvu_baseline_note="Tier B (MDZ NoC-NC 1.0, non-commercial only) covers unabridged 4-vol. Freytag 1830-37 alongside Tier A 1837 abridgment.",
+        direct_url="https://api.digitale-sammlungen.de/iiif/image/v2/bsb10521901_00061/full/1600,/0/default.jpg",
+        attribution_note="Bayerische Staatsbibliothek München, urn:nbn:de:bvb:12-bsb10521901-8, digitized by Google (NoC-NC 1.0, Tier B non-commercial only).",
     ),
 )
 
@@ -125,7 +263,7 @@ def count_scripts(text: str) -> dict[str, int]:
 def find_column_boxes(img: Image.Image, columns: int = 2) -> list[tuple[int, int, int, int]]:
     """Detect vertical column gutters via ink projection profile.
 
-    Searches a ±10% window around each ideal split point (`k * w / columns`)
+    Searches a ±8% window around each ideal split point (`k * w / columns`)
     over the vertical body band (`12%..88%` height, skipping running heads and
     footers) and chooses the minimum-ink gutter x-coordinate.
     """
@@ -134,7 +272,6 @@ def find_column_boxes(img: Image.Image, columns: int = 2) -> list[tuple[int, int
         return [(0, 0, w, h)]
     gray = img.convert("L")
     y0, y1 = int(h * 0.12), int(h * 0.88)
-    # Sample every 4th row for fast projection without losing gutter accuracy.
     step = max(1, (y1 - y0) // 250)
     px = gray.load()
     ink = [0] * w
@@ -143,7 +280,6 @@ def find_column_boxes(img: Image.Image, columns: int = 2) -> list[tuple[int, int
             if px[x, y] < 185:
                 ink[x] += 1
 
-    # Smooth over a small 9-px window so single-pixel speckles don't mislead.
     radius = max(1, min(6, w // 200))
     smooth = [0.0] * w
     for x in range(w):
@@ -168,11 +304,21 @@ def iiif_page_url(item_id: str, leaf: int, width: int = 1600) -> str:
     return f"https://iiif.archive.org/iiif/{item_id}${leaf}/full/{width},/0/default.jpg"
 
 
-def fetch_page_image(item_id: str, leaf: int, dest: Path, width: int = 1600) -> tuple[str, int, str]:
-    candidates = [
-        iiif_page_url(item_id, leaf, width=width),
-        f"https://archive.org/download/{item_id}/page/n{leaf}_w{width}.jpg",
-    ]
+def fetch_page_image(
+    item_id: str,
+    leaf: int,
+    dest: Path,
+    width: int = 1600,
+    direct_url: str | None = None,
+) -> tuple[str, int, str]:
+    candidates = (
+        [direct_url]
+        if direct_url
+        else [
+            iiif_page_url(item_id, leaf, width=width),
+            f"https://archive.org/download/{item_id}/page/n{leaf}_w{width}.jpg",
+        ]
+    )
     used_url = candidates[0]
     if not dest.exists():
         last_err: Exception | None = None
@@ -247,16 +393,22 @@ def run_pilot(cache_dir: Path, out_path: Path) -> dict:
     results = []
     for target in DEFAULT_PILOT_TARGETS:
         img_path = cache_dir / f"{target.lexicon_id}_leaf{target.leaf}.jpg"
-        url, nbytes, digest = fetch_page_image(target.item_id, target.leaf, img_path)
+        url, nbytes, digest = fetch_page_image(
+            target.item_id,
+            target.leaf,
+            img_path,
+            direct_url=target.direct_url,
+        )
         ocr = ocr_lexicon_page(
             img_path,
             langs=target.tesseract_langs,
             columns=target.columns,
         )
-        results.append({
+        entry = {
             "lexicon_id": target.lexicon_id,
             "item_id": target.item_id,
             "leaf": target.leaf,
+            "tier": target.tier,
             "licence": target.licence,
             "iiif_url": url,
             "image_bytes": nbytes,
@@ -264,7 +416,10 @@ def run_pilot(cache_dir: Path, out_path: Path) -> dict:
             "primary_script": target.primary_script,
             "ia_djvu_baseline_note": target.ia_djvu_baseline_note,
             **ocr,
-        })
+        }
+        if target.attribution_note:
+            entry["attribution"] = target.attribution_note
+        results.append(entry)
     report = {
         "checked": "2027-01-01",
         "engine": "Tesseract 5.3.4 LSTM (--oem 1 --psm 6) + vertical ink-projection column segmentation",

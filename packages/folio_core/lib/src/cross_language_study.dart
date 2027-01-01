@@ -1,4 +1,5 @@
 import 'fold.dart';
+import 'numbering.dart';
 import 'pack.dart';
 
 /// How a cross-language token equivalence was established (`PLAN.md` cross-language study).
@@ -1139,4 +1140,446 @@ SenseRankingComparisonReport evaluateSenseRankingSeparately(
 String? _nonEmpty(String? s) {
   final t = s?.trim() ?? '';
   return t.isEmpty ? null : t;
+}
+
+/// Kind of verification failure preventing a Hatch–Redpath concordance entry
+/// from being surfaced as a verified MT ↔ LXX link.
+enum HatchRedpathIssueKind {
+  unknownIndexKey,
+  invalidGreekHeadword,
+  hebrewLemmaMismatch,
+  hebrewStemMismatch,
+  verseNumberingMismatch,
+  mtVerseNotFound,
+  lxxVerseNotFound,
+  hebrewLemmaOrStemNotAttested,
+  greekLemmaNotAttested,
+}
+
+/// A Greek column index key in Hatch & Redpath's *Concordance to the Septuagint*
+/// linking a numbered Hebrew index key (`5a`, `33a`, `1b`, …) under a specific
+/// Greek column (`1154a`, `794b`, …) to its Hebrew lemma and verb stem.
+class HatchRedpathIndexKey {
+  const HatchRedpathIndexKey({
+    required this.greekPageColumn,
+    required this.concordanceKey,
+    required this.greekPrintedHeadword,
+    required this.greekNormalizedLemma,
+    required this.hebrewLemma,
+    required this.hebrewStem,
+    this.hebrewIndexPage,
+    this.sourcePageLink,
+  });
+
+  /// Printed page and column in Hatch–Redpath Greek volumes (e.g. `1154a`).
+  final String greekPageColumn;
+
+  /// Key number/letter in the Hebrew index and Greek column (e.g. `5a`, `1b`).
+  final String concordanceKey;
+
+  /// Printed Greek headword in Hatch–Redpath (often infinitive, e.g. `ποιεῖν`).
+  final String greekPrintedHeadword;
+
+  /// Normalized Greek dictionary lemma matching the LXX pack (e.g. `ποιέω`).
+  final String greekNormalizedLemma;
+
+  /// Hebrew root/lemma attested in the MT pack (e.g. `ברא`, `עשה`, `ישע`).
+  final String hebrewLemma;
+
+  /// Hebrew verb stem / binyan (e.g. `qal`, `niphal`, `piel`, `hiphil`).
+  final String hebrewStem;
+
+  /// Optional page reference in the Hatch–Redpath Hebrew index (e.g. `p. 226`).
+  final String? hebrewIndexPage;
+
+  /// Optional scan/image reference for the printed column.
+  final String? sourcePageLink;
+
+  String get qualifiedKey => '$greekPageColumn#$concordanceKey';
+
+  Map<String, Object?> toJson() => {
+    'qualifiedKey': qualifiedKey,
+    'greekPageColumn': greekPageColumn,
+    'concordanceKey': concordanceKey,
+    'greekPrintedHeadword': greekPrintedHeadword,
+    'greekNormalizedLemma': greekNormalizedLemma,
+    'hebrewLemma': hebrewLemma,
+    'hebrewStem': hebrewStem,
+    if (hebrewIndexPage != null) 'hebrewIndexPage': hebrewIndexPage,
+    if (sourcePageLink != null) 'sourcePageLink': sourcePageLink,
+  };
+}
+
+/// One candidate verse occurrence cited under a Hatch–Redpath concordance key.
+class HatchRedpathOccurrence {
+  const HatchRedpathOccurrence({
+    required this.mtVerseRef,
+    required this.lxxVerseRef,
+    required this.greekPageColumn,
+    required this.concordanceKey,
+    required this.hebrewLemma,
+    required this.hebrewStem,
+  });
+
+  /// Canonical MT / original verse reference (e.g. `PSA.51.12`, `EXO.20.13`).
+  final String mtVerseRef;
+
+  /// Septuagint verse reference in LXX versification (e.g. `PSA.50.12`, `EXO.20.15`).
+  final String lxxVerseRef;
+
+  final String greekPageColumn;
+  final String concordanceKey;
+  final String hebrewLemma;
+  final String hebrewStem;
+
+  String get qualifiedKey => '$greekPageColumn#$concordanceKey';
+
+  String get bookCode {
+    final dot = mtVerseRef.indexOf('.');
+    return dot < 0 ? mtVerseRef : mtVerseRef.substring(0, dot);
+  }
+
+  Map<String, Object?> toJson() => {
+    'mtVerseRef': mtVerseRef,
+    'lxxVerseRef': lxxVerseRef,
+    'qualifiedKey': qualifiedKey,
+    'hebrewLemma': hebrewLemma,
+    'hebrewStem': hebrewStem,
+  };
+}
+
+/// Diagnostic explaining why a [HatchRedpathOccurrence] was withheld.
+class HatchRedpathIssue {
+  const HatchRedpathIssue({
+    required this.kind,
+    required this.message,
+    this.mtVerseRef,
+    this.lxxVerseRef,
+    this.qualifiedKey,
+  });
+
+  final HatchRedpathIssueKind kind;
+  final String message;
+  final String? mtVerseRef;
+  final String? lxxVerseRef;
+  final String? qualifiedKey;
+
+  Map<String, Object?> toJson() => {
+    'kind': kind.name,
+    'message': message,
+    if (mtVerseRef != null) 'mtVerseRef': mtVerseRef,
+    if (lxxVerseRef != null) 'lxxVerseRef': lxxVerseRef,
+    if (qualifiedKey != null) 'qualifiedKey': qualifiedKey,
+  };
+}
+
+/// A Hatch–Redpath concordance link that passed Greek-column key resolution,
+/// MT ↔ LXX verse-numbering verification, and token-level attestation in both
+/// packs, and is therefore safe to surface in cross-language study.
+class VerifiedHatchRedpathLink {
+  const VerifiedHatchRedpathLink({
+    required this.occurrence,
+    required this.indexKey,
+    required this.link,
+    required this.mtTokenIndex,
+    required this.lxxTokenIndex,
+    required this.mtSurfaceForm,
+    required this.lxxSurfaceForm,
+  });
+
+  final HatchRedpathOccurrence occurrence;
+  final HatchRedpathIndexKey indexKey;
+  final VerseAlignmentLink link;
+  final int mtTokenIndex;
+  final int lxxTokenIndex;
+  final String mtSurfaceForm;
+  final String lxxSurfaceForm;
+
+  Map<String, Object?> toJson() => {
+    'occurrence': occurrence.toJson(),
+    'indexKey': indexKey.toJson(),
+    'link': link.toJson(),
+    'mtTokenIndex': mtTokenIndex,
+    'lxxTokenIndex': lxxTokenIndex,
+    'mtSurfaceForm': mtSurfaceForm,
+    'lxxSurfaceForm': lxxSurfaceForm,
+  };
+}
+
+/// Aggregate result of verifying candidate Hatch–Redpath occurrences across
+/// books and Hebrew verb stems before surfacing concordance links.
+class HatchRedpathVerificationReport {
+  const HatchRedpathVerificationReport({
+    required this.verifiedLinks,
+    required this.rejectedOccurrences,
+    required this.issues,
+    required this.booksCovered,
+    required this.stemsCovered,
+  });
+
+  final List<VerifiedHatchRedpathLink> verifiedLinks;
+  final List<HatchRedpathOccurrence> rejectedOccurrences;
+  final List<HatchRedpathIssue> issues;
+  final Set<String> booksCovered;
+  final Set<String> stemsCovered;
+
+  bool get allVerified => rejectedOccurrences.isEmpty && issues.isEmpty;
+
+  Map<String, Object?> toJson() => {
+    'allVerified': allVerified,
+    'verifiedCount': verifiedLinks.length,
+    'rejectedCount': rejectedOccurrences.length,
+    'booksCovered': (booksCovered.toList()..sort()),
+    'stemsCovered': (stemsCovered.toList()..sort()),
+    'verifiedLinks': [for (final v in verifiedLinks) v.toJson()],
+    'rejectedOccurrences': [for (final r in rejectedOccurrences) r.toJson()],
+    'issues': [for (final i in issues) i.toJson()],
+  };
+}
+
+/// Verifies Hatch–Redpath concordance candidates across biblical books and
+/// Hebrew verb stems against:
+/// 1. the declared Greek column keys ([greekColumnKeys], keyed by
+///    `'<greekPageColumn>#<concordanceKey>'`),
+/// 2. MT ↔ LXX verse numbering ([lxxNumbering], defaulting to
+///    `Numbering.named(lxxPack.info.numbering ?? 'lxx')`), and
+/// 3. live token attestation in [mtPack] (lemma + verb stem) and [lxxPack]
+///    (normalized Greek lemma).
+///
+/// Only fully verified occurrences are emitted in [HatchRedpathVerificationReport.verifiedLinks].
+HatchRedpathVerificationReport verifyHatchRedpathConcordanceLinks({
+  required Pack mtPack,
+  required Pack lxxPack,
+  required Map<String, HatchRedpathIndexKey> greekColumnKeys,
+  required List<HatchRedpathOccurrence> occurrences,
+  Numbering? lxxNumbering,
+}) {
+  final numbering = lxxNumbering ?? Numbering.named(lxxPack.info.numbering ?? 'lxx');
+  final verified = <VerifiedHatchRedpathLink>[];
+  final rejected = <HatchRedpathOccurrence>[];
+  final issues = <HatchRedpathIssue>[];
+  final books = <String>{};
+  final stems = <String>{};
+
+  final mtText = mtPack.layer('text');
+  final mtLemma = mtPack.layer('lemma');
+  final mtMorph = mtPack.layer('morph');
+  final lxxText = lxxPack.layer('text');
+  final lxxLemma = lxxPack.layer('lemma');
+
+  for (final occ in occurrences) {
+    final occIssues = <HatchRedpathIssue>[];
+    final key = greekColumnKeys[occ.qualifiedKey];
+
+    if (key == null) {
+      occIssues.add(
+        HatchRedpathIssue(
+          kind: HatchRedpathIssueKind.unknownIndexKey,
+          message:
+              'Concordance key "${occ.qualifiedKey}" is not registered in the Greek column index.',
+          mtVerseRef: occ.mtVerseRef,
+          lxxVerseRef: occ.lxxVerseRef,
+          qualifiedKey: occ.qualifiedKey,
+        ),
+      );
+    } else {
+      if (_nonEmpty(key.greekPrintedHeadword) == null ||
+          _nonEmpty(key.greekNormalizedLemma) == null) {
+        occIssues.add(
+          HatchRedpathIssue(
+            kind: HatchRedpathIssueKind.invalidGreekHeadword,
+            message:
+                'Greek column key "${key.qualifiedKey}" must provide both a printed headword and a normalized Greek lemma.',
+            mtVerseRef: occ.mtVerseRef,
+            lxxVerseRef: occ.lxxVerseRef,
+            qualifiedKey: occ.qualifiedKey,
+          ),
+        );
+      }
+
+      if (fold(occ.hebrewLemma, mtPack.info.language) !=
+          fold(key.hebrewLemma, mtPack.info.language)) {
+        occIssues.add(
+          HatchRedpathIssue(
+            kind: HatchRedpathIssueKind.hebrewLemmaMismatch,
+            message:
+                'Occurrence Hebrew lemma "${occ.hebrewLemma}" does not match Greek column key "${key.qualifiedKey}" lemma "${key.hebrewLemma}".',
+            mtVerseRef: occ.mtVerseRef,
+            lxxVerseRef: occ.lxxVerseRef,
+            qualifiedKey: occ.qualifiedKey,
+          ),
+        );
+      }
+
+      if (_normalizeHebrewStem(occ.hebrewStem) != _normalizeHebrewStem(key.hebrewStem)) {
+        occIssues.add(
+          HatchRedpathIssue(
+            kind: HatchRedpathIssueKind.hebrewStemMismatch,
+            message:
+                'Occurrence Hebrew stem "${occ.hebrewStem}" does not match Greek column key "${key.qualifiedKey}" stem "${key.hebrewStem}".',
+            mtVerseRef: occ.mtVerseRef,
+            lxxVerseRef: occ.lxxVerseRef,
+            qualifiedKey: occ.qualifiedKey,
+          ),
+        );
+      }
+    }
+
+    // Verify MT ↔ LXX verse numbering before surfacing any concordance link.
+    final expectedLxxRefs = numbering?.fromOriginal(occ.mtVerseRef) ?? [occ.mtVerseRef];
+    if (!expectedLxxRefs.contains(occ.lxxVerseRef)) {
+      occIssues.add(
+        HatchRedpathIssue(
+          kind: HatchRedpathIssueKind.verseNumberingMismatch,
+          message:
+              'MT verse "${occ.mtVerseRef}" maps to LXX ${expectedLxxRefs.join('/')} under "${lxxPack.info.numbering ?? 'lxx'}" numbering, not "${occ.lxxVerseRef}".',
+          mtVerseRef: occ.mtVerseRef,
+          lxxVerseRef: occ.lxxVerseRef,
+          qualifiedKey: occ.qualifiedKey,
+        ),
+      );
+    }
+
+    // Verify verse presence and token-level attestation in MT and LXX packs.
+    final mtPassages = mtPack.resolve(occ.mtVerseRef);
+    int? mtMatchToken;
+    String? mtMatchSurface;
+    if (mtPassages.isEmpty) {
+      occIssues.add(
+        HatchRedpathIssue(
+          kind: HatchRedpathIssueKind.mtVerseNotFound,
+          message: 'MT verse "${occ.mtVerseRef}" not found in "${mtPack.info.id}".',
+          mtVerseRef: occ.mtVerseRef,
+          lxxVerseRef: occ.lxxVerseRef,
+          qualifiedKey: occ.qualifiedKey,
+        ),
+      );
+    } else {
+      final p = mtPassages.first;
+      final wantHebrewLemma = fold(occ.hebrewLemma, mtPack.info.language);
+      final wantStem = _normalizeHebrewStem(occ.hebrewStem);
+      for (var t = mtPack.start(p); t < mtPack.end(p); t++) {
+        final lem = mtLemma?.value(t);
+        if (lem == null || fold(lem, mtPack.info.language) != wantHebrewLemma) continue;
+        if (_morphMatchesHebrewStem(mtMorph?.value(t), wantStem)) {
+          mtMatchToken = t;
+          mtMatchSurface = mtText?.value(t) ?? lem;
+          break;
+        }
+      }
+      if (mtMatchToken == null) {
+        occIssues.add(
+          HatchRedpathIssue(
+            kind: HatchRedpathIssueKind.hebrewLemmaOrStemNotAttested,
+            message:
+                'Hebrew lemma "${occ.hebrewLemma}" with stem "${occ.hebrewStem}" is not attested in ${mtPack.info.id} ${occ.mtVerseRef}.',
+            mtVerseRef: occ.mtVerseRef,
+            lxxVerseRef: occ.lxxVerseRef,
+            qualifiedKey: occ.qualifiedKey,
+          ),
+        );
+      }
+    }
+
+    final lxxPassages = lxxPack.resolve(occ.lxxVerseRef);
+    int? lxxMatchToken;
+    String? lxxMatchSurface;
+    if (lxxPassages.isEmpty) {
+      occIssues.add(
+        HatchRedpathIssue(
+          kind: HatchRedpathIssueKind.lxxVerseNotFound,
+          message: 'LXX verse "${occ.lxxVerseRef}" not found in "${lxxPack.info.id}".',
+          mtVerseRef: occ.mtVerseRef,
+          lxxVerseRef: occ.lxxVerseRef,
+          qualifiedKey: occ.qualifiedKey,
+        ),
+      );
+    } else if (key != null && _nonEmpty(key.greekNormalizedLemma) != null) {
+      final p = lxxPassages.first;
+      final wantGreekLemma = fold(key.greekNormalizedLemma, lxxPack.info.language);
+      for (var t = lxxPack.start(p); t < lxxPack.end(p); t++) {
+        final lem = lxxLemma?.value(t);
+        final tok = lxxText?.value(t);
+        if ((lem != null && fold(lem, lxxPack.info.language) == wantGreekLemma) ||
+            (tok != null && fold(tok, lxxPack.info.language) == wantGreekLemma)) {
+          lxxMatchToken = t;
+          lxxMatchSurface = tok ?? lem ?? key.greekNormalizedLemma;
+          break;
+        }
+      }
+      if (lxxMatchToken == null) {
+        occIssues.add(
+          HatchRedpathIssue(
+            kind: HatchRedpathIssueKind.greekLemmaNotAttested,
+            message:
+                'Greek lemma "${key.greekNormalizedLemma}" (headword "${key.greekPrintedHeadword}") is not attested in ${lxxPack.info.id} ${occ.lxxVerseRef}.',
+            mtVerseRef: occ.mtVerseRef,
+            lxxVerseRef: occ.lxxVerseRef,
+            qualifiedKey: occ.qualifiedKey,
+          ),
+        );
+      }
+    }
+
+    if (occIssues.isEmpty && key != null && mtMatchToken != null && lxxMatchToken != null) {
+      final indexPart = key.hebrewIndexPage != null ? 'Hebrew index ${key.hebrewIndexPage} → ' : '';
+      final verseNote = occ.mtVerseRef == occ.lxxVerseRef
+          ? occ.mtVerseRef
+          : '${occ.mtVerseRef} MT ↔ ${occ.lxxVerseRef} LXX';
+      verified.add(
+        VerifiedHatchRedpathLink(
+          occurrence: occ,
+          indexKey: key,
+          link: VerseAlignmentLink(
+            fromEditionId: mtPack.info.id,
+            toEditionId: lxxPack.info.id,
+            verseRef: occ.mtVerseRef,
+            method: AlignmentEvidenceMethod.concordanceKey,
+            sourceAuthority:
+                'Hatch–Redpath ${indexPart}Greek p. ${key.greekPageColumn} key ${key.concordanceKey} ($verseNote)',
+            concordanceKey: key.concordanceKey,
+            stem: _normalizeHebrewStem(key.hebrewStem),
+          ),
+          mtTokenIndex: mtMatchToken,
+          lxxTokenIndex: lxxMatchToken,
+          mtSurfaceForm: mtMatchSurface!,
+          lxxSurfaceForm: lxxMatchSurface!,
+        ),
+      );
+      books.add(occ.bookCode);
+      stems.add(_normalizeHebrewStem(key.hebrewStem));
+    } else {
+      rejected.add(occ);
+      issues.addAll(occIssues);
+    }
+  }
+
+  return HatchRedpathVerificationReport(
+    verifiedLinks: List<VerifiedHatchRedpathLink>.unmodifiable(verified),
+    rejectedOccurrences: List<HatchRedpathOccurrence>.unmodifiable(rejected),
+    issues: List<HatchRedpathIssue>.unmodifiable(issues),
+    booksCovered: Set<String>.unmodifiable(books),
+    stemsCovered: Set<String>.unmodifiable(stems),
+  );
+}
+
+String _normalizeHebrewStem(String stem) {
+  final s = stem.trim().toLowerCase();
+  return switch (s) {
+    'nifal' => 'niphal',
+    'hifil' => 'hiphil',
+    'hofal' => 'hophal',
+    'hitpael' => 'hithpael',
+    _ => s,
+  };
+}
+
+bool _morphMatchesHebrewStem(String? morph, String normalizedExpectedStem) {
+  if (morph == null || morph.trim().isEmpty || normalizedExpectedStem.isEmpty) return false;
+  final parts = morph
+      .toLowerCase()
+      .split(RegExp(r'[^a-z]+'))
+      .where((p) => p.isNotEmpty)
+      .map(_normalizeHebrewStem);
+  return parts.contains(normalizedExpectedStem);
 }
