@@ -1028,8 +1028,8 @@ List<HistoricalDictionaryCitation> parseHistoricalDictionaryCitations(
 
 final _inlineCitationPattern = RegExp(
   r'\b('
-  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Pal|Eriug|Grosset|Abel|Eckh|Erasm|Luth|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr|Lev)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
-  r'|(?:Cusa|Bruno)\s+[A-Z][a-zA-Z]+\.?'
+  r'(?:Cic|Verg|Hor|Ov|Liv|Tac|Lucr|Sen|Aug|Aqu|Thom|Boeth|Arist|Plat|Pl|Porph|Hom|Soph|Eur|Hdt|Thuc|Xen|Plot|Procl|Philo|Alex|Philop|Sext|Alcin|Max|Pal|Eriug|Grosset|Abel|Eckh|Burid|Erasm|Luth|Grot|Desc|Montesq|Berk|Dign|Bhartr|Avic|Ghaz|Averr|Maim|Malebr|Nietz|Wittg|Heid|Gad|Haberm|Derr|Lev)\.(?:\s+[A-Z](?:[a-zA-Z]+\.?|(?=\s+[0-9IVX])))?'
+  r'|(?:Cusa|Bruno|Locke|Mill|Peirce|Kripke)\s+[A-Z][a-zA-Z]+\.?'
   r'|(?:Gen|Exod|Lev|Num|Deut|Ps|Isa|Jer|Ezek|Matt|Mk|Lk|Jn|Rom|Gal|Heb|Rev)\.'
   r'|(?:Q\.|Qur\.|RV|AV|MBh\.|BG|YS|BSB|MMK|VP|ST|SCG|KrV|DRN|TIE|SuB|PU|SZ|WM|RPh|TJ|TKH)'
   r')\s+([0-9IVX]+(?:[.:,][0-9a-zA-Z]+)*(?:[ab]\d*)?)',
@@ -1218,6 +1218,17 @@ const Map<String, String> _citationWorkAbbreviations = {
   'popper lf': 'work:karl-popper/logik-der-forschung',
   'rawls tj': 'work:john-rawls/a-theory-of-justice',
   'tj': 'work:john-rawls/a-theory-of-justice',
+  'arist. se': 'work:aristotle/sophistici-elenchi',
+  'plat. euthyphr.': 'work:plato/euthyphro',
+  'pl. euthyphr.': 'work:plato/euthyphro',
+  'cic. top.': 'work:cicero/topica',
+  'burid. phys.': 'work:jean-buridan/quaestiones-in-physicam',
+  'grot. ibp': 'work:hugo-grotius/de-iure-belli-ac-pacis',
+  'desc. disc.': 'work:descartes/discours-de-la-methode',
+  'locke tt': 'work:john-locke/two-treatises-of-government',
+  'mill lib.': 'work:john-stuart-mill/on-liberty',
+  'peirce cp': 'work:charles-sanders-peirce/collected-papers',
+  'kripke nn': 'work:saul-kripke/naming-and-necessity',
 };
 
 /// Resolves an abbreviated primary-source citation (e.g. `Arist. Metaph.`,

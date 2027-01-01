@@ -397,5 +397,103 @@
     "author": "Thomas Aquinas",
     "sourceId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-la-section-view",
     "targetId": "vetera-library-a.in-libros-de-caelo-et-mundo-expositio-en"
+  },
+  {
+    "id": "liber-de-causis-la-en",
+    "work": "Liber de causis",
+    "author": "Pseudo-Aristotle",
+    "sourceId": "vetera-library-a.liber-de-causis-la-section-view",
+    "targetId": "vetera-library-a.liber-de-causis-en"
+  },
+  {
+    "id": "albertus-perihermenias-la-en",
+    "work": "Perihermenias",
+    "author": "Albert the Great",
+    "sourceId": "vetera-library-a.perihermenias-la-section-view",
+    "targetId": "vetera-library-a.perihermenias-en"
+  },
+  {
+    "id": "alan-of-lille-theologicae-regulae-la-en",
+    "work": "Theologicae regulae",
+    "author": "Alan of Lille",
+    "sourceId": "vetera-library-a.theologicae-regulae-la-section-view",
+    "targetId": "vetera-library-a.theologicae-regulae-en"
+  },
+  {
+    "id": "bonaventure-lignum-vitae-la-en",
+    "work": "Lignum vitae",
+    "author": "Bonaventure",
+    "sourceId": "vetera-library-a.lignum-vitae-la-section-view",
+    "targetId": "vetera-library-a.lignum-vitae-en"
+  },
+  {
+    "id": "bernard-de-gratia-la-en",
+    "work": "De Gratia et Libero Arbitrio",
+    "author": "Bernard of Clairvaux",
+    "sourceId": "vetera-library-a.de-gratia-et-libero-arbitrio-la-section-view",
+    "targetId": "vetera-library-a.de-gratia-et-libero-arbitrio-en"
+  },
+  {
+    "id": "augustine-de-spiritu-et-littera-la-en",
+    "work": "De spiritu et littera",
+    "author": "Augustine of Hippo",
+    "sourceId": "vetera-library-a.de-spiritu-et-littera-la-section-view",
+    "targetId": "vetera-library-a.de-spiritu-et-littera-en"
+  },
+  {
+    "id": "banez-concordia-liberi-arbitrii-la-en",
+    "work": "Tractatus de vera et legitima concordia liberi arbitrii",
+    "author": "Domingo Báñez",
+    "sourceId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-liberi-arbitrii-la-section-view",
+    "targetId": "vetera-library-a.tractatus-de-vera-et-legitima-concordia-liberi-arbitrii-en"
+  },
+  {
+    "id": "boethius-de-trinitate-la-en",
+    "work": "De Trinitate",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa025.perseus-lat1",
+    "targetId": "stoa0058.stoa025.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-hebdomadibus-la-en",
+    "work": "Quomodo substantiae bonae sint (De hebdomadibus)",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa003.perseus-lat1",
+    "targetId": "stoa0058.stoa003.perseus-eng1"
+  },
+  {
+    "id": "boethius-contra-eutychen-la-en",
+    "work": "Contra Eutychen et Nestorium",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa023.perseus-lat1",
+    "targetId": "stoa0058.stoa023.perseus-eng1"
+  },
+  {
+    "id": "boethius-de-fide-catholica-la-en",
+    "work": "De fide catholica",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa006.perseus-lat1",
+    "targetId": "stoa0058.stoa006.perseus-eng1"
+  },
+  {
+    "id": "boethius-utrum-pater-la-en",
+    "work": "Utrum Pater et Filius et Spiritus Sanctus de divinitate substantialiter praedicentur",
+    "author": "Boethius",
+    "sourceId": "stoa0058.stoa028.perseus-lat1",
+    "targetId": "stoa0058.stoa028.perseus-eng1"
+  },
+  {
+    "id": "philo-quis-rerum-divinarum-heres-grc-en",
+    "work": "Quis Rerum Divinarum Heres Sit",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg015.1st1k-grc1",
+    "targetId": "tlg0018.tlg015.1st1k-eng1"
+  },
+  {
+    "id": "philo-de-aeternitate-mundi-grc-en",
+    "work": "De Aeternitate Mundi",
+    "author": "Philo of Alexandria",
+    "sourceId": "tlg0018.tlg029.1st1k-grc1",
+    "targetId": "tlg0018.tlg029.1st1k-eng1"
   }
 ]

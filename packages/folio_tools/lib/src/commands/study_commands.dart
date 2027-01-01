@@ -288,11 +288,13 @@ final List<Command> _studyCommands = [
                         final order = raw['order'];
                         final needsNum =
                             lexical['structure'] != 'numbered' && !hasLeadingSenseMarker(def);
+                        final synsetPos = latinSynsetPos(def);
                         final labels = (raw['labels'] as List<Object?>? ?? const <Object?>[])
                             .map((l) => '$l'.trim())
                             .where(
                               (l) =>
                                   l.isNotEmpty &&
+                                  (synsetPos == null || !matchesLexiconPos(l, synsetPos)) &&
                                   l.toLowerCase() != 'sense $order' &&
                                   l != '$order',
                             )
@@ -334,7 +336,7 @@ final List<Command> _studyCommands = [
     _lexiconSearch,
     (r) => [
       for (final h in _list(r, 'hits'))
-        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
+        '${h['headword']}${h['articleLabel'] != null && h['articleLabel'] != h['headword'] ? ' [${h['articleLabel']}]' : ''} (${h['dictionary']}${h['pos'] == null ? '' : ', ${h['pos']}'}, ${h['senseCount']} senses)${h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]'}${h['gloss'] == null ? '' : ': ${h['gloss']}'}',
       if (_list(r, 'hits').isEmpty) 'No matching lemmata',
     ].join('\n'),
   ),
@@ -356,7 +358,11 @@ final List<Command> _studyCommands = [
         () {
           final s = (h['sense'] as Map).cast<String, Object?>();
           final text = (s['gloss'] as String? ?? '').isNotEmpty ? s['gloss'] : s['definition'];
-          return '${h['headword']} (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'}): $text';
+          final label = h['articleLabel'] != null && h['articleLabel'] != h['headword']
+              ? ' [${h['articleLabel']}]'
+              : '';
+          final review = h['reviewStatus'] == null ? '' : ' [${h['reviewStatus']}]';
+          return '${h['headword']}$label (${h['dictionary']}, sense ${s['id']}${h['pos'] == null ? '' : ', ${h['pos']}'})$review: $text';
         }(),
       if (_list(r, 'hits').isEmpty) 'No matching senses',
     ].join('\n'),

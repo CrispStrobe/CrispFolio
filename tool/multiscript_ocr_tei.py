@@ -179,6 +179,35 @@ OCR_SPECS: dict[str, OcrLexiconSpec] = {
             "candidate extraction by CrispFolio, marked needs_review."
         ),
     ),
+    "steingass-1892-fa": OcrLexiconSpec(
+        kind="steingass-1892-fa",
+        pack_id="steingass-1892-fa-ocr",
+        title="Steingass Comprehensive Persian-English Dictionary · 1892 (Persian-script column OCR candidates)",
+        lang="fa",
+        item_id="EkdF_persian-english-dictionary-f.-steingass",
+        licence="CC0-1.0",
+        credit=(
+            "Francis Joseph Steingass, A Comprehensive Persian-English Dictionary (London: "
+            "Routledge & Kegan Paul / W. H. Allen, 1892; 1,556 pp.). Internet Archive item "
+            "EkdF_persian-english-dictionary-f.-steingass (CC0 1.0). 2-column Tesseract "
+            "fas+eng OCR candidate extraction by CrispFolio recovering Persian-script headwords, "
+            "marked needs_review."
+        ),
+    ),
+    "steingass-1882-en-ar": OcrLexiconSpec(
+        kind="steingass-1882-en-ar",
+        pack_id="steingass-1882-en-ar-ocr",
+        title="Steingass English-Arabic Dictionary · 1882 (column OCR candidates)",
+        lang="en",
+        item_id="englisharabicdi00steigoog",
+        licence="LicenseRef-Public-Domain",
+        credit=(
+            "Francis Joseph Steingass, English-Arabic Dictionary for the Use of Both Travellers "
+            "and Students (London: W. H. Allen, 1882; 484 pp.). Internet Archive item "
+            "englisharabicdi00steigoog (NOT_IN_COPYRIGHT). 2-column Tesseract eng+ara OCR "
+            "candidate extraction by CrispFolio, marked needs_review."
+        ),
+    ),
 }
 
 _BIDI_RE = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
@@ -888,7 +917,11 @@ def _extract_pape_senses(body: str, *, max_senses: int = 12) -> list[dict[str, s
                 senses = senses[: max_senses - 1] + [{"n": str(max_senses), "text": tail}]
             return senses
 
-    dashed = [p.strip(" ;,—-") for p in re.split(r"\s*[—–]{1,2}\s+", body) if len(p.strip()) >= 5]
+    dashed = [
+        p.strip(" ;,—-")
+        for p in re.split(r"\s*[;.]?\s*[—–]{1,2}\s*", body)
+        if len(p.strip()) >= 5
+    ]
     if len(dashed) >= 2:
         if len(dashed) > max_senses:
             dashed = dashed[: max_senses - 1] + [" — ".join(dashed[max_senses - 1 :])]
@@ -1052,6 +1085,157 @@ def parse_bretschneider_1840_ocr(pages: list[dict]) -> list[dict]:
     return out
 
 
+_STEINGASS_FA_HEAD_RE = re.compile(
+    r"^(?:(?:[APTHSG]{1,2}|[0-9۰-۹٠-٩a-z_•\-|«»\"'.:,;]{1,3})\s+)*"
+    r"([\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*"
+    r"(?:\s+[\u0621-\u064A\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC]"
+    r"[\u0621-\u065F\u0670\u0671\u067E\u0686\u0698\u06A9\u06AF\u06CC\u200C]*){0,2})"
+    r"\s+([A-Za-zÀ-ÿāīūéíóúâîûäëïöü\-’'`]{2,32}(?:\s+[a-zÀ-ÿāīū\-’'`]{2,20})?)"
+    r"(\s*[,(].{2,})$"
+)
+
+
+def parse_steingass_1892_fa_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 11:
+            continue
+        if lno <= 2 and len(s) <= 22:
+            continue
+        norm: str | None = None
+        printed: str | None = None
+        romanized = ""
+        m = _STEINGASS_FA_HEAD_RE.match(s)
+        if m:
+            printed = m.group(1).strip()
+            norm = _normalize_persian(printed)
+            romanized = m.group(2).strip(" ,.;:()")
+        else:
+            picked = _pick_edge_persian_headword(s)
+            if picked is not None and len(re.findall(r"[A-Za-z]", s)) >= 5:
+                norm, printed = picked
+        if (
+            norm is not None
+            and printed is not None
+            and len(norm.replace(" ", "").replace("\u200c", "")) >= 2
+            and norm not in _PERSIAN_ARABIC_STOP
+            and len(re.findall(r"[A-Za-z]", s)) >= 5
+        ):
+            current = {
+                "id": f"steingass-fa-p{page}-c{col}-l{lno}",
+                "page": page,
+                "column": col,
+                "line": lno,
+                "headword": norm,
+                "printed_headword": printed,
+                "romanized": romanized if len(re.findall(r"[A-Za-z]", romanized)) >= 2 else "",
+                "parts": [s],
+            }
+            entries.append(current)
+            continue
+        if current is not None and len(current["parts"]) < 30:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 10 or len(re.findall(r"[A-Za-z]", body)) < 5:
+            continue
+        lead = body[:100].lower()
+        if re.search(r"(?:,\s*to\s+[a-z]|\bv\.?n\.|\binf\.|\bpart\.)", lead) or e["headword"].endswith(("دن", "تن")):
+            e["pos"] = "verb"
+        elif re.search(r"\b(?:adj\.|adjective)\b", lead):
+            e["pos"] = "adj"
+        elif re.search(r"\b(?:adv\.|adverb)\b", lead):
+            e["pos"] = "adv"
+        elif re.search(r"\b(?:prep\.|preposition)\b", lead):
+            e["pos"] = "prep"
+        elif re.search(r"\b(?:s\.|subst\.|noun|pl\.)\b", lead):
+            e["pos"] = "noun"
+        if not e.get("romanized"):
+            e.pop("romanized", None)
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
+_STEINGASS_EN_AR_HEAD_RE = re.compile(
+    r"^([A-Z][A-Za-z\-]{1,28})"
+    r",\s*"
+    r"(v\.?\s*[an]?\.?|va\.|vn\.|s\.|8\.|2\.|a\.|adj\.|ad\.|adv\.|prep\.|pr\.|conj\.|interj\.|pron\.|pl\.)"
+    r"\s*(.{3,})$"
+)
+_STEINGASS_EN_POS_MAP = {
+    "v": "verb",
+    "va": "verb",
+    "vn": "verb",
+    "2": "verb",
+    "s": "noun",
+    "8": "noun",
+    "pl": "noun",
+    "a": "adj",
+    "adj": "adj",
+    "ad": "adv",
+    "adv": "adv",
+    "prep": "prep",
+    "pr": "prep",
+    "conj": "conj",
+    "interj": "interj",
+    "pron": "pron",
+}
+
+
+def parse_steingass_1882_en_ar_ocr(pages: list[dict]) -> list[dict]:
+    entries: list[dict] = []
+    current: dict | None = None
+    for page, col, lno, s in _iter_column_lines(pages):
+        if page < 10:
+            continue
+        if lno <= 2 and len(s) <= 14:
+            continue
+        m = _STEINGASS_EN_AR_HEAD_RE.match(s)
+        if m:
+            raw_head = m.group(1).strip("-")
+            pos_raw = m.group(2).strip()
+            rest = m.group(3).strip()
+            if len(raw_head) >= 2 and raw_head.isascii():
+                pos_key = re.sub(r"[^a-z0-9]", "", pos_raw.lower())
+                if pos_key.startswith("v") and pos_key not in _STEINGASS_EN_POS_MAP:
+                    pos_key = "v"
+                pos = _STEINGASS_EN_POS_MAP.get(pos_key, "")
+                current = {
+                    "id": f"steingass-en-ar-p{page}-c{col}-l{lno}",
+                    "page": page,
+                    "column": col,
+                    "line": lno,
+                    "headword": raw_head.lower(),
+                    "printed_headword": raw_head,
+                    "pos": pos,
+                    "parts": [f"{pos_raw} {rest}".strip()],
+                }
+                entries.append(current)
+                continue
+        if current is not None and len(current["parts"]) < 40:
+            current["parts"].append(s)
+
+    out: list[dict] = []
+    for e in entries:
+        body = _join_lines(e.pop("parts"))
+        if len(body) < 6 or len(re.findall(r"[A-Za-z\u0621-\u064A]", body)) < 4:
+            continue
+        if not e.get("pos"):
+            e.pop("pos", None)
+        e["body"] = body
+        e["senses"] = _extract_pape_senses(body)
+        e["status"] = "needs_review"
+        out.append(e)
+    return out
+
+
 OCR_PARSERS = {
     "sen-1841": parse_sen_1841_ocr,
     "barb-1886": parse_barb_1886_ocr,
@@ -1063,6 +1247,8 @@ OCR_PARSERS = {
     "vullers-1864-vol2": parse_vullers_1864_vol2_ocr,
     "pape-1864": parse_pape_1864_ocr,
     "bretschneider-1840": parse_bretschneider_1840_ocr,
+    "steingass-1892-fa": parse_steingass_1892_fa_ocr,
+    "steingass-1882-en-ar": parse_steingass_1882_en_ar_ocr,
 }
 
 
@@ -1114,6 +1300,12 @@ def write_ocr_tei(
                 if printed != e["headword"] and spec.lang in ("fa", "ar", "syc", "grc")
                 else ""
             )
+            romanized = e.get("romanized", "")
+            roman_orth = (
+                f'<orth type="romanized" xml:lang="{escape(spec.lang)}-Latn">{escape(romanized)}</orth>'
+                if romanized and romanized != e["headword"]
+                else ""
+            )
             gram_xml = f"<gramGrp><pos>{escape(e['pos'])}</pos></gramGrp>" if e.get("pos") else ""
             senses = e.get("senses") or [{"n": "1", "text": e["body"]}]
             senses_xml = "".join(
@@ -1122,7 +1314,7 @@ def write_ocr_tei(
             )
             tf.write(
                 f'<entry xml:id="{escape(e["id"])}" n="{escape(label_attr)}">'
-                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}</form>'
+                f'<form><orth xml:lang="{escape(spec.lang)}">{escape(e["headword"])}</orth>{variant_orth}{roman_orth}</form>'
                 f"{gram_xml}{senses_xml}"
                 f'<note type="review">needs_review</note>'
                 f"<note>{escape(note)}</note>"

@@ -68,9 +68,27 @@ const _general = {
   'would',
 };
 
+// Collapse regular plurals and verb forms before counting distinctive
+// words, including when a competing sense uses the singular.
+String _termKey(String w) {
+  if (w.length < 5 ||
+      !w.endsWith('s') ||
+      w.endsWith('ss') ||
+      w.endsWith('us') ||
+      w.endsWith('is')) {
+    return w;
+  }
+  if (w.length >= 6 && w.endsWith('ies')) {
+    return '${w.substring(0, w.length - 3)}y';
+  }
+  return w.substring(0, w.length - 1);
+}
+
 Set<String> _terms(String text) => RegExp('[a-z]{4,}')
     .allMatches(text.toLowerCase().split(RegExp('[:"“]')).first)
     .map((m) => m[0]!)
+    .where((w) => !_general.contains(w))
+    .map(_termKey)
     .where((w) => !_general.contains(w))
     .toSet();
 

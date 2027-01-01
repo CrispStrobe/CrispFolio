@@ -2106,6 +2106,13 @@ class _GlossaryExchangeDialogState extends State<_GlossaryExchangeDialog> {
                   label: Text(tr('Copy JSON')),
                   onPressed: () => unawaited(_copy(exportTermsJson(widget.concepts), 'JSON')),
                 ),
+                OutlinedButton.icon(
+                  key: const ValueKey('glossary-copy-markdown'),
+                  icon: const Icon(Icons.description_outlined, size: 16),
+                  label: Text(tr('Copy Markdown')),
+                  onPressed: () =>
+                      unawaited(_copy(exportTermsMarkdown(widget.concepts), 'Markdown')),
+                ),
               ],
             ),
             if (widget.canImport) ...[
