@@ -89,6 +89,60 @@ void main() {
     },
   );
 
+  test('large review budgets are not silently truncated to ten semantic candidates', () {
+    final dataset = ReuseBudgetDataset(
+      datasetId: 'constructed-budget-depth',
+      version: '1',
+      evidenceKind: BenchmarkEvidenceKind.syntheticRegression,
+      licence: 'CC0-1.0',
+      attribution: 'Constructed regression fixture',
+      split: 'fixture',
+      vectorModel: 'deterministic-2d',
+      passages: [
+        const ReuseBudgetPassage(
+          packId: 'target',
+          ref: '1',
+          language: 'la',
+          role: 'target',
+          text: 'Nauta iter parat.',
+          vector: [1, 0],
+        ),
+        for (var i = 0; i < 15; i++)
+          ReuseBudgetPassage(
+            packId: 'source',
+            ref: 's$i',
+            language: 'la',
+            text: 'Agricola agrum curat $i.',
+            vector: [1, i / 20],
+          ),
+      ],
+      cases: const [
+        ReuseBudgetCase(
+          caseId: 'rank-twelve',
+          targetPack: 'target',
+          targetRef: '1',
+          sourcePack: 'source',
+          sourceRef: 's11',
+          stratum: 'constructed',
+          judgment: ReuseBudgetJudgment.positive,
+        ),
+      ],
+    );
+    final report = evaluateReuseAtBudget(dataset, reviewBudget: 15);
+    final byId = {for (final channel in report.channels) channel.channelId: channel};
+    for (final id in ['semantic_exact', 'semantic_hnsw']) {
+      final channel = byId[id]!;
+      expect(channel.reviewedCount, 15, reason: id);
+      expect(channel.positivesAtBudget, 1, reason: id);
+      expect(channel.recallAt10.successes, 0, reason: id);
+    }
+    final small = evaluateReuseAtBudget(dataset, reviewBudget: 5);
+    expect(
+      small.channels.firstWhere((c) => c.channelId == 'semantic_exact').reviewedCount,
+      5,
+    );
+  });
+
   test('STUDY-13 dataset JSON round-trips cleanly and rejects invalid judgments', () {
     final ds = builtinStudy13Dataset();
     final roundTripped = ReuseBudgetDataset.fromJson(

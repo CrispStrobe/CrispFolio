@@ -1226,6 +1226,9 @@ ReuseBudgetEvaluationReport evaluateReuseAtBudget(
   String? externalPath,
 }) {
   final budget = reviewBudget.clamp(1, 500);
+  // Top-10 diagnostics remain available at smaller budgets. At larger budgets,
+  // a fixed top-10 semantic retrieval would silently discard reviewable pairs.
+  final semanticDepth = math.max(10, budget);
   final eligibleTargets = {for (final c in dataset.cases) c.targetKey};
   final packs = _buildPacksFromDataset(dataset);
   final passageByKey = {for (final p in dataset.passages) p.key: p};
@@ -1252,7 +1255,9 @@ ReuseBudgetEvaluationReport evaluateReuseAtBudget(
         mode: ReuseMode.verbatim,
         minAlignedTokens: 3,
         feature: ReuseFeature.char,
-        maxResults: 200,
+        // Evaluation ranks unique passage pairs after collecting alignments.
+        // A pack-level cap can starve eligible passages before that ranking.
+        maxResults: 0x7fffffff,
       ),
     );
     final idxSurf = ReuseIndex.build(
@@ -1261,12 +1266,17 @@ ReuseBudgetEvaluationReport evaluateReuseAtBudget(
         mode: ReuseMode.verbatim,
         minAlignedTokens: 3,
         feature: ReuseFeature.surface,
-        maxResults: 200,
+        // Evaluation ranks unique passage pairs after collecting alignments.
+        // A pack-level cap can starve eligible passages before that ranking.
+        maxResults: 0x7fffffff,
       ),
     );
     for (final tPack in targetPacks) {
-      for (final m in [...idxChar.scan(tPack), ...idxSurf.scan(tPack)]) {
-        if (!eligibleTargets.contains('${m.targetId}::${m.targetRef}')) continue;
+      bool isEligible(ReuseMatch m) => eligibleTargets.contains('${m.targetId}::${m.targetRef}');
+      for (final m in [
+        ...idxChar.scan(tPack, accept: isEligible),
+        ...idxSurf.scan(tPack, accept: isEligible),
+      ]) {
         // Convert pack-global token offsets to passage-local token offsets.
         final tPass = tPack.passageOf(m.targetStart);
         final tBase = tPack.start(tPass);
@@ -1371,14 +1381,17 @@ ReuseBudgetEvaluationReport evaluateReuseAtBudget(
           );
         }
       }
-      exactForT.sort((a, b) => b.score.compareTo(a.score));
+      exactForT.sort((a, b) {
+        final score = b.score.compareTo(a.score);
+        return score != 0 ? score : a.sourceKey.compareTo(b.sourceKey);
+      });
       swE.stop();
       exactMs += swE.elapsedMicroseconds / 1000.0;
-      exactCandidates.addAll(exactForT.take(10));
+      exactCandidates.addAll(exactForT.take(semanticDepth));
 
       // Indexed HNSW on the exact same vectors
       final swH = Stopwatch()..start();
-      final rawHnsw = annBuilt.index.search(qv, k: 10, minCosine: 0.40);
+      final rawHnsw = annBuilt.index.search(qv, k: semanticDepth, minCosine: 0.40);
       final hnswForT = <ReuseBudgetCandidate>[];
       for (final hit in rawHnsw) {
         final pList = packPassagesByIndex[hit.packId];
