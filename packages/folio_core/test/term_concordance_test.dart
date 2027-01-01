@@ -499,7 +499,7 @@ void main() {
       contains('recognition-anerkennung'),
     );
     expect(concordance.lookup('Anerkennung').map((c) => c.id), contains('recognition-anerkennung'));
-    expect(concordance.concepts.length, greaterThanOrEqualTo(240));
+    expect(concordance.concepts.length, greaterThanOrEqualTo(260));
     expect(concordance.lookup('ratio sufficiens').map((c) => c.id), contains('sufficient-reason'));
     expect(concordance.lookup('γνῶθι σεαυτόν').map((c) => c.id), contains('self-knowledge'));
     expect(concordance.lookup('Lebenswelt').map((c) => c.id), contains('lifeworld-lebenswelt'));
@@ -528,6 +528,14 @@ void main() {
     expect(concordance.lookup('الحركة الجوهرية').map((c) => c.id), contains('substantial-motion'));
     expect(concordance.lookup('عصبية').map((c) => c.id), contains('social-cohesion-asabiyya'));
     expect(concordance.lookup('व्याप्ति').map((c) => c.id), contains('logical-ground-hetu'));
+    expect(concordance.lookup('mundus possibilis').map((c) => c.id), contains('possible-world'));
+    expect(concordance.lookup('تسلسل').map((c) => c.id), contains('infinite-regress'));
+    expect(concordance.lookup('अनवस्था').map((c) => c.id), contains('infinite-regress'));
+    expect(concordance.lookup('أقنوم').map((c) => c.id), contains('hypostasis'));
+    expect(concordance.lookup('ܩܢܘܡܐ').map((c) => c.id), contains('hypostasis'));
+    expect(concordance.lookup('بديهي').map((c) => c.id), contains('self-evidence-badihi'));
+    expect(concordance.lookup('ἀνάμνησις').map((c) => c.id), contains('recollection-anamnesis'));
+    expect(concordance.lookup('अहिंसा').map((c) => c.id), contains('non-violence-ahimsa'));
 
     // TSV round-trip preserves concept IDs, scripts, variants, and loci.
     final sample = concordance.concepts.take(5).toList();
@@ -545,7 +553,7 @@ void main() {
       fromJson.firstWhere((c) => c.id == 'consciousness-cit').loci,
       contains('Plotinus, Enn. V.3'),
     );
-    expect(fromJson.last.id, 'logical-ground-hetu');
+    expect(fromJson.last.id, 'non-violence-ahimsa');
 
     // Cross-language flashcards & Anki TSV export (e.g. Greek → Arabic, Judaeo-Arabic → Sanskrit).
     final grcAr = concordance.buildFlashcards(

@@ -1157,9 +1157,17 @@ final List<Command> _studyCommands = [
       Param('source', 'Id of the source edition to search for quotations', required: true),
       Param('min_tokens', 'Minimum contiguous shared tokens', type: 'integer', fallback: 4),
       Param('limit', 'Maximum candidates to return', type: 'integer', fallback: 50),
+      Param(
+        'proclitics',
+        'yes: strip attached Arabic, Hebrew/Judaeo-Arabic, and Syriac proclitics during matching',
+        fallback: 'no',
+      ),
+      Param('format', 'Output format: text (default), tsv, or json', fallback: 'text'),
     ],
     _quotations,
     (r) {
+      if (r['tsv'] case final String tsv) return tsv.trimRight();
+      if (r['json'] case final String rawJson) return rawJson.trimRight();
       final items = _list(r, 'candidates');
       if (items.isEmpty) return 'No quotation candidates found.';
       return [
@@ -2272,17 +2280,28 @@ Future<Json> _quotations(Library library, Json a) async {
   final source = await library.open(a['source']! as String);
   final minTokens = a['min_tokens'] as int? ?? 4;
   final limit = a['limit'] as int? ?? 50;
+  final procFlag = (a['proclitics'] as String? ?? 'no').trim().toLowerCase();
+  final stripProclitics = procFlag == 'yes' || procFlag == 'true' || procFlag == '1';
+  final format = (a['format'] as String? ?? 'text').trim().toLowerCase();
   final found = extractQuotationCandidates(
     citing,
     source,
     minSharedTokens: minTokens,
     maxCandidates: limit,
+    stripSemiticProclitics: stripProclitics,
   );
-  return {
+  final payload = <String, Object?>{
     'citing': citing.info.id,
     'source': source.info.id,
+    'stripSemiticProclitics': stripProclitics,
     'candidates': [for (final c in found) c.toJson()],
   };
+  if (format == 'tsv') {
+    payload['tsv'] = exportQuotationCandidatesTsv(found);
+  } else if (format == 'json') {
+    payload['json'] = const JsonEncoder.withIndent('  ').convert(payload);
+  }
+  return payload;
 }
 
 Future<Json> _shelfmarks(Library library, Json a) async {

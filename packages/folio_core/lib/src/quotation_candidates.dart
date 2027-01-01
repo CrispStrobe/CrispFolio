@@ -378,6 +378,7 @@ List<QuotationCandidate> extractPassageQuotationCandidates(
   Pack source, {
   int minSharedTokens = 4,
   int maxCandidates = 20,
+  bool stripSemiticProclitics = false,
 }) {
   if (minSharedTokens < 2 ||
       citingPassage < 0 ||
@@ -390,7 +391,10 @@ List<QuotationCandidate> extractPassageQuotationCandidates(
   final sourceText = source.layer('text')!;
 
   final cStart = citing.start(citingPassage), cEnd = citing.end(citingPassage);
-  final cTokens = [for (var t = cStart; t < cEnd; t++) _normToken(citingText.value(t), lang)];
+  final cTokens = [
+    for (var t = cStart; t < cEnd; t++)
+      _normToken(citingText.value(t), lang, stripSemiticProclitics: stripSemiticProclitics),
+  ];
   if (cTokens.length < minSharedTokens) return const [];
 
   final citingWordSet = <String>{};
@@ -418,14 +422,19 @@ List<QuotationCandidate> extractPassageQuotationCandidates(
     // Fast skip: only allocate/match if the source passage shares at least one n-gram word.
     var hasAny = false;
     for (var t = sStart; t < sEnd; t++) {
-      if (citingWordSet.contains(_normToken(sourceText.value(t), lang))) {
+      if (citingWordSet.contains(
+        _normToken(sourceText.value(t), lang, stripSemiticProclitics: stripSemiticProclitics),
+      )) {
         hasAny = true;
         break;
       }
     }
     if (!hasAny) continue;
 
-    final sTokens = [for (var t = sStart; t < sEnd; t++) _normToken(sourceText.value(t), lang)];
+    final sTokens = [
+      for (var t = sStart; t < sEnd; t++)
+        _normToken(sourceText.value(t), lang, stripSemiticProclitics: stripSemiticProclitics),
+    ];
     ({int cOff, int sOff, int len})? best;
     for (var j = 0; j <= sTokens.length - minSharedTokens; j++) {
       if (!citingWordSet.contains(sTokens[j])) continue;
@@ -665,6 +674,67 @@ QuotationBenchmarkReport runQuotationBenchmark(
   );
 }
 
+/// Serializes [candidates] to a UTF-8 TSV table preserving exact spans,
+/// review status, evidence kind, source attribution, and licence (`SCH-05`).
+String exportQuotationCandidatesTsv(List<QuotationCandidate> candidates) {
+  String cell(String s) => s.replaceAll('\t', ' ').replaceAll(RegExp(r'[\r\n]+'), ' ').trim();
+  final out = StringBuffer(
+    'citing_edition\tciting_ref\tciting_start\tciting_end\t'
+    'source_edition\tsource_ref\tsource_start\tsource_end\t'
+    'shared_tokens\tconfidence\tstatus\tevidence_kind\t'
+    'citing_excerpt\tsource_excerpt\tsource_licence\tsource_attribution\n',
+  );
+  for (final c in candidates) {
+    out.writeln(
+      [
+        cell(c.citingEditionId),
+        cell(c.citingRef),
+        '${c.citingStart}',
+        '${c.citingEnd}',
+        cell(c.sourceEditionId),
+        cell(c.sourceRef),
+        '${c.sourceStart}',
+        '${c.sourceEnd}',
+        '${c.sharedTokens}',
+        c.confidence.toStringAsFixed(3),
+        cell(c.status.name),
+        cell(c.evidenceKind.name),
+        cell(c.citingExcerpt),
+        cell(c.sourceExcerpt),
+        cell(c.sourceLicence),
+        cell(c.sourceAttribution),
+      ].join('\t'),
+    );
+  }
+  return out.toString();
+}
+
+/// Formats a [QuotationBenchmarkReport] as a reproducible Markdown table with
+/// per-panel and micro-averaged precision, recall, F1, and span accuracy
+/// (`SCH-05`).
+String exportQuotationBenchmarkMarkdown(QuotationBenchmarkReport report) {
+  String pct(double v) => '${(v * 100).toStringAsFixed(1)}%';
+  final out = StringBuffer()
+    ..writeln('| Panel | Lang | TP | FP | FN | Precision | Recall | F1 | Span Acc | Unreviewed |')
+    ..writeln('|---|---|---:|---:|---:|---:|---:|---:|---:|---:|');
+  for (final p in report.panels) {
+    final e = p.evaluation;
+    out.writeln(
+      '| ${p.name} | `${p.language}` | ${e.truePositives} | ${e.falsePositives} | '
+      '${e.falseNegatives} | ${pct(e.precision)} | ${pct(e.recall)} | ${pct(e.f1)} | '
+      '${pct(e.spanAccuracy)} | ${e.unreviewedCount} |',
+    );
+  }
+  final a = report.aggregate;
+  out.writeln(
+    '| **Aggregate** (`min=${report.minSharedTokens}`) | — | **${a.truePositives}** | '
+    '**${a.falsePositives}** | **${a.falseNegatives}** | **${pct(a.precision)}** | '
+    '**${pct(a.recall)}** | **${pct(a.f1)}** | **${pct(a.spanAccuracy)}** | '
+    '**${a.unreviewedCount}** |',
+  );
+  return out.toString();
+}
+
 String _normToken(String token, String lang, {bool stripSemiticProclitics = false}) {
   var folded = fold(token.replaceAll(_nonWord, ''), lang).trim();
   if (!stripSemiticProclitics || folded.length < 4) return folded;
@@ -679,6 +749,11 @@ String _normToken(String token, String lang, {bool stripSemiticProclitics = fals
     }
   } else if (base == 'he' || base == 'hbo' || base == 'heb' || base == 'jrb') {
     const prefixes = {'ו', 'ב', 'כ', 'ל', 'מ', 'ש'};
+    if (prefixes.contains(folded[0]) && folded.length >= 4) {
+      return folded.substring(1);
+    }
+  } else if (base == 'syc' || base == 'syr' || base == 'arc') {
+    const prefixes = {'ܘ', 'ܒ', 'ܕ', 'ܠ'};
     if (prefixes.contains(folded[0]) && folded.length >= 4) {
       return folded.substring(1);
     }
