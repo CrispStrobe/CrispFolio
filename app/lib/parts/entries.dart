@@ -454,9 +454,7 @@ class _WordnetLinks extends StatelessWidget {
           ],
         ),
       ),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close'))),
-      ],
+      actions: [TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Close')))],
     ),
   );
 

@@ -6,7 +6,9 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
-  testWidgets('wordnet equivalents are selectable with the exact bridge behind info', (tester) async {
+  testWidgets('wordnet equivalents are selectable with the exact bridge behind info', (
+    tester,
+  ) async {
     final shelf = await shelfWith([latin()]);
     final entry = <String, Object?>{
       'dictionary': 'vulgate',

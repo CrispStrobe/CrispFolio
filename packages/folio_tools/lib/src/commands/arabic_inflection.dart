@@ -101,7 +101,8 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
   if (pos == 'noun' && root == 'حول' && lemma == 'حِيلَة') {
     // Preserve the independently documented historical plural for this noun.
     return (
-      evidence: 'Lane · حول · حِيلَة · حِيَل\nhttps://www.laneslexicon.com/word/حيلة/n9590\n'
+      evidence:
+          'Lane · حول · حِيلَة · حِيَل\nhttps://www.laneslexicon.com/word/حيلة/n9590\n'
           'حِيلَة + ٌ / ً / ٍ\nحِيلَت + َانِ / َيْنِ\nحِيَل + ٌ / ًا / ٍ',
       tables: const [
         (
@@ -137,7 +138,8 @@ ArabicReference? arabicReference(String root, String lemma, String? pos) {
   }
   if (tables.isEmpty) return null;
   return (
-    evidence: 'CAMeL Morph MSA 1.0 © 2024 New York University Abu Dhabi · CC BY 4.0\n'
+    evidence:
+        'CAMeL Morph MSA 1.0 © 2024 New York University Abu Dhabi · CC BY 4.0\n'
         'https://creativecommons.org/licenses/by/4.0/\n'
         'https://github.com/CAMeL-Lab/camel_morph\n'
         'CrispEmbed · generate → analyze · backoff=0\n'

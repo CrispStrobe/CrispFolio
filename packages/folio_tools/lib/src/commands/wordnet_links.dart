@@ -17,14 +17,17 @@ final _pwn30Offsets = () {
   return offsets;
 }();
 
-const _ciliCredit = 'Collaborative Interlingual Index © 2015–2016 Francis Bond · '
+const _ciliCredit =
+    'Collaborative Interlingual Index © 2015–2016 Francis Bond · '
     'CC BY 4.0 https://creativecommons.org/licenses/by/4.0/ · PWN30, delta encoding';
 
 String? _pwn30Ili(String synset) {
   if (!RegExp(r'^[0-9]{8}-[anrsv]$').hasMatch(synset)) return null;
   final pos = synset[9];
-  final key = 'arvn'.indexOf(pos == 's' ? 'a' : pos) * 200000000 +
-      int.parse(synset.substring(0, 8)) * 2 + (pos == 's' ? 1 : 0);
+  final key =
+      'arvn'.indexOf(pos == 's' ? 'a' : pos) * 200000000 +
+      int.parse(synset.substring(0, 8)) * 2 +
+      (pos == 's' ? 1 : 0);
   var lo = 0, hi = _pwn30Offsets.length;
   while (lo < hi) {
     final mid = (lo + hi) >> 1;
@@ -107,8 +110,8 @@ String _showWordnetLinks(Json entry) {
   return [
     for (final link in links.cast<Json>())
       '${(link['language'] as String).toUpperCase()} · ${(link['lemmas'] as List).join(', ')} '
-      '(${link['dictionary']} ${link['synset']}, ${link['ili']})\n'
-      '[${link['licence']}] ${link['attribution']}',
+          '(${link['dictionary']} ${link['synset']}, ${link['ili']})\n'
+          '[${link['licence']}] ${link['attribution']}',
     '$_ciliCredit · $_ciliSource\n',
   ].join('\n');
 }

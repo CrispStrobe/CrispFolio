@@ -322,9 +322,7 @@ ImportResult importWordnet(
         pack.token(
           line,
           after: '\n',
-          layers: {
-            if (pack.tokenCount == start && meta.containsKey('ili')) 'ili': meta['ili']!,
-          },
+          layers: {if (pack.tokenCount == start && meta.containsKey('ili')) 'ili': meta['ili']!},
         );
       }
       pack.annotations.add(Annotation('wordnet', start, pack.tokenCount, meta));

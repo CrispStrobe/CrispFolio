@@ -669,7 +669,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-goh', 'goh', 'Old High German'),
   _wiktionary(34, 'wikt-de', 'de', 'German', german: true),
   CatalogueEntry.made(
-    16,
+    25,
     () => PackInfo(
       id: 'odenet',
       title: 'OdeNet, Offenes Deutsches Wordnet',
@@ -683,10 +683,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       references: 'lexicon',
       notes: const ['Many definitions were translated by a machine.'],
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'b64602467cf8a53368461570fcfcf2fa0ab0347d2e17c5435af57c93fe3bf9b9',
   ),
   _wahrmund1870Ocr,
   CatalogueEntry.made(
-    19,
+    33,
     () => PackInfo(
       id: 'oewn',
       title: 'Open English WordNet',
@@ -700,6 +702,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
       source: 'https://en-word.net',
       references: 'lexicon',
     ),
+    madeAt: 'https://crispstrobe.github.io/CrispFolio/readings/wordnet-ili-v1',
+    madeSha256: 'd11996d751792b650cac2434d46f6fb022cb2bda978c05a9805f30a0f95ce802',
   ),
   for (final (language, dictionary, notes) in const [
     ('en', 26, null),
