@@ -70,6 +70,7 @@ void main() {
     expect(lookupHistoricalDictionary('wahrmund-1887-ar-de-ocr')?.id, 'wahrmund-ar');
     expect(lookupHistoricalDictionary('zenker-1866-ocr')?.targetLanguage, 'de');
     expect(lookupHistoricalDictionary('vullers-1855-ocr')?.targetLanguage, 'la');
+    expect(lookupHistoricalDictionary('vullers-1864-vol2-ocr')?.licence, 'LicenseRef-NoC-NC-1.0');
   });
 
   test(

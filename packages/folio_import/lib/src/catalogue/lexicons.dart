@@ -568,6 +568,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _senFaEn,
   _zenker1866Ocr,
   _vullers1855Ocr,
+  _vullers1864Vol2Ocr,
   _freeDictTurEng,
   _freeDictTurDeu,
   _wiktionary(2, 'wikt-ota', 'ota', 'Ottoman Turkish'),

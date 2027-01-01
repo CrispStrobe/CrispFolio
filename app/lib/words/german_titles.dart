@@ -806,4 +806,7 @@ const germanTitles = {
   'Vullers Lexicon Persico–Latinum · Vol. I (آ–د) & 1867 Supplement (column OCR, needs review)':
       'Vullers Lexicon Persico-Latinum · Bd. I (آ–د) & Supplement 1867 (Spalten-OCR, ungeprüft)',
   'Bonn 1855 & 1867 (Vol. I آ–د + Verborum radices, fa→la) · IA Public Domain fas+lat column OCR, 27,961 candidate entries': 'Bonn 1855 & 1867 (Bd. I آ–د + Verborum radices, fa→la) · IA Gemeinfrei fas+lat Spalten-OCR, 27.961 Kandidateneinträge',
+  'Vullers Lexicon Persico–Latinum · Vol. II (ر–ي, 1864, MDZ column OCR, needs review)':
+      'Vullers Lexicon Persico-Latinum · Bd. II (ر–ي, 1864, MDZ Spalten-OCR, ungeprüft)',
+  'Bonn 1864 (Vol. II ر–ي, 1,566 pp., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat column OCR, 43,310 candidate entries': 'Bonn 1864 (Bd. II ر–ي, 1.566 S., fa→la) · BSB MDZ NoC-NC 1.0 fas+lat Spalten-OCR, 43.310 Kandidateneinträge',
 };
