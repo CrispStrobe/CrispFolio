@@ -50,6 +50,7 @@ void main() {
       'freedict-lat-eng',
       'ingerslev-de',
       'doederlein-synonymes',
+      'doederlein-synonymes-fr',
     ]);
     expect(ids(latin, AidKind.dictionary, ['en']), [
       'whitaker-la',
@@ -63,6 +64,7 @@ void main() {
       'freedict-lat-eng',
       'ingerslev-de',
       'doederlein-synonymes',
+      'doederlein-synonymes-fr',
     ]);
     expect(ids(latin, AidKind.words), isNotEmpty);
     expect(ids(latin, AidKind.meanings), isEmpty);

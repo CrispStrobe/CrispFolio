@@ -1351,6 +1351,31 @@
       "pack_sha256": "c7811c204da3fe9a31c4186d2f0ae0ec97f7e8cfa6381dbc10b51fd2fd302812",
       "catalogue_id": "freedict-eng-lat",
       "articles": 3026
+    },
+    {
+      "id": "doederlein-synonymes-fr",
+      "direction": "la->fr (synonyms)",
+      "format": "Project Gutenberg plain text (converted to TEI + folio pack)",
+      "source": "https://www.gutenberg.org/ebooks/73700",
+      "bytes_gzip": 569192,
+      "sha256": "480b3fbd9e571877803318594afc024b0f7175b305a5e1ae708fec126c671247",
+      "records": 3311,
+      "entries": 3311,
+      "licence": "LicenseRef-Public-Domain",
+      "tier": "A",
+      "notes": "Louis Döderlein, Manuel de synonymie latine, édition française par Th. Leclaire (Paris 1865); Project Gutenberg #73700, public domain in USA. 3,311 synonym-headed entries (Latin synonyms explained in French); not a full Latin→French dictionary. Raw PG text and TEI mirrored at lexicons/a/doederlein-synonymes-fr/; pack packs/doederlein-synonymes-fr.folio.gz built by tool/doederlein_fr_pack.dart.",
+      "status": "integrated",
+      "hf_revision": "a8e00031f20b32b3e025a56f9e4e2454498e4e0e",
+      "hf_path": "lexicons/a/doederlein-synonymes-fr/73700.txt",
+      "hf_derived": [
+        "lexicons/a/doederlein-synonymes-fr/doederlein-fr-1865.xml"
+      ],
+      "pack_revision": "c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b",
+      "pack_path": "packs/doederlein-synonymes-fr.folio.gz",
+      "pack_bytes": 368018,
+      "pack_sha256": "18cb03c673e2282e3836c07cb3b0b1d0f98aa01c3ea8fff76d2341cf5caa21d9",
+      "catalogue_id": "doederlein-synonymes-fr",
+      "articles": 3311
     }
   ],
   "held_or_unclear": [

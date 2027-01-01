@@ -27,6 +27,8 @@ const _horaePacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/94fd2274da6299e91d391a004747b56d4742179c/packs';
 const _geseniusIndexPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/ecdd1dc6ace06a52a62a1608023f1c5c1ef18fcd/packs';
+const _doederleinFrPacks =
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/c9dbe69f4446dfaa567e0b4c529900b2c45a5d7b/packs';
 
 CatalogueEntry _scriptureDictionary({
   required String path,
@@ -260,6 +262,35 @@ final _horaeLatinae = CatalogueEntry.made(
   ),
   madeAt: _horaePacks,
   madeSha256: '10bf403dbb6596235ab6f0e01d1579d10e2796b91db346be17c9a6c903674592',
+);
+
+final _doederleinSynonymesFr = CatalogueEntry.made(
+  0.4,
+  () => PackInfo(
+    id: 'doederlein-synonymes-fr',
+    title: 'Döderlein, Manuel de synonymie latine (1865)',
+    author: 'Louis Döderlein; French edition by Th. Leclaire',
+    edition: 'Paris 1865 · Project Gutenberg #73700 · 3,311 entries',
+    language: 'la',
+    licence: Licence.parse('LicenseRef-Public-Domain'),
+    attribution:
+        'Louis Döderlein, Manuel de synonymie latine, édition française publiée par '
+        'Th. Leclaire (Paris, 1865). Project Gutenberg eBook #73700; public domain in '
+        'the USA. CrispFolio extracted synonym-headed entries and stripped asterisk '
+        'emphasis; French text retains transcription forms.',
+    source: 'https://www.gutenberg.org/ebooks/73700',
+    revision:
+        'Project Gutenberg #73700; text SHA-256 '
+        '480b3fbd9e571877803318594afc024b0f7175b305a5e1ae708fec126c671247',
+    references: 'lexicon',
+    notes: const [
+      'Latin synonym distinctions in French; a usage and synonymy handbook, not a '
+          'translation dictionary for every Latin word. French target.',
+      'Raw PG text and generated TEI are mirrored at lexicons/a/doederlein-synonymes-fr/.',
+    ],
+  ),
+  madeAt: _doederleinFrPacks,
+  madeSha256: '18cb03c673e2282e3836c07cb3b0b1d0f98aa01c3ea8fff76d2341cf5caa21d9',
 );
 
 final _doederleinSynonymes = CatalogueEntry.made(
