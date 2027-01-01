@@ -7,7 +7,7 @@ import 'package:test/test.dart';
 void main() {
   final readings = catalogue.where((entry) => entry.ticket.startsWith('openiti-'));
   test('OpenITI readings are optional non-store downloads', () {
-    expect(readings, hasLength(95));
+    expect(readings, hasLength(99));
     expect(readings.where((entry) => entry.ticket.startsWith('openiti-eiw-')), hasLength(70));
     var reviewed = 0;
     for (final entry in readings) {
@@ -59,7 +59,11 @@ void main() {
           } else {
             expect(uri.host, 'raw.githubusercontent.com');
             expect(uri.pathSegments[2], matches(RegExp(r'^[a-f0-9]{40}$')));
-            expect(info.source, 'https://github.com${uri.path.replaceFirst('AH/', 'AH/blob/')}');
+            final [owner, repo, revision, ...filePath] = uri.pathSegments;
+            expect(
+              info.source,
+              'https://github.com/$owner/$repo/blob/$revision/${filePath.join('/')}',
+            );
             expect(info.edition, endsWith(uri.pathSegments.last));
           }
           return Uint8List((entry.megabytes * 1000000).round());

@@ -18,6 +18,7 @@ CatalogueEntry _openItiReading({
   String? mirrorRevision,
   String? editionLabel,
   String? sourceReview,
+  String? sourceCredit,
 }) {
   final [writer, work, _, ...] = file.split('.');
   final path = 'OpenITI/$repo/$revision/data/$writer/$writer.$work/$file';
@@ -39,7 +40,10 @@ CatalogueEntry _openItiReading({
       revision: revision,
       notes: [?sourceReview],
       licence: Licence.parse('CC-BY-NC-SA-4.0'),
-      attribution: 'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
+      attribution: [
+        'OpenITI · $file · CC BY-NC-SA 4.0 · mARkdown → CrispFolio',
+        ?sourceCredit,
+      ].join(' · '),
       source: 'https://github.com/OpenITI/$repo/blob/$revision/data/$writer/$writer.$work/$file',
     ),
     (info, fetch) async {
@@ -52,8 +56,65 @@ CatalogueEntry _openItiReading({
   );
 }
 
+const _reviewedOpenItiRelease = 'cfc4157a3cf2054c0888f133970a4eaa3e22e58c';
+const _graecoArabicCredit =
+    'A Digital Corpus for Graeco-Arabic Studies · https://www.graeco-arabic-studies.org/';
+
 final _openItiReadings = [
   ..._eiwReviewedOpenItiReadings,
+  if (!storeBuild) ...[
+    _openItiReading(
+      id: 'poetics-matta-margoliouth',
+      author: 'Aristotle, trans. Abū Bišr Mattā ibn Yūnus',
+      title: 'كتاب الشعر · Poetics (Arabic, 1887)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0328AbuBishrIbnYunus.KitabAristutalisFiShicr.GRAR000015-ara1',
+      digest: '3aa152224cde4c161dfc2ca5e5917b9691b8c7424c70f98097c9466ad9d1825b',
+      size: 106860,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Abū Bišr Mattā’s translation from Syriac, ed. D. S. Margoliouth, 1887, pp. 1–76.',
+    ),
+    _openItiReading(
+      id: 'shifa-shir-margoliouth',
+      author: 'Ibn Sīnā',
+      title: 'الشفاء، فن الشعر · Al-Šifāʾ, Poetics (1887)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0428IbnSina.ShifaShicr.GRAR000034-ara1',
+      digest: 'a3176e244636bee5c2b98835d00b701c2d87b225cbe8236bc097919b4683b782',
+      size: 90801,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview: 'The poetics section of al-Šifāʾ, ed. D. S. Margoliouth, 1887, pp. 80–112.',
+    ),
+    _openItiReading(
+      id: 'hippocrates-prognostic-klamroth',
+      author: 'Hippocrates, attributed Arabic translator Ḥunayn ibn Isḥāq',
+      title: 'تقدمة المعرفة · Prognostic (Arabic excerpts, 1886)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0259HunaynIbnIshaq.TaqdimatMacrifaLiAbuqrat.GRAR000053-ara1',
+      digest: '36d6de14a2e4e455c055ab368b162a87b3c8242ea25fd7573383e53989a9feb1',
+      size: 52304,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Arabic excerpts preserved by al-Yaʿqūbī, ed. Martin Klamroth, ZDMG 40 (1886), pp. 189–233.',
+    ),
+    _openItiReading(
+      id: 'hippocrates-oath-mueller',
+      author: 'Hippocrates, attributed Arabic translator Ḥubayš or ʿĪsā ibn Yaḥyā',
+      title: 'عهد أبقراط · Hippocratic Oath (Arabic, 1882)',
+      repo: 'RELEASE',
+      revision: _reviewedOpenItiRelease,
+      file: '0300HubayshIbnHasan.CahdAbuqrat.GRAR000051-ara1',
+      digest: 'cdda6610817b6f245de2f6200b6e3464fa8d376b99b27e1203438584ec8e03dd',
+      size: 3004,
+      sourceCredit: _graecoArabicCredit,
+      sourceReview:
+          'Arabic oath preserved in Ibn Abī Uṣaybiʿa, ed. August Müller, 1882, vol. 1, pp. 25–26.',
+    ),
+  ],
   if (!storeBuild)
     _openItiReading(
       id: 'eiw-asl',
