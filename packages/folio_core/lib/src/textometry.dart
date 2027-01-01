@@ -1001,3 +1001,549 @@ CollocationNetwork collocationNetwork(
     edges: edges,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Keyness / Specificities (AntConc Keywords + TXM Specificities, DH-21)
+// ---------------------------------------------------------------------------
+
+double _round4(double v) => v.isFinite ? double.parse(v.toStringAsFixed(4)) : 0.0;
+
+/// Ranking criterion for [corpusKeyness].
+enum KeynessSort { logLikelihood, logRatio, percentDiff }
+
+/// One keyword / specificity entry comparing a target subcorpus to a reference.
+typedef KeynessItem = ({
+  String term,
+  int targetCount,
+  int referenceCount,
+  double targetPer10k,
+  double referencePer10k,
+  double logLikelihood,
+  double logRatio,
+  double percentDiff,
+  double bic,
+});
+
+/// Full keyness / specificity comparison result between two subcorpora.
+class KeynessResult {
+  const KeynessResult({
+    required this.targetName,
+    required this.referenceName,
+    required this.targetTokens,
+    required this.referenceTokens,
+    required this.sortBy,
+    required this.items,
+  });
+
+  final String targetName;
+  final String referenceName;
+  final int targetTokens;
+  final int referenceTokens;
+  final KeynessSort sortBy;
+  final List<KeynessItem> items;
+
+  /// Positive keywords (over-represented in target relative to reference).
+  List<KeynessItem> get positive => [
+    for (final i in items)
+      if (i.logLikelihood > 0) i,
+  ];
+
+  /// Negative keywords (under-represented in target relative to reference).
+  List<KeynessItem> get negative => [
+    for (final i in items)
+      if (i.logLikelihood < 0) i,
+  ];
+
+  Map<String, Object?> toJson() => {
+    'target': targetName,
+    'reference': referenceName,
+    'target_tokens': targetTokens,
+    'reference_tokens': referenceTokens,
+    'sort': sortBy.name,
+    'items': [
+      for (final i in items)
+        {
+          'term': i.term,
+          'target_count': i.targetCount,
+          'reference_count': i.referenceCount,
+          'target_per_10k': _round4(i.targetPer10k),
+          'reference_per_10k': _round4(i.referencePer10k),
+          'log_likelihood': _round4(i.logLikelihood),
+          'log_ratio': _round4(i.logRatio),
+          'percent_diff': _round4(i.percentDiff),
+          'bic': _round4(i.bic),
+        },
+    ],
+  };
+}
+
+/// Computes AntConc-style **Keyness** and TXM-style **Specificities** between
+/// [target] and [reference] subcorpora using signed Dunning Log-Likelihood ($G^2$),
+/// Hardie's Log Ratio ($\log_2(f_1 / f_2)$), %DIFF, and BIC ($G^2 - \ln N$).
+///
+/// Positive `logLikelihood` means over-represented in [target]; negative means
+/// under-represented relative to [reference].
+KeynessResult corpusKeyness(
+  Subcorpus target,
+  Subcorpus reference, {
+  bool? lemmas,
+  int minTargetCount = 1,
+  int minTotalCount = 2,
+  bool includeNegative = true,
+  KeynessSort sortBy = KeynessSort.logLikelihood,
+  int limit = 50,
+}) {
+  (Map<String, int>, int) countSubcorpus(Subcorpus sc) {
+    final counts = <String, int>{};
+    var total = 0;
+    for (final slice in sc.slices) {
+      final pack = slice.pack;
+      final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+      final layer = useLemmas
+          ? (pack.layer('lemma~') ?? pack.layer('form')!)
+          : (pack.layer('word') ?? pack.layer('form')!);
+      for (final t in slice.tokens()) {
+        final w = layer.value(t).trim();
+        if (w.isEmpty) continue;
+        counts[w] = (counts[w] ?? 0) + 1;
+        total++;
+      }
+    }
+    return (counts, total);
+  }
+
+  final (targetCounts, n1) = countSubcorpus(target);
+  final (refCounts, n2) = countSubcorpus(reference);
+  if (n1 == 0 || n2 == 0) {
+    return KeynessResult(
+      targetName: target.name,
+      referenceName: reference.name,
+      targetTokens: n1,
+      referenceTokens: n2,
+      sortBy: sortBy,
+      items: const [],
+    );
+  }
+
+  final totalN = n1 + n2;
+  final vocab = <String>{...targetCounts.keys, if (includeNegative) ...refCounts.keys};
+  final items = <KeynessItem>[];
+
+  for (final term in vocab) {
+    final a = targetCounts[term] ?? 0;
+    final b = refCounts[term] ?? 0;
+    if (a + b < minTotalCount) continue;
+    if (!includeNegative && a < minTargetCount) continue;
+    if (includeNegative && a < minTargetCount && b < minTargetCount) continue;
+
+    final e1 = n1 * (a + b) / totalN;
+    final e2 = n2 * (a + b) / totalN;
+    final g2Raw =
+        2.0 *
+        ((a > 0 && e1 > 0 ? a * math.log(a / e1) : 0.0) +
+            (b > 0 && e2 > 0 ? b * math.log(b / e2) : 0.0));
+    final rel1 = a / n1;
+    final rel2 = b / n2;
+    final signedG2 = rel1 >= rel2 ? g2Raw : -g2Raw;
+
+    // Hardie (2014) Log Ratio with 0.5 smoothing for zero cells so effect size stays finite.
+    final smoothRel1 = (a == 0 ? 0.5 : a.toDouble()) / n1;
+    final smoothRel2 = (b == 0 ? 0.5 : b.toDouble()) / n2;
+    final logRatio = math.log(smoothRel1 / smoothRel2) / math.ln2;
+
+    // Gabrielatos & Marchi %DIFF with tiny denominator floor for zero reference counts.
+    final norm1 = rel1 * 10000.0;
+    final norm2 = rel2 * 10000.0;
+    final denom = norm2 > 0 ? norm2 : (0.5 / n2) * 10000.0;
+    final pctDiff = ((norm1 - norm2) / denom) * 100.0;
+    final bic = g2Raw - math.log(totalN);
+
+    items.add((
+      term: term,
+      targetCount: a,
+      referenceCount: b,
+      targetPer10k: norm1,
+      referencePer10k: norm2,
+      logLikelihood: signedG2,
+      logRatio: logRatio,
+      percentDiff: pctDiff,
+      bic: bic,
+    ));
+  }
+
+  items.sort((x, y) {
+    final c = switch (sortBy) {
+      KeynessSort.logLikelihood => y.logLikelihood.abs().compareTo(x.logLikelihood.abs()),
+      KeynessSort.logRatio => y.logRatio.abs().compareTo(x.logRatio.abs()),
+      KeynessSort.percentDiff => y.percentDiff.abs().compareTo(x.percentDiff.abs()),
+    };
+    return c != 0 ? c : x.term.compareTo(y.term);
+  });
+
+  return KeynessResult(
+    targetName: target.name,
+    referenceName: reference.name,
+    targetTokens: n1,
+    referenceTokens: n2,
+    sortBy: sortBy,
+    items: limit > 0 && items.length > limit ? items.sublist(0, limit) : items,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Distributional Thesaurus (Sketch Engine Thesaurus parity, DH-21)
+// ---------------------------------------------------------------------------
+
+/// One distributionally similar word returned by [distributionalThesaurus].
+typedef ThesaurusEntry = ({
+  String word,
+  double similarity,
+  int frequency,
+  List<String> sharedFeatures,
+});
+
+/// Result of [distributionalThesaurus] for a target lemma or word.
+class ThesaurusResult {
+  const ThesaurusResult({
+    required this.word,
+    required this.frequency,
+    required this.usedSyntax,
+    required this.entries,
+  });
+
+  final String word;
+  final int frequency;
+  final bool usedSyntax;
+  final List<ThesaurusEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'word': word,
+    'frequency': frequency,
+    'used_syntax': usedSyntax,
+    'entries': [
+      for (final e in entries)
+        {
+          'word': e.word,
+          'similarity': _round4(e.similarity),
+          'frequency': e.frequency,
+          'shared_features': e.sharedFeatures,
+        },
+    ],
+  };
+}
+
+/// Builds a Sketch Engine–style **Distributional Thesaurus** for [targetWord]
+/// across [packs].
+///
+/// Each vocabulary item is represented by a weighted vector of contextual
+/// features (`relation:partner` when UD `head`/`relation` layers are present,
+/// or positional `L:partner` / `R:partner` collocates within ±[window] tokens
+/// otherwise). Candidates are ranked by cosine similarity against [targetWord]'s
+/// feature profile, surfacing near-synonyms and paradigmatic equivalents.
+ThesaurusResult distributionalThesaurus(
+  List<Pack> packs,
+  String targetWord, {
+  int window = 3,
+  int minFreq = 1,
+  int limit = 20,
+}) {
+  final targetKey = targetWord.trim();
+  if (targetKey.isEmpty || packs.isEmpty) {
+    return ThesaurusResult(word: targetWord, frequency: 0, usedSyntax: false, entries: const []);
+  }
+
+  final lang = packs.first.info.language;
+  final foldedTarget = fold(targetKey, lang);
+  final profiles = <String, Map<String, double>>{};
+  final freqs = <String, int>{};
+  final displayFor = <String, String>{};
+  var usedSyntax = false;
+
+  void addFeature(String itemKey, String feature) {
+    final map = profiles[itemKey] ??= {};
+    map[feature] = (map[feature] ?? 0.0) + 1.0;
+  }
+
+  for (final pack in packs) {
+    final useLemmas = pack.hasLayer('lemma~') || pack.hasLayer('lemma');
+    final keyLayer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('lemma')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    final dispLayer = useLemmas
+        ? (pack.layer('lemma') ?? keyLayer)
+        : (pack.layer('text') ?? keyLayer);
+    final headLayer = pack.layer('head');
+    final relLayer = pack.layer('relation') ?? pack.layer('deprel');
+    final hasSyntax = headLayer != null && relLayer != null;
+    if (hasSyntax) usedSyntax = true;
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final pStart = pack.start(p), pEnd = pack.end(p);
+      for (var t = pStart; t < pEnd; t++) {
+        final rawKey = keyLayer.value(t).trim();
+        if (rawKey.isEmpty) continue;
+        final key = fold(rawKey, pack.info.language);
+        if (key.isEmpty) continue;
+        freqs[key] = (freqs[key] ?? 0) + 1;
+        displayFor.putIfAbsent(key, () => dispLayer.value(t).trim());
+
+        if (hasSyntax) {
+          final h = int.tryParse(headLayer.value(t).trim());
+          final rel = relLayer.value(t).trim();
+          if (h != null && h >= pStart && h < pEnd && h != t && rel.isNotEmpty && rel != 'punct') {
+            final hRaw = keyLayer.value(h).trim();
+            final hKey = fold(hRaw, pack.info.language);
+            if (hKey.isNotEmpty) {
+              addFeature(key, '${rel}_of:$hKey');
+              addFeature(hKey, '$rel:$key');
+            }
+          }
+        } else {
+          final lo = math.max(pStart, t - window);
+          final hi = math.min(pEnd - 1, t + window);
+          for (var j = lo; j <= hi; j++) {
+            if (j == t) continue;
+            final nRaw = keyLayer.value(j).trim();
+            final nKey = fold(nRaw, pack.info.language);
+            if (nKey.isEmpty || nKey == key) continue;
+            final dir = j < t ? 'L' : 'R';
+            addFeature(key, '$dir:$nKey');
+          }
+        }
+      }
+    }
+  }
+
+  final targetProfile = profiles[foldedTarget];
+  final targetFreq = freqs[foldedTarget] ?? 0;
+  if (targetProfile == null || targetProfile.isEmpty) {
+    return ThesaurusResult(
+      word: targetWord,
+      frequency: targetFreq,
+      usedSyntax: usedSyntax,
+      entries: const [],
+    );
+  }
+
+  // Weight features with log(1 + count) to dampen high-frequency dominance.
+  Map<String, double> weighted(Map<String, double> raw) => {
+    for (final e in raw.entries) e.key: math.log(1.0 + e.value),
+  };
+
+  final wTarget = weighted(targetProfile);
+  var targetNorm = 0.0;
+  for (final v in wTarget.values) {
+    targetNorm += v * v;
+  }
+  targetNorm = math.sqrt(targetNorm);
+  if (targetNorm == 0) {
+    return ThesaurusResult(
+      word: targetWord,
+      frequency: targetFreq,
+      usedSyntax: usedSyntax,
+      entries: const [],
+    );
+  }
+
+  final entries = <ThesaurusEntry>[];
+  profiles.forEach((candKey, candProfile) {
+    if (candKey == foldedTarget) return;
+    final f = freqs[candKey] ?? 0;
+    if (f < minFreq || candProfile.isEmpty) return;
+
+    final wCand = weighted(candProfile);
+    var dot = 0.0;
+    var candNorm = 0.0;
+    final shared = <(String, double)>[];
+    for (final e in wCand.entries) {
+      candNorm += e.value * e.value;
+      final tv = wTarget[e.key];
+      if (tv != null) {
+        final contrib = tv * e.value;
+        dot += contrib;
+        shared.add((e.key, contrib));
+      }
+    }
+    if (dot <= 0 || candNorm <= 0) return;
+    final sim = dot / (targetNorm * math.sqrt(candNorm));
+    shared.sort((a, b) => b.$2.compareTo(a.$2));
+    entries.add((
+      word: displayFor[candKey] ?? candKey,
+      similarity: sim,
+      frequency: f,
+      sharedFeatures: [for (final s in shared.take(5)) s.$1],
+    ));
+  });
+
+  entries.sort((a, b) {
+    final c = b.similarity.compareTo(a.similarity);
+    return c != 0 ? c : b.frequency.compareTo(a.frequency);
+  });
+
+  return ThesaurusResult(
+    word: displayFor[foldedTarget] ?? targetWord,
+    frequency: targetFreq,
+    usedSyntax: usedSyntax,
+    entries: limit > 0 && entries.length > limit ? entries.sublist(0, limit) : entries,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Word Trends / Lexical Trajectories (Voyant Tools Trends parity, DH-21)
+// ---------------------------------------------------------------------------
+
+/// Relative-frequency trajectory for one query term across corpus segments.
+class WordTrendSeries {
+  const WordTrendSeries({
+    required this.query,
+    required this.counts,
+    required this.relativePer10k,
+    required this.totalCount,
+  });
+
+  final String query;
+  final List<int> counts;
+  final List<double> relativePer10k;
+  final int totalCount;
+
+  Map<String, Object?> toJson() => {
+    'query': query,
+    'total': totalCount,
+    'counts': counts,
+    'relative_per_10k': [for (final r in relativePer10k) _round4(r)],
+  };
+}
+
+/// Multi-series Voyant-style word-frequency trend table across sequential
+/// segments (or named work parts / packs).
+class WordTrendsResult {
+  const WordTrendsResult({
+    required this.segmentLabels,
+    required this.segmentTokens,
+    required this.series,
+  });
+
+  final List<String> segmentLabels;
+  final List<int> segmentTokens;
+  final List<WordTrendSeries> series;
+
+  Map<String, Object?> toJson() => {
+    'segments': [
+      for (var i = 0; i < segmentLabels.length; i++)
+        {'label': segmentLabels[i], 'tokens': segmentTokens[i]},
+    ],
+    'series': [for (final s in series) s.toJson()],
+  };
+}
+
+/// Computes Voyant-style relative-frequency trajectories for each query in
+/// [queries] across [packs], partitioned either into [segments] equal-sized
+/// sequential bins (`byPart == false`) or by structural parts / packs
+/// (`byPart == true`).
+WordTrendsResult wordTrends(
+  List<Pack> packs,
+  List<String> queries, {
+  int segments = 10,
+  bool byPart = false,
+}) {
+  final cleanedQueries = [
+    for (final q in queries)
+      if (q.trim().isNotEmpty) q.trim(),
+  ];
+  if (packs.isEmpty || cleanedQueries.isEmpty) {
+    return const WordTrendsResult(segmentLabels: [], segmentTokens: [], series: []);
+  }
+
+  // Build ordered list of (label, List<(Pack, int token)>).
+  final binLabels = <String>[];
+  final binCounts = <int>[];
+  final tokenToBin = <Pack, List<int>>{};
+
+  if (byPart) {
+    final partIndex = <String, int>{};
+    for (final pack in packs) {
+      final map = List<int>.filled(pack.tokenCount, -1);
+      final singlePack = packs.length == 1;
+      for (var p = 0; p < pack.passageCount; p++) {
+        final rawPart = pack.partOf(p);
+        final label = singlePack
+            ? (rawPart.isNotEmpty ? rawPart : pack.refs[p])
+            : (rawPart.isNotEmpty ? '${pack.info.id}:$rawPart' : pack.info.title);
+        final b = partIndex.putIfAbsent(label, () {
+          binLabels.add(label);
+          binCounts.add(0);
+          return binLabels.length - 1;
+        });
+        for (var t = pack.start(p); t < pack.end(p); t++) {
+          map[t] = b;
+          binCounts[b]++;
+        }
+      }
+      tokenToBin[pack] = map;
+    }
+  } else {
+    var totalTokens = 0;
+    for (final p in packs) {
+      totalTokens += p.tokenCount;
+    }
+    if (totalTokens == 0) {
+      return const WordTrendsResult(segmentLabels: [], segmentTokens: [], series: []);
+    }
+    final k = segments.clamp(1, math.min(50, totalTokens));
+    for (var i = 0; i < k; i++) {
+      binLabels.add('S${i + 1}');
+      binCounts.add(0);
+    }
+    var globalPos = 0;
+    for (final pack in packs) {
+      final map = List<int>.filled(pack.tokenCount, 0);
+      for (var t = 0; t < pack.tokenCount; t++) {
+        final b = ((globalPos * k) ~/ totalTokens).clamp(0, k - 1).toInt();
+        map[t] = b;
+        binCounts[b]++;
+        globalPos++;
+      }
+      tokenToBin[pack] = map;
+    }
+  }
+
+  final binCount = binLabels.length;
+  final outSeries = <WordTrendSeries>[];
+
+  for (final rawQ in cleanedQueries) {
+    final counts = List<int>.filled(binCount, 0);
+    var total = 0;
+    for (final pack in packs) {
+      final map = tokenToBin[pack]!;
+      final qText = !rawQ.contains(':') && !rawQ.contains('[') && pack.layerNames.contains('lemma~')
+          ? 'lemma:$rawQ'
+          : rawQ;
+      Query parsed;
+      try {
+        parsed = Query.parse(qText);
+      } catch (_) {
+        parsed = Query.parse(rawQ);
+      }
+      for (final hit in parsed.run(pack)) {
+        for (final span in hit.spans) {
+          if (span.start >= 0 && span.start < map.length) {
+            final b = map[span.start];
+            if (b >= 0 && b < binCount) {
+              counts[b]++;
+              total++;
+            }
+          }
+        }
+      }
+    }
+    final rel = [
+      for (var i = 0; i < binCount; i++)
+        binCounts[i] == 0 ? 0.0 : (counts[i] / binCounts[i]) * 10000.0,
+    ];
+    outSeries.add(
+      WordTrendSeries(query: rawQ, counts: counts, relativePer10k: rel, totalCount: total),
+    );
+  }
+
+  return WordTrendsResult(segmentLabels: binLabels, segmentTokens: binCounts, series: outSeries);
+}

@@ -93,6 +93,8 @@ class _CollationPageState extends State<CollationPage> {
   final _multiRanges = <String, String>{};
   VariantCategory? _multiCategory;
   bool _multiVariantsOnly = false;
+  bool _showMultiStemma = false;
+  final Map<int, VariantCategory> _multiCategoryOverrides = {};
   final Map<String, Pack> _extraWitnesses = {};
   int _extraVersion = 0;
 
@@ -775,7 +777,81 @@ class _CollationPageState extends State<CollationPage> {
       inputs.add(WitnessInput.fromPack(p.info.id, p, passage: idx));
     }
     if (inputs.length < 2) return null;
-    return collateMultipleWitnesses(inputs, language: widget.pack.info.language);
+    var result = collateMultipleWitnesses(inputs, language: widget.pack.info.language);
+    for (final MapEntry(key: segIdx, value: cat) in _multiCategoryOverrides.entries) {
+      if (segIdx >= 0 && segIdx < result.segments.length) {
+        result = result.withSegmentCategory(segIdx, cat);
+      }
+    }
+    return result;
+  }
+
+  Widget _buildMultiStemmaCard(BuildContext context, Shelf shelf, MultiCollation multi) {
+    final theme = Theme.of(context);
+    final mat = CharacterMatrix.fromCollation(multi, ignoreOrthographic: true);
+    if (mat.sites.isEmpty || mat.witnesses.length < 3) {
+      return const Card(
+        child: Padding(
+          padding: EdgeInsets.all(12),
+          child: Text(
+            'Need at least 3 witnesses and 1 non-orthographic variant site to build a stemma.',
+          ),
+        ),
+      );
+    }
+    final nj = neighborJoining(mat);
+    final parsimony = fitchParsimonyScore(nj, mat);
+    final splits = splitDecomposition(mat);
+    final newick = nj.toNewick();
+    return Card(
+      child: Padding(
+        padding: const EdgeInsets.all(12),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text(
+              'Multi-witness Stemma (${mat.witnesses.length} witnesses · ${mat.sites.length} non-orthographic sites)',
+              style: theme.textTheme.titleSmall,
+            ),
+            const SizedBox(height: 4),
+            Text(
+              'Fitch parsimony: $parsimony · '
+              'Incompatible split pairs: ${splits.incompatiblePairs} '
+              '(reticulation ${(splits.reticulationRatio * 100).toStringAsFixed(0)}%)',
+              style: theme.textTheme.bodySmall,
+            ),
+            const SizedBox(height: 6),
+            SelectableText(
+              newick,
+              style: theme.textTheme.bodySmall?.copyWith(fontFamily: 'monospace'),
+            ),
+            const SizedBox(height: 8),
+            Wrap(
+              spacing: 8,
+              runSpacing: 6,
+              children: [
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.copy, size: 16),
+                  label: const Text('Copy Newick'),
+                  onPressed: () {
+                    unawaited(Clipboard.setData(ClipboardData(text: newick)));
+                    shelf.notices.say('Copied Newick tree');
+                  },
+                ),
+                OutlinedButton.icon(
+                  icon: const Icon(Icons.account_tree_outlined, size: 16),
+                  label: const Text('Copy NEXUS'),
+                  onPressed: () {
+                    unawaited(Clipboard.setData(ClipboardData(text: mat.toNexus())));
+                    shelf.notices.say('Copied NEXUS matrix');
+                  },
+                ),
+              ],
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   Widget _buildMultiSegmentCard(
@@ -787,6 +863,7 @@ class _CollationPageState extends State<CollationPage> {
     final theme = Theme.of(context);
     final colors = theme.colorScheme;
     final grouped = seg.groupedReadings;
+    final overridden = _multiCategoryOverrides.containsKey(seg.index);
     return Card(
       margin: const EdgeInsets.only(bottom: 8),
       child: Padding(
@@ -800,18 +877,38 @@ class _CollationPageState extends State<CollationPage> {
               crossAxisAlignment: WrapCrossAlignment.center,
               children: [
                 Text('#${seg.index + 1}', style: theme.textTheme.labelMedium),
-                Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                  decoration: BoxDecoration(
-                    color: (seg.isVariant ? colors.primary : colors.outline).withValues(
-                      alpha: 0.14,
+                PopupMenuButton<VariantCategory>(
+                  tooltip: 'Classify variant category',
+                  initialValue: seg.category,
+                  onSelected: (cat) => setState(() => _multiCategoryOverrides[seg.index] = cat),
+                  itemBuilder: (_) => [
+                    for (final c in VariantCategory.values)
+                      PopupMenuItem(value: c, child: Text(c.name)),
+                  ],
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
+                    decoration: BoxDecoration(
+                      color: (seg.isVariant ? colors.primary : colors.outline).withValues(
+                        alpha: overridden ? 0.24 : 0.14,
+                      ),
+                      borderRadius: const BorderRadius.all(Radius.circular(10)),
                     ),
-                    borderRadius: const BorderRadius.all(Radius.circular(10)),
-                  ),
-                  child: Text(
-                    seg.category.name,
-                    style: theme.textTheme.labelSmall?.copyWith(
-                      color: seg.isVariant ? colors.primary : colors.onSurfaceVariant,
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          overridden ? '${seg.category.name} *' : seg.category.name,
+                          style: theme.textTheme.labelSmall?.copyWith(
+                            color: seg.isVariant ? colors.primary : colors.onSurfaceVariant,
+                          ),
+                        ),
+                        const SizedBox(width: 2),
+                        Icon(
+                          Icons.arrow_drop_down,
+                          size: 14,
+                          color: seg.isVariant ? colors.primary : colors.onSurfaceVariant,
+                        ),
+                      ],
                     ),
                   ),
                 ),
@@ -1055,7 +1152,12 @@ class _CollationPageState extends State<CollationPage> {
                                               ),
                                           ],
                                           onSelected: (v) {
-                                            if (v != null) setState(() => _multiRef = v);
+                                            if (v != null) {
+                                              setState(() {
+                                                _multiRef = v;
+                                                _multiCategoryOverrides.clear();
+                                              });
+                                            }
                                           },
                                         ),
                                         const SizedBox(height: 10),
@@ -1114,6 +1216,13 @@ class _CollationPageState extends State<CollationPage> {
                                               onSelected: (v) =>
                                                   setState(() => _multiVariantsOnly = v),
                                             ),
+                                            if (multi.witnesses.length >= 3)
+                                              FilterChip(
+                                                label: const Text('Run stemma'),
+                                                selected: _showMultiStemma,
+                                                onSelected: (v) =>
+                                                    setState(() => _showMultiStemma = v),
+                                              ),
                                             ChoiceChip(
                                               label: const Text('All'),
                                               selected: _multiCategory == null,
@@ -1138,6 +1247,10 @@ class _CollationPageState extends State<CollationPage> {
                                               ),
                                           ],
                                         ),
+                                        if (_showMultiStemma) ...[
+                                          const SizedBox(height: 8),
+                                          _buildMultiStemmaCard(context, shelf, multi),
+                                        ],
                                         const SizedBox(height: 8),
                                         Wrap(
                                           spacing: 8,

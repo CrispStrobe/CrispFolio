@@ -98,4 +98,46 @@ void main() {
       contains('lemma="deus" pos="NOUN" msd="Case=Nom|Number=Sing" ana="#nsubj" corresp="#t2"'),
     );
   });
+
+  test('udTokenAt and correctTokenAnnotation edit one token and preserve others (DH-23)', () {
+    final pack = Pack.open(parseConllu(sampleConllu, info).build());
+    final before = udTokenAt(pack, 1);
+    expect(before.text, 'bonus');
+    expect(before.lemma, 'bonus');
+    expect(before.pos, 'ADJ');
+
+    final edited = Pack.open(
+      correctTokenAnnotation(
+        pack,
+        1,
+        lemma: 'optimus',
+        pos: 'ADJ',
+        morph: 'Case=Nom|Degree=Sup|Number=Sing',
+        head: 0,
+        relation: 'amod',
+        ner: 'O',
+      ).build(),
+    );
+    final after = udTokenAt(edited, 1);
+    expect(after.lemma, 'optimus');
+    expect(after.morph, 'Case=Nom|Degree=Sup|Number=Sing');
+    expect(after.head, 0);
+    expect(after.relation, 'amod');
+    // Unedited neighbor stays intact.
+    expect(udTokenAt(edited, 0).lemma, 'deus');
+    expect(
+      edited.annotations.any(
+        (a) =>
+            a.type == 'nlp-provenance' &&
+            a.start == 1 &&
+            a.end == 2 &&
+            a.data['backend'] == 'manual-correction',
+      ),
+      isTrue,
+    );
+    // Setting negative head clears head to sentence root.
+    final rooted = Pack.open(correctTokenAnnotation(edited, 1, head: -1, relation: 'root').build());
+    expect(udTokenAt(rooted, 1).head, isNull);
+    expect(udTokenAt(rooted, 1).relation, 'root');
+  });
 }
