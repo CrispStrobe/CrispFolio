@@ -970,3 +970,9 @@ Round 10 remains pending until verified immutable HF receipt. Workflow uses shar
 - Compare the existing folded word links with a variant that groups unambiguous WORDS lemmas and German inflection families supported by the edition. Preserve the same training passage sample, thresholds, anchor checks and same-lemma controls. Keep the variant experimental unless accuracy and coverage support adoption.
 - Let the local Georges helper return the winning reviewed sense's supporting examples and their similarity to the occurrence. Identify normalized or expanded model inputs clearly. Keep unreviewed OCR examples out, preserve the current abstention rules and make evidence optional for older clients.
 - Show the evidence on demand with the matching suggestion in CrispFolio. Validate malformed responses, repeated occurrences, the live local helper and the Flutter UI.
+
+### Reader morphology selection and Office evidence
+
+- Offer morphology-aware offline word alignment only for Latin and German, in both directions. Preserve the existing default, distinguish the cached packs, retain the chosen method on reload and test native and browser job handling.
+- Carry reviewed Georges model examples through CrispOffice's local client and CLI. In Office word review, expose examples and similarity on demand without sending another request. Retain the old response format when there is no support.
+- Exercise selector, alignment, invalid evidence, widget and live helper paths before publishing.
