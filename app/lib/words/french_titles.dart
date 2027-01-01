@@ -627,4 +627,20 @@ const frenchTitles = {
       'Payne Smith Compendious Syriac Dictionary · 1903 (OCR, à réviser)',
   'Oxford 1903 · IA Public Domain OCR, 12,704 candidate entries':
       'Oxford 1903 · IA domaine public OCR, 12 704 entrées candidates',
+  'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)':
+      'Epithetorum Opus Absolutissimum (Ravisius Textor / Tixier, 1607)',
+  'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3,311 entries':
+      'Douai 1607 · CAMENA TEI (CC BY-SA 4.0) · 3 311 entrées',
+  'Aerarium Poeticum · Latin–German Poetic Thesaurus (Weinrich, 1677)':
+      'Aerarium Poeticum · Trésor poétique latin-allemand (Weinrich, 1677)',
+  'Frankfurt 1677 · CAMENA TEI (CC BY-SA 4.0) · 6,769 entries':
+      'Francfort 1677 · CAMENA TEI (CC BY-SA 4.0) · 6 769 entrées',
+  'Bibliotheca Vetus et Nova · Author Lexicon (König, 1678)':
+      'Bibliotheca Vetus et Nova · Lexique des auteurs (König, 1678)',
+  'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21,349 entries':
+      'Altdorf 1678 · CAMENA TEI (CC BY-SA 4.0) · 21 349 entrées',
+  'Adagia Optimorum Utriusque Linguae Scriptorum (Erasmus / Manuzio, 1603)':
+      'Adagia Optimorum Utriusque Linguae Scriptorum (Érasme / Manuce, 1603)',
+  'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4,503 entries':
+      'Oberursel 1603 · CAMENA TEI (CC BY-SA 4.0) · 4 503 entrées',
 };

@@ -81,6 +81,32 @@
           "sha256": "ad70613e3cfcc8c367af998b63563db247b87579c611a4c1f83899a2458f74e7"
         }
       ]
+    },
+    {
+      "revision": "98f6c9b1e367be88e8a5a930058cccc734e78f3e",
+      "workflow_run": "https://github.com/CrispStrobe/CrispFolio/actions/runs/53135617845",
+      "files": [
+        {
+          "path": "packs/camena-tixier-1607.folio.gz",
+          "bytes": 3909083,
+          "sha256": "17d15841fcbf8c504685b9777d76cea5cd485a0279d1b1d175208b5c65964628"
+        },
+        {
+          "path": "packs/camena-weinrich-1677.folio.gz",
+          "bytes": 5709567,
+          "sha256": "b86571681057925c8f7bb389551935b6a73a502d88ef43073b45d6cb6edfe347"
+        },
+        {
+          "path": "packs/camena-koenig-1678.folio.gz",
+          "bytes": 8393892,
+          "sha256": "36388e16bfe2789932b550309c6bab0af5bc9b35648d40e73466342b1c2946d9"
+        },
+        {
+          "path": "packs/camena-manutius-adagia-1603.folio.gz",
+          "bytes": 6808511,
+          "sha256": "207c673ddc65b765686c1a9aaea12513a2801e7cda78f9690039104c277ad69c"
+        }
+      ]
     }
   ]
 }
