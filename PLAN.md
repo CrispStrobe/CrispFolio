@@ -204,7 +204,7 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| **PAIR-07 (Wave 1)** | In progress | Run `PAIR-04` via GitHub Actions (`publish-standoff-alignments.yml` with `intfloat/multilingual-e5-small` embeddings + `secrets.HF_TOKEN`) to build, Dart-verify across all 4 reader views, and publish 10 pilot speculative philosophy stand-off alignments (`alignments/<id>.align.json.gz` + `alignments/index.json`) to `cstr/crispfolio-sources`, then inspect decoded samples and record exact HF commit & SHA-256 receipts | `tool/standoff_alignment_pairs.json`, `.github/workflows/publish-standoff-alignments.yml`, `PLAN.md` |
+| _(none)_ | — | Claim a lane here and push to `origin/main` before starting work | — |
 
 #### Open Lanes
 - [ ] **PAIR-03 (P0) Acquire & Publish Missing Public-Domain Speculative Philosophy E-Texts (via HF_TOKEN CI):** Verify item-level public-domain/open-licence rights, download, hash-pin, and publish to `cstr/crispfolio-sources` (append-only workflow with `secrets.HF_TOKEN` + read-back verification) and wire into `works/*.g.dart`:
@@ -215,14 +215,21 @@ Systematically expand and align multilingual/multi-variant pairings for **specul
     - **Nicholas of Cusa:** Segmented Scharpff 1862 German *Wichtigste Schriften* (*De docta ignorantia*, *De coniecturis*, *Idiota*, *De visione Dei*, *De possest*) paired with Latin editions; verify PD rights for Salter 1928 *The Vision of God*.
     - **Duns Scotus:** Clean Wadding 1639 / Vivès 1891–95 Latin (*De primo principio*, *Ordinatio*, *Quodlibet*); hold modern copyrighted Wolter translations.
 - [ ] **PAIR-06 (P2) Self-Trained Classical & Semitic Multilingual Word Aligner (`Glot500` / `XLM-R` GGUF):** Fill the neural word-aligner gap in `packages/folio_tools/lib/src/link_models.dart` (currently no neural word aligner supports `ar`, `he`, `jrb`, `fa`, `gmh`) by self-training `Glot500-c` or `XLM-R` with awesome-align's SO + TLM + PSI objectives on CrispFolio's aligned classical/biblical/philosophical corpora (Bible + Qur'an + ALCorpus + Vetera Novis + Sefaria + First1K), benchmarking on held-out `ARI-06` gold (Ugarit, Alpheios, XL-WA, Arabic/Latin/Hebrew panels), and quantizing to GGUF for offline/on-device use.
-- [ ] **PAIR-07 (P1) Pilot End-to-End 4-Level Alignments (Speculative Philosophy Wave 1):** Run `PAIR-04` and publish verified stand-off alignments (`paragraph` + `sentence` + `word`) to `cstr/crispfolio-sources` for the first high-impact pilot set, then verify all 4 reader views end-to-end:
-  1. **al-Ghazālī** — *al-Munqidh min al-ḍalāl* (`ar` ↔ `en` Claud Field 1909)
-  2. **Proclus** — *Elements of Theology* (`grc` Creuzer ↔ `en` Taylor ↔ `ar` *Proclus Arabus*) & *Liber de causis* (`ar` ↔ `la` ↔ `en`)
-  3. **Alkinoos (Alcinous)** — *Didaskalikos* (`grc` First1K ↔ `en` VN)
-  4. **Maimonides** — *Guide for the Perplexed* (`jrb` ↔ `he` ↔ `en` Friedländer ↔ `fr` Munk) & *Eight Chapters* (`he` ↔ `en` ↔ `fr`)
-  5. **Thomas Aquinas** — *Summa Theologiae* Prima Pars (`la` ↔ `en` Dominican) & **Nicholas of Cusa** — *De docta ignorantia* (`la` ↔ `en`) & *De visione Dei* (`la` ↔ `en` ↔ `es`)
-  6. **Plotinus** — *Enneads* (`grc` ↔ `en` MacKenna ↔ `fr` Bouillet ↔ `de` Kiefer) & **Pseudo-Dionysius** — *De mystica theologia* & *De divinis nominibus* (`grc` ↔ `la` ↔ `en` ↔ `de`)
-  7. **Philo of Alexandria** — *De Opificio Mundi* & *De Vita Contemplativa* (`grc` ↔ `en` Yonge ↔ `de` BKV)
+- [ ] **PAIR-07 (P1) Pilot End-to-End 4-Level Alignments (Speculative Philosophy):**
+  - [x] **Wave 1 (Shipped 2027-01-01, HF commit `ad4f4fa1e563cb7cca25e9a8e4bcf65860063fb3`, index `alignments/index.json`, audit `audit/standoff-alignments-64047ff59dc3400b.json`, GH Actions run `53145443353`):** Built with `intfloat/multilingual-e5-small` + 320-concept terminology anchors, Dart-verified across all 4 reader views (`reverseLinked: true`), and read-back SHA-256 verified for **11 pairs** (**670** paragraph beads, **4,677** sentence rows, **37,005** word links / **27,300** sure):
+    1. `ghazali-munqidh-ar-en` (*al-Munqidh* `ar` ↔ Field `en`, `p=74, s=325, w=1508(576)`, `d5393b45…`)
+    2. `alcinous-didaskalikos-grc-en` (*Didaskalikos* `grc` ↔ `en`, `p=36, s=650, w=3914(2546)`, `9d345dbd…`)
+    3. `proclus-elementatio-physica-grc-en` (*Elementatio physica* `grc` ↔ `en`, `p=54, s=526, w=2664(2211)`, `b535919c…`)
+    4. `liber-de-causis-ar-la` (*Liber de causis* `ar` ↔ `la`, `p=8, s=8, w=68(61)`, `883d29a5…`)
+    5. `cusanus-de-docta-ignorantia-la-en` (*De docta ignorantia* `la` ↔ `en`, `p=55, s=1633, w=18348(15590)`, `f40fe116…`)
+    6. `dionysius-mystica-grc-en` (*De mystica theologia* `grc` ↔ `en`, `p=5, s=52, w=318(151)`, `c0d0a92b…`)
+    7. `dionysius-mystica-grc-la` (*De mystica theologia* `grc` ↔ `la`, `p=5, s=51, w=327(152)`, `619c3e9b…`)
+    8. `philo-de-opificio-mundi-grc-en` (*De Opificio Mundi* `grc` ↔ `en`, `p=172, s=541, w=4213(2396)`, `d59831c8…`)
+    9. `philo-de-opificio-mundi-grc-de` (*De Opificio Mundi* `grc` ↔ `de`, `p=90, s=457, w=2310(926)`, `72b40714…`)
+    10. `kant-monadologia-physica-la-de` (*Monadologia physica* `la` ↔ `de`, `p=95, s=232, w=1895(1225)`, `df097d5b…`)
+    11. `kant-meditationes-de-igne-la-de` (*Meditationes de igne* `la` ↔ `de`, `p=76, s=204, w=1790(1045)`, `d8d6448c…`)
+    - **Honest quality note (from live decoded inspection of `ghazali-munqidh-ar-en`):** philosophical word links (`العقل↔reason`, `العلم↔knowledge`, `الحق↔truth`, `حواسهم↔senses`) are clean, while raw E5 cosine anisotropy (`0.72–0.85` baseline) still allows 1-paragraph drift on paraphrastic Arabic↔English sections. Next precision upgrade for Wave 2: apply CSLS / z-score mean-centering to E5/LaBSE similarity matrices before DP.
+  - [ ] **Wave 2 (Remaining Open):** CSLS mean-centered E5/LaBSE upgrade + Maimonides *Guide for the Perplexed* (`jrb` ↔ `he` ↔ `en` Friedländer ↔ `fr` Munk) & *Eight Chapters* (`he` ↔ `en` ↔ `fr`), Aquinas *Summa Theologiae* Prima Pars (`la` ↔ `en`) & *Summa contra Gentiles* (`la` ↔ `en` Rickaby), Plotinus *Enneads* (`grc` ↔ `en` MacKenna ↔ `fr` Bouillet ↔ `de` Kiefer), Pseudo-Dionysius *De divinis nominibus* & *Hierarchies* (`grc` ↔ `la` ↔ `en` ↔ `de`), and remote auto-fetch of `alignments/index.json` packs from `cstr/crispfolio-sources` into the Reader & CLI.
 
 ### Translation Evidence & Reusable Alignments (`EVD-01`–`06`, `ARI-03`–`07`)
 
