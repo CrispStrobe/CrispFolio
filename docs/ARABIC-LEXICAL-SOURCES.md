@@ -193,3 +193,16 @@ Browser checks in Chromium used a local HTTP mirror of the reviewed bytes
 and the IndexedDB adapter. Both packs survived a fresh offline page load.
 Cancellation and removal each left zero records. Physical Android and iOS
 devices still need responsiveness and memory checks.
+
+## Independent AI-sense evaluation (1 January 2027)
+
+Audited the pinned upstream WN-LMF XML (`Salah-Sal/arabic-wordnet-v4@3d244b30a0e4a8807bc7509cac32342ad5a4e86d`, `output/awn4.xml.gz`, SHA-256 `bd24bee99026ecc773cf51f3dc58979d8424092a49dc80f90b938fb44d32a085`) with [`tool/audit_awn4_senses.py`](../tool/audit_awn4_senses.py); full structured receipt in [`docs/benchmarks/awn4-msa-sense-audit.json`](benchmarks/awn4-msa-sense-audit.json):
+
+- **Full-file counts:** **136,041** lexical entries, **184,238** senses, **120,630** synsets (**117,414** linked to Collaborative Interlingual Index IDs), **120,630** Arabic definitions, and **35,483** synthetic/translated examples.
+- **Unlabelled inline XML:** **0** individual `<Synset>` or `<Definition>` nodes carry inline AI/unreviewed attributes; the Gemini 3 Pro / Claude disclosure appears only in `<Lexicon dc:description>` and `NOTICE`. `packages/folio_import/lib/src/wordnet.dart` (`Wordnet.lexiconUnreviewed`) now propagates lexicon-level `dc:description` AI disclosures onto every imported definition (`[unreviewed]` / `definition_status: 'unreviewed'`).
+- **20-term classical & MSA probe findings (`20/20` terms present):**
+  - **English-morphology calques (`23` synsets corpus-wide):** e.g., `علم` (`awn4-06007902-n`, `i68332`) translates English *"-ology"* literally as `"كلمة غير رسمية (مستخلصة من الكلمات التي تنتهي بهذه اللاحقة) لأي فرع غير محدد من المعرفة"`.
+  - **Translated Western-culture example leakage (`5/20` probed terms):** e.g., `قانون` (*"درس القانون في جامعة ييل"*), `مكتبة` (*"تناولوا البراندي في المكتبة"*), `صلاة` (*"جثا الكاهن على ركبتيه في صلاة"*), `وجود` (radon gas), and `قياس` (computer analogy) — confirming why CrispFolio's compact pack deliberately withholds all **35,483** synthetic examples from the attested example field.
+  - **Unvocalized homograph conflation (`6/20` probed terms) & classical gaps:** e.g., `علم` conflates `عِلْم` ("knowledge") and `عَلَم` ("flag"); `عدل` conflates noun `عَدْل` and Form II verb `عَدَّلَ`; `نفس` puts MSA adjectival *"same"* ahead of classical `نَفْس` (*soul*); `قياس` omits classical Aristotelian syllogism / *uṣūl* juristic analogy.
+- **Decision:** Retained strictly as an **optional Tier A Modern Standard Arabic semantic index** (`arabic-wordnet-v4.1`), with AI definitions explicitly flagged unreviewed, all synthetic examples withheld from attested examples, complete upstream notices (`Salah Abdo 2026`, `OEWN 2024`, `Princeton WordNet 3.0/3.1`, and `NOTICE`) preserved, and strict edition boundaries maintained separate from classical dictionaries (`Lane`, `Lisān al-ʿArab`, `Qāmūs`) and `ChainBank` roots.
+

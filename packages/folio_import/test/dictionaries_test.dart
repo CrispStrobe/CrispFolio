@@ -419,4 +419,38 @@ void main() {
       expect(senses[1].data.containsKey('other_language'), isFalse);
     },
   );
+
+  test(
+    'wordnet propagates lexicon-level dc:description AI disclosure to unlabelled definitions',
+    () {
+      const awnHeaderAiXml = '''
+<LexicalResource xmlns:dc="https://globalwordnet.github.io/schemas/dc/">
+<Lexicon id="awn4" label="Arabic WordNet 4.1" language="arb" version="4.1"
+         license="https://creativecommons.org/licenses/by/4.0/"
+         dc:description="Arabic translation of Open English WordNet. Translations generated with AI assistance (Google Gemini 3 Pro Preview, Anthropic Claude)."
+         dc:rights="CC BY 4.0. Attribution required to Open English WordNet and Princeton WordNet.">
+  <LexicalEntry id="awn-e1">
+    <Lemma writtenForm="عقل" partOfSpeech="n"/>
+    <Sense id="awn-s1" synset="awn4-05619057-n"/>
+  </LexicalEntry>
+  <Synset id="awn4-05619057-n" ili="i66397">
+    <Definition>مقر ملكة العقل</Definition>
+  </Synset>
+</Lexicon>
+</LexicalResource>''';
+
+      final net = Wordnet(awnHeaderAiXml);
+      expect(net.lexiconUnreviewed, isTrue);
+      expect(net.dcRights, contains('Princeton WordNet'));
+
+      final pack = Pack.open(importWordnet(net, _info('ar')).pack.build());
+      final idx = pack.find('عقل').single;
+      expect(pack.passageText(idx), contains('مقر ملكة العقل [unreviewed]'));
+      final ann = pack.annotations.singleWhere(
+        (a) => a.type == 'wordnet' && pack.passageOf(a.start) == idx,
+      );
+      expect(ann.data['definition_status'], 'unreviewed');
+      expect(ann.data['rights'], contains('Princeton WordNet'));
+    },
+  );
 }
