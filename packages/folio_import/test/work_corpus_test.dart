@@ -793,6 +793,58 @@ void main() {
       expect(work('speculative-philosophy-a.averroes-poetics-la').author, 'Ibn Rushd');
     },
   );
+
+  test('PAIR-03 Wave 3A published witnesses pair across languages and volumes', () async {
+    final corpus = corpusOf(await corpusTexts(collections));
+    WorkGroup<CorpusText> work(String id) => corpus.authors
+        .expand((a) => a.works)
+        .singleWhere((w) => w.variants.any((t) => t.id == id), orElse: () => fail('No text $id'));
+
+    // Aquinas Summa contra Gentiles: Rickaby 1905 EN pairs with Latin Books I-IV
+    expect(
+      work('speculative-philosophy-a.aquinas-scg-rickaby-1905'),
+      same(work('vetera-novis.summa-contra-gentiles-liber-primus')),
+    );
+
+    // Eriugena Periphyseon: Noack 1870 DE pairs with Migne PL 122 Latin
+    expect(
+      work('speculative-philosophy-a.eriugena-periphyseon-noack-1870'),
+      same(work('migne-carolingian.eriugena-de-divisione-naturae')),
+    );
+
+    // Proclus Euclid Commentary: Vol. 2 (PG 79455) pairs with Vol. 1 (PG 74253)
+    expect(
+      work('speculative-philosophy-a.proclus-euclid-vol2-taylor'),
+      same(work('classical-history.pg74253')),
+    );
+
+    // Leibniz Monadology: trilingual fr (Bertrand & Piat) + de (PG 39441) + en (Latta 1898)
+    expect(
+      work('speculative-philosophy-b.leibniz-monadology-latta-en'),
+      same(work('french-thought.leibniz-monadologie')),
+    );
+    expect(
+      work('speculative-philosophy-a.leibniz-monadologie-piat-fr'),
+      same(work('speculative-philosophy-a.leibniz-monadologie-de')),
+    );
+
+    // Hegel multi-volume works group together cleanly
+    expect(
+      work('speculative-philosophy-a.hegel-wissenschaft-logik-1-de'),
+      same(work('speculative-philosophy-a.hegel-wissenschaft-logik-2-de')),
+    );
+    expect(
+      work('speculative-philosophy-a.hegel-history-philosophy-1-en'),
+      same(work('speculative-philosophy-a.hegel-history-philosophy-3-en')),
+    );
+
+    // al-Ghazali: Ayyuha l-walad pairs with Arabic Wikisource 2023; Mishkat present
+    expect(
+      work('speculative-philosophy-b.ghazali-ayyuha-al-walad-ar'),
+      same(work('arabic-wikisource.ghazali-walad')),
+    );
+    expect(work('speculative-philosophy-b.ghazali-mishkat-ar').author, 'Al-Ghazali');
+  });
 }
 
 /// What a text is, if its title in our sources is wrong.
