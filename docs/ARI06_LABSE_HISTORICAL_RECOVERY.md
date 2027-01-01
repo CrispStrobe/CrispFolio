@@ -1,5 +1,7 @@
 # ARI-06 — LaBSE-first historical full-excerpt recovery
 
+**Correction (2027-01-01):** the two 128-unit human CES slices chosen at 1/5 and 3/5 of the legal start range overlap in the short TransRead cuts. A foreign record ID therefore did **not** imply a foreign passage. An audit against the absolute original CES group coordinates found that all 177 additions labeled wrong in the human transfer receipt were actually compatible (156 foreign-only, 21 mixed). The four clipped unknowns remain unknown under the original protocol. Preserve the receipts and their original counts, but do not use their false-positive counts or the failed refinement gates as independent negative evidence. See [the corrected complete-cut protocol](ARI06_CES_PATH_CONSENSUS.md), which uses genuinely different works as decoys. The five historical verse-edition results used disjoint chapter ranges; this overlap correction concerns only the human slice experiment.
+
 The prior [window-expansion experiment](ARI06_WINDOW_EXPANSION.md) admitted only two correct additions on the displaced historical verse suite. Its exact E5/MiniLM/old outside-only receipt is replayed before further fitting. All existing decisions remain immutable, including existing wrong and unknown links. This is additive researcher-only evaluation, not a reader default, word alignment result, or reason to remove links.
 
 ## Method and frozen development

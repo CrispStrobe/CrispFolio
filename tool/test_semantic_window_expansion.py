@@ -80,6 +80,7 @@ class WindowExpansionTest(unittest.TestCase):
         p=Path(__file__).resolve().parents[1]/'docs'/'benchmarks'
         def read(name):
             b=(p/('window-expansion-'+name+'.json')).read_bytes();return json.loads(b),development_receipt_digest(b) if name=='development' else sha256(b).hexdigest()
+        self.assertLess((p/'window-expansion-development.json').stat().st_size,512*1024,'Compacted freeze must stay below data-file policy')
         first,_=read('first');d,ds=read('development');q,qs=read('ces-qualification');v,_=read('verse-qualification');f,fs=read('refined-development');rq,_=read('refined-verse');last,_=read('displaced-verse')
         self.assertIsNone(first['selected']['addition']);self.assertEqual(len(first['grid']['addition']),432)
         self.assertEqual(len(d['grid']['addition']),1024);self.assertEqual(d['report']['totals']['addCorrect'],137);self.assertTrue(d['report']['totals']['safe'])
