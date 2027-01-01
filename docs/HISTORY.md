@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Regenerated 13 structured-lexical packs with the corrected unified importers (HF `ca5e19cac20ccf3528ccda34fa47c89a042d78a1`).**
+  - Republished `strongs-greek`, `bdb-unabridged`, `gesenius-buhl-de`/`-en`, `gesenius-buhl-index-de`, `fuerst-1867-en`, `gesenius-tregelles-en`, `gesenius-hebrew-en`, `doederlein-synonymes`, `doederlein-synonymes-fr`, `horae-latinae`, `ingerslev-de` and `dehkhoda-fa-en` after the unified TEI/lexical fixes; catalogue size/hash/pins and source-audit receipts updated.
+
 - **Rebuilt OCR candidate packs with unified structured lexical records (HF `4a7585ad42452204f2f6668f675c083b25b489ab`).**
   - Regenerated and published five OCR packs through the corrected unified TEI/structured lexical pipeline: `sen-fa-en` (1,902,020 bytes, SHA-256 `fafc3a34…`), `smith-hall-en-la` (7,695,557 bytes, `76503e0d…`), `wahrmund-ar-de` (11,717,519 bytes, `b47853b7…`), `redhouse-ota-en` (26,350,440 bytes, `9c96cf08…`) and `forcellini-1828` (44,637,142 bytes, `2537681f…`).
   - Updated catalogue pins/sizes/`madeSha256` values and `tool/lexicon_sources_audit.json`; verified index read-back against the published hashes.
