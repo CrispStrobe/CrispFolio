@@ -2250,6 +2250,9 @@ const german = {
   "Export vocabulary TSV (Anki)": "Wortschatz als TSV (Anki) exportieren",
   "Enroll matching TSV vocabulary": "Passende TSV-Vokabeln aufnehmen",
   "Copy progress summary": "Fortschrittsübersicht kopieren",
+  "Device": "Gerät",
+  "Download and play": "Laden und abspielen",
+  "All speech synthesis models": "Alle Sprachsynthesemodelle",
   "Device pronunciation": "Geräteaussprache",
   "No matching offline device voice is available.":
       "Keine passende Offline-Gerätestimme verfügbar.",

@@ -18,6 +18,10 @@ on:
     - cron: '0 */8 * * *'
   workflow_dispatch:
     inputs:
+      check_speech:
+        description: 'Check the speech catalog and run Arabic synthesis before publishing'
+        type: boolean
+        default: false
       force:
         description: 'Force rebuild and deploy even if no changes are detected'
         type: boolean
@@ -119,6 +123,18 @@ jobs:
         run: |
           dart pub get
           (cd app && flutter pub get)
+
+      - name: Test reader speech and Arabic WASM playback
+        if: steps.check.outputs.need_build == 'true' && inputs.check_speech
+        run: |
+          uptime
+          free -h
+          nice -n 19 node --test tool/test_read_aloud.mjs
+          nice -n 19 node tool/check_pokka_worker.mjs
+          cd app
+          nice -n 19 flutter test -j 1 --no-pub -r expanded \
+            test/{speech_assets,read_aloud,asset_store,words}_test.dart \
+            --name '^(?!the packages still say)'
 
       - name: Configure git
         if: steps.check.outputs.need_build == 'true'

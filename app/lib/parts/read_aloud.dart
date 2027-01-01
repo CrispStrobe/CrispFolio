@@ -25,6 +25,7 @@ class _ReadAloudState extends State<ReadAloud> {
   int ticket = 0;
   List<(String, String)> voices = [];
   bool loading = true;
+  Map<String, int> downloads = {};
   (Pack, int) get selected => widget.columns[column];
   String get language => selected.$1.info.language.split('-').first.toLowerCase();
 
@@ -37,14 +38,16 @@ class _ReadAloudState extends State<ReadAloud> {
   Future<void> load() async {
     final current = ++ticket;
     final options = await localLearningVoices(language);
+    final sizes = <String, int>{};
     final neural = <(String, String)>[];
     if (kIsWeb && !storeBuild) {
       try {
         final assets = await SpeechAssets.load();
         final installed = await installedAssets().catchError((_) => <String>{});
-        final choices = assets.voices.values.where((v) => v.language == language).toList();
+        final choices = assets.voices.values.where((v) => v.supports(language)).toList();
         choices.sort((a, b) => a.missing(installed).compareTo(b.missing(installed)));
         for (final v in choices) {
+          if (v.missing(installed) > 0) sizes[v.key] = v.missing(installed);
           neural.add((v.key, v.label(installed)));
         }
       } catch (_) {
@@ -53,7 +56,11 @@ class _ReadAloudState extends State<ReadAloud> {
     }
     if (!mounted || current != ticket) return;
     setState(() {
-      voices = [...options, ...neural];
+      downloads = sizes;
+      voices = [
+        for (final (id, name) in options) (id, '${tr('Device')} · $name'),
+        ...neural,
+      ];
       if (!voices.any((v) => v.$1 == voice)) voice = voices.firstOrNull?.$1;
       loading = false;
     });
@@ -97,6 +104,7 @@ class _ReadAloudState extends State<ReadAloud> {
     if (mounted && current == ticket) {
       setState(() {
         running = false;
+        if (ok) downloads.remove(voice);
         status = ok ? '' : tr('Playback failed');
       });
     }
@@ -204,7 +212,13 @@ class _ReadAloudState extends State<ReadAloud> {
               ? null
               : play,
           icon: Icon(running ? Icons.stop : Icons.play_arrow),
-          label: Text(running ? tr('Stop') : tr('Read aloud')),
+          label: Text(
+            running
+                ? tr('Stop')
+                : downloads.containsKey(voice)
+                ? '${tr('Download and play')} · ${assetSize(downloads[voice]!)}'
+                : tr('Read aloud'),
+          ),
         ),
       ],
     );

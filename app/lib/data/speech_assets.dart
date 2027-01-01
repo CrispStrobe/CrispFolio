@@ -53,16 +53,19 @@ class SpeechAsset {
 }
 
 class ReaderVoice {
-  ReaderVoice(this.language, this.name, this.voice, this.files);
-  final String language, name;
+  ReaderVoice(this.languages, this.name, this.voice, this.files);
+  final Set<String> languages;
+  final String name;
+  bool supports(String tag) => languages.contains(assetLanguage(tag));
+  String get title => voice.backend == 'pokka-tts' ? name : 'Kokoro · $name';
   final SpeechAsset voice;
   final List<SpeechAsset> files;
   int missing(Set<String> installed) =>
       files.where((f) => !installed.contains(f.url)).fold<int>(0, (n, f) => n + f.bytes);
-  String get key => 'folio:kokoro:${voice.file}';
+  String get key => 'folio:${voice.backend}:${voice.file}';
   String label(Set<String> installed) {
     final remaining = missing(installed);
-    return 'CrispASR · Kokoro · $name · ${remaining == 0 ? tr('Installed') : assetSize(remaining)}';
+    return 'CrispASR · $title · ${remaining == 0 ? tr('Installed') : assetSize(remaining)}';
   }
 }
 
@@ -102,7 +105,14 @@ class SpeechAssets {
       if (!names.every(byFile.containsKey)) continue;
       final files = [for (final file in names) byFile[file]!];
       final voice = files.last;
-      result[voice.url] = ReaderVoice(language, name, voice, files);
+      result[voice.url] = ReaderVoice({language}, name, voice, files);
+    }
+    for (final model in byFile.values) {
+      if (model.backend != 'pokka-tts' || model.kind != 'tts') continue;
+      final match = RegExp(r'^pokka(-mini)?-(q4_k|q8_0|f16)\.gguf$').firstMatch(model.file);
+      if (match == null) continue;
+      final family = match[1] == null ? 'Pokka' : 'Pokka Mini';
+      result[model.url] = ReaderVoice(model.languages, '$family · ${match[2]!.toUpperCase()}', model, [model]);
     }
     return result;
   }
@@ -125,7 +135,8 @@ class SpeechAssets {
       if (language != null && !item.languages.contains(assetLanguage(language))) return false;
       if (task != null && task != item.kind) return false;
       if (gguf && !item.gguf || playable && !voices.containsKey(item.url)) return false;
-      if (installed != null && !installed.contains(item.url)) return false;
+      if (installed != null && (!installed.contains(item.url) ||
+          (playable && voices[item.url]!.missing(installed) != 0))) return false;
       return terms.isEmpty || item.matches(terms);
     }).toList()..sort((a, b) {
       final rankA = voices.containsKey(a.url)
