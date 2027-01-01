@@ -4,7 +4,6 @@ import 'dart:typed_data';
 
 import 'package:crypto/crypto.dart';
 import 'package:folio_core/folio_core.dart';
-
 import 'package:folio_import/latin_reading.dart';
 
 Future<void> main(List<String> args) async {
@@ -51,16 +50,50 @@ void compare(Pack pack) {
     counts.update(kind, (v) => v + 1, ifAbsent: () => 1);
     if (kind != 'space' && kind != 'block') joined.add(ref);
   }
+  // Replay every recorded decision and check the complete text of each block.
+  var block = -1;
+  var current = '';
+  for (final (i, a) in links.indexed) {
+    final kind = a.data['boundary'];
+    if (kind == 'block') {
+      if (block >= 0 && current != reading.passageText(block)) throw StateError('Block $block');
+      current = '';
+      block++;
+    } else if (kind == 'space') {
+      current += ' ';
+    } else if (a.data['removed'] case final mark?) {
+      if (!current.endsWith(mark)) throw StateError('Missing $mark');
+      current = current.substring(0, current.length - 1);
+    }
+    if (current.length.toString() != a.data['offset']) throw StateError('Bad offset $i');
+    current += lines[i].trim();
+  }
+  if (block + 1 != reading.passageCount || current != reading.passageText(block)) {
+    throw StateError('Last block');
+  }
   final signs = lines.where((s) => RegExp(r'[¬⸗‐\u00ad-]$').hasMatch(s.trim())).length;
   final id = pack.info.id;
   print('RESULT $id ${lines.length} -> ${reading.passageCount} tokens=${pack.tokenCount} -> ${reading.tokenCount} signs=$signs $counts');
+  final evidence = LatinEvidence(lines);
+  var negatives = 0, merged = 0;
+  for (final line in lines) {
+    final parts = line.split(' ');
+    for (var j = 1; j < parts.length - 2; j++) {
+      negatives++;
+      if (evidence.decide(parts[j], parts[j+1]) == LatinBoundary.inferred) merged++;
+    }
+  }
+  print('CONTROL interior spaces merged=$merged/$negatives');
   final scan = {'bamberg':214, 'munich':216, 'regensburg':218, 'paris':222}[id.split('-').last]!;
   final page = [for (var i = 0; i < lines.length; i++) if (RegExp('^$scan[a-z]*[.]').hasMatch(pack.refs[i])) i];
-  print('PAGE $scan ${page.length} ${page.map((i) => lines[i].trim().split(' ').first).join(' ')}');
-  if (page.length == 48) {
+  // Regensburg starts at body line 2. Paris has 26 extra detections before the body.
+  final skip = scan == 222 ? 26 : 0;
+  final missing = scan == 218 ? 1 : 0;
+  if (page.length != 48 + skip - missing) throw StateError('Check alignment $scan');
+  {
     // One-based body lines whose final word continues on the next line.
     const expected = {3,7,8,10,11,12,13,14,15,16,17,21,22,23,25,26,28,30,31,32,34,35,41,43,44,45,46,47};
-    final predicted = {for (var j = 1; j < page.length; j++) if (joined.contains(pack.refs[page[j]])) j};
+    final predicted = {for (var j = 1; j < page.length; j++) if (j > skip && joined.contains(pack.refs[page[j]])) j - skip + missing};
     print('CHECK $scan TP=${predicted.intersection(expected).length} FP=${predicted.difference(expected)} missed=${expected.difference(predicted)}');
   }
 }
