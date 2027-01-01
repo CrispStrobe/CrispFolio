@@ -37,9 +37,9 @@ void main() {
     'reordered terms are only a candidate',
     () => expect(q.match(b, 1)?.kind, EchoKind.paraphrase),
   );
-  test('a bag of words in reverse order is insufficient', () {
+  test('reversed words share concepts but do not establish paraphrase', () {
     final reversed = _pack('reverse', 'en', [('1', words.split(' ').reversed.join(' '))]);
-    expect(q.match(reversed, 0), isNull);
+    expect(q.match(reversed, 0)?.kind, EchoKind.theme);
   });
   test('unrelated and same passage excluded', () {
     expect(q.match(a, 0), isNull);
