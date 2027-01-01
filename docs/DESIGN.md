@@ -1481,3 +1481,36 @@ them in German. What the packages say (errors, names of formats and models, gram
 English there, for the command line and for other programs; `trMessage` and `trGrammar` look it
 up in `words/german_messages.dart` when the app shows it. A test fails if a text has no German,
 or if a translation belongs to a text that no longer exists.
+
+### Catalogue selection snapshot baseline (2027-01-01)
+
+`dart --old_gen_heap_size=256 tool/benchmark_catalogue_selection.dart`
+uses 34,303 collection offers in 126 checked-in generated modules, not the
+release-only index. Run again with `--eager` for the control. The old-generation
+heap limit is 256 MiB, **not** a total process memory limit.
+
+| VM measurement | Lazy metadata | Eager metadata |
+|---|---:|---:|
+| Load fallback modules and offer descriptors | 332 ms | 676 ms |
+| Cold full snapshot | 26.7 ms | 18.4 ms |
+| Warm p95 (all six selections) | 21.2 ms | 14.7 ms |
+| Create full saved scope with metadata revision pins | 447 ms | 66 ms |
+| Setup RSS (includes VM/JIT/source) | 766 MiB | 773 MiB |
+| Peak process RSS | 796 MiB | 793 MiB |
+
+The snapshot deduplicated doubled work membership without changing the
+34,303 edition count. Arabic 2,237; Hebrew 4,137; Greek 8,474; Latin 7,355.
+Lazy loading moves revision/metadata construction to the explicit action rather
+than every filter interaction; it is not proof of reduced total device memory.
+Both VM modes were under the 50 ms warm search target for this selection-only
+microbenchmark, which excludes rendering, full corpus grouping and live dataset
+download. Actual low-memory phones/browser tabs remain to be tested.
+
+Reproduce on a 2–3 GB Android phone and low-memory iPhone/tablet: cold launch
+with pinned current index, record compressed asset/revision, first author and
+keyword query, repeated language/date/facet changes, scroll grouped and flat
+views (including broad results), then export TSV/JSONL/XLSX and save a scope.
+Record p50/p95 input-to-render, platform process memory and any OS eviction/
+reload; verify counts and IDs after reopening the files/scope. Repeat offline
+with a missing source index (scope save disabled, partial export labelled).
+Do not claim device performance until these checks run.

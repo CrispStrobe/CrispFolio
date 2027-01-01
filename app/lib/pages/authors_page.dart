@@ -465,6 +465,47 @@ class _ReceptionLinksSection extends StatelessWidget {
     ReceptionReviewStatus.candidate => tr('Candidate'),
   };
 
+  Future<void> _openRelated(BuildContext context, WorkRelationNode node) async {
+    final shelf = ShelfScope.of(context);
+    try {
+      final corpus = await corpusFor(shelf);
+      if (!context.mounted) return;
+      final target = node.relatedWork;
+      if (target == null) return;
+      // Match the exact reviewed author AND work; never navigate to a
+      // similarly named work or silently substitute an installed translation.
+      final matches = [
+        for (final author in corpus.authors)
+          if (lookupScholarlyAuthor(author.author)?.id == target.authorId)
+            for (final work in author.works)
+              if (lookupScholarlyWork(work.title, author: author.author)?.id == target.id) work,
+      ];
+      if (matches.isEmpty) {
+        shelf.notices.say(tr('No catalogue edition of this related work was found.'));
+        return;
+      }
+      final work = matches.length == 1
+          ? matches.single
+          : await showDialog<CorpusWork>(
+              context: context,
+              builder: (context) => SimpleDialog(
+                title: Text(node.relatedTitle),
+                children: [
+                  for (final match in matches)
+                    SimpleDialogOption(
+                      onPressed: () => Navigator.pop(context, match),
+                      child: Text('${match.shownTitle} · ${match.variants.length}'),
+                    ),
+                ],
+              ),
+            );
+      if (!context.mounted || work == null) return;
+      await Navigator.of(context).push(MaterialPageRoute<void>(builder: (_) => WorkPage(work)));
+    } catch (e) {
+      if (context.mounted) shelf.notices.say(explain(e));
+    }
+  }
+
   Widget _nodeTile(BuildContext context, WorkRelationNode node, {required bool showDivider}) {
     final scheme = Theme.of(context).colorScheme;
     final textTheme = Theme.of(context).textTheme;
@@ -519,12 +560,28 @@ class _ReceptionLinksSection extends StatelessWidget {
         if (link.sourceWorkId != link.targetWorkId)
           Padding(
             padding: const EdgeInsets.only(top: 3),
-            child: Text(
-              node.direction == WorkLinkDirection.baseWork
-                  ? '← ${node.relatedTitle}'
-                  : '→ ${node.relatedTitle}',
-              style: textTheme.bodyMedium,
-            ),
+            child: node.relatedWork == null || ShelfScope.maybeOf(context) == null
+                ? Text(
+                    node.direction == WorkLinkDirection.baseWork
+                        ? '← ${node.relatedTitle}'
+                        : '→ ${node.relatedTitle}',
+                    style: textTheme.bodyMedium,
+                  )
+                : Tooltip(
+                    message: tr('Open related work'),
+                    child: TextButton.icon(
+                      key: ValueKey('related-work-${node.relatedWorkId}'),
+                      onPressed: () => _openRelated(context, node),
+                      icon: Icon(
+                        node.direction == WorkLinkDirection.baseWork
+                            ? Icons.arrow_back
+                            : Icons.arrow_forward,
+                        size: 16,
+                      ),
+                      label: Text(node.relatedTitle),
+                      style: TextButton.styleFrom(alignment: AlignmentDirectional.centerStart),
+                    ),
+                  ),
           ),
         if (link.evidence.isNotEmpty)
           Padding(

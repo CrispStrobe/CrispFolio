@@ -122,7 +122,7 @@ void main() {
       await tester.enterText(find.byType(TextField), 'plato ion burnet perseus');
       await tester.pump(const Duration(milliseconds: 300));
       await tester.pumpAndSettle();
-      expect(find.text('1 work'), findsOneWidget);
+      expect(find.text('1 edition'), findsOneWidget);
       expect(find.textContaining('Perseus: Greek · CC BY-SA 4.0'), findsOneWidget);
 
       await tester.tap(find.byTooltip('Download Ion'));
@@ -134,6 +134,77 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('filtered edition count and saved scope use the same edition', (tester) async {
+    final shelf = await shelfWith([]);
+    await show(tester, shelf, desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    await tester.enterText(find.byType(TextField), 'plato ion burnet perseus');
+    await tester.pump(const Duration(milliseconds: 300));
+    await tester.pumpAndSettle();
+    expect(find.text('1 edition'), findsOneWidget);
+    final id = tester.widget<OfferTile>(find.byType(OfferTile)).entry.info().id;
+    await tester.tap(find.byKey(const ValueKey('save-catalogue-scope')));
+    await tester.pumpAndSettle();
+    expect(find.text('Matching editions: 1'), findsOneWidget);
+    expect(find.text('1 edition needs downloading before searching.'), findsOneWidget);
+    await tester.tap(find.text('Save'));
+    await tester.pumpAndSettle();
+    expect(shelf.searchScopes.scopes.single.editionIds, [id]);
+    expect(shelf.searchScopes.scopes.single.resolve(shelf.packs).missingIds, [id]);
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('reviewed author aliases give identical offers across scripts', (tester) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Find a work in the collections'));
+    await tester.pumpAndSettle();
+    Future<(String, List<String>)> results(String query) async {
+      await tester.enterText(find.byType(TextField), query);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      final count = tester.widget<Text>(find.textContaining(RegExp(r'^\d+ editions?$'))).data!;
+      final ids = tester
+          .widgetList<OfferTile>(find.byType(OfferTile))
+          .map((tile) => tile.entry.info().id)
+          .toList();
+      expect(ids, isNotEmpty);
+      return (count, ids);
+    }
+
+    for (final aliases in [
+      ['Alfarabi', 'al-Fārābī', 'Alpharabius', 'الفارابي', 'אלפאראבי'],
+      ['Ibn Rusd', 'Ibn Rushd', 'Averroes', 'ابن رشد', 'אבן רשד'],
+    ]) {
+      final expected = await results(aliases.first);
+      for (final alias in aliases.skip(1)) {
+        final actual = await results(alias);
+        expect(actual.$1, expected.$1, reason: alias);
+        expect(actual.$2, orderedEquals(expected.$2), reason: alias);
+      }
+    }
+    expect(tester.takeException(), isNull);
+  });
+
+  testWidgets('exact reviewed author queries keep grouped browsing on the same identity', (
+    tester,
+  ) async {
+    await show(tester, await shelfWith([]), desktop);
+    await tester.tap(find.text('Browse by author and work'));
+    await tester.pumpAndSettle();
+    for (final alias in ['Alfarabi', 'al-Fārābī', 'الفارابي', 'אלפאראבי']) {
+      await tester.enterText(find.byType(TextField), alias);
+      await tester.pump(const Duration(milliseconds: 300));
+      await tester.pumpAndSettle();
+      expect(find.textContaining('Matching editions:'), findsOneWidget);
+      expect(find.byKey(const ValueKey('save-catalogue-scope')), findsOneWidget);
+      expect(find.text('1 author'), findsOneWidget, reason: alias);
+      expect(find.byType(AuthorTile), findsOneWidget, reason: alias);
+      expect(find.byType(WorkTile), findsNothing, reason: alias);
+    }
+    expect(tester.takeException(), isNull);
+  });
 
   testWidgets('a collection lists its works', (tester) async {
     await show(tester, await shelfWith([]), desktop);
@@ -234,6 +305,7 @@ void main() {
     await tester.tap(find.text('Apply date filters'));
     await tester.pumpAndSettle();
     expect(find.text('Historical dates · Death year'), findsOneWidget);
+    expect(find.text('Death year · 400 BCE – 300 BCE'), findsOneWidget);
     expect(find.byType(OfferTile), findsWidgets);
     expect(find.text('Export (TSV)'), findsOneWidget);
     expect(find.text('More formats'), findsOneWidget);

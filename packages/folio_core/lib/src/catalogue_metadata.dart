@@ -1,8 +1,10 @@
 import 'dart:convert';
 import 'dart:typed_data';
 
+import 'licence.dart';
 import 'pack.dart';
 import 'scholarly_identity.dart';
+import 'search_scopes.dart';
 
 /// One visible catalogue offer, without downloading or inspecting the text.
 class CatalogueMetadataRow {
@@ -12,6 +14,91 @@ class CatalogueMetadataRow {
 
   /// Null denotes a standalone catalogue offer, rather than a collection.
   final String? collectionId;
+}
+
+/// Lightweight identity/rights of an offer. The immutable metadata is fetched
+/// only for export or saving revision pins, not for rendering a result count.
+class CatalogueSelectionOffer {
+  const CatalogueSelectionOffer(this.editionId, this.licence, this.metadata);
+
+  final String editionId;
+  final Licence licence;
+  final CatalogueMetadataRow Function() metadata;
+}
+
+/// A frozen, rights-filtered selection of downloadable edition IDs. The first
+/// eligible offer supplies its provenance when the same edition occurs in
+/// several collection/work groups.
+class CatalogueSelectionSnapshot {
+  CatalogueSelectionSnapshot(
+    Iterable<CatalogueMetadataRow> rows, {
+    required bool forStore,
+    required bool partial,
+  }) : this.fromOffers(
+         rows.map((row) => CatalogueSelectionOffer(row.info.id, row.info.licence, () => row)),
+         forStore: forStore,
+         partial: partial,
+       );
+
+  CatalogueSelectionSnapshot.fromOffers(
+    Iterable<CatalogueSelectionOffer> offers, {
+    required this.forStore,
+    required this.partial,
+  }) : _offers = List.unmodifiable(_uniqueOffers(offers, forStore));
+
+  final bool forStore;
+  final bool partial;
+  final List<CatalogueSelectionOffer> _offers;
+
+  static Iterable<CatalogueSelectionOffer> _uniqueOffers(
+    Iterable<CatalogueSelectionOffer> offers,
+    bool forStore,
+  ) sync* {
+    final seen = <String>{};
+    final allowed = <String, bool>{};
+    for (final offer in offers) {
+      if (allowed.putIfAbsent(
+            offer.licence.id,
+            () => offer.licence.availableInCorpus(forStore: forStore),
+          ) &&
+          seen.add(offer.editionId)) {
+        yield offer;
+      }
+    }
+  }
+
+  int get editionCount => _offers.length;
+
+  late final List<String> editionIds = List.unmodifiable(_offers.map((offer) => offer.editionId));
+
+  /// Fail closed if delayed metadata differs from the already counted offer.
+  late final List<CatalogueMetadataRow> rows = List.unmodifiable([
+    for (final offer in _offers) _verifiedMetadata(offer),
+  ]);
+
+  CatalogueMetadataRow _verifiedMetadata(CatalogueSelectionOffer offer) {
+    final row = offer.metadata();
+    if (row.info.id != offer.editionId ||
+        row.info.licence.id != offer.licence.id ||
+        !row.info.licence.availableInCorpus(forStore: forStore)) {
+      throw StateError('Catalogue offer metadata changed: ${offer.editionId}');
+    }
+    return row;
+  }
+
+  /// Explicit IDs include offered but uninstalled editions; resolution reports
+  /// these as missing until installed. Never silently persist a partial index.
+  SearchScope toSearchScope(String name) {
+    if (partial || editionCount == 0 || name.trim().isEmpty) {
+      throw StateError('A complete nonempty named catalogue selection is required');
+    }
+    return SearchScope(
+      id: '',
+      name: name,
+      editionIds: editionIds,
+      pinnedRevisions: SearchScope.snapshotRevisions(editionIds, rows.map((r) => r.info)),
+    );
+  }
 }
 
 /// Stable column names for a spreadsheet or downstream research script.

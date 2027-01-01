@@ -1,5 +1,21 @@
 /// The app's own words in German, by the English ones that stand in the code.
 const german = {
+  "1 edition needs downloading before searching.":
+      "1 Ausgabe muss vor der Suche heruntergeladen werden.",
+  "Science": "Wissenschaft",
+  "Medicine": "Medizin",
+  "History": "Geschichte",
+  "Matching editions: {0}": "Passende Ausgaben: {0}",
+  "{0} editions need downloading before searching.":
+      "{0} Ausgaben müssen vor der Suche heruntergeladen werden.",
+  "Saved scope: {0}": "Suchbereich gespeichert: {0}",
+  "1 edition": "1 Ausgabe",
+  "{0} editions": "{0} Ausgaben",
+  "From {0}": "Ab {0}",
+  "Through {0}": "Bis {0}",
+  "Open related work": "Verwandtes Werk öffnen",
+  "No catalogue edition of this related work was found.":
+      "Keine Katalogausgabe dieses verwandten Werks gefunden.",
   "Pages": "Seiten",
   'Attach annotation layer (.folio-layer)': 'Annotationsebene hinzufügen (.folio-layer)',
   'Detach {0}?': '{0} lösen?',

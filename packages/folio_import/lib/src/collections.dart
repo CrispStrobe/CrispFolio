@@ -703,6 +703,14 @@ ScholarlyAuthorRecord? _searchAuthority(String name) => isAmbiguousShortAuthorNa
 ScholarlyAuthorRecord? _sourceAuthority(String name) =>
     _sourceAuthorities.putIfAbsent(name, () => _searchAuthority(name));
 
+/// Resolve only a reviewed, unambiguous exact author query. Shared with
+/// standalone catalogue offers and grouped author/work browsing.
+ScholarlyAuthorRecord? catalogueSearchAuthority(String query) => _searchAuthority(query);
+
+/// Match the credited author, never title text, translator or disputed names.
+bool matchesCatalogueAuthority(String name, ScholarlyAuthorRecord authority) =>
+    _sourceAuthority(name)?.id == authority.id;
+
 String _authorSearchText(String name) => _searchAuthors.putIfAbsent(name, () {
   final authority = _sourceAuthority(name);
   return plainName(
@@ -746,26 +754,32 @@ String _workSearchText(Work w) {
   return ' ${fields.where((s) => s.isNotEmpty).join(' ')}';
 }
 
-/// A page-local inverted prefix index. Build it once per immutable source
-/// snapshot; query via sorted vocabulary and intersect postings, preserving
-/// edition order. No normalization or translator extraction on later queries.
+/// A page-local inverted prefix index. The small authority postings are
+/// available immediately. Build the much larger keyword index only for the
+/// first non-author query; exact author searches need no title normalization
+/// or translator extraction. Preserve source order and subsequent warm speed.
 class WorkSearchIndex {
   WorkSearchIndex(Iterable<Work> works) : _works = List<Work>.unmodifiable(works) {
     for (final (i, work) in _works.indexed) {
       if (_sourceAuthority(work.author ?? '') case final authority?) {
         (_authorPostings[authority.id] ??= []).add(i);
       }
-      for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {
-        (_postings[word] ??= []).add(i);
-      }
     }
-    _vocabulary = _postings.keys.toList()..sort();
   }
 
   final List<Work> _works;
   final _postings = <String, List<int>>{};
   final _authorPostings = <String, List<int>>{};
-  late final List<String> _vocabulary;
+  late final List<String> _vocabulary = _buildKeywordIndex();
+
+  List<String> _buildKeywordIndex() {
+    for (final (i, work) in _works.indexed) {
+      for (final word in work.searchText.split(' ').where((s) => s.isNotEmpty).toSet()) {
+        (_postings[word] ??= []).add(i);
+      }
+    }
+    return _postings.keys.toList()..sort();
+  }
 
   Iterable<Work> search(String query) {
     final id = query.trim().toLowerCase();

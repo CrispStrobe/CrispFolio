@@ -108,7 +108,7 @@ class CollectionsPage extends StatefulWidget {
 }
 
 typedef _Listed = List<(Collection, List<Work>)>;
-typedef _MetadataOffer = (CatalogueEntry, String?, String?, String?, String?);
+typedef _MetadataOffer = (CatalogueEntry, String?, String?, String?, String?, String, Licence);
 
 class _CollectionsPageState extends State<CollectionsPage> {
   late Future<SourceIndexes> _all;
@@ -297,6 +297,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
   static bool _matchesQueryInfo(PackInfo info, String query) {
     final q = query.trim();
     if (q.isEmpty) return true;
+    if (catalogueSearchAuthority(q) case final authority?) {
+      return matchesCatalogueAuthority(info.author ?? '', authority);
+    }
     final sign = RegExp(r'[^\p{L}\p{N}]+', unicode: true);
     String plain(String s) => ' ${fold(s, 'la').replaceAll(sign, ' ')}';
     final words = [
@@ -671,6 +674,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
       children: [
         if (incomplete) warning,
         filterBar,
+        if (_dates.active)
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 2),
+            child: Text(_dates.summary, style: Theme.of(context).textTheme.bodySmall),
+          ),
         Expanded(child: _list(context, indexes, catEntries)),
       ],
     );
@@ -703,8 +711,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
       return query.every((w) => hay.contains(' $w'));
     }
 
-    // Editions and ids are known to the lists only.
-    final ids = query.isEmpty
+    final authority = catalogueSearchAuthority(_query);
+    // Editions and ids are known to the lists only. An exact reviewed author
+    // query is an identity lookup, so title/translator substring hits do not apply.
+    final ids = query.isEmpty || authority != null
         ? const <String>{}
         : {
             for (final e in catEntries)
@@ -724,6 +734,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final parts = <CorpusText>[];
     for (final a in corpus.authors) {
       final name = shownAuthor(a.author);
+      if (authority != null && !matchesCatalogueAuthority(a.author, authority)) continue;
       if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
       // The work itself stays whole: its other languages are what readers want next.
       final fitting = filtered
@@ -742,6 +753,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
       if (_group == _CatalogueGroup.work) {
         for (final w in fitting.works) {
           if (query.isEmpty ||
+              authority != null ||
               names('$known ${w.title} ${w.shownTitle}') ||
               w.translators.any(names) ||
               w.variants.any(
@@ -756,9 +768,9 @@ class _CollectionsPageState extends State<CollectionsPage> {
         }
         continue;
       }
-      final itself = query.isEmpty || a.author.isNotEmpty && names(known);
+      final itself = query.isEmpty || authority != null || a.author.isNotEmpty && names(known);
       if (itself) authors.add(fitting);
-      if (query.isEmpty) continue;
+      if (query.isEmpty || authority != null) continue;
       for (final w in fitting.works) {
         if (itself
             ? names(w.shownTitle)
@@ -850,6 +862,20 @@ class _CollectionsPageState extends State<CollectionsPage> {
         ),
       );
     }
+    final selection = CatalogueSelectionSnapshot.fromOffers(
+      [
+        for (final work in [...authors.expand((a) => a.works), ...works])
+          for (final t in work.variants)
+            if (!t.isScan && (!filtered || _passes(t)))
+              CatalogueSelectionOffer(
+                t.id,
+                t.licence,
+                () => CatalogueMetadataRow(t.info, collectionId: t.collection?.id),
+              ),
+      ],
+      forStore: _restricted != false,
+      partial: indexes.missing.isNotEmpty,
+    );
     final words = FolioWords.of(context);
     return ListView.builder(
       padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -858,12 +884,19 @@ class _CollectionsPageState extends State<CollectionsPage> {
         if (i == 0) {
           return Padding(
             padding: const EdgeInsets.only(bottom: 4),
-            child: Text(
-              [
-                if (authors.isNotEmpty) words.plural(authors.length, '1 author', '{0} authors'),
-                if (works.isNotEmpty) words.plural(works.length, '1 work', '{0} works'),
-              ].join(' · '),
-              style: Theme.of(context).textTheme.bodySmall,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  [
+                    if (authors.isNotEmpty) words.plural(authors.length, '1 author', '{0} authors'),
+                    if (works.isNotEmpty) words.plural(works.length, '1 work', '{0} works'),
+                    tr('Matching editions: {0}', [grouped(selection.editionCount)]),
+                  ].join(' · '),
+                  style: Theme.of(context).textTheme.bodySmall,
+                ),
+                _metadataExportButton(selection),
+              ],
             ),
           );
         }
@@ -879,9 +912,10 @@ class _CollectionsPageState extends State<CollectionsPage> {
     );
   }
 
-  Widget _metadataExportButton(List<_MetadataOffer> found, {required bool partial}) => Builder(
+  Widget _metadataExportButton(CatalogueSelectionSnapshot selection) => Builder(
     builder: (context) {
-      final disabled = found.isEmpty || _exportingMetadata;
+      final disabled = selection.editionCount == 0 || _exportingMetadata;
+      final partial = selection.partial;
       return Wrap(
         spacing: 4,
         crossAxisAlignment: WrapCrossAlignment.center,
@@ -889,19 +923,15 @@ class _CollectionsPageState extends State<CollectionsPage> {
           TextButton.icon(
             onPressed: disabled
                 ? null
-                : () => _saveMetadata(
-                    context,
-                    found,
-                    format: _MetadataExportFormat.editionsTsv,
-                    partial: partial,
-                  ),
+                : () =>
+                      _saveMetadata(context, selection, format: _MetadataExportFormat.editionsTsv),
             icon: const Icon(Icons.download),
             label: Text('${tr('Export')} (TSV)'),
           ),
           PopupMenuButton<_MetadataExportFormat>(
             enabled: !disabled,
             tooltip: tr('More export formats'),
-            onSelected: (format) => _saveMetadata(context, found, format: format, partial: partial),
+            onSelected: (format) => _saveMetadata(context, selection, format: format),
             itemBuilder: (_) => [
               PopupMenuItem(
                 value: _MetadataExportFormat.workbookXlsx,
@@ -944,6 +974,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
               ),
             ),
           ),
+          TextButton.icon(
+            key: const ValueKey('save-catalogue-scope'),
+            onPressed: disabled || partial ? null : () => _saveScope(selection),
+            icon: const Icon(Icons.saved_search, size: 18),
+            label: Text(tr('Save scope')),
+          ),
           if (partial)
             Tooltip(
               message: tr('Some collection indexes are still loading; export may be incomplete.'),
@@ -958,22 +994,70 @@ class _CollectionsPageState extends State<CollectionsPage> {
     },
   );
 
+  Future<void> _saveScope(CatalogueSelectionSnapshot selection) async {
+    final shelf = ShelfScope.of(context);
+    final installed = shelf.packs.map((p) => p.id).toSet();
+    final missing = selection.editionIds.where((id) => !installed.contains(id)).length;
+    var name = _query.trim();
+    final savedName = await showDialog<String>(
+      context: context,
+      builder: (context) => StatefulBuilder(
+        builder: (context, update) => AlertDialog(
+          title: Text(tr('Save scope')),
+          content: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(tr('Matching editions: {0}', [grouped(selection.editionCount)])),
+                if (missing > 0)
+                  Text(
+                    FolioWords.of(context).plural(
+                      missing,
+                      '1 edition needs downloading before searching.',
+                      '{0} editions need downloading before searching.',
+                    ),
+                  ),
+                TextFormField(
+                  initialValue: name,
+                  decoration: InputDecoration(labelText: tr('Scope name')),
+                  onChanged: (value) => update(() => name = value),
+                ),
+              ],
+            ),
+          ),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+            TextButton(
+              onPressed: name.trim().isEmpty ? null : () => Navigator.pop(context, name.trim()),
+              child: Text(tr('Save')),
+            ),
+          ],
+        ),
+      ),
+    );
+    if (!mounted || savedName == null) return;
+    try {
+      final scope = await shelf.upsertSearchScope(selection.toSearchScope(savedName));
+      if (mounted) shelf.notices.say(tr('Saved scope: {0}', [scope.name]));
+    } catch (e) {
+      if (mounted) shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
+  }
+
   Future<void> _saveMetadata(
     BuildContext buttonContext,
-    List<_MetadataOffer> found, {
+    CatalogueSelectionSnapshot selection, {
     required _MetadataExportFormat format,
-    required bool partial,
   }) async {
     final shelf = ShelfScope.of(context);
     final box = buttonContext.findRenderObject() as RenderBox?;
     final from = box == null ? null : box.localToGlobal(Offset.zero) & box.size;
     setState(() => _exportingMetadata = true);
     try {
-      final rows = [
-        for (final (entry, _, _, _, collection) in found)
-          CatalogueMetadataRow(entry.info(), collectionId: collection),
-      ];
-      final forStore = _restricted != false;
+      final rows = selection.rows;
+      final forStore = selection.forStore;
+      final partial = selection.partial;
       final suffix = partial ? '-partial' : '';
       final (name, bytes) = switch (format) {
         _MetadataExportFormat.editionsTsv => (
@@ -1015,7 +1099,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
     final found = <_MetadataOffer>[];
     if (_collectionId == null || _collectionId == _catalogueFilterId) {
       for (final e in catEntries) {
-        final info = e.info();
+        final info = cachedEntryInfo(e);
         if (_language != null && info.language.split('-').first != _language) continue;
         if (!(_coverage?.matches(info.language, info.id) ?? true)) continue;
         if (!_matchesLicence(info.licence, _licence)) continue;
@@ -1027,6 +1111,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
           arabicMarkLabel(info.language, info.id, _coverage),
           null,
           null,
+          info.id,
+          info.licence,
         ));
       }
     }
@@ -1046,6 +1132,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
             [?arabicMarkLabel(w.language, w.id, _coverage), ?w.description].join(' · '),
             w.group,
             c.id,
+            w.id,
+            lic,
           ));
         }
       }
@@ -1067,7 +1155,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
       return query.every((w) => hay.contains(' $w'));
     }
 
-    final ids = query.isEmpty
+    final authority = catalogueSearchAuthority(_query);
+    final ids = query.isEmpty || authority != null
         ? const <String>{}
         : {
             for (final e in catEntries)
@@ -1076,9 +1165,11 @@ class _CollectionsPageState extends State<CollectionsPage> {
               for (final w in indexes.search(c, works, _query)) w.id,
           };
     for (final a in corpus.authors) {
+      if (authority != null && !matchesCatalogueAuthority(a.author, authority)) continue;
       if (_letter != null && !plainName(a.author).toUpperCase().startsWith(_letter!)) continue;
       final known = '${a.author} ${shownAuthor(a.author)} ${a.spellings.join(' ')}';
-      final authorMatches = query.isEmpty || a.author.isNotEmpty && names(known);
+      final authorMatches =
+          query.isEmpty || authority != null || a.author.isNotEmpty && names(known);
       for (final w in a.works) {
         final matches =
             authorMatches ||
@@ -1179,12 +1270,14 @@ class _CollectionsPageState extends State<CollectionsPage> {
       );
     }
     final base = _eligibleOffers(indexes, catEntries);
-    final found = _facets.isEmpty
-        ? base
-        : [
-            for (final row in base)
-              if (_matchesFacets(row.$1.info())) row,
-          ];
+    final seen = <String>{};
+    final found = [
+      for (final row in base)
+        if (row.$7.availableInCorpus(forStore: _restricted != false) &&
+            (_facets.isEmpty || _matchesFacets(cachedEntryInfo(row.$1))) &&
+            seen.add(row.$6))
+          row,
+    ];
 
     if (_dates.sorts || _sort != _CatalogueSort.defaultOrder) {
       final authorCounts = _sort == _CatalogueSort.editionCountDesc
@@ -1225,9 +1318,22 @@ class _CollectionsPageState extends State<CollectionsPage> {
       });
     }
 
+    final selection = CatalogueSelectionSnapshot.fromOffers(
+      [
+        for (final row in found)
+          CatalogueSelectionOffer(
+            row.$6,
+            row.$7,
+            () => CatalogueMetadataRow(cachedEntryInfo(row.$1), collectionId: row.$5),
+          ),
+      ],
+      forStore: _restricted != false,
+      partial: indexes.missing.isNotEmpty,
+    );
+
     if (widget.collection != null && !_hasFilters && found.any((item) => item.$4 != null)) {
       final groups = <String, List<(CatalogueEntry, String?)>>{};
-      for (final (entry, _, note, group, _) in found) {
+      for (final (entry, _, note, group, _, _, _) in found) {
         groups.putIfAbsent(group ?? '', () => []).add((entry, note));
       }
       final theme = Theme.of(context).textTheme;
@@ -1240,7 +1346,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
             padding: const EdgeInsets.only(bottom: 8),
             child: Text(
               [
-                words.plural(found.length, '1 work', '{0} works'),
+                words.plural(selection.editionCount, '1 edition', '{0} editions'),
                 words.message(c.about),
                 c.credit,
               ].join(' · '),
@@ -1249,7 +1355,7 @@ class _CollectionsPageState extends State<CollectionsPage> {
           ),
           Align(
             alignment: AlignmentDirectional.centerStart,
-            child: _metadataExportButton(found, partial: indexes.missing.isNotEmpty),
+            child: _metadataExportButton(selection),
           ),
           for (final MapEntry(key: group, value: items) in groups.entries) ...[
             if (group.isNotEmpty)
@@ -1269,14 +1375,8 @@ class _CollectionsPageState extends State<CollectionsPage> {
       itemCount: found.length + 1,
       itemBuilder: (context, i) {
         if (i > 0) {
-          final (entry, from, note, _, _) = found[i - 1];
-          return OfferTile(
-            entry,
-            key: ValueKey(entry.info().id),
-            language: true,
-            note: note,
-            from: from,
-          );
+          final (entry, from, note, _, _, id, _) = found[i - 1];
+          return OfferTile(entry, key: ValueKey(id), language: true, note: note, from: from);
         }
         if (found.isEmpty) return Message(tr('Nothing found'), icon: Icons.search_off);
         final words = FolioWords.of(context);
@@ -1287,12 +1387,12 @@ class _CollectionsPageState extends State<CollectionsPage> {
             children: [
               Text(
                 [
-                  words.plural(found.length, '1 work', '{0} works'),
+                  words.plural(selection.editionCount, '1 edition', '{0} editions'),
                   if (widget.collection case final c?) ...[words.message(c.about), c.credit],
                 ].join(' · '),
                 style: Theme.of(context).textTheme.bodySmall,
               ),
-              _metadataExportButton(found, partial: indexes.missing.isNotEmpty),
+              _metadataExportButton(selection),
             ],
           ),
         );
