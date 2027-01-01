@@ -113,6 +113,7 @@ in the [Latin artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/5
 |---|---:|---:|---:|---:|---:|---:|
 | Latin LLCT / ITTB | 1,027 | 80.14% | 72.54% | 69.88% | 58.03% | 45.28% |
 | Sanskrit UFAL / Vedic | 143 | 10.49% | 12.59% | 19.31% | 16.78% | 6.29% |
+| Ancient Greek PTNK / Perseus | 863 | 87.02% | 87.95% | 79.45% | 70.57% | 56.89% |
 
 All basic words and sentences aligned under the forced pretokenization
 protocol. Latin reference morphology counts: 2,808 gold feature pairs,
@@ -128,8 +129,16 @@ of a CrispFolio-trained model.
 The Greek input pins, released source Git blob and deterministic sample
 were independently verified before inference (405 eligible of 410 test
 units; five nonbasic-row exclusions). The official scorer's self-alignment
-recognized all 863 basic words. Actual external Greek model predictions
-and scorer agreement must be published only after running the pipeline.
+recognized all 863 basic words. [Workflow run 53163903071](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071)
+executed the Greek Stanza Perseus predictions and all 23 independent
+comparison checks passed, including 863 aligned words and 32 aligned
+verse-sized units. Greek feature-pair morphology counts: 2,476 gold,
+2,025 predicted, 1,788 correct. The [machine-readable Greek summary](study12-ud-grc-results.json)
+records all observed and expected values, with the
+[full artifact](https://github.com/CrispStrobe/CrispFolio/actions/runs/53163903071/artifacts/18411507988) containing the frozen gold,
+masked input, predictions, reports and receipts. These are external model
+scores on a small projected/edited gold sample under forced tokenization,
+not the accuracy of CrispFolio's own Greek models or its raw-text tokenizer.
 
 ## What remains
 
