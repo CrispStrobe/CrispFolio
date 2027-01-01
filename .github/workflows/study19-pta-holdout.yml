@@ -1,0 +1,61 @@
+name: STUDY-19 independent Greek patristic panel
+
+on:
+  pull_request:
+    paths:
+      - 'tool/study19_pta_holdout.*'
+      - 'tool/test_study19_pta_holdout.py'
+      - 'tool/study19_blind_review.py'
+      - 'docs/research/study19-pta-holdout.md'
+      - '.github/workflows/study19-pta-holdout.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  panel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          path: folio
+      - uses: actions/checkout@v4
+        with:
+          repository: PatristicTextArchive/pta_data
+          ref: 524eb9763b1181bc9f14edf52943bfe2f7a43aed
+          path: pta
+          sparse-checkout: data
+          persist-credentials: false
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: '3.50.4'
+          channel: stable
+          cache: true
+      - name: Resolve packages and test frozen protocol
+        working-directory: folio
+        run: |
+          dart pub get
+          PYTHONPATH=tool python -B -m unittest tool/test_study19_pta_holdout.py tool/test_study19_blind_review.py -v
+      - name: Construct frozen attributed-author-disjoint windows
+        working-directory: folio
+        run: python tool/study19_pta_holdout.py prepare ../pta ../panel
+      - name: Rank the same windows using preregistered anchor policies and BM25
+        working-directory: folio
+        run: |
+          dart run tool/study19_pta_holdout.dart ../panel
+          python tool/study19_pta_holdout.py pool ../panel
+      - name: Upload blinded ID-only panel and blank template
+        uses: actions/upload-artifact@v4
+        with:
+          name: study19-pta-blind-review
+          path: |
+            panel/blind-panel.json
+            panel/reviewer-template.json
+            panel/manifest.json
+      - name: Upload non-blinded ranking receipt separately
+        uses: actions/upload-artifact@v4
+        with:
+          name: study19-pta-ranking-receipt
+          path: panel/ranking-receipt.json
