@@ -755,12 +755,17 @@ class _ReadingAidsState extends State<ReadingAids> {
 
     if (widget.analysisOnly) {
       final models = choices(AidKind.analysis);
+      if (models.length == 1 && isAnalysedBy(info, models.single.model! as AnalysisModel)) {
+        return const SizedBox.shrink();
+      }
       if (models.isEmpty) return const SizedBox.shrink();
       return ExpansionTile(
         dense: true,
         tilePadding: EdgeInsets.zero,
-        title: Text(tr('Analyse the whole text'), style: Theme.of(context).textTheme.labelLarge),
-        children: [_analysis(shelf, models)],
+        title: Text(tr('Analysis model'), style: Theme.of(context).textTheme.labelLarge),
+        children: [
+          models.length == 1 ? _AidTile(models.single, widget.pack) : _analysis(shelf, models),
+        ],
       );
     }
     return StudySections(
@@ -962,7 +967,6 @@ class _AidTile extends StatelessWidget {
     final provenance = aid.kind == AidKind.points
         ? VowelProvenance(pack.info, shelf, applied: model == null && !aid.more)
         : null;
-    final knowsNames = model is AnalysisModel && model.knowsNames;
     final name = trMessage(aid.title);
     final here = entry != null ? shelf.has(aid.id) : shelf.installedModels.contains(aid.id);
     final loading = shelf.downloads.containsKey(aid.id) || shelf.modelDownloads.containsKey(aid.id);
@@ -978,21 +982,9 @@ class _AidTile extends StatelessWidget {
     );
 
     final (String title, String? action, VoidCallback? act) = switch (aid.kind) {
-      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (
-        tr('Analysed by a program: {0}', [name]),
-        null,
-        null,
-      ),
+      AidKind.analysis when isAnalysedBy(pack.info, model! as AnalysisModel) => (name, null, null),
       AidKind.analysis => (
-        knowsNames
-            ? tr(
-                'Find class, form and dictionary form of every word, what it depends on, and names. {0}',
-                [choice == null ? name : ''],
-              ).trim()
-            : tr(
-                'Find class, form and dictionary form of every word, and what it depends on. {0}',
-                [choice == null ? name : ''],
-              ).trim(),
+        name,
         tr('Analyse'),
         () => add(
           shelf.addAnalysis(id, model as AnalysisModel),
@@ -1073,17 +1065,19 @@ class _AidTile extends StatelessWidget {
         ),
       ),
       AidKind.meanings when pack.layerNames.contains('sense') => (
-        tr('Every word has its meaning at its place'),
+        pack.info.notes.contains('Meanings and semantic domains: ${entry!.info().attribution}')
+            ? tr('Word senses · {0}', [name])
+            : tr('Senses'),
         null,
         null,
       ),
       AidKind.meanings => (
-        tr('What each word means at its place, with its semantic domain. {0}', [name]),
+        tr('Word senses · {0}', [name]),
         tr('Add'),
         () => add(
           shelf.addMeanings(id),
           tr('Adding meanings to {0}', [pack.info.shownTitle]),
-          tr('{0}: each word shows its meaning now', [pack.info.shownTitle]),
+          tr('Word senses · {0}', [name]),
         ),
       ),
       AidKind.translation when here && onBeside != null => (
@@ -1158,7 +1152,7 @@ class _AidTile extends StatelessWidget {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(title, style: theme.bodyMedium),
+                if (choice == null) Text(title, style: theme.bodyMedium),
                 ?choice,
                 if (aid.kind == AidKind.points && here && model is MarkModel && model.experimental)
                   TextButton(
@@ -1192,8 +1186,9 @@ class _AidTile extends StatelessWidget {
             ),
           ),
           const SizedBox(width: 8),
-          if (aid.kind == AidKind.points &&
-              (model != null || entry != null || provenance!.recorded.isNotEmpty))
+          if (aid.kind == AidKind.analysis ||
+              (aid.kind == AidKind.points &&
+                  (model != null || entry != null || provenance!.recorded.isNotEmpty)))
             IconButton(
               tooltip: tr('Technical metadata'),
               icon: const Icon(Icons.info_outline, size: 18),

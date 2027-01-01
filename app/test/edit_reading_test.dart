@@ -29,7 +29,8 @@ void main() {
     }
 
     await tapWord(tester, 'virumque');
-    await tapVisible(tester, find.byTooltip('Add a reading of a witness…'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    await tapVisible(tester, find.text('Add a reading of a witness…'));
     // Nothing can be saved yet.
     expect(tester.widget<FilledButton>(find.byType(FilledButton).last).onPressed, isNull);
     await tester.tap(find.byTooltip('One word more'));
@@ -44,7 +45,8 @@ void main() {
 
     // Another one stands behind a word.
     await tapWord(tester, 'Troiae');
-    await tapVisible(tester, find.byTooltip('Add a reading of a witness…'));
+    await tapVisible(tester, find.byTooltip('Editing tools'));
+    await tapVisible(tester, find.text('Add a reading of a witness…'));
     await tester.tap(find.text('After'));
     await tester.tap(find.widgetWithText(ActionChip, 'P66'));
     await tester.pumpAndSettle();

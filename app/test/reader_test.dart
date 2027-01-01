@@ -10,6 +10,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
+import 'package:folio_tools/folio_tools.dart' show analysisFor;
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:material_ui/material_ui.dart';
@@ -17,6 +18,58 @@ import 'package:material_ui/material_ui.dart';
 import 'support.dart';
 
 void main() {
+  testWidgets('Gegenstand shows one dependency and a collapsible spaCy analysis', (tester) async {
+    final edition = info('weiss', 'de', 'plain');
+    final model = analysisFor(edition).single;
+    final text = PackBuilder(edition.withNotes(['A program analysed the words: ${model.credit}']))
+      ..passage('1.intro.27')
+      ..token('auf', after: ' ', layers: {'pos': 'ADP', 'relation': 'root'})
+      ..token(
+        'Gegenstand',
+        layers: {
+          'lemma': 'Gegenstand',
+          'pos': 'NOUN',
+          'morph': 'Case=Acc|Number=Sing|Gender=Masc',
+          'head': '0',
+          'relation': 'nmod',
+        },
+      );
+    final shelf = await shelfWith([ImportResult(text)]);
+    await shelf.getModel(model);
+    shelf.studyLayouts['word'] = {'word': 'closed'};
+    await show(tester, shelf, desktop, route: '/read/weiss/1.intro.27');
+    await tapWord(tester, 'Gegenstand');
+    final heading = find.text('Word analysis · spaCy');
+    final link = find.textContaining('→ auf');
+    expect(link, findsNothing);
+    await tapVisible(tester, heading);
+    expect(link, findsOneWidget);
+    expect(find.textContaining('accusative'), findsOneWidget);
+    expect(find.textContaining('Depends on:'), findsNothing);
+    expect(find.text('from Gegenstand', findRichText: true), findsNothing);
+    expect(find.textContaining('Vocabulary status'), findsNothing);
+    expect(find.text('Analysis model'), findsNothing);
+    expect(find.text('Edit UD treebank'), findsNothing);
+    expect(find.text('Add apparatus entry'), findsNothing);
+    expect(find.byTooltip('The sentence as a tree'), findsOneWidget);
+    final icon = tester.widget<Icon>(
+      find.descendant(
+        of: find.byTooltip('Learn this word'),
+        matching: find.byIcon(Icons.school_outlined),
+      ),
+    );
+    expect(icon.color, Colors.grey);
+    await tapVisible(tester, find.byTooltip('Technical metadata').first);
+    expect(find.text('words-de'), findsOneWidget);
+    await tapVisible(tester, find.text('Remove'));
+    await tapVisible(tester, find.text('Remove'));
+    expect(shelf.installedModels, isEmpty);
+    expect(link, findsOneWidget);
+    await tapVisible(tester, heading);
+    expect(link, findsNothing);
+    expect(tester.takeException(), isNull);
+  });
+
   testWidgets('word, passage and study retain class and features without a lemma', (tester) async {
     final text = PackBuilder(info('parse-fr', 'fr', 'bible'))
       ..passage('GEN.1.1')
@@ -33,7 +86,7 @@ void main() {
     const parse = 'verb, present, indicative, 1st person, plural';
     await tapWord(tester, 'lisons');
     expect(find.text(parse), findsOneWidget);
-    expect(find.text('Analyse the whole text'), findsNothing);
+    expect(find.text('Analysis model'), findsNothing);
     await tapVisible(tester, find.byTooltip('Word study'));
     expect(find.descendant(of: find.byType(AlertDialog), matching: find.text(parse)), findsWidgets);
     expect(find.text('lisons (1)'), findsOneWidget);
@@ -45,16 +98,14 @@ void main() {
     expect(tester.takeException(), isNull);
   });
 
-  testWidgets('a plain modern edition offers whole-text analysis without installing a model', (
-    tester,
-  ) async {
+  testWidgets('a plain modern edition offers analysis without installing a model', (tester) async {
     final text = PackBuilder(info('plain-de', 'de', 'plain'))
       ..passage('1.1')
       ..token('lesen');
     final shelf = await shelfWith([ImportResult(text)]);
     await show(tester, shelf, desktop, route: '/read/plain-de/1.1');
     await tapWord(tester, 'lesen');
-    await tapVisible(tester, find.text('Analyse the whole text'));
+    await tapVisible(tester, find.text('Analysis model'));
     expect(find.text('Analyse'), findsOneWidget);
     expect(shelf.installedModels, isEmpty);
     expect(tester.takeException(), isNull);

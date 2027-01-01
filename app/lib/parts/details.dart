@@ -63,6 +63,7 @@ import 'crisp_nlp.dart';
 import 'entries.dart';
 import 'latin_dictionary.dart';
 import 'mark_note.dart';
+import 'model_offer.dart' show showModelAbout;
 import 'offers.dart';
 import 'paradigm_view.dart';
 import 'passage_text.dart';

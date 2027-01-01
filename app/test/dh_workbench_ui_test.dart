@@ -465,6 +465,11 @@ void main() {
     );
 
     final editBtn = find.byKey(const ValueKey('edit-ud-treebank'));
+    expect(editBtn, findsNothing);
+    final tools = find.byTooltip('Editing tools');
+    await tester.ensureVisible(tools);
+    await tester.tap(tools);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(editBtn);
     await tester.tap(editBtn);
     await tester.pumpAndSettle();
@@ -625,6 +630,11 @@ void main() {
     );
 
     final addBtn = find.byKey(const ValueKey('add-apparatus-entry'));
+    expect(addBtn, findsNothing);
+    final tools = find.byTooltip('Editing tools');
+    await tester.ensureVisible(tools);
+    await tester.tap(tools);
+    await tester.pumpAndSettle();
     await tester.ensureVisible(addBtn);
     await tester.tap(addBtn);
     await tester.pumpAndSettle();
