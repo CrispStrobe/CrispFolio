@@ -66,6 +66,23 @@ Future<int> runCli(
 }) async {
   final ownedLibrary = library == null;
   final shelf = library ?? FolderLibrary.standard();
+  if (ownedLibrary) {
+    setReaderIndexLoader((id) async {
+      if (id != datasetEtextCollection.id) return null;
+      final uri = Uri.https('crispstrobe.github.io', '/CrispFolio/assets/reader-index.tsv.gz');
+      try {
+        final response = await (client?.get(uri) ?? http.get(uri)).timeout(
+          const Duration(seconds: 8),
+        );
+        if (response.statusCode == 200) {
+          return decodeReaderIndex(response.bodyBytes, collection: id)[id] ?? const [];
+        }
+      } on Exception {
+        // The bundled catalogue remains available if Pages cannot be reached.
+      }
+      throw const FormatException('The published reader catalogue is unavailable.');
+    });
+  }
   final name = arguments.firstOrNull;
   final rest = arguments.skip(1).toList();
   shelf.byUser = name != 'mcp';
@@ -209,7 +226,10 @@ Future<int> runCli(
   } finally {
     await sigint?.cancel();
     guard?.kill(priority: Isolate.immediate);
-    if (ownedLibrary) await shelf.close();
+    if (ownedLibrary) {
+      setReaderIndexLoader(null);
+      await shelf.close();
+    }
   }
 }
 

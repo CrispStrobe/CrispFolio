@@ -245,7 +245,7 @@ folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json -
 folio eval-ud --manifest=@docs/benchmarks/study12_latin_greek_baseline_v2.json --format=verify
 ```
 
-### Measure scale, cancellation parity & compare pinned runs (`STUDY-14`)
+### Measure scale, cancellation parity, and run-to-run diffs
 
 Run the multi-scale benchmark across distinct works (default `10k` and `100k`, or
 `100k` and `1M` tokens, or `--scales=installed`) to record cold/warm indexing,
@@ -276,6 +276,19 @@ restricted passage text (recording a `sanitization` proof count in every export)
 folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --changed_only=yes --format=markdown
 folio study-diff --baseline=@run_v1.json --candidate=@run_v2.json --format=verify   # exit code 2 on regressions
 ```
+
+### Fixed-review-budget reuse evaluation across strata
+
+Compare **lexical**, **exact-cosine semantic**, **indexed-HNSW semantic** (on the exact same vectors), **hybrid (RRF)**, and any pinned external baseline (such as a Passim export) on the same adjudicated cases across **Latin direct quotations**, **OCR noise**, **paraphrase**, **translated pairs**, **boilerplate**, **topical overlap**, and **shared sources**. Open **Text reuse → Fixed-Budget Reuse Evaluation** in the Reader App or run:
+
+```sh
+folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
+  --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=markdown
+folio reuse-budget --dataset=@docs/benchmarks/study13_reuse_budget_v1.json \
+  --external=@docs/benchmarks/study13_passim_baseline_v1.json --budget=10 --format=misses
+```
+
+Every report publishes global and per-stratum Recall@1/5/10 with 95% Wilson CIs, judged precision at the fixed budget (keeping unjudged rows and `shared_source` pairs strictly separate from hard-negative false positives), token-span IoU (marked `null` when offsets are absent), HNSW vs. exact cosine agreement on identical vectors, and a **side-by-side misses & competing sources** table. Attribution always remains a human scholarly decision.
 
 ### Evaluate the same ranked reuse candidates
 

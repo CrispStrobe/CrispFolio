@@ -126,9 +126,13 @@ For study-only manuscript folios (such as BAV DigiVatLib `Vat. lat. 1086`, `3899
 HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
   --repo cstr/crispfolio-research-private --init --publish bootstrap-eckhart-cusa
 
-# Fetch additional folio batches (e.g., Cusa Sermones Vat. lat. 1244) into the private vault
+# Archive an entire IIIF codex resumably in chunks (skips already archived folios)
 HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
   --repo cstr/crispfolio-research-private --publish \
-  fetch-folios --id bav-vat-lat-1244 --start 1 --end 50 --max-folios 50
+  archive-codex --id bav-vat-lat-1244 --chunk-size 100 --max-width 1200
+
+# Export archived folios as a tool/manuscript_htr.py-compatible page_map.json for Kraken HTR
+HF_TOKEN=... PYTHONPATH=. python3 tool/private_research_vault.py \
+  export-htr-pagemap --id bav-vat-lat-1086 --out-dir /tmp/htr_vat1086
 ```
 
