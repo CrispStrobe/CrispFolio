@@ -11,12 +11,15 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
         with:
           persist-credentials: false
           sparse-checkout: |
             packages
             tool
+            docs/benchmarks
       - uses: dart-lang/setup-dart@v1
       - run: dart pub get
+      - run: dart format packages/folio_import/lib/latin_reading.dart tool/benchmark_dux_reading.dart
+      - run: git diff --unified=0
       - run: dart run tool/benchmark_dux_reading.dart
