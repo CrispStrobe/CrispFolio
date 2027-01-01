@@ -625,12 +625,13 @@ void main() {
         contains('rex'),
       );
 
-      // Custom declarative SketchGrammar DSL with `@strict`.
-      final custom = parseSketchGrammar('''
-        # Only track adposition-bridged obliques
-        @strict
-        by_prep = dep:obl dir:two_hop_case bridge:case
-      ''', name: 'prep-only');
+      // Quote the directive so the browser suite builder does not mistake
+      // the grammar's @strict for Dart test metadata.
+      const grammar =
+          '\n        # Only track adposition-bridged obliques\n'
+          '        @strict\n'
+          '        by_prep = dep:obl dir:two_hop_case bridge:case\n      ';
+      final custom = parseSketchGrammar(grammar, name: 'prep-only');
       final customRes = wordSketch([pack], 'rego', grammar: custom);
       expect(customRes.relations.keys, ['by_prep:in']);
 
