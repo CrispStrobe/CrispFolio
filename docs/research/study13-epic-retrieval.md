@@ -1,6 +1,25 @@
 # STUDY-13: Independent Latin epic text-reuse retrieval
 
-**Status: exploratory reference run completed on 2027-01-01; short-text control failed.** The [CI run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966)
+**Status: calibrated comparison completed on 2027-01-01.** The
+[confirmatory run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181624301)
+on `296ac2b953572e6b7d832e47324a9015926a1072` passed all four synthetic
+duplicate controls, then evaluated a fresh, disjoint block of 64 query IDs.
+Its [receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53181624301/artifacts/18418667820)
+has ZIP SHA-256 `7e4cea17902486ba4cdd9cc935668eb450eb55612906514bc0674bd99e37646c`.
+
+| Engine | Retrieved known / 138 | Micro Recall@10 | Known nDCG@10 | Queries returning candidates | Unjudged returned |
+|---|---:|---:|---:|---:|---:|
+| CrispFolio lexical | 4 / 138 | 0.0290 | 0.0469 | 7 / 64 | 4 |
+| Calibrated Passim | 2 / 138 | 0.0145 | 0.0252 | 11 / 64 | 17 |
+
+Both engines have very low known-positive recall for these scholarly
+intertextual associations. No general method-superiority claim is supported.
+The disjoint query block is not work-level independence (both pilots use the
+same source corpus and query author). No gold negatives were supplied.
+
+## Exploratory run with failed positive control
+
+The initial 12-character-shingle configuration produced the following numbers. The [CI run](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966)
 on `6df56cc9aeb564dfbb6f85019572cb359993716a` produced the [archived receipt](https://github.com/CrispStrobe/CrispFolio/actions/runs/53178805966/artifacts/18417131814).
 
 | Engine | Retrieved known / 133 | Micro Recall@10 | Known nDCG@10 | Queries returning candidates |
