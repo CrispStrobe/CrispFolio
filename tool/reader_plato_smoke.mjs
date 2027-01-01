@@ -1,5 +1,5 @@
 // Run with playwright-core and an existing Chromium against a published reader.
-// Only the temporary profile downloads Euthyphro. No existing library is touched.
+// A temporary profile downloads Greek and German Euthyphro and the GLAUx analysis.
 import assert from 'node:assert/strict';
 import {createRequire} from 'node:module';
 
@@ -63,8 +63,57 @@ try {
     assert.match(tree, expected);
     assert.doesNotMatch(tree, excluded);
   }
-  assert.deepEqual(errors, []);
   console.log('German and English edition filters passed');
+
+  // Load the installed text again to close the sheet without depending on
+  // the platform-specific presentation of Flutter's modal route.
+  await page.reload();
+  await enable();
+  await page.getByRole('button', {name: /^Details of 2a$/}).waitFor();
+  await tap(/^Show another text beside/);
+  await tap(/Download Platons Werke/, 'menuitem');
+  await page.getByRole('button', {name: /^Show another text beside.*Euthyphron/}).waitFor();
+  await page.goto(new URL('#/read/tlg0059.tlg001.plato-grc,tlg0059.tlg001.schleiermacher-deu/3e', site).href);
+  await page.reload();
+  await enable();
+  await page.getByRole('button', {name: /^Details of 4a$/}).waitFor();
+  const pair = await page.locator('body').ariaSnapshot();
+  assert.match(pair, /ΕΥΘ\. Διώκω\. Euth\. Ich verfolge, ΣΩ\. Τίνα[;;] Sok\. Und wen/);
+  assert.match(pair, /ΕΥΘ\. Ὁ ἐμὸς πατήρ\. Euth\. Mein Vater/);
+
+  await tap(/^Reading view/);
+  await tap(/Word by word/, 'menuitem');
+  await tap(/^Options Display/);
+  await tap(/Word analysis/, 'menuitem');
+  await tap(/^Take over$/);
+  await tap(/^Close$/);
+  // Wait for the imported analysis to reach the reader, without assuming
+  // a fixed network delay or using a saved model.
+  for (let attempt = 0; attempt < 20; attempt++) {
+    await tap(/^Options Display/);
+    if (await page.getByRole('menuitem', {name: /^Morphology$/}).count()) break;
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(1000);
+  }
+  await tap(/^Morphology$/, 'menuitem');
+  await tap(/^Options Display/);
+  await tap(/^Syntax$/, 'menuitem');
+  const words = await page.locator('body').ariaSnapshot();
+  assert.match(words, /φῂς .*verb prs\.ind\.act\.2sg adv → ὥσπερ/);
+  await tap(/^Show another text beside/);
+  await tap(/Translate by machine/, 'menuitem');
+  await tap(/^English$/);
+  await page.getByRole('menuitem', {name: /^German$/})
+    .or(page.getByRole('button', {name: /^German$/})).first().click({force: true});
+  await page.waitForTimeout(800);
+  await tap(/Models unavailable/);
+  const translation = await page.locator('body').ariaSnapshot();
+  assert.match(translation, /MADLAD.*native translation runtime/);
+  assert.match(translation, /OPUS-MT tc-bible-big.*Experimental for Ancient Greek/);
+  assert.match(translation, /Modern Greek \(el\)/);
+  assert.match(translation, /Set up a service/);
+  assert.deepEqual(errors, []);
+  console.log('Dialogue alignment, imported grammar and translation warnings passed');
 } finally {
   await browser.close();
 }
