@@ -1,7 +1,8 @@
 /// Texts, references, folding, packs and search. Pure Dart, no `dart:io`.
 library;
 
-export 'package:crisp_language/latin_senses.dart' show latinSynsets, relatedLatinSynset;
+export 'package:crisp_language/latin_senses.dart'
+    show latinSynsetPos, latinSynsets, latinSynsetsForPos, latinWordNetPos, relatedLatinSynset;
 
 export 'src/abbreviations.dart'
     show abbreviationNote, hasAbbreviations, wordsWrittenOut, writeOutAbbreviations;

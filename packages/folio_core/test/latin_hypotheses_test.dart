@@ -25,6 +25,24 @@ void main() {
     expect(latinHypotheses('hynertiam').where((g) => g.variant != null), isEmpty);
   });
 
+  test('charter spelling variants preserve the reader’s dictionary boundary', () {
+    for (final (word, variant, lemma) in const [
+      ('abere', 'habere', 'habeo'),
+      ('presbitero', 'presbytero', 'presbyter'),
+      ('inperandi', 'imperandi', 'impero'),
+      ('subcessoribus', 'successoribus', 'successor'),
+      ('suscripsi', 'subscripsi', 'subscribo'),
+      ('comutationem', 'commutationem', 'commutatio'),
+    ]) {
+      expect(latinReadings(word), isEmpty, reason: word);
+      final hypotheses = latinHypotheses(word);
+      expect(hypotheses.map((h) => (h.variant, h.reading.lemma)).toSet(), {(variant, lemma)});
+    }
+    for (final word in ['Charram', 'eclesia']) {
+      expect(latinHypotheses(word).where((h) => h.variant != null), isEmpty);
+    }
+  });
+
   test('attested readings take precedence over spelling hypotheses', () {
     expect(latinReadings('quaerebat'), isNotEmpty);
     expect(latinHypotheses('quaerebat'), isEmpty);
