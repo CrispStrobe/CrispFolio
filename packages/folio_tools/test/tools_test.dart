@@ -1296,10 +1296,17 @@ void main() {
       'sketch': {'text': 'gnt', 'word': 'ἀρχή'},
       'sketch-diff': {'text': 'gnt', 'word': 'ἀρχή', 'other': 'λόγος'},
       'textometry': {'text': 'gnt'},
+      'keyness': {'text': 'gnt', 'reference': 'gnt'},
+      'thesaurus': {'text': 'gnt', 'word': 'ἀρχή'},
+      'trends': {'text': 'gnt', 'words': 'ἀρχή,λόγος', 'segments': 3},
+      'ngrams': {'text': 'gnt', 'n': 2, 'min_freq': 1},
+      'stylometry': {'text': 'gnt', 'by_part': 'yes', 'mfw': 10},
       'reuse': {'text': 'gnt'},
+      'citation-graph': {'text': 'gnt'},
       'collate-multi': {'text': 'gnt,gnt'},
       'stemma': {'text': 'apparatus'},
       'publish': {'text': 'apparatus'},
+      'correct-token': {'text': 'gnt', 'token': 0},
       'word': {'text': 'gnt', 'ref': 'JHN.1.1'},
       'define': {'word': 'ἀρχή'},
       'compact-define': {'word': 'كتب', 'field': 'root', 'dictionary': 'arabic-chainbank-v1.3'},
@@ -1357,6 +1364,10 @@ void main() {
       'search-export': {'text': 'gnt', 'query': 'λόγος', 'limit': 5},
       'variant-passages': {'text': 'gnt', 'required': 'λόγος', 'limit': 5},
       'dossier': {'text': 'gnt'},
+      'reconcile-corpus': {
+        'manifest_json':
+            '[{"id":"c1","sourceName":"OpenITI","title":"Logos","language":"grc","textLicence":"CC-BY-4.0","attribution":"Test","sourceVersion":"v1"}]',
+      },
       'usage': {'text': 'gnt'},
       'plan': {'text': 'gnt', 'days': 30},
       'learn-deck': {'text': 'gnt'},
@@ -1378,6 +1389,7 @@ void main() {
       'traverse': {'text': 'gnt', 'node': 0, 'relation': 'levUp'},
       'graph-aggregate': {'text': 'gnt', 'query': 'word', 'group_by': '@ref'},
       'doc': {'text': 'gnt'},
+      'overlays': {'text': 'gnt'},
     };
     final library = await CompactFixtureLibrary.openFixture([
       for (final p in _library.packs) await _library.open(p.id),
@@ -3043,6 +3055,23 @@ void main() {
       final scopedAtts = (scopedVirtue['attestations']! as List).cast<Map<String, Object?>>();
       expect(scopedAtts.every((a) => a['editionId'] == 'ethics-de'), isTrue);
 
+      // Concept co-occurrence network export (--format=graphml & --format=dot) and --progression=yes.
+      final gmlRes = await cmd.run(lib, {'text': 'ethics-fa,ethics-de', 'format': 'graphml'});
+      expect(cmd.show(gmlRes), contains('<graphml '));
+      expect(cmd.show(gmlRes), contains('virtue-arete'));
+      final dotRes = await cmd.run(lib, {'text': 'ethics-de', 'format': 'dot'});
+      expect(cmd.show(dotRes), startsWith('graph '));
+      expect(cmd.show(dotRes), contains('--'));
+      final progRes = await cmd.run(lib, {'text': 'ethics-de', 'progression': 'yes', 'bins': 2});
+      expect(progRes['progression'], isA<Map<Object?, Object?>>());
+      expect(cmd.show(progRes), contains('Concept progression:'));
+      final progTsv = await cmd.run(lib, {
+        'text': 'ethics-de',
+        'progression': 'yes',
+        'format': 'tsv',
+      });
+      expect(cmd.show(progTsv), startsWith('concept_id\tlabel\tdomain\ttotal_passages\t'));
+
       // Cross-language Anki TSV deck generation via --format=anki --language=grc,ar.
       final ankiDeck = await cmd.run(lib, {
         'domain': 'Ethics',
@@ -3828,6 +3857,123 @@ void main() {
         ((histResult['content']! as List).first as Json)['text'],
         contains('Private local search history is not exposed over MCP'),
       );
+    },
+  );
+
+  test(
+    'CAT-11 reconcile-corpus audits overlap, 3-layer rights, discovery blocks, and TSV via CLI and MCP',
+    () async {
+      final heldPack = Pack.open(
+        (PackBuilder(
+                PackInfo(
+                  id: 'ar-ihya',
+                  title: 'Ihya ulum al-din',
+                  author: 'al-Ghazali',
+                  language: 'ar',
+                  licence: Licence.parse('CC-BY-4.0'),
+                  attribution: 'OpenITI verified witness',
+                  source: 'https://raw.githubusercontent.com/OpenITI/0505Ghazali.IhyaCulumDin',
+                  notes: const ['source-id: 0505Ghazali.IhyaCulumDin.Shamela0009472-ara1'],
+                ),
+              )
+              ..passage('1.1')
+              ..token('العلم'))
+            .build(),
+      );
+      final shelf = MemoryLibrary([heldPack]);
+      final cmd = commands.singleWhere((c) => c.name == 'reconcile-corpus');
+
+      final manifest = jsonEncode([
+        // 1. Exact OpenITI source-ID overlap, clean Tier A
+        {
+          'id': 'cand-exact',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.Shamela0009472-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI',
+          'sourceVersion': '2023.1.8',
+        },
+        // 2. Normalized work overlap (different witness of same OpenITI work), CC-BY-SA annotations -> Tier B
+        {
+          'id': 'cand-ann-tierb',
+          'sourceName': 'OpenITI',
+          'sourceId': '0505Ghazali.IhyaCulumDin.JK000001-ara1',
+          'author': 'al-Ghazali',
+          'title': 'Ihya ulum al-din',
+          'language': 'ar',
+          'textLicence': 'CC-BY-4.0',
+          'annotationLicence': 'CC-BY-SA-4.0',
+          'metadataLicence': 'CC0-1.0',
+          'attribution': 'OpenITI + CC-BY-SA morph',
+          'sourceVersion': '2023.1.8',
+        },
+        // 3. Discovery-only reference (kashshaf.com) — never an ingestion grant
+        {
+          'id': 'cand-kashshaf',
+          'sourceName': 'Kashshaf',
+          'author': 'Ibn Sina',
+          'title': 'al-Shifa',
+          'language': 'ar',
+          'discoveryReferenceOnly': true,
+          'authorDeathYear': 1037,
+        },
+        // 4. Unverified edition licence despite medieval death year -> rights-blocked
+        {
+          'id': 'cand-death-only',
+          'sourceName': 'ModernPrintScan',
+          'author': 'Ibn Rushd',
+          'title': 'Tahafut al-Tahafut',
+          'language': 'ar',
+          'authorDeathYear': 1198,
+        },
+      ]);
+
+      final full = await cmd(shelf, {'manifest_json': manifest, 'format': 'tsv'});
+      final summary = full['summary']! as Json;
+      expect(summary['totalCandidates'], 4);
+      expect(summary['exactOverlaps'], 1);
+      expect(summary['normalizedOverlaps'], 1);
+      expect(summary['discoveryReferences'], 1);
+      expect(summary['rightsBlocked'], 1);
+      expect(summary['tierAEligible'], 1);
+      expect(summary['tierBOnly'], 1);
+      expect(full['tsv'] as String, contains('cand-ann-tierb\tOpenITI'));
+      expect(cmd.show(full), contains('candidate_id\tsource_name'));
+
+      // Store mode excludes Tier B (CC-BY-SA annotation) candidate as rightsBlocked.
+      final store = await cmd(shelf, {'manifest_json': manifest, 'for_store': 'yes'});
+      final storeSummary = store['summary']! as Json;
+      expect(storeSummary['tierAEligible'], 1);
+      expect(storeSummary['tierBOnly'], 0);
+      expect(storeSummary['rightsBlocked'], 2);
+
+      // MCP store-mode automatically enforces forStore: true.
+      final mcp = McpServer(shelf, forStore: true);
+      final mcpResp =
+          jsonDecode(
+                (await mcp.handle(
+                  jsonEncode({
+                    'jsonrpc': '2.0',
+                    'id': 91,
+                    'method': 'tools/call',
+                    'params': {
+                      'name': 'reconcile_arabic_corpus',
+                      'arguments': {'manifest_json': manifest},
+                    },
+                  }),
+                ))!,
+              )
+              as Json;
+      final mcpStructured = (mcpResp['result']! as Json)['structuredContent']! as Json;
+      expect(mcpStructured['forStore'], isTrue);
+      expect((mcpStructured['summary']! as Json)['tierBOnly'], 0);
+
+      // Malformed JSON throws UserError.
+      await expectLater(cmd(shelf, {'manifest_json': '{not-a-list}'}), throwsA(isA<UserError>()));
     },
   );
 }

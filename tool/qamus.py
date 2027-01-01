@@ -1,5 +1,7 @@
-"""Convert four reviewed ILC4CLARIN Qāmūs sections to a separate Arabic TEI."""
+"""Convert pinned ILC4CLARIN Qāmūs sections to a separate Arabic TEI."""
 import argparse
+import json
+import re
 from hashlib import sha256
 from pathlib import Path
 from xml.etree import ElementTree as ET
@@ -29,10 +31,55 @@ def article(item, section, source, ordinal):
     return ref, word, f"{word} · {pos} · {root}\n{text}\n{CREDIT}\n{ref}"
 
 
-def entries(folder, counts):
-    for section, (_, digest) in SECTIONS.items():
+def expanded_sections():
+    path = Path(__file__).with_name("data") / "qamus_sections.json"
+    records = json.loads(path.read_text(encoding="utf-8"))
+    for key, record in records.items():
+        if record["license"] != "http://creativecommons.org/licenses/by-sa/4.0/":
+            raise ValueError(f"Unexpected licence for ILC-{key}")
+    return {int(k): (v["uuid"], v["sha256"]) for k, v in records.items()}
+
+
+def aligned(word, root, text):
+    """High precision subset only. A word in an example may belong to another root."""
+    letters = "".join(root.split())
+    if not re.fullmatch("[ء-غف-ي]{3,4}", letters):
+        return False
+    # Require explicit radicals, including a doubled consonant marked by shadda.
+    # Do not infer dropped weak letters or conflate hamza with a glide.
+    seats = str.maketrans("أإؤئ", "ءءءء")
+    bare = re.sub("[ـً-ِْٰ]", "", word).translate(seats)
+    expanded = re.sub(r"(.)ّ", r"\1\1", bare)
+    if not re.fullmatch("[ء-غف-ي]+", expanded):
+        return False
+    remaining = iter(expanded)
+    if not all(c in remaining for c in letters.translate(seats)):
+        return False
+    first = re.search("[ء-غف-ي]+", re.sub("[ـً-ْٰ]", "", text))
+    return bool(first and re.fullmatch(
+        "(?:[وف]?(?:ال)?)" + bare.replace("ّ", "") + "(?:ه|ها|هما|هم|هن)?",
+        first[0].translate(seats)))
+
+
+def structured_entry(title, word, fields, language):
+    pos, root, text = fields
+    entry = ET.Element("entry", n=title)
+    form = ET.SubElement(entry, "form")
+    ET.SubElement(form, "orth", {"xml:lang": language}).text = word
+    grammar = ET.SubElement(entry, "gramGrp")
+    ET.SubElement(grammar, "pos").text = pos
+    ET.SubElement(grammar, "gram", type="root").text = root
+    sense = ET.SubElement(entry, "sense")
+    ET.SubElement(sense, "def").text = text
+    for note in (CREDIT, title):
+        ET.SubElement(sense, "note").text = note
+    return ET.tostring(entry, encoding="unicode")
+
+
+def entries(folder, counts, sections=SECTIONS, *, structured=False):
+    for section, (_, digest) in sections.items():
         path = folder / f"{section}.zip"
-        if path.stat().st_size > 1_000_000 or sha256(path.read_bytes()).hexdigest() != digest:
+        if path.stat().st_size > 8_000_000 or sha256(path.read_bytes()).hexdigest() != digest:
             raise ValueError(f"Unexpected Qāmūs archive for ILC-{section}")
         with ZipFile(path) as archive:
             files = sorted(n for n in archive.namelist()
@@ -43,9 +90,16 @@ def entries(folder, counts):
                 tree = ET.fromstring(archive.read(name))
                 for i, item in enumerate(tree.iter("lexical_entry"), 1):
                     row = article(item, section, Path(name).name, i)
+                    if structured and row and not aligned(
+                            row[1], item.findtext("root"), item.findtext("plain_text")):
+                        row = None
                     counts[section][int(row is None)] += 1
                     if row is not None:
-                        yield row
+                        if structured:
+                            fields = tuple(item.findtext(k).strip() for k in ("pos", "root", "plain_text"))
+                            yield row[0], row[1], fields
+                        else:
+                            yield row
 
 
 def main():
@@ -53,24 +107,28 @@ def main():
     parser.add_argument("folder", type=Path)
     parser.add_argument("output", type=Path)
     parser.add_argument("--download", action="store_true", help="Fetch missing reviewed sections")
+    parser.add_argument("--expanded", action="store_true", help="Use all pinned public sections")
     args = parser.parse_args()
+    sections = expanded_sections() if args.expanded else SECTIONS
     if args.download:
         from urllib.request import urlopen
         args.folder.mkdir(parents=True, exist_ok=True)
-        for section, (uuid, digest) in SECTIONS.items():
+        for section, (uuid, digest) in sections.items():
             dest = args.folder / f"{section}.zip"
             if dest.exists():
                 continue
             with urlopen(f"{BASE}{uuid}/content", timeout=60) as response:
-                data = response.read(1_000_001)
+                data = response.read(8_000_001)
             if sha256(data).hexdigest() != digest:
                 raise ValueError(f"Unexpected download for ILC-{section}")
             with dest.open("xb") as out:
                 out.write(data)
-    counts = {section: [0, 0] for section in SECTIONS}
-    total = write_tei(args.output, "ar", entries(args.folder, counts))
+    counts = {section: [0, 0] for section in sections}
+    rows = entries(args.folder, counts, sections, structured=args.expanded)
+    total = (write_tei(args.output, "ar", rows, render=structured_entry) if args.expanded
+             else write_tei(args.output, "ar", rows))
     for section, (saved, skipped) in counts.items():
-        print(f"ILC-{section} · {saved} saved, {skipped} incomplete")
+        print(f"ILC-{section} · {saved} saved, {skipped} excluded")
     print(f"{total} articles · {CREDIT}")
 
 

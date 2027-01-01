@@ -2,6 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:folio_core/folio_core.dart';
 import 'package:folio_import/folio_import.dart';
 
 /// Measures catalogue search on the actual current generated reader asset.
@@ -87,13 +88,53 @@ Future<void> main(List<String> args) async {
       'queries': counts,
     }),
   );
+  // Compare every optimized search label against the former whole-row
+  // normalization, after measuring cold construction and warm latency.
+  final authorityByName = <String, ScholarlyAuthorRecord>{
+    for (final record in canonicalScholarlyAuthors)
+      for (final name in record.allNames)
+        if (!isAmbiguousShortAuthorName(name)) plainName(name): record,
+  };
+  for (final work in works) {
+    final name = work.author ?? '';
+    final authority = isAmbiguousShortAuthorName(name)
+        ? null
+        : authorityByName[plainName(knownAuthor(name))] ?? authorityByName[plainName(name)];
+    final fields = [
+      name,
+      knownAuthor(name),
+      ...authorAliases(name),
+      if (authority != null) ...authority.allNames,
+      work.title,
+      if (authority != null) ...allWorkSearchVariants(name, work.title),
+      work.edition ?? '',
+      work.id,
+      translatorOf(
+            id: work.id,
+            language: work.language,
+            title: work.title,
+            edition: work.edition,
+            credit: work.credit,
+          ) ??
+          '',
+      if (work.id.startsWith('alcorpus-')) work.credit ?? '',
+    ];
+    if (work.searchText != ' ${plainName(fields.join(' '))}') {
+      throw StateError('Cached search label differs: ${work.id}');
+    }
+  }
+  stdout.writeln('EXACT SEARCH LABEL PARITY ${works.length} / ${works.length}');
   // Read actual pinned bytes for one ticket per generic parser, not only fixture
   // strings. Every import must be nonempty and pass the exact supplied digest.
   final byParser = <String, String>{};
   final openiti = <String>[];
   final compactAlto = <String>[];
+  String? correctedTcp;
   for (final row in rows.where((row) => row.startsWith('dataset-etext\t'))) {
     final parser = row.split('\t').last;
+    if (parser == 'tei-cited' && row.split('\t')[7].contains('/en-a28927.xml|')) {
+      correctedTcp = row;
+    }
     if (parser == 'openiti') {
       openiti.add(row);
     } else if (parser == 'alto' && row.split('\t')[7].contains('-lines-alto.xml|')) {
@@ -107,6 +148,7 @@ Future<void> main(List<String> args) async {
     if (openiti.isEmpty) throw StateError('No reviewed OpenITI rows in current dataset');
     final samples = [
       ...byParser.entries,
+      if (correctedTcp != null) MapEntry('tei-corrected-format', correctedTcp),
       for (final row in openiti) MapEntry('openiti', row),
       for (final row in compactAlto) MapEntry('alto-compact', row),
     ];

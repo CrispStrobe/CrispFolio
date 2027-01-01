@@ -676,6 +676,8 @@ void main() {
 
       final toggle = find.byKey(const ValueKey('offline-only-switch'));
       await tester.scrollUntilVisible(toggle, 200, scrollable: find.byType(Scrollable).first);
+      await tester.drag(find.byType(Scrollable).first, const Offset(0, -160));
+      await tester.pumpAndSettle();
       await tester.tap(toggle);
       await tester.pumpAndSettle();
       expect(shelf.offlineOnly, isTrue);
@@ -815,6 +817,7 @@ void main() {
       await tester.pumpAndSettle();
 
       expect(find.text('2w · 2×'), findsOneWidget);
+      expect(find.byKey(const ValueKey('index-copy-graphml')), findsOneWidget);
       expect(find.textContaining('de: Tugend'), findsOneWidget);
       expect(find.textContaining('grc: ἀρετή'), findsOneWidget);
 

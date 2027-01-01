@@ -612,3 +612,282 @@ render();
 </html>
 ''';
 }
+
+// ---------------------------------------------------------------------------
+// Intertextual Citation & Reuse Network (BaseX / Gephi / Passim, DH-27)
+// ---------------------------------------------------------------------------
+
+/// One work or cited authority node in an [IntertextualGraph].
+typedef IntertextualNode = ({
+  String id,
+  String label,
+  String kind,
+  int inDegree,
+  int outDegree,
+  int weightedIn,
+  int weightedOut,
+});
+
+/// One directed weighted intertextual edge (`source` cites/reuses `target`).
+typedef IntertextualEdge = ({
+  String source,
+  String target,
+  String kind,
+  int weight,
+  List<String> sampleRefs,
+});
+
+/// Directed weighted intertextual citation network uniting explicit TEI
+/// `<cit>`/`<bibl>`/`<ref>` tags, `fontes`/`testimonium` apparatus annotations,
+/// and discovered [ReuseMatch] parallels (DH-27).
+class IntertextualGraph {
+  const IntertextualGraph({required this.nodes, required this.edges});
+
+  final List<IntertextualNode> nodes;
+  final List<IntertextualEdge> edges;
+
+  /// Most-cited authority nodes ranked by weighted in-degree.
+  List<IntertextualNode> topCited({int limit = 10}) {
+    final sorted =
+        [
+          for (final n in nodes)
+            if (n.weightedIn > 0) n,
+        ]..sort((a, b) {
+          final c = b.weightedIn.compareTo(a.weightedIn);
+          return c != 0 ? c : a.id.compareTo(b.id);
+        });
+    return limit > 0 && sorted.length > limit ? sorted.sublist(0, limit) : sorted;
+  }
+
+  /// Most-citing works ranked by weighted out-degree.
+  List<IntertextualNode> topCiting({int limit = 10}) {
+    final sorted =
+        [
+          for (final n in nodes)
+            if (n.weightedOut > 0) n,
+        ]..sort((a, b) {
+          final c = b.weightedOut.compareTo(a.weightedOut);
+          return c != 0 ? c : a.id.compareTo(b.id);
+        });
+    return limit > 0 && sorted.length > limit ? sorted.sublist(0, limit) : sorted;
+  }
+
+  Map<String, Object?> toJson() => {
+    'node_count': nodes.length,
+    'edge_count': edges.length,
+    'nodes': [
+      for (final n in nodes)
+        {
+          'id': n.id,
+          'label': n.label,
+          'kind': n.kind,
+          'in_degree': n.inDegree,
+          'out_degree': n.outDegree,
+          'weighted_in': n.weightedIn,
+          'weighted_out': n.weightedOut,
+        },
+    ],
+    'edges': [
+      for (final e in edges)
+        {
+          'source': e.source,
+          'target': e.target,
+          'kind': e.kind,
+          'weight': e.weight,
+          'sample_refs': e.sampleRefs,
+        },
+    ],
+    'top_cited': [
+      for (final n in topCited()) {'id': n.id, 'label': n.label, 'citations': n.weightedIn},
+    ],
+  };
+
+  /// Exports a Gephi / Cytoscape-compatible GraphML directed citation graph.
+  String toGraphMl() {
+    String esc(String s) => s
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;');
+    final out = StringBuffer()
+      ..writeln('<?xml version="1.0" encoding="UTF-8"?>')
+      ..writeln('<graphml xmlns="http://graphml.graphdrawing.org/xmlns">')
+      ..writeln('  <key id="n0" for="node" attr.name="label" attr.type="string"/>')
+      ..writeln('  <key id="n1" for="node" attr.name="kind" attr.type="string"/>')
+      ..writeln('  <key id="n2" for="node" attr.name="weighted_in" attr.type="int"/>')
+      ..writeln('  <key id="e0" for="edge" attr.name="kind" attr.type="string"/>')
+      ..writeln('  <key id="e1" for="edge" attr.name="weight" attr.type="int"/>')
+      ..writeln('  <graph id="citation_network" edgedefault="directed">');
+    for (final n in nodes) {
+      out.writeln(
+        '    <node id="${esc(n.id)}">'
+        '<data key="n0">${esc(n.label)}</data>'
+        '<data key="n1">${esc(n.kind)}</data>'
+        '<data key="n2">${n.weightedIn}</data></node>',
+      );
+    }
+    var eid = 0;
+    for (final e in edges) {
+      out.writeln(
+        '    <edge id="e${++eid}" source="${esc(e.source)}" target="${esc(e.target)}">'
+        '<data key="e0">${esc(e.kind)}</data>'
+        '<data key="e1">${e.weight}</data></edge>',
+      );
+    }
+    out
+      ..writeln('  </graph>')
+      ..writeln('</graphml>');
+    return out.toString();
+  }
+
+  /// Exports a Graphviz DOT directed citation network.
+  String toDot() {
+    String esc(String s) => s.replaceAll(r'\', r'\\').replaceAll('"', r'\"');
+    final out = StringBuffer('digraph CitationNetwork {\n  rankdir=LR;\n');
+    for (final n in nodes) {
+      out.writeln('  "${esc(n.id)}" [label="${esc(n.label)}"];');
+    }
+    for (final e in edges) {
+      out.writeln(
+        '  "${esc(e.source)}" -> "${esc(e.target)}" '
+        '[label="${esc(e.kind)} (${e.weight})", weight=${e.weight}];',
+      );
+    }
+    out.writeln('}');
+    return out.toString();
+  }
+
+  /// Exports an RFC-4180 CSV edge list (`source,target,kind,weight,sample_refs`).
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('source,target,kind,weight,sample_refs\n');
+    for (final e in edges) {
+      out.writeln(
+        '${q(e.source)},${q(e.target)},${q(e.kind)},${e.weight},${q(e.sampleRefs.join('; '))}',
+      );
+    }
+    return out.toString();
+  }
+}
+
+/// Builds a directed [IntertextualGraph] across [packs] from:
+/// 1. Explicit TEI `<cit>`, `<bibl>`, and `<ref>` markup (`StructureIndex`).
+/// 2. Persisted `fontes` and `testimonium` apparatus annotations.
+/// 3. Optional discovered [reuseMatches] (`targetId -> sourceId`).
+IntertextualGraph buildCitationGraph(List<Pack> packs, {List<ReuseMatch> reuseMatches = const []}) {
+  final nodeLabel = <String, String>{};
+  final nodeKind = <String, String>{};
+  final edgeWeight = <(String, String, String), int>{};
+  final edgeRefs = <(String, String, String), List<String>>{};
+
+  void ensureNode(String id, {String? label, String kind = 'authority'}) {
+    nodeLabel.putIfAbsent(id, () => (label != null && label.isNotEmpty) ? label : id);
+    if (kind == 'pack') {
+      nodeKind[id] = 'pack';
+    } else {
+      nodeKind.putIfAbsent(id, () => kind);
+    }
+  }
+
+  void addEdge(String source, String target, String kind, {String? ref}) {
+    final s = source.trim();
+    final t = target.trim();
+    if (s.isEmpty || t.isEmpty || s == t) return;
+    ensureNode(s);
+    ensureNode(t);
+    final key = (s, t, kind);
+    edgeWeight[key] = (edgeWeight[key] ?? 0) + 1;
+    if (ref != null && ref.isNotEmpty) {
+      final list = edgeRefs[key] ??= <String>[];
+      if (list.length < 5 && !list.contains(ref)) list.add(ref);
+    }
+  }
+
+  for (final pack in packs) {
+    final pid = pack.info.id;
+    ensureNode(pid, label: pack.info.title, kind: 'pack');
+
+    // 1. Explicit TEI citations (<bibl>, <ref>, <cit>).
+    final struct = StructureIndex.of(pack);
+    final seenCitationSpans = <(int, int, String)>{};
+    for (final tag in const ['bibl', 'ref', 'cit']) {
+      for (final span in struct.byTag(tag)) {
+        final attrTarget =
+            span['corresp'] ?? span['target'] ?? span['source'] ?? span['ref'] ?? span['key'];
+        var target = attrTarget?.trim() ?? '';
+        if (target.isEmpty && tag == 'bibl') {
+          target = span.textIn(pack).trim();
+        }
+        if (target.isEmpty) continue;
+        if (target.startsWith('#')) target = target.substring(1);
+        final pIdx = pack.tokenCount == 0
+            ? 0
+            : pack.passageOf(span.start < pack.tokenCount ? span.start : pack.tokenCount - 1);
+        final ref = pIdx < pack.passageCount ? pack.refs[pIdx] : '';
+        if (seenCitationSpans.add((span.start, span.end, target))) {
+          addEdge(pid, target, 'tei-cit', ref: ref);
+        }
+      }
+    }
+
+    // 2. Persisted fontes / testimonium annotations.
+    for (final a in pack.annotations) {
+      if (a.type == 'fontes') {
+        final src = a.data['source']?.trim() ?? '';
+        final sRef = a.data['source_ref']?.trim() ?? '';
+        if (src.isNotEmpty) {
+          addEdge(pid, src, 'fontes', ref: sRef);
+        }
+      } else if (a.type == 'testimonium') {
+        final wit = a.data['witness']?.trim() ?? '';
+        final sRef = a.data['source_ref']?.trim() ?? '';
+        if (wit.isNotEmpty) {
+          addEdge(wit, pid, 'testimonium', ref: sRef);
+        }
+      }
+    }
+  }
+
+  // 3. Optional ReuseMatch links (target text reuses/cites source text).
+  for (final m in reuseMatches) {
+    addEdge(m.targetId, m.sourceId, 'reuse', ref: '${m.targetRef} -> ${m.sourceRef}');
+  }
+
+  final inDeg = <String, int>{};
+  final outDeg = <String, int>{};
+  final wIn = <String, int>{};
+  final wOut = <String, int>{};
+
+  final edges = <IntertextualEdge>[];
+  edgeWeight.forEach((key, w) {
+    final (s, t, k) = key;
+    outDeg[s] = (outDeg[s] ?? 0) + 1;
+    inDeg[t] = (inDeg[t] ?? 0) + 1;
+    wOut[s] = (wOut[s] ?? 0) + w;
+    wIn[t] = (wIn[t] ?? 0) + w;
+    edges.add((source: s, target: t, kind: k, weight: w, sampleRefs: edgeRefs[key] ?? const []));
+  });
+  edges.sort((a, b) {
+    final c = b.weight.compareTo(a.weight);
+    return c != 0 ? c : a.source.compareTo(b.source);
+  });
+
+  final nodes =
+      <IntertextualNode>[
+        for (final id in nodeLabel.keys)
+          (
+            id: id,
+            label: nodeLabel[id]!,
+            kind: nodeKind[id] ?? 'authority',
+            inDegree: inDeg[id] ?? 0,
+            outDegree: outDeg[id] ?? 0,
+            weightedIn: wIn[id] ?? 0,
+            weightedOut: wOut[id] ?? 0,
+          ),
+      ]..sort((a, b) {
+        final c = b.weightedIn.compareTo(a.weightedIn);
+        return c != 0 ? c : a.id.compareTo(b.id);
+      });
+
+  return IntertextualGraph(nodes: nodes, edges: edges);
+}

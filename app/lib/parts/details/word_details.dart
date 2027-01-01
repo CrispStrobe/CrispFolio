@@ -147,6 +147,47 @@ class _WordDetailsState extends State<_WordDetails> {
     ];
   }
 
+  Future<void> _openTreebankEditor(BuildContext context, int tokenIndex) async {
+    final snap = udTokenAt(_pack, tokenIndex);
+    final edited =
+        await showDialog<
+          ({String lemma, String pos, String morph, String head, String relation, String ner})
+        >(
+          context: context,
+          builder: (_) => _UdTreebankEditorDialog(snap: snap, tokenIndex: tokenIndex),
+        );
+    if (edited == null || !mounted) return;
+    final headRaw = edited.head.trim();
+    final parsedHead = headRaw.isEmpty ? -1 : int.tryParse(headRaw);
+    if (headRaw.isNotEmpty &&
+        (parsedHead == null || parsedHead < 0 || parsedHead >= _pack.tokenCount)) {
+      _shelf.notices.say(
+        'Head token must be between 0 and ${_pack.tokenCount - 1}',
+        kind: NoticeKind.error,
+      );
+      return;
+    }
+    final bytes = correctTokenAnnotation(
+      _pack,
+      tokenIndex,
+      lemma: edited.lemma.trim(),
+      pos: edited.pos.trim(),
+      morph: edited.morph.trim(),
+      head: parsedHead,
+      relation: edited.relation.trim(),
+      ner: edited.ner.trim(),
+    ).build();
+    await _shelf.add(bytes);
+    final updated = Pack.open(bytes);
+    if (!mounted) return;
+    setState(() {
+      _pack = updated;
+      _loadWord();
+    });
+    widget.onChanged(updated);
+    _shelf.notices.say('Saved UD annotation for "${snap.text}"');
+  }
+
   @override
   void initState() {
     super.initState();
@@ -656,6 +697,15 @@ class _WordDetailsState extends State<_WordDetails> {
                 widget.detail.passage,
                 selectedToken: word.$2,
                 onWord: widget.onWord,
+              ),
+              Align(
+                alignment: AlignmentDirectional.centerStart,
+                child: OutlinedButton.icon(
+                  key: const ValueKey('edit-ud-treebank'),
+                  icon: const Icon(Icons.edit_note, size: 18),
+                  label: const Text('Edit UD treebank'),
+                  onPressed: () => _openTreebankEditor(context, word.$2),
+                ),
               ),
             ]),
             if (_arabic)
@@ -2388,4 +2438,109 @@ class _UsageState extends State<_Usage> {
       ],
     );
   }
+}
+
+class _UdTreebankEditorDialog extends StatefulWidget {
+  const _UdTreebankEditorDialog({required this.snap, required this.tokenIndex});
+
+  final UdTokenAnnotation snap;
+  final int tokenIndex;
+
+  @override
+  State<_UdTreebankEditorDialog> createState() => _UdTreebankEditorDialogState();
+}
+
+class _UdTreebankEditorDialogState extends State<_UdTreebankEditorDialog> {
+  late final _lemmaCtrl = TextEditingController(text: widget.snap.lemma);
+  late final _posCtrl = TextEditingController(text: widget.snap.pos);
+  late final _morphCtrl = TextEditingController(text: widget.snap.morph);
+  late final _headCtrl = TextEditingController(text: widget.snap.head?.toString() ?? '');
+  late final _relCtrl = TextEditingController(text: widget.snap.relation);
+  late final _nerCtrl = TextEditingController(text: widget.snap.ner);
+
+  @override
+  void dispose() {
+    _lemmaCtrl.dispose();
+    _posCtrl.dispose();
+    _morphCtrl.dispose();
+    _headCtrl.dispose();
+    _relCtrl.dispose();
+    _nerCtrl.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+    title: Text('Edit UD treebank · ${widget.snap.text} (#${widget.tokenIndex})'),
+    content: SizedBox(
+      width: 380,
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            TextField(
+              key: const ValueKey('ud-lemma-field'),
+              controller: _lemmaCtrl,
+              decoration: const InputDecoration(labelText: 'Lemma', isDense: true),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('ud-pos-field'),
+              controller: _posCtrl,
+              decoration: const InputDecoration(
+                labelText: 'UPOS (e.g. NOUN, VERB, ADJ)',
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('ud-morph-field'),
+              controller: _morphCtrl,
+              decoration: const InputDecoration(labelText: 'Morphology (FEATS)', isDense: true),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('ud-head-field'),
+              controller: _headCtrl,
+              keyboardType: TextInputType.number,
+              decoration: const InputDecoration(
+                labelText: 'Head token index (empty = root)',
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('ud-relation-field'),
+              controller: _relCtrl,
+              decoration: const InputDecoration(
+                labelText: 'Dependency relation (DEPREL)',
+                isDense: true,
+              ),
+            ),
+            const SizedBox(height: 8),
+            TextField(
+              key: const ValueKey('ud-ner-field'),
+              controller: _nerCtrl,
+              decoration: const InputDecoration(labelText: 'NER / Entity', isDense: true),
+            ),
+          ],
+        ),
+      ),
+    ),
+    actions: [
+      TextButton(onPressed: () => Navigator.of(context).pop(), child: Text(tr('Cancel'))),
+      FilledButton(
+        key: const ValueKey('ud-save-button'),
+        onPressed: () => Navigator.of(context).pop((
+          lemma: _lemmaCtrl.text,
+          pos: _posCtrl.text,
+          morph: _morphCtrl.text,
+          head: _headCtrl.text,
+          relation: _relCtrl.text,
+          ner: _nerCtrl.text,
+        )),
+        child: Text(tr('Save')),
+      ),
+    ],
+  );
 }

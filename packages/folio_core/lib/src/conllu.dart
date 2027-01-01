@@ -253,3 +253,91 @@ String exportTeiLing(Pack pack, {Iterable<int>? passages}) {
     ..writeln('</TEI>');
   return out.toString();
 }
+
+/// Snapshot of Universal Dependencies fields at one token inside a [Pack].
+typedef UdTokenAnnotation = ({
+  int token,
+  String text,
+  String lemma,
+  String pos,
+  String xpos,
+  String morph,
+  int? head,
+  String relation,
+  String ner,
+});
+
+/// Reads the Universal Dependencies fields of token [tokenIndex] in [pack].
+UdTokenAnnotation udTokenAt(Pack pack, int tokenIndex) {
+  if (tokenIndex < 0 || tokenIndex >= pack.tokenCount) {
+    throw RangeError.range(tokenIndex, 0, pack.tokenCount - 1, 'tokenIndex');
+  }
+  String val(String name) => pack.layer(name)?.value(tokenIndex).trim() ?? '';
+  final rel = val('relation').isNotEmpty ? val('relation') : val('deprel');
+  final rawHead = val('head');
+  return (
+    token: tokenIndex,
+    text: pack.layer('text')?.value(tokenIndex) ?? '',
+    lemma: val('lemma'),
+    pos: val('pos'),
+    xpos: val('xpos'),
+    morph: val('morph'),
+    head: rawHead.isEmpty ? null : int.tryParse(rawHead),
+    relation: rel,
+    ner: val('ner'),
+  );
+}
+
+/// Applies an editorial Universal Dependencies correction to a single token
+/// [tokenIndex] in [pack], returning an updated [PackBuilder] that preserves
+/// all passages, other tokens, apparatus, and TEI annotations (DH-23 / DH-07).
+///
+/// Pass a negative [head] (e.g. `-1`) to mark the token as sentence root
+/// (empty `head` layer value); pass `null` to keep the existing head unchanged.
+PackBuilder correctTokenAnnotation(
+  Pack pack,
+  int tokenIndex, {
+  String? lemma,
+  String? pos,
+  String? xpos,
+  String? morph,
+  int? head,
+  String? relation,
+  String? ner,
+  String provenance = 'manual-correction',
+}) {
+  final n = pack.tokenCount;
+  if (tokenIndex < 0 || tokenIndex >= n) {
+    throw RangeError.range(tokenIndex, 0, n - 1, 'tokenIndex');
+  }
+  if (head != null && head >= n) {
+    throw RangeError.range(head, -1, n - 1, 'head');
+  }
+
+  final builder = PackBuilder.from(pack);
+
+  void patchLayer(String name, String value) {
+    final existing = pack.layer(name);
+    final vals = [for (var t = 0; t < n; t++) existing?.value(t) ?? ''];
+    vals[tokenIndex] = value.trim();
+    builder.layer(name, vals);
+  }
+
+  if (lemma != null) patchLayer('lemma', lemma);
+  if (pos != null) patchLayer('pos', pos);
+  if (xpos != null) patchLayer('xpos', xpos);
+  if (morph != null) patchLayer('morph', morph);
+  if (head != null) patchLayer('head', head < 0 ? '' : '$head');
+  if (relation != null) patchLayer('relation', relation);
+  if (ner != null) patchLayer('ner', ner);
+
+  if (provenance.trim().isNotEmpty) {
+    builder.annotations.add(
+      Annotation('nlp-provenance', tokenIndex, tokenIndex + 1, {
+        'backend': provenance.trim(),
+        'corrected': 'true',
+      }),
+    );
+  }
+  return builder;
+}

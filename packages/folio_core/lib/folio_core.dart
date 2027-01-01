@@ -19,6 +19,8 @@ export 'src/citations.dart';
 export 'src/cited_places.dart';
 export 'src/collate.dart';
 export 'src/compact_lexical_pack.dart';
+export 'src/corpus_reconciliation.dart';
+export 'src/cross_language_study.dart';
 export 'src/cross_references.dart';
 export 'src/edition.dart';
 export 'src/edition_gap.dart';

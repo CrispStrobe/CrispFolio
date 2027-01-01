@@ -154,4 +154,126 @@ void main() {
     expect(net.toGraphMl(), contains('<graphml'));
     expect(net.toDot(), contains('graph CollocationNetwork'));
   });
+
+  test('corpusKeyness computes signed G², Log Ratio, and BIC (DH-21)', () {
+    final infoA = PackInfo(
+      id: 'k.target',
+      title: 'Target',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final infoB = PackInfo(
+      id: 'k.ref',
+      title: 'Reference',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    final bA = PackBuilder(infoA)..passage('1');
+    for (final w in ['gratia', 'gratia', 'gratia', 'gratia', 'fides', 'fides', 'et', 'in']) {
+      bA.token(w);
+    }
+    final bB = PackBuilder(infoB)..passage('1');
+    for (final w in ['bellum', 'bellum', 'bellum', 'bellum', 'gladius', 'gladius', 'et', 'in']) {
+      bB.token(w);
+    }
+    final res = corpusKeyness(
+      Subcorpus.ofPacks('target', [Pack.open(bA.build())]),
+      Subcorpus.ofPacks('ref', [Pack.open(bB.build())]),
+    );
+    expect(res.positive.map((i) => i.term), contains('gratia'));
+    expect(res.negative.map((i) => i.term), contains('bellum'));
+    final gratia = res.items.firstWhere((i) => i.term == 'gratia');
+    expect(gratia.logLikelihood, greaterThan(0));
+    expect(gratia.logRatio, greaterThan(0));
+  });
+
+  test('distributionalThesaurus ranks words sharing dependency partners (DH-21)', () {
+    final infoT = PackInfo(
+      id: 'thes.test',
+      title: 'Thesaurus Test',
+      language: 'la',
+      licence: Licence.parse('CC0-1.0'),
+      attribution: 'Test',
+      source: 'none',
+    );
+    // "mundus" and "caelum" both appear as obj of "creo" and modified by "bonus".
+    final b = PackBuilder(infoT)
+      ..passage('1')
+      ..token('creavit')
+      ..token('mundum')
+      ..token('bonum')
+      ..passage('2')
+      ..token('creavit')
+      ..token('caelum')
+      ..token('bonum')
+      ..passage('3')
+      ..token('dixit')
+      ..token('verbum')
+      ..token('novum');
+    b.layer('lemma', [
+      'creo',
+      'mundus',
+      'bonus',
+      'creo',
+      'caelum',
+      'bonus',
+      'dico',
+      'verbum',
+      'novus',
+    ]);
+    b.layer('head', ['', '0', '1', '', '3', '4', '', '6', '7']);
+    b.layer('relation', ['root', 'obj', 'amod', 'root', 'obj', 'amod', 'root', 'obj', 'amod']);
+    final p = Pack.open(b.build());
+
+    final thes = distributionalThesaurus([p], 'mundus');
+    expect(thes.usedSyntax, isTrue);
+    expect(thes.entries, isNotEmpty);
+    expect(thes.entries.first.word, 'caelum');
+    expect(thes.entries.first.similarity, closeTo(1.0, 0.01));
+    expect(thes.entries.first.sharedFeatures, contains('obj_of:creo'));
+  });
+
+  test('wordTrends computes relative frequencies across sequential bins and parts (DH-21)', () {
+    final tr = wordTrends([pack], ['deus', 'creo'], segments: 3);
+    expect(tr.segmentLabels, ['S1', 'S2', 'S3']);
+    expect(tr.series, hasLength(2));
+    expect(tr.series.first.query, 'deus');
+    expect(tr.series.first.totalCount, greaterThan(0));
+    expect(tr.series.first.relativePer10k, hasLength(3));
+
+    final byPart = wordTrends([pack], ['deus'], byPart: true);
+    expect(byPart.segmentLabels, isNotEmpty);
+  });
+
+  test('corpusNgrams extracts contiguous and skip-gram lexical bundles with PMI (DH-25)', () {
+    final ng = corpusNgrams([pack], n: 2, minFreq: 2);
+    expect(ng.entries, isNotEmpty);
+    expect(ng.entries.first.count, greaterThanOrEqualTo(2));
+    expect(ng.toCsv(), contains('ngram,count,range,per_10k,pmi'));
+
+    // 1-skip bigram captures discontinuous pairs within a passage.
+    final skip = corpusNgrams([pack], n: 2, maxSkip: 1, contains: 'deus', minFreq: 1);
+    expect(skip.entries.any((e) => e.tokens.contains('deus')), isTrue);
+  });
+
+  test('burrowsDelta ranks stylistically closest authors and emits Newick (DH-26)', () {
+    final samples = {
+      'authA_1': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'in'],
+      'authA_2': ['et', 'in', 'de', 'et', 'in', 'quod', 'et', 'non', 'est', 'de'],
+      'authB_1': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'autem', 'vero'],
+      'authB_2': ['sed', 'autem', 'enim', 'sed', 'autem', 'vero', 'nam', 'sed', 'enim', 'vero'],
+    };
+    final res = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.cosine);
+    expect(res.nearestFor('authA_1').first.sample, 'authA_2');
+    expect(res.nearestFor('authB_1').first.sample, 'authB_2');
+    expect(res.newick, endsWith(';'));
+    expect(res.toCsv(), contains('"authA_1"'));
+
+    final classic = burrowsDelta(samples, mfw: 20, metric: DeltaMetric.classic);
+    expect(classic.nearestFor('authA_1').first.sample, 'authA_2');
+  });
 }

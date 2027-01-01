@@ -9,6 +9,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Active Intellect',
     domain: 'Noetics / Aristotelian-Peripatetic philosophy',
     sense: 'The agent intellect actualizing potential intelligibles (De anima III.5 tradition)',
+    loci: [
+      'Aristotle, De anima III.5 430a10',
+      'Al-Fārābī, On the Intellect',
+      'Ibn Sīnā, Shifāʾ Nafs V.5',
+      'Maimonides, Guide II.4',
+      'Thomas Aquinas, ST I q. 79 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -60,6 +67,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Potential / Material Intellect',
     domain: 'Noetics / Aristotelian-Peripatetic philosophy',
     sense: 'The receptive intellect prior to actualizing intelligible forms',
+    loci: [
+      'Aristotle, De anima III.4 429a10',
+      'Ibn Rushd, Long Commentary on De anima III',
+      'Thomas Aquinas, ST I q. 79 a. 2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -119,6 +131,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'First Cause',
     domain: 'Metaphysics / Kalām',
     sense: 'Uncaused primary principle of being',
+    loci: [
+      'Aristotle, Metaph. Λ.7 1072a25',
+      'Al-Kindī, On First Philosophy',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VIII.1',
+      'Maimonides, Guide II.1',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -168,6 +187,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Necessary Existent',
     domain: 'Metaphysics / Avicennan tradition',
     sense: 'That whose existence is necessary through itself (Ibn Sīnā, Ilāhiyyāt I.6–7)',
+    loci: [
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.6–7',
+      'Ibn Sīnā, Najāt II.1',
+      'Maimonides, Guide II.1',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -219,6 +244,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Contingent / Possible Existent',
     domain: 'Metaphysics / Avicennan tradition',
     sense: 'That which in itself is possible of existence and requires a cause (Ibn Sīnā I.6)',
+    loci: [
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.6',
+      'Maimonides, Guide II Intro.',
+      'Thomas Aquinas, De ente et essentia 4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -266,6 +296,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Being / Existence',
     domain: 'Metaphysics / Ontology',
     sense: 'Being or actual existence (esse / wuğūd / meṣiʾut / sat)',
+    loci: [
+      'Aristotle, Metaph. Γ.1 1003a21',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.5',
+      'Thomas Aquinas, De ente et essentia 1',
+      'Mullā Ṣadrā, Asfār I',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -316,6 +352,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Essence / Quiddity',
     domain: 'Metaphysics / Ontology',
     sense: 'What a thing is in itself, distinct from its existence (māhiyya / quidditas / svarūpa)',
+    loci: [
+      'Aristotle, Metaph. Ζ.4 1029b13',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt V.1',
+      'Thomas Aquinas, De ente et essentia 1–4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -374,6 +415,7 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Substance',
     domain: 'Categories / Metaphysics',
     sense: 'Primary or secondary self-subsisting subject of predication (οὐσία / ǧawhar / dravya)',
+    loci: ['Aristotle, Cat. 5 2a11', 'Aristotle, Metaph. Ζ.1 1028a10', 'Spinoza, Ethica I def. 3'],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -419,6 +461,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Categories / Metaphysics',
     sense:
         'Attribute inhering in a subject rather than subsisting independently (συμβεβηκός / ʿaraḍ)',
+    loci: [
+      'Aristotle, Metaph. Δ.30 1025a14',
+      'Porphyry, Isagoge 5',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt II.1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -463,6 +510,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Prime Matter',
     domain: 'Natural Philosophy / Hylomorphism',
     sense: 'Underlying pure potentiality devoid of form (πρώτη ὕλη / al-hayūlā al-ūlā / prakṛti)',
+    loci: [
+      'Aristotle, Phys. I.9 192a31',
+      'Aristotle, Metaph. Ζ.3 1029a20',
+      'Solomon ibn Gabirol, Fons vitae I',
+      'Thomas Aquinas, ST I q. 66 a. 1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -522,6 +575,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Unity / Oneness',
     domain: 'Metaphysics / Transcendentals',
     sense: 'Indivisibility and metaphysical unity convertible with being (ἑνότης / waḥda / unitas)',
+    loci: [
+      'Plato, Parm. 137c',
+      'Aristotle, Metaph. Δ.6 1015b16',
+      'Plotinus, Enn. VI.9',
+      'Al-Kindī, On First Philosophy III–IV',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -571,6 +630,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'First Philosophy / Metaphysics',
     domain: 'Metaphysics / Classification of Sciences',
     sense: 'The highest theoretical science investigating being qua being and first causes',
+    loci: [
+      'Aristotle, Metaph. Ε.1 1026a10',
+      'Al-Kindī, On First Philosophy I',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.1–2',
+      'Descartes, Meditationes I',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -629,6 +694,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Metaphysics / Natural Philosophy',
     sense:
         'The intelligible, determining principle of a hylomorphic composite as opposed to matter',
+    loci: [
+      'Aristotle, Phys. II.1 193a30',
+      'Aristotle, Metaph. Ζ.7 1032b1',
+      'Thomas Aquinas, De ente et essentia 2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -678,6 +748,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Actuality / Perfection',
     domain: 'Metaphysics',
     sense: 'Realized being or activity as opposed to mere capacity or potentiality',
+    loci: [
+      'Aristotle, Metaph. Θ.6 1048a25',
+      'Aristotle, De anima II.1 412a27',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IV.2',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -733,6 +808,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Potentiality / Power',
     domain: 'Metaphysics',
     sense: 'Capacity to become or undergo change prior to actualization',
+    loci: [
+      'Aristotle, Metaph. Θ.1 1045b35',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IV.2',
+      'Thomas Aquinas, ST I q. 25 a. 1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -787,6 +867,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Final Cause / End',
     domain: 'Metaphysics / Causality',
     sense: 'That for the sake of which a thing exists or an action occurs',
+    loci: [
+      'Aristotle, Phys. II.3 194b32',
+      'Aristotle, Metaph. Δ.2 1013a32',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VI.5',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -842,6 +927,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Efficient Cause / Agent',
     domain: 'Metaphysics / Causality',
     sense: 'The primary source of motion, rest, or coming-to-be',
+    loci: [
+      'Aristotle, Phys. II.3 194b29',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt VI.1–2',
+      'Thomas Aquinas, ST I q. 2 a. 3',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -897,6 +987,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Logic / Epistemology',
     sense:
         'Scientific syllogism from true, primary, and necessary premises producing certain knowledge',
+    loci: [
+      'Aristotle, An. Post. I.2 71b17',
+      'Ibn Sīnā, Shifāʾ al-Burhān I.1',
+      'Maimonides, Millot ha-Higgayon 8',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -951,6 +1046,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Syllogism',
     domain: 'Logic',
     sense: 'Deductive argument in which a conclusion follows necessarily from stated premises',
+    loci: [
+      'Aristotle, An. Pr. I.1 24b18',
+      'Ibn Sīnā, Shifāʾ Qiyās I.6',
+      'Maimonides, Millot ha-Higgayon 7',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1002,6 +1102,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Psychology / Natural Philosophy',
     sense:
         'First actuality of a natural body having life potentially (ψυχή / anima / nafs / ātman)',
+    loci: [
+      'Plato, Phaedo 64c',
+      'Aristotle, De anima II.1 412a19',
+      'Ibn Sīnā, Shifāʾ Nafs I.1',
+      'Śaṅkara, BSB I.1.4',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1052,6 +1158,11 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Rational Soul',
     domain: 'Psychology / Noetics',
     sense: 'The intellectual faculty of the human soul capable of grasping universals',
+    loci: [
+      'Aristotle, De anima III.4 429a10',
+      'Ibn Sīnā, Shifāʾ Nafs V.1–2',
+      'Maimonides, Guide I.72',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1105,6 +1216,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Emanation / Overflow',
     domain: 'Neoplatonic & Medieval Cosmology',
     sense: 'Non-temporal derivation of intellects and forms from the First Principle',
+    loci: [
+      'Plotinus, Enn. V.1.6',
+      'Al-Fārābī, Virtuous City I.2',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt IX.4',
+      'Maimonides, Guide II.12',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1154,6 +1271,13 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Eternity of the World',
     domain: 'Cosmology / Kalām / Scholasticism',
     sense: 'Debate over whether the cosmos is pre-eternal or created after non-existence',
+    loci: [
+      'Aristotle, Phys. VIII.1 250b11',
+      'Aristotle, De caelo I.10 279b4',
+      'Al-Ghazālī, Tahāfut al-falāsifa I',
+      'Ibn Rushd, Tahāfut al-tahāfut I',
+      'Maimonides, Guide II.13–25',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1207,6 +1331,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     label: 'Divine Attributes',
     domain: 'Theology / Kalām / Metaphysics',
     sense: 'Predicates attributed to God (essential, relational, or via negation)',
+    loci: [
+      'Saadia Gaon, Amānāt II',
+      'Al-Ghazālī, Tahāfut al-falāsifa VI',
+      'Maimonides, Guide I.50–60',
+      'Thomas Aquinas, ST I qq. 3–13',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1262,6 +1392,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Epistemology / Transcendentals',
     sense:
         'Correspondence of intellect and reality, or ontological truth (ἀλήθεια / veritas / ḥaqq / satya)',
+    loci: [
+      'Aristotle, Metaph. Γ.7 1011b25',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt I.8',
+      'Thomas Aquinas, ST I q. 16',
+      'Kant, KrV A58/B82',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1317,6 +1453,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Epistemology',
     sense:
         'Demonstrative, reasoned knowledge of causes and universals (ἐπιστήμη / scientia / ʿilm / jñāna)',
+    loci: [
+      'Plato, Theaet. 201c',
+      'Aristotle, An. Post. I.2 71b9',
+      'Dharmakīrti, Pramāṇavārttika II',
+      'Locke, Essay IV.1',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1368,6 +1510,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics',
     sense:
         'Stable disposition of character or intellect choosing the mean (ἀρετή / virtus / faḍīla)',
+    loci: [
+      'Plato, Meno 71e',
+      'Aristotle, EN II.6 1106b36',
+      'Maimonides, Mishneh Torah Hilkhot Deʿot 1',
+      'Thomas Aquinas, ST I-II q. 55',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1418,6 +1566,7 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics / Political Philosophy',
     sense:
         'Giving each their due and ordering soul and city harmoniously (δικαιοσύνη / iustitia / ʿadl)',
+    loci: ['Plato, Resp. IV 433a', 'Aristotle, EN V.1 1129a1', 'Thomas Aquinas, ST II-II q. 58'],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1477,6 +1626,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics',
     sense:
         'Ultimate human flourishing and contemplation of the highest good (εὐδαιμονία / beatitudo / saʿāda)',
+    loci: [
+      'Aristotle, EN I.7 1097b22',
+      'Al-Fārābī, Virtuous City V',
+      'Maimonides, Guide III.54',
+      'Thomas Aquinas, ST I-II qq. 1–5',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -1531,6 +1686,12 @@ const List<TermConcept> pilotPhilosophicalTerms = [
     domain: 'Ethics / Theology',
     sense:
         'Rational capacity for deliberate choice and moral agency (προαίρεσις / liberum arbitrium / iḫtiyār)',
+    loci: [
+      'Aristotle, EN III.2 1111b4',
+      'Augustine, Conf. VII.3',
+      'Maimonides, Mishneh Torah Hilkhot Teshuvah 5',
+      'Kant, KpV AA V.29',
+    ],
     expressions: [
       TermExpression(
         language: 'ar',
@@ -10691,6 +10852,1016 @@ const List<TermConcept> pilotPhilosophicalTerms = [
       ),
       TermExpression(language: 'de', form: 'Anerkennung', variants: ['Intersubjektivität']),
       TermExpression(language: 'fr', form: 'reconnaissance', variants: ['intersubjectivité']),
+    ],
+  ),
+  TermConcept(
+    id: 'a-priori-knowledge',
+    label: 'A Priori Knowledge',
+    domain: 'Epistemology',
+    sense:
+        'Knowledge or concepts valid independently of particular sense experience (ἐκ προτέρων / a priori / qablī / apriorisch)',
+    loci: ['Aristotle, An. Post. I.2 71b33', 'Kant, KrV B1–B6', 'Leibniz, Monadologie §33'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'معرفة قبلية',
+        transliteration: 'maʿrifa qabliyya / ʿilm awwalī',
+        variants: ['قبلي', 'بديهي قبلي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'מערפה קבליה',
+        transliteration: 'maʿrifa qabliyya (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'ידיעה אפריורית',
+        transliteration: 'yediʿah apriorit / qodem la-nissayon',
+        variants: ['אפריורי'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ἐκ προτέρων',
+        transliteration: 'ek protérōn / próteron tῇ phýsei',
+        variants: ['πρότερον τῇ φύσει'],
+      ),
+      TermExpression(language: 'la', form: 'a priori', variants: ['cognitio a priori']),
+      TermExpression(language: 'fa', form: 'پیشینی', transliteration: 'pīšīnī / maʿrifat-i pīšīnī'),
+      TermExpression(language: 'syc', form: 'ܝܕܥܬܐ ܩܕܡܝܬܐ', transliteration: 'īdaʿṯā qadmāyṯā'),
+      TermExpression(
+        language: 'sa',
+        form: 'अनुभवपूर्व',
+        transliteration: 'anubhavapūrva / svataḥsiddha',
+      ),
+      TermExpression(language: 'en', form: 'a priori', variants: ['a priori knowledge']),
+      TermExpression(
+        language: 'de',
+        form: 'apriorisch',
+        variants: ['Erkenntnis a priori', 'a priori'],
+      ),
+      TermExpression(language: 'fr', form: 'a priori', variants: ['connaissance a priori']),
+    ],
+  ),
+  TermConcept(
+    id: 'sufficient-reason',
+    label: 'Principle of Sufficient Reason',
+    domain: 'Metaphysics / Epistemology',
+    sense:
+        'Principle that nothing exists or occurs without a sufficient explanatory ground or reason (ratio sufficiens / al-sabab al-kāfī / Satz vom zureichenden Grund)',
+    loci: [
+      'Leibniz, Monadologie §32',
+      'Leibniz, Théodicée §44',
+      'Spinoza, Ethica I prop. 11',
+      'Kant, KrV A200/B246',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'السبب الكافي',
+        transliteration: 'al-sabab al-kāfī / al-muraǧǧiḥ',
+        variants: ['المرجح', 'مبدأ السبب الكافي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלסבב אלכאפי',
+        transliteration: 'al-sabab al-kāfī (Judaeo-Arabic)',
+        variants: ['אלמרגח'],
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'טעם מספיק',
+        transliteration: 'ṭaʿam maspiq / ʿeqron ha-ṭaʿam ha-maspiq',
+        variants: ['עקרון הטעם המספיק'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'λόγος ἀποχρῶν',
+        transliteration: 'lógos apochrôn / aitía hikanḗ',
+        variants: ['αἰτία ἱκανή'],
+      ),
+      TermExpression(
+        language: 'la',
+        form: 'ratio sufficiens',
+        variants: ['principium rationis sufficientis'],
+      ),
+      TermExpression(language: 'fa', form: 'دلیل کافی', transliteration: 'dalīl-i kāfī / muraǧǧiḥ'),
+      TermExpression(language: 'syc', form: 'ܥܠܬܐ ܣܦܩܬܐ', transliteration: 'ʿellṯā sāpqṯā'),
+      TermExpression(language: 'sa', form: 'पर्याप्तहेतु', transliteration: 'paryāptahetu'),
+      TermExpression(
+        language: 'en',
+        form: 'sufficient reason',
+        variants: ['principle of sufficient reason'],
+      ),
+      TermExpression(
+        language: 'de',
+        form: 'zureichender Grund',
+        variants: ['Satz vom zureichenden Grund'],
+      ),
+      TermExpression(
+        language: 'fr',
+        form: 'raison suffisante',
+        variants: ['principe de raison suffisante'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'self-knowledge',
+    label: 'Self-Knowledge',
+    domain: 'Epistemology / Ethics / Psychology',
+    sense:
+        'Reflective knowledge of one’s own soul, intellect, or true self (γνῶθι σεαυτόν / cognitio sui / maʿrifat al-nafs / ātmajñāna)',
+    loci: [
+      'Plato, Phaedr. 229e',
+      'Plotinus, Enn. V.3.1',
+      'Augustine, De Trin. X',
+      'Al-Ghazālī, Iḥyāʾ III',
+      'Śaṅkara, BSB I.1.4',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'معرفة النفس',
+        transliteration: 'maʿrifat al-nafs / maʿrifat al-ḏāt',
+        variants: ['معرفة الذات'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'מערפה אלנפס',
+        transliteration: 'maʿrifat al-nafs (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'הכרת העצמי',
+        transliteration: 'hakkarat ha-ʿaṣmi / yediʿat ha-nefesh',
+        variants: ['ידיעת הנפש'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'γνῶθι σεαυτόν',
+        transliteration: 'gnôthi seautón / autognōsía',
+        variants: ['αὐτογνωσία'],
+      ),
+      TermExpression(language: 'la', form: 'cognitio sui', variants: ['nosce te ipsum']),
+      TermExpression(
+        language: 'fa',
+        form: 'خودشناسی',
+        transliteration: 'ḫwud-šināsī / maʿrifat-i nafs',
+      ),
+      TermExpression(language: 'syc', form: 'ܝܕܥܬܐ ܕܢܦܫܐ', transliteration: 'īdaʿṯā d-napšā'),
+      TermExpression(language: 'sa', form: 'आत्मज्ञान', transliteration: 'ātmajñāna / ātmabodha'),
+      TermExpression(language: 'en', form: 'self-knowledge', variants: ['know thyself']),
+      TermExpression(language: 'de', form: 'Selbsterkenntnis', variants: ['Erkenne dich selbst']),
+      TermExpression(
+        language: 'fr',
+        form: 'connaissance de soi',
+        variants: ['connais-toi toi-même'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'hermeneutic-circle',
+    label: 'Hermeneutic Circle',
+    domain: 'Hermeneutics / Epistemology',
+    sense:
+        'Mutual interpretive dependence between understanding parts of a text and understanding the whole context (circulus hermeneuticus / hermeneuti­scher Zirkel)',
+    loci: ['Aristotle, De int. 1 16a3', 'Spinoza, TTP VII', 'Kant, KU §65'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الدائرة التأويلية',
+        transliteration: 'al-dāʾira al-taʾwīliyya / al-ḥalaqa al-tafsīriyya',
+        variants: ['الحلقة التأويلية'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלדאירה אלתאווליה',
+        transliteration: 'al-dāʾira al-taʾwīliyya (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'מעגל הרמנויטי',
+        transliteration: 'maʿgal hermeneuṭi / maʿgal parshani',
+        variants: ['המעגל הפרשני'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'κύκλος ἑρμηνευτικός',
+        transliteration: 'kýklos hermēneutikós',
+      ),
+      TermExpression(
+        language: 'la',
+        form: 'circulus hermeneuticus',
+        variants: ['circulus interpretandi'],
+      ),
+      TermExpression(language: 'fa', form: 'دور هرمنوتیکی', transliteration: 'dawr-i hirmunūtīkī'),
+      TermExpression(language: 'syc', form: 'ܚܘܕܪܐ ܕܦܘܫܩܐ', transliteration: 'ḥūdrā d-pūšāqā'),
+      TermExpression(
+        language: 'sa',
+        form: 'अर्थचक्र',
+        transliteration: 'arthacakra / tātparyavṛtti',
+      ),
+      TermExpression(language: 'en', form: 'hermeneutic circle', variants: ['interpretive circle']),
+      TermExpression(
+        language: 'de',
+        form: 'hermeneutischer Zirkel',
+        variants: ['Verstehenszirkel'],
+      ),
+      TermExpression(
+        language: 'fr',
+        form: 'cercle herméneutique',
+        variants: ['cercle interprétatif'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'lifeworld-lebenswelt',
+    label: 'Lifeworld / Lived Experience',
+    domain: 'Phenomenology / Epistemology',
+    sense:
+        'Pre-theoretical horizon of everyday lived experience grounding scientific abstraction (mundus vitae / Lebenswelt / anubhava)',
+    loci: ['Aristotle, EN X.7', 'Hume, Treatise I.4', 'Kant, KrV B1'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'عالم الحياة',
+        transliteration: 'ʿālam al-ḥayāh / al-taǧriba al-maʿīša',
+        variants: ['التجربة المعيشة'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'עאלם אלחיאה',
+        transliteration: 'ʿālam al-ḥayāh (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'עולם החיים',
+        transliteration: 'ʿolam ha-ḥayyim / ḥavayah',
+        variants: ['חוויה'],
+      ),
+      TermExpression(language: 'grc', form: 'βίος βιωτός', transliteration: 'bíos biōtós'),
+      TermExpression(language: 'la', form: 'mundus vitae', variants: ['experientia viva']),
+      TermExpression(
+        language: 'fa',
+        form: 'زیست‌جهان',
+        transliteration: 'zīst-ǧahān / taǧriba-yi zīsta',
+      ),
+      TermExpression(language: 'syc', form: 'ܥܠܡܐ ܕܚܝܐ', transliteration: 'ʿālmā d-ḥayyē'),
+      TermExpression(language: 'sa', form: 'अनुभव', transliteration: 'anubhava / lokavyavahāra'),
+      TermExpression(language: 'en', form: 'lifeworld', variants: ['lived experience']),
+      TermExpression(language: 'de', form: 'Lebenswelt', variants: ['Erlebnis']),
+      TermExpression(language: 'fr', form: 'monde de la vie', variants: ['vécu']),
+    ],
+  ),
+  TermConcept(
+    id: 'monad-monas',
+    label: 'Monad',
+    domain: 'Metaphysics',
+    sense:
+        'Simple, indivisible spiritual substance or metaphysical unit of unity (μονάς / monas / Monade / monade)',
+    loci: ['Plato, Parm. 137c', 'Proclus, Elem. Theol. 21', 'Leibniz, Monadologie §§1–7'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'المونادة',
+        transliteration: 'al-mūnāda / al-waḥda al-basīṭa',
+        variants: ['الوحدة البسيطة', 'الأحادية'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלוחדאניה',
+        transliteration: 'al-waḥdāniyya / al-mūnāda (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'מונדה',
+        transliteration: 'monadah / aḥdut peshuṭah',
+        variants: ['המונדה'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'μονάς',
+        transliteration: 'monás',
+        variants: ['μονάδος'],
+      ),
+      TermExpression(language: 'la', form: 'monas', variants: ['substantia simplex']),
+      TermExpression(language: 'fa', form: 'موناد', transliteration: 'mūnād / ǧawhar-i basīṭ'),
+      TermExpression(language: 'syc', form: 'ܚܕܢܝܘܬܐ ܦܫܝܛܬܐ', transliteration: 'ḥdānāyūṯā pšīṭtā'),
+      TermExpression(language: 'sa', form: 'बिन्दु', transliteration: 'bindu / ekāṇu'),
+      TermExpression(language: 'en', form: 'monad', variants: ['simple substance']),
+      TermExpression(language: 'de', form: 'Monade', variants: ['einfache Substanz']),
+      TermExpression(language: 'fr', form: 'monade', variants: ['substance simple']),
+    ],
+  ),
+  TermConcept(
+    id: 'hylomorphism-synolon',
+    label: 'Hylomorphic Compound',
+    domain: 'Metaphysics / Natural Philosophy',
+    sense:
+        'Composite physical substance constituted by the union of matter and substantial form (σύνολον / compositum ex materia et forma / murakkab min hayūlā wa-ṣūra)',
+    loci: [
+      'Aristotle, Metaph. Ζ.10 1035a2',
+      'Aristotle, De anima II.1 412a16',
+      'Ibn Sīnā, Shifāʾ Ilāhiyyāt II.3',
+      'Thomas Aquinas, De ente et essentia 2',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'المركب من الهيولى والصورة',
+        transliteration: 'al-murakkab min al-hayūlā wa-l-ṣūra',
+        variants: ['الجسم الهيولاني'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלמרכב מן אלהיולי ואלצורה',
+        transliteration: 'al-murakkab min al-hayūlā wa-l-ṣūra (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'מורכב מחומר וצורה',
+        transliteration: 'murkav me-ḥomer ve-ṣurah',
+        variants: ['חומר וצורה'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'σύνολον',
+        transliteration: 'sýnolon / tò ex amphoîn',
+        variants: ['τὸ ἐξ ἀμφοῖν'],
+      ),
+      TermExpression(
+        language: 'la',
+        form: 'compositum ex materia et forma',
+        variants: ['hylomorphismus', 'synolon'],
+      ),
+      TermExpression(
+        language: 'fa',
+        form: 'مرکب از ماده و صورت',
+        transliteration: 'murakkab az mādda wa ṣūrat',
+      ),
+      TermExpression(
+        language: 'syc',
+        form: 'ܡܪܟܒܐ ܡܢ ܗܘܠܐ ܘܐܕܫܐ',
+        transliteration: 'mrakkḇā men hūlē w-ʾādšā',
+      ),
+      TermExpression(language: 'sa', form: 'नामरूप', transliteration: 'nāmarūpa / dravyasaṅghāta'),
+      TermExpression(language: 'en', form: 'hylomorphism', variants: ['hylomorphic compound']),
+      TermExpression(language: 'de', form: 'Hylomorphismus', variants: ['Form-Materie-Kompositum']),
+      TermExpression(
+        language: 'fr',
+        form: 'hylémorphisme',
+        variants: ['composé de matière et de forme'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'immanence',
+    label: 'Immanence',
+    domain: 'Metaphysics / Philosophical Theology',
+    sense:
+        'Indwelling of a cause, principle, or divine presence within the world or within consciousness (ἐνυπάρχον / immanentia / muḥāyaṯa / antaryāmin)',
+    loci: ['Plotinus, Enn. VI.4', 'Spinoza, Ethica I prop. 18', 'Kant, KrV A296/B352'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'المحايثة',
+        transliteration: 'al-muḥāyaṯa / al-ḥulūl',
+        variants: ['محايثة', 'الكمون'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלכמון',
+        transliteration: 'al-kumūn / al-muḥāyaṯa (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'אימננטיות',
+        transliteration: 'imanenṭiyyut / shekhinah penimit',
+        variants: ['פנימיות אלוהית'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ἐνυπάρχον',
+        transliteration: 'enypárchon / emménon',
+        variants: ['ἐμμένον'],
+      ),
+      TermExpression(language: 'la', form: 'immanentia', variants: ['causa immanens']),
+      TermExpression(
+        language: 'fa',
+        form: 'درون‌ماندگاری',
+        transliteration: 'darūn-māndagārī / ḥulūl',
+      ),
+      TermExpression(language: 'syc', form: 'ܥܡܘܪܘܬܐ ܓܘܝܬܐ', transliteration: 'ʿāmōrūṯā gawwāyṯā'),
+      TermExpression(
+        language: 'sa',
+        form: 'अन्तर्यामिन्',
+        transliteration: 'antaryāmin / antarvyāpti',
+      ),
+      TermExpression(language: 'en', form: 'immanence', variants: ['immanent cause']),
+      TermExpression(language: 'de', form: 'Immanenz', variants: ['immanent']),
+      TermExpression(language: 'fr', form: 'immanence', variants: ['cause immanente']),
+    ],
+  ),
+  TermConcept(
+    id: 'transcendence',
+    label: 'Transcendence',
+    domain: 'Metaphysics / Philosophical Theology',
+    sense:
+        'Surpassing beyond finite being, sensory experience, or created categories (ἐπέκεινα τῆς οὐσίας / transcendentia / tanzīh / parātpara)',
+    loci: [
+      'Plato, Resp. VI 509b',
+      'Pseudo-Dionysius, De div. nom. I',
+      'Maimonides, Guide I.58',
+      'Ibn ʿArabī, Fuṣūṣ',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'التنزيه',
+        transliteration: 'al-tanzīh / al-taʿālī',
+        variants: ['التعالي', 'المفارقة'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלתנזיה',
+        transliteration: 'al-tanzīh (Judaeo-Arabic)',
+        variants: ['אלתעאלי'],
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'טרנסצנדנטיות',
+        transliteration: 'transṣendenṭiyyut / romemut',
+        variants: ['הרחקת ההגשמה', 'נשגבות'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ἐπέκεινα τῆς οὐσίας',
+        transliteration: 'epékeina tês ousías / hyperousiótēs',
+        variants: ['ὑπερούσιος'],
+      ),
+      TermExpression(language: 'la', form: 'transcendentia', variants: ['superessentialis']),
+      TermExpression(
+        language: 'fa',
+        form: 'تعالی',
+        transliteration: 'taʿālā / tanzīh',
+        variants: ['تنزیه'],
+      ),
+      TermExpression(language: 'syc', form: 'ܡܥܠܝܘܬܐ', transliteration: 'mʿallyūṯā'),
+      TermExpression(language: 'sa', form: 'परात्पर', transliteration: 'parātpara / lokottara'),
+      TermExpression(language: 'en', form: 'transcendence', variants: ['beyond being']),
+      TermExpression(language: 'de', form: 'Transzendenz', variants: ['Jenseitigkeit']),
+      TermExpression(language: 'fr', form: 'transcendance', variants: ['au-delà de l’essence']),
+    ],
+  ),
+  TermConcept(
+    id: 'occasional-cause',
+    label: 'Occasional Cause',
+    domain: 'Metaphysics / Philosophical Theology',
+    sense:
+        'Finite event serving only as the regular occasion upon which God directly produces the effect (causa occasionalis / al-sabab al-ʿādī)',
+    loci: [
+      'Al-Ghazālī, Tahāfut al-falāsifa XVII',
+      'Ibn Rushd, Tahāfut al-tahāfut XVII',
+      'Maimonides, Guide I.73',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'السبب العادي',
+        transliteration: 'al-sabab al-ʿādī / al-iqtirān al-ʿādī',
+        variants: ['الاقتران العادي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלסבב אלעאדי',
+        transliteration: 'al-sabab al-ʿādī (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'סיבה מזדמנת',
+        transliteration: 'sibbah mizdammenet / sibbah minhagit',
+        variants: ['סיבה מנהגית'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'αἰτία προκαταρκτική',
+        transliteration: 'aitía prokatarktikḗ',
+      ),
+      TermExpression(language: 'la', form: 'causa occasionalis', variants: ['occasionalismus']),
+      TermExpression(
+        language: 'fa',
+        form: 'علت اعدادی عادی',
+        transliteration: 'ʿillat-i ʿādī / munāsibat',
+      ),
+      TermExpression(language: 'syc', form: 'ܥܠܬܐ ܕܥܝܕܐ', transliteration: 'ʿellṯā d-ʿyādā'),
+      TermExpression(language: 'sa', form: 'निमित्तमात्र', transliteration: 'nimittamātra'),
+      TermExpression(language: 'en', form: 'occasional cause', variants: ['occasionalism']),
+      TermExpression(language: 'de', form: 'Gelegenheitsursache', variants: ['Okkasionalismus']),
+      TermExpression(language: 'fr', form: 'cause occasionnelle', variants: ['occasionnalisme']),
+    ],
+  ),
+  TermConcept(
+    id: 'categorical-imperative',
+    label: 'Categorical Imperative',
+    domain: 'Ethics',
+    sense:
+        'Unconditional universal moral command binding every rational agent solely by practical reason (imperativus categoricus / kategorischer Imperativ)',
+    loci: ['Kant, Grundlegung AA IV.421', 'Kant, KpV AA V.30'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الأمر القطعي',
+        transliteration: 'al-amr al-qaṭʿī / al-wāǧib al-muṭlaq',
+        variants: ['الواجب الأخلاقي القطعي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלאמר אלקטעי',
+        transliteration: 'al-amr al-qaṭʿī (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'הצו הקטגורי',
+        transliteration: 'ha-ṣav ha-qaṭegori',
+        variants: ['צו מוחלט'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'πρόσταγμα ἀπόλυτον',
+        transliteration: 'próstagma apólyton',
+      ),
+      TermExpression(
+        language: 'la',
+        form: 'imperativus categoricus',
+        variants: ['praeceptum absolutum'],
+      ),
+      TermExpression(
+        language: 'fa',
+        form: 'امر مطلق',
+        transliteration: 'amr-i muṭlaq / amr-i qatʿī',
+      ),
+      TermExpression(language: 'syc', form: 'ܦܘܩܕܢܐ ܡܫܡܠܝܐ', transliteration: 'puqdānā mšamlāyā'),
+      TermExpression(
+        language: 'sa',
+        form: 'निरपेक्षविधि',
+        transliteration: 'nirapekṣavidhi / niṣkāmakarma',
+      ),
+      TermExpression(
+        language: 'en',
+        form: 'categorical imperative',
+        variants: ['unconditional moral law'],
+      ),
+      TermExpression(
+        language: 'de',
+        form: 'kategorischer Imperativ',
+        variants: ['Kategorischer Imperativ'],
+      ),
+      TermExpression(language: 'fr', form: 'impératif catégorique'),
+    ],
+  ),
+  TermConcept(
+    id: 'alienation-entfremdung',
+    label: 'Alienation / Estrangement',
+    domain: 'Social Philosophy / Metaphysics',
+    sense:
+        'Condition in which a subject or spirit becomes estranged from its own essence, labor, or community (ἀλλοτρίωσις / alienatio / Entfremdung / iġtirāb)',
+    loci: ['Rousseau, Du contrat social I.6', 'Hegel, Phänomenologie des Geistes VI.B'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الاغتراب',
+        transliteration: 'al-iġtirāb / al-ġurba',
+        variants: ['الغربة', 'استلاب'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלאגתראב',
+        transliteration: 'al-iġtirāb (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'ניכור',
+        transliteration: 'nikkur',
+        variants: ['הניכור'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ἀλλοτρίωσις',
+        transliteration: 'allotríōsis',
+        variants: ['ἀπαλλοτρίωσις'],
+      ),
+      TermExpression(language: 'la', form: 'alienatio', variants: ['abalienatio']),
+      TermExpression(
+        language: 'fa',
+        form: 'ازخودبیگانگی',
+        transliteration: 'az-ḫwud-bīgānagī / ġurbat',
+      ),
+      TermExpression(language: 'syc', form: 'ܢܘܟܪܝܘܬܐ', transliteration: 'nūkrāyūṯā'),
+      TermExpression(
+        language: 'sa',
+        form: 'पराधीनता',
+        transliteration: 'parādhīnatā / vipralambha',
+      ),
+      TermExpression(language: 'en', form: 'alienation', variants: ['estrangement']),
+      TermExpression(language: 'de', form: 'Entfremdung', variants: ['Selbstentfremdung']),
+      TermExpression(language: 'fr', form: 'aliénation', variants: ['extranéation']),
+    ],
+  ),
+  TermConcept(
+    id: 'sublime-hypsos',
+    label: 'The Sublime',
+    domain: 'Aesthetics / Metaphysics',
+    sense:
+        'Aesthetic and moral elevation evoked by overwhelming grandeur or infinite power surpassing sensible measure (ὕψος / sublimitas / al-ǧalāl / das Erhabene)',
+    loci: ['Kant, KU §§23–29', 'Schopenhauer, Die Welt als Wille und Vorstellung §39'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الجلال',
+        transliteration: 'al-ǧalāl / al-samāʾ al-ǧamālī',
+        variants: ['السمو', 'جلال'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלגלאל',
+        transliteration: 'al-ǧalāl (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'הנשגב',
+        transliteration: 'ha-nisgav',
+        variants: ['נשגבות'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ὕψος',
+        transliteration: 'hýpsos',
+        variants: ['ὑψηλόν'],
+      ),
+      TermExpression(language: 'la', form: 'sublimitas', variants: ['sublime']),
+      TermExpression(
+        language: 'fa',
+        form: 'والایی',
+        transliteration: 'wālāyī / ǧalāl',
+        variants: ['جلال'],
+      ),
+      TermExpression(language: 'syc', form: 'ܪܡܘܬܐ', transliteration: 'rāmūṯā'),
+      TermExpression(language: 'sa', form: 'अद्भुत', transliteration: 'adbhuta / mahiman'),
+      TermExpression(language: 'en', form: 'sublime', variants: ['sublimity']),
+      TermExpression(language: 'de', form: 'das Erhabene', variants: ['Erhabenheit']),
+      TermExpression(language: 'fr', form: 'le sublime', variants: ['sublimité']),
+    ],
+  ),
+  TermConcept(
+    id: 'aesthetic-taste-rasa',
+    label: 'Aesthetic Flavor / Taste',
+    domain: 'Aesthetics',
+    sense:
+        'Reflective aesthetic discernment or relished emotive essence of an artwork (gustus aestheticus / al-ḏawq / rasa / Geschmacksurteil)',
+    loci: ['Aristotle, Poet. 4', 'Al-Ghazālī, Munqidh', 'Kant, KU §§1–22'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الذوق الجمالي',
+        transliteration: 'al-ḏawq al-ǧamālī / al-ḏawq',
+        variants: ['الذوق'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלדוק',
+        transliteration: 'al-ḏawq (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'טעם אסתטי',
+        transliteration: 'ṭaʿam esteṭi',
+        variants: ['כושר השיפוט האסתטי'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'αἴσθησις τοῦ καλοῦ',
+        transliteration: 'aísthēsis toû kaloû',
+      ),
+      TermExpression(language: 'la', form: 'gustus aestheticus', variants: ['iudicium gustus']),
+      TermExpression(language: 'fa', form: 'ذوق هنری', transliteration: 'ḏawq-i hunarī / ḏawq'),
+      TermExpression(language: 'syc', form: 'ܛܥܡܐ ܕܫܘܦܪܐ', transliteration: 'ṭaʿmā d-šuprā'),
+      TermExpression(language: 'sa', form: 'रस', transliteration: 'rasa / rasāsvāda'),
+      TermExpression(
+        language: 'en',
+        form: 'aesthetic taste',
+        variants: ['aesthetic flavor', 'rasa'],
+      ),
+      TermExpression(
+        language: 'de',
+        form: 'Geschmacksurteil',
+        variants: ['ästhetischer Geschmack'],
+      ),
+      TermExpression(language: 'fr', form: 'goût esthétique', variants: ['jugement de goût']),
+    ],
+  ),
+  TermConcept(
+    id: 'poetic-suggestion-dhvani',
+    label: 'Implicit Suggestion / Resonance',
+    domain: 'Aesthetics / Philosophy of Language',
+    sense:
+        'Non-literal suggested meaning resonating beyond literal and metaphorical senses (ὑπόνοια / al-īḥāʾ / dhvani / Mitbedeutung)',
+    loci: ['Aristotle, Poet. 21', 'Aristotle, Rhet. III.10', 'Maimonides, Guide Intro.'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الإيحاء الشعري',
+        transliteration: 'al-īḥāʾ al-šiʿrī / al-kināya',
+        variants: ['الكناية', 'التلميح'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלכנאיה',
+        transliteration: 'al-kināya (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'רמז פיוטי',
+        transliteration: 'remez piyyuṭi / mashmaʿut nisṭeret',
+        variants: ['הרמז'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ὑπόνοια',
+        transliteration: 'hypónoia / émphasis',
+        variants: ['ἔμφασις'],
+      ),
+      TermExpression(language: 'la', form: 'subintellectus', variants: ['significatio implicita']),
+      TermExpression(
+        language: 'fa',
+        form: 'ایهام',
+        transliteration: 'īhām / kināya',
+        variants: ['کنایه'],
+      ),
+      TermExpression(language: 'syc', form: 'ܪܡܙܐ', transliteration: 'remzā'),
+      TermExpression(language: 'sa', form: 'ध्वनि', transliteration: 'dhvani / vyañjanā'),
+      TermExpression(language: 'en', form: 'dhvani', variants: ['poetic suggestion', 'resonance']),
+      TermExpression(language: 'de', form: 'Mitbedeutung', variants: ['poetischer Nachklang']),
+      TermExpression(language: 'fr', form: 'suggestion poétique', variants: ['sous-entendu']),
+    ],
+  ),
+  TermConcept(
+    id: 'rebirth-samsara',
+    label: 'Cycle of Rebirth / Transmigration',
+    domain: 'Metaphysics / Psychology',
+    sense:
+        'Recurring cycle of birth, death, and transmigration of the soul across embodiments (μετεμψύχωσις / transmigratio / tanāsuḫ / saṃsāra)',
+    loci: [
+      'Plato, Phaedo 70c',
+      'Plato, Resp. X 614b',
+      'Nāgārjuna, MMK XXV.19',
+      'Saadia Gaon, Amānāt VI.8',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'التناسخ',
+        transliteration: 'al-tanāsuḫ / tanāsuḫ al-arwāḥ',
+        variants: ['تناسخ الأرواح'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלתנאסך',
+        transliteration: 'al-tanāsuḫ (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'גלגול נשמות',
+        transliteration: 'gilgul neshamot',
+        variants: ['הגלגול'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'μετεμψύχωσις',
+        transliteration: 'metempsýchōsis / palingenesía',
+        variants: ['παλιγγενεσία'],
+      ),
+      TermExpression(language: 'la', form: 'transmigratio animarum', variants: ['metempsychosis']),
+      TermExpression(language: 'fa', form: 'تناسخ', transliteration: 'tanāsuḫ / čarḫa-yi zāyiš'),
+      TermExpression(language: 'syc', form: 'ܫܘܢܝܐ ܕܢܦܫܬܐ', transliteration: 'šunnāyā d-napšāṯā'),
+      TermExpression(language: 'sa', form: 'संसार', transliteration: 'saṃsāra / punarjanma'),
+      TermExpression(
+        language: 'en',
+        form: 'samsara',
+        variants: ['transmigration', 'metempsychosis'],
+      ),
+      TermExpression(
+        language: 'de',
+        form: 'Seelenwanderung',
+        variants: ['Wiedergeburtskreislauf', 'Samsara'],
+      ),
+      TermExpression(
+        language: 'fr',
+        form: 'métempsycose',
+        variants: ['transmigration des âmes', 'samsara'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'extinction-nirvana-fana',
+    label: 'Extinction / Annihilation of Ego',
+    domain: 'Mysticism / Ethics / Metaphysics',
+    sense:
+        'Cessation of craving, suffering, or egoic selfhood in ultimate peace or union (nirvāṇa / al-fanāʾ / biṭṭul ha-yesh / Erlöschen)',
+    loci: [
+      'Nāgārjuna, MMK XXV',
+      'Patañjali, Yogasūtra I.2',
+      'Al-Ghazālī, Munqidh',
+      'Schopenhauer, Die Welt als Wille und Vorstellung IV',
+    ],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الفناء',
+        transliteration: 'al-fanāʾ / al-fanāʾ fī Allāh',
+        variants: ['فناء النفس'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלפנא',
+        transliteration: 'al-fanāʾ (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'ביטול היש',
+        transliteration: 'biṭṭul ha-yesh / hitbaṭṭelut',
+        variants: ['התבטלות'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'ἀταραξία τελεία',
+        transliteration: 'ataraxía teleía / apósvēsis',
+        variants: ['ἀταραξία'],
+      ),
+      TermExpression(language: 'la', form: 'extinctio cupidinis', variants: ['annihilatio sui']),
+      TermExpression(
+        language: 'fa',
+        form: 'فنا',
+        transliteration: 'fanā / fanā fi-llāh',
+        variants: ['فنا فی الله'],
+      ),
+      TermExpression(language: 'syc', form: 'ܫܠܝܐ ܓܡܝܪܐ', transliteration: 'šelyā gmīrā'),
+      TermExpression(language: 'sa', form: 'निर्वाण', transliteration: 'nirvāṇa / kaivalya'),
+      TermExpression(language: 'en', form: 'nirvana', variants: ['ego-extinction', 'fana']),
+      TermExpression(language: 'de', form: 'Erlöschen', variants: ['Nirwana', 'Entwerdung']),
+      TermExpression(
+        language: 'fr',
+        form: 'extinction de soi',
+        variants: ['nirvāṇa', 'anéantissement mystique'],
+      ),
+    ],
+  ),
+  TermConcept(
+    id: 'abiding-mone-baqa',
+    label: 'Abiding / Subsistence in Principle',
+    domain: 'Metaphysics / Mysticism',
+    sense:
+        'Steadfast remaining of an effect in its cause or contemplative subsistence in God after ego-extinction (μονή / permansio / al-baqāʾ / sthiti)',
+    loci: ['Proclus, Elem. Theol. 30–35', 'Ibn ʿArabī, Fuṣūṣ', 'Al-Ghazālī, Iḥyāʾ IV'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'البقاء',
+        transliteration: 'al-baqāʾ / al-baqāʾ bi-llāh',
+        variants: ['البقاء بالله'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלבקא',
+        transliteration: 'al-baqāʾ (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'קיום מתמיד',
+        transliteration: 'qiyyum matmid / devequt matmedet',
+        variants: ['דבקות מתמדת'],
+      ),
+      TermExpression(language: 'grc', form: 'μονή', transliteration: 'monḗ', variants: ['μονῆς']),
+      TermExpression(language: 'la', form: 'permansio', variants: ['mansio in causa']),
+      TermExpression(language: 'fa', form: 'بقا بالله', transliteration: 'baqā bi-llāh / baqā'),
+      TermExpression(language: 'syc', form: 'ܩܘܝܡܐ ܒܐܠܗܐ', transliteration: 'quyyāmā b-ʾalāhā'),
+      TermExpression(language: 'sa', form: 'स्थिति', transliteration: 'sthiti / brahmasthiti'),
+      TermExpression(
+        language: 'en',
+        form: 'subsistence in God',
+        variants: ['ontological abiding', 'baqa'],
+      ),
+      TermExpression(language: 'de', form: 'Verharren im Ursprung', variants: ['Beharren in Gott']),
+      TermExpression(language: 'fr', form: 'manence', variants: ['subsistance en Dieu']),
+    ],
+  ),
+  TermConcept(
+    id: 'existential-anxiety',
+    label: 'Existential Anxiety / Dread',
+    domain: 'Existential Philosophy / Psychology',
+    sense:
+        'Objectless ontological dread before freedom, finitude, and responsibility (ἀγωνία / anxietas existentialis / al-qalaq al-wuǧūdī / Angst)',
+    loci: ['Kierkegaard, Frygt og Bæven', 'Pascal, Pensées'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'القلق الوجودي',
+        transliteration: 'al-qalaq al-wuǧūdī',
+        variants: ['القلق الفلسفي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלקלק אלוגודי',
+        transliteration: 'al-qalaq al-wuǧūdī (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'חרדה קיומית',
+        transliteration: 'ḥaradah qiyyumit',
+        variants: ['אימה קיומית'],
+      ),
+      TermExpression(language: 'grc', form: 'ἀγωνία', transliteration: 'agōnía'),
+      TermExpression(language: 'la', form: 'anxietas existentialis', variants: ['angustia animi']),
+      TermExpression(
+        language: 'fa',
+        form: 'اضطراب وجودی',
+        transliteration: 'iḍṭirāb-i wuǧūdī / dalhura',
+      ),
+      TermExpression(language: 'syc', form: 'ܥܩܬܐ ܕܢܦܫܐ', transliteration: 'ʿāqṯā d-napšā'),
+      TermExpression(language: 'sa', form: 'संवेग', transliteration: 'saṃvega / udvega'),
+      TermExpression(
+        language: 'en',
+        form: 'existential anxiety',
+        variants: ['existential dread', 'angst'],
+      ),
+      TermExpression(language: 'de', form: 'Existenzangst', variants: ['Angst vor der Freiheit']),
+      TermExpression(language: 'fr', form: 'angoisse existentielle', variants: ['angoisse']),
+    ],
+  ),
+  TermConcept(
+    id: 'philosophical-wonder',
+    label: 'Philosophical Wonder',
+    domain: 'Epistemology / Metaphysics',
+    sense:
+        'Awe-struck perplexity at why things are as they are, classically named the beginning of philosophy (θαυμάζειν / admiratio / al-dahša al-falsafiyya / vismaya)',
+    loci: ['Plato, Theaet. 155d', 'Aristotle, Metaph. Α.2 982b12', 'Descartes, Meditationes III'],
+    expressions: [
+      TermExpression(
+        language: 'ar',
+        form: 'الدهشة الفلسفية',
+        transliteration: 'al-dahša al-falsafiyya / al-taʿaǧǧub',
+        variants: ['التعجب الفلسفي'],
+      ),
+      TermExpression(
+        language: 'ar',
+        script: 'Hebr',
+        form: 'אלדהשה אלפלספיה',
+        transliteration: 'al-dahša al-falsafiyya (Judaeo-Arabic)',
+      ),
+      TermExpression(
+        language: 'he',
+        form: 'פליאה פילוסופית',
+        transliteration: 'peliʾah filosofit / tamah',
+        variants: ['התפלאות'],
+      ),
+      TermExpression(
+        language: 'grc',
+        form: 'θαυμάζειν',
+        transliteration: 'thaumázein',
+        variants: ['τὸ θαυμάζειν'],
+      ),
+      TermExpression(language: 'la', form: 'admiratio philosophica', variants: ['admiratio']),
+      TermExpression(
+        language: 'fa',
+        form: 'شگفتی فلسفی',
+        transliteration: 'šigiftī-yi falsafī / ḥayrat',
+      ),
+      TermExpression(language: 'syc', form: 'ܬܗܪܐ', transliteration: 'tahrā / dummārā'),
+      TermExpression(language: 'sa', form: 'विस्मय', transliteration: 'vismaya / āścarya'),
+      TermExpression(language: 'en', form: 'philosophical wonder', variants: ['thaumazein']),
+      TermExpression(language: 'de', form: 'Staunen', variants: ['philosophisches Staunen']),
+      TermExpression(
+        language: 'fr',
+        form: 'étonnement philosophique',
+        variants: ['émerveillement'],
+      ),
     ],
   ),
 ];

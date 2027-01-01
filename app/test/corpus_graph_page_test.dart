@@ -39,8 +39,22 @@ void main() {
     tester,
   ) async {
     final pack = _samplePack();
+    final ob = GraphOverlayBuilder(
+      info: PackInfo(
+        id: 'ui-overlay',
+        title: 'Discourse Notes',
+        language: 'hbo',
+        licence: Licence.parse('CC-BY-SA-4.0'),
+        attribution: 'Overlay Editor',
+        source: 'local',
+      ),
+      baseId: pack.info.id,
+      tokenCount: pack.tokenCount,
+    );
+    ob.graph.setNodeFeature('discourse', 2, 'peak');
+    final overlay = GraphOverlay.open(ob.build());
     final doc = CorpusDoc(
-      profile: CorpusProfile.of(pack),
+      profile: CorpusProfile.of(pack, overlays: [overlay]),
       aiOverview: 'Sample AI overview.',
       aiGenerated: true,
     );
@@ -48,13 +62,14 @@ void main() {
     final jumped = <String>[];
     await tester.pumpWidget(
       MaterialApp(
-        home: CorpusGraphPage(pack: pack, doc: doc, onOpenRef: jumped.add),
+        home: CorpusGraphPage(pack: pack, overlays: [overlay], doc: doc, onOpenRef: jumped.add),
       ),
     );
     await tester.pumpAndSettle();
 
     // Schema & Features tab
     expect(find.textContaining('Native FOLIO1 corpus graph'), findsOneWidget);
+    expect(find.text('Overlay: Discourse Notes [CC-BY-SA-4.0]'), findsOneWidget);
     expect(find.textContaining('overlaps_crossing'), findsOneWidget);
     expect(find.text('clause'), findsOneWidget);
 

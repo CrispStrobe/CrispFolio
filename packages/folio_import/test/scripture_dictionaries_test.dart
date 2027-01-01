@@ -111,7 +111,7 @@ void main() {
   });
 
   test('Elyot preserves historical spelling and the addition division', () {
-    final result = importElyot('''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
+    final result = importElyot1538('''<TEI xmlns="http://www.tei-c.org/ns/1.0"><text><body>
       <div type="dictionary"><head>A.</head><list>
         <item><label>Abatis,</label> two wordes made of <hi>a</hi>, and a ca<g ref="char:EOLhyphen"/>ſe.</item>
       </list></div>
@@ -120,7 +120,7 @@ void main() {
       </list></div></body></text></TEI>''', _info('elyot-1538', 'la'));
     final pack = Pack.open(result.pack.build());
     expect(pack.passageCount, 2);
-    expect(pack.layer('lemma')!.value(pack.start(0)), 'Abatis,');
+    expect(pack.layer('lemma')!.value(pack.start(0)), 'Abatis');
     expect(pack.passageText(0), contains('caſe.'));
     expect(pack.layer('section')!.value(pack.start(1)), 'addition');
   });
@@ -173,7 +173,7 @@ void main() {
     ('hebrew-strong', 8674, 'H0001', 'אָב'),
     ('abbott-smith', 5896, 'G3056', 'λόγος'),
     ('thayer-grc', 5927, 'G3056', 'λόγος'),
-    ('elyot-1538', 26338, 'Abatis,', 'Abatis,'),
+    ('elyot-1538', 26338, 'Abatis', 'Abatis'),
     ('ramminger-nlw', 21396, 'l_93133', 'cathedrarius'),
     ('autenrieth', 9824, 'ἀάατος', 'ἀάατος'),
     ('sophocles', 46916, 'A', 'A'),

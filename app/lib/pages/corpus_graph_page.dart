@@ -6,9 +6,18 @@ import 'package:material_ui/material_ui.dart';
 /// Interactive Corpus Graph Schema, Structural Query & Auto-Documentation view
 /// (`GRAPH-08`, surfacing `GRAPH-04`, `GRAPH-06`, and `GRAPH-07`).
 class CorpusGraphPage extends StatefulWidget {
-  const CorpusGraphPage({super.key, required this.pack, this.doc, this.onOpenRef});
+  const CorpusGraphPage({
+    super.key,
+    required this.pack,
+    this.overlays = const [],
+    this.doc,
+    this.onOpenRef,
+  });
 
   final Pack pack;
+
+  /// Optional stand-off `.folio-layer` overlays attached to [pack].
+  final List<GraphOverlay> overlays;
 
   /// Optional precomputed [CorpusDoc] (e.g. with opt-in LLM explanations).
   final CorpusDoc? doc;
@@ -38,8 +47,8 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
   void initState() {
     super.initState();
     _tabs = TabController(length: 3, vsync: this);
-    _graph = CorpusGraph.of(widget.pack);
-    _profile = widget.doc?.profile ?? CorpusProfile.of(widget.pack);
+    _graph = CorpusGraph.of(widget.pack, overlays: widget.overlays);
+    _profile = widget.doc?.profile ?? CorpusProfile.of(widget.pack, overlays: widget.overlays);
     final initialQuery = _profile.recipes.isNotEmpty
         ? _profile.recipes.first.query
         : (_graph.nodeTypes.length > 1 ? _graph.nodeTypes[1] : _graph.slotType);
@@ -192,6 +201,17 @@ class _CorpusGraphPageState extends State<CorpusGraphPage> with SingleTickerProv
                   'Licence: ${_profile.info.licence.id} · ${_profile.info.attribution}',
                   style: textTheme.bodySmall,
                 ),
+                if (_profile.overlays.isNotEmpty) ...[
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 6,
+                    runSpacing: 4,
+                    children: [
+                      for (final o in _profile.overlays)
+                        Chip(label: Text('Overlay: ${o.title} [${o.licence.id}]')),
+                    ],
+                  ),
+                ],
               ],
             ),
           ),

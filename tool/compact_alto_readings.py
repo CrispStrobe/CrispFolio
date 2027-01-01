@@ -17,6 +17,12 @@ from build_dataset_index import dataset_parser, generic_reader_hold, reviewed_op
 REPO = 'cstr/crispfolio-sources'
 LIMIT = 50_000_000
 TOKEN_TAGS = {'String', 'SP', 'HYP'}
+MAX_COMMIT_ATTEMPTS = 10
+
+
+def commit_retry_delay(attempt):
+    """Let concurrent corpus writers finish; bounded exponential backoff."""
+    return min(180, 15 * (2 ** attempt))
 
 
 def lname(node):
@@ -180,7 +186,7 @@ def run(out, publish, limit):
             held.append(dict(path=v['path'],reason=str(exc)[:400]));print('HELD',v['path'],str(exc)[:400],flush=True)
     (out/'screening.json').write_text(json.dumps(dict(source_revision=rev,candidates=len(candidates),staged=[v for _,v,_ in staged],held=held),ensure_ascii=False,indent=2))
     if not publish or not staged: return
-    for attempt in range(8):
+    for attempt in range(MAX_COMMIT_ATTEMPTS):
         parent=api.dataset_info(REPO).sha
         variants=read(parent,'catalog/variants.jsonl'); manifests=read(parent,'manifest.jsonl')
         current_sources={s['id']:s for s in read(parent,'catalog/sources.jsonl')}
@@ -190,6 +196,9 @@ def run(out, publish, limit):
             existing=vp.get(new['path'])
             if existing:
                 if existing['sha256']!=new['sha256']:raise ValueError('Conflicting output '+new['path'])
+                remote=Path(hf_hub_download(REPO,new['path'],repo_type='dataset',revision=parent))
+                if remote.stat().st_size!=new['bytes'] or file_sha(remote)!=new['sha256']:
+                    raise ValueError('Existing derivative read-back mismatch '+new['path'])
                 continue
             if api.file_exists(REPO,new['path'],repo_type='dataset',revision=parent):raise ValueError('Uncatalogued payload collision')
             actual=vp.get(old['path'])
@@ -205,11 +214,16 @@ def run(out, publish, limit):
         operations.append(CommitOperationAdd(path_in_repo='audit/compact-alto-'+file_sha(receipt)+'.json',path_or_fileobj=receipt))
         try: commit=api.create_commit(REPO,repo_type='dataset',parent_commit=parent,operations=operations,commit_message=f'Publish {len(added)} exact line-preserving oversized ALTO OCR reading derivatives')
         except HfHubHTTPError as err:
-            if err.response is None or err.response.status_code not in (409,412) or attempt==7:raise
-            delay = min(45, 5 * (attempt + 1))
-            print(f'COMMIT CONFLICT ({err.response.status_code}), retrying in {delay}s (attempt {attempt + 1}/8)', flush=True)
+            if err.response is None or err.response.status_code not in (409,412) or attempt+1==MAX_COMMIT_ATTEMPTS:raise
+            delay=commit_retry_delay(attempt)
+            print(f'Concurrent dataset writer; retry {attempt+2}/{MAX_COMMIT_ATTEMPTS} in {delay}s against a fresh parent',flush=True)
             time.sleep(delay)
             continue
+        for name in ('catalog/variants.jsonl','manifest.jsonl'):
+            remote=Path(hf_hub_download(REPO,name,repo_type='dataset',revision=commit.oid))
+            if file_sha(remote)!=file_sha(out/Path(name).name):raise ValueError('Catalogue read-back failed '+name)
+        remote=Path(hf_hub_download(REPO,'audit/compact-alto-'+file_sha(receipt)+'.json',repo_type='dataset',revision=commit.oid))
+        if file_sha(remote)!=file_sha(receipt):raise ValueError('Receipt read-back failed')
         for v in added:
             path=Path(hf_hub_download(REPO,v['path'],repo_type='dataset',revision=commit.oid))
             if path.stat().st_size!=v['bytes'] or file_sha(path)!=v['sha256']:raise ValueError('Read-back failed')

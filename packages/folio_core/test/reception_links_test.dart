@@ -302,10 +302,22 @@ void main() {
         'work:suhrawardi/hikmat-al-ishraq',
       );
       expect(resolveLocusWorkId('Hobbes, Leviathan XIII'), 'work:thomas-hobbes/leviathan');
+      expect(
+        resolveLocusWorkId('Maimonides, Millot ha-Higgayon 8'),
+        'work:maimonides/millot-ha-higgayon',
+      );
+      expect(resolveLocusWorkId('Aristotle, De caelo I.10 279b4'), 'work:aristotle/de-caelo');
+      expect(resolveLocusWorkId('Kant, KpV AA V.29'), 'work:kant/kritik-der-praktischen-vernunft');
+      expect(
+        resolveLocusWorkId('Hegel, Wissenschaft der Logik'),
+        'work:hegel/wissenschaft-der-logik',
+      );
+      expect(pilotReceptionLinks.length, greaterThanOrEqualTo(72));
+      expect(pilotPhilosophicalTerms.every((c) => c.loci.isNotEmpty), isTrue);
       final resolvedConcepts = pilotPhilosophicalTerms
           .where((c) => c.loci.any((l) => resolveLocusWorkId(l) != null))
           .length;
-      expect(resolvedConcepts, greaterThanOrEqualTo(150));
+      expect(resolvedConcepts, greaterThanOrEqualTo(205));
     },
   );
 }

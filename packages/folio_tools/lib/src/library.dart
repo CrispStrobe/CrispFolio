@@ -22,19 +22,69 @@ abstract interface class SearchScopeLibrary implements Library {
   Future<void> saveSearchScopes();
 }
 
+/// A library that stores stand-off [GraphOverlay] (`.folio-layer`) files
+/// anchored to installed base texts while preserving independent licences.
+abstract interface class GraphOverlayLibrary implements Library {
+  Future<List<GraphOverlay>> overlaysOf(String textId);
+  Future<void> saveOverlay(String textId, Uint8List bytes);
+  Future<bool> deleteOverlay(String textId, String overlayId);
+}
+
+/// Returns all installed stand-off [GraphOverlay]s for [textId] permitted under
+/// [forStore] licence rules, or empty if [library] does not manage overlays.
+Future<List<GraphOverlay>> overlaysFor(
+  Library library,
+  String textId, {
+  bool forStore = false,
+}) async {
+  if (library is! GraphOverlayLibrary) return const [];
+  final all = await library.overlaysOf(textId);
+  if (!forStore) return all;
+  return [
+    for (final o in all)
+      if (o.info.licence.availableInCorpus(forStore: true)) o,
+  ];
+}
+
 /// A library of packs already in memory.
-class MemoryLibrary implements WritableLibrary, SearchScopeLibrary {
-  MemoryLibrary(Iterable<Pack> packs, {SearchScopeStore? searchScopes})
-    : _packs = {for (final p in packs) p.info.id: p},
-      searchScopes = searchScopes ?? SearchScopeStore();
+class MemoryLibrary implements WritableLibrary, SearchScopeLibrary, GraphOverlayLibrary {
+  MemoryLibrary(
+    Iterable<Pack> packs, {
+    SearchScopeStore? searchScopes,
+    Map<String, List<GraphOverlay>> overlays = const {},
+  }) : _packs = {for (final p in packs) p.info.id: p},
+       searchScopes = searchScopes ?? SearchScopeStore(),
+       _overlays = {for (final e in overlays.entries) e.key: List<GraphOverlay>.of(e.value)};
 
   final Map<String, Pack> _packs;
+  final Map<String, List<GraphOverlay>> _overlays;
 
   @override
   final SearchScopeStore searchScopes;
 
   @override
   Future<void> saveSearchScopes() async {}
+
+  @override
+  Future<List<GraphOverlay>> overlaysOf(String textId) async =>
+      List.unmodifiable(_overlays[textId] ?? const <GraphOverlay>[]);
+
+  @override
+  Future<void> saveOverlay(String textId, Uint8List bytes) async {
+    final overlay = GraphOverlay.open(bytes);
+    final list = _overlays.putIfAbsent(textId, () => []);
+    list.removeWhere((o) => o.info.id == overlay.info.id);
+    list.add(overlay);
+  }
+
+  @override
+  Future<bool> deleteOverlay(String textId, String overlayId) async {
+    final list = _overlays[textId];
+    if (list == null) return false;
+    final before = list.length;
+    list.removeWhere((o) => o.info.id == overlayId);
+    return list.length < before;
+  }
 
   @override
   List<PackInfo> get packs => [for (final p in _packs.values) p.info];

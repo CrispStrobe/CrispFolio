@@ -1001,3 +1001,1058 @@ CollocationNetwork collocationNetwork(
     edges: edges,
   );
 }
+
+// ---------------------------------------------------------------------------
+// Keyness / Specificities (AntConc Keywords + TXM Specificities, DH-21)
+// ---------------------------------------------------------------------------
+
+double _round4(double v) => v.isFinite ? double.parse(v.toStringAsFixed(4)) : 0.0;
+
+/// Ranking criterion for [corpusKeyness].
+enum KeynessSort { logLikelihood, logRatio, percentDiff }
+
+/// One keyword / specificity entry comparing a target subcorpus to a reference.
+typedef KeynessItem = ({
+  String term,
+  int targetCount,
+  int referenceCount,
+  double targetPer10k,
+  double referencePer10k,
+  double logLikelihood,
+  double logRatio,
+  double percentDiff,
+  double bic,
+});
+
+/// Full keyness / specificity comparison result between two subcorpora.
+class KeynessResult {
+  const KeynessResult({
+    required this.targetName,
+    required this.referenceName,
+    required this.targetTokens,
+    required this.referenceTokens,
+    required this.sortBy,
+    required this.items,
+  });
+
+  final String targetName;
+  final String referenceName;
+  final int targetTokens;
+  final int referenceTokens;
+  final KeynessSort sortBy;
+  final List<KeynessItem> items;
+
+  /// Positive keywords (over-represented in target relative to reference).
+  List<KeynessItem> get positive => [
+    for (final i in items)
+      if (i.logLikelihood > 0) i,
+  ];
+
+  /// Negative keywords (under-represented in target relative to reference).
+  List<KeynessItem> get negative => [
+    for (final i in items)
+      if (i.logLikelihood < 0) i,
+  ];
+
+  Map<String, Object?> toJson() => {
+    'target': targetName,
+    'reference': referenceName,
+    'target_tokens': targetTokens,
+    'reference_tokens': referenceTokens,
+    'sort': sortBy.name,
+    'items': [
+      for (final i in items)
+        {
+          'term': i.term,
+          'target_count': i.targetCount,
+          'reference_count': i.referenceCount,
+          'target_per_10k': _round4(i.targetPer10k),
+          'reference_per_10k': _round4(i.referencePer10k),
+          'log_likelihood': _round4(i.logLikelihood),
+          'log_ratio': _round4(i.logRatio),
+          'percent_diff': _round4(i.percentDiff),
+          'bic': _round4(i.bic),
+        },
+    ],
+  };
+}
+
+/// Computes AntConc-style **Keyness** and TXM-style **Specificities** between
+/// [target] and [reference] subcorpora using signed Dunning Log-Likelihood ($G^2$),
+/// Hardie's Log Ratio ($\log_2(f_1 / f_2)$), %DIFF, and BIC ($G^2 - \ln N$).
+///
+/// Positive `logLikelihood` means over-represented in [target]; negative means
+/// under-represented relative to [reference].
+KeynessResult corpusKeyness(
+  Subcorpus target,
+  Subcorpus reference, {
+  bool? lemmas,
+  int minTargetCount = 1,
+  int minTotalCount = 2,
+  bool includeNegative = true,
+  KeynessSort sortBy = KeynessSort.logLikelihood,
+  int limit = 50,
+}) {
+  (Map<String, int>, int) countSubcorpus(Subcorpus sc) {
+    final counts = <String, int>{};
+    var total = 0;
+    for (final slice in sc.slices) {
+      final pack = slice.pack;
+      final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+      final layer = useLemmas
+          ? (pack.layer('lemma~') ?? pack.layer('form')!)
+          : (pack.layer('word') ?? pack.layer('form')!);
+      for (final t in slice.tokens()) {
+        final w = layer.value(t).trim();
+        if (w.isEmpty) continue;
+        counts[w] = (counts[w] ?? 0) + 1;
+        total++;
+      }
+    }
+    return (counts, total);
+  }
+
+  final (targetCounts, n1) = countSubcorpus(target);
+  final (refCounts, n2) = countSubcorpus(reference);
+  if (n1 == 0 || n2 == 0) {
+    return KeynessResult(
+      targetName: target.name,
+      referenceName: reference.name,
+      targetTokens: n1,
+      referenceTokens: n2,
+      sortBy: sortBy,
+      items: const [],
+    );
+  }
+
+  final totalN = n1 + n2;
+  final vocab = <String>{...targetCounts.keys, if (includeNegative) ...refCounts.keys};
+  final items = <KeynessItem>[];
+
+  for (final term in vocab) {
+    final a = targetCounts[term] ?? 0;
+    final b = refCounts[term] ?? 0;
+    if (a + b < minTotalCount) continue;
+    if (!includeNegative && a < minTargetCount) continue;
+    if (includeNegative && a < minTargetCount && b < minTargetCount) continue;
+
+    final e1 = n1 * (a + b) / totalN;
+    final e2 = n2 * (a + b) / totalN;
+    final g2Raw =
+        2.0 *
+        ((a > 0 && e1 > 0 ? a * math.log(a / e1) : 0.0) +
+            (b > 0 && e2 > 0 ? b * math.log(b / e2) : 0.0));
+    final rel1 = a / n1;
+    final rel2 = b / n2;
+    final signedG2 = rel1 >= rel2 ? g2Raw : -g2Raw;
+
+    // Hardie (2014) Log Ratio with 0.5 smoothing for zero cells so effect size stays finite.
+    final smoothRel1 = (a == 0 ? 0.5 : a.toDouble()) / n1;
+    final smoothRel2 = (b == 0 ? 0.5 : b.toDouble()) / n2;
+    final logRatio = math.log(smoothRel1 / smoothRel2) / math.ln2;
+
+    // Gabrielatos & Marchi %DIFF with tiny denominator floor for zero reference counts.
+    final norm1 = rel1 * 10000.0;
+    final norm2 = rel2 * 10000.0;
+    final denom = norm2 > 0 ? norm2 : (0.5 / n2) * 10000.0;
+    final pctDiff = ((norm1 - norm2) / denom) * 100.0;
+    final bic = g2Raw - math.log(totalN);
+
+    items.add((
+      term: term,
+      targetCount: a,
+      referenceCount: b,
+      targetPer10k: norm1,
+      referencePer10k: norm2,
+      logLikelihood: signedG2,
+      logRatio: logRatio,
+      percentDiff: pctDiff,
+      bic: bic,
+    ));
+  }
+
+  items.sort((x, y) {
+    final c = switch (sortBy) {
+      KeynessSort.logLikelihood => y.logLikelihood.abs().compareTo(x.logLikelihood.abs()),
+      KeynessSort.logRatio => y.logRatio.abs().compareTo(x.logRatio.abs()),
+      KeynessSort.percentDiff => y.percentDiff.abs().compareTo(x.percentDiff.abs()),
+    };
+    return c != 0 ? c : x.term.compareTo(y.term);
+  });
+
+  return KeynessResult(
+    targetName: target.name,
+    referenceName: reference.name,
+    targetTokens: n1,
+    referenceTokens: n2,
+    sortBy: sortBy,
+    items: limit > 0 && items.length > limit ? items.sublist(0, limit) : items,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Distributional Thesaurus (Sketch Engine Thesaurus parity, DH-21)
+// ---------------------------------------------------------------------------
+
+/// One distributionally similar word returned by [distributionalThesaurus].
+typedef ThesaurusEntry = ({
+  String word,
+  double similarity,
+  int frequency,
+  List<String> sharedFeatures,
+});
+
+/// Result of [distributionalThesaurus] for a target lemma or word.
+class ThesaurusResult {
+  const ThesaurusResult({
+    required this.word,
+    required this.frequency,
+    required this.usedSyntax,
+    required this.entries,
+  });
+
+  final String word;
+  final int frequency;
+  final bool usedSyntax;
+  final List<ThesaurusEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'word': word,
+    'frequency': frequency,
+    'used_syntax': usedSyntax,
+    'entries': [
+      for (final e in entries)
+        {
+          'word': e.word,
+          'similarity': _round4(e.similarity),
+          'frequency': e.frequency,
+          'shared_features': e.sharedFeatures,
+        },
+    ],
+  };
+}
+
+/// Builds a Sketch Engine–style **Distributional Thesaurus** for [targetWord]
+/// across [packs].
+///
+/// Each vocabulary item is represented by a weighted vector of contextual
+/// features (`relation:partner` when UD `head`/`relation` layers are present,
+/// or positional `L:partner` / `R:partner` collocates within ±[window] tokens
+/// otherwise). Candidates are ranked by cosine similarity against [targetWord]'s
+/// feature profile, surfacing near-synonyms and paradigmatic equivalents.
+ThesaurusResult distributionalThesaurus(
+  List<Pack> packs,
+  String targetWord, {
+  int window = 3,
+  int minFreq = 1,
+  int limit = 20,
+}) {
+  final targetKey = targetWord.trim();
+  if (targetKey.isEmpty || packs.isEmpty) {
+    return ThesaurusResult(word: targetWord, frequency: 0, usedSyntax: false, entries: const []);
+  }
+
+  final lang = packs.first.info.language;
+  final foldedTarget = fold(targetKey, lang);
+  final profiles = <String, Map<String, double>>{};
+  final freqs = <String, int>{};
+  final displayFor = <String, String>{};
+  var usedSyntax = false;
+
+  void addFeature(String itemKey, String feature) {
+    final map = profiles[itemKey] ??= {};
+    map[feature] = (map[feature] ?? 0.0) + 1.0;
+  }
+
+  for (final pack in packs) {
+    final useLemmas = pack.hasLayer('lemma~') || pack.hasLayer('lemma');
+    final keyLayer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('lemma')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    final dispLayer = useLemmas
+        ? (pack.layer('lemma') ?? keyLayer)
+        : (pack.layer('text') ?? keyLayer);
+    final headLayer = pack.layer('head');
+    final relLayer = pack.layer('relation') ?? pack.layer('deprel');
+    final hasSyntax = headLayer != null && relLayer != null;
+    if (hasSyntax) usedSyntax = true;
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final pStart = pack.start(p), pEnd = pack.end(p);
+      for (var t = pStart; t < pEnd; t++) {
+        final rawKey = keyLayer.value(t).trim();
+        if (rawKey.isEmpty) continue;
+        final key = fold(rawKey, pack.info.language);
+        if (key.isEmpty) continue;
+        freqs[key] = (freqs[key] ?? 0) + 1;
+        displayFor.putIfAbsent(key, () => dispLayer.value(t).trim());
+
+        if (hasSyntax) {
+          final h = int.tryParse(headLayer.value(t).trim());
+          final rel = relLayer.value(t).trim();
+          if (h != null && h >= pStart && h < pEnd && h != t && rel.isNotEmpty && rel != 'punct') {
+            final hRaw = keyLayer.value(h).trim();
+            final hKey = fold(hRaw, pack.info.language);
+            if (hKey.isNotEmpty) {
+              addFeature(key, '${rel}_of:$hKey');
+              addFeature(hKey, '$rel:$key');
+            }
+          }
+        } else {
+          final lo = math.max(pStart, t - window);
+          final hi = math.min(pEnd - 1, t + window);
+          for (var j = lo; j <= hi; j++) {
+            if (j == t) continue;
+            final nRaw = keyLayer.value(j).trim();
+            final nKey = fold(nRaw, pack.info.language);
+            if (nKey.isEmpty || nKey == key) continue;
+            final dir = j < t ? 'L' : 'R';
+            addFeature(key, '$dir:$nKey');
+          }
+        }
+      }
+    }
+  }
+
+  final targetProfile = profiles[foldedTarget];
+  final targetFreq = freqs[foldedTarget] ?? 0;
+  if (targetProfile == null || targetProfile.isEmpty) {
+    return ThesaurusResult(
+      word: targetWord,
+      frequency: targetFreq,
+      usedSyntax: usedSyntax,
+      entries: const [],
+    );
+  }
+
+  // Weight features with log(1 + count) to dampen high-frequency dominance.
+  Map<String, double> weighted(Map<String, double> raw) => {
+    for (final e in raw.entries) e.key: math.log(1.0 + e.value),
+  };
+
+  final wTarget = weighted(targetProfile);
+  var targetNorm = 0.0;
+  for (final v in wTarget.values) {
+    targetNorm += v * v;
+  }
+  targetNorm = math.sqrt(targetNorm);
+  if (targetNorm == 0) {
+    return ThesaurusResult(
+      word: targetWord,
+      frequency: targetFreq,
+      usedSyntax: usedSyntax,
+      entries: const [],
+    );
+  }
+
+  final entries = <ThesaurusEntry>[];
+  profiles.forEach((candKey, candProfile) {
+    if (candKey == foldedTarget) return;
+    final f = freqs[candKey] ?? 0;
+    if (f < minFreq || candProfile.isEmpty) return;
+
+    final wCand = weighted(candProfile);
+    var dot = 0.0;
+    var candNorm = 0.0;
+    final shared = <(String, double)>[];
+    for (final e in wCand.entries) {
+      candNorm += e.value * e.value;
+      final tv = wTarget[e.key];
+      if (tv != null) {
+        final contrib = tv * e.value;
+        dot += contrib;
+        shared.add((e.key, contrib));
+      }
+    }
+    if (dot <= 0 || candNorm <= 0) return;
+    final sim = dot / (targetNorm * math.sqrt(candNorm));
+    shared.sort((a, b) => b.$2.compareTo(a.$2));
+    entries.add((
+      word: displayFor[candKey] ?? candKey,
+      similarity: sim,
+      frequency: f,
+      sharedFeatures: [for (final s in shared.take(5)) s.$1],
+    ));
+  });
+
+  entries.sort((a, b) {
+    final c = b.similarity.compareTo(a.similarity);
+    return c != 0 ? c : b.frequency.compareTo(a.frequency);
+  });
+
+  return ThesaurusResult(
+    word: displayFor[foldedTarget] ?? targetWord,
+    frequency: targetFreq,
+    usedSyntax: usedSyntax,
+    entries: limit > 0 && entries.length > limit ? entries.sublist(0, limit) : entries,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Word Trends / Lexical Trajectories (Voyant Tools Trends parity, DH-21)
+// ---------------------------------------------------------------------------
+
+/// Relative-frequency trajectory for one query term across corpus segments.
+class WordTrendSeries {
+  const WordTrendSeries({
+    required this.query,
+    required this.counts,
+    required this.relativePer10k,
+    required this.totalCount,
+  });
+
+  final String query;
+  final List<int> counts;
+  final List<double> relativePer10k;
+  final int totalCount;
+
+  Map<String, Object?> toJson() => {
+    'query': query,
+    'total': totalCount,
+    'counts': counts,
+    'relative_per_10k': [for (final r in relativePer10k) _round4(r)],
+  };
+}
+
+/// Multi-series Voyant-style word-frequency trend table across sequential
+/// segments (or named work parts / packs).
+class WordTrendsResult {
+  const WordTrendsResult({
+    required this.segmentLabels,
+    required this.segmentTokens,
+    required this.series,
+  });
+
+  final List<String> segmentLabels;
+  final List<int> segmentTokens;
+  final List<WordTrendSeries> series;
+
+  Map<String, Object?> toJson() => {
+    'segments': [
+      for (var i = 0; i < segmentLabels.length; i++)
+        {'label': segmentLabels[i], 'tokens': segmentTokens[i]},
+    ],
+    'series': [for (final s in series) s.toJson()],
+  };
+}
+
+/// Computes Voyant-style relative-frequency trajectories for each query in
+/// [queries] across [packs], partitioned either into [segments] equal-sized
+/// sequential bins (`byPart == false`) or by structural parts / packs
+/// (`byPart == true`).
+WordTrendsResult wordTrends(
+  List<Pack> packs,
+  List<String> queries, {
+  int segments = 10,
+  bool byPart = false,
+}) {
+  final cleanedQueries = [
+    for (final q in queries)
+      if (q.trim().isNotEmpty) q.trim(),
+  ];
+  if (packs.isEmpty || cleanedQueries.isEmpty) {
+    return const WordTrendsResult(segmentLabels: [], segmentTokens: [], series: []);
+  }
+
+  // Build ordered list of (label, List<(Pack, int token)>).
+  final binLabels = <String>[];
+  final binCounts = <int>[];
+  final tokenToBin = <Pack, List<int>>{};
+
+  if (byPart) {
+    final partIndex = <String, int>{};
+    for (final pack in packs) {
+      final map = List<int>.filled(pack.tokenCount, -1);
+      final singlePack = packs.length == 1;
+      for (var p = 0; p < pack.passageCount; p++) {
+        final rawPart = pack.partOf(p);
+        final label = singlePack
+            ? (rawPart.isNotEmpty ? rawPart : pack.refs[p])
+            : (rawPart.isNotEmpty ? '${pack.info.id}:$rawPart' : pack.info.title);
+        final b = partIndex.putIfAbsent(label, () {
+          binLabels.add(label);
+          binCounts.add(0);
+          return binLabels.length - 1;
+        });
+        for (var t = pack.start(p); t < pack.end(p); t++) {
+          map[t] = b;
+          binCounts[b]++;
+        }
+      }
+      tokenToBin[pack] = map;
+    }
+  } else {
+    var totalTokens = 0;
+    for (final p in packs) {
+      totalTokens += p.tokenCount;
+    }
+    if (totalTokens == 0) {
+      return const WordTrendsResult(segmentLabels: [], segmentTokens: [], series: []);
+    }
+    final k = segments.clamp(1, math.min(50, totalTokens));
+    for (var i = 0; i < k; i++) {
+      binLabels.add('S${i + 1}');
+      binCounts.add(0);
+    }
+    var globalPos = 0;
+    for (final pack in packs) {
+      final map = List<int>.filled(pack.tokenCount, 0);
+      for (var t = 0; t < pack.tokenCount; t++) {
+        final b = ((globalPos * k) ~/ totalTokens).clamp(0, k - 1).toInt();
+        map[t] = b;
+        binCounts[b]++;
+        globalPos++;
+      }
+      tokenToBin[pack] = map;
+    }
+  }
+
+  final binCount = binLabels.length;
+  final outSeries = <WordTrendSeries>[];
+
+  for (final rawQ in cleanedQueries) {
+    final counts = List<int>.filled(binCount, 0);
+    var total = 0;
+    for (final pack in packs) {
+      final map = tokenToBin[pack]!;
+      final qText = !rawQ.contains(':') && !rawQ.contains('[') && pack.layerNames.contains('lemma~')
+          ? 'lemma:$rawQ'
+          : rawQ;
+      Query parsed;
+      try {
+        parsed = Query.parse(qText);
+      } catch (_) {
+        parsed = Query.parse(rawQ);
+      }
+      for (final hit in parsed.run(pack)) {
+        for (final span in hit.spans) {
+          if (span.start >= 0 && span.start < map.length) {
+            final b = map[span.start];
+            if (b >= 0 && b < binCount) {
+              counts[b]++;
+              total++;
+            }
+          }
+        }
+      }
+    }
+    final rel = [
+      for (var i = 0; i < binCount; i++)
+        binCounts[i] == 0 ? 0.0 : (counts[i] / binCounts[i]) * 10000.0,
+    ];
+    outSeries.add(
+      WordTrendSeries(query: rawQ, counts: counts, relativePer10k: rel, totalCount: total),
+    );
+  }
+
+  return WordTrendsResult(segmentLabels: binLabels, segmentTokens: binCounts, series: outSeries);
+}
+
+// ---------------------------------------------------------------------------
+// N-Grams, Lexical Bundles & Skip-Grams (AntConc / #LancsBox / TXM, DH-25)
+// ---------------------------------------------------------------------------
+
+/// One recurring contiguous n-gram or skip-gram lexical bundle.
+typedef NgramEntry = ({
+  String ngram,
+  List<String> tokens,
+  int count,
+  int range,
+  double per10k,
+  double pmi,
+});
+
+/// N-gram / skip-gram extraction result with CSV and JSON export.
+class NgramResult {
+  const NgramResult({
+    required this.n,
+    required this.maxSkip,
+    required this.totalTokens,
+    required this.rangeUnits,
+    required this.entries,
+  });
+
+  final int n;
+  final int maxSkip;
+  final int totalTokens;
+  final int rangeUnits;
+  final List<NgramEntry> entries;
+
+  Map<String, Object?> toJson() => {
+    'n': n,
+    'max_skip': maxSkip,
+    'total_tokens': totalTokens,
+    'range_units': rangeUnits,
+    'entries': [
+      for (final e in entries)
+        {
+          'ngram': e.ngram,
+          'tokens': e.tokens,
+          'count': e.count,
+          'range': e.range,
+          'per_10k': _round4(e.per10k),
+          'pmi': _round4(e.pmi),
+        },
+    ],
+  };
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('ngram,count,range,per_10k,pmi\n');
+    for (final e in entries) {
+      out.writeln('${q(e.ngram)},${e.count},${e.range},${_round4(e.per10k)},${_round4(e.pmi)}');
+    }
+    return out.toString();
+  }
+}
+
+/// Extracts contiguous [n]-grams (`maxSkip == 0`) or [maxSkip]-skip [n]-grams
+/// across [packs], reporting corpus frequency, dispersion range across texts or
+/// work parts, normalized rate per 10,000 tokens, and joint PMI cohesion.
+NgramResult corpusNgrams(
+  List<Pack> packs, {
+  int n = 3,
+  int maxSkip = 0,
+  String? contains,
+  String? startsWith,
+  int minFreq = 2,
+  int minRange = 1,
+  bool? lemmas,
+  int limit = 50,
+}) {
+  final size = n.clamp(2, 6);
+  final skip = maxSkip.clamp(0, 3);
+  if (packs.isEmpty) {
+    return NgramResult(n: size, maxSkip: skip, totalTokens: 0, rangeUnits: 0, entries: const []);
+  }
+
+  final lang = packs.first.info.language;
+  final filterContains = (contains?.trim().isEmpty ?? true) ? null : fold(contains!.trim(), lang);
+  final filterStarts = (startsWith?.trim().isEmpty ?? true) ? null : fold(startsWith!.trim(), lang);
+
+  final unigrams = <String, int>{};
+  final counts = <String, int>{};
+  final displayFor = <String, List<String>>{};
+  final rangeMap = <String, Set<String>>{};
+  final units = <String>{};
+  var totalTokens = 0;
+
+  void emitCombos(
+    List<String> keys,
+    List<String> displays,
+    int startIdx,
+    int remainingSkip,
+    List<int> chosen,
+    String unitId,
+  ) {
+    if (chosen.length == size) {
+      final chosenKeys = [for (final i in chosen) keys[i]];
+      if (filterStarts != null && chosenKeys.first != filterStarts) return;
+      if (filterContains != null && !chosenKeys.contains(filterContains)) return;
+      final gramKey = chosenKeys.join('\u0000');
+      counts[gramKey] = (counts[gramKey] ?? 0) + 1;
+      displayFor.putIfAbsent(gramKey, () => [for (final i in chosen) displays[i]]);
+      (rangeMap[gramKey] ??= <String>{}).add(unitId);
+      return;
+    }
+    final need = size - chosen.length;
+    final maxNext = math.min(keys.length - need, startIdx + remainingSkip);
+    for (var next = startIdx; next <= maxNext; next++) {
+      chosen.add(next);
+      emitCombos(keys, displays, next + 1, remainingSkip - (next - startIdx), chosen, unitId);
+      chosen.removeLast();
+    }
+  }
+
+  final singlePack = packs.length == 1;
+  for (final pack in packs) {
+    final useLemmas = lemmas ?? pack.layerNames.contains('lemma~');
+    final keyLayer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    final dispLayer = useLemmas
+        ? (pack.layer('lemma') ?? keyLayer)
+        : (pack.layer('text') ?? keyLayer);
+
+    for (var p = 0; p < pack.passageCount; p++) {
+      final rawPart = pack.partOf(p);
+      final unitId = singlePack ? (rawPart.isNotEmpty ? rawPart : pack.refs[p]) : pack.info.id;
+      units.add(unitId);
+
+      final pKeys = <String>[];
+      final pDisps = <String>[];
+      for (var t = pack.start(p); t < pack.end(p); t++) {
+        final raw = keyLayer.value(t).trim();
+        if (raw.isEmpty) continue;
+        final k = fold(raw, pack.info.language);
+        if (k.isEmpty) continue;
+        pKeys.add(k);
+        final d = dispLayer.value(t).trim();
+        pDisps.add(d.isEmpty ? k : d);
+        unigrams[k] = (unigrams[k] ?? 0) + 1;
+        totalTokens++;
+      }
+
+      if (pKeys.length < size) continue;
+      final chosen = <int>[];
+      for (var i = 0; i <= pKeys.length - size; i++) {
+        chosen
+          ..clear()
+          ..add(i);
+        emitCombos(pKeys, pDisps, i + 1, skip, chosen, unitId);
+      }
+    }
+  }
+
+  if (totalTokens == 0) {
+    return NgramResult(
+      n: size,
+      maxSkip: skip,
+      totalTokens: 0,
+      rangeUnits: units.length,
+      entries: const [],
+    );
+  }
+
+  final entries = <NgramEntry>[];
+  counts.forEach((gramKey, c) {
+    if (c < minFreq) return;
+    final rng = rangeMap[gramKey]?.length ?? 0;
+    if (rng < minRange) return;
+    final parts = gramKey.split('\u0000');
+    final pJoint = c / totalTokens;
+    var prod = 1.0;
+    for (final w in parts) {
+      prod *= (unigrams[w] ?? 1) / totalTokens;
+    }
+    final pmi = prod > 0 ? math.log(pJoint / prod) / math.ln2 : 0.0;
+    final disp = displayFor[gramKey] ?? parts;
+    entries.add((
+      ngram: disp.join(' '),
+      tokens: disp,
+      count: c,
+      range: rng,
+      per10k: (c / totalTokens) * 10000.0,
+      pmi: pmi,
+    ));
+  });
+
+  entries.sort((a, b) {
+    final c = b.count.compareTo(a.count);
+    if (c != 0) return c;
+    final r = b.range.compareTo(a.range);
+    if (r != 0) return r;
+    return b.pmi.compareTo(a.pmi);
+  });
+
+  return NgramResult(
+    n: size,
+    maxSkip: skip,
+    totalTokens: totalTokens,
+    rangeUnits: units.length,
+    entries: limit > 0 && entries.length > limit ? entries.sublist(0, limit) : entries,
+  );
+}
+
+// ---------------------------------------------------------------------------
+// Stylometry & Authorship Attribution (Burrows's & Cosine Delta, DH-26)
+// ---------------------------------------------------------------------------
+
+/// Distance metric for Burrows's Delta stylometric attribution.
+enum DeltaMetric {
+  /// Würzburg Cosine Delta ($1 - \cos(z_a, z_b)$, Evert et al. 2017).
+  cosine,
+
+  /// Classic Burrows's Delta (mean Manhattan distance over z-scored MFW).
+  classic,
+
+  /// Argamon Quadratic Delta (root mean square Euclidean distance over z-scores).
+  quadratic,
+}
+
+/// One ranked stylistic neighbor for a sample in [StylometryResult].
+typedef StylometryNeighbor = ({String sample, double distance});
+
+/// Full Burrows's Delta stylometric distance matrix and Neighbor-Joining dendrogram.
+class StylometryResult {
+  const StylometryResult({
+    required this.metric,
+    required this.mfw,
+    required this.features,
+    required this.samples,
+    required this.distances,
+    required this.newick,
+  });
+
+  final DeltaMetric metric;
+  final int mfw;
+  final List<String> features;
+  final List<String> samples;
+  final List<List<double>> distances;
+  final String newick;
+
+  /// Ranks all other samples by increasing stylometric Delta distance from [sample].
+  List<StylometryNeighbor> nearestFor(String sample) {
+    final idx = samples.indexOf(sample);
+    if (idx < 0) return const [];
+    final out = <StylometryNeighbor>[
+      for (var j = 0; j < samples.length; j++)
+        if (j != idx) (sample: samples[j], distance: distances[idx][j]),
+    ]..sort((a, b) => a.distance.compareTo(b.distance));
+    return out;
+  }
+
+  Map<String, Object?> toJson() => {
+    'metric': metric.name,
+    'mfw': mfw,
+    'feature_count': features.length,
+    'top_features': features.take(25).toList(),
+    'samples': samples,
+    'distances': [
+      for (final row in distances) [for (final d in row) _round4(d)],
+    ],
+    'newick': newick,
+  };
+
+  String toCsv() {
+    String q(String s) => '"${s.replaceAll('"', '""')}"';
+    final out = StringBuffer('sample,${samples.map(q).join(',')}\n');
+    for (var i = 0; i < samples.length; i++) {
+      final row = [for (final d in distances[i]) _round4(d).toString()].join(',');
+      out.writeln('${q(samples[i])},$row');
+    }
+    return out.toString();
+  }
+}
+
+/// Computes Burrows's Delta (Classic Manhattan, Würzburg Cosine, or Quadratic)
+/// over the top [mfw] corpus-wide Most Frequent Words z-scored across [samples].
+StylometryResult burrowsDelta(
+  Map<String, List<String>> samples, {
+  int mfw = 100,
+  DeltaMetric metric = DeltaMetric.cosine,
+}) {
+  final names = [
+    for (final e in samples.entries)
+      if (e.value.isNotEmpty) e.key,
+  ];
+  final nSamples = names.length;
+  if (nSamples < 2) {
+    return StylometryResult(
+      metric: metric,
+      mfw: mfw,
+      features: const [],
+      samples: names,
+      distances: [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)],
+      newick: nSamples == 1 ? '(${_njLabel(names.first)});' : '',
+    );
+  }
+
+  // 1. Relative frequencies per sample + global frequency ranking.
+  final globalCounts = <String, int>{};
+  final perSampleCounts = <Map<String, int>>[];
+  final perSampleTotals = <int>[];
+  for (final name in names) {
+    final toks = samples[name]!;
+    final counts = <String, int>{};
+    for (final t in toks) {
+      counts[t] = (counts[t] ?? 0) + 1;
+      globalCounts[t] = (globalCounts[t] ?? 0) + 1;
+    }
+    perSampleCounts.add(counts);
+    perSampleTotals.add(toks.length);
+  }
+
+  final rankedVocab = globalCounts.entries.toList()
+    ..sort((a, b) {
+      final c = b.value.compareTo(a.value);
+      return c != 0 ? c : a.key.compareTo(b.key);
+    });
+  final features = [for (final e in rankedVocab.take(mfw.clamp(5, 500))) e.key];
+  final fCount = features.length;
+  if (fCount == 0) {
+    return StylometryResult(
+      metric: metric,
+      mfw: mfw,
+      features: const [],
+      samples: names,
+      distances: [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)],
+      newick: '',
+    );
+  }
+
+  // 2. Relative frequency matrix [sample][feature] and column-wise z-scores.
+  final rel = [
+    for (var i = 0; i < nSamples; i++)
+      [
+        for (var j = 0; j < fCount; j++)
+          (perSampleCounts[i][features[j]] ?? 0) / perSampleTotals[i],
+      ],
+  ];
+
+  final z = [for (var i = 0; i < nSamples; i++) List<double>.filled(fCount, 0.0)];
+  for (var j = 0; j < fCount; j++) {
+    var mean = 0.0;
+    for (var i = 0; i < nSamples; i++) {
+      mean += rel[i][j];
+    }
+    mean /= nSamples;
+    var variance = 0.0;
+    for (var i = 0; i < nSamples; i++) {
+      final d = rel[i][j] - mean;
+      variance += d * d;
+    }
+    final sd = math.sqrt(variance / nSamples);
+    if (sd > 1e-12) {
+      for (var i = 0; i < nSamples; i++) {
+        z[i][j] = (rel[i][j] - mean) / sd;
+      }
+    }
+  }
+
+  // 3. Pairwise Delta distance matrix.
+  final dist = [for (var i = 0; i < nSamples; i++) List<double>.filled(nSamples, 0.0)];
+  for (var i = 0; i < nSamples; i++) {
+    for (var k = i + 1; k < nSamples; k++) {
+      double d;
+      switch (metric) {
+        case DeltaMetric.classic:
+          var sum = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            sum += (z[i][j] - z[k][j]).abs();
+          }
+          d = sum / fCount;
+        case DeltaMetric.quadratic:
+          var sumSq = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            final diff = z[i][j] - z[k][j];
+            sumSq += diff * diff;
+          }
+          d = math.sqrt(sumSq / fCount);
+        case DeltaMetric.cosine:
+          var dot = 0.0, na = 0.0, nb = 0.0;
+          for (var j = 0; j < fCount; j++) {
+            dot += z[i][j] * z[k][j];
+            na += z[i][j] * z[i][j];
+            nb += z[k][j] * z[k][j];
+          }
+          final denom = math.sqrt(na) * math.sqrt(nb);
+          d = denom > 1e-12 ? (1.0 - (dot / denom)).clamp(0.0, 2.0) : 1.0;
+      }
+      dist[i][k] = d;
+      dist[k][i] = d;
+    }
+  }
+
+  return StylometryResult(
+    metric: metric,
+    mfw: mfw,
+    features: features,
+    samples: names,
+    distances: dist,
+    newick: _styloNeighborJoiningNewick(names, dist),
+  );
+}
+
+/// Runs [burrowsDelta] directly over [packs] (or over parts of a single pack
+/// when [byPart] is true, useful for detecting composite authorship or
+/// interpolations).
+StylometryResult burrowsDeltaPacks(
+  List<Pack> packs, {
+  int mfw = 100,
+  DeltaMetric metric = DeltaMetric.cosine,
+  bool byPart = false,
+  bool? lemmas,
+}) {
+  final samples = <String, List<String>>{};
+  for (final pack in packs) {
+    final useLemmas =
+        lemmas ?? false; // Stylometry defaults to surface/folded words (function words).
+    final layer = useLemmas
+        ? (pack.layer('lemma~') ?? pack.layer('form')!)
+        : (pack.layer('word') ?? pack.layer('form')!);
+    if (byPart) {
+      for (var p = 0; p < pack.passageCount; p++) {
+        final rawPart = pack.partOf(p);
+        final key = packs.length == 1
+            ? (rawPart.isNotEmpty ? rawPart : pack.refs[p])
+            : (rawPart.isNotEmpty ? '${pack.info.id}:$rawPart' : pack.info.id);
+        final list = samples[key] ??= <String>[];
+        for (var t = pack.start(p); t < pack.end(p); t++) {
+          final w = layer.value(t).trim();
+          if (w.isNotEmpty) list.add(w);
+        }
+      }
+    } else {
+      final list = samples[pack.info.id] ??= <String>[];
+      for (var t = 0; t < pack.tokenCount; t++) {
+        final w = layer.value(t).trim();
+        if (w.isNotEmpty) list.add(w);
+      }
+    }
+  }
+  return burrowsDelta(samples, mfw: mfw, metric: metric);
+}
+
+String _njLabel(String s) => s.replaceAll(RegExp(r'[\s,:;()\[\]]+'), '_');
+
+String _styloNeighborJoiningNewick(List<String> taxa, List<List<double>> dist) {
+  final n = taxa.length;
+  if (n == 0) return '';
+  if (n == 1) return '${_njLabel(taxa.first)};';
+  if (n == 2) {
+    final h = (dist[0][1] / 2.0).toStringAsFixed(4);
+    return '(${_njLabel(taxa[0])}:$h,${_njLabel(taxa[1])}:$h);';
+  }
+  final active = [for (var i = 0; i < n; i++) i];
+  final labels = {for (var i = 0; i < n; i++) i: _njLabel(taxa[i])};
+  final d = <int, Map<int, double>>{
+    for (var i = 0; i < n; i++) i: {for (var j = 0; j < n; j++) j: dist[i][j]},
+  };
+  var nextId = n;
+
+  while (active.length > 2) {
+    final m = active.length;
+    final r = <int, double>{};
+    for (final i in active) {
+      var sum = 0.0;
+      for (final j in active) {
+        if (i != j) sum += d[i]![j]!;
+      }
+      r[i] = sum;
+    }
+    var bestI = active[0], bestJ = active[1];
+    var bestQ = double.infinity;
+    for (var a = 0; a < m; a++) {
+      for (var b = a + 1; b < m; b++) {
+        final i = active[a], j = active[b];
+        final q = (m - 2) * d[i]![j]! - r[i]! - r[j]!;
+        if (q < bestQ) {
+          bestQ = q;
+          bestI = i;
+          bestJ = j;
+        }
+      }
+    }
+    final dij = d[bestI]![bestJ]!;
+    final bi = math.max(0.0, 0.5 * dij + (r[bestI]! - r[bestJ]!) / (2 * (m - 2)));
+    final bj = math.max(0.0, dij - bi);
+    final u = nextId++;
+    labels[u] =
+        '(${labels[bestI]}:${bi.toStringAsFixed(4)},${labels[bestJ]}:${bj.toStringAsFixed(4)})';
+    d[u] = {};
+    for (final k in active) {
+      if (k == bestI || k == bestJ) continue;
+      final duk = math.max(0.0, 0.5 * (d[bestI]![k]! + d[bestJ]![k]! - dij));
+      d[u]![k] = duk;
+      d[k]![u] = duk;
+    }
+    active
+      ..remove(bestI)
+      ..remove(bestJ)
+      ..add(u);
+  }
+  final a = active[0], b = active[1];
+  final half = math.max(0.0, d[a]![b]! / 2.0).toStringAsFixed(4);
+  return '(${labels[a]}:$half,${labels[b]}:$half);';
+}

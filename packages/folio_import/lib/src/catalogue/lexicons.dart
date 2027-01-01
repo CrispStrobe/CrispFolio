@@ -219,30 +219,6 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'la',
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
-  CatalogueEntry.made(
-    4,
-    () => PackInfo(
-      id: 'elementary-lewis',
-      title: 'An Elementary Latin Dictionary',
-      author: 'Charlton T. Lewis',
-      edition: 'Elementary Lewis 1890 · Perseus TEI',
-      language: 'la',
-      licence: Licence.parse('CC-BY-SA-4.0'),
-      attribution:
-          'Charlton T. Lewis, An Elementary Latin Dictionary (New York 1890). Text provided by '
-          'Perseus Digital Library, http://www.perseus.tufts.edu, CC BY-SA 4.0. Converted for '
-          'CrispFolio: one line for each meaning, other spellings lead to their article',
-      source: 'https://github.com/PerseusDL/lexica',
-      revision: '1c34cdf756c63cf37db61bd366d733431dbd7aa0',
-      references: 'lexicon',
-      notes: const [
-        'Pinned XML SHA-256 f6087b2fcfc0d10d4a74a946bcbb45ded41b1e68ce112a39eb5b95817475195e.',
-        'Digitised from the printed book, with some errors in numbers and capitals.',
-      ],
-    ),
-    madeAt: _elementaryLewisPacks,
-  ),
-  _elyot,
   _ramminger,
   for (final language in ubsLanguages.keys) ...[
     _ubs(
@@ -278,6 +254,8 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
   _wiktionary(1, 'wikt-grc-de', 'grc', 'Ancient Greek', german: true),
   _wiktionary(9, 'wikt-la', 'la', 'Latin'),
   _wiktionary(3, 'wikt-la-de', 'la', 'Latin', german: true),
+  if (!storeBuild) _elementaryLewis,
+  _elyot1538,
   _freeDictLatDeu,
   _freeDictLatEng,
   _ingerslevDe,
@@ -365,6 +343,12 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     ),
     madeAt: CatalogueEntry.arabicPacks,
     alsoMade: true,
+  ),
+  CatalogueEntry.made(
+    4.2,
+    qamusInfo,
+    madeAt: '${CatalogueEntry.readingPacks}/qamus-1',
+    madeSha256: '16c78352d756bd7ef14d1a915f3590de90798f9b5f8e60362b032018917e0b72',
   ),
   CatalogueEntry(
     2,
@@ -724,8 +708,6 @@ CatalogueEntry _perseusLexicon(
 
 const _perseusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
-const _elementaryLewisPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
 const _turkishPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
 const _sanskritPacks =
@@ -912,4 +894,20 @@ CatalogueEntry _aquifer(
     }
     return result;
   },
+);
+
+/// Optional attributed excerpts, distributed separately under share-alike.
+PackInfo qamusInfo() => PackInfo(
+  id: 'qamus-ar',
+  title: 'al-Qāmūs al-muḥīṭ · القاموس المحيط',
+  edition: 'ILC4CLARIN · selected Arabic articles from 26 sections',
+  language: 'ar',
+  licence: Licence.parse('CC-BY-SA-4.0'),
+  attribution:
+      'Al-Fīrūzābādī. Digital edition by Ouafae Nahli, Arsalane Zarghili and Mustapha Khalfi. '
+      'ILC4CLARIN ILC-98, ILC-101 and ILC-105 through ILC-128. Selected Arabic articles '
+      'reformatted by CrispFolio, without the automatic translation links. '
+      'CC BY-SA 4.0 https://creativecommons.org/licenses/by-sa/4.0/',
+  source: 'https://hdl.handle.net/20.500.11752/ILC-97',
+  references: 'lexicon',
 );

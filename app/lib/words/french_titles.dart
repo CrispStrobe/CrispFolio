@@ -412,20 +412,13 @@ const frenchTitles = {
   "Apology of the Augsburg Confession": "Apologie de la Confession d’Augsbourg",
   "Heidelberg Catechism": "Catéchisme de Heidelberg",
   "E. R. Good & Bro. · 1879": "E. R. Good & Bro. · 1879",
-  'Strong’s Hebrew and Aramaic Dictionary': 'Dictionnaire hébreu et araméen de Strong',
-  'Open Scriptures HebrewStrong XML': 'Open Scriptures · HebrewStrong (XML)',
   'A Dictionary of the Targumim, the Talmud Babli and Yerushalmi, and the Midrashic Literature':
       'Dictionnaire du Targoum, du Talmud et du Midrash de Jastrow',
   'London: Luzac, 1903 · Sefaria TEI, print-collated':
       'Londres : Luzac 1903 · TEI Sefaria, collationné avec l’imprimé',
-  'A Manual Greek Lexicon of the New Testament': 'Lexique grec du Nouveau Testament',
-  'Abbott-Smith 1922 · TEI': 'Abbott-Smith 1922 · TEI',
   'Thayer’s Greek-English Lexicon of the New Testament':
       'Lexique grec-anglais du Nouveau Testament de Thayer',
   '1889 · digitized CC0 text': '1889 · texte numérisé CC0',
-  'Greek–English Lexicon of the New Testament': 'Lexique grec-anglais du Nouveau Testament',
-  'Dodson 2010, Sandborg-Petersen 2012, Biblical Humanities XML':
-      'Dodson 2010, Sandborg-Petersen 2012, XML de Biblical Humanities',
   'Wiktionary: Turkish, with English definitions': 'Wiktionnaire : turc, définitions anglaises',
   'Wiktionary: Turkish, with German definitions': 'Wiktionnaire : turc, définitions allemandes',
   'Wiktionary: Arabic, with German definitions': 'Wiktionnaire : arabe, définitions allemandes',
@@ -467,4 +460,17 @@ const frenchTitles = {
       'Lexique grec des périodes romaine et byzantine',
   '1887 · Ionian University OCR/TEI, PTA':
       '1887 · OCR/TEI de l’université ionienne, PTA',
+  "al-Qāmūs al-muḥīṭ · القاموس المحيط": "al-Qāmūs al-muḥīṭ · القاموس المحيط",
+  "ILC4CLARIN · selected Arabic articles from 26 sections":
+      "ILC4CLARIN · articles arabes sélectionnés de 26 sections",
+  if (!storeBuild)
+    'An Elementary Latin Dictionary (Lewis 1890)':
+        'Dictionnaire élémentaire latin-anglais (Lewis 1890)',
+  if (!storeBuild)
+    'American Book Company, 1890 · Perseus TEI (17,582 entries)':
+        'American Book Company, 1890 · Perseus TEI (17\u202F582 entrées)',
+  'The Dictionary of Syr Thomas Eliot Knyght (1538)':
+      'The Dictionary of Syr Thomas Eliot Knyght (1538)',
+  'London 1538 · EEBO-TCP Phase 1 TEI (26,338 entries)':
+      'Londres 1538 · EEBO-TCP Phase 1 TEI (26\u202F338 entrées)',
 };

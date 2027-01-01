@@ -186,7 +186,7 @@ class _EntryState extends State<_Entry> {
     final info = shelf.packById(id)!;
     final text = _text;
     final long = text.length > 420;
-    final arabicBody = id == 'lisan-ar';
+    final arabicBody = id == 'lisan-ar' || id == 'qamus-ar';
     final style = readingStyle(context, arabicBody ? 'ar' : 'en', shelf.textSize * 0.88);
     return Padding(
       padding: const EdgeInsets.only(top: 18),
