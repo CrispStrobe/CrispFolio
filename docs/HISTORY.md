@@ -2,6 +2,10 @@
 
 Completed plan items and lanes, newest first.
 
+## 2027-01-01
+
+- Added [contextual Georges checks](../tool/GEORGES.md#corroborating-sparse-senses) for supported readings previously blocked by single citations. Sentence glosses can use an aligned syntax tag to disambiguate a lemma. Readers can choose it manually when the form remains ambiguous.
+
 ## 2026-12-31
 
 - **CAT-10 Variant passage researcher (structured retrieval candidates & benchmarks).**
