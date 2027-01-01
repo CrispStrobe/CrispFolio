@@ -22,6 +22,8 @@ ByT5 recovered `aīam → animam` and `vinoꝝ → vinorum`. It supplied `homin
 
 The pilot used Transformers 5.5.0. Before inference it checked the encoder embeddings, decoder embeddings, and output head against their separate safetensors entries. The CANINE input used the final 40 codepoints of the first line and the first 40 of the second, joined by `↵`. Printed division marks were withheld from the classifier to measure what the text model can recover. [Pinned models and results](benchmarks/dux-salamanca-development-results.json)
 
+In the CrispEmbed port check, Transformers and native ByT5 both produced `aiudam` from the shorter phrase `videt homo aīam ſuã cupidam` with decomposed combining marks. The development panel used a longer NFC window and got `animam`. The two trials vary both context and Unicode composition, so the next independent panel should vary those factors one at a time. Preserve the source text and retain the exact model-input normalization in the receipt. [Native ByT5 parity receipt](https://github.com/CrispStrobe/CrispEmbed/blob/ed7d10de39ee53e2a0e7998796508aa77c88894d/docs/validation/byt5-salamanca/salamanca-f32.json) · [CANINE CPU port](https://github.com/CrispStrobe/CrispEmbed/pull/467)
+
 ## Reproduce the comparison
 
 Run on an existing Colab GPU session or a remote CPU with sufficient memory. Install `torch` and `transformers==5.5.0`. The inputs are short UTF-8 e-text snippets and labels.
