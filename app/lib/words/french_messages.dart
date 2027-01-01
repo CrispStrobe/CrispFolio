@@ -2,7 +2,8 @@
 /// remarks. The packages themselves only speak English, for the command line
 /// and for other programs. What is missing here stays English.
 const frenchMessages = {
-  "{0}: Unknown text format \"{1}\". Available: {2}": "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
+  "{0}: Unknown text format \"{1}\". Available: {2}":
+      "{0} · Format de texte inconnu « {1} ». Formats disponibles · {2}",
   "Graph query for {0}: {1}": "Requête de graphe pour {0} · {1}",
   "No Hebrew WordNet lemmas": "Aucun lemme dans le WordNet hébreu",
   // Research recipes and analysis results
@@ -165,6 +166,8 @@ const frenchMessages = {
   'This annotation layer is already attached.': 'Cette couche d’annotations est déjà jointe.',
   "Incomplete reader index": "Index de lecture incomplet",
   "Different reader index revision": "Version différente de l’index de lecture",
+  "The published reader catalogue is unavailable.":
+      "Le catalogue de lecture publié est indisponible.",
   "Classical Arabic needs CRISPNLP_AR_MANIFEST and CRISPNLP_AR_SHA256":
       "L’arabe classique nécessite CRISPNLP_AR_MANIFEST et CRISPNLP_AR_SHA256",
   "The source has no readable text": "La source ne contient aucun texte lisible",
