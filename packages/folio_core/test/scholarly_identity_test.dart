@@ -170,8 +170,8 @@ void main() {
   test(
     'SCH-04 expanded registry covers 54+ authors and 77+ works across Syriac, Arabic, Persian, Hebrew, Sanskrit, and European traditions',
     () {
-      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(80));
-      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(115));
+      expect(canonicalScholarlyAuthors.length, greaterThanOrEqualTo(88));
+      expect(canonicalScholarlyWorks.length, greaterThanOrEqualTo(125));
       // Every work must reference an existing canonical author ID.
       final authorIds = {for (final a in canonicalScholarlyAuthors) a.id};
       for (final w in canonicalScholarlyWorks) {
@@ -193,6 +193,13 @@ void main() {
       expect(lookupScholarlyAuthor('فخر الدين الرازي')?.id, 'author:fakhr-al-din-al-razi');
       expect(lookupScholarlyAuthor('نصیرالدین طوسی')?.id, 'author:nasir-al-din-al-tusi');
       expect(lookupScholarlyAuthor('दिङ्नाग')?.id, 'author:dignaga');
+      expect(lookupScholarlyAuthor('Παρμενίδης')?.id, 'author:parmenides');
+      expect(lookupScholarlyAuthor('Ἡράκλειτος')?.id, 'author:heraclitus');
+      expect(lookupScholarlyAuthor('Ἐπίκουρος')?.id, 'author:epicurus');
+      expect(lookupScholarlyAuthor('Jean Scot Érigène')?.id, 'author:john-scottus-eriugena');
+      expect(lookupScholarlyAuthor('भर्तृहरि')?.id, 'author:bhartrhari');
+      expect(lookupScholarlyAuthor('रामानुज')?.id, 'author:ramanuja');
+      expect(lookupScholarlyAuthor('إدموند هوسرل')?.id, 'author:edmund-husserl');
 
       expect(lookupScholarlyWork('ܐܝܣܐܓܘܓܐ')?.id, 'work:porphyry/isagoge');
       expect(lookupScholarlyWork('إيساغوجي')?.id, 'work:porphyry/isagoge');
@@ -216,6 +223,24 @@ void main() {
       );
       expect(lookupScholarlyWork('Science of Logic')?.id, 'work:hegel/wissenschaft-der-logik');
       expect(lookupScholarlyWork('Essais de Théodicée')?.id, 'work:leibniz/theodicee');
+      expect(lookupScholarlyWork('Periphyseon')?.id, 'work:john-scottus-eriugena/periphyseon');
+      expect(lookupScholarlyWork('वाक्यपदीय')?.id, 'work:bhartrhari/vakyapadiya');
+      expect(lookupScholarlyWork('श्रीभाष्य')?.id, 'work:ramanuja/sribhashya');
+      expect(lookupScholarlyWork('المستصفى')?.id, 'work:al-ghazali/al-mustasfa');
+
+      final authorsTsv = exportScholarlyAuthorsTsv(canonicalScholarlyAuthors);
+      expect(
+        authorsTsv,
+        startsWith('author_id\tpreferred_name\tfloruit\taliases\tscript_variants\texternal_ids\n'),
+      );
+      expect(authorsTsv, contains('author:john-scottus-eriugena\tJohn Scottus Eriugena\t'));
+
+      final worksTsv = exportScholarlyWorksTsv(canonicalScholarlyWorks);
+      expect(
+        worksTsv,
+        startsWith('work_id\tauthor_id\tpreferred_title\toriginal_language\ttitle_variants\n'),
+      );
+      expect(worksTsv, contains('work:bhartrhari/vakyapadiya\tauthor:bhartrhari\t'));
     },
   );
 }
