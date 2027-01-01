@@ -1,5 +1,5 @@
 // Adapted from CrisperWeaver web/speech/engine-worker.js (b0de1d07).
-// CrispASR cd2f7810, single-thread artifact 18283155361, runs off the UI thread.
+// CrispASR 9c105682, single-thread artifact 18397676727, runs off the UI thread.
 'use strict';
 importScripts('libwhisper.js');
 const dir = '/home/web_user/.cache/crispasr/';
@@ -12,6 +12,24 @@ async function requiredFiles(language, selected, backend = 'kokoro') {
   const response = await fetch('../assets/assets/crispasr.json');
   if (!response.ok) throw Error('CrispASR catalogue HTTP '+response.status);
   const items = await response.json();
+  if (backend === 'chatterbox') {
+    if (selected !== 'chatterbox-t3-q4_k.gguf') throw Error('Unsupported Chatterbox model');
+    return [['/tts.gguf',selected],['/s3gen.gguf','chatterbox-s3gen-q4_k.gguf']].map(([path,name])=>{
+      const item = items.find(row => row.backend === backend && row.url.endsWith('/'+name) &&
+        row.languages.includes(language));
+      if (!item?.url.startsWith('https://huggingface.co/cstr/chatterbox-GGUF/') || !item.sha256)
+        throw Error('Unsupported Chatterbox language');
+      return [path,item.url,item.sha256,item.bytes];
+    });
+  }
+  if (backend === 'tiny-voca') {
+    const item = items.find(row => row.backend === backend && row.kind === 'tts' &&
+      row.url.endsWith('/'+selected) && row.languages.includes(language));
+    if (!/^tiny-voca-(f16|f32|q4_0)\.gguf$/.test(selected) ||
+        !item?.url.startsWith('https://huggingface.co/cstr/tiny-voca-GGUF/') || !item.sha256)
+      throw Error('Unsupported Tiny-Voca model');
+    return [['/tts.gguf',item.url,item.sha256,item.bytes]];
+  }
   if (backend === 'pokka-tts') {
     const item = items.find(row => row.backend === backend && row.kind === 'tts' &&
       row.url.endsWith('/'+selected) && row.languages.includes(language));
@@ -83,7 +101,9 @@ async function asset(url, digest, size, label) {
   if (!stored) await cache?.put(url,new Response(bytes)).catch(() => {});
   return bytes;
 }
-async function open(language, selected, backend) {
+async function open(language, selected, backend, speaker) {
+  if (backend === 'tiny-voca' && !['arcs_male','arcs_female'].includes(speaker))
+    throw Error('Unsupported Tiny-Voca speaker');
   const m = await whisper_factory();
   m.FS_createPath('/',dir.slice(1,-1),true,true);
   const all = await requiredFiles(language, selected, backend);
@@ -99,6 +119,12 @@ async function open(language, selected, backend) {
     if (m.ttsSetVoice('/voice.gguf','') !== 0) throw Error('Kokoro voice');
     m.FS_unlink('/voice.gguf');
     m.sessionSetSourceLanguage(language);
+  } else if (backend === 'chatterbox') {
+    if (m.ttsSetCodecPath('/s3gen.gguf') !== 0) throw Error('Chatterbox S3Gen');
+    m.FS_unlink('/s3gen.gguf');
+    if (m.sessionSetTargetLanguage(language) !== 0) throw Error('Chatterbox language');
+  } else if (backend === 'tiny-voca') {
+    if (m.ttsSetSpeakerName(speaker) !== 0) throw Error('Tiny-Voca speaker');
   } else {
     // Pokka has an embedded preset per language. An unset target defaults to English.
     if (m.sessionSetTargetLanguage(language) !== 0) throw Error('Pokka language');
@@ -107,10 +133,10 @@ async function open(language, selected, backend) {
   return m;
 }
 let engine;
-onmessage = async ({data:{language,text,selected,backend = 'kokoro'}}) => {
+onmessage = async ({data:{language,text,selected,speaker,backend = 'kokoro'}}) => {
   try {
     if (!text.trim() || text.length > 500) throw Error('Invalid input');
-    const m = await (engine ??= open(language,selected,backend));
+    const m = await (engine ??= open(language,selected,backend,speaker));
     postMessage({stage:'…'});
     const pcm = Float32Array.from(m.ttsSynthesize(text));
     if (!pcm.length || !pcm.every(Number.isFinite) || !pcm.some(x=>Math.abs(x)>0.0001)) throw Error('Empty PCM');
