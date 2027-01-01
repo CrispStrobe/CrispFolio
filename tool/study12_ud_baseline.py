@@ -315,7 +315,7 @@ def run(manifest, language, out):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--language", choices=["la", "sa"], required=True)
+    parser.add_argument("--language", choices=["la", "sa", "grc"], required=True)
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     manifest = json.loads(MANIFEST.read_text(encoding="utf-8"))
