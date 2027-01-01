@@ -423,6 +423,8 @@ void main() {
       ...editions,
       for (final p in ['core', 'import', 'tools', 'translate', 'analysis'])
         ..._code('../packages/folio_$p/lib'),
+      // Native model configuration errors are shared with CrispOffice.
+      File('../packages/crisp_language/lib/src/crispnlp_native.dart').readAsStringSync(),
       ..._code('lib'),
     ].join('\n').replaceAll(r'\', '');
     for (final lang in _translations) {

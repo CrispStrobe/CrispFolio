@@ -57,6 +57,10 @@ class _ArabicBrowserModels extends FakeModels {
               'end': start + 8,
               'text': 'الحق',
               'pos': 'NOUN',
+              'selected': i == 1 ? 0 : -1,
+              'analyses': [
+                {'diac': 'الحَقِّ', 'lex': 'حَقّ', 'pos': 'noun'},
+              ],
               'segments': const <Object?>[],
               'dep': i == 0 ? 'root' : 'nmod',
               'head': 0,
@@ -293,6 +297,7 @@ void main() {
     await tester.tap(find.textContaining('Download CrispNLP v3'));
     await tester.pumpAndSettle();
     expect(find.textContaining('2. الحق', findRichText: true), findsOneWidget);
+    expect(find.textContaining('حَقّ · noun · الحَقِّ', findRichText: true), findsOneWidget);
     expect(find.textContaining('→ 1. الحق', findRichText: true), findsOneWidget);
     expect(find.bySemanticsLabel(RegExp('→ 1. الحق')), findsWidgets);
     await tester.ensureVisible(find.text('Syntax'));

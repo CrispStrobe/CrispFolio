@@ -100,3 +100,29 @@ printf '%s\n' 'قِفَا نَبْكِ مِنْ ذِكْرَى حَبِيبٍ و
 ```
 
 For historical benchmark numbers and model release evaluations, see [HISTORY.md](HISTORY.md) and the upstream [CrispEmbed validation reports](https://github.com/CrispStrobe/CrispEmbed).
+
+## Optional classical Arabic morphology on desktop
+
+For the standalone `crisp-ar` helper, configure these variables before starting
+the desktop reader or CLI. Point them to an existing local [proofing-bin
+bundle](https://huggingface.co/cstr/camel-morph-msa-v1.0/tree/d5364e04af7a40b0c9044ed127606e585be15272/proofing-bin).
+The Arabic CrispNLP model is still required.
+
+```sh
+export CRISPNLP_CLASSICAL=1 CRISPEMBED_AR_MORPH=1
+export CRISPNLP_AR_MANIFEST=/absolute/path/to/proofing-bin/manifest.json
+export CRISPNLP_AR_SHA256=357540af897af5dd2a0f7fc84518cc875c4481e3e566c30ca0a5043a52290f71
+# Optional hint for selecting among analyses
+export CRISPNLP_AR_ICHKIL=/absolute/path/to/ichkil-q8_0.gguf
+```
+
+The optional file is [Ichkil 0.3 Q8](https://huggingface.co/cstr/ichkil-GGUF/blob/e34a516ccb4105939ac611bb1b665117f8563358/ichkil-q8_0.gguf),
+the same weights as `marks-arabic`. The app checks its SHA-256 before launching
+the helper. An invalid configured path or digest stops the request. Unset
+`CRISPNLP_AR_ICHKIL` to disable the hints. These settings have no effect on
+browser models or the separate full `crispnlp` executable.
+
+The neural POS applies to the written token. The CAMeL line shows the
+candidate lemma, stem category and vocalized form. Clitics can make the two
+categories differ. Vowel hints influence candidate choice without replacing
+the edition text or the neural tag. See the [contrast test](ARABIC-RESOURCE-REVIEW.md#paired-context-check).
