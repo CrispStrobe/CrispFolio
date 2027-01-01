@@ -175,10 +175,12 @@
       "status": "integrated",
       "hf_revision": "c78bed43603876d1235f41653f00049239d7472f",
       "hf_path": "lexicons/b/elementary-lewis/elementary-lewis.xml",
-      "pack_revision": "8861e76040cf889538339bcda318fb93ed56313c",
+      "pack_revision": "443344e24bcd844c3385c53c80ffa0c16099b994",
       "pack_path": "packs/elementary-lewis.folio.gz",
       "catalogue_id": "elementary-lewis",
-      "articles": 17582
+      "articles": 17582,
+      "pack_bytes": 4944083,
+      "pack_sha256": "fd1ae841274aab7b1699118c8ab27e09f195307bc80a7e2c0e888a338e6299fa"
     },
     {
       "id": "ramminger-nlw",

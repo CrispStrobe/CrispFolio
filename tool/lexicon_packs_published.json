@@ -594,6 +594,17 @@
           "sha256": "cf03277e40e3e61d96fbb78727f462e77243d2587f5a5d0bbfb5259f3279a759"
         }
       ]
+    },
+    {
+      "revision": "443344e24bcd844c3385c53c80ffa0c16099b994",
+      "note": "Rebuilt Elementary Lewis pack with unified Perseus structured-lexical importer.",
+      "files": [
+        {
+          "path": "packs/elementary-lewis.folio.gz",
+          "bytes": 4944083,
+          "sha256": "fd1ae841274aab7b1699118c8ab27e09f195307bc80a7e2c0e888a338e6299fa"
+        }
+      ]
     }
   ]
 }

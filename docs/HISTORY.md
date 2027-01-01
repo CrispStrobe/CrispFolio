@@ -4,6 +4,9 @@ Completed plan items and lanes, newest first.
 
 ## 2027-01-01
 
+- **Rebuilt Elementary Lewis pack with unified Perseus structured-lexical import (HF `443344e24bcd844c3385c53c80ffa0c16099b994`).**
+  - Regenerated `elementary-lewis` (17,582 articles, 4,944,083 bytes, SHA-256 `fd1ae841…`), updated its catalogue pin/size and source-audit receipt, and verified index/file read-back.
+
 - **Rebuilt all 35 CAMENA Thesaurus packs with unified structured lexical import (HF `8f67eaa0dceadf180fb13db508a2466a7b077222`).**
   - Rebuilt and published the 35 Tier B `camena-*` packs (145,763+ articles; 127 MB compressed) after the TEI/entry-notes fixes; catalogue pins/sizes/`madeSha256`, publication register and audit receipts updated, verified against `packs/index.jsonl`.
 

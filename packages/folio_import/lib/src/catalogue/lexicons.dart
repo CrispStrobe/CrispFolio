@@ -220,7 +220,7 @@ final List<CatalogueEntry> _lexiconsAndCommentaries = [
     'Charlton T. Lewis and Charles Short, A Latin Dictionary, Oxford 1879',
   ),
   CatalogueEntry(
-    4,
+    4.9,
     () => PackInfo(
       id: 'elementary-lewis',
       title: 'An Elementary Latin Dictionary',
@@ -866,7 +866,7 @@ CatalogueEntry _perseusLexicon(
 const _perseusPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/b50996a73ef3451db3fa59fe619ed6ab05d25beb/packs';
 const _elementaryLewisPacks =
-    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/8861e76040cf889538339bcda318fb93ed56313c/packs';
+    'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/443344e24bcd844c3385c53c80ffa0c16099b994/packs';
 const _turkishPacks =
     'https://huggingface.co/datasets/cstr/crispfolio-sources/resolve/31f83ebec7f959656216eeb7b14fe757b373f994/packs';
 const _sanskritPacks =
