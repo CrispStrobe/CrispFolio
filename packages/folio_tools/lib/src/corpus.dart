@@ -86,7 +86,7 @@ Iterable<UserFile> unzipped(Iterable<UserFile> files, {int maxBytes = _maxArchiv
     }
     // Packed the same way each time, so that a file is known again.
     out.add((
-      name: f.name,
+      name: _bundleName(f.name),
       bytes: ZipEncoder().encodeBytes(archive, level: 0, modified: DateTime(2000)),
     ));
   }
@@ -95,6 +95,16 @@ Iterable<UserFile> unzipped(Iterable<UserFile> files, {int maxBytes = _maxArchiv
     for (final f in all)
       if (!done.contains(f) && (out.isEmpty || !besideDictionary(f.name))) f,
   ];
+}
+
+String _bundleName(String name) {
+  final normalized = _path(name);
+  if (normalized.toLowerCase().endsWith('/otype.tf')) {
+    final parent = normalized.substring(0, normalized.length - '/otype.tf'.length);
+    final dir = parent.split('/').last;
+    if (dir.isNotEmpty) return '$dir.zip';
+  }
+  return name;
 }
 
 /// Whether [name] is that of the licence or the instructions which come with a
@@ -109,6 +119,15 @@ bool besideDictionary(String name) => RegExp(
 /// names which others belong to it.
 bool Function(String name)? belongingTo(UserFile f) {
   final name = _path(f.name).toLowerCase();
+  if (name == 'otype.tf' || name.endsWith('/otype.tf')) {
+    final slash = name.lastIndexOf('/');
+    final dir = slash < 0 ? '' : name.substring(0, slash + 1);
+    return (other) {
+      final path = _path(other).toLowerCase();
+      if (!path.endsWith('.tf') || !path.startsWith(dir)) return false;
+      return !path.substring(dir.length).contains('/');
+    };
+  }
   if (name.endsWith('.ifo')) {
     final stem = _starDictStem(f.name);
     return (other) => _starDictStem(other) == stem;
@@ -205,7 +224,18 @@ String? _zipFormat(Archive archive) {
     if (names.any((n) => n.toLowerCase().endsWith('.ifo'))) return 'stardict';
     if (names.any((n) => n.toLowerCase().endsWith('.conf'))) return 'sword';
   }
-  return names.contains('META-INF/container.xml') ? 'epub' : null;
+  if (names.contains('META-INF/container.xml')) return 'epub';
+  var otypeCount = 0;
+  var hasOslots = false;
+  for (final p in archive) {
+    if (!p.isFile || p.name.startsWith('__MACOSX/')) continue;
+    final base = p.name.split('/').last;
+    if (base.startsWith('.')) continue;
+    final lower = base.toLowerCase();
+    if (lower == 'otype.tf') otypeCount++;
+    if (lower == 'oslots.tf') hasOslots = true;
+  }
+  return otypeCount == 1 && hasOslots ? 'tf' : null;
 }
 
 bool _isFolioFile(UserFile file) => file.name.toLowerCase().endsWith('.folio');
@@ -270,6 +300,7 @@ class CorpusImport {
     this.prefix = '',
     this.again = false,
     this.replace = true,
+    this.preserveGraph = false,
   });
 
   final Library library;
@@ -290,6 +321,9 @@ class CorpusImport {
   /// Whether a file takes the place of the text made from a file of the same
   /// name before. Otherwise both stay.
   final bool replace;
+
+  /// Whether TEI, ALTO, and PAGE XML imports also write native `FOLIO1` `graph.*` sections.
+  final bool preserveGraph;
 
   /// The text that [file] would replace.
   PackInfo? earlier(UserFile file) {
@@ -376,9 +410,12 @@ class CorpusImport {
     }
     // Avoid expanding a large typed byte buffer into a list of boxed integers.
     final leading = own['base'] ?? facts['base'];
-    final input = footnotes == null && leading == null
+    final input = footnotes == null && leading == null && !preserveGraph
         ? file.bytes
-        : [...file.bytes, ...utf8.encode('${footnotes ?? ''}${leading ?? ''}')];
+        : [
+            ...file.bytes,
+            ...utf8.encode('${footnotes ?? ''}${leading ?? ''}${preserveGraph ? ':graph' : ''}'),
+          ];
     final revision = 'sha256:${sha256.convert(input)}';
     if (_ids[base]?.revision == revision && !again) return Imported(file.name, same: base);
     final kind = format != 'auto'
@@ -449,6 +486,7 @@ class CorpusImport {
           codes: codes,
           footnotes: footnotes,
           base: leading,
+          preserveGraph: preserveGraph,
         );
     }
     // Names such as `lat-deu` say which language is explained.

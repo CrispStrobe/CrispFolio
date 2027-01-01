@@ -496,6 +496,7 @@ Future<void> showAbout(
                       forStore: forStore,
                       pack: pack,
                       library: shelf?.has(pack.info.id) == true ? shelf : null,
+                      service: shelf?.service?.missing == null ? shelf?.service : null,
                       onOpenRef: onOpenRef == null
                           ? null
                           : (ref) {
