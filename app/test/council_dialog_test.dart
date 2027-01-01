@@ -3,6 +3,24 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
+  testWidgets('place and date filters retain the original targets', (tester) async {
+    await tester.pumpWidget(const MaterialApp(home: Scaffold()));
+    var index = 0;
+    final result = showCouncilGuide(tester.element(find.byType(Scaffold)), (_) => index++);
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Nicaea'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsNWidgets(2));
+    await tester.ensureVisible(find.text('700–799'));
+    await tester.tap(find.text('700–799'));
+    await tester.pumpAndSettle();
+    expect(find.byType(ListTile), findsOneWidget);
+    await tester.ensureVisible(find.text('787 · Nicaea II'));
+    await tester.tap(find.text('787 · Nicaea II'));
+    await tester.pumpAndSettle();
+    expect(await result, 6);
+  });
+
   testWidgets('councils follow chronology and return the resolved passage', (tester) async {
     await tester.pumpWidget(const MaterialApp(home: Scaffold()));
     final refs = <String>[];
