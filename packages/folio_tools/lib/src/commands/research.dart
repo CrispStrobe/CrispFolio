@@ -343,6 +343,14 @@ Future<List<Json>> _runAnalysis(
         });
       }
       return rows;
+    case 'examples':
+      return researchFeatureExamples(
+        slice(),
+        layer: args.string('layer'),
+        value: args.string('value'),
+        window: window(),
+        limit: args.number('limit', 100, 0, 1000000),
+      );
     case 'kwic':
       final result = kwicConcordance(
         targets,
