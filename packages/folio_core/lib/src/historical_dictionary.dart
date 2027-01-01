@@ -890,7 +890,7 @@ List<HistoricalDictionaryEntry> extractHistoricalDictionaryEntries(
         : (lemmaVal.isNotEmpty ? lemmaVal : textLayer.value(start).trim());
     final lemma = lemmaVal.isNotEmpty ? lemmaVal : ref;
     final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim().toLowerCase();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn).toLowerCase();
 
     if (rawQuery.isNotEmpty) {
       final matchesExact =
@@ -1477,6 +1477,29 @@ String entryPosOf(Pack dictionary, int passage) {
   return (dictionary.layer('morph')?.value(start) ?? '').trim();
 }
 
+/// Returns the editorial/OCR review status for [passage] in [dictionary],
+/// checking `head.review`, the `review` token layer (e.g. Sophocles/Thayer),
+/// and pack-level `needs_review` metadata in [PackInfo] (for already-built OCR
+/// packs whose TEI `<note>` omitted `type="review"`).
+String entryReviewStatusOf(Pack dictionary, int passage, {Annotation? headAnn}) {
+  final head =
+      headAnn ?? dictionary.annotationsOf(passage).where((a) => a.type == 'head').firstOrNull;
+  final fromHead = (head?.data['review'] ?? '').trim();
+  if (fromHead.isNotEmpty) return fromHead;
+  final start = dictionary.start(passage);
+  if (start < dictionary.end(passage)) {
+    final fromLayer = (dictionary.layer('review')?.value(start) ?? '').trim();
+    if (fromLayer.isNotEmpty) return fromLayer;
+  }
+  final info = dictionary.info;
+  final meta = '${info.title} ${info.edition ?? ''} ${info.attribution} ${info.notes.join(' ')}'
+      .toLowerCase();
+  if (meta.contains('needs_review') || meta.contains('needs review')) {
+    return 'needs_review';
+  }
+  return '';
+}
+
 String _conciseGloss(String text) {
   final line = text.split('\n').first.trim();
   final cleaned = line
@@ -1818,7 +1841,7 @@ LexiconLemmaSearchPage searchLexiconLemmas(
     }
     if (rank == null) continue;
 
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     final senses = extractArticleSenses(
       dictionary,
       p,
@@ -2049,7 +2072,7 @@ LexiconSenseSearchPage searchLexiconSenses(
 
     anns ??= dictionary.annotationsOf(p).toList(growable: false);
     final headAnn = anns.where((a) => a.type == 'head').firstOrNull;
-    final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+    final reviewStatus = entryReviewStatusOf(dictionary, p, headAnn: headAnn);
     var senses = extractArticleSenses(
       dictionary,
       p,

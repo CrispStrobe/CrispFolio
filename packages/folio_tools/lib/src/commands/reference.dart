@@ -176,7 +176,7 @@ Future<Json> _define(Library library, Json a) async {
         }
         final headAnn = pack.annotationsOf(p).where((a) => a.type == 'head').firstOrNull;
         final articleLabel = (headAnn?.data['articleLabel'] ?? '').trim();
-        final reviewStatus = (headAnn?.data['review'] ?? '').trim();
+        final reviewStatus = entryReviewStatusOf(pack, p, headAnn: headAnn);
         final wnSenses = [
           for (final ann in pack.annotationsOf(p))
             if (ann.type == 'wordnet') ann.data,
