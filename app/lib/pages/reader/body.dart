@@ -1786,7 +1786,7 @@ class _ReaderState extends State<_Reader> {
                       SnackBar(
                         content: Text(
                           tr(
-                            'Vocabulary: green mastered, blue declared, amber learning, red unknown, grey unanalysed. Tap for status.',
+                            'Vocabulary: green mastered, blue declared, amber learning, grey unknown, unmarked unanalysed. Tap for status.',
                           ),
                         ),
                       ),

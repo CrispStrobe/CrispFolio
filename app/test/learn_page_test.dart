@@ -304,7 +304,15 @@ void main() {
       await tester.tap(find.text('Text').last);
       await tester.pumpAndSettle();
       await tapWord(tester, 'ἀρχῇ');
-      expect(find.text('Vocabulary status: declared'), findsOneWidget);
+      expect(find.textContaining('Vocabulary status'), findsNothing);
+      final icon = tester.widget<Icon>(
+        find.descendant(
+          of: find.byTooltip('Learn this word'),
+          matching: find.byIcon(Icons.school_outlined),
+        ),
+      );
+      expect(icon.color, Colors.blue);
+      expect(icon.semanticLabel, 'declared');
       await tapVisible(tester, find.byTooltip('Learn this word'));
       expect(find.byType(LearnPage), findsOneWidget);
       await tester.scrollUntilVisible(

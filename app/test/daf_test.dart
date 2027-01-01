@@ -100,7 +100,7 @@ void main() {
     await tapWord(tester, 'איתמר');
     final root = find.textContaining('Root · אמר');
     expect(root, findsNothing);
-    await tester.tap(find.text('Word study'));
+    await tester.tap(find.text('Word analysis'));
     await tester.pumpAndSettle();
     expect(root, findsOneWidget);
     await tapWord(tester, 'אמר');

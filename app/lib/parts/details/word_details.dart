@@ -605,6 +605,16 @@ class _WordDetailsState extends State<_WordDetails> {
         : null;
     final dafReading = daf == null ? null : knownDafWord(shownHeadline);
     final learningKey = LearningKey.at(_pack, word.$2);
+    final status = _shelf.learningProfile?.status(learningKey) ?? LearningStatus.unknown;
+    final model = analysisFor(info).where((m) => isAnalysedBy(info, m)).firstOrNull;
+    final tree = hasSyntaxAt(_pack, word.$2);
+    final analysed =
+        model != null ||
+        tree ||
+        _parts.any(
+          (p) =>
+              p['lemma'] != null || p['pos'] != null || p['morph'] != null || p['segment'] != null,
+        );
     final heading = Row(
       children: [
         Flexible(
@@ -614,7 +624,9 @@ class _WordDetailsState extends State<_WordDetails> {
             style: readingStyle(context, info.language, 32).copyWith(height: 1.4),
           ),
         ),
-        if (_latin.isEmpty && _parts.any((part) => _guessed(part) || part[nameLayer] != null))
+        if (model == null &&
+            _latin.isEmpty &&
+            _parts.any((part) => _guessed(part) || part[nameLayer] != null))
           analysisInfo(
             context,
             [
@@ -628,7 +640,17 @@ class _WordDetailsState extends State<_WordDetails> {
         if (learningKey != null)
           IconButton(
             tooltip: tr('Learn this word'),
-            icon: const Icon(Icons.school_outlined, size: 20),
+            icon: Icon(
+              Icons.school_outlined,
+              size: 20,
+              semanticLabel: learningStatusLabel(status),
+              color: switch (status) {
+                LearningStatus.mastered => Colors.green,
+                LearningStatus.declared => Colors.blue,
+                LearningStatus.learning => Colors.amber.shade800,
+                _ => Colors.grey,
+              },
+            ),
             onPressed: () => Navigator.of(context).push(
               MaterialPageRoute<void>(
                 builder: (_) => LearnPage(initialPack: _pack, initialKey: learningKey),
@@ -680,12 +702,6 @@ class _WordDetailsState extends State<_WordDetails> {
             );
           },
         ),
-      if (learningKey != null)
-        if (_shelf.learningProfile case final profile?)
-          Text(
-            '${tr('Vocabulary status')}: ${learningStatusLabel(profile.status(learningKey))}',
-            style: theme.textTheme.bodySmall,
-          ),
       // In the text of a manuscript or a stage.
       for (final a in _pack.annotationsOf(widget.detail.passage))
         if (a.type == stateMark && a.start < word.$3 && a.end > word.$2)
@@ -706,61 +722,72 @@ class _WordDetailsState extends State<_WordDetails> {
       children: [
         _wordSections(
           [
-            StudySection('word', tr('Word study'), [
-              if (_parts.length == 1)
-                ?_camelCandidates(context, word.$2, _parts.single['camelCandidates']),
-              ?_points(context, word.$2),
-              if (dafReading case (final language, final root))
-                Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
-              if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
-              if (info.id == 'munqidh' && !_shelf.forStore && !_pack.hasLayer(classicalLayer))
-                OutlinedButton.icon(
-                  icon: const Icon(Icons.download),
-                  label: Text(
-                    _pack.hasLayer('camelCandidates')
-                        ? tr('Download classical Arabic rankings')
-                        : tr('Download CAMeL Morph readings'),
+            StudySection(
+              'word',
+              model == null
+                  ? tr('Word analysis')
+                  : "${tr('Word analysis')} · ${model.title.split(' ').first}",
+              [
+                if (_parts.length == 1)
+                  ?_camelCandidates(context, word.$2, _parts.single['camelCandidates']),
+                ?_points(context, word.$2),
+                if (dafReading case (final language, final root))
+                  Text('${trLanguage(language)} · ${tr("Root · {0}", [root])}'),
+                if (isQuran(_pack) && _pack.layer('root') == null) ..._annotatedAyah(),
+                if (info.id == 'munqidh' && !_shelf.forStore && !_pack.hasLayer(classicalLayer))
+                  OutlinedButton.icon(
+                    icon: const Icon(Icons.download),
+                    label: Text(
+                      _pack.hasLayer('camelCandidates')
+                          ? tr('Download classical Arabic rankings')
+                          : tr('Download CAMeL Morph readings'),
+                    ),
+                    onPressed: _shelf.downloads.containsKey(info.id)
+                        ? null
+                        : () =>
+                              getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
                   ),
-                  onPressed: _shelf.downloads.containsKey(info.id)
-                      ? null
-                      : () => getEntry(_shelf, catalogue.firstWhere((e) => e.info().id == info.id)),
+                if (_pack.hasLayer('segment')) ...[
+                  SourceCredit(info),
+                  Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
+                ],
+                for (final (i, part) in _parts.indexed)
+                  _part(
+                    context,
+                    part,
+                    i,
+                    word.$2 + i,
+                    alone: _parts.length == 1,
+                    modelDetails: model != null,
+                  ),
+                if (tree && _shelf.showSentence) _Sentence(_pack, word.$2, onWord: widget.onWord),
+                if (isLatin) const LatinDictionaryDownloads(),
+                ReadingAids.analysis(_pack),
+                PassageNlp(
+                  _pack,
+                  widget.detail.passage,
+                  selectedToken: word.$2,
+                  onWord: widget.onWord,
                 ),
-              if (_pack.hasLayer('segment')) ...[
-                SourceCredit(info),
-                Text(tr('Segments in reading order'), style: theme.textTheme.titleSmall),
               ],
-              for (final (i, part) in _parts.indexed)
-                _part(context, part, i, word.$2 + i, alone: _parts.length == 1),
-              if (isLatin) const LatinDictionaryDownloads(),
-              ReadingAids.analysis(_pack),
-              PassageNlp(
-                _pack,
-                widget.detail.passage,
-                selectedToken: word.$2,
-                onWord: widget.onWord,
-              ),
-              Align(
-                alignment: AlignmentDirectional.centerStart,
-                child: Wrap(
-                  spacing: 8,
-                  runSpacing: 6,
-                  children: [
-                    OutlinedButton.icon(
-                      key: const ValueKey('edit-ud-treebank'),
-                      icon: const Icon(Icons.edit_note, size: 18),
-                      label: const Text('Edit UD treebank'),
-                      onPressed: () => _openTreebankEditor(context, word.$2),
-                    ),
-                    OutlinedButton.icon(
-                      key: const ValueKey('add-apparatus-entry'),
-                      icon: const Icon(Icons.library_add, size: 18),
-                      label: const Text('Add apparatus entry'),
-                      onPressed: () => _openApparatusEditor(context, word.$2, word.$3),
-                    ),
-                  ],
-                ),
-              ),
-            ]),
+              disclosure: analysed,
+              actions: [
+                if (model != null) _modelInfo(model, word.$2, word.$3),
+                if (tree)
+                  IconButton(
+                    tooltip: _shelf.showSentence
+                        ? tr('Hide the sentence')
+                        : tr('The sentence as a tree'),
+                    visualDensity: VisualDensity.compact,
+                    isSelected: _shelf.showSentence,
+                    icon: const Icon(Icons.account_tree_outlined, size: 20),
+                    onPressed: () {
+                      _shelf.showSentence = !_shelf.showSentence;
+                      _shelf.saveSettings();
+                    },
+                  ),
+              ],
+            ),
             if (_arabic)
               StudySection.lazy(
                 'arabic-dictionaries',
@@ -786,7 +813,6 @@ class _WordDetailsState extends State<_WordDetails> {
                 _Counterparts(_pack, word.$2, word.$3, other, onChanged: widget.onLinked),
                 _Renderings(_pack, word.$2, other),
               ],
-              _Sentence(_pack, word.$2, onWord: widget.onWord),
               if (!_arabic) QuickTranslation(_pack, widget.detail.passage),
               _WordPhilosophicalTerms(
                 shownHeadline,
@@ -845,7 +871,8 @@ class _WordDetailsState extends State<_WordDetails> {
           header: heading,
           introduction: introduction,
           first:
-              _latin.isNotEmpty ||
+              model != null ||
+                  _latin.isNotEmpty ||
                   (_arabic && _parts.any((p) => p['camelCandidates'] != null)) ||
                   _parts.any((p) => !_guessed(p) && (p['lemma'] != null || p['morph'] != null))
               ? 'word'
@@ -858,6 +885,52 @@ class _WordDetailsState extends State<_WordDetails> {
         ),
       ],
     );
+  }
+
+  Widget _modelInfo(AnalysisModel model, int start, int end) {
+    final busy = _shelf.adding.keys.any(
+      (key) => key.$2 == AidKind.analysis || key.$2 == AidKind.names,
+    );
+    const layers = ['text', 'lemma', 'pos', 'morph', 'relation', 'head'];
+    return IconButton(
+      tooltip: tr('Technical metadata'),
+      visualDensity: VisualDensity.compact,
+      icon: const Icon(Icons.info_outline, size: 18),
+      onPressed: () => showModelAbout(
+        context,
+        model,
+        details: [
+          for (var t = start; t < end; t++)
+            for (final layer in layers)
+              if (_pack.layer(layer)?.value(t) case final value? when value.isNotEmpty)
+                '$layer · $value',
+        ].join('\n'),
+        onRemove: !busy && _shelf.installedModels.contains(model.id)
+            ? () => _removeModel(model)
+            : null,
+      ),
+    );
+  }
+
+  Future<void> _removeModel(AnalysisModel model) async {
+    final shelf = _shelf;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(tr('Remove {0}?', [trMessage(model.title)])),
+        content: Text(tr('Saved analyses stay in the text.')),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(tr('Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(context, true), child: Text(tr('Remove'))),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    try {
+      await shelf.removeModel(model.id);
+    } catch (e) {
+      shelf.notices.say(explain(e), kind: NoticeKind.error);
+    }
   }
 
   bool _choosing = false;
@@ -1049,6 +1122,11 @@ class _WordDetailsState extends State<_WordDetails> {
       (byHow[w.how] ??= []).add(w);
     }
     final relation = _pack.layer('relation')?.value(token) ?? '';
+    // A single resolved head is already shown beside its relation.
+    final head = int.tryParse(_pack.layer('head')?.value(token) ?? '');
+    if (relation.isNotEmpty && head != null && head >= 0 && head < _pack.tokenCount) {
+      byHow.remove('head');
+    }
     // The subject is mostly the one who acts, said twice.
     if (byHow.containsKey('A0')) byHow.remove('subject');
     String text(NamedWord w) {
@@ -1294,6 +1372,7 @@ class _WordDetailsState extends State<_WordDetails> {
     int token, {
     required bool alone,
     bool suggestions = false,
+    bool modelDetails = false,
   }) {
     final theme = Theme.of(context);
     final info = _pack.info;
@@ -1397,7 +1476,11 @@ class _WordDetailsState extends State<_WordDetails> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (!alone || (!_arabic && part['lemma'] != null && _latin.isEmpty))
+          if (!alone ||
+              (!_arabic &&
+                  part['lemma'] != null &&
+                  part['lemma'] != part['text'] &&
+                  _latin.isEmpty))
             Text.rich(
               TextSpan(
                 children: [
@@ -1439,7 +1522,11 @@ class _WordDetailsState extends State<_WordDetails> {
                 if (raw != null) analysisInfo(context, raw),
               ],
             ),
-          if (grammar.isNotEmpty) _grammarLine(context, part, grammar),
+          if (grammar.isNotEmpty)
+            if (modelDetails)
+              Text(grammar, style: theme.textTheme.bodyMedium)
+            else
+              _grammarLine(context, part, grammar),
           if (relation.isNotEmpty)
             Text(
               [
@@ -1592,15 +1679,50 @@ class _WordDetailsState extends State<_WordDetails> {
                       ),
                     ),
                 ],
-                if (index == _parts.indexWhere((p) => p['text']!.isNotEmpty) &&
-                    canEditReadings(_shelf, _pack))
-                  IconButton(
+                if (index == _parts.indexWhere((p) => p['text']!.isNotEmpty))
+                  PopupMenuButton<String>(
+                    tooltip: tr('Editing tools'),
                     icon: const Icon(Icons.edit_outlined),
-                    tooltip: tr('Add a reading of a witness…'),
-                    onPressed: () {
+                    onSelected: (choice) {
                       final word = widget.detail.word!;
-                      editReading(context, _pack, words: (word.$2, word.$3));
+                      switch (choice) {
+                        case 'treebank':
+                          _openTreebankEditor(context, word.$2);
+                        case 'apparatus':
+                          _openApparatusEditor(context, word.$2, word.$3);
+                        case 'witness':
+                          editReading(context, _pack, words: (word.$2, word.$3));
+                      }
                     },
+                    itemBuilder: (_) => [
+                      for (final (id, key, icon, label) in [
+                        ('treebank', 'edit-ud-treebank', Icons.edit_note, tr('Edit UD treebank')),
+                        (
+                          'apparatus',
+                          'add-apparatus-entry',
+                          Icons.library_add,
+                          tr('Add apparatus entry'),
+                        ),
+                        if (canEditReadings(_shelf, _pack))
+                          (
+                            'witness',
+                            'add-witness',
+                            Icons.edit_outlined,
+                            tr('Add a reading of a witness…'),
+                          ),
+                      ])
+                        PopupMenuItem(
+                          key: ValueKey(key),
+                          value: id,
+                          child: Row(
+                            children: [
+                              Icon(icon, size: 20),
+                              const SizedBox(width: 8),
+                              Flexible(child: Text(label)),
+                            ],
+                          ),
+                        ),
+                    ],
                   ),
               ],
             ),
@@ -2524,7 +2646,7 @@ class _UdTreebankEditorDialogState extends State<_UdTreebankEditorDialog> {
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text('Edit UD treebank · ${widget.snap.text} (#${widget.tokenIndex})'),
+    title: Text("${tr('Edit UD treebank')} · ${widget.snap.text} (#${widget.tokenIndex})"),
     content: SizedBox(
       width: 380,
       child: SingleChildScrollView(
@@ -2638,7 +2760,7 @@ class _CriticalApparatusEditorDialogState extends State<_CriticalApparatusEditor
 
   @override
   Widget build(BuildContext context) => AlertDialog(
-    title: Text('Add apparatus entry · ${widget.lemma} (#${widget.start})'),
+    title: Text("${tr('Add apparatus entry')} · ${widget.lemma} (#${widget.start})"),
     content: SizedBox(
       width: 400,
       child: SingleChildScrollView(
