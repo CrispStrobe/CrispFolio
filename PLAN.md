@@ -168,7 +168,7 @@ Full CLI, MCP, and Flutter GUI parity for SOTA morphosyntactic analysis (Sketch 
 #### Active Claims
 | Lane | Status | Scope / Owner | Target Files |
 |---|---|---|---|
-| *(none currently claimed — open lane below)* | — | — | — |
+| **DH-40** | In progress | Persistent multi-pack sidecar indexes (`.folio-cidx` with decomposed UD `feat.*`, `.folio-ridx` winnowing shingles, `.folio-ann` HNSW vectors), `LibraryIndexManager` + `folio index` CLI/MCP, and off-UI-thread `worker.dart` execution with streaming progress & cancellation | `packages/folio_core/lib/src/sidecar_index.dart`, `packages/folio_tools/lib/src/sidecar_manager.dart`, `packages/folio_tools/lib/src/commands/dh_commands.dart`, `app/lib/data/worker.dart`, `app/lib/pages/reuse_page.dart`, `app/lib/pages/statistics_page.dart`, tests, user-facing `docs/` |
 
 #### Open Lanes
 - [ ] **DH-40 (P1) Persistent Multi-Pack Sidecar Indexes & Background Worker Execution:** Add incremental disk/mmap sidecar indexes (`.folio-cidx` inverted postings with decomposed UD `feat.*` columns, `.folio-ridx` character & word winnowing shingles, `.folio-ann` HNSW vectors) managed by `LibraryIndexManager`; move heavy DH computations off the Flutter UI thread into `worker.dart` with streaming progress and cancellation.
