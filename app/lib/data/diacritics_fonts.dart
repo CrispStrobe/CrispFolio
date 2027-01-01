@@ -15,7 +15,7 @@ import 'storage.dart';
 /// is on the device already is only replaced when its version differs.
 const crispDiacriticsBaseUrl =
     'https://raw.githubusercontent.com/CrispStrobe/crisp-diacritics/'
-    'ecbff1c75f9842f12f42307c083d87ca49723cf1/dist';
+    'a79c07211b857743b3bc3d32905ed752d8b94f67/dist';
 
 /// Whether [language] is Hebrew or Aramaic written in the Hebrew script.
 bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.split('-').first);
@@ -24,7 +24,7 @@ bool isHebrew(String language) => const {'hbo', 'he', 'arc'}.contains(language.s
 bool isAncientGreek(String language) => language.split('-').first == 'grc';
 
 /// Font options for Hebrew texts, including Crisp Diacritics `Niqqud Noto`
-/// (SIL OFL 1.1, 444k compiled OpenType GSUB rules; zero text mutation).
+/// (SIL OFL 1.1, 447k compiled OpenType GSUB rules; zero text mutation).
 enum HebrewLetters {
   /// Plain Noto Serif Hebrew — displays the text exactly as stored.
   plain('Noto Serif Hebrew', null, null, null, null),
@@ -33,10 +33,10 @@ enum HebrewLetters {
   /// Modern Hebrew niqqud live in the font shaping layer.
   niqqud(
     'Niqqud Noto',
-    '2.008',
+    '2.009',
     'NiqqudNoto.ttf',
     '$crispDiacriticsBaseUrl/NiqqudNoto.ttf',
-    '3167d0596801dfa2e31e5dfdb30720f2e4b29b8097054c9dca78b176aa43b4ec',
+    '02ec713bc7b85b961cf927a835dc85314fe28fddb6033fac979aea4779737fc9',
   );
 
   const HebrewLetters(this.family, this.version, this.fileName, this.downloadUrl, this.sha256);
